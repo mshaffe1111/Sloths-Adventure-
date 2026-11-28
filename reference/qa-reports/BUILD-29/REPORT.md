@@ -1,6 +1,100 @@
 # BUILD-29 REPORT: 2-9 "The River King's Court" (the World 2 finale; R-165.449), release 6
 Branch t-build-29, cut from origin/t-eng-29 = 098047713 (the lead's named base). Session 1 started 5:45 PM ET Thu 11/26 (by `date`).
 
+## EXACT NEXT STEP (session 19, BUILD-29-s, hand-over STAMP_HERE; head = this commit, on branch t-build-29-q, NOT on t-build-29)
+BOX CLOCK (by `date`): start 12:11:04 PM ET Sat 11/28. Stops, each with its cause: none idle. Waits run beside work: the 12 riverArt
+   test files (12:16:49-12:18:31 PM, stills shot meanwhile); the roar harness (12:17-12:24 PM: three tries, below, NOT a pass).
+WHERE IT IS: origin/t-build-29 is STILL f4e77273 (NOT landed: TAIL-29b, 29c, 29d counts not all relayed green at the line; c not on origin).
+   CODE HEAD = 725838998 (the lead checked it and is building Matt's test link from it): a2d3a384b's src + riverArt.ts + w2Arc29.test.ts
+   ONLY (`git diff --name-only a2d3a384b 725838998 -- src tools`). Every gate run on frozen a2d3a384b carries over by that diff (D118; the
+   lead's word: render-only, one load-time pass as before, no new draw calls): box 18's shards 1-3 (767/767, 669/669, 659/659), TAIL-29's
+   shards 4-6 (777/778, 732/733, 663/664, +1 declared todo each) and its CI tool line (457: 455 pass, 1 fail = riverRide.test.ts:278
+   R-165.574 known, 1 todo), registrycheck, the deploy build + chunkcheck + artcheck, knowncheck, roadmapcheck, the bots (box 17) and the lock.
+   FROZEN worktree /home/user/frozen at a2d3a384b (chattr +i src tools; -i proven). vite: 5199 frozen, 5198 the code head (both tracked).
+DONE HERE:
+  1. THE THRONE'S KEYING HOLES, FIXED RENDER-ONLY (the lead: ACCEPTED, the 2x before/after looked at by the lead: PASS). On the frozen
+     tree's court still (Normal, sideways) at phone size: a white diamond in the crown, a white strip left of the throne's back and a row
+     of white "teeth" under the right arm's pad: the sheet's white shut in by reeds where the key could not reach (stills-s/
+     s-normal-throne-crown-2x.jpg, s-normal-throne-slivers-4x.jpg). Measured on w2-props.webp's throne (226 x 420): the canopy's last
+     pale painted pixel row 134, the first crown hole row 156. riverArt.ts: THRONE_RETINT_FROM = 0.36 (row 151) replaces the throne's
+     0.84 in W2_SHADOW_RETINT: the same shadowRetint/retintBand pass, from under the canopy (3,532 px changed against 2,566; a hole's pure
+     white goes see-through, its grey fringe a dark gap). The canopy's painted highlights are above the start and kept.
+     TEST: w2Arc29.test "the throne's keying holes ... go see-through, its canopy's painted highlights kept (BUILD-29-s)": the measured
+     frame, the start row between 134 and 156, PLANT: 0.84's start misses the crown hole (row 166); the hole's measured white goes
+     see-through, the canopy's measured highlight above the start is kept.
+     GATES ON THE CODE HEAD: tsc CLEAN (gates-s/tsc-s.txt); every test file importing riverArt.ts, WHOLE, 12 files
+     (gates-s/riverArt-importers.txt): "# tests 75 # pass 75 # fail 0" EXIT 0 (gates-s/riverArt-tests.txt); generalitycheck PASS.
+     2x BEFORE | AFTER on the page: stills-s/s-throne-2x-before-after.jpg. After, at phone size: clean (stills-s/fixed/
+     r-2-9-normal-court-sideways.jpg). NAMED, NOT FIXED: at 2x only, a faint dark stipple beside the left cattail's head (its pale fringe
+     went shadow); it does not read at phone size. The stool's right foot: clean before and after (s-normal-stool-foot-4x.jpg).
+  2. THE STILLS OF RECORD (stills-s/ on frozen a2d3a384b = before; stills-s/fixed/ on 725838998 = after), each looked at first at phone size:
+     - THE COURT, Normal + Easy, upright + sideways (r-2-9-*-court-*.jpg): sideways shows the carpets, the dais, the throne and Pokey's
+       story line in the page ("I bet Meeca admired the whole river out loud."); upright frames Pokey on the first carpets, the throne off
+       to the right (the 412 px view; the script stands him 40 px before the first carpet).
+     - THE ROAR ON THE PAGE: NOT SEEN (the fifth box to try). Box 18's roar.mjs never reached the tip: Pokey held right against the
+       bank's boulder 12 px from his start (stills-s/r-2-9-*-roar-*.jpg). stills-s/roar.mjs hops him over (the page's triggerTouchUp)
+       and waits 4 s for the words: he passes the tip's x (Normal 14237: at 14254, feet 830 in the band 114-967, not swimming; Easy
+       14665: at 14685), the engine flags the hint shown=true, but "That's the king..." is NOT in the page's text and NOT on the canvas
+       shots, both settings, both orientations, with ?lessons=off AND with no query (stills-s/fixed/, stills-s/nolessons/; engine
+       stageHint null and guideN 1 four seconds after). Dot's other lines DO show on the page in the frog shots ("This river's deep.
+       Don't touch the water!", "Snappers still on the court! Back we go!"), so the guide UI renders. Harness or real: NOT TRACED.
+       The lead told at once. tipwalk / storyTipScan prove it laid and raised at the engine level only.
+     - THE FROG CROPS (stills-s/frogs.mjs, Pokey stood 220 px before the last frog): Normal's frog by the court's approach (dress x
+       25075) on its stone beside the kingfisher (fixed/s-2-9-normal-frogs-sideways.jpg, crop fixed/s-normal-frog-2x.jpg): NAMED, NOT
+       FIXED: at 2x a white sticker rim round the frog (the cut's keying fringe; at phone size a faint light outline). Easy's frog and
+       crab (x 30394 / 30456) sit past the shrine (30038): not in any shot (the camera stops with Pokey at the shrine, where Dot says the
+       lock line). Also seen: Easy upright roar shot, Pokey half-hidden behind the near foreground reeds at the left edge.
+  3. THE THREE TIP SCANS on frozen a2d3a384b (gates-s/): storyTipScan --check: "0 laid tip line(s) dropped on Tips (Normal's default)
+     over 17 listed stage(s), 158 laid line(s) read" EXIT 0. teachFirstScan 2-9 --check --seeds 20: "0 miss(es) over 40 roll(s) of 1
+     listed stage(s)" EXIT 0. tipwalk --layouts 4: "tipwalk: PASS" EXIT 0.
+NEXT (in order):
+a. ReadNotifications. `git ls-remote origin t-build-29 t-build-29-q t-build-29-m t-build-29-tail t-build-29-tail-b t-build-29-tail-c
+   t-build-29-tail-d`: t-build-29 must still be f4e77273 (moved: stop, tell the lead).
+b. LAND when the lead has relayed TAIL-29b (seed lists 1-1..1-9 + tierBots), TAIL-29c (kbd/clip/drawcheck + buildcheck rerun) and
+   TAIL-29d (seed lists 2-1..2-7 + 2-9) green: fetch them; merge t-build-29-m (6a28dda8b: already in HEAD), t-build-29-tail,
+   -tail-b, -tail-c, -tail-d BY HASH, each `git diff --name-only HEAD...<hash> | grep -v ^reference/` EMPTY; re-run
+   `node tools/timecheck.mjs --repo . --range 49fdc8cb6..HEAD` (check `git rev-parse --is-shallow-repository` = false first) and
+   roadmapcheck + knowncheck on the merged head; `git merge-base --is-ancestor f4e77273 HEAD`; `git push origin HEAD:t-build-29`
+   (fast-forward, no force, never rebase); `git ls-remote origin t-build-29` = HEAD; message the lead the hash AT ONCE.
+c. THE ROAR ON THE PAGE (the lead decides who): trace why the engine's raised roar never reaches DotGuide's page (dot/DotGuide.tsx
+   engineLine -> dotLines.ts engineGuideLine; tipMemory's tipHeard after the script marks the other hints shown). Matt's test link
+   is the other way to see it: does Dot say "That's the king!" at the twist?
+
+DEBRIEF (level.md), 2-9 "The River King's Court" (World 2's finale; R-165.449; design reference/design/2-9.md):
+  WHAT IT IS: "The whole court dances to the king's drum: hop, ride, swing and bop on the beat, and the King's Barge carries you to the
+  shrine." Nothing new to learn: World 2's toys (2-2's pads, 2-5's snap stones, the logs, 2-4's liana, 2-6's wheel) keep ONE beat you
+  can hear (one liana swing = one bar of four; B = 0.7125 s Normal, 0.825 s Easy). It ends at the King's Court: lily carpets, the dais
+  and the throne before the shrine, Dot explaining the lock while snappers remain.
+  BOT TABLE OF RECORD (box 17, castBots x40 on 09e29447; the src after it is render-only, so it stands for 725838998):
+  | bot | Normal pass / min s / median | Easy pass / min s / median |
+  |---|---|---|
+  | expert | 40/40, 171.3, 185.4 | (no Easy profile) |
+  | middle | 40/40, 189.3, 202.3 | 40/40, 188.0, 205.5 |
+  | adult | 40/40, 164.6, 170.4 | 40/40, 176.3, 182.9 |
+  | child | 40/40, 330.9, 364.4 | 40/40, 259.7, 297.1 |
+  | kid | 22/40, 196.9, 214.1 (18: rescued at a snapper) | 24/40, 220, 239.9 (16: rescued) |
+  Every run of every tier over the 2-minute floor (fastest 164.6 s). Kid misses: rescues at a snapper, 0 stranded, 0 game overs.
+  THE JOB'S CLOCK: session 1 started 5:45 PM ET Thu 11/26 (this REPORT's head); 19 boxes to this one (12:11:04-12:39 PM ET Sat 11/28);
+  landing not yet (waits on the tails). Cost: the lead fills it from get_session.
+  LEVEL-LOG ROW (reference/design/LEVEL-LOG.md's form; the lead's branch holds 2-9's row to 11-27 at :185, the lead merges this):
+  | 2-9 | DESIGN-29 (11-18) | BUILD-29 a-s (Opus), ENG-29 / ENG-CAM29 / ENG-DECOR; tails TAIL-29, 29b, 29c, 29d | 11-26 5:45 PM | (lead: landing hash, then Matt's link) | ~43 h wall clock to this box, 19 boxes | (lead: get_session) | bots 40/40 every tier both settings but kid 22/40 N, 24/40 E | box 19: measure a sheet hole's rows before moving a re-tint band; a still script proves it reached the spot before it judges |
+  LEARNED (s): (1) A still script that teleports and holds right is blind to what stands between him and the spot (the bank's
+  boulder): log his x a second in, and hop when he has not moved. Every roar run before today ended 12 px from the start. (2) A raised
+  hint flag is not a line on the page: judge the page (text or the shot), never the flag. (3) Keying holes inside a cut (white shut in by
+  reeds) are found in one pass with a pale-colourless map of the frame (magenta over a dark ground, scratch throne-pale-map); measure
+  the rows of the last painted highlight and the first hole, and start the band between them, with a test that pins both rows.
+  PROPOSED RULE CHANGE (for the lead, level.md / STAGE-RULES §5b): "every cut piece in a stage's showcase (the court, a finale's set
+  piece) gets the pale-colourless map before it ships; a hole that reads at phone size is re-tinted at load, its rows pinned by a test"
+  (check: the map script, and the planted test's form in w2Arc29.test).
+METHOD USED: reference/methods/level.md (debrief form), the brief's step order, box 18's stills scripts (court.mjs, roar.mjs).
+LESSONS APPLIED: judge the real screen in both orientations, both settings (D1, D2, D12); check the fact in code before acting (D7:
+  the roar's raise read in engine.ts:3345-3370, the throne's band read in riverArt.ts, the hole rows measured on the sheet); ReadNotifications
+  before every report (R-6.27); a gate calls the same code the screen calls (D19: the test calls retintBand itself).
+METHOD UPDATE: stills-s/roar.mjs (hop when stuck; wait for the words in the page; Q= picks the query) replaces stills-r/roar.mjs for the
+  next roar shot; stills-s/frogs.mjs for frog crops.
+POLISH CHECK (looked at by me): the throne after the fix at phone size and 2x (s-throne-2x-before-after.jpg): clean but the named stipple;
+  the court sideways both settings: clean; the roar: NOT on the page (named); Normal's frog: white rim at 2x (named); Easy's frog: not shot.
+
 ## EXACT NEXT STEP (session 18, BUILD-29-r, hand-over 12:09:06 PM ET Sat 11/28 by `date`; head = this commit, on branch t-build-29-q, NOT on t-build-29)
 BOX CLOCK (by `date`): start 11:44:53 AM ET Sat 11/28. Stops, each with its cause: 11:45-11:48 AM the unshallow (git fetch --unshallow,
    ~6 GB) held git's shallow.lock, so the art-branch fetch CI does before the tests waited (the deploy build ran in the gap); then the

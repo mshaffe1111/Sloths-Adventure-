@@ -1,5 +1,5 @@
 // BUILD-29-s (stills-r/roar.mjs + a hop: box 19's run found Pokey held right against the bank's boulder 12 px from his start, never reaching the tip;
-// the words are drawn on the canvas (not in innerText): 'seen' is also the hint's own shown flag, and the shot is taken 0.45 s after it;
+// the words are drawn on the canvas (not in innerText): 'seen' is also the hint's own shown flag, then he stops and the shot waits up to 4 s for the words in the page;
 // so while he holds right, a jump (the page's own triggerTouchUp, lean right) each time he has not moved 4 px in half a second). From BUILD-29-r: Dot's roar line ON THE REAL PAGE, raised the way the engine says a tip (engine.ts:3355-3368, tipwalk.ts's walk):
 // a FRESH context each time (tipHeard is per device: a line marked heard is never said again on it), every other tip marked said (none
 // queued ahead), Pokey stood ON the bank with his FEET inside the roar tip's own height band (h.band; box 13's scripts set y to the
@@ -16,7 +16,7 @@ for (const [tag, w, h] of [['upright', 412, 915], ['sideways', 915, 412]]) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
   await ctx.addInitScript((d) => { try { localStorage.setItem('sloth_difficulty', d); } catch {} }, diff);
   const p = await ctx.newPage(); p.on('pageerror', (e) => console.log('ERR', e.message));
-  await p.goto(`http://127.0.0.1:${port}/?lessons=off`); await p.waitForTimeout(2500);
+  await p.goto(`http://127.0.0.1:${port}/${process.env.Q ?? "?lessons=off"}`); await p.waitForTimeout(2500);
   await p.evaluate(() => window.__play('2-9', 1)); await p.waitForTimeout(6000);
   const set = await p.evaluate(([E, ROAR]) => {
     const e = eval(E); const hs = e.currentStage.proto.hints; const r = hs.find((q) => q.text.startsWith(ROAR));
@@ -45,7 +45,11 @@ for (const [tag, w, h] of [['upright', 412, 915], ['sideways', 915, 412]]) {
     if (seen) at = await p.evaluate((E) => { const e = eval(E); return { x: Math.round(e.player.x), feet: Math.round(e.player.y + e.player.height), swim: !!e.player.swim }; }, E);
   }
   await p.evaluate((E) => eval(E).input.triggerTouchMove('none'), E);
-  await p.waitForTimeout(450);
+  let words = false; let waited = 0;
+  for (; waited < 4000 && !words; waited += 100) { await p.waitForTimeout(100); words = await p.evaluate((ROAR) => document.body.innerText.includes(ROAR), ROAR); }
+  console.log(tag, 'words in the page', words, 'after', waited, 'ms');
+  console.log(tag, 'engine said', JSON.stringify(await p.evaluate((E) => { const e = eval(E); let heard = null; try { heard = Object.keys(localStorage).filter((k) => /tip|heard/i.test(k)).map((k) => k + '=' + String(localStorage.getItem(k)).slice(0, 160)); } catch {} return { stageHint: e.stageHint, guideN: e.guideN, help: e.help ?? null, heard }; }, E)));
+  await p.waitForTimeout(300);
   const f = path.join(out, `s-2-9-${diff}-roar-${tag}.jpg`); await p.screenshot({ path: f, type: 'jpeg', quality: 85 });
   const st = await p.evaluate((E) => { const e = eval(E); return { x: Math.round(e.player.x), feet: Math.round(e.player.y + e.player.height), roarShown: e.currentStage.proto.hints.find((q) => q.text.startsWith("That's the king")).shown }; }, E);
   console.log(tag, 'roar seen', seen, 'when', JSON.stringify(at), 'after', JSON.stringify(st), f);
