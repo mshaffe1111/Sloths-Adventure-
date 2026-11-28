@@ -3,8 +3,8 @@
 ## EXACT NEXT STEP (box 2 end; RULED: class A accepted; (a) land ba8f4b10, then (b) at once, the next B box if this one ends)
 1. (a) LANDED: t-eng-w3 = dcccd1641ae661fe9ae07f1eec5b4334bce608af (= ba8f4b10 + 44e0bbbdb by hash; ls-remote equal; hash sent).
 2. (b) THE MEND BESIDE THE COLUMN (3-1 READY needs 0 throw-column refusals at roll 0). tower.ts step 4 (dcccd164 :591; xs :615, the pick :630,
-   the refusal :359): before it refuses, try a catch left or right of each bounce's column (span +-22), the nearest that keeps every reach and head
-   room; SLIDE (out 60, back 30) and catchW 180 shut it out today. RED first: easy 3 roll 0 (end 500-660 @5720 on the base too, bounce
+   the refusal :359): before it refuses, try a catch left or right of each bounce's column (span +-22), the nearest a plain walk-off or full jump
+   lands with margin (D46: in the toy the fall line is IN the column, so beside is a jump's landing, never a mid-air steer), head room kept; SLIDE (out 60, back 30) and catchW 180 shut it out today. RED first: easy 3 roll 0 (end 500-660 @5720 on the base too, bounce
    470-540 @6044; base laid 386-590 @5896, 148 px over it: he lands on it); easy 9's end (737-917 @5761) is one the fix's pass laid. Then the kit's 48 rolls with
    box2/trace.mts + cmp.mjs + pdiff.mjs (ids dropped) and the probe patch (every roll's refusal), NEVER refusals.mts; every move traced;
    the lock; freeze; hash to the lead for tails. GEOMETRY (box2/classB-geometry.txt): 11 of 12 refused ends sit 293-350 px over a
