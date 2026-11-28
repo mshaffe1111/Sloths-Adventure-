@@ -4,11 +4,9 @@
 Box 1 landed NOTHING on t-eng-w3. t-eng-slide = 4f49571e0 + the toy, the plant (noAirStop) and the bot fix (firsttimer.ts only; no
 engine code: `git diff --stat 4f49571e0 HEAD -- src ':!src/**/*.test.ts'` is empty, so no lock). Done in box 1: RED on both bases,
 the root traced (BOT), the fix, the plant, darkBots 33/33, firsttimer 11/11, castBots draft 3-1 base vs fix (below: no new unlit).
-Still running at the hand-over: the dark importers (dark.test, sporeBots, rootBots) on the fix; box 1 records them here if it can.
+The dark importers on the fix: dark.test + sporeBots + rootBots 30/30, exit 0 (`proof/dark-importers-fix.txt`).
 The successor:
-1. reads the importers' result (or re-runs `npx tsx --test src/game/gen2/dark.test.ts src/game/gen2/sporeBots.test.ts
-   src/game/gen2/rootBots.test.ts`); any red there is traced first (sporeBots: a clocked light is a glow rim too, so the air stop
-   reads spore puffs);
+1. (the importers are done: 30/30.)
 2. the gates: the 6 test shards (ask the lead for tails), the CI tool line, tierBots (1-1 has no lit dark, so its calibration must
    not move; if it does, BOTS.md's re-run);
 3. lands on t-eng-w3: `git ls-remote origin t-eng-w3`; if it moved from 4f49571e0, merge it BY HASH (no force, never rebase), re-run
@@ -76,8 +74,8 @@ No screen, art or engine code changed (a bot and a test). Nothing to shoot.
   | middle Normal | 9 / 9 | 1 / 1 (seed 30, the same row) | 0 / 0 | 0 / 0 | 52 / 52 |
 
   42 rows moved, every one still ending at the shrine, none with a new unlit crossing, give-up or edge turn (each named in the diff
-  file): child Normal 30 now passes (1 rescue to 0); rescues fall on 22 rows and rise on 7 (child Easy 10, 18, 20; middle Easy 9, 25;
-  each +1). The rises are the run's draws moving (a bot change moves every later draw), not a dark crossing: none adds an unlit.
+  file): child Normal 30 now passes (1 rescue to 0); rescues fall on 13 rows and rise on 5 (child Easy 10, 18, 20; middle Easy 9,
+  25; each +1, counted from the diff file). The rises are the run's draws moving (a bot change moves every later draw), not a dark crossing: none adds an unlit.
 - the whole darkBots.test.ts and firsttimer.test.ts on 9ba461fc5: **darkBots 33/33, firsttimer 11/11**, exit 0
   (`proof/darkBots-whole-fix.txt`, `proof/firsttimer-whole-fix.txt`).
 - the dark-reading importers (dark.test, sporeBots, rootBots): running. Every other importer of firsttimer.ts / castBots.ts plays a
@@ -85,7 +83,6 @@ No screen, art or engine code changed (a bot and a test). Nothing to shoot.
 - fast gates on 47da86446: tsc 0, timecheck PASS, roadmapcheck PASS, knowncheck PASS, generalitycheck PASS.
 
 ## Unresolved (box 1)
-- the dark importers (dark.test, sporeBots, rootBots): running at the hand-over.
 - The gates (6 shards, the CI tool line, tierBots) and the landing on t-eng-w3: the successor's.
 - reference/handoffs/engine-core.md not rewritten in box 1 (the successor adds the air stop to its traps: "a dark stop taken only on
   the ground cannot hold a landing inside his stopping distance").
