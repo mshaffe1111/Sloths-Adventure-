@@ -1,5 +1,44 @@
 # KIT-W3b: World 3's LEVEL bricks (R-165.505; content/kit, Opus 5.5 high). Branch t-kit-w3b, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP for 3-2 (box 4 KIT-W3b-d hand-over at the lead's STOP, 6:35 PM ET Sat 11-28 by `date`; 3-2's kit resumes in the morning)
+Head **fdefdbd62** = box 3's 9cabdcce6 + t-eng-w3 **9c01b3ccdee09b9f72f49bb06982badb0133882c** merged BY HASH (the packet's step 1).
+On it: tsc 0; generalitycheck PASS (68 engine files, 26 literals, 26 known). **INHERITED REDS ON THIS HEAD (not caused by box 4):**
+- lureBots.test 2/6 (box4/lureBots-base-fdefdbd62.txt): RING TO CALL x3 "no roll of 3-2's draft (seeds 1-20) lays the call toy"
+  (lureHarness.ts:78); BAIT AND CLIMB Normal: "child: landed -1.00 cleared -1.00" (lureBots.test bait Normal). The SAME test on
+  t-eng-w3 9c01b3ccd alone: **6/6 pass** (box4/lureBots-t-eng-w3-9c01b3ccd.txt). So the merge with box 3's bricks breaks it: box 3
+  put W3_ROOTS into the shared W3_LEVEL pool (w3.ts:343), the pool 3-2's draft rolls the lure toys from (lureHarness.ts:20 DRAFT
+  '3-2', kitOf :43-44); likely the root bricks crowd out the toy section. Not traced, and not run on 9cabdcce6 alone: UNRUN.
+- w3Lure.test 0/6 (box4/w3Lure-base-fdefdbd62.txt): all 6 "no roll of 3-2's draft lays the call toy" (same cause).
+Steps left from the packet (in order; the lead's correction: there is NO row length field, stageTable.ts:17-31; the budget is computed,
+stageTime.ts:94; dropped):
+1. FIRST the inherited reds above (the lead routes: the lure toys need a toy id of their own, rootHarness.ts's pattern, ROOT_TOY '3-97',
+   R-165.599, an engine-lane file; or box 3's roots leave the toy's pool). Nothing lands red.
+2. The real row: 3-2's string with ruling 2's n2 'Tr1<'. **Already built, PARKED on origin/t-kit-w3b-row32 602179ef7** (built after the
+   lead's STOP, which I read 10 min late: my miss, D57). Not reviewed by the lead; take it or rebuild. It holds: w3.ts ARC_32 / BRIEF_32
+   (teaches ['root'], dealExact) / kitLib32 (chunkSeconds 60: sections by count, as 3-1's kitLib31; archetype 'stealth' = 3-2's config),
+   listed.ts 'w3-32', DRAFT_TABLE '3-2' kit 'w3-32'; w3Row32.test.ts 4/4 green; plants red (box4/plant-arc-token.txt,
+   plant-no-chunk.txt). Its ONE new red: the bait toy is no longer laid on 3-2's row (lureBots bait Normal and Easy,
+   box4/toys-after-row.txt) for the same reason as step 1: the toys share 3-2's draft row, and a graph on that row lays only 3-2's string.
+   So the row can only land once step 1 has moved the toys off it.
+3. R1 on that row (box4/r1n-row.txt, probe/r1n32.mts on the side branch): **COUNTS 16 rolls: 0 clean, 0 flags only, 16 other, 0 threw;
+   0/16 lay every asked beat.** FAMILIES (of 16): 16 pool short n8 'f' (no f section); 16 n9 'm' (cover) no hide laid; 16 the quiet
+   line 11-16 s at x ~27,000; 14 n8 'f' laid ground; 2 + 2 V11 'r' (cap 4, neighbours); 2 n8 'f' laid rope. ALSO (box4/nodes-row.txt):
+   14/16 rolls lay the signature den TWICE (n14 w3-root-den + w3-root-den): gen2.repairs "one more section (typical 168 s, fast 133 s)",
+   because the fast model is under the 142.9 s fast floor (budget.seconds; pipeline.ts:463). The design asks one den. Re-measure after 4-5
+   (D40: n8/n9 are stand-ins today).
+4. P(f) beat 6, World 3's first floating level brick. Art from the inventory (src/game/art/inventory/w3.json): only
+   w3-next#shelfS-s37 and w3-next#rimS/rimShort/rimLong-s11 MAY float (cut, not placed, origin/t-art-next); w3-props#ledge is a
+   grotto rock, grounded (STAGE-RULES :593-597: rocks never float; a branch must be attached).
+5. Ruling (1)'s fern hide: w3-props#fern 380x235, pokey_scale 0.9, scale_ok true. At 0.9 Pokey tall it ships about 130 px wide,
+   inside W1_STILL's hide widths of 110-346 px (w1Cast.ts:196-201), but shorter than Pokey (89.1 px). The toy's still decides (STOP if not).
+6. Roll again; the table.
+## Box 4: Polish check: no stills (nothing built on this head). Pushback: reference/methods/two-hour-level.md is in none of the trees I
+read (this one, t-kit-w3a, t-design-31-32, t-story); R1-R7 read from level.md 22-29 instead. Learned: read the queue BEFORE the first
+step (D57); a draft row that toys play on cannot also be a real row (grep "'3-2'" in gen2 before giving a row its graph); merge results
+are tested on the toys too, not only tsc (box 3's roots + t-eng-w3 broke 10 lure tests that each side passes alone). Lessons applied:
+D36, D40, D57 (missed, then applied), D59 (no task left running), level.md 23/26.
+
+
 ## EXACT NEXT STEP for 3-2 (box 3 KIT-W3b-c hand-over, 3:13 PM ET Sat 11-28 by `date`; the K lane stops here until the lead restarts it)
 Head **932cb8656** (t-kit-w3b = box 3's bricks 38a77b39a + t-eng-w3 ae212a7f by hash). 3-2's design string (3-2.md:43) on World 3's OWN kit,
 8 seeds x both: clean 0/16, 111 refusal lines (rolls/3-2-box3-design.txt; script rolls/roll32.mts.txt, `TEACH=root npx tsx <it as .mts> "<code>"`: World 3's w3World pool, brief
