@@ -36,6 +36,7 @@ for (const [tag, w, h] of [['upright', 412, 915], ['sideways', 915, 412]]) {
   }, [E, ROAR]);
   console.log(tag, 'set', JSON.stringify(set));
   await p.waitForTimeout(800);
+  await p.evaluate((E) => { const e = eval(E); const cb = e.callbacks; const f = cb.onGuide; window.__g = []; cb.onGuide = (...a) => { window.__g.push(JSON.stringify(a).slice(0, 200)); return f?.(...a); }; }, E);
   await p.evaluate((E) => eval(E).input.triggerTouchMove('right'), E);
   let seen = false; let at = null;
   for (let i = 0; i < 120 && !seen; i++) {
@@ -46,9 +47,9 @@ for (const [tag, w, h] of [['upright', 412, 915], ['sideways', 915, 412]]) {
   }
   await p.evaluate((E) => eval(E).input.triggerTouchMove('none'), E);
   let words = false; let waited = 0;
-  for (; waited < 4000 && !words; waited += 100) { await p.waitForTimeout(100); words = await p.evaluate((ROAR) => document.body.innerText.includes(ROAR), ROAR); }
+  for (; waited < Number(process.env.WAIT ?? 4000) && !words; waited += 100) { await p.waitForTimeout(100); words = await p.evaluate((ROAR) => document.body.innerText.includes(ROAR), ROAR); }
   console.log(tag, 'words in the page', words, 'after', waited, 'ms');
-  console.log(tag, 'engine said', JSON.stringify(await p.evaluate((E) => { const e = eval(E); let heard = null; try { heard = Object.keys(localStorage).filter((k) => /tip|heard/i.test(k)).map((k) => k + '=' + String(localStorage.getItem(k)).slice(0, 160)); } catch {} return { stageHint: e.stageHint, guideN: e.guideN, help: e.help ?? null, heard }; }, E)));
+  console.log(tag, 'engine said', JSON.stringify(await p.evaluate((E) => { const e = eval(E); let heard = null; try { heard = Object.keys(localStorage).filter((k) => /tip|heard/i.test(k)).map((k) => k + '=' + String(localStorage.getItem(k)).slice(0, 160)); } catch {} return { onGuide: window.__g, stageHint: e.stageHint, guideN: e.guideN, help: e.help ?? null, heard }; }, E)));
   await p.waitForTimeout(300);
   const f = path.join(out, `s-2-9-${diff}-roar-${tag}.jpg`); await p.screenshot({ path: f, type: 'jpeg', quality: 85 });
   const st = await p.evaluate((E) => { const e = eval(E); return { x: Math.round(e.player.x), feet: Math.round(e.player.y + e.player.height), roarShown: e.currentStage.proto.hints.find((q) => q.text.startsWith("That's the king")).shown }; }, E);

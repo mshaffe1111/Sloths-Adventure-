@@ -37,13 +37,18 @@ DONE HERE:
        14665: at 14685), the engine flags the hint shown=true, but "That's the king..." is NOT in the page's text and NOT on the canvas
        shots, both settings, both orientations, with ?lessons=off AND with no query (stills-s/fixed/, stills-s/nolessons/; engine
        stageHint null and guideN 1 four seconds after). Dot's other lines DO show on the page in the frog shots ("This river's deep.
-       Don't touch the water!", "Snappers still on the court! Back we go!"), so the guide UI renders. Harness or real: NOT TRACED.
-       The lead told at once. tipwalk / storyTipScan prove it laid and raised at the engine level only.
+       Don't touch the water!", "Snappers still on the court! Back we go!"), so the guide UI renders. The lead told at once.
+       TRACED ONE STEP (roar.mjs wraps engine.callbacks.onGuide): the ENGINE HANDS IT TO THE PAGE: onGuide("That's the king! Now the
+       drum's twice as fast!", 3.6, null, {teach: true}) once, as he passes the tip; dotLines.ts engineGuideLine turns it into a good
+       teach line (kind teach, who Dot, ms 3600, waitMs 60000, soon) in node. Still NO Dot box on the page after 20 s (WAIT=20000,
+       stills-s/nolessons/s-2-9-normal-roar-upright.jpg). So the drop or the hold is in DotGuide's queue (dot/DotGuide.tsx engineLine and
+       what it waits for: calm, a camera reveal, Dot's flight), not in the engine or the line. Harness (the teleport) or real: NOT TRACED.
+       tipwalk / storyTipScan prove it laid and raised at the engine level only.
      - THE FROG CROPS (stills-s/frogs.mjs, Pokey stood 220 px before the last frog): Normal's frog by the court's approach (dress x
        25075) on its stone beside the kingfisher (fixed/s-2-9-normal-frogs-sideways.jpg, crop fixed/s-normal-frog-2x.jpg): NAMED, NOT
        FIXED: at 2x a white sticker rim round the frog (the cut's keying fringe; at phone size a faint light outline). Easy's frog and
        crab (x 30394 / 30456) sit past the shrine (30038): not in any shot (the camera stops with Pokey at the shrine, where Dot says the
-       lock line). Also seen: Easy upright roar shot, Pokey half-hidden behind the near foreground reeds at the left edge.
+       lock line). Also seen: the upright roar shots (Easy, and Normal with no query), Pokey half-hidden behind a near foreground bush at the left edge (faded through it).
   3. THE THREE TIP SCANS on frozen a2d3a384b (gates-s/): storyTipScan --check: "0 laid tip line(s) dropped on Tips (Normal's default)
      over 17 listed stage(s), 158 laid line(s) read" EXIT 0. teachFirstScan 2-9 --check --seeds 20: "0 miss(es) over 40 roll(s) of 1
      listed stage(s)" EXIT 0. tipwalk --layouts 4: "tipwalk: PASS" EXIT 0.
@@ -56,9 +61,10 @@ b. LAND when the lead has relayed TAIL-29b (seed lists 1-1..1-9 + tierBots), TAI
    `node tools/timecheck.mjs --repo . --range 49fdc8cb6..HEAD` (check `git rev-parse --is-shallow-repository` = false first) and
    roadmapcheck + knowncheck on the merged head; `git merge-base --is-ancestor f4e77273 HEAD`; `git push origin HEAD:t-build-29`
    (fast-forward, no force, never rebase); `git ls-remote origin t-build-29` = HEAD; message the lead the hash AT ONCE.
-c. THE ROAR ON THE PAGE (the lead decides who): trace why the engine's raised roar never reaches DotGuide's page (dot/DotGuide.tsx
-   engineLine -> dotLines.ts engineGuideLine; tipMemory's tipHeard after the script marks the other hints shown). Matt's test link
-   is the other way to see it: does Dot say "That's the king!" at the twist?
+c. THE ROAR ON THE PAGE (the lead decides who): the engine hands it to the page (onGuide, above); trace DotGuide's queue from
+   engineLine (dot/DotGuide.tsx:318) to the shown line: what holds a 'soon' teach line with waitMs 60000 while he stands still past
+   the tip (log run.queue each frame in roar.mjs; WAIT=20000 Q= env). Then: is it the teleport (a walk from the stage start, or the
+   tipwalk route, on the page) or real? Matt's test link is the other way to see it: does Dot say "That's the king!" at the twist?
 
 DEBRIEF (level.md), 2-9 "The River King's Court" (World 2's finale; R-165.449; design reference/design/2-9.md):
   WHAT IT IS: "The whole court dances to the king's drum: hop, ride, swing and bop on the beat, and the King's Barge carries you to the
@@ -74,7 +80,7 @@ DEBRIEF (level.md), 2-9 "The River King's Court" (World 2's finale; R-165.449; d
   | child | 40/40, 330.9, 364.4 | 40/40, 259.7, 297.1 |
   | kid | 22/40, 196.9, 214.1 (18: rescued at a snapper) | 24/40, 220, 239.9 (16: rescued) |
   Every run of every tier over the 2-minute floor (fastest 164.6 s). Kid misses: rescues at a snapper, 0 stranded, 0 game overs.
-  THE JOB'S CLOCK: session 1 started 5:45 PM ET Thu 11/26 (this REPORT's head); 19 boxes to this one (12:11:04-12:39 PM ET Sat 11/28);
+  THE JOB'S CLOCK: session 1 started 5:45 PM ET Thu 11/26 (this REPORT's head); 19 boxes to this one (box 19 from 12:11:04 PM ET Sat 11/28 to its hand-over stamp);
   landing not yet (waits on the tails). Cost: the lead fills it from get_session.
   LEVEL-LOG ROW (reference/design/LEVEL-LOG.md's form; the lead's branch holds 2-9's row to 11-27 at :185, the lead merges this):
   | 2-9 | DESIGN-29 (11-18) | BUILD-29 a-s (Opus), ENG-29 / ENG-CAM29 / ENG-DECOR; tails TAIL-29, 29b, 29c, 29d | 11-26 5:45 PM | (lead: landing hash, then Matt's link) | ~43 h wall clock to this box, 19 boxes | (lead: get_session) | bots 40/40 every tier both settings but kid 22/40 N, 24/40 E | box 19: measure a sheet hole's rows before moving a re-tint band; a still script proves it reached the spot before it judges |
