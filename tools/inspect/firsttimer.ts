@@ -81,6 +81,8 @@ import { towerCorners, towerRoutePts } from './towerRoute.ts';
 import type { Stage } from './stages.ts';
 import { liftStop } from '../../src/game/lift.ts';
 import type { FollowPlay } from '../../src/game/followPlay.ts';
+import { highRoad, type FloodClock } from '../../src/game/flood.ts';
+import { FLOOD_HOP, FLOOD_STEP } from '../../src/game/gen2/floodLay.ts';
 import { bucketAngle, bucketAt, bucketPeriod, type Wheel } from '../../src/game/wheel.ts';
 import { WHEEL_FLOWN } from '../../src/game/gen2/wheelFlights.data.ts';
 import { BOARD_BACK } from '../../src/game/gen2/wheelFlights.ts';
@@ -144,8 +146,19 @@ const SNAP_THUMB = 0.1;
  * NO-LINE-GO: with nobody following him (none freed yet, or all home) there is nothing for a look to catch: he does not wait in the reeds
  * for one (BUILD-23e; a heron's calm runs only with him or a follower on its stretch, so in a clump's first 40 px before it he waited
  * for a look that never came: cageBot's skill-off run timed out at 900 s instead of reaching the sealed door).
+ * LEAD-THE-LINE (2-8.md "Bots"; ENG-28): at a flood's fork (FORK_READ before the roads part, once its clock runs) he reads the low road's
+ * water: when the time left before it turns deep is under the line's tail-off of the rest of it (the rear-most little one's px to off the
+ * low road at the laid flood's flown rate, flood.ts Flood px / tailOff), he leads them round by the high road (flood.ts highRoad) instead.
+ * KEEP-THE-ROAD (the lead's ruling on ENG-28e's pushback): once he has his road at a fork (the low road, the way's own, unless the read
+ * sends him round), the edge press does not jump onto a ledge of the OTHER road; with no fork read nothing changes. Today the only fork
+ * read is the flood's, so on a stage with no flood it never trips (ROAD_TRIPS: 0 on every listed stage, ENG-28e's count).
  */
-export const LINE_SKILL = { waitTail: true, fetch: true, hopBack: true, fetchClock: true, noLineGo: true };
+export const LINE_SKILL = { waitTail: true, fetch: true, leadLine: true, keepRoad: true, hopBack: true, fetchClock: true, noLineGo: true };
+/** the edge-press jumps KEEP-THE-ROAD changed (a ledge of the other road in reach, not taken): the proof it touches no shipped stage */
+export const ROAD_TRIPS = { n: 0 };
+
+/** px before the roads part (the high road's first piece) that he reads a flood's low road: a stride and a half, still on the near bank */
+export const FORK_READ = 300;
 /**
  * The cage skill (ENG-CAGE 11-20; level.md rule 21: tools/inspect/cageBot.test.ts plants each off -> RED). PUNCH: a cage (a collectible
  * of type 'cage' a puzzle kit does not hold) within his reach ahead at his height: he stops, his tier's own hesitation, and punches until
@@ -525,6 +538,29 @@ export class Progress {
   /** how far he stands from the point he is at along the way (0 with no route) */
   off(p: Pt): number {
     return this.pts.length ? this.d(this.cur, p) : 0;
+  }
+  /** the way on from `from` takes another road (lead-the-line: the high road round a flood's low road): the route's points from the first
+   *  one at or past `a` (along `dir` in x) to the last one before `b` are replaced by `road`; every index past them moves on (his place,
+   *  the pins, the floors). False: the route does not reach that stretch ahead of him */
+  reroute(from: number, a: number, b: number, dir: 1 | -1, road: Pt[]): boolean {
+    const P = this.pts;
+    let i0 = -1;
+    for (let i = from; i < P.length; i++) if ((P[i].x - a) * dir >= 0) { i0 = i; break; }
+    if (i0 < 0) return false;
+    let i1 = P.length;
+    for (let i = i0; i < P.length; i++) if ((P[i].x - b) * dir > 0) { i1 = i; break; }
+    const d = road.length - (i1 - i0);
+    const mv = (i: number) => (i >= i1 ? i + d : i >= i0 ? i0 : i);
+    const gone = this.pins.slice(0, this.pin).filter((q) => q >= i0 && q < i1).length;
+    P.splice(i0, i1 - i0, ...road);
+    this.cur = mv(this.cur);
+    this.hi = mv(this.hi);
+    this.best = mv(this.best);
+    this.floor = mv(this.floor);
+    this.pinFloor = mv(this.pinFloor);
+    this.pins = this.pins.filter((q) => q < i0 || q >= i1).map(mv);
+    this.pin -= gone;
+    return true;
   }
   /** he stands more than a double's reach under the point he is at, and the way has a point about his height near him to go back to:
    *  he fell off the leg he was on, and the way on starts back at his height (the climb that leads up). BUILD-26f, 2-6 adult N 26 and 33:
@@ -1678,6 +1714,10 @@ export class FirstTimerRun {
   private warnSeenAt = -1;
   /** the little ones' herons: whether one warned or looked last frame, when the last look ended, and the reeds he decided to leave */
   private lineLooking = false;
+  /** lead-the-line read the fork (once a run: the clock never resets) */
+  private roadRead = false;
+  /** KEEP-THE-ROAD: the pieces of the road he did not take at the fork he read (null: no fork read) */
+  private otherRoad: Set<Platform> | null = null;
   private lineLookEnd = -Infinity;
   private lineGo: unknown = null;
   private lineWait: unknown = null;
@@ -2431,6 +2471,13 @@ export class FirstTimerRun {
    * logs where they will be on their own clock as his feet come down through their top inside the river's window (margin 12 px in from a
    * log's end); past the water on the far bank is a landing too. Not over a log river: never waits.
    */
+  /** his press, made now, reaches the engine on the drum's ONE (a bar of game time: the court's liana swings the bar, its ONE where its
+   *  clock is a whole bar, tempo.ts layTempo), his thumb's lag (its middle) ahead of it: the frame whose press lands on ONE */
+  private onOne(v: Vine): boolean {
+    const P = vinePeriod(v), clock = (this.e as unknown as { vineClock: number }).vineClock + pressIn(this.who.thumb[0]);
+    return ((clock % P) + P) % P < DT;
+  }
+
   private dropWaits(v: Vine, dir: -1 | 1, t: number): boolean {
     const rivers = this.sim.stage.rivers ?? [];
     const r = rivers.find((q) => q.speed > 0 && !q.open && lianasOver([v], q).length);
@@ -2823,6 +2870,44 @@ export class FirstTimerRun {
   }
 
   /**
+   * LEAD-THE-LINE (LINE_SKILL.leadLine): at a flood's fork, once its clock runs, he reads the low road's water once; when the line can't
+   * make it (the time left is under the rear-most one's tail-off of the rest of the low road) the way on goes round by the high road.
+   */
+  private floodRoad(p: PlayerState): void {
+    const c = (this.e as unknown as { floodClock: FloodClock | null }).floodClock;
+    const fp = this.e.follow as FollowPlay | null | undefined;
+    if (this.roadRead || !c || !fp || c.at === undefined || !p.grounded) return;
+    const low = c.f.waters.find((w) => w.deep);
+    if (!low?.deep) return;
+    const dir: 1 | -1 = low.deep.near.x < low.x0 ? 1 : -1;
+    const [edge, far] = dir > 0 ? [low.x0, low.x1] : [low.x1, low.x0];
+    const tops = this.sim.platforms.filter((q) => q.type === 'solid' && !q.pad && !q.broken && q.y < low.lip - 1).map((q) => ({ x: q.x, w: q.width, y: q.y, h: q.height, q }));
+    const road = highRoad(tops, { x0: low.x0, x1: low.x1, from: { x: edge, y: low.lip }, to: { x: far, y: low.lip } }, FLOOD_STEP, FLOOD_HOP);
+    if (road.faults.length || !road.chain.length) return;
+    const nearOf = (q: { x: number; w: number }) => (dir > 0 ? q.x : q.x + q.w);
+    const farOf = (q: { x: number; w: number }) => (dir > 0 ? q.x + q.w : q.x);
+    const fork = nearOf(road.chain[0]);
+    // (at the fork: on the near bank, a stride and a half before the roads part, not yet past it)
+    const before = (fork - p.x) * dir;
+    if (before > FORK_READ || before < 0 || Math.abs(p.y - low.lip) > 20) return;
+    this.roadRead = true;
+    // (his road from here is the way's own, the low road, unless the read below sends him round: the high road's pieces are the other's)
+    this.otherRoad = new Set(road.chain.map((t) => t.q));
+    if (!LINE_SKILL.leadLine) return;
+    const left = c.f.close - (c.since((this.e as unknown as { gameTime: number }).gameTime) ?? 0);
+    const going = fp.line.filter((f) => f.state === 'follow' || f.state === 'join');
+    const tail = going.length ? Math.min(...going.map((f) => f.x * dir)) * dir : p.x;
+    const rate = c.f.tailOff > 0 ? c.f.px / c.f.tailOff : Infinity;
+    if (left >= ((far - tail) * dir) / rate) return;
+    // (they can't make it: round by the high road, its pieces' tops every 24 px)
+    const pts: Pt[] = [];
+    for (const q of road.chain) for (let x = nearOf(q); (farOf(q) - x) * dir >= 0; x += 24 * dir) pts.push({ x, y: q.y });
+    this.prog.reroute(this.prog.cur, fork, farOf(road.chain[road.chain.length - 1]), dir, pts);
+    // (round by the high road: the other road is the low road's own pieces, laid under the banks within its span)
+    this.otherRoad = new Set(this.sim.platforms.filter((q) => q.y > low.lip + 1 && q.x >= low.x0 - 1 && q.x + q.width <= low.x1 + 1));
+  }
+
+  /**
    * CAGE_SKILL (any world's cage, by its data): a cage a puzzle kit does not hold, in his reach at his height ahead (PUNCH), or hung up the
    * climbing vine at whose foot he stands (CLIMB): he stops (on the vine: up to it first), waits his tier's hesitation, and punches until
    * it opens (its cageHp), a press at a time at his own swap gap; then on (down the vine first). His blow's reach is the engine's own:
@@ -3025,6 +3110,8 @@ export class FirstTimerRun {
     }
     // (a spur's dead-end stone stood on: counted, FTRun.spurs)
     if (p.grounded) for (const r of (sim.stage as Stage).rivers ?? []) if (r.spur && Math.abs(p.x - r.spur.x) < 70 && Math.abs(p.y - r.spur.y) < 10) this.spursMet.add(r.x0);
+    // (at a flood's fork, the road the line can make, read before the way on is: lead-the-line)
+    this.floodRoad(p);
     const tgt = p.isVineSwinging ? this.pastLiana(p) : this.prog.target(p);
     if (p.isVineSwinging && p.swingVineId != null) this.swungOn = p.swingVineId;
     if (this.dropOff && ((p.grounded && e.standingOnId !== this.dropOff.id) || t - this.dropOff.t > 6)) this.dropOff = null;
@@ -3337,7 +3424,11 @@ export class FirstTimerRun {
       // (his 7 s "late" let-go too: over the logs he waits for them up to the 14 s cap, as a person watching the river does; the late
       //  let-go at the forward end then drowned the child on Normal, ENG-24 drop toy gap280)
       const wait = SKILLS.dropOnLog && own && this.swingT <= 14 && this.dropWaits(own, fdir, t);
-      if (!this.pending && !wait && ((this.swingT > 1 && a * fdir > LET_GO_AT && om * fdir > 0) || (late && !(SKILLS.dropOnLog && own && this.overLogs(own))) || this.swingT > 14)) {
+      // (on a court that keeps a drum (the stage's tempo, tempo.ts): the liana and the river are one clock, so a forward end whose let-go
+      //  misses the logs misses on every bar, and he hung there to a rescue (the tempo toy, middle Easy, ENG-29d). After a whole swing
+      //  he presses on the drum's ONE, as its beat teaches (2-9.md "let go on ONE"), his thumb's lag ahead of it, when that press lands)
+      const one = !!own && !!(this.sim.stage as { tempo?: unknown }).tempo && this.swingT > vinePeriod(own) && this.onOne(own);
+      if (!this.pending && !wait && ((this.swingT > 1 && a * fdir > LET_GO_AT && om * fdir > 0) || one || (late && !(SKILLS.dropOnLog && own && this.overLogs(own))) || this.swingT > 14)) {
         this.swingT = 0;
         this.letGoAt = t;
         // (a let-go aimed at a log is a drop: no second press after it, which threw the middle bot past his log into the water)
@@ -3731,7 +3822,13 @@ export class FirstTimerRun {
       //  this look's 40, he ran off the lip at full speed, came down a few px from its front and ran off it into the water: 2-7's toy,
       //  home Easy seed 1, the careful middle player, x 7650 onto a log 64 px out (of 240), again at x 5788 and 3191; 2-4 of the 4-8
       //  lives every home race lost (trace-27g.txt 5; the lead's GO, ENG-27g). "Mostly under": less than half its length past the lip)
-      const fa = this.floorAt(p.x + dir * look, p.y, 40);
+      // (KEEP-THE-ROAD, LINE_SKILL.keepRoad: once he has read his road at a fork, a piece of the OTHER road is neither his floor ahead nor
+      //  his jump across: at 2-8's fork, with time enough, the porch level off the wall-step read as floor ahead and he hopped onto it on
+      //  the low road (ENG-28e's pushback; the lead's ruling). ROAD_TRIPS counts the reads it changed: none where no fork was read)
+      const kept = (q: Platform) => LINE_SKILL.keepRoad && q !== under && !!this.otherRoad?.has(q);
+      const seen = this.floorAt(p.x + dir * look, p.y, 40);
+      const fa = seen && kept(seen) ? null : seen;
+      if (seen && !fa) ROAD_TRIPS.n++;
       const underLip = SKILLS.boardLog && !!under && under.type !== 'drift' && fa?.type === 'drift' && fa.drift?.dir === dir && fa.y > p.y + 6 && (dir > 0 ? fa.x + fa.width - lip : lip - fa.x) < fa.width / 2;
       const ahead = fa && !underLip && (!past || this.floorAt(lip + dir * 24, p.y, 40));
       // (up the far bank, SKILLS.bankUp: at a river's far end the bank stands a step up from the log (river.ts LOG_DROP, 28 px), so it
@@ -3779,10 +3876,16 @@ export class FirstTimerRun {
         const on = this.prog.target(p, 160);
         // (a ledge at about his height just across the gap is a jump, whatever the way does after it: 2-7's lifts, round 4, the kid
         // walked off a plank into the river six times because the route dropped down past the next bank)
-        const across = this.sim.platforms.some((q) => !q.broken && q.type !== 'drift' && Math.abs(q.y - p.y) < 50 && (dir > 0 ? q.x > p.x && q.x - p.x < 150 + who.edgeAim : q.x + q.width < p.x && p.x - (q.x + q.width) < 150 + who.edgeAim) && !this.floorAt(p.x + dir * look, p.y, 40));
+        const ledge = (q: Platform) => !q.broken && q.type !== 'drift' && Math.abs(q.y - p.y) < 50 && (dir > 0 ? q.x > p.x && q.x - p.x < 150 + who.edgeAim : q.x + q.width < p.x && p.x - (q.x + q.width) < 150 + who.edgeAim);
+        // (and KEEP-THE-ROAD: a ledge of the other road is not his jump, above)
+        const across = this.sim.platforms.some((q) => ledge(q) && !kept(q)) && !fa;
+        if (this.otherRoad && !across && !fa && this.sim.platforms.some(ledge)) ROAD_TRIPS.n++;
         // (a tier bot sees a pit: where nothing stands under the edge for 400 px, the way down to a lower ledge across it is a jump)
         const pit = !!who.holdQ && !this.floorAt(p.x + dir * (look + 40), p.y, 400);
         const drops = on && on.y > p.y + 50 && !across && !pit;
+        // (KEEP-THE-ROAD's STEP-OFF: dropping where the other road's ledge is in reach, he goes at a stand, never at a run: Pokey is 44 px
+        //  wide, so at a run a 60 px level gap is 16 px of air and he came down on the porch, ENG-28e. Slowed under 30 px/s, he steps off)
+        if (drops && this.otherRoad && Math.abs(p.vx) > 30 && this.sim.platforms.some((q) => ledge(q) && kept(q))) return {};
         // (a log or a lily pad drifting across the gap: he can see it, so he waits at the edge until it is near, up to 6 s)
         // (the drifting log he stands on, read by his feet (the engine's standingOn) where his middle is already past its end in his way,
         //  counts for ONE thing: the upstream gate's judged hop to the next log, pressed from where he stands (below, after `lands`).

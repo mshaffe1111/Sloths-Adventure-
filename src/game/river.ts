@@ -27,7 +27,7 @@ export interface DriftInfo {
   /** the log's top edge, px */
   baseY: number;
   /** drawn as a raft, not a log (gen2/riverLay.ts RiverRow.look, R-165.288): the painted raft's deck is this top. Draw only */
-  look?: 'raft';
+  look?: 'raft' | 'barge';
   /**
    * the river's TAIL (gen2/riverLay.ts RiverRow.tail, ENG-24e): log-free water this wide (px) past `x1` before the far bank. The logs go
    * under (or come out from under) World 2's painted end at `x1`, in mid-water, so no bank stands there: nothing hands a rider over at
@@ -72,6 +72,8 @@ export interface RiverZone {
    * islands in it (the banks stay dry). Back to where it started when he respawns. `y0` is filled in by the engine (the starting level).
    */
   flood?: { y1: number; seconds: number; trigger: number; y0?: number };
+  /** a gen2 flood's water (RiverRow.flood, gen2/floodLay.ts; flood.ts FloodClock raises it): its mark and its banks' top (`lip`) */
+  floodMark?: { kind: 'rise' | 'close'; lip: number };
   /**
    * the puzzle kit's sluice gate (puzzleKit.ts 'sluice') runs this river's current: `flowT` is the river's own clock, which its logs
    * and its streaks follow instead of the game's (it runs on at 1 with the current, backwards at -1 when the sluice turns the current

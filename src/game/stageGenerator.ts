@@ -77,6 +77,8 @@ export interface GeneratedStage {
   clusters?: import('./vineField.ts').VineCluster[];
   /** the stage's beats (clock.ts ClockDef; beat.ts): every hazard on a beat names one, and the engine runs them on game time */
   clocks?: import('./stageKit.types.ts').ClockDef[];
+  /** the stage's tempo (tempo.ts; gen2 GraphBrief.tempo): the bar its clocks keep, which the drum plays (NEW 2, ENG-29). Absent: none */
+  tempo?: import('./tempo.ts').TempoSpec;
   /** pods that fall down a vine field's columns, each on a stage beat (podfall.ts; run by fieldPlay.ts) */
   pods?: import('./podfall.ts').PodColumn[];
   /** boughs shut by the clusters under them: each freed lifts it a notch, the last opens it (vineField.ts ClusterGate) */
@@ -118,6 +120,8 @@ export interface GeneratedStage {
   chase?: import('./chase.ts').ChaseLay;
   /** a laid pacer (any world; pacer.ts Pacer, gen2/pacerLay.ts, run by pieces/pacerPiece.ts): a runner ahead of him over the race leg */
   pacer?: import('./pacer.ts').Pacer;
+  /** a laid flood (any world; flood.ts Flood, gen2/floodLay.ts, stepped by flood.ts FloodClock): its clock's start, close and waters */
+  flood?: import('./flood.ts').Flood;
   /** a laid post (post.ts Post, gen2/postLay.ts, run by pieces/postPiece.ts): its doors and the letters their slots take */
   post?: import('./post.ts').Post;
   /** the laid column dress (columnDress.ts, gen2/columnDressLay.ts, drawn by pieces/columnDressPiece.ts): set pieces at the columns' feet */
