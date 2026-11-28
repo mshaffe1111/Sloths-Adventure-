@@ -107,3 +107,32 @@ test("judgeRoll REFUSES a hurt floor in the column of a drop he must take (a des
   // (a higher lip of a drop-down gap, its end at the hollow's edge, is the gap too)
   assert.equal(judgeRoll(st([{ x: 1024, end: 1000, y0: 500, y1: 665 }, { x: 1024, end: 1000, y0: 420, y1: 665 }, { x: 1064, end: 1088, y0: 440, y1: 665 }, { x: 1200, end: 1176, y0: 300, y1: 500 }, { x: 980, end: 1004, y0: 300, y1: 500 }])).accepted, true);
 });
+
+test("on 3-1's real down tower (the thorn toy): its own descents never land in the bed, and a shelf planted above the bed is refused", async () => {
+  const { readyDraft } = await import('../../../../tools/engine/draft.ts');
+  const { generateAllLevels } = await import('../../worldsData.ts');
+  const { buildGen2Stage } = await import('../pipeline.ts');
+  const { LISTED } = await import('../listed.ts');
+  const { W3_DOWN } = await import('./w3.ts');
+  const { towerDescents } = await import('../tower.ts');
+  const { mustTakeVerdicts } = await import('../verdicts.ts');
+  readyDraft('3-1');
+  const cfg = { ...generateAllLevels().find((c) => c.id === '3-1' && !c.secret)!, unlocked: true };
+  const base = LISTED['3-1'].kit();
+  const drops = W3_DOWN.find((s) => s.pieces.some((p) => p.key === 'b' && p.place.kind === 'jump'))!;
+  const toy = { ...drops, id: 'w3-thorn-toy', maxPerStage: 1,
+    pieces: drops.pieces.map((p) => (p.key === 'b' && p.place.kind === 'jump' ? { ...p, place: { ...p.place, hurt: true, gapPx: [80, 89] as [number, number] } } : p)) };
+  const kit = { ...base, manifest: { ...base.manifest, sections: [...base.manifest.sections, toy] } };
+  for (const seed of [1, 2, 3]) {
+    const st = buildGen2Stage({ config: cfg, kit, seed, difficulty: 'normal' });
+    const T = st.gen2.tower!, h = st.platforms.find((p) => p.pit === 'hurt')!;
+    const real = towerDescents(st.platforms, T.floorY, T.width);
+    assert.ok(real.length > 0, `seed ${seed}: the tower has no descents`);
+    assert.deepEqual(mustTakeVerdicts({ setting: 'normal', drops: st.gen2.drops ?? [], descents: real }), [], `seed ${seed}`);
+    // (planted: a shelf 400 px over the bed whose right end is 10 px past its left edge: its fall line, 24 px on, drops into the bed)
+    const like = st.platforms.find((p) => p.type === 'solid' && p.y < h.y)!;
+    const shelf = { ...like, id: 990001, x: h.x + 10 - 200, width: 200, y: h.y - 400 };
+    const v = mustTakeVerdicts({ setting: 'normal', drops: st.gen2.drops ?? [], descents: towerDescents([...st.platforms, shelf], T.floorY, T.width) });
+    assert.deepEqual(v.map((q) => q.name), ['drop.hurt-must-take'], `seed ${seed}: the planted shelf over x ${h.x}..${h.x + h.width} at y ${h.y - 400}`);
+  }
+});
