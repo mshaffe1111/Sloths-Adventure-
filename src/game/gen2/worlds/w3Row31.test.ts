@@ -62,3 +62,22 @@ test("3-1's teach node holds one section, the still teach brick, and the pool ne
     assert.deepEqual(slots.map((p: { template: string }) => p.template), ['w3-still-dark'], `${d} ${seed}: the teach node's sections`);
   }
 });
+
+// (KIT-W3a box p, the lead's rulings 11-28: 3-1's own GROUND bricks, W3_31_GROUND. The TEST node Xg1> holds w3-31-thorn-gaps (box o, its
+// gaps plain until R-165.604 (a)) and the COMBINE node Cg1> holds w3-31-shaft-drops, and neither node runs short of ground.
+// PLANTS (reference/qa-reports/KIT-W3a/boxo/plant-a-dropped.txt, boxp/plant-c-dropped.txt): a brick dropped from W3_31_GROUND ->
+// 'pool short (n# test|combine: ... no g section)' -> red)
+test("3-1's test and combine nodes each hold their own ground brick, and neither runs short", () => {
+  const want: Record<string, string> = { test: 'w3-31-thorn-gaps', combine: 'w3-31-shaft-drops' };
+  for (const seed of [1, 2]) for (const d of ['normal', 'easy'] as const) {
+    const st = buildStage(STAGE_31, seed, d);
+    for (const [job, id] of Object.entries(want)) {
+      const errs = (st.gen2?.errors ?? []).filter((e: string) => new RegExp(`n\\d+ ${job}:`).test(e) && /pool short/.test(e));
+      assert.deepEqual(errs, [], `${d} ${seed}: the ${job} node ran short`);
+      const node = st.gen2?.graph.nodes.find((n: { id: string; job?: string }) => n.job === job) as { id: string } | undefined;
+      assert.ok(node, `${d} ${seed}: a ${job} node`);
+      const slots = st.gen2!.plan.filter((p: { node?: string }) => p.node === node.id);
+      assert.deepEqual(slots.map((p: { template: string }) => p.template), [id], `${d} ${seed}: the ${job} node's sections`);
+    }
+  }
+});

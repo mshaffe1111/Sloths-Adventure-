@@ -397,9 +397,43 @@ export const w3ThornGaps31: SectionTemplate = {
   mirrorable: false,
 };
 
+/**
+ * [C] 3-1's COMBINE, beat 10 'Cg1>' (reference/design/3-1.md :30: "Shelves left and right down a shaft (each drop 160-320 px): some woken
+ * by stillness... 2 of 7 dark shelves have thorns"): the teach's drop and the test's jump in one run down. Four stone banks (moss_stone,
+ * inventory w3.json 'landing/platforms solid moss_stone', 0.48 Pokey tall) stepping DOWN: a walk-off drop (160-180 px, soft: 200 or less,
+ * 3-1.md :8), a plain level jump (88-96 px, under a single's 128-137 px from 70 px, reach.ts), a second walk-off drop (180-200 px). Every
+ * landing 180 px wide or more (3-1.md :8; a 160-200 px walk-off lands 106-117 px past the rim). Its gap PLAIN for now, as the test's (the
+ * lead's ruling 11-28, D40): `hurt: true` goes on it in the commit that merges R-165.604 (a), the design's thorn shelf, Easy its moss.
+ * Declared 752 px of widths + 124 of gaps + Easy's three 48 px pads = 1020, inside the tower's bar (W3_TOWER_WIDEST, 1026). A DIFFERENT
+ * shape from the test's level banks: it falls 340-380 px. 3-1's pool only (`feel` 3-1, `own`); the whole run dark (darkEnds 'glow'),
+ * the flag on the first bank, where a stop wakes the first landing. (The node's @puff dial is the puff shelf's, KIT-W3a-q, not this)
+ */
+export const w3ShaftDrops31: SectionTemplate = {
+  id: 'w3-31-shaft-drops',
+  name: '3-1: drop, jump, drop down the dark shaft',
+  feel: ['3-1'], own: true,
+  archetypes: 'any',
+  phases: ['sho', 'ten', 'ketsu'],
+  difficulty: 4,
+  content: 'ground',
+  jobs: ['combine'],
+  maxPerStage: 1,
+  pieces: [
+    { key: 'a', shape: 'bank', style: 'moss_stone', w: [180, 190], place: { kind: 'start' } },
+    { key: 'b', shape: 'bank', style: 'moss_stone', w: [180, 186], place: { kind: 'jump', after: 'a', dy: [160, 180], gapPx: [8, 14] }, landing: true },
+    { key: 'c', shape: 'bank', style: 'moss_stone', w: [180, 186], place: { kind: 'jump', after: 'b', dy: [0, 0], gapPx: [88, 96] }, landing: true },
+    { key: 'd', shape: 'bank', style: 'moss_stone', w: [180, 190], place: { kind: 'jump', after: 'c', dy: [180, 200], gapPx: [8, 14] }, landing: true },
+  ],
+  entry: { piece: 'a', kind: 'ground' },
+  exit: { piece: 'd', kind: 'ground' },
+  exitDy: 360,
+  sockets: [...darkEnds('a', 'd', 'glow'), { id: 'flag', role: 'flag', on: 'a', t: 0.3 }, { id: 'petal', role: 'pickup', on: 'c', t: 0.5, dn: 34 }],
+  mirrorable: false,
+};
+
 /** 3-1's own ground bricks (the lead's ruling on box n's table, 11-28: the only ground section in 3-1's pool was w3-still-dark, teach
  *  only): each a different shape from its beat's words in 3-1.md, laid in 3-1's pool alone (kitLib31) */
-export const W3_31_GROUND: readonly SectionTemplate[] = [w3ThornGaps31];
+export const W3_31_GROUND: readonly SectionTemplate[] = [w3ThornGaps31, w3ShaftDrops31];
 
 /** the down tower's bricks (a pool reads them after the way down's): two climb shapes (root-down, two-roots), two bounce shapes (cap-down,
  *  cap-steps; cap-steps came back from parking when ENG-CATCH, R-165.526, fixed the tower's catch faults), one floating (shelf-hops), and
