@@ -7,7 +7,7 @@
 2. Trace one of the kit's 38 moved 3-1 rolls (normal 9) to its first moved part (rule 28) for the lead's ruling.
 3. On ba8f4b10: `seedlist.ts 1-4 --check`; the CI 'rolled' lines (gates.yml:157, 160, 164); `tierBots.test.ts` (gates.yml:168).
 4. If R-165.580 (t-eng-slide 44e0bbbdb) lands on t-eng-w3 first: merge its tip by hash, tsc + the 8 tower-importing files, then land.
-5. Step 0's base suite (running from 1:06 PM ET): its verdict. Shards: the lead's TAIL-ROOF-a/b on ba8f4b10.
+5. Step 0's base suite: DONE (item 4). Shards: the lead's TAIL-ROOF-a/b on ba8f4b10.
 
 ## 1. Done-items with evidence (t-eng-w3 4f49571e0 by `git ls-remote` at 1:05 PM ET and unmoved at every check since)
 1. TOY RED then GREEN, tower.test.ts 'towerCatches going down never roofs a bounce piece ... (ENG-ROOF, R-165.594)': the kit's shelf,
@@ -24,9 +24,9 @@
    rolls MOVED (refusals-31-kit.txt): a draft, nothing shipped; next step 2.
 4. GATES on ba8f4b10: tsc 0; generality PASS (26 literals, 26 known); PRE-FREEZE (D168), every test file importing tower.ts (tower,
    towerBots, towerMend, legs, legsLay, camRepick, cameraFollow, w3): tests 123 pass 123 fail 0, 1:14-1:18 PM ET (prefreeze-ba8f4b10.txt).
-   Hash sent to the lead; shard tails TAIL-ROOF-a/b started by the lead. Base suite: running; its one red so far (seedListChunk.test.ts
-   :38, EPERM on mkdtemp in src/) is the chattr freeze, not the code: that file alone on an UNFROZEN 4f49571e0 passes 2/2
-   (seedListChunk-base-open.txt). The shards on a frozen ba8f4b10 will hit the same EPERM.
+   Hash sent to the lead; shard tails TAIL-ROOF-a/b started by the lead. BASE SUITE (step 0, frozen 4f49571e0, 1:06-2:00 PM ET): tests 4196 pass 4192
+   fail 1 todo 3 (suite-base-4f49571e0-summary.txt). The 1 fail, seedListChunk.test.ts:38, is EPERM on mkdtemp in src/ (the chattr
+   freeze, not the code): alone on an UNFROZEN 4f49571e0 it passes 2/2 (seedListChunk-base-open.txt). The shards on a frozen ba8f4b10 will hit the same EPERM.
 5. LANDED: NO (the lead: do not land; the lock moved no row, so the ruling is on the kit 3-1 trace and the shards).
 
 ## The fix (tower.ts `cramped`, the catch's room rule, only)
@@ -43,7 +43,7 @@
 - ENGINE (lead's call): the throw-column guard for UP towers too; not in this packet's objective ("a down tower"), so not laid here.
 
 ## 5. Unresolved
-- UNRUN: seedlist 1-4, the CI rolled lines, tierBots (box 2, ENG-ROOF-b); the base suite still running at this push.
+- UNRUN: seedlist 1-4, the CI rolled lines, tierBots (box 2, ENG-ROOF-b).
 - WHY a room rule reshapes 38 of 48 kit 3-1 rolls whole (platform counts move by up to 41) is untraced: next step 2.
 
 ## 6. Method update
