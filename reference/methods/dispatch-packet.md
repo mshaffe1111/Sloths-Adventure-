@@ -188,10 +188,12 @@ branch, change a test bar or change a rule still waits. (The lead's worker resta
 - An INVARIANT brief names its failure path: what the repair cannot fix is REFUSED by name, never laid. Its proof runs on the FINAL pieces: a known
   pending change to the proof's inputs (a brick's width, a kit rule) lands first (CI #107, D40).
 
-## A file that lives only on the lead's branch is cited with its read line (the lead's miss 11-28)
+## A file that lives on ANY other branch (the lead's branch, a t-design-* or t-story branch) is cited with its read line (the lead's misses 11-28)
 A packet that sends a member to a file not yet on main or on the member's base (a new method, a plan) gives the exact read line:
 `git fetch origin ccr-44890de1-9ymp4v && git show origin/ccr-44890de1-9ymp4v:<path>`. KIT-W3a-i could not find two-hour-level.md on any branch
-it fetched and worked from the packet's summary instead.
+it fetched and worked from the packet's summary instead. ENG-LURE-d could not find 3-3's design (beat 6, the bait) because it lives on
+origin/t-design-33-35 only: the same miss, a design branch. Before dispatch the lead runs `git branch -r --contains` / ls-tree for every
+file a packet cites and writes the read line for any that is not on the member's base.
 
 ## Every packet says: messages to the lead go to session_id '@parent' (the lead's miss 11-28)
 A member that looks up the lead's id in a lead.md can read a stale one (old lead branches still name an old session) and send its
