@@ -369,6 +369,9 @@ export interface FirstTimer {
   noRootWait?: boolean;
   /** the dark stop's turn to face the rim REMOVED (darkBots.test's give-up toy only): he stands the way he was facing (glowWait) */
   noGlowTurn?: boolean;
+  /** (plant) the give-up taken on a light that has WOKEN as well (the old reading, R-165.601's give-ups): he waits out GLOW_GIVEUP s from
+   *  the stop's start even when the light woke inside them and is lit DARK_AHEAD + stopReact a moment later */
+  noWokeWait?: boolean;
   /** the dark stop's turn pressed at the rim's very edge again (darkBots.test's turn-room toy only): no step back first (glowWait) */
   noTurnRoom?: boolean;
   /** a seam he walks over read as a way down again (darkBots.test's seam toy only): downEnd steers him at a way-on point under a gap
@@ -3676,7 +3679,11 @@ export class FirstTimerRun {
       if (held(rim) && !this.glowGo(rim, ahead + this.who.stopReact)) {
         // (a clocked light comes on by itself: he waits for it, however long (its light off, he waits forever: a stage RED, never a blind
         //  drop); the give-up is a sleeping light's)
-        if (rim.light!.clock || e.gameTime - since <= GLOW_GIVEUP) {
+        // (a light that has WOKEN is waited for until it has been lit his lead (glowGo), never given up: the give-up is for a light that
+        //  never wakes. A stop that must step back and turn first (a run-off rim landed on facing away) wakes it 2.1-2.3 s in, lit enough
+        //  ~4.3 s in, and the 4 s give-up fired 0.3 s before it on 3 child Easy rolls of 3-1 x40: R-165.601, ENG-DARKW box 6)
+        const woke = !this.who.noWokeWait && rim.light!.id !== undefined && e.glowWake.has(rim.light!.id);
+        if (rim.light!.clock || woke || e.gameTime - since <= GLOW_GIVEUP) {
           if (p.facing !== rim.dir && stop.turn !== 2 && !this.who.noGlowTurn) {
             // (never a turn press within its own slide of the edge: he steps back from the rim first (no further than the piece's
             //  middle), stands still, then turns: the press that turns him also moves him)
