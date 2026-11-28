@@ -9,15 +9,12 @@
  *   - one ring per call: rung again while its call is out the stone hums and makes no sound; once the animal is back, it rings again.
  */
 import '../../headlessDom.ts';
-import { readied, readyDraft } from '../../../../tools/engine/draft.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { generateAllLevels } from '../../worldsData.ts';
-import { buildGen2Stage, keptFoes } from '../pipeline.ts';
+import { keptFoes } from '../pipeline.ts';
 import { LISTED } from '../listed.ts';
 import { packPlan, plantSeedList } from '../seedList.ts';
-import { soundSocket } from '../soundLay.ts';
-import { callFaults, lureSocket } from '../lureLay.ts';
+import { callFaults } from '../lureLay.ts';
 import { RealPlay } from '../../realPlay.ts';
 import { setDifficulty } from '../../difficulty.ts';
 import { castDef } from '../../predators/registry.ts';
@@ -27,64 +24,9 @@ import { zoneEffect, type Zone } from '../../zones.ts';
 import type { CastPlay } from '../../castPlay.ts';
 import type { LurePost } from '../../predators/lure.ts';
 import type { SoundPost } from '../../castPlay.types.ts';
-import type { CreatureDef, SectionTemplate, WorldKit } from '../types.ts';
-import type { Enemy, LevelConfig, Platform } from '../../types.ts';
-import { W3_CAST } from './w3.ts';
+import type { Enemy, Platform } from '../../types.ts';
 
-const DRAFT = '3-1';
-if (readied !== DRAFT) readyDraft(DRAFT);
-const cfg: LevelConfig = { ...generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, unlocked: true };
-const realKit = LISTED[DRAFT].kit;
-const W3_OCELOT = W3_CAST.find((c) => c.enemy === 'ocelot')!;
-/** the toy floor (one storey of the draft holds it) and the ocelot's lay cost (w3Noise.test.ts TOY_THREAT: 3-1's budget is under 3) */
-const TOY_W = 1000;
-const TOY_THREAT = 1;
-/** the patch's clock: 3-3.md's teach patch (6.4 s, the cloud out 2.6 s) */
-const PATCH = { period: 6.4, warn: 1.0, active: 2.6 } as const;
-
-const section: SectionTemplate = {
-  id: 'w3-lure-toy', name: 'a call toy', archetypes: 'any', phases: ['ten', 'ketsu'], difficulty: 2, maxPerStage: 1, mirrorable: false,
-  pieces: [{ key: 'floor', shape: 'bank', w: [TOY_W, TOY_W], place: { kind: 'start' }, main: true }],
-  sockets: [
-    soundSocket('stone', 'floor', [0.22, 0.22]),
-    lureSocket('patch', 'floor', [0.3, 0.3], 'spore'),
-    { id: 'prowler', role: 'enemy', on: 'floor', t: [0.62, 0.62], maxThreat: TOY_THREAT, chance: 1 },
-  ],
-  zones: [{ kind: 'spore', on: 'floor', ...PATCH, span: [0.1, 0.4] }],
-  entry: { piece: 'floor', kind: 'ground' }, exit: { piece: 'floor', kind: 'ground' }, exitDy: 0,
-};
-const kitOf = (): WorldKit => {
-  const k = realKit();
-  const ocelot: CreatureDef = { ...W3_OCELOT, threat: TOY_THREAT };
-  return {
-    ...k,
-    spawn: (e, c, out) => {
-      k.spawn?.(e, c, out);
-      const cast = (out.proto.cast ??= { kinds: [], traps: [] });
-      if (!cast.kinds.includes(e.type)) cast.kinds.push(e.type);
-    },
-    manifest: { ...k.manifest, creatures: [ocelot, ...k.manifest.creatures.filter((c) => c.enemy !== 'ocelot')], sections: [...k.manifest.sections, section] },
-  };
-};
-const onFloor = (platforms: readonly Platform[], x: number, y: number) => platforms.find((p) => p.x <= x && p.x + p.width >= x && Math.abs(p.y - y) < 3 && p.width >= TOY_W);
-
-let made: { st: ReturnType<typeof buildGen2Stage>; kit: WorldKit; seed: number } | null = null;
-/** the first clean roll (seeds 1-40, Normal) that lays the toy: stone, patch and ocelot on one floor, the stone and patch on its round */
-function built() {
-  if (made) return made;
-  const kit = kitOf();
-  for (let seed = 1; seed <= 40; seed++) {
-    const st = buildGen2Stage({ config: cfg, kit, seed, difficulty: 'normal' });
-    if (st.gen2.errors?.length) continue;
-    const stone = st.proto?.cast?.sounds?.[0];
-    const patch = st.proto?.cast?.lures?.[0];
-    const e = st.enemies.find((q) => q.type === 'ocelot' && onFloor(st.platforms, q.x, q.y + (W3_OCELOT.footY ?? 0)));
-    if (!stone || !patch || !e) continue;
-    const round = (x: number) => x >= e.patrolMinX && x <= e.patrolMaxX;
-    if (round(stone.x) && round(patch.x) && onFloor(st.platforms, stone.x, stone.y)) return (made = { st, kit, seed });
-  }
-  throw new Error(`no roll of ${DRAFT}'s draft lays the call toy`);
-}
+import { built, cfg, DRAFT, kitOf, onFloor, PATCH, TOY_THREAT, TOY_W, W3_OCELOT } from '../lureHarness.ts';
 
 const teleported = (cast: CastPlay) => { (cast as unknown as { fall: FallState }).fall = newFall(); };
 interface Played { sim: RealPlay; e: Enemy; cast: CastPlay; stone: SoundPost; patch: LurePost; zones: readonly Zone[]; floor: Platform }

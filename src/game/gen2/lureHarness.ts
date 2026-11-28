@@ -1,0 +1,71 @@
+/**
+ * THE CALL's toy (ENG-LURE, R-165.502), shared by w3Lure.test.ts and the bot toys that play it: one chime stone, one spore patch and one
+ * ocelot laid by gen2 from World 3's OWN rows on 3-1's DRAFT row (World 3's own kit), with ONE test-only section added to the row's pool
+ * here only. Lifted out of w3Lure.test.ts unchanged (box 2), as rootHarness.ts is for the root toy.
+ */
+import '../headlessDom.ts';
+import { readied, readyDraft } from '../../../tools/engine/draft.ts';
+import { generateAllLevels } from '../worldsData.ts';
+import { buildGen2Stage } from './pipeline.ts';
+import { LISTED } from './listed.ts';
+import { soundSocket } from './soundLay.ts';
+import { lureSocket } from './lureLay.ts';
+import type { CreatureDef, SectionTemplate, WorldKit } from './types.ts';
+import type { LevelConfig, Platform } from '../types.ts';
+import { W3_CAST } from './worlds/w3.ts';
+
+export const DRAFT = '3-1';
+if (readied !== DRAFT) readyDraft(DRAFT);
+export const cfg: LevelConfig = { ...generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, unlocked: true };
+export const realKit = LISTED[DRAFT].kit;
+export const W3_OCELOT = W3_CAST.find((c) => c.enemy === 'ocelot')!;
+/** the toy floor (one storey of the draft holds it) and the ocelot's lay cost (w3Noise.test.ts TOY_THREAT: 3-1's budget is under 3) */
+export const TOY_W = 1000;
+export const TOY_THREAT = 1;
+/** the patch's clock: 3-3.md's teach patch (6.4 s, the cloud out 2.6 s) */
+export const PATCH = { period: 6.4, warn: 1.0, active: 2.6 } as const;
+
+export const section: SectionTemplate = {
+  id: 'w3-lure-toy', name: 'a call toy', archetypes: 'any', phases: ['ten', 'ketsu'], difficulty: 2, maxPerStage: 1, mirrorable: false,
+  pieces: [{ key: 'floor', shape: 'bank', w: [TOY_W, TOY_W], place: { kind: 'start' }, main: true }],
+  sockets: [
+    soundSocket('stone', 'floor', [0.22, 0.22]),
+    lureSocket('patch', 'floor', [0.3, 0.3], 'spore'),
+    { id: 'prowler', role: 'enemy', on: 'floor', t: [0.62, 0.62], maxThreat: TOY_THREAT, chance: 1 },
+  ],
+  zones: [{ kind: 'spore', on: 'floor', ...PATCH, span: [0.1, 0.4] }],
+  entry: { piece: 'floor', kind: 'ground' }, exit: { piece: 'floor', kind: 'ground' }, exitDy: 0,
+};
+export const kitOf = (): WorldKit => {
+  const k = realKit();
+  const ocelot: CreatureDef = { ...W3_OCELOT, threat: TOY_THREAT };
+  return {
+    ...k,
+    spawn: (e, c, out) => {
+      k.spawn?.(e, c, out);
+      const cast = (out.proto.cast ??= { kinds: [], traps: [] });
+      if (!cast.kinds.includes(e.type)) cast.kinds.push(e.type);
+    },
+    manifest: { ...k.manifest, creatures: [ocelot, ...k.manifest.creatures.filter((c) => c.enemy !== 'ocelot')], sections: [...k.manifest.sections, section] },
+  };
+};
+export const onFloor = (platforms: readonly Platform[], x: number, y: number) => platforms.find((p) => p.x <= x && p.x + p.width >= x && Math.abs(p.y - y) < 3 && p.width >= TOY_W);
+
+let made: { st: ReturnType<typeof buildGen2Stage>; kit: WorldKit; seed: number } | null = null;
+/** the first clean roll (seeds 1-40, Normal) that lays the toy: stone, patch and ocelot on one floor, the stone and patch on its round */
+export function built() {
+  if (made) return made;
+  const kit = kitOf();
+  for (let seed = 1; seed <= 40; seed++) {
+    const st = buildGen2Stage({ config: cfg, kit, seed, difficulty: 'normal' });
+    if (st.gen2.errors?.length) continue;
+    const stone = st.proto?.cast?.sounds?.[0];
+    const patch = st.proto?.cast?.lures?.[0];
+    const e = st.enemies.find((q) => q.type === 'ocelot' && onFloor(st.platforms, q.x, q.y + (W3_OCELOT.footY ?? 0)));
+    if (!stone || !patch || !e) continue;
+    const round = (x: number) => x >= e.patrolMinX && x <= e.patrolMaxX;
+    if (round(stone.x) && round(patch.x) && onFloor(st.platforms, stone.x, stone.y)) return (made = { st, kit, seed });
+  }
+  throw new Error(`no roll of ${DRAFT}'s draft lays the call toy`);
+}
+

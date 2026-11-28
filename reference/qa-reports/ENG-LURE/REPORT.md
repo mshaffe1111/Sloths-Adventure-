@@ -12,8 +12,9 @@ past f7e76b765 (the tower guarantee), merge it by hash and name every conflict. 
    back on its round, then go. bait-and-climb: the same ring, then up the climb while the called animal is off its round. Toy FIRST on
    beat 8's slow patch (8.4/2.0) on w3Lure.test.ts's roll (its PATCH constant is the 6.4/2.6 teach patch; add a second clock), with the
    plant 'skill off -> the clear count misses' RED before the skill. THE PATTERN to copy: src/game/gen2/rootBots.test.ts with
-   rootHarness.ts (ENG-ROOT): move w3Lure.test.ts's toy (kitOf, built(), DRAFT 3-1) into a `lureHarness.ts` both tests import, then a
-   `lureBots.test.ts` plays `firstTimer(FT_ADULT ...)` and the child/kid tiers on it through withTestStage + plantSeedList +
+   rootHarness.ts (ENG-ROOT). DONE in box 2: w3Lure.test.ts's toy is lifted unchanged into src/game/gen2/lureHarness.ts (DRAFT, cfg,
+   kitOf, section, PATCH, TOY_W, TOY_THREAT, W3_OCELOT, onFloor, built(); exempt from generality as a *Harness.ts; w3Lure 6/6 on it,
+   ciTests 4/4). Next: a `lureBots.test.ts` plays `firstTimer(FT_ADULT ...)` and the child/kid tiers on it through withTestStage + plantSeedList +
    withFixtureConfig exactly as rootBots.test.ts's play() does (every frame recorded; the plant is a SKILLS flag off). Add the new test
    file to a workflow (src/game/ciTests.test.ts fails on a test file no workflow runs).
 2. Stills (item 5): tools/art/kitaudit/shoot.mjs loads LISTED stages by id only and cannot load the test-only toy. Write a small
