@@ -14,8 +14,10 @@ Started 11:55 AM ET Sat 11-28 (`TZ=America/New_York date`); branch t-eng-catch-t
    - **5/6 GREEN**: tests 725, pass 725, fail 0, cancelled 0 (238.7 s). shard-5-of-6.txt
    - **6/6 GREEN**: tests 621, pass 619, fail 0, cancelled 0, todo 2 (792.5 s). shard-6-of-6.txt. The two `not ok` are marked `# TODO`
      (R-165.312 w1Arc19.test.ts:191, the flag placer; 4-3 real-engine pickup). src/game/w1Overhang.test.ts alone ran about 8 min of it.
-2. CI tool line (gates.yml:157 word for word): started 12:20 PM ET, inside the box. Result: see below / ci-tool-line.txt.
-3. tierBots: not started inside the box (see EXACT NEXT STEP).
+2. CI tool line (gates.yml:157 word for word): started 12:20 PM ET inside the box, ended 12:25 PM ET. **GREEN**: tests 355, pass 354,
+   fail 0, cancelled 0, todo 1 (296.9 s). The one `not ok` is marked `# TODO` (chase bots, OPEN: the CHILD bot on Normal reaches the fork
+   on 2 or more of 3 seeds, measured 1 of 3, ENG-B4). ci-tool-line.txt
+3. tierBots: started 12:25 PM ET on the lead's word (past the box); result below / tierBots.txt.
 
 ## EXACT NEXT STEP
 (written 12:21 PM ET Sat 11-28, by `TZ=America/New_York date`)
