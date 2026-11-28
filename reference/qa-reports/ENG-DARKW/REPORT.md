@@ -5,7 +5,7 @@ LANDING (step 1): the relay is IN (the lead: TAIL-DARKW-a/b on f6c18672 all gree
 -b 67af91a1). WAIT for the lead's LURE hash (it lands first); then `git fetch origin t-eng-w3`, merge that tip BY HASH into
 t-eng-darkw-land (a3abcf27), freeze, tsc + the files either side changed and their importers, ff t-eng-w3, ls-remote equal, hash to '@parent'.
 R-165.603 (step 2) on t-eng-dark603-wip 329b1672 (= ddda74df + 3 comment lines naming glowBox, not glowZone): RUNNING in this container,
-all on the frozen /home/user/wt/d603f (ddda74df; chattr): (1) castBots 3-1 x40 on the draft's src (GEN2_DRAFT=3-1, frozen
+all on the frozen /home/user/wt/d603f (ddda74df; chattr): (1) DONE (below): castBots 3-1 x40 on the draft's src (GEN2_DRAFT=3-1, frozen
 /home/user/wt/d603 355e520b, same src as ddda74df bar tests): /tmp/claude-0/-home-user-Sloths-Adventure-/2cf7b722-5c01-5c4c-aa11-8fba946b879d/scratchpad/sum-fix-355e520b.txt + rows-fix-355e520b.jsonl; base = box2/rows-fix-
 b330944f.jsonl (b330944f..f6c18672 changes only tests and the test-only darkHarness.ts). Diff the rows by key; trace every moved row (expect dark
 waits only: one dark over touching bricks wakes fewer lights). (2) whole dark + darkBots + darkHarness: /tmp/claude-0/-home-user-Sloths-Adventure-/2cf7b722-5c01-5c4c-aa11-8fba946b879d/scratchpad/d603-dark-ddda74df.txt
@@ -30,6 +30,13 @@ hash to the lead for tails, land on relay (after ours). Then R-165.597 + R-165.6
   unchanged, R-165.607's guard. 'gained verdicts' is lockall.ts:29's absolute list, no diff.
 - Base x40 both: the REAL draft equals the toy: 968 darks, 307 touching pairs, the three verdicts 0 red (box4/verd-x40.txt). Box 3's
   'the stage table's have none' means the LISTED table (the lock's); 3-1's gen2 draft has them too.
+- castBots 3-1 x40 (GEN2_DRAFT=3-1) draft 355e520b vs base b330944f, 200 common keys (box4/cast-diff.txt, rows-fix-355e520b.jsonl.gz;
+  the fix run also has 160 keys the base lacks): shrine 200/200 both; pass 38 -> 43; rescues 319 -> 303; unlit rows 1 -> 0, nothing new unlit.
+  185 rows moved (dark waits: 307 touching pairs over 80 rolls become single darks); the ~20 pass flips NOT yet traced row by row: next box.
+  middle Easy 13 (R-165.597's traced double) is no longer unlit on the fix: its run moved, R-165.597 is NOT fixed: re-find its case on
+  the R-165.603 head before planting.
+- ORDER CHANGE (the lead, after the relay): the LANDER lands the lure AND the tower (A) back to back; we land after both, on the tip
+  hash the lead sends (so a3abcf27's tower merge is redone on that tip).
 ## Learned (box 4): a plant that needs a long natural run to reach its spot breaks on any change upstream; stand the bot at the spot (the
    base's own arrival point) and keep the walked run in the GREEN. An x40 verdict script over 80 rolls takes about 10 min per tree with
    two heavy runs going: count it as heavy. Lessons: LAWS 3, 5, 22 (no rule loosened: each pin moved to the same case without the seam); D57, D59.

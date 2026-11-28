@@ -1,0 +1,6 @@
+common 200 fix-only keys 160
+pass base 38 fix 43
+shrine base 200 fix 200
+unlit rows base [('middle', 'easy', 13)] fix []
+rescues base 319 fix 303
+pass flips [(('child', 'easy', 9), False, True), (('child', 'easy', 23), False, True), (('child', 'easy', 26), False, True), (('child', 'easy', 28), False, True), (('child', 'easy', 32), True, False), (('child', 'easy', 33), True, False), (('child', 'normal', 10), False, True), (('child', 'normal', 13), True, False), (('child', 'normal', 40), False, True), (('expert', 'normal', 13), True, False), (('expert', 'normal', 18), True, False), (('expert', 'normal', 38), False, True), (('expert', 'normal', 40), False, True), (('middle', 'easy', 12), False, True), (('middle', 'easy', 28), True, False), (('middle', 'normal', 13), False, True), (('middle', 'normal', 21), False, True)]
