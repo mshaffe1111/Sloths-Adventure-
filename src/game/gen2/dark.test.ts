@@ -460,3 +460,39 @@ test("RimWatch without the put-back (the old watch): the same put across the rim
   assert.equal(c.length, 1, 'the old watch counted the put-back as a crossing');
   assert.deepEqual(litAhead(c, 'normal').length, 1, "'lit 1 s ahead' named it");
 });
+
+/** R-165.603 (the lead, ENG-DARKW box 3): a descent laid as BRICKS, each section with its own darkEnds, so its dark comes in boxes that
+ *  touch or overlap. Hand-built: an entry floor in the light, then three pieces stepping down (each starts under the one above's end,
+ *  so a step off lands on it), the first in brick 1's box, the other two in brick 2's; the boxes touch at brick 1's far end (`touch`)
+ *  or stand 10 px apart; both laid by the brick's own emitters (DARK_EMIT) on ONE sink, in order */
+function bricks(touch: boolean) {
+  const piece = (id: number, x: number, y: number, width: number) => ({ id, x, y, width, height: 40, type: 'solid' }) as unknown as Platform;
+  const entry = piece(1, 0, 1000, 400), p1 = piece(2, 360, 1100, 400), p2 = piece(3, 740, 1250, 400), p3 = piece(4, 1120, 1400, 420);
+  const out = { platforms: [entry, p1, p2, p3], zones: [] as Zone[], extras: {}, enemies: [], collectibles: [], proto: {} } as unknown as StageSink;
+  const at = (x: number, y: number) => ({ x, y }) as never;
+  DARK_EMIT.darkFrom(at(420, 1100), undefined as never, out);
+  DARK_EMIT.darkToGlow(at(touch ? 790 : 780, 1100), undefined as never, out);
+  DARK_EMIT.darkFrom(at(touch ? 790 : 800, 1250), undefined as never, out);
+  DARK_EMIT.darkToGlow(at(1560, 1400), undefined as never, out);
+  const darks = out.zones.filter((z) => z.kind === 'dark');
+  const lights = darks.flatMap((z) => z.lights ?? []);
+  const over = (q: Platform) => lights.filter((l) => l.x >= q.x && l.x <= q.x + q.width);
+  // (the mouth: the step off the entry floor lands on p1, so the light over p1's step-off landing (on p2) is lit; deep: the light over
+  //  p3, where a step off p2's far rim comes down, inside the descent: a stop on p2 wakes it)
+  return { darks, mouth: over(p2), deep: over(p3) };
+}
+
+test("a dark laid in touching bricks is ONE dark: only the true cave mouth is lit; the landing past the second brick's first piece sleeps until a stop wakes it, and the one zone covers both bricks (R-165.603, RED on f6c18672)", () => {
+  const { darks, mouth, deep } = bricks(true);
+  assert.ok(mouth.length >= 1 && mouth.every((l) => !l.sleep), `the cave mouth is lit (${JSON.stringify(mouth)})`);
+  assert.ok(deep.length >= 1, 'a light over the deepest landing');
+  assert.ok(deep.every((l) => l.sleep), `the deep landing's light sleeps: the second brick is no cave mouth (${JSON.stringify(deep)})`);
+  assert.equal(darks.length, 1, `one dark zone for the touching bricks (${darks.map((z) => `${z.x0}-${z.x1}`).join(', ')})`);
+  assert.ok(darks[0].x0 <= 420 && darks[0].x1 >= 1560, `the zone covers both bricks (${darks[0].x0}-${darks[0].x1})`);
+});
+
+test("bricks apart stay two darks (the control): 10 px of light between them, the second brick's first piece is reached from outside it, its own cave mouth, lit (GREEN on f6c18672)", () => {
+  const { darks, mouth, deep } = bricks(false);
+  assert.equal(darks.length, 2, 'two darks');
+  assert.ok(mouth.every((l) => !l.sleep) && deep.length >= 1 && deep.every((l) => !l.sleep), `both mouths lit (${JSON.stringify({ mouth, deep })})`);
+});
