@@ -7,15 +7,15 @@ tierBots on a frozen tree of it (box3/*-f6c18672.txt: rolled tool line 354/354 +
 moved to ae212a7f (tower.ts + tower.test.ts only, no file of ours): merged BY HASH into d899db60 = t-eng-darkw-land a3abcf27 (safe-keep,
 not t-eng-w3); tsc 0 on it; the 8 tower-importing test files + dark, darkBots, darkHarness, dotTips, playerText 271/271
 (box3/land-tests-a3abcf27.txt). On the lead's relay: ff t-eng-w3 to a3abcf27 (or re-merge a newer tip by hash), ls-remote equal, hash to '@parent'.
-THEN (the lead's queue change) R-165.603 FIRST, before R-165.597/.601. Toy + DRAFT fix on its own branch (never the frozen one):
-t-eng-dark603-wip 355e520b (toy 051dc483 (dark.test.ts 'a dark laid in touching bricks is ONE dark', RED on f6c18672: brick 2's deep landing light
-wakes, its first piece read as a cave mouth (box3: r603-red); the bricks-apart control GREEN; draft layGlow/glowBox: toy GREEN, tsc 0, generality PASS, NOT gated). Was: each brick's darkEnds (darkEnd
-dark.ts:316 -> glowZone :269) pushes its own zone; entryPieces (:230) and awakeLights (:249) read that one box. The draft: when a new
-glow box touches or overlaps a dark already in out.zones (transitively), lay ONE zone over the union box (x0/x1/top/bottom the min/max:
-a zig-zag tower's full extent) AGAIN with glowZone's own pass (the probe finds every rim in the union, so no rim between bricks lacks a
-light; then awakeLights on the union: only the true mouth wakes) and drop the parts. Firefly darks (World 6, 8): the lead to say if
-they merge too. Then the verdicts (darkGaps, darkFlags, darkLandings) on 3-1 x40 both, lock (expected: only stages laid in touching
-bricks: on f6c18672 NO stage has touching darks (box3/touching-darks, 4 layouts x both): expect 102/102; trace any move), castBots 3-1 x40, and the kit merged (t-kit-w3a boxl/dark-draft.diff).
+THEN (the lead's queue change) R-165.603 FIRST, before R-165.597/.601, on its own branch t-eng-dark603-wip 355e520b (never the frozen
+one). Toy 051dc483 (dark.test.ts 'a dark laid in touching bricks is ONE dark'): RED on f6c18672 (brick 2's deep landing light wakes, its
+first piece read as a cave mouth: box3/r603-red), the bricks-apart control GREEN. Draft 355e520b (layGlow/glowBox: the glow darks a new
+box touches, transitively, laid again as ONE zone over their union by glowZone's own pass, then awakeLights on it): toy GREEN, tsc 0,
+generality PASS, NOT gated. ITS MERGE POINT IS WRONG: it merges at emit time, but a leg laid left mirrors its own zones by the mark
+(pipeline.ts:2682 mark.z, :2759 reflectLeg zones.slice(mark.z)), so a merged zone holding earlier legs would be mirrored: move the
+merge to ONE pass after every leg is laid and reflected, before anything reads zones. Firefly darks (World 6, 8): asked the lead. Then
+the verdicts (darkGaps, darkFlags, darkLandings) 3-1 x40 both, lock (on f6c18672 NO stage has touching darks, box3/touching-darks:
+expect 102/102; trace any move), castBots 3-1 x40, and the kit merged (t-kit-w3a boxl/dark-draft.diff).
 Then R-165.597 + R-165.601, one change, each planted. R-165.597 traced (box3/trace-middle-easy-13-714cd5cc.txt, GEN2_DRAFT=3-1 castBots
 middle Easy 13): a double pressed from x 278 toward the rim at x 70 (left end of 70-516, y 3975): 208 px out, past GLOW_JUMP 200; hold
 0.85, d2 0.48, second press made; down at x 20, y 4256, over the rim at 79.77 s dark. Box 1's plan (REPORT at e4aaf124, step 4) holds, with:
@@ -49,7 +49,7 @@ height + 4, or landing neither back on it nor on higher ground.
 ## Learned (box 3, Sat 11-28 2:56 PM ET): a summary line is read in its tool before it is trusted either way (lockall's 'gained' is an absolute
    list, lockall.ts:29); castBots runs the hand-built 3-1 unless GEN2_DRAFT=3-1 (my first trace was the wrong stage); a shallow clone
    fails roadmapcheck/timecheck (unshallow, 2 min); the next change's RED toy lives on a sibling branch, so the freeze's tip stays
-   landable. Lessons: LAWS 3, 5; D30, D36, D57, D59.
+   landable; a lay that edits an EARLIER section's output is checked against the leg marks first (pipeline.ts:2682, :2759). Lessons: LAWS 3, 5; D30, D36, D57, D59.
 ## Learned (box 2): push a run's output the moment it lands (box 1's base suite FINISHED green in its own container, 0 fail: proof/base-suite-s{1,2,3}-44e0bbbdb.txt, 9bca69d5; the 'died' line was wrong). A
    toy's freeze is proved on the merge it guards, not by a self-test on the base. Lessons: LAWS 3, 5; D19 (RealPlay, the engine's own path); D50; D57; D59; D40 (the pins moved
    to a toy, not re-recorded).
