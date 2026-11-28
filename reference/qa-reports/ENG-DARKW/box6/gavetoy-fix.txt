@@ -1,0 +1,10 @@
+toy child easy 23: end shrine t 245.4 rescues 0 gaveUp ["the rim at x 876, y 5509 at 123.73 s"] unlit []
+toy child easy 24: end shrine t 294.1 rescues 1 gaveUp ["the rim at x 208, y 9805 at 249.67 s"] unlit []
+toy child easy 57: end shrine t 278.3 rescues 3 gaveUp ["the rim at x 210, y 9244 at 206.07 s"] unlit []
+toy child easy 1: end shrine t 251.5 rescues 1 gaveUp [] unlit []
+toy child easy 2: end shrine t 328.4 rescues 4 gaveUp [] unlit []
+toy child easy 3: end shrine t 304.5 rescues 2 gaveUp [] unlit []
+toy child easy 4: end shrine t 294.9 rescues 2 gaveUp [] unlit []
+toy child easy 5: end shrine t 275 rescues 2 gaveUp [] unlit []
+toy child easy 6: end shrine t 272.8 rescues 3 gaveUp [] unlit []
+EXIT 0
