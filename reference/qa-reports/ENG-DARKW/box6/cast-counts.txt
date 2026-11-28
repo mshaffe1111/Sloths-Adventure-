@@ -1,0 +1,2 @@
+rows-329b1672.jsonl rows 360 pass 58 shrine 360 rescues 737 unlit 0 gaveUp 2
+rows-fix.jsonl rows 360 pass 58 shrine 360 rescues 737 unlit 0 gaveUp 0

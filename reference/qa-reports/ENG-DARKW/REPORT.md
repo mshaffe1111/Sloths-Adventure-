@@ -1,60 +1,44 @@
-# ENG-DARKW (R-165.597, R-165.598, 3-1's dark words): box 3
+# ENG-DARKW (R-165.597, R-165.601; for 3-1 READY R6): box 7, branch t-eng-dark597b-wip (R-165.597) from 535f304d; 601 on t-eng-dark597
 
-## EXACT NEXT STEP (stamped Sat 11-28 2:56 PM ET by `TZ=America/New_York date`; box 3)
-FROZEN: the words + R-165.598 + the dark's toy harness, ONE head: t-eng-darkw-wip f6c18672 (src = d32ab75b's; only reference/
-commits after it). Base t-eng-w3 dcccd1641 (already in it). Hash sent to '@parent'; the lead runs the shard tails, box 3 the CI 'rolled' line +
-tierBots on a frozen tree of it. On the lead's relay: land on t-eng-w3 BY HASH, ls-remote equal, hash to '@parent'.
-THEN (the lead's queue change) R-165.603 FIRST, before R-165.597/.601. Its planted toy is BUILT, on its own branch (never on the frozen one):
-t-eng-dark603-wip 051dc483 (dark.test.ts 'a dark laid in touching bricks is ONE dark', RED on f6c18672: brick 2's deep landing light
-wakes, its first piece read as a cave mouth (box3: r603-red); the bricks-apart control GREEN). Today each brick's darkEnds (darkEnd
-dark.ts:316 -> glowZone :269) pushes its own zone; entryPieces (:230) and awakeLights (:249) read that one box. Plan (box 3): when a new
-glow box touches or overlaps a dark already in out.zones (transitively), lay ONE zone over the union box (x0/x1/top/bottom the min/max:
-a zig-zag tower's full extent) AGAIN with glowZone's own pass (the probe finds every rim in the union, so no rim between bricks lacks a
-light; then awakeLights on the union: only the true mouth wakes) and drop the parts. Firefly darks (World 6, 8): the lead to say if
-they merge too. Then the verdicts (darkGaps, darkFlags, darkLandings) on 3-1 x40 both, lock (expected: only stages laid in touching
-bricks, the kit names 3-2, 3-6, 3-9, 6-6, W8: trace each moved one), castBots 3-1 x40, and the kit merged (t-kit-w3a boxl/dark-draft.diff).
-Then R-165.597 + R-165.601, one change, each planted. R-165.597 traced (box3/trace-middle-easy-13-714cd5cc.txt, GEN2_DRAFT=3-1 castBots
-middle Easy 13): a double pressed from x 278 toward the rim at x 70 (left end of 70-516, y 3975): 208 px out, past GLOW_JUMP 200; hold
-0.85, d2 0.48, second press made; down at x 20, y 4256, over the rim at 79.77 s dark. Box 1's plan (REPORT at e4aaf124, step 4) holds, with:
-(a) the check AFTER startJump's draws (hold, dblShare, d2, upOnly: firsttimer.ts:4524-4545) so an unheld jump's stream is bit for bit
-the same; restore climbJump/climbToX/edge/lateArmed/wheelHop on a hold (glowJump returns before them); (b) the second press's hold is
-drawn at the press (:2829 flickHold: tier [DT, 1.5], else [2*DT, 0.45]) and a non-tier double's dblAt at the jump (:4552): fly both
-ends of each; (c) the engine's own factors: first vy -PHYS.jumpV * drowsyJump * dragJump (engine.ts:7365), second as :2681; (d) a snap
-or bonk hop is a single tap (:4549-4552); (e) going over as RimWatch.step (dark.ts:594-628): past the piece's end, then below its
-height + 4, or landing neither back on it nor on higher ground.
-## Done-items (box 3)
-- Box 2's runs read and checked, not re-run (step 1): castBots rows diffed by key myself (200/200; middle Normal 30's dark.unlit only:
-  the rim x 684 cleared by R-165.598's measure; darkHarness.ts is imported by tests only, so b330944f's runs hold for the head); lock:
-  lockall.ts:29/:53's 'gained' line lists every stage with gen2 verdicts, no diff (the key-set diff is lockall.ts:45-46): 3-1, 3-2
-  proto.hints only; h5 56/56, k5 55/55 (box2/*.txt).
-- Pre-freeze on frozen /home/user/wt/head (714cd5cc, src = this head's): t-eng-w3 = dcccd1641, an ancestor; tsc 0; generalitycheck PASS
-  (68 files, 26 known); the 66 test files importing dotTips, gen2/dark, darkHarness, protoStage or firsttimer (bar dark, darkBots,
-  darkHarness, dotTips: run above): 528 tests, 526 pass, 0 fail, 2 todo (the old 4-3 TODOs), exit 0.
-- Record fix merged by hash: t-eng-darkw-b1rec 9bca69d5 (reference only).
-## Box 2 (condensed; full text at e4aaf124)
-- One line for one lesson (dotTips zoneLineWaits, engine.ts zone loop), the two protoStage "listen" hints removed, darkHarness.ts
-  (onDarkToy: World 3's manifest frozen); every kit-merge red of dark + darkBots wrapped onto the toy at d32ab75b, pins unchanged.
-  Commits 6a644847, 5bfbc051, f8352653, d32ab75b. Checks on b330944f: tsc 0, generality PASS, dotTips 13/13, playerText 77/77.
-## Box 2 runs (finished past the line, recorded here)
-- castBots 3-1 x40 on b330944f (box2/rows-fix-, sum-fix-b330944f.*) vs base dcccd1641: 200/200 keys; ONE row moved, middle Normal 30's
-  dark verdict only (same run: time, crossed 30, climbed 3, every other field equal): its unlit rim x 684 y 10326 at 157.20 s clears by
-  R-165.598's measure. middle Easy 13 still unlit, unchanged (R-165.597's, not in this head). Nothing new unlit.
-- lockall b330944f vs dcccd1641 (box2/lock-check-b330944f.txt): 100/102 same; 3-1, 3-2: proto.hints ONLY (item 2, intended; 'gained
-  verdicts' is lockall.ts:29's unhashed note, no diff). --intended 3-1,3-2 re-run RUNNING.
-- h5: whole dark + darkBots + darkHarness on d32ab75b 56/56; k5: dark + darkBots on d32ab75b + t-kit-w3a 7173810d 55/55 (before the
-  wrap, on 5bfbc051 + e80ca0aa, dark 7 + darkBots 17 red: box2/kit-prewrap-*.txt). Step 1 DONE: every kit-merge red is green on the toy.
-## Polish check: no screen or art changed; Dot's words only. The bubble not shot: the line ORDER is proven in RealPlay instead. Pushback: none on the items. dotTips.test's "the teach not played yet (a later flag)" case stays: zoneLine is unchanged; the wait is
-   its own check. The protoStage hints' dotLinesData rows stay (the kit retires them, t-kit-w3a).
-## Learned (box 3, Sat 11-28 2:56 PM ET): a summary line is read in its tool before it is trusted either way (lockall's 'gained' is an absolute
-   list, lockall.ts:29); castBots runs the hand-built 3-1 unless GEN2_DRAFT=3-1 (my first trace was the wrong stage); a shallow clone
-   fails roadmapcheck/timecheck (unshallow, 2 min); the next change's RED toy lives on a sibling branch, so the freeze's tip stays
-   landable. Lessons: LAWS 3, 5; D30, D36, D57, D59.
-## Learned (box 2): push a run's output the moment it lands (box 1's base suite FINISHED green in its own container, 0 fail: proof/base-suite-s{1,2,3}-44e0bbbdb.txt, 9bca69d5; the 'died' line was wrong). A
-   toy's freeze is proved on the merge it guards, not by a self-test on the base. Lessons: LAWS 3, 5; D19 (RealPlay, the engine's own path); D50; D57; D59; D40 (the pins moved
-   to a toy, not re-recorded).
-## Unresolved: the lock's formal --intended 3-1,3-2 re-run (box 2, lock-check2: its diff is read above); the tails, rolled, tierBots;
-   the landing; R-165.603, R-165.597, R-165.601. engine-core.md not rewritten (with R-165.597).
-## Box 1 (condensed; full text at 6084adca)
-- The words: ZONE_LINE.darkStill = "Too dark? Stand still. The glowworms will wake." (3.dark.fallback); FIRST_OF -> 'dark'; eng.glow.woke
-  removed (39512843f). zoneLine never after the stage's teach played (8475ed985). R-165.598: RimWatch judges by the light he comes down
-  in (4736e246f). Base castBots: cast/*-base-dcccd1641.*. W8 has no darkStill (proof/w8-nodarkstill.txt); kit suggestion: puff FIRST_OF.
+## EXACT NEXT STEP (stamped Sat 11-28 5:13 PM ET by `TZ=America/New_York date`; box 7 at the line)
+STEP 1 (R-165.601 to land) NOT STARTED: no landed hash from the lead in my queue (t-eng-w3 at 47b7953e, the dark words only; 603 not on
+it yet). When it comes: merge it into t-eng-dark597 535f304d BY HASH (no rebase); tsc; generalitycheck; the D168 set vs that hash
+(changed src/tools either side since the merge base + every test that is or imports one, transitively: scratchpad tool d168.cjs, rebuilt
+from this text if lost); frozen; shards; 0 fail (R-165.576's mixer/support.test.ts:27 the one named inherited red); FREEZE (chattr, one
+hash) -> '@parent'. Then t-eng-dark597b = that frozen head + merge t-eng-dark597b-wip by hash; re-run the toy, the dark set and
+castBots x40 base (frozen 601 head) vs fix on that tree; FREEZE as its own head -> '@parent'.
+Fast gates on the wip (5:16 PM ET): timecheck PASS 445 commits 91 stamps; roadmapcheck PASS; knowncheck PASS (box7/time-597.txt, road-597.txt).
+R-165.597 DONE on 535f304d's tree (below): toy RED, fix GREEN, planted; dark set 82/82; castBots x40 360/360 rows identical.
+
+## Done-items (box 7, R-165.597; t-eng-dark597b-wip)
+- Toy (darkBots.test.ts:785 doubleToy, tests :842 GREEN and :850 the plant): box 3's shape hand-built (lipToy's way): a floor 446 px,
+  its LEFT end a dark rim over a landing 281 px below; the rim's light asleep (an id no stage light has), woken when a grounded stop at
+  it is taken; the middle on Easy stood 208 px in (past GLOW_JUMP 200), running at it, his thumb given a double (bot.pending: the press
+  through startJump and all his own draws, never a stub). The plant asserts the press it planted: out 208, kind double, second press made.
+- RED on 535f304d (box7/t597-red-535f304d.txt; pass 1 fail 1 EXIT 1): darkBots.test.ts:845, no stop at the press; unlit "went over the
+  rim at x 20.68, y 580 (left end of 21-467) at 1.30 s with its landing dark (needs 1.6 s)".
+- FIX firsttimer.ts:4634 (startJump, AFTER every draw incl. the jump literal's dblAt: a jump it does not hold is bit for bit as before)
+  -> :3780 jumpOver: glowJump's rims (not runOff, his way, not given up, on his piece, any distance) not lit DARK_AHEAD; the planned
+  flight flown on the engine's own numbers (-PHYS.jumpV x drowsyJump x dragJump, takeOffStep then airStep on his steer, upOnly unsteered,
+  toX steered, the cut PHYS.cutV past the hold; the second press at d2, or past hold + DT and vy > dblAt, at secondJumpV(doubleV x (1 +
+  ASSIST.doubleJump x assistNow) x drowsy x drag), its hold flown at BOTH ends of flickHold's draw); over = RimWatch's (past the end, then
+  below its height + 4 before landing on it or higher ground). Over: his state put back (climbJump .. jump, as at entry), glowStop set
+  as glowJump's, the press not made. Plant noJumpFlight (:404). GREEN pass 2 fail 0 EXIT 0 (box7/t597-fix.txt).
+- Dark set on the fix (dark, darkBots, darkHarness, sporeBots, w3HazardAsks, rootLay, rootRow): tests 82, pass 82, fail 0, EXIT 0
+  (box7/tdark-597.txt; box 6's 80 + the 2 new). tsc EXIT 0 (tsc-597.txt); generalitycheck PASS 68 files, 26 literals, 26 known (gen-597.txt).
+- castBots 3-1 1-40 both settings all five bots (GEN2_DRAFT=3-1, --par 3; box7/cast-597.txt EXIT 0, rows-597.jsonl): rows 360, pass 58,
+  shrine 360, rescues 737, unlit 0, gaveUp 0. vs box 6's rows-fix.jsonl (the 601 head: `git diff df66ff94 535f304d -- src tools` empty):
+  same 360, moved 0 (box7/rowcmp-597.txt). Rule 28: no row moved, nothing to class; R-165.597 has no live case in 3-1 x40 (the lead's read).
+- NOT done in box 7: Step 1 (no hash); 597's re-run on the frozen 601 head (needs Step 1); lock (firsttimer.ts is a bot tool, no stage
+  build reads it: lockall unaffected; tierBots runs on firsttimer and is the lead's tail).
+
+## Learned (box 7)
+- Box 6's toy lesson held: the plant asserts the press it planted (x from the rim, kind, second press), so a RED cannot come from
+  another press. First run showed why: an AIR stop (overStop) is taken after he is over, and a toy that woke the light on ANY stop would
+  have lit his crossing; the toy wakes only a grounded stop.
+- A bot change that holds a press must be checked after every draw and must undo every field the press cleared (one `was` object).
+- Lessons: D15/D19 (generality PASS), D40 (597 on the 601 tree, not the frozen head), D59 (castBots and the dark set waited for),
+  D168 (pending the hash), rule 28 (x40 table, 0 moved).
+
+## Box 6 (full text at 535f304d on t-eng-dark597): R-165.601 both halves RED on 329b1672, GREEN, planted; lock 102/102; dark set 80/80;
+   castBots x40 358/360 identical, the 2 moved the base give-ups (child Easy 23, 24) waited out; gaveUp 2 -> 0.

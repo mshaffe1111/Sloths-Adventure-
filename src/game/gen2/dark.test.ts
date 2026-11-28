@@ -297,7 +297,7 @@ test("'every gap lit 1 s ahead' (litAhead): stood still until the landing woke a
   assert.equal(litAhead(crossings, 'easy').length, 1, 'the same wait is short of Easy\'s 1.6 s');
 });
 
-test("the cave mouth is lit (ruling (ii)): adult Easy roll 30 drops in from OUTSIDE the dark (x 175) onto a piece whose rim light is laid awake: darkLandings GREEN; that entry landing asleep: RED, the drop named", () => onDarkToy(() => {
+test("the cave mouth is lit (ruling (ii)): adult Easy roll 30 drops in from OUTSIDE the dark (x 1015, R-165.603: was x 175, a seam between two touching bricks' boxes) onto a piece whose rim light is laid awake: darkLandings GREEN; that entry landing asleep: RED, the drop named", () => onDarkToy(() => {
   const st = built(30, 'easy');
   assert.deepEqual(darkLandings(st, 'easy'), []);
   const zones: Zone[] = (st.zones ?? []).map((z) => {
@@ -306,7 +306,7 @@ test("the cave mouth is lit (ruling (ii)): adult Easy roll 30 drops in from OUTS
     return { ...z, lights: z.lights.map((l) => (mouth.has(l) ? { ...l, sleep: true } : l)) };
   });
   const red = darkLandings({ ...st, zones }, 'easy');
-  assert.ok(red.some((m) => m.includes('the rim he left outside the dark: the rim at x 175, y 2190')), red.join('; ') || 'nothing named');
+  assert.ok(red.some((m) => m.includes('the rim he left outside the dark: the rim at x 1015, y 580')), red.join('; ') || 'nothing named');
 }));
 
 /** (ENG-DARK box 14) the hop rim's SHAPE: on Normal rolls 1-40 (1-10 until box 18: the going-down lay left no such rim in them), a hop rim in the dark whose step-off piece (the highest under a body's
@@ -413,6 +413,29 @@ test("a wall rim's light hangs no deeper than a stop on the rim reaches (GLOW_RE
   assert.ok(red.some((m) => m.includes(`a sleeping light no stop wakes: ${named(rim)}`)), red.join('; ') || 'nothing named');
 }));
 
+/** R-165.601 (KIT-W3a-l 11-28): darkRims gave each rim the NEAREST light covering its landing, not one its own stop reaches, so a rim
+ *  borrowed a neighbour's light and darkGaps judged it against the wrong one (dark.ts darkRims). The SHAPE toy: deepDrop's 560 px drop
+ *  (its own light hung at the stop's reach, still over the landing), plus a neighbour's sleeping light hung over that landing nearer
+ *  it, past any stop on the rim's piece. Planted: the nearest light taken (the old pick): RED */
+test("R-165.601: a rim takes a light its OWN stop wakes over a neighbour's nearer one: a SHAPE toy, deepDrop's 560 px drop plus a neighbour's sleeping light nearer its landing that no stop on the rim's piece wakes: darkRims gives the rim its own light and darkGaps is GREEN", () => onDarkToy(() => {
+  const d = deepDrop(560, () => 0, null);
+  assert.ok(d, 'a deep drop on a real rim');
+  const { stage, rim } = d;
+  const own = rim.light!;
+  const z = stage.zones.find((q) => q.lights?.includes(own))!;
+  const wakes = (l: { x: number; y: number }) => { for (let x = rim.piece.x + 10; x <= rim.piece.x + rim.piece.width - 10; x += 10) if (glowReaches(l, x, rim.piece.y, rim.dir)) return true; return false; };
+  assert.ok(Math.hypot(own.x - rim.land.x, own.y - rim.land.y) <= own.r && wakes(own), 'its own light covers the landing and a stop on its piece wakes it');
+  // (the neighbour's: over the landing, DARK_ZONE.lightUp up, past the stop's reach (the 560 px drop's landing lies past it))
+  const ids = stage.zones.flatMap((q) => q.lights ?? []).map((l) => l.id ?? 0);
+  const near = { x: rim.land.x, y: rim.land.y - DARK_ZONE.lightUp, r: own.r, sleep: true, id: Math.max(...ids) + 1 };
+  assert.ok(Math.hypot(near.x - rim.land.x, near.y - rim.land.y) < Math.hypot(own.x - rim.land.x, own.y - rim.land.y), 'the neighbour hangs nearer the landing');
+  assert.ok(!wakes(near), 'no stop on the rim\'s piece wakes the neighbour');
+  const two = { platforms: stage.platforms, zones: stage.zones.map((q) => (q === z ? { ...q, lights: [...q.lights!, near] } : q)) };
+  const got = darkRims(two).find((q) => q.piece === rim.piece && q.dir === rim.dir)!;
+  assert.equal(got.light, own, `the rim's light: its own at ${own.x},${own.y}, not the neighbour's at ${near.x},${near.y} (got ${got.light?.x},${got.light?.y})`);
+  assert.deepEqual(darkGaps(two).filter((m) => m.includes(named(rim))), []);
+}));
+
 test("an edge BEHIND a dark-rim drop's landing is no edge he lands toward (the lead's ruling (i)): a SHAPE toy, a deep drop on a real rim whose landing piece ends 60 px behind his touchdown (BEHIND), out of that drop's light: darkLandings GREEN; that edge judged as one he lands toward: RED (the plant)", () => {
   // (ENG-DARK box 13: no real row decides the exemption (probes/behind.mts, rolls 1-12); the lead's ruling (box 14): a hand-built SHAPE
   //  toy on a real rim. The drop is deep (deepDrop: 608 px), so the light over its landing hangs at the stop's reach, out of that edge's reach)
@@ -476,4 +499,40 @@ test("RimWatch without the put-back (the old watch): the same put across the rim
   const c = putAcross(false);
   assert.equal(c.length, 1, 'the old watch counted the put-back as a crossing');
   assert.deepEqual(litAhead(c, 'normal').length, 1, "'lit 1 s ahead' named it");
+});
+
+/** R-165.603 (the lead, ENG-DARKW box 3): a descent laid as BRICKS, each section with its own darkEnds, so its dark comes in boxes that
+ *  touch or overlap. Hand-built: an entry floor in the light, then three pieces stepping down (each starts under the one above's end,
+ *  so a step off lands on it), the first in brick 1's box, the other two in brick 2's; the boxes touch at brick 1's far end (`touch`)
+ *  or stand 10 px apart; both laid by the brick's own emitters (DARK_EMIT) on ONE sink, in order */
+function bricks(touch: boolean) {
+  const piece = (id: number, x: number, y: number, width: number) => ({ id, x, y, width, height: 40, type: 'solid' }) as unknown as Platform;
+  const entry = piece(1, 0, 1000, 400), p1 = piece(2, 360, 1100, 400), p2 = piece(3, 740, 1250, 400), p3 = piece(4, 1120, 1400, 420);
+  const out = { platforms: [entry, p1, p2, p3], zones: [] as Zone[], extras: {}, enemies: [], collectibles: [], proto: {} } as unknown as StageSink;
+  const at = (x: number, y: number) => ({ x, y }) as never;
+  DARK_EMIT.darkFrom(at(420, 1100), undefined as never, out);
+  DARK_EMIT.darkToGlow(at(touch ? 790 : 780, 1100), undefined as never, out);
+  DARK_EMIT.darkFrom(at(touch ? 790 : 800, 1250), undefined as never, out);
+  DARK_EMIT.darkToGlow(at(1560, 1400), undefined as never, out);
+  const darks = out.zones.filter((z) => z.kind === 'dark');
+  const lights = darks.flatMap((z) => z.lights ?? []);
+  const over = (q: Platform) => lights.filter((l) => l.x >= q.x && l.x <= q.x + q.width);
+  // (the mouth: the step off the entry floor lands on p1, so the light over p1's step-off landing (on p2) is lit; deep: the light over
+  //  p3, where a step off p2's far rim comes down, inside the descent: a stop on p2 wakes it)
+  return { darks, mouth: over(p2), deep: over(p3) };
+}
+
+test("a dark laid in touching bricks is ONE dark: only the true cave mouth is lit; the landing past the second brick's first piece sleeps until a stop wakes it, and the one zone covers both bricks (R-165.603, RED on f6c18672)", () => {
+  const { darks, mouth, deep } = bricks(true);
+  assert.ok(mouth.length >= 1 && mouth.every((l) => !l.sleep), `the cave mouth is lit (${JSON.stringify(mouth)})`);
+  assert.ok(deep.length >= 1, 'a light over the deepest landing');
+  assert.ok(deep.every((l) => l.sleep), `the deep landing's light sleeps: the second brick is no cave mouth (${JSON.stringify(deep)})`);
+  assert.equal(darks.length, 1, `one dark zone for the touching bricks (${darks.map((z) => `${z.x0}-${z.x1}`).join(', ')})`);
+  assert.ok(darks[0].x0 <= 420 && darks[0].x1 >= 1560, `the zone covers both bricks (${darks[0].x0}-${darks[0].x1})`);
+});
+
+test("bricks apart stay two darks (the control): 10 px of light between them, the second brick's first piece is reached from outside it, its own cave mouth, lit (GREEN on f6c18672)", () => {
+  const { darks, mouth, deep } = bricks(false);
+  assert.equal(darks.length, 2, 'two darks');
+  assert.ok(mouth.every((l) => !l.sleep) && deep.length >= 1 && deep.every((l) => !l.sleep), `both mouths lit (${JSON.stringify({ mouth, deep })})`);
 });

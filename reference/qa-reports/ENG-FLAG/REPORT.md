@@ -1,49 +1,59 @@
-# ENG-FLAG-b: the glow marker (lane B box 2). Branch t-eng-flag-b, cut from t-eng-w3 47b7953e. Opus 5.5 xhigh
+# ENG-FLAG-c: lane B box 3, the glow marker on t-eng-w3 9c01b3cc (R-165.603 merged by hash). Branch t-eng-flag-b. Opus 5.5 xhigh
 
-## EXACT NEXT STEP (written Sat 11/28 5:26 PM ET, at the box line by `TZ=America/New_York date`)
-NOT FROZEN, NOT LANDED: the bar "flags 0 of 16 on the kit head" is NOT met. On 797fbc25 WITH the marker: 15 flags errors on 11 of 16
-rolls, ONE family, "flags: none before the hard node n11, 13-15k px along the way (within 2400 px)"; n11 is the combine node that is
-'pool short' on 16/16 rolls ("n11 combine: asks 'g': no g section in the pool"). CAUSE UNPROVEN: either the kit's pool-short fill
-lays no flag there (kit's) or a late keep-clear zone (a puff?) takes the flag down at pipeline.ts flagInZone (engine's, box 1
-suggestion 2). NEXT: (1) the lead rules whether n11 is the kit's or the engine's; (2) if engine: probe one refusing roll (seed list in
-r1-797fbc25-marker.txt) with a print at pipeline.ts flagInZone naming each flag taken down near n11 and the zone kind that took it;
-(3) once the gates below finish green: freeze 1958d6e6+reports, '@parent', land on the relay as ruled. Gates still RUNNING at the line
-(lock tip/branch, 3-shard suite, CI tool line, seedlist 1-1): their counts are added below when they finish, or named UNRUN.
+## EXACT NEXT STEP (written Sat 11/28 6:50 PM ET by `TZ=America/New_York date`)
+FROZEN: the marker on t-eng-w3 9c01b3cc = this commit's parent chain (code b814cd99; this commit adds reports only). Every D168 gate
+green (counts below). NEXT: (1) the lead starts the tails on the freeze hash. (2) On their green, LAND: merge the then-tip of t-eng-w3
+by hash (4c7712a9 at the freeze, R-165.601 + R-165.597: dark.ts darkRims; a trial merge here was clean), re-check the files both sides
+changed (dark.test + darkBots on the merge, tsc), fast-forward t-eng-w3, `git ls-remote` equal. (3) Ruling (a) below goes to ENG-DYPX.
+## The lead's ruling (a) (its R-id the lead's): the tower flag placer falls back inside its own check's window. FOR ENG-DYPX, after R-165.609
+CAUSE (n11/probe-n11.txt, on t-kit-w3a 6faf6a11 + the marker + n11/n11-probe.patch): a hard node's flag is placed ONLY in
+[h - before, h - clear] = [h-2400, h-1500] (tower.ts:1479 `bestIn(h - rule.before, h - rule.clear)`), while the check accepts any flag in
+[h-2400, h+150] (tower.ts:1510 `f.s <= h.s + 150 && f.s >= h.s - rule.before`). On 3-1 every clear spot before n11 lies in its last
+1250 px (n10's w3-cap-steps wide pieces: n11 at s 12706, spots at s 11457 / 11848 / 12220 / 12801, none in a keep-clear zone), so
+nothing is picked; the span pass (tower.ts:1483-1494) splits spans over `max` and never aims at a hard node. NOT a late take-down:
+pipeline.ts:3984 took down 0 flags in 644 builds with the marker.
+THE FIX (the rule's numbers unchanged; keep-clear zones still honoured through `blocked`, which builds `cands`):
+1. tower.ts: export one constant for the check's late reach (the literal 150 at :1510), e.g. `HARD_REACH = 150`; :1510 reads it.
+2. tower.ts:1479: `const c = bestIn(h - rule.before, h - rule.clear) ?? bestIn(h - rule.before, h + HARD_REACH);` (the latest clear
+   spot in the check's own window when none stands `clear` ahead; 3-1.md:37 'respawn within ~2 s of the hard part').
+3. WATCH: the min-spacing pass (:1482) may then drop the fallback flag if it stands within `min` (900) of the flag before; prove
+   whether a hard node can lose its only flag that way (toy (d)) before calling it done.
+4. Spread (law 10), the lead to confirm: the RUN placer has the same gap: pipeline.ts:3612-3613 `x = Math.min(sp.x1, sec.x0 - clear)`
+   places only in [x0 - before, x0 - clear], its check pipeline.ts:2071 accepts [x0 - before, x0 + 150]. Same fallback, same constant.
+THE TOY (tower.test.ts, beside :590's towerFlags test: zigzag(12), storeySpots, RULE at :578), red on the base first:
+ (a) spots only inside the last 1500 px before a hard node: towerFlags lays a flag in [h-2400, h+150]; towerFlagBreaches empty.
+ (b) the same with that late spot `blocked`: no flag there (keep-clear honoured), and the breach is named.
+ (c) a spot 1500-2400 ahead AND a late one: the clear-ahead spot is still the one picked (the rule unchanged).
+ (d) a fallback flag within `min` of the flag before: the hard node still has a flag in its window.
+Then the real row: r1count on the kit head + this fix: 'none before the hard node' 0 of 16; plants: each of 1-2 reverted is caught;
+lock vs the tip (towers that move are named, castBots 1-40 on each, D170); the whole suite (D168: tower.ts importers).
+Not the FLAG_FIT fallback (stays parked as R-165.611, t-eng-flag-fallback be52e839).
 
-## What landed on the branch (1958d6e6, the marker only; the FLAG_FIT 91 fallback is NOT here: t-eng-flag-fallback = be52e839)
-- zones.ts: `glow?: true` on Zone (the lead's ruling 1, an Architect-level type change); `keepsClear = !(dark && glow)`: the KIND,
-  never the lights' sleep. Set where every glowworm dark is made: gen2/dark.ts glowZone; and, spread (law 10: the same proxy lived
-  there), protoStage.ts glowDark + roomDark and kitStage.ts's light room, whose darks were "glow" only because their lights sleep at
-  build. Every other dark (dark.ts fireflyZone, w8Lantern, meecaStage) is unmarked and keeps clear exactly as before.
-- dark.test.ts ruling A: inputs now `{kind:'dark'}` -> true, `{kind:'dark', glow:true}` -> false (intent kept: fireflies keep clear,
-  glowworms do not). NEW toy 'the glow marker': (a) the brick's own emitters (relay/DARK_EMIT) lay a glowworm dark over one rimless
-  shelf: 0 lights asleep, keepsClear false; (b) a rolled glowworm dark with every light woken: keepsClear false.
-- ENG-DARK/planted-faults.py: 'ruling A off' re-anchored on the new keepsClear line; 2 new plants: 'the glow marker dropped'
-  (glowZone unmarked), 'the glow marker unread' (keepsClear back on 'a sleeping light').
+## The marker (1958d6e6) and the merge (b814cd99)
+zones.ts `glow?: true` on Zone; keepsClear = !(dark && glow); set where every glowworm dark is made: gen2/dark.ts (since 603: in
+glowBox, the merged dark, b814cd99's one conflict), protoStage.ts glowDark + roomDark, kitStage.ts's light room. Others unmarked.
 
-## Counts (every claim with its line; files in this folder)
-- Toy 'the glow marker' (dark.test.ts): 47b7953e + this test file: ruling A not ok (dark.test.ts:130, actual true), the glow marker
-  not ok (dark.test.ts:144, actual true): pass 1 fail 2 (toy-red-47b7953e.txt). 1958d6e6: pass 3 fail 0 (toy-green-1958d6e6.txt).
-- Plants on a frozen worktree of 1958d6e6 (ENG-DARK/planted-faults.py, ONLY the 3): CAUGHT 3 of 3, exit 0 (plants-1958d6e6.txt).
-- tsc 0; generalitycheck PASS (26 literals, 26 known).
-- 3-1's real row, probe/r1count.mts (KIT-W3a r1.mts + every error counted by family; r1.mts:54 prints only the first 4, so 4 'pool
-  short' lines HID every flags line on 797fbc25: my first run read 0 flags on both sides for that reason only):
-  - ff52d010 (box 1's head), my exact diff: marker 16 rolls, 16 clean, 0 refused, flags 0/16. No marker: 7 clean, 9 refused,
-    flags 17 errors on 9 rolls (way apart 13, exit 4). The real-row plant bites.
-  - 797fbc25 (the kit's current src; 4cbbaea9 adds reports only): no marker: flags 64 errors on 15/16 rolls (way apart 29, none
-    before hard n11 17, n13 10, exit 5, n8 3). Marker: flags 15 on 11/16, ALL "none before the hard node n11". Other families, the
-    kit's, identical both ways: pool short 219/16 rolls, node code 57/12, ask 144/16; 0 of 16 clean either way.
+## Counts
+- 1958d6e6 (box 2, files here): toy dark.test.ts red 1/2 on 47b7953e (:130, :144), green 3/3; plants 3/3; tsc 0; generality PASS;
+  suite 3 shards 1396 + 1368 + 1459 = 4223 pass, 0 fail, 3 todo (suite-1958d6e6.txt); CLAUDE.md's 5 tool tests 50/0; seedlist 1-1
+  PASS (161); lock vs 47b7953e 94/102 unchanged, 3-1..3-3, 3-5..3-9 in `zones` only, 256/256 equal with `glow` stripped.
+  THE LEAD'S RULING: an INTENDED change (no World 3 stage ships); every World 1 and World 2 stage is in the unchanged 94.
+- b814cd99 vs 9c01b3cc (frozen worktrees): tsc 0; dark.test.ts 24/0; plants 3/3 CAUGHT (own tree); gates.yml:157's full tool line
+  354/0; seedlist 1-1 PASS (161, 0 refused); generality PASS (26/26); suite 1396 + 1368 + 1461 = 4225 pass, 0 fail, 3 known todos
+  (suite-b814cd99.txt; R-165.576's mixer/support.test.ts:27 NOT red here); lock 94/102 unchanged, all 20 World 1 + 2, the ruled 8
+  World 3 in zones only, 256/256 equal with glow stripped (lock-vs-9c01b3cc.txt).
+- 3-1's real row on 6faf6a11 (n11 now filled), r1count, 16 rolls: marker 21 flags errors on 15/16, ALL 'none before the hard node
+  n11'; no marker 50 on 16/16 (way apart 24, n11 23, exit 3) (n11/r1count-6faf6a11-*.txt). The cause and fix: above.
 
 ## Polish check
-No stills: 3-1 is a draft; whether the marker moves any registered stage is the lock's (RUNNING at the line). Nothing judged by label.
+No stills: the marker changes which zones keep clear; no World 1 or 2 stage moves (lock), World 3 is a draft. Nothing judged by label.
 
 ## Learned
-- Read the probe's print before trusting its silence: r1.mts prints errs.slice(0, 4), so 4 'pool short' errors hid every later family.
-- A marker replacing a proxy is spread to every constructor the proxy covered (grep the kind, then the state the proxy read).
+- A box's background gates die with its container (D59), and a live predecessor pushing late counts collides with its successor on
+  one branch (now dispatch-packet.md: `<branch>-late`). Never plant faults in a tree a suite or lock is reading: one tree per run.
+- Measure the placer against its own check: both windows read from one constant, or the placer silently refuses what the check allows.
 
 ## Suggestions
-1. KIT-W3a/probe/r1.mts:54: count every error by family (probe/r1count.mts here does) so the kit's family counts are not undercounts.
-2. pipeline.ts flagInZone takes a flag down with no re-placement (box 1's suggestion 2): a late keep-clear zone on any tower refuses
-   the roll the same way; re-run towerFlags against sink.zones. Not needed for 3-1 with the marker.
-Lessons applied: D15 (box 1's reading re-checked: the proxy covered 3 more constructors), D19 (rolled the pipeline's own path),
-D168 (importers of zones.ts/dark.ts = the whole unit suite, frozen, 3 shards), D170 (lock vs the tip), rule 22 (no rule or test loosened).
+1. KIT-W3a/probe/r1.mts:54 counts every error by family (the kit's r1n.mts now does). 2. pipeline.ts:3984 takes a flag down with no
+re-placement: 0 on 3-1 with the marker, but any late keep-clear zone on a tower refuses the same way (a toy in (a)'s set).
+Lessons applied: D15 (probe the placer before blaming the take-down), D19, D40 (n11 waited for its brick), D59, D168, D170, rule 22.
