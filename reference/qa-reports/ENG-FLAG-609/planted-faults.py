@@ -11,6 +11,9 @@ PLANTS = [
     ("a heart (a thorn bed) read as soft", V, FIX, "(d.ends.kind === 'life' ? d.ends.cause : 'soft')"),
     ("a floor read as hurt", V, FIX, "(d.ends.kind === 'life' ? d.ends.cause : d.ends.kind === 'heart' || d.ends.kind === 'floor' ? 'hurt' : 'soft')"),
     ("a climb-out read as hurt", V, FIX, "(d.ends.kind === 'life' ? d.ends.cause : d.ends.kind === 'heart' || d.ends.kind === 'climb-out' ? 'hurt' : 'soft')"),
+    # (the lead, 11-28: World 1's hurt pits and World 3's Normal thorn beds still read HURT, a plant each: the bed typed as a dip at its
+    # source, dropsOf, so neither the real 1-2's hollows nor the toy's beds end in a heart)
+    ("a hurt floor typed as a plain dip (dropsOf ignores pit 'hurt': World 1's hollows, World 3's beds)", P, "if (ground?.pit === 'hurt') {", "if (ground?.pit === ('never' as string)) {"),
 ]
 caught = 0
 for name, f, old, new in PLANTS:

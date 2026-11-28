@@ -11,7 +11,9 @@ import { buildGen2Stage } from './pipeline.ts';
 import { towerCfg } from './toyTower.ts';
 import { legsKit } from './toyLegs.ts';
 import { fallHazard } from './verdicts.ts';
+import { buildStage } from '../../../tools/engine/libstage.ts';
 import type { Drop } from './verdicts.types.ts';
+import type { WorldKit } from './types.ts';
 
 const STAGE = '5-95';
 const CFG = towerCfg(STAGE, 'sprint');
@@ -55,4 +57,33 @@ test('every end reads as the verdicts read it: a life its cause, a heart (a hurt
   assert.equal(fallHazard(d({ kind: 'putback', to: 'last-still-ground' })), 'soft');
   assert.equal(fallHazard(d({ kind: 'floor', y: 820 })), 'soft');
   assert.equal(fallHazard(d({ kind: 'climb-out', y: 820 })), 'soft');
+});
+
+/** the legs fixture with every pit place marked `hurt` and a hurt-floor row: the thorn bed any world lays (a hurt place + the manifest's
+ *  `hurtFloor`, hurtFloor.test.ts), the way World 3's beds are laid (R-165.604 (a)); clearStart 0, so n2's pits are beds too */
+const BED = { lesson: 'jump', art: 'toy-thorn', depth: [120, 130] as [number, number], clearStart: 0 };
+const bedKit = (ask: string): WorldKit => {
+  const k = legsKit(STAGE, code(ask));
+  const sections = k.manifest.sections.map((s) => ({ ...s, pieces: s.pieces.map((p) => (p.place.kind === 'pit' ? { ...p, place: { ...p.place, hurt: true } } : p)) }));
+  return { ...k, manifest: { ...k.manifest, sections, hurtFloor: BED } } as WorldKit;
+};
+
+test("a thorn bed still reads hurt: ':#hurt' over a node that lays a hurt floor is laid, on 40 seeds x both settings", () => {
+  for (let s = 1; s <= SEEDS; s++) for (const easy of [false, true]) {
+    const st = buildGen2Stage({ config: CFG, kit: bedKit('#hurt'), seed: s, difficulty: easy ? 'easy' : 'normal' });
+    const at = `seed ${s}${easy ? ' Easy' : ''}`;
+    const ends = n2Ends(st);
+    assert.ok(ends.includes('heart'), `${at}: n2 lays a hurt floor (${ends.join(', ')})`);
+    assert.deepEqual(hazardLines(st), [], `${at}: no hazard miss named`);
+  }
+});
+
+test("World 1's hurt pits still read hurt: on the real 1-2 (its thorn hollows) every heart fall reads hurt and every dip soft, seeds 1-2 x both settings", () => {
+  for (const seed of [1, 2]) for (const d of ['normal', 'easy'] as const) {
+    const drops = (buildStage('1-2', seed, d).gen2.drops ?? []) as Drop[];
+    const hearts = drops.filter((q) => q.ends.kind === 'heart');
+    assert.ok(hearts.length > 0, `1-2 seed ${seed} ${d}: no thorn hollow laid`);
+    for (const q of hearts) assert.equal(fallHazard(q), 'hurt', `1-2 seed ${seed} ${d}: the hollow at x ${q.x0} reads ${fallHazard(q)}`);
+    for (const q of drops.filter((x) => x.ends.kind === 'floor')) assert.equal(fallHazard(q), 'soft', `1-2 seed ${seed} ${d}: the dip at x ${q.x0}`);
+  }
 });
