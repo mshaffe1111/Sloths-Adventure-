@@ -11,7 +11,18 @@ BUILT (commit e3dadc794 + the toy fix after it):
  - Both content 'ground', jobs ['signature'], cap 1, feel ['3-1'] own, mirrorable false; art style moss_stone (World 1's ground chunk in
    its World 3 tint, inventory w3.json 'landing/platforms solid moss_stone', in game, 0.48 Pokey tall of 89.1 px), as boxes o/p's bricks.
  - REGISTERED: w3.ts, 2 imports (:35-36) + the one pool line in kitLib31 (`...W3_31_SIG_CURTAIN, ...W3_31_SIG_POOL`). No other file.
-TOY: src/game/gen2/worlds/w3Sig31.test.ts (boxs/w3Sig31-test.txt). TOYLINE
+TOY: src/game/gen2/worlds/w3Sig31.test.ts (boxs/w3Sig31-test.txt). 4 tests, 2 pass / 2 fail:
+ PASS 3: declared widest 542 / 894 <= 1026, pieces 190+. PASS 4 (PLANT): both dropped -> neither laid, the S node reads "asks 'g' (ground): no g
+ section in the pool" (Normal, Easy). With them (8 toy rolls, seeds 1-4 x both, an earlier probe): the S node holds BOTH, 8/8.
+ FAIL 2 (THE REAL DEFECT, R-165.612, ENGINE; not coded around, rule 26): BUILT drops past TOWER.see 300 (tower.ts:45): Normal 1 curtain
+ 976-1186 y3257 -> 724-966 y3635 = 378 (asked 270-290); pool 24-220 y3982 -> 231-443 y4263 -> 452-783 y4583 = 281, 320 (asked 200-220,
+ 240-260); Easy 1 curtain 378. Tempo factor x1.28-1.40 on these rolls (pipeline.ts:1430 `if (T && !pc.block) dy *= T.rise`), patience '<'
+ too. So every curtain roll and the pool's last drop build past sight; asking lower to dodge it would be the workaround rule 26 forbids.
+ FAIL 1 (MINE, the toy's measure, w3Sig31.test.ts piecesOf ~:58): a platform carries no section uid (keys id|x|y|width|height|type|style);
+ my lookup (moss_stone in the section's x span, consecutive ids stepping down) finds 3 runs for the pool brick on Easy 1 (11 stone pieces in
+ 38-893): other stone shares the span. The brick is laid there (the probe); the MEASURE is not exact yet. Test 2 stops on the same lookup
+ at Easy 1. Fix: read the section's pieces from a built record (none exists in gen2.sections, types.ts:967) or bound the span in y by the
+ node's entry/exit; NOT loosened.
 R1 ON THE REAL ROW (probe/r1n.mts, 16 rolls, Normal+Easy seeds 1-8):
  - COMMITTED HEAD (boxs/r1n-committed.txt): 0 clean, 0 refused, 16 THREW: inherited, pipeline.ts:3006 "section w3-31-thorn-gaps lays a
    hurt place and the world's manifest has no hurtFloor row" (box o's hurt gaps; box p's b85cd8165 makes them plain, not on this branch).
