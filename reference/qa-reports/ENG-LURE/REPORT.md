@@ -5,18 +5,15 @@ Base: `git fetch origin t-eng-lure-wip-c t-eng-w3 && git checkout -B t-eng-lure-
 `npm ci --legacy-peer-deps` (background). **ReadNotifications FIRST: two asks to the lead are open (below).**
 0. Step 0's full unit suite (CLAUDE.md line, frozen worktree on 9a60a27d) was started in box 3 in the background; its verdict is in
    box 3's last message to the lead if it finished, else UNRUN (D59): re-run it on your base first, run_in_background, 7200000.
-1. THE COUNT RULE, GREEN. Planted RED in box 3 (w3Level.test.ts "the purge's exact count ...", 53 s, 3 seeds x both): seed 1 Normal
-   19/18, seed 3 Normal 19/18 (seed 2: 18/18), Easy 18/12 (seed 1), 18/12 (seed 2), 17/12 (seed 3). Two causes:
-   (a) NORMAL +1: pipeline.ts:3885 calls the purge's top-up BEFORE the `if (nodeAsks)` block (3889-3908), whose ask top-up then fills
-   each dial's missing count, so the purge's `need` (topUpFoes: lay minus animals at x <= lastX) never sees them. Fix (ASKED of the
-   lead, outside 'topUpFoes only'): move the 3885 call below the nodeAsks block, `fixed` = kept foes + props + every enemy 'topup'
-   fill, and `need` = lay minus EVERY animal standing. `barren` (3913) reads `topped`: keep it defined before that line.
-   (b) EASY +5/+6: a second cause, NOT yet probed. Probe seed 1 Easy first: its fills by socket ('topup' vs sockets) and by node.
-   Suspects: Easy's sockets on dialled nodes lay their full dials whatever the budget (3753-3758) and Easy's purge top-up adds to that;
-   or Normal's top-up animals carried into Easy (keptFoes). If the exact Easy count would break "Easy's animals are a subset of Normal's"
-   or "a dial lays its count", name the clash with numbers to the lead BEFORE changing either (law 22).
-   Dialled nodes SHORT of their dial (NOT ours; for the kit lane, R-165.593): X `Xl1&>:&ocelot*2` laid 1 on seeds 1, 2, 3 Normal;
-   S `Sl1&<:&ocelot*3` laid 2 on seeds 2 and 3, Normal AND Easy. (The test prints them each run.)
+1. THE COUNT RULE: GREEN in box 3 (e0c0c710 + this commit), NOT yet gated. Planted RED first (10908732, 53 s): seed 1 Normal 19/18,
+   seed 3 Normal 19/18, Easy 18/12, 18/12, 17/12. ONE cause, both settings: pipeline.ts fillSockets called the purge's top-up BEFORE
+   the `if (nodeAsks)` block, whose ask top-up then filled each dial's missing count on top (on Easy most dialled sockets drop, so the
+   asks added about 6). Fix (granted): the call moved below that block (its `fixed` takes the asks' 'topup' fills for spacing) and
+   topUpFoes' `need` = lay less EVERY animal standing (was: those at x <= lastX). After: "the purge's exact count" 6/6 rolls
+   (18 Normal, 12 Easy) and R-165.527's test green (2/2). WHAT CAN MOVE: any stage whose budget fights for its goal (topUpFoes'
+   first line), and above all one that also has node asks (the order). The lock decides: run it in box 4 (step 2) and trace each row.
+   Dialled nodes SHORT of their dial (NOT ours; for the kit lane, R-165.593; the test prints them each run): X `Xl1&>:&ocelot*2`
+   laid 1 on seeds 1, 2, 3 Normal; S `Sl1&<:&ocelot*3` laid 2 on seeds 2 and 3, Normal AND Easy.
 1b. THE SPORE SPAN FLIP (granted to us by the lead: "the call is your piece, its mirror fault is yours to fix for the whole game"):
    pipeline.ts:3072 `sporeZoneOn(shelf, z.span && mirrored !== leftward ? { ...z, span: [1 - z.span[1], 1 - z.span[0]] } : z, srng)`.
    PLANTED RED FIRST: 3-1's draft (a down tower) with lureHarness's kitOf() (DRAFT swapped to '3-1' for that test only), seed 1 Normal
@@ -36,7 +33,7 @@ Base: `git fetch origin t-eng-lure-wip-c t-eng-w3 && git checkout -B t-eng-lure-
 - The lead's ruling (a), 280a28a3: lureHarness.ts DRAFT '3-2' (a level row, as w3Noise's call toy, R-165.564), search capped at
   SEARCH = 20 seeds, a miss remembered and rethrown at once; w3Lure.test.ts's header names 3-2. w3Lure 6/6 in 4.1 s. tsc 0,
   generalitycheck PASS 26/26.
-- The count rule's planted RED, 10908732 (above). No fix committed yet.
+- The count rule: planted RED 10908732, the fix e0c0c710, GREEN 2/2 (above).
 
 ## The lead's rulings (box 3)
 - Toy onto a level row (done). Both asks GRANTED: pipeline.ts:3072 (the span flip, ours, whole game) and fillSockets' top-up move
