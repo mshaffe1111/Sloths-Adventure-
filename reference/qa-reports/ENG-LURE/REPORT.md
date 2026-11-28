@@ -2,16 +2,17 @@
 Box 4: `git show 18578756b:reference/qa-reports/ENG-LURE/REPORT.md`; boxes 1-3: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md`.
 ## EXACT NEXT STEP (box 6 starts here)
 `git fetch origin t-eng-lure-wip-e t-eng-w3`; worktree from origin/t-eng-lure-wip-e; `npm ci --legacy-peer-deps`. ReadNotifications FIRST.
-1. Read the frozen run's tails (frozen worktree /home/user/frz-lure-e at c1e9c8c31, if this container lives; else re-run them on a fresh
-   `git worktree add --detach <head>`): shard A = lureBots, w3Lure, darkBots, rootBots, sporeBots, teachSpoken, tower; shard B =
-   eagleGlance, firstTimerBot, w6Stages, w1ForwardEnd, tipBand, tools/inspect/firsttimer, tools/difficulty/coveragecheck (every test
-   importing firsttimer.ts or lureHarness.ts, plus tower.test for the merged tip). A red there is a real red: trace it, never re-record.
+1. DONE: every test importing firsttimer.ts or lureHarness.ts, plus tower.test, on a FROZEN worktree at c1e9c8c31 (detach + chattr +i):
+   shard A (lureBots, w3Lure, darkBots, rootBots, sporeBots, teachSpoken, tower) 110/110; shard B (eagleGlance, firstTimerBot, w6Stages,
+   w1ForwardEnd, tipBand, tools/inspect/firsttimer, tools/difficulty/coveragecheck) 65/65. tsc 0, generalitycheck PASS on that head.
 2. STILLS (step 3, NOT done): shoot.mjs drives the dev server by `window.__play(id)` and cannot lay a toy. Plan: a scratch Playwright
    script on `npx vite` that, in page.evaluate, `await import('/src/game/gen2/lureHarness.ts')` and '/src/game/gen2/listed.ts' (vite dev
    serves one module graph, so the page's LISTED is the one mutated), sets `LISTED['3-2'].kit = () => kitOf()` (call) or `baitKitOf()`
    (bait), plants the seed list as callRun/baitRun do (plantSeedList), sets localStorage sloth_difficulty (D62: the URL is never read),
    `__play('3-2')`, pins Pokey at the stone / at the ledge's edge, ZEROES invincibleTimer before each frame (the harness trap), and shoots
    390x844 upright and 844x390 sideways, Normal and Easy: the ring frame, the puff, the yawn; the landing, the root, the puff. Judge each.
+   TRIED (scratch toyshoot.mjs, not committed): the in-page import fails on tools/engine/draft.ts:21 `process.env` (shim window.process
+   first); with the shim the run hung past 400 s untraced: next, log each await (readyDraft in the page is the suspect).
 3. Freeze ONE head (after 1-2), send the lead the hash, the lead starts the 6 shards; run gates.yml 'rolled' + tierBots (D126). Land
    on t-eng-w3 by hash when the lead relays both tails green; `git ls-remote` equal; send the lead the hash.
 
@@ -43,10 +44,9 @@ Box 4: `git show 18578756b:reference/qa-reports/ENG-LURE/REPORT.md`; boxes 1-3: 
 ## Pushback
 - The packet's plant for the bait ("RED with the skill off") cannot be "no tier is baited": a walk-off is loud by the engine's own rule,
   so a lucky tier is baited without the skill (Normal 2/5). The test uses the spec's own plant (the clear count misses). Lead to confirm.
-## Suggestions
-- `playRow(row, kit)` in listed.ts (box 4's) now has two callers (callRun, baitRun) and the stills harness will be a third.
-## Unresolved
-- Stills (call and bait), the frozen tails, the freeze, the 6 shards, the CI tool line, tierBots, the landing: NOT done.
+## Suggestions / Unresolved
+- `playRow(row, kit)` in listed.ts: two callers now (callRun, baitRun), the stills harness a third.
+- Stills (call and bait), the freeze, the 6 shards, the CI tool line, tierBots, the landing: NOT done.
 - One roll per setting (seed 1); middle Easy's luck on the call toy (step 2) waits on the lead's ruling.
 ## Method update
 - methods/level.md bot-toy pattern: a test's "plant" for a skill whose action the engine also gets by accident (a loud walk-off)
