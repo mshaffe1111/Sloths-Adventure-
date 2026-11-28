@@ -1438,6 +1438,8 @@ function fallMisses(flow: 'up' | 'down', platforms: readonly Platform[], floorY:
 /** Matt's flag rule's numbers (pipeline.ts ROLLED_FLAGS: one rule, the same numbers, on a run and on a tower) */
 export interface FlagRule { first: number; min: number; max: number; last: number; before: number; clear: number }
 export interface RouteFlag { x: number; y: number; s: number }
+/** a piece no wide flag run fits on, that a flag still fits on: its footprint run x0-x1 (pipeline.ts FLAG_FIT) and its width */
+export interface NarrowSpot { x0: number; x1: number; y: number; w: number }
 
 /**
  * Is flag `cp` further on than the place he holds (`cur`: a flag, or the spawn)? On a stage with a route (a gen2 tower) it is read
@@ -1456,8 +1458,11 @@ export function flagFurther(stage: object, mode: { further(cp: { x: number; y: n
  * node (within `before` px of way ahead of it, `clear` or more ahead), none closer than `min` to the one before (`first` to the
  * start), then every span past `max` (`last` before the totem) split at the furthest spot in reach. `spots`: the clear runs of
  * wide main pieces a flag may stand on; `hard`: the route px where each hard node begins. Returned in the order he meets them.
+ * `narrow` (ENG-FLAG): where a window holds no wide run (the old placer gave up there, and the roll was refused), the flag stands on
+ * the WIDEST piece in that window a flag fits on (its footprint run, pipeline.ts FLAG_FIT), at its run's middle; a window with neither
+ * is left, and the verdict names its bricks. A window that has a wide run never reads `narrow`, so no flag moves where one was laid.
  */
-export function towerFlags(route: Route, spots: ReadonlyArray<{ x0: number; x1: number; y: number }>, hard: readonly number[], rule: FlagRule, blocked: (x: number, y: number) => boolean = () => false): RouteFlag[] {
+export function towerFlags(route: Route, spots: ReadonlyArray<{ x0: number; x1: number; y: number }>, hard: readonly number[], rule: FlagRule, blocked: (x: number, y: number) => boolean = () => false, narrow: ReadonlyArray<NarrowSpot> = []): RouteFlag[] {
   const cands: RouteFlag[] = [];
   for (const sp of spots) {
     // (every 20 px of the run, and both its ends)
@@ -1474,6 +1479,22 @@ export function towerFlags(route: Route, spots: ReadonlyArray<{ x0: number; x1: 
     for (let k = cands.length - 1; k >= 0; k--) if (cands[k].s <= hi && cands[k].s >= lo) return cands[k];
     return undefined;
   };
+  // (the fallback: in [lo, hi], the widest narrow piece's candidate nearest its run's middle; on a tie of widths, the one further on)
+  const fallIn = (lo: number, hi: number): RouteFlag | undefined => {
+    let best: { f: RouteFlag; w: number } | undefined;
+    for (const sp of narrow) {
+      const n = Math.max(1, Math.ceil((sp.x1 - sp.x0) / 20)), mid = (sp.x0 + sp.x1) / 2;
+      let pick: RouteFlag | undefined;
+      for (let k = 0; k <= n; k++) {
+        const xx = sp.x0 + ((sp.x1 - sp.x0) * k) / n;
+        const s = routeAt(route, xx, sp.y);
+        if (s < lo || s > hi || blocked(xx, sp.y)) continue;
+        if (!pick || Math.abs(xx - mid) < Math.abs(pick.x - mid)) pick = { x: Math.round(xx), y: sp.y, s };
+      }
+      if (pick && (!best || sp.w > best.w || (sp.w === best.w && pick.s > best.f.s))) best = { f: pick, w: sp.w };
+    }
+    return best?.f;
+  };
   for (const h of hard) {
     if (h < rule.first + rule.clear) continue;
     const c = bestIn(h - rule.before, h - rule.clear);
@@ -1488,26 +1509,37 @@ export function towerFlags(route: Route, spots: ReadonlyArray<{ x0: number; x1: 
     const from = ss[k - 1], to = ss[k], last = k === ss.length - 1;
     const lo = k === 1 ? rule.first : from + rule.min;
     // (toward the totem the run's pass steps a `last` at a time; where no spot stands that near, the furthest inside `max` keeps the rule)
-    const c = bestIn(lo, Math.min(from + (last ? Math.min(rule.last, rule.max) : rule.max) - 20, last ? to : to - rule.min)) ?? (last ? bestIn(lo, Math.min(from + rule.max - 20, to)) : undefined);
+    const hi = Math.min(from + (last ? Math.min(rule.last, rule.max) : rule.max) - 20, last ? to : to - rule.min), far = Math.min(from + rule.max - 20, to);
+    const c = bestIn(lo, hi) ?? (last ? bestIn(lo, far) : undefined) ?? fallIn(lo, hi) ?? (last ? fallIn(lo, far) : undefined);
     if (!c) break;
     add(c);
+  }
+  // (a hard node the passes above left with no flag before it, as the verdict reads it: its window's widest narrow piece, kept the
+  //  rule's least gap from the flags either side; nothing is added where the verdict already holds)
+  if (narrow.length) for (const h of hard) {
+    if (h < rule.first + rule.clear || flags.some((f) => f.s <= h + 150 && f.s >= h - rule.before)) continue;
+    const prev = flags.filter((f) => f.s < h).pop(), next = flags.find((f) => f.s >= h);
+    const c = fallIn(Math.max(h - rule.before, prev ? prev.s + rule.min : rule.first), Math.min(h - rule.clear, next ? next.s - rule.min : Infinity));
+    if (c) add(c);
   }
   return flags;
 }
 
 /** a tower's flags against the rule, each miss by name (empty: kept): pipeline.ts rolledFlagBreaches' lines, measured along the route */
-export function towerFlagBreaches(route: Route, flags: ReadonlyArray<{ x: number; y: number }>, hard: ReadonlyArray<{ id: string; s: number }>, rule: FlagRule): string[] {
+export function towerFlagBreaches(route: Route, flags: ReadonlyArray<{ x: number; y: number }>, hard: ReadonlyArray<{ id: string; s: number }>, rule: FlagRule, brick?: (uid: string) => string): string[] {
   const fs = flags.map((f) => ({ ...f, s: routeAt(route, f.x, f.y) })).sort((a, b) => a.s - b.s);
   if (!fs.length) return ['flags: none'];
   const R = Math.round;
   const out: string[] = [];
+  // (an over-long span names the bricks it runs through, when the caller can name them: the window no flag could stand in)
+  const among = (a: number, b: number) => (brick ? ` between bricks ${route.legs.filter((g) => g.s0 + g.len > a && g.s0 < b).map((g) => brick(g.uid)).join(', ')}` : '');
   if (fs[0].s < rule.first) out.push(`flags: the first ${R(fs[0].s)} px of way from the start (at least ${rule.first})`);
   if (fs[0].s > rule.max) out.push(`flags: the first ${R(fs[0].s)} px of way from the start (no span over ${rule.max})`);
   for (let k = 1; k < fs.length; k++) {
     const g = fs[k].s - fs[k - 1].s;
-    if (g < rule.min || g > rule.max) out.push(`flags: ${R(g)} px of way apart after the flag at x ${R(fs[k - 1].x)}, y ${R(fs[k - 1].y)} (${rule.min}-${rule.max})`);
+    if (g < rule.min || g > rule.max) out.push(`flags: ${R(g)} px of way apart after the flag at x ${R(fs[k - 1].x)}, y ${R(fs[k - 1].y)} (${rule.min}-${rule.max})${g > rule.max ? among(fs[k - 1].s, fs[k].s) : ''}`);
   }
   for (const h of hard) if (h.s >= rule.first + rule.clear && !fs.some((f) => f.s <= h.s + 150 && f.s >= h.s - rule.before)) out.push(`flags: none before the hard node ${h.id}, ${R(h.s)} px along the way (within ${rule.before} px)`);
-  if (route.length - fs[fs.length - 1].s > rule.last) out.push(`flags: the last ${R(route.length - fs[fs.length - 1].s)} px of way from the exit (within ${rule.last})`);
+  if (route.length - fs[fs.length - 1].s > rule.last) out.push(`flags: the last ${R(route.length - fs[fs.length - 1].s)} px of way from the exit (within ${rule.last})${among(fs[fs.length - 1].s, route.length)}`);
   return out;
 }

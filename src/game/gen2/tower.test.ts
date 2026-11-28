@@ -616,6 +616,41 @@ test("towerFlags: Matt's flag rule measured along the climb: a flag before each 
   assert.ok(plain.length >= 4);
 });
 
+/** a hand-built DOWN tower's route: `n` storeys 1,000 px long, 300 px apart, each turned back under the last (3-1's way) */
+const zigzagDown = (n: number) => {
+  const legs = Array.from({ length: n }, (_, k) => {
+    const y = 1000 + 300 * k, right = k % 2 === 0;
+    return { uid: `s${k + 1}`, entry: { x: right ? 140 : 1140, y }, exit: { x: right ? 1140 : 140, y }, x0: 140, x1: 1140 };
+  });
+  const last = legs[n - 1];
+  return routeOf('down', legs, { x: 140, y: 1000 }, { x: last.exit.x, y: last.exit.y + 300 });
+};
+test('towerFlags on narrow shelves (ENG-FLAG, planted): a window with no 160 px run takes the widest piece a flag fits on; none at all is named', () => {
+  // (a down tower of 120-159 px shelves, the narrowest 3-1's bricks lay: one wide run, on the top storey; a shelf mid-storey on each of
+  //  the others, its footprint run (FLAG_FOOT: the flag's art and Pokey's body, in from each end) given as x0-x1, its width as w)
+  const R = zigzagDown(12);
+  const wide = [{ x0: 240, x1: 1040, y: 1000 }];
+  const narrow = Array.from({ length: 11 }, (_, i) => { const k = i + 1, w = 120 + ((k * 13) % 40), x = 640 - w / 2; return { x0: x + 17, x1: x + w - 74, y: 1000 + 300 * k, w }; });
+  // (today's placer: wide runs alone, every span past the first left over the cap, and it gives up)
+  assert.notDeepEqual(towerFlagBreaches(R, towerFlags(R, wide, [], RULE), [], RULE), [], 'the planted case: wide runs alone break the rule');
+  const flags = towerFlags(R, wide, [], RULE, undefined, narrow);
+  assert.deepEqual(towerFlagBreaches(R, flags, [], RULE), [], `the fallback keeps Matt's rule unchanged: flags at ${flags.map((f) => Math.round(f.s))}`);
+  // (each stands inside a footprint run; a fallback flag on the widest shelf of its window: none wider lies between the flag before it
+  //  plus the rule's least gap and itself)
+  for (const [k, f] of flags.entries()) {
+    const on = narrow.find((n) => n.y === f.y && f.x >= n.x0 && f.x <= n.x1);
+    assert.ok(on || wide.some((n) => n.y === f.y && f.x >= n.x0 && f.x <= n.x1), `flag ${k + 1} at x ${f.x}, y ${f.y} stands on a run`);
+    if (!on || !k) continue;
+    const lo = flags[k - 1].s + RULE.min;
+    for (const n of narrow) { const s = routeAt(R, (n.x0 + n.x1) / 2, n.y); if (s >= lo && s < f.s) assert.ok(n.w <= on.w, `a ${n.w} px shelf at ${Math.round(s)} is wider than flag ${k + 1}'s ${on.w}`); }
+  }
+  // (no shelf a flag fits on in a window: it gives up, and the verdict names the window's bricks)
+  const bare = narrow.filter((n) => n.y < 1000 + 300 * 3 || n.y > 1000 + 300 * 8);
+  const gap = towerFlags(R, wide, [], RULE, undefined, bare);
+  const why = towerFlagBreaches(R, gap, [], RULE, (uid) => `brick-${uid}`).join(';');
+  assert.match(why, /flags: .* between bricks .*brick-s5/, why);
+});
+
 test('towerFlagBreaches, both ways (planted): none, too early, too far apart, a hard node with none before it, too far from the exit', () => {
   const R = zigzag(12);
   const at = (s: number) => { const k = Math.floor(s / 1300), d = s - k * 1300, right = k % 2 === 0; return { x: right ? 140 + d : 1140 - d, y: 5000 - 300 * k }; };

@@ -25,7 +25,7 @@ import { JUMP_CLEAR, jumpEdges } from '../stageMetrics.ts';
 import { APEX, BANDS, bounceLipOverCap, CAP_UP, gapEnvelope, judgedOnArcs, linkArcs, lesserArcs, riseEnvelope, BLOCK_H, SPARE } from './reach.ts';
 import { classify, headroomOf, judgeRoll, NOT_JUDGED_ALL, TAUGHT, verdictLines, type Judged11, type RouteAsk } from './verdicts.ts';
 import { PROMISES_11, realFalls } from './promises11.ts';
-import { gapCatchY, localExtent, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, towerFlags, towerGates, stopVines, towerHandOns, towerLids, towerSkips, TowerRefusal, towerVaults, towerVineCuts, vertical } from './tower.ts';
+import { gapCatchY, localExtent, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, towerFlags, towerGates, type NarrowSpot, stopVines, towerHandOns, towerLids, towerSkips, TowerRefusal, towerVaults, towerVineCuts, vertical } from './tower.ts';
 import { CLIMB_CLEAR, climbX } from '../vineTop.ts';
 import { LAND_IN, repairLandings } from './landings.ts';
 import { findW1Pits } from '../w1Pits.ts';
@@ -1886,6 +1886,11 @@ export const FLAG_FOOT = (() => {
   const f = STAGE_ART_FRAMES.flagUnlit, k = FLAG_H / f.h;
   return { left: Math.ceil(f.ax * k) + 6, right: Math.ceil(Math.max((f.w - f.ax) * k, 44)) + 6 };
 })();
+/** the narrowest piece a flag stands on when its window has no FLAG_SPAN.pad run (ENG-FLAG, a tower's narrow shelves): the whole footprint
+ *  on it (FLAG_FOOT: the post 6 px in from its left end, Pokey's 44 px body where he respawns, engine.ts respawnAtCheckpoint p.x =
+ *  checkpoint.x and his collider engine.ts `width: 44`, the pennant, 6 px clear of its right end), so he comes back wholly on it, never on
+ *  an edge a jump on or off it leaves from */
+export const FLAG_FIT = { px: FLAG_FOOT.left + FLAG_FOOT.right, source: 'FLAG_FOOT: the flag art and Pokey respawned, 6 px in from each end (ENG-FLAG)' } as const;
 /** a piece standing on `ground`'s top (its foot within 4 px of that top, or sunk into it), under a flag's footprint at x: a mushroom, a
  *  root, a stone, a stump. A flag there stands in it (and he respawns in it or bounces off it): R-165.156, Matt's "every piece has a
  *  purpose", a flag's purpose is a clear spot to start again */
@@ -3646,11 +3651,14 @@ export function fillSockets(laid: Laid, budget: StageBudget, kit: WorldKit, seed
   const along = route ? (x: number, y: number) => routeAt(route, x, y) : undefined;
   if (route) {
     const spots: Array<{ x0: number; x1: number; y: number }> = [];
+    const narrow: NarrowSpot[] = [];
     for (const sec of laid.sections) {
       if (sec.room) continue;
       for (const q of sec.pieces) {
         const pl = q.platform;
         if (q.main && pl.width >= FLAG_SPAN.pad) for (const [x0, x1] of flagRuns(laid.platforms, pl, pl.x + FLAG_SPAN.pad / 2, pl.x + pl.width - FLAG_SPAN.pad / 2)) spots.push({ x0, x1, y: pl.y });
+        // (and every main piece of plain ground a flag fits on, for a window with no wide run: towerFlags' fallback, ENG-FLAG)
+        if (q.main && pl.type === 'solid' && pl.width >= FLAG_FIT.px) for (const [x0, x1] of flagRuns(laid.platforms, pl, pl.x + FLAG_FOOT.left, pl.x + pl.width - FLAG_FOOT.right)) narrow.push({ x0, x1, y: pl.y, w: pl.width });
       }
     }
     // (a way DOWN ends on its floor: the last turn's vine sets him down there and he walks the floor to the shrine, past every section,
@@ -3662,7 +3670,7 @@ export function fillSockets(laid: Laid, budget: StageBudget, kit: WorldKit, seed
     const firstOf = new Map<string, number>();
     for (const g of route.legs) { const node = laid.sections.find((q) => q.uid === g.uid)!.node; if (hard?.has(node) && !firstOf.has(node)) firstOf.set(node, g.s0); }
     checkpoints.length = 0;
-    for (const f of towerFlags(route, spots, [...firstOf.values()], ROLLED_FLAGS, (x, y) => flagInZone(laid.zones, x, y))) checkpoints.push({ x: f.x, y: f.y, reached: false });
+    for (const f of towerFlags(route, spots, [...firstOf.values()], ROLLED_FLAGS, (x, y) => flagInZone(laid.zones, x, y), narrow)) checkpoints.push({ x: f.x, y: f.y, reached: false });
   }
   const safe = [{ x: laid.spawn.x, y: laid.spawn.y }, ...checkpoints, { x: laid.exit.x, y: laid.exit.y }];
   // (where an animal may walk on each piece: clear of the jumps on and off it)
@@ -4820,7 +4828,7 @@ function applyVerdictsOn(st: Gen2Stage, req: BuildRequest): void {
     const hardNodes = new Set(st.gen2.graph.nodes.filter((n) => n.job && HARD_JOBS.has(n.job)).map((n) => n.id));
     const seen = new Set<string>();
     const hardAt = st.gen2.sections.flatMap((q, k) => (hardNodes.has(q.node) && !seen.has(q.node) && seen.add(q.node) ? [{ id: q.node, s: T.route.legs[k].s0 }] : []));
-    const f = towerFlagBreaches(T.route, st.checkpoints ?? [], hardAt, ROLLED_FLAGS);
+    const f = towerFlagBreaches(T.route, st.checkpoints ?? [], hardAt, ROLLED_FLAGS, (uid) => st.gen2.sections.find((q) => q.uid === uid)?.template ?? uid);
     if (f.length) st.gen2.flagMiss = f;
     // (and, going up, no storey is climbed by jumps alone: the turn's vine is the only way, tower.ts towerSkips)
     // (and no shut gate is passed without opening it: a sealed piece has nothing a hop reaches beside it, tower.ts towerGates)
