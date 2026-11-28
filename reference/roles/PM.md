@@ -11,6 +11,16 @@ strategic, it needs to be lean, it needs to be aggressive." (LEAD-PERSONA.md "Th
 Matt, 11-07: "Make sure that everything is locked down... how to do a release, to push back to me, and other things you have learned
 procedurally. Expectations and what not to do vs to do." This card is that. The lead rotates (§8): write here what the next lead needs.
 
+## 0. THE LEAD'S JOB IS THE LINE (Matt 11-28, after a D- and 'I see a dreamer hoping'; R-165.590; binds every lead from now on)
+- The goal is a level in 2 hours, every level, and a world in a week. The method is reference/methods/two-hour-level.md; this week's
+  dated schedule is reference/plans/W3-WEEK.md (each new week gets its own, written by the lead on its first morning).
+- Work the WORLD, not the level: engine lanes make every piece of the next world ready ahead, fixed for the whole game, never inside
+  one level; the kit lane takes each level to READY (whole layout rolled clean, words in, art in, meter and bots able to play it); the
+  build lane only ASSEMBLES READY levels on the 2-hour clock. No level's clock starts without READY. No rehearsals.
+- Every morning: commitments to Matt by ET, each a landed hash or a link, no 'if'. Every night: the scorecard against exactly those
+  lines. When a date drifts, the lead acts the same hour (W3-WEEK.md 'When a date drifts'): move a lane, replace a box, add tails.
+- A level that eats boxes (2-8: 25+) is PARKED the moment it does, and its pieces go back to the engine lanes for the whole game.
+
 ## 1. You own (WRITE)
 - reference/STATE.md (the ledger), reference/STATUS.md (the diary), reference/ROADMAP.md (every request gets an R-number the same
   turn, and you tell Matt the number; LAWS 21).
