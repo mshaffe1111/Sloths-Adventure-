@@ -1,7 +1,22 @@
 # ENG-DYPX: lane B box 4. R-165.612 (the unscaled drop band, dyPx). Branch t-eng-dypx, cut from t-eng-w3 9c01b3cc. Opus 5.5 xhigh
 
-## EXACT NEXT STEP (written STAMP_PENDING)
-NEXT_PENDING
+## EXACT NEXT STEP (written Sat 11/28 6:30 PM ET by `TZ=America/New_York date`; t-eng-w3 still 9c01b3cc by ls-remote)
+ITEM 1 (R-165.612) NOT YET FROZEN, ONLY FOR WANT OF THREE RUNNING GATES, no red seen. Code head 67fafe60 (frozen worktree, chattr).
+RUNNING on frozen 67fafe60 (counts go to t-eng-dypx-late if they end past the line): (a) lockall --layouts 16 --out (base 9c01b3cc
+DONE: 3264 builds of 102 stages); compare with scratch lockdiff.py, bar = 0 builds moved (no shipped brick declares dyPx);
+(b) the D168 set = the 293 test files that import pipeline.ts or types.ts (`git grep` of the import, d168.txt), at 394 ok 0 not ok;
+any red is run ALONE on a worktree of 9c01b3cc and named inherited or mine with its file:line; (c) the full CI tool line (gates.yml:157).
+On all three green: FREEZE = 67fafe60 (+ this report) -> '@parent' with the hash.
+ITEM 2 (R-165.609): start from t-eng-flag-609-late b6869e45 (the lead's message, read 6:22 PM ET). Its 5 plants (ENG-FLAG-609/planted-faults.py, the
+5th = a bed typed as a dip in dropsOf) RUNNING on a worktree of b6869e45. Then: merge the landed t-eng-w3 tip by hash once the glow
+marker has landed on it (not yet: 9c01b3cc); prove World 1's hurt pits and World 3's Normal thorn beds read HURT (plants 2 and 5);
+the lock vs the base; castBots on any shipped stage that moves (D170); the D168 set; the CI tool line; FREEZE -> '@parent'.
+ITEM 3 (the lead, 6:27 PM: the flag placer's fallback): tower.ts:1477 `bestIn(h - rule.before, h - rule.clear)` places a hard node's
+flag only in [h-2400, h-1500]; towerFlagBreaches tower.ts:1513 accepts [h-before, h+150]. FIX: `?? bestIn(h - rule.before, h + 150)`
+(latest clear spot inside the check's own window; `blocked` already drops keep-clear spots), with the 150 shared by ONE named const
+for both lines. Red toy first: a route whose only spots before a hard node lie in its last 1250 px (towerFlags + towerFlagBreaches
+directly), planted; then the min-prune loop (tower.ts:1481) must not drop the fallback flag; the lock (only stages laid as towers may move, each named);
+read ENG-FLAG-c's plan at the top of t-eng-flag-b's ENG-FLAG/REPORT.md first (not yet written at 6:30 PM).
 
 ## What landed (code head 67fafe60, R-165.612 only)
 - types.ts PlaceRule (jump | double): `dyPx?: [number, number]`, documented beside gapPx. An Architect-level type field the packet
