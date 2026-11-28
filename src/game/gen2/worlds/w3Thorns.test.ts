@@ -49,3 +49,37 @@ test("the hurt-bed painter draws a World 3 hollow (a marked hurt piece between t
   beds.drawHurtBeds(ctx, [bank(0, 400), bank(520, 400)] as never, { x0: 0, x1: 900 }, art, { forceReady: true });
   assert.equal(drawn, 0, 'a bed drawn where no hollow is');
 });
+
+// (the tower form, ENG-THORN box 1's probe tools/engine/runs/thornTower.ts: 3-1's draft row going down, World 3's own drops section copied
+// test-side with its b jump marked `hurt` and widened to 80-89 px, as the kit's shelf hops lay it. A tower's lips are 24 px branches that
+// never reach down to the floor, so World 1's hollow finder (w1Pits.ts hurtPits: a wall to the floor) finds none; PLANTED RED on 4bcf06739:
+// nothing drawn. The bed is drawn on the floor's own width)
+test('a thorn floor in a DOWN tower (wall-less: lips are branches) is laid, hurts on Normal, is soft moss on Easy, and is drawn', async () => {
+  const { readyDraft } = await import('../../../../tools/engine/draft.ts');
+  const { generateAllLevels } = await import('../../worldsData.ts');
+  const { buildGen2Stage } = await import('../pipeline.ts');
+  const { LISTED } = await import('../listed.ts');
+  const { W3_DOWN } = await import('./w3.ts');
+  const beds = await import('../../hurtBeds.ts');
+  readyDraft('3-1');
+  const cfg = { ...generateAllLevels().find((c) => c.id === '3-1' && !c.secret)!, unlocked: true };
+  const base = LISTED['3-1'].kit();
+  const drops = W3_DOWN.find((s) => s.pieces.some((p) => p.key === 'b' && p.place.kind === 'jump'))!;
+  const toy = { ...drops, id: 'w3-thorn-toy', maxPerStage: 1,
+    pieces: drops.pieces.map((p) => (p.key === 'b' && p.place.kind === 'jump' ? { ...p, place: { ...p.place, hurt: true, gapPx: [80, 89] as [number, number] } } : p)) };
+  const kit = { ...base, manifest: { ...base.manifest, sections: [...base.manifest.sections, toy] } };
+  for (const [d, art, soft] of [['normal', 'w3-thorn', false], ['easy', 'w3-moss', true]] as const) for (const seed of [1, 2, 3]) {
+    const st = buildGen2Stage({ config: cfg, kit, seed, difficulty: d });
+    assert.deepEqual(st.gen2.errors ?? [], [], `${d} ${seed}`);
+    const h = st.platforms.find((p) => p.pit === 'hurt');
+    assert.ok(h, `${d} ${seed}: no thorn floor laid in the tower`);
+    assert.equal(h.floorArt, art, `${d} ${seed}`);
+    assert.ok(h.width >= 80, `${d} ${seed}: a ${h.width} px hollow`);
+    const z = (st.heartFalls ?? []).find((q) => q.x0 === h.x && q.x1 === h.x + h.width);
+    assert.ok(z && z.y === h.y && !!z.soft === soft, `${d} ${seed}: its zone ${JSON.stringify(z)}`);
+    let drawn = 0;
+    const ctx = new Proxy({}, { get: (_t, k) => (k === 'drawImage' ? () => drawn++ : () => undefined) }) as unknown as CanvasRenderingContext2D;
+    beds.drawHurtBeds(ctx, st.platforms, { x0: h.x - 400, x1: h.x + 400 }, undefined, { forceReady: true });
+    assert.ok(drawn > 0, `${d} ${seed}: the tower's thorn floor at x ${h.x} drew nothing`);
+  }
+});

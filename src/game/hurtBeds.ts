@@ -56,16 +56,52 @@ const pic = (url: string): HTMLImageElement | undefined => {
 /** a hollow's art: its piece's own, else the caller's (a test's toy) */
 const artOf = (g: PitGap, art?: string) => g.look ?? art;
 const hollowsCache = new WeakMap<readonly Platform[], PitGap[]>();
+/**
+ * every hurt floor on the stage: the hollows World 1's finder reads (w1Pits.ts hurtPits: a wall on a side reaching down to the floor), and
+ * a WALL-LESS one, a hurt floor that names its art with no bank reaching it (a tower's: its lips are 24 px branches, ENG-THORN's probe on
+ * 3-1's way down), its bed on its own width (`lone`)
+ */
 const hollowsOf = (platforms: readonly Platform[]) => {
   let v = hollowsCache.get(platforms);
-  if (!v) hollowsCache.set(platforms, (v = hurtPits(platforms)));
+  if (!v) {
+    const walled = hurtPits(platforms);
+    const lone = platforms.filter((f) => f.pit === 'hurt' && !f.broken && !!f.floorArt && !walled.some((g) => g.x0 === f.x && g.floor === f.y))
+      .map((f): PitGap & { lone: true } => ({ x0: f.x, x1: f.x + f.width, top: f.y, kind: 'hurt', floor: f.y, lipL: false, lipR: false, walls: [f.y, f.y], look: f.floorArt, lone: true }));
+    hollowsCache.set(platforms, (v = [...walled, ...lone]));
+  }
   return v;
 };
+const isLone = (g: PitGap) => (g as PitGap & { lone?: boolean }).lone === true;
+/** a wall-less bed's pictures overhang its floor by this much a side (px), no more: the brambles stand on the floor, never on air */
+export const LONE_OVERHANG = 6;
+
+/** a wall-less floor's thorn bed: the brambles scaled to the floor's width, standing on its top, their feet sunk and faded into it */
+function bakeLone(g: PitGap, long: HTMLImageElement, low: HTMLImageElement): { c: HTMLCanvasElement; ox: number; oy: number } | null {
+  if (typeof document === 'undefined') return null;
+  const w = g.x1 - g.x0 + LONE_OVERHANG * 2, n = Math.max(1, Math.round(w / (THORN_BED.low * 0.7)));
+  const bw = Math.min(THORN_BED.long, (w / n) * 1.35), tall = Math.ceil((bw * Math.max(long.height / long.width, low.height / low.width)) + 2);
+  const c = document.createElement('canvas');
+  c.width = Math.ceil(w);
+  c.height = tall;
+  const k = c.getContext('2d');
+  if (!k) return null;
+  for (let i = 0; i < n; i++) {
+    const im = i % 2 === 0 ? long : low, bh = (bw * im.height) / im.width, x = (w - bw) * (n === 1 ? 0.5 : i / (n - 1));
+    k.drawImage(im, x, tall - bh, bw, bh);
+  }
+  k.globalCompositeOperation = 'destination-out';
+  const sink = Math.min(THORN_BED.sink, tall * 0.3), f = k.createLinearGradient(0, tall - sink - 4, 0, tall);
+  f.addColorStop(0, 'rgba(0,0,0,0)');
+  f.addColorStop(1, 'rgba(0,0,0,1)');
+  k.fillStyle = f;
+  k.fillRect(0, tall - sink - 4, c.width, sink + 4);
+  return { c, ox: g.x0 - LONE_OVERHANG, oy: (g.floor ?? g.top) + sink - tall };
+}
 const baked = new WeakMap<PitGap, { c: HTMLCanvasElement; ox: number; oy: number } | null>();
 
 function bakeStrip(g: PitGap, bed: HurtBed, sheet: CanvasImageSource): { c: HTMLCanvasElement; ox: number; oy: number } | null {
   const [fx, fy, fw, fh] = bed.frame!, th = (STRIP_TILE * fh) / fw, lift = (STRIP_TILE * (bed.rest ?? 0)) / fw;
-  const [s0, s1] = thornBedSpan(g), ox = Math.floor(s0), W = Math.ceil(s1 - ox) + 2, H = Math.ceil(th) + 2;
+  const [s0, s1] = isLone(g) ? [g.x0 - LONE_OVERHANG, g.x1 + LONE_OVERHANG] : thornBedSpan(g), ox = Math.floor(s0), W = Math.ceil(s1 - ox) + 2, H = Math.ceil(th) + 2;
   if (typeof document === 'undefined' || W <= 0) return null;
   const c = document.createElement('canvas');
   c.width = W;
@@ -97,7 +133,8 @@ export function drawHurtBeds(ctx: CanvasRenderingContext2D, platforms: readonly 
     if (ims.some((im) => !im)) continue;
     let b = baked.get(g);
     if (b === undefined) {
-      if (bed.kind === 'brambles') {
+      if (bed.kind === 'brambles' && isLone(g)) b = bakeLone(g, ims[0]!, ims[1]!);
+      else if (bed.kind === 'brambles') {
         // (bakeThorns' canvas starts at the hollow's span, the x World 1's own draw uses, w1Pits.ts h.ox)
         const c = bakeThorns(g, ims[0]!, ims[1]!);
         b = c ? { c, ox: Math.floor(hollowSpan(g)[0]), oy: g.floor + THORN_BED.sink - c.height } : null;
