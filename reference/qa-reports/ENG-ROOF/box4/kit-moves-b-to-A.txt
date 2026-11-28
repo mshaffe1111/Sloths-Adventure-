@@ -1,0 +1,9 @@
+kit rolls moved (b) -> (A), by seed, sections, per-section and total platform counts (coarse; a full platform diff is owed): 8 of 48
+normal 11: seed 19018 -> 11, platforms 160 -> 183, sections differ
+normal 19: seed 27090 -> 19, platforms 167 -> 199, sections differ
+normal 21: seed 21 -> 21, platforms 203 -> 202, sections same
+easy 2: seed 2 -> 2, platforms 169 -> 169, sections same
+easy 6: seed 6 -> 6, platforms 177 -> 176, sections same
+easy 11: seed 19018 -> 11, platforms 151 -> 160, sections differ
+easy 19: seed 27090 -> 19, platforms 147 -> 186, sections differ
+easy 20: seed 20 -> 20, platforms 185 -> 183, sections same

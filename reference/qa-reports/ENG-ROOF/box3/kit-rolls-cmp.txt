@@ -1,0 +1,48 @@
+normal 1 SAME
+normal 2 used 17856->2 rerolls 2->0 plat 161->166 seqSame false nsec 23->23 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1006,"n":50} -> {"t":"w3-ledge","x0":640,"x1":1060,"n":52}
+normal 3 used 10946->3 rerolls 1->0 plat 195->160 seqSame false nsec 23->21 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":987,"n":50} -> {"t":"w3-ledge","x0":640,"x1":1021,"n":59}
+normal 4 used 11955->4 rerolls 1->0 plat 159->171 seqSame false nsec 21->23 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":987,"n":47} -> {"t":"w3-ledge","x0":640,"x1":1051,"n":55}
+normal 5 used 5->5 rerolls 0->0 plat 190->191 seqSame true nsec 23->23 firstMoved#3 {"t":"w3-drops","x0":183,"x1":916,"n":119} -> {"t":"w3-drops","x0":183,"x1":916,"n":118}
+normal 6 used 13973->6 rerolls 1->0 plat 160->190 seqSame false nsec 23->21 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1000,"n":46} -> {"t":"w3-ledge","x0":640,"x1":1021,"n":62}
+normal 7 used 14982->7 rerolls 1->0 plat 161->184 seqSame false nsec 23->24 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1042,"n":54} -> {"t":"w3-ledge","x0":640,"x1":1005,"n":57}
+normal 8 used 8->8 rerolls 0->0 plat 176->177 seqSame true nsec 21->21 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1004,"n":50} -> {"t":"w3-ledge","x0":640,"x1":1004,"n":51}
+normal 9 used 17000->9 rerolls 1->0 plat 192->181 seqSame false nsec 24->23 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1059,"n":61} -> {"t":"w3-ledge","x0":640,"x1":1045,"n":55}
+normal 10 used 41766->10 rerolls 4->0 plat 208->170 seqSame false nsec 24->22 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1012,"n":69} -> {"t":"w3-ledge","x0":640,"x1":994,"n":47}
+normal 11 SAME
+normal 12 SAME
+normal 13 SAME
+normal 14 used 14->14 rerolls 0->0 plat 177->176 seqSame true nsec 24->24 firstMoved#1 {"t":"w3-drops","x0":367,"x1":1072,"n":99} -> {"t":"w3-drops","x0":367,"x1":1072,"n":98}
+normal 15 used 38892->15 rerolls 3->0 plat 196->220 seqSame false nsec 24->24 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1028,"n":60} -> {"t":"w3-ledge","x0":640,"x1":986,"n":66}
+normal 16 used 16->16 rerolls 0->0 plat 193->194 seqSame true nsec 23->23 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1048,"n":67} -> {"t":"w3-ledge","x0":640,"x1":1048,"n":68}
+normal 17 SAME
+normal 18 SAME
+normal 19 used 42928->27090 rerolls 3->1 plat 183->167 seqSame false nsec 24->23 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":986,"n":48} -> {"t":"w3-ledge","x0":640,"x1":1049,"n":53}
+normal 20 used 43937->20 rerolls 3->0 plat 190->211 seqSame false nsec 23->24 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1019,"n":63} -> {"t":"w3-ledge","x0":640,"x1":1002,"n":64}
+normal 21 SAME
+normal 22 used 45955->22 rerolls 3->0 plat 166->195 seqSame false nsec 21->23 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1024,"n":55} -> {"t":"w3-ledge","x0":640,"x1":1029,"n":59}
+normal 23 used 31126->23 rerolls 1->0 plat 210->170 seqSame false nsec 23->21 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1009,"n":66} -> {"t":"w3-ledge","x0":640,"x1":983,"n":48}
+normal 24 used 40054->24 rerolls 2->0 plat 210->171 seqSame false nsec 24->23 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":976,"n":54} -> {"t":"w3-ledge","x0":640,"x1":989,"n":43}
+easy 1 SAME
+easy 2 used 17856->2 rerolls 2->0 plat 168->169 seqSame false nsec 23->23 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1006,"n":46} -> {"t":"w3-ledge","x0":640,"x1":1060,"n":57}
+easy 3 used 10946->3 rerolls 1->0 plat 172->164 seqSame false nsec 23->21 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":987,"n":46} -> {"t":"w3-ledge","x0":640,"x1":1021,"n":51}
+easy 4 used 11955->4 rerolls 1->0 plat 159->169 seqSame false nsec 21->23 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":987,"n":46} -> {"t":"w3-ledge","x0":640,"x1":1051,"n":46}
+easy 5 used 5->5 rerolls 0->0 plat 170->171 seqSame true nsec 23->23 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1057,"n":54} -> {"t":"w3-ledge","x0":640,"x1":1057,"n":55}
+easy 6 used 13973->6 rerolls 1->0 plat 169->177 seqSame false nsec 23->21 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1000,"n":48} -> {"t":"w3-ledge","x0":640,"x1":1021,"n":55}
+easy 7 used 14982->7 rerolls 1->0 plat 170->176 seqSame false nsec 23->24 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1042,"n":52} -> {"t":"w3-ledge","x0":640,"x1":1005,"n":48}
+easy 8 SAME
+easy 9 used 17000->9 rerolls 1->0 plat 205->179 seqSame false nsec 24->23 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1059,"n":64} -> {"t":"w3-ledge","x0":640,"x1":1045,"n":55}
+easy 10 used 41766->10 rerolls 4->0 plat 194->157 seqSame false nsec 24->22 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1012,"n":59} -> {"t":"w3-ledge","x0":640,"x1":994,"n":44}
+easy 11 SAME
+easy 12 SAME
+easy 13 SAME
+easy 14 used 14->14 rerolls 0->0 plat 186->188 seqSame true nsec 24->24 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1026,"n":57} -> {"t":"w3-ledge","x0":640,"x1":1026,"n":59}
+easy 15 used 38892->15 rerolls 3->0 plat 180->179 seqSame false nsec 24->24 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1028,"n":57} -> {"t":"w3-ledge","x0":640,"x1":986,"n":52}
+easy 16 used 16->16 rerolls 0->0 plat 183->185 seqSame true nsec 23->23 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1048,"n":56} -> {"t":"w3-ledge","x0":640,"x1":1048,"n":57}
+easy 17 SAME
+easy 18 SAME
+easy 19 used 42928->27090 rerolls 3->1 plat 181->147 seqSame false nsec 24->23 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":986,"n":50} -> {"t":"w3-ledge","x0":640,"x1":1049,"n":46}
+easy 20 used 43937->20 rerolls 3->0 plat 170->185 seqSame false nsec 23->24 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1019,"n":48} -> {"t":"w3-ledge","x0":640,"x1":1002,"n":52}
+easy 21 SAME
+easy 22 used 45955->22 rerolls 3->0 plat 158->180 seqSame false nsec 21->23 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1024,"n":48} -> {"t":"w3-ledge","x0":640,"x1":1029,"n":53}
+easy 23 used 31126->23 rerolls 1->0 plat 193->170 seqSame false nsec 23->21 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":1009,"n":48} -> {"t":"w3-ledge","x0":640,"x1":983,"n":46}
+easy 24 used 40054->24 rerolls 2->0 plat 183->166 seqSame false nsec 24->23 firstMoved#0 {"t":"w3-ledge","x0":640,"x1":976,"n":53} -> {"t":"w3-ledge","x0":640,"x1":989,"n":43}

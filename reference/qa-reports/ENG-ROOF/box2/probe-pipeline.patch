@@ -1,0 +1,21 @@
+diff --git a/src/game/gen2/pipeline.ts b/src/game/gen2/pipeline.ts
+index 266966a5..516374ce 100644
+--- a/src/game/gen2/pipeline.ts
++++ b/src/game/gen2/pipeline.ts
+@@ -5068,7 +5068,7 @@ function buildRolledOn(req: BuildRequest): Gen2Stage {
+         } catch (e) {
+           // (a down tower that could not mend a miss refuses the roll by name, tower.ts TowerRefusal: the roll is skipped and the stage
+           // rolled again, never thrown and never shipped with the miss, ENG-CATCH-e)
+-          if (e instanceof TowerRefusal) { towerRefused ??= e.message; repairs.push({ kind: 'reroll', note: `roll ${roll}: ${e.message}` }); break; }
++          if (e instanceof TowerRefusal) { if (process.env.PROBE) console.error(`PROBE roll ${roll} it ${it} REFUSED ${e.message}`); towerRefused ??= e.message; repairs.push({ kind: 'reroll', note: `roll ${roll}: ${e.message}` }); break; }
+           // (a slot the after-rules' swaps left with no section: this roll's repairs are spent, and the stage is rolled again; a build
+           // that throws with no such swap behind it throws as it always did. And a slot the SEARCH's own stage-wide bans left with no
+           // section (a section refused twice, bans[-1]: on a designed arc, the one brick of its beat): the roll is refused, never thrown;
+@@ -5126,6 +5126,7 @@ function buildRolledOn(req: BuildRequest): Gen2Stage {
+           return true;
+         };
+         if (!v.ok) {
++          if (process.env.PROBE) console.error(`PROBE roll ${roll} it ${it} FAIL ${String(v.why).slice(0,200)}`);
+           st.gen2.errors = checkStage(st, budget).errors;
+           if (!st.gen2.errors.length && v.why) st.gen2.errors = [v.why];
+           if (!best) best = st;
