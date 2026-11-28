@@ -1,13 +1,10 @@
 # ENG-FLAG-c: lane B box 3, the glow marker on t-eng-w3 9c01b3cc (R-165.603 merged by hash). Branch t-eng-flag-b. Opus 5.5 xhigh
 
-## EXACT NEXT STEP (written Sat 11/28 6:28 PM ET by `TZ=America/New_York date`)
-NOT YET FROZEN, only for want of counts on the merge b814cd99 (tip 9c01b3cc merged by hash; no red so far). RUNNING on frozen
-worktrees (ENG-FLAG-c's machine): the suite in 3 shards, the 16-layout lock of 9c01b3cc and of b814cd99, seedlist 1-1, generality.
-DONE on b814cd99: tsc 0, dark toy 24/0, plants 3/3 (own tree), gates.yml:157's full tool line 354/0. NEXT: when they end, every
-World 1 + 2 stage unchanged and only the ruled 8 World 3 stages by `glow` (the lock), suite 0 fail (known todos only) -> counts
-below, commit = THE FREEZE HASH -> '@parent'; the lead starts the tails; on green, land: merge the then-tip by hash, re-check,
-fast-forward t-eng-w3, `git ls-remote` equal. Ruling (a) below is NOT in this freeze: ENG-DYPX builds it after R-165.609.
-
+## EXACT NEXT STEP (written Sat 11/28 6:50 PM ET by `TZ=America/New_York date`)
+FROZEN: the marker on t-eng-w3 9c01b3cc = this commit's parent chain (code b814cd99; this commit adds reports only). Every D168 gate
+green (counts below). NEXT: (1) the lead starts the tails on the freeze hash. (2) On their green, LAND: merge the then-tip of t-eng-w3
+by hash (4c7712a9 at the freeze, R-165.601 + R-165.597: dark.ts darkRims; a trial merge here was clean), re-check the files both sides
+changed (dark.test + darkBots on the merge, tsc), fast-forward t-eng-w3, `git ls-remote` equal. (3) Ruling (a) below goes to ENG-DYPX.
 ## The lead's ruling (a) (its R-id the lead's): the tower flag placer falls back inside its own check's window. FOR ENG-DYPX, after R-165.609
 CAUSE (n11/probe-n11.txt, on t-kit-w3a 6faf6a11 + the marker + n11/n11-probe.patch): a hard node's flag is placed ONLY in
 [h - before, h - clear] = [h-2400, h-1500] (tower.ts:1479 `bestIn(h - rule.before, h - rule.clear)`), while the check accepts any flag in
@@ -41,8 +38,10 @@ glowBox, the merged dark, b814cd99's one conflict), protoStage.ts glowDark + roo
   suite 3 shards 1396 + 1368 + 1459 = 4223 pass, 0 fail, 3 todo (suite-1958d6e6.txt); CLAUDE.md's 5 tool tests 50/0; seedlist 1-1
   PASS (161); lock vs 47b7953e 94/102 unchanged, 3-1..3-3, 3-5..3-9 in `zones` only, 256/256 equal with `glow` stripped.
   THE LEAD'S RULING: an INTENDED change (no World 3 stage ships); every World 1 and World 2 stage is in the unchanged 94.
-- b814cd99 vs 9c01b3cc: tsc 0; dark.test.ts 24 pass 0 fail; plants 3/3 CAUGHT (a separate frozen tree); the FULL CI tool line
-  (gates.yml:157) 354 pass 0 fail; suite, lock, seedlist 1-1, generality RUNNING (added here at the freeze).
+- b814cd99 vs 9c01b3cc (frozen worktrees): tsc 0; dark.test.ts 24/0; plants 3/3 CAUGHT (own tree); gates.yml:157's full tool line
+  354/0; seedlist 1-1 PASS (161, 0 refused); generality PASS (26/26); suite 1396 + 1368 + 1461 = 4225 pass, 0 fail, 3 known todos
+  (suite-b814cd99.txt; R-165.576's mixer/support.test.ts:27 NOT red here); lock 94/102 unchanged, all 20 World 1 + 2, the ruled 8
+  World 3 in zones only, 256/256 equal with glow stripped (lock-vs-9c01b3cc.txt).
 - 3-1's real row on 6faf6a11 (n11 now filled), r1count, 16 rolls: marker 21 flags errors on 15/16, ALL 'none before the hard node
   n11'; no marker 50 on 16/16 (way apart 24, n11 23, exit 3) (n11/r1count-6faf6a11-*.txt). The cause and fix: above.
 
