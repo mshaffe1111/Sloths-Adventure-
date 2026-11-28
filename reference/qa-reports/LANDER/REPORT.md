@@ -16,6 +16,13 @@ change vs ae212a7f is tower.ts + tower.test.ts only; the L1 merge side vs ae212a
    re-print both sides' `git diff --name-only <mergebase> <side> -- src tools` (overlap = stop); on that frozen tree tsc,
    generalitycheck and the same 166-file set (tower's 8 importers + the lure files' importers) in 3 background shards; all green ->
    fast-forward push to t-eng-w3 (`--is-ancestor` from the tip), `git ls-remote` equal, send '@parent' the hash.
+## LANDER-b (attempt 1, Landing 2) progress, stamped 3:35 PM ET
+- t-eng-w3 still ae212a7f at start (the LURE not yet landed; waiting on the lead's message). Pre-built L2 by the packet's order (a
+  branch at 74824212, t-eng-w3's expected tip 5772463958 merged in by hash, --no-ff): **e55091bcabd61d56c01ef8371f34395bafd2c47f**
+  (parents 74824212, 57724639), local only, frozen worktree /home/user/wt-land2 (node_modules symlinked). Overlap vs ae212a7f: tower
+  side tower.ts + tower.test.ts; lure side 18 files, no tower file: NONE. The 8 tower-importing tests are all in landing1-testset.txt.
+- On e55091bc: tsc, generalitycheck and the 166-file set in 3 shards started in the background (logs in the session scratchpad).
+- Use e55091bc only if t-eng-w3's tip is exactly 5772463958 when it lands; any other tip: redo the merge on it.
 ## Done-items
 - L1 step 1: fetched; t-eng-w3 ae212a7f0622e5eb7c583f60487e7ac4fdd8704b; t-eng-lure-wip-f 321b5673c83bab04816582dc88a8dafc6f221627.
 - L1 step 2: dcccd1641 is an ancestor of both. Tower side (src/tools): gen2/tower.ts, tower.test.ts. Lure side: 18 files (castPlay,
