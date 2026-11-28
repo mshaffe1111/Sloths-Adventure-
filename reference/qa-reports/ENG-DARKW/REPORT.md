@@ -1,11 +1,11 @@
 # ENG-DARKW (R-165.597, R-165.601; for 3-1 READY R6): box 6, branch t-eng-dark597 from 329b1672 (R-165.603 frozen)
 
-## EXACT NEXT STEP (stamped Sat 11-28 4:22 PM ET by `TZ=America/New_York date`; box 6; see "At the line" for the final state)
-R-165.601: DONE to step 2 (toy RED on 329b1672, fix, GREEN, plant = the base run). OPEN: (a) read box6/tdark-fix.txt (dark +
-darkBots + darkHarness on the fix: 0 fail needed); (b) the lock: base box6/lock-329b1672.json vs fix box6/lock-fix.json (both
-`lockall --layouts 16 --out`); compare with `npx tsx tools/engine/lockall.ts --layouts 16 --intended 3-1 --check box6/lock-329b1672.json`
-on the fix tree, or diff the two JSONs: expect 0 stages moved (lay identical, below); (c) castBots 3-1 1-40 both settings all five
-bots, base vs fix, AFTER R-165.597 is in (one run for both fixes; for 601 alone the bots' input is proven identical below).
+## EXACT NEXT STEP (stamped Sat 11-28 4:36 PM ET by `TZ=America/New_York date`; box 6, at the line)
+R-165.601 DONE both halves (darkRims' light + the bot's give-up on a woken light), each RED on 329b1672, GREEN, planted; lock 102/102;
+lay x40 identical; dark set 80/80. RUNNING at the line (started 4:29 PM): castBots 3-1 1-40 both settings all five bots, base
+329b1672 (box6/cast-329b1672.txt, rows-329b1672.jsonl) vs head (cast-fix.txt, rows-fix.jsonl). PREDICTED (the change acts only past
+GLOW_GIVEUP on a woken light): the moved rows are exactly the base rows with a give-up (box 5: child Easy 23, 24). NEXT: diff the rows;
+each moved row traced (rule 28: the rescue spot first); any other moved row is a red to trace before anything else. Then R-165.597.
 R-165.597 (not started in code; box 6's search tr/s597.mts measured the wrong press and was stopped): 1. the toy, RED on 329b1672:
 box 3's geometry (middle Easy 13 on f6c18672: a double pressed x 278 toward the rim at x 70, y 3975) rebuilt as a SHAPE toy on the
 toy row (darkBots.test.ts:39's pattern: placeAt the middle on Easy at a hop rim's piece, running, the rim's light asleep; force the
@@ -44,8 +44,13 @@ snapHop/bonkHop/bonkHops, lianaHop, pending, this.jump) and set glowStop as glow
 - tsc EXIT 0 (box6/tsc-fix2.txt, after both fixes); generalitycheck PASS, 68 files, 26 literals, 26 known (box6/gen-fix2.txt).
 - dark + darkBots + darkHarness on the R-165.601 dark.ts fix (before the give-up fix): tests 59, pass 59, fail 0, EXIT 0 (box6/tdark-fix.txt).
 
-## At the line
-(filled at hand-over)
+## At the line (4:36 PM ET)
+- Lock (D170): base 329b1672 vs head, `lockall --layouts 16 --out` both: 3264 builds of 102 stages each, 0 stages moved (box6/lock-cmp.txt;
+  lock-329b1672.json, lock-fix.json; both EXIT 0). 3-1 itself unmoved (R-165.601 moves no roll, above).
+- Dark set on the head (both fixes): dark, darkBots, darkHarness, sporeBots, w3HazardAsks, rootLay, rootRow: tests 80, pass 80, fail 0,
+  EXIT 0 (box6/tdark-fix2.txt). D168 vs the LANDING base: not yet (603 not landed; the lead sends the hash).
+- R-165.597: NOT done (code not started): cut for scope inside the box, plan above. No FREEZE yet: the head is not frozen until castBots
+  is read and R-165.597 is in, or the lead rules 601 lands alone.
 
 ## Learned (box 6)
 - A toy for a bot decision is built where the decision is made, not searched for by placing him and waiting: the placed bot re-plans
