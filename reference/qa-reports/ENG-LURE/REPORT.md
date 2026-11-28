@@ -6,8 +6,8 @@ FROZEN CODE HEAD **b03cb2c64** (t-eng-w3 dcccd1641 already in it; tip unchanged 
 1. Pre-freeze importers on that tree (started 2:31 PM ET): shard A (lureBots, w3Lure, darkBots, rootBots, sporeBots, teachSpoken,
    tower) and shard B (eagleGlance, firstTimerBot, w6Stages, w1ForwardEnd, tipBand, tools/inspect/firsttimer, coveragecheck).
    DONE: A 110/110, B 65/65; b03cb2c64 SENT to the lead for the 6 shards' tails (box 6).
-2. Then on the same frozen tree: gates.yml 'rolled' line 157 (the engine tools' tests, which hold every tools/inspect importer of
-   firsttimer.ts), tipwalk --layouts 4, registrycheck, and `npx tsx --test tools/inspect/tierBots.test.ts`.
+2. DONE on the same frozen tree: gates.yml 'rolled' job (line 157's 39 tool test files, every tools/inspect importer of
+   firsttimer.ts: 354/354; tipwalk --layouts 4 PASS; registrycheck exit 0) and tierBots 9/9. Sent to the lead.
 3. On the lead's relay (both tails green): land b03cb2c64 (plus this docs commit) on t-eng-w3 by hash, `git ls-remote` equal, send it.
 4. OWED: the action frames (ring, yawn; landing, climb, puff) as CLIPS (D63), on the harness below with the bot driving.
 ## Done-items (box 6)
@@ -57,4 +57,4 @@ game), D63 (action frames owed as clips, not passed on stills), D30 (stamps from
 - Hook a skill where the decision is made, found by tracing the bot's own state per frame, not by guessing the branch (one try lost).
 ## Turnover note: reference/handoffs/engine-core.md is rewritten at the landing box; this REPORT carries the open items.
 ## Gates (b03cb2c64, frozen tree)
-- shard A **110/110**, shard B **65/65**; roadmap, time, known PASS. rolled (gates.yml:157, from 2:34 PM ET), tierBots (2:37): RUNNING.
+- shard A **110/110**, shard B **65/65**; rolled **354/354**, tipwalk PASS, registrycheck 0; tierBots **9/9**; roadmap, time, known PASS.
