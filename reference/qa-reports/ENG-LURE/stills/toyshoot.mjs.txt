@@ -1,0 +1,79 @@
+// scratch (not committed): stills of the call and bait toys on 3-2's draft row, on the draftshoot.mjs pattern (draftBoot.ts readies the
+// draft in the page; the toy kit swapped in and its seed planted in the page's own module graph). Every await is logged with a timeout.
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const root = '/home/user/Sloths-Adventure-';
+const [outDir, toysFile, onlySet] = process.argv.slice(2);
+const toys = JSON.parse(fs.readFileSync(toysFile, 'utf8'));
+const port = 5199;
+fs.mkdirSync(outDir, { recursive: true });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const t0 = Date.now();
+const log = (...a) => console.log(((Date.now() - t0) / 1000).toFixed(1), ...a);
+const step = async (name, p, ms = 120000) => { log('>', name); const r = await Promise.race([p, sleep(ms).then(() => { throw new Error('TIMEOUT ' + name); })]); log('<', name); return r; };
+const vite = spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+let vout = '';
+vite.stdout.on('data', (d) => (vout += d));
+for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
+log('vite up');
+const browser = await chromium.launch();
+try {
+  for (const setting of onlySet ? [onlySet] : ['normal', 'easy']) for (const o of [{ id: 'port', viewport: { width: 390, height: 844 } }, { id: 'land', viewport: { width: 844, height: 390 } }]) {
+    const ctx = await browser.newContext({ viewport: o.viewport, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+    await ctx.route(/script\.google\.com/, (r) => r.abort());
+    await ctx.addInitScript((s) => { globalThis.__GEN2_DRAFT = '3-2'; globalThis.process ??= { env: {} }; try { localStorage.setItem('sloth_difficulty', s); } catch {} }, setting);
+    await ctx.route(/\/src\/main\.tsx(\?.*)?$/, async (r) => { const resp = await r.fetch(); r.fulfill({ response: resp, body: `import "/tools/engine/draftBoot.ts";\n${await resp.text()}` }); });
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => log('pageerror', e.message.slice(0, 200)));
+    page.on('console', (m) => { if (m.type() === 'error') log('console.error', m.text().slice(0, 160)); });
+    await step('goto', page.goto(`http://127.0.0.1:${port}/?layout=1&lessons=off`, { timeout: 300000 }), 300000);
+    await step('__play', (async () => { while (!(await page.evaluate(() => typeof window.__play === 'function'))) await sleep(1000); })(), 300000);
+    for (const toy of ['call', 'bait']) {
+      const T = toys[toy];
+      await step(`plant ${toy}`, page.evaluate(async ({ toy, T }) => {
+        const h = await import('/src/game/gen2/lureHarness.ts');
+        const L = await import('/src/game/gen2/listed.ts');
+        const S = await import('/src/game/gen2/seedList.ts');
+        const kit = toy === 'call' ? h.kitOf() : h.baitKitOf();
+        L.LISTED['3-2'].kit = () => kit;
+        S.plantSeedList('3-2', { dict: T.dict, seeds: [T.seed], plans: [T.packed] });
+        return true;
+      }, { toy, T }));
+      await step(`play ${toy}`, page.evaluate(() => window.__play('3-2', 1)));
+      await step('engine', (async () => { for (;;) { const ok = await page.evaluate(() => { const e = typeof window.__engine === 'function' ? window.__engine() : window.__engine; return !!(e && e.currentStage && e.player); }); if (ok) return; await sleep(500); } })());
+      const info = await page.evaluate((toy) => {
+        const e = typeof window.__engine === 'function' ? window.__engine() : window.__engine;
+        const s = e.currentStage, cast = s.proto?.cast;
+        const stone = cast?.sounds?.[0], lure = cast?.lures?.[0];
+        const R = Object.getPrototypeOf(e).render;
+        e.render = function () {
+          const pin = window.__pin;
+          if (pin && this.player) { const p = this.player; p.x = pin.x; p.y = pin.y; p.vx = 0; p.vy = 0; p.grounded = true; p.invincibleTimer = 0; if (this.lives < 5) this.lives = 9; }
+          R.call(this);
+        };
+        const plats = s.platforms.filter((p) => p.type === 'solid');
+        // call: just short of the stone on its floor; bait: at the ledge's edge over the bank (the ledge: the floor whose end is nearest over the lure, highest)
+        let pin;
+        if (toy === 'call') pin = { x: stone.x - 70, y: stone.y };
+        else { const led = plats.filter((p) => p.x + p.width <= lure.x && p.y < lure.y - 300).sort((a, b) => (b.x + b.width) - (a.x + a.width))[0]; pin = { x: led.x + led.width - 40, y: led.y }; }
+        return { seed: s.gen2?.seed, diff: localStorage.getItem('sloth_difficulty'), built: e.difficulty ?? s.difficulty ?? null, stone, lure, pin, foes: s.enemies.filter((q) => q.type === 'ocelot').map((q) => Math.round(q.x)) };
+      }, toy);
+      log(toy, setting, o.id, 'BUILT', JSON.stringify(info));
+      await page.evaluate((p) => { window.__pin = p; }, info.pin);
+      for (const at of [1500, 3700, 6000]) {
+        await sleep(at === 1500 ? 1500 : at - (at === 3700 ? 1500 : 3700));
+        const f = path.join(outDir, `${toy}-${setting}-${o.id}-${at}.png`);
+        await step('shot', page.screenshot({ path: f }));
+      }
+      await page.evaluate(() => { window.__pin = null; });
+    }
+    await ctx.close();
+  }
+} finally {
+  await browser.close();
+  vite.kill();
+}
+log('done');
