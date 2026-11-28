@@ -25,8 +25,12 @@ b. THE DROP LINE: THE LEAD RULED (b): the line goes where a soft drop really is,
    rim, said after the stop) is 900+ px before the first drop on every roll; at T's end it is short. CAUTION: w3StillDark is shared
    (3-2's pool reads it, w3Noise), so a socket on it speaks in 3-2 too: the socket belongs on a 3-1-only copy or the arc's piece.
    Wire it when the keeper answers; until then everything else (the lead).
-c. THE PUFF LINE: on 3-1's first rest after X (an R brick of the arc's own, `feel ['3-1']`, tip `allow ['3-1.teach.puff']`; tipsSaid
-   says it once, at the first R) and measure W's first puff minus the tip >= 800 on the built roll; the W brick is the arc's.
+c. THE PUFF LINE, MEASURED (boxj/puff-8x2.txt, EXIT 0; probe/tips.mts PUFF=0.3: the probe's rest copy holds the tip at 0.3): said on
+   3-1's first rest after X (n6) on 16/16 rolls, a TEACH hint, 2,638-4,606 px before W's start (n8; W's first puff is past its start, so
+   this is a floor); between them only n7, a climb down (Dc1_), nothing that hurts. OK by rule 6's 800; the lead's call whether 2,600+
+   reads too early. TO WIRE: a 3-1-only rest (as w3Arrive31: w3Ledge, rest only, feel ['3-1'], own, tip `allow ['3-1.teach.puff']` at
+   0.3; tipsSaid says it once, at the first R) + a playerText test; the arc puts it in 3-1's pool. The puffs themselves need the
+   tagged code (`@puff`): re-measure to W's first puff on the R1 roll.
 d. THE SKY LINE: THE LEAD RULED: by x at S's last rim is OK for READY if a still shows it lands as the last glowworm wakes on the page,
    upright and sideways; early or late on the page: say so with the still and it goes to the engine lane.
 e. Then playerText, dotLines, writtenKeys, dotGuide, teachTips, tipwalk (tools/engine/tipwalk.test.ts) and the full suite (UNRUN), and

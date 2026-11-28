@@ -18,7 +18,7 @@ for (const t of parseCode(CODE)) { const ty = t.content ? TYPE_OF_LETTER[t.conte
 const TIP = (id: string, on: string, t: number) => ({ id: 'tip-' + id, role: 'tip', on, t, allow: [id] });
 const sections = [
   w3Arrive31,
-  { ...w3Ledge, id: 'w3t-rest', jobs: ['rest'], content: 'structural', phases: ['rest'], maxPerStage: CAP },
+  { ...w3Ledge, id: 'w3t-rest', jobs: ['rest'], content: 'structural', phases: ['rest'], maxPerStage: CAP, ...(process.env.PUFF ? { sockets: [...w3Ledge.sockets, TIP('3-1.teach.puff', 'ledge', Number(process.env.PUFF))] } : {}) },
   { ...w3Ledge, id: 'w3t-exit', jobs: ['exit'], content: 'structural', phases: ['goal'] },
   { ...w3Drops, id: 'w3t-drops', jobs: ALL, content: 'ground', maxPerStage: CAP },
   { ...w3Walk, id: 'w3t-walk', jobs: ALL, content: 'floating', maxPerStage: CAP },
@@ -43,6 +43,13 @@ for (const seed of (process.env.SEEDS ?? "1").split(",").map(Number)) for (const
   const ds = dl && st.platforms.find((p: any) => p.x - 2 <= dl.entry.x && dl.entry.x <= p.x + p.width + 2 && Math.abs(p.y - dl.entry.y) < 60);
   const drop = dl && ds ? dl.s0 + Math.abs(dl.entry.x - (dl.exit.x < dl.entry.x ? ds.x : ds.x + ds.width)) : NaN;
   console.log(`DROP ${d} ${seed}: first w3t-drops sec ${di} node ${st.gen2.sections[di]?.node} leg s0 ${dl && Math.round(dl.s0)} shelf ${ds && Math.round(ds.width)} first drop r${Math.round(drop)}; minus T rim ${Math.round(drop - rim)}; T leg end r${leg && Math.round(leg.s0 + leg.len)}`);
+  if (process.env.PUFF) {
+    const secs = st.gen2.sections, legOf = (i: number) => route?.legs?.[i];
+    const ph = (st.proto.hints ?? []).find((q: any) => q.text === "Puffs light up too! Don't land in the cloud!");
+    const ri = secs.findIndex((x: any) => x.template === 'w3t-rest'), wi = secs.findIndex((x: any) => x.node === 'n8');
+    const pr = ph && legOf(ri) ? at(ph.x, legOf(ri).entry.y) : NaN, wr = legOf(wi)?.s0 ?? NaN;
+    console.log(`PUFF ${d} ${seed}: tip on ${secs[ri]?.template}[${secs[ri]?.node}] r${pr} teach ${!!ph?.teach}; W (n8) ${secs[wi]?.template} starts r${Math.round(wr)}; W-tip ${Math.round(wr - pr)} ${wr - pr >= 800 ? 'OK' : 'SHORT'}`);
+  }
   console.log(`STILL ${d} ${seed}: T leg ${ti} s0 ${leg && Math.round(leg.s0)} shelf a ${shelf && Math.round(shelf.width)} rim r${Math.round(rim)}; tip x${h && Math.round(h.x)} r${hr} teach ${!!h?.teach}; rim-tip ${Math.round(rim - hr)} ${rim - hr >= 800 ? 'OK' : 'SHORT'}; errors ${st.gen2.errors.length} ${JSON.stringify(st.gen2.errors).slice(0, 300)}`);
   if (process.env.ROWS) for (const s of st.gen2.sections) console.log('  ' + row(s));
   if (process.env.ROWS) for (const h of st.proto.hints ?? []) console.log(`  HINT x${Math.round(h.x)} r${at(h.x, h.y ?? 0)} ${h.teach ? 'TEACH ' : ''}"${h.text}"`);
