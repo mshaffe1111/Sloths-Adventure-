@@ -760,6 +760,13 @@ export interface GraphBrief {
   /** a PACER to race on the stage's race leg (the run leg after its last column; pacer.ts, gen2/pacerLay.ts; 2-7's mail boat): the
    *  world's flown table its time is set from. Absent: no pacer, the stage laid as it always was */
   pacer?: import('../pacer.ts').PacerRow;
+  /** a FLOOD CLOCK (flood.ts, gen2/floodLay.ts; 2-8's rising river): the world's flown table its close is checked against; the waters it
+   *  raises are the stage's rivers laid from rows with a `flood` mark. Absent: no flood, the stage laid as it always was */
+  flood?: import('../flood.ts').FloodRow;
+  /** a TEMPO (tempo.ts; 2-9's court, reference/design/2-9.md NEW 1): one bar every clock of the stage keeps: every liana locked to it (its
+   *  swing the bar, its phase the lock), every river, stage clock and beat a whole number of beats with its phase on a beat, each one off
+   *  named (tempo.ts tempoFaults). Absent: no tempo, the stage laid as it always was */
+  tempo?: import('../tempo.ts').TempoSpec;
   /** the pacer race's END lines (pacer.ts RaceEnds; 2-7's jetty): a tip id of the world's for a win and for a loss, each with who says
    *  it; one is said once, as he reaches the dock (engine.ts sayRaceEnd). Absent: the race ends unsaid. Read only with `pacer` */
   raceEnd?: import('../pacer.ts').RaceEnds<import('../pacer.ts').RaceEndLine>;
@@ -833,6 +840,8 @@ export interface FilledSocket {
   y: number;
   /** a tip whose id named no Dot line: nothing was said (the roll fails by name, pipeline buildGen2Stage) */
   unsaid?: boolean;
+  /** a posted sentry's socket (a row tagged 'posted') with no ground to stand on: what was missed (the roll fails by name, ENG-29-e) */
+  unposted?: string;
   /** a pickup socket of a node whose code fixed its pickups (`:$n`, nodeAsks.ts): how many it laid (else the socket's own count) */
   count?: number;
 }

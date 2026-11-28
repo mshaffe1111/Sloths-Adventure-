@@ -115,6 +115,7 @@ import { drawLadder, drawLily, drawLogComing, drawRiverFoam, drawRiverLog, drawR
 import type { RiverZone } from './river.ts';
 import { rideHidden, ridersOf, stepRiders, type Riders } from './ridePickups.ts';
 import { RIDE } from './ride.ts';
+import { FloodClock, floodDeep } from './flood.ts';
 import { driftCycle, driftProgress, driftX, floodLevel, lianasOver, logClock, logKnocks, LOG_DROP, DRIFT_CATCH, onRiver, riverAt, type DriftInfo } from './river.ts';
 import { GLOW_SHOWN, letGoLands, letGoTable, type LetGoTable } from './letGoCue.ts';
 import { heard, NOISE } from './noise.ts';
@@ -136,7 +137,7 @@ import { drawKitDecor } from './puzzleArt.ts';
 import { drawDress } from './dressArt.ts';
 import { drawInvDress } from './art/invDress.ts';
 import { drawWaterSign, signRattle } from './waterSign.ts';
-import { ROOM_CAM, roomCentre, roomFloor, roomLean, roomView } from './puzzleCamera.ts';
+import { earOf, ROOM_CAM, roomCentre, roomFloor, roomLean, roomView, roomZoomStep, type CamEar } from './puzzleCamera.ts';
 /** no World 5 pieces for Dot to point at (any other world) */
 const NO_W5_THINGS: readonly never[] = [];
 /** over a stacked leg's earth (stackViewFloor), the lowest share of the view his feet may sit at when the view's foot is held up */
@@ -179,6 +180,8 @@ import {
 } from './rules.ts';
 import { InputEngine } from './inputEngine.ts';
 import { sound } from './audio.ts';
+import type { DrumBeat } from '../audio/drum.ts';
+import { drumDoubled, tempoBeat, type TempoSpec } from './tempo.ts';
 import { FIND_BY_ID } from './finds.ts';
 import { bossMaterial, materialFor } from '../audio/combat.ts';
 import { FEET, endStagger, isPredator, staggerPredator, stepPredator, stepSpider, turtleGuard } from './predatorAI.ts';
@@ -632,6 +635,17 @@ export class GameEngine {
   private readonly breathLags = new Map<string, number>();
   private breathWatch: BreathWatch[] = [];
   private get gameTime(): number { return this.clock.time(); }
+  /** the court's drum (2-9.md NEW 2, R-165.449): the stage's beat on this run's setting, made once per tempo */
+  private drumBeat: { t: TempoSpec; b: DrumBeat } | null = null;
+  /** every step on a stage with a tempo (after the clock's step, and through a lost life's down, where game time stands): the drum's
+   *  hits are put on the audio clock where game time will reach them (audio/drum.ts DrumSchedule) */
+  private drumStep() {
+    const t = this.currentStage.tempo;
+    if (!t) return;
+    if (this.drumBeat?.t !== t) this.drumBeat = { t, b: { beats: t.beats, beat: tempoBeat(t, this.easy) } };
+    // (the twist, ENG-29-e G1: doubled while his middle is inside a span the brief's mark laid, tempo.ts drumDoubled, on both settings)
+    sound.drumTick(this.drumBeat.b, this.gameTime, drumDoubled(t, this.player.x + this.player.width / 2));
+  }
   private set gameTime(t: number) { this.clock.seek(t); }
   private standingOnId: number = -1;
   private riverHinted = false;
@@ -848,6 +862,8 @@ export class GameEngine {
   private watch: WatchState = newWatch();
   /** the little ones that follow him home and the herons that watch them (2-3: proto.follow, followPlay.ts); null on every other stage */
   follow: FollowPlay | null = null;
+  /** a laid flood's clock (flood.ts, gen2/floodLay.ts; 2-8): started by its start cage, never reset by a respawn (nothing drains) */
+  floodClock: FloodClock | null = null;
   private watchEagle: Enemy | null = null;
   private watchFrom = { x: 0, y: 0 };
   private bushRustle = new Map<number, number>();
@@ -1118,6 +1134,7 @@ export class GameEngine {
     if (this.tide) this.currentStage.waterY = this.tide.y;
     this.watch = newWatch();
     this.watch.dur = 5; // the first pass waits a little longer, for the hint to be read
+    this.floodClock = this.currentStage.flood ? new FloodClock(this.currentStage.flood) : null;
     this.bushRustle.clear();
     this.glowStill = 0;
     this.glowWake.clear();
@@ -1797,9 +1814,11 @@ export class GameEngine {
     // a life lost: the world holds for the beat (AN-1; in update, so the bots that play the engine directly have it too)
     if (this.down) {
       this.stepDown(dt);
+      this.drumStep();
       return;
     }
     this.clock.step(dt);
+    this.drumStep();
     // (a breathing row aimed at his last put-back: when he reaches its mark, the pace he came back at is kept for the next: breathAim.ts)
     if (this.breathWatch.length) this.breathWatch = noteArrivals(this.breathWatch, this.player.x + this.player.width / 2, this.clock.time(), this.breathLags);
     this.irisOpen = Math.max(0, this.irisOpen - dt);
@@ -1970,6 +1989,17 @@ export class GameEngine {
     // (a pickup riding a carrier goes where it went this step: a petal on a log, ridePickups.ts)
     this.riders = ridersOf(this.collectibles, this.platforms, this.riders);
     if (this.riders.list.length) stepRiders(this.riders);
+    // a laid flood (flood.ts, gen2/floodLay.ts): its clock raises its waters to paddling depth; the low road turns deep at the close and the
+    // little ones in it are set on its near bank (followPlay.ts floodClosed). Nothing drains, and a respawn keeps it
+    if (this.floodClock) {
+      const { levels, closed } = this.floodClock.step(this.gameTime);
+      const rivers = this.currentStage.rivers ?? [];
+      this.floodClock.f.waters.forEach((w, i) => {
+        const r = rivers[w.river];
+        if (r) r.surfaceY = levels[i];
+      });
+      for (const w of closed) this.follow?.floodClosed(w);
+    }
     // 2-8: rising water. It starts once he steps in, and covers the low reed islands; out on a bank again (either one) it drains away as
     // fast as it rose, so a little one left behind can still be gone back for (every one of them is the goal)
     for (const r of this.currentStage.rivers ?? []) {
@@ -2997,7 +3027,7 @@ export class GameEngine {
         p.vy = 0;
         p.grounded = true;
         p.invincibleTimer = Math.max(p.invincibleTimer, 1);
-      } else if (river?.safe && p.y > river.surfaceY + 8 && !this.isGameOver) {
+      } else if (river?.safe && !this.floodDeepRiver(river) && p.y > river.surfaceY + 8 && !this.isGameOver) {
         // a teaching river (2-1): a splash and back to the bank to try again, no life lost
         this.spawnWaterSplash(p.x, river.surfaceY);
         sound.playSplash(1);
@@ -4549,6 +4579,8 @@ export class GameEngine {
     if (c.collected) return;
     c.collected = true;
     c.freedAt = this.gameTime;
+    // (a flood's clock starts at its start cage, the last one met: flood.ts)
+    this.floodClock?.freed(c.id, this.gameTime);
     this.player.crittersRescued++;
     // (2-3: the little one drops out and follows him; the goal counts it once it is home, rescueCount)
     if (this.follow && c.critter && c.critter !== 'eaglet') this.follow.free(c.critter, { x: c.x, y: c.y }, this.landUnder(c.x, c.y + 26));
@@ -4910,7 +4942,8 @@ export class GameEngine {
         markTipHeard(FIRST_OF_STAGE, `cast:${way}`);
         this.guide(line, 4);
       }
-      p.enemiesDefeated++;
+      // (a foe the goal does not name, Enemy.uncounted, moves no count: goals.ts goalCounts leaves him out of the total too)
+      if (!e.uncounted) p.enemiesDefeated++;
       if (!e.minion && e.type !== 'boss' && e.type !== 'ant_hazard') this.statKills[e.type] = (this.statKills[e.type] ?? 0) + 1;
       recorder.event('chasedOff', e.type);
       sound.playWhoosh();
@@ -5279,7 +5312,7 @@ export class GameEngine {
     e.koTimer = 0;
     e.koAngle = 0;
     e.koLanded = false;
-    p.enemiesDefeated++;
+    if (!e.uncounted) p.enemiesDefeated++;
     if (e.groundY === undefined) e.groundY = e.y;
     if (isPredator(e.type)) staggerPredator(e); // open crouch pose, then the hop and flop
     const ko = koLaunch(e, dir);
@@ -5817,6 +5850,8 @@ export class GameEngine {
     this.player.vx = 0;
     this.camera.trauma = Math.max(this.camera.trauma, 0.25);
     this.down = { t: 0, reason, last };
+    // (game time stops here: the drum's hits not yet sounded are cut, put back on their beats when it runs again)
+    if (this.currentStage.tempo) sound.drumHold(this.gameTime);
   }
 
   /** the life-lost beat, one frame: when it is over, the flag (or the Game Over card) */
@@ -6389,7 +6424,7 @@ export class GameEngine {
         //  river's box above ends there, one clip, DRESS-27b)
         if (painted && drawSafeRiverOver(ctx, logs, r.surfaceY, t, r.dir, r.speed)) {
           for (const lg of logs) {
-            if (lg.drift?.look === 'raft') continue;
+            if (lg.drift?.look === 'raft' || lg.drift?.look === 'barge') continue;
             const ly = safeLogLine(lg, t);
             for (let x = lg.x + 22; x < lg.x + lg.width - 8; x += 50) drawRiverFoam(ctx, Math.round(x / 50) + lg.id, x, ly + 2, 56, 0.75, (lg.id + Math.round(x / 50)) % 2 === 0);
           }
@@ -6755,7 +6790,7 @@ export class GameEngine {
     }
     // a puzzle room (puzzleCamera.ts): the view leans from him toward the part of the puzzle that matters now, or goes to a far gate
     // that has just opened; outside every room this is nothing
-    const kf = !look && this.kit ? this.kit.camFocus(p, vw * this.roomZoom, vh * this.roomZoom, this.roomFloorNow()) : null;
+    const kf = !look && this.kit ? this.kit.camFocus(p, vw * this.roomZoom, vh * this.roomZoom, this.roomFloorNow(), this.kitEars()) : null;
     if (kf) {
       // (moved from the lean point just enough to keep the key box in: the stone, its basket and the cage it lifts, all at once)
       const lean = roomLean(p.x, p.y - 45, kf.x, kf.y);
@@ -6873,7 +6908,8 @@ export class GameEngine {
     // back by 60 px or more, and on 5-4's long silk lines upright (320 x 782) he swung out past the left edge (QA v200). The framing is
     // the aim's; this only keeps his whole body (and a little room) inside while the camera catches up (cameraFollow.ts keepHeroX)
     const teaK = this.teaAimK();
-    const kept = keepHeroX(this.camera.x, p.x, vw);
+    // (a puzzle room's pan to a far gate or to the far guards a bell calls goes there for a moment, leaving him: puzzlePlay.ts ring, ENG-CAM29)
+    const kept = this.roomAim?.pan ? this.camera.x : keepHeroX(this.camera.x, p.x, vw);
     this.camera.x = kept + (this.camera.x - kept) * teaK;
     // (and on a widened swing the eased camera keeps ALL of his drawn pose in, behind him too: SWING_CAM.body, cameraFollow.ts)
     if (sv && this.swingWide > 1) {
@@ -9017,7 +9053,8 @@ export class GameEngine {
     const st = this.currentStage;
     const p = this.player;
     const safeWater = [
-      ...(st.rivers ?? []).filter((r) => r.safe).map((r) => ({ x0: r.x0, x1: r.x1, y: r.surfaceY })),
+      // (a flood's water is splash-back for the line while it paddles, its surface read live as the clock raises it)
+      ...(st.rivers ?? []).filter((r) => r.safe || r.floodMark).map((r) => (r.floodMark ? { x0: r.x0, x1: r.x1, lip: r.floodMark.lip, get y() { return r.surfaceY; } } : { x0: r.x0, x1: r.x1, y: r.surfaceY })),
       ...(st.waterY !== undefined ? (st.safeWater ?? []).map((w) => ({ x0: w.x0, x1: w.x1, y: st.waterY! })) : []),
     ];
     this.follow = new FollowPlay(row, this.easy, {
@@ -9027,7 +9064,16 @@ export class GameEngine {
       covers: this.proto?.bushes ?? [],
       platforms: this.platforms,
       safeWater,
+      ...(this.floodClock ? { deep: (x: number, y: number) => this.floodClock?.deepAt(x, y, this.gameTime) ?? false } : {}),
     }, { x: p.x, y: p.y });
+  }
+
+  /** has this river turned deep on a laid flood's clock (its low road after the close): a fall into it costs a heart, never a splash-back */
+  private floodDeepRiver(r: import('./river.ts').RiverZone): boolean {
+    const c = this.floodClock;
+    if (!c) return false;
+    const i = (this.currentStage.rivers ?? []).indexOf(r);
+    return c.f.waters.some((w) => w.river === i && floodDeep(c.f, w, c.since(this.gameTime)));
   }
 
   /** where a little one dropping from (x, y) lands: the first still ground or splash-back water under it */
@@ -9610,6 +9656,12 @@ export class GameEngine {
     }
   }
 
+  /** the watchers that hear the kit's noises (noise.ts: the turtles and royal guards, line 'e.lureX'), for a room's camera; none outside */
+  private kitEars(): CamEar[] {
+    if (!this.kit || this.kit.inRoom < 0) return [];
+    return this.enemies.filter((q) => q.type === 'turtle' && !q.defeated).map((q) => earOf(q.x, q.y));
+  }
+
   /** the most a puzzle room may pull back now, of the usual zoom (puzzleCamera.ts roomFloor: further upright than sideways) */
   private roomFloorNow(): number {
     return roomFloor(this.viewCssW, this.viewCssH, this.roomUsual);
@@ -9621,11 +9673,11 @@ export class GameEngine {
     // (the Butler's sleepy steam: the drowsy veil, as World 5's teapots give it)
     this.drowsy = Math.max(this.drowsy, this.kit!.sleepy());
     const cam = this.camera;
-    const kf = this.kit!.camFocus(this.player, cam.viewportWidth * this.roomZoom, cam.viewportHeight * this.roomZoom, this.roomFloorNow());
+    const kf = this.kit!.camFocus(this.player, cam.viewportWidth * this.roomZoom, cam.viewportHeight * this.roomZoom, this.roomFloorNow(), this.kitEars());
     const want = kf ? (kf.pan ? this.roomZoom : kf.zoom) : 1;
     const prev = this.roomZoom;
-    this.roomZoom += (want - this.roomZoom) * Math.min(1, dt * ROOM_CAM.ease);
-    if (Math.abs(want - this.roomZoom) < 0.002) this.roomZoom = want;
+    // (eased, with the view's size changing at most ROOM_CAM.slew a second: puzzleCamera.ts roomZoomStep)
+    this.roomZoom = roomZoomStep(prev, want, dt, Math.max(cam.viewportWidth, cam.viewportHeight) * prev);
     if (this.roomZoom !== prev) this.applyZoom();
   }
 

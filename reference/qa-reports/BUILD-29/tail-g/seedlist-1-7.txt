@@ -1,0 +1,4 @@
+start 1-7 12:42:27 PM ET head a2d3a384b
+seedlist 1-7: the verdicts refuse 0 of 100 listed seeds
+seedlist 1-7: PASS (100 seeds, each clean on both settings)
+EXIT 0 end 12:46:08 PM ET

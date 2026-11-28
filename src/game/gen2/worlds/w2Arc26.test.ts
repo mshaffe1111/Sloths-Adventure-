@@ -72,7 +72,7 @@ test("beat 4's millrace lays 2-1's ride logs (soft), crossed either way, fair; b
     // (the draft always crossed it right to left (G2's proof); the real bricks lay it either way round by the storey it falls on)
     assert.ok(r.way === -1 || r.way === 1 || r.way === undefined, `${at}: crossed one way`);
     assert.ok(st.platforms.filter((p) => p.type === 'drift' && p.drift && onRiver(p.drift, r)).length >= 2, `${at}: its logs`);
-    assert.deepEqual(riverFaults(st), [], at);
+    assert.deepEqual(riverFaults(st as never), [], at);
     assert.equal(st.platforms.filter((p) => p.type === 'bouncy').length, 1, `${at}: the bounce`);
     assert.ok(Number.isFinite(st.exitTotemX), `${at}: the crest's totem`);
   }

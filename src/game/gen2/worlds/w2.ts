@@ -25,6 +25,7 @@
  * section of its own (gen2/riverLay.ts), and so is a pond of sinking pads (gen2/rideLay.ts layPads).
  */
 import type { PacerRow } from '../../pacer.ts';
+import type { FloodRow } from '../../flood.ts';
 import type { PostArt } from '../../post.ts';
 import type { ColumnDressSpec } from '../../columnDress.ts';
 import { G } from '../../protoStage.ts';
@@ -100,6 +101,9 @@ export const W2_RIVERS = {
   back: { dir: -1, speed: 70, logW: 150, logs: 2, gap: 80 },
   twin: { dir: 1, speed: 80, logW: 150, logs: 3 },
   long: { dir: 1, speed: 80, logW: 240, logs: 2 },
+  /** 2-9's COURT (reference/design/2-9.md:18, NEW 1 the tempo): a log every bar, 2.85 s (228 px at 80 px/s), the knock ONE; Easy its own
+   *  numbers, never Normal's stretched (riverLay.ts riverRowOn): 70 px/s, 159 px logs, 3.3 s, Easy's bar (tempo.ts) */
+  court: { dir: 1, speed: 80, logW: 156, gap: 72, logs: 3, easy: { speed: 70, logW: 159 } },
 } as const satisfies Record<string, RiverRow>;
 
 /** an inventory id on World 2's next sheet (w2NextArt.ts), its frame named on its own (so tools/art/artuse.mjs sees the piece drawn) */
@@ -126,6 +130,32 @@ export const W2_RACE: PacerRow = {
   margin: { normal: (1 + 0.07) / RACE_PACE.normal - 1, easy: (1 + 0.1) / RACE_PACE.easy - 1 },
   under: 2,
   art: [next('mailBoat'), next('mailBoatB')],
+};
+
+/** World 2's FLOOD table (flood.ts FloodRow; 2-8's flown numbers, reference/design/2-8.md "FLOWN" @ t-design-26): the low road turns deep
+ *  26 s after the last cage on both settings (:16, :20), at least 4 s (Normal) / 8 s (Easy) after the line's prompt tail-off (:58), the
+ *  flights' leg 2,000 + 1,400 px from the turn to off the low road (:8-9) and the prompt line's tail-off over it 22.0 / 17.9 s (:13) */
+/*  Its CLIMB (the fork's wall-step, flood.ts forkFaults; ENG-28 session 7, APPROVED by the lead as Designer stand-in), each value DERIVED:
+ *  - land: his centre past the wall-step's near face where the climb-jump sets him down: the engine's physics (physics.ts:16-37 PHYS: jumpV
+ *    640, cutV 230, gravUp 1900, gravDown 2500, airAcc 1700, maxRun 285) climbing a 60 px step from a stand 19-22 px short of its face,
+ *    forward held, at the tier's mean jump hold (tools/inspect/firsttimer.ts:286 FT_KID hold 0.16 s, kept by the child: 62 px;
+ *    firsttimer.ts:291 FT_ADULT 0.2 s, kept by the middle and the expert: 86 px). NOT taken: the adult's traced climb (ENG-28 REPORT, late 19
+ *    seed 1: face 880, centre 946), 66 px, nearer because his steer starts a thumb-lag late; the farther landing leaves less room to run
+ *    (the stricter side, the lead's pick)
+ *  - pause: firsttimer.ts:3083's small-ledge pause (a ledge under 220 px), every tier; it stops him (traced 268 to 41 px/s)
+ *  - runUp: each tier's take-off aim before a lip, its edgeAim (the median of its aimQ), the larger of its settings: child 73
+ *    (firsttimer.ts:323; Easy 71, :330), middle 61 (Easy, :317; Normal 58, :311), expert 61 (:305), adult 22 (:292)
+ *  - width: Pokey's, 44 px (engine.ts:1222)
+ *  So W must be at least 86 + 61 = 147 px wide before a gap (the toy and floodLay.test's brick lay W 150 + gap 60)
+ *  THE MODEL, NOT A MEASURE (the lead's ruling C, ENG-28 session 8): the bots land farther than the approved 86 (the middle at 136 past
+ *  W 150's face: a 0.94 s climb, his landing steered back), yet the verdict and the bots agree on both shapes: on W 60 every tier walks off
+ *  W (refused), on W 150 every tier boards P (passed). The verdict refuses 146, so at its edge it errs on the safe side. Calibrating
+ *  `land` against the tier bots is a later job (ROADMAP R-165.424) */
+export const W2_FLOOD: FloodRow = {
+  close: { normal: 26, easy: 26 },
+  spare: { normal: 4, easy: 8 },
+  flown: { px: 2000 + 1400, tailOff: { normal: 22.0, easy: 17.9 } },
+  climb: { land: { child: 62, middle: 86, expert: 86, adult: 86 }, runUp: { child: 73, middle: 61, expert: 61, adult: 22 }, pause: [0.25, 0.5], width: 44 },
 };
 
 /** World 2's POST art (post.ts PostArt; 2-7's doors): the PLEASE BE PATIENT door shut (w2-props) and open, a letter and a reply, two
@@ -179,6 +209,9 @@ export const W2_WHEELS = {
   top: { R: 180, V: 70, easyV: 60, N: 6, street: 'up', up: { normal: 80, easy: 60 } },
   /** beat 12, the great wheel: the last bank, the street in over the top */
   great: { R: 200, V: 70, easyV: 60, N: 6, street: 'in' },
+  /** 2-9's terrace (reference/design/2-9.md:23-24): a bucket every two beats of the court's drum on Normal, every five on Easy (N4: a turn 5.7 s Normal,
+   *  16.5 s Easy; BUILD-29-i, the quiet line: N6 rode 9.5 s with nothing to do), R120 on both settings (the lead's ruling G4 on BUILD-29: no per-setting radius), the street at the sweep's edge (the lead's ruling (a), BUILD-29-h: he steps off as the bucket comes level, on the drum) */
+  court: { R: 120, V: 132.28, easyV: 45.7, N: 4, street: 'edge' },
 } as const satisfies Record<string, WheelRow>;
 /** the stage World 2's wheels are flown on (wheelFlights.ts flyWheel: its RealPlay, the stage's own help in the flight): 2-6, the level of
  *  the norias (reference/design/2-6.md) */
