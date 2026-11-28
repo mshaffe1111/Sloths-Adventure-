@@ -1,7 +1,7 @@
 /**
  * THE CALL on a REAL World 3 row (ENG-LURE, 3-3.md NEW 1; level.md rules 21, 23): one chime stone, one 6.4/2.6 spore patch and one
- * ocelot, laid by gen2 from World 3's OWN rows (w3.ts W3_SOUNDS 'w3-chime', W3_LURE 'w3-patch', W3_CAST's ocelot) on 3-1's DRAFT row
- * (World 3's own kit, going down, as w3Noise.test.ts lays it), readied as the tools ready it and played in the real engine at 30 fps
+ * ocelot, laid by gen2 from World 3's OWN rows (w3.ts W3_SOUNDS 'w3-chime', W3_LURE 'w3-patch', W3_CAST's ocelot) on 3-2's DRAFT row
+ * (World 3's own kit, a level row laid along, as w3Noise.test.ts's call toy is; lureHarness.ts DRAFT), readied as the tools ready it and played in the real engine at 30 fps
  * (realPlay.ts). The toy adds ONE test-only section to the row's pool, here only.
  *   - rung, cleared: the punch rings the stone, the ocelot comes to look under it, and on the patch's cloud it yawns home (its 'lure',
  *     chasedOff), taken only once the cloud has been out over DROWSY_MIN for 0.3 s (plant: the clock gate off -> taken with no cloud: RED);
