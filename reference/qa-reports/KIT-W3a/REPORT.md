@@ -30,11 +30,28 @@ W3_LESSON at :54), plus 3 tower blind drops 310-327 px (each on both settings) a
 data gap (a tower brick that teaches 3-1's lesson). lines-3-1.md:15 puts `3-1.teach.still` before **T** ("the dark shelf walk, no
 drop under it"): RECOMMENDATION (asked the lead, no answer yet): W3_LESSON gains `still`, and a dark shelf-walk brick, content 'ground',
 `teaches: W3_LESSON.still`, no drop under it, joins W3_DOWN_TOWER (`teaches` is a plain string, types.ts:552); then the roll's brief
-sets teaches ['still'] (AUDIT_TEACH=still) and n1 must read back T on 16/16. Wait for the lead's word before laying it (D40).
+sets teaches ['still'] (AUDIT_TEACH=still) and n1 must read back T on 16/16.
+THE LEAD'S ANSWER (received in box 7, its words): n1 Tg1 teaches the GLOWWORM STILLNESS (3-1.teach.still). Build the TEACHING BRICK in
+W3_DOWN_TOWER (or a level section, whichever the pipeline's teach path reads): a short SAFE dark stretch (no lethal fall under it, a
+floor within a short drop); ONE glowworm patch that wakes on a stand-still, the way on visible only once it wakes; `teaches` = the dark
+piece's own teach key (grep the DARK piece and pipeline.ts:646/:813 for the key the engine expects; never invent one). Same rules as
+every brick (widths, the 120 px minimum) and its test with a PLANT (teaches removed -> the roll's n1 back to practise, RED). Then the
+roll CLEAN 16/16 with n1 PROVEN a teach. Box 7's grep: no dark/glow teach key exists yet in src/game/gen2 (dark.ts, w3.ts,
+pipeline.ts); the keys in use are W1's move names (w1.ts:366 'jump', :664 'double', :425 'bounce'); W3_LESSON has only `down`
+(w3.ts:54); dark.ts:7 names GLOW ('darkToGlow', zones.ts GLOW_REACH). Check M.lessons, teachFirstScan and the brief's teaches path for
+the key before naming one; if none exists, ask the lead (do not invent). After step 3's tower merge: re-read the 3 blind drops
+(310-327 px) and the easy flags line, each with file:line.
 NEXT (lead's addition, after step 4, before the freeze): wire 3-1's approved words (origin/t-story 0c163652
 reference/story/lines-3-1.md, `git show`): 3-1.teach.still/.drop/.puff, 3-1.dot.sky, 3-1.way (only if wayside.ts has a stage-1 slot),
 3-1.mission, 3-1.clue (changed), the journal lore (changed); retire float.dark, hint.3-1.dark, hint.3-1.open, hint.3-1.spores as the
 file says; then playerText.test, storyTipScan, teachFirstScan on 3-1 and tipwalk whole, with counts.
+Method used: level.md rules 23 (ready on a real row), 27 (judge what was BUILT: the beats read from the laid code), 14 (each number names
+its head). Lessons applied: D19 (a harness must call what the stage calls: the audit brief's teaches [] is not 3-1's), D36 (status -sb
+before each commit, ls-remote after each push), D30 (stamps from date), D57 (ReadNotifications at each push). Method update (PROPOSED):
+rule 23's check adds "every asked beat reads back in the LAID code (probe/beats.py), on 16/16": 'clean 16/16' hid a teach laid as a
+practise. Own miss: one commit carried the lead's session id in its Claude-Session line; amended before its push (never pushed wrong).
+Not run on this branch in box 7: the full unit suite and the perf gates (step 5's one gate run). Turnover note: not rewritten (box, not
+task end).
 
 ## EXACT NEXT STEP (box 6 STOPPED by the lead on Matt's ruling, the weekly usage limit; written 12:37 PM ET Fri 11-27 by `date`)
 Head: t-kit-w3a 1a14f49ac (the step 1 merge, pushed) + this commit (docs only). The box 6 section below is true to 1a14f49ac.
