@@ -13,8 +13,7 @@ Boxes 1-3: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md` (out of 
    '*3-3.md'`). It needs a second toy section in lureHarness.ts: the ocelot's round under a climb (a vine), the stone off the round's far
    end. Skill in firsttimer.ts ringPlan's family: ring, then up the climb while the called animal is drawn (s.drawn) off its round.
    Toy RED with SKILLS.baitAndClimb off, GREEN on, in lureBots.test.ts beside RING TO CALL.
-3. THE KID (lead's ruling: every tier ends at the shrine, level.md row 6): give the no-holdQ thumbs (kid AND adult) the on-the-move ring +
-   callWait, plant it (kid RED off, GREEN on), re-run all 5 tiers; then the stills (ruling 5), the gates and the landing (rulings 2, 6).
+3. Easy: an Easy built() for the toy (Pushback), every tier on Easy; then the stills (ruling 5), the gates and the landing (rulings 2, 6).
 
 ## Done-items (box 4)
 - SKILLS.ringToCall, firsttimer.ts `ringPlan` (called beside castPlan): a stone of cast.sounds on his ground, ahead <= 260 px, whose
@@ -26,8 +25,9 @@ Boxes 1-3: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md` (out of 
   real engine with the row's kit swapped for the toy's for the run (withTestStage and withFixtureConfig both refuse a listed row).
   Skill ON (adult Normal): rang, ocelot cleared 107.90 s, he passed its round 111.43 s, 0 hits. PLANT skill OFF: no ring, no clear
   (RED as the plant, in the same test). File: 2/2 in 12.5 s. tsc 0. generalitycheck PASS 26/26. Commits a6f759d41, ba817402c.
-- Tiers on the toy, Normal, skill on / off (clear = cleared before he passes its round, 0 hits): child CLEAR / no; kid NO / no (hit 1
-  both ways); adult CLEAR / no; middle CLEAR / no; expert CLEAR / no. Clear rate 4/5 on, 0/5 off. One roll (built() returns one).
+- THE KID (lead's ruling, 0c5eba005): a thumb with no holdQ (kid AND adult) tries to stand first; once carried past the stone he backs
+  off a run-up, rings on the move as the cloud is in, then backs off until the call ends. lureBots "every tier": clear (cleared before he
+  passes its round, 0 hits) child, kid, adult, middle, expert = 5/5 on Normal; PLANT skill off: 0/5 ring or clear. File 3/3, 28 s.
 - Locks: candidate c79f6f098 DONE 1:19-1:31 PM ET, 3264 builds of 102 stages, 0 errors (lock-cand-c79f6f098.json). Base: below.
 ## Polish check
 - No stills this box (ruling 5 not reached): the call has not been looked at on a phone. NOT done, named.
@@ -40,9 +40,8 @@ Boxes 1-3: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md` (out of 
 - A `playRow(row, kit)` helper in listed.ts for bot toys on a listed row (today: LISTED[row].kit swapped in a try/finally).
 
 ## Unresolved
-- The KID, traced (lead's ask, sent): run 1 (committed): his speed never drops under 129 px/s (FT_KID has NO holdQ: the thumb never
-  lets go), so the stand-and-ring never fires; he passes the stone as the cloud goes out; the ocelot (hunt 97.9, tell 98.2) takes a heart
-  at x 14475, t 98.6. Run 2 (an on-the-move ring, castPlan's run-up): rang, 0 hits, passed 99.03 while it was drawn (cleared 101.07). He MISSES THE WAIT. FT_ADULT has no holdQ either: that block moved the adult's ring too (explained).
+- The kid's trace (sent to the lead): his speed never fell under 129 px/s, so he never stood to ring, and the ocelot took a heart at
+  x 14475; he MISSED THE WAIT (fixed above). Easy is unmeasured (Pushback). One roll only: built() returns one seed.
 - baitAndClimb, the stills, castBots, the CI tool line, tierBots, the 6 shards, the landing: NOT done.
 
 ## Method update
