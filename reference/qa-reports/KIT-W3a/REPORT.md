@@ -21,7 +21,22 @@ exempt). NOT engine work. WIRED (e80ca0aaa, DRAFT): W3_TIPS '3-1.teach.drop' = "
 id kept), in W3_TEACH; w3StillDark31 (w3.ts) = w3StillDark + ONE tip on shelf b at t 0.1, feel 3-1, own, not in the draft manifest; the
 shared w3StillDark holds no tip. playerText.test "3-1's T" + the teach list updated: playerText + teachTips 82/82 on 632362774
 (boxk/playerText-632362774.txt).
+THE LEAD RULED (its two messages, box k): (1) the 17 (iii-a) go onto a frozen dark TOY draft (the old 3-1 manifest) in ENG-DARKW-b's
+E1 change: NOT ours, do not touch. (2) The 7 (iii-b) are OURS, traced FIRST: two runs or rolls each, one line each (seed, setting, x, what
+fails) and whose fix: (k) the kit's bricks (T's darkEnds, the teach brick, the tower bricks) or (e) the dark piece (file:line to the lead,
+E1 lane). Start with dark 11 and 16 (they read as real fairness faults). (3) The 25th red (easy 3 refused) is part (b)'s, in ENG-ROOF-c.
+(4) THE LEFT-T TIP: KEEP the socket, do not code around it. Said 5.6 s after the still line and 1,441+ px before the first soft drop, it
+fits the keeper's ruling. The engine fault is R-165.600 (engine lane). The REPORT gives BOTH measures (a right-running and a left-running T:
+where each line is said against T's rim and the first soft drop), so the fix can be checked against them later.
 NEXT, in order:
+0. THE 7 TRACES: read boxk/darkfair.txt (probe/darkfair.mts on frozen 5743b5d3c, RUNNING at the line: darkLandings, darkGaps and darkFlags on
+   3-1's REAL draft row, dark.test's built(): seeds 1-8 x both + Easy 30). For dark 11: is Easy 30's breach (rim 861,1162 outside the dark
+   onto 795,1449, light asleep, landing 90 px from the rim) also on the R1 eight? Which section lays 528-861 and 795-975 (sections line)?
+   Mouth lights are dark.ts mouthLights (ruling ii): a landing reached from OUTSIDE the dark should be awake. If the outside rim is a kit
+   brick's exit into T's darkEnds, (k); if mouthLights misses it, (e) with file:line. For dark 16: deepDrop takes roll 1's FIRST sleeping
+   drop rim; on the kit's roll that is likely T's own glow (darkEnds 'glow', a socket light over the landing, w3.ts w3StillDark) hung
+   470 px under the rim. Check whether a prop-socket light skips GLOW_REACH.down (k: the brick's light; e: the dark lay's hang rule).
+   Then 2, 4, 21, 29, 31 the same way, one line each. Send the lead the 7 lines.
 a. MEASURED SO FAR (boxk/droptip-8x2.txt, probe/droptip.mts on 632362774, RUNNING at the line; 3 of 16 rolls): T runs LEFT on all 3;
    the socket IS at the start of shelf b (x 719-769) but the ENGINE says it as his feet enter T's band, r928-969, 531-537 px BEFORE
    T's rim (before the stop), 1,441-1,899 px before the first soft drop (800+ OK). BAD on the packet's "start of T's second shelf, after
@@ -32,9 +47,10 @@ a. MEASURED SO FAR (boxk/droptip-8x2.txt, probe/droptip.mts on 632362774, RUNNIN
    800+ px before the drop, a TEACH hint. On a LEFT T the band rule says it as he enters T's band (p.x >= h.x everywhere right of it):
    if so it is said BEFORE the stop; say so to the lead (moving t does not fix a left storey; a direction-aware tip x is ENGINE-WORTHY,
    pipeline.ts:3726 pushes x only). The lead is asked: said early on a left T for now, or wait for the engine fix.
-b. Read boxk/thorn-8x2.txt and thorn-plant-8x2.txt (probe/thorns.mts ST31=1, and PLANT=1: a thorn vine, a hurt floor and an enemy on
+b. (after 0) Read boxk/thorn-8x2.txt and thorn-plant-8x2.txt (probe/thorns.mts ST31=1, and PLANT=1: a thorn vine, a hurt floor and an enemy on
    T's first landing, each must be CAUGHT). Send the lead the count (16 rolls) and the plant line. A hit = a red for the brick.
-c. Trace the 7 (iii-b) on a kit roll, one line each (seed, x, what), unless the lead routes them.
+c. BOTH TIP MEASURES (the lead's (4)): rolls 1-3 so far are all LEFT T's; if none of the 16 runs RIGHT, find a seed whose T runs right
+   (SEEDS=9,10,... on probe/droptip.mts) and give its line next to a left one.
 d. Step 5 (R4 + R7 stills) and step 6 (R1 roll when the lead sends part (b)'s hash), as the packet.
 Polish check: no still this box (step 5 not reached). Learned: a built gen2 section carries no pieces (uid, template, node, x0, x1 only):
 read shelves off the tower leg and st.platforms; a probe that reads s.pieces crashes (box k's first run, fixed 632362774).
