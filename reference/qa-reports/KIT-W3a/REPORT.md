@@ -27,7 +27,10 @@ w3Tower.test.ts:55 the same) makes pipeline.ts:646 turn every teach node into pr
 roll-3-1-8a106fd83-teach-down.txt): CLEAN 0/16, 'pool short at slot 2/3/4 (n2 teach: no section for the job left)' on all 16 (refused
 at pipeline.ts:813-814: a teach node takes only a section whose `teaches` matches; NO World 3 section sets `teaches`, w3.ts has only
 W3_LESSON at :54), plus 3 tower blind drops 310-327 px (each on both settings) and 1 easy flags line. THE TEACH BEAT IS MISSING: a
-data gap (a tower brick that teaches 3-1's lesson; which lesson is the lead's: lines-3-1.md names teach.still / .drop / .puff).
+data gap (a tower brick that teaches 3-1's lesson). lines-3-1.md:15 puts `3-1.teach.still` before **T** ("the dark shelf walk, no
+drop under it"): RECOMMENDATION (asked the lead, no answer yet): W3_LESSON gains `still`, and a dark shelf-walk brick, content 'ground',
+`teaches: W3_LESSON.still`, no drop under it, joins W3_DOWN_TOWER (`teaches` is a plain string, types.ts:552); then the roll's brief
+sets teaches ['still'] (AUDIT_TEACH=still) and n1 must read back T on 16/16. Wait for the lead's word before laying it (D40).
 NEXT (lead's addition, after step 4, before the freeze): wire 3-1's approved words (origin/t-story 0c163652
 reference/story/lines-3-1.md, `git show`): 3-1.teach.still/.drop/.puff, 3-1.dot.sky, 3-1.way (only if wayside.ts has a stage-1 slot),
 3-1.mission, 3-1.clue (changed), the journal lore (changed); retire float.dark, hint.3-1.dark, hint.3-1.open, hint.3-1.spores as the
