@@ -192,3 +192,7 @@ branch, change a test bar or change a rule still waits. (The lead's worker resta
 A packet that sends a member to a file not yet on main or on the member's base (a new method, a plan) gives the exact read line:
 `git fetch origin ccr-44890de1-9ymp4v && git show origin/ccr-44890de1-9ymp4v:<path>`. KIT-W3a-i could not find two-hour-level.md on any branch
 it fetched and worked from the packet's summary instead.
+
+## Every packet says: messages to the lead go to session_id '@parent' (the lead's miss 11-28)
+A member that looks up the lead's id in a lead.md can read a stale one (old lead branches still name an old session) and send its
+question to the backup lead: ENG-LURE-d did, 11-28. The session that created the member is the lead; '@parent' always reaches it.
