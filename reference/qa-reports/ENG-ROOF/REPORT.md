@@ -1,18 +1,17 @@
 # ENG-ROOF: a down tower never roofs a bounce piece: his head room over it and its throw column kept, in the tower piece for every world (R-165.594)
 
-## EXACT NEXT STEP (box 4 end; (b) LANDED on t-eng-w3 = ae212a7f; (A) in code at f8019a13, its lock running, not yet frozen)
+## EXACT NEXT STEP (box 4 end; (b) LANDED on t-eng-w3 = ae212a7f; (A) FROZEN, src = f8019a13, hash sent for tails)
 1. STEP 2 GREEN on frozen ae212a7f (sent): tool line 355, 354 pass, 0 fail, 1 todo (= box 2's); tipwalk PASS; registrycheck PASS; tierBots 9/9.
-2. (b) LANDED: both relays read (all 6 tails GREEN on ae212a7f); t-eng-w3 dcccd164 -> ae212a7f by fast-forward, `git ls-remote`
-   = ae212a7f0622e5eb7c583f60487e7ac4fdd8704b, hash sent to the lead. Box 3's base suite record (9d308a58) fast-forwarded into wip-b.
+2. (b) LANDED (all 6 tails GREEN): t-eng-w3 dcccd164 -> ae212a7f0622e5eb7c583f60487e7ac4fdd8704b by ff (ls-remote), hash sent.
 3. (A) at ef0f9d52 (tower.ts 4c runOnto, ontoWood shared with 4b, steals in fair/unfair; toy 'ENG-ROOF (A)' RED/GREEN/planted done):
    KIT DONE: the kit's 48 rolls (e80ca0aa + (A) + probe patch, frozen): 0 refusals on 0 rolls ((b): 4 on 4), 0 errors; 8 of 48 moved
    vs (b) (kit-moves-b-to-A.txt): seeds 11, 19 both settings now lay the asked seed (intended); n21 e2 e6 e20 same seed: platform
    diff (samesed-moves-b-to-A-pdiff.txt, ids dropped): sections, vines, ropes, zones, pickups, foes, flags same; 1-4 catches each
    re-laid as one run-on piece (n21 359-539+261-359 -> 269-539@2614; e2 689-773 -> 619-773@9600), none near a bounce. Running past
-   the line on a frozen tree of f8019a13 (src = HEAD's; seedlist 1-4 there PASS, 100 seeds, 0 refused): lockall --check vs lock-base +
-   keyset.mjs (box4/lock-check-A.txt; a shipped stage that moves is traced with castBots vs MAIN, D170/D132). Then seedlist 1-4; freeze
-   (tsc 0, generality PASS at ef0f9d52; 8 tower files 126/126); hash to the lead for tails; land by hash after (b) lands. Stills/castBots on the moved kit
-   rolls when the lead rules (a draft; no drawing changed).
+   the line, all on a frozen tree of f8019a13 (src = this head's): lockall --check vs lock-base 102/102 unchanged, keyset 3264 = 3264,
+   0 differ, JSONs byte-identical (box4/lock-check-A.txt: no shipped stage moved, no castBots owed); seedlist 1-4 PASS (100, 0
+   refused); 8 tower files 126/126; tsc 0, generality PASS. FROZEN: hash to the lead for tails. NEXT: on both tails green, land on
+   t-eng-w3 by hash (ae212a7f is its ancestor: ff; if it moved, merge by hash, tsc + 8 tower files). Kit stills: the lead's call.
 ## 1. Done-items with evidence (t-eng-w3 4f49571e0 by `git ls-remote` at 1:05 PM ET and unmoved at every check since)
 1. TOY RED then GREEN, tower.test.ts 'towerCatches going down never roofs a bounce piece ... (ENG-ROOF, R-165.594)': the kit's shelf,
    cap and cap shelf as a toy. RED on 4f49571e0: `cap 569: the catch at x 744-924, y 501 lies 68 px over the bounce cap: his head room
