@@ -1,3 +1,10 @@
+# PUSHBACK (box o, KIT-W3a-o, 5:22 PM Sat 11-28 ET by `date`): beat 4's `hurt: true` gaps THROW the real row until World 3 has a hurtFloor
+Evidence: pipeline.ts:3005-3006 throws "section ... lays a hurt place and the world's manifest has no hurtFloor row" (w3Manifest has none;
+R-165.604 (a) adds it). Built as ruled: 16/16 rolls throw (boxo/r1n-a-hurt.txt) and w3Row31.test goes 4/0 -> 2/2 (boxo/w3Row31-test.txt).
+The same brick with plain gaps: 0 threw, 'pool short (test)' gone (boxo/r1n-a-plain-SCRATCH.txt). Proposed (dependency order, D40): lay
+the gaps plain now and add `hurt: true` in the commit that merges (a)'s landed hash, so the thorn floor lands before a brick asks for it.
+The lead's call; the branch carries the ruled form until then.
+
 # KIT-W3a box 6 PUSHBACK: the drop toys' ruling cannot be met as written on today's engine (step 2)
 
 The ruling: lay w3Noise's drop toys (moss, stone: a 400 px drop) OUTSIDE a tower, on a level-stage row where the drop is in view,

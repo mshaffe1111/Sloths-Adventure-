@@ -365,6 +365,41 @@ export const w3StillDark31: SectionTemplate = {
   sockets: [...w3StillDark.sockets, { id: 'tip-drop', role: 'tip', on: 'b', t: 0.1, allow: ['3-1.teach.drop'] }],
 };
 
+/**
+ * [X] 3-1's TEST, beat 4 'Xg1>' (reference/design/3-1.md :26: "A dark floor with two gaps (thorns in them); one stop at the first rim
+ * wakes both gaps' rims ahead (within 1050 px)": one stop, then a run in the light). Three stone banks (moss_stone: World 1's ground chunk
+ * in its World 3 tint, inventory w3.json 'landing/platforms solid moss_stone', 0.48 Pokey tall) level across, two plain jumps (88-104 px,
+ * under a single's 128-137 px from 70 px, reach.ts), each gap a HOLLOW (`hurt`: the world's hurt floor under it, types.ts:303; the thorn
+ * bed R-165.604 (a) lays, Easy its moss). 860 px of widths and gaps at its widest, 956 with Easy's two landing pads: inside the tower's
+ * bar (W3_TOWER_WIDEST, 1026). In 3-1's pool only (kitLib31; `feel` 3-1, `own`), so no other stage's roll moves. The flag on the first
+ * bank before the gaps, where the stop wakes them; the whole floor dark (darkEnds 'glow', 3-1.md :17-18)
+ */
+export const w3ThornGaps31: SectionTemplate = {
+  id: 'w3-31-thorn-gaps',
+  name: '3-1: the dark floor with two thorn gaps',
+  feel: ['3-1'], own: true,
+  archetypes: 'any',
+  phases: ['sho', 'ten', 'ketsu'],
+  difficulty: 3,
+  content: 'ground',
+  jobs: ['test'],
+  maxPerStage: 1,
+  pieces: [
+    { key: 'a', shape: 'bank', style: 'moss_stone', w: [220, 240], place: { kind: 'start' } },
+    { key: 'b', shape: 'bank', style: 'moss_stone', w: [200, 220], place: { kind: 'jump', after: 'a', dy: [0, 0], gapPx: [88, 96], hurt: true }, landing: true },
+    { key: 'c', shape: 'bank', style: 'moss_stone', w: [190, 200], place: { kind: 'jump', after: 'b', dy: [0, 0], gapPx: [96, 104], hurt: true }, landing: true },
+  ],
+  entry: { piece: 'a', kind: 'ground' },
+  exit: { piece: 'c', kind: 'ground' },
+  exitDy: 0,
+  sockets: [...darkEnds('a', 'c', 'glow'), { id: 'flag', role: 'flag', on: 'a', t: 0.3 }, { id: 'petal', role: 'pickup', on: 'b', t: 0.5, dn: 34 }],
+  mirrorable: false,
+};
+
+/** 3-1's own ground bricks (the lead's ruling on box n's table, 11-28: the only ground section in 3-1's pool was w3-still-dark, teach
+ *  only): each a different shape from its beat's words in 3-1.md, laid in 3-1's pool alone (kitLib31) */
+export const W3_31_GROUND: readonly SectionTemplate[] = [w3ThornGaps31];
+
 /** the down tower's bricks (a pool reads them after the way down's): two climb shapes (root-down, two-roots), two bounce shapes (cap-down,
  *  cap-steps; cap-steps came back from parking when ENG-CATCH, R-165.526, fixed the tower's catch faults), one floating (shelf-hops), and
  *  the stillness teach first (w3-still-dark: a teach node alone takes it) */
@@ -622,5 +657,6 @@ export function kitLib31(): WorldKit {
   //  one cap-1 teach brick, w3StillDark). The shipped rows' pattern: World 2's 60 (w2.ts graphs, read by kitLib22/24/25) and 1-6/1-7/1-9's
   //  (w1Arc16.ts, w1Arc17.ts, w1Arc19.ts): every content node one section, its teach the one teach brick (2-5 'one-stone', 1-6
   //  'w1-16-first-liana', each jobs ['teach'] once a stage). w3Row31.test holds n2 to one section, the teach brick)
-  return { ...k, manifest: { ...M, graphs: { chunkSeconds: 60, list: [{ id: 'w3-31-arc', archetype: 'sprint', code: ARC_31 }], briefs: { [STAGE_31]: BRIEF_31 } } } };
+  // (sections: 3-1's own ground bricks, W3_31_GROUND, join its pool here and in no other kit, so 3-2/3-3's rolls never move)
+  return { ...k, manifest: { ...M, sections: [...M.sections, ...W3_31_GROUND], graphs: { chunkSeconds: 60, list: [{ id: 'w3-31-arc', archetype: 'sprint', code: ARC_31 }], briefs: { [STAGE_31]: BRIEF_31 } } } };
 }

@@ -1,5 +1,34 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box o, KIT-W3a-o; written 5:21 PM Sat 11-28 ET by `date`, at the line)
+Head: t-kit-w3a = the commit after 4cbbaea91 (beat 4's brick + boxo/ evidence + this note). Nothing merged (no landed hash sent). No run left
+in the background (D59). DONE 1 of 4 bricks; (B), beat 10's, beat 12's NOT started (cut for the box, scope not checks).
+(A1) BUILT, w3.ts w3ThornGaps31 'w3-31-thorn-gaps' (beat 4 'Xg1>', 3-1.md :26): 3 moss_stone banks level, 2 plain-jump gaps 88-96 / 96-104 px,
+ each `hurt: true` (the lead's ruling); jobs ['test'], content ground, cap 1, feel ['3-1'] own; darkEnds a..c 'glow'; flag on a (before the
+ gaps), petal on b. Declared 860 px widths+gaps, 956 with Easy's 2 pads (bar 1026). Joins 3-1's pool ONLY: kitLib31 sections
+ [...M.sections, ...W3_31_GROUND], so no other kit's roll moves. tsc 0.
+R1 ON THE REAL ROW, committed form (hurt): 16 rolls: 0 clean, 0 flags-only, 0 refused-other, 16 THREW, all one line: pipeline.ts:3006 "section
+ w3-31-thorn-gaps lays a hurt place and the world's manifest has no hurtFloor row" (boxo/r1n-a-hurt.txt). So X takes the brick in 16/16,
+ and NO roll reaches the other families until R-165.604 (a) gives World 3 its hurtFloor. PUSHBACK for the lead: keep `hurt` (rolls throw
+ until (a) lands; the lead's ruling, as built), or lay plain gaps now and flip them in the commit that merges (a)'s hash.
+RED IT CAUSES (named): w3Row31.test.ts was 4/0 on 797fbc25e (box n); now 2 pass / 2 fail: test 3 (the design string as the plan) and
+ test 4 (the teach node) both throw the same :3006 line (boxo/w3Row31-test.txt). Mine, from the ruled `hurt`; no test touched (law 22).
+SCRATCH (not committed; the same brick, gaps plain): 16 rolls: 0 clean, 16 refused-other, 0 threw (boxo/r1n-a-plain-SCRATCH.txt). Families:
+ pool short n# TEST 0 (was 16); combine 16; signature 16 (now "no g section LEFT (# in the pool, # laid already)": cap 1, X takes it);
+ FLAGS 16 (was 15); #soft laid hurt 16; #dark@puff no section 16; V14 'g' deal 6 (was 12); V11 'b' 4 (was 8); content g laid
+ untyped 10, climb/floating/bounce mixes 2-4 each.
+PLANT PROVEN (boxo/plant-a-dropped.txt): w3ThornGaps31 dropped from W3_31_GROUND -> 16 rolls: 0 threw, 16 refused, 'pool short
+ (n# test: no g section in the pool)' 16/16 again (the base's red); restored -> 16/16 reach its hurt place. A trap: `jobs: []` is NOT a
+ removal: 16/16 still threw (boxo/plant-a-nojob.txt). No suite test committed yet: a test of the real row cannot read the brick's lay while
+ the roll throws at :3006 (it would have to assert the throw: an expected-fail, law 5). The toy test waits for the lead's answer above.
+NEXT, in order: 1. the lead's answer (hurt now / plain now). 2. the toy test (w3Row31.test: the X node lays w3-31-thorn-gaps; its plant as above). 3. (B) the dark shelf with a spore zone (beats 6, 10:
+ spore.ts sporeZoneOn, pipeline.ts:3074, w3.ts PUFF) 4. beat 10 'Cg1>' brick 5. beat 12 'Sg1_<' brick, each its toy+plant, R1 after each.
+ 6. a still of each brick upright and sideways (none yet: every roll throws or refuses, rule 29).
+POLISH CHECK: no stills: the real row throws 16/16 on the committed form; nothing judged on a screen, nothing passed by label.
+LEARNED: a `hurt` place in a world with no hurtFloor THROWS the whole roll (pipeline.ts:3006), not a red line: one brick hides every
+ other family. A world's hurt floor lands before any brick lays a hurt place. jobs [] is not 'no job'.
+LESSONS APPLIED: D15 (the plant proven both ways), D19, D40 (no thorn patch before 604 (a)), D59, level.md rules 22 (no pipeline line), 23 (real row).
+
 ## EXACT NEXT STEP (box n, KIT-W3a-n; written 5:02 PM Sat 11-28 ET by `date`, at the line)
 Head: t-kit-w3a = the commit after 797fbc25e (this note; game code = 797fbc25e) (pushed; ls-remote = HEAD). Commits: c9df31ba7 ruling (1), 797fbc25e ruling (3). Nothing merged in box n (no landed
 hash was sent). No run left in the background at hand-over (D59).
