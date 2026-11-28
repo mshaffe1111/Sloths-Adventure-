@@ -13,7 +13,9 @@ NEXT_STEP_TEXT
 - D168 set (box8/changed.txt: 23 src/tools files changed either side since 329b1672; box8/d168.cjs, resolved imports): 195 test files
   that are or DIRECTLY import one (box8/d168direct.txt; ENG-CATCH-f's reading, "test importers by resolved import"); run = 171
   (box8/d168run.txt: the 195 minus the 24 the CI tool line and tierBots run on the same tree). D168_RESULT
-- CI tool line (gates.yml :157, rolled; CI=1 FORCE_COLOR=1, pipefail; 39 files): CI_RESULT
+- CI tool line (gates.yml :157, rolled; CI=1 FORCE_COLOR=1, pipefail; 39 files; 5:58 to 6:09 PM ET): `# tests 355 # pass 354 # fail 0
+  # cancelled 0 # skipped 0 # todo 1` EXIT 0 (box8/ci-totals.txt, ci.log.gz). The todo is the standing chaseBots OPEN item (not ok 170,
+  "# TODO measured 1 of 3 (ENG-B4)"), not a fail; the same 354 pass LANDER-d had on 9c01b3cc.
 - tierBots (tools/inspect/tierBots.test.ts; CI=1 FORCE_COLOR=1, pipefail; 5:58 to 6:03 PM ET): `# tests 9 # pass 9 # fail 0 #
   cancelled 0 # skipped 0 # todo 0` EXIT 0 (box8/tier-totals.txt, tier.log.gz): all 200 calibration runs replay as committed.
 - Step 3 (land): LAND_RESULT
