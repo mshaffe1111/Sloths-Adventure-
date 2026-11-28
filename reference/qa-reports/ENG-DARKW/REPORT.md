@@ -7,6 +7,7 @@ it yet). When it comes: merge it into t-eng-dark597 535f304d BY HASH (no rebase)
 from this text if lost); frozen; shards; 0 fail (R-165.576's mixer/support.test.ts:27 the one named inherited red); FREEZE (chattr, one
 hash) -> '@parent'. Then t-eng-dark597b = that frozen head + merge t-eng-dark597b-wip by hash; re-run the toy, the dark set and
 castBots x40 base (frozen 601 head) vs fix on that tree; FREEZE as its own head -> '@parent'.
+Fast gates on the wip (5:16 PM ET): timecheck PASS 445 commits 91 stamps; roadmapcheck PASS; knowncheck PASS (box7/time-597.txt, road-597.txt).
 R-165.597 DONE on 535f304d's tree (below): toy RED, fix GREEN, planted; dark set 82/82; castBots x40 360/360 rows identical.
 
 ## Done-items (box 7, R-165.597; t-eng-dark597b-wip)
