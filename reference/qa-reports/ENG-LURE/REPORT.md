@@ -5,7 +5,7 @@ FROZEN CODE HEAD **b03cb2c64** (t-eng-w3 dcccd1641 already in it; tip unchanged 
 (detached, chattr +i on src, tools, package.json, tsconfig.json; src/game/gen2/proven writable). ReadNotifications FIRST.
 1. Pre-freeze importers on that tree (started 2:31 PM ET): shard A (lureBots, w3Lure, darkBots, rootBots, sporeBots, teachSpoken,
    tower) and shard B (eagleGlance, firstTimerBot, w6Stages, w1ForwardEnd, tipBand, tools/inspect/firsttimer, coveragecheck).
-   RESULTS: see "Gates" below (filled when they end). Green -> send the lead b03cb2c64 for the 6 shards.
+   DONE: A 110/110, B 65/65; b03cb2c64 SENT to the lead for the 6 shards' tails (box 6).
 2. Then on the same frozen tree: gates.yml 'rolled' line 157 (the engine tools' tests, which hold every tools/inspect importer of
    firsttimer.ts), tipwalk --layouts 4, registrycheck, and `npx tsx --test tools/inspect/tierBots.test.ts`.
 3. On the lead's relay (both tails green): land b03cb2c64 (plus this docs commit) on t-eng-w3 by hash, `git ls-remote` equal, send it.
@@ -41,7 +41,7 @@ FROZEN CODE HEAD **b03cb2c64** (t-eng-w3 dcccd1641 already in it; tip unchanged 
   400 px climb), not 3-3's; but any stage whose top ground is near its top bound will do this: Suggestion 1.
 - First frame (1.5 s) is the stage's title card: the harness needs a settle past the card. The action frames are OWED (step 4).
 ## Pushback
-- None on the rulings. Shooting the ring and yawn needs the bot to drive the page (a clip), not a pinned still (D63): named as owed.
+- None on the rulings (the ring and yawn need a clip with the bot driving, D63: owed, step 4).
 ## Suggestions / Unresolved
 1. Camera packet (Engine): Pokey must stay below the HUD's inset at the top bound (a gate: drawcheck/clipcheck-style, his drawn box vs
    the HUD rect, every stage's highest ground, both orientations). Evidence: bait-*-port/land stills above.
@@ -57,4 +57,4 @@ game), D63 (action frames owed as clips, not passed on stills), D30 (stamps from
 - Hook a skill where the decision is made, found by tracing the bot's own state per frame, not by guessing the branch (one try lost).
 ## Turnover note: reference/handoffs/engine-core.md is rewritten at the landing box; this REPORT carries the open items.
 ## Gates (b03cb2c64, frozen tree)
-- shard B **65/65** (2:34 PM ET). shard A: RUNNING. rolled (gates.yml:157, 39 files, started 2:34 PM ET): RUNNING. Docs: roadmap, time, known PASS.
+- shard A **110/110**, shard B **65/65**; roadmap, time, known PASS. rolled (gates.yml:157, from 2:34 PM ET), tierBots (2:37): RUNNING.
