@@ -21,7 +21,9 @@ hand-over: UNRUN unless its rows are in box5/; re-run it and read the rows' dark
   VERDICT: class (ii), all six. At every rescue spot the darks, lights and sleep flags are identical on both trees (box5/lights-*.txt);
   no rim crossed unlit and no glow give-up in any run, either tree (tr7: unlit [], gaveUp []). Each run parts at a NEW dark stop (a
   former seam's false mouth is gone: the intended change); the later stand is the bot's own, on ground base crosses (4/6) or never reaches.
-  No fair route gone: nothing to fix in R-165.603.
+  No fair route gone: nothing to fix in R-165.603. The parting stop checked on 3 (child E 32, expert N 18, expert N 13; box5/lights-seam-*):
+  base has two overlapping brick boxes there with the second brick's landing light laid AWAKE (134,1401; 227,1518; 226,1478); the draft
+  has one box (y 607-3087+) with that light asleep: he stops to wake it.
 - Expert Normal 18 is NOT an R-165.601 case: no dark box over the spot or its landings (24-204@5087, 91-443@5261), no give-up; it is a
   bot dither on unchanged ground outside the dark (a bot lead, named, outside this packet). Middle Easy 28's ~20 s stand is on base too.
 - verd.mts on frozen ddda74df (= 329b1672's src): real draft x40 both, 80 rolls: verdicts red on 0; darks 968 -> 661; touching dark pairs

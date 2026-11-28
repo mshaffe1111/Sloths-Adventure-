@@ -1,0 +1,12 @@
+base 32,easy,232,1210: 13 darks; over the point [x 160-1031 y 607-1470 3 lights] [x 114-949 y 1171-1989 6 lights]
+   lights near: 410,1120 r190 asleep
+   lights near: 134,1401 r190 AWAKE | 343,1401 r190 asleep | 473,1407 r190 asleep | 403,1527 r190 asleep | 329,1639 r190 asleep
+   pieces near: 464-761@1069 160-449@1210 114-373@1491 383-667@1617 449-875@1210 443-623@1497 0-114@1491
+base 18,normal,398,1205: 11 darks; over the point [x 327-1041 y 607-1465 3 lights] [x 281-969 y 1166-2014 7 lights]
+   lights near: 781,975 r190 asleep | 548,1115 r190 asleep
+   lights near: 301,1396 r190 asleep | 451,1396 r190 asleep | 578,1402 r190 asleep | 227,1518 r190 AWAKE | 521,1518 r190 asleep
+   pieces near: 602-822@1065 327-584@1205 281-481@1486 501-718@1608 584-936@1205 548-728@1492 167-501@1608 728-1050@1492
+base 13,normal,387,1160: 12 darks; over the point [x 326-1038 y 607-1420 5 lights] [x 280-1035 y 1121-1974 7 lights]
+   lights near: 770,952 r190 asleep | 537,1070 r190 asleep
+   lights near: 300,1351 r190 asleep | 458,1351 r190 asleep | 226,1478 r190 AWAKE | 581,1478 r190 asleep
+   pieces near: 591-814@1042 326-578@1160 280-527@1441 547-786@1568 578-928@1160 512-692@1333 166-547@1568 692-1042@1333
