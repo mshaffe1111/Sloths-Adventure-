@@ -1,0 +1,128 @@
+normal 1: 4 refusals; roots 7; ocelots 8; secs w3-ledge,w3-root-teach,w3-root-teach,w3-prowl-pair-dark,w3-root-dark,w3-root-dark,w3-prowl-climb-dark,w3-prowl-climb-high-dark,w3-root-prowl,w3-ledge,w3-ledge,w3-ledge,w3-prowl-pair-dark,w3-prowl-climb-dark,w3-prowl-climb-high-dark,w3-ledge,w3-ledge,w3-ledge,w3-prowl-pair,w3-root-lit,w3-ledge,w3-ledge,w3-ledge,w3-root-den,w3-ledge
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR ask: node n2 "Tr1<": hazard #soft: no fall in its span
+  ERR ask: node n8 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+  ERR ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+normal 2: 6 refusals; roots 8; ocelots 8; secs w3-ledge,w3-root-teach,w3-root-teach,w3-prowl-pair-dark,w3-root-dark,w3-root-dark,w3-prowl-climb-high-dark,w3-prowl-climb-dark,w3-root-prowl,w3-ledge,w3-ledge,w3-ledge,w3-root-lit,w3-prowl-climb-dark,w3-prowl-climb-high-dark,w3-ledge,w3-ledge,w3-ledge,w3-prowl-pair-dark,w3-root-lit,w3-ledge,w3-ledge,w3-ledge,w3-root-den,w3-ledge
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+  ERR node code: V11 at token 8: 'r' on two neighbouring content nodes
+  ERR ask: node n2 "Tr1<": hazard #soft: no fall in its span
+  ERR ask: node n8 "Pr1_<": content 'f' (floating): 1 of 1 sections are rope
+  ERR ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+normal 3: 4 refusals; roots 7; ocelots 8; secs w3-ledge,w3-root-teach,w3-root-teach,w3-prowl-pair-dark,w3-root-dark,w3-root-dark,w3-prowl-climb-high-dark,w3-prowl-climb-dark,w3-root-prowl,w3-ledge,w3-ledge,w3-ledge,w3-prowl-pair,w3-prowl-climb-high-dark,w3-prowl-climb-dark,w3-ledge,w3-ledge,w3-ledge,w3-prowl-pair-dark,w3-root-lit,w3-ledge,w3-ledge,w3-ledge,w3-root-den,w3-ledge
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR ask: node n2 "Tr1<": hazard #soft: no fall in its span
+  ERR ask: node n8 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+  ERR ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+normal 4: 5 refusals; roots 7; ocelots 8; secs w3-ledge,w3-root-teach,w3-root-teach,w3-prowl-pair-dark,w3-root-dark,w3-root-dark,w3-prowl-climb-dark,w3-prowl-climb,w3-root-prowl,w3-ledge,w3-ledge,w3-ledge,w3-prowl-floor-dark,w3-prowl-pair,w3-prowl-climb-high-dark,w3-prowl-climb-dark,w3-ledge,w3-ledge,w3-ledge,w3-prowl-floor-dark,w3-prowl-pair-dark,w3-root-lit,w3-ledge,w3-ledge,w3-ledge,w3-root-den,w3-ledge
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR pool short at slot 14 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR ask: node n2 "Tr1<": hazard #soft: no fall in its span
+  ERR ask: node n8 "Pg1^<": content 'f' (floating): 2 of 2 sections are ground
+  ERR ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+normal 5: 4 refusals; roots 7; ocelots 8; secs w3-ledge,w3-root-teach,w3-root-teach,w3-prowl-pair-dark,w3-root-dark,w3-root-dark,w3-prowl-climb-high-dark,w3-prowl-climb-dark,w3-root-prowl,w3-ledge,w3-ledge,w3-ledge,w3-prowl-pair,w3-prowl-climb-high-dark,w3-prowl-climb-dark,w3-ledge,w3-ledge,w3-ledge,w3-prowl-pair-dark,w3-root-lit,w3-ledge,w3-ledge,w3-ledge,w3-root-den,w3-ledge
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR ask: node n2 "Tr1<": hazard #soft: no fall in its span
+  ERR ask: node n8 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+  ERR ask: node n9 "Wc1_>": content 'm' (cover): no hide laid
+normal 6: 6 refusals; roots 8; ocelots 8; secs w3-ledge,w3-root-teach,w3-root-teach,w3-prowl-pair-dark,w3-root-dark,w3-root-dark,w3-prowl-climb-dark,w3-prowl-climb-high-dark,w3-root-prowl,w3-ledge,w3-ledge,w3-ledge,w3-root-den,w3-prowl-climb-dark,w3-prowl-climb-high-dark,w3-ledge,w3-ledge,w3-ledge,w3-prowl-pair-dark,w3-root-lit,w3-ledge,w3-ledge,w3-ledge,w3-root-den,w3-ledge
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+  ERR node code: V11 at token 8: 'r' on two neighbouring content nodes
+  ERR ask: node n2 "Tr1<": hazard #soft: laid hurt
+  ERR ask: node n8 "Pr1^<": content 'f' (floating): 1 of 1 sections are rope
+  ERR ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+normal 7: 4 refusals; roots 7; ocelots 8; secs w3-ledge,w3-root-teach,w3-root-teach,w3-prowl-pair-dark,w3-root-dark,w3-root-dark,w3-prowl-climb-dark,w3-prowl-climb-high-dark,w3-root-prowl,w3-ledge,w3-ledge,w3-ledge,w3-prowl-pair-dark,w3-prowl-climb-dark,w3-prowl-climb-high-dark,w3-ledge,w3-ledge,w3-ledge,w3-prowl-pair,w3-root-lit,w3-ledge,w3-ledge,w3-ledge,w3-root-den,w3-ledge
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR ask: node n2 "Tr1<": hazard #soft: no fall in its span
+  ERR ask: node n8 "Pg1^<": content 'f' (floating): 1 of 1 sections are ground
+  ERR ask: node n9 "Wc1_>": content 'm' (cover): no hide laid
+normal 8: 4 refusals; roots 7; ocelots 8; secs w3-ledge,w3-root-teach,w3-root-teach,w3-prowl-pair,w3-root-dark,w3-root-dark,w3-prowl-climb-high-dark,w3-prowl-climb-dark,w3-root-prowl,w3-ledge,w3-ledge,w3-ledge,w3-prowl-pair-dark,w3-prowl-climb-high-dark,w3-prowl-climb-dark,w3-ledge,w3-ledge,w3-ledge,w3-prowl-floor-dark,w3-prowl-pair-dark,w3-root-lit,w3-ledge,w3-ledge,w3-ledge,w3-root-den,w3-ledge
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR ask: node n2 "Tr1<": hazard #soft: laid hurt
+  ERR ask: node n8 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+  ERR ask: node n9 "Wc1^>": content 'm' (cover): no hide laid
+easy 1: 8 refusals; roots 7; ocelots 8; secs w3-ledge,w3-root-teach,w3-root-teach,w3-prowl-pair-dark,w3-root-dark,w3-root-dark,w3-prowl-climb-dark,w3-prowl-climb-high-dark,w3-root-prowl,w3-ledge,w3-ledge,w3-ledge,w3-prowl-pair-dark,w3-prowl-climb-dark,w3-prowl-climb-high-dark,w3-ledge,w3-ledge,w3-ledge,w3-prowl-pair,w3-root-lit,w3-ledge,w3-ledge,w3-ledge,w3-root-den,w3-ledge
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR ask: node n2 "Tr1<": hazard #soft: no fall in its span
+  ERR ask: node n8 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+  ERR ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR ask: node n2 "Tr1<": hazard #soft: no fall in its span
+  ERR ask: node n8 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+  ERR ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+easy 2: 12 refusals; roots 8; ocelots 8; secs w3-ledge,w3-root-teach,w3-root-teach,w3-prowl-pair-dark,w3-root-dark,w3-root-dark,w3-prowl-climb-high-dark,w3-prowl-climb-dark,w3-root-prowl,w3-ledge,w3-ledge,w3-ledge,w3-root-lit,w3-prowl-climb-dark,w3-prowl-climb-high-dark,w3-ledge,w3-ledge,w3-ledge,w3-prowl-pair-dark,w3-root-lit,w3-ledge,w3-ledge,w3-ledge,w3-root-den,w3-ledge
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+  ERR node code: V11 at token 8: 'r' on two neighbouring content nodes
+  ERR ask: node n2 "Tr1<": hazard #soft: no fall in its span
+  ERR ask: node n8 "Pr1_<": content 'f' (floating): 1 of 1 sections are rope
+  ERR ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+  ERR node code: V11 at token 8: 'r' on two neighbouring content nodes
+  ERR ask: node n2 "Tr1<": hazard #soft: no fall in its span
+  ERR ask: node n8 "Pr1_<": content 'f' (floating): 1 of 1 sections are rope
+  ERR ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+easy 3: 8 refusals; roots 7; ocelots 8; secs w3-ledge,w3-root-teach,w3-root-teach,w3-prowl-pair-dark,w3-root-dark,w3-root-dark,w3-prowl-climb-high-dark,w3-prowl-climb-dark,w3-root-prowl,w3-ledge,w3-ledge,w3-ledge,w3-prowl-pair,w3-prowl-climb-high-dark,w3-prowl-climb-dark,w3-ledge,w3-ledge,w3-ledge,w3-prowl-pair-dark,w3-root-lit,w3-ledge,w3-ledge,w3-ledge,w3-root-den,w3-ledge
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR ask: node n2 "Tr1<": hazard #soft: no fall in its span
+  ERR ask: node n8 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+  ERR ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR ask: node n2 "Tr1<": hazard #soft: no fall in its span
+  ERR ask: node n8 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+  ERR ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+easy 4: 10 refusals; roots 7; ocelots 8; secs w3-ledge,w3-root-teach,w3-root-teach,w3-prowl-pair-dark,w3-root-dark,w3-root-dark,w3-prowl-climb-dark,w3-prowl-climb,w3-root-prowl,w3-ledge,w3-ledge,w3-ledge,w3-prowl-floor-dark,w3-prowl-pair,w3-prowl-climb-high-dark,w3-prowl-climb-dark,w3-ledge,w3-ledge,w3-ledge,w3-prowl-floor-dark,w3-prowl-pair-dark,w3-root-lit,w3-ledge,w3-ledge,w3-ledge,w3-root-den,w3-ledge
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR pool short at slot 14 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR ask: node n2 "Tr1<": hazard #soft: no fall in its span
+  ERR ask: node n8 "Pg1^<": content 'f' (floating): 2 of 2 sections are ground
+  ERR ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR pool short at slot 14 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR ask: node n2 "Tr1<": hazard #soft: no fall in its span
+  ERR ask: node n8 "Pg1^<": content 'f' (floating): 2 of 2 sections are ground
+  ERR ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+easy 5: 8 refusals; roots 7; ocelots 8; secs w3-ledge,w3-root-teach,w3-root-teach,w3-prowl-pair-dark,w3-root-dark,w3-root-dark,w3-prowl-climb-high-dark,w3-prowl-climb-dark,w3-root-prowl,w3-ledge,w3-ledge,w3-ledge,w3-prowl-pair,w3-prowl-climb-high-dark,w3-prowl-climb-dark,w3-ledge,w3-ledge,w3-ledge,w3-prowl-pair-dark,w3-root-lit,w3-ledge,w3-ledge,w3-ledge,w3-root-den,w3-ledge
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR ask: node n2 "Tr1<": hazard #soft: no fall in its span
+  ERR ask: node n8 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+  ERR ask: node n9 "Wc1_>": content 'm' (cover): no hide laid
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR ask: node n2 "Tr1<": hazard #soft: no fall in its span
+  ERR ask: node n8 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+  ERR ask: node n9 "Wc1_>": content 'm' (cover): no hide laid
+easy 6: 12 refusals; roots 8; ocelots 8; secs w3-ledge,w3-root-teach,w3-root-teach,w3-prowl-pair-dark,w3-root-dark,w3-root-dark,w3-prowl-climb-dark,w3-prowl-climb-high-dark,w3-root-prowl,w3-ledge,w3-ledge,w3-ledge,w3-root-den,w3-prowl-climb-dark,w3-prowl-climb-high-dark,w3-ledge,w3-ledge,w3-ledge,w3-prowl-pair-dark,w3-root-lit,w3-ledge,w3-ledge,w3-ledge,w3-root-den,w3-ledge
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+  ERR node code: V11 at token 8: 'r' on two neighbouring content nodes
+  ERR ask: node n2 "Tr1<": hazard #soft: laid hurt
+  ERR ask: node n8 "Pr1^<": content 'f' (floating): 1 of 1 sections are rope
+  ERR ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+  ERR node code: V11 at token 8: 'r' on two neighbouring content nodes
+  ERR ask: node n2 "Tr1<": hazard #soft: laid hurt
+  ERR ask: node n8 "Pr1^<": content 'f' (floating): 1 of 1 sections are rope
+  ERR ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+easy 7: 8 refusals; roots 7; ocelots 8; secs w3-ledge,w3-root-teach,w3-root-teach,w3-prowl-pair-dark,w3-root-dark,w3-root-dark,w3-prowl-climb-dark,w3-prowl-climb-high-dark,w3-root-prowl,w3-ledge,w3-ledge,w3-ledge,w3-prowl-pair-dark,w3-prowl-climb-dark,w3-prowl-climb-high-dark,w3-ledge,w3-ledge,w3-ledge,w3-prowl-pair,w3-root-lit,w3-ledge,w3-ledge,w3-ledge,w3-root-den,w3-ledge
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR ask: node n2 "Tr1<": hazard #soft: no fall in its span
+  ERR ask: node n8 "Pg1^<": content 'f' (floating): 1 of 1 sections are ground
+  ERR ask: node n9 "Wc1_>": content 'm' (cover): no hide laid
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR ask: node n2 "Tr1<": hazard #soft: no fall in its span
+  ERR ask: node n8 "Pg1^<": content 'f' (floating): 1 of 1 sections are ground
+  ERR ask: node n9 "Wc1_>": content 'm' (cover): no hide laid
+easy 8: 8 refusals; roots 7; ocelots 8; secs w3-ledge,w3-root-teach,w3-root-teach,w3-prowl-pair,w3-root-dark,w3-root-dark,w3-prowl-climb-high-dark,w3-prowl-climb-dark,w3-root-prowl,w3-ledge,w3-ledge,w3-ledge,w3-prowl-pair-dark,w3-prowl-climb-high-dark,w3-prowl-climb-dark,w3-ledge,w3-ledge,w3-ledge,w3-prowl-floor-dark,w3-prowl-pair-dark,w3-root-lit,w3-ledge,w3-ledge,w3-ledge,w3-root-den,w3-ledge
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR ask: node n2 "Tr1<": hazard #soft: laid hurt
+  ERR ask: node n8 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+  ERR ask: node n9 "Wc1^>": content 'm' (cover): no hide laid
+  ERR pool short at slot 13 (n8 practise: asks 'f' (floating): no f section in the pool)
+  ERR ask: node n2 "Tr1<": hazard #soft: laid hurt
+  ERR ask: node n8 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+  ERR ask: node n9 "Wc1^>": content 'm' (cover): no hide laid
+clean 0/16

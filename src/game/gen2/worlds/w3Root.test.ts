@@ -54,6 +54,8 @@ test("the root bricks: World 3's level stages only, content 'rope', a root over 
     const root = b.pieces.find((p) => p.place.kind === 'root')!;
     assert.ok(root && root.place.kind === 'root' && root.place.on === 'floor', `${b.id}: a root on its floor`);
     assert.ok(b.sockets.filter((k) => k.role === 'enemy').every((k) => k.patch), `${b.id}: every ocelot held to its patch`);
+    // (the first of a kind is safe, level.md rule 7: the teach root has nothing below it; a root with an ocelot is never a teach)
+    if (b.jobs?.includes('teach')) assert.equal(b.sockets.filter((k) => k.role === 'enemy').length, 0, `${b.id}: a teach with an ocelot`);
   }
 });
 

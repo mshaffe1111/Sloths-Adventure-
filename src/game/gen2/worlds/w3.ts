@@ -285,12 +285,14 @@ const watcherAt = (id: string, t: [number, number], patch: [number, number]): So
  *  hiding place, never the only way) */
 function rootBrick(o: {
   id: string; name: string; jobs: NodeJob[]; difficulty: number; floor: number; dark: boolean;
+  /** the section `teaches` id (a teach brick: 3-2's lesson, the hang under the roof) */
+  teaches?: string;
   patches?: ReadonlyArray<{ at: number; normalOnly?: boolean }>; watchers?: readonly Socket[];
 }): SectionTemplate {
   const len = o.floor - 2 * ROOT_IN;
   return {
     id: o.id, name: o.name, feel: W3_LEVEL_STAGES, archetypes: 'any', phases: ['ki', 'sho', 'ten', 'ketsu'],
-    difficulty: o.difficulty, needs: ['rope'], jobs: o.jobs, content: 'rope', maxPerStage: 2,
+    difficulty: o.difficulty, needs: ['rope'], jobs: o.jobs, content: 'rope', maxPerStage: 4, ...(o.teaches ? { teaches: o.teaches } : {}),
     pieces: [
       { key: 'in', shape: 'bank', w: [280, 320], place: { kind: 'start' } },
       { key: 'floor', shape: 'bank', w: [o.floor, o.floor], place: { kind: 'walk', after: 'in', dy: [50, 56] }, main: true },
@@ -313,13 +315,15 @@ function rootBrick(o: {
   };
 }
 
-/** T (3-2.md beat 1, 'Tr1<:#soft'): the first root, lit, nothing below: jump up, hold, creep, let go (600 px: 7 s at 85 px/s) */
-export const w3RootTeach = rootBrick({ id: 'w3-root-teach', name: 'the first root', jobs: ['teach'], difficulty: 2, floor: 1200, dark: false });
+/** T (3-2.md beat 1): the first root, lit, nothing below and a walkable floor under it (the keeper's 3-2.teach.hang: 'no #soft, first
+ *  try cannot fail'; the design's '#soft' ask is the lead's to rule): jump up, hold, creep, let go (600 px: 7 s at 85 px/s) */
+export const w3RootTeach = rootBrick({ id: 'w3-root-teach', name: 'the first root', jobs: ['teach'], difficulty: 2, floor: 1200, dark: false,
+  teaches: 'root' });
 /** P (beat 3, 'Pr1<:#dark'): a root in the dark, nothing below */
 export const w3RootDark = rootBrick({ id: 'w3-root-dark', name: 'a root in the dark', jobs: ['practise'], difficulty: 3, floor: 1200, dark: true });
 /** X (beat 5, 'Xr1&<:#dark:&ocelot*1'): one ocelot under an all-dark root (no patch: the first prowler cannot see him, rule 7); the
  *  toy's proven numbers (rootHarness.ts): floor 2200, root 300..1900, patrol 0.26..0.74 = 596..1604, its watch 356..1844 */
-export const w3RootProwl = rootBrick({ id: 'w3-root-prowl', name: 'a root over an ocelot', jobs: ['test', 'practise'], difficulty: 4,
+export const w3RootProwl = rootBrick({ id: 'w3-root-prowl', name: 'a root over an ocelot', jobs: ['test'], difficulty: 4,
   floor: 2200, dark: true, watchers: [watcherAt('ocelot', [0.5, 0.5], [0.26, 0.74])] });
 /** W (beat 7, 'Wm1&>:#dark:&ocelot*1'; ENG-ROOT: the root IS the hiding place, it spans the watch, starting and ending outside it) and
  *  C (beat 9, 'Cr1&>:#dark:&ocelot*2'): two ocelots, two glowworm patches over the far end of each one's stretch (Easy: the first patch) */
