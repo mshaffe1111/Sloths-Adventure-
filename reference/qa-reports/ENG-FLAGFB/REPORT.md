@@ -1,0 +1,52 @@
+# ENG-FLAGFB: lane B box 5, R-165.617 (the tower flag placer falls back inside its own check's window). Opus 5.5 xhigh. Branch t-eng-flagfb.
+
+## EXACT NEXT STEP
+(written at the line; see the stamp below)
+
+## Done-items
+1. RED TOY FIRST (tower.test.ts `towerFlags falls back inside its own check's window`, cases a-d; zigzag(12), RULE of :578).
+   (a) hard node nH 10,300 px on, its clear-ahead band [7,900, 8,800] empty, its only spots in its last 1,500 px (storey 8: 9,200-10,000),
+   hard nodes before/after (6,000; 14,300) so the spans round it are `max` spans as on 3-1. RED on the base 4c7712a9 (base placer +
+   a `HARD_REACH = 150` export shim so the test file imports; toy-red-4c7712a9.txt): "a flag inside the check's window before the hard
+   node at 10300: 3500,4500,7400,11300,12600,14580" (the span pass steps 7,400 -> 11,300 over the window).
+   GREEN with the fix (toy-green.txt: pass 1 fail 0): the flag is the LATEST clear spot in the window, 10,000; every rule line holds.
+   (b) that storey kept clear: no flag stands on it; the miss is NAMED 'flags: none before the hard node nH' (never hidden).
+   (c) a clear-ahead spot present: it is still the pick (the rule unchanged).
+   (d) two fallbacks 160 px apart (nodes 9,700 / 10,300): the min pass drops the later; the earlier stands in the later node's window
+   (proof: a fallback lies past h - clear, so a flag < min before it lies past h - before); no 'none before' line.
+   PLANT (toy-plant.txt): the `?? bestIn(...)` removed, HARD_REACH kept -> RED with the base's exact message; restored -> green.
+2. THE FIX (tower.ts): `export const HARD_REACH = 150` (:1462), read by the placer (:1484 `bestIn(h - rule.before, h - rule.clear) ??
+   bestIn(h - rule.before, h + HARD_REACH)`) and the verdict (:1515, was the literal 150). Keep-clear: blocked spots never enter
+   `cands` (:1470). The rule's numbers unchanged. No stage id, seed or x.
+3. 3-1's REAL ROW: see "Counts".
+4. THE LOCK vs 4c7712a9: see "Counts".
+
+## Counts
+(filled as each run ends)
+
+## Polish check
+Engine placer only; no screen changed. 3-1 is not on Matt's link; no stills owed by this box.
+
+## Pushback
+None on the ruling. Note: the toy's red needed a shim (`HARD_REACH` exported on the base) because the test imports the constant; the
+red run is the base placer's code path, byte-for-byte, plus that one export line.
+
+## Suggestions (ready packet, the lead to rule: law 10's spread)
+- R-165.617's twin in the RUN placer: pipeline.ts:3611-3612 places a hard node's flag only in [x0 - before, x0 - clear]; its check
+  pipeline.ts:2071 accepts [x0 - before, x0 + 150] (a literal). Same fallback, same constant (import HARD_REACH or a shared one).
+  It moves shipped run stages: the lock names them, castBots 1-40 on each vs main (D170). Done: a red toy beside the run placer's test,
+  planted, the lock, castBots. Engine, xhigh, 1 box.
+
+## Unresolved
+(at the line)
+
+## Method update
+- A toy for a placer must defeat the OTHER passes too: my first toy (one hard node) was green on the base because the span pass's
+  `last` steps (2,000 px) landed in the window by luck. The real failure needs `max` spans round the node (hard flags both sides).
+  Countermeasure for dispatch-packet.md's toy line: "the toy reproduces the real case's neighbours (what passes run before/after)".
+
+## Turnover note
+reference/handoffs/engine-core.md §0zr-FLAGFB (this commit).
+
+Learned: the tower flag rule has three passes (hard, min, span); a fix to one is only proven when the toy shows the other two cannot
+rescue or undo it. Lessons applied: D15 (probe before blaming), D19 (the verdict and placer read one constant), D168, D170, rule 22.
