@@ -83,3 +83,40 @@ test('a hurt shelf under a storey end is REFUSED (ruling (a): a tower descent is
     LISTED['3-1'] = real;
   }
 });
+
+// R-165.604 (b): the bots read a hurt top (a thorn bed, a hurt shelf: pit 'hurt') as a hurt landing. The route every bot steers by
+// (route.ts findRoute) is the check's graph (levelCheck.ts validateAsJudged), which never stands him on one (levelCheck.ts layout():
+// 'a hollow's hurt floor ... is never stood on'): Normal it costs a heart, Easy it sets him back, so he goes over the thorns on purpose,
+// not because no edge happened to lead there. A hurt shelf (pipeline.ts, PlaceRule over.hurt) is laid pit 'hurt', so it is read the same.
+// The toy: the longest walk of a gen2 1-1 roll (which lays no hurt piece) cut in the middle by a 160 px thorn bed at the floor's own
+// height, the floor either side kept (the bed's lips). PLANTED RED (that one line of levelCheck.ts dropped): the route walks across the bed.
+test('THE BOTS READ IT (R-165.604 (b) iii): a hurt bed cut into a walk is jumped, never walked or landed on; the route still reaches the end', async () => {
+  const { generateAllLevels } = await import('../../worldsData.ts');
+  const { buildGen2Stage } = await import('../pipeline.ts');
+  const { w1World } = await import('./w1.ts');
+  const { withGoals } = await import('../../goals.ts');
+  const { findRoute } = await import('../../../../tools/inspect/route.ts');
+  type Platform = import('../../types.ts').Platform;
+  const cfg = generateAllLevels().find((l) => l.id === '1-1')!;
+  const BED = 160;
+  const st = withGoals(buildGen2Stage({ config: cfg, kit: w1World(), seed: 79191, difficulty: 'normal' }) as never) as never as { platforms: Platform[]; goalX?: number };
+  assert.equal(st.platforms.filter((q) => q.pit === 'hurt').length, 0, 'the 1-1 roll lays no hurt piece of its own');
+  const r0 = findRoute(st as never);
+  const w = r0.segs.filter((s) => s.kind === 'walk' && s.plat && s.plat.width > BED + 200).sort((a, b) => Math.abs(b.x1 - b.x0) - Math.abs(a.x1 - a.x0))[0];
+  assert.ok(w && Math.abs(w.x1 - w.x0) > BED + 120, 'a walk long enough to cut a bed into');
+  const F = w.plat!;
+  const mid = Math.round((Math.max(Math.min(w.x0, w.x1), F.x + 60) + Math.min(Math.max(w.x0, w.x1), F.x + F.width - 60)) / 2);
+  const a = mid - BED / 2, b = mid + BED / 2;
+  // (the floor cut in three: its left part, the bed, its right part; the bed at the floor's own top, as a thorn shelf's top is its bed)
+  const left: Platform = { ...F, width: a - F.x };
+  const bed: Platform = { ...F, id: 99998, x: a, width: BED, pit: 'hurt', floorArt: 'w3-thorn' } as Platform;
+  const right: Platform = { ...F, id: 99999, x: b, width: F.x + F.width - b };
+  st.platforms.splice(st.platforms.indexOf(F), 1, left, bed, right);
+  const r = findRoute(st as never);
+  const onBed = r.segs.filter((s) => s.plat === bed || (s.kind === 'walk' && Math.abs(s.y0 - bed.y) < 2 && Math.min(s.x0, s.x1) < b - 1 && Math.max(s.x0, s.x1) > a + 1));
+  assert.deepEqual(onBed.map((s) => `${s.kind} ${Math.round(s.x0)}..${Math.round(s.x1)} y ${Math.round(s.y1)}`), [], `the route lands on or walks the thorn bed x ${a}..${b} y ${bed.y}`);
+  assert.ok(r.segs.some((s) => s.from === left && s.plat === right && s.kind !== 'walk'), `the route does not go over the bed from its left lip to its right (x ${a}..${b})`);
+  const end0 = r0.segs[r0.segs.length - 1], end = r.segs[r.segs.length - 1];
+  assert.ok(Math.abs(end.x1 - end0.x1) < 2 && Math.abs(end.y1 - end0.y1) < 2, `the route ends at x ${Math.round(end.x1)} y ${Math.round(end.y1)}, not at the unbroken roll's end x ${Math.round(end0.x1)} y ${Math.round(end0.y1)}`);
+});
+
