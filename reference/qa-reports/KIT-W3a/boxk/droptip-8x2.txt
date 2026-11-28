@@ -2,3 +2,22 @@ DROPTIP normal 1: T LEFT a x764-1011 b x500-749; tip x724 socket r1595 SAID r928
 DROPTIP easy 1: T LEFT a x764-1011 b x452-749; tip x719 socket r1600 SAID r928 (early 672) teach true; T rim r1465 (said-rim -537); first soft drop r2799 (drop-said 1871); still said r565 (drop tip - still 363 px); BAD; tipMisses 0; rollErrors 6 pool short at slot 3 (n2 teach: no section for the job left); pool short at slot 4 (n2 teach: no section for the job left); pool short at slot 3 (n2 teach: no section for the job left)
 DROPTIP normal 2: T LEFT a x811-1052 b x539-795; tip x769 socket r1636 SAID r969 (early 667) teach true; T rim r1500 (said-rim -531); first soft drop r2868 (drop-said 1899); still said r573 (drop tip - still 396 px); BAD; tipMisses 0; rollErrors 6 pool short at slot 3 (n2 teach: no section for the job left); pool short at slot 4 (n2 teach: no section for the job left); flags: none before the hard node n5, 12883 px along the way (within 2400 px)
 DROPTIP easy 2: T LEFT a x811-1052 b x491-795; tip x765 socket r1640 SAID r969 (early 671) teach true; T rim r1500 (said-rim -531); first soft drop r2868 (drop-said 1899); still said r573 (drop tip - still 396 px); BAD; tipMisses 0; rollErrors 9 pool short at slot 3 (n2 teach: no section for the job left); pool short at slot 4 (n2 teach: no section for the job left); flags: none before the hard node n5, 12883 px along the way (within 2400 px)
+DROPTIP normal 3: T LEFT a x810-1067 b x550-793; tip x769 socket r1663 SAID r984 (early 679) teach true; T rim r1531 (said-rim -547); first soft drop r2932 (drop-said 1948); still said r576 (drop tip - still 408 px); BAD; tipMisses 0; rollErrors 5 on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 521-663, y 9285: 327 px to its landing (in view: within 300); pool short at slot 3 (n2 teach: no section for the job left); pool short at slot 4 (n2 teach: no section for the job left)
+/tmp/claude-0/-home-user-Sloths-Adventure-/8d1c3e2c-4ebd-5461-892d-33304697597f/scratchpad/wt-k/src/game/gen2/pipeline.ts:4996
+      if (e instanceof TowerRefusal) throw new Error(`gen2 ${req.config.id} (easy): Normal's plan refused on Easy: ${e.message}`);
+                                           ^
+
+Error: gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 521-663, y 9285: 327 px to its landing (in view: within 300)
+    at buildRolledOn (/tmp/claude-0/-home-user-Sloths-Adventure-/8d1c3e2c-4ebd-5461-892d-33304697597f/scratchpad/wt-k/src/game/gen2/pipeline.ts:4996:44)
+    at <anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/8d1c3e2c-4ebd-5461-892d-33304697597f/scratchpad/wt-k/src/game/gen2/pipeline.ts:4956:44)
+    at withSetting (/tmp/claude-0/-home-user-Sloths-Adventure-/8d1c3e2c-4ebd-5461-892d-33304697597f/scratchpad/wt-k/src/game/settingDials.ts:45:12)
+    at buildRolled (/tmp/claude-0/-home-user-Sloths-Adventure-/8d1c3e2c-4ebd-5461-892d-33304697597f/scratchpad/wt-k/src/game/gen2/pipeline.ts:4956:10)
+    at buildGen2StageOn (/tmp/claude-0/-home-user-Sloths-Adventure-/8d1c3e2c-4ebd-5461-892d-33304697597f/scratchpad/wt-k/src/game/gen2/pipeline.ts:4907:14)
+    at <anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/8d1c3e2c-4ebd-5461-892d-33304697597f/scratchpad/wt-k/src/game/gen2/pipeline.ts:4900:44)
+    at withSetting (/tmp/claude-0/-home-user-Sloths-Adventure-/8d1c3e2c-4ebd-5461-892d-33304697597f/scratchpad/wt-k/src/game/settingDials.ts:45:12)
+    at buildGen2Stage (/tmp/claude-0/-home-user-Sloths-Adventure-/8d1c3e2c-4ebd-5461-892d-33304697597f/scratchpad/wt-k/src/game/gen2/pipeline.ts:4900:10)
+    at <anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/8d1c3e2c-4ebd-5461-892d-33304697597f/scratchpad/wt-k/reference/qa-reports/KIT-W3a/probe/droptip.mts:33:14)
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+
+Node.js v22.23.5
+EXIT 1
