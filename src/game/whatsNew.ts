@@ -20,6 +20,17 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.5',
+    date: '2026-11-28',
+    title: 'The King’s Drum',
+    items: [
+      'New stage: The River King’s Court, the end of World 2.',
+      'The logs, the stones and the vines all move to the king’s drum.',
+      'I hop to the king’s drum and chase off the king’s snappers.',
+      'Then I ride his barge to the shrine.',
+    ],
+  },
+  {
     version: '0.10.4',
     date: '2026-11-27',
     title: 'Water wheels and the mail boat',
