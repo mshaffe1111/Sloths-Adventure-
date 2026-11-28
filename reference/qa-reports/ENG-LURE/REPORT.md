@@ -11,7 +11,11 @@ past f7e76b765 (the tower guarantee), merge it by hash and name every conflict. 
    `ring()` returns null while it hums), then wait (a `callWait` like `trapWait`) until that member is cleared (its lure, chasedOff) or
    back on its round, then go. bait-and-climb: the same ring, then up the climb while the called animal is off its round. Toy FIRST on
    beat 8's slow patch (8.4/2.0) on w3Lure.test.ts's roll (its PATCH constant is the 6.4/2.6 teach patch; add a second clock), with the
-   plant 'skill off -> the clear count misses' RED before the skill.
+   plant 'skill off -> the clear count misses' RED before the skill. THE PATTERN to copy: src/game/gen2/rootBots.test.ts with
+   rootHarness.ts (ENG-ROOT): move w3Lure.test.ts's toy (kitOf, built(), DRAFT 3-1) into a `lureHarness.ts` both tests import, then a
+   `lureBots.test.ts` plays `firstTimer(FT_ADULT ...)` and the child/kid tiers on it through withTestStage + plantSeedList +
+   withFixtureConfig exactly as rootBots.test.ts's play() does (every frame recorded; the plant is a SKILLS flag off). Add the new test
+   file to a workflow (src/game/ciTests.test.ts fails on a test file no workflow runs).
 2. Stills (item 5): tools/art/kitaudit/shoot.mjs loads LISTED stages by id only and cannot load the test-only toy. Write a small
    harness (dev vite, `window.__play`/`__engine`) that builds w3Lure.test.ts's roll (3-1's draft + the toy section, `built()`), pins
    Pokey by the stone, and shoots the stone, the patch glowing (cloud in), the yawn home, upright 390x844 and sideways 844x390; look at
