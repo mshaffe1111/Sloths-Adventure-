@@ -22,7 +22,19 @@
 4. THE LOCK vs 4c7712a9: see "Counts".
 
 ## Counts
-(filled as each run ends)
+- 3-1's REAL ROW (KIT-W3a's r1count.mts, ENG-FLAG's probe, FAMILIES=1, seeds 1-8 x both settings = 16 rolls). Scratch trees ONLY (never
+  committed): t-kit-w3a c21d2c28 + t-eng-flag-b c076b8d2 (the glow marker) + the tip 4c7712a9 = f3900242 (BEFORE); the same + this fix
+  032c75c2 = 33e20153 (AFTER). r1/r1count-*.txt.
+  BEFORE: FAMILIES pool short 99/16; flags 22/16; ask 48/16; FLAGS 16 of 16 rolls carry a flag error, all 22 'flags: none before the
+  hard node n11'. AFTER: FAMILIES pool short 99/16; ask 48/16; FLAGS 0 of 16. 'none before n11' 22 -> 0; every other family unchanged.
+  The rolls still refuse 16/16 on the kit's own families (n13 signature 'pool short' g: 6 in the pool, 6 laid; 'ask': n9 Pb1<->Pb<,
+  n12 Sf1_<->Sg1_<): KIT-W3a's data, not this box's (counted apart).
+- THE LOCK vs 4c7712a9: lockall --layouts 16 --out on the base and on 032c75c2: 3264 builds of 102 stages each; 102/102 unchanged, the
+  two JSONs byte-identical (md5 5ded36cf...; lock-vs-4c7712a9.txt, lockdiff.py). 1-4 (a tower) did not move: no castBots owed (D170).
+- tsc 0. generalitycheck PASS (26 literals, 26 known). knowncheck 0. roadmapcheck PASS, timecheck PASS (full history fetched).
+- THE D168 SET: the 614 test files whose import closure reaches tower.ts (d168.txt: 567 src + 47 tools; engine.ts imports tower.ts, so
+  this is near the whole suite), 3 shards on 032c75c2: see the late line / EXACT NEXT STEP.
+- THE CI TOOL LINE (gates.yml:157, CI=1 FORCE_COLOR=1 pipefail): see the late line / EXACT NEXT STEP.
 
 ## Polish check
 Engine placer only; no screen changed. 3-1 is not on Matt's link; no stills owed by this box.
