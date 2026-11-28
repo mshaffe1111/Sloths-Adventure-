@@ -102,6 +102,25 @@ export const w3Ledge: SectionTemplate = {
   mirrorable: false,
 };
 
+/**
+ * 3-1's own arrival (w3Ledge is World 3's shared start, rest and goal, so a 3-1 tip there would speak on every World 3 start): the same
+ * stone ledge, start only, holding 3-1.teach.still at 0.2 of the ledge. On the built down tower the turn to T's storey is on the measure
+ * (tower.ts routeAt), so the line is said 800+ px before T's rim (normal seed 1: route 576 against T's rim about 1,523; KIT-W3a box j,
+ * probe/tips.mts). `feel` names 3-1 and `own` keeps it out of any brief that picks by need; it joins 3-1's pool from the arc, never the
+ * draft's manifest (no other stage's roll moves).
+ */
+export const w3Arrive31: SectionTemplate = {
+  ...w3Ledge,
+  id: 'w3-arrive-3-1',
+  name: "3-1's arrival",
+  feel: ['3-1'],
+  own: true,
+  phases: ['start'],
+  jobs: ['arrive'],
+  content: 'structural',
+  sockets: [...w3Ledge.sockets, { id: 'tip-still', role: 'tip', on: 'ledge', t: 0.2, allow: ['3-1.teach.still'] }],
+};
+
 /** two drops down onto shelves: he steps off the end and lands on the next, 8-20 px across (a walk-off lands; a soft drop, 3-1's idea) */
 export const w3Drops: SectionTemplate = {
   id: 'w3-drops',

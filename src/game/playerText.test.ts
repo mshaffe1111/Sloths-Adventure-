@@ -230,3 +230,17 @@ test("3-1's Dot lines: the kit holds the keeper's words exactly, the three teach
     assert.equal(FIRST_OF[id], undefined, `${id} retired from dotTips FIRST_OF`);
   }
 });
+
+// 3-1's own arrival holds the still teach (w3Ledge is World 3's shared start: a tip there would speak on every World 3 start); it is 3-1's
+// alone and stays out of the draft manifest's pool, so no other stage's roll moves (the distance on the built tower: probe/tips.mts)
+test("3-1's arrival: its own, it holds 3-1.teach.still, and World 3's shared ledge holds no tip", async () => {
+  const { w3Arrive31, w3Ledge, w3Manifest, W3_TIPS } = await import('./gen2/worlds/w3.ts');
+  const tips = w3Arrive31.sockets.filter((s) => s.role === 'tip');
+  assert.deepEqual(tips.map((s) => s.allow), [['3-1.teach.still']], "the arrival's one tip");
+  assert.ok(W3_TIPS[tips[0].allow![0]], 'the kit has words for it');
+  assert.deepEqual([...(w3Arrive31.feel ?? [])], ['3-1']);
+  assert.equal(w3Arrive31.own, true);
+  assert.deepEqual([...w3Arrive31.phases], ['start']);
+  assert.ok(!w3Ledge.sockets.some((s) => s.role === 'tip'), 'the shared ledge speaks on no stage');
+  assert.ok(!w3Manifest().sections.some((t) => t.id === w3Arrive31.id), "not in the draft's pool: no other World 3 roll moves");
+});
