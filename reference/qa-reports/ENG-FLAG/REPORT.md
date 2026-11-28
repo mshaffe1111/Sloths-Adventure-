@@ -1,14 +1,12 @@
 # ENG-FLAG-b: the glow marker (lane B box 2). Branch t-eng-flag-b, cut from t-eng-w3 47b7953e. Opus 5.5 xhigh
 
-## EXACT NEXT STEP (written Sat 11/28 5:26 PM ET, at the box line by `TZ=America/New_York date`)
-NOT FROZEN, NOT LANDED: the bar "flags 0 of 16 on the kit head" is NOT met. On 797fbc25 WITH the marker: 15 flags errors on 11 of 16
-rolls, ONE family, "flags: none before the hard node n11, 13-15k px along the way (within 2400 px)"; n11 is the combine node that is
-'pool short' on 16/16 rolls ("n11 combine: asks 'g': no g section in the pool"). CAUSE UNPROVEN: either the kit's pool-short fill
-lays no flag there (kit's) or a late keep-clear zone (a puff?) takes the flag down at pipeline.ts flagInZone (engine's, box 1
-suggestion 2). NEXT: (1) the lead rules whether n11 is the kit's or the engine's; (2) if engine: probe one refusing roll (seed list in
-r1-797fbc25-marker.txt) with a print at pipeline.ts flagInZone naming each flag taken down near n11 and the zone kind that took it;
-(3) once the gates below finish green: freeze 1958d6e6+reports, '@parent', land on the relay as ruled. Gates still RUNNING at the line
-(lock, CI tool line, seedlist: DONE, below; the 3-shard suite on frozen 1958d6e6: its counts are added when it finishes, or UNRUN).
+## EXACT NEXT STEP (rewritten Sat 11/28 6:15 PM ET by `TZ=America/New_York date`, after the line, the gates finished)
+FROZEN, NOT LANDED (waiting on the lead). The marker's gates are all green (Counts). The bar "flags 0 of 16 on the kit head" is NOT met
+on 797fbc25: 15 flags errors on 11/16 rolls, ALL "none before the hard node n11" (the combine node, 'pool short' on 16/16). Cause
+UNPROVEN: the kit's pool-short fill laying no flag there, or a late keep-clear zone taking it down at pipeline.ts flagInZone. NEXT, on
+the lead's ruling: (a) land the marker as is on the relay (merge t-eng-w3's then-tip by hash, re-check tsc + dark.test + lock, ff,
+ls-remote), n11 filed apart; or (b) first probe one refusing roll with a print at flagInZone naming each flag taken down near n11 and
+the zone kind that took it (engine's if a zone took it; the kit's if none was laid).
 
 ## What landed on the branch (1958d6e6, the marker only; the FLAG_FIT 91 fallback is NOT here: t-eng-flag-fallback = be52e839)
 - zones.ts: `glow?: true` on Zone (the lead's ruling 1, an Architect-level type change); `keepsClear = !(dark && glow)`: the KIND,
@@ -27,6 +25,8 @@ r1-797fbc25-marker.txt) with a print at pipeline.ts flagInZone naming each flag 
 - Plants on a frozen worktree of 1958d6e6 (ENG-DARK/planted-faults.py, ONLY the 3): CAUGHT 3 of 3, exit 0 (plants-1958d6e6.txt).
 - tsc 0; generalitycheck PASS (26 literals, 26 known). CI tool line (library, seedlist, yield, travelBots, paintFall tests): pass 50
   fail 0. seedlist 1-1 --check: PASS (161 seeds, each clean on both settings), on the frozen 1958d6e6.
+- FULL unit suite (CLAUDE.md globs), frozen 1958d6e6, 3 shards: pass 1396 + 1368 + 1459 = 4223, fail 0, todo 3 (R-165.312, and two on the engine's bottomless wall check: 4-3
+  stranded, the boulder floor walk), every shard exit 0 (suite-1958d6e6.txt). R-165.576's test is outside these globs (ENG-CATCH-f): not run.
 - Lock vs 47b7953e (lock-vs-47b7953e.txt): 3264 builds, key sets equal; 94 of 102 stages unchanged; 3-1, 3-2, 3-3, 3-5..3-9 move in
   `zones` ONLY, and those zones are equal with `glow` stripped on 256 of 256 builds (probe/zonesNoGlow.mts): the new key, nothing else.
 - 3-1's real row, probe/r1count.mts (KIT-W3a r1.mts + every error counted by family; r1.mts:54 prints only the first 4, so 4 'pool
