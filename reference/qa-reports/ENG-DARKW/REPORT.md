@@ -44,6 +44,8 @@ dcccd1641 -> --check b330944f (lock-check.log); h5/k5 (step 1). Stopped as super
 - castBots 3-1 x40 on b330944f (box2/rows-fix-, sum-fix-b330944f.*) vs base dcccd1641: 200/200 keys; ONE row moved, middle Normal 30's
   dark verdict only (same run: time, crossed 30, climbed 3, every other field equal): its unlit rim x 684 y 10326 at 157.20 s clears by
   R-165.598's measure. middle Easy 13 still unlit, unchanged (R-165.597's, not in this head). Nothing new unlit.
+- lockall b330944f vs dcccd1641 (box2/lock-check-b330944f.txt): 100/102 same; 3-1, 3-2: proto.hints ONLY (item 2, intended; 'gained
+  verdicts' is lockall.ts:29's unhashed note, no diff). --intended 3-1,3-2 re-run RUNNING.
 ## Polish check: no screen or art changed; Dot's words only. The bubble not shot: the line ORDER is proven in RealPlay instead. Pushback: none on the items. dotTips.test's "the teach not played yet (a later flag)" case stays: zoneLine is unchanged; the wait is
    its own check. The protoStage hints' dotLinesData rows stay (the kit retires them, t-kit-w3a).
 ## Learned: a fresh container loses /home/user/wt: box 1's RUNNING base suite died with it (unrecorded); its cast rows lived because box
@@ -55,5 +57,4 @@ dcccd1641 -> --check b330944f (lock-check.log); h5/k5 (step 1). Stopped as super
 ## Box 1 (condensed; full text at 6084adca)
 - The words: ZONE_LINE.darkStill = "Too dark? Stand still. The glowworms will wake." (3.dark.fallback); FIRST_OF -> 'dark'; eng.glow.woke
   removed (39512843f). zoneLine never after the stage's teach played (8475ed985). R-165.598: RimWatch judges by the light he comes down
-  in (4736e246f). castBots 3-1 x40 base dcccd1641: cast/rows-, sum-base-dcccd1641.* (unlit: middle Normal 30, middle Easy 13).
-- World 8 shares no darkStill (proof/w8-nodarkstill.txt). Suggestion (kit lane): key 3-1.teach.puff in FIRST_OF to the puff's thing.
+  in (4736e246f). Base castBots: cast/*-base-dcccd1641.*. W8 has no darkStill (proof/w8-nodarkstill.txt); kit suggestion: puff FIRST_OF.
