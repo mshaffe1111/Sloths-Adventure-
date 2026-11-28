@@ -13,7 +13,8 @@ Boxes 1-3: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md` (out of 
    '*3-3.md'`). It needs a second toy section in lureHarness.ts: the ocelot's round under a climb (a vine), the stone off the round's far
    end. Skill in firsttimer.ts ringPlan's family: ring, then up the climb while the called animal is drawn (s.drawn) off its round.
    Toy RED with SKILLS.baitAndClimb off, GREEN on, in lureBots.test.ts beside RING TO CALL.
-3. The kid on the call toy (see Unresolved), then the stills (lead's ruling 5), then the gates and the landing (rulings 2 and 6).
+3. THE KID (lead's ruling: every tier ends at the shrine, level.md row 6): give the no-holdQ thumbs (kid AND adult) the on-the-move ring +
+   callWait, plant it (kid RED off, GREEN on), re-run all 5 tiers; then the stills (ruling 5), the gates and the landing (rulings 2, 6).
 
 ## Done-items (box 4)
 - SKILLS.ringToCall, firsttimer.ts `ringPlan` (called beside castPlan): a stone of cast.sounds on his ground, ahead <= 260 px, whose
@@ -39,9 +40,9 @@ Boxes 1-3: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md` (out of 
 - A `playRow(row, kit)` helper in listed.ts for bot toys on a listed row (today: LISTED[row].kit swapped in a try/finally).
 
 ## Unresolved
-- The kid (thumb never lets go): an on-the-move ring path (castPlan's run-up pattern) made him ring (cleared 101.07) but he ran past
-  the round at 99.03, before the clear, 0 hits; and with that block in, the adult's ring stopped registering (rang false, cleared
-  108.70 by the ocelot walking into the patch). Not understood, so the block was taken out; trace it before re-adding (law 3).
+- The KID, traced (lead's ask, sent): run 1 (committed): his speed never drops under 129 px/s (FT_KID has NO holdQ: the thumb never
+  lets go), so the stand-and-ring never fires; he passes the stone as the cloud goes out; the ocelot (hunt 97.9, tell 98.2) takes a heart
+  at x 14475, t 98.6. Run 2 (an on-the-move ring, castPlan's run-up): rang, 0 hits, passed 99.03 while it was drawn (cleared 101.07). He MISSES THE WAIT. FT_ADULT has no holdQ either: that block moved the adult's ring too (explained).
 - baitAndClimb, the stills, castBots, the CI tool line, tierBots, the 6 shards, the landing: NOT done.
 
 ## Method update
@@ -55,6 +56,5 @@ saw, not guessed: two ocelots, the toy's 719 px off), law 22 (the kid's miss nam
 
 ## Learned
 - A bot skill's target is chosen by its patrol, then timed by its position: choosing by position failed 3 of 5 tiers silently.
-
 ## Turnover note
 - reference/handoffs/engine-core.md is rewritten at the landing box (not this WIP box); this REPORT carries the open items.
