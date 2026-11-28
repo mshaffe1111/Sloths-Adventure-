@@ -11,7 +11,8 @@
 import { groundUnder } from '../castPlay.ts';
 import type { CastData } from '../castPlay.types.ts';
 import { castDef } from '../predators/registry.ts';
-import { inReach, type LurePost } from '../predators/lure.ts';
+import { inReach, isZonePost, LURE, type LurePost } from '../predators/lure.ts';
+import { NOISE } from '../noise.ts';
 import type { Enemy, Platform } from '../types.ts';
 import type { PropDef, PropEmitter, Socket, StageSink } from './types.ts';
 import { lookAt } from './stillLay.ts';
@@ -99,6 +100,33 @@ export function lureFaults(st: { enemies: readonly Beast[]; platforms: readonly 
     const post = posts.some((p) => m.def!.fears!.includes(p.fear) && drawnTo(m, p));
     const hunter = cast.some((q) => q !== m && m.def!.fears!.includes(q.e.type));
     if (!post && !hunter) out.push(`${m.e.type} at ${Math.round(m.e.x)}: its first way here is the lure, with nothing to lure it to`);
+  }
+  return out;
+}
+
+/**
+ * THE CALL's verdict (World 3, 3-3.md NEW 1; ENG-LURE item 3, R-165.502), in words (none: it may be laid). A lure post whose fear is a
+ * ZONE (the spore patch: no creature stands there, so only the call brings an animal onto it, predators/lure.ts isZonePost) is a call
+ * beat's patch, and it is fair only where:
+ *   - a laid stone (cast.sounds) rings within the bell's reach of it (noise.ts NOISE.bellHear): the ring that calls the animal is heard
+ *     where the patch is;
+ *   - it sits on the round of an animal that fears it (patrolMinX..patrolMaxX, on that animal's ground): where the called animal looks.
+ * With both, the stone's ring reaches that round too (the patch is on it). A stone with no patch is a noise beat, not a call; a post of
+ * a creature's fear is lureFaults'.
+ */
+export function callFaults(st: { enemies: readonly Beast[]; platforms: readonly Platform[]; cast?: Pick<CastData, 'kinds' | 'lures' | 'sounds'> }, world: number): string[] {
+  const out: string[] = [];
+  const kinds = st.cast?.kinds ?? [];
+  const sounds = st.cast?.sounds ?? [];
+  const cast = st.enemies.filter((e) => !e.defeated && kinds.includes(e.type)).map((e) => ({ e, def: castDef(e.type, world), y: groundUnder(st.platforms, e) }));
+  for (const p of (st.cast?.lures ?? []).filter(isZonePost)) {
+    const name = `call patch at ${p.x} (${p.fear})`;
+    if (!sounds.some((s) => Math.abs(s.x - p.x) <= NOISE.bellHear)) {
+      out.push(`${name}: no stone rings within ${NOISE.bellHear} px of it`);
+      continue;
+    }
+    const onRound = cast.some((m) => !!m.def?.beatenBy.lure && !!m.def.fears?.includes(p.fear) && p.x >= m.e.patrolMinX && p.x <= m.e.patrolMaxX && Math.abs(p.y - m.y) <= LURE.tall);
+    if (!onRound) out.push(`${name}: it sits on no round of an animal that fears it`);
   }
   return out;
 }
