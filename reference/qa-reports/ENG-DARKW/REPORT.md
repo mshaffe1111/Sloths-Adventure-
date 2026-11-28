@@ -45,16 +45,16 @@ No screen or art changed; Dot's words only (the keeper's). The bubble is not sho
 - World 8 does not share darkStill: dotTips.test "World 8 does not share darkStill" (every World 8 stage, layouts 1-2, both settings:
   no dark zone with a sleeping light, zoneLine gives the fireflies' line) PASS, proof/w8-nodarkstill.txt.
 
-## Suggestions
-- Kit lane: key 3-1.teach.puff's words in FIRST_OF to the puff's thing so a puff zone line falls back the same way.
+## Suggestions: kit lane: key 3-1.teach.puff's words in FIRST_OF to the puff's thing so a puff zone line falls back the same way.
 
 ## Unresolved
-A (R-165.597) not built; castBots fix not run; lockall, pre-freeze, freeze, tails, landing: not done.
+A (R-165.597) not built; castBots fix not run; lockall, pre-freeze, freeze, tails, landing: not done. RISK, trace FIRST next box: the zone
+loop (engine.ts:2005) judges "close" by x alone; on 3-1's down tower (12-13 dark zones, proof/zl31-wip.txt) the fallback may fire on his
+first frame, BEFORE the kit's arrival teach plays, so both are said. Trace 3-1 on the kit head in RealPlay; if so, a y-band (z.top/bottom).
 
 ## Method update: a zone/fallback line is tested as the code the engine calls (zoneLine), never a source grep alone (D19).
 
-## Learned
-- Diff every lane touching the same files first: the kit already retired the rows; tests sit mid-file so the kit's merge clean.
+## Learned: diff every lane touching the same files first: the kit already retired the rows; tests sit mid-file so the kit's merge clean.
 - Lessons applied: LAWS 3 (the zone loop and dotGuideHelp read first); D50 (the new words keyed in FIRST_OF); D57; D59 (RUNNING named).
 
 ## Turnover note: reference/handoffs/engine-core.md not rewritten in box 1 (the successor's, with A).
