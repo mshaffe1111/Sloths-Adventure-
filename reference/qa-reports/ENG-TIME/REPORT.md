@@ -11,6 +11,14 @@
 4. Rewrite reference/handoffs/engine-core.md §3 with the trap below (UNDONE).
 5. The lead's call (see THE FINDING): the clock fix is real but does not by itself bring 3-1's signature to its share.
 
+## After the line (6:55 PM ET): the lead's three messages, read late (MY MISS, D57)
+I did not read my queue at each push: the lead's messages of 23:37Z (t-eng-w3 moved to 4c7712a9d, merge it by hash before freeze),
+23:39Z (the method docs live on the lead's branch) and 23:48Z (RULING: ac8bbefb0 lands as is; a successor finishes) sat unread until
+after my report. Nothing was built against them (I did not freeze). For the successor: `git merge-tree --write-tree 16fd0c2d8
+4c7712a9d` is CLEAN (exit 0, tree 4dec02cc5); 4c7712a9d changes dark.ts by 14+/4- (R-165.601's darkRims), not the signatures of
+darkRims or litAfter that glowStops reads. darkRims' rim set may differ, so re-run `probe/stops.mts` and `probe/probe.mts` on 3-1's
+row merged with it, and re-run the lock on the merged head (the lock above is ac8bbefb0 on 9c01b3cc only).
+
 ## THE FINDING (read this first, lead)
 The stops are real and now counted, but they are SMALLER than the design's guess, so 3-1 still grows, less than before:
 - RED (t-kit-w3a 0288a6496 = ls-remote, 3-1 GEN2_DRAFT, `probe/probe.mts`, red-kit.txt): n13 (the signature) laid 9/7/8/8 Normal
