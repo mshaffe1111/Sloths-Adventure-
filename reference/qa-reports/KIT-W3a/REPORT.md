@@ -29,6 +29,12 @@ E1 lane). Start with dark 11 and 16 (they read as real fairness faults). (3) The
 fits the keeper's ruling. The engine fault is R-165.600 (engine lane). The REPORT gives BOTH measures (a right-running and a left-running T:
 where each line is said against T's rim and the first soft drop), so the fix can be checked against them later.
 NEXT, in order:
+FINISHED PAST THE LINE (2:29 PM ET, frozen 8cd8747d2, boxk/droptip-8x2.txt, thorn-8x2.txt, thorn-plant-8x2.txt): 15 of 16 rolls built,
+Easy 3 REFUSED (part b's). STEP 4 THORNS: 0 hurt sources on T's landings over 15 rolls, and 0 on the whole stage on each. PLANT=1: 45/45
+CAUGHT (thornVine, hurtFloor, enemy x 15). The keeper's condition holds on every built roll. Re-count on the R1 roll once part (b) lands.
+STEP 3 TIP: T runs LEFT on all 15 (no right-running T on seeds 1-8). Said r928-1,022, 530-550 px BEFORE T's rim, 1,422-2,002 px before
+the first soft drop (800+ on 15/15), a TEACH hint, tipMisses 0. Kept per the lead's ruling (R-165.600). A right-running T: none to measure
+on these seeds (c below).
 MEASURED AT THE LINE: (A) DARKFAIR (boxk/darkfair-5743b5d3c.txt, FINISHED): darkLandings + darkGaps + darkFlags on 3-1's REAL draft row,
 seeds 1-8 x both + Easy 30: 0 BREACHES over 17 rolls, Easy 30 included. So dark 11's red on Easy 30 (in the file run on 9b2c9f0e7) does
 NOT reproduce standalone. Either the head differs (9b2c9f0e7 vs 5743b5d3c: only w3.ts tips/teach list + the unpooled copy) or an earlier
