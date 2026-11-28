@@ -3,7 +3,7 @@
 ## EXACT NEXT STEP (box 3 end; (b) DONE, freeze candidate t-eng-roof-wip-b ae212a7f; RULED by the lead: freeze (b) FIRST, then (A))
 1. DONE in box 3: n7's toy (tower.test.ts 'drafted 3-1 normal 7'): RED on dcccd164 (380 px), GREEN, planted (no-bough branch out) RED (box3/n7-toy-*).
 2. FREEZE (b) at ae212a7f (frozen tree): lockall --check vs lock-base-4f49571e0.json.gz (= ba8f4b10, box 1) with the key-set diff;
-   seedlist 1-4 --check; pre-freeze (D168: tsc 0 and generality PASS at ae212a7f in box 3; the 8 tower-importing test files); freeze;
+   seedlist 1-4; pre-freeze (D168): tsc 0, generality PASS, 7 of 8 tower files 115/115 at ae212a7f (box 3); w3.test.ts UNRUN; freeze;
    hash to the lead (tails); land on t-eng-w3 by hash when ruled. The base suite on dcccd164: UNRUN to the end (1742 reported, 0 'not ok').
 3. THEN (A), its own change, next B box: the run-on-onto-wood mend for ANY catch whose fall line falls short of sound wood (bounce or
    not), the same D46 walk-off check; toy RED first on s19 (red on base too) and s11 (box3/dump-left-refusals-11-19.txt: catches
