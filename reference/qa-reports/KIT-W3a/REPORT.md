@@ -1,5 +1,47 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box j, KIT-W3a-j; written 1:34 PM Sat 11-28 ET by `date`)
+Head: t-kit-w3a = a6cd839d6 + 7f6bde26a (the words) + d78497ef3 (3-1's arrival) + this report. The lead's id is `@parent` (its 11-28 message).
+DONE (R3, part):
+1. WORDS IN THE DATA (7f6bde26a): W3_TIPS (w3.ts:61-72) holds 3-1.teach.still, .drop, .puff and 3-1.dot.sky word for word from
+   lines-3-1.md (t-story 3557af5c); W3_TEACH (the three teaches) is the manifest's teachTips (w3.ts w3Manifest `teachTips: W3_TEACH`).
+   RETIRED: hint.3-1.dark, eng.glow.woke, hint.3-2.dark (dotLinesData.ts, were :187/:190/:191) and their FIRST_OF links (dotTips.ts, were
+   :38/:40/:144). playerText.test "3-1's Dot lines" holds the four words, the teach list and the three retirements. tsc 0; playerText,
+   dotLines, writtenKeys, dotGuide x3, teachTips: 139/139 (on 7f6bde26a's tree, before the arrival).
+2. 3-1'S OWN ARRIVAL (d78497ef3): w3Arrive31 (w3.ts, after w3Ledge): w3Ledge's ledge, start only, feel ['3-1'], own, the tip socket
+   `{ role: 'tip', on: 'ledge', t: 0.2, allow: ['3-1.teach.still'] }`; NOT in the draft manifest's sections (no other World 3 roll moves;
+   the arc adds it). playerText.test "3-1's arrival" holds it; playerText 79/79. MEASURED on the BUILT tower (probe/tips.mts, box 8's
+   still.mts config with the arrival swapped in, boxj/tips-8x2.txt): the line is a TEACH hint, said T-rim minus tip = 981 / 915 / 955 px
+   (seeds 1-3, both settings equal) along tower.ts routeAt: the turn to T's storey is on the measure, so the stock 380-420 px ledge is
+   enough (no long arrival). Seeds 4-8 were running at the line (finish past it; read the file's STILL lines, each must say OK).
+NEXT, in order:
+a. Read boxj/tips-8x2.txt (16 STILL lines, all OK) and boxj/w3set-d78497ef3.txt (World 3's tests on a frozen tree of d78497ef3; a
+   missing-file error for src/game/w3HazardAsks.test.ts is my path guess, the real file is src/game/gen2/w3HazardAsks.test.ts).
+b. THE DROP LINE: ASK THE LEAD FIRST (PUSHBACK 1 below). Then its socket 800+ px before the first soft drop, measured as (2).
+c. THE PUFF LINE: on 3-1's first rest after X (an R brick of the arc's own, `feel ['3-1']`, tip `allow ['3-1.teach.puff']`; tipsSaid
+   says it once, at the first R) and measure W's first puff minus the tip >= 800 on the built roll; the W brick is the arc's.
+d. THE SKY LINE: a tip on S's last rim (an S/exit brick of 3-1's own) is said by x, not "when he stands still and they all wake"
+   (lines-3-1.md); ask the lead whether x is enough or the engine lane owns an all-woke event line (PUSHBACK 2).
+e. Then playerText, dotLines, writtenKeys, dotGuide, teachTips, tipwalk (tools/engine/tipwalk.test.ts) and the full suite (UNRUN), and
+   R4/R1/R6/R7 as the packet.
+NOT MINE (named, the lead routes it): the dark zone's line `darkStill` 'Too dark to see. Stand still and listen...' (dotTips.ts:212
+ZONE_LINE, said by engine.ts:2009-2014) and the spoken copy of eng.glow.woke (engine.ts:9248 `this.guide('The glowworms noticed
+you!...')`) are the ENGINE lane's (3.dark.fallback); protoStage.ts:2340 and :2375 still say the two retired dark lines in the OLD
+hand-built 3-1/3-2 (deleted when gen2's 3-1 replaces it). The keeper also retires float.dark, hint.3-1.open, hint.3-1.spores
+(dotLinesData.ts:186/:187/:188 now, "they go when 3-1 ships"): not in this packet's three; left for the lead to route.
+PUSHBACK: (1) D_ is NOT soft drops on the built roll: the realised code reads `A Tg1< Dc1_>` (w3-two-roots, a climb down) on seed 1
+and `A Tg1< Db_<` (a bounce way down) on seeds 2-3 (boxj/tips-8x2.txt "code"), and T's node n2 itself holds two w3t-drops sections.
+"Stop, look, then drop. The moss is soft!" before a climb or a bounce cap is untrue there. The arc must pin D_ to w3Drops, or the
+keeper moves the line to n2's drops; and T plus D_ are about 500 px apart, so the drop line 800+ px before D_ sits on the arrival
+next to the still line unless the arc pins it. The lead's ruling. (2) The sky line's trigger (above, d).
+UNRUN in box j: seeds 4-8 of the probe (running at the line), World 3's test set (running), the full suite and gates, the drop/puff/sky
+sockets, R4, R1, R6, R7.
+POLISH CHECK (box j): no still shot (words in data only, no stage changed: the arrival is in no manifest pool yet).
+Learned (for level.md, PROPOSED): in a DOWN tower, measure a tip along tower.ts routeAt at the HEIGHT of the piece it sits on (the
+arrival's leg y); measuring at another leg's y put the same tip 1,100 px late. The storey turn is on the measure, so an arrival tip at
+0.2 is 900+ px before the next storey's rim. Lessons applied: D50 (teaches listed as teachTips), D27/D19 (measured on the built stage),
+D70 (no engine edit: the zone and engine lines are named, not touched), D36, D30, D57, D59 (the running probe is named).
+
 ## EXACT NEXT STEP (box 9, KIT-W3a-i; written 1:11 PM ET Sat 11-28 by `date`)
 Head: t-kit-w3a = 22e671c58 + 78ee2b922 (the stills trap) + e42e28bc1 (the trace) + 2a935da4f (the Glowworms card) + this report.
 RULINGS IN (do not re-ask): the lead's 1-5 (packet KIT-W3a-i); the lead's add-on: READY R3 = EVERY approved line of lines-3-1.md
