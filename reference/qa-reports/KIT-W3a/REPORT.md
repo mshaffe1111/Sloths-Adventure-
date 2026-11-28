@@ -29,7 +29,22 @@ STEP 3 (R2) PIECES LANDED (each `git merge-base --is-ancestor <h> HEAD` = yes on
  | the dark words (ENG-DARKW-e) | NOT LANDED | - |
  | R-165.603 dark zones merge | NOT LANDED (329b1672 frozen) | - |
  | R-165.604 (a) thorn bed / (b) hurt shelf | NOT LANDED | - |
-NEXT, in order: A. the lead's rulings on R1 (1)-(3); the row needs its string before R1 can be GREEN. B. merge R-165.603 by hash when sent,
+THE LEAD'S RULINGS ON R1 (box m, received at 4:26 PM ET): (1) KIT NOW: put 3-1.md's string on the REAL row (stageTable DRAFT_TABLE
+ '3-1') the way shipped rows carry graph + brief (2-9's row is the pattern), so buildStage's gen2.codeString IS that string on every roll;
+ a test that the row's codeString equals the design string, with its plant (rule 23: R1 is the real row, never a probe config).
+ (3) KIT NOW: the teach slot. Make the teach SECTION declare what it teaches in the field pipeline.ts:813-814 reads so the pool fills
+ the teach node (Tg1); plant: drop the field -> 'pool short at slot 3/4' red. If it needs more than W3's own data (a pipeline change):
+ STOP and send the lead the file:line. (2) THE FLAGS ARE ENGINE (rule 22): a new engine lane makes towerFlags fall back to a standable
+ piece in each window (tower.ts:1491); the flag rules do NOT change; do NOT widen bricks to dodge it; merge its landed hash when sent,
+ then R1 again on the real row. Then darkBots' 13 attributed, then the dark/thorn steps (dark words and R-165.603 land next, LANDER-c).
+ WHAT BOX m FOUND ON (3), NOT YET FIXED: w3-still-dark ALREADY declares `teaches: W3_LESSON.still` (w3.ts:338) and `jobs: ['teach']`,
+ with `maxPerStage: 1` (w3.ts:340). The teach node's lesson comes from the brief's `teaches: ['still']` (pipeline.ts:642-646), and
+ pipeline.ts:813 takes a teach section only when t.teaches === n.teaches. The error names ONE node over TWO slots (slot 3 AND 4, 'n2
+ teach'): so the likely root is the teach node asking more slots than the one cap-1 teach brick fills, not a missing field. CHECK FIRST:
+ (a) how many slots the teach node gets on a roll (gen2.plan, node n2) and (b) whether `teaches` reaches the PROBE's copy (thorns.mts
+ spreads W3_DOWN_TOWER: it does). If it is the slot count, the kit fix is a second 'still' teach brick (box 7's recommendation: a dark
+ shelf walk, content 'ground', no drop under it, lines-3-1.md:15) or the cap; either is the LEAD's call before it is built (send it).
+NEXT, in order: A. rulings (1) and (3) above, each with its test and plant, then R1 on the real row (flags stay red until the engine lane). B. merge R-165.603 by hash when sent,
 then darkboxes + darkcover (box l's A). C. 604 (a) then (b) by hash, thorns (box l's B). D. R3-R7 (steps 6-10 of the packet). DARKBOTS
 DARKBOTSLINE
 NOT DONE in box m (no landed hash yet, or behind R1): steps 4-10. No run left in the background at hand-over (D59).
