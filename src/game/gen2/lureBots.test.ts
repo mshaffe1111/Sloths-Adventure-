@@ -44,7 +44,7 @@ import { LISTED } from './listed.ts';
 import { packPlan, plantSeedList } from './seedList.ts';
 import type { RealPlay } from '../realPlay.ts';
 import { built, cfg as lureCfg, DRAFT, onFloor, W3_OCELOT } from './lureHarness.ts';
-import { firstTimer, FT_ADULT, FT_CHILD, FT_EXPERT, FT_KID, FT_MIDDLE, SKILLS, type FirstTimer } from '../../../tools/inspect/firsttimer.ts';
+import { firstTimer, FT_ADULT, FT_CHILD, FT_CHILD_EASY, FT_EXPERT, FT_KID, FT_MIDDLE, FT_MIDDLE_EASY, SKILLS, type FirstTimer } from '../../../tools/inspect/firsttimer.ts';
 import type { CastPlay } from '../castPlay.ts';
 
 /** the toy plays on its own listed draft row (withTestStage refuses a listed row; another id loses 3-2's level row): the row's kit is
@@ -109,6 +109,19 @@ test('RING TO CALL, every tier on Normal (the kid\'s thumb never lets go: he rin
   try {
     const clear = TIERS.map(([n, w]) => [n, callRun(w)] as const).filter(([, q]) => q.clear || q.rang);
     assert.deepEqual(clear.map(([n, q]) => `${n}: ${fmt(q)}`), [], 'skill off: a tier still rang or cleared, so the skill is not what clears it');
+  } finally {
+    SKILLS.ringToCall = was;
+  }
+});
+
+const EASY: Array<[string, FirstTimer]> = [['child', FT_CHILD_EASY], ['kid', FT_KID], ['adult', FT_ADULT], ['middle', FT_MIDDLE_EASY], ['expert', FT_EXPERT]].map(([n, w]) => [n as string, { ...(w as FirstTimer), setting: 'easy' as const }]);
+test('RING TO CALL, every tier on Easy (the toy read off the Easy build): each passes the call unhurt with its ocelot cleared first; PLANT skill off -> none rings', () => {
+  const runs = EASY.map(([n, w]) => [n, callRun(w)] as const);
+  assert.deepEqual(runs.filter(([, q]) => !q.clear).map(([n, q]) => `${n}: ${fmt(q)}`), []);
+  const was = SKILLS.ringToCall;
+  SKILLS.ringToCall = false;
+  try {
+    assert.deepEqual(EASY.map(([n, w]) => [n, callRun(w)] as const).filter(([, q]) => q.rang).map(([n, q]) => `${n}: ${fmt(q)}`), []);
   } finally {
     SKILLS.ringToCall = was;
   }

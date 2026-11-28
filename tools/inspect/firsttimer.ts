@@ -3898,12 +3898,14 @@ export class FirstTimerRun {
       this.ringOvershot = this.ringRunUp = false;
       si = c.sounds.findIndex((s, i) => {
         if (Math.abs(s.y - p.y) > 24 || c.hums(i)) return false;
+        // (or one he just passed, up to 200 px behind: a hop carries a first-timer over the stone (child Easy: airborne 13342-13789
+        //  over a stone at 13695); its animal still un-called, he turns back for it, its far side the way he was going)
         const ahead = (s.x - mid) * fdir;
-        return ahead >= -40 && ahead <= 260 && callee(s) >= 0;
+        return ahead >= -200 && ahead <= 260 && callee(s, ahead >= -40 ? Math.sign(s.x - mid) || 1 : fdir) >= 0;
       });
       if (si < 0) return null;
       this.ringGoal = c.sounds[si];
-      this.ringSide = c.sounds[si].x >= mid ? 1 : -1;
+      this.ringSide = (c.sounds[si].x - mid) * fdir >= -40 ? (c.sounds[si].x >= mid ? 1 : -1) : fdir;
     }
     const s = c.sounds[si], toward = this.ringSide, mi = callee(s, toward), m = c.members[mi];
     // (it is on his side of the stone: he stops, and backs off when it comes within 160 px of him, until it is past the stone)

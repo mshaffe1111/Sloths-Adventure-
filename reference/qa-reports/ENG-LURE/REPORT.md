@@ -13,10 +13,8 @@ Boxes 1-3: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md` (out of 
    '*3-3.md'`). It needs a second toy section in lureHarness.ts: the ocelot's round under a climb (a vine), the stone off the round's far
    end. Skill in firsttimer.ts ringPlan's family: ring, then up the climb while the called animal is drawn (s.drawn) off its round.
    Toy RED with SKILLS.baitAndClimb off, GREEN on, in lureBots.test.ts beside RING TO CALL.
-3. EASY (lead: NOT optional; both settings before the freeze). Child Easy TRACED: he jumps through the stone's span (airborne 13342-13789,
-   stone 13695; ringPlan only looks while grounded and ahead >= -40) and lands 94 px past it as the cloud goes out (147.4): no goal, no
-   ring. Fix: a stone he just passed (<= 200 px behind, its animal still un-called) stays a goal and he turns back. Middle Easy cleared
-   with NO ring (trace it). Then assert Easy in "every tier" (FT_CHILD_EASY, FT_MIDDLE_EASY); then the stills, the gates, the landing.
+3. EASY: DONE in box 4 (below) but for one trace: middle Easy clears with NO ring (its ocelot walks into the patch on its own round at
+   88.83 s): trace two runs, then add `rang` to the Easy test's check. Then the stills (ruling 5), the gates, the landing.
 
 ## Done-items (box 4)
 - SKILLS.ringToCall, firsttimer.ts `ringPlan` (called beside castPlan): a stone of cast.sounds on his ground, ahead <= 260 px, whose
@@ -30,7 +28,10 @@ Boxes 1-3: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md` (out of 
   (RED as the plant, in the same test). File: 2/2 in 12.5 s. tsc 0. generalitycheck PASS 26/26. Commits a6f759d41, ba817402c.
 - THE KID (lead's ruling, 0c5eba005): a thumb with no holdQ (kid AND adult) tries to stand first; once carried past the stone he backs
   off a run-up, rings on the move as the cloud is in, then backs off until the call ends. lureBots "every tier": clear (cleared before he
-  passes its round, 0 hits) child, kid, adult, middle, expert = 5/5 on Normal; PLANT skill off: 0/5 ring or clear. File 3/3, 28 s.
+  passes its round, 0 hits) child, kid, adult, middle, expert = 5/5 on Normal; PLANT skill off: 0/5 ring or clear.
+- EASY (lead's ruling): callRun reads the toy off the Easy build (13695; Normal 13749). Child Easy traced: a hop carried him over the
+  stone (airborne 13342-13789), so a stone up to 200 px behind stays his goal. Easy 5/5 clear (child, kid, adult, expert ring; middle
+  clears unrung); PLANT off: 0/5 ring. lureBots 4/4, tsc 0.
 - Locks: candidate c79f6f098 DONE 1:19-1:31 PM ET, 3264 builds of 102 stages, 0 errors (lock-cand-c79f6f098.json). Base: below.
 ## Polish check
 - No stills this box (ruling 5 not reached): the call has not been looked at on a phone. NOT done, named.
@@ -41,8 +42,7 @@ Boxes 1-3: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md` (out of 
 ## Suggestions
 - A `playRow(row, kit)` helper in listed.ts for bot toys on a listed row (today: LISTED[row].kit swapped in a try/finally).
 ## Unresolved
-- Easy, measured (callRun now reads the toy off the Easy build: it stands at 13695 there, 13749 on Normal): kid, adult, expert CLEAR with
-  a ring; middle cleared 88.83 with NO ring; child no ring, no clear, 0 hits. Not asserted (step 3). One roll only (built()'s seed).
+- Middle Easy clears with no ring (step 3). One roll per setting only (built()'s seed); more rolls need built() to search per setting.
 - baitAndClimb, the stills, castBots, the CI tool line, tierBots, the 6 shards, the landing: NOT done.
 ## Method update
 - methods/level.md bot-toy pattern: a toy on a listed draft row plays through firstTimer with the row's kit swapped; pick a skill's
