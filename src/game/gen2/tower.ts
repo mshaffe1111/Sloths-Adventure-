@@ -448,7 +448,15 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
   // (wood in its way: across other wood at another height with less than his body between the two, over it or under it; `but`: the
   // wood it is laid as part of. Both ways going down too (ENG-DOWNBOT): a bridge run on 70 px under a shelf left him no head room
   // under it, and a catch 60 px over the storey laid under it none over that storey's ledge, on 48 of 48 drafted 3-1 rolls)
-  const cramped = (x0: number, x1: number, y: number, but: ReadonlyArray<Platform>) => solid(but).some((q) => q.x < x1 && q.x + q.width > x0 && Math.abs(q.y - y) > 1 && Math.abs(q.y - y) < HEAD);
+  // (and a bounce piece is stood on as wood is: his head room is kept over it too, and going down no catch lies in the column its
+  //  bounce throws him up through, over its span and half his body either side, from its top up to the bounce's rise with his body
+  //  over that (thrown). Wood that thin he passes up through and lands on, so a catch there takes the throw meant for the lip. The
+  //  room rule read solid wood only: 3-1 normal 9's catch x 745-925 hung at y 8366, 68 px over the kit's cap x 774-844, y 8434, his
+  //  head 4 px under it and the bounce to the lip roofed (KIT-W3a box i, ENG-ROOF))
+  const bounces = platforms.filter((q) => q.type === 'bouncy');
+  const throwRoom = (PHYS.bounceV * PHYS.bounceV) / (2 * PHYS.gravUp) + HEAD;
+  const thrown = (x0: number, x1: number, y: number) => flow === 'down' && bounces.some((b) => b.x - BODY_W / 2 < x1 && b.x + b.width + BODY_W / 2 > x0 && y < b.y - 1 && b.y - y < throwRoom);
+  const cramped = (x0: number, x1: number, y: number, but: ReadonlyArray<Platform>) => [...solid(but), ...bounces].some((q) => q.x < x1 && q.x + q.width > x0 && Math.abs(q.y - y) > 1 && Math.abs(q.y - y) < HEAD) || thrown(x0, x1, y);
   // (a storey climbed by a jump: the bough, of storey `L` (or of a lower one, if wood of a lower one could jump onto it), with wood of
   // a higher storey inside a jump of it. Going down a bough is only ever a way on (its ends drop him onto the storey under it), so no
   // storey is guarded here; what is guarded going down is his hop's way: no bough lies in his hop's room over a dip's lip or a climb
