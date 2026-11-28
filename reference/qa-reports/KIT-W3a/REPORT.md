@@ -1,13 +1,40 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
-## EXACT NEXT STEP (box l, KIT-W3a-l; written 2:36 PM Sat 11-28 ET by `date`)
-Head: t-kit-w3a = 0c33cb343 (box k's late commit) + this box's evidence (boxl/) and REPORT. The lead's id is `@parent`. Code: none changed.
-NEXT, in order: (1) WAIT for the lead's part (b) hash, then part (A)'s. MERGE EACH BY HASH, tsc, then R1: the whole string, 8 seeds x
-both settings, 0 refusals, every beat PROVEN (probe/beats.py), roll file committed with its hash. castBots x40, both settings
-(level.md rule 28); trace adult Normal roll 7 if it repeats (it hit the 200 s cap: 'time', unlit [], boxl/bots.txt). (2) On the R1 head:
-re-count thorns (probe/thorns.mts ST31=1, + PLANT=1) and the DARK COVERAGE (boxl/zztrace.test.ts.txt's COVER line; bar = the lead's ruling).
-(3) Then the stage stills (teach brick, dark zone, each word in play; upright and sideways, Normal and Easy; invincibleTimer 0), held by
-the lead's ruling until R1 is GREEN (level.md rule 29).
+## EXACT NEXT STEP (box l, KIT-W3a-l; written 2:49 PM Sat 11-28 ET by `date`, at the line)
+Head: t-kit-w3a = 0c33cb343 (box k's late commit) + box l's evidence (boxl/), the probe probe/darkcover.mts, the DARK DRAFT (w3.ts: the 7 bricks'
+own darkEnds, the lead's ruling: kept on this branch, NOT landed until R-165.603 lands; dark.test's loop is RED on it until then) and
+this REPORT. The lead's id is `@parent`. THE LEAD'S RULINGS (box l): (1) the 7 dark reds go onto the dark toy in the E1 freeze; dark 16's
+fault is R-165.601 (E1); we touch none of them. (2) DARK COVERAGE and (3) THORNS are (k), DO THEM NOW, not after the tower fix (a brick's
+own dark and thorns are its content; D40 does not apply); measure again after (b) and (A); each with a plant.
+NEXT, in order:
+A. DARK COVERAGE (bar: the whole descent past the mouth in dark boxes, except designed lit pockets; target 100%, every gap named with its
+   brick). ROOT: in 3-1's draft row only w3-drops and T (w3-still-dark) lay a dark. w3-ledge, w3-walk, w3-root-down, w3-two-roots,
+   w3-cap-down, w3-cap-steps and w3-shelf-hops lay none (w3.ts). THE DRAFT, COMMITTED AS DRAFT (boxl/dark-draft.diff) gives each of the 7
+   its own `...darkEnds(entry, exit, 'glow')`. tsc 0. probe/darkcover.mts on it: 99% on 16/16 rolls (boxl/darkcover-draft.txt), the only
+   gap the last 87 px, the shrine floor (beat 10's glowing pool, a designed lit pocket?). The probe is PROVEN: PLANT=1 CAUGHT 4/4
+   (boxl/darkcover-plant-7173810db.txt). ALONE THE DRAFT IS RED: dark.test's loop on it is RED on seed 1 Normal, "a glowworm
+   dark still (some light sleeps)" (boxl/d2-draft.txt). Each brick's own box (22-24 boxes a roll) is entered from OUTSIDE, so every box
+   is a cave mouth: entryPieces / awakeLights (dark.ts:230, :249) wake its lights, and the stand-still game is gone. THE FIX IS ONE DARK
+   over the descent, never a box per brick. Either (k) the kit lays ONE stretch (darkFrom on the first brick past the mouth, darkToGlow
+   on the last; dark.ts:58 OPEN pairs ends across sections; check that glowZone's x0-x1 box from those two points covers a zig-zag tower,
+   which it may not), or (e) the dark piece MERGES touching or overlapping boxes into one zone, so only the first is a mouth: likely
+   ENGINE-WORTHY (E1). THE LEAD RULED (e): R-165.603 (E1 lane) merges touching boxes; keep this draft on the branch, merge (e) by
+   hash when it lands, re-measure (darkcover 100% but the lit shrine floor; the dark loop GREEN), then put the bar in a kit test with
+   its plant. The 87 px shrine floor IS a lit pocket: 3-1.md :32 beat 10 "The shrine by the glowing pool" (and :16).
+   FOR R-165.603's SPEC (probe/darkboxes.mts on the draft): touching boxes merged give ONE zone on Normal 1, Easy 1 and Normal 6, but TWO
+   on Easy 6: box 24-697 y 7777-8357 touches none above it in x AND y (a y-overlap at another x). Send the E1 lane this case: the merge
+   must join what the way down joins, or that brick's box must reach across; re-run darkboxes + darkcover after (e).
+B. THORNS (3-1.md :26 beat 4's gaps, :30 2 of 7 shaft shelves; Easy: moss). The path exists in gen2: WorldManifest.hurtFloor plus the
+   brief's `pits: 'lesson'` (types.ts:752-758) and a brick's `uses: ['thorns']` (1-2: w1Arc12.ts:276 hurtFloor THORN_ROW). World 3's
+   manifest (w3.ts:539 w3Manifest(), `pit: 'soft'` at :545) has NO hurtFloor and NO pitPainter. The art exists in the W3 inventory (w3-props#thorn0-15; w1-thorn-row/-bramble tagged W3): check its scale
+   against Pokey (89.1). ENGINE-WORTHY, CHECKED (sent): WorldManifest.pitPainter is `'w1Pits'` only (types.ts:133-136: "today only World 1's ...
+   Absent, nothing paints a pit floor"), so a World 3 thorn bed has no painter; giving World 3 'w1Pits' would paint World 1's floors in
+   the grotto. The PLACE exists by data: a jump/double/pit place takes `hurt: true` (types.ts:303-305), e.g. w3ShelfHops' b, c, d
+   jumps (dy 60-80, gap 80-89 px); still to check: whether a hollow fits a DOWN tower, where the next storey lies under the gap. Rule 26:
+   never coded around. Plant: thorns on a landing must
+   be caught (probe/thorns.mts PLANT=1).
+C. (b) then (A) BY HASH when the lead sends them; then R1 (8 x both, 0 refusals, beats PROVEN), castBots x40 both (trace adult Normal roll
+   7's 200 s 'time' if it repeats), the coverage and thorns again, then the stage stills (rule 29).
 1. THE 7 DARK REDS: TRACED, SENT, RULED. Each traced through the test's OWN code: throwaway copies of dark.test / darkBots.test with only
    the red line turned into a print (boxl/zz*.test.ts.txt), run on frozen 7173810db. 0 are (k). 6 are FIXTURES (the old draft's pins):
    dark 11: the as-laid Easy 30 is GREEN (dark.test.ts:259 passes). It fails at :266, the PLANT's pinned name 'x 175, y 2190'. The plant
@@ -29,7 +56,7 @@ the lead's ruling until R1 is GREEN (level.md rule 29).
    box k's 8cd8747d2). 3-1.md :26 and :30 design thorns in beat 4's gaps and on 2 of 7 shaft shelves; the draft row lays none (sent, the
    lead's call). generateStage BUILDS Easy 3 where buildGen2Stage refuses it (boxl/cover.txt): named, not chased.
 3. STILLS (R4 + R7, the page; boxl/cards.mjs.txt, vite on 7173810db): see the Polish check. Stage stills HELD (rule 29, the lead's ruling).
-4. R1/R6: not reached; no hash from the lead in this box.
+4. R1/R6: not reached; no hash from the lead in this box. 5. DARK COVERAGE draft (A above): 99% on 16/16; plant 4/4 CAUGHT.
 POLISH CHECK (judged at 1x, boxl/sheet-up.jpg, sheet-side.jpg):
 - card-done-up / card-done-side: the Glowworms card is MET: the lit glowworm reads, "Baby gnats that glow to catch supper. Stand still to
   see them.", World 3, the tick, nothing cut. PASS.
@@ -52,6 +79,10 @@ built()), D40 (no patch before (b)+(A)), D59 (no run left in the background at h
 TURNOVER NOTE: art-director.md / tester-page.md untouched (no art cut, no page copy changed).
 LEARNED (for the next builder): a fixture red names an old roll's numbers. Grep the assertion for a literal x/y/count before you trace
 the lay.
+Also: a dark box entered from outside is a cave mouth (its lights are laid awake), so a 'whole grotto dark' is ONE zone, never a box per
+brick (box l's draft went RED on exactly that). Measure coverage AND run the dark loop before you call a dark fix done.
+MY MISS: commit 3e9db6c3e's Claude-Session trailer drops a letter (session_01FhBbKV... for session_01FhBbYKV...). Not rewritten (pushed
+history); the next commit carries the right one. Countermeasure: paste the trailer from the reminder, never retype it.
 
 
 ## EXACT NEXT STEP (box k, KIT-W3a-k; written 2:16 PM Sat 11-28 ET by `date`)
