@@ -5,7 +5,8 @@ Boxes 1-3: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md` (out of 
 `git fetch origin t-eng-lure-wip-d t-eng-w3 && git checkout -B t-eng-lure-wip-d origin/t-eng-lure-wip-d`; `npm ci --legacy-peer-deps`
 (background). ReadNotifications FIRST. Reply to the lead at session_id '@parent' only (the lead's ruling, box 4).
 1. THE LOCKS: DONE (below): 0 moved, so no castBots and no seed list. HEAD merges t-eng-w3 44e0bbbdb by hash (9a8c9c2de, no conflicts,
-   tsc 0); 4f49571e0..44e0bbbdb and c79f6f098..HEAD change only tests under src, so both locks hold for the head. Read darkBots +
+   tsc 0); `git diff --stat 4f49571e0 44e0bbbdb -- src ':!src/**/*.test.ts'` is EMPTY, so both locks hold for the head; box 3's base
+   JSON (t-eng-lure-wip-c f5d57807) is byte-identical to box 4's (two containers, one answer). Read darkBots +
    lureBots on the merge from box 4's last message; if absent, UNRUN: re-run them first. Then freeze, the lead's 6 shards, the gates.
 2. baitAndClimb (NOT started): the spec is 3-3.md's beat that names it (not on this branch: find it with `git log --all --oneline --
    '*3-3.md'`). It needs a second toy section in lureHarness.ts: the ocelot's round under a climb (a vine), the stone off the round's far
