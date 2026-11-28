@@ -16,7 +16,7 @@ import { applyVerdicts, buildGen2Stage, HARD_JOBS, keptFoes, layLocal, layStage,
 import { packPlan, stageParts, unpackPlan } from './seedList.ts';
 import { cfg as runCfg, kit as runKit } from './toyWorld.ts';
 import { ARC_CODE, arcKit, gateKit, hopsUp, towerCfg, upKit, upManifest } from './toyTower.ts';
-import { fallSeconds, flagFurther, gapCatchY, LEAP, leaps, localExtent, HANG, offEnd, openEnds, walledEnd, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, stopVines, towerHandOns, towerVineCuts, towerFlags, towerGates, towerSkips, towerVaults, vertical, towerLids, ROOF, overlapRefused, downInvariant, TowerRefusal, trimSeams } from './tower.ts';
+import { fallSeconds, flagFurther, gapCatchY, LEAP, leaps, localExtent, HANG, offEnd, openEnds, walledEnd, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerDescents, towerFalls, towerFlagBreaches, stopVines, towerHandOns, towerVineCuts, towerFlags, towerGates, towerSkips, towerVaults, vertical, towerLids, ROOF, overlapRefused, downInvariant, TowerRefusal, trimSeams } from './tower.ts';
 import { climbX, CLIMB_CLEAR, VAULT_GAP } from '../vineTop.ts';
 import { Landings, LAND_IN } from './landings.ts';
 import type { Gen2Stage } from './types.ts';
@@ -1114,4 +1114,13 @@ test("A MERGE IS LAID LIKE ANY CATCH: the trim's seam is merged only where the m
   // and a merge that passes every check is still made (the same toy without the shelf: box 8's toy 1)
   const b0 = b.filter((p) => p.id !== 5);
   assert.ok(towerCatches('down', b0, [vine], FLOOR, W).some((k) => k.x === 136 && k.y === 1256 && k.into?.includes(2)), 'with nothing over the vine, the storey and the catch are one piece');
+});
+
+test('towerDescents marks a descent onto a hurt piece `hurt` (R-165.604 (b)): off a hollow\'s own lip (the gap over its bed) never; onto a hurt shelf from a storey above, yes', () => {
+  // (a hollow: lips at 1000, the bed 160 under them lip to lip, x 300..388; a hurt shelf at 700..850 under a storey whose end is at 760)
+  const bed = { ...solid(300, 1160, 88, 2), pit: 'hurt' } as Platform, shelf = { ...solid(700, 1600, 150, 5), pit: 'hurt' } as Platform;
+  const d = towerDescents([solid(100, 1000, 200, 1), bed, solid(388, 1000, 200, 3), solid(560, 1400, 200, 4), shelf, solid(0, 1900, 1280, 6)], 1900, 1280);
+  const off = (end: number) => d.find((q) => q.end === end);
+  assert.deepEqual([off(300)?.y1, !!off(300)?.hurt, off(388)?.y1, !!off(388)?.hurt], [1160, false, 1160, false], `the hollow's own lips: ${JSON.stringify(d)}`);
+  assert.deepEqual([off(760)?.y1, off(760)?.hurt], [1600, true], `the storey over the shelf: ${JSON.stringify(d)}`);
 });

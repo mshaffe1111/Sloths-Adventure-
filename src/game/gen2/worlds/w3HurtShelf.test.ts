@@ -53,3 +53,33 @@ test('THE HURT SHELF (ENG-THORN (b)): an `over` shelf marked hurt is laid as a b
     LISTED['3-1'] = real;
   }
 });
+
+test('a hurt shelf under a storey end is REFUSED (ruling (a): a tower descent is the route): on every built roll no walk-off lands on a bed off its edge (R-165.604 (b))', async () => {
+  // (the toy's shelf under c's front end: a walk-off lands on it on raw seeds 1 and 3. PLANTED RED on 4957ff94a, whose check let a drop on
+  // another storey in the same x mask it: "normal 1: descents onto the bed x 253..407 y 1435: [{x 372, end 396, y0 1305, y1 1435}]")
+  const { readyDraft } = await import('../../../../tools/engine/draft.ts');
+  readyDraft('3-1');
+  const { LISTED } = await import('../listed.ts');
+  const { W3_DOWN } = await import('./w3.ts');
+  const { towerDescents } = await import('../tower.ts');
+  const { RealPlay, levelConfig } = await import('../../realPlay.ts');
+  const { setDifficulty } = await import('../../difficulty.ts');
+  const real = LISTED['3-1'];
+  const drops = W3_DOWN.find((s) => s.pieces.some((p) => p.key === 'c' && p.place.kind === 'jump'))!;
+  const shelf = { key: 'thorns', shape: 'branch' as const, w: [140, 160] as [number, number], place: { kind: 'over' as const, on: 'c', at: [0.9, 0.95] as [number, number], dy: [120, 140] as [number, number], hurt: true } };
+  LISTED['3-1'] = { ...real, kit: () => { const k = real.kit(); return { ...k, manifest: { ...k.manifest, sections: [...k.manifest.sections, { ...drops, id: 'w3-shelf-under', maxPerStage: 1, pieces: [...drops.pieces, shelf] }] } }; } };
+  type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
+  try {
+    for (const d of ['normal', 'easy'] as const) for (const seed of [1, 2, 3]) {
+      setDifficulty(d);
+      let s; try { s = new RealPlay('3-1', seed, { ...levelConfig('3-1'), unlocked: true }); } finally { setDifficulty('normal'); }
+      const T = (s.stage as Any).gen2.tower;
+      for (const bed of s.platforms.filter((q) => q.pit === 'hurt')) {
+        const onto = towerDescents(s.platforms, T.floorY, T.width).filter((q) => q.y1 === bed.y && q.x >= bed.x && q.x <= bed.x + bed.width && Math.abs(q.end - bed.x) > 2 && Math.abs(q.end - bed.x - bed.width) > 2);
+        assert.deepEqual(onto, [], `${d} ${seed}: descents onto the bed x ${bed.x}..${bed.x + bed.width} y ${bed.y}`);
+      }
+    }
+  } finally {
+    LISTED['3-1'] = real;
+  }
+});
