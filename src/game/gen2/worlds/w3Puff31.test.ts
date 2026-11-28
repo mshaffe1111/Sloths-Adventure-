@@ -25,7 +25,6 @@ import { STAGE_31, W3_TOWER_WIDEST } from './w3.ts';
 import { PUFF_SPAN_31, W3_31_PUFF, w3PuffShelves31 } from './w3Puff31.ts';
 
 const CODE = 'A Tg1:#soft Xf1> R Wf1>:#dark@puff R Sf1_< E';
-const TWIST = 'Wf1>:#dark@puff';
 const SEEDS = [1, 2];
 const BOTH = ['normal', 'easy'] as const;
 
@@ -49,15 +48,15 @@ function roll(seed: number, d: (typeof BOTH)[number], plant = false): Built {
   if (!rolls.has(key)) rolls.set(key, buildGen2Stage({ config: config(), kit: toyKit(plant), seed, difficulty: d }) as unknown as Built);
   return rolls.get(key)!;
 }
-/** the toy code's twist node id (a token per node, n1 first) */
-const TWIST_NODE = `n${parseCode(CODE).findIndex((t) => t.job === 'twist') + 1}`;
+/** the built roll's twist node id (its graph's node with the job, as w3Row31.test reads the teach node) */
+const twistNode = (st: Built) => st.gen2.graph.nodes.find((n) => n.job === 'twist')?.id ?? 'none';
 
 test("the toy's twist node holds the puff shelves, and its '#dark@puff' is laid (no refusal on it)", () => {
   for (const seed of SEEDS) for (const d of BOTH) {
     const st = roll(seed, d);
-    const at = st.gen2.sections.filter((s) => s.node === TWIST_NODE).map((s) => s.template);
-    assert.deepEqual(at, [w3PuffShelves31.id], `${d} ${seed}: the twist ${TWIST_NODE} holds ${at.join(', ') || 'nothing'}`);
-    const refused = (st.gen2.errors ?? []).filter((e) => e.includes(TWIST) || /@puff/.test(e));
+    const at = st.gen2.sections.filter((s) => s.node === twistNode(st)).map((s) => s.template);
+    assert.deepEqual(at, [w3PuffShelves31.id], `${d} ${seed}: the twist ${twistNode(st)} holds ${at.join(', ') || 'nothing'}`);
+    const refused = (st.gen2.errors ?? []).filter((e) => e.includes(`node ${twistNode(st)} `) || /@puff/.test(e));
     assert.deepEqual(refused, [], `${d} ${seed}: the twist's ask refused`);
   }
 });
@@ -109,6 +108,6 @@ test("the puff shelves declare their widest roll inside the down tower's bar, ev
 test("PLANTED: the puff bricks dropped from 3-1's pool -> the twist's '#dark@puff' is refused by name", () => {
   for (const d of BOTH) {
     const errs = roll(SEEDS[0], d, true).gen2.errors ?? [];
-    assert.ok(errs.some((e) => e.includes(TWIST) && e.includes('no section in the pool lays @puff')), `${d}: no '@puff' refusal with the bricks dropped (${errs.length} errors)`);
+    assert.ok(errs.some((e) => e.includes('hazard #dark@puff: no section in the pool lays @puff')), `${d}: no '@puff' refusal with the bricks dropped: ${errs.join(' | ')}`);
   }
 });

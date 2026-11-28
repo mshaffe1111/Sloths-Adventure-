@@ -1,0 +1,44 @@
+# KIT-W3a box q: 3-1's PUFF SHELF (beat 6 'Wf1>:#dark@puff'), its own file. Branch t-kit-w3a-puff, cut from t-kit-w3a cee3a77c0
+
+## EXACT NEXT STEP (box q, KIT-W3a-q; written 5:54 PM Sat 11-28 ET by `TZ=America/New_York date`, at the line)
+Head: t-kit-w3a-puff = the commit after a7ffef6bf (this report + the test fixes; pushed, ls-remote = HEAD). Base cee3a77c0 (bbd924e81 + box o's REPORT line only). Nothing merged.
+BUILT: src/game/gen2/worlds/w3Puff31.ts `w3PuffShelves31` 'w3-31-puff-shelves' (W3_31_PUFF): a dark rim (branch shelf a), two walk-off drops of 230-250 px (gapPx 10-20) onto branch shelves b and c, each with its own spore puff (SectionZone 'spore', span [0, 0.7]: over
+ the landing, the far 30% clear; zones.ts SPORE's beat, each offset rolled). darkEnds a..c 'glow'. content floating, jobs ['twist'], cap 1, feel ['3-1'] own. Flag socket on a, petal on c's clear end (t 0.88). Declared widest 896 px (bar 1026), pieces 200+ px.
+REGISTERED: w3.ts, 2 lines (one added import :34, kitLib31's sections `[...M.sections, ...W3_31_GROUND, ...W3_31_PUFF]`). Box p's merge touches only those two lines of w3.ts; no other file of box p's.
+TOY (committed, src/game/gen2/worlds/w3Puff31.test.ts; boxq/w3Puff31-test.txt): buildGen2Stage, the readied 3-1 draft, 3-1's REAL kit (kitLib31, whole pool) with the toy code 'A Tg1:#soft Xf1> R Wf1>:#dark@puff R Sf1_< E' (no ground X, so the hurt thorn gaps are not dealt): 
+ 3 pass / 1 fail. PASS 1: the twist node holds w3-31-puff-shelves, no '@puff' refusal (seeds 1-2, Normal and Easy). PASS 3: declared widest <= 1026, pieces 120+. PASS 4 (PLANT): W3_31_PUFF dropped -> 'hazard #dark@puff: no section in the pool
+ lays @puff', Normal and Easy. FAIL 2 (MINE, the real defect): w3Puff31.test.ts:78 (test at :64), "normal 1: the rim over the puff at 258-454 stands above its cloud (rim y undefined, cloud top 2379)": no rim within 300 px over the puff shelf, because the built drop is 330 px
+ (below). Not loosened (law 22).
+R1 ON THE REAL ROW (probe/r1n.mts, 16 rolls, Normal+Easy seeds 1-8; boxq/r1n-puff-final-plain-SCRATCH.txt, the committed brick on a SCRATCH tree with box p's ruled plain gaps, since the committed base THROWS 16/16 at pipeline.ts:3006): 0 clean,
+ 0 flags-only, 16 refused on other, 0 threw. Families: pool short g combine 16, signature 16 (box p's bricks); FLAGS 16 (ENG-FLAG); '#soft laid hurt' 16 (R-165.609); V 'g' deal 14; V11 'b' neighbours 6; content g laid as floating 6 / bounce 6 / mixes 2-4.
+ '#dark@puff: no section lays @puff' 0/16 (box o's same tree without the brick: 16/16) and no '@puff' refusal of any kind (0 lines). vs box o's plain table: V 'g' deal 6 -> 14 and 'b' neighbours 4 -> 6 moved with the roll stream (inherited: the combine/signature
+ nodes lay non-ground for want of g bricks); every other family the same.
+PLANT: (toy, committed test 4) W3_31_PUFF dropped -> the twist's 'hazard #dark@puff: no section in the pool lays @puff' on Normal and Easy. Real row without the brick = box o's boxo/r1n-a-plain-SCRATCH.txt (the same tree minus this brick): '#dark@puff no section' 16/16.
+THE BUILT BRICK IS NOT RIGHT YET (read from the built toy, rule 27; boxq/w3Puff31-test.txt): the lay scales a jump's dy by the roll's tempo (pipeline.ts:1430 `if (T && !pc.block) dy *= T.rise`), so the asked 230-250 px drops BUILT 330 and 311 px (Normal 1: a 24-240
+ y 2269, b 258-538 y 2599, c 554-796 y 2910): past the tower's sight (300), and the tower laid its own catch shelf (174-354, y 2442, 173 px under a's rim), so a walk-off from a lands on that shelf, not on the puff shelf; the first puff lights no landing. NEXT STEP 0
+ below. (An earlier span [0.25, 0.75] laid 0 clocked lights: the dark's landing is 34-44 px into a shelf; boxq/r1n-puff-v1-*.)
+NOT DONE (cut for the box; scope, not checks): STILLS of the puff lit in the dark, upright and sideways. The real row is refused 16/16 on families that are not this brick's (pool short g at combine/signature: box p's bricks), and on the committed base it THROWS 16/16
+ (w3-31-thorn-gaps hurt, pipeline.ts:3006); level.md rule 29: shoot once, on the head that lays every beat. Shoot on box p's merge.
+NEXT, in order: -1. merge 9c01b3ccd (R-165.603, the dark merge) by hash. 0. ENGINE-WORTHY (4) below, or the lead's ruling: ask dy so the BUILT drop is 230-299 px (read T.rise's range for the
+ twist node first), rerun w3Puff31.test until 4/0 (test 2 asserts the rim above the cloud and one clocked light per puff). Until then
+ box p should NOT merge this brick. 1. box p merges t-kit-w3a-puff by hash (2 lines of w3.ts + 2 new src files + this folder). 2. on the merged head, roll R1
+ and confirm the twist node holds w3-31-puff-shelves 16/16 with no '@puff' family. 3. stills at the twist, dark and puff-lit, upright and
+ sideways (phone size, dsf 1), a CLIP naming the frame the puff lights the landing (D63). 4. the two signature bricks named above, each its toy and plant, R1 after each.
+THE LEAD'S MESSAGES AT THE LINE (read at 5:53 PM ET, after the box's 28 minutes): (1) beat 10's @puff is box p's combine brick (w3-31-shaft-drops), as found below: the shelf is not retyped. (2) TWO of beat 12's four falling 'g' SIGNATURE bricks, each its own file on
+ t-kit-w3a-puff (NOT STARTED: past the line). Proposed, to keep clear of box p's successor: 'w3-31-sig-curtain-drop' (a long drop through glowworm curtains, w3Sig31Curtain.ts) and 'w3-31-sig-pool-drop' (the last drop to the shrine's glowing pool, 3-1.md :32,
+ w3Sig31Pool.ts); the successor takes 'past the thorn shelves' and 'lit by a puff'. (3) merge R-165.603 9c01b3ccdee09b9f72f49bb06982badb0133882c into t-kit-w3a-puff by hash (NOT DONE: past the line; first thing next box).
+BEAT 10 'Cg1>:#dark@puff' IS NOT THIS BRICK'S (a finding for the lead): every section of a node is the node's content type (nodeAsks.ts:183-186: "every section of the node is that type"), and the hazard ask needs a spore zone over THAT node's span
+ (nodeAsks.ts:250, `no ${l.zone} zone in its span`). A floating twist brick cannot serve a ground combine node. With chunkSeconds 60 the combine node holds one section: box p's beat-10 ground brick must lay its own `zones: [{ kind: 'spore', on: <shelf>, span: [0, 0.7] }]`
+ (3-1.md :30, "some lit by puffs"); PUFF_SPAN_31 is exported for it, with the rim 230 px+ over the puffed shelf (below).
+ENGINE-WORTHY (level.md rule 26; not coded around): (1) 3-1.md :28 wants the mushroom "at the back of each shelf" and "the cloud ... 120 px+ from the landing", but spore.ts:34 puffAt gives a landing the puff's light only when the landing x is INSIDE the cloud's patch, and
+ sporeZoneOn's emit is the patch's middle: a puff's light cannot fall on a landing outside its cloud. Here the patch holds the landing (he lands in light, in the cloud while it is active: drowsy, half speed; as ENG-SPORE's own toy, sporeBots.test). (2) `span` is a share
+ of the piece, and Easy's 48 px landing pad widens the near side, so one share cannot both hold the dark's landing (Normal 34-44 px in, Easy 82-92) and stay off a rim that the pad reaches under; the brick answers it with height (drops 230+ px over the 220 px cloud box),
+ which caps puff drops at 230-300 px where 3-1.md asks 160-320. A pixel offset for a patch would free the 160-229 px puff drops. (4) a designed drop has no unscaled band: `gapPx` keeps a gap's width from the tempo, but dy is always scaled (pipeline.ts:1430), so a
+ brick cannot hold a drop inside a band it must stay in (the tower's sight 300, the cloud's 220): a `dyPx` band "never scaled", as gapPx. (3) The spore cloud art (w3-new#spore-0/1/2, inventory: "ready (not in the build: no code loads the sheet)") is not drawn from the
+ painted sheet; the cloud on screen is the engine's own drawing (STAGE-RULES §4: the art lane's).
+POLISH CHECK: no still taken (above): nothing judged on a screen, nothing passed by label. The brick's widths and drops are read from the BUILT toy (rule 27): boxq/w3Puff31-test.txt and the built rows quoted above.
+LEARNED: (1) the dark's landing (darkRims, land.x) is the near walk-off point, 34-44 px into the shelf on Normal, not the flown 106-126 px
+ of a flown walk-off (3-1.md :11): a puff patch that starts past it gets a glowworm, not the puff (box q's first span [0.25, 0.75] laid 0 clocked
+ lights). Read the landing from darkRims on the built stage before choosing a span. (2) Easy's landing pad moves every share-based span on a landing piece: check both settings. (3) A node's content type binds all its sections: a hazard two nodes ask is laid once per node.
+GATES (scoped, law 5): tsc 0; generalitycheck PASS (26 literals, 26 known); knowncheck PASS; roadmapcheck NOT RUN (this clone is shallow: "proofs cannot be checked (fetch-depth 0)"); w3Puff31.test 3/1 (above). Full suite not run (the box).
+LESSONS APPLIED: D15 (plant both ways), D19, D40 (no thorn patch; the plain gaps are box p's), D59 (no run left), level.md 22-23, 26-27, 29.
