@@ -43,7 +43,7 @@ function toyKit(plant = false): WorldKit {
 }
 const config = () => generateAllLevels().find((c) => c.id === STAGE_31 && !c.secret)!;
 type Plat = { x: number; y: number; width: number } & Record<string, unknown>;
-type Built = { platforms: Plat[]; gen2: { errors?: string[]; sections: Array<{ uid: string; template: string; node: string }>; graph: { nodes: Array<{ id: string; job?: string }> } } };
+type Built = { platforms: Plat[]; gen2: { errors?: string[]; sections: Array<{ uid: string; template: string; node: string; x0?: number; x1?: number }>; graph: { nodes: Array<{ id: string; job?: string }> } } };
 const rolls = new Map<string, Built>();
 function roll(seed: number, d: (typeof BOTH)[number], plant = false): Built {
   if (readied !== STAGE_31) readyDraft(STAGE_31);
@@ -52,8 +52,14 @@ function roll(seed: number, d: (typeof BOTH)[number], plant = false): Built {
   return rolls.get(key)!;
 }
 const sigNode = (st: Built) => st.gen2.graph.nodes.find((n) => n.job === 'signature')?.id ?? 'none';
-/** a built section's pieces, in lay order (the platforms that carry its uid) */
-const piecesOf = (st: Built, uid: string) => st.platforms.filter((p) => Object.values(p).includes(uid));
+/** a built section's pieces, top first: its moss_stone platforms inside its built span (a platform carries no section uid; in the toy
+ *  no other section lays moss_stone, and the count is checked against the template's pieces, so a stray piece fails loudly) */
+const piecesOf = (st: Built, s: { x0?: number; x1?: number; template: string }) => {
+  const t = MINE.find((q) => q.id === s.template)!;
+  const ps = st.platforms.filter((p) => p.style === 'moss_stone' && p.x >= s.x0! - 1 && p.x + p.width <= s.x1! + 1).sort((a, b) => a.y - b.y);
+  assert.equal(ps.length, t.pieces.length, `${s.template}: ${ps.length} moss_stone pieces in its span ${s.x0}-${s.x1}, its template has ${t.pieces.length}`);
+  return ps;
+};
 
 test("the toy's signature node holds both of box s's falling bricks, and no refusal names either", () => {
   for (const seed of SEEDS) for (const d of BOTH) {
@@ -63,7 +69,7 @@ test("the toy's signature node holds both of box s's falling bricks, and no refu
     const named = (st.gen2.errors ?? []).filter((e) => IDS.some((id) => e.includes(id)));
     assert.deepEqual(named, [], `${d} ${seed}: a refusal names a box s brick`);
     for (const s of st.gen2.sections.filter((q) => IDS.includes(q.template))) {
-      const ps = piecesOf(st, s.uid);
+      const ps = piecesOf(st, s);
       assert.ok(ps.length >= 2 && ps[ps.length - 1].y > ps[0].y, `${d} ${seed}: ${s.template} falls (built ${ps.map((p) => p.y).join(' -> ')})`);
     }
   }
@@ -73,7 +79,8 @@ test("each built drop is inside the down tower's sight (TOWER.see), as BUILT aft
   for (const seed of SEEDS) for (const d of BOTH) {
     const st = roll(seed, d);
     for (const s of st.gen2.sections.filter((q) => IDS.includes(q.template))) {
-      const ps = piecesOf(st, s.uid);
+      const ps = piecesOf(st, s);
+      console.log(`BUILT ${d} ${seed} ${s.template}: ${ps.map((p) => `${Math.round(p.x)}-${Math.round(p.x + p.width)} y${Math.round(p.y)}`).join(' | ')}; drops ${ps.slice(1).map((p, i) => Math.round(p.y - ps[i].y)).join(', ')}`);
       for (let i = 1; i < ps.length; i++) {
         const dy = ps[i].y - ps[i - 1].y;
         assert.ok(dy <= TOWER.see, `${d} ${seed}: ${s.template} drop ${i} built ${Math.round(dy)} px, past the tower's sight ${TOWER.see} (tempo-scaled dy, R-165.612)`);
