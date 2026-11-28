@@ -1,0 +1,126 @@
+R1n: the REAL row, DRAFT_TABLE '3-2' kit 'w3-32' travel 'undefined'; its graphs: w3-32-arc=A Tr1< Pg1> Pr1<:#dark Pc1> Xr1&<:#dark:&ocelot*1 R Pf1< Wm1&>:#dark:&ocelot*1 R Pg1&<:&ocelot*1 Cr1&>:#dark:&ocelot*2 R Sr1&<:#dark:&ocelot*3 E
+R1n normal 1: REFUSED(other) beats 13/15 [n7 Pf1<->Pg1<; n8 Wm1&>:#dark:&ocelot*1->Wc1>] codeErrors 0 flags 0 other 4
+    laid=A Tr1< Pg1> Pr1< Pc1> Xr1< R Pg1< Wc1> R Pg1^< Cr1> R Sr1< E
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+    ask: node n8 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+    the quiet line: 15.9 s with nothing to do at x 27160, over 4 s (the goal run-out excluded)
+R1n easy 1: REFUSED(other) beats 13/15 [n7 Pf1<->Pg1<; n8 Wm1&>:#dark:&ocelot*1->Wc1>] codeErrors 0 flags 0 other 7
+    laid=A Tr1< Pg1> Pr1< Pc1> Xr1< R Pg1< Wc1> R Pg1^< Cr1> R Sr1< E
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+    ask: node n8 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+    the quiet line: 15.9 s with nothing to do at x 27160, over 4 s (the goal run-out excluded)
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+R1n normal 2: REFUSED(other) beats 13/15 [n7 Pf1<->Pg1_<; n8 Wm1&>:#dark:&ocelot*1->Wc1>] codeErrors 0 flags 0 other 4
+    laid=A Tr1< Pg1> Pr1_< Pc1^> Xr1_< R Pg1_< Wc1> R Pg1^< Cr1_> R Sr1< E
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+    ask: node n8 "Pg1_<": content 'f' (floating): 1 of 1 sections are ground
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+    the quiet line: 11.4 s with nothing to do at x 27798, over 4 s (the goal run-out excluded)
+R1n easy 2: REFUSED(other) beats 13/15 [n7 Pf1<->Pg1_<; n8 Wm1&>:#dark:&ocelot*1->Wc1>] codeErrors 0 flags 0 other 7
+    laid=A Tr1< Pg1> Pr1_< Pc1^> Xr1_< R Pg1_< Wc1> R Pg1^< Cr1_> R Sr1< E
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+    ask: node n8 "Pg1_<": content 'f' (floating): 1 of 1 sections are ground
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+    the quiet line: 11.4 s with nothing to do at x 27798, over 4 s (the goal run-out excluded)
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+R1n normal 3: REFUSED(other) beats 13/15 [n7 Pf1<->Pg1<; n8 Wm1&>:#dark:&ocelot*1->Wc1>] codeErrors 0 flags 0 other 4
+    laid=A Tr1< Pg1_> Pr1^< Pc1_> Xr1^< R Pg1< Wc1> R Pg1^< Cr1> R Sr1< E
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+    ask: node n8 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+    the quiet line: 15.7 s with nothing to do at x 26991, over 4 s (the goal run-out excluded)
+R1n easy 3: REFUSED(other) beats 13/15 [n7 Pf1<->Pg1<; n8 Wm1&>:#dark:&ocelot*1->Wc1>] codeErrors 0 flags 0 other 7
+    laid=A Tr1< Pg1_> Pr1^< Pc1_> Xr1^< R Pg1< Wc1> R Pg1^< Cr1> R Sr1< E
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+    ask: node n8 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+    the quiet line: 15.7 s with nothing to do at x 26991, over 4 s (the goal run-out excluded)
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+R1n normal 4: REFUSED(other) beats 13/15 [n7 Pf1<->Pr1^<; n8 Wm1&>:#dark:&ocelot*1->Wc1>] codeErrors 2 flags 0 other 6
+    laid=A Tr1< Pg1> Pr1_< Pc1> Xr1< R Pr1^< Wc1> R Pg1_< Cr1^> R Sr1< E
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+    node code: V11 at token 8: 'r' on two neighbouring content nodes
+    ask: node n8 "Pr1^<": content 'f' (floating): 1 of 1 sections are rope
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+R1n easy 4: REFUSED(other) beats 13/15 [n7 Pf1<->Pr1^<; n8 Wm1&>:#dark:&ocelot*1->Wc1>] codeErrors 2 flags 0 other 11
+    laid=A Tr1< Pg1> Pr1_< Pc1> Xr1< R Pr1^< Wc1> R Pg1_< Cr1^> R Sr1< E
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+    node code: V11 at token 8: 'r' on two neighbouring content nodes
+    ask: node n8 "Pr1^<": content 'f' (floating): 1 of 1 sections are rope
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+R1n normal 5: REFUSED(other) beats 13/15 [n7 Pf1<->Pg1<; n8 Wm1&>:#dark:&ocelot*1->Wc1_>] codeErrors 0 flags 0 other 4
+    laid=A Tr1< Pg1> Pr1^< Pc1^> Xr1< R Pg1< Wc1_> R Pg1^< Cr1> R Sr1< E
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+    ask: node n8 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+    ask: node n9 "Wc1_>": content 'm' (cover): no hide laid
+    the quiet line: 14.7 s with nothing to do at x 27038, over 4 s (the goal run-out excluded)
+R1n easy 5: REFUSED(other) beats 13/15 [n7 Pf1<->Pg1<; n8 Wm1&>:#dark:&ocelot*1->Wc1_>] codeErrors 0 flags 0 other 7
+    laid=A Tr1< Pg1> Pr1^< Pc1^> Xr1< R Pg1< Wc1_> R Pg1^< Cr1> R Sr1< E
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+    ask: node n8 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+    ask: node n9 "Wc1_>": content 'm' (cover): no hide laid
+    the quiet line: 14.7 s with nothing to do at x 27038, over 4 s (the goal run-out excluded)
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+R1n normal 6: REFUSED(other) beats 13/15 [n7 Pf1<->Pg1^<; n8 Wm1&>:#dark:&ocelot*1->Wc1>] codeErrors 0 flags 0 other 4
+    laid=A Tr1< Pg1> Pr1< Pc1> Xr1< R Pg1^< Wc1> R Pg1< Cr1> R Sr1< E
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+    ask: node n8 "Pg1^<": content 'f' (floating): 1 of 1 sections are ground
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+    the quiet line: 15.7 s with nothing to do at x 26337, over 4 s (the goal run-out excluded)
+R1n easy 6: REFUSED(other) beats 13/15 [n7 Pf1<->Pg1^<; n8 Wm1&>:#dark:&ocelot*1->Wc1>] codeErrors 0 flags 0 other 7
+    laid=A Tr1< Pg1> Pr1< Pc1> Xr1< R Pg1^< Wc1> R Pg1< Cr1> R Sr1< E
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+    ask: node n8 "Pg1^<": content 'f' (floating): 1 of 1 sections are ground
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+    the quiet line: 15.7 s with nothing to do at x 26337, over 4 s (the goal run-out excluded)
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+R1n normal 7: REFUSED(other) beats 13/15 [n7 Pf1<->Pg1^<; n8 Wm1&>:#dark:&ocelot*1->Wc1_>] codeErrors 0 flags 0 other 4
+    laid=A Tr1< Pg1^> Pr1^< Pc1> Xr1< R Pg1^< Wc1_> R Pg1< Cr1> R Sr1< E
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+    ask: node n8 "Pg1^<": content 'f' (floating): 1 of 1 sections are ground
+    ask: node n9 "Wc1_>": content 'm' (cover): no hide laid
+    the quiet line: 14.6 s with nothing to do at x 26055, over 4 s (the goal run-out excluded)
+R1n easy 7: REFUSED(other) beats 13/15 [n7 Pf1<->Pg1^<; n8 Wm1&>:#dark:&ocelot*1->Wc1_>] codeErrors 0 flags 0 other 7
+    laid=A Tr1< Pg1^> Pr1^< Pc1> Xr1< R Pg1^< Wc1_> R Pg1< Cr1> R Sr1< E
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+    ask: node n8 "Pg1^<": content 'f' (floating): 1 of 1 sections are ground
+    ask: node n9 "Wc1_>": content 'm' (cover): no hide laid
+    the quiet line: 14.6 s with nothing to do at x 26055, over 4 s (the goal run-out excluded)
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+R1n normal 8: REFUSED(other) beats 13/15 [n7 Pf1<->Pg1<; n8 Wm1&>:#dark:&ocelot*1->Wc1^>] codeErrors 0 flags 0 other 4
+    laid=A Tr1< Pg1^> Pr1< Pc1_> Xr1^< R Pg1< Wc1^> R Pg1< Cr1^> R Sr1< E
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+    ask: node n8 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+    ask: node n9 "Wc1^>": content 'm' (cover): no hide laid
+    the quiet line: 11.4 s with nothing to do at x 27246, over 4 s (the goal run-out excluded)
+R1n easy 8: REFUSED(other) beats 13/15 [n7 Pf1<->Pg1<; n8 Wm1&>:#dark:&ocelot*1->Wc1^>] codeErrors 0 flags 0 other 7
+    laid=A Tr1< Pg1^> Pr1< Pc1_> Xr1^< R Pg1< Wc1^> R Pg1< Cr1^> R Sr1< E
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+    ask: node n8 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+    ask: node n9 "Wc1^>": content 'm' (cover): no hide laid
+    the quiet line: 11.4 s with nothing to do at x 27246, over 4 s (the goal run-out excluded)
+    pool short at slot 8 (n8 practise: asks 'f' (floating): no f section in the pool)
+R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS ONLY, 16 refused on something else, 0 threw; 0/16 lay every asked beat
+R1n FAMILIES (rolls of 16 carrying each):
+  16/16 pool short at slot # (n# practise: asks 'f' (floating): no f section in the pool)
+  16/16 ask: node n# "T": content 'm' (cover): no hide laid
+  16/16 the quiet line: #.# s with nothing to do at x #, over # s (the goal run-out excluded)
+  14/16 ask: node n# "T": content 'f' (floating): # of # sections are ground
+  2/16 node code: V# at token #: # of # content nodes are 'r' (cap #)
+  2/16 node code: V# at token #: 'r' on two neighbouring content nodes
+  2/16 ask: node n# "T": content 'f' (floating): # of # sections are rope
+  other-kind x24: pool short at slot # (n# practise: asks 'f' (floating): no f section in the pool)
+  other-kind x16: the quiet line: # s with nothing to do at x #, over # s (the goal run-out excluded)
+  other-kind x15: ask: node n# "Wc#>": content 'm' (cover): no hide laid
+  other-kind x12: ask: node n# "Pg#<": content 'f' (floating): # of # sections are ground
+  other-kind x6: ask: node n# "Wc#_>": content 'm' (cover): no hide laid
+  other-kind x6: ask: node n# "Pg#^<": content 'f' (floating): # of # sections are ground
+  other-kind x3: ask: node n# "Pg#_<": content 'f' (floating): # of # sections are ground
+  other-kind x3: node code: V# at token #: # of # content nodes are 'r' (cap #)
+  other-kind x3: node code: V# at token #: 'r' on two neighbouring content nodes
+  other-kind x3: ask: node n# "Pr#^<": content 'f' (floating): # of # sections are rope
+  other-kind x3: ask: node n# "Wc#^>": content 'm' (cover): no hide laid
