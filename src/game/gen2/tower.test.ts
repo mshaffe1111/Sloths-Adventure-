@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import '../headlessDom.ts';
 import { validateStage } from '../levelCheck.ts';
 import { MODEL_FAST, MODEL_TYPICAL, modelStage, walkSpeed } from '../stageTime.ts';
-import { DOUBLE_RISE } from '../physics.ts';
+import { DOUBLE_RISE, PHYS } from '../physics.ts';
 import { MODES } from '../stageModes.ts';
 import type { Platform, Vine } from '../types.ts';
 import { applyVerdicts, buildGen2Stage, HARD_JOBS, keptFoes, layLocal, layStage, missionGraph, planBudget, rngFor, rollErrors, ROLLED_FLAGS } from './pipeline.ts';
@@ -306,6 +306,29 @@ test('towerCatches going down keeps his head room both ways: no bridge under a s
   const stub = solid(24, 1000, 60, 5), low = solid(560, 1070, 80, 6);
   const c = towerCatches('down', [stub, low, floor], [], FLOOR, W);
   roomy([stub, low, floor], c);
+});
+
+test('towerCatches going down never roofs a bounce piece: his head room over it, and no catch in the column its bounce throws him up through (ENG-ROOF, R-165.594)', () => {
+  // (KIT-W3a box i: 3-1 normal 9, the kit's bounce cap x 774-844, y 8434 under a shelf's open end 220 px over it; the lay hung a 180 px
+  //  catch x 745-925 at y 8366, 68 px over the cap: standing on it his head was 4 px under the catch, and the bounce to the lip was
+  //  roofed. The catch's room rule (cramped) read solid wood only, never a bounce piece. Laid here as that shelf, cap and the shelf the
+  //  cap sits on, 7,865 px up: cap 569 is the 68 px case; cap 669 is a catch 168 px over it, his body clear but inside the throw)
+  const W = 1280, FLOOR = 3000, bodyW = 44, HEAD = 84;
+  /** the bounce's throw: his feet rise this far over the cap (physics.ts bounceV, gravUp), and his body (HEAD) over that */
+  const rise = (PHYS.bounceV * PHYS.bounceV) / (2 * PHYS.gravUp);
+  for (const capY of [569, 669]) {
+    const shelf = solid(828, 214, 382, 1), cap = { id: 2, x: 774, y: capY, width: 70, height: 24, type: 'bouncy' } as Platform;
+    const under = solid(716, capY + 30, 295, 3), floor = solid(0, FLOOR, W, 9);
+    const cs = towerCatches('down', [shelf, cap, under, floor], [], FLOOR, W);
+    const across = cs.filter((c) => c.x < cap.x + cap.width + bodyW / 2 && c.x + c.w > cap.x - bodyW / 2 && c.y < cap.y - 1);
+    for (const c of across) {
+      assert.ok(cap.y - c.y >= HEAD, `cap ${capY}: the catch at x ${c.x}-${c.x + c.w}, y ${c.y} lies ${cap.y - c.y} px over the bounce cap: his head room is ${HEAD}`);
+      assert.ok(cap.y - c.y >= rise + HEAD, `cap ${capY}: the catch at x ${c.x}-${c.x + c.w}, y ${c.y} lies ${cap.y - c.y} px over the bounce cap, inside the throw (${Math.round(rise + HEAD)} px)`);
+    }
+    assert.ok(cs.some((c) => c.x <= 800 && c.x + c.w >= 800 && c.y < cap.y), `cap ${capY}: the shelf's open end is still caught over the cap`);
+    const laid = [shelf, cap, under, floor, ...cs.map((c, k) => solid(c.x, c.y, c.w, 200 + k))];
+    assert.deepEqual(towerFalls('down', laid, FLOOR, W), [], `cap ${capY}: every end is caught`);
+  }
 });
 
 test('going down, an end 19 px in from the wall line is run on into the wall: its slot read off the run it makes, never the run-on alone (ENG-DARK box 26, the drafted 3-1 Easy 6)', () => {
