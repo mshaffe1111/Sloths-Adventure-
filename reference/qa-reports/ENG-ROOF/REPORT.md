@@ -6,8 +6,9 @@
    forward t-eng-w3 to ae212a7f (or the merge), `git ls-remote` equal, hash to the lead.
 3. (A) at ef0f9d52 (tower.ts 4c runOnto, ontoWood shared with 4b, steals in fair/unfair; toy 'ENG-ROOF (A)' RED/GREEN/planted done):
    KIT DONE: the kit's 48 rolls (e80ca0aa + (A) + probe patch, frozen): 0 refusals on 0 rolls ((b): 4 on 4), 0 errors; 8 of 48 moved
-   vs (b) (kit-moves-b-to-A.txt): seeds 11, 19 both settings now lay the asked seed (intended); n21 e2 e6 e20 same seed and sections,
-   1-2 platforms each: UNTRACED (steals or 4c on another end?), owed a full platform diff (box3/plat-samesed-*.json form). Then: the 8
+   vs (b) (kit-moves-b-to-A.txt): seeds 11, 19 both settings now lay the asked seed (intended); n21 e2 e6 e20 same seed: platform
+   diff (samesed-moves-b-to-A-pdiff.txt, ids dropped): sections, vines, ropes, zones, pickups, foes, flags same; 1-4 catches each
+   re-laid as one run-on piece (n21 359-539+261-359 -> 269-539@2614; e2 689-773 -> 619-773@9600), none near a bounce. Then: the 8
    tower files on (A) (running at the line: box4/tower8-A.txt); lockall --check vs lock-base-4f49571e0 + keyset.mjs (box4/) (4c and steals act
    wherever step 4 and 4b fail, so a shipped stage may move: trace each with castBots vs MAIN, D170/D132); seedlist 1-4; tsc;
    generality; freeze; hash to the lead for tails; land by hash. steals guards 4b's run-ons too: diff the kit's rolls against (b)'s
@@ -38,8 +39,7 @@
 - Narrower than the kit's diff (it made `solid` itself count bouncy, which also feeds storeyAt, passes and slotted).
 - Side effect: when every catch height under an open end over a cap lies in the throw, the lay refuses the roll by name (TowerRefusal)
   and the seed search rolls again. On the kit's 3-1 it fires on 13 of 24 seeds (box 2: the "0 of 48" tool read only the last roll).
-## 2-7 (box 1): polish, pushback, suggestions, unresolved, method, turnover note, learned, lessons: box1-sections.md (moved verbatim).
-## Boxes 2 and 3: moved verbatim to boxes2-3-sections.md (box 2: trace, lock, landing dcccd164; box 3: (b) 4b, kit 56 -> 4 refusals).
+## Moved verbatim: box 1's 2-7 (polish, pushback, suggestions, method, turnover, learned) box1-sections.md; boxes 2-3 boxes2-3-sections.md.
 ## Box 4 (ENG-ROOF-d): (b) frozen; (A) the run-on onto wood (files: box4/)
 - STEP 1 on a chattr-frozen ae212a7f (src = 1fa9eaa2's): lockall --check vs lock-base-4f49571e0: 102/102 unchanged, exit 0; keyset.mjs:
   3264 = 3264 keys, 0 only in base, 0 only in candidate, 0 differ; `cmp`: the two JSONs byte-identical (no castBots owed). w3.test.ts
