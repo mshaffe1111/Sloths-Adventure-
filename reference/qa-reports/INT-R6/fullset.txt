@@ -1,0 +1,23 @@
+== lane A on 97412bf96 (main base 49fdc8cb6) start 3:10 PM
+== lane B on 97412bf96 start 3:10 PM
+A tsc PASS (exit 0, 6 s) at 3:10 PM
+B buildcheck PASS (exit 0, 8 s) at 3:10 PM
+A vitebuild PASS (exit 0, 6 s) at 3:11 PM
+A chunkcheck PASS (exit 0, 0 s) at 3:11 PM
+A shipcheck PASS (exit 0, 0 s) at 3:11 PM
+A artcheck PASS (exit 0, 1 s) at 3:11 PM
+A knowncheck PASS (exit 0, 0 s) at 3:11 PM
+A generalitycheck PASS (exit 0, 1 s) at 3:11 PM
+A coveragecheck PASS (exit 0, 83 s) at 3:12 PM
+B kbdcheck PASS (exit 0, 123 s) at 3:13 PM
+A unshallow PASS (exit 0, 187 s) at 3:15 PM
+A roadmapcheck PASS (exit 0, 7 s) at 3:15 PM
+A timecheck PASS (exit 0, 3 s) at 3:15 PM
+A seedlist11 PASS (exit 0, 250 s) at 3:19 PM
+A lockall FAIL (exit 1, 132 s) at 3:22 PM
+B clipcheck PASS (exit 0, 546 s) at 3:22 PM
+A shardplan PASS (exit 0, 68 s) at 3:23 PM
+A funcheck FAIL (exit 1, 100 s) at 3:24 PM
+A fundiff PASS (exit 0, 0 s) at 3:24 PM
+A buildstore PASS (exit 0, 5 s) at 3:24 PM
+A stopped after build:store by the lead's ruling ('tail') at 3:24 PM
