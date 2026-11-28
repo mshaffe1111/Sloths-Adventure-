@@ -8,11 +8,11 @@
    KIT DONE: the kit's 48 rolls (e80ca0aa + (A) + probe patch, frozen): 0 refusals on 0 rolls ((b): 4 on 4), 0 errors; 8 of 48 moved
    vs (b) (kit-moves-b-to-A.txt): seeds 11, 19 both settings now lay the asked seed (intended); n21 e2 e6 e20 same seed: platform
    diff (samesed-moves-b-to-A-pdiff.txt, ids dropped): sections, vines, ropes, zones, pickups, foes, flags same; 1-4 catches each
-   re-laid as one run-on piece (n21 359-539+261-359 -> 269-539@2614; e2 689-773 -> 619-773@9600), none near a bounce. Then: the 8
-   tower files on (A) (running at the line: box4/tower8-A.txt); lockall --check vs lock-base-4f49571e0 + keyset.mjs (box4/) (4c and steals act
-   wherever step 4 and 4b fail, so a shipped stage may move: trace each with castBots vs MAIN, D170/D132); seedlist 1-4; tsc;
-   generality; freeze; hash to the lead for tails; land by hash. steals guards 4b's run-ons too: diff the kit's rolls against (b)'s
-   (box3/trace-kit-fix.json, box2/cmp.mjs, ids dropped) and name every move.
+   re-laid as one run-on piece (n21 359-539+261-359 -> 269-539@2614; e2 689-773 -> 619-773@9600), none near a bounce. Running past
+   the line on a frozen tree of f8019a13 (src = HEAD's): the 8 tower files (box4/tower8-A.txt) and lockall --check vs lock-base +
+   keyset.mjs (box4/lock-check-A.txt; a shipped stage that moves is traced with castBots vs MAIN, D170/D132). Then seedlist 1-4; freeze
+   (tsc 0, generality PASS at ef0f9d52); hash to the lead for tails; land by hash after (b) lands. Stills/castBots on the moved kit
+   rolls when the lead rules (a draft; no drawing changed).
 ## 1. Done-items with evidence (t-eng-w3 4f49571e0 by `git ls-remote` at 1:05 PM ET and unmoved at every check since)
 1. TOY RED then GREEN, tower.test.ts 'towerCatches going down never roofs a bounce piece ... (ENG-ROOF, R-165.594)': the kit's shelf,
    cap and cap shelf as a toy. RED on 4f49571e0: `cap 569: the catch at x 744-924, y 501 lies 68 px over the bounce cap: his head room
