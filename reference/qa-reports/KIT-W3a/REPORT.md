@@ -33,6 +33,11 @@ NEXT, in order: A. the lead's rulings on R1 (1)-(3); the row needs its string be
 then darkboxes + darkcover (box l's A). C. 604 (a) then (b) by hash, thorns (box l's B). D. R3-R7 (steps 6-10 of the packet). DARKBOTS
 DARKBOTSLINE
 NOT DONE in box m (no landed hash yet, or behind R1): steps 4-10. No run left in the background at hand-over (D59).
+POLISH CHECK: no stills shot in box m (the stage stills, rule 29, wait on a GREEN R1 and the dark/thorn landings). Nothing judged, nothing
+     passed by label.
+PROPOSED RULE (level.md, under rule 28): 'A roll tool prints gen2.errors and levelCheck, not only throws, and names on its first line
+     whether it rolls the REAL row or a probe list; a row that lays no node string is R1 RED, not 0 beats.' Evidence: box l's '15/16
+     build' (thorns.mts) hid 15 refusals.
 LESSONS APPLIED: D15 (my probe proven against the base and the old config before calling it), D19, D40 (no dark/thorn patch before
 603/604), D59, level.md rules 22-23 (row, not fixture), 28 (read the assert first: 'beats 0/14' was the row having no string, not 14 misses).
 LEARNED: a probe that catches only throws reads 'builds' as 'clean'. Every roll tool prints gen2.errors AND validateStage, and says
