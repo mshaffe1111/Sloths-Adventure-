@@ -7,7 +7,8 @@
    room; SLIDE (out 60, back 30) and catchW 180 shut it out today. RED first from a class-B seed: easy 9 roll 0 (end 737-917 @5761,
    bounce 832-902 @6089, landing 757-1114 @6119; base laid 757-937 @5875, 214 px over the bounce). Then the kit's 48 rolls with
    box2/trace.mts + cmp.mjs + pdiff.mjs (ids dropped) and the probe patch (every roll's refusal), NEVER refusals.mts; every move traced;
-   the lock; freeze; hash to the lead for tails.
+   the lock; freeze; hash to the lead for tails. GEOMETRY (box2/classB-geometry.txt): 11 of 12 refused ends sit 293-350 px over a
+   bounce whose column overlaps them: under the end a catch needs >= 84 (HEAD) and <= 63 (328 - 265): no height fits, only BESIDE.
 
 ## 1. Done-items with evidence (t-eng-w3 4f49571e0 by `git ls-remote` at 1:05 PM ET and unmoved at every check since)
 1. TOY RED then GREEN, tower.test.ts 'towerCatches going down never roofs a bounce piece ... (ENG-ROOF, R-165.594)': the kit's shelf,
@@ -37,7 +38,6 @@
   and the seed search rolls again. On the kit's 3-1 it fires on 13 of 24 seeds (box 2: the "0 of 48" tool read only the last roll).
 
 ## 2. Polish check: no drawing changed; moved rows are judged by castBots. ## 3. Pushback: none.
-
 ## 4. Suggestions: ENGINE (lead's call): the throw-column guard for UP towers too; not in this packet's objective ("a down tower"), so not laid here.
 
 ## 5. Unresolved: (b), the mend beside the column (next step 2). Box 1's base suite verdict goes to the lead from box 1.
@@ -57,4 +57,4 @@ LESSONS APPLIED: D115 (both trees frozen), D57 (queue read each step and push), 
 - LOCK: box 1's 102/102 unchanged (no castBots owed); t-eng-w3's own 3-1 draft 48/48 identical by full hash. GATES on ba8f4b10: tool
   line 354/355 (0 fail, 1 todo), tipwalk, registrycheck PASS, tierBots 9/9, seedlist 1-4 PASS (100); on dcccd164: tsc 0, tower 8 123/123.
 - LANDING: t-eng-w3 44e0bbbdb -> dcccd164 (fast-forward, ls-remote equal), after both tails GREEN (the lead's relays) and the ruling.
-- Learned: count moved rolls by a full diff with ids dropped, never a length; refusals from every roll's log. LESSONS: D15 D57 D36 D30 D52 D117.
+- Learned: count moved rolls by a full diff, ids dropped, and refusals from every roll's log. LESSONS: D15 D57 D36 D30 D52 D117.
