@@ -396,6 +396,29 @@ test("a wall rim's light hangs no deeper than a stop on the rim reaches (GLOW_RE
   assert.ok(red.some((m) => m.includes(`a sleeping light no stop wakes: ${named(rim)}`)), red.join('; ') || 'nothing named');
 }));
 
+/** R-165.601 (KIT-W3a-l 11-28): darkRims gave each rim the NEAREST light covering its landing, not one its own stop reaches, so a rim
+ *  borrowed a neighbour's light and darkGaps judged it against the wrong one (dark.ts darkRims). The SHAPE toy: deepDrop's 560 px drop
+ *  (its own light hung at the stop's reach, still over the landing), plus a neighbour's sleeping light hung over that landing nearer
+ *  it, past any stop on the rim's piece. Planted: the nearest light taken (the old pick): RED */
+test("R-165.601: a rim takes a light its OWN stop wakes over a neighbour's nearer one: a SHAPE toy, deepDrop's 560 px drop plus a neighbour's sleeping light nearer its landing that no stop on the rim's piece wakes: darkRims gives the rim its own light and darkGaps is GREEN", () => onDarkToy(() => {
+  const d = deepDrop(560, () => 0, null);
+  assert.ok(d, 'a deep drop on a real rim');
+  const { stage, rim } = d;
+  const own = rim.light!;
+  const z = stage.zones.find((q) => q.lights?.includes(own))!;
+  const wakes = (l: { x: number; y: number }) => { for (let x = rim.piece.x + 10; x <= rim.piece.x + rim.piece.width - 10; x += 10) if (glowReaches(l, x, rim.piece.y, rim.dir)) return true; return false; };
+  assert.ok(Math.hypot(own.x - rim.land.x, own.y - rim.land.y) <= own.r && wakes(own), 'its own light covers the landing and a stop on its piece wakes it');
+  // (the neighbour's: over the landing, DARK_ZONE.lightUp up, past the stop's reach (the 560 px drop's landing lies past it))
+  const ids = stage.zones.flatMap((q) => q.lights ?? []).map((l) => l.id ?? 0);
+  const near = { x: rim.land.x, y: rim.land.y - DARK_ZONE.lightUp, r: own.r, sleep: true, id: Math.max(...ids) + 1 };
+  assert.ok(Math.hypot(near.x - rim.land.x, near.y - rim.land.y) < Math.hypot(own.x - rim.land.x, own.y - rim.land.y), 'the neighbour hangs nearer the landing');
+  assert.ok(!wakes(near), 'no stop on the rim\'s piece wakes the neighbour');
+  const two = { platforms: stage.platforms, zones: stage.zones.map((q) => (q === z ? { ...q, lights: [...q.lights!, near] } : q)) };
+  const got = darkRims(two).find((q) => q.piece === rim.piece && q.dir === rim.dir)!;
+  assert.equal(got.light, own, `the rim's light: its own at ${own.x},${own.y}, not the neighbour's at ${near.x},${near.y} (got ${got.light?.x},${got.light?.y})`);
+  assert.deepEqual(darkGaps(two).filter((m) => m.includes(named(rim))), []);
+}));
+
 test("an edge BEHIND a dark-rim drop's landing is no edge he lands toward (the lead's ruling (i)): a SHAPE toy, a deep drop on a real rim whose landing piece ends 60 px behind his touchdown (BEHIND), out of that drop's light: darkLandings GREEN; that edge judged as one he lands toward: RED (the plant)", () => {
   // (ENG-DARK box 13: no real row decides the exemption (probes/behind.mts, rolls 1-12); the lead's ruling (box 14): a hand-built SHAPE
   //  toy on a real rim. The drop is deep (deepDrop: 608 px), so the light over its landing hangs at the stop's reach, out of that edge's reach)
