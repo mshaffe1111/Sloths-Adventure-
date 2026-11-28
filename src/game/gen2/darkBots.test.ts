@@ -9,6 +9,8 @@
  */
 import '../headlessDom.ts';
 import { readied, readyDraft } from '../../../tools/engine/draft.ts';
+// (the dark's toy row: World 3's manifest frozen, so a test that pins a roll, an x or a y keeps it while 3-1's build grows; darkHarness.ts)
+import { onDarkToy } from './darkHarness.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -34,7 +36,7 @@ test("the dark's skill REMOVED (noGlowWait, rule 21's plant): he walks off into 
   assert.match(r.dark.unlit[0], /landing dark|after its light woke/);
 });
 
-test("the dark's skill holds a running JUMP too: the expert running at a hop rim whose landing is dark waits for its light (GREEN; planted: glowJump removed)", async () => {
+test("the dark's skill holds a running JUMP too: the expert running at a hop rim whose landing is dark waits for its light (GREEN; planted: glowJump removed)", () => onDarkToy(async () => {
   // (castBots x40 on 653bb970: the expert went over the rim at the right end of a piece with its landing dark, the jump pressed 94 px
   //  out, just past GLOW_NEAR. Boxes 13-15 anchored it on real rows (roll 12, then Easy roll 2); on the going-down lay no real row of
   //  box 12's scan holds that jump planted (box 15: plant 13 MISSED; box 18: Easy 2, Normal 4, 17 and 27 unlit [] planted). A SHAPE
@@ -56,7 +58,7 @@ test("the dark's skill holds a running JUMP too: the expert running at a hop rim
   } });
   assert.ok(rim && r.dark, 'he was put running at the hop rim');
   assert.deepEqual(r.dark.unlit, []);
-});
+}));
 
 test("the dark's stop FACES the rim: the child's stop, taken facing away 40 px in from a rim, turns him to it and its light wakes (GREEN; planted: the turn removed)", async () => {
   // (castBots x40 on b71163ea, unlit cause 2: the child Normal stood still at x 1014 facing right, 40 px in from the rim at the left end
@@ -160,7 +162,7 @@ test("the dark's stop reads the THUMB: the KID's held steer that carries him tow
   assert.deepEqual(r.dark.unlit, []);
 });
 
-test("the way down a trunk he stands beside MID-WAY (roll 33 Easy): the child takes it with up and climbs down past the ledge (GREEN; planted: the one-sided top test back, the mid-trunk grab removed)", async () => {
+test("the way down a trunk he stands beside MID-WAY (roll 33 Easy): the child takes it with up and climbs down past the ledge (GREEN; planted: the one-sided top test back, the mid-trunk grab removed)", () => onDarkToy(async () => {
   // (castBots x40 on 653bb970-4527e73f, the dark-only strand: a rescue set the CHILD Easy on a piece that trunk 26 runs through, its top
   //  281 px over his feet, the way on down it to the floor and the shrine. The way-down plan pressed DOWN there (it asked only that the top
   //  be at or above his feet; the engine climbs down from the ground only at a vine's very top), and he held it 20 s to a strand at
@@ -191,9 +193,9 @@ test("the way down a trunk he stands beside MID-WAY (roll 33 Easy): the child ta
   // (box 14: on roll 33 the trunk is not the last way to the shrine, so the run asks the climb down past the ledge, not the shrine)
   assert.ok(spot && deepest > spot.y + 60, `he climbed down past the ledge (${spot && Math.round(deepest - spot.y)} px under it)`);
   assert.deepEqual(r.stuck.map((q) => q.what), [], 'no rescue on the way down');
-});
+}));
 
-test("a RUN off a lit edge in the dark whose touchdown lies within his slide of a sleeping rim: he stops at that edge until that rim's light is lit, then runs on, and goes over it lit (adult Normal roll 1: x 556, y 3672 onto x 673, y 3850) (GREEN; planted: runOffRims not read)", async () => {
+test("a RUN off a lit edge in the dark whose touchdown lies within his slide of a sleeping rim: he stops at that edge until that rim's light is lit, then runs on, and goes over it lit (adult Normal roll 1: x 556, y 3672 onto x 673, y 3850) (GREEN; planted: runOffRims not read)", () => onDarkToy(async () => {
   // (the 3-1 trial merge of ENG-DOWNBOT: the adult ran off a ledge with no dark stop at 268 px/s, flew 92 px, landed 7 px from a sleeping
   //  rim and went over it dark: 74 such crossings in 44 of 76 runs. On the merged lay this roll's adult runs off the lit edge x 556,
   //  y 3672 (its own landing's light is the cave mouth's, so it is no dark stop of its own), touches down 10 px from the rim at x 673,
@@ -211,7 +213,7 @@ test("a RUN off a lit edge in the dark whose touchdown lies within his slide of 
   assert.ok(stopped, 'he stopped at it');
   assert.ok(r.dark && r.dark.crossed >= 1, `he went over dark rims (${r.dark?.crossed})`);
   assert.deepEqual(r.dark.unlit.filter((u) => u.includes('the rim at x 673, y 3850')), [], 'the rim his run lands near was lit');
-});
+}));
 
 /** roll 6's seam: a way-on point under a 22 px gap from 271-451 (y 5914) to 473-708, 15 px lower, a step he walks over both ways (box 14:
  *  on ENG-DOWNBOT's lay roll 32's 35 px seam no longer has the way on under it; rolls 6, 11 and 35 looped 17-30 times at such a seam with
@@ -279,11 +281,11 @@ async function wall15(noOpenEnd: boolean) {
   return firstTimer(DRAFT, 15, { ...CAST_BOTS.expert.normal!, noOpenEnd }, { cap: 200 });
 }
 
-test("the way on straight under a run that ends at a side wall: on Normal roll 15 the expert steps off its open end and reaches the shrine (GREEN; planted: noOpenEnd)", async () => {
+test("the way on straight under a run that ends at a side wall: on Normal roll 15 the expert steps off its open end and reaches the shrine (GREEN; planted: noOpenEnd)", () => onDarkToy(async () => {
   const r = await wall15(false);
   assert.equal(r.end, 'shrine', `he reached the shrine (${r.end} at ${r.time}; ${JSON.stringify(r.stuck.slice(-2).map((s) => s.what))})`);
   assert.ok(!r.stuck.some((s) => /fell back down/.test(s.what)), `never fell back down again and again (${JSON.stringify(r.stuck.map((s) => s.what))})`);
-});
+}));
 
 /** roll 15's lip (ENG-DARK box 24): going down, the expert on Normal walks left on 367-719 (y 7063) to its end, the way on dropping
  *  past it to 253-605 (y 7185), the drop's first point at x 362. The engine stands him to STAND_SIDE past the end, his middle at
@@ -301,22 +303,22 @@ async function lip15(noLipEnd: boolean) {
   return { r, atLip };
 }
 
-test("at the lip over the way on's first point, he steps off that end: on Normal roll 15 the expert stands at most 3 s at 367's lip and never stalls there (GREEN; planted: noLipEnd)", async () => {
+test("at the lip over the way on's first point, he steps off that end: on Normal roll 15 the expert stands at most 3 s at 367's lip and never stalls there (GREEN; planted: noLipEnd)", () => onDarkToy(async () => {
   const { r, atLip } = await lip15(false);
   assert.ok(atLip > 0, `he came to the lip (${atLip.toFixed(1)} s there)`);
   assert.ok(atLip <= 3, `he stepped off the lip (${atLip.toFixed(1)} s there)`);
   assert.ok(!r.stuck.some((s) => Math.abs(s.y - 7063) <= 4 && s.x >= 355 && s.x <= 380), `no stall at the lip (${JSON.stringify(r.stuck)})`);
-});
+}));
 
-test("the lip read as straight under him (noLipEnd, the plant): the expert goes to and fro at 367's lip on Normal roll 15 (RED)", async () => {
+test("the lip read as straight under him (noLipEnd, the plant): the expert goes to and fro at 367's lip on Normal roll 15 (RED)", () => onDarkToy(async () => {
   const { atLip } = await lip15(true);
   assert.ok(atLip >= 8, `to and fro at the lip (${atLip.toFixed(1)} s there)`);
-});
+}));
 
-test("no end picked under that run (noOpenEnd, the plant): the expert stands over the shrine by roll 15's right wall until stranded (RED)", async () => {
+test("no end picked under that run (noOpenEnd, the plant): the expert stands over the shrine by roll 15's right wall until stranded (RED)", () => onDarkToy(async () => {
   const r = await wall15(true);
   assert.notEqual(r.end, 'shrine', `stranded by the wall (${r.end} at ${r.time})`);
-});
+}));
 
 /** roll 26's way down (ENG-DARK box 16): the middle on Normal runs off 5 (y 1188) past 6 (224-460, y 1469), where the way drops, onto
  *  0-703 (y 1599), the floor the way reaches 15 points on. Followed by the nearest point (on 6, over his head) he climbed the trunk at
@@ -397,7 +399,7 @@ async function n22() {
   return st;
 }
 
-test("the way down off a walled catch goes off its OPEN end: Normal roll 22's catch under the vine at x 833 is left by its right end (GREEN; planted: dropTo without walledEnd)", async () => {
+test("the way down off a walled catch goes off its OPEN end: Normal roll 22's catch under the vine at x 833 is left by its right end (GREEN; planted: dropTo without walledEnd)", () => onDarkToy(async () => {
   const st = await n22();
   const { towerCorners } = await import('../../../tools/inspect/towerRoute.ts');
   const c = towerCorners(st as never, { x: st.spawnX, y: st.spawnY })!;
@@ -405,9 +407,9 @@ test("the way down off a walled catch goes off its OPEN end: Normal roll 22's ca
   assert.ok(k >= 0, `the route comes down the vine onto the catch (833, 8384): ${JSON.stringify(c.filter((q) => q.y > 8200 && q.y < 8700))}`);
   const off = c.slice(k + 1).find((q) => q.y > 8384 + 2)!;
   assert.ok(off && off.x > 1004, `the route steps off the catch's open right end (x > 1004), not its walled left one: ${JSON.stringify(c.slice(k, k + 4))}`);
-});
+}));
 
-test("no rescue at the walled catch: the kid on Normal roll 22 passes the turn at x 833 (y 8311-8658) by himself (GREEN; planted: walledEnd false)", async () => {
+test("no rescue at the walled catch: the kid on Normal roll 22 passes the turn at x 833 (y 8311-8658) by himself (GREEN; planted: walledEnd false)", () => onDarkToy(async () => {
   if (readied !== DRAFT) readyDraft(DRAFT);
   const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
   const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
@@ -415,7 +417,7 @@ test("no rescue at the walled catch: the kid on Normal roll 22 passes the turn a
   const at = r.stuck.filter((s) => s.rescued && s.y >= 8311 && s.y <= 8658);
   assert.deepEqual(at.map((s) => `${s.x},${s.y} ${s.what}`), [], 'no rescue at the walled catch');
   assert.ok(!r.stuck.some((s) => s.y >= 8311 && s.y <= 8658 && s.t + s.dur >= 134), `not still standing at it when the cap ends (${JSON.stringify(r.stuck.slice(-2))})`);
-});
+}));
 
 /** (ENG-DARK box 16's change 89ef9a985, glowWait's second rim; its toy written box 18 as a SHAPE toy: the real run's child Normal 22
  *  unlit at piece 106 no longer comes on the final lay) piece 106's left end (699, 5658) on Normal roll 22 is two rims: its own (its
@@ -476,11 +478,11 @@ async function lip19(noLevelRead: boolean) {
   return { read: reads[0], lip, end: r.end };
 }
 
-test("going down, a ledge over him is a step up only where the way rises: at Normal roll 19's dip, the way level across it, the child reads a single, and crosses without a stand at its lip (GREEN; planted: noLevelRead)", async () => {
+test("going down, a ledge over him is a step up only where the way rises: at Normal roll 19's dip, the way level across it, the child reads a single, and crosses without a stand at its lip (GREEN; planted: noLevelRead)", () => onDarkToy(async () => {
   const { read, lip } = await lip19(false);
   assert.equal(read, 'single', 'the way on runs level across the dip: the bough over it is no step up');
   assert.deepEqual(lip.map((s) => s.what), [], 'no stuck line at the dip');
-});
+}));
 
 /** the plant's live case moved (R-165.432, ENG-DARK box 25): on c17 lipEnd (2805f60c2, #13's fix: a point past an end of his wood is
  *  off that end however near his middle) steps the planted child off roll 19's lip, the double still read there, so that row no longer
@@ -503,11 +505,11 @@ async function lip2(noLevelRead: boolean) {
   return { read: reads[0], lip, end: r.end };
 }
 
-test("every ledge over him read as a step up (noLevelRead, the plant): at Normal roll 2's dip the child reads a double and stands at its lip (RED; R-165.432: was roll 19)", async () => {
+test("every ledge over him read as a step up (noLevelRead, the plant): at Normal roll 2's dip the child reads a double and stands at its lip (RED; R-165.432: was roll 19)", () => onDarkToy(async () => {
   const { read, lip } = await lip2(true);
   assert.equal(read, 'double', 'the bough over his floor read as a step up');
   assert.ok(lip.some((s) => /in a dip 208 px deep/.test(s.what)), `stuck at the dip's lip (${JSON.stringify(lip.map((s) => s.what))})`);
-});
+}));
 
 /** the SHAPE of roll 19's dip, hand-built (ENG-DARK box 22, the lead's ruling: a toy each way, N 19's row and the shape alone). On the
  *  draft's own way down (gen2.tower.flow 'down'), his ground and the route are set aside for one read and the shape put in their place:
