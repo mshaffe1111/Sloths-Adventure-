@@ -1,0 +1,15 @@
+middle-easy-6 rescues at [109.47, 117.9, 318.63, 420.27, 504.6]
+  rescue 1 from x 560 y 4637: kid-easy-6 t 73.167; adult-easy-6 t 70.100
+  rescue 2 from x 580 y 3936: kid-easy-6 t 82.533; adult-easy-6 t 88.833
+  rescue 3 from x 677 y 3655: kid-easy-6 t 84.400; adult-easy-6 t 90.400
+  rescue 4 from x 306 y 2974: kid-easy-6 t 94.233; adult-easy-6 t 100.100
+  rescue 5 from x 472 y 3662: kid-easy-6 NEVER; adult-easy-6 NEVER
+middle-easy-11 rescues at [64.33, 163.4, 206.0]
+  rescue 1 from x 911 y 7479: adult-easy-11 t 35.900; child-easy-11 t 61.400
+  rescue 2 from x 279 y 4307: adult-easy-11 t 71.433; child-easy-11 NEVER
+  rescue 3 from x 426 y 4628: adult-easy-11 t 64.700; child-easy-11 t 123.867
+middle-easy-6 base: near 677,3655 frames 21 t 143.767-145.667; take-off ['143.833', '644.0', '3662.0'] on ['580', '1100', '3662']; first stood above ['148.033', '843.0', '3302.0'] on ['660', '1020', '3302']
+middle-easy-6 frozen: near 677,3655 frames 2979 t 118.533-503.367; take-off ['318.600', '361.5', '3662.0'] on ['60', '480', '3662']; first stood above ['318.633', '976.0', '3021.0'] on ['576', '976', '3021']
+kid-easy-6 frozen: near 677,3655 frames 45 t 84.400-87.000; take-off ['84.467', '643.2', '3662.0'] on ['480', '1100', '3662']; first stood above ['89.367', '843.0', '3302.0'] on ['660', '1020', '3302']
+adult-easy-6 frozen: near 677,3655 frames 61 t 90.400-93.533; take-off ['93.000', '698.6', '3662.0'] on ['480', '1100', '3662']; first stood above ['95.933', '843.0', '3302.0'] on ['660', '1020', '3302']
+kid-easy-6 base: near 677,3655 frames 22 t 85.067-86.900; take-off ['85.167', '653.5', '3662.0'] on ['580', '1100', '3662']; first stood above ['89.267', '843.0', '3302.0'] on ['660', '1020', '3302']

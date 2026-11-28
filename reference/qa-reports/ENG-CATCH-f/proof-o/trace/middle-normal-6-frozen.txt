@@ -1,0 +1,2 @@
+1-4 middle normal 6 on wt-frozen: end shrine pass undefined time 191.6 rescues 1; stuck [{"x":912,"y":2794,"t":165.9,"dur":0,"what":"fell back down from here 8 times","step":null,"dip":null,"puzzle":false,"rescued":true}]
+  rescue 1 at 165.97 s put at 886,2700

@@ -16,7 +16,7 @@ import { applyVerdicts, buildGen2Stage, HARD_JOBS, keptFoes, layLocal, layStage,
 import { packPlan, stageParts, unpackPlan } from './seedList.ts';
 import { cfg as runCfg, kit as runKit } from './toyWorld.ts';
 import { ARC_CODE, arcKit, gateKit, hopsUp, towerCfg, upKit, upManifest } from './toyTower.ts';
-import { fallSeconds, flagFurther, gapCatchY, LEAP, leaps, localExtent, HANG, offEnd, openEnds, walledEnd, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, stopVines, towerHandOns, towerVineCuts, towerFlags, towerGates, towerSkips, towerVaults, vertical, towerLids, ROOF } from './tower.ts';
+import { fallSeconds, flagFurther, gapCatchY, LEAP, leaps, localExtent, HANG, offEnd, openEnds, walledEnd, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, stopVines, towerHandOns, towerVineCuts, towerFlags, towerGates, towerSkips, towerVaults, vertical, towerLids, ROOF, overlapRefused, downInvariant, TowerRefusal, trimSeams } from './tower.ts';
 import { climbX, CLIMB_CLEAR, VAULT_GAP } from '../vineTop.ts';
 import type { Gen2Stage } from './types.ts';
 
@@ -32,6 +32,9 @@ const up = (seed: number, difficulty: 'normal' | 'easy' = 'normal'): Gen2Stage =
   return built.get(k)!;
 };
 const solid = (x: number, y: number, width: number, id = 1): Platform => ({ id, x, y, width, height: 24, type: 'solid' }) as Platform;
+/** the stage's own pieces as the stage holds them once the tower's catches are laid: less any a catch took the place of (its `into`,
+ *  tower.ts mergeSeams, ENG-CATCH-m; read here by hand so the test runs on a tree without it) */
+const held = (ps: readonly Platform[], cs: ReadonlyArray<{ into?: number[] }>): Platform[] => ps.filter((q) => !cs.some((c) => c.into?.includes(q.id)));
 
 test('an ascent has a graph and it is laid up; a run names no flow and is laid right, with nothing of a tower on it', () => {
   const b = planBudget(upCfg(), upManifest, 'normal');
@@ -849,4 +852,146 @@ test("going down, no wood is run on level with a vine's catch, read where the vi
   const all = [...base, ...cs.map((c, k) => solid(c.x, c.y, c.w, 100 + k))];
   assert.deepEqual(towerHandOns([{ x: climbX(vine, all), from: 1000, to: 1347 }], all, W), [], `the vine's catch hands him on to its storey: ${JSON.stringify(cs)}`);
   assert.deepEqual(towerFalls('down', all, FLOOR, W), [], 'and every end is caught');
+});
+
+// ── ENG-CATCH-b (R-165.534): going down, a storey's hole never sits under a piece's fall line; a lay with no blind drop is never touched ──
+
+test("going down, a bridge started a hop past a vine's top that misses the end's fall line is no catch: the end gets one of its own (the drafted 3-1's Easy 2 and 4, ENG-CATCH-b)", () => {
+  const W = 1280, FLOOR = 1481;
+  // (a shelf x 650-919, y 1000, its left end's fall line at x 626; the storey under it ends at x 554, where the turn's vine hangs down
+  //  to the floor. Bridged from that storey, the bridge starts a hop past the vine, 654: the hole 554-654 lies under the fall line and
+  //  the walk off the shelf's end falls 481 px, past the storey)
+  const vine = { id: 1, x: 554, topY: 1256, bottomY: FLOOR, swaySpeed: 1, swayPhase: 0, vineType: 'tree_climb' } as Vine;
+  const shelf = solid(650, 1000, 269, 1), storey = solid(136, 1256, 418, 2), floor = solid(0, FLOOR, W, 3);
+  const base = [shelf, storey, floor];
+  assert.equal(offEnd(650, -1, W, HANG.fall), 626, "the plant: the shelf's left end falls at x 626, inside the vine's hop");
+  const cs = towerCatches('down', base, [vine], FLOOR, W);
+  const all = [...base, ...cs.map((c, k) => solid(c.x, c.y, c.w, 100 + k))];
+  assert.ok(cs.some((c) => c.x <= 626 && c.x + c.w >= 626 && c.y > 1000 && c.y <= 1000 + TOWER.see), `the shelf's end is caught under its fall line: ${JSON.stringify(cs)}`);
+  assert.deepEqual(towerFalls('down', all, FLOOR, W), [], 'no blind drop is left');
+  assert.equal(new Set(cs.map((c) => `${c.x},${c.y},${c.w}`)).size, cs.length, 'no catch is laid twice');
+});
+
+test("going down, no two catches overlap at one height: a later, wider catch takes the place of the one it covers and is trimmed off the storey it runs onto (ENG-CATCH-b's toy, ENG-CATCH-g)", () => {
+  const W = 1280, FLOOR = 1481;
+  // (the toy above: the mend's catch 536-716 lay over the lay's bridge 654-716 and 18 px over the storey 136-554, all at y 1256: two
+  //  planks drawn over each other, an end cap in the middle of a plank)
+  const vine = { id: 1, x: 554, topY: 1256, bottomY: FLOOR, swaySpeed: 1, swayPhase: 0, vineType: 'tree_climb' } as Vine;
+  const base = [solid(650, 1000, 269, 1), solid(136, 1256, 418, 2), solid(0, FLOOR, W, 3)];
+  const cs = towerCatches('down', base, [vine], FLOOR, W);
+  const wood = [...held(base, cs).map((p) => ({ x: p.x, y: p.y, w: p.width })), ...cs];
+  const over = cs.flatMap((c) => wood.filter((q) => q !== c && Math.abs(q.y - c.y) <= 1 && q.x < c.x + c.w && q.x + q.w > c.x).map((q) => `${c.x}-${c.x + c.w} over ${q.x}-${q.x + q.w} at y ${c.y}`));
+  assert.deepEqual(over, [], `no catch lies over other wood at its height: ${JSON.stringify(cs)}`);
+  const all = [...held(base, cs), ...cs.map((c, k) => solid(c.x, c.y, c.w, 100 + k))];
+  assert.ok(cs.some((c) => c.x <= 626 && c.x + c.w >= 626 && c.y > 1000 && c.y <= 1000 + TOWER.see), `the shelf's end is still caught under its fall line: ${JSON.stringify(cs)}`);
+  assert.deepEqual(towerFalls('down', all, FLOOR, W), [], 'no blind drop is left');
+});
+
+test("going down, a catch that only partly overlaps wood at its height is trimmed to the open span under its fall line, or REFUSED by name when too little is left (ENG-CATCH-g)", () => {
+  const W = 1280, FLOOR = 1481;
+  const over = (base: Platform[], cs: ReadonlyArray<{ x: number; y: number; w: number; into?: number[] }>) => {
+    const wood = [...held(base, cs).map((p) => ({ x: p.x, y: p.y, w: p.width })), ...cs];
+    return cs.flatMap((c) => wood.filter((q) => q !== c && Math.abs(q.y - c.y) <= 1 && q.x < c.x + c.w && q.x + q.w > c.x).map((q) => `${c.x}-${c.x + c.w} over ${q.x}-${q.x + q.w}`));
+  };
+  // (a shelf x 524-924, y 1000, its left end's fall line at x 500; under it, at y 1200, two pieces with a gap under that line)
+  assert.equal(offEnd(524, -1, W, HANG.fall), 500, "the plant: the shelf's left end falls at x 500");
+  // a gap of 50 px, under MEND.trim: every bough over it at its height is refused, by name, and the end is caught lower down
+  const narrow = [solid(524, 1000, 400, 1), solid(200, 1200, 275, 2), solid(525, 1200, 300, 3), solid(0, FLOOR, W, 4)];
+  const cn = towerCatches('down', narrow, [], FLOOR, W);
+  assert.deepEqual(over(narrow, cn), [], `no catch lies over other wood at its height: ${JSON.stringify(cn)}`);
+  assert.ok(overlapRefused.length > 0 && overlapRefused.every((w) => /^overlap: .* lies over .* no open span of 60 px is left under its fall line x 500$/.test(w)), `the bough over the 50 px gap is refused by name: ${JSON.stringify(overlapRefused)}`);
+  assert.ok(cn.some((c) => c.x <= 500 && c.x + c.w >= 500 && c.y > 1200), `the end is caught under its fall line, lower down: ${JSON.stringify(cn)}`);
+  assert.deepEqual(towerFalls('down', [...held(narrow, cn), ...cn.map((c, k) => solid(c.x, c.y, c.w, 100 + k))], FLOOR, W), [], 'no blind drop is left');
+  // a gap of 60 px: the bough is trimmed to it, joined to the wood either side, none refused
+  const fits = [solid(524, 1000, 400, 1), solid(200, 1200, 270, 2), solid(530, 1200, 300, 3), solid(0, FLOOR, W, 4)];
+  const cf = towerCatches('down', fits, [], FLOOR, W);
+  assert.deepEqual(over(fits, cf), [], `no catch lies over other wood at its height: ${JSON.stringify(cf)}`);
+  // (the trim's remnant 470-530 meets 530-830 at the trim's own end: one floor, so it is MERGED into it, ENG-CATCH-m; its other end,
+  //  470, is the bough's own, laid flush with 200-470 by the no-slot rule, not a trim's)
+  assert.ok(cf.some((c) => c.x === 470 && c.x + c.w === 830 && c.y === 1200 && JSON.stringify(c.into) === '[3]'), `the bough is trimmed to the open span 470-530 and merged with 530-830: ${JSON.stringify(cf)}`);
+  assert.deepEqual(overlapRefused, [], 'none refused');
+});
+
+test("going down, a bridge started a hop past a vine's top that reaches the end's fall line is laid as before (a clean lay is never touched, ENG-CATCH-b)", () => {
+  const W = 1280, FLOOR = 1481;
+  // (the same tower, the shelf moved right: its left end's fall line, x 726, lies past the hop, so the bridge from the storey caught it
+  //  before and still does, starting TOWER.hop + 30 px past the vine's top)
+  const vine = { id: 1, x: 554, topY: 1256, bottomY: FLOOR, swaySpeed: 1, swayPhase: 0, vineType: 'tree_climb' } as Vine;
+  const base = [solid(750, 1000, 269, 1), solid(136, 1256, 418, 2), solid(0, FLOOR, W, 3)];
+  const cs = towerCatches('down', base, [vine], FLOOR, W);
+  const all = [...base, ...cs.map((c, k) => solid(c.x, c.y, c.w, 100 + k))];
+  assert.ok(cs.some((c) => c.y === 1256 && c.x === 554 + TOWER.hop + 30 && c.x + c.w >= 726), `the end is bridged from the storey, a hop past the vine: ${JSON.stringify(cs)}`);
+  assert.deepEqual(towerFalls('down', all, FLOOR, W), [], 'no blind drop is left');
+});
+
+test("THE DOWN TOWER'S INVARIANT names any two pieces of solid wood that overlap at one height (|dy| <= 1), the stage's own wood and the catches alike; end to end, a crack apart in height, or not both solid is no overlap (ENG-CATCH-h)", () => {
+  const W = 1280, FLOOR = 1481, floor = solid(0, FLOOR, W, 9);
+  const named = (ps: Platform[]) => downInvariant([...ps, floor], [], [], FLOOR, W).filter((m) => m.what === 'overlap').map((m) => m.line);
+  assert.deepEqual(named([solid(200, 1300, 300, 1), solid(450, 1301, 200, 2)]), ['tower: two pieces of solid wood overlap at one height: x 200-500 and x 450-650 at y 1300'], 'a 50 px overlap, 1 px apart in height, is named');
+  assert.deepEqual(named([solid(200, 1300, 300, 1), solid(250, 1300, 100, 2)]), ['tower: two pieces of solid wood overlap at one height: x 200-500 and x 250-350 at y 1300'], 'a piece wholly over another is named');
+  assert.deepEqual(named([solid(200, 1300, 300, 1), solid(500, 1300, 200, 2)]), [], 'end to end is no overlap');
+  assert.deepEqual(named([solid(200, 1300, 300, 1), solid(450, 1302, 200, 2)]), [], '2 px apart in height is no overlap');
+  assert.deepEqual(named([solid(200, 1300, 300, 1), { ...solid(450, 1300, 200, 2), type: 'fragile' } as Platform]), [], 'a piece that is not solid wood is no overlap');
+});
+
+test("THE GUARANTEE refuses by name a down tower that would leave two pieces of solid wood overlapping at one height, whatever laid them: the roll is refused, never shipped (ENG-CATCH-h)", () => {
+  const W = 1280, FLOOR = 1481;
+  const base = [solid(200, 1300, 300, 1), solid(450, 1300, 200, 2), solid(0, FLOOR, W, 3)];
+  assert.throws(() => towerCatches('down', base, [], FLOOR, W), (e: unknown) => e instanceof TowerRefusal && e.miss === 'tower: two pieces of solid wood overlap at one height: x 200-500 and x 450-650 at y 1300', 'refused by name');
+  // (box 2's toys: every lay the tower returns, read by the invariant itself, has no overlap and no other miss)
+  const vine = { id: 1, x: 554, topY: 1256, bottomY: FLOOR, swaySpeed: 1, swayPhase: 0, vineType: 'tree_climb' } as Vine;
+  for (const [name, ps, vs] of [
+    ["ENG-CATCH-b's toy", [solid(650, 1000, 269, 1), solid(136, 1256, 418, 2), solid(0, FLOOR, W, 3)], [vine]],
+    ['the 50 px gap', [solid(524, 1000, 400, 1), solid(200, 1200, 275, 2), solid(525, 1200, 300, 3), solid(0, FLOOR, W, 4)], []],
+    ['the 60 px gap', [solid(524, 1000, 400, 1), solid(200, 1200, 270, 2), solid(530, 1200, 300, 3), solid(0, FLOOR, W, 4)], []],
+  ] as Array<[string, Platform[], Vine[]]>) {
+    const cs = towerCatches('down', ps, vs, FLOOR, W);
+    const all = [...held(ps, cs), ...cs.map((c, k) => solid(c.x, c.y, c.w, 100 + k))];
+    assert.deepEqual(downInvariant(all, vs, [], FLOOR, W).map((m) => m.line), [], `${name}: the lay as returned keeps the invariant: ${JSON.stringify(cs)}`);
+  }
+});
+
+test("THE TRIM LEAVES NO SEAM: a catch trimmed off wood of its own kind at its height is merged with it, one piece, never a remnant flush with it; one of another kind keeps its seam, named (1-4's middle bot stopped dead at three such seams, ENG-CATCH-m, R-165.573)", () => {
+  const W = 1280, FLOOR = 1481;
+  /** every two pieces of one floor the lay holds as two: flush (end meets start within 1 px), one top, one kind, a catch among them */
+  const seams = (ps: readonly Platform[], cs: ReadonlyArray<{ x: number; y: number; w: number; into?: number[] }>) => {
+    const wood = [...held(ps, cs).map((p) => ({ x: p.x, y: p.y, w: p.width, h: p.height, k: JSON.stringify([p.type, p.style ?? 'branch', p.creak]), c: false })), ...cs.map((c) => ({ ...c, h: 24, k: JSON.stringify(['solid', 'branch', undefined]), c: true }))];
+    return wood.flatMap((a) => wood.filter((b) => b !== a && (a.c || b.c) && Math.abs(a.x + a.w - b.x) <= 1 && a.y === b.y && a.h === b.h && a.k === b.k).map((b) => `${a.x}-${a.x + a.w} | ${b.x}-${b.x + b.w} at y ${a.y}`));
+  };
+  /** the seams at the trim's own cut, x (a seam the lay made flush on purpose, the no-slot rule's, is not the trim's) */
+  const cutAt = (ls: string[], x: number) => ls.filter((l) => l.includes(`-${x} | ${x}-`));
+  // 1. ENG-CATCH-b's toy: the mend's catch 536-716 is trimmed off the storey 136-554 at the storey's end: the remnant 554-716 met it there
+  const vine = { id: 1, x: 554, topY: 1256, bottomY: FLOOR, swaySpeed: 1, swayPhase: 0, vineType: 'tree_climb' } as Vine;
+  const b1 = [solid(650, 1000, 269, 1), solid(136, 1256, 418, 2), solid(0, FLOOR, W, 3)];
+  const c1 = towerCatches('down', b1, [vine], FLOOR, W);
+  assert.deepEqual(cutAt(seams(b1, c1), 554), [], `the trim leaves no seam with the storey it was trimmed off: ${JSON.stringify(c1)}`);
+  assert.ok(c1.some((c) => c.y === 1256 && c.x === 136 && c.x + c.w >= 626), `the storey and the catch are one piece, under the shelf's fall line: ${JSON.stringify(c1)}`);
+  // 2. the 60 px gap: the remnant 470-530 met 530-830 at the trim's end
+  const b2 = [solid(524, 1000, 400, 1), solid(200, 1200, 270, 2), solid(530, 1200, 300, 3), solid(0, FLOOR, W, 4)];
+  const c2 = towerCatches('down', b2, [], FLOOR, W);
+  assert.deepEqual(cutAt(seams(b2, c2), 530), [], `the trim leaves no seam at 530: ${JSON.stringify(c2)}`);
+  // 3. the same, the piece it is trimmed off a creaking limb (another kind): never merged (the limb would grow), its seam named
+  const b3 = [solid(524, 1000, 400, 1), solid(200, 1200, 270, 2), { ...solid(530, 1200, 300, 3), creak: 1.5 } as Platform, solid(0, FLOOR, W, 4)];
+  const c3 = towerCatches('down', b3, [], FLOOR, W);
+  assert.ok(c3.every((c) => !c.into?.length), `nothing is merged into a creaking limb: ${JSON.stringify(c3)}`);
+  assert.ok(trimSeams.some((l) => /^seam: the trim's 470-530 meets 530-830 at y 1200: another kind$/.test(l)), `its seam is named: ${JSON.stringify(trimSeams)}`);
+});
+
+
+test("A MERGE IS LAID LIKE ANY CATCH: the trim's seam is merged only where the merged catch passes every check the lay runs on a catch; a merge across a climb vine's top at the seam would make a roof over it, so the seam stays, named by the invariant it fails (draft 3-1 adult Normal roll 1: 542-964 @6946 over the vine at x 848, darkBots, ENG-CATCH-n, R-165.573)", () => {
+  const W = 1280, FLOOR = 1481;
+  // ENG-CATCH-b's toy (the storey 136-554 at y 1256, the climb vine's top at its end, x 554) with a shelf 470-550 at y 1130: 126 px over
+  // the vine's top. As laid, the vine stands off the storey's face (climbX: 580) and the shelf is out of its climb-off; merged with the
+  // trim's remnant 554-716 the storey runs on past the vine, no face is left there, the vine stands at 554 and the shelf lies in its room
+  const vine = { id: 1, x: 554, topY: 1256, bottomY: FLOOR, swaySpeed: 1, swayPhase: 0, vineType: 'tree_climb' } as Vine;
+  const b = [solid(650, 1000, 269, 1), solid(136, 1256, 418, 2), solid(470, 1130, 80, 5), solid(0, FLOOR, W, 3)];
+  const c = towerCatches('down', b, [vine], FLOOR, W);
+  assert.ok(c.every((k) => !k.into?.length), `nothing is merged into the storey across the vine's top: ${JSON.stringify(c)}`);
+  assert.ok(c.some((k) => k.x === 554 && k.y === 1256 && k.x + k.w >= 626), `the trim's catch is laid at the storey's height, under the shelf's fall line: ${JSON.stringify(c)}`);
+  assert.ok(trimSeams.some((l) => l.startsWith("seam: the trim's 136-554 | 554-716 at y 1256: merged 136-716 fails the down invariant (tower: a roof over a vine's top: wood at x 470-550, y 1130")), `the seam is named by the invariant the merge fails: ${JSON.stringify(trimSeams)}`);
+  const lay = [...held(b, c), ...c.map((k, i) => solid(k.x, k.y, k.w, -1 - i))];
+  assert.deepEqual(downInvariant(lay, [vine], [], FLOOR, W).map((m) => m.line), [], 'the lay as the stage holds it keeps the down invariant');
+  // and a merge that passes every check is still made (the same toy without the shelf: box 8's toy 1)
+  const b0 = b.filter((p) => p.id !== 5);
+  assert.ok(towerCatches('down', b0, [vine], FLOOR, W).some((k) => k.x === 136 && k.y === 1256 && k.into?.includes(2)), 'with nothing over the vine, the storey and the catch are one piece');
 });
