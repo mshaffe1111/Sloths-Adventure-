@@ -1,0 +1,8 @@
+3-1 normal seed 1: dark rims 106, sleeping-light stops 67, glowStops typical 58.0 s fast 59.0 s; modelled {"typical":164.7,"fast":149.5}
+3-1 normal seed 2: dark rims 115, sleeping-light stops 79, glowStops typical 66.7 s fast 67.9 s; modelled {"typical":187.7,"fast":170.5}
+3-1 normal seed 3: dark rims 116, sleeping-light stops 73, glowStops typical 62.3 s fast 63.3 s; modelled {"typical":170.8,"fast":155.4}
+3-1 normal seed 4: dark rims 113, sleeping-light stops 67, glowStops typical 56.3 s fast 57.3 s; modelled {"typical":172.4,"fast":155.5}
+3-1 easy seed 1: dark rims 107, sleeping-light stops 71, glowStops typical 62.2 s fast 63.3 s; modelled {"typical":174.3,"fast":158.2}
+3-1 easy seed 2: dark rims 116, sleeping-light stops 81, glowStops typical 70.0 s fast 71.2 s; modelled {"typical":190.5,"fast":173.2}
+3-1 easy seed 3: dark rims 118, sleeping-light stops 88, glowStops typical 75.2 s fast 76.5 s; modelled {"typical":200.5,"fast":182.4}
+3-1 easy seed 4: dark rims 121, sleeping-light stops 82, glowStops typical 70.4 s fast 71.6 s; modelled {"typical":196,"fast":177.5}
