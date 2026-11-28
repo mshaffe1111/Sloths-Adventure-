@@ -3,11 +3,15 @@
 ## EXACT NEXT STEP (stamped Sat 11-28 2:27 PM ET by `TZ=America/New_York date`; box 2's hand-over)
 Branch t-eng-darkw-wip (safe-keep, never t-eng-w3 until the lead rules). NOT frozen. The lead's rulings: FREEZE the words + R-165.598 +
 the dark's toy harness as ONE head; R-165.597 (the bot) after it lands. Items 1 and 2 DONE; item 3 (harness) BUILT and proved, NOT wired.
-1. Re-point the kit's 17 FIXTURE tests in dark.test.ts at the toy: `test(name, () => onDarkToy(async () => {...}))`, pins unchanged.
-   Take them BY NAME from a dark.test run on a kit-merged scratch tree (HEAD + `git merge --no-commit origin/t-kit-w3a`, merged clean at
-   box 2): the kit's ordinals (dark 12..46) do not map: dark.test has 21 top-level tests here, 20 on t-kit-w3a. Leave the 4 verdicts
-   (the kit's dark 2, 4, 11, 16) and darkBots on the real draft. Prove: whole dark.test + darkBots.test green on the head AND on the
-   kit-merged tree except the kit's 7 (named to the lead for the kit).
+1. Re-point the kit's 17 FIXTURE tests at the toy: \`test(name, () => onDarkToy(async () => {...}))\`, pins unchanged. They span BOTH
+   files (the kit's "dark N" are TAP ordinals across dark.test + darkBots.test; the lead's mapping and rule, box 2): dark.test :332 (the
+   hop-rim SHAPE toy), :340 (Normal r3 x442), :427 (r22 piece 106); darkBots :37 (r4 hop rim 808,5980), :163 (r33 Easy mid-way trunk),
+   :196 (x556), :282/:304/:311/:316 (r15 lip and its plants), :400/:410 (r22 catch x833), :479 (r19 dip), :506 (r2 dip), + the plants
+   that no longer bite. CONFIRM each by its RED name on a fresh kit-merged tree at t-kit-w3a's NEWEST tip (7173810d at box 2; box 2's
+   tree was e80ca0aa): HEAD + \`git merge --no-commit\`. STAY on the real draft: dark :42 ('drops lie in the dark (2 stretches)'), :120
+   (flags in the dark), :281 (Easy r30 step-off), :381 (deepDrop 470 px), darkBots 'went over dark rims in his first minute' (3 cases).
+   Rule: a red naming a pinned roll/x/y/piece that is gone is fixture; a verdict breach on a real roll stays. Prove: both whole files
+   green on the head AND, on the kit-merged tree, only the stay-list red.
 2. lockall --check (key-set diff) and castBots 3-1 x40 vs box 1's base rows (see Box 2 runs below); expected unchanged: the bots read no
    words, the hints removed are the hand-built 3-1/3-2's (the draft lifts them), darkHarness is test-only.
 3. Pre-freeze (D168): `git ls-remote origin t-eng-w3` (dcccd1641 at box 2: already merged), merge a new tip by hash; tsc;
@@ -49,7 +53,6 @@ the kit-merged tree (HEAD 5bfbc051 + t-kit-w3a e80ca0aa). Verdicts below when th
    to a toy, not re-recorded).
 ## Unresolved: the 17 not re-pointed; lock, castBots, kit-tree dark run: see runs; freeze, tails, landing; R-165.597. engine-core.md not
    rewritten (with R-165.597).
-
 ## Box 1 (condensed; full text at 6084adca)
 - The words: ZONE_LINE.darkStill = "Too dark? Stand still. The glowworms will wake." (3.dark.fallback); FIRST_OF -> 'dark'; eng.glow.woke
   removed (39512843f). zoneLine never after the stage's teach played (8475ed985). R-165.598: RimWatch judges by the light he comes down
