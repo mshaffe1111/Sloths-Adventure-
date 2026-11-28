@@ -1,48 +1,50 @@
-# ENG-THORN (R-165.604): box 5 (ENG-THORN-e), at the line 5:18 PM Sat 11/28 by `date`; head 3b1e4146a (src) = t-eng-thorn-d-fix b8b8c4256 + the hurt-line fix
-**EXACT NEXT STEP (at the line):** (1) the gates on the FROZEN head 3b1e4146a (chattr'd scratch tree), all started 5:16 PM, RUNNING: the
-3 suite shards, tsc + generalitycheck + the CI tool line (gates.yml:157, CI=1 FORCE_COLOR=1, pipefail) + tierBots, and the full lock
-(lockall --layouts 16, recorded on t-eng-w3 47b7953e, checked on the head). Wait for each; paste its counts line here. 0 fail wanted
-(chaseBots.test.ts:110 is the named # TODO; mixer/support.test.ts:27 the one named inherited red if it shows; anything else is traced
-alone on 47b7953e and 1d0dd578). (2) All green: FREEZE (a) = 3b1e4146a (this REPORT is reference only after it) -> '@parent'. (3) Land on
-the lead's relay (merge t-eng-w3's then-tip by hash, re-check, ff t-eng-w3, ls-remote equal). (4) (b) on a NEW branch from the frozen head
-(plan under Unresolved). Box 4's REPORT: `git show 1d0dd578:reference/qa-reports/ENG-THORN/REPORT.md`.
-## Box 5 done-items
-1. **Merge by hash (step 3):** t-eng-w3 47b7953e (ls-remote first) into box 4's head 1d0dd578 = e94009cec (no file changed both sides:
-   theirs dotTips/engine/dark/darkBots/darkHarness/playerText/protoStage/firsttimer, ours pipeline/tower/verdicts/w3/hurtBeds/protoArt/w1Pits).
-   Then the lead's input: t-eng-thorn-d-fix b8b8c4256 (e94009cec + box 4's comment-only fix for hurtFloor.test.ts:334's grep; checked:
-   no non-comment line changed) taken as a fast-forward; the fix cherry-picked on top: 3b1e4146a.
-2. **THE HURT LINE IS AT THE BED (a red in (a), found pre-freeze; engine, general, rule 22).** engine.ts:2954 (base) read the hurt line as
-   `p.x in zone && p.y >= z.y - 1`, no depth: a half-column. A mid-tower bed has storeys under it in its x range (probe: 47-67 standable
-   pieces under each toy bed, 6/6 rolls). Real engine, 30 fps, toy seed 1 Normal: stood on the storey 669 px under the bed: 15 hearts
-   lost in 0.5 s (hp 5 -> 1); Easy: set back with the hurt sound and blink every frame, on safe ground. **Fix:** engine.ts
-   HURT_LINE_DEPTH = ceil(PHYS.maxFall x SIM_DTS[0]) = 32 px (one sim step's full-speed fall): the line fires within it under z.y, never
-   lower. **The check** (src/game/gen2/worlds/w3HurtLine.test.ts, the real engine on the thorn toy row, seeds 1-3 x both settings):
-   (i) stood on a storey under the bed, 0.5 s: hp, hearts lost and his spot unchanged; (ii) both ways, the lead's add: from the storey
-   above, dropped onto the bed: Normal takes exactly one heart; Easy's moss sets him back, no heart. **Planted RED** on e94009cec (the
-   test, engine.ts at base): "normal 1: stood on the storey at y 1944 (669 px under the bed x 760..846 y 1275), 0.5 s later: [hp 1,
-   lost 15] vs [5, 0]". GREEN on the fix: 1/1 pass, 0 fail (63 s). engine.ts gains 0 'thorn' lines (hurtFloor.test.ts:334's grep).
-3. **Shipped stages (D170):** World 1 is the only shipped world with hurt floors (w1Arc12/15/16; w3 is a draft). Every 1-1..1-9 build the
-   game makes, seeds 1-3 x both settings (54 builds, 267 hurt zones): 0 zones with any piece more than 40 px under them in their x. So the
-   fix changes no shipped stage's play; no castBots run owed. The lock (layouts) at (1) above.
-4. **Runs so far:** tsc 0 and generalitycheck PASS (26 literals, 26 known) on e94009cec; on 3b1e4146a at (1). Superseded, stopped when the
-   head moved (counts at the stop, 0 fail each): box 4's suite on 1d0dd578: shards 425 / 377 / 270 ok, 0 not ok; the CI tool line on
-   1d0dd578: 311 ok, 1 not ok = chaseBots.test.ts:110 # TODO (measured 1 of 3, the named todo); the 98d5b89c9 runs (no b8b8 fix).
+# ENG-THORN (R-165.604): box 6 (ENG-THORN-f), at the line 5:41 PM Sat 11/28 by `date`; (a) candidate 3b1e4146a, (b) WIP t-eng-thorn-b 4957ff94a
+**EXACT NEXT STEP (at the line):** (1) Box 5's runs died with its container, so all of (a)'s gates were RE-RUN from 5:23 PM on a frozen worktree
+of 3b1e4146a (git status clean, HEAD checked): the 3 suite shards (RUNNING; 0 fail so far: 425 / 380 / 375 ok at 5:41), tierBots (RUNNING),
+the lock: recorded on t-eng-w3 47b7953e (`--out lock-base.json`, RUNNING, slow: at 2-3) and on the head (`--out lock-head.json`, RUNNING, at
+6-2). They are compared byte for byte (stronger than `--check`: any changed part changes a byte); any difference -> `--check lock-base.json`
+on the head to name the stage and part. Wait for each; paste its counts line. (2) All green: FREEZE (a) = 3b1e4146a -> '@parent'. If
+t-eng-w3 moved past 47b7953e (ls-remote first), merge the landed hash first and re-run the D168 set. (3) Land on the lead's relay. (4) (b): see
+Unresolved; its branch t-eng-thorn-b is cut from 3b1e4146a (if (a) changes, rebase it onto the frozen head).
+## Box 6 done-items
+1. **(a)'s gates, counted (0 fail so far):** tsc EXIT 0; generalitycheck PASS (68 engine files, 26 literals, 26 known); the CI tool line
+   (gates.yml:157, CI=1 FORCE_COLOR=1, pipefail): `# tests 355 # pass 354 # fail 0 # todo 1` EXIT 0 (the todo: chaseBots.test.ts:110, the named
+   one, "measured 1 of 3"). Shards, tierBots, lock: RUNNING (step 1). t-eng-w3 = 47b7953e at 5:22 PM (ls-remote), unmoved.
+2. **(b) THE HURT SHELF, laid (t-eng-thorn-b 1f15b1e66):** the approved PlaceRule field, types.ts: `over` gains optional `hurt`, one comment
+   line. pipeline.ts: an `over` piece marked hurt keeps its own shelf look and takes box 4's base shape (pit 'hurt', the bed's art where the
+   world has no pit painter, Easy its 'easy' look, a HURT_BASE_LIP lip either side where nothing solid stands, the zone end to end with its top
+   as the hurt line; Easy soft). No caller sets it, so no existing stage can move (the lock run on (b) still OWED). **Planted RED** on
+   3b1e4146a, w3HurtShelf.test.ts: "normal 1: the toy's hurt shelf was laid with no bed or no zone at its top". **GREEN** 1/1 (50 s): Normal
+   and Easy x seeds 1-3, bed + zone + art + lips, and on the real engine dropped onto it Normal takes exactly one heart, Easy sets him back with none.
+   hurtFloor.test.ts:334's /thorn/i grep: pipeline.ts still 0 (my first comment said ENG-THORN; caught, renamed R-165.604 (b)).
+3. **(b) the verdict (4957ff94a):** under the lead's ruling (a) (verdicts.ts:182: "coming down a storey is the route"): tower.ts towerDescents
+   marks a descent whose first catch is a hurt piece (`hurt`); verdicts.ts mustTakeVerdicts refuses one no drop's record judges (a hollow's
+   own lip stays the drop's to judge), both settings. **Planted RED** without the verdict: "drop.hurt-must-take: the planted roll is accepted";
+   **GREEN** verdicts.test.ts `# tests 35 # pass 35 # fail 0`. It runs on 3-1: the tower pass calls mustTakeVerdicts on every down column
+   (pipeline.ts:4864); st.gen2.verdicts lists it notJudged only because that record gates 1-1 (pipeline.ts:4828). Traced, not an (a) gap.
+   tsc EXIT 0 on (b).
 ## Polish check
-No drawing changed (engine.ts's hurt line only; hurtBeds/protoArt untouched since box 4's sheet the lead passed). Nothing to shoot (rule 29:
-the stills wait for (b)'s green head).
+None yet, by rule 29: no stills until (b)'s head is green. Probe (scratch): on all 6 toy rolls the shelf sits UNDER a storey that covers its
+whole x (e.g. Normal 1: bed 627..781 @1485 under 598..944 @1305), so no walk-off reaches it and the engine check reaches it only by `fly`. The
+toy proves the laying and the engine, NOT a real wrong-drop layout. Not shown to anyone; fixed next box (Unresolved 1).
 ## Pushback
-1. Step 1 as written (box 4's shards on 1d0dd578, then a D168 set on the merge): both replaced by the full suite on the head that is frozen,
-   because (a) itself changed (the fix); the base runs are kept for tracing any red alone. 2. The lead's Easy-moss look call (box 4) stands.
+1. **"Must-take" for a shelf (the lead rules).** Under ruling (a) EVERY tower descent is the route, so the twin refuses any walk-off that lands
+   on a hurt shelf: a thorn shelf can only be met by a JUMP (a wrong jump across the shaft), never by stepping off the wrong end. 3-1.md :30
+   ("a thorn bed under a dark shelf", "a wrong drop") reads as a walk-off. Options: (i) keep (a)'s ruling for shelves (built now, provably
+   no set-back loop); the 3-1 builder lays thorn shelves across the shaft's jumps; (ii) narrow must-take to the route's own descents, which
+   needs the route order in the verdict and a loop proof (after the set-back, a safe way on off the same storey). I recommend (i): it is
+   sound today and (ii) is a new rule shape the Designer should spec first.
 ## Unresolved
-Gates on 3b1e4146a, FREEZE, landing: RUNNING / NOT done (EXACT NEXT STEP). (b) NOT started: the box went to (a)'s red. (b)'s plan: a shaft
-shelf place marked hurt in a W3_DOWN section (a shelf off the route carrying the bed: pit 'hurt', the world's shelf look, its lips, its
-zone, Easy moss), red toy first on the thorn toy row; its verdict = drop.hurt-must-take's twin: a shelf any towerDescents fall line lands
-on (y1 = its top) is never a hurt shelf (mustTakeVerdicts reads descents; tower.ts:300 skips hurt pieces as a take-off). Needs a PlaceRule
-field (types.ts, the Architect's): ask the lead before. R-165.609 not sent.
-## Lessons applied: D168 (merge-set named), D170 (shipped stages checked: none moves), D59 (gates past the line waited for), D62 (built
-setting asserted from the zone), D57 (queue read at push), rule 22 (engine, every world), rule 29, law 22 (no test or rule changed to pass).
-## Learned: a build-side check (zones, verdicts, NO BED FLOATS) cannot see an engine rule's shape: a hazard laid somewhere new gets a
-RealPlay stand next to, under and on it. A toy row in RealPlay: ready the draft BEFORE importing listed.ts / realPlay.ts (else 'pool spent').
-The set-back spot wants a piece 60 px wide: a bed's 40 px lips never are one.
-## Method update (level.md / STAGE-RULES §4, proposed): "a hurt line hurts only at the bed: no ground under a bed in its x is hurt" with
-w3HurtLine.test.ts as its check. Turnover: engine-core.md at task end (ENG-THORN continues).
+1. (b)'s REAL toy: a shelf a wrong JUMP meets (not tucked under a storey) on the thorn toy row; plus a shelf under a walk-off, which must be
+   REFUSED by the build ("tower: ... the hurt shelf ..."): that is the verdict's planted red on a real stage. 2. (b)'s lock (layouts 16 vs the
+   frozen (a)), its 3 shards and the CI tool line. 3. Stills at phone size, upright and sideways, Normal and Easy (shoot.mjs), judged first.
+   4. Freeze (b) -> '@parent'. 5. Turnover engine-core.md at task end (ENG-THORN continues).
+## Learned
+A test that only `fly`s onto a hazard proves the engine, not the layout: probe how a real player reaches the piece (which descents and jumps
+land on it) before calling the toy real. A gate run in another member's container is gone when that container is: freeze only on counts
+pasted in this branch (or re-run).
+## Method update (proposed, level.md / gates.md)
+"A hazard toy is placed where the route's own moves (walk-off, jump) meet it, and the test reads that move, never only a teleport."
+## Lessons applied: D59 (gates waited for past the line, none left behind), D168 (the merge set re-run on the head that is frozen), D170,
+D36 (own worktrees; status names the branch), D57, rule 22 / law 22 (no test or rule changed to pass: the verdict test's x moved off the
+default roll's drop, a placement, not a check), rule 29 (no stills on a red head), D52 (cites re-grepped last).
