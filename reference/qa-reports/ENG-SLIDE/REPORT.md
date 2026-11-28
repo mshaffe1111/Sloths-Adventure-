@@ -26,6 +26,11 @@ t-eng-slide's code head is 44e0bbbdb (frozen: the tails TAIL-SLIDE-a/-b run its 
    traced; the lock if dark.ts reaches the lay (say whether it does). DEADLINE: A+B not frozen when the second E1 box after box 2
    starts -> freeze ZONE_LINE ALONE and land it (3-1 READY tonight needs the words); A+B follow. Pre-freeze, freeze, hash to the
    lead for tails, land on t-eng-w3.
+   Box 2's prep for "the lock if dark.ts reaches the lay": on 44e0bbbdb the lay imports from dark.ts only DARK_EMIT, the props,
+   darkEnds (w3.ts:27, w6Swing.ts:19, rootHarness.ts:10), glowFlags and rootPatches (pipeline.ts:58), and neither of those two reads
+   darkRims or landingOf; RimWatch, litAhead and lightLitAt are read by tools/inspect/firsttimer.ts and the dark tests only. So a B
+   fix inside RimWatch/litAhead does not reach the lay (no lock move; still run lockall to prove it); one in darkRims/landingOf would.
+   Landing dry run: `git merge-base --is-ancestor 4f49571e0 44e0bbbdb` true; `git diff --stat 44e0bbbdb HEAD -- src tools` empty.
 
 ## Box 2 (ENG-SLIDE-b): 3-1's two unlit rows traced (read-only, frozen worktree at 44e0bbbdb; both reproduce, unlit 1 each)
 Scripts and outputs in proof/: traceUnlit.mts, landUnlit.mts, nodouble.mts; trace-, land-middleE13/N30-44e0bbbdb.txt, nodouble-middleE13.
