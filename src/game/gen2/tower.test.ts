@@ -18,6 +18,7 @@ import { cfg as runCfg, kit as runKit } from './toyWorld.ts';
 import { ARC_CODE, arcKit, gateKit, hopsUp, towerCfg, upKit, upManifest } from './toyTower.ts';
 import { fallSeconds, flagFurther, gapCatchY, LEAP, leaps, localExtent, HANG, offEnd, openEnds, walledEnd, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, stopVines, towerHandOns, towerVineCuts, towerFlags, towerGates, towerSkips, towerVaults, vertical, towerLids, ROOF, overlapRefused, downInvariant, TowerRefusal, trimSeams } from './tower.ts';
 import { climbX, CLIMB_CLEAR, VAULT_GAP } from '../vineTop.ts';
+import { Landings, LAND_IN } from './landings.ts';
 import type { Gen2Stage } from './types.ts';
 
 const ID = '5-93';
@@ -328,6 +329,102 @@ test('towerCatches going down never roofs a bounce piece: his head room over it,
     assert.ok(cs.some((c) => c.x <= 800 && c.x + c.w >= 800 && c.y < cap.y), `cap ${capY}: the shelf's open end is still caught over the cap`);
     const laid = [shelf, cap, under, floor, ...cs.map((c, k) => solid(c.x, c.y, c.w, 200 + k))];
     assert.deepEqual(towerFalls('down', laid, FLOOR, W), [], `cap ${capY}: every end is caught`);
+  }
+});
+
+test('towerCatches going down, where every catch height under an end lies in a bounce\'s throw column, lays the catch beside the column: a plain walk-off lands on it with margin, his head room and the throw kept (ENG-ROOF (b), R-165.594)', () => {
+  // (ENG-ROOF box 2, class B: 11 of 12 refused 3-1 kit ends sit 293-350 px over a bounce whose column overlaps them. Under such an end
+  //  a catch needs his head room under the shelf (HEAD, 84) and the throw over the cap (rise + HEAD, 265): at 328 no height fits, the
+  //  end's fall line (x 804) lies in the column (752-866), and the lay refused the roll (TowerRefusal; on dcccd164 every even gap 302-348
+  //  refuses, 300 and 350 lay). Box 1's shelf, cap and the shelf the cap sits on, the cap 302, 328 and 348 px under the shelf)
+  const W = 1280, FLOOR = 3000, bodyW = 44, HEAD = 84;
+  const rise = (PHYS.bounceV * PHYS.bounceV) / (2 * PHYS.gravUp);
+  for (const gap of [302, 328, 348]) {
+    const capY = 214 + gap;
+    const shelf = solid(828, 214, 382, 1), cap = { id: 2, x: 774, y: capY, width: 70, height: 24, type: 'bouncy' } as Platform;
+    const under = solid(716, capY + 30, 295, 3), floor = solid(0, FLOOR, W, 9);
+    const col = { x0: cap.x - bodyW / 2, x1: cap.x + cap.width + bodyW / 2 };
+    let cs: ReturnType<typeof towerCatches> = [];
+    assert.doesNotThrow(() => { cs = towerCatches('down', [shelf, cap, under, floor], [], FLOOR, W); }, `gap ${gap}: the lay refuses the roll`);
+    for (const c of cs.filter((c) => c.x < col.x1 && c.x + c.w > col.x0 && c.y < cap.y - 1)) {
+      assert.ok(cap.y - c.y >= rise + HEAD, `gap ${gap}: the catch at x ${c.x}-${c.x + c.w}, y ${c.y} lies ${cap.y - c.y} px over the cap, inside the throw (${Math.round(rise + HEAD)} px)`);
+    }
+    // (the lay as the stage holds it: a piece a catch was merged with, Catch.into, is that catch)
+    const laid = cs.map((c, k) => solid(c.x, c.y, c.w, 200 + k));
+    const pieces = [...[shelf, cap, under, floor].filter((p) => !cs.some((c) => c.into?.includes(p.id))), ...laid];
+    for (const p of laid) {
+      const over = pieces.filter((q) => q !== p && q.x < p.x + p.width && q.x + q.width > p.x && Math.abs(q.y - p.y) > 1 && Math.abs(q.y - p.y) < HEAD);
+      assert.deepEqual(over.map((q) => `${q.x}-${q.x + q.width}@${q.y}`), [], `gap ${gap}: the catch at x ${p.x}-${p.x + p.width}, y ${p.y} leaves him no head room`);
+    }
+    assert.deepEqual(towerFalls('down', pieces, FLOOR, W), [], `gap ${gap}: every end is caught`);
+    // (the way off the shelf's open end: the run of wood at its height he walks along, run on or not, and off its left end at full
+    //  speed the FIRST wood he lands on is a catch beside the column, his middle LAND_IN inside its ends (landings.ts, D46), both settings)
+    let S = pieces.find((p) => p.type === 'solid' && Math.abs(p.y - shelf.y) <= 1 && p.x <= shelf.x && p.x + p.width >= shelf.x)!;
+    for (let q; (q = pieces.find((r) => r !== S && Math.abs(r.y - S.y) <= 1 && Math.abs(r.x + r.width - S.x) <= 1)); ) S = q;
+    for (const setting of ['easy', 'normal'] as const) {
+      const w = new Landings(pieces, setting).walk(S)[1];
+      const T = w.piece;
+      assert.ok(T && T !== cap && T.type === 'solid', `gap ${gap}, ${setting}: the walk off x ${S.x} lands first on ${T ? `${T.type} x ${T.x}-${T.x + T.width}, y ${T.y}` : 'nothing'}`);
+      assert.ok(T.x + T.width <= col.x0 || T.x >= col.x1 || T.y > cap.y, `gap ${gap}, ${setting}: the catch x ${T.x}-${T.x + T.width}, y ${T.y} lies in the throw column ${col.x0}-${col.x1} over the cap`);
+      assert.ok(w.mid >= T.x + LAND_IN.px && w.mid <= T.x + T.width - LAND_IN.px, `gap ${gap}, ${setting}: the walk off lands his middle at x ${Math.round(w.mid)}, under ${LAND_IN.px} px inside x ${T.x}-${T.x + T.width}`);
+      assert.ok(T.y - S.y >= HEAD && T.y - S.y <= TOWER.see, `gap ${gap}, ${setting}: the catch lies ${T.y - S.y} px under the shelf (his head room ${HEAD}, in view ${TOWER.see})`);
+    }
+  }
+});
+
+test('towerCatches going down runs an end on past a bounce\'s throw column onto sound wood in view, with no bough, where a full-speed walk-off lands on that wood with margin (ENG-ROOF (b), drafted 3-1 normal 7)', () => {
+  // (the kit's normal 7, y less 2,731: the end 450-669 at y 214, its fall line x 693 20 px past the cap's column 559-673; the wood
+  //  712-890 131 px under it lies 19 px beyond the fall line, so every bough under the end lay in the throw and the roll was refused
+  //  for a 380 px drop on dcccd164)
+  const W = 1280, FLOOR = 3000;
+  const end = solid(450, 214, 219, 1), cap = { id: 2, x: 581, y: 564, width: 70, height: 24, type: 'bouncy' } as Platform;
+  const wood = solid(712, 345, 178, 3), capWood = solid(543, 594, 217, 4), floor = solid(0, FLOOR, W, 9);
+  let cs: ReturnType<typeof towerCatches> = [];
+  assert.doesNotThrow(() => { cs = towerCatches('down', [end, cap, wood, capWood, floor], [], FLOOR, W); }, 'the lay refuses the roll');
+  const run = cs.find((c) => c.y === end.y && c.into?.includes(end.id));
+  assert.ok(run && run.x <= end.x && run.x + run.w > end.x + end.width, `the end is run on, as one piece: ${JSON.stringify(cs.filter((c) => c.y === end.y))}`);
+  const pieces = [...[end, cap, wood, capWood, floor].filter((p) => !cs.some((c) => c.into?.includes(p.id))), ...cs.map((c, k) => solid(c.x, c.y, c.w, 200 + k))];
+  assert.deepEqual(towerFalls('down', pieces, FLOOR, W), [], 'every end is caught');
+  const S = pieces.find((p) => p.y === end.y && p.x === run!.x)!;
+  for (const setting of ['easy', 'normal'] as const) {
+    const w = new Landings(pieces, setting).walk(S)[0];
+    assert.ok(w.piece && w.piece.x === wood.x && w.piece.y === wood.y, `${setting}: the walk off x ${S.x + S.width} lands first on ${w.piece ? `x ${w.piece.x}-${w.piece.x + w.piece.width}, y ${w.piece.y}` : 'nothing'}`);
+    assert.ok(w.mid >= wood.x + LAND_IN.px && w.mid <= wood.x + wood.width - LAND_IN.px, `${setting}: his middle lands at x ${Math.round(w.mid)}, under ${LAND_IN.px} px inside the wood`);
+  }
+});
+
+test('towerCatches going down runs a catch on at its own height onto sound wood its fall line falls short of, no bounce near: a full-speed walk-off lands on that wood with margin, its step-off fall line inside it (ENG-ROOF (A), the kit\'s 3-1 Easy 11 and 19)', () => {
+  // (the kit's 3-1 at e80ca0aa with (b), Easy's lay of roll 0, the tower's own input in y 3790-4700 (box 4's dump), a floor under it: the
+  //  shelf's left end is caught by a catch x 31-211 at y 4150 (19: 33-213 at 4109), whose right end's fall line x 235 (237) falls 19 px
+  //  (27) short of the wood x 254-518 216 px under it, a climb vine's top at that wood's end, so no bridge (it starts a hop past the vine)
+  //  and no bough (his head room under the wood beside it); refused for a 497 (498) px blind drop on dcccd164 and on (b))
+  const vine = (id: number, x: number, topY: number, bottomY: number): Vine => ({ id, x, topY, bottomY, swaySpeed: 1.1, swayPhase: 0, vineType: 'tree_climb' }) as Vine;
+  const bouncy = (x: number, y: number, id: number): Platform => ({ id, x, y, width: 70, height: 24, type: 'bouncy' }) as Platform;
+  const W = 1280, FLOOR = 4900;
+  const toys = [
+    { seed: 11, endY: 4150, wood: solid(254, 4366, 264, 30), ps: [solid(145, 3863, 342, 20), bouncy(346, 3833, 21), solid(683, 3835, 309, 23), solid(992, 3835, 218, 24), solid(1126, 4144, 130, 25), solid(954, 4264, 172, 26), solid(695, 4392, 259, 27), bouncy(744, 4362, 28), solid(518, 4216, 177, 29), solid(208, 4647, 383, 31)], vs: [vine(10, 1210, 3835, 4144), vine(11, 254, 4366, 4647)] },
+    { seed: 19, endY: 4109, wood: solid(264, 4326, 269, 34), ps: [solid(147, 3822, 344, 24), bouncy(350, 3792, 25), solid(681, 3794, 313, 27), solid(994, 3794, 216, 28), solid(1136, 4103, 120, 29), solid(967, 4223, 169, 30), solid(708, 4351, 259, 31), bouncy(757, 4321, 32), solid(533, 4176, 175, 33), solid(218, 4607, 345, 35)], vs: [vine(8, 1210, 3794, 4103), vine(9, 264, 4326, 4607)] },
+  ];
+  for (const { seed, endY, wood, ps, vs } of toys.filter((t) => !process.env.TOY || String(t.seed) === process.env.TOY)) {
+    const input = [...ps, wood, solid(0, FLOOR, W, 999)];
+    let cs: ReturnType<typeof towerCatches> = [];
+    assert.doesNotThrow(() => { cs = towerCatches('down', input, vs, FLOOR, W); }, `Easy ${seed}: the lay refuses the roll`);
+    const pieces = [...input.filter((p) => !cs.some((c) => c.into?.includes(p.id))), ...cs.map((c, k) => solid(c.x, c.y, c.w, 200 + k))];
+    assert.deepEqual(towerFalls('down', pieces, FLOOR, W), [], `Easy ${seed}: every end is caught`);
+    // (the run of wood at the catch's height, as laid: the catch with whatever was laid flush on past it, the run-on or a later bridge
+    //  over it (Easy 11: a bridge x 211-487 serving the end at x 397 took the run-on's place))
+    let S = pieces.find((p) => p.y === endY && p.x <= 40);
+    assert.ok(S, `Easy ${seed}: the catch at y ${endY}: ${JSON.stringify(cs.filter((c) => c.y === endY))}`);
+    for (let q; (q = pieces.find((r) => r !== S && Math.abs(r.y - S!.y) <= 1 && Math.abs(r.x - (S!.x + S!.width)) <= 1)); ) S = solid(S.x, S.y, q.x + q.width - S.x, S.id);
+    assert.ok(S.x + S.width > 211, `Easy ${seed}: the catch is run on: x ${S.x}-${S.x + S.width}`);
+    // (and a full-speed walk off its end lands FIRST on sound wood in view, his middle LAND_IN inside its ends, both settings (D46): no
+    //  piece laid after the run-on takes that landing on its lip (steals: Easy 11's bridge x 307-518 at y 4216 left his middle 15.9 px in)
+    const run = pieces.filter((p) => !(Math.abs(p.y - S!.y) <= 1 && p.x >= S!.x && p.x + p.width <= S!.x + S!.width)).concat([S]);
+    for (const setting of ['easy', 'normal'] as const) {
+      const w = new Landings(run, setting).walk(S)[0], T = w.piece;
+      assert.ok(T && T.type === 'solid' && T.y - S.y <= TOWER.see, `Easy ${seed}, ${setting}: the walk off x ${S.x + S.width} lands first on ${T ? `${T.type} x ${T.x}-${T.x + T.width}, y ${T.y}` : 'nothing'}`);
+      assert.ok(w.mid >= T.x + LAND_IN.px && w.mid <= T.x + T.width - LAND_IN.px, `Easy ${seed}, ${setting}: his middle lands at x ${Math.round(w.mid)}, under ${LAND_IN.px} px inside x ${T.x}-${T.x + T.width}`);
+    }
   }
 });
 

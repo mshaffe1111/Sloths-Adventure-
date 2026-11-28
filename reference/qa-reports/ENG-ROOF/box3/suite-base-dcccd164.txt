@@ -1,0 +1,10 @@
+start Sat Nov 28 14:00:25 EST 2026
+not ok 2124 - R-165.312: raw seed 1 keeps the roost boa on its roost (flag placer) # TODO R-165.312: the flag placer, an engine job after release 1
+not ok 3839 - 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded # TODO the engine's wall check has no bottom, so a boulder on a ledge is a wall on the floor below it, and walking there pushes it: the pool's log is never reached (the boulder fixer)
+# tests 4199
+# pass 4196
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 3
+exit 0 end Sat Nov 28 14:52:00 EST 2026

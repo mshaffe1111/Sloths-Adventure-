@@ -1,0 +1,1 @@
+t-eng-w3 own 3-1 draft, 4f49571e0 vs ba8f4b10, seeds 1-24 both settings, sha1 of platforms+vines+ropes+zones+enemies+checkpoints: same 48 of 48; moved: none; rerolled on base: 0, on cand: 0
