@@ -1,0 +1,51 @@
+// ENG-THORN (R-165.604): World 3 lays thorns the way 3-1 is designed (3-1.md :26 beat 4's gaps, :30 2 of 7 shaft shelves on Normal,
+// moss on Easy), painted with art World 3's catalogue row allows, by a pit painter keyed by the manifest's hurtFloor.art, never by a
+// world number. PLANTED RED (box 1, base dcccd1641): World 3's manifest has no hurtFloor (w3.ts w3Manifest), and the only thorn-bed
+// painter is World 1's, behind `stageWorld === 1` (protoArt.ts:1761,1766). Green once src/game/hurtBeds.ts and the row land.
+//   npx tsx --test src/game/gen2/worlds/w3Thorns.test.ts
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import '../../headlessDom.ts';
+import { w3Manifest } from './w3.ts';
+import { w1World } from './w1.ts';
+import { THORN_ROW } from './w1Arc12.ts';
+
+test("World 3's manifest has a hurt floor row: the thorns lesson, its own art family (never World 1's 'w1-thorn'), a clear start", () => {
+  const H = w3Manifest().hurtFloor;
+  assert.ok(H, "World 3 has no hurtFloor: a brick's uses:['thorns'] on 3-1 throws 'no hurtFloor row' (pipeline.ts:3006)");
+  assert.equal(H.lesson, 'thorns');
+  assert.notEqual(H.art, THORN_ROW.art, "World 3 borrowing World 1's art family paints World 1's soil and leaf bed in the grotto");
+  assert.ok(H.clearStart >= 1300, 'nothing hurts in the opening 1,300 px (STAGE-RULES :150)');
+  // (Easy: the same hollow, soft, with moss in place of thorns: 3-1.md :30 "Easy 0: moss")
+  assert.ok(w3Manifest().hurtLooks?.easy, "World 3 has no 'easy' hurt look for Easy's soft hollows");
+});
+
+test("a pit painter exists for EVERY hurt floor art a world names, keyed by the art family, each picture a file that ships", async () => {
+  const beds = await import('../../hurtBeds.ts').catch(() => undefined);
+  assert.ok(beds, 'src/game/hurtBeds.ts (the world-agnostic hurt-bed painter) does not exist');
+  const arts = [w1World().manifest.hurtFloor?.art ?? THORN_ROW.art, w3Manifest().hurtFloor?.art, w3Manifest().hurtLooks?.easy?.art].filter((a): a is string => !!a);
+  assert.ok(arts.length >= 3, `only ${arts.length} art families named`);
+  for (const art of arts) {
+    const set = beds.HURT_BEDS[art];
+    assert.ok(set, `no painter row for hurt floor art '${art}'`);
+    for (const url of set.files) assert.ok(existsSync(fileURLToPath(new URL(url, import.meta.url))), `${art}: ${url} is not a shipped file`);
+  }
+});
+
+test("the hurt-bed painter draws a World 3 hollow (a marked hurt piece between two banks) and draws nothing without one", async () => {
+  // (planted: remove the painter's draw and this goes red; the drawn pictures are counted on a recording context)
+  const beds = await import('../../hurtBeds.ts').catch(() => undefined);
+  assert.ok(beds, 'src/game/hurtBeds.ts does not exist');
+  const art = w3Manifest().hurtFloor!.art;
+  const bank = (x: number, w: number) => ({ x, y: 600, width: w, height: 260, type: 'block' as const, style: 'moss_stone' as const });
+  const floor = { ...bank(400, 120), y: 760, height: 90, pit: 'hurt' as const };
+  let drawn = 0;
+  const ctx = new Proxy({}, { get: (_t, k) => (k === 'drawImage' ? () => drawn++ : () => undefined) }) as unknown as CanvasRenderingContext2D;
+  beds.drawHurtBeds(ctx, [bank(0, 400), floor, bank(520, 400)] as never, { x0: 0, x1: 900 }, art, { forceReady: true });
+  assert.ok(drawn > 0, `World 3's hollow drew ${drawn} pictures`);
+  drawn = 0;
+  beds.drawHurtBeds(ctx, [bank(0, 400), bank(520, 400)] as never, { x0: 0, x1: 900 }, art, { forceReady: true });
+  assert.equal(drawn, 0, 'a bed drawn where no hollow is');
+});

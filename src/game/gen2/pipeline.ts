@@ -3012,6 +3012,10 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
           const fp = mk(x0, floor, x1 - x0, 'block', M.ground.bankH, 'moss_stone');
           fp.pit = 'hurt';
           if (look) fp.floorArt = look.art;
+          // (a world with no pit painter of its own (WorldManifest.pitPainter absent: World 3) names its hurt floor's art on the piece, so
+          // the world-agnostic painter (hurtBeds.ts) keys on it, never on a world number; Easy's soft hollow takes the world's 'easy' look
+          // when it names one (World 3's moss, 3-1.md :30). World 1's painter draws its own: its pieces are as they were)
+          else if (!M.pitPainter) fp.floorArt = (budget.difficulty === 'easy' ? M.hurtLooks?.easy ?? H : H).art;
           heartFalls.push({ x0, x1, y: floor, ...(budget.difficulty === 'easy' ? { soft: true } : {}) });
           placed.seam.push(...platforms.slice(before));
         } else if (g.putBack) {

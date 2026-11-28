@@ -8,6 +8,7 @@
 import { drawPickup, pickupReady } from './pickupSprites.ts';
 import { stageLooks } from './stagePlan.ts';
 import { drawW1Pits, paintedBank, sideOverHollow, waterAcross } from './w1Pits.ts';
+import { drawHurtBeds } from './hurtBeds.ts';
 import { drawHollowLog } from './w1NewArt.ts';
 import { drawCutArt } from './w1CutArt.ts';
 import { drawCrumbleTile } from './crumbleArt.ts';
@@ -1764,6 +1765,8 @@ export function drawProtoScene(
     else drawGround(ctx, platforms, banks, view);
   }
   if (stageWorld === 1 && !bough) drawW1Pits(ctx, platforms, view, 'over', drawChaseBroken);
+  // (a hollow whose piece names its hurt floor's art, in a world with no pit painter of its own: its thorn bed or moss, hurtBeds.ts)
+  drawHurtBeds(ctx, platforms, view);
   afterGround?.();
   // the climb trunks: the painted kapok trunk with its vine, stacked from the ground up to the branch it reaches
   const tf = frameOf('trunk').f;
