@@ -21,6 +21,9 @@ Matt, 2026-11-06, after 0.9.5: "Make sure that you note going forward how to do 
    the CI tool line only after the last merge, so a red made by two branches meeting (FIX-284's respawn aim turning ENG-25b's snap stones
    mid-bite) was found three merges late and bisected by hand. The CI tool line is about 3 minutes; the full slow set still runs once on the
    final head.
+0b. **The release's own roadmap rows (the lead's miss 11-28, 0.10.5):** before writing the release packet the lead greps reference/ROADMAP.md
+   for every row naming that release (its INT id, 'release N') and puts each in the packet as a numbered step. 0.10.5's packet left out
+   R-165.574 (a test re-plant the roadmap had assigned as 'INT-R6 step 1'); the CI-only tail found it red 40 minutes later.
 1. **Candidate branch** `release-<version>`: cut from origin/main, plus ONLY the named branches, MERGED in, never rebased. Never from
    ccr-0d59a91c-oy3imz or the lead branch (D40).
 2. **Remove what doesn't ship** (new replaces old): the old builder, test-only pickers and toggles. Script it so each anchor is asserted
