@@ -21,3 +21,6 @@ A funcheck FAIL (exit 1, 100 s) at 3:24 PM
 A fundiff PASS (exit 0, 0 s) at 3:24 PM
 A buildstore PASS (exit 0, 5 s) at 3:24 PM
 A stopped after build:store by the lead's ruling ('tail') at 3:24 PM
+B drawcheck PASS (exit 0, 947 s) at 3:37 PM
+== lane B done 3:37 PM
+== lane C start 3:37 PM

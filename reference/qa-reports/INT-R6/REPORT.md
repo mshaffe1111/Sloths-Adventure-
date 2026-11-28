@@ -42,7 +42,7 @@ this hash: this report, the tools and PR.md live on `t-int-r6` (notes), never on
 | clipcheck | PASS | "PASS (83 known)", 545 s, 0 new; What's New upright/sideways looked at |
 | kbdcheck (CI=1 FORCE_COLOR=1) | PASS | 123 s; the planted keep-in-view-off goes red |
 | buildcheck | PASS | N p50 51 / p95 119 / max 190 ms; E p50 41 / p95 63 / max 73 ms (30 builds each, CPU x4; beside lane A: a PASS, so no re-runs) |
-| drawcheck | DRAWR | |
+| drawcheck | PASS | 947 s; 22 scenes incl. 2-9 upright and sideways, 4 spots each |
 | seedlist 1-1 --check | PASS | "refuse 0 of 161 listed seeds"; 250 s |
 | shardplan / registrycheck | PASS | 17 stages registered everywhere; 5 seedlists jobs (shardplan-cand.txt) |
 | funcheck | FAIL, ACCEPTED | "22 worse or new, 0 to lower or delete; 77 known"; fundiff "IDENTICAL 22/22" vs INT-14's ruled set: 2-9 adds none |
@@ -72,7 +72,7 @@ this hash: this report, the tools and PR.md live on `t-int-r6` (notes), never on
 | rolled | 60 min | 14.7 min | + tempoToys.test on the tool line and 2-9 in the scans: TAIL-R6-e's times |
 | paintcheck x3 | 25 min | max 8.7 min | TAIL-R6-f's times |
 | gates | 25 min | 13.5 min | my clipcheck/kbdcheck times below |
-| drawcheck | 30 min | 18.4 min | DRAWT |
+| drawcheck | 30 min | 18.4 min | here 15.8 min (947 s, beside step 6) |
 | test shards (deploy.yml) | none set | max 15.8 min | the lead's shard times |
 Per-list CI minutes from the last deploy's logs (seedlists jobs 140693380039/-79951/-80014/-80068): 1-1 3.73, 1-2 0.85, 1-3 0.64, 1-4 1.79,
 1-5 2.08, 1-6 14.86, 1-7 3.72, 1-8 0.91, 1-9 2.03, 2-1 5.98, 2-2 0.37, 2-3 0.31, 2-4 7.74, 2-5 0.39, 2-6 0.60, 2-7 0.59. Plan: shardplan-cand.txt.

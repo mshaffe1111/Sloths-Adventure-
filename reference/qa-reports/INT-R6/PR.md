@@ -42,7 +42,7 @@ the branch; the integration notes are on `t-int-r6`.
 | clipcheck | PASS | "PASS (83 known)", 545 s, 0 new; What's New upright/sideways looked at |
 | kbdcheck (CI=1 FORCE_COLOR=1) | PASS | 123 s; the planted keep-in-view-off goes red |
 | buildcheck | PASS | N p50 51 / p95 119 / max 190 ms; E p50 41 / p95 63 / max 73 ms (30 builds each, CPU x4; beside lane A: a PASS, so no re-runs) |
-| drawcheck | DRAWR | |
+| drawcheck | PASS | 947 s; 22 scenes incl. 2-9 upright and sideways, 4 spots each |
 | seedlist 1-1 --check | PASS | "refuse 0 of 161 listed seeds"; 250 s |
 | shardplan / registrycheck | PASS | 17 stages registered everywhere; 5 seedlists jobs (shardplan-cand.txt) |
 | funcheck | FAIL, ACCEPTED | "22 worse or new, 0 to lower or delete; 77 known"; fundiff "IDENTICAL 22/22" vs INT-14's ruled set: 2-9 adds none |
