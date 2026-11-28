@@ -1,16 +1,16 @@
 # ENG-DARKW (R-165.597, R-165.598, 3-1's dark words): box 1
 
-## EXACT NEXT STEP (stamped Sat 11-28 1:58 PM ET by `TZ=America/New_York date`; box 1's hand-over)
+## EXACT NEXT STEP (stamped Sat 11-28 2:00 PM ET by `TZ=America/New_York date`; box 1's hand-over)
 Branch t-eng-darkw-wip (safe-keep; never t-eng-w3 until the lead rules the moved rows). It holds the words change and B (R-165.598), with
 t-eng-w3 dcccd1641 merged BY HASH (46106ac9c). NOT frozen. A (R-165.597, the bot) is NOT started: code read only (below).
 1. A, the bot (tools/inspect/firsttimer.ts): startJump (:4513 on the wip) calls glowJump BEFORE the plan is drawn; glowJump (:3744) asks
    only a grounded press within GLOW_JUMP 200 px (:214). Build: after the plan is drawn (kind, hold, d2 at :4527-4535), fly the PLANNED
-   jump from his own constants: vy -PHYS.jumpV at the press, the held flight on airStep(b, DT, dir, hold) (src/game/physics.ts:210) until
-   `hold`, then let go; the second press at d2 sets vy = -PHYS.doubleV (physics.ts:23; the engine's secondJumpV/ASSIST.doubleJump on Easy,
-   engine.ts:2678: read them, never a guess); if that flight passes a glowRims rim (not runOff, dir his way, not given up) of the piece he
+   jump from his own constants: vy -PHYS.jumpV at the press, then the bot's own hopFrame (firsttimer.ts:1094: takeOffStep, airStep, the
+   cut PHYS.cutV after `hold`); at d2 the second press: vy = secondJumpV(vy, PHYS.doubleV * (1 + ASSIST.doubleJump * assist)) (physics.ts
+   :137; engine.ts:2678: read `assist` there, never a guess); if that flight passes a glowRims rim (not runOff, dir his way, not given up) of the piece he
    stands on and sinks below its height past it (as RimWatch counts going over) with !glowGo(rim, DARK_AHEAD), the jump is not pressed:
    glowStop = { rim, since } and return {} (as glowJump). A flight that lands back on the piece or on higher ground is no going over.
-   Planted toy first in src/game/gen2/darkBots.test.ts: a tier bot pressed past GLOW_JUMP whose second press carries him over a sleeping
+   Planted toy first in src/game/gen2/darkBots.test.ts (lipToy :569 is the template): a tier bot pressed past GLOW_JUMP whose second press carries him over a sleeping
    rim, RED on the wip before the fix; a plant flag (as noAirStop) RED with the fix removed.
 2. castBots 3-1 x40, child,middle,expert, both settings, base dcccd1641 (RUNNING at hand-over, /home/user/wt/cast/rows-base-dcccd1641.jsonl,
    sum-base-dcccd1641.txt; frozen worktree /home/user/wt/land) vs the fix head: every moved row traced (rule 28); expected middle Easy 13
@@ -33,7 +33,8 @@ t-eng-w3 dcccd1641 merged BY HASH (46106ac9c). NOT frozen. A (R-165.597, the bot
 - (3) B, R-165.598: RimWatch takes the stage's dark lights; a crossing's litAt is the earliest of the rim's light and any light reaching
   where he comes down (read at the crossing's own time), so a light that woke after he went is still dark. The 11-25 slide ruling and
   put() kept. dark.test "judged by the light he comes down in": RED on the base code (proof/measure-red-base.txt), GREEN with all 7
-  RimWatch tests (proof/measure-green.txt). firsttimer.ts passes the dark zones' lights. Commit 4736e246f. tsc 0, generalitycheck PASS.
+  RimWatch tests (proof/measure-green.txt). firsttimer.ts passes the dark zones' lights. Commit 4736e246f.
+- On the wip: tsc 0; generalitycheck, roadmapcheck, timecheck, knowncheck PASS; whole dotTips.test + playerText.test 87/87.
 
 ## Polish check
 No screen or art changed; Dot's words only (the keeper's). The bubble is not shot yet: next box, 3-1 at its dark zone, both ways up.
