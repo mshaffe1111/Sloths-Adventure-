@@ -9,7 +9,7 @@ w3Lure 6/6), so ENG-CATCH's merge 4f49571e0 (tower.ts +483, pipeline.ts +51; the
 ocelot laying on 3-1's tower draft. w3Noise.test.ts (its toys on 3-1 too) passed in the same run, so find what the lure toy has that
 it doesn't (the spore zone span 0.1-0.4, the patch prop, the floor). First: `git diff f7e76b765 4f49571e0 -- src/game/gen2/tower.ts`
 for an animal or socket rule. If towers now refuse animals on purpose, move the toy onto 3-2's level row as w3Noise did (R-165.564)
-and ask the lead. Fix BEFORE any gate. The other 29 files: 291 tests, 0 fail.
+and ask the lead. Fix BEFORE any gate. The other 34 files: 291 tests, 0 fail.
 
 Worktree: `git fetch origin t-eng-lure-wip t-eng-w3 && git checkout -B t-eng-lure-wip origin/t-eng-lure-wip` (ff9b77d6d or later).
 `npm ci --legacy-peer-deps` as a tracked background task. t-eng-w3 is merged in TWICE by hash: f7e76b765 (da087b77d, no conflicts) and,
