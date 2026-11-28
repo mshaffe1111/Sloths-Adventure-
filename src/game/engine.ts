@@ -10,7 +10,7 @@ import { lastSheet } from './atlasLoader.ts';
 import { FlipFlopWatch, frameSpread, JitterWatch } from './glitchWatch.ts';
 import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
-import { FERN_HMM, zoneLine } from './dotTips.ts';
+import { FERN_HMM, zoneLine, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
 import { stretchAt } from './chase.ts';
 import { newTide, onHeld, restartTide, stepTide, surging, TIDE, type TideSetting, type TideState } from './risingTide.ts';
@@ -2003,6 +2003,9 @@ export class GameEngine {
       // the first time a zone of each kind is close, say what it is (once a session)
       for (const z of zones) {
         if (this.zoneHinted[z.kind] || p.x < z.x0 - 420 || p.x > z.x1) continue;
+        // (one line for one lesson: while the stage's own teach of this zone's thing is still to come, its fallback waits and is tried
+        // again next frame; once the teach has played, zoneLine says nothing. dotTips zoneLineWaits)
+        if (zoneLineWaits(z, this.proto?.hints ?? [], p.x)) continue;
         this.zoneHinted[z.kind] = true;
         // (said in Dot's bubble, or Pokey's thought when she is away, once a stage: no words floating in the world, the Dot rework
         // 2026-10-29. Tips says each the first time on a save, dotTips.ts)

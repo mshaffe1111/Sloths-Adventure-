@@ -704,3 +704,34 @@ test("the bot's own put-back (placeAt: a rescue, a room's put-back) starts the d
   } });
   assert.equal(watched, null, "the bot's put-back started the watch again");
 });
+
+// One line for one lesson (ENG-DARKW box 2, the lead's ruling): the zone fallback (3.dark.fallback, dotTips zoneLine) waits while the
+// stage's own teach of the same thing ahead (StageHint.teach, keyed in FIRST_OF) is unshown; once the teach has played the fallback is
+// never said. 3-1's first dark box is 256 px ahead at his height, close by the zone loop's 420 px (proof/zbox-wip.txt), so without the
+// wait the fallback came at 0.03 s and the kit's arrival teach after it: two lines for one lesson. The real engine, draft 3-1 roll 1, a
+// dark teach planted 200 px ahead (the kit's own teach is not on this line yet): he walks to it; only the teach is said. And the control:
+// with no teach on the stage the fallback is still said (the wait is for a teach, not a silence).
+test("one line for one lesson: the dark's fallback waits while the stage's own teach of the dark ahead is unshown, so only the teach is said", async () => {
+  if (readied !== DRAFT) readyDraft(DRAFT);
+  const { RealPlay } = await import('../realPlay.ts');
+  const { generateAllLevels } = await import('../worldsData.ts');
+  const { firstOf, ZONE_LINE } = await import('../dotTips.ts');
+  const still = 'Stand still. Glowworms wake for still sloths!';
+  assert.equal(firstOf(still), 'dark');
+  const darkSaid = (teach: boolean) => {
+    for (const k of [DRAFT, 'first-of']) localStorage.removeItem(`sloth_tips_${k}`);
+    const r = new RealPlay(DRAFT, 1, { ...generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, unlocked: true });
+    const hints = (r.e as unknown as { proto: { hints: Array<{ x: number; text: string; pad: string; keys: string; teach?: true }> } }).proto.hints;
+    assert.ok(!hints.some((h) => firstOf(h.text) === 'dark'), "the draft's own hints teach no dark yet: the planted one is the only teach");
+    const at = r.p.x + 200;
+    if (teach) hints.push({ x: at, text: still, pad: still, keys: still, teach: true });
+    for (let i = 0; i < 150 && r.p.x < at + 60; i++) r.frame({ right: true });
+    assert.ok(r.p.x >= at, `he walked past the teach (x ${Math.round(r.p.x)})`);
+    return r.said.filter((s) => firstOf(s.text) === 'dark').map((s) => `${s.t.toFixed(2)} s x ${Math.round(s.x)}: ${s.text}`);
+  };
+  const plain = darkSaid(false);
+  assert.equal(plain.length, 1, `no teach on the stage: the fallback is said once\n${plain.join('\n')}`);
+  assert.match(plain[0], new RegExp(`${ZONE_LINE.darkStill.replace(/[?.]/g, '\\$&')}$`));
+  const both = darkSaid(true);
+  assert.deepEqual(both.map((s) => s.replace(/^.*: /, '')), [still], `one line for one lesson, the teach's:\n${both.join('\n')}`);
+});

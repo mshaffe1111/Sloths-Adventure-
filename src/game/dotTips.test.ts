@@ -257,6 +257,27 @@ test("a zone line is the fallback: a dark zone whose lights sleep says darkStill
   assert.match(engine, /zoneLine\(z, /, 'the engine says the zones\' first lines through zoneLine');
 });
 
+// One line for one lesson (ENG-DARKW box 2): a zone's fallback WAITS while the stage's own teach of the same thing (StageHint.teach, FIRST_OF)
+// is still to come: unshown, its window not closed (StageHint.beforeX). The engine's zone loop asks zoneLineWaits before it marks the
+// kind hinted, so the line is tried again next frame; once the teach has shown, zoneLine's rule says nothing (darkBots.test: the real engine).
+test("one line for one lesson: zoneLineWaits holds a zone's fallback while the stage's own teach of the same thing is still to come", async () => {
+  const { zoneLineWaits } = await import('./dotTips.ts');
+  const still = 'Stand still. Glowworms wake for still sloths!';
+  const asleep = { kind: 'dark', lights: [{ sleep: true }] };
+  assert.equal(zoneLineWaits(asleep, [], 140), false, 'no teach on the stage: no wait');
+  assert.equal(zoneLineWaits(asleep, [{ text: still, teach: true }], 140), true, 'the teach still to come: the fallback waits');
+  assert.equal(zoneLineWaits(asleep, [{ text: still, teach: true, shown: true }], 140), false, 'the teach shown (played, or passed at a later flag): no wait');
+  assert.equal(zoneLineWaits(asleep, [{ text: still, teach: true, beforeX: 100 }], 140), false, 'a teach whose window closed (past its beforeX) never shows: no wait');
+  assert.equal(zoneLineWaits(asleep, [{ text: still, teach: true, beforeX: 400 }], 140), true, 'its window still open: the fallback waits');
+  assert.equal(zoneLineWaits(asleep, [{ text: still }], 140), false, 'a plain hint with the words is not the stage teach');
+  assert.equal(zoneLineWaits(asleep, [{ text: "Puffs light up too! Don't land in the cloud!", teach: true }], 140), false, 'a teach about another thing: no wait');
+  assert.equal(zoneLineWaits({ kind: 'nothing' }, [{ text: still, teach: true }], 140), false, 'a zone kind with no line: no wait');
+  const fs = await import('node:fs');
+  const engine = fs.readFileSync('src/game/engine.ts', 'utf8');
+  const loop = engine.slice(engine.indexOf('zoneLineWaits(z, '), engine.indexOf('zoneLine(z, '));
+  assert.ok(loop.includes('this.zoneHinted[z.kind] = true'), 'the engine asks zoneLineWaits BEFORE it marks the kind hinted (a wait tries again next frame)');
+});
+
 // World 8 does not share darkStill (ENG-SLIDE box 2): its dark zones lay the fireflies' always-lit lights, so every World 8 stage, two
 // layouts, both settings, says the firefly line through zoneLine, never 3-1's fallback (8-4 is a lanternRun: the engine says no zone line)
 test("World 8 does not share darkStill: no World 8 dark zone has a sleeping light, so zoneLine gives it the fireflies' line", async () => {

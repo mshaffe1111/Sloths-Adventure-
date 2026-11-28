@@ -183,6 +183,23 @@ test("the dark zone's words: darkStill is the keeper's 3.dark.fallback word for 
   assert.ok(!engine.includes('Stand still and listen'), 'no "listen" line in the engine');
 });
 
+// the hand-built 3-1 and 3-2's old "listen" hints (protoStage.ts) RETIRE with no replacement (the story keeper's lines-3-1.md on
+// origin/t-story 71d7c56b, :35 and :65: "listen" is false, the wake is seen, a muted phone must work; 3-1's lesson is 3-1.teach.still, 3-2's
+// is taught in 3-1). Every layout of both stages, both settings: no stage hint says "listen" about the dark; each keeps its other hints.
+test('the retired "listen" hints: the hand-built 3-1 and 3-2 say no "Stand still and listen" line, and keep their other hints', async () => {
+  const { generateAllLevels } = await import('./worldsData.ts');
+  const { buildProtoStage } = await import('./protoStage.ts');
+  for (const id of ['3-1', '3-2'] as const) for (const seed of [1, 2, 3]) for (const d of ['normal', 'easy'] as const) {
+    // (the hand-built plan itself, whatever stage table a test before this one readied)
+    const hints = buildProtoStage({ ...generateAllLevels().find((c) => c.id === id && !c.secret)!, unlocked: true }, seed, id, d === 'easy').proto.hints;
+    assert.ok(hints.length > 0, `${id} seed ${seed} ${d}: the stage keeps its other hints`);
+    for (const h of hints) for (const t of [h.text, h.pad, h.keys]) assert.ok(!/listen/i.test(t), `${id} seed ${seed} ${d}: a retired "listen" hint: ${t}`);
+  }
+  const { readFileSync } = await import('node:fs');
+  const proto = readFileSync(new URL('./protoStage.ts', import.meta.url), 'utf8');
+  assert.ok(!proto.includes('Stand still and listen'), 'no "listen" hint left in protoStage.ts');
+});
+
 test('player text: every known entry names a real check (a renamed list must not hide one)', () => {
   const missing = [...KNOWN].filter((k) => !results.has(k));
   assert.deepEqual(missing, [], `entries in playerText.known.json that match no check: delete them:\n  ${missing.join('\n  ')}`);

@@ -230,12 +230,28 @@ export const ZONE_LINE: Readonly<Record<string, string>> = {
  * lines-3-1.md (t-story 3557af5c): 3.dark.fallback, "Never where 3-1.teach.still already played".
  */
 export function zoneLine(z: { kind: string; lights?: readonly { sleep?: unknown }[] }, hints: readonly { text: string; teach?: true }[], played: (text: string) => boolean): { kind: string; text: string } | undefined {
-  const kind = z.kind === 'dark' && z.lights?.some((l) => l.sleep) ? 'darkStill' : z.kind;
+  const kind = zoneKind(z);
   const text = ZONE_LINE[kind];
   if (!text) return undefined;
   const thing = FIRST_OF[text];
   if (thing && hints.some((h) => h.teach && FIRST_OF[h.text] === thing && played(h.text))) return undefined;
   return { kind, text };
+}
+
+/** the zone's line kind: a dark zone whose lights sleep is `darkStill`, every other zone its own kind */
+const zoneKind = (z: { kind: string; lights?: readonly { sleep?: unknown }[] }): string => (z.kind === 'dark' && z.lights?.some((l) => l.sleep) ? 'darkStill' : z.kind);
+
+/**
+ * One line for one lesson (ENG-DARKW box 2, the lead's ruling): true while a zone's fallback WAITS for the stage's own teach of the same
+ * thing (StageHint.teach, keyed in FIRST_OF) that is still to come: not shown yet, its window not closed (past its StageHint.beforeX at
+ * `x`). The engine's zone loop asks this BEFORE it marks the kind hinted, so the zone is tried again on the next frame; once the teach has
+ * played, zoneLine says nothing. (3-1's first dark box is close on his first frame, before the kit's arrival teach: both were said.)
+ */
+export function zoneLineWaits(z: { kind: string; lights?: readonly { sleep?: unknown }[] }, hints: readonly { text: string; teach?: true; shown?: boolean; beforeX?: number }[], x: number): boolean {
+  const text = ZONE_LINE[zoneKind(z)];
+  const thing = text ? FIRST_OF[text] : undefined;
+  if (!thing) return false;
+  return hints.some((h) => h.teach && FIRST_OF[h.text] === thing && !h.shown && !(h.beforeX !== undefined && x > h.beforeX));
 }
 
 /** the Hush Fern, once its search has been taught: after he has walked past it twice (DOT-14) */
