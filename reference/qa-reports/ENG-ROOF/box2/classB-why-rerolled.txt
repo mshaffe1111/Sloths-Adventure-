@@ -1,0 +1,40 @@
+== normal 2
+PROBE roll 0 it 0 REFUSED tower: unmendable miss: tower: a blind drop off the piece at x 345-569, y 9681: 379 px to its landing (in view: within 300)
+PROBE roll 1 it 0 FAIL on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 521-672, y 6771: 328 px to its landing (in view: within 300)
+== normal 3
+PROBE roll 0 it 0 FAIL on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 500-660, y 5720: 324 px to its landing (in view: within 300)
+== normal 4
+PROBE roll 0 it 0 FAIL on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 607-787, y 8884: 358 px to its landing (in view: within 300)
+== normal 6
+PROBE roll 0 it 0 FAIL on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 607-750, y 2936: 326 px to its landing (in view: within 300)
+== normal 7
+PROBE roll 0 it 0 REFUSED tower: unmendable miss: tower: a blind drop off the piece at x 450-669, y 2945: 380 px to its landing (in view: within 300)
+== normal 9
+PROBE roll 0 it 0 FAIL on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 737-917, y 5761: 358 px to its landing (in view: within 300)
+== normal 10
+PROBE roll 0 it 0 FAIL on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 604-784, y 7091: 327 px to its landing (in view: within 300)
+PROBE roll 1 it 0 FAIL on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 708-888, y 8157: 358 px to its landing (in view: within 300)
+PROBE roll 2 it 0 FAIL on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 387-567, y 6131: 358 px to its landing (in view: within 300)
+PROBE roll 3 it 0 REFUSED tower: unmendable miss: tower: a blind drop off the piece at x 353-533, y 3494: 358 px to its landing (in view: within 300)
+== normal 15
+PROBE roll 0 it 0 FAIL on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 521-674, y 6457: 327 px to its landing (in view: within 300)
+PROBE roll 1 it 0 FAIL on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 442-622, y 6503: 358 px to its landing (in view: within 300)
+PROBE roll 2 it 0 REFUSED tower: unmendable miss: tower: a blind drop off the piece at x 699-923, y 3284: 368 px to its landing (in view: within 300)
+== normal 19
+PROBE roll 0 it 0 FAIL on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 33-213, y 4109: 498 px to its landing (in view: within 300)
+PROBE roll 1 it 0 FAIL on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 476-656, y 9387: 358 px to its landing (in view: within 300)
+PROBE roll 2 it 0 FAIL on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 457-579, y 5258: 328 px to its landing (in view: within 300)
+== normal 20
+PROBE roll 0 it 0 FAIL on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 603-761, y 2926: 325 px to its landing (in view: within 300)
+PROBE roll 1 it 0 FAIL on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 555-735, y 3130: 358 px to its landing (in view: within 300)
+PROBE roll 2 it 0 REFUSED tower: unmendable miss: tower: a blind drop off the piece at x 524-704, y 3170: 358 px to its landing (in view: within 300)
+== normal 22
+PROBE roll 0 it 0 REFUSED tower: unmendable miss: tower: a blind drop off the piece at x 521-701, y 3875: 323 px to its landing (in view: within 300)
+PROBE roll 1 it 0 REFUSED tower: unmendable miss: tower: a blind drop off the piece at x 349-576, y 7848: 310 px to its landing (in view: within 300)
+PROBE roll 2 it 0 FAIL on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 613-756, y 9749: 324 px to its landing (in view: within 300)
+PROBE roll 3 it 5 REFUSED tower: unmendable miss: tower: a blind drop off the piece at x 500-680, y 8995: 358 px to its landing (in view: within 300)
+== normal 23
+PROBE roll 0 it 0 REFUSED tower: unmendable miss: tower: a blind drop off the piece at x 344-524, y 3669: 358 px to its landing (in view: within 300)
+== normal 24
+PROBE roll 0 it 0 REFUSED tower: unmendable miss: tower: a blind drop off the piece at x 554-734, y 3176: 358 px to its landing (in view: within 300)
+PROBE roll 1 it 0 REFUSED tower: unmendable miss: tower: a blind drop off the piece at x 539-719, y 3144: 358 px to its landing (in view: within 300)
