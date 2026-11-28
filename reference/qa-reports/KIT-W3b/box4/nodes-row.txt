@@ -1,0 +1,17 @@
+normal 1: 16 sections; multi: n14 w3-root-den+w3-root-den; seconds {"typical":191.5,"fast":152.4}
+easy 1: 16 sections; multi: n14 w3-root-den+w3-root-den; seconds {"typical":191.1,"fast":152.1}
+normal 2: 16 sections; multi: n14 w3-root-den+w3-root-den; seconds {"typical":192.2,"fast":152.9}
+easy 2: 16 sections; multi: n14 w3-root-den+w3-root-den; seconds {"typical":191.6,"fast":152.5}
+normal 3: 16 sections; multi: n14 w3-root-den+w3-root-den; seconds {"typical":190.7,"fast":151.8}
+easy 3: 16 sections; multi: n14 w3-root-den+w3-root-den; seconds {"typical":190.6,"fast":151.7}
+normal 4: 15 sections; multi: none; seconds {"typical":180.6,"fast":143.5}
+easy 4: 15 sections; multi: none; seconds {"typical":180.5,"fast":143.4}
+normal 5: 16 sections; multi: n14 w3-root-den+w3-root-den; seconds {"typical":190.2,"fast":151.3}
+easy 5: 16 sections; multi: n14 w3-root-den+w3-root-den; seconds {"typical":189.6,"fast":150.9}
+normal 6: 16 sections; multi: n14 w3-root-den+w3-root-den; seconds {"typical":187.3,"fast":149}
+easy 6: 16 sections; multi: n14 w3-root-den+w3-root-den; seconds {"typical":187.2,"fast":148.9}
+normal 7: 16 sections; multi: n14 w3-root-den+w3-root-den; seconds {"typical":184.8,"fast":147}
+easy 7: 16 sections; multi: n14 w3-root-den+w3-root-den; seconds {"typical":184.3,"fast":146.5}
+normal 8: 16 sections; multi: n14 w3-root-den+w3-root-den; seconds {"typical":188.7,"fast":150.1}
+easy 8: 16 sections; multi: n14 w3-root-den+w3-root-den; seconds {"typical":188,"fast":149.6}
+gen2 keys seed,plan,rerolls,repairs,budget,graph,code,codeString,codeErrors,nodes,brief,loosened,sections,fills,looks,modelled,errors,barren,falls,windowMiss,flagMiss,towerMiss,drops,verdicts,dialMiss

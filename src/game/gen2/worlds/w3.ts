@@ -27,8 +27,9 @@ import { G } from '../../protoStage.ts';
 import { DARK_EMIT, DARK_GLOW_PROPS, darkEnds } from '../dark.ts';
 import { lureEmitters, lureProps, type LureRow } from '../lureLay.ts';
 import { soundEmitters, soundProps, type SoundRow } from '../soundLay.ts';
-import type { HazardDef, HazardLay } from '../nodeAsks.ts';
-import type { CreatureDef, NodeJob, SectionTemplate, Socket, WorldKit, WorldManifest } from '../types.ts';
+import { TYPE_OF_LETTER, type HazardDef, type HazardLay } from '../nodeAsks.ts';
+import { parseCode } from '../nodeCode.ts';
+import type { ContentType, CreatureDef, GraphBrief, NodeJob, SectionTemplate, Socket, WorldKit, WorldManifest } from '../types.ts';
 import { W1_KIT } from './w1.ts';
 
 /** World 3's ground: the floor line (the bottom of the way down), a ledge's depth and how deep a soft fall's bed lies */
@@ -415,4 +416,38 @@ export function w3Manifest(): WorldManifest {
  *  chime stone's and the spore patch's (the call, 3-3) */
 export function w3World(): WorldKit {
   return { manifest: w3Manifest(), emit: { ...DARK_EMIT, ...soundEmitters(W3_SOUNDS), ...lureEmitters(W3_LURE) } };
+}
+
+// ───────────────────────────── 3-2's row: its graph and brief ─────────────────────────────
+
+/** the stage 3-2's graph and brief are keyed by (the brief is read by the stage id gen2 was handed) */
+export const STAGE_32 = '3-2';
+
+/** 3-2's ONE graph: reference/design/3-2.md's node string (origin/t-design-31-32 98a419dd9, "THE NODE STRING", :43) word for word but
+ *  n2, by the lead's ruling (2) of 11-28 5:13 PM ET (reference/STATE.md): THE KEEPER HOLDS ('first try cannot fail', lines-3-2.md
+ *  3-2.teach.hang), so the teach root lies over a walkable floor and n2 reads 'Tr1<' (the design's 'Tr1<:#soft'; for the designer).
+ *  w3Row32.test holds every built roll's gen2.codeString to this (level.md rule 23: R1 is read from the REAL row) */
+export const ARC_32 = 'A Tr1< Pg1> Pr1<:#dark Pc1> Xr1&<:#dark:&ocelot*1 R Pf1< Wm1&>:#dark:&ocelot*1 R Pg1&<:&ocelot*1 Cr1&>:#dark:&ocelot*2 R Sr1&<:#dark:&ocelot*3 E';
+
+/** 3-2's deal, read from its own string (one source: a content letter a node names is one share of its type) */
+const DEAL_32: Partial<Record<ContentType, number>> = {};
+for (const t of parseCode(ARC_32)) {
+  const ty = t.content ? TYPE_OF_LETTER[t.content] : undefined;
+  if (ty) DEAL_32[ty] = (DEAL_32[ty] ?? 0) + 1;
+}
+
+/** 3-2's brief, all of it data (the brief KIT-W3b box 3's design roll used, rolls/roll32.mts.txt: quiet ends, level trend, no forks; it
+ *  teaches the root, rootBrick's 'root', the teach node Tr1<; the dealt content exactly the string's) */
+export const BRIEF_32: GraphBrief = { ends: 'quiet', trend: 'level', branching: 'none', teaches: ['root'], deal: DEAL_32, dealExact: true };
+
+/**
+ * World 3's kit with 3-2's graph and brief over it (stageTable.ts DRAFT_TABLE '3-2' kit 'w3-32', listed.ts KITS), the way 3-1's row
+ * carries its own (t-kit-w3a kitLib31) and the shipped stages theirs (w2Arc25.ts kitLib25). The LENGTH is the design's by COUNT
+ * (chunkSeconds 60, pipeline.ts rolledGraph's chunk count): each working node one section, the teach node one section (the one cap-1
+ * teach root), so the stage holds the design's 15 beats and never swells a node by the clock (3-1's row before its chunkSeconds: a node
+ * of 7 slots). Archetype 'stealth': 3-2.md "Goal stealth" (stagePlan.ts:78's kind).
+ */
+export function kitLib32(): WorldKit {
+  const k = w3World(), M = k.manifest;
+  return { ...k, manifest: { ...M, graphs: { chunkSeconds: 60, list: [{ id: 'w3-32-arc', archetype: 'stealth', code: ARC_32 }], briefs: { [STAGE_32]: BRIEF_32 } } } };
 }
