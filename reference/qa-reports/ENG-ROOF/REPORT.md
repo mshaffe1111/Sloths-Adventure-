@@ -4,8 +4,8 @@
 1. THE FULL LOCK: base `lockall --layouts 16 --out lock-base-4f49571e0.json` (running from 1:18 PM ET), then on ba8f4b10
    `lockall --layouts 16 --check lock-base-4f49571e0.json`; diff the key sets; trace every moved row (rule 28); moved rows to the lead
    BEFORE landing (D117). A moved SHIPPED stage: castBots on it against MAIN (D170), classes to the lead.
-2. 3-1 REFUSAL RATE (the lead's ask): probe refusals.mts (seeds 1-24, both settings, base and candidate; running): how many rolls the
-   tower refuses, and how many of those are blind drops; a refusal on most seeds is a lay problem, not a fix.
+2. 3-1 REFUSAL RATE (the lead's ask), refusals.mts, seeds 1-24 both settings: on t-eng-w3's draft 0 of 48 refused on BOTH trees, all
+   48 builds identical (refusals-31.txt; its pool has no cap). On the KIT's pool (e42e28bc1 vs + fix): running (refusals-31-kit.txt).
 3. `seedlist.ts 1-4 --check` on ba8f4b10 (3-1's draft has no list: tools/engine/draft.ts:11); CI 'rolled' tool lines (gates.yml:157,
    160, 164) and `tierBots.test.ts` (gates.yml:168) on ba8f4b10.
 4. If R-165.580 (t-eng-slide 44e0bbbdb) lands on t-eng-w3 first: merge its tip by hash, tsc + the 8 tower-importing files, then land.
