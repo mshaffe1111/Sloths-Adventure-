@@ -125,9 +125,26 @@ test("ruling A: the glowworms' dark is the grotto's air: 3-1's first draft roll 
   assert.ok(glow.length, 'a glowworm dark');
   const inDark = (st.checkpoints ?? []).filter((c) => glow.some((z) => c.x >= z.x0 && c.x <= z.x1 && c.y >= z.top && c.y <= z.bottom));
   assert.ok(inDark.length >= 3, `flags stand in the glowworms' dark (${inDark.length})`);
-  // (the fireflies' dark, Worlds 6 and 8, keeps 'nothing stands inside')
-  assert.equal(keepsClear({ kind: 'dark', lights: [{ x: 0, y: 0, r: 190 }] }), true);
-  assert.equal(keepsClear({ kind: 'dark', lights: [{ x: 0, y: 0, r: 190, sleep: true, id: 1 }] }), false);
+  // (the fireflies' dark, Worlds 6 and 8, keeps 'nothing stands inside'; the glowworms' dark is marked by its kind, awake or asleep)
+  assert.equal(keepsClear({ kind: 'dark' }), true);
+  assert.equal(keepsClear({ kind: 'dark', glow: true }), false);
+}));
+
+// (ENG-FLAG-b, the lead's ruling 11-28) the lay wakes the cave mouth's and the run-offs' glowworms (awakeLights), and a shelf with no rim
+//  hangs none: 3-1's real row laid glowworm darks with NO light asleep, and keepsClear's old proxy ('a sleeping light') read them as the
+//  fireflies' dark and took 557 flags down over 16 rolls (pipeline.ts flagInZone). The glowworms' dark is marked by its KIND (Zone.glow)
+test("the glow marker: a glowworm dark whose lay left no glowworm asleep still lets a flag stand (its kind, never its lights)", () => onDarkToy(() => {
+  const st = built(1);
+  const z = (st.zones ?? []).find((q) => q.kind === 'dark')!;
+  // (a) the brick's own emitters lay the dark again over one wide shelf right across its box: no rim, no landing, no glowworm
+  const shelf = { id: 1, x: z.x0 - 200, y: z.bottom - DARK_GLOW.below, width: z.x1 - z.x0 + 400, height: 40, type: 'solid' } as Platform;
+  const bare = relay(z, [shelf], 0);
+  assert.equal(bare?.kind, 'dark', 'the brick laid a dark');
+  assert.equal(bare.lights!.some((l) => l.sleep), false, 'no glowworm asleep in it');
+  assert.equal(keepsClear(bare), false, "the bare shelf's glowworm dark keeps a flag clear");
+  // (b) a rolled glowworm dark with every glowworm woken (as the cave mouth's are): still the grotto's air
+  const woken: Zone = { ...z, lights: (z.lights ?? []).map((l) => ({ ...l, sleep: false })) };
+  assert.equal(keepsClear(woken), false, 'the rolled glowworm dark, every light awake, keeps a flag clear');
 }));
 
 test("darkFlags: a flag in the glowworms' dark with no glow lit within 1 s of standing at it: RED (its glowworms taken away); the roll as laid: GREEN", () => {

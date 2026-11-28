@@ -268,7 +268,7 @@ export function awakeLights(platforms: readonly Platform[], z: Zone): Set<Light>
  *  but at the cave mouth (entryPieces) */
 function glowZone(out: StageSink, a: { x: number; y: number }, b: { x: number; y: number }): Zone {
   const y0 = Math.min(a.y, b.y), y1 = Math.max(a.y, b.y);
-  const z: Zone = { kind: 'dark', x0: Math.round(a.x), x1: Math.round(b.x), top: y0 - DARK_GLOW.above, bottom: y1 + DARK_GLOW.below, baseY: y1, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, lights: [] };
+  const z: Zone = { kind: 'dark', x0: Math.round(a.x), x1: Math.round(b.x), top: y0 - DARK_GLOW.above, bottom: y1 + DARK_GLOW.below, baseY: y1, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, lights: [], glow: true };
   // (the rims are read with a stand-in light that covers everything, so every rim's landing is found; then one glowworm over each landing)
   const probe: Zone = { ...z, lights: [{ x: 0, y: 0, r: 1e9 }] };
   let id = (out.extras[GLOW_ID] as number | undefined) ?? 1;
