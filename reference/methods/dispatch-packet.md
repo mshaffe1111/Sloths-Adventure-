@@ -203,3 +203,9 @@ question to the backup lead: ENG-LURE-d did, 11-28. The session that created the
 A box whose gates finish past its line (allowed) sends their counts to '@parent' and pushes them ONLY to `<its branch>-late`, never to
 the branch its successor took: on 11-28 box b's late push and box c's first push collided on t-eng-flag-b (c's was rejected and rebuilt).
 Every packet's BOX line says it; the successor reads `<branch>-late` if it exists.
+
+## Pre-dispatch check: every cited doc readable from the member's base (11-28, the lead's miss x6)
+Docs updated on the lead's branch (release.md 4c, this file's late-counts rule, two-hour-level.md) are NOT on the member's base branch.
+Before every create_session, run (BASE = the packet's source_revision):
+`for p in $(grep -o 'reference/[A-Za-z0-9_./-]*\.md' PACKET | sort -u); do git cat-file -e origin/BASE:$p 2>/dev/null && [ -z "$(git diff origin/BASE ccr-44890de1-9ymp4v -- $p)" ] || echo "NEEDS READ LINE: $p"; done`
+Each printed path gets `git fetch origin ccr-44890de1-9ymp4v && git show origin/ccr-44890de1-9ymp4v:<path>` in the packet.
