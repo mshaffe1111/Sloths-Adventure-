@@ -1,7 +1,15 @@
 # ENG-ROOF: a down tower never roofs a bounce piece: his head room over it and its throw column kept, in the tower piece for every world (R-165.594)
 
-## EXACT NEXT STEP
-(PENDING: filled at the hand-over from `TZ=America/New_York date`.)
+## EXACT NEXT STEP (frozen candidate ba8f4b10; base 4f49571e0 = t-eng-w3; both frozen worktrees in the scratchpad, chattr +i)
+1. THE FULL LOCK: base `lockall --layouts 16 --out lock-base-4f49571e0.json` (running from 1:18 PM ET), then on ba8f4b10
+   `lockall --layouts 16 --check lock-base-4f49571e0.json`; diff the key sets; trace every moved row (rule 28); moved rows to the lead
+   BEFORE landing (D117). A moved SHIPPED stage: castBots on it against MAIN (D170), classes to the lead.
+2. 3-1 REFUSAL RATE (the lead's ask): probe refusals.mts (seeds 1-24, both settings, base and candidate; running): how many rolls the
+   tower refuses, and how many of those are blind drops; a refusal on most seeds is a lay problem, not a fix.
+3. `seedlist.ts 1-4 --check` on ba8f4b10 (3-1's draft has no list: tools/engine/draft.ts:11); CI 'rolled' tool lines (gates.yml:157,
+   160, 164) and `tierBots.test.ts` (gates.yml:168) on ba8f4b10.
+4. If R-165.580 (t-eng-slide 44e0bbbdb) lands on t-eng-w3 first: merge its tip by hash, tsc + the 8 tower-importing files, then land.
+5. Step 0's base suite (running from 1:06 PM ET): its verdict in item 4 below. Shards: the lead's TAIL-ROOF-a/b on ba8f4b10.
 
 ## 1. Done-items with evidence (base t-eng-w3 4f49571e0 by `git ls-remote` at 1:05 PM ET; candidate ba8f4b10, FROZEN, chattr +i src tools)
 1. TOY RED then GREEN: tower.test.ts 'towerCatches going down never roofs a bounce piece ... (ENG-ROOF, R-165.594)': the kit's
@@ -31,11 +39,7 @@
 - Side effect, named: when every height under an open end over a cap lies in the throw (the toy with the cap 335 px under the shelf),
   the lay now REFUSES the roll by name (TowerRefusal, a blind drop) and the seed search rolls again, where before it hung the roof.
 
-## 2. Polish check
-No drawing changed; no stills owed by this box. The moved rows (if any) are judged by castBots, not by eye.
-
-## 3. Pushback
-None.
+## 2. Polish check: no drawing changed; moved rows (if any) are judged by castBots. ## 3. Pushback: none.
 
 ## 4. Suggestions (ready packets)
 - CONTENT/ENGINE (lead's call): the same throw-column guard for UP towers (a catch over a bounce piece's column there is a ladder or an
