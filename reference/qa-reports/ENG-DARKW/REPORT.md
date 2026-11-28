@@ -2,7 +2,8 @@
 
 ## EXACT NEXT STEP (stamped Sat 11-28 3:49 PM ET by `TZ=America/New_York date`; box 5)
 LANDING (step 1): WAITS on the lead's t-eng-w3 tip (lure + tower A); then merge it BY HASH into t-eng-darkw-land a3abcf27, freeze, tsc +
-the files either side changed and their importers, ff t-eng-w3, ls-remote equal, hash to '@parent'. R-165.603 (step 2): every trace done
+the files either side changed and their importers, ff t-eng-w3, ls-remote equal, hash to '@parent'
+(box5/tr/land.sh <tip> <outdir> does merge..shards; its merge and set steps were dry-run here, the script whole is NOT yet run). R-165.603 (step 2): every trace done
 (below); verd.mts real + toy 0 touching pairs, 0 red; FREEZE = 329b1672 (sent to the
 lead for tails), land on relay after the dark words (re-run the D168 set vs that landing head). Then R-165.597: castBots 3-1 seeds 41-80, Easy, child/middle/expert, on frozen ddda74df (GEN2_DRAFT=3-1, --rows) RUNNING at
 hand-over: UNRUN unless its rows are in box5/; re-run it and read the rows' dark.unlit for a live case.
