@@ -27,7 +27,7 @@ DONE in box 9:
    the card 103x176): it reads at card size and at half (box9/card-glowworms-full-half.png), no Hugging Face job. badges.test's medal
    test moves to 19 (11 + 8 road; '3-1' in the cleared list; the earned-medal case kept: a save holding Naturalist stays earned), a new
    playerText test holds the words. tsc 0 (box9/tsc-card.txt); journal, badges, playerText, pokeyJournal, medalStats, writtenKeys,
-   fixaWords, icons, storyNotice 152/152 (box9/card-tests.txt). clipcheck with shots on 2a935da4f: RUNNING at hand-over (box9/clipcheck.txt when it ends: box 9 finishes it past the line and commits the verdict). THE FINISHED SAVE: a save
+   fixaWords, icons, storyNotice 152/152 (box9/card-tests.txt). clipcheck with shots on 2a935da4f: PASS (83 known), EXIT 0, 709 s (box9/clipcheck-2a935da4f.txt). THE FINISHED SAVE: a save
    that already holds Naturalist keeps it (badges.ts:474 `c.store.earned[b.id] || b.test(c)`; badges.test 'a medal already won ... stays
    won'); TO LOOK AT on the screen: its close-up may show the progress 18/19 beside an earned medal; its medal line reads
    'Meet all 19 creatures', progress 18/19 until it clears 3-1 (or 3-2). NOT YET: the journal and medal screens SHOT upright and
@@ -36,7 +36,7 @@ DONE in box 9:
    (box9/p6-all.txt; box 7's pre-merge baseline 78/80, e11 e19 the 497/498 px blind drops: GONE). w3-still-dark laid 0 times (no teach
    brief, as it must). NOTE for the engine box: head room is a TEST check, not a gen2 verdict, so normal 9 counts "clean" here with its
    bounce roofed; the fix should make the roof a verdict too. The five single-brick configs started in one chain (box9/p6-<id>.txt):
-   RUNNING at hand-over (cap-down, cap-steps, shelf-hops, two-roots, root-down in turn; box 9 commits what finishes).
+   w3-cap-down 80/80, 0 throws (box9/p6-w3-cap-down.txt); cap-steps, shelf-hops, two-roots, root-down UNRUN (the chain stopped at the line).
 NEXT, in order:
 a. Read the lead's answers (head room; the card). Engine lane: merge its tip BY HASH when it lands, re-run w3 whole. Stopgap: only as
    the lead words it, marked `// STOPGAP` (level.md 26).
