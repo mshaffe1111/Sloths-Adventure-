@@ -369,10 +369,11 @@ export const w3StillDark31: SectionTemplate = {
  * [X] 3-1's TEST, beat 4 'Xg1>' (reference/design/3-1.md :26: "A dark floor with two gaps (thorns in them); one stop at the first rim
  * wakes both gaps' rims ahead (within 1050 px)": one stop, then a run in the light). Three stone banks (moss_stone: World 1's ground chunk
  * in its World 3 tint, inventory w3.json 'landing/platforms solid moss_stone', 0.48 Pokey tall) level across, two plain jumps (88-104 px,
- * under a single's 128-137 px from 70 px, reach.ts), each gap a HOLLOW (`hurt`: the world's hurt floor under it, types.ts:303; the thorn
- * bed R-165.604 (a) lays, Easy its moss). 860 px of widths and gaps at its widest, 956 with Easy's two landing pads: inside the tower's
- * bar (W3_TOWER_WIDEST, 1026). In 3-1's pool only (kitLib31; `feel` 3-1, `own`), so no other stage's roll moves. The flag on the first
- * bank before the gaps, where the stop wakes them; the whole floor dark (darkEnds 'glow', 3-1.md :17-18)
+ * under a single's 128-137 px from 70 px, reach.ts), each gap PLAIN for now (the lead's ruling 11-28 on box o's PUSHBACK, D40: a `hurt`
+ * place in a world with no hurtFloor throws the whole roll, pipeline.ts:3006; `hurt: true` goes on both gaps in the SAME commit that
+ * merges R-165.604 (a)'s landed hash, with a test that they are hurt places then; the thorn bed it lays, Easy its moss). 860 px of
+ * widths and gaps at its widest, 956 with Easy's two landing pads: inside the tower's bar (W3_TOWER_WIDEST, 1026). In 3-1's pool only
+ * (kitLib31; `feel` 3-1, `own`), so no other stage's roll moves. The flag on the first bank before the gaps, where the stop wakes them; the whole floor dark (darkEnds 'glow', 3-1.md :17-18)
  */
 export const w3ThornGaps31: SectionTemplate = {
   id: 'w3-31-thorn-gaps',
@@ -386,8 +387,8 @@ export const w3ThornGaps31: SectionTemplate = {
   maxPerStage: 1,
   pieces: [
     { key: 'a', shape: 'bank', style: 'moss_stone', w: [220, 240], place: { kind: 'start' } },
-    { key: 'b', shape: 'bank', style: 'moss_stone', w: [200, 220], place: { kind: 'jump', after: 'a', dy: [0, 0], gapPx: [88, 96], hurt: true }, landing: true },
-    { key: 'c', shape: 'bank', style: 'moss_stone', w: [190, 200], place: { kind: 'jump', after: 'b', dy: [0, 0], gapPx: [96, 104], hurt: true }, landing: true },
+    { key: 'b', shape: 'bank', style: 'moss_stone', w: [200, 220], place: { kind: 'jump', after: 'a', dy: [0, 0], gapPx: [88, 96] }, landing: true },
+    { key: 'c', shape: 'bank', style: 'moss_stone', w: [190, 200], place: { kind: 'jump', after: 'b', dy: [0, 0], gapPx: [96, 104] }, landing: true },
   ],
   entry: { piece: 'a', kind: 'ground' },
   exit: { piece: 'c', kind: 'ground' },
