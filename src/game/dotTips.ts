@@ -117,6 +117,8 @@ export const FIRST_OF: Readonly<Record<string, string>> = {
   'The tide rises and falls.': 'tide',
   'So dark. Follow the fireflies.': 'firefly',
   'Too dark? Stand still. The glowworms will wake.': 'dark',
+  // (the story keeper's 3-1.teach.still, World 3's kit: the dark's own teach, so the zone's fallback is never said after it, zoneLine)
+  'Stand still. Glowworms wake for still sloths!': 'dark',
   'These tiles crumble!': 'crumbleTiles',
   'Sleepy spores puff out here.': 'spores',
   'Gusts blow on a beat. Watch the leaves.': 'gusts',
@@ -220,6 +222,21 @@ export const ZONE_LINE: Readonly<Record<string, string>> = {
   geyser: 'Vents erupt on a beat.',
   bolt: 'Lightning strikes where the rods charge.',
 };
+
+/**
+ * The zone line said the first time a zone of a kind is close (engine.ts), or undefined: a dark zone whose lights sleep says `darkStill`.
+ * A zone line is the FALLBACK for a lesson the stage did not teach itself, so it is never said where the stage's own teach line
+ * (StageHint.teach) about the same thing (FIRST_OF) already played on this stage (`played`: the engine's tip memory). The story keeper,
+ * lines-3-1.md (t-story 3557af5c): 3.dark.fallback, "Never where 3-1.teach.still already played".
+ */
+export function zoneLine(z: { kind: string; lights?: readonly { sleep?: unknown }[] }, hints: readonly { text: string; teach?: true }[], played: (text: string) => boolean): { kind: string; text: string } | undefined {
+  const kind = z.kind === 'dark' && z.lights?.some((l) => l.sleep) ? 'darkStill' : z.kind;
+  const text = ZONE_LINE[kind];
+  if (!text) return undefined;
+  const thing = FIRST_OF[text];
+  if (thing && hints.some((h) => h.teach && FIRST_OF[h.text] === thing && played(h.text))) return undefined;
+  return { kind, text };
+}
 
 /** the Hush Fern, once its search has been taught: after he has walked past it twice (DOT-14) */
 export const FERN_HMM = 'Hmm, that fern...';

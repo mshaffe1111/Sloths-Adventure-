@@ -10,7 +10,7 @@ import { lastSheet } from './atlasLoader.ts';
 import { FlipFlopWatch, frameSpread, JitterWatch } from './glitchWatch.ts';
 import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
-import { FERN_HMM, ZONE_LINE } from './dotTips.ts';
+import { FERN_HMM, zoneLine } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
 import { stretchAt } from './chase.ts';
 import { newTide, onHeld, restartTide, stepTide, surging, TIDE, type TideSetting, type TideState } from './risingTide.ts';
@@ -2006,12 +2006,13 @@ export class GameEngine {
         this.zoneHinted[z.kind] = true;
         // (said in Dot's bubble, or Pokey's thought when she is away, once a stage: no words floating in the world, the Dot rework
         // 2026-10-29. Tips says each the first time on a save, dotTips.ts)
-        const kind = z.kind === 'dark' && z.lights?.some((l) => l.sleep) ? 'darkStill' : z.kind;
+        // (a zone line is the fallback for a lesson the stage did not teach itself: never after the stage's own teach of it, dotTips zoneLine)
         const zid = this.currentStage.config.id;
+        const zl = zoneLine(z, this.proto?.hints ?? [], (t) => tipHeard(zid, `tip:${t}`));
         // (8-4's whole stage is its dark, taught by its own jar lines: w8Lantern.ts LANTERN_LINES)
-        if (ZONE_LINE[kind] && !this.lanternRun && !tipHeard(zid, `zone:${kind}`)) {
-          markTipHeard(zid, `zone:${kind}`);
-          this.guide(ZONE_LINE[kind], 3.6);
+        if (zl && !this.lanternRun && !tipHeard(zid, `zone:${zl.kind}`)) {
+          markTipHeard(zid, `zone:${zl.kind}`);
+          this.guide(zl.text, 3.6);
         }
       }
     } else {

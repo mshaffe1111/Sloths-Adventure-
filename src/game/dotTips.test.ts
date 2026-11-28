@@ -234,3 +234,25 @@ test('nothing marks the answer: no ring, arrow, twinkle or sparkle on a puzzle p
   const kit = fs.readFileSync('src/game/puzzlePlay.ts', 'utf8');
   assert.doesNotMatch(kit, /drawSparkle|\.sparkle\b/);
 });
+
+// a zone line is the FALLBACK for a lesson the stage did not teach itself (the story keeper, reference/story/lines-3-1.md:67-68 on
+// origin/t-story 3557af5c: 3.dark.fallback "Never where 3-1.teach.still already played"): the engine asks zoneLine (engine.ts, the zones'
+// first lines), so this is the code the player gets
+test("a zone line is the fallback: a dark zone whose lights sleep says darkStill, never where the stage's own teach of the dark already played", async () => {
+  const { zoneLine, ZONE_LINE, firstOf } = await import('./dotTips.ts');
+  const still = 'Stand still. Glowworms wake for still sloths!';
+  assert.equal(firstOf(still), 'dark', "the keeper's 3-1.teach.still is the dark's first line");
+  const asleep = { kind: 'dark', lights: [{ sleep: true }, {}] };
+  const lit = { kind: 'dark', lights: [{}] };
+  const never = () => false;
+  assert.deepEqual(zoneLine(asleep, [], never), { kind: 'darkStill', text: ZONE_LINE.darkStill }, 'no teach on the stage: the fallback');
+  assert.deepEqual(zoneLine(asleep, [{ text: still, teach: true }], never), { kind: 'darkStill', text: ZONE_LINE.darkStill }, 'the teach not played yet (a later flag): the fallback');
+  assert.equal(zoneLine(asleep, [{ text: still, teach: true }], (t) => t === still), undefined, 'the teach played on this stage: no fallback');
+  assert.deepEqual(zoneLine(asleep, [{ text: still }], (t) => t === still), { kind: 'darkStill', text: ZONE_LINE.darkStill }, 'a plain hint with the words is not the stage teach');
+  assert.deepEqual(zoneLine(asleep, [{ text: "Puffs light up too! Don't land in the cloud!", teach: true }], () => true), { kind: 'darkStill', text: ZONE_LINE.darkStill }, 'a teach about another thing: the fallback');
+  assert.deepEqual(zoneLine(lit, [{ text: still, teach: true }], () => true), { kind: 'dark', text: ZONE_LINE.dark }, "an always-lit dark (World 8's fireflies) keeps its own line");
+  assert.equal(zoneLine({ kind: 'nothing' }, [], never), undefined, 'a zone kind with no line');
+  const fs = await import('node:fs');
+  const engine = fs.readFileSync('src/game/engine.ts', 'utf8');
+  assert.match(engine, /zoneLine\(z, /, 'the engine says the zones\' first lines through zoneLine');
+});
