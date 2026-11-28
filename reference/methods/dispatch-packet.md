@@ -187,3 +187,8 @@ branch, change a test bar or change a rule still waits. (The lead's worker resta
   release-0.10.4's pre-merge head for INT-R5-c's soil merge and corrected it to main 4bf2cbaaa within minutes, before any run).
 - An INVARIANT brief names its failure path: what the repair cannot fix is REFUSED by name, never laid. Its proof runs on the FINAL pieces: a known
   pending change to the proof's inputs (a brick's width, a kit rule) lands first (CI #107, D40).
+
+## A file that lives only on the lead's branch is cited with its read line (the lead's miss 11-28)
+A packet that sends a member to a file not yet on main or on the member's base (a new method, a plan) gives the exact read line:
+`git fetch origin ccr-44890de1-9ymp4v && git show origin/ccr-44890de1-9ymp4v:<path>`. KIT-W3a-i could not find two-hour-level.md on any branch
+it fetched and worked from the packet's summary instead.
