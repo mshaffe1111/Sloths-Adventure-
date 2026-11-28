@@ -1,15 +1,11 @@
 # ENG-SLIDE (R-165.580): the slide-off over a dark own-light rim
 
-## EXACT NEXT STEP (stamped Sat 11-28 1:18 PM ET by `TZ=America/New_York date`; box 2)
-t-eng-slide's code head is 44e0bbbdb (frozen: the tails TAIL-SLIDE-a/-b run its gates; box 2 added docs only on top).
-1. Wait for the lead's relay of the tails' totals (6 shards, the CI tool line, tierBots). Never re-run them.
-2. GREEN: `git ls-remote origin t-eng-w3`. Still 4f49571e0: `git merge-base --is-ancestor 4f49571e0 44e0bbbdb`, then
-   `git push origin 44e0bbbdb:refs/heads/t-eng-w3` (a fast-forward; no force). Moved: merge its tip into t-eng-slide BY HASH (only the
-   other lane's files; tsc, generalitycheck, the whole test file of every source either side changed plus importers, D168), tell
-   the lead before pushing.
-3. `git ls-remote origin t-eng-w3` equal to the landed hash; message the lead the hash.
-4. The unlit trace is done (Box 2): cause A the bot (firsttimer.ts glowJump), cause B the measure (dark.ts litAhead, the lead's call).
-5. AFTER the landing (the lead's E1 job; not before, it would void the tails): retire the zone line "Too dark to see. Stand still and
+## EXACT NEXT STEP (stamped Sat 11-28 1:37 PM ET by `TZ=America/New_York date`; box 2's hand-over)
+**R-165.580 LANDED**: t-eng-w3 fast-forwarded 4f49571e0 -> 44e0bbbdb (`git ls-remote origin t-eng-w3` = 44e0bbbdbdb375faa787686d4248ec5c71242a76),
+on the tails' GREEN, checked in their logs: tail-a c478005d8 (shards 1-3: 759+1 todo / 658 / 749, 0 fail), tail-b e9fe5975d (shards
+4-6: 685 / 725 / 619+2 old todos, 0 fail; the CI tool line 354+1 old todo, 0 fail; tierBots 9/9, 1-1 unmoved). Box 2's trace is done.
+The next E1 box: ONE change from t-eng-w3 44e0bbbdb, one freeze, one tail round (items 1-3), with the deadline in item 2.
+1. Retire the zone line "Too dark to see. Stand still and
    listen..." for the keeper's `3.dark.fallback` "Too dark? Stand still. The glowworms will wake." (t-story 3557af5c,
    reference/story/lines-3-1.md:68, word for word; "Never where `3-1.teach.still` already played": a condition to build and test;
    `3-1.teach.still` is not on 44e0bbbdb, find it on the landing base). Box 2's read-only prep on 44e0bbbdb: the line is
@@ -19,7 +15,7 @@ t-eng-slide's code head is 44e0bbbdb (frozen: the tails TAIL-SLIDE-a/-b run its 
    Follow the fireflies."), not darkStill, and 8-4 is a lanternRun (no zone line): World 8 does not share it (prove it in the test:
    every World 8 stage's dark zone has no sleeping light). kitStage.ts:358-360 lays sleeping lights (it gets the new line). A
    playerText test holds the new words.
-6. THE LEAD'S RULINGS (box 2's trace): ONE E1 change after R-165.580 lands, ONE freeze, ONE tail round: item 5 (ZONE_LINE) + Cause A
+2. THE LEAD'S RULINGS (box 2's trace): ONE E1 change after R-165.580 lands, ONE freeze, ONE tail round: item 1 (ZONE_LINE) + Cause A
    R-165.597 (fix the BOT, firsttimer.ts: the jump judged by its planned flight, both presses, on airStep as overStop does) + Cause B
    R-165.598 (fix the MEASURE, dark.ts: a crossing is lit if the light he actually comes down in is lit; the 11-25 ruling, a grounded
    slide he turns back from is no going over, stays). Each a planted red; castBots 3-1 both settings x40 base vs fix, every moved row
@@ -31,6 +27,10 @@ t-eng-slide's code head is 44e0bbbdb (frozen: the tails TAIL-SLIDE-a/-b run its 
    darkRims or landingOf; RimWatch, litAhead and lightLitAt are read by tools/inspect/firsttimer.ts and the dark tests only. So a B
    fix inside RimWatch/litAhead does not reach the lay (no lock move; still run lockall to prove it); one in darkRims/landingOf would.
    Landing dry run: `git merge-base --is-ancestor 4f49571e0 44e0bbbdb` true; `git diff --stat 44e0bbbdb HEAD -- src tools` empty.
+3. Also in the same change (the lead, after the kit's sweep): engine.ts:9248 still says `eng.glow.woke`'s words "The glowworms noticed
+   you! They light up when you stop and listen." (the keeper: RETIRE, lines-3-1.md:66, no replacement: REMOVE it, never reword),
+   and the darkStill zone line (the lead cites dotTips.ts:212; on 44e0bbbdb it is :215). Every new word from lines-3-1.md on t-story
+   3557af5c, word for word, each held by a playerText test; anything without an approved replacement is removed.
 
 ## Box 2 (ENG-SLIDE-b): 3-1's two unlit rows traced (read-only, frozen worktree at 44e0bbbdb; both reproduce, unlit 1 each)
 Scripts and outputs in proof/: traceUnlit.mts, landUnlit.mts, nodouble.mts; trace-, land-middleE13/N30-44e0bbbdb.txt, nodouble-middleE13.
@@ -61,7 +61,8 @@ Scripts and outputs in proof/: traceUnlit.mts, landUnlit.mts, nodouble.mts; trac
   at 134.53 s, 166 px above it; down at 134.967 s on 267-562 y 8638 (the rim's own landing) under sleeping light 47: blind, cause A
   again. **A: two blind runs (13, 56), plus 30's harmless one. B: one run (30); no second in 160 runs (child+middle 1-40, middle
   41-80), named plainly.**
-- **The landing**: waits on the lead's relay of the tails (EXACT NEXT STEP 2-3); nothing pushed to t-eng-w3 in box 2 yet.
+- **The landing**: t-eng-w3 4f49571e0 -> 44e0bbbdb by fast-forward (`git merge-base --is-ancestor` true; ls-remote equal), on the
+  tails' GREEN read in their own logs (tail-a c478005d8, tail-b e9fe5975d).
 - **Learned**: a dark stop judged at a fixed distance (GLOW_JUMP) misses any move the bot stretches after it is judged (a planned
   second press): judge the planned move's whole flight from his own constants, as overStop does. "Unlit" is not "blind": trace where
   he came down and what lit it before calling a row the bot's (30 was the measure's). castBots `--rows` needs its path.
