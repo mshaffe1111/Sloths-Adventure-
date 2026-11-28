@@ -1,15 +1,18 @@
 # ENG-DARKW (R-165.597, R-165.598, 3-1's dark words): box 3
 
-## EXACT NEXT STEP (stamped Sat 11-28 2:50 PM ET by `TZ=America/New_York date`; box 3)
-FROZEN: the words + R-165.598 + the dark's toy harness, ONE head: t-eng-darkw-wip at this commit (src = d32ab75b's; only reference/
+## EXACT NEXT STEP (stamped Sat 11-28 2:56 PM ET by `TZ=America/New_York date`; box 3)
+FROZEN: the words + R-165.598 + the dark's toy harness, ONE head: t-eng-darkw-wip f6c18672 (src = d32ab75b's; only reference/
 commits after it). Base t-eng-w3 dcccd1641 (already in it). Hash sent to '@parent'; the lead runs the shard tails, box 3 the CI 'rolled' line +
 tierBots on a frozen tree of it. On the lead's relay: land on t-eng-w3 BY HASH, ls-remote equal, hash to '@parent'.
-THEN (the lead's queue change, box 3): R-165.603 FIRST, before R-165.597/.601: the dark merges touching or overlapping dark boxes into
-ONE zone, so only the first box is a cave mouth (entryPieces dark.ts:230, awakeLights :249 read one zone's box: today each brick's own
-darkEnds (darkEnd :316 -> glowZone :269) pushes its own zone and the next brick's first landings read as a mouth and wake). Toy RED first
-(two touching boxes: the second's lights wake at its edge), GREEN, planted; the merged zone's x0-x1/top-bottom cover the real extent (a
-zig-zag tower is wider than one brick's box); lock + castBots like this freeze; the kit's draft (t-kit-w3a boxl/dark-draft.diff) for the
-proof with the kit merged. Also 3-2, 3-6, 3-9, 6-6 and World 8 lay darks in pieces.
+THEN (the lead's queue change) R-165.603 FIRST, before R-165.597/.601. Its planted toy is BUILT, on its own branch (never on the frozen one):
+t-eng-dark603-wip 051dc483 (dark.test.ts 'a dark laid in touching bricks is ONE dark', RED on f6c18672: brick 2's deep landing light
+wakes, its first piece read as a cave mouth (box3: r603-red); the bricks-apart control GREEN). Today each brick's darkEnds (darkEnd
+dark.ts:316 -> glowZone :269) pushes its own zone; entryPieces (:230) and awakeLights (:249) read that one box. Plan (box 3): when a new
+glow box touches or overlaps a dark already in out.zones (transitively), lay ONE zone over the union box (x0/x1/top/bottom the min/max:
+a zig-zag tower's full extent) AGAIN with glowZone's own pass (the probe finds every rim in the union, so no rim between bricks lacks a
+light; then awakeLights on the union: only the true mouth wakes) and drop the parts. Firefly darks (World 6, 8): the lead to say if
+they merge too. Then the verdicts (darkGaps, darkFlags, darkLandings) on 3-1 x40 both, lock (expected: only stages laid in touching
+bricks, the kit names 3-2, 3-6, 3-9, 6-6, W8: trace each moved one), castBots 3-1 x40, and the kit merged (t-kit-w3a boxl/dark-draft.diff).
 Then R-165.597 + R-165.601, one change, each planted. R-165.597 traced (box3/trace-middle-easy-13-714cd5cc.txt, GEN2_DRAFT=3-1 castBots
 middle Easy 13): a double pressed from x 278 toward the rim at x 70 (left end of 70-516, y 3975): 208 px out, past GLOW_JUMP 200; hold
 0.85, d2 0.48, second press made; down at x 20, y 4256, over the rim at 79.77 s dark. Box 1's plan (REPORT at e4aaf124, step 4) holds, with:
@@ -33,8 +36,6 @@ height + 4, or landing neither back on it nor on higher ground.
   (onDarkToy: World 3's manifest frozen); every kit-merge red of dark + darkBots wrapped onto the toy at d32ab75b, pins unchanged.
   Commits 6a644847, 5bfbc051, f8352653, d32ab75b. Checks on b330944f: tsc 0, generality PASS, dotTips 13/13, playerText 77/77.
 ## Box 2 runs (finished past the line, recorded here)
-RUNNING at the line (frozen trees; logs /home/user/wt/logs/): castBots 3-1 x40 on b330944f (rows-fix-b330944f); lockall base
-dcccd1641 -> --check b330944f (lock-check.log); h5/k5 (step 1). Stopped as superseded: h3/k3 (0cb002c0), h4/k4 (b1a8bbe6).
 - castBots 3-1 x40 on b330944f (box2/rows-fix-, sum-fix-b330944f.*) vs base dcccd1641: 200/200 keys; ONE row moved, middle Normal 30's
   dark verdict only (same run: time, crossed 30, climbed 3, every other field equal): its unlit rim x 684 y 10326 at 157.20 s clears by
   R-165.598's measure. middle Easy 13 still unlit, unchanged (R-165.597's, not in this head). Nothing new unlit.
@@ -44,6 +45,10 @@ dcccd1641 -> --check b330944f (lock-check.log); h5/k5 (step 1). Stopped as super
   wrap, on 5bfbc051 + e80ca0aa, dark 7 + darkBots 17 red: box2/kit-prewrap-*.txt). Step 1 DONE: every kit-merge red is green on the toy.
 ## Polish check: no screen or art changed; Dot's words only. The bubble not shot: the line ORDER is proven in RealPlay instead. Pushback: none on the items. dotTips.test's "the teach not played yet (a later flag)" case stays: zoneLine is unchanged; the wait is
    its own check. The protoStage hints' dotLinesData rows stay (the kit retires them, t-kit-w3a).
+## Learned (box 3, Sat 11-28 2:56 PM ET): a summary line is read in its tool before it is trusted either way (lockall's 'gained' is an absolute
+   list, lockall.ts:29); castBots runs the hand-built 3-1 unless GEN2_DRAFT=3-1 (my first trace was the wrong stage); a shallow clone
+   fails roadmapcheck/timecheck (unshallow, 2 min); the next change's RED toy lives on a sibling branch, so the freeze's tip stays
+   landable. Lessons: LAWS 3, 5; D30, D36, D57, D59.
 ## Learned (box 2): push a run's output the moment it lands (box 1's base suite FINISHED green in its own container, 0 fail: proof/base-suite-s{1,2,3}-44e0bbbdb.txt, 9bca69d5; the 'died' line was wrong). A
    toy's freeze is proved on the merge it guards, not by a self-test on the base. Lessons: LAWS 3, 5; D19 (RealPlay, the engine's own path); D50; D57; D59; D40 (the pins moved
    to a toy, not re-recorded).
