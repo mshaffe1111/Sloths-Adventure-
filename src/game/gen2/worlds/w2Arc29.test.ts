@@ -17,7 +17,7 @@ import { STAGE_LINES } from '../../pokeyJournal.ts';
 import { countWord, goalLine, sealedLine } from '../../stagePlan.ts';
 import { generateStage, setLayoutVariant } from '../../stageGenerator.ts';
 import { DECOR_CLEAR, dressClear } from '../../protoStage.ts';
-import { retintBand, shadowEdge, shadowRetint } from '../../riverArt.ts';
+import { retintBand, shadowEdge, shadowRetint, THRONE_RETINT_FROM, W2_SHADOW_RETINT } from '../../riverArt.ts';
 import { W2_FRAMES } from '../../w2PropsData.ts';
 import { COURT_29, DRUM_CARD_29, KICK_29, LINES_29, MISSION_29, STAGE_29 } from './w2Arc29.ts';
 import { DOT_LINES } from '../../dotLinesData.ts';
@@ -255,6 +255,24 @@ test('2-9 court: the dais band\'s anti-aliased rim is re-tinted with it (BUILD-2
   const px0 = new Uint8ClampedArray(px.length);
   px0.set([192, 188, 173, 255], 0);
   assert.equal(retintBand(px0, W, H, 0), 0, 'a rim pixel with no band beside it is kept');
+});
+
+test("2-9 court: the throne's keying holes (the sheet's white shut in by reeds: the crown's diamond, the teeth under the right pad) go see-through, its canopy's painted highlights kept (BUILD-29-s)", () => {
+  // measured on w2-props.webp's throne (BUILD-29-s): the canopy's last pale painted pixel is row 134 (e.g. 255,251,236 at x 133, row 130);
+  // the first crown hole row is 156 (the hole's white 255,252,247 at x 98, row 166). A new sheet moves these rows: re-measure.
+  const H = W2_FRAMES.throne.h;
+  assert.equal(H, 420, 'the measured throne frame');
+  assert.equal(W2_SHADOW_RETINT.throne, THRONE_RETINT_FROM, 'the throne re-tints from THRONE_RETINT_FROM');
+  const from = Math.floor(H * THRONE_RETINT_FROM);
+  assert.ok(from > 134, `the start row ${from} is under the canopy's last painted highlight (row 134)`);
+  assert.ok(from <= 156, `the start row ${from} reaches the crown's first hole row (156)`);
+  assert.ok(Math.floor(H * 0.84) > 166, "PLANT: box 17's start (0.84, the foot's band alone) misses the crown hole");
+  // a 1 x 2 picture: row 0 the canopy's highlight (above the start), row 1 the crown hole's white (from the start down)
+  const px = new Uint8ClampedArray([255, 251, 236, 255, 255, 252, 247, 255]);
+  const n = retintBand(px, 1, 2, 1);
+  assert.equal(n, 1, 'the hole alone changed');
+  assert.deepEqual(Array.from(px.slice(0, 4)), [255, 251, 236, 255], "the canopy's highlight above the start is kept");
+  assert.ok(px[4] < 60 && px[7] <= 12, `the hole's white is see-through: ${Array.from(px.slice(4, 8))}`);
 });
 
 /** every piece laid in the court on a stage as Play builds it: dressing within DECOR_CLEAR of a court piece's side, a creature's box over it */

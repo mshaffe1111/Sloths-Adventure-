@@ -59,7 +59,15 @@ export function w2Sheet(): HTMLImageElement | null {
  * From this share of the way down the picture, each pale, colourless pixel is re-tinted a dark shadow (shadowRetint), once, into its
  * own canvas; the painted piece above is untouched. Not a keying fringe: the band is opaque (alpha about 250), so no key removes it.
  */
-export const W2_SHADOW_RETINT: Partial<Record<W2Piece, number>> = { dais: 0.58, throne: 0.84 };
+/**
+ * Where the throne's re-tint starts (BUILD-29-s): from just under its leaf canopy, not only at its foot. The cut left the sheet's white
+ * in the holes the key could not reach (shut in by reeds): a white diamond in the crown, a white strip left of the back and a row of
+ * white "teeth" under the right arm's pad, all read on the court's still at phone size, sideways. A hole's pure white goes see-through
+ * (shadowRetint's alpha falls to 0 as the pixel nears white) and its grey fringe a dark gap. Measured on w2-props.webp's throne (226 x
+ * 420): the canopy's last pale painted pixel is row 134, the first crown hole row 156; 0.36 starts at row 151, between them.
+ */
+export const THRONE_RETINT_FROM = 0.36;
+export const W2_SHADOW_RETINT: Partial<Record<W2Piece, number>> = { dais: 0.58, throne: THRONE_RETINT_FROM };
 /** the re-tint's pixel rule: a pale (mean over 185), colourless (spread under 35) pixel -> a dark brown shadow, as see-through as it
  *  was pale; anything else is kept (null) */
 export function shadowRetint(r: number, g: number, b: number, a: number): [number, number, number, number] | null {
