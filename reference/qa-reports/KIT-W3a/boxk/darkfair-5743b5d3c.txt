@@ -1,0 +1,36 @@
+normal 1: 0 breaches
+  sections: w3-ledge w3-root-down w3-drops w3-root-down w3-two-roots w3-walk w3-cap-down w3-root-down w3-ledge w3-ledge w3-ledge w3-cap-steps w3-shelf-hops w3-two-roots w3-drops w3-ledge w3-ledge w3-ledge w3-root-down w3-walk w3-two-roots w3-root-down w3-ledge
+easy 1: 0 breaches
+  sections: w3-ledge w3-root-down w3-drops w3-root-down w3-two-roots w3-walk w3-cap-down w3-root-down w3-ledge w3-ledge w3-ledge w3-cap-steps w3-shelf-hops w3-two-roots w3-drops w3-ledge w3-ledge w3-ledge w3-root-down w3-walk w3-two-roots w3-root-down w3-ledge
+normal 2: 0 breaches
+  sections: w3-ledge w3-root-down w3-drops w3-root-down w3-two-roots w3-cap-down w3-walk w3-root-down w3-ledge w3-ledge w3-ledge w3-shelf-hops w3-drops w3-walk w3-two-roots w3-ledge w3-ledge w3-ledge w3-cap-steps w3-drops w3-cap-down w3-walk w3-ledge
+easy 2: 0 breaches
+  sections: w3-ledge w3-root-down w3-drops w3-root-down w3-two-roots w3-cap-down w3-walk w3-root-down w3-ledge w3-ledge w3-ledge w3-shelf-hops w3-drops w3-walk w3-two-roots w3-ledge w3-ledge w3-ledge w3-cap-steps w3-drops w3-cap-down w3-walk w3-ledge
+normal 3: 0 breaches
+  sections: w3-ledge w3-drops w3-root-down w3-drops w3-cap-down w3-two-roots w3-drops w3-walk w3-ledge w3-ledge w3-root-down w3-cap-down w3-shelf-hops w3-walk w3-drops w3-ledge w3-ledge w3-ledge w3-two-roots w3-cap-steps w3-root-down w3-shelf-hops w3-ledge
+easy 3: 0 breaches
+  sections: w3-ledge w3-drops w3-root-down w3-drops w3-cap-down w3-two-roots w3-drops w3-walk w3-ledge w3-ledge w3-root-down w3-cap-down w3-shelf-hops w3-walk w3-drops w3-ledge w3-ledge w3-ledge w3-two-roots w3-cap-steps w3-root-down w3-shelf-hops w3-ledge
+normal 4: 0 breaches
+  sections: w3-ledge w3-root-down w3-drops w3-drops w3-two-roots w3-cap-steps w3-walk w3-cap-down w3-ledge w3-ledge w3-root-down w3-two-roots w3-drops w3-cap-steps w3-ledge w3-ledge w3-root-down w3-walk w3-shelf-hops w3-two-roots w3-ledge
+easy 4: 0 breaches
+  sections: w3-ledge w3-root-down w3-drops w3-drops w3-two-roots w3-cap-steps w3-walk w3-cap-down w3-ledge w3-ledge w3-root-down w3-two-roots w3-drops w3-cap-steps w3-ledge w3-ledge w3-root-down w3-walk w3-shelf-hops w3-two-roots w3-ledge
+normal 5: 0 breaches
+  sections: w3-ledge w3-drops w3-root-down w3-drops w3-two-roots w3-cap-steps w3-cap-down w3-drops w3-ledge w3-ledge w3-ledge w3-root-down w3-cap-steps w3-two-roots w3-cap-down w3-ledge w3-ledge w3-root-down w3-walk w3-drops w3-shelf-hops w3-cap-steps w3-ledge
+easy 5: 0 breaches
+  sections: w3-ledge w3-drops w3-root-down w3-drops w3-two-roots w3-cap-steps w3-cap-down w3-drops w3-ledge w3-ledge w3-ledge w3-root-down w3-cap-steps w3-two-roots w3-cap-down w3-ledge w3-ledge w3-root-down w3-walk w3-drops w3-shelf-hops w3-cap-steps w3-ledge
+normal 6: 0 breaches
+  sections: w3-ledge w3-root-down w3-drops w3-root-down w3-walk w3-shelf-hops w3-cap-down w3-cap-steps w3-ledge w3-ledge w3-ledge w3-two-roots w3-root-down w3-cap-down w3-walk w3-ledge w3-ledge w3-ledge w3-drops w3-cap-steps w3-two-roots w3-root-down w3-ledge
+easy 6: 0 breaches
+  sections: w3-ledge w3-root-down w3-drops w3-root-down w3-walk w3-shelf-hops w3-cap-down w3-cap-steps w3-ledge w3-ledge w3-ledge w3-two-roots w3-root-down w3-cap-down w3-walk w3-ledge w3-ledge w3-ledge w3-drops w3-cap-steps w3-two-roots w3-root-down w3-ledge
+normal 7: 0 breaches
+  sections: w3-ledge w3-drops w3-root-down w3-drops w3-two-roots w3-shelf-hops w3-cap-down w3-root-down w3-ledge w3-ledge w3-ledge w3-drops w3-walk w3-cap-steps w3-cap-down w3-root-down w3-ledge w3-ledge w3-ledge w3-walk w3-cap-steps w3-two-roots w3-ledge
+easy 7: 0 breaches
+  sections: w3-ledge w3-drops w3-root-down w3-drops w3-two-roots w3-shelf-hops w3-cap-down w3-root-down w3-ledge w3-ledge w3-ledge w3-drops w3-walk w3-cap-steps w3-cap-down w3-root-down w3-ledge w3-ledge w3-ledge w3-walk w3-cap-steps w3-two-roots w3-ledge
+normal 8: 0 breaches
+  sections: w3-ledge w3-drops w3-root-down w3-drops w3-two-roots w3-cap-steps w3-walk w3-cap-down w3-ledge w3-ledge w3-drops w3-two-roots w3-root-down w3-cap-down w3-ledge w3-ledge w3-shelf-hops w3-drops w3-two-roots w3-cap-down w3-ledge
+easy 8: 0 breaches
+  sections: w3-ledge w3-drops w3-root-down w3-drops w3-two-roots w3-cap-steps w3-walk w3-cap-down w3-ledge w3-ledge w3-drops w3-two-roots w3-root-down w3-cap-down w3-ledge w3-ledge w3-shelf-hops w3-drops w3-two-roots w3-cap-down w3-ledge
+easy 30: 0 breaches
+  sections: w3-ledge w3-root-down w3-drops w3-root-down w3-cap-down w3-two-roots w3-walk w3-shelf-hops w3-ledge w3-ledge w3-ledge w3-drops w3-two-roots w3-cap-steps w3-walk w3-cap-down w3-ledge w3-ledge w3-ledge w3-root-down w3-two-roots w3-walk w3-ledge
+DARKFAIR: 0 breaches over 17 rolls
+EXIT 0

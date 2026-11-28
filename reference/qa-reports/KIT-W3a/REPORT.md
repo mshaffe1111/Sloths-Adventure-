@@ -29,13 +29,28 @@ E1 lane). Start with dark 11 and 16 (they read as real fairness faults). (3) The
 fits the keeper's ruling. The engine fault is R-165.600 (engine lane). The REPORT gives BOTH measures (a right-running and a left-running T:
 where each line is said against T's rim and the first soft drop), so the fix can be checked against them later.
 NEXT, in order:
-0. THE 7 TRACES: read boxk/darkfair.txt (probe/darkfair.mts on frozen 5743b5d3c, RUNNING at the line: darkLandings, darkGaps and darkFlags on
+MEASURED AT THE LINE: (A) DARKFAIR (boxk/darkfair-5743b5d3c.txt, FINISHED): darkLandings + darkGaps + darkFlags on 3-1's REAL draft row,
+seeds 1-8 x both + Easy 30: 0 BREACHES over 17 rolls, Easy 30 included. So dark 11's red on Easy 30 (in the file run on 9b2c9f0e7) does
+NOT reproduce standalone. Either the head differs (9b2c9f0e7 vs 5743b5d3c: only w3.ts tips/teach list + the unpooled copy) or an earlier
+test in dark.test.ts leaves state behind. ALONE on 9b2c9f0e7 (--test-name-pattern, boxk/dark-11-16-alone-9b2c9f0e7.txt): dark 2, 11 and 16 are
+STILL red with the same words, so test order is ruled out. Left open: the head, or the probe differs from the test's built() (D15: the probe is
+unproven until it reproduces). RUNNING: probe/darkfair.mts SEEDS=30 on 9b2c9f0e7 (boxk/darkfair-30-9b2c.txt). If it shows the breach,
+step 3's w3.ts change moved Easy 30. If 0, the probe misses what the test sees: diff it against dark.test.ts:79-83 + :257-259 before trusting
+its 0/17.
+(B) THORNS (probe/thorns.mts ST31=1, on 632362774, first chain): 0 hurt sources on T's landings on the 5 rolls before the refusal, and
+0 hurt sources ON THE WHOLE STAGE (no thorn vine, hurt floor, heart fall or enemy anywhere); PLANT=1: 15/15 CAUGHT (thornVine,
+hurtFloor and enemy on each of the 5). All three probes STOPPED at Easy 3 (the arc config's Easy 3 is REFUSED, the same blind drop
+x 521-663 as the w3Tower red, part b's). Fixed (8cd8747d2: a refused roll is named, then skipped); the 16 RE-RUNNING on frozen 8cd8747d2
+(boxk/droptip-8x2.txt, thorn-8x2.txt, thorn-plant-8x2.txt). The thorn count to the lead = the finished 16 minus the refused.
+0. THE 7 TRACES: (darkfair above, FINISHED 0/17; probe/darkfair.mts on frozen 5743b5d3c: darkLandings, darkGaps and darkFlags on
    3-1's REAL draft row, dark.test's built(): seeds 1-8 x both + Easy 30). For dark 11: is Easy 30's breach (rim 861,1162 outside the dark
    onto 795,1449, light asleep, landing 90 px from the rim) also on the R1 eight? Which section lays 528-861 and 795-975 (sections line)?
    Mouth lights are dark.ts mouthLights (ruling ii): a landing reached from OUTSIDE the dark should be awake. If the outside rim is a kit
-   brick's exit into T's darkEnds, (k); if mouthLights misses it, (e) with file:line. For dark 16: deepDrop takes roll 1's FIRST sleeping
-   drop rim; on the kit's roll that is likely T's own glow (darkEnds 'glow', a socket light over the landing, w3.ts w3StillDark) hung
-   470 px under the rim. Check whether a prop-socket light skips GLOW_REACH.down (k: the brick's light; e: the dark lay's hang rule).
+   brick's exit into the dark, (k); if mouthLights misses it, (e) with file:line. FIRST LINES (seeds 1-5 x both): 0 breaches of all three
+   verdicts on each, and the REAL draft row lays NO w3-still-dark (its sections line: the draft row has no teach brief; T is the arc's).
+   So T's own glow is NOT the cause on this row. For dark 16: deepDrop takes roll 1's FIRST sleeping drop rim of the draft row (a W3_DOWN_TOWER
+   brick's: w3-root-down, w3-drops, w3-two-roots...); find which, and why its light hangs 470 px under the rim (past GLOW_REACH.down):
+   (k) if a brick's prop light or shape puts it there, (e) if the dark lay's hang rule does (dark.ts, file:line).
    Then 2, 4, 21, 29, 31 the same way, one line each. Send the lead the 7 lines.
 a. MEASURED SO FAR (boxk/droptip-8x2.txt, probe/droptip.mts on 632362774, RUNNING at the line; 3 of 16 rolls): T runs LEFT on all 3;
    the socket IS at the start of shelf b (x 719-769) but the ENGINE says it as his feet enter T's band, r928-969, 531-537 px BEFORE
