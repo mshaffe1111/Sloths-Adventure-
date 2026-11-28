@@ -42,8 +42,8 @@ No screen or art changed; Dot's words only (the keeper's). The bubble is not sho
 ## Pushback
 - protoStage.ts:2340/:2375 still hold "Too dark to see... Stand still and listen..." (the hand-built 3-1/3-2 hints) and dotLinesData's
   rows; the kit (t-kit-w3a) retires the rows; the proto hints are named here, not changed (outside the packet's two items): the lead's call.
-- "World 8 does not share darkStill": zoneLine's test holds an always-lit dark to its own line; the per-stage World 8 proof (every World 8
-  dark zone has no sleeping light) is not built yet.
+- World 8 does not share darkStill: dotTips.test "World 8 does not share darkStill" (every World 8 stage, layouts 1-2, both settings:
+  no dark zone with a sleeping light, zoneLine gives the fireflies' line) PASS, proof/w8-nodarkstill.txt.
 
 ## Suggestions
 - Kit lane: key 3-1.teach.puff's words in FIRST_OF to the puff's thing so a puff zone line falls back the same way.

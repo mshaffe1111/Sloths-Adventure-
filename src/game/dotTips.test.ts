@@ -256,3 +256,25 @@ test("a zone line is the fallback: a dark zone whose lights sleep says darkStill
   const engine = fs.readFileSync('src/game/engine.ts', 'utf8');
   assert.match(engine, /zoneLine\(z, /, 'the engine says the zones\' first lines through zoneLine');
 });
+
+// World 8 does not share darkStill (ENG-SLIDE box 2): its dark zones lay the fireflies' always-lit lights, so every World 8 stage, two
+// layouts, both settings, says the firefly line through zoneLine, never 3-1's fallback (8-4 is a lanternRun: the engine says no zone line)
+test("World 8 does not share darkStill: no World 8 dark zone has a sleeping light, so zoneLine gives it the fireflies' line", async () => {
+  const { zoneLine, ZONE_LINE } = await import('./dotTips.ts');
+  const { generateAllLevels } = await import('./worldsData.ts');
+  const { generateStage, setLayoutVariant } = await import('./stageGenerator.ts');
+  const ids = generateAllLevels().filter((c) => c.id.startsWith('8-') && !c.secret).map((c) => c.id);
+  assert.ok(ids.length >= 8, `World 8's stages: ${ids.join(', ')}`);
+  let darks = 0;
+  for (const id of ids) for (const seed of [1, 2]) for (const d of ['normal', 'easy'] as const) {
+    setLayoutVariant(seed);
+    let st;
+    try { st = generateStage({ ...generateAllLevels().find((c) => c.id === id && !c.secret)!, unlocked: true }, d); } finally { setLayoutVariant(null); }
+    for (const z of (st.zones ?? []).filter((q) => q.kind === 'dark')) {
+      darks++;
+      assert.ok(!z.lights?.some((l) => l.sleep), `${id} seed ${seed} ${d}: a dark zone with a sleeping light`);
+      assert.equal(zoneLine(z, [], () => false)?.text, ZONE_LINE.dark, `${id} seed ${seed} ${d}`);
+    }
+  }
+  assert.ok(darks > 0, 'World 8 lays dark zones');
+});
