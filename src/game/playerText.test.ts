@@ -218,10 +218,12 @@ test("the Glowworms journal card: its tip and its lore are the keeper's lines wo
 test("3-1's Dot lines: the kit holds the keeper's words exactly, the three teaches are teach tips, the retired rows are gone", async () => {
   const { W3_TIPS, w3Manifest } = await import('./gen2/worlds/w3.ts');
   assert.equal(W3_TIPS['3-1.teach.still'], 'Stand still. Glowworms wake for still sloths!', '3-1.teach.still');
-  assert.equal(W3_TIPS['3-1.teach.drop'], undefined, '3-1.teach.drop withdrawn by the keeper (t-story 71d7c56b)');
+  // (the old words withdrawn, the id kept: the still teach's second line, its own tip on 3-1's own T, the keeper t-story 71d7c56b)
+  assert.equal(W3_TIPS['3-1.teach.drop'], "Then drop! Little drops don't hurt.", '3-1.teach.drop (moved 11-28)');
+  assert.ok(!Object.values(W3_TIPS).includes('Stop, look, then drop. The moss is soft!'), 'the withdrawn drop words are gone');
   assert.equal(W3_TIPS['3-1.teach.puff'], "Puffs light up too! Don't land in the cloud!", '3-1.teach.puff');
   assert.equal(W3_TIPS['3-1.dot.sky'], 'Oh. Oh, Pokey. They all woke up for you.', '3-1.dot.sky');
-  assert.deepEqual([...(w3Manifest().teachTips ?? [])], ['3-1.teach.still', '3-1.teach.puff'], 'the teach tips');
+  assert.deepEqual([...(w3Manifest().teachTips ?? [])], ['3-1.teach.still', '3-1.teach.drop', '3-1.teach.puff'], 'the teach tips');
   assert.equal(w3Manifest().tips?.['3-1.dot.sky'], W3_TIPS['3-1.dot.sky'], 'the manifest speaks the kit\'s words');
   const { DOT_LINES } = await import('./dotLinesData.ts');
   const { FIRST_OF } = await import('./dotTips.ts');
@@ -229,6 +231,23 @@ test("3-1's Dot lines: the kit holds the keeper's words exactly, the three teach
     assert.ok(!DOT_LINES.some((r) => r[0] === id), `${id} retired from dotLinesData`);
     assert.equal(FIRST_OF[id], undefined, `${id} retired from dotTips FIRST_OF`);
   }
+});
+
+// 3-1's own T holds the drop line (w3StillDark is shared: 3-2's pool reads it, w3Noise, so a tip on it would speak in 3-2 too): the copy
+// is 3-1's alone, the same brick plus ONE tip at the start of the second shelf, and stays out of the draft manifest's pool (KIT-W3a box k;
+// where the engine says it on the built tower, and the first soft drop 800+ px on: probe/droptip.mts)
+test("3-1's T: its own copy of the still brick holds 3-1.teach.drop on the second shelf, and the shared brick holds no tip", async () => {
+  const { w3StillDark31, w3StillDark, w3Manifest, W3_TIPS } = await import('./gen2/worlds/w3.ts');
+  const tips = w3StillDark31.sockets.filter((s) => s.role === 'tip');
+  assert.deepEqual(tips.map((s) => [s.allow, s.on]), [[['3-1.teach.drop'], 'b']], "the copy's one tip, on the second shelf");
+  assert.ok(W3_TIPS[tips[0].allow![0]], 'the kit has words for it');
+  assert.deepEqual(w3StillDark31.sockets.filter((s) => s.role !== 'tip'), w3StillDark.sockets, 'otherwise the same sockets');
+  assert.deepEqual(w3StillDark31.pieces, w3StillDark.pieces, 'the same shelves');
+  assert.equal(w3StillDark31.teaches, w3StillDark.teaches);
+  assert.deepEqual([...(w3StillDark31.feel ?? [])], ['3-1']);
+  assert.equal(w3StillDark31.own, true);
+  assert.ok(!w3StillDark.sockets.some((s) => s.role === 'tip'), 'the shared brick speaks on no stage');
+  assert.ok(!w3Manifest().sections.some((t) => t.id === w3StillDark31.id), "not in the draft's pool: no other World 3 roll moves");
 });
 
 // 3-1's own arrival holds the still teach (w3Ledge is World 3's shared start: a tip there would speak on every World 3 start); it is 3-1's

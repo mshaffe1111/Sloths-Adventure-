@@ -59,16 +59,18 @@ export const W3_LESSON = { down: 'down', still: 'still' } as const;
  * 3557af5c, 11-28); playerText.test holds each equal. A tip socket names its line by id (`{ role: 'tip', allow: [id] }`, as w1.ts dot()).
  */
 export const W3_TIPS: Record<string, string> = {
-  /** TEACH, 800+ px before T (the teach brick w3-still-dark). Its second line (the keeper, t-story 71d7c56b, replacing the withdrawn
-   *  3-1.teach.drop): "Then drop! Little drops don't hurt." is NOT wired yet: a kit tip is one string (KIT-W3a REPORT, box j) */
+  /** TEACH, 800+ px before T (the teach brick w3-still-dark), on 3-1's own arrival (w3Arrive31) */
   '3-1.teach.still': 'Stand still. Glowworms wake for still sloths!',
+  /** TEACH, the still teach's second line (the keeper, t-story 71d7c56b; the old words withdrawn, the id kept): its own tip on its own
+   *  socket at the start of T's second shelf, on 3-1's copy of T (w3StillDark31), 800+ px before T's first soft drop (KIT-W3a box k) */
+  '3-1.teach.drop': "Then drop! Little drops don't hurt.",
   /** TEACH, 800+ px before W (the puffs light the landings) */
   '3-1.teach.puff': "Puffs light up too! Don't land in the cloud!",
   /** STORY, once at S, when he stands still on the last rim and they all wake at once */
   '3-1.dot.sky': 'Oh. Oh, Pokey. They all woke up for you.',
 };
 /** World 3's teach lines (WorldManifest.teachTips): said as the stage's own TEACH on Normal's default Tips and on Help (D50) */
-export const W3_TEACH: readonly string[] = ['3-1.teach.still', '3-1.teach.puff'];
+export const W3_TEACH: readonly string[] = ['3-1.teach.still', '3-1.teach.drop', '3-1.teach.puff'];
 
 /**
  * World 3's cast rows (predators/world3.ts OCELOT and JAGUAR, run by the creature kit when a brief casts them): bodies as Worlds 6-8 lay
@@ -336,6 +338,21 @@ export const w3StillDark: SectionTemplate = {
   exitDy: 100,
   sockets: [...darkEnds('a', 'b', 'glow'), { id: 'flag', role: 'flag', on: 'a', t: 0.4 }, { id: 'petal', role: 'pickup', on: 'b', t: 0.5, dn: 34 }],
   mirrorable: false,
+};
+
+/**
+ * 3-1's own T (w3StillDark is shared: 3-2's pool reads it, w3Noise, so a 3-1 line on it would speak in 3-2 too): the same brick, `feel`
+ * 3-1 and `own`, with the still teach's second line, 3-1.teach.drop, on its own socket at the start of the second shelf, where he lands
+ * after the stop (KIT-W3a box k; the lead's packet KIT-W3a-k step 3). It joins 3-1's pool from the arc in place of w3StillDark, never
+ * the draft's manifest (no other stage's roll moves).
+ */
+export const w3StillDark31: SectionTemplate = {
+  ...w3StillDark,
+  id: 'w3-still-dark-3-1',
+  name: "3-1's glowworms wake on a stop",
+  feel: ['3-1'],
+  own: true,
+  sockets: [...w3StillDark.sockets, { id: 'tip-drop', role: 'tip', on: 'b', t: 0.1, allow: ['3-1.teach.drop'] }],
 };
 
 /** the down tower's bricks (a pool reads them after the way down's): two climb shapes (root-down, two-roots), two bounce shapes (cap-down,
