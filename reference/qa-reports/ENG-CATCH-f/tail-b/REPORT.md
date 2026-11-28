@@ -17,12 +17,12 @@ Started 11:55 AM ET Sat 11-28 (`TZ=America/New_York date`); branch t-eng-catch-t
 2. CI tool line (gates.yml:157 word for word): started 12:20 PM ET inside the box, ended 12:25 PM ET. **GREEN**: tests 355, pass 354,
    fail 0, cancelled 0, todo 1 (296.9 s). The one `not ok` is marked `# TODO` (chase bots, OPEN: the CHILD bot on Normal reaches the fork
    on 2 or more of 3 seeds, measured 1 of 3, ENG-B4). ci-tool-line.txt
-3. tierBots: started 12:25 PM ET on the lead's word (past the box); result below / tierBots.txt.
+3. tierBots (`npx tsx --test tools/inspect/tierBots.test.ts`): started 12:25 PM ET on the lead's word (past the box), ended 12:29 PM ET.
+   **GREEN**: tests 9, pass 9, fail 0, cancelled 0, todo 0 (191.9 s). tierBots.txt
+
+After the runs: the frozen tree's `git status --porcelain` is empty (only the node_modules link is untracked), HEAD still 1b289d86f.
 
 ## EXACT NEXT STEP
-(written 12:21 PM ET Sat 11-28, by `TZ=America/New_York date`)
-- The CI tool line is running on the frozen tree; when it ends, record its counts line here and in ci-tool-line.txt, push, and message the lead.
-- Then tierBots (`npx tsx --test tools/inspect/tierBots.test.ts`, about 4 min) on the same frozen tree /home/user/frozen-1b289 at
-  1b289d86f, if the lead says to run it past the box; else the next box runs it there first.
-- Remove the tree only after `chattr -R -i /home/user/frozen-1b289/src /home/user/frozen-1b289/tools`.
-- UPDATE (12:21 PM ET): the lead's word: run tierBots right after the tool line on the same frozen tree, past the box; then push, message, stop.
+(written 12:29 PM ET Sat 11-28, by `TZ=America/New_York date`)
+- Nothing left in this packet: all three gates ran and are GREEN on frozen 1b289d86f. The lead picks up from these counts.
+- The frozen tree /home/user/frozen-1b289 stays as it is; remove it only after `chattr -R -i` on its src and tools.
