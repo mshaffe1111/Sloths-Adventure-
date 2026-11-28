@@ -1,0 +1,49 @@
+# ENG-FLAG-b: the glow marker (lane B box 2). Branch t-eng-flag-b, cut from t-eng-w3 47b7953e. Opus 5.5 xhigh
+
+## EXACT NEXT STEP (written Sat 11/28 5:26 PM ET, at the box line by `TZ=America/New_York date`)
+NOT FROZEN, NOT LANDED: the bar "flags 0 of 16 on the kit head" is NOT met. On 797fbc25 WITH the marker: 15 flags errors on 11 of 16
+rolls, ONE family, "flags: none before the hard node n11, 13-15k px along the way (within 2400 px)"; n11 is the combine node that is
+'pool short' on 16/16 rolls ("n11 combine: asks 'g': no g section in the pool"). CAUSE UNPROVEN: either the kit's pool-short fill
+lays no flag there (kit's) or a late keep-clear zone (a puff?) takes the flag down at pipeline.ts flagInZone (engine's, box 1
+suggestion 2). NEXT: (1) the lead rules whether n11 is the kit's or the engine's; (2) if engine: probe one refusing roll (seed list in
+r1-797fbc25-marker.txt) with a print at pipeline.ts flagInZone naming each flag taken down near n11 and the zone kind that took it;
+(3) once the gates below finish green: freeze 1958d6e6+reports, '@parent', land on the relay as ruled. Gates still RUNNING at the line
+(lock tip/branch, 3-shard suite, CI tool line, seedlist 1-1): their counts are added below when they finish, or named UNRUN.
+
+## What landed on the branch (1958d6e6, the marker only; the FLAG_FIT 91 fallback is NOT here: t-eng-flag-fallback = be52e839)
+- zones.ts: `glow?: true` on Zone (the lead's ruling 1, an Architect-level type change); `keepsClear = !(dark && glow)`: the KIND,
+  never the lights' sleep. Set where every glowworm dark is made: gen2/dark.ts glowZone; and, spread (law 10: the same proxy lived
+  there), protoStage.ts glowDark + roomDark and kitStage.ts's light room, whose darks were "glow" only because their lights sleep at
+  build. Every other dark (dark.ts fireflyZone, w8Lantern, meecaStage) is unmarked and keeps clear exactly as before.
+- dark.test.ts ruling A: inputs now `{kind:'dark'}` -> true, `{kind:'dark', glow:true}` -> false (intent kept: fireflies keep clear,
+  glowworms do not). NEW toy 'the glow marker': (a) the brick's own emitters (relay/DARK_EMIT) lay a glowworm dark over one rimless
+  shelf: 0 lights asleep, keepsClear false; (b) a rolled glowworm dark with every light woken: keepsClear false.
+- ENG-DARK/planted-faults.py: 'ruling A off' re-anchored on the new keepsClear line; 2 new plants: 'the glow marker dropped'
+  (glowZone unmarked), 'the glow marker unread' (keepsClear back on 'a sleeping light').
+
+## Counts (every claim with its line; files in this folder)
+- Toy 'the glow marker' (dark.test.ts): 47b7953e + this test file: ruling A not ok (dark.test.ts:130, actual true), the glow marker
+  not ok (dark.test.ts:144, actual true): pass 1 fail 2 (toy-red-47b7953e.txt). 1958d6e6: pass 3 fail 0 (toy-green-1958d6e6.txt).
+- Plants on a frozen worktree of 1958d6e6 (ENG-DARK/planted-faults.py, ONLY the 3): CAUGHT 3 of 3, exit 0 (plants-1958d6e6.txt).
+- tsc 0; generalitycheck PASS (26 literals, 26 known).
+- 3-1's real row, probe/r1count.mts (KIT-W3a r1.mts + every error counted by family; r1.mts:54 prints only the first 4, so 4 'pool
+  short' lines HID every flags line on 797fbc25: my first run read 0 flags on both sides for that reason only):
+  - ff52d010 (box 1's head), my exact diff: marker 16 rolls, 16 clean, 0 refused, flags 0/16. No marker: 7 clean, 9 refused,
+    flags 17 errors on 9 rolls (way apart 26, exit 8 lines). The real-row plant bites.
+  - 797fbc25 (the kit's current src; 4cbbaea9 adds reports only): no marker: flags 64 errors on 15/16 rolls (way apart 29, none
+    before hard n11 17, n13 10, exit 5, n8 3). Marker: flags 15 on 11/16, ALL "none before the hard node n11". Other families, the
+    kit's, identical both ways: pool short 219/16 rolls, node code 57/12, ask 144/16; 0 of 16 clean either way.
+
+## Polish check
+No stills: the marker moves no piece, flag or light on any registered stage (lock above); 3-1 is a draft. Nothing judged by label.
+
+## Learned
+- Read the probe's print before trusting its silence: r1.mts prints errs.slice(0, 4), so 4 'pool short' errors hid every later family.
+- A marker replacing a proxy is spread to every constructor the proxy covered (grep the kind, then the state the proxy read).
+
+## Suggestions
+1. KIT-W3a/probe/r1.mts:54: count every error by family (probe/r1count.mts here does) so the kit's family counts are not undercounts.
+2. pipeline.ts flagInZone takes a flag down with no re-placement (box 1's suggestion 2): a late keep-clear zone on any tower refuses
+   the roll the same way; re-run towerFlags against sink.zones. Not needed for 3-1 with the marker.
+Lessons applied: D15 (box 1's reading re-checked: the proxy covered 3 more constructors), D19 (rolled the pipeline's own path),
+D168 (importers of zones.ts/dark.ts = the whole unit suite, frozen, 3 shards), D170 (lock vs the tip), rule 22 (no rule or test loosened).
