@@ -35,9 +35,7 @@ export const FIRST_OF: Readonly<Record<string, string>> = {
   'hint.2-7.basket': 'basketLift',
   'hint.2-9.guards': 'spearGuard',
   // World 3
-  'hint.3-1.dark': 'dark',
   'hint.3-1.spores': 'spores',
-  'eng.glow.woke': 'glowworms',
   'hint.3-2.eyes': 'eyes',
   'eng.watch.hide.fern': 'eyes',
   'hint.3-3.prowler': 'prowler',
@@ -141,7 +139,6 @@ export const REMINDS_OF: Readonly<Record<string, string>> = {
   'hint.2-9.court': 'spearGuard',
   'hint.2-9.kick': 'spearGuard',
   // World 3
-  'hint.3-2.dark': 'dark',
   'hint.3-2.fern': 'eyes',
   'Hide! Into a fern!': 'eyes',
   'hint.3-6.dark': 'glowworms',

@@ -55,10 +55,21 @@ export const W3_ART = {
 export const W3_LESSON = { down: 'down', still: 'still' } as const;
 
 /**
- * Dot's words in World 3's kit: the story keeper's only (level.md rule 17). None yet: the keeper writes 3-1's lines with its build; a
- * brick that teaches carries no tip until then (the tip socket is the build's).
+ * Dot's words in World 3's kit: the story keeper's only (level.md rule 17), word for word from reference/story/lines-3-1.md (origin/t-story
+ * 3557af5c, 11-28); playerText.test holds each equal. A tip socket names its line by id (`{ role: 'tip', allow: [id] }`, as w1.ts dot()).
  */
-export const W3_TIPS: Record<string, string> = {};
+export const W3_TIPS: Record<string, string> = {
+  /** TEACH, 800+ px before T (the teach brick w3-still-dark) */
+  '3-1.teach.still': 'Stand still. Glowworms wake for still sloths!',
+  /** TEACH, 800+ px before D_ (the first way down: soft drops) */
+  '3-1.teach.drop': 'Stop, look, then drop. The moss is soft!',
+  /** TEACH, 800+ px before W (the puffs light the landings) */
+  '3-1.teach.puff': "Puffs light up too! Don't land in the cloud!",
+  /** STORY, once at S, when he stands still on the last rim and they all wake at once */
+  '3-1.dot.sky': 'Oh. Oh, Pokey. They all woke up for you.',
+};
+/** World 3's teach lines (WorldManifest.teachTips): said as the stage's own TEACH on Normal's default Tips and on Help (D50) */
+export const W3_TEACH: readonly string[] = ['3-1.teach.still', '3-1.teach.drop', '3-1.teach.puff'];
 
 /**
  * World 3's cast rows (predators/world3.ts OCELOT and JAGUAR, run by the creature kit when a brief casts them): bodies as Worlds 6-8 lay
@@ -499,6 +510,7 @@ export function w3Manifest(): WorldManifest {
     handBuilt: [],
     lessons: { jump: '1-1', double: '1-1', bounce: '1-1', climb: '1-4', creak: '1-5', swing: '1-6' },
     tips: W3_TIPS,
+    teachTips: W3_TEACH,
     required: {},
     hazards: W3_HAZARDS,
   };
