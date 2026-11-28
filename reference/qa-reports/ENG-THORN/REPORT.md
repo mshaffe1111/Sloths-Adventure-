@@ -4,8 +4,10 @@ of 3b1e4146a (git status clean, HEAD checked): the 3 suite shards (RUNNING; 0 fa
 the lock: recorded on t-eng-w3 47b7953e (`--out lock-base.json`, RUNNING, slow: at 2-3) and on the head (`--out lock-head.json`, RUNNING, at
 6-2). They are compared byte for byte (stronger than `--check`: any changed part changes a byte); any difference -> `--check lock-base.json`
 on the head to name the stage and part. Wait for each; paste its counts line. (2) All green: FREEZE (a) = 3b1e4146a -> '@parent'. If
-t-eng-w3 moved past 47b7953e (ls-remote first), merge the landed hash first and re-run the D168 set. (3) Land on the lead's relay. (4) (b): see
-Unresolved; its branch t-eng-thorn-b is cut from 3b1e4146a (if (a) changes, rebase it onto the frozen head).
+t-eng-w3 moved past 47b7953e (ls-remote first), merge the landed hash first and re-run the D168 set. (3) Land on the lead's relay. (4) (b): THE LEAD
+RULED (i) at 5:43 PM (Pushback 1): ruling (a) holds for shelves; the builder lays thorn shelves across the shaft's JUMPS (a missed or wrong
+jump lands on thorns). Next: the real-geometry toy (a thorn shelf across a real 3-1 jump, never under a storey), then the lock, the shards
+and stills (Normal + Easy, upright + sideways); Unresolved. t-eng-thorn-b is cut from 3b1e4146a (if (a) changes, rebase it onto the frozen head).
 ## Box 6 done-items
 1. **(a)'s gates, counted (0 fail so far):** tsc EXIT 0; generalitycheck PASS (68 engine files, 26 literals, 26 known); the CI tool line
    (gates.yml:157, CI=1 FORCE_COLOR=1, pipefail): `# tests 355 # pass 354 # fail 0 # todo 1` EXIT 0 (the todo: chaseBots.test.ts:110, the named
@@ -28,7 +30,7 @@ None yet, by rule 29: no stills until (b)'s head is green. Probe (scratch): on a
 whole x (e.g. Normal 1: bed 627..781 @1485 under 598..944 @1305), so no walk-off reaches it and the engine check reaches it only by `fly`. The
 toy proves the laying and the engine, NOT a real wrong-drop layout. Not shown to anyone; fixed next box (Unresolved 1).
 ## Pushback
-1. **"Must-take" for a shelf (the lead rules).** Under ruling (a) EVERY tower descent is the route, so the twin refuses any walk-off that lands
+1. **"Must-take" for a shelf: RULED (i) by the lead 5:43 PM.** Under ruling (a) EVERY tower descent is the route, so the twin refuses any walk-off that lands
    on a hurt shelf: a thorn shelf can only be met by a JUMP (a wrong jump across the shaft), never by stepping off the wrong end. 3-1.md :30
    ("a thorn bed under a dark shelf", "a wrong drop") reads as a walk-off. Options: (i) keep (a)'s ruling for shelves (built now, provably
    no set-back loop); the 3-1 builder lays thorn shelves across the shaft's jumps; (ii) narrow must-take to the route's own descents, which
