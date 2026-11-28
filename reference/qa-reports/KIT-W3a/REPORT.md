@@ -1,5 +1,33 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box p, KIT-W3a-p; written 5:47 PM Sat 11-28 ET by `date`, at the line)
+Head: t-kit-w3a 0d5478dfe (pushed; ls-remote = HEAD). Commits: b85cd8165 ruling (1), 0d5478dfe ruling (2) beat 10. Nothing merged (no
+landed hash sent; t-kit-w3a-puff not merged: not yet ready). No run left in the background (D59). Beat 12's brick NOT started (cut for the box).
+(1) DONE b85cd8165: w3ThornGaps31's gaps PLAIN (`hurt` dropped; the comment says it returns in the commit that merges 604 (a), with a test).
+ w3Row31 4/0 (boxp/w3Row31-plain.txt). R1 16 rolls: 0 clean, 16 refused-other, 0 threw; pool short TEST 0 (boxp/r1n-a-plain.txt).
+(2) DONE 0d5478dfe: beat 10 'Cg1>' w3ShaftDrops31 'w3-31-shaft-drops': 4 moss_stone banks stepping DOWN: walk-off 160-180, plain level jump
+ 88-96 (hurt with 604 (a)), walk-off 180-200; landings 180+; declared 752+124+3x48 = 1020 (bar 1026, a HAND count: w3Tower's width gate
+ reads W3_DOWN_TOWER only, w3Tower.test.ts:23/63, not W3_31_GROUND). jobs ['combine'], cap 1, feel 3-1 own, darkEnds a..d 'glow'.
+ TOY w3Row31 test 5 (X node = w3-31-thorn-gaps, C node = w3-31-shaft-drops, neither short; seeds 1-2 x both): 1/0, file 5/0. PLANT (dropped
+ from W3_31_GROUND): 0/1 'pool short at slot 11 (n11 combine ...)' (boxp/plant-c-dropped.txt). w3Tower 13/0, tsc 0, generality PASS.
+R1 AFTER (2), real row, 16 rolls (boxp/r1n-c.txt): 0 clean, 0 flags-only, 16 refused-other, 0 threw; families: signature pool short g 16;
+ #soft laid hurt 16 (engine, R-165.609); #dark@puff no section 16 (W and C: box q's); FLAGS 15 (engine); content 'g' laid
+ climb/bounce/floating/untyped 2 each, ALL on the S node now. GONE: combine pool short 16->0, V14 'g' deal 6->0, V11 'b' 4->0. The new
+ brick is named in 0 refusals.
+FOR THE LEAD (two calls before beat 12 and the puff merge):
+ (a) S 'Sg1_<' holds FOUR slots every roll (slots 13-16; pipeline.ts:738-749's chunk count by share) and asks falling (exitDyOf > 0,
+     pipeline.ts:2571). A cap-1 brick fills 1 of 4. Build it as one 300-400 px drop with no cap (4 copies = 3-1.md :31's "winding drop of
+     4 shelves", but one brick 4x), or as 4-shelf brick + 3 more different falling ground bricks? Rule 10-30 says pieces, not repeats.
+ (b) C is 'g' every slot (R-165.541, pipeline.ts:752): a puff shelf of content 'f' cannot fill C's @puff. C's @puff needs a GROUND
+     section with a spore zone: box q's shelf as 'g', or q's zone on w3-31-shaft-drops (q's lane, so I have not done it).
+NEXT, in order: 1. the lead's (a)/(b). 2. beat 12's brick, toy+plant, R1. 3. merge t-kit-w3a-puff by hash when sent. 4. hurt on X's and C's gaps
+ in the commit that merges 604 (a). 5. extend w3Tower's width gate to W3_31_GROUND (a check, not a rule change). 6. stills of each brick.
+POLISH CHECK: NO stills: every roll still refuses (S pool short 16/16), so no accepted lay to shoot (rule 29). Nothing judged on a screen.
+LEARNED: a plant restored with `git checkout <file>` wipes the uncommitted brick too (it did; re-added the same text and re-proved 5/0):
+ restore a plant with the inverse edit, never checkout. A node's slot count comes from its share, not its letter: read the slot numbers in
+ the pool-short lines before sizing a brick's cap.
+LESSONS APPLIED: D15 (plant both ways), D40 (plain gaps before 604 (a)), D59, level.md 22 (no pipeline line), 23 (real row).
+
 ## EXACT NEXT STEP (box o, KIT-W3a-o; written 5:21 PM Sat 11-28 ET by `date`, at the line)
 Head: t-kit-w3a = the commit after 4cbbaea91 (beat 4's brick + boxo/ evidence + this note). Nothing merged (no landed hash sent). No run left
 in the background (D59). DONE 1 of 4 bricks; (B), beat 10's, beat 12's NOT started (cut for the box, scope not checks).
