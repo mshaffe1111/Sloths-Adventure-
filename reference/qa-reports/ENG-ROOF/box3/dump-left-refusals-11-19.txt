@@ -1,0 +1,4 @@
+SEED 11
+DUMP tower: a blind drop off the piece at x 31-211, y 4150: 497 px to its landing (in view: within 300) | solid 254-518@4366; solid 208-591@4647; catch* 31-211@4150; catch 307-518@4216
+SEED 19
+DUMP tower: a blind drop off the piece at x 33-213, y 4109: 498 px to its landing (in view: within 300) | solid 264-533@4326; solid 218-563@4607; catch* 33-213@4109; catch 0-33@4109; catch 311-533@4176
