@@ -3880,10 +3880,6 @@ export function fillSockets(laid: Laid, budget: StageBudget, kit: WorldKit, seed
     //  it, or keptFoes, which finds an animal by its fill's x, reads it as dropped and Easy lays none there)
     if (R(f.e.x) !== f.fill.x) f.fill.x = R(f.e.x);
   }
-  // (R-165.527: a node whose code names its threat count (`:&kind*n`, threatLeft) is laid to that count by its own sockets and its
-  //  ask's top-up below; the purge's top-up to the goal never stands an animal in it, only in nodes with no threat dial)
-  const topped = topUpFoes(laid, budget, kit, seed, sink, safe, openX, [...foes.filter((f) => kept.has(f)), ...props], undefined, new Set(threatLeft.keys()));
-  fills.push(...topped);
   // (a node whose code asks for creatures (`&`, `&&`, `:&kind*n`, nodeAsks.ts) that its sockets did not lay, in a world whose pieces
   // carry no socket for them (World 1 has none): the rest walk the node's own main pieces, as a purge's top-up walks the stage's,
   // under every rule a top-up keeps (the opening, a flag's lead-in, the zones, the spacing from every animal already standing). The
@@ -3907,6 +3903,12 @@ export function fillSockets(laid: Laid, budget: StageBudget, kit: WorldKit, seed
       }
     }
   }
+  // (R-165.527: a node whose code names its threat count (`:&kind*n`, threatLeft) is laid to that count by its own sockets and its
+  //  ask's top-up above; the purge's top-up to the goal never stands an animal in it, only in nodes with no threat dial. It runs AFTER
+  //  the asks' top-up, so it spends exactly the lay count less every animal the stage already stands, dials and shortfalls included:
+  //  the lead's ruling, ENG-LURE-c, every purge stage)
+  const topped = topUpFoes(laid, budget, kit, seed, sink, safe, openX, [...foes.filter((f) => kept.has(f)), ...props, ...fills.filter((f) => f.role === 'enemy' && f.socket === 'topup' && f.what).map((f) => ({ x: f.x, kind: f.what! }))], undefined, new Set(threatLeft.keys()));
+  fills.push(...topped);
   // (rests are allowed to be quiet: only barren stretches outside them are reported, and a top-up animal fills the stretch it is in)
   const restSpans = laid.sections.filter((s) => s.phase === 'rest' || s.phase === 'start' || s.phase === 'goal').map((s) => (route ? ([legs.get(s.uid)!.s0, legs.get(s.uid)!.s0 + legs.get(s.uid)!.len] as const) : ([s.x0, s.x1] as const)));
   const wayOf = (f: { x: number; y: number }) => (along ? along(f.x, f.y) : f.x);
@@ -4072,7 +4074,9 @@ function topUpFoes(
   const M = kit.manifest;
   const rows = castRows(M, budget.id);
   const lastX = laid.exit.x - 200;
-  const need = ask ? ask.need : budget.quota.lay - sink.enemies.filter((e) => e.x <= lastX).length;
+  // (the purge's: the lay count less EVERY animal standing, wherever it stands, so the stage stands exactly its lay count when the
+  //  pieces hold it: the lead's ruling, ENG-LURE-c)
+  const need = ask ? ask.need : budget.quota.lay - sink.enemies.length;
   if (need <= 0) return [];
   const tagged = rows.filter((c) => c.terrain !== 'air' && c.tags?.includes('topup'));
   const kinds = ask ? ask.kinds : tagged.length ? tagged : rows.filter((c) => c.terrain !== 'air');

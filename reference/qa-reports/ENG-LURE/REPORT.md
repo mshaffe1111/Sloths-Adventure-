@@ -17,6 +17,11 @@ Base: `git fetch origin t-eng-lure-wip-c t-eng-w3 && git checkout -B t-eng-lure-
    or "a dial lays its count", name the clash with numbers to the lead BEFORE changing either (law 22).
    Dialled nodes SHORT of their dial (NOT ours; for the kit lane, R-165.593): X `Xl1&>:&ocelot*2` laid 1 on seeds 1, 2, 3 Normal;
    S `Sl1&<:&ocelot*3` laid 2 on seeds 2 and 3, Normal AND Easy. (The test prints them each run.)
+1b. THE SPORE SPAN FLIP (granted to us by the lead: "the call is your piece, its mirror fault is yours to fix for the whole game"):
+   pipeline.ts:3072 `sporeZoneOn(shelf, z.span && mirrored !== leftward ? { ...z, span: [1 - z.span[1], 1 - z.span[0]] } : z, srng)`.
+   PLANTED RED FIRST: 3-1's draft (a down tower) with lureHarness's kitOf() (DRAFT swapped to '3-1' for that test only), seed 1 Normal
+   lays the toy leftward: assert the cloud covers the patch (zone x0 <= patch.x <= x1) and the ocelot stands; RED today (patch 956,
+   cloud 356-656, no ocelot), green after. Put it in the new lureBots.test.ts or a gen2 toy file (both are ours).
 2. Then box 2's steps 1-4 below (the bot skills on the lure toy, the stills harness, castBots if the lock moves a listed stage, the
    gates, landing). The toy is now on 3-2's LEVEL row (below), so the bot toys and the stills harness build 3-2's draft, not 3-1's.
 
@@ -33,9 +38,10 @@ Base: `git fetch origin t-eng-lure-wip-c t-eng-w3 && git checkout -B t-eng-lure-
   generalitycheck PASS 26/26.
 - The count rule's planted RED, 10908732 (above). No fix committed yet.
 
-## For the lead (open asks)
-1. May box 4 move pipeline.ts:3885 (the purge's top-up call) below the nodeAsks block? (cause (a))
-2. The spore span flip at pipeline.ts:3072: whose lane? (sent with the probe)
+## The lead's rulings (box 3)
+- Toy onto a level row (done). Both asks GRANTED: pipeline.ts:3072 (the span flip, ours, whole game) and fillSockets' top-up move
+  (ours). Both change what is laid: the lock with the key-set diff, every moved row traced (rule 28), castBots on any SHIPPED stage
+  that moves, against MAIN, in the box that lands it (D170, D132). The dark zone on 3-1 (seed 3): the draft's own rule, named only.
 
 ## Lessons applied (box 3)
 D59/D113 (every long run in the background, none waited on in the foreground), D57 (ReadNotifications at each boundary: the
