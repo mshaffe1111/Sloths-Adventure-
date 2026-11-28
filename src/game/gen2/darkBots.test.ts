@@ -756,3 +756,102 @@ test("one line for one lesson: the dark's fallback waits while the stage's own t
   const both = await darkSaid(true);
   assert.deepEqual(both.map((s) => s.replace(/^.*: /, '')), [still], `one line for one lesson, the teach's:\n${both.join('\n')}`);
 });
+
+/** R-165.601's give-ups (ENG-DARKW box 6): on 3-1 x40 the child on Easy gave up 3 dark stops whose light HAD woken (rolls 23, 24, 57:
+ *  each a run-off rim landed on facing away; the step back, the turn and the stand woke the light 2.1-2.3 s in, lit his lead ~4.3 s in,
+ *  and GLOW_GIVEUP (4 s from the stop's start) fired first). A woken light is waited for; the give-up is for a light that never wakes.
+ *  On the toy row (onDarkToy), roll 23: the rim at x 876, y 5509 */
+test("a dark stop's light that has WOKEN is waited for, never given up: the child on Easy toy roll 23 waits at the run-off rim at x 876, y 5509 until its light is lit, and goes over lit (GREEN; planted: noWokeWait)", () => onDarkToy(async () => {
+  const { firstTimer, FT_CHILD_EASY } = await import('../../../tools/inspect/firsttimer.ts');
+  const r = firstTimer(DRAFT, 23, { ...FT_CHILD_EASY, setting: 'easy' }, { cap: 130, dotSetting: true });
+  assert.ok(r.dark, 'a dark record');
+  assert.deepEqual(r.dark.gaveUp, []);
+  assert.deepEqual(r.dark.unlit, []);
+}));
+
+test("the give-up taken on a WOKEN light too (noWokeWait, the plant): the child on Easy toy roll 23 gives up the run-off rim at x 876, y 5509 (RED)", () => onDarkToy(async () => {
+  const { firstTimer, FT_CHILD_EASY } = await import('../../../tools/inspect/firsttimer.ts');
+  const r = firstTimer(DRAFT, 23, { ...FT_CHILD_EASY, setting: 'easy', noWokeWait: true }, { cap: 130, dotSetting: true });
+  assert.ok(r.dark?.gaveUp.some((g) => g.startsWith('the rim at x 876, y 5509 ')), JSON.stringify(r.dark?.gaveUp));
+}));
+
+/** R-165.597 (ENG-DARKW box 3's trace, middle Easy 13 on f6c18672): a DOUBLE pressed 208 px out from a dark rim, past GLOW_JUMP (200),
+ *  his second press made: the pair carried him over the rim at the left end of its piece and down 281 px into the dark, unlit. glowJump
+ *  judged the press by its distance alone. The SHAPE hand-built (lipToy's way): on the draft's engine his ground and his dark are set
+ *  aside for the toy's: a floor 446 px long, its left end a dark rim over a landing 281 px below and past it; the rim's light sleeps (an
+ *  id no stage light has) and wakes the frame his stop is taken. The middle on Easy is stood 208 px in from the rim, running at it at
+ *  full speed, and his thumb is given a double toward it (pending: the press comes through startJump and all his own draws). The press
+ *  planted (x from the rim, kind, its second press) and the run's dark verdict (FTRun.dark: litAhead over the toy rim's crossings) */
+async function doubleToy(noJumpFlight: boolean) {
+  if (readied !== DRAFT) readyDraft(DRAFT);
+  const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
+  const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
+  const { RimWatch } = await import('./dark.ts');
+  const { PHYS } = await import('../physics.ts');
+  type Piece = { id: number; x: number; y: number; width: number };
+  type Rim = { piece: Piece; dir: -1; x: number; y: number; light: { id: number; sleep: boolean } };
+  type Jump = { x: number; kind: string; d2: number; pressed2: boolean };
+  type Bot = {
+    e: { gameTime: number; glowWake: Map<number, number> }; t: number; jump: Jump | null;
+    glowStop: { rim: unknown } | null; glowRims: unknown; rimWatch: unknown;
+    pending: { at: number; dir: -1; kind: 'double'; off: boolean; want: number } | null;
+    prog: { pts: Array<{ x: number; y: number }>; cur: number }; placeAt(x: number, y: number): void; watchRims(): void;
+  };
+  const OUT = 208, DROP = 281, LONG = 446;
+  let rim: Rim | undefined, press: Jump | undefined, stopAt: number | undefined, woke: number | undefined, airAt: number | undefined;
+  const r = firstTimer(DRAFT, 1, { ...CAST_BOTS.middle.easy!, noJumpFlight } as never, { cap: 20, dotSetting: true, onFrame(sim, b) {
+    const bot = b as unknown as Bot, p = sim.p;
+    if (!rim) {
+      if (sim.e.gameTime <= 0.5 || !p.grounded) return;
+      const like = sim.platforms[0], Y = p.y, id = Math.max(...sim.platforms.map((q) => q.id)) + 1;
+      const floor = { ...like, id, x: p.x - OUT, y: Y, width: LONG, type: 'solid' as const, broken: false };
+      const land = { ...like, id: id + 1, x: floor.x - p.width - 400, y: Y + DROP, width: 400, type: 'solid' as const, broken: false };
+      sim.platforms.length = 0;
+      sim.platforms.push(floor, land);
+      const light = { x: land.x + land.width / 2, y: land.y - p.height, r: p.height * 4, sleep: true, id: Math.max(0, ...lightIds(sim.stage)) + 1 };
+      rim = { piece: floor, dir: -1, x: floor.x, y: Y, land: { x: floor.x - p.width, y: land.y }, light, onto: land, drop: true } as unknown as Rim;
+      bot.glowRims = [rim];
+      bot.rimWatch = new RimWatch([rim as never]);
+      bot.placeAt(floor.x + OUT, Y);
+      Object.assign(p, { vx: -PHYS.maxRun, facing: -1 });
+      bot.watchRims();
+      const pts = bot.prog.pts, way = [floor.x + LONG, floor.x + OUT, floor.x, land.x + land.width - p.width, land.x + land.width / 2]
+        .map((x) => ({ ...pts[0], x, y: x >= floor.x ? Y : land.y }));
+      pts.splice(0, pts.length, ...way);
+      bot.prog.cur = 2;
+      // (his thumb's double toward the rim, pressed on the next frame through startJump and his own draws)
+      bot.pending = { at: 0, dir: -1, kind: 'double', off: false, want: 0 };
+      return;
+    }
+    if (!press && bot.jump) press = { ...bot.jump };
+    if (press && bot.jump && bot.jump.pressed2) press.pressed2 = true;
+    const stop = bot.glowStop;
+    // (the stop on the ground at the toy rim wakes its light; a stop from the air (glowWait's overStop) is named, not woken)
+    if (stop && stop.rim === rim && p.grounded && woke === undefined) {
+      stopAt = (p.x - rim.x) * rim.dir * -1;
+      bot.e.glowWake.set(rim.light.id, woke = bot.e.gameTime);
+    }
+    if (stop && stop.rim === rim && !p.grounded && airAt === undefined) airAt = Math.round((p.x - rim.x) * rim.dir * -1);
+  } });
+  return {
+    press: press && { out: Math.round((press.x - (rim?.x ?? 0)) * -(rim?.dir ?? -1)), kind: press.kind, second: press.pressed2 },
+    stopAt, airAt, woke, unlit: r.dark?.unlit ?? [], crossed: r.dark?.crossed ?? 0, rim: rim && `the rim at x ${rim.x}, y ${Math.round(rim.y)}`,
+  };
+}
+
+test("a DOUBLE pressed past GLOW_JUMP toward a dark rim is judged by its planned flight: the middle on Easy, 208 px from the rim, his double planted, stops until the landing is lit and goes over lit (GREEN; planted: noJumpFlight)", async () => {
+  const o = await doubleToy(false);
+  assert.ok(o.rim, `the toy rim was laid (${JSON.stringify(o)})`);
+  assert.ok(o.stopAt !== undefined && o.stopAt >= 200, `his stop was taken at the press, past GLOW_JUMP (${o.stopAt} px out)`);
+  assert.ok(o.crossed >= 1, `he went over the rim (${o.crossed})`);
+  assert.deepEqual(o.unlit, []);
+});
+
+test("the planned flight not read (noJumpFlight, the plant): the middle on Easy's double, pressed 208 px from the dark rim, carries him over it dark (RED)", async () => {
+  const o = await doubleToy(true);
+  assert.ok(o.press, 'the planted press happened');
+  assert.equal(o.press.out, 208, 'pressed 208 px from the rim, past GLOW_JUMP');
+  assert.equal(o.press.kind, 'double');
+  assert.ok(o.press.second, 'his second press was made');
+  assert.ok(o.unlit.length >= 1, `over the rim with its landing dark (${JSON.stringify(o.unlit)})`);
+});

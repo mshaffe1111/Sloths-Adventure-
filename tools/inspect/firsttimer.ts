@@ -53,7 +53,7 @@ import { RIDE } from '../../src/game/ride.ts';
 import { padShows } from '../../src/game/pieces/padPiece.ts';
 import { PAD_FAIR } from '../../src/game/gen2/rideLay.ts';
 import { beatAt, beatOf, type Beat } from '../../src/game/clock.ts';
-import { airStep, canGrabSwing, DOUBLE_RISE, JUMP_RISE, LAND_HALF, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, takeOffStep, vineAmp, vinePeriod } from '../../src/game/physics.ts';
+import { airStep, ASSIST, canGrabSwing, DOUBLE_RISE, JUMP_RISE, LAND_HALF, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, secondJumpV, takeOffStep, vineAmp, vinePeriod } from '../../src/game/physics.ts';
 import { MIN_TOUCH_JUMP_HOLD_MS } from '../../src/game/inputEngine.ts';
 import { handsAlong } from '../../src/game/pieces/vineSnakePiece.ts';
 import { onVine, type SnakeNow } from '../../src/game/vineSnake.ts';
@@ -83,7 +83,7 @@ import { bucketAngle } from '../../src/game/wheel.ts';
 import { WHEEL_FLOWN } from '../../src/game/gen2/wheelFlights.data.ts';
 import { flownKey } from '../../src/game/gen2/wheelLay.ts';
 import { DARK_AHEAD, darkRims, litAhead, RimWatch, rimAir, runOffRims, type DarkRim, type RimCrossing } from '../../src/game/gen2/dark.ts';
-import { clockLitAt, clockLitLeft, litRing, type Zone } from '../../src/game/zones.ts';
+import { clockLitAt, clockLitLeft, drowsyJump, litRing, type Zone } from '../../src/game/zones.ts';
 import { ropeSpeed } from '../../src/game/rope.ts';
 
 /** how far ahead along a roof root a creeping first-timer looks for a watched glowworm ring (px): he stops just short of its edge, in the dark
@@ -373,6 +373,9 @@ export interface FirstTimer {
   noRootWait?: boolean;
   /** the dark stop's turn to face the rim REMOVED (darkBots.test's give-up toy only): he stands the way he was facing (glowWait) */
   noGlowTurn?: boolean;
+  /** (plant) the give-up taken on a light that has WOKEN as well (the old reading, R-165.601's give-ups): he waits out GLOW_GIVEUP s from
+   *  the stop's start even when the light woke inside them and is lit DARK_AHEAD + stopReact a moment later */
+  noWokeWait?: boolean;
   /** the dark stop's turn pressed at the rim's very edge again (darkBots.test's turn-room toy only): no step back first (glowWait) */
   noTurnRoom?: boolean;
   /** a seam he walks over read as a way down again (darkBots.test's seam toy only): downEnd steers him at a way-on point under a gap
@@ -400,6 +403,9 @@ export interface FirstTimer {
   /** no dark stop from the air (darkBots.test's slide-off toy only, R-165.580): coming down onto a dark rim's piece at his run inside his
    *  own stopping distance of the rim, his stop is taken only on landing, and his late lift-off and the slide run him over it dark */
   noAirStop?: boolean;
+  /** (plant) a jump toward a dark rim judged by its distance alone again (darkBots.test's double toy only, R-165.597): a double pressed
+   *  past GLOW_JUMP carries him over the rim with its landing dark (startJump's jumpOver not read) */
+  noJumpFlight?: boolean;
   /** at a gap or a face he must clear, his hold is drawn from this quantile of holdQ up (he reads the jump): a tuning field */
   readHold?: number;
   /** and a double up a step gets its second press from dbl2Q's quantiles up to this one (early enough to climb): a tuning field */
@@ -3703,7 +3709,11 @@ export class FirstTimerRun {
       if (held(rim) && !this.glowGo(rim, ahead + this.who.stopReact)) {
         // (a clocked light comes on by itself: he waits for it, however long (its light off, he waits forever: a stage RED, never a blind
         //  drop); the give-up is a sleeping light's)
-        if (rim.light!.clock || e.gameTime - since <= GLOW_GIVEUP) {
+        // (a light that has WOKEN is waited for until it has been lit his lead (glowGo), never given up: the give-up is for a light that
+        //  never wakes. A stop that must step back and turn first (a run-off rim landed on facing away) wakes it 2.1-2.3 s in, lit enough
+        //  ~4.3 s in, and the 4 s give-up fired 0.3 s before it on 3 child Easy rolls of 3-1 x40: R-165.601, ENG-DARKW box 6)
+        const woke = !this.who.noWokeWait && rim.light!.id !== undefined && e.glowWake.has(rim.light!.id);
+        if (rim.light!.clock || woke || e.gameTime - since <= GLOW_GIVEUP) {
           if (p.facing !== rim.dir && stop.turn !== 2 && !this.who.noGlowTurn) {
             // (never a turn press within its own slide of the edge: he steps back from the rim first (no further than the piece's
             //  middle), stands still, then turns: the press that turns him also moves him)
@@ -3782,6 +3792,59 @@ export class FirstTimerRun {
     if (this.glowGo(rim, DARK_AHEAD[this.who.setting])) return null;
     this.glowStop = { rim, since: e.gameTime };
     return {};
+  }
+
+  /**
+   * The jump he is about to press (startJump, every draw made), flown as planned: does it carry him over a dark rim of the piece he stands
+   * on, toward it, whose landing's light is not lit DARK_AHEAD[setting] s (glowJump's rims, any distance)? The flight is the engine's: the
+   * launch -PHYS.jumpV x the fog's and the web's factors (engine.ts groundJump), the press frame's ground steer (takeOffStep), then the air
+   * tick (airStep) on his steer (none for an upOnly flick; to toX for a jump up), the cut PHYS.cutV once the thumb is off; the second
+   * press as the bot makes it (at d2, or for a double with no d2 past hold + DT and falling faster than dblAt) at the engine's secondJumpV
+   * (doubleV x Easy's ASSIST.doubleJump x the fog x the web), its hold drawn then: both ends of that draw are flown. Going over is
+   * RimWatch's (gen2/dark.ts): past the piece's end, then below its height + 4 before coming down on it again or on higher ground past
+   * the rim. The rim it goes over, or null.
+   */
+  private jumpOver(j: Jump): DarkRim | null {
+    if (this.who.noGlowWait || this.who.noJumpFlight || j.dir === 0 || this.glowStop || !this.sim.p.grounded) return null;
+    this.glowRims ??= this.glowRimsOf();
+    const p = this.sim.p, who = this.who, dir = j.dir;
+    const e = this.e as unknown as { gameTime: number; standingOnId: number; drowsy: number; dragJump: number; flightClear: boolean; assistNow(): number };
+    const lip = (r: DarkRim) => !this.who.noLipHold && e.standingOnId === r.piece.id;
+    const rims = this.glowRims.filter((r) => !r.runOff && r.dir === dir && !this.glowGaveUp.has(r) && (lip(r) || (p.x >= r.piece.x && p.x <= r.piece.x + r.piece.width
+      && Math.abs(p.y - r.piece.y) <= 4 && (r.x - p.x) * r.dir >= 0)) && !this.glowGo(r, DARK_AHEAD[who.setting]));
+    if (!rims.length) return null;
+    const v1 = PHYS.jumpV * drowsyJump(e.drowsy) * e.dragJump;
+    const v2 = PHYS.doubleV * (1 + ASSIST.doubleJump * e.assistNow()) * drowsyJump(e.drowsy) * e.dragJump;
+    // (the second press's hold, drawn at that press: its two ends, as flickHold draws it there)
+    const lo2 = j.toX !== undefined || j.needs ? (who.readHold ?? 0) : 0;
+    const ends = j.kind === 'double' ? [flickHold(() => 0, who, lo2), flickHold(() => 1 - 1e-9, who, lo2)] : [0];
+    const solid = (this.sim.platforms as Array<{ id: number; x: number; y: number; width: number; broken?: boolean }>).filter((q) => !q.broken);
+    for (const rim of rims) {
+      const pc = rim.piece;
+      for (const h2 of ends) {
+        const b = { x: p.x, y: p.y, vx: p.vx, vy: -v1 };
+        let hold = j.hold, pressed2 = false, past = false, overIt = false;
+        for (let i = 1; i <= 120; i++) {
+          const age = (i - 1) * DT;
+          if (j.kind === 'double' && !pressed2 && i > 1 && (j.d2 >= 0 ? age >= j.d2 - 1e-6 : age > hold + DT && b.vy > j.dblAt)) {
+            pressed2 = true;
+            b.vy = secondJumpV(b.vy, v2);
+            hold = age + h2;
+          }
+          const held = age < hold;
+          if (!held && b.vy < -PHYS.cutV) b.vy = -PHYS.cutV;
+          const steer: -1 | 0 | 1 = j.toX !== undefined ? (Math.abs(b.x - j.toX) > 6 ? (j.toX > b.x ? 1 : -1) : 0) : age < j.upOnly ? 0 : dir;
+          const was = b.y;
+          (i === 1 ? takeOffStep : airStep)(b, DT, steer, held);
+          past ||= rim.dir > 0 ? b.x > pc.x + pc.width : b.x < pc.x;
+          if (past && b.y > pc.y + 4) { overIt = true; break; }
+          // (down on ground: back on the piece, or on higher ground past the rim, is no going over)
+          if (b.vy > 0 && solid.some((q) => was <= q.y && b.y >= q.y && b.x >= q.x && b.x <= q.x + q.width)) break;
+        }
+        if (overIt) return rim;
+      }
+    }
+    return null;
   }
 
   /** may he go over this dark rim now? Its landing's light lit at least `lead` s (the engine's glowWake for a sleeping light; a clocked
@@ -4741,6 +4804,8 @@ export class FirstTimerRun {
     const gj = this.glowJump(dir);
     if (gj) return gj;
     const p = this.sim.p, who = this.who;
+    // (his state as the press found it: a jump held for the dark (jumpOver, below) is put back as if never begun)
+    const was = { climbJump: this.climbJump, climbToX: this.climbToX, edge: this.edge, lateArmed: this.lateArmed, wheelHop: this.wheelHop, aimedDrop: this.aimedDrop, nextStop: this.nextStop, snapHop: this.snapHop, bonkHop: this.bonkHop, bonkHops: this.bonkHops, lianaHop: this.lianaHop, pending: this.pending, jump: this.jump };
     // (a tier bot: where a jump has failed him he holds on longer; any jump may get its second press, at his own delay)
     const overhead = this.climbJump;
     const toX = this.climbToX;
@@ -4787,6 +4852,16 @@ export class FirstTimerRun {
       // 22-231 ms) was often shorter than the hop it decided on, so a hop judged to catch fell short onto the lip's end and he walked off
       // it into the gap (ENG-B6, the MIDDLE strider at a runner liana, trace in chaseBots.test). The decision and the act now agree)
       this.jump.hold = Math.max(this.jump.hold, this.who.hold[0]);
+    }
+    // (the dark, R-165.597: judged after every draw, so a jump it does not hold is bit for bit as before. glowJump reads a press within
+    //  GLOW_JUMP of the rim; a double pressed 208 px out carried the middle on Easy over the rim dark (3-1 draft, roll 13). His planned
+    //  flight is flown: over a dark rim whose landing is not lit DARK_AHEAD, the press is not made, his state is put back, and the stop
+    //  starts as glowJump's)
+    const over = this.jumpOver(this.jump);
+    if (over) {
+      Object.assign(this, was);
+      this.glowStop = { rim: over, since: (this.e as unknown as { gameTime: number }).gameTime };
+      return {};
     }
     const out: Pad = upOnly > 0 ? {} : dir > 0 ? { right: true } : dir < 0 ? { left: true } : {};
     out.press = true;
