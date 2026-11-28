@@ -5,8 +5,8 @@ FROZEN: the words + R-165.598 + the dark's toy harness, ONE head: t-eng-darkw-wi
 commits after it). Base t-eng-w3 dcccd1641 (already in it). Hash sent to '@parent'; the lead runs the shard tails, box 3 the CI 'rolled' line +
 tierBots on a frozen tree of it (box3/*-f6c18672.txt: rolled tool line 354/354 + 1 todo, 0 fail; tipwalk, registrycheck, buildcheck PASS; tierBots 9/9). LANDING PREPARED: t-eng-w3
 moved to ae212a7f (tower.ts + tower.test.ts only, no file of ours): merged BY HASH into d899db60 = t-eng-darkw-land a3abcf27 (safe-keep,
-not t-eng-w3); tsc 0 on it; the 8 tower-importing test files + dark, darkBots, darkHarness, dotTips, playerText RUNNING at the line
-(logs/land-tests.txt). On the lead's relay: ff t-eng-w3 to a3abcf27 (or re-merge a newer tip by hash), ls-remote equal, hash to '@parent'.
+not t-eng-w3); tsc 0 on it; the 8 tower-importing test files + dark, darkBots, darkHarness, dotTips, playerText 271/271
+(box3/land-tests-a3abcf27.txt). On the lead's relay: ff t-eng-w3 to a3abcf27 (or re-merge a newer tip by hash), ls-remote equal, hash to '@parent'.
 THEN (the lead's queue change) R-165.603 FIRST, before R-165.597/.601. Toy + DRAFT fix on its own branch (never the frozen one):
 t-eng-dark603-wip 355e520b (toy 051dc483 (dark.test.ts 'a dark laid in touching bricks is ONE dark', RED on f6c18672: brick 2's deep landing light
 wakes, its first piece read as a cave mouth (box3: r603-red); the bricks-apart control GREEN; draft layGlow/glowBox: toy GREEN, tsc 0, generality PASS, NOT gated). Was: each brick's darkEnds (darkEnd
@@ -53,7 +53,7 @@ height + 4, or landing neither back on it nor on higher ground.
 ## Learned (box 2): push a run's output the moment it lands (box 1's base suite FINISHED green in its own container, 0 fail: proof/base-suite-s{1,2,3}-44e0bbbdb.txt, 9bca69d5; the 'died' line was wrong). A
    toy's freeze is proved on the merge it guards, not by a self-test on the base. Lessons: LAWS 3, 5; D19 (RealPlay, the engine's own path); D50; D57; D59; D40 (the pins moved
    to a toy, not re-recorded).
-## Unresolved: RUNNING at the line: land-tests (a3abcf27, logs/land-tests.txt) and R-165.603 draft whole dark + darkBots + darkHarness (355e520b frozen, logs/d603-dark.txt): box 3 records both (box 2's lock-check2: EXIT 0, box2/lock-check2-b330944f.txt); the tails; the landing; R-165.603, R-165.597, R-165.601. engine-core.md not rewritten (with R-165.597).
+## Unresolved: RUNNING at the line: R-165.603 draft whole dark + darkBots + darkHarness (355e520b frozen, logs/d603-dark.txt): box 3 records it (box 2's lock-check2: EXIT 0, box2/lock-check2-b330944f.txt); the tails; the landing; R-165.603, R-165.597, R-165.601. engine-core.md not rewritten (with R-165.597).
 ## Box 1 (condensed; full text at 6084adca)
 - The words: ZONE_LINE.darkStill = "Too dark? Stand still. The glowworms will wake." (3.dark.fallback); FIRST_OF -> 'dark'; eng.glow.woke
   removed (39512843f). zoneLine never after the stage's teach played (8475ed985). R-165.598: RimWatch judges by the light he comes down
