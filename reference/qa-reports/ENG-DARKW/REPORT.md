@@ -7,7 +7,7 @@ t-eng-w3 dcccd1641 merged BY HASH (46106ac9c). NOT frozen. A (R-165.597, the bot
    only a grounded press within GLOW_JUMP 200 px (:214). Build: after the plan is drawn (kind, hold, d2 at :4527-4535), fly the PLANNED
    jump from his own constants: vy -PHYS.jumpV at the press, then the bot's own hopFrame (firsttimer.ts:1094: takeOffStep, airStep, the
    cut PHYS.cutV after `hold`); at d2 the second press: vy = secondJumpV(vy, PHYS.doubleV * (1 + ASSIST.doubleJump * assist)) (physics.ts
-   :137; engine.ts:2678: read `assist` there, never a guess); if that flight passes a glowRims rim (not runOff, dir his way, not given up) of the piece he
+   :137; engine.ts:2678, `assist` = the engine's assistNow() :7459, read via the bot's `this.e`); if that flight passes a glowRims rim (not runOff, dir his way, not given up) of the piece he
    stands on and sinks below its height past it (as RimWatch counts going over) with !glowGo(rim, DARK_AHEAD), the jump is not pressed:
    glowStop = { rim, since } and return {} (as glowJump). A flight that lands back on the piece or on higher ground is no going over.
    Planted toy first in src/game/gen2/darkBots.test.ts (lipToy :569 is the template): a tier bot pressed past GLOW_JUMP whose second press carries him over a sleeping
