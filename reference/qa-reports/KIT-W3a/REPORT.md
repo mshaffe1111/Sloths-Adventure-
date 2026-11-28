@@ -15,6 +15,8 @@ node's alone, tested on its own), and 4 NEW tests: [10] the brief teaching `stil
 box 7's "n1" is the first beat) is LAID `T` (gen2.codeString) by w3-still-dark on seeds 1-4 x both; [11] its shape (2 shelves each
 >= 120 px, the drop <= 110 down and <= 20 across, the props darkFrom + darkToGlow); [12] PLANTED the key out of the brief -> all 8 laid
 `P` (practise): RED as asked; [13] PLANTED the brick's teaches removed -> all 8 miss.
+AS LAID (probe/still.mts, box8/still-laid.txt; 3-1's trimmed code, the brief teaching `still`, the real buildGen2Stage): n2 laid `Tg1<`
+by w3-still-dark, gen2/dark.ts darkGaps [] (its rim's landing has a light a stop on the rim wakes) and darkFlags [] on seeds 1-2 x both.
 COUNTS on this head: tsc 0; generality PASS (68 files, 26/26 known); w3Tower 13/13 (see box8/test-w3Tower.txt for the final run);
 w3Level 5/5; w3HazardAsks 7/7; w3Noise 14/14; w3 10/12, the SAME two reds as box 7 byte for byte (:166 'normal 9: x 774-844, y 8434
 lies 68 px under x 745-925, y 8366'; :196 'easy 11: tower: a blind drop off the piece at x 31-211, y 4150: 497 px'): the tower

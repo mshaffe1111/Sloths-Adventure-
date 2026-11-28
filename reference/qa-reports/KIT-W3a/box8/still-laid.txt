@@ -1,0 +1,8 @@
+normal 1: code A Tg1< Dc1_>; brick {"node":"n2"}
+  darkGaps [] darkFlags []; dark zones 9
+easy 1: code A Tg1< Dc1_>; brick {"node":"n2"}
+  darkGaps [] darkFlags []; dark zones 9
+normal 2: code A Tg1< Db_<; brick {"node":"n2"}
+  darkGaps [] darkFlags []; dark zones 9
+easy 2: code A Tg1< Db_<; brick {"node":"n2"}
+  darkGaps [] darkFlags []; dark zones 9
