@@ -4,7 +4,11 @@ Branch t-build-29, cut from origin/t-eng-29 = 098047713 (the lead's named base).
 ## EXACT NEXT STEP (session 19, BUILD-29-s, hand-over STAMP_HERE; head = this commit, on branch t-build-29-q, NOT on t-build-29)
 BOX CLOCK (by `date`): start 12:11:04 PM ET Sat 11/28. Stops, each with its cause: none idle. Waits run beside work: the 12 riverArt
    test files (12:16:49-12:18:31 PM, stills shot meanwhile); the roar harness (12:17-12:24 PM: three tries, below, NOT a pass).
-WHERE IT IS: origin/t-build-29 is STILL f4e77273 (NOT landed: TAIL-29b, 29c, 29d counts not all relayed green at the line; c not on origin).
+WHERE IT IS: origin/t-build-29 is STILL f4e77273 (NOT landed: the tails were not all green at the line). Relayed by the lead so far:
+   TAIL-29b (t-build-29-tail-b 65052d2c0): seedlists 1-1 (161), 1-2, 1-3, 1-4 (100 each), 1-5 (150) PASS, 0 refused; tierBots 9/9.
+   TAIL-29d (t-build-29-tail-d 5ab3b719a): 2-1, 2-2, 2-3 PASS. STILL RUNNING at the line: TAIL-29e (2-4, 2-5), TAIL-29f (2-9, 2-6, 2-7),
+   TAIL-29g (1-6..1-9), TAIL-29c (drawcheck + the buildcheck A/B), and ENG-ROAR's roar stills (t-eng-roar). On this head (9bfb39a90,
+   unshallowed + art branches deepened, is-shallow false): timecheck 49fdc8cb6..HEAD PASS, roadmapcheck PASS, knowncheck PASS (gates-s/).
    CODE HEAD = 725838998 (the lead checked it and is building Matt's test link from it): a2d3a384b's src + riverArt.ts + w2Arc29.test.ts
    ONLY (`git diff --name-only a2d3a384b 725838998 -- src tools`). Every gate run on frozen a2d3a384b carries over by that diff (D118; the
    lead's word: render-only, one load-time pass as before, no new draw calls): box 18's shards 1-3 (767/767, 669/669, 659/659), TAIL-29's
@@ -39,7 +43,12 @@ DONE HERE:
        roar.mjs hops when he has not moved; (2) THE HARNESS PLACED HIM WITH invincibleTimer 30: engine.guideView then says hurt: true
        (engine.ts:7312) and Dot holds a teach line while he is hurt; the words never came in 20 s (stills-s/fixed/, stills-s/nolessons/:
        the engine DID hand it to the page, onGuide once, 3.6 s, {teach: true}). INV=0 shows it. Not a game defect. The "half-faded Pokey"
-       in those upright shots was the same hurt blink: retracted.
+       in those upright shots was the same hurt blink: retracted. CROP (the lead asked): stills-s/s-pokey-fade-hurt-vs-inv0.jpg, the same
+       spot, Normal upright: left the 20 s hurt shot (recovered from 3022eff22 as nolessons/s-2-9-normal-roar-upright-hurt20s.jpg):
+       Pokey see-through in front of the bush, no Dot; right INV=0: Pokey solid, Dot perched. The bush does not fade and does not cover
+       him: it is the hurt blink (engine draw while invincibleTimer > 0), not a framing or foreground fault. ENG-ROAR (the lead's box)
+       proved the same independently (invincibleTimer is in seconds, engine.ts:2110; DotGuide.tsx:945-948 holds non-urgent lines while
+       hurt). Its roar stills on t-eng-roar are the roar's stills of record (merge by hash, reference/ + harness only); mine (inv0/) agree.
      - THE FROG CROPS (stills-s/frogs.mjs, Pokey stood 220 px before the last frog): Normal's frog by the court's approach (dress x
        25075) on its stone beside the kingfisher (fixed/s-2-9-normal-frogs-sideways.jpg, crop fixed/s-normal-frog-2x.jpg): NAMED, NOT
        FIXED: at 2x a white sticker rim round the frog (the cut's keying fringe; at phone size a faint light outline). Easy's frog and
@@ -51,9 +60,8 @@ DONE HERE:
 NEXT (in order):
 a. ReadNotifications. `git ls-remote origin t-build-29 t-build-29-q t-build-29-m t-build-29-tail t-build-29-tail-b t-build-29-tail-c
    t-build-29-tail-d`: t-build-29 must still be f4e77273 (moved: stop, tell the lead).
-b. LAND when the lead has relayed TAIL-29b (seed lists 1-1..1-9 + tierBots), TAIL-29c (kbd/clip/drawcheck + buildcheck rerun) and
-   TAIL-29d (seed lists 2-1..2-7 + 2-9) green: fetch them; merge t-build-29-m (6a28dda8b: already in HEAD), t-build-29-tail,
-   -tail-b, -tail-c, -tail-d BY HASH, each `git diff --name-only HEAD...<hash> | grep -v ^reference/` EMPTY; re-run
+b. LAND when the lead has relayed EVERY tail green (29b, 29c, 29d, 29e, 29f, 29g: their branch names from the lead) and t-eng-roar's
+   hash: fetch them; merge t-build-29-m (6a28dda8b: already in HEAD), t-build-29-tail, each tail branch and t-eng-roar BY HASH, each `git diff --name-only HEAD...<hash> | grep -v ^reference/` EMPTY; re-run
    `node tools/timecheck.mjs --repo . --range 49fdc8cb6..HEAD` (check `git rev-parse --is-shallow-repository` = false first) and
    roadmapcheck + knowncheck on the merged head; `git merge-base --is-ancestor f4e77273 HEAD`; `git push origin HEAD:t-build-29`
    (fast-forward, no force, never rebase); `git ls-remote origin t-build-29` = HEAD; message the lead the hash AT ONCE.
