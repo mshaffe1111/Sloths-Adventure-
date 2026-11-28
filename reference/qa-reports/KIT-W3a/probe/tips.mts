@@ -50,6 +50,14 @@ for (const seed of (process.env.SEEDS ?? "1").split(",").map(Number)) for (const
     const pr = ph && legOf(ri) ? at(ph.x, legOf(ri).entry.y) : NaN, wr = legOf(wi)?.s0 ?? NaN;
     console.log(`PUFF ${d} ${seed}: tip on ${secs[ri]?.template}[${secs[ri]?.node}] r${pr} teach ${!!ph?.teach}; W (n8) ${secs[wi]?.template} starts r${Math.round(wr)}; W-tip ${Math.round(wr - pr)} ${wr - pr >= 800 ? 'OK' : 'SHORT'}`);
   }
+  if (process.env.THORN) {
+    const hz = Object.entries(st).filter(([k, v]) => Array.isArray(v) && /thorn|spike|hazard|bramble/i.test(k)).map(([k, v]) => [k, (v as any[]).length]);
+    const ti2 = st.gen2.sections.findIndex((x: any) => x.template === 'w3-still-dark');
+    const dsecs = st.gen2.sections.slice(ti2 + 1).filter((x: any) => x.node === 'n2');
+    const yr = [route?.legs?.[ti2]?.entry.y ?? 0, route?.legs?.[ti2 + dsecs.length]?.exit.y ?? 0];
+    const near = Object.entries(st).filter(([k, v]) => Array.isArray(v) && /thorn|spike|hazard|bramble/i.test(k)).flatMap(([k, v]) => (v as any[]).filter((h: any) => typeof h.y === 'number' && h.y >= yr[0] - 40 && h.y <= yr[1] + 200).map((h: any) => `${k}@${Math.round(h.x)},${Math.round(h.y)}`));
+    console.log(`THORN ${d} ${seed}: arrays ${JSON.stringify(hz)}; T+drops y ${Math.round(yr[0])}-${Math.round(yr[1])}; in that band: ${near.length} ${near.slice(0, 6).join(' ')}`);
+  }
   console.log(`STILL ${d} ${seed}: T leg ${ti} s0 ${leg && Math.round(leg.s0)} shelf a ${shelf && Math.round(shelf.width)} rim r${Math.round(rim)}; tip x${h && Math.round(h.x)} r${hr} teach ${!!h?.teach}; rim-tip ${Math.round(rim - hr)} ${rim - hr >= 800 ? 'OK' : 'SHORT'}; errors ${st.gen2.errors.length} ${JSON.stringify(st.gen2.errors).slice(0, 300)}`);
   if (process.env.ROWS) for (const s of st.gen2.sections) console.log('  ' + row(s));
   if (process.env.ROWS) for (const h of st.proto.hints ?? []) console.log(`  HINT x${Math.round(h.x)} r${at(h.x, h.y ?? 0)} ${h.teach ? 'TEACH ' : ''}"${h.text}"`);

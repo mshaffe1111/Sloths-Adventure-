@@ -7,8 +7,10 @@ FIRST, at 1:43 PM ET: (i) THE KEEPER RULED (t-story 71d7c56b, its message): 3-1.
 W3_TEACH in this commit; playerText holds them gone, 79/79); the drop line becomes the SECOND line (`then`) of 3-1.teach.still, the same
 moment, 800+ px before T: "Then drop! Little drops don't hurt." (6). NOT WIRED: a kit tip is one string (W3_TIPS id -> text; the hint
 pipeline.ts:3726 has no `then`): find how a kit tip carries a second line (grep `then` in the hint and guide code); if none, ENGINE-WORTHY
-to the lead, never coded around. The KEEPER'S CONDITION, UNRUN: T's two w3t-drops never land on thorns on the 16 rolls: count it
-(probe/tips.mts ROWS, the hazards under T's drops) and send the count to the lead and the keeper. Fetch t-story 71d7c56b first (not
+to the lead, never coded around. The KEEPER'S CONDITION, NOT PROVEN: T's two w3t-drops never land on thorns on the 16 rolls. Box j's
+try (probe/tips.mts THORN=1, boxj/thorn-8x2.txt) found NO top-level thorn/spike/hazard array on the built stage, so its "0 in the band"
+counts nothing (D15: the tool is unproven). Find where a built gen2 stage keeps thorns (grep the World 3 hazard lay, W3_HAZARDS, and the
+stage fields a thorn test reads), plant one under T's drops to prove the tool sees it, then count the 16 rolls and send the count. Fetch t-story 71d7c56b first (not
 fetched in box j). (ii) dark.test.ts REDS: World 3's set on d78497ef3 is 79/104 (boxj/w3set-d78497ef3.txt), 25 reds, most in
 dark.test.ts; 'the cave mouth is lit' is red on the BASE a6cd839d too (a clean worktree, without box j's change): it predates box j.
 Re-run the set on 0e16218b6 (the merge) and trace each red's cause (base or kit) before anything else is called green.
