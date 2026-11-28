@@ -77,3 +77,55 @@ export function built() {
   }
   throw (missed = new Error(`no roll of ${DRAFT}'s draft (seeds 1-${SEARCH}) lays the call toy`));
 }
+
+/**
+ * BE THE BAIT's toy (ENG-LURE-e, R-165.502; 3-3.md beat 6 "TWIST: be the bait", its bait row): no stone. He climbs to a high ledge
+ * 400 px over the floor, walks off its end and lands LOUD (landingNoise: 400 px -> ~358 px of noise) on a short landing bank; a step
+ * down, the ocelot's round, its near end the patch (between his landing and the round); a root on the landing bank beside where he
+ * lands, never in his fall line (a root caught in the air ends the fall with no landing and no noise, heroNoise.ts stepFall). The
+ * ocelot hears his landing ('alert', predators/core.ts hear), hunts toward it, and the patch's cloud sends it home while he holds on
+ * the root over its sight. Laid by gen2 from the same draft row, ONE test-only section (the call toy's twin).
+ */
+export const BAIT = { drop: 400, land: 200, floor: 600, root: 220 } as const;
+export const baitSection: SectionTemplate = {
+  id: 'w3-bait-toy', name: 'a bait toy', archetypes: 'any', phases: ['ten', 'ketsu'], difficulty: 2, maxPerStage: 1, mirrorable: false,
+  pieces: [
+    { key: 'in', shape: 'bank', w: [300, 300], place: { kind: 'start' } },
+    { key: 'up', shape: 'vine', w: 0, place: { kind: 'climb', on: 'in', at: [0.9, 0.9], h: [BAIT.drop, BAIT.drop] } },
+    { key: 'ledge', shape: 'branch', w: [520, 520], place: { kind: 'over', on: 'up', at: 0, dy: 0 } },
+    { key: 'land', shape: 'bank', w: [BAIT.land, BAIT.land], place: { kind: 'walk', after: 'ledge', dy: [BAIT.drop, BAIT.drop] } },
+    { key: 'root', shape: 'vine', w: 0, place: { kind: 'climb', on: 'land', at: [0.8, 0.8], h: [BAIT.root, BAIT.root] } },
+    { key: 'floor', shape: 'bank', w: [BAIT.floor, BAIT.floor], place: { kind: 'walk', after: 'land', dy: [20, 20] }, main: true },
+  ],
+  sockets: [
+    lureSocket('patch', 'floor', [0.06, 0.06], 'spore'),
+    { id: 'prowler', role: 'enemy', on: 'floor', t: [0.4, 0.4], maxThreat: TOY_THREAT, chance: 1 },
+  ],
+  zones: [{ kind: 'spore', on: 'floor', ...PATCH, span: [0, 0.16] }],
+  entry: { piece: 'in', kind: 'ground' }, exit: { piece: 'floor', kind: 'ground' }, exitDy: 20,
+};
+/** the bait toy's kit: the call toy's kit with the bait section in place of the call section */
+export const baitKitOf = (row: string = DRAFT): WorldKit => {
+  const k = kitOf(row);
+  return { ...k, manifest: { ...k.manifest, sections: [...k.manifest.sections.filter((s) => s.id !== section.id), baitSection] } };
+};
+let baitMade: { st: ReturnType<typeof buildGen2Stage>; kit: WorldKit; seed: number } | null = null;
+let baitMissed: Error | null = null;
+/** the first clean roll (seeds 1..SEARCH, Normal) that lays the bait toy: the patch and the ocelot on one floor, the patch on its round,
+ *  a ledge BAIT.drop over the landing bank before it */
+export function baitBuilt() {
+  if (baitMade) return baitMade;
+  if (baitMissed) throw baitMissed;
+  const kit = baitKitOf();
+  for (let seed = 1; seed <= SEARCH; seed++) {
+    const st = buildGen2Stage({ config: cfg, kit, seed, difficulty: 'normal' });
+    if (st.gen2.errors?.length) continue;
+    const patch = st.proto?.cast?.lures?.[0];
+    if (!patch) continue;
+    const floor = st.platforms.find((p) => p.x <= patch.x && p.x + p.width >= patch.x && Math.abs(p.y - patch.y) < 3 && Math.abs(p.width - BAIT.floor) < 2);
+    const e = floor && st.enemies.find((q) => q.type === 'ocelot' && Math.abs(q.y + (W3_OCELOT.footY ?? 0) - floor.y) < 3 && q.x >= floor.x && q.x <= floor.x + floor.width);
+    if (!floor || !e || patch.x < e.patrolMinX || patch.x > e.patrolMaxX) continue;
+    return (baitMade = { st, kit, seed });
+  }
+  throw (baitMissed = new Error(`no roll of ${DRAFT}'s draft (seeds 1-${SEARCH}) lays the bait toy`));
+}

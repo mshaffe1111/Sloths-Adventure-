@@ -64,7 +64,8 @@ import { scares } from '../../src/game/dropTrap.ts';
 import { engageOf, speedOf } from '../../src/game/predators/core.ts';
 import type { SoundPost, TrapPost } from '../../src/game/castPlay.types.ts';
 import type { LurePost } from '../../src/game/predators/lure.ts';
-import { DROWSY_MIN, zoneEffect } from '../../src/game/zones.ts';
+import { DROWSY_MIN, zoneEffect, zoneState } from '../../src/game/zones.ts';
+import { landingNoise } from '../../src/game/heroNoise.ts';
 import { NOISE } from '../../src/game/noise.ts';
 import { findRoute } from './route.ts';
 import { markUp } from './markClimb.ts';
@@ -859,7 +860,7 @@ export interface DotReport {
  * will be (hopLandsOn), and on a log he rides it until such a hop takes him to the next log, or the bank is near (riverRide.test.ts: with
  * it off, he hops at a river's edge whatever the logs are doing). Always on outside a test.
  */
-export const SKILLS = { ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, bonkBrake: true, letItSnap: true, ringToCall: true };
+export const SKILLS = { ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, bonkBrake: true, letItSnap: true, ringToCall: true, baitAndClimb: true };
 /**
  * (ENG-26, reference/design/2-6.md NEW 2) `rideWheel`, ride a water wheel (wheel.ts) as a person does: on the jetty he walks up to its lip,
  * stands, and boards with a hop toward the wheel (a tap hop off the jetty boards at every moment of the wheel: wheelFlights.data.ts); in a
@@ -1315,6 +1316,8 @@ export class FirstTimerRun {
   private punchAt: number | null = null;
   /** (SKILLS.ringToCall) the stone he means to ring, the moment he saw its patch's cloud come in (-1: not seen in), and, once rung, the
    *  animal it called: he stands back until it is cleared (chased off) or back on its round at rest (ringPlan) */
+  /** (SKILLS.baitAndClimb) once he has dropped loud as the bait: when, the root he goes up, the animal he called and the ground he landed on */
+  private bait: { from: number; root: Vine; m: number; groundY: number } | null = null;
   private ringGoal: SoundPost | null = null;
   private cloudInAt = -1;
   private callWait: { m: number; from: number; until: number; back: Pad } | null = null;
@@ -3123,6 +3126,8 @@ export class FirstTimerRun {
     }
     // a stage's cast: a hunter rearing at him, once told to freeze (freezePlan); a drop trap whose load hangs over an animal ahead, once
     // he has been told of it (castPlan). Any stage by its data
+    const bt = this.baitPlan(fdir);
+    if (bt) return bt;
     const rt = this.rootTake(fdir);
     if (rt) return rt;
     const fz = this.freezePlan();
@@ -3911,6 +3916,68 @@ export class FirstTimerRun {
    * (it puffs: what a person watches for), then stands until the animal it called is cleared (chased off) or back on its round at rest,
    * and goes on. Any stage by its data (cast.sounds, cast.lures, the stage's zones); a humming stone is never his goal.
    */
+  /**
+   * BE THE BAIT (ENG-LURE-e, R-165.502; 3-3.md beat 6 and its bait row; SKILLS.baitAndClimb): on a high ground whose edge ahead drops
+   * onto a ground where an animal of the cast (not cleared, at rest on its round) fears a lure post laid between his landing and it,
+   * with a vine (a root) beside where he will land and no stone to ring: he stands back from the edge until the animal is in hearing of
+   * his landing (landingNoise for that fall) and the post's patch begins to glow (its zone's warn), then walks off LOUD, goes to the root
+   * and up it over the animal's sight, and holds still until it is cleared or back at rest, then goes on. Any stage by its data.
+   */
+  private baitPlan(fdir: -1 | 1): Pad | null {
+    if (!SKILLS.baitAndClimb) return null;
+    type M = { cleared: boolean; def: PredatorDef; s: PredatorState & { drawn?: boolean; minX?: number; maxX?: number } };
+    const c = this.e.cast as unknown as { lures?: readonly LurePost[]; members: M[] } | null;
+    if (!c || !c.lures?.length) return null;
+    const p = this.sim.p, t = this.t, mid = p.x + p.width / 2, feet = p.y + p.height;
+    const now = (this.e as unknown as { gameTime: number }).gameTime;
+    const zones = (this.sim.stage as { zones?: [] }).zones ?? [];
+    if (this.bait) {
+      const b = this.bait, m = c.members[b.m];
+      const done = !m || m.cleared || (t > b.from + 1.5 && m.s.phase === 'rest') || t > b.from + 10;
+      if (done) {
+        this.bait = null;
+        return null;
+      }
+      // (to the root, then up it until his feet are well over its sight (the ground he landed on less its tallest look), then still)
+      if (!p.climbing) {
+        if (p.grounded && Math.abs(b.root.x - mid) > 6) return b.root.x > mid ? { right: true } : { left: true };
+        return p.grounded ? { up: true } : {};
+      }
+      return feet > b.groundY - 110 && p.y > b.root.topY + 10 ? { up: true } : {};
+    }
+    if (!p.grounded || p.climbing) return null;
+    // (the edge ahead: his ground ends within 140 px and the fall off it is a loud one onto a ground below)
+    const here = this.floorAt(p.x, p.y, 6);
+    if (!here) return null;
+    const edge = fdir > 0 ? here.x + here.width : here.x;
+    const toEdge = (edge - mid) * fdir;
+    if (toEdge < 0 || toEdge > 140) return null;
+    const landX = edge + fdir * 60;
+    const below = this.sim.stage.platforms.filter((q) => q.x <= landX && q.x + q.width >= landX && q.y > feet + 200).sort((a, b) => a.y - b.y)[0];
+    if (!below) return null;
+    const n = landingNoise(landX, below.y, 0, below.y - feet);
+    if (!n) return null;
+    // (a root beside his landing, never in his fall line: 30-160 px from where he lands, standing on that ground)
+    const root = (this.sim.stage.vines ?? []).find((v) => Math.abs(v.bottomY - below.y) < 12 && Math.abs(v.x - landX) >= 30 && Math.abs(v.x - landX) <= 160 && below.y - v.topY >= 120);
+    if (!root) return null;
+    const mi = c.members.findIndex((m) => !m.cleared && m.s.phase !== 'gone' && Math.abs(m.s.y - below.y) < 40
+      && c.lures!.some((l) => (m.def.fears ?? []).includes(l.fear as never) && Math.abs(l.y - below.y) < 40 && (l.x - landX) * (m.s.x - landX) > 0 && Math.abs(l.x - landX) < Math.abs(m.s.x - landX) + 60));
+    if (mi < 0) return null;
+    const m = c.members[mi];
+    const post = c.lures.find((l) => (m.def.fears ?? []).includes(l.fear as never) && Math.abs(l.y - below.y) < 40)!;
+    // (back from the edge a step while he waits: he goes when it is at rest in hearing of his landing and the patch begins to glow)
+    const z = zoneEffect(zones, 'spore', post.x, post.y - 10, now).zone ?? (zones as Array<{ kind: string; x0: number; x1: number }>).find((q) => q.kind === 'spore' && q.x0 <= post.x && post.x <= q.x1) ?? null;
+    const glow = z ? zoneState(z as never, now) : null;
+    const hears = m.s.phase === 'rest' && Math.abs(m.s.x - landX) <= n.r - 40;
+    const go = !!glow && glow.phase === 'warn' && glow.u <= 0.35 && hears;
+    if (go) {
+      this.bait = { from: t, root, m: mi, groundY: below.y };
+      return fdir > 0 ? { right: true } : { left: true };
+    }
+    if (toEdge < 30) return fdir > 0 ? { left: true } : { right: true };
+    return {};
+  }
+
   private ringPlan(fdir: -1 | 1): Pad | null {
     if (!SKILLS.ringToCall) return null;
     type M = { cleared: boolean; def: PredatorDef; s: PredatorState & { drawn?: boolean } };

@@ -126,3 +126,57 @@ test('RING TO CALL, every tier on Easy (the toy read off the Easy build): each p
     SKILLS.ringToCall = was;
   }
 });
+
+/**
+ * BE THE BAIT (ENG-LURE-e, R-165.502; 3-3.md beat 6; SKILLS.baitAndClimb): the first-timer on the bait toy (lureHarness.ts baitBuilt():
+ * 3-2's draft row, a ledge 400 px over a landing bank, a root on it, a step down to the ocelot's round with the patch at its near end)
+ * plays it in the real engine. CLEAR: the toy's ocelot is chased off by the patch (beatenBy 'lure') within 4 s of his landing on the
+ * bank, before he passes its round, with no harm there. PLANT (3-3.md NEW 2: "the skill removed -> ... the clear count misses the goal"):
+ * the skill off -> not every tier clears. (A plain walk-off is itself loud: the spec flies a landing at any moment as taken 49% of the
+ * time, so with the skill off a tier may still be baited by the luck of its timing; the plant is the count, never one tier.)
+ */
+import { baitBuilt, BAIT, cfg as baitCfg } from './lureHarness.ts';
+function baitRun(who: FirstTimer) {
+  const { st, kit, seed } = baitBuilt();
+  const dict: string[] = [];
+  const packed = packPlan({ seed: st.gen2.seed, rerolls: st.gen2.rerolls, plan: st.gen2.plan, foes: [...keptFoes(st)] }, dict);
+  const ref = who.setting === 'easy' ? buildGen2Stage({ config: baitCfg, kit, seed, difficulty: 'easy' }) : st;
+  const patch = ref.proto!.cast!.lures![0];
+  const floor = ref.platforms.find((p) => p.x <= patch.x && p.x + p.width >= patch.x && Math.abs(p.y - patch.y) < 3)!;
+  const bank = ref.platforms.find((p) => Math.abs(p.x + p.width - floor.x) < 2 && Math.abs(p.width - BAIT.land) < 2)!;
+  const e0 = ref.enemies.find((q) => q.type === 'ocelot' && q.x >= floor.x && q.x <= floor.x + floor.width)!;
+  const row = LISTED[LURE_TOY] as { kit: () => typeof kit }, realKitOf = row.kit;
+  row.kit = () => kit;
+  const undo = plantSeedList(LURE_TOY, { dict, seeds: [seed], plans: [packed] });
+  try {
+    let landedAt = -1, clearedAt = -1, by = '', passedAt = -1;
+    const r = firstTimer(LURE_TOY, seed, who, { cap: 240, onFrame(sim: RealPlay) {
+      const c = (sim.e as unknown as { cast: CastPlay | null }).cast;
+      if (!c) return;
+      if (landedAt < 0 && sim.p.grounded && sim.p.x >= bank.x && sim.p.x <= bank.x + bank.width && sim.p.y <= bank.y + 2 && sim.p.y >= bank.y - 150) landedAt = sim.t;
+      const m = (c as unknown as { members: Array<{ e: { id: number }; cleared: boolean; s: { beatenBy?: string } }> }).members.find((q) => q.e.id === e0.id);
+      if (m?.cleared && clearedAt < 0) { clearedAt = sim.t; by = m.s.beatenBy ?? ''; }
+      if (passedAt < 0 && sim.p.x > e0.patrolMaxX + 40 && Math.abs(sim.p.y + sim.p.height - (e0.y + (W3_OCELOT.footY ?? 0))) < 60) passedAt = sim.t;
+    } });
+    const hits = r.harms.filter((h) => h.x >= bank.x - 40 && h.x <= floor.x + floor.width + 40).length;
+    const baited = by === 'lure' && landedAt >= 0 && clearedAt >= landedAt && clearedAt - landedAt <= 4;
+    return { landedAt, clearedAt, by, passedAt, hits, baited, clear: baited && passedAt >= 0 && clearedAt <= passedAt && hits === 0 };
+  } finally {
+    undo();
+    row.kit = realKitOf;
+  }
+}
+const bfmt = (q: ReturnType<typeof baitRun>) => `landed ${q.landedAt.toFixed(2)} cleared ${q.clearedAt.toFixed(2)} by '${q.by}' passed ${q.passedAt.toFixed(2)} hits ${q.hits}`;
+for (const [name, set] of [['Normal', TIERS], ['Easy', EASY]] as const) {
+  test(`BAIT AND CLIMB, every tier on ${name}: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT skill off -> none is baited`, () => {
+    assert.deepEqual(set.map(([n, w]) => [n, baitRun(w)] as const).filter(([, q]) => !q.clear).map(([n, q]) => `${n}: ${bfmt(q)}`), []);
+    const was = SKILLS.baitAndClimb;
+    SKILLS.baitAndClimb = false;
+    try {
+      const off = set.map(([n, w]) => [n, baitRun(w)] as const);
+      assert.ok(off.some(([, q]) => !q.clear), `skill off: every tier still clears, so the skill is not what clears it: ${off.map(([n, q]) => `${n}: ${bfmt(q)}`).join('; ')}`);
+    } finally {
+      SKILLS.baitAndClimb = was;
+    }
+  });
+}
