@@ -1,54 +1,59 @@
-# ENG-THORN (R-165.604), box 1: written 3:04 PM ET Sat 11/28 by `date`; base t-eng-w3 dcccd1641 + ae212a7f0 (merged by hash, 3669b690c)
-Branch t-eng-thorn-wip (safe-keep; NOT frozen, NOT for landing yet). Lead rulings this box: BOTH (a) then (b); (b) is a type field (Architect-level, approved).
-## Done-items (box 1)
-1. Painter, world-agnostic, keyed by art: src/game/hurtBeds.ts HURT_BEDS {'w1-thorn','w3-thorn','w3-moss'}; drawHurtBeds draws a hurt floor by its
-   piece's floorArt (no world number; protoArt.ts calls it after the ground, every world). World 1's look untouched BY CONSTRUCTION: the lay
-   stamps floorArt only where WorldManifest.pitPainter is absent (pipeline.ts hurt branch); World 1's manifests all spread w1World()'s
-   pitPainter 'w1Pits' (w1Arc12:274, w1Arc15:433, w1Arc16:460), and the one floorArt World 1 lays ('w15-creek') has no HURT_BEDS row. w1Pits.ts:
-   only `export` added to hurtPits and bakeThorns. **The lock is NOT yet run** (next box, item 1): by construction is not proof.
-2. World 3's row: w3.ts w3Manifest hurtFloor {thorns, 'w3-thorn', depth 150-170, clearStart 1300}; hurtLooks.easy {'w3-moss'}: Easy's soft
-   hollow draws moss (3-1.md :30). Lay: easy -> hurtLooks.easy ?? hurtFloor (pipeline.ts).
-3. Tower: a hurt floor with no wall to it (a tower's lips are 24 px branches) is found and drawn on its own width (hurtBeds bakeLone).
-4. Tests, src/game/gen2/worlds/w3Thorns.test.ts 4/4 green. Planted: tests 1-3 RED on dcccd1641 (3/3); the painter's draw removed -> test 3
-   RED; test 4 (3-1's real draft row, down tower, a hurt 80-89 px jump, seeds 1-3 x both) RED on 4bcf06739 ("drew nothing"), green on 1eb7af0c9.
-5. Probe tools/engine/runs/thornTower.ts (3-1 draft, w3Drops' b jump marked hurt): 24/24 laid, 0 errors. Native 8-20 px gaps -> 9-20 px
-   hollows (no bramble fits; he can't fall in): thorns in the shaft need the kit's wide gaps. WIDE=1 (80-89 px): 12/12 laid, 82-89 px hollows,
-   heart on Normal / soft on Easy, the storey under the floor 83 px+ below its bottom where present.
-6. Verdict honesty (part of the lead's (a)): dropsOf (pipeline.ts) read World 3's tower thorn drop as look 'ground' (planted RED on
-   7de2da268, test 4); a hurt floor whose art HURT_BEDS draws as hurting now reads 'hurt-art'. World 1 unchanged (its floors name no row).
-7. Near suites on head 546d2540 + comment fix: hurtFloor, verdicts, w3, w3Thorns, briefPits: 66/66 green (box 1 log near2.log). Caught on
-   the way: hurtFloor.test 'general by data' (no engine line names what a floor IS: 0 'thorn' lines in pipeline.ts): my comments broke it;
-   fixed the comments, not the test.
-## Art (catalogue, src/game/art/inventory/w3.json)
-- w3-props#thorn0-15 is a HANGING thorn vine (bud frames, footing "hangs", never drawn): not a floor bed. World 1's grounded brambles
-  w1-thorn-bramble-long/-b (the bed's two shipped files) are tagged for worlds [3,6,10,1], grounded, scale 0.63: 'w3-thorn' draws them.
-- Unshipped World 3 thorn hazards in the catalogue (world 3 first): W2-14-a (1134x611), W2-15-d (977x539), grounded, ready, on
-  art-raw-2026-11-07 only. If the grotto stills say the W1 brambles do not fit, packing these is the lead's art job (no new art made here).
+# ENG-THORN (R-165.604): box 1 3:04 PM ET, box 2 written @@BOX2TIME@@ Sat 11/28 by `date`; base t-eng-w3 dcccd1641 + ae212a7f0 (3669b690c)
+Branch t-eng-thorn-wip (safe-keep; NOT frozen, NOT landed). t-eng-w3 tip at box 2: ae212a7f0 (ls-remote), already merged: nothing new to take.
+## Box 1 (kept short; full text: git show 3a9ebccda:reference/qa-reports/ENG-THORN/REPORT.md)
+- Painter keyed by art, no world number: src/game/hurtBeds.ts HURT_BEDS {'w1-thorn','w3-thorn','w3-moss'}; protoArt.ts draws it. World 3's
+  row: w3.ts hurtFloor 'w3-thorn' (Normal), hurtLooks.easy 'w3-moss' (Easy, 3-1.md :30). World 1 names no HURT_BEDS row (pitPainter
+  'w1Pits'): its pieces are as they were. Wall-less tower bed (bakeLone). dropsOf: a HURT_BEDS hurts-true bed reads 'hurt-art'.
+- Art: the bed draws World 1's grounded brambles (tagged worlds [3,6,10,1]); unshipped W3 thorn art W2-14-a / W2-15-d is the lead's job.
+## Box 2 done-items (lead's ruling (a))
+1. **drop.hurt-must-take** (verdicts.ts mustTakeVerdicts, in judgeRoll): a heart drop whose column holds a descent off a storey ABOVE its
+   lip (not the hollow's own lips: an end within 2 px of the bed's edge is the gap he jumps) is refused. Descents: tower.ts towerDescents
+   (every walk-off end of a standable piece, an end at a wall none, a neighbour he walks onto none, with the first catch under it).
+   judged11 (pipeline.ts) hands a down tower's descents to judgeRoll. PLANTED: w3Thorns test 5 RED on 3a9ebccda (accepted), green;
+   verdicts.test planted('drop.hurt-must-take') + its clean twin (a lip's own fall accepted).
+2. **It also refuses 3-1's rolls**: judgeRoll runs ONLY on JUDGED stages (reach.ts:99 judgedOnArcs; pipeline.ts applyVerdictsOn: every
+   other stage gets NOT_JUDGED_ALL), so a judgeRoll-only verdict refuses nothing on 3-1. The same verdict is folded into the down tower's
+   checks (pipeline.ts tower `falls` list -> towerMiss, every stage with a down column, legs included, shifted to the column's frame).
+   Proof on 3-1's real tower (w3Thorns test 6, the thorn toy, seeds 1-3 Normal): its own descents never land in the bed (0), a shelf
+   planted 400 px over the bed is refused. Test 4 (seeds 1-3 x both settings, errors []) shows the fold refuses none of the toy's rolls.
+3. **Easy's moss in dropsOf**: a bed that hurts nothing (HURT_BEDS hurts false) in a soft zone reads {putback take-off, 'pit-floor-art'}.
+   PLANTED: test 4 RED on 3a9ebccda (easy 1: ends heart, look 'ground'), green; dropVerdicts [] on both settings. World 1 by construction
+   unchanged (its floors name no HURT_BEDS row); the lock below is the proof.
+4. Checks on head 2421e97bb (engine code; a8a11f42b adds test 6 only): tsc 0 (also on a8a11f42b); w3Thorns 6/6, verdicts, tower, hurtFloor
+   109/109 (fix3.log + t6); **lock Worlds 1+3**, 16 layouts x both, base 3669b690c vs head: @@LOCK@@
+   **Unit suite**: shard 1/3 @@S1@@; shards 2-3 UNRUN. Full 80-stage lock UNRUN (35+ min; stopped for the World 1+3 lock to finish in box).
+## Architect-level changes (name them to the Architect; the verdict needs both)
+- verdicts.types.ts VerdictName += 'drop.hurt-must-take' (ALL_VERDICTS follows; verdicts.test's count 20 -> 21: a name added, the test
+  still reads the union off the file). verdicts.ts Judged11 += descents?: {x, end, y0, y1}[] (optional: every other caller unchanged).
 ## Polish check
-NOT DONE this box: no stills yet (thorn gap / tower thorn floor / Easy moss, upright + sideways). The wall-less bed's size is unjudged:
-an 82-89 px floor gives brambles ~41 px tall (vs Pokey's 89.1) on a bare 90 px moss_stone block hanging in the shaft: may read as a smear
-or a gravestone. Judge on stills before any landing; fix or name.
-## Unresolved / NEXT BOX (exact steps, in order)
-1. Lock on FROZEN trees: base `npx tsx tools/engine/lockall.ts --layouts 16 --out lock-base.json` (wt-base, dcccd1641 + ae212a7f0), branch
-   `--intended <none> --check`; World 1 must be byte-identical; trace any row. castBots vs MAIN only if a shipped stage moves.
-2. The verdict the lead ruled for (a), planted, STILL OPEN: REFUSE a hurt floor in the column of a drop he must take (tower route falls,
-   pipeline towerFalls / st.gen2.tower.route). AND close the gap found: dropsOf (pipeline.ts:4736) never saw the tower's hurt floor (0
-   errors while drawn as bare ground): Normal's half DONE (item 6 above); CORRECTION: my probe read only buildGen2Stage's errors; drop.look-lies
-   is judged in judgeRoll (verdicts.ts:186, the roll/seed-list path), so 'no verdict refused it' is UNPROVEN: judge the toy through judgeRoll.
-3. Stills (tools/art/kitaudit/shoot.mjs) of beat 4's thorn gap (a run row: 3-2's ALONG draft) and the tower floor, Normal + Easy, upright
-   + sideways, at phone size; judge; fix the bed's scale/overhang (LONE_OVERHANG 6) or name it.
-4. (b) the hurt SHELF: piece-level hurt mark (types.ts, Architect-level, approved), bed on the shelf top at Pokey's scale, verdicts (route
-   never needs to stand on it; every drop onto that storey has a safe shelf with margin, D46), Easy moss; planted; stills. If (b) is not
-   done when box 3 starts: freeze (a) alone and land it.
-5. Full unit suite on the branch head. Base suite (step 0, wt-base dcccd1641, 2 shards): UNRUN to the end at handover (3:14 PM ET): 1354 ok,
-   0 not ok so far; re-run it in box 2 if the container is gone.
-6. Easy's moss in dropsOf: its drop still reads ends 'heart' (Easy waives the heart, the look rule says hurt-art); with 'w3-moss' (hurts false)
-   it must read as the soft drop it is (a soft look, 3-1.md :30): plant it (test 4's Easy rows), then fix.
-## Pushback: none on the packet; the facts it listed held (types.ts:133-136; no hurtFloor in w3.ts).
-## Suggestions: Architect: make the Easy look a typed field (hurtFloor.easyArt) in place of the 'easy' key in hurtLooks; and rename
-w1Pits.ts' shared hollow geometry (hurtPits, bakeThorns, hollowSpan) into a world-agnostic module.
-## Lessons applied: D41 (Pokey 89.1 drawn height), D43 (no world literal: keyed by art), D57 (queue read at every push), D30 (times from date).
-## Learned: a tower's hollow has no walls (lips are branches), so any finder that needs a wall to the floor goes blind in a tower; probe
-the real row (3-1's draft) before trusting a place flag's meaning there. Also: clock the box with `date`, not by feel.
-## Method update: level/engine toy probes: keep a runs/ probe that copies a REAL world section test-side with one flag changed (thornTower.ts).
+NOT DONE (box 2 either): no stills of the bed. shoot.mjs shoots a stage's DESIGNED roll at 20/50/80% spots; the thorn bed exists only in
+the toy row (no 3-1 section lays a hurt jump yet), so it cannot be shot as is. Unjudged: the wall-less bed (~41 px brambles vs Pokey's
+89.1 on a bare 90 px moss_stone block in the shaft) may read as a smear or a gravestone. Landing (a) waits on these stills.
+## Pushback
+1. "it runs in judgeRoll" alone does not refuse a 3-1 roll (item 2's evidence); hence the tower fold. Lead: rule whether 3-1 gets a JUDGED
+   row, or the tower fold stands as the 3-1 path.
+2. "a drop he must take" is read as EVERY walk-off end of a down tower's storey: the route record (tower.ts routeOf) holds section entry
+   and exit only, never which end he leaves by, so the verdict cannot tell a must-take end from a spare one; stricter, never looser.
+   Not covered: a climb vine's bottom over a bed (towerDescents reads walk-off ends only).
+3. FOUND, NOT FIXED: on Easy the moss hollow is a putback to the TAKE-OFF; under a must-take descent the take-off is the shelf he walked
+   off, so he falls again: a loop. mustTakeVerdicts refuses heart drops only. Next box: plant an Easy putback-take-off drop under a
+   descent (red), widen the verdict to every drop that sends him back to the take-off, re-run the lock (it may move other worlds' down
+   towers if any soft pit sits under a descent: that would be a real softlock, traced per row). Not changed in box 2: the lock was running.
+## Unresolved / NEXT BOX (in order; the DEADLINE RULE applies: (b) is NOT started, so the next box freezes (a) alone and lands it)
+1. Stills of the bed at phone size, upright + sideways, Normal thorns + Easy moss: a scratch tree (never committed) adds the toy row to
+   3-1's sections (w3Thorns test 4's `toy`, maxPerStage 1), runs shoot.mjs-style: __play('3-1', seed), find platforms pit 'hurt' via
+   __engine(), pin Pokey on the lip beside it; print the BUILT setting from the game (D62). Judge; fix LONE_OVERHANG / bed scale or name it.
+2. Read @@LOCK@@ above; if it did not finish, re-run it; then the FULL lock (all stages) and the full suite (3 shards) on the frozen head.
+3. Pre-freeze (D168), FREEZE, hash to the lead, CI tool line + tierBots, land on relay.
+4. (b) the hurt SHELF after (a) lands: piece-level hurt mark (types.ts, approved), bed on the shelf top at Pokey's scale, verdicts (route
+   never stands on it; every drop onto its storey has a safe shelf with margin, D46), Easy moss; planted; stills.
+## Suggestions: Architect: hurtFloor.easyArt typed field in place of hurtLooks.easy; move w1Pits' shared hollow geometry to a world-agnostic
+module; give the tower route the end he leaves each storey by, so "must take" can be exact (pushback 2).
+## Lessons applied: D41 (Pokey 89.1), D43 (no world literal: the verdict reads drops and descents, keyed by data), D46 (landings with
+margin: (b)'s verdict), D57 (queue read at each push: empty), D59 (unfinished runs named UNRUN), D30 (times from date), law 22 (my
+comments broke hurtFloor's 'general by data' grep: fixed the comments, not the test).
+## Learned: before trusting "the verdict runs in X", grep where X is CALLED: judgeRoll is gated by judgedOnArcs, so a new verdict there is
+inert on every unjudged stage. Clock: `date` read 9 min in where feel said 20; plan from the clock.
+## Method update: engine.md / gates.md: a new verdict names every path that applies it (judgeRoll on JUDGED stages, the tower list
+elsewhere) and has one planted test per path.
 ## Turnover note: engine-core.md not yet rewritten (the task is not ended; the last box rewrites it).
