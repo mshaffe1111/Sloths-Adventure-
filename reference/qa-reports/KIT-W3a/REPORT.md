@@ -33,11 +33,14 @@ MEASURED AT THE LINE: (A) DARKFAIR (boxk/darkfair-5743b5d3c.txt, FINISHED): dark
 seeds 1-8 x both + Easy 30: 0 BREACHES over 17 rolls, Easy 30 included. So dark 11's red on Easy 30 (in the file run on 9b2c9f0e7) does
 NOT reproduce standalone. Either the head differs (9b2c9f0e7 vs 5743b5d3c: only w3.ts tips/teach list + the unpooled copy) or an earlier
 test in dark.test.ts leaves state behind. ALONE on 9b2c9f0e7 (--test-name-pattern, boxk/dark-11-16-alone-9b2c9f0e7.txt): dark 2, 11 and 16 are
-STILL red with the same words, so test order is ruled out. Left open: the head, or the probe differs from the test's built() (D15: the probe is
+STILL red with the same words. Test order is NOT ruled out (my mistake: the pattern also matched test 1, 'the brick on a real World 3 row
+... the cave mouth is lit', which ran first). Left open: the head, or the probe differs from the test's built() (D15: the probe is
 unproven until it reproduces). probe/darkfair.mts SEEDS=30 ON 9b2c9f0e7 (boxk/darkfair-30-9b2c.txt): 0 breaches on Easy 30 while the
 test there is red. So the PROBE MISSES WHAT THE TEST SEES (D15): its 0/17 counts nothing yet. FIRST NEXT: make the probe reproduce dark 11
 on 9b2c9f0e7. The test file also imports realPlay.ts and worlds/w6Swing.ts (dark.test.ts:16, :21) before built(), and the probe does not: a
-registration side effect may change the lay. Add those imports, or call built() from a throwaway test, until Easy 30's breach (rim 861,1162
+registration side effect may change the lay. TRIED (8b9786059, boxk/darkfair-30-9b2c-imports.txt): with both imports, still 0, so that is not it.
+RUNNING: dark 11 ALONE by an exact pattern on 9b2c9f0e7 (boxk/dark-11-only.txt). If it passes alone, test 1 leaves state behind
+(ENG-DARK's file: to the lead, not ours). If red alone, call built() from a throwaway test until Easy 30's breach (rim 861,1162
 onto 795,1449) prints. Then re-run the 17 and trace dark 11/16/2/4 and darkBots 21/29/31 on the PROVEN probe.
 (B) THORNS (probe/thorns.mts ST31=1, on 632362774, first chain): 0 hurt sources on T's landings on the 5 rolls before the refusal, and
 0 hurt sources ON THE WHOLE STAGE (no thorn vine, hurt floor, heart fall or enemy anywhere); PLANT=1: 15/15 CAUGHT (thornVine,
