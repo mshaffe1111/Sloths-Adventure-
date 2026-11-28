@@ -1,6 +1,12 @@
 # INT-R6 REPORT: release 6 (0.10.5) candidate, release-0.10.5
 
 ## EXACT NEXT STEP (see the stamped line at the bottom of this file for when it was written)
+**INT-R6-b (R-165.574), written 3:52 PM ET 11/28: THE PR HEAD IS NOW b926535f836f0518a8739d7a3a8bcbb08332a89c** (release-0.10.5, pushed,
+ls-remote equal): 97412bf96 + one commit changing only tools/inspect/riverRide.test.ts (the 2-1 upstream plant re-planted at the same bar:
+lives rows 15, 39, 6; rescue 16; UPSTREAM_MORE 5). Evidence in b/ (the search, up.mts, off.mts). Every 97412bf96 gate carries (PR.md's
+carry proof). OPEN at this line: the CI tool line and tierBots on frozen b926535f8 (/home/user/wt/v6b; logs in the INT-R6-b scratchpad,
+copied to b/ when they land), then PR.md's rows. Where '97412bf96' below says the PR head, read b926535f8.
+
 **THE FROZEN HEAD is 97412bf96a79f8570d139578e0ba98afbcaae82c** (release-0.10.5; pushed, ls-remote equal). The PR head must be exactly
 this hash: this report, the tools and PR.md live on `t-int-r6` (notes), never on release-0.10.5.
 0. MY LANES ARE ALL IN on 97412bf96 (table): every named gate PASS, funcheck the accepted 22/22, the lock re-check with all four
