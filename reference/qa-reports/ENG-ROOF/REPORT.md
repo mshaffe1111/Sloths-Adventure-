@@ -7,8 +7,13 @@
 1. TOY RED then GREEN: tower.test.ts 'towerCatches going down never roofs a bounce piece ... (ENG-ROOF, R-165.594)': the kit's
    shelf/cap/shelf laid as a toy (no kit branch). RED on 4f49571e0's tower.ts: `cap 569: the catch at x 744-924, y 501 lies 68 px over
    the bounce cap: his head room is 84` (red-toy-before-fix.txt; the kit's own case: a 180 px catch 68 px over the cap). GREEN with the
-   fix (green-toy-after-fix.txt): the catch goes to 714-894 @298, 271 px over the cap (cap 669: 371 px). toy-probe.mts prints both trees.
-2. KIT SEED: (PENDING) w3.test.ts whole on t-kit-w3a e42e28bc1 + this fix in a scratch tree.
+   fix (green-toy-after-fix.txt): the catch goes to 714-894 @298, 271 px over the cap; cap 669 (the base hung it 168 px over: head
+   room kept, inside the throw) goes to 714-894 @387, 282 px over (toy-probe-both-trees.txt, from toy-probe.mts on both trees).
+   EACH HALF NEEDED: planted with the head-room half only (`|| thrown` taken out): RED, `cap 569: the catch at x 744-924, y 387 lies
+   182 px over the bounce cap, inside the throw (265 px)` (planted-no-throw-column.txt); tower.ts restored, `cmp` equal.
+2. KIT SEED: w3.test.ts whole on t-kit-w3a e42e28bc1 + this fix (git apply, a scratch tree): pass 12 fail 0, its head-room case 7
+   GREEN (red there before: 'normal 9: x 774-844, y 8434 lies 68 px under x 745-925, y 8366'), 1:10-1:14 PM ET
+   (kit-w3-e42e28bc1-plus-fix.txt). The kit's broad diff did the same 12/12; this one changes only the room rule.
 3. LOCK: 1-4 ALONE (`lockall --layouts 16 --stages 1-4`, base 4f49571e0 -> candidate): `1/1 stages unchanged` (32 builds, both
    settings): the shipped down tower does not move, so no castBots on it is owed. The full lock: (PENDING).
 4. GATES on the candidate: tsc 0 (tsc-ba8f4b10.txt); generality PASS 26/26 known. Base suite (step 0): (PENDING).
