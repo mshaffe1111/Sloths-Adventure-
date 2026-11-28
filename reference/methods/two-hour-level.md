@@ -33,6 +33,8 @@ When the line is full, a level leaves SHIP every 2-3 hours of wall time while th
 - R6 The meter prices every piece (coveragecheck PASS with the level listed) and the bots can play its shape (a toy per new shape:
   2-8 had none for out-and-back or left-running, and that cost about 15 boxes).
 - R7 Its packet exists: the level's design row, the targets (meter slot, the bots' bar), the stills to shoot.
+A KIT packet lists one step per R item, R1-R7, in this order, each with the tool that proves it (the lead's miss 11-28: KIT-W3a-i's
+packet left out R3's wiring of 8 approved lines; caught by the lead one minute after dispatch and sent as an addendum).
 
 ## 4. The clock: 2:00:00, phase by phase (the build member writes `date` at each line into the clock sheet)
 | Phase | Budget | Done when |
