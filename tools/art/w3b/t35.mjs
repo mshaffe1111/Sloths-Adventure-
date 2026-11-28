@@ -13,6 +13,9 @@ await page.evaluate(`(()=>{const e=${E}; const p=e.player; p.x=${v.x}-220; p.y=5
 for (const want of ['sleep','stir','look']) {
   await page.evaluate(`new Promise(res=>{const e=${E}; const f=()=>{const v=e.proto.thorns.find(t=>t.x===${v.x}); const T=v.sleep+v.stir+v.look; const c=(((e.gameTime+v.offset)%T)+T)%T; const ph=c<v.sleep?'sleep':c<v.sleep+v.stir?'stir':'look'; if(ph==='${want}' && (ph!=='sleep' || c>2)) res(); else requestAnimationFrame(f)}; f();})`);
   await page.waitForTimeout(want==='stir'?500:200);
+  // (his hurt-proof timer ends before the first shot and stays off, 220 px from the thorn: while it runs he is drawn blinking; ENG-ROAR)
+  await page.evaluate(`(()=>{const e=${E}; e.player.invincibleTimer=0;})()`);
+  await page.waitForTimeout(120);
   await page.screenshot({ path: `t35-${want}.png` });
 }
 await b.close();

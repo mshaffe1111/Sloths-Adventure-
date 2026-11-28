@@ -1,0 +1,87 @@
+# Every placement that sets a nonzero invincibleTimer (ENG-ROAR grep on 725838998, after this branch's tool fixes)
+
+Pattern: `invincibleTimer [:=] <nonzero>` in tools/ and reference/ scripts (.mjs/.ts/.js/.cjs, tests left out). 'DOT' marks a file that also reads Dot's words or queue (innerText, __dotGuide, guideN, stageHint): only there can the trap fake a 'not shown'. 'zeroed' marks a file that also sets it to 0 (most, just before the shot).
+
+## tools/ (live)
+- tools/art/hazard/rec.mjs:16
+- tools/art/hazard/shots.mjs:21,87 zeroed
+- tools/art/hfbosses/bossshots.mjs:21
+- tools/art/hfprops/shoot.mjs:31,36 zeroed
+- tools/art/shot-levels.mjs:41 zeroed
+- tools/art/shot-stage-art.mjs:60,74 zeroed
+- tools/art/w3b/t35.mjs:12 zeroed
+- tools/art/w3b/tour.mjs:19 zeroed
+- tools/art/walk-8-4.mjs:35 zeroed
+- tools/audio/sfxv1/capture.cjs:35
+- tools/engine/runs/ft-stills.mjs:31 zeroed
+- tools/engine/runs/hollowStills.mjs:45 zeroed
+- tools/engine/runs/stills-at-setting.mjs:41 zeroed
+- tools/engine/runs/stills-at.mjs:39 zeroed
+- tools/engine/runs/trap-stills.mjs:37 zeroed
+- tools/engine/towerstills.mjs:56 zeroed
+- tools/inspect/clipPress.mjs:27 zeroed
+- tools/validate/chaseshot.mjs:21 zeroed
+- tools/validate/stills.mjs:33 zeroed
+
+## reference/ (dated records: named only, not changed)
+- reference/qa-reports/B1/stills.mjs:67 zeroed
+- reference/qa-reports/B14/shoot-14.mjs:47
+- reference/qa-reports/B14/shoot-room.mjs:69 zeroed
+- reference/qa-reports/B15/shoot.mjs:43 zeroed
+- reference/qa-reports/BUILD-18/shoot18.mjs:45,47 zeroed
+- reference/qa-reports/BUILD-18/waylive.mjs:27,38
+- reference/qa-reports/BUILD-23/faces23.mjs:24
+- reference/qa-reports/BUILD-23/final23e.mjs:63 zeroed
+- reference/qa-reports/BUILD-23/look23c.mjs:31
+- reference/qa-reports/BUILD-23/parade23e.mjs:32,45 zeroed
+- reference/qa-reports/BUILD-23/stills23.mjs:43 zeroed
+- reference/qa-reports/BUILD-23/w2new23.mjs:24
+- reference/qa-reports/BUILD-24/stills24.mjs:46 zeroed
+- reference/qa-reports/BUILD-24c/shoot.mjs:40,42 zeroed
+- reference/qa-reports/BUILD-27/probes27c/stills-live.mjs:41 zeroed
+- reference/qa-reports/BUILD-29/stills-m/roar.mjs:15 DOT
+- reference/qa-reports/BUILD-29/stills-m/shoot.mjs:31 DOT zeroed
+- reference/qa-reports/BUILD-29/stills-n/roar.mjs:29 DOT
+- reference/qa-reports/BUILD-29/stills-r/roar.mjs:29 DOT
+- reference/qa-reports/BUILD-29/stills-s/roar.mjs:31 DOT
+- reference/qa-reports/DRESS-27/life27c.mjs:17
+- reference/qa-reports/DRESS-27/stills-live.mjs:41 zeroed
+- reference/qa-reports/ENG-25c/shootSnap.mjs:106
+- reference/qa-reports/ENG-26/stills.mjs:61
+- reference/qa-reports/ENG-27/race-stills-27c.mjs:25 zeroed
+- reference/qa-reports/ENG-27/race-stills-27d.mjs:25 zeroed
+- reference/qa-reports/ENG-27/race-stills-27e.mjs:26 zeroed
+- reference/qa-reports/ENG-29/barge-stills.mjs:21 zeroed
+- reference/qa-reports/ENG-GROUND/tools-e/nobd.mjs:12
+- reference/qa-reports/ENG-GROUND/tools-e/who.mjs:11
+- reference/qa-reports/ENV-W2/stillsW2.mjs:30 zeroed
+- reference/qa-reports/FIX-14/mockclip.mjs:37 zeroed
+- reference/qa-reports/FIX-14/overtop.mjs:39 zeroed
+- reference/qa-reports/FIX-14b/clip.mjs:35 zeroed
+- reference/qa-reports/FIX-284/shootfinal.mjs:51 zeroed
+- reference/qa-reports/FIX-TAB/probe/lipprobe.mjs:62
+- reference/qa-reports/FIX-TAB/probe/shootc.mjs:46 zeroed
+- reference/qa-reports/GATES-4/shoot.mjs:48
+- reference/qa-reports/INT-10/panclip.mjs:38 zeroed
+- reference/qa-reports/INT-10/stills.mjs:42 zeroed
+- reference/qa-reports/INT-14/shootx.mjs:46 zeroed
+- reference/qa-reports/INT-15/stills/logs/probe.mjs:46 zeroed
+- reference/qa-reports/INT-15/stills/logs/shoot.mjs:46 zeroed
+- reference/qa-reports/INT-3/shoot-14.mjs:47
+- reference/qa-reports/INT-6/tools/shoot.mjs:37,43,46 zeroed
+- reference/qa-reports/INT-7/tools/clip.mjs:41 zeroed
+- reference/qa-reports/INT-7/tools/tipwalk.mjs:20
+- reference/qa-reports/INT-8/tools/clip.mjs:56 zeroed
+- reference/qa-reports/INT-R5/tools/int-shots.mjs:33,43,69 zeroed
+- reference/qa-reports/POLISH-2/tools/lockclip.mjs:27 zeroed
+- reference/qa-reports/POLISH-2/tools/shot.mjs:30,33 zeroed
+- reference/qa-reports/READY-27/stills27.mjs:31 zeroed
+- reference/qa-reports/RF2/ground-trace.mjs:30
+- reference/qa-reports/RF2/screen-trace.mjs:14
+- reference/qa-reports/RF3/shoot.mjs:22 zeroed
+- reference/qa-reports/UI-372/mock372.mjs:27
+- reference/qa-reports/UI-372/stills372.mjs:28
+- reference/qa-reports/VAR-1/probes/stills.mjs:40 zeroed
+- reference/qa-reports/VAR-1/probes/stills2.mjs:62 zeroed
+- reference/qa-reports/WARN-412/waterstill.mjs:32 DOT zeroed
+- reference/specs/sims/flight.ts:91
