@@ -1,60 +1,45 @@
-# ENG-DARKW (R-165.597, R-165.598, 3-1's dark words): box 3
+# ENG-DARKW (R-165.597, R-165.598, R-165.603, 3-1's dark words): box 4
 
-## EXACT NEXT STEP (stamped Sat 11-28 2:59 PM ET by `TZ=America/New_York date`; box 3)
-FROZEN: the words + R-165.598 + the dark's toy harness, ONE head: t-eng-darkw-wip f6c18672 (src = d32ab75b's; only reference/
-commits after it). Base t-eng-w3 dcccd1641 (already in it). Hash sent to '@parent'; the lead runs the shard tails, box 3 the CI 'rolled' line +
-tierBots on a frozen tree of it (box3/*-f6c18672.txt: rolled tool line 354/354 + 1 todo, 0 fail; tipwalk, registrycheck, buildcheck PASS; tierBots 9/9). LANDING PREPARED: t-eng-w3
-moved to ae212a7f (tower.ts + tower.test.ts only, no file of ours): merged BY HASH into d899db60 = t-eng-darkw-land a3abcf27 (safe-keep,
-not t-eng-w3); tsc 0 on it; the 8 tower-importing test files + dark, darkBots, darkHarness, dotTips, playerText 271/271
-(box3/land-tests-a3abcf27.txt). LANDING ORDER (the lead, after the line): the lure lands first, then us, then the tower (A): on the relay fetch t-eng-w3, merge its
-THEN tip by hash into the head (not a3abcf27 as is), tsc + the files either side changed and their importers, ff, ls-remote, hash.
-THEN (the lead's queue change) R-165.603 FIRST, before R-165.597/.601, on its own branch t-eng-dark603-wip 355e520b (never the frozen
-one). Toy 051dc483 (dark.test.ts 'a dark laid in touching bricks is ONE dark'): RED on f6c18672 (brick 2's deep landing light wakes, its
-first piece read as a cave mouth: box3/r603-red), the bricks-apart control GREEN. Draft 355e520b (layGlow/glowBox: the glow darks a new
-box touches, transitively, laid again as ONE zone over their union by glowZone's own pass, then awakeLights on it): toy GREEN, tsc 0,
-generality PASS, NOT gated (spore.ts:4, sporeBots.test.ts:9 still name glowZone in comments). Its merge point (emit time) checked LAST at
-the line: the darkEnds emitters fill the props sink, built AFTER the lay (pipeline.ts:4230, zones copied :4236), so the leg mirror
-(:2682 mark.z, :2759 reflectLeg) is the lay's own zones, not these: it stands; next box: prove no fill-time rollback cuts sink.zones. RULING: GLOW darks only; firefly darks (W6/8) untouched, a test (the lock) that they are unchanged; extension filed as R-165.607. Freeze R-165.603 as its own change after our landing. Then
-the verdicts (darkGaps, darkFlags, darkLandings) 3-1 x40 both, lock (on f6c18672 NO stage has touching darks, box3/touching-darks:
-expect 102/102; trace any move), castBots 3-1 x40, and the kit merged (t-kit-w3a boxl/dark-draft.diff).
-Then R-165.597 + R-165.601, one change, each planted. R-165.597 traced (box3/trace-middle-easy-13-714cd5cc.txt, GEN2_DRAFT=3-1 castBots
-middle Easy 13): a double pressed from x 278 toward the rim at x 70 (left end of 70-516, y 3975): 208 px out, past GLOW_JUMP 200; hold
-0.85, d2 0.48, second press made; down at x 20, y 4256, over the rim at 79.77 s dark. Box 1's plan (REPORT at e4aaf124, step 4) holds, with:
-(a) the check AFTER startJump's draws (hold, dblShare, d2, upOnly: firsttimer.ts:4524-4545) so an unheld jump's stream is bit for bit
-the same; restore climbJump/climbToX/edge/lateArmed/wheelHop on a hold (glowJump returns before them); (b) the second press's hold is
-drawn at the press (:2829 flickHold: tier [DT, 1.5], else [2*DT, 0.45]) and a non-tier double's dblAt at the jump (:4552): fly both
-ends of each; (c) the engine's own factors: first vy -PHYS.jumpV * drowsyJump * dragJump (engine.ts:7365), second as :2681; (d) a snap
-or bonk hop is a single tap (:4549-4552); (e) going over as RimWatch.step (dark.ts:594-628): past the piece's end, then below its
-height + 4, or landing neither back on it nor on higher ground.
-## Done-items (box 3)
-- Box 2's runs read and checked, not re-run: castBots rows diffed by key myself (200/200, middle Normal 30's dark.unlit only, R-165.598;
-  darkHarness.ts is test-only, so b330944f's runs hold); lock: 'gained' (lockall.ts:29) lists, never diffs; the key-set diff
-  (:45-46) is 3-1, 3-2 proto.hints only; h5 56/56, k5 55/55.
-- Pre-freeze on frozen /home/user/wt/head (714cd5cc, src = this head's): t-eng-w3 = dcccd1641, an ancestor; tsc 0; generalitycheck PASS
-  (68 files, 26 known); the 66 test files importing dotTips, gen2/dark, darkHarness, protoStage or firsttimer (bar dark, darkBots,
-  darkHarness, dotTips: run above): 528 tests, 526 pass, 0 fail, 2 todo (the old 4-3 TODOs), exit 0. Record fix 9bca69d5 merged.
-## Box 2 (condensed; full text at e4aaf124)
-- One line for one lesson (dotTips zoneLineWaits, engine.ts zone loop), the two protoStage "listen" hints removed, darkHarness.ts
-  (onDarkToy: World 3's manifest frozen); every kit-merge red of dark + darkBots wrapped onto the toy at d32ab75b, pins unchanged. Commits 6a644847, 5bfbc051, f8352653, d32ab75b. Checks on b330944f: tsc 0, generality PASS, dotTips 13/13, playerText 77/77.
-## Box 2 runs (finished past the line, recorded here)
-- castBots 3-1 x40 on b330944f (box2/rows-fix-, sum-fix-b330944f.*) vs base dcccd1641: 200/200 keys; ONE row moved, middle Normal 30's
-  dark verdict only (same run: time, crossed 30, climbed 3, every other field equal): its unlit rim x 684 y 10326 at 157.20 s clears by
-  R-165.598's measure. middle Easy 13 still unlit, unchanged (R-165.597's, not in this head). Nothing new unlit.
-- lockall b330944f vs dcccd1641 (box2/lock-check-b330944f.txt): 100/102 same; 3-1, 3-2: proto.hints ONLY (item 2, intended; 'gained
-  verdicts' is lockall.ts:29's unhashed note, no diff). --intended 3-1,3-2 re-run RUNNING.
-- h5: whole dark + darkBots + darkHarness on d32ab75b 56/56; k5: dark + darkBots on d32ab75b + t-kit-w3a 7173810d 55/55 (before the
-  wrap, on 5bfbc051 + e80ca0aa, dark 7 + darkBots 17 red: box2/kit-prewrap-*.txt). Step 1 DONE: every kit-merge red is green on the toy.
-## Polish check: no screen or art changed; Dot's words only. The bubble not shot: the line ORDER is proven in RealPlay instead. Pushback: none on the items. dotTips.test's "the teach not played yet (a later flag)" case stays: zoneLine is unchanged; the wait is
-   its own check. The protoStage hints' dotLinesData rows stay (the kit retires them, t-kit-w3a).
-## Learned (box 3, Sat 11-28 2:56 PM ET): a summary line is read in its tool before it is trusted either way (lockall's 'gained' is an absolute
-   list, lockall.ts:29); castBots runs the hand-built 3-1 unless GEN2_DRAFT=3-1 (my first trace was the wrong stage); a shallow clone
-   fails roadmapcheck/timecheck (unshallow, 2 min); the next change's RED toy lives on a sibling branch, so the freeze's tip stays
-   landable; read where an array is BUILT before judging a mark on it (I first called the draft's merge point wrong from a grep of the lay's mark; the props sink is a copy made after the lay, pipeline.ts:4236). Lessons: LAWS 3, 5; D30, D36, D57, D59.
-## Learned (box 2): push a run's output the moment it lands (box 1's base suite FINISHED green in its own container, 0 fail: proof/base-suite-s{1,2,3}-44e0bbbdb.txt, 9bca69d5; the 'died' line was wrong). A
-   toy's freeze is proved on the merge it guards, not by a self-test on the base. Lessons: LAWS 3, 5; D19 (RealPlay, the engine's own path); D50; D57; D59; D40 (the pins moved
-   to a toy, not re-recorded).
-## Unresolved: R-165.603 draft on the whole dark files (box3/d603-dark-355e520b.txt): 55/58, RED dark 12 (adult Easy 30's cave mouth), darkBots 38, 41 (plants no longer bite): the TOY row (onDarkToy's 3-1 draft) HAS touching darks (the stage table's has none): trace each by name first (box 2's lock-check2: EXIT 0, box2/lock-check2-b330944f.txt); the tails; the landing; R-165.603, R-165.597, R-165.601. engine-core.md not rewritten (with R-165.597).
-## Box 1 (condensed; full text at 6084adca)
-- The words: ZONE_LINE.darkStill = "Too dark? Stand still. The glowworms will wake." (3.dark.fallback); FIRST_OF -> 'dark'; eng.glow.woke
-  removed (39512843f). zoneLine never after the stage's teach played (8475ed985). R-165.598: RimWatch judges by the light he comes down
-  in (4736e246f). Base castBots: cast/*-base-dcccd1641.*. W8 has no darkStill (proof/w8-nodarkstill.txt); kit suggestion: puff FIRST_OF.
+## EXACT NEXT STEP (stamped Sat 11-28 3:32 PM ET by `TZ=America/New_York date`; box 4)
+LANDING (step 1): the relay is IN (the lead: TAIL-DARKW-a/b on f6c18672 all green: shards 1-6 0 fail; t-eng-darkw-tail-a 0e57c254a,
+-b 67af91a1). WAIT for the lead's LURE hash (it lands first); then `git fetch origin t-eng-w3`, merge that tip BY HASH into
+t-eng-darkw-land (a3abcf27), freeze, tsc + the files either side changed and their importers, ff t-eng-w3, ls-remote equal, hash to '@parent'.
+R-165.603 (step 2) on t-eng-dark603-wip 329b1672 (= ddda74df + 3 comment lines naming glowBox, not glowZone): RUNNING in this container,
+all on the frozen /home/user/wt/d603f (ddda74df; chattr): (1) castBots 3-1 x40 on the draft's src (GEN2_DRAFT=3-1, frozen
+/home/user/wt/d603 355e520b, same src as ddda74df bar tests): /tmp/claude-0/-home-user-Sloths-Adventure-/2cf7b722-5c01-5c4c-aa11-8fba946b879d/scratchpad/sum-fix-355e520b.txt + rows-fix-355e520b.jsonl; base = box2/rows-fix-
+b330944f.jsonl (b330944f..f6c18672 changes only tests and the test-only darkHarness.ts). Diff the rows by key; trace every moved row (expect dark
+waits only: one dark over touching bricks wakes fewer lights). (2) whole dark + darkBots + darkHarness: /tmp/claude-0/-home-user-Sloths-Adventure-/2cf7b722-5c01-5c4c-aa11-8fba946b879d/scratchpad/d603-dark-ddda74df.txt
+(darkq.sh), then (3) rootLay, rootRow, sporeBots, w3HazardAsks (the other direct importers of dark.ts): /tmp/claude-0/-home-user-Sloths-Adventure-/2cf7b722-5c01-5c4c-aa11-8fba946b879d/scratchpad/d603-imp-ddda74df.txt
+(impq.sh). Copy each to box4/ when it ends. Then: box4/tr/verd.mts on d603f (the touching-pairs count, expect 0; base 307), FREEZE R-165.603,
+hash to the lead for tails, land on relay (after ours). Then R-165.597 + R-165.601 (box 3's plan below, unchanged).
+## Done-items (box 4)
+- The three reds traced, both trees, one line each (box4/bots-*.txt, tr/*.mts). Platforms and vines bit for bit equal base vs draft on
+  Easy 30, Normal 15, Normal 26 (tr/cmp.mts); only the darks merge (Easy 30: 4 brick boxes at y 607-3526, each overlapping the next by
+  ~300 px, become one of 33 lights). Every case: the merge is right, the pin was old. ACCEPTED by the lead.
+  - dark 12. BEFORE: pinned 'the rim he left outside the dark: x 175, y 2190'. AFTER: x 1015, y 580. Why: base's planted RED names three
+    outside rims in the first stretch (1015/580, 1020/1539, 175/2190); the last two lie in the notches between touching boxes (the defect);
+    one dark names only 1015/580, the true mouth (tr/t12b.mts).
+  - darkBots 38 (noLipEnd). BEFORE: the natural walk to 367's lip (base 21.8 s there). AFTER: the plant is STOOD at x 602 y 7063 facing the
+    lip at 0.5 s (base's own arrival point), cap 40: plant 24.5 s, GREEN 0.1 s on BOTH trees; the GREEN also keeps the walked run. Why: one dark
+    adds a 2.3 s glow wait at brick 2's old seam (7.3-12.2 s, base 9.9 s), the route splits (y 4154 vs 4575), and the plant gives 0.8 s.
+  - darkBots 41 (noLandAhead). BEFORE: a 'fell back down' stuck line. AFTER: climbs of trunk x 244 from the way's floor (y 1599) >= 2 (base
+    2, draft 3); the GREEN now also asserts 0. Why: piece 5's landing (a seam's false mouth) now sleeps, and the 3.5 s wait (11.0-14.5 s)
+    pushes the rescue past the 30 s cap; he still climbs back up 3 times.
+- Those 5 tests on frozen ddda74df: 5/5 (box4/pin-*.txt). tsc 0, generalitycheck PASS (68 files, 26 known) on 329b1672.
+- LOCK 102/102 unchanged, EXIT 0 (base f6c18672 --out, draft 355e520b --check: box4/lock-check-355e520b.txt): the firefly darks (W6/W8)
+  unchanged, R-165.607's guard. 'gained verdicts' is lockall.ts:29's absolute list, no diff.
+- Base x40 both: the REAL draft equals the toy: 968 darks, 307 touching pairs, the three verdicts 0 red (box4/verd-x40.txt). Box 3's
+  'the stage table's have none' means the LISTED table (the lock's); 3-1's gen2 draft has them too.
+## Learned (box 4): a plant that needs a long natural run to reach its spot breaks on any change upstream; stand the bot at the spot (the
+   base's own arrival point) and keep the walked run in the GREEN. An x40 verdict script over 80 rolls takes about 10 min per tree with
+   two heavy runs going: count it as heavy. Lessons: LAWS 3, 5, 22 (no rule loosened: each pin moved to the same case without the seam); D57, D59.
+## Unresolved: the runs above (UNRUN to the end in this box); the landing (waits on the lure's hash); R-165.597, R-165.601; engine-core.md.
+
+## Boxes 1-3 (full text at 34a279b3): the words + R-165.598 frozen on f6c18672 (src = d32ab75b's); landing prepared on t-eng-darkw-land
+   a3abcf27 (t-eng-w3 ae212a7f merged by hash: tower files only); R-165.603's toy 051dc483 RED on f6c18672, draft 355e520b. R-165.597 PLAN
+   (box 3, traced: box3/trace-middle-easy-13-714cd5cc.txt, GEN2_DRAFT=3-1 castBots middle Easy 13: a double pressed from x 278 toward the rim
+   at x 70 (70-516, y 3975): 208 px out, past GLOW_JUMP 200): (a) the check AFTER startJump's draws (firsttimer.ts:4524-4545) so an unheld
+   jump's stream is bit for bit the same; restore climbJump/climbToX/edge/lateArmed/wheelHop on a hold; (b) the second press's hold is drawn
+   at the press (:2829 flickHold) and a non-tier double's dblAt at the jump (:4552): fly both ends of each; (c) the engine's own factors:
+   first vy -PHYS.jumpV * drowsyJump * dragJump (engine.ts:7365), second as :2681; (d) a snap or bonk hop is a single tap (:4549-4552); (e)
+   going over as RimWatch.step (dark.ts:594-628). R-165.601: darkRims prefers a light its own stop reaches. One change, each planted.

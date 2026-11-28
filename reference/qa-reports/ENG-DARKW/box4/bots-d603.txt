@@ -1,0 +1,61 @@
+TAP version 13
+# Subtest: at the lip over the way on's first point, he steps off that end: on Normal roll 15 the expert stands at most 3 s at 367's lip and never stalls there (GREEN; planted: noLipEnd)
+ok 1 - at the lip over the way on's first point, he steps off that end: on Normal roll 15 the expert stands at most 3 s at 367's lip and never stalls there (GREEN; planted: noLipEnd)
+  ---
+  duration_ms: 7700.445962
+  type: 'test'
+  ...
+# Subtest: the lip read as straight under him (noLipEnd, the plant): the expert goes to and fro at 367's lip on Normal roll 15 (RED)
+not ok 2 - the lip read as straight under him (noLipEnd, the plant): the expert goes to and fro at 367's lip on Normal roll 15 (RED)
+  ---
+  duration_ms: 4189.897012
+  type: 'test'
+  location: '/home/user/wt/d603/src/game/gen2/darkBots.test.ts:313:1'
+  failureType: 'testCodeFailure'
+  error: 'to and fro at the lip (0.8 s there)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/wt/d603/src/game/gen2/darkBots.test.ts:315:10)
+    async onDarkToy (/home/user/wt/d603/src/game/gen2/darkHarness.ts:31:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: landed ahead on the way's own floor: on Normal roll 26 the middle walks on from where he came down, never back up the trunk (GREEN; planted: noLandAhead)
+ok 3 - landed ahead on the way's own floor: on Normal roll 26 the middle walks on from where he came down, never back up the trunk (GREEN; planted: noLandAhead)
+  ---
+  duration_ms: 3054.864941
+  type: 'test'
+  ...
+# Subtest: followed by the point over his head (noLandAhead, the plant): the middle climbs roll 26's trunk back up and falls again until rescued (RED)
+not ok 4 - followed by the point over his head (noLandAhead, the plant): the middle climbs roll 26's trunk back up and falls again until rescued (RED)
+  ---
+  duration_ms: 2859.678878
+  type: 'test'
+  location: '/home/user/wt/d603/src/game/gen2/darkBots.test.ts:340:1'
+  failureType: 'testCodeFailure'
+  error: 'fell back down again and again (["a drop of 281 px ahead, the way on is 117 px down"])'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/wt/d603/src/game/gen2/darkBots.test.ts:342:10)
+    async onDarkToy (/home/user/wt/d603/src/game/gen2/darkHarness.ts:31:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 2
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19332.733216
+EXIT 1

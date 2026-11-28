@@ -1,0 +1,2 @@
+base real-draft: 80 rolls, verdicts red on 0; darks 968; touching dark pairs 307
+base toy: 80 rolls, verdicts red on 0; darks 968; touching dark pairs 307

@@ -1,0 +1,3 @@
+#!/bin/bash
+while ! grep -q '^EXIT' /tmp/claude-0/-home-user-Sloths-Adventure-/2cf7b722-5c01-5c4c-aa11-8fba946b879d/scratchpad/d603-dark-ddda74df.txt 2>/dev/null; do sleep 15; done
+cd /home/user/wt/d603f && timeout 3000 npx tsx --test src/game/gen2/rootLay.test.ts src/game/gen2/rootRow.test.ts src/game/gen2/sporeBots.test.ts src/game/gen2/w3HazardAsks.test.ts > /tmp/claude-0/-home-user-Sloths-Adventure-/2cf7b722-5c01-5c4c-aa11-8fba946b879d/scratchpad/d603-imp-ddda74df.txt 2>&1; echo EXIT $? >> /tmp/claude-0/-home-user-Sloths-Adventure-/2cf7b722-5c01-5c4c-aa11-8fba946b879d/scratchpad/d603-imp-ddda74df.txt
