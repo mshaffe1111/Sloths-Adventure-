@@ -1,0 +1,8 @@
+who middle easy dblShare 0.255 dbl2Q [0.249,0.317,0.383,0.484,0.627]
+darkGaps 0 []
+LANDED t 133.733 x 45.9 y 8506.0 on id 52 24-256 y 8506
+  light id 47 at 310,8548 r 190 sleep true dist 267 woke asleep
+  light id 48 at 213,8694 r 190 sleep true dist 252 woke asleep
+  light id 50 at 99,8787 r 190 sleep true dist 286 woke asleep
+  the landing piece is a dark-rim piece: ["right rim x 256 light 47"]
+end shrine time 194.4 unlit ["dark: went over the rim at x 256, y 8506 (right end of 24-256) at 134.53 s with its landing dark (needs 1.6 s)"]

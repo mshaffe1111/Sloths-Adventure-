@@ -2,6 +2,31 @@
 
 Merged at INT-14 (11-20, t-int-14): §0zq-25d/§0zq-25c ENG-25c (2-5's snap rows level, the snapper's ground, the straddle), §0zq-NOISE ENG-NOISE (one noise channel), §0zq-PROWL ENG-PROWL (sight.up + the leap), §0zq-small3 ENG-SMALL3 (R-165.317/.319/.321), and PAINT-292 (World 1's painted planks and stones; no section here). Merged at INT-13 (11-19, t-int-13): §0ENG23 ENG-23 (followers, the heron reads the line) and §0zl-168 TIME-168 (timecheck), §0zm-25b ENG-25b (the snapper bot skill, the meter's snap channel) and §0zl-25 ENG-25 (2-5's snap stones and snapper rows), §0zn-26b ENG-26b and §0zm-26 ENG-26 (the water wheel), §0W2A ART-W2A (2-3's painted follow poses), §0zo ART-W2B (the wheel's painted draw), §0zo-285c/§0zo-285b/§0zo-285 ENG-285 (the judges and bots fly the engine's Pokey), §0zp-284 FIX-284/284b (2-2's big pads, the real tap hop), §0zp-24d BUILD-24d, §0zn-24c ENG-24c (the raft look, the glow) and §0zm-24 BUILD-24 (2-4) joined; rewritten at the INT-12 merge (11-18, t-int-12): four members wrote here the same day, so labels are suffixed where they met: §0zm-22p ART-22P (CI's seed-list matrix, R-165.278); §0zl-24 ENG-24 (a liana over a river; its REPORT cites it as §0zl); §0zm BUILD-19b, §0zn ENG-19c and §0zl BUILD-19 (t-build-19, the labels its REPORT cites). Before them FIX-22b (11-15): section 0zk.
 
+## 0zr-SLIDE. ENG-SLIDE a+b (t-eng-slide from t-eng-w3 4f49571e0, 11-28): a dark stop judged from the air (R-165.580; a BOT fault)
+- THE FAULT WAS THE BOT, NOT THE ENGINE (box 1's frame traces, reference/qa-reports/ENG-SLIDE/proof/): a stopped Pokey never slides off
+  a ledge (engine-stopped-at-lip-22.25, engine-letgo-slide-20.5: every move off a piece is a held steer or a let-go's slide). The child
+  Easy (3-1 draft roll 74) came down at his run 6 px inside a dark rim; glowWait read a rim only grounded (`on(r)` needs p.grounded),
+  so the stop started on his first grounded frame, inside his own stopping distance, and his late lift-off ran him over it dark.
+- THE FIX (tools/inspect/firsttimer.ts glowWait + `overStop`; no engine code, so no lock move): in the air, moving at a sleeping rim
+  (not runOff, not given up, its landing not lit DARK_AHEAD), if his fall on his steer (airStep) comes down FIRST on that rim's piece
+  short of its end and his longest stop there (releaseMax[1] frames of late lift-off, then groundStep's slide) passes the rim, the stop
+  starts in the air (`glowStop.air`): he steers back until his fall, let go, comes down where he can stop short; landed, it is the
+  grounded stop. Plant `noAirStop`; toy "a dark stop taken from the air holds" (src/game/gen2/darkBots.test.ts). castBots 3-1 x40
+  base vs fix: 42 rows moved, none with a new unlit, give-up or edge turn (the lead accepted, class ii).
+- TRAP (harness): a stop toy runs twice, arriving grounded AND from the air at his run; ENG-DARK's toys all arrived grounded, which
+  is how a stop that could only start grounded passed every toy.
+- TRAP (harness): castBots `--rows` takes a path (`--rows <file>`); given bare it writes no rows, and its summary has no dark columns.
+- OPEN, traced in box 2, not fixed (a code change then would have voided the tails' gates): 3-1's two unlit rows, on both trees.
+  (A) THE BOT: glowJump judges a jump only at its grounded press within GLOW_JUMP 200 px of the rim; a tier bot's second press,
+  planned at the press (startJump: dblShare, dbl2Q), fires in the air and the dark is never asked (middle Easy 13: pressed 208 px
+  out, second press 61 px out, down blind on the rim's own landing; one press alone comes down 33 px inside and stops 6.9 px short;
+  middle Easy 56 of 41-80 the same: pressed 210 px out, second press 98 px out).
+  Fix in the bot: the jump judged by its planned flight, both presses, on airStep, as overStop judges a fall; from his constants.
+  (B) THE MEASURE: RimWatch/litAhead (src/game/gen2/dark.ts) judge a jump that comes down on lower ground past a rim by the rim's
+  drop-landing light, even when he came down inside an always-lit light (middle Normal 30: down on 412-625, 98 px from always-lit
+  light 63, r 190; the drop it names, 634-838, he never went to). A change to the lead's 11-25 ruling on going over: the lead's call.
+  Proofs: reference/qa-reports/ENG-SLIDE/REPORT.md "Box 2".
+
 ## 0zr-CATCH. ENG-CATCH-f..i (t-eng-catch-f -> t-eng-w3, 11-27): the down tower's guarantee (R-165.561)
 - THE THREE INVARIANTS (tower.ts, going down; general: no stage id, seed or x):
   1. no catch is laid twice: `already(x0, x1, y, but?)` (layCatches): wood wholly on solid wood at its height (|dy| <= 1) lays nothing

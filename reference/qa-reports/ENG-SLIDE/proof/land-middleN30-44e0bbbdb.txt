@@ -1,0 +1,11 @@
+who middle normal dblShare 0.262 dbl2Q [0.25,0.319,0.416,0.517,0.65]
+darkGaps 0 []
+JUMP t 156.367 from x 921.8 y 10326.0: 237.8 px from the rim; edge null
+SECOND PRESS t 156.733 x 811.3 y 10235.1 (vy 190.0 -> -487.5), 127.3 px from the rim
+LANDED t 157.433 x 617.6 y 10390.0 on id 59 412-625 y 10390
+  light id 59 at 744,10236 r 190 sleep false dist 199 woke asleep
+  light id 63 at 578,10300 r 190 sleep false dist 98 woke asleep
+  light id 61 at 679,10457 r 190 sleep true dist 91 woke asleep
+  the landing piece is a dark-rim piece: ["right rim x 625 light 61"]
+end shrine time 192.9 unlit ["dark: went over the rim at x 684, y 10326 (left end of 684-1076) at 157.20 s with its landing dark (needs 1 s)"]
+exit 0

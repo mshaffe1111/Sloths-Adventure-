@@ -1,19 +1,44 @@
 # ENG-SLIDE (R-165.580): the slide-off over a dark own-light rim
 
-## EXACT NEXT STEP (stamped Sat 11-28 1:02 PM ET by `TZ=America/New_York date`; box 1's hand-over)
-Box 1 landed NOTHING on t-eng-w3. t-eng-slide = 4f49571e0 + the toy, the plant (noAirStop) and the bot fix (firsttimer.ts only; no
-engine code: `git diff --stat 4f49571e0 HEAD -- src ':!src/**/*.test.ts'` is empty, so no lock). Done in box 1: RED on both bases,
-the root traced (BOT), the fix, the plant, darkBots 33/33, firsttimer 11/11, castBots draft 3-1 base vs fix (below: no new unlit).
-The dark importers on the fix: dark.test + sporeBots + rootBots 30/30, exit 0 (`proof/dark-importers-fix.txt`).
-The successor:
-1. (the importers are done: 30/30.)
-2. the gates: the 6 test shards (ask the lead for tails), the CI tool line, tierBots (1-1 has no lit dark, so its calibration must
-   not move; if it does, BOTS.md's re-run);
-3. lands on t-eng-w3: `git ls-remote origin t-eng-w3`; if it moved from 4f49571e0, merge it BY HASH (no force, never rebase), re-run
-   the four lip/slide toys and darkBots whole, push, check `git ls-remote` equal; message the lead with the hash;
-4. (not R-165.580's bar, named for the lead) the two unlit rows castBots shows on BOTH trees, unmoved by the fix: middle Normal 30
-   (rim x 684, y 10326, left end of 684-1076, 157.20 s) and middle Easy 13 (rim x 70, y 3975, left end of 70-516, 79.77 s): a
-   different crossing to trace, one frame trace each, before 3-1's build reads the dark bots.
+## EXACT NEXT STEP (stamped Sat 11-28 1:18 PM ET by `TZ=America/New_York date`; box 2)
+t-eng-slide's code head is 44e0bbbdb (frozen: the tails TAIL-SLIDE-a/-b run its gates; box 2 added docs only on top).
+1. Wait for the lead's relay of the tails' totals (6 shards, the CI tool line, tierBots). Never re-run them.
+2. GREEN: `git ls-remote origin t-eng-w3`. Still 4f49571e0: `git merge-base --is-ancestor 4f49571e0 44e0bbbdb`, then
+   `git push origin 44e0bbbdb:refs/heads/t-eng-w3` (a fast-forward; no force). Moved: merge its tip into t-eng-slide BY HASH (only the
+   other lane's files; tsc, generalitycheck, the whole test file of every source either side changed plus importers, D168), tell
+   the lead before pushing.
+3. `git ls-remote origin t-eng-w3` equal to the landed hash; message the lead the hash.
+4. The unlit trace is done (Box 2): cause A the bot (firsttimer.ts glowJump), cause B the measure (dark.ts litAhead, the lead's call).
+
+## Box 2 (ENG-SLIDE-b): 3-1's two unlit rows traced (read-only, frozen worktree at 44e0bbbdb; both reproduce, unlit 1 each)
+Scripts and outputs in proof/: traceUnlit.mts, landUnlit.mts, nodouble.mts; trace-, land-middleE13/N30-44e0bbbdb.txt, nodouble-middleE13.
+- **middle Easy 13** (rim x 70 y 3975, left end of 70-516; its landing 24-241 y 4256 under sleeping light 29): a grounded running jump
+  at x 278.2 (79.033 s), 208.2 px out; its second press, in the air at x 130.9 (79.533 s), 60.9 px out; over the rim at 79.77 s, 145
+  px above it; down at 80.467 s on 24-241 (the rim's own landing) at x 20; lights 29, 30, 31, 34 (all within 280 px) asleep. He
+  crossed the dark with no glow: **a player could not have seen it.** One press alone (the same flight from 79.500 s on airStep)
+  comes down 33.0 px inside the rim, and his longest stop (releaseMax [0, 2], then groundStep) ends 6.9 px short: the stop holds.
+- **middle Normal 30** (rim x 684 y 10326, left end of 684-1076; its landing 634-838 y 10547 under sleeping light 61): a grounded
+  running jump at x 921.8 (156.367 s), 237.8 px out; second press in the air at x 811.3 (156.733 s), 127.3 px out; over the rim at
+  157.20 s, 95 px above it; down at 157.433 s on 412-625 y 10390 at x 617.6, 98 px from light 63 (578, 10300, r 190), which has no
+  `sleep`: always lit (zones.ts:82; engine.ts:7717 draws it lit). The drop the line names (634-838) he never went to. He did NOT
+  cross the dark without its glow: **a player sees the lit far side and can make this jump.**
+- **Cause A, the BOT (both rows; blind in 13):** glowJump judges a jump only at its grounded press within GLOW_JUMP (firsttimer.ts:214,
+  200 px; :3745 returns when not grounded); a tier bot's second press is planned at the press (startJump, :4527 dblShare 0.255 Easy /
+  0.262 Normal) and fires in the air with the dark never asked. Fix belongs in the bot (firsttimer.ts): the jump's dark stop judged
+  by its planned flight (both presses, on airStep), as overStop judges a fall, from his own constants; planted toy: a jump pressed
+  past GLOW_JUMP whose second press carries him over a sleeping rim, RED on 44e0bbbdb first.
+- **Cause B, the MEASURE (row 30):** RimWatch counts a jump past a rim once he sinks below its height (dark.ts:583) and litAhead reads
+  the rim's own drop-landing light (dark.ts:604), so a jump that comes down on lower lit ground past the rim is named "landing dark".
+  Fix belongs in the verdict's run half (dark.ts, Engine): the crossing judged by the light over where he came down. It changes the
+  lead's 11-25 ruling on going over: **the lead's call first.**
+- **The level/kit: no fault.** darkGaps 0 on both rolls (seed 30 on Normal, seed 13 on Easy, the settings they ran): every rim has a light a stop on its own piece wakes,
+  so a player had the fair way at both rims (stand at the rim, its glow wakes).
+- **Second runs (level.md rule 28)**: castBots middle seeds 41-80, both settings, on 44e0bbbdb (`--rows`, cast/castbots-3-1-draft-
+  middle-41-80-44e0bbbdb.*): one unlit row, middle Easy 56 (proof/trace-, land-middleE56): down on 24-256 at x 45.9 (133.733 s), a
+  jump pressed at once, 210.1 px from its right rim x 256; second press in the air at x 158.0 (134.167 s), 98 px out; over the rim
+  at 134.53 s, 166 px above it; down at 134.967 s on 267-562 y 8638 (the rim's own landing) under sleeping light 47: blind, cause A
+  again. **A: two blind runs (13, 56), plus 30's harmless one. B: one run (30); no second in 160 runs (child+middle 1-40, middle
+  41-80), named plainly.**
 
 ## The root: the BOT (one frame trace each)
 - **The bot** (`proof/trace-74-4f49571e0.txt`, `proof/trace74.mts`): draft 3-1, child Easy, roll 74 on 4f49571e0. He is in the AIR at

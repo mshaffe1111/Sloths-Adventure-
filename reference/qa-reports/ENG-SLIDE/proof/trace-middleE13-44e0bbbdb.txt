@@ -1,0 +1,55 @@
+setting easy glowRims at x 70 [{"piece":[70,516,3975,24],"dir":-1,"land":{"x":44,"y":4256},"onto":[24,241,4256],"light":{"id":29,"x":44,"y":4166,"sleep":true,"clock":false},"drop":true}]
+gaveUp []
+t 78.333 x 387.7 y 3975.0 vx 0.0 vy 0.0 gr true on 24 cl false sw false face -1 in  stop - wake asleep relLeft 0 lastSteer 0
+t 78.367 x 387.7 y 3975.0 vx 0.0 vy 0.0 gr true on 24 cl false sw false face -1 in  stop - wake asleep relLeft 0 lastSteer 0
+t 78.400 x 387.7 y 3975.0 vx 0.0 vy 0.0 gr true on 24 cl false sw false face -1 in  stop - wake asleep relLeft 0 lastSteer 0
+t 78.433 x 387.7 y 3975.0 vx 0.0 vy 0.0 gr true on 24 cl false sw false face -1 in  stop - wake asleep relLeft 0 lastSteer 0
+t 78.467 x 387.7 y 3975.0 vx 0.0 vy 0.0 gr true on 24 cl false sw false face -1 in  stop - wake asleep relLeft 0 lastSteer 0
+t 78.500 x 387.7 y 3975.0 vx 0.0 vy 0.0 gr true on 24 cl false sw false face -1 in  stop - wake asleep relLeft 0 lastSteer 0
+t 78.533 x 387.7 y 3975.0 vx 0.0 vy 0.0 gr true on 24 cl false sw false face -1 in  stop - wake asleep relLeft 0 lastSteer 0
+t 78.567 x 387.7 y 3975.0 vx 0.0 vy 0.0 gr true on 24 cl false sw false face -1 in  stop - wake asleep relLeft 0 lastSteer 0
+t 78.600 x 384.8 y 3975.0 vx -86.7 vy 0.0 gr true on 24 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 78.633 x 379.0 y 3975.0 vx -173.3 vy 0.0 gr true on 24 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 78.667 x 370.4 y 3975.0 vx -260.0 vy 0.0 gr true on 24 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 78.700 x 360.9 y 3975.0 vx -285.0 vy 0.0 gr true on 24 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 78.733 x 351.9 y 3975.0 vx -267.7 vy 0.0 gr true on 24 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 78.767 x 342.4 y 3975.0 vx -285.0 vy 0.0 gr true on 24 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 78.800 x 333.5 y 3975.0 vx -267.7 vy 0.0 gr true on 24 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 78.833 x 324.0 y 3975.0 vx -285.0 vy 0.0 gr true on 24 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 78.867 x 315.1 y 3975.0 vx -267.7 vy 0.0 gr true on 24 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 78.900 x 305.6 y 3975.0 vx -285.0 vy 0.0 gr true on 24 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 78.933 x 296.7 y 3975.0 vx -267.7 vy 0.0 gr true on 24 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 78.967 x 287.2 y 3975.0 vx -285.0 vy 0.0 gr true on 24 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.000 x 278.2 y 3975.0 vx -267.7 vy 0.0 gr true on 24 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.033 x 268.7 y 3955.8 vx -285.0 vy -576.7 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.067 x 259.8 y 3938.7 vx -267.7 vy -513.3 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.100 x 250.3 y 3923.7 vx -285.0 vy -450.0 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.133 x 241.4 y 3910.8 vx -267.7 vy -386.7 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.167 x 231.9 y 3900.0 vx -285.0 vy -323.3 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.200 x 223.0 y 3891.3 vx -267.7 vy -260.0 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.233 x 213.5 y 3884.8 vx -285.0 vy -196.7 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.267 x 204.6 y 3880.3 vx -267.7 vy -133.3 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.300 x 195.1 y 3878.0 vx -285.0 vy -70.0 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.333 x 186.1 y 3877.8 vx -267.7 vy -6.7 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.367 x 176.6 y 3879.7 vx -285.0 vy 56.7 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.400 x 167.7 y 3884.3 vx -267.7 vy 140.0 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.433 x 158.2 y 3891.8 vx -285.0 vy 223.3 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.467 x 149.3 y 3902.0 vx -267.7 vy 306.7 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.500 x 139.8 y 3915.0 vx -285.0 vy 390.0 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.533 x 130.9 y 3897.0 vx -267.7 vy -541.5 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.567 x 121.4 y 3881.0 vx -285.0 vy -478.1 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.600 x 112.4 y 3867.2 vx -267.7 vy -414.8 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.633 x 102.9 y 3855.5 vx -285.0 vy -351.5 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.667 x 94.0 y 3845.9 vx -267.7 vy -288.1 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.700 x 84.5 y 3838.4 vx -285.0 vy -224.8 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.733 x 75.6 y 3833.0 vx -267.7 vy -161.5 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.767 x 66.1 y 3829.7 vx -285.0 vy -98.1 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.800 x 57.2 y 3828.6 vx -267.7 vy -34.8 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.833 x 47.7 y 3828.9 vx -285.0 vy 10.8 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.867 x 38.8 y 3831.3 vx -267.7 vy 70.8 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.900 x 29.3 y 3836.4 vx -285.0 vy 154.1 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.933 x 20.3 y 3844.3 vx -267.7 vy 237.5 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 79.967 x 20.0 y 3855.0 vx -285.0 vy 320.8 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+t 80.000 x 20.0 y 3868.5 vx -267.7 vy 404.1 gr false on -1 cl false sw false face -1 in L stop - wake asleep relLeft 0 lastSteer -1
+end shrine time 229.8 unlit ["dark: went over the rim at x 70, y 3975 (left end of 70-516) at 79.77 s with its landing dark (needs 1.6 s)"]
+exit 0

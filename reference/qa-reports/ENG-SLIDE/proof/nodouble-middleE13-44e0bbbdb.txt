@@ -1,0 +1,2 @@
+single press only: comes down at x 103.0 (y 3994.8), 33.0 px inside the rim at x 70, vx -285.0
+middle Easy releaseMax [0,2]: his longest stop ends at x 76.9, 6.9 px inside the rim (overStop false)
