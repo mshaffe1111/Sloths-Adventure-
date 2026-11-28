@@ -9,9 +9,9 @@
    vs (b) (kit-moves-b-to-A.txt): seeds 11, 19 both settings now lay the asked seed (intended); n21 e2 e6 e20 same seed: platform
    diff (samesed-moves-b-to-A-pdiff.txt, ids dropped): sections, vines, ropes, zones, pickups, foes, flags same; 1-4 catches each
    re-laid as one run-on piece (n21 359-539+261-359 -> 269-539@2614; e2 689-773 -> 619-773@9600), none near a bounce. Running past
-   the line on a frozen tree of f8019a13 (src = HEAD's): seedlist 1-4 (box4/seedlist14-A.txt) and lockall --check vs lock-base +
+   the line on a frozen tree of f8019a13 (src = HEAD's; seedlist 1-4 there PASS, 100 seeds, 0 refused): lockall --check vs lock-base +
    keyset.mjs (box4/lock-check-A.txt; a shipped stage that moves is traced with castBots vs MAIN, D170/D132). Then seedlist 1-4; freeze
-   (tsc 0, generality PASS at ef0f9d52); hash to the lead for tails; land by hash after (b) lands. Stills/castBots on the moved kit
+   (tsc 0, generality PASS at ef0f9d52; 8 tower files 126/126); hash to the lead for tails; land by hash after (b) lands. Stills/castBots on the moved kit
    rolls when the lead rules (a draft; no drawing changed).
 ## 1. Done-items with evidence (t-eng-w3 4f49571e0 by `git ls-remote` at 1:05 PM ET and unmoved at every check since)
 1. TOY RED then GREEN, tower.test.ts 'towerCatches going down never roofs a bounce piece ... (ENG-ROOF, R-165.594)': the kit's shelf,
