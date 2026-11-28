@@ -1,0 +1,164 @@
+R1F normal 1: errors 21 flags 0 families {"pool short":11,"node code":4,"ask":6}
+R1 normal 1: REFUSED beats 10/14 [n4 Xg1>->Xc1^>; n9 Pb1<->Pb<; n10 Cg1>->Cb_>; n12 Sf1_<->Sg1_<] codeErrors 4  laid=A Tg1< Dc1_> Pf1^< Xc1^> R Dc1_> Wf1^> R Pb< Cb_> R Sg1_< E
+    pool short at slot 5 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 11 (n11 combine: asks 'g' (ground): no g section in the pool)
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section in the pool)
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section in the pool)
+R1F easy 1: errors 45 flags 3 families {"pool short":22,"node code":8,"ask":12,"flags":3}
+    flags: 6156 px of way apart after the flag at x 958, y 2969 (900-4000)
+    flags: none before the hard node n13, 16239 px along the way (within 2400 px)
+    flags: the last 3085 px of way from the exit (within 2000)
+R1 easy 1: REFUSED beats 10/14 [n4 Xg1>->Xc1^>; n9 Pb1<->Pb<; n10 Cg1>->Cb_>; n12 Sf1_<->Sg1_<] codeErrors 4  laid=A Tg1< Dc1_> Pf1^< Xc1^> R Dc1_> Wf1^> R Pb< Cb_> R Sg1_< E
+    pool short at slot 5 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 11 (n11 combine: asks 'g' (ground): no g section in the pool)
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section in the pool)
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section in the pool)
+R1F normal 2: errors 21 flags 3 families {"pool short":9,"node code":3,"flags":3,"ask":6}
+    flags: 5179 px of way apart after the flag at x 782, y 1521 (900-4000)
+    flags: 5485 px of way apart after the flag at x 651, y 4568 (900-4000)
+    flags: none before the hard node n11, 15240 px along the way (within 2400 px)
+R1 normal 2: REFUSED beats 11/14 [n9 Pb1<->Pb<; n10 Cg1>->Cb>; n12 Sf1_<->Sg1_<] codeErrors 3  laid=A Tg1< Db_< Pf1< Xg1> R Dc1_> Wf1> R Pb< Cb> R Sg1_< E
+    pool short at slot 5 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 11 (n11 combine: asks 'g' (ground): no g section in the pool)
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section in the pool)
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section in the pool)
+R1F easy 2: errors 43 flags 7 families {"pool short":18,"node code":6,"flags":7,"ask":12}
+    flags: 5179 px of way apart after the flag at x 782, y 1521 (900-4000)
+    flags: 5485 px of way apart after the flag at x 651, y 4568 (900-4000)
+    flags: none before the hard node n11, 15240 px along the way (within 2400 px)
+    flags: 5227 px of way apart after the flag at x 926, y 1521 (900-4000)
+    flags: 6900 px of way apart after the flag at x 196, y 3256 (900-4000)
+    flags: none before the hard node n11, 15533 px along the way (within 2400 px)
+    flags: the last 3495 px of way from the exit (within 2000)
+R1 easy 2: REFUSED beats 11/14 [n9 Pb1<->Pb<; n10 Cg1>->Cb>; n12 Sf1_<->Sg1_<] codeErrors 3  laid=A Tg1< Db_< Pf1< Xg1> R Dc1_> Wf1> R Pb< Cb> R Sg1_< E
+    pool short at slot 5 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 11 (n11 combine: asks 'g' (ground): no g section in the pool)
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section in the pool)
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section in the pool)
+R1F normal 3: errors 20 flags 4 families {"pool short":9,"node code":1,"flags":4,"ask":6}
+    flags: 5053 px of way apart after the flag at x 761, y 1525 (900-4000)
+    flags: 7588 px of way apart after the flag at x 194, y 3269 (900-4000)
+    flags: none before the hard node n11, 13751 px along the way (within 2400 px)
+    flags: none before the hard node n13, 16126 px along the way (within 2400 px)
+R1 normal 3: REFUSED beats 11/14 [n9 Pb1<->Pb<; n10 Cg1>->Cc1>; n12 Sf1_<->Sc1_<] codeErrors 1  laid=A Tg1> Db_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cc1> R Sc1_< E
+    pool short at slot 5 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 11 (n11 combine: asks 'g' (ground): no g section in the pool)
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section in the pool)
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section in the pool)
+R1F easy 3: errors 37 flags 5 families {"pool short":18,"node code":2,"flags":5,"ask":12}
+    flags: 5053 px of way apart after the flag at x 761, y 1525 (900-4000)
+    flags: 7588 px of way apart after the flag at x 194, y 3269 (900-4000)
+    flags: none before the hard node n11, 13751 px along the way (within 2400 px)
+    flags: none before the hard node n13, 16126 px along the way (within 2400 px)
+    flags: 6447 px of way apart after the flag at x 1030, y 2988 (900-4000)
+R1 easy 3: REFUSED beats 11/14 [n9 Pb1<->Pb<; n10 Cg1>->Cc1>; n12 Sf1_<->Sc1_<] codeErrors 1  laid=A Tg1> Db_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cc1> R Sc1_< E
+    pool short at slot 5 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 11 (n11 combine: asks 'g' (ground): no g section in the pool)
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section in the pool)
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section in the pool)
+R1F normal 4: errors 16 flags 1 families {"pool short":9,"flags":1,"ask":6}
+    flags: 4788 px of way apart after the flag at x 656, y 1562 (900-4000)
+R1 normal 4: REFUSED beats 12/14 [n9 Pb1<->Pb<; n12 Sf1_<->Sc1_<] codeErrors 0  laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cg1_> R Sc1_< E
+    pool short at slot 5 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 11 (n11 combine: asks 'g' (ground): no g section in the pool)
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section in the pool)
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section in the pool)
+R1F easy 4: errors 34 flags 4 families {"pool short":18,"flags":4,"ask":12}
+    flags: 4788 px of way apart after the flag at x 656, y 1562 (900-4000)
+    flags: 6943 px of way apart after the flag at x 1060, y 2746 (900-4000)
+    flags: none before the hard node n11, 14041 px along the way (within 2400 px)
+    flags: the last 3098 px of way from the exit (within 2000)
+R1 easy 4: REFUSED beats 12/14 [n9 Pb1<->Pb<; n12 Sf1_<->Sc1_<] codeErrors 0  laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cg1_> R Sc1_< E
+    pool short at slot 5 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 11 (n11 combine: asks 'g' (ground): no g section in the pool)
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section in the pool)
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section in the pool)
+R1F normal 5: errors 23 flags 4 families {"pool short":9,"node code":4,"flags":4,"ask":6}
+    flags: 14238 px of way apart after the flag at x 664, y 1546 (900-4000)
+    flags: none before the hard node n8, 9099 px along the way (within 2400 px)
+    flags: none before the hard node n11, 13396 px along the way (within 2400 px)
+    flags: none before the hard node n13, 15819 px along the way (within 2400 px)
+R1 normal 5: REFUSED beats 10/14 [n4 Xg1>->Xc1>; n9 Pb1<->Pb<; n10 Cg1>->Cc1_>; n12 Sf1_<->Sb_<] codeErrors 4  laid=A Tg1> Dc1_< Pf1< Xc1> R Dc1_< Wf1> R Pb< Cc1_> R Sb_< E
+    pool short at slot 5 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 11 (n11 combine: asks 'g' (ground): no g section in the pool)
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section in the pool)
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section in the pool)
+R1F easy 5: errors 46 flags 8 families {"pool short":18,"node code":8,"flags":8,"ask":12}
+    flags: 14238 px of way apart after the flag at x 664, y 1546 (900-4000)
+    flags: none before the hard node n8, 9099 px along the way (within 2400 px)
+    flags: none before the hard node n11, 13396 px along the way (within 2400 px)
+    flags: none before the hard node n13, 15819 px along the way (within 2400 px)
+    flags: 14910 px of way apart after the flag at x 760, y 1546 (900-4000)
+    flags: none before the hard node n8, 9387 px along the way (within 2400 px)
+    flags: none before the hard node n11, 14068 px along the way (within 2400 px)
+    flags: none before the hard node n13, 16395 px along the way (within 2400 px)
+R1 easy 5: REFUSED beats 10/14 [n4 Xg1>->Xc1>; n9 Pb1<->Pb<; n10 Cg1>->Cc1_>; n12 Sf1_<->Sb_<] codeErrors 4  laid=A Tg1> Dc1_< Pf1< Xc1> R Dc1_< Wf1> R Pb< Cc1_> R Sb_< E
+    pool short at slot 5 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 11 (n11 combine: asks 'g' (ground): no g section in the pool)
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section in the pool)
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section in the pool)
+R1F normal 6: errors 19 flags 1 families {"pool short":9,"node code":3,"flags":1,"ask":6}
+    flags: none before the hard node n11, 13700 px along the way (within 2400 px)
+R1 normal 6: REFUSED beats 10/14 [n4 Xg1>->Xf1>; n9 Pb1<->Pb<; n10 Cg1>->Cb^>; n12 Sf1_<->Sc1_<] codeErrors 3  laid=A Tg1> Dc1_> Pf1^< Xf1> R Dc1_> Wf1> R Pb< Cb^> R Sc1_< E
+    pool short at slot 5 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 11 (n11 combine: asks 'g' (ground): no g section in the pool)
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section in the pool)
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section in the pool)
+R1F easy 6: errors 40 flags 4 families {"pool short":18,"node code":6,"flags":4,"ask":12}
+    flags: none before the hard node n11, 13700 px along the way (within 2400 px)
+    flags: 5592 px of way apart after the flag at x 885, y 1783 (900-4000)
+    flags: 5938 px of way apart after the flag at x 181, y 3525 (900-4000)
+    flags: none before the hard node n13, 19121 px along the way (within 2400 px)
+R1 easy 6: REFUSED beats 10/14 [n4 Xg1>->Xf1>; n9 Pb1<->Pb<; n10 Cg1>->Cb^>; n12 Sf1_<->Sc1_<] codeErrors 3  laid=A Tg1> Dc1_> Pf1^< Xf1> R Dc1_> Wf1> R Pb< Cb^> R Sc1_< E
+    pool short at slot 5 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 11 (n11 combine: asks 'g' (ground): no g section in the pool)
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section in the pool)
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section in the pool)
+R1F normal 7: errors 22 flags 4 families {"pool short":8,"node code":4,"flags":4,"ask":6}
+    flags: 5086 px of way apart after the flag at x 1064, y 1558 (900-4000)
+    flags: 5492 px of way apart after the flag at x 683, y 4834 (900-4000)
+    flags: none before the hard node n11, 14433 px along the way (within 2400 px)
+    flags: none before the hard node n13, 17090 px along the way (within 2400 px)
+R1 normal 7: REFUSED beats 10/14 [n4 Xg1>->Xc1>; n9 Pb1<->Pb_<; n10 Cg1>->Cb>; n12 Sf1_<->Sc1_<] codeErrors 4  laid=A Tg1< Db_< Pf1_< Xc1> R Dc1_< Wf1^> R Pb_< Cb> R Sc1_< E
+    pool short at slot 5 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 11 (n11 combine: asks 'g' (ground): no g section in the pool)
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section in the pool)
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section in the pool)
+R1F easy 7: errors 44 flags 8 families {"pool short":16,"node code":8,"flags":8,"ask":12}
+    flags: 5086 px of way apart after the flag at x 1064, y 1558 (900-4000)
+    flags: 5492 px of way apart after the flag at x 683, y 4834 (900-4000)
+    flags: none before the hard node n11, 14433 px along the way (within 2400 px)
+    flags: none before the hard node n13, 17090 px along the way (within 2400 px)
+    flags: 5326 px of way apart after the flag at x 1112, y 1558 (900-4000)
+    flags: 10767 px of way apart after the flag at x 164, y 3504 (900-4000)
+    flags: none before the hard node n11, 14921 px along the way (within 2400 px)
+    flags: none before the hard node n13, 17984 px along the way (within 2400 px)
+R1 easy 7: REFUSED beats 10/14 [n4 Xg1>->Xc1>; n9 Pb1<->Pb_<; n10 Cg1>->Cb>; n12 Sf1_<->Sc1_<] codeErrors 4  laid=A Tg1< Db_< Pf1_< Xc1> R Dc1_< Wf1^> R Pb_< Cb> R Sc1_< E
+    pool short at slot 5 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 11 (n11 combine: asks 'g' (ground): no g section in the pool)
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section in the pool)
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section in the pool)
+R1F normal 8: errors 18 flags 3 families {"pool short":9,"flags":3,"ask":6}
+    flags: 5355 px of way apart after the flag at x 752, y 4223 (900-4000)
+    flags: none before the hard node n11, 13109 px along the way (within 2400 px)
+    flags: the last 3911 px of way from the exit (within 2000)
+R1 normal 8: REFUSED beats 12/14 [n9 Pb1<->Pb^<; n12 Sf1_<->Sc1_<] codeErrors 0  laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sc1_< E
+    pool short at slot 5 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 11 (n11 combine: asks 'g' (ground): no g section in the pool)
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section in the pool)
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section in the pool)
+R1F easy 8: errors 35 flags 5 families {"pool short":18,"flags":5,"ask":12}
+    flags: 5355 px of way apart after the flag at x 752, y 4223 (900-4000)
+    flags: none before the hard node n11, 13109 px along the way (within 2400 px)
+    flags: the last 3911 px of way from the exit (within 2000)
+    flags: 9448 px of way apart after the flag at x 930, y 2867 (900-4000)
+    flags: none before the hard node n11, 13733 px along the way (within 2400 px)
+R1 easy 8: REFUSED beats 12/14 [n9 Pb1<->Pb^<; n12 Sf1_<->Sc1_<] codeErrors 0  laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sc1_< E
+    pool short at slot 5 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 11 (n11 combine: asks 'g' (ground): no g section in the pool)
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section in the pool)
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section in the pool)
+R1F FAMILIES (errors / rolls): pool short 219/16; node code 57/12; ask 144/16; flags 64/15
+R1F FLAGS: 15 of 16 rolls carry a flag error
+R1 COUNTS: 16 rolls, 0 clean, 16 refused, 0/16 with every beat laid as asked
+exit 0
