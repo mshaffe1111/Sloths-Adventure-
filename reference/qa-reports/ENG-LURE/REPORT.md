@@ -1,6 +1,52 @@
-# ENG-LURE (R-165.502 + R-165.527): REPORT, box 2 (hand-over, written Sat 11/28 12:25 PM ET)
+# ENG-LURE (R-165.502 + R-165.527): REPORT, box 3 (hand-over, written Sat 11/28 1:02 PM ET; branch t-eng-lure-wip-c, NOT the shared branch, D117)
 
-## EXACT NEXT STEP (box 3 starts here)
+## EXACT NEXT STEP (box 4 starts here)
+Base: `git fetch origin t-eng-lure-wip-c t-eng-w3 && git checkout -B t-eng-lure-wip-c origin/t-eng-lure-wip-c` (109087329 or later);
+`npm ci --legacy-peer-deps` (background). **ReadNotifications FIRST: two asks to the lead are open (below).**
+0. Step 0's full unit suite (CLAUDE.md line, frozen worktree on 9a60a27d) was started in box 3 in the background; its verdict is in
+   box 3's last message to the lead if it finished, else UNRUN (D59): re-run it on your base first, run_in_background, 7200000.
+1. THE COUNT RULE, GREEN. Planted RED in box 3 (w3Level.test.ts "the purge's exact count ...", 53 s, 3 seeds x both): seed 1 Normal
+   19/18, seed 3 Normal 19/18 (seed 2: 18/18), Easy 18/12 (seed 1), 18/12 (seed 2), 17/12 (seed 3). Two causes:
+   (a) NORMAL +1: pipeline.ts:3885 calls the purge's top-up BEFORE the `if (nodeAsks)` block (3889-3908), whose ask top-up then fills
+   each dial's missing count, so the purge's `need` (topUpFoes: lay minus animals at x <= lastX) never sees them. Fix (ASKED of the
+   lead, outside 'topUpFoes only'): move the 3885 call below the nodeAsks block, `fixed` = kept foes + props + every enemy 'topup'
+   fill, and `need` = lay minus EVERY animal standing. `barren` (3913) reads `topped`: keep it defined before that line.
+   (b) EASY +5/+6: a second cause, NOT yet probed. Probe seed 1 Easy first: its fills by socket ('topup' vs sockets) and by node.
+   Suspects: Easy's sockets on dialled nodes lay their full dials whatever the budget (3753-3758) and Easy's purge top-up adds to that;
+   or Normal's top-up animals carried into Easy (keptFoes). If the exact Easy count would break "Easy's animals are a subset of Normal's"
+   or "a dial lays its count", name the clash with numbers to the lead BEFORE changing either (law 22).
+   Dialled nodes SHORT of their dial (NOT ours; for the kit lane, R-165.593): X `Xl1&>:&ocelot*2` laid 1 on seeds 1, 2, 3 Normal;
+   S `Sl1&<:&ocelot*3` laid 2 on seeds 2 and 3, Normal AND Easy. (The test prints them each run.)
+2. Then box 2's steps 1-4 below (the bot skills on the lure toy, the stills harness, castBots if the lock moves a listed stage, the
+   gates, landing). The toy is now on 3-2's LEVEL row (below), so the bot toys and the stills harness build 3-2's draft, not 3-1's.
+
+## Done in box 3 (pushed to t-eng-lure-wip-c)
+- Box 2's RED (w3Lure 6/6 fail after the tower merge) ROOT-CAUSED: on t-eng-w3 4f49571e0 3-1's down tower lays the toy LEFTWARD;
+  pipeline.ts:3044/3049 flip a section's sockets and patch bounds when `mirrored !== leftward`, but pipeline.ts:3072
+  `sporeZoneOn(shelf, z, srng)` lays the spore `span` UNFLIPPED (spore.ts:19-22). Probe seed 1 Normal: floor 256-1256, stone 1036 and
+  patch 956 (flipped), cloud 356-656 (not), so the prowler's socket (t .62, flipped to 636) is in the cloud and foeInZone drops it.
+  Not the tower's: any mirrored or leftward section with a spore `span` (KIT-W3b's lure brick uses one). Sent to the lead with the
+  one-line fix (span -> [1-b, 1-a] as t flips); owner per the lead's ruling: the spore brick's lane. Seed 3 also lost its ocelot to
+  3-1's DARK zone of the storey above (its bottom 21 px over the floor, foeInZone's +60 slack): 3-1's own rule.
+- The lead's ruling (a), 280a28a3: lureHarness.ts DRAFT '3-2' (a level row, as w3Noise's call toy, R-165.564), search capped at
+  SEARCH = 20 seeds, a miss remembered and rethrown at once; w3Lure.test.ts's header names 3-2. w3Lure 6/6 in 4.1 s. tsc 0,
+  generalitycheck PASS 26/26.
+- The count rule's planted RED, 10908732 (above). No fix committed yet.
+
+## For the lead (open asks)
+1. May box 4 move pipeline.ts:3885 (the purge's top-up call) below the nodeAsks block? (cause (a))
+2. The spore span flip at pipeline.ts:3072: whose lane? (sent with the probe)
+
+## Lessons applied (box 3)
+D59/D113 (every long run in the background, none waited on in the foreground), D57 (ReadNotifications at each boundary: the
+lead's ruling arrived and was followed), D120 (both asks sent, work went on), D128 (stamps from date), D134 (this step pushed before
+the line), D156 (tsc + generalitycheck), law 3 (the cause found by a printed roll, not from the diff summary), law 22 (the Easy clash
+is to be named, not routed round).
+
+---
+# Box 2 (hand-over, written Sat 11/28 12:25 PM ET)
+
+## EXACT NEXT STEP (box 3 started here; item 0 DONE in box 3, above)
 **0. RED ON THE SECOND MERGE (recorded past the line, 12:41 PM ET): the pre-freeze set on ff9b77d6d is 298 tests, 291 pass, 6 FAIL, 1 todo.**
 All 6 are w3Lure.test.ts, failing on one cause: lureHarness.ts built() throws "no roll of 3-1's draft lays the call toy" (seeds 1-40).
 Probe (seed 1 Normal): 0 errors; the toy section IS laid (s16) with its stone (w3-chime x 1036) and patch (w3-patch x 956), but
