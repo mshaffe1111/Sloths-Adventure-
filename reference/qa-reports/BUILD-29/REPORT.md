@@ -1,6 +1,17 @@
 # BUILD-29 REPORT: 2-9 "The River King's Court" (the World 2 finale; R-165.449), release 6
 Branch t-build-29, cut from origin/t-eng-29 = 098047713 (the lead's named base). Session 1 started 5:45 PM ET Thu 11/26 (by `date`).
 
+## Landing (session 20, BUILD-29-t, 12:52 PM ET Sat 11/28 by `date`; 2-9 LANDED on t-build-29 as this commit, a fast-forward from f4e77273)
+MERGED BY HASH onto 4e18bacf0 (each `git diff --stat <before> <after> -- src tools` EMPTY): t-build-29-tail-e 736934103 (27878595d;
+   seedlist 2-4, 2-5 PASS 100), -tail-f 7c432ccf4 (7563b3a5d; 2-6, 2-7, 2-9 PASS 100), -tail-c b6e60a657 (631ac3831), -tail-g bf49515a0
+   (5ffda9f3f; seedlist 1-6, 1-7, 1-8, 1-9 PASS, 0 of 100 refused, both settings). t-eng-roar NOT merged (by the packet).
+TAIL-29c (the lead's ruling, GREEN): kbdcheck PASS 60/0; clipcheck PASS (83 known, clipknown.json = main's); drawcheck PASS 44/0 (22
+   scenarios both ways, 2-9 included). buildcheck FAILS ALONE on BOTH main 49fdc8cb6 (normal p95 159) and the candidate (196) in this
+   container; clean A/B, 3 runs each: normal main 111/151/204 vs candidate 134/143/169 (all inside main +20); easy main 89/82/75/84 vs
+   candidate 72/114/117/101 (overlapping; every easy run under the 150 budget). RULED ENVIRONMENT, not a regression; CI's buildcheck on the runner judges it at the release.
+CODE HEAD unchanged: `git diff --name-only 725838998 HEAD -- src tools` = 0 files (vs a2d3a384b: riverArt.ts + w2Arc29.test.ts only).
+ON 5ffda9f3f (unshallowed, is-shallow false; gates-t/): timecheck 49fdc8cb6..HEAD "242 commits, 15 files, 2867 lines, 68 stamps" PASS; roadmapcheck PASS; knowncheck PASS.
+
 ## EXACT NEXT STEP (session 19, BUILD-29-s, hand-over 12:39:12 PM ET Sat 11/28 by `date`; head = this commit, on branch t-build-29-q, NOT on t-build-29)
 BOX CLOCK (by `date`): start 12:11:04 PM ET Sat 11/28. Stops, each with its cause: none idle. Waits run beside work: the 12 riverArt
    test files (12:16:49-12:18:31 PM, stills shot meanwhile); the roar harness (12:17-12:33 PM: the hold traced to the harness's
