@@ -18,14 +18,20 @@ DONE (R3, part):
 NEXT, in order:
 a. Read boxj/w3set-d78497ef3.txt (World 3's tests on a frozen tree of d78497ef3, running at the line; a missing-file error for
    src/game/w3HazardAsks.test.ts is my path guess, the real file is src/game/gen2/w3HazardAsks.test.ts: re-run that file if so).
-b. THE DROP LINE: ASK THE LEAD FIRST (PUSHBACK 1 below). Then its socket 800+ px before the first soft drop, measured as (2).
+b. THE DROP LINE: THE LEAD RULED (b): the line goes where a soft drop really is, T's own w3t-drops; never pin D_ (it narrows the
+   layout to save one line); the keeper answers this box directly. MEASURED (boxj/drop-8x2.txt, EXIT 0): T's node n2 holds TWO w3t-drops
+   after w3-still-dark on 16/16 rolls (seeds 1-8 x both); T's first soft drop is 923-1,469 px along the route past T's rim (min 923
+   normal 7, 929 normal 2), and 549-1,060 px past T's last shelf's end. So a drop tip at the start of T's second shelf (just past the
+   rim, said after the stop) is 900+ px before the first drop on every roll; at T's end it is short. CAUTION: w3StillDark is shared
+   (3-2's pool reads it, w3Noise), so a socket on it speaks in 3-2 too: the socket belongs on a 3-1-only copy or the arc's piece.
+   Wire it when the keeper answers; until then everything else (the lead).
 c. THE PUFF LINE: on 3-1's first rest after X (an R brick of the arc's own, `feel ['3-1']`, tip `allow ['3-1.teach.puff']`; tipsSaid
    says it once, at the first R) and measure W's first puff minus the tip >= 800 on the built roll; the W brick is the arc's.
-d. THE SKY LINE: a tip on S's last rim (an S/exit brick of 3-1's own) is said by x, not "when he stands still and they all wake"
-   (lines-3-1.md); ask the lead whether x is enough or the engine lane owns an all-woke event line (PUSHBACK 2).
+d. THE SKY LINE: THE LEAD RULED: by x at S's last rim is OK for READY if a still shows it lands as the last glowworm wakes on the page,
+   upright and sideways; early or late on the page: say so with the still and it goes to the engine lane.
 e. Then playerText, dotLines, writtenKeys, dotGuide, teachTips, tipwalk (tools/engine/tipwalk.test.ts) and the full suite (UNRUN), and
    R4/R1/R6/R7 as the packet.
-NOT MINE (named, the lead routes it): the dark zone's line `darkStill` 'Too dark to see. Stand still and listen...' (dotTips.ts:212
+NOT MINE (the lead added both to the engine lane's E1 job with ZONE_LINE): the dark zone's line `darkStill` 'Too dark to see. Stand still and listen...' (dotTips.ts:212
 ZONE_LINE, said by engine.ts:2009-2014) and the spoken copy of eng.glow.woke (engine.ts:9248 `this.guide('The glowworms noticed
 you!...')`) are the ENGINE lane's (3.dark.fallback); protoStage.ts:2340 and :2375 still say the two retired dark lines in the OLD
 hand-built 3-1/3-2 (deleted when gen2's 3-1 replaces it). The keeper also retires float.dark, hint.3-1.open, hint.3-1.spores

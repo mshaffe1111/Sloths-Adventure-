@@ -39,6 +39,10 @@ for (const seed of (process.env.SEEDS ?? "1").split(",").map(Number)) for (const
   const rim = leg && shelf ? leg.s0 + Math.abs(leg.entry.x - (leg.exit.x < leg.entry.x ? shelf.x : shelf.x + shelf.width)) : NaN;
   const h = (st.proto.hints ?? []).find((q: any) => q.text === 'Stand still. Glowworms wake for still sloths!');
   const arr = route?.legs?.[0]; const hr = h && arr ? at(h.x, arr.entry.y) : NaN;
+  const di = st.gen2.sections.findIndex((x: any) => x.template === 'w3t-drops'), dl = route?.legs?.[di];
+  const ds = dl && st.platforms.find((p: any) => p.x - 2 <= dl.entry.x && dl.entry.x <= p.x + p.width + 2 && Math.abs(p.y - dl.entry.y) < 60);
+  const drop = dl && ds ? dl.s0 + Math.abs(dl.entry.x - (dl.exit.x < dl.entry.x ? ds.x : ds.x + ds.width)) : NaN;
+  console.log(`DROP ${d} ${seed}: first w3t-drops sec ${di} node ${st.gen2.sections[di]?.node} leg s0 ${dl && Math.round(dl.s0)} shelf ${ds && Math.round(ds.width)} first drop r${Math.round(drop)}; minus T rim ${Math.round(drop - rim)}; T leg end r${leg && Math.round(leg.s0 + leg.len)}`);
   console.log(`STILL ${d} ${seed}: T leg ${ti} s0 ${leg && Math.round(leg.s0)} shelf a ${shelf && Math.round(shelf.width)} rim r${Math.round(rim)}; tip x${h && Math.round(h.x)} r${hr} teach ${!!h?.teach}; rim-tip ${Math.round(rim - hr)} ${rim - hr >= 800 ? 'OK' : 'SHORT'}; errors ${st.gen2.errors.length} ${JSON.stringify(st.gen2.errors).slice(0, 300)}`);
   if (process.env.ROWS) for (const s of st.gen2.sections) console.log('  ' + row(s));
   if (process.env.ROWS) for (const h of st.proto.hints ?? []) console.log(`  HINT x${Math.round(h.x)} r${at(h.x, h.y ?? 0)} ${h.teach ? 'TEACH ' : ''}"${h.text}"`);
