@@ -568,24 +568,44 @@ export class RimWatch {
    *  vine, dropped when he lands back on its piece or on higher ground past it (the lead's rulings, 11-25: going over means leaving the
    *  ground past the rim; a jump UP over the rim onto higher ground is no way into the dark below) */
   private over: RimCrossing | null = null;
-  constructor(readonly rims: readonly DarkRim[]) {}
+  /** a crossing counted in the air, waiting for where he comes down (R-165.598) */
+  private down: RimCrossing | null = null;
+  /** `lights`: the stage's dark lights; a crossing is lit if the light he actually comes down in is lit (R-165.598: middle Normal 30 of
+   *  3-1's draft came down on lower ground 98 px from an always-lit light, named "landing dark" by the rim's own drop landing) */
+  constructor(readonly rims: readonly DarkRim[], readonly lights: readonly Light[] = []) {}
+  /** where he came down: the earliest any light reaching (x, y) was lit, as the watch reads it at the crossing's own time, if earlier */
+  private landIn(c: RimCrossing, p: { x: number; y: number }, lit: (l: Light) => number | undefined) {
+    let best = c.litAt ?? Infinity;
+    for (const l of this.lights) {
+      if (Math.hypot(l.x - p.x, l.y - p.y) > l.r) continue;
+      const w = lightLitAt(l, c.t, lit);
+      if (w !== undefined && w < best) best = w;
+    }
+    if (best < (c.litAt ?? Infinity)) c.litAt = best;
+  }
   /** he was put somewhere (a rescue's put-back, a placement past a puzzle room): he left the piece by no way of his own, and a put-back
    *  is no going over: the watch starts again from where he is put (expert Normal 25 of c15's 3-1 x40, ENG-DARK box 22: a rescue took
    *  him from x 800 on 648-885 to 261 px under it, and the next frame counted the rim at x 648 gone over dark) */
   put(): void {
     this.onPiece = null;
     this.over = null;
+    this.down = null;
   }
   step(t: number, p: { x: number; y: number; grounded: boolean; climbing?: boolean }, lit: (l: Light) => number | undefined) {
+    // (a crossing counted in the air is judged, too, by the light over where he comes down; a grab on the way is no landing)
+    if (this.down) {
+      if (p.climbing) this.down = null;
+      else if (p.grounded) { this.landIn(this.down, p, lit); this.down = null; }
+    }
     if (this.over) {
       const o = this.over, rim = o.rim;
       if (p.climbing) { this.over = null; this.crossings.push({ ...o, climbed: true }); }
-      else if (!p.grounded && p.y > rim.piece.y + 4) { this.over = null; this.crossings.push(o); }
+      else if (!p.grounded && p.y > rim.piece.y + 4) { this.over = null; this.crossings.push(o); this.down = o; }
       else if (p.grounded) {
         this.over = null;
         const back = p.x >= rim.piece.x && p.x <= rim.piece.x + rim.piece.width && Math.abs(p.y - rim.piece.y) <= 4;
         const higher = p.y < rim.piece.y - 4 && (p.x - rim.x) * rim.dir > 0;
-        if (!back && !higher) this.crossings.push(o);
+        if (!back && !higher) { this.crossings.push(o); this.landIn(o, p, lit); }
       } else return;
     }
     // (on a rim's piece: he is there; standing past its end on the game's grace he is still on it: a grounded slide he turns back from
@@ -603,7 +623,7 @@ export class RimWatch {
     this.onPiece = null;
     const c: RimCrossing = { rim: r, t, litAt: r.light ? lightLitAt(r.light, t, lit) : undefined };
     if (p.climbing) this.crossings.push({ ...c, climbed: true });
-    else if (p.y > from.y + 4) this.crossings.push(c);
+    else if (p.y > from.y + 4) { this.crossings.push(c); if (p.grounded) this.landIn(c, p, lit); else this.down = c; }
     else this.over = c;
   }
 }

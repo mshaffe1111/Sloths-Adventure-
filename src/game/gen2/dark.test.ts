@@ -177,6 +177,30 @@ test('the wake reaches below, bounded: a stop at a real rim wakes the light over
   }
 });
 
+// R-165.598 (ENG-SLIDE box 2's middle Normal 30 on 3-1's draft: a jump past a sleeping rim came down on lower ground 98 px from an
+// always-lit light, and the watch named it "landing dark" by the rim's own drop landing, which he never went to): a crossing is lit if
+// the light he actually comes down in is lit; one he comes down in the dark is still named. A hand-built toy: its own pieces and lights.
+test("RimWatch: a jump past a dark rim is judged by the light he comes down in (R-165.598); down in the dark it is still named", () => {
+  const piece = { id: 1, x: 400, y: 1000, width: 200, height: 20 } as unknown as Platform;
+  const onto = { id: 2, x: 620, y: 1200, width: 200, height: 20 } as unknown as Platform;
+  const asleep = { id: 1, x: 660, y: 1150, r: 190, sleep: true };
+  const always = { id: 2, x: 900, y: 1040, r: 190 };
+  const later = { id: 3, x: 900, y: 1040, r: 190, sleep: true };
+  const rim = { piece, dir: 1, x: 600, y: 1000, land: { x: 660, y: 1200 }, light: asleep, onto, drop: true } as unknown as DarkRim;
+  // (a running jump off the rim, over it 40 px up, then down past it onto lower ground at x 880, y 1100: 63 px from the lights at 900, 1040)
+  const path = [{ x: 560, y: 1000, g: true }, { x: 590, y: 1000, g: true }, { x: 620, y: 960, g: false }, { x: 700, y: 990, g: false }, { x: 800, y: 1010, g: false }, { x: 860, y: 1080, g: false }, { x: 880, y: 1100, g: true }];
+  const run = (lights: readonly { id: number; x: number; y: number; r: number; sleep?: boolean }[], woke: (l: { id?: number }) => number | undefined) => {
+    const watch = new RimWatch([rim], lights as never);
+    path.forEach((f, i) => watch.step(10 + i / 30, { x: f.x, y: f.y, grounded: f.g }, woke as never));
+    return litAhead(watch.crossings, 'normal');
+  };
+  assert.deepEqual(run([asleep, always], () => undefined), [], 'down inside an always-lit light: lit');
+  assert.equal(run([asleep], () => undefined).length, 1, 'down where no light reaches: named');
+  assert.equal(run([asleep, later], () => undefined).length, 1, 'down in a light still asleep: named');
+  assert.equal(run([asleep, later], (l) => (l.id === 3 ? 10.1 : undefined)).length, 1, 'its light woke after he went over: named');
+  assert.deepEqual(run([asleep, later], (l) => (l.id === 3 ? 8 : undefined)), [], 'its light lit 2 s before he went: lit');
+});
+
 /** stand him at the rim, wait `wait` s, then walk off it; the rim crossings his run made */
 function walkOff(wait: number) {
   const r = new RealPlay(DRAFT, 1, draftCfg());
