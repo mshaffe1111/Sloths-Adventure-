@@ -4,7 +4,7 @@ Branch t-eng-thorn-wip (safe-keep; NOT frozen, NOT landed). t-eng-w3 5772463958 
 - Painter keyed by art, no world number: src/game/hurtBeds.ts HURT_BEDS {'w1-thorn','w3-thorn','w3-moss'}; protoArt.ts draws it. World 3's
   row: w3.ts hurtFloor 'w3-thorn' (Normal), hurtLooks.easy 'w3-moss' (Easy, 3-1.md :30). World 1 names no HURT_BEDS row (pitPainter
   'w1Pits'): its pieces are as they were. Wall-less tower bed (bakeLone). dropsOf: a HURT_BEDS hurts-true bed reads 'hurt-art'.
-- Art: the bed draws World 1's grounded brambles (tagged worlds [3,6,10,1]); unshipped W3 thorn art W2-14-a / W2-15-d is the lead's job.
+- Art: W1's brambles; W3 thorn art W2-14-a/-15-d is the lead's job. Base suite dcccd1641 (lead): 4199, 4196 pass, 0 fail, 3 known todos.
 ## Box 2 done-items (lead's ruling (a))
 1. **drop.hurt-must-take** (verdicts.ts mustTakeVerdicts, in judgeRoll): a heart drop whose column holds a descent off a storey ABOVE its
    lip (not the hollow's own lips: an end within 2 px of the bed's edge is the gap he jumps) is refused. Descents: tower.ts towerDescents
@@ -50,7 +50,7 @@ the toy row (no 3-1 section lays a hurt jump yet), so it cannot be shot as is. U
 3. Pre-freeze (D168), FREEZE, hash to the lead, CI tool line + tierBots, land on relay.
 4. (b) the hurt SHELF after (a) lands: piece-level hurt mark (types.ts, approved), bed on the shelf top at Pokey's scale, verdicts (route
    never stands on it; every drop onto its storey has a safe shelf with margin, D46), Easy moss; planted; stills.
-## Suggestions: Architect: hurtFloor.easyArt typed field; w1Pits' hollow geometry to a world-agnostic module; the route's leaving end per storey.
+## Suggestions (Architect): hurtFloor.easyArt typed field; w1Pits' hollow geometry world-agnostic; the route's leaving end per storey.
 ## Lessons applied: D41 (Pokey 89.1), D43 (no world literal: the verdict reads drops and descents, keyed by data), D46 (landings with
 margin: (b)'s verdict), D57 (queue read at each push: empty), D59 (unfinished runs named UNRUN), D30 (times from date), law 22 (my
 comments broke hurtFloor's 'general by data' grep: fixed the comments, not the test).
