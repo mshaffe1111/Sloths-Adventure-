@@ -1,0 +1,27 @@
+// 3-2's WHOLE node string (3-2.md:43) through the real pipeline on World 3's OWN kit, 8 seeds x both settings; every refusal by beat
+const R = '/home/user/Sloths-Adventure-/src/game';
+await import(`${R}/headlessDom.ts`);
+const { generateAllLevels } = await import(`${R}/worldsData.ts`);
+const { buildGen2Stage } = await import(`${R}/gen2/pipeline.ts`);
+const { parseCode } = await import(`${R}/gen2/nodeCode.ts`);
+const { TYPE_OF_LETTER } = await import(`${R}/gen2/nodeAsks.ts`);
+const { w3World } = await import(`${R}/gen2/worlds/w3.ts`);
+const code = process.argv[2];
+const config = generateAllLevels().find((c: any) => c.id === '3-2' && !c.secret)!;
+const deal: Record<string, number> = {};
+for (const t of parseCode(code)) { const ty = t.content ? TYPE_OF_LETTER[t.content] : undefined; if (ty) deal[ty] = (deal[ty] ?? 0) + 1; }
+let clean = 0;
+for (const d of ['normal', 'easy'] as const) for (let seed = 1; seed <= 8; seed++) {
+  const k: any = w3World();
+  const brief = { ends: 'quiet', trend: 'level', branching: 'none', teaches: (process.env.TEACH ?? '').split(',').filter(Boolean), deal, dealExact: true, ...(process.env.SOFT ? { softFalls: true } : {}) };
+  k.manifest = { ...k.manifest, graphs: { list: [{ id: 'lv-3-2', archetype: 'stealth', code }], briefs: { '3-2': brief }, maxPerStage: 20 } };
+  try {
+    const st: any = buildGen2Stage({ config, kit: k, seed, difficulty: d });
+    const errs: string[] = st.gen2.errors ?? [];
+    if (!errs.length) clean++;
+    const roots = (st.ropes ?? []).filter((r: any) => r.look === 'root').length;
+    console.log(`${d} ${seed}: ${errs.length ? errs.length + ' refusals' : 'CLEAN'}; roots ${roots}; ocelots ${st.enemies.filter((e: any) => e.type === 'ocelot').length}; secs ${st.gen2.sections.map((s: any) => s.template).join(',')}`);
+    for (const e of errs) console.log(`  ERR ${e}`);
+  } catch (e: any) { console.log(`${d} ${seed}: THROW ${String(e?.message ?? e).slice(0, 300)}`); }
+}
+console.log(`clean ${clean}/16`);

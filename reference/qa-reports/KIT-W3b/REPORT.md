@@ -1,6 +1,47 @@
 # KIT-W3b: World 3's LEVEL bricks (R-165.505; content/kit, Opus 5.5 high). Branch t-kit-w3b, cut from t-eng-w3 13135bf6b
 
-## EXACT NEXT STEP (box 2 hand-over, 9:53 AM ET Fri 11-27 by `date`)
+## EXACT NEXT STEP for 3-2 (box 3 KIT-W3b-c hand-over, 3:13 PM ET Sat 11-28 by `date`; the K lane stops here until the lead restarts it)
+Head **932cb8656** (t-kit-w3b = box 3's bricks 38a77b39a + t-eng-w3 ae212a7f by hash). 3-2's design string (3-2.md:43) on World 3's OWN kit,
+8 seeds x both: clean 0/16, 111 refusal lines (rolls/3-2-box3-design.txt; script rolls/roll32.mts.txt, `TEACH=root npx tsx <it as .mts> "<code>"`: World 3's w3World pool, brief
+teaches ['root'], dealExact). **No refusal names X, C or S** (the roots lay with their ocelots). Left, by beat, in order to clear:
+1. P(f) n8 'Pf1<' (beat 6, stone ledges) x51: World 3 has no FLOATING level brick (27 'no f section in the pool', 24 'sections are
+   ground/rope'). Content's next brick: hop ledges in the dark, feel W3_LEVEL_STAGES, a planted test. (V11 'r neighbours'/'r cap 4' x12
+   are this node laid as rope; they go with it.)
+2. W(m) n9 'Wm1&>' (beat 7) x24 'content m (cover): no hide laid'. **LEAD TO RULE:** the design asks a fern (cover) under the root's end;
+   ENG-ROOT's spec says 'W: the root IS the hiding place (no cover brick)'. If the design holds, World 3 needs a hide-tagged fern brick
+   (is a W3 hide prop in the kit? check stillLay.ts); if ENG-ROOT holds, the design's token changes to 'Wr1&>' (the designer's).
+3. T(r) n2 '#soft' x24 ('no fall in its span' 18, 'laid hurt' 6 when a gap fell in). **LEAD TO RULE:** the design asks '#soft' (a soft
+   dip); the keeper's 3-2.teach.hang says 'no #soft, first try cannot fail'; the teach root is laid on a walkable floor (keeper's). A soft
+   jump gap tried in this box read 'hurt' (pipeline.ts:4377: a drop whose ends are not 'putback' reads hurt; softFalls:true did not change
+   it): if '#soft' stays, that read is an ENGINE question (file:line above), not a brick.
+4. Then: R3 (below), the full suite in shards, lockall --out/--check <file>, seedlist --check, all UNRUN this box.
+
+## Box 3 (KIT-W3b-c): the ROOT BRICKS (R1; ENG-ROOT's spec, its REPORT lines 26-41)
+- src/game/gen2/worlds/w3.ts `rootBrick` + W3_ROOTS (in W3_LEVEL): entry bank, a plain 50-56 px step down onto a stone floor walkable
+  its whole length, the place `root` from 300 px in to 300 px from the end, up 190 Normal / 170 Easy (3-2.md:11), rings 90/60 (:16),
+  a step up to the exit bank, darkEnds 'glow' when dark, flag on the exit bank. teach (1200, lit, no ocelot, teaches 'root'); dark
+  (practise, 1200); prowl (test, 2200, one ocelot, patch 0.26..0.74 = the toy's proven numbers); lit (twist/combine, 3000, 2 ocelots,
+  patches at 0.3 and 0.72 normalOnly); den (signature, 3800, 3 ocelots, 3 patches, the middle normalOnly).
+- w3Root.test.ts (3 tests, ~8 s): each brick on its OWN toy row (rootHarness's toy kit, R-165.599); root 190/170 over the floor; THE
+  WATCH RULE 8 rolls x both on prowl/lit/den, 0 breaks; **PLANTED RED: patch bounds off -> breaks on every brick**. No teach has an ocelot.
+- w3Level.test (my lane's): test 14's prowl checks scoped to the prowl bricks (feel still checked on all of W3_LEVEL; roots held by
+  w3Root.test); the unlit plant also drops the roots' patches (else dark.ts throws by name, correct). Promise unchanged.
+- On 932cb8656: tsc 0; generalitycheck PASS (26 literals, 26 known); w3Root + w3Level + w3 + w3HazardAsks + rootRow 21/21.
+## R3 (words): **lines-3-2.md exists on no branch** (t-story 71d7c56b2 holds lines-3-1.md only). The keeper's 3-2 lines are in
+t-keeper-3x 958121290 reference/story/lines-3.md:95-102 (3-2.teach.hang/still/glow, 3-2.mission). NONE is in the data (grep src: 0).
+Retired ids STILL in data: hint.3-2.dark dotLinesData.ts:191 + dotTips.ts:144; eng.glow.woke dotLinesData.ts:190 + dotTips.ts:40 (the
+E1 lane's, per the packet; not touched). teach.still/glow are written to the TRIMMED code (C on ground); the design's C is a root.
+## Design fidelity (3-2.md line by line vs this roll): :43 vs the old trimmed code (w3Level.test CODE_32_DARK: Pf/Xc/Wr/Cg) differ in
+6 of 15 tokens; :37 W fern vs ENG-ROOT; :31/:43 T '#soft' vs keeper; :33 beat 3 'over dark water' (a 1-3 rope over a gap) is laid as a
+root over floor (World 3's pit is soft, no water brick); :40 'patches flicker as the den stirs' not laid (fixed patches, :78 agrees).
+## Polish check: no stills this box (rule 29: the bots are not green; 3-2 refuses 16/16). Art: the root draws World 1's vine (ART-W3).
+## Pushback: the brief's lines-3-2.md does not exist (above). Unresolved: P(f), W(m), T(#soft); turnover note art-director.md NOT
+rewritten this box (cut for the line); gates past the fast ones UNRUN. Learned: a level brick added to a shared list (W3_LEVEL) breaks
+every test that models that list as one kind: grep the list's readers before adding (here w3Level 14, 17, 18). Lessons applied: D36,
+D57 (queue at each step), D62/D75 (toy rows, not the draft), D70 (no engine file touched), R-165.599.
+
+
+## (box 2) NEXT STEP, superseded (box 2 hand-over, 9:53 AM ET Fri 11-27 by `date`)
 Candidate: **5035c191a** (t-kit-w3b; ENG-ASKS-b merged: its code 5196f738f, then its landing f79963053 on top, code-identical). Box 2 is
 staying on as a TAIL running only this candidate's gates (frozen worktree, src/game/gen2/proven/ writable): 6 shards + the CI tool line,
 and ONE `lockall --check` (full, 102 stages). Done before the hand-over: tsc 0, generalitycheck PASS (26 literals, 26 known). It sends the
