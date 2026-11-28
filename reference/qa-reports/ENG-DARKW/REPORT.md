@@ -32,8 +32,9 @@ geometry (a toy) so it is RED on the 603 head; R-165.601 from the 3 give-up rims
 - Found (an R-165.601 lead, not a 603 red): the 603 x40 has 2 of 360 rows with a glow give-up (base 0 of 200): child Easy 23 (rim x 876,
   y 5509, 123.7 s; PASSES) and child Easy 24 (rim x 208, y 9805, 249.7 s; its one rescue is at x ~474 y 3066 at 71 s, the SAME spot base
   is rescued at 45 s: box5/tr8-*). Both rims lie in darks identical on both trees (lights-*: same box, lights, sleep flags): old ground,
-  reached by a changed route; no unlit crossing. darkRims gives each rim a light laid AWAKE that his stop reaches, on both trees
-  (box5/gaverim.txt): the give-up comes from the bot's own rim list (glowRimsOf, run-off rims?), NOT proven: R-165.601's trace starts there.
+  reached by a changed route; no unlit crossing. Each give-up (and child E 57's) is a RUN-OFF rim (runOffRims; box5/gaverun.txt): its
+  light sleeps further on (586,5533; 430,10030; 419,9455), reached by a stop FACING the rim; seed 23's lies 300 px behind a stop facing
+  away (GLOW_REACH.back 260). A lead for R-165.601, NOT proven: trace his facing and stillness in those 4 s (glowWait's turn).
 - R-165.597 re-find: the 603 x40 has 0 unlit rows of 360 (rows-fix-355e520b): no live case in 3-1 x40 on the 603 head; the plant must
   come from box 3's traced geometry (middle Easy 13 on f6c18672: double from x 278 toward the rim at x 70, y 3975). Seeds 41-80 Easy
   (child, middle; expert has no Easy) on frozen ddda74df: 80 rows, shrine 80/80, 0 unlit, 1 give-up (child E 57, rim x 210 y 9244) (box5/cast597-*).
