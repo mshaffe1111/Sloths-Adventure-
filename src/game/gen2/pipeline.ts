@@ -25,7 +25,7 @@ import { JUMP_CLEAR, jumpEdges } from '../stageMetrics.ts';
 import { APEX, BANDS, bounceLipOverCap, CAP_UP, gapEnvelope, judgedOnArcs, linkArcs, lesserArcs, riseEnvelope, BLOCK_H, SPARE } from './reach.ts';
 import { classify, headroomOf, judgeRoll, NOT_JUDGED_ALL, TAUGHT, verdictLines, type Judged11, type RouteAsk } from './verdicts.ts';
 import { PROMISES_11, realFalls } from './promises11.ts';
-import { gapCatchY, localExtent, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, towerFlags, towerGates, stopVines, towerHandOns, towerLids, towerSkips, TowerRefusal, towerVaults, towerVineCuts, vertical } from './tower.ts';
+import { gapCatchY, localExtent, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, towerFlags, towerGates, stopVines, towerHandOns, towerLids, towerSkips, TowerRefusal, towerVaults, towerVineCuts, vertical, type Route } from './tower.ts';
 import { CLIMB_CLEAR, climbX } from '../vineTop.ts';
 import { LAND_IN, repairLandings } from './landings.ts';
 import { findW1Pits } from '../w1Pits.ts';
@@ -55,7 +55,7 @@ import type { ClockDef } from '../stageKit.types.ts';
 import type { RiverZone } from '../river.ts';
 import { CRUMBLE_TILE_W, crumbleTime, keepsClear, tideCrossTime, type Zone } from '../zones.ts';
 import { sporeZoneOn } from './spore.ts';
-import { darkRims, glowFlags, litAfter, rootPatches } from './dark.ts';
+import { darkRims, glowFlags, litAfter, rootPatches, type DarkRim } from './dark.ts';
 import { creakLimb, needless } from './creak.ts';
 import { layChase } from './chaseLay.ts';
 import { rollsOf } from './rollLay.ts';
@@ -405,23 +405,39 @@ export function gen2Model(st: GeneratedStage & { proto?: ProtoExtras }, P: Model
 }
 
 /**
- * The seconds the glowworms' dark makes him stand (R-165.615): every rim in the dark whose landing's light sleeps is a stop. He brakes
- * to a stand at the rim, stands until the light wakes (dark.ts litAfter: GLOW_STILL, zones.ts, plus the wake's travel out to it at
- * GLOW_REACH.speed; the engine's glowWake, engine.ts), then starts again: the braking and the start cost what walking that ground does
- * not (v / 2 x deceleration and v / 2 x acceleration, PHYS's ground numbers). A light two rims share is one stop (its first wake lights
- * it for both). The model (stageTime's zoneExtra.dark is 0) counted none of it, so a tower down a glow dark (3-1: ~14 rims) read short
- * and grew. A stage with no sleeping light (World 1 and 2; the fireflies' dark, whose lights never sleep) costs 0: unchanged.
+ * The seconds the glowworms' dark makes him stand (R-165.615): every drop ON HIS WAY (a stage laid down a tower: the route's steps,
+ * gen2/tower.ts routeOf) that leaves a rim in the dark whose landing's light sleeps is a stop. He brakes to a stand at the rim, stands
+ * until the light wakes (dark.ts litAfter: GLOW_STILL, zones.ts, plus the wake's travel out to it at GLOW_REACH.speed; the engine's
+ * glowWake, engine.ts), then starts again: the braking and the start cost what walking that ground does not (v / 2 x deceleration and
+ * v / 2 x acceleration, PHYS's ground numbers). One stop per drop: the first rim the drop meets (the highest in its box, then the
+ * nearest its start); a light already woken by an earlier stop costs nothing. The model (stageTime's zoneExtra.dark is 0) counted none
+ * of it, so a tower down a glow dark (3-1: ~14 rims) read short and grew. A stage with no sleeping light (World 1 and 2; the fireflies'
+ * dark, whose lights never sleep) costs 0: unchanged. A stage with no route (a run in the glow dark) also costs 0 today (named: next).
  */
 export function glowStops(st: Pick<GeneratedStage, 'platforms' | 'zones'>, P: ModelParams): number {
   if (!st.zones?.some((z) => z.lights?.some((l) => l.sleep && !l.clock))) return 0;
+  const route = (st as { gen2?: { tower?: { route?: Route } } }).gen2?.tower?.route;
+  if (!route) return 0;
   const v = walkSpeed(P);
   const brake = v / (2 * PHYS.groundDec) + v / (2 * PHYS.groundAcc);
+  const rims = darkRims(st).filter((r) => r.light && r.land.y > r.y + 8);
+  const steps: Array<[{ x: number; y: number }, { x: number; y: number }]> = [];
+  let at = route.spawn;
+  for (const g of route.legs) { steps.push([at, g.entry], [g.entry, g.exit]); at = g.exit; }
+  steps.push([at, route.exit]);
   const woken = new Set<object>();
   let t = 0;
-  for (const r of darkRims(st)) {
-    const l = r.light;
-    if (!l || !l.sleep || l.clock || woken.has(l)) continue;
-    const wait = litAfter(l, r.x, r.y, r.dir);
+  for (const [a, b] of steps) {
+    if (b.y - a.y <= 8) continue;
+    const lo = Math.min(a.x, b.x) - 60, hi = Math.max(a.x, b.x) + 60;
+    let rim: DarkRim | undefined;
+    for (const r of rims) {
+      if (r.y < a.y - 8 || r.y > b.y + 8 || r.x < lo || r.x > hi || r.land.y > b.y + 8) continue;
+      if (!rim || r.y < rim.y || (r.y === rim.y && Math.abs(r.x - a.x) < Math.abs(rim.x - a.x))) rim = r;
+    }
+    const l = rim?.light;
+    if (!rim || !l || !l.sleep || l.clock || woken.has(l)) continue;
+    const wait = litAfter(l, rim.x, rim.y, rim.dir);
     if (!Number.isFinite(wait)) continue;
     woken.add(l);
     t += brake + wait;

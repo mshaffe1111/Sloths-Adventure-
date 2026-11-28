@@ -1,7 +1,7 @@
 /**
  * R-165.615: the time model counts the glowworms' dark. A rim in the dark whose landing's light sleeps is a stop: he brakes, stands
  * until the light wakes (dark.ts litAfter: zones.ts GLOW_STILL plus the wake's travel at GLOW_REACH.speed, the engine's glowWake), and
- * starts again. Without it a down tower in the glow dark (3-1) read short, grew, and piled the growth on its signature (KIT-W3a-t).
+ * starts again, once per drop on his way (the tower's route). Without it a down tower in the glow dark (3-1) read short, grew, and piled the growth on its signature (KIT-W3a-t).
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,7 +17,9 @@ const ledge = (x: number, y: number, width: number) => ({ x, y, width, height: 4
 function toy(sleep: boolean, kind: string = 'dark') {
   const platforms = [ledge(0, 300, 400), ledge(200, 520, 800)];
   const zone = { kind, x0: -100, x1: 1100, top: 0, bottom: 800, baseY: 800, dir: 1, period: 1, warn: 0, active: 1, lights: [{ x: 470, y: 430, r: 190, sleep, id: 1 }] };
-  return { config: { objectiveType: 'sprint' }, platforms, zones: [zone as unknown as Zone], vines: [], ropes: [], enemies: [], collectibles: [], checkpoints: [], trees: [], spawnX: 20, spawnY: 260, exitTotemX: 990, exitTotemY: 480 };
+  // (his way down: the tower's route, one drop off the ledge's rim onto the floor; gen2/tower.ts routeOf's shape)
+  const route = { flow: 'down', legs: [{ entry: { x: 20, y: 300 }, exit: { x: 600, y: 520 } }], spawn: { x: 20, y: 300 }, exit: { x: 990, y: 520 }, walk: 970, length: 1200 };
+  return { gen2: { tower: { route } }, config: { objectiveType: 'sprint' }, platforms, zones: [zone as unknown as Zone], vines: [], ropes: [], enemies: [], collectibles: [], checkpoints: [], trees: [], spawnX: 20, spawnY: 260, exitTotemX: 990, exitTotemY: 480 };
 }
 
 test('a sleeping glow rim costs the engine-derived wake: brake + GLOW_STILL + the wake travel, in typical and fast alike', () => {
@@ -38,6 +40,8 @@ test('no sleeping light, no stop: an awake light, the fireflies-style dark and a
   assert.equal(glowStops(toy(false), MODEL_TYPICAL), 0);
   assert.equal(glowStops({ ...toy(true), zones: [] }, MODEL_TYPICAL), 0);
   assert.equal(glowStops(toy(true, 'spore'), MODEL_TYPICAL), 0);
+  // (no route, no drop on his way: a run in the glow dark is not counted yet, R-165.615's named next step)
+  assert.equal(glowStops({ ...toy(true), gen2: {} } as never, MODEL_TYPICAL), 0);
 });
 
 test('gen2Model carries the stops: the same stage reads longer by exactly glowStops when its light sleeps', () => {
