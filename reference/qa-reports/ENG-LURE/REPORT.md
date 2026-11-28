@@ -1,4 +1,72 @@
-# ENG-LURE (R-165.502 + R-165.527): REPORT, box 1 (hand-over)
+# ENG-LURE (R-165.502 + R-165.527): REPORT, box 2 (hand-over, written Sat 11/28 12:25 PM ET)
+
+## EXACT NEXT STEP (box 3 starts here)
+Worktree: `git fetch origin t-eng-lure-wip t-eng-w3 && git checkout -B t-eng-lure-wip origin/t-eng-lure-wip` (8991070b3 or later; t-eng-w3
+merged in at f7e76b765 by hash). `npm ci --legacy-peer-deps` as a tracked background task. First `git ls-remote origin t-eng-w3`: if it moved
+past f7e76b765 (the tower guarantee), merge it by hash and name every conflict. Then:
+1. Item 3 of the brief, the bot skills (tools/inspect/firsttimer.ts SKILLS, now `{ ride ... letItSnap }` at line ~856): `ringToCall` and
+   `baitAndClimb`. The bot knows nothing of stones yet (no `sounds`/`lures` read anywhere in firsttimer.ts). Model ring-to-call on
+   castPlan (firsttimer.ts:3848, the World 1 trap goal): a stone of `this.e.cast.sounds` on his ground ahead (<= 260 px) with an
+   uncleared fearing member on the far side -> walk to it, punch it (engine.ts rings it on a swing that reaches its box; castPlay.ts
+   `ring()` returns null while it hums), then wait (a `callWait` like `trapWait`) until that member is cleared (its lure, chasedOff) or
+   back on its round, then go. bait-and-climb: the same ring, then up the climb while the called animal is off its round. Toy FIRST on
+   beat 8's slow patch (8.4/2.0) on w3Lure.test.ts's roll (its PATCH constant is the 6.4/2.6 teach patch; add a second clock), with the
+   plant 'skill off -> the clear count misses' RED before the skill.
+2. Stills (item 5): tools/art/kitaudit/shoot.mjs loads LISTED stages by id only and cannot load the test-only toy. Write a small
+   harness (dev vite, `window.__play`/`__engine`) that builds w3Lure.test.ts's roll (3-1's draft + the toy section, `built()`), pins
+   Pokey by the stone, and shoots the stone, the patch glowing (cloud in), the yawn home, upright 390x844 and sideways 844x390; look at
+   each first. The chime is a CODE-DRAWN STAND-IN (src/game/chimeArt.ts; ART-W3 queued): name it in the polish check.
+3. castBots (D170): this box's changes can move NO listed stage by reading the code (below); the lock decides. If the lock moves one,
+   castBots on it first, both trees, every moved row traced.
+4. GATES once on a frozen head (D168: pre-freeze vs t-eng-w3's head): tsc + generalitycheck; the lock as TWO runs (base = t-eng-w3's
+   head by hash, `--layouts 16 --out base.json`; `--check base.json` on the candidate) with the key-set diff (R-165.577; expected moves:
+   NONE); the 6 shards (ask the lead for a TAIL to split them); the CI tool line; tierBots 9/9. Land on t-eng-w3 by merge (no force, no
+   rebase); `git ls-remote` equal; message the lead the landed hash and every counts line.
+
+## Done in box 2 (pushed; t-eng-lure-wip 8991070b3, ls-remote equal)
+- MERGE (step 0): origin/t-eng-w3 f7e76b765 (ENG-DEAL, ENG-ROOT, ENG-DROP's designed drop) merged by hash in da087b77d: NO conflicts
+  (castPlay.ts, engine.ts, gen2/types.ts, gen2/worlds/w3.ts auto-merged, both sides kept). tsc 0; generalitycheck PASS (26 literals,
+  26 known).
+- R-165.527 (87f6f5dd0): pipeline.ts topUpFoes takes `dialled` (fillSockets passes `new Set(threatLeft.keys())`): the purge's top-up to
+  the goal never stands an animal in a node whose code names its threat count; the node ask's own top-up (which fills a dial's MISSING
+  count, nodeAsks) is unchanged. Toy: w3Level.test.ts "R-165.527 ..." on 3-3's code (KIT-W3b codes-trim-rolled.txt), 3 seeds x both,
+  the audit's wide pool, the code given the purge's archetype. PLANTED RED first (fix stashed): seed 1 Normal 'Pg1&<:&ocelot*1: laid 3,
+  Wg1&>:&ocelot*1: laid 2' (KIT-W3b's 'laid 3-5'). After: 0 laid past its count on all 6 rolls; undialled nodes still take the top-up.
+  (A first form of the toy read the LAID token, which carries no dials, and passed with no fix: caught by printing the rolls; the toy
+  now reads each node's asks from the code by place.)
+- 3-3's purge count (rule 23, for 3-3's roll file): goal 16 (lay 18 Normal, 12 Easy). Its code's dials name 10 ocelots (1+1+2+1+2+3);
+  the dialled nodes lay 8-10 (X ocelot*2 'laid 1' on all 6 rolls, S ocelot*3 'laid 2' on seeds 2-3); the purge's top-up puts 8-11 on
+  the 3 undialled main nodes (Pf1>, Pc1^<, Pf1<), so 3-4 animals each; 17-19 fills on Normal. The ruling is the lead's/designer's:
+  either the code's dials sum to the goal, or 3-3 takes a designed count (StageSpec.count, countSet) of what the code names.
+- THE CALL's verdict (e3c8bf41e, 8991070b3): gen2/lureLay.ts `callFaults` (named strings, as lureFaults; no new VerdictName, so no type
+  change): a lure post whose fear is a zone (isZonePost: the spore patch) needs (a) a laid stone within NOISE.bellHear (680) of it,
+  (b) to sit on the round of an animal that fears it (patrolMinX..patrolMaxX, its ground within LURE.tall), (c) that stone on the same
+  round (the brief's 'both inside one animal's patrol'; box 1's toy is laid so). A stone with no patch is a noise beat, not judged.
+  Joined to tools/engine/listRules.ts lureBreaches beside lureFaults. Tests: lureLay.test.ts "the call's verdict ..." (fair; planted reds:
+  the stone 700 px off, no stone, the stone in reach but off the round, the patch off the round, a non-fearing animal) and w3Lure.test.ts
+  "THE CALL's verdict on the toy's real roll" (fair as laid; the stone 700 px off named). Each of the three rules MUTATION-CHECKED: knocked
+  out, the test goes RED.
+- What can move (step 4 by reading): of the 14 LISTED stages only 1-9 (gauntlet) and 2-5 (purge, designed count) have dialled codes,
+  and both have fightsForGoal false on Normal and Easy, so topUpFoes returns before the new skip. No listed stage lays a zone-fear
+  post, so callFaults adds no line on any listed stage. Expected lock moves: NONE (the lock decides).
+- Tests on the merged head (before the verdict's tightening): the 35 files importing lureLay, predators/lure, castPlay or listRules,
+  plus countSet, petalGoalTopUp, pipeline.test and w3Level: 297 tests, 296 pass, 0 fail, 1 todo (R-165.312, known). After the
+  tightening: lureLay.test + w3Lure.test 21/21; the same 35-file run on 8991070b3: 298 tests, 297 pass, 0 fail, 1 todo (R-165.312).
+
+## NOT done (box 3): the bot skills, the stills, castBots (none expected), every gate, the landing.
+## Pushback / for the lead
+- The brief's verdict wording: I first read 'the stone reaches its round' (box 1) as the ring reaching the round; the brief says both
+  inside one animal's patrol, and box 1's toy is laid that way, so the verdict is now the stricter reading. One line to loosen if 3-3's
+  roll file shows the stone needs to stand off the round.
+- 3-3's purge count vs its code (above) needs a ruling before 3-3 is READY (R1: 0 refusals).
+
+## Lessons applied (box 2)
+D128 (stamps from date), D134 (next step pushed before hand-over), D140 (ReadNotifications at the boundary: none queued), D156
+(generalitycheck with tsc at every step), D168/D170 (what can move named by reading, the lock to decide), law 3 (the toy that passed
+with no fix was checked against printed rolls before it was trusted).
+
+---
+# Box 1 (hand-over)
 
 ## EXACT NEXT STEP (box 2 starts here)
 Worktree on t-eng-lure-wip at 62009dd56 (base origin/t-eng-w3 51ef0c6ab). `npm ci --legacy-peer-deps` (background), then:
