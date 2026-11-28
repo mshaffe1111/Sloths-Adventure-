@@ -97,3 +97,44 @@ R1n easy 7: REFUSED(other) beats 13/14 [n9 Pb1<->Pb_<] codeErrors 0 flags 1 othe
     pool short at slot 15 (n13 signature: asks 'g' (ground): no g section left (3 in the pool, 3 laid already))
     pool short at slot 16 (n13 signature: asks 'g' (ground): no g section left (3 in the pool, 3 laid already))
     pool short at slot 17 (n13 signature: asks 'g' (ground): no g section left (3 in the pool, 3 laid already))
+R1n normal 8: REFUSED(other) beats 13/14 [n9 Pb1<->Pb^<] codeErrors 0 flags 1 other 9
+    laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sg1_< E
+    pool short at slot 11 (n11 combine: no section for the job left)
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section left (3 in the pool, 3 laid already))
+    pool short at slot 15 (n13 signature: asks 'g' (ground): no g section left (3 in the pool, 3 laid already))
+    pool short at slot 16 (n13 signature: asks 'g' (ground): no g section left (3 in the pool, 3 laid already))
+    pool short at slot 17 (n13 signature: asks 'g' (ground): no g section left (3 in the pool, 3 laid already))
+R1n easy 8: REFUSED(other) beats 13/14 [n9 Pb1<->Pb^<] codeErrors 0 flags 1 other 18
+    laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sg1_< E
+    pool short at slot 11 (n11 combine: no section for the job left)
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section left (3 in the pool, 3 laid already))
+    pool short at slot 15 (n13 signature: asks 'g' (ground): no g section left (3 in the pool, 3 laid already))
+    pool short at slot 16 (n13 signature: asks 'g' (ground): no g section left (3 in the pool, 3 laid already))
+    pool short at slot 17 (n13 signature: asks 'g' (ground): no g section left (3 in the pool, 3 laid already))
+R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS ONLY, 16 refused on something else, 0 threw; 0/16 lay every asked beat
+R1n FAMILIES (rolls of 16 carrying each):
+  16/16 pool short at slot # (n# combine: no section for the job left)
+  16/16 pool short at slot # (n# signature: asks 'g' (ground): no g section left (# in the pool, # laid already))
+  16/16 ask: node n# "T": hazard #soft: laid hurt
+  12/16 FLAGS
+  2/16 ask: node n# "T": content 'g' (ground): # of # sections are untyped, bounce
+  2/16 ask: node n# "T": content 'g' (ground): # of # sections are floating, bounce
+  2/16 ask: node n# "T": content 'g' (ground): # of # sections are climb, bounce, floating
+  2/16 ask: node n# "T": content 'g' (ground): # of # sections are untyped, floating, climb
+  2/16 ask: node n# "T": content 'g' (ground): # of # sections are climb, bounce
+  2/16 ask: node n# "T": content 'g' (ground): # of # sections are untyped, bounce, floating
+  2/16 ask: node n# "T": content 'g' (ground): # of # sections are bounce, floating, climb
+  2/16 ask: node n# "T": content 'g' (ground): # of # sections are untyped, climb
+  other-kind x171: pool short at slot # (n# signature: asks 'g' (ground): no g section left (# in the pool, #
+  other-kind x24: pool short at slot # (n# combine: no section for the job left)
+  other-kind x15: ask: node n# "Tg#<": hazard #soft: laid hurt
+  other-kind x9: ask: node n# "Tg#>": hazard #soft: laid hurt
+  other-kind x3: ask: node n# "Sg#_<": content 'g' (ground): # of # sections are untyped, bounce
+  other-kind x3: ask: node n# "Sg#_<": content 'g' (ground): # of # sections are floating, bounce
+  other-kind x3: ask: node n# "Sg#_<": content 'g' (ground): # of # sections are climb, bounce, floating
+  other-kind x3: ask: node n# "Sg#_<": content 'g' (ground): # of # sections are untyped, floating, climb
+  other-kind x3: ask: node n# "Sg#_<": content 'g' (ground): # of # sections are climb, bounce
+  other-kind x3: ask: node n# "Sg#_<": content 'g' (ground): # of # sections are untyped, bounce, floating
+  other-kind x3: ask: node n# "Sg#_<": content 'g' (ground): # of # sections are bounce, floating, climb
+  other-kind x3: ask: node n# "Sg#_<": content 'g' (ground): # of # sections are untyped, climb
+EXIT 0
