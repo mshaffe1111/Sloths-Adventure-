@@ -57,4 +57,4 @@ game), D63 (action frames owed as clips, not passed on stills), D30 (stamps from
 - Hook a skill where the decision is made, found by tracing the bot's own state per frame, not by guessing the branch (one try lost).
 ## Turnover note: reference/handoffs/engine-core.md is rewritten at the landing box; this REPORT carries the open items.
 ## Gates (b03cb2c64, frozen tree)
-- shard A: RUNNING. shard B: RUNNING.
+- shard B **65/65** (2:34 PM ET). shard A: RUNNING. rolled (gates.yml:157, 39 files, started 2:34 PM ET): RUNNING. Docs: roadmap, time, known PASS.
