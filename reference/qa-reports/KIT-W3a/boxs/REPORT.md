@@ -27,11 +27,20 @@ R1 ON THE REAL ROW (probe/r1n.mts, 16 rolls, Normal+Easy seeds 1-8):
  - COMMITTED HEAD (boxs/r1n-committed.txt): 0 clean, 0 refused, 16 THREW: inherited, pipeline.ts:3006 "section w3-31-thorn-gaps lays a
    hurt place and the world's manifest has no hurtFloor row" (box o's hurt gaps; box p's b85cd8165 makes them plain, not on this branch).
  - SCRATCH (boxs/r1n-plain-SCRATCH.txt: this head + box p's two plain-gap edits only, uncommitted, in a scratch worktree): R1LINE
-NEXT, in order: NEXTLIST
+NEXT, in order: 1. the lead: send this head to KIT-W3a-r's successor, who merges t-kit-w3a-puff into t-kit-w3a BY HASH (box q's brick + these
+ two; w3.ts conflicts only on kitLib31's pool line and the imports: keep every brick). 2. on the merged head (box p's plain gaps in), R1
+ 16 rolls: S should hold 4 different 'g' bricks (r's thorn-shelf + puff-lit, these two) with 0 signature pool-short. 3. fix the toy's
+ lookup (FAIL 1 above) and rerun w3Sig31.test: 4/0 only once R-165.612's dyPx lands; then re-ask these drops as dyPx bands (curtain the
+ longest in sight, pool 200-220 / 240-260) in the commit that merges R-165.612's hash. 4. stills of each brick at phone size, upright and
+ sideways, once a roll builds clean (rule 29), dark and woken, and the drop's landing in view from the rim (3-1.md :35).
 POLISH CHECK: NO stills (rule 29): no roll of the real row builds clean (committed head throws 16/16; the scratch head refuses on families
  that are not these bricks', and the S node is pool short until KIT-W3a-r's two bricks join). Nothing judged on a screen, nothing passed
  by label. Every number here is read from the BUILT toy (rule 27): the BUILT lines in boxs/w3Sig31-test.txt.
-LEARNED: LEARNEDTEXT
-GATES (scoped, law 5): tsc 0; generalitycheck PASS (26/26); w3Sig31.test TESTCOUNT. Full suite, knowncheck, roadmapcheck not run (box).
+LEARNED: (1) a built platform carries no section uid and gen2.sections has no pieces or y (types.ts:967): a brick's built pieces
+ cannot be read exactly by data today; propose (ENGINE-WORTHY, small) a `section` uid on each laid platform or a per-section piece list,
+ so every toy reads its own pieces. (2) the S node holds 4-6 slots on the real row (slots 12-17 here) and 15 in a short toy code: size
+ a toy's code so its node holds the real count. (3) patience '<' does not lower the tempo's dy factor: x1.28-1.40 on these rolls, so every
+ asked drop over ~215 px can build past the 300 sight until R-165.612.
+GATES (scoped, law 5): tsc 0; generalitycheck PASS (26/26); w3Sig31.test 2/2 (above). Full suite, knowncheck, roadmapcheck not run (box).
 LESSONS APPLIED: D15 (plant both ways), D19, D40 (no hurt gaps patched here; box p's), D59 (no run left), D153/D171 (counts lines),
  level.md 22 (no engine line), 23 (real row), 26 (tempo dy named, not coded around), 27 (built numbers), 29 (no stills on a red roll).
