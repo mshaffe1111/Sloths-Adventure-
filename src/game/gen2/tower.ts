@@ -552,7 +552,8 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
   const beside = (e: { p: Platform; x: number }, Le: number, landed: (bx: number, y: number) => boolean): boolean => {
     const dir = e.x < e.p.x ? -1 : 1, end = dir < 0 ? e.p.x : e.p.x + e.p.width, W = TOWER.catchW;
     const free = (x0: number, x1: number, y: number) => !all.some((q) => q !== e.p && q.x < x1 && q.x + q.width > x0 && Math.abs(q.y - y) <= 1);
-    for (const b of bounces.filter((q) => q.y > e.p.y + 1 && q.x - BODY_W / 2 < e.x && q.x + q.width + BODY_W / 2 > e.x).sort((u, v) => u.y - v.y)) {
+    // (only a bounce whose throw band meets the heights a catch under the end may take, HEAD to `most` under it)
+    for (const b of bounces.filter((q) => q.y > e.p.y + HEAD && q.y - throwRoom < e.p.y + most && q.x - BODY_W / 2 < e.x && q.x + q.width + BODY_W / 2 > e.x).sort((u, v) => u.y - v.y)) {
       const c0 = b.x - BODY_W / 2, c1 = b.x + b.width + BODY_W / 2;
       for (let k = 0; k <= 12; k++) {
         const nx = dir < 0 ? c0 - 6 - 10 * k : c1 + 6 + 10 * k, f = offEnd(nx, dir, width, HANG.fall);
