@@ -1,0 +1,28 @@
+== land47 47b7953e
+not ok 1 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+  error: 'no seated island-earth stone in gen2 1-1 seeds 1-24'
+# pass 0
+# fail 1
+# skipped 0
+== a3abcf27 a3abcf27
+not ok 1 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+  error: 'no seated island-earth stone in gen2 1-1 seeds 1-24'
+# pass 0
+# fail 1
+# skipped 0
+== e55091bc e55091bc
+not ok 1 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+  error: 'no seated island-earth stone in gen2 1-1 seeds 1-24'
+# pass 0
+# fail 1
+# skipped 0
+== ae212a7f ae212a7f0
+not ok 1 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+  error: 'no seated island-earth stone in gen2 1-1 seeds 1-24'
+# pass 0
+# fail 1
+== f6c18672 f6c186722
+not ok 1 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+  error: 'no seated island-earth stone in gen2 1-1 seeds 1-24'
+# pass 0
+# fail 1

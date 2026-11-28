@@ -1,0 +1,5 @@
+Sat Nov 28 16:15:35 EST 2026
+seedlist 1-1: the verdicts refuse 0 of 161 listed seeds
+seedlist 1-1: PASS (161 seeds, each clean on both settings)
+EXIT 0
+Sat Nov 28 16:20:56 EST 2026
