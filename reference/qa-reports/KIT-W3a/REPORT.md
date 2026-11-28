@@ -1,5 +1,26 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box 7, KIT-W3a-g; written 12:01 PM ET Sat 11-28 by `date`)
+Head: t-kit-w3a = the merge 8a106fd83 + the pick fix commit (this one). Logs: box7/ here.
+STEP 1 DONE: origin/t-eng-w3 f7e76b765 merged BY HASH into 38c1b2b20 (8a106fd83). ONE conflict, w3Noise.test.ts: the union (KIT-W3a's
+PLANTED wood-across-the-fall test, closed with `});`, then ENG-DROP's five tests byte for byte); w3.ts and pipeline.ts auto-merged.
+probe/w3ids.mts: 38c1b2b20 183 lines / 16 sections; f7e76b765 133 / 11; merge 183 / 16 = the union (pool: all 16 + all 11, none
+extra; probe/ids-*f7e76b765*.txt, ids-38c1b2b20.txt). w3Noise test names 8 + 12 -> 13 (ENG-DROP's row-test rename kept). On 8a106fd83:
+tsc 0; generality PASS (68 files, 26/26 known); w3Tower 9/9; w3Level 5/5; w3HazardAsks 7/7; w3 10/12, fail 2 = :166 head room
+'normal 9: x 774-844, y 8434 lies 68 px under x 745-925, y 8366' and :196 'easy 11: tower: a blind drop off the piece at x 31-211,
+y 4150: 497 px' (the same inherited tower wood: THE TOWER GUARANTEE's, not this branch's); w3Noise 11/13, fail 2 = punch :4 :5,
+'gen2 3-2: no section fits node n9 (goal)' (box 5's pick bug: the drops' dropClear on the flat punch toy refuses every roll, so the
+search runs on into a 3-2 seed that throws).
+STEP 2 DONE: the pick fix APPLIED (that red remained): toyFits (each toy by its own property; punch = sleeper on its floor), a
+missing toy named once, one PLANTED test. The .patch's call search to seed 160 NOT taken (the call is on 3-2's row now and fits in
+1-40). The .patch is deleted (in the code). w3Noise WHOLE: 14/14 (box7/fix-w3Noise.txt); tsc 0. Fix off = the merge's 11/13 above.
+NEXT: step 3 waits on the lead's TOWER GUARANTEE hash: merge it BY HASH, tsc + generality + the five files whole, then the six
+configs 1-40 x both (`GEN2_DRAFT=3-1 [KEEP=<id>] npx tsx reference/qa-reports/KIT-W3a/probe/widths.mts`, two at a time). Step 4: the
+roll (scratch worktree of the head + origin/t-audit-w3's AUDIT-W3/scratch.patch applied with `--exclude=src/game/gen2/worlds/stageTable.ts`,
+its 3-1 row hand-set to `kit: (process.env.AUDIT_CODE ? 'w3-audit' : 'w3'), travel: (process.env.AUDIT_TRAVEL ?? 'down') as never`,
+`...W3_DOWN_TOWER` added to w3AuditBricks' return and import), `SEEDS=8 AUDIT_CAP=20 ./tools/audit/roll.sh 3-1 w3 "<code>" down down`
+with the code of KIT-W3b rolls/codes-trim-rolled.txt (ENG-DEAL's run). A baseline on 8a106fd83 is in box7/ if it finished.
+
 ## EXACT NEXT STEP (box 6 STOPPED by the lead on Matt's ruling, the weekly usage limit; written 12:37 PM ET Fri 11-27 by `date`)
 Head: t-kit-w3a 1a14f49ac (the step 1 merge, pushed) + this commit (docs only). The box 6 section below is true to 1a14f49ac.
 Not done, in order, for whoever the next lead sends:
