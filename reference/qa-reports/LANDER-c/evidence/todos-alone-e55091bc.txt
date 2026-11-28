@@ -1,0 +1,31 @@
+== w4RealReach.test.ts:26 on e55091bca
+  test(`${id} in the real engine: everything picked up, the shrine reached, nowhere he is stranded`, { todo: OPEN[id] }, () => {
+not ok 1 - 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded # TODO the engine's wall check has no bottom, so a boulder on a ledge is a wall on the floor below it, and walking there pushes it: the pool's log is never reached (the boulder fixer)
+# tests 1
+# pass 0
+# fail 0
+# todo 1
+== chaseBots.test.ts:110
+test('chase bots (OPEN, todo): the CHILD bot on Normal reaches the fork on 2 or more of 3 seeds', { todo: 'measured 1 of 3 (ENG-B4): every miss a fall at a 120 px gap, never a catch' }, () => {
+not ok 1 - chase bots (OPEN, todo): the CHILD bot on Normal reaches the fork on 2 or more of 3 seeds # TODO measured 1 of 3 (ENG-B4): every miss a fall at a 120 px gap, never a catch
+# tests 1
+# pass 0
+# fail 0
+# todo 1
+== w4Runtime.test.ts:392 on e55091bca
+ok 1 - walking along the floor under a boulder never moves it, and it is no wall down there # TODO the engine's wall check has no bottom: ev
+# tests 1
+# pass 0
+# fail 0
+# todo 1
+== w4Runtime.test.ts:392 on 47b7953e4
+ok 1 - walking along the floor under a boulder never moves it, and it is no wall down there # TODO the engine's wall check has no bottom: ev
+# tests 1
+# pass 0
+# fail 0
+# todo 1
+not ok 1 - R-165.312: raw seed 1 keeps the roost boa on its roost (flag placer) # TODO R-165.312: the flag placer, an engine job after release 1
+# tests 1
+# pass 0
+# fail 0
+# todo 1
