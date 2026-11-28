@@ -10,17 +10,17 @@ Main 49fdc8cb6 ran in its own detached worktree, using the same node_modules (pa
 ## Verdicts (frozen a2d3a384b)
 | # | gate | verdict | counts line | log |
 |---|---|---|---|---|
-| 1 | buildcheck (alone) | **FAIL** | normal p50 71 / p95 196 / max 219 ms OVER 150; easy p50 47 / p95 72 / max 77 ms | 1-buildcheck.log |
-| 1b | buildcheck alone on main 49fdc8cb6 | **FAIL** | normal p50 67 / p95 159 / max 180 ms OVER 150; easy p50 60 / p95 89 / max 99 ms | 1b-buildcheck-main49fdc8cb6.log |
-| 2 | kbdcheck | PASS | 127 s; 60 ✓, 0 ✗; the planted failure went red | 2-kbdcheck.log |
-| 3 | clipcheck | PASS | PASS (83 known), 510 s; clipknown.json same as main (44 entries); no new breach, no stale entry, no "could not open" | 3-clipcheck.log |
-| 4 | drawcheck (2-9 is in limits.json scenarios) | PASS | 955 s; 44 ✓ / 0 ✗ (22 scenarios x upright and sideways); `✓ 2-9 port`, `✓ 2-9 land` | 4-drawcheck.log |
+| 1 | buildcheck (alone) | **FAIL** | normal p50 71 / p95 196 / max 219 ms OVER 150; easy p50 47 / p95 72 / max 77 ms | 1-buildcheck.txt |
+| 1b | buildcheck alone on main 49fdc8cb6 | **FAIL** | normal p50 67 / p95 159 / max 180 ms OVER 150; easy p50 60 / p95 89 / max 99 ms | 1b-buildcheck-main49fdc8cb6.txt |
+| 2 | kbdcheck | PASS | 127 s; 60 ✓, 0 ✗; the planted failure went red | 2-kbdcheck.txt |
+| 3 | clipcheck | PASS | PASS (83 known), 510 s; clipknown.json same as main (44 entries); no new breach, no stale entry, no "could not open" | 3-clipcheck.txt |
+| 4 | drawcheck (2-9 is in limits.json scenarios) | PASS | 955 s; 44 ✓ / 0 ✗ (22 scenarios x upright and sideways); `✓ 2-9 port`, `✓ 2-9 land` | 4-drawcheck.txt |
 
 index.html vs main: one line, a null guard on the boot slab's `onload` (`if (b) b.classList.add('boot-ready')`). clipcheck passed with it.
 
 ## buildcheck A/B (the lead's rule: three runs of each tree, alternating, each alone)
-The first set (5-buildcheck-ab.log) is NOT counted. After its first run, the previous run's Chromium was still shutting down (5 processes) and the load was still falling after drawcheck.
-I re-ran the set clean (5b-buildcheck-ab-clean.log). Each run waited until no node, vite or Chromium process remained, plus 3 s.
+The first set (5-buildcheck-ab.txt) is NOT counted. After its first run, the previous run's Chromium was still shutting down (5 processes) and the load was still falling after drawcheck.
+I re-ran the set clean (5b-buildcheck-ab-clean.txt). Each run waited until no node, vite or Chromium process remained, plus 3 s.
 
 | run | tree | normal p95 | easy p95 |
 |---|---|---|---|
