@@ -13,7 +13,11 @@ counts nothing (D15: the tool is unproven). Find where a built gen2 stage keeps 
 stage fields a thorn test reads), plant one under T's drops to prove the tool sees it, then count the 16 rolls and send the count. Fetch t-story 71d7c56b first (not
 fetched in box j). (ii) dark.test.ts REDS: World 3's set on d78497ef3 is 79/104 (boxj/w3set-d78497ef3.txt), 25 reds, most in
 dark.test.ts; 'the cave mouth is lit' is red on the BASE a6cd839d too (a clean worktree, without box j's change): it predates box j.
-Re-run the set on 0e16218b6 (the merge) and trace each red's cause (base or kit) before anything else is called green.
+RE-RUN ON THE MERGE HEAD (09d2786da, frozen worktree, the right w3HazardAsks path; boxj/w3set-09d2786da.txt): 160/185, the SAME 25
+reds: dark.test.ts and darkBots.test.ts (the dark lay, the cave mouth, the dark skill's plants) plus w3.test's head room (the known
+tower.ts:447 roof, R-165.594, engine fix pending). w3Tower, w3Level, w3Noise, teachTips, w3HazardAsks, playerText: no red. Only ONE red
+('the cave mouth is lit') was checked on the base a6cd839d (red there too); trace the other 24 the same way (each on a6cd839d) before
+the roll: if a6cd839d holds them, they came in with an earlier merge, not box j's words.
 DONE (R3, part):
 1. WORDS IN THE DATA (7f6bde26a; .drop WITHDRAWN since, see FIRST): W3_TIPS (w3.ts) holds 3-1.teach.still, .puff and 3-1.dot.sky word for word from
    lines-3-1.md (t-story 3557af5c); W3_TEACH (the three teaches) is the manifest's teachTips (w3.ts w3Manifest `teachTips: W3_TEACH`).
