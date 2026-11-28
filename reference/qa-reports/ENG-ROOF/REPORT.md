@@ -1,10 +1,9 @@
 # ENG-ROOF: a down tower never roofs a bounce piece: his head room over it and its throw column kept, in the tower piece for every world (R-165.594)
 
 ## EXACT NEXT STEP (hand-over 1:30 PM ET Sat 11-28; candidate ba8f4b10 FROZEN, base 4f49571e0 = t-eng-w3, both chattr +i worktrees)
-1. THE FULL LOCK: base recorded (`lock: wrote 3264 builds of 102 stages`, exit 0, 1:18-1:29 PM ET). The candidate check
-   `lockall --layouts 16 --out lock-cand-ba8f4b10.json --check lock-base-4f49571e0.json` started 1:29 PM ET (inside the box; finished
-   past the line). Then: diff the key sets; trace every moved row (rule 28); moved rows to the lead BEFORE landing (D117); a moved
-   SHIPPED stage gets castBots against MAIN (D170), the classes to the lead.
+1. THE FULL LOCK: DONE. Base `lock: wrote 3264 builds of 102 stages` (1:18-1:29 PM ET); candidate check `lock: 102/102 stages
+   unchanged`, exit 0 (1:29-1:39 PM ET). Key sets 3264 = 3264, none only on one side, 0 builds differ, the two JSONs byte-identical
+   (cmp). NO moved row: no rule-28 trace and no castBots owed. Files: lock-*.json.gz, lock-check-ba8f4b10.txt.
 2. Trace one of the kit's 38 moved 3-1 rolls (normal 9) to its first moved part (rule 28) for the lead's ruling.
 3. On ba8f4b10: `seedlist.ts 1-4 --check`; the CI 'rolled' lines (gates.yml:157, 160, 164); `tierBots.test.ts` (gates.yml:168).
 4. If R-165.580 (t-eng-slide 44e0bbbdb) lands on t-eng-w3 first: merge its tip by hash, tsc + the 8 tower-importing files, then land.
@@ -19,14 +18,16 @@
    bounce cap, inside the throw (265 px)` (planted-no-throw-column.txt); tower.ts restored, `cmp` equal.
 2. KIT SEED: w3.test.ts whole on t-kit-w3a e42e28bc1 + this fix (scratch tree): pass 12 fail 0, the head-room test (7) GREEN, red there
    before ('normal 9: x 774-844, y 8434 lies 68 px under x 745-925, y 8366'), 1:10-1:14 PM ET (kit-w3-e42e28bc1-plus-fix.txt).
-3. LOCK: 1-4 ALONE (`--stages 1-4`, 32 builds): `1/1 stages unchanged`: the shipped down tower does not move. Full lock: next step 1.
+3. LOCK: 1-4 ALONE `1/1 stages unchanged`; the FULL lock `102/102 stages unchanged`, 0 of 3264 builds differ (next step 1).
    3-1 REFUSALS (the lead's ask; refusals.mts, seeds 1-24, both settings): t-eng-w3's draft: 0 of 48 refused on both trees, all 48
    builds identical (refusals-31.txt). The KIT's pool: 0 of 48 refused with or without the fix, 0 errors on every roll, but 38 of 48
    rolls MOVED (refusals-31-kit.txt): a draft, nothing shipped; next step 2.
 4. GATES on ba8f4b10: tsc 0; generality PASS (26 literals, 26 known); PRE-FREEZE (D168), every test file importing tower.ts (tower,
    towerBots, towerMend, legs, legsLay, camRepick, cameraFollow, w3): tests 123 pass 123 fail 0, 1:14-1:18 PM ET (prefreeze-ba8f4b10.txt).
-   Hash sent to the lead; shard tails TAIL-ROOF-a/b started by the lead. Base suite: running.
-5. LANDED: NO (D117: waits on the full lock's moved rows and the lead's ruling).
+   Hash sent to the lead; shard tails TAIL-ROOF-a/b started by the lead. Base suite: running; its one red so far (seedListChunk.test.ts
+   :38, EPERM on mkdtemp in src/) is the chattr freeze, not the code: that file alone on an UNFROZEN 4f49571e0 passes 2/2
+   (seedListChunk-base-open.txt). The shards on a frozen ba8f4b10 will hit the same EPERM.
+5. LANDED: NO (the lead: do not land; the lock moved no row, so the ruling is on the kit 3-1 trace and the shards).
 
 ## The fix (tower.ts `cramped`, the catch's room rule, only)
 - A bounce piece counts as wood for his head room (HEAD 84 px), both flows. Going down, `thrown`: no catch across a bounce piece's
@@ -42,7 +43,7 @@
 - ENGINE (lead's call): the throw-column guard for UP towers too; not in this packet's objective ("a down tower"), so not laid here.
 
 ## 5. Unresolved
-- UNRUN at the hand-over: the candidate lock check (running), seedlist 1-4, the CI rolled lines, tierBots, the base suite (running).
+- UNRUN: seedlist 1-4, the CI rolled lines, tierBots (box 2, ENG-ROOF-b); the base suite still running at this push.
 - WHY a room rule reshapes 38 of 48 kit 3-1 rolls whole (platform counts move by up to 41) is untraced: next step 2.
 
 ## 6. Method update
