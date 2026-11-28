@@ -3,8 +3,8 @@
 ## EXACT NEXT STEP (stamped Sat 11-28 3:49 PM ET by `TZ=America/New_York date`; box 5)
 LANDING (step 1): WAITS on the lead's t-eng-w3 tip (lure + tower A); then merge it BY HASH into t-eng-darkw-land a3abcf27, freeze, tsc +
 the files either side changed and their importers, ff t-eng-w3, ls-remote equal, hash to '@parent'. R-165.603 (step 2): every trace done
-(below); verd.mts on frozen 329b1672's src (ddda74df) RUNNING at hand-over; when 0 touching pairs: FREEZE commit on t-eng-dark603-wip,
-hash to the lead for tails, land on relay after the dark words (re-run the D168 set vs that landing head). Then R-165.597 (re-find).
+(below); verd.mts real draft 0 touching pairs (toy half running at hand-over: re-run it); FREEZE = 329b1672 (sent to
+the lead for tails), land on relay after the dark words (re-run the D168 set vs that landing head). Then R-165.597 (re-find).
 ## Done-items (box 5)
 - D168 set of R-165.603 vs f6c18672 (box5/tr/importers603.mjs on 329b1672: dark, darkBots, rootLay, rootRow, sporeBots, w3HazardAsks;
   + darkHarness): rootLay/rootRow/sporeBots/w3HazardAsks on frozen ddda74df 19/19, 0 fail, EXIT 0 (box5/d603-imp-ddda74df.txt) + box 4's
@@ -23,10 +23,18 @@ hash to the lead for tails, land on relay after the dark words (re-run the D168 
   No fair route gone: nothing to fix in R-165.603.
 - Expert Normal 18 is NOT an R-165.601 case: no dark box over the spot or its landings (24-204@5087, 91-443@5261), no give-up; it is a
   bot dither on unchanged ground outside the dark (a bot lead, named, outside this packet). Middle Easy 28's ~20 s stand is on base too.
+- verd.mts on frozen ddda74df (= 329b1672's src): real draft x40 both, 80 rolls: verdicts red on 0; darks 968 -> 661; touching dark pairs
+  307 -> 0 (box5/verd-d603f.txt). The toy half was still running at hand-over (UNRUN to its end in this box).
+- Found (an R-165.601 lead, not a 603 red): the 603 x40 has 2 of 360 rows with a glow give-up (base 0 of 200): child Easy 23 (rim x 876,
+  y 5509, 123.7 s; PASSES) and child Easy 24 (rim x 208, y 9805, 249.7 s; its one rescue is at x ~474 y 3066 at 71 s, the SAME spot base
+  is rescued at 45 s: box5/tr8-*). Both rims lie in darks identical on both trees (lights-*: same box, lights, sleep flags): old ground,
+  reached by a changed route; no unlit crossing. R-165.601's plant can start from these two rims.
+- R-165.597 re-find: the 603 x40 has 0 unlit rows of 360 (rows-fix-355e520b): no live case in 3-1 x40 on the 603 head; the plant must
+  come from box 3's traced geometry (middle Easy 13 on f6c18672: double from x 278 toward the rim at x 70, y 3975) or seeds past 40.
 ## Learned (box 5): sort rule 28's classes by the rescue SPOT first: build both trees there (darks, lights, sleep flags, pieces) and read
    the run's dark record (unlit, gaveUp); equal spot + clean record = the cause is upstream timing (class ii); then find the parting frame.
    Lessons: LAWS 3, 5, 22; D57 (queue at every step), D59 (runs named UNRUN at hand-over), D67 (no wait loops); level.md rule 28.
-## Unresolved: verd.mts (RUNNING); the landing (waits on the tip); R-165.603's freeze; R-165.597, R-165.601; engine-core.md.
+## Unresolved: verd.mts's toy half (UNRUN to its end); the landing (waits on the tip); R-165.603's landing (after ours); R-165.597, R-165.601; engine-core.md.
 
 ## Box 4 (full text at 35d76d5b): R-165.603's three whole-file reds traced (merge right, pins old) and re-pinned on ddda74df (ACCEPTED);
    whole dark + darkBots + darkHarness 58/58; lock 102/102 unchanged (firefly darks W6/W8 included); base x40: 968 darks, 307 touching
