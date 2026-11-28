@@ -265,8 +265,75 @@ const inTheDark = (s: SectionTemplate, name: string): SectionTemplate => ({
 export const w3ProwlFloorDark: SectionTemplate = inTheDark(w3ProwlFloor, "the ocelot's floor, in the dark");
 export const w3ProwlPairDark: SectionTemplate = inTheDark(w3ProwlPair, 'two ocelot floors, in the dark');
 
-/** World 3's level bricks, in the order a pool reads them (the ocelot's ground, the climb out; the root rope next, ENG-ROOT) */
-export const W3_LEVEL: readonly SectionTemplate[] = [w3ProwlFloor, w3ProwlPair, w3ProwlFloorDark, w3ProwlPairDark, ...W3_CLIMBS];
+// ───────────────────────────── the roof root (3-2's 'r' beats; ENG-ROOT's place `root`, KIT-W3b box 3) ─────────────────────────────
+
+/** the root's height over its floor (px; 3-2.md:11, flown: on Normal a held jump catches at 190, on Easy a tap at 170) */
+const ROOT_UP = { normal: 190, easy: 170 } as const;
+/** a glowworm patch's lit ring on a root (px; 3-2.md:16, flown: Normal r 90, Easy r 60) */
+const ROOT_RING = { normal: 90, easy: 60 } as const;
+/** where the root starts on its floor (px in from the floor's near end): the walk in from the step down to the root's foot */
+const ROOT_IN = 300;
+
+/** an ocelot held to its stretch of the root's floor (Socket.patch, 0..1 of the floor). THE WATCH RULE (ENG-ROOT's spec; rootRow.test):
+ *  its patrol less its sight ahead (240) starts at or past the root's start, and its patrol plus 240 ends at or before the root's end, so
+ *  the root starts and ends outside its watch of the floor; the patch leaves it room to walk away from a lit patch (not the middle only) */
+const watcherAt = (id: string, t: [number, number], patch: [number, number]): Socket => ({ ...ocelotAt(id, 'floor', t), patch });
+
+/** a root brick: an entry bank, a plain step down onto the root's stone floor (walkable its whole length, the place's rule), the root
+ *  over it (`len` px from ROOT_IN), a plain step up onto the exit bank; the dark over the floor (darkEnds 'glow') when `dark`. The root is
+ *  laid as a Rope (look 'root', 85 px/s, never main, never a landing); he can always walk the floor below instead (the root is the
+ *  hiding place, never the only way) */
+function rootBrick(o: {
+  id: string; name: string; jobs: NodeJob[]; difficulty: number; floor: number; dark: boolean;
+  patches?: ReadonlyArray<{ at: number; normalOnly?: boolean }>; watchers?: readonly Socket[];
+}): SectionTemplate {
+  const len = o.floor - 2 * ROOT_IN;
+  return {
+    id: o.id, name: o.name, feel: W3_LEVEL_STAGES, archetypes: 'any', phases: ['ki', 'sho', 'ten', 'ketsu'],
+    difficulty: o.difficulty, needs: ['rope'], jobs: o.jobs, content: 'rope', maxPerStage: 2,
+    pieces: [
+      { key: 'in', shape: 'bank', w: [280, 320], place: { kind: 'start' } },
+      { key: 'floor', shape: 'bank', w: [o.floor, o.floor], place: { kind: 'walk', after: 'in', dy: [50, 56] }, main: true },
+      { key: 'root', shape: 'vine', w: [0, 0], place: { kind: 'root', on: 'floor', at: [0.5, 0.5], len: [len, len], up: { ...ROOT_UP },
+        patches: (o.patches ?? []).map((p) => ({ at: p.at, r: { ...ROOT_RING }, ...(p.normalOnly ? { normalOnly: true } : {}) })) } },
+      { key: 'out', shape: 'bank', w: [280, 320], place: { kind: 'walk', after: 'floor', dy: [-56, -50] } },
+    ],
+    entry: { piece: 'in', kind: 'ground' },
+    exit: { piece: 'out', kind: 'ground' },
+    exitDy: 0,
+    sockets: [
+      ...(o.dark ? darkEnds('in', 'out', 'glow') : []),
+      { id: 'petals', role: 'pickup', on: 'in', t: [0.3, 0.5], dn: 34, count: 2, span: 90, allow: ['pickups'] },
+      ...(o.watchers ?? []),
+      { id: 'petal', role: 'pickup', on: 'out', t: 0.35, dn: 34 },
+      // (a flag stands on the exit bank, never on the floor: a safe spot within SAFE_APPROACH takes an ocelot's patch away)
+      { id: 'flag', role: 'flag', on: 'out', t: 0.7 },
+    ],
+    mirrorable: false,
+  };
+}
+
+/** T (3-2.md beat 1, 'Tr1<:#soft'): the first root, lit, nothing below: jump up, hold, creep, let go (600 px: 7 s at 85 px/s) */
+export const w3RootTeach = rootBrick({ id: 'w3-root-teach', name: 'the first root', jobs: ['teach'], difficulty: 2, floor: 1200, dark: false });
+/** P (beat 3, 'Pr1<:#dark'): a root in the dark, nothing below */
+export const w3RootDark = rootBrick({ id: 'w3-root-dark', name: 'a root in the dark', jobs: ['practise'], difficulty: 3, floor: 1200, dark: true });
+/** X (beat 5, 'Xr1&<:#dark:&ocelot*1'): one ocelot under an all-dark root (no patch: the first prowler cannot see him, rule 7); the
+ *  toy's proven numbers (rootHarness.ts): floor 2200, root 300..1900, patrol 0.26..0.74 = 596..1604, its watch 356..1844 */
+export const w3RootProwl = rootBrick({ id: 'w3-root-prowl', name: 'a root over an ocelot', jobs: ['test', 'practise'], difficulty: 4,
+  floor: 2200, dark: true, watchers: [watcherAt('ocelot', [0.5, 0.5], [0.26, 0.74])] });
+/** W (beat 7, 'Wm1&>:#dark:&ocelot*1'; ENG-ROOT: the root IS the hiding place, it spans the watch, starting and ending outside it) and
+ *  C (beat 9, 'Cr1&>:#dark:&ocelot*2'): two ocelots, two glowworm patches over the far end of each one's stretch (Easy: the first patch) */
+export const w3RootLit = rootBrick({ id: 'w3-root-lit', name: 'a root through the glow', jobs: ['twist', 'combine'], difficulty: 5,
+  floor: 3000, dark: true, patches: [{ at: 0.3 }, { at: 0.72, normalOnly: true }],
+  watchers: [watcherAt('ocelot1', [0.3, 0.35], [0.2, 0.45]), watcherAt('ocelot2', [0.65, 0.7], [0.55, 0.8])] });
+/** S (beat 10, 'Sr1&<:#dark:&ocelot*3'): the longest root, over three ocelots, a patch over each stretch */
+export const w3RootDen = rootBrick({ id: 'w3-root-den', name: 'the root over the den', jobs: ['signature'], difficulty: 6,
+  floor: 3800, dark: true, patches: [{ at: 0.25 }, { at: 0.5, normalOnly: true }, { at: 0.75 }],
+  watchers: [watcherAt('ocelot1', [0.22, 0.26], [0.15, 0.35]), watcherAt('ocelot2', [0.48, 0.52], [0.42, 0.58]), watcherAt('ocelot3', [0.72, 0.76], [0.65, 0.85])] });
+export const W3_ROOTS: readonly SectionTemplate[] = [w3RootTeach, w3RootDark, w3RootProwl, w3RootLit, w3RootDen];
+
+/** World 3's level bricks, in the order a pool reads them (the ocelot's ground, the climb out, the roof root) */
+export const W3_LEVEL: readonly SectionTemplate[] = [w3ProwlFloor, w3ProwlPair, w3ProwlFloorDark, w3ProwlPairDark, ...W3_CLIMBS, ...W3_ROOTS];
 // ───────────────────────────── the hazards a node code may ask ─────────────────────────────
 
 /** the puff's clock (the spore piece, gen2/spore.ts: a section's SectionZone 'spore' lays its cloud on zones.ts SPORE's beat) */
