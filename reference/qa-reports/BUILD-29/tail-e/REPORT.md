@@ -9,7 +9,7 @@
   "Operation not permitted", and a touch/rm in `src/game/gen2/proven` worked. `git status` was clean after both runs.
 - Art branches fetched the way deploy.yml:37 does (art-director, art-raw-2026-11-07).
 
-## Runs (one at a time, `npx tsx tools/engine/seedlist.ts <stage> --check`; logs in this folder)
+## Runs (one at a time, `npx tsx tools/engine/seedlist.ts <stage> --check`; logs in this folder as .txt, since .gitignore drops *.log)
 | list | start-end (ET) | verdict | counts line |
 |---|---|---|---|
 | 2-4 | 12:29:01-12:38:35 (cold tsx compile) | PASS | the verdicts refuse 0 of 100 listed seeds; PASS (100 seeds, each clean on both settings) |
