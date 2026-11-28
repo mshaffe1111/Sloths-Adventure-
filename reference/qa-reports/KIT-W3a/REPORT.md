@@ -15,7 +15,7 @@ fetched in box j). (ii) dark.test.ts REDS: World 3's set on d78497ef3 is 79/104 
 dark.test.ts; 'the cave mouth is lit' is red on the BASE a6cd839d too (a clean worktree, without box j's change): it predates box j.
 Re-run the set on 0e16218b6 (the merge) and trace each red's cause (base or kit) before anything else is called green.
 DONE (R3, part):
-1. WORDS IN THE DATA (7f6bde26a): W3_TIPS (w3.ts:61-72) holds 3-1.teach.still, .drop, .puff and 3-1.dot.sky word for word from
+1. WORDS IN THE DATA (7f6bde26a; .drop WITHDRAWN since, see FIRST): W3_TIPS (w3.ts) holds 3-1.teach.still, .puff and 3-1.dot.sky word for word from
    lines-3-1.md (t-story 3557af5c); W3_TEACH (the three teaches) is the manifest's teachTips (w3.ts w3Manifest `teachTips: W3_TEACH`).
    RETIRED: hint.3-1.dark, eng.glow.woke, hint.3-2.dark (dotLinesData.ts, were :187/:190/:191) and their FIRST_OF links (dotTips.ts, were
    :38/:40/:144). playerText.test "3-1's Dot lines" holds the four words, the teach list and the three retirements. tsc 0; playerText,
