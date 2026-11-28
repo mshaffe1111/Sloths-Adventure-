@@ -1,0 +1,8 @@
+MOVED child easy 24 (base gave up)
+  base end shrine t 294.1 rescues 1 gaveUp ["the rim at x 208, y 9805 at 249.67 s"] unlit 0
+  head end shrine t 294.4 rescues 1 gaveUp [] unlit 0
+MOVED child easy 23 (base gave up)
+  base end shrine t 245.4 rescues 0 gaveUp ["the rim at x 876, y 5509 at 123.73 s"] unlit 0
+  head end shrine t 245.7 rescues 0 gaveUp [] unlit 0
+rows base 360 head 360: same 358, moved 2; base rows with a give-up: child easy 24, child easy 23
+EXIT 0
