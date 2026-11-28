@@ -7,10 +7,8 @@ this hash: this report, the tools and PR.md live on `t-int-r6` (notes), never on
    /home/user/wt/out6/fullset.txt). THE LEAD RULED THE LOCK IN SCOPE (2-1/2-4 re-laid by ENG-QUIET-c 74d88d236, 2-5 re-dressed by
    ENG-DECOR) and asked for two proofs, both in LANE C (int6tools/laneC.sh, started in the box; it waits for the first free heavy slot):
    (a) `lockall --layouts 4 --check out6/lock-main.json --intended 2-9,2-1,2-4,2-5`: expect exit 0 -> the PR's lock row;
-   (b) castBots 2-1 and 2-4, `--seeds 1-40 --bots kid,adult,child,middle,expert --setting both --par 4`, on f6 (97412bf96) AND main
-   (49fdc8cb6), rows out6/cast2{1,4}-{cand,main}.jsonl; diff them with INT-R5L/tools/flips.py (copy rows to <dir>/<stage>.jsonl);
-   every row that moves is traced: class (i) its seed is one ENG-QUIET-c re-laid (2-1: 3 9 28; 2-4: 2 3 8 9 19 31, within 1-40),
-   class (ii) the same lay (then two runs and one trace line each, level.md rule 28). The table goes in PR.md (CASTTABLE).
+   (b) castBots 2-1 and 2-4 vs main (both trees, both settings, every bot, x40, rows traced): MOVED to the lead's TAIL-R6-g (the
+   lead's word); its table goes into PR.md (CASTTABLE) when the lead relays it. Lane C here runs (a) only.
    Lane A was stopped after build:store by the lead ('tail'): TAIL-R6-e/f own the CI-only gates.
 1. Lanes A and B ran on /home/user/wt/f6 (detached 97412bf96, `chattr -R +i src tools .github`, src/game/gen2/proven writable; main base
    /home/user/wt/main 49fdc8cb6; logs /home/user/wt/out6/g-*.log, summary out6/fullset.txt). Gate table below: PENDING rows are running.
@@ -105,4 +103,4 @@ push), D59 (no stop with a lane running), D67 (no shell wait loops; lanes notify
 ## Turnover note
 reference/handoffs/: none rewritten by this task (INT-R6 is a one-release packet; the lead's lead.md carries the release state).
 
-(EXACT NEXT STEP written 3:29 PM ET 11/28 by `date`; INT-R6 box 1, at the line; lane C, drawcheck, step 6 running)
+(EXACT NEXT STEP written 3:30 PM ET 11/28 by `date`; INT-R6 box 1, at the line; lane C (lock only), drawcheck, step 6 running)
