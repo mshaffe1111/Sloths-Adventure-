@@ -27,6 +27,8 @@ Matt, 2026-11-06, after 0.9.5: "Make sure that you note going forward how to do 
    (0.9.5: reference/qa-reports/0.9.5/old11-delete.py).
 3. **Version and What's New**: bump package.json; add the top entry of src/game/whatsNew.ts in player words, approved by the lead. A test
    fails if they differ.
+   **The lead checks before approving (the lead's miss 11-28, 0.10.5):** whatsNew.test's limits (3-8 lines, each 90 characters or fewer)
+   and every claim against the code (0.10.5's draft said 'the big BOOM is one'; drum.ts plays BOOM on ONE and he hops on every beat).
 4. **The full gate, on the EXACT head you will PR, every gate by name** (CLAUDE.md "Checks"; D42):
    - tsc;
    - the FULL test suite;
