@@ -32,7 +32,7 @@ hash to the lead for tails, land on relay (after ours). Then R-165.597 + R-165.6
   'the stage table's have none' means the LISTED table (the lock's); 3-1's gen2 draft has them too.
 - castBots 3-1 x40 (GEN2_DRAFT=3-1) draft 355e520b vs base b330944f, 200 common keys (box4/cast-diff.txt, rows-fix-355e520b.jsonl.gz;
   the fix run also has 160 keys the base lacks): shrine 200/200 both; pass 38 -> 43; rescues 319 -> 303; unlit rows 1 -> 0, nothing new unlit.
-  185 rows moved (dark waits: 307 touching pairs over 80 rolls become single darks); 17 pass flips, each one rescue gained or lost (11 now pass; 6 now fail on one rescue: child Easy 32, 33, child Normal 13, expert Normal 13, 18, middle Easy 28): NOT traced yet, the 6 first, next box.
+  185 rows moved (dark waits: 307 touching pairs over 80 rolls become single darks); 17 pass flips, each one rescue gained or lost (11 now pass; 6 now fail on one rescue: child Easy 32, 33, child Normal 13, expert Normal 13, 18, middle Easy 28): the 6 first, next box. First seen (box4/tr/e18.mts, real draft): expert Normal 18 stands 20 s at x 196-211, y 4914 (48-68 s, "nothing in the way the bot can see") to a rescue; base passed. A guess to check, NOT proven: a wait on a light his stop cannot wake after the merge (R-165.601's ground).
   middle Easy 13 (R-165.597's traced double) is no longer unlit on the fix: its run moved, R-165.597 is NOT fixed: re-find its case on
   the R-165.603 head before planting.
 - ORDER CHANGE (the lead, after the relay): the LANDER lands the lure AND the tower (A) back to back; we land after both, on the tip
