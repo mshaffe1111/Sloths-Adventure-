@@ -1,0 +1,116 @@
+/**
+ * 3-1's SIGNATURE falling bricks, box s's two (w3Sig31Curtain.ts, w3Sig31Pool.ts), THE TOY (KIT-W3a box s; level.md rules 21, 23, 27: proven
+ * on the REAL pipeline, read from the BUILT stage). buildGen2Stage on the readied 3-1 draft with 3-1's REAL kit (w3.ts kitLib31, its whole
+ * pool) and a toy code that asks the signature as 3-1.md's string does ('Sg1_<:#dark'), with a floating test before it (box q's toy).
+ * The toy's pool leaves out w3-31-thorn-gaps: the toy asks no ground test, and that brick's `hurt` gaps throw the whole roll in a world
+ * with no hurtFloor (pipeline.ts "lays a hurt place and the world's manifest has no hurtFloor row"; box p makes them plain, R-165.604 (a)).
+ *   - the signature node holds BOTH bricks, falling (each built exit below its entry), no refusal names either;
+ *   - each built drop is inside the down tower's sight (tower.ts TOWER.see): the drop as BUILT, after the roll's tempo (R-165.612);
+ *   - each declares its widest roll inside the down tower's bar (w3.ts W3_TOWER_WIDEST of the 1140 storey, Easy's pads counted);
+ *   - PLANT: both dropped from the pool -> neither is laid and the signature's ground slots read '0 in the pool'.
+ */
+import '../../headlessDom.ts';
+import { readied, readyDraft } from '../../../../tools/engine/draft.ts';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { buildGen2Stage } from '../pipeline.ts';
+import { LISTED } from '../listed.ts';
+import { parseCode } from '../nodeCode.ts';
+import { TYPE_OF_LETTER } from '../nodeAsks.ts';
+import { generateAllLevels } from '../../worldsData.ts';
+import { TOWER } from '../tower.ts';
+import { EASY_LANDING, type ContentType, type SectionTemplate, type WorldKit } from '../types.ts';
+import { STAGE_31, W3_TOWER_WIDEST } from './w3.ts';
+import { W3_31_SIG_CURTAIN } from './w3Sig31Curtain.ts';
+import { W3_31_SIG_POOL } from './w3Sig31Pool.ts';
+
+const CODE = 'A Tg1:#soft Xf1> R Wf1>:#dark@puff R Sg1_<:#dark E';
+const SEEDS = [1, 2];
+const BOTH = ['normal', 'easy'] as const;
+const MINE = [...W3_31_SIG_CURTAIN, ...W3_31_SIG_POOL];
+const IDS = MINE.map((t) => t.id);
+
+/** 3-1's real kit with the toy code as its one graph (its deal the toy code's); `plant` drops box s's two bricks */
+function toyKit(plant = false): WorldKit {
+  const k = LISTED[STAGE_31].kit(), G = k.manifest.graphs!;
+  const deal: Partial<Record<ContentType, number>> = {};
+  for (const t of parseCode(CODE)) {
+    const ty = t.content ? TYPE_OF_LETTER[t.content] : undefined;
+    if (ty) deal[ty] = (deal[ty] ?? 0) + 1;
+  }
+  const drop = new Set(['w3-31-thorn-gaps', ...(plant ? IDS : [])]);
+  return { ...k, manifest: { ...k.manifest, sections: k.manifest.sections.filter((t) => !drop.has(t.id)), graphs: { ...G, list: [{ ...G.list[0], code: CODE }], briefs: { [STAGE_31]: { ...G.briefs[STAGE_31], deal } } } } };
+}
+const config = () => generateAllLevels().find((c) => c.id === STAGE_31 && !c.secret)!;
+type Plat = { x: number; y: number; width: number } & Record<string, unknown>;
+type Built = { platforms: Plat[]; gen2: { errors?: string[]; sections: Array<{ uid: string; template: string; node: string }>; graph: { nodes: Array<{ id: string; job?: string }> } } };
+const rolls = new Map<string, Built>();
+function roll(seed: number, d: (typeof BOTH)[number], plant = false): Built {
+  if (readied !== STAGE_31) readyDraft(STAGE_31);
+  const key = `${plant}:${seed}:${d}`;
+  if (!rolls.has(key)) rolls.set(key, buildGen2Stage({ config: config(), kit: toyKit(plant), seed, difficulty: d }) as unknown as Built);
+  return rolls.get(key)!;
+}
+const sigNode = (st: Built) => st.gen2.graph.nodes.find((n) => n.job === 'signature')?.id ?? 'none';
+/** a built section's pieces, in lay order (the platforms that carry its uid) */
+const piecesOf = (st: Built, uid: string) => st.platforms.filter((p) => Object.values(p).includes(uid));
+
+test("the toy's signature node holds both of box s's falling bricks, and no refusal names either", () => {
+  for (const seed of SEEDS) for (const d of BOTH) {
+    const st = roll(seed, d);
+    const at = st.gen2.sections.filter((s) => s.node === sigNode(st)).map((s) => s.template);
+    for (const id of IDS) assert.ok(at.includes(id), `${d} ${seed}: the signature ${sigNode(st)} holds ${at.join(', ')}, not ${id}`);
+    const named = (st.gen2.errors ?? []).filter((e) => IDS.some((id) => e.includes(id)));
+    assert.deepEqual(named, [], `${d} ${seed}: a refusal names a box s brick`);
+    for (const s of st.gen2.sections.filter((q) => IDS.includes(q.template))) {
+      const ps = piecesOf(st, s.uid);
+      assert.ok(ps.length >= 2 && ps[ps.length - 1].y > ps[0].y, `${d} ${seed}: ${s.template} falls (built ${ps.map((p) => p.y).join(' -> ')})`);
+    }
+  }
+});
+
+test("each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo", () => {
+  for (const seed of SEEDS) for (const d of BOTH) {
+    const st = roll(seed, d);
+    for (const s of st.gen2.sections.filter((q) => IDS.includes(q.template))) {
+      const ps = piecesOf(st, s.uid);
+      for (let i = 1; i < ps.length; i++) {
+        const dy = ps[i].y - ps[i - 1].y;
+        assert.ok(dy <= TOWER.see, `${d} ${seed}: ${s.template} drop ${i} built ${Math.round(dy)} px, past the tower's sight ${TOWER.see} (tempo-scaled dy, R-165.612)`);
+      }
+    }
+  }
+});
+
+/** a brick's widest roll as its template declares it (w3Puff31.test's measure: widest widths and gap bands, Easy's pad on each landing) */
+function declaredWidest(t: SectionTemplate): number {
+  const at = new Map<string, { x: number; w: number }>();
+  for (const pc of t.pieces) {
+    const pl = pc.place;
+    const w = (Array.isArray(pc.w) ? pc.w[1] : pc.w) + (pc.landing && pl.kind !== 'start' ? EASY_LANDING : 0);
+    if (pl.kind === 'start') { at.set(pc.key, { x: 0, w }); continue; }
+    assert.ok(pl.kind === 'jump' && pl.gapPx, `${t.id}: ${pc.key} is a ${pl.kind} with no pixel band`);
+    const a = at.get(pl.after)!;
+    at.set(pc.key, { x: a.x + a.w + pl.gapPx[1], w });
+  }
+  const ps = [...at.values()];
+  return Math.max(...ps.map((p) => p.x + p.w)) - Math.min(...ps.map((p) => p.x));
+}
+
+test("box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+", () => {
+  const bar = Math.floor(W3_TOWER_WIDEST * (TOWER.width - 2 * TOWER.wall));
+  for (const t of MINE) {
+    assert.ok(declaredWidest(t) <= bar, `${t.id} declares ${declaredWidest(t)} px, past the ${bar} px bar`);
+    for (const pc of t.pieces) assert.ok((Array.isArray(pc.w) ? pc.w[0] : pc.w) >= 120, `${t.id}: ${pc.key} under 120 px`);
+  }
+});
+
+test("PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature's ground slots read '0 in the pool'", () => {
+  for (const d of BOTH) {
+    const st = roll(SEEDS[0], d, true);
+    const laid = st.gen2.sections.filter((s) => IDS.includes(s.template));
+    assert.deepEqual(laid, [], `${d}: a dropped brick was laid`);
+    const errs = st.gen2.errors ?? [];
+    assert.ok(errs.some((e) => /signature: asks 'g' \(ground\): no g section left \(0 in the pool/.test(e)), `${d}: no '0 in the pool' at the signature: ${errs.slice(0, 4).join(' | ')}`);
+  }
+});
