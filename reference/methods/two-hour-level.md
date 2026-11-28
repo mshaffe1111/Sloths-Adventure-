@@ -26,6 +26,9 @@ When the line is full, a level leaves SHIP every 2-3 hours of wall time while th
 ## 3. READY TO BUILD: the entry gate (all must be true, each checked by a tool, recorded with its hash)
 - R1 The level's WHOLE node string rolls clean through the real pipeline: 8 seeds x both settings, every beat PROVEN, 0 refusals
   (rule 23, level.md:29; the roll file committed with the hash it rolled on).
+  R1 is read from the pipeline's own refusal list (gen2.errors, the verdict lines), on the REAL stage row (its codeString = the
+  design string), never from 'it did not throw' or a probe config (11-28: box l's probe printed throws only, '15 build' read as
+  clean; the real row then refused 9 of 16 and carried no node string).
 - R2 Every piece it uses is LANDED on the line it builds from (a hash on that branch, not a work branch).
 - R3 Its words (Dot, Pokey, tips) are approved by the story keeper and in the data.
 - R4 Its art is cut, catalogued (inventory, world fit, scale against Pokey) and in the build.
