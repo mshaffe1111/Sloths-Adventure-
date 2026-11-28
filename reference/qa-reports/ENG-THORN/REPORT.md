@@ -23,8 +23,8 @@ Branch t-eng-thorn-wip (safe-keep; NOT frozen, NOT landed). t-eng-w3 5772463958 
    109/109 (fix3.log + t6); **lock Worlds 1+3**, 16 layouts x both, base 3669b690c vs head: 20/20 stages unchanged (640 builds each). The
    lock never hashes drops or verdicts (lockall.ts:17-18), so a direct diff (tools/engine/runs/dropsW1.mts <root> <out>): World 1's drop
    records and verdicts (notJudged less the new name) IDENTICAL, 120 builds (1-1..1-10 x both x layouts 1-6), 1818 drops, 534 heart.
-   Suite shard 1/3 on 2421e97bb: 1579 tests, 1578 pass, 0 fail, 1 todo (shards 2-3 UNRUN). UNFINISHED: full lock, base written, head at
-   5-3+; on the merge e0e51b658: tsc 0, w3Thorns/w3/hurtFloor/verdicts/lureBots/lureLay 87/87 (w3Lure/w3Level/w3Noise UNRUN). Fast gates (236e16776): PASS.
+   Suite shard 1/3 on 2421e97bb: 1579 tests, 1578 pass, 0 fail, 1 todo (shards 2-3 UNRUN). FULL lock (16 x both, 3669b690c vs
+   2421e97bb): 102/102 stages unchanged, exit 0, after handover. On the merge e0e51b658: tsc 0, w3Thorns/w3/hurtFloor/verdicts/lureBots/lureLay 87/87 (w3Lure/w3Level/w3Noise UNRUN). Fast gates (236e16776): PASS.
 ## Architect-level changes (name them to the Architect; the verdict needs both)
 - verdicts.types.ts VerdictName += 'drop.hurt-must-take' (ALL_VERDICTS follows; verdicts.test's count 20 -> 21: a name added, the test
   still reads the union off the file). verdicts.ts Judged11 += descents?: {x, end, y0, y1}[] (optional: every other caller unchanged).
@@ -46,7 +46,7 @@ the toy row (no 3-1 section lays a hurt jump yet), so it cannot be shot as is. U
 1. Stills of the bed at phone size, upright + sideways, Normal thorns + Easy moss: a scratch tree (never committed) adds the toy row to
    3-1's sections (w3Thorns test 4's `toy`, maxPerStage 1), runs shoot.mjs-style: __play('3-1', seed), find platforms pit 'hurt' via
    __engine(), pin Pokey on the lip beside it; print the BUILT setting from the game (D62). Judge; fix LONE_OVERHANG / bed scale or name it.
-2. Whatever of box 2's full lock and suite (item 4 of box 2) is not green-and-finished: re-run it on the frozen head (3 shards).
+2. Suite shards 2-3 and w3Lure/w3Level/w3Noise on the frozen head (the full lock is done: 102/102 on 2421e97bb; re-run it after the merge).
 3. Pre-freeze (D168), FREEZE, hash to the lead, CI tool line + tierBots, land on relay.
 4. (b) the hurt SHELF after (a) lands: piece-level hurt mark (types.ts, approved), bed on the shelf top at Pokey's scale, verdicts (route
    never stands on it; every drop onto its storey has a safe shelf with margin, D46), Easy moss; planted; stills.
