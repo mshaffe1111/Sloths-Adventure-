@@ -3,6 +3,9 @@
 // R1 eight plus Easy 30 (dark 11's roll).
 import '../../../../src/game/headlessDom.ts';
 import { readied, readyDraft } from '../../../../tools/engine/draft.ts';
+// (dark.test.ts:16 and :21 load these before built(); the probe without them read Easy 30 clean where the test is red, box k)
+import '../../../../src/game/realPlay.ts';
+import '../../../../src/game/gen2/worlds/w6Swing.ts';
 import { darkFlags, darkGaps, darkLandings } from '../../../../src/game/gen2/dark.ts';
 import { generateAllLevels } from '../../../../src/game/worldsData.ts';
 import { generateStage, setLayoutVariant } from '../../../../src/game/stageGenerator.ts';
