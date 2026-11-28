@@ -1,0 +1,10 @@
+lockall --layouts 16 --out on 9c01b3cc (the tip, R-165.603 landed) and on b814cd99 (the merge), frozen worktrees, compared per build and part:
+keys equal True 3264 3264
+stages 102 unchanged 94 moved {'3-1': ['zones'], '3-2': ['zones'], '3-3': ['zones'], '3-5': ['zones'], '3-6': ['zones'], '3-7': ['zones'], '3-8': ['zones'], '3-9': ['zones']}
+World 1 + 2 stages 20 all unchanged True
+lockall --check lock-9c01b3cc --intended 3-1,3-2,3-3,3-5,3-6,3-7,3-8,3-9 on b814cd99: 94/102 stages unchanged; the 8 (intended): zones
+probe/zonesNoGlow.mts on those 8 stages, both trees:
+builds 256 256 keys equal True
+stripped equal 256 of 256
+glow zones tip 0 branch 584 builds with glow on branch 208
+=> the lead's ruling (11-28): an INTENDED change; World 1 and World 2 (20 stages) all unchanged.
