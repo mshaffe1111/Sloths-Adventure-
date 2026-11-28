@@ -76,6 +76,8 @@ const isLone = (g: PitGap) => (g as PitGap & { lone?: boolean }).lone === true;
 export const LONE_OVERHANG = 6;
 /** a wall-less bed's moss runs this far past the bed each side, fading out over it (px): the soft floor itself is all full moss */
 export const STRIP_FEATHER = 16;
+/** how far a wall-less bed's moss hangs down the shelf's face under the floor's top (px): within the world's 24 px shelf */
+export const LONE_MOSS_DEPTH = 22;
 
 /** a wall-less floor's thorn bed: the brambles scaled to the floor's width, standing on its top, their feet sunk and faded into it */
 function bakeLone(g: PitGap, long: HTMLImageElement, low: HTMLImageElement): { c: HTMLCanvasElement; ox: number; oy: number } | null {
@@ -103,7 +105,10 @@ const baked = new WeakMap<PitGap, { c: HTMLCanvasElement; ox: number; oy: number
 
 function bakeStrip(g: PitGap, bed: HurtBed, sheet: CanvasImageSource): { c: HTMLCanvasElement; ox: number; oy: number } | null {
   const [fx, fy, fw, fh] = bed.frame!, th = (STRIP_TILE * fh) / fw, lift = (STRIP_TILE * (bed.rest ?? 0)) / fw;
-  const [s0, s1] = isLone(g) ? [g.x0 - STRIP_FEATHER, g.x1 + STRIP_FEATHER] : thornBedSpan(g), ox = Math.floor(s0), W = Math.ceil(s1 - ox) + 2, H = Math.ceil(th) + 2;
+  const [s0, s1] = isLone(g) ? [g.x0 - STRIP_FEATHER, g.x1 + STRIP_FEATHER] : thornBedSpan(g), ox = Math.floor(s0), W = Math.ceil(s1 - ox) + 2;
+  // (a wall-less bed lies on a shelf (pipeline.ts, NO BED FLOATS): its moss hangs over the shelf's face, never below it, where the frame's
+  // stone band showed as a dark smear under the slab, box 4's stills)
+  const H = isLone(g) ? Math.ceil(lift + LONE_MOSS_DEPTH) : Math.ceil(th) + 2;
   if (typeof document === 'undefined' || W <= 0) return null;
   const c = document.createElement('canvas');
   c.width = W;
@@ -123,6 +128,11 @@ function bakeStrip(g: PitGap, bed: HurtBed, sheet: CanvasImageSource): { c: HTML
       k.fillStyle = fade;
       k.fillRect(Math.min(a, b), 0, STRIP_FEATHER, H);
     }
+    const foot = k.createLinearGradient(0, H - 8, 0, H);
+    foot.addColorStop(0, 'rgba(0,0,0,0)');
+    foot.addColorStop(1, 'rgba(0,0,0,1)');
+    k.fillStyle = foot;
+    k.fillRect(0, H - 8, W, 8);
     k.globalCompositeOperation = 'source-over';
   }
   return { c, ox, oy: (g.floor ?? g.top) - lift };

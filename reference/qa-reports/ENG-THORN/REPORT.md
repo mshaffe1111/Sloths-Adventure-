@@ -1,53 +1,44 @@
-# ENG-THORN (R-165.604): box 1 3:04 PM ET, box 2 3:41 PM, box 3 written 4:05 PM Sat 11/28 by `date`; base t-eng-w3 dcccd1641 + ae212a7f0 (3669b690c)
-Branch t-eng-thorn-wip (safe-keep; NOT frozen, NOT landed). t-eng-w3 merged by hash: 5772463958 at e0e51b658 (box 2), e55091bca at 01aca27f (box 3).
-## Box 1 (kept short; full text: git show 3a9ebccda:reference/qa-reports/ENG-THORN/REPORT.md)
-- Painter keyed by art, no world number: src/game/hurtBeds.ts HURT_BEDS {'w1-thorn','w3-thorn','w3-moss'}; protoArt.ts draws it. World 3's
-  row: w3.ts hurtFloor 'w3-thorn' (Normal), hurtLooks.easy 'w3-moss' (Easy, 3-1.md :30). World 1 names no HURT_BEDS row (pitPainter
-  'w1Pits'): its pieces are as they were. Wall-less tower bed (bakeLone). dropsOf: a HURT_BEDS hurts-true bed reads 'hurt-art'.
-- Art: W1's brambles; W3 thorn art W2-14-a/-15-d is the lead's job. Base suite dcccd1641 (lead): 4199, 4196 pass, 0 fail, 3 known todos.
-## Box 2 (full text: git show 42cb40c36:reference/qa-reports/ENG-THORN/REPORT.md)
-- drop.hurt-must-take (verdicts.ts mustTakeVerdicts): a heart drop under a descent off a storey ABOVE its lip (an end within 2 px of the
-  bed's edge is the gap itself) is refused, in judgeRoll (JUDGED stages only) AND folded into the down tower's checks (pipeline.ts tower
-  `falls` -> towerMiss: the 3-1 path; the lead's ruling keeps both). Descents: tower.ts towerDescents. Easy's moss in dropsOf: a
-  HURT_BEDS hurts-false bed in a soft zone reads {putback take-off, 'pit-floor-art'}. Full lock 3669b690c vs 2421e97bb 102/102 unchanged.
-- Architect-level (the lead approved, 11/28): verdicts.types.ts VerdictName += 'drop.hurt-must-take' (verdicts.test count 20 -> 21);
-  verdicts.ts Judged11 += descents?: {x, end, y0, y1}[] (optional: every other caller unchanged).
-## Box 3 (started 3:46 PM by `date`; the lead's rulings on box 2's pushbacks: keep both paths; THE EASY-MOSS LOOP fixed before the freeze)
-1. **The Easy-moss loop, FIXED** (31db2ea4e; src identical to the frozen 4556b267a the runs read): mustTakeVerdicts refuses EVERY drop
-   that sets him back (heart, put-back to the take-off, put-back to the last still ground) under a must-take descent, on both paths
-   (judgeRoll and the tower fold). Why: engine.ts heartFall/soft put-back sends him to softAt, the last still ground = the shelf he walked
-   off, so he fell in again forever. Ground below (`floor`) or a climb-out sets him back nowhere: never refused. The line says which:
-   "the soft floor ... sets him back on the shelf he walked off, a loop". PLANTED RED on 663711e39 (both): w3Thorns test 5 (Easy put-backs
-   to the take-off and the last still ground under the descent: accepted; plus clean twins: ground under a descent, the moss hollow's own
-   lip) and test 6 now Normal + Easy on 3-1's real tower (Easy 1: the planted shelf over x 760..846 accepted). Green: w3Thorns + verdicts +
-   tower 94/94, tsc 0. Not covered (named): a descent with no catch under it at all (towerDescents emits none) and a climb vine's bottom.
-2. **Merged t-eng-w3 e55091bca by hash** (the lead's message): 01aca27f, clean, pushed. **Lock** (base e55091bca vs head 01aca27f, 16 layouts x both, per world, frozen trees): World 1 BYTE-IDENTICAL (320 builds, key sets equal, 0 moved). Before the base moved: base 5772463958 vs 4556b267a, Worlds 1-3
-   byte-identical (960 builds). merged pair, per world: **FULL LOCK 102/102 stages, 3264 builds, all 10 worlds byte-identical, key sets equal, 0 moved** (every run exit 0).
-3. tsc 0 on 01aca27f; knowncheck 0 (docs head). roadmapcheck PASS, timecheck PASS (after unshallow). UNRUN: w3Lure/w3Level/w3Noise (tried on the frozen 01aca27f at the line: over 95 s, cut, no result), the full suite (3 shards), pre-freeze (D168). (a) is NOT frozen.
-## Polish check (box 3)
-Stills (tools/engine/hurtshoot.mjs, new, proven by this run): 3-1 seed 1 + the thorn toy on a frozen scratch tree at 01aca27f, Pokey on
-the lip beside the bed, 844x390 + 390x844, dsf 1. BUILT (printed by the game, D62): Normal bed 'w3-thorn' zone hard; Easy 'w3-moss' zone
-soft; bed x 760..846 y 1275 (86 x 90), lip y 1121. Sheet: reference/qa-reports/ENG-THORN/shots/box3-3-1-thorn-moss-sheet.jpg.
-**FAILS the polish bar, both settings (an art + geometry job, the lead's):** Normal: the brambles are a small tangle (~30 px, a third of
-Pokey's 89.1) FLOATING mid-shaft, no bank, base or hollow walls under or beside them: it reads as a scribble in the air, not a thorn bed
-he must not land in. Easy: the moss is a hard-edged dark rectangle floating in the same spot: reads as a tile, not soft moss. The danger
-(Normal) and the safety (Easy) do not read; the brambles do not sit in the grotto. NOT fixed here (no new art; the bed's wall-less
-geometry is the tower's lay). (a)'s code is right; its LOOK is not ready for Matt.
-## Pushback (box 3)
-1. Box 2's pushback 2 still holds: "must take" is EVERY walk-off end of a down storey (the route record has no leaving end), now on Easy
-   too: stricter, never looser. An Easy move in the lock would be a spare end over a soft pit being refused: trace it per row.
-2. The verdict keeps its approved name 'drop.hurt-must-take' for the soft (moss) case too: no new VerdictName (no Architect change);
-   its line names which ("hurt floor ... costs a heart" / "soft floor ... a loop"). Architect may rename it 'drop.setback-must-take'.
-## Unresolved / NEXT BOX (in order; deadline rule: (a) only, then (b))
-1. Stills (if not judged above): a scratch tree at the head + the toy row (w3.ts `sections: [...W3_DOWN, ...W3_LEVEL, toy]`, the toy as
-   w3Thorns test 4 builds it), frozen; `node tools/engine/hurtshoot.mjs <tree> <out> 3-1`; judge the 4 shots like Matt on a phone.
-2. On the frozen head 01aca27f (or a newer merge): w3Lure/w3Level/w3Noise (UNRUN since box 2) and the full unit suite (3 shards).
-3. Pre-freeze (D168: every test file importing verdicts.ts / tower.ts / pipeline.ts), FREEZE (a), hash to the lead for the shard
-   tails; the CI tool line + tierBots; land on relay. The lead: the dark words and R-165.603 land next: merge t-eng-w3 again by hash.
-4. (b) the hurt SHELF (box 2's packet ruling): planted, stills judged.
-## Lessons applied: D59 (runs past the line named UNRUN, never "it will finish"), D62 (each still prints what the game BUILT: zone soft,
-bed art), D41 (bed vs Pokey's 89.1), D57 (queue read at every push: the lead's t-eng-w3 move read at 4:00 PM, merged at once), D30.
-## Learned: a lock that writes only at its end loses everything at a box line: run it one world per call (each world's file kept as it
-lands; ~1 min a world here, the whole lock ~10 min a tree). And a moved base makes a running lock stale: merge first, then lock.
-## Method update (gates.md, proposed): the lock is run per world (lockall --stages <one world>) with a key-set diff per world, so a box
-line or a base move keeps every finished world. Turnover: engine-core.md at task end (ENG-THORN continues: (b)).
+# ENG-THORN (R-165.604): box 4 (ENG-THORN-d), written 4:33 PM Sat 11/28 by `date`; base t-eng-thorn-wip e8975d4e6 (t-eng-w3 e55091bca merged at 01aca27f)
+**EXACT NEXT STEP (at the line):** (1) when the per-world locks finish, `python3 lockcmp.py` (base e8975d4e vs head 3424799a + the draw files,
+frozen trees; expect 0 moved: no shipped roll lays a wall-less bed on this base; 3-1 seed 1's own roll lays none). (2) Pre-freeze (D168) on
+the frozen head: every test file importing pipeline/verdicts/tower/hurtBeds/protoArt/w1Pits/w3 (139+, i.e. the suite: 3 shards). (3) FREEZE
+(a) (chattr; one hash) -> '@parent'; land on the lead's relay (merge t-eng-w3's then-tip by hash, re-check, ff, ls-remote equal). (4) (b).
+Box 1-3 detail: `git show e8975d4e6:reference/qa-reports/ENG-THORN/REPORT.md`.
+## Box 4 done-items
+1. **NO BED FLOATS (engine, general, rule 22).** pipeline.ts hurt branch: a hurt floor no bank reaches (`banksAt` empty: a tower's, lips are
+   24 px shelves) in a world with no pit painter is laid as the world's OWN shelf (mk 'branch': the shelf its painted layer draws, World 3's
+   W3_ART.shelf w3#branch, 24 px vs Pokey 89.1) plus a bare shelf HURT_BASE_LIP = 40 px each side at its top (laid only where nothing solid
+   stands). Walled hollows and World 1 (pitPainter) are laid exactly as before. (b)'s hurt shelf is this shape: a shelf with a bed on it.
+   **The check** (w3Thorns.test.ts "NO BED FLOATS"): under every laid hurt bed of a world with no pit painter, painted solid pieces whose top
+   is within 2 px of the bed's bottom cover from 40 px left to 40 px right of it, no hole; >= 6 beds seen. **Plant:** drop the base
+   (`shelf = false`) -> RED "normal 1: the w3-thorn bed x 760..846 y 1275 floats: painted shelf under it from nothing to 720 (want
+   720..886); pieces at its top: [[760,86,90,"moss_stone",false]]". On e8975d4e itself: RED (no HURT_BASE_LIP). Green on the fix.
+2. **THE MOSS** (w3#mossStrip at 2x, shots/box4 sheet): the frame is clean painted moss; the hard edges were the CROP: the bake's canvas cut
+   the tiles straight at the bed's ends, and its stone band hung below. Fixed in hurtBeds.ts bakeStrip, wall-less beds only: the moss runs
+   STRIP_FEATHER 16 px past each end and fades out there (full over the soft floor), hangs LONE_MOSS_DEPTH 22 px down the shelf face (never
+   below it), bottom 8 px faded. No Hugging Face job needed. protoArt.ts: drawHurtBeds now runs after the shelves (drawn before them, the
+   moss hid behind the slab: a plain shelf that sets him back; World 1 names no art there, nothing drawn for it).
+3. Thorn art: W1's brambles, unchanged (World 3 thorn cut stays the lead's art job).
+5. **Runs (counts lines):** w3Thorns + verdicts + tower on the lay fix: 96/96 pass, 0 fail. Base e8975d4e, each alone: w3Lure 6/6,
+   w3Level 7/7 (pre-edit), w3Noise 12/12 (its start straddled the edit: re-run on the frozen head). Frozen head (3424799a + draw files),
+   each alone: w3Lure 6/6; w3Level, w3Noise, w3Thorns: see the line below when they finish. tsc 0. generalitycheck PASS (26 literals, 26 known).
+## Polish check (box 4; tools/engine/hurtshoot.mjs, now `[port] [dsf]`, shot at dsf 2 on a frozen scratch tree = head + the toy row)
+BUILT (printed by the game, D62): Normal 'w3-thorn' zone hard, Easy 'w3-moss' zone soft; bed x 760..846 y 1275, now h 24 (a shelf).
+Sheet: reference/qa-reports/ENG-THORN/shots/box4-3-1-shelf-sheet.jpg (Normal land | Easy land / Normal port | Easy port).
+- Normal sideways / upright: PASS on the float: the brambles stand on a World 3 stone shelf, feet fading into its top, a bare lip each
+  side; reads as thorns growing on a ledge. Named, not fixed: the bramble is small (~35 px vs Pokey 89.1: bakeLone sizes it to an 86 px
+  bed); the base is three slabs whose joins show, as the tower's own rows do.
+- Easy sideways / upright: PASS on box and float: a soft-edged moss pad lying on the same shelf, no hard sides, no smear under it.
+  Named: it reads only a shade apart from the shelves' own mossy tops; whether Easy's soft floor must read more distinctly is the lead's call.
+- Toy geometry (fixture only, not 3-1's roll): its bed lies under the continuous storey above (760..912 at y 1121), so no fall reaches it.
+## Pushback
+1. 3-1's own roll (this base, seed 1, both settings) lays NO hurt bed; the stills are the toy. The beat-4 thorns are on the level's branch.
+2. The lips are real ground (safe beside the bed): the look and the collision agree. A lip that cannot be laid is named by the check.
+## Unresolved
+Lock per world (running past the line), pre-freeze (D168), FREEZE (a), landing, (b): all NOT done (see EXACT NEXT STEP). One-walled hollows
+in a world with no pit painter: not covered by the check (no roll lays one).
+## Lessons applied: D40 (the base built first, (b) reuses it), D59 (runs past the line named, waited for before stop), D168 (named, not run),
+D170 (no shipped stage expected to move; the lock proves it), rule 22 (engine only, no level data), rule 29, D62, D41, D57 (queue read at push).
+## Learned: a draw that lays art "on" a piece must run after that piece's painter; a still at 2x of the bed alone (crop) shows it at once.
+## Method update (level.md / STAGE-RULES §4, proposed): "every hurt bed sits on solid painted ground its whole width plus a lip" as a rule
+with w3Thorns' check as its gate; hurtshoot.mjs at dsf 2 for the judging look. Turnover: engine-core.md at task end (ENG-THORN continues).

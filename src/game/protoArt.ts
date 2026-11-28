@@ -1765,8 +1765,6 @@ export function drawProtoScene(
     else drawGround(ctx, platforms, banks, view);
   }
   if (stageWorld === 1 && !bough) drawW1Pits(ctx, platforms, view, 'over', drawChaseBroken);
-  // (a hollow whose piece names its hurt floor's art, in a world with no pit painter of its own: its thorn bed or moss, hurtBeds.ts)
-  drawHurtBeds(ctx, platforms, view);
   afterGround?.();
   // the climb trunks: the painted kapok trunk with its vine, stacked from the ground up to the branch it reaches
   const tf = frameOf('trunk').f;
@@ -1892,6 +1890,10 @@ export function drawProtoScene(
     if (!vis(p) || !p.push || p.art) continue; // (a pushed boulder is World 4's to paint: w4Play.ts)
     drawLogArt(ctx, p, t - (st.movedAt.get(p.id) ?? -9) < 0.2);
   }
+  // (a hollow whose piece names its hurt floor's art, in a world with no pit painter of its own: its thorn bed or moss, hurtBeds.ts. Drawn
+  // after the shelves: a wall-less bed's piece IS the world's shelf (pipeline.ts, NO BED FLOATS), and drawn under it Easy's moss hid behind
+  // the slab, a plain shelf that sets him back (ENG-THORN box 4's stills). World 1's hollows name no art here: nothing drawn for them)
+  drawHurtBeds(ctx, platforms, view);
   void trees;
   return true;
 }
