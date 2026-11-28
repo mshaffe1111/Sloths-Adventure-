@@ -36,7 +36,7 @@ NEXT, in order: 1. read t-kit-w3a-late (the late counts); merge t-eng-w3 4c7712a
  LANDED, contains 9c01b3cc) BY HASH; tsc; dark.test + darkBots on it: traced counts to the lead (each red: its assert + expected value). 2. the time-model fix's hash (the lead): merge BY HASH; probe/slots.mts (S laid per roll) + R1 + both toys.
  3. dyPx (R-165.612): declare drops as dyPx; puffc + both toys (easy 2 / seed 1 lit is the bar). 4. hurt on X's, C's and sig-thorn's gaps
  in the commit that merges 604 (a). 5. stills once a roll builds (rule 29).
-PUSHBACK: the length ruling (row length for S's swell): disproved with the code (above); the lead ACCEPTED it, 6:2x PM.
+PUSHBACK: the length ruling (row length for S's swell): disproved with the code (above); the lead ACCEPTED it (its message queued 6:23 PM ET, by `date -d`).
 SUGGESTIONS (ready packets, outside my walls): (a) probe/puffc.mts LIT per zone (the combine's own zone, by its section's span), not
  any zone: a stage with two puff bricks reads lit when C is not. (b) s's w3Sig31.test.ts plant: drop all four signature bricks.
  (c) w3Tower's width gate (w3Tower.test.ts:23/63) to read 3-1's ground and signature bricks too (all hand-counted today).
