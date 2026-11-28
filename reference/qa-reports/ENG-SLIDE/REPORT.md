@@ -78,7 +78,7 @@ No screen, art or engine code changed (a bot and a test). Nothing to shoot.
   25; each +1, counted from the diff file). The rises are the run's draws moving (a bot change moves every later draw), not a dark crossing: none adds an unlit.
 - the whole darkBots.test.ts and firsttimer.test.ts on 9ba461fc5: **darkBots 33/33, firsttimer 11/11**, exit 0
   (`proof/darkBots-whole-fix.txt`, `proof/firsttimer-whole-fix.txt`).
-- the dark-reading importers (dark.test, sporeBots, rootBots): running. Every other importer of firsttimer.ts / castBots.ts plays a
+- the dark-reading importers (dark.test, sporeBots, rootBots) on 9ba461fc5: 30/30, exit 0. Every other importer of firsttimer.ts / castBots.ts plays a
   stage with no lit dark (glowRims empty: glowWait returns before the air stop); the 6 shards run them all.
 - fast gates on 47da86446: tsc 0, timecheck PASS, roadmapcheck PASS, knowncheck PASS, generalitycheck PASS.
 
