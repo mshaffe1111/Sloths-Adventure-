@@ -1,5 +1,15 @@
 # LANDER-d: land R-165.603 329b1672 on t-eng-w3 47b7953e (merge by hash, its D168 set + the CI 'rolled' line, fast-forward)
 
+## UPDATE (stamped Sat 11-28 5:30 PM ET): t-eng-w3 NOT moved. Two things changed since the line below
+- Shards 00 and 02 were STOPPED by my background-tool default limit (30 min; my miss: four lines on 4 cores, load ~14, and no long
+  timeout set). Partial, 0 new reds: shard 00 294 tests reported, 0 fail; shard 02 256 reported, 1 fail = R-165.576 only
+  (evidence/land-run-0{0,2}-killed30m.txt.gz). Both re-started 5:30 PM ET, two runners only, 2-hour limit.
+- The rolled line ended: tierBots.test.ts "# tests 9 # pass 9 # fail 0 # cancelled 0 # todo 0" EXIT 0; npm install playwright@1.63.0
+  EXIT 0; buildcheck FAIL under that load: "normal: p50 71 ms, p95 189 ms, max 208 ms (30 builds, CPU x4) OVER 150 ms" (easy p95 92 ms).
+  A timing gate: re-run ALONE on 9c01b3cc once both shards end; red alone -> alone on /home/user/wt-329b and /home/user/wt-47b7, no push.
+- R-165.576 alone: red on 329b1672 and on 47b7953e ("# tests 2 # pass 1 # fail 1", support.test.ts:42; evidence/support-alone-*.txt):
+  inherited.
+
 ## EXACT NEXT STEP (stamped Sat 11-28 5:22 PM ET by `TZ=America/New_York date`; box line 5:25 PM ET)
 1. Merge DONE: t-eng-dark603-land = 9c01b3ccdee09b9f72f49bb06982badb0133882c (parents 329b1672 + 47b7953e, `git merge --no-ff` by hash,
    clean; spore.ts auto-merged); safe-keep pushed, ls-remote equal. t-eng-w3 NOT moved (still 47b7953e at 5:00 PM ET).

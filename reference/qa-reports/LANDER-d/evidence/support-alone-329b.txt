@@ -1,0 +1,9 @@
+== 329b 329b16729c2361fa3d7870d1e62187d9c1dae59f
+ok 1 - every engine-built stage stands up: 16 layouts, Normal and Easy
+not ok 2 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+    TestContext.<anonymous> (/home/user/wt-329b/src/game/mixer/support.test.ts:42:10)
+# tests 2
+# pass 1
+# fail 1
+# todo 0
+EXIT 1

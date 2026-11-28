@@ -1,0 +1,9 @@
+== 47b7 47b7953e4fddef91c9c3d488fe4febaf36d6df51
+ok 1 - every engine-built stage stands up: 16 layouts, Normal and Easy
+not ok 2 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+    TestContext.<anonymous> (/home/user/wt-47b7/src/game/mixer/support.test.ts:42:10)
+# tests 2
+# pass 1
+# fail 1
+# todo 0
+EXIT 1
