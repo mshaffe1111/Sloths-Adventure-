@@ -1,7 +1,18 @@
 # ENG-FLAGFB: lane B box 5, R-165.617 (the tower flag placer falls back inside its own check's window). Opus 5.5 xhigh. Branch t-eng-flagfb.
 
-## EXACT NEXT STEP
-(written at the line; see the stamp below)
+## EXACT NEXT STEP (written Sat 11/28 06:58 PM ET by `TZ=America/New_York date`; t-eng-w3 68bd86b2 by ls-remote)
+NOT YET FROZEN, only for want of the runs below; no red seen. Code head 803ddd42 = t-eng-w3 68bd86b2 (the glow marker, LANDED) merged by
+hash into the fix 7bb24d09; vs 68bd86b2 it changes ONLY src/game/gen2/tower.ts + tower.test.ts (one doc conflict, engine-core.md, both
+sections kept). On 803ddd42: tsc 0; the toy green (pass 1 fail 0). The proofs on 4c7712a9 (below, "Counts") are done and hold.
+RUNNING on 803ddd42 (started inside the box; counts go to t-eng-flagfb-late, never here):
+(a) 3-1's real row on the REAL merged code (no scratch marker): t-kit-w3a c21d2c28 + 68bd86b2 = c6cbf584 (before) and + 803ddd42 =
+59240897 (after), r1count FAMILIES=1, 16 rolls; bar: 'none before the hard node n11' 0 after, every other family equal before/after.
+(b) the lock: lockall --layouts 16 --out on 68bd86b2 and on 803ddd42; bar 102/102 unchanged (lockdiff.py); any tower that moves (1-4)
+-> castBots 1-40 vs main (D170) before FREEZE.
+(c) the D168 set (d168.txt, 614 files reaching tower.ts) in 3 shards; any red run ALONE on a worktree of 68bd86b2: inherited or mine,
+with its file:line. (d) the CI tool line (gates.yml:157, CI=1 FORCE_COLOR=1 pipefail).
+On all green: FREEZE = 803ddd42 -> '@parent'; then land: merge the then-tip by hash, re-check (tsc, the toy, lock if the tip moved
+src), ff t-eng-w3, ls-remote equal.
 
 ## Done-items
 1. RED TOY FIRST (tower.test.ts `towerFlags falls back inside its own check's window`, cases a-d; zigzag(12), RULE of :578).
@@ -50,7 +61,9 @@ red run is the base placer's code path, byte-for-byte, plus that one export line
   planted, the lock, castBots. Engine, xhigh, 1 box.
 
 ## Unresolved
-(at the line)
+- The merged-head runs (a)-(d) above: running at the line, counts to t-eng-flagfb-late.
+- R-165.617's run-placer twin (Suggestions): not done, outside the ruling.
+- 3-1 still refuses 16/16 on KIT-W3a's own families (pool short n13 'g', ask n9/n12): the kit's, not the placer's.
 
 ## Method update
 - A toy for a placer must defeat the OTHER passes too: my first toy (one hard node) was green on the base because the span pass's
