@@ -62,7 +62,10 @@ No screen, art or engine code changed (a bot and a test). Nothing to shoot.
 ## Box 1's runs (started inside the box on 9ba461fc5; the base on a worktree at 4f49571e0)
 - castBots draft 3-1 (`GEN2_DRAFT=3-1 ... --stage 3-1 --seeds 1-40 --bots child,middle --setting both --par 2 --rows`): base and fix
   running; recorded here with every moved row when they finish.
-- the whole darkBots.test.ts and firsttimer.test.ts: running.
+- the whole darkBots.test.ts and firsttimer.test.ts on 9ba461fc5: **darkBots 33/33, firsttimer 11/11**, exit 0
+  (`proof/darkBots-whole-fix.txt`, `proof/firsttimer-whole-fix.txt`).
+- the dark-reading importers (dark.test, sporeBots, rootBots): running. Every other importer of firsttimer.ts / castBots.ts plays a
+  stage with no lit dark (glowRims empty: glowWait returns before the air stop); the 6 shards run them all.
 - fast gates on 47da86446: tsc 0, timecheck PASS, roadmapcheck PASS, knowncheck PASS, generalitycheck PASS.
 
 ## Unresolved (box 1)
