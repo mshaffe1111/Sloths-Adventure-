@@ -5,13 +5,13 @@ LANDING (step 1): WAITS on the lead's t-eng-w3 tip (lure + tower A); then merge 
 the files either side changed and their importers, ff t-eng-w3, ls-remote equal, hash to '@parent'
 (box5/tr/land.sh <tip> <outdir> does merge..shards; its merge and set steps were dry-run here, the script whole is NOT yet run). R-165.603 (step 2): every trace done
 (below); verd.mts real + toy 0 touching pairs, 0 red; FREEZE = 329b1672 (sent to the
-lead for tails), land on relay after the dark words (re-run the D168 set vs that landing head). Then R-165.597: castBots 3-1 seeds 41-80, Easy, child/middle/expert, on frozen ddda74df (GEN2_DRAFT=3-1, --rows) RUNNING at
-hand-over: UNRUN unless its rows are in box5/; re-run it and read the rows' dark.unlit for a live case.
+lead for tails), land on relay after the dark words (re-run the D168 set vs that landing head). Then R-165.597: no live case in seeds 1-80 on the 603 head: plant it on box 3's traced
+geometry (a toy) so it is RED on the 603 head; R-165.601 from the 3 give-up rims.
 ## Done-items (box 5)
 - D168 set of R-165.603 vs f6c18672 (box5/tr/importers603.mjs on 329b1672: dark, darkBots, rootLay, rootRow, sporeBots, w3HazardAsks;
   + darkHarness): rootLay/rootRow/sporeBots/w3HazardAsks on frozen ddda74df 19/19, 0 fail, EXIT 0 (box5/d603-imp-ddda74df.txt) + box 4's
   58/58 = 77/77. 329b1672 = ddda74df + 3 comment lines (git diff -w). tsc EXIT 0, generalitycheck PASS (68 files, 26 known) on frozen
-  329b1672 (box5/tsc-*, gen-*). Lock 102/102 (box 4, src unchanged since).
+  329b1672 (box5/tsc-*, gen-*). Lock 102/102 (box 4 on 355e520b; 355e520b..329b1672 non-test src = 2 comment lines, git diff).
 - Rule 28, the 6 new one-rescue fails, both trees, castRun's call (cap 1200, dotSetting; box5/tr6-*, tr7-*, cmp6.txt), one line each:
   child E 32: parts 12.5 s (draft stops x 232 y 1210 to wake a light); rescue 152.8 s x 869 y 7013, in a dip 281 deep; base crossed it 115 s.
   child E 33: parts 47 s (x 299 y 2530); rescue 110.9 s x 148 y 6228, the way on 117 px down, 20 s; base crossed it at 109 s in 1 s.
@@ -32,9 +32,11 @@ hand-over: UNRUN unless its rows are in box5/; re-run it and read the rows' dark
 - Found (an R-165.601 lead, not a 603 red): the 603 x40 has 2 of 360 rows with a glow give-up (base 0 of 200): child Easy 23 (rim x 876,
   y 5509, 123.7 s; PASSES) and child Easy 24 (rim x 208, y 9805, 249.7 s; its one rescue is at x ~474 y 3066 at 71 s, the SAME spot base
   is rescued at 45 s: box5/tr8-*). Both rims lie in darks identical on both trees (lights-*: same box, lights, sleep flags): old ground,
-  reached by a changed route; no unlit crossing. R-165.601's plant can start from these two rims.
+  reached by a changed route; no unlit crossing. darkRims gives each rim a light laid AWAKE that his stop reaches, on both trees
+  (box5/gaverim.txt): the give-up comes from the bot's own rim list (glowRimsOf, run-off rims?), NOT proven: R-165.601's trace starts there.
 - R-165.597 re-find: the 603 x40 has 0 unlit rows of 360 (rows-fix-355e520b): no live case in 3-1 x40 on the 603 head; the plant must
-  come from box 3's traced geometry (middle Easy 13 on f6c18672: double from x 278 toward the rim at x 70, y 3975) or seeds past 40.
+  come from box 3's traced geometry (middle Easy 13 on f6c18672: double from x 278 toward the rim at x 70, y 3975). Seeds 41-80 Easy
+  (child, middle; expert has no Easy) on frozen ddda74df: 80 rows, shrine 80/80, 0 unlit, 1 give-up (child E 57, rim x 210 y 9244) (box5/cast597-*).
 - Landing set sized on a DRY merge of today's t-eng-w3 tip 5772463 into a3abcf27 (clean; aborted, nothing pushed): 27 src/tools files
   changed either side, 249 test files that are or import one (box5/land-set-5772463.txt): a heavy run (3 shards), redo on the sent tip.
 ## Learned (box 5): sort rule 28's classes by the rescue SPOT first: build both trees there (darks, lights, sleep flags, pieces) and read

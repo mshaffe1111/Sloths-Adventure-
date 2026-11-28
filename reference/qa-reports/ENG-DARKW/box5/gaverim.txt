@@ -1,0 +1,4 @@
+d603f easy 23 rim x 876 y 5509 dir -1 land 822,5683 onto 786-988@5683 light 755,5716 AWAKE reached from stops 886:true 916:true 956:true
+d603f easy 24 rim x 208 y 9805 dir 1 land 262,9983 onto 126-376@9983 light 262,9893 AWAKE reached from stops 198:true 168:true 128:true
+base easy 23 rim x 876 y 5509 dir -1 land 822,5683 onto 786-988@5683 light 755,5716 AWAKE reached from stops 886:true 916:true 956:true
+base easy 24 rim x 208 y 9805 dir 1 land 262,9983 onto 126-376@9983 light 262,9893 AWAKE reached from stops 198:true 168:true 128:true
