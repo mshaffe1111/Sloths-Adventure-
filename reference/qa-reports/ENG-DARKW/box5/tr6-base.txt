@@ -1,0 +1,7 @@
+base child easy 32: end shrine t 198.1 rescues 0 | 151.7s x728 y10342 dur16.8 in a dip 287 px deep, the way on is 207 px down | jumps 
+base child easy 33: end shrine t 212.2 rescues 0 |  | jumps 
+base child normal 13: end shrine t 227.7 rescues 0 | 20.4s x596 y1714 dur13 in a dip 146 px deep ; 61.1s x674 y3351 dur12.4 in a dip 217 px deep, a drop of 210 px ahead, the way on is 210 px down ; 127.2s x622 y6577 dur12 in a dip 217 px deep, the way on is 185 px down | jumps 
+base expert normal 13: end shrine t 126.9 rescues 0 | 42.6s x972 y4556 dur8.7 in a dip 115 px deep | jumps 
+base expert normal 18: end shrine t 142.5 rescues 0 |  | jumps 
+base middle easy 28: end shrine t 190.7 rescues 0 | 78.4s x1141 y6114 dur19.6 in a dip 174 px deep, the way on is 94 px down ; 142.2s x401 y9925 dur13.3 in a dip 287 px deep, the way on is 196 px down | jumps 
+EXIT 0

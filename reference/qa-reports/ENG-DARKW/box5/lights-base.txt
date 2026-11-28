@@ -1,0 +1,19 @@
+base 32,easy,869,7013: 13 darks; over the point [x 340-1132 y 6149-6992 7 lights] [x 236-1032 y 7044-7879 9 lights]
+   lights near: 
+   lights near: 476,7210 r190 AWAKE | 674,7210 r190 AWAKE | 866,7274 r190 asleep | 755,7387 r190 asleep | 1086,7387 r190 asleep
+   pieces near: 
+base 33,easy,148,6228: 11 darks; over the point [x 55-852 y 6259-7150 11 lights]
+   lights near: 236,6489 r190 asleep | 376,6495 r190 asleep | 456,6495 r190 asleep | 299,6635 r190 asleep
+   pieces near: 
+base 13,normal,1055,3694: 12 darks; over the point [x 338-1063 y 3095-3954 5 lights]
+   lights near: 883,3604 r190 asleep
+   pieces near: 
+base 13,normal,197,9273: 12 darks; over the point [x 24-749 y 8426-9252 3 lights] [x 79-769 y 9304-10142 8 lights]
+   lights near: 209,8902 r190 asleep
+   lights near: 432,9470 r190 AWAKE | 334,9679 r190 asleep
+   pieces near: 
+base 18,normal,230,4914: 11 darks; over the point 
+   pieces near: 
+base 28,easy,1135,6114: 12 darks; over the point [x 455-1244 y 6145-6970 6 lights]
+   lights near: 879,6311 r190 AWAKE | 940,6510 r190 asleep
+   pieces near: 
