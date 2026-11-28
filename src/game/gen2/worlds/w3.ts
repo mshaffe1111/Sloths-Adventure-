@@ -33,6 +33,9 @@ import { TYPE_OF_LETTER, type HazardDef, type HazardLay } from '../nodeAsks.ts';
 import { parseCode } from '../nodeCode.ts';
 import type { ContentType, CreatureDef, GraphBrief, NodeJob, SectionPiece, SectionTemplate, Socket, WorldKit, WorldManifest } from '../types.ts';
 import { W1_KIT } from './w1.ts';
+import { W3_31_PUFF } from './w3Puff31.ts';
+import { W3_31_SIG_CURTAIN } from './w3Sig31Curtain.ts';
+import { W3_31_SIG_POOL } from './w3Sig31Pool.ts';
 
 /** World 3's ground: the floor line (the bottom of the way down), a ledge's depth and how deep a soft fall's bed lies */
 export const W3_GROUND = { y: G, bankH: 90, pitDepth: 130 } as const;
@@ -708,5 +711,5 @@ export function kitLib31(): WorldKit {
   //  (w1Arc16.ts, w1Arc17.ts, w1Arc19.ts): every content node one section, its teach the one teach brick (2-5 'one-stone', 1-6
   //  'w1-16-first-liana', each jobs ['teach'] once a stage). w3Row31.test holds n2 to one section, the teach brick)
   // (sections: 3-1's own ground bricks, W3_31_GROUND, join its pool here and in no other kit, so 3-2/3-3's rolls never move)
-  return { ...k, manifest: { ...M, sections: [...M.sections, ...W3_31_GROUND], graphs: { chunkSeconds: 60, list: [{ id: 'w3-31-arc', archetype: 'sprint', code: ARC_31 }], briefs: { [STAGE_31]: BRIEF_31 } } } };
+  return { ...k, manifest: { ...M, sections: [...M.sections, ...W3_31_GROUND, ...W3_31_PUFF, ...W3_31_SIG_CURTAIN, ...W3_31_SIG_POOL], graphs: { chunkSeconds: 60, list: [{ id: 'w3-31-arc', archetype: 'sprint', code: ARC_31 }], briefs: { [STAGE_31]: BRIEF_31 } } } };
 }

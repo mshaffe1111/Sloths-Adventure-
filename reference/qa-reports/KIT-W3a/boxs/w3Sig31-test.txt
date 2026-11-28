@@ -1,0 +1,78 @@
+TAP version 13
+# BUILT normal 1 w3-31-sig-curtain-drop: 976-1186 y3257 | 724-966 y3635; drops 378
+# BUILT normal 1 w3-31-sig-pool-drop: 24-220 y3982 | 231-443 y4263 | 452-783 y4583; drops 281, 320
+# BUILT easy 1 w3-31-sig-curtain-drop: 384-594 y3191 | 84-374 y3569; drops 378
+# Subtest: the toy's signature node holds both of box s's falling bricks, and no refusal names either
+not ok 1 - the toy's signature node holds both of box s's falling bricks, and no refusal names either
+  ---
+  duration_ms: 92162.317284
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:70:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    w3-31-sig-pool-drop: 3 runs of 3 consecutive stepping-down moss_stone pieces in its span 38-893 (of 11)
+    
+    3 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    piecesOf (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:66:10)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:78:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+not ok 2 - each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 1.148162
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:84:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    w3-31-sig-pool-drop: 3 runs of 3 consecutive stepping-down moss_stone pieces in its span 38-893 (of 11)
+    
+    3 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    piecesOf (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:66:10)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:89:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 3 - box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.436645
+  type: 'test'
+  ...
+# Subtest: PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature's ground slots read 'no g section in the pool'
+ok 4 - PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature's ground slots read 'no g section in the pool'
+  ---
+  duration_ms: 75639.656096
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 2
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 168310.29999
+EXIT 1
