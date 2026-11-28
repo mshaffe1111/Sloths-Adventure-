@@ -39,8 +39,9 @@ export const section: SectionTemplate = {
   zones: [{ kind: 'spore', on: 'floor', ...PATCH, span: [0.1, 0.4] }],
   entry: { piece: 'floor', kind: 'ground' }, exit: { piece: 'floor', kind: 'ground' }, exitDy: 0,
 };
-export const kitOf = (): WorldKit => {
-  const k = realKit();
+/** the toy's kit on a World 3 draft row (default the toy's own, DRAFT; another row must be readied first, tools/engine/draft.ts) */
+export const kitOf = (row: string = DRAFT): WorldKit => {
+  const k = LISTED[row].kit();
   const ocelot: CreatureDef = { ...W3_OCELOT, threat: TOY_THREAT };
   return {
     ...k,

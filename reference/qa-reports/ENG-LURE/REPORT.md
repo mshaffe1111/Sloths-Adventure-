@@ -14,11 +14,18 @@ Base: `git fetch origin t-eng-lure-wip-c t-eng-w3 && git checkout -B t-eng-lure-
    first line), and above all one that also has node asks (the order). The lock decides: run it in box 4 (step 2) and trace each row.
    Dialled nodes SHORT of their dial (NOT ours; for the kit lane, R-165.593; the test prints them each run): X `Xl1&>:&ocelot*2`
    laid 1 on seeds 1, 2, 3 Normal; S `Sl1&<:&ocelot*3` laid 2 on seeds 2 and 3, Normal AND Easy.
-1b. THE SPORE SPAN FLIP (granted to us by the lead: "the call is your piece, its mirror fault is yours to fix for the whole game"):
-   pipeline.ts:3072 `sporeZoneOn(shelf, z.span && mirrored !== leftward ? { ...z, span: [1 - z.span[1], 1 - z.span[0]] } : z, srng)`.
-   PLANTED RED FIRST: 3-1's draft (a down tower) with lureHarness's kitOf() (DRAFT swapped to '3-1' for that test only), seed 1 Normal
-   lays the toy leftward: assert the cloud covers the patch (zone x0 <= patch.x <= x1) and the ocelot stands; RED today (patch 956,
-   cloud 356-656, no ocelot), green after. Put it in the new lureBots.test.ts or a gen2 toy file (both are ours).
+1b. THE SPORE SPAN FLIP: GREEN in box 3 (granted: ours, whole game), NOT yet gated. pipeline.ts:3072 now lays
+   `z.span && mirrored !== leftward ? { ...z, span: [1 - z.span[1], 1 - z.span[0]] } : z`. Planted RED first: the new
+   src/game/gen2/lureBots.test.ts "the spore span flips with its section" (3-1's tower, seeds 1-3, lureHarness kitOf('3-1'); asserts the
+   cloud covers the patch and at least one roll is flipped): RED 'seed 1: the patch at 956 is off its cloud 356-656'; after: 1/1, and
+   w3Lure 6/6 (7/7 together, 11 s). tsc 0, generalitycheck PASS. No listed stage lays a spore `span` (opt-in, the toy only), so this
+   can move no listed stage; the lock decides.
+   NEXT (box 4): (i) pre-freeze (D168): tsc; generalitycheck; the WHOLE test file of every source changed vs t-eng-w3's tip
+   (`git diff --name-only <tip> HEAD -- src tools`) plus every test file importing pipeline.ts, lureHarness.ts (heavy: split it, two
+   heavy runs at most). (ii) the lock: base = t-eng-w3's tip (`--layouts 16 --out base.json`), `--check base.json` on the candidate,
+   key-set diff; EXPECT moves on purge/gauntlet stages whose budget fights for its goal (the top-up order and need); trace each row
+   (rule 28), castBots on every SHIPPED one that moves, against MAIN (D170, D132), and seedlist --check on each moved listed stage.
+   (iii) then the bot skills (box 2's step 1) in lureBots.test.ts beside the span toy, the stills, the gates, the landing.
 2. Then box 2's steps 1-4 below (the bot skills on the lure toy, the stills harness, castBots if the lock moves a listed stage, the
    gates, landing). The toy is now on 3-2's LEVEL row (below), so the bot toys and the stills harness build 3-2's draft, not 3-1's.
 
@@ -33,7 +40,7 @@ Base: `git fetch origin t-eng-lure-wip-c t-eng-w3 && git checkout -B t-eng-lure-
 - The lead's ruling (a), 280a28a3: lureHarness.ts DRAFT '3-2' (a level row, as w3Noise's call toy, R-165.564), search capped at
   SEARCH = 20 seeds, a miss remembered and rethrown at once; w3Lure.test.ts's header names 3-2. w3Lure 6/6 in 4.1 s. tsc 0,
   generalitycheck PASS 26/26.
-- The count rule: planted RED 10908732, the fix e0c0c710, GREEN 2/2 (above).
+- The count rule: planted RED 10908732, the fix e0c0c710, GREEN 2/2. The span flip: RED then GREEN 1/1, w3Lure 6/6 (above).
 
 ## The lead's rulings (box 3)
 - Toy onto a level row (done). Both asks GRANTED: pipeline.ts:3072 (the span flip, ours, whole game) and fillSockets' top-up move

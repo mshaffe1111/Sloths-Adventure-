@@ -3069,7 +3069,9 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
         } else if (z.kind === 'spore') {
           // (World 3's puff on its piece: gen2/spore.ts, on zones.ts SPORE's beat)
           const shelf = pieceOf(z.on);
-          zones.push(sporeZoneOn(shelf, z, srng));
+          // (a span is a share of its piece: it flips with the section as its sockets and patch bounds do (above), or the cloud lands on
+          //  the far side of its patch on a mirrored or leftward lay, ENG-LURE-c)
+          zones.push(sporeZoneOn(shelf, z.span && mirrored !== leftward ? { ...z, span: [1 - z.span[1], 1 - z.span[0]] } : z, srng));
           placed.beats.push({ x: shelf.x, letter: 'S' });
         } else if (z.kind === 'wind') {
           // (the gap before `on`: from the piece it is laid after to `on` itself, a pad over each lip as the old generator's gusts)
