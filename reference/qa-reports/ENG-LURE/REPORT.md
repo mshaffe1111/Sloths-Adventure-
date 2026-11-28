@@ -1,9 +1,12 @@
 # ENG-LURE (R-165.502 + R-165.527): REPORT, box 2 (hand-over, written Sat 11/28 12:25 PM ET)
 
 ## EXACT NEXT STEP (box 3 starts here)
-Worktree: `git fetch origin t-eng-lure-wip t-eng-w3 && git checkout -B t-eng-lure-wip origin/t-eng-lure-wip` (8991070b3 or later; t-eng-w3
-merged in at f7e76b765 by hash). `npm ci --legacy-peer-deps` as a tracked background task. First `git ls-remote origin t-eng-w3`: if it moved
-past f7e76b765 (the tower guarantee), merge it by hash and name every conflict. Then:
+Worktree: `git fetch origin t-eng-lure-wip t-eng-w3 && git checkout -B t-eng-lure-wip origin/t-eng-lure-wip` (ff9b77d6d or later).
+`npm ci --legacy-peer-deps` as a tracked background task. t-eng-w3 is merged in TWICE by hash: f7e76b765 (da087b77d, no conflicts) and,
+at the line, 4f49571e0 (ENG-CATCH, the tower guarantee, 67 commits; ff9b77d6d, no conflicts, pipeline.ts auto-merged; tsc 0,
+generality PASS 26/26). The 35-file run on ff9b77d6d was started inside the box: its totals are in the message to the lead; if they are
+not, re-run it first (the command: every *.test.ts importing lureLay, predators/lure, castPlay, listRules or lureHarness, plus countSet,
+petalGoalTopUp, pipeline.test and w3Level). `git ls-remote origin t-eng-w3` again: if it moved past 4f49571e0, merge it by hash. Then:
 1. Item 3 of the brief, the bot skills (tools/inspect/firsttimer.ts SKILLS, now `{ ride ... letItSnap }` at line ~856): `ringToCall` and
    `baitAndClimb`. The bot knows nothing of stones yet (no `sounds`/`lures` read anywhere in firsttimer.ts). Model ring-to-call on
    castPlan (firsttimer.ts:3848, the World 1 trap goal): a stone of `this.e.cast.sounds` on his ground ahead (<= 260 px) with an
