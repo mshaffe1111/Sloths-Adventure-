@@ -1,5 +1,29 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box r, KIT-W3a-r; written 6:09 PM Sat 11-28 ET by `date`, at the line)
+Head: t-kit-w3a = the commit after ff5cb4b27 (ruling (b) + this note). Nothing merged (q not ready: no hash sent). Signature bricks NOT started
+(cut for the box: scope, not checks). tsc 0 (boxr/tsc.txt; the first try's TS2688 was npm ci failing ERESOLVE: use --legacy-peer-deps).
+PUFF CHECK at span [0, 0.9] (probe/puffc.mts, boxr/puffc-span09.txt): 15/16 LIT; easy 2 NOT LIT (spore 978-1187@5667, no clocked light),
+C's @puff errs 0 in 16/16. So the new w3Row31 test 6 (seeds 1-2 x both) is RED on easy 2: MINE (the patch misses that landing), committed
+as written, NOT RUN in the box, never to be loosened (law 22): fix the brick (wider d, below), not the test.
+(b) BUILT (w3.ts w3ShaftDrops31): its OWN spore zone on the last bank d (`zones: [{ kind: 'spore', on: 'd', span: SHAFT_PUFF_SPAN_31 }]`,
+ span [0, 0.9] from d's near end; pipeline.ts:3074 flips it on a leftward storey); d's drop 180-200 -> 230-250 (the cloud's box rises 220,
+ zones.ts:342 SPORE_BOX, so c's rim stands above it); exitDy 360 -> 410. Widths unchanged (1020 declared, bar 1026).
+ FIND: the REAL drops are NOT the declared dy: seed 1 Normal a@4849, b,c@5069, d@5397 (a->b 220, c->d 328, not 160-180 / 230-250): the
+ tower's storey lay moves them (engine; file:line not found in the box). At span [0, 0.7] the Normal landing (x 430, 159 px into d = 0.84)
+ missed the patch (456-589) and took a glowworm, not the puff (Easy lit: 233 in 149-316). So [0, 0.9]: the clear far end is only 10%
+ (19 px): ROUGH, named; the fix is a wider d (shrink the start bank a to 150-160, d to 210-220; a is no landing), after the dy finding.
+R1 AFTER (b) at span [0, 0.7] (boxr/r1n-b.txt): 16 rolls: 0 clean, 0 flags-only, 16 refused-other, 0 threw. FAMILIES: signature pool short g
+ 16; FLAGS 16 (was 15: engine, ENG-FLAG; the moved drop); #soft laid hurt 16 (engine, R-165.609); #dark@puff 'no section in the pool lays
+ @puff' 16 -> 0 (the pool check, nodeAsks.ts:244, is pool-wide, so W's goes too); NEW 2/16 '#dark@puff: no spore zone in its span (laid
+ dark)' on "Wf#_>" (W's own lay: q's shelf fills it on merge). C's @puff lines: 0. content 'g' laid untyped/climb/bounce 2 each, S node only.
+NEXT, in order: 1. find easy 2's landing x vs the patch; widen d (start bank a 150-160, d 210-220); puffc.mts 16/16 LIT; w3Row31.test 6/0; R1 again; PLANT: drop the zone ->
+ C's '#dark@puff' line + no clocked light (red), restore by the inverse edit. 2. Ask '@parent' which two signature bricks q took; build the
+ other two (beat 12 ideas, 3-1.md :32), each toy + plant + R1. 3. merge t-kit-w3a-puff by hash when sent. 4. the dy finding to the lead.
+POLISH CHECK: NO stills: every roll still refuses (S pool short 16/16), no accepted lay to shoot (rule 29). The 10% clear end is rough.
+LEARNED: a brick's declared dy is not the drop the tower lays: read the built platforms before sizing a patch to a landing.
+LESSONS APPLIED: D15 (plant waits, named), D40, D59 (runs named UNRUN), level.md 22 (no engine line), 23 (real row).
+
 ## EXACT NEXT STEP (box p, KIT-W3a-p; written 5:46 PM Sat 11-28 ET by `date`, at the line)
 Head: t-kit-w3a 0d5478dfe (pushed; ls-remote = HEAD). Commits: b85cd8165 ruling (1), 0d5478dfe ruling (2) beat 10. Nothing merged (no
 landed hash sent; t-kit-w3a-puff not merged: not yet ready). No run left in the background (D59). Beat 12's brick NOT started (cut for the box).

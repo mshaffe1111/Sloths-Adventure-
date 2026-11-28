@@ -1,0 +1,141 @@
+npm warn exec The following package was not found and will be installed: tsx@4.23.15
+R1n: the REAL row, DRAFT_TABLE '3-1' kit 'w3-31' travel 'down'; its graphs: w3-31-arc=A Tg1:#soft D_ Pf1<:#dark Xg1>:#dark R Dc1_ Wf1>:#dark@puff R Pb1< Cg1>:#dark@puff R Sg1_<:#dark E
+R1n normal 1: REFUSED(other) beats 12/14 [n9 Pb1<->Pb<; n12 Sg1_<:#dark->Sb_<] codeErrors 0 flags 1 other 11
+    laid=A Tg1< Dc1_> Pf1^< Xg1^> R Dc1_> Wf1^> R Pb< Cg1_> R Sb_< E
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 15 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 16 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 17 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+R1n easy 1: REFUSED(other) beats 12/14 [n9 Pb1<->Pb<; n12 Sg1_<:#dark->Sb_<] codeErrors 0 flags 2 other 22
+    laid=A Tg1< Dc1_> Pf1^< Xg1^> R Dc1_> Wf1^> R Pb< Cg1_> R Sb_< E
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 15 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 16 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 17 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+R1n normal 2: REFUSED(other) beats 12/14 [n9 Pb1<->Pb<; n12 Sg1_<:#dark->Sc1_<] codeErrors 0 flags 2 other 9
+    laid=A Tg1< Db_< Pf1< Xg1> R Dc1_> Wf1> R Pb< Cg1> R Sc1_< E
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 15 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 16 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 17 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+R1n easy 2: REFUSED(other) beats 12/14 [n9 Pb1<->Pb<; n12 Sg1_<:#dark->Sc1_<] codeErrors 0 flags 5 other 18
+    laid=A Tg1< Db_< Pf1< Xg1> R Dc1_> Wf1> R Pb< Cg1> R Sc1_< E
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 15 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 16 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 17 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+R1n normal 3: REFUSED(other) beats 13/14 [n9 Pb1<->Pb<] codeErrors 0 flags 3 other 11
+    laid=A Tg1> Db_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cg1> R Sg1_< E
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 15 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 16 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 17 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+R1n easy 3: REFUSED(other) beats 13/14 [n9 Pb1<->Pb<] codeErrors 0 flags 5 other 21
+    laid=A Tg1> Db_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cg1> R Sg1_< E
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 15 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 16 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 17 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+R1n normal 4: REFUSED(other) beats 13/14 [n9 Pb1<->Pb<] codeErrors 0 flags 2 other 10
+    laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cg1_> R Sg1_< E
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 15 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 16 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 17 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+R1n easy 4: REFUSED(other) beats 13/14 [n9 Pb1<->Pb<] codeErrors 0 flags 5 other 20
+    laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cg1_> R Sg1_< E
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 15 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 16 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 17 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+R1n normal 5: REFUSED(other) beats 12/14 [n9 Pb1<->Pb<; n12 Sg1_<:#dark->Sc1_<] codeErrors 0 flags 3 other 8
+    laid=A Tg1> Dc1_< Pf1< Xg1> R Dc1_< Wf1> R Pb< Cg1_> R Sc1_< E
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 15 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 16 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 17 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+R1n easy 5: REFUSED(other) beats 12/14 [n9 Pb1<->Pb<; n12 Sg1_<:#dark->Sc1_<] codeErrors 0 flags 6 other 16
+    laid=A Tg1> Dc1_< Pf1< Xg1> R Dc1_< Wf1> R Pb< Cg1_> R Sc1_< E
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 15 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 16 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 17 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+R1n normal 6: REFUSED(other) beats 13/14 [n9 Pb1<->Pb<] codeErrors 0 flags 1 other 11
+    laid=A Tg1> Dc1_> Pf1^< Xg1> R Dc1_> Wf1> R Pb< Cg1^> R Sg1_< E
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 15 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 16 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 17 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+R1n easy 6: REFUSED(other) beats 13/14 [n9 Pb1<->Pb<] codeErrors 0 flags 3 other 22
+    laid=A Tg1> Dc1_> Pf1^< Xg1> R Dc1_> Wf1> R Pb< Cg1^> R Sg1_< E
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 15 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 16 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 17 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+R1n normal 7: REFUSED(other) beats 12/14 [n9 Pb1<->Pb_<; n12 Sg1_<:#dark->Sb_<] codeErrors 0 flags 2 other 10
+    laid=A Tg1< Db_< Pf1_< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sb_< E
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 15 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 16 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 17 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+R1n easy 7: REFUSED(other) beats 12/14 [n9 Pb1<->Pb_<; n12 Sg1_<:#dark->Sb_<] codeErrors 0 flags 4 other 20
+    laid=A Tg1< Db_< Pf1_< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sb_< E
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 15 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 16 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 17 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+R1n normal 8: REFUSED(other) beats 12/14 [n9 Pb1<->Pb^<; n12 Sg1_<:#dark->Sc1_<] codeErrors 0 flags 2 other 9
+    laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sc1_< E
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 15 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 16 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 17 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+R1n easy 8: REFUSED(other) beats 12/14 [n9 Pb1<->Pb^<; n12 Sg1_<:#dark->Sc1_<] codeErrors 0 flags 4 other 18
+    laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sc1_< E
+    pool short at slot 13 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 14 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 15 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 16 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+    pool short at slot 17 (n13 signature: asks 'g' (ground): no g section left (2 in the pool, 2 laid already))
+R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS ONLY, 16 refused on something else, 0 threw; 0/16 lay every asked beat
+R1n FAMILIES (rolls of 16 carrying each):
+  16/16 pool short at slot # (n# signature: asks 'g' (ground): no g section left (# in the pool, # laid already))
+  16/16 FLAGS
+  16/16 ask: node n# "T": hazard #soft: laid hurt
+  2/16 ask: node n# "T": content 'g' (ground): # of # sections are bounce, untyped
+  2/16 ask: node n# "T": content 'g' (ground): # of # sections are climb, floating, bounce
+  2/16 ask: node n# "T": hazard #dark@puff: no spore zone in its span (laid dark)
+  2/16 ask: node n# "T": content 'g' (ground): # of # sections are untyped, climb, bounce, floating
+  2/16 ask: node n# "T": content 'g' (ground): # of # sections are untyped, floating, climb
+  2/16 ask: node n# "T": content 'g' (ground): # of # sections are climb, bounce
+  2/16 ask: node n# "T": content 'g' (ground): # of # sections are untyped, floating, bounce
+  2/16 ask: node n# "T": content 'g' (ground): # of # sections are bounce, floating, climb
+  2/16 ask: node n# "T": content 'g' (ground): # of # sections are climb, untyped
+  other-kind x186: pool short at slot # (n# signature: asks 'g' (ground): no g section left (# in the pool, #
+  other-kind x15: ask: node n# "Tg#<": hazard #soft: laid hurt
+  other-kind x9: ask: node n# "Tg#>": hazard #soft: laid hurt
+  other-kind x3: ask: node n# "Sb_<": content 'g' (ground): # of # sections are bounce, untyped
+  other-kind x3: ask: node n# "Sc#_<": content 'g' (ground): # of # sections are climb, floating, bounce
+  other-kind x3: ask: node n# "Sg#_<": content 'g' (ground): # of # sections are untyped, climb, bounce, fl
+  other-kind x3: ask: node n# "Sg#_<": content 'g' (ground): # of # sections are untyped, floating, climb
+  other-kind x3: ask: node n# "Sc#_<": content 'g' (ground): # of # sections are climb, bounce
+  other-kind x3: ask: node n# "Sg#_<": content 'g' (ground): # of # sections are untyped, floating, bounce
+  other-kind x3: ask: node n# "Sb_<": content 'g' (ground): # of # sections are bounce, floating, climb
+  other-kind x3: ask: node n# "Sc#_<": content 'g' (ground): # of # sections are climb, untyped
+  other-kind x2: ask: node n# "Wf#_>": hazard #dark@puff: no spore zone in its span (laid dark)
+exit 0

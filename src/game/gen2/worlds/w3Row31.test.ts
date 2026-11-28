@@ -81,3 +81,20 @@ test("3-1's test and combine nodes each hold their own ground brick, and neither
     }
   }
 });
+
+// (KIT-W3a box r, the lead's ruling (b) 11-28: the COMBINE node Cg1>:#dark@puff is 'g' in every slot (pipeline.ts:752), so it lays ITS
+// OWN puff: w3-31-shaft-drops' spore zone on its last bank, and the last drop's landing takes the puff's clocked light (gen2/dark.ts,
+// spore.ts puffAt). PLANT (reference/qa-reports/KIT-W3a/boxr/): the zone dropped -> the C node's 'hazard #dark@puff' line and no clocked
+// light -> red)
+test("3-1's combine node lays its own spore puff, and the puff lights its last landing", () => {
+  for (const seed of [1, 2]) for (const d of ['normal', 'easy'] as const) {
+    const st = buildStage(STAGE_31, seed, d);
+    const errs = (st.gen2?.errors ?? []).filter((e: string) => /"C[^"]*": hazard #dark@puff/.test(e));
+    assert.deepEqual(errs, [], `${d} ${seed}: the combine node's @puff ask is served`);
+    const zones = (st as { zones?: Array<{ kind: string; x0: number; x1: number; lights?: Array<{ x: number; clock?: unknown }> }> }).zones ?? [];
+    const puffs = zones.filter((z) => z.kind === 'spore');
+    assert.ok(puffs.length, `${d} ${seed}: a spore puff is laid`);
+    const lit = zones.filter((z) => z.kind === 'dark').flatMap((z) => z.lights ?? []).filter((l) => l.clock && puffs.some((p) => l.x >= p.x0 && l.x <= p.x1));
+    assert.ok(lit.length, `${d} ${seed}: a landing takes the puff's clocked light`);
+  }
+});
