@@ -3,10 +3,11 @@
 ## EXACT NEXT STEP (stamped Sat 11-28 4:01 PM ET by `TZ=America/New_York date`; box 5)
 LANDING (step 1, the lead's GO, tip e55091bc): MERGED by hash: t-eng-darkw-land 47b7953e (parents a3abcf27 + e55091bc; ls-remote
 equal); frozen /home/user/wt/land; tsc EXIT 0 (box5/land-tsc-47b7953e.txt). The D168 set (29 files changed either side, 252 test
-files: box5/land-set-47b7953e.txt) was RUNNING in 3 shards at hand-over: UNRUN. NEXT: re-freeze a worktree of 47b7953e, run that
+files: box5/land-set-47b7953e.txt) was RUNNING in 3 shards at hand-over: UNRUN (partial: shard 0 142 ok, shard 1 84 ok,
+0 not ok; shard 2 not started; box5/land-run-*-PARTIAL). generalitycheck PASS on it; seedlist 1-1 --check hit MY 200 s timeout: unrun. NEXT: re-freeze a worktree of 47b7953e, run that
 set (tr/land.sh's last 4 lines), every shard 0 fail; THEN `git push origin 47b7953e:t-eng-w3` (a fast-forward, no force),
 ls-remote equal, hash to '@parent'. R-165.603 FROZEN 329b1672 (TAIL-603-a/b at the lead): lands after, merging the then-tip the same
-way (redo its D168 set vs that head). Then R-165.597 (no live case in seeds 1-80: plant on box 3's geometry), R-165.601 (the 3 give-ups).
+way (redo its D168 set vs that head; a dry merge of 329b1672 into 47b7953e is clean, spore.ts auto-merges: 5 files). Then R-165.597 (no live case in seeds 1-80: plant on box 3's geometry), R-165.601 (the 3 give-ups).
 ## Done-items (box 5)
 - D168 set of R-165.603 vs f6c18672 (box5/tr/importers603.mjs on 329b1672: dark, darkBots, rootLay, rootRow, sporeBots, w3HazardAsks;
   + darkHarness): rootLay/rootRow/sporeBots/w3HazardAsks on frozen ddda74df 19/19, 0 fail, EXIT 0 (box5/d603-imp-ddda74df.txt) + box 4's
@@ -40,7 +41,7 @@ way (redo its D168 set vs that head). Then R-165.597 (no live case in seeds 1-80
   (child, middle; expert has no Easy) on frozen ddda74df: 80 rows, shrine 80/80, 0 unlit, 1 give-up (child E 57, rim x 210 y 9244) (box5/cast597-*).
 - Landing set sized on a DRY merge of today's t-eng-w3 tip 5772463 into a3abcf27 (clean; aborted, nothing pushed): 27 src/tools files
   changed either side, 249 test files that are or import one (box5/land-set-5772463.txt): a heavy run (3 shards), redo on the sent tip.
-## Learned (box 5): sort rule 28's classes by the rescue SPOT first: build both trees there (darks, lights, sleep flags, pieces) and read
+## Learned (box 5; Method update proposed for level.md rule 28): sort rule 28's classes by the rescue SPOT first: build both trees there (darks, lights, sleep flags, pieces) and read
    the run's dark record (unlit, gaveUp); equal spot + clean record = the cause is upstream timing (class ii); then find the parting frame.
    Lessons: LAWS 3, 5, 22; D57 (queue at every step), D59 (runs named UNRUN at hand-over), D67 (no wait loops); level.md rule 28.
 ## Unresolved: the landing's 252-file set (UNRUN) and the ff of t-eng-w3; R-165.603's landing (after ours); R-165.597, R-165.601; engine-core.md.
