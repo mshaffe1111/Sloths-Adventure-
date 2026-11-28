@@ -23,7 +23,10 @@ NOT DONE, in order, for the successor:
 - STEP 2 THE WORDS: two wired, the rest MAPPED, NOT WIRED (nothing half-wired is in the code). Each id to its row:
   3-1.teach.still -> W3_TIPS (w3.ts:61, empty) + the manifest's `teachTips` + a tip socket on w3StillDark (role 'tip', allow
   ['3-1.teach.still'], as w1.ts:128 `dot()`; pipeline.ts:3706-3716 says it by tipWords(M.tips, id), and an id with no words fails the
-  roll by name). The keeper's "800+ px before T": check how a teach line leads before placing the socket (not yet checked).
+  roll by name). The keeper's "800+ px before T" is level.md rule 6 (a teach line 800 px or more before what it teaches, nothing that hurts
+  between, listed in `teachTips`; its check a distance test on the built stage). FOUND: the brick's own first shelf is 240-260 px, and an
+  800 px run-in cannot fit it (W3_TOWER_WIDEST: 0.9 of a 1140 px storey = 1026 px declared), so the line's socket goes on the ARRIVAL
+  (A, n1: 3-1's real arrival section) with the distance test on the laid stage: rim of w3-still-dark minus the tip's x >= 800.
   3-1.teach.drop -> the D_ brick's tip; 3-1.teach.puff -> the W brick's; 3-1.dot.sky -> at S, the last rim (find the S brick's socket).
   3-1.way: SKIP, no slot: wayside.ts:4 "Each stage 2-9 of a world may have one scripted line" (the keeper's optional clause).
   WIRED (box 8's second commit): 3-1.mission (stagePlan.ts:91, now 'Stand still, and the glowworms show the way down.') and 3-1.clue
