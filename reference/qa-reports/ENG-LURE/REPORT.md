@@ -3,8 +3,11 @@
 ## EXACT NEXT STEP (box 4 starts here)
 Base: `git fetch origin t-eng-lure-wip-c t-eng-w3 && git checkout -B t-eng-lure-wip-c origin/t-eng-lure-wip-c` (109087329 or later);
 `npm ci --legacy-peer-deps` (background). **ReadNotifications FIRST: two asks to the lead are open (below).**
-0. Step 0's full unit suite (CLAUDE.md line, frozen worktree on 9a60a27d) was started in box 3 in the background; its verdict is in
-   box 3's last message to the lead if it finished, else UNRUN (D59): re-run it on your base first, run_in_background, 7200000.
+0. Step 0's full unit suite (the CLAUDE.md line, a frozen worktree on the BASE 9a60a27d, before box 3's changes) FINISHED past the line:
+   4204 tests, 4195 pass, 6 FAIL, 3 todo (58 min). The 6 are all w3Lure.test.ts (2201-2206, 'no roll of 3-1's draft lays the call
+   toy'), the red box 3 fixed at 280a28a3; the todos are known (R-165.312 and two others). The BASE lock on t-eng-w3 4f49571e0 also
+   finished: 3264 builds of 102 stages, EXIT 0, committed as reference/qa-reports/ENG-LURE/lock-base-4f49571e0.json (f5d57807): use
+   it as `--check` for the candidate's lock (`npx tsx tools/engine/lockall.ts --layouts 16 --check <that file>`) with the key-set diff.
 1. THE COUNT RULE: GREEN in box 3 (e0c0c710 + this commit), NOT yet gated. Planted RED first (10908732, 53 s): seed 1 Normal 19/18,
    seed 3 Normal 19/18, Easy 18/12, 18/12, 17/12. ONE cause, both settings: pipeline.ts fillSockets called the purge's top-up BEFORE
    the `if (nodeAsks)` block, whose ask top-up then filled each dial's missing count on top (on Easy most dialled sockets drop, so the
@@ -29,8 +32,7 @@ Base: `git fetch origin t-eng-lure-wip-c t-eng-w3 && git checkout -B t-eng-lure-
    spore, types, worlds/w3, worlds/w3Level.test, worlds/w3Lure.test}, predators/{lure, ways, world3}, tools/engine/listRules): engine.ts
    and pipeline.ts are imported by almost every test, so the pre-freeze set IS the full unit suite (run it as the CLAUDE.md line, on
    the frozen candidate, in the background; box 3's step-0 suite ran on the BASE 9a60a27d, before these changes).
-   Box 3 also started the BASE lock on t-eng-w3 4f49571e0 (frozen worktree) past its line: its result is in box 3's last message to
-   the lead, or it is UNRUN (a new container cannot see box 3's scratchpad): re-run it.
+   (The BASE lock is done: step 0 above. If t-eng-w3 moves past 4f49571e0, record a new base lock on its new tip.)
    (iii) then the bot skills (box 2's step 1) in lureBots.test.ts beside the span toy, the stills, the gates, the landing.
 2. Then box 2's steps 1-4 below (the bot skills on the lure toy, the stills harness, castBots if the lock moves a listed stage, the
    gates, landing). The toy is now on 3-2's LEVEL row (below), so the bot toys and the stills harness build 3-2's draft, not 3-1's.
