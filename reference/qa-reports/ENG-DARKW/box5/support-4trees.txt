@@ -1,0 +1,4 @@
+land:   error: 'no seated island-earth stone in gen2 1-1 seeds 1-24' # pass 1 # fail 1 
+p-a3abcf27:   error: 'no seated island-earth stone in gen2 1-1 seeds 1-24' # pass 1 # fail 1 
+p-e55091bc:   error: 'no seated island-earth stone in gen2 1-1 seeds 1-24' # pass 1 # fail 1 
+base:   error: 'no seated island-earth stone in gen2 1-1 seeds 1-24' # pass 1 # fail 1 
