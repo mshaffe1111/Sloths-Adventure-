@@ -1,0 +1,13 @@
+diff --git a/src/game/gen2/tower.ts b/src/game/gen2/tower.ts
+index dee9cd738..6a5f6d126 100644
+--- a/src/game/gen2/tower.ts
++++ b/src/game/gen2/tower.ts
+@@ -444,7 +444,7 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
+     rooms = undefined;
+     return true;
+   };
+-  const solid = (but: ReadonlyArray<Platform>) => all.filter((q) => !but.includes(q) && q.type === 'solid');
++  const solid = (but: ReadonlyArray<Platform>) => all.filter((q) => !but.includes(q) && (q.type === 'solid' || q.type === 'bouncy'));
+   // (wood in its way: across other wood at another height with less than his body between the two, over it or under it; `but`: the
+   // wood it is laid as part of. Both ways going down too (ENG-DOWNBOT): a bridge run on 70 px under a shelf left him no head room
+   // under it, and a catch 60 px over the storey laid under it none over that storey's ledge, on 48 of 48 drafted 3-1 rolls)
