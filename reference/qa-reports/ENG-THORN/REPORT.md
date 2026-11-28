@@ -24,7 +24,7 @@ Branch t-eng-thorn-wip (safe-keep; NOT frozen, NOT landed). t-eng-w3 5772463958 
    lock never hashes drops or verdicts (lockall.ts:17-18), so a direct diff (tools/engine/runs/dropsW1.mts <root> <out>): World 1's drop
    records and verdicts (notJudged less the new name) IDENTICAL, 120 builds (1-1..1-10 x both x layouts 1-6), 1818 drops, 534 heart.
    UNFINISHED at handover: suite shard 1/3 on 2421e97bb 1407 ok / 0 not ok (shards 2-3 UNRUN); full lock: base written, head --check at
-   4-8; on the merge e0e51b658: tsc 0, w3*/lure*/hurtFloor/verdicts tests 71 ok / 0 not ok so far. Fast gates on 236e16776: all PASS.
+   5-3+; on the merge e0e51b658: tsc 0, w3Thorns/w3/hurtFloor/verdicts 87/87 (lure tests not in that run). Fast gates (236e16776): PASS.
 ## Architect-level changes (name them to the Architect; the verdict needs both)
 - verdicts.types.ts VerdictName += 'drop.hurt-must-take' (ALL_VERDICTS follows; verdicts.test's count 20 -> 21: a name added, the test
   still reads the union off the file). verdicts.ts Judged11 += descents?: {x, end, y0, y1}[] (optional: every other caller unchanged).
