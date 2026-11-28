@@ -1,7 +1,14 @@
 # ENG-OUTBACK REPORT (engine; R-165.583, R-165.584, R-165.585)
 
-## EXACT NEXT STEP (ENG-OUTBACK-b, box 1, started 11:45:57 AM ET (from date); written 11:54 AM ET (from date); landed on t-build-28-wip, head: git ls-remote / the lead message)
-STATE: all three asks done; the marsh fix and the check are ON 2-8's line (t-build-28-wip, a fast-forward from 9af5370d1, merge by hash).
+## EXACT NEXT STEP (ENG-OUTBACK-b, box 1, started 11:45:57 AM ET (from date); written 11:54 AM ET, STOP added 11:55 AM ET (from date); branch t-eng-outback, head: git ls-remote / the lead message)
+STOPPED: the lead's STOP (2-8 PARKED, World 3 next; "do not land anything on t-build-28-wip") was queued before my push but I read
+   it right AFTER pushing: 8d0043a81 (the merge of 9af5370d1 + the check) went to t-build-28-wip as a fast-forward 9af5370d1..8d0043a81.
+   MY MISS: the packet says ReadNotifications at every push; I read them after the push, not before. NOT undone (a force on a shared
+   branch is the lead's call): to put 2-8's line back exactly, one command, on the lead's word only:
+   `git push --force-with-lease=t-build-28-wip:8d0043a81 origin 9af5370d1:t-build-28-wip`. Nothing else is running.
+   HOW FAR THE CHECK GOT: finished, not WIP (items 1-3 below). What is left: 2-8's lay for the far turn (parked with 2-8), and the lead's
+   ruling on the two door defects in item 2 ((i) applies to every left-travel stage with a sealed exit, not only 2-8).
+STATE (before the STOP): all three asks done; the marsh fix and the check are on t-eng-outback (and, see above, on t-build-28-wip).
 1. THE FOLLOWABILITY CHECK (R-165.587): src/game/followRoute.ts (pure, general: no stage id, seed or x) + src/game/followRoute.test.ts.
    From every cage, over the built stage's ground (solid tops, safe water's surface) and his reach (physics.ts SAFE.gap2 / rise2, the
    generator's own), the line must reach the families' jetty (exitTotemX - dir * follow.home, dir from config.travel as the engine reads
