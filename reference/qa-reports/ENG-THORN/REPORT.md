@@ -1,5 +1,5 @@
-# ENG-THORN (R-165.604): box 1 3:04 PM ET, box 2 written @@BOX2TIME@@ Sat 11/28 by `date`; base t-eng-w3 dcccd1641 + ae212a7f0 (3669b690c)
-Branch t-eng-thorn-wip (safe-keep; NOT frozen, NOT landed). t-eng-w3 tip at box 2: ae212a7f0 (ls-remote), already merged: nothing new to take.
+# ENG-THORN (R-165.604): box 1 3:04 PM ET, box 2 written 3:41 PM Sat 11/28 by `date`; base t-eng-w3 dcccd1641 + ae212a7f0 (3669b690c)
+Branch t-eng-thorn-wip (safe-keep; NOT frozen, NOT landed). t-eng-w3 5772463958 (the lure, the lead's message) merged by hash: e0e51b658 (clean).
 ## Box 1 (kept short; full text: git show 3a9ebccda:reference/qa-reports/ENG-THORN/REPORT.md)
 - Painter keyed by art, no world number: src/game/hurtBeds.ts HURT_BEDS {'w1-thorn','w3-thorn','w3-moss'}; protoArt.ts draws it. World 3's
   row: w3.ts hurtFloor 'w3-thorn' (Normal), hurtLooks.easy 'w3-moss' (Easy, 3-1.md :30). World 1 names no HURT_BEDS row (pitPainter
@@ -23,7 +23,8 @@ Branch t-eng-thorn-wip (safe-keep; NOT frozen, NOT landed). t-eng-w3 tip at box 
    109/109 (fix3.log + t6); **lock Worlds 1+3**, 16 layouts x both, base 3669b690c vs head: 20/20 stages unchanged (640 builds each). The
    lock never hashes drops or verdicts (lockall.ts:17-18), so a direct diff (tools/engine/runs/dropsW1.mts <root> <out>): World 1's drop
    records and verdicts (notJudged less the new name) IDENTICAL, 120 builds (1-1..1-10 x both x layouts 1-6), 1818 drops, 534 heart.
-   **Unit suite**: shard 1/3 @@S1@@; shards 2-3 UNRUN. Full 80-stage lock UNRUN (35+ min; stopped for the World 1+3 lock to finish in box).
+   UNFINISHED at handover: suite shard 1/3 on 2421e97bb 1407 ok / 0 not ok (shards 2-3 UNRUN); full lock: base written, head --check at
+   4-8; on the merge e0e51b658: tsc 0, w3*/lure*/hurtFloor/verdicts tests 71 ok / 0 not ok so far. Fast gates on 236e16776: all PASS.
 ## Architect-level changes (name them to the Architect; the verdict needs both)
 - verdicts.types.ts VerdictName += 'drop.hurt-must-take' (ALL_VERDICTS follows; verdicts.test's count 20 -> 21: a name added, the test
   still reads the union off the file). verdicts.ts Judged11 += descents?: {x, end, y0, y1}[] (optional: every other caller unchanged).
@@ -49,8 +50,7 @@ the toy row (no 3-1 section lays a hurt jump yet), so it cannot be shot as is. U
 3. Pre-freeze (D168), FREEZE, hash to the lead, CI tool line + tierBots, land on relay.
 4. (b) the hurt SHELF after (a) lands: piece-level hurt mark (types.ts, approved), bed on the shelf top at Pokey's scale, verdicts (route
    never stands on it; every drop onto its storey has a safe shelf with margin, D46), Easy moss; planted; stills.
-## Suggestions: Architect: hurtFloor.easyArt typed field in place of hurtLooks.easy; move w1Pits' shared hollow geometry to a world-agnostic
-module; give the tower route the end he leaves each storey by, so "must take" can be exact (pushback 2).
+## Suggestions: Architect: hurtFloor.easyArt typed field; w1Pits' hollow geometry to a world-agnostic module; the route's leaving end per storey.
 ## Lessons applied: D41 (Pokey 89.1), D43 (no world literal: the verdict reads drops and descents, keyed by data), D46 (landings with
 margin: (b)'s verdict), D57 (queue read at each push: empty), D59 (unfinished runs named UNRUN), D30 (times from date), law 22 (my
 comments broke hurtFloor's 'general by data' grep: fixed the comments, not the test).
