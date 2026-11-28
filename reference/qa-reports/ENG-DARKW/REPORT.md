@@ -1,44 +1,32 @@
-# ENG-DARKW (R-165.597, R-165.601; for 3-1 READY R6): box 7, branch t-eng-dark597b-wip (R-165.597) from 535f304d; 601 on t-eng-dark597
+# ENG-DARKW (R-165.601 + R-165.597, landed as ONE head onto R-165.603's landing): box 8 (ENG-DARKW-h), branch t-eng-dark597-land
 
-## EXACT NEXT STEP (stamped Sat 11-28 5:13 PM ET by `TZ=America/New_York date`; box 7 at the line)
-STEP 1 (R-165.601 to land) NOT STARTED: no landed hash from the lead in my queue (t-eng-w3 at 47b7953e, the dark words only; 603 not on
-it yet). When it comes: merge it into t-eng-dark597 535f304d BY HASH (no rebase); tsc; generalitycheck; the D168 set vs that hash
-(changed src/tools either side since the merge base + every test that is or imports one, transitively: scratchpad tool d168.cjs, rebuilt
-from this text if lost); frozen; shards; 0 fail (R-165.576's mixer/support.test.ts:27 the one named inherited red); FREEZE (chattr, one
-hash) -> '@parent'. Then t-eng-dark597b = that frozen head + merge t-eng-dark597b-wip by hash; re-run the toy, the dark set and
-castBots x40 base (frozen 601 head) vs fix on that tree; FREEZE as its own head -> '@parent'.
-Fast gates on the wip (5:16 PM ET): timecheck PASS 445 commits 91 stamps; roadmapcheck PASS; knowncheck PASS (box7/time-597.txt, road-597.txt).
-R-165.597 DONE on 535f304d's tree (below): toy RED, fix GREEN, planted; dark set 82/82; castBots x40 360/360 rows identical.
+## EXACT NEXT STEP (stamped STAMP_NEXT by `TZ=America/New_York date`; box 8)
+NEXT_STEP_TEXT
 
-## Done-items (box 7, R-165.597; t-eng-dark597b-wip)
-- Toy (darkBots.test.ts:785 doubleToy, tests :842 GREEN and :850 the plant): box 3's shape hand-built (lipToy's way): a floor 446 px,
-  its LEFT end a dark rim over a landing 281 px below; the rim's light asleep (an id no stage light has), woken when a grounded stop at
-  it is taken; the middle on Easy stood 208 px in (past GLOW_JUMP 200), running at it, his thumb given a double (bot.pending: the press
-  through startJump and all his own draws, never a stub). The plant asserts the press it planted: out 208, kind double, second press made.
-- RED on 535f304d (box7/t597-red-535f304d.txt; pass 1 fail 1 EXIT 1): darkBots.test.ts:845, no stop at the press; unlit "went over the
-  rim at x 20.68, y 580 (left end of 21-467) at 1.30 s with its landing dark (needs 1.6 s)".
-- FIX firsttimer.ts:4634 (startJump, AFTER every draw incl. the jump literal's dblAt: a jump it does not hold is bit for bit as before)
-  -> :3780 jumpOver: glowJump's rims (not runOff, his way, not given up, on his piece, any distance) not lit DARK_AHEAD; the planned
-  flight flown on the engine's own numbers (-PHYS.jumpV x drowsyJump x dragJump, takeOffStep then airStep on his steer, upOnly unsteered,
-  toX steered, the cut PHYS.cutV past the hold; the second press at d2, or past hold + DT and vy > dblAt, at secondJumpV(doubleV x (1 +
-  ASSIST.doubleJump x assistNow) x drowsy x drag), its hold flown at BOTH ends of flickHold's draw); over = RimWatch's (past the end, then
-  below its height + 4 before landing on it or higher ground). Over: his state put back (climbJump .. jump, as at entry), glowStop set
-  as glowJump's, the press not made. Plant noJumpFlight (:404). GREEN pass 2 fail 0 EXIT 0 (box7/t597-fix.txt).
-- Dark set on the fix (dark, darkBots, darkHarness, sporeBots, w3HazardAsks, rootLay, rootRow): tests 82, pass 82, fail 0, EXIT 0
-  (box7/tdark-597.txt; box 6's 80 + the 2 new). tsc EXIT 0 (tsc-597.txt); generalitycheck PASS 68 files, 26 literals, 26 known (gen-597.txt).
-- castBots 3-1 1-40 both settings all five bots (GEN2_DRAFT=3-1, --par 3; box7/cast-597.txt EXIT 0, rows-597.jsonl): rows 360, pass 58,
-  shrine 360, rescues 737, unlit 0, gaveUp 0. vs box 6's rows-fix.jsonl (the 601 head: `git diff df66ff94 535f304d -- src tools` empty):
-  same 360, moved 0 (box7/rowcmp-597.txt). Rule 28: no row moved, nothing to class; R-165.597 has no live case in 3-1 x40 (the lead's read).
-- NOT done in box 7: Step 1 (no hash); 597's re-run on the frozen 601 head (needs Step 1); lock (firsttimer.ts is a bot tool, no stage
-  build reads it: lockall unaffected; tierBots runs on firsttimer and is the lead's tail).
+## Done-items (box 8)
+- Step 1: `git ls-remote origin t-eng-w3` = 9c01b3ccdee09b9f72f49bb06982badb0133882c before the merge. t-eng-dark597-land from a6767906;
+  `git merge --no-ff 9c01b3cc...` BY HASH (no rebase) = **4c7712a9d645412f1efd024a5d2e82dc6592b7a8**. Merge base 329b1672. One
+  conflict: this REPORT.md only (kept box 7's; t-eng-w3's box 3 text stays in d899db60). firsttimer.ts auto-merged: `git diff 9c01b3cc
+  4c7712a9 -- src tools` = exactly our side's 4 files (dark.ts, dark.test.ts, darkBots.test.ts, firsttimer.ts: 214 insertions, 7 deletions).
+- Frozen worktree of 4c7712a9 (npm ci EXIT 0; chattr -R +i src tools; chattr -i src/game/gen2/proven; `touch src/x` refused): tsc
+  EXIT 0 (box8/tsc.txt); generalitycheck PASS 68 files, 26 literals, 26 known (box8/gen.txt). FREEZE 4c7712a9 sent to '@parent' 5:57 PM ET.
+- D168 set (box8/changed.txt: 23 src/tools files changed either side since 329b1672; box8/d168.cjs, resolved imports): 195 test files
+  that are or DIRECTLY import one (box8/d168direct.txt; ENG-CATCH-f's reading, "test importers by resolved import"); run = 171
+  (box8/d168run.txt: the 195 minus the 24 the CI tool line and tierBots run on the same tree). D168_RESULT
+- CI tool line (gates.yml :157, rolled; CI=1 FORCE_COLOR=1, pipefail; 39 files): CI_RESULT
+- tierBots (tools/inspect/tierBots.test.ts; CI=1 FORCE_COLOR=1, pipefail): TIER_RESULT
+- Step 3 (land): LAND_RESULT
 
-## Learned (box 7)
-- Box 6's toy lesson held: the plant asserts the press it planted (x from the rim, kind, second press), so a RED cannot come from
-  another press. First run showed why: an AIR stop (overStop) is taken after he is over, and a toy that woke the light on ANY stop would
-  have lit his crossing; the toy wakes only a grounded stop.
-- A bot change that holds a press must be checked after every draw and must undo every field the press cleared (one `was` object).
-- Lessons: D15/D19 (generality PASS), D40 (597 on the 601 tree, not the frozen head), D59 (castBots and the dark set waited for),
-  D168 (pending the hash), rule 28 (x40 table, 0 moved).
+## Learned (box 8)
+- The D168 set read transitively (box 7's text) is 614 of 698 test files here, because engine.ts and types.ts changed on t-eng-w3's
+  side: that is the suite, which the lead's 6 tails already run on the same hash. The direct-importer set (195) is the precedent
+  (ENG-CATCH-f 148 for types.ts + pipeline.ts) and the one that stays inside a box; state the reading and its count in the report.
+- Files the CI tool line runs are left out of the D168 run on the same tree (named, 24), so no test runs twice for nothing.
+- Lessons applied: D59 (every gate a tracked background task, waited for), D168 (the set built from both sides since the merge base),
+  CI #93 (every claim with its counts line), D36/rule 7 (frozen detached worktree; `git status -sb` names the branch before a commit).
 
-## Box 6 (full text at 535f304d on t-eng-dark597): R-165.601 both halves RED on 329b1672, GREEN, planted; lock 102/102; dark set 80/80;
-   castBots x40 358/360 identical, the 2 moved the base give-ups (child Easy 23, 24) waited out; gaveUp 2 -> 0.
+## Box 7 and box 6 (full text at a6767906 on t-eng-dark597b-wip and 535f304d on t-eng-dark597)
+- Box 7, R-165.597: toy darkBots.test.ts:785 RED on 535f304d (:845), fix firsttimer.ts:4634 -> :3780 jumpOver (the planned flight after
+  every draw), plant noJumpFlight; dark set 82/82; castBots 3-1 x40 360/360 rows identical to the 601 head.
+- Box 6, R-165.601: both halves RED on 329b1672, GREEN, planted (dark.ts:199-229, glowWait in firsttimer.ts); lock 102/102; dark set
+  80/80; castBots x40 358/360 identical, the 2 moved the base give-ups (child Easy 23, 24); gaveUp 2 -> 0.
