@@ -150,3 +150,44 @@ test("on 3-1's real down tower (the thorn toy): its own descents never land in t
     assert.deepEqual(v.map((q) => q.name), ['drop.hurt-must-take'], `${d} ${seed}: the planted shelf over x ${h.x}..${h.x + h.width} at y ${h.y - 400}`);
   }
 });
+
+test('NO BED FLOATS (ENG-THORN box 4, the lead 11/28): every hurt bed no pit painter paints rests on the world\'s own painted shelf, its whole width plus a lip each side', async () => {
+  // (the check: under every laid hurt floor (pit 'hurt') of a world with no pit painter, the solid pieces whose TOP is within BED_REST px of
+  // the bed's bottom (its piece's top, where hurtBeds.ts stands the brambles / the moss), each a shelf the painted layer draws
+  // (protoArt.ts paintedPlatforms: the world's own kit shelf), cover x from HURT_BASE_LIP left of the bed to HURT_BASE_LIP right of it with
+  // no hole. Box 3's lay stood the bed on an unpainted 90 px block with nothing beside it: brambles floating mid-shaft (the lead's ruling on
+  // box 3's stills). Planted RED on e8975d4e: the bed's own piece unpainted, no lips. The toy rolls (seeds 1-3, both settings) are the
+  // ones that lay a wall-less bed on this base; 3-1's own roll lays none here)
+  const { readyDraft } = await import('../../../../tools/engine/draft.ts');
+  const { generateAllLevels } = await import('../../worldsData.ts');
+  const { buildGen2Stage, HURT_BASE_LIP } = await import('../pipeline.ts');
+  const { LISTED } = await import('../listed.ts');
+  const { W3_DOWN } = await import('./w3.ts');
+  const { paintedPlatforms } = await import('../../protoArt.ts');
+  const BED_REST = 2;
+  assert.ok((HURT_BASE_LIP ?? 0) >= 24, `a lip of ${HURT_BASE_LIP} px does not read as a shelf's end beside an 89.1 px Pokey`);
+  readyDraft('3-1');
+  const cfg = { ...generateAllLevels().find((c) => c.id === '3-1' && !c.secret)!, unlocked: true };
+  const base = LISTED['3-1'].kit();
+  assert.ok(!base.manifest.pitPainter, 'World 3 names no pit painter (the case this rule covers)');
+  const drops = W3_DOWN.find((s) => s.pieces.some((p) => p.key === 'b' && p.place.kind === 'jump'))!;
+  const toy = { ...drops, id: 'w3-thorn-toy', maxPerStage: 1,
+    pieces: drops.pieces.map((p) => (p.key === 'b' && p.place.kind === 'jump' ? { ...p, place: { ...p.place, hurt: true, gapPx: [80, 89] as [number, number] } } : p)) };
+  const kit = { ...base, manifest: { ...base.manifest, sections: [...base.manifest.sections, toy] } };
+  let beds = 0;
+  for (const d of ['normal', 'easy'] as const) for (const seed of [1, 2, 3]) {
+    const st = buildGen2Stage({ config: cfg, kit, seed, difficulty: d });
+    assert.deepEqual(st.gen2.errors ?? [], [], `${d} ${seed}`);
+    const painted = paintedPlatforms(st.platforms);
+    for (const h of st.platforms.filter((p) => p.pit === 'hurt' && !p.broken)) {
+      beds++;
+      const under = st.platforms.filter((q) => q.type === 'solid' && !q.broken && Math.abs(q.y - h.y) <= BED_REST && painted.has(q.id)).sort((a, b) => a.x - b.x);
+      const want0 = h.x - HURT_BASE_LIP, want1 = h.x + h.width + HURT_BASE_LIP;
+      let reach = want0;
+      for (const q of under) if (q.x <= reach + BED_REST && q.x + q.width > reach) reach = q.x + q.width;
+      const startOk = under.some((q) => q.x <= want0 + BED_REST && q.x + q.width > want0);
+      assert.ok(startOk && reach >= want1 - BED_REST, `${d} ${seed}: the ${h.floorArt} bed x ${h.x}..${h.x + h.width} y ${h.y} floats: painted shelf under it from ${startOk ? want0 : 'nothing'} to ${reach} (want ${want0}..${want1}); pieces at its top: ${JSON.stringify(st.platforms.filter((q) => Math.abs(q.y - h.y) <= BED_REST).map((q) => [q.x, q.width, q.height, q.style, painted.has(q.id)]))}`);
+    }
+  }
+  assert.ok(beds >= 6, `only ${beds} beds laid across the 6 toy rolls`);
+});

@@ -74,6 +74,8 @@ const hollowsOf = (platforms: readonly Platform[]) => {
 const isLone = (g: PitGap) => (g as PitGap & { lone?: boolean }).lone === true;
 /** a wall-less bed's pictures overhang its floor by this much a side (px), no more: the brambles stand on the floor, never on air */
 export const LONE_OVERHANG = 6;
+/** a wall-less bed's moss runs this far past the bed each side, fading out over it (px): the soft floor itself is all full moss */
+export const STRIP_FEATHER = 16;
 
 /** a wall-less floor's thorn bed: the brambles scaled to the floor's width, standing on its top, their feet sunk and faded into it */
 function bakeLone(g: PitGap, long: HTMLImageElement, low: HTMLImageElement): { c: HTMLCanvasElement; ox: number; oy: number } | null {
@@ -101,7 +103,7 @@ const baked = new WeakMap<PitGap, { c: HTMLCanvasElement; ox: number; oy: number
 
 function bakeStrip(g: PitGap, bed: HurtBed, sheet: CanvasImageSource): { c: HTMLCanvasElement; ox: number; oy: number } | null {
   const [fx, fy, fw, fh] = bed.frame!, th = (STRIP_TILE * fh) / fw, lift = (STRIP_TILE * (bed.rest ?? 0)) / fw;
-  const [s0, s1] = isLone(g) ? [g.x0 - LONE_OVERHANG, g.x1 + LONE_OVERHANG] : thornBedSpan(g), ox = Math.floor(s0), W = Math.ceil(s1 - ox) + 2, H = Math.ceil(th) + 2;
+  const [s0, s1] = isLone(g) ? [g.x0 - STRIP_FEATHER, g.x1 + STRIP_FEATHER] : thornBedSpan(g), ox = Math.floor(s0), W = Math.ceil(s1 - ox) + 2, H = Math.ceil(th) + 2;
   if (typeof document === 'undefined' || W <= 0) return null;
   const c = document.createElement('canvas');
   c.width = W;
@@ -109,6 +111,20 @@ function bakeStrip(g: PitGap, bed: HurtBed, sheet: CanvasImageSource): { c: HTML
   const k = c.getContext('2d');
   if (!k) return null;
   for (let x = -((g.x0 * 7) % 60); x < W; x += STRIP_TILE * 0.92) k.drawImage(sheet, fx, fy, fw, fh, x, 0, STRIP_TILE, th);
+  // (a wall-less bed's moss (ENG-THORN box 4): no bank hides its ends, and the canvas cut the tiles straight there, so Easy's moss read as a
+  // hard-edged dark box (the lead's ruling on box 3's stills). Its ends fade out over STRIP_FEATHER px each side, outside the bed's own
+  // width, so the moss lies on the shelf under it as a cushion, full over the soft floor and soft-edged past it)
+  if (isLone(g)) {
+    k.globalCompositeOperation = 'destination-out';
+    for (const [a, b] of [[0, STRIP_FEATHER], [W, W - STRIP_FEATHER]] as const) {
+      const fade = k.createLinearGradient(a, 0, b, 0);
+      fade.addColorStop(0, 'rgba(0,0,0,1)');
+      fade.addColorStop(1, 'rgba(0,0,0,0)');
+      k.fillStyle = fade;
+      k.fillRect(Math.min(a, b), 0, STRIP_FEATHER, H);
+    }
+    k.globalCompositeOperation = 'source-over';
+  }
   return { c, ox, oy: (g.floor ?? g.top) - lift };
 }
 

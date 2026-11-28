@@ -1,7 +1,7 @@
 /**
  * Stills of a stage's HURT BED (ENG-THORN box 3, R-165.604): real game frames, Pokey pinned on the lip beside the first `pit: 'hurt'`
  * piece, on Normal and on Easy (localStorage sloth_difficulty, the key the game reads: D62), upright 390x844 and sideways 844x390, dsf 1.
- *   node tools/engine/hurtshoot.mjs <tree root> <outDir> <draft id> [port]
+ *   node tools/engine/hurtshoot.mjs <tree root> <outDir> <draft id> [port] [dsf: 1, or 2 for a judging look]
  * Readies the draft in the page like draftshoot.mjs (draftBoot.ts first). Prints what the game BUILT for each shot: its seed, the bed's
  * art and size, and whether its zone is soft (Easy's moss) — never the label asked for. Shoot it on a frozen tree. No stage is named here.
  * A stage whose roll lays no hurt bed prints `none` and shoots nothing for that setting.
@@ -11,7 +11,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const [root, outDir, id, portArg] = process.argv.slice(2);
+const [root, outDir, id, portArg, dsfArg] = process.argv.slice(2);
+const dsf = Number(dsfArg || 1);
 const port = Number(portArg || 5197);
 fs.mkdirSync(outDir, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -20,7 +21,7 @@ let vout = ''; vite.stdout.on('data', (d) => (vout += d));
 for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
 const browser = await chromium.launch();
 for (const diff of ['normal', 'easy']) for (const o of [{ id: 'land', viewport: { width: 844, height: 390 } }, { id: 'port', viewport: { width: 390, height: 844 } }]) {
-  const ctx = await browser.newContext({ viewport: o.viewport, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+  const ctx = await browser.newContext({ viewport: o.viewport, deviceScaleFactor: dsf, isMobile: true, hasTouch: true });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
   await ctx.addInitScript(([d, df]) => { globalThis.__GEN2_DRAFT = d; try { localStorage.setItem('sloth_difficulty', df); } catch {} }, [id, diff]);
   await ctx.route(/\/src\/main\.tsx(\?.*)?$/, async (r) => { const resp = await r.fetch(); r.fulfill({ response: resp, body: `import "/tools/engine/draftBoot.ts";\n${await resp.text()}` }); });
