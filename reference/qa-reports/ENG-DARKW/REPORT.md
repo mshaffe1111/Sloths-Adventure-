@@ -48,9 +48,9 @@ No screen or art changed; Dot's words only (the keeper's). The bubble is not sho
 ## Suggestions: kit lane: key 3-1.teach.puff's words in FIRST_OF to the puff's thing so a puff zone line falls back the same way.
 
 ## Unresolved
-A (R-165.597) not built; castBots fix not run; lockall, pre-freeze, freeze, tails, landing: not done. RISK, trace FIRST next box: the zone
-loop (engine.ts:2005) judges "close" by x alone; on 3-1's down tower (12-13 dark zones, proof/zl31-wip.txt) the fallback may fire on his
-first frame, BEFORE the kit's arrival teach plays, so both are said. Trace 3-1 on the kit head in RealPlay; if so, a y-band (z.top/bottom).
+A (R-165.597) not built; castBots fix not run; lockall, pre-freeze, freeze, tails, landing: not done. FOUND (fix FIRST next box): the zone loop
+(engine.ts:2005) judges "close" by x alone; on 3-1's down tower RealPlay says the fallback at 0.03 s, x 140 y 580, the top, nothing dark
+near (proof/zlfirst-wip.txt), so it comes BEFORE the kit's arrival teach: both said. Fix: close by the zone's box, y too; planted first.
 
 ## Method update: a zone/fallback line is tested as the code the engine calls (zoneLine), never a source grep alone (D19).
 
