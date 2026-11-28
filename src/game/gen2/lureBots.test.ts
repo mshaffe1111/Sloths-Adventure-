@@ -115,9 +115,9 @@ test('RING TO CALL, every tier on Normal (the kid\'s thumb never lets go: he rin
 });
 
 const EASY: Array<[string, FirstTimer]> = [['child', FT_CHILD_EASY], ['kid', FT_KID], ['adult', FT_ADULT], ['middle', FT_MIDDLE_EASY], ['expert', FT_EXPERT]].map(([n, w]) => [n as string, { ...(w as FirstTimer), setting: 'easy' as const }]);
-test('RING TO CALL, every tier on Easy (the toy read off the Easy build): each passes the call unhurt with its ocelot cleared first; PLANT skill off -> none rings', () => {
+test('RING TO CALL, every tier on Easy (the toy read off the Easy build): each RINGS and passes the call unhurt with its ocelot cleared first (a clear by luck, his own hop calling it, is a red: level.md row 6, the lesson is used); PLANT skill off -> none rings', () => {
   const runs = EASY.map(([n, w]) => [n, callRun(w)] as const);
-  assert.deepEqual(runs.filter(([, q]) => !q.clear).map(([n, q]) => `${n}: ${fmt(q)}`), []);
+  assert.deepEqual(runs.filter(([, q]) => !(q.clear && q.rang)).map(([n, q]) => `${n}: ${fmt(q)}`), []);
   const was = SKILLS.ringToCall;
   SKILLS.ringToCall = false;
   try {
@@ -168,13 +168,15 @@ function baitRun(who: FirstTimer) {
 }
 const bfmt = (q: ReturnType<typeof baitRun>) => `landed ${q.landedAt.toFixed(2)} cleared ${q.clearedAt.toFixed(2)} by '${q.by}' passed ${q.passedAt.toFixed(2)} hits ${q.hits}`;
 for (const [name, set] of [['Normal', TIERS], ['Easy', EASY]] as const) {
-  test(`BAIT AND CLIMB, every tier on ${name}: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT skill off -> not every tier clears`, () => {
-    assert.deepEqual(set.map(([n, w]) => [n, baitRun(w)] as const).filter(([, q]) => !q.clear).map(([n, q]) => `${n}: ${bfmt(q)}`), []);
+  test(`BAIT AND CLIMB, every tier on ${name}: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear than skill on`, () => {
+    const on = set.map(([n, w]) => [n, baitRun(w)] as const);
+    assert.deepEqual(on.filter(([, q]) => !q.clear).map(([n, q]) => `${n}: ${bfmt(q)}`), []);
     const was = SKILLS.baitAndClimb;
     SKILLS.baitAndClimb = false;
     try {
       const off = set.map(([n, w]) => [n, baitRun(w)] as const);
-      assert.ok(off.some(([, q]) => !q.clear), `skill off: every tier still clears, so the skill is not what clears it: ${off.map(([n, q]) => `${n}: ${bfmt(q)}`).join('; ')}`);
+      const count = (rs: typeof on) => rs.filter(([, q]) => q.clear).length;
+      assert.ok(count(off) < count(on), `skill off clears ${count(off)} of ${off.length}, skill on ${count(on)}: the count does not miss, so the skill is not what clears it: ${off.map(([n, q]) => `${n}: ${bfmt(q)}`).join('; ')}`);
     } finally {
       SKILLS.baitAndClimb = was;
     }

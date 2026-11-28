@@ -464,6 +464,13 @@ export const FT_CHILD_EASY: FirstTimer = {
 
 /** a rolling nut this near in front of him (px, its near side to his), closing: he hops (a full run closes about 405 px/s: 0.15 s) */
 const HOP_AT = 60;
+/** (ringPlan) a chime stone on a ground up to this far above his (px) is still his goal: his walk takes him up the step to it */
+const RING_STEP = 80;
+/** (ringPlan) past its sight, this much more (px) between the animal and the stone before he walks up to ring it: a step's walk */
+const RING_SEEN_MARGIN = 30;
+/** (ringPlan) the animal would see him standing at the stone: its own sight ahead if it faces the stone, behind if not, plus the margin */
+const ringSeen = (def: PredatorDef, s: { x: number; facing: number }, stoneX: number) =>
+  Math.abs(s.x - stoneX) <= (Math.sign(stoneX - s.x) === Math.sign(s.facing) ? def.sight.ahead : def.sight.behind) + RING_SEEN_MARGIN;
 /** a bouncing fruit within twice this ahead (px), dropping in or bouncing: he keeps his thumb down and runs on under it, no stop */
 const UNDER_AT = 240;
 /** a chased player's stand at an edge leaves this much of the front's stop budget (s): his jump and the step after it still to come */
@@ -2713,6 +2720,8 @@ export class FirstTimerRun {
     // it, middle Normal seed 1), never in a jump he has begun
     const cg = this.jump ? null : this.cagePlan(p, t, fdir, side);
     if (cg) return cg;
+    // (under a chime stone's ground, a step up ahead: he holds still, any press kept for after, while its animal would see him there)
+    if (!this.jump && this.punchAt === null && this.ringStepHold(fdir)) return {};
     // a press he has decided on comes when his thumb gets there (the reaction noise)
     if (this.pending && t >= this.pending.at && !this.jump) {
       const q = this.pending;
@@ -3984,6 +3993,29 @@ export class FirstTimerRun {
     return {};
   }
 
+  /**
+   * (SKILLS.ringToCall) standing on a ground a step under a chime stone's (24 to RING_STEP px), the stone ahead within 260 px and an
+   * animal it would call (its round reaching the far side), not drawn, wherever it is now: true while it would see him at the stone
+   * (ringSeen), or would see him move where he stands (93.0 on that roll: it turned at its round's end 48 px from him). One who can stand
+   * (holdQ) holds still there until it walks on; then his walk takes him up the step and ringPlan has him ring.
+   */
+  private ringStepHold(fdir: -1 | 1): boolean {
+    if (!SKILLS.ringToCall || !this.who.holdQ) return false;
+    type M = { cleared: boolean; def: PredatorDef; s: PredatorState & { drawn?: boolean; minX?: number; maxX?: number } };
+    const c = this.e.cast as unknown as { sounds?: readonly SoundPost[]; lures?: readonly LurePost[]; members: M[]; hums(i: number): boolean } | null;
+    const p = this.sim.p;
+    if (!c || !c.sounds?.length || !c.lures?.length || !p.grounded || p.climbing) return false;
+    const mid = p.x + p.width / 2;
+    return c.sounds.some((s, i) => {
+      const up = p.y - s.y, ahead = (s.x - mid) * fdir;
+      if (up <= 24 || up > RING_STEP || ahead < 0 || ahead > 260 || c.hums(i)) return false;
+      return c.members.some((m) => !m.cleared && !m.s.drawn && m.s.phase !== 'gone' && ((fdir > 0 ? m.s.maxX : m.s.minX) ?? m.s.x) * fdir > s.x * fdir
+        && (m.s.maxX ?? m.s.x) >= s.x - NOISE.bellHear && (m.s.minX ?? m.s.x) <= s.x + NOISE.bellHear
+        && c.lures!.some((l) => (m.def.fears ?? []).includes(l.fear as never) && (l.x - s.x) * fdir > 0 && Math.abs(l.y - s.y) <= 40)
+        && (ringSeen(m.def, m.s, s.x) || ringSeen(m.def, m.s, mid)));
+    });
+  }
+
   private ringPlan(fdir: -1 | 1): Pad | null {
     if (!SKILLS.ringToCall) return null;
     type M = { cleared: boolean; def: PredatorDef; s: PredatorState & { drawn?: boolean } };
@@ -4010,13 +4042,15 @@ export class FirstTimerRun {
       && ((m.s as S).maxX ?? m.s.x) >= s.x - NOISE.bellHear && ((m.s as S).minX ?? m.s.x) <= s.x + NOISE.bellHear
       && (side > 0 ? ((m.s as S).maxX ?? m.s.x) > s.x : ((m.s as S).minX ?? m.s.x) < s.x)
       && c.lures!.some((l) => (m.def.fears ?? []).includes(l.fear as never) && (l.x - s.x) * side > 0 && Math.abs(l.y - s.y) <= 40));
+    // (the stone's ground: his own, or a step up ahead that his walk takes him up (a dip before it: middle Easy stood 60 px under it))
+    const level = (sy: number) => sy - p.y <= 24 && p.y - sy <= RING_STEP;
     let si = this.ringGoal ? c.sounds.indexOf(this.ringGoal) : -1;
-    if (si < 0 || Math.abs(c.sounds[si].y - p.y) > 24 || Math.abs(c.sounds[si].x - mid) > 420 || c.hums(si) || callee(c.sounds[si], this.ringSide) < 0) {
+    if (si < 0 || !level(c.sounds[si].y) || Math.abs(c.sounds[si].x - mid) > 420 || c.hums(si) || callee(c.sounds[si], this.ringSide) < 0) {
       this.ringGoal = null;
       this.cloudInAt = -1;
       this.ringOvershot = this.ringRunUp = false;
       si = c.sounds.findIndex((s, i) => {
-        if (Math.abs(s.y - p.y) > 24 || c.hums(i)) return false;
+        if (!level(s.y) || c.hums(i)) return false;
         // (or one he just passed, up to 200 px behind: a hop carries a first-timer over the stone (child Easy: airborne 13342-13789
         //  over a stone at 13695); its animal still un-called, he turns back for it, its far side the way he was going)
         const ahead = (s.x - mid) * fdir;
@@ -4034,6 +4068,12 @@ export class FirstTimerRun {
     }
     // (into the stone's reach on his own side of it, facing the animal's way: a blow's box reaches it from 50 px short to 10 px over)
     const short = (s.x - mid) * toward;
+    // (on his way to the stone, one who can stand holds still while the animal it would call would see him at the stone (its own sight:
+    //  ahead if it faces the stone, behind if not, plus a step's margin): it loses a still sloth (3-2's lesson), and waits for it to walk
+    //  on, as 3-3.md beat 3's player waits in the fern. Else it sees him come, hunts, and a cloud that happens to be out sends it off with
+    //  no ring: middle Easy's clear by luck (box 5, t 88.80). Once it is drawn it notices nobody)
+    if (this.who.holdQ && short > 50 && !m.s.drawn && ringSeen(m.def, m.s, s.x)) return {};
+    if (p.y - s.y > 24) return null;
     const post = c.lures.find((l) => (m.def.fears ?? []).includes(l.fear as never) && (l.x - s.x) * toward > 0)!;
     const inNow = zoneEffect((this.sim.stage as { zones?: [] }).zones ?? [], 'spore', post.x, post.y - 10, now).strength >= DROWSY_MIN;
     const hears = Math.abs(m.s.x - s.x) <= NOISE.bellHear;
