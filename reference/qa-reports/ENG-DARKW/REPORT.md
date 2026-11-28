@@ -8,9 +8,8 @@ the dark's toy harness as ONE head; R-165.597 (the bot) after it lands. Items 1 
    4, 12, 13, 14, 17, 19) and darkBots 17 (1, 3, 7-12, 14-16, 18, 20, 22, 24-26); each test is wrapped \`() => onDarkToy(...)\` at
    d32ab75b, pins unchanged (darkBots's run() carries 1 and 2; darkBots 13 and 23 also wrapped: same rolls). RUNNING at the line,
    frozen: whole dark + darkBots + darkHarness on d32ab75b (/home/user/wt/logs/h5-dark.txt) and on d32ab75b + t-kit-w3a 7173810d
-   (k5-dark.txt). Read both: all green on each, or trace a red by its name (the lead's rule: a gone pin is fixture; a verdict stays).
-2. lockall --check (key-set diff) and castBots 3-1 x40 vs box 1's base rows (see Box 2 runs below); expected unchanged: the bots read no
-   words, the hints removed are the hand-built 3-1/3-2's (the draft lifts them), darkHarness is test-only.
+   (k5-dark.txt): DONE, both all green (Box 2 runs).
+2. lockall and castBots: DONE (Box 2 runs); the lock's formal --intended 3-1,3-2 re-run lands in box2/ as lock-check2.
 3. Pre-freeze (D168): `git ls-remote origin t-eng-w3` (dcccd1641 at box 2: already merged), merge a new tip by hash; tsc;
    generalitycheck; whole dotTips, playerText, dark, darkBots, darkHarness tests + importers. Freeze; hash to '@parent'; CI 'rolled' line
    + tierBots on the lead's tails; land on t-eng-w3 by hash on the lead's relay.
@@ -46,13 +45,14 @@ dcccd1641 -> --check b330944f (lock-check.log); h5/k5 (step 1). Stopped as super
   R-165.598's measure. middle Easy 13 still unlit, unchanged (R-165.597's, not in this head). Nothing new unlit.
 - lockall b330944f vs dcccd1641 (box2/lock-check-b330944f.txt): 100/102 same; 3-1, 3-2: proto.hints ONLY (item 2, intended; 'gained
   verdicts' is lockall.ts:29's unhashed note, no diff). --intended 3-1,3-2 re-run RUNNING.
+- h5: whole dark + darkBots + darkHarness on d32ab75b 56/56; k5: dark + darkBots on d32ab75b + t-kit-w3a 7173810d 55/55 (before the
+  wrap, on 5bfbc051 + e80ca0aa, dark 7 + darkBots 17 red: box2/kit-prewrap-*.txt). Step 1 DONE: every kit-merge red is green on the toy.
 ## Polish check: no screen or art changed; Dot's words only. The bubble not shot: the line ORDER is proven in RealPlay instead. Pushback: none on the items. dotTips.test's "the teach not played yet (a later flag)" case stays: zoneLine is unchanged; the wait is
    its own check. The protoStage hints' dotLinesData rows stay (the kit retires them, t-kit-w3a).
-## Learned: a fresh container loses /home/user/wt: box 1's RUNNING base suite died with it (unrecorded); its cast rows lived because box
-   1 pushed them: push a run's output the moment it lands. A toy's freeze is proved by fingerprints on the merge it guards, not by a
-   self-test on the base (which can't fail). Lessons: LAWS 3, 5; D19 (RealPlay, the engine's own path); D50; D57; D59; D40 (the pins moved
+## Learned: a fresh container loses /home/user/wt (box 1's running suite died unrecorded): push a run's output the moment it lands. A
+   toy's freeze is proved on the merge it guards, not by a self-test on the base. Lessons: LAWS 3, 5; D19 (RealPlay, the engine's own path); D50; D57; D59; D40 (the pins moved
    to a toy, not re-recorded).
-## Unresolved: h5/k5, the lock and castBots UNREAD at the line (RUNNING); freeze, tails, landing; R-165.597. engine-core.md not
+## Unresolved: the lock's --intended re-run RUNNING; freeze, tails, landing; R-165.597. engine-core.md not
    rewritten (with R-165.597).
 ## Box 1 (condensed; full text at 6084adca)
 - The words: ZONE_LINE.darkStill = "Too dark? Stand still. The glowworms will wake." (3.dark.fallback); FIRST_OF -> 'dark'; eng.glow.woke
