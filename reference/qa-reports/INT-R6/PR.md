@@ -13,8 +13,9 @@ the branch; the integration notes are on `t-int-r6`.
 - Engine pieces that came in with 2-9’s branch: the stage tempo (every court clock locked to the liana’s bar, kept after a flag
   resume), the drum on the audio clock (cut when a life is lost), and the flood clock built for 2-8 (ENG-28), which **no stage lays
   yet**: the lock below proves every stage but 2-9 builds exactly as on main.
-- 2-1 and 2-4 re-laid on some layouts by the quiet-line fix (a let-go and a log catch now count as moves, so no stretch runs
-  quiet too long), and 2-5's dressing: see the lock row (the lead's ruling).
+- **2-1 and 2-4 are laid again from the same seeds in the same order, after the quiet-stretch fix** (a let-go and a log catch now count
+  as moves; 2-1: 6 of its 100 layouts change, 2-4: 20); **2-5's decoration changed** (ENG-DECOR). Proof vs main: the lock row and the
+  castBots table below (CASTTABLE).
 - What’s New (top entry, 0.10.5, “The King’s Drum”): “New stage: The River King’s Court, the end of World 2.” / “The logs, the
   stones and the vines all move to the king’s drum.” / “I hop to the king’s drum and chase off the king’s snappers.” / “Then I ride
   his barge to the shrine.”
@@ -45,7 +46,7 @@ the branch; the integration notes are on `t-int-r6`.
 | seedlist 1-1 --check | PASS | "refuse 0 of 161 listed seeds"; 250 s |
 | shardplan / registrycheck | PASS | 17 stages registered everywhere; 5 seedlists jobs (shardplan-cand.txt) |
 | funcheck | FAIL, ACCEPTED | "22 worse or new, 0 to lower or delete; 77 known"; fundiff "IDENTICAL 22/22" vs INT-14's ruled set: 2-9 adds none |
-| lockall --layouts 4 vs main 49fdc8cb6's lock (recorded fresh, 816 builds / 102 stages), --intended 2-9 | exit 1: LEAD'S RULING | "lock: 98/102 stages unchanged". Moved: 2-9 (intended); **2-1 and 2-4 the whole lay**; **2-5 proto.dress**. = BUILD-29's lock on a2d3a384b and ae5d22ce6 exactly. Cause: 74d88d236 ENG-QUIET-c rebuilt seeds-2-1/2-4 (2-1: 6 seeds' plans, 2-4: 20; same seeds, same order; "Ships with release 6"); 2-5's dress is ENG-DECOR's. 2-7's list (f589b979a) is byte-identical to main's |
+| lockall --layouts 4 vs main 49fdc8cb6's lock (recorded fresh, 816 builds / 102 stages), --intended 2-9 | IN SCOPE (the lead's ruling); re-check with all four intended: LOCK4 | "lock: 98/102 stages unchanged". Moved: 2-9 (intended); **2-1 and 2-4 the whole lay**; **2-5 proto.dress**. = BUILD-29's lock on a2d3a384b and ae5d22ce6 exactly. Cause: 74d88d236 ENG-QUIET-c rebuilt seeds-2-1/2-4 (2-1: 6 seeds' plans, 2-4: 20; same seeds, same order; "Ships with release 6"); 2-5's dress is ENG-DECOR's. 2-7's list (f589b979a) is byte-identical to main's |
 | step 6 (a seed list WAS rebuilt): 41 test files pinning a seed or proven list, src + tools | STEP6R | step6-files.txt |
 | suite 1/6..6/6 | the lead's tails | |
 | every seed list (17), split | the lead's tails | |
@@ -66,7 +67,7 @@ the branch; the integration notes are on `t-int-r6`.
 
 ## Rough spots, named
 - **funcheck: 22 worse or new, the same 22 Matt accepted at INT-14** (fundiff IDENTICAL 22/22); 2-9 adds none. Named, not re-recorded.
-- **The lock moves 2-1 and 2-4 (the whole lay) and 2-5 (dress only) besides 2-9** (LEAD'S RULING PENDING): 2-1's and 2-4's proven lists
+- **The lock moves 2-1 and 2-4 (the whole lay) and 2-5 (dress only) besides 2-9** (the lead's ruling: IN SCOPE, they rode in on the 2-9 line Matt tested): 2-1's and 2-4's proven lists
   were rebuilt on the 2-9 branch under the quiet-line fix (ENG-QUIET-c 74d88d236: a let-go and a log catch count as moves; 2-1: 6 of
   100 layouts re-laid, 2-4: 20; same seeds, same order; their longest quiet stretch 4 s / 3.7 s); 2-5's dress is ENG-DECOR's.
 - The flood clock for 2-8 (ENG-28) ships in the engine but no stage lays a flood yet.
