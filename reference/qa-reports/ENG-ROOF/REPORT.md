@@ -9,7 +9,7 @@
    vs (b) (kit-moves-b-to-A.txt): seeds 11, 19 both settings now lay the asked seed (intended); n21 e2 e6 e20 same seed: platform
    diff (samesed-moves-b-to-A-pdiff.txt, ids dropped): sections, vines, ropes, zones, pickups, foes, flags same; 1-4 catches each
    re-laid as one run-on piece (n21 359-539+261-359 -> 269-539@2614; e2 689-773 -> 619-773@9600), none near a bounce. Running past
-   the line on a frozen tree of f8019a13 (src = HEAD's): the 8 tower files (box4/tower8-A.txt) and lockall --check vs lock-base +
+   the line on a frozen tree of f8019a13 (src = HEAD's): seedlist 1-4 (box4/seedlist14-A.txt) and lockall --check vs lock-base +
    keyset.mjs (box4/lock-check-A.txt; a shipped stage that moves is traced with castBots vs MAIN, D170/D132). Then seedlist 1-4; freeze
    (tsc 0, generality PASS at ef0f9d52); hash to the lead for tails; land by hash after (b) lands. Stills/castBots on the moved kit
    rolls when the lead rules (a draft; no drawing changed).
@@ -55,6 +55,6 @@
   the run-on, took the walk-off at 15.9 px; with steals, a step-2 bridge 211-487 serving the end at x 397 takes the run-on's place).
 - TOY tower.test.ts 'ENG-ROOF (A)' (Easy 11 and 19): RED on dcccd164 and on ae212a7f (11: 497 px, 19: 498 px, the kit's own lines);
   GREEN; planted: 4c out RED (497 px); steals out RED ('his middle lands at x 323, under 16 px inside x 307-518'); cmp restored.
-  tsc 0; generality PASS (26 literals, 26 known). KIT: 0 of 48 rolls refused ((b) 4, base 56), 0 errors; 8 moved vs (b) (next step 3).
+  tsc 0; generality PASS; the 8 tower files 126/126 (frozen f8019a13). KIT: 0 of 48 rolls refused ((b) 4, base 56), 0 errors; 8 moved vs (b) (next step 3).
 - Learned: dump the INPUT at the refusal, not the lay: a toy from the output lacks what barred the mend (here a vine top). A walk-off
   checked when a piece is laid is not the walk-off as laid: later puts can take it (steals). LESSONS: D15 D30 D36 D46 D52 D57 D59.
