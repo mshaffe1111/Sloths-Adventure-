@@ -54,6 +54,10 @@ NOT DONE, in order, for the successor:
 - STEPS 3-6 as the brief: the tower merge BY HASH when the lead messages it; the six configs 1-40 x both (now SIX tower bricks: the
   probe's KEEP=<id> list should add w3-still-dark only if it rolls without a teach brief, which it never takes); the roll with
   AUDIT_TEACH=still (n2 must read back T on 16/16 in probe/beats.py); castBots x40; stills.
+- BEFORE ANY STILL (the lead's message, box 8): `git fetch origin t-eng-roar && git cherry-pick c7b2ad9a2` (tools/art only: zeroes
+  invincibleTimer, in SECONDS, before the shot; a nonzero one makes Dot read Pokey as hurt and holds every non-urgent line,
+  engine.ts:7242). Any other shooting tool: zero invincibleTimer before the frame (ENG-ROAR/HITS.md on that branch). A 3-1 still where a
+  line should show and does not is a harness check first, not a words defect.
 - The brick is NOT SHOT: no polish check this box. Shoot it waking (stand still on the rim, the landing lights) upright and sideways,
   Normal and Easy, before calling it done.
 DESIGN QUESTION for the lead (asked in the message): lines-3-1.md:15 calls T "the dark shelf walk, no drop under it". This brick has a
