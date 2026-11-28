@@ -11,6 +11,17 @@ Merged at INT-14 (11-20, t-int-14): §0zq-25d/§0zq-25c ENG-25c (2-5's snap rows
   needs hard flags on both sides). Proof the min pass cannot strip a fallback node: a fallback lies past h - clear, so any flag under `min`
   before it lies past h - before (toy d). OPEN: the RUN placer's twin (pipeline.ts:3611-3612 vs :2071), the lead's ruling.
 
+## 0zr-FLAG. ENG-FLAG / ENG-FLAG-b (t-eng-flag-b from t-eng-w3 47b7953e, 11-28): the glowworms' dark is marked by its KIND (Zone.glow)
+- zones.ts `glow?: true` on Zone; `keepsClear(z)` = !(dark && glow): a glowworm dark never keeps a flag or an animal clear, awake or
+  asleep; every other dark (World 6/8 fireflies, lanterns, meeca's) keeps clear as before. Set WHERE THE DARK IS MADE: gen2/dark.ts
+  glowZone, protoStage.ts glowDark + roomDark, kitStage.ts's light room. A new glowworm dark anywhere must set it, or levelCheck
+  (levelCheck.ts:1156-1159) and gen2's placers (pipeline.ts foeInZone/flagInZone) treat it as the fireflies' dark.
+- TRAP (why): the old proxy was 'a light that sleeps'; glowZone wakes the cave mouth's and run-offs' lights (awakeLights), so 3-1's real
+  row laid glowworm darks with none asleep and pipeline.ts flagInZone took their flags down (557 over 16 rolls, box 1). Read a kind from
+  a field, never from a state the lay changes.
+- Plants: dark.test.ts 'the glow marker' (red on 47b7953e at dark.test.ts:144); ENG-DARK/planted-faults.py 'the glow marker dropped',
+  'the glow marker unread', and 'ruling A off' re-anchored. The narrow-shelf fallback (FLAG_FIT 91) is NOT landed: t-eng-flag-fallback.
+
 ## 0zr-CATCH. ENG-CATCH-f..i (t-eng-catch-f -> t-eng-w3, 11-27): the down tower's guarantee (R-165.561)
 - THE THREE INVARIANTS (tower.ts, going down; general: no stage id, seed or x):
   1. no catch is laid twice: `already(x0, x1, y, but?)` (layCatches): wood wholly on solid wood at its height (|dy| <= 1) lays nothing
