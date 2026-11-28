@@ -22,17 +22,18 @@ DONE HERE (on a2d3a384b; logs in gates-r/):
   - knowncheck: PASS (knowncheck.txt). roadmapcheck: PASS, 1467.6 helper hours (roadmapcheck.txt, after the deepen).
   - timecheck `node tools/timecheck.mjs --repo . --range 49fdc8cb6..HEAD` on a2d3a384b: "197 commits, 8 files, 2329 lines they wrote,
     55 stamps ... PASS" (timecheck-a2d3a384b.txt). RE-RUN IT on the final landing head (it covers the commits added after the freeze).
-  - Shard 2/6: "# tests 669 # pass 669 # fail 0" shard 2 EXIT 0 (11:49:02-12:07:29 PM ET), gates-r/shard2.txt. PASS.
-  - Shards 1/6 and 3/6 (deploy.yml:38 word for word, gates-r/run-shards-r.sh, 3 at a time after the art fetch): RUNNING at the line,
-    logs /home/user/logs-r/shard{1,2,3}.txt, summary /home/user/logs-r/suite-a2d3a384b-shards1-3.txt when all three end. Box 15's sizes:
-    761 / 669 / 659 tests.
+  - SHARDS 1/6, 2/6, 3/6 (deploy.yml:38 word for word, gates-r/run-shards-r.sh, 3 at a time after the art fetch), finished past the line
+    and recorded (gates-r/suite-a2d3a384b-shards1-3.txt, shard{1,2,3}.txt):
+    shard 1: # tests 767 # pass 767 # fail 0 # cancelled 0, EXIT 0 (11:49:02-12:09:59 PM ET)
+    shard 2: # tests 669 # pass 669 # fail 0 # cancelled 0, EXIT 0 (11:49:02-12:07:29 PM ET)
+    shard 3: # tests 659 # pass 659 # fail 0 # cancelled 0, EXIT 0 (11:49:02-12:13:33 PM ET)
+    VERDICT: PASS, 2095/2095, 0 red (box 15's shard 1 reds are ok here: shard1.txt ok 320 the verdict path test, ok 393 the goals test).
 NEXT (in order, each with its verdict word and counts line; ONE heavy job at a time: 4 cores, the shards alone load them to 11):
 a. ReadNotifications. `git ls-remote origin main t-build-29 t-build-29-m t-build-29-tail`: main 49fdc8cb6, t-build-29 f4e77273 (moved: stop,
    tell the lead). If this container is gone: the START block of the brief, `git worktree add --detach /home/user/frozen-q a2d3a384b`,
    node_modules linked, chattr as above; the unshallow AND the art fetch, then deepen the art branches (above) BEFORE timecheck/roadmapcheck.
-b. Shards 1-3: if this box recorded them below, they stand; else re-run gates-r/run-shards-r.sh alone (~25 min). Any red: file:line, run
-   ALONE on main 49fdc8cb6 (a worktree), message the lead at once. Known and outside: riverRide.test.ts:278 = R-165.574 (the tail's CI
-   line); mixer/ and tools/validate/ (no workflow runs them).
+b. Shards 1-3: DONE, PASS 2095/2095 (above). Known and outside, for the tail's lines: riverRide.test.ts:278 = R-165.574 (the CI tool line);
+   mixer/ and tools/validate/ (no workflow runs them).
 c. THE STILLS OF RECORD (before the other browser gates: a fleck fix would change src and re-freeze): vite on the frozen tree
    (`npx vite --port 5199 --strictPort` in /home/user/frozen-q, a tracked background task), then
    `PW=/opt/node-tools/node_modules/playwright/index.mjs node reference/qa-reports/BUILD-29/stills-r/court.mjs 5199 <stills-r> normal|easy`
