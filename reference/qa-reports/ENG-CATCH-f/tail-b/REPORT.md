@@ -23,3 +23,4 @@ Started 11:55 AM ET Sat 11-28 (`TZ=America/New_York date`); branch t-eng-catch-t
 - Then tierBots (`npx tsx --test tools/inspect/tierBots.test.ts`, about 4 min) on the same frozen tree /home/user/frozen-1b289 at
   1b289d86f, if the lead says to run it past the box; else the next box runs it there first.
 - Remove the tree only after `chattr -R -i /home/user/frozen-1b289/src /home/user/frozen-1b289/tools`.
+- UPDATE (12:21 PM ET): the lead's word: run tierBots right after the tool line on the same frozen tree, past the box; then push, message, stop.
