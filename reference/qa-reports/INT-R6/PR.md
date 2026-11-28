@@ -1,7 +1,9 @@
 # Release 0.10.5: The King’s Drum (2-9 The River King’s Court, the end of World 2)
 
-**Candidate:** `release-0.10.5` @ `97412bf96a79f8570d139578e0ba98afbcaae82c`: the exact head every gate below ran on. Nothing else is on
-the branch; the integration notes are on `t-int-r6`.
+**Candidate:** `release-0.10.5` @ `b926535f836f0518a8739d7a3a8bcbb08332a89c`: 97412bf96 (where every gate below ran) plus ONE commit, b926535f8, that changes only
+`tools/inspect/riverRide.test.ts` (R-165.574, below). The carry proof below shows every gate run on 97412bf96 holds on b926535f8; the CI
+tool line (which runs that file) and tierBots ran again on b926535f8 itself. Nothing else is on the branch; the integration notes are on
+`t-int-r6`.
 
 ## What changed, in plain words
 - **New stage: 2-9, The River King’s Court, World 2’s last stage.** The whole court keeps one beat you can hear: the king’s drum (a
@@ -24,9 +26,10 @@ the branch; the integration notes are on `t-int-r6`.
 - origin/main 49fdc8cb6 (0.10.4)
 - t-build-29 @ 49059d8ee (2-9 landed), merged --no-ff at ab4ca0bb9; its code is identical to 725838998, gated earlier today
 - 97412bf96: package.json 0.10.5 and the What’s New entry (the lead’s approved words)
+- b926535f8: R-165.574, riverRide.test.ts’s 2-1 against-the-flow plant re-planted once at the same bar (the test file only)
 - Not merged: t-eng-w3, t-eng-roar, anything World 3.
 
-## The gate, on 97412bf96
+## The gate, on 97412bf96, carried to b926535f8 (the rows marked **on b926535f8** ran there)
 | Gate | Result | Counts line / note |
 |---|---|---|
 | tsc | PASS | 6 s |
@@ -48,13 +51,51 @@ the branch; the integration notes are on `t-int-r6`.
 | funcheck | FAIL, ACCEPTED | "22 worse or new, 0 to lower or delete; 77 known"; fundiff "IDENTICAL 22/22" vs INT-14's ruled set: 2-9 adds none |
 | lockall --layouts 4 vs main 49fdc8cb6's lock (recorded fresh, 816 builds / 102 stages), --intended 2-9 | IN SCOPE (the lead's ruling); re-check `--intended 2-9,2-1,2-4,2-5`: **PASS, exit 0** ("lock: 98/102 stages unchanged", the four moved all intended; 116 s) | "lock: 98/102 stages unchanged". Moved: 2-9 (intended); **2-1 and 2-4 the whole lay**; **2-5 proto.dress**. = BUILD-29's lock on a2d3a384b and ae5d22ce6 exactly. Cause: 74d88d236 ENG-QUIET-c rebuilt seeds-2-1/2-4 (2-1: 6 seeds' plans, 2-4: 20; same seeds, same order; "Ships with release 6"); 2-5's dress is ENG-DECOR's. 2-7's list (f589b979a) is byte-identical to main's |
 | step 6 (a seed list WAS rebuilt): 41 test files pinning a seed or proven list, src + tools | PASS | 196 tests, 195 pass, 0 fail, 1 todo (R-165.312, on main: INT-R5 named it); 896 s; step6-files.txt |
-| suite 1/6..6/6 | the lead's tails | |
-| every seed list (17), split | the lead's tails | |
-| CI tool line, tierBots, tipwalk, storyTipScan, teachFirstScan full | TAIL-R6-e | the lead's 'tail' ruling |
-| paintcheck 0/3, 1/3, 2/3 | TAIL-R6-f | the lead's 'tail' ruling |
+| suite 1/6..6/6 (deploy.yml's 6 shards) | PASS | 768/768, 669/669, 659/659 (TAIL-R6-a, t-int-r6-tail-a 05d2f1683); 778 (777 + 1 todo), 733 (732 + 1 todo), 664 (663 + 1 todo) (TAIL-R6-b, ea6645528); 0 fail. They read src: carried |
+| every seed list (17), split | PASS | World 1: 9/9, 0 of 1,011 refused (TAIL-R6-c, d3ad66dc6); World 2: 8/8, 0 of 800 (TAIL-R6-d, 3991070e8). src and non-test tools: carried |
+| CI tool line (gates.yml `rolled`, its 49 test files whole, CI=1 FORCE_COLOR=1, pipefail), **on b926535f8** | PASS | 457 tests: 456 pass, 0 fail, 1 todo (the known chase-bot TODO, ENG-B4, as on 97412bf96); 540 s; riverRide.test.ts 28/28 inside it (b/rolled-toolline-b926535f8.txt). On 97412bf96 it was RED, 1 fail: riverRide.test.ts:278 (TAIL-R6-e 3730764da), fixed by R-165.574 |
+| tierBots (`npx tsx --test tools/inspect/tierBots.test.ts`), **on b926535f8** | PASS | 9/9; 237 s (b/tierBots-b926535f8.txt) (on 97412bf96: 9/9, 287 s, TAIL-R6-e) |
+| tipwalk --layouts 4, storyTipScan --check, teachFirstScan --check (full set) | PASS | `tipwalk: PASS`; 0 dropped over 17 stages, 158 laid lines; 0 misses over 3,622 rolls of 17 stages (TAIL-R6-e 3730764da / cf9eb7a13). They read src and non-test tools: carried |
+| R-165.574: riverRide.test.ts's 2-1 against-the-flow plant, **on b926535f8** | RE-PLANTED, PASS; THE PLANT BITES | riverRide.test.ts alone 28/28, 0 fail (b/riverRide-b926535f8.txt); with the skill removed for the whole file the file goes RED, 24/28: the plant fails ('upstream off, 0 more lives (at least 5)', on child N 15: 11 -> 11), and so do the on-rows (child N 16 rescued, 8 lives) and the two SKILLS.reAim tests that need the skill (b/riverRide-skilloff-b926535f8.txt). Below |
+| paintcheck, its 3 parts | PASS | 3/3, 383 known, 0 new (TAIL-R6-f, c51ab0759). src and non-test tools: carried |
+
+### R-165.574: the 2-1 against-the-flow plant, re-planted once (b926535f8)
+- The red: on 97412bf96 the child on Normal, seed 8, lost 2 lives without SKILLS.upstream and 1 with it (+1; the plant needs +5). Cause
+  (R-165.574, proven 11-27): any branch holding both main's ENG-THUMB C14 re-plant and 74d88d236's rebuilt 2-1 proven list fails it; main
+  is 28/28.
+- The test's own method, on frozen 97412bf96: 2-1, the child and the middle on Normal, seeds 1-40, skill on and off, castRun as the test
+  calls it (t-int-r6 `reference/qa-reports/INT-R6/b/up-r6b-2-1-childmiddle-normal.txt`, script `b/up.mts`; it reproduces the test's seed 8
+  exactly: 1 -> 2). RESCUED off while clean on: child N 5, 7, **16**, 17, 19, 24, 26, 32, 35. 5+ MORE LIVES: 17 child N seeds, the widest
+  6 (1 -> 13), 17 (0 -> 12), 15 (0 -> 11), 26 (0 -> 11, rescued off), 11, 39, 40 (+10). The middle: best +4, no rescue (as at C12 and C14).
+- The plant now: rescue case child N 16 (kept); lives cases child N 15 (+11, kept), **39 (0 -> 10, clean both ways, new: replaces 8)**,
+  6 (+12, kept). UPSTREAM_MORE stays 5; no check dropped or loosened (law 22). Seeds 11 and 40 (+10) were not taken: both are already
+  KEPT_CLEAN rows.
+- The plant bites: `b/off.mts` makes SKILLS.upstream read false for the whole file (writes ignored), so the skill is gone: the file goes RED, 24/28: the plant fails ('upstream off, 0 more lives (at least 5)', on child N 15: 11 -> 11), and so do the on-rows (child N 16 rescued, 8 lives) and the two SKILLS.reAim tests that need the skill (b/riverRide-skilloff-b926535f8.txt).
+
+### The carry proof (97412bf96 -> b926535f8)
+- `git diff --stat 97412bf96 b926535f8 -- src`: EMPTY. `git diff --name-only 97412bf96 b926535f8`: `tools/inspect/riverRide.test.ts`, the
+  only file. `grep -rnE "(from|import\()\s*['\"][^'\"]*riverRide" src tools`: no importer (exit 1; `grep -rn riverRide.test` finds only
+  comments in firsttimer.ts). deploy.yml's 6 shards run src tests only.
+- So every gate run on 97412bf96 carries: the shards, the 17 seed lists, the lock, step 6, the builds, chunkcheck, build:store, artcheck,
+  clipcheck, drawcheck, kbdcheck, buildcheck, paintcheck, tipwalk, storyTipScan and teachFirstScan read src and non-test tools; the fast
+  gates (knowncheck, generality, roadmapcheck, timecheck) read no test file this commit changes. tsc ran again on frozen b926535f8:
+  exit 0. The CI tool line (which runs riverRide.test.ts) and tierBots ran again on b926535f8 (rows above).
+
+### castBots 2-1 and 2-4 vs main (CASTTABLE; TAIL-R6-g, t-int-r6-tail-g f122533d4, rows and REPORT in reference/qa-reports/INT-R6/tail-g/)
+Seeds 1-40, both settings, all five bots, candidate 97412bf96 vs main 49fdc8cb6, 0 errors. On BOTH trees every bot clears every seed on
+both settings: 40/40 shrine, 40/40 pass, 0 rescues, 0 hits, 0 gave up, 0 stranded. The lead's ruling: PASS.
+
+| Water lives, Normal (main -> candidate) | kid | adult | child | middle | expert |
+|---|---|---|---|---|---|
+| 2-1 | 10 -> 8 | 0 -> 0 | 26 -> 27 | 14 -> 16 | 9 -> 8 |
+| 2-4 | 39 -> 37 | 34 -> 33 | 143 -> 146 | 78 -> 85 | 99 -> 103 |
+
+Easy: 0 on both trees. 31 rows moved, only on the seeds ENG-QUIET-c rebuilt (2-1 seeds 3, 9, 28; 2-4 seeds 2, 3, 8, 9, 19, 31), all class
+(ii): water lives +-1 to 2 and time only; on every moved seed a Normal bot clears with 0-1 lives; the drownings fall on the same water
+bands on both trees.
 
 ## Google Play: PLAY-STORE-RULES §6
-| # | Item | Holds? | Proof (on 97412bf96 unless named) |
+| # | Item | Holds? | Proof (on 97412bf96 unless named; carried to b926535f8: no src change) |
 |---|---|---|---|
 | 1 | Nothing under the insets, both ways, foldable | holds | clipcheck (every menu screen and pop-up, 412x915 / 915x412, fresh/old/done saves, insets emulated): "PASS (83 known)", 0 new; kbdcheck PASS (123 s, CI=1 FORCE_COLOR=1). In play: the HUD and goal card are main's components (only goalInfo.ts's words change) |
 | 2 | Back is sensible | holds | no new screen or route: src/components changes only hud/goalInfo.ts (the goal words); App.tsx identical to main (shipcheck) |
