@@ -39,8 +39,8 @@ unproven until it reproduces). probe/darkfair.mts SEEDS=30 ON 9b2c9f0e7 (boxk/da
 test there is red. So the PROBE MISSES WHAT THE TEST SEES (D15): its 0/17 counts nothing yet. FIRST NEXT: make the probe reproduce dark 11
 on 9b2c9f0e7. The test file also imports realPlay.ts and worlds/w6Swing.ts (dark.test.ts:16, :21) before built(), and the probe does not: a
 registration side effect may change the lay. TRIED (8b9786059, boxk/darkfair-30-9b2c-imports.txt): with both imports, still 0, so that is not it.
-RUNNING: dark 11 ALONE by an exact pattern on 9b2c9f0e7 (boxk/dark-11-only.txt). If it passes alone, test 1 leaves state behind
-(ENG-DARK's file: to the lead, not ours). If red alone, call built() from a throwaway test until Easy 30's breach (rim 861,1162
+DARK 11 ALONE by an exact pattern on 9b2c9f0e7 (boxk/dark-11-only-9b2c9f0e7.txt): RED, the same breach. So test order IS ruled out, and the
+probe's build differs from the test's built(). NEXT: call built() from a throwaway test until Easy 30's breach (rim 861,1162
 onto 795,1449) prints. Then re-run the 17 and trace dark 11/16/2/4 and darkBots 21/29/31 on the PROVEN probe.
 (B) THORNS (probe/thorns.mts ST31=1, on 632362774, first chain): 0 hurt sources on T's landings on the 5 rolls before the refusal, and
 0 hurt sources ON THE WHOLE STAGE (no thorn vine, hurt floor, heart fall or enemy anywhere); PLANT=1: 15/15 CAUGHT (thornVine,
