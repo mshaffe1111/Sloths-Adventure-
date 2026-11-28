@@ -2,9 +2,8 @@
 
 ## EXACT NEXT STEP (written Sat 11/28 6:30 PM ET by `TZ=America/New_York date`; t-eng-w3 still 9c01b3cc by ls-remote)
 ITEM 1 (R-165.612) NOT YET FROZEN, ONLY FOR WANT OF THREE RUNNING GATES, no red seen. Code head 67fafe60 (frozen worktree, chattr).
-RUNNING on frozen 67fafe60 (counts go to t-eng-dypx-late if they end past the line): (a) lockall --layouts 16 --out (base 9c01b3cc
-DONE: 3264 builds of 102 stages); compare with scratch lockdiff.py, bar = 0 builds moved (no shipped brick declares dyPx);
-(b) the D168 set = the 293 test files that import pipeline.ts or types.ts (`git grep` of the import, d168.txt), at 394 ok 0 not ok;
+RUNNING on frozen 67fafe60 (counts go to t-eng-dypx-late if they end past the line): (a) the lock: DONE, 0 of 3264 builds moved
+(below); (b) the D168 set = the 293 test files that import pipeline.ts or types.ts (`git grep` of the import, d168.txt), at 394 ok 0 not ok;
 any red is run ALONE on a worktree of 9c01b3cc and named inherited or mine with its file:line; (c) the full CI tool line (gates.yml:157).
 On all three green: FREEZE = 67fafe60 (+ this report) -> '@parent' with the hash.
 ITEM 2 (R-165.609): start from t-eng-flag-609-late b6869e45 (the lead's message, read 6:22 PM ET). Its 5 plants (ENG-FLAG-609/planted-faults.py, the
@@ -34,7 +33,8 @@ read ENG-FLAG-c's plan at the top of t-eng-flag-b's ENG-FLAG/REPORT.md first (no
 - Plants on a worktree of 67fafe60, each alone (plants.txt): tempo scales dyPx again -> fail 1; dyPx unread -> fail 3; the clamp
   refusal off -> fail 1; the both-declared refusal off -> fail 1. CAUGHT 4 of 4.
 - tsc exit 0 (frozen 67fafe60); generalitycheck PASS (68 engine files, 26 literals, 26 known).
-- LOCK_PENDING
+- Lock, lockall --layouts 16 --out on frozen 9c01b3cc and frozen 67fafe60: 3264 builds of 102 stages each, 0 builds moved, 0 stages
+  moved; the two files are byte-identical (sha256 0bef21aeb5bb4ccd both) (lock-67fafe60-vs-9c01b3cc.txt, lockdiff.py).
 - D168_PENDING
 - CI_PENDING
 
