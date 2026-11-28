@@ -372,6 +372,27 @@ test('towerCatches going down, where every catch height under an end lies in a b
   }
 });
 
+test('towerCatches going down runs an end on past a bounce\'s throw column onto sound wood in view, with no bough, where a full-speed walk-off lands on that wood with margin (ENG-ROOF (b), drafted 3-1 normal 7)', () => {
+  // (the kit's normal 7, y less 2,731: the end 450-669 at y 214, its fall line x 693 20 px past the cap's column 559-673; the wood
+  //  712-890 131 px under it lies 19 px beyond the fall line, so every bough under the end lay in the throw and the roll was refused
+  //  for a 380 px drop on dcccd164)
+  const W = 1280, FLOOR = 3000;
+  const end = solid(450, 214, 219, 1), cap = { id: 2, x: 581, y: 564, width: 70, height: 24, type: 'bouncy' } as Platform;
+  const wood = solid(712, 345, 178, 3), capWood = solid(543, 594, 217, 4), floor = solid(0, FLOOR, W, 9);
+  let cs: ReturnType<typeof towerCatches> = [];
+  assert.doesNotThrow(() => { cs = towerCatches('down', [end, cap, wood, capWood, floor], [], FLOOR, W); }, 'the lay refuses the roll');
+  const run = cs.find((c) => c.y === end.y && c.into?.includes(end.id));
+  assert.ok(run && run.x <= end.x && run.x + run.w > end.x + end.width, `the end is run on, as one piece: ${JSON.stringify(cs.filter((c) => c.y === end.y))}`);
+  const pieces = [...[end, cap, wood, capWood, floor].filter((p) => !cs.some((c) => c.into?.includes(p.id))), ...cs.map((c, k) => solid(c.x, c.y, c.w, 200 + k))];
+  assert.deepEqual(towerFalls('down', pieces, FLOOR, W), [], 'every end is caught');
+  const S = pieces.find((p) => p.y === end.y && p.x === run!.x)!;
+  for (const setting of ['easy', 'normal'] as const) {
+    const w = new Landings(pieces, setting).walk(S)[0];
+    assert.ok(w.piece && w.piece.x === wood.x && w.piece.y === wood.y, `${setting}: the walk off x ${S.x + S.width} lands first on ${w.piece ? `x ${w.piece.x}-${w.piece.x + w.piece.width}, y ${w.piece.y}` : 'nothing'}`);
+    assert.ok(w.mid >= wood.x + LAND_IN.px && w.mid <= wood.x + wood.width - LAND_IN.px, `${setting}: his middle lands at x ${Math.round(w.mid)}, under ${LAND_IN.px} px inside the wood`);
+  }
+});
+
 test('going down, an end 19 px in from the wall line is run on into the wall: its slot read off the run it makes, never the run-on alone (ENG-DARK box 26, the drafted 3-1 Easy 6)', () => {
   const W = 1280, FLOOR = 1900;
   // (wood to 1176, a bridge 1176-1241 on it: the bridge's right end steps off onto the wall line, x 1260 (offEnd), where no catch can

@@ -1,7 +1,7 @@
 # ENG-ROOF: a down tower never roofs a bounce piece: his head room over it and its throw column kept, in the tower piece for every world (R-165.594)
 
 ## EXACT NEXT STEP (box 3 end; (b) on t-eng-roof-wip-b 51154ce6, base t-eng-w3 dcccd164; box3/TRACE.md has the detail)
-1. RED FIRST for 4b's 'needs no bough' branch: a toy of n7 (end 450-669@2945, cap 581-651@3295, wood 712-890@3076), RED/GREEN/planted (kit-proven only).
+1. DONE in box 3: n7's toy (tower.test.ts 'drafted 3-1 normal 7'): RED on dcccd164 (380 px), GREEN, planted (no-bough branch out) RED (box3/n7-toy-*).
 2. THROW-COLUMN REFUSALS LEFT: 0 of 48. The 4 left (Easy's lay, roll 0; box3/dump-left-refusals-11-19.txt, one.mts + a DUMP line in a
    scratch tree): a CATCH 31-211@4150 (s11) / 33-213@4109 (s19), its fall line 235/237 short of sound wood 254/264 by 19-27 px, NO bounce
    within 300 px across or 620 under. s19's is on base too, identical; s11's is newly exposed (base refused roll 0's Normal lay first).
