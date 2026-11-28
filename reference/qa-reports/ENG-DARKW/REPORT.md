@@ -1,12 +1,12 @@
 # ENG-DARKW (R-165.597, R-165.598, R-165.603, 3-1's dark words): box 5
 
-## EXACT NEXT STEP (stamped Sat 11-28 3:49 PM ET by `TZ=America/New_York date`; box 5)
-LANDING (step 1): WAITS on the lead's t-eng-w3 tip (lure + tower A); then merge it BY HASH into t-eng-darkw-land a3abcf27, freeze, tsc +
-the files either side changed and their importers, ff t-eng-w3, ls-remote equal, hash to '@parent'
-(box5/tr/land.sh <tip> <outdir> does merge..shards; its merge and set steps were dry-run here, the script whole is NOT yet run). R-165.603 (step 2): every trace done
-(below); verd.mts real + toy 0 touching pairs, 0 red; FREEZE = 329b1672 (sent to the
-lead for tails), land on relay after the dark words (re-run the D168 set vs that landing head). Then R-165.597: no live case in seeds 1-80 on the 603 head: plant it on box 3's traced
-geometry (a toy) so it is RED on the 603 head; R-165.601 from the 3 give-up rims.
+## EXACT NEXT STEP (stamped Sat 11-28 4:01 PM ET by `TZ=America/New_York date`; box 5)
+LANDING (step 1, the lead's GO, tip e55091bc): MERGED by hash: t-eng-darkw-land 47b7953e (parents a3abcf27 + e55091bc; ls-remote
+equal); frozen /home/user/wt/land; tsc EXIT 0 (box5/land-tsc-47b7953e.txt). The D168 set (29 files changed either side, 252 test
+files: box5/land-set-47b7953e.txt) was RUNNING in 3 shards at hand-over: UNRUN. NEXT: re-freeze a worktree of 47b7953e, run that
+set (tr/land.sh's last 4 lines), every shard 0 fail; THEN `git push origin 47b7953e:t-eng-w3` (a fast-forward, no force),
+ls-remote equal, hash to '@parent'. R-165.603 FROZEN 329b1672 (TAIL-603-a/b at the lead): lands after, merging the then-tip the same
+way (redo its D168 set vs that head). Then R-165.597 (no live case in seeds 1-80: plant on box 3's geometry), R-165.601 (the 3 give-ups).
 ## Done-items (box 5)
 - D168 set of R-165.603 vs f6c18672 (box5/tr/importers603.mjs on 329b1672: dark, darkBots, rootLay, rootRow, sporeBots, w3HazardAsks;
   + darkHarness): rootLay/rootRow/sporeBots/w3HazardAsks on frozen ddda74df 19/19, 0 fail, EXIT 0 (box5/d603-imp-ddda74df.txt) + box 4's
@@ -43,7 +43,7 @@ geometry (a toy) so it is RED on the 603 head; R-165.601 from the 3 give-up rims
 ## Learned (box 5): sort rule 28's classes by the rescue SPOT first: build both trees there (darks, lights, sleep flags, pieces) and read
    the run's dark record (unlit, gaveUp); equal spot + clean record = the cause is upstream timing (class ii); then find the parting frame.
    Lessons: LAWS 3, 5, 22; D57 (queue at every step), D59 (runs named UNRUN at hand-over), D67 (no wait loops); level.md rule 28.
-## Unresolved: the landing (waits on the tip); R-165.603's landing (after ours); R-165.597, R-165.601; engine-core.md.
+## Unresolved: the landing's 252-file set (UNRUN) and the ff of t-eng-w3; R-165.603's landing (after ours); R-165.597, R-165.601; engine-core.md.
 
 ## Box 4 (full text at 35d76d5b): R-165.603's three whole-file reds traced (merge right, pins old) and re-pinned on ddda74df (ACCEPTED);
    whole dark + darkBots + darkHarness 58/58; lock 102/102 unchanged (firefly darks W6/W8 included); base x40: 968 darks, 307 touching
