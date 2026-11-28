@@ -1,0 +1,24 @@
+=== shard 4/6 start Sat Nov 28 11:58:48 EST 2026
+shard 4 exit 0
+# tests 685
+# pass 685
+# fail 0
+# cancelled 0
+# duration_ms 260565.102125
+=== shard 5/6 start Sat Nov 28 12:03:09 EST 2026
+shard 5 exit 0
+# tests 725
+# pass 725
+# fail 0
+# cancelled 0
+# duration_ms 238672.343558
+=== shard 6/6 start Sat Nov 28 12:07:08 EST 2026
+shard 6 exit 0
+# tests 621
+# pass 619
+# fail 0
+# cancelled 0
+# duration_ms 792459.086366
+ALLDONE
+
+[exited with code 0]
