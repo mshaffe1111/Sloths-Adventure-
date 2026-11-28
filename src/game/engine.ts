@@ -9240,14 +9240,8 @@ export class GameEngine {
         woke++;
       }
     }
-    if (woke) {
-      sound.playShrineUnlocked();
-      const id = this.currentStage.config.id;
-      if (!tipHeard(id, 'glow:woke')) {
-        markTipHeard(id, 'glow:woke');
-        this.guide('The glowworms noticed you! They light up when you stop and listen.', 4.5);
-      }
-    }
+    // (no line when they wake: eng.glow.woke is retired by the story keeper, lines-3-1.md:66, a second teach of the dark's lesson)
+    if (woke) sound.playShrineUnlocked();
   }
 
   /**

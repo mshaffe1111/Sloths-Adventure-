@@ -116,7 +116,7 @@ export const FIRST_OF: Readonly<Record<string, string>> = {
   'Sticky webs! They slow you down.': 'web',
   'The tide rises and falls.': 'tide',
   'So dark. Follow the fireflies.': 'firefly',
-  'Too dark to see. Stand still and listen...': 'dark',
+  'Too dark? Stand still. The glowworms will wake.': 'dark',
   'These tiles crumble!': 'crumbleTiles',
   'Sleepy spores puff out here.': 'spores',
   'Gusts blow on a beat. Watch the leaves.': 'gusts',
@@ -212,7 +212,8 @@ export const ZONE_LINE: Readonly<Record<string, string>> = {
   web: 'Sticky webs! They slow you down.',
   tide: 'The tide rises and falls.',
   dark: 'So dark. Follow the fireflies.',
-  darkStill: 'Too dark to see. Stand still and listen...',
+  /** the story keeper's 3.dark.fallback (reference/story/lines-3-1.md, t-story 3557af5c), word for word: a dark zone whose lights sleep */
+  darkStill: 'Too dark? Stand still. The glowworms will wake.',
   crumble: 'These tiles crumble!',
   spore: 'Sleepy spores puff out here.',
   wind: 'Gusts blow on a beat. Watch the leaves.',

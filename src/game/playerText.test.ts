@@ -169,6 +169,20 @@ for (const [save, recs] of [['old save', false], ['save with records', true]] as
 // (PLAYERTEXT_DUMP=1: print every failure in full, known or not)
 if (process.env.PLAYERTEXT_DUMP) for (const [k, f] of results) if (f.length) console.log(`\n## ${k}\n  ${f.join('\n  ')}`);
 
+// the dark zone's words (ENG-DARKW, R-165.597/.598's change; the story keeper's reference/story/lines-3-1.md on origin/t-story 3557af5c):
+// a dark zone whose lights sleep says 3.dark.fallback word for word, Tips knows it as the dark's first line (dotTips FIRST_OF, D50), and
+// the retired words are said nowhere: "Too dark to see. Stand still and listen..." (the zone line) and eng.glow.woke (RETIRE, no replacement)
+test("the dark zone's words: darkStill is the keeper's 3.dark.fallback word for word, and the retired zone and glow lines are gone", async () => {
+  const { ZONE_LINE, firstOf } = await import('./dotTips.ts');
+  assert.equal(ZONE_LINE.darkStill, 'Too dark? Stand still. The glowworms will wake.', '3.dark.fallback');
+  assert.equal(firstOf(ZONE_LINE.darkStill), 'dark', "Tips says it as the dark's first line");
+  assert.equal(firstOf('Too dark to see. Stand still and listen...'), undefined, 'the retired zone line is keyed nowhere');
+  const { readFileSync } = await import('node:fs');
+  const engine = readFileSync(new URL('./engine.ts', import.meta.url), 'utf8');
+  assert.ok(!engine.includes('The glowworms noticed you!'), 'eng.glow.woke retired (lines-3-1.md:66): the engine never says it');
+  assert.ok(!engine.includes('Stand still and listen'), 'no "listen" line in the engine');
+});
+
 test('player text: every known entry names a real check (a renamed list must not hide one)', () => {
   const missing = [...KNOWN].filter((k) => !results.has(k));
   assert.deepEqual(missing, [], `entries in playerText.known.json that match no check: delete them:\n  ${missing.join('\n  ')}`);
