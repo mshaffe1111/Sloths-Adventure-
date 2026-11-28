@@ -34,7 +34,7 @@ NEXT, IN ORDER (on the same frozen head 1b289d86f; nothing below has started unl
 2. (TAILS RUNNING, not yours) shards 1-6, `deploy.yml:38` word for word (`npx tsx --test --test-shard=<i>/6 src/audio/*.test.ts src/game/*.test.ts
    src/components/*.test.ts src/components/**/*.test.ts src/game/gen2/*.test.ts src/game/gen2/worlds/*.test.ts src/game/art/*.test.ts`),
    on frozen 1b289d86f: TAIL-CATCH-a shards 1-3 + seedlist 1-4, TAIL-CATCH-b shards 4-6 + the CI tool line (gates.yml:157) +
-   tierBots; read their counts lines. YOURS: the normal-4 stills at y 10364 on both trees, upright and sideways, looked at first (proof-l/shoot14.mjs).
+   tierBots; read their counts lines. The normal-4 stills are DONE (below). Were: at y 10364 on both trees, upright and sideways, looked at first (proof-l/shoot14.mjs).
    Every red: file:line, run alone on 7a580aefc (R-165.576's mixer/support.test.ts:27 is inherited and outside the suite globs).
 3. LAND on t-eng-w3 by fast-forward from f7e76b765 (`git push origin 1b289d86f:refs/heads/t-eng-w3`, no force, never rebase), only
    after the lead has read the classes below and the gates are green; `git ls-remote` equal; message the lead the hash and every counts line.
@@ -95,11 +95,17 @@ DONE THIS BOX:
   started two TAILS on frozen 1b289d86f: TAIL-CATCH-a (shards 1-3, seedlist 1-4) and TAIL-CATCH-b (shards 4-6, the CI tool line,
   tierBots). This box ran none of those. The normal-4 stills were NOT shot: the lead's ruling B came first, and the box line came
   before either.
+- THE NORMAL-4 STILLS at y 10364, both trees, upright and sideways (proof-l/shoot14.mjs `<root> <port> <out> <label> 4 normal 1000
+  10364`, run one after the other; proof-o/stills/), all four looked at by me first. **Polish check, CLEAN on the candidate:** the wood
+  under Pokey meets end to end (the shooter's near list: cand 854-1054@10364 + 1054-1176@10363, base 854-1054@10364 + 996-1176@10363,
+  the overlap the tower removes; in base's upright still the plank lies over the next one, about x 130-150 px). The HUD clears the top,
+  and Pokey reads on the vine in both orientations. The vine and its post stand 26 px left of base's (the moved vine of every castBots
+  row), and the merged bough above runs over the post's top as one plank, upright and sideways. Nothing rough.
 SUGGESTION (a ready packet, not this job's): firsttimer's rescue never fired on adult normal 3 (candidate), standing 60 s at x 574 y 5098.
   Objective: a bot that stands still for N s with no stuck record is rescued or recorded as stuck, so a stage can't time out without a
   name. Files: tools/inspect/firsttimer.ts. Done-item: a planted toy (a bot parked on a ledge it does not leave) that times out with
   stuck [] before the change, and records a stuck entry after it.
-UNRESOLVED (named plainly): the normal-4 stills are not shot. The tails'
+UNRESOLVED (named plainly): the tails'
   counts are not in. reference/handoffs/engine-core.md is NOT rewritten this box (nothing in the engine changed, and the box went to
   the trace). Not landed: t-eng-w3 = f7e76b765.
 LESSONS APPLIED: D170/D171 (castBots first: the one gate that can still send the fix back); D115 (both trees frozen, a write refused before
