@@ -1,56 +1,43 @@
-# ENG-DARKW (R-165.597, R-165.601; for 3-1 READY R6): box 6, branch t-eng-dark597 from 329b1672 (R-165.603 frozen)
+# ENG-DARKW (R-165.597, R-165.601; for 3-1 READY R6): box 7, branch t-eng-dark597b-wip (R-165.597) from 535f304d; 601 on t-eng-dark597
 
-## EXACT NEXT STEP (stamped Sat 11-28 4:47 PM ET by `TZ=America/New_York date`; box 6, castBots read past the line)
-R-165.601 DONE both halves (darkRims' light; the bot's give-up on a woken light), each RED on 329b1672, GREEN, planted; lock 102/102;
-lay x40 identical; dark set 80/80; castBots x40 base vs head: 358 of 360 rows byte-identical, the 2 moved are exactly the base
-give-ups (below). NEXT: R-165.597 (plan below), then castBots again, D168 vs the landing base, FREEZE, hash to '@parent'.
-R-165.597 (not started in code; box 6's search tr/s597.mts measured the wrong press and was stopped): 1. the toy, RED on 329b1672:
-box 3's geometry (middle Easy 13 on f6c18672: a double pressed x 278 toward the rim at x 70, y 3975) rebuilt as a SHAPE toy on the
-toy row (darkBots.test.ts:39's pattern: placeAt the middle on Easy at a hop rim's piece, running, the rim's light asleep; force the
-two-press jump through his own draws, never a stub), red = r.dark.unlit non-empty. 2. the fix in firsttimer.ts startJump (:4513):
-judge AFTER every draw (the `this.jump = {...}` literal draws dblAt), so an unheld jump's stream is bit for bit the same: fly the
-planned flight (takeOffStep, then airStep on his steer, hold while t < hold, the second press at d2 as engine.ts:2681 secondJumpV with
-doubleV x Easy's ASSIST.doubleJump x drowsy x dragJump; first vy as engine.ts:7365), both ends of each later draw (the second press's
-hold :2829, a non-tier double's dblAt range); going over = past r.x in r.dir before coming down on r.piece (RimWatch.step,
-dark.ts ~:600); if it goes over and glowGo fails: undo the jump (climbJump, climbToX, edge, lateArmed, wheelHop, aimedDrop, nextStop,
-snapHop/bonkHop/bonkHops, lianaHop, pending, this.jump) and set glowStop as glowJump does. Plant: the flight check off -> RED.
-601's second half DONE (below). ALSO OPEN: the D168 set vs the LANDING base once the lead sends t-eng-w3's hash with 603 in it
-(merge it by hash; files changed: dark.ts, dark.test.ts, darkBots.test.ts, firsttimer.ts + every importer), frozen, 0 fail; FREEZE.
+## EXACT NEXT STEP (stamped Sat 11-28 5:13 PM ET by `TZ=America/New_York date`; box 7 at the line)
+STEP 1 (R-165.601 to land) NOT STARTED: no landed hash from the lead in my queue (t-eng-w3 at 47b7953e, the dark words only; 603 not on
+it yet). When it comes: merge it into t-eng-dark597 535f304d BY HASH (no rebase); tsc; generalitycheck; the D168 set vs that hash
+(changed src/tools either side since the merge base + every test that is or imports one, transitively: scratchpad tool d168.cjs, rebuilt
+from this text if lost); frozen; shards; 0 fail (R-165.576's mixer/support.test.ts:27 the one named inherited red); FREEZE (chattr, one
+hash) -> '@parent'. Then t-eng-dark597b = that frozen head + merge t-eng-dark597b-wip by hash; re-run the toy, the dark set and
+castBots x40 base (frozen 601 head) vs fix on that tree; FREEZE as its own head -> '@parent'.
+R-165.597 DONE on 535f304d's tree (below): toy RED, fix GREEN, planted; dark set 82/82; castBots x40 360/360 rows identical.
 
-## Done-items (box 6)
-- R-165.601 toy (dark.test.ts:399-421, onDarkToy): deepDrop's 560 px drop (its own light 1153,1347 at the stop's reach, over the
-  landing) + a neighbour's sleeping light 1153,1397 nearer it, past every stop on the rim's piece. RED on 329b1672 at dark.test.ts:418
-  ("its own at 1153,1347 ... (got 1153,1397)"; pass 0 fail 1 EXIT 1, box6/t601-red-329b1672.txt). FIX dark.ts:199-203 (stopWakes; darkGaps
-  :385 uses it) and :221-229 (the nearest covering light; if it sleeps and no stop on the rim's piece facing it wakes it, the nearest
-  covering light awake, clocked or woken there; none: the nearest). GREEN pass 1 fail 0 EXIT 0 (t601-fix.txt); the plant = the base run.
-- Real rolls 3-1 x40 both on 329b1672: 0 of 80 borrow (p601-329b1672.txt); deepDrop shapes: 12+ (seed 1 rim 1099,927 took 1112,1445).
-- Lay and bots' input IDENTICAL base vs fix, 3-1 x40 both: 80 rolls, 7129 lights, 7184 rims, 1524 run-off rims, cmp equal (lay-*.txt).
-- The give-ups TRACED (gave-fix.txt, gave2-fix.txt): child Easy 23, 24, 57 give up at box 5's exact times (123.73, 249.67, 206.07 s),
-  standing still FACING the rim (23: x 918 f -1 after a step back and the turn; 24: x 134 f 1; 57: x 145 f 1), the light in reach and
-  WOKEN at stop + 2.27 / 2.33 / 2.14 s; go needs woke + 1.6 (DARK_AHEAD easy) + 0.4 (stopReact) = stop + ~4.3 s; GLOW_GIVEUP fires at
-  stop + 4 s. Class (i), the BOT's, against its own doc (firsttimer.ts:3612: the give-up is for "a light that never wakes"); unlit [] in
-  all 3; the toy row reproduces all 3 (rolls 1-6: none). FIX firsttimer.ts:3682-3686: a woken light is waited for (bounded: woke + lead);
-  plant noWokeWait (:372-374). darkBots.test.ts:764 GREEN, :772 the plant. RED on 329b1672 at :768 (gaveUp ['the rim at x 876, y 5509
-  at 123.73 s']; pass 0 fail 1 EXIT 1, twoke-red-329b1672.txt); head: pass 2 fail 0 EXIT 0 (twoke-fix.txt).
-- tsc EXIT 0 (tsc-fix2.txt); generalitycheck PASS, 68 files, 26 literals, 26 known (gen-fix2.txt).
+## Done-items (box 7, R-165.597; t-eng-dark597b-wip)
+- Toy (darkBots.test.ts:785 doubleToy, tests :842 GREEN and :850 the plant): box 3's shape hand-built (lipToy's way): a floor 446 px,
+  its LEFT end a dark rim over a landing 281 px below; the rim's light asleep (an id no stage light has), woken when a grounded stop at
+  it is taken; the middle on Easy stood 208 px in (past GLOW_JUMP 200), running at it, his thumb given a double (bot.pending: the press
+  through startJump and all his own draws, never a stub). The plant asserts the press it planted: out 208, kind double, second press made.
+- RED on 535f304d (box7/t597-red-535f304d.txt; pass 1 fail 1 EXIT 1): darkBots.test.ts:845, no stop at the press; unlit "went over the
+  rim at x 20.68, y 580 (left end of 21-467) at 1.30 s with its landing dark (needs 1.6 s)".
+- FIX firsttimer.ts:4634 (startJump, AFTER every draw incl. the jump literal's dblAt: a jump it does not hold is bit for bit as before)
+  -> :3780 jumpOver: glowJump's rims (not runOff, his way, not given up, on his piece, any distance) not lit DARK_AHEAD; the planned
+  flight flown on the engine's own numbers (-PHYS.jumpV x drowsyJump x dragJump, takeOffStep then airStep on his steer, upOnly unsteered,
+  toX steered, the cut PHYS.cutV past the hold; the second press at d2, or past hold + DT and vy > dblAt, at secondJumpV(doubleV x (1 +
+  ASSIST.doubleJump x assistNow) x drowsy x drag), its hold flown at BOTH ends of flickHold's draw); over = RimWatch's (past the end, then
+  below its height + 4 before landing on it or higher ground). Over: his state put back (climbJump .. jump, as at entry), glowStop set
+  as glowJump's, the press not made. Plant noJumpFlight (:404). GREEN pass 2 fail 0 EXIT 0 (box7/t597-fix.txt).
+- Dark set on the fix (dark, darkBots, darkHarness, sporeBots, w3HazardAsks, rootLay, rootRow): tests 82, pass 82, fail 0, EXIT 0
+  (box7/tdark-597.txt; box 6's 80 + the 2 new). tsc EXIT 0 (tsc-597.txt); generalitycheck PASS 68 files, 26 literals, 26 known (gen-597.txt).
+- castBots 3-1 1-40 both settings all five bots (GEN2_DRAFT=3-1, --par 3; box7/cast-597.txt EXIT 0, rows-597.jsonl): rows 360, pass 58,
+  shrine 360, rescues 737, unlit 0, gaveUp 0. vs box 6's rows-fix.jsonl (the 601 head: `git diff df66ff94 535f304d -- src tools` empty):
+  same 360, moved 0 (box7/rowcmp-597.txt). Rule 28: no row moved, nothing to class; R-165.597 has no live case in 3-1 x40 (the lead's read).
+- NOT done in box 7: Step 1 (no hash); 597's re-run on the frozen 601 head (needs Step 1); lock (firsttimer.ts is a bot tool, no stage
+  build reads it: lockall unaffected; tierBots runs on firsttimer and is the lead's tail).
 
-## At the line (4:36 PM ET)
-- Lock (D170): base 329b1672 vs head, `lockall --layouts 16 --out` both: 3264 builds of 102 stages each, 0 stages moved (box6/lock-cmp.txt;
-  lock-329b1672.json, lock-fix.json; both EXIT 0). 3-1 itself unmoved (R-165.601 moves no roll, above).
-- Dark set on the head (both fixes): dark, darkBots, darkHarness, sporeBots, w3HazardAsks, rootLay, rootRow: tests 80, pass 80, fail 0,
-  EXIT 0 (box6/tdark-fix2.txt). D168 vs the LANDING base: not yet (603 not landed; the lead sends the hash).
-- castBots 3-1 1-40 both settings, all five bots, 329b1672 vs head (rows-*.jsonl, cast-*.txt, cast-counts.txt, rowcmp.txt; both EXIT 0):
-  base 360 rows, pass 58, shrine 360, rescues 737, unlit 0, gaveUp 2; head the same but gaveUp 0. Rows: 358 same, 2 moved, both class (i)
-  intended: child Easy 23 (t 245.4 -> 245.7 s) and 24 (294.1 -> 294.4 s), each the base give-up now waited out ~0.3 s, same end, rescues.
-- R-165.597: NOT done (code not started): cut for scope inside the box, plan above. No FREEZE yet: the head freezes once R-165.597 is in,
-  or as it stands if the lead rules R-165.601 lands alone (its castBots, lock and dark set above are then its freeze proof).
+## Learned (box 7)
+- Box 6's toy lesson held: the plant asserts the press it planted (x from the rim, kind, second press), so a RED cannot come from
+  another press. First run showed why: an AIR stop (overStop) is taken after he is over, and a toy that woke the light on ANY stop would
+  have lit his crossing; the toy wakes only a grounded stop.
+- A bot change that holds a press must be checked after every draw and must undo every field the press cleared (one `was` object).
+- Lessons: D15/D19 (generality PASS), D40 (597 on the 601 tree, not the frozen head), D59 (castBots and the dark set waited for),
+  D168 (pending the hash), rule 28 (x40 table, 0 moved).
 
-## Learned (box 6)
-- A give-up in the dark record is a fairness LEAD only after the wake time is read: all 3 were the bot's own clock (woke + lead past
-  GLOW_GIVEUP), not the piece. Proposed rule-28 note: a glow give-up's trace prints glowWake's time, the stop's start and the lead first.
-- A bot toy is built where the decision is made (tr/s597.mts placed him and read the wrong press, 800 px out): it names the press it
-  plants (x from the rim, kind, d2) and asserts that press happened before the outcome.
-- Lessons: D15/D19 (generality PASS), D40 (on 603's frozen head), D59 (castBots waited for), D168 (pending the landing base), D170 (lock), rule 28.
-
-## Box 5 (full text at 53ecf26e on t-eng-darkw-wip): the landing 47b7953e; R-165.603's D168 set 77/77; the six one-rescue fails class
-   (ii); the three glow give-ups (child Easy 23/24/57) are run-off rims whose light a stop FACING the rim reaches (R-165.601's lead).
+## Box 6 (full text at 535f304d on t-eng-dark597): R-165.601 both halves RED on 329b1672, GREEN, planted; lock 102/102; dark set 80/80;
+   castBots x40 358/360 identical, the 2 moved the base give-ups (child Easy 23, 24) waited out; gaveUp 2 -> 0.
