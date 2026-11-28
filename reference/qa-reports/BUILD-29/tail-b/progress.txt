@@ -9,3 +9,5 @@ END seedlist 1-4 exit=0 12:21:19 PM ET
 START seedlist 1-5 12:21:19 PM ET
 END seedlist 1-5 exit=0 12:23:49 PM ET
 START seedlist 1-6 12:23:49 PM ET
+SWITCH 2 (lead): runner and 1-6 stopped at 12:26:08 PM ET (1-6 unfinished, no result); 1-6..1-9 handed to TAIL-29g; 1-5 finished here (PASS, kept)
+START tierBots 12:26:15 PM ET
