@@ -1,10 +1,11 @@
 # ENG-FLAG-c: lane B box 3, the glow marker on t-eng-w3 9c01b3cc (R-165.603 merged by hash). Branch t-eng-flag-b. Opus 5.5 xhigh
 
-## EXACT NEXT STEP (written Sat 11/28 6:50 PM ET by `TZ=America/New_York date`)
-FROZEN: the marker on t-eng-w3 9c01b3cc = this commit's parent chain (code b814cd99; this commit adds reports only). Every D168 gate
-green (counts below). NEXT: (1) the lead starts the tails on the freeze hash. (2) On their green, LAND: merge the then-tip of t-eng-w3
-by hash (4c7712a9 at the freeze, R-165.601 + R-165.597: dark.ts darkRims; a trial merge here was clean), re-check the files both sides
-changed (dark.test + darkBots on the merge, tsc), fast-forward t-eng-w3, `git ls-remote` equal. (3) Ruling (a) below goes to ENG-DYPX.
+## EXACT NEXT STEP (written Sat 11/28 6:55 PM ET by `TZ=America/New_York date`)
+LANDED: t-eng-w3 4c7712a9 -> 68bd86b2 by fast-forward (`git ls-remote`: t-eng-w3 = t-eng-flag-b = 68bd86b2). 68bd86b2 = the freeze
+53747fa3 + t-eng-w3 4c7712a9 (R-165.601 + R-165.597) merged by hash, no conflict; re-checked on that tree: tsc 0, dark.test + darkBots
+63 pass 0 fail. OPEN in lane B, for ENG-DYPX: (1) R-165.609 on t-eng-flag-609 13cbb336 (+ t-eng-flag-609-late b6869e45: the hurt-side
+toy 5/5, the 3-1 real row, a 5th plant UNRUN); (2) ruling (a) below, after it. n11 on 3-1 stays refused until (a) lands.
+
 ## The lead's ruling (a) (its R-id the lead's): the tower flag placer falls back inside its own check's window. FOR ENG-DYPX, after R-165.609
 CAUSE (n11/probe-n11.txt, on t-kit-w3a 6faf6a11 + the marker + n11/n11-probe.patch): a hard node's flag is placed ONLY in
 [h - before, h - clear] = [h-2400, h-1500] (tower.ts:1479 `bestIn(h - rule.before, h - rule.clear)`), while the check accepts any flag in
