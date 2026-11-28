@@ -9,7 +9,7 @@ Stamped Sat 11/28 12:31 PM ET (`TZ=America/New_York date`). Branch t-build-29-ta
   src/game/gen2/seedList.ts and creating tools/probe.txt each failed with "Operation not permitted". A file in src/game/gen2/proven could
   still be created and removed. `git status --short` was empty after all three runs; HEAD still a2d3a384b1bbf5f126fbcdf9244b4b602b06e9be.
 
-## Results (one at a time, in this order; full output in seedlist-<stage>.log, timings in run.log)
+## Results (one at a time, in this order; full output in seedlist-<stage>.txt, timings in run.txt)
 | list | verdict | counts line | exit | wall |
 |---|---|---|---|---|
 | 2-9 | PASS | `seedlist 2-9: the verdicts refuse 0 of 100 listed seeds` / `PASS (100 seeds, each clean on both settings)` | 0 | 58 s |
