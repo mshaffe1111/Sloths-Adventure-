@@ -1,5 +1,70 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box 9, KIT-W3a-i; written 1:11 PM ET Sat 11-28 by `date`)
+Head: t-kit-w3a = 22e671c58 + 78ee2b922 (the stills trap) + e42e28bc1 (the trace) + 2a935da4f (the Glowworms card) + this report.
+RULINGS IN (do not re-ask): the lead's 1-5 (packet KIT-W3a-i); the lead's add-on: READY R3 = EVERY approved line of lines-3-1.md
+(t-story 3557af5c) wired word for word, each held by a playerText test, except the "listen" lines and 3-1.way (a KNOWN GAP: wayside.ts:4
+has no stage-1 slot; name it, invent none); the keeper's rulings (lines-3-1.md, its "two kit questions" section): the teach step stays;
+RETIRE hint.3-1.dark (dotLinesData.ts:187), eng.glow.woke (:190, and dotTips.ts:40), hint.3-2.dark (:191, and dotTips.ts:144);
+`3.dark.fallback` "Too dark? Stand still. The glowworms will wake." ONLY where a dark zone must carry a string and 3-1.teach.still has not played.
+DONE in box 9:
+1. RULING 1 TRACED: RED ONLY WITH THE KIT. Base t-eng-w3 4f49571e0, clean worktree, the same test: ok (box9/headroom-base-4f49571e0.txt);
+   kit 22e671c58: red normal 9 (box9/headroom-kit-22e671c58.txt). The pair (probe/hr2.mts, hr3.mts): the kit's cap 57 (bouncy 70 px,
+   x 774-844 y 8434, w3CapDown's m on its shelf 56 y 8464) under the TOWER's catch 151 (x 745-925 y 8366); the bounce's lip 58 is
+   x 564-716 y 8285, so the catch roofs the bounce too (his 48 px body standing on the cap reaches 4 px under it). ROOT: tower.ts:447
+   `solid` keeps q.type 'solid' only, and `cramped` (:451) reads it: the tower cannot see a bounce piece. ENGINE-WORTHY, sent to the
+   lead with file:line (D70: tower.ts not edited here). PROOF: :447 also counting 'bouncy', in a scratch tree never committed
+   (box9/tower447-planted.diff): w3.test.ts WHOLE 12/12 (box9/w3-whole-planted-tower447-bouncy.txt; box 8: 11/12). Only w3.test ran
+   with it: the engine lane runs every tower stage's tests. THE LEAD RULED: an engine defect for the whole game, NO brick stopgap; a new
+   engine box fixes it on t-eng-w3 with hr2.mts as its red and the lead sends the hash: roll NOW on this head, roll AGAIN after that merge.
+2. RULING 5: the 4 tools/art files of c7b2ad9a2 (78ee2b922), each byte-equal to that commit's parent here before taking it.
+3. STEP 0 (on frozen 22e671c58, 31 files: w3Level, w3HazardAsks, w3Noise, playerText, w3Tower + every test file importing w3.ts,
+   stagePlan.ts or stageClue.ts): 359 tests, 358 pass, 0 fail, 1 TODO (R-165.312 the roost boa, marked TODO in its file) (box9/step0.txt).
+4. RULING 2 BUILT (2a935da4f; the lead's (a): it counts toward Naturalist, Matt's standing rule badges.ts:383-384, a won medal stays
+   won, badges.ts:12 store.earned): ROAD_STAGES glowworms ['3-1','3-2'] (journalMet.ts:14), its ROAD_ENTRIES row 'Glowworms' first 3
+   (journal.ts:57), CREATURE_LORE.glowworms (creatureLore.ts:22), tip and lore word for word from lines-3-1.md (t-story 3557af5c); the
+   picture: PICKS glowworms = w3-props.webp glowHang1 (frames.mts), `python3 tools/art/journal/pack.py` (29 pictures, sheet 1608x900;
+   the card 103x176): it reads at card size and at half (box9/card-glowworms-full-half.png), no Hugging Face job. badges.test's medal
+   test moves to 19 (11 + 8 road; '3-1' in the cleared list; the earned-medal case kept: a save holding Naturalist stays earned), a new
+   playerText test holds the words. tsc 0 (box9/tsc-card.txt); journal, badges, playerText, pokeyJournal, medalStats, writtenKeys,
+   fixaWords, icons, storyNotice 152/152 (box9/card-tests.txt). clipcheck with shots on 2a935da4f: RUNNING at hand-over (box9/clipcheck.txt when it ends: box 9 finishes it past the line and commits the verdict). THE FINISHED SAVE: a save
+   that already holds Naturalist keeps it (store.earned; badges.test 'a medal already won ... stays won'); its medal line reads
+   'Meet all 19 creatures', progress 18/19 until it clears 3-1 (or 3-2). NOT YET: the journal and medal screens SHOT upright and
+   sideways on fresh/old/finished saves and judged (the clipcheck shots, or tools/art/kitaudit/shoot.mjs).
+5. STEP 2, ALL SIX BRICKS (probe/widths.mts pointed at frozen 22e671c58, box9/widths-frozen.mts.txt): 80/80 clean, 0 reds, 0 throws
+   (box9/p6-all.txt; box 7's pre-merge baseline 78/80, e11 e19 the 497/498 px blind drops: GONE). w3-still-dark laid 0 times (no teach
+   brief, as it must). NOTE for the engine box: head room is a TEST check, not a gen2 verdict, so normal 9 counts "clean" here with its
+   bounce roofed; the fix should make the roof a verdict too. The five single-brick configs started in one chain (box9/p6-<id>.txt):
+   RUNNING at hand-over (cap-down, cap-steps, shelf-hops, two-roots, root-down in turn; box 9 commits what finishes).
+NEXT, in order:
+a. Read the lead's answers (head room; the card). Engine lane: merge its tip BY HASH when it lands, re-run w3 whole. Stopgap: only as
+   the lead words it, marked `// STOPGAP` (level.md 26).
+b. STEP 2's five single-brick configs: read what box 9's chain left (above); any missing re-run (KEEP=<id>, two at a time) against
+   box 7's baseline (this file, "STEP 3 BASELINE").
+c. THE WORDS (R3): W3_TIPS (w3.ts:61) gets 3-1.teach.still, .drop, .puff and 3-1.dot.sky verbatim; the manifest (w3.ts:501) a
+   teachTips of the three teach ids; tip sockets `{ role: 'tip', allow: [id] }` as w1.ts:128 dot(). CAUTION: the arrival w3Ledge
+   (w3.ts:77) is World 3's shared start/rest/goal and the manifest has no briefs to refuse with (w3.ts:484-503; refuse is pipeline.ts:3519),
+   so a 3-1 socket there would speak on every World 3 start: give 3-1 its own arrival, `feel: ['3-1']` (+ `own: true` under a pick
+   brief; stagePool pipeline.ts:4662-4670), and keep w3Ledge out of 3-1's start (`not` + M.owns['3-1']). The distance test on the BUILT stage: T's
+   rim minus the tip's x >= 800 along tower.ts routeAt (the model: w1Arc17.test.ts:104-120); drop on w3Drops (w3.ts:96), puff on W,
+   sky on S's last rim. Then retire the three rows and their dotTips links; the dark zone's 'Too dark to see. Stand still and
+   listen...' is engine.ts ZONE_LINE (dotTips.ts:119 maps it): ENGINE-owned, ask the lead. Then playerText, dotLines, storyTipScan,
+   teachFirstScan, tipwalk whole.
+d. Steps 3-7 as the packet: the roll (AUDIT_TEACH=still, 8 seeds x both, probe/beats.py 16/16), castBots x40 both, stills (the
+   trap is in), freeze, land on t-eng-w3 by hash.
+POLISH CHECK (box 9): box9/card-glowworms-full-half.png, the card picture at its packed size and at half: the lit glowworm reads
+(face, raised arms, glowing bands, the thread's hook at the top), nothing clipped, no fringe on the dark card ground: PASS at card
+size. The journal and medal screens: NOT YET SHOT: clipcheck's walk (shots on 2a935da4f) opens the satchel's Journal tab and a medal close-up (Explorer III), never the
+   Creatures page with the Glowworms card nor the Naturalist medal; the next box shoots those two, upright and sideways, fresh/old/finished,
+   and judges them (the medal line must read 'Meet all 19 creatures').
+UNRUN in box 9: the roll, castBots, stills, the full suite and gates. Pushback: (1) reference/methods/two-hour-level.md does not exist
+on any branch fetched (t-eng-w3, t-plan-2h, t-plan-w3, t-ready-27-wip, studio, main, t-story); R1-R7 were read from the packet.
+(2) ruling 1's "red only with your changes = the brick's" did not hold: the brick is the trigger, the root is the tower's.
+(3) this REPORT is far over 60 lines (each box prepends); the lead's call whether to fold it.
+Learned (for level.md, PROPOSED): when a red shows only with a new piece KIND, first grep the engine's type filters for that kind
+(tower.ts:447 read 'solid' only) before reshaping the brick: the brick was fine; the engine was blind to it. Lessons applied: D70
+(no engine edit), D19 (the probe builds what the test builds), D36, D30 (stamps from date), D57 (notifications at each push), D59.
+
 ## EXACT NEXT STEP (box 8, KIT-W3a-h; written 12:34 PM ET Sat 11-28 by `date`)
 Head: t-kit-w3a = 87158b5eb, THE STEP 3 MERGE (the lead's message: the tower landed, t-eng-w3 4f49571e0, a fast-forward from
 f7e76b765) merged BY HASH, NO conflicts (223 files f7e76b765..4f49571e0; in src: src/game/gen2/darkBots.test.ts src/game/gen2/pipeline.ts src/game/gen2/tower.test.ts src/game/gen2/tower.ts src/game/gen2/towerMend.test.ts), on top of box 8's step 1 (9b22e03ec), two
