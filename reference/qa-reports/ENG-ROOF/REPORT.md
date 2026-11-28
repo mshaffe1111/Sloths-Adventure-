@@ -3,9 +3,9 @@
 ## EXACT NEXT STEP (box 3 end; (b) on t-eng-roof-wip-b 51154ce6, base t-eng-w3 dcccd164; box3/TRACE.md has the detail)
 1. RED FIRST for 4b's run-on-onto-wood branch (tower.ts, 'needs no bough'): a toy of normal 7 (end 450-669@2945, cap 581-651@3295, wood
    712-890@3076): RED on dcccd164, GREEN on 51154ce6, planted (branch out) RED. It went in on the kit's evidence, not a toy: name it.
-2. The kit's left refusals on 51154ce6 (box3/refusals-kit-fix.txt): __LEFT__. normal 2 (x 345-569@9681, 379 px: box 2's head-room half,
-   no bounce under it within 520 px) needs its geometry (box2/geom.mts on a roll-0 dump) before any rule; then cmp.mjs + plat.mts +
-   pdiff.mjs on every moved roll, by class (box 2's way).
+2. The kit's 4 refusals left on 51154ce6 (box3/refusals-kit-fix.txt), all on Easy's lay of the plan at roll 0: seeds 11 (x 31-211@4150,
+   497 px) and 19 (x 33-213@4109, 498 px), both settings, ends by the left wall: trace each (geom.mts on a roll-0 dump): throw column or
+   not, and if so why no beside; then plat.mts + pdiff.mjs on the 7 same-seed moves (n5 n8 n14 n16, e5 e14 e16) and seed 19 (both).
 3. lockall --check vs ENG-ROOF/lock-base-4f49571e0.json.gz (box 1: = ba8f4b10) with the key-set diff, on the FROZEN /home/user/wt-fix;
    seedlist 1-4 --check; then pre-freeze (D168: tsc, generality, the 8 tower test files), freeze, hash to the lead.
 ## 1. Done-items with evidence (t-eng-w3 4f49571e0 by `git ls-remote` at 1:05 PM ET and unmoved at every check since)
@@ -47,14 +47,14 @@
 - LANDING: t-eng-w3 44e0bbbdb -> dcccd164 (fast-forward, ls-remote equal), after both tails GREEN (the lead's relays) and the ruling.
 - Learned: count moved rolls by a full diff, ids dropped, and refusals from every roll's log. LESSONS: D15 D57 D36 D30 D52 D117.
 ## Box 3 (ENG-ROOF-c): (b) the mend beside the throw column (tower.ts 4b, before step 4's end is left open)
-- FINDING: the down invariant reads the STRAIGHT drop under the fall line (openEnds -> catchUnder), so a catch only the walk-off's drift
-  reaches is never 'caught' and a slow step-off still drops onto the cap. 4b therefore runs the piece on at its own height past the
-  column (seamed, merged into the piece), then lays a bough under the NEW end beside the column spanning its fall line (SLIDE), or none
-  where that fall line already drops onto sound wood in view; a full-speed walk-off must land it FIRST with LAND_IN margin on both
-  settings (landings.ts, the D46 judge). Trigger: a bounce whose throw band meets HEAD..most under the end and whose column meets the
-  spans step 4 may lay (n23: fall line 320, column 335-449: not IN it). Invariant, head room and throw rule unchanged.
-- TOY (tower.test.ts 'ENG-ROOF (b)', gaps 302/328/348): RED on dcccd164 ('302 px to its landing'), GREEN, planted (4b out) RED again;
-  base refuses every even gap 302-348, fix lays all 290-356 (328: 746-1210@214 merged, catch 572-752@298, column 752-866). tsc 0, generality PASS.
-- KIT e80ca0aa (box2's trace.mts + a per-roll marker, PROBE patch): base 24 refusals on 18 of 48 rolls; fix __FIX__.
+- FINDING: the down invariant reads the STRAIGHT drop (openEnds -> catchUnder): a catch only the drift reaches is never 'caught'. So 4b
+  runs the piece on past the column (seamed, merged), then a bough under the NEW end beside it spanning its fall line (SLIDE), or none
+  over sound wood in view; a full-speed walk-off lands it FIRST with LAND_IN margin, both settings (landings.ts, D46). Trigger: a bounce
+  whose throw band meets HEAD..most under the end, its column meeting step 4's SLIDE spans (n23: fall line 320, column 335-449).
+- TOY (tower.test.ts 'ENG-ROOF (b)', gaps 302/328/348): RED on dcccd164 ('302 px to its landing'), GREEN, planted (4b out) RED; base refuses even gaps 302-348, fix lays 290-356 (328: 746-1210@214, catch 572-752@298). tsc 0, generality PASS.
+- KIT e80ca0aa, 48 rolls (box2's trace.mts + a per-roll marker; PROBE patch; refusals.mjs counts REFUSED and Easy-lay FAIL lines): base
+  56 refusals on 28 rolls; fix 4 on 4 (n11 e11 n19 e19, see step 2); 0 errors both. 33 moved (kit-rolls-cmp.txt): 24 now lay the asked
+  seed at roll 0 (seeds 2-4 6 7 9 10 15 20 22-24, both), 7 same seed re-laid (n5 n8 n14 n16 e5 e14 e16), seed 19 42928->27090 (both).
+- UNRUN at hand-over: the lock (step 3), pre-freeze, freeze; base suite on dcccd164 running (1330 reported, 0 'not ok' so far).
 - Learned: read the invariant a fix must satisfy before shaping the fix (a 'beside' catch the straight-drop reading cannot see is no
-  catch); trace refusals per roll with a marker, never by order. LESSONS: D15 D21 D30 D36 D46 D52 D57 D59 D117. Not landed; not frozen.
+  catch); count refusals from EVERY refusal form (my first count missed Easy's FAIL lines: 24 read, 56 real). LESSONS: D15 D21 D30 D36 D46 D52 D57 D59 D117.

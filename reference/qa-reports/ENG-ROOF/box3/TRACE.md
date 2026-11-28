@@ -7,7 +7,7 @@
 - KIT TRACES: scratch trees /home/user/wt-kitbase (e80ca0aa) and /home/user/wt-kitfix (e80ca0aa + the fix), both with box2's
   probe-pipeline.patch (log lines only); trace.mts here = box2's + one `TRACE <setting> <seed>` stderr line per build, so each
   refusal is read per roll (refusals.mjs). Base: refusals-kit-e80ca0aa-base.txt, trace-kit-base.json.
-- d095274d (36 of 48 rolls, partial, stopped for 51154ce6): 6 refusals on 5 rolls (n2, n7, n22 x2, e2, e7) vs base 17 on 13 in the same rolls.
+- d095274d (36 of 48 rolls, partial, stopped for 51154ce6): 6 REFUSED lines on 5 rolls (n2, n7, n22 x2, e2, e7), counted before the counter read Easy FAIL lines.
 - POLISH: no drawing changed; moved rows go to castBots when the lead rules (D170/D132). PUSHBACK: the packet's 'a catch beside the
   column' alone cannot satisfy the down invariant (straight drop), hence the run-on; named, not silently changed.
 - SUGGESTION (lead's call): the same beside-mend for UP towers once the throw guard goes up too (box 1's suggestion).
