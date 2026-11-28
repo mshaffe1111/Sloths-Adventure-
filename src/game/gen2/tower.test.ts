@@ -18,6 +18,7 @@ import { cfg as runCfg, kit as runKit } from './toyWorld.ts';
 import { ARC_CODE, arcKit, gateKit, hopsUp, towerCfg, upKit, upManifest } from './toyTower.ts';
 import { fallSeconds, flagFurther, gapCatchY, LEAP, leaps, localExtent, HANG, offEnd, openEnds, walledEnd, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, stopVines, towerHandOns, towerVineCuts, towerFlags, towerGates, towerSkips, towerVaults, vertical, towerLids, ROOF, overlapRefused, downInvariant, TowerRefusal, trimSeams } from './tower.ts';
 import { climbX, CLIMB_CLEAR, VAULT_GAP } from '../vineTop.ts';
+import { Landings, LAND_IN } from './landings.ts';
 import type { Gen2Stage } from './types.ts';
 
 const ID = '5-93';
@@ -328,6 +329,44 @@ test('towerCatches going down never roofs a bounce piece: his head room over it,
     assert.ok(cs.some((c) => c.x <= 800 && c.x + c.w >= 800 && c.y < cap.y), `cap ${capY}: the shelf's open end is still caught over the cap`);
     const laid = [shelf, cap, under, floor, ...cs.map((c, k) => solid(c.x, c.y, c.w, 200 + k))];
     assert.deepEqual(towerFalls('down', laid, FLOOR, W), [], `cap ${capY}: every end is caught`);
+  }
+});
+
+test('towerCatches going down, where every catch height under an end lies in a bounce\'s throw column, lays the catch beside the column: a plain walk-off lands on it with margin, his head room and the throw kept (ENG-ROOF (b), R-165.594)', () => {
+  // (ENG-ROOF box 2, class B: 11 of 12 refused 3-1 kit ends sit 293-350 px over a bounce whose column overlaps them. Under such an end
+  //  a catch needs his head room under the shelf (HEAD, 84) and the throw over the cap (rise + HEAD, 265): at 328 no height fits, the
+  //  end's fall line (x 804) lies in the column (752-866), and the lay refused the roll (TowerRefusal; on dcccd164 every even gap 302-348
+  //  refuses, 300 and 350 lay). Box 1's shelf, cap and the shelf the cap sits on, the cap 302, 328 and 348 px under the shelf)
+  const W = 1280, FLOOR = 3000, bodyW = 44, HEAD = 84;
+  const rise = (PHYS.bounceV * PHYS.bounceV) / (2 * PHYS.gravUp);
+  for (const gap of [302, 328, 348]) {
+    const capY = 214 + gap;
+    const shelf = solid(828, 214, 382, 1), cap = { id: 2, x: 774, y: capY, width: 70, height: 24, type: 'bouncy' } as Platform;
+    const under = solid(716, capY + 30, 295, 3), floor = solid(0, FLOOR, W, 9);
+    const col = { x0: cap.x - bodyW / 2, x1: cap.x + cap.width + bodyW / 2 };
+    let cs: ReturnType<typeof towerCatches> = [];
+    assert.doesNotThrow(() => { cs = towerCatches('down', [shelf, cap, under, floor], [], FLOOR, W); }, `gap ${gap}: the lay refuses the roll`);
+    for (const c of cs.filter((c) => c.x < col.x1 && c.x + c.w > col.x0 && c.y < cap.y - 1)) {
+      assert.ok(cap.y - c.y >= rise + HEAD, `gap ${gap}: the catch at x ${c.x}-${c.x + c.w}, y ${c.y} lies ${cap.y - c.y} px over the cap, inside the throw (${Math.round(rise + HEAD)} px)`);
+    }
+    const pieces = [shelf, cap, under, floor, ...cs.map((c, k) => solid(c.x, c.y, c.w, 200 + k))];
+    for (const p of pieces.slice(4)) {
+      const over = pieces.filter((q) => q !== p && q.x < p.x + p.width && q.x + q.width > p.x && Math.abs(q.y - p.y) > 1 && Math.abs(q.y - p.y) < HEAD);
+      assert.deepEqual(over.map((q) => `${q.x}-${q.x + q.width}@${q.y}`), [], `gap ${gap}: the catch at x ${p.x}-${p.x + p.width}, y ${p.y} leaves him no head room`);
+    }
+    assert.deepEqual(towerFalls('down', pieces, FLOOR, W), [], `gap ${gap}: every end is caught`);
+    // (the way off the shelf's open end: the run of wood at its height he walks along, run on or not, and off its left end at full
+    //  speed the FIRST wood he lands on is a catch beside the column, his middle LAND_IN inside its ends (landings.ts, D46), both settings)
+    let S: Platform = pieces[0];
+    for (let q; (q = pieces.find((r) => r !== S && Math.abs(r.y - S.y) <= 1 && Math.abs(r.x + r.width - S.x) <= 1)); ) S = q;
+    for (const setting of ['easy', 'normal'] as const) {
+      const w = new Landings(pieces, setting).walk(S)[1];
+      const T = w.piece;
+      assert.ok(T && T !== cap && T.type === 'solid', `gap ${gap}, ${setting}: the walk off x ${S.x} lands first on ${T ? `${T.type} x ${T.x}-${T.x + T.width}, y ${T.y}` : 'nothing'}`);
+      assert.ok(T.x + T.width <= col.x0 || T.x >= col.x1 || T.y > cap.y, `gap ${gap}, ${setting}: the catch x ${T.x}-${T.x + T.width}, y ${T.y} lies in the throw column ${col.x0}-${col.x1} over the cap`);
+      assert.ok(w.mid >= T.x + LAND_IN.px && w.mid <= T.x + T.width - LAND_IN.px, `gap ${gap}, ${setting}: the walk off lands his middle at x ${Math.round(w.mid)}, under ${LAND_IN.px} px inside x ${T.x}-${T.x + T.width}`);
+      assert.ok(T.y - S.y >= HEAD && T.y - S.y <= TOWER.see, `gap ${gap}, ${setting}: the catch lies ${T.y - S.y} px under the shelf (his head room ${HEAD}, in view ${TOWER.see})`);
+    }
   }
 });
 
