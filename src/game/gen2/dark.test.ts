@@ -280,7 +280,7 @@ test("'every gap lit 1 s ahead' (litAhead): stood still until the landing woke a
   assert.equal(litAhead(crossings, 'easy').length, 1, 'the same wait is short of Easy\'s 1.6 s');
 });
 
-test("the cave mouth is lit (ruling (ii)): adult Easy roll 30 drops in from OUTSIDE the dark (x 175) onto a piece whose rim light is laid awake: darkLandings GREEN; that entry landing asleep: RED, the drop named", () => onDarkToy(() => {
+test("the cave mouth is lit (ruling (ii)): adult Easy roll 30 drops in from OUTSIDE the dark (x 1015, R-165.603: was x 175, a seam between two touching bricks' boxes) onto a piece whose rim light is laid awake: darkLandings GREEN; that entry landing asleep: RED, the drop named", () => onDarkToy(() => {
   const st = built(30, 'easy');
   assert.deepEqual(darkLandings(st, 'easy'), []);
   const zones: Zone[] = (st.zones ?? []).map((z) => {
@@ -289,7 +289,7 @@ test("the cave mouth is lit (ruling (ii)): adult Easy roll 30 drops in from OUTS
     return { ...z, lights: z.lights.map((l) => (mouth.has(l) ? { ...l, sleep: true } : l)) };
   });
   const red = darkLandings({ ...st, zones }, 'easy');
-  assert.ok(red.some((m) => m.includes('the rim he left outside the dark: the rim at x 175, y 2190')), red.join('; ') || 'nothing named');
+  assert.ok(red.some((m) => m.includes('the rim he left outside the dark: the rim at x 1015, y 580')), red.join('; ') || 'nothing named');
 }));
 
 /** (ENG-DARK box 14) the hop rim's SHAPE: on Normal rolls 1-40 (1-10 until box 18: the going-down lay left no such rim in them), a hop rim in the dark whose step-off piece (the highest under a body's
