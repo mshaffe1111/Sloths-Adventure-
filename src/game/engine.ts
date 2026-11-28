@@ -11,7 +11,7 @@ import { lastSheet } from './atlasLoader.ts';
 import { FlipFlopWatch, frameSpread, JitterWatch } from './glitchWatch.ts';
 import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
-import { FERN_HMM, ZONE_LINE } from './dotTips.ts';
+import { FERN_HMM, zoneLine, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
 import { stretchAt } from './chase.ts';
 import { newTide, onHeld, restartTide, stepTide, surging, TIDE, type TideSetting, type TideState } from './risingTide.ts';
@@ -2004,15 +2004,19 @@ export class GameEngine {
       // the first time a zone of each kind is close, say what it is (once a session)
       for (const z of zones) {
         if (this.zoneHinted[z.kind] || p.x < z.x0 - 420 || p.x > z.x1) continue;
+        // (one line for one lesson: while the stage's own teach of this zone's thing is still to come, its fallback waits and is tried
+        // again next frame; once the teach has played, zoneLine says nothing. dotTips zoneLineWaits)
+        if (zoneLineWaits(z, this.proto?.hints ?? [], p.x)) continue;
         this.zoneHinted[z.kind] = true;
         // (said in Dot's bubble, or Pokey's thought when she is away, once a stage: no words floating in the world, the Dot rework
         // 2026-10-29. Tips says each the first time on a save, dotTips.ts)
-        const kind = z.kind === 'dark' && z.lights?.some((l) => l.sleep) ? 'darkStill' : z.kind;
+        // (a zone line is the fallback for a lesson the stage did not teach itself: never after the stage's own teach of it, dotTips zoneLine)
         const zid = this.currentStage.config.id;
+        const zl = zoneLine(z, this.proto?.hints ?? [], (t) => tipHeard(zid, `tip:${t}`));
         // (8-4's whole stage is its dark, taught by its own jar lines: w8Lantern.ts LANTERN_LINES)
-        if (ZONE_LINE[kind] && !this.lanternRun && !tipHeard(zid, `zone:${kind}`)) {
-          markTipHeard(zid, `zone:${kind}`);
-          this.guide(ZONE_LINE[kind], 3.6);
+        if (zl && !this.lanternRun && !tipHeard(zid, `zone:${zl.kind}`)) {
+          markTipHeard(zid, `zone:${zl.kind}`);
+          this.guide(zl.text, 3.6);
         }
       }
     } else {
@@ -9243,14 +9247,8 @@ export class GameEngine {
         woke++;
       }
     }
-    if (woke) {
-      sound.playShrineUnlocked();
-      const id = this.currentStage.config.id;
-      if (!tipHeard(id, 'glow:woke')) {
-        markTipHeard(id, 'glow:woke');
-        this.guide('The glowworms noticed you! They light up when you stop and listen.', 4.5);
-      }
-    }
+    // (no line when they wake: eng.glow.woke is retired by the story keeper, lines-3-1.md:66, a second teach of the dark's lesson)
+    if (woke) sound.playShrineUnlocked();
   }
 
   /**

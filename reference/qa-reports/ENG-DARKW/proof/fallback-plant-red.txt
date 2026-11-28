@@ -1,0 +1,38 @@
+TAP version 13
+# Subtest: a zone line is the fallback: a dark zone whose lights sleep says darkStill, never where the stage's own teach of the dark already played
+not ok 1 - a zone line is the fallback: a dark zone whose lights sleep says darkStill, never where the stage's own teach of the dark already played
+  ---
+  duration_ms: 3.256338
+  type: 'test'
+  location: '/home/user/wt/work/src/game/dotTips.test.ts:241:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the teach played on this stage: no fallback
+    + actual - expected
+    
+    + {
+    +   kind: 'darkStill',
+    +   text: 'Too dark? Stand still. The glowworms will wake.'
+    + }
+    - undefined
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+    kind: 'darkStill'
+    text: 'Too dark? Stand still. The glowworms will wake.'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt/work/src/game/dotTips.test.ts:250:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 782.357792
