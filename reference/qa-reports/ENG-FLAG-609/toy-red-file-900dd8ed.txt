@@ -1,0 +1,4 @@
+# SyntaxError: The requested module './verdicts.ts' does not provide an export named 'fallHazard'
+not ok 1 - src/game/gen2/softDip.test.ts
+# pass 0
+# fail 1
