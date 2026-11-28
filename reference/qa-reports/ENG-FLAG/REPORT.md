@@ -8,7 +8,7 @@ lays no flag there (kit's) or a late keep-clear zone (a puff?) takes the flag do
 suggestion 2). NEXT: (1) the lead rules whether n11 is the kit's or the engine's; (2) if engine: probe one refusing roll (seed list in
 r1-797fbc25-marker.txt) with a print at pipeline.ts flagInZone naming each flag taken down near n11 and the zone kind that took it;
 (3) once the gates below finish green: freeze 1958d6e6+reports, '@parent', land on the relay as ruled. Gates still RUNNING at the line
-(lock tip/branch, 3-shard suite, CI tool line, seedlist 1-1): their counts are added below when they finish, or named UNRUN.
+(lock, CI tool line, seedlist: DONE, below; the 3-shard suite on frozen 1958d6e6: its counts are added when it finishes, or UNRUN).
 
 ## What landed on the branch (1958d6e6, the marker only; the FLAG_FIT 91 fallback is NOT here: t-eng-flag-fallback = be52e839)
 - zones.ts: `glow?: true` on Zone (the lead's ruling 1, an Architect-level type change); `keepsClear = !(dark && glow)`: the KIND,
@@ -25,7 +25,10 @@ r1-797fbc25-marker.txt) with a print at pipeline.ts flagInZone naming each flag 
 - Toy 'the glow marker' (dark.test.ts): 47b7953e + this test file: ruling A not ok (dark.test.ts:130, actual true), the glow marker
   not ok (dark.test.ts:144, actual true): pass 1 fail 2 (toy-red-47b7953e.txt). 1958d6e6: pass 3 fail 0 (toy-green-1958d6e6.txt).
 - Plants on a frozen worktree of 1958d6e6 (ENG-DARK/planted-faults.py, ONLY the 3): CAUGHT 3 of 3, exit 0 (plants-1958d6e6.txt).
-- tsc 0; generalitycheck PASS (26 literals, 26 known).
+- tsc 0; generalitycheck PASS (26 literals, 26 known). CI tool line (library, seedlist, yield, travelBots, paintFall tests): pass 50
+  fail 0. seedlist 1-1 --check: PASS (161 seeds, each clean on both settings), on the frozen 1958d6e6.
+- Lock vs 47b7953e (lock-vs-47b7953e.txt): 3264 builds, key sets equal; 94 of 102 stages unchanged; 3-1, 3-2, 3-3, 3-5..3-9 move in
+  `zones` ONLY, and those zones are equal with `glow` stripped on 256 of 256 builds (probe/zonesNoGlow.mts): the new key, nothing else.
 - 3-1's real row, probe/r1count.mts (KIT-W3a r1.mts + every error counted by family; r1.mts:54 prints only the first 4, so 4 'pool
   short' lines HID every flags line on 797fbc25: my first run read 0 flags on both sides for that reason only):
   - ff52d010 (box 1's head), my exact diff: marker 16 rolls, 16 clean, 0 refused, flags 0/16. No marker: 7 clean, 9 refused,
@@ -35,7 +38,7 @@ r1-797fbc25-marker.txt) with a print at pipeline.ts flagInZone naming each flag 
     kit's, identical both ways: pool short 219/16 rolls, node code 57/12, ask 144/16; 0 of 16 clean either way.
 
 ## Polish check
-No stills: 3-1 is a draft; whether the marker moves any registered stage is the lock's (RUNNING at the line). Nothing judged by label.
+No stills: no piece, flag, light or animal moves on any of the 102 (the lock: only the `glow` key); 3-1 is a draft. Nothing judged by label.
 
 ## Learned
 - Read the probe's print before trusting its silence: r1.mts prints errs.slice(0, 4), so 4 'pool short' errors hid every later family.
