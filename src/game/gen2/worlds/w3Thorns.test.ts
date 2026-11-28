@@ -83,10 +83,27 @@ test('a thorn floor in a DOWN tower (wall-less: lips are branches) is laid, hurt
     assert.ok(drawn > 0, `${d} ${seed}: the tower's thorn floor at x ${h.x} drew nothing`);
     // (the verdicts read its true look: a thorn bed hurtBeds paints is 'hurt-art' (drop.look-lies' heart row), never the bare 'ground' it
     // read before (pipeline.ts dropsOf knew only World 1's painter). Planted RED on 7de2da268: look 'ground'. Easy's moss: box 2)
-    if (d === 'normal') {
-      const { dropsOf } = await import('../pipeline.ts');
-      const dr = dropsOf(st as never, kit.manifest).find((q) => q.x0 === h.x && q.x1 === h.x + h.width);
-      assert.equal(dr?.look, 'hurt-art', `${d} ${seed}: the thorn drop at x ${h.x} reads ${JSON.stringify(dr)}`);
-    }
+    // (Easy's moss, box 2: a 'w3-moss' bed hurts nothing (HURT_BEDS hurts false) in a soft zone, so its drop is the soft drop it is: set
+    // back on the take-off, drawn as a painted pit floor, never a heart drawn as bare ground. Planted RED on 3a9ebccda: ends 'heart')
+    const { dropsOf } = await import('../pipeline.ts');
+    const { dropVerdicts } = await import('../verdicts.ts');
+    const dr = dropsOf(st as never, kit.manifest).find((q) => q.x0 === h.x && q.x1 === h.x + h.width);
+    if (d === 'normal') assert.deepEqual([dr?.ends, dr?.look], [{ kind: 'heart', to: 'take-off' }, 'hurt-art'], `${d} ${seed}: the thorn drop at x ${h.x} reads ${JSON.stringify(dr)}`);
+    else assert.deepEqual([dr?.ends, dr?.look], [{ kind: 'putback', to: 'take-off' }, 'pit-floor-art'], `${d} ${seed}: the moss drop at x ${h.x} reads ${JSON.stringify(dr)}`);
+    assert.deepEqual(dropVerdicts({ setting: d, policy: 'per-gap', drops: [dr!] }).map((v) => v.line), [], `${d} ${seed}`);
   }
+});
+
+test("judgeRoll REFUSES a hurt floor in the column of a drop he must take (a descent off a storey above landing in it); its own gap's lips are the hazard, never refused", async () => {
+  const { judgeRoll } = await import('../verdicts.ts');
+  // (the lead's ruling (a), ENG-THORN box 2: a hurt floor 1000..1088 under lips at y 500; a storey above at y 300 whose end he must walk
+  // off to come down drops at x 1040, straight into the thorns. Planted RED on 3a9ebccda: judgeRoll accepted it)
+  const heart = { x0: 1000, x1: 1088, lipY: 500, ends: { kind: 'heart', to: 'take-off' }, look: 'hurt-art' } as const;
+  const st = (descents: Array<{ x: number; end: number; y0: number; y1: number }>) => ({ stageId: '3-1', setting: 'normal' as const, policy: 'per-gap' as const, drops: [heart] as never, asks: [], routeGaps: [], descents });
+  const into = judgeRoll(st([{ x: 1040, end: 1016, y0: 300, y1: 665 }]));
+  assert.equal(into.accepted, false);
+  assert.deepEqual(!into.accepted && into.failed.map((f) => f.name), ['drop.hurt-must-take']);
+  // (a lip's own walk-off into its hollow is the gap he jumps (its Drop record), and a descent that lands beside the bed is safe)
+  // (a higher lip of a drop-down gap, its end at the hollow's edge, is the gap too)
+  assert.equal(judgeRoll(st([{ x: 1024, end: 1000, y0: 500, y1: 665 }, { x: 1024, end: 1000, y0: 420, y1: 665 }, { x: 1064, end: 1088, y0: 440, y1: 665 }, { x: 1200, end: 1176, y0: 300, y1: 500 }, { x: 980, end: 1004, y0: 300, y1: 500 }])).accepted, true);
 });

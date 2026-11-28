@@ -23,9 +23,9 @@ import { STAGE_ART_FRAMES } from '../stageArtData.ts';
 import { chainLines, doubleAllowed, gripsOf, heldLandings, jumpOK, SAFE_APPROACH, swingLandings, validateStage } from '../levelCheck.ts';
 import { JUMP_CLEAR, jumpEdges } from '../stageMetrics.ts';
 import { APEX, BANDS, bounceLipOverCap, CAP_UP, gapEnvelope, judgedOnArcs, linkArcs, lesserArcs, riseEnvelope, BLOCK_H, SPARE } from './reach.ts';
-import { classify, headroomOf, judgeRoll, NOT_JUDGED_ALL, TAUGHT, verdictLines, type Judged11, type RouteAsk } from './verdicts.ts';
+import { classify, headroomOf, judgeRoll, mustTakeVerdicts, NOT_JUDGED_ALL, TAUGHT, verdictLines, type Judged11, type RouteAsk } from './verdicts.ts';
 import { PROMISES_11, realFalls } from './promises11.ts';
-import { gapCatchY, localExtent, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, towerFlags, towerGates, stopVines, towerHandOns, towerLids, towerSkips, TowerRefusal, towerVaults, towerVineCuts, vertical } from './tower.ts';
+import { gapCatchY, localExtent, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, towerFlags, towerGates, stopVines, towerHandOns, towerLids, towerDescents, towerSkips, TowerRefusal, towerVaults, towerVineCuts, vertical } from './tower.ts';
 import { CLIMB_CLEAR, climbX } from '../vineTop.ts';
 import { LAND_IN, repairLandings } from './landings.ts';
 import { findW1Pits } from '../w1Pits.ts';
@@ -4740,6 +4740,9 @@ export function dropsOf(st: Gen2Stage, pits: Pick<WorldManifest, 'pitPainter'> =
     if (ground?.pit === 'hurt') {
       // (or a hurt floor whose piece names an art the world-agnostic painter draws as one that hurts, hurtBeds.ts HURT_BEDS: World 3's
       // hurt floor, in a world with no painter of its own. R-165.604: before, World 3's read 'ground' and no verdict saw the lie)
+      // (Easy's soft hollow under a bed that hurts nothing (HURT_BEDS hurts false: World 3's moss, 3-1.md :30) is the soft drop it is: set
+      // back on the take-off, drawn as a painted pit floor. World 1's floors name no row: theirs read as they did)
+      if (zone && ground.floorArt && HURT_BEDS[ground.floorArt]?.hurts === false) return { ...at, ends: { kind: 'putback', to: 'take-off' }, look: 'pit-floor-art' };
       const drawn = (painted && findW1Pits(st.platforms).some((q) => q.kind === 'hurt' && q.x0 < f.x1 && q.x1 > f.x0)) || (!!ground.floorArt && HURT_BEDS[ground.floorArt]?.hurts === true);
       return { ...at, ends: { kind: 'heart', to: 'take-off' }, look: drawn ? 'hurt-art' : painted ? 'pit-floor-art' : 'ground' } as unknown as Drop;
     }
@@ -4778,6 +4781,7 @@ function judged11(st: Gen2Stage, setting: Difficulty): Judged11 & { built: Gen2S
   return {
     stageId: st.config.id, setting, policy: st.gen2.softFalls ? 'no-lethal' : 'per-gap', drops: st.gen2.drops ?? [], asks,
     routeGaps: realFalls(st.platforms).map((q) => [q.x0, q.x1] as const), built: st,
+    ...(st.gen2.tower?.flow === 'down' ? { descents: towerDescents(st.platforms, st.gen2.tower.floorY, st.gen2.tower.width) } : {}),
   } as Judged11 & { built: Gen2Stage };
 }
 
@@ -4832,7 +4836,7 @@ function applyVerdictsOn(st: Gen2Stage, req: BuildRequest): void {
     // (and going down, nothing lies in his hop's room over a dip's lip or a climb vine's top: tower.ts towerLids, ENG-DOWNBOT)
     // (a wheel's pond is what lies under the ends over it: wheelLay.ts pondFloors)
     const ponds = pondFloors(st.rivers ?? []);
-    const falls = [...cols.flatMap((c) => [...towerFalls(c.flow, ponds.length ? [...c.own, ...ponds] : c.own, c.floorY, T.width), ...(c.flow === 'up' ? towerSkips(c.turns, c.own) : []), ...(c.flow === 'down' ? [...towerVineCuts(c.x0 ? st.vines.map((v) => ({ ...v, x: v.x - c.x0 })) : st.vines, c.own), ...towerLids(c.x0 ? st.vines.map((v) => ({ ...v, x: v.x - c.x0 })) : st.vines, c.own), ...towerHandOns(c.x0 ? c.turns.map((t) => ({ ...t, x: t.x - c.x0 })) : c.turns, c.own, T.width)] : [])].map((m) => (c.x0 ? `${m} [the column at x ${c.x0}]` : m))), ...towerGates(gates, st.platforms, st.vines), ...towerVaults(st.vines, st.platforms)];
+    const falls = [...cols.flatMap((c) => [...towerFalls(c.flow, ponds.length ? [...c.own, ...ponds] : c.own, c.floorY, T.width), ...(c.flow === 'up' ? towerSkips(c.turns, c.own) : []), ...(c.flow === 'down' ? [...towerVineCuts(c.x0 ? st.vines.map((v) => ({ ...v, x: v.x - c.x0 })) : st.vines, c.own), ...towerLids(c.x0 ? st.vines.map((v) => ({ ...v, x: v.x - c.x0 })) : st.vines, c.own), ...towerHandOns(c.x0 ? c.turns.map((t) => ({ ...t, x: t.x - c.x0 })) : c.turns, c.own, T.width), ...mustTakeVerdicts({ setting: req.difficulty, drops: (st.gen2.drops ?? []).map((d) => ({ ...d, x0: d.x0 - c.x0, x1: d.x1 - c.x0 })) as Drop[], descents: towerDescents(c.own, c.floorY, T.width) }).map((v) => `tower: ${v.line}`)] : [])].map((m) => (c.x0 ? `${m} [the column at x ${c.x0}]` : m))), ...towerGates(gates, st.platforms, st.vines), ...towerVaults(st.vines, st.platforms)];
     // (and its tips, R-165.236: none said more than TIP_NEAR px of climb before its socket, each in the first section to show what it
     // teaches: tipMisses. x alone said 1-4's four teach lines on the start floor)
     falls.push(...tipMisses(st, req.kit.manifest));
