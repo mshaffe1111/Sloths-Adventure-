@@ -29,6 +29,7 @@ import { gapCatchY, localExtent, reflectLocal, routeAt, routeOf, storeyLimit, TO
 import { CLIMB_CLEAR, climbX } from '../vineTop.ts';
 import { LAND_IN, repairLandings } from './landings.ts';
 import { findW1Pits } from '../w1Pits.ts';
+import { HURT_BEDS } from '../hurtBeds.ts';
 import type { Drop, JudgedStage } from './verdicts.types.ts';
 import { AHEAD, landingAhead, SWING_CAM, SWING_SEEN } from '../cameraFollow.ts';
 import { CHAIN, chainPhase, chainWindow, DOUBLE_RISE, forwardEndLands, JUMP_RISE, LETGO_FLIGHTS, PHYS, pressWindow, reachGlide, reachJump, SWING, SWING_CLEAR, swingClearance, swingReach, TAKEOFF_SLACK, vineAmp, WALL_H, type AirBody, type SwingVine } from '../physics.ts';
@@ -4737,7 +4738,9 @@ export function dropsOf(st: Gen2Stage, pits: Pick<WorldManifest, 'pitPainter'> =
     // (a hollow's hurt floor: a heart fall, on both settings (Easy waives the heart, never the look). Its look is the hurt look only where
     // the world's painter draws it; until then it is what is drawn there today, and drop.look-lies refuses it by name)
     if (ground?.pit === 'hurt') {
-      const drawn = painted && findW1Pits(st.platforms).some((q) => q.kind === 'hurt' && q.x0 < f.x1 && q.x1 > f.x0);
+      // (or a hurt floor whose piece names an art the world-agnostic painter draws as one that hurts, hurtBeds.ts HURT_BEDS: World 3's
+      // thorn bed, in a world with no painter of its own. ENG-THORN: before, World 3's read 'ground' and no verdict saw the lie)
+      const drawn = (painted && findW1Pits(st.platforms).some((q) => q.kind === 'hurt' && q.x0 < f.x1 && q.x1 > f.x0)) || (!!ground.floorArt && HURT_BEDS[ground.floorArt]?.hurts === true);
       return { ...at, ends: { kind: 'heart', to: 'take-off' }, look: drawn ? 'hurt-art' : painted ? 'pit-floor-art' : 'ground' } as unknown as Drop;
     }
     if (ground) return { ...at, ends: { kind: 'floor', y: R(ground.y) }, look: 'ground' };

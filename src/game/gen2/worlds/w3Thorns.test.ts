@@ -81,5 +81,12 @@ test('a thorn floor in a DOWN tower (wall-less: lips are branches) is laid, hurt
     const ctx = new Proxy({}, { get: (_t, k) => (k === 'drawImage' ? () => drawn++ : () => undefined) }) as unknown as CanvasRenderingContext2D;
     beds.drawHurtBeds(ctx, st.platforms, { x0: h.x - 400, x1: h.x + 400 }, undefined, { forceReady: true });
     assert.ok(drawn > 0, `${d} ${seed}: the tower's thorn floor at x ${h.x} drew nothing`);
+    // (the verdicts read its true look: a thorn bed hurtBeds paints is 'hurt-art' (drop.look-lies' heart row), never the bare 'ground' it
+    // read before (pipeline.ts dropsOf knew only World 1's painter). Planted RED on 7de2da268: look 'ground'. Easy's moss: box 2)
+    if (d === 'normal') {
+      const { dropsOf } = await import('../pipeline.ts');
+      const dr = dropsOf(st as never, kit.manifest).find((q) => q.x0 === h.x && q.x1 === h.x + h.width);
+      assert.equal(dr?.look, 'hurt-art', `${d} ${seed}: the thorn drop at x ${h.x} reads ${JSON.stringify(dr)}`);
+    }
   }
 });
