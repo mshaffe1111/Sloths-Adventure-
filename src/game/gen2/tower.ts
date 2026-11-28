@@ -12,6 +12,7 @@ import { ASSIST, PHYS, DOUBLE_RISE, JUMP_RISE, reachJump, STAND_SIDE } from '../
 import type { Platform, Vine } from '../types.ts';
 import type { LocalLayout } from './pipeline.ts';
 import { climbX, ledgeOut, vaultSide } from '../vineTop.ts';
+import { Landings, LAND_IN } from './landings.ts';
 
 /** which way a graph is laid (MissionGraph.flow) */
 export type Flow = 'right' | 'up' | 'down' | 'legs';
@@ -444,6 +445,14 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
     rooms = undefined;
     return true;
   };
+  /** the last put undone: its piece, its seams and the pieces it took the place of */
+  const unput = () => {
+    const p = laid.pop()!;
+    out.pop(); served.pop(); all.splice(all.indexOf(p), 1); lv.delete(p);
+    for (let i = seams.length - 1; i >= 0; i--) if (seams[i].p === p) seams.splice(i, 1);
+    for (const t of took.reverse()) { laid.splice(t.j, 0, t.q); out.splice(t.j, 0, t.c); served.splice(t.j, 0, t.s); all.splice(t.i, 0, t.q); lv.set(t.q, t.c.level); }
+    took = []; rooms = undefined;
+  };
   const solid = (but: ReadonlyArray<Platform>) => all.filter((q) => !but.includes(q) && q.type === 'solid');
   // (wood in its way: across other wood at another height with less than his body between the two, over it or under it; `but`: the
   // wood it is laid as part of. Both ways going down too (ENG-DOWNBOT): a bridge run on 70 px under a shelf left him no head room
@@ -533,6 +542,65 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
     return [offEnd(x0, -1, width, HANG.fall), offEnd(x1, 1, width, HANG.fall)].every((x) => x === null
       || all.some((q) => q.type !== 'fragile' && x >= q.x && x <= q.x + q.width && q.y <= y + 1 && q.y + q.height > y)
       || catchUnder([...all, box], x, y, most) !== undefined);
+  };
+  // 4b. BESIDE THE THROW (going down): where no fair height under an end is left because its fall line lies in a bounce piece's throw
+  //  column (thrown), the piece is run on at its own height past the column, and a bough is laid under the new end beside the column,
+  //  spanning its fall line as step 4 lays one (SLIDE), so a step-off drops onto it, and a full-speed walk off the new end lands on it
+  //  FIRST with his middle LAND_IN inside its ends on both settings (landings.ts, D46: never a landing only a mid-air steer reaches);
+  //  his head room and the throw are kept as for any catch (fair). Every catch under such an end lay in the throw or under his head:
+  //  the kit's 3-1 ends 302-348 px over a cap whose column held their fall lines were refused (ENG-ROOF box 2, class B)
+  const beside = (e: { p: Platform; x: number }, Le: number, landed: (bx: number, y: number) => boolean): boolean => {
+    const dir = e.x < e.p.x ? -1 : 1, end = dir < 0 ? e.p.x : e.p.x + e.p.width, W = TOWER.catchW;
+    const free = (x0: number, x1: number, y: number) => !all.some((q) => q !== e.p && q.x < x1 && q.x + q.width > x0 && Math.abs(q.y - y) <= 1);
+    // (only a bounce whose throw band meets the heights a catch under the end may take, HEAD to `most` under it, and whose column
+    //  meets the spans step 4 may lay a bough over (SLIDE: catchW - SLIDE.back ahead of the fall line, catchW - SLIDE.out behind it):
+    //  the column need not hold the fall line itself, a column 15 px behind it left no bough SLIDE.back behind it either, drafted 3-1
+    //  normal 23's end x 344-524 at y 3669, its fall line x 320, the column 335-449, refused for a 358 px drop)
+    const lo = dir < 0 ? e.x - (W - SLIDE.back) : e.x - (W - SLIDE.out), hi = dir < 0 ? e.x + (W - SLIDE.out) : e.x + (W - SLIDE.back);
+    for (const b of bounces.filter((q) => q.y > e.p.y + HEAD && q.y - throwRoom < e.p.y + most && q.x - BODY_W / 2 < hi && q.x + q.width + BODY_W / 2 > lo).sort((u, v) => u.y - v.y)) {
+      const c0 = b.x - BODY_W / 2, c1 = b.x + b.width + BODY_W / 2;
+      for (let k = 0; k <= 12; k++) {
+        const nx = dir < 0 ? c0 - 6 - 10 * k : c1 + 6 + 10 * k, f = offEnd(nx, dir, width, HANG.fall);
+        if (f === null) break;
+        const [r0, r1] = dir < 0 ? [nx, end] : [end, nx];
+        if (r1 - r0 < 1 || !free(r0, r1, e.p.y) || overGap(r0, r1, e.p.y)) continue;
+        const Lr = fair(r0, r1, e.p.y, Le, [e.p]);
+        if (Lr < 0) continue;
+        const run = { id: 0, x: r0, y: e.p.y, width: r1 - r0, height: 24, type: 'solid' } as Platform;
+        // (a new end whose fall line already drops onto sound wood in view needs no bough: the run-on alone, where the walk off it
+        //  lands on that wood FIRST with LAND_IN margin; drafted 3-1 normal 7's end x 450-669 at y 2945, its fall line x 693 20 px past
+        //  the column 559-673, the wood x 712-890 131 px under it 19 px beyond the fall line, refused for a 380 px drop)
+        const at = catchUnder(all, f, e.p.y, most);
+        if (at !== undefined) {
+          const T = all.find((q) => q.type === 'solid' && Math.abs(q.y - at) <= 1 && f >= q.x && f <= q.x + q.width);
+          const ps = [...all, run];
+          const walks = !!T && (['easy', 'normal'] as const).every((s) => { const w = new Landings(ps, s).walk(run)[dir < 0 ? 1 : 0]; return w.piece === T && w.mid >= T.x + LAND_IN.px && w.mid <= T.x + T.width - LAND_IN.px; });
+          if (walks && put(r0, r1, e.p.y, Lr)) { seams.push({ p: laid[laid.length - 1], q: e.p }); return true; }
+          continue;
+        }
+        let pick: { bx: number; y: number; L: number } | undefined;
+        for (let y = e.p.y + HEAD; y <= e.p.y + most - 4 && !(pick && landed(pick.bx, pick.y)); y += 10) {
+          for (let bx = dir < 0 ? c0 - W : c1; dir < 0 ? bx + W >= f + SLIDE.back && bx >= 24 : bx <= f - SLIDE.back && bx + W <= width - 24; bx += dir < 0 ? -10 : 10) {
+            if ((dir < 0 ? f - bx : bx + W - f) < SLIDE.out || !free(bx, bx + W, y)) continue;
+            const L = fair(bx, bx + W, y, Le, []);
+            if (L < 0) continue;
+            const box = { id: 0, x: bx, y, width: W, height: 24, type: 'solid' } as Platform;
+            const ps = [...all, run, box];
+            const walks = (['easy', 'normal'] as const).every((s) => { const w = new Landings(ps, s).walk(run)[dir < 0 ? 1 : 0]; return w.piece === box && w.mid >= bx + LAND_IN.px && w.mid <= bx + W - LAND_IN.px; });
+            if (!walks) continue;
+            if (!pick || landed(bx, y)) pick = { bx, y, L };
+            if (landed(bx, y)) break;
+          }
+        }
+        if (!pick) continue;
+        if (!put(r0, r1, e.p.y, Lr)) continue;
+        // (the run-on is the piece run on: a seam with it, merged at the lay's end where the merged piece passes the lay's checks)
+        seams.push({ p: laid[laid.length - 1], q: e.p });
+        if (put(pick.bx, pick.bx + W, pick.y, pick.L)) return true;
+        unput();
+      }
+    }
+    return false;
   };
   for (let pass = 0; pass < 10; pass++) {
     const ends = openEnds(all, floorY, most, width);
@@ -638,6 +706,7 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
         if (pick && (flow !== 'down' || landed(pick.bx, pick.y))) break;
       }
       if (pick && put(pick.bx, pick.bx + TOWER.catchW, pick.y, pick.L)) added++;
+      else if (flow === 'down' && beside(e, Le, landed)) added++;
     }
     if (!added) break;
   }

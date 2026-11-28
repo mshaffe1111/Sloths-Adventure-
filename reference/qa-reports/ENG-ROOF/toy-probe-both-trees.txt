@@ -1,0 +1,8 @@
+base 4f49571e0:
+549 744-924@387 (162 over cap, ACROSS) | 1210-1280@214 (335 over cap)
+569 744-924@501 (68 over cap, ACROSS) | 1210-1280@214 (355 over cap)
+669 744-924@501 (168 over cap, ACROSS) | 1210-1280@214 (455 over cap)
+candidate ba8f4b10:
+549 refused tower: unmendable miss: tower: a blind drop off the piece at x 828-1210, y 214: 335 px to its landing (in view: within 300)
+569 714-894@298 (271 over cap, ACROSS) | 1210-1280@214 (355 over cap) | 570-750@471 (98 over cap) | 868-1048@451 (118 over cap) | 456-716@599 (-30 over cap) | 1011-1162@599 (-30 over cap) | 1162-1280@599 (-30 over cap)
+669 714-894@387 (282 over cap, ACROSS) | 1210-1280@214 (455 over cap) | 570-750@560 (109 over cap) | 868-1048@540 (129 over cap) | 456-716@699 (-30 over cap) | 1011-1162@699 (-30 over cap) | 1162-1280@699 (-30 over cap)
