@@ -47,3 +47,18 @@ test('every roll of the real row records the design string as its plan: the same
     assert.deepEqual(got.map((t) => t.job), asked.map((t) => t.job), `${d} ${seed}: the beats' jobs in order (laid '${laid}')`);
   }
 });
+
+// (KIT-W3a box n, the lead's ruling (3): the teach node Tg1 holds ONE section, the one cap-1 'still' teach brick (w3StillDark), as the
+// shipped rows' teach nodes do (kitLib31's chunkSeconds, World 2's 60: pipeline.ts :738-749). PLANT: chunkSeconds dropped -> the node
+// fills by clock and asks two slots of the cap-1 brick: 'pool short at slot 3/4 (n2 teach ...)' -> red (boxn/plant-teach31.txt))
+test("3-1's teach node holds one section, the still teach brick, and the pool never runs short on it", () => {
+  for (const seed of [1, 2]) for (const d of ['normal', 'easy'] as const) {
+    const st = buildStage(STAGE_31, seed, d);
+    const errs = (st.gen2?.errors ?? []).filter((e: string) => /teach/.test(e) && /pool short/.test(e));
+    assert.deepEqual(errs, [], `${d} ${seed}: the teach node ran short`);
+    const teach = st.gen2?.graph.nodes.find((n: { id: string; job?: string }) => n.job === 'teach') as { id: string } | undefined;
+    assert.ok(teach, `${d} ${seed}: a teach node`);
+    const slots = st.gen2!.plan.filter((p: { node?: string }) => p.node === teach.id);
+    assert.deepEqual(slots.map((p: { template: string }) => p.template), ['w3-still-dark'], `${d} ${seed}: the teach node's sections`);
+  }
+});

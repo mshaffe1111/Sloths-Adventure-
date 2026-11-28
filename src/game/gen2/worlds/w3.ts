@@ -617,5 +617,10 @@ export const BRIEF_31: GraphBrief = { ends: 'quiet', trend: 'level', branching: 
  */
 export function kitLib31(): WorldKit {
   const k = w3World(), M = k.manifest;
-  return { ...k, manifest: { ...M, graphs: { list: [{ id: 'w3-31-arc', archetype: 'sprint', code: ARC_31 }], briefs: { [STAGE_31]: BRIEF_31 } } } };
+  // (chunkSeconds: each working node holds a COUNT of sections, not a share of the clock (pipeline.ts rolledGraph's chunk count, :738-749;
+  //  with none a node takes sections until its seconds are filled, :2780-2787, and 3-1's teach node Tg1 asked two, slots 3 and 4, of its
+  //  one cap-1 teach brick, w3StillDark). The shipped rows' pattern: World 2's 60 (w2.ts graphs, read by kitLib22/24/25) and 1-6/1-7/1-9's
+  //  (w1Arc16.ts, w1Arc17.ts, w1Arc19.ts): every content node one section, its teach the one teach brick (2-5 'one-stone', 1-6
+  //  'w1-16-first-liana', each jobs ['teach'] once a stage). w3Row31.test holds n2 to one section, the teach brick)
+  return { ...k, manifest: { ...M, graphs: { chunkSeconds: 60, list: [{ id: 'w3-31-arc', archetype: 'sprint', code: ARC_31 }], briefs: { [STAGE_31]: BRIEF_31 } } } };
 }
