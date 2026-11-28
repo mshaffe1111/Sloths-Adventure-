@@ -3866,7 +3866,9 @@ export function fillSockets(laid: Laid, budget: StageBudget, kit: WorldKit, seed
     //  it, or keptFoes, which finds an animal by its fill's x, reads it as dropped and Easy lays none there)
     if (R(f.e.x) !== f.fill.x) f.fill.x = R(f.e.x);
   }
-  const topped = topUpFoes(laid, budget, kit, seed, sink, safe, openX, [...foes.filter((f) => kept.has(f)), ...props]);
+  // (R-165.527: a node whose code names its threat count (`:&kind*n`, threatLeft) is laid to that count by its own sockets and its
+  //  ask's top-up below; the purge's top-up to the goal never stands an animal in it, only in nodes with no threat dial)
+  const topped = topUpFoes(laid, budget, kit, seed, sink, safe, openX, [...foes.filter((f) => kept.has(f)), ...props], undefined, new Set(threatLeft.keys()));
   fills.push(...topped);
   // (a node whose code asks for creatures (`&`, `&&`, `:&kind*n`, nodeAsks.ts) that its sockets did not lay, in a world whose pieces
   // carry no socket for them (World 1 has none): the rest walk the node's own main pieces, as a purge's top-up walks the stage's,
@@ -4049,6 +4051,8 @@ function topUpFoes(
   /** a node's ask (nodeAsks.ts): only its sections, the kinds it names, as many as it lacks; its own streams (`salt`), so a stage
    *  with no ask rolls as it always did */
   ask?: { sections: ReadonlySet<string>; kinds: readonly CreatureDef[]; need: number; salt: number },
+  /** nodes the top-up never stands an animal in (R-165.527: a node whose code names its threat count) */
+  dialled?: ReadonlySet<string>,
 ): FilledSocket[] {
   if (!ask && !fightsForGoal(budget)) return [];
   const M = kit.manifest;
@@ -4062,7 +4066,7 @@ function topUpFoes(
   const bag = new ShuffleBag<CreatureDef>(ask ? rngFor(seed, 37, 1000 + ask.salt) : rngFor(seed, 37), [...kinds]);
   const flags = safe.slice(1, -1);
   const pieces = laid.sections
-    .filter((s) => (!ask || ask.sections.has(s.uid)) && s.phase !== 'start' && s.phase !== 'rest' && s.phase !== 'goal' && !s.room)
+    .filter((s) => (!ask || ask.sections.has(s.uid)) && !(s.node && dialled?.has(s.node)) && s.phase !== 'start' && s.phase !== 'rest' && s.phase !== 'goal' && !s.room)
     .flatMap((s) => s.pieces.filter((p) => p.main).map((p) => ({ s, p: p.platform })))
     .sort((a, b) => b.p.width - a.p.width || a.p.x - b.p.x);
   // (where an animal may walk on each piece: clear of the jumps on and off it)

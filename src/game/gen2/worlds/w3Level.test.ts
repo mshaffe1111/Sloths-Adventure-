@@ -12,7 +12,7 @@ import '../../headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateAllLevels } from '../../worldsData.ts';
-import { buildGen2Stage } from '../pipeline.ts';
+import { buildGen2Stage, planBudget } from '../pipeline.ts';
 import { parseCode } from '../nodeCode.ts';
 import { TYPE_OF_LETTER } from '../nodeAsks.ts';
 import type { ContentType, GraphBrief, SectionTemplate, WorldKit } from '../types.ts';
@@ -178,4 +178,64 @@ test("3-2's dark C beat ('Cg1&>:#dark:&ocelot*2'): laid from the ocelot's ground
   const unlit = W3_LEVEL.map((s) => ({ ...s, sockets: s.sockets.filter((q) => q.id !== 'darkFrom' && q.id !== 'darkTo') }));
   const r = roll('3-2', CODE_32_DARK, unlit, 1, 'normal', CG);
   assert.ok(r.errors.some((e) => new RegExp(`node ${r.node} ".*#dark`).test(e) || /lays #dark/.test(e)), `no dark refusal: ${r.errors.slice(0, 3).join(' | ')}`);
+});
+
+/** 3-3's trimmed code as the audit rolls it (KIT-W3b codes-trim-rolled.txt): a PURGE (targetCount 16) whose ground nodes name their threat */
+const CODE_33 = 'A Tl1&<:&ocelot*1 Pf1> Pg1&<:&ocelot*1 Xl1&>:&ocelot*2 R Pc1^< Wg1&>:&ocelot*1 R Pf1< Cg1&>:&ocelot*2 R Sl1&<:&ocelot*3 E';
+/** a node's token in the code names its threat count (nodeAsks.ts dials.threat: ':&kind*n') */
+const DIALLED = /:&[a-z]*\*\d/;
+/** one roll (the audit's wide pool, as roll() lays it): the purge's top-up animals ('topup' fills) by node, and every dialled node's
+ *  animals against its count ('over': how many past the count its code names, summed over the stage) */
+function topUps(stage: string, code: string, seed: number, d: (typeof BOTH)[number]): { over: number; undialled: number; lines: string[] } | null {
+  const config = generateAllLevels().find((c) => c.id === stage && !c.secret)!;
+  const out = new Set<string>();
+  for (let tries = 0; tries < 60; tries++) {
+    try {
+      const k = rollKit(stage, code, W3_LEVEL);
+      k.manifest.sections = k.manifest.sections.filter((q) => !out.has(q.id));
+      // (rollKit's one graph is a stealth graph; a purge's budget draws only its own archetype's: the code is given the stage's)
+      const G = k.manifest.graphs!;
+      k.manifest.graphs = { ...G, list: G.list.map((q) => ({ ...q, archetype: planBudget(config, k.manifest, d).archetype })) };
+      const g = (buildGen2Stage({ config, kit: k, seed, difficulty: d }) as unknown as Built).gen2;
+      // (a node's asks are its token in the CODE, by place (roll(): one laid node per token); the laid token carries no dials)
+      const asked = code.split(' ');
+      assert.equal(g.nodes.length, asked.length, 'one laid node per token of the code');
+      const tokenOf = new Map(g.graph.nodes.map((n, i) => [n.id, asked[i]] as const));
+      const nodeOf = new Map(g.sections.map((q) => [q.uid, q.node]));
+      const inNode = new Map<string, number>();
+      let undialled = 0;
+      for (const f of g.fills) {
+        if (f.role !== 'enemy') continue;
+        const tok = tokenOf.get(nodeOf.get(f.section) ?? '') ?? '';
+        if (DIALLED.test(tok)) inNode.set(tok, (inNode.get(tok) ?? 0) + 1);
+        else if (f.socket === 'topup') undialled++;
+      }
+      let over = 0;
+      const lines: string[] = [];
+      for (const [tok, n] of inNode) {
+        const count = [...tok.matchAll(/:&[a-z]*\*(\d+)/g)].reduce((a, m) => a + Number(m[1]), 0);
+        if (n > count) { over += n - count; lines.push(`${tok}: laid ${n}`); }
+      }
+      return { over, undialled, lines };
+    } catch (e) {
+      const m = String((e as Error).message);
+      const w = /^gen2 section (w[12]-\S+?):? |section (w[12]-\S+) is \d+ px wide, wider than the tower/.exec(m);
+      if (!w) return null;
+      out.add(w[1] ?? w[2]);
+    }
+  }
+  return null;
+}
+
+test("R-165.527: a purge's top-up never lays a node past the threat count its code names; an undialled node still takes the top-up (planted RED before the fix: seed 1 Normal laid 5 top-up animals in dialled nodes)", () => {
+  let built = 0, undialled = 0;
+  for (const seed of SEEDS) for (const d of BOTH) {
+    const r = topUps('3-3', CODE_33, seed, d);
+    if (!r) continue;
+    built++;
+    undialled += r.undialled;
+    assert.equal(r.over, 0, `seed ${seed} ${d}: dialled nodes laid past their count (${r.lines.join(', ')})`);
+  }
+  assert.ok(built >= 4, `3-3 rolled ${built} of ${SEEDS.length * 2}`);
+  assert.ok(undialled > 0, `an undialled node still takes the purge's top-up (${undialled} over ${built} rolls)`);
 });
