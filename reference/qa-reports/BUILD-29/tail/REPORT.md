@@ -30,7 +30,7 @@ finished) so that no new gate would start past the line. Nothing is left running
 
 ## EXACT NEXT STEP
 
-STAMP
+Hand-over at the line: 12:11:05 PM ET Sat 11/28 (by `TZ=America/New_York date`). Head = this commit on t-build-29-tail. The tool line, started inside the box, is finished and recorded past the line (its row above is updated when it ends).
 
 On a frozen tree of a2d3a384b (the recipe above), run one at a time:
 1. `npx tsx --test` + the gates.yml:157 file list, word for word (known red: tools/inspect/riverRide.test.ts:278 = R-165.574).
