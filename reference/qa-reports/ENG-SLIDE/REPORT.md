@@ -1,6 +1,6 @@
 # ENG-SLIDE (R-165.580): the slide-off over a dark own-light rim
 
-## EXACT NEXT STEP (stamped Sat 11-28 12:53 PM ET by `TZ=America/New_York date`; box 1's line is 1:05 PM ET)
+## EXACT NEXT STEP (stamped Sat 11-28 12:50 PM ET by `TZ=America/New_York date`; box 1's line is 1:05 PM ET)
 Box 1 landed NOTHING on t-eng-w3. On t-eng-slide (8b461113a, = 4f49571e0 + the toy, the plant and the bot fix): the base-vs-fix
 castBots on draft 3-1 (child + middle, both settings, seeds 1-40) and the whole darkBots / firsttimer test files were started inside
 the box; box 1 records them in this report past the line (the rows under `cast/`). The successor then:
