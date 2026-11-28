@@ -35,8 +35,7 @@ height + 4, or landing neither back on it nor on higher ground.
   darkHarness, dotTips: run above): 528 tests, 526 pass, 0 fail, 2 todo (the old 4-3 TODOs), exit 0. Record fix 9bca69d5 merged.
 ## Box 2 (condensed; full text at e4aaf124)
 - One line for one lesson (dotTips zoneLineWaits, engine.ts zone loop), the two protoStage "listen" hints removed, darkHarness.ts
-  (onDarkToy: World 3's manifest frozen); every kit-merge red of dark + darkBots wrapped onto the toy at d32ab75b, pins unchanged.
-  Commits 6a644847, 5bfbc051, f8352653, d32ab75b. Checks on b330944f: tsc 0, generality PASS, dotTips 13/13, playerText 77/77.
+  (onDarkToy: World 3's manifest frozen); every kit-merge red of dark + darkBots wrapped onto the toy at d32ab75b, pins unchanged. Commits 6a644847, 5bfbc051, f8352653, d32ab75b. Checks on b330944f: tsc 0, generality PASS, dotTips 13/13, playerText 77/77.
 ## Box 2 runs (finished past the line, recorded here)
 - castBots 3-1 x40 on b330944f (box2/rows-fix-, sum-fix-b330944f.*) vs base dcccd1641: 200/200 keys; ONE row moved, middle Normal 30's
   dark verdict only (same run: time, crossed 30, climbed 3, every other field equal): its unlit rim x 684 y 10326 at 157.20 s clears by
