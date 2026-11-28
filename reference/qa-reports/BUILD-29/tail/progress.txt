@@ -4,3 +4,5 @@ START shard-5-of-6 11:52:24
 END shard-5-of-6 rc=0 11:58:58
 START shard-6-of-6 11:58:58
 NOTE runner stopped at 12:03:22 so no gate starts past the 12:10 line; shard 6/6 (pid 6575) left running to finish
+END shard-6-of-6 (pid exit seen) 12:06:24
+START toolline 12:06:34

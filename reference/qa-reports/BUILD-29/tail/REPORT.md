@@ -12,20 +12,20 @@ Lists (`npx tsx tools/engine/registrycheck.ts --lists` on the frozen tree): 1-1 
 |---|---|---|
 | shard 4/6 (deploy.yml:38, --test-shard=4/6) | PASS | tests 778, pass 777, fail 0, todo 1, 353.8 s |
 | shard 5/6 | PASS | tests 733, pass 732, fail 0, todo 1, 393.6 s |
-| shard 6/6 | SHARD6 | SHARD6COUNTS |
-| CI tool line (gates.yml:157) | UNRUN | not started: it would have started past the box line |
+| shard 6/6 | PASS | tests 664, pass 663, fail 0, todo 1, 441.6 s |
+| CI tool line (gates.yml:157) | RUNNING | started inside the box (12:06 PM ET); finished and recorded past the line |
 | seedlist --check x17 | UNRUN | not started (box) |
 | tierBots.test.ts | UNRUN | not started (box) |
 
 The todos are the suite's own declared TODO markers, not failures: shard 4 `not ok 723 ... # TODO` (4-3 boulder fixer, expected red),
-shard 5 `ok 695 ... # TODO` (the wall-check TODO, passing).
+shard 5 `ok 695 ... # TODO` (the wall-check TODO, passing), shard 6 `not ok 308 ... # TODO R-165.312` (the flag placer, expected red).
 
 No red other than the TODO markers, so nothing was run alone on main 49fdc8cb6.
 
 ## Why the tail is unrun (said plainly)
 
 The three shards on this 4-core container took about 6-7 minutes each, so the box (start 11:44:57 AM ET, report by 12:10 PM ET)
-held the three shards and nothing more. The sequential runner was stopped (kill of the runner shell only; shard 6/6 kept running and
+held the three shards and the start of the tool line, nothing more. The sequential runner was stopped (kill of the runner shell only; shard 6/6 kept running and
 finished) so that no new gate would start past the line. Nothing is left running.
 
 ## EXACT NEXT STEP
