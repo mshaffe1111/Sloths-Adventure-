@@ -1,0 +1,10 @@
+# 5-M glow 0 other 8 touching-pairs 0
+# 6-6 glow 0 other 22 touching-pairs 0
+# 8-1 glow 0 other 50 touching-pairs 0
+# 8-2 glow 0 other 8 touching-pairs 0
+# 8-3 glow 0 other 16 touching-pairs 0
+# 8-4 glow 0 other 8 touching-pairs 0
+# 8-5 glow 0 other 20 touching-pairs 0
+# 8-6 glow 0 other 8 touching-pairs 0
+# 8-8 glow 0 other 8 touching-pairs 0
+# 8-9 glow 0 other 36 touching-pairs 0

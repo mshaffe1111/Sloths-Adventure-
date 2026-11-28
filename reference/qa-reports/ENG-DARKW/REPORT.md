@@ -3,7 +3,7 @@
 ## EXACT NEXT STEP (stamped Sat 11-28 2:59 PM ET by `TZ=America/New_York date`; box 3)
 FROZEN: the words + R-165.598 + the dark's toy harness, ONE head: t-eng-darkw-wip f6c18672 (src = d32ab75b's; only reference/
 commits after it). Base t-eng-w3 dcccd1641 (already in it). Hash sent to '@parent'; the lead runs the shard tails, box 3 the CI 'rolled' line +
-tierBots on a frozen tree of it (tierBots 9/9 exit 0; rolled RUNNING at the line, logs/rolled-tests.txt). LANDING PREPARED: t-eng-w3
+tierBots on a frozen tree of it (box3/*-f6c18672.txt: rolled tool line 354/354 + 1 todo, 0 fail; tipwalk, registrycheck, buildcheck PASS; tierBots 9/9). LANDING PREPARED: t-eng-w3
 moved to ae212a7f (tower.ts + tower.test.ts only, no file of ours): merged BY HASH into d899db60 = t-eng-darkw-land a3abcf27 (safe-keep,
 not t-eng-w3); tsc 0 on it; the 8 tower-importing test files + dark, darkBots, darkHarness, dotTips, playerText RUNNING at the line
 (logs/land-tests.txt). On the lead's relay: ff t-eng-w3 to a3abcf27 (or re-merge a newer tip by hash), ls-remote equal, hash to '@parent'.
@@ -15,7 +15,7 @@ glow box touches or overlaps a dark already in out.zones (transitively), lay ONE
 a zig-zag tower's full extent) AGAIN with glowZone's own pass (the probe finds every rim in the union, so no rim between bricks lacks a
 light; then awakeLights on the union: only the true mouth wakes) and drop the parts. Firefly darks (World 6, 8): the lead to say if
 they merge too. Then the verdicts (darkGaps, darkFlags, darkLandings) on 3-1 x40 both, lock (expected: only stages laid in touching
-bricks, the kit names 3-2, 3-6, 3-9, 6-6, W8: trace each moved one), castBots 3-1 x40, and the kit merged (t-kit-w3a boxl/dark-draft.diff).
+bricks: on f6c18672 NO stage has touching darks (box3/touching-darks, 4 layouts x both): expect 102/102; trace any move), castBots 3-1 x40, and the kit merged (t-kit-w3a boxl/dark-draft.diff).
 Then R-165.597 + R-165.601, one change, each planted. R-165.597 traced (box3/trace-middle-easy-13-714cd5cc.txt, GEN2_DRAFT=3-1 castBots
 middle Easy 13): a double pressed from x 278 toward the rim at x 70 (left end of 70-516, y 3975): 208 px out, past GLOW_JUMP 200; hold
 0.85, d2 0.48, second press made; down at x 20, y 4256, over the rim at 79.77 s dark. Box 1's plan (REPORT at e4aaf124, step 4) holds, with:
@@ -53,7 +53,7 @@ height + 4, or landing neither back on it nor on higher ground.
 ## Learned (box 2): push a run's output the moment it lands (box 1's base suite FINISHED green in its own container, 0 fail: proof/base-suite-s{1,2,3}-44e0bbbdb.txt, 9bca69d5; the 'died' line was wrong). A
    toy's freeze is proved on the merge it guards, not by a self-test on the base. Lessons: LAWS 3, 5; D19 (RealPlay, the engine's own path); D50; D57; D59; D40 (the pins moved
    to a toy, not re-recorded).
-## Unresolved: rolled + land-tests RUNNING at the line (box 2's lock-check2: EXIT 0, box2/lock-check2-b330944f.txt); the tails; the landing; R-165.603, R-165.597, R-165.601. engine-core.md not rewritten (with R-165.597).
+## Unresolved: land-tests RUNNING at the line (box 2's lock-check2: EXIT 0, box2/lock-check2-b330944f.txt); the tails; the landing; R-165.603, R-165.597, R-165.601. engine-core.md not rewritten (with R-165.597).
 ## Box 1 (condensed; full text at 6084adca)
 - The words: ZONE_LINE.darkStill = "Too dark? Stand still. The glowworms will wake." (3.dark.fallback); FIRST_OF -> 'dark'; eng.glow.woke
   removed (39512843f). zoneLine never after the stage's teach played (8475ed985). R-165.598: RimWatch judges by the light he comes down
