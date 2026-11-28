@@ -17,7 +17,7 @@ import { buildGen2Stage, keptFoes } from '../pipeline.ts';
 import { LISTED } from '../listed.ts';
 import { packPlan, plantSeedList } from '../seedList.ts';
 import { soundSocket } from '../soundLay.ts';
-import { lureSocket } from '../lureLay.ts';
+import { callFaults, lureSocket } from '../lureLay.ts';
 import { RealPlay } from '../../realPlay.ts';
 import { setDifficulty } from '../../difficulty.ts';
 import { castDef } from '../../predators/registry.ts';
@@ -150,6 +150,14 @@ test('the toy: World 3\'s own stone and patch rows laid by gen2; the ocelot fear
   const def = castDef('ocelot', 3)!;
   assert.deepEqual(def.fears, ['spore']);
   assert.deepEqual(def.beatenBy.lure, { ends: 'chasedOff' }, 'ways.ts keeps the lure for a zone fear (no creature in any cast is a spore)');
+});
+
+test("THE CALL's verdict on the toy's real roll (lureLay.ts callFaults): fair as laid; the stone moved 700 px off -> named (planted red)", () => {
+  const { st } = built();
+  const of = (sounds: SoundPost[]) => callFaults({ enemies: st.enemies, platforms: st.platforms, cast: { ...st.proto!.cast!, sounds } }, 3);
+  assert.deepEqual(of(st.proto!.cast!.sounds!), [], 'the toy as laid: the stone and the patch on the ocelot\'s round, within the ring');
+  const moved = st.proto!.cast!.sounds!.map((q) => ({ ...q, x: q.x - 700 }));
+  assert.match(of(moved).join(' | '), /call patch at \d+ \(spore\): (no stone rings within 680 px of it|no stone within its reach stands on the round it sits on)/);
 });
 
 test('in play: rung, cleared: called onto the patch with no cloud, it looks, and on the cloud (out 0.3 s) it yawns home', (t) => {

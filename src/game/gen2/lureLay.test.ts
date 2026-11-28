@@ -253,22 +253,24 @@ test("in the engine's cast (CastPlay): he walks in on a boa that lies by the eag
 // THE CALL's verdict (ENG-LURE item 3, R-165.502): a spore patch (a lure post whose fear is a zone) is a call beat's patch: a laid stone
 // rings within the bell's reach of it (noise.ts NOISE.bellHear, 680) over the round of an animal that fears it, and the patch sits on
 // that round (patrolMinX..patrolMaxX). World 3's ocelot fears spore (predators/world3.ts).
-test("the call's verdict: a spore patch on an ocelot's round with a stone ringing over that round is fair; the stone moved 700 px off, the patch off the round, or no stone, each named (planted reds)", () => {
+test("the call's verdict: a spore patch and a stone within the bell's reach of it, both on one ocelot's round, is fair; the stone moved 700 px off, the stone off the round, the patch off the round, or no stone, each named (planted reds)", () => {
   const stone = (x: number) => ({ x, y: G, w: 60, h: 70, sound: 'bell' as const });
   const call = (ocelotX: number, patchX: number, stones: number[], over: Partial<Enemy> = {}) => ({
     enemies: [beast('ocelot', ocelotX, { patrolMinX: ocelotX - 200, patrolMaxX: ocelotX + 200, ...over })], platforms: plats,
     cast: { kinds: ['ocelot'], lures: [post(patchX, 'spore', 90)], sounds: stones.map(stone) },
   });
-  assert.deepEqual(callFaults(call(600, 650, [300]), 3), [], 'the call laid fair: the stone 350 px off, the patch on the round');
+  assert.deepEqual(callFaults(call(600, 650, [450]), 3), [], 'the call laid fair: the stone and the patch both on the round (400..800), 200 px apart');
   // (planted red 1: the stone moved 700 px off: it rings nowhere near the patch)
   assert.deepEqual(callFaults(call(600, 650, [-50]), 3), ['call patch at 650 (spore): no stone rings within 680 px of it']);
+  // (planted red 1b: the stone within the bell's reach of the patch but off the round (300, the round 400..800))
+  assert.deepEqual(callFaults(call(600, 650, [300]), 3), ['call patch at 650 (spore): no stone within its reach stands on the round it sits on']);
   // (planted red 2: no stone at all)
   assert.deepEqual(callFaults(call(600, 650, []), 3), ['call patch at 650 (spore): no stone rings within 680 px of it']);
   // (planted red 3: the patch off the round (the round 400..800, the patch at 900))
-  assert.deepEqual(callFaults(call(600, 900, [300]), 3), ['call patch at 900 (spore): it sits on no round of an animal that fears it']);
+  assert.deepEqual(callFaults(call(600, 900, [450]), 3), ['call patch at 900 (spore): it sits on no round of an animal that fears it']);
   // (not a call: a lure post of a creature's fear is lureFaults' to judge, and a stone with no patch is a noise beat: no call fault)
-  assert.deepEqual(callFaults({ ...call(600, 650, [300]), cast: { kinds: ['ocelot'], lures: [], sounds: [stone(300)] } }, 3), []);
+  assert.deepEqual(callFaults({ ...call(600, 650, [300]), cast: { kinds: ['ocelot'], lures: [], sounds: [stone(450)] } }, 3), []);
   // (an animal that does not fear spore does not make a round for it)
-  assert.deepEqual(callFaults({ ...call(600, 650, [300]), enemies: [beast('snake', 600, { patrolMinX: 400, patrolMaxX: 800 })], cast: { kinds: ['snake'], lures: [post(650, 'spore', 90)], sounds: [stone(300)] } }, 3),
+  assert.deepEqual(callFaults({ ...call(600, 650, [300]), enemies: [beast('snake', 600, { patrolMinX: 400, patrolMaxX: 800 })], cast: { kinds: ['snake'], lures: [post(650, 'spore', 90)], sounds: [stone(450)] } }, 3),
     ['call patch at 650 (spore): it sits on no round of an animal that fears it']);
 });

@@ -110,9 +110,9 @@ export function lureFaults(st: { enemies: readonly Beast[]; platforms: readonly 
  * beat's patch, and it is fair only where:
  *   - a laid stone (cast.sounds) rings within the bell's reach of it (noise.ts NOISE.bellHear): the ring that calls the animal is heard
  *     where the patch is;
- *   - it sits on the round of an animal that fears it (patrolMinX..patrolMaxX, on that animal's ground): where the called animal looks.
- * With both, the stone's ring reaches that round too (the patch is on it). A stone with no patch is a noise beat, not a call; a post of
- * a creature's fear is lureFaults'.
+ *   - it sits on the round of an animal that fears it (patrolMinX..patrolMaxX, on that animal's ground): where the called animal looks;
+ *   - that stone stands on the same round (the brief's 'both inside one animal's patrol'; w3Lure.test.ts's toy is laid so).
+ * A stone with no patch is a noise beat, not a call; a post of a creature's fear is lureFaults'.
  */
 export function callFaults(st: { enemies: readonly Beast[]; platforms: readonly Platform[]; cast?: Pick<CastData, 'kinds' | 'lures' | 'sounds'> }, world: number): string[] {
   const out: string[] = [];
@@ -125,8 +125,9 @@ export function callFaults(st: { enemies: readonly Beast[]; platforms: readonly 
       out.push(`${name}: no stone rings within ${NOISE.bellHear} px of it`);
       continue;
     }
-    const onRound = cast.some((m) => !!m.def?.beatenBy.lure && !!m.def.fears?.includes(p.fear) && p.x >= m.e.patrolMinX && p.x <= m.e.patrolMaxX && Math.abs(p.y - m.y) <= LURE.tall);
-    if (!onRound) out.push(`${name}: it sits on no round of an animal that fears it`);
+    const rounds = cast.filter((m) => !!m.def?.beatenBy.lure && !!m.def.fears?.includes(p.fear) && p.x >= m.e.patrolMinX && p.x <= m.e.patrolMaxX && Math.abs(p.y - m.y) <= LURE.tall);
+    if (!rounds.length) out.push(`${name}: it sits on no round of an animal that fears it`);
+    else if (!rounds.some((m) => sounds.some((s) => Math.abs(s.x - p.x) <= NOISE.bellHear && s.x >= m.e.patrolMinX && s.x <= m.e.patrolMaxX))) out.push(`${name}: no stone within its reach stands on the round it sits on`);
   }
   return out;
 }
