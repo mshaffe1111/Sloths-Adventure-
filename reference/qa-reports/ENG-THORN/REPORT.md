@@ -1,13 +1,13 @@
 # ENG-THORN (R-165.604): box 6 (ENG-THORN-f), at the line 5:41 PM Sat 11/28 by `date`; (a) candidate 3b1e4146a, (b) WIP t-eng-thorn-b 4957ff94a
-**EXACT NEXT STEP (at the line):** (1) Box 5's runs died with its container, so all of (a)'s gates were RE-RUN from 5:23 PM on a frozen worktree
-of 3b1e4146a (git status clean, HEAD checked): the 3 suite shards (RUNNING; 0 fail so far: 425 / 380 / 375 ok at 5:41), tierBots (RUNNING),
-the lock: recorded on t-eng-w3 47b7953e (`--out lock-base.json`, RUNNING, slow: at 2-3) and on the head (`--out lock-head.json`, RUNNING, at
-6-2). They are compared byte for byte (stronger than `--check`: any changed part changes a byte); any difference -> `--check lock-base.json`
-on the head to name the stage and part. Wait for each; paste its counts line. (2) All green: FREEZE (a) = 3b1e4146a -> '@parent'. If
-t-eng-w3 moved past 47b7953e (ls-remote first), merge the landed hash first and re-run the D168 set. (3) Land on the lead's relay. (4) (b): THE LEAD
-RULED (i) at 5:43 PM (Pushback 1): ruling (a) holds for shelves; the builder lays thorn shelves across the shaft's JUMPS (a missed or wrong
-jump lands on thorns). Next: the real-geometry toy (a thorn shelf across a real 3-1 jump, never under a storey), then the lock, the shards
-and stills (Normal + Easy, upright + sideways); Unresolved. t-eng-thorn-b is cut from 3b1e4146a (if (a) changes, rebase it onto the frozen head).
+**EXACT NEXT STEP (6:58 PM, near the context line):** (a) = 3b1e4146a is FULLY GATED (the lead's relay: ENG-THORN-e's shards 1-3, the CI line,
+tierBots, the full lock). LANDING: t-eng-w3 moved three times (9c01b3cc, 4c7712a9d, 68bd86b2); each merged BY HASH on t-eng-thorn-a, no file
+changed both sides: 46fe2a3ac, 16364b601, now **2a6e93209** (= 16364b601 + 68bd86b20; pushed, ls-remote equal; tsc 0, generality PASS). The lock
+was byte-identical at each step: 46fe2a3ac == 9c01 == 3b1e4146a; 16364b601 == 4c77 (all 3264 builds of 102 stages). RUNNING on 2a6e93209:
+the D168 set (260 test files: (a)'s files + importers, and every importer of dark/zones/protoStage/kitStage/spore/firsttimer), the CI tool
+line (release.md 4c: dark.ts feeds the bots), and the lock pair 68bd86b2 vs 2a6e93209 (cmp). All green -> `git push origin
+2a6e93209:t-eng-w3` (a fast-forward: 68bd86b2 is its parent), ls-remote equal, hash -> '@parent'. If t-eng-w3 moves again: merge by hash,
+re-run this set. (b) after: rebase t-eng-thorn-b (8e50cc6d2) onto the landed head; the real-geometry toy per the lead's ruling (i) (a thorn
+shelf a wrong JUMP meets, never under a walk-off: the REFUSED test already proves walk-offs are refused); lock, shards, stills.
 ## Box 6 done-items
 1. **(a)'s gates, counted (0 fail so far):** tsc EXIT 0; generalitycheck PASS (68 engine files, 26 literals, 26 known); the CI tool line
    (gates.yml:157, CI=1 FORCE_COLOR=1, pipefail): `# tests 355 # pass 354 # fail 0 # todo 1` EXIT 0 (the todo: chaseBots.test.ts:110, the named
@@ -19,7 +19,9 @@ and stills (Normal + Easy, upright + sideways); Unresolved. t-eng-thorn-b is cut
    3b1e4146a, w3HurtShelf.test.ts: "normal 1: the toy's hurt shelf was laid with no bed or no zone at its top". **GREEN** 1/1 (50 s): Normal
    and Easy x seeds 1-3, bed + zone + art + lips, and on the real engine dropped onto it Normal takes exactly one heart, Easy sets him back with none.
    hurtFloor.test.ts:334's /thorn/i grep: pipeline.ts still 0 (my first comment said ENG-THORN; caught, renamed R-165.604 (b)).
-3. **(b) the verdict (4957ff94a):** under the lead's ruling (a) (verdicts.ts:182: "coming down a storey is the route"): tower.ts towerDescents
+3. **(b) the verdict (4957ff94a; made exact in c2c8a5f1f + 8e50cc6d2: a drop on ANOTHER storey in the same x masked a descent onto a bed,
+   found on a real 3-1 roll; towerDescents now marks only descents off no edge of the hurt piece; planted red each; c2c8a5f1f was pushed with
+   a tsc error at w3HurtShelf.test.ts:78, fixed in 8e50cc6d2):** under the lead's ruling (a) (verdicts.ts:182: "coming down a storey is the route"): tower.ts towerDescents
    marks a descent whose first catch is a hurt piece (`hurt`); verdicts.ts mustTakeVerdicts refuses one no drop's record judges (a hollow's
    own lip stays the drop's to judge), both settings. **Planted RED** without the verdict: "drop.hurt-must-take: the planted roll is accepted";
    **GREEN** verdicts.test.ts `# tests 35 # pass 35 # fail 0`. It runs on 3-1: the tower pass calls mustTakeVerdicts on every down column
