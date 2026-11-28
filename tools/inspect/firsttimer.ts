@@ -65,6 +65,7 @@ import { engageOf, speedOf } from '../../src/game/predators/core.ts';
 import type { SoundPost, TrapPost } from '../../src/game/castPlay.types.ts';
 import type { LurePost } from '../../src/game/predators/lure.ts';
 import { DROWSY_MIN, zoneEffect } from '../../src/game/zones.ts';
+import { NOISE } from '../../src/game/noise.ts';
 import { findRoute } from './route.ts';
 import { markUp } from './markClimb.ts';
 import { FigPush, type FieldView } from './figPush.ts';
@@ -3877,10 +3878,14 @@ export class FirstTimerRun {
       return null;
     }
     if (!p.grounded || p.climbing) return null;
-    // (the animal a stone would call off: not cleared, past the stone from him, within the bell's reach, and fearing a lure post that
-    //  sits on its side of the stone, the stone and the post on its ground)
-    const callee = (s: SoundPost) => c.members.findIndex((m) => !m.cleared && (m.s.x - s.x) * (s.x - mid) >= 0 && Math.abs(m.s.x - s.x) <= 680
-      && c.lures!.some((l) => (m.def.fears ?? []).includes(l.fear as never) && (l.x - s.x) * (m.s.x - s.x) > 0 && Math.abs(l.y - s.y) <= 40));
+    // (the animal a stone would call off: not cleared, its round reaching the stone's far side from him within the bell's reach, and
+    //  fearing a lure post on that far side, the stone and the post on its ground. Wherever on its round it is now: on his side of the
+    //  stone he holds back until it walks on past it, as a player waits for it to turn away)
+    type S = { minX?: number; maxX?: number };
+    const callee = (s: SoundPost) => c.members.findIndex((m) => !m.cleared
+      && ((m.s as S).maxX ?? m.s.x) >= s.x - NOISE.bellHear && ((m.s as S).minX ?? m.s.x) <= s.x + NOISE.bellHear
+      && ((s.x - mid) > 0 ? ((m.s as S).maxX ?? m.s.x) > s.x : ((m.s as S).minX ?? m.s.x) < s.x)
+      && c.lures!.some((l) => (m.def.fears ?? []).includes(l.fear as never) && (l.x - s.x) * (s.x - mid) > 0 && Math.abs(l.y - s.y) <= 40));
     let si = this.ringGoal ? c.sounds.indexOf(this.ringGoal) : -1;
     if (si < 0 || Math.abs(c.sounds[si].y - p.y) > 24 || Math.abs(c.sounds[si].x - mid) > 420 || c.hums(si) || callee(c.sounds[si]) < 0) {
       this.ringGoal = null;
@@ -3894,19 +3899,26 @@ export class FirstTimerRun {
       this.ringGoal = c.sounds[si];
     }
     const s = c.sounds[si], mi = callee(s), m = c.members[mi];
-    const toward: -1 | 1 = m.s.x >= s.x ? 1 : -1;
+    const toward: -1 | 1 = s.x >= mid ? 1 : -1;
+    // (it is on his side of the stone: he stops, and backs off when it comes within 160 px of him, until it is past the stone)
+    if ((m.s.x - s.x) * toward < 0) {
+      if (Math.abs(m.s.x - mid) < 160) return toward > 0 ? { left: true } : { right: true };
+      return {};
+    }
     // (into the stone's reach on his own side of it, facing the animal's way: a blow's box reaches it from 50 px short to 10 px over)
     const short = (s.x - mid) * toward;
+    const post = c.lures.find((l) => (m.def.fears ?? []).includes(l.fear as never) && (l.x - s.x) * toward > 0)!;
+    const inNow = zoneEffect((this.sim.stage as { zones?: [] }).zones ?? [], 'spore', post.x, post.y - 10, now).strength >= DROWSY_MIN;
+    const hears = Math.abs(m.s.x - s.x) <= NOISE.bellHear;
     if (short > 50 || short < -10) {
       const go = (short > 0) === (toward > 0) ? { right: true } : { left: true };
       return Math.abs(short) > 150 || Math.abs(p.vx) < 20 ? go : {};
     }
     if (Math.abs(p.vx) > 20) return {};
     if ((p.facing >= 0 ? 1 : -1) !== toward) return toward > 0 ? { right: true } : { left: true };
-    // (the patch's cloud: he rings as he sees it come in, after his own reaction; never on a cloud already half gone)
-    const post = c.lures.find((l) => (m.def.fears ?? []).includes(l.fear as never) && (l.x - s.x) * (m.s.x - s.x) > 0)!;
-    const inNow = zoneEffect((this.sim.stage as { zones?: [] }).zones ?? [], 'spore', post.x, post.y - 10, now).strength >= DROWSY_MIN;
-    if (!inNow) { this.cloudInAt = -1; return {}; }
+    // (the patch's cloud: he rings as he sees it come in, after his own reaction; never on a cloud already half gone. And it must hear
+    //  the ring: at the far end of its round it can be past the bell's reach (14468 vs a stone at 13749: 719 px))
+    if (!inNow || !hears) { this.cloudInAt = -1; return {}; }
     if (this.cloudInAt < 0) this.cloudInAt = t;
     if (t - this.cloudInAt > 0.9) return {};
     if (t - this.cloudInAt < this.who.hesitate) return {};
