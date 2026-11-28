@@ -2,6 +2,17 @@
 
 Merged at INT-14 (11-20, t-int-14): §0zq-25d/§0zq-25c ENG-25c (2-5's snap rows level, the snapper's ground, the straddle), §0zq-NOISE ENG-NOISE (one noise channel), §0zq-PROWL ENG-PROWL (sight.up + the leap), §0zq-small3 ENG-SMALL3 (R-165.317/.319/.321), and PAINT-292 (World 1's painted planks and stones; no section here). Merged at INT-13 (11-19, t-int-13): §0ENG23 ENG-23 (followers, the heron reads the line) and §0zl-168 TIME-168 (timecheck), §0zm-25b ENG-25b (the snapper bot skill, the meter's snap channel) and §0zl-25 ENG-25 (2-5's snap stones and snapper rows), §0zn-26b ENG-26b and §0zm-26 ENG-26 (the water wheel), §0W2A ART-W2A (2-3's painted follow poses), §0zo ART-W2B (the wheel's painted draw), §0zo-285c/§0zo-285b/§0zo-285 ENG-285 (the judges and bots fly the engine's Pokey), §0zp-284 FIX-284/284b (2-2's big pads, the real tap hop), §0zp-24d BUILD-24d, §0zn-24c ENG-24c (the raft look, the glow) and §0zm-24 BUILD-24 (2-4) joined; rewritten at the INT-12 merge (11-18, t-int-12): four members wrote here the same day, so labels are suffixed where they met: §0zm-22p ART-22P (CI's seed-list matrix, R-165.278); §0zl-24 ENG-24 (a liana over a river; its REPORT cites it as §0zl); §0zm BUILD-19b, §0zn ENG-19c and §0zl BUILD-19 (t-build-19, the labels its REPORT cites). Before them FIX-22b (11-15): section 0zk.
 
+## 0zr-DYPX. ENG-DYPX (t-eng-dypx from t-eng-w3 9c01b3cc, 11-28 evening): a drop in pixels, dyPx (R-165.612)
+- WHAT: a jump or double place may declare `dyPx: [min, max]` (types.ts PlaceRule): the drop (+) or rise (-) laid in that band exactly,
+  from the one draw a dy band takes, NEVER scaled by the roll's tempo (pipeline.ts layLocal, the `dy *= T.rise` line now skips it).
+  gapPx's twin. Refused by name: dy and dyPx both declared; a band the lay would clamp (the rise cap, a bounce lip).
+- WHY: a dy band is multiplied by T.rise (World 1's per-roll tempo, M.rollRanges, rngFor(seed, 61)): 3-1's declared drops built 30-40%
+  long and a 230-250 puff shelf built 311-330, past the 300 px sight (KIT-W3a-q/r). Kits that need a DEPTH (drops, shelves) use dyPx.
+- PROOF: src/game/gen2/dyPx.test.ts (red 3/4 on 9c01b3cc, green 4/4); 4 plants caught 4/4 (qa-reports/ENG-DYPX/plants.txt); the lock:
+  no shipped brick declares dyPx, so every stage is byte-identical (lock-base vs lock-cand, REPORT.md).
+- TRAP: World 3's bricks that still declare `dy` on a jump keep the tempo spread; a kit that wants the depth moves each to dyPx.
+- R-165.609 (the soft-dip verdict, ENG-FLAG-c t-eng-flag-609 13cbb336) was NOT started in this box: it waits on the glow marker landing.
+
 ## 0zr-CATCH. ENG-CATCH-f..i (t-eng-catch-f -> t-eng-w3, 11-27): the down tower's guarantee (R-165.561)
 - THE THREE INVARIANTS (tower.ts, going down; general: no stage id, seed or x):
   1. no catch is laid twice: `already(x0, x1, y, but?)` (layCatches): wood wholly on solid wood at its height (|dy| <= 1) lays nothing
