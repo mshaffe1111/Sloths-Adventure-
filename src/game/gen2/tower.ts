@@ -567,6 +567,17 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
         const Lr = fair(r0, r1, e.p.y, Le, [e.p]);
         if (Lr < 0) continue;
         const run = { id: 0, x: r0, y: e.p.y, width: r1 - r0, height: 24, type: 'solid' } as Platform;
+        // (a new end whose fall line already drops onto sound wood in view needs no bough: the run-on alone, where the walk off it
+        //  lands on that wood FIRST with LAND_IN margin; drafted 3-1 normal 7's end x 450-669 at y 2945, its fall line x 693 20 px past
+        //  the column 559-673, the wood x 712-890 131 px under it 19 px beyond the fall line, refused for a 380 px drop)
+        const at = catchUnder(all, f, e.p.y, most);
+        if (at !== undefined) {
+          const T = all.find((q) => q.type === 'solid' && Math.abs(q.y - at) <= 1 && f >= q.x && f <= q.x + q.width);
+          const ps = [...all, run];
+          const walks = !!T && (['easy', 'normal'] as const).every((s) => { const w = new Landings(ps, s).walk(run)[dir < 0 ? 1 : 0]; return w.piece === T && w.mid >= T.x + LAND_IN.px && w.mid <= T.x + T.width - LAND_IN.px; });
+          if (walks && put(r0, r1, e.p.y, Lr)) { seams.push({ p: laid[laid.length - 1], q: e.p }); return true; }
+          continue;
+        }
         let pick: { bx: number; y: number; L: number } | undefined;
         for (let y = e.p.y + HEAD; y <= e.p.y + most - 4 && !(pick && landed(pick.bx, pick.y)); y += 10) {
           for (let bx = dir < 0 ? c0 - W : c1; dir < 0 ? bx + W >= f + SLIDE.back && bx >= 24 : bx <= f - SLIDE.back && bx + W <= width - 24; bx += dir < 0 ? -10 : 10) {
