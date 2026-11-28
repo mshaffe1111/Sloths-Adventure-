@@ -1,6 +1,82 @@
 # BUILD-29 REPORT: 2-9 "The River King's Court" (the World 2 finale; R-165.449), release 6
 Branch t-build-29, cut from origin/t-eng-29 = 098047713 (the lead's named base). Session 1 started 5:45 PM ET Thu 11/26 (by `date`).
 
+## EXACT NEXT STEP (session 18, BUILD-29-r, hand-over 12:09:06 PM ET Sat 11/28 by `date`; head = this commit, on branch t-build-29-q, NOT on t-build-29)
+BOX CLOCK (by `date`): start 11:44:53 AM ET Sat 11/28. Stops, each with its cause: 11:45-11:48 AM the unshallow (git fetch --unshallow,
+   ~6 GB) held git's shallow.lock, so the art-branch fetch CI does before the tests waited (the deploy build ran in the gap); then the
+   depth-1 art fetch re-marked the repo shallow (2 commits) and timecheck/roadmapcheck refused ("a shallow clone"): the two art branches were
+   deepened (`git fetch --no-tags --unshallow origin art-director:... art-raw-2026-11-07:...`, 3 s, gates-r/unshallow-art.txt), same tips
+   51a7c2027 / 682248ade. Shards 1-3 started 11:49 AM ET and were STILL RUNNING at the line (no red so far; a gate started in the box is
+   finished and recorded past it: this box records them, then pushes again).
+WHERE IT IS: origin/t-build-29 is STILL f4e77273 (not landed); main 49fdc8cb6; t-build-29-m 6a28dda8b (already in HEAD, box 16's counts,
+   merged by box 17 as 267c392ab: nothing new to merge). FROZEN worktree /home/user/frozen-q at a2d3a384b (src = 496271e74's: `git diff
+   --name-only 496271e74 a2d3a384b -- src tools` = 0 files), `chattr -R +i src tools` (lsattr ----i----), `chattr -R -i src/game/gen2/proven`.
+   HEAD's only changes after a2d3a384b are reference/ (0 non-reference files).
+   THE TAIL (TAIL-29, the lead's, its own container, the same a2d3a384b): shards 4/6-6/6, the CI tool line, seedlist for every list,
+   tierBots; logs to origin/t-build-29-tail (0988b261c at 11:51 AM ET: reference/qa-reports/BUILD-29/tail/progress.txt only, in progress).
+DONE HERE (on a2d3a384b; logs in gates-r/):
+  - registrycheck --stage 2-9: "registrycheck 2-9: registered everywhere (row, kit, config, routed, attempts, sheets, drawcheck, seeds,
+    flown)", EXIT 0 (registrycheck-2-9.txt). PASS.
+  - The deploy build `BASE_PATH=/Sloths-Adventure-/ npx vite build`: EXIT 0 (PWA precache 1158 entries); chunkcheck: "67 JS files, 22 loaded
+    at the start ... chunkcheck: PASS" (largest cast 1,799,243 B, 2,195,061 spare); artcheck: PASS (deploybuild.txt).
+  - knowncheck: PASS (knowncheck.txt). roadmapcheck: PASS, 1467.6 helper hours (roadmapcheck.txt, after the deepen).
+  - timecheck `node tools/timecheck.mjs --repo . --range 49fdc8cb6..HEAD` on a2d3a384b: "197 commits, 8 files, 2329 lines they wrote,
+    55 stamps ... PASS" (timecheck-a2d3a384b.txt). RE-RUN IT on the final landing head (it covers the commits added after the freeze).
+  - Shard 2/6: "# tests 669 # pass 669 # fail 0" shard 2 EXIT 0 (11:49:02-12:07:29 PM ET), gates-r/shard2.txt. PASS.
+  - Shards 1/6 and 3/6 (deploy.yml:38 word for word, gates-r/run-shards-r.sh, 3 at a time after the art fetch): RUNNING at the line,
+    logs /home/user/logs-r/shard{1,2,3}.txt, summary /home/user/logs-r/suite-a2d3a384b-shards1-3.txt when all three end. Box 15's sizes:
+    761 / 669 / 659 tests.
+NEXT (in order, each with its verdict word and counts line; ONE heavy job at a time: 4 cores, the shards alone load them to 11):
+a. ReadNotifications. `git ls-remote origin main t-build-29 t-build-29-m t-build-29-tail`: main 49fdc8cb6, t-build-29 f4e77273 (moved: stop,
+   tell the lead). If this container is gone: the START block of the brief, `git worktree add --detach /home/user/frozen-q a2d3a384b`,
+   node_modules linked, chattr as above; the unshallow AND the art fetch, then deepen the art branches (above) BEFORE timecheck/roadmapcheck.
+b. Shards 1-3: if this box recorded them below, they stand; else re-run gates-r/run-shards-r.sh alone (~25 min). Any red: file:line, run
+   ALONE on main 49fdc8cb6 (a worktree), message the lead at once. Known and outside: riverRide.test.ts:278 = R-165.574 (the tail's CI
+   line); mixer/ and tools/validate/ (no workflow runs them).
+c. THE STILLS OF RECORD (before the other browser gates: a fleck fix would change src and re-freeze): vite on the frozen tree
+   (`npx vite --port 5199 --strictPort` in /home/user/frozen-q, a tracked background task), then
+   `PW=/opt/node-tools/node_modules/playwright/index.mjs node reference/qa-reports/BUILD-29/stills-r/court.mjs 5199 <stills-r> normal|easy`
+   (court.mjs here also logs the camera and every frog/crab with the court's x, for the frog crops) and stills-r/roar.mjs the same way.
+   Look at each at phone size first, then 2x crops of the throne's reeds and the stool's right foot (box 17's named flecks: pale keying
+   fringe ABOVE the band, stills-q/q-dais-rim-2x-before-after.jpg shows them over a flat dark ground). My read of box p's page still
+   (stills-p/p-2-9-normal-court-sideways.jpg) at phone size: the flecks do not read (the reeds are pale tan against the dusk sky); CONFIRM
+   on the frozen tree's own stills. If they read: fix render-only in riverArt.ts with its diff and a planted test, re-freeze, and every
+   gate re-runs on the new head (tell the lead first: it moves 3 PM). If not: name them plainly in the debrief.
+d. The three tip scans on the frozen tree: `npx tsx tools/engine/storyTipScan.ts --check`, `npx tsx tools/engine/tipwalk.ts --layouts 4`,
+   `npx tsx tools/engine/teachFirstScan.ts --check --seeds 20`.
+e. buildcheck ALONE (it times builds at 4x CPU throttle: nothing beside it), then kbdcheck, then clipcheck (index.html changed since main).
+f. drawcheck (22 scenarios incl. 2-9, ~15 min: box k's run took 899 s; 2-9 is in limits.json's scenarios, no single-stage switch).
+g. LAND when every line here and the tail's are green (the lead messages the tail's counts): `git fetch origin t-build-29-tail
+   t-build-29-m`, merge both BY HASH (reference/ only: `git diff --name-only HEAD...<hash> | grep -v ^reference/` empty), re-run
+   timecheck on the merged head, `git merge-base --is-ancestor f4e77273 HEAD`, `git push origin HEAD:t-build-29` (fast-forward, no force,
+   never rebase), `git ls-remote origin t-build-29` = HEAD, message the lead the hash and every counts line AT ONCE.
+h. THE DEBRIEF (level.md): DRAFTED below in this section (what 2-9 is, box 17's bot table, the clock, Learned, the LEVEL-LOG row);
+   finish its clock and the stills' verdicts.
+
+DEBRIEF DRAFT (2-9 "The River King's Court", World 2's finale; R-165.449; design reference/design/2-9.md, DESIGN-29, 11-18):
+  WHAT IT IS: "The whole court dances to the king's drum: hop, ride, swing and bop on the beat, and the King's Barge carries you to the
+  shrine." Nothing new to learn: World 2's toys (2-2's pads, 2-5's snap stones, the logs, 2-4's liana, 2-6's wheel) keep ONE beat you can
+  hear (one liana swing = one bar of four; B = 0.7125 s Normal, 0.825 s Easy). It ends at the King's Court: lily carpets, the dais and
+  the throne before the shrine (box o-q's court; the dais rim re-tint, box 17).
+  BOT TABLE OF RECORD (box 17, castBots x40 on 09e29447; the src after it is render-only, so it stands for a2d3a384b):
+  | bot | Normal pass / min s / median | Easy pass / min s / median |
+  |---|---|---|
+  | expert | 40/40, 171.3, 185.4 | (no Easy profile) |
+  | middle | 40/40, 189.3, 202.3 | 40/40, 188.0, 205.5 |
+  | adult | 40/40, 164.6, 170.4 | 40/40, 176.3, 182.9 |
+  | child | 40/40, 330.9, 364.4 | 40/40, 259.7, 297.1 |
+  | kid | 22/40, 196.9, 214.1 (18: rescued at a snapper) | 24/40, 220, 239.9 (16: rescued) |
+  Every run of every tier over the 2-minute floor (fastest 164.6 s). Kid misses: rescues at a snapper, 0 stranded, 0 game overs.
+  LEVEL-LOG ROW (the lead branch's form, reference/design/LEVEL-LOG.md:185 holds 2-9's measured row to 11-27; the lead fills cost):
+  | 2-9 The River King's Court, landing (11-28, BUILD-29-r + TAIL-29) | box 18: the landing gates split across two containers on the frozen a2d3a384b (shards 1-3 + browser gates here; shards 4-6, the CI tool line, seedlists, tierBots on the tail); start 11:44:53 AM ET | (lead: get_session) | split-for-speed: one frozen head, two containers, half the wall clock of box 15's 44-min suite |
+  LEARNED (r): (1) A depth-1 fetch AFTER an unshallow makes the repo shallow again: timecheck and roadmapcheck then refuse. Fetch the
+  art branches CI needs with --unshallow too (or before the unshallow), and check `git rev-parse --is-shallow-repository` = false before
+  the history gates. (2) On 4 cores, three test shards load the machine to 11 (node --test runs files in parallel inside each shard):
+  no second heavy job fits beside them; queue the browser gates, run the seconds-long gates (registry, known, roadmap, timecheck) and the
+  deploy build in the gaps (e.g. while the unshallow downloads).
+  PROPOSED RULE CHANGE (for the lead, gates.md / the landing packet): "the START block fetches the art branches with --unshallow, and
+  the box checks is-shallow-repository = false before timecheck/roadmapcheck" (check: the two gates' own refusal line).
+
 ## EXACT NEXT STEP (session 17, BUILD-29-q, hand-over 9:30:49 PM ET Fri 11/27 by `date`; head = this commit, on branch t-build-29-q, NOT on t-build-29)
 BOX CLOCK (by `date`): start 9:05:46 PM ET; stops (each with its cause): 9:16:25-9:27:54 PM the lock ALONE (nothing beside it, by the
    brief); hand-over 9:30:49 PM ET Fri 11/27, the last 2-9 box tonight (the lead's word): NOTHING left running (no vite was started; every background run ended).
