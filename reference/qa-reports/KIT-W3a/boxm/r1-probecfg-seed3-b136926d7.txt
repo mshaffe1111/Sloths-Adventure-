@@ -1,0 +1,11 @@
+R1 normal 3: REFUSED beats 13/14 [n9 Pb1<->Pb<] codeErrors 0  laid=A Tg1> Db_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cg1> R Sf1_< E
+    pool short at slot 3 (n2 teach: no section for the job left)
+    pool short at slot 4 (n2 teach: no section for the job left)
+    flags: 4592 px of way apart after the flag at x 998, y 10630 (900-4000)
+    flags: none before the hard node n13, 31542 px along the way (within 2400 px)
+R1 easy 3: REFUSED beats 13/14 [n9 Pb1<->Pb<] codeErrors 0  laid=A Tg1> Db_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cg1> R Sf1_< E
+    pool short at slot 3 (n2 teach: no section for the job left)
+    pool short at slot 4 (n2 teach: no section for the job left)
+    flags: 4592 px of way apart after the flag at x 998, y 10630 (900-4000)
+    flags: none before the hard node n13, 31542 px along the way (within 2400 px)
+R1 COUNTS: 2 rolls, 0 clean, 2 refused, 0/2 with every beat laid as asked

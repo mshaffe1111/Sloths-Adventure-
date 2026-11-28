@@ -1,0 +1,3 @@
+dark.test exit 1 # pass 16 # fail 4 
+darkBots.test exit 1 # pass 20 # fail 13 
+w3HazardAsks.test exit 0 # pass 7 # fail 0 

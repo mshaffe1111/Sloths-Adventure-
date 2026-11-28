@@ -1,5 +1,43 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box m, KIT-W3a-m; written STAMP Sat 11-28 ET by `date`, at the line)
+Head: t-kit-w3a = HEADHASH = b136926d7 (the merge of origin/t-eng-w3 e55091bca, by hash, no rebase) + boxm/ evidence + probe/r1.mts.
+STEP 1 DONE: w3ids 223 ours / 135 theirs / 225 merged, nothing lost; manifest 17 sections (theirs' 11 in). tsc exit 0. generalitycheck
+PASS (26 literals, 26 known). W3 tests on b136926d7 (one file at a time, boxm/w3tests.txt): TESTLINES
+STEP 2 (R1) RED, 16 rolls (1-8 x both), 7 clean, 9 refused, 0/16 with 3-1's string laid (boxm/r1-real-row-b136926d7.txt, probe/r1.mts,
+GEN2_DRAFT=3-1, libstage buildStage = the real row + listJudge):
+ (1) the REAL row (stageTable.ts:96 DRAFT_TABLE '3-1') carries NO node string: gen2.codeString undefined on all 16. 3-1.md's string
+     'A Tg1 D_ Pf1< Xg1> R Dc1_ Wf1> R Pb1< Cg1> R Sf1_< E' lives only in probe configs. (k): the row needs the graph + brief.
+ (2) all 9 refusals are FLAGS (tower.ts:1497-1510 towerFlagBreaches): spans 4087-5863 px (rule 900-4000), 'the last 2505-3297 px from the
+     exit (within 2000)'. towerFlags (tower.ts:1459-1494) stands flags only on wide main pieces' clear runs and gives up at :1491
+     (`if (!c) break`). Kit or engine: SENT, the lead rules (rule 22). Base 842bfa2f7 seed 3: both REFUSED on flags too (5448-5690 px);
+     on the merge seed 3 is clean both: the tower fix moved it.
+ (3) the design string forced in (PROBE_CFG=1, thorns.mts's section list): every roll REFUSED 'pool short at slot 3/4 (n2 teach: no
+     section for the job left)', on the merge AND on base: box 7's missing TEACH brick (no W3 section sets `teaches`; pipeline.ts:813-814).
+     (k), inherited, still waiting on the lead's call. Box l's thorns.mts printed only THROWS, never gen2.errors: its '15/16 build' was
+     never '15/16 clean' (corrected here). Easy 3's blind drop (box l, part b x 521-663 y 9285): GONE on its own
+     config after (b)+(A): no throw, no blind drop; still refused on pool short + flags (boxm/r1-probecfg-seed3-b136926d7.txt). On that
+     config 13/14 beats laid as asked; n9 'Pb1<' is laid 'Pb<' (the tempo digit dropped) on both settings.
+STEP 6 (R3) TESTS ONLY: playerText.test 80 pass / 0 fail, gen2/teachTips.test 2 pass / 0 fail on b136926d7. NOT done: the line-by-line
+     check that every 3-1 line (still/puff/sky, the drop tip on T, the glowworm card) is in the data and keeper-approved.
+STEP 3 (R2) PIECES LANDED (each `git merge-base --is-ancestor <h> HEAD` = yes on b136926d7):
+ | piece | landing hash on t-eng-w3 | laid by (3-1's row, w3.ts) |
+ | R-165.580 the dark stop | 44e0bbbdb (in dcccd164) | darkEnds 'glow' on w3-ledge :102, w3-drops :144, w3-walk :163, w3-root-down :208, w3-two-roots :232, w3-cap-down :269, w3-cap-steps :295, w3-shelf-hops :321, w3-still-dark :348 |
+ | R-165.594 (b) tower fix | ae212a7f (e7ed8c2f) | W3_DOWN_TOWER bricks (the down tower) |
+ | R-165.594 (A) | 74824212 | the same |
+ | the lure (3-3's) | 57724639 -> e55091bca | not on 3-1 |
+ | the dark words (ENG-DARKW-e) | NOT LANDED | - |
+ | R-165.603 dark zones merge | NOT LANDED (329b1672 frozen) | - |
+ | R-165.604 (a) thorn bed / (b) hurt shelf | NOT LANDED | - |
+NEXT, in order: A. the lead's rulings on R1 (1)-(3); the row needs its string before R1 can be GREEN. B. merge R-165.603 by hash when sent,
+then darkboxes + darkcover (box l's A). C. 604 (a) then (b) by hash, thorns (box l's B). D. R3-R7 (steps 6-10 of the packet). DARKBOTS
+DARKBOTSLINE
+NOT DONE in box m (no landed hash yet, or behind R1): steps 4-10. No run left in the background at hand-over (D59).
+LESSONS APPLIED: D15 (my probe proven against the base and the old config before calling it), D19, D40 (no dark/thorn patch before
+603/604), D59, level.md rules 22-23 (row, not fixture), 28 (read the assert first: 'beats 0/14' was the row having no string, not 14 misses).
+LEARNED: a probe that catches only throws reads 'builds' as 'clean'. Every roll tool prints gen2.errors AND validateStage, and says
+which config it rolls (the real row or a probe list) on its first line.
+
 ## EXACT NEXT STEP (box l, KIT-W3a-l; written 2:49 PM Sat 11-28 ET by `date`, at the line)
 Head: t-kit-w3a = 0c33cb343 (box k's late commit) + box l's evidence (boxl/), the probe probe/darkcover.mts, the DARK DRAFT (w3.ts: the 7 bricks'
 own darkEnds, the lead's ruling: kept on this branch, NOT landed until R-165.603 lands; dark.test's loop is RED on it until then) and
