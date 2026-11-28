@@ -47,7 +47,9 @@ reference/story/lines-3-1.md, `git show`): 3-1.teach.still/.drop/.puff, 3-1.dot.
 file says; then playerText.test, storyTipScan, teachFirstScan on 3-1 and tipwalk whole, with counts.
 STEP 3 BASELINE (the six configs on this head's game code 8a106fd83, BEFORE the tower merge; 12:18 PM ET; box7/probe6/):
 all five 78/80 (reds e11 e19, the 497/498 px blind drops: the tower guarantee's), throws 0; root-down 80/80, two-roots 80/80, cap-down
-80/80, throws 0; cap-steps and shelf-hops were still running at the line (finished and recorded in the next commit).
+80/80, throws 0; cap-steps 78/80 (n33 e33: a 319 px blind drop at x 283-463 y 10965, box 5's case), shelf-hops 74/80 (n13 n24 n36
+e13 e24 e36: blind drops 307-314 px, each on both settings), throws 0 (both finished just past the line). Every red is a tower blind
+drop over TOWER.see 300 (the guarantee's class): re-probe after step 3's merge.
 Method used: level.md rules 23 (ready on a real row), 27 (judge what was BUILT: the beats read from the laid code), 14 (each number names
 its head). Lessons applied: D19 (a harness must call what the stage calls: the audit brief's teaches [] is not 3-1's), D36 (status -sb
 before each commit, ls-remote after each push), D30 (stamps from date), D57 (ReadNotifications at each push). Method update (PROPOSED):
