@@ -51,7 +51,13 @@ Base: `git fetch origin t-eng-lure-wip-c t-eng-w3 && git checkout -B t-eng-lure-
 D59/D113 (every long run in the background, none waited on in the foreground), D57 (ReadNotifications at each boundary: the
 lead's ruling arrived and was followed), D120 (both asks sent, work went on), D128 (stamps from date), D134 (this step pushed before
 the line), D156 (tsc + generalitycheck), law 3 (the cause found by a printed roll, not from the diff summary), law 22 (the Easy clash
-is to be named, not routed round).
+is to be named, not routed round), D21 (the flip spread to its pairs: of SectionZone's kinds only 'spore' carries a share of
+its piece, types.ts:516; gaps' shares already flip in tower.ts reflectLocal).
+## Learned (box 3) and a proposed rule
+- An engine toy laid on a TOWER draft breaks whenever the tower changes (its storeys' way, its dark zones), and the red reads as the
+  toy's. PROPOSED (methods/level.md or the toy pattern in rootHarness/lureHarness): engine toys sit on a LEVEL row unless the toy is
+  about the tower; a toy's seed search is capped and its miss remembered (lureHarness SEARCH).
+- A piece-share field (t, patch, span) must flip with its section: a new one gets a mirrored-lay toy the day it is added.
 
 ---
 # Box 2 (hand-over, written Sat 11/28 12:25 PM ET)
