@@ -13,8 +13,10 @@ Boxes 1-3: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md` (out of 
    '*3-3.md'`). It needs a second toy section in lureHarness.ts: the ocelot's round under a climb (a vine), the stone off the round's far
    end. Skill in firsttimer.ts ringPlan's family: ring, then up the climb while the called animal is drawn (s.drawn) off its round.
    Toy RED with SKILLS.baitAndClimb off, GREEN on, in lureBots.test.ts beside RING TO CALL.
-3. EASY (measured, not asserted): child Easy never rang (passed unhurt, ocelot not cleared), middle Easy cleared with no ring (the ocelot
-   walked into the patch): trace both (two runs each), fix, then assert Easy in "every tier"; then the stills (ruling 5), the gates, landing.
+3. EASY (lead: NOT optional; both settings before the freeze). Child Easy TRACED: he jumps through the stone's span (airborne 13342-13789,
+   stone 13695; ringPlan only looks while grounded and ahead >= -40) and lands 94 px past it as the cloud goes out (147.4): no goal, no
+   ring. Fix: a stone he just passed (<= 200 px behind, its animal still un-called) stays a goal and he turns back. Middle Easy cleared
+   with NO ring (trace it). Then assert Easy in "every tier" (FT_CHILD_EASY, FT_MIDDLE_EASY); then the stills, the gates, the landing.
 
 ## Done-items (box 4)
 - SKILLS.ringToCall, firsttimer.ts `ringPlan` (called beside castPlan): a stone of cast.sounds on his ground, ahead <= 260 px, whose
@@ -38,12 +40,10 @@ Boxes 1-3: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md` (out of 
 
 ## Suggestions
 - A `playRow(row, kit)` helper in listed.ts for bot toys on a listed row (today: LISTED[row].kit swapped in a try/finally).
-
 ## Unresolved
 - Easy, measured (callRun now reads the toy off the Easy build: it stands at 13695 there, 13749 on Normal): kid, adult, expert CLEAR with
   a ring; middle cleared 88.83 with NO ring; child no ring, no clear, 0 hits. Not asserted (step 3). One roll only (built()'s seed).
 - baitAndClimb, the stills, castBots, the CI tool line, tierBots, the 6 shards, the landing: NOT done.
-
 ## Method update
 - methods/level.md bot-toy pattern: a toy on a listed draft row plays through firstTimer with the row's kit swapped; pick a skill's
   target by its ROUND, never by where it stands this frame (the animal walks out of the ring's reach at its round's far end).
