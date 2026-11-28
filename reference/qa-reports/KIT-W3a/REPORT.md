@@ -1,5 +1,57 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box n, KIT-W3a-n; written 5:02 PM Sat 11-28 ET by `date`, at the line)
+Head: t-kit-w3a = the commit after 797fbc25e (this note; game code = 797fbc25e) (pushed; ls-remote = HEAD). Commits: c9df31ba7 ruling (1), 797fbc25e ruling (3). Nothing merged in box n (no landed
+hash was sent). No run left in the background at hand-over (D59).
+(1) DONE, c9df31ba7: 3-1's REAL row carries 3-1.md's string. DRAFT_TABLE '3-1' (stageTable.ts) -> kit 'w3-31' = w3.ts kitLib31: ARC_31
+ (3-1.md 98a419dd9 "THE NODE STRING", word for word: `A Tg1:#soft D_ Pf1<:#dark Xg1>:#dark R Dc1_ Wf1>:#dark@puff R Pb1< Cg1>:#dark@puff
+ R Sg1_<:#dark E`) + BRIEF_31 (box m's probe brief: quiet, level, no forks, teaches still; deal read from the string). Registered in
+ listed.ts KITS/WORLD + StageRow.kit. There is NO 2-9 row on t-kit-w3a, t-eng-w3 or main: the pattern followed is 2-5's (w2Arc25.ts
+ kitLib25). The graph is 3-1's kit only, so 3-2/3-3 on 'w3' fit as before (types.ts:599). reference/design/3-1.md taken by hash as the
+ test's source. w3Row31.test.ts tests 1-3: 3/0; PLANT (ARC_31 D_ -> X_) 1/2 (boxn/plant-row31.txt). tsc 0; generality PASS 26/26.
+ NOTE: 3-1.md's string is NOT box m's probe string (S is g not f; dials :#soft :#dark @puff). Every roll now lays the 14 beats.
+(3) DONE, 797fbc25e: the teach node. HOW SLOTS ARE SIZED: with `graphs.chunkSeconds` a working node holds a COUNT (pipeline.ts:738-749);
+ without it, sections until its share of the clock is filled (pipeline.ts:2780-2787, `secs < want`). W3 had no chunkSeconds, so Tg1 asked
+ 2 slots (3, 4) of the one cap-1 brick. THE SHIPPED PATTERN: no shipped teach node holds two sections; their kits set chunkSeconds (World 2
+ 60, w2.ts:183, read by kitLib22/24/25; 1-6/1-7/1-9 60, w1Arc16.ts:474, w1Arc17.ts:403, w1Arc19.ts:414), so a teach node is ONE section, the
+ one teach brick: 2-5 'one-stone' (w2Arc25.ts:245, jobs ['teach']), 1-6 'w1-16-first-liana' (w1Arc16.ts:360, jobs ['teach'], cap 1). FIX
+ (kit data, no pipeline change, no second brick, no cap 2): kitLib31 graphs.chunkSeconds 60. Test 4 (teach node = ['w3-still-dark'], no
+ teach pool-short, seeds 1-2 both): 4 pass / 0 fail (boxn/row31-teach-green.txt); PLANT (chunkSeconds dropped): 0 pass / 1 fail, "pool short at slot 3 (n2 teach: asks g: no g section in the pool)" (boxn/plant-teach31.txt).
+R1 ON THE REAL ROW (probe/r1n.mts: real row only, reds counted FLAGS apart from others; its first line names the row):
+ c9df31ba7 (string, no chunkSeconds), 16 rolls: 0 clean, 0 flags-only, 16 refused on OTHER, 0 threw, 0/16 every beat
+ (boxn/r1n-real-row-c9df31ba7.txt). 797fbc25e (string + chunkSeconds), 16 rolls: 0 clean, 0 flags-only, 16 refused on OTHER, 0 threw,
+ 0/16 every beat (boxn/r1n-real-row-797fbc25e.txt). Families (rolls of 16): pool short g n# test 16, combine 16, signature 16 (n2 TEACH 0,
+ was in every roll before (3)); #soft laid hurt 16; #dark@puff no section 16; FLAGS 15; V14 'g' deal 12; V-neighbour 'b' 8 / 'c' 6 / 'f' 2;
+ content g laid climb/bounce/untyped 8 each. Flags are counted apart (ENG-FLAG's lane).
+THE NEW REDS (the string asks what 3-1's pool lacks; boxn/pool-w3-31.txt lists the pool):
+ (a) GROUND for test/combine/signature (raised pipeline.ts:2518, pushed :4694): X, C and S ask 'g'; in 3-1's pool the ONLY ground section is w3-still-dark (teach only). The tower
+     bricks are climb (w3-root-down, w3-two-roots), bounce (w3-cap-down, w3-cap-steps), floating (w3-shelf-hops); W3_DOWN's three are
+     untyped and jobless; the ground prowl rows are 3-2..3-9 by feel. -> 'pool short (n test / combine / signature: no g section)'. KIT
+     WORK: new, DIFFERENT ground bricks for test, combine, signature (Matt 10-30: more pieces), each its own art and scale vs Pokey 89.1 px.
+     THE LEAD'S CALL before any is built (which beats, how many, or the design's letters).
+ (b) '#dark@puff: no section in the pool lays @puff' (W, C; raised nodeAsks.ts:244): (k). What landed lays it: the spore zone brick
+     (spore.ts sporeZoneOn, laid from a section's SectionZone 'spore' at pipeline.ts:3074; t-eng-w3 5772463958 is in HEAD) and W3's
+     registry reads @puff as a 'spore' zone (w3.ts:518 PUFF, :531). No brick in 3-1's pool has a spore zone. KIT OWES: a dark shelf brick
+     with a puff (3-1.md beat 6 'Wf1>:#dark@puff' and beat 10 'Cg1>:#dark@puff'), its own art and scale.
+ (c) '#soft: laid hurt' on T (raised nodeAsks.ts:247): (e) R-165.609, the SAME line: the falls it reads are typed at pipeline.ts:4387 on
+     this head (`d.ends.kind === 'putback' ? 'soft' : ... : 'hurt'`), the lead's :4377 on another head. T's drop ends are not 'putback'.
+ (d) 'V14: # g nodes for a deal of #' (nodeCode.ts:351) and "content 'g': # of # sections are climb/..." (nodeAsks.ts:186): downstream
+     of (a): a ground node with no ground section left is loosened to another type (pipeline.ts:2500-2518), so the realised string's
+     counts miss the deal; so do V11 'b'/'c'/'f' on two neighbouring content nodes (nodeCode.ts:343) and 'c' over its cap (:337).
+     (k), the same bricks as (a).
+NEXT, in order: A. the lead's rulings on (a)-(d). B. R1 again on the real row (probe/r1n.mts) after each. C. merge landed hashes (dark
+ words 47b7953e, R-165.603, ENG-FLAG, 604 a/b, .597/.601) only when SENT, then darkBots' 13 (each assert + expected value first) and box
+ m's packet steps 4-10. The other W3 tests (w3.test, dark.test, darkBots, w3Tower) roll this row too: NOT re-run in box n (UNRUN): their
+ counts on the commit after 797fbc25e (this note; game code = 797fbc25e) are owed before anything is called GREEN.
+POLISH CHECK: no stills (rule 29: R1 is red). Nothing judged on a screen, nothing passed by label.
+PROPOSED RULE (level.md, under 23): 'A stage's own kit carries its design string AND the chunk count its shipped siblings use
+ (graphs.chunkSeconds): without it a node fills by clock and a cap-1 teach brick runs short.' Evidence: box n's test 4 plant.
+LEARNED: the real row with the design's string asks a different pool than the probe configs: probe rows (w3t-drops ground ALL jobs, cap 20)
+ hid a missing ground brick for three beats. A probe's pool is never evidence for the kit's.
+LESSONS APPLIED: D15 (each test proven by its plant), D19, D40 (no dark/thorn patch before 603/604), D59, D151/D153/D171 (as named in the
+ packet), level.md rules 22 (no pipeline line), 23 (the real row), 28 (read before fixing: (c)/(d) untraced, not guessed).
+
+
 ## EXACT NEXT STEP (box m, KIT-W3a-m; written 4:35 PM Sat 11-28 ET by `date`, at the line)
 Head: t-kit-w3a = the commit after d3ab80548 (this note); game code = b136926d7 (the merge of origin/t-eng-w3 e55091bca, by hash, no rebase) + boxm/ evidence + probe/r1.mts.
 STEP 1 DONE: w3ids 223 ours / 135 theirs / 225 merged, nothing lost; manifest 17 sections (theirs' 11 in). tsc exit 0. generalitycheck

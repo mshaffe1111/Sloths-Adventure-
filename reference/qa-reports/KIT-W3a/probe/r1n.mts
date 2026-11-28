@@ -20,6 +20,9 @@ const tok = (t = '') => { const m = /^([A-Z])([a-z]?)([12]?)/.exec(t); return m 
 const same = (a: string, b?: string) => { const x = tok(a), y = tok(b); return x.j === y.j && (!x.c || x.c === y.c) && (!x.n || x.n === y.n); };
 let rolls = 0, clean = 0, flagOnly = 0, other = 0, thrown = 0, allBeats = 0;
 const kinds = new Map<string, number>();
+/** each refusal's FAMILY (one count a roll, the lead's table): the error with its numbers and node ids blanked */
+const fam = (e: string) => (/flag/i.test(e) ? 'FLAGS' : e.replace(/^levelCheck: /, 'levelCheck: ').replace(/slot \d+/, 'slot #').replace(/\bn\d+\b/g, 'n#').replace(/"[^"]*"/g, '"T"').replace(/\d+/g, '#')).slice(0, 110);
+const perRoll = new Map<string, number>();
 for (const seed of (process.env.SEEDS ?? '1,2,3,4,5,6,7,8').split(',').map(Number)) for (const d of ['normal', 'easy'] as const) {
   rolls++;
   let st: any;
@@ -31,8 +34,11 @@ for (const seed of (process.env.SEEDS ?? '1,2,3,4,5,6,7,8').split(',').map(Numbe
   if (!miss.length && laid.length === asked.length) allBeats++;
   const flags = errs.filter((e) => /flag/i.test(e)), rest = errs.filter((e) => !/flag/i.test(e));
   for (const e of rest) { const key = e.replace(/[0-9]+(\.[0-9]+)?/g, '#').slice(0, 90); kinds.set(key, (kinds.get(key) ?? 0) + 1); }
+  for (const f of new Set(errs.map(fam))) perRoll.set(f, (perRoll.get(f) ?? 0) + 1);
   if (!errs.length) clean++; else if (!rest.length) flagOnly++; else other++;
   console.log(`R1n ${d} ${seed}: ${errs.length ? (rest.length ? 'REFUSED(other)' : 'REFUSED(flags only)') : 'clean'} beats ${asked.length - miss.length}/${asked.length}${miss.length ? ' [' + miss.join('; ') + ']' : ''} codeErrors ${(st.gen2.codeErrors ?? []).length} flags ${flags.length} other ${rest.length}\n    laid=${st.gen2.codeString}${errs.length ? '\n    ' + errs.slice(0, 5).map((e) => e.slice(0, 260)).join('\n    ') : ''}`);
 }
 console.log(`R1n COUNTS: ${rolls} rolls on the real row: ${clean} clean, ${flagOnly} refused on FLAGS ONLY, ${other} refused on something else, ${thrown} threw; ${allBeats}/${rolls} lay every asked beat`);
+console.log(`R1n FAMILIES (rolls of ${rolls} carrying each):`);
+for (const [k, n] of [...perRoll].sort((a, b) => b[1] - a[1])) console.log(`  ${n}/${rolls} ${k}`);
 for (const [k, n] of [...kinds].sort((a, b) => b[1] - a[1])) console.log(`  other-kind x${n}: ${k}`);
