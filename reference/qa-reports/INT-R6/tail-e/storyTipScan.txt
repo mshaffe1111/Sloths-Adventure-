@@ -1,0 +1,4 @@
+# head 97412bf96a79f8570d139578e0ba98afbcaae82c
+# cmd: CI=1 FORCE_COLOR=1 npx tsx tools/engine/storyTipScan.ts --check
+storyTipScan: 0 laid tip line(s) dropped on Tips (Normal's default) over 17 listed stage(s), 158 laid line(s) read
+# exit 0, 15 s

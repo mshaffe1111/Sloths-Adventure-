@@ -1,0 +1,4 @@
+# head 97412bf96a79f8570d139578e0ba98afbcaae82c
+# cmd: CI=1 FORCE_COLOR=1 npx tsx tools/engine/teachFirstScan.ts --check
+teachFirstScan: 0 miss(es) over 3622 roll(s) of 17 listed stage(s)
+# exit 0, 1205 s
