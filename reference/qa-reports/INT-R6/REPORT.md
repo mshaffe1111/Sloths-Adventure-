@@ -3,13 +3,10 @@
 ## EXACT NEXT STEP (see the stamped line at the bottom of this file for when it was written)
 **THE FROZEN HEAD is 97412bf96a79f8570d139578e0ba98afbcaae82c** (release-0.10.5; pushed, ls-remote equal). The PR head must be exactly
 this hash: this report, the tools and PR.md live on `t-int-r6` (notes), never on release-0.10.5.
-0. AT THE LINE: every named gate is in (table) but drawcheck and step 6 (running, lines "B drawcheck" / "S step6" in
-   /home/user/wt/out6/fullset.txt). THE LEAD RULED THE LOCK IN SCOPE (2-1/2-4 re-laid by ENG-QUIET-c 74d88d236, 2-5 re-dressed by
-   ENG-DECOR) and asked for two proofs, both in LANE C (int6tools/laneC.sh, started in the box; it waits for the first free heavy slot):
-   (a) `lockall --layouts 4 --check out6/lock-main.json --intended 2-9,2-1,2-4,2-5`: expect exit 0 -> the PR's lock row;
-   (b) castBots 2-1 and 2-4 vs main (both trees, both settings, every bot, x40, rows traced): MOVED to the lead's TAIL-R6-g (the
-   lead's word); its table goes into PR.md (CASTTABLE) when the lead relays it. Lane C here runs (a) only.
-   Lane A was stopped after build:store by the lead ('tail'): TAIL-R6-e/f own the CI-only gates.
+0. MY LANES ARE ALL IN on 97412bf96 (table): every named gate PASS, funcheck the accepted 22/22, the lock re-check with all four
+   intended PASS (exit 0), step 6 PASS. Nothing of mine is running. OPEN, the lead's: the 6 suite shards, the 17 seed lists,
+   TAIL-R6-e (CI tool line, tierBots, tipwalk, storyTipScan, teachFirstScan full), TAIL-R6-f (paintcheck x3), TAIL-R6-g (castBots
+   2-1/2-4 vs main: its table goes into PR.md at CASTTABLE). Lane A was stopped after build:store by the lead ('tail').
 1. Lanes A and B ran on /home/user/wt/f6 (detached 97412bf96, `chattr -R +i src tools .github`, src/game/gen2/proven writable; main base
    /home/user/wt/main 49fdc8cb6; logs /home/user/wt/out6/g-*.log, summary out6/fullset.txt). Gate table below: PENDING rows are running.
 2. The lead's tails: the 6 suite shards and the seed lists (split) on 97412bf96. Their counts go in PR.md's table.
@@ -47,7 +44,7 @@ this hash: this report, the tools and PR.md live on `t-int-r6` (notes), never on
 | shardplan / registrycheck | PASS | 17 stages registered everywhere; 5 seedlists jobs (shardplan-cand.txt) |
 | funcheck | FAIL, ACCEPTED | "22 worse or new, 0 to lower or delete; 77 known"; fundiff "IDENTICAL 22/22" vs INT-14's ruled set: 2-9 adds none |
 | lockall --layouts 4 vs main 49fdc8cb6's lock (recorded fresh, 816 builds / 102 stages), --intended 2-9 | exit 1: LEAD'S RULING | "lock: 98/102 stages unchanged". Moved: 2-9 (intended); **2-1 and 2-4 the whole lay**; **2-5 proto.dress**. = BUILD-29's lock on a2d3a384b and ae5d22ce6 exactly. Cause: 74d88d236 ENG-QUIET-c rebuilt seeds-2-1/2-4 (2-1: 6 seeds' plans, 2-4: 20; same seeds, same order; "Ships with release 6"); 2-5's dress is ENG-DECOR's. 2-7's list (f589b979a) is byte-identical to main's |
-| step 6 (a seed list WAS rebuilt): 41 test files pinning a seed or proven list, src + tools | STEP6R | step6-files.txt |
+| step 6 (a seed list WAS rebuilt): 41 test files pinning a seed or proven list, src + tools | PASS | 196 tests, 195 pass, 0 fail, 1 todo (R-165.312, on main: INT-R5 named it); 896 s; step6-files.txt |
 | suite 1/6..6/6 | the lead's tails | |
 | every seed list (17), split | the lead's tails | |
 | CI tool line, tierBots, tipwalk, storyTipScan, teachFirstScan full | TAIL-R6-e | the lead's 'tail' ruling |
@@ -103,4 +100,4 @@ push), D59 (no stop with a lane running), D67 (no shell wait loops; lanes notify
 ## Turnover note
 reference/handoffs/: none rewritten by this task (INT-R6 is a one-release packet; the lead's lead.md carries the release state).
 
-(EXACT NEXT STEP written 3:30 PM ET 11/28 by `date`; INT-R6 box 1, at the line; lane C (lock only), drawcheck, step 6 running)
+(EXACT NEXT STEP written 3:41 PM ET 11/28 by `date`; INT-R6 box 1: my lanes all in, nothing running)

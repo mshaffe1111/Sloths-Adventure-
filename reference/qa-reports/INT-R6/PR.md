@@ -47,7 +47,7 @@ the branch; the integration notes are on `t-int-r6`.
 | shardplan / registrycheck | PASS | 17 stages registered everywhere; 5 seedlists jobs (shardplan-cand.txt) |
 | funcheck | FAIL, ACCEPTED | "22 worse or new, 0 to lower or delete; 77 known"; fundiff "IDENTICAL 22/22" vs INT-14's ruled set: 2-9 adds none |
 | lockall --layouts 4 vs main 49fdc8cb6's lock (recorded fresh, 816 builds / 102 stages), --intended 2-9 | IN SCOPE (the lead's ruling); re-check `--intended 2-9,2-1,2-4,2-5`: **PASS, exit 0** ("lock: 98/102 stages unchanged", the four moved all intended; 116 s) | "lock: 98/102 stages unchanged". Moved: 2-9 (intended); **2-1 and 2-4 the whole lay**; **2-5 proto.dress**. = BUILD-29's lock on a2d3a384b and ae5d22ce6 exactly. Cause: 74d88d236 ENG-QUIET-c rebuilt seeds-2-1/2-4 (2-1: 6 seeds' plans, 2-4: 20; same seeds, same order; "Ships with release 6"); 2-5's dress is ENG-DECOR's. 2-7's list (f589b979a) is byte-identical to main's |
-| step 6 (a seed list WAS rebuilt): 41 test files pinning a seed or proven list, src + tools | STEP6R | step6-files.txt |
+| step 6 (a seed list WAS rebuilt): 41 test files pinning a seed or proven list, src + tools | PASS | 196 tests, 195 pass, 0 fail, 1 todo (R-165.312, on main: INT-R5 named it); 896 s; step6-files.txt |
 | suite 1/6..6/6 | the lead's tails | |
 | every seed list (17), split | the lead's tails | |
 | CI tool line, tierBots, tipwalk, storyTipScan, teachFirstScan full | TAIL-R6-e | the lead's 'tail' ruling |

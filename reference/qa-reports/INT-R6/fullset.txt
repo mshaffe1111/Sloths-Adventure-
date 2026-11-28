@@ -25,3 +25,4 @@ B drawcheck PASS (exit 0, 947 s) at 3:37 PM
 == lane B done 3:37 PM
 == lane C start 3:37 PM
 C lockall4 PASS (exit 0, 116 s) at 3:39 PM
+S step6 PASS (exit 0, 896 s, 41 files) at 3:40 PM
