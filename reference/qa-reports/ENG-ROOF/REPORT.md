@@ -1,13 +1,17 @@
 # ENG-ROOF: a down tower never roofs a bounce piece: his head room over it and its throw column kept, in the tower piece for every world (R-165.594)
 
-## EXACT NEXT STEP (box 3 end; (b) on t-eng-roof-wip-b 51154ce6, base t-eng-w3 dcccd164; box3/TRACE.md has the detail)
-1. DONE in box 3: n7's toy (tower.test.ts 'drafted 3-1 normal 7'): RED on dcccd164 (380 px), GREEN, planted (no-bough branch out) RED (box3/n7-toy-*).
-2. THROW-COLUMN REFUSALS LEFT: 0 of 48. The 4 left (Easy's lay, roll 0; box3/dump-left-refusals-11-19.txt, one.mts + a DUMP line in a
-   scratch tree): a CATCH 31-211@4150 (s11) / 33-213@4109 (s19), its fall line 235/237 short of sound wood 254/264 by 19-27 px, NO bounce
-   within 300 px across or 620 under. s19's is on base too, identical; s11's is newly exposed (base refused roll 0's Normal lay first).
-   Lead rules (READY R1 = 0 refusals): widen 4b's run-on-onto-wood to such ends, or not. 7 same-seed moves DIFFED (samesed-moves-pdiff.txt):
-   sections, vines, ropes, zones, pickups, foes, flags same; 2-5 platforms swapped each, all 'free'. Still owed: is each a 4b lay; s19.
-3. lockall --check vs lock-base-4f49571e0.json.gz (= ba8f4b10, box 1) + key-set diff, frozen tree; seedlist 1-4; pre-freeze (D168); freeze.
+## EXACT NEXT STEP (box 4 end; (b) LANDED on t-eng-w3 = ae212a7f; (A) FROZEN, src = f8019a13, hash sent for tails)
+1. STEP 2 GREEN on frozen ae212a7f (sent): tool line 355, 354 pass, 0 fail, 1 todo (= box 2's); tipwalk PASS; registrycheck PASS; tierBots 9/9.
+2. (b) LANDED (all 6 tails GREEN): t-eng-w3 dcccd164 -> ae212a7f0622e5eb7c583f60487e7ac4fdd8704b by ff (ls-remote), hash sent.
+3. (A) at ef0f9d52 (tower.ts 4c runOnto, ontoWood shared with 4b, steals in fair/unfair; toy 'ENG-ROOF (A)' RED/GREEN/planted done):
+   KIT DONE: the kit's 48 rolls (e80ca0aa + (A) + probe patch, frozen): 0 refusals on 0 rolls ((b): 4 on 4), 0 errors; 8 of 48 moved
+   vs (b) (kit-moves-b-to-A.txt): seeds 11, 19 both settings now lay the asked seed (intended); n21 e2 e6 e20 same seed: platform
+   diff (samesed-moves-b-to-A-pdiff.txt, ids dropped): sections, vines, ropes, zones, pickups, foes, flags same; 1-4 catches each
+   re-laid as one run-on piece (n21 359-539+261-359 -> 269-539@2614; e2 689-773 -> 619-773@9600), none near a bounce. Running past
+   the line, all on a frozen tree of f8019a13 (src = this head's): lockall --check vs lock-base 102/102 unchanged, keyset 3264 = 3264,
+   0 differ, JSONs byte-identical (box4/lock-check-A.txt: no shipped stage moved, no castBots owed); seedlist 1-4 PASS (100, 0
+   refused); 8 tower files 126/126; tsc 0, generality PASS. FROZEN: hash to the lead for tails. NEXT: on both tails green, land on
+   t-eng-w3 by hash (ae212a7f is its ancestor: ff; if it moved, merge by hash, tsc + 8 tower files). Kit stills: the lead's call.
 ## 1. Done-items with evidence (t-eng-w3 4f49571e0 by `git ls-remote` at 1:05 PM ET and unmoved at every check since)
 1. TOY RED then GREEN, tower.test.ts 'towerCatches going down never roofs a bounce piece ... (ENG-ROOF, R-165.594)': the kit's shelf,
    cap and cap shelf as a toy. RED on 4f49571e0: `cap 569: the catch at x 744-924, y 501 lies 68 px over the bounce cap: his head room
@@ -34,27 +38,22 @@
 - Narrower than the kit's diff (it made `solid` itself count bouncy, which also feeds storeyAt, passes and slotted).
 - Side effect: when every catch height under an open end over a cap lies in the throw, the lay refuses the roll by name (TowerRefusal)
   and the seed search rolls again. On the kit's 3-1 it fires on 13 of 24 seeds (box 2: the "0 of 48" tool read only the last roll).
-## 2-7 (box 1): polish, pushback, suggestions, unresolved, method, turnover note, learned, lessons: box1-sections.md (moved verbatim).
-## Box 2 (ENG-ROOF-b): trace, lock, gates, landing (full trace: box2/TRACE.md; files: box2/)
-- Box 1's count tool was wrong (D15): length signature + last roll's repairs only. Full diff: 43 of 48 kit rolls moved, 5 unchanged.
-- CLASS A, 17 rolls: same seed, same sections; every removed piece lay in a bounce's throw column and is re-laid outside it, with its
-  bridge run and mend catches; vines, ropes, zones, foes and flags unchanged. n18 371-494@8748 -> 264-444@8657. The fix's intent.
-- CLASS B, 26 rolls (seeds 2,3,4,6,7,9,10,15,19,20,22,23,24 x both): roll 0 REFUSED (unmendable blind drop), so the seed search lays a
-  different stage (the 41-platform gap: n3 160->195, seed 3->10946). RED as the packet words it. What it bans: 98-150 px over the bounce
-  (lands on it: refusal right) on 6 seeds; only 212-220 px (his feet top out 33 px under it: HEAD's margin) on 5; head room on 2.
-- LOCK: box 1's 102/102 unchanged (no castBots owed); t-eng-w3's own 3-1 draft 48/48 identical by full hash. GATES on ba8f4b10: tool
-  line 354/355 (0 fail, 1 todo), tipwalk, registrycheck PASS, tierBots 9/9, seedlist 1-4 PASS (100); on dcccd164: tsc 0, tower 8 123/123.
-- LANDING: t-eng-w3 44e0bbbdb -> dcccd164 (fast-forward, ls-remote equal), after both tails GREEN (the lead's relays) and the ruling.
-- Learned: count moved rolls by a full diff, ids dropped, and refusals from every roll's log. LESSONS: D15 D57 D36 D30 D52 D117.
-## Box 3 (ENG-ROOF-c): (b) the mend beside the throw column (tower.ts 4b, before step 4's end is left open)
-- FINDING: the down invariant reads the STRAIGHT drop (openEnds -> catchUnder): a catch only the drift reaches is never 'caught'. So 4b
-  runs the piece on past the column (seamed, merged), then a bough under the NEW end beside it spanning its fall line (SLIDE), or none
-  over sound wood in view; a full-speed walk-off lands it FIRST with LAND_IN margin, both settings (landings.ts, D46). Trigger: a bounce
-  whose throw band meets HEAD..most under the end, its column meeting step 4's SLIDE spans (n23: fall line 320, column 335-449).
-- TOY (tower.test.ts 'ENG-ROOF (b)', gaps 302/328/348): RED on dcccd164 ('302 px to its landing'), GREEN, planted (4b out) RED; base refuses even gaps 302-348, fix lays 290-356 (328: 746-1210@214, catch 572-752@298). tsc 0, generality PASS.
-- KIT e80ca0aa, 48 rolls (box2's trace.mts + a per-roll marker; PROBE patch; refusals.mjs counts REFUSED and Easy-lay FAIL lines): base
-  56 refusals on 28 rolls; fix 4 on 4, none throw-column (step 2); 0 errors both. 33 moved (kit-rolls-cmp.txt): 24 now lay the asked
-  seed at roll 0 (seeds 2-4 6 7 9 10 15 20 22-24, both), 7 same seed re-laid (n5 n8 n14 n16 e5 e14 e16), seed 19 42928->27090 (both).
-- UNRUN at hand-over: lock, pre-freeze, freeze; base suite on dcccd164 still running (1572 reported, 0 'not ok' so far).
-- Learned: read the invariant a fix must satisfy before shaping the fix (a 'beside' catch the straight-drop reading cannot see is no
-  catch); count refusals from EVERY refusal form (my first count missed Easy's FAIL lines: 24 read, 56 real). LESSONS: D15 D21 D30 D36 D46 D52 D57 D59 D117.
+## Moved verbatim: box 1's 2-7 (polish, pushback, suggestions, method, turnover, learned) box1-sections.md; boxes 2-3 boxes2-3-sections.md.
+## Box 4 (ENG-ROOF-d): (b) frozen; (A) the run-on onto wood (files: box4/)
+- STEP 1 on a chattr-frozen ae212a7f (src = 1fa9eaa2's): lockall --check vs lock-base-4f49571e0: 102/102 unchanged, exit 0; keyset.mjs:
+  3264 = 3264 keys, 0 only in base, 0 only in candidate, 0 differ; `cmp`: the two JSONs byte-identical (no castBots owed). w3.test.ts
+  whole 10/10; seedlist 1-4 --check PASS (100, 0 refused). The tower-importing test files by an import grep: exactly 8; 7 at 115/115
+  (box 3) + w3 10/10. ALL GREEN, sent to the lead at once: ae212a7f is the frozen head.
+- (A)'s RED: box 3's dump was the lay's output, not its input; a toy from it lays (a bridge 145-254). The kit's real tower input
+  (box4/dump-11, -19.jsonl, PROBE_DUMP at the TowerRefusal, scratch tree only) replays the refusal; cropped to y 3790-4700 with a
+  floor (12 pieces, 2 vines) it is still the same line: the vine top at the wood's end bars the bridge (it starts a hop past the vine).
+- THE CHANGE (tower.ts): 4c runOnto, after step 4 and 4b fail: the piece run on at its height, 10 px at a time to RUN_ON (120, 4b's
+  12 steps), until its new fall line is LAND_IN inside sound wood and a full-speed walk off lands on that wood first with LAND_IN,
+  both settings (ontoWood: 4b's 'needs no bough' branch, moved out unchanged, shared). steals (in fair and unfair): no later piece
+  takes a run-on's walk-off landing with his middle under LAND_IN in (the toy found it: Easy 11's bridge 307-518@4216, laid after
+  the run-on, took the walk-off at 15.9 px; with steals, a step-2 bridge 211-487 serving the end at x 397 takes the run-on's place).
+- TOY tower.test.ts 'ENG-ROOF (A)' (Easy 11 and 19): RED on dcccd164 and on ae212a7f (11: 497 px, 19: 498 px, the kit's own lines);
+  GREEN; planted: 4c out RED (497 px); steals out RED ('his middle lands at x 323, under 16 px inside x 307-518'); cmp restored.
+  tsc 0; generality PASS; the 8 tower files 126/126 (frozen f8019a13). KIT: 0 of 48 rolls refused ((b) 4, base 56), 0 errors; 8 moved vs (b) (next step 3).
+- Learned: dump the INPUT at the refusal, not the lay: a toy from the output lacks what barred the mend (here a vine top). A walk-off
+  checked when a piece is laid is not the walk-off as laid: later puts can take it (steals). LESSONS: D15 D30 D36 D46 D52 D57 D59.

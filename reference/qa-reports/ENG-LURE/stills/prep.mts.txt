@@ -1,0 +1,13 @@
+const R = '/home/user/Sloths-Adventure-';
+const { keptFoes } = await import(R + '/src/game/gen2/pipeline.ts');
+const { packPlan } = await import(R + '/src/game/gen2/seedList.ts');
+const h = await import(R + '/src/game/gen2/lureHarness.ts');
+const out: Record<string, unknown> = {};
+for (const [name, fn] of [['call', h.built], ['bait', h.baitBuilt]] as const) {
+  const { st, seed } = fn();
+  const dict: string[] = [];
+  const packed = packPlan({ seed: st.gen2.seed, rerolls: st.gen2.rerolls, plan: st.gen2.plan, foes: [...keptFoes(st)] }, dict);
+  out[name] = { seed, dict, packed, stone: st.proto?.cast?.sounds?.[0] ?? null, lure: st.proto?.cast?.lures?.[0] ?? null };
+}
+(await import('node:fs')).writeFileSync(process.argv[2], JSON.stringify(out));
+console.log('ok', Object.keys(out), JSON.stringify(out).length);

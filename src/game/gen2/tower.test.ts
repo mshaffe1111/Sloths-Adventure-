@@ -393,6 +393,41 @@ test('towerCatches going down runs an end on past a bounce\'s throw column onto 
   }
 });
 
+test('towerCatches going down runs a catch on at its own height onto sound wood its fall line falls short of, no bounce near: a full-speed walk-off lands on that wood with margin, its step-off fall line inside it (ENG-ROOF (A), the kit\'s 3-1 Easy 11 and 19)', () => {
+  // (the kit's 3-1 at e80ca0aa with (b), Easy's lay of roll 0, the tower's own input in y 3790-4700 (box 4's dump), a floor under it: the
+  //  shelf's left end is caught by a catch x 31-211 at y 4150 (19: 33-213 at 4109), whose right end's fall line x 235 (237) falls 19 px
+  //  (27) short of the wood x 254-518 216 px under it, a climb vine's top at that wood's end, so no bridge (it starts a hop past the vine)
+  //  and no bough (his head room under the wood beside it); refused for a 497 (498) px blind drop on dcccd164 and on (b))
+  const vine = (id: number, x: number, topY: number, bottomY: number): Vine => ({ id, x, topY, bottomY, swaySpeed: 1.1, swayPhase: 0, vineType: 'tree_climb' }) as Vine;
+  const bouncy = (x: number, y: number, id: number): Platform => ({ id, x, y, width: 70, height: 24, type: 'bouncy' }) as Platform;
+  const W = 1280, FLOOR = 4900;
+  const toys = [
+    { seed: 11, endY: 4150, wood: solid(254, 4366, 264, 30), ps: [solid(145, 3863, 342, 20), bouncy(346, 3833, 21), solid(683, 3835, 309, 23), solid(992, 3835, 218, 24), solid(1126, 4144, 130, 25), solid(954, 4264, 172, 26), solid(695, 4392, 259, 27), bouncy(744, 4362, 28), solid(518, 4216, 177, 29), solid(208, 4647, 383, 31)], vs: [vine(10, 1210, 3835, 4144), vine(11, 254, 4366, 4647)] },
+    { seed: 19, endY: 4109, wood: solid(264, 4326, 269, 34), ps: [solid(147, 3822, 344, 24), bouncy(350, 3792, 25), solid(681, 3794, 313, 27), solid(994, 3794, 216, 28), solid(1136, 4103, 120, 29), solid(967, 4223, 169, 30), solid(708, 4351, 259, 31), bouncy(757, 4321, 32), solid(533, 4176, 175, 33), solid(218, 4607, 345, 35)], vs: [vine(8, 1210, 3794, 4103), vine(9, 264, 4326, 4607)] },
+  ];
+  for (const { seed, endY, wood, ps, vs } of toys.filter((t) => !process.env.TOY || String(t.seed) === process.env.TOY)) {
+    const input = [...ps, wood, solid(0, FLOOR, W, 999)];
+    let cs: ReturnType<typeof towerCatches> = [];
+    assert.doesNotThrow(() => { cs = towerCatches('down', input, vs, FLOOR, W); }, `Easy ${seed}: the lay refuses the roll`);
+    const pieces = [...input.filter((p) => !cs.some((c) => c.into?.includes(p.id))), ...cs.map((c, k) => solid(c.x, c.y, c.w, 200 + k))];
+    assert.deepEqual(towerFalls('down', pieces, FLOOR, W), [], `Easy ${seed}: every end is caught`);
+    // (the run of wood at the catch's height, as laid: the catch with whatever was laid flush on past it, the run-on or a later bridge
+    //  over it (Easy 11: a bridge x 211-487 serving the end at x 397 took the run-on's place))
+    let S = pieces.find((p) => p.y === endY && p.x <= 40);
+    assert.ok(S, `Easy ${seed}: the catch at y ${endY}: ${JSON.stringify(cs.filter((c) => c.y === endY))}`);
+    for (let q; (q = pieces.find((r) => r !== S && Math.abs(r.y - S!.y) <= 1 && Math.abs(r.x - (S!.x + S!.width)) <= 1)); ) S = solid(S.x, S.y, q.x + q.width - S.x, S.id);
+    assert.ok(S.x + S.width > 211, `Easy ${seed}: the catch is run on: x ${S.x}-${S.x + S.width}`);
+    // (and a full-speed walk off its end lands FIRST on sound wood in view, his middle LAND_IN inside its ends, both settings (D46): no
+    //  piece laid after the run-on takes that landing on its lip (steals: Easy 11's bridge x 307-518 at y 4216 left his middle 15.9 px in)
+    const run = pieces.filter((p) => !(Math.abs(p.y - S!.y) <= 1 && p.x >= S!.x && p.x + p.width <= S!.x + S!.width)).concat([S]);
+    for (const setting of ['easy', 'normal'] as const) {
+      const w = new Landings(run, setting).walk(S)[0], T = w.piece;
+      assert.ok(T && T.type === 'solid' && T.y - S.y <= TOWER.see, `Easy ${seed}, ${setting}: the walk off x ${S.x + S.width} lands first on ${T ? `${T.type} x ${T.x}-${T.x + T.width}, y ${T.y}` : 'nothing'}`);
+      assert.ok(w.mid >= T.x + LAND_IN.px && w.mid <= T.x + T.width - LAND_IN.px, `Easy ${seed}, ${setting}: his middle lands at x ${Math.round(w.mid)}, under ${LAND_IN.px} px inside x ${T.x}-${T.x + T.width}`);
+    }
+  }
+});
+
 test('going down, an end 19 px in from the wall line is run on into the wall: its slot read off the run it makes, never the run-on alone (ENG-DARK box 26, the drafted 3-1 Easy 6)', () => {
   const W = 1280, FLOOR = 1900;
   // (wood to 1176, a bridge 1176-1241 on it: the bridge's right end steps off onto the wall line, x 1260 (offEnd), where no catch can
