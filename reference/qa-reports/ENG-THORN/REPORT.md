@@ -23,7 +23,7 @@ Branch t-eng-thorn-wip (safe-keep; NOT frozen, NOT landed). t-eng-w3 merged by h
    tower 94/94, tsc 0. Not covered (named): a descent with no catch under it at all (towerDescents emits none) and a climb vine's bottom.
 2. **Merged t-eng-w3 e55091bca by hash** (the lead's message): 01aca27f, clean, pushed. **Lock** (base e55091bca vs head 01aca27f, 16 layouts x both, per world, frozen trees): World 1 BYTE-IDENTICAL (320 builds, key sets equal, 0 moved). Before the base moved: base 5772463958 vs 4556b267a, Worlds 1-3
    byte-identical (960 builds). merged pair, per world: **FULL LOCK 102/102 stages, 3264 builds, all 10 worlds byte-identical, key sets equal, 0 moved** (every run exit 0).
-3. tsc 0 on 01aca27f; knowncheck 0 (docs head). roadmapcheck PASS, timecheck PASS (after unshallow). UNRUN: w3Lure/w3Level/w3Noise, the full suite (3 shards), pre-freeze (D168). (a) is NOT frozen.
+3. tsc 0 on 01aca27f; knowncheck 0 (docs head). roadmapcheck PASS, timecheck PASS (after unshallow). UNRUN: w3Lure/w3Level/w3Noise (tried on the frozen 01aca27f at the line: over 95 s, cut, no result), the full suite (3 shards), pre-freeze (D168). (a) is NOT frozen.
 ## Polish check (box 3)
 Stills (tools/engine/hurtshoot.mjs, new, proven by this run): 3-1 seed 1 + the thorn toy on a frozen scratch tree at 01aca27f, Pokey on
 the lip beside the bed, 844x390 + 390x844, dsf 1. BUILT (printed by the game, D62): Normal bed 'w3-thorn' zone hard; Easy 'w3-moss' zone
