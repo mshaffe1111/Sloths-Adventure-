@@ -6,8 +6,8 @@ Boxes 1-3: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md` (out of 
 (background). ReadNotifications FIRST. Reply to the lead at session_id '@parent' only (the lead's ruling, box 4).
 1. THE LOCKS: DONE (below): 0 moved, so no castBots and no seed list. HEAD merges t-eng-w3 44e0bbbdb by hash (9a8c9c2de, no conflicts,
    tsc 0); `git diff --stat 4f49571e0 44e0bbbdb -- src ':!src/**/*.test.ts'` is EMPTY, so both locks hold for the head; box 3's base
-   JSON (t-eng-lure-wip-c f5d57807) is byte-identical to box 4's (two containers, one answer). Read darkBots +
-   lureBots on the merge from box 4's last message; if absent, UNRUN: re-run them first. Then freeze, the lead's 6 shards, the gates.
+   JSON (t-eng-lure-wip-c f5d57807) is byte-identical to box 4's (two containers, one answer). darkBots +
+   lureBots on the merge 9a8c9c2de: 37 tests, 37 pass, 0 fail. Next: freeze, the lead's 6 shards, the gates (after steps 2-3).
 2. baitAndClimb (NOT started): the spec is 3-3.md's beat that names it (not on this branch: find it with `git log --all --oneline --
    '*3-3.md'`). It needs a second toy section in lureHarness.ts: the ocelot's round under a climb (a vine), the stone off the round's far
    end. Skill in firsttimer.ts ringPlan's family: ring, then up the climb while the called animal is drawn (s.drawn) off its round.
