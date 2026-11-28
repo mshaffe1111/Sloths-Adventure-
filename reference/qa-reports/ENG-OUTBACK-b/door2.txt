@@ -1,0 +1,2 @@
+seed 4 exitTotemX 260 exitTotemY 1505 travel left push to 225 sealed zone x 235 .. 380
+seed 18 exitTotemX 260 exitTotemY 1555 travel left push to 225 sealed zone x 235 .. 380

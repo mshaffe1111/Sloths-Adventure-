@@ -1,0 +1,10 @@
+const ROOT = process.cwd();
+await import(`${ROOT}/src/game/headlessDom.ts`);
+const { generateAllLevels } = await import(`${ROOT}/src/game/worldsData.ts`);
+const { generateStage, setLayoutVariant } = await import(`${ROOT}/src/game/stageGenerator.ts`);
+const { loadSeedList } = await import(`${ROOT}/src/game/gen2/seedList.ts`);
+const { setDifficulty } = await import(`${ROOT}/src/game/difficulty.ts`);
+const cfg = generateAllLevels().find((l: any) => l.id === '2-8');
+await loadSeedList('2-8');
+for (const s of [4, 18]) { setDifficulty('normal'); setLayoutVariant(s); const st: any = generateStage(cfg, 'normal'); setLayoutVariant(null);
+  console.log('seed', s, 'exitTotemX', st.exitTotemX, 'exitTotemY', st.exitTotemY, 'travel', st.config.travel, 'push to', st.exitTotemX - 35, 'sealed zone x', st.exitTotemX - 25, '..', st.exitTotemX + 120); }

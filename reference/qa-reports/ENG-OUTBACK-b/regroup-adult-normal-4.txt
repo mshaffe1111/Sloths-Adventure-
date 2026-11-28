@@ -1,0 +1,34 @@
+0.0s home 0 he 6769,750 | line 
+5.0s .. he 7963,700 | line 
+10.0s .. he 9091,796 | line 
+15.0s .. he 10155,796 | line 9939,766 join
+20.0s .. he 11430,777 | line 10887,795 join
+25.0s .. he 12511,796 | line 11829,881 join
+30.0s .. he 13887,796 | line 12776,816 join
+35.0s .. he 14823,796 | line 13723,835 join / 14526,704 follow
+40.0s .. he 16033,796 | line 14672,801 join / 15360,838 follow
+45.0s .. he 17003,776 | line 15621,838 join / 16064,796 follow / 15961,838 join
+50.0s .. he 18120,815 | line 16570,838 join / 16804,776 follow / 16689,838 join
+55.0s .. he 19318,745 | line 17520,828 join / 17629,778 follow / 17537,814 join / 18924,815 join
+60.0s .. he 20647,680 | line 18469,783 join / 18380,815 follow / 18342,815 join / 18346,815 follow
+65.0s .. he 21810,1262 | line 19416,805 join / 19230,815 follow / 19129,815 join / 19196,815 follow
+70.0s .. he 20870,1450 | line 20363,728 join / 20043,725 follow / 20000,725 join / 20005,725 follow
+75.0s .. he 19536,1543 | line 20944,680 follow / 20900,680 follow / 20862,680 follow / 20828,680 follow
+80.0s .. he 18347,1535 | line 20944,680 follow / 20910,680 follow / 20876,680 follow / 20842,680 follow
+85.0s .. he 17024,1539 | line 20944,680 follow / 20910,680 follow / 20876,680 follow / 20842,680 follow
+90.0s .. he 15682,1543 | line 20944,680 follow / 20910,680 follow / 20876,680 follow / 20842,680 follow
+95.0s .. he 14414,1512 | line 20944,680 follow / 20910,680 follow / 20876,680 follow / 20842,680 follow
+100.0s .. he 13032,1512 | line 20944,680 follow / 20910,680 follow / 20876,680 follow / 20842,680 follow
+105.0s .. he 11651,1572 | line 20944,680 follow / 20910,680 follow / 20876,680 follow / 20842,680 follow
+110.0s .. he 10469,1557 | line 20944,680 follow / 20910,680 follow / 20876,680 follow / 20842,680 follow
+115.0s .. he 9261,1572 | line 20944,680 follow / 20910,680 follow / 20876,680 follow / 20842,680 follow
+120.0s .. he 8173,1572 | line 20944,680 follow / 20910,680 follow / 20876,680 follow / 20842,680 follow
+125.0s .. he 7034,1552 | line 20944,680 follow / 20910,680 follow / 20876,680 follow / 20842,680 follow
+130.0s .. he 5889,1572 | line 20944,680 follow / 20910,680 follow / 20876,680 follow / 20842,680 follow
+135.0s .. he 4756,1520 | line 20944,680 follow / 20910,680 follow / 20876,680 follow / 20842,680 follow
+140.0s .. he 3519,1469 | line 20944,680 follow / 20910,680 follow / 20876,680 follow / 20842,680 follow
+145.0s .. he 2481,1635 | line 20944,680 follow / 20910,680 follow / 20876,680 follow / 20842,680 follow
+150.0s .. he 1279,1505 | line 20944,680 follow / 20910,680 follow / 20876,680 follow / 20842,680 follow
+153.3s REGROUP (his x/y jumped: respawn) he 225,1505 | line before: 20944,680 follow / 20910,680 follow / 20876,680 follow / 20842,680 follow | after: 259,1505 home / 293,1505 home / 327,1505 home / 361,1505 home
+153.3s home 4 he 225,1505 | line 259,1505 home / 293,1505 home / 327,1505 home / 361,1505 home
+result "shrine"

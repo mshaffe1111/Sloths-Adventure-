@@ -1,0 +1,11 @@
+const ROOT = process.cwd();
+await import(`${ROOT}/src/game/headlessDom.ts`);
+const { firstTimer } = await import(`${ROOT}/tools/inspect/firsttimer.ts`);
+const { CAST_BOTS } = await import(`${ROOT}/tools/inspect/castBots.ts`);
+const [bot, setting, seed, t0, t1] = process.argv.slice(2);
+let n = 0;
+firstTimer('2-8', +seed, CAST_BOTS[bot][setting], { cap: 400, dotSetting: true, onFrame: (sim: any) => {
+  n++; if (n < +t0 * 30 || n > +t1 * 30) return;
+  const e = sim.e; const p = sim.p; const fp = e?.follow;
+  console.log(`${(n / 30).toFixed(2)}s f${n} he ${Math.round(p.x)},${Math.round(p.y)} vx ${Math.round(p.vx)} G${p.grounded ? 1 : 0} lives ${e.lives ?? e.player?.lives ?? '?'} over ${e.isGameOver ? 1 : 0} done ${e.levelComplete ?? e.complete ?? e.won ?? '?'} cp ${JSON.stringify(e.lastCheckpoint ?? e.checkpoint ?? null)?.slice(0, 60)} head ${fp?.line?.[0] ? Math.round(fp.line[0].x) + ' ' + fp.line[0].state : '-'}`);
+} } as any);

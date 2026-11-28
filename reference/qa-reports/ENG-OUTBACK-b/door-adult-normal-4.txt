@@ -1,0 +1,13 @@
+152.90s f4587 he 478,1505 vx -268 G1 lives 3 over 0 done ? cp {"x":2147,"y":1560} head 20944 follow
+152.93s f4588 he 469,1505 vx -285 G1 lives 3 over 0 done ? cp {"x":2147,"y":1560} head 20944 follow
+152.97s f4589 he 460,1505 vx -268 G1 lives 3 over 0 done ? cp {"x":2147,"y":1560} head 20944 follow
+153.00s f4590 he 450,1505 vx -285 G1 lives 3 over 0 done ? cp {"x":2147,"y":1560} head 20944 follow
+153.03s f4591 he 441,1505 vx -268 G1 lives 3 over 0 done ? cp {"x":2147,"y":1560} head 20944 follow
+153.07s f4592 he 432,1505 vx -285 G1 lives 3 over 0 done ? cp {"x":2147,"y":1560} head 20944 follow
+153.10s f4593 he 423,1505 vx -268 G1 lives 3 over 0 done ? cp {"x":2147,"y":1560} head 20944 follow
+153.13s f4594 he 413,1505 vx -285 G1 lives 3 over 0 done ? cp {"x":2147,"y":1560} head 20944 follow
+153.17s f4595 he 404,1505 vx -268 G1 lives 3 over 0 done ? cp {"x":2147,"y":1560} head 20944 follow
+153.20s f4596 he 395,1505 vx -285 G1 lives 3 over 0 done ? cp {"x":2147,"y":1560} head 20944 follow
+153.23s f4597 he 386,1505 vx -268 G1 lives 3 over 0 done ? cp {"x":2147,"y":1560} head 20944 follow
+153.27s f4598 he 225,1505 vx -140 G1 lives 3 over 0 done ? cp {"x":2147,"y":1560} head 20944 follow
+153.30s f4599 he 225,1505 vx -27 G1 lives 3 over 1 done ? cp {"x":2147,"y":1560} head 259 home

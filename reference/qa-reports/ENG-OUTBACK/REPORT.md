@@ -1,5 +1,48 @@
 # ENG-OUTBACK REPORT (engine; R-165.583, R-165.584, R-165.585)
 
+## EXACT NEXT STEP (ENG-OUTBACK-b, box 1, started 11:45:57 AM ET (from date); written 11:54 AM ET (from date); landed on t-build-28-wip, head: git ls-remote / the lead message)
+STATE: all three asks done; the marsh fix and the check are ON 2-8's line (t-build-28-wip, a fast-forward from 9af5370d1, merge by hash).
+1. THE FOLLOWABILITY CHECK (R-165.587): src/game/followRoute.ts (pure, general: no stage id, seed or x) + src/game/followRoute.test.ts.
+   From every cage, over the built stage's ground (solid tops, safe water's surface) and his reach (physics.ts SAFE.gap2 / rise2, the
+   generator's own), the line must reach the families' jetty (exitTotemX - dir * follow.home, dir from config.travel as the engine reads
+   it) with every drop within the stage's OWN proto.follow.step (read, never copied; follow.ts record:130-137 holds the line at a deeper
+   one). Generous on purpose: any hop the generator lays to counts, so a RED is a lay with NO followable way. It names the shallowest drop
+   that blocks each cage. RESULT (layouts 1-3, both settings, every listed stage): 2-3 6 builds, 30 cages, 0 held (GREEN); 2-8 6 builds,
+   24 cages, ALL held "at the lip y 680: a 225 px drop to y 905 (step 90)" (RED, the far turn, the same drop the real engine's seed 18
+   froze at, 66.8 -> 67.0 s). Wider (FOLLOW_LAYOUTS=40): 2-3 80 builds / 400 cages, 0 held; 2-8 80 builds / 320 cages held, every one
+   the 225 px drop (followRoute-2-3-2-8-x40.txt in ENG-OUTBACK-b/). Only 2-3 and 2-8 lay a follow line among the listed stages.
+   THE PLANT (test 2): the same check with the step widened by 2000 passes every stage (GREEN), so the RED is the drop and nothing else.
+   FOR 2-8's BUILDER: `FOLLOW_STAGES=2-8 npx tsx --test src/game/followRoute.test.ts` runs in 1.4 s; test 1 goes GREEN when the lay gives
+   the far turn a way down within the step. It is RED on t-build-28-wip by design until then (no known list, no skip).
+2. THE REGROUP-ON-SPLASH SUSPICION: REFUTED. One real-engine run, adult Normal seed 4 (the passing one), with setBack() wrapped and every
+   trail replacement logged (ENG-OUTBACK-b/regroup.mts.txt, regroup-adult-normal-4.txt): setBack() is NEVER called in the 153 s run, no
+   splash, no set-back. The line stands at the far turn (head x 20944, y 680) from 75 s to 153.27 s. The ONE regroup is at f4598
+   (153.27 s): his x goes 386 -> 225 in one frame with vx -140 (door-adult-normal-4.txt). That is the SEALED DOOR'S PUSH-BACK,
+   engine.ts:3646-3647 (`p.x = exitTotemX - 35; p.vx = -140`), written for a door AHEAD to the right. 2-8 travels LEFT (door x 260,
+   rules.ts:238 atSealedDoor zone x 235-380, door2.txt): the push puts him THROUGH the sealed door, 161 px, over followPlay.ts:64
+   SET_BACK_JUMP 150, so followPlay.ts:160 reads it as a set-back and regroups the whole line at his feet (x 259-361), inside the home
+   line (homeX 260 + 200 = 460); home() counts all four, the goal is met, the door opens, and the next frame (f4599) the stage ends.
+   So seed 4's pass is a FALSE PASS: the line never left the far turn; a real player sees the line stop at the far turn, then all four
+   appear at a sealed door that throws him through it. TWO DEFECTS, new, pre-existing, need R-ids from the lead: (i) the sealed-door
+   push-back is not travel-aware (every left-travel stage with a sealed exit; engine code); (ii) a regroup inside the home line counts the
+   line home however far back it stood. NOT TRACED: why seed 18 (also stranded at x 229, past the door) was not counted the same way
+   (likely a slower approach: a jump under 150 px).
+   IS THE REGROUP THE DESIGNED RECOVERY? No. follow.ts:398-400 ("Re-form the line bunched behind him at `at` (a lost heart's flag, a
+   splash-back)"), engine-core.md:1003 ("Any jump of him > 150 px in a frame is a set-back (regroup)") and ENG-23 REPORT row 5 ("the
+   regroup at a flag ... through respawnAtCheckpoint") design it for SET-BACKS: the line re-forms where he is put back. It is not a way to
+   fetch a line held at a lip (no doc says so), and here it fired from a defect. Recommendation: 2-8 must not rely on it; the lay fix
+   (R-165.587) is the only road, and the door push-back should be fixed before 2-8's bot numbers are trusted (a pass may be this hole).
+3. LANDED: merge 9af5370d1 by hash (no rebase; it is be2ebe7d2 + reference/ only: the code diff 9af5370d1..HEAD is the marsh fix's two
+   files + the check's two files). tsc 0; generality PASS (72 engine files, 26 known); ciTests.test.ts 4/4; every test file importing
+   worlds/w2.ts (43 files, 361 tests) 360 pass, 1 FAIL: tools/inspect/riverRide.test.ts:278 (2-1's planted 'against-the-flow off'
+   test, "1 more lives (at least 5)" on child Normal seed 8). PRE-EXISTING: the same test on 9af5370d1 itself fails with the same error,
+   word for word (2-1 lays no flood; the marsh fix is a no-op there). Not from this work; it needs its own R-id.
+   RULE 28 for the marsh fix is met by evidence: 96 of 102 listed builds are byte-identical on layouts 1-3 with the engine code
+   unchanged (hash-listed-be2ebe7d2.txt vs hash-listed-e10e208f5.txt), and the 6 that move are 2-8's. 2-8's full gate run comes after
+   its lay fix, in the builder's lane.
+NEXT (the lead): rule on (i) and (ii) above (R-ids, owner); 2-8's builder lays the far turn and runs the check. Not done here: no gates
+   beyond the ones named (no drawcheck/clipcheck/paintcheck: no drawing changed), no stills (nothing drawn changed).
+
 ## EXACT NEXT STEP (box 1, started 9:15:46 PM ET (from date); hand-over written 9:34 PM ET (from date), the last box tonight (the lead: no successor until Matt restarts the team tomorrow); branch t-eng-outback, head: see the lead message / git ls-remote)
 STATE: (A) FIXED, RED-first, pushed (e10e208f5). NEW: on the fix the top 'stranded' cause is the little ones' line FREEZING at the
    far turn (adult seed 18, NEXT 3a), not the bot. (B) CLOSED, no defect (the engine and the HUD both show the number that opens the

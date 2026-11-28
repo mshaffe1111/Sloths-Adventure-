@@ -1,0 +1,21 @@
+// R-165.587 item 2 (ENG-OUTBACK-b): every time the line's trail is REPLACED (followPlay.step -> follow.ts regroup), in the real engine at
+// 30 fps: the frame, why (setBack() was called this frame = a splash-back or a set-back; else his x/y jumped = a respawn), where he
+// stands, and the line before and after. Plus every change in the home count. Usage: npx tsx regroup.mts bot setting seed
+const ROOT = process.cwd();
+await import(`${ROOT}/src/game/headlessDom.ts`);
+const { firstTimer } = await import(`${ROOT}/tools/inspect/firsttimer.ts`);
+const { CAST_BOTS } = await import(`${ROOT}/tools/inspect/castBots.ts`);
+const [bot, setting, seed] = process.argv.slice(2);
+let n = 0; let lastTrail: any = null; let called = false; let lastHome = -1; let wrapped: any = null; let prevLine = '';
+const lineOf = (fp: any) => fp.line.map((f: any) => `${Math.round(f.x)},${Math.round(f.y)} ${f.state}`).join(' / ');
+const res = firstTimer('2-8', +seed, CAST_BOTS[bot][setting], { cap: 400, dotSetting: true, onFrame: (sim: any) => {
+  n++;
+  const fp = sim.e?.follow; const p = sim.p; if (!fp) return;
+  if (wrapped !== fp) { const o = fp.setBack.bind(fp); fp.setBack = () => { called = true; o(); }; wrapped = fp; }
+  const t = (n / 30).toFixed(1);
+  if (lastTrail && fp.trail !== lastTrail) console.log(`${t}s REGROUP (${called ? 'setBack: splash or set-back' : 'his x/y jumped: respawn'}) he ${Math.round(p.x)},${Math.round(p.y)} | line before: ${prevLine} | after: ${lineOf(fp)}`);
+  called = false; lastTrail = fp.trail; prevLine = lineOf(fp);
+  const h = fp.home(); if (h !== lastHome) { console.log(`${t}s home ${h} he ${Math.round(p.x)},${Math.round(p.y)} | line ${lineOf(fp)}`); lastHome = h; }
+  if (n % 150 === 0) console.log(`${t}s .. he ${Math.round(p.x)},${Math.round(p.y)} | line ${lineOf(fp)}`);
+} } as any);
+console.log('result', JSON.stringify((res as any)?.end ?? (res as any)?.result ?? Object.keys(res ?? {})).slice(0, 300));
