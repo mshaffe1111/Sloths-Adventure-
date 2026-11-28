@@ -1,0 +1,35 @@
+diff --git a/src/game/gen2/dark.ts b/src/game/gen2/dark.ts
+index 86f30234..18669c8b 100644
+--- a/src/game/gen2/dark.ts
++++ b/src/game/gen2/dark.ts
+@@ -268,7 +268,7 @@ export function awakeLights(platforms: readonly Platform[], z: Zone): Set<Light>
+  *  but at the cave mouth (entryPieces) */
+ function glowZone(out: StageSink, a: { x: number; y: number }, b: { x: number; y: number }): Zone {
+   const y0 = Math.min(a.y, b.y), y1 = Math.max(a.y, b.y);
+-  const z: Zone = { kind: 'dark', x0: Math.round(a.x), x1: Math.round(b.x), top: y0 - DARK_GLOW.above, bottom: y1 + DARK_GLOW.below, baseY: y1, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, lights: [] };
++  const z: Zone = { kind: 'dark', x0: Math.round(a.x), x1: Math.round(b.x), top: y0 - DARK_GLOW.above, bottom: y1 + DARK_GLOW.below, baseY: y1, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, lights: [], glow: true };
+   // (the rims are read with a stand-in light that covers everything, so every rim's landing is found; then one glowworm over each landing)
+   const probe: Zone = { ...z, lights: [{ x: 0, y: 0, r: 1e9 }] };
+   let id = (out.extras[GLOW_ID] as number | undefined) ?? 1;
+diff --git a/src/game/zones.ts b/src/game/zones.ts
+index e99c1afe..5afcd035 100644
+--- a/src/game/zones.ts
++++ b/src/game/zones.ts
+@@ -80,6 +80,8 @@ export interface Zone {
+    * still near them for a moment (GLOW_STILL), then they wake one after another and stay lit (engine.ts). `id` names one for its threads.
+    */
+   lights?: Array<{ x: number; y: number; r: number; sleep?: boolean; id?: number; clock?: LightClock }>;
++  /** darkness: the glowworms' dark (World 3, gen2/dark.ts glowZone), the grotto's own air: a flag or an animal may stand in it */
++  glow?: true;
+   /**
+    * the puzzle kit's wind shutter (puzzleKit.ts 'shutter', World 4) has this gust lane shut: it is calm, whatever its rhythm says, until
+    * the shutter opens again (the kit sets it each frame)
+@@ -151,7 +153,7 @@ export function litRing(zones: readonly Zone[] | undefined, x: number, feet: num
+   return false;
+ }
+ 
+-export const keepsClear = (z: Pick<Zone, 'kind' | 'lights'>) => !(z.kind === 'dark' && !!z.lights?.some((l) => l.sleep));
++export const keepsClear = (z: Pick<Zone, 'kind' | 'glow'>) => !(z.kind === 'dark' && z.glow);
+ 
+ /** webs, darkness and crumbling ruins never change: they are simply on */
+ export const isStatic = (z: Pick<Zone, 'kind'>) => z.kind === 'web' || z.kind === 'dark' || z.kind === 'crumble';

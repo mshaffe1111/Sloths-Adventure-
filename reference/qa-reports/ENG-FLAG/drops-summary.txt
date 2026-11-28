@@ -1,0 +1,6 @@
+    258 dark lights 0 sleeping 0 clocked 0
+    198 dark lights 1 sleeping 0 clocked 0
+     62 dark lights 2 sleeping 0 clocked 0
+     29 dark lights 3 sleeping 0 clocked 0
+     10 dark lights 4 sleeping 0 clocked 0
+R1 COUNTS: 16 rolls, 7 clean, 9 refused, 0/16 with every beat laid as asked

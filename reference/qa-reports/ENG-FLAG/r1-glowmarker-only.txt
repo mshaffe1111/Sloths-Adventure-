@@ -1,0 +1,17 @@
+R1 normal 1: clean codeErrors 0  laid=undefined
+R1 easy 1: clean codeErrors 0  laid=undefined
+R1 normal 2: clean codeErrors 0  laid=undefined
+R1 easy 2: clean codeErrors 0  laid=undefined
+R1 normal 3: clean codeErrors 0  laid=undefined
+R1 easy 3: clean codeErrors 0  laid=undefined
+R1 normal 4: clean codeErrors 0  laid=undefined
+R1 easy 4: clean codeErrors 0  laid=undefined
+R1 normal 5: clean codeErrors 0  laid=undefined
+R1 easy 5: clean codeErrors 0  laid=undefined
+R1 normal 6: clean codeErrors 0  laid=undefined
+R1 easy 6: clean codeErrors 0  laid=undefined
+R1 normal 7: clean codeErrors 0  laid=undefined
+R1 easy 7: clean codeErrors 0  laid=undefined
+R1 normal 8: clean codeErrors 0  laid=undefined
+R1 easy 8: clean codeErrors 0  laid=undefined
+R1 COUNTS: 16 rolls, 16 clean, 0 refused, 0/16 with every beat laid as asked
