@@ -11,7 +11,7 @@ THEN (the lead's queue change) R-165.603 FIRST, before R-165.597/.601, on its ow
 one). Toy 051dc483 (dark.test.ts 'a dark laid in touching bricks is ONE dark'): RED on f6c18672 (brick 2's deep landing light wakes, its
 first piece read as a cave mouth: box3/r603-red), the bricks-apart control GREEN. Draft 355e520b (layGlow/glowBox: the glow darks a new
 box touches, transitively, laid again as ONE zone over their union by glowZone's own pass, then awakeLights on it): toy GREEN, tsc 0,
-generality PASS, NOT gated. ITS MERGE POINT IS WRONG: it merges at emit time, but a leg laid left mirrors its own zones by the mark
+generality PASS, NOT gated (spore.ts:4, sporeBots.test.ts:9 still name glowZone in comments). ITS MERGE POINT IS WRONG: it merges at emit time, but a leg laid left mirrors its own zones by the mark
 (pipeline.ts:2682 mark.z, :2759 reflectLeg zones.slice(mark.z)), so a merged zone holding earlier legs would be mirrored: move the
 merge to ONE pass after every leg is laid and reflected, before anything reads zones. Firefly darks (World 6, 8): asked the lead. Then
 the verdicts (darkGaps, darkFlags, darkLandings) 3-1 x40 both, lock (on f6c18672 NO stage has touching darks, box3/touching-darks:
