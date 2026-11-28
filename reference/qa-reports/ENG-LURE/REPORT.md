@@ -7,7 +7,8 @@ Boxes 1-3: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md` (out of 
 1. THE LOCKS (lead's ruling: both run in box 4): candidate = c79f6f098 (`cand.json`), base = t-eng-w3 4f49571e0 (`base.json`), both
    `--layouts 16`, frozen worktrees. If they are committed under reference/qa-reports/ENG-LURE/, key-set diff them (every key in one
    and not the other, then every part that differs per key); if not, they are UNRUN (D59): re-run both in the background (7200000).
-   The skills touch tools/inspect/firsttimer.ts and a test only, so c79f6f098's lock holds for the frozen head. Trace every moved row
+   HEAD merges t-eng-w3 44e0bbbdb by hash (9a8c9c2de, no conflicts; tsc 0): 4f49571e0..44e0bbbdb and c79f6f098..HEAD change only
+   tests under src (darkBots, lureBots), so both locks hold for the frozen head. darkBots + lureBots on the merge: box 4's last message. Trace every moved row
    (rule 28); castBots against MAIN on any SHIPPED stage that moves (D170, D132), its classes to the lead before the freeze.
 2. baitAndClimb (NOT started): the spec is 3-3.md's beat that names it (not on this branch: find it with `git log --all --oneline --
    '*3-3.md'`). It needs a second toy section in lureHarness.ts: the ocelot's round under a climb (a vine), the stone off the round's far
