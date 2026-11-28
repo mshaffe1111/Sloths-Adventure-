@@ -6,7 +6,7 @@ f7e76b765) merged BY HASH, NO conflicts (223 files f7e76b765..4f49571e0; in src:
 words (9aa96bc11) and two report commits; plus this report commit. ON THE MERGE: tsc 0 (box8/tsc-merge.txt); generality PASS (68 files,
 26/26 known; box8/generality-merge.txt). ON THE MERGE, w3.test.ts WHOLE: 11/12 (box8/merge-test-w3.txt): the 497 px blind drop (:196, easy 11) is GONE; ONE red remains,
 :166 head room 'normal 9: x 774-844, y 8434 lies 68 px under x 745-925, y 8366' (wood across a shelf, not a blind drop: name it to
-the lead as the guarantee's or this branch's). w3Tower on the merge was started and had not reported at the line (not counted).
+the lead as the guarantee's or this branch's). w3Tower.test.ts WHOLE on the merge: 13/13 (box8/merge-test-w3Tower.txt; the stillness teach and both plants hold on the merge).
 NOT YET RUN ON THE MERGE (the successor's first job, step 3's rest): the other files whole
 (w3Tower, w3Level, w3HazardAsks = src/game/gen2/w3HazardAsks.test.ts, w3, w3Noise; plus playerText), then the six-config re-probe
 1-40 x both (the blind drops over 300 px refused by name or gone; each 80/80, no throw, refused/tried named). The counts below are on
