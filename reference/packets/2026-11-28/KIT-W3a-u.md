@@ -22,7 +22,8 @@ STEPS (the READY pieces that do not wait on the engine; each with its tool and c
    darkBots on the merge: each red traced through the test's own code (which assert, its expected value): a fixture pin, the draft, or a
    real fault. Counts to the lead.
 2. DARK COVERAGE as a kit test with its PLANT (box m step 4): one dark zone over the descent past the mouth, 100% but the lit shrine pocket
-   (3-1.md :32); the plant drops one brick's darkEnds -> red.
+   (3-1.md :32: `git fetch origin t-design-31-32 && git show
+   origin/t-design-31-32:reference/design/3-1.md`); the plant drops one brick's darkEnds -> red.
 3. R3 WORDS: playerText + teachTips green; every 3-1 line in the data (counts lines).
 4. R4 ART: every piece 3-1 uses in the inventory with its scale vs Pokey 89.1 px; the scale gate's counts line.
 5. READY-31.md (reference/qa-reports/KIT-W3a/READY-31.md): one row per R1-R7, filled where done (tool, counts line, hash), 'waits on <R-id>'
