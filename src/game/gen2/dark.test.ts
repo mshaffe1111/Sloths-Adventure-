@@ -11,6 +11,8 @@
  */
 import '../headlessDom.ts';
 import { readied, readyDraft } from '../../../tools/engine/draft.ts';
+// (the dark's toy row: World 3's manifest frozen, so a test that pins a roll, an x or a y keeps it while 3-1's build grows; darkHarness.ts)
+import { onDarkToy } from './darkHarness.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from '../realPlay.ts';
@@ -329,15 +331,15 @@ function hopStep() {
   return null;
 }
 
-test("a hop rim's step-off landing is lit (the lead's ruling A, 11-25): a SHAPE toy on a real hop rim (hopStep): its step-off piece ends 13 px behind his touchdown; the lay's second light over that touchdown lights it (darkLandings GREEN); the lay without the second lights: RED, the hop rim named", () => {
+test("a hop rim's step-off landing is lit (the lead's ruling A, 11-25): a SHAPE toy on a real hop rim (hopStep): its step-off piece ends 13 px behind his touchdown; the lay's second light over that touchdown lights it (darkLandings GREEN); the lay without the second lights: RED, the hop rim named", () => onDarkToy(() => {
   // (adult Normal roll 33's hop rim x 951, y 7644 stepping off onto 704-940 was the real row; on ENG-DOWNBOT's lay (merged, box 14) no
   //  hop rim of rolls 1-40 goes red without the second lights (probes/anchors.mts), so the toy is hand-built on a real hop rim)
   const h = hopStep();
   assert.ok(h, 'a hop rim whose step-off edge behind him no other light shows (rolls 1-40)');
   assert.deepEqual(darkLandings(h.stage, 'normal').filter((m) => m.includes(named(h.hop)) && m.includes(`onto ${named(h.back)}`)), []);
-});
+}));
 
-test("a RUN off a rim with no stop is judged where it lands (darkLandings (iii), ENG-DARK box 14): Normal roll 3 runs off x 442, y 5351 (no stop there) and comes down 36 px from the sleeping rim at x 214, y 5811; the lay wakes that light (GREEN); asleep again: RED, the running step off named", () => {
+test("a RUN off a rim with no stop is judged where it lands (darkLandings (iii), ENG-DARK box 14): Normal roll 3 runs off x 442, y 5351 (no stop there) and comes down 36 px from the sleeping rim at x 214, y 5811; the lay wakes that light (GREEN); asleep again: RED, the running step off named", () => onDarkToy(() => {
   // (the 3-1 trial merge of ENG-DOWNBOT: the adult Normal 12 ran off a ledge with no dark stop at 268 px/s, flew 92 px and landed 7 px
   //  from a sleeping rim, which he went over dark: 74 such crossings in 44 of 76 runs. darkLandings modelled only a slow step off)
   const st = built(3, 'normal');
@@ -351,7 +353,7 @@ test("a RUN off a rim with no stop is judged where it lands (darkLandings (iii),
   const zones: Zone[] = (st.zones ?? []).map((z) => (!z.lights ? z : { ...z, lights: z.lights.map((l) => (run.has(l) ? { ...l, sleep: true } : l)) }));
   const red = darkLandings({ ...st, zones }, 'normal');
   assert.ok(red.some((m) => m.includes('a running step off') && m.includes('the rim at x 442, y 5351') && m.includes('onto the rim at x 214, y 5811')), red.join('; ') || 'nothing named');
-});
+}));
 
 /** a dark rim with a sleeping light on the real row, and RimWatch fed by hand (the x40's crossing judge) */
 function watchOne(frames: ReadonlyArray<{ dx: number; dy: number; grounded: boolean }>) {
@@ -424,13 +426,13 @@ test("an edge BEHIND a dark-rim drop's landing is no edge he lands toward (the l
  *  stop ends when its own landing's light is lit, and he runs off from it like any other run. Skipped, the child on Normal 22 stood
  *  63 px from piece 106's left end (699, 5658) until its landing's light woke, ran off at 268 px/s and touched down on 590-811 at its
  *  sleeping left rim (8 such went over in the x40 on a5e15a74d). Planted: runOffs skips an edge whose own rim's light sleeps. */
-test("a RUN off an edge with its OWN dark stop is judged too: Normal roll 22's run off piece 106's left end (699, 5658) is a rim to stop at for the rim it meets (GREEN; planted: such an edge skipped)", () => {
+test("a RUN off an edge with its OWN dark stop is judged too: Normal roll 22's run off piece 106's left end (699, 5658) is a rim to stop at for the rim it meets (GREEN; planted: such an edge skipped)", () => onDarkToy(() => {
   const st = built(22);
   assert.ok(darkRims(st).some((r) => r.x === 699 && Math.round(r.y) === 5658 && r.dir === -1 && r.light?.sleep), 'the edge has a dark stop of its own (its rim, light asleep)');
   const ro = runOffRims(st, 'normal').filter((r) => r.x === 699 && r.y === 5658 && r.dir === -1);
   assert.equal(ro.length, 1, `its run off is judged: a stop for the sleeping rim it meets (${JSON.stringify(runOffRims(st, 'normal').map((r) => [r.x, r.y, r.dir]))})`);
   assert.ok(ro[0].land.y > 5658 && ro[0].light !== darkRims(st).find((r) => r.x === 699 && Math.round(r.y) === 5658)!.light, 'it waits for the light of the rim the run meets, not its own');
-});
+}));
 
 /** a put-back across a rim (ENG-DARK box 22, the lead's ruling: a measurement fix, a teleport is no crossing): expert Normal 25 of c15's
  *  3-1 x40 stood on 648-885 at x 800 (stuck 'in a dip 281 px deep'); the rescue put him 261 px under it at x 218 and the next frame,
