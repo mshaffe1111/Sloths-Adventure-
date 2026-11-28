@@ -1457,6 +1457,9 @@ export function flagFurther(stage: object, mode: { further(cp: { x: number; y: n
  * start), then every span past `max` (`last` before the totem) split at the furthest spot in reach. `spots`: the clear runs of
  * wide main pieces a flag may stand on; `hard`: the route px where each hard node begins. Returned in the order he meets them.
  */
+/** how far past a hard node's start a flag still counts as its flag (towerFlagBreaches' window [h - before, h + HARD_REACH]); the
+ * placer falls back inside the same window, so placer and verdict read ONE number and cannot drift apart (R-165.617) */
+export const HARD_REACH = 150;
 export function towerFlags(route: Route, spots: ReadonlyArray<{ x0: number; x1: number; y: number }>, hard: readonly number[], rule: FlagRule, blocked: (x: number, y: number) => boolean = () => false): RouteFlag[] {
   const cands: RouteFlag[] = [];
   for (const sp of spots) {
@@ -1476,7 +1479,9 @@ export function towerFlags(route: Route, spots: ReadonlyArray<{ x0: number; x1: 
   };
   for (const h of hard) {
     if (h < rule.first + rule.clear) continue;
-    const c = bestIn(h - rule.before, h - rule.clear);
+    // (`clear` or more ahead where a spot stands there; else the latest clear spot inside the check's own window, the respawn nearest the
+    // hard part: where every spot before it lies in its last `clear` px, as 3-1's n10 cap-steps before n11. Blocked spots never enter `cands`)
+    const c = bestIn(h - rule.before, h - rule.clear) ?? bestIn(h - rule.before, h + HARD_REACH);
     if (c) add(c);
   }
   for (let k = 0; k < flags.length; k++) if (flags[k].s - (k ? flags[k - 1].s : 0) < (k ? rule.min : rule.first)) { flags.splice(k, 1); k--; }
@@ -1507,7 +1512,7 @@ export function towerFlagBreaches(route: Route, flags: ReadonlyArray<{ x: number
     const g = fs[k].s - fs[k - 1].s;
     if (g < rule.min || g > rule.max) out.push(`flags: ${R(g)} px of way apart after the flag at x ${R(fs[k - 1].x)}, y ${R(fs[k - 1].y)} (${rule.min}-${rule.max})`);
   }
-  for (const h of hard) if (h.s >= rule.first + rule.clear && !fs.some((f) => f.s <= h.s + 150 && f.s >= h.s - rule.before)) out.push(`flags: none before the hard node ${h.id}, ${R(h.s)} px along the way (within ${rule.before} px)`);
+  for (const h of hard) if (h.s >= rule.first + rule.clear && !fs.some((f) => f.s <= h.s + HARD_REACH && f.s >= h.s - rule.before)) out.push(`flags: none before the hard node ${h.id}, ${R(h.s)} px along the way (within ${rule.before} px)`);
   if (route.length - fs[fs.length - 1].s > rule.last) out.push(`flags: the last ${R(route.length - fs[fs.length - 1].s)} px of way from the exit (within ${rule.last})`);
   return out;
 }
