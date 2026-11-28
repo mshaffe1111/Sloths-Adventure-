@@ -55,7 +55,7 @@ import type { ClockDef } from '../stageKit.types.ts';
 import type { RiverZone } from '../river.ts';
 import { CRUMBLE_TILE_W, crumbleTime, keepsClear, tideCrossTime, type Zone } from '../zones.ts';
 import { sporeZoneOn } from './spore.ts';
-import { glowFlags, rootPatches } from './dark.ts';
+import { darkRims, glowFlags, litAfter, rootPatches } from './dark.ts';
 import { creakLimb, needless } from './creak.ts';
 import { layChase } from './chaseLay.ts';
 import { rollsOf } from './rollLay.ts';
@@ -400,6 +400,31 @@ export function gen2Model(st: GeneratedStage & { proto?: ProtoExtras }, P: Model
   for (const l of lianas) {
     if (l.window === undefined || l.x0 === undefined || l.x1 === undefined) continue;
     t += lianaSeconds(l, l.window) - (l.x1 - l.x0) / walkSpeed(P) - TIME.swingExtra;
+  }
+  return t + glowStops(st, P);
+}
+
+/**
+ * The seconds the glowworms' dark makes him stand (R-165.615): every rim in the dark whose landing's light sleeps is a stop. He brakes
+ * to a stand at the rim, stands until the light wakes (dark.ts litAfter: GLOW_STILL, zones.ts, plus the wake's travel out to it at
+ * GLOW_REACH.speed; the engine's glowWake, engine.ts), then starts again: the braking and the start cost what walking that ground does
+ * not (v / 2 x deceleration and v / 2 x acceleration, PHYS's ground numbers). A light two rims share is one stop (its first wake lights
+ * it for both). The model (stageTime's zoneExtra.dark is 0) counted none of it, so a tower down a glow dark (3-1: ~14 rims) read short
+ * and grew. A stage with no sleeping light (World 1 and 2; the fireflies' dark, whose lights never sleep) costs 0: unchanged.
+ */
+export function glowStops(st: Pick<GeneratedStage, 'platforms' | 'zones'>, P: ModelParams): number {
+  if (!st.zones?.some((z) => z.lights?.some((l) => l.sleep && !l.clock))) return 0;
+  const v = walkSpeed(P);
+  const brake = v / (2 * PHYS.groundDec) + v / (2 * PHYS.groundAcc);
+  const woken = new Set<object>();
+  let t = 0;
+  for (const r of darkRims(st)) {
+    const l = r.light;
+    if (!l || !l.sleep || l.clock || woken.has(l)) continue;
+    const wait = litAfter(l, r.x, r.y, r.dir);
+    if (!Number.isFinite(wait)) continue;
+    woken.add(l);
+    t += brake + wait;
   }
   return t;
 }
