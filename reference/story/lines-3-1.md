@@ -13,7 +13,7 @@ the TRIMMED code (origin/t-audit-w3 reference/qa-reports/AUDIT-W3/codes/codes-tr
 | Id | Speaker | Kind | Fires on | Line | Words |
 |---|---|---|---|---|---|
 | `3-1.teach.still` | Dot | TEACH | 800+ px before **T** (the teach brick w3-still-dark: two dark shelves, the second a soft walk-off step 90-110 px down, nothing to fall into, one sleeping glowworm over the landing) | Stand still. Glowworms wake for still sloths! | 7 |
-| `3-1.teach.drop` (NEW) | Dot | TEACH | 800+ px before **D_** (the first way down: soft drops, each landing lit when he stops above it) | Stop, look, then drop. The moss is soft! | 8 |
+| `3-1.teach.drop` (NEW; MOVED 11-28 1:40 PM) | Dot | TEACH | the SECOND line of `3-1.teach.still` (said right after it, as dotLinesData's `then`), 800+ px before **T**, whose own two drops are the soft ones on every roll | Then drop! Little drops don't hurt. | 6 |
 | `3-1.teach.puff` | Dot | TEACH | 800+ px before **W** (the puffs light the landings) | Puffs light up too! Don't land in the cloud! | 9 |
 | `3-1.dot.sky` | Dot | STORY | once, at **S**, when he stands still on the last rim and they all wake at once | Oh. Oh, Pokey. They all woke up for you. | 9 |
 | `3-1.way` (NEW) | Pokey (first person) | STORY | the halfway wayside, at the first **R** after X; optional if wayside.ts has no stage-1 slot (World 1-3 asides start at stage 2) | Dark's fine. I'm good at standing still. | 7 |
@@ -66,3 +66,10 @@ Help (D50). Retire the four dotLinesData rows above.
    | :190 `eng.glow.woke` (3-2) | The glowworms noticed you! They light up when you stop and listen. | RETIRE (a second teach of 3-1's lesson) |
    - **Only if the kit's dark zone must carry a string** (a zone line with no stage teach over it), it says, one form for both slots:
      `3.dark.fallback` "Too dark? Stand still. The glowworms will wake." (8 words). Never where `3-1.teach.still` already played.
+
+## 11-28 1:40 PM ET: `drop` moved (the lead's ruling: a line sits where its thing is on every roll)
+On the built rolls D_ is a root climb-down (seed 1) or a bounce way down (seeds 2-3), not a soft drop, so "Stop, look, then drop. The moss
+is soft!" was untrue there. T's own node holds the soft drops (two w3t-drops). The line becomes the second half of the still teach, one
+moment before T: "Stand still. Glowworms wake for still sloths!" then "Then drop! Little drops don't hurt." It no longer repeats "stop"
+(the first line says it), and it claims no moss (the landing is a branch shelf in the kit's art). True on every roll: no fall in 3-1 costs
+a life (3-1.md, flown), T has no thorns, and "little" keeps it off the long shaft. Old words withdrawn; the id stays `3-1.teach.drop`.
