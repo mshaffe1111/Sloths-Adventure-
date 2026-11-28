@@ -13,7 +13,8 @@ Boxes 1-3: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md` (out of 
    '*3-3.md'`). It needs a second toy section in lureHarness.ts: the ocelot's round under a climb (a vine), the stone off the round's far
    end. Skill in firsttimer.ts ringPlan's family: ring, then up the climb while the called animal is drawn (s.drawn) off its round.
    Toy RED with SKILLS.baitAndClimb off, GREEN on, in lureBots.test.ts beside RING TO CALL.
-3. Easy: an Easy built() for the toy (Pushback), every tier on Easy; then the stills (ruling 5), the gates and the landing (rulings 2, 6).
+3. EASY (measured, not asserted): child Easy never rang (passed unhurt, ocelot not cleared), middle Easy cleared with no ring (the ocelot
+   walked into the patch): trace both (two runs each), fix, then assert Easy in "every tier"; then the stills (ruling 5), the gates, landing.
 
 ## Done-items (box 4)
 - SKILLS.ringToCall, firsttimer.ts `ringPlan` (called beside castPlan): a stone of cast.sounds on his ground, ahead <= 260 px, whose
@@ -33,15 +34,14 @@ Boxes 1-3: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md` (out of 
 - No stills this box (ruling 5 not reached): the call has not been looked at on a phone. NOT done, named.
 
 ## Pushback
-- Easy: the toy is built on Normal only (built()); all 3 Easy tiers ran but met no toy ocelot event (none rang, 0 hits): the Easy roll
-  of the plan may drop the dialled socket. Easy clear rates are not measured; box 5 needs an Easy built() before any Easy claim.
+- none (the Easy 'no toy' I first suspected was my harness reading Normal's positions on an Easy run; fixed, Unresolved has the numbers).
 
 ## Suggestions
 - A `playRow(row, kit)` helper in listed.ts for bot toys on a listed row (today: LISTED[row].kit swapped in a try/finally).
 
 ## Unresolved
-- The kid's trace (sent to the lead): his speed never fell under 129 px/s, so he never stood to ring, and the ocelot took a heart at
-  x 14475; he MISSED THE WAIT (fixed above). Easy is unmeasured (Pushback). One roll only: built() returns one seed.
+- Easy, measured (callRun now reads the toy off the Easy build: it stands at 13695 there, 13749 on Normal): kid, adult, expert CLEAR with
+  a ring; middle cleared 88.83 with NO ring; child no ring, no clear, 0 hits. Not asserted (step 3). One roll only (built()'s seed).
 - baitAndClimb, the stills, castBots, the CI tool line, tierBots, the 6 shards, the landing: NOT done.
 
 ## Method update
