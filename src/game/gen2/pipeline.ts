@@ -131,8 +131,8 @@ const R = Math.round;
 /** a crumbling ruin tile's thickness: the painted slab's (crumbleArt.ts draws it 46 px deep, its hanging moss not solid), so nothing
  *  stands in the air under it or clips through it */
 const CRUMBLE_H = 40;
-/** a wall-less hurt bed's bare shelf either side, px (ENG-THORN box 4): about half Pokey's drawn 89.1 (heroSprite.ts), a ledge end he reads
- * as rock the thorns grow on (STAGE-RULES §4) */
+/** a wall-less hurt bed's bare shelf either side, px (R-165.604 box 4): about half Pokey's drawn 89.1 (heroSprite.ts), a ledge end he reads
+ * as the rock its bed lies on (STAGE-RULES §4) */
 export const HURT_BASE_LIP = 40;
 
 // ───────────────────────────── the jump envelope ─────────────────────────────
@@ -3014,11 +3014,11 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
           const before = platforms.length, x0 = R(g0.x0), x1 = R(g0.x1), floor = R(oy + g.lo + D[0] + (x0 % (D[1] - D[0] + 1)));
           const banksAt = platforms.filter((q) => (Math.abs(q.x + q.width - x0) < 3 || Math.abs(q.x - x1) < 3) && q.y < floor && q.height >= 40);
           for (const q of banksAt) q.height = Math.max(q.height, floor + M.ground.bankH - q.y);
-          // NO BED FLOATS (ENG-THORN box 4, R-165.604, the lead 11/28): a hurt floor no bank reaches (a tower's: its lips are shelves) in a world
+          // NO BED FLOATS (R-165.604 box 4, the lead 11/28): a hurt floor no bank reaches (a tower's: its lips are shelves) in a world
           // with no pit painter of its own is laid as the world's own shelf (mk 'branch': the shelf look its painted layer draws, protoArt.ts
-          // paintedPlatforms), with a bare shelf HURT_BASE_LIP wide at its top either side, so its brambles / its moss (hurtBeds.ts, stood on
-          // the piece's top) grow on a ledge, never in the air. As a bare 90 px block it was drawn by nothing: box 3's stills, a bramble
-          // tangle hanging mid-shaft. A walled hollow (banks reaching its floor) and World 1 (its pit painter) are laid as they were
+          // paintedPlatforms), with a bare shelf HURT_BASE_LIP wide at its top either side, so the bed its art names (hurtBeds.ts, stood on
+          // the piece's top) lies on a ledge, never in the air. As a bare 90 px block it was drawn by nothing: box 3's stills, a bed hanging
+          // mid-shaft. A walled hollow (banks reaching its floor) and a world with a pit painter of its own are laid as they were
           const shelf = !banksAt.length && !M.pitPainter;
           const fp = shelf ? mk(x0, floor, x1 - x0, 'branch', 0) : mk(x0, floor, x1 - x0, 'block', M.ground.bankH, 'moss_stone');
           fp.pit = 'hurt';
@@ -3028,7 +3028,7 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
           // when it names one (World 3's moss, 3-1.md :30). World 1's painter draws its own: its pieces are as they were)
           else if (!M.pitPainter) fp.floorArt = (budget.difficulty === 'easy' ? M.hurtLooks?.easy ?? H : H).art;
           // (its lips: only where nothing solid stands at the bed's top already; a lip that cannot be laid leaves the bed short of its base,
-          // which w3Thorns' NO BED FLOATS check names)
+          // which the NO BED FLOATS test names)
           if (shelf) for (const [a, b] of [[x0 - HURT_BASE_LIP, x0], [x1, x1 + HURT_BASE_LIP]] as const) {
             if (!platforms.some((q) => q !== fp && q.type === 'solid' && !q.broken && q.x < b && q.x + q.width > a && q.y < floor + 24 && q.y + q.height > floor - 4)) mk(a, floor, b - a, 'branch', 0);
           }

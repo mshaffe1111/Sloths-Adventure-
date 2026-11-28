@@ -182,8 +182,8 @@ export interface Judged11 extends JudgedStage {
  * A hurt floor first under a descent he must take is refused (R-165.604, the lead's ruling (a)): coming down a storey is the route, so a
  * hurt bed in its fall line costs a heart no jump avoids. A fall line off the hollow's own lips (y0 at the drop's lip) is the gap he is
  * asked to jump, judged by the drop's own record, never this.
- * Any drop that SETS HIM BACK is refused there, not only a heart (ENG-THORN box 3, the lead's ruling, THE EASY-MOSS LOOP): Easy's moss is a
- * put-back to the take-off, and under a must-take descent the take-off is the shelf he walked off (engine.ts softAt, the last still
+ * Any drop that SETS HIM BACK is refused there, not only a heart (R-165.604 box 3, the lead's ruling, THE EASY SOFT-FLOOR LOOP): Easy's soft
+ * hurt floor is a put-back to the take-off, and under a must-take descent the take-off is the shelf he walked off (engine.ts softAt, the last still
  * ground), so he would fall in again, forever. Ground below to walk on (`floor`) or a climb out sets him back nowhere: never refused here.
  */
 export function mustTakeVerdicts(st: Pick<Judged11, 'setting' | 'drops' | 'descents'>): Verdict[] {
