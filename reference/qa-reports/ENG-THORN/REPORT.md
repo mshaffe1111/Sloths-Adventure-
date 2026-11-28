@@ -33,8 +33,8 @@ or a gravestone. Judge on stills before any landing; fix or name.
    `--intended <none> --check`; World 1 must be byte-identical; trace any row. castBots vs MAIN only if a shipped stage moves.
 2. The verdict the lead ruled for (a), planted, STILL OPEN: REFUSE a hurt floor in the column of a drop he must take (tower route falls,
    pipeline towerFalls / st.gen2.tower.route). AND close the gap found: dropsOf (pipeline.ts:4736) never saw the tower's hurt floor (0
-   errors while drawn as bare ground): Normal's half DONE (item 6 above); also find why drop.look-lies never fired on 'ground' (the
-   build's verdict path for a tower).
+   errors while drawn as bare ground): Normal's half DONE (item 6 above); CORRECTION: my probe read only buildGen2Stage's errors; drop.look-lies
+   is judged in judgeRoll (verdicts.ts:186, the roll/seed-list path), so 'no verdict refused it' is UNPROVEN: judge the toy through judgeRoll.
 3. Stills (tools/art/kitaudit/shoot.mjs) of beat 4's thorn gap (a run row: 3-2's ALONG draft) and the tower floor, Normal + Easy, upright
    + sideways, at phone size; judge; fix the bed's scale/overhang (LONE_OVERHANG 6) or name it.
 4. (b) the hurt SHELF: piece-level hurt mark (types.ts, Architect-level, approved), bed on the shelf top at Pokey's scale, verdicts (route
