@@ -24,6 +24,8 @@
  * none (castRows: a brief that names no cast lays from the whole list, so no brick of the way down has an animal socket).
  */
 import { G } from '../../protoStage.ts';
+import { W3_31_SIG_THORN } from './w3Sig31Thorn.ts';
+import { W3_31_SIG_PUFF } from './w3Sig31PuffLit.ts';
 import { DARK_EMIT, DARK_GLOW_PROPS, darkEnds } from '../dark.ts';
 import { lureEmitters, lureProps, type LureRow } from '../lureLay.ts';
 import { soundEmitters, soundProps, type SoundRow } from '../soundLay.ts';
@@ -417,7 +419,7 @@ export const w3ThornGaps31: SectionTemplate = {
  */
 /** the combine's puff patch on its last bank, as a share of it: from the near end over the walk-off's landing (Normal 34-44 px in, Easy
  *  82-92 with its 48 px pad; gen2/dark.ts darkRims), the far 30% clear */
-export const SHAFT_PUFF_SPAN_31: [number, number] = [0, 0.9];
+export const SHAFT_PUFF_SPAN_31: [number, number] = [0, 0.7];
 
 export const w3ShaftDrops31: SectionTemplate = {
   id: 'w3-31-shaft-drops',
@@ -446,7 +448,7 @@ export const w3ShaftDrops31: SectionTemplate = {
 
 /** 3-1's own ground bricks (the lead's ruling on box n's table, 11-28: the only ground section in 3-1's pool was w3-still-dark, teach
  *  only): each a different shape from its beat's words in 3-1.md, laid in 3-1's pool alone (kitLib31) */
-export const W3_31_GROUND: readonly SectionTemplate[] = [w3ThornGaps31, w3ShaftDrops31];
+export const W3_31_GROUND: readonly SectionTemplate[] = [w3ThornGaps31, w3ShaftDrops31, ...W3_31_SIG_THORN, ...W3_31_SIG_PUFF];
 
 /** the down tower's bricks (a pool reads them after the way down's): two climb shapes (root-down, two-roots), two bounce shapes (cap-down,
  *  cap-steps; cap-steps came back from parking when ENG-CATCH, R-165.526, fixed the tower's catch faults), one floating (shelf-hops), and

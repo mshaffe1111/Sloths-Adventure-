@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: the toy's signature node holds both of box t's falling bricks, and no refusal names either
+not ok 1 - the toy's signature node holds both of box t's falling bricks, and no refusal names either
+  ---
+  duration_ms: 50586.030861
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:71:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    w3-31-sig-thorn-drop: 3 runs of 3 consecutive stepping-down moss_stone pieces in its span 24-772 (of 14)
+    
+    3 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    piecesOf (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:67:10)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:79:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+not ok 2 - each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 0.465236
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:85:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    w3-31-sig-thorn-drop: 3 runs of 3 consecutive stepping-down moss_stone pieces in its span 24-772 (of 14)
+    
+    3 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    piecesOf (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:67:10)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:90:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: box t's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 3 - box t's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.450481
+  type: 'test'
+  ...
+# Subtest: PLANTED: box t's two bricks dropped from 3-1's pool -> neither is laid, and the signature's ground slots read 'no g section in the pool'
+not ok 4 - PLANTED: box t's two bricks dropped from 3-1's pool -> neither is laid, and the signature's ground slots read 'no g section in the pool'
+  ---
+  duration_ms: 45471.664331
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:125:1'
+  failureType: 'testCodeFailure'
+  error: "normal: no 'no g section in the pool' at the signature: pool short at slot 7 (n7 signature: no section for the job left) | pool short at slot 8 (n7 signature: asks 'g' (ground): no g section left (1 in the pool, 1 laid already)) | pool short at slot 9 (n7 signature: asks 'g' (ground): no g section left (1 in the pool, 1 laid already)) | pool short at slot 10 (n7 signature: asks 'g' (ground): no g section left (1 in the pool, 1 laid already))"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:131:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the puff brick's lit shelf b carries its spore zone, and a CLOCKED light sits inside it (the drop is made on the puff's light)
+not ok 5 - the puff brick's lit shelf b carries its spore zone, and a CLOCKED light sits inside it (the drop is made on the puff's light)
+  ---
+  duration_ms: 0.447287
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:135:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    w3-31-sig-puff-drop: 3 runs of 3 consecutive stepping-down moss_stone pieces in its span 109-818 (of 13)
+    
+    3 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    piecesOf (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:67:10)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:140:17)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 1
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 98286.921674
+exit 1

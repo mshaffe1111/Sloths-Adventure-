@@ -1,0 +1,109 @@
+TAP version 13
+# BUILT normal 1 w3-31-sig-thorn-drop: 24-244 y3243 | 334-556 y3502 | 569-772 y3724; drops 259, 222
+# BUILT normal 1 w3-31-sig-puff-drop: 612-818 y4071 | 329-601 y4405 | 109-320 y4539; drops 334, 134
+# BUILT easy 1 w3-31-sig-thorn-drop: 24-244 y3243 | 334-604 y3502 | 617-868 y3724; drops 259, 222
+# BUILT easy 1 w3-31-sig-puff-drop: 708-914 y4071 | 377-697 y4405 | 109-368 y4539; drops 334, 134
+# BUILT normal 2 w3-31-sig-puff-drop: 470-686 y3106 | 694-963 y3351 | 975-1177 y3452; drops 245, 101
+# BUILT normal 2 w3-31-sig-thorn-drop: 995-1223 y3799 | 671-905 y3991 | 447-657 y4163; drops 192, 172
+# BUILT easy 2 w3-31-sig-puff-drop: 24-240 y3106 | 248-565 y3351 | 577-827 y3452; drops 245, 101
+# BUILT easy 2 w3-31-sig-thorn-drop: 1028-1256 y3799 | 656-938 y3991 | 384-642 y4163; drops 192, 172
+# PLANT normal 1: signature slots short 13 with box t's two, 15 without
+# PLANT easy 1: signature slots short 26 with box t's two, 30 without
+# PUFF normal 1: b 329-601 y4405; spore 411-601; clocked in it none
+# PUFF easy 1: b 377-697 y4405; spore 473-697; clocked in it none
+# PUFF normal 2: b 694-963 y3351; spore 694-882; clocked in it 788,3261
+# PUFF easy 2: b 248-565 y3351; spore 248-470; clocked in it 359,3261
+# Subtest: the toy's signature node holds both of box t's falling bricks, and no refusal names either
+ok 1 - the toy's signature node holds both of box t's falling bricks, and no refusal names either
+  ---
+  duration_ms: 204909.096352
+  type: 'test'
+  ...
+# Subtest: each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+not ok 2 - each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 4.665863
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:90:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    past the tower's sight 300: normal 1: w3-31-sig-puff-drop drop 1 built 334 px; easy 1: w3-31-sig-puff-drop drop 1 built 334 px
+    + actual - expected
+    
+    + [
+    +   'normal 1: w3-31-sig-puff-drop drop 1 built 334 px',
+    +   'easy 1: w3-31-sig-puff-drop drop 1 built 334 px'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'normal 1: w3-31-sig-puff-drop drop 1 built 334 px'
+    1: 'easy 1: w3-31-sig-puff-drop drop 1 built 334 px'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:104:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: box t's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 3 - box t's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.288816
+  type: 'test'
+  ...
+# Subtest: PLANTED: box t's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes 2 slots MORE short than with them
+ok 4 - PLANTED: box t's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes 2 slots MORE short than with them
+  ---
+  duration_ms: 88483.929832
+  type: 'test'
+  ...
+# Subtest: the puff brick's lit shelf b carries its spore zone, and a CLOCKED light sits inside it (the drop is made on the puff's light)
+not ok 5 - the puff brick's lit shelf b carries its spore zone, and a CLOCKED light sits inside it (the drop is made on the puff's light)
+  ---
+  duration_ms: 3.606643
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:143:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the puff brick's landing not lit by its puff: normal 1: spore 1, clocked lights in it 0; easy 1: spore 1, clocked lights in it 0
+    + actual - expected
+    
+    + [
+    +   'normal 1: spore 1, clocked lights in it 0',
+    +   'easy 1: spore 1, clocked lights in it 0'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'normal 1: spore 1, clocked lights in it 0'
+    1: 'easy 1: spore 1, clocked lights in it 0'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:156:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 3
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 294188.948837
+exit 1
