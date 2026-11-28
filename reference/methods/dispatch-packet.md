@@ -198,3 +198,8 @@ file a packet cites and writes the read line for any that is not on the member's
 ## Every packet says: messages to the lead go to session_id '@parent' (the lead's miss 11-28)
 A member that looks up the lead's id in a lead.md can read a stale one (old lead branches still name an old session) and send its
 question to the backup lead: ENG-LURE-d did, 11-28. The session that created the member is the lead; '@parent' always reaches it.
+
+## A box's late counts never land on its successor's branch (11-28, ENG-FLAG-b/c)
+A box whose gates finish past its line (allowed) sends their counts to '@parent' and pushes them ONLY to `<its branch>-late`, never to
+the branch its successor took: on 11-28 box b's late push and box c's first push collided on t-eng-flag-b (c's was rejected and rebuilt).
+Every packet's BOX line says it; the successor reads `<branch>-late` if it exists.
