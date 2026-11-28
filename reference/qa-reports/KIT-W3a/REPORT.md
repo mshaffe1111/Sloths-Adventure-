@@ -45,8 +45,11 @@ THE LEAD'S RULINGS ON R1 (box m, received at 4:26 PM ET): (1) KIT NOW: put 3-1.m
  spreads W3_DOWN_TOWER: it does). If it is the slot count, the kit fix is a second 'still' teach brick (box 7's recommendation: a dark
  shelf walk, content 'ground', no drop under it, lines-3-1.md:15) or the cap; either is the LEAD's call before it is built (send it).
 NEXT, in order: A. rulings (1) and (3) above, each with its test and plant, then R1 on the real row (flags stay red until the engine lane). B. merge R-165.603 by hash when sent,
-then darkboxes + darkcover (box l's A). C. 604 (a) then (b) by hash, thorns (box l's B). D. R3-R7 (steps 6-10 of the packet). DARKBOTS
-DARKBOTSLINE
+then darkboxes + darkcover (box l's A). C. 604 (a) then (b) by hash, thorns (box l's B). D. R3-R7 (steps 6-10 of the packet). DARKBOTS' 13 ATTRIBUTED (each file run ALONE on each parent): merge b136926d7 20 pass / 13 fail; kit base 842bfa2f7 20 / 13 (12
+     of the 13 the same tests: 3 7 8 10 12 14 15 16 22 24 25 26; base 17 where the merge has 18); engine side e55091bca 33 / 0. So the
+     13 are the KIT's, inherited, NOT the merge's: the kit's dark draft and roll pins (box l's fixtures). Next: read each one's failing
+     assert (rule 28) after R-165.603 lands; a pinned roll/x is a fixture (law 22: never re-pinned to pass). boxm/darkBots-*.txt.
+     w3.test's 2 reds (5 every roll clean, 6 the last flag within 2000 px) are on base 842bfa2f7 too: the same flags verdicts (engine lane).
 NOT DONE in box m (no landed hash yet, or behind R1): steps 4-10. No run left in the background at hand-over (D59).
 POLISH CHECK: no stills shot in box m (the stage stills, rule 29, wait on a GREEN R1 and the dark/thorn landings). Nothing judged, nothing
      passed by label.
