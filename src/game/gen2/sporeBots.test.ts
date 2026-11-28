@@ -6,7 +6,7 @@
  * down; roll 1's 195 px drop at 613 has a piece 65 px under it that a running drop lands on, roll 3's 217 px one a shelf a run carries
  * past). That shelf is given a spore puff by the
  * brick's own builders (gen2/spore.ts sporeZoneOn, and the
- * light gen2/dark.ts glowZone hangs for a puff: puffLight), in place of its glowworm, on 3-1's beat (zones.ts SPORE: 6.4 s, warn 1.0,
+ * light gen2/dark.ts glowBox hangs for a puff: puffLight), in place of its glowworm, on 3-1's beat (zones.ts SPORE: 6.4 s, warn 1.0,
  * active 2.2), so the landing is lit only over the puff's warning and cloud (3.2 s of 6.4).
  *   - the bot, put 30 px from the rim with the puff dark, stands until the light has been lit DARK_AHEAD, drops, and lands in light (GREEN);
  *   - flown from a stand 30 px from the rim at 128 points of the cycle, a press that sees the landing lit lands in light 38-42% of it

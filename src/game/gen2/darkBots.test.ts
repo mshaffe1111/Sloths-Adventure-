@@ -291,27 +291,32 @@ test("the way on straight under a run that ends at a side wall: on Normal roll 1
  *  past it to 253-605 (y 7185), the drop's first point at x 362. The engine stands him to STAND_SIDE past the end, his middle at
  *  363-366 over that point: read as straight under him (downEnd's 0), the steer dropped and he was turned back, and 4 px on it named
  *  the end again: to and fro at the lip 22 s (c16), 20 s to a rescue (c13). A point past an end of his wood is off that end (lipEnd) */
-async function lip15(noLipEnd: boolean) {
+async function lip15(noLipEnd: boolean, stood = false) {
   if (readied !== DRAFT) readyDraft(DRAFT);
   const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
   const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
-  let atLip = 0;
-  const r = firstTimer(DRAFT, 15, { ...CAST_BOTS.expert.normal!, noLipEnd }, { cap: 125, onFrame(sim) {
+  let atLip = 0, put = !stood;
+  const r = firstTimer(DRAFT, 15, { ...CAST_BOTS.expert.normal!, noLipEnd }, { cap: stood ? 40 : 125, onFrame(sim) {
     const p = sim.p;
-    if (p.grounded && Math.abs(p.y - 7063) <= 4 && p.x >= 355 && p.x <= 380) atLip += 1 / 30;
+    // (R-165.603: stood where his own walk meets 367-719 (x 602, facing the lip, as on f6c18672 at 96.5 s), so the lip is played
+    //  however the dark above was laid: one dark over touching bricks shifts the walk there, and the plant then never meets the lip)
+    if (!put && sim.e.gameTime > 0.5) { put = true; sim.stand(602, 7063); p.facing = -1; p.vx = 0; }
+    if (put && p.grounded && Math.abs(p.y - 7063) <= 4 && p.x >= 355 && p.x <= 380) atLip += 1 / 30;
   } });
   return { r, atLip };
 }
 
 test("at the lip over the way on's first point, he steps off that end: on Normal roll 15 the expert stands at most 3 s at 367's lip and never stalls there (GREEN; planted: noLipEnd)", () => onDarkToy(async () => {
-  const { r, atLip } = await lip15(false);
-  assert.ok(atLip > 0, `he came to the lip (${atLip.toFixed(1)} s there)`);
-  assert.ok(atLip <= 3, `he stepped off the lip (${atLip.toFixed(1)} s there)`);
-  assert.ok(!r.stuck.some((s) => Math.abs(s.y - 7063) <= 4 && s.x >= 355 && s.x <= 380), `no stall at the lip (${JSON.stringify(r.stuck)})`);
+  for (const stood of [false, true]) {
+    const { r, atLip } = await lip15(false, stood);
+    assert.ok(atLip > 0, `${stood ? 'stood' : 'walked'}: he came to the lip (${atLip.toFixed(1)} s there)`);
+    assert.ok(atLip <= 3, `${stood ? 'stood' : 'walked'}: he stepped off the lip (${atLip.toFixed(1)} s there)`);
+    assert.ok(!r.stuck.some((s) => Math.abs(s.y - 7063) <= 4 && s.x >= 355 && s.x <= 380), `${stood ? 'stood' : 'walked'}: no stall at the lip (${JSON.stringify(r.stuck)})`);
+  }
 }));
 
 test("the lip read as straight under him (noLipEnd, the plant): the expert goes to and fro at 367's lip on Normal roll 15 (RED)", () => onDarkToy(async () => {
-  const { atLip } = await lip15(true);
+  const { atLip } = await lip15(true, true);
   assert.ok(atLip >= 8, `to and fro at the lip (${atLip.toFixed(1)} s there)`);
 }));
 
@@ -328,18 +333,30 @@ async function ahead26(noLandAhead: boolean) {
   if (readied !== DRAFT) readyDraft(DRAFT);
   const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
   const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
-  return firstTimer(DRAFT, 26, { ...CAST_BOTS.middle.normal!, noLandAhead }, { cap: 30 });
+  // (R-165.603: the trunk at x 244 climbed back up from the way's floor (y 1599) is counted, a climb's start, his own words for the
+  //  plant; the stuck lines' 'fell back down' needs the rescue, which one dark over touching bricks puts past the cap: piece 5's
+  //  landing, a brick seam's false cave mouth before, now sleeps and he waits 3.5 s for its light)
+  let climbs = 0, onFloor = false, was = false;
+  const r = firstTimer(DRAFT, 26, { ...CAST_BOTS.middle.normal!, noLandAhead }, { cap: 30, onFrame(sim) {
+    const p = sim.p;
+    if (p.grounded && Math.abs(p.y - 1599) <= 4) onFloor = true;
+    const on = !!p.climbing && Math.abs(p.x - 244) <= 12 && p.y > 1188 && p.y < 1599;
+    if (on && !was && onFloor) climbs++;
+    was = on;
+  } });
+  return Object.assign(r, { climbs });
 }
 
 test("landed ahead on the way's own floor: on Normal roll 26 the middle walks on from where he came down, never back up the trunk (GREEN; planted: noLandAhead)", async () => {
   const r = await ahead26(false);
   assert.ok(!r.stuck.some((s) => /on a trunk|fell back down/.test(s.what)), `no climb back up and fall again (${JSON.stringify(r.stuck.map((s) => s.what))})`);
   assert.equal(r.rescues, 0, `no rescue in his first 30 s (${r.rescues})`);
+  assert.equal(r.climbs, 0, `never back up the trunk from the floor (${r.climbs})`);
 });
 
-test("followed by the point over his head (noLandAhead, the plant): the middle climbs roll 26's trunk back up and falls again until rescued (RED)", () => onDarkToy(async () => {
+test("followed by the point over his head (noLandAhead, the plant): the middle climbs roll 26's trunk back up from the way's floor and falls again, twice or more (RED)", () => onDarkToy(async () => {
   const r = await ahead26(true);
-  assert.ok(r.stuck.some((s) => /fell back down/.test(s.what)), `fell back down again and again (${JSON.stringify(r.stuck.map((s) => s.what))})`);
+  assert.ok(r.climbs >= 2, `climbed the trunk back up from the floor ${r.climbs} times (${JSON.stringify(r.stuck.map((s) => s.what))})`);
 }));
 
 /** (ENG-DARK box 12) the turn-room stop, hand-built: on the final lay no bot's own run (middle Normal, rolls 1-40) stops facing away at a
