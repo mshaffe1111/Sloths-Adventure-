@@ -4,12 +4,9 @@ Boxes 1-3: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md` (out of 
 ## EXACT NEXT STEP (box 5 starts here)
 `git fetch origin t-eng-lure-wip-d t-eng-w3 && git checkout -B t-eng-lure-wip-d origin/t-eng-lure-wip-d`; `npm ci --legacy-peer-deps`
 (background). ReadNotifications FIRST. Reply to the lead at session_id '@parent' only (the lead's ruling, box 4).
-1. THE LOCKS (lead's ruling: both run in box 4): candidate = c79f6f098 (`cand.json`), base = t-eng-w3 4f49571e0 (`base.json`), both
-   `--layouts 16`, frozen worktrees. If they are committed under reference/qa-reports/ENG-LURE/, key-set diff them (every key in one
-   and not the other, then every part that differs per key); if not, they are UNRUN (D59): re-run both in the background (7200000).
-   HEAD merges t-eng-w3 44e0bbbdb by hash (9a8c9c2de, no conflicts; tsc 0): 4f49571e0..44e0bbbdb and c79f6f098..HEAD change only
-   tests under src (darkBots, lureBots), so both locks hold for the frozen head. darkBots + lureBots on the merge: box 4's last message. Trace every moved row
-   (rule 28); castBots against MAIN on any SHIPPED stage that moves (D170, D132), its classes to the lead before the freeze.
+1. THE LOCKS: DONE (below): 0 moved, so no castBots and no seed list. HEAD merges t-eng-w3 44e0bbbdb by hash (9a8c9c2de, no conflicts,
+   tsc 0); 4f49571e0..44e0bbbdb and c79f6f098..HEAD change only tests under src, so both locks hold for the head. Read darkBots +
+   lureBots on the merge from box 4's last message; if absent, UNRUN: re-run them first. Then freeze, the lead's 6 shards, the gates.
 2. baitAndClimb (NOT started): the spec is 3-3.md's beat that names it (not on this branch: find it with `git log --all --oneline --
    '*3-3.md'`). It needs a second toy section in lureHarness.ts: the ocelot's round under a climb (a vine), the stone off the round's far
    end. Skill in firsttimer.ts ringPlan's family: ring, then up the climb while the called animal is drawn (s.drawn) off its round.
@@ -33,7 +30,8 @@ Boxes 1-3: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md` (out of 
 - EASY (lead's ruling): callRun reads the toy off the Easy build (13695; Normal 13749). Child Easy traced: a hop carried him over the
   stone (airborne 13342-13789), so a stone up to 200 px behind stays his goal. Easy 5/5 clear (child, kid, adult, expert ring; middle
   clears unrung); PLANT off: 0/5 ring. lureBots 4/4, tsc 0.
-- Locks: candidate c79f6f098 DONE 1:19-1:31 PM ET, 3264 builds of 102 stages, 0 errors (lock-cand-c79f6f098.json). Base: below.
+- LOCKS: base 4f49571e0 (1:30-1:43 PM ET) and candidate c79f6f098 (1:19-1:31 PM ET), 3264 builds of 102 stages each, 0 errors: key sets
+  equal, 0 stages moved, the files BYTE-IDENTICAL (keydiff.mjs; it names a planted 3-3 change). The drafts' purge count shows in w3Level.
 ## Polish check
 - No stills this box (ruling 5 not reached): the call has not been looked at on a phone. NOT done, named.
 
