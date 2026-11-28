@@ -302,8 +302,11 @@ export function towerDescents(platforms: readonly Platform[], floorY: number, wi
       if (x === null) continue;
       if (platforms.some((q) => q !== p && q.type !== 'fragile' && x >= q.x && x <= q.x + q.width && q.y <= p.y + 1 && q.y + q.height > p.y)) continue;
       const land = catchUnder(platforms, x, p.y, 100000);
-      // (`hurt`: the catch is a hurt piece, a hollow's floor or a hurt shelf (R-165.604 (b)): verdicts.ts mustTakeVerdicts refuses it)
-      if (land !== undefined) out.push({ x, end, y0: p.y, y1: land, ...(platforms.some((q) => q.pit === 'hurt' && q.y === land && x >= q.x && x <= q.x + q.width) ? { hurt: true as const } : {}) });
+      // (`hurt`, R-165.604 (b): the catch is a hurt piece and the piece he steps off does not end at its edge. Off a hollow's own lip (its
+      // end is the bed's edge, the gap over it) the drop's record judges the fall; anything else coming down onto a hurt piece is refused,
+      // verdicts.ts mustTakeVerdicts)
+      const bed = land === undefined ? undefined : platforms.find((q) => q.pit === 'hurt' && q.y === land && x >= q.x && x <= q.x + q.width);
+      if (land !== undefined) out.push({ x, end, y0: p.y, y1: land, ...(bed && Math.abs(end - bed.x) > 2 && Math.abs(end - bed.x - bed.width) > 2 ? { hurt: true as const } : {}) });
     }
   }
   return out;
