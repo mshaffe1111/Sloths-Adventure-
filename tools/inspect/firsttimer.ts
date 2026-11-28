@@ -3928,7 +3928,8 @@ export class FirstTimerRun {
     type M = { cleared: boolean; def: PredatorDef; s: PredatorState & { drawn?: boolean; minX?: number; maxX?: number } };
     const c = this.e.cast as unknown as { lures?: readonly LurePost[]; members: M[] } | null;
     if (!c || !c.lures?.length) return null;
-    const p = this.sim.p, t = this.t, mid = p.x + p.width / 2, feet = p.y + p.height;
+    // (his feet: p.y is where he stands, read off the toy: on a bank at y 443 he stands at p.y 443)
+    const p = this.sim.p, t = this.t, mid = p.x + p.width / 2, feet = p.y;
     const now = (this.e as unknown as { gameTime: number }).gameTime;
     const zones = (this.sim.stage as { zones?: [] }).zones ?? [];
     if (this.bait) {
@@ -3967,9 +3968,14 @@ export class FirstTimerRun {
     const post = c.lures.find((l) => (m.def.fears ?? []).includes(l.fear as never) && Math.abs(l.y - below.y) < 40)!;
     // (back from the edge a step while he waits: he goes when it is at rest in hearing of his landing and the patch begins to glow)
     const z = zoneEffect(zones, 'spore', post.x, post.y - 10, now).zone ?? (zones as Array<{ kind: string; x0: number; x1: number }>).find((q) => q.kind === 'spore' && q.x0 <= post.x && post.x <= q.x1) ?? null;
-    const glow = z ? zoneState(z as never, now) : null;
-    const hears = m.s.phase === 'rest' && Math.abs(m.s.x - landX) <= n.r - 40;
-    const go = !!glow && glow.phase === 'warn' && glow.u <= 0.35 && hears;
+    // (read for the moment he will land: the walk off the edge and a 400 px fall, ~0.85 s: the patch glowing and its cloud about to come
+    //  in or in with a second left, and the animal at rest within his landing's reach less the ground it covers meanwhile)
+    const lead = 0.6 + Math.max(0, toEdge) / 150;
+    const at = z ? zoneState(z as never, now + lead) : null;
+    const zz = z as unknown as { active: number } | null;
+    const glow = !!at && !!zz && ((at.phase === 'warn' && at.untilActive <= 0.5) || (at.phase === 'active' && (1 - at.u) * zz.active >= 1.0));
+    const hears = m.s.phase === 'rest' && Math.abs(m.s.x - landX) <= n.r - 60;
+    const go = glow && hears;
     if (go) {
       this.bait = { from: t, root, m: mi, groundY: below.y };
       return fdir > 0 ? { right: true } : { left: true };

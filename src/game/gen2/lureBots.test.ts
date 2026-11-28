@@ -168,7 +168,7 @@ function baitRun(who: FirstTimer) {
 }
 const bfmt = (q: ReturnType<typeof baitRun>) => `landed ${q.landedAt.toFixed(2)} cleared ${q.clearedAt.toFixed(2)} by '${q.by}' passed ${q.passedAt.toFixed(2)} hits ${q.hits}`;
 for (const [name, set] of [['Normal', TIERS], ['Easy', EASY]] as const) {
-  test(`BAIT AND CLIMB, every tier on ${name}: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT skill off -> none is baited`, () => {
+  test(`BAIT AND CLIMB, every tier on ${name}: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT skill off -> not every tier clears`, () => {
     assert.deepEqual(set.map(([n, w]) => [n, baitRun(w)] as const).filter(([, q]) => !q.clear).map(([n, q]) => `${n}: ${bfmt(q)}`), []);
     const was = SKILLS.baitAndClimb;
     SKILLS.baitAndClimb = false;
