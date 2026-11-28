@@ -294,15 +294,16 @@ export function offEnd(end: number, dir: -1 | 1, width: number, hang = HANG.off)
 /** every walk-off fall line off a standable piece's end (an end at a wall is no end, offEnd; a neighbour he walks onto is no fall), with
  *  the piece's end, the top he steps off and the first catch under it: the descents he may be asked to come down by (verdicts.ts
  *  mustTakeVerdicts reads them; a down tower's storeys are left by these) */
-export function towerDescents(platforms: readonly Platform[], floorY: number, width: number): Array<{ x: number; end: number; y0: number; y1: number }> {
-  const out: Array<{ x: number; end: number; y0: number; y1: number }> = [];
+export function towerDescents(platforms: readonly Platform[], floorY: number, width: number): Array<{ x: number; end: number; y0: number; y1: number; hurt?: true }> {
+  const out: Array<{ x: number; end: number; y0: number; y1: number; hurt?: true }> = [];
   for (const p of platforms) {
     if (p.type !== 'solid' || p.pit === 'hurt' || p.y >= floorY - 1) continue;
     for (const [end, x] of [[p.x, offEnd(p.x, -1, width, HANG.fall)], [p.x + p.width, offEnd(p.x + p.width, 1, width, HANG.fall)]] as const) {
       if (x === null) continue;
       if (platforms.some((q) => q !== p && q.type !== 'fragile' && x >= q.x && x <= q.x + q.width && q.y <= p.y + 1 && q.y + q.height > p.y)) continue;
       const land = catchUnder(platforms, x, p.y, 100000);
-      if (land !== undefined) out.push({ x, end, y0: p.y, y1: land });
+      // (`hurt`: the catch is a hurt piece, a hollow's floor or a hurt shelf (R-165.604 (b)): verdicts.ts mustTakeVerdicts refuses it)
+      if (land !== undefined) out.push({ x, end, y0: p.y, y1: land, ...(platforms.some((q) => q.pit === 'hurt' && q.y === land && x >= q.x && x <= q.x + q.width) ? { hurt: true as const } : {}) });
     }
   }
   return out;

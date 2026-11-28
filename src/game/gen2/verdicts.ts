@@ -175,7 +175,7 @@ export interface Judged11 extends JudgedStage {
   routeGaps: ReadonlyArray<readonly [number, number]>;
   /** each walk-off fall line he may be asked to come down by (a down tower's storey ends, tower.ts towerDescents): x, the top he steps
    *  off (y0) and the first catch under it (y1) */
-  descents?: ReadonlyArray<{ x: number; end: number; y0: number; y1: number }>;
+  descents?: ReadonlyArray<{ x: number; end: number; y0: number; y1: number; hurt?: true }>;
 }
 
 /**
@@ -193,6 +193,12 @@ export function mustTakeVerdicts(st: Pick<Judged11, 'setting' | 'drops' | 'desce
     // (a lip's end is at the hollow's edge: stepping off it is the gap itself)
     const f = (st.descents ?? []).find((q) => q.x > d.x0 && q.x < d.x1 && q.y0 < d.lipY - 2 && q.y1 > d.lipY + 2 && Math.abs(q.end - d.x0) > 2 && Math.abs(q.end - d.x1) > 2);
     if (f) out.push({ name: 'drop.hurt-must-take', setting: st.setting, at: { x0: R(d.x0), x1: R(d.x1) }, line: `the ${d.ends.kind === 'heart' ? 'hurt' : 'soft'} floor at x ${R(d.x0)}..${R(d.x1)} lies under the descent at x ${R(f.x)} off y ${R(f.y0)}: coming down ${d.ends.kind === 'heart' ? 'costs a heart' : 'sets him back on the shelf he walked off, a loop'}` });
+  }
+  // (a HURT SHELF, R-165.604 (b): a hurt piece first under a descent that no drop's record judges (no gap over it: a shelf's top is its bed).
+  // The same ruling as a hollow's: coming down a storey is the route, so a descent onto it costs a heart (Easy: sets him back, forever))
+  for (const q of st.descents ?? []) {
+    if (!q.hurt || (st.drops as readonly Drop[]).some((d) => q.x > d.x0 - 2 && q.x < d.x1 + 2)) continue;
+    out.push({ name: 'drop.hurt-must-take', setting: st.setting, at: { x0: R(q.x), x1: R(q.x) }, line: `the hurt shelf at y ${R(q.y1)} lies under the descent at x ${R(q.x)} off y ${R(q.y0)}: coming down onto it ${st.setting === 'easy' ? 'sets him back on the storey he walked off, every time' : 'costs a heart'}` });
   }
   return out;
 }
