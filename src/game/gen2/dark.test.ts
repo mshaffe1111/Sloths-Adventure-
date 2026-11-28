@@ -11,6 +11,8 @@
  */
 import '../headlessDom.ts';
 import { readied, readyDraft } from '../../../tools/engine/draft.ts';
+// (the dark's toy row: World 3's manifest frozen, so a test that pins a roll, an x or a y keeps it while 3-1's build grows; darkHarness.ts)
+import { onDarkToy } from './darkHarness.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from '../realPlay.ts';
@@ -39,7 +41,7 @@ function mouthLights(st: { platforms: readonly Platform[]; zones?: readonly Zone
   return new Set(darkRims({ platforms: st.platforms, zones: [z] }).filter((r) => r.light && mouth.has(r.piece)).map((r) => r.light!));
 }
 
-test("the brick on a real World 3 row, EVERY roll (1-40, both settings): 3-1's drops lie in the dark; every light inside the dark sleeps, EXCEPT the landings you reach from outside it: the cave mouth is lit; and the verdicts hold: darkGaps, darkFlags, darkLandings", () => {
+test("the brick on a real World 3 row, EVERY roll (1-40, both settings): 3-1's drops lie in the dark; every light inside the dark sleeps, EXCEPT the landings you reach from outside it: the cave mouth is lit; and the verdicts hold: darkGaps, darkFlags, darkLandings", () => onDarkToy(() => {
   ready();
   for (let seed = 1; seed <= 40; seed++) for (const d of ['normal', 'easy'] as const) {
     setLayoutVariant(seed);
@@ -63,7 +65,7 @@ test("the brick on a real World 3 row, EVERY roll (1-40, both settings): 3-1's d
     assert.deepEqual(darkFlags(st), [], `seed ${seed} ${d}`);
     assert.deepEqual(darkLandings(st, d), [], `seed ${seed} ${d}`);
   }
-});
+}));
 
 test("the lay leaves every other stage as it was: a stage with no glowworm dark (World 1's, World 6's firefly dark) builds with no glowworm counter in its gen2 extras (lockall moved 37 stages' proto.gen2 when glowFlags wrote it everywhere)", () => {
   for (const id of ['1-1', '6-1']) for (const seed of [1, 2]) {
@@ -117,7 +119,7 @@ function deepDrop(drop: number, shift: (r: DarkRim) => number, floor: number | n
 }
 const named = (r: { x: number; y: number }) => `the rim at x ${r.x}, y ${Math.round(r.y)} `;
 
-test("ruling A: the glowworms' dark is the grotto's air: 3-1's first draft roll builds with its flags standing in it (the fireflies' dark keeps the rule)", () => {
+test("ruling A: the glowworms' dark is the grotto's air: 3-1's first draft roll builds with its flags standing in it (the fireflies' dark keeps the rule)", () => onDarkToy(() => {
   const st = built(1);
   const glow = (st.zones ?? []).filter((z) => z.kind === 'dark' && !keepsClear(z));
   assert.ok(glow.length, 'a glowworm dark');
@@ -126,7 +128,7 @@ test("ruling A: the glowworms' dark is the grotto's air: 3-1's first draft roll 
   // (the fireflies' dark, Worlds 6 and 8, keeps 'nothing stands inside')
   assert.equal(keepsClear({ kind: 'dark', lights: [{ x: 0, y: 0, r: 190 }] }), true);
   assert.equal(keepsClear({ kind: 'dark', lights: [{ x: 0, y: 0, r: 190, sleep: true, id: 1 }] }), false);
-});
+}));
 
 test("darkFlags: a flag in the glowworms' dark with no glow lit within 1 s of standing at it: RED (its glowworms taken away); the roll as laid: GREEN", () => {
   const st = built(1);
@@ -175,6 +177,30 @@ test('the wake reaches below, bounded: a stop at a real rim wakes the light over
     const l = all.find((q) => q.id === id)!;
     assert.ok(glowReaches(l, r.p.x, r.p.y, rim.dir), `light ${id} at y ${l.y} woke from feet ${Math.round(r.p.y)}`);
   }
+});
+
+// R-165.598 (ENG-SLIDE box 2's middle Normal 30 on 3-1's draft: a jump past a sleeping rim came down on lower ground 98 px from an
+// always-lit light, and the watch named it "landing dark" by the rim's own drop landing, which he never went to): a crossing is lit if
+// the light he actually comes down in is lit; one he comes down in the dark is still named. A hand-built toy: its own pieces and lights.
+test("RimWatch: a jump past a dark rim is judged by the light he comes down in (R-165.598); down in the dark it is still named", () => {
+  const piece = { id: 1, x: 400, y: 1000, width: 200, height: 20 } as unknown as Platform;
+  const onto = { id: 2, x: 620, y: 1200, width: 200, height: 20 } as unknown as Platform;
+  const asleep = { id: 1, x: 660, y: 1150, r: 190, sleep: true };
+  const always = { id: 2, x: 900, y: 1040, r: 190 };
+  const later = { id: 3, x: 900, y: 1040, r: 190, sleep: true };
+  const rim = { piece, dir: 1, x: 600, y: 1000, land: { x: 660, y: 1200 }, light: asleep, onto, drop: true } as unknown as DarkRim;
+  // (a running jump off the rim, over it 40 px up, then down past it onto lower ground at x 880, y 1100: 63 px from the lights at 900, 1040)
+  const path = [{ x: 560, y: 1000, g: true }, { x: 590, y: 1000, g: true }, { x: 620, y: 960, g: false }, { x: 700, y: 990, g: false }, { x: 800, y: 1010, g: false }, { x: 860, y: 1080, g: false }, { x: 880, y: 1100, g: true }];
+  const run = (lights: readonly { id: number; x: number; y: number; r: number; sleep?: boolean }[], woke: (l: { id?: number }) => number | undefined) => {
+    const watch = new RimWatch([rim], lights as never);
+    path.forEach((f, i) => watch.step(10 + i / 30, { x: f.x, y: f.y, grounded: f.g }, woke as never));
+    return litAhead(watch.crossings, 'normal');
+  };
+  assert.deepEqual(run([asleep, always], () => undefined), [], 'down inside an always-lit light: lit');
+  assert.equal(run([asleep], () => undefined).length, 1, 'down where no light reaches: named');
+  assert.equal(run([asleep, later], () => undefined).length, 1, 'down in a light still asleep: named');
+  assert.equal(run([asleep, later], (l) => (l.id === 3 ? 10.1 : undefined)).length, 1, 'its light woke after he went over: named');
+  assert.deepEqual(run([asleep, later], (l) => (l.id === 3 ? 8 : undefined)), [], 'its light lit 2 s before he went: lit');
 });
 
 /** stand him at the rim, wait `wait` s, then walk off it; the rim crossings his run made */
@@ -254,7 +280,7 @@ test("'every gap lit 1 s ahead' (litAhead): stood still until the landing woke a
   assert.equal(litAhead(crossings, 'easy').length, 1, 'the same wait is short of Easy\'s 1.6 s');
 });
 
-test("the cave mouth is lit (ruling (ii)): adult Easy roll 30 drops in from OUTSIDE the dark (x 175) onto a piece whose rim light is laid awake: darkLandings GREEN; that entry landing asleep: RED, the drop named", () => {
+test("the cave mouth is lit (ruling (ii)): adult Easy roll 30 drops in from OUTSIDE the dark (x 1015, R-165.603: was x 175, a seam between two touching bricks' boxes) onto a piece whose rim light is laid awake: darkLandings GREEN; that entry landing asleep: RED, the drop named", () => onDarkToy(() => {
   const st = built(30, 'easy');
   assert.deepEqual(darkLandings(st, 'easy'), []);
   const zones: Zone[] = (st.zones ?? []).map((z) => {
@@ -263,8 +289,8 @@ test("the cave mouth is lit (ruling (ii)): adult Easy roll 30 drops in from OUTS
     return { ...z, lights: z.lights.map((l) => (mouth.has(l) ? { ...l, sleep: true } : l)) };
   });
   const red = darkLandings({ ...st, zones }, 'easy');
-  assert.ok(red.some((m) => m.includes('the rim he left outside the dark: the rim at x 175, y 2190')), red.join('; ') || 'nothing named');
-});
+  assert.ok(red.some((m) => m.includes('the rim he left outside the dark: the rim at x 1015, y 580')), red.join('; ') || 'nothing named');
+}));
 
 /** (ENG-DARK box 14) the hop rim's SHAPE: on Normal rolls 1-40 (1-10 until box 18: the going-down lay left no such rim in them), a hop rim in the dark whose step-off piece (the highest under a body's
  *  width out), moved by hand along so its back end lies 13 px behind his touchdown, is a sleeping rim no other light shows: the dark
@@ -305,15 +331,15 @@ function hopStep() {
   return null;
 }
 
-test("a hop rim's step-off landing is lit (the lead's ruling A, 11-25): a SHAPE toy on a real hop rim (hopStep): its step-off piece ends 13 px behind his touchdown; the lay's second light over that touchdown lights it (darkLandings GREEN); the lay without the second lights: RED, the hop rim named", () => {
+test("a hop rim's step-off landing is lit (the lead's ruling A, 11-25): a SHAPE toy on a real hop rim (hopStep): its step-off piece ends 13 px behind his touchdown; the lay's second light over that touchdown lights it (darkLandings GREEN); the lay without the second lights: RED, the hop rim named", () => onDarkToy(() => {
   // (adult Normal roll 33's hop rim x 951, y 7644 stepping off onto 704-940 was the real row; on ENG-DOWNBOT's lay (merged, box 14) no
   //  hop rim of rolls 1-40 goes red without the second lights (probes/anchors.mts), so the toy is hand-built on a real hop rim)
   const h = hopStep();
   assert.ok(h, 'a hop rim whose step-off edge behind him no other light shows (rolls 1-40)');
   assert.deepEqual(darkLandings(h.stage, 'normal').filter((m) => m.includes(named(h.hop)) && m.includes(`onto ${named(h.back)}`)), []);
-});
+}));
 
-test("a RUN off a rim with no stop is judged where it lands (darkLandings (iii), ENG-DARK box 14): Normal roll 3 runs off x 442, y 5351 (no stop there) and comes down 36 px from the sleeping rim at x 214, y 5811; the lay wakes that light (GREEN); asleep again: RED, the running step off named", () => {
+test("a RUN off a rim with no stop is judged where it lands (darkLandings (iii), ENG-DARK box 14): Normal roll 3 runs off x 442, y 5351 (no stop there) and comes down 36 px from the sleeping rim at x 214, y 5811; the lay wakes that light (GREEN); asleep again: RED, the running step off named", () => onDarkToy(() => {
   // (the 3-1 trial merge of ENG-DOWNBOT: the adult Normal 12 ran off a ledge with no dark stop at 268 px/s, flew 92 px and landed 7 px
   //  from a sleeping rim, which he went over dark: 74 such crossings in 44 of 76 runs. darkLandings modelled only a slow step off)
   const st = built(3, 'normal');
@@ -327,7 +353,7 @@ test("a RUN off a rim with no stop is judged where it lands (darkLandings (iii),
   const zones: Zone[] = (st.zones ?? []).map((z) => (!z.lights ? z : { ...z, lights: z.lights.map((l) => (run.has(l) ? { ...l, sleep: true } : l)) }));
   const red = darkLandings({ ...st, zones }, 'normal');
   assert.ok(red.some((m) => m.includes('a running step off') && m.includes('the rim at x 442, y 5351') && m.includes('onto the rim at x 214, y 5811')), red.join('; ') || 'nothing named');
-});
+}));
 
 /** a dark rim with a sleeping light on the real row, and RimWatch fed by hand (the x40's crossing judge) */
 function watchOne(frames: ReadonlyArray<{ dx: number; dy: number; grounded: boolean }>) {
@@ -354,7 +380,7 @@ test("RimWatch: a jump UP over a rim onto higher ground is no crossing (the lead
   assert.equal(down[0].t, 10 + 2 / 30, 'counted at the pass');
 });
 
-test("a wall rim's light hangs no deeper than a stop on the rim reaches (GLOW_REACH.down): a SHAPE toy, a deep drop on a real rim (deepDrop): its light hangs within the reach and a stop wakes it (darkGaps GREEN); its light hung over the landing as before, past the reach: RED", () => {
+test("a wall rim's light hangs no deeper than a stop on the rim reaches (GLOW_REACH.down): a SHAPE toy, a deep drop on a real rim (deepDrop): its light hangs within the reach and a stop wakes it (darkGaps GREEN); its light hung over the landing as before, past the reach: RED", () => onDarkToy(() => {
   // (Normal roll 21's wall-side rim at x 24 was the real row; on ENG-DOWNBOT's lay (merged, box 14) no roll 1-40 has a drop deeper than a
   //  stop's reach (probes/anchors.mts), so the toy is hand-built: roll 1's first sleeping drop rim, its landing piece moved to 560 px under it)
   // (560 px: past the stop's reach (GLOW_REACH.down + DARK_ZONE.lightUp), the light hung at the reach still reaching the landing)
@@ -368,7 +394,7 @@ test("a wall rim's light hangs no deeper than a stop on the rim reaches (GLOW_RE
   const zones: Zone[] = stage.zones.map((z) => ({ ...z, lights: z.lights!.map((l) => (l === rim.light ? deep : l)) }));
   const red = darkGaps({ ...stage, zones });
   assert.ok(red.some((m) => m.includes(`a sleeping light no stop wakes: ${named(rim)}`)), red.join('; ') || 'nothing named');
-});
+}));
 
 test("an edge BEHIND a dark-rim drop's landing is no edge he lands toward (the lead's ruling (i)): a SHAPE toy, a deep drop on a real rim whose landing piece ends 60 px behind his touchdown (BEHIND), out of that drop's light: darkLandings GREEN; that edge judged as one he lands toward: RED (the plant)", () => {
   // (ENG-DARK box 13: no real row decides the exemption (probes/behind.mts, rolls 1-12); the lead's ruling (box 14): a hand-built SHAPE
@@ -400,13 +426,13 @@ test("an edge BEHIND a dark-rim drop's landing is no edge he lands toward (the l
  *  stop ends when its own landing's light is lit, and he runs off from it like any other run. Skipped, the child on Normal 22 stood
  *  63 px from piece 106's left end (699, 5658) until its landing's light woke, ran off at 268 px/s and touched down on 590-811 at its
  *  sleeping left rim (8 such went over in the x40 on a5e15a74d). Planted: runOffs skips an edge whose own rim's light sleeps. */
-test("a RUN off an edge with its OWN dark stop is judged too: Normal roll 22's run off piece 106's left end (699, 5658) is a rim to stop at for the rim it meets (GREEN; planted: such an edge skipped)", () => {
+test("a RUN off an edge with its OWN dark stop is judged too: Normal roll 22's run off piece 106's left end (699, 5658) is a rim to stop at for the rim it meets (GREEN; planted: such an edge skipped)", () => onDarkToy(() => {
   const st = built(22);
   assert.ok(darkRims(st).some((r) => r.x === 699 && Math.round(r.y) === 5658 && r.dir === -1 && r.light?.sleep), 'the edge has a dark stop of its own (its rim, light asleep)');
   const ro = runOffRims(st, 'normal').filter((r) => r.x === 699 && r.y === 5658 && r.dir === -1);
   assert.equal(ro.length, 1, `its run off is judged: a stop for the sleeping rim it meets (${JSON.stringify(runOffRims(st, 'normal').map((r) => [r.x, r.y, r.dir]))})`);
   assert.ok(ro[0].land.y > 5658 && ro[0].light !== darkRims(st).find((r) => r.x === 699 && Math.round(r.y) === 5658)!.light, 'it waits for the light of the rim the run meets, not its own');
-});
+}));
 
 /** a put-back across a rim (ENG-DARK box 22, the lead's ruling: a measurement fix, a teleport is no crossing): expert Normal 25 of c15's
  *  3-1 x40 stood on 648-885 at x 800 (stuck 'in a dip 281 px deep'); the rescue put him 261 px under it at x 218 and the next frame,
@@ -433,4 +459,40 @@ test("RimWatch without the put-back (the old watch): the same put across the rim
   const c = putAcross(false);
   assert.equal(c.length, 1, 'the old watch counted the put-back as a crossing');
   assert.deepEqual(litAhead(c, 'normal').length, 1, "'lit 1 s ahead' named it");
+});
+
+/** R-165.603 (the lead, ENG-DARKW box 3): a descent laid as BRICKS, each section with its own darkEnds, so its dark comes in boxes that
+ *  touch or overlap. Hand-built: an entry floor in the light, then three pieces stepping down (each starts under the one above's end,
+ *  so a step off lands on it), the first in brick 1's box, the other two in brick 2's; the boxes touch at brick 1's far end (`touch`)
+ *  or stand 10 px apart; both laid by the brick's own emitters (DARK_EMIT) on ONE sink, in order */
+function bricks(touch: boolean) {
+  const piece = (id: number, x: number, y: number, width: number) => ({ id, x, y, width, height: 40, type: 'solid' }) as unknown as Platform;
+  const entry = piece(1, 0, 1000, 400), p1 = piece(2, 360, 1100, 400), p2 = piece(3, 740, 1250, 400), p3 = piece(4, 1120, 1400, 420);
+  const out = { platforms: [entry, p1, p2, p3], zones: [] as Zone[], extras: {}, enemies: [], collectibles: [], proto: {} } as unknown as StageSink;
+  const at = (x: number, y: number) => ({ x, y }) as never;
+  DARK_EMIT.darkFrom(at(420, 1100), undefined as never, out);
+  DARK_EMIT.darkToGlow(at(touch ? 790 : 780, 1100), undefined as never, out);
+  DARK_EMIT.darkFrom(at(touch ? 790 : 800, 1250), undefined as never, out);
+  DARK_EMIT.darkToGlow(at(1560, 1400), undefined as never, out);
+  const darks = out.zones.filter((z) => z.kind === 'dark');
+  const lights = darks.flatMap((z) => z.lights ?? []);
+  const over = (q: Platform) => lights.filter((l) => l.x >= q.x && l.x <= q.x + q.width);
+  // (the mouth: the step off the entry floor lands on p1, so the light over p1's step-off landing (on p2) is lit; deep: the light over
+  //  p3, where a step off p2's far rim comes down, inside the descent: a stop on p2 wakes it)
+  return { darks, mouth: over(p2), deep: over(p3) };
+}
+
+test("a dark laid in touching bricks is ONE dark: only the true cave mouth is lit; the landing past the second brick's first piece sleeps until a stop wakes it, and the one zone covers both bricks (R-165.603, RED on f6c18672)", () => {
+  const { darks, mouth, deep } = bricks(true);
+  assert.ok(mouth.length >= 1 && mouth.every((l) => !l.sleep), `the cave mouth is lit (${JSON.stringify(mouth)})`);
+  assert.ok(deep.length >= 1, 'a light over the deepest landing');
+  assert.ok(deep.every((l) => l.sleep), `the deep landing's light sleeps: the second brick is no cave mouth (${JSON.stringify(deep)})`);
+  assert.equal(darks.length, 1, `one dark zone for the touching bricks (${darks.map((z) => `${z.x0}-${z.x1}`).join(', ')})`);
+  assert.ok(darks[0].x0 <= 420 && darks[0].x1 >= 1560, `the zone covers both bricks (${darks[0].x0}-${darks[0].x1})`);
+});
+
+test("bricks apart stay two darks (the control): 10 px of light between them, the second brick's first piece is reached from outside it, its own cave mouth, lit (GREEN on f6c18672)", () => {
+  const { darks, mouth, deep } = bricks(false);
+  assert.equal(darks.length, 2, 'two darks');
+  assert.ok(mouth.every((l) => !l.sleep) && deep.length >= 1 && deep.every((l) => !l.sleep), `both mouths lit (${JSON.stringify({ mouth, deep })})`);
 });

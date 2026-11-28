@@ -1,0 +1,7 @@
+ok 1 - one line for one lesson: zoneLineWaits holds a zone's fallback while the stage's own teach of the same thing is still to come
+ok 2 - one line for one lesson: the dark's fallback waits while the stage's own teach of the dark ahead is unshown, so only the teach is said
+# pass 2
+# fail 0
+ok 1 - the retired "listen" hints: the hand-built 3-1 and 3-2 say no "Stand still and listen" line, and keep their other hints
+# pass 1
+# fail 0

@@ -83,7 +83,7 @@ import { bucketAngle } from '../../src/game/wheel.ts';
 import { WHEEL_FLOWN } from '../../src/game/gen2/wheelFlights.data.ts';
 import { flownKey } from '../../src/game/gen2/wheelLay.ts';
 import { DARK_AHEAD, darkRims, litAhead, RimWatch, rimAir, runOffRims, type DarkRim, type RimCrossing } from '../../src/game/gen2/dark.ts';
-import { clockLitAt, clockLitLeft, litRing } from '../../src/game/zones.ts';
+import { clockLitAt, clockLitLeft, litRing, type Zone } from '../../src/game/zones.ts';
 import { ropeSpeed } from '../../src/game/rope.ts';
 
 /** how far ahead along a roof root a creeping first-timer looks for a watched glowworm ring (px): he stops just short of its edge, in the dark
@@ -5076,7 +5076,9 @@ export class FirstTimerRun {
   private watchRims() {
     if (this.rimWatch === undefined) {
       const rims = darkRims(this.sim.stage as Parameters<typeof darkRims>[0]);
-      this.rimWatch = rims.length ? new RimWatch(rims) : null;
+      // (the dark's lights: a crossing is lit if the light he comes down in is lit, R-165.598)
+      const lights = ((this.sim.stage as { zones?: readonly Zone[] }).zones ?? []).filter((z) => z.kind === 'dark').flatMap((z) => z.lights ?? []);
+      this.rimWatch = rims.length ? new RimWatch(rims, lights) : null;
     }
     if (!this.rimWatch) return;
     const e = this.e as unknown as { gameTime: number; glowWake: Map<number, number> };

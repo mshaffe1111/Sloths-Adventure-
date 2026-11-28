@@ -1,7 +1,7 @@
 /**
  * gen2/spore — World 3's spore puff as one gen2 zone brick (ENG-SPORE, R-165.449): a section's SectionZone 'spore' on a piece lays
  * zones.ts's spore cloud over it, on zones.ts SPORE's beat (the recipe is data there; 3-1: 6.4 s, warn 1.0, active 2.2), its mushroom
- * at the piece's middle. In a glowworms' dark (gen2/dark.ts glowZone) the puff is the light of the shelf it stands on: a clocked light
+ * at the piece's middle. In a glowworms' dark (gen2/dark.ts glowBox) the puff is the light of the shelf it stands on: a clocked light
  * (ADR-004) that glows over the puff's warning and its cloud, so a drop onto the shelf is made on its light.
  * No stage, seed or x lives here: every fact is the laid piece's.
  */
