@@ -1,16 +1,21 @@
 # ENG-SLIDE (R-165.580): the slide-off over a dark own-light rim
 
-## EXACT NEXT STEP (stamped Sat 11-28 12:50 PM ET by `TZ=America/New_York date`; box 1's line is 28 minutes after its 12:37 PM start)
-Box 1 landed NOTHING on t-eng-w3. On t-eng-slide (9ba461fc5, = 4f49571e0 + the toy, the plant and the bot fix): the base-vs-fix
-castBots on draft 3-1 (child + middle, both settings, seeds 1-40) and the whole darkBots / firsttimer test files were started inside
-the box; box 1 records them in this report past the line (the rows under `cast/`). The successor then:
-1. reads `cast/` (base 4f49571e0 vs fix): names every moved row (end, time, rescues, dark.unlit, dark.gaveUp); any NEW unlit, stuck or
-   rescue on the fix is traced (the air stop's back-steer can carry him back off a short piece: check that first) and fixed in the bot;
-2. the gates for a BOT-only change (`git diff --stat 4f49571e0 HEAD -- src ':!src/**/*.test.ts'` is empty: no lock needed): the 6 test
-   shards (ask the lead for tails), the CI tool line, tierBots (1-1 has no dark rims: glowWait returns before the air stop, so the
-   calibration must not move; if it does, BOTS.md's re-run);
+## EXACT NEXT STEP (stamped Sat 11-28 1:02 PM ET by `TZ=America/New_York date`; box 1's hand-over)
+Box 1 landed NOTHING on t-eng-w3. t-eng-slide = 4f49571e0 + the toy, the plant (noAirStop) and the bot fix (firsttimer.ts only; no
+engine code: `git diff --stat 4f49571e0 HEAD -- src ':!src/**/*.test.ts'` is empty, so no lock). Done in box 1: RED on both bases,
+the root traced (BOT), the fix, the plant, darkBots 33/33, firsttimer 11/11, castBots draft 3-1 base vs fix (below: no new unlit).
+Still running at the hand-over: the dark importers (dark.test, sporeBots, rootBots) on the fix; box 1 records them here if it can.
+The successor:
+1. reads the importers' result (or re-runs `npx tsx --test src/game/gen2/dark.test.ts src/game/gen2/sporeBots.test.ts
+   src/game/gen2/rootBots.test.ts`); any red there is traced first (sporeBots: a clocked light is a glow rim too, so the air stop
+   reads spore puffs);
+2. the gates: the 6 test shards (ask the lead for tails), the CI tool line, tierBots (1-1 has no lit dark, so its calibration must
+   not move; if it does, BOTS.md's re-run);
 3. lands on t-eng-w3: `git ls-remote origin t-eng-w3`; if it moved from 4f49571e0, merge it BY HASH (no force, never rebase), re-run
-   the toys, then push and check `git ls-remote` equal; message the lead with the hash.
+   the four lip/slide toys and darkBots whole, push, check `git ls-remote` equal; message the lead with the hash;
+4. (not R-165.580's bar, named for the lead) the two unlit rows castBots shows on BOTH trees, unmoved by the fix: middle Normal 30
+   (rim x 684, y 10326, left end of 684-1076, 157.20 s) and middle Easy 13 (rim x 70, y 3975, left end of 70-516, 79.77 s): a
+   different crossing to trace, one frame trace each, before 3-1's build reads the dark bots.
 
 ## The root: the BOT (one frame trace each)
 - **The bot** (`proof/trace-74-4f49571e0.txt`, `proof/trace74.mts`): draft 3-1, child Easy, roll 74 on 4f49571e0. He is in the AIR at
@@ -50,7 +55,7 @@ the box; box 1 records them in this report past the line (the rows under `cast/`
    `proof/toys-fix.txt`: the four lip/slide toys 4/4 on 9ba461fc5 (the lip toy and its noLipHold plant unchanged).
 4. Roll 74 itself on the fix (`proof/trace-74-fix.txt`): unlit [] (the run's lay is the same; the run itself moves earlier, as any
    bot change moves the draws).
-5. castBots base vs fix, the whole test files: started in box 1, recorded below past the line.
+5. castBots base vs fix and the whole test files: recorded below.
 
 ## Polish check
 No screen, art or engine code changed (a bot and a test). Nothing to shoot.
@@ -60,8 +65,19 @@ No screen, art or engine code changed (a bot and a test). Nothing to shoot.
   under src/). The engine-code diff, `-- src ':!src/**/*.test.ts'`, is empty.
 
 ## Box 1's runs (started inside the box on 9ba461fc5; the base on a worktree at 4f49571e0)
-- castBots draft 3-1 (`GEN2_DRAFT=3-1 ... --stage 3-1 --seeds 1-40 --bots child,middle --setting both --par 2 --rows`): base and fix
-  running; recorded here with every moved row when they finish.
+- castBots draft 3-1 (`GEN2_DRAFT=3-1 npx tsx tools/inspect/castBots.ts --stage 3-1 --seeds 1-40 --bots child,middle --setting both
+  --par 2 --rows`), base 4f49571e0 vs fix 9ba461fc5 (`cast/`, diff by `cast/castdiff.py` in `cast/diff-base-vs-fix.txt`):
+
+  | bot, setting | pass base / fix | dark unlit | gave up | edge turns | rescues |
+  |---|---|---|---|---|---|
+  | child Easy | 2 / 2 | 0 / 0 | 1 / 0 | 0 / 0 | 80 / 75 |
+  | child Normal | 15 / 16 | 0 / 0 | 0 / 0 | 0 / 0 | 37 / 33 |
+  | middle Easy | 1 / 1 | 1 / 1 (seed 13, the same row) | 0 / 0 | 0 / 0 | 115 / 112 |
+  | middle Normal | 9 / 9 | 1 / 1 (seed 30, the same row) | 0 / 0 | 0 / 0 | 52 / 52 |
+
+  42 rows moved, every one still ending at the shrine, none with a new unlit crossing, give-up or edge turn (each named in the diff
+  file): child Normal 30 now passes (1 rescue to 0); rescues fall on 22 rows and rise on 7 (child Easy 10, 18, 20; middle Easy 9, 25;
+  each +1). The rises are the run's draws moving (a bot change moves every later draw), not a dark crossing: none adds an unlit.
 - the whole darkBots.test.ts and firsttimer.test.ts on 9ba461fc5: **darkBots 33/33, firsttimer 11/11**, exit 0
   (`proof/darkBots-whole-fix.txt`, `proof/firsttimer-whole-fix.txt`).
 - the dark-reading importers (dark.test, sporeBots, rootBots): running. Every other importer of firsttimer.ts / castBots.ts plays a
@@ -69,7 +85,7 @@ No screen, art or engine code changed (a bot and a test). Nothing to shoot.
 - fast gates on 47da86446: tsc 0, timecheck PASS, roadmapcheck PASS, knowncheck PASS, generalitycheck PASS.
 
 ## Unresolved (box 1)
-- castBots base vs fix, the whole darkBots and firsttimer files: running at the line; box 1 records them here.
+- the dark importers (dark.test, sporeBots, rootBots): running at the hand-over.
 - The gates (6 shards, the CI tool line, tierBots) and the landing on t-eng-w3: the successor's.
 - reference/handoffs/engine-core.md not rewritten in box 1 (the successor adds the air stop to its traps: "a dark stop taken only on
   the ground cannot hold a landing inside his stopping distance").
