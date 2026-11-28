@@ -1,6 +1,16 @@
 # ENG-LURE (R-165.502 + R-165.527): REPORT, box 2 (hand-over, written Sat 11/28 12:25 PM ET)
 
 ## EXACT NEXT STEP (box 3 starts here)
+**0. RED ON THE SECOND MERGE (recorded past the line, 12:41 PM ET): the pre-freeze set on ff9b77d6d is 298 tests, 291 pass, 6 FAIL, 1 todo.**
+All 6 are w3Lure.test.ts, failing on one cause: lureHarness.ts built() throws "no roll of 3-1's draft lays the call toy" (seeds 1-40).
+Probe (seed 1 Normal): 0 errors; the toy section IS laid (s16) with its stone (w3-chime x 1036) and patch (w3-patch x 956), but
+its prowler socket gets NO fill and the stage has NO enemies at all (budget threat 2.3). Green on dc920f26b (before the merge:
+w3Lure 6/6), so ENG-CATCH's merge 4f49571e0 (tower.ts +483, pipeline.ts +51; the tower guarantee and mend) stops the toy's
+ocelot laying on 3-1's tower draft. w3Noise.test.ts (its toys on 3-1 too) passed in the same run, so find what the lure toy has that
+it doesn't (the spore zone span 0.1-0.4, the patch prop, the floor). First: `git diff f7e76b765 4f49571e0 -- src/game/gen2/tower.ts`
+for an animal or socket rule. If towers now refuse animals on purpose, move the toy onto 3-2's level row as w3Noise did (R-165.564)
+and ask the lead. Fix BEFORE any gate. The other 29 files: 291 tests, 0 fail.
+
 Worktree: `git fetch origin t-eng-lure-wip t-eng-w3 && git checkout -B t-eng-lure-wip origin/t-eng-lure-wip` (ff9b77d6d or later).
 `npm ci --legacy-peer-deps` as a tracked background task. t-eng-w3 is merged in TWICE by hash: f7e76b765 (da087b77d, no conflicts) and,
 at the line, 4f49571e0 (ENG-CATCH, the tower guarantee, 67 commits; ff9b77d6d, no conflicts, pipeline.ts auto-merged; tsc 0,
