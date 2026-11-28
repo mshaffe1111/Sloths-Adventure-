@@ -1,5 +1,41 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box k, KIT-W3a-k; written 2:16 PM Sat 11-28 ET by `date`)
+Head: t-kit-w3a = 8a472086d + 9b2c9f0e7 (t-eng-w3 dcccd1641 MERGED BY HASH, R-165.594 a; clean; tsc 0) + e80ca0aaa (step 3 DRAFT: 3-1.teach.drop
+on 3-1's own T) + 632362774 (probes read shelves off the leg) + this REPORT. The lead's id is `@parent`. Outputs: boxk/.
+DONE: 1. MERGE (9b2c9f0e7), tsc 0 (on e80ca0aaa's tree too). 2. THE RED TABLE, SENT to the lead (World 3's 12 files):
+t-eng-w3 dcccd1641 ALONE 238/238 GREEN (boxk/w3set-dcccd1641.txt; w3Tower is kit-only): class (ii) = NONE. Merge head 9b2c9f0e7
+(boxk/w3set-9b2c9f0e7.txt): 24 red = box j's 25 less 2 GONE (i: w3.test 'head room on the way down'; darkBots 'landed ahead, Normal r26')
+plus 1 NEW ('the way down a trunk he stands beside MID-WAY, r33 Easy': 'the draft has a trunk that runs past a ledge mid-way', moved).
+ALL 24 are (iii), the kit's: w3.ts puts W3_DOWN_TOWER in the draft manifest's sections, so 3-1's draft row rolls a new stage. No
+engine-owned expectation edited (D70). (iii-a) FIXTURE MOVED (17): dark 12, 13, 18, 23, 27, 28, 30, 32, 34, 35, 36, 38, 40, 42, 44, 45, 46
+(each names a roll/x/y or a shape the new rolls lack, or a plant that no longer bites): ENG-DARK re-pins on kit rolls, engine work.
+(iii-b) MAY BE REAL, UNTRACED (7): dark 2 '(2 stretches)' (T's own darkEnds: by design; its verdicts below unread), 4 "flags stand in
+the glowworms' dark (2)", 11 darkLandings Easy r30 'step off lands 90 px from a dark rim, under 149, light asleep (861,1162 -> 795,1449)',
+16 'its light 470 px under the rim'; darkBots 21 'over dark rims in his first minute (2)', 29 '(5)', 31 '(9)'.
+3. DOT'S QUEUE SHOWS TWO TIPS THAT CLOSE (probe scratch twotips, both settings): the second teach line comes 5.6 s after the first
+(its 5 s read + the breath), never held by Tips' 30 s gap: a stage teach line is `soon` (dotLines.ts engineGuideLine; dotGuide.ts:627-634
+exempt). NOT engine work. WIRED (e80ca0aaa, DRAFT): W3_TIPS '3-1.teach.drop' = "Then drop! Little drops don't hurt." (the keeper's words,
+id kept), in W3_TEACH; w3StillDark31 (w3.ts) = w3StillDark + ONE tip on shelf b at t 0.1, feel 3-1, own, not in the draft manifest; the
+shared w3StillDark holds no tip. playerText.test "3-1's T" + the teach list updated (UNRUN on e80ca0aaa: run it first).
+NEXT, in order:
+a. MEASURED SO FAR (boxk/droptip-8x2.txt, probe/droptip.mts on 632362774, RUNNING at the line; 3 of 16 rolls): T runs LEFT on all 3;
+   the socket IS at the start of shelf b (x 719-769) but the ENGINE says it as his feet enter T's band, r928-969, 531-537 px BEFORE
+   T's rim (before the stop), 1,441-1,899 px before the first soft drop (800+ OK). BAD on the packet's "start of T's second shelf, after
+   the stop". ENGINE-WORTHY (sent to the lead): a tip is due once p.x >= h.x (engine.ts:3300 `p.x < h.x`), so on a storey that runs left
+   it is due everywhere right of its x; gen2 pushes x and band only (pipeline.ts:3726), no beforeX for a left leg. Not coded around.
+   Finish the 16: read boxk/droptip-8x2.txt (per roll T's direction (seed 1 normal runs LEFT:
+   entry x 1011, exit x 500), where the ENGINE says the line (tipReach `at`), T's rim and the first soft drop; OK = said at/after the rim,
+   800+ px before the drop, a TEACH hint. On a LEFT T the band rule says it as he enters T's band (p.x >= h.x everywhere right of it):
+   if so it is said BEFORE the stop; say so to the lead (moving t does not fix a left storey; a direction-aware tip x is ENGINE-WORTHY,
+   pipeline.ts:3726 pushes x only). Then run playerText.test.ts on the head.
+b. Read boxk/thorn-8x2.txt and thorn-plant-8x2.txt (probe/thorns.mts ST31=1, and PLANT=1: a thorn vine, a hurt floor and an enemy on
+   T's first landing, each must be CAUGHT). Send the lead the count (16 rolls) and the plant line. A hit = a red for the brick.
+c. Trace the 7 (iii-b) on a kit roll, one line each (seed, x, what), unless the lead routes them.
+d. Step 5 (R4 + R7 stills) and step 6 (R1 roll when the lead sends part (b)'s hash), as the packet.
+Polish check: no still this box (step 5 not reached). Learned: a built gen2 section carries no pieces (uid, template, node, x0, x1 only):
+read shelves off the tower leg and st.platforms; a probe that reads s.pieces crashes (box k's first run, fixed 632362774).
+
 ## EXACT NEXT STEP (box j, KIT-W3a-j; written 1:34 PM Sat 11-28 ET by `date`)
 Head: t-kit-w3a = a6cd839d6 + 7f6bde26a (the words) + d78497ef3 (3-1's arrival) + report/probe commits + 0e16218b6 (t-eng-w3 44e0bbbdb
 MERGED BY HASH, the lead's order: R-165.580, clean, tsc 0) + the drop words withdrawn (this commit). The lead's id is `@parent`.
