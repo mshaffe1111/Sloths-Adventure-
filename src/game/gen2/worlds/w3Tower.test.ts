@@ -20,7 +20,7 @@ import { TYPE_OF_LETTER } from '../nodeAsks.ts';
 import { FLOWN_ARCS } from '../reach.ts';
 import { generateAllLevels } from '../../worldsData.ts';
 import type { ContentType, GraphBrief, NodeJob, SectionTemplate, StageBudget, WorldKit } from '../types.ts';
-import { W3_DOWN_TOWER, W3_TOWER_WIDEST, w3CapDown, w3CapSteps, w3Drops, w3Ledge, w3Walk } from './w3.ts';
+import { W3_DOWN_TOWER, W3_LESSON, W3_TOWER_WIDEST, w3CapDown, w3CapSteps, w3Drops, w3Ledge, w3StillDark, w3Walk } from './w3.ts';
 import { TOWER } from '../tower.ts';
 import { EASY_LANDING } from '../types.ts';
 
@@ -45,25 +45,25 @@ function pool(tower: readonly SectionTemplate[]): SectionTemplate[] {
 }
 
 /** the readied draft's kit with 3-1's trimmed code as its one graph (the brief dealt exactly from the code's content letters) */
-function kitWith(tower: readonly SectionTemplate[]): WorldKit {
+function kitWith(tower: readonly SectionTemplate[], teaches: string[] = []): WorldKit {
   const k = LISTED[DRAFT].kit();
   const deal: Partial<Record<ContentType, number>> = {};
   for (const t of parseCode(CODE)) {
     const ty = t.content ? TYPE_OF_LETTER[t.content] : undefined;
     if (ty) deal[ty] = (deal[ty] ?? 0) + 1;
   }
-  const brief = { ends: 'quiet', trend: 'level', branching: 'none', teaches: [], deal, dealExact: true } as GraphBrief;
+  const brief = { ends: 'quiet', trend: 'level', branching: 'none', teaches, deal, dealExact: true } as GraphBrief;
   const archetype = ((config() as unknown as { objective?: { type?: string } }).objective?.type ?? 'sprint') as never;
   return { ...k, manifest: { ...k.manifest, sections: pool(tower), required: {}, graphs: { list: [{ id: `w3t-${DRAFT}`, archetype, code: CODE }], briefs: { [DRAFT]: brief }, maxPerStage: CAP } } } as WorldKit;
 }
 const config = () => generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!;
 
-type Built = { gen2: { sections: Array<{ template: string; node: string }>; budget: StageBudget } };
+type Built = { gen2: { sections: Array<{ template: string; node: string }>; budget: StageBudget; codeString?: string } };
 const rolls = new Map<string, Built>();
-function roll(seed: number, d: (typeof BOTH)[number], tower: readonly SectionTemplate[] = W3_DOWN_TOWER, tag = 'kit'): Built {
+function roll(seed: number, d: (typeof BOTH)[number], tower: readonly SectionTemplate[] = W3_DOWN_TOWER, tag = 'kit', teaches: string[] = []): Built {
   if (readied !== DRAFT) readyDraft(DRAFT);
-  const k = `${tag}:${seed}:${d}`;
-  if (!rolls.has(k)) rolls.set(k, buildGen2Stage({ config: config(), kit: kitWith(tower), seed, difficulty: d }) as unknown as Built);
+  const k = `${tag}:${teaches.join('+')}:${seed}:${d}`;
+  if (!rolls.has(k)) rolls.set(k, buildGen2Stage({ config: config(), kit: kitWith(tower, teaches), seed, difficulty: d }) as unknown as Built);
   return rolls.get(k)!;
 }
 
@@ -119,13 +119,13 @@ test('every c and b beat of 3-1 is laid by the tower bricks of its kind, and eve
     }
   }
   const n = counts(W3_DOWN_TOWER, 'kit');
-  for (const [id, c] of n) assert.ok(c > 0, `${id} is laid by no roll of 3-1's trimmed code (${[...n].map(([k, v]) => `${k} ${v}`).join(', ')})`);
+  for (const [id, c] of n) if (id !== w3StillDark.id) assert.ok(c > 0, `${id} is laid by no roll of 3-1's trimmed code (${[...n].map(([k, v]) => `${k} ${v}`).join(', ')})`);
 });
 
 test('PLANTED: a brick taken out of the pool is counted by no roll, and the beat is laid by its other shape', () => {
   // (the climb and bounce bricks come in twos; the one floating brick's plant is its own test, above. Each plant rolls the first seed whose
   //  full pool lays the brick, by property: a new brick in the pool moves which brick a seed deals, D151)
-  for (const gone of W3_DOWN_TOWER.filter((t) => t.content !== 'floating')) {
+  for (const gone of W3_DOWN_TOWER.filter((t) => t.content !== 'floating' && !t.teaches)) {
     const seed = SEEDS.find((s) => counts(W3_DOWN_TOWER, 'kit', [s]).get(gone.id)! > 0);
     assert.ok(seed !== undefined, `${gone.id}: counted in the full pool (seeds ${SEEDS.join(', ')}, both)`);
     const less = W3_DOWN_TOWER.filter((t) => t !== gone);
@@ -200,4 +200,47 @@ test('PLANTED: w3-cap-steps back at its box-4 widths (960 px of widths, 1152 dec
   const back: Record<string, [number, number]> = { a: [140, 160], s: [140, 160], b: [220, 240], w: [140, 160], c: [220, 240] };
   const planted: SectionTemplate = { ...w3CapSteps, pieces: w3CapSteps.pieces.map((p) => (back[p.key] ? { ...p, w: back[p.key] } : p)) };
   assert.deepEqual(overBar([...W3_DOWN_TOWER.filter((t) => t.id !== planted.id), planted]), ['w3-cap-steps declares 1152 px']);
+});
+
+// ───────────────────────────── w3-still-dark: 3-1's n1 teaches the glowworms' stillness ─────────────────────────────
+
+/** the code's first teach token (`Tg1`, after the arrival: node n2; the REPORT's "n1" is the first beat), as LAID (the realised code,
+ *  gen2.codeString: what was built, level.md rule 27), and the brick that laid it, or the throw */
+const TEACH_AT = parseCode(CODE).findIndex((t, i) => i > 0 && /^T/.test(CODE.split(/\s+/)[i]));
+function n1Of(seed: number, d: (typeof BOTH)[number], tower: readonly SectionTemplate[], tag: string, teaches: string[]): string {
+  try {
+    const b = roll(seed, d, tower, tag, teaches);
+    return `${(b.gen2.codeString ?? '').split(/\s+/)[TEACH_AT] ?? '?'} ${b.gen2.sections.find((s) => s.node === `n${TEACH_AT + 1}`)?.template ?? 'none'}`;
+  } catch (e) { return `throw ${(e as Error).message.slice(0, 120)}`; }
+}
+/** the check: n1 is laid a TEACH (its token T) by the stillness brick, on every seed x both; else each miss is named */
+const stillTeachMisses = (tower: readonly SectionTemplate[], tag: string, teaches: string[]) =>
+  SEEDS.flatMap((s) => BOTH.map((d) => `${d} ${s}: ${n1Of(s, d, tower, tag, teaches)}`)).filter((l) => !/: T\S* w3-still-dark$/.test(l));
+
+test('w3-still-dark: with the brief teaching the stillness, n1 is laid a teach by it on every seed x both', () => {
+  assert.equal(w3StillDark.teaches, W3_LESSON.still);
+  assert.deepEqual(stillTeachMisses(W3_DOWN_TOWER, 'still', [W3_LESSON.still]), []);
+});
+
+test('w3-still-dark: a short safe dark, one sleeping glowworm, a walk-off drop 8-20 px across, every shelf at least 120 px', () => {
+  const [a, b] = w3StillDark.pieces;
+  assert.equal(w3StillDark.pieces.length, 2);
+  for (const p of w3StillDark.pieces) assert.ok((typeof p.w === 'number' ? p.w : p.w[0]) >= 120, `${p.key} at least 120 px`);
+  const pl = b.place as { kind: string; dy: [number, number]; gapPx: [number, number] };
+  assert.equal(pl.kind, 'jump');
+  assert.ok(pl.gapPx[1] <= 20 && pl.dy[1] <= 110, 'a step off the rim lands on the next shelf, a short drop: nothing under it to fall into');
+  const lights = w3StillDark.sockets.filter((k) => k.role === 'prop').flatMap((k) => k.allow ?? []);
+  assert.deepEqual(lights, ['darkFrom', 'darkToGlow'], 'the glowworms\' dark, from the first shelf to the landing');
+  assert.equal(a.key, w3StillDark.entry.piece);
+});
+
+test('PLANTED: the stillness key out of the brief -> n1 is laid back as a practise (the check goes red)', () => {
+  const misses = stillTeachMisses(W3_DOWN_TOWER, 'nokey', []);
+  assert.ok(misses.length === SEEDS.length * BOTH.length && misses.every((l) => /: P\S* /.test(l)), `n1 laid as practise on every roll: ${misses.join('; ')}`);
+});
+
+test("PLANTED: w3-still-dark's teaches removed -> no section teaches the stillness, n1 is no teach of it (the check goes red)", () => {
+  const planted = W3_DOWN_TOWER.map((t) => (t === w3StillDark ? { ...t, teaches: undefined } : t));
+  const misses = stillTeachMisses(planted, 'noteach', [W3_LESSON.still]);
+  assert.equal(misses.length, SEEDS.length * BOTH.length, `every roll misses: ${misses.join('; ')}`);
 });

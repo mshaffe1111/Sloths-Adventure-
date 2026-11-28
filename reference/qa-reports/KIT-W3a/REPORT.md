@@ -1,5 +1,55 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box 8, KIT-W3a-h; written 12:34 PM ET Sat 11-28 by `date`)
+Head: t-kit-w3a = b24ab2259 + this commit (box 8's step 1). Logs: box8/ here (tsc, generality, each test file whole).
+STEP 1 DONE (THE TEACH, the lead's ruling): W3_LESSON gains `still` (w3.ts:55), a key the way `down` is one: in no manifest `lessons`
+row and no stage id; a brief teaches it (the roll's AUDIT_TEACH=still; the test's kitWith(tower, ['still'])). THE BRICK w3StillDark
+(w3.ts:290, id w3-still-dark), first in W3_DOWN_TOWER (:315): two of World 3's branch shelves 240-260 px, the second a walk-off drop
+DOWN 90-110 px (about 1.3 Pokeys) and 8-20 px across, so a step off the rim lands on it and there is no gap to fall into (no lethal fall
+under the way on); darkEnds('a','b','glow') = ONE sleeping glowworm over the landing, woken by a stop on the first shelf's rim; flag on
+a t 0.4 (dark.ts darkFlags: standing still there wakes the landing's light); a petal on b. content 'ground', teaches W3_LESSON.still,
+jobs ['teach'], maxPerStage 1, phases [] (a phase-matched node never takes it: with phases ['ki','sho'] 3-2's pool took it at its sho
+nodes and w3Noise went 7/14 red, 'gen2 3-2: no section fits node n8 (ketsu): the pool is spent'; box8's first run, fixed at its root).
+w3Tower.test.ts: the two tower-beat tests count the tower's climb/bounce/floating bricks only (`!t.teaches`: the teach brick is a teach
+node's alone, tested on its own), and 4 NEW tests: [10] the brief teaching `still` -> the code's Tg1 (node n2, after the arrival A;
+box 7's "n1" is the first beat) is LAID `T` (gen2.codeString) by w3-still-dark on seeds 1-4 x both; [11] its shape (2 shelves each
+>= 120 px, the drop <= 110 down and <= 20 across, the props darkFrom + darkToGlow); [12] PLANTED the key out of the brief -> all 8 laid
+`P` (practise): RED as asked; [13] PLANTED the brick's teaches removed -> all 8 miss.
+COUNTS on this head: tsc 0; generality PASS (68 files, 26/26 known); w3Tower 13/13 (see box8/test-w3Tower.txt for the final run);
+w3Level 5/5; w3HazardAsks 7/7; w3Noise 14/14; w3 10/12, the SAME two reds as box 7 byte for byte (:166 'normal 9: x 774-844, y 8434
+lies 68 px under x 745-925, y 8366'; :196 'easy 11: tower: a blind drop off the piece at x 31-211, y 4150: 497 px'): the tower
+guarantee's, step 3.
+NOT DONE, in order, for the successor:
+- STEP 2 THE WORDS: MAPPED, NOT WIRED (box 8 ran out at step 1; nothing half-wired is in the code). Each id to its row:
+  3-1.teach.still -> W3_TIPS (w3.ts:61, empty) + the manifest's `teachTips` + a tip socket on w3StillDark (role 'tip', allow
+  ['3-1.teach.still'], as w1.ts:128 `dot()`; pipeline.ts:3706-3716 says it by tipWords(M.tips, id), and an id with no words fails the
+  roll by name). The keeper's "800+ px before T": check how a teach line leads before placing the socket (not yet checked).
+  3-1.teach.drop -> the D_ brick's tip; 3-1.teach.puff -> the W brick's; 3-1.dot.sky -> at S, the last rim (find the S brick's socket).
+  3-1.way: SKIP, no slot: wayside.ts:4 "Each stage 2-9 of a world may have one scripted line" (the keeper's optional clause).
+  3-1.mission: stagePlan.ts:91 'Follow the glowworm light down into the grotto.' -> 'Stand still, and the glowworms show the way down.'
+  3-1.page: pokeyJournal.ts:71 already equal (KEEP). 3-1.clue: stageClue.ts:38 'slow visitors' -> 'still visitors'.
+  3.journal.glowworms.tip / .lore: NO glowworm journal card exists on this branch (journalCardsData.ts has no glowworm frame; no
+  'Baby gnats' row in src): a new card with its art, not a word swap. ASK the lead whose job and when.
+  RETIRE dotLinesData.ts:186-189 (float.dark, hint.3-1.dark, hint.3-1.open, hint.3-1.spores) AND their links: dotTips.ts:38-39
+  (FIRST_OF 'hint.3-1.dark' -> 'dark', 'hint.3-1.spores' -> 'spores'). Also still saying "listen" (the keeper ruled it false for 3-1):
+  the dark zone's line 'Too dark to see. Stand still and listen...' (dotTips.ts:119, engine.ts ZONE_LINE) and eng.glow.woke
+  (dotLinesData.ts:190, a 3-2 row): not 3-1's rows; ASK the keeper. Then playerText.test, storyTipScan, teachFirstScan on 3-1 and
+  tipwalk WHOLE, with counts.
+- STEPS 3-6 as the brief: the tower merge BY HASH when the lead messages it; the six configs 1-40 x both (now SIX tower bricks: the
+  probe's KEEP=<id> list should add w3-still-dark only if it rolls without a teach brief, which it never takes); the roll with
+  AUDIT_TEACH=still (n2 must read back T on 16/16 in probe/beats.py); castBots x40; stills.
+- The brick is NOT SHOT: no polish check this box. Shoot it waking (stand still on the rim, the landing lights) upright and sideways,
+  Normal and Easy, before calling it done.
+DESIGN QUESTION for the lead (asked in the message): lines-3-1.md:15 calls T "the dark shelf walk, no drop under it". This brick has a
+90-110 px walk-off step DOWN (nothing to fall into), so it drops a little before D_, where 3-1.teach.drop says "Stop, look, then drop".
+A LEVEL rim needs a gap wider than his body (dark.ts:98, a rim is an end that does not run on into a neighbour at his height), which
+puts World 3's soft pit (pitDepth 130) under the way on. Recommendation: keep the short step (safe by shape, no fall), or rule level.
+Method used: level.md rules 23 and 27 (the beat read from the LAID code), the brick rules (widths, 120 px minimum, scale against Pokey).
+Lessons applied: D151 (a new brick in the pool moves other stages' rolls: every World 3 test file run WHOLE after adding it, which caught
+3-2), D19 (the test calls buildGen2Stage, what the stage calls), D30 (stamp from date), D57 (ReadNotifications before the report).
+Own misses (both caught by their own reds before any commit): test [10] first read node n1 (the arrival) instead of the teach token's
+node; phases ['ki','sho'] let 3-2 take the brick. Method update (PROPOSED): a teach-only brick carries `phases: []` and `jobs ['teach']`
+(level.md, the brick rules): a phase is how a non-job node picks, so a teach brick with phases leaks into every stage pool without `feel`.
 ## EXACT NEXT STEP (box 7, KIT-W3a-g; written 12:01 PM ET Sat 11-28 by `date`)
 Head: t-kit-w3a = the merge 8a106fd83 + the pick fix commit (this one). Logs: box7/ here.
 STEP 1 DONE: origin/t-eng-w3 f7e76b765 merged BY HASH into 38c1b2b20 (8a106fd83). ONE conflict, w3Noise.test.ts: the union (KIT-W3a's

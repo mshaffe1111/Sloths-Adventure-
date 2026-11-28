@@ -50,8 +50,9 @@ export const W3_ART = {
   fern: ['w3-props#fern', 'w3-props#mossCurtain'],
 } as const;
 
-/** the lessons World 3's way down teaches (a section's `teaches`): going down a vine */
-export const W3_LESSON = { down: 'down' } as const;
+/** the lessons World 3's way down teaches (a section's `teaches`): going down a vine; standing still in the dark so the glowworms wake
+ *  (zones.ts GLOW_STILL; the story keeper's 3-1.teach.still) */
+export const W3_LESSON = { down: 'down', still: 'still' } as const;
 
 /**
  * Dot's words in World 3's kit: the story keeper's only (level.md rule 17). None yet: the keeper writes 3-1's lines with its build; a
@@ -281,9 +282,37 @@ export const w3ShelfHops: SectionTemplate = {
   mirrorable: false,
 };
 
+/** [T] the glowworms wake on a stop (KIT-W3a box 8, the lead's ruling: 3-1's n1 teaches the stillness, lines-3-1.md 3-1.teach.still): a
+ *  short SAFE dark stretch, two of World 3's branch shelves, the second a walk-off drop down (90-110 px, about 1.3 Pokeys) and 8-20 px
+ *  across, so a step off the rim lands on it and there is nothing under the way on to fall into. ONE glowworm, over the landing,
+ *  asleep (gen2/dark.ts darkEnds 'glow'): the way on shows only once a stop on the first shelf's rim wakes it. A teach only (`jobs`
+ *  ['teach'], once a stage); the flag on the first shelf, where standing still wakes the landing's light (dark.ts darkFlags) */
+export const w3StillDark: SectionTemplate = {
+  id: 'w3-still-dark',
+  name: 'the glowworms wake on a stop',
+  archetypes: 'any',
+  // (no phase: a node matched by its phase never takes it, only a teach node by its key; 3-2's pool reads it too, w3Noise)
+  phases: [],
+  difficulty: 2,
+  content: 'ground',
+  teaches: W3_LESSON.still,
+  jobs: ['teach'],
+  maxPerStage: 1,
+  pieces: [
+    { key: 'a', shape: 'branch', w: [240, 260], place: { kind: 'start' } },
+    { key: 'b', shape: 'branch', w: [240, 260], place: { kind: 'jump', after: 'a', dy: [90, 110], gapPx: [8, 20] }, landing: true },
+  ],
+  entry: { piece: 'a', kind: 'ledge' },
+  exit: { piece: 'b', kind: 'ledge' },
+  exitDy: 100,
+  sockets: [...darkEnds('a', 'b', 'glow'), { id: 'flag', role: 'flag', on: 'a', t: 0.4 }, { id: 'petal', role: 'pickup', on: 'b', t: 0.5, dn: 34 }],
+  mirrorable: false,
+};
+
 /** the down tower's bricks (a pool reads them after the way down's): two climb shapes (root-down, two-roots), two bounce shapes (cap-down,
- *  cap-steps; cap-steps came back from parking when ENG-CATCH, R-165.526, fixed the tower's catch faults) and one floating (shelf-hops) */
-export const W3_DOWN_TOWER: readonly SectionTemplate[] = [w3RootDown, w3TwoRoots, w3CapDown, w3CapSteps, w3ShelfHops];
+ *  cap-steps; cap-steps came back from parking when ENG-CATCH, R-165.526, fixed the tower's catch faults), one floating (shelf-hops), and
+ *  the stillness teach first (w3-still-dark: a teach node alone takes it) */
+export const W3_DOWN_TOWER: readonly SectionTemplate[] = [w3StillDark, w3RootDown, w3TwoRoots, w3CapDown, w3CapSteps, w3ShelfHops];
 /** the widest a down tower brick may DECLARE (KIT-W3a box 5, the lead's rule): at least 10% under a storey (TOWER.width less two walls,
  *  1140). Declared = its widest widths and gaps plus Easy's landing pad on every landing piece (layLocal: EASY_LANDING, 48 px each; the
  *  "about 11% wide" a brick lays is that pad: cap-steps at 960 px of widths laid 1142 and threw). w3Tower.test refuses a brick past it */
