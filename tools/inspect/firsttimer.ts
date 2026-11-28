@@ -62,7 +62,9 @@ import { headRect, MOVES } from '../../src/game/fight.ts';
 import { runnerLip, RUNNER } from '../../src/game/runnerLiana.ts';
 import { scares } from '../../src/game/dropTrap.ts';
 import { engageOf, speedOf } from '../../src/game/predators/core.ts';
-import type { TrapPost } from '../../src/game/castPlay.types.ts';
+import type { SoundPost, TrapPost } from '../../src/game/castPlay.types.ts';
+import type { LurePost } from '../../src/game/predators/lure.ts';
+import { DROWSY_MIN, zoneEffect } from '../../src/game/zones.ts';
 import { findRoute } from './route.ts';
 import { markUp } from './markClimb.ts';
 import { FigPush, type FieldView } from './figPush.ts';
@@ -853,7 +855,7 @@ export interface DotReport {
  * will be (hopLandsOn), and on a log he rides it until such a hop takes him to the next log, or the bank is near (riverRide.test.ts: with
  * it off, he hops at a river's edge whatever the logs are doing). Always on outside a test.
  */
-export const SKILLS = { ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, bonkBrake: true, letItSnap: true };
+export const SKILLS = { ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, bonkBrake: true, letItSnap: true, ringToCall: true };
 /**
  * (ENG-26, reference/design/2-6.md NEW 2) `rideWheel`, ride a water wheel (wheel.ts) as a person does: on the jetty he walks up to its lip,
  * stands, and boards with a hop toward the wheel (a tap hop off the jetty boards at every moment of the wheel: wheelFlights.data.ts); in a
@@ -1307,6 +1309,11 @@ export class FirstTimerRun {
   private pressWant: number | undefined;
 
   private punchAt: number | null = null;
+  /** (SKILLS.ringToCall) the stone he means to ring, the moment he saw its patch's cloud come in (-1: not seen in), and, once rung, the
+   *  animal it called: he stands back until it is cleared (chased off) or back on its round at rest (ringPlan) */
+  private ringGoal: SoundPost | null = null;
+  private cloudInAt = -1;
+  private callWait: { m: number; from: number; until: number } | null = null;
   /** a drop trap he has just hit: he stands until it is down (castPlan) */
   private trapWait: { post: TrapPost; until: number } | null = null;
   /** the drop trap he means to use (castPlan): kept until it is sprung, so he walks back to it when his thumb carries him past */
@@ -3116,6 +3123,8 @@ export class FirstTimerRun {
     if (this.punchAt === null) {
       const b = this.snapperPlan(fdir);
       if (b) return b;
+      const rc = this.ringPlan(fdir);
+      if (rc) return rc;
       const c = this.castPlan(fdir);
       if (c) return c;
     }
@@ -3845,6 +3854,68 @@ export class FirstTimerRun {
    * moment's hesitation, punches it, and stands until the load is down. A trap over nothing he passes; an animal with no trap over it
    * is the walk's own business (a punch or a hop, intend). Nothing here names a stage, a kind or an x: all of it is the stage's data.
    */
+  /**
+   * RING TO CALL (ENG-LURE, R-165.502; 3-3.md beat 8; SKILLS.ringToCall): a chime stone (cast.sounds) on his ground, ahead within 260 px
+   * (or a step behind his middle), with an animal of the cast not yet cleared past it whose fear is a lure post laid on its side of the
+   * stone (the spore patch): he walks into the stone's reach, stands, and rings it with a punch when he sees the patch's cloud come in
+   * (it puffs: what a person watches for), then stands until the animal it called is cleared (chased off) or back on its round at rest,
+   * and goes on. Any stage by its data (cast.sounds, cast.lures, the stage's zones); a humming stone is never his goal.
+   */
+  private ringPlan(fdir: -1 | 1): Pad | null {
+    if (!SKILLS.ringToCall) return null;
+    type M = { cleared: boolean; def: PredatorDef; s: PredatorState & { drawn?: boolean } };
+    const c = this.e.cast as unknown as { sounds?: readonly SoundPost[]; lures?: readonly LurePost[]; members: M[]; hums(i: number): boolean } | null;
+    if (!c || !c.sounds?.length || !c.lures?.length) return null;
+    const p = this.sim.p, t = this.t, mid = p.x + p.width / 2;
+    const now = (this.e as unknown as { gameTime: number }).gameTime;
+    if (this.callWait) {
+      const w = this.callWait, m = c.members[w.m];
+      const home = !!m && t > w.from + 1.5 && m.s.phase === 'rest' && !m.s.drawn;
+      if (t < w.until && m && !m.cleared && !home) return {};
+      this.callWait = null;
+      this.ringGoal = null;
+      return null;
+    }
+    if (!p.grounded || p.climbing) return null;
+    // (the animal a stone would call off: not cleared, past the stone from him, within the bell's reach, and fearing a lure post that
+    //  sits on its side of the stone, the stone and the post on its ground)
+    const callee = (s: SoundPost) => c.members.findIndex((m) => !m.cleared && (m.s.x - s.x) * (s.x - mid) >= 0 && Math.abs(m.s.x - s.x) <= 680
+      && c.lures!.some((l) => (m.def.fears ?? []).includes(l.fear as never) && (l.x - s.x) * (m.s.x - s.x) > 0 && Math.abs(l.y - s.y) <= 40));
+    let si = this.ringGoal ? c.sounds.indexOf(this.ringGoal) : -1;
+    if (si < 0 || Math.abs(c.sounds[si].y - p.y) > 24 || Math.abs(c.sounds[si].x - mid) > 420 || c.hums(si) || callee(c.sounds[si]) < 0) {
+      this.ringGoal = null;
+      this.cloudInAt = -1;
+      si = c.sounds.findIndex((s, i) => {
+        if (Math.abs(s.y - p.y) > 24 || c.hums(i)) return false;
+        const ahead = (s.x - mid) * fdir;
+        return ahead >= -40 && ahead <= 260 && callee(s) >= 0;
+      });
+      if (si < 0) return null;
+      this.ringGoal = c.sounds[si];
+    }
+    const s = c.sounds[si], mi = callee(s), m = c.members[mi];
+    const toward: -1 | 1 = m.s.x >= s.x ? 1 : -1;
+    // (into the stone's reach on his own side of it, facing the animal's way: a blow's box reaches it from 50 px short to 10 px over)
+    const short = (s.x - mid) * toward;
+    if (short > 50 || short < -10) {
+      const go = (short > 0) === (toward > 0) ? { right: true } : { left: true };
+      return Math.abs(short) > 150 || Math.abs(p.vx) < 20 ? go : {};
+    }
+    if (Math.abs(p.vx) > 20) return {};
+    if ((p.facing >= 0 ? 1 : -1) !== toward) return toward > 0 ? { right: true } : { left: true };
+    // (the patch's cloud: he rings as he sees it come in, after his own reaction; never on a cloud already half gone)
+    const post = c.lures.find((l) => (m.def.fears ?? []).includes(l.fear as never) && (l.x - s.x) * (m.s.x - s.x) > 0)!;
+    const inNow = zoneEffect((this.sim.stage as { zones?: [] }).zones ?? [], 'spore', post.x, post.y - 10, now).strength >= DROWSY_MIN;
+    if (!inNow) { this.cloudInAt = -1; return {}; }
+    if (this.cloudInAt < 0) this.cloudInAt = t;
+    if (t - this.cloudInAt > 0.9) return {};
+    if (t - this.cloudInAt < this.who.hesitate) return {};
+    this.punchAt = t + 0.01;
+    this.swapGap = between(this.r, this.who.swap);
+    this.callWait = { m: mi, from: t, until: t + 12 };
+    return {};
+  }
+
   private castPlan(fdir: -1 | 1): Pad | null {
     const c = this.e.cast as { traps: Array<{ post: TrapPost; phase: string }>; members: Array<{ cleared: boolean; s: { x: number; y: number } }> } | null;
     if (!c) return null;

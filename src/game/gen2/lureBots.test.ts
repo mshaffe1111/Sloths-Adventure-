@@ -33,3 +33,67 @@ test('the spore span flips with its section: on a leftward storey the cloud stil
   }
   assert.ok(flipped > 0, 'no roll of 3-1 laid the toy flipped: the toy proves nothing');
 });
+
+/**
+ * RING TO CALL (ENG-LURE-d, R-165.502; SKILLS.ringToCall): the first-timer on the call toy (lureHarness.ts built(): 3-2's draft row, one
+ * stone, one patch, one ocelot on one floor) plays it in the real engine, every frame recorded. CLEAR: the toy's ocelot is cleared (chased
+ * off by the patch) before he passes its round, with no harm on the toy's floor. PLANT: the skill off -> he never rings, and the clear misses.
+ */
+import { keptFoes } from './pipeline.ts';
+import { LISTED } from './listed.ts';
+import { packPlan, plantSeedList } from './seedList.ts';
+import type { RealPlay } from '../realPlay.ts';
+import { built, DRAFT, onFloor, W3_OCELOT } from './lureHarness.ts';
+import { firstTimer, FT_ADULT, SKILLS, type FirstTimer } from '../../../tools/inspect/firsttimer.ts';
+import type { CastPlay } from '../castPlay.ts';
+
+/** the toy plays on its own listed draft row (withTestStage refuses a listed row; another id loses 3-2's level row): the row's kit is
+ *  swapped for the toy's for the run and put back after (test-only) */
+const LURE_TOY = DRAFT;
+function callRun(who: FirstTimer) {
+  const { st, kit, seed } = built();
+  const dict: string[] = [];
+  const packed = packPlan({ seed: st.gen2.seed, rerolls: st.gen2.rerolls, plan: st.gen2.plan, foes: [...keptFoes(st)] }, dict);
+  const e0 = st.enemies.find((q) => q.type === 'ocelot' && onFloor(st.platforms, q.x, q.y + (W3_OCELOT.footY ?? 0)))!;
+  const stone = st.proto!.cast!.sounds![0];
+  const row = LISTED[LURE_TOY] as { kit: () => typeof kit }, realKitOf = row.kit;
+  row.kit = () => kit;
+  return (() => {
+    const undo = plantSeedList(LURE_TOY, { dict, seeds: [seed], plans: [packed] });
+    try {
+      return (() => {
+        let rang = false, clearedAt = -1, passedAt = -1;
+        const r = firstTimer(LURE_TOY, seed, who, { cap: 240, onFrame(sim: RealPlay) {
+          const c = (sim.e as unknown as { cast: CastPlay | null }).cast;
+          if (!c) return;
+          const i = c.sounds.findIndex((q) => Math.abs(q.x - stone.x) < 2);
+          if (i >= 0 && c.hums(i)) rang = true;
+          const m = (c as unknown as { members: Array<{ e: { id: number }; cleared: boolean }> }).members.find((q) => q.e.id === e0.id);
+          if (m?.cleared && clearedAt < 0) clearedAt = sim.t;
+          if (passedAt < 0 && sim.p.x > e0.patrolMaxX + 40 && Math.abs(sim.p.y + sim.p.height - (e0.y + (W3_OCELOT.footY ?? 0))) < 60) passedAt = sim.t;
+        } });
+        const floor = onFloor(st.platforms, stone.x, stone.y)!;
+        const hits = r.harms.filter((h) => h.x >= floor.x - 40 && h.x <= floor.x + floor.width + 40).length;
+        return { rang, clearedAt, passedAt, hits, clear: clearedAt >= 0 && (passedAt < 0 || clearedAt <= passedAt) && hits === 0 && passedAt >= 0 };
+      })();
+    } finally {
+      undo();
+      row.kit = realKitOf;
+    }
+  })();
+}
+const ADULT = { ...FT_ADULT, setting: 'normal' as const };
+const fmt = (q: ReturnType<typeof callRun>) => `rang ${q.rang} cleared ${q.clearedAt.toFixed(2)} passed ${q.passedAt.toFixed(2)} hits ${q.hits}`;
+
+test('RING TO CALL: the adult rings the stone as the patch puffs, the ocelot is chased off, he passes unhurt; PLANT skill off -> no ring, no clear', () => {
+  const on = callRun(ADULT);
+  assert.ok(on.clear && on.rang, `skill on: ${fmt(on)}`);
+  const was = SKILLS.ringToCall;
+  SKILLS.ringToCall = false;
+  try {
+    const off = callRun(ADULT);
+    assert.ok(!off.rang && !off.clear, `skill off: ${fmt(off)}`);
+  } finally {
+    SKILLS.ringToCall = was;
+  }
+});
