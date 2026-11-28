@@ -48,7 +48,7 @@ LEARNED: (1) a built platform carries no section uid and gen2.sections has no pi
  the family's other-kind line, not the 5-line per-roll print) and 15 in the toy: four bricks may not fill it; FOR THE LEAD: read S's slot count
  (pipeline.ts:738-750, the chunk count by share) before a fifth brick is asked for. (3) patience '<' does not lower the tempo's dy factor: x1.28-1.40 on these rolls, so every
  asked drop over ~215 px can build past the 300 sight until R-165.612.
-GATES (scoped, law 5; on this head): tsc 0; generalitycheck PASS (26 literals, 26 known); knowncheck PASS; w3Sig31.test 2/2 (above). Full suite, knowncheck, roadmapcheck not run (box).
+GATES (scoped, law 5; on this head): tsc 0; generalitycheck PASS (26 literals, 26 known); knowncheck PASS; w3Sig31.test 2/2 (above). Full suite and roadmapcheck NOT RUN (the box; roadmapcheck needs a full clone, box q).
 METHOD UPDATE: a toy that reads a brick's BUILT pieces needs a section->platform record first (Learned 1); until then say the lookup
  is a heuristic and fail loudly when it is not unique (it did, FAIL 1), never pick the first match.
 LESSONS APPLIED: D15 (plant both ways), D19, D40 (no hurt gaps patched here; box p's), D59 (no run left), D153/D171 (counts lines),
