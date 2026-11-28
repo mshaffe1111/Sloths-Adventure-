@@ -552,14 +552,18 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
   const beside = (e: { p: Platform; x: number }, Le: number, landed: (bx: number, y: number) => boolean): boolean => {
     const dir = e.x < e.p.x ? -1 : 1, end = dir < 0 ? e.p.x : e.p.x + e.p.width, W = TOWER.catchW;
     const free = (x0: number, x1: number, y: number) => !all.some((q) => q !== e.p && q.x < x1 && q.x + q.width > x0 && Math.abs(q.y - y) <= 1);
-    // (only a bounce whose throw band meets the heights a catch under the end may take, HEAD to `most` under it)
-    for (const b of bounces.filter((q) => q.y > e.p.y + HEAD && q.y - throwRoom < e.p.y + most && q.x - BODY_W / 2 < e.x && q.x + q.width + BODY_W / 2 > e.x).sort((u, v) => u.y - v.y)) {
+    // (only a bounce whose throw band meets the heights a catch under the end may take, HEAD to `most` under it, and whose column
+    //  meets the spans step 4 may lay a bough over (SLIDE: catchW - SLIDE.back ahead of the fall line, catchW - SLIDE.out behind it):
+    //  the column need not hold the fall line itself, a column 15 px behind it left no bough SLIDE.back behind it either, drafted 3-1
+    //  normal 23's end x 344-524 at y 3669, its fall line x 320, the column 335-449, refused for a 358 px drop)
+    const lo = dir < 0 ? e.x - (W - SLIDE.back) : e.x - (W - SLIDE.out), hi = dir < 0 ? e.x + (W - SLIDE.out) : e.x + (W - SLIDE.back);
+    for (const b of bounces.filter((q) => q.y > e.p.y + HEAD && q.y - throwRoom < e.p.y + most && q.x - BODY_W / 2 < hi && q.x + q.width + BODY_W / 2 > lo).sort((u, v) => u.y - v.y)) {
       const c0 = b.x - BODY_W / 2, c1 = b.x + b.width + BODY_W / 2;
       for (let k = 0; k <= 12; k++) {
         const nx = dir < 0 ? c0 - 6 - 10 * k : c1 + 6 + 10 * k, f = offEnd(nx, dir, width, HANG.fall);
         if (f === null) break;
         const [r0, r1] = dir < 0 ? [nx, end] : [end, nx];
-        if (!free(r0, r1, e.p.y) || overGap(r0, r1, e.p.y)) continue;
+        if (r1 - r0 < 1 || !free(r0, r1, e.p.y) || overGap(r0, r1, e.p.y)) continue;
         const Lr = fair(r0, r1, e.p.y, Le, [e.p]);
         if (Lr < 0) continue;
         const run = { id: 0, x: r0, y: e.p.y, width: r1 - r0, height: 24, type: 'solid' } as Platform;
@@ -579,6 +583,8 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
         }
         if (!pick) continue;
         if (!put(r0, r1, e.p.y, Lr)) continue;
+        // (the run-on is the piece run on: a seam with it, merged at the lay's end where the merged piece passes the lay's checks)
+        seams.push({ p: laid[laid.length - 1], q: e.p });
         if (put(pick.bx, pick.bx + W, pick.y, pick.L)) return true;
         unput();
       }

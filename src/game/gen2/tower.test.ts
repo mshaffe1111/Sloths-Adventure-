@@ -349,15 +349,17 @@ test('towerCatches going down, where every catch height under an end lies in a b
     for (const c of cs.filter((c) => c.x < col.x1 && c.x + c.w > col.x0 && c.y < cap.y - 1)) {
       assert.ok(cap.y - c.y >= rise + HEAD, `gap ${gap}: the catch at x ${c.x}-${c.x + c.w}, y ${c.y} lies ${cap.y - c.y} px over the cap, inside the throw (${Math.round(rise + HEAD)} px)`);
     }
-    const pieces = [shelf, cap, under, floor, ...cs.map((c, k) => solid(c.x, c.y, c.w, 200 + k))];
-    for (const p of pieces.slice(4)) {
+    // (the lay as the stage holds it: a piece a catch was merged with, Catch.into, is that catch)
+    const laid = cs.map((c, k) => solid(c.x, c.y, c.w, 200 + k));
+    const pieces = [...[shelf, cap, under, floor].filter((p) => !cs.some((c) => c.into?.includes(p.id))), ...laid];
+    for (const p of laid) {
       const over = pieces.filter((q) => q !== p && q.x < p.x + p.width && q.x + q.width > p.x && Math.abs(q.y - p.y) > 1 && Math.abs(q.y - p.y) < HEAD);
       assert.deepEqual(over.map((q) => `${q.x}-${q.x + q.width}@${q.y}`), [], `gap ${gap}: the catch at x ${p.x}-${p.x + p.width}, y ${p.y} leaves him no head room`);
     }
     assert.deepEqual(towerFalls('down', pieces, FLOOR, W), [], `gap ${gap}: every end is caught`);
     // (the way off the shelf's open end: the run of wood at its height he walks along, run on or not, and off its left end at full
     //  speed the FIRST wood he lands on is a catch beside the column, his middle LAND_IN inside its ends (landings.ts, D46), both settings)
-    let S: Platform = pieces[0];
+    let S = pieces.find((p) => p.type === 'solid' && Math.abs(p.y - shelf.y) <= 1 && p.x <= shelf.x && p.x + p.width >= shelf.x)!;
     for (let q; (q = pieces.find((r) => r !== S && Math.abs(r.y - S.y) <= 1 && Math.abs(r.x + r.width - S.x) <= 1)); ) S = q;
     for (const setting of ['easy', 'normal'] as const) {
       const w = new Landings(pieces, setting).walk(S)[1];
