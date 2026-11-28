@@ -1,8 +1,7 @@
 # ENG-ROOF: a down tower never roofs a bounce piece: his head room over it and its throw column kept, in the tower piece for every world (R-165.594)
 
 ## EXACT NEXT STEP (box 2 end; RULED: class A accepted; (a) land ba8f4b10, then (b) at once, the next B box if this one ends)
-1. (a) LAND: merge dcccd164 = ba8f4b10 + t-eng-w3 44e0bbbdb by hash (branch t-eng-roof-land); tsc + the 8 tower files, then tierBots
-   green, then fast-forward t-eng-w3 to it, `git ls-remote` equal, hash to the lead. State: see box 2 "LANDING".
+1. (a) LANDED: t-eng-w3 = dcccd1641ae661fe9ae07f1eec5b4334bce608af (= ba8f4b10 + 44e0bbbdb by hash; ls-remote equal; hash sent).
 2. (b) THE MEND BESIDE THE COLUMN (needed for 3-1 READY: 0 refusals at roll 0 from the throw column). tower.ts step 4 (a bough under the
    end): before it refuses, try a catch left or right of each bounce's column (span +-22), the nearest that keeps every reach and head
    room; SLIDE (out 60, back 30) and catchW 180 shut it out today. RED first from a class-B seed: easy 9 roll 0 (end 737-917 @5761,
@@ -55,6 +54,7 @@ LESSONS APPLIED: D115 (both trees frozen), D57 (queue read each step and push), 
 - CLASS B, 26 rolls (seeds 2,3,4,6,7,9,10,15,19,20,22,23,24 x both): roll 0 REFUSED (unmendable blind drop), so the seed search lays a
   different stage (the 41-platform gap: n3 160->195, seed 3->10946). RED as the packet words it. What it bans: 98-150 px over the bounce
   (lands on it: refusal right) on 6 seeds; only 212-220 px (his feet top out 33 px under it: HEAD's margin) on 5; head room on 2.
-- LOCK: box 1's 102/102 unchanged (no castBots owed); t-eng-w3's own 3-1 draft 48/48 identical by full hash. GATES on ba8f4b10:
-  tool line, tipwalk, registrycheck exit 0; seedlist 1-4 PASS (100). tierBots: next push. LANDED: NO (class B waits on the ruling).
+- LOCK: box 1's 102/102 unchanged (no castBots owed); t-eng-w3's own 3-1 draft 48/48 identical by full hash. GATES on ba8f4b10: tool
+  line 354/355 (0 fail, 1 todo), tipwalk, registrycheck PASS, tierBots 9/9, seedlist 1-4 PASS (100); on dcccd164: tsc 0, tower 8 123/123.
+- LANDING: t-eng-w3 44e0bbbdb -> dcccd164 (fast-forward, ls-remote equal), after both tails GREEN (the lead's relays) and the ruling.
 - Learned: count moved rolls by a full diff with ids dropped, never a length; refusals from every roll's log. LESSONS: D15 D57 D36 D30 D52 D117.
