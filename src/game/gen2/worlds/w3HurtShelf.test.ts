@@ -72,7 +72,7 @@ test('a hurt shelf under a storey end is REFUSED (ruling (a): a tower descent is
   try {
     for (const d of ['normal', 'easy'] as const) for (const seed of [1, 2, 3]) {
       setDifficulty(d);
-      let s; try { s = new RealPlay('3-1', seed, { ...levelConfig('3-1'), unlocked: true }); } finally { setDifficulty('normal'); }
+      let s: InstanceType<typeof RealPlay>; try { s = new RealPlay('3-1', seed, { ...levelConfig('3-1'), unlocked: true }); } finally { setDifficulty('normal'); }
       const T = (s.stage as Any).gen2.tower;
       for (const bed of s.platforms.filter((q) => q.pit === 'hurt')) {
         const onto = towerDescents(s.platforms, T.floorY, T.width).filter((q) => q.y1 === bed.y && q.x >= bed.x && q.x <= bed.x + bed.width && Math.abs(q.end - bed.x) > 2 && Math.abs(q.end - bed.x - bed.width) > 2);
