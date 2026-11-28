@@ -1,6 +1,6 @@
 # ENG-CATCH-f: the down tower never lays a catch twice, no two pieces of wood overlap, and the named check refuses any that do; onto t-eng-w3 (R-165.561)
 
-## EXACT NEXT STEP (box 10, ENG-CATCH-o: castBots 1-4 classed: 7 PASS->FAIL rows (ii), one with its (ii) untraced (middle easy 6); THE LOCK 101/102, 1-4 alone moved, key sets equal; NOT LANDED; R-165.561, R-165.573)
+## EXACT NEXT STEP (box 10, ENG-CATCH-o: castBots 1-4 classed: all 7 PASS->FAIL rows (ii), middle easy 6 settled by a fresh put-down; THE LOCK 101/102, 1-4 alone moved, key sets equal; NOT LANDED; R-165.561, R-165.573)
 (written 12:01 PM Sat 11-28 ET by `TZ=America/New_York date`, at the hand-over; started 11:42 AM ET Sat 11-28 on d8b8a1073. t-eng-w3 = f7e76b765
 by `git ls-remote` at the start (unmoved). The candidate is 1b289d86f, FROZEN (detached worktree, `chattr -R +i src tools`, a write
 refused); the base is 7a580aefc, frozen the same way. node_modules symlinked into both. npm ci and `git fetch --unshallow` ran as tracked
@@ -22,6 +22,15 @@ NEXT, IN ORDER (on the same frozen head 1b289d86f; nothing below has started unl
    On the candidate, if it climbs 677 to 3302, that is class (ii): name the state. If it fails the same way fresh, run the same toy on
    the base with the bough end set back to 580 (or on base itself, put down at 616,3662): if base climbs and the candidate does not,
    that is class (i): STOP and message the lead.
+   **DONE INSIDE THIS BOX, the decisive run (proof-o/trace/freshput.mts, fresh-*.txt): CLASS (ii).** The middle bot on easy 6 is put
+   down FRESH on the first frame with the rescue's own call (`placeAt`, firsttimer.ts:4526). At 580,3662 on the CANDIDATE it climbs from
+   the bough to 843@3302 (660-1020) at 8.7 s, after 3 take-offs from 3662. On BASE at 580,3662 it climbs at 8.1 s, after 4. Put at
+   616,3662, the times are the same: 8.7 s cand, 8.1 s base. So the merged bough and its new left end do not stop this bot's climb. Its
+   132 take-offs and 8 falls in the full run come from its own state on arrival: what it carries from the run, which placeAt does not
+   reset (placeAt resets only jump, airFrom, blockedT, the checkpoint and the route progress, firsttimer.ts:4526-4539). That includes
+   the 8 falls off vine 580 recorded before rescue 2. The fresh runs end shrine 122.5 s cand / 82.6 s base; those times run from a
+   mid-stage put and are not castBots rows. **ALL 7 PASS->FAIL ROWS ARE NOW (ii), each on a trace.** Messaged to the lead. LAND per
+   NEXT 3 once the tails' counts are in.
 2. (TAILS RUNNING, not yours) shards 1-6, `deploy.yml:38` word for word (`npx tsx --test --test-shard=<i>/6 src/audio/*.test.ts src/game/*.test.ts
    src/components/*.test.ts src/components/**/*.test.ts src/game/gen2/*.test.ts src/game/gen2/worlds/*.test.ts src/game/art/*.test.ts`),
    on frozen 1b289d86f: TAIL-CATCH-a shards 1-3 + seedlist 1-4, TAIL-CATCH-b shards 4-6 + the CI tool line (gates.yml:157) +
@@ -49,7 +58,8 @@ DONE THIS BOX:
   middle easy 6, 77.77 s, 522 -> 548 (5626-5907), 448-1280 + 548-1148 @5626 -> 448-1148; middle easy 8, 46.90 s, 215 -> 241 (7293-7574),
   141-251 + 241-601 @7293 -> 141-601; middle easy 11, 34.83 s, 743 -> 717 (8255-8536), 0-817 + 117-717 @8255 -> 117-817; middle normal 6,
   109.13 s, 792 -> 766 (5626-5907), 0-866 + 166-766 @5626 -> 166-866.
-- **CLASS: all 7 are (ii), a fair route remains and the bot chose differently** (messaged to the lead with the evidence, before step 2):
+- **CLASS: all 7 are (ii), a fair route remains and the bot chose differently** (messaged to the lead with the evidence before step 2;
+  middle easy 6 settled after the lock by the fresh put-down in NEXT 1):
   (a) the same setting and seed is held on the candidate, unrescued and over the floor, by 2 to 4 other bots (normal 3 kid/middle/expert;
   normal 15 kid/adult/child/middle; normal 16 kid/adult/middle; easy 6 kid/adult; easy 8 kid/adult; easy 11 adult/child; normal 6
   kid/adult); (b) the stall or "fell back down from here" spots are passed unrescued ON THE CANDIDATE by the holders (proof-o/trace/passes.txt
@@ -89,7 +99,7 @@ SUGGESTION (a ready packet, not this job's): firsttimer's rescue never fired on 
   Objective: a bot that stands still for N s with no stuck record is rescued or recorded as stuck, so a stage can't time out without a
   name. Files: tools/inspect/firsttimer.ts. Done-item: a planted toy (a bot parked on a ledge it does not leave) that times out with
   stuck [] before the change, and records a stuck entry after it.
-UNRESOLVED (named plainly): the middle easy 6 class is open (NEXT 1, the lead's ruling B). The normal-4 stills are not shot. The tails'
+UNRESOLVED (named plainly): the normal-4 stills are not shot. The tails'
   counts are not in. reference/handoffs/engine-core.md is NOT rewritten this box (nothing in the engine changed, and the box went to
   the trace). Not landed: t-eng-w3 = f7e76b765.
 LESSONS APPLIED: D170/D171 (castBots first: the one gate that can still send the fix back); D115 (both trees frozen, a write refused before
