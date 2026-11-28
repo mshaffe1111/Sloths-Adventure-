@@ -9,6 +9,23 @@ t-eng-slide's code head is 44e0bbbdb (frozen: the tails TAIL-SLIDE-a/-b run its 
    the lead before pushing.
 3. `git ls-remote origin t-eng-w3` equal to the landed hash; message the lead the hash.
 4. The unlit trace is done (Box 2): cause A the bot (firsttimer.ts glowJump), cause B the measure (dark.ts litAhead, the lead's call).
+5. AFTER the landing (the lead's E1 job; not before, it would void the tails): retire the zone line "Too dark to see. Stand still and
+   listen..." for the keeper's `3.dark.fallback` "Too dark? Stand still. The glowworms will wake." (t-story 3557af5c,
+   reference/story/lines-3-1.md:68, word for word; "Never where `3-1.teach.still` already played": a condition to build and test;
+   `3-1.teach.still` is not on 44e0bbbdb, find it on the landing base). Box 2's read-only prep on 44e0bbbdb: the line is
+   ZONE_LINE.darkStill, src/game/dotTips.ts:215 (not engine.ts), said at engine.ts:2009-2014 when a dark zone has a sleeping light;
+   the same words also at dotTips.ts:119 (the heard-tip map), dotLinesData.ts:187/:191 (hint.3-1/3-2.dark, the keeper: RETIRE),
+   protoStage.ts:2340/:2375. World 8: its dark zones lay the firefly's always-lit lights, so they take ZONE_LINE.dark ("So dark.
+   Follow the fireflies."), not darkStill, and 8-4 is a lanternRun (no zone line): World 8 does not share it (prove it in the test:
+   every World 8 stage's dark zone has no sleeping light). kitStage.ts:358-360 lays sleeping lights (it gets the new line). A
+   playerText test holds the new words.
+6. THE LEAD'S RULINGS (box 2's trace): ONE E1 change after R-165.580 lands, ONE freeze, ONE tail round: item 5 (ZONE_LINE) + Cause A
+   R-165.597 (fix the BOT, firsttimer.ts: the jump judged by its planned flight, both presses, on airStep as overStop does) + Cause B
+   R-165.598 (fix the MEASURE, dark.ts: a crossing is lit if the light he actually comes down in is lit; the 11-25 ruling, a grounded
+   slide he turns back from is no going over, stays). Each a planted red; castBots 3-1 both settings x40 base vs fix, every moved row
+   traced; the lock if dark.ts reaches the lay (say whether it does). DEADLINE: A+B not frozen when the second E1 box after box 2
+   starts -> freeze ZONE_LINE ALONE and land it (3-1 READY tonight needs the words); A+B follow. Pre-freeze, freeze, hash to the
+   lead for tails, land on t-eng-w3.
 
 ## Box 2 (ENG-SLIDE-b): 3-1's two unlit rows traced (read-only, frozen worktree at 44e0bbbdb; both reproduce, unlit 1 each)
 Scripts and outputs in proof/: traceUnlit.mts, landUnlit.mts, nodouble.mts; trace-, land-middleE13/N30-44e0bbbdb.txt, nodouble-middleE13.
@@ -29,8 +46,8 @@ Scripts and outputs in proof/: traceUnlit.mts, landUnlit.mts, nodouble.mts; trac
   past GLOW_JUMP whose second press carries him over a sleeping rim, RED on 44e0bbbdb first.
 - **Cause B, the MEASURE (row 30):** RimWatch counts a jump past a rim once he sinks below its height (dark.ts:583) and litAhead reads
   the rim's own drop-landing light (dark.ts:604), so a jump that comes down on lower lit ground past the rim is named "landing dark".
-  Fix belongs in the verdict's run half (dark.ts, Engine): the crossing judged by the light over where he came down. It changes the
-  lead's 11-25 ruling on going over: **the lead's call first.**
+  Fix belongs in the verdict's run half (dark.ts, Engine): the crossing judged by the light over where he came down. **The lead
+  ruled: fix the measure (R-165.598); Cause A filed R-165.597.**
 - **The level/kit: no fault.** darkGaps 0 on both rolls (seed 30 on Normal, seed 13 on Easy, the settings they ran): every rim has a light a stop on its own piece wakes,
   so a player had the fair way at both rims (stand at the rim, its glow wakes).
 - **Second runs (level.md rule 28)**: castBots middle seeds 41-80, both settings, on 44e0bbbdb (`--rows`, cast/castbots-3-1-draft-
@@ -39,6 +56,12 @@ Scripts and outputs in proof/: traceUnlit.mts, landUnlit.mts, nodouble.mts; trac
   at 134.53 s, 166 px above it; down at 134.967 s on 267-562 y 8638 (the rim's own landing) under sleeping light 47: blind, cause A
   again. **A: two blind runs (13, 56), plus 30's harmless one. B: one run (30); no second in 160 runs (child+middle 1-40, middle
   41-80), named plainly.**
+- **The landing**: waits on the lead's relay of the tails (EXACT NEXT STEP 2-3); nothing pushed to t-eng-w3 in box 2 yet.
+- **Learned**: a dark stop judged at a fixed distance (GLOW_JUMP) misses any move the bot stretches after it is judged (a planned
+  second press): judge the planned move's whole flight from his own constants, as overStop does. "Unlit" is not "blind": trace where
+  he came down and what lit it before calling a row the bot's (30 was the measure's). castBots `--rows` needs its path.
+- **Lessons applied**: LAWS 3 (the engine's frames, not the line's words); D59 (no run left in the background at a push); D57 (the
+  queue read at every push); D52 (every file:line re-grepped on 44e0bbbdb last).
 
 ## The root: the BOT (one frame trace each)
 - **The bot** (`proof/trace-74-4f49571e0.txt`, `proof/trace74.mts`): draft 3-1, child Easy, roll 74 on 4f49571e0. He is in the AIR at

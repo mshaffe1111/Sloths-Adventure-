@@ -24,7 +24,8 @@ Merged at INT-14 (11-20, t-int-14): §0zq-25d/§0zq-25c ENG-25c (2-5's snap rows
   Fix in the bot: the jump judged by its planned flight, both presses, on airStep, as overStop judges a fall; from his constants.
   (B) THE MEASURE: RimWatch/litAhead (src/game/gen2/dark.ts) judge a jump that comes down on lower ground past a rim by the rim's
   drop-landing light, even when he came down inside an always-lit light (middle Normal 30: down on 412-625, 98 px from always-lit
-  light 63, r 190; the drop it names, 634-838, he never went to). A change to the lead's 11-25 ruling on going over: the lead's call.
+  light 63, r 190; the drop it names, 634-838, he never went to). The lead ruled: A R-165.597 (bot), B R-165.598 (a crossing is lit
+  if the light he actually comes down in is lit; the 11-25 grounded-slide ruling stays), one E1 change with ZONE_LINE, one freeze.
   Proofs: reference/qa-reports/ENG-SLIDE/REPORT.md "Box 2".
 
 ## 0zr-CATCH. ENG-CATCH-f..i (t-eng-catch-f -> t-eng-w3, 11-27): the down tower's guarantee (R-165.561)
