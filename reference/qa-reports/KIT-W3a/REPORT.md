@@ -10,18 +10,24 @@ as written, NOT RUN in the box, never to be loosened (law 22): fix the brick (wi
  span [0, 0.9] from d's near end; pipeline.ts:3074 flips it on a leftward storey); d's drop 180-200 -> 230-250 (the cloud's box rises 220,
  zones.ts:342 SPORE_BOX, so c's rim stands above it); exitDy 360 -> 410. Widths unchanged (1020 declared, bar 1026).
  FIND: the REAL drops are NOT the declared dy: seed 1 Normal a@4849, b,c@5069, d@5397 (a->b 220, c->d 328, not 160-180 / 230-250): the
- tower's storey lay moves them (engine; file:line not found in the box). At span [0, 0.7] the Normal landing (x 430, 159 px into d = 0.84)
+ lay scales a brick's dy by tempo (pipeline.ts:1430 `dy *= T.rise`; the lead's message, read late at the line: I missed my queue at
+ the push, D57). c->d builds at 328, PAST the 300 px sight (TOWER.see): NAMED; it re-rolls when the engine's unscaled dyPx band lands. At span [0, 0.7] the Normal landing (x 430, 159 px into d = 0.84)
  missed the patch (456-589) and took a glowworm, not the puff (Easy lit: 233 in 149-316). So [0, 0.9]: the clear far end is only 10%
- (19 px): ROUGH, named; the fix is a wider d (shrink the start bank a to 150-160, d to 210-220; a is no landing), after the dy finding.
+ (19 px): ROUGH. AND span 0.9 is sized to the SCALED landing: that codes around pipeline.ts:1430 (rule 26). RETRACTED: the wider-d fix.
+ The next box puts the span back to [0, 0.7] (the design's landing, as q's), measures puffc at 0.7, and names every unlit roll as the
+ :1430 scale's until dyPx lands (test 6 stays as written, red on those rolls, never loosened).
 R1 AFTER (b) at span [0, 0.7] (boxr/r1n-b.txt): 16 rolls: 0 clean, 0 flags-only, 16 refused-other, 0 threw. FAMILIES: signature pool short g
  16; FLAGS 16 (was 15: engine, ENG-FLAG; the moved drop); #soft laid hurt 16 (engine, R-165.609); #dark@puff 'no section in the pool lays
  @puff' 16 -> 0 (the pool check, nodeAsks.ts:244, is pool-wide, so W's goes too); NEW 2/16 '#dark@puff: no spore zone in its span (laid
  dark)' on "Wf#_>" (W's own lay: q's shelf fills it on merge). C's @puff lines: 0. content 'g' laid untyped/climb/bounce 2 each, S node only.
-NEXT, in order: 1. find easy 2's landing x vs the patch; widen d (start bank a 150-160, d 210-220); puffc.mts 16/16 LIT; w3Row31.test 6/0; R1 again; PLANT: drop the zone ->
- C's '#dark@puff' line + no clocked light (red), restore by the inverse edit. 2. Ask '@parent' which two signature bricks q took; build the
- other two (beat 12 ideas, 3-1.md :32), each toy + plant + R1. 3. merge t-kit-w3a-puff by hash when sent. 4. the dy finding to the lead.
+NEXT, in order: 0. MERGE 9c01b3ccdee09b9f72f49bb06982badb0133882c (t-eng-w3: R-165.603 + the dark words 47b7953e) BY HASH; re-run dark.test
+ and darkBots on the merge; trace each of box n's 13 darkBots reds left through the test's own assert and expected value; counts to the lead.
+ 1. span back to [0, 0.7]; puffc.mts; w3Row31.test; R1 again; PLANT: drop the zone ->
+ C's '#dark@puff' line + no clocked light (red), restore by the inverse edit. 2. SIGNATURE split set by the lead: q builds w3-31-sig-curtain-drop and
+ w3-31-sig-pool-drop; I build the drop past the thorn shelves and the drop lit by a puff (3-1.md :32), drops declared as the design asks, each toy + plant + R1. 3. merge t-kit-w3a-puff by hash when sent. 4. the dy finding to the lead.
 POLISH CHECK: NO stills: every roll still refuses (S pool short 16/16), no accepted lay to shoot (rule 29). The 10% clear end is rough.
-LEARNED: a brick's declared dy is not the drop the tower lays: read the built platforms before sizing a patch to a landing.
+LEARNED: a brick's declared dy is not the drop the tower lays (pipeline.ts:1430): read the built platforms, but size to the design, never
+ to the scale (rule 26). Read the queue at EVERY push (D57): the answer was there 15 min before I guessed around it.
 LESSONS APPLIED: D15 (plant waits, named), D40, D59 (runs named UNRUN), level.md 22 (no engine line), 23 (real row).
 
 ## EXACT NEXT STEP (box p, KIT-W3a-p; written 5:46 PM Sat 11-28 ET by `date`, at the line)
