@@ -5,7 +5,7 @@ Head: t-kit-w3a = the commit after d3ab80548 (this note); game code = b136926d7 
 STEP 1 DONE: w3ids 223 ours / 135 theirs / 225 merged, nothing lost; manifest 17 sections (theirs' 11 in). tsc exit 0. generalitycheck
 PASS (26 literals, 26 known). W3 tests on b136926d7 (one file at a time, boxm/w3tests.txt): dark.test 16 pass / 4 fail
 (box l's dark draft, RED by design until R-165.603), darkBots 20 / 13 (attributed below), w3HazardAsks 7 / 0, w3.test 10 / 2 (the flags,
-below), w3Level 7 / 0, w3Lure 6 / 0, w3Noise 14 / 0, w3Tower W3TOWER
+below), w3Level 7 / 0, w3Lure 6 / 0, w3Noise 14 / 0, w3Tower 13 / 0 (finished 4:38 PM ET, past the line; started inside the box)
 STEP 2 (R1) RED, 16 rolls (1-8 x both), 7 clean, 9 refused, 0/16 with 3-1's string laid (boxm/r1-real-row-b136926d7.txt, probe/r1.mts,
 GEN2_DRAFT=3-1, libstage buildStage = the real row + listJudge):
  (1) the REAL row (stageTable.ts:96 DRAFT_TABLE '3-1') carries NO node string: gen2.codeString undefined on all 16. 3-1.md's string
