@@ -27,8 +27,9 @@ import { G } from '../../protoStage.ts';
 import { DARK_EMIT, DARK_GLOW_PROPS, darkEnds } from '../dark.ts';
 import { lureEmitters, lureProps, type LureRow } from '../lureLay.ts';
 import { soundEmitters, soundProps, type SoundRow } from '../soundLay.ts';
-import type { HazardDef, HazardLay } from '../nodeAsks.ts';
-import type { CreatureDef, NodeJob, SectionPiece, SectionTemplate, Socket, WorldKit, WorldManifest } from '../types.ts';
+import { TYPE_OF_LETTER, type HazardDef, type HazardLay } from '../nodeAsks.ts';
+import { parseCode } from '../nodeCode.ts';
+import type { ContentType, CreatureDef, GraphBrief, NodeJob, SectionPiece, SectionTemplate, Socket, WorldKit, WorldManifest } from '../types.ts';
 import { W1_KIT } from './w1.ts';
 
 /** World 3's ground: the floor line (the bottom of the way down), a ledge's depth and how deep a soft fall's bed lies */
@@ -587,4 +588,34 @@ export function w3Manifest(): WorldManifest {
  *  chime stone's and the spore patch's (the call, 3-3) */
 export function w3World(): WorldKit {
   return { manifest: w3Manifest(), emit: { ...DARK_EMIT, ...soundEmitters(W3_SOUNDS), ...lureEmitters(W3_LURE) } };
+}
+
+// ───────────────────────────── 3-1's row: its graph and brief ─────────────────────────────
+
+/** the stage 3-1's graph and brief are keyed by (the brief is read by the stage id gen2 was handed) */
+export const STAGE_31 = '3-1';
+
+/** 3-1's ONE graph: reference/design/3-1.md's node string, word for word (origin/t-design-31-32 98a419dd9, "THE NODE STRING"); w3.test
+ *  holds the built roll's gen2.codeString to it (level.md rule 23: R1 is read from the REAL row, never a probe config) */
+export const ARC_31 = 'A Tg1:#soft D_ Pf1<:#dark Xg1>:#dark R Dc1_ Wf1>:#dark@puff R Pb1< Cg1>:#dark@puff R Sg1_<:#dark E';
+
+/** 3-1's deal, read from its own string (one source: a content letter a node names is one share of its type) */
+const DEAL_31: Partial<Record<ContentType, number>> = {};
+for (const t of parseCode(ARC_31)) {
+  const ty = t.content ? TYPE_OF_LETTER[t.content] : undefined;
+  if (ty) DEAL_31[ty] = (DEAL_31[ty] ?? 0) + 1;
+}
+
+/** 3-1's brief, all of it data (the brief KIT-W3a's probe configs rolled, box m: quiet ends, level trend, no forks; it teaches the
+ *  stillness, W3_LESSON.still, the teach node Tg1; the dealt content exactly the string's) */
+export const BRIEF_31: GraphBrief = { ends: 'quiet', trend: 'level', branching: 'none', teaches: [W3_LESSON.still], deal: DEAL_31, dealExact: true };
+
+/**
+ * World 3's kit with 3-1's graph and brief over it (stageTable.ts DRAFT_TABLE '3-1' kit 'w3-31', listed.ts KITS), the way the shipped
+ * stages' rows carry theirs (w2Arc25.ts kitLib25): the graph list and briefs are 3-1's alone, so no other stage on World 3's kit (3-2's
+ * toys, 3-3's call) sees a graph and its pool keeps fitting as before (types.ts SectionTemplate.jobs: read only in a world with graphs).
+ */
+export function kitLib31(): WorldKit {
+  const k = w3World(), M = k.manifest;
+  return { ...k, manifest: { ...M, graphs: { list: [{ id: 'w3-31-arc', archetype: 'sprint', code: ARC_31 }], briefs: { [STAGE_31]: BRIEF_31 } } } };
 }
