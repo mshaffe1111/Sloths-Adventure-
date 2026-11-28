@@ -1,7 +1,7 @@
 # ENG-SLIDE (R-165.580): the slide-off over a dark own-light rim
 
 ## EXACT NEXT STEP (stamped Sat 11-28 12:50 PM ET by `TZ=America/New_York date`; box 1's line is 28 minutes after its 12:37 PM start)
-Box 1 landed NOTHING on t-eng-w3. On t-eng-slide (8b461113a, = 4f49571e0 + the toy, the plant and the bot fix): the base-vs-fix
+Box 1 landed NOTHING on t-eng-w3. On t-eng-slide (9ba461fc5, = 4f49571e0 + the toy, the plant and the bot fix): the base-vs-fix
 castBots on draft 3-1 (child + middle, both settings, seeds 1-40) and the whole darkBots / firsttimer test files were started inside
 the box; box 1 records them in this report past the line (the rows under `cast/`). The successor then:
 1. reads `cast/` (base 4f49571e0 vs fix): names every moved row (end, time, rescues, dark.unlit, dark.gaveUp); any NEW unlit, stuck or
@@ -42,11 +42,12 @@ the box; box 1 records them in this report past the line (the rows under `cast/`
 2. **The fix, in the bot** (`tools/inspect/firsttimer.ts`, glowWait + `overStop`): in the air, moving at a dark rim (not a run-off
    rim; not given up; its landing not lit DARK_AHEAD), if his fall on his steer (airStep) comes down on that rim's piece short of its
    end and his stopping distance at the speed he lands with (his LONGEST late lift-off, releaseMax[1] frames, then groundStep's slide)
-   passes the rim, the stop starts in the air (`glowStop.air`): he steers back (the thumb's own reversal, with its travel) until his
+   passes the rim, and that piece is the FIRST his fall comes down on (a piece over it under his way, a jump to a higher ledge, is
+   where he lands: no stop; and none on a vine swing or a climb), the stop starts in the air (`glowStop.air`): he steers back (the thumb's own reversal, with its travel) until his
    fall let go comes down where he can stop short; landed, it is the stop as any other (held on the rim's piece, the turn, the lip
    hold). From his own constants, never a stage number. Stages with no dark rims are untouched (glowWait returns before it).
 3. **The plant** (`noAirStop`, "no dark stop from the air (noAirStop, the plant)"): the fix removed, the toy is RED; with it GREEN.
-   `proof/` holds the run: the four lip/slide toys 4/4 on 8b461113a (the lip toy and its noLipHold plant unchanged).
+   `proof/toys-fix.txt`: the four lip/slide toys 4/4 on 9ba461fc5 (the lip toy and its noLipHold plant unchanged).
 4. Roll 74 itself on the fix (`proof/trace-74-fix.txt`): unlit [] (the run's lay is the same; the run itself moves earlier, as any
    bot change moves the draws).
 5. castBots base vs fix, the whole test files: started in box 1, recorded below past the line.
@@ -57,6 +58,12 @@ No screen, art or engine code changed (a bot and a test). Nothing to shoot.
 ## Pushback
 - The packet's step 4 asks for `git diff --stat 4f49571e0 HEAD -- src` empty for a bot-only change: it shows darkBots.test.ts (a test
   under src/). The engine-code diff, `-- src ':!src/**/*.test.ts'`, is empty.
+
+## Box 1's runs (started inside the box on 9ba461fc5; the base on a worktree at 4f49571e0)
+- castBots draft 3-1 (`GEN2_DRAFT=3-1 ... --stage 3-1 --seeds 1-40 --bots child,middle --setting both --par 2 --rows`): base and fix
+  running; recorded here with every moved row when they finish.
+- the whole darkBots.test.ts and firsttimer.test.ts: running.
+- fast gates on 47da86446: tsc 0, timecheck PASS, roadmapcheck PASS, knowncheck PASS, generalitycheck PASS.
 
 ## Unresolved (box 1)
 - castBots base vs fix, the whole darkBots and firsttimer files: running at the line; box 1 records them here.
