@@ -23,7 +23,7 @@ Lists (`npx tsx tools/engine/registrycheck.ts --lists` on the frozen tree, lists
 | seedlist 1-3 --check | PASS, exit 0 | 100 seeds, 0 of 100 refused | 0.7 min |
 | seedlist 1-4 --check | PASS, exit 0 | 100 seeds, 0 of 100 refused | 3.0 min |
 | seedlist 1-5 --check | PASS, exit 0 | 150 seeds, 0 of 150 refused | 2.5 min |
-| tierBots.test.ts | TIERBOTS_VERDICT | TIERBOTS_COUNTS | TIERBOTS_TIME |
+| tierBots.test.ts | PASS, exit 0 | tests 9, pass 9, fail 0, cancelled 0, skipped 0, todo 0 (all 200 calibration runs replay exactly as committed) | 4.5 min (268.4 s) |
 
 No red, so nothing was run alone on main 49fdc8cb6.
 
@@ -37,4 +37,9 @@ No red, so nothing was run alone on main 49fdc8cb6.
 
 ## EXACT NEXT STEP
 
-NEXT_STEP
+Stamped Sat Nov 28 12:30 PM ET. Nothing left for TAIL-29b: every gate assigned here finished green. Lists 1-6..1-9 belong to TAIL-29g and
+2-1..2-7 and 2-9 to TAIL-29d (the lead's split). The lead merges their counts with this table for 2-9's full seedlist line (17 lists).
+Still to do outside this task: fix gates.md row 8's floor (100, not 300) and its time (0.7 to 4.5 min a list), via a lead-approved doc edit.
+
+Lessons applied: D67 (no shell wait loops in the foreground; every wait was a background loop capped at 2 min),
+law 3 (I checked the 100-seed floor in seedList.ts before calling a 100-seed list green), law 5 (no gate skipped; the cut was in scope, not in checks).
