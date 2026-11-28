@@ -55,12 +55,20 @@ for (const seed of (process.env.SEEDS ?? '1,2,3,4,5,6,7,8').split(',').map(Numbe
   const tNode = secs[ti].node;
   const drops = [secs[ti], ...secs.slice(ti + 1).filter((s) => s.node === tNode && s.template === 'w3t-drops')];
   // each landing: the piece's top (he stands on it: 100 px over it to 40 px into it), and the fall column from the piece before it
+  // (a built section carries no pieces: its shelves are the platforms in its leg's x span and y band, in the leg's order; every one
+  //  after the first is a landing)
+  const legs = st.gen2.tower?.route?.legs ?? [];
   const spans: Box[] = [];
-  for (const s of drops) for (let i = 0; i < s.pieces.length; i++) {
-    const pc = s.pieces[i]; if (!pc.landing) continue;
-    const p = pc.platform, prev = s.pieces[i - 1]?.platform;
+  for (const s of drops) {
+    const leg = legs[secs.indexOf(s)]; if (!leg) continue;
+    const ylo = Math.min(leg.entry.y, leg.exit.y) - 60, yhi = Math.max(leg.entry.y, leg.exit.y) + 60, left = leg.exit.x < leg.entry.x;
+    const shelves = (st.platforms as any[]).filter((p) => p.x < s.x1 + 2 && p.x + p.width > s.x0 - 2 && p.y >= ylo && p.y <= yhi && p.height <= 120 && p.width >= 60)
+      .sort((p, q) => (left ? q.x - p.x : p.x - q.x) || p.y - q.y);
+    for (let i = 1; i < shelves.length; i++) {
+    const p = shelves[i], prev = shelves[i - 1], pc = { key: String(i) };
     spans.push({ what: `${s.template}#${pc.key} land x${Math.round(p.x)}-${Math.round(p.x + p.width)} y${Math.round(p.y)}`, x0: p.x - 30, x1: p.x + p.width + 30, y0: p.y - 100, y1: p.y + 40 });
-    if (prev) { const gx0 = Math.min(prev.x + prev.width, p.x), gx1 = Math.max(prev.x + prev.width, p.x); spans.push({ what: `${s.template}#${pc.key} fall x${Math.round(gx0)}-${Math.round(gx1)}`, x0: gx0 - 20, x1: gx1 + 20, y0: prev.y - 100, y1: p.y + 40 }); }
+    { const e0 = left ? prev.x : prev.x + prev.width, e1 = left ? p.x + p.width : p.x, gx0 = Math.min(e0, e1), gx1 = Math.max(e0, e1); spans.push({ what: `${s.template}#${pc.key} fall x${Math.round(gx0)}-${Math.round(gx1)}`, x0: gx0 - 20, x1: gx1 + 20, y0: prev.y - 100, y1: p.y + 40 }); }
+    }
   }
   const H = hurts(st);
   if (process.env.PLANT && spans[0]) {

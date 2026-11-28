@@ -34,8 +34,10 @@ for (const seed of (process.env.SEEDS ?? '1,2,3,4,5,6,7,8').split(',').map(Numbe
   const route = st.gen2.tower?.route, secs = st.gen2.sections as any[];
   const ti = secs.findIndex((s) => s.template === 'w3-still-dark-3-1'), leg = route?.legs?.[ti];
   if (ti < 0 || !leg) { console.log(`${d} ${seed}: NO 3-1 T: ${secs.map((s) => s.template).join(' ')}`); n++; continue; }
-  const a = secs[ti].pieces.find((p: any) => p.key === 'a').platform, b = secs[ti].pieces.find((p: any) => p.key === 'b').platform;
-  const left = b.x < a.x;
+  // (a built section carries no pieces: T's shelves are the platforms under its leg's entry (a) and exit (b))
+  const on = (pt: { x: number; y: number }) => st.platforms.find((p: any) => p.x - 2 <= pt.x && pt.x <= p.x + p.width + 2 && Math.abs(p.y - pt.y) < 60);
+  const a = on(leg.entry), b = on(leg.exit);
+  const left = leg.exit.x < leg.entry.x;
   const rim = leg.s0 + Math.abs(leg.entry.x - (left ? a.x : a.x + a.width));
   const di = secs.findIndex((x: any) => x.template === 'w3t-drops'), dl = route.legs[di];
   const ds = dl && st.platforms.find((p: any) => p.x - 2 <= dl.entry.x && dl.entry.x <= p.x + p.width + 2 && Math.abs(p.y - dl.entry.y) < 60);
