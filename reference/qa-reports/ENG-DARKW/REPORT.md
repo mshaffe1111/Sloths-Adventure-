@@ -12,8 +12,8 @@ t-eng-w3 dcccd1641 merged BY HASH (46106ac9c). NOT frozen. FIRST the zone-closen
    glowStop = { rim, since } and return {} (as glowJump). A flight that lands back on the piece or on higher ground is no going over.
    Planted toy first in src/game/gen2/darkBots.test.ts (lipToy :569 is the template): a tier bot pressed past GLOW_JUMP whose second press carries him over a sleeping
    rim, RED on the wip before the fix; a plant flag (as noAirStop) RED with the fix removed.
-2. castBots 3-1 x40, child,middle,expert, both settings, base dcccd1641 (RUNNING at hand-over, /home/user/wt/cast/rows-base-dcccd1641.jsonl,
-   sum-base-dcccd1641.txt; frozen worktree /home/user/wt/land) vs the fix head: every moved row traced (rule 28); expected middle Easy 13
+2. castBots 3-1 x40, child,middle,expert (expert Normal only), base dcccd1641 DONE (cast/rows-, sum-base-dcccd1641.*): pass child N 16
+   E 2, middle N 9 E 1, expert N 10; unlit exactly middle Normal 30 and middle Easy 13 (box 2's rows reproduce). Fix head vs it: every moved row traced (rule 28); expected middle Easy 13
    and middle Normal 30 clear, nothing new unlit. Then lockall --check with the key-set diff (B is inside RimWatch only: no lay read).
 3. Pre-freeze (D168) vs the landing base: tsc; generalitycheck; the whole files dark.test, darkBots.test, firsttimer.test, dotTips.test,
    playerText.test, plus every test importing firsttimer.ts / castBots.ts / dark.ts (D118). Freeze; hash to the lead for 6-shard tails;
