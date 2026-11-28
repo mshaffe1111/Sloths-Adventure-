@@ -45,6 +45,9 @@ NEXT (lead's addition, after step 4, before the freeze): wire 3-1's approved wor
 reference/story/lines-3-1.md, `git show`): 3-1.teach.still/.drop/.puff, 3-1.dot.sky, 3-1.way (only if wayside.ts has a stage-1 slot),
 3-1.mission, 3-1.clue (changed), the journal lore (changed); retire float.dark, hint.3-1.dark, hint.3-1.open, hint.3-1.spores as the
 file says; then playerText.test, storyTipScan, teachFirstScan on 3-1 and tipwalk whole, with counts.
+STEP 3 BASELINE (the six configs on this head's game code 8a106fd83, BEFORE the tower merge; 12:18 PM ET; box7/probe6/):
+all five 78/80 (reds e11 e19, the 497/498 px blind drops: the tower guarantee's), throws 0; root-down 80/80, two-roots 80/80, cap-down
+80/80, throws 0; cap-steps and shelf-hops were still running at the line (finished and recorded in the next commit).
 Method used: level.md rules 23 (ready on a real row), 27 (judge what was BUILT: the beats read from the laid code), 14 (each number names
 its head). Lessons applied: D19 (a harness must call what the stage calls: the audit brief's teaches [] is not 3-1's), D36 (status -sb
 before each commit, ls-remote after each push), D30 (stamps from date), D57 (ReadNotifications at each push). Method update (PROPOSED):

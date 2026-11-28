@@ -1,0 +1,1 @@
+   normal 33 tower: a blind drop off the piece at x 283-463, y 10965: 319 px to its landing (in view: within 300)
