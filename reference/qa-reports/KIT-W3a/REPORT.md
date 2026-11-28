@@ -1,6 +1,6 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
-## EXACT NEXT STEP (box p, KIT-W3a-p; written 5:47 PM Sat 11-28 ET by `date`, at the line)
+## EXACT NEXT STEP (box p, KIT-W3a-p; written 5:46 PM Sat 11-28 ET by `date`, at the line)
 Head: t-kit-w3a 0d5478dfe (pushed; ls-remote = HEAD). Commits: b85cd8165 ruling (1), 0d5478dfe ruling (2) beat 10. Nothing merged (no
 landed hash sent; t-kit-w3a-puff not merged: not yet ready). No run left in the background (D59). Beat 12's brick NOT started (cut for the box).
 (1) DONE b85cd8165: w3ThornGaps31's gaps PLAIN (`hurt` dropped; the comment says it returns in the commit that merges 604 (a), with a test).
