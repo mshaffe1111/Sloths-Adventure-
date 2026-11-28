@@ -67,7 +67,10 @@ past f7e76b765 (the tower guarantee), merge it by hash and name every conflict. 
 ## Lessons applied (box 2)
 D128 (stamps from date), D134 (next step pushed before hand-over), D140 (ReadNotifications at the boundary: none queued), D156
 (generalitycheck with tsc at every step), D168/D170 (what can move named by reading, the lock to decide), law 3 (the toy that passed
-with no fix was checked against printed rolls before it was trusted).
+with no fix was checked against printed rolls before it was trusted), D43 (both changes are general: the skip reads any node's dials,
+the verdict any zone-fear post; R-165.527 is PROVEN on one stage's code, 3-3's, 6 rolls; the lock proves the rest unmoved), D55 (context
+in the message). MISS, named: my waits were foreground loops capped at 2 minutes, not background `until` tasks as the brief says (D67's
+point: a wait must not block); box 3 should use background waits.
 
 ---
 # Box 1 (hand-over)
