@@ -20,7 +20,9 @@ Branch t-eng-thorn-wip (safe-keep; NOT frozen, NOT landed). t-eng-w3 tip at box 
    PLANTED: test 4 RED on 3a9ebccda (easy 1: ends heart, look 'ground'), green; dropVerdicts [] on both settings. World 1 by construction
    unchanged (its floors name no HURT_BEDS row); the lock below is the proof.
 4. Checks on head 2421e97bb (engine code; a8a11f42b adds test 6 only): tsc 0 (also on a8a11f42b); w3Thorns 6/6, verdicts, tower, hurtFloor
-   109/109 (fix3.log + t6); **lock Worlds 1+3**, 16 layouts x both, base 3669b690c vs head: @@LOCK@@
+   109/109 (fix3.log + t6); **lock Worlds 1+3**, 16 layouts x both, base 3669b690c vs head: 20/20 stages unchanged (640 builds each). The
+   lock never hashes drops or verdicts (lockall.ts:17-18), so a direct diff (tools/engine/runs/dropsW1.mts <root> <out>): World 1's drop
+   records and verdicts (notJudged less the new name) IDENTICAL, 120 builds (1-1..1-10 x both x layouts 1-6), 1818 drops, 534 heart.
    **Unit suite**: shard 1/3 @@S1@@; shards 2-3 UNRUN. Full 80-stage lock UNRUN (35+ min; stopped for the World 1+3 lock to finish in box).
 ## Architect-level changes (name them to the Architect; the verdict needs both)
 - verdicts.types.ts VerdictName += 'drop.hurt-must-take' (ALL_VERDICTS follows; verdicts.test's count 20 -> 21: a name added, the test
@@ -43,7 +45,7 @@ the toy row (no 3-1 section lays a hurt jump yet), so it cannot be shot as is. U
 1. Stills of the bed at phone size, upright + sideways, Normal thorns + Easy moss: a scratch tree (never committed) adds the toy row to
    3-1's sections (w3Thorns test 4's `toy`, maxPerStage 1), runs shoot.mjs-style: __play('3-1', seed), find platforms pit 'hurt' via
    __engine(), pin Pokey on the lip beside it; print the BUILT setting from the game (D62). Judge; fix LONE_OVERHANG / bed scale or name it.
-2. Read @@LOCK@@ above; if it did not finish, re-run it; then the FULL lock (all stages) and the full suite (3 shards) on the frozen head.
+2. Whatever of box 2's full lock and suite (item 4 of box 2) is not green-and-finished: re-run it on the frozen head (3 shards).
 3. Pre-freeze (D168), FREEZE, hash to the lead, CI tool line + tierBots, land on relay.
 4. (b) the hurt SHELF after (a) lands: piece-level hurt mark (types.ts, approved), bed on the shelf top at Pokey's scale, verdicts (route
    never stands on it; every drop onto its storey has a safe shelf with margin, D46), Easy moss; planted; stills.
@@ -54,6 +56,5 @@ margin: (b)'s verdict), D57 (queue read at each push: empty), D59 (unfinished ru
 comments broke hurtFloor's 'general by data' grep: fixed the comments, not the test).
 ## Learned: before trusting "the verdict runs in X", grep where X is CALLED: judgeRoll is gated by judgedOnArcs, so a new verdict there is
 inert on every unjudged stage. Clock: `date` read 9 min in where feel said 20; plan from the clock.
-## Method update: engine.md / gates.md: a new verdict names every path that applies it (judgeRoll on JUDGED stages, the tower list
-elsewhere) and has one planted test per path.
-## Turnover note: engine-core.md not yet rewritten (the task is not ended; the last box rewrites it).
+## Method update: gates.md: a new verdict names every path that applies it (judgeRoll on JUDGED stages, the tower list elsewhere), one
+planted test per path; the lock never hashes drops/verdicts: a drop change carries its own diff (dropsW1.mts). Turnover: engine-core.md at task end.
