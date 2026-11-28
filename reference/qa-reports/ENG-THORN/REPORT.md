@@ -1,8 +1,9 @@
-# ENG-THORN (R-165.604): box 4 (ENG-THORN-d), written 4:33 PM Sat 11/28 by `date`; base t-eng-thorn-wip e8975d4e6 (t-eng-w3 e55091bca merged at 01aca27f)
-**EXACT NEXT STEP (at the line):** (1) when the per-world locks finish, `python3 lockcmp.py` (base e8975d4e vs head 3424799a + the draw files,
-frozen trees; expect 0 moved: no shipped roll lays a wall-less bed on this base; 3-1 seed 1's own roll lays none). (2) Pre-freeze (D168) on
-the frozen head: every test file importing pipeline/verdicts/tower/hurtBeds/protoArt/w1Pits/w3 (139+, i.e. the suite: 3 shards). (3) FREEZE
-(a) (chattr; one hash) -> '@parent'; land on the lead's relay (merge t-eng-w3's then-tip by hash, re-check, ff, ls-remote equal). (4) (b).
+# ENG-THORN (R-165.604): box 4 (ENG-THORN-d), at the line 4:43 PM Sat 11/28 by `date`; base t-eng-thorn-wip e8975d4e6 (t-eng-w3 e55091bca merged at 01aca27f)
+**EXACT NEXT STEP (at the line):** (1) read the 3 suite shards' counts on the frozen head (scratch `suite-i.txt`; started 4:37 PM, 0 not ok
+so far) and paste their counts line here. (2) Pre-freeze (D168): that suite covers every src test file importing pipeline/verdicts/tower/hurtBeds/
+protoArt/w1Pits/w3; the CI tool line (tools/engine library/seedlist/yield/paintFall + tools/inspect travelBots, tierBots) also imports
+pipeline: NOT run yet, run it on the frozen head before the freeze. (3) FREEZE (a) (chattr; one hash) -> '@parent'; land on the lead's relay (merge t-eng-w3's then-tip by
+hash, re-check, ff, ls-remote equal). (4) (b) on the same base: the hurt shelf = a shaft shelf carrying a bed (this box's base shape).
 Box 1-3 detail: `git show e8975d4e6:reference/qa-reports/ENG-THORN/REPORT.md`.
 ## Box 4 done-items
 1. **NO BED FLOATS (engine, general, rule 22).** pipeline.ts hurt branch: a hurt floor no bank reaches (`banksAt` empty: a tower's, lips are
@@ -21,7 +22,11 @@ Box 1-3 detail: `git show e8975d4e6:reference/qa-reports/ENG-THORN/REPORT.md`.
 3. Thorn art: W1's brambles, unchanged (World 3 thorn cut stays the lead's art job).
 5. **Runs (counts lines):** w3Thorns + verdicts + tower on the lay fix: 96/96 pass, 0 fail. Base e8975d4e, each alone: w3Lure 6/6,
    w3Level 7/7 (pre-edit), w3Noise 12/12 (its start straddled the edit: re-run on the frozen head). Frozen head (3424799a + draw files),
-   each alone: w3Lure 6/6; w3Level, w3Noise, w3Thorns: see the line below when they finish. tsc 0. generalitycheck PASS (26 literals, 26 known).
+   each alone: w3Lure 6/6, w3Level 7/7, w3Noise 12/12, w3Thorns 7/7 (all 0 fail, exit 0). tsc 0. generalitycheck PASS (26 literals, 26
+   known). knowncheck PASS. roadmapcheck PASS, timecheck PASS (after unshallow, on 8c35797f). **FULL LOCK** (per world, base e8975d4e vs
+   frozen head = 8c35797f's src, 16 layouts x both settings, every non-secret stage lockall lists): 100 stages, 3200 builds, all 10 worlds
+   key sets equal, **0 moved** (every run exit 0). D170: no shipped stage moves, so no castBots run is owed.
+   Full unit suite on the frozen head: 3 shards started 4:37 PM (results: the line under "Unresolved" when they land).
 ## Polish check (box 4; tools/engine/hurtshoot.mjs, now `[port] [dsf]`, shot at dsf 2 on a frozen scratch tree = head + the toy row)
 BUILT (printed by the game, D62): Normal 'w3-thorn' zone hard, Easy 'w3-moss' zone soft; bed x 760..846 y 1275, now h 24 (a shelf).
 Sheet: reference/qa-reports/ENG-THORN/shots/box4-3-1-shelf-sheet.jpg (Normal land | Easy land / Normal port | Easy port).
@@ -35,7 +40,7 @@ Sheet: reference/qa-reports/ENG-THORN/shots/box4-3-1-shelf-sheet.jpg (Normal lan
 1. 3-1's own roll (this base, seed 1, both settings) lays NO hurt bed; the stills are the toy. The beat-4 thorns are on the level's branch.
 2. The lips are real ground (safe beside the bed): the look and the collision agree. A lip that cannot be laid is named by the check.
 ## Unresolved
-Lock per world (running past the line), pre-freeze (D168), FREEZE (a), landing, (b): all NOT done (see EXACT NEXT STEP). One-walled hollows
+Suite shards (running past the line: counts below when they land), FREEZE (a), landing, (b): NOT done (see EXACT NEXT STEP). One-walled hollows
 in a world with no pit painter: not covered by the check (no roll lays one).
 ## Lessons applied: D40 (the base built first, (b) reuses it), D59 (runs past the line named, waited for before stop), D168 (named, not run),
 D170 (no shipped stage expected to move; the lock proves it), rule 22 (engine only, no level data), rule 29, D62, D41, D57 (queue read at push).
