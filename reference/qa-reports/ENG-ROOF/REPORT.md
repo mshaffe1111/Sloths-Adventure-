@@ -1,9 +1,9 @@
 # ENG-ROOF: a down tower never roofs a bounce piece: his head room over it and its throw column kept, in the tower piece for every world (R-165.594)
 
 ## EXACT NEXT STEP (box 4 end; (b) FROZEN at ae212a7f, step 1 ALL GREEN, sent to the lead; (A) in code at ef0f9d52, not frozen)
-1. STEP 2 on frozen ae212a7f: tool line 355 tests, 354 pass, 0 fail, 1 todo (= box 2's); tipwalk, registrycheck, tierBots: RESULTS_PENDING.
-2. When the lead relays both tails (TAIL-ROOFB-a/b) green: merge t-eng-w3's tip by hash if it moved (tsc + the 8 tower files), fast-
-   forward t-eng-w3 to ae212a7f (or the merge), `git ls-remote` equal, hash to the lead.
+1. STEP 2 GREEN on frozen ae212a7f (sent): tool line 355, 354 pass, 0 fail, 1 todo (= box 2's); tipwalk PASS; registrycheck PASS; tierBots 9/9.
+2. Relay 1 of 2 READ: TAIL-ROOFB-b (shards 4-6) GREEN. On relay 2 (TAIL-ROOFB-a, 1-3) green: t-eng-w3 is dcccd164 (ls-remote), an
+   ancestor of ae212a7f, so fast-forward it to ae212a7f (if its tip moved: merge it by hash, tsc + the 8 tower files); ls-remote; hash.
 3. (A) at ef0f9d52 (tower.ts 4c runOnto, ontoWood shared with 4b, steals in fair/unfair; toy 'ENG-ROOF (A)' RED/GREEN/planted done):
    KIT DONE: the kit's 48 rolls (e80ca0aa + (A) + probe patch, frozen): 0 refusals on 0 rolls ((b): 4 on 4), 0 errors; 8 of 48 moved
    vs (b) (kit-moves-b-to-A.txt): seeds 11, 19 both settings now lay the asked seed (intended); n21 e2 e6 e20 same seed: platform
