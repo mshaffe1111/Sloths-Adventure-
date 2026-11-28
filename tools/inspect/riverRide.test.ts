@@ -211,9 +211,16 @@ const said = (r: ReturnType<typeof castRun>) => `${r.bot} ${r.setting} seed ${r.
 //  reference/qa-reports/ENG-THUMB/d/up-c14-2-1-childmiddle-normal.txt): RESCUED off while clean on: child N 5, 7, 8, 16 (0 -> 8 lives,
 //  kept), 17, 19, 24, 26, 32, 35; 5+ MORE LIVES: 18 child N seeds, 6 (1 -> 13, clean both ways) and 17 (0 -> 12) the widest, then 15
 //  (0 -> 11, kept) and 8 (0 -> 11, kept); no middle seed (best +4). Seed 7 is replaced by seed 6)
+// (INT-R6-b, R-165.574, re-planted ONCE at the SAME bar on release 6's combined head: any branch holding both C14's re-plant and
+//  74d88d236's rebuilt 2-1 proven list (ENG-QUIET-c) has the child on Normal, seed 8, losing only 1 more life without the skill (1 -> 2,
+//  clean both ways). The search on release-0.10.5 97412bf96 (2-1 child and middle on Normal, seeds 1-40, skill on and off, castRun as
+//  here: reference/qa-reports/INT-R6/b/up-r6b-2-1-childmiddle-normal.txt on t-int-r6): RESCUED off while clean on: child N 5, 7, 16
+//  (0 -> 8 lives, kept), 17, 19, 24, 26, 32, 35; 5+ MORE LIVES: 17 child N seeds, 6 (1 -> 13, kept) and 17 (0 -> 12) the widest, then
+//  15 (0 -> 11, kept), 26 (0 -> 11, rescued off), 11 (1 -> 11, a KEPT_CLEAN row), 39 and 40 (0 -> 10; 40 a KEPT_CLEAN row); no middle
+//  seed (best +4). Seed 8 is replaced by seed 39 (0 -> 10, clean both ways, no other test's row))
 const UPSTREAM_CASES: Array<[string, 'normal' | 'easy', number]> = [['child', 'normal', 16]];
-const UPSTREAM_LIVES: Array<[string, 'normal' | 'easy', number]> = [['child', 'normal', 15], ['child', 'normal', 8], ['child', 'normal', 6]];
-/** with the against-the-flow skill off, at least this many more lives than with it (measured +8 on each of UPSTREAM_LIVES on 11-24; +7, +14, +6 on the re-planted rows 11-25; +17, +11, +6 on the session 12 re-plant, CI-15; +14, +13, +11 on the C12 re-plant, R-165.465; +11, +11, +12 on the C14 re-plant) */
+const UPSTREAM_LIVES: Array<[string, 'normal' | 'easy', number]> = [['child', 'normal', 15], ['child', 'normal', 39], ['child', 'normal', 6]];
+/** with the against-the-flow skill off, at least this many more lives than with it (measured +8 on each of UPSTREAM_LIVES on 11-24; +7, +14, +6 on the re-planted rows 11-25; +17, +11, +6 on the session 12 re-plant, CI-15; +14, +13, +11 on the C12 re-plant, R-165.465; +11, +11, +12 on the C14 re-plant; +11, +10, +12 on the R-165.574 re-plant, release 6) */
 const UPSTREAM_MORE = 5;
 // (ENG-285c, the lead's ruling 2 (A): on the final judge model the child on Easy, seeds 20 and 23, crosses clean without the skill, and
 //  bankUp moves no life and no rescue anywhere (2-1 every cast bot both settings 1-40; 2-2 lays no river running back at him; the toy
@@ -238,7 +245,7 @@ const UPSTREAM_MORE = 5;
 //  clean crossing with both skills on)
 const KEPT_CLEAN: Array<[string, 'normal' | 'easy', number]> = [['child', 'normal', 40], ['adult', 'normal', 16], ['child', 'normal', 11]];
 
-test('2-1, against the flow and up the far bank on: the child on Normal (16, 15, 8, 7, 40, 11) and the adult on Normal (16) cross clean', () => {
+test('2-1, against the flow and up the far bank on: the child on Normal (16, 15, 39, 6, 40, 11) and the adult on Normal (16) cross clean', () => {
   for (const [bot, setting, seed] of [...UPSTREAM_CASES, ...UPSTREAM_LIVES, ...KEPT_CLEAN]) {
     const r = castRun(bot, setting, '2-1', seed);
     assert.ok(crossedClean(r), said(r));
@@ -275,7 +282,7 @@ test('2-1, he never runs off the front of the log he just landed on: the child o
   const r = castRun('child', 'normal', '2-1', 11);
   assert.ok(crossedClean(r), said(r));
 });
-test('planted: with the against-the-flow skill off, the child on Normal is rescued on 2-1 (16) and loses 5+ more lives (15, 8, 6)', () => {
+test('planted: with the against-the-flow skill off, the child on Normal is rescued on 2-1 (16) and loses 5+ more lives (15, 39, 6)', () => {
   const withIt = UPSTREAM_LIVES.map(([bot, setting, seed]) => castRun(bot, setting, '2-1', seed));
   SKILLS.upstream = false;
   try {
