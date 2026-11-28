@@ -3634,7 +3634,13 @@ export class FirstTimerRun {
     const p = this.sim.p, pc = r.piece;
     if (p.y > pc.y) return false;
     const b = { x: p.x, y: p.y, vx: p.vx, vy: p.vy };
-    for (let n = 0; n < 90 && b.y < pc.y; n++) airStep(b, DT, dir);
+    // (the first piece his fall comes down on must be the rim's: one over it, under his way (a jump to a higher ledge), is where he lands)
+    const tops = (this.sim.platforms as Array<{ x: number; y: number; width: number; broken?: boolean }>).filter((q) => q !== pc && !q.broken && q.y >= p.y && q.y < pc.y);
+    for (let n = 0; n < 90 && b.y < pc.y; n++) {
+      const was = b.y;
+      airStep(b, DT, dir);
+      if (b.vy > 0 && tops.some((q) => was <= q.y && b.y >= q.y && b.x >= q.x && b.x <= q.x + q.width)) return false;
+    }
     if (b.y < pc.y || b.x < pc.x || b.x > pc.x + pc.width || (r.x - b.x) * r.dir < 0) return false;
     const g = { x: b.x, y: 0, vx: b.vx, vy: 0 }, way: -1 | 1 = b.vx >= 0 ? 1 : -1;
     for (let i = 0; i < this.who.releaseMax[1] && g.vx * way > 0; i++) groundStep(g, DT, way);
@@ -3659,7 +3665,7 @@ export class FirstTimerRun {
       // (the stop from the air: steering back until his fall, let go, comes down where he can stop short of the rim; on the ground it is
       //  the stop as any other, held on the rim's piece)
       const stop = this.glowStop, { rim } = stop;
-      if (!p.grounded && !p.climbing) {
+      if (!p.grounded && !p.climbing && !p.isVineSwinging) {
         if (this.glowGo(rim, ahead + this.who.stopReact)) { this.glowStop = null; return null; }
         return this.overStop(rim, 0) && p.vx * rim.dir > 0 ? (rim.dir > 0 ? { left: true } : { right: true }) : {};
       }
@@ -3698,7 +3704,7 @@ export class FirstTimerRun {
     //  inside his own stopping distance of it (draft 3-1 child Easy roll 74: down at his run 6 px inside the rim at x 514, his stop taken
     //  on his first grounded frame, his late lift-off ran him on over it dark). So the stop starts in the air, while his fall on his
     //  steer comes down on that piece inside his stopping distance of the rim (overStop): he steers back until it does not)
-    if (!p.grounded && !p.climbing && !this.who.noAirStop && Math.abs(p.vx) > 0) {
+    if (!p.grounded && !p.climbing && !p.isVineSwinging && !this.who.noAirStop && Math.abs(p.vx) > 0) {
       const mv: -1 | 1 = p.vx > 0 ? 1 : -1;
       const airRim = this.glowRims.find((r) => r.dir === mv && !r.runOff && !this.glowGaveUp.has(r) && unlitNow(r) && this.overStop(r, dir));
       if (airRim) {
