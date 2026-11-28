@@ -45,16 +45,16 @@ No screen or art changed; Dot's words only (the keeper's). The bubble is not sho
 - World 8 does not share darkStill: dotTips.test "World 8 does not share darkStill" (every World 8 stage, layouts 1-2, both settings:
   no dark zone with a sleeping light, zoneLine gives the fireflies' line) PASS, proof/w8-nodarkstill.txt.
 
-## Suggestions: kit lane: key 3-1.teach.puff's words in FIRST_OF to the puff's thing so a puff zone line falls back the same way.
+## Suggestions: (kit lane) key 3-1.teach.puff's words in FIRST_OF to the puff's thing so a puff zone line falls back the same way.
 
 ## Unresolved
-A (R-165.597) not built; castBots fix not run; lockall, pre-freeze, freeze, tails, landing: not done. FOUND (fix FIRST next box): the zone loop
-(engine.ts:2005) judges "close" by x alone; on 3-1's down tower RealPlay says the fallback at 0.03 s, x 140 y 580, the top, nothing dark
-near (proof/zlfirst-wip.txt; the old line the same on 44e0bbbdb: pre-existing), so it comes BEFORE the kit's arrival teach: both said. Fix: close by the zone's box, y too; planted first.
-
-## Method update: a zone/fallback line is tested as the code the engine calls (zoneLine), never a source grep alone (D19).
+A (R-165.597) not built; castBots fix not run; lockall, pre-freeze, freeze, tails, landing: not done. FOUND (fix FIRST next box): RealPlay 3-1
+says the fallback at 0.03 s, x 140 (proof/zlfirst-wip.txt; the old line the same on 44e0bbbdb): the first dark box starts 256 px right at
+his height (proof/zbox-wip.txt), close by the 420 px rule, so it comes BEFORE the kit's arrival teach. Fix: zoneLine DEFERS (zoneHinted not
+set) while a teach of the same thing ahead is unshown; planted first.
+## Method update: a fallback line is tested as the code the engine calls (zoneLine), and its ORDER against the teach in RealPlay.
 
 ## Learned: diff every lane touching the same files first: the kit already retired the rows; tests sit mid-file so the kit's merge clean.
-- Lessons applied: LAWS 3 (the zone loop and dotGuideHelp read first); D50 (the new words keyed in FIRST_OF); D57; D59 (RUNNING named).
+- A claim about where things lie is printed (zbox) before it is written: "nothing dark near" was wrong for 1 min. Lessons: LAWS 3 (the zone loop and dotGuideHelp read first); D50 (the new words keyed in FIRST_OF); D57; D59 (RUNNING named).
 
-## Turnover note: reference/handoffs/engine-core.md not rewritten in box 1 (the successor's, with A).
+## Turnover note: engine-core.md not rewritten in box 1 (the successor's, with A).
