@@ -1,13 +1,14 @@
 # ENG-ROOF: a down tower never roofs a bounce piece: his head room over it and its throw column kept, in the tower piece for every world (R-165.594)
 
-## EXACT NEXT STEP (box 3 end; (b) on t-eng-roof-wip-b 51154ce6, base t-eng-w3 dcccd164; box3/TRACE.md has the detail)
+## EXACT NEXT STEP (box 3 end; (b) DONE, freeze candidate t-eng-roof-wip-b ae212a7f; RULED by the lead: freeze (b) FIRST, then (A))
 1. DONE in box 3: n7's toy (tower.test.ts 'drafted 3-1 normal 7'): RED on dcccd164 (380 px), GREEN, planted (no-bough branch out) RED (box3/n7-toy-*).
-2. THROW-COLUMN REFUSALS LEFT: 0 of 48. The 4 left (Easy's lay, roll 0; box3/dump-left-refusals-11-19.txt, one.mts + a DUMP line in a
-   scratch tree): a CATCH 31-211@4150 (s11) / 33-213@4109 (s19), its fall line 235/237 short of sound wood 254/264 by 19-27 px, NO bounce
-   within 300 px across or 620 under. s19's is on base too, identical; s11's is newly exposed (base refused roll 0's Normal lay first).
-   Lead rules (READY R1 = 0 refusals): widen 4b's run-on-onto-wood to such ends, or not. 7 same-seed moves DIFFED (samesed-moves-pdiff.txt):
-   sections, vines, ropes, zones, pickups, foes, flags same; 2-5 platforms swapped each, all 'free'. Still owed: is each a 4b lay; s19.
-3. lockall --check vs lock-base-4f49571e0.json.gz (= ba8f4b10, box 1) + key-set diff, frozen tree; seedlist 1-4; pre-freeze (D168); freeze.
+2. FREEZE (b) at ae212a7f (frozen tree): lockall --check vs lock-base-4f49571e0.json.gz (= ba8f4b10, box 1) with the key-set diff;
+   seedlist 1-4 --check; pre-freeze (D168: tsc 0 and generality PASS at ae212a7f in box 3; the 8 tower-importing test files); freeze;
+   hash to the lead (tails); land on t-eng-w3 by hash when ruled. The base suite on dcccd164: UNRUN to the end (1742 reported, 0 'not ok').
+3. THEN (A), its own change, next B box: the run-on-onto-wood mend for ANY catch whose fall line falls short of sound wood (bounce or
+   not), the same D46 walk-off check; toy RED first on s19 (red on base too) and s11 (box3/dump-left-refusals-11-19.txt: catches
+   31-211@4150, 33-213@4109, fall lines 235/237, wood 254/264, no bounce); target 0 refusals on the kit's 48 rolls. Still owed from (b):
+   each of the 7 same-seed moves shown a 4b lay (samesed-moves-pdiff.txt: all other layers same, 2-5 platforms each, all 'free'); s19.
 ## 1. Done-items with evidence (t-eng-w3 4f49571e0 by `git ls-remote` at 1:05 PM ET and unmoved at every check since)
 1. TOY RED then GREEN, tower.test.ts 'towerCatches going down never roofs a bounce piece ... (ENG-ROOF, R-165.594)': the kit's shelf,
    cap and cap shelf as a toy. RED on 4f49571e0: `cap 569: the catch at x 744-924, y 501 lies 68 px over the bounce cap: his head room
@@ -55,6 +56,5 @@
 - KIT e80ca0aa, 48 rolls (box2's trace.mts + a per-roll marker; PROBE patch; refusals.mjs counts REFUSED and Easy-lay FAIL lines): base
   56 refusals on 28 rolls; fix 4 on 4, none throw-column (step 2); 0 errors both. 33 moved (kit-rolls-cmp.txt): 24 now lay the asked
   seed at roll 0 (seeds 2-4 6 7 9 10 15 20 22-24, both), 7 same seed re-laid (n5 n8 n14 n16 e5 e14 e16), seed 19 42928->27090 (both).
-- UNRUN at hand-over: lock, pre-freeze, freeze; base suite on dcccd164 still running (1572 reported, 0 'not ok' so far).
 - Learned: read the invariant a fix must satisfy before shaping the fix (a 'beside' catch the straight-drop reading cannot see is no
   catch); count refusals from EVERY refusal form (my first count missed Easy's FAIL lines: 24 read, 56 real). LESSONS: D15 D21 D30 D36 D46 D52 D57 D59 D117.
