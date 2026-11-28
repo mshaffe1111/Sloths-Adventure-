@@ -1,6 +1,103 @@
 # ENG-CATCH-f: the down tower never lays a catch twice, no two pieces of wood overlap, and the named check refuses any that do; onto t-eng-w3 (R-165.561)
 
-## EXACT NEXT STEP (box 9, ENG-CATCH-n: a merge is laid like any catch; f7e76b765 merged; pre-freeze 1153/1155, its one red inherited (R-165.576); NOT frozen-gated, NOT landed; R-165.561, R-165.573)
+## EXACT NEXT STEP (box 10, ENG-CATCH-o: castBots 1-4 classed: 7 PASS->FAIL rows (ii), one with its (ii) untraced (middle easy 6); THE LOCK 101/102, 1-4 alone moved, key sets equal; NOT LANDED; R-165.561, R-165.573)
+(written 12:01 PM Sat 11-28 ET by `TZ=America/New_York date`, at the hand-over; started 11:42 AM ET Sat 11-28 on d8b8a1073. t-eng-w3 = f7e76b765
+by `git ls-remote` at the start (unmoved). The candidate is 1b289d86f, FROZEN (detached worktree, `chattr -R +i src tools`, a write
+refused); the base is 7a580aefc, frozen the same way. node_modules symlinked into both. npm ci and `git fetch --unshallow` ran as tracked
+tasks, both exit 0.)
+NEXT, IN ORDER (on the same frozen head 1b289d86f; nothing below has started unless it says so):
+1. THE LEAD RULED B (message after the classes): the class for middle easy 6 must rest on a trace, not a reading. FOUND THIS BOX
+   (proof-o/trace/attempts-easy6.txt, from the candidate's and base's frame paths): the climb from 480-1100@3662 to 660-1020@3302 is four
+   tree_climb vines, x 677/732/788/843, y 3302-3662, IDENTICAL on both trees. Every successful pass (base middle at 143.8 s; candidate kid
+   at 84.5 s and adult at 93.0 s) takes off at x 643-699, grabs vine 677 at y 3654.7, then moves to x 704.5 at y 3625.3, and stands on
+   843@3302 2.7 to 4.9 s later. The candidate's middle takes 132 take-offs from the bough between rescue 2 (117.9 s) and rescue 3
+   (318.6 s). Its first one is at 118.633 s from x 641.3, the same take-off: it grabs 677 at 3654.7, then at 119.1 s jumps to vine 732
+   at y 3548.8 and falls back to 3662. Others jump left off the vine and land at x 481.7, the bough's NEW left end (on base that x is
+   the hole). The kid arrived at the same spot (it climbed vine 580 and stood at 580,3662) and passed first time. So the take-off and the
+   vines are the same; what differs is the middle bot's move on vine 677. NOT YET PROVEN WHY: its own state (the 8 falls off vine 580
+   before rescue 2; firsttimer's "fell back down from here" memory) or the new left end (the run-up it turns back to). THE DECISIVE
+   RUN, one per tree: the middle bot on easy 6 put down FRESH at 580,3662 (no rescue history). firsttimer has no start-at option
+   (RunOptions: cap, realInput, onFrame, route, rescueAfter, portrait, trial, dotSetting, knows), so build it in a scratch copy of
+   rowtrace.mts: on the first frame, place him with the same call a rescue's put-back uses (firsttimer.ts:1461 `placeAt`) and run on.
+   On the candidate, if it climbs 677 to 3302, that is class (ii): name the state. If it fails the same way fresh, run the same toy on
+   the base with the bough end set back to 580 (or on base itself, put down at 616,3662): if base climbs and the candidate does not,
+   that is class (i): STOP and message the lead.
+2. (TAILS RUNNING, not yours) shards 1-6, `deploy.yml:38` word for word (`npx tsx --test --test-shard=<i>/6 src/audio/*.test.ts src/game/*.test.ts
+   src/components/*.test.ts src/components/**/*.test.ts src/game/gen2/*.test.ts src/game/gen2/worlds/*.test.ts src/game/art/*.test.ts`),
+   on frozen 1b289d86f: TAIL-CATCH-a shards 1-3 + seedlist 1-4, TAIL-CATCH-b shards 4-6 + the CI tool line (gates.yml:157) +
+   tierBots; read their counts lines. YOURS: the normal-4 stills at y 10364 on both trees, upright and sideways, looked at first (proof-l/shoot14.mjs).
+   Every red: file:line, run alone on 7a580aefc (R-165.576's mixer/support.test.ts:27 is inherited and outside the suite globs).
+3. LAND on t-eng-w3 by fast-forward from f7e76b765 (`git push origin 1b289d86f:refs/heads/t-eng-w3`, no force, never rebase), only
+   after the lead has read the classes below and the gates are green; `git ls-remote` equal; message the lead the hash and every counts line.
+DONE THIS BOX:
+- STEP 1, castBots 1-4 FIRST (D170/D171): `--stage 1-4 --seeds 1-16 --setting both --par 4 --rows`, on the frozen candidate and the frozen
+  base, run side by side (11:45:05 to 11:46:53 AM ET; proof-o/cast14-*.txt, *.jsonl, cast14-times.txt). Compared with proof-j/castcmp.py,
+  floor 100 s (proof-o/castcmp-14.txt): **holds 94 -> 94 of 144.** adult easy 16->16, adult normal 16->15, child easy 6->7, child normal
+  3->4, expert normal 8->7, kid easy 14->14, kid normal 12->13, middle easy 11->8, middle normal 8->10. Under the floor 0 on both.
+  DETERMINISM: this box's base rows equal box 7's committed proof-l/cast14-base.jsonl exactly (castcmp: 0 regressions, 0 gains).
+  **7 PASS->FAIL:** adult normal 3 (118.5 s | the 1200 s cap, rescued x0), expert normal 15 (155.8 s | rescued x2), expert normal 16
+  (194.1 s | x1), middle easy 6 (181.1 s | x5), middle easy 8 (180.8 s | x1), middle easy 11 (185.9 s | x3), middle normal 6 (213.4 s |
+  x1). **7 FAIL->PASS:** child easy 5, child normal 14, expert normal 3, kid normal 16, middle normal 3, 10, 13.
+- EVERY MOVED PASS->FAIL ROW TRACED (proof-o/trace/: rowtrace.mts is castRun's own call, `cap: 1200, dotSetting: true`, writing every frame
+  and the first frame's wood and vines; each trace reproduces its castBots row's end, time and rescues; part.py, vinediff.py, spots.py,
+  pass.py read them. The 5 MB of frame paths are not committed: rowtrace.mts remakes them.) **ONE MECHANISM IN ALL 7:** the two runs
+  are identical frame for frame until the first frame the candidate bot grabs a tree_climb vine that stands 26 px from where it stood on
+  base. The trim's seam at that vine's top merged, so the bough there has no face at the old x, and climbX stands the vine off another face.
+  The parting frame, the vine (base -> cand), and the wood that changed at its top:
+  adult normal 3, 16.53 s, vine 1036 -> 1010 (y 9762-10043), 650-1010 + 1002-1110 @9762 -> 650-1110; expert normal 15, 36.20 s, 956 -> 930
+  (7422-7703), 0-1030 + 470-930 @7422 -> 470-1030; expert normal 16, 74.13 s, 752 -> 726 (6933-7214), 0-826 + 266-726 @6933 -> 266-826;
+  middle easy 6, 77.77 s, 522 -> 548 (5626-5907), 448-1280 + 548-1148 @5626 -> 448-1148; middle easy 8, 46.90 s, 215 -> 241 (7293-7574),
+  141-251 + 241-601 @7293 -> 141-601; middle easy 11, 34.83 s, 743 -> 717 (8255-8536), 0-817 + 117-717 @8255 -> 117-817; middle normal 6,
+  109.13 s, 792 -> 766 (5626-5907), 0-866 + 166-766 @5626 -> 166-866.
+- **CLASS: all 7 are (ii), a fair route remains and the bot chose differently** (messaged to the lead with the evidence, before step 2):
+  (a) the same setting and seed is held on the candidate, unrescued and over the floor, by 2 to 4 other bots (normal 3 kid/middle/expert;
+  normal 15 kid/adult/child/middle; normal 16 kid/adult/middle; easy 6 kid/adult; easy 8 kid/adult; easy 11 adult/child; normal 6
+  kid/adult); (b) the stall or "fell back down from here" spots are passed unrescued ON THE CANDIDATE by the holders (proof-o/trace/passes.txt
+  for each row's first one or two; trace/fromspots.txt for the rest, the spot's y read from his frames at castBots' stuck x). Three
+  exceptions: easy 11 rescue 2 at x 279 y 4307 is passed by the adult (71.4 s) but not the child, and base's middle stalled at this same
+  spot too (box 7). Easy 6 rescue 5 at x 472 y 3662 is passed by neither holder; it is the left end of 480-1100@3662, the closed hole.
+  Easy 6 rescue 3 is THE WEAK ONE, below; (c) the wood and vines within 400 px of each spot are identical on both trees
+  (trace/spots.txt), with two exceptions, both passed on the candidate. Expert normal 15 rescue 1 at x 1036 y 5512: 996-1176@5698 ->
+  1054-1176@5698; kid, adult and middle pass it at 67.4, 57.1 and 71.6 s. Middle easy 6, where the 100 px hole at x 480-580 y 3662 is
+  closed (580-1100 -> 480-1100), the vine moved 554 -> 580 under it, and 0-1076 + 536-976 @3943 -> 536-1076: there the kid and adult climb
+  the vine at 580 from y 3936 and stand on 480-1100@3662 unrescued (83.8 and 90.1 s), and both finish (121.5 and 126.2 s). The routes are
+  the moved vines, climbed by the bots that hold.
+  **THE WEAK ONE (middle easy 6 rescue 3), NOT TRACED:** the middle bot falls back 8 times at x 677 y 3655 (118.5 to 318.6 s, 2979 frames
+  near it). That is the climb from the bough at 3662 to 660-1020@3302. Kid and adult take it on the candidate (take-off 643 and 699 on
+  480-1100@3662, standing on 3302 at 89.4 and 95.9 s). Base's middle took the same climb first try (take-off 644 on 580-1100@3662,
+  148.0 s). The vines from 3302 to 3662 are identical on both trees, and the only wood change there is the bough's left end, 580 -> 480,
+  64+ px from every take-off. WHY the middle bot fails it on the candidate is not traced. It arrives there by rescue 2, put at 580,3662
+  on the moved vine's top, so its state on arrival or the bough's new end may matter. The lead was asked: (A) rule it (ii) on this
+  evidence, or (B) trace the 8 attempts first (recommended B: they are what the class rests on).
+- OWNED: the first classes message said every rescue spot was passed by two holders. That was checked only on each row's first one or
+  two rescues. Corrected to the lead in a second message (the three exceptions above) before the hand-over.
+- NAMED, NOT A STAGE RED: adult normal 3 on the candidate ends at the 1200 s cap with 0 rescues. It stood still for its last 60 s at
+  x 574 y 5098, where the wood within 400 px is identical on both trees. The base adult passed there at 69.5 s, and kid, middle and expert
+  pass it on the candidate at 75.5, 97.6 and 92.4 s. A stall the bot's rescue never fires on is a firsttimer gap, outside this job
+  (SUGGESTION below).
+- STEP 2, THE LOCK, ALONE (nothing else running): `lockall.ts --layouts 16 --out <cand.json> --check <lockbase-7a580aefc.json>` in the
+  frozen worktree, one run, so the candidate's key set comes from the same build as its check (11:52:17 AM to 12:00:00 PM ET; proof-o/lock-check-1b289d86f.txt, lockcand-1b289d86f.json.gz). **`lock: wrote 3264 builds of 102 stages`; `lock: 101/102 stages unchanged`; `1-4: platforms, vines, collectibles,
+  gen2, proto.dress`** (exit 1 because 1-4 is not passed as --intended: the expected move, the only one). Gained verdicts and drops (not
+  hashed): the same list the check always prints. **KEY-SET DIFF (R-165.577, proof-o/keyset.py, lock-keyset.txt): keys base 3264,
+  cand 3264, only base 0, only cand 0; no build's part keys differ; stages moved: 1-4 only, 14 of its 32 builds** (e.g. easy 5, 6, 11,
+  13). The drop moved nothing listed, as box 9 expected.
+- PROCESS: the shards could not start inside this box, because the lock runs alone (it took 8 minutes) and step 1 came first. The lead
+  started two TAILS on frozen 1b289d86f: TAIL-CATCH-a (shards 1-3, seedlist 1-4) and TAIL-CATCH-b (shards 4-6, the CI tool line,
+  tierBots). This box ran none of those. The normal-4 stills were NOT shot: the lead's ruling B came first, and the box line came
+  before either.
+SUGGESTION (a ready packet, not this job's): firsttimer's rescue never fired on adult normal 3 (candidate), standing 60 s at x 574 y 5098.
+  Objective: a bot that stands still for N s with no stuck record is rescued or recorded as stuck, so a stage can't time out without a
+  name. Files: tools/inspect/firsttimer.ts. Done-item: a planted toy (a bot parked on a ledge it does not leave) that times out with
+  stuck [] before the change, and records a stuck entry after it.
+UNRESOLVED (named plainly): the middle easy 6 class is open (NEXT 1, the lead's ruling B). The normal-4 stills are not shot. The tails'
+  counts are not in. reference/handoffs/engine-core.md is NOT rewritten this box (nothing in the engine changed, and the box went to
+  the trace). Not landed: t-eng-w3 = f7e76b765.
+LESSONS APPLIED: D170/D171 (castBots first: the one gate that can still send the fix back); D115 (both trees frozen, a write refused before
+  any run); D111 (the box line from `date`, the STOP timer set at the start); R-165.577 (the key set diffed, not only the check's own
+  words); box 7's method (every moved row traced to its frame and piece before it is classed, and the class judged on the candidate,
+  not by opinion); D30 (every time pasted from `date`).
+
+## EXACT NEXT STEP (box 9, superseded by box 10 above; ENG-CATCH-n: a merge is laid like any catch; f7e76b765 merged; pre-freeze 1153/1155, its one red inherited (R-165.576); NOT frozen-gated, NOT landed; R-165.561, R-165.573)
 (written 9:58 PM ET Fri 11-27 by `TZ=America/New_York date`, at the hand-over; started 9:17 PM ET on 4b3b27fa6. t-eng-w3 = f7e76b765 by
 `git ls-remote` during the box (unmoved). The lead's word this box: the LAST tower box tonight; step 1 + the merge only, no lock, shards or
 castBots; a fresh box tomorrow starts at NEXT 1.)

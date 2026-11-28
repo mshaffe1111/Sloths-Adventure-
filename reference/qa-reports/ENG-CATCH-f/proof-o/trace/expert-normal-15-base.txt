@@ -1,0 +1,1 @@
+1-4 expert normal 15 on wt-base: end shrine pass undefined time 155.8 rescues 0; stuck [{"x":196,"y":2644,"t":118.9,"dur":12.6,"what":"the way on is 94 px up","step":null,"dip":null,"puzzle":false,"rescued":false}]

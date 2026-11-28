@@ -1,0 +1,52 @@
+== adult normal 3: no rescue; last 60 s x 574-574 y 5098-5098; min y reached 2127 (base min y 342)
+  at x 574 y 5098 t last60 (time-out): within 400 px IDENTICAL (10 pieces+vines); base bot here: t 69.533
+== expert normal 15: 2 rescues
+  at x 1036 y 5512 t 111.7 (fell back down from here 8 times): within 400 px DIFFERS (8 pieces+vines); only base ['996-1176@5698'] only cand ['1054-1176@5698']; base bot here: t 66.733
+  at x 488 y 5097 t 156.5 (fell back down from here 8 times): within 400 px IDENTICAL (8 pieces+vines); base bot here: t 76.700
+== expert normal 16: 1 rescues
+  at x 1036 y 6025 t 115.3 (fell back down from here 8 times): within 400 px IDENTICAL (8 pieces+vines); base bot here: t 88.533
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-Sloths-Adventure-/b0b827db-3ee3-5440-a048-fde7c2b418fc/scratchpad/tools/spots.py", line 6, in <module>
+    stuck = json.loads(txt.split('stuck ', 1)[1]) if '"x"' in txt else []
+            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 301 (char 300)
+== middle easy 8: 1 rescues
+  at x 434 y 4401 t 134.1 (fell back down from here 8 times): within 400 px IDENTICAL (7 pieces+vines); base bot here: t 101.767
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-Sloths-Adventure-/b0b827db-3ee3-5440-a048-fde7c2b418fc/scratchpad/tools/spots.py", line 6, in <module>
+    stuck = json.loads(txt.split('stuck ', 1)[1]) if '"x"' in txt else []
+            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 298 (char 297)
+== middle normal 6: 1 rescues
+  at x 912 y 2794 t 165.9 (fell back down from here 8 times): within 400 px IDENTICAL (7 pieces+vines); base bot here: t 139.900
+== expert normal 15: 2 rescues
+  at x 560 y 5699 t 111.7 (the frame before rescue 1): within 400 px IDENTICAL (11 pieces+vines); base bot here: never
+  at x 1224 y 6139 t 156.5 (the frame before rescue 2): within 400 px IDENTICAL (5 pieces+vines); base bot here: t 67.767
+== middle easy 6: 5 rescues
+  at x 115 y 5907 t 109.47 (the frame before rescue 1): within 400 px DIFFERS (6 pieces+vines); only base ['448-1280@5626'] only cand ['448-1148@5626']; base bot here: t 106.867
+  at x 181 y 5907 t 117.9 (the frame before rescue 2): within 400 px DIFFERS (7 pieces+vines); only base ['448-1280@5626', '548-1148@5626', 'vine 522:5626-5907'] only cand ['448-1148@5626', 'vine 548:5626-5907']; base bot here: t 107.133
+  at x 356 y 3662 t 318.63 (the frame before rescue 3): within 400 px DIFFERS (10 pieces+vines); only base ['0-1076@3943', '536-976@3943', '580-1100@3662', 'vine 554:3662-3943'] only cand ['0-60@3662', '480-1100@3662', '536-1076@3943', 'vine 580:3662-3943']; base bot here: never
+  at x 398 y 3662 t 420.27 (the frame before rescue 4): within 400 px DIFFERS (11 pieces+vines); only base ['0-1076@3943', '536-976@3943', '580-1100@3662', 'vine 554:3662-3943'] only cand ['0-60@3662', '480-1100@3662', '536-1076@3943', 'vine 580:3662-3943']; base bot here: never
+  at x 327 y 3662 t 504.6 (the frame before rescue 5): within 400 px DIFFERS (9 pieces+vines); only base ['0-1076@3943', '536-976@3943', '580-1100@3662', 'vine 554:3662-3943'] only cand ['0-60@3662', '480-1100@3662', '536-1076@3943', 'vine 580:3662-3943']; base bot here: never
+== middle easy 11: 3 rescues
+  at x 1260 y 8225 t 64.33 (the frame before rescue 1): within 400 px IDENTICAL (3 pieces+vines); base bot here: t 45.933
+  at x 304 y 4307 t 163.4 (the frame before rescue 2): within 400 px IDENTICAL (11 pieces+vines); base bot here: never
+  at x 20 y 4307 t 206.0 (the frame before rescue 3): within 400 px IDENTICAL (6 pieces+vines); base bot here: never
