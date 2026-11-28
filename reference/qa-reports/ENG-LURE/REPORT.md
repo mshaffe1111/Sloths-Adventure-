@@ -25,6 +25,12 @@ Base: `git fetch origin t-eng-lure-wip-c t-eng-w3 && git checkout -B t-eng-lure-
    heavy runs at most). (ii) the lock: base = t-eng-w3's tip (`--layouts 16 --out base.json`), `--check base.json` on the candidate,
    key-set diff; EXPECT moves on purge/gauntlet stages whose budget fights for its goal (the top-up order and need); trace each row
    (rule 28), castBots on every SHIPPED one that moves, against MAIN (D170, D132), and seedlist --check on each moved listed stage.
+   The changed set vs 4f49571e0 is 17 files (castPlay, chimeArt, engine, gen2/{lureBots.test, lureHarness, lureLay(.test), pipeline,
+   spore, types, worlds/w3, worlds/w3Level.test, worlds/w3Lure.test}, predators/{lure, ways, world3}, tools/engine/listRules): engine.ts
+   and pipeline.ts are imported by almost every test, so the pre-freeze set IS the full unit suite (run it as the CLAUDE.md line, on
+   the frozen candidate, in the background; box 3's step-0 suite ran on the BASE 9a60a27d, before these changes).
+   Box 3 also started the BASE lock on t-eng-w3 4f49571e0 (frozen worktree) past its line: its result is in box 3's last message to
+   the lead, or it is UNRUN (a new container cannot see box 3's scratchpad): re-run it.
    (iii) then the bot skills (box 2's step 1) in lureBots.test.ts beside the span toy, the stills, the gates, the landing.
 2. Then box 2's steps 1-4 below (the bot skills on the lure toy, the stills harness, castBots if the lock moves a listed stage, the
    gates, landing). The toy is now on 3-2's LEVEL row (below), so the bot toys and the stills harness build 3-2's draft, not 3-1's.
