@@ -31,24 +31,20 @@ DONE HERE:
      - THE COURT, Normal + Easy, upright + sideways (r-2-9-*-court-*.jpg): sideways shows the carpets, the dais, the throne and Pokey's
        story line in the page ("I bet Meeca admired the whole river out loud."); upright frames Pokey on the first carpets, the throne off
        to the right (the 412 px view; the script stands him 40 px before the first carpet).
-     - THE ROAR ON THE PAGE: NOT SEEN (the fifth box to try). Box 18's roar.mjs never reached the tip: Pokey held right against the
-       bank's boulder 12 px from his start (stills-s/r-2-9-*-roar-*.jpg). stills-s/roar.mjs hops him over (the page's triggerTouchUp)
-       and waits 4 s for the words: he passes the tip's x (Normal 14237: at 14254, feet 830 in the band 114-967, not swimming; Easy
-       14665: at 14685), the engine flags the hint shown=true, but "That's the king..." is NOT in the page's text and NOT on the canvas
-       shots, both settings, both orientations, with ?lessons=off AND with no query (stills-s/fixed/, stills-s/nolessons/; engine
-       stageHint null and guideN 1 four seconds after). Dot's other lines DO show on the page in the frog shots ("This river's deep.
-       Don't touch the water!", "Snappers still on the court! Back we go!"), so the guide UI renders. The lead told at once.
-       TRACED ONE STEP (roar.mjs wraps engine.callbacks.onGuide): the ENGINE HANDS IT TO THE PAGE: onGuide("That's the king! Now the
-       drum's twice as fast!", 3.6, null, {teach: true}) once, as he passes the tip; dotLines.ts engineGuideLine turns it into a good
-       teach line (kind teach, who Dot, ms 3600, waitMs 60000, soon) in node. Still NO Dot box on the page after 20 s (WAIT=20000,
-       stills-s/nolessons/s-2-9-normal-roar-upright.jpg). So the drop or the hold is in DotGuide's queue (dot/DotGuide.tsx engineLine and
-       what it waits for: calm, a camera reveal, Dot's flight), not in the engine or the line. Harness (the teleport) or real: NOT TRACED.
-       tipwalk / storyTipScan prove it laid and raised at the engine level only.
+     - THE ROAR ON THE PAGE: SEEN, looked at by me, both settings, both orientations (stills-s/inv0/s-2-9-{normal,easy}-roar-
+       {upright,sideways}.jpg, on the code head): Dot perched by him, "That's the king! Now the drum's twice as fast!" / "Tap here when
+       you've read it. I'll wait!", clear at phone size; in the page 1.1 s (Normal sideways), 1.4 s (Normal upright, Easy upright),
+       0.5 s (Easy sideways) after he passes the tip (Normal 14237, Easy 14665). FIRST TIME ON THE PAGE in five boxes, and why the others
+       missed it: (1) box 18's roar.mjs held right against the bank's boulder 12 px from the start (stills-s/r-2-9-*-roar-*.jpg); my
+       roar.mjs hops when he has not moved; (2) THE HARNESS PLACED HIM WITH invincibleTimer 30: engine.guideView then says hurt: true
+       (engine.ts:7312) and Dot holds a teach line while he is hurt; the words never came in 20 s (stills-s/fixed/, stills-s/nolessons/:
+       the engine DID hand it to the page, onGuide once, 3.6 s, {teach: true}). INV=0 shows it. Not a game defect. The "half-faded Pokey"
+       in those upright shots was the same hurt blink: retracted.
      - THE FROG CROPS (stills-s/frogs.mjs, Pokey stood 220 px before the last frog): Normal's frog by the court's approach (dress x
        25075) on its stone beside the kingfisher (fixed/s-2-9-normal-frogs-sideways.jpg, crop fixed/s-normal-frog-2x.jpg): NAMED, NOT
        FIXED: at 2x a white sticker rim round the frog (the cut's keying fringe; at phone size a faint light outline). Easy's frog and
        crab (x 30394 / 30456) sit past the shrine (30038): not in any shot (the camera stops with Pokey at the shrine, where Dot says the
-       lock line). Also seen: the upright roar shots (Easy, and Normal with no query), Pokey half-hidden behind a near foreground bush at the left edge (faded through it).
+       lock line). (The upright roar shots' half-faded Pokey: the harness's hurt blink, retracted above.)
   3. THE THREE TIP SCANS on frozen a2d3a384b (gates-s/): storyTipScan --check: "0 laid tip line(s) dropped on Tips (Normal's default)
      over 17 listed stage(s), 158 laid line(s) read" EXIT 0. teachFirstScan 2-9 --check --seeds 20: "0 miss(es) over 40 roll(s) of 1
      listed stage(s)" EXIT 0. tipwalk --layouts 4: "tipwalk: PASS" EXIT 0.
@@ -61,10 +57,7 @@ b. LAND when the lead has relayed TAIL-29b (seed lists 1-1..1-9 + tierBots), TAI
    `node tools/timecheck.mjs --repo . --range 49fdc8cb6..HEAD` (check `git rev-parse --is-shallow-repository` = false first) and
    roadmapcheck + knowncheck on the merged head; `git merge-base --is-ancestor f4e77273 HEAD`; `git push origin HEAD:t-build-29`
    (fast-forward, no force, never rebase); `git ls-remote origin t-build-29` = HEAD; message the lead the hash AT ONCE.
-c. THE ROAR ON THE PAGE (the lead decides who): the engine hands it to the page (onGuide, above); trace DotGuide's queue from
-   engineLine (dot/DotGuide.tsx:318) to the shown line: what holds a 'soon' teach line with waitMs 60000 while he stands still past
-   the tip (log run.queue each frame in roar.mjs; WAIT=20000 Q= env). Then: is it the teleport (a walk from the stage start, or the
-   tipwalk route, on the page) or real? Matt's test link is the other way to see it: does Dot say "That's the king!" at the twist?
+c. (the roar: DONE above, harness cause found; nothing left.)
 
 DEBRIEF (level.md), 2-9 "The River King's Court" (World 2's finale; R-165.449; design reference/design/2-9.md):
   WHAT IT IS: "The whole court dances to the king's drum: hop, ride, swing and bop on the beat, and the King's Barge carries you to the
@@ -84,7 +77,9 @@ DEBRIEF (level.md), 2-9 "The River King's Court" (World 2's finale; R-165.449; d
   landing not yet (waits on the tails). Cost: the lead fills it from get_session.
   LEVEL-LOG ROW (reference/design/LEVEL-LOG.md's form; the lead's branch holds 2-9's row to 11-27 at :185, the lead merges this):
   | 2-9 | DESIGN-29 (11-18) | BUILD-29 a-s (Opus), ENG-29 / ENG-CAM29 / ENG-DECOR; tails TAIL-29, 29b, 29c, 29d | 11-26 5:45 PM | (lead: landing hash, then Matt's link) | ~43 h wall clock to this box, 19 boxes | (lead: get_session) | bots 40/40 every tier both settings but kid 22/40 N, 24/40 E | box 19: measure a sheet hole's rows before moving a re-tint band; a still script proves it reached the spot before it judges |
-  LEARNED (s): (1) A still script that teleports and holds right is blind to what stands between him and the spot (the bank's
+  LEARNED (s): (0) A still script that places Pokey must place him as a player would be: invincibleTimer 0. Any timer makes
+  guideView hurt: true and Dot holds every teach line, so a line looks missing on the page when it is not (box 19: five boxes missed
+  the roar this way). (1) A still script that teleports and holds right is blind to what stands between him and the spot (the bank's
   boulder): log his x a second in, and hop when he has not moved. Every roar run before today ended 12 px from the start. (2) A raised
   hint flag is not a line on the page: judge the page (text or the shot), never the flag. (3) Keying holes inside a cut (white shut in by
   reeds) are found in one pass with a pale-colourless map of the frame (magenta over a dark ground, scratch throne-pale-map); measure
@@ -96,10 +91,11 @@ METHOD USED: reference/methods/level.md (debrief form), the brief's step order, 
 LESSONS APPLIED: judge the real screen in both orientations, both settings (D1, D2, D12); check the fact in code before acting (D7:
   the roar's raise read in engine.ts:3345-3370, the throne's band read in riverArt.ts, the hole rows measured on the sheet); ReadNotifications
   before every report (R-6.27); a gate calls the same code the screen calls (D19: the test calls retintBand itself).
-METHOD UPDATE: stills-s/roar.mjs (hop when stuck; wait for the words in the page; Q= picks the query) replaces stills-r/roar.mjs for the
-  next roar shot; stills-s/frogs.mjs for frog crops.
+METHOD UPDATE: stills-s/roar.mjs (hop when stuck; wait for the words in the page; Q= the query, WAIT= ms, INV= invincibility: use
+  INV=0 for a line shot) replaces stills-r/roar.mjs; stills-s/frogs.mjs for frog crops. PROPOSED for the stills method: every still
+  script that teleports sets invincibleTimer 0 (a check: grep the scripts' Object.assign for invincibleTimer).
 POLISH CHECK (looked at by me): the throne after the fix at phone size and 2x (s-throne-2x-before-after.jpg): clean but the named stipple;
-  the court sideways both settings: clean; the roar: NOT on the page (named); Normal's frog: white rim at 2x (named); Easy's frog: not shot.
+  the court sideways both settings: clean; the roar: on the page and clear, both settings, both ways (inv0/); Normal's frog: white rim at 2x (named); Easy's frog: not shot.
 
 ## EXACT NEXT STEP (session 18, BUILD-29-r, hand-over 12:09:06 PM ET Sat 11/28 by `date`; head = this commit, on branch t-build-29-q, NOT on t-build-29)
 BOX CLOCK (by `date`): start 11:44:53 AM ET Sat 11/28. Stops, each with its cause: 11:45-11:48 AM the unshallow (git fetch --unshallow,
