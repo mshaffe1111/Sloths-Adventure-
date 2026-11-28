@@ -1,13 +1,8 @@
 # ENG-DARKW (R-165.601 + R-165.597, landed as ONE head onto R-165.603's landing): box 8 (ENG-DARKW-h), branch t-eng-dark597-land
 
-## EXACT NEXT STEP (stamped Sat 11-28 6:28 PM ET by `TZ=America/New_York date`; box 8)
-AT THE LINE (6:21 PM ET; written 6:28, late: I was idle on the wait, see Learned). The lead's relay (6:28): tails GREEN on 4c7712a9
-(TAIL-DH-a shards 1-3 0 fail, a41b78da; TAIL-DH-b shards 4-6 0 fail, a2bedcc8). The ONE open item: the D168 run (171 files, started
-5:58 PM ET in the frozen worktree scratchpad/frz, tracked task b8jeijoum; out/d168.exit + d168.log.gz). WHEN IT ENDS: 0 fail but the
-named R-165.576 (mixer/support.test.ts:27) -> LAND: ls-remote t-eng-w3 == 9c01b3cc (else merge the new tip by hash, re-check the files
-either side changed); `git push origin 4c7712a9d645412f1efd024a5d2e82dc6592b7a8:refs/heads/t-eng-w3` (a fast-forward; never force);
-ls-remote equal; the hash + every totals line to '@parent'. Any other red: do not land; run it alone on a6767906 and on 9c01b3cc
-(merge's or inherited) and send its file:line. If this session is gone: the run is lost; re-run box8/d168run.txt on a frozen 4c7712a9.
+## EXACT NEXT STEP (stamped Sat 11-28 6:37 PM ET by `TZ=America/New_York date`; box 8)
+LANDED: t-eng-w3 = 4c7712a9d645412f1efd024a5d2e82dc6592b7a8 (fast-forward from 9c01b3cc, 6:36 PM ET; ls-remote equal); hash sent to
+'@parent'. Nothing left in this box. Next is the lead's: 3-1's READY bots on t-eng-w3 4c7712a9 (R-165.601 + R-165.597 + R-165.603).
 
 ## Done-items (box 8)
 - Step 1: `git ls-remote origin t-eng-w3` = 9c01b3ccdee09b9f72f49bb06982badb0133882c before the merge. t-eng-dark597-land from a6767906;
@@ -18,14 +13,18 @@ ls-remote equal; the hash + every totals line to '@parent'. Any other red: do no
   EXIT 0 (box8/tsc.txt); generalitycheck PASS 68 files, 26 literals, 26 known (box8/gen.txt). FREEZE 4c7712a9 sent to '@parent' 5:57 PM ET.
 - D168 set (box8/changed.txt: 23 src/tools files changed either side since 329b1672; box8/d168.cjs, resolved imports): 195 test files
   that are or DIRECTLY import one (box8/d168direct.txt; ENG-CATCH-f's reading, "test importers by resolved import"); run = 171
-  (box8/d168run.txt: the 195 minus the 24 the CI tool line and tierBots run on the same tree). RUNNING since 5:58 PM ET (not done at
-  6:28; the log is gzip-streamed, so no partial count).
+  (box8/d168run.txt: the 195 minus the 24 the CI tool line and tierBots run on the same tree). 5:58 to 6:36 PM ET: `# tests 1271 # pass
+  1269 # fail 1 # cancelled 0 # skipped 0 # todo 1` EXIT 1 (box8/d168-totals.txt, d168.log.gz). The ONE fail: not ok 1061
+  src/game/mixer/support.test.ts:27 "no seated island-earth stone in gen2 1-1 seeds 1-24" = the named inherited red R-165.576. The
+  todo: not ok 918 R-165.312 (the flag placer), not a fail.
 - CI tool line (gates.yml :157, rolled; CI=1 FORCE_COLOR=1, pipefail; 39 files; 5:58 to 6:09 PM ET): `# tests 355 # pass 354 # fail 0
   # cancelled 0 # skipped 0 # todo 1` EXIT 0 (box8/ci-totals.txt, ci.log.gz). The todo is the standing chaseBots OPEN item (not ok 170,
   "# TODO measured 1 of 3 (ENG-B4)"), not a fail; the same 354 pass LANDER-d had on 9c01b3cc.
 - tierBots (tools/inspect/tierBots.test.ts; CI=1 FORCE_COLOR=1, pipefail; 5:58 to 6:03 PM ET): `# tests 9 # pass 9 # fail 0 #
   cancelled 0 # skipped 0 # todo 0` EXIT 0 (box8/tier-totals.txt, tier.log.gz): all 200 calibration runs replay as committed.
-- Step 3 (land): waiting on the D168 run (above); t-eng-w3 at 9c01b3cc (ls-remote 6:28 PM ET).
+- Step 3 (land), on the lead's relay (tails GREEN on 4c7712a9: TAIL-DH-a shards 1-3 0 fail a41b78da; TAIL-DH-b shards 4-6 0 fail
+  a2bedcc8): ls-remote t-eng-w3 = 9c01b3cc at 6:36 PM ET; 9c01b3cc an ancestor of 4c7712a9; `git push origin 4c7712a9:refs/heads/
+  t-eng-w3` = "9c01b3ccd..4c7712a9d" (no force); ls-remote t-eng-w3 = 4c7712a9d645412f1efd024a5d2e82dc6592b7a8 (6:36 PM ET).
 
 ## Learned (box 8)
 - The D168 set read transitively (box 7's text) is 614 of 698 test files here, because engine.ts and types.ts changed on t-eng-w3's
