@@ -1,13 +1,16 @@
 # ENG-DARKW (R-165.597, R-165.598, 3-1's dark words): box 3
 
-## EXACT NEXT STEP (stamped Sat 11-28 2:56 PM ET by `TZ=America/New_York date`; box 3)
+## EXACT NEXT STEP (stamped Sat 11-28 2:59 PM ET by `TZ=America/New_York date`; box 3)
 FROZEN: the words + R-165.598 + the dark's toy harness, ONE head: t-eng-darkw-wip f6c18672 (src = d32ab75b's; only reference/
 commits after it). Base t-eng-w3 dcccd1641 (already in it). Hash sent to '@parent'; the lead runs the shard tails, box 3 the CI 'rolled' line +
-tierBots on a frozen tree of it. On the lead's relay: land on t-eng-w3 BY HASH, ls-remote equal, hash to '@parent'.
-THEN (the lead's queue change) R-165.603 FIRST, before R-165.597/.601. Its planted toy is BUILT, on its own branch (never on the frozen one):
-t-eng-dark603-wip 051dc483 (dark.test.ts 'a dark laid in touching bricks is ONE dark', RED on f6c18672: brick 2's deep landing light
-wakes, its first piece read as a cave mouth (box3: r603-red); the bricks-apart control GREEN). Today each brick's darkEnds (darkEnd
-dark.ts:316 -> glowZone :269) pushes its own zone; entryPieces (:230) and awakeLights (:249) read that one box. Plan (box 3): when a new
+tierBots on a frozen tree of it (tierBots 9/9 exit 0; rolled RUNNING at the line, logs/rolled-tests.txt). LANDING PREPARED: t-eng-w3
+moved to ae212a7f (tower.ts + tower.test.ts only, no file of ours): merged BY HASH into d899db60 = t-eng-darkw-land a3abcf27 (safe-keep,
+not t-eng-w3); tsc 0 on it; the 8 tower-importing test files + dark, darkBots, darkHarness, dotTips, playerText RUNNING at the line
+(logs/land-tests.txt). On the lead's relay: ff t-eng-w3 to a3abcf27 (or re-merge a newer tip by hash), ls-remote equal, hash to '@parent'.
+THEN (the lead's queue change) R-165.603 FIRST, before R-165.597/.601. Toy + DRAFT fix on its own branch (never the frozen one):
+t-eng-dark603-wip 355e520b (toy 051dc483 (dark.test.ts 'a dark laid in touching bricks is ONE dark', RED on f6c18672: brick 2's deep landing light
+wakes, its first piece read as a cave mouth (box3: r603-red); the bricks-apart control GREEN; draft layGlow/glowBox: toy GREEN, tsc 0, generality PASS, NOT gated). Was: each brick's darkEnds (darkEnd
+dark.ts:316 -> glowZone :269) pushes its own zone; entryPieces (:230) and awakeLights (:249) read that one box. The draft: when a new
 glow box touches or overlaps a dark already in out.zones (transitively), lay ONE zone over the union box (x0/x1/top/bottom the min/max:
 a zig-zag tower's full extent) AGAIN with glowZone's own pass (the probe finds every rim in the union, so no rim between bricks lacks a
 light; then awakeLights on the union: only the true mouth wakes) and drop the parts. Firefly darks (World 6, 8): the lead to say if
@@ -23,14 +26,12 @@ ends of each; (c) the engine's own factors: first vy -PHYS.jumpV * drowsyJump * 
 or bonk hop is a single tap (:4549-4552); (e) going over as RimWatch.step (dark.ts:594-628): past the piece's end, then below its
 height + 4, or landing neither back on it nor on higher ground.
 ## Done-items (box 3)
-- Box 2's runs read and checked, not re-run (step 1): castBots rows diffed by key myself (200/200; middle Normal 30's dark.unlit only:
-  the rim x 684 cleared by R-165.598's measure; darkHarness.ts is imported by tests only, so b330944f's runs hold for the head); lock:
-  lockall.ts:29/:53's 'gained' line lists every stage with gen2 verdicts, no diff (the key-set diff is lockall.ts:45-46): 3-1, 3-2
-  proto.hints only; h5 56/56, k5 55/55 (box2/*.txt).
+- Box 2's runs read and checked, not re-run: castBots rows diffed by key myself (200/200, middle Normal 30's dark.unlit only, R-165.598;
+  darkHarness.ts is test-only, so b330944f's runs hold); lock: 'gained' (lockall.ts:29) lists, never diffs; the key-set diff
+  (:45-46) is 3-1, 3-2 proto.hints only; h5 56/56, k5 55/55.
 - Pre-freeze on frozen /home/user/wt/head (714cd5cc, src = this head's): t-eng-w3 = dcccd1641, an ancestor; tsc 0; generalitycheck PASS
   (68 files, 26 known); the 66 test files importing dotTips, gen2/dark, darkHarness, protoStage or firsttimer (bar dark, darkBots,
-  darkHarness, dotTips: run above): 528 tests, 526 pass, 0 fail, 2 todo (the old 4-3 TODOs), exit 0.
-- Record fix merged by hash: t-eng-darkw-b1rec 9bca69d5 (reference only).
+  darkHarness, dotTips: run above): 528 tests, 526 pass, 0 fail, 2 todo (the old 4-3 TODOs), exit 0. Record fix 9bca69d5 merged.
 ## Box 2 (condensed; full text at e4aaf124)
 - One line for one lesson (dotTips zoneLineWaits, engine.ts zone loop), the two protoStage "listen" hints removed, darkHarness.ts
   (onDarkToy: World 3's manifest frozen); every kit-merge red of dark + darkBots wrapped onto the toy at d32ab75b, pins unchanged.
@@ -52,8 +53,7 @@ height + 4, or landing neither back on it nor on higher ground.
 ## Learned (box 2): push a run's output the moment it lands (box 1's base suite FINISHED green in its own container, 0 fail: proof/base-suite-s{1,2,3}-44e0bbbdb.txt, 9bca69d5; the 'died' line was wrong). A
    toy's freeze is proved on the merge it guards, not by a self-test on the base. Lessons: LAWS 3, 5; D19 (RealPlay, the engine's own path); D50; D57; D59; D40 (the pins moved
    to a toy, not re-recorded).
-## Unresolved: the lock's formal --intended 3-1,3-2 re-run (box 2, lock-check2: its diff is read above); the tails, rolled, tierBots;
-   the landing; R-165.603, R-165.597, R-165.601. engine-core.md not rewritten (with R-165.597).
+## Unresolved: rolled + land-tests RUNNING at the line (box 2's lock-check2: EXIT 0, box2/lock-check2-b330944f.txt); the tails; the landing; R-165.603, R-165.597, R-165.601. engine-core.md not rewritten (with R-165.597).
 ## Box 1 (condensed; full text at 6084adca)
 - The words: ZONE_LINE.darkStill = "Too dark? Stand still. The glowworms will wake." (3.dark.fallback); FIRST_OF -> 'dark'; eng.glow.woke
   removed (39512843f). zoneLine never after the stage's teach played (8475ed985). R-165.598: RimWatch judges by the light he comes down
