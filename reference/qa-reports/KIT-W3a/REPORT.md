@@ -1,5 +1,55 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box t, KIT-W3a-t; written 6:45 PM Sat 11-28 ET by `date`, at the line)
+Head: t-kit-w3a = the commit after c21d2c287 (this note; pushed, ls-remote = HEAD). Commits: 0288a6496 merge t-eng-w3 9c01b3cc BY HASH (tsc 0, boxt/tsc.txt);
+05533834a my two SIGNATURE bricks + toy + the combine's span back to [0, 0.7]; c21d2c287 merge t-kit-w3a-puff 0ba7ae97 BY HASH (clean).
+1 (9c01b3cc's dark counts, on 0288a6496): dark.test + darkHarness and darkBots IN FLIGHT at the line (27 min: 4 runs on 4 CPUs);
+ their counts and the trace of box m's 13 darkBots reds go to the lead and to t-kit-w3a-late ONLY (dispatch-packet.md, the lead's branch).
+2 SIGNATURE (the lead's split; each its own file, ONE pool line: w3.ts W3_31_GROUND `...W3_31_SIG_THORN, ...W3_31_SIG_PUFF`):
+ - w3Sig31Thorn.ts 'w3-31-sig-thorn-drop': a JUMP DOWN over the thorn shelf's gap (88-96, dy 180-200: a walk-off from the lip lands
+   in the gap, 3-1.md :8), then a soft walk-off (160-180). Gap PLAIN until R-165.604 (a) (D40, as X's and C's). Declared widest 896.
+ - w3Sig31PuffLit.ts 'w3-31-sig-puff-drop': the BIG drop first (240-260 > SPORE_BOX 220: the rim above the cloud) onto a wide puff shelf
+   b (spore zone span [0, 0.7], 3-1's PUFF clock), then a soft step (100-120) off its clear far end. Declared widest 844.
+ - both moss_stone (inventory w3.json 'landing/platforms solid moss_stone', 0.48 Pokey of 89.1 px), darkEnds 'glow', pieces 200 px+.
+ - TOY w3Sig31t.test.ts on 05533834a (boxt/toy3.txt): 3 pass / 2 fail. GREEN: S holds both, no refusal names either, both fall;
+   widths <= 1026; PLANT (both dropped: S short 13 -> 15 Normal, 26 -> 30 Easy). RED, both seed 1 only, both R-165.612 (pipeline.ts
+   :1430 `dy *= T.rise`): the puff drop BUILT 334 (declared 240-260; past TOWER.see 300), and on exactly those rolls its landing takes
+   no clocked light; seed 2 builds it 245 and is LIT both settings (clocked 788 / 359 inside the patch). Thorn drop built 259/222
+   (seed 1) and 192/172 (seed 2). Nothing loosened (law 22): they re-roll when dyPx lands.
+ - my toy's measure was red 3/4 first (toy.txt, toy2.txt): my two bricks chain storey after storey into overlapping stepping-down runs;
+   fixed by matching each piece to its declared width band (Easy's pad on Easy only) and re-run (D15). The plant's wording fixed too:
+   'no g section in the pool' never shows on this row (the pool keeps a ground signature: '(1 in the pool, 1 laid)'), so it counts slots.
+ - combine span [0, 0.7] (the lead's correction): puffc (boxt/puffc-span07.txt, 05533834a's tree) prints 15/16, but its LIT reads ANY
+   spore zone and my puff brick adds one (D15: the tool, named). Read per zone (C's is the first, y 5290-5724): C's own landing LIT
+   10/16 (Easy 7/8: not 2; Normal 2/8: 2, 7); NOT LIT Normal 1, 3, 4, 5, 6, 8 and Easy 2, named :1430's (R-165.612, the lead's
+   ruling; box r: Normal 1's c->d built 328 vs 230-250). C@puff errs 0/16. puffc wants a per-zone count (Suggestions).
+3 THE SIGNATURE'S SWELL (PUSHBACK ACCEPTED: no row length): StageRow has no length (stageTable.ts:17-31); the budget is stageTime.ts:94
+ targetSeconds = 153 s, every node count 1 (round(153/60) < 14 nodes); S LAYS 10 (boxt/slots-before.txt, seed 1 Normal): the clock,
+ pipeline.ts:5186 short -> grow -> growPlan :5261-5277 gives every new section to the last working node. The lead's new engine box
+ fixes the time model (the glow stops). slots.mts not re-run on c21d2c287 (S laid with all four bricks: next).
+R1 on 05533834a (boxt/r1n-t.txt): 16 rolls: 0 clean, 0 flags-only, 16 refused-other, 0 threw. Families: signature pool short 16 (x141
+ short slots: the swell); #soft laid hurt 16 (engine, R-165.609); FLAGS 15 (engine); content 'g' laid untyped/climb/bounce/floating 2
+ each (S node only, the swell's extra slots); '#dark@puff' 0 (box r's W 2/16 gone).
+MERGE c21d2c287: tsc 0 (boxt/tsc-puffmerge.txt). w3Sig31t + w3Sig31 + w3Puff31 + w3Row31 IN FLIGHT (late counts). EXPECT s's plant
+ (w3Sig31.test.ts) RED: it drops only s's two and asks 'no g section in the pool', but my two now fill S (s's file: widen to all four).
+NEXT, in order: 1. read t-kit-w3a-late (the late counts); merge t-eng-w3 4c7712a9d645412f1efd024a5d2e82dc6592b7a8 (R-165.601 + .597,
+ LANDED, contains 9c01b3cc) BY HASH; tsc; dark.test + darkBots on it: traced counts to the lead (each red: its assert + expected value). 2. the time-model fix's hash (the lead): merge BY HASH; probe/slots.mts (S laid per roll) + R1 + both toys.
+ 3. dyPx (R-165.612): declare drops as dyPx; puffc + both toys (easy 2 / seed 1 lit is the bar). 4. hurt on X's, C's and sig-thorn's gaps
+ in the commit that merges 604 (a). 5. stills once a roll builds (rule 29).
+PUSHBACK: the length ruling (row length for S's swell): disproved with the code (above); the lead ACCEPTED it, 6:2x PM.
+SUGGESTIONS (ready packets, outside my walls): (a) probe/puffc.mts LIT per zone (the combine's own zone, by its section's span), not
+ any zone: a stage with two puff bricks reads lit when C is not. (b) s's w3Sig31.test.ts plant: drop all four signature bricks.
+ (c) w3Tower's width gate (w3Tower.test.ts:23/63) to read 3-1's ground and signature bricks too (all hand-counted today).
+METHOD UPDATE (level.md, for the lead): before sizing a slot-short brick, read the node's LAID count vs its `count` (probe/slots.mts).
+TURNOVER: this section is KIT-W3a's turnover (as boxes n-r).
+POLISH CHECK: NO stills: every roll still refuses (S swell, #soft, FLAGS: engine), no accepted lay to shoot (rule 29). Nothing judged.
+LEARNED: (1) a node's slot count is what it LAID, not its `count`: the clock grows the last working node (pipeline.ts:5261), so a
+ slot-short line can be a length fault, not a brick shortage; (2) a toy's 'one run of N stepping-down pieces' breaks when two measured
+ bricks chain storey after storey: match each piece to its declared band (D15: test the measuring tool first).
+LESSONS APPLIED: D15, D19 (the toy builds through buildGen2Stage, the game's lay), D40 (plain gaps until 604 (a)), D57 (queue read at
+ each push), D59, level.md 22/26 (no engine line; the swell and dy both ENGINE), 23, 27. D151/D153/D171: not in reference/LESSONS.md or
+ CONTINUOUS-IMPROVEMENT.md (grep), so not applied by name.
+
 ## EXACT NEXT STEP (box r, KIT-W3a-r; written 6:09 PM Sat 11-28 ET by `date`, at the line)
 Head: t-kit-w3a = the commit after ff5cb4b27 (ruling (b) + this note). Nothing merged (q not ready: no hash sent). Signature bricks NOT started
 (cut for the box: scope, not checks). tsc 0 (boxr/tsc.txt; the first try's TS2688 was npm ci failing ERESOLVE: use --legacy-peer-deps).

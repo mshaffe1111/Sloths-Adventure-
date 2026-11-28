@@ -1,0 +1,18 @@
+puff normal 1: spore 456-589@5397,842-1027@6422 clocked  NOT LIT C@puff errs 0
+puff easy 1: spore 149-316@5397,621-840@6075 clocked 233,5307 731,5985 LIT C@puff errs 0
+puff normal 2: spore 695-824@5667,419-603@7313 clocked 760,5577 511,7223 LIT C@puff errs 0
+puff easy 2: spore 978-1140@5667,481-699@7247 clocked 590,7157 LIT C@puff errs 0
+puff normal 3: spore 137-266@5290,644-839@5892 clocked 742,5802 LIT C@puff errs 0
+puff easy 3: spore 966-1128@5703,247-475@6586 clocked 1047,5613 361,6496 LIT C@puff errs 0
+puff normal 4: spore 693-823@5613,703-895@6555 clocked 799,6465 LIT C@puff errs 0
+puff easy 4: spore 789-953@5679,253-478@6621 clocked 871,5589 366,6531 LIT C@puff errs 0
+puff normal 5: spore 686-817@5591,855-1038@7236 clocked 947,7146 LIT C@puff errs 0
+puff easy 5: spore 782-947@5657,487-704@7302 clocked 865,5567 LIT C@puff errs 0
+puff normal 6: spore 460-590@5313,661-853@6964 clocked 757,6874 LIT C@puff errs 0
+puff easy 6: spore 330-494@5313,565-790@6964 clocked 412,5223 LIT C@puff errs 0
+puff normal 7: spore 692-819@5724,671-865@7016 clocked 756,5634 768,6926 LIT C@puff errs 0
+puff easy 7: spore 972-1132@5724,474-701@7297 clocked 1052,5634 LIT C@puff errs 0
+puff normal 8: spore 456-589@5337,661-850@6987 clocked 756,6897 LIT C@puff errs 0
+puff easy 8: spore 326-493@5337,565-788@6987 clocked 410,5247 LIT C@puff errs 0
+PUFF COUNTS: 15/16 rolls: the combine's last landing lit by its puff
+exit 0
