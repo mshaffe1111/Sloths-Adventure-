@@ -1,0 +1,3 @@
+1-4 middle easy 6 on wt-base: end shrine pass undefined time 82.6 rescues 2; stuck [{"x":960,"y":1698,"t":48.9,"dur":20,"what":"the way on is 281 px down","step":null,"dip":null,"puzzle":false,"rescued":true},{"x":396,"y":549,"t":81.2,"dur":0,"what":"fell back down from here 8 times","step":null,"dip":null,"puzzle":false,"rescued":true}]
+  rescue 1 at 68.93 s put at 838,1979
+  rescue 2 at 81.20 s put at 442,360

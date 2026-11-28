@@ -1,0 +1,1 @@
+1-4 middle easy 11 on wt-base: end shrine pass undefined time 185.9 rescues 0; stuck [{"x":355,"y":5610,"t":94.1,"dur":9.5,"what":"in a dip 321 px deep","step":null,"dip":321,"puzzle":false,"rescued":false},{"x":283,"y":1321,"t":164.3,"dur":12.1,"what":"in a dip 240 px deep, the way on is 321 px down","step":null,"dip":240,"puzzle":false,"rescued":false}]

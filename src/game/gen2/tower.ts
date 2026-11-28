@@ -308,6 +308,15 @@ export function openEnds(platforms: readonly Platform[], floorY: number, most: n
   return out;
 }
 
+/** the pieces the last towerCatches refused, each by name, for lying over other wood at their height (fit, ENG-CATCH-g) */
+export const overlapRefused: string[] = [];
+/** the trims the last towerCatches left flush with wood it could not merge into (another kind, or another top), each by name: the seam
+ *  stays there (ENG-CATCH-m, R-165.573) */
+export const trimSeams: string[] = [];
+/** a catch bough as the tower returns it. `into`: the ids of the stage's own pieces it takes the place of, all wholly inside it (the pipeline
+ *  grows the first to the catch and takes the rest out): a trim's remnant flush with a piece of the same kind at its height is MERGED into
+ *  it, one piece, never two flush ones (ENG-CATCH-m) */
+export interface Catch { x: number; y: number; w: number; level: number; into?: number[] }
 /**
  * The catch boughs a tower's open ends are owed (each `[x, y, w]`, a plain bough): under every end whose fall is past the tower's
  * limit (going up TOWER.fall; going down TOWER.see, where the bough is the landing he can see). In this order:
@@ -326,7 +335,9 @@ export function towerCatches(flow: 'up' | 'down', platforms: readonly Platform[]
   /** boxes no bough may lie in (a water wheel's sweep and its rider over it, ENG-26: a bough there knocks him out of his bucket) */
   keepOut: ReadonlyArray<{ x0: number; x1: number; y0: number; y1: number }> = [],
   /** going down, the column's turn vines by id and the storeys each joins (pipeline.ts turns): the catch each hands on (downInvariant) */
-  turns: ReadonlyArray<{ id: number; from: number; to: number }> = []): Array<{ x: number; y: number; w: number; level: number }> {
+  turns: ReadonlyArray<{ id: number; from: number; to: number }> = []): Catch[] {
+  overlapRefused.length = 0;
+  trimSeams.length = 0;
   const first = layCatches(false, flow, platforms, vines, floorY, width, gaps, level, sealed, keepOut, turns);
   if (flow !== 'down') return first;
   // (going down, a lay that leaves a blind drop is laid once more with every bridge reaching under the fall line it is laid for; a lay
@@ -334,16 +345,34 @@ export function towerCatches(flow: 'up' | 'down', platforms: readonly Platform[]
   //  lies in that hop the bridge caught nothing: the drafted 3-1's storey hole x 554-654 at y 7377, under a bounce brick's cap shelf
   //  (its far end x 650, the fall line 626), was bridged 654-716 on every pass and the walk off the shelf fell 481 px past the storey
   //  (Easy 2; Easy 4 the same, 477 px), ENG-CATCH-b. Kept only if it leaves fewer misses of the down tower's invariant, ENG-CATCH-c)
-  const left = (cs: ReadonlyArray<{ x: number; y: number; w: number }>) => downInvariant([...platforms, ...cs.map((c, k) => ({ id: -1 - k, x: c.x, y: c.y, width: c.w, height: 24, type: 'solid' }) as Platform)], vines, turns, floorY, width).length;
+  const left = (cs: readonly Catch[]) => downInvariant([...withoutMerged(platforms, cs), ...cs.map((c, k) => ({ id: -1 - k, x: c.x, y: c.y, width: c.w, height: 24, type: 'solid' }) as Platform)], vines, turns, floorY, width);
   const before = left(first);
-  if (!before) return first;
+  if (!before.length) return first;
   const again = layCatches(true, flow, platforms, vines, floorY, width, gaps, level, sealed, keepOut, turns);
-  return left(again) < before ? again : first;
+  const after = left(again);
+  const better = after.length < before.length;
+  const lay = better ? again : first, misses = better ? after : before;
+  // THE GUARANTEE (ENG-CATCH-e, R-165.534): a down tower never returns a lay with a miss. A miss the mend's bounded tries left is the
+  // roll's to answer, not the stage's to ship: the roll is refused by name (TowerRefusal), and the seed search rolls again (pipeline.ts
+  // buildRolledOn). On the narrowed kit de6feebff, a catch against the wall whose far end saw nothing under it was returned and the
+  // stage verdict named it after the build (Easy 11, 19; Normal 33): the mend's fourth shape-by-shape box, ENG-CATCH-e
+  if (misses.length) throw new TowerRefusal(misses[0].line);
+  return lay;
+}
+
+/** the name a down tower's refusal carries: a miss the mend could not mend (towerCatches' guarantee) */
+export const UNMENDABLE = 'tower: unmendable miss: ';
+/** a down tower's lay that still has a miss once its mend is done: the roll is refused by name and the seed search rolls again */
+export class TowerRefusal extends Error {
+  constructor(readonly miss: string) {
+    super(UNMENDABLE + miss);
+    this.name = 'TowerRefusal';
+  }
 }
 
 /** towerCatches' lay. `cover`: a bridge is laid only where it reaches under the fall line of the end it is laid for */
 function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Platform[], vines: readonly Vine[], floorY: number, width: number, gaps: ReadonlyArray<{ x0: number; x1: number; y: number }>, level: (p: Platform) => number, sealed: (p: Platform) => boolean,
-  keepOut: ReadonlyArray<{ x0: number; x1: number; y0: number; y1: number }>, turns: ReadonlyArray<{ id: number; from: number; to: number }>): Array<{ x: number; y: number; w: number; level: number }> {
+  keepOut: ReadonlyArray<{ x0: number; x1: number; y0: number; y1: number }>, turns: ReadonlyArray<{ id: number; from: number; to: number }>): Catch[] {
   const most = flow === 'up' ? TOWER.fall : TOWER.see;
   const all: Platform[] = [...platforms];
   const lv = new Map<Platform, number>(platforms.map((p) => [p, level(p)]));
@@ -364,7 +393,46 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
     return fresh.length > 0 && near.some((q) => inRoom(fresh, q.x, q.x + q.width, q.y) !== undefined);
   };
   const lidded = (x0: number, x1: number, y: number) => flow === 'down' && (inRoom((rooms ??= hopRooms(all, vines, false)), x0, x1, y) !== undefined || made(x0, x1, y));
-  const put = (x0: number, x1: number, y: number, L: number) => {
+  // (NO WOOD IS LAID TWICE: wood wholly on solid wood already at its height lays nothing new, so `put` lays none and says so, and no
+  //  piece is laid again or trimmed onto it: every catch in the lay is distinct, by construction. Rule 2's bridge a hop past a vine's
+  //  top, missing the end's fall line, was laid again on each of the lay's 10 passes, and the mend's catch under that line made the
+  //  lay 12 catches of 3 (tower.test.ts, ENG-CATCH-b's toy), ENG-CATCH-f)
+  const already = (x0: number, x1: number, y: number, but?: Platform) => all.some((q) => q !== but && q.type === 'solid' && Math.abs(q.y - Math.round(y)) <= 1 && q.x <= Math.round(x0) && q.x + q.width >= Math.round(x1));
+  // (NO TWO CATCHES OVERLAP AT ONE HEIGHT: wood across solid wood at its height (|dy| <= 1) is never laid over it, so no two planks
+  //  are drawn over each other and no end cap shows in the middle of a plank. A piece put wholly over laid pieces takes their place; one
+  //  that only partly overlaps wood is trimmed to the open span under the fall line it serves (MEND.trim px of it at the least), else
+  //  REFUSED by name (overlapRefused); a piece moved (the mend's remedy 1, reLay) never moves onto other wood. The mend's catch 536-716
+  //  lay over the lay's bridge 654-716 and 18 px over the storey 136-554 (tower.test.ts, ENG-CATCH-b's toy), ENG-CATCH-g)
+  const overlaps = (x0: number, x1: number, y: number, but?: Platform) => all.filter((q) => q !== but && q.type === 'solid' && Math.abs(q.y - Math.round(y)) <= 1 && q.x < Math.round(x1) && q.x + q.width > Math.round(x0));
+  const fit = (x0: number, x1: number, y: number, at: number): { a: number; b: number; take: Platform[]; join?: Platform[] } | { why: string } => {
+    const X0 = Math.round(x0), X1 = Math.round(x1), ov = overlaps(X0, X1, y);
+    const inside = (q: Platform, u: number, v: number) => laid.includes(q) && q.x >= u && q.x + q.width <= v;
+    const cut = ov.filter((q) => !inside(q, X0, X1));
+    if (!cut.length) return { a: X0, b: X1, take: ov };
+    let open: Array<[number, number]> = [[X0, X1]];
+    for (const q of cut) open = open.flatMap(([u, v]): Array<[number, number]> => [[u, Math.min(v, q.x)], [Math.max(u, q.x + q.width), v]].filter(([s, t]) => t > s) as Array<[number, number]>);
+    const span = open.find(([u, v]) => u <= at && at <= v && v - u >= MEND.trim);
+    if (!span) return { why: `overlap: ${X0}-${X1} at y ${Math.round(y)} lies over ${cut.map((q) => `${q.x}-${q.x + q.width}`).join(', ')} and no open span of ${MEND.trim} px is left under its fall line x ${Math.round(at)}` };
+    // (the trim's seams: an end of the kept span that the trim cut at a piece's end meets that piece, at its height; merged at the end of
+    //  the lay, `seams`, ENG-CATCH-m)
+    const join = cut.filter((q) => (span[0] > X0 && Math.abs(q.x + q.width - span[0]) <= 1) || (span[1] < X1 && Math.abs(q.x - span[1]) <= 1));
+    return { a: span[0], b: span[1], take: ov.filter((q) => inside(q, span[0], span[1])), join };
+  };
+  /** every trim's seam: the piece laid and the piece it was trimmed off, flush with it (read again, as finally laid, at the lay's end) */
+  const seams: Array<{ p: Platform; q: Platform }> = [];
+  /** the pieces the last put took the place of, each with where it was (undone by the mend's keep) */
+  let took: Array<{ q: Platform; j: number; c: { x: number; y: number; w: number; level: number }; s: { x: number; y: number }; i: number }> = [];
+  const put = (x0: number, x1: number, y: number, L: number): boolean => {
+    took = [];
+    if (already(x0, x1, y)) return false;
+    const f = fit(x0, x1, y, serving.x);
+    if ('why' in f) { overlapRefused.push(f.why); return false; }
+    for (const q of f.take) {
+      const j = laid.indexOf(q), i = all.indexOf(q);
+      took.push({ q, j, c: out[j], s: served[j], i });
+      laid.splice(j, 1); out.splice(j, 1); served.splice(j, 1); all.splice(i, 1); lv.delete(q);
+    }
+    [x0, x1] = [f.a, f.b];
     const c = { x: Math.round(x0), y: Math.round(y), w: Math.round(x1 - x0), level: L };
     out.push(c);
     const p = { id: -1 - out.length, x: c.x, y: c.y, width: c.w, height: 24, type: 'solid' } as Platform;
@@ -372,7 +440,9 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
     lv.set(p, L);
     laid.push(p);
     served.push(serving);
+    for (const q of f.join ?? []) seams.push({ p, q });
     rooms = undefined;
+    return true;
   };
   const solid = (but: ReadonlyArray<Platform>) => all.filter((q) => !but.includes(q) && q.type === 'solid');
   // (wood in its way: across other wood at another height with less than his body between the two, over it or under it; `but`: the
@@ -462,7 +532,8 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
     let added = 0;
     for (const e of ends) {
       // (an earlier bough of this pass may already catch it)
-      if (catchUnder(all, e.x, e.p.y, most) !== undefined) continue;
+      // (nor an end of a piece another has since taken the place of)
+      if (!all.includes(e.p) || catchUnder(all, e.x, e.p.y, most) !== undefined) continue;
       serving = { x: e.x, y: e.p.y };
       const Le = lv.get(e.p) ?? 0;
       const leftEnd = e.x < e.p.x;
@@ -477,9 +548,7 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
       //  left a way off with a 568 px blind drop, as no catch can lie under its point on the wall line (offEnd); read off the piece and
       //  run-on as one, a piece's own 65 px gap on its far side refused its run-on (drafted 3-1 Easy 6 and 34, ENG-DARK box 26))
       if ((e.x < TOWER.wall + 40 || e.x > width - TOWER.wall - 40) && ownSide && !sealed(e.p) && !byGate(w0, w1, e.p.y) && (flow !== 'down' || (!cramped(w0, w1, e.p.y, [e.p]) && !passes(w0, w1, e.p.y) && !lidded(w0, w1, e.p.y)))) {
-        put(w0, w1, e.p.y, Le);
-        added++;
-        continue;
+        if (put(w0, w1, e.p.y, Le)) { added++; continue; }
       }
       // 2. (wood under him from a body's height down: wood nearer than a storey is his own storey's, a jump back up to where he fell)
       const lo = e.p.y + BODY_H + 12, hi = Math.min(e.p.y + most, floorY - 1);
@@ -500,7 +569,7 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
         const far = left ? Math.max(24, e.x - TOWER.catchW / 2) : Math.min(width - 24, e.x + TOWER.catchW / 2);
         const x0 = Math.min(near, far), x1 = Math.max(near, far);
         const L = x1 - x0 >= 60 && (!cover || (x0 <= e.x && x1 >= e.x)) && !overGap(x0, x1, anchor.y) ? fair(x0, x1, anchor.y, lv.get(anchor) ?? 0, [anchor]) : -1;
-        if (L >= 0) { put(x0, x1, anchor.y, L); added++; bridged = true; break; }
+        if (L >= 0 && put(x0, x1, anchor.y, L)) { added++; bridged = true; break; }
       }
       if (bridged) continue;
       // (a sealed piece is never run on, and no shelf is hung at its end: the wood under it is its own section's, or the fall is named)
@@ -509,7 +578,7 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
       if (flow === 'up') {
         const [x0, x1] = leftEnd ? [0, e.p.x] : [e.p.x + e.p.width, width];
         const L = overGap(x0, x1, e.p.y) ? -1 : fair(x0, x1, e.p.y, Le, [e.p]);
-        if (L >= 0) { put(x0, x1, e.p.y, L); added++; continue; }
+        if (L >= 0 && put(x0, x1, e.p.y, L)) { added++; continue; }
       }
       // 4. (a bough of its own under the end)
       const x0 = Math.max(24, Math.min(width - 24 - TOWER.catchW, e.x - TOWER.catchW / 2));
@@ -560,12 +629,24 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
         }
         if (pick && (flow !== 'down' || landed(pick.bx, pick.y))) break;
       }
-      if (pick) { put(pick.bx, pick.bx + TOWER.catchW, pick.y, pick.L); added++; }
+      if (pick && put(pick.bx, pick.bx + TOWER.catchW, pick.y, pick.L)) added++;
     }
     if (!added) break;
   }
   if (flow === 'down') { reLay(); mend(); }
-  return out;
+  // (A MERGE IS LAID LIKE ANY CATCH: kept only where the merged catch passes every check the lay runs on a catch (fair's, each by name)
+  //  and, going down, leaves no miss of the down tower's invariant the lay as laid does not have; else the seam stays, named by the check
+  //  it fails. A catch merged across a climb vine's top at the seam ran on under the vine, so the vine stood off no face (climbX) and the
+  //  wood 126 px over it became a roof over its top (draft 3-1 adult Normal roll 1: 542-964 @6946, the vine at x 848), ENG-CATCH-n)
+  const unfair = (x0: number, x1: number, y: number, L: number, but: ReadonlyArray<Platform>): string | undefined => {
+    rooms = undefined;
+    return cramped(x0, x1, y, but) ? 'cramped' : slotted(x0, x1, y, but) ? 'slotted' : byGate(x0, x1, y) ? 'byGate' : passes(x0, x1, y) ? 'passes'
+      : lidded(x0, x1, y) ? 'lidded' : storeyAt(x0, x1, y, L, but) < 0 ? 'storeyAt (it climbs a storey)' : undefined;
+  };
+  const held = (cs: readonly Catch[]): string[] => flow !== 'down' ? [] : downInvariant([...withoutMerged(platforms, cs), ...cs.map((c, k) => ({ id: -1 - k, x: c.x, y: c.y, width: c.w, height: 24, type: 'solid' }) as Platform)], vines, turns, floorY, width).map((m) => m.line);
+  const merged = mergeSeams(out, laid, all, seams, sealed, unfair, held);
+  rooms = undefined;
+  return merged;
 
   /**
    * Going down, THE DOWN TOWER'S INVARIANT kept on the tower's own lay (downInvariant, ENG-CATCH-c): once the lay and reLay are done, each
@@ -596,9 +677,13 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
       tries--;
       if (k !== undefined) {
         const p = laid[k];
+        // (never onto wood already there: p is out of `all` while it is laid again)
+        if (already(a, b, y, p)) return false;
+        const on = overlaps(a, b, y, p);
+        if (on.length) { overlapRefused.push(`overlap: a move to ${Math.round(a)}-${Math.round(b)} at y ${Math.round(y)} lies over ${on.map((q) => `${q.x}-${q.x + q.width}`).join(', ')}`); return false; }
         p.x = a; p.y = y; p.width = b - a;
         all.push(p);
-      } else { serving = serve; put(a, b, y, L); }
+      } else { serving = serve; if (!put(a, b, y, L)) return false; }
       const now = check();
       if (now.length < misses.length) {
         misses = now;
@@ -606,7 +691,11 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
         return true;
       }
       if (k !== undefined) all.pop();
-      else { const q = laid.pop()!; out.pop(); served.pop(); all.pop(); lv.delete(q); }
+      else {
+        const q = laid.pop()!; out.pop(); served.pop(); all.pop(); lv.delete(q);
+        for (const t of took.reverse()) { laid.splice(t.j, 0, t.q); out.splice(t.j, 0, t.c); served.splice(t.j, 0, t.s); all.splice(t.i, 0, t.q); lv.set(t.q, t.c.level); }
+        took = []; rooms = undefined;
+      }
       return false;
     };
     const solidAt = (y: number) => all.filter((q) => q.type === 'solid' && Math.abs(q.y - y) <= 1);
@@ -639,7 +728,7 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
         for (let e = keepL ? Math.min(x1, a) : Math.max(x0, b); keepL ? e >= ex + SLIDE.back : e <= ex - SLIDE.back; e += keepL ? -10 : 10) {
           const [u, v] = keepL ? [x0, Math.round(e)] : [Math.round(e), x1];
           if (v - u < MEND.trim) break;
-          if (inWay({ ...q, x: u, width: v - u } as Platform, a, b, y)) continue;
+          if (inWay({ ...q, x: u, width: v - u } as Platform, a, b, y) || overlaps(u, v, q.y, q).length) continue;
           q.x = u; q.width = v - u; rooms = undefined;
           const joins = solidAt(q.y).filter((p) => p !== q && (Math.abs(p.x + p.width - u) <= 2 || Math.abs(p.x - v) <= 2));
           if (endsLand(u, v, q.y) && fair(u, v, q.y, lv.get(q) ?? 0, [q, ...joins]) >= 0) { out[j].x = u; out[j].w = v - u; done = true; break; }
@@ -795,7 +884,7 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
       for (const y of ys) {
         for (const a of y === p.y ? as : [...as, p.x]) {
           for (const b of y === p.y ? bs : [...bs, p.x + p.width]) {
-            if (b - a < 60 || b - a > widest || (a === p.x && b === p.x + p.width && y === p.y) || !lands(a, b, y)) continue;
+            if (b - a < 60 || b - a > widest || (a === p.x && b === p.x + p.width && y === p.y) || !lands(a, b, y) || overlaps(a, b, y, p).length) continue;
             if (fair(a, b, y, lv.get(p) ?? 0, [...joinL, ...joinR]) < 0) continue;
             const q = { ...p, x: a, y, width: b - a } as Platform;
             if (openEnds([...all, q], floorY, most, width).length >= before.length) continue;
@@ -823,6 +912,80 @@ const SLIDE = { out: 60, back: 30 } as const;
  *  invariant, so it converges), the first `lines` fall lines of a miss read, and a new catch's widths, widest first (SLIDE keeps the least:
  *  out + back); remedy 4 trims at most `trimmed` of the tower's own pieces for one piece of wood, each to `trim` px at the least (a
  *  footing, as reLay keeps) */
+/** a catch bough's kind: solid wood his height's plank (24 px), drawn as a branch, nothing else on it; a sealed piece (a gate) is never one */
+const CATCH_KIND = JSON.stringify({ height: 24, style: 'branch', type: 'solid' });
+const kindOf = (q: Platform): string => {
+  const { id: _i, x: _x, y: _y, width: _w, tag: _t, drawX0: _a, drawX1: _b, ...rest } = q;
+  const k: Record<string, unknown> = { ...rest, style: rest.style ?? 'branch' };
+  return JSON.stringify(Object.fromEntries(Object.keys(k).sort().filter((n) => k[n] !== undefined).map((n) => [n, k[n]])));
+};
+/**
+ * THE TRIM'S SEAMS MERGED (ENG-CATCH-m, R-165.573): a catch trimmed off a piece of wood at its height (fit) keeps the open span under
+ * its fall line, and that span's trimmed end meets the piece it was trimmed off: one floor laid as two flush pieces. 1-4's middle bot
+ * landing on such a 100 px remnant stopped dead at the seam (Easy 11 at 717-817 @8255, Normal 6 at 766-866 @5626, Normal 15 at 930-1030
+ * @7422; ENG-CATCH-f box 7). Read as finally laid (the mend may have moved or trimmed either piece since), every seam still flush at one
+ * top whose piece is a catch's kind is merged: the pieces it joins become ONE catch spanning them all, which takes the place of the
+ * stage's own pieces among them (`into`). A seam with wood of another kind or another top stays, named (trimSeams). A MERGE IS LAID LIKE
+ * ANY CATCH (ENG-CATCH-n): each group is kept, in turn, only where its merged catch passes `unfair` (the lay's own checks on a catch, by
+ * name) and the lay as held with it (`held`: the down tower's invariant, going down) names no miss the lay without it does not; else
+ * its seams stay, named by the check the merge fails.
+ */
+function mergeSeams(out: ReadonlyArray<{ x: number; y: number; w: number; level: number }>, laid: readonly Platform[], all: readonly Platform[], seams: ReadonlyArray<{ p: Platform; q: Platform }>, sealed: (p: Platform) => boolean,
+  unfair: (x0: number, x1: number, y: number, L: number, but: ReadonlyArray<Platform>) => string | undefined, held: (cs: readonly Catch[]) => string[]): Catch[] {
+  const at = (q: Platform) => { const j = laid.indexOf(q); return j >= 0 ? { x: out[j].x, y: out[j].y, w: out[j].w } : all.includes(q) ? { x: q.x, y: q.y, w: q.width } : undefined; };
+  const up = new Map<Platform, Platform>();
+  const root = (q: Platform): Platform => { let r = q; while (up.get(r) && up.get(r) !== r) r = up.get(r)!; return r; };
+  for (const { p, q } of seams) {
+    const P = at(p), Q = at(q);
+    if (!P || !Q || !(Math.abs(P.x + P.w - Q.x) <= 1 || Math.abs(Q.x + Q.w - P.x) <= 1) || Math.abs(P.y - Q.y) > 1) continue;
+    if (P.y !== Q.y || sealed(q) || kindOf(q) !== CATCH_KIND) { trimSeams.push(`seam: the trim's ${P.x}-${P.x + P.w} meets ${Q.x}-${Q.x + Q.w} at y ${P.y}: ${P.y !== Q.y ? `another top (y ${Q.y})` : 'another kind'}`); continue; }
+    const a = root(p), b = root(q);
+    if (a !== b) up.set(b, a);
+  }
+  const groups = new Map<Platform, Platform[]>();
+  for (const q of up.keys()) { const r = root(q); groups.set(r, [...(groups.get(r) ?? [r]).filter((z) => z !== q), q]); }
+  /** a group's merged catch, laid at its first laid piece's height and storey */
+  const mergedOf = (g: readonly Platform[]): Catch => {
+    const j = laid.findIndex((q) => g.includes(q));
+    const spans = g.map((q) => at(q)!);
+    const x0 = Math.min(...spans.map((s) => s.x)), x1 = Math.max(...spans.map((s) => s.x + s.w));
+    const into = g.filter((q) => !laid.includes(q)).map((q) => q.id);
+    return { x: x0, y: out[j].y, w: x1 - x0, level: out[j].level, ...(into.length ? { into } : {}) };
+  };
+  /** the lay with the groups kept so far merged (each at its first laid piece's place in the lay) */
+  const kept = new Set<Platform>();
+  const lay = (): Catch[] => {
+    const done = new Set<Platform>(), res: Catch[] = [];
+    laid.forEach((p, j) => {
+      if (done.has(p)) return;
+      const r = root(p), g = kept.has(r) ? groups.get(r) : undefined;
+      if (!g) { res.push({ ...out[j] }); return; }
+      for (const q of g) done.add(q);
+      res.push(mergedOf(g));
+    });
+    return res;
+  };
+  let base = held(lay());
+  for (const [r, g] of groups) {
+    const c = mergedOf(g);
+    let why = unfair(c.x, c.x + c.w, c.y, c.level, g);
+    if (!why) {
+      kept.add(r);
+      const now = held(lay()), fresh = now.filter((l) => !base.includes(l));
+      if (fresh.length) { kept.delete(r); why = `the down invariant (${fresh[0]})`; } else base = now;
+    }
+    if (why) {
+      const pieces = g.map((q) => at(q)!).sort((u, v) => u.x - v.x).map((s) => `${s.x}-${s.x + s.w}`).join(' | ');
+      trimSeams.push(`seam: the trim's ${pieces} at y ${c.y}: merged ${c.x}-${c.x + c.w} fails ${why}`);
+    }
+  }
+  return lay();
+}
+/** the stage's own pieces less those a catch took the place of (Catch.into): the lay as the stage will hold it */
+export function withoutMerged<T extends { id: number }>(platforms: readonly T[], cs: readonly Catch[]): T[] {
+  const gone = new Set(cs.flatMap((c) => c.into ?? []));
+  return gone.size ? platforms.filter((q) => !gone.has(q.id)) : [...platforms];
+}
 const MEND = { steps: 16, checks: 400, lines: 6, widths: [180, 160, 140, 120, 100, 90], trim: 60, trimmed: 3 } as const;
 /** how far past a lip his middle is when he drops (offEnd's step: half his body and a margin) */
 const LIP = 24;
@@ -1025,22 +1188,40 @@ function handOnMisses(turns: ReadonlyArray<{ x: number; from: number; to: number
 
 /** one miss of THE DOWN TOWER'S INVARIANT (downInvariant), by name: `line` is the verdict's own line; `piece` the wood it is of (the end's
  *  piece, or the turn's catch); `at` the fall lines a landing would mend (the end's, or every way off the catch he was followed along) */
-export interface DownMiss { what: 'drop' | 'gives' | 'pass' | 'lid'; line: string; piece?: Platform; at: Array<{ x: number; y: number; dir: -1 | 1 }>; turn?: { x: number; from: number; to: number } }
+export interface DownMiss { what: 'overlap' | 'drop' | 'gives' | 'pass' | 'lid'; line: string; piece?: Platform; at: Array<{ x: number; y: number; dir: -1 | 1 }>; turn?: { x: number; from: number; to: number } }
 
 /**
  * THE DOWN TOWER'S INVARIANT (ENG-CATCH-c, R-165.534; D154): going down, no piece end's fall line drops him more than TOWER.see (his landing
  * is in view, D46: towerFalls), no piece gives way over a blind drop, no turn's catch hands him past the storey it serves (towerHandOns), and
- * nothing lies in his hop's room (towerLids). Read with the vines where the stage will hang them (clearClimbs: climbX) and stop them
+ * nothing lies in his hop's room (towerLids), and no two pieces of solid wood overlap at one height (woodOverlaps). Read with the vines where the stage will hang them (clearClimbs: climbX) and stop them
  * (stopVines), so the lay (towerCatches, which keeps it) and the stage's verdict read one tower. Each miss by name; empty: kept.
  * `turns`: the column's turn vines by id, with the storeys each joins (pipeline.ts turns).
  */
 export function downInvariant(platforms: readonly Platform[], vines: readonly Vine[], turns: ReadonlyArray<{ id: number; from: number; to: number }>, floorY: number, width: number): DownMiss[] {
   const hung = vines.map((v) => ({ ...v, x: climbX(v, platforms) }));
   stopVines(hung, platforms);
-  const out: DownMiss[] = fallMisses('down', platforms, floorY, width).map((m) => (m.x === undefined ? { what: 'gives', line: m.line, piece: m.p, at: [] } : { what: 'drop', line: m.line, piece: m.p, at: [{ x: m.x, y: m.p.y, dir: m.x < m.p.x ? -1 : 1 }] }));
+  // (no two pieces of solid wood overlap at one height, the stage's own and the catches alike: named FIRST, so a lay that any path
+  //  leaves with one is refused by this name (towerCatches' guarantee), and the mend never keeps a remedy that lays one (it would not
+  //  leave fewer misses). `put` and every move keep it by construction (ENG-CATCH-g: 303 pairs on 79 of 80 drafted 3-1s, then 0); this
+  //  is the net under every path, the move paths' refusal included, which no toy reaches, ENG-CATCH-h)
+  const out: DownMiss[] = woodOverlaps(platforms).map((line) => ({ what: 'overlap', line, at: [] }));
+  for (const m of fallMisses('down', platforms, floorY, width)) out.push(m.x === undefined ? { what: 'gives', line: m.line, piece: m.p, at: [] } : { what: 'drop', line: m.line, piece: m.p, at: [{ x: m.x, y: m.p.y, dir: m.x < m.p.x ? -1 : 1 }] });
   const T = turns.flatMap((t) => { const v = hung.find((q) => q.id === t.id); return v ? [{ x: v.x, from: t.from, to: t.to }] : []; });
   for (const m of handOnMisses(T, platforms, width)) out.push({ what: 'pass', line: m.line, piece: m.c, at: m.trail, turn: m.turn });
   for (const line of towerLids(hung, platforms)) out.push({ what: 'lid', line, at: [] });
+  return out;
+}
+
+/** every two pieces of solid wood that overlap at one height (|dy| <= 1, strictly along: end to end is none), each by name: two planks
+ *  drawn over each other show an end cap in the middle of a plank (ENG-CATCH-g). Sorted by height, so each piece is read only against
+ *  the wood within 1 px of its height (downInvariant runs on every lay and every try of the mend), ENG-CATCH-h */
+export function woodOverlaps(platforms: readonly Platform[]): string[] {
+  const S = platforms.filter((p) => p.type === 'solid').sort((a, b) => a.y - b.y || a.x - b.x);
+  const out: string[] = [];
+  for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length && S[j].y - S[i].y <= 1; j++) {
+    const a = S[i], b = S[j];
+    if (a.x < b.x + b.width && b.x < a.x + a.width) out.push(`tower: two pieces of solid wood overlap at one height: x ${Math.round(a.x)}-${Math.round(a.x + a.width)} and x ${Math.round(b.x)}-${Math.round(b.x + b.width)} at y ${Math.round(a.y)}`);
+  }
   return out;
 }
 

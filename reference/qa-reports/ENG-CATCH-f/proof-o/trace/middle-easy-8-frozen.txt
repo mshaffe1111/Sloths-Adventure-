@@ -1,0 +1,2 @@
+1-4 middle easy 8 on wt-frozen: end shrine pass undefined time 232.5 rescues 1; stuck [{"x":434,"y":4401,"t":134.1,"dur":0,"what":"fell back down from here 8 times","step":null,"dip":null,"puzzle":false,"rescued":true},{"x":1089,"y":1321,"t":210.9,"dur":13.8,"what":"in a dip 240 px deep, the way on is 321 px down","step":null,"dip":240,"puzzle":false,"rescued":false}]
+  rescue 1 at 134.13 s put at 463,4307
