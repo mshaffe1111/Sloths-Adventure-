@@ -207,5 +207,9 @@ Every packet's BOX line says it; the successor reads `<branch>-late` if it exist
 ## Pre-dispatch check: every cited doc readable from the member's base (11-28, the lead's miss x6)
 Docs updated on the lead's branch (release.md 4c, this file's late-counts rule, two-hour-level.md) are NOT on the member's base branch.
 Before every create_session, run (BASE = the packet's source_revision):
-`for p in $(grep -o 'reference/[A-Za-z0-9_./-]*\.md' PACKET | sort -u); do git cat-file -e origin/BASE:$p 2>/dev/null && [ -z "$(git diff origin/BASE ccr-44890de1-9ymp4v -- $p)" ] || echo "NEEDS READ LINE: $p"; done`
+`for p in $(grep -o 'reference/[A-Za-z0-9_./-]*\.md' PACKET | grep -v '^reference/qa-reports/' | sort -u); do git cat-file -e origin/BASE:$p 2>/dev/null && [ -z "$(git diff origin/BASE ccr-44890de1-9ymp4v -- $p)" ] || echo "NEEDS READ LINE: $p"; done`
 Each printed path gets `git fetch origin ccr-44890de1-9ymp4v && git show origin/ccr-44890de1-9ymp4v:<path>` in the packet.
+
+FOUND BY THIS CHECK on its first run (11-28 6:47 PM): LAWS.md, LESSONS.md, STAGE-RULES.md and level.md are newer on the lead's branch than on
+members' bases, so members read stale core docs. EVERY packet now carries one line: every reference/ doc is read from the lead's branch
+(`git show origin/ccr-44890de1-9ymp4v:<path>`) except the member's own reference/qa-reports/<box>/ files.
