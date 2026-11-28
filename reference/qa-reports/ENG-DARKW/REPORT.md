@@ -2,7 +2,7 @@
 
 ## EXACT NEXT STEP (stamped Sat 11-28 2:00 PM ET by `TZ=America/New_York date`; box 1's hand-over)
 Branch t-eng-darkw-wip (safe-keep; never t-eng-w3 until the lead rules the moved rows). It holds the words change and B (R-165.598), with
-t-eng-w3 dcccd1641 merged BY HASH (46106ac9c). NOT frozen. A (R-165.597, the bot) is NOT started: code read only (below).
+t-eng-w3 dcccd1641 merged BY HASH (46106ac9c). NOT frozen. FIRST the zone-closeness fix (Unresolved: FOUND). A (R-165.597) NOT started.
 1. A, the bot (tools/inspect/firsttimer.ts): startJump (:4513 on the wip) calls glowJump BEFORE the plan is drawn; glowJump (:3744) asks
    only a grounded press within GLOW_JUMP 200 px (:214). Build: after the plan is drawn (kind, hold, d2 at :4527-4535), fly the PLANNED
    jump from his own constants: vy -PHYS.jumpV at the press, then the bot's own hopFrame (firsttimer.ts:1094: takeOffStep, airStep, the
