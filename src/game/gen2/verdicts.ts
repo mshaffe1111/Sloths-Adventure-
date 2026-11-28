@@ -182,14 +182,17 @@ export interface Judged11 extends JudgedStage {
  * A hurt floor first under a descent he must take is refused (R-165.604, the lead's ruling (a)): coming down a storey is the route, so a
  * hurt bed in its fall line costs a heart no jump avoids. A fall line off the hollow's own lips (y0 at the drop's lip) is the gap he is
  * asked to jump, judged by the drop's own record, never this.
+ * Any drop that SETS HIM BACK is refused there, not only a heart (ENG-THORN box 3, the lead's ruling, THE EASY-MOSS LOOP): Easy's moss is a
+ * put-back to the take-off, and under a must-take descent the take-off is the shelf he walked off (engine.ts softAt, the last still
+ * ground), so he would fall in again, forever. Ground below to walk on (`floor`) or a climb out sets him back nowhere: never refused here.
  */
 export function mustTakeVerdicts(st: Pick<Judged11, 'setting' | 'drops' | 'descents'>): Verdict[] {
   const out: Verdict[] = [];
   for (const d of st.drops as readonly Drop[]) {
-    if (d.ends.kind !== 'heart') continue;
+    if (d.ends.kind !== 'heart' && d.ends.kind !== 'putback') continue;
     // (a lip's end is at the hollow's edge: stepping off it is the gap itself)
     const f = (st.descents ?? []).find((q) => q.x > d.x0 && q.x < d.x1 && q.y0 < d.lipY - 2 && q.y1 > d.lipY + 2 && Math.abs(q.end - d.x0) > 2 && Math.abs(q.end - d.x1) > 2);
-    if (f) out.push({ name: 'drop.hurt-must-take', setting: st.setting, at: { x0: R(d.x0), x1: R(d.x1) }, line: `the hurt floor at x ${R(d.x0)}..${R(d.x1)} lies under the descent at x ${R(f.x)} off y ${R(f.y0)}: coming down costs a heart` });
+    if (f) out.push({ name: 'drop.hurt-must-take', setting: st.setting, at: { x0: R(d.x0), x1: R(d.x1) }, line: `the ${d.ends.kind === 'heart' ? 'hurt' : 'soft'} floor at x ${R(d.x0)}..${R(d.x1)} lies under the descent at x ${R(f.x)} off y ${R(f.y0)}: coming down ${d.ends.kind === 'heart' ? 'costs a heart' : 'sets him back on the shelf he walked off, a loop'}` });
   }
   return out;
 }
