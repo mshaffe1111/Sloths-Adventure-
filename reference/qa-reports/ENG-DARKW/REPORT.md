@@ -8,7 +8,7 @@ R-165.603 (step 2) on t-eng-dark603-wip 329b1672 (= ddda74df + 3 comment lines n
 all on the frozen /home/user/wt/d603f (ddda74df; chattr): (1) DONE (below): castBots 3-1 x40 on the draft's src (GEN2_DRAFT=3-1, frozen
 /home/user/wt/d603 355e520b, same src as ddda74df bar tests): /tmp/claude-0/-home-user-Sloths-Adventure-/2cf7b722-5c01-5c4c-aa11-8fba946b879d/scratchpad/sum-fix-355e520b.txt + rows-fix-355e520b.jsonl; base = box2/rows-fix-
 b330944f.jsonl (b330944f..f6c18672 changes only tests and the test-only darkHarness.ts). Diff the rows by key; trace every moved row (expect dark
-waits only: one dark over touching bricks wakes fewer lights). (2) whole dark + darkBots + darkHarness: /tmp/claude-0/-home-user-Sloths-Adventure-/2cf7b722-5c01-5c4c-aa11-8fba946b879d/scratchpad/d603-dark-ddda74df.txt
+waits only: one dark over touching bricks wakes fewer lights). (2) DONE 58/58 (below): whole dark + darkBots + darkHarness: /tmp/claude-0/-home-user-Sloths-Adventure-/2cf7b722-5c01-5c4c-aa11-8fba946b879d/scratchpad/d603-dark-ddda74df.txt
 (darkq.sh), then (3) rootLay, rootRow, sporeBots, w3HazardAsks (the other direct importers of dark.ts): /tmp/claude-0/-home-user-Sloths-Adventure-/2cf7b722-5c01-5c4c-aa11-8fba946b879d/scratchpad/d603-imp-ddda74df.txt
 (impq.sh). Copy each to box4/ when it ends. Then: box4/tr/verd.mts on d603f (the touching-pairs count, expect 0; base 307), FREEZE R-165.603,
 hash to the lead for tails, land on relay (after ours). Then R-165.597 + R-165.601 (box 3's plan below, unchanged).
@@ -25,7 +25,8 @@ hash to the lead for tails, land on relay (after ours). Then R-165.597 + R-165.6
   - darkBots 41 (noLandAhead). BEFORE: a 'fell back down' stuck line. AFTER: climbs of trunk x 244 from the way's floor (y 1599) >= 2 (base
     2, draft 3); the GREEN now also asserts 0. Why: piece 5's landing (a seam's false mouth) now sleeps, and the 3.5 s wait (11.0-14.5 s)
     pushes the rescue past the 30 s cap; he still climbs back up 3 times.
-- Those 5 tests on frozen ddda74df: 5/5 (box4/pin-*.txt). tsc 0, generalitycheck PASS (68 files, 26 known) on 329b1672.
+- Those 5 tests on frozen ddda74df: 5/5 (box4/pin-*.txt). WHOLE dark + darkBots + darkHarness on frozen ddda74df: 58/58, 0 fail, EXIT 0
+  (box4/d603-dark-ddda74df.txt; was 55/58 on 355e520b). Still running: rootLay, rootRow, sporeBots, w3HazardAsks (impq.sh). tsc 0, generalitycheck PASS (68 files, 26 known) on 329b1672.
 - LOCK 102/102 unchanged, EXIT 0 (base f6c18672 --out, draft 355e520b --check: box4/lock-check-355e520b.txt): the firefly darks (W6/W8)
   unchanged, R-165.607's guard. 'gained verdicts' is lockall.ts:29's absolute list, no diff.
 - Base x40 both: the REAL draft equals the toy: 968 darks, 307 touching pairs, the three verdicts 0 red (box4/verd-x40.txt). Box 3's
