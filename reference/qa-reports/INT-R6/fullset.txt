@@ -24,3 +24,4 @@ A stopped after build:store by the lead's ruling ('tail') at 3:24 PM
 B drawcheck PASS (exit 0, 947 s) at 3:37 PM
 == lane B done 3:37 PM
 == lane C start 3:37 PM
+C lockall4 PASS (exit 0, 116 s) at 3:39 PM
