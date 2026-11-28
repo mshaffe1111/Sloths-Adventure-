@@ -29,13 +29,13 @@ r1-797fbc25-marker.txt) with a print at pipeline.ts flagInZone naming each flag 
 - 3-1's real row, probe/r1count.mts (KIT-W3a r1.mts + every error counted by family; r1.mts:54 prints only the first 4, so 4 'pool
   short' lines HID every flags line on 797fbc25: my first run read 0 flags on both sides for that reason only):
   - ff52d010 (box 1's head), my exact diff: marker 16 rolls, 16 clean, 0 refused, flags 0/16. No marker: 7 clean, 9 refused,
-    flags 17 errors on 9 rolls (way apart 26, exit 8 lines). The real-row plant bites.
+    flags 17 errors on 9 rolls (way apart 13, exit 4). The real-row plant bites.
   - 797fbc25 (the kit's current src; 4cbbaea9 adds reports only): no marker: flags 64 errors on 15/16 rolls (way apart 29, none
     before hard n11 17, n13 10, exit 5, n8 3). Marker: flags 15 on 11/16, ALL "none before the hard node n11". Other families, the
     kit's, identical both ways: pool short 219/16 rolls, node code 57/12, ask 144/16; 0 of 16 clean either way.
 
 ## Polish check
-No stills: the marker moves no piece, flag or light on any registered stage (lock above); 3-1 is a draft. Nothing judged by label.
+No stills: 3-1 is a draft; whether the marker moves any registered stage is the lock's (RUNNING at the line). Nothing judged by label.
 
 ## Learned
 - Read the probe's print before trusting its silence: r1.mts prints errs.slice(0, 4), so 4 'pool short' errors hid every later family.
