@@ -6,14 +6,15 @@ commits after it). Base t-eng-w3 dcccd1641 (already in it). Hash sent to '@paren
 tierBots on a frozen tree of it (box3/*-f6c18672.txt: rolled tool line 354/354 + 1 todo, 0 fail; tipwalk, registrycheck, buildcheck PASS; tierBots 9/9). LANDING PREPARED: t-eng-w3
 moved to ae212a7f (tower.ts + tower.test.ts only, no file of ours): merged BY HASH into d899db60 = t-eng-darkw-land a3abcf27 (safe-keep,
 not t-eng-w3); tsc 0 on it; the 8 tower-importing test files + dark, darkBots, darkHarness, dotTips, playerText 271/271
-(box3/land-tests-a3abcf27.txt). On the lead's relay: ff t-eng-w3 to a3abcf27 (or re-merge a newer tip by hash), ls-remote equal, hash to '@parent'.
+(box3/land-tests-a3abcf27.txt). LANDING ORDER (the lead, after the line): the lure lands first, then us, then the tower (A): on the relay fetch t-eng-w3, merge its
+THEN tip by hash into the head (not a3abcf27 as is), tsc + the files either side changed and their importers, ff, ls-remote, hash.
 THEN (the lead's queue change) R-165.603 FIRST, before R-165.597/.601, on its own branch t-eng-dark603-wip 355e520b (never the frozen
 one). Toy 051dc483 (dark.test.ts 'a dark laid in touching bricks is ONE dark'): RED on f6c18672 (brick 2's deep landing light wakes, its
 first piece read as a cave mouth: box3/r603-red), the bricks-apart control GREEN. Draft 355e520b (layGlow/glowBox: the glow darks a new
 box touches, transitively, laid again as ONE zone over their union by glowZone's own pass, then awakeLights on it): toy GREEN, tsc 0,
 generality PASS, NOT gated (spore.ts:4, sporeBots.test.ts:9 still name glowZone in comments). Its merge point (emit time) checked LAST at
 the line: the darkEnds emitters fill the props sink, built AFTER the lay (pipeline.ts:4230, zones copied :4236), so the leg mirror
-(:2682 mark.z, :2759 reflectLeg) is the lay's own zones, not these: it stands; next box: prove no fill-time rollback cuts sink.zones. Firefly darks (World 6, 8): asked the lead. Then
+(:2682 mark.z, :2759 reflectLeg) is the lay's own zones, not these: it stands; next box: prove no fill-time rollback cuts sink.zones. RULING: GLOW darks only; firefly darks (W6/8) untouched, a test (the lock) that they are unchanged; extension filed as R-165.607. Freeze R-165.603 as its own change after our landing. Then
 the verdicts (darkGaps, darkFlags, darkLandings) 3-1 x40 both, lock (on f6c18672 NO stage has touching darks, box3/touching-darks:
 expect 102/102; trace any move), castBots 3-1 x40, and the kit merged (t-kit-w3a boxl/dark-draft.diff).
 Then R-165.597 + R-165.601, one change, each planted. R-165.597 traced (box3/trace-middle-easy-13-714cd5cc.txt, GEN2_DRAFT=3-1 castBots
