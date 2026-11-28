@@ -1,7 +1,7 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
 ## EXACT NEXT STEP (box 8, KIT-W3a-h; written 12:34 PM ET Sat 11-28 by `date`)
-Head: t-kit-w3a = b24ab2259 + this commit (box 8's step 1). Logs: box8/ here (tsc, generality, each test file whole).
+Head: t-kit-w3a = b24ab2259 + 9b22e03ec (box 8's step 1) + this commit (two of step 2's words). Logs: box8/ here (tsc, generality, each test file whole).
 STEP 1 DONE (THE TEACH, the lead's ruling): W3_LESSON gains `still` (w3.ts:55), a key the way `down` is one: in no manifest `lessons`
 row and no stage id; a brief teaches it (the roll's AUDIT_TEACH=still; the test's kitWith(tower, ['still'])). THE BRICK w3StillDark
 (w3.ts:290, id w3-still-dark), first in W3_DOWN_TOWER (:315): two of World 3's branch shelves 240-260 px, the second a walk-off drop
@@ -20,14 +20,16 @@ w3Level 5/5; w3HazardAsks 7/7; w3Noise 14/14; w3 10/12, the SAME two reds as box
 lies 68 px under x 745-925, y 8366'; :196 'easy 11: tower: a blind drop off the piece at x 31-211, y 4150: 497 px'): the tower
 guarantee's, step 3.
 NOT DONE, in order, for the successor:
-- STEP 2 THE WORDS: MAPPED, NOT WIRED (box 8 ran out at step 1; nothing half-wired is in the code). Each id to its row:
+- STEP 2 THE WORDS: two wired, the rest MAPPED, NOT WIRED (nothing half-wired is in the code). Each id to its row:
   3-1.teach.still -> W3_TIPS (w3.ts:61, empty) + the manifest's `teachTips` + a tip socket on w3StillDark (role 'tip', allow
   ['3-1.teach.still'], as w1.ts:128 `dot()`; pipeline.ts:3706-3716 says it by tipWords(M.tips, id), and an id with no words fails the
   roll by name). The keeper's "800+ px before T": check how a teach line leads before placing the socket (not yet checked).
   3-1.teach.drop -> the D_ brick's tip; 3-1.teach.puff -> the W brick's; 3-1.dot.sky -> at S, the last rim (find the S brick's socket).
   3-1.way: SKIP, no slot: wayside.ts:4 "Each stage 2-9 of a world may have one scripted line" (the keeper's optional clause).
-  3-1.mission: stagePlan.ts:91 'Follow the glowworm light down into the grotto.' -> 'Stand still, and the glowworms show the way down.'
-  3-1.page: pokeyJournal.ts:71 already equal (KEEP). 3-1.clue: stageClue.ts:38 'slow visitors' -> 'still visitors'.
+  WIRED (box 8's second commit): 3-1.mission (stagePlan.ts:91, now 'Stand still, and the glowworms show the way down.') and 3-1.clue
+  (stageClue.ts:38, now '...They seem to like still visitors.', title kept), with 3-1.page (pokeyJournal.ts:71 STAGE_LINES, already
+  equal) held equal by a new playerText.test.ts test: playerText 76/76 (75 + 1), tsc 0. clipcheck NOT run on the new card line (49
+  characters, the old one 47): the one gate run's.
   3.journal.glowworms.tip / .lore: NO glowworm journal card exists on this branch (journalCardsData.ts has no glowworm frame; no
   'Baby gnats' row in src): a new card with its art, not a word swap. ASK the lead whose job and when.
   RETIRE dotLinesData.ts:186-189 (float.dark, hint.3-1.dark, hint.3-1.open, hint.3-1.spores) AND their links: dotTips.ts:38-39

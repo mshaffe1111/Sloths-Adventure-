@@ -189,3 +189,14 @@ for (const [key, fails] of results) {
     });
   }
 }
+
+// 3-1's approved words (reference/story/lines-3-1.md, the story keeper 11-28, origin/t-story 0c163652): held equal, word for word
+test("3-1's words: the stage card's mission, the Stage Cleared clue and Pokey's page are the keeper's lines word for word", async () => {
+  const { STAGE_CLUES } = await import('../components/stageClue.ts');
+  const { stageSpec } = await import('./stagePlan.ts');
+  assert.equal(stageSpec(3, 1)?.desc, 'Stand still, and the glowworms show the way down.', '3-1.mission');
+  assert.equal(STAGE_CLUES['3-1'].title, 'Glowworm Threads', '3-1.clue title (kept)');
+  assert.equal(STAGE_CLUES['3-1'].text, 'The glowworms light up as you pass. They seem to like still visitors.', '3-1.clue (changed)');
+  const { STAGE_LINES } = await import('./pokeyJournal.ts');
+  assert.equal(STAGE_LINES['3-1'], "Followed the glowworm light down into the grotto. I'm dim, but I'm steady. It was enough today.", '3-1.page (kept)');
+});
