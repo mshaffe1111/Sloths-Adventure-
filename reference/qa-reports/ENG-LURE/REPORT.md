@@ -1,5 +1,5 @@
 # ENG-LURE (R-165.502, R-165.527, R-165.595): REPORT, box 4 (written Sat 11/28 1:31 PM ET; branch t-eng-lure-wip-d, NOT t-eng-w3)
-Boxes 1-3's reports: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md` (kept out of this file for the 60-line rule).
+Boxes 1-3: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md` (out of this file: the 60-line rule). Diff: `node keydiff.mjs base cand`.
 
 ## EXACT NEXT STEP (box 5 starts here)
 `git fetch origin t-eng-lure-wip-d t-eng-w3 && git checkout -B t-eng-lure-wip-d origin/t-eng-lure-wip-d`; `npm ci --legacy-peer-deps`
@@ -27,8 +27,7 @@ Boxes 1-3's reports: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md
   (RED as the plant, in the same test). File: 2/2 in 12.5 s. tsc 0. generalitycheck PASS 26/26. Commits a6f759d41, ba817402c.
 - Tiers on the toy, Normal, skill on / off (clear = cleared before he passes its round, 0 hits): child CLEAR / no; kid NO / no (hit 1
   both ways); adult CLEAR / no; middle CLEAR / no; expert CLEAR / no. Clear rate 4/5 on, 0/5 off. One roll (built() returns one).
-- Locks: candidate started at the box's start; base started on the lead's ruling. Results: below, or UNRUN if not committed.
-
+- Locks: candidate c79f6f098 DONE 1:19-1:31 PM ET, 3264 builds of 102 stages, 0 errors (lock-cand-c79f6f098.json). Base: below.
 ## Polish check
 - No stills this box (ruling 5 not reached): the call has not been looked at on a phone. NOT done, named.
 
@@ -37,7 +36,7 @@ Boxes 1-3's reports: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md
   of the plan may drop the dialled socket. Easy clear rates are not measured; box 5 needs an Easy built() before any Easy claim.
 
 ## Suggestions
-- A `playRow(row, kit)` helper in listed.ts for bot toys on a LISTED row (today: swap LISTED[row].kit in a try/finally in the test).
+- A `playRow(row, kit)` helper in listed.ts for bot toys on a listed row (today: LISTED[row].kit swapped in a try/finally).
 
 ## Unresolved
 - The kid (thumb never lets go): an on-the-move ring path (castPlan's run-up pattern) made him ring (cleared 101.07) but he ran past
