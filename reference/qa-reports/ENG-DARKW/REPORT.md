@@ -53,7 +53,7 @@ height + 4, or landing neither back on it nor on higher ground.
 ## Learned (box 2): push a run's output the moment it lands (box 1's base suite FINISHED green in its own container, 0 fail: proof/base-suite-s{1,2,3}-44e0bbbdb.txt, 9bca69d5; the 'died' line was wrong). A
    toy's freeze is proved on the merge it guards, not by a self-test on the base. Lessons: LAWS 3, 5; D19 (RealPlay, the engine's own path); D50; D57; D59; D40 (the pins moved
    to a toy, not re-recorded).
-## Unresolved: RUNNING at the line: R-165.603 draft whole dark + darkBots + darkHarness (355e520b frozen, logs/d603-dark.txt): box 3 records it (box 2's lock-check2: EXIT 0, box2/lock-check2-b330944f.txt); the tails; the landing; R-165.603, R-165.597, R-165.601. engine-core.md not rewritten (with R-165.597).
+## Unresolved: R-165.603 draft on the whole dark files (box3/d603-dark-355e520b.txt): 55/58, RED dark 12 (adult Easy 30's cave mouth), darkBots 38, 41 (plants no longer bite): the TOY row (onDarkToy's 3-1 draft) HAS touching darks (the stage table's has none): trace each by name first (box 2's lock-check2: EXIT 0, box2/lock-check2-b330944f.txt); the tails; the landing; R-165.603, R-165.597, R-165.601. engine-core.md not rewritten (with R-165.597).
 ## Box 1 (condensed; full text at 6084adca)
 - The words: ZONE_LINE.darkStill = "Too dark? Stand still. The glowworms will wake." (3.dark.fallback); FIRST_OF -> 'dark'; eng.glow.woke
   removed (39512843f). zoneLine never after the stage's teach played (8475ed985). R-165.598: RimWatch judges by the light he comes down
