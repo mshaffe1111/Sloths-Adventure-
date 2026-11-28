@@ -27,6 +27,11 @@ NEXT, in order: 1. the lead's answer (hurt now / plain now). 2. the toy test (w3
 POLISH CHECK: no stills: the real row throws 16/16 on the committed form; nothing judged on a screen, nothing passed by label.
 LEARNED: a `hurt` place in a world with no hurtFloor THROWS the whole roll (pipeline.ts:3006), not a red line: one brick hides every
  other family. A world's hurt floor lands before any brick lays a hurt place. jobs [] is not 'no job'.
+ TOOL CHECK (the lead's ask, ENG-FLAG-b's find on probe/r1.mts:54 errs.slice(0, 4)): probe/r1n.mts counts EVERY error: the families
+ (:37, `new Set(errs.map(fam))`) and the other-kinds (:36) read the whole list (gen2.errors + every levelCheck error, :30-31); the only
+ slice of the list is the per-roll PRINT (:39, errs.slice(0, 5), display only). Its family key is cut to 110 chars (:24): two families
+ sharing a 110-char prefix would merge (an undercount of kinds, never a hidden error). Box n's and box o's tables are full counts; r1.mts's
+ (box m) are not to be trusted for families. A thrown roll counts no family at all (box o's committed form: 16/16 threw).
 LESSONS APPLIED: D15 (the plant proven both ways), D19, D40 (no thorn patch before 604 (a)), D59, level.md rules 22 (no pipeline line), 23 (real row).
 
 ## EXACT NEXT STEP (box n, KIT-W3a-n; written 5:02 PM Sat 11-28 ET by `date`, at the line)
