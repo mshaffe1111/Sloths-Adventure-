@@ -1,9 +1,14 @@
 # ENG-ROOF: a down tower never roofs a bounce piece: his head room over it and its throw column kept, in the tower piece for every world (R-165.594)
 
-## EXACT NEXT STEP (box 2 ENG-ROOF-b, 1:48 PM ET Sat 11-28; frozen ba8f4b10, kit e42e28bc1; NOT LANDED: class B waits on the lead's ruling)
-1. The lead rules class B (box 2 below): (a) land as is, or (b) narrow first (tower.ts, a new engine box: see box 2 "Narrowing").
-2. On (a): merge t-eng-w3 44e0bbbdb (R-165.580) into ba8f4b10 BY HASH, tsc + the 8 tower-importing files, fast-forward t-eng-w3,
-   `git ls-remote` equal, landed hash to the lead. Needs both tails (TAIL-ROOF-a/b) GREEN from the lead, and tierBots GREEN (box 2 gates).
+## EXACT NEXT STEP (box 2 end; RULED: class A accepted; (a) land ba8f4b10, then (b) at once, the next B box if this one ends)
+1. (a) LAND: merge dcccd164 = ba8f4b10 + t-eng-w3 44e0bbbdb by hash (branch t-eng-roof-land); tsc + the 8 tower files, then tierBots
+   green, then fast-forward t-eng-w3 to it, `git ls-remote` equal, hash to the lead. State: see box 2 "LANDING".
+2. (b) THE MEND BESIDE THE COLUMN (needed for 3-1 READY: 0 refusals at roll 0 from the throw column). tower.ts step 4 (a bough under the
+   end): before it refuses, try a catch left or right of each bounce's column (span +-22), the nearest that keeps every reach and head
+   room; SLIDE (out 60, back 30) and catchW 180 shut it out today. RED first from a class-B seed: easy 9 roll 0 (end 737-917 @5761,
+   bounce 832-902 @6089, landing 757-1114 @6119; base laid 757-937 @5875, 214 px over the bounce). Then the kit's 48 rolls with
+   box2/trace.mts + cmp.mjs + pdiff.mjs (ids dropped) and the probe patch (every roll's refusal), NEVER refusals.mts; every move traced;
+   the lock; freeze; hash to the lead for tails.
 
 ## 1. Done-items with evidence (t-eng-w3 4f49571e0 by `git ls-remote` at 1:05 PM ET and unmoved at every check since)
 1. TOY RED then GREEN, tower.test.ts 'towerCatches going down never roofs a bounce piece ... (ENG-ROOF, R-165.594)': the kit's shelf,
@@ -23,8 +28,7 @@
    Hash sent to the lead; shard tails TAIL-ROOF-a/b started by the lead. Base suite: running; its one red so far (seedListChunk.test.ts
    :38, EPERM on mkdtemp in src/) is the chattr freeze, not the code: that file alone on an UNFROZEN 4f49571e0 passes 2/2
    (seedListChunk-base-open.txt). The shards on a frozen ba8f4b10 will hit the same EPERM.
-5. LANDED: NO (the lead: do not land; the lock moved no row, so the ruling is on the kit 3-1 trace and the shards).
-
+5. LANDED: see box 2 (box 1 did not land: the ruling waited on the kit 3-1 trace and the shards).
 ## The fix (tower.ts `cramped`, the catch's room rule, only)
 - A bounce piece counts as wood for his head room (HEAD 84 px), both flows. Going down, `thrown`: no catch across a bounce piece's
   column (its span, 22 px either side) from its top up to the bounce's rise (bounceV^2 / 2 gravUp = 181 px) plus HEAD = 265 px. Wood
@@ -37,14 +41,11 @@
 
 ## 4. Suggestions: ENGINE (lead's call): the throw-column guard for UP towers too; not in this packet's objective ("a down tower"), so not laid here.
 
-## 5. Unresolved: class B (box 2) is not ruled; nothing landed. Box 1's base suite verdict goes to the lead from box 1.
-
+## 5. Unresolved: (b), the mend beside the column (next step 2). Box 1's base suite verdict goes to the lead from box 1.
 ## 6. Method update: start from the kit's proven diff, then narrow it to the one rule the packet's WRITE line names, and plant each half separately: the
   head-room half alone still left a catch 182 px over the cap, inside the throw.
-
 ## 7. Turnover note: engine-core.md is outside this packet's WRITE list; proposed line: "tower.ts cramped: bounce pieces count for head room; going down
 `thrown` keeps a bounce's column (rise + HEAD = 265 px) clear of catches; toys in tower.test.ts (ENG-ROOF)."
-
 ## Learned: a 'roof' over a bounce piece is an intercept on one-way wood: size the guard by the throw (rise + body), not by the body alone.
 LESSONS APPLIED: D115 (both trees frozen), D57 (queue read each step and push), D36, D30 (times from date), D52 (cites checked last).
 ## Box 2 (ENG-ROOF-b): trace, lock, gates, landing (full trace: box2/TRACE.md; files: box2/)
@@ -56,5 +57,4 @@ LESSONS APPLIED: D115 (both trees frozen), D57 (queue read each step and push), 
   (lands on it: refusal right) on 6 seeds; only 212-220 px (his feet top out 33 px under it: HEAD's margin) on 5; head room on 2.
 - LOCK: box 1's 102/102 unchanged (no castBots owed); t-eng-w3's own 3-1 draft 48/48 identical by full hash. GATES on ba8f4b10:
   tool line, tipwalk, registrycheck exit 0; seedlist 1-4 PASS (100). tierBots: next push. LANDED: NO (class B waits on the ruling).
-- Learned: count moved rolls by a full diff with ids dropped, never a length; count refusals from every roll's log, not the last.
-LESSONS APPLIED (box 2): D15, D57, D36, D30, D52, D117.
+- Learned: count moved rolls by a full diff with ids dropped, never a length; refusals from every roll's log. LESSONS: D15 D57 D36 D30 D52 D117.
