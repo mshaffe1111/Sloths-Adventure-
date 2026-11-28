@@ -16,7 +16,9 @@
    (kit-w3-e42e28bc1-plus-fix.txt). The kit's broad diff did the same 12/12; this one changes only the room rule.
 3. LOCK: 1-4 ALONE (`lockall --layouts 16 --stages 1-4`, base 4f49571e0 -> candidate): `1/1 stages unchanged` (32 builds, both
    settings): the shipped down tower does not move, so no castBots on it is owed. The full lock: (PENDING).
-4. GATES on the candidate: tsc 0 (tsc-ba8f4b10.txt); generality PASS 26/26 known. Base suite (step 0): (PENDING).
+4. GATES on the candidate: tsc 0 (tsc-ba8f4b10.txt); generality PASS 26/26 known; PRE-FREEZE (D168), every file importing tower.ts
+   (tower, towerBots, towerMend, legs, legsLay, camRepick, cameraFollow, w3): tests 123 pass 123 fail 0, 1:14-1:18 PM ET
+   (prefreeze-ba8f4b10.txt). Frozen hash sent to the lead for the 6 shard tails. Base suite (step 0): (PENDING).
 5. LANDED: (PENDING).
 
 ## The fix (tower.ts, the catch's room rule `cramped` only)
