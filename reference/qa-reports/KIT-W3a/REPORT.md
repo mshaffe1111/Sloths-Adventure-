@@ -1,7 +1,13 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
 ## EXACT NEXT STEP (box 8, KIT-W3a-h; written 12:34 PM ET Sat 11-28 by `date`)
-Head: t-kit-w3a = b24ab2259 + 9b22e03ec (box 8's step 1) + this commit (two of step 2's words). Logs: box8/ here (tsc, generality, each test file whole).
+Head: t-kit-w3a = 87158b5eb, THE STEP 3 MERGE (the lead's message: the tower landed, t-eng-w3 4f49571e0, a fast-forward from
+f7e76b765) merged BY HASH, NO conflicts (223 files f7e76b765..4f49571e0; in src: src/game/gen2/darkBots.test.ts src/game/gen2/pipeline.ts src/game/gen2/tower.test.ts src/game/gen2/tower.ts src/game/gen2/towerMend.test.ts), on top of box 8's step 1 (9b22e03ec), two
+words (9aa96bc11) and two report commits; plus this report commit. ON THE MERGE: tsc 0 (box8/tsc-merge.txt); generality PASS (68 files,
+26/26 known; box8/generality-merge.txt). NOT YET RUN ON THE MERGE (the successor's first job, step 3's rest): the five files whole
+(w3Tower, w3Level, w3HazardAsks = src/game/gen2/w3HazardAsks.test.ts, w3, w3Noise; plus playerText), then the six-config re-probe
+1-40 x both (the blind drops over 300 px refused by name or gone; each 80/80, no throw, refused/tried named). The counts below are on
+c1e72f9be, BEFORE the merge. Logs: box8/ here (tsc, generality, each test file whole).
 STEP 1 DONE (THE TEACH, the lead's ruling): W3_LESSON gains `still` (w3.ts:55), a key the way `down` is one: in no manifest `lessons`
 row and no stage id; a brief teaches it (the roll's AUDIT_TEACH=still; the test's kitWith(tower, ['still'])). THE BRICK w3StillDark
 (w3.ts:290, id w3-still-dark), first in W3_DOWN_TOWER (:315): two of World 3's branch shelves 240-260 px, the second a walk-off drop
