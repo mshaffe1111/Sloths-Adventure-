@@ -1314,7 +1314,10 @@ export class FirstTimerRun {
    *  animal it called: he stands back until it is cleared (chased off) or back on its round at rest (ringPlan) */
   private ringGoal: SoundPost | null = null;
   private cloudInAt = -1;
-  private callWait: { m: number; from: number; until: number } | null = null;
+  private callWait: { m: number; from: number; until: number; back: Pad } | null = null;
+  private ringRunUp = false;
+  private ringOvershot = false;
+  private ringSide: -1 | 1 = 1;
   /** a drop trap he has just hit: he stands until it is down (castPlan) */
   private trapWait: { post: TrapPost; until: number } | null = null;
   /** the drop trap he means to use (castPlan): kept until it is sprung, so he walks back to it when his thumb carries him past */
@@ -3872,7 +3875,8 @@ export class FirstTimerRun {
     if (this.callWait) {
       const w = this.callWait, m = c.members[w.m];
       const home = !!m && t > w.from + 1.5 && m.s.phase === 'rest' && !m.s.drawn;
-      if (t < w.until && m && !m.cleared && !home) return {};
+      // (a thumb that never lets go (no holdQ, thumbify R-165.59) cannot stand: he backs off the way he came until the call ends)
+      if (t < w.until && m && !m.cleared && !home) return this.who.holdQ ? {} : w.back;
       this.callWait = null;
       this.ringGoal = null;
       return null;
@@ -3882,14 +3886,16 @@ export class FirstTimerRun {
     //  fearing a lure post on that far side, the stone and the post on its ground. Wherever on its round it is now: on his side of the
     //  stone he holds back until it walks on past it, as a player waits for it to turn away)
     type S = { minX?: number; maxX?: number };
-    const callee = (s: SoundPost) => c.members.findIndex((m) => !m.cleared
+    //  The far side is the one he came from: kept with the goal, so a thumb that carries him past the stone keeps it)
+    const callee = (s: SoundPost, side: number = Math.sign(s.x - mid) || 1) => c.members.findIndex((m) => !m.cleared
       && ((m.s as S).maxX ?? m.s.x) >= s.x - NOISE.bellHear && ((m.s as S).minX ?? m.s.x) <= s.x + NOISE.bellHear
-      && ((s.x - mid) > 0 ? ((m.s as S).maxX ?? m.s.x) > s.x : ((m.s as S).minX ?? m.s.x) < s.x)
-      && c.lures!.some((l) => (m.def.fears ?? []).includes(l.fear as never) && (l.x - s.x) * (s.x - mid) > 0 && Math.abs(l.y - s.y) <= 40));
+      && (side > 0 ? ((m.s as S).maxX ?? m.s.x) > s.x : ((m.s as S).minX ?? m.s.x) < s.x)
+      && c.lures!.some((l) => (m.def.fears ?? []).includes(l.fear as never) && (l.x - s.x) * side > 0 && Math.abs(l.y - s.y) <= 40));
     let si = this.ringGoal ? c.sounds.indexOf(this.ringGoal) : -1;
-    if (si < 0 || Math.abs(c.sounds[si].y - p.y) > 24 || Math.abs(c.sounds[si].x - mid) > 420 || c.hums(si) || callee(c.sounds[si]) < 0) {
+    if (si < 0 || Math.abs(c.sounds[si].y - p.y) > 24 || Math.abs(c.sounds[si].x - mid) > 420 || c.hums(si) || callee(c.sounds[si], this.ringSide) < 0) {
       this.ringGoal = null;
       this.cloudInAt = -1;
+      this.ringOvershot = this.ringRunUp = false;
       si = c.sounds.findIndex((s, i) => {
         if (Math.abs(s.y - p.y) > 24 || c.hums(i)) return false;
         const ahead = (s.x - mid) * fdir;
@@ -3897,9 +3903,9 @@ export class FirstTimerRun {
       });
       if (si < 0) return null;
       this.ringGoal = c.sounds[si];
+      this.ringSide = c.sounds[si].x >= mid ? 1 : -1;
     }
-    const s = c.sounds[si], mi = callee(s), m = c.members[mi];
-    const toward: -1 | 1 = s.x >= mid ? 1 : -1;
+    const s = c.sounds[si], toward = this.ringSide, mi = callee(s, toward), m = c.members[mi];
     // (it is on his side of the stone: he stops, and backs off when it comes within 160 px of him, until it is past the stone)
     if ((m.s.x - s.x) * toward < 0) {
       if (Math.abs(m.s.x - mid) < 160) return toward > 0 ? { left: true } : { right: true };
@@ -3910,7 +3916,29 @@ export class FirstTimerRun {
     const post = c.lures.find((l) => (m.def.fears ?? []).includes(l.fear as never) && (l.x - s.x) * toward > 0)!;
     const inNow = zoneEffect((this.sim.stage as { zones?: [] }).zones ?? [], 'spore', post.x, post.y - 10, now).strength >= DROWSY_MIN;
     const hears = Math.abs(m.s.x - s.x) <= NOISE.bellHear;
+    // (a thumb that never lets go cannot stand at the stone: he rings it on the move while the cloud is in and it hears, the tap timed by
+    //  his own hesitation, and otherwise backs off a run-up and comes again, as castPlan's trap; then backs off until the call ends. He
+    //  tries to stand first: only once his thumb has carried him past the stone does he switch (the adult stands; the kid never does))
+    if (!this.who.holdQ && this.ringOvershot) {
+      const away: Pad = toward > 0 ? { left: true } : { right: true }, go: Pad = toward > 0 ? { right: true } : { left: true };
+      if (this.ringRunUp) {
+        if (short < 170) return away;
+        this.ringRunUp = false;
+      }
+      if (short < -4 || (short < 120 && !(inNow && hears))) {
+        this.ringRunUp = true;
+        return away;
+      }
+      const coming = p.vx * toward;
+      if (inNow && hears && coming > 100 && short <= 40 + coming * this.who.hesitate) {
+        this.punchAt = t + this.who.hesitate;
+        this.swapGap = between(this.r, this.who.swap);
+        this.callWait = { m: mi, from: t, until: t + 12, back: away };
+      }
+      return go;
+    }
     if (short > 50 || short < -10) {
+      if (short < -10 && !this.who.holdQ) this.ringOvershot = true;
       const go = (short > 0) === (toward > 0) ? { right: true } : { left: true };
       return Math.abs(short) > 150 || Math.abs(p.vx) < 20 ? go : {};
     }
@@ -3924,7 +3952,7 @@ export class FirstTimerRun {
     if (t - this.cloudInAt < this.who.hesitate) return {};
     this.punchAt = t + 0.01;
     this.swapGap = between(this.r, this.who.swap);
-    this.callWait = { m: mi, from: t, until: t + 12 };
+    this.callWait = { m: mi, from: t, until: t + 12, back: {} };
     return {};
   }
 
