@@ -28,7 +28,8 @@ DONE in box 9:
    test moves to 19 (11 + 8 road; '3-1' in the cleared list; the earned-medal case kept: a save holding Naturalist stays earned), a new
    playerText test holds the words. tsc 0 (box9/tsc-card.txt); journal, badges, playerText, pokeyJournal, medalStats, writtenKeys,
    fixaWords, icons, storyNotice 152/152 (box9/card-tests.txt). clipcheck with shots on 2a935da4f: RUNNING at hand-over (box9/clipcheck.txt when it ends: box 9 finishes it past the line and commits the verdict). THE FINISHED SAVE: a save
-   that already holds Naturalist keeps it (store.earned; badges.test 'a medal already won ... stays won'); its medal line reads
+   that already holds Naturalist keeps it (badges.ts:474 `c.store.earned[b.id] || b.test(c)`; badges.test 'a medal already won ... stays
+   won'); TO LOOK AT on the screen: its close-up may show the progress 18/19 beside an earned medal; its medal line reads
    'Meet all 19 creatures', progress 18/19 until it clears 3-1 (or 3-2). NOT YET: the journal and medal screens SHOT upright and
    sideways on fresh/old/finished saves and judged (the clipcheck shots, or tools/art/kitaudit/shoot.mjs).
 5. STEP 2, ALL SIX BRICKS (probe/widths.mts pointed at frozen 22e671c58, box9/widths-frozen.mts.txt): 80/80 clean, 0 reds, 0 throws
@@ -54,9 +55,11 @@ d. Steps 3-7 as the packet: the roll (AUDIT_TEACH=still, 8 seeds x both, probe/b
    trap is in), freeze, land on t-eng-w3 by hash.
 POLISH CHECK (box 9): box9/card-glowworms-full-half.png, the card picture at its packed size and at half: the lit glowworm reads
 (face, raised arms, glowing bands, the thread's hook at the top), nothing clipped, no fringe on the dark card ground: PASS at card
-size. The journal and medal screens: NOT YET SHOT: clipcheck's walk (shots on 2a935da4f) opens the satchel's Journal tab and a medal close-up (Explorer III), never the
-   Creatures page with the Glowworms card nor the Naturalist medal; the next box shoots those two, upright and sideways, fresh/old/finished,
-   and judges them (the medal line must read 'Meet all 19 creatures').
+size. The journal and medal screens, clipcheck's walk on 2a935da4f: box9/clip-old-side-satchel_Creatures*.jpg, the OLD save sideways:
+   the Glowworms card MET (World 3, its tick, the tip in two lines, nothing cut) beside River King's Guard: PASS; box9/clip-fresh-up-
+   satchel_Creatures.jpg the fresh save upright (unmet cards). NOT YET: the card's PICTURE on the page (scrolled off in these shots), the
+   FINISHED save's Creatures page, and the NATURALIST close-up (the walk opens the first medal, not Naturalist), upright and sideways;
+   its line must read 'Meet all 19 creatures'.
 UNRUN in box 9: the roll, castBots, stills, the full suite and gates. Pushback: (1) reference/methods/two-hour-level.md does not exist
 on any branch fetched (t-eng-w3, t-plan-2h, t-plan-w3, t-ready-27-wip, studio, main, t-story); R1-R7 were read from the packet.
 (2) ruling 1's "red only with your changes = the brick's" did not hold: the brick is the trigger, the root is the tower's.
