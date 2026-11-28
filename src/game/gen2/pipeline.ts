@@ -4739,7 +4739,7 @@ export function dropsOf(st: Gen2Stage, pits: Pick<WorldManifest, 'pitPainter'> =
     // the world's painter draws it; until then it is what is drawn there today, and drop.look-lies refuses it by name)
     if (ground?.pit === 'hurt') {
       // (or a hurt floor whose piece names an art the world-agnostic painter draws as one that hurts, hurtBeds.ts HURT_BEDS: World 3's
-      // thorn bed, in a world with no painter of its own. ENG-THORN: before, World 3's read 'ground' and no verdict saw the lie)
+      // hurt floor, in a world with no painter of its own. R-165.604: before, World 3's read 'ground' and no verdict saw the lie)
       const drawn = (painted && findW1Pits(st.platforms).some((q) => q.kind === 'hurt' && q.x0 < f.x1 && q.x1 > f.x0)) || (!!ground.floorArt && HURT_BEDS[ground.floorArt]?.hurts === true);
       return { ...at, ends: { kind: 'heart', to: 'take-off' }, look: drawn ? 'hurt-art' : painted ? 'pit-floor-art' : 'ground' } as unknown as Drop;
     }
