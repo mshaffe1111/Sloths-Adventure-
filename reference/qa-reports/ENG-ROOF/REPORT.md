@@ -1,15 +1,13 @@
 # ENG-ROOF: a down tower never roofs a bounce piece: his head room over it and its throw column kept, in the tower piece for every world (R-165.594)
 
-## EXACT NEXT STEP (box 2 end; RULED: class A accepted; (a) land ba8f4b10, then (b) at once, the next B box if this one ends)
-1. (a) LANDED: t-eng-w3 = dcccd1641ae661fe9ae07f1eec5b4334bce608af (= ba8f4b10 + 44e0bbbdb by hash; ls-remote equal; hash sent).
-2. (b) THE MEND BESIDE THE COLUMN (3-1 READY needs 0 throw-column refusals at roll 0). tower.ts step 4 (dcccd164 :591; xs :615, the pick :630,
-   the refusal :359): before it refuses, try a catch left or right of each bounce's column (span +-22), the nearest a plain walk-off or full jump
-   lands with margin (D46: in the toy the fall line is IN the column, so beside is a jump's landing, never a mid-air steer), head room kept; SLIDE (out 60, back 30) and catchW 180 shut it out today. RED first: easy 3 roll 0 (end 500-660 @5720 on the base too, bounce
-   470-540 @6044; base laid 386-590 @5896, 148 px over it: he lands on it); easy 9's end (737-917 @5761) is one the fix's pass laid. Then the kit's 48 rolls with
-   box2/trace.mts + cmp.mjs + pdiff.mjs (ids dropped) and the probe patch (every roll's refusal), NEVER refusals.mts; every move traced;
-   the lock; freeze; hash to the lead for tails. GEOMETRY (box2/classB-geometry.txt): 11 of 12 refused ends sit 293-350 px over a
-   bounce whose column overlaps them: under the end a catch needs >= 84 (HEAD) and <= 63 (328 - 265): no height fits, only BESIDE. TOY
-   RED on dcccd164 (box2/red-b-probe.mts, box 1's toy): gap 328 REFUSED, 293 needs none, 350 laid 266 over the cap: gaps 300-348 refuse.
+## EXACT NEXT STEP (box 3 end; (b) on t-eng-roof-wip-b 51154ce6, base t-eng-w3 dcccd164; box3/TRACE.md has the detail)
+1. RED FIRST for 4b's run-on-onto-wood branch (tower.ts, 'needs no bough'): a toy of normal 7 (end 450-669@2945, cap 581-651@3295, wood
+   712-890@3076): RED on dcccd164, GREEN on 51154ce6, planted (branch out) RED. It went in on the kit's evidence, not a toy: name it.
+2. The kit's left refusals on 51154ce6 (box3/refusals-kit-fix.txt): __LEFT__. normal 2 (x 345-569@9681, 379 px: box 2's head-room half,
+   no bounce under it within 520 px) needs its geometry (box2/geom.mts on a roll-0 dump) before any rule; then cmp.mjs + plat.mts +
+   pdiff.mjs on every moved roll, by class (box 2's way).
+3. lockall --check vs ENG-ROOF/lock-base-4f49571e0.json.gz (box 1: = ba8f4b10) with the key-set diff, on the FROZEN /home/user/wt-fix;
+   seedlist 1-4 --check; then pre-freeze (D168: tsc, generality, the 8 tower test files), freeze, hash to the lead.
 ## 1. Done-items with evidence (t-eng-w3 4f49571e0 by `git ls-remote` at 1:05 PM ET and unmoved at every check since)
 1. TOY RED then GREEN, tower.test.ts 'towerCatches going down never roofs a bounce piece ... (ENG-ROOF, R-165.594)': the kit's shelf,
    cap and cap shelf as a toy. RED on 4f49571e0: `cap 569: the catch at x 744-924, y 501 lies 68 px over the bounce cap: his head room
@@ -36,17 +34,7 @@
 - Narrower than the kit's diff (it made `solid` itself count bouncy, which also feeds storeyAt, passes and slotted).
 - Side effect: when every catch height under an open end over a cap lies in the throw, the lay refuses the roll by name (TowerRefusal)
   and the seed search rolls again. On the kit's 3-1 it fires on 13 of 24 seeds (box 2: the "0 of 48" tool read only the last roll).
-
-## 2. Polish check: no drawing changed; moved rows are judged by castBots. ## 3. Pushback: none.
-## 4. Suggestions: ENGINE (lead's call): the throw-column guard for UP towers too; not in this packet's objective ("a down tower"), so not laid here.
-
-## 5. Unresolved: (b), the mend beside the column (next step 2). Box 1's base suite verdict goes to the lead from box 1.
-## 6. Method update: start from the kit's proven diff, then narrow it to the one rule the packet's WRITE line names, and plant each half separately: the
-  head-room half alone still left a catch 182 px over the cap, inside the throw.
-## 7. Turnover note: engine-core.md is outside this packet's WRITE list; proposed line: "tower.ts cramped: bounce pieces count for head room; going down
-`thrown` keeps a bounce's column (rise + HEAD = 265 px) clear of catches; toys in tower.test.ts (ENG-ROOF)."
-## Learned: a 'roof' over a bounce piece is an intercept on one-way wood: size the guard by the throw (rise + body), not by the body alone.
-LESSONS APPLIED: D115 (both trees frozen), D57 (queue read each step and push), D36, D30 (times from date), D52 (cites checked last).
+## 2-7 (box 1): polish, pushback, suggestions, unresolved, method, turnover note, learned, lessons: box1-sections.md (moved verbatim).
 ## Box 2 (ENG-ROOF-b): trace, lock, gates, landing (full trace: box2/TRACE.md; files: box2/)
 - Box 1's count tool was wrong (D15): length signature + last roll's repairs only. Full diff: 43 of 48 kit rolls moved, 5 unchanged.
 - CLASS A, 17 rolls: same seed, same sections; every removed piece lay in a bounce's throw column and is re-laid outside it, with its
@@ -58,3 +46,15 @@ LESSONS APPLIED: D115 (both trees frozen), D57 (queue read each step and push), 
   line 354/355 (0 fail, 1 todo), tipwalk, registrycheck PASS, tierBots 9/9, seedlist 1-4 PASS (100); on dcccd164: tsc 0, tower 8 123/123.
 - LANDING: t-eng-w3 44e0bbbdb -> dcccd164 (fast-forward, ls-remote equal), after both tails GREEN (the lead's relays) and the ruling.
 - Learned: count moved rolls by a full diff, ids dropped, and refusals from every roll's log. LESSONS: D15 D57 D36 D30 D52 D117.
+## Box 3 (ENG-ROOF-c): (b) the mend beside the throw column (tower.ts 4b, before step 4's end is left open)
+- FINDING: the down invariant reads the STRAIGHT drop under the fall line (openEnds -> catchUnder), so a catch only the walk-off's drift
+  reaches is never 'caught' and a slow step-off still drops onto the cap. 4b therefore runs the piece on at its own height past the
+  column (seamed, merged into the piece), then lays a bough under the NEW end beside the column spanning its fall line (SLIDE), or none
+  where that fall line already drops onto sound wood in view; a full-speed walk-off must land it FIRST with LAND_IN margin on both
+  settings (landings.ts, the D46 judge). Trigger: a bounce whose throw band meets HEAD..most under the end and whose column meets the
+  spans step 4 may lay (n23: fall line 320, column 335-449: not IN it). Invariant, head room and throw rule unchanged.
+- TOY (tower.test.ts 'ENG-ROOF (b)', gaps 302/328/348): RED on dcccd164 ('302 px to its landing'), GREEN, planted (4b out) RED again;
+  base refuses every even gap 302-348, fix lays all 290-356 (328: 746-1210@214 merged, catch 572-752@298, column 752-866). tsc 0, generality PASS.
+- KIT e80ca0aa (box2's trace.mts + a per-roll marker, PROBE patch): base 24 refusals on 18 of 48 rolls; fix __FIX__.
+- Learned: read the invariant a fix must satisfy before shaping the fix (a 'beside' catch the straight-drop reading cannot see is no
+  catch); trace refusals per roll with a marker, never by order. LESSONS: D15 D21 D30 D36 D46 D52 D57 D59 D117. Not landed; not frozen.
