@@ -1,0 +1,20 @@
+TAP version 13
+# ZZ16 rim x 70 y 1162 piece 70-512 dir -1; land 44,1722 (+560); light 44,1582 (+420); reach 420 lightUp 90; moved 24-230 y 1722
+# ZZ16  rim x 70 y 1162 dir -1 drop true onto 24-230 land 44,1722 light 44,1582 same true
+# ZZ16  rim x 249 y 1577 dir -1 drop true onto 24-230 land 195,1722 light 195,1632 same false
+# ZZ16 gaps on the toy as laid: []
+# Subtest: ZZ16
+ok 1 - ZZ16
+  ---
+  duration_ms: 7473.065524
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8378.509976

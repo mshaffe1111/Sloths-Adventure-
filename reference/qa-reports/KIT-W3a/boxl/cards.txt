@@ -1,0 +1,10 @@
+card fresh up: NO GLOWWORM CARD
+card fresh side: NO GLOWWORM CARD
+card old up: Glowworms Baby gnats that glow to catch supper. Stand still to see them. World 3
+naturalist old up: Naturalist Thorn Finder Not One Scratch
+card old side: Glowworms Baby gnats that glow to catch supper. Stand still to see them. World 3
+naturalist old side: Naturalist Thorn Finder Not One Scratch
+card done up: Glowworms Baby gnats that glow to catch supper. Stand still to see them. World 3
+naturalist done up: Naturalist Thorn Finder Not One Scratch
+card done side: Glowworms Baby gnats that glow to catch supper. Stand still to see them. World 3
+naturalist done side: Naturalist Thorn Finder Not One Scratch

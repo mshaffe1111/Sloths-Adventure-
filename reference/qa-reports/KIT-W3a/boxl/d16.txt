@@ -1,0 +1,20 @@
+TAP version 13
+# ZZ16 rim x 190 y 7003 piece 190-392 dir -1; land 136,7563 (+560); light 240,7473 (+470); reach 420 lightUp 90; moved 76-408 y 7563
+# ZZ16  rim x 190 y 7003 dir -1 drop true onto 76-408 land 136,7563 light 240,7473 same true
+# ZZ16  rim x 294 y 7363 dir -1 drop true onto 76-408 land 240,7563 light 240,7473 same true
+# ZZ16 gaps on the toy as laid: ["dark: a sleeping light no stop wakes: the rim at x 190, y 7003 (left end of 190-392), the light at x 240, y 7473"]
+# Subtest: ZZ16
+ok 1 - ZZ16
+  ---
+  duration_ms: 3791.658738
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4681.552718

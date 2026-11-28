@@ -1,0 +1,76 @@
+/**
+ * THE DARK as one gen2 brick (gen2/dark.ts, ENG-DARK, R-165.449; WORLD-3-PLAN F2), proven on a REAL row (level.md rule 23): World 3's
+ * first stage drafted down (stageTable.ts DRAFT_TABLE '3-1', readied as the tools ready it), its drops laid in the glowworms' dark.
+ *   - the brick: World 6's dark is the one lifted (its names are this file's), every drop's rim in the dark has a sleeping light over
+ *     its landing that a stop on the rim's own piece wakes (darkGaps, both settings);
+ *   - THE WAKE REACHES BELOW, BOUNDED (zones.ts GLOW_REACH up / down, glowReaches): in the real engine, a stop at a rim wakes the light
+ *     over its landing under him, and NOT one in the shaft far below (3-1.md: read by x alone, one stop lit the whole shaft);
+ *   - 'every gap lit 1 s ahead' (litAhead, GAME-MAP B9): walked off the rim at once, its landing still dark: RED; stood still until the
+ *     landing woke and a second more, then walked off: GREEN.
+ * Planted faults: reference/qa-reports/ENG-DARK/planted-faults.py (each one turns a named test here red).
+ */
+import '../headlessDom.ts';
+import { readied, readyDraft } from '../../../tools/engine/draft.ts';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { RealPlay } from '../realPlay.ts';
+import { GLOW_REACH, glowReaches, keepsClear, type Zone } from '../zones.ts';
+import { awakeLights, DARK_AHEAD, DARK_EMIT, DARK_GLOW, DARK_PROPS, DARK_ZONE, darkFlags, darkGaps, darkLandings, darkRims, darkStop, entryPieces, litAhead, RimWatch, runOffRims, type DarkRim } from './dark.ts';
+import type { Platform } from '../types.ts';
+import type { StageSink } from './types.ts';
+import { W6S_EMIT, W6S_PROPS } from './worlds/w6Swing.ts';
+import { generateAllLevels } from '../worldsData.ts';
+import { generateStage, setLayoutVariant } from '../stageGenerator.ts';
+
+const DRAFT = '3-1';
+const ready = () => { if (readied !== DRAFT) readyDraft(DRAFT); };
+/** the readied draft's own config (RealPlay's level list was built at load, before the draft was readied) */
+const draftCfg = () => { ready(); return { ...generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, unlocked: true }; };
+type Wakes = { glowWake: Map<number, number>; gameTime: number };
+function built(seed: number, d: 'normal' | 'easy' = 'normal') {
+  ready();
+  setLayoutVariant(seed);
+  try { return generateStage({ ...generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, unlocked: true }, d); } finally { setLayoutVariant(null); }
+}
+
+/** (ENG-DARK box 14) a SHAPE toy's lay: the glowworm dark `z` of a real row laid again by the brick's own emitters (DARK_EMIT, its
+ *  ends at the box's corners) over `platforms` (the real row's, a piece moved by hand), its box grown `deeper` px down */
+function relay(z: Zone, platforms: Platform[], deeper: number): Zone {
+  const out = { platforms, zones: [] as Zone[], extras: {}, enemies: [], collectibles: [], proto: {} } as unknown as StageSink;
+  const at = (x: number, y: number) => ({ x, y }) as never;
+  DARK_EMIT.darkFrom(at(z.x0, z.top + DARK_GLOW.above), undefined as never, out);
+  DARK_EMIT.darkToGlow(at(z.x1, z.bottom - DARK_GLOW.below + deeper), undefined as never, out);
+  return out.zones[0];
+}
+/** (ENG-DARK box 14) the SHAPE no real roll deals any more (ENG-DOWNBOT's lay, merged): a DEEP drop. Roll 1 Normal's first sleeping DROP
+ *  rim whose landing piece, moved by hand to `drop` px under the rim (and `shift` px along), still takes his drop as a drop; with
+ *  `floor`, a hand-laid floor that many px under that piece (so its own rims have landings in the dark); the dark laid again (relay) */
+function deepDrop(drop: number, shift: (r: DarkRim) => number, floor: number | null, ok: (d: { stage: { platforms: Platform[]; zones: Zone[] }; rim: DarkRim; moved: Platform }) => boolean = () => true, seeds = 1, clear = false) {
+  for (let seed = 1; seed <= seeds; seed++) {
+  const st = built(seed, 'normal');
+  for (const z of st.zones ?? []) {
+    if (z.kind !== 'dark' || !z.lights?.length) continue;
+    for (const r of darkRims({ platforms: st.platforms, zones: [z] })) {
+      if (!r.drop || !r.light?.sleep) continue;
+      const moved: Platform = { ...r.onto, y: r.y + drop, x: r.onto.x + shift(r) };
+      const under: Platform[] = floor === null ? [] : [{ ...r.onto, x: moved.x - 400, width: moved.width + 800, y: moved.y + floor }];
+      // (`clear`: the wood between the rim and that deep landing over it taken out, so no other rim drops onto it with its own light)
+      const between = (p: Platform) => clear && p !== r.piece && p !== r.onto && p.y > r.y && p.y < moved.y && p.x < moved.x + moved.width + 100 && p.x + p.width > moved.x - 100;
+      const platforms = [...st.platforms.filter((p) => !between(p)).map((p) => (p === r.onto ? moved : p)), ...under];
+      const zone = relay(z, platforms, Math.max(0, moved.y + (floor ?? 0) + 100 - (z.bottom - DARK_GLOW.below)));
+      const rim = darkRims({ platforms, zones: [zone] }).find((q) => q.piece === r.piece && q.dir === r.dir);
+      const d = rim?.onto === moved && rim.drop && rim.light?.sleep ? { stage: { platforms, zones: [zone] }, rim, moved } : null;
+      if (d && ok(d)) return d;
+    }
+  }
+  }
+  return null;
+}
+test('ZZ16', () => {
+  void RealPlay; void W6S_EMIT; void glowReaches; void awakeLights; void DARK_AHEAD; void DARK_PROPS; void darkStop; void litAhead; void RimWatch; void runOffRims; void draftCfg; void keepsClear; void darkFlags; void darkLandings; void entryPieces;
+  const d = deepDrop(560, () => 0, null, (q) => process.env.SKIP ? !(q.rim.x === 190 && Math.round(q.rim.y) === 7003) : true, Number(process.env.SEEDS16 ?? 1))!;
+  const { stage, rim, moved } = d;
+  console.log(`ZZ16 rim x ${rim.x} y ${Math.round(rim.y)} piece ${rim.piece.x}-${rim.piece.x + rim.piece.width} dir ${rim.dir}; land ${Math.round(rim.land.x)},${Math.round(rim.land.y)} (+${Math.round(rim.land.y - rim.y)}); light ${Math.round(rim.light!.x)},${Math.round(rim.light!.y)} (+${Math.round(rim.light!.y - rim.y)}); reach ${GLOW_REACH.down} lightUp ${DARK_ZONE.lightUp}; moved ${moved.x}-${moved.x + moved.width} y ${moved.y}`);
+  for (const q of darkRims(stage)) if (q.light === rim.light || q.onto === moved) console.log(`ZZ16  rim x ${q.x} y ${Math.round(q.y)} dir ${q.dir} drop ${q.drop} onto ${q.onto?.x}-${q.onto ? q.onto.x + q.onto.width : ''} land ${Math.round(q.land.x)},${Math.round(q.land.y)} light ${q.light ? `${Math.round(q.light.x)},${Math.round(q.light.y)}` : 'none'} same ${q.light === rim.light}`);
+  console.log('ZZ16 gaps on the toy as laid: ' + JSON.stringify(darkGaps(stage).filter((m) => m.includes(`x ${rim.x}, y ${Math.round(rim.y)}`))));
+});

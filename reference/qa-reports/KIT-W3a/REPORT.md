@@ -1,5 +1,59 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box l, KIT-W3a-l; written 2:36 PM Sat 11-28 ET by `date`)
+Head: t-kit-w3a = 0c33cb343 (box k's late commit) + this box's evidence (boxl/) and REPORT. The lead's id is `@parent`. Code: none changed.
+NEXT, in order: (1) WAIT for the lead's part (b) hash, then part (A)'s. MERGE EACH BY HASH, tsc, then R1: the whole string, 8 seeds x
+both settings, 0 refusals, every beat PROVEN (probe/beats.py), roll file committed with its hash. castBots x40, both settings
+(level.md rule 28); trace adult Normal roll 7 if it repeats (it hit the 200 s cap: 'time', unlit [], boxl/bots.txt). (2) On the R1 head:
+re-count thorns (probe/thorns.mts ST31=1, + PLANT=1) and the DARK COVERAGE (boxl/zztrace.test.ts.txt's COVER line; bar = the lead's ruling).
+(3) Then the stage stills (teach brick, dark zone, each word in play; upright and sideways, Normal and Easy; invincibleTimer 0), held by
+the lead's ruling until R1 is GREEN (level.md rule 29).
+1. THE 7 DARK REDS: TRACED, SENT, RULED. Each traced through the test's OWN code: throwaway copies of dark.test / darkBots.test with only
+   the red line turned into a print (boxl/zz*.test.ts.txt), run on frozen 7173810db. 0 are (k). 6 are FIXTURES (the old draft's pins):
+   dark 11: the as-laid Easy 30 is GREEN (dark.test.ts:259 passes). It fails at :266, the PLANT's pinned name 'x 175, y 2190'. The plant
+   still bites: it names 861/961,1162 onto 795,1449. Normal 30: 0 breaches (boxl/d11.txt, t30.txt). Box k's probe was right (0/17);
+   "the probe misses what the test sees" is WITHDRAWN.
+   dark 2: only :49 'stretches >= 3' fails (20/80 rolls lay 2). Every other line is GREEN on 1-40 x both: cave mouth lit, sleep rule,
+   ids, darkGaps, darkFlags, darkLandings (boxl/d2.txt).
+   dark 4: roll 1 Normal has 2 flags in the dark (:125). darkFlags is GREEN 80/80.
+   darkBots 21/29/31: only the 'crossed >= N' counts fail. All six runs (the test's roll and one more for each) have unlit [], loop 1:
+   r1 2, r2 2; r6 5 (shrine 132.4 s), r7 7 ('time' 200 s); r29 9 (shrine 180.3 s), r30 4 (shrine 188.3 s) (boxl/bots.txt).
+   dark 16 is (e), latent: dark.ts:215-217 gives a rim the NEAREST light that covers its landing, not one its stop reaches. The toy (roll 1,
+   x 190, y 7003) takes rim x 294's light, +470. The next rim (x 70, y 1162) is +420, GREEN (boxl/d16*.txt). darkGaps is GREEN on all 80
+   real rolls. THE LEAD RULED: all 7 go onto the dark toy in the E1 freeze; dark 16's fault is R-165.601 (E1). We touch none of them.
+   DARK 2 FOLLOW-UP (the lead's check): 3-1.md (origin/t-design-31-32 98a419dd9) gives no count. It tags 6 of 14 nodes dark (:33) and asks
+   for the whole grotto past the mouth dark (:17-18): a FIXTURE. A REAL GAP instead: the draft row's dark covers 16-33% of the descent
+   (r1 19%, r6 17%, r3/5/8 32-33%; boxl/cover.txt): (k), sent, not patched before (b)+(A) (D40).
+2. THORNS: 0 hurt sources on T's landings over the 15 rolls that build. No hurt source anywhere on the stage on any of them. PLANT 45/45
+   CAUGHT. Easy 3 is REFUSED (part b's blind drop, x 521-663, y 9285) (boxl/thorn-16.txt, thorn-plant-16.txt on 7173810db; it agrees with
+   box k's 8cd8747d2). 3-1.md :26 and :30 design thorns in beat 4's gaps and on 2 of 7 shaft shelves; the draft row lays none (sent, the
+   lead's call). generateStage BUILDS Easy 3 where buildGen2Stage refuses it (boxl/cover.txt): named, not chased.
+3. STILLS (R4 + R7, the page; boxl/cards.mjs.txt, vite on 7173810db): see the Polish check. Stage stills HELD (rule 29, the lead's ruling).
+4. R1/R6: not reached; no hash from the lead in this box.
+POLISH CHECK (judged at 1x, boxl/sheet-up.jpg, sheet-side.jpg):
+- card-done-up / card-done-side: the Glowworms card is MET: the lit glowworm reads, "Baby gnats that glow to catch supper. Stand still to
+  see them.", World 3, the tick, nothing cut. PASS.
+- card-old-up / card-old-side: the same card met beside River King's Guard. PASS. card-fresh-up / card-fresh-side: every card is '???'
+  'Not met yet. Keep exploring.' PASS.
+- naturalist-done-up / naturalist-done-side: Silver, 40 points, "Meet all 19 creatures in the journal", Earned. PASS.
+- naturalist-old-up (zoom-nat-old-up.jpg): ROUGH. The count "4 of 19" is pale gold on cream, hard to read on a phone.
+  naturalist-old-side (zoom-nat-old-side.jpg): ROUGH. The count sits on the card's bottom edge and "Not earned yet" is below the fold.
+  Not mine to fix (src/components, the medal close-up shared by EVERY medal): Suggestion 1.
+PUSHBACK: none on the packet. Box k's D15 call on its own probe was wrong; corrected above.
+SUGGESTIONS: 1. (UI, src/components, the medal close-up) Make the progress count read: darker ink, 4.5:1 or better on the card.
+Sideways, the count and "Not earned yet" fit without a scroll. Proof: stills of the old save, upright and sideways, and clipcheck.
+2. (E1) R-165.601 as the lead ruled.
+UNRESOLVED: R1, R6, castBots x40, the stage stills (each waits on (b)+(A)). The dark coverage and the designed thorns wait on the lead's
+call. The scoped gates were not run: no code changed (reference only; roadmapcheck and knowncheck run before the push).
+METHOD UPDATE (proposed, level.md rule 28 / gates.md): before tracing a red, read WHICH assert failed (the stack line) and its expected
+value. Box k spent a box chasing "the probe misses dark 11" because the red was the plant's pinned NAME (:266), not the as-laid verdict.
+LESSONS APPLIED: D15 (the tool proven: the probe agreed with the test's own code once the failing line was read), D19 (the test's own
+built()), D40 (no patch before (b)+(A)), D59 (no run left in the background at hand-over), level.md rules 27-29.
+TURNOVER NOTE: art-director.md / tester-page.md untouched (no art cut, no page copy changed).
+LEARNED (for the next builder): a fixture red names an old roll's numbers. Grep the assertion for a literal x/y/count before you trace
+the lay.
+
+
 ## EXACT NEXT STEP (box k, KIT-W3a-k; written 2:16 PM Sat 11-28 ET by `date`)
 Head: t-kit-w3a = 8a472086d + 9b2c9f0e7 (t-eng-w3 dcccd1641 MERGED BY HASH, R-165.594 a; clean; tsc 0) + e80ca0aaa (step 3 DRAFT: 3-1.teach.drop
 on 3-1's own T) + 632362774 (probes read shelves off the leg) + this REPORT. The lead's id is `@parent`. Outputs: boxk/.

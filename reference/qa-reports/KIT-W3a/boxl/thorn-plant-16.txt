@@ -1,0 +1,18 @@
+PLANT normal 1: thornVine CAUGHT hurtFloor CAUGHT enemy CAUGHT
+PLANT easy 1: thornVine CAUGHT hurtFloor CAUGHT enemy CAUGHT
+PLANT normal 2: thornVine CAUGHT hurtFloor CAUGHT enemy CAUGHT
+PLANT easy 2: thornVine CAUGHT hurtFloor CAUGHT enemy CAUGHT
+PLANT normal 3: thornVine CAUGHT hurtFloor CAUGHT enemy CAUGHT
+REFUSED easy 3: gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 521-663, y 9285: 327 px to its landing (in view: within 300)
+PLANT normal 4: thornVine CAUGHT hurtFloor CAUGHT enemy CAUGHT
+PLANT easy 4: thornVine CAUGHT hurtFloor CAUGHT enemy CAUGHT
+PLANT normal 5: thornVine CAUGHT hurtFloor CAUGHT enemy CAUGHT
+PLANT easy 5: thornVine CAUGHT hurtFloor CAUGHT enemy CAUGHT
+PLANT normal 6: thornVine CAUGHT hurtFloor CAUGHT enemy CAUGHT
+PLANT easy 6: thornVine CAUGHT hurtFloor CAUGHT enemy CAUGHT
+PLANT normal 7: thornVine CAUGHT hurtFloor CAUGHT enemy CAUGHT
+PLANT easy 7: thornVine CAUGHT hurtFloor CAUGHT enemy CAUGHT
+PLANT normal 8: thornVine CAUGHT hurtFloor CAUGHT enemy CAUGHT
+PLANT easy 8: thornVine CAUGHT hurtFloor CAUGHT enemy CAUGHT
+PLANTS: 45/45 CAUGHT
+EXIT 0

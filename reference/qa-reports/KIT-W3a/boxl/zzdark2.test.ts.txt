@@ -1,0 +1,66 @@
+/**
+ * THE DARK as one gen2 brick (gen2/dark.ts, ENG-DARK, R-165.449; WORLD-3-PLAN F2), proven on a REAL row (level.md rule 23): World 3's
+ * first stage drafted down (stageTable.ts DRAFT_TABLE '3-1', readied as the tools ready it), its drops laid in the glowworms' dark.
+ *   - the brick: World 6's dark is the one lifted (its names are this file's), every drop's rim in the dark has a sleeping light over
+ *     its landing that a stop on the rim's own piece wakes (darkGaps, both settings);
+ *   - THE WAKE REACHES BELOW, BOUNDED (zones.ts GLOW_REACH up / down, glowReaches): in the real engine, a stop at a rim wakes the light
+ *     over its landing under him, and NOT one in the shaft far below (3-1.md: read by x alone, one stop lit the whole shaft);
+ *   - 'every gap lit 1 s ahead' (litAhead, GAME-MAP B9): walked off the rim at once, its landing still dark: RED; stood still until the
+ *     landing woke and a second more, then walked off: GREEN.
+ * Planted faults: reference/qa-reports/ENG-DARK/planted-faults.py (each one turns a named test here red).
+ */
+import '../headlessDom.ts';
+import { readied, readyDraft } from '../../../tools/engine/draft.ts';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { RealPlay } from '../realPlay.ts';
+import { GLOW_REACH, glowReaches, keepsClear, type Zone } from '../zones.ts';
+import { awakeLights, DARK_AHEAD, DARK_EMIT, DARK_GLOW, DARK_PROPS, DARK_ZONE, darkFlags, darkGaps, darkLandings, darkRims, darkStop, entryPieces, litAhead, RimWatch, runOffRims, type DarkRim } from './dark.ts';
+import type { Platform } from '../types.ts';
+import type { StageSink } from './types.ts';
+import { W6S_EMIT, W6S_PROPS } from './worlds/w6Swing.ts';
+import { generateAllLevels } from '../worldsData.ts';
+import { generateStage, setLayoutVariant } from '../stageGenerator.ts';
+
+const DRAFT = '3-1';
+const ready = () => { if (readied !== DRAFT) readyDraft(DRAFT); };
+/** the readied draft's own config (RealPlay's level list was built at load, before the draft was readied) */
+const draftCfg = () => { ready(); return { ...generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, unlocked: true }; };
+type Wakes = { glowWake: Map<number, number>; gameTime: number };
+
+test('the brick: World 6 lays the one lifted dark (its props and emitters ARE gen2/dark.ts\'s)', () => {
+  assert.equal(W6S_PROPS, DARK_PROPS);
+  assert.equal(W6S_EMIT, DARK_EMIT);
+});
+
+/** the cave mouth (the lead's ruling (ii), 11-25): the lights over the landings of the rims of each piece he reaches from outside the box */
+function mouthLights(st: { platforms: readonly Platform[]; zones?: readonly Zone[] }, z: Zone) {
+  const mouth = entryPieces(st.platforms, z);
+  return new Set(darkRims({ platforms: st.platforms, zones: [z] }).filter((r) => r.light && mouth.has(r.piece)).map((r) => r.light!));
+}
+
+test("ZZ2 the brick on a real World 3 row, EVERY roll (1-40, both settings): 3-1's drops lie in the dark; every light inside the dark sleeps, EXCEPT the landings you reach from outside it: the cave mouth is lit; and the verdicts hold: darkGaps, darkFlags, darkLandings", () => {
+  ready();
+  for (let seed = 1; seed <= 40; seed++) for (const d of ['normal', 'easy'] as const) {
+    setLayoutVariant(seed);
+    let st;
+    try { st = generateStage({ ...generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, unlocked: true }, d); } finally { setLayoutVariant(null); }
+    const dark = (st.zones ?? []).filter((z) => z.kind === 'dark');
+    console.log(`ZZ2 ${seed} ${d}: ${dark.length} stretches`);
+    for (const z of dark) {
+      // (awake: the cave mouth's (mouthLights, a subset) and the landings a run off a rim with no stop comes down too near (box 14))
+      const awake = awakeLights(st.platforms, z), mouth = mouthLights(st, z);
+      assert.ok([...mouth].every((l) => awake.has(l)), `seed ${seed} ${d}: the cave mouth is lit`);
+      assert.ok(z.lights!.length && z.lights!.every((l) => l.id !== undefined), `seed ${seed} ${d}: every light is a glowworm with an id`);
+      const wrong = z.lights!.filter((l) => !l.sleep !== awake.has(l));
+      assert.deepEqual(wrong.map((l) => `${l.x},${l.y} ${l.sleep ? 'asleep at the cave mouth or a run-off landing' : 'awake inside the dark'}`), [], `seed ${seed} ${d}: every light sleeps but the cave mouth's and the run-off landings'`);
+      assert.ok(z.lights!.some((l) => l.sleep), `seed ${seed} ${d}: a glowworm dark still (some light sleeps)`);
+    }
+    const ids = dark.flatMap((z) => z.lights!.map((l) => l.id));
+    assert.equal(new Set(ids).size, ids.length, `seed ${seed} ${d}: every glowworm has its own id`);
+    assert.ok(darkRims(st).length >= dark.length, `seed ${seed} ${d}: rims in the dark`);
+    assert.deepEqual(darkGaps(st), [], `seed ${seed} ${d}`);
+    assert.deepEqual(darkFlags(st), [], `seed ${seed} ${d}`);
+    assert.deepEqual(darkLandings(st, d), [], `seed ${seed} ${d}`);
+  }
+});
