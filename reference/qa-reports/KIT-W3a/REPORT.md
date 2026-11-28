@@ -19,7 +19,19 @@ configs 1-40 x both (`GEN2_DRAFT=3-1 [KEEP=<id>] npx tsx reference/qa-reports/KI
 roll (scratch worktree of the head + origin/t-audit-w3's AUDIT-W3/scratch.patch applied with `--exclude=src/game/gen2/worlds/stageTable.ts`,
 its 3-1 row hand-set to `kit: (process.env.AUDIT_CODE ? 'w3-audit' : 'w3'), travel: (process.env.AUDIT_TRAVEL ?? 'down') as never`,
 `...W3_DOWN_TOWER` added to w3AuditBricks' return and import), `SEEDS=8 AUDIT_CAP=20 ./tools/audit/roll.sh 3-1 w3 "<code>" down down`
-with the code of KIT-W3b rolls/codes-trim-rolled.txt (ENG-DEAL's run). A baseline on 8a106fd83 is in box7/ if it finished.
+with the code of KIT-W3b rolls/codes-trim-rolled.txt (ENG-DEAL's run).
+STEP 4 BASELINE (before the tower merge; 12:06 PM ET): rolled on 8a106fd83 (= this head's game code), 8 seeds x both:
+roll-3-1-8a106fd83.txt CLEAN 16/16, BUT it is not 3-1's whole string: probe/beats.py (asked vs LAID code, per node) gives 13 of 14 beats
+PROVEN 16/16 and n1 `Tg1` OFF 16/16, laid as P (practise). Cause: the harness brief `teaches: []` (w3Audit.ts:50 in the audit patch;
+w3Tower.test.ts:55 the same) makes pipeline.ts:646 turn every teach node into practise. Kept as a teach (AUDIT_TEACH=down,
+roll-3-1-8a106fd83-teach-down.txt): CLEAN 0/16, 'pool short at slot 2/3/4 (n2 teach: no section for the job left)' on all 16 (refused
+at pipeline.ts:813-814: a teach node takes only a section whose `teaches` matches; NO World 3 section sets `teaches`, w3.ts has only
+W3_LESSON at :54), plus 3 tower blind drops 310-327 px (each on both settings) and 1 easy flags line. THE TEACH BEAT IS MISSING: a
+data gap (a tower brick that teaches 3-1's lesson; which lesson is the lead's: lines-3-1.md names teach.still / .drop / .puff).
+NEXT (lead's addition, after step 4, before the freeze): wire 3-1's approved words (origin/t-story 0c163652
+reference/story/lines-3-1.md, `git show`): 3-1.teach.still/.drop/.puff, 3-1.dot.sky, 3-1.way (only if wayside.ts has a stage-1 slot),
+3-1.mission, 3-1.clue (changed), the journal lore (changed); retire float.dark, hint.3-1.dark, hint.3-1.open, hint.3-1.spores as the
+file says; then playerText.test, storyTipScan, teachFirstScan on 3-1 and tipwalk whole, with counts.
 
 ## EXACT NEXT STEP (box 6 STOPPED by the lead on Matt's ruling, the weekly usage limit; written 12:37 PM ET Fri 11-27 by `date`)
 Head: t-kit-w3a 1a14f49ac (the step 1 merge, pushed) + this commit (docs only). The box 6 section below is true to 1a14f49ac.

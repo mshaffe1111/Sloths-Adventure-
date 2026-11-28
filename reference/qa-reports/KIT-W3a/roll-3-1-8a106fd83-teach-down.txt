@@ -1,0 +1,15 @@
+8x normal ERR pool short at slot 2 (n2 teach: no section for the job left)
+8x normal ERR pool short at slot 3 (n2 teach: no section for the job left)
+8x normal ERR pool short at slot 4 (n2 teach: no section for the job left)
+1x normal ERR tower: a blind drop off the piece at x 687-911, y 3905: 310 px to its landing (in view: within 300)
+1x normal ERR tower: a blind drop off the piece at x 644-870, y 3584: 327 px to its landing (in view: within 300)
+1x normal ERR tower: a blind drop off the piece at x 344-563, y 7412: 311 px to its landing (in view: within 300)
+16x easy ERR pool short at slot 2 (n2 teach: no section for the job left)
+16x easy ERR pool short at slot 3 (n2 teach: no section for the job left)
+16x easy ERR pool short at slot 4 (n2 teach: no section for the job left)
+1x easy ERR flags: none before the hard node n5, 12653 px along the way (within 2400 px)
+1x easy ERR tower: a blind drop off the piece at x 687-911, y 3905: 310 px to its landing (in view: within 300)
+1x easy ERR tower: a blind drop off the piece at x 644-870, y 3584: 327 px to its landing (in view: within 300)
+1x easy ERR tower: a blind drop off the piece at x 344-563, y 7412: 311 px to its landing (in view: within 300)
+clean 0/16
+exit 0
