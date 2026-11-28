@@ -11,9 +11,9 @@ THEN (the lead's queue change) R-165.603 FIRST, before R-165.597/.601, on its ow
 one). Toy 051dc483 (dark.test.ts 'a dark laid in touching bricks is ONE dark'): RED on f6c18672 (brick 2's deep landing light wakes, its
 first piece read as a cave mouth: box3/r603-red), the bricks-apart control GREEN. Draft 355e520b (layGlow/glowBox: the glow darks a new
 box touches, transitively, laid again as ONE zone over their union by glowZone's own pass, then awakeLights on it): toy GREEN, tsc 0,
-generality PASS, NOT gated (spore.ts:4, sporeBots.test.ts:9 still name glowZone in comments). ITS MERGE POINT IS WRONG: it merges at emit time, but a leg laid left mirrors its own zones by the mark
-(pipeline.ts:2682 mark.z, :2759 reflectLeg zones.slice(mark.z)), so a merged zone holding earlier legs would be mirrored: move the
-merge to ONE pass after every leg is laid and reflected, before anything reads zones. Firefly darks (World 6, 8): asked the lead. Then
+generality PASS, NOT gated (spore.ts:4, sporeBots.test.ts:9 still name glowZone in comments). Its merge point (emit time) checked LAST at
+the line: the darkEnds emitters fill the props sink, built AFTER the lay (pipeline.ts:4230, zones copied :4236), so the leg mirror
+(:2682 mark.z, :2759 reflectLeg) is the lay's own zones, not these: it stands; next box: prove no fill-time rollback cuts sink.zones. Firefly darks (World 6, 8): asked the lead. Then
 the verdicts (darkGaps, darkFlags, darkLandings) 3-1 x40 both, lock (on f6c18672 NO stage has touching darks, box3/touching-darks:
 expect 102/102; trace any move), castBots 3-1 x40, and the kit merged (t-kit-w3a boxl/dark-draft.diff).
 Then R-165.597 + R-165.601, one change, each planted. R-165.597 traced (box3/trace-middle-easy-13-714cd5cc.txt, GEN2_DRAFT=3-1 castBots
@@ -49,7 +49,7 @@ height + 4, or landing neither back on it nor on higher ground.
 ## Learned (box 3, Sat 11-28 2:56 PM ET): a summary line is read in its tool before it is trusted either way (lockall's 'gained' is an absolute
    list, lockall.ts:29); castBots runs the hand-built 3-1 unless GEN2_DRAFT=3-1 (my first trace was the wrong stage); a shallow clone
    fails roadmapcheck/timecheck (unshallow, 2 min); the next change's RED toy lives on a sibling branch, so the freeze's tip stays
-   landable; a lay that edits an EARLIER section's output is checked against the leg marks first (pipeline.ts:2682, :2759). Lessons: LAWS 3, 5; D30, D36, D57, D59.
+   landable; read where an array is BUILT before judging a mark on it (I first called the draft's merge point wrong from a grep of the lay's mark; the props sink is a copy made after the lay, pipeline.ts:4236). Lessons: LAWS 3, 5; D30, D36, D57, D59.
 ## Learned (box 2): push a run's output the moment it lands (box 1's base suite FINISHED green in its own container, 0 fail: proof/base-suite-s{1,2,3}-44e0bbbdb.txt, 9bca69d5; the 'died' line was wrong). A
    toy's freeze is proved on the merge it guards, not by a self-test on the base. Lessons: LAWS 3, 5; D19 (RealPlay, the engine's own path); D50; D57; D59; D40 (the pins moved
    to a toy, not re-recorded).
