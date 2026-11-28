@@ -30,7 +30,9 @@ const M = { ...k.manifest, sections, required: {}, graphs: { list: [{ id: 'w3t-3
 const kit = { ...k, manifest: M };
 let ok = 0, n = 0;
 for (const seed of (process.env.SEEDS ?? '1,2,3,4,5,6,7,8').split(',').map(Number)) for (const d of ['normal', 'easy'] as const) {
-  const st = buildGen2Stage({ config, kit: kit as never, seed, difficulty: d }) as any;
+  // (a roll the tower refuses is named and passed: Easy 3's blind drop at x 521-663 is R-165.594 part (b)'s, ENG-ROOF-c)
+  let st: any;
+  try { st = buildGen2Stage({ config, kit: kit as never, seed, difficulty: d }) as any; } catch (e) { console.log(`REFUSED ${d} ${seed}: ${(e as Error).message.slice(0, 220)}`); continue; }
   const route = st.gen2.tower?.route, secs = st.gen2.sections as any[];
   const ti = secs.findIndex((s) => s.template === 'w3-still-dark-3-1'), leg = route?.legs?.[ti];
   if (ti < 0 || !leg) { console.log(`${d} ${seed}: NO 3-1 T: ${secs.map((s) => s.template).join(' ')}`); n++; continue; }

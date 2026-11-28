@@ -48,7 +48,9 @@ function hurts(st: any): Box[] {
 const over = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
 let total = 0, rolls = 0, plantsCaught = 0, plantsLaid = 0;
 for (const seed of (process.env.SEEDS ?? '1,2,3,4,5,6,7,8').split(',').map(Number)) for (const d of ['normal', 'easy'] as const) {
-  const st = buildGen2Stage({ config, kit: kit as never, seed, difficulty: d }) as any;
+  // (a roll the tower refuses is named and passed: Easy 3's blind drop at x 521-663 is R-165.594 part (b)'s, ENG-ROOF-c)
+  let st: any;
+  try { st = buildGen2Stage({ config, kit: kit as never, seed, difficulty: d }) as any; } catch (e) { console.log(`REFUSED ${d} ${seed}: ${(e as Error).message.slice(0, 220)}`); continue; }
   const secs = st.gen2.sections as any[];
   const ti = secs.findIndex((s) => s.template.startsWith('w3-still-dark'));
   if (ti < 0) { console.log(`${d} ${seed}: NO T (w3-still-dark) on the roll: ${secs.map((s) => s.template).join(' ')}`); continue; }
