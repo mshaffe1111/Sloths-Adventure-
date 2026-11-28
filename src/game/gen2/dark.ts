@@ -185,7 +185,7 @@ function dropLanding(platforms: readonly Platform[], from: Platform, dir: -1 | 1
   }
   return under ? { x: Math.round(Math.max(under.x + 20, Math.min(under.x + under.width - 20, xs + dir * ahead))), y: under.y, on: under, drop: true } : null;
 }
-/** the light over a hop rim's step-off landing (the lay's second light, glowZone): the nearest of `lights` reaching that landing; null:
+/** the light over a hop rim's step-off landing (the lay's second light, glowBox): the nearest of `lights` reaching that landing; null:
  *  the rim is a drop, has no step-off landing in the box, or no light reaches it */
 function stepLight(platforms: readonly Platform[], r: DarkRim, z: Zone): Light | null {
   if (r.drop) return null;
