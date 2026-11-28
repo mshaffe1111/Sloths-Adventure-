@@ -1,0 +1,1008 @@
+TAP version 13
+# Subtest: the brick: World 6 lays the one lifted dark (its props and emitters ARE gen2/dark.ts's)
+ok 1 - the brick: World 6 lays the one lifted dark (its props and emitters ARE gen2/dark.ts's)
+  ---
+  duration_ms: 0.600344
+  type: 'test'
+  ...
+# Subtest: the brick on a real World 3 row, EVERY roll (1-40, both settings): 3-1's drops lie in the dark; every light inside the dark sleeps, EXCEPT the landings you reach from outside it: the cave mouth is lit; and the verdicts hold: darkGaps, darkFlags, darkLandings
+not ok 2 - the brick on a real World 3 row, EVERY roll (1-40, both settings): 3-1's drops lie in the dark; every light inside the dark sleeps, EXCEPT the landings you reach from outside it: the cave mouth is lit; and the verdicts hold: darkGaps, darkFlags, darkLandings
+  ---
+  duration_ms: 4393.783989
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/dark.test.ts:42:1'
+  failureType: 'testCodeFailure'
+  error: 'seed 1 normal: the drops lie in the dark (2 stretches)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/dark.test.ts:49:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: the lay leaves every other stage as it was: a stage with no glowworm dark (World 1's, World 6's firefly dark) builds with no glowworm counter in its gen2 extras (lockall moved 37 stages' proto.gen2 when glowFlags wrote it everywhere)
+ok 3 - the lay leaves every other stage as it was: a stage with no glowworm dark (World 1's, World 6's firefly dark) builds with no glowworm counter in its gen2 extras (lockall moved 37 stages' proto.gen2 when glowFlags wrote it everywhere)
+  ---
+  duration_ms: 2535.69562
+  type: 'test'
+  ...
+# Subtest: ruling A: the glowworms' dark is the grotto's air: 3-1's first draft roll builds with its flags standing in it (the fireflies' dark keeps the rule)
+not ok 4 - ruling A: the glowworms' dark is the grotto's air: 3-1's first draft roll builds with its flags standing in it (the fireflies' dark keeps the rule)
+  ---
+  duration_ms: 2853.388521
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/dark.test.ts:120:1'
+  failureType: 'testCodeFailure'
+  error: "flags stand in the glowworms' dark (2)"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/dark.test.ts:125:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: darkFlags: a flag in the glowworms' dark with no glow lit within 1 s of standing at it: RED (its glowworms taken away); the roll as laid: GREEN
+ok 5 - darkFlags: a flag in the glowworms' dark with no glow lit within 1 s of standing at it: RED (its glowworms taken away); the roll as laid: GREEN
+  ---
+  duration_ms: 2652.610617
+  type: 'test'
+  ...
+# Subtest: the wake reaches below, bounded: a stop at a real rim wakes the light over its landing under him, never one in the shaft far below (one dark over the whole shaft: the reach bounds it, not a stretch's box)
+ok 6 - the wake reaches below, bounded: a stop at a real rim wakes the light over its landing under him, never one in the shaft far below (one dark over the whole shaft: the reach bounds it, not a stretch's box)
+  ---
+  duration_ms: 2775.774173
+  type: 'test'
+  ...
+# Subtest: RimWatch: a rim's piece he left some other way is no crossing when he later walks past its end on ground below it
+ok 7 - RimWatch: a rim's piece he left some other way is no crossing when he later walks past its end on ground below it
+  ---
+  duration_ms: 2682.999369
+  type: 'test'
+  ...
+# Subtest: RimWatch: a climb down a trunk past a dark rim is its own kind ('climbed'), never 'went over', and 'lit 1 s ahead' does not count it; the same pass as a drop: RED
+ok 8 - RimWatch: a climb down a trunk past a dark rim is its own kind ('climbed'), never 'went over', and 'lit 1 s ahead' does not count it; the same pass as a drop: RED
+  ---
+  duration_ms: 2700.993261
+  type: 'test'
+  ...
+# Subtest: 'every gap lit 1 s ahead' (litAhead): walked off a dark rim at once, before its landing's light: RED
+ok 9 - 'every gap lit 1 s ahead' (litAhead): walked off a dark rim at once, before its landing's light: RED
+  ---
+  duration_ms: 2254.49574
+  type: 'test'
+  ...
+# Subtest: 'every gap lit 1 s ahead' (litAhead): stood still until the landing woke and a second more, then walked off: GREEN on Normal; Easy asks 1.6 s
+ok 10 - 'every gap lit 1 s ahead' (litAhead): stood still until the landing woke and a second more, then walked off: GREEN on Normal; Easy asks 1.6 s
+  ---
+  duration_ms: 2240.585077
+  type: 'test'
+  ...
+# Subtest: the cave mouth is lit (ruling (ii)): adult Easy roll 30 drops in from OUTSIDE the dark (x 175) onto a piece whose rim light is laid awake: darkLandings GREEN; that entry landing asleep: RED, the drop named
+not ok 11 - the cave mouth is lit (ruling (ii)): adult Easy roll 30 drops in from OUTSIDE the dark (x 175) onto a piece whose rim light is laid awake: darkLandings GREEN; that entry landing asleep: RED, the drop named
+  ---
+  duration_ms: 5173.553633
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/dark.test.ts:257:1'
+  failureType: 'testCodeFailure'
+  error: 'dark: a step off lands him 90 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 1015, y 580 (right end of 640-1015) onto the rim at x 949, y 753 (left end of 949-1129); dark: a step off lands him 90 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 426, y 1768 (left end of 426-763) onto the rim at x 492, y 2055 (right end of 312-492); dark: a step off lands him 142 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 326, y 1768 (right end of 71-326) onto the rim at x 492, y 2055 (right end of 312-492); dark: a step off lands him 106 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 340, y 7088 (right end of 160-340) onto the rim at x 258, y 7286 (left end of 258-581); dark: a step off lands him 24 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 581, y 7136 (left end of 581-779) onto the rim at x 581, y 7286 (right end of 258-581); dark: a step off lands him 142 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 158, y 7286 (right end of 46-158) onto the rim at x 324, y 7459 (right end of 144-324); dark: a running step off lands him 95 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 906, y 1252 (right end of 510-906) onto the rim at x 1210, y 1768 (right end of 763-1210); dark: a running step off lands him 26 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 326, y 1768 (right end of 71-326) onto the rim at x 492, y 2055 (right end of 312-492); dark: a running step off lands him 65 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 1020, y 1533 (right end of 624-1020) onto the rim at x 1210, y 1768 (right end of 763-1210); dark: a running step off lands him 127 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 340, y 7088 (right end of 160-340) onto the rim at x 581, y 7286 (right end of 258-581); dark: a running step off lands him 60 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 158, y 7286 (right end of 46-158) onto the rim at x 324, y 7459 (right end of 144-324)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/dark.test.ts:266:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a hop rim's step-off landing is lit (the lead's ruling A, 11-25): a SHAPE toy on a real hop rim (hopStep): its step-off piece ends 13 px behind his touchdown; the lay's second light over that touchdown lights it (darkLandings GREEN); the lay without the second lights: RED, the hop rim named
+not ok 12 - a hop rim's step-off landing is lit (the lead's ruling A, 11-25): a SHAPE toy on a real hop rim (hopStep): its step-off piece ends 13 px behind his touchdown; the lay's second light over that touchdown lights it (darkLandings GREEN); the lay without the second lights: RED, the hop rim named
+  ---
+  duration_ms: 111897.523189
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/dark.test.ts:308:1'
+  failureType: 'testCodeFailure'
+  error: 'a hop rim whose step-off edge behind him no other light shows (rolls 1-40)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/dark.test.ts:312:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a RUN off a rim with no stop is judged where it lands (darkLandings (iii), ENG-DARK box 14): Normal roll 3 runs off x 442, y 5351 (no stop there) and comes down 36 px from the sleeping rim at x 214, y 5811; the lay wakes that light (GREEN); asleep again: RED, the running step off named
+not ok 13 - a RUN off a rim with no stop is judged where it lands (darkLandings (iii), ENG-DARK box 14): Normal roll 3 runs off x 442, y 5351 (no stop there) and comes down 36 px from the sleeping rim at x 214, y 5811; the lay wakes that light (GREEN); asleep again: RED, the running step off named
+  ---
+  duration_ms: 4344.485179
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/dark.test.ts:316:1'
+  failureType: 'testCodeFailure'
+  error: 'the lay woke a light for a running step off'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/dark.test.ts:326:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RimWatch: a grounded slide on the edge grace that turns back is no going over (the lead's ruling, 11-25: child Easy 21 x 191 slid 2 px past and turned); a real step off still is
+ok 14 - RimWatch: a grounded slide on the edge grace that turns back is no going over (the lead's ruling, 11-25: child Easy 21 x 191 slid 2 px past and turned); a real step off still is
+  ---
+  duration_ms: 4479.550428
+  type: 'test'
+  ...
+# Subtest: RimWatch: a jump UP over a rim onto higher ground is no crossing (the lead's ruling, 11-25: middle Easy 1 x 517 passed 161 px above it); the same jump coming down below the rim is
+ok 15 - RimWatch: a jump UP over a rim onto higher ground is no crossing (the lead's ruling, 11-25: middle Easy 1 x 517 passed 161 px above it); the same jump coming down below the rim is
+  ---
+  duration_ms: 4421.892848
+  type: 'test'
+  ...
+# Subtest: a wall rim's light hangs no deeper than a stop on the rim reaches (GLOW_REACH.down): a SHAPE toy, a deep drop on a real rim (deepDrop): its light hangs within the reach and a stop wakes it (darkGaps GREEN); its light hung over the landing as before, past the reach: RED
+not ok 16 - a wall rim's light hangs no deeper than a stop on the rim reaches (GLOW_REACH.down): a SHAPE toy, a deep drop on a real rim (deepDrop): its light hangs within the reach and a stop wakes it (darkGaps GREEN); its light hung over the landing as before, past the reach: RED
+  ---
+  duration_ms: 2374.707866
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/dark.test.ts:357:1'
+  failureType: 'testCodeFailure'
+  error: 'its light 470 px under the rim'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/dark.test.ts:365:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: an edge BEHIND a dark-rim drop's landing is no edge he lands toward (the lead's ruling (i)): a SHAPE toy, a deep drop on a real rim whose landing piece ends 60 px behind his touchdown (BEHIND), out of that drop's light: darkLandings GREEN; that edge judged as one he lands toward: RED (the plant)
+ok 17 - an edge BEHIND a dark-rim drop's landing is no edge he lands toward (the lead's ruling (i)): a SHAPE toy, a deep drop on a real rim whose landing piece ends 60 px behind his touchdown (BEHIND), out of that drop's light: darkLandings GREEN; that edge judged as one he lands toward: RED (the plant)
+  ---
+  duration_ms: 2522.523135
+  type: 'test'
+  ...
+# Subtest: a RUN off an edge with its OWN dark stop is judged too: Normal roll 22's run off piece 106's left end (699, 5658) is a rim to stop at for the rim it meets (GREEN; planted: such an edge skipped)
+not ok 18 - a RUN off an edge with its OWN dark stop is judged too: Normal roll 22's run off piece 106's left end (699, 5658) is a rim to stop at for the rim it meets (GREEN; planted: such an edge skipped)
+  ---
+  duration_ms: 3716.312762
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/dark.test.ts:403:1'
+  failureType: 'testCodeFailure'
+  error: 'the edge has a dark stop of its own (its rim, light asleep)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/dark.test.ts:405:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RimWatch: a put-back (a rescue) from a rim's piece to past its end is no crossing: the watch starts again where he is put (GREEN; planted: put() a no-op)
+ok 19 - RimWatch: a put-back (a rescue) from a rim's piece to past its end is no crossing: the watch starts again where he is put (GREEN; planted: put() a no-op)
+  ---
+  duration_ms: 2278.860879
+  type: 'test'
+  ...
+# Subtest: RimWatch without the put-back (the old watch): the same put across the rim counts it gone over, its landing dark (RED)
+ok 20 - RimWatch without the put-back (the old watch): the same put across the rim counts it gone over, its landing dark (RED)
+  ---
+  duration_ms: 2494.748483
+  type: 'test'
+  ...
+# Subtest: the dark's skill: he stands at a dark rim until its landing is lit, then goes: every rim he went over was lit 1 s ahead (GREEN)
+not ok 21 - the dark's skill: he stands at a dark rim until its landing is lit, then goes: every rim he went over was lit 1 s ahead (GREEN)
+  ---
+  duration_ms: 9592.055737
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:23:1'
+  failureType: 'testCodeFailure'
+  error: 'he went over dark rims in his first minute (2)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:26:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: the dark's skill REMOVED (noGlowWait, rule 21's plant): he walks off into the dark (RED)
+ok 22 - the dark's skill REMOVED (noGlowWait, rule 21's plant): he walks off into the dark (RED)
+  ---
+  duration_ms: 3654.018739
+  type: 'test'
+  ...
+# Subtest: the dark's skill holds a running JUMP too: the expert running at a hop rim whose landing is dark waits for its light (GREEN; planted: glowJump removed)
+not ok 23 - the dark's skill holds a running JUMP too: the expert running at a hop rim whose landing is dark waits for its light (GREEN; planted: glowJump removed)
+  ---
+  duration_ms: 5590.708823
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:37:1'
+  failureType: 'testCodeFailure'
+  error: 'the hop rim at (808, 5980), its light asleep'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    Object.onFrame (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:52:12)
+    FirstTimerRun.play (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/tools/inspect/firsttimer.ts:4825:17)
+    firstTimer (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/tools/inspect/firsttimer.ts:4945:50)
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:48:13)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the dark's stop FACES the rim: the child's stop, taken facing away 40 px in from a rim, turns him to it and its light wakes (GREEN; planted: the turn removed)
+ok 24 - the dark's stop FACES the rim: the child's stop, taken facing away 40 px in from a rim, turns him to it and its light wakes (GREEN; planted: the turn removed)
+  ---
+  duration_ms: 3570.264116
+  type: 'test'
+  ...
+# Subtest: a dark give-up ends with the visit: with the turn removed (noGlowTurn) he waits out the same rim facing away on BOTH visits (GREEN; planted: the give-up kept for the run)
+ok 25 - a dark give-up ends with the visit: with the turn removed (noGlowTurn) he waits out the same rim facing away on BOTH visits (GREEN; planted: the give-up kept for the run)
+  ---
+  duration_ms: 3391.875044
+  type: 'test'
+  ...
+# Subtest: the dark's stop reads the THUMB: the KID's held steer that carries him toward a dark rim stops him there (GREEN; planted: glowSteer not read)
+ok 26 - the dark's stop reads the THUMB: the KID's held steer that carries him toward a dark rim stops him there (GREEN; planted: glowSteer not read)
+  ---
+  duration_ms: 3033.965725
+  type: 'test'
+  ...
+# Subtest: the way down a trunk he stands beside MID-WAY (roll 33 Easy): the child takes it with up and climbs down past the ledge (GREEN; planted: the one-sided top test back, the mid-trunk grab removed)
+ok 27 - the way down a trunk he stands beside MID-WAY (roll 33 Easy): the child takes it with up and climbs down past the ledge (GREEN; planted: the one-sided top test back, the mid-trunk grab removed)
+  ---
+  duration_ms: 6827.961259
+  type: 'test'
+  ...
+# Subtest: a RUN off a lit edge in the dark whose touchdown lies within his slide of a sleeping rim: he stops at that edge until that rim's light is lit, then runs on, and goes over it lit (adult Normal roll 1: x 556, y 3672 onto x 673, y 3850) (GREEN; planted: runOffRims not read)
+not ok 28 - a RUN off a lit edge in the dark whose touchdown lies within his slide of a sleeping rim: he stops at that edge until that rim's light is lit, then runs on, and goes over it lit (adult Normal roll 1: x 556, y 3672 onto x 673, y 3850) (GREEN; planted: runOffRims not read)
+  ---
+  duration_ms: 5025.670249
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:196:1'
+  failureType: 'testCodeFailure'
+  error: 'the edge x 556, y 3672 is a run-off stop (runOffRims)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:210:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a seam he walks over is no way down: over roll 6's 22 px seam (a 15 px step) with the way on under it, he goes on and every rim he went over was lit (GREEN; planted: noSeamWalk)
+not ok 29 - a seam he walks over is no way down: over roll 6's 22 px seam (a 15 px step) with the way on under it, he goes on and every rim he went over was lit (GREEN; planted: noSeamWalk)
+  ---
+  duration_ms: 4266.268424
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:227:1'
+  failureType: 'testCodeFailure'
+  error: 'he went over dark rims (4)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:229:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a seam read as a way down (noSeamWalk, the plant): both sides of the seam point him at the way on under it, and he walks back and forth over one dark rim (RED)
+not ok 30 - a seam read as a way down (noSeamWalk, the plant): both sides of the seam point him at the way on under it, and he walks back and forth over one dark rim (RED)
+  ---
+  duration_ms: 3981.002035
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:235:1'
+  failureType: 'testCodeFailure'
+  error: 'one rim gone over again and again (the most over one rim: 1; unlit [])'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:239:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the way on under a seam run comes out past its far end: the adult on Normal roll 29 reaches the shrine, no rim gone over again and again (GREEN; planted: seamByFacing; R-165.432: was roll 11)
+not ok 31 - the way on under a seam run comes out past its far end: the adult on Normal roll 29 reaches the shrine, no rim gone over again and again (GREEN; planted: seamByFacing; R-165.432: was roll 11)
+  ---
+  duration_ms: 3875.385194
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:257:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    he reached the shrine (time at 200)
+    
+    'time' !== 'shrine'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'shrine'
+  actual: 'time'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:259:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the seam run's end picked by his facing (seamByFacing, the plant): turned on the low side, the adult on Normal roll 29 walks to and fro over one rim (RED; R-165.432: was roll 11)
+not ok 32 - the seam run's end picked by his facing (seamByFacing, the plant): turned on the low side, the adult on Normal roll 29 walks to and fro over one rim (RED; R-165.432: was roll 11)
+  ---
+  duration_ms: 3956.855038
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:265:1'
+  failureType: 'testCodeFailure'
+  error: 'one rim gone over again and again (the most over one rim: 1)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:268:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the way on straight under a run that ends at a side wall: on Normal roll 15 the expert steps off its open end and reaches the shrine (GREEN; planted: noOpenEnd)
+ok 33 - the way on straight under a run that ends at a side wall: on Normal roll 15 the expert steps off its open end and reaches the shrine (GREEN; planted: noOpenEnd)
+  ---
+  duration_ms: 3538.484281
+  type: 'test'
+  ...
+# Subtest: at the lip over the way on's first point, he steps off that end: on Normal roll 15 the expert stands at most 3 s at 367's lip and never stalls there (GREEN; planted: noLipEnd)
+not ok 34 - at the lip over the way on's first point, he steps off that end: on Normal roll 15 the expert stands at most 3 s at 367's lip and never stalls there (GREEN; planted: noLipEnd)
+  ---
+  duration_ms: 3473.730086
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:304:1'
+  failureType: 'testCodeFailure'
+  error: 'he came to the lip (0.0 s there)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:306:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the lip read as straight under him (noLipEnd, the plant): the expert goes to and fro at 367's lip on Normal roll 15 (RED)
+not ok 35 - the lip read as straight under him (noLipEnd, the plant): the expert goes to and fro at 367's lip on Normal roll 15 (RED)
+  ---
+  duration_ms: 3355.345182
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:311:1'
+  failureType: 'testCodeFailure'
+  error: 'to and fro at the lip (0.0 s there)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:313:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: no end picked under that run (noOpenEnd, the plant): the expert stands over the shrine by roll 15's right wall until stranded (RED)
+not ok 36 - no end picked under that run (noOpenEnd, the plant): the expert stands over the shrine by roll 15's right wall until stranded (RED)
+  ---
+  duration_ms: 3232.085289
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:316:1'
+  failureType: 'testCodeFailure'
+  error: 'stranded by the wall (shrine at 163.7)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'shrine'
+  actual: 'shrine'
+  operator: 'notStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:318:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: landed ahead on the way's own floor: on Normal roll 26 the middle walks on from where he came down, never back up the trunk (GREEN; planted: noLandAhead)
+not ok 37 - landed ahead on the way's own floor: on Normal roll 26 the middle walks on from where he came down, never back up the trunk (GREEN; planted: noLandAhead)
+  ---
+  duration_ms: 2489.316901
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:332:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    no rescue in his first 30 s (1)
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:335:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: followed by the point over his head (noLandAhead, the plant): the middle climbs roll 26's trunk back up and falls again until rescued (RED)
+not ok 38 - followed by the point over his head (noLandAhead, the plant): the middle climbs roll 26's trunk back up and falls again until rescued (RED)
+  ---
+  duration_ms: 2784.148786
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:338:1'
+  failureType: 'testCodeFailure'
+  error: 'fell back down again and again (["the way on is 229 px down"])'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:340:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the dark stop's turn is never pressed at the rim's very edge: stood 2 px in from a sleeping rim facing away, he steps back, then turns, and no rim is gone over dark (GREEN; planted: noTurnRoom)
+ok 39 - the dark stop's turn is never pressed at the rim's very edge: stood 2 px in from a sleeping rim facing away, he steps back, then turns, and no rim is gone over dark (GREEN; planted: noTurnRoom)
+  ---
+  duration_ms: 3594.867124
+  type: 'test'
+  ...
+# Subtest: the turn pressed at the rim's very edge (noTurnRoom + noLipHold, the plant): the press that turns him carries him off that rim into the dark (RED)
+not ok 40 - the turn pressed at the rim's very edge (noTurnRoom + noLipHold, the plant): the press that turns him carries him off that rim into the dark (RED)
+  ---
+  duration_ms: 3279.557439
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:374:1'
+  failureType: 'testCodeFailure'
+  error: 'the rim at x 517, y 1162 gone over dark: []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:377:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the lip hold alone holds at the rim's very edge: the turn room off (noTurnRoom), the press at the edge carries his middle past the end, the engine still stands him on the piece, the stop holds, and no rim is gone over dark (GREEN; planted: noLipHold, the toy before)
+ok 41 - the lip hold alone holds at the rim's very edge: the turn room off (noTurnRoom), the press at the edge carries his middle past the end, the engine still stands him on the piece, the stop holds, and no rim is gone over dark (GREEN; planted: noLipHold, the toy before)
+  ---
+  duration_ms: 3165.169355
+  type: 'test'
+  ...
+# Subtest: the way down off a walled catch goes off its OPEN end: Normal roll 22's catch under the vine at x 833 is left by its right end (GREEN; planted: dropTo without walledEnd)
+not ok 42 - the way down off a walled catch goes off its OPEN end: Normal roll 22's catch under the vine at x 833 is left by its right end (GREEN; planted: dropTo without walledEnd)
+  ---
+  duration_ms: 2388.409127
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:400:1'
+  failureType: 'testCodeFailure'
+  error: 'the route comes down the vine onto the catch (833, 8384): [{"x":1236,"y":8433},{"x":634,"y":8433},{"x":78,"y":8433}]'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:405:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: no rescue at the walled catch: the kid on Normal roll 22 passes the turn at x 833 (y 8311-8658) by himself (GREEN; planted: walledEnd false)
+ok 43 - no rescue at the walled catch: the kid on Normal roll 22 passes the turn at x 833 (y 8311-8658) by himself (GREEN; planted: walledEnd false)
+  ---
+  duration_ms: 5697.89169
+  type: 'test'
+  ...
+# Subtest: a dark stop at an end that is two rims waits for the rim not yet lit: Normal roll 22's piece 106, its own rim lit, the run's rim asleep: he goes only once that rim's light is lit DARK_AHEAD (GREEN; planted: glowWait takes the first rim)
+not ok 44 - a dark stop at an end that is two rims waits for the rim not yet lit: Normal roll 22's piece 106, its own rim lit, the run's rim asleep: he goes only once that rim's light is lit DARK_AHEAD (GREEN; planted: glowWait takes the first rim)
+  ---
+  duration_ms: 5144.337256
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:453:1'
+  failureType: 'testCodeFailure'
+  error: 'the end is two rims, two lights'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    Object.onFrame (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:441:12)
+    FirstTimerRun.play (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/tools/inspect/firsttimer.ts:4825:17)
+    firstTimer (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/tools/inspect/firsttimer.ts:4945:50)
+    secondRim (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:431:3)
+    async TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:454:27)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: going down, a ledge over him is a step up only where the way rises: at Normal roll 19's dip, the way level across it, the child reads a single, and crosses without a stand at its lip (GREEN; planted: noLevelRead)
+not ok 45 - going down, a ledge over him is a step up only where the way rises: at Normal roll 19's dip, the way level across it, the child reads a single, and crosses without a stand at its lip (GREEN; planted: noLevelRead)
+  ---
+  duration_ms: 6010.108923
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:479:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the way on runs level across the dip: the bough over it is no step up
+    + actual - expected
+    
+    + undefined
+    - 'single'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'single'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:481:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: every ledge over him read as a step up (noLevelRead, the plant): at Normal roll 2's dip the child reads a double and stands at its lip (RED; R-165.432: was roll 19)
+not ok 46 - every ledge over him read as a step up (noLevelRead, the plant): at Normal roll 2's dip the child reads a double and stands at its lip (RED; R-165.432: was roll 19)
+  ---
+  duration_ms: 3627.680364
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:506:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the bough over his floor read as a step up
+    + actual - expected
+    
+    + undefined
+    - 'double'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'double'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/darkBots.test.ts:508:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: going down, a ledge over him is a step up only where the way rises: the SHAPE hand-built (a 97 px dip, a bough 188 px over its lip): the way level across it, a single; the way rising 120 px past it, a double (GREEN; planted: noLevelRead)
+ok 47 - going down, a ledge over him is a step up only where the way rises: the SHAPE hand-built (a 97 px dip, a bough 188 px over its lip): the way level across it, a single; the way rising 120 px past it, a double (GREEN; planted: noLevelRead)
+  ---
+  duration_ms: 7355.569104
+  type: 'test'
+  ...
+# Subtest: every ledge over him read as a step up (noLevelRead, the plant): the SHAPE hand-built, the way level across the dip, reads a double (RED)
+ok 48 - every ledge over him read as a step up (noLevelRead, the plant): the SHAPE hand-built, the way level across the dip, reads a double (RED)
+  ---
+  duration_ms: 3379.861694
+  type: 'test'
+  ...
+# Subtest: a dark stop holds at the lip: the toy's child on Easy slides his middle past the dark rim's end while the engine still stands him on its piece; he stands there until its landing is lit, and does not go over it dark (GREEN; planted: noLipHold)
+ok 49 - a dark stop holds at the lip: the toy's child on Easy slides his middle past the dark rim's end while the engine still stands him on its piece; he stands there until its landing is lit, and does not go over it dark (GREEN; planted: noLipHold)
+  ---
+  duration_ms: 7237.965035
+  type: 'test'
+  ...
+# Subtest: the stop read by the piece's span alone (noLipHold, the plant): the toy's lip: his middle past the rim's end, the stop drops and he walks over it before its landing is lit (RED)
+ok 50 - the stop read by the piece's span alone (noLipHold, the plant): the toy's lip: his middle past the rim's end, the stop drops and he walks over it before its landing is lit (RED)
+  ---
+  duration_ms: 6645.225464
+  type: 'test'
+  ...
+# Subtest: the bot's own put-back (placeAt: a rescue, a room's put-back) starts the dark's rim watch again: a teleport is no crossing (dark.test's put-back toy; GREEN; planted: placeAt without RimWatch.put)
+ok 51 - the bot's own put-back (placeAt: a rescue, a room's put-back) starts the dark's rim watch again: a teleport is no crossing (dark.test's put-back toy; GREEN; planted: placeAt without RimWatch.put)
+  ---
+  duration_ms: 3094.042852
+  type: 'test'
+  ...
+# Subtest: a tip the kit lists in teachTips is laid as a teach line; with none listed, no hint is
+ok 52 - a tip the kit lists in teachTips is laid as a teach line; with none listed, no hint is
+  ---
+  duration_ms: 222.428871
+  type: 'test'
+  ...
+# Subtest: World 1's kit as shipped: 1-3's teaching cards are teach lines, the lesson ONE card with both of the keeper's lines, then the first branch with no vine, on both settings
+ok 53 - World 1's kit as shipped: 1-3's teaching cards are teach lines, the lesson ONE card with both of the keeper's lines, then the first branch with no vine, on both settings
+  ---
+  duration_ms: 138.052516
+  type: 'test'
+  ...
+# Subtest: World 3's manifest carries its registry rows: \#dark, \#spore, the puff clock, \#soft@moon; no \#vine or \#thornvine yet
+ok 54 - World 3's manifest carries its registry rows: \#dark, \#spore, the puff clock, \#soft@moon; no \#vine or \#thornvine yet
+  ---
+  duration_ms: 1.025734
+  type: 'test'
+  ...
+# Subtest: World 3's \#dark asked on a node lays dark over it, on 40 seeds x both settings
+ok 55 - World 3's \#dark asked on a node lays dark over it, on 40 seeds x both settings
+  ---
+  duration_ms: 31366.43903
+  type: 'test'
+  ...
+# Subtest: World 3's \#dark@puff asked on a node lays dark and spore over it, on 40 seeds x both settings
+ok 56 - World 3's \#dark@puff asked on a node lays dark and spore over it, on 40 seeds x both settings
+  ---
+  duration_ms: 26511.233035
+  type: 'test'
+  ...
+# Subtest: World 3's \#spore@puff asked on a node lays spore over it, on 40 seeds x both settings
+ok 57 - World 3's \#spore@puff asked on a node lays spore over it, on 40 seeds x both settings
+  ---
+  duration_ms: 26804.661707
+  type: 'test'
+  ...
+# Subtest: World 3's \#soft@moon is refused by name until a brick lays the moon (ENG-MOON)
+ok 58 - World 3's \#soft@moon is refused by name until a brick lays the moon (ENG-MOON)
+  ---
+  duration_ms: 4001.900356
+  type: 'test'
+  ...
+# Subtest: an id World 3 does not register is refused by name (\#vine, \#thornvine@doze: ENG-VINE; \#moon); so is a clock its row does not list
+ok 59 - an id World 3 does not register is refused by name (\#vine, \#thornvine@doze: ENG-VINE; \#moon); so is a clock its row does not list
+  ---
+  duration_ms: 8746.116862
+  type: 'test'
+  ...
+# Subtest: World 3's \#spore with no puff brick in the pool is refused by name
+ok 60 - World 3's \#spore with no puff brick in the pool is refused by name
+  ---
+  duration_ms: 2220.307259
+  type: 'test'
+  ...
+# Subtest: the kit: every World 3 art row it names is in the World 3 inventory, in game, usable and in scale with Pokey (R-165.107)
+ok 61 - the kit: every World 3 art row it names is in the World 3 inventory, in game, usable and in scale with Pokey (R-165.107)
+  ---
+  duration_ms: 4.524923
+  type: 'test'
+  ...
+# Subtest: the cast rows: World 3's ocelot and jaguar, each a creature kit animal (predators/world3.ts) with Worlds 6-8's body
+ok 62 - the cast rows: World 3's ocelot and jaguar, each a creature kit animal (predators/world3.ts) with Worlds 6-8's body
+  ---
+  duration_ms: 1.001222
+  type: 'test'
+  ...
+# Subtest: the draft row: 3-1 drafted on World 3's kit going down; no game path reads it (not listed, the live 3-1 is the old section maker)
+ok 63 - the draft row: 3-1 drafted on World 3's kit going down; no game path reads it (not listed, the live 3-1 is the old section maker)
+  ---
+  duration_ms: 1.229879
+  type: 'test'
+  ...
+# Subtest: the way DOWN: readied, the game builds 3-1 on gen2 storey under storey, the shrine on the grotto floor far below the start
+ok 64 - the way DOWN: readied, the game builds 3-1 on gen2 storey under storey, the shrine on the grotto floor far below the start
+  ---
+  duration_ms: 26354.521662
+  type: 'test'
+  ...
+# Subtest: every roll of the draft is clean on both settings (gen2 verdicts and levelCheck), two minutes or more for a quick player
+ok 65 - every roll of the draft is clean on both settings (gen2 verdicts and levelCheck), two minutes or more for a quick player
+  ---
+  duration_ms: 22771.721385
+  type: 'test'
+  ...
+# Subtest: the last flag is within 2000 px of way of the shrine, the floor's walk to it measured (tower.ts routeAt, down) and a spot
+ok 66 - the last flag is within 2000 px of way of the shrine, the floor's walk to it measured (tower.ts routeAt, down) and a spot
+  ---
+  duration_ms: 70839.909929
+  type: 'test'
+  ...
+# Subtest: head room on the way down: no piece of 24 raw rolls has wood across it less than his body over it, none refused for a blind drop (ENG-DOWNBOT)
+not ok 67 - head room on the way down: no piece of 24 raw rolls has wood across it less than his body over it, none refused for a blind drop (ENG-DOWNBOT)
+  ---
+  duration_ms: 7.618567
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/worlds/w3.test.ts:166:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    normal 9
+    + actual - expected
+    
+    + [
+    +   'x 774-844, y 8434 lies 68 px under x 745-925, y 8366'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'x 774-844, y 8434 lies 68 px under x 745-925, y 8366'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/344c981a-f667-52fe-9475-d814a1988f8b/scratchpad/wt-j/src/game/gen2/worlds/w3.test.ts:173:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: PLANTED: head room knows only a World 3 cap on its own shelf: a 70 px piece of wood 30 px over a shelf, or a cap over another shelf, is caught
+ok 68 - PLANTED: head room knows only a World 3 cap on its own shelf: a 70 px piece of wood 30 px over a shelf, or a cap over another shelf, is caught
+  ---
+  duration_ms: 3.048162
+  type: 'test'
+  ...
+# Subtest: a catch crosses a vine: going down no wood lies across a climb vine; the vine stops ON the catch, whose ends hand him on within TOWER.see (the lead's ruling (b), ENG-DOWNBOT)
+ok 69 - a catch crosses a vine: going down no wood lies across a climb vine; the vine stops ON the catch, whose ends hand him on within TOWER.see (the lead's ruling (b), ENG-DOWNBOT)
+  ---
+  duration_ms: 5.931724
+  type: 'test'
+  ...
+# Subtest: a catch hands on to its storey: going down, a stopped vine's catch is never run on over ALL of its storey; off one of its ends he lands on that storey, so its leg is never skipped (the lead's ruling on LAY finding 2, ENG-DOWNBOT)
+ok 70 - a catch hands on to its storey: going down, a stopped vine's catch is never run on over ALL of its storey; off one of its ends he lands on that storey, so its leg is never skipped (the lead's ruling on LAY finding 2, ENG-DOWNBOT)
+  ---
+  duration_ms: 6.667714
+  type: 'test'
+  ...
+# Subtest: every piece of the draft is drawn by World 3's painted kit (terrain.ts footingsFor, world 3), none by World 1's cut art
+ok 71 - every piece of the draft is drawn by World 3's painted kit (terrain.ts footingsFor, world 3), none by World 1's cut art
+  ---
+  duration_ms: 12.264601
+  type: 'test'
+  ...
+# Subtest: PLANTED: a piece drawn as a bounce that is no World 3 cap on its shelf, or a cap with no World 3 frame, is caught
+ok 72 - PLANTED: a piece drawn as a bounce that is no World 3 cap on its shelf, or a cap with no World 3 frame, is caught
+  ---
+  duration_ms: 0.7082
+  type: 'test'
+  ...
+# Subtest: World 3's level bricks are in its level stages' pools only (feel), so the towers' rolls (3-1, 3-4, 3-5) never move
+ok 73 - World 3's level bricks are in its level stages' pools only (feel), so the towers' rolls (3-1, 3-4, 3-5) never move
+  ---
+  duration_ms: 1.363098
+  type: 'test'
+  ...
+# Subtest: 3-2's C beat ('Cg1&>:&ocelot*2'): laid from World 3's ocelot ground, both ocelots on its own sockets, on every roll (planted reds)
+ok 74 - 3-2's C beat ('Cg1&>:&ocelot*2'): laid from World 3's ocelot ground, both ocelots on its own sockets, on every roll (planted reds)
+  ---
+  duration_ms: 6837.765768
+  type: 'test'
+  ...
+# Subtest: 3-2's climb beat P(c) ('Pc1&<:&ocelot*1'): laid from World 3's climb out, its ocelot on the brick's OWN foot socket, on every roll (planted red)
+ok 75 - 3-2's climb beat P(c) ('Pc1&<:&ocelot*1'): laid from World 3's climb out, its ocelot on the brick's OWN foot socket, on every roll (planted red)
+  ---
+  duration_ms: 3680.044182
+  type: 'test'
+  ...
+# Subtest: 3-2's dark climb X(c) ('Xc1&<:\#dark:&ocelot*1'): laid from the climb out IN THE DARK, the dark zone over its span, its ocelot on the foot socket (planted reds)
+ok 76 - 3-2's dark climb X(c) ('Xc1&<:\#dark:&ocelot*1'): laid from the climb out IN THE DARK, the dark zone over its span, its ocelot on the foot socket (planted reds)
+  ---
+  duration_ms: 8049.320206
+  type: 'test'
+  ...
+# Subtest: 3-2's dark C beat ('Cg1&>:\#dark:&ocelot*2'): laid from the ocelot's ground in the dark, both ocelots on its sockets on Normal (planted red: no dark ends)
+ok 77 - 3-2's dark C beat ('Cg1&>:\#dark:&ocelot*2'): laid from the ocelot's ground in the dark, both ocelots on its sockets on Normal (planted red: no dark ends)
+  ---
+  duration_ms: 2526.461943
+  type: 'test'
+  ...
+# Subtest: the rows: 3-1's draft (down) and 3-2's (along) on World 3's own kit; the toy section laid by gen2 (stone in the cast, World 3's ocelot on its floor; moss quiet)
+ok 78 - the rows: 3-1's draft (down) and 3-2's (along) on World 3's own kit; the toy section laid by gen2 (stone in the cast, World 3's ocelot on its floor; moss quiet)
+  ---
+  duration_ms: 721.53212
+  type: 'test'
+  ...
+# Subtest: in play: a punch on the stone rings it; World 3's ocelot comes to look, under the stone; the punch makes ONLY the stone's sound
+ok 79 - in play: a punch on the stone rings it; World 3's ocelot comes to look, under the stone; the punch makes ONLY the stone's sound
+  ---
+  duration_ms: 95.562067
+  type: 'test'
+  ...
+# call: drawn 0.10 s after the press from 420 px, goal 11555 (stone 11555), closest 4 px; heard [bell]
+# Subtest: planted: the stone's emitter off (a struck stone makes no noise) -> World 3's ocelot never comes
+ok 80 - planted: the stone's emitter off (a struck stone makes no noise) -> World 3's ocelot never comes
+  ---
+  duration_ms: 77.096266
+  type: 'test'
+  ...
+# Subtest: in play: his punch wakes World 3's ocelot asleep within 240 px; one 300 px off sleeps on
+ok 81 - in play: his punch wakes World 3's ocelot asleep within 240 px; one 300 px off sleeps on
+  ---
+  duration_ms: 140.80284
+  type: 'test'
+  ...
+# punch: 200 px woke, 300 px slept
+# Subtest: planted: his punch off the channel (the seam drops it) -> the sleeper 200 px off sleeps on
+ok 82 - planted: his punch off the channel (the seam drops it) -> the sleeper 200 px off sleeps on
+  ---
+  duration_ms: 24.039758
+  type: 'test'
+  ...
+# Subtest: in play: a 400 px drop onto moss wakes nothing; onto stone it wakes World 3's sleeping ocelot 300 px off
+ok 83 - in play: a 400 px drop onto moss wakes nothing; onto stone it wakes World 3's sleeping ocelot 300 px off
+  ---
+  duration_ms: 97.191443
+  type: 'test'
+  ...
+# drop: moss (392 px) slept [] (sleeper 304 px off), stone (392 px) woke [landing] (302 px off)
+# Subtest: planted: the ground's quiet ignored (the cast hears every landing as on stone) -> the sleeper by the moss wakes
+ok 84 - planted: the ground's quiet ignored (the cast hears every landing as on stone) -> the sleeper by the moss wakes
+  ---
+  duration_ms: 40.554891
+  type: 'test'
+  ...
+# planted: moss ignored -> woke [landing] (sleeper 302 px off)
+# Subtest: PLANTED: wood laid across the drops' fall column (between the top and the floor) -> the pick refuses the roll
+ok 85 - PLANTED: wood laid across the drops' fall column (between the top and the floor) -> the pick refuses the roll
+  ---
+  duration_ms: 0.345128
+  type: 'test'
+  ...
+# Subtest: PLANTED: each toy is picked by ITS OWN property: the drops' clear-fall check refuses the flat punch toy (box 5's pick bug); the call's stone moved past the ocelot's patrol is refused
+ok 86 - PLANTED: each toy is picked by ITS OWN property: the drops' clear-fall check refuses the flat punch toy (box 5's pick bug); the call's stone moved past the ocelot's patrol is refused
+  ---
+  duration_ms: 0.428981
+  type: 'test'
+  ...
+# Subtest: ENG-DROP: the drop toy is laid on 3-2's run past the corridor, in view (the camera's own look finds its landing; nothing across its fall)
+ok 87 - ENG-DROP: the drop toy is laid on 3-2's run past the corridor, in view (the camera's own look finds its landing; nothing across its fall)
+  ---
+  duration_ms: 0.431023
+  type: 'test'
+  ...
+# 3-2 seed 3: the moss toy's drop 392 px, laid clean
+# Subtest: PLANTED: the corridor exemption removed (the toy's drop undeclared) -> no roll of 3-2 lays the drop toy
+ok 88 - PLANTED: the corridor exemption removed (the toy's drop undeclared) -> no roll of 3-2 lays the drop toy
+  ---
+  duration_ms: 2372.998451
+  type: 'test'
+  ...
+# undeclared: laid 0 of 40
+# Subtest: ENG-DROP: a declared drop is never laid in a tower (3-1's way down): no roll lays it
+ok 89 - ENG-DROP: a declared drop is never laid in a tower (3-1's way down): no roll lays it
+  ---
+  duration_ms: 78528.251865
+  type: 'test'
+  ...
+# tower: laid 0 of 40
+# Subtest: ENG-DROP: a designed drop not in view is refused BY NAME: wood across its fall; a fall past the view (dropSeen)
+ok 90 - ENG-DROP: a designed drop not in view is refused BY NAME: wood across its fall; a fall past the view (dropSeen)
+  ---
+  duration_ms: 0.310412
+  type: 'test'
+  ...
+# Subtest: PLANTED (ENG-DROP, the lead's A): a designed drop whose finished fall is not its declared depth is refused BY NAME (3-2: no laid toy falls past 400 +- 12)
+ok 91 - PLANTED (ENG-DROP, the lead's A): a designed drop whose finished fall is not its declared depth is refused BY NAME (3-2: no laid toy falls past 400 +- 12)
+  ---
+  duration_ms: 2606.533348
+  type: 'test'
+  ...
+# 3-2 x both: laid 50 of 80; off its declared depth: []; refused by name: 12 [normal 1: w3-noise-toy-moss swapped out: w3-noise-toy-moss: its designed drop of 400 px falls 531 px, not its declared 400 | normal 19: w3-noise-toy-moss swapped out: w3-noise-toy-moss: its designed drop of 400 px falls 538 px, not its declared 400 | normal 21: w3-noise-toy-moss swapped out: w3-noise-toy-moss: its designed drop of 400 px falls 552 px, not its declared 400]
+# Subtest: 3-1's trimmed code asks one climb and one bounce beat, and the tower holds two shapes of each (more pieces, never fewer), and one floating
+ok 92 - 3-1's trimmed code asks one climb and one bounce beat, and the tower holds two shapes of each (more pieces, never fewer), and one floating
+  ---
+  duration_ms: 1.200183
+  type: 'test'
+  ...
+# Subtest: 3-1's falling floating beat (Sf1_<) holds World 3's floating brick, w3-shelf-hops, on every roll (4 seeds x both)
+ok 93 - 3-1's falling floating beat (Sf1_<) holds World 3's floating brick, w3-shelf-hops, on every roll (4 seeds x both)
+  ---
+  duration_ms: 25234.517474
+  type: 'test'
+  ...
+# Subtest: PLANTED: w3-shelf-hops out of the pool -> no roll lays a falling floating brick in the beat
+ok 94 - PLANTED: w3-shelf-hops out of the pool -> no roll lays a falling floating brick in the beat
+  ---
+  duration_ms: 47971.470556
+  type: 'test'
+  ...
+# Subtest: every c and b beat of 3-1 is laid by the tower bricks of its kind, and every brick is laid and counted (4 seeds x both)
+ok 95 - every c and b beat of 3-1 is laid by the tower bricks of its kind, and every brick is laid and counted (4 seeds x both)
+  ---
+  duration_ms: 0.765224
+  type: 'test'
+  ...
+# Subtest: PLANTED: a brick taken out of the pool is counted by no roll, and the beat is laid by its other shape
+ok 96 - PLANTED: a brick taken out of the pool is counted by no roll, and the beat is laid by its other shape
+  ---
+  duration_ms: 16952.748749
+  type: 'test'
+  ...
+# Subtest: w3-cap-down's lip lies past a double from the entry shelf at every lay (the bounce is the beat's way)
+ok 97 - w3-cap-down's lip lies past a double from the entry shelf at every lay (the bounce is the beat's way)
+  ---
+  duration_ms: 1.398066
+  type: 'test'
+  ...
+# Subtest: PLANTED: w3-cap-down's ledge back at 240-260 lets the double reach the lip (the check goes red)
+ok 98 - PLANTED: w3-cap-down's ledge back at 240-260 lets the double reach the lip (the check goes red)
+  ---
+  duration_ms: 1.15861
+  type: 'test'
+  ...
+# Subtest: every down tower brick declares its widest roll at least 10% under a storey (1026 of 1140 px, Easy's pad counted)
+ok 99 - every down tower brick declares its widest roll at least 10% under a storey (1026 of 1140 px, Easy's pad counted)
+  ---
+  duration_ms: 0.727475
+  type: 'test'
+  ...
+# Subtest: PLANTED: w3-cap-steps back at its box-4 widths (960 px of widths, 1152 declared) is refused by name
+ok 100 - PLANTED: w3-cap-steps back at its box-4 widths (960 px of widths, 1152 declared) is refused by name
+  ---
+  duration_ms: 0.284307
+  type: 'test'
+  ...
+# Subtest: w3-still-dark: with the brief teaching the stillness, n1 is laid a teach by it on every seed x both
+ok 101 - w3-still-dark: with the brief teaching the stillness, n1 is laid a teach by it on every seed x both
+  ---
+  duration_ms: 60166.317497
+  type: 'test'
+  ...
+# Subtest: w3-still-dark: a short safe dark, one sleeping glowworm, a walk-off drop 8-20 px across, every shelf at least 120 px
+ok 102 - w3-still-dark: a short safe dark, one sleeping glowworm, a walk-off drop 8-20 px across, every shelf at least 120 px
+  ---
+  duration_ms: 0.2654
+  type: 'test'
+  ...
+# Subtest: PLANTED: the stillness key out of the brief -> n1 is laid back as a practise (the check goes red)
+ok 103 - PLANTED: the stillness key out of the brief -> n1 is laid back as a practise (the check goes red)
+  ---
+  duration_ms: 17360.417157
+  type: 'test'
+  ...
+# Subtest: PLANTED: w3-still-dark's teaches removed -> no section teaches the stillness, n1 is no teach of it (the check goes red)
+ok 104 - PLANTED: w3-still-dark's teaches removed -> no section teaches the stillness, n1 is no teach of it (the check goes red)
+  ---
+  duration_ms: 67428.369523
+  type: 'test'
+  ...
+1..104
+# tests 104
+# suites 0
+# pass 79
+# fail 25
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 409450.290476
+EXIT 1

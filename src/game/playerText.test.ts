@@ -218,10 +218,10 @@ test("the Glowworms journal card: its tip and its lore are the keeper's lines wo
 test("3-1's Dot lines: the kit holds the keeper's words exactly, the three teaches are teach tips, the retired rows are gone", async () => {
   const { W3_TIPS, w3Manifest } = await import('./gen2/worlds/w3.ts');
   assert.equal(W3_TIPS['3-1.teach.still'], 'Stand still. Glowworms wake for still sloths!', '3-1.teach.still');
-  assert.equal(W3_TIPS['3-1.teach.drop'], 'Stop, look, then drop. The moss is soft!', '3-1.teach.drop');
+  assert.equal(W3_TIPS['3-1.teach.drop'], undefined, '3-1.teach.drop withdrawn by the keeper (t-story 71d7c56b)');
   assert.equal(W3_TIPS['3-1.teach.puff'], "Puffs light up too! Don't land in the cloud!", '3-1.teach.puff');
   assert.equal(W3_TIPS['3-1.dot.sky'], 'Oh. Oh, Pokey. They all woke up for you.', '3-1.dot.sky');
-  assert.deepEqual([...(w3Manifest().teachTips ?? [])], ['3-1.teach.still', '3-1.teach.drop', '3-1.teach.puff'], 'the teach tips');
+  assert.deepEqual([...(w3Manifest().teachTips ?? [])], ['3-1.teach.still', '3-1.teach.puff'], 'the teach tips');
   assert.equal(w3Manifest().tips?.['3-1.dot.sky'], W3_TIPS['3-1.dot.sky'], 'the manifest speaks the kit\'s words');
   const { DOT_LINES } = await import('./dotLinesData.ts');
   const { FIRST_OF } = await import('./dotTips.ts');

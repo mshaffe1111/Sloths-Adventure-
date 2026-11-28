@@ -1,7 +1,17 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
 ## EXACT NEXT STEP (box j, KIT-W3a-j; written 1:34 PM Sat 11-28 ET by `date`)
-Head: t-kit-w3a = a6cd839d6 + 7f6bde26a (the words) + d78497ef3 (3-1's arrival) + this report. The lead's id is `@parent` (its 11-28 message).
+Head: t-kit-w3a = a6cd839d6 + 7f6bde26a (the words) + d78497ef3 (3-1's arrival) + report/probe commits + 0e16218b6 (t-eng-w3 44e0bbbdb
+MERGED BY HASH, the lead's order: R-165.580, clean, tsc 0) + the drop words withdrawn (this commit). The lead's id is `@parent`.
+FIRST, at 1:43 PM ET: (i) THE KEEPER RULED (t-story 71d7c56b, its message): 3-1.teach.drop's old words are WITHDRAWN (removed from W3_TIPS and
+W3_TEACH in this commit; playerText holds them gone, 79/79); the drop line becomes the SECOND line (`then`) of 3-1.teach.still, the same
+moment, 800+ px before T: "Then drop! Little drops don't hurt." (6). NOT WIRED: a kit tip is one string (W3_TIPS id -> text; the hint
+pipeline.ts:3726 has no `then`): find how a kit tip carries a second line (grep `then` in the hint and guide code); if none, ENGINE-WORTHY
+to the lead, never coded around. The KEEPER'S CONDITION, UNRUN: T's two w3t-drops never land on thorns on the 16 rolls: count it
+(probe/tips.mts ROWS, the hazards under T's drops) and send the count to the lead and the keeper. Fetch t-story 71d7c56b first (not
+fetched in box j). (ii) dark.test.ts REDS: World 3's set on d78497ef3 is 79/104 (boxj/w3set-d78497ef3.txt), 25 reds, most in
+dark.test.ts; 'the cave mouth is lit' is red on the BASE a6cd839d too (a clean worktree, without box j's change): it predates box j.
+Re-run the set on 0e16218b6 (the merge) and trace each red's cause (base or kit) before anything else is called green.
 DONE (R3, part):
 1. WORDS IN THE DATA (7f6bde26a): W3_TIPS (w3.ts:61-72) holds 3-1.teach.still, .drop, .puff and 3-1.dot.sky word for word from
    lines-3-1.md (t-story 3557af5c); W3_TEACH (the three teaches) is the manifest's teachTips (w3.ts w3Manifest `teachTips: W3_TEACH`).
