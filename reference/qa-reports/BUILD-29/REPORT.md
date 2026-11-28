@@ -1,14 +1,20 @@
 # BUILD-29 REPORT: 2-9 "The River King's Court" (the World 2 finale; R-165.449), release 6
 Branch t-build-29, cut from origin/t-eng-29 = 098047713 (the lead's named base). Session 1 started 5:45 PM ET Thu 11/26 (by `date`).
 
-## EXACT NEXT STEP (session 19, BUILD-29-s, hand-over STAMP_HERE; head = this commit, on branch t-build-29-q, NOT on t-build-29)
+## EXACT NEXT STEP (session 19, BUILD-29-s, hand-over 12:39:12 PM ET Sat 11/28 by `date`; head = this commit, on branch t-build-29-q, NOT on t-build-29)
 BOX CLOCK (by `date`): start 12:11:04 PM ET Sat 11/28. Stops, each with its cause: none idle. Waits run beside work: the 12 riverArt
-   test files (12:16:49-12:18:31 PM, stills shot meanwhile); the roar harness (12:17-12:24 PM: three tries, below, NOT a pass).
+   test files (12:16:49-12:18:31 PM, stills shot meanwhile); the roar harness (12:17-12:33 PM: the hold traced to the harness's
+   invincibleTimer, below); the unshallow (about 12:27-12:33 PM, beside the roar); 12:34:37 PM to the line: waiting on the tails'
+   counts (none relayed after 12:32 PM; t-build-29-tail-f and t-eng-roar appeared on origin, NOT relayed green, NOT merged).
 WHERE IT IS: origin/t-build-29 is STILL f4e77273 (NOT landed: the tails were not all green at the line). Relayed by the lead so far:
    TAIL-29b (t-build-29-tail-b 65052d2c0): seedlists 1-1 (161), 1-2, 1-3, 1-4 (100 each), 1-5 (150) PASS, 0 refused; tierBots 9/9.
    TAIL-29d (t-build-29-tail-d 5ab3b719a): 2-1, 2-2, 2-3 PASS. STILL RUNNING at the line: TAIL-29e (2-4, 2-5), TAIL-29f (2-9, 2-6, 2-7),
    TAIL-29g (1-6..1-9), TAIL-29c (drawcheck + the buildcheck A/B), and ENG-ROAR's roar stills (t-eng-roar). On this head (9bfb39a90,
    unshallowed + art branches deepened, is-shallow false): timecheck 49fdc8cb6..HEAD PASS, roadmapcheck PASS, knowncheck PASS (gates-s/).
+   MERGED HERE BY HASH (each `git diff --name-only HEAD...<hash> | grep -v ^reference/` = 0 files): t-build-29-tail 5b7f8f446 (a44cc9788),
+   t-build-29-tail-b 65052d2c0 (a1f1fbd9d), t-build-29-tail-d 5ab3b719a (52673826a); t-build-29-m 6a28dda8b already in HEAD. On 52673826a:
+   timecheck 49fdc8cb6..HEAD "229 commits, 11 files, 2696 lines they wrote, 63 stamps PASS"; `git diff --name-only a2d3a384b HEAD --
+   src tools` = riverArt.ts + w2Arc29.test.ts only; `git merge-base --is-ancestor f4e77273 HEAD` OK.
    CODE HEAD = 725838998 (the lead checked it and is building Matt's test link from it): a2d3a384b's src + riverArt.ts + w2Arc29.test.ts
    ONLY (`git diff --name-only a2d3a384b 725838998 -- src tools`). Every gate run on frozen a2d3a384b carries over by that diff (D118; the
    lead's word: render-only, one load-time pass as before, no new draw calls): box 18's shards 1-3 (767/767, 669/669, 659/659), TAIL-29's
@@ -61,7 +67,8 @@ NEXT (in order):
 a. ReadNotifications. `git ls-remote origin t-build-29 t-build-29-q t-build-29-m t-build-29-tail t-build-29-tail-b t-build-29-tail-c
    t-build-29-tail-d`: t-build-29 must still be f4e77273 (moved: stop, tell the lead).
 b. LAND when the lead has relayed EVERY tail green (29b, 29c, 29d, 29e, 29f, 29g: their branch names from the lead) and t-eng-roar's
-   hash: fetch them; merge t-build-29-m (6a28dda8b: already in HEAD), t-build-29-tail, each tail branch and t-eng-roar BY HASH, each `git diff --name-only HEAD...<hash> | grep -v ^reference/` EMPTY; re-run
+   hash: fetch them; merge AGAIN by hash any tail branch that moved past the hash merged above, the new tails (29c, 29e, 29f, 29g) and
+   t-eng-roar, each `git diff --name-only HEAD...<hash> | grep -v ^reference/` EMPTY; re-run
    `node tools/timecheck.mjs --repo . --range 49fdc8cb6..HEAD` (check `git rev-parse --is-shallow-repository` = false first) and
    roadmapcheck + knowncheck on the merged head; `git merge-base --is-ancestor f4e77273 HEAD`; `git push origin HEAD:t-build-29`
    (fast-forward, no force, never rebase); `git ls-remote origin t-build-29` = HEAD; message the lead the hash AT ONCE.
