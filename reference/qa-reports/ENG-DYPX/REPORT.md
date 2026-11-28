@@ -8,7 +8,7 @@ DONE: 3264 builds of 102 stages); compare with scratch lockdiff.py, bar = 0 buil
 any red is run ALONE on a worktree of 9c01b3cc and named inherited or mine with its file:line; (c) the full CI tool line (gates.yml:157).
 On all three green: FREEZE = 67fafe60 (+ this report) -> '@parent' with the hash.
 ITEM 2 (R-165.609): start from t-eng-flag-609-late b6869e45 (the lead's message, read 6:22 PM ET). Its 5 plants (ENG-FLAG-609/planted-faults.py, the
-5th = a bed typed as a dip in dropsOf) RUNNING on a worktree of b6869e45. Then: merge the landed t-eng-w3 tip by hash once the glow
+5th = a bed typed as a dip in dropsOf) on a worktree of b6869e45: CAUGHT 5 of 5 (plants609-b6869e45.txt), DONE. Then: merge the landed t-eng-w3 tip by hash once the glow
 marker has landed on it (not yet: 9c01b3cc); prove World 1's hurt pits and World 3's Normal thorn beds read HURT (plants 2 and 5);
 the lock vs the base; castBots on any shipped stage that moves (D170); the D168 set; the CI tool line; FREEZE -> '@parent'.
 ITEM 3 (the lead, 6:27 PM: the flag placer's fallback): tower.ts:1477 `bestIn(h - rule.before, h - rule.clear)` places a hard node's
@@ -38,7 +38,7 @@ read ENG-FLAG-c's plan at the top of t-eng-flag-b's ENG-FLAG/REPORT.md first (no
 - D168_PENDING
 - CI_PENDING
 
-## R-165.609 (item 2): NOT STARTED in this box
+## R-165.609 (item 2): plants 5/5 run; the merge waits on the glow marker
 Its first step is "merge the landed tip by hash (the glow marker lands before it)"; t-eng-w3 is still 9c01b3cc (ls-remote at the
 freeze), so the marker has not landed. ENG-FLAG-c's branch t-eng-flag-609 is 13cbb336 (fetched, its REPORT read).
 
