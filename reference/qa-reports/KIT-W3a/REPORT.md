@@ -11,12 +11,13 @@ DONE (R3, part):
 2. 3-1'S OWN ARRIVAL (d78497ef3): w3Arrive31 (w3.ts, after w3Ledge): w3Ledge's ledge, start only, feel ['3-1'], own, the tip socket
    `{ role: 'tip', on: 'ledge', t: 0.2, allow: ['3-1.teach.still'] }`; NOT in the draft manifest's sections (no other World 3 roll moves;
    the arc adds it). playerText.test "3-1's arrival" holds it; playerText 79/79. MEASURED on the BUILT tower (probe/tips.mts, box 8's
-   still.mts config with the arrival swapped in, boxj/tips-8x2.txt): the line is a TEACH hint, said T-rim minus tip = 981 / 915 / 955 px
-   (seeds 1-3, both settings equal) along tower.ts routeAt: the turn to T's storey is on the measure, so the stock 380-420 px ledge is
-   enough (no long arrival). Seeds 4-8 were running at the line (finish past it; read the file's STILL lines, each must say OK).
+   still.mts config with the arrival swapped in, boxj/tips-8x2.txt, EXIT 0): a TEACH hint on 16/16 rolls (seeds 1-8 x both), T-rim minus
+   tip 915-981 px (min 915, seed 2), every one OK (>= 800), along tower.ts routeAt: the turn to T's storey is on the measure, so the
+   stock 380-420 px ledge is enough (no long arrival). The probe config's own errors ("pool short at slot 3/4 (n2 teach)" every roll,
+   one flag error on seed 1) are box 8's still.mts section list, not the tip: the R1 roll uses widths.mts's.
 NEXT, in order:
-a. Read boxj/tips-8x2.txt (16 STILL lines, all OK) and boxj/w3set-d78497ef3.txt (World 3's tests on a frozen tree of d78497ef3; a
-   missing-file error for src/game/w3HazardAsks.test.ts is my path guess, the real file is src/game/gen2/w3HazardAsks.test.ts).
+a. Read boxj/w3set-d78497ef3.txt (World 3's tests on a frozen tree of d78497ef3, running at the line; a missing-file error for
+   src/game/w3HazardAsks.test.ts is my path guess, the real file is src/game/gen2/w3HazardAsks.test.ts: re-run that file if so).
 b. THE DROP LINE: ASK THE LEAD FIRST (PUSHBACK 1 below). Then its socket 800+ px before the first soft drop, measured as (2).
 c. THE PUFF LINE: on 3-1's first rest after X (an R brick of the arc's own, `feel ['3-1']`, tip `allow ['3-1.teach.puff']`; tipsSaid
    says it once, at the first R) and measure W's first puff minus the tip >= 800 on the built roll; the W brick is the arc's.
@@ -29,12 +30,12 @@ ZONE_LINE, said by engine.ts:2009-2014) and the spoken copy of eng.glow.woke (en
 you!...')`) are the ENGINE lane's (3.dark.fallback); protoStage.ts:2340 and :2375 still say the two retired dark lines in the OLD
 hand-built 3-1/3-2 (deleted when gen2's 3-1 replaces it). The keeper also retires float.dark, hint.3-1.open, hint.3-1.spores
 (dotLinesData.ts:186/:187/:188 now, "they go when 3-1 ships"): not in this packet's three; left for the lead to route.
-PUSHBACK: (1) D_ is NOT soft drops on the built roll: the realised code reads `A Tg1< Dc1_>` (w3-two-roots, a climb down) on seed 1
-and `A Tg1< Db_<` (a bounce way down) on seeds 2-3 (boxj/tips-8x2.txt "code"), and T's node n2 itself holds two w3t-drops sections.
+PUSHBACK: (1) D_ is NOT soft drops on the built roll: it realises Dc1_ (a climb down, w3-two-roots) on 10 of 16 rolls and Db_ (a
+bounce way down) on 6, soft drops on 0 (boxj/tips-8x2.txt "code"; seeds 1,4,5,6,8 Dc1_, 2,3,7 Db_), and T's node n2 holds two w3t-drops.
 "Stop, look, then drop. The moss is soft!" before a climb or a bounce cap is untrue there. The arc must pin D_ to w3Drops, or the
 keeper moves the line to n2's drops; and T plus D_ are about 500 px apart, so the drop line 800+ px before D_ sits on the arrival
 next to the still line unless the arc pins it. The lead's ruling. (2) The sky line's trigger (above, d).
-UNRUN in box j: seeds 4-8 of the probe (running at the line), World 3's test set (running), the full suite and gates, the drop/puff/sky
+UNRUN in box j: World 3's test set (running at the line), the full suite and gates, the drop/puff/sky
 sockets, R4, R1, R6, R7.
 POLISH CHECK (box j): no still shot (words in data only, no stage changed: the arrival is in no manifest pool yet).
 Learned (for level.md, PROPOSED): in a DOWN tower, measure a tip along tower.ts routeAt at the HEIGHT of the piece it sits on (the
