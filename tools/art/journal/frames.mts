@@ -30,6 +30,7 @@ import { GOLEM_FRAMES } from '../../../src/game/golemAtlasData.ts';
 import { MONARCH_FRAMES } from '../../../src/game/monarchAtlasData.ts';
 import { DRAKE_FRAMES } from '../../../src/game/drakeAtlasData.ts';
 import { IRONCLAW_FRAMES } from '../../../src/game/ironclawAtlasData.ts';
+import { W3_FRAMES } from '../../../src/game/w3PropsData.ts';
 
 type R = { x: number; y: number; w: number; h: number };
 type Frames = Record<string, R>;
@@ -53,6 +54,7 @@ export const PICKS: Record<string, Pick> = {
   frog: { sheet: E('frog-atlas.webp'), frames: FROG_FRAMES, pick: 'idle' },
   // met on the road (the stage pieces that are not the engine's enemies)
   royal_guard: { sheet: E('guard-anim.webp'), frames: GUARD_ANIM, seqs: GUARD_SEQ, pick: ['tell', 0.5] },
+  glowworms: { sheet: 'props/w3-props.webp', frames: W3_FRAMES as unknown as Frames, pick: 'glowHang1' },
   capuchin: { sheet: 'props/w4-props.webp', frames: W4_FRAMES as unknown as Frames, pick: 'capWalk' },
   eaglet: { sheet: 'props/w4-props.webp', frames: W4_FRAMES as unknown as Frames, pick: 'nestEaglet' },
   butler: { sheet: E('butler-poses.webp'), frames: BUTLER_FRAMES, pick: 'idle' },

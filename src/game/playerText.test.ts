@@ -200,3 +200,15 @@ test("3-1's words: the stage card's mission, the Stage Cleared clue and Pokey's 
   const { STAGE_LINES } = await import('./pokeyJournal.ts');
   assert.equal(STAGE_LINES['3-1'], "Followed the glowworm light down into the grotto. I'm dim, but I'm steady. It was enough today.", '3-1.page (kept)');
 });
+
+// the glowworm card (lines-3-1.md, origin/t-story 3557af5c: 3.journal.glowworms.tip KEEP, .lore CHANGED), held equal word for word
+test("the Glowworms journal card: its tip and its lore are the keeper's lines word for word, on 3-1's and 3-2's road", async () => {
+  const { ROAD_ENTRIES } = await import('./journal.ts');
+  const { CREATURE_LORE } = await import('./creatureLore.ts');
+  const g = ROAD_ENTRIES.find((r) => r.id === 'glowworms');
+  assert.ok(g, 'a Glowworms road card');
+  assert.equal(g.name, 'Glowworms');
+  assert.equal(g.tip, 'Baby gnats that glow to catch supper. Stand still to see them.', '3.journal.glowworms.tip');
+  assert.deepEqual([...g.stages], ['3-1', '3-2']);
+  assert.equal(CREATURE_LORE.glowworms, "Glowworms are the babies of a tiny fly, the fungus gnat. Each one hangs sticky threads and glows to bring insects to them. Glowing gnat babies live in Brazil's rainforests too. Real ones dim slowly when bothered. These ones wait for a sloth to stand still.", '3.journal.glowworms.lore');
+});
