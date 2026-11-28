@@ -566,12 +566,12 @@ test("every ledge over him read as a step up (noLevelRead, the plant): the SHAPE
  *  light has) and wakes the frame his stop is taken. Every number is the toy's own pieces' (a floor his run-up long, the landing
  *  his height under it; his run in at full speed, from the engine's physics). The run's frames of a stop held at the toy rim with his middle past its end, and the run's dark verdict
  *  (FTRun.dark.unlit: litAhead over the toy rim's crossings) */
-async function lipToy(noLipHold: boolean, inset: (tall: number, width: number) => number) {
+async function lipToy(noLipHold: boolean, inset: (tall: number, width: number) => number, air = false, noAirStop = false) {
   if (readied !== DRAFT) readyDraft(DRAFT);
   const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
   const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
   const { RimWatch } = await import('./dark.ts');
-  const { PHYS, STAND_SIDE } = await import('../physics.ts');
+  const { PHYS, STAND_SIDE, airStep } = await import('../physics.ts');
   type Piece = { id: number; x: number; y: number; width: number };
   type Rim = { piece: Piece; dir: 1; x: number; y: number; light: { id: number; sleep: boolean } };
   type Bot = {
@@ -580,7 +580,8 @@ async function lipToy(noLipHold: boolean, inset: (tall: number, width: number) =
     prog: { pts: Array<{ x: number; y: number }>; cur: number }; placeAt(x: number, y: number): void; watchRims(): void;
   };
   let rim: Rim | undefined, past = 0, held = 0, woke: number | undefined, start = 0, stopped: number | undefined, side = 0;
-  const r = firstTimer(DRAFT, 1, { ...CAST_BOTS.child.easy!, noLipHold }, { cap: 30, dotSetting: true, onFrame(sim, b) {
+  let landed: { inset: number; vx: number } | undefined;
+  const r = firstTimer(DRAFT, 1, { ...CAST_BOTS.child.easy!, noLipHold, noAirStop }, { cap: 30, dotSetting: true, onFrame(sim, b) {
     const bot = b as unknown as Bot, p = sim.p;
     if (!rim) {
       // (the toy's pieces, under where he stands: a floor four of his heights of run-up long, and a landing his height under its rim,
@@ -598,8 +599,18 @@ async function lipToy(noLipHold: boolean, inset: (tall: number, width: number) =
       bot.rimWatch = new RimWatch([rim as never]);
       // (he comes in at a full run, `inset` inside the rim: his stop is taken there, on the piece within its reach)
       start = end - inset(tall, p.width);
-      bot.placeAt(start, Y);
-      Object.assign(p, { vx: PHYS.maxRun * rim.dir, facing: rim.dir });
+      if (air) {
+        // (or he comes down onto the floor from his height over it at a full run, the steer held, so a held run lands him `inset` inside
+        //  the rim: his flight is the engine's own air step, airStep, from the top of that drop to the floor)
+        const fl = { x: 0, y: 0, vx: PHYS.maxRun, vy: 0 };
+        while (fl.y < tall) airStep(fl, 1 / 30, 1);
+        bot.placeAt(start - fl.x, Y);
+        sim.fly(start - fl.x, Y - tall, PHYS.maxRun * rim.dir, 0);
+        p.facing = rim.dir;
+      } else {
+        bot.placeAt(start, Y);
+        Object.assign(p, { vx: PHYS.maxRun * rim.dir, facing: rim.dir });
+      }
       // (the harness's own watch, for the frame he is put on the piece: this frame's step ran before the toy's pieces were laid)
       bot.watchRims();
       const pts = bot.prog.pts, way = [floor.x, end - tall, end, land.x + p.width, land.x + land.width / 2]
@@ -608,6 +619,7 @@ async function lipToy(noLipHold: boolean, inset: (tall: number, width: number) =
       bot.prog.cur = 2;
       return;
     }
+    if (!landed && p.grounded && bot.e.standingOnId === rim.piece.id) landed = { inset: (rim.x - p.x) * rim.dir, vx: Math.abs(p.vx) };
     const stop = bot.glowStop;
     if (stop && stop.rim === rim) {
       held++;
@@ -616,7 +628,7 @@ async function lipToy(noLipHold: boolean, inset: (tall: number, width: number) =
       if (stopped === undefined && p.grounded && p.vx === 0) stopped = (p.x - start) * rim.dir;
     }
   } });
-  return { past, held, woke, stopped, side, unlit: r.dark?.unlit ?? [], crossed: r.dark?.crossed ?? 0, rim: rim && `the rim at x ${rim.x}, y ${Math.round(rim.y)}` };
+  return { past, held, woke, stopped, side, landed, unlit: r.dark?.unlit ?? [], crossed: r.dark?.crossed ?? 0, rim: rim && `the rim at x ${rim.x}, y ${Math.round(rim.y)}` };
 }
 /** every light id the stage's zones carry (the toy's light takes one none of them has) */
 function lightIds(stage: unknown): number[] {
@@ -644,6 +656,38 @@ test("a dark stop holds at the lip: the toy's child on Easy slides his middle pa
 
 test("the stop read by the piece's span alone (noLipHold, the plant): the toy's lip: his middle past the rim's end, the stop drops and he walks over it before its landing is lit (RED)", async () => {
   const { unlit, rim } = await lipInset(true);
+  assert.equal(unlit.length, 1, `he went over that rim dark (${JSON.stringify(unlit)})`);
+  assert.ok(unlit[0].includes(rim!), `the toy rim (${unlit[0]})`);
+});
+
+/** R-165.580 (ENG-SLIDE): the slide-off, hand-built on the lip toy's pieces. The real row (draft 3-1, child Easy, roll 74 on 4f49571e0):
+ *  in the air at his run over the piece 247-514 (y 4917), he lands 6 px inside its own-light rim at x 514, his stop is taken on his
+ *  first grounded frame (glowWait reads the piece only grounded), and his thumb's late lift-off (4 frames drawn) runs him on at his run
+ *  off the piece, the stop still set: over it dark (proof/trace-74-4f49571e0.txt). The engine let him: the steer was held every frame
+ *  he moved over the end. In the toy: he comes down onto the floor from his height over it at a full run, landing inside his own
+ *  stopping distance (his median lift-off, round(exp(release mean)) frames at his run, then the slide: the engine's groundStep) less
+ *  the engine's stand past the end on Easy (STAND_SIDE + ASSIST.landSide of his width, engine.ts's `side`), halved */
+async function slideInset() {
+  const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
+  const { PHYS, STAND_SIDE, ASSIST, groundStep } = await import('../physics.ts');
+  const who = CAST_BOTS.child.easy!;
+  const lag = Math.max(who.releaseMax[0], Math.min(who.releaseMax[1], Math.round(Math.exp(who.release[0]))));
+  const g = { x: 0, y: 0, vx: PHYS.maxRun, vy: 0 };
+  for (let i = 0; i < lag; i++) groundStep(g, 1 / 30, 1);
+  while (g.vx > 0) groundStep(g, 1 / 30, 0);
+  return (tall: number, width: number) => (g.x - (STAND_SIDE + ASSIST.landSide) * width) / 2;
+}
+
+test("a dark stop taken from the air holds: the toy's child on Easy comes down onto the dark rim's floor at a full run, inside his own stopping distance of the rim; he stands short of it, or at its lip, until its landing is lit, and does not go over it dark (R-165.580, GREEN; RED on 4f49571e0 and 7a580aefc; planted: noAirStop)", async () => {
+  const { landed, unlit, rim, woke } = await lipToy(false, await slideInset(), true);
+  assert.ok(landed && landed.inset > 0, `he came down on the rim's floor, inside its end (${JSON.stringify(landed)})`);
+  assert.ok(woke !== undefined, 'his stop was taken at the toy rim');
+  assert.deepEqual(unlit, [], `he did not go over ${rim} with its landing dark`);
+});
+
+test("no dark stop from the air (noAirStop, the plant): the toy's child on Easy comes down at a full run inside his stopping distance of the rim, his stop taken only on landing, and his late lift-off and the slide run him over it dark (RED)", async () => {
+  const { landed, unlit, rim } = await lipToy(false, await slideInset(), true, true);
+  assert.ok(landed && landed.inset > 0 && landed.inset < 15, `he came down on the rim's floor just inside its end, at his run (${JSON.stringify(landed)})`);
   assert.equal(unlit.length, 1, `he went over that rim dark (${JSON.stringify(unlit)})`);
   assert.ok(unlit[0].includes(rim!), `the toy rim (${unlit[0]})`);
 });
