@@ -396,6 +396,9 @@ export interface FirstTimer {
   /** his dark stop held only while his middle is over the rim's piece (darkBots.test's lip toy only): at the lip, his middle past the
    *  end and the engine still standing him on it, the stop drops and he walks over the rim dark */
   noLipHold?: boolean;
+  /** no dark stop from the air (darkBots.test's slide-off toy only, R-165.580): coming down onto a dark rim's piece at his run inside his
+   *  own stopping distance of the rim, his stop is taken only on landing, and his late lift-off and the slide run him over it dark */
+  noAirStop?: boolean;
   /** at a gap or a face he must clear, his hold is drawn from this quantile of holdQ up (he reads the jump): a tuning field */
   readHold?: number;
   /** and a double up a step gets its second press from dbl2Q's quantiles up to this one (early enough to climb): a tuning field */
@@ -1402,7 +1405,7 @@ export class FirstTimerRun {
   private rearSeen: { m: unknown; at: number } | null = null;
   /** the dark's rims (gen2/dark.ts darkRims, read once), the stop he is making at one, and the rims whose light he waited out unlit */
   private glowRims: DarkRim[] | null = null;
-  private glowStop: { rim: DarkRim; since: number; turn?: 1 | 2 } | null = null;
+  private glowStop: { rim: DarkRim; since: number; turn?: 1 | 2; air?: boolean } | null = null;
   /** this frame he holds still on a roof root (rootPlan's wait, the hold before its end): his thumb comes off armed once, as at the
    *  dark's stop (thumbify; re-armed every frame, KID's and ADULT's late lift-off never let go and he crept on into the light) */
   private rootHeld = false;
@@ -3637,6 +3640,26 @@ export class FirstTimerRun {
     // (an edge with its own rim keeps its run-off rim too: he waits there for both lights, ENG-DARK box 16)
     return own.concat(runOffRims(st, this.who.setting).filter((r) => (r.light?.id !== undefined || !!r.light?.clock) && !own.some((o) => o.piece === r.piece && o.dir === r.dir && o.light === r.light)));
   }
+  /** from the air on his steer `dir`: does his fall come down on the rim's piece, short of its end, inside his stopping distance of it?
+   *  His fall is the engine's air step (airStep) on his steer; his stopping distance at the speed he lands with is his longest late
+   *  lift-off at that speed, then the ground's slide (groundStep): his own constants, R-165.580 */
+  private overStop(r: DarkRim, dir: -1 | 0 | 1): boolean {
+    const p = this.sim.p, pc = r.piece;
+    if (p.y > pc.y) return false;
+    const b = { x: p.x, y: p.y, vx: p.vx, vy: p.vy };
+    // (the first piece his fall comes down on must be the rim's: one over it, under his way (a jump to a higher ledge), is where he lands)
+    const tops = (this.sim.platforms as Array<{ x: number; y: number; width: number; broken?: boolean }>).filter((q) => q !== pc && !q.broken && q.y >= p.y && q.y < pc.y);
+    for (let n = 0; n < 90 && b.y < pc.y; n++) {
+      const was = b.y;
+      airStep(b, DT, dir);
+      if (b.vy > 0 && tops.some((q) => was <= q.y && b.y >= q.y && b.x >= q.x && b.x <= q.x + q.width)) return false;
+    }
+    if (b.y < pc.y || b.x < pc.x || b.x > pc.x + pc.width || (r.x - b.x) * r.dir < 0) return false;
+    const g = { x: b.x, y: 0, vx: b.vx, vy: 0 }, way: -1 | 1 = b.vx >= 0 ? 1 : -1;
+    for (let i = 0; i < this.who.releaseMax[1] && g.vx * way > 0; i++) groundStep(g, DT, way);
+    for (let n = 0; n < 30 && g.vx * way > 0; n++) groundStep(g, DT, 0);
+    return (g.x - r.x) * r.dir > 0;
+  }
   private glowWait(dir: -1 | 0 | 1): Pad | null {
     if (this.who.noGlowWait) return null;
     this.glowRims ??= this.glowRimsOf();
@@ -3649,7 +3672,18 @@ export class FirstTimerRun {
     //  there, 8-15 px past the end: he walked over the rim dark. 7 of the 9 unlit crossings of c15's 3-1 x40, ENG-DARK box 22)
     const held = (r: DarkRim) => on(r) || (!this.who.noLipHold && p.grounded && e.standingOnId === r.piece.id);
     const ahead = DARK_AHEAD[this.who.setting];
+    const unlitNow = (r: DarkRim) => !this.glowGo(r, ahead);
     if (this.glowGaveUp.size && p.grounded) for (const r of this.glowGaveUp) if (!held(r)) this.glowGaveUp.delete(r);
+    if (this.glowStop?.air) {
+      // (the stop from the air: steering back until his fall, let go, comes down where he can stop short of the rim; on the ground it is
+      //  the stop as any other, held on the rim's piece)
+      const stop = this.glowStop, { rim } = stop;
+      if (!p.grounded && !p.climbing && !p.isVineSwinging) {
+        if (this.glowGo(rim, ahead + this.who.stopReact)) { this.glowStop = null; return null; }
+        return this.overStop(rim, 0) && p.vx * rim.dir > 0 ? (rim.dir > 0 ? { left: true } : { right: true }) : {};
+      }
+      stop.air = false;
+    }
     if (this.glowStop) {
       const stop = this.glowStop, { rim, since } = stop;
       if (held(rim) && !this.glowGo(rim, ahead + this.who.stopReact)) {
@@ -3678,6 +3712,18 @@ export class FirstTimerRun {
       }
       this.glowStop = null;
       return null;
+    }
+    // (R-165.580, from the air: coming down onto a dark rim's piece heading at the rim, a stop taken on landing cannot hold where he lands
+    //  inside his own stopping distance of it (draft 3-1 child Easy roll 74: down at his run 6 px inside the rim at x 514, his stop taken
+    //  on his first grounded frame, his late lift-off ran him on over it dark). So the stop starts in the air, while his fall on his
+    //  steer comes down on that piece inside his stopping distance of the rim (overStop): he steers back until it does not)
+    if (!p.grounded && !p.climbing && !p.isVineSwinging && !this.who.noAirStop && Math.abs(p.vx) > 0) {
+      const mv: -1 | 1 = p.vx > 0 ? 1 : -1;
+      const airRim = this.glowRims.find((r) => r.dir === mv && !r.runOff && !this.glowGaveUp.has(r) && unlitNow(r) && this.overStop(r, dir));
+      if (airRim) {
+        this.glowStop = { rim: airRim, since: e.gameTime, air: true };
+        return airRim.dir > 0 ? { left: true } : { right: true };
+      }
     }
     if (dir === 0) return null;
     // (the first rim there whose light is not yet lit DARK_AHEAD: an edge can hold two (its own landing's and a run-off's), and taking
