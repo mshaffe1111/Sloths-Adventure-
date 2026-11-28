@@ -1,0 +1,4 @@
+not ok 1 - the retired "listen" hints: the hand-built 3-1 and 3-2 say no "Stand still and listen" line, and keep their other hints
+  error: '3-1 seed 1 normal: a retired "listen" hint: Too dark to see. Stand still and listen...'
+# pass 0
+# fail 1
