@@ -41,6 +41,9 @@ the dark's toy harness as ONE head; R-165.597 (the bot) after it lands. Items 1 
 ## Box 2 runs (finished past the line, recorded here)
 RUNNING at the line (frozen trees; logs /home/user/wt/logs/): castBots 3-1 x40 on b330944f (rows-fix-b330944f); lockall base
 dcccd1641 -> --check b330944f (lock-check.log); h5/k5 (step 1). Stopped as superseded: h3/k3 (0cb002c0), h4/k4 (b1a8bbe6).
+- castBots 3-1 x40 on b330944f (box2/rows-fix-, sum-fix-b330944f.*) vs base dcccd1641: 200/200 keys; ONE row moved, middle Normal 30's
+  dark verdict only (same run: time, crossed 30, climbed 3, every other field equal): its unlit rim x 684 y 10326 at 157.20 s clears by
+  R-165.598's measure. middle Easy 13 still unlit, unchanged (R-165.597's, not in this head). Nothing new unlit.
 ## Polish check: no screen or art changed; Dot's words only. The bubble not shot: the line ORDER is proven in RealPlay instead. Pushback: none on the items. dotTips.test's "the teach not played yet (a later flag)" case stays: zoneLine is unchanged; the wait is
    its own check. The protoStage hints' dotLinesData rows stay (the kit retires them, t-kit-w3a).
 ## Learned: a fresh container loses /home/user/wt: box 1's RUNNING base suite died with it (unrecorded); its cast rows lived because box
