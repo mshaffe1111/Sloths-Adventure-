@@ -1,59 +1,60 @@
-# ENG-LURE (R-165.502, R-165.527, R-165.595): REPORT, box 4 (written Sat 11/28 1:31 PM ET; branch t-eng-lure-wip-d, NOT t-eng-w3)
-Boxes 1-3: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md` (out of this file: the 60-line rule). Diff: `node keydiff.mjs base cand`.
+# ENG-LURE (R-165.502, R-165.527, R-165.595): REPORT, box 5 (written Sat 11/28 2:06 PM ET; branch t-eng-lure-wip-e, NOT t-eng-w3)
+Box 4: `git show 18578756b:reference/qa-reports/ENG-LURE/REPORT.md`; boxes 1-3: `git show c79f6f098:reference/qa-reports/ENG-LURE/REPORT.md`.
+## EXACT NEXT STEP (box 6 starts here)
+`git fetch origin t-eng-lure-wip-e t-eng-w3`; worktree from origin/t-eng-lure-wip-e; `npm ci --legacy-peer-deps`. ReadNotifications FIRST.
+1. Read the frozen run's tails (frozen worktree /home/user/frz-lure-e at c1e9c8c31, if this container lives; else re-run them on a fresh
+   `git worktree add --detach <head>`): shard A = lureBots, w3Lure, darkBots, rootBots, sporeBots, teachSpoken, tower; shard B =
+   eagleGlance, firstTimerBot, w6Stages, w1ForwardEnd, tipBand, tools/inspect/firsttimer, tools/difficulty/coveragecheck (every test
+   importing firsttimer.ts or lureHarness.ts, plus tower.test for the merged tip). A red there is a real red: trace it, never re-record.
+2. STILLS (step 3, NOT done): shoot.mjs drives the dev server by `window.__play(id)` and cannot lay a toy. Plan: a scratch Playwright
+   script on `npx vite` that, in page.evaluate, `await import('/src/game/gen2/lureHarness.ts')` and '/src/game/gen2/listed.ts' (vite dev
+   serves one module graph, so the page's LISTED is the one mutated), sets `LISTED['3-2'].kit = () => kitOf()` (call) or `baitKitOf()`
+   (bait), plants the seed list as callRun/baitRun do (plantSeedList), sets localStorage sloth_difficulty (D62: the URL is never read),
+   `__play('3-2')`, pins Pokey at the stone / at the ledge's edge, ZEROES invincibleTimer before each frame (the harness trap), and shoots
+   390x844 upright and 844x390 sideways, Normal and Easy: the ring frame, the puff, the yawn; the landing, the root, the puff. Judge each.
+3. Freeze ONE head (after 1-2), send the lead the hash, the lead starts the 6 shards; run gates.yml 'rolled' + tierBots (D126). Land
+   on t-eng-w3 by hash when the lead relays both tails green; `git ls-remote` equal; send the lead the hash.
 
-## EXACT NEXT STEP (box 5 starts here)
-`git fetch origin t-eng-lure-wip-d t-eng-w3 && git checkout -B t-eng-lure-wip-d origin/t-eng-lure-wip-d`; `npm ci --legacy-peer-deps`
-(background). ReadNotifications FIRST. Reply to the lead at session_id '@parent' only (the lead's ruling, box 4).
-1. THE LOCKS: DONE (below): 0 moved, so no castBots and no seed list. HEAD merges t-eng-w3 44e0bbbdb by hash (9a8c9c2de, no conflicts,
-   tsc 0); `git diff --stat 4f49571e0 44e0bbbdb -- src ':!src/**/*.test.ts'` is EMPTY, so both locks hold for the head; box 3's base
-   JSON (t-eng-lure-wip-c f5d57807) is byte-identical to box 4's (two containers, one answer). darkBots +
-   lureBots on the merge 9a8c9c2de: 37 tests, 37 pass, 0 fail. Next: freeze, the lead's 6 shards, the gates (after steps 2-3).
-2. baitAndClimb (NOT started): the spec is 3-3.md's beat that names it (not on this branch: find it with `git log --all --oneline --
-   '*3-3.md'`). It needs a second toy section in lureHarness.ts: the ocelot's round under a climb (a vine), the stone off the round's far
-   end. Skill in firsttimer.ts ringPlan's family: ring, then up the climb while the called animal is drawn (s.drawn) off its round.
-   Toy RED with SKILLS.baitAndClimb off, GREEN on, in lureBots.test.ts beside RING TO CALL.
-3. EASY: DONE in box 4 (below) but for one trace: middle Easy clears with NO ring (its ocelot walks into the patch on its own round at
-   88.83 s): trace two runs, then add `rang` to the Easy test's check. Then the stills (ruling 5), the gates, the landing.
-
-## Done-items (box 4)
-- SKILLS.ringToCall, firsttimer.ts `ringPlan` (called beside castPlan): a stone of cast.sounds on his ground, ahead <= 260 px, whose
-  animal (picked by its ROUND, not where it stands now: on the toy it stands 719 px off at its far end, past NOISE.bellHear 680)
-  fears a lure post on the stone's far side. He walks into the stone's reach, holds back while the animal is on his side of it, and
-  rings with a punch when he sees the patch's cloud come in (zoneEffect >= DROWSY_MIN, within 0.9 s, after his hesitation) and the
-  animal can hear it; then stands until it is cleared or home at rest (12 s cap). Any stage by its data; a humming stone is never a goal.
-- Toy: lureBots.test.ts "RING TO CALL" on lureHarness built() (3-2's draft row, seed from built()), played through firstTimer in the
-  real engine with the row's kit swapped for the toy's for the run (withTestStage and withFixtureConfig both refuse a listed row).
-  Skill ON (adult Normal): rang, ocelot cleared 107.90 s, he passed its round 111.43 s, 0 hits. PLANT skill OFF: no ring, no clear
-  (RED as the plant, in the same test). File: 2/2 in 12.5 s. tsc 0. generalitycheck PASS 26/26. Commits a6f759d41, ba817402c.
-- THE KID (lead's ruling, 0c5eba005): a thumb with no holdQ (kid AND adult) tries to stand first; once carried past the stone he backs
-  off a run-up, rings on the move as the cloud is in, then backs off until the call ends. lureBots "every tier": clear (cleared before he
-  passes its round, 0 hits) child, kid, adult, middle, expert = 5/5 on Normal; PLANT skill off: 0/5 ring or clear.
-- EASY (lead's ruling): callRun reads the toy off the Easy build (13695; Normal 13749). Child Easy traced: a hop carried him over the
-  stone (airborne 13342-13789), so a stone up to 200 px behind stays his goal. Easy 5/5 clear (child, kid, adult, expert ring; middle
-  clears unrung); PLANT off: 0/5 ring. lureBots 4/4, tsc 0.
-- LOCKS: base 4f49571e0 (1:30-1:43 PM ET) and candidate c79f6f098 (1:19-1:31 PM ET), 3264 builds of 102 stages each, 0 errors: key sets
-  equal, 0 stages moved, the files BYTE-IDENTICAL (keydiff.mjs; it names a planted 3-3 change). The drafts' purge count shows in w3Level.
+## Done-items (box 5)
+- **baitAndClimb** (SKILLS.baitAndClimb, firsttimer.ts `baitPlan`, before rootTake): on a ground whose edge ahead (<= 140 px) drops onto
+  a ground 200+ px below where an animal of the cast (not cleared) fears a lure post laid between his landing and it, with a vine (root)
+  30-160 px from his landing and standing on that ground: he stands back from the edge until, read for the moment he lands (walk + fall,
+  0.6 s + edge/150), the post's patch is glowing with its cloud 0.5 s off, or in with 1 s left, and the animal is at rest within his
+  landing's noise (landingNoise for that fall) less 60 px; then walks off LOUD, goes to the root, climbs until his feet are 110 px over the
+  ground he landed on (its sight, tall 80), holds still until it is cleared or back at rest (10 s cap). Any stage by its data.
+- **The bait toy** (lureHarness.ts `baitSection`/`baitKitOf`/`baitBuilt`, 3-2's level-row draft, one test-only section): a climb up 400,
+  a 520 px ledge (no jump across: at 240 the adult hopped the 210 px gap under it and never dropped), a 200 px landing bank with the root
+  (220 tall) at 0.8, a 20 px step down to the ocelot's 600 px round, the patch at its near end (6.4/1.0/2.6). Seed 1 Normal: ledge
+  13799-14319 @43, bank 14319-14519 @443, root 14479, floor 14519-15119 @463, patch 14555 r90, round 14543-15095.
+- **BAIT AND CLIMB** (lureBots.test.ts, Normal and Easy): CLEAR = the ocelot cleared by 'lure' within 4 s of his landing on the bank,
+  before he passes its round, 0 hits there. Skill ON: **Normal 5/5, Easy 5/5** (child, kid, adult, middle, expert). PLANT skill OFF:
+  Normal 2/5 still baited by luck (middle, expert: a plain walk-off is loud; the spec flies any landing moment as taken 49%), child and kid
+  hit once, adult unhurt with no clear; Easy 0/5 cleared. So the plant is 3-3.md NEW 2's "the clear count misses the goal", not one tier.
+- **Step 2, middle Easy on ringToCall's toy: LUCK, a red for the bot.** Run 1 (skill on): t 88.80 the ocelot, standing at 13722 inside
+  the patch's reach (13775 r90) on its round, turns 'hunt' at his own hop (he is airborne at 13484, 211 px short of the stone at 13695,
+  vx 283) with the cloud in, and is chased off 0.03 s later; he never rings. Run 2 (skill OFF): the same frames, the same clear. The
+  animal IS in his way (its round 13507-14451 covers stone and patch): his hop baited it at a lucky moment, so the Easy test's clear
+  does not prove the skill. Box 4's fix (add `rang` to the Easy check) would make middle Easy RED on this roll: the lead's ruling.
+- tsc 0; generalitycheck PASS 26/26 (both on c1e9c8c31); lureBots 6/6 on c306dfb65; t-eng-w3 dcccd1641 merged by hash (c1e9c8c31).
 ## Polish check
-- No stills this box (ruling 5 not reached): the call has not been looked at on a phone. NOT done, named.
-
+- NO stills this box: neither the call nor the bait has been looked at on a phone (step 2 of the next step). NOT done, named.
+- The bait clears on the landing frame on this lay (the ocelot at rest in hearing is already in the patch's reach), so the root climb
+  rarely runs: a clip of beat 6 (3-3.md's landing, climb, puff) would show no climb. The lay is the toy's, not 3-3's: name it on 3-3.
 ## Pushback
-- none (the Easy 'no toy' I first suspected was my harness reading Normal's positions on an Easy run; fixed, Unresolved has the numbers).
-
+- The packet's plant for the bait ("RED with the skill off") cannot be "no tier is baited": a walk-off is loud by the engine's own rule,
+  so a lucky tier is baited without the skill (Normal 2/5). The test uses the spec's own plant (the clear count misses). Lead to confirm.
 ## Suggestions
-- A `playRow(row, kit)` helper in listed.ts for bot toys on a listed row (today: LISTED[row].kit swapped in a try/finally).
+- `playRow(row, kit)` in listed.ts (box 4's) now has two callers (callRun, baitRun) and the stills harness will be a third.
 ## Unresolved
-- Middle Easy clears with no ring (step 3). One roll per setting only (built()'s seed); more rolls need built() to search per setting.
-- baitAndClimb, the stills, castBots, the CI tool line, tierBots, the 6 shards, the landing: NOT done.
+- Stills (call and bait), the frozen tails, the freeze, the 6 shards, the CI tool line, tierBots, the landing: NOT done.
+- One roll per setting (seed 1); middle Easy's luck on the call toy (step 2) waits on the lead's ruling.
 ## Method update
-- methods/level.md bot-toy pattern: a toy on a listed draft row plays through firstTimer with the row's kit swapped; pick a skill's
-  target by its ROUND, never by where it stands this frame (the animal walks out of the ring's reach at its round's far end).
-
+- methods/level.md bot-toy pattern: a test's "plant" for a skill whose action the engine also gets by accident (a loud walk-off)
+  is a COUNT across tiers, never "no tier gets it"; and read his feet as p.y (RealPlay: on a bank at 443 he stands at p.y 443).
 ## Lessons applied
-D57 (ReadNotifications at each push: the lead's base-lock ruling followed at once), D59 (both locks in the background, none waited on
-in the foreground), D128/D30 (stamps from date), D134 (pushed before the line), law 3 (the tier miss traced by printing what the bot
-saw, not guessed: two ocelots, the toy's 719 px off), law 22 (the kid's miss named, not routed round).
-
+D57 (notifications at each boundary: the lead's dcccd1641 merged at once), D59 (no run left unnamed: the frozen shards are named in
+step 1), D30 (stamps from date), law 3 (each miss traced by printing what the bot saw: the hop over the ledge gap, the 48 px feet), law 22.
 ## Learned
-- A bot skill's target is chosen by its patrol, then timed by its position: choosing by position failed 3 of 5 tiers silently.
+- Read every body coordinate off a printed frame before using it in a skill: p.y + p.height cost one red (the noise read 317, not 358).
 ## Turnover note
 - reference/handoffs/engine-core.md is rewritten at the landing box (not this WIP box); this REPORT carries the open items.
