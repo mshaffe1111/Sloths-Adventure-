@@ -1,10 +1,10 @@
 # ENG-TIME (R-165.615): the time model counts the glow-dark stops. Stamped Sat 11/28 6:46 PM ET (`TZ=America/New_York date`)
 
 ## EXACT NEXT STEP (at the box line; branch t-eng-time at ac8bbefb0, ls-remote equal)
-1. Read `/tmp/claude-0/s/lock/check.log` (started 6:46 PM ET, inside the box: `npx tsx tools/engine/lockall.ts --layouts 16 --check
-   lock-base-9c01b3cc.json`; base lock = 3264 builds of 102 stages, EXIT 0). Expected: every World 1/2 stage byte-identical (no sleeping
-   light: glowStops returns 0 at its first line); only glow-dark TOWERS may move (3-1 is a draft, so it is not in the lock; any World 3
-   stage that moves must be named). If the container is gone, it is UNRUN: re-run base + check (about 10 min each).
+1. LOCK DONE (late, started inside the box at 6:46 PM ET, finished 6:54 PM ET; lock-check-ac8bbefb0.txt): `lockall --layouts 16
+   --check` vs the base lock of 9c01b3cc (3264 builds of 102 stages): "lock: 102/102 stages unchanged", EXIT 0. Every World 1/2 stage is
+   byte-identical, and so is every World 3 stage in the lock (3-1 is a draft, not in it). The "gained verdicts and drops (not hashed)" line
+   is lockall.ts:29's information line (stages that carry those fields), not a move.
 2. The D168 set vs 9c01b3cc: the 132 test files that import pipeline.ts (list: `grep -rlE "gen2/pipeline|\./pipeline" --include=*.test.ts
    src tools`) + src/game/gen2/glowStops.test.ts. UNRUN on ac8bbefb0 (a run on 4fa6ac735 was stopped because that commit over-counted).
 3. The CI tool line (gates.md): UNRUN.
