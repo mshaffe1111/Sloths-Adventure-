@@ -526,7 +526,17 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
   /** laid fairly: the storey it is of (storeyAt), or -1 when it is in the way, climbs a storey, lies by a gate or in a kept-out box,
    *  or (going down) runs a catch on past its storey or lies in his hop's room (hopRooms: a lid over a dip's lip, a roof over a vine's
    *  top) */
-  const fair = (x0: number, x1: number, y: number, L: number, but: ReadonlyArray<Platform>): number => (cramped(x0, x1, y, but) || slotted(x0, x1, y, but) || byGate(x0, x1, y) || passes(x0, x1, y) || lidded(x0, x1, y) ? -1 : storeyAt(x0, x1, y, L, but));
+  /** going down, every run-on laid onto wood (4b, 4c: ontoWood) with the end he walks off: its walk-off landing was checked when laid */
+  const walkOffs: Array<{ p: Platform; side: 0 | 1 }> = [];
+  /** going down, a piece at (x0-x1, y) that a run-on's full-speed walk-off would land on FIRST with his middle under LAND_IN inside its
+   *  ends, either setting: it takes the landing ontoWood checked and leaves him on its lip (ENG-ROOF (A): the kit's 3-1 Easy 11, a
+   *  bridge x 307-518 at y 4216 laid after the run-on x 211-251 at y 4150, his middle 15.9 px inside its end) */
+  const steals = (x0: number, x1: number, y: number, but: ReadonlyArray<Platform>): boolean => flow === 'down' && walkOffs.some(({ p, side }) => {
+    if (!all.includes(p) || but.includes(p) || y <= p.y + 1 || y > p.y + most) return false;
+    const box = { id: 0, x: x0, y, width: x1 - x0, height: 24, type: 'solid' } as Platform, ps = [...all.filter((q) => !but.includes(q)), box];
+    return (['easy', 'normal'] as const).some((s) => { const w = new Landings(ps, s).walk(p)[side]; return w.piece === box && (w.mid < x0 + LAND_IN.px || w.mid > x1 - LAND_IN.px); });
+  });
+  const fair = (x0: number, x1: number, y: number, L: number, but: ReadonlyArray<Platform>): number => (cramped(x0, x1, y, but) || slotted(x0, x1, y, but) || byGate(x0, x1, y) || passes(x0, x1, y) || lidded(x0, x1, y) || steals(x0, x1, y, but) ? -1 : storeyAt(x0, x1, y, L, but));
   /** going down, every own end of a piece at (x0-x1, y) lands in view: a body's width past it (offEnd) he walks onto wood level with
    *  it, stands at a wall, or comes down within `most` */
   const lands = (x0: number, x1: number, y: number): boolean => {
@@ -542,6 +552,44 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
     return [offEnd(x0, -1, width, HANG.fall), offEnd(x1, 1, width, HANG.fall)].every((x) => x === null
       || all.some((q) => q.type !== 'fragile' && x >= q.x && x <= q.x + q.width && q.y <= y + 1 && q.y + q.height > y)
       || catchUnder([...all, box], x, y, most) !== undefined);
+  };
+  /** going down, the piece of end `e` run on at its own height by `run` (its new end's fall line `f`): undefined where nothing in view
+   *  is under that fall line; else whether the run-on was laid, as it is only where what is under the fall line is sound wood and a
+   *  full-speed walk off the new end lands on that wood FIRST with his middle LAND_IN inside its ends on both settings (landings.ts,
+   *  D46: never a landing only a mid-air steer reaches), and the fall line itself `margin` px inside that wood; the run-on is the
+   *  piece run on, a seam with it */
+  const ontoWood = (e: { p: Platform }, dir: -1 | 1, run: Platform, f: number, Lr: number, margin = 0): boolean | undefined => {
+    const at = catchUnder(all, f, e.p.y, most);
+    if (at === undefined) return undefined;
+    const T = all.find((q) => q.type === 'solid' && Math.abs(q.y - at) <= 1 && f >= q.x + margin && f <= q.x + q.width - margin);
+    const ps = [...all, run];
+    const walks = !!T && (['easy', 'normal'] as const).every((s) => { const w = new Landings(ps, s).walk(run)[dir < 0 ? 1 : 0]; return w.piece === T && w.mid >= T.x + LAND_IN.px && w.mid <= T.x + T.width - LAND_IN.px; });
+    if (!walks || !put(run.x, run.x + run.width, e.p.y, Lr)) return false;
+    seams.push({ p: laid[laid.length - 1], q: e.p });
+    walkOffs.push({ p: laid[laid.length - 1], side: dir < 0 ? 1 : 0 });
+    return true;
+  };
+  // 4c. ONTO WOOD (going down, ENG-ROOF (A)): where no bough fits under an end and its fall line falls short of sound wood in view
+  //  (wood beyond it, bounce near or not), the piece is run on at its own height, 10 px at a time up to RUN_ON px, until its new end's
+  //  fall line drops onto sound wood and a full-speed walk off the new end lands on that wood FIRST with LAND_IN margin on both settings
+  //  (ontoWood, the same D46 walk-off check as 4b's); his head room and the throw kept as for any catch (fair). The kit's 3-1 Easy 11 and
+  //  19 (roll 0): a catch x 31-211 at y 4150, its fall line x 235 19 px short of the wood x 254-518 216 px under it, a climb vine's top
+  //  at that wood's end (no bridge a hop past it, no bough over it), refused for a 497 px drop
+  const runOnto = (e: { p: Platform; x: number }, Le: number): boolean => {
+    const dir = e.x < e.p.x ? -1 : 1, end = dir < 0 ? e.p.x : e.p.x + e.p.width;
+    const free = (x0: number, x1: number, y: number) => !all.some((q) => q !== e.p && q.x < x1 && q.x + q.width > x0 && Math.abs(q.y - y) <= 1);
+    for (let k = 1; k <= RUN_ON / 10; k++) {
+      const nx = end + dir * 10 * k, f = offEnd(nx, dir, width, HANG.fall);
+      if (f === null) break;
+      const [r0, r1] = dir < 0 ? [nx, end] : [end, nx];
+      if (!free(r0, r1, e.p.y) || overGap(r0, r1, e.p.y)) continue;
+      const Lr = fair(r0, r1, e.p.y, Le, [e.p]);
+      if (Lr < 0) continue;
+      // (the step-off's fall line LAND_IN inside the wood too: run on 20 px, Easy 11's fall line lay 1 px inside the wood's end)
+      const onto = ontoWood(e, dir, { id: 0, x: r0, y: e.p.y, width: r1 - r0, height: 24, type: 'solid' } as Platform, f, Lr, LAND_IN.px);
+      if (onto) return true;
+    }
+    return false;
   };
   // 4b. BESIDE THE THROW (going down): where no fair height under an end is left because its fall line lies in a bounce piece's throw
   //  column (thrown), the piece is run on at its own height past the column, and a bough is laid under the new end beside the column,
@@ -570,14 +618,8 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
         // (a new end whose fall line already drops onto sound wood in view needs no bough: the run-on alone, where the walk off it
         //  lands on that wood FIRST with LAND_IN margin; drafted 3-1 normal 7's end x 450-669 at y 2945, its fall line x 693 20 px past
         //  the column 559-673, the wood x 712-890 131 px under it 19 px beyond the fall line, refused for a 380 px drop)
-        const at = catchUnder(all, f, e.p.y, most);
-        if (at !== undefined) {
-          const T = all.find((q) => q.type === 'solid' && Math.abs(q.y - at) <= 1 && f >= q.x && f <= q.x + q.width);
-          const ps = [...all, run];
-          const walks = !!T && (['easy', 'normal'] as const).every((s) => { const w = new Landings(ps, s).walk(run)[dir < 0 ? 1 : 0]; return w.piece === T && w.mid >= T.x + LAND_IN.px && w.mid <= T.x + T.width - LAND_IN.px; });
-          if (walks && put(r0, r1, e.p.y, Lr)) { seams.push({ p: laid[laid.length - 1], q: e.p }); return true; }
-          continue;
-        }
+        const onto = ontoWood(e, dir, run, f, Lr);
+        if (onto !== undefined) { if (onto) return true; continue; }
         let pick: { bx: number; y: number; L: number } | undefined;
         for (let y = e.p.y + HEAD; y <= e.p.y + most - 4 && !(pick && landed(pick.bx, pick.y)); y += 10) {
           for (let bx = dir < 0 ? c0 - W : c1; dir < 0 ? bx + W >= f + SLIDE.back && bx >= 24 : bx <= f - SLIDE.back && bx + W <= width - 24; bx += dir < 0 ? -10 : 10) {
@@ -706,7 +748,7 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
         if (pick && (flow !== 'down' || landed(pick.bx, pick.y))) break;
       }
       if (pick && put(pick.bx, pick.bx + TOWER.catchW, pick.y, pick.L)) added++;
-      else if (flow === 'down' && beside(e, Le, landed)) added++;
+      else if (flow === 'down' && (beside(e, Le, landed) || runOnto(e, Le))) added++;
     }
     if (!added) break;
   }
@@ -717,7 +759,7 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
   //  wood 126 px over it became a roof over its top (draft 3-1 adult Normal roll 1: 542-964 @6946, the vine at x 848), ENG-CATCH-n)
   const unfair = (x0: number, x1: number, y: number, L: number, but: ReadonlyArray<Platform>): string | undefined => {
     rooms = undefined;
-    return cramped(x0, x1, y, but) ? 'cramped' : slotted(x0, x1, y, but) ? 'slotted' : byGate(x0, x1, y) ? 'byGate' : passes(x0, x1, y) ? 'passes'
+    return cramped(x0, x1, y, but) ? 'cramped' : slotted(x0, x1, y, but) ? 'slotted' : byGate(x0, x1, y) ? 'byGate' : passes(x0, x1, y) ? 'passes' : steals(x0, x1, y, but) ? 'steals a walk-off'
       : lidded(x0, x1, y) ? 'lidded' : storeyAt(x0, x1, y, L, but) < 0 ? 'storeyAt (it climbs a storey)' : undefined;
   };
   const held = (cs: readonly Catch[]): string[] => flow !== 'down' ? [] : downInvariant([...withoutMerged(platforms, cs), ...cs.map((c, k) => ({ id: -1 - k, x: c.x, y: c.y, width: c.w, height: 24, type: 'solid' }) as Platform)], vines, turns, floorY, width).map((m) => m.line);
@@ -984,6 +1026,9 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
  *  past the end's fall line, the way he walks off (the centred bough has catchW / 2), and `back` px behind it (he steps 24 px past
  *  the lip before he drops) */
 const SLIDE = { out: 60, back: 30 } as const;
+/** how far a way down's piece may be run on at its own height onto sound wood its fall line falls short of (towerCatches rule 4c):
+ *  12 steps of 10 px, as 4b runs one on past a throw column */
+const RUN_ON = 120;
 
 /** the down tower's mend (towerCatches mend): at most `steps` remedies kept and `checks` tried in all (each kept one takes a miss off the
  *  invariant, so it converges), the first `lines` fall lines of a miss read, and a new catch's widths, widest first (SLIDE keeps the least:

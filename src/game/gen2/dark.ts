@@ -185,7 +185,7 @@ function dropLanding(platforms: readonly Platform[], from: Platform, dir: -1 | 1
   }
   return under ? { x: Math.round(Math.max(under.x + 20, Math.min(under.x + under.width - 20, xs + dir * ahead))), y: under.y, on: under, drop: true } : null;
 }
-/** the light over a hop rim's step-off landing (the lay's second light, glowZone): the nearest of `lights` reaching that landing; null:
+/** the light over a hop rim's step-off landing (the lay's second light, glowBox): the nearest of `lights` reaching that landing; null:
  *  the rim is a drop, has no step-off landing in the box, or no light reaches it */
 function stepLight(platforms: readonly Platform[], r: DarkRim, z: Zone): Light | null {
   if (r.drop) return null;
@@ -264,11 +264,34 @@ export function awakeLights(platforms: readonly Platform[], z: Zone): Set<Light>
   return new Set(own.filter((_, i) => !copy[i].sleep));
 }
 
-/** the glowworms' dark stretch between the ends `a` and `b`: a box over both ends' ground, one light over every rim's landing, asleep
- *  but at the cave mouth (entryPieces) */
-function glowZone(out: StageSink, a: { x: number; y: number }, b: { x: number; y: number }): Zone {
+/** the glowworms' darks laid on this build (a WeakSet, never in the sink's extras: those are written into the stage's gen2) */
+const GLOW_DARKS = new WeakSet<Zone>();
+/** do two dark boxes touch or overlap? */
+const touches = (p: Box, q: Box) => p.x0 <= q.x1 && q.x0 <= p.x1 && p.top <= q.bottom && q.top <= p.bottom;
+type Box = { x0: number; x1: number; top: number; bottom: number; baseY: number };
+/** R-165.603: a dark laid in bricks (each section its own darkEnds) whose boxes touch or overlap is ONE dark: the glow darks already laid
+ *  that the new box touches (and those they touch) are taken out and the dark is laid again over the boxes' union, so a later brick's
+ *  first piece is no cave mouth (entryPieces reads the one box) and every rim in it has its light */
+function layGlow(out: StageSink, a: { x: number; y: number }, b: { x: number; y: number }) {
   const y0 = Math.min(a.y, b.y), y1 = Math.max(a.y, b.y);
-  const z: Zone = { kind: 'dark', x0: Math.round(a.x), x1: Math.round(b.x), top: y0 - DARK_GLOW.above, bottom: y1 + DARK_GLOW.below, baseY: y1, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, lights: [] };
+  const box: Box = { x0: Math.round(a.x), x1: Math.round(b.x), top: y0 - DARK_GLOW.above, bottom: y1 + DARK_GLOW.below, baseY: y1 };
+  for (let grew = true; grew; ) {
+    grew = false;
+    for (let i = out.zones.length - 1; i >= 0; i--) {
+      const q = out.zones[i];
+      if (!GLOW_DARKS.has(q) || !touches(box, q)) continue;
+      out.zones.splice(i, 1);
+      Object.assign(box, { x0: Math.min(box.x0, q.x0), x1: Math.max(box.x1, q.x1), top: Math.min(box.top, q.top), bottom: Math.max(box.bottom, q.bottom), baseY: Math.max(box.baseY, q.baseY) });
+      grew = true;
+    }
+  }
+  out.zones.push(glowBox(out, box));
+}
+/** the glowworms' dark over `box` (a stretch's two ends, its box over both ends' ground; or bricks' union, layGlow): one light over every
+ *  rim's landing, asleep but at the cave mouth (entryPieces) */
+function glowBox(out: StageSink, box: Box): Zone {
+  const z: Zone = { kind: 'dark', x0: box.x0, x1: box.x1, top: box.top, bottom: box.bottom, baseY: box.baseY, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, lights: [] };
+  GLOW_DARKS.add(z);
   // (the rims are read with a stand-in light that covers everything, so every rim's landing is found; then one glowworm over each landing)
   const probe: Zone = { ...z, lights: [{ x: 0, y: 0, r: 1e9 }] };
   let id = (out.extras[GLOW_ID] as number | undefined) ?? 1;
@@ -321,7 +344,8 @@ function darkEnd(out: StageSink, x: number, y: number, lights: DarkLights | null
   const [a, b] = open.x <= x ? [open, { x, y, lights }] : [{ x, y, lights }, open];
   if (b.x - a.x < 100) return;
   const kind = open.lights ?? lights;
-  out.zones.push(kind === 'glow' ? glowZone(out, a, b) : fireflyZone(out, a.x, a.y, b.x, kind !== false));
+  if (kind === 'glow') layGlow(out, a, b);
+  else out.zones.push(fireflyZone(out, a.x, a.y, b.x, kind !== false));
 }
 
 // ───────────────────────────── the verdict: every gap lit 1 s ahead ─────────────────────────────
@@ -568,24 +592,44 @@ export class RimWatch {
    *  vine, dropped when he lands back on its piece or on higher ground past it (the lead's rulings, 11-25: going over means leaving the
    *  ground past the rim; a jump UP over the rim onto higher ground is no way into the dark below) */
   private over: RimCrossing | null = null;
-  constructor(readonly rims: readonly DarkRim[]) {}
+  /** a crossing counted in the air, waiting for where he comes down (R-165.598) */
+  private down: RimCrossing | null = null;
+  /** `lights`: the stage's dark lights; a crossing is lit if the light he actually comes down in is lit (R-165.598: middle Normal 30 of
+   *  3-1's draft came down on lower ground 98 px from an always-lit light, named "landing dark" by the rim's own drop landing) */
+  constructor(readonly rims: readonly DarkRim[], readonly lights: readonly Light[] = []) {}
+  /** where he came down: the earliest any light reaching (x, y) was lit, as the watch reads it at the crossing's own time, if earlier */
+  private landIn(c: RimCrossing, p: { x: number; y: number }, lit: (l: Light) => number | undefined) {
+    let best = c.litAt ?? Infinity;
+    for (const l of this.lights) {
+      if (Math.hypot(l.x - p.x, l.y - p.y) > l.r) continue;
+      const w = lightLitAt(l, c.t, lit);
+      if (w !== undefined && w < best) best = w;
+    }
+    if (best < (c.litAt ?? Infinity)) c.litAt = best;
+  }
   /** he was put somewhere (a rescue's put-back, a placement past a puzzle room): he left the piece by no way of his own, and a put-back
    *  is no going over: the watch starts again from where he is put (expert Normal 25 of c15's 3-1 x40, ENG-DARK box 22: a rescue took
    *  him from x 800 on 648-885 to 261 px under it, and the next frame counted the rim at x 648 gone over dark) */
   put(): void {
     this.onPiece = null;
     this.over = null;
+    this.down = null;
   }
   step(t: number, p: { x: number; y: number; grounded: boolean; climbing?: boolean }, lit: (l: Light) => number | undefined) {
+    // (a crossing counted in the air is judged, too, by the light over where he comes down; a grab on the way is no landing)
+    if (this.down) {
+      if (p.climbing) this.down = null;
+      else if (p.grounded) { this.landIn(this.down, p, lit); this.down = null; }
+    }
     if (this.over) {
       const o = this.over, rim = o.rim;
       if (p.climbing) { this.over = null; this.crossings.push({ ...o, climbed: true }); }
-      else if (!p.grounded && p.y > rim.piece.y + 4) { this.over = null; this.crossings.push(o); }
+      else if (!p.grounded && p.y > rim.piece.y + 4) { this.over = null; this.crossings.push(o); this.down = o; }
       else if (p.grounded) {
         this.over = null;
         const back = p.x >= rim.piece.x && p.x <= rim.piece.x + rim.piece.width && Math.abs(p.y - rim.piece.y) <= 4;
         const higher = p.y < rim.piece.y - 4 && (p.x - rim.x) * rim.dir > 0;
-        if (!back && !higher) this.crossings.push(o);
+        if (!back && !higher) { this.crossings.push(o); this.landIn(o, p, lit); }
       } else return;
     }
     // (on a rim's piece: he is there; standing past its end on the game's grace he is still on it: a grounded slide he turns back from
@@ -603,7 +647,7 @@ export class RimWatch {
     this.onPiece = null;
     const c: RimCrossing = { rim: r, t, litAt: r.light ? lightLitAt(r.light, t, lit) : undefined };
     if (p.climbing) this.crossings.push({ ...c, climbed: true });
-    else if (p.y > from.y + 4) this.crossings.push(c);
+    else if (p.y > from.y + 4) { this.crossings.push(c); if (p.grounded) this.landIn(c, p, lit); else this.down = c; }
     else this.over = c;
   }
 }

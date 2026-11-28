@@ -2337,7 +2337,6 @@ function buildPlan(config: LevelConfig, seed: number, plan: StagePlan, easy = fa
       flag();
     });
     beat('Twist: the dark', () => {
-      hint(x + 60, 'Too dark to see. Stand still and listen...');
       // (the first dark is flat, stones in it; what comes round it changes with the roll: spores, the stream, or vines)
       glowDark(R.r(1000, 1100), 0, { rocks: true });
       if (v.twist === 0) { sporeGap(); glowDark(R.r(1250, 1400), 1, { rocks: true }); sporeGap(true); }
@@ -2372,7 +2371,6 @@ function buildPlan(config: LevelConfig, seed: number, plan: StagePlan, easy = fa
       flag();
     });
     beat('Learn: stop and listen', () => {
-      hint(x + 20, 'Too dark to see the way. Stand still and listen...');
       if (v.learn === 0) {
         glowDark(R.r(1150, 1300), 1, { rocks: true });
         busy(1);

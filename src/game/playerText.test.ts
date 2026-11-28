@@ -169,6 +169,37 @@ for (const [save, recs] of [['old save', false], ['save with records', true]] as
 // (PLAYERTEXT_DUMP=1: print every failure in full, known or not)
 if (process.env.PLAYERTEXT_DUMP) for (const [k, f] of results) if (f.length) console.log(`\n## ${k}\n  ${f.join('\n  ')}`);
 
+// the dark zone's words (ENG-DARKW, R-165.597/.598's change; the story keeper's reference/story/lines-3-1.md on origin/t-story 3557af5c):
+// a dark zone whose lights sleep says 3.dark.fallback word for word, Tips knows it as the dark's first line (dotTips FIRST_OF, D50), and
+// the retired words are said nowhere: "Too dark to see. Stand still and listen..." (the zone line) and eng.glow.woke (RETIRE, no replacement)
+test("the dark zone's words: darkStill is the keeper's 3.dark.fallback word for word, and the retired zone and glow lines are gone", async () => {
+  const { ZONE_LINE, firstOf } = await import('./dotTips.ts');
+  assert.equal(ZONE_LINE.darkStill, 'Too dark? Stand still. The glowworms will wake.', '3.dark.fallback');
+  assert.equal(firstOf(ZONE_LINE.darkStill), 'dark', "Tips says it as the dark's first line");
+  assert.equal(firstOf('Too dark to see. Stand still and listen...'), undefined, 'the retired zone line is keyed nowhere');
+  const { readFileSync } = await import('node:fs');
+  const engine = readFileSync(new URL('./engine.ts', import.meta.url), 'utf8');
+  assert.ok(!engine.includes('The glowworms noticed you!'), 'eng.glow.woke retired (lines-3-1.md:66): the engine never says it');
+  assert.ok(!engine.includes('Stand still and listen'), 'no "listen" line in the engine');
+});
+
+// the hand-built 3-1 and 3-2's old "listen" hints (protoStage.ts) RETIRE with no replacement (the story keeper's lines-3-1.md on
+// origin/t-story 71d7c56b, :35 and :65: "listen" is false, the wake is seen, a muted phone must work; 3-1's lesson is 3-1.teach.still, 3-2's
+// is taught in 3-1). Every layout of both stages, both settings: no stage hint says "listen" about the dark; each keeps its other hints.
+test('the retired "listen" hints: the hand-built 3-1 and 3-2 say no "Stand still and listen" line, and keep their other hints', async () => {
+  const { generateAllLevels } = await import('./worldsData.ts');
+  const { buildProtoStage } = await import('./protoStage.ts');
+  for (const id of ['3-1', '3-2'] as const) for (const seed of [1, 2, 3]) for (const d of ['normal', 'easy'] as const) {
+    // (the hand-built plan itself, whatever stage table a test before this one readied)
+    const hints = buildProtoStage({ ...generateAllLevels().find((c) => c.id === id && !c.secret)!, unlocked: true }, seed, id, d === 'easy').proto.hints;
+    assert.ok(hints.length > 0, `${id} seed ${seed} ${d}: the stage keeps its other hints`);
+    for (const h of hints) for (const t of [h.text, h.pad, h.keys]) assert.ok(!/listen/i.test(t), `${id} seed ${seed} ${d}: a retired "listen" hint: ${t}`);
+  }
+  const { readFileSync } = await import('node:fs');
+  const proto = readFileSync(new URL('./protoStage.ts', import.meta.url), 'utf8');
+  assert.ok(!proto.includes('Stand still and listen'), 'no "listen" hint left in protoStage.ts');
+});
+
 test('player text: every known entry names a real check (a renamed list must not hide one)', () => {
   const missing = [...KNOWN].filter((k) => !results.has(k));
   assert.deepEqual(missing, [], `entries in playerText.known.json that match no check: delete them:\n  ${missing.join('\n  ')}`);
