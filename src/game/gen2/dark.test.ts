@@ -41,7 +41,7 @@ function mouthLights(st: { platforms: readonly Platform[]; zones?: readonly Zone
   return new Set(darkRims({ platforms: st.platforms, zones: [z] }).filter((r) => r.light && mouth.has(r.piece)).map((r) => r.light!));
 }
 
-test("the brick on a real World 3 row, EVERY roll (1-40, both settings): 3-1's drops lie in the dark; every light inside the dark sleeps, EXCEPT the landings you reach from outside it: the cave mouth is lit; and the verdicts hold: darkGaps, darkFlags, darkLandings", () => {
+test("the brick on a real World 3 row, EVERY roll (1-40, both settings): 3-1's drops lie in the dark; every light inside the dark sleeps, EXCEPT the landings you reach from outside it: the cave mouth is lit; and the verdicts hold: darkGaps, darkFlags, darkLandings", () => onDarkToy(() => {
   ready();
   for (let seed = 1; seed <= 40; seed++) for (const d of ['normal', 'easy'] as const) {
     setLayoutVariant(seed);
@@ -65,7 +65,7 @@ test("the brick on a real World 3 row, EVERY roll (1-40, both settings): 3-1's d
     assert.deepEqual(darkFlags(st), [], `seed ${seed} ${d}`);
     assert.deepEqual(darkLandings(st, d), [], `seed ${seed} ${d}`);
   }
-});
+}));
 
 test("the lay leaves every other stage as it was: a stage with no glowworm dark (World 1's, World 6's firefly dark) builds with no glowworm counter in its gen2 extras (lockall moved 37 stages' proto.gen2 when glowFlags wrote it everywhere)", () => {
   for (const id of ['1-1', '6-1']) for (const seed of [1, 2]) {
@@ -119,7 +119,7 @@ function deepDrop(drop: number, shift: (r: DarkRim) => number, floor: number | n
 }
 const named = (r: { x: number; y: number }) => `the rim at x ${r.x}, y ${Math.round(r.y)} `;
 
-test("ruling A: the glowworms' dark is the grotto's air: 3-1's first draft roll builds with its flags standing in it (the fireflies' dark keeps the rule)", () => {
+test("ruling A: the glowworms' dark is the grotto's air: 3-1's first draft roll builds with its flags standing in it (the fireflies' dark keeps the rule)", () => onDarkToy(() => {
   const st = built(1);
   const glow = (st.zones ?? []).filter((z) => z.kind === 'dark' && !keepsClear(z));
   assert.ok(glow.length, 'a glowworm dark');
@@ -128,7 +128,7 @@ test("ruling A: the glowworms' dark is the grotto's air: 3-1's first draft roll 
   // (the fireflies' dark, Worlds 6 and 8, keeps 'nothing stands inside')
   assert.equal(keepsClear({ kind: 'dark', lights: [{ x: 0, y: 0, r: 190 }] }), true);
   assert.equal(keepsClear({ kind: 'dark', lights: [{ x: 0, y: 0, r: 190, sleep: true, id: 1 }] }), false);
-});
+}));
 
 test("darkFlags: a flag in the glowworms' dark with no glow lit within 1 s of standing at it: RED (its glowworms taken away); the roll as laid: GREEN", () => {
   const st = built(1);
@@ -280,7 +280,7 @@ test("'every gap lit 1 s ahead' (litAhead): stood still until the landing woke a
   assert.equal(litAhead(crossings, 'easy').length, 1, 'the same wait is short of Easy\'s 1.6 s');
 });
 
-test("the cave mouth is lit (ruling (ii)): adult Easy roll 30 drops in from OUTSIDE the dark (x 175) onto a piece whose rim light is laid awake: darkLandings GREEN; that entry landing asleep: RED, the drop named", () => {
+test("the cave mouth is lit (ruling (ii)): adult Easy roll 30 drops in from OUTSIDE the dark (x 175) onto a piece whose rim light is laid awake: darkLandings GREEN; that entry landing asleep: RED, the drop named", () => onDarkToy(() => {
   const st = built(30, 'easy');
   assert.deepEqual(darkLandings(st, 'easy'), []);
   const zones: Zone[] = (st.zones ?? []).map((z) => {
@@ -290,7 +290,7 @@ test("the cave mouth is lit (ruling (ii)): adult Easy roll 30 drops in from OUTS
   });
   const red = darkLandings({ ...st, zones }, 'easy');
   assert.ok(red.some((m) => m.includes('the rim he left outside the dark: the rim at x 175, y 2190')), red.join('; ') || 'nothing named');
-});
+}));
 
 /** (ENG-DARK box 14) the hop rim's SHAPE: on Normal rolls 1-40 (1-10 until box 18: the going-down lay left no such rim in them), a hop rim in the dark whose step-off piece (the highest under a body's
  *  width out), moved by hand along so its back end lies 13 px behind his touchdown, is a sleeping rim no other light shows: the dark
@@ -380,7 +380,7 @@ test("RimWatch: a jump UP over a rim onto higher ground is no crossing (the lead
   assert.equal(down[0].t, 10 + 2 / 30, 'counted at the pass');
 });
 
-test("a wall rim's light hangs no deeper than a stop on the rim reaches (GLOW_REACH.down): a SHAPE toy, a deep drop on a real rim (deepDrop): its light hangs within the reach and a stop wakes it (darkGaps GREEN); its light hung over the landing as before, past the reach: RED", () => {
+test("a wall rim's light hangs no deeper than a stop on the rim reaches (GLOW_REACH.down): a SHAPE toy, a deep drop on a real rim (deepDrop): its light hangs within the reach and a stop wakes it (darkGaps GREEN); its light hung over the landing as before, past the reach: RED", () => onDarkToy(() => {
   // (Normal roll 21's wall-side rim at x 24 was the real row; on ENG-DOWNBOT's lay (merged, box 14) no roll 1-40 has a drop deeper than a
   //  stop's reach (probes/anchors.mts), so the toy is hand-built: roll 1's first sleeping drop rim, its landing piece moved to 560 px under it)
   // (560 px: past the stop's reach (GLOW_REACH.down + DARK_ZONE.lightUp), the light hung at the reach still reaching the landing)
@@ -394,7 +394,7 @@ test("a wall rim's light hangs no deeper than a stop on the rim reaches (GLOW_RE
   const zones: Zone[] = stage.zones.map((z) => ({ ...z, lights: z.lights!.map((l) => (l === rim.light ? deep : l)) }));
   const red = darkGaps({ ...stage, zones });
   assert.ok(red.some((m) => m.includes(`a sleeping light no stop wakes: ${named(rim)}`)), red.join('; ') || 'nothing named');
-});
+}));
 
 test("an edge BEHIND a dark-rim drop's landing is no edge he lands toward (the lead's ruling (i)): a SHAPE toy, a deep drop on a real rim whose landing piece ends 60 px behind his touchdown (BEHIND), out of that drop's light: darkLandings GREEN; that edge judged as one he lands toward: RED (the plant)", () => {
   // (ENG-DARK box 13: no real row decides the exemption (probes/behind.mts, rolls 1-12); the lead's ruling (box 14): a hand-built SHAPE
