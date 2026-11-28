@@ -1,11 +1,15 @@
-# ENG-THORN (R-165.604): box 5 (ENG-THORN-e), at the line 5:18 PM Sat 11/28 by `date`; head 3b1e4146a (src) = t-eng-thorn-d-fix b8b8c4256 + the hurt-line fix
-**EXACT NEXT STEP (at the line):** (1) the gates on the FROZEN head 3b1e4146a (chattr'd scratch tree), all started 5:16 PM, RUNNING: the
-3 suite shards, tsc + generalitycheck + the CI tool line (gates.yml:157, CI=1 FORCE_COLOR=1, pipefail) + tierBots, and the full lock
-(lockall --layouts 16, recorded on t-eng-w3 47b7953e, checked on the head). Wait for each; paste its counts line here. 0 fail wanted
-(chaseBots.test.ts:110 is the named # TODO; mixer/support.test.ts:27 the one named inherited red if it shows; anything else is traced
-alone on 47b7953e and 1d0dd578). (2) All green: FREEZE (a) = 3b1e4146a (this REPORT is reference only after it) -> '@parent'. (3) Land on
-the lead's relay (merge t-eng-w3's then-tip by hash, re-check, ff t-eng-w3, ls-remote equal). (4) (b) on a NEW branch from the frozen head
-(plan under Unresolved). Box 4's REPORT: `git show 1d0dd578:reference/qa-reports/ENG-THORN/REPORT.md`.
+# ENG-THORN (R-165.604): box 5 (ENG-THORN-e) LATE COUNTS, 6:40 PM Sat 11/28 by `date` (t-eng-thorn-wip-late only; t-eng-thorn-wip is ENG-THORN-f's)
+**(a) FROZEN = 3b1e4146a** (the lead, 11/28: the gate accepted on these counts). Every gate on 3b1e4146a, 0 fail each:
+- Suite shard 1/3: tests 1420, pass 1420, fail 0, todo 0, exit 0 (frozen tree). Shard 3/3: tests 1333, pass 1332, fail 0, todo 1, exit 0
+  (frozen). Shard 2/3 (re-run whole on an UNFROZEN tree at 3b1e4146a, the first run cut by the 60-min background cap): tests 1481, pass
+  1479, fail 0, todo 2 (w1Arc19.test.ts:191 R-165.312; w4RealReach.test.ts:26 OPEN 4-3), exit 0.
+- Named, not a code red: seedListChunk.test.ts:50 EPERM mkdtemp under src/game/gen2/proven on a chattr-frozen tree (red alike on frozen
+  47b7953e and 1d0dd578; 2/2 pass on the same src unfrozen, and in shard 2's re-run).
+- CI tool line (gates.yml:157, CI=1 FORCE_COLOR=1, pipefail): tests 355, pass 354, fail 0, todo 1 (chaseBots.test.ts:110), exit 0.
+  tierBots 9/9. Full lock vs t-eng-w3 47b7953e: 102/102 stages unchanged (3264 builds), exit 0. tsc 0. generalitycheck PASS (26/26).
+**Learned (late):** freezing with chattr on src/ breaks any test that makes a temp dir in the tree: freeze, then run the suite on an
+unfrozen copy at the same hash (or exempt the temp paths); and run each shard under the 2 h background cap, never 60 min.
+(Box 5 at the line, unchanged below.)
 ## Box 5 done-items
 1. **Merge by hash (step 3):** t-eng-w3 47b7953e (ls-remote first) into box 4's head 1d0dd578 = e94009cec (no file changed both sides:
    theirs dotTips/engine/dark/darkBots/darkHarness/playerText/protoStage/firsttimer, ours pipeline/tower/verdicts/w3/hurtBeds/protoArt/w1Pits).
