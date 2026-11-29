@@ -1,0 +1,41 @@
+not ok 911 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+  ---
+  duration_ms: 17757.131304
+  type: 'test'
+  location: 'src/game/mixer/support.test.ts:27:1'
+  failureType: 'testCodeFailure'
+  error: 'no seated island-earth stone in gen2 1-1 seeds 1-24'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (src/game/mixer/support.test.ts:42:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: every page is complete: an id, a chapter, words and moves for touch, pad and keyboard
+ok 912 - every page is complete: an id, a chapter, words and moves for touch, pad and keyboard
+  ---
+  duration_ms: 0.826978
+  type: 'test'
+  ...
+# Subtest: every lesson card the game can show opens a journal page
+ok 913 - every lesson card the game can show opens a journal page
+  ---
+  duration_ms: 0.123183
+  type: 'test'
+  ...
+# Subtest: every tip a page waits for is one the game really says
+ok 914 - every tip a page waits for is one the game really says
+  ---
+  duration_ms: 3459.250544
+  type: 'test'
+  ...
+# Subtest: a new player has only the basics; the game teaching something opens its page
+ok 915 - a new player has only the basics; the game teaching something opens its page
+  ---
+  duration_ms: 9.041547
+  type: 'test'
+  ...
+# Subtest: new pages are announced once, and an older save meeting the journal is not flooded
