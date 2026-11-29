@@ -25,9 +25,16 @@ PLANTS = [
      'const need = DARK_AHEAD[setting];', 'const need = 0 * DARK_AHEAD[setting];', 'stood still until the landing woke'),
     ('litAhead counts a landing never lit as lit', 'src/game/gen2/dark.ts',
      'const lead = c.litAt === undefined ? -Infinity : c.t - c.litAt;', 'const lead = c.litAt === undefined ? Infinity : c.t - c.litAt;', 'walked off a dark rim at once'),
+    # (ENG-FLAG-b, 11-28: re-anchored on the glow marker's keepsClear, which reads the KIND, Zone.glow; the plant is the same: every zone keeps clear)
     ("ruling A off: the glowworms' dark keeps 'nothing stands inside'", 'src/game/zones.ts',
-     "export const keepsClear = (z: Pick<Zone, 'kind' | 'lights'>) => !(z.kind === 'dark' && !!z.lights?.some((l) => l.sleep));",
-     "export const keepsClear = (z: Pick<Zone, 'kind' | 'lights'>) => z.kind !== '' as string;", 'ruling A'),
+     "export const keepsClear = (z: Pick<Zone, 'kind' | 'glow'>) => !(z.kind === 'dark' && z.glow);",
+     "export const keepsClear = (z: Pick<Zone, 'kind' | 'glow'>) => z.kind !== '' as string;", 'ruling A'),
+    # (ENG-FLAG-b, 11-28) the glow marker: dropped where the glowworm dark is laid, or keepsClear back on the old sleeping-light proxy
+    ("the glow marker dropped (glowZone lays its dark unmarked)", 'src/game/gen2/dark.ts',
+     "force: 0, offset: 0, lights: [], glow: true };", "force: 0, offset: 0, lights: [] };", 'the glow marker'),
+    ("the glow marker unread (keepsClear back on 'a sleeping light')", 'src/game/zones.ts',
+     "export const keepsClear = (z: Pick<Zone, 'kind' | 'glow'>) => !(z.kind === 'dark' && z.glow);",
+     "export const keepsClear = (z: Pick<Zone, 'kind' | 'glow'>) => !(z.kind === 'dark' && !!(z as Zone).lights?.some((l) => l.sleep));", 'the glow marker'),
     ("the lay hangs no glowworm by a dark flag (glowFlags off)", 'src/game/gen2/pipeline.ts',
      '  glowFlags(sink, flags);', '  void glowFlags;', 'the brick on a real World 3 row'),
     ("darkFlags asks nothing of a dark flag", 'src/game/gen2/dark.ts',

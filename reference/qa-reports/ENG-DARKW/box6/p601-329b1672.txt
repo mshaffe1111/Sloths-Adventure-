@@ -1,0 +1,14 @@
+real rolls with a borrowed light: 0 of 80
+TOY seed 1 rim 1099,927 d1 drop 608 sh 0 floor null clear false: rim x 1099 y 927 dir 1: took 1112,1445 (99 px) over 1153,1347 (188 px) | gaps: 1
+TOY seed 1 rim 1099,927 d1 drop 608 sh 0 floor 400 clear false: rim x 1099 y 927 dir 1: took 1112,1445 (99 px) over 1153,1347 (188 px) | gaps: 1
+TOY seed 1 rim 1099,927 d1 drop 608 sh -60 floor null clear false: rim x 1099 y 927 dir 1: took 1112,1445 (92 px) over 1133,1347 (188 px) | gaps: 1
+TOY seed 1 rim 1099,927 d1 drop 608 sh -60 floor 400 clear false: rim x 1099 y 927 dir 1: took 1112,1445 (92 px) over 1133,1347 (188 px) | gaps: 1
+TOY seed 1 rim 1099,927 d1 drop 608 sh 60 floor null clear false: rim x 1099 y 927 dir 1: took 1112,1445 (99 px) over 1153,1347 (188 px) | gaps: 1
+TOY seed 1 rim 1099,927 d1 drop 608 sh 60 floor 400 clear false: rim x 1099 y 927 dir 1: took 1112,1445 (99 px) over 1153,1347 (188 px) | gaps: 1
+TOY seed 1 rim 350,1586 d-1 drop 400 sh 60 floor null clear true: rim x 577 y 1586 dir 1: took 674,2027 (60 px) over 630,1896 (90 px) | gaps: 1
+TOY seed 1 rim 350,1586 d-1 drop 400 sh 60 floor 400 clear true: rim x 577 y 1586 dir 1: took 674,2027 (60 px) over 630,1896 (90 px) | gaps: 1
+TOY seed 1 rim 350,1586 d-1 drop 608 sh 60 floor null clear true: rim x 577 y 1586 dir 1: took 620,2104 (91 px) over 630,2006 (188 px) 674,2311 (125 px) 776,2311 (187 px) | gaps: 1
+TOY seed 1 rim 350,1586 d-1 drop 608 sh 60 floor 400 clear true: rim x 577 y 1586 dir 1: took 620,2104 (91 px) over 630,2006 (188 px) 674,2311 (125 px) 776,2311 (187 px) | gaps: 1
+TOY seed 1 rim 577,1586 d1 drop 400 sh 0 floor null clear true: rim x 577 y 1586 dir 1: took 566,2027 (77 px) over 631,1896 (90 px) | gaps: 1
+TOY seed 1 rim 577,1586 d1 drop 400 sh 0 floor 400 clear true: rim x 577 y 1586 dir 1: took 566,2027 (77 px) over 631,1896 (90 px) | gaps: 1
+toy shapes with a borrowed light: 2703

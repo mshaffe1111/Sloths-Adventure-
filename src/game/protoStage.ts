@@ -1894,7 +1894,7 @@ function buildPlan(config: LevelConfig, seed: number, plan: StagePlan, easy = fa
     go(seg, true);
     // a glowworm every 450 px or so along the flat too, so once they wake the whole way is lit
     for (let gx = zx0 + 450; gx < x - 150; gx += 450) if (!lights.some((l) => Math.abs(l.x - gx) < 220)) glow(gx);
-    GZ.push({ kind: 'dark', x0: zx0, x1: x - 40, top: G - 700, bottom: G + 260, baseY: G, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, lights });
+    GZ.push({ kind: 'dark', x0: zx0, x1: x - 40, top: G - 700, bottom: G + 260, baseY: G, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, lights, glow: true });
     // out of the dark before anything else (a flag never stands in it)
     run(220);
     if (opts.ferns) for (const sx of stops) bush(sx - BUSH_W.grotto / 2, 'grotto');
@@ -2152,7 +2152,7 @@ function buildPlan(config: LevelConfig, seed: number, plan: StagePlan, easy = fa
   const roomDark = (x0: number, x1: number, at: Array<[number, number]>) =>
     GZ.push({
       kind: 'dark', x0: Math.round(x0), x1: Math.round(x1), top: G - 760, bottom: G + 260, baseY: G, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0,
-      lights: at.map(([lx, ly]) => ({ x: Math.round(lx), y: Math.round(ly), r: 260, sleep: true, id: glowN++ })),
+      lights: at.map(([lx, ly]) => ({ x: Math.round(lx), y: Math.round(ly), r: 260, sleep: true, id: glowN++ })), glow: true,
     });
   /**
    * 3-2's glowing mushroom (the kit's carried light): a dark hollow the glowworms do not reach, and a bank too high to jump. The room shows
