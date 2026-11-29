@@ -139,3 +139,5 @@ weatherDrift). Twice on 11-28 a comment broke hurtFloor.test (ENG-THORN-d box 4;
 Also every test that ROLLS a toy through pipeline.ts by a harness (darkHarness, lureHarness, rootHarness: darkBots, dark, w3Lure,
 lureBots...) joins every D168 set that touches pipeline.ts or its clock (11-28: R-165.615's clock moved darkBots.test:323's plant roll;
 the import-sized set missed it). And a plant pinned to a roll must find that roll BY PROPERTY (D151), never by seed.
+Long test files (dark.test, darkBots, the CI tool line, seed lists) run as tracked background tasks with a timeout of 90 minutes or more:
+the tool's 30-minute default kills them with NO counts (11-28: boxes t and u lost dark.test + darkBots twice). Two at a time on 4 CPUs at most.
