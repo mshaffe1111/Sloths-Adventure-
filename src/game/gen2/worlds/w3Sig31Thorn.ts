@@ -11,8 +11,7 @@
  * drop (160-180 px, soft: 200 or less, 3-1.md :8) onto the last shelf c. The gap is PLAIN for now, as the test's and the combine's (the
  * lead's ruling 11-28, D40: a `hurt` place in a world with no hurtFloor throws the whole roll); `hurt: true` goes on it in the commit
  * that merges R-165.604 (a)'s landed hash, its thorn bed lit bright-rimmed once woken (3-1.md :35), Easy its moss.
- * The roll's tempo scales each dy (pipeline.ts `dy *= T.rise`): a roll can BUILD a drop past TOWER.see 300: R-165.612's (an unscaled
- * dyPx band, the engine lane), named in boxt, never coded around (level.md rule 26).
+ * The drops are dyPx bands (R-165.612, landed t-eng-w3 c020ffa31): laid exactly as asked, never scaled by the roll's tempo.
  * Art: World 1's ground chunk in its World 3 tint (style moss_stone; inventory w3.json 'landing/platforms solid moss_stone', in game,
  * 0.48 Pokey tall of his 89.1 px), as 3-1's other ground bricks. Declared widest 230 + 96 + 240 + 48 + 14 + 220 + 48 (Easy's pads) =
  * 896 px, inside the tower's bar (w3.ts W3_TOWER_WIDEST, 1026 of the 1140 storey); every piece 200 px+ (the bar's 120 floor). The whole
@@ -34,8 +33,8 @@ export const w3SigThornDrop31: SectionTemplate = {
   pieces: [
     { key: 'a', shape: 'bank', style: 'moss_stone', w: [210, 230], place: { kind: 'start' } },
     // (the gap under this jump is the thorn shelf's place: plain until R-165.604 (a) lands, then `hurt: true`)
-    { key: 'b', shape: 'bank', style: 'moss_stone', w: [220, 240], place: { kind: 'jump', after: 'a', dy: [180, 200], gapPx: [88, 96] }, landing: true },
-    { key: 'c', shape: 'bank', style: 'moss_stone', w: [200, 220], place: { kind: 'jump', after: 'b', dy: [160, 180], gapPx: [8, 14] }, landing: true },
+    { key: 'b', shape: 'bank', style: 'moss_stone', w: [220, 240], place: { kind: 'jump', after: 'a', dyPx: [180, 200], gapPx: [88, 96] }, landing: true },
+    { key: 'c', shape: 'bank', style: 'moss_stone', w: [200, 220], place: { kind: 'jump', after: 'b', dyPx: [160, 180], gapPx: [8, 14] }, landing: true },
   ],
   entry: { piece: 'a', kind: 'ground' },
   exit: { piece: 'c', kind: 'ground' },

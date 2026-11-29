@@ -7,8 +7,7 @@
  * ... the long way down under the stars". This brick is the LONG one: a stone lip, ONE long walk-off drop past the glowworm curtains (the
  * dark's glowworms over its landing, gen2/dark.ts glowZone), onto a wide stone shelf. The design's 300-400 px is past the down tower's
  * sight (tower.ts TOWER.see 300: "the most a way DOWN may drop him before the landing"; rule 3, the engine's rule beats the table), so
- * it asks the longest drop in sight, 270-290 px. The roll's tempo scales that dy (pipeline.ts `dy *= T.rise`), so a roll can BUILD it
- * past 300: that is R-165.612's (an unscaled dyPx band, the engine lane), named in boxs/REPORT.md, not coded around (level.md rule 26).
+ * it asks the longest drop in sight, 270-290 px. The drops are dyPx bands (R-165.612, landed t-eng-w3 c020ffa31): laid exactly as asked, never scaled by the roll's tempo.
  * The landing 240 px+ wide (3-1.md :8: a walk-off lands 106-173 px past the rim; + Pokey + margin). Art: World 1's ground chunk in its
  * World 3 tint (style moss_stone; inventory w3.json 'landing/platforms solid moss_stone', in game, 0.48 Pokey tall of his 89.1 px),
  * as 3-1's other ground bricks. Declared widest 220 + 14 + 260 + 48 (Easy's pad) = 542 px, inside the tower's bar (w3.ts
@@ -30,7 +29,7 @@ export const w3SigCurtainDrop31: SectionTemplate = {
   maxPerStage: 1,
   pieces: [
     { key: 'a', shape: 'bank', style: 'moss_stone', w: [200, 220], place: { kind: 'start' } },
-    { key: 'b', shape: 'bank', style: 'moss_stone', w: [240, 260], place: { kind: 'jump', after: 'a', dy: [270, 290], gapPx: [8, 14] }, landing: true },
+    { key: 'b', shape: 'bank', style: 'moss_stone', w: [240, 260], place: { kind: 'jump', after: 'a', dyPx: [270, 290], gapPx: [8, 14] }, landing: true },
   ],
   entry: { piece: 'a', kind: 'ground' },
   exit: { piece: 'b', kind: 'ground' },

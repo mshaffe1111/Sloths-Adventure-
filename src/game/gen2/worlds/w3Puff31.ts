@@ -38,8 +38,8 @@ export const w3PuffShelves31: SectionTemplate = {
   maxPerStage: 1,
   pieces: [
     { key: 'a', shape: 'branch', w: [200, 220], place: { kind: 'start' } },
-    { key: 'b', shape: 'branch', w: [260, 280], place: { kind: 'jump', after: 'a', dy: [230, 250], gapPx: [10, 20] }, landing: true },
-    { key: 'c', shape: 'branch', w: [240, 260], place: { kind: 'jump', after: 'b', dy: [230, 250], gapPx: [10, 20] }, landing: true },
+    { key: 'b', shape: 'branch', w: [260, 280], place: { kind: 'jump', after: 'a', dyPx: [230, 250], gapPx: [10, 20] }, landing: true },
+    { key: 'c', shape: 'branch', w: [240, 260], place: { kind: 'jump', after: 'b', dyPx: [230, 250], gapPx: [10, 20] }, landing: true },
   ],
   entry: { piece: 'a', kind: 'ledge' },
   exit: { piece: 'c', kind: 'ledge' },

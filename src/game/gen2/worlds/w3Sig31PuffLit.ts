@@ -10,8 +10,7 @@
  * PUFF, 6.4 s, warn 1.0, active 2.2) covers b's near 70% (span [0, 0.7], as the combine's: a landing inside the patch takes the puff's
  * clocked light, gen2/dark.ts), the far 30% clear for the walk out. The drop is 240 px or more because the cloud's box rises 220 px over
  * its bank (zones.ts SPORE_BOX): the rim he waits at stands above the cloud, never in it. Then a soft walk-off (100-120 px) off b's clear
- * far end onto c. The roll's tempo scales each dy (pipeline.ts `dy *= T.rise`): a built drop past TOWER.see 300 is R-165.612's (an
- * unscaled dyPx band, the engine lane), named in boxt, never coded around (level.md rule 26).
+ * far end onto c. The drops are dyPx bands (R-165.612, landed t-eng-w3 c020ffa31): laid exactly as asked, never scaled by the roll's tempo.
  * Art: World 1's ground chunk in its World 3 tint (style moss_stone; inventory w3.json 'landing/platforms solid moss_stone', in game,
  * 0.48 Pokey tall of his 89.1 px), as 3-1's other ground bricks. Declared widest 220 + 14 + 280 + 48 + 14 + 220 + 48 (Easy's pads) =
  * 844 px, inside the tower's bar (w3.ts W3_TOWER_WIDEST, 1026 of the 1140 storey); every piece 200 px+ (the bar's 120 floor). The whole
@@ -35,8 +34,8 @@ export const w3SigPuffDrop31: SectionTemplate = {
   maxPerStage: 1,
   pieces: [
     { key: 'a', shape: 'bank', style: 'moss_stone', w: [200, 220], place: { kind: 'start' } },
-    { key: 'b', shape: 'bank', style: 'moss_stone', w: [260, 280], place: { kind: 'jump', after: 'a', dy: [240, 260], gapPx: [8, 14] }, landing: true },
-    { key: 'c', shape: 'bank', style: 'moss_stone', w: [200, 220], place: { kind: 'jump', after: 'b', dy: [100, 120], gapPx: [8, 14] }, landing: true },
+    { key: 'b', shape: 'bank', style: 'moss_stone', w: [260, 280], place: { kind: 'jump', after: 'a', dyPx: [240, 260], gapPx: [8, 14] }, landing: true },
+    { key: 'c', shape: 'bank', style: 'moss_stone', w: [200, 220], place: { kind: 'jump', after: 'b', dyPx: [100, 120], gapPx: [8, 14] }, landing: true },
   ],
   entry: { piece: 'a', kind: 'ground' },
   exit: { piece: 'c', kind: 'ground' },

@@ -8,7 +8,7 @@
  * then a LEVEL jump across a dark gap between two curtains (88-96 px, the gap beat 4 taught: w3ThornGaps31's band) onto the far shelf.
  * Down, then across (the thorn drop is across-and-down, then down). The gap is PLAIN (moss below, no thorns: the signature is patience,
  * and R-165.604 (a)'s beds are the test's and combine's). Every drop asked under the down tower's sight (tower.ts TOWER.see 300); the
- * roll's tempo scales dy (pipeline.ts `dy *= T.rise`): R-165.612's, never coded around (level.md rule 26). Landings 200 px+ (3-1.md :8).
+ * drops are dyPx bands (R-165.612, landed t-eng-w3 c020ffa31): laid exactly as asked, never scaled by the roll's tempo. Landings 200 px+ (3-1.md :8).
  * Art: World 1's ground chunk in its World 3 tint (style moss_stone; inventory w3.json 'landing/platforms solid moss_stone', in game,
  * 0.48 Pokey tall of his 89.1 px), as 3-1's other ground bricks. (The hanging roots themselves are dressing, w1-roots-hang-*, not this
  * brick's pieces.) Declared widest 210 + 14 + 268 + 96 + 288 (Easy's pads) = 876 px, inside the tower's bar (w3.ts W3_TOWER_WIDEST,
@@ -30,7 +30,7 @@ export const w3SigRootGap31: SectionTemplate = {
   maxPerStage: 1,
   pieces: [
     { key: 'a', shape: 'bank', style: 'moss_stone', w: [190, 210], place: { kind: 'start' } },
-    { key: 'b', shape: 'bank', style: 'moss_stone', w: [200, 220], place: { kind: 'jump', after: 'a', dy: [200, 220], gapPx: [8, 14] }, landing: true },
+    { key: 'b', shape: 'bank', style: 'moss_stone', w: [200, 220], place: { kind: 'jump', after: 'a', dyPx: [200, 220], gapPx: [8, 14] }, landing: true },
     { key: 'c', shape: 'bank', style: 'moss_stone', w: [220, 240], place: { kind: 'jump', after: 'b', dy: [0, 0], gapPx: [88, 96] }, landing: true },
   ],
   entry: { piece: 'a', kind: 'ground' },

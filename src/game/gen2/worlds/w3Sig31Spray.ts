@@ -8,8 +8,7 @@
  * OUT over a gap (48-64 px: out through the falling water, clear of the wall) and DOWN (230-250 px) onto a wide shelf. Small then big
  * with a jump out (the puff drop is big then small; the pool drop two walk-offs). No water is laid: water hurts Pokey, so a spray needs
  * its painted art and its zone first (CLAUDE.md polish rule; D40: the spray waits, this brick's shape does not). Every drop asked under
- * the down tower's sight (tower.ts TOWER.see 300); the roll's tempo scales dy (pipeline.ts `dy *= T.rise`): R-165.612's, never coded
- * around (level.md rule 26). Art: World 1's ground chunk in its World 3 tint (style moss_stone; inventory w3.json 'landing/platforms
+ * the down tower's sight (tower.ts TOWER.see 300); the drops are dyPx bands (R-165.612, landed t-eng-w3 c020ffa31): laid exactly as asked, never scaled by the roll's tempo. Art: World 1's ground chunk in its World 3 tint (style moss_stone; inventory w3.json 'landing/platforms
  * solid moss_stone', in game, 0.48 Pokey tall of his 89.1 px), as 3-1's other ground bricks. Declared widest 200 + 14 + 208 + 64 + 328
  * (Easy's pads) = 814 px, inside the tower's bar (w3.ts W3_TOWER_WIDEST, 1026 of the 1140 storey); every piece 140 px+ (the bar's 120
  * floor). The whole run dark (darkEnds 'glow', 3-1.md :17-18). In 3-1's pool only (`feel` 3-1, `own`). No stage, seed or x lives here.
@@ -29,8 +28,8 @@ export const w3SigSprayDrop31: SectionTemplate = {
   maxPerStage: 1,
   pieces: [
     { key: 'a', shape: 'bank', style: 'moss_stone', w: [180, 200], place: { kind: 'start' } },
-    { key: 'b', shape: 'bank', style: 'moss_stone', w: [140, 160], place: { kind: 'jump', after: 'a', dy: [100, 120], gapPx: [8, 14] }, landing: true },
-    { key: 'c', shape: 'bank', style: 'moss_stone', w: [260, 280], place: { kind: 'jump', after: 'b', dy: [230, 250], gapPx: [48, 64] }, landing: true },
+    { key: 'b', shape: 'bank', style: 'moss_stone', w: [140, 160], place: { kind: 'jump', after: 'a', dyPx: [100, 120], gapPx: [8, 14] }, landing: true },
+    { key: 'c', shape: 'bank', style: 'moss_stone', w: [260, 280], place: { kind: 'jump', after: 'b', dyPx: [230, 250], gapPx: [48, 64] }, landing: true },
   ],
   entry: { piece: 'a', kind: 'ground' },
   exit: { piece: 'c', kind: 'ground' },

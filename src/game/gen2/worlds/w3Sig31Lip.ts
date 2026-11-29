@@ -7,8 +7,7 @@
  * 3-1 brick has: a soft drop (190-200 px, inside the design's 200 px soft drop, 3-1.md :11) onto a shelf, then a short hop UP (44-56 px,
  * the size of 3-1's own up-steps, w3.ts :498/:528) across a 56-72 px dark gap onto a lip, then the LONG fall off the lip (250-270 px).
  * Down, up, long down: the only signature brick that climbs before it falls (the seven only fall or go level). Every drop asked under
- * the down tower's sight (tower.ts TOWER.see 300); the roll's tempo scales dy (pipeline.ts `dy *= T.rise`): R-165.612's, never coded
- * around (level.md rule 26). Shelves 180 px+ under every rim (3-1.md :11: 117 + Pokey + margin).
+ * the down tower's sight (tower.ts TOWER.see 300); the drops are dyPx bands (R-165.612, landed t-eng-w3 c020ffa31): laid exactly as asked, never scaled by the roll's tempo. Shelves 180 px+ under every rim (3-1.md :11: 117 + Pokey + margin).
  * Art: World 1's ground chunk in its World 3 tint (style moss_stone; inventory w3.json 'landing/platforms solid moss_stone', in game,
  * 0.48 Pokey tall of his 89.1 px), as 3-1's other ground bricks; named for its SHAPE (a lip), not for art it does not wear (R-165.619
  * tracks the dressing). Declared widest 170 + 14 + 238 + 72 + 208 + 14 + 268 (Easy's pads on the three landings) = 984 px, inside the
@@ -32,9 +31,9 @@ export const w3SigLipFall31: SectionTemplate = {
   maxPerStage: 1,
   pieces: [
     { key: 'a', shape: 'bank', style: 'moss_stone', w: [150, 170], place: { kind: 'start' } },
-    { key: 'b', shape: 'bank', style: 'moss_stone', w: [180, 190], place: { kind: 'jump', after: 'a', dy: [190, 200], gapPx: [8, 14] }, landing: true },
-    { key: 'c', shape: 'bank', style: 'moss_stone', w: [140, 160], place: { kind: 'jump', after: 'b', dy: [-56, -44], gapPx: [56, 72] }, landing: true },
-    { key: 'd', shape: 'bank', style: 'moss_stone', w: [200, 220], place: { kind: 'jump', after: 'c', dy: [250, 270], gapPx: [8, 14] }, landing: true },
+    { key: 'b', shape: 'bank', style: 'moss_stone', w: [180, 190], place: { kind: 'jump', after: 'a', dyPx: [190, 200], gapPx: [8, 14] }, landing: true },
+    { key: 'c', shape: 'bank', style: 'moss_stone', w: [140, 160], place: { kind: 'jump', after: 'b', dyPx: [-56, -44], gapPx: [56, 72] }, landing: true },
+    { key: 'd', shape: 'bank', style: 'moss_stone', w: [200, 220], place: { kind: 'jump', after: 'c', dyPx: [250, 270], gapPx: [8, 14] }, landing: true },
   ],
   entry: { piece: 'a', kind: 'ground' },
   exit: { piece: 'd', kind: 'ground' },

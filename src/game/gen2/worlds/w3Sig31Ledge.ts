@@ -7,7 +7,7 @@
  * 3-1 brick has: two WALK-OFF steps down (60-80 px each, no jump: he just walks off, the patience of the signature), then the WIDEST
  * dark gap of 3-1's signature (104-120 px, past the 88-96 the thorn and root bricks ask) as a leap DOWN 160-180 px onto the far shelf.
  * Walk, walk, leap: every other signature brick is laid by jumps only. Every drop asked under the down tower's sight (tower.ts
- * TOWER.see 300); the roll's tempo scales dy (pipeline.ts `dy *= T.rise`): R-165.612's, never coded around (level.md rule 26). The
+ * TOWER.see 300); the drops are dyPx bands (R-165.612, landed t-eng-w3 c020ffa31): laid exactly as asked, never scaled by the roll's tempo. The
  * leap's far shelf 220 px+ (3-1.md :11: 117 + Pokey + margin under a rim). The gap is PLAIN (moss below, no thorns).
  * Art: World 1's ground chunk in its World 3 tint (style moss_stone; inventory w3.json 'landing/platforms solid moss_stone', in game,
  * 0.48 Pokey tall of his 89.1 px), as 3-1's other ground bricks; named for its SHAPE (a ledge), not for art it does not wear (R-165.619
@@ -32,7 +32,7 @@ export const w3SigLedgeLeap31: SectionTemplate = {
     { key: 'a', shape: 'bank', style: 'moss_stone', w: [170, 190], place: { kind: 'start' } },
     { key: 'b', shape: 'bank', style: 'moss_stone', w: [170, 190], place: { kind: 'walk', after: 'a', dy: [60, 80] } },
     { key: 'c', shape: 'bank', style: 'moss_stone', w: [170, 190], place: { kind: 'walk', after: 'b', dy: [60, 80] } },
-    { key: 'd', shape: 'bank', style: 'moss_stone', w: [220, 240], place: { kind: 'jump', after: 'c', dy: [160, 180], gapPx: [104, 120] }, landing: true },
+    { key: 'd', shape: 'bank', style: 'moss_stone', w: [220, 240], place: { kind: 'jump', after: 'c', dyPx: [160, 180], gapPx: [104, 120] }, landing: true },
   ],
   entry: { piece: 'a', kind: 'ground' },
   exit: { piece: 'd', kind: 'ground' },

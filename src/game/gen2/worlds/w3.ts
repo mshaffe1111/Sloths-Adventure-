@@ -441,9 +441,9 @@ export const w3ShaftDrops31: SectionTemplate = {
   maxPerStage: 1,
   pieces: [
     { key: 'a', shape: 'bank', style: 'moss_stone', w: [180, 190], place: { kind: 'start' } },
-    { key: 'b', shape: 'bank', style: 'moss_stone', w: [180, 186], place: { kind: 'jump', after: 'a', dy: [160, 180], gapPx: [8, 14] }, landing: true },
+    { key: 'b', shape: 'bank', style: 'moss_stone', w: [180, 186], place: { kind: 'jump', after: 'a', dyPx: [160, 180], gapPx: [8, 14] }, landing: true },
     { key: 'c', shape: 'bank', style: 'moss_stone', w: [180, 186], place: { kind: 'jump', after: 'b', dy: [0, 0], gapPx: [88, 96] }, landing: true },
-    { key: 'd', shape: 'bank', style: 'moss_stone', w: [180, 190], place: { kind: 'jump', after: 'c', dy: [230, 250], gapPx: [8, 14] }, landing: true },
+    { key: 'd', shape: 'bank', style: 'moss_stone', w: [180, 190], place: { kind: 'jump', after: 'c', dyPx: [230, 250], gapPx: [8, 14] }, landing: true },
   ],
   entry: { piece: 'a', kind: 'ground' },
   exit: { piece: 'd', kind: 'ground' },
