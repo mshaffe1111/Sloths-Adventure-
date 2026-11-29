@@ -1,0 +1,6 @@
+ENG-THORN-f landing counts on 03b7c2f39 (= 2a6e93209 + c020ffa31), stopped at 7:56 PM Sat 11/28 by the lead's STOP
+d168e (261 files) at stop: ok 344 ✖ 0 
+citools4 at stop: # tests 355 # pass 354 # fail 0 # todo 1 EXIT 0  ok-lines 354 not-ok 1
+lockc020 at stop: -10  lock: wrote 3264 builds of 102 stages EXIT 0 
+lockmerged4 at stop: -10  lock: wrote 3264 builds of 102 stages EXIT 0 
+lock: 03b7c2f39 == c020ffa31 BYTE-IDENTICAL (3264 builds of 102 stages each)
