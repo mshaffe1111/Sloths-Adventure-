@@ -1,5 +1,47 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box u, KIT-W3a-u; written 7:13 PM Sat 11-28 ET by `date`, at the line)
+Head: t-kit-w3a = the commit after 258f2b93c (this note; pushed, ls-remote = HEAD). b4476d144 = the merge of t-eng-w3 4c7712a9d (R-165.601 + .597) BY HASH, made and pushed at 6:49 PM ET by
+KIT-W3a-t past its line (the lead's 6:50 PM message saying so reached me at 7:02 PM); my own merge e8ee1bae2 was tree-identical (git diff 0 lines), so my
+commits sit on b4476d144. tsc exit 0 (boxu/tsc.txt); generalitycheck PASS (26 literals, 26 known).
+1 DARK SET on b4476d144's src: darkHarness 0 pass / 1 fail (boxu/darkHarness-b4476.txt): darkHarness.test.ts:31's real-draft roll
+ throws at pipeline.ts:4957 'no seed of 24 builds cleanly' (n13 signature pool short = R-165.615, ENGINE; not a pin, not my test).
+ dark.test + darkBots RUNNING at the line in the main checkout (tracked). Their counts and the trace of
+ each red (its assert, its expected value: fixture pin, the draft, or a real fault) go to the lead and to t-kit-w3a-late ONLY.
+2 DARK COVERAGE, a kit test with its plant: src/game/gen2/worlds/w3Dark31.test.ts (real row, buildStage, seeds 1-8 x both): ONE dark
+ zone; the descent (MOUTH 600 px under the top piece, box l's measure, down to the last landing above the grotto floor) 100% in its y
+ band, every piece there inside its x band; the floor = the shrine's lit pocket (3-1.md :32), not counted. On b4476d144's src (0f8fd82c4):
+ `# tests 2 # pass 2 # fail 0`, `DARK31 counts: 16/16 rolls on the bar`, `DARK31 PLANT counts: 4/4 caught` (shaft w/o darkEnds: 2 zones,
+ 95%) (boxu/w3Dark31.txt). Re-run on the glow merge: RUNNING at the line (boxu/w3Dark31-glow.txt; late counts to t-kit-w3a-late).
+3 R3 WORDS: playerText + teachTips `# tests 84 # pass 84 # fail 0` (boxu/words.txt). Every approved line of lines-3-1.md (t-story
+ 3557af5c :15-24) checked in src by grep -F of its text: 9/10 in the data word for word (.still, .drop as moved 11-28, .puff, .dot.sky,
+ .mission, .page, .clue, glowworms .tip and .lore); 3-1.way the KNOWN GAP (waits on a stage-1 slot in wayside.ts). THE LEAD RULED:
+ the keeper's RETIRE rows (dotLinesData.ts:186 float.dark, :187 hint.3-1.open, :188 hint.3-1.spores, dotTips.ts:38) RETIRE AT SHIP.
+4 R4 ART: probe/art31.mts (boxu/art31.txt): the real row lays solid/branch x696, solid/log x28, solid/moss_stone x72, bouncy/moss_stone
+ x16 (seeds 1-2 x both). W3 kit rows (w3.ts:13, w3.webp): w3#branch 0.61 Pokey, w3#bank 1.5, w3#mossStrip 0.52 (tiled: no verdict),
+ w3#boulder and w3#stump 0.82 (in scale); w3#perch 4.11 OUT (not seen laid by style). Scale gate inventory.test `# tests 10 # pass 10
+ # fail 0`, `out of scale: 228 rows (W1 file 50); Pokey 89.1 units`. NOT CHECKED: the glowworm / cap / puff props by row; thorn/moss
+ beds wait on 604 (a)/(b).
+5 READY-31.md (reference/qa-reports/KIT-W3a/READY-31.md): R1-R7 rows; 3-1 NOT READY (R1 waits on R-165.615, .609, .617, .612; R2 on
+ 604 (a)/(b); R5-R6 on R1). R1 re-rolled on the glow merge (6 below).
+6 THE GLOW MARKER (the lead's order): 68bd86b2 merged BY HASH in a worktree -> 331ecdabf (tsc 0, generality PASS), then my docs + test
+ -> 659de76f8 = t-kit-w3a. R1 on 331ecdabf (probe/r1n.mts SEEDS=1..8; boxu/r1n-glow.txt): `R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS ONLY, 16 refused on something else, 0 threw; 0/16 lay every asked beat`; FAMILIES: signature pool short 16/16 (R-165.615), FLAGS 16/16, '#soft laid hurt' on T 16/16 (R-165.609), S content 'g' laid untyped/climb/bounce/floating 2/16 each (the swell's extra slots); beats 13/14 every roll (n9 'Pb1<' laid 'Pb<', 'Pb_<' on 7, 'Pb^<' on 8: the tempo digit dropped). FLAGS by roll: Normal 1 each, every printed one 'none before the hard node n11 (within 2400 px)' = the n11 residue (R-165.617); Easy 2 on 6 of 8 rolls: the SECOND Easy flag's kind NOT traced in box u.
+ (a) thorn beds: no landed hash arrived in the box.
+NEXT, in order: 1. read t-kit-w3a-late (box t's and box u's late counts: dark.test, darkBots, w3Dark31 on the glow merge); trace
+ each red (assert + expected value). 1b. R1's SECOND Easy flag (Easy 2 on 6 of 8 rolls): its kind from boxu/r1n-glow.txt, engine or kit. 2. when the lead sends (a)'s landed hash: merge BY HASH;
+ add `hurt: true` to w3-31-thorn-gaps' gaps in the SAME commit with a test that they are hurt places; re-roll R1 (probe/r1n.mts,
+ SEEDS=1..8, full counts) and send the table; re-run w3Dark31 on it. 3. the props' inventory rows (R4's open part).
+POLISH CHECK: NO stills: every roll still refuses (engine families), nothing accepted to shoot (rule 29). Nothing judged.
+LEARNED: (1) re-read `git ls-remote` of the branch right before a merge, not only at START: box t pushed the same merge a minute
+ before mine; a tree-identical diff (0 lines) made it a rebase, not a fight. (2b) run long gates in a worktree: the glow merge and R1 ran
+ there while the dark set kept its own tree. (2) R3 is a count of LINES, not test totals: playerText green held while 3 retired
+ rows still sit in the data (grep -F every approved line, and every RETIRE row, by its text).
+LESSONS APPLIED: D15 (the plant proves the measure), D19 (buildStage: the game's lay), D40 (no thorn work before (a) lands), D151 (no
+ list rebuilt), D153 (every result here carries its counts line), D171 (bots: R6 cites ENG-DARKW's x40 on 4c7712a9d; my own x40 waits on
+ a clean roll), level.md 22 (no rule or test changed), 23, 29.
+METHOD UPDATE (two-hour-level.md §3 R3, for the lead): R3's tool = playerText + teachTips AND a grep -F of every approved and every
+ RETIRE row of the lines file in src (the test held the new lines, not the old ones' removal).
+
 ## EXACT NEXT STEP (box t, KIT-W3a-t; written 6:45 PM Sat 11-28 ET by `date`, at the line)
 Head: t-kit-w3a = the commit after c21d2c287 (this note; pushed, ls-remote = HEAD). Commits: 0288a6496 merge t-eng-w3 9c01b3cc BY HASH (tsc 0, boxt/tsc.txt);
 05533834a my two SIGNATURE bricks + toy + the combine's span back to [0, 0.7]; c21d2c287 merge t-kit-w3a-puff 0ba7ae97 BY HASH (clean).
