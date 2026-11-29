@@ -1,5 +1,11 @@
 # KIT-W3a box v (KIT-W3a-v): three MORE signature falling bricks for 3-1, on t-kit-w3a-sig2 (cut from t-kit-w3a b4476d144, which holds 9db6aad4e)
 
+## UPDATE (written 7:14 PM Sat 11-28 ET by `TZ=America/New_York date`): the lead's FYI, merged
+t-eng-w3 68bd86b2068b6b1decda9b6dbc45890cf1bd5286 (ENG-FLAG-c, the glow marker; = origin/t-eng-w3 by rev-parse) merged BY HASH into
+t-kit-w3a-sig2 as a6b939a78 (clean, no conflict); tsc 0 (tsc-merge.txt). The real row re-rolled on a6b939a78 + ENG-TIME's clock (scratch,
+4fa6ac735 + ac8bbefb0, never committed): r1n-merge-fix.txt and sig-merge-fix.txt, counts to the lead and t-kit-w3a-sig2-late if past
+the line. The counts below are from 2ddefae5a (before the marker).
+
 ## EXACT NEXT STEP (written 7:12 PM Sat 11-28 ET by `TZ=America/New_York date`, at the line)
 Head: t-kit-w3a-sig2 = the commit carrying this note (hash in the message to the lead; ls-remote = HEAD). KIT-W3a-u merges it into t-kit-w3a BY HASH.
 1. THE BAR ('S pool short' 0 on the real row with ENG-TIME's clock, scratch tree only): **NOT MET: 2/16 rolls, 3 lines, both seed 6**
