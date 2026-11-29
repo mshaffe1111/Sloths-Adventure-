@@ -134,8 +134,8 @@ test("box v's signature bricks declare their widest roll inside the down tower's
     assert.ok(declaredWidest(t) <= bar, `${t.id} declares ${declaredWidest(t)} px, past the ${bar} px bar`);
     for (const pc of t.pieces) assert.ok((Array.isArray(pc.w) ? pc.w[0] : pc.w) >= 120, `${t.id}: ${pc.key} under 120 px`);
   }
-  // (a shape: each step's asked drop band and gap band, in order; no two of the seven signature bricks alike)
-  const shape = (t: SectionTemplate) => JSON.stringify(t.pieces.map((p) => (p.place.kind === 'jump' ? [p.place.dy, p.place.gapPx] : 'start')));
+  // (a shape: each step's asked drop band (dy, or its dyPx twin) and gap band, in order; no two of the seven signature bricks alike)
+  const shape = (t: SectionTemplate) => JSON.stringify(t.pieces.map((p) => (p.place.kind === 'jump' ? [p.place.dy ?? p.place.dyPx, p.place.gapPx] : 'start')));
   const all = [...MINE, ...W3_31_SIG_THORN, ...W3_31_SIG_PUFF, ...W3_31_SIG_CURTAIN, ...W3_31_SIG_POOL];
   assert.equal(new Set(all.map(shape)).size, all.length, 'two signature bricks share a shape');
 });

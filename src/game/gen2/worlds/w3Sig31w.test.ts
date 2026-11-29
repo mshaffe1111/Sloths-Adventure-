@@ -71,8 +71,8 @@ const piecesOf = (st: Built, s: { x0?: number; x1?: number; template: string }, 
   const t = MINE.find((q) => q.id === s.template)!, n = t.pieces.length;
   const band = (k: number) => { const w = t.pieces[k].w; return Array.isArray(w) ? w : [w, w]; };
   const pad = (k: number) => (d === 'easy' && t.pieces[k].landing ? EASY_LANDING : 0);
-  // (a step may rise only by its declared up band, times 1.5 for the roll's tempo: the lip's hop up)
-  const up = (k: number) => { const pl = t.pieces[k].place as { dy?: [number, number] }; return pl.dy && pl.dy[0] < 0 ? -pl.dy[0] * 1.5 : 0; };
+  // (a step may rise only by its declared up band (the lip's hop up): a dyPx band is laid exactly (R-165.612), a dy band times 1.5 for the roll's tempo)
+  const up = (k: number) => { const pl = t.pieces[k].place as { dy?: [number, number]; dyPx?: [number, number] }; const b = pl.dyPx ?? pl.dy; return b && b[0] < 0 ? -b[0] * (pl.dyPx ? 1 : 1.5) : 0; };
   const fits = (p: Plat, k: number) => p.width >= band(k)[0] + pad(k) - 2 && p.width <= band(k)[1] + pad(k) + 2;
   const ps = st.platforms.filter((p) => p.style === 'moss_stone' && p.x >= s.x0! - 1 && p.x + p.width <= s.x1! + 1).sort((a, b) => Number(a.id) - Number(b.id));
   const runs: Plat[][] = [];
@@ -140,7 +140,7 @@ test("box w's signature bricks declare their widest roll inside the down tower's
     for (const pc of t.pieces) assert.ok((Array.isArray(pc.w) ? pc.w[0] : pc.w) >= 120, `${t.id}: ${pc.key} under 120 px`);
   }
   // (a shape: each step's kind, asked drop band and gap band, in order; no two of the nine signature bricks alike)
-  const shape = (t: SectionTemplate) => JSON.stringify(t.pieces.map((p) => { const pl = p.place as { kind: string; dy?: unknown; gapPx?: unknown }; return [pl.kind, pl.dy ?? null, pl.gapPx ?? null]; }));
+  const shape = (t: SectionTemplate) => JSON.stringify(t.pieces.map((p) => { const pl = p.place as { kind: string; dy?: unknown; dyPx?: unknown; gapPx?: unknown }; return [pl.kind, pl.dy ?? pl.dyPx ?? null, pl.gapPx ?? null]; }));
   const all = [...MINE, ...SEVEN];
   assert.equal(all.length, 9, `nine signature bricks, not ${all.length}`);
   assert.equal(new Set(all.map(shape)).size, all.length, 'two signature bricks share a shape');

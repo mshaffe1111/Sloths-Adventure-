@@ -6,7 +6,7 @@
  *   - the twist node holds w3-31-puff-shelves; no '@puff' or '#dark' refusal on it; two spore zones on its shelves, each its shelf's
  *     clocked light in the glowworms' dark (gen2/dark.ts glowZone), each patch off the rim he waits at (PUFF_SPAN_31);
  *   - its declared widest roll inside the down tower's bar (w3.ts W3_TOWER_WIDEST of the 1140 storey, Easy's pads counted);
- *   - PLANT: W3_31_PUFF dropped from the pool -> the twist's '#dark@puff' is refused 'no section in the pool lays @puff' (the real row's
+ *   - PLANT: every spore brick (box y: W3_31_PUFF, the combine's, the signature puff's) dropped from the pool -> the twist's '#dark@puff' is refused 'no section in the pool lays @puff' (the real row's
  *     16/16 family before this brick, boxn/, boxo/).
  */
 import '../../headlessDom.ts';
@@ -28,7 +28,7 @@ const CODE = 'A Tg1:#soft Xf1> R Wf1>:#dark@puff R Sf1_< E';
 const SEEDS = [1, 2];
 const BOTH = ['normal', 'easy'] as const;
 
-/** 3-1's real kit with the toy code as its one graph (the brief 3-1's, its deal the toy code's); `plant` drops the puff bricks */
+/** 3-1's real kit with the toy code as its one graph (the brief 3-1's, its deal the toy code's); `plant` drops every spore brick */
 function toyKit(plant = false): WorldKit {
   const k = LISTED[STAGE_31].kit(), G = k.manifest.graphs!;
   const deal: Partial<Record<ContentType, number>> = {};
@@ -36,7 +36,9 @@ function toyKit(plant = false): WorldKit {
     const ty = t.content ? TYPE_OF_LETTER[t.content] : undefined;
     if (ty) deal[ty] = (deal[ty] ?? 0) + 1;
   }
-  const drop = new Set(plant ? W3_31_PUFF.map((t) => t.id) : []);
+  // (box y, on the lead's order: the pool also holds the combine's and the signature puff's spore zones, so the plant drops EVERY section
+  //  that lays one, read from the pool itself, not a list: the '@puff' ask must find none)
+  const drop = new Set(plant ? k.manifest.sections.filter((t) => (t.zones ?? []).some((z) => z.kind === 'spore')).map((t) => t.id) : []);
   return { ...k, manifest: { ...k.manifest, sections: k.manifest.sections.filter((t) => !drop.has(t.id)), graphs: { ...G, list: [{ ...G.list[0], code: CODE }], briefs: { [STAGE_31]: { ...G.briefs[STAGE_31], deal } } } } };
 }
 const config = () => generateAllLevels().find((c) => c.id === STAGE_31 && !c.secret)!;
