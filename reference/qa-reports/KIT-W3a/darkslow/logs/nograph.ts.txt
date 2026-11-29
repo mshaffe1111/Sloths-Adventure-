@@ -1,0 +1,15 @@
+import '../src/game/headlessDom.ts';
+import { readied, readyDraft } from '../tools/engine/draft.ts';
+if (readied !== '3-1') readyDraft('3-1');
+const H = await import('../src/game/gen2/darkHarness.ts');
+const { generateAllLevels } = await import('../src/game/worldsData.ts');
+const { generateStage, setLayoutVariant } = await import('../src/game/stageGenerator.ts');
+const { LISTED } = await import('../src/game/gen2/listed.ts');
+const real = LISTED['3-1'];
+// SCRATCH: the toy as darkHarness lays it, but with the graph list and briefs dropped (the eng tip's w3World has none)
+const toyNoGraph = { ...real, kit: () => { const k = H.darkKit(); return { ...k, manifest: { ...k.manifest, graphs: undefined } }; } };
+const b = (seed: number) => { setLayoutVariant(seed); try { return generateStage({ ...generateAllLevels().find((c) => c.id === '3-1' && !c.secret)!, unlocked: true }, 'normal'); } finally { setLayoutVariant(null); } };
+for (const seed of [1, 2]) {
+  LISTED['3-1'] = toyNoGraph as any; const t = Date.now();
+  try { const st: any = b(seed); console.log(`toy-nograph seed ${seed}: ${((Date.now() - t) / 1000).toFixed(1)} s, platforms ${st.platforms?.length}`); } finally { LISTED['3-1'] = real; }
+}
