@@ -218,3 +218,9 @@ members' bases, so members read stale core docs. EVERY packet now carries one li
 A lander box's done-item is the landing. When its own gates are green past its line, it may do that ONE push: ls-remote t-eng-w3; if it
 moved, merge the new tip by hash and re-run tsc + the files either side changed; fast-forward; ls-remote equal; hash + totals to the lead.
 Nothing else past the line (no new fix, no new gate set): that goes to a successor.
+
+## One landing at a time: the lead keeps the LANDING QUEUE (11-28, four landers raced t-eng-w3)
+When more than one frozen head waits to land on the same line, the lead writes the queue in STATE (1, 2, 3...). Each lander freezes, sends
+its hash and HOLDS the push until the lead's 'your turn' with the tip; then it merges the tip by hash, re-checks only the files changed on
+BOTH sides and their tests (scoped), fast-forwards and reports. Racing landers re-run whole gate sets each time the tip moves (11-28:
+ENG-THORN-f re-ran 261 files three times).
