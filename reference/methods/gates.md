@@ -129,3 +129,9 @@ Every gate in the table, in order. Run the full unit suite in the background (it
 
 - The suite (CI #85, 11-25): shards with run_in_background AND timeout 7200000, on a tree frozen except src/game/gen2/proven; a shard stopped by a time limit is not a result.
 - Test runs on FULL trees (ENG-PLANT-CI-l, 11-25): the CI tool line and the suite read reference/ files; a sparse tree gives false reds. Sparse trees for castBots runs only.
+
+## D168 sets miss tests that read source as TEXT (11-28, LANDER-609 and ENG-THORN-d)
+A D168 set sized by imports misses the tests that grep engine files as text: hurtFloor.test.ts (the general-by-data grep: no engine line
+names what a floor IS; a doc comment saying 'thorn' turns it red) and the generality-style scans. Every engine landing adds
+`src/game/hurtFloor.test.ts` (and any test whose name says 'general' or that reads a .ts file with readFileSync) to its D168 set.
+Twice on 11-28 a comment broke it (ENG-THORN-d box 4; R-165.609's fix at verdicts.ts:135).
