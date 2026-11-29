@@ -1,0 +1,10 @@
+f726e9cdc LANDER-609: verdicts.ts:135 fallHazard's comment names the floor by its data, not its art (hurtFloor.test.ts:332 'no engine line says what the floor IS': 1 thorn line born in dddefedb -> 0); comment only, no code or test changed
+not ok 660 - R-165.312: raw seed 1 keeps the roost boa on its roost (flag placer) # TODO R-165.312: the flag placer, an engine job after release 1
+# tests 1319
+# suites 0
+# pass 1318
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 1
+exit 0

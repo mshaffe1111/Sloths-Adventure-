@@ -1,10 +1,12 @@
 # LANDER-609: land R-165.609 (a soft dip in a soft-pit world reads soft). Branch t-eng-609-land. Opus 5.5 xhigh
 
-## EXACT NEXT STEP (written at the box line, Sat 11/28 7:22 PM ET)
-NOT FROZEN: tsc, generality, the toy/verdict tests and the lock are green on f726e9cd; STILL RUNNING past the line on f726e9cd:
-the suite's 3 shards (0 fail so far) and the CI rolled line (tools tests, then tipwalk, registrycheck, tierBots, buildcheck).
-NEXT: their counts go to t-eng-609-land-late; when every one is 0 fail (R-165.576 the one named red), FREEZE = f726e9cd -> '@parent';
-then, on the lead's word: ls-remote t-eng-w3 (68bd86b2 or merge the new tip by hash), fast-forward, ls-remote equal.
+## EXACT NEXT STEP (late counts, Sat 11/28 7:47 PM ET; on t-eng-609-land-late)
+FROZEN: f726e9cd (code), every gate 0 fail. HOLDING the landing push until the lead's 'your turn' (the lead's landing order: the
+thorn beds, then this, then the flag fallback, then the time model). At the turn: ls-remote t-eng-w3, merge that tip by hash into
+this branch, re-check the files changed on BOTH sides and their tests (scoped), fast-forward t-eng-w3, ls-remote equal, '@parent'.
+Done ahead on c020ffa3 (the tip after dyPx landed, local only, to be redone on the tip at the turn): merge 7004f61b, pipeline.ts on
+both sides in separate hunks, auto-merged; tsc 0; generality PASS 26/26; softDip+verdicts+dyPx+hurtFloor+towerMend+judgedTable
+tests 77 pass 77 fail 0 (landing-recheck-7004f61b.txt).
 
 ## What is on the branch
 - 876dff04: t-eng-flag-609-late b6869e45 (code dddefedb) + t-eng-w3 68bd86b2 (the glow marker landing) merged BY HASH; no file
@@ -24,7 +26,12 @@ then, on the lead's word: ls-remote t-eng-w3 (68bd86b2 or merge the new tip by h
 - Lock, 16 layouts x both settings: the tip 68bd86b2 --out (3264 builds of 102 stages, exit 0); f726e9cd --check it: '102/102
   stages unchanged', exit 0. Cross-check of the two files: 3264 keys each, 0 only on one side (lockall skips a missing key, D153),
   0 builds differ. Every shipped stage byte-identical (World 1's hurt pits did not move): no castBots needed (D170).
-- Suite (3 shards) and the CI rolled line: RUNNING at the line; counts to t-eng-609-land-late.
+- Suite, 3 shards on an unfrozen copy at f726e9cd: 1/3 tests 1497 pass 1496 fail 0 todo 1; 2/3 tests 1422 pass 1421 fail 0 todo 1;
+  3/3 tests 1319 pass 1318 fail 0 todo 1. Total 4238 / 4235 / 0 fail / 3 known todos (the boulder wall check x2, R-165.312), all
+  exit 0 (suite-i-f726e9cd.txt). R-165.576 (mixer/support.test.ts:27) is not in the suite's glob, so it is not among these counts.
+- CI rolled line (gates.yml, CI=1 FORCE_COLOR=1, pipefail) on f726e9cd: tools tests 355 / 354 / 0 fail / 1 todo (chaseBots ENG-B4);
+  tipwalk PASS; registrycheck PASS (14 stages); tierBots 9 / 9 / 0; buildcheck PASS (p95 <= 150 ms); every step exit 0
+  (ci-rolled-f726e9cd.txt).
 
 ## Polish check
 No stills: the change is what a verdict reads plus one comment; the lock shows no drawn or laid byte moved on any of the 102 stages.

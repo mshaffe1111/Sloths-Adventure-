@@ -1,0 +1,10 @@
+f726e9cdc LANDER-609: verdicts.ts:135 fallHazard's comment names the floor by its data, not its art (hurtFloor.test.ts:332 'no engine line says what the floor IS': 1 thorn line born in dddefedb -> 0); comment only, no code or test changed
+not ok 1350 - 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded # TODO the engine's wall check has no bottom, so a boulder on a ledge is a wall on the floor below it, and walking there pushes it: the pool's log is never reached (the boulder fixer)
+# tests 1497
+# suites 0
+# pass 1496
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 1
+exit 0

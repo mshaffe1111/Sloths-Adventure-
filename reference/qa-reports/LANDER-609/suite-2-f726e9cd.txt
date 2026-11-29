@@ -1,0 +1,9 @@
+f726e9cdc LANDER-609: verdicts.ts:135 fallHazard's comment names the floor by its data, not its art (hurtFloor.test.ts:332 'no engine line says what the floor IS': 1 thorn line born in dddefedb -> 0); comment only, no code or test changed
+# tests 1422
+# suites 0
+# pass 1421
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 1
+exit 0
