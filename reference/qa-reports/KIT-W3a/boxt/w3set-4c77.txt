@@ -1,0 +1,282 @@
+TAP version 13
+# Subtest: the toy's twist node holds the puff shelves, and its '\#dark@puff' is laid (no refusal on it)
+ok 1 - the toy's twist node holds the puff shelves, and its '\#dark@puff' is laid (no refusal on it)
+  ---
+  duration_ms: 497041.506027
+  type: 'test'
+  ...
+# Subtest: each puff shelf carries its spore zone, the shelf is lit by the puff (a clocked light), and the patch is off the rim he waits at
+not ok 2 - each puff shelf carries its spore zone, the shelf is lit by the puff (a clocked light), and the patch is off the rim he waits at
+  ---
+  duration_ms: 1.360691
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Puff31.test.ts:64:1'
+  failureType: 'testCodeFailure'
+  error: 'normal 1: the rim over the puff at 258-454 stands above its cloud (rim y undefined, cloud top 2379)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Puff31.test.ts:78:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: the puff shelves declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 3 - the puff shelves declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.270875
+  type: 'test'
+  ...
+# Subtest: PLANTED: the puff bricks dropped from 3-1's pool -> the twist's '\#dark@puff' is refused by name
+not ok 4 - PLANTED: the puff bricks dropped from 3-1's pool -> the twist's '\#dark@puff' is refused by name
+  ---
+  duration_ms: 90204.45587
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Puff31.test.ts:108:1'
+  failureType: 'testCodeFailure'
+  error: `normal: no '@puff' refusal with the bricks dropped: node code: V11 at token 5: 2 of 3 content nodes are 'f' (cap 1) | node code: V11 at token 5: 'f' on two neighbouring content nodes | ask: node n2 "Tg1<": hazard #soft: laid hurt | ask: node n5 "Wf1^>": hazard #dark@puff: no spore zone in its span (laid dark)`
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Puff31.test.ts:111:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 3-1.md names its node string (the test's source)
+ok 5 - 3-1.md names its node string (the test's source)
+  ---
+  duration_ms: 0.605257
+  type: 'test'
+  ...
+# Subtest: 3-1's draft row lays its kit's graph, and that graph is 3-1.md's string word for word, with 3-1's brief
+ok 6 - 3-1's draft row lays its kit's graph, and that graph is 3-1.md's string word for word, with 3-1's brief
+  ---
+  duration_ms: 0.840166
+  type: 'test'
+  ...
+# Subtest: every roll of the real row records the design string as its plan: the same 14 beats in order, job and content as asked
+ok 7 - every roll of the real row records the design string as its plan: the same 14 beats in order, job and content as asked
+  ---
+  duration_ms: 152400.19746
+  type: 'test'
+  ...
+# Subtest: 3-1's teach node holds one section, the still teach brick, and the pool never runs short on it
+ok 8 - 3-1's teach node holds one section, the still teach brick, and the pool never runs short on it
+  ---
+  duration_ms: 151429.153971
+  type: 'test'
+  ...
+# Subtest: 3-1's test and combine nodes each hold their own ground brick, and neither runs short
+ok 9 - 3-1's test and combine nodes each hold their own ground brick, and neither runs short
+  ---
+  duration_ms: 150417.031111
+  type: 'test'
+  ...
+# Subtest: 3-1's combine node lays its own spore puff, and the puff lights its last landing
+ok 10 - 3-1's combine node lays its own spore puff, and the puff lights its last landing
+  ---
+  duration_ms: 148655.797961
+  type: 'test'
+  ...
+# Subtest: the toy's signature node holds both of box s's falling bricks, and no refusal names either
+not ok 11 - the toy's signature node holds both of box s's falling bricks, and no refusal names either
+  ---
+  duration_ms: 55404.614005
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:70:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    w3-31-sig-curtain-drop: 2 runs of 2 consecutive stepping-down moss_stone pieces in its span 789-1248 (of 7)
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    piecesOf (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:66:10)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:78:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+not ok 12 - each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 0.434189
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:84:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    w3-31-sig-curtain-drop: 2 runs of 2 consecutive stepping-down moss_stone pieces in its span 789-1248 (of 7)
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    piecesOf (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:66:10)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:89:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 13 - box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.378204
+  type: 'test'
+  ...
+# Subtest: PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature's ground slots read 'no g section in the pool'
+not ok 14 - PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature's ground slots read 'no g section in the pool'
+  ---
+  duration_ms: 49735.44398
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:124:1'
+  failureType: 'testCodeFailure'
+  error: "normal: no 'no g section in the pool' at the signature: pool short at slot 9 (n7 signature: no section for the job left) | pool short at slot 10 (n7 signature: asks 'g' (ground): no g section left (3 in the pool, 3 laid already)) | pool short at slot 11 (n7 signature: asks 'g' (ground): no g section left (3 in the pool, 3 laid already)) | pool short at slot 12 (n7 signature: asks 'g' (ground): no g section left (3 in the pool, 3 laid already))"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:130:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# BUILT normal 1 w3-31-sig-puff-drop: 976-1186 y3257 | 704-966 y3596 | 488-691 y3738; drops 339, 142
+# BUILT normal 1 w3-31-sig-thorn-drop: 442-658 y4085 | 750-982 y4340 | 991-1202 y4554; drops 255, 214
+# BUILT easy 1 w3-31-sig-puff-drop: 24-234 y3538 | 244-554 y3877 | 567-818 y4019; drops 339, 142
+# BUILT easy 1 w3-31-sig-thorn-drop: 1040-1256 y4366 | 668-948 y4621 | 400-659 y4835; drops 255, 214
+# BUILT normal 2 w3-31-sig-puff-drop: 631-845 y4458 | 356-620 y4713 | 137-344 y4825; drops 255, 112
+# BUILT normal 2 w3-31-sig-thorn-drop: 91-307 y5172 | 402-637 y5368 | 646-865 y5537; drops 196, 169
+# BUILT easy 2 w3-31-sig-puff-drop: 130-344 y4739 | 355-667 y4994 | 679-934 y5106; drops 255, 112
+# BUILT easy 2 w3-31-sig-thorn-drop: 764-980 y5453 | 386-669 y5649 | 110-377 y5818; drops 196, 169
+# PLANT normal 1: signature slots short 11 with box t's two, 13 without
+# PLANT easy 1: signature slots short 22 with box t's two, 26 without
+# PUFF normal 1: b 704-966 y3596; spore 783-966; clocked in it none
+# PUFF easy 1: b 244-554 y3877; spore 244-461; clocked in it none
+# PUFF normal 2: b 356-620 y4713; spore 435-620; clocked in it none
+# PUFF easy 2: b 355-667 y4994; spore 355-573; clocked in it 366,2356 464,4904
+# Subtest: the toy's signature node holds both of box t's falling bricks, and no refusal names either
+ok 15 - the toy's signature node holds both of box t's falling bricks, and no refusal names either
+  ---
+  duration_ms: 244253.793776
+  type: 'test'
+  ...
+# Subtest: each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+not ok 16 - each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 5.092754
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:90:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    past the tower's sight 300: normal 1: w3-31-sig-puff-drop drop 1 built 339 px; easy 1: w3-31-sig-puff-drop drop 1 built 339 px
+    + actual - expected
+    
+    + [
+    +   'normal 1: w3-31-sig-puff-drop drop 1 built 339 px',
+    +   'easy 1: w3-31-sig-puff-drop drop 1 built 339 px'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'normal 1: w3-31-sig-puff-drop drop 1 built 339 px'
+    1: 'easy 1: w3-31-sig-puff-drop drop 1 built 339 px'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:104:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: box t's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 17 - box t's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.343171
+  type: 'test'
+  ...
+# Subtest: PLANTED: box t's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes 2 slots MORE short than with them
+ok 18 - PLANTED: box t's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes 2 slots MORE short than with them
+  ---
+  duration_ms: 102390.686152
+  type: 'test'
+  ...
+# Subtest: the puff brick's lit shelf b carries its spore zone, and a CLOCKED light sits inside it (the drop is made on the puff's light)
+not ok 19 - the puff brick's lit shelf b carries its spore zone, and a CLOCKED light sits inside it (the drop is made on the puff's light)
+  ---
+  duration_ms: 3.802405
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:143:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the puff brick's landing not lit by its puff: normal 1: spore 1, clocked lights in it 0; easy 1: spore 1, clocked lights in it 0; normal 2: spore 1, clocked lights in it 0
+    + actual - expected
+    
+    + [
+    +   'normal 1: spore 1, clocked lights in it 0',
+    +   'easy 1: spore 1, clocked lights in it 0',
+    +   'normal 2: spore 1, clocked lights in it 0'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'normal 1: spore 1, clocked lights in it 0'
+    1: 'easy 1: spore 1, clocked lights in it 0'
+    2: 'normal 2: spore 1, clocked lights in it 0'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:156:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 12
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1644219.380255
+exit 1
