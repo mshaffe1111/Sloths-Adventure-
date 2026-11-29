@@ -6,7 +6,8 @@
 import '../headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DARK_SECTIONS, DRAFT, darkKit, onDarkToy, toy } from './darkHarness.ts';
+import { DARK_SECTIONS, DRAFT, darkKit, onDarkToy, toy, toyGuard } from './darkHarness.ts';
+import { kitLib31 } from './worlds/w3.ts';
 import { LISTED } from './listed.ts';
 import { generateAllLevels } from '../worldsData.ts';
 import { generateStage, setLayoutVariant } from '../stageGenerator.ts';
@@ -34,4 +35,19 @@ test("the dark's toy row rolls what 3-1's draft rolls on the landing base (rolls
   }
   await assert.rejects(onDarkToy(() => { throw new Error('planted'); }), /planted/);
   assert.equal(LISTED[DRAFT], real, 'the real row is back after a throw');
+});
+
+// (KIT-W3a-y, TAIL-DARKSLOW's find: the toy kept 3-1's graph over its frozen pool and its rolls never finished on the kit head)
+test("the dark's toy freezes graphs too: none, so a toy roll builds in seconds on a kit with a graph; PLANT: a graph kept is refused by name", async () => {
+  const withGraph = kitLib31();
+  assert.ok((withGraph.manifest.graphs?.list ?? []).length > 0, "the plant's kit (3-1's row kit, kitLib31) carries a graph");
+  assert.equal(darkKit().manifest.graphs, undefined, 'the toy carries no graph');
+  // (PLANT: the toy with 3-1's graph kept: the guard refuses it before any roll, never a hang)
+  const planted = { ...withGraph, manifest: { ...withGraph.manifest, sections: [...DARK_SECTIONS], tips: {} } };
+  assert.throws(() => toyGuard(planted), /dark toy: the frozen pool carries a graph it was never built to fill \(w3-31-arc\)/);
+  const t0 = Date.now();
+  const got = await onDarkToy(() => roll(1, 'normal'));
+  const s = (Date.now() - t0) / 1000;
+  console.log(`DARKTOY counts: toy roll 1 normal built in ${s.toFixed(1)} s, ${JSON.parse(got).p.length} platforms (engine tip 6.0 s; 240 s+ with the graph)`);
+  assert.ok(s < 60, `a toy roll builds in seconds: ${s.toFixed(1)} s`);
 });

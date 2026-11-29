@@ -1,0 +1,19 @@
+Sat Nov 28 19:48:57 EST 2026
+TAP version 13
+# DARKTOY counts: toy roll 1 normal built in 10.0 s, 202 platforms (engine tip 6.0 s; 240 s+ with the graph)
+# Subtest: the dark's toy freezes graphs too: none, so a toy roll builds in seconds on a kit with a graph; PLANT: a graph kept is refused by name
+ok 1 - the dark's toy freezes graphs too: none, so a toy roll builds in seconds on a kit with a graph; PLANT: a graph kept is refused by name
+  ---
+  duration_ms: 10022.247589
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11140.067134
+exit 0

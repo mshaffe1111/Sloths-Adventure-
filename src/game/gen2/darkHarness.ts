@@ -18,10 +18,19 @@ if (readied !== DRAFT) readyDraft(DRAFT);
 /** the frozen pool: World 3's sections on dcccd1641, in its order (w3.ts w3Manifest) */
 export const DARK_SECTIONS = [...W3_DOWN, ...W3_LEVEL];
 const real: ListedStage = LISTED[DRAFT];
-/** the toy's kit: the real kit's emitters and everything else, its manifest's pool and tips frozen */
+/** the guard (KIT-W3a-y, the lead's order on TAIL-DARKSLOW's find, t-darkslow 12156bb1d): a frozen toy pool must carry no graph. On the
+ *  kit head 3-1's row kit is 'w3-31' (w3.ts kitLib31), which adds 3-1's graph and brief (ARC_31, BRIEF_31 dealExact); kept over the frozen
+ *  11 sections they ask nodes the pool was never built to fill, and every toy roll spins in the reroll loop (240 s+ unfinished, vs 7.6 s
+ *  with the graph dropped). The guard names it at once, never a hang. */
+export function toyGuard(k: WorldKit): WorldKit {
+  const g = k.manifest.graphs?.list ?? [];
+  if (g.length) throw new Error(`dark toy: the frozen pool carries a graph it was never built to fill (${g.map((x) => x.id).join(', ')})`);
+  return k;
+}
+/** the toy's kit: the real kit's emitters and everything else, its manifest's pool, tips and graphs frozen as on dcccd1641 (no graphs) */
 export const darkKit = (): WorldKit => {
   const k = real.kit();
-  return { ...k, manifest: { ...k.manifest, sections: [...DARK_SECTIONS], tips: {} } };
+  return toyGuard({ ...k, manifest: { ...k.manifest, sections: [...DARK_SECTIONS], tips: {}, graphs: undefined } });
 };
 export const toy: ListedStage = { ...real, kit: darkKit };
 /** fn played on the toy row; the real draft row back after (a throw too) */
