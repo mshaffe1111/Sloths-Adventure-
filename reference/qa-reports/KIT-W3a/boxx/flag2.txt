@@ -1,0 +1,5 @@
+FLAG2 easy 1: gen2.errors flags 2, validateStage flags 0; flagMiss ["flags: none before the hard node n11, 12720 px along the way (within 2400 px)"]
+   gen2.errors: flags: none before the hard node n11, 12417 px along the way (within 2400 px)
+   gen2.errors: flags: none before the hard node n11, 12720 px along the way (within 2400 px)
+FLAG2 easy 2: gen2.errors flags 1, validateStage flags 0; flagMiss []
+   gen2.errors: flags: none before the hard node n11, 15259 px along the way (within 2400 px)

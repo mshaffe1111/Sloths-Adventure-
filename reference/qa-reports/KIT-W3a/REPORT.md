@@ -1,5 +1,45 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box x, KIT-W3a-x; written 7:34 PM Sat 11-28 ET by `date`, at the line)
+Head: t-kit-w3a = the commit after 3af4c9866 (this note; pushed, ls-remote = HEAD). 3af4c9866 = the merge of t-kit-w3a-sig2
+2ddefae5a BY HASH (not its tip 3f400e120); its message names the trailer error (2ddefae5a's Claude-Session is ENG-TIME's). tsc exit 0
+(boxx/tsc.txt, boxx/tsc2.txt after the probe edits); generalitycheck 26 literals, 26 known, PASS (boxx/generality.txt).
+1 R1 ON THE SIG2 MERGE (boxx/r1n-sig2.txt, the OLD comparator): `R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS
+ ONLY, 16 refused on something else, 0 threw; 0/16 lay every asked beat`. FAMILIES: FLAGS 16/16; '#soft laid hurt' 16/16 (R-165.609);
+ signature pool short 14/16 (R-165.615; 16/16 before sig2: v's bricks fill 2 rolls without the clock); S content 'g' laid climb 4/16,
+ untyped/bounce/floating mixes 2/16 x5. S's LAID count per roll (probe/slots.mts): NOT RUN in this box.
+2 n9 TRACED (probe/n9.mts, boxx/n9.txt: 15 per-roll lines, NO counts line: the 10-min cap cut Easy 8): NOT a dropped tempo digit. In
+ 'Pb1<' the '1' is the MOVE digit (NODES.md :304-308; tempo is the '<', kept). The engine writes no move digit on a bounce with no
+ double, by design: pipeline.ts:1114 `const move = dbl ? '2' : content === 'b' ? undefined : '1';` (doc :1098-1100, NODES.md
+ examples 'Tb', 'F[..|Pb]'). The ask IS served: askServes (pipeline.ts:1082) admits only no-double sections for move '1', and every
+ n9 section laid is a no-double bounce (w3-cap-steps / w3-cap-down, 15/15). The miss was the KIT PROBE's comparator (r1n.mts `same`):
+ FIXED there (moveOf: a bounce with no digit reads as '1') with 7 plants checked at start ('Pb1<' vs 'Pb2<' and 'Pg1<' vs 'Pg<' still
+ miss). Offline recount on the recorded laid strings (probe/recount.mts, boxx/recount.txt): `RECOUNT COUNTS: 16 recorded rolls;
+ 16/16 lay every asked beat with the fixed comparator`. No engine change, no ask change (writing 'Pb<' in ARC_31 would LOOSEN the ask).
+3 EASY'S SECOND FLAG TRACED (probe/flag2.mts, boxx/flag2.txt, easy 1-2): the SAME kind as Normal's, `flags: none before the hard
+ node n11 ... (within 2400 px)` (tower.ts:1510 towerFlagBreaches), counted twice on Easy: (i) NORMAL's error folded into Easy
+ (pipeline.ts:5017, by design: 'Easy carries every error Normal has'; same px as Normal's on all 8 seeds in r1n-sig2.txt) and (ii) EASY's
+ OWN judgement of its own lay (judged pipeline.ts:4822-4824, pushed at :4700 by rollErrors at :4925); easy 1: own 12720 px vs Normal's
+ 12417. easy 2: only Normal's (its own flagMiss []). ENGINE, the n11 family = R-165.617; not a kit fault and not a new kind.
+4 No engine landing hash arrived in this box: (a) thorn beds, R-165.615, .617, .609, .612 all NOT merged here.
+NEXT, in order: 1. re-roll R1 with the FIXED probe on 3af4c9866's head (SEEDS=1..8, ALONE on the CPUs: two rolls at once ran 10 min and
+ cut n9.mts), full counts + family table; then probe/slots.mts for S's laid count per roll. 2. merge KIT-W3a-w's hash when the lead sends
+ it (BY HASH; tsc; generalitycheck), re-roll. 3. each LANDED engine hash the lead sends: merge BY HASH, re-roll R1 (16 rolls, full counts);
+ with (a): 'hurt: true' on w3-31-thorn-gaps' gaps in the SAME commit + a test that they are hurt places. 4. late counts (box t/u) from
+ t-kit-w3a-late: it did NOT exist at START (git fetch: couldn't find remote ref); at 7:34 PM ET ls-remote shows it at 429927af1
+ (NOT read in this box). t-kit-w3a-sig2's tip is now 84d005d2f (KIT-W3a-w's, not merged: wait for the lead's hash).
+POLISH CHECK: NO stills: every roll still refuses on engine families (rule 29); nothing to shoot. Nothing judged on screen.
+LEARNED: (1) read the GRAMMAR before calling a token 'dropped': the '1' in 'Pb1<' is the move digit, and the engine's spelling of a
+ no-double bounce is 'Pb' (pipeline.ts:1114). A comparator that checks asks against laid tokens must know the writer's spelling, and it
+ needs plants for both directions (a real '2' still misses). (2) never run two 16-roll probes at once on this container: each took
+ about 10 minutes and the cap cut one (n9.mts lost Easy 8 and its counts line). (3) Easy's flag count is Normal's + its own by design
+ (pipeline.ts:5017 + :4925): read Easy's flag count as 'Normal's miss' + 'Easy's own', never as a second kind.
+PROPOSED RULE CHANGE (level.md, for the lead): R1's 'every beat PROVEN' tool compares the ask with the laid token through ONE comparator
+ that reads the engine's spelling (an engine helper in nodeCode.ts, e.g. tokenServes(asked, laid), with plants), not each probe's own.
+LESSONS APPLIED: D15 (plants prove the comparator), D19 (buildStage), D40 (no thorn work before (a) lands), D151 (no list rebuilt),
+ D153 (every result carries its counts line; n9's missing one named), D171 (no bots: no clean roll), level.md 22 (no rule, ask or engine
+ test changed), 27 (n9 read from the built sections), 29.
+
 ## EXACT NEXT STEP (box u, KIT-W3a-u; written 7:13 PM Sat 11-28 ET by `date`, at the line)
 Head: t-kit-w3a = the commit after 258f2b93c (this note; pushed, ls-remote = HEAD). b4476d144 = the merge of t-eng-w3 4c7712a9d (R-165.601 + .597) BY HASH, made and pushed at 6:49 PM ET by
 KIT-W3a-t past its line (the lead's 6:50 PM message saying so reached me at 7:02 PM); my own merge e8ee1bae2 was tree-identical (git diff 0 lines), so my

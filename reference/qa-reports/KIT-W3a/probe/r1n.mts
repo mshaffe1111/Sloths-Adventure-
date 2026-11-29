@@ -17,7 +17,14 @@ const CODE = g[0]?.code ?? '';
 console.log(`R1n: the REAL row, DRAFT_TABLE '${DRAFT}' kit '${row.kit}' travel '${row.travel}'; its graphs: ${g.map((x) => x.id + '=' + x.code).join(' | ') || 'NONE'}`);
 const asked = CODE.split(' ').filter(Boolean);
 const tok = (t = '') => { const m = /^([A-Z])([a-z]?)([12]?)/.exec(t); return m ? { j: m[1], c: m[2], n: m[3] } : { j: '', c: '', n: '' }; };
-const same = (a: string, b?: string) => { const x = tok(a), y = tok(b); return x.j === y.j && (!x.c || x.c === y.c) && (!x.n || x.n === y.n); };
+// (box x, the n9 trace: the move digit on a BOUNCE is written only for the double. pipeline.ts:1114 realisedCode writes no digit on a
+// bounce with no double (its doc :1098-1100, NODES.md §8.1 examples 'Tb', 'F[..|Pb]'), so an asked 'b1' is laid as 'b' and the ask
+// is served (askServes' move filter admits only no-double sections; boxx/n9.txt: 15/15 rolls laid a no-double bounce there). A laid
+// '2' is still a miss, and an absent digit on any other content still misses an asked '1' (the PLANTS below, checked at start).)
+const moveOf = (t: { c: string; n: string }) => t.n || (t.c === 'b' ? '1' : '');
+const same = (a: string, b?: string) => { const x = tok(a), y = tok(b); return x.j === y.j && (!x.c || x.c === y.c) && (!x.n || x.n === moveOf(y)); };
+for (const [a, b, want] of [['Pb1<', 'Pb<', true], ['Pb1<', 'Pb_<', true], ['Pb1<', 'Pb2<', false], ['Pg1<', 'Pg<', false], ['Pf1<', 'Pf<', false], ['Pb2<', 'Pb<', false], ['Pb<', 'Pb2<', true]] as const)
+  if (same(a, b) !== want) throw new Error(`R1n comparator PLANT: same('${a}', '${b}') should be ${want}`);
 let rolls = 0, clean = 0, flagOnly = 0, other = 0, thrown = 0, allBeats = 0;
 const kinds = new Map<string, number>();
 /** each refusal's FAMILY (one count a roll, the lead's table): the error with its numbers and node ids blanked */
