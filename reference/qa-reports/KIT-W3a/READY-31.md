@@ -15,7 +15,9 @@
 ## The dark (box m step 4's bar, now a kit test with its plant)
 src/game/gen2/worlds/w3Dark31.test.ts on the real row (buildStage), seeds 1-8 x both: ONE dark zone, the descent from the mouth to the
 last landing 100% inside it, every piece in that band inside its x band; the grotto floor (the shrine's lit pocket, 3-1.md :32) not
-counted. PLANT: w3-31-shaft-drops (C) without its darkEnds. Counts: see DARK below.
+counted. PLANT: w3-31-shaft-drops (C) without its darkEnds. On 13ce62252's tree (= b4476d144 + docs): `# tests 2 # pass 2 # fail 0`; `DARK31 counts:
+16/16 rolls on the bar`; `DARK31 PLANT counts: 4/4 caught` (each planted roll: 2 zones, 95%, the shaft's band y ~5100-5900 unlit) (boxu/w3Dark31.txt).
+Cost: 579 s for the 16 rolls with 4 other runs on 4 CPUs. Still to run on the glow merge (68bd86b2 moves World 3 zones by the glow key).
 
 ## Targets (R7)
 - Meter slot: 3-1.md :14 (Normal 19-31; Easy at most 11.7). The bots' bar: 3-1.md :14-15 (bots 2:00+), castBots x40 all five bots.
