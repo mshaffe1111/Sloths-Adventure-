@@ -274,11 +274,54 @@ test("the seam run's end picked by his facing (seamByFacing, the plant): turned 
  *  onto (842-1080, y 11039) and lands on 826-1280 (y 11320), wood that runs on to the right side wall, the shrine 347 px straight under
  *  it. The way on never comes out past that run, so downEnd read no end and he stood over the shrine turning until stranded (child and
  *  middle on Normal 15 and Easy 27 the same); he steps off the run's open end (826) */
-async function wall15(noOpenEnd: boolean) {
+async function wallRun(seed: number, noOpenEnd: boolean) {
   if (readied !== DRAFT) readyDraft(DRAFT);
   const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
   const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
-  return firstTimer(DRAFT, 15, { ...CAST_BOTS.expert.normal!, noOpenEnd }, { cap: 200 });
+  const { LAND_HALF } = await import('../physics.ts');
+  type Wood = { x: number; y: number; width: number; broken?: boolean; type?: string };
+  let last: { x: number; y: number } | null = null, wood: Wood[] = [], maxX = Infinity, exit = { x: NaN, y: NaN };
+  const r = firstTimer(DRAFT, seed, { ...CAST_BOTS.expert.normal!, noOpenEnd }, { cap: 200, onFrame(sim) {
+    if (sim.p.grounded) last = { x: sim.p.x, y: sim.p.y };
+    wood = sim.platforms as Wood[];
+    maxX = (sim.e as unknown as { walls: { maxX: number } }).walls.maxX;
+    exit = { x: sim.stage.exitTotemX, y: sim.stage.exitTotemY };
+  } });
+  // (his last stand: the run of solid wood under it, every touching piece at his y both ways (firsttimer.ts ledgeEnds' run); by the
+  //  right wall when his middle cannot pass its right end before the wall stops him (downEnd's openR false), the shrine straight under it)
+  let wall: { lo: number; hi: number; y: number } | null = null;
+  const at = last as { x: number; y: number } | null;
+  if (at) {
+    const on = (q: Wood) => !q.broken && q.type !== 'bouncy' && Math.abs(q.y - at.y) <= 8;
+    const first = wood.find((q) => on(q) && at.x >= q.x - LAND_HALF && at.x <= q.x + q.width + LAND_HALF);
+    if (first) {
+      let lo = first.x, hi = first.x + first.width;
+      for (let grew = true; grew; ) {
+        grew = false;
+        for (const q of wood) if (on(q) && q.x <= hi + 2 && q.x + q.width >= lo - 2 && (q.x < lo || q.x + q.width > hi)) [lo, hi, grew] = [Math.min(lo, q.x), Math.max(hi, q.x + q.width), true];
+      }
+      if (hi + LAND_HALF >= maxX && exit.x >= lo && exit.x <= hi && exit.y > at.y) wall = { lo, hi, y: at.y };
+    }
+  }
+  return { r, wall, exit };
+}
+/** the roll 15 run of the green pair (ENG-DARK box 16) */
+const wall15 = async (noOpenEnd: boolean) => (await wallRun(15, noOpenEnd)).r;
+/** the plant's roll, found BY PROPERTY (D151; the lead's ruling 11-28, ENG-TIME-c): the toy's rolls move with the clock (R-165.615's glow
+ *  stops re-rolled roll 15, whose planted run then reached the shrine at 138.2 s), so the plant names no seed: the first of the toy's rolls
+ *  1-WALL_ROLLS whose planted run (noOpenEnd) ends short of the shrine with his last stand on a run of wood that reaches the right side
+ *  wall, the shrine straight under it, and whose run with the open end read reaches the shrine (the end picked is what takes him down).
+ *  (ENG-TIME-c's probe, the expert on Normal planted over rolls 1-120: before the glow stops only roll 15 of 1-40 holds the shape; with
+ *  them none of 1-40 does, and rolls 74 and 106 do; the search costs one planted run per roll before the one it finds) */
+const WALL_ROLLS = 120;
+async function wallRoll() {
+  for (let seed = 1; seed <= WALL_ROLLS; seed++) {
+    const planted = await wallRun(seed, true);
+    if (planted.r.end === 'shrine' || !planted.wall) continue;
+    const read = (await wallRun(seed, false)).r;
+    if (read.end === 'shrine') return { seed, planted, read };
+  }
+  return null;
 }
 
 test("the way on straight under a run that ends at a side wall: on Normal roll 15 the expert steps off its open end and reaches the shrine (GREEN; planted: noOpenEnd)", () => onDarkToy(async () => {
@@ -320,9 +363,13 @@ test("the lip read as straight under him (noLipEnd, the plant): the expert goes 
   assert.ok(atLip >= 8, `to and fro at the lip (${atLip.toFixed(1)} s there)`);
 }));
 
-test("no end picked under that run (noOpenEnd, the plant): the expert stands over the shrine by roll 15's right wall until stranded (RED)", () => onDarkToy(async () => {
-  const r = await wall15(true);
-  assert.notEqual(r.end, 'shrine', `stranded by the wall (${r.end} at ${r.time})`);
+test("no end picked under that run (noOpenEnd, the plant): on a toy roll found by its shape, the expert stands over the shrine by the right wall until stranded (RED)", () => onDarkToy(async () => {
+  const found = await wallRoll();
+  assert.ok(found, `a toy roll of 1-${WALL_ROLLS} whose planted run strands on wood by the right wall over the shrine, and whose run with the open end read reaches it`);
+  const { seed, planted: { r, wall, exit }, read } = found;
+  assert.notEqual(r.end, 'shrine', `roll ${seed}: stranded by the wall (${r.end} at ${r.time})`);
+  assert.ok(wall, `roll ${seed}: his last stand on ${wall!.lo}-${wall!.hi} (y ${wall!.y}) by the right wall, the shrine at (${exit.x}, ${exit.y}) under it`);
+  assert.equal(read.end, 'shrine', `roll ${seed}: with the open end read he reaches the shrine (${read.end} at ${read.time})`);
 }));
 
 /** roll 26's way down (ENG-DARK box 16): the middle on Normal runs off 5 (y 1188) past 6 (224-460, y 1469), where the way drops, onto
