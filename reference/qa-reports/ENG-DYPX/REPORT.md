@@ -1,21 +1,15 @@
 # ENG-DYPX: lane B box 4. R-165.612 (the unscaled drop band, dyPx). Branch t-eng-dypx, cut from t-eng-w3 9c01b3cc. Opus 5.5 xhigh
 
-## EXACT NEXT STEP (written Sat 11/28 6:30 PM ET by `TZ=America/New_York date`; t-eng-w3 still 9c01b3cc by ls-remote)
-ITEM 1 (R-165.612) NOT YET FROZEN, ONLY FOR WANT OF THREE RUNNING GATES, no red seen. Code head 67fafe60 (frozen worktree, chattr).
-RUNNING on frozen 67fafe60 (counts go to t-eng-dypx-late if they end past the line): (a) the lock: DONE, 0 of 3264 builds moved
-(below); (b) the D168 set = the 293 test files that import pipeline.ts or types.ts (`git grep` of the import, d168.txt), at 394 ok 0 not ok;
-any red is run ALONE on a worktree of 9c01b3cc and named inherited or mine with its file:line; (c) the full CI tool line (gates.yml:157).
-On all three green: FREEZE = 67fafe60 (+ this report) -> '@parent' with the hash.
-ITEM 2 (R-165.609): start from t-eng-flag-609-late b6869e45 (the lead's message, read 6:22 PM ET). Its 5 plants (ENG-FLAG-609/planted-faults.py, the
-5th = a bed typed as a dip in dropsOf) on a worktree of b6869e45: CAUGHT 5 of 5 (plants609-b6869e45.txt), DONE. Then: merge the landed t-eng-w3 tip by hash once the glow
-marker has landed on it (not yet: 9c01b3cc); prove World 1's hurt pits and World 3's Normal thorn beds read HURT (plants 2 and 5);
-the lock vs the base; castBots on any shipped stage that moves (D170); the D168 set; the CI tool line; FREEZE -> '@parent'.
-ITEM 3 (the lead, 6:27 PM: the flag placer's fallback): tower.ts:1477 `bestIn(h - rule.before, h - rule.clear)` places a hard node's
-flag only in [h-2400, h-1500]; towerFlagBreaches tower.ts:1513 accepts [h-before, h+150]. FIX: `?? bestIn(h - rule.before, h + 150)`
-(latest clear spot inside the check's own window; `blocked` already drops keep-clear spots), with the 150 shared by ONE named const
-for both lines. Red toy first: a route whose only spots before a hard node lie in its last 1250 px (towerFlags + towerFlagBreaches
-directly), planted; then the min-prune loop (tower.ts:1481) must not drop the fallback flag; the lock (only stages laid as towers may move, each named);
-read ENG-FLAG-c's plan at the top of t-eng-flag-b's ENG-FLAG/REPORT.md first (not yet written at 6:30 PM).
+## EXACT NEXT STEP (rewritten Sat 11/28 7:23 PM ET by `TZ=America/New_York date`, past the 6:40 line: late counts, pushed to t-eng-dypx-late)
+ITEM 1 (R-165.612) FROZEN: code 67fafe60, every gate on its frozen worktree green (counts below; no red of mine; 2 inherited reds,
+each red alone on 9c01b3cc). NEXT (the lead): the LANDING merges the then-tip of t-eng-w3 by hash (4c7712a9 at 6:37 PM ET, R-165.601
++ R-165.597) and re-checks the files either side changed; then the kit (KIT-W3a) moves 3-1's drops and puff shelf from dy to dyPx.
+ITEM 2 (R-165.609): from t-eng-flag-609-late b6869e45: its 5 plants CAUGHT 5 of 5 (plants609-b6869e45.txt). Lands after the glow
+marker (the lead, 6:37 PM ET). Left: merge the landed tip by hash; World 1's hurt pits and World 3's Normal thorn beds read HURT
+(plants 2 and 5 hold it); the lock; castBots on any shipped stage that moves (D170); the D168 set; the CI tool line; FREEZE.
+ITEM 3 (the flag placer's fallback, R-165.617): moved to ENG-FLAGFB by the lead (6:37 PM ET). My read for it: tower.ts:1477 places
+in [h-before, h-clear] only; tower.ts:1513 accepts [h-before, h+150]; the fallback is `?? bestIn(h - rule.before, h + 150)`, one
+shared const for 150, and the min-prune loop (tower.ts:1481) must not drop it.
 
 ## What landed (code head 67fafe60, R-165.612 only)
 - types.ts PlaceRule (jump | double): `dyPx?: [number, number]`, documented beside gapPx. An Architect-level type field the packet
@@ -35,8 +29,12 @@ read ENG-FLAG-c's plan at the top of t-eng-flag-b's ENG-FLAG/REPORT.md first (no
 - tsc exit 0 (frozen 67fafe60); generalitycheck PASS (68 engine files, 26 literals, 26 known).
 - Lock, lockall --layouts 16 --out on frozen 9c01b3cc and frozen 67fafe60: 3264 builds of 102 stages each, 0 builds moved, 0 stages
   moved; the two files are byte-identical (sha256 0bef21aeb5bb4ccd both) (lock-67fafe60-vs-9c01b3cc.txt, lockdiff.py).
-- D168_PENDING
-- CI_PENDING
+- D168 set (the 293 test files that import pipeline.ts or types.ts, d168-files.txt) on frozen 67fafe60: tests 2228, pass 2224,
+  fail 2, todo 2 (d168-67fafe60.txt). Both reds INHERITED, each red alone on frozen 9c01b3cc: mixer/stumps.test.ts:40 ('no log on a
+  stump was laid'), mixer/support.test.ts:27 ('no seated island-earth stone in gen2 1-1 seeds 1-24', R-165.576's named red).
+- CI tool line (gates.yml:157, the whole line) on frozen 67fafe60: tests 355, pass 354, fail 0, todo 1 (chaseBots.test.ts:110,
+  declared todo on the base) (ciline-67fafe60.txt).
+- timecheck and roadmapcheck: UNRUN here (a shallow clone; both need full history, CI runs them).
 
 ## R-165.609 (item 2): plants 5/5 run; the merge waits on the glow marker
 Its first step is "merge the landed tip by hash (the glow marker lands before it)"; t-eng-w3 is still 9c01b3cc (ls-remote at the

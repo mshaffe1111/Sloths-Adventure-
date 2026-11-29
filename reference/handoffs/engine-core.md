@@ -11,7 +11,8 @@ Merged at INT-14 (11-20, t-int-14): §0zq-25d/§0zq-25c ENG-25c (2-5's snap rows
 - PROOF: src/game/gen2/dyPx.test.ts (red 3/4 on 9c01b3cc, green 4/4); 4 plants caught 4/4 (qa-reports/ENG-DYPX/plants.txt); the lock:
   no shipped brick declares dyPx, so every stage is byte-identical (lock-base vs lock-cand, REPORT.md).
 - TRAP: World 3's bricks that still declare `dy` on a jump keep the tempo spread; a kit that wants the depth moves each to dyPx.
-- R-165.609 (the soft-dip verdict, ENG-FLAG-c t-eng-flag-609 13cbb336) was NOT started in this box: it waits on the glow marker landing.
+- FROZEN 67fafe60: lock 0 of 3264 builds moved; D168 set 2224/2228 (2 inherited reds: mixer/stumps.test.ts:40, support.test.ts:27); CI line 354/355 (1 todo).
+- R-165.609 (t-eng-flag-609-late b6869e45): plants 5/5 CAUGHT here; it lands after the glow marker. Item 3 (R-165.617) went to ENG-FLAGFB.
 
 ## 0zr-CATCH. ENG-CATCH-f..i (t-eng-catch-f -> t-eng-w3, 11-27): the down tower's guarantee (R-165.561)
 - THE THREE INVARIANTS (tower.ts, going down; general: no stage id, seed or x):
