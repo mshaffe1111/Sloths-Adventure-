@@ -11,6 +11,12 @@ ITEM 3 (the flag placer's fallback, R-165.617): moved to ENG-FLAGFB by the lead 
 in [h-before, h-clear] only; tower.ts:1513 accepts [h-before, h+150]; the fallback is `?? bestIn(h - rule.before, h + 150)`, one
 shared const for 150, and the min-prune loop (tower.ts:1481) must not drop it.
 
+## LANDING (Sat 11/28 7:32 PM ET, the lead's order): t-eng-w3 68bd86b2 (the glow marker) merged BY HASH into 5a8429a7 = merge b1e1937f
+No src/tools overlap (theirs: dark.ts, zones.ts, kitStage.ts, protoStage.ts, firsttimer.ts, dark.test, darkBots.test; mine: pipeline.ts,
+types.ts, dyPx.test); one note conflict (engine-core.md, both new top sections kept). On frozen b1e1937f: tsc exit 0; generalitycheck
+PASS (26/26); dyPx + gapPx + tempo + dark + darkBots tests 74/74, 0 fail; the 9 test files importing tools/inspect/firsttimer.ts 66/66,
+0 fail (no glowStops test exists). Then t-eng-w3 fast-forwarded to this head.
+
 ## What landed (code head 67fafe60, R-165.612 only)
 - types.ts PlaceRule (jump | double): `dyPx?: [number, number]`, documented beside gapPx. An Architect-level type field the packet
   commissions (gapPx's twin); named here so the Critic sees it.
