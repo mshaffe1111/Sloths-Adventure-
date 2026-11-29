@@ -1426,10 +1426,16 @@ export function layLocal(tpl: SectionTemplate, budget: StageBudget, rng: Rng, mi
       const a = ref(pl.after);
       const glide = pl.kind === 'pit' && pl.jump === 'glide' && budget.moves.includes('glide') && dblOK;
       const dbl = (pl.kind === 'pit' ? pl.jump !== 'jump' : pl.kind === 'double') && dblOK;
-      let dy = pl.kind === 'pit' || pl.dy === undefined ? 0 : roll(rng, pl.dy);
-      if (T && !pc.block) dy *= T.rise;
+      // (a pixel band, dyPx (R-165.612, gapPx's twin): the drop or rise laid in it exactly from the same one draw a dy band takes, never
+      // scaled by the roll's tempo; a band the lay cannot hold (past the rise's cap or a bounce lip's) fails the section by name)
+      const dyPx = pl.kind === 'pit' ? undefined : pl.dyPx;
+      if (dyPx && pl.kind !== 'pit' && pl.dy !== undefined) throw new Error(`gen2 section ${tpl.id}: ${pc.key} declares both dy and dyPx`);
+      let dy = dyPx ? roll(rng, dyPx) : pl.kind === 'pit' || pl.dy === undefined ? 0 : roll(rng, pl.dy);
+      if (T && !pc.block && !dyPx) dy *= T.rise;
       const cap = bounceCap(pc);
+      const dy0 = dy;
       dy = cap !== undefined ? Math.max(dy, cap - a.y) : Math.max(-riseCap(dbl, 0.95, budget, thinLaid(pc, w)), dy);
+      if (dyPx && dy !== dy0) throw new Error(`gen2 section ${tpl.id}: ${pc.key}'s dyPx ${dyPx[0]}-${dyPx[1]} is past the ${cap !== undefined ? 'bounce lip' : dbl ? 'double' : 'jump'}'s rise cap (laid ${R(dy)} px, drew ${R(dy0)} px)`);
       const g = glide ? glideGap(-dy, budget) : gapFor(-dy, dbl, budget);
       // (a pixel band, gapPx: laid in it exactly from the same one draw a share takes, so the stream after it is unchanged; never past the
       // jump's reach at this rise, which fails the section by name)
