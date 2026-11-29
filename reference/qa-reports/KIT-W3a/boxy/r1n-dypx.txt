@@ -60,3 +60,16 @@ R1n easy 6: REFUSED(other) beats 14/14 codeErrors 0 flags 2 other 2
     ask: node n2 "Tg1>": hazard #soft: laid hurt
     flags: none before the hard node n11, 13947 px along the way (within 2400 px)
     ask: node n2 "Tg1>": hazard #soft: laid hurt
+R1n normal 7: REFUSED(other) beats 14/14 codeErrors 0 flags 1 other 3
+    laid=A Tg1< Db_< Pf1_< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sg1_< E
+    pool short at slot 22 (n13 signature: asks 'g' (ground): no g section left (11 in the pool, 11 laid already))
+    flags: none before the hard node n11, 14022 px along the way (within 2400 px)
+    ask: node n2 "Tg1<": hazard #soft: laid hurt
+    ask: node n13 "Sg1_<": content 'g' (ground): 1 of 10 sections are bounce
+R1n easy 7: REFUSED(other) beats 14/14 codeErrors 0 flags 2 other 6
+    laid=A Tg1< Db_< Pf1_< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sg1_< E
+    pool short at slot 22 (n13 signature: asks 'g' (ground): no g section left (11 in the pool, 11 laid already))
+    flags: none before the hard node n11, 14022 px along the way (within 2400 px)
+    ask: node n2 "Tg1<": hazard #soft: laid hurt
+    ask: node n13 "Sg1_<": content 'g' (ground): 1 of 10 sections are bounce
+    pool short at slot 22 (n13 signature: asks 'g' (ground): no g section left (11 in the pool, 11 laid already))
