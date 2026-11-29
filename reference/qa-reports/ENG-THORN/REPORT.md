@@ -1,13 +1,19 @@
 # ENG-THORN (R-165.604): box 6 (ENG-THORN-f), at the line 5:41 PM Sat 11/28 by `date`; (a) candidate 3b1e4146a, (b) WIP t-eng-thorn-b 4957ff94a
-**EXACT NEXT STEP (6:58 PM, near the context line):** (a) = 3b1e4146a is FULLY GATED (the lead's relay: ENG-THORN-e's shards 1-3, the CI line,
-tierBots, the full lock). LANDING: t-eng-w3 moved three times (9c01b3cc, 4c7712a9d, 68bd86b2); each merged BY HASH on t-eng-thorn-a, no file
-changed both sides: 46fe2a3ac, 16364b601, now **2a6e93209** (= 16364b601 + 68bd86b20; pushed, ls-remote equal; tsc 0, generality PASS). The lock
-was byte-identical at each step: 46fe2a3ac == 9c01 == 3b1e4146a; 16364b601 == 4c77 (all 3264 builds of 102 stages). RUNNING on 2a6e93209:
-the D168 set (260 test files: (a)'s files + importers, and every importer of dark/zones/protoStage/kitStage/spore/firsttimer), the CI tool
-line (release.md 4c: dark.ts feeds the bots), and the lock pair 68bd86b2 vs 2a6e93209 (cmp). All green -> `git push origin
-2a6e93209:t-eng-w3` (a fast-forward: 68bd86b2 is its parent), ls-remote equal, hash -> '@parent'. If t-eng-w3 moves again: merge by hash,
-re-run this set. (b) after: rebase t-eng-thorn-b (8e50cc6d2) onto the landed head; the real-geometry toy per the lead's ruling (i) (a thorn
-shelf a wrong JUMP meets, never under a walk-off: the REFUSED test already proves walk-offs are refused); lock, shards, stills.
+**EXACT NEXT STEP (7:56 PM Sat 11/28, the lead's STOP for the night; all runs killed, nothing pushed to t-eng-w3):**
+(1) LAND (a). (a) = 3b1e4146a is FULLY GATED (the lead's relay: ENG-THORN-e's shards 1-3, CI line, tierBots, full lock). The landing head is
+**03b7c2f39** on t-eng-thorn-a (ls-remote equal) = 3b1e4146a + t-eng-w3's four landings, each merged BY HASH: 9c01b3cc (46fe2a3ac), 4c7712a9d
+(16364b601), 68bd86b2 (2a6e93209), c020ffa31 (03b7c2f39; pipeline.ts on both sides, auto-merged, no conflict). On 03b7c2f39: tsc 0,
+generality PASS, the CI tool line `# tests 355 # pass 354 # fail 0 # todo 1` EXIT 0 (the todo: chaseBots.test.ts:110), the lock byte-identical
+to c020ffa31 (3264 builds of 102 stages each). Every earlier step's lock was byte-identical to its base too. **LEFT:** the D168 set on
+03b7c2f39 (261 test files: (a)'s files + importers, every importer of dark/zones/protoStage/kitStage/spore/firsttimer, w3Thorns, w3HurtLine,
+hurtFloor, dyPx; the list rebuilds as in landing-counts.txt). It was KILLED at 344 ok, 0 fail, so the rest is UNRUN. Its earlier full-head runs
+were each stopped by a move, all 0 fail (2a6e93209: 823 ok). Counts: t-eng-thorn-a-late 4d80bd9ac (reference/qa-reports/ENG-THORN/landing-counts.txt).
+Tomorrow: `git ls-remote origin t-eng-w3`; if it moved past c020ffa31, merge the tip BY HASH into 03b7c2f39 (on a frozen worktree,
+never one a run reads: D115). Then the D168 set vs the landing base, the CI tool line if dark/firsttimer/castBots changed (release.md 4c on
+the lead's branch), and the lock pair (base vs merge, cmp). All green: `git push origin <merge>:t-eng-w3` (a fast-forward), ls-remote equal,
+hash -> '@parent'. (2) (b) from t-eng-thorn-b 8e50cc6d2: rebase onto the landed head; the real-geometry toy per the lead's ruling (i) (a
+thorn shelf a wrong JUMP meets, never under a walk-off; w3HurtShelf's REFUSED test already proves walk-offs are refused); then the lock,
+the shards and stills (Normal + Easy, upright + sideways). The earlier step list for (b) is in 31a99911a.
 ## Box 6 done-items
 1. **(a)'s gates, counted (0 fail so far):** tsc EXIT 0; generalitycheck PASS (68 engine files, 26 literals, 26 known); the CI tool line
    (gates.yml:157, CI=1 FORCE_COLOR=1, pipefail): `# tests 355 # pass 354 # fail 0 # todo 1` EXIT 0 (the todo: chaseBots.test.ts:110, the named
