@@ -213,3 +213,8 @@ Each printed path gets `git fetch origin ccr-44890de1-9ymp4v && git show origin/
 FOUND BY THIS CHECK on its first run (11-28 6:47 PM): LAWS.md, LESSONS.md, STAGE-RULES.md and level.md are newer on the lead's branch than on
 members' bases, so members read stale core docs. EVERY packet now carries one line: every reference/ doc is read from the lead's branch
 (`git show origin/ccr-44890de1-9ymp4v:<path>`) except the member's own reference/qa-reports/<box>/ files.
+
+## A lander's one landing push may follow its green gates past the line (11-28, LANDER-609; the 11-27 retro item)
+A lander box's done-item is the landing. When its own gates are green past its line, it may do that ONE push: ls-remote t-eng-w3; if it
+moved, merge the new tip by hash and re-run tsc + the files either side changed; fast-forward; ls-remote equal; hash + totals to the lead.
+Nothing else past the line (no new fix, no new gate set): that goes to a successor.
