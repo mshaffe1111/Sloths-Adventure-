@@ -8,6 +8,37 @@ reference/TEAM.md "Cost rules", LESSONS.md D45. The lead never touches code (Mat
 
 READ FIRST: reference/notes/lead-retro-2026-11-27.md (your mission: 2-hour levels; trust no helper; the last lead's failures and the
 higher bar you start from). This block is the status only.
+## RIGHT NOW (11-28 NIGHT WRAP, written ~8:00 PM ET 11-28; this block wins over everything below; the lead is still session_01FhBbYMA2VnzJXGxeHFhKxi)
+MATT 7:56 PM ET: "At 80% for the week... Let find a place for tonight to stop". Every member was told to stop at a clean point (push, EXACT
+NEXT STEP, end); no check-in armed. USAGE: the SEVEN-DAY limit is at ~80% (resets Wed 12-02 2:00 AM ET): Sun-Tue must be LEAN: put the
+day's plan to Matt as ONE multiple-choice question at go, with fewer, longer-lived lanes (2-3), no duplicate runs, tails only where a
+gate needs a clean container. NOTHING STARTS until Matt says go.
+DONE 11-28: release 6 (0.10.5, 2-9) LIVE (PR #81, APK v0.10.5-50, EnK5 v273); on t-eng-w3 (c020ffa31 unless LANDER-609 landed: ls-remote):
+the tower (a)(b)(A), R-165.580, the lure, the dark words, R-165.603, R-165.601 + R-165.597, the GLOW MARKER (flags in glow darks),
+R-165.612 dyPx. 3-1 READY was committed for midnight and is NOT met (told Matt 6:31 at risk; now moved to Sunday).
+LANDING QUEUE (each HOLDS for 'your turn', merges the then-tip by hash, re-checks only the files changed on both sides):
+ 1. R-165.609 soft dip: LANDER-609 session_01FhBbYJrBtzyQFxGtVqj49J was told at 7:56 PM to land its pre-merge 7004f61b on c020ffa31
+    (scoped 77/0; frozen f726e9cd: suite 4235/0, CI line 354/0, tierBots 9/9, lock 102/102): CHECK ls-remote whether it landed.
+ 2. R-165.604 (a) thorn beds: t-eng-thorn-a 03b7c2f39 (3b1e4146a fully gated: shards 0 fail, CI line, tierBots, lock 102/102; the hurt-line
+    band fix in); its merge onto c020ffa31 needs its D168 (261) + CI line + lock re-run (killed tonight). REPORT EXACT NEXT STEP on it.
+ 3. R-165.617 flag fallback: t-eng-flagfb 5fbafe8a (code 803ddd42; n11 22 -> 0; lock 102/102): gates were running; re-run, freeze, land.
+ 4. R-165.615 the clock: t-eng-time-land2 15fbaf01e (the plant by property; the PREFILTER ruled: darkBots within ~1 min of 216 s): finish,
+    gates, freeze, land.
+ Then (b) thorn shelves (a fresh member from ENG-THORN REPORT 31a99911a; PlaceRule field approved; ruling (i): shelves across jumps).
+3-1's KIT (t-kit-w3a f973f51c or newer; READY-31.md there): EVERY brick the design asks is in (3 ground, the puff shelf, the combine's
+puff, NINE signature bricks: S never short with the honest clock); the dyPx pass done (21 drops); darkHarness freezes graphs (toyGuard);
+n9 ruled NOT a fault (the comparator); the dark coverage test + plant; R3 84/84; R4 scale 10/10. LEFT for READY: merge each landing,
+'hurt: true' on the thorn gaps with (a), R1 16 clean (the families left are all engine: FLAGS n11, #soft, S on the clock), the brick-test
+fixes (w3Puff31 plant, w3Sig31 width bands, sig-puff a->b rim), then dark.test + darkBots (after R1 is clean: the real row stalls under
+refusals), castBots x40, stills (judge them), READY-31.md, freeze, tails, land. R-165.619 (dress fungus/root/spray bricks) before ship.
+3-2's KIT paused (t-kit-w3b 2d57c55a5 + the parked row t-kit-w3b-row32 602179ef7): READY Sun 6 PM is AT RISK under the usage limit.
+METHOD CHANGES TONIGHT (all on this branch): dispatch-packet.md (read lines from the lead branch: core docs were stale on members'
+bases; the pre-dispatch check; late counts to <branch>-late; a lander's one push past the line; the LANDING QUEUE); gates.md (D168 adds
+text-reading tests + harness tests; long runs 90-min timeouts, 2 at a time); release.md 4c (the CI tool line in the first wave);
+two-hour-level.md R1 (gen2.errors on the real row). The lead's misses tonight, each in STATE with its countermeasure: rulings from a
+quick code read (flags premise, the row length), the read-line rule broken in packets, racing landers, a guessed id in a reminder.
+ARCHIVE at the morning start (get_session each first): every member named in STATE 11-28 that is idle and done.
+
 ## RIGHT NOW (11-27 NIGHT WRAP, written 9:39 PM ET 11-27 by `date`; this block wins over everything below; the lead is still session_01FhBbYMA2VnzJXGxeHFhKxi)
 MATT'S GRADE FOR 11-27: D- (R-165.588, 3:47 AM ET 11-28): 'I expect more... Im hoping you will be able to make some of my trust back.' At go: the bots on every level in flight FIRST (the first hour); 2-9 onto his link the same day; judge boxes by what reached the head and the bots; measure the box churn and put any change to Matt as one question.
 TODAY 11-28 (Matt 11:39 AM: 'make whatever you set happen no excuses', R-165.589): COMMITMENTS by ET: tower landed 2 PM; 2-9 landed + on his test link 3 PM; R-165.580 fixed 5 PM; release 6 PR (per his answer) 5 PM; 3-1's kit merged + whole layout rolled clean 9 PM; 2-8 fixed, gates green, landed on t-build-28 10 PM; scorecard tonight. Lanes: 2-9 (BUILD-29-r + TAIL-29), World 3 (ENG-CATCH-o -> ENG-SLIDE -> KIT-W3a-f -> roll), 2-8 (ENG-OUTBACK-b -> BUILD-28-t -> gates).
