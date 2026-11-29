@@ -18,13 +18,13 @@ the tower (a)(b)(A), R-165.580, the lure, the dark words, R-165.603, R-165.601 +
 R-165.612 dyPx. 3-1 READY was committed for midnight and is NOT met (told Matt 6:31 at risk; now moved to Sunday).
 LANDING QUEUE (each HOLDS for 'your turn', merges the then-tip by hash, re-checks only the files changed on both sides):
  1. R-165.609 soft dip: LANDED 7:58 PM, t-eng-w3 = 7004f61b9 (lead checked ls-remote). The queue below starts at (a).
- 2. R-165.604 (a) thorn beds: t-eng-thorn-a 03b7c2f39 (3b1e4146a fully gated: shards 0 fail, CI line, tierBots, lock 102/102; the hurt-line
-    band fix in); its merge onto c020ffa31 needs its D168 (261) + CI line + lock re-run (killed tonight). REPORT EXACT NEXT STEP on it.
+ 2. R-165.604 (a) thorn beds: t-eng-thorn-a 03b7c2f39 (on c020ffa31: tsc, generality, CI line 354/0, lock byte-identical DONE; only the D168
+    set (261) was cut at 344 ok 0 fail); it needs re-merging onto 7004f61b9. EXACT NEXT STEP on t-eng-thorn-wip 89396792d.
  3. R-165.617 flag fallback: t-eng-flagfb 5fbafe8a (code 803ddd42; n11 22 -> 0; lock 102/102): gates were running; re-run, freeze, land.
- 4. R-165.615 the clock: t-eng-time-land2 15fbaf01e (the plant by property; the PREFILTER ruled: darkBots within ~1 min of 216 s): finish,
-    gates, freeze, land.
+ 4. R-165.615 the clock: t-eng-time-land2 3db4b1181 = the STOOD plant by property (proven 2/2 on both trees, 14-27 s); LEFT: retire roll 15's
+    natural test (ruled), the mutation, gates, freeze, land.
  Then (b) thorn shelves (a fresh member from ENG-THORN REPORT 31a99911a; PlaceRule field approved; ruling (i): shelves across jumps).
-3-1's KIT (t-kit-w3a f973f51c or newer; READY-31.md there): EVERY brick the design asks is in (3 ground, the puff shelf, the combine's
+3-1's KIT (t-kit-w3a e5410f12b; READY-31.md there): EVERY brick the design asks is in (3 ground, the puff shelf, the combine's
 puff, NINE signature bricks: S never short with the honest clock); the dyPx pass done (21 drops); darkHarness freezes graphs (toyGuard);
 n9 ruled NOT a fault (the comparator); the dark coverage test + plant; R3 84/84; R4 scale 10/10. LEFT for READY: merge each landing,
 'hurt: true' on the thorn gaps with (a), R1 16 clean (the families left are all engine: FLAGS n11, #soft, S on the clock), the brick-test
