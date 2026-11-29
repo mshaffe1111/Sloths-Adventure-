@@ -27,7 +27,13 @@ commits sit on b4476d144. tsc exit 0 (boxu/tsc.txt); generalitycheck PASS (26 li
 6 THE GLOW MARKER (the lead's order): 68bd86b2 merged BY HASH in a worktree -> 331ecdabf (tsc 0, generality PASS), then my docs + test
  -> 659de76f8 = t-kit-w3a. R1 on 331ecdabf (probe/r1n.mts SEEDS=1..8; boxu/r1n-glow.txt): `R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS ONLY, 16 refused on something else, 0 threw; 0/16 lay every asked beat`; FAMILIES: signature pool short 16/16 (R-165.615), FLAGS 16/16, '#soft laid hurt' on T 16/16 (R-165.609), S content 'g' laid untyped/climb/bounce/floating 2/16 each (the swell's extra slots); beats 13/14 every roll (n9 'Pb1<' laid 'Pb<', 'Pb_<' on 7, 'Pb^<' on 8: the tempo digit dropped). FLAGS by roll: Normal 1 each, every printed one 'none before the hard node n11 (within 2400 px)' = the n11 residue (R-165.617); Easy 2 on 6 of 8 rolls: the SECOND Easy flag's kind NOT traced in box u.
  (a) thorn beds: no landed hash arrived in the box.
-NEXT, in order: 1. read t-kit-w3a-late (box t's and box u's late counts: dark.test, darkBots, w3Dark31 on the glow merge); trace
+NEXT, in order (the lead's 7:13 PM ET order, received at the line, comes FIRST): 0a. MERGE t-kit-w3a-sig2 2ddefae5a25a932d77b10f0d5be0fd87fc411e1d
+ BY HASH, that hash, not the branch tip (at 7:15 PM the tip was 3f400e120) (KIT-W3a-v's three signature bricks: fungus-steps, root-gap,
+ spray-drop); the merge message adds the correct trailer line (its commit names ENG-TIME's session by mistake: say so). 0b. TRACE n9:
+ every roll lays 'Pb1<' as 'Pb<' (boxu/r1n-glow.txt: 16/16, 'Pb_<' on 7, 'Pb^<' on 8): the file:line where the laid code string drops
+ the tempo digit; kit brick or engine (an R1 'every beat PROVEN' failure). 0c. R1 after the merge (probe/r1n.mts SEEDS=1..8, full
+ counts, family table) and S's LAID count per roll (probe/slots.mts). Two more signature bricks come from the K2 lane for seed 6.
+ 1. read t-kit-w3a-late (box t's and box u's late counts: dark.test, darkBots, w3Dark31 on the glow merge); trace
  each red (assert + expected value). 1b. R1's SECOND Easy flag (Easy 2 on 6 of 8 rolls): its kind from boxu/r1n-glow.txt, engine or kit. 2. when the lead sends (a)'s landed hash: merge BY HASH;
  add `hurt: true` to w3-31-thorn-gaps' gaps in the SAME commit with a test that they are hurt places; re-roll R1 (probe/r1n.mts,
  SEEDS=1..8, full counts) and send the table; re-run w3Dark31 on it. 3. the props' inventory rows (R4's open part).
