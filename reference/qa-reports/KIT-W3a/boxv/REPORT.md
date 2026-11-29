@@ -1,5 +1,17 @@
 # KIT-W3a box v (KIT-W3a-v): three MORE signature falling bricks for 3-1, on t-kit-w3a-sig2 (cut from t-kit-w3a b4476d144, which holds 9db6aad4e)
 
+## UPDATE (written 7:21 PM Sat 11-28 ET by `TZ=America/New_York date`): the lead's FYI, merged; the re-roll on the marker
+t-eng-w3 68bd86b2068b6b1decda9b6dbc45890cf1bd5286 (ENG-FLAG-c, the glow marker; = origin/t-eng-w3 by rev-parse) merged BY HASH into
+t-kit-w3a-sig2 as a6b939a78 (clean, no conflict); tsc 0 (tsc-merge.txt). The real row re-rolled on a6b939a78 + ENG-TIME's clock (scratch,
+4fa6ac735 + ac8bbefb0, never committed), 16 rolls:
+- sig-merge-fix.txt: S pool short on 2/16 rolls (3 lines, seed 6 only: asks 9 Normal / 10 Easy), a brick twice 0; S laid per roll and the
+  bricks' counts the same as before the marker.
+- r1n-merge-fix.txt: 0 clean, 0 flags-only, 16 refused-other, 0 threw. FAMILIES unchanged: FLAGS 16/16, '#soft laid hurt' 16/16, S pool
+  short 2/16, 'content g: N of M are bounce' 2/16. Every per-roll line is identical to r1n-v-fix.txt (diff: same), so the marker moved
+  nothing on 3-1's FLAGS count. (Not traced here: which flag words remain; ENG-FLAG's lane.)
+- CORRECTION to the counts below: the beat miss is n9 'Pb1<' on 16/16 rolls, laid 'Pb<' on 12, 'Pb_<' on 2 (seed 7), 'Pb^<' on 2 (seed 8);
+  below it said 'Pb<' on every roll (exact only for 12).
+
 ## EXACT NEXT STEP (written 7:12 PM Sat 11-28 ET by `TZ=America/New_York date`, at the line)
 Head: t-kit-w3a-sig2 = the commit carrying this note (hash in the message to the lead; ls-remote = HEAD). KIT-W3a-u merges it into t-kit-w3a BY HASH.
 1. THE BAR ('S pool short' 0 on the real row with ENG-TIME's clock, scratch tree only): **NOT MET: 2/16 rolls, 3 lines, both seed 6**
@@ -42,7 +54,7 @@ dressing; a spray is water, which hurts, so it needs its painted art and zone fi
   - PLANT (sig-plant-fix.txt, PLANT=1 drops my three): S pool short back to 16/16 rolls (48 lines): the job is mine.
 - R1 (probe/r1n.mts on the scratch tree, r1n-v-fix.txt): 16 rolls: 0 clean, 0 flags-only, 16 refused-other, 0 threw; 0/16 lay every beat.
   FAMILIES: FLAGS 16/16 (engine, ENG-FLAG); '#soft laid hurt' 16/16 (engine, R-165.609: the T node); 'S pool short' 2/16 (seed 6, above);
-  'content g: N of M sections are bounce' 2/16 (seed 6's w3-cap-down in S). Every roll's beat miss is n9 'Pb1<' laid 'Pb<' (inherited,
+  'content g: N of M sections are bounce' 2/16 (seed 6's w3-cap-down in S). Every roll misses n9 'Pb1<' (laid 'Pb<' 12, 'Pb_<' 2, 'Pb^<' 2; inherited,
   not a signature brick: not traced in this box).
 
 ## NOT RUN (named, not skipped quietly)
