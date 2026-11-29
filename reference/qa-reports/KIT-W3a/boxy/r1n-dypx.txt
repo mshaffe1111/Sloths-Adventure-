@@ -26,3 +26,21 @@ R1n easy 2: REFUSED(other) beats 14/14 codeErrors 0 flags 2 other 2
 R1n normal 3: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 1
     laid=A Tg1> Db_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cg1> R Sg1_< E
     ask: node n2 "Tg1>": hazard #soft: laid hurt
+R1n easy 3: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 2
+    laid=A Tg1> Db_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cg1> R Sg1_< E
+    ask: node n2 "Tg1>": hazard #soft: laid hurt
+    ask: node n2 "Tg1>": hazard #soft: laid hurt
+R1n normal 4: REFUSED(other) beats 14/14 codeErrors 0 flags 1 other 1
+    laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cg1_> R Sg1_< E
+    flags: none before the hard node n11, 15154 px along the way (within 2400 px)
+    ask: node n2 "Tg1<": hazard #soft: laid hurt
+R1n easy 4: REFUSED(other) beats 14/14 codeErrors 0 flags 2 other 2
+    laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cg1_> R Sg1_< E
+    flags: none before the hard node n11, 15154 px along the way (within 2400 px)
+    ask: node n2 "Tg1<": hazard #soft: laid hurt
+    flags: none before the hard node n11, 15604 px along the way (within 2400 px)
+    ask: node n2 "Tg1<": hazard #soft: laid hurt
+R1n normal 5: REFUSED(other) beats 14/14 codeErrors 0 flags 1 other 1
+    laid=A Tg1> Dc1_< Pf1< Xg1> R Dc1_< Wf1> R Pb< Cg1_> R Sg1_< E
+    flags: none before the hard node n11, 15092 px along the way (within 2400 px)
+    ask: node n2 "Tg1>": hazard #soft: laid hurt
