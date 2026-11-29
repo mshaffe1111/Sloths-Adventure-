@@ -1,0 +1,7 @@
+head 15fbaf01e vs base c020ffa31 start 7:51
+lockall exit 0
+builds base 3264 cand 3264 only base 0 only cand 0
+builds moved 0 stages moved 0 []
+72222d9be405e98a
+72222d9be405e98a
+end 8:01

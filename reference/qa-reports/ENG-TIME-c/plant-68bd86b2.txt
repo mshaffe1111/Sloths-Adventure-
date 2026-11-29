@@ -1,0 +1,8 @@
+ok 1 - the way on straight under a run that ends at a side wall: on Normal roll 15 the expert steps off its open end and reaches the shrine (GREEN; planted: noOpenEnd)
+  duration_ms: 9605.072798
+ok 2 - no end picked under that run (noOpenEnd, the plant): on a toy roll found by its shape, the expert stands over the shrine by the right wall until stranded (RED)
+  duration_ms: 96926.263093
+# tests 2
+# pass 2
+# fail 0
+# duration_ms 107334.509496

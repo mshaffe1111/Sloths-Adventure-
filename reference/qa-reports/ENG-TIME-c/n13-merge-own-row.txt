@@ -1,0 +1,8 @@
+3-1 normal seed 1: sections 27 byNode {"n1":1,"n2":4,"n3":5,"n4":3,"n5":5,"n6":3,"n7":4,"n8":1,"n9":1} errors 0 grew 0
+3-1 normal seed 2: sections 28 byNode {"n1":1,"n2":4,"n3":5,"n4":3,"n5":5,"n6":3,"n7":4,"n8":2,"n9":1} errors 0 grew 0
+3-1 normal seed 3: sections 27 byNode {"n1":1,"n2":4,"n3":5,"n4":3,"n5":5,"n6":3,"n7":4,"n8":1,"n9":1} errors 0 grew 0
+3-1 normal seed 4: sections 28 byNode {"n1":1,"n2":4,"n3":5,"n4":3,"n5":5,"n6":3,"n7":4,"n8":2,"n9":1} errors 0 grew 0
+3-1 easy seed 1: sections 27 byNode {"n1":1,"n2":4,"n3":5,"n4":3,"n5":5,"n6":3,"n7":4,"n8":1,"n9":1} errors 0 grew 0
+3-1 easy seed 2: sections 28 byNode {"n1":1,"n2":4,"n3":5,"n4":3,"n5":5,"n6":3,"n7":4,"n8":2,"n9":1} errors 0 grew 0
+3-1 easy seed 3: sections 27 byNode {"n1":1,"n2":4,"n3":5,"n4":3,"n5":5,"n6":3,"n7":4,"n8":1,"n9":1} errors 0 grew 0
+3-1 easy seed 4: sections 28 byNode {"n1":1,"n2":4,"n3":5,"n4":3,"n5":5,"n6":3,"n7":4,"n8":2,"n9":1} errors 0 grew 0

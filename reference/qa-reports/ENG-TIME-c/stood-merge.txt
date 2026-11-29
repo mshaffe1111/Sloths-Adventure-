@@ -1,0 +1,6 @@
+roll 4: run 669-1280@10913 shrine 1225,11260 | planted shrine at 20.3 last 1219,11260 (10.9 s) | read shrine at 6.4 last 1197,11086 (6.9 s)
+roll 5: run - shrine 1225,11087 | planted time at 40.0 last 719,3333 (9.8 s) | read time at 40.0 last 719,3333 (9.8 s)
+roll 6: run 641-1280@10369 shrine 1225,10859 | planted stranded at 7.7 last 1249,10369 (8.1 s) | read shrine at 34.9 last 1194,10859 (7.8 s)
+roll 7: run 967-1280@10372 shrine 1225,10897 | planted shrine at 5.5 last 1196,10723 (6.8 s) | read shrine at 5.5 last 1196,10723 (6.9 s)
+roll 8: run 544-1280@10858 shrine 1225,11602 | planted shrine at 13.8 last 1129,11428 (8.0 s) | read shrine at 13.8 last 1129,11428 (7.7 s)
+roll 9: run 577-1280@10886 shrine 1225,11233 | planted stranded at 13.1 last 1249,10886 (6.3 s) | read shrine at 7.8 last 1194,11233 (6.2 s)

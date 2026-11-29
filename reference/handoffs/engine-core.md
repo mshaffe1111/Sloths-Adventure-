@@ -2,6 +2,19 @@
 
 Merged at INT-14 (11-20, t-int-14): §0zq-25d/§0zq-25c ENG-25c (2-5's snap rows level, the snapper's ground, the straddle), §0zq-NOISE ENG-NOISE (one noise channel), §0zq-PROWL ENG-PROWL (sight.up + the leap), §0zq-small3 ENG-SMALL3 (R-165.317/.319/.321), and PAINT-292 (World 1's painted planks and stones; no section here). Merged at INT-13 (11-19, t-int-13): §0ENG23 ENG-23 (followers, the heron reads the line) and §0zl-168 TIME-168 (timecheck), §0zm-25b ENG-25b (the snapper bot skill, the meter's snap channel) and §0zl-25 ENG-25 (2-5's snap stones and snapper rows), §0zn-26b ENG-26b and §0zm-26 ENG-26 (the water wheel), §0W2A ART-W2A (2-3's painted follow poses), §0zo ART-W2B (the wheel's painted draw), §0zo-285c/§0zo-285b/§0zo-285 ENG-285 (the judges and bots fly the engine's Pokey), §0zp-284 FIX-284/284b (2-2's big pads, the real tap hop), §0zp-24d BUILD-24d, §0zn-24c ENG-24c (the raft look, the glow) and §0zm-24 BUILD-24 (2-4) joined; rewritten at the INT-12 merge (11-18, t-int-12): four members wrote here the same day, so labels are suffixed where they met: §0zm-22p ART-22P (CI's seed-list matrix, R-165.278); §0zl-24 ENG-24 (a liana over a river; its REPORT cites it as §0zl); §0zm BUILD-19b, §0zn ENG-19c and §0zl BUILD-19 (t-build-19, the labels its REPORT cites). Before them FIX-22b (11-15): section 0zk.
 
+## 0zr-TIME-c. ENG-TIME-c (t-eng-time-land2 from e2755f66d + t-eng-w3 c020ffa31 by hash, 11-28 evening): darkBots' wall plant by PROPERTY, stood; R-165.615 lands
+- **What it carries:** the honest clock (gen2Model + glowStops, ac8bbefb0) with darkBots.test.ts's noOpenEnd plant made to FIND its
+  roll: wallRoll() takes the first dark-toy roll of 1-40 where the expert, STOOD at 0.5 s on the roll's wall run over the shrine
+  (wallOver: the lowest wood reaching the right wall within LAND_HALF, the shrine straight under it, nothing between), stays there
+  short of the shrine with noOpenEnd and steps off the open end to the shrine without it. The green pair still runs roll 15's natural run on 3db4b1181; the lead's ruling retires it (next step).
+- **Trap (the reason):** the dark toy (darkHarness.ts) freezes World 3's MANIFEST, not its rolls: the clock re-rolled every toy roll.
+  His own run lands him on the wall run on few rolls (with the clock: none of 1-40; 74 and 106 of 1-120, a 620 s search), and the
+  tower's foot has the shape on nearly every roll, so the plant stands him there (lip15's stood variant, R-165.603, is the precedent).
+  A geometry prefilter cannot cut a natural search: the tight shape is on 11 of 11 rolls and the read costs a build (most of a run).
+- **Open (ruled, NOT done):** roll 15's natural green test no longer exercises noOpenEnd under the clock (planted, it reaches the shrine
+  at 138.2 s too): retire it and put the green half on the stood case; then the mutation, the gates and the landing (4th in the queue).
+- **Where:** reference/qa-reports/ENG-TIME-c/ (REPORT, the probes and their outputs, every gate's counts).
+
 ## 0zr-DYPX. ENG-DYPX (t-eng-dypx from t-eng-w3 9c01b3cc, 11-28 evening): a drop in pixels, dyPx (R-165.612)
 - WHAT: a jump or double place may declare `dyPx: [min, max]` (types.ts PlaceRule): the drop (+) or rise (-) laid in that band exactly,
   from the one draw a dy band takes, NEVER scaled by the roll's tempo (pipeline.ts layLocal, the `dy *= T.rise` line now skips it).
