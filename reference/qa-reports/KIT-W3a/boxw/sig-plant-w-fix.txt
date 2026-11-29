@@ -1,0 +1,8 @@
+PLANT: box w two dropped
+SIG normal 6: n13 count 1 laid 8 [w3-31-sig-fungus-steps, w3-31-sig-pool-drop, w3-31-sig-curtain-drop, w3-31-sig-root-gap, w3-31-sig-puff-drop, w3-31-sig-spray-drop, w3-31-sig-thorn-drop, w3-cap-down]; S pool short 1: pool short at slot 20 (n13 signature: asks 'g' (ground): no g section left (9 in the pool, 9 laid already)); secs {"typical":173.3,"fast":149.7}
+SIG easy 6: n13 count 1 laid 8 [w3-31-sig-fungus-steps, w3-31-sig-pool-drop, w3-31-sig-curtain-drop, w3-31-sig-root-gap, w3-31-sig-puff-drop, w3-31-sig-spray-drop, w3-31-sig-thorn-drop, w3-cap-down]; S pool short 2: pool short at slot 20 (n13 signature: asks 'g' (ground): no g section left (9 in the pool, 9 laid already)); secs {"typical":189.7,"fast":163.4}
+SIG normal 1: n13 count 1 laid 7 [w3-31-sig-root-gap, w3-31-sig-thorn-drop, w3-31-sig-puff-drop, w3-31-sig-curtain-drop, w3-31-sig-pool-drop, w3-31-sig-fungus-steps, w3-31-sig-spray-drop]; S pool short 0; secs {"typical":167.7,"fast":144.7}
+SIG easy 1: n13 count 1 laid 7 [w3-31-sig-root-gap, w3-31-sig-thorn-drop, w3-31-sig-puff-drop, w3-31-sig-curtain-drop, w3-31-sig-pool-drop, w3-31-sig-fungus-steps, w3-31-sig-spray-drop]; S pool short 0; secs {"typical":177.6,"fast":153.1}
+SIG COUNTS: 4 rolls: S pool short on 2 rolls (3 lines); a brick laid twice in S: 0
+SIG BRICKS (laid in S, of 4 rolls): w3-31-sig-fungus-steps 4 | w3-31-sig-pool-drop 4 | w3-31-sig-curtain-drop 4 | w3-31-sig-root-gap 4 | w3-31-sig-puff-drop 4 | w3-31-sig-spray-drop 4 | w3-31-sig-thorn-drop 4 | w3-cap-down 2
+EXIT 0

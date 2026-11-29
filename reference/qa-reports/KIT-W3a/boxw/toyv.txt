@@ -1,0 +1,79 @@
+TAP version 13
+# BUILT normal 1 w3-31-sig-spray-drop: 996-1186 y3257 | 844-986 y3410 | 519-782 y3725; drops 153, 315
+# BUILT normal 1 w3-31-sig-fungus-steps: 473-639 y4072 | 650-822 y4247 | 831-1002 y4408 | 1014-1183 y4569; drops 175, 161, 161
+# BUILT normal 1 w3-31-sig-root-gap: 1033-1229 y4916 | 820-1022 y5202 | 497-726 y5202; drops 286, 0
+# BUILT easy 1 w3-31-sig-spray-drop: 24-214 y3538 | 224-414 y3691 | 476-787 y4006; drops 153, 315
+# BUILT easy 1 w3-31-sig-fungus-steps: 1090-1256 y4353 | 859-1079 y4528 | 631-850 y4689 | 402-619 y4850; drops 175, 161, 161
+# BUILT easy 1 w3-31-sig-root-gap: 356-552 y5197 | 563-813 y5483 | 907-1184 y5483; drops 286, 0
+# BUILT normal 2 w3-31-sig-spray-drop: 1044-1240 y3028 | 887-1036 y3136 | 566-828 y3365; drops 108, 229
+# BUILT normal 2 w3-31-sig-root-gap: 135-331 y5123 | 344-559 y5339 | 648-887 y5339; drops 216, 0
+# BUILT normal 2 w3-31-sig-fungus-steps: 753-933 y5690 | 569-741 y5827 | 390-556 y5947 | 214-382 y6067; drops 137, 120, 120
+# BUILT easy 2 w3-31-sig-spray-drop: 24-220 y3309 | 228-425 y3417 | 484-794 y3646; drops 108, 229
+# BUILT easy 2 w3-31-sig-root-gap: 1045-1241 y5404 | 769-1032 y5620 | 393-680 y5620; drops 216, 0
+# BUILT easy 2 w3-31-sig-fungus-steps: 347-527 y5971 | 539-759 y6108 | 772-986 y6228 | 994-1210 y6348; drops 137, 120, 120
+# WIDEST w3-31-sig-fungus-steps: 906 of 1026
+# WIDEST w3-31-sig-root-gap: 876 of 1026
+# WIDEST w3-31-sig-spray-drop: 814 of 1026
+# PLANT normal 1: box v's bricks in S 3 with, 0 without; S short 10 with, 13 without; S asked 25 with, 28 without
+# PLANT easy 1: box v's bricks in S 3 with, 0 without; S short 20 with, 26 without; S asked 35 with, 41 without
+# Subtest: the toy's signature node holds all three of box v's falling bricks, none twice, no refusal names any, each falls and sits in the dark
+ok 1 - the toy's signature node holds all three of box v's falling bricks, none twice, no refusal names any, each falls and sits in the dark
+  ---
+  duration_ms: 286220.561687
+  type: 'test'
+  ...
+# Subtest: each of box v's built drops is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+not ok 2 - each of box v's built drops is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 4.739767
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31v.test.ts:99:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    past the tower's sight 300: normal 1: w3-31-sig-spray-drop drop 2 built 315 px; easy 1: w3-31-sig-spray-drop drop 2 built 315 px
+    + actual - expected
+    
+    + [
+    +   'normal 1: w3-31-sig-spray-drop drop 2 built 315 px',
+    +   'easy 1: w3-31-sig-spray-drop drop 2 built 315 px'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'normal 1: w3-31-sig-spray-drop drop 2 built 315 px'
+    1: 'easy 1: w3-31-sig-spray-drop drop 2 built 315 px'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31v.test.ts:112:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: box v's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+, each a different shape
+ok 3 - box v's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+, each a different shape
+  ---
+  duration_ms: 0.553585
+  type: 'test'
+  ...
+# Subtest: PLANTED: box v's three dropped from the toy's pool too -> none is laid, the 3 slots they filled are gone, and the signature goes short
+ok 4 - PLANTED: box v's three dropped from the toy's pool too -> none is laid, the 3 slots they filled are gone, and the signature goes short
+  ---
+  duration_ms: 141347.225788
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 430525.482284
+EXIT 1
