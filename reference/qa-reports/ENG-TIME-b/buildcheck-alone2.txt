@@ -1,0 +1,4 @@
+buildcheck (1-1, budget p95 <= 150 ms at CPU x4): FAIL
+  normal: p50 64 ms, p95 162 ms, max 165 ms (30 builds, CPU x4)  OVER 150 ms
+  easy: p50 51 ms, p95 76 ms, max 78 ms (30 builds, CPU x4)
+EXIT 1

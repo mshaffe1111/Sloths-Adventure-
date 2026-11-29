@@ -1,0 +1,11 @@
+not ok 660 - R-165.312: raw seed 1 keeps the roost boa on its roost (flag placer) # TODO R-165.312: the flag placer, an engine job after release 1
+  location: '/home/user/landu/src/game/gen2/worlds/w1Arc19.test.ts:191:1'
+  error: "raw seed 1 normal: the roost's boa 13300 in its roost's reach"
+not ok 792 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+  location: '/home/user/landu/src/game/mixer/support.test.ts:27:1'
+  error: 'no seated island-earth stone in gen2 1-1 seeds 1-24'
+# tests 1015
+# pass 1013
+# fail 1
+# todo 1
+D168 EXIT 1
