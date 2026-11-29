@@ -1,12 +1,11 @@
 # LANDER-609: land R-165.609 (a soft dip in a soft-pit world reads soft). Branch t-eng-609-land. Opus 5.5 xhigh
 
-## EXACT NEXT STEP (late counts, Sat 11/28 7:47 PM ET; on t-eng-609-land-late)
-FROZEN: f726e9cd (code), every gate 0 fail. HOLDING the landing push until the lead's 'your turn' (the lead's landing order: the
-thorn beds, then this, then the flag fallback, then the time model). At the turn: ls-remote t-eng-w3, merge that tip by hash into
-this branch, re-check the files changed on BOTH sides and their tests (scoped), fast-forward t-eng-w3, ls-remote equal, '@parent'.
-Done ahead on c020ffa3 (the tip after dyPx landed, local only, to be redone on the tip at the turn): merge 7004f61b, pipeline.ts on
-both sides in separate hunks, auto-merged; tsc 0; generality PASS 26/26; softDip+verdicts+dyPx+hurtFloor+towerMend+judgedTable
-tests 77 pass 77 fail 0 (landing-recheck-7004f61b.txt).
+## EXACT NEXT STEP (closing, Sat 11/28 7:59 PM ET)
+LANDED: t-eng-w3 = t-eng-609-land = 7004f61b (ls-remote 7:58 PM ET), a fast-forward from c020ffa3 (checked equal just before the
+push). 7004f61b = the frozen f726e9cd (+ the box-line report f47fd07b) merged with c020ffa3 (R-165.612 dyPx) by hash; pipeline.ts
+on both sides in separate hunks, auto-merged; on 7004f61b: tsc 0, generality PASS 26/26, the scoped re-check (softDip, verdicts,
+dyPx, hurtFloor, towerMend, judgedTable) 77 pass 0 fail (landing-recheck-7004f61b.txt). Nothing running; session ends (the lead's
+stop for the night). NEXT for the lead: the flag fallback lands on 7004f61b (the landing order); this late branch holds the counts.
 
 ## What is on the branch
 - 876dff04: t-eng-flag-609-late b6869e45 (code dddefedb) + t-eng-w3 68bd86b2 (the glow marker landing) merged BY HASH; no file
