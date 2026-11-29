@@ -81,6 +81,12 @@ export interface Zone {
    */
   lights?: Array<{ x: number; y: number; r: number; sleep?: boolean; id?: number; clock?: LightClock }>;
   /**
+   * darkness: the glowworms' dark (World 3: gen2/dark.ts glowZone, protoStage.ts glowDark and roomDark, kitStage.ts's light room), the
+   * grotto's own air: a flag or an animal may stand in it (keepsClear). The KIND, set where the dark is made, never read from its lights:
+   * the lay wakes the cave mouth's and run-offs' glowworms (dark.ts), and a glowworm dark with none asleep is still a glowworm dark.
+   */
+  glow?: true;
+  /**
    * the puzzle kit's wind shutter (puzzleKit.ts 'shutter', World 4) has this gust lane shut: it is calm, whatever its rhythm says, until
    * the shutter opens again (the kit sets it each frame)
    */
@@ -151,7 +157,8 @@ export function litRing(zones: readonly Zone[] | undefined, x: number, feet: num
   return false;
 }
 
-export const keepsClear = (z: Pick<Zone, 'kind' | 'lights'>) => !(z.kind === 'dark' && !!z.lights?.some((l) => l.sleep));
+/** a zone nothing may stand inside (levelCheck, gen2's flag and animal placers): all but the glowworms' dark (`glow`, by its kind) */
+export const keepsClear = (z: Pick<Zone, 'kind' | 'glow'>) => !(z.kind === 'dark' && z.glow);
 
 /** webs, darkness and crumbling ruins never change: they are simply on */
 export const isStatic = (z: Pick<Zone, 'kind'>) => z.kind === 'web' || z.kind === 'dark' || z.kind === 'crumble';

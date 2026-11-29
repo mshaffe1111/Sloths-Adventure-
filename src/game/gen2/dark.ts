@@ -302,7 +302,7 @@ function layGlow(out: StageSink, a: { x: number; y: number }, b: { x: number; y:
 /** the glowworms' dark over `box` (a stretch's two ends, its box over both ends' ground; or bricks' union, layGlow): one light over every
  *  rim's landing, asleep but at the cave mouth (entryPieces) */
 function glowBox(out: StageSink, box: Box): Zone {
-  const z: Zone = { kind: 'dark', x0: box.x0, x1: box.x1, top: box.top, bottom: box.bottom, baseY: box.baseY, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, lights: [] };
+  const z: Zone = { kind: 'dark', x0: box.x0, x1: box.x1, top: box.top, bottom: box.bottom, baseY: box.baseY, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, lights: [], glow: true };
   GLOW_DARKS.add(z);
   // (the rims are read with a stand-in light that covers everything, so every rim's landing is found; then one glowworm over each landing)
   const probe: Zone = { ...z, lights: [{ x: 0, y: 0, r: 1e9 }] };
