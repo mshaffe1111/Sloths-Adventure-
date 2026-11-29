@@ -1,0 +1,30 @@
+TAP version 13
+# Subtest: no end picked under that run (noOpenEnd, the plant): the expert stands over the shrine by roll 15's right wall until stranded (RED)
+not ok 1 - no end picked under that run (noOpenEnd, the plant): the expert stands over the shrine by roll 15's right wall until stranded (RED)
+  ---
+  duration_ms: 38818.200936
+  type: 'test'
+  location: '/home/user/land2/src/game/gen2/darkBots.test.ts:323:1'
+  failureType: 'testCodeFailure'
+  error: 'stranded by the wall (shrine at 138.2)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'shrine'
+  actual: 'shrine'
+  operator: 'notStrictEqual'
+  stack: |-
+    <anonymous> (/home/user/land2/src/game/gen2/darkBots.test.ts:325:10)
+    async onDarkToy (/home/user/land2/src/game/gen2/darkHarness.ts:31:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 40312.07957
+EXIT 1
