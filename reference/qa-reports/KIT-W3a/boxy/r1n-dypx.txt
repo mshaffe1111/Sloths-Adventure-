@@ -1,0 +1,28 @@
+Sat Nov 28 19:39:44 EST 2026
+R1n: the REAL row, DRAFT_TABLE '3-1' kit 'w3-31' travel 'down'; its graphs: w3-31-arc=A Tg1:#soft D_ Pf1<:#dark Xg1>:#dark R Dc1_ Wf1>:#dark@puff R Pb1< Cg1>:#dark@puff R Sg1_<:#dark E
+R1n normal 1: REFUSED(other) beats 14/14 codeErrors 0 flags 1 other 3
+    laid=A Tg1< Dc1_> Pf1^< Xg1^> R Dc1_> Wf1^> R Pb< Cg1_> R Sg1_< E
+    pool short at slot 22 (n13 signature: asks 'g' (ground): no g section left (11 in the pool, 11 laid already))
+    flags: none before the hard node n11, 12417 px along the way (within 2400 px)
+    ask: node n2 "Tg1<": hazard #soft: laid hurt
+    ask: node n13 "Sg1_<": content 'g' (ground): 1 of 10 sections are untyped
+R1n easy 1: REFUSED(other) beats 14/14 codeErrors 0 flags 2 other 6
+    laid=A Tg1< Dc1_> Pf1^< Xg1^> R Dc1_> Wf1^> R Pb< Cg1_> R Sg1_< E
+    pool short at slot 22 (n13 signature: asks 'g' (ground): no g section left (11 in the pool, 11 laid already))
+    flags: none before the hard node n11, 12417 px along the way (within 2400 px)
+    ask: node n2 "Tg1<": hazard #soft: laid hurt
+    ask: node n13 "Sg1_<": content 'g' (ground): 1 of 10 sections are untyped
+    pool short at slot 22 (n13 signature: asks 'g' (ground): no g section left (11 in the pool, 11 laid already))
+R1n normal 2: REFUSED(other) beats 14/14 codeErrors 0 flags 1 other 1
+    laid=A Tg1< Db_< Pf1< Xg1> R Dc1_> Wf1> R Pb< Cg1> R Sg1_< E
+    flags: none before the hard node n11, 15259 px along the way (within 2400 px)
+    ask: node n2 "Tg1<": hazard #soft: laid hurt
+R1n easy 2: REFUSED(other) beats 14/14 codeErrors 0 flags 2 other 2
+    laid=A Tg1< Db_< Pf1< Xg1> R Dc1_> Wf1> R Pb< Cg1> R Sg1_< E
+    flags: none before the hard node n11, 15259 px along the way (within 2400 px)
+    ask: node n2 "Tg1<": hazard #soft: laid hurt
+    flags: none before the hard node n11, 15456 px along the way (within 2400 px)
+    ask: node n2 "Tg1<": hazard #soft: laid hurt
+R1n normal 3: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 1
+    laid=A Tg1> Db_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cg1> R Sg1_< E
+    ask: node n2 "Tg1>": hazard #soft: laid hurt
