@@ -73,3 +73,27 @@ R1n easy 7: REFUSED(other) beats 14/14 codeErrors 0 flags 2 other 6
     ask: node n2 "Tg1<": hazard #soft: laid hurt
     ask: node n13 "Sg1_<": content 'g' (ground): 1 of 10 sections are bounce
     pool short at slot 22 (n13 signature: asks 'g' (ground): no g section left (11 in the pool, 11 laid already))
+R1n normal 8: REFUSED(other) beats 14/14 codeErrors 0 flags 1 other 1
+    laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sg1_< E
+    flags: none before the hard node n11, 13531 px along the way (within 2400 px)
+    ask: node n2 "Tg1<": hazard #soft: laid hurt
+R1n easy 8: REFUSED(other) beats 14/14 codeErrors 0 flags 2 other 2
+    laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sg1_< E
+    flags: none before the hard node n11, 13531 px along the way (within 2400 px)
+    ask: node n2 "Tg1<": hazard #soft: laid hurt
+    flags: none before the hard node n11, 13915 px along the way (within 2400 px)
+    ask: node n2 "Tg1<": hazard #soft: laid hurt
+R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS ONLY, 16 refused on something else, 0 threw; 16/16 lay every asked beat
+R1n FAMILIES (rolls of 16 carrying each):
+  16/16 ask: node n# "T": hazard #soft: laid hurt
+  14/16 FLAGS
+  4/16 pool short at slot # (n# signature: asks 'g' (ground): no g section left (# in the pool, # laid already))
+  2/16 ask: node n# "T": content 'g' (ground): # of # sections are untyped
+  2/16 ask: node n# "T": content 'g' (ground): # of # sections are bounce
+  other-kind x15: ask: node n# "Tg#<": hazard #soft: laid hurt
+  other-kind x9: ask: node n# "Tg#>": hazard #soft: laid hurt
+  other-kind x6: pool short at slot # (n# signature: asks 'g' (ground): no g section left (# in the pool, #
+  other-kind x3: ask: node n# "Sg#_<": content 'g' (ground): # of # sections are untyped
+  other-kind x3: ask: node n# "Sg#_<": content 'g' (ground): # of # sections are bounce
+exit 0
+Sat Nov 28 19:52:24 EST 2026

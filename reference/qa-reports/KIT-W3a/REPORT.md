@@ -1,5 +1,57 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box y, KIT-W3a-y; written 7:57 PM Sat 11-28 ET by `date`, at the line)
+Head: t-kit-w3a = the commit after 9fdbc5653 (this note; pushed, ls-remote = HEAD). 4db97ab4b = the two merges BY HASH: t-kit-w3a-sig2 84d005d2f (KIT-W3a-w's
+lip-fall + ledge-leap) then t-eng-w3 c020ffa31 (R-165.612 dyPx landed; holds the glow marker). tsc exit 0 (boxy/tsc.txt), generalitycheck
+26 literals, 26 known, PASS (boxy/generality.txt); both again after every commit below (boxy/tsc-dypx.txt, generality-dypx.txt).
+1 R1 ON THE MERGE 4db97ab4b, ALONE, the FIXED comparator (boxy/r1n-dypx.txt, 7:39-7:52 PM ET): `R1n COUNTS: 16 rolls on the real row: 0
+ clean, 0 refused on FLAGS ONLY, 16 refused on something else, 0 threw; 16/16 lay every asked beat`. FAMILIES: '#soft laid hurt' on T
+ 16/16 (R-165.609; Easy carries it twice: Normal's + its own); FLAGS 14/16, every one 'none before the hard node n11 (within 2400 px)'
+ (R-165.617; seed 3 0 both settings); S pool short 4/16 (seeds 1, 7 both: no ENG-TIME clock on this tree, R-165.615); S 'g' laid
+ untyped 2/16, bounce 2/16 (seeds 1, 7: the swell's extra slots). SEED 3's ONLY refusal is R-165.609 on both settings: the first roll
+ to go clean when it lands. S's laid count per roll (probe/slots.mts, boxy/slots-dypx.txt): STOPPED by the lead's stop at 4 of 16 rolls, NO counts line: n13 signature/g laid 10 (seed 1 Normal and Easy), 8 (seed 2 both) (4 SLOTS lines).
+2 THE dyPx PASS (ff839793e): every 3-1 brick drop sized in pixels declares dyPx, never dy and dyPx: 21 places (w3Puff31's two shelves,
+ the combine's two shaft-drops w3.ts:444/:446, the nine signature bricks' drops and the lip's hop up); level [0, 0] gaps keep dy (0 is
+ tempo-free). Each brick's stale 'the roll's tempo scales dy' note rewritten. NOT converted (shared World 3 sections, every W3 stage's
+ roll would move: the lead's call): w3-drops w3.ts:148-149, w3-shelf-hops :324-326, w3-still-dark :354 (3-1's teach), all dy.
+ TOYS on the pass tree (worktree = ff839793e + the toy edits): w3Sig31t (box t's) `# pass 5 # fail 0` (was 3/2 red on R-165.612):
+ puff drop built 252/101 seed 1, 259/110 seed 2 (asked 240-260/100-120; seed 1 built 334 before), thorn 188/167, 197/178.
+ NOT RUN (killed by the stop before they finished, no counts): w3Sig31v, w3Sig31w, w3Puff31, and box s's w3Sig31 after its fix.
+3 THE LEAD'S ADDENDUM (4): (a) w3Puff31.test's PLANT now drops EVERY section in the pool that lays a spore zone (read from the pool,
+ not a list: W3_31_PUFF, the combine's, the signature puff's); ':78 rim y undefined' (box q's file) TRACED: box q's own trace (boxq/REPORT.md:10 on t-kit-w3a-late): the shelf drop BUILT 330 px (tempo-scaled, R-165.612), past the test's 300 px rim window, so no rim was found; with dyPx the drop lays 230-250: NOT RUN on the pass tree (the stop). (b) w3Sig31.test (box s's):
+ box t's measure ported (each piece's built width inside its declared band, Easy's pad, 2 px) and its plant made box w's (with them S
+ holds both; without them neither is laid and S goes short): 'no g section in the pool' can never show with nine bricks in the pool.
+ Before the fix, on the pass tree: `# pass 1 # fail 3` (boxy/toy-w3Sig31.txt: pool-drop '4 runs of 3' x2, the plant's wording). (c)
+ w3Sig31t's puff-lit on Normal 2: GREEN on the pass tree (test 5 ok, seeds 1-2 x both: a clocked light inside shelf b's patch); the
+ earlier miss is NOT reproduced, so its cause is NOT traced to a dark.ts line (the lay moved with every drop exact).
+ The toy edits for v and w: their shape checks and w's up() read `place.dy` only; with dyPx they compared nothing, so each reads
+ 'dy, or its dyPx twin' (same intent; w's up() takes a dyPx rise exactly, x1, a dy one x1.5 as before: tighter, not looser).
+4 THE PRIORITY ITEM (d6ae2cca2): darkHarness.ts darkKit freezes graphs too (none, as on dcccd1641) behind toyGuard (a frozen pool that
+ carries a graph throws 'dark toy: the frozen pool carries a graph it was never built to fill (w3-31-arc)', never a hang).
+ darkHarness.test's new test, run first (boxy/darkHarness-guard.txt): `# tests 1 # pass 1 # fail 0`; `DARKTOY counts: toy roll 1 normal
+ built in 10.0 s, 202 platforms` (the engine tip's 202); PLANT (kitLib31's graph kept) refused by name. NOT RUN: the file's first test
+ (toy == the real draft: on the kit head the real draft is a new stage, so it is red by design; R-165.615 behind it).
+5 darkBots + dark.test: HELD, the lead's order (TAIL-DARKSLOW's late note): their file loads build the REAL row, which refuses every
+ roll, so the seed walk retries 24 times. probe/realbuild.mts (one real-row build the game's way, timed, with its seed tries) is committed and NOT RUN (it was queued after slots; the stop).
+6 No new engine hash in this box: (a) thorn beds, R-165.609, .617, .615 NOT merged.
+STOPPED FOR THE NIGHT (the lead's order: the week's usage at 80%): every roll and test killed; nothing running.
+THE WIP COMMIT (named 'WIP, NOT RUN'): the four toy edits of (4a), (4b) and the v/w field reads; complete, but unrun.
+NEXT, in order: 1. run the WIP toys, one file at a time: w3Sig31v, w3Sig31w, w3Puff31 (its plant and :78 on the pass tree), box s's
+ w3Sig31 (after its fix); each red traced with its file:line. 2. alone on the CPUs: slots.mts (S laid per roll, 16 rolls), puffz.mts
+ (LIT per zone), R1 on the pass tree (16 rolls, full counts), realbuild.mts (one real-row build, seconds + tries). 3. each LANDED
+ hash the lead sends: merge BY HASH, tsc, generality, R1 (16 rolls, full counts); with (a): 'hurt: true' on w3-31-thorn-gaps' gaps + test
+ in the SAME commit. 3. after R-165.609: seed 3 should be clean both settings: then darkBots, then dark.test (one at a time, 90 min).
+POLISH CHECK: NO stills (rule 29: no roll is clean; nothing judged on screen).
+LEARNED: (1) moving a data field (dy -> dyPx) breaks every test that reads the old field by name: grep `place.dy` before the move and
+ read both fields in the same commit (3 toy checks here would have compared nothing). (2) a frozen toy must freeze EVERY manifest field
+ its source kit can add (graphs here), behind a guard that fails by name: a hang is the worst way for a test to fail. (3) a new probe
+ that counts LIT per roll hides one zone behind another: count per owning section (probe/puffz.mts).
+PROPOSED RULE CHANGE (level.md, for the lead): 'a toy or harness built from a real kit freezes the whole manifest or guards each field
+ it does not freeze, with a plant' (darkHarness's hang cost two boxes and a tail).
+LESSONS APPLIED: D15 (each fix with its plant), D151/D168 (whole toy files re-run), D153 (every result with its counts line; NOT RUN
+ named), D40 (no thorn work before (a)), D171 (no bots: no clean roll), level.md 22 (no rule or bar changed: measures and plants fixed
+ to read what the data now says), 26, 27 (drops read from the built platforms), 29.
+
 ## EXACT NEXT STEP (box x, KIT-W3a-x; written 7:34 PM Sat 11-28 ET by `date`, at the line)
 Head: t-kit-w3a = the commit after 3af4c9866 (this note; pushed, ls-remote = HEAD). 3af4c9866 = the merge of t-kit-w3a-sig2
 2ddefae5a BY HASH (not its tip 3f400e120); its message names the trailer error (2ddefae5a's Claude-Session is ENG-TIME's). tsc exit 0
