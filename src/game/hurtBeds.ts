@@ -93,7 +93,7 @@ export const THORN_RIM = { colour: 'rgb(255, 243, 224)', alpha: 1, dy: 4, fall: 
  * red-brown accent on the top-facing ends of the brambles, deeper than the rim and laid UNDER it, fading down them, so each spine reads
  * pale point, red-brown thorn, brown cane: 'spiky, it hurts'. Laid at part alpha, so the painted art shows through it.
  */
-export const THORN_TIP = { colour: 'rgb(204, 66, 36)', alpha: 0.85, dy: 10, fall: 0.6 } as const;
+export const THORN_TIP = { colour: 'rgb(214, 70, 38)', alpha: 0.9, dy: 14, fall: 0.9 } as const;
 export const MOSS_SHEEN = { colour: 'rgb(232, 255, 196)', alpha: 0.75, dy: 5, fall: 1, lift: 'brightness(1.65) saturate(1.5)' } as const;
 
 /** a pale rim on `c`'s top-facing edges (the shape less itself moved `dy` down), fading to nothing `fall` of the way down; in place */
