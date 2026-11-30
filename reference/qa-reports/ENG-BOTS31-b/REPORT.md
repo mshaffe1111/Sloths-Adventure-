@@ -1,6 +1,11 @@
 # ENG-BOTS31-b: re-pin the two dark plants the better bots moved, by property (R-165.637)
 
-EXACT NEXT STEP (stamped STAMP_HERE): STATUS_HERE
+EXACT NEXT STEP (stamped Mon 11/30 12:05 PM ET): NOT FROZEN. Ruling (a) DONE: darkBots.test.ts :602 and :849 re-pinned by property (:628 a search by shape over child Normal rolls
+1-40, found roll 3 x 840 y 3350 on both trees; :943 RED + :951 GREEN on a hand-built toy rim, because no child Easy roll 1-40 holds the
+woken-light give-up any more); each RED and GREEN proven alone on 42e0ee81e+tests and on 0060fbd26+tests; the whole darkBots file
+39/39 on both trees. Next: read t-eng-bots31-late (my castBots x40 AFTER and the CI tool line, both running at the line) and a-'s owed
+counts (3 shards, lockall, the 15 other dark files on both trees); run whichever is still missing on d82f13a69's successor; FREEZE only
+with every shard's totals line and the castBots before/after table.
 
 Branch t-eng-bots31, from ENG-BOTS31-a's head 42e0ee81e (by hash). t-eng-w3 is still 0060fbd26 at the start (git ls-remote): the
 frozen dark toy (darkToyPool.json, KIT-W3-SHARED-b) has NOT landed, so the re-pins are against the current toy (darkHarness.ts).
@@ -41,8 +46,25 @@ The roll-23 GREEN (:870) is unchanged. The RED is now :943, the new GREEN :951.
   at t 50.8, unplanted '879 f-1 single', no stand).
 - `npx tsc --noEmit -p .`: exit 0. `npx tsx tools/engine/generalitycheck.ts`: PASS.
 
+## Rulings (b) and (c)
+(b) No rule change made: a thorn bed costs a heart; a-'s bot fix (a bed is never a landing) stands untouched. (c) pipeline.ts:4370's
+'soft' for a bed and engine.ts:8769's 'pit' for the last heart are R-165.641's, not touched.
+
 ## Step 3: the late counts
-LATE_HERE
+ENG-BOTS31-a's late counts are NOT IN: `git ls-remote origin t-eng-bots31-late` was empty at 11:56 AM ET and at the line. So:
+- RUN BY ME, IN: the whole src/game/gen2/darkBots.test.ts, concurrency 1, on both trees: HEAD (e8784c668's test content, the same
+  tests as d82f13a69: that commit only reworded the :943 note): tests 39, pass 39, fail 0, todo 0. BASE 0060fbd26 + this test file:
+  tests 39, pass 39, fail 0, todo 0. The two plant reds a- named (:602, :849) are gone on both trees; no new red in that file.
+- STILL RUNNING AT THE LINE (started before it; counts go to t-eng-bots31-late): castBots x40 AFTER (3-1's b64e88040 in a scratch
+  worktree with this branch's two bot files copied in, `cmp` equal; `GEN2_DRAFT=3-1 npx tsx tools/inspect/castBots.ts --stage 3-1 --seeds
+  1-40 --bots child,middle,expert --setting both --par 2`, started 11:56 AM ET); the CI tool line (gates.yml:157 verbatim, started
+  12:05 PM ET).
+- NOT RUN by me (a-'s, still owed by its late branch, or the next box): the suite in 3 shards, lockall --layouts 16, the other 15 dark
+  files on both trees, castBots.test and tierBots on this head. What this box changed cannot move them: `git diff --stat 0060fbd26 HEAD
+  -- src` names only src/game/gen2/darkBots.test.ts (a test; no game code, so every stage is byte-identical by construction, lockall NOT
+  run), and no tools/ file changed since a-'s cef58fe2e (castBots.test 18/18 and tierBots 9/9 there, a-'s counts).
+- BEFORE (TAIL-31-b, b64e88040, the base bots; a-'s table): child N 3/40 (37 rescued runs, 163 rescues, 55 lives pit), child E 0/40 (40,
+  218, 0), middle N 0/40 (40, 253, 33 pit), middle E 0/40 (40, 268, 0), expert N 0/40 (40, 258, 32 pit). AFTER: late.
 
 ## Polish check
 No screen changed (tests only). What I checked as a player would see it: the found :602 place is a real stand on roll 3 of the toy
