@@ -16,7 +16,7 @@ import { applyVerdicts, buildGen2Stage, HARD_JOBS, keptFoes, layLocal, layStage,
 import { packPlan, stageParts, unpackPlan } from './seedList.ts';
 import { cfg as runCfg, kit as runKit } from './toyWorld.ts';
 import { ARC_CODE, arcKit, gateKit, hopsUp, towerCfg, upKit, upManifest } from './toyTower.ts';
-import { fallSeconds, flagFurther, gapCatchY, LEAP, leaps, localExtent, HANG, offEnd, openEnds, walledEnd, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, stopVines, towerHandOns, towerVineCuts, towerFlags, towerGates, towerSkips, towerVaults, vertical, towerLids, ROOF, overlapRefused, downInvariant, TowerRefusal, trimSeams } from './tower.ts';
+import { fallSeconds, flagFurther, gapCatchY, LEAP, leaps, localExtent, HANG, offEnd, openEnds, walledEnd, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, HARD_REACH, stopVines, towerHandOns, towerVineCuts, towerFlags, towerGates, towerSkips, towerVaults, vertical, towerLids, ROOF, overlapRefused, downInvariant, TowerRefusal, trimSeams } from './tower.ts';
 import { climbX, CLIMB_CLEAR, VAULT_GAP } from '../vineTop.ts';
 import { Landings, LAND_IN } from './landings.ts';
 import type { Gen2Stage } from './types.ts';
@@ -614,6 +614,39 @@ test("towerFlags: Matt's flag rule measured along the climb: a flag before each 
   const plain = towerFlags(R, storeySpots(12), [], RULE).map((f) => f.s);
   for (let k = 1; k < plain.length; k++) assert.ok(plain[k] - plain[k - 1] <= RULE.max && plain[k] - plain[k - 1] >= RULE.min);
   assert.ok(plain.length >= 4);
+});
+
+test("towerFlags falls back inside its own check's window (R-165.617): where every clear spot before a hard node lies in its last `clear` px, the latest of them carries the flag; keep-clear honoured; the clear-ahead pick unchanged", () => {
+  const R = zigzag(12);
+  // (storey k's spot runs 100-900 px into its leg: way k*1300+100 .. k*1300+900. The hard node nH begins 10,300 px on (the climb before
+  // storey 9); its check's window is [7,900, 10,450] and its clear-ahead band [7,900, 8,800] is storey 7's spot (index 6: 7,900-8,700);
+  // without it every spot in the window is storey 8's (index 7: 9,200-10,000), in its last 1,500 px, as 3-1's n10 cap-steps lie before n11.
+  // Hard nodes before and after (6,000; 14,300) make the spans around it `max` spans, which step over the window as 3-1's do)
+  const h = 10300, hard = [6000, h, 14300], nodes = hard.map((s, k) => ({ id: k === 1 ? 'nH' : `n${k}`, s }));
+  const without = (...ks: number[]) => storeySpots(12).filter((_, k) => !ks.includes(k));
+  const inWindow = (fs: ReadonlyArray<{ s: number }>, at = h) => fs.filter((f) => f.s >= at - RULE.before && f.s <= at + HARD_REACH);
+  const none = (fs: ReadonlyArray<{ x: number; y: number }>, ns = nodes) => towerFlagBreaches(R, fs, ns, RULE).filter((l) => l.startsWith('flags: none before'));
+  // (a) only late spots: a flag in [h - before, h + HARD_REACH], the LATEST clear spot there (the respawn nearest the hard part), and the
+  // verdict keeps it (red on the base: the clear-ahead band only, and the span pass steps from 7,400 to 11,300, over the window)
+  const a = towerFlags(R, without(6), hard, RULE);
+  assert.ok(inWindow(a).length > 0, `a flag inside the check's window before the hard node at ${h}: ${a.map((f) => Math.round(f.s))}`);
+  assert.deepEqual(none(a), [], `${a.map((f) => Math.round(f.s))}`);
+  assert.equal(Math.max(...inWindow(a).map((f) => f.s)), 7 * 1300 + 900, "storey 8's spot's far end, 10,000 px on");
+  assert.deepEqual(towerFlagBreaches(R, a, nodes, RULE), [], 'and every other line of the rule holds');
+  // (b) the same with that late storey kept clear (a glow's dark, a wind): no flag stands there, and the breach is named, never hidden
+  const ky = 5000 - 300 * 7, b = towerFlags(R, without(6), hard, RULE, (_x, y) => y === ky);
+  assert.ok(b.every((f) => f.y !== ky), 'a blocked spot is never stood on');
+  assert.deepEqual(none(b).map((l) => l.split(',')[0]), ['flags: none before the hard node nH'], 'the miss is named');
+  // (c) a clear-ahead spot AND late ones: the clear-ahead one is still the hard node's flag (the rule unchanged)
+  const c = towerFlags(R, storeySpots(12), hard, RULE);
+  assert.ok(c.some((f) => f.s >= h - RULE.before && f.s <= h - RULE.clear), `the clear-ahead pick: ${c.map((f) => Math.round(f.s))}`);
+  assert.deepEqual(towerFlagBreaches(R, c, nodes, RULE), []);
+  // (d) two fallbacks under `min` apart (hard nodes 9,700 and 10,300, storeys 6 and 7 gone): the min pass drops the later, and the
+  // earlier still stands in the later node's window (a fallback lies past h - clear, so a flag under `min` before it lies past h - before)
+  const dn = [6000, 9700, h, 14300], d = towerFlags(R, without(5, 6), dn, RULE);
+  for (let k = 1; k < d.length; k++) assert.ok(d[k].s - d[k - 1].s >= RULE.min, `${d.map((x) => Math.round(x.s))}: none closer than ${RULE.min}`);
+  assert.deepEqual(none(d, dn.map((s, k) => ({ id: `n${k}`, s }))), [], `${d.map((x) => Math.round(x.s))}`);
+  assert.equal(HARD_REACH, 150, "the check's late reach, one constant for placer and verdict");
 });
 
 test('towerFlagBreaches, both ways (planted): none, too early, too far apart, a hard node with none before it, too far from the exit', () => {
