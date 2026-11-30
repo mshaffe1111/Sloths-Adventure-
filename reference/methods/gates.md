@@ -146,3 +146,10 @@ the tool's 30-minute default kills them with NO counts (11-28: boxes t and u los
 ENG-MOON-c reported shard 3's counts as 'shard 1/3'; the lead told the tail to skip shard 1 on that label, and shard 1's 217 files never
 ran. Every shard's totals line now names one test file it holds (from its own log), so a mislabelled or duplicated shard is visible
 before anyone trusts it; a landing's freeze carries all three, each with its file.
+
+## A file list is guarded before a run (11-30, ENG-THORN-g)
+An empty list handed to `npx tsx --test` runs EVERY test in the repo. ENG-THORN-g's dark-files command read its list from a JSON that failed
+to parse, ran the whole repo on both trees for 1 h 43 min, slowed every other gate in the container (envW2.test then hung for 99.8 min
+and was killed) and wrote over the dark-file records. Every run that takes a list guards it first: `[ -n "$F" ] || { echo "EMPTY LIST"; exit 1; }`,
+and its log's first line prints the count of files it was given. A shard with a killed test is NOT a pass: that shard runs again on a
+quiet container (a test that passes alone does not stand in for its shard).
