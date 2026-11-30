@@ -34,7 +34,17 @@
    head holds the landing.
 
 ### Box c: gates of b3c361eee (CI=1 FORCE_COLOR=1, pipefail; base worktree 0060fbd26)
-GATES-TABLE
+Written 10:50 AM ET by `date`, at the box line (10:47 AM ET): gates running at the line finish; nothing new started after it.
+| gate | result on b3c361eee |
+|---|---|
+| tsc (npx tsc --noEmit) | exit 0 |
+| artcheck / knowncheck / generalitycheck | PASS / PASS / PASS (26 literals, 26 known) |
+| coveragecheck | PASS (15 built stages, 5 known gaps); was FAIL (a) zone:moon on 1873d49ee, fixed (d) |
+| roadmapcheck / timecheck | PASS / PASS (634 commits, 113 stamps) |
+| the CI tool line (gates.yml rolled job's test list, CI=1 FORCE_COLOR=1, pipefail) | tests 355, pass 354, fail 0, cancelled 0 (1 todo) |
+| the unit suite, shard 1 of 3 (217 files) | RUNNING at the line, finishing; totals go to t-eng-moon-late and '@parent' |
+| UNRUN (not started by the line; the lead's word needed) | suite shards 2 and 3; tipwalk --layouts 4 (stopped 15 s in); registrycheck; tierBots; the lock as two runs vs 0060fbd26; the 16 ciTests.known.json files on head AND base; vite build + chunkcheck; seed lists; drawcheck; clipcheck + kbdcheck + buildcheck; paintcheck parts 0-2 |
+The runners: scratchpad qA.sh (suite shards) and qB.sh (the rest), in the Method update; the next box re-runs them on its own head.
 
 ### Box c: Polish check
 - Nothing drawn changed this box: litRing feeds h.lit (who sees him), and bandCovers is the same answer with nothing allocated. No still
