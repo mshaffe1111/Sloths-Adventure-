@@ -21,6 +21,15 @@ THE LEAD'S RULINGS on box a's designs:
 - FAULT 4 (R-165.640, sectionSeconds :2154): YES, your 'could fill' rule: count a socket's fight only if some creature in the stage's
   cast (castRows) passes its allow and maxThreat, AND its node is dialled (threatLeft) or the socket's chance > 0. A toy each way + plant.
   3-3's shelves (chance 0 since 00ed7ea06) keep working; prove it.
+- ADDED (box a's late counts, after the packet): castBots 1-9 head vs base PASS 40/40 every tier both settings, Normal identical,
+  Easy hits move a little (adult 222 vs 213, middle 47 vs 56, child 99 vs 104), no floor breach: 1-9's move is JUDGED OK by the lead.
+  But fault 1 (growPlan) moves the FULL SEARCH on seeds that grow: seedList.test.ts:49 ('1-1 seed 769 / 47629: replay differs from its
+  search: rebuild the list') and yield.test.ts:67 (the planted case gone). Play replays stored plans, so the lock shows 1-1 unchanged.
+  RULING: first run both ALONE on the base 0060fbd26 (are they fault 1's? name it). If they are: rebuild the 1-1 proven list with
+  tools/engine/seedlist.ts (release.md step 6's widened pin grep, D151), with the before/after list diff in your REPORT (seeds kept,
+  dropped, added, and why each dropped seed no longer replays); `seedlist.ts 1-1 --check` green; tierBots green (if any 1-1 PLAY change
+  shows, re-run the calibration and recommit calibration-main.jsonl, BOTS.md); re-pin yield.test's plant BY PROPERTY, its intent unchanged.
+  Never loosen either test (law 22). w1Arc19.test.ts:191 is the R-165.312 TODO, inherited.
 STEPS:
 1. git checkout -B t-eng-place origin/t-eng-place (must be 6c217e9e8; code 75c9b6771). npm install --legacy-peer-deps first. Read box a's
    late counts (t-eng-place-late: the 3 shards with their totals lines, castBots 1-9 head vs base). Judge 1-9's move (box a's fault 3) by
