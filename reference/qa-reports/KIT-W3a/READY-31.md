@@ -9,7 +9,7 @@
 | R3 | MET on 28cebd143 (re-proven) | w3Teach31 '# tests 3 # pass 3 # fail 0', 'TEACH31 DISTANCE counts: 16 rolls x 3 lines, 0 misses' (boxae/w3Teach31.txt). Not yet on a still (rule 29: bots red). |
 | R4 | PART | R-165.636 beat 3's glowing cap art + always-lit light (art lane); R-165.634 the sky + card; the thorn read (owner: the lead's look lane). |
 | R5 | waits | on R2 and R6. |
-| R6 | PART | R-165.637 the bots (owner: the bots lane). w3Dark31 on 28cebd143 '# tests 2 # pass 2 # fail 0'. dark.test whole on 4d649195f (= 55eacd2cc src) "# tests 25 # pass 25 # fail 0" (boxae/dark-4d649195f.txt). w3Row31 '# tests 6 # pass 6 # fail 0' on 28cebd143. The whole w3 files + dark/darkBots/darkHarness/w3HazardAsks/playerText on 28cebd143: RUNNING at the line, counts to t-kit-w3a-late. |
+| R6 | PART | R-165.637 the bots (owner: the bots lane). w3Dark31 on 28cebd143 '# tests 2 # pass 2 # fail 0'. dark.test whole on 4d649195f (= 55eacd2cc src) "# tests 25 # pass 25 # fail 0" (boxae/dark-4d649195f.txt). w3Row31 '# tests 6 # pass 6 # fail 0' on 28cebd143. w3.test 11/12 there: :94 INHERITED (red alone on 4d649195f; a stale kit pin since c9df31ba7), fixed, alone 1/1. w3Level 7/7, darkHarness 3/3, w3HazardAsks 7/7, playerText 82/82. The whole w3 files + dark/darkBots/darkHarness/w3HazardAsks/playerText on 28cebd143: RUNNING at the line, counts to t-kit-w3a-late. |
 | R7 | MET | 3-1.md (design row, targets :14-15). |
 
 ## BOX ad (11:24 AM Mon 11-30 ET): what moved since box ac (t-kit-w3a 55eacd2cc); 3-1 is NOT READY

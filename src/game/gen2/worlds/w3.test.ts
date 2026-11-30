@@ -92,7 +92,9 @@ function castLeaks(sections: readonly SectionTemplate[], levelIds: readonly stri
 }
 
 test('the draft row: 3-1 drafted on World 3\'s kit going down; no game path reads it (not listed, the live 3-1 is the old section maker)', () => {
-  assert.deepEqual(draftRow(DRAFT), { kit: 'w3', travel: 'down' });
+  // (3-1's row carries its own kit, World 3's with 3-1's graph over it (w3.ts kitLib31), since KIT-W3a box n, the lead's ruling (1),
+  //  c9df31ba7; this pin still said 'w3' and was red from that commit on (KIT-W3a box ae, run alone on 4d649195f); w3Row31.test holds the same)
+  assert.deepEqual(draftRow(DRAFT), { kit: 'w3-31', travel: 'down' });
   assert.ok(!Object.hasOwn(STAGE_TABLE, DRAFT), 'a draft is no STAGE_TABLE row');
   for (const id of Object.keys(DRAFT_TABLE)) assert.ok(!Object.hasOwn(STAGE_TABLE, id), `${id}: a listed stage leaves DRAFT_TABLE`);
   // (before any tool readies it: the game's 3-1 is not gen2's, and travels the plan's way, not the draft's)

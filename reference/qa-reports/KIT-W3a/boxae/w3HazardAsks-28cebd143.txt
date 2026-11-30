@@ -1,0 +1,55 @@
+start 11:42:00 AM
+TAP version 13
+# Subtest: World 3's manifest carries its registry rows: \#dark, \#spore, the puff clock, \#soft@moon; no \#vine or \#thornvine yet
+ok 1 - World 3's manifest carries its registry rows: \#dark, \#spore, the puff clock, \#soft@moon; no \#vine or \#thornvine yet
+  ---
+  duration_ms: 1.434469
+  type: 'test'
+  ...
+# Subtest: World 3's \#dark asked on a node lays dark over it, on 40 seeds x both settings
+ok 2 - World 3's \#dark asked on a node lays dark over it, on 40 seeds x both settings
+  ---
+  duration_ms: 36824.116146
+  type: 'test'
+  ...
+# Subtest: World 3's \#dark@puff asked on a node lays dark and spore over it, on 40 seeds x both settings
+ok 3 - World 3's \#dark@puff asked on a node lays dark and spore over it, on 40 seeds x both settings
+  ---
+  duration_ms: 29423.525208
+  type: 'test'
+  ...
+# Subtest: World 3's \#spore@puff asked on a node lays spore over it, on 40 seeds x both settings
+ok 4 - World 3's \#spore@puff asked on a node lays spore over it, on 40 seeds x both settings
+  ---
+  duration_ms: 28289.553949
+  type: 'test'
+  ...
+# Subtest: World 3's \#soft@moon is refused by name until a brick lays the moon (ENG-MOON)
+ok 5 - World 3's \#soft@moon is refused by name until a brick lays the moon (ENG-MOON)
+  ---
+  duration_ms: 4746.127527
+  type: 'test'
+  ...
+# Subtest: an id World 3 does not register is refused by name (\#vine, \#thornvine@doze: ENG-VINE; \#moon); so is a clock its row does not list
+ok 6 - an id World 3 does not register is refused by name (\#vine, \#thornvine@doze: ENG-VINE; \#moon); so is a clock its row does not list
+  ---
+  duration_ms: 9654.454004
+  type: 'test'
+  ...
+# Subtest: World 3's \#spore with no puff brick in the pool is refused by name
+ok 7 - World 3's \#spore with no puff brick in the pool is refused by name
+  ---
+  duration_ms: 2578.325466
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 112127.696337
+EXIT 0
+end 11:43:52 AM

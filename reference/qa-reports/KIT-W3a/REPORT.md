@@ -11,7 +11,11 @@ STEP 2 DONE (the lead's third ruling): ARC_31 beat 2 'D_' -> 'Dc1_' (w3.ts:701),
  seed 2: all three checks fire; cap-steps on seed 3). 'R1n COUNTS: 16 rolls on the real row: 16 clean, 0 refused on FLAGS ONLY, 0 refused
  on something else, 0 threw; 16/16 lay every asked beat'. w3Teach31 '# tests 3 # pass 3 # fail 0', 'TEACH31 DISTANCE counts: 16 rolls x
  3 lines, 0 misses'. w3Row31 '# tests 6 # pass 6 # fail 0'. tsc 0; generality PASS (26/26 known); knowncheck 0.
-NOT RUN / RUNNING at the line (counts to t-kit-w3a-late): step 3, the 15 other w3*.test files + dark, darkBots, darkHarness,
+STEP 3 (part) on 28cebd143: w3.test '# tests 12 # pass 11 # fail 1': w3.test.ts:94 (:95) INHERITED, red alone on 4d649195f too
+ (boxae/w3test95-alone-on-4d649195f.txt), born c9df31ba7 (11-28, box n moved 3-1's row to kit 'w3-31' by the lead's ruling (1)); its pin
+ still said 'w3' and contradicted w3Row31.test:31. FIXED the stale pin to the ruled row (no rule moved): alone '# tests 1 # pass 1 # fail 0'.
+ w3Dark31 2/2, w3Level 7/7, darkHarness 3/3, w3HazardAsks 7/7, playerText 82/82 (all '# fail 0', boxae/*-28cebd143.txt).
+NOT RUN / RUNNING at the line (counts to t-kit-w3a-late): step 3, the other w3*.test files + dark, darkBots, darkHarness,
  w3HazardAsks, playerText (every importer of w3.ts) on 28cebd143. timecheck, roadmapcheck: not run (shallow clone, box ad). Step 4: no
  LANDED hash was sent to this box. No stills (rule 29: the bots are red, R-165.637).
 OPEN FOR THE LEAD (a design finding, not changed): beat 5 'Dc1_' lays w3-root-down (ONE root, 235 px) on 12/16 rolls, right after beat
