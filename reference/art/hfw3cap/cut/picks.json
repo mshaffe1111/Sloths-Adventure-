@@ -1,0 +1,13 @@
+{
+ "capS": {
+  "file": "capS.png",
+  "cpu": 2.5,
+  "walk": [
+   31,
+   15,
+   341
+  ],
+  "take": "flatS-s23.webp",
+  "units": 130.0
+ }
+}
