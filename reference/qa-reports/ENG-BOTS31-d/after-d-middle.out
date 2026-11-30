@@ -1,0 +1,7 @@
+castBots 3-1, seeds 2,11,25,27,32,38; the floor 100 s (STAGE-RULES.md:77: a climb, 20 s short)
+middle normal PASS 0/6; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x5  (seeds 25,11)
+        fail 2: shrine rescued x2  (seeds 2,32)
+        fail 1: shrine rescued x1  (seeds 27)
+        fail 1: shrine rescued x3  (seeds 38)
+EXIT 0
