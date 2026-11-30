@@ -20,7 +20,15 @@ STEP 2 DONE (a3521c9a2), the puff line by the lead's ruling 11-30 on my PUSHBACK
  generality 26/26 PASS. PLANT (puff socket on w3StillDark31 'a' in place of w3Ledge31, side worktree off a3521c9a2, done 10:42 AM ET):
  RED: '# tests 3 # pass 2 # fail 1', 'TEACH31 DISTANCE counts: 16 rolls x 3 lines, 48 misses' (per roll: 2 hurt hollows between, said
  not after the drop line, on section 1 not the rest before D; boxab/teach31-plant.txt). The distance test is proven.
-NEXT, in order: 1. Step 3: the whole w3 test files on a3521c9a2 (D168; one at a time, 90-min timeouts) and w3Sig31 (box s's, never run); dark.test and
+NEXT, in order: 0. THE LEAD'S NEW ASK (10:42 AM ET, from TAIL-31-a's first look, origin/t-tail-31a 529bd0e8f STILLS.md): READ ONLY at
+ the line, not started. Against reference/design/3-1.md's beat table: (1) beat 3 'P f1' (3-1.md:25) asks "Glowing caps, always lit
+ (sleep: false), as stepping stones over dark water; hops cap to cap"; the kit lays w3-shelf-hops (stone shelves) at the practise node
+ (boxab/dphase.txt index 3, both rolls): THE WRONG BRICK. (2) beat 2 'D_' (3-1.md:24) asks "Three shelves down a wall, 160-200 px
+ each, every one soft"; the kit lays w3-two-roots (roll 1) / w3-cap-down (roll 2) there (dphase index 2): roots and caps, not soft
+ shelves: THE WRONG BRICK. Fix in 3-1's data (pool order or own copies, kitLib31 only) with a test that each beat lays what the design
+ asks + a plant; then R1 (16, full counts); then re-run w3Teach31 (the drop line's thing is 'the next section's first rim': it moves
+ with beat 2's brick). Option B's puff line does not depend on beat 2's brick (it sits on the first rest).
+ 1. Step 3: the whole w3 test files on a3521c9a2 (D168; one at a time, 90-min timeouts) and w3Sig31 (box s's, never run); dark.test and
  darkBots only if the tail has not taken them (ask '@parent'). 2. Step 5: READY-31.md, R1-R7 each with its proof or its owner.
  (C) a tip socket that honours its node gate: ENGINE-WORTHY, the lead puts it on the roadmap after READY (its ruling 11-30).
 NOT RUN this box: the D168 set (every w3 test file, playerText.test, the text readers) on either head; w3Sig31; dark.test; darkBots.
