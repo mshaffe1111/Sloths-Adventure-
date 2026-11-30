@@ -14,6 +14,8 @@
  * The result is a GeneratedStage (what the engine already plays) with the hand-built stages' proto extras, and `gen2` (what was built).
  * Same seed, same stage; Easy and Normal share the seed AND the section sequence (Normal picks, Easy lays the same picks by its rules).
  */
+import { worldVerdictLines } from './worldVerdicts.ts';
+import { layMoon, moveMoon, oneBeam } from '../moon.ts';
 import { withSetting } from '../settingDials.ts';
 import { LAID_ASKS } from './walkedSpan.ts';
 import { rollLook } from '../artRoll.ts';
@@ -3133,6 +3135,15 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
           const period = low + warn + active;
           zones.push({ kind: 'tide', x0: mud.x, x1: mud.x + mud.width, top: mud.y - 210, bottom: mud.y + 14, baseY: mud.y, dir: -1, period, warn, active, offset: R(srng() * period * 10) / 10, force: z.force ?? TIDE.force });
           placed.beats.push({ x: mud.x, letter: 'S' });
+        } else if (z.kind === 'moon') {
+          // (World 3's moon over its steps: moon.ts layMoon marks them moonflowers; the beam's clock is the stage's own, from t 0)
+          // (the steps are laid here, exactly, over the far end of their stone: laid leftward, its near end, going up and left)
+          const foot = pieceOf(z.on);
+          const dir = mirrored !== leftward ? -1 : 1;
+          const steps = Array.from({ length: z.n }, (_, i) => mk(dir > 0 ? foot.x + foot.width - (z.n - i) * z.step : foot.x + (z.n - 1 - i) * z.step, foot.y - (i + 1) * z.rise, z.w, 'stone', 22));
+          const m = layMoon(steps, z.band, z.far ?? 0, dir);
+          zones.push({ kind: 'moon', x0: R(m.x0), x1: R(m.x1), top: R(m.top), bottom: R(m.bottom), baseY: R(m.bottom), dir: 1, period: 0, warn: 0, active: 0, offset: 0, force: 0, moon: m.moon });
+          placed.beats.push({ x: R(m.x0), letter: 'S' });
         } else if (z.kind === 'spore') {
           // (World 3's puff on its piece: gen2/spore.ts, on zones.ts SPORE's beat)
           const shelf = pieceOf(z.on);
@@ -3287,6 +3298,8 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
   for (const t of turns) t.x = t.vine.x;
   // (a stage of legs: a leg laid left may run past x 0, so the whole stage is moved right until it begins at x 0, and its width and
   // foot are those of everything laid)
+  // (every swing moon is the one beam, between its stairs: moon.ts oneBeam; the layout is laid, the shifts below move it whole)
+  oneBeam(zones);
   let spawnX = firstLeft ? RUNWAY - SPAWN_X : SPAWN_X;
   if (routed) {
     const right = R(Math.max(0, -Math.min(...platforms.map((q) => q.x), ...vines.map((v) => v.x - 40))));
@@ -3301,7 +3314,7 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
       // (a water wheel's axle: its buckets moved with the rest, and the piece turns them round it)
       for (const w of stageWheels(platforms)) w.cx += right;
       for (const o of [...gaps, ...asks, ...heartFalls]) { o.x0 += right; o.x1 += right; }
-      for (const z of zones) { z.x0 += right; z.x1 += right; if (z.emit) z.emit = z.emit.map((x) => x + right); for (const l of z.lights ?? []) l.x += right; }
+      for (const z of zones) { z.x0 += right; z.x1 += right; if (z.emit) z.emit = z.emit.map((x) => x + right); for (const l of z.lights ?? []) l.x += right; if (z.moon) moveMoon(z.moon, right, 0); }
       for (const q of sections) {
         q.entry.x += right; q.exit.x += right; q.x0 += right; q.x1 += right;
         for (const k of q.sockets) k.x += right;
@@ -3357,7 +3370,7 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
       for (const w of stageWheels(platforms)) w.cy += down;
       for (const g of gaps) g.y += down;
       for (const k of asks) { k.yTake += down; k.yLand += down; }
-      for (const z of zones) { z.top += down; z.bottom += down; z.baseY += down; for (const l of z.lights ?? []) l.y += down; }
+      for (const z of zones) { z.top += down; z.bottom += down; z.baseY += down; for (const l of z.lights ?? []) l.y += down; if (z.moon) moveMoon(z.moon, 0, down); }
       // (a hollow's hurt line is its floor's top: it moves with the floor (found on 1-1's sections, briefPits.test.ts: the line stood
       // `down` px over the floor on every rolled stage, which is every World 1 stage))
       for (const z of heartFalls) if (z.y !== undefined) z.y += down;
@@ -5002,6 +5015,8 @@ function buildGen2StageOn(req: BuildRequest): Gen2Stage {
   if (traps?.length) st.gen2.errors.push(...trapFaults(traps, st.collectibles.filter((c) => c.type === 'flower' || c.type === 'fruit'), st.enemies));
   // (the caller's own rules, BuildRequest.also: their lines with the rest, each once)
   for (const u of req.also?.(st, req.difficulty) ?? []) if (!st.gen2.errors.includes(u.line)) st.gen2.errors.push(u.line);
+  // (the world's own judges, named on its manifest: R-165.537, worldVerdicts.ts)
+  for (const l of worldVerdictLines(req.kit.manifest.verdicts, st, req.difficulty)) if (!st.gen2.errors.includes(l)) st.gen2.errors.push(l);
   return st;
 }
 
@@ -5065,7 +5080,8 @@ function buildRolledOn(req: BuildRequest): Gen2Stage {
       // refused 2 of 30 chase rolls on Normal's flags from before its lay))
       const nChase = withSetting('normal', () => layChaseStage(n, (uid) => PIECES_OF.get(n)?.get(uid) ?? [], req.kit, false));
       applyVerdicts(n, { ...req, difficulty: 'normal' });
-      n.gen2.errors = [...rollErrors(n.gen2), ...nChase, ...withSetting('normal', () => req.also?.(n, 'normal') ?? []).map((u) => u.line)];
+      n.gen2.errors = [...rollErrors(n.gen2), ...nChase, ...withSetting('normal', () => req.also?.(n, 'normal') ?? []).map((u) => u.line),
+        ...withSetting('normal', () => worldVerdictLines(req.kit.manifest.verdicts, n, 'normal'))];
     }
     const repairs: Repair[] = [...(n?.gen2.repairs ?? [])];
     // (and only the animals Normal kept: Easy's are a subset of Normal's)

@@ -1,3 +1,4 @@
+import { flowerOpen, moonFlowers, type Flower } from './moon.ts';
 import { drawChimes } from './chimeArt.ts';
 import { applySetting } from './settingDials.ts';
 import { buzz } from './haptics.ts';
@@ -656,6 +657,8 @@ export class GameEngine {
   /** World 3's glowworms (zones.ts): how long he has stood still in the dark, and when each sleeping light woke (game time, by id) */
   private glowStill = 0;
   private glowWake = new Map<number, number>();
+  /** the stage's moonflower steps on this setting, with their open windows (moon.ts; 3-4): solid only while open (stepMoon) */
+  private moonSteps: Flower<Platform>[] = [];
   /** when a sleeping glowworm woke, by id (zones.ts litRing reads it; made once, nothing per frame) */
   private readonly wokeAt = (id: number): number | undefined => this.glowWake.get(id);
   /** the glowworm SKY (glowSky.ts, 3-1.md beat 9): each sky's stop clock and the moment it woke, by its dark; and the camera's pull for it */
@@ -1127,6 +1130,8 @@ export class GameEngine {
     this.skyZ = 1;
     this.skyLookPull = 0;
     this.skyLookAt = null;
+    this.moonSteps = moonFlowers(this.currentStage, this.easy ? 'easy' : 'normal');
+    this.stepMoon();
     this.cueRivers = null;
     this.cueTables.clear();
     this.cueTab = null;
@@ -2057,6 +2062,7 @@ export class GameEngine {
       if (this.lanternRun) want = this.lanternRun.night();
       this.darkShow += (want - this.darkShow) * Math.min(1, dt * 3);
       this.stepGlowworms(dt, zones);
+      this.stepMoon();
       if (this.proto?.thorns) this.stepThornVines();
       if (this.w4) this.stepW4(dt);
       if (this.w5) this.stepW5(dt);
@@ -4838,7 +4844,7 @@ export class GameEngine {
     //  hid him in the game, BUILD-17's hanging-moss still: hanging true, calmNow 0. hangCover.test.ts)
     h.holding = !!(p.climbing || p.isVineSwinging || p.hanging);
     h.hanging = !!p.hanging;
-    h.lit = litRing(this.currentStage.zones, p.x, p.y, this.gameTime, this.wokeAt);
+    h.lit = litRing(this.currentStage.zones, p.x, p.y, this.gameTime, this.wokeAt, this.easy ? 'easy' : 'normal');
     h.rope = p.isVineSwinging ? p.swingVineId : p.climbing ? p.climbingVineId : undefined;
     // (the ground he stands on: quiet ground (moss, Platform.quiet) takes a landing without a sound, castPlay.ts; asked again only when he
     //  stands on another platform)
@@ -9257,6 +9263,12 @@ export class GameEngine {
    * World 3's glowworms: standing still in the dark for GLOW_STILL wakes the sleeping lights near him, the far ones a moment later, and
    * they stay lit (the story: he stopped to listen, and the glowworms noticed).
    */
+  /** the moonflowers open and close on the beam's clock (moon.ts): a closed one is out of the world, as a broken crumble is (he falls
+   *  through it the frame it closes; w3flight35.ts flew it so) */
+  private stepMoon() {
+    for (const f of this.moonSteps) f.p.broken = !flowerOpen(f.clocks, this.gameTime);
+  }
+
   private stepGlowworms(dt: number, zones: readonly import('./zones.ts').Zone[] | undefined) {
     const p = this.player;
     // a glowing mushroom's light wakes the glowworms it reaches, carried or set down (puzzleKit.ts ITEM.mushroom)
