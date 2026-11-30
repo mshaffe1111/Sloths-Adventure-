@@ -6,7 +6,7 @@ NOT READY TO LAND. These are this box's last commits, and nothing new was starte
 (2) Then the gates: unit suite in 3 shards, the CI tool line, the lock (lockall --out base.json on 0060fbd26, --check on my head, with its counts line), and the 16 ciTests.known files on both trees.
 (3) 3-8's 'Pg1^' (rising GROUND, not a climb) still refuses 18 lines. It needs a W3 rising ground brick: no R-id yet, for the lead.
 
-## Counts (audit go.sh, AUDIT-W3-c2 scratch.patch, AUDIT_REAL=1, 8 seeds x Normal+Easy; files in rolls/, final head d3a89bfe8 + lip 200 = this commit)
+## Counts (audit go.sh, AUDIT-W3-c2 scratch.patch, AUDIT_REAL=1, 8 seeds x Normal+Easy; files in rolls/, lip 200 is in d3a89bfe8)
 | level | pool short b (base -> now) | content b on ground/climb | rise/fall 0 px | left |
 |---|---|---|---|---|
 | 3-6 | 48 -> 0 | 24 -> 0 | Pc1^ 24 -> 0 | f brick (KIT-W3b-e), finds (R-165.505), V11/V14, quiet line, relic quota |
@@ -17,7 +17,7 @@ The earlier sizes did not clear the asks: rise 126/180 and fall 126/180 were cla
 
 ## What was built
 src/game/gen2/worlds/w3LevelBricks.ts: 12 bricks. bounce-up, bounce-pair, rise-climb, rise-climb-over, fall-climb, fall-climb-hollow, each lit and dark. Each has a find socket and an ocelot socket on a 540-620 px floor. Art: bounce#cap-w3 (inventory W3 best, in game, scale_ok), w3#bank, w3#branch and the vine. No Hugging Face. w3.ts: one import and the W3_LEVEL pool line.
-Tests: w3LevelBricks.test.ts 4/4 (rules on the real lay, 3 rolls each; PLANTED RED: a low lip, a rise that falls, a fall past the corridor, no find, no ocelot). The real-lay test caught lip 205 (exit +3: the cap's reach clamp) and I fixed it to 200. w3Level.test.ts 11/11 after extending its invariant: my kinds keep their own lines, and its World 3 climb set takes my climbs, still World 3's own and never a stand-in.
+Tests: w3LevelBricks.test.ts 4/4 (rules on the real lay, 3 rolls each; PLANTED RED: a low lip, a rise that falls, a fall past the corridor, no find, no ocelot). The real-lay test caught lip 205 (exit +3: the cap's reach clamp) and I fixed it to 200. w3Level.test.ts 7/7 (the joint run: 11 tests, 10 pass, the 1 red being my lay test at lip 205, then 4/4 alone at 200) after extending its invariant: my kinds keep their own lines, and its World 3 climb set takes my climbs, still World 3's own and never a stand-in.
 
 ## Polish check
 No stills this box: I did not shoot the bricks. NOT DONE. Next box shoots them upright and sideways (kitaudit/shoot.mjs) against Pokey: the cap and the lip, the vine down the fall face, and the hollow.
