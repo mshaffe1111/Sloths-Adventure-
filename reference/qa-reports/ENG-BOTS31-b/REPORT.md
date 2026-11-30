@@ -83,4 +83,12 @@ test file run on both trees), D92, D170, CI #93 (every claim with its counts lin
 ## LATE (after the line; stamped Mon 11/30 12:19 PM ET)
 - The CI tool line (gates.yml:157 verbatim) on a605804ff's tree (tools/ identical to cef58fe2e): tests 357, pass 356, fail 0,
   cancelled 0, skipped 0, todo 1 (the known 'chase bots (OPEN, todo): the CHILD bot on Normal reaches the fork' # TODO). Exit 0.
-- castBots x40 AFTER: still running (rows are written only at its end); its table follows on this branch.
+- castBots x40 AFTER: STOPPED by me unfinished (no rows): ENG-BOTS31-a's t-eng-bots31-late (2917eb175) pushed the same run finished
+  (castbots-3-1-after-cef58fe2e.jsonl, 200 rows), and `git diff --stat cef58fe2e HEAD -- tools src` names only darkBots.test.ts, so
+  the bots are byte-identical and the seeded runs replay exactly. Its table (a-'s, BEFORE -> AFTER): child N 3/40 -> 7/40 (lives 55 ->
+  4 pit), child E 0 -> 12/40, middle N 0 -> 8/40 (33 -> 2 pit), middle E 0 -> 8/40, expert N 0 -> 4/40 (32 -> 2 pit); rescues 163/218/
+  253/268/258 -> 71/68/62/81/73; wall-turn stalls 42/51/111/116/104 -> 0. Still 4-12/40: 3-1 is far from the bar.
+- a-'s other late gates on cef58fe2e: importer files 318/314/2 fail (darkBots :602 :849, now re-pinned here: 39/39 on both trees),
+  2 todo; lockall --check 102/102 unchanged; the 16 dark files 100/14 on both trees, the 14 identical (stumps 1, support 1, validate 5,
+  world1 7: inherited). The suite's 3 shards: a- says pending (its next late commit); NOT run by me.
+- NOT FROZEN until the 3 shards' totals are in for a tree that holds this test file (src differs from cef58fe2e only by it).
