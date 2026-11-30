@@ -1925,7 +1925,7 @@ export class FirstTimerRun {
   }
 
   /** stepping off the `d` end of his wood (lo-hi at his feet' height y): does the walk-off come down on a hurt piece (Platform.pit
-   *  'hurt', a thorn bed) or on nothing at all (out of the world)? The span his step-off can carry him past the end: full run speed for
+   *  'hurt', a thorn bed)? The span his step-off can carry him past the end: full run speed for
    *  the fall to the first wood under the end (PHYS.maxRun, PHYS.gravDown), read every 8 px; the first wood under each is what he lands
    *  on (ENG-BOTS31-c, cause L) */
   private offEndHurts(lo: number, hi: number, y: number, d: -1 | 1): boolean {
@@ -1938,8 +1938,9 @@ export class FirstTimerRun {
     const lip = firstUnder(end + d * 8);
     const carry = lip ? Math.min(PHYS.maxRun * Math.sqrt((2 * (lip.y - y)) / PHYS.gravDown), PHYS.maxRun * 0.5) : 24;
     for (let o = 8; o <= Math.max(8, carry); o += 8) {
-      const u = firstUnder(end + d * o);
-      if (!u || u.hurt) return true;
+      // (nothing under at all is no thorn bed: the wall band past a ledge's end, a turn vine's shaft. Read as 'out of the world' it
+      //  turned him away from the turn vine at the wall and he stood, child seed 2 on #9 838-1210 at y 1770, ENG-BOTS31-c's own red)
+      if (firstUnder(end + d * o)?.hurt) return true;
     }
     return false;
   }
@@ -1947,7 +1948,7 @@ export class FirstTimerRun {
   /** the run of wood downEndOf last read him on (lo-hi at his feet), for downEnd's look under its ends */
   private downRun: { lo: number; hi: number } | null = null;
 
-  /** a way DOWN: downEndOf's end, but never an end whose step-off comes down on a hurt piece or out of the world when the other end's
+  /** a way DOWN: downEndOf's end, but never an end whose step-off comes down on a hurt piece when the other end's
    *  does not: the end nearest the way on alone sent him off a shelf's left end, 32 px past the bank's lip under it, into the thorn bed
    *  beyond (by either of its reads: the point straight under him, endOf, and the point 11 px past the end, the dx read, so the look is
    *  on the answer, not on one read); a person sees the thorns under that end and steps off the other one. 3-1's s5 thorn gaps, every

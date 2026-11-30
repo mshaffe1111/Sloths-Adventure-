@@ -533,3 +533,24 @@ test('a way down: on a shelf over the way on, he never steps off an end that dro
   }
   assert.deepEqual(miss, []);
 });
+
+// (ENG-BOTS31-c's own red, castBots on 3-1 after the first reading of the look above: an end with NO wood under it at all (the wall
+// band past a ledge's end, a turn vine's shaft) read as 'out of the world', so he was turned away from the turn vine at the wall and
+// stood: child seed 2 on #9 838-1210 at y 1770, 7 stuck spots where it had none. Nothing under an end is no thorn bed: the turn vine
+// at the wall is still taken)
+test('a way down: a turn vine at his ledge\'s end by the wall, nothing under the wall band: he still takes the vine, never the far end', async () => {
+  const miss: string[] = [];
+  for (const who of await ALL()) for (let k = 1; k <= 3; k++) {
+    let on = false, left = false;
+    downArena({
+      who, k, at: { x: 1000, y: 500 }, cap: 14,
+      platforms: [thin(9001, 600, 500, 610), thin(9002, 70, 900, 1140), { id: 9010, x: 1280, y: -400, width: 120, height: 1500, type: 'solid' } as Platform],
+      vines: [{ x: 1196, topY: 500, bottomY: 900 }],
+      route: [...Array.from({ length: 5 }, (_, i) => ({ x: 1000 + i * 40, y: 500 })), ...Array.from({ length: 10 }, (_, i) => ({ x: 1196, y: 540 + i * 40 })),
+        ...Array.from({ length: 10 }, (_, i) => ({ x: 1150 - i * 40, y: 900 }))],
+      seen: (sim) => { if (sim.p.x < 640 && sim.p.y < 520) left = true; if (sim.p.grounded && sim.standingOn === 9002) on = true; },
+    });
+    if (!on || left) miss.push(`${who.name}${who.setting === 'easy' ? ' easy' : ''} thumb ${k}: ${left ? 'went for the far end' : ''}${on ? '' : ' never down the vine to the storey'}`);
+  }
+  assert.deepEqual(miss, []);
+});
