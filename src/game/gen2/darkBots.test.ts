@@ -274,17 +274,90 @@ test("the seam run's end picked by his facing (seamByFacing, the plant): turned 
  *  onto (842-1080, y 11039) and lands on 826-1280 (y 11320), wood that runs on to the right side wall, the shrine 347 px straight under
  *  it. The way on never comes out past that run, so downEnd read no end and he stood over the shrine turning until stranded (child and
  *  middle on Normal 15 and Easy 27 the same); he steps off the run's open end (826) */
-async function wall15(noOpenEnd: boolean) {
+type Wood = { x: number; y: number; width: number; broken?: boolean; type?: string };
+/** the run of solid wood at y through x: every touching piece at that y, both ways (firsttimer.ts ledgeEnds' run) */
+function woodRun(wood: Wood[], x: number, y: number, half: number): { lo: number; hi: number } | null {
+  const on = (q: Wood) => !q.broken && q.type !== 'bouncy' && Math.abs(q.y - y) <= 8;
+  const first = wood.find((q) => on(q) && x >= q.x - half && x <= q.x + q.width + half);
+  if (!first) return null;
+  let lo = first.x, hi = first.x + first.width;
+  for (let grew = true; grew; ) {
+    grew = false;
+    for (const q of wood) if (on(q) && q.x <= hi + 2 && q.x + q.width >= lo - 2 && (q.x < lo || q.x + q.width > hi)) [lo, hi, grew] = [Math.min(lo, q.x), Math.max(hi, q.x + q.width), true];
+  }
+  return { lo, hi };
+}
+/** the wall run over the shrine on a roll: the lowest run of solid wood that reaches the right side wall (within LAND_HALF: downEnd's
+ *  openR false), the shrine straight under it with no wood between (the way on straight under his run, never out past it) */
+function wallOver(wood: Wood[], maxX: number, exit: { x: number; y: number }, half: number): { lo: number; hi: number; y: number } | null {
+  let best: { lo: number; hi: number; y: number } | null = null;
+  for (const q of wood) {
+    if (q.broken || q.type === 'bouncy' || q.y >= exit.y - 8 || (best && q.y <= best.y)) continue;
+    const run = woodRun(wood, q.x, q.y, 0);
+    if (!run || run.hi + half < maxX || exit.x < run.lo || exit.x > run.hi) continue;
+    if (wood.some((o) => !o.broken && o.y > q.y + 8 && o.y < exit.y - 8 && exit.x >= o.x && exit.x <= o.x + o.width)) continue;
+    best = { ...run, y: q.y };
+  }
+  return best;
+}
+/** the expert on Normal on a toy roll; `stood`: at 0.5 s he is stood on the roll's wall run over the shrine, 30 px in from the wall (its
+ *  `put`), as lip15 is stood (R-165.603). `wall`: his last stand (his last grounded frame) on a run that reaches the right wall with the
+ *  shrine straight under it */
+async function wallRun(seed: number, noOpenEnd: boolean, stood = false) {
   if (readied !== DRAFT) readyDraft(DRAFT);
   const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
   const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
-  return firstTimer(DRAFT, 15, { ...CAST_BOTS.expert.normal!, noOpenEnd }, { cap: 200 });
+  const { LAND_HALF } = await import('../physics.ts');
+  let last: { x: number; y: number } | null = null, wood: Wood[] = [], maxX = Infinity, exit = { x: NaN, y: NaN };
+  let put = null as { lo: number; hi: number; y: number } | null, looked = !stood;
+  const r = firstTimer(DRAFT, seed, { ...CAST_BOTS.expert.normal!, noOpenEnd }, { cap: stood ? 40 : 200, onFrame(sim) {
+    wood = sim.platforms as Wood[];
+    maxX = (sim.e as unknown as { walls: { maxX: number } }).walls.maxX;
+    exit = { x: sim.stage.exitTotemX, y: sim.stage.exitTotemY };
+    if (!looked && sim.e.gameTime > 0.5) {
+      looked = true;
+      put = wallOver(wood, maxX, exit, LAND_HALF);
+      if (put) { sim.stand(Math.min(put.hi, maxX) - 30, put.y); sim.p.vx = 0; }
+    }
+    if (sim.p.grounded) last = { x: sim.p.x, y: sim.p.y };
+  } });
+  let wall: { lo: number; hi: number; y: number } | null = null;
+  const at = last as { x: number; y: number } | null;
+  const run = at && woodRun(wood, at.x, at.y, LAND_HALF);
+  if (at && run && run.hi + LAND_HALF >= maxX && exit.x >= run.lo && exit.x <= run.hi && exit.y > at.y) wall = { ...run, y: at.y };
+  return { r, wall, exit, put };
 }
+/** the plant's roll, found BY PROPERTY (D151; the lead's ruling 11-28, ENG-TIME-c): the toy's rolls move with the clock (R-165.615's glow
+ *  stops re-rolled roll 15, whose planted run then reached the shrine at 138.2 s), so the plant names no seed. His own run lands him on
+ *  the wall run on few rolls (with the stops: none of 1-40, rolls 74 and 106 of 1-120; a search to there cost 620 s), and the tower's foot
+ *  has the shape on nearly every roll, so he is STOOD on it (wallRun's `stood`): the first of the toy's rolls 1-WALL_ROLLS whose planted
+ *  stand (noOpenEnd) stays on that run short of the shrine, and whose stand with the open end read steps off and reaches the shrine (the
+ *  end picked is what takes him down). (ENG-TIME-c's probe: on 68bd86b2 rolls 1 and 4 of 1-6; with the stops rolls 3, 6 and 9 of 1-9) */
+const WALL_ROLLS = 40;
+async function wallRoll() {
+  for (let seed = 1; seed <= WALL_ROLLS; seed++) {
+    const planted = await wallRun(seed, true, true);
+    if (!planted.put || planted.r.end === 'shrine' || planted.wall?.y !== planted.put.y) continue;
+    const readRun = await wallRun(seed, false, true);
+    if (readRun.r.end === 'shrine') return { seed, planted, read: readRun.r, readPut: readRun.put };
+  }
+  return null;
+}
+/** the found roll, searched ONCE for the green test and the plant both (the search is the cost: 14-27 s) */
+let wallFound: ReturnType<typeof wallRoll> | undefined;
+const wallOnce = () => (wallFound ??= wallRoll());
 
-test("the way on straight under a run that ends at a side wall: on Normal roll 15 the expert steps off its open end and reaches the shrine (GREEN; planted: noOpenEnd)", () => onDarkToy(async () => {
-  const r = await wall15(false);
-  assert.equal(r.end, 'shrine', `he reached the shrine (${r.end} at ${r.time}; ${JSON.stringify(r.stuck.slice(-2).map((s) => s.what))})`);
-  assert.ok(!r.stuck.some((s) => /fell back down/.test(s.what)), `never fell back down again and again (${JSON.stringify(r.stuck.map((s) => s.what))})`);
+// (RETIRED by the lead's ruling, ENG-TIME-c / LANDER-e: 'on Normal roll 15 the expert steps off its open end and reaches the shrine'.
+//  R-165.615's glow stops re-rolled roll 15: planted (noOpenEnd) it reaches the shrine too (138.2 s), so it no longer exercised the
+//  skill and could not fail. Its green half is the stood test below, on the same found roll as the plant.)
+test("the way on straight under a run that ends at a side wall: on a toy roll found by its shape, the expert stood on wood by the right wall over the shrine steps off its open end and reaches the shrine, no stall on that run (GREEN; planted: noOpenEnd)", () => onDarkToy(async () => {
+  const found = await wallOnce();
+  assert.ok(found, `a toy roll of 1-${WALL_ROLLS} whose planted stand stays on wood by the right wall over the shrine, and whose stand with the open end read reaches it`);
+  const { seed, read: r, readPut: put } = found;
+  assert.ok(put, `roll ${seed}: he was stood on the wall run over the shrine`);
+  assert.equal(r.end, 'shrine', `roll ${seed}: he reached the shrine (${r.end} at ${r.time}; ${JSON.stringify(r.stuck.slice(-2).map((s) => s.what))})`);
+  assert.ok(!r.stuck.some((s) => Math.abs(s.y - put!.y) <= 4 && s.x >= put!.lo && s.x <= put!.hi), `roll ${seed}: no stall on the wall run ${put!.lo}-${put!.hi} (y ${put!.y}) (${JSON.stringify(r.stuck)})`);
+  assert.ok(!r.stuck.some((s) => /fell back down/.test(s.what)), `roll ${seed}: never fell back down again and again (${JSON.stringify(r.stuck.map((s) => s.what))})`);
 }));
 
 /** roll 15's lip (ENG-DARK box 24): going down, the expert on Normal walks left on 367-719 (y 7063) to its end, the way on dropping
@@ -320,9 +393,13 @@ test("the lip read as straight under him (noLipEnd, the plant): the expert goes 
   assert.ok(atLip >= 8, `to and fro at the lip (${atLip.toFixed(1)} s there)`);
 }));
 
-test("no end picked under that run (noOpenEnd, the plant): the expert stands over the shrine by roll 15's right wall until stranded (RED)", () => onDarkToy(async () => {
-  const r = await wall15(true);
-  assert.notEqual(r.end, 'shrine', `stranded by the wall (${r.end} at ${r.time})`);
+test("no end picked under that run (noOpenEnd, the plant): on a toy roll found by its shape, the expert stood on wood by the right wall over the shrine stays there until stranded (RED)", () => onDarkToy(async () => {
+  const found = await wallOnce();
+  assert.ok(found, `a toy roll of 1-${WALL_ROLLS} whose planted stand stays on wood by the right wall over the shrine, and whose stand with the open end read reaches it`);
+  const { seed, planted: { r, wall, exit, put }, read } = found;
+  assert.notEqual(r.end, 'shrine', `roll ${seed}: stranded by the wall (${r.end} at ${r.time})`);
+  assert.ok(wall && put && wall.y === put.y, `roll ${seed}: stood on ${put!.lo}-${put!.hi} (y ${put!.y}), his last stand on it by the right wall, the shrine at (${exit.x}, ${exit.y}) under it`);
+  assert.equal(read.end, 'shrine', `roll ${seed}: with the open end read he reaches the shrine (${read.end} at ${read.time})`);
 }));
 
 /** roll 26's way down (ENG-DARK box 16): the middle on Normal runs off 5 (y 1188) past 6 (224-460, y 1469), where the way drops, onto
@@ -755,4 +832,103 @@ test("one line for one lesson: the dark's fallback waits while the stage's own t
   assert.match(plain[0], new RegExp(`${ZONE_LINE.darkStill.replace(/[?.]/g, '\\$&')}$`));
   const both = await darkSaid(true);
   assert.deepEqual(both.map((s) => s.replace(/^.*: /, '')), [still], `one line for one lesson, the teach's:\n${both.join('\n')}`);
+});
+
+/** R-165.601's give-ups (ENG-DARKW box 6): on 3-1 x40 the child on Easy gave up 3 dark stops whose light HAD woken (rolls 23, 24, 57:
+ *  each a run-off rim landed on facing away; the step back, the turn and the stand woke the light 2.1-2.3 s in, lit his lead ~4.3 s in,
+ *  and GLOW_GIVEUP (4 s from the stop's start) fired first). A woken light is waited for; the give-up is for a light that never wakes.
+ *  On the toy row (onDarkToy), roll 23: the rim at x 876, y 5509 */
+test("a dark stop's light that has WOKEN is waited for, never given up: the child on Easy toy roll 23 waits at the run-off rim at x 876, y 5509 until its light is lit, and goes over lit (GREEN; planted: noWokeWait)", () => onDarkToy(async () => {
+  const { firstTimer, FT_CHILD_EASY } = await import('../../../tools/inspect/firsttimer.ts');
+  const r = firstTimer(DRAFT, 23, { ...FT_CHILD_EASY, setting: 'easy' }, { cap: 130, dotSetting: true });
+  assert.ok(r.dark, 'a dark record');
+  assert.deepEqual(r.dark.gaveUp, []);
+  assert.deepEqual(r.dark.unlit, []);
+}));
+
+test("the give-up taken on a WOKEN light too (noWokeWait, the plant): the child on Easy toy roll 23 gives up the run-off rim at x 876, y 5509 (RED)", () => onDarkToy(async () => {
+  const { firstTimer, FT_CHILD_EASY } = await import('../../../tools/inspect/firsttimer.ts');
+  const r = firstTimer(DRAFT, 23, { ...FT_CHILD_EASY, setting: 'easy', noWokeWait: true }, { cap: 130, dotSetting: true });
+  assert.ok(r.dark?.gaveUp.some((g) => g.startsWith('the rim at x 876, y 5509 ')), JSON.stringify(r.dark?.gaveUp));
+}));
+
+/** R-165.597 (ENG-DARKW box 3's trace, middle Easy 13 on f6c18672): a DOUBLE pressed 208 px out from a dark rim, past GLOW_JUMP (200),
+ *  his second press made: the pair carried him over the rim at the left end of its piece and down 281 px into the dark, unlit. glowJump
+ *  judged the press by its distance alone. The SHAPE hand-built (lipToy's way): on the draft's engine his ground and his dark are set
+ *  aside for the toy's: a floor 446 px long, its left end a dark rim over a landing 281 px below and past it; the rim's light sleeps (an
+ *  id no stage light has) and wakes the frame his stop is taken. The middle on Easy is stood 208 px in from the rim, running at it at
+ *  full speed, and his thumb is given a double toward it (pending: the press comes through startJump and all his own draws). The press
+ *  planted (x from the rim, kind, its second press) and the run's dark verdict (FTRun.dark: litAhead over the toy rim's crossings) */
+async function doubleToy(noJumpFlight: boolean) {
+  if (readied !== DRAFT) readyDraft(DRAFT);
+  const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
+  const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
+  const { RimWatch } = await import('./dark.ts');
+  const { PHYS } = await import('../physics.ts');
+  type Piece = { id: number; x: number; y: number; width: number };
+  type Rim = { piece: Piece; dir: -1; x: number; y: number; light: { id: number; sleep: boolean } };
+  type Jump = { x: number; kind: string; d2: number; pressed2: boolean };
+  type Bot = {
+    e: { gameTime: number; glowWake: Map<number, number> }; t: number; jump: Jump | null;
+    glowStop: { rim: unknown } | null; glowRims: unknown; rimWatch: unknown;
+    pending: { at: number; dir: -1; kind: 'double'; off: boolean; want: number } | null;
+    prog: { pts: Array<{ x: number; y: number }>; cur: number }; placeAt(x: number, y: number): void; watchRims(): void;
+  };
+  const OUT = 208, DROP = 281, LONG = 446;
+  let rim: Rim | undefined, press: Jump | undefined, stopAt: number | undefined, woke: number | undefined, airAt: number | undefined;
+  const r = firstTimer(DRAFT, 1, { ...CAST_BOTS.middle.easy!, noJumpFlight } as never, { cap: 20, dotSetting: true, onFrame(sim, b) {
+    const bot = b as unknown as Bot, p = sim.p;
+    if (!rim) {
+      if (sim.e.gameTime <= 0.5 || !p.grounded) return;
+      const like = sim.platforms[0], Y = p.y, id = Math.max(...sim.platforms.map((q) => q.id)) + 1;
+      const floor = { ...like, id, x: p.x - OUT, y: Y, width: LONG, type: 'solid' as const, broken: false };
+      const land = { ...like, id: id + 1, x: floor.x - p.width - 400, y: Y + DROP, width: 400, type: 'solid' as const, broken: false };
+      sim.platforms.length = 0;
+      sim.platforms.push(floor, land);
+      const light = { x: land.x + land.width / 2, y: land.y - p.height, r: p.height * 4, sleep: true, id: Math.max(0, ...lightIds(sim.stage)) + 1 };
+      rim = { piece: floor, dir: -1, x: floor.x, y: Y, land: { x: floor.x - p.width, y: land.y }, light, onto: land, drop: true } as unknown as Rim;
+      bot.glowRims = [rim];
+      bot.rimWatch = new RimWatch([rim as never]);
+      bot.placeAt(floor.x + OUT, Y);
+      Object.assign(p, { vx: -PHYS.maxRun, facing: -1 });
+      bot.watchRims();
+      const pts = bot.prog.pts, way = [floor.x + LONG, floor.x + OUT, floor.x, land.x + land.width - p.width, land.x + land.width / 2]
+        .map((x) => ({ ...pts[0], x, y: x >= floor.x ? Y : land.y }));
+      pts.splice(0, pts.length, ...way);
+      bot.prog.cur = 2;
+      // (his thumb's double toward the rim, pressed on the next frame through startJump and his own draws)
+      bot.pending = { at: 0, dir: -1, kind: 'double', off: false, want: 0 };
+      return;
+    }
+    if (!press && bot.jump) press = { ...bot.jump };
+    if (press && bot.jump && bot.jump.pressed2) press.pressed2 = true;
+    const stop = bot.glowStop;
+    // (the stop on the ground at the toy rim wakes its light; a stop from the air (glowWait's overStop) is named, not woken)
+    if (stop && stop.rim === rim && p.grounded && woke === undefined) {
+      stopAt = (p.x - rim.x) * rim.dir * -1;
+      bot.e.glowWake.set(rim.light.id, woke = bot.e.gameTime);
+    }
+    if (stop && stop.rim === rim && !p.grounded && airAt === undefined) airAt = Math.round((p.x - rim.x) * rim.dir * -1);
+  } });
+  return {
+    press: press && { out: Math.round((press.x - (rim?.x ?? 0)) * -(rim?.dir ?? -1)), kind: press.kind, second: press.pressed2 },
+    stopAt, airAt, woke, unlit: r.dark?.unlit ?? [], crossed: r.dark?.crossed ?? 0, rim: rim && `the rim at x ${rim.x}, y ${Math.round(rim.y)}`,
+  };
+}
+
+test("a DOUBLE pressed past GLOW_JUMP toward a dark rim is judged by its planned flight: the middle on Easy, 208 px from the rim, his double planted, stops until the landing is lit and goes over lit (GREEN; planted: noJumpFlight)", async () => {
+  const o = await doubleToy(false);
+  assert.ok(o.rim, `the toy rim was laid (${JSON.stringify(o)})`);
+  assert.ok(o.stopAt !== undefined && o.stopAt >= 200, `his stop was taken at the press, past GLOW_JUMP (${o.stopAt} px out)`);
+  assert.ok(o.crossed >= 1, `he went over the rim (${o.crossed})`);
+  assert.deepEqual(o.unlit, []);
+});
+
+test("the planned flight not read (noJumpFlight, the plant): the middle on Easy's double, pressed 208 px from the dark rim, carries him over it dark (RED)", async () => {
+  const o = await doubleToy(true);
+  assert.ok(o.press, 'the planted press happened');
+  assert.equal(o.press.out, 208, 'pressed 208 px from the rim, past GLOW_JUMP');
+  assert.equal(o.press.kind, 'double');
+  assert.ok(o.press.second, 'his second press was made');
+  assert.ok(o.unlit.length >= 1, `over the rim with its landing dark (${JSON.stringify(o.unlit)})`);
 });

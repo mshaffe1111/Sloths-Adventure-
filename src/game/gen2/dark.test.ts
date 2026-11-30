@@ -125,9 +125,26 @@ test("ruling A: the glowworms' dark is the grotto's air: 3-1's first draft roll 
   assert.ok(glow.length, 'a glowworm dark');
   const inDark = (st.checkpoints ?? []).filter((c) => glow.some((z) => c.x >= z.x0 && c.x <= z.x1 && c.y >= z.top && c.y <= z.bottom));
   assert.ok(inDark.length >= 3, `flags stand in the glowworms' dark (${inDark.length})`);
-  // (the fireflies' dark, Worlds 6 and 8, keeps 'nothing stands inside')
-  assert.equal(keepsClear({ kind: 'dark', lights: [{ x: 0, y: 0, r: 190 }] }), true);
-  assert.equal(keepsClear({ kind: 'dark', lights: [{ x: 0, y: 0, r: 190, sleep: true, id: 1 }] }), false);
+  // (the fireflies' dark, Worlds 6 and 8, keeps 'nothing stands inside'; the glowworms' dark is marked by its kind, awake or asleep)
+  assert.equal(keepsClear({ kind: 'dark' }), true);
+  assert.equal(keepsClear({ kind: 'dark', glow: true }), false);
+}));
+
+// (ENG-FLAG-b, the lead's ruling 11-28) the lay wakes the cave mouth's and the run-offs' glowworms (awakeLights), and a shelf with no rim
+//  hangs none: 3-1's real row laid glowworm darks with NO light asleep, and keepsClear's old proxy ('a sleeping light') read them as the
+//  fireflies' dark and took 557 flags down over 16 rolls (pipeline.ts flagInZone). The glowworms' dark is marked by its KIND (Zone.glow)
+test("the glow marker: a glowworm dark whose lay left no glowworm asleep still lets a flag stand (its kind, never its lights)", () => onDarkToy(() => {
+  const st = built(1);
+  const z = (st.zones ?? []).find((q) => q.kind === 'dark')!;
+  // (a) the brick's own emitters lay the dark again over one wide shelf right across its box: no rim, no landing, no glowworm
+  const shelf = { id: 1, x: z.x0 - 200, y: z.bottom - DARK_GLOW.below, width: z.x1 - z.x0 + 400, height: 40, type: 'solid' } as Platform;
+  const bare = relay(z, [shelf], 0);
+  assert.equal(bare?.kind, 'dark', 'the brick laid a dark');
+  assert.equal(bare.lights!.some((l) => l.sleep), false, 'no glowworm asleep in it');
+  assert.equal(keepsClear(bare), false, "the bare shelf's glowworm dark keeps a flag clear");
+  // (b) a rolled glowworm dark with every glowworm woken (as the cave mouth's are): still the grotto's air
+  const woken: Zone = { ...z, lights: (z.lights ?? []).map((l) => ({ ...l, sleep: false })) };
+  assert.equal(keepsClear(woken), false, 'the rolled glowworm dark, every light awake, keeps a flag clear');
 }));
 
 test("darkFlags: a flag in the glowworms' dark with no glow lit within 1 s of standing at it: RED (its glowworms taken away); the roll as laid: GREEN", () => {
@@ -394,6 +411,29 @@ test("a wall rim's light hangs no deeper than a stop on the rim reaches (GLOW_RE
   const zones: Zone[] = stage.zones.map((z) => ({ ...z, lights: z.lights!.map((l) => (l === rim.light ? deep : l)) }));
   const red = darkGaps({ ...stage, zones });
   assert.ok(red.some((m) => m.includes(`a sleeping light no stop wakes: ${named(rim)}`)), red.join('; ') || 'nothing named');
+}));
+
+/** R-165.601 (KIT-W3a-l 11-28): darkRims gave each rim the NEAREST light covering its landing, not one its own stop reaches, so a rim
+ *  borrowed a neighbour's light and darkGaps judged it against the wrong one (dark.ts darkRims). The SHAPE toy: deepDrop's 560 px drop
+ *  (its own light hung at the stop's reach, still over the landing), plus a neighbour's sleeping light hung over that landing nearer
+ *  it, past any stop on the rim's piece. Planted: the nearest light taken (the old pick): RED */
+test("R-165.601: a rim takes a light its OWN stop wakes over a neighbour's nearer one: a SHAPE toy, deepDrop's 560 px drop plus a neighbour's sleeping light nearer its landing that no stop on the rim's piece wakes: darkRims gives the rim its own light and darkGaps is GREEN", () => onDarkToy(() => {
+  const d = deepDrop(560, () => 0, null);
+  assert.ok(d, 'a deep drop on a real rim');
+  const { stage, rim } = d;
+  const own = rim.light!;
+  const z = stage.zones.find((q) => q.lights?.includes(own))!;
+  const wakes = (l: { x: number; y: number }) => { for (let x = rim.piece.x + 10; x <= rim.piece.x + rim.piece.width - 10; x += 10) if (glowReaches(l, x, rim.piece.y, rim.dir)) return true; return false; };
+  assert.ok(Math.hypot(own.x - rim.land.x, own.y - rim.land.y) <= own.r && wakes(own), 'its own light covers the landing and a stop on its piece wakes it');
+  // (the neighbour's: over the landing, DARK_ZONE.lightUp up, past the stop's reach (the 560 px drop's landing lies past it))
+  const ids = stage.zones.flatMap((q) => q.lights ?? []).map((l) => l.id ?? 0);
+  const near = { x: rim.land.x, y: rim.land.y - DARK_ZONE.lightUp, r: own.r, sleep: true, id: Math.max(...ids) + 1 };
+  assert.ok(Math.hypot(near.x - rim.land.x, near.y - rim.land.y) < Math.hypot(own.x - rim.land.x, own.y - rim.land.y), 'the neighbour hangs nearer the landing');
+  assert.ok(!wakes(near), 'no stop on the rim\'s piece wakes the neighbour');
+  const two = { platforms: stage.platforms, zones: stage.zones.map((q) => (q === z ? { ...q, lights: [...q.lights!, near] } : q)) };
+  const got = darkRims(two).find((q) => q.piece === rim.piece && q.dir === rim.dir)!;
+  assert.equal(got.light, own, `the rim's light: its own at ${own.x},${own.y}, not the neighbour's at ${near.x},${near.y} (got ${got.light?.x},${got.light?.y})`);
+  assert.deepEqual(darkGaps(two).filter((m) => m.includes(named(rim))), []);
 }));
 
 test("an edge BEHIND a dark-rim drop's landing is no edge he lands toward (the lead's ruling (i)): a SHAPE toy, a deep drop on a real rim whose landing piece ends 60 px behind his touchdown (BEHIND), out of that drop's light: darkLandings GREEN; that edge judged as one he lands toward: RED (the plant)", () => {

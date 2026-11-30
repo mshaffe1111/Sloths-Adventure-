@@ -1,0 +1,6 @@
+CAUGHT the old line back (only a put-back reads soft; a dip reads hurt) # fail 2
+CAUGHT a heart (a thorn bed) read as soft # fail 1
+CAUGHT a floor read as hurt # fail 3
+CAUGHT a climb-out read as hurt # fail 1
+CAUGHT 4 of 4
+exit 0

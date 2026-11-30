@@ -1,0 +1,5 @@
+seed 1 rim 939,4481 d1 w395 off 230: press null unlit 0 
+seed 1 rim 939,4481 d1 w395 off 290: press null unlit 0 
+seed 2 rim 915,3942 d1 w404 off 230: press 815 px single d2 0.432 hold 0.175 unlit 0 
+seed 2 rim 915,3942 d1 w404 off 290: press 812 px single d2 0.465 hold 0.196 unlit 0 
+seed 3 rim 932,3925 d1 w408 off 230: press 842 px single d2 0.409 hold 0.452 unlit 0 

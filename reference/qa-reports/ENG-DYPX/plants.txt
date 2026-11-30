@@ -1,0 +1,4 @@
+s/if (T \&\& !pc.block \&\& !dyPx) dy \*= T.rise;/if (T \&\& !pc.block) dy *= T.rise;/ => # fail 1
+s/let dy = dyPx ? roll(rng, dyPx) : /let dy = / => # fail 3
+s/if (dyPx \&\& dy !== dy0) throw/if (false \&\& dy !== dy0) throw/ => # fail 1
+s/if (dyPx \&\& pl.kind !== 'pit' \&\& pl.dy !== undefined) throw/if (false) throw/ => # fail 1

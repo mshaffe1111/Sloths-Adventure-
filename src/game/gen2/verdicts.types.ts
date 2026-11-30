@@ -107,6 +107,8 @@ export type VerdictName =
   | 'drop.lethal-in-no-lethal' // any lethal drop on a `no-lethal` stage (1-1 on either setting): the roll fails by this name
   | 'drop.unwarned' //            a lethal drop without Dot's line and the sign
   | 'drop.look-lies' //           a drop drawn with another kind's look (lethal painted as ground, soft painted as water, a hurt floor as either)
+  | 'drop.hurt-must-take' //      a hurt floor first under a descent he must take off a storey above (a tower's walk-off ends, R-165.604 (a)):
+  //                              its own gap's lips are the hazard he jumps, never this
   | 'drop.untyped' //             a gap on the route the builder laid with no Drop record (every fall must be stated, never inferred)
   | 'hazard.untaught' //          a hurt drop before the end of its lesson's showing piece, or within the row's clearStart of the spawn
   | 'chain.mount' //              a chain's first bounce cap needs more than a plain hop from the ground before it (R-165.138, promises11 mountVerdicts)
