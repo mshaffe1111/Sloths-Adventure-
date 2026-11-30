@@ -114,3 +114,20 @@ tools/art/kitaudit/shoot.mjs needs a served build). Next box: one still per spot
   different stage (my first trace was of the wrong stage; caught by x 20000+ and water on a tower).
 Lessons applied: D167 (checked paths with git on both revs), D170 (the fix is judged by castBots on the real 3-1, not its toy),
 CI #93 (every number above carries where it was counted; castBots NOT RUN to counts is said so), D15/D151 (no pin moved: no code).
+
+## LATE COUNTS: castBots x40 on 3-1's CURRENT head (landed 12:34 PM ET, EXIT 0, 200 rows: castbots-3-1-a406a4462.jsonl)
+
+Tree a406a4462 + a605804ff (scratch). BEFORE = ENG-BOTS31-a's rows on b64e88040 + the same bots (castbots-3-1-after-cef58fe2e.jsonl).
+Counted from the rows (pass, runs rescued, rescues, lives, stuck lines); castBots' own PASS lines in castbots-3-1-a406a4462.out agree.
+
+| bot setting | pass b64e -> a406 | rescued runs | rescues | lives (all booked 'pit') | stuck lines |
+|---|---|---|---|---|---|
+| child normal | 7/40 -> 4/40 | 33 -> 36 | 71 -> 93 | 4 -> 7 | 106 -> 143 |
+| child easy | 12/40 -> 12/40 | 28 -> 28 | 68 -> 48 | 0 -> 0 | 92 -> 82 |
+| middle normal | 8/40 -> 7/40 | 32 -> 33 | 62 -> 87 | 2 -> 8 | 84 -> 105 |
+| middle easy | 8/40 -> 9/40 | 32 -> 31 | 81 -> 58 | 0 -> 0 | 131 -> 93 |
+| expert normal | 4/40 -> 6/40 | 36 -> 34 | 73 -> 97 | 2 -> 16 | 94 -> 105 |
+
+Every fail is still 'shrine rescued'. LIVES ROSE on the current head: 8 -> 31 on Normal only, on seeds child {1,2,17,25,35},
+middle {2,11,25,27,32,38}, expert {1,4,5,9,12,15,17,20,24,25,26,27,34}. The 6 I traced are all the s5 thorn bed (cause L); the other
+25 are NOT traced: whether they are the same bed is the next box's first check (trace.ts on those seeds, 2 min each).
