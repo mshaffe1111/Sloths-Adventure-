@@ -5,11 +5,15 @@ Head: t-kit-w3b **2baea3ed2** (pushed, ls-remote equal) = baf8b8c8a + 3-2's real
 602179ef7 + 1021417f8) + ce9d8204d (step 1 counts) + 2baea3ed2 (step 2). tsc 0; generalitycheck PASS (68 files, 26/26 known).
 1. **OPEN RED, OURS: w3Teach32.test.ts (test 2) 8/16, glow only** (box7/w3Teach32.txt): on normal 2, easy 2, easy 3, normal 4, easy 4,
    easy 5, easy 6 and easy 8, an ocelot with socket **'topup'** stands on C's (w3-root-lit) ENTRY bank, 116 px after the glow line
-   (seed 2 Normal: line x 16673, topup x 16789 y 587, the entry bank; box7/between32 probe). Cause so far: C's own **ocelot2** socket is
-   NOT laid on those rolls, so the node's ask 'ocelot*2' is topped up (pipeline.ts topUpFoes :4136-4201). Next: find which of the
-   three skip paths drops ocelot2 (pipeline.ts:3835 `opening`, :3838 `patchFor` null on its patch [0.55, 0.8], or :3842 `foeInZone` AFTER
-   the ask's count is spent), then fix it in C's brick (rootLit32 or w3RootLit); never by loosening the test. It is the same top-up onto
-   entry banks as box 6's open red (w3Level.test.ts:261): if the root is the top-up's piece choice, tag it ENGINE-WORTHY (rule 22).
+   (seed 2 Normal: line x 16673, topup x 16789 y 587, the entry bank; box7/between32 probe). TRACED (a TRACE32 log in pipeline.ts,
+   reverted, never committed): C's **ocelot2** IS laid by the socket fill (seed 2 Normal: at 18626, patch [18329,18675]; no skip at :3835
+   opening, :3838 patchFor or :3842 foeInZone) and is NOT spaced out by poissonPlace (:3920) on Normal 2 and 4; it is dropped AFTER: on
+   Normal the suspect is :3943 (`foeInZone` on the final x: a zone an emitter laid after the fill, likely C's Normal-only patch at 0.72 or
+   its dark ends); on Easy (6 of the 8) the 60% cut :3933-3941 (C's watchers are `easy: 'soften'`, not 'stay'). Either way the ask's
+   count is short and the ask's top-up (:3969-3970 -> topUpFoes :4136-4201) stands the missing ocelot on C's ENTRY bank. Next: confirm
+   :3943 on Normal 2/4 (one log line), then fix where the cause is: C's watcher spots outside the patch zones, and on Easy 'stay' for
+   an ASKED watcher (the ask fixes the count) or the top-up never on an entry bank (ENGINE-WORTHY, rule 22: the same top-up as box 6's
+   open red w3Level.test.ts:261). Never by loosening the test.
 2. **The quiet line, traced as the lead asked (no data changed)**: the search's length repair (pipeline.ts:5202-5209, repairs kind
    'length' on every roll, box7/grow32.txt) calls growPlan (:5334); its works list (:5341, nodes reversed) gives the new slot to the
    last working node, S (n14): w3-root-den laid twice; ocelot*3 fills only the first; the second (4,380 px) is empty on Normal. Lead to rule.
