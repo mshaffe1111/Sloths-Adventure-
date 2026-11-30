@@ -14,13 +14,16 @@
 import '../headlessDom.ts';
 import { readied, readyDraft } from '../../../tools/engine/draft.ts';
 import { LISTED, type ListedStage } from './listed.ts';
-import { W3_DOWN, W3_LEVEL } from './worlds/w3.ts';
-import type { WorldKit } from './types.ts';
+import type { SectionTemplate, WorldKit } from './types.ts';
+import FROZEN from './darkToyPool.json' with { type: 'json' };
 
 export const DRAFT = '3-1';
 if (readied !== DRAFT) readyDraft(DRAFT);
-/** the frozen pool: World 3's sections on dcccd1641, in its order (w3.ts w3Manifest) */
-export const DARK_SECTIONS = [...W3_DOWN, ...W3_LEVEL];
+/** the frozen pool: World 3's sections on dcccd1641, in its order (w3.ts w3Manifest), held as DATA (darkToyPool.json, written from
+ *  W3_DOWN + W3_LEVEL on t-eng-w3 0060fbd26, where every dark test was green). KIT-W3a-ad: imported live from w3.ts, the pool was not
+ *  frozen: 3-1's build gave w3-ledge and w3-walk their own dark ends (the lead's ruling 11-28, 3-1.md :17-18), and 8 roll-pinned dark
+ *  tests moved with them. A brick is plain data (no function in the 11), so the copy is exact */
+export const DARK_SECTIONS: readonly SectionTemplate[] = FROZEN as unknown as SectionTemplate[];
 const real: ListedStage = LISTED[DRAFT];
 /** the guard (KIT-W3a-y, the lead's order on TAIL-DARKSLOW's find, t-darkslow 12156bb1d): a frozen toy pool must carry no graph. On the
  *  kit head 3-1's row kit is 'w3-31' (w3.ts kitLib31), which adds 3-1's graph and brief (ARC_31, BRIEF_31 dealExact); kept over the frozen

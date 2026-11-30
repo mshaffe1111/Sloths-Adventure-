@@ -424,12 +424,13 @@ async function ahead26(noLandAhead: boolean) {
   return Object.assign(r, { climbs });
 }
 
-test("landed ahead on the way's own floor: on Normal roll 26 the middle walks on from where he came down, never back up the trunk (GREEN; planted: noLandAhead)", async () => {
+test("landed ahead on the way's own floor: on Normal roll 26 the middle walks on from where he came down, never back up the trunk (GREEN; planted: noLandAhead)", () => onDarkToy(async () => {
+  // (KIT-W3a-ad: on the toy, as its plant below; it played the real draft, which since kitLib31 rolls 3-1's own string, not this roll 26)
   const r = await ahead26(false);
   assert.ok(!r.stuck.some((s) => /on a trunk|fell back down/.test(s.what)), `no climb back up and fall again (${JSON.stringify(r.stuck.map((s) => s.what))})`);
   assert.equal(r.rescues, 0, `no rescue in his first 30 s (${r.rescues})`);
   assert.equal(r.climbs, 0, `never back up the trunk from the floor (${r.climbs})`);
-});
+}));
 
 test("followed by the point over his head (noLandAhead, the plant): the middle climbs roll 26's trunk back up from the way's floor and falls again, twice or more (RED)", () => onDarkToy(async () => {
   const r = await ahead26(true);
