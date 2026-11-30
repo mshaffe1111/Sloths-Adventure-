@@ -30,7 +30,7 @@ import { soundEmitters, soundProps, type SoundRow } from '../soundLay.ts';
 import type { HazardDef, HazardLay } from '../nodeAsks.ts';
 import type { CreatureDef, NodeJob, SectionTemplate, Socket, WorldKit, WorldManifest } from '../types.ts';
 import { W1_KIT } from './w1.ts';
-import { w3LevelBricks } from './w3Level.ts';
+import { w3LevelBricks } from './w3LevelBricks.ts';
 
 /** World 3's ground: the floor line (the bottom of the way down), a ledge's depth and how deep a soft fall's bed lies */
 export const W3_GROUND = { y: G, bankH: 90, pitDepth: 130 } as const;

@@ -91,14 +91,15 @@ function bouncePair(feel: readonly string[]): SectionTemplate {
 
 /**
  * THE RISING CLIMB (R-165.630; 3-6 'Pc1^+<:#dark:+keepsake', 3-9 'Cc1^&>:#dark:&ocelot*2'): a step down onto the ocelot's floor, the vine
- * up its far end (two Pokeys) onto a branch shelf, and on along the high ground: the brick leaves higher than it came in (126 px; the
- * high one a plain step more, 180 px). The exit bank stands level with the shelf, 180 px over the floor: no jump reaches it, the vine is
- * the way. The find waits on the shelf.
+ * up its far end (two Pokeys) onto a branch shelf, and a step down off it onto the exit bank: the brick leaves 72 px higher than it came
+ * in, inside a level stage's swing (pipeline.ts LEVEL_SWING 110) and its corridor (w3.ts, 260 px over the ground). The exit bank stands
+ * 126 px over the floor, past a plain jump's rise (physics JUMP_RISE ~108): the vine is the way. The find waits on the shelf. The other
+ * shape goes a step higher on the branches and drops off the far end (108 px) onto the same height.
  */
 function rise(feel: readonly string[], high: boolean): SectionTemplate {
   const top = high ? 'ledge' : 'shelf';
   return brick(feel, {
-    id: `w3-rise-climb${high ? '-high' : ''}`, name: `up the vine${high ? ' and a step higher' : ''}`,
+    id: `w3-rise-climb${high ? '-over' : ''}`, name: `up the vine${high ? ' and over the branch' : ''}`,
     phases: ['sho', 'ten', 'ketsu'], difficulty: 3, needs: ['climb'], content: 'climb', maxPerStage: 3,
     pieces: [
       bank('in', [280, 320], { kind: 'start' }),
@@ -106,35 +107,45 @@ function rise(feel: readonly string[], high: boolean): SectionTemplate {
       { key: 'vine', shape: 'vine', w: 0, place: { kind: 'climb', on: 'foot', at: 1, h: VINE_H } },
       { key: 'shelf', shape: 'branch', w: [220, 260], place: { kind: 'over', on: 'vine', at: 0, dy: 0 }, main: true },
       ...(high ? [{ key: 'ledge', shape: 'branch' as const, w: [200, 240] as [number, number], place: { kind: 'walk' as const, after: 'shelf', dy: -STEP } }] : []),
-      bank('out', [280, 320], { kind: 'walk', after: top, dy: 0 }),
+      bank('out', [280, 320], { kind: 'walk', after: top, dy: high ? 2 * STEP : STEP }),
     ],
-    exitDy: STEP - VINE_H - (high ? STEP : 0),
+    exitDy: RISE,
     sockets: [petals('in'), ocelot('ocelot', 'foot', [0.3, 0.45]), find('shelf'), petal('out'), flag('out')],
   });
 }
+/** how far a rising climb leaves over where it came in (px): the vine's height less two plain steps */
+export const RISE = -(VINE_H - 2 * STEP);
 
 /**
- * THE FALLING CLIMB (R-165.630; 3-7 'Pc1_<', and 3-1, 3-5's falling climbs): the bank ends at a drop with World 3's vine down its face
- * (two Pokeys) to the ocelot's floor, a step back up onto the exit bank: the brick leaves lower than it came in (126 px). The low one
- * climbs down onto a landing first and steps down again to the floor (180 px). Straight down the vine always climbs (STAGE-RULES); the
- * find waits on the far bank.
+ * THE FALLING CLIMB (R-165.630; 3-7 'Pc1_<', and 3-1, 3-5's falling climbs): the bank ends at a drop with World 3's vine down its face to
+ * the ocelot's floor, and the way on is back up, a little less high: the brick leaves 54 px lower than it came in (a level stage's
+ * corridor reaches only 60 px under the ground, w3.ts). Two shapes:
+ *   - the steps: down the vine (162 px), two plain steps up onto the exit bank;
+ *   - the hollow: down the vine (two Pokeys) into the hollow, up a second vine at its far end (126 px, past a plain jump's rise) onto a
+ *     branch shelf, and on along the exit bank at the shelf's height.
+ * Straight down a vine always climbs (STAGE-RULES); the find waits on the far bank.
  */
-function fall(feel: readonly string[], low: boolean): SectionTemplate {
-  const down = low ? 'mid' : 'foot';
+function fall(feel: readonly string[], hollow: boolean): SectionTemplate {
+  const down = hollow ? VINE_H : FALL + 2 * STEP;
   return brick(feel, {
-    id: `w3-fall-climb${low ? '-low' : ''}`, name: `down the vine${low ? ' and a step lower' : ''}`,
+    id: `w3-fall-climb${hollow ? '-hollow' : ''}`, name: `down the vine${hollow ? ' and up out of the hollow' : ' and up the steps'}`,
     phases: ['sho', 'ten', 'ketsu'], difficulty: 3, needs: ['climb'], content: 'climb', maxPerStage: 3,
     pieces: [
       bank('in', [280, 320], { kind: 'start' }),
-      bank(down, low ? [260, 300] : FLOOR, { kind: 'walk', after: 'in', dy: VINE_H }),
-      { key: 'vine', shape: 'vine', w: 0, place: { kind: 'climb', on: down, at: 0.04, h: VINE_H } },
-      ...(low ? [bank('foot', FLOOR, { kind: 'walk', after: 'mid', dy: STEP })] : []),
-      bank('out', [280, 320], { kind: 'walk', after: 'foot', dy: -STEP }, true),
+      bank('foot', FLOOR, { kind: 'walk', after: 'in', dy: down }),
+      { key: 'down', shape: 'vine', w: 0, place: { kind: 'climb', on: 'foot', at: 0.04, h: down } },
+      ...(hollow
+        ? [{ key: 'up', shape: 'vine' as const, w: 0, place: { kind: 'climb' as const, on: 'foot', at: 1, h: VINE_H - FALL } },
+          { key: 'shelf', shape: 'branch' as const, w: [220, 260] as [number, number], place: { kind: 'over' as const, on: 'up', at: 0, dy: 0 }, main: true },
+          bank('out', [280, 320], { kind: 'walk', after: 'shelf', dy: 0 })]
+        : [bank('step', [200, 240], { kind: 'walk', after: 'foot', dy: -STEP }), bank('out', [280, 320], { kind: 'walk', after: 'step', dy: -STEP }, true)]),
     ],
-    exitDy: VINE_H - STEP + (low ? STEP : 0),
+    exitDy: FALL,
     sockets: [petals('in'), ocelot('ocelot', 'foot', [0.5, 0.6]), petal('out'), find('out'), flag('out')],
   });
 }
+/** how far a falling climb leaves under where it came in (px): a plain step, inside the corridor's 60 px under the ground */
+export const FALL = STEP;
 
 /** World 3's shared level bricks for the stages `feel` names (w3.ts W3_LEVEL_STAGES), lit then dark, in the order a pool reads them */
 export function w3LevelBricks(feel: readonly string[]): SectionTemplate[] {
