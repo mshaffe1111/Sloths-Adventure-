@@ -14,7 +14,7 @@
  * Each hollow is baked once (one canvas); a frame draws one image per hollow in view (PERFORMANCE-RULES §1).
  */
 import type { Platform } from './types.ts';
-import { bakeThorns, hollowSpan, hurtPits, thornBedSpan, THORN_BED, type PitGap } from './w1Pits.ts';
+import { bakeThorns, hollowSpan, hurtPits, thornBedSpan, THORN_BED, THORN_LIFT, type PitGap } from './w1Pits.ts';
 
 const BRAMBLE_LONG = new URL('../assets/props/pits/w1-thorn-long.webp', import.meta.url).href;
 const BRAMBLE_LOW = new URL('../assets/props/pits/w1-thorn-low.webp', import.meta.url).href;
@@ -79,9 +79,67 @@ export const STRIP_FEATHER = 16;
 /** how far a wall-less bed's moss hangs down the shelf's face under the floor's top (px): within the world's 24 px shelf */
 export const LONE_MOSS_DEPTH = 22;
 
+/**
+ * THE DANGER READ (ENG-THORN-h, R-165.604; STAGE-RULES §5b 3: a hazard looks dangerous, a safe thing looks safe). Baked once with the bed,
+ * never per frame. The world's dark covers a bed like anything else: unlit it stays dark (revealing it is the light's job); lit, it reads:
+ *  - THORN_RIM: a pale rim on every top-facing edge of the brambles, strongest at their tips and fading down them, so the spines catch
+ *    the light as sharp points at phone size (the painted art kept under it);
+ *  - MOSS_SHEEN: Easy's moss lifted to a fresh green with a soft pale sheen along its top: a cushion, clearly not a plain mossy shelf.
+ * World 1's own pits (w1Pits.ts) are never drawn here, so they do not move.
+ */
+export const THORN_RIM = { colour: 'rgb(255, 243, 224)', alpha: 1, dy: 3, fall: 0.8 } as const;
+export const MOSS_SHEEN = { colour: 'rgb(232, 255, 196)', alpha: 0.75, dy: 5, fall: 1, lift: 'brightness(1.65) saturate(1.5)' } as const;
+
+/** a pale rim on `c`'s top-facing edges (the shape less itself moved `dy` down), fading to nothing `fall` of the way down; in place */
+function rimLight(c: HTMLCanvasElement, rim: { colour: string; alpha: number; dy: number; fall: number }): void {
+  if (typeof document === 'undefined' || !c.width || !c.height) return;
+  const r = document.createElement('canvas');
+  r.width = c.width;
+  r.height = c.height;
+  const k = r.getContext('2d'), ck = c.getContext('2d');
+  if (!k || !ck) return;
+  k.drawImage(c, 0, 0);
+  k.globalCompositeOperation = 'source-in';
+  k.fillStyle = rim.colour;
+  k.fillRect(0, 0, r.width, r.height);
+  k.globalCompositeOperation = 'destination-out';
+  k.drawImage(c, 0, rim.dy);
+  k.globalCompositeOperation = 'destination-in';
+  const fade = k.createLinearGradient(0, 0, 0, r.height * rim.fall);
+  fade.addColorStop(0, 'rgba(0,0,0,1)');
+  fade.addColorStop(1, 'rgba(0,0,0,0)');
+  k.fillStyle = fade;
+  k.fillRect(0, 0, r.width, r.height);
+  ck.save();
+  ck.globalAlpha = rim.alpha;
+  ck.globalCompositeOperation = 'source-atop';
+  ck.drawImage(r, 0, 0);
+  ck.restore();
+}
+/** a picture with a canvas filter applied, made once per picture and filter (a filter per bake cost milliseconds on its first frame) */
+const liftedPics = new Map<string, CanvasImageSource>();
+function liftOnce(im: HTMLImageElement, filter: string): CanvasImageSource {
+  const key = `${im.src}|${filter}`;
+  let v = liftedPics.get(key);
+  if (!v) {
+    const c = typeof document === 'undefined' ? null : document.createElement('canvas'), k = c?.getContext('2d');
+    if (c && k) {
+      c.width = im.width;
+      c.height = im.height;
+      k.filter = filter;
+      k.drawImage(im, 0, 0);
+      k.filter = 'none';
+    }
+    liftedPics.set(key, (v = c && k ? c : im));
+  }
+  return v;
+}
+
 /** a wall-less floor's thorn bed: the brambles scaled to the floor's width, standing on its top, their feet sunk and faded into it */
-function bakeLone(g: PitGap, long: HTMLImageElement, low: HTMLImageElement): { c: HTMLCanvasElement; ox: number; oy: number } | null {
+function bakeLone(g: PitGap, longPic: HTMLImageElement, lowPic: HTMLImageElement): { c: HTMLCanvasElement; ox: number; oy: number } | null {
   if (typeof document === 'undefined') return null;
+  // (lifted as World 1's thorn bed is, w1Pits.ts THORN_LIFT: unlifted, the brambles read as a dark tangle in the grotto, ENG-THORN-g's stills)
+  const long = { im: liftOnce(longPic, THORN_LIFT), width: longPic.width, height: longPic.height }, low = { im: liftOnce(lowPic, THORN_LIFT), width: lowPic.width, height: lowPic.height };
   const w = g.x1 - g.x0 + LONE_OVERHANG * 2, n = Math.max(1, Math.round(w / (THORN_BED.low * 0.7)));
   const bw = Math.min(THORN_BED.long, (w / n) * 1.35), tall = Math.ceil((bw * Math.max(long.height / long.width, low.height / low.width)) + 2);
   const c = document.createElement('canvas');
@@ -91,8 +149,9 @@ function bakeLone(g: PitGap, long: HTMLImageElement, low: HTMLImageElement): { c
   if (!k) return null;
   for (let i = 0; i < n; i++) {
     const im = i % 2 === 0 ? long : low, bh = (bw * im.height) / im.width, x = (w - bw) * (n === 1 ? 0.5 : i / (n - 1));
-    k.drawImage(im, x, tall - bh, bw, bh);
+    k.drawImage(im.im, x, tall - bh, bw, bh);
   }
+  rimLight(c, THORN_RIM);
   k.globalCompositeOperation = 'destination-out';
   const sink = Math.min(THORN_BED.sink, tall * 0.3), f = k.createLinearGradient(0, tall - sink - 4, 0, tall);
   f.addColorStop(0, 'rgba(0,0,0,0)');
@@ -115,7 +174,11 @@ function bakeStrip(g: PitGap, bed: HurtBed, sheet: CanvasImageSource): { c: HTML
   c.height = H;
   const k = c.getContext('2d');
   if (!k) return null;
+  // (a soft bed's moss lifted to a fresh green, MOSS_SHEEN: the soft cushion reads apart from the shelf's own darker moss)
+  if (!bed.hurts) k.filter = MOSS_SHEEN.lift;
   for (let x = -((g.x0 * 7) % 60); x < W; x += STRIP_TILE * 0.92) k.drawImage(sheet, fx, fy, fw, fh, x, 0, STRIP_TILE, th);
+  k.filter = 'none';
+  if (!bed.hurts) rimLight(c, MOSS_SHEEN);
   // (a wall-less bed's moss (ENG-THORN box 4): no bank hides its ends, and the canvas cut the tiles straight there, so Easy's moss read as a
   // hard-edged dark box (the lead's ruling on box 3's stills). Its ends fade out over STRIP_FEATHER px each side, outside the bed's own
   // width, so the moss lies on the shelf under it as a cushion, full over the soft floor and soft-edged past it)
@@ -163,6 +226,8 @@ export function drawHurtBeds(ctx: CanvasRenderingContext2D, platforms: readonly 
       else if (bed.kind === 'brambles') {
         // (bakeThorns' canvas starts at the hollow's span, the x World 1's own draw uses, w1Pits.ts h.ox)
         const c = bakeThorns(g, ims[0]!, ims[1]!);
+        // (its own canvas, baked for this painter only: World 1's draw bakes its own, so the rim never reaches World 1's pits)
+        if (c) rimLight(c, THORN_RIM);
         b = c ? { c, ox: Math.floor(hollowSpan(g)[0]), oy: g.floor + THORN_BED.sink - c.height } : null;
       } else b = bakeStrip(g, bed, ims[0]!);
       baked.set(g, b);
