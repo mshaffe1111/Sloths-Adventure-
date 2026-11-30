@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: the toys' pool is TOY_POOL exactly, by id: none of the bricks that joined W3_LEVEL after 0060fbd26 (the shelves, the shared bounce and shaped-climb bricks)
+ok 1 - the toys' pool is TOY_POOL exactly, by id: none of the bricks that joined W3_LEVEL after 0060fbd26 (the shelves, the shared bounce and shaped-climb bricks)
+  ---
+  duration_ms: 1.994627
+  type: 'test'
+  ...
+# Subtest: PLANT: a brick added to World 3's live pool -> the live pool rolls it, the toy's pool and roll are unmoved (seeds 1-4, Normal)
+ok 2 - PLANT: a brick added to World 3's live pool -> the live pool rolls it, the toy's pool and roll are unmoved (seeds 1-4, Normal)
+  ---
+  duration_ms: 1410.779609
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4305.368638

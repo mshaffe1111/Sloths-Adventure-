@@ -11,7 +11,7 @@
 import '../../headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { keptFoes } from '../pipeline.ts';
+import { buildGen2Stage, keptFoes } from '../pipeline.ts';
 import { LISTED } from '../listed.ts';
 import { packPlan, plantSeedList } from '../seedList.ts';
 import { callFaults } from '../lureLay.ts';
@@ -27,20 +27,47 @@ import type { SoundPost } from '../../castPlay.types.ts';
 import type { Enemy, Platform } from '../../types.ts';
 
 import { built, cfg, DRAFT, kitOf, onFloor, PATCH, TOY_THREAT, TOY_W, toyOcelot, W3_OCELOT } from '../lureHarness.ts';
+import { w3ProwlFloor } from './w3.ts';
+import type { SectionTemplate, WorldKit } from '../types.ts';
 
 /** R-165.628 (KIT-W3b-e): the toy's ocelot is the one on the STONE's floor whose round holds the stone and the patch. PLANT: the old pick
- *  ('the first ocelot on any floor >= TOY_W', lureHarness.ts:73 before this fix) takes a root brick's ocelot on 3-2's draft (W3_ROOTS lay
- *  ocelots on long stone floors before the toy) whose round misses the stone: RED by name; the new pick holds both: GREEN. */
-test('the toy\'s ocelot is picked on the stone\'s floor (R-165.628); PLANT the old any-floor pick takes a root brick\'s ocelot that misses the stone', () => {
+ *  ('the first ocelot on any floor >= TOY_W', lureHarness.ts:73 before this fix) takes the ocelot of a brick that lays one on a long
+ *  floor BEFORE the toy, whose round misses the stone: RED by name; the new pick holds both: GREEN. Since the toys' own frozen row
+ *  (KIT-W3b-f, toyRowHarness.ts TOY_POOL) the toy's row holds no such brick, so the plant hands the toy's kit one itself, after the prowl
+ *  bricks and before the toy section, and is judged on the first seed that lays the toy. On t-eng-w3 there are no root bricks (box 5's
+ *  case, W3_ROOTS: ocelots on stone floors of 1200-3800 px), so the plant's brick is a TEST-ONLY section with the same meaning
+ *  (KIT-W3-SHARED-a, the lead's ruling): the ocelot's floor stretched to a root brick's 2200 px, its ocelot on that long floor. */
+const LONG_FLOOR = 2200;
+const longFloor = (id: string): SectionTemplate => ({ ...w3ProwlFloor, id, maxPerStage: 4,
+  pieces: w3ProwlFloor.pieces.map((p) => (p.key === 'floor' ? { ...p, w: [LONG_FLOOR, LONG_FLOOR] as [number, number] } : p)) });
+const PLANT_FLOORS: readonly SectionTemplate[] = [longFloor('plant-long-floor-a'), longFloor('plant-long-floor-b')];
+function longFloorRoll() {
+  const k = kitOf();
+  const kit: WorldKit = { ...k, manifest: { ...k.manifest, sections: [...k.manifest.sections.slice(0, -1), ...PLANT_FLOORS, ...k.manifest.sections.slice(-1)] } };
+  for (let seed = 1; seed <= 20; seed++) {
+    let st: ReturnType<typeof buildGen2Stage>;
+    try { st = buildGen2Stage({ config: cfg, kit, seed, difficulty: 'normal' }); } catch { continue; }
+    if (st.gen2.errors?.length) continue;
+    const stone = st.proto?.cast?.sounds?.[0], patch = st.proto?.cast?.lures?.[0];
+    if (stone && patch && toyOcelot(st, stone, patch)) return { st, stone, patch, seed };
+  }
+  throw new Error('no roll of the toy with the long-floor plant (seeds 1-20) lays the call toy');
+}
+test('the toy\'s ocelot is picked on the stone\'s floor (R-165.628); PLANT the old any-floor pick takes a long floor\'s ocelot that misses the stone', () => {
+  const holdsOf = (stone: { x: number }, patch: { x: number }) => (e: Enemy | undefined) => !!e && stone.x >= e.patrolMinX && stone.x <= e.patrolMaxX && patch.x >= e.patrolMinX && patch.x <= e.patrolMaxX;
+  // (the frozen row: the new pick holds the stone and the patch, on the stone's floor)
   const { st } = built();
   const stone = st.proto!.cast!.sounds![0], patch = st.proto!.cast!.lures![0];
-  const holds = (e: Enemy | undefined) => !!e && stone.x >= e.patrolMinX && stone.x <= e.patrolMaxX && patch.x >= e.patrolMinX && patch.x <= e.patrolMaxX;
   const e = toyOcelot(st, stone, patch);
-  assert.ok(holds(e), 'the new pick: an ocelot whose round holds the stone and the patch');
+  assert.ok(holdsOf(stone, patch)(e), 'the new pick: an ocelot whose round holds the stone and the patch');
   const floor = onFloor(st.platforms, stone.x, stone.y)!;
   assert.ok(e!.x >= floor.x && e!.x <= floor.x + floor.width, 'the new pick stands on the stone\'s floor');
-  const old = st.enemies.find((q) => q.type === 'ocelot' && onFloor(st.platforms, q.x, q.y + (W3_OCELOT.footY ?? 0)));
-  assert.ok(old && old !== e && !holds(old), `PLANT: the old any-floor pick (ocelot at x ${old && Math.round(old.x)}) must be a root brick's ocelot whose round misses the stone at x ${Math.round(stone.x)}`);
+  // (the plant, on the toy's kit with a long-floor ocelot brick in its pool before the toy)
+  const r = longFloorRoll(), holds = holdsOf(r.stone, r.patch);
+  const e2 = toyOcelot(r.st, r.stone, r.patch);
+  assert.ok(holds(e2), `seed ${r.seed} with the long floor: the new pick holds the stone and the patch`);
+  const old = r.st.enemies.find((q) => q.type === 'ocelot' && onFloor(r.st.platforms, q.x, q.y + (W3_OCELOT.footY ?? 0)));
+  assert.ok(old && old !== e2 && !holds(old), `PLANT (seed ${r.seed}): the old any-floor pick (ocelot at x ${old && Math.round(old.x)}) must be the long floor's ocelot whose round misses the stone at x ${Math.round(r.stone.x)}`);
 });
 
 const teleported = (cast: CastPlay) => { (cast as unknown as { fall: FallState }).fall = newFall(); };
