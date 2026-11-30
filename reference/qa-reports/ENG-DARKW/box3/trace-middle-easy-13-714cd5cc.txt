@@ -1,0 +1,12 @@
+  12.67 double from 278,1160 hold 0.69 up 0.00 d2 0.47 2nd true -> 20,1568 FELL BACK
+  38.40 single from 911,3064 hold 0.17 up 0.00 d2 0.46 2nd false -> 760,3064 ok
+  75.80 double from 1014,3975 hold 0.58 up 0.00 d2 0.43 2nd true -> 782,3975 ok
+  80.47 double from 278,3975 hold 0.85 up 0.00 d2 0.48 2nd true -> 20,4256 FELL BACK
+  90.60 double from 664,4767 hold 0.98 up 0.00 d2 0.44 2nd true -> 446,4767 ok
+  115.50 single from 682,6501 hold 0.64 up 0.00 d2 0.33 2nd false -> 497,6501 ok
+  145.60 double from 658,7391 hold 0.03 up 0.00 d2 0.60 2nd false -> 588,7391 ok
+  197.80 single from 507,9484 hold 0.13 up 0.00 d2 0.34 2nd false -> 654,9554 FELL BACK
+  201.67 single from 625,9554 hold 0.14 up 0.00 d2 0.42 2nd false -> 721,9484 ok
+  213.30 single from 453,10374 hold 0.20 up 0.00 d2 0.47 2nd false -> 627,10374 ok
+  214.70 single from 1006,10416 hold 0.60 up 0.00 d2 0.47 2nd false -> 973,10408 ok
+  224.80 single from 300,11231 hold 0.16 up 0.00 d2 0.37 2nd false -> 444,11231 ok

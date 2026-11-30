@@ -25,14 +25,15 @@ import { STAGE_ART_FRAMES } from '../stageArtData.ts';
 import { chainLines, doubleAllowed, gripsOf, heldLandings, jumpOK, SAFE_APPROACH, swingLandings, validateStage } from '../levelCheck.ts';
 import { JUMP_CLEAR, jumpEdges } from '../stageMetrics.ts';
 import { APEX, BANDS, bounceLipOverCap, CAP_UP, gapEnvelope, judgedOnArcs, linkArcs, lesserArcs, riseEnvelope, BLOCK_H, SPARE } from './reach.ts';
-import { classify, headroomOf, judgeRoll, NOT_JUDGED_ALL, TAUGHT, verdictLines, type Judged11, type RouteAsk } from './verdicts.ts';
+import { classify, fallHazard, headroomOf, judgeRoll, mustTakeVerdicts, NOT_JUDGED_ALL, TAUGHT, verdictLines, type Judged11, type RouteAsk } from './verdicts.ts';
 import { PROMISES_11, realFalls } from './promises11.ts';
-import { gapCatchY, localExtent, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, towerFlags, towerGates, stopVines, towerHandOns, towerLids, towerSkips, towerVaults, towerVineCuts, vertical } from './tower.ts';
+import { gapCatchY, localExtent, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, towerFlags, towerGates, stopVines, towerHandOns, towerLids, towerDescents, towerSkips, TowerRefusal, towerVaults, towerVineCuts, vertical, type Route } from './tower.ts';
 import { CLIMB_CLEAR, climbX } from '../vineTop.ts';
 import { LAND_IN, repairLandings } from './landings.ts';
 import { findW1Pits } from '../w1Pits.ts';
+import { HURT_BEDS } from '../hurtBeds.ts';
 import type { Drop, JudgedStage } from './verdicts.types.ts';
-import { SWING_CAM, SWING_SEEN } from '../cameraFollow.ts';
+import { AHEAD, landingAhead, SWING_CAM, SWING_SEEN } from '../cameraFollow.ts';
 import { CHAIN, chainPhase, chainWindow, DOUBLE_RISE, forwardEndLands, JUMP_RISE, LETGO_FLIGHTS, PHYS, pressWindow, reachGlide, reachJump, SWING, SWING_CLEAR, swingClearance, swingReach, TAKEOFF_SLACK, vineAmp, WALL_H, type AirBody, type SwingVine } from '../physics.ts';
 import { bounceReusedAt, comboGuaranteedAt, missionOf, skillGuaranteedAt } from '../skills.ts';
 import { SHRINE_STOP } from '../rules.ts';
@@ -44,7 +45,7 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import { fastFloor, MODEL_FAST, MODEL_TYPICAL, modelStage, targetSeconds, TIME, walkSpeed, type ModelParams } from '../stageTime.ts';
 import type { Collectible, Enemy, LevelConfig, Platform, Rope, Vine } from '../types.ts';
 import { goalCountsPetals, heldEasyGoal } from '../goals.ts';
-import { ROPE_MIN_GAP, ROPE_OVERLAP, ROPE_RISE } from '../rope.ts';
+import { ROOT_SPEED, ROPE_MIN_GAP, ROPE_OVERLAP, ROPE_RISE } from '../rope.ts';
 import { layRiver, riverFaults, riverWidth } from './riverLay.ts';
 import { layPads, padFaults, padRowWidth, snapFaults, PAD_LAY } from './rideLay.ts';
 import { castDef } from '../predators/registry.ts';
@@ -57,7 +58,7 @@ import type { ClockDef } from '../stageKit.types.ts';
 import type { RiverZone } from '../river.ts';
 import { CRUMBLE_TILE_W, crumbleTime, keepsClear, tideCrossTime, type Zone } from '../zones.ts';
 import { sporeZoneOn } from './spore.ts';
-import { glowFlags } from './dark.ts';
+import { darkRims, glowFlags, litAfter, rootPatches, type DarkRim } from './dark.ts';
 import { creakLimb, needless } from './creak.ts';
 import { layChase } from './chaseLay.ts';
 import { rollsOf } from './rollLay.ts';
@@ -132,6 +133,9 @@ const R = Math.round;
 /** a crumbling ruin tile's thickness: the painted slab's (crumbleArt.ts draws it 46 px deep, its hanging moss not solid), so nothing
  *  stands in the air under it or clips through it */
 const CRUMBLE_H = 40;
+/** a wall-less hurt bed's bare shelf either side, px (R-165.604 box 4): about half Pokey's drawn 89.1 (heroSprite.ts), a ledge end he reads
+ * as the rock its bed lies on (STAGE-RULES §4) */
+export const HURT_BASE_LIP = 40;
 
 // ───────────────────────────── the jump envelope ─────────────────────────────
 
@@ -402,6 +406,47 @@ export function gen2Model(st: GeneratedStage & { proto?: ProtoExtras }, P: Model
   for (const l of lianas) {
     if (l.window === undefined || l.x0 === undefined || l.x1 === undefined) continue;
     t += lianaSeconds(l, l.window) - (l.x1 - l.x0) / walkSpeed(P) - TIME.swingExtra;
+  }
+  return t + glowStops(st, P);
+}
+
+/**
+ * The seconds the glowworms' dark makes him stand (R-165.615): every drop ON HIS WAY (a stage laid down a tower: the route's steps,
+ * gen2/tower.ts routeOf) that leaves a rim in the dark whose landing's light sleeps is a stop. He brakes to a stand at the rim, stands
+ * until the light wakes (dark.ts litAfter: GLOW_STILL, zones.ts, plus the wake's travel out to it at GLOW_REACH.speed; the engine's
+ * glowWake, engine.ts), then starts again: the braking and the start cost what walking that ground does not (v / 2 x deceleration and
+ * v / 2 x acceleration, PHYS's ground numbers). One stop per drop: the first rim the drop meets (the highest in its box, then the
+ * nearest its start); a light already woken by an earlier stop costs nothing. The model (stageTime's zoneExtra.dark is 0) counted none
+ * of it, so a tower down a glow dark (3-1: ~14 rims) read short and grew. A stage with no sleeping light (World 1 and 2; the fireflies'
+ * dark, whose lights never sleep) costs 0: unchanged. A stage with no route (a run in the glow dark) also costs 0 today (named: next).
+ */
+export function glowStops(st: Pick<GeneratedStage, 'platforms' | 'zones'>, P: ModelParams): number {
+  if (!st.zones?.some((z) => z.lights?.some((l) => l.sleep && !l.clock))) return 0;
+  const route = (st as { gen2?: { tower?: { route?: Route } } }).gen2?.tower?.route;
+  if (!route) return 0;
+  const v = walkSpeed(P);
+  const brake = v / (2 * PHYS.groundDec) + v / (2 * PHYS.groundAcc);
+  const rims = darkRims(st).filter((r) => r.light && r.land.y > r.y + 8);
+  const steps: Array<[{ x: number; y: number }, { x: number; y: number }]> = [];
+  let at = route.spawn;
+  for (const g of route.legs) { steps.push([at, g.entry], [g.entry, g.exit]); at = g.exit; }
+  steps.push([at, route.exit]);
+  const woken = new Set<object>();
+  let t = 0;
+  for (const [a, b] of steps) {
+    if (b.y - a.y <= 8) continue;
+    const lo = Math.min(a.x, b.x) - 60, hi = Math.max(a.x, b.x) + 60;
+    let rim: DarkRim | undefined;
+    for (const r of rims) {
+      if (r.y < a.y - 8 || r.y > b.y + 8 || r.x < lo || r.x > hi || r.land.y > b.y + 8) continue;
+      if (!rim || r.y < rim.y || (r.y === rim.y && Math.abs(r.x - a.x) < Math.abs(rim.x - a.x))) rim = r;
+    }
+    const l = rim?.light;
+    if (!rim || !l || !l.sleep || l.clock || woken.has(l)) continue;
+    const wait = litAfter(l, rim.x, rim.y, rim.dir);
+    if (!Number.isFinite(wait)) continue;
+    woken.add(l);
+    t += brake + wait;
   }
   return t;
 }
@@ -751,6 +796,10 @@ function rolledGraph(budget: StageBudget, M: WorldManifest, seed: number): Missi
     for (const n of nodes) n.count = quiet(n) ? 1 : got[work.indexOf(n)];
   }
   const deal = dealContent(nodes, M, brief, budget, r, seed);
+  // (R-165.541: a node whose code writes a content letter is that letter's type, every slot of it, whatever its job: a signature sits
+  // outside the mix and was left untyped, so its slots took any kind its job holds and the ask named the miss. A letterless node stays
+  // free; a letter with no type (a Later block) is named by the asks)
+  for (const n of nodes) { const t = n.asked?.content ? TYPE_OF_LETTER[n.asked.content] : undefined; if (t) n.content = t; }
   // (the count was written after the type until the deal came to read it; a node's record keeps that order of fields, so the
   // stage lock's fingerprint of a built stage's graph is the one it always was)
   for (const n of nodes) if (n.count !== undefined) { const c = n.count; delete n.count; n.count = c; }
@@ -810,10 +859,10 @@ function poolFits(V: PoolView): (t: SectionTemplate, n: MissionNode, i: number) 
       if (n.job !== 'reward' || !t.phases.includes(n.phase)) return false;
     } else if (n.job === 'teach') {
       if (!(n.teaches ? t.teaches === n.teaches : !!t.teaches)) return false;
-      if (n.content && t.content && t.content !== n.content) return false;
+      if (!typeFits(t, n, 0)) return false;
     } else {
       if (t.teaches && teachAt.has(t.teaches) && !taught(t.teaches)) return false;
-      if (n.content && t.content && t.content !== n.content) return false;
+      if (!typeFits(t, n, 0)) return false;
       if (n.job === 'fork' || n.job === 'reward') { if (!t.jobs?.includes(n.job)) return false; }
       else if (!(n.job && t.jobs ? servesJob(t.jobs, n.job) : t.phases.includes(n.phase))) return false;
     }
@@ -834,6 +883,16 @@ function poolFits(V: PoolView): (t: SectionTemplate, n: MissionNode, i: number) 
  */
 const SERVED_BY: Partial<Record<NodeJob, readonly NodeJob[]>> = { pressure: ['pressure', 'practise', 'flow'] };
 export const servesJob = (jobs: readonly string[] | undefined, job: NodeJob): boolean => !!jobs && (SERVED_BY[job] ?? [job]).some((j) => jobs.includes(j));
+
+/**
+ * Whether a section's type may fill a node's slot (R-165.541): a node the deal typed takes no section of another type (one with no
+ * type may) and, loosened (`loose` 1 or 2), takes any; a node whose CODE writes a content letter takes only a section of exactly that type
+ * (one with no type is no fill either) through loose 2 (its job dropped, its phase kept), and only past that (`loose` 3, the lay's last
+ * resort) any type, its slot note then naming the letter (the lay's choose), so a slot is never quietly another kind. A node with no
+ * type is free.
+ */
+const typeFits = (t: SectionTemplate, n: MissionNode, loose: number): boolean =>
+  !n.content || loose >= 3 ? true : n.asked?.content ? t.content === n.content : loose > 0 || !t.content || t.content === n.content;
 
 /** the jobs a content node holds (NODES.md §7.1: structural nodes, and the signature, sit outside the mix) */
 const CONTENT_JOBS: ReadonlySet<NodeJob> = new Set(['teach', 'practise', 'fork', 'flow', 'combine', 'climb', 'descent', 'twist', 'test']);
@@ -1166,6 +1225,9 @@ interface LocalPiece {
   ropeFree?: true;
   /** that rope's look (place `rope` with `look`) */
   ropeLook?: 'vine';
+  /** a ROOF ROOT (place `root`): the piece is the root itself (x its left end, w its length, y the floor under it), hung `up` over that
+   *  floor; its glowworm patches at `t` (0-1 along it, left to right) with their rings, this setting's */
+  root?: { up: number; patches: Array<{ t: number; r: number }> };
   /** a far bank past a river (place `river`): the world's river row the water between is laid from, and the near bank's key (layStage
    *  lays the water and its logs between the two) */
   river?: { row: string; from: string };
@@ -1290,7 +1352,7 @@ export function chooseVersions(tpl: SectionTemplate, rng: Rng, once?: WorldOnce<
 /** a piece's reference to another piece of its section (the one it is placed after, on or over) */
 const refOf = (pc: SectionPiece): string | null => {
   const pl = pc.place;
-  return pl.kind === 'start' ? null : pl.kind === 'on' || pl.kind === 'over' || pl.kind === 'climb' ? pl.on : pl.after;
+  return pl.kind === 'start' ? null : pl.kind === 'on' || pl.kind === 'over' || pl.kind === 'climb' || pl.kind === 'root' ? pl.on : pl.after;
 };
 
 /**
@@ -1381,6 +1443,7 @@ export function layLocal(tpl: SectionTemplate, budget: StageBudget, rng: Rng, mi
     let y = 0;
     let h = pc.h ?? 24;
     let hang: LocalPiece['hang'];
+    let root: LocalPiece['root'];
     // (a river's near bank, when `after` names a liana over it: the bank the liana is caught from)
     let riverFrom: string | undefined;
     const pl = pc.place;
@@ -1410,10 +1473,16 @@ export function layLocal(tpl: SectionTemplate, budget: StageBudget, rng: Rng, mi
       const a = ref(pl.after);
       const glide = pl.kind === 'pit' && pl.jump === 'glide' && budget.moves.includes('glide') && dblOK;
       const dbl = (pl.kind === 'pit' ? pl.jump !== 'jump' : pl.kind === 'double') && dblOK;
-      let dy = pl.kind === 'pit' || pl.dy === undefined ? 0 : roll(rng, pl.dy);
-      if (T && !pc.block) dy *= T.rise;
+      // (a pixel band, dyPx (R-165.612, gapPx's twin): the drop or rise laid in it exactly from the same one draw a dy band takes, never
+      // scaled by the roll's tempo; a band the lay cannot hold (past the rise's cap or a bounce lip's) fails the section by name)
+      const dyPx = pl.kind === 'pit' ? undefined : pl.dyPx;
+      if (dyPx && pl.kind !== 'pit' && pl.dy !== undefined) throw new Error(`gen2 section ${tpl.id}: ${pc.key} declares both dy and dyPx`);
+      let dy = dyPx ? roll(rng, dyPx) : pl.kind === 'pit' || pl.dy === undefined ? 0 : roll(rng, pl.dy);
+      if (T && !pc.block && !dyPx) dy *= T.rise;
       const cap = bounceCap(pc);
+      const dy0 = dy;
       dy = cap !== undefined ? Math.max(dy, cap - a.y) : Math.max(-riseCap(dbl, 0.95, budget, thinLaid(pc, w)), dy);
+      if (dyPx && dy !== dy0) throw new Error(`gen2 section ${tpl.id}: ${pc.key}'s dyPx ${dyPx[0]}-${dyPx[1]} is past the ${cap !== undefined ? 'bounce lip' : dbl ? 'double' : 'jump'}'s rise cap (laid ${R(dy)} px, drew ${R(dy0)} px)`);
       const g = glide ? glideGap(-dy, budget) : gapFor(-dy, dbl, budget);
       // (a pixel band, gapPx: laid in it exactly from the same one draw a share takes, so the stream after it is unchanged; never past the
       // jump's reach at this rise, which fails the section by name)
@@ -1631,6 +1700,16 @@ export function layLocal(tpl: SectionTemplate, budget: StageBudget, rng: Rng, mi
       y = a.y - h;
       w = 0;
       hang = { kind: 'vine' };
+    } else if (pl.kind === 'root') {
+      // (a roof root over walkable floor, ENG-ROOT: its whole length over `on`, never past its ends)
+      const a = ref(pl.on);
+      if (pc.shape !== 'vine') throw new Error(`gen2 section ${tpl.id}: ${pc.key} is a root, so its shape is 'vine'`);
+      const easy = budget.difficulty === 'easy';
+      w = Math.min(a.w, roll(rng, pl.len));
+      x = a.x + roll(rng, pl.at) * (a.w - w);
+      y = a.y;
+      h = 0;
+      root = { up: easy ? pl.up.easy : pl.up.normal, patches: (pl.patches ?? []).filter((q) => !(easy && q.normalOnly)).map((q) => ({ t: q.at, r: easy ? q.r.easy : q.r.normal })) };
     } else if (pl.kind === 'on') {
       const a = ref(pl.on);
       const rolled = roll(rng, pl.h);
@@ -1655,12 +1734,12 @@ export function layLocal(tpl: SectionTemplate, budget: StageBudget, rng: Rng, mi
     }
     // (a crumbling tile is a tile's width whatever the roll or Easy's pad: levelCheck holds every tile to it; never main, never needed)
     const crumble = !!pc.crumble && !hang;
-    const landing = (!!pc.landing || pl.kind === 'land') && pl.kind !== 'start' && !hang && !crumble;
+    const landing = (!!pc.landing || pl.kind === 'land') && pl.kind !== 'start' && !hang && !root && !crumble;
     if (landing) w += budget.landingPad;
     if (crumble) (w = CRUMBLE_TILE_W), (h = CRUMBLE_H);
     const p: LocalPiece = {
-      key: pc.key, x: R(x), y: R(y), w: R(w), h: R(h), shape: pc.shape, style: pc.style, main: crumble ? false : pc.main ?? pl.kind !== 'over', landing, hop: pl.kind === 'on', ...(pc.sealed ? { sealed: true } : {}),
-      ...(hang ? { hang } : {}), ...(crumble ? { crumble } : {}), ...(pc.creak && !hang && !crumble ? { creak: true } : {}), ...(pc.quiet && !hang ? { quiet: true } : {}), ...(pl.kind === 'rope' ? { ropeFrom: pl.after, ...(pl.free ? { ropeFree: true as const } : {}), ...(pl.look ? { ropeLook: pl.look } : {}) } : {}), ...(pl.kind === 'river' ? { river: { row: pl.row, from: riverFrom ?? pl.after } } : {}), ...(pl.kind === 'pads' ? { pads: { row: pl.row, from: pl.after }, ...(pl.rope ? { ropeFrom: pl.rope } : {}) } : {}), ...(pl.kind === 'wheel' ? { wheel: { row: pl.row, from: pl.after } } : {}), ...(pc.slot && !hang && !crumble ? { slot: pc.slot } : {}),
+      key: pc.key, x: R(x), y: R(y), w: R(w), h: R(h), shape: pc.shape, style: pc.style, main: crumble || root ? false : pc.main ?? pl.kind !== 'over', landing, hop: pl.kind === 'on', ...(pc.sealed ? { sealed: true } : {}),
+      ...(hang ? { hang } : {}), ...(root ? { root } : {}), ...(crumble ? { crumble } : {}), ...(pc.creak && !hang && !crumble ? { creak: true } : {}), ...(pc.quiet && !hang ? { quiet: true } : {}), ...(pl.kind === 'rope' ? { ropeFrom: pl.after, ...(pl.free ? { ropeFree: true as const } : {}), ...(pl.look ? { ropeLook: pl.look } : {}) } : {}), ...(pl.kind === 'river' ? { river: { row: pl.row, from: riverFrom ?? pl.after } } : {}), ...(pl.kind === 'pads' ? { pads: { row: pl.row, from: pl.after }, ...(pl.rope ? { ropeFrom: pl.rope } : {}) } : {}), ...(pl.kind === 'wheel' ? { wheel: { row: pl.row, from: pl.after } } : {}), ...(pc.slot && !hang && !crumble ? { slot: pc.slot } : {}),
     };
     by.set(pc.key, p);
     out.push(p);
@@ -1696,6 +1775,8 @@ export function layLocal(tpl: SectionTemplate, budget: StageBudget, rng: Rng, mi
   const left = Math.min(...out.map((p) => p.x));
   if (mirrored) {
     for (const p of out) p.x = right + left - (p.x + p.w);
+    // (a root's patches turn with it: `t` runs left to right)
+    for (const p of out) if (p.root) p.root.patches = p.root.patches.map((q) => ({ ...q, t: 1 - q.t })).reverse();
     for (const g of gaps) [g.x0, g.x1] = [right + left - g.x1, right + left - g.x0];
     // (mirrored, he takes off from the other lip: the take-off and the landing swap)
     for (const k of asks) [k.x0, k.x1, k.yTake, k.yLand] = [right + left - k.x1, right + left - k.x0, k.yLand, k.yTake];
@@ -1725,12 +1806,42 @@ export function layLocal(tpl: SectionTemplate, budget: StageBudget, rng: Rng, mi
 }
 
 /** everything pass 3 hands on */
+/** a designed drop's laid fall may differ from what it declares by the roll's tempo (dy x T.rise: a 400 px drop lays 392-407 px) */
+const DROP_TOL = 12;
+/** how far past the lip a walk-off off a designed drop comes down (about 140 px in, w3Noise's toy), with a margin: the fall's column */
+export const DROP_LAND = 180;
+/**
+ * A designed drop as laid (ENG-DROP, R-165.562): undefined when its landing is in view before the fall, else why not, by name. In view:
+ * the fall is within what the camera shows under him (AHEAD.down), no wood lies across the fall from the lip to DROP_LAND past the
+ * landing's near end, the camera's own look from the lip (cameraFollow.ts landingAhead, the code the screen runs) finds the landing,
+ * and (given `declared`, its SectionTemplate.drop) the finished fall is its declared depth within DROP_TOL.
+ */
+export function dropSeen(top: Platform, floor: Platform, platforms: readonly Platform[], declared?: number): string | undefined {
+  const f = floor.x + floor.width / 2 >= top.x + top.width / 2 ? 1 : -1;
+  const lip = f > 0 ? top.x + top.width : top.x;
+  const fall = Math.round(floor.y - top.y);
+  if (fall > AHEAD.down) return `falls ${fall} px, past what the view shows under him (${AHEAD.down} px): a blind drop`;
+  // (a designed drop lands where it was designed to land (the lead's A, ENG-DROP box 2): its finished fall within DROP_TOL of what it
+  // declares, the same tolerance the pick takes for its laid exit; the roll's tempo spreads a 400 px drop 392-407, inside it)
+  if (declared !== undefined && Math.abs(fall - declared) > DROP_TOL) return `falls ${fall} px, not its declared ${declared}`;
+  const near = f > 0 ? floor.x : floor.x + floor.width;
+  const [lo, hi] = f > 0 ? [lip, Math.max(lip, near) + DROP_LAND] : [Math.min(lip, near) - DROP_LAND, lip];
+  const across = platforms.find((p) => p !== top && p !== floor && p.width > 0 && p.y > top.y + 2 && p.y < floor.y - 2 && p.x < hi && p.x + p.width > lo);
+  if (across) return `has wood across its fall (x ${Math.round(across.x)}-${Math.round(across.x + across.width)} at y ${Math.round(across.y)}): he lands on that, not the drop`;
+  const seen = landingAhead(lip - f * 20, f, top, platforms);
+  if (!seen || seen.y1 - 4 !== floor.y) return `is not what the view looks to from its lip (${seen ? `it looks to y ${Math.round(seen.y1 - 4)}` : 'it looks to nothing'})`;
+  return undefined;
+}
+
 export interface Laid {
   sections: PlacedSection[];
   /** a rolled graph's required sections that found no node, and why: the roll fails */
   missing?: string[];
   /** a rolled graph's sections whose laid exit left the corridor (a version that ends far from its declared exitDy): swapped */
   strays?: Array<{ uid: string; y: number }>;
+  /** its designed drops (SectionTemplate.drop) as laid: each judged in view on the finished stage (checkAndRepair, dropSeen); a miss is
+   *  swapped by name, never laid blind (ENG-DROP) */
+  drops?: Array<{ uid: string; id: string; px: number; top: Platform; floor: Platform }>;
   /** pieces the world's settle could not keep on their ground (WorldKit.settle): the section each lies in, and where: swapped */
   unsettled?: Array<{ uid: string; x: number }>;
   /** V19's late rise as laid: each mustRise node, the height it had to end above (minus 20 px) and where it ended */
@@ -1754,8 +1865,11 @@ export interface Laid {
   exit: { x: number; y: number; piece: Platform };
   /** the lianas and climbing vines the sections hang */
   vines: Vine[];
-  /** the shimmy ropes (place `rope`) */
+  /** the shimmy ropes (place `rope`), and the roof roots (place `root`) */
   ropes: Rope[];
+  /** the roof roots (place `root`; each also in `ropes`) and their glowworm patches, `t` along the root left to right: fillSockets lays
+   *  each patch as a fixed light of the dark zone over it (gen2/dark.ts rootPatches) */
+  roots?: Array<{ rope: Rope; patches: Array<{ t: number; r: number }> }>;
   /** the log rivers (place `river`): each one's water; its logs are among `platforms` (type 'drift') */
   rivers: RiverZone[];
   /** the petals that ride those logs (RiverRow.petals): each one's log and where on it; the fill lays them as riding pickups */
@@ -2073,6 +2187,8 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
   let frame: Frame = { x0: 0, x1: TW };
   let floorAt = M.ground.y;
   let gy = M.ground.y, ctop = M.corridor.top, cbot = M.corridor.bottom;
+  /** the designed drops laid (SectionTemplate.drop): each judged in view once the stage is laid (dropSeen) */
+  const drops: Array<{ uid: string; id: string; px: number; top: Platform; floor: Platform }> = [];
   // (a bank aloft in a tower is a slab, never a column down through the storeys under it; on an ascent's floor it is ground as ever)
   const slab = (y: number) => tower && !(flow === 'up' && y >= floorAt - 1);
   const tagged = !!M.graphs?.briefs?.[budget.id]?.tags;
@@ -2102,6 +2218,7 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
   const asks: NonNullable<Laid['asks']> = [];
   const vines: Vine[] = [];
   const ropes: Rope[] = [];
+  const roots: NonNullable<Laid['roots']> = [];
   const rivers: RiverZone[] = [];
   const riverPetals: NonNullable<Laid['riverPetals']> = [];
   const padClocks: ClockDef[] = [];
@@ -2289,13 +2406,13 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
   const ahead = (id: string, i: number) => (graph.id && opt.plan ? opt.plan.filter((p, k) => k > i && !opt.open?.has(k) && p.template === id).length : 0);
   const teachHere = new Set(graph.nodes.flatMap((n) => (n.job === 'teach' && n.teaches ? [n.teaches] : [])));
   // (`loose`: 0 the node's job and its dealt type; 1 its job only, when no section of its type is left; 2 its phase only)
-  const jobFits = (t: SectionTemplate, n: MissionNode, loose: 0 | 1 | 2) => {
+  const jobFits = (t: SectionTemplate, n: MissionNode, loose: 0 | 1 | 2 | 3) => {
     if (!n.job) return t.phases.includes(n.phase);
     // (a teach node with no move named, a brief that names none: any section that teaches a move not yet taught)
-    if (n.job === 'teach' && loose < 2) return (n.teaches ? t.teaches === n.teaches : !!t.teaches && !taught.has(t.teaches)) && !(loose === 0 && n.content && t.content && t.content !== n.content);
+    if (n.job === 'teach' && loose < 2) return (n.teaches ? t.teaches === n.teaches : !!t.teaches && !taught.has(t.teaches)) && typeFits(t, n, loose);
     if (t.teaches && teachHere.has(t.teaches) && !taught.has(t.teaches)) return false;
-    // (the deal's type: a section of another type never fills a typed node; one with no type may)
-    if (loose === 0 && n.content && t.content && t.content !== n.content) return false;
+    // (the deal's type: a section of another type never fills a typed node; one with no type may, but not a lettered node's, typeFits)
+    if (!typeFits(t, n, loose)) return false;
     // (a fork is two roads: only a section that names the job; loosened all the way, the node is a plain practise by its phase)
     if (n.job === 'fork' && loose < 2) return !!t.jobs?.includes('fork');
     // (and the H node is the stage's find: only a section that names the job)
@@ -2330,13 +2447,19 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
   const needsRise = (n: MissionNode) => upStage && (!!n.mustRise || (endHigh && n.job === 'signature' && descentY === undefined));
   /** where the next section enters: the join clamps it into the corridor */
   const entryY = () => Math.max(ctop, Math.min(cbot, cur.y));
-  const fits = (t: SectionTemplate, n: MissionNode, i: number, loose: 0 | 1 | 2 = 0) =>
+  /** a DESIGNED drop (SectionTemplate.drop) the run lay may lay past the corridor's floor: on a run, its fall within what the view shows
+   *  under him (cameraFollow.ts AHEAD.down), and its exit as laid the drop it declares. Its landing is then the run's ground
+   *  (below); whether the landing is really in view is judged on the laid stage (dropSeen), and a miss is swapped by name */
+  const dropsPast = (t: SectionTemplate) => !tower && t.drop !== undefined && t.drop <= AHEAD.down && Math.abs(exitDyOf(t) - t.drop) <= DROP_TOL;
+  const fits = (t: SectionTemplate, n: MissionNode, i: number, loose: 0 | 1 | 2 | 3 = 0) =>
     jobFits(t, n, loose) &&
-    (!n.mustRise || loose === 2 || exitDyOf(t) < 0) &&
+    // (a designed drop is never laid in a tower: a way down drops no more than TOWER.see, and its storeys are the tower's own)
+    (t.drop === undefined || !tower) &&
+    (!n.mustRise || loose >= 2 || exitDyOf(t) < 0) &&
     // (V19 and V19b on an up stage, 11-06: the node after a late descent (or, with none, the signature) ends higher than both where the
     // descent began and where the bough window begins, 20 px clear; rising at all was weaker than the line, and stage.ts's V19 / V19b failed on Roll A. Nothing that fits: the slot
     // loosens and the roll fails by name)
-    (riseTo === undefined || loose === 2 || !needsRise(n) || entryY() + exitDyOf(t) <= riseTo - 20) &&
+    (riseTo === undefined || loose >= 2 || !needsRise(n) || entryY() + exitDyOf(t) <= riseTo - 20) &&
     (t.archetypes === 'any' || t.archetypes.includes(budget.archetype)) &&
     (t.needs ?? []).every((m) => budget.moves.includes(m)) &&
     hangsNeed(t).every((m) => budget.moves.includes(m)) &&
@@ -2422,7 +2545,7 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
       const endY = Math.max(ctop, Math.min(cbot, cur.y)) + exitDyOf(t);
       // (on a rolled graph a required section stands in its own reward node, the key's H, by its phase, window and uses)
       const reqFits = n.job ? n.job === 'reward' && fits(t, n, i, 2) : fits(t, n, i);
-      if (!placedReq.has(r.section) && (!r.phase || r.phase === n.phase) && reqFits && (tower || (endY >= ctop && endY <= cbot))) return t;
+      if (!placedReq.has(r.section) && (!r.phase || r.phase === n.phase) && reqFits && (tower || (endY >= ctop && (endY <= cbot || dropsPast(t))))) return t;
     }
     // (a required section is never drawn by weight: it comes once, where the plan puts it)
     let cands = M.sections.filter((t) => fits(t, n, i) && !must.some((r) => r.section === t.id));
@@ -2436,6 +2559,16 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
     if (!cands.length && n.job) {
       cands = M.sections.filter((t) => fits(t, n, i, 2) && !must.some((r) => r.section === t.id));
       if (cands.length) lastLoose = `${n.id} ${n.job}: no ${n.mustRise ? 'rising section (V19) ' : 'section for the job '}left, filled by its phase`;
+    }
+    if (!cands.length && n.asked?.content && n.content) {
+      // (a lettered node, typeFits, that no section of its letter fits even by its phase: the last resort, any type by its phase, and the
+      // slot's note names the LETTER, so the roll is refused by name and never quietly laid with another kind. The pool has none of the
+      // type, or those it has are spent or barred at this slot. The roll goes on, so every other node is still laid and judged)
+      cands = M.sections.filter((t) => fits(t, n, i, 3) && !must.some((r) => r.section === t.id));
+      const L = n.asked.content;
+      const ofType = M.sections.filter((t) => t.content === n.content && jobFits(t, n, 2));
+      const spent = ofType.filter((t) => (used.get(t.id) ?? 0) >= (t.maxPerStage ?? M.graphs?.maxPerStage ?? Infinity)).length;
+      lastLoose = `${n.id} ${n.job}: asks '${L}' (${n.content}): ${ofType.length ? `no ${L} section left (${ofType.length} in the pool${spent ? `, ${spent} laid already` : ''})` : `no ${L} section in the pool`}`;
     }
     if (!cands.length) {
       // (the hard no-repeat's own failure, named: every section that would fit here is already laid)
@@ -2460,7 +2593,7 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
       // (the corridor clamp, Part 3 §1: near the top lean to sections that go down, near the bottom to ones that go up; one that
       // would leave the corridor is never picked)
       const endY = cur.y + exitDyOf(t);
-      if (!tower && (endY < room.top || endY > room.bottom)) return 0;
+      if (!tower && (endY < room.top || (endY > room.bottom && !dropsPast(t)))) return 0;
       const ed = exitDyOf(t);
       if (lean !== 0) w *= Math.sign(ed) === lean ? 3 : ed === 0 ? 1 : 0.3;
       // (a level stage, GraphBrief.trend: the route swings round the height it began at. Past LEVEL_SWING px from it the way back is
@@ -2565,9 +2698,23 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
     const mine = !routed ? sections : sections.slice(mark.s);
     // (and no catch bough lies in a wheel's sweep or over it where its rider rides: wheel.ts sweepBox, his body over the top floor)
     const keepOut = stageWheels(platforms).map((w) => { const b = sweepBox(w); return { x0: b.x0 - (routed ? fx : 0), x1: b.x1 - (routed ? fx : 0), y0: b.y0 - WHEEL_RIDER, y1: b.y1 }; });
-    for (const c of towerCatches(flow as 'up' | 'down', P, V, floorY, TW, Gp, (q) => storeyOf.get(q.id) ?? 0, (q) => sealedIds.has(q.id), keepOut)) {
+    // (going down, the column's turn vines and the storeys each joins: the catch each hands on is kept by the tower's invariant, tower.ts
+    //  downInvariant, ENG-CATCH-c)
+    const T = turns.slice(mark.t).map((t) => ({ id: t.vine.id, from: t.from, to: t.to }));
+    for (const c of towerCatches(flow as 'up' | 'down', P, V, floorY, TW, Gp, (q) => storeyOf.get(q.id) ?? 0, (q) => sealedIds.has(q.id), keepOut, T)) {
       storeyNow = c.level;
       const cx = c.x + fx;
+      // (a catch merged with the stage's own pieces at its height (tower.ts mergeSeams, ENG-CATCH-m): the first grows to the catch, one
+      //  piece and no seam, keeping its section, its storey and its id; any other is taken out of the stage and its section's seam)
+      if (c.into?.length) {
+        const [g, ...rest] = c.into.map((id) => platforms.find((q) => q.id === id)!);
+        g.x = R(cx); g.width = R(c.w);
+        for (const r of rest) {
+          platforms.splice(platforms.indexOf(r), 1);
+          for (const q of sections) { const k = q.seam.indexOf(r); if (k >= 0) q.seam.splice(k, 1); }
+        }
+        continue;
+      }
       const b = mk(cx, c.y, c.w, 'branch', 0);
       (mine.find((q) => q.pieces.some((pp) => pp.platform.x < cx + c.w && pp.platform.x + pp.platform.width > cx && pp.platform.y < c.y && pp.platform.y > c.y - TOWER.fall)) ?? sections[sections.length - 1])?.seam.push(b);
     }
@@ -2663,6 +2810,8 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
       // (a river in a leg laid left: its current and its fairness are read for a player running right; ENG-W2b REPORT, ENGINE-WORTHY, ready by 2-7)
       if (rivers.length > mark.rv) throw new Error(`gen2 legs: a river in a leg laid left is not mirrored yet (at x ${R(rivers[mark.rv].x0)})`);
       reflectLeg({ platforms: own, vines: vines.slice(mark.v), ropes: ropes.slice(mark.r), zones: zones.slice(mark.z), gaps: gaps.slice(mark.g), asks: asks.slice(mark.a), heartFalls: heartFalls.slice(mark.h), sections: mine }, leftSum);
+      // (a root turned with its leg: its patches' `t` runs left to right)
+      for (const rt of roots) if (ropes.indexOf(rt.rope) >= mark.r) rt.patches = rt.patches.map((q) => ({ ...q, t: 1 - q.t })).reverse();
       cur = { ...cur, x: leftSum - cur.x };
       dir = -1;
     } else dir = 1;
@@ -2788,6 +2937,15 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
         placed.seam.push(...platforms.slice(before));
       }
       for (const lp of L.pieces) {
+        if (lp.root) {
+          // (a roof root, ENG-ROOT: a Rope over the floor it names, both ends in the roof (no posts), crept at the root's own speed; never
+          // required: the floor under it is walkable)
+          const g = R(oy + lp.y);
+          const rope: Rope = { id: ropes.length + 1, x0: R(ox + lp.x), x1: R(ox + lp.x + lp.w), y: g - lp.root.up, g0: g, g1: g, required: false, look: 'root', speed: ROOT_SPEED };
+          ropes.push(rope);
+          roots.push({ rope, patches: lp.root.patches.map((q) => ({ ...q })) });
+          continue;
+        }
         if (lp.hang) {
           // (a liana or a climbing vine: the engine's Vine; a liana's own swing goes with it, for the engine's self-swinging vines)
           const liana = lp.hang.kind === 'liana';
@@ -2903,10 +3061,26 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
           if (g.floor && !look) throw new Error(`gen2 ${budget.id}: section ${tpl.id} lays a hurt floor look '${g.floor}' the world's manifest has no hurtLooks row for`);
           const D = look?.depth ?? H.depth;
           const before = platforms.length, x0 = R(g0.x0), x1 = R(g0.x1), floor = R(oy + g.lo + D[0] + (x0 % (D[1] - D[0] + 1)));
-          for (const q of platforms) if ((Math.abs(q.x + q.width - x0) < 3 || Math.abs(q.x - x1) < 3) && q.y < floor && q.height >= 40) q.height = Math.max(q.height, floor + M.ground.bankH - q.y);
-          const fp = mk(x0, floor, x1 - x0, 'block', M.ground.bankH, 'moss_stone');
+          const banksAt = platforms.filter((q) => (Math.abs(q.x + q.width - x0) < 3 || Math.abs(q.x - x1) < 3) && q.y < floor && q.height >= 40);
+          for (const q of banksAt) q.height = Math.max(q.height, floor + M.ground.bankH - q.y);
+          // NO BED FLOATS (R-165.604 box 4, the lead 11/28): a hurt floor no bank reaches (a tower's: its lips are shelves) in a world
+          // with no pit painter of its own is laid as the world's own shelf (mk 'branch': the shelf look its painted layer draws, protoArt.ts
+          // paintedPlatforms), with a bare shelf HURT_BASE_LIP wide at its top either side, so the bed its art names (hurtBeds.ts, stood on
+          // the piece's top) lies on a ledge, never in the air. As a bare 90 px block it was drawn by nothing: box 3's stills, a bed hanging
+          // mid-shaft. A walled hollow (banks reaching its floor) and a world with a pit painter of its own are laid as they were
+          const shelf = !banksAt.length && !M.pitPainter;
+          const fp = shelf ? mk(x0, floor, x1 - x0, 'branch', 0) : mk(x0, floor, x1 - x0, 'block', M.ground.bankH, 'moss_stone');
           fp.pit = 'hurt';
           if (look) fp.floorArt = look.art;
+          // (a world with no pit painter of its own (WorldManifest.pitPainter absent: World 3) names its hurt floor's art on the piece, so
+          // the world-agnostic painter (hurtBeds.ts) keys on it, never on a world number; Easy's soft hollow takes the world's 'easy' look
+          // when it names one (World 3's moss, 3-1.md :30). World 1's painter draws its own: its pieces are as they were)
+          else if (!M.pitPainter) fp.floorArt = (budget.difficulty === 'easy' ? M.hurtLooks?.easy ?? H : H).art;
+          // (its lips: only where nothing solid stands at the bed's top already; a lip that cannot be laid leaves the bed short of its base,
+          // which the NO BED FLOATS test names)
+          if (shelf) for (const [a, b] of [[x0 - HURT_BASE_LIP, x0], [x1, x1 + HURT_BASE_LIP]] as const) {
+            if (!platforms.some((q) => q !== fp && q.type === 'solid' && !q.broken && q.x < b && q.x + q.width > a && q.y < floor + 24 && q.y + q.height > floor - 4)) mk(a, floor, b - a, 'branch', 0);
+          }
           heartFalls.push({ x0, x1, y: floor, ...(budget.difficulty === 'easy' ? { soft: true } : {}) });
           placed.seam.push(...platforms.slice(before));
         } else if (g.putBack) {
@@ -2940,7 +3114,9 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
         // (a socket at the foot of a SPUR's far bank (t 0) is on its dead-end stone, which stands against that foot out of his reach:
         // Dot's line there is said as he stands on the stone, FIX-22)
         const spur = t0 === 0 ? spurAt.get(s.on) : undefined;
-        placed.sockets.push({ socket: s, x: spur ? R(spur.x) : R(p.x + t * p.width), y: spur ? R(spur.y - (s.dn ?? 0)) : R(p.y - (s.dn ?? 0)), piece: p });
+        // (an enemy socket's patch bound, in world x: its ends flip with the section as t does)
+        const pb = s.patch && (mirrored !== leftward ? [1 - s.patch[1], 1 - s.patch[0]] : s.patch);
+        placed.sockets.push({ socket: s, x: spur ? R(spur.x) : R(p.x + t * p.width), y: spur ? R(spur.y - (s.dn ?? 0)) : R(p.y - (s.dn ?? 0)), piece: p, ...(pb ? { patch: [R(p.x + pb[0] * p.width), R(p.x + pb[1] * p.width)] as [number, number] } : {}) });
       }
       if (tpl.room) placed.room = placeRoom(tpl.room, placed.uid, (k) => pieceOf(k).id, (k) => {
         // (a vine a room's piece names is the kit's: a ladder rolled up, a sapling, a silk line; levelCheck leaves it to the room's check)
@@ -2971,7 +3147,9 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
         } else if (z.kind === 'spore') {
           // (World 3's puff on its piece: gen2/spore.ts, on zones.ts SPORE's beat)
           const shelf = pieceOf(z.on);
-          zones.push(sporeZoneOn(shelf, z, srng));
+          // (a span is a share of its piece: it flips with the section as its sockets and patch bounds do (above), or the cloud lands on
+          //  the far side of its patch on a mirrored or leftward lay, ENG-LURE-c)
+          zones.push(sporeZoneOn(shelf, z.span && mirrored !== leftward ? { ...z, span: [1 - z.span[1], 1 - z.span[0]] } : z, srng));
           placed.beats.push({ x: shelf.x, letter: 'S' });
         } else if (z.kind === 'wind') {
           // (the gap before `on`: from the piece it is laid after to `on` itself, a pad over each lip as the old generator's gusts)
@@ -3017,7 +3195,7 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
       }
       secs += placed.seconds;
       sections.push(placed);
-      if (routed && !tower) corridorOf.set(placed.uid, [ctop, cbot]);
+      if (!tower) corridorOf.set(placed.uid, [ctop, cbot]);
       if (M.creak && tpl.teaches === M.creak.lesson) creakTaught = true;
       // (a slot filled past its rule keeps its note with the plan, so a kept slot still says so)
       const loose = fixed ? fixed.loose : lastLoose;
@@ -3028,6 +3206,16 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
       if (tpl.teaches) taught.add(tpl.teaches);
       const exitP = pieceOf(L.exit.piece);
       cur = { x: ox + L.exit.x, y: oy + L.exit.y, kind: L.exit.kind, piece: exitP };
+      // (a DESIGNED drop, SectionTemplate.drop: its landing is the run's ground from here, the corridor and the banks' foot measured from
+      // it, as a run leg's are from where it begins; its own exit is judged in that corridor. Its view is judged once all is laid)
+      if (!tower && tpl.drop !== undefined) {
+        gy = cur.y;
+        ctop = gy - (M.ground.y - M.corridor.top);
+        cbot = gy + (M.corridor.bottom - M.ground.y);
+        baseline = cbot + M.ground.bankH;
+        corridorOf.set(placed.uid, [ctop, cbot]);
+        drops.push({ uid: placed.uid, id: tpl.id, px: tpl.drop, top: pieceOf(tpl.entry.piece), floor: exitP });
+      }
       // (a safe start, M.safeStart: the runway and the start section's ground, unbroken from the spawn; a plain bank after the start
       // for what they leave short, so the next section's first gap or animal is past it)
       if (!tower && n.phase === 'start' && M.safeStart && cur.kind === 'ground') {
@@ -3157,7 +3345,7 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
   // (a stage of legs: each run leg's sections against the corridor at that leg's own ground; a column has no corridor)
   const strays = !graph.id ? [] : routed
     ? sections.filter((q) => { const c = corridorOf.get(q.uid); return !!c && (q.exit.y < c[0] - 20 || q.exit.y > c[1] + 20); }).map((q) => ({ uid: q.uid, y: Math.round(q.exit.y) }))
-    : !tower ? sections.filter((q) => q.exit.y < ctop - 20 || q.exit.y > cbot + 20).map((q) => ({ uid: q.uid, y: Math.round(q.exit.y) })) : [];
+    : !tower ? sections.filter((q) => { const c = corridorOf.get(q.uid) ?? [ctop, cbot]; return q.exit.y < c[0] - 20 || q.exit.y > c[1] + 20; }).map((q) => ({ uid: q.uid, y: Math.round(q.exit.y) })) : [];
   let shiftedDown = 0;
   // (a rolled graph's stage that climbs above the camera's reach is moved down whole: the camera never scrolls above y 0, so its highest
   // platform, vine, rope or socket is brought to CAMERA_TOP, where the shipped stages keep theirs (290-335 px), with room for a pickup
@@ -3232,6 +3420,7 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
     ...(unsettled.length ? { unsettled } : {}),
     ...(blocks.length ? { blocks } : {}),
     ...(strays.length ? { strays } : {}),
+    ...(drops.length ? { drops } : {}),
     ...(plan.some((p) => p.loose) ? { loosened: plan.flatMap((p, k) => (p.loose ? [`slot ${k + 1} (${p.loose})`] : [])) } : {}),
     plan,
     platforms,
@@ -3241,6 +3430,7 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
     exit: { x: exitX, y: shrine.y, piece: shrine },
     vines,
     ropes,
+    ...(roots.length ? { roots } : {}),
     rivers,
     ...(riverPetals.length ? { riverPetals } : {}),
     ...(padClocks.length ? { padClocks } : {}),
@@ -3297,10 +3487,17 @@ function hasBlock(t: SectionTemplate): boolean {
   return [...t.pieces, ...(t.subBlocks ?? []).flatMap((b) => b.versions.flatMap((v) => v.pieces))].some((p) => !!p.block);
 }
 
-/** the moves a section's hanging pieces ask for (its own pieces and every sub-block version's): a liana swings, a vine climbs */
+/**
+ * The moves a section's hanging pieces ask for (its own pieces and every sub-block version's): a liana swings, a vine climbs, and a
+ * roof root (place 'root': shape 'vine', but laid as a Rope he creeps along hand over hand, never climbed up or down) asks the rope's
+ * move. Read by its PLACE before its shape: the root's 'vine' shape is its draw family, not a climb (ENG-ROOT box 2: a root row was
+ * refused from every pool on a kit without 'climb', and on one with it would have been let in without 'rope').
+ */
 function hangsNeed(t: SectionTemplate): Move[] {
-  const shapes = new Set([...t.pieces, ...(t.subBlocks ?? []).flatMap((b) => b.versions.flatMap((v) => v.pieces))].map((p) => p.shape));
-  return [...(shapes.has('liana') ? (['swing'] as const) : []), ...(shapes.has('vine') ? (['climb'] as const) : [])];
+  const pieces = [...t.pieces, ...(t.subBlocks ?? []).flatMap((b) => b.versions.flatMap((v) => v.pieces))];
+  const roots = pieces.filter((p) => p.place.kind === 'root');
+  const shapes = new Set(pieces.filter((p) => !roots.includes(p)).map((p) => p.shape));
+  return [...(shapes.has('liana') ? (['swing'] as const) : []), ...(shapes.has('vine') ? (['climb'] as const) : []), ...(roots.length ? (['rope'] as const) : [])];
 }
 
 /**
@@ -3649,7 +3846,8 @@ export function fillSockets(laid: Laid, budget: StageBudget, kit: WorldKit, seed
           c = kept === undefined ? undefined : rows.find((cr) => cr.id === kept);
         }
         if (!(want || ask) || !c || (dropOnEasy && !c.easyFirst) || opening(k.x, k.y)) continue;
-        const pf = patchFor(k.x, k.piece, safe, c.minGround, clear.get(k.piece));
+        // (a socket's patch bound narrows the piece the patch is cut from: its animal patrols there, or not at all)
+        const pf = patchFor(k.x, k.patch ? { ...k.piece, x: k.patch[0], width: k.patch[1] - k.patch[0] } : k.piece, safe, c.minGround, clear.get(k.piece));
         if (!pf) continue;
         threat -= c.threat;
         if (ask) { const q = ask.find((x) => x.kind === c!.id); if (q) q.left--; }
@@ -3764,8 +3962,6 @@ export function fillSockets(laid: Laid, budget: StageBudget, kit: WorldKit, seed
     //  it, or keptFoes, which finds an animal by its fill's x, reads it as dropped and Easy lays none there)
     if (R(f.e.x) !== f.fill.x) f.fill.x = R(f.e.x);
   }
-  const topped = topUpFoes(laid, budget, kit, seed, sink, safe, openX, [...foes.filter((f) => kept.has(f)), ...props]);
-  fills.push(...topped);
   // (a node whose code asks for creatures (`&`, `&&`, `:&kind*n`, nodeAsks.ts) that its sockets did not lay, in a world whose pieces
   // carry no socket for them (World 1 has none): the rest walk the node's own main pieces, as a purge's top-up walks the stage's,
   // under every rule a top-up keeps (the opening, a flag's lead-in, the zones, the spacing from every animal already standing). The
@@ -3789,6 +3985,12 @@ export function fillSockets(laid: Laid, budget: StageBudget, kit: WorldKit, seed
       }
     }
   }
+  // (R-165.527: a node whose code names its threat count (`:&kind*n`, threatLeft) is laid to that count by its own sockets and its
+  //  ask's top-up above; the purge's top-up to the goal never stands an animal in it, only in nodes with no threat dial. It runs AFTER
+  //  the asks' top-up, so it spends exactly the lay count less every animal the stage already stands, dials and shortfalls included:
+  //  the lead's ruling, ENG-LURE-c, every purge stage)
+  const topped = topUpFoes(laid, budget, kit, seed, sink, safe, openX, [...foes.filter((f) => kept.has(f)), ...props, ...fills.filter((f) => f.role === 'enemy' && f.socket === 'topup' && f.what).map((f) => ({ x: f.x, kind: f.what! }))], undefined, new Set(threatLeft.keys()));
+  fills.push(...topped);
   // (rests are allowed to be quiet: only barren stretches outside them are reported, and a top-up animal fills the stretch it is in)
   const restSpans = laid.sections.filter((s) => s.phase === 'rest' || s.phase === 'start' || s.phase === 'goal').map((s) => (route ? ([legs.get(s.uid)!.s0, legs.get(s.uid)!.s0 + legs.get(s.uid)!.len] as const) : ([s.x0, s.x1] as const)));
   const wayOf = (f: { x: number; y: number }) => (along ? along(f.x, f.y) : f.x);
@@ -3862,6 +4064,8 @@ export function fillSockets(laid: Laid, budget: StageBudget, kit: WorldKit, seed
   const flags = checkpoints.filter((c) => !flagInZone(sink.zones, c.x, c.y));
   // (and a flag in the glowworms' dark lights a glow within a second of standing still there: never a blind respawn; gen2/dark.ts)
   glowFlags(sink, flags);
+  // (each roof root's glowworm patches: fixed lights of the dark zone over them, ENG-ROOT)
+  rootPatches(sink, laid.roots ?? []);
   return { enemies: sink.enemies, collectibles: C, checkpoints: flags, hints, fills, barren, extras: sink.extras };
 }
 
@@ -3945,12 +4149,16 @@ function topUpFoes(
   /** a node's ask (nodeAsks.ts): only its sections, the kinds it names, as many as it lacks; its own streams (`salt`), so a stage
    *  with no ask rolls as it always did */
   ask?: { sections: ReadonlySet<string>; kinds: readonly CreatureDef[]; need: number; salt: number },
+  /** nodes the top-up never stands an animal in (R-165.527: a node whose code names its threat count) */
+  dialled?: ReadonlySet<string>,
 ): FilledSocket[] {
   if (!ask && !fightsForGoal(budget)) return [];
   const M = kit.manifest;
   const rows = castRows(M, budget.id);
   const lastX = laid.exit.x - 200;
-  const need = ask ? ask.need : budget.quota.lay - sink.enemies.filter((e) => e.x <= lastX).length;
+  // (the purge's: the lay count less EVERY animal standing, wherever it stands, so the stage stands exactly its lay count when the
+  //  pieces hold it: the lead's ruling, ENG-LURE-c)
+  const need = ask ? ask.need : budget.quota.lay - sink.enemies.length;
   if (need <= 0) return [];
   const tagged = rows.filter((c) => c.terrain !== 'air' && c.tags?.includes('topup'));
   const kinds = ask ? ask.kinds : tagged.length ? tagged : rows.filter((c) => c.terrain !== 'air');
@@ -3958,7 +4166,7 @@ function topUpFoes(
   const bag = new ShuffleBag<CreatureDef>(ask ? rngFor(seed, 37, 1000 + ask.salt) : rngFor(seed, 37), [...kinds]);
   const flags = safe.slice(1, -1);
   const pieces = laid.sections
-    .filter((s) => (!ask || ask.sections.has(s.uid)) && s.phase !== 'start' && s.phase !== 'rest' && s.phase !== 'goal' && !s.room)
+    .filter((s) => (!ask || ask.sections.has(s.uid)) && !(s.node && dialled?.has(s.node)) && s.phase !== 'start' && s.phase !== 'rest' && s.phase !== 'goal' && !s.room)
     .flatMap((s) => s.pieces.filter((p) => p.main).map((p) => ({ s, p: p.platform })))
     .sort((a, b) => b.p.width - a.p.width || a.p.x - b.p.x);
   // (where an animal may walk on each piece: clear of the jumps on and off it)
@@ -4256,7 +4464,7 @@ function dialMisses(st: Gen2Stage, M: WorldManifest, easy: boolean): string[] {
   const tplOf = new Map(st.gen2.sections.map((q) => [q.uid, byId.get(q.template)]));
   const propTags = new Map(M.props.map((p) => [p.id, p.tags]));
   // (a node's hazard ask is a fall the node lays on its route: a hole under the route is the earth's, never the node's hazard, DropSite)
-  const falls = (st.gen2.drops ?? []).filter((d) => !d.site).map((d) => ({ x0: d.x0, x1: d.x1, kind: d.ends.kind === 'putback' ? 'soft' : d.ends.kind === 'life' ? (d.ends as { cause: string }).cause : 'hurt' }));
+  const falls = (st.gen2.drops ?? []).filter((d) => !d.site).map((d) => ({ x0: d.x0, x1: d.x1, kind: fallHazard(d) as string }));
   const out: string[] = [];
   const reg = hazardRegistry(M.hazards);
   const zones = (st.zones ?? []).map((z) => ({ x0: z.x0, x1: z.x1, kind: z.kind as string }));
@@ -4367,6 +4575,12 @@ export function checkAndRepair(b: Built, budget: StageBudget, repairs: Repair[],
   // (and one whose laid exit left the corridor: the way on is lost past it, whichever section comes next)
   const stray = b.laid.strays?.[0];
   if (stray) return { ok: false, swap: Number(stray.uid.slice(1)) - 1, why: `its exit at y ${stray.y} is outside the corridor` };
+  // (and a designed drop not in view on the finished stage (its landing from its lip, nothing across its fall): swapped by name, never
+  // laid blind, ENG-DROP; judged here, once every piece is laid, as the camera will see it)
+  for (const d of b.laid.drops ?? []) {
+    const why = dropSeen(d.top, d.floor, st.platforms, d.px);
+    if (why) return { ok: false, swap: Number(d.uid.slice(1)) - 1, why: `${d.id}: its designed drop of ${d.px} px ${why}` };
+  }
   // (R-165.226: a stone no piece and no move keeps on its ground: its section is swapped)
   const loose = b.laid.unsettled?.[0];
   if (loose) return { ok: false, swap: Number(loose.uid.slice(1)) - 1, why: `a stone at x ${loose.x} is drawn past its ground's lip` };
@@ -4609,7 +4823,12 @@ export function dropsOf(st: Gen2Stage, pits: Pick<WorldManifest, 'pitPainter'> =
     // (a hollow's hurt floor: a heart fall, on both settings (Easy waives the heart, never the look). Its look is the hurt look only where
     // the world's painter draws it; until then it is what is drawn there today, and drop.look-lies refuses it by name)
     if (ground?.pit === 'hurt') {
-      const drawn = painted && findW1Pits(st.platforms).some((q) => q.kind === 'hurt' && q.x0 < f.x1 && q.x1 > f.x0);
+      // (or a hurt floor whose piece names an art the world-agnostic painter draws as one that hurts, hurtBeds.ts HURT_BEDS: World 3's
+      // hurt floor, in a world with no painter of its own. R-165.604: before, World 3's read 'ground' and no verdict saw the lie)
+      // (Easy's soft hollow under a bed that hurts nothing (HURT_BEDS hurts false: World 3's moss, 3-1.md :30) is the soft drop it is: set
+      // back on the take-off, drawn as a painted pit floor. World 1's floors name no row: theirs read as they did)
+      if (zone && ground.floorArt && HURT_BEDS[ground.floorArt]?.hurts === false) return { ...at, ends: { kind: 'putback', to: 'take-off' }, look: 'pit-floor-art' };
+      const drawn = (painted && findW1Pits(st.platforms).some((q) => q.kind === 'hurt' && q.x0 < f.x1 && q.x1 > f.x0)) || (!!ground.floorArt && HURT_BEDS[ground.floorArt]?.hurts === true);
       return { ...at, ends: { kind: 'heart', to: 'take-off' }, look: drawn ? 'hurt-art' : painted ? 'pit-floor-art' : 'ground' } as unknown as Drop;
     }
     if (ground) return { ...at, ends: { kind: 'floor', y: R(ground.y) }, look: 'ground' };
@@ -4647,6 +4866,7 @@ function judged11(st: Gen2Stage, setting: Difficulty): Judged11 & { built: Gen2S
   return {
     stageId: st.config.id, setting, policy: st.gen2.softFalls ? 'no-lethal' : 'per-gap', drops: st.gen2.drops ?? [], asks,
     routeGaps: realFalls(st.platforms).map((q) => [q.x0, q.x1] as const), built: st,
+    ...(st.gen2.tower?.flow === 'down' ? { descents: towerDescents(st.platforms, st.gen2.tower.floorY, st.gen2.tower.width) } : {}),
   } as Judged11 & { built: Gen2Stage };
 }
 
@@ -4701,7 +4921,7 @@ function applyVerdictsOn(st: Gen2Stage, req: BuildRequest): void {
     // (and going down, nothing lies in his hop's room over a dip's lip or a climb vine's top: tower.ts towerLids, ENG-DOWNBOT)
     // (a wheel's pond is what lies under the ends over it: wheelLay.ts pondFloors)
     const ponds = pondFloors(st.rivers ?? []);
-    const falls = [...cols.flatMap((c) => [...towerFalls(c.flow, ponds.length ? [...c.own, ...ponds] : c.own, c.floorY, T.width), ...(c.flow === 'up' ? towerSkips(c.turns, c.own) : []), ...(c.flow === 'down' ? [...towerVineCuts(c.x0 ? st.vines.map((v) => ({ ...v, x: v.x - c.x0 })) : st.vines, c.own), ...towerLids(c.x0 ? st.vines.map((v) => ({ ...v, x: v.x - c.x0 })) : st.vines, c.own), ...towerHandOns(c.x0 ? c.turns.map((t) => ({ ...t, x: t.x - c.x0 })) : c.turns, c.own, T.width)] : [])].map((m) => (c.x0 ? `${m} [the column at x ${c.x0}]` : m))), ...towerGates(gates, st.platforms, st.vines), ...towerVaults(st.vines, st.platforms)];
+    const falls = [...cols.flatMap((c) => [...towerFalls(c.flow, ponds.length ? [...c.own, ...ponds] : c.own, c.floorY, T.width), ...(c.flow === 'up' ? towerSkips(c.turns, c.own) : []), ...(c.flow === 'down' ? [...towerVineCuts(c.x0 ? st.vines.map((v) => ({ ...v, x: v.x - c.x0 })) : st.vines, c.own), ...towerLids(c.x0 ? st.vines.map((v) => ({ ...v, x: v.x - c.x0 })) : st.vines, c.own), ...towerHandOns(c.x0 ? c.turns.map((t) => ({ ...t, x: t.x - c.x0 })) : c.turns, c.own, T.width), ...mustTakeVerdicts({ setting: req.difficulty, drops: (st.gen2.drops ?? []).map((d) => ({ ...d, x0: d.x0 - c.x0, x1: d.x1 - c.x0 })) as Drop[], descents: towerDescents(c.own, c.floorY, T.width) }).map((v) => `tower: ${v.line}`)] : [])].map((m) => (c.x0 ? `${m} [the column at x ${c.x0}]` : m))), ...towerGates(gates, st.platforms, st.vines), ...towerVaults(st.vines, st.platforms)];
     // (and its tips, R-165.236: none said more than TIP_NEAR px of climb before its socket, each in the first section to show what it
     // teaches: tipMisses. x alone said 1-4's four teach lines on the start floor)
     falls.push(...tipMisses(st, req.kit.manifest));
@@ -4841,6 +5061,8 @@ function buildRolledOn(req: BuildRequest): Gen2Stage {
   let best: Gen2Stage | null = null;
   // (the first roll that passed its check and was refused by a rule judged on the built stage: what a seed with no clean roll returns)
   let refused: Gen2Stage | null = null;
+  /** the first roll a down tower refused (tower.ts TowerRefusal): named if no roll was laid at all */
+  let towerRefused: string | undefined;
   const maxRerolls = req.maxRerolls ?? 6;
   const failedAt = new Map<string, number>();
   const versionTries = new Map<string, Set<string>>();
@@ -4863,9 +5085,16 @@ function buildRolledOn(req: BuildRequest): Gen2Stage {
     }
     const repairs: Repair[] = [...(n?.gen2.repairs ?? [])];
     // (and only the animals Normal kept: Easy's are a subset of Normal's)
-    const b = R
-      ? assemble(req, budget, graph, R.seed, { plan: R.plan }, new Map(R.foes))
-      : assemble(req, budget, graph, n!.gen2.seed, { plan: n!.gen2.plan }, keptFoes(n!));
+    // (Normal's search took no plan its Easy tower refused; a refused roll it hands back may be refused on Easy too: by name, ENG-CATCH-e)
+    let b: Built;
+    try {
+      b = R
+        ? assemble(req, budget, graph, R.seed, { plan: R.plan }, new Map(R.foes))
+        : assemble(req, budget, graph, n!.gen2.seed, { plan: n!.gen2.plan }, keptFoes(n!));
+    } catch (e) {
+      if (e instanceof TowerRefusal) throw new Error(`gen2 ${req.config.id} (easy): Normal's plan refused on Easy: ${e.message}`);
+      throw e;
+    }
     const v = checkAndRepair(b, budget, repairs, new Set());
     const st = b.stage;
     const fast = gen2Model(st, MODEL_FAST);
@@ -4936,6 +5165,9 @@ function buildRolledOn(req: BuildRequest): Gen2Stage {
         try {
           b = assemble(req, budget, graph, seed, { bans, recent: req.recent, usedVersions: req.usedVersions, plan, open, lift, pace: !!refused });
         } catch (e) {
+          // (a down tower that could not mend a miss refuses the roll by name, tower.ts TowerRefusal: the roll is skipped and the stage
+          // rolled again, never thrown and never shipped with the miss, ENG-CATCH-e)
+          if (e instanceof TowerRefusal) { towerRefused ??= e.message; repairs.push({ kind: 'reroll', note: `roll ${roll}: ${e.message}` }); break; }
           // (a slot the after-rules' swaps left with no section: this roll's repairs are spent, and the stage is rolled again; a build
           // that throws with no such swap behind it throws as it always did. And a slot the SEARCH's own stage-wide bans left with no
           // section (a section refused twice, bans[-1]: on a designed arc, the one brick of its beat): the roll is refused, never thrown;
@@ -4952,8 +5184,12 @@ function buildRolledOn(req: BuildRequest): Gen2Stage {
         let eb: Built | undefined;
         if (v.ok) {
           // (on Easy's dials, R-165.258: Normal's build had checked Easy's lay on Normal's swing)
-          const ev = withSetting('easy', () => {
-            eb = assemble(easyReq, easyBudget, graph, seed, { plan: b.laid.plan }, keptFoes(st));
+          // (Easy's tower refusing its lay refuses the plan, as a failed check on Easy does: Easy is Normal's stage, ENG-CATCH-e)
+          const ev = withSetting('easy', (): Verdict => {
+            try { eb = assemble(easyReq, easyBudget, graph, seed, { plan: b.laid.plan }, keptFoes(st)); } catch (e) {
+              if (!(e instanceof TowerRefusal)) throw e;
+              return { ok: false, why: e.message };
+            }
             return checkAndRepair(eb, easyBudget, [], new Set(), landings);
           });
           if (!ev.ok) v = { ...ev, why: `on Easy: ${ev.why ?? 'its check fails'}` };
@@ -5103,8 +5339,11 @@ function buildRolledOn(req: BuildRequest): Gen2Stage {
       repairs.push({ kind: 'reroll', note: `roll ${roll} failed` });
     }
   }
-  // (no clean roll either way: the first search's refused roll, as before)
-  return firstRefused ?? refused ?? best!;
+  // (no clean roll either way: the first search's refused roll, as before; every roll refused by its down tower before it was laid:
+  // the refusal by name, ENG-CATCH-e)
+  const last = firstRefused ?? refused ?? best;
+  if (!last && towerRefused) throw new Error(`gen2 ${req.config.id} (${req.difficulty}): every roll refused: ${towerRefused}`);
+  return last!;
 }
 
 /** the plan with one more slot, chosen fresh (its index is returned as `open`), at the end of the node before the shrine's */

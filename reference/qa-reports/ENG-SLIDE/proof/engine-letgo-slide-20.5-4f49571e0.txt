@@ -1,0 +1,35 @@
+stopIn 15.4 26.1 33.9 44.5 lagMed 2 past 15.8 land at 20.5
+stopDist 41.0 flight 82.6 frames 9 JUMP_RISE 107.8
+rim 846 927 -1 piece 846 253 3
+t 0.567 x 939.6 y 822.0 vx -285.0 gr false on -1 in  stop - relLeft 0 lastSteer -1
+t 0.600 x 930.1 y 827.5 vx -285.0 gr false on -1 in  stop - relLeft 0 lastSteer -1
+t 0.633 x 920.6 y 835.9 vx -285.0 gr false on -1 in  stop - relLeft 0 lastSteer -1
+t 0.667 x 911.1 y 847.0 vx -285.0 gr false on -1 in  stop - relLeft 0 lastSteer -1
+t 0.700 x 901.6 y 860.9 vx -285.0 gr false on -1 in  stop - relLeft 0 lastSteer -1
+t 0.733 x 892.1 y 877.5 vx -285.0 gr false on -1 in  stop - relLeft 0 lastSteer -1
+t 0.767 x 883.2 y 897.0 vx -267.7 gr false on -1 in L stop - relLeft 0 lastSteer -1
+t 0.800 x 873.7 y 919.2 vx -285.0 gr false on -1 in L stop - relLeft 0 lastSteer -1
+t 0.833 x 864.8 y 927.0 vx -267.7 gr true on 3 in L stop - relLeft 0 lastSteer -1
+t 0.867 x 855.3 y 927.0 vx -285.0 gr true on 3 in L stop 0.83 relLeft 2 lastSteer -1
+t 0.900 x 846.3 y 927.0 vx -267.7 gr true on 3 in L stop 0.83 relLeft 1 lastSteer -1
+t 0.933 x 836.8 y 927.0 vx -285.0 gr true on 3 in L stop 0.83 relLeft 0 lastSteer -1
+t 0.967 x 831.1 y 927.0 vx -171.7 gr true on 3 in  stop 0.83 relLeft 0 lastSteer 0
+t 1.000 x 829.2 y 929.8 vx -58.3 gr false on -1 in  stop 0.83 relLeft 0 lastSteer 0
+t 1.033 x 825.3 y 935.3 vx -115.0 gr false on -1 in L stop - relLeft 0 lastSteer -1
+t 1.067 x 819.6 y 943.7 vx -171.7 gr false on -1 in L stop - relLeft 0 lastSteer -1
+t 1.100 x 812.0 y 954.8 vx -228.3 gr false on -1 in L stop - relLeft 0 lastSteer -1
+t 1.133 x 802.5 y 968.7 vx -285.0 gr false on -1 in L stop - relLeft 0 lastSteer -1
+t 1.167 x 793.6 y 985.3 vx -267.7 gr false on -1 in L stop - relLeft 0 lastSteer -1
+t 1.200 x 784.1 y 1004.8 vx -285.0 gr false on -1 in L stop - relLeft 0 lastSteer -1
+t 1.233 x 775.2 y 1027.0 vx -267.7 gr false on -1 in L stop - relLeft 0 lastSteer -1
+t 1.267 x 765.7 y 1052.0 vx -285.0 gr false on -1 in L stop - relLeft 0 lastSteer -1
+t 1.300 x 756.7 y 1079.8 vx -267.7 gr false on -1 in L stop - relLeft 0 lastSteer -1
+t 1.333 x 747.2 y 1110.3 vx -285.0 gr false on -1 in L stop - relLeft 0 lastSteer -1
+t 1.367 x 738.3 y 1121.0 vx -267.7 gr true on 4 in L stop - relLeft 0 lastSteer -1
+t 1.400 x 728.8 y 1121.0 vx -285.0 gr true on 4 in L stop - relLeft 0 lastSteer -1
+t 1.433 x 723.1 y 1121.0 vx -171.7 gr true on 4 in  stop - relLeft 0 lastSteer 0
+t 1.467 x 721.2 y 1121.0 vx -58.3 gr true on 4 in  stop - relLeft 0 lastSteer 0
+t 1.500 x 721.2 y 1121.0 vx 0.0 gr true on 4 in  stop - relLeft 0 lastSteer 0
+t 1.533 x 721.2 y 1121.0 vx 0.0 gr true on 4 in  stop - relLeft 0 lastSteer 0
+t 1.567 x 721.2 y 1121.0 vx 0.0 gr true on 4 in  stop - relLeft 0 lastSteer 0
+end time unlit ["dark: went over the rim at x 846, y 927 (left end of 846-1099) at 1.00 s with its landing dark (needs 1.6 s)"]

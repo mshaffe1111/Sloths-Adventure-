@@ -81,6 +81,12 @@ export interface Zone {
    */
   lights?: Array<{ x: number; y: number; r: number; sleep?: boolean; id?: number; clock?: LightClock }>;
   /**
+   * darkness: the glowworms' dark (World 3: gen2/dark.ts glowZone, protoStage.ts glowDark and roomDark, kitStage.ts's light room), the
+   * grotto's own air: a flag or an animal may stand in it (keepsClear). The KIND, set where the dark is made, never read from its lights:
+   * the lay wakes the cave mouth's and run-offs' glowworms (dark.ts), and a glowworm dark with none asleep is still a glowworm dark.
+   */
+  glow?: true;
+  /**
    * the puzzle kit's wind shutter (puzzleKit.ts 'shutter', World 4) has this gust lane shut: it is calm, whatever its rhythm says, until
    * the shutter opens again (the kit sets it each frame)
    */
@@ -132,7 +138,30 @@ export function glowReaches(l: { x: number; y: number }, x: number, feet: number
  * that is a grotto's own air, not a hazard (its lights sleep until he stops; ENG-DARK, the lead's ruling A pending): 3-1's flags and 3-2's
  * prowlers stand in it. The fireflies' dark (Worlds 6 and 8) keeps the rule, unchanged.
  */
-export const keepsClear = (z: Pick<Zone, 'kind' | 'lights'>) => !(z.kind === 'dark' && !!z.lights?.some((l) => l.sleep));
+/** how far over his feet a light's ring is measured to (px): his middle, hanging or standing (rope.ts HANG_PICK) */
+export const LIT_MID = 50;
+/**
+ * Is he inside a LIT light's ring now ('lit = seen', 3-2.md NEW 1; the seam ENG-PROWL left, predators/core.ts upOf)? A dark zone's light
+ * is lit while its clock's window is open (clockLitAt), once it has woken (`woke`: the engine's glowWake; a sleeping glowworm), or always
+ * (a light with neither: a root's fixed glowworm patch, the cave mouth's). Its ring is `r` round it, measured to his middle. Allocates nothing
+ */
+export function litRing(zones: readonly Zone[] | undefined, x: number, feet: number, t: number, woke: (id: number) => number | undefined): boolean {
+  if (!zones) return false;
+  const y = feet - LIT_MID;
+  for (const z of zones) {
+    if (z.kind !== 'dark' || !z.lights) continue;
+    for (const l of z.lights) {
+      const dx = x - l.x, dy = y - l.y;
+      if (dx * dx + dy * dy > l.r * l.r) continue;
+      const at = l.clock ? clockLitAt(l.clock, t) : l.sleep ? (l.id === undefined ? undefined : woke(l.id)) : -Infinity;
+      if (at !== undefined && t >= at) return true;
+    }
+  }
+  return false;
+}
+
+/** a zone nothing may stand inside (levelCheck, gen2's flag and animal placers): all but the glowworms' dark (`glow`, by its kind) */
+export const keepsClear = (z: Pick<Zone, 'kind' | 'glow'>) => !(z.kind === 'dark' && z.glow);
 
 /** webs, darkness and crumbling ruins never change: they are simply on */
 export const isStatic = (z: Pick<Zone, 'kind'>) => z.kind === 'web' || z.kind === 'dark' || z.kind === 'crumble' || z.kind === 'moon';

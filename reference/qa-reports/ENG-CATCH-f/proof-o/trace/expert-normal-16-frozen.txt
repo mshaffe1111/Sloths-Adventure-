@@ -1,0 +1,2 @@
+1-4 expert normal 16 on wt-frozen: end shrine pass undefined time 184.4 rescues 1; stuck [{"x":1036,"y":6025,"t":115.3,"dur":0,"what":"fell back down from here 8 times","step":null,"dip":null,"puzzle":false,"rescued":true}]
+  rescue 1 at 115.33 s put at 1007,5931

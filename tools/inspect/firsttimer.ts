@@ -53,16 +53,20 @@ import { RIDE } from '../../src/game/ride.ts';
 import { padShows } from '../../src/game/pieces/padPiece.ts';
 import { PAD_FAIR } from '../../src/game/gen2/rideLay.ts';
 import { beatAt, beatOf, type Beat } from '../../src/game/clock.ts';
-import { airStep, canGrabSwing, DOUBLE_RISE, JUMP_RISE, LAND_HALF, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, takeOffStep, vineAmp, vinePeriod } from '../../src/game/physics.ts';
+import { airStep, ASSIST, canGrabSwing, DOUBLE_RISE, JUMP_RISE, LAND_HALF, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, secondJumpV, takeOffStep, vineAmp, vinePeriod } from '../../src/game/physics.ts';
 import { MIN_TOUCH_JUMP_HOLD_MS } from '../../src/game/inputEngine.ts';
 import { handsAlong } from '../../src/game/pieces/vineSnakePiece.ts';
 import { onVine, type SnakeNow } from '../../src/game/vineSnake.ts';
-import type { Enemy, Platform, PlayerState, Vine } from '../../src/game/types.ts';
+import type { Enemy, Platform, PlayerState, Rope, Vine } from '../../src/game/types.ts';
 import { headRect, MOVES } from '../../src/game/fight.ts';
 import { runnerLip, RUNNER } from '../../src/game/runnerLiana.ts';
 import { scares } from '../../src/game/dropTrap.ts';
-import { engageOf } from '../../src/game/predators/core.ts';
-import type { TrapPost } from '../../src/game/castPlay.types.ts';
+import { engageOf, speedOf } from '../../src/game/predators/core.ts';
+import type { SoundPost, TrapPost } from '../../src/game/castPlay.types.ts';
+import type { LurePost } from '../../src/game/predators/lure.ts';
+import { DROWSY_MIN, zoneEffect, zoneState } from '../../src/game/zones.ts';
+import { landingNoise } from '../../src/game/heroNoise.ts';
+import { NOISE } from '../../src/game/noise.ts';
 import { findRoute } from './route.ts';
 import { markUp } from './markClimb.ts';
 import { FigPush, type FieldView } from './figPush.ts';
@@ -80,7 +84,75 @@ import { WHEEL_FLOWN } from '../../src/game/gen2/wheelFlights.data.ts';
 import { flownKey } from '../../src/game/gen2/wheelLay.ts';
 import { flowerLeft, flowerOpen, moonFlowers, type Flower } from '../../src/game/moon.ts';
 import { DARK_AHEAD, darkRims, litAhead, RimWatch, rimAir, runOffRims, type DarkRim, type RimCrossing } from '../../src/game/gen2/dark.ts';
-import { clockLitAt, clockLitLeft } from '../../src/game/zones.ts';
+import { clockLitAt, clockLitLeft, drowsyJump, litRing, type Zone } from '../../src/game/zones.ts';
+import { ropeSpeed } from '../../src/game/rope.ts';
+
+/** how far ahead along a roof root a creeping first-timer looks for a watched glowworm ring (px): he stops just short of its edge, in the dark
+ *  (rootPlan; at the root's 85 px/s a thumb off stops him on the frame) */
+const ROOT_LOOK = 30;
+/** px of light ahead along a roof root that rootPlan measures (a patch's ring is 90 px across its middle at most, either way) */
+const ROOT_LIGHT_MAX = 240;
+/** s from his let-go at a root's end until he has walked out of a watcher's sight (the 104 px fall, then a walk of about 100 px) */
+const ROOT_DROP_S = 1;
+/** px before a roof root's end where he checks the floor below before going on to his let-go (the engine lets go at the end itself) */
+const ROOT_END = 40;
+
+/**
+ * Does a leaper of the cast watch x, now or within `within` s (rootPlan, the hold at a root's end): facing him, its sight ahead plus what
+ * its patrol's walk (speed.rest) closes in that time; facing away, its sight behind. 3-2.md beat 9: "creeps through each lit patch while
+ * both look away".
+ */
+function rootWatched(members: ReadonlyArray<{ def: PredatorDef; s: RootWatcher }>, x: number, within: number): boolean {
+  return members.some((m) => {
+    if (!m.def.leap || m.s.leaving) return false;
+    const dx = x - m.s.x, v = m.def.speed.rest;
+    if (dx * m.s.facing >= 0) return Math.abs(dx) <= m.def.sight.ahead + v * within;
+    // (facing away: it turns at its patrol's end; turning inside the time, it faces him from that far off)
+    const turn = v > 0 ? (m.s.facing > 0 ? m.s.maxX - m.s.x : m.s.x - m.s.minX) / v : Infinity;
+    if (turn < within) return Math.abs(dx) + v * turn <= m.def.sight.ahead + v * (within - turn);
+    return Math.abs(dx) <= m.def.sight.behind;
+  });
+}
+type RootWatcher = { x: number; y: number; minX: number; maxX: number; facing: 1 | -1; leaving?: boolean };
+
+/** px his late lift-off and a ring's edge add either way to a watcher's sight in rootSeen (ADULT's release runs a few frames at 85 px/s) */
+const ROOT_PAD = 20;
+
+/**
+ * Would a leaper of the cast see him in the lit stretch ahead if he creeps on now (rootPlan; 3-2.md beat 9, "creeps through each lit patch
+ * while both look away")? He goes from x along `fdir` at `speed` px/s, in the light from `d0` to `d1` px on; each animal walks its patrol
+ * as core.ts's rest does (at its Easy speed on Easy, turning at its ends) and sees him by its facing (sight ahead, or behind), ROOT_PAD
+ * wider. Over the whole stretch, not its first point: on Easy he closes on a slowed watcher walking away and came inside its sight behind
+ * halfway through the light (Easy roll 1, ENG-ROOT box 3). Once in the light he creeps on (stopping there is the worst place), so the
+ * stretch is judged before it, whole. Its data only: no stage, kind or x.
+ */
+function rootSeen(members: ReadonlyArray<{ def: PredatorDef; s: RootWatcher }>, x: number, fdir: -1 | 1, d0: number, d1: number, speed: number, easy: boolean): boolean {
+  const T = (d1 + ROOT_PAD) / speed;
+  return members.some((m) => {
+    if (!m.def.leap || m.s.leaving) return false;
+    const v = m.def.speed.rest * speedOf(m.def, easy);
+    let ox = m.s.x;
+    let f = m.s.facing;
+    for (let t = 0; t <= T; t += DT) {
+      const d = speed * t;
+      if (d >= d0 - ROOT_PAD) {
+        const dx = x + fdir * d - ox;
+        if (Math.abs(dx) <= (dx * f >= 0 ? m.def.sight.ahead : m.def.sight.behind) + ROOT_PAD) return true;
+      }
+      if (v > 0 && m.s.maxX > m.s.minX) {
+        ox += f * v * DT;
+        if (ox <= m.s.minX) f = 1;
+        else if (ox >= m.s.maxX) f = -1;
+        ox = Math.max(m.s.minX, Math.min(m.s.maxX, ox));
+      }
+    }
+    return false;
+  });
+}
+
+/** px into a roof root's span from its near end from where he jumps up for it (rootTake): under it, never short of its end; up to half
+ *  its length (a jump into the row can land him past its end; off it at its far end he is past the half, so he never takes it back) */
+const ROOT_TAKE_IN = 10;
 /** the most times he went over one rim in the dark (climbs not counted; FTRun.dark.loop): a walk back and forth over one rim (ENG-DARK box 12,
  *  the seam toy's record: since RimWatch reads a grounded step over a seam as on the piece, the loop shows here, lit or not) */
 const rimLoop = (cs: readonly RimCrossing[]) => Math.max(0, ...[...cs.filter((c) => !c.climbed).reduce((m, c) => m.set(c.rim, (m.get(c.rim) ?? 0) + 1), new Map<DarkRim, number>()).values()]);
@@ -304,8 +376,14 @@ export interface FirstTimer {
    *  walks on over it with its landing still dark. Every bot has it (3-1.md: "Stand still, and the glowworms show the way down"; the
    *  tag line and Dot teach it): glowWait */
   noGlowWait?: boolean;
+  /** creep under a watcher REMOVED (ENG-ROOT's planted toy only, src/game/gen2/rootBots.test.ts): on a roof root he creeps on into a lit
+   *  patch an animal watches. Every bot has it (3-2.md beat 9): rootPlan */
+  noRootWait?: boolean;
   /** the dark stop's turn to face the rim REMOVED (darkBots.test's give-up toy only): he stands the way he was facing (glowWait) */
   noGlowTurn?: boolean;
+  /** (plant) the give-up taken on a light that has WOKEN as well (the old reading, R-165.601's give-ups): he waits out GLOW_GIVEUP s from
+   *  the stop's start even when the light woke inside them and is lit DARK_AHEAD + stopReact a moment later */
+  noWokeWait?: boolean;
   /** the dark stop's turn pressed at the rim's very edge again (darkBots.test's turn-room toy only): no step back first (glowWait) */
   noTurnRoom?: boolean;
   /** a seam he walks over read as a way down again (darkBots.test's seam toy only): downEnd steers him at a way-on point under a gap
@@ -330,6 +408,12 @@ export interface FirstTimer {
   /** his dark stop held only while his middle is over the rim's piece (darkBots.test's lip toy only): at the lip, his middle past the
    *  end and the engine still standing him on it, the stop drops and he walks over the rim dark */
   noLipHold?: boolean;
+  /** no dark stop from the air (darkBots.test's slide-off toy only, R-165.580): coming down onto a dark rim's piece at his run inside his
+   *  own stopping distance of the rim, his stop is taken only on landing, and his late lift-off and the slide run him over it dark */
+  noAirStop?: boolean;
+  /** (plant) a jump toward a dark rim judged by its distance alone again (darkBots.test's double toy only, R-165.597): a double pressed
+   *  past GLOW_JUMP carries him over the rim with its landing dark (startJump's jumpOver not read) */
+  noJumpFlight?: boolean;
   /** at a gap or a face he must clear, his hold is drawn from this quantile of holdQ up (he reads the jump): a tuning field */
   readHold?: number;
   /** and a double up a step gets its second press from dbl2Q's quantiles up to this one (early enough to climb): a tuning field */
@@ -394,6 +478,13 @@ export const FT_CHILD_EASY: FirstTimer = {
 
 /** a rolling nut this near in front of him (px, its near side to his), closing: he hops (a full run closes about 405 px/s: 0.15 s) */
 const HOP_AT = 60;
+/** (ringPlan) a chime stone on a ground up to this far above his (px) is still his goal: his walk takes him up the step to it */
+const RING_STEP = 80;
+/** (ringPlan) past its sight, this much more (px) between the animal and the stone before he walks up to ring it: a step's walk */
+const RING_SEEN_MARGIN = 30;
+/** (ringPlan) the animal would see him standing at the stone: its own sight ahead if it faces the stone, behind if not, plus the margin */
+const ringSeen = (def: PredatorDef, s: { x: number; facing: number }, stoneX: number) =>
+  Math.abs(s.x - stoneX) <= (Math.sign(stoneX - s.x) === Math.sign(s.facing) ? def.sight.ahead : def.sight.behind) + RING_SEEN_MARGIN;
 /** a bouncing fruit within twice this ahead (px), dropping in or bouncing: he keeps his thumb down and runs on under it, no stop */
 const UNDER_AT = 240;
 /** a chased player's stand at an edge leaves this much of the front's stop budget (s): his jump and the step after it still to come */
@@ -790,7 +881,7 @@ export interface DotReport {
  * will be (hopLandsOn), and on a log he rides it until such a hop takes him to the next log, or the bank is near (riverRide.test.ts: with
  * it off, he hops at a river's edge whatever the logs are doing). Always on outside a test.
  */
-export const SKILLS = { ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, bonkBrake: true, letItSnap: true, waitForLight: true };
+export const SKILLS = { ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, bonkBrake: true, letItSnap: true, ringToCall: true, baitAndClimb: true, waitForLight: true };
 /**
  * (ENG-26, reference/design/2-6.md NEW 2) `rideWheel`, ride a water wheel (wheel.ts) as a person does: on the jetty he walks up to its lip,
  * stands, and boards with a hop toward the wheel (a tap hop off the jetty boards at every moment of the wheel: wheelFlights.data.ts); in a
@@ -1244,6 +1335,16 @@ export class FirstTimerRun {
   private pressWant: number | undefined;
 
   private punchAt: number | null = null;
+  /** (SKILLS.ringToCall) the stone he means to ring, the moment he saw its patch's cloud come in (-1: not seen in), and, once rung, the
+   *  animal it called: he stands back until it is cleared (chased off) or back on its round at rest (ringPlan) */
+  /** (SKILLS.baitAndClimb) once he has dropped loud as the bait: when, the root he goes up, the animal he called and the ground he landed on */
+  private bait: { from: number; root: Vine; m: number; groundY: number } | null = null;
+  private ringGoal: SoundPost | null = null;
+  private cloudInAt = -1;
+  private callWait: { m: number; from: number; until: number; back: Pad } | null = null;
+  private ringRunUp = false;
+  private ringOvershot = false;
+  private ringSide: -1 | 1 = 1;
   /** a drop trap he has just hit: he stands until it is down (castPlan) */
   private trapWait: { post: TrapPost; until: number } | null = null;
   /** the drop trap he means to use (castPlan): kept until it is sprung, so he walks back to it when his thumb carries him past */
@@ -1333,7 +1434,10 @@ export class FirstTimerRun {
   private moonSince = -1;
   /** his waits on the moon's stair, frames (waitForLight's count: a toy proves he waited) */
   moonWaitFrames = 0;
-  private glowStop: { rim: DarkRim; since: number; turn?: 1 | 2 } | null = null;
+  private glowStop: { rim: DarkRim; since: number; turn?: 1 | 2; air?: boolean } | null = null;
+  /** this frame he holds still on a roof root (rootPlan's wait, the hold before its end): his thumb comes off armed once, as at the
+   *  dark's stop (thumbify; re-armed every frame, KID's and ADULT's late lift-off never let go and he crept on into the light) */
+  private rootHeld = false;
   private readonly glowGaveUp = new Set<DarkRim>();
   /** each stop waited out unlit: the rim and the time (FTRun.dark.gaveUp) */
   readonly glowGiveUps: string[] = [];
@@ -2638,6 +2742,8 @@ export class FirstTimerRun {
     // it, middle Normal seed 1), never in a jump he has begun
     const cg = this.jump ? null : this.cagePlan(p, t, fdir, side);
     if (cg) return cg;
+    // (under a chime stone's ground, a step up ahead: he holds still, any press kept for after, while its animal would see him there)
+    if (!this.jump && this.punchAt === null && this.ringStepHold(fdir)) return {};
     // a press he has decided on comes when his thumb gets there (the reaction noise)
     if (this.pending && t >= this.pending.at && !this.jump) {
       const q = this.pending;
@@ -2858,6 +2964,24 @@ export class FirstTimerRun {
     this.swingT = 0;
     // on a rope: along it the way on, off at its end
     if (p.hanging) {
+      // (on a roof root: creep under a watcher first (rootPlan), then along the root his way to its end, and down off it there: the root
+      //  is a hiding place over walkable floor, never a gap's crossing, so the route's rope points do not name it)
+      const rw = this.rootPlan(fdir);
+      if (rw) return rw;
+      const root = this.onRoot();
+      if (root) {
+        const left = fdir > 0 ? root.x1 - p.x : p.x - root.x0;
+        if (left > ROOT_END) return side(fdir);
+        // (near its end, before the engine lets him go at it: on only while no leaper on the floor below watches where he lands (on the
+        //  floor the dark does not hide him); held there till it looks away; down at its end)
+        const c = this.e.cast as { members: Array<{ def: PredatorDef; s: RootWatcher }> } | null;
+        const below = (c?.members ?? []).filter((m) => Math.abs(m.s.y - root.g0) < 40);
+        if (rootWatched(below, p.x + fdir * left, this.who.stopReact + ROOT_DROP_S)) {
+          this.rootHeld = true;
+          return {};
+        }
+        return left > 12 ? side(fdir) : { down: true };
+      }
       // (caught a rope his way does not take yet (a hop down the steps under 2-2's rope, before the spur's stone): he drops off it (down,
       // the engine's let-go), as a person drops off a rope he grabbed by mistake; hanging on, he shimmied to and fro under the way out
       // until rescued, and a jump off it caught it again: FIX-22)
@@ -3033,11 +3157,17 @@ export class FirstTimerRun {
     }
     // a stage's cast: a hunter rearing at him, once told to freeze (freezePlan); a drop trap whose load hangs over an animal ahead, once
     // he has been told of it (castPlan). Any stage by its data
+    const bt = this.baitPlan(fdir);
+    if (bt) return bt;
+    const rt = this.rootTake(fdir);
+    if (rt) return rt;
     const fz = this.freezePlan();
     if (fz) return fz;
     if (this.punchAt === null) {
       const b = this.snapperPlan(fdir);
       if (b) return b;
+      const rc = this.ringPlan(fdir);
+      if (rc) return rc;
       const c = this.castPlan(fdir);
       if (c) return c;
     }
@@ -3573,6 +3703,26 @@ export class FirstTimerRun {
     // (an edge with its own rim keeps its run-off rim too: he waits there for both lights, ENG-DARK box 16)
     return own.concat(runOffRims(st, this.who.setting).filter((r) => (r.light?.id !== undefined || !!r.light?.clock) && !own.some((o) => o.piece === r.piece && o.dir === r.dir && o.light === r.light)));
   }
+  /** from the air on his steer `dir`: does his fall come down on the rim's piece, short of its end, inside his stopping distance of it?
+   *  His fall is the engine's air step (airStep) on his steer; his stopping distance at the speed he lands with is his longest late
+   *  lift-off at that speed, then the ground's slide (groundStep): his own constants, R-165.580 */
+  private overStop(r: DarkRim, dir: -1 | 0 | 1): boolean {
+    const p = this.sim.p, pc = r.piece;
+    if (p.y > pc.y) return false;
+    const b = { x: p.x, y: p.y, vx: p.vx, vy: p.vy };
+    // (the first piece his fall comes down on must be the rim's: one over it, under his way (a jump to a higher ledge), is where he lands)
+    const tops = (this.sim.platforms as Array<{ x: number; y: number; width: number; broken?: boolean }>).filter((q) => q !== pc && !q.broken && q.y >= p.y && q.y < pc.y);
+    for (let n = 0; n < 90 && b.y < pc.y; n++) {
+      const was = b.y;
+      airStep(b, DT, dir);
+      if (b.vy > 0 && tops.some((q) => was <= q.y && b.y >= q.y && b.x >= q.x && b.x <= q.x + q.width)) return false;
+    }
+    if (b.y < pc.y || b.x < pc.x || b.x > pc.x + pc.width || (r.x - b.x) * r.dir < 0) return false;
+    const g = { x: b.x, y: 0, vx: b.vx, vy: 0 }, way: -1 | 1 = b.vx >= 0 ? 1 : -1;
+    for (let i = 0; i < this.who.releaseMax[1] && g.vx * way > 0; i++) groundStep(g, DT, way);
+    for (let n = 0; n < 30 && g.vx * way > 0; n++) groundStep(g, DT, 0);
+    return (g.x - r.x) * r.dir > 0;
+  }
   private glowWait(dir: -1 | 0 | 1): Pad | null {
     if (this.who.noGlowWait) return null;
     this.glowRims ??= this.glowRimsOf();
@@ -3585,13 +3735,28 @@ export class FirstTimerRun {
     //  there, 8-15 px past the end: he walked over the rim dark. 7 of the 9 unlit crossings of c15's 3-1 x40, ENG-DARK box 22)
     const held = (r: DarkRim) => on(r) || (!this.who.noLipHold && p.grounded && e.standingOnId === r.piece.id);
     const ahead = DARK_AHEAD[this.who.setting];
+    const unlitNow = (r: DarkRim) => !this.glowGo(r, ahead);
     if (this.glowGaveUp.size && p.grounded) for (const r of this.glowGaveUp) if (!held(r)) this.glowGaveUp.delete(r);
+    if (this.glowStop?.air) {
+      // (the stop from the air: steering back until his fall, let go, comes down where he can stop short of the rim; on the ground it is
+      //  the stop as any other, held on the rim's piece)
+      const stop = this.glowStop, { rim } = stop;
+      if (!p.grounded && !p.climbing && !p.isVineSwinging) {
+        if (this.glowGo(rim, ahead + this.who.stopReact)) { this.glowStop = null; return null; }
+        return this.overStop(rim, 0) && p.vx * rim.dir > 0 ? (rim.dir > 0 ? { left: true } : { right: true }) : {};
+      }
+      stop.air = false;
+    }
     if (this.glowStop) {
       const stop = this.glowStop, { rim, since } = stop;
       if (held(rim) && !this.glowGo(rim, ahead + this.who.stopReact)) {
         // (a clocked light comes on by itself: he waits for it, however long (its light off, he waits forever: a stage RED, never a blind
         //  drop); the give-up is a sleeping light's)
-        if (rim.light!.clock || e.gameTime - since <= GLOW_GIVEUP) {
+        // (a light that has WOKEN is waited for until it has been lit his lead (glowGo), never given up: the give-up is for a light that
+        //  never wakes. A stop that must step back and turn first (a run-off rim landed on facing away) wakes it 2.1-2.3 s in, lit enough
+        //  ~4.3 s in, and the 4 s give-up fired 0.3 s before it on 3 child Easy rolls of 3-1 x40: R-165.601, ENG-DARKW box 6)
+        const woke = !this.who.noWokeWait && rim.light!.id !== undefined && e.glowWake.has(rim.light!.id);
+        if (rim.light!.clock || woke || e.gameTime - since <= GLOW_GIVEUP) {
           if (p.facing !== rim.dir && stop.turn !== 2 && !this.who.noGlowTurn) {
             // (never a turn press within its own slide of the edge: he steps back from the rim first (no further than the piece's
             //  middle), stands still, then turns: the press that turns him also moves him)
@@ -3614,6 +3779,18 @@ export class FirstTimerRun {
       }
       this.glowStop = null;
       return null;
+    }
+    // (R-165.580, from the air: coming down onto a dark rim's piece heading at the rim, a stop taken on landing cannot hold where he lands
+    //  inside his own stopping distance of it (draft 3-1 child Easy roll 74: down at his run 6 px inside the rim at x 514, his stop taken
+    //  on his first grounded frame, his late lift-off ran him on over it dark). So the stop starts in the air, while his fall on his
+    //  steer comes down on that piece inside his stopping distance of the rim (overStop): he steers back until it does not)
+    if (!p.grounded && !p.climbing && !p.isVineSwinging && !this.who.noAirStop && Math.abs(p.vx) > 0) {
+      const mv: -1 | 1 = p.vx > 0 ? 1 : -1;
+      const airRim = this.glowRims.find((r) => r.dir === mv && !r.runOff && !this.glowGaveUp.has(r) && unlitNow(r) && this.overStop(r, dir));
+      if (airRim) {
+        this.glowStop = { rim: airRim, since: e.gameTime, air: true };
+        return airRim.dir > 0 ? { left: true } : { right: true };
+      }
     }
     if (dir === 0) return null;
     // (the first rim there whose light is not yet lit DARK_AHEAD: an edge can hold two (its own landing's and a run-off's), and taking
@@ -3660,6 +3837,59 @@ export class FirstTimerRun {
     return {};
   }
 
+  /**
+   * The jump he is about to press (startJump, every draw made), flown as planned: does it carry him over a dark rim of the piece he stands
+   * on, toward it, whose landing's light is not lit DARK_AHEAD[setting] s (glowJump's rims, any distance)? The flight is the engine's: the
+   * launch -PHYS.jumpV x the fog's and the web's factors (engine.ts groundJump), the press frame's ground steer (takeOffStep), then the air
+   * tick (airStep) on his steer (none for an upOnly flick; to toX for a jump up), the cut PHYS.cutV once the thumb is off; the second
+   * press as the bot makes it (at d2, or for a double with no d2 past hold + DT and falling faster than dblAt) at the engine's secondJumpV
+   * (doubleV x Easy's ASSIST.doubleJump x the fog x the web), its hold drawn then: both ends of that draw are flown. Going over is
+   * RimWatch's (gen2/dark.ts): past the piece's end, then below its height + 4 before coming down on it again or on higher ground past
+   * the rim. The rim it goes over, or null.
+   */
+  private jumpOver(j: Jump): DarkRim | null {
+    if (this.who.noGlowWait || this.who.noJumpFlight || j.dir === 0 || this.glowStop || !this.sim.p.grounded) return null;
+    this.glowRims ??= this.glowRimsOf();
+    const p = this.sim.p, who = this.who, dir = j.dir;
+    const e = this.e as unknown as { gameTime: number; standingOnId: number; drowsy: number; dragJump: number; flightClear: boolean; assistNow(): number };
+    const lip = (r: DarkRim) => !this.who.noLipHold && e.standingOnId === r.piece.id;
+    const rims = this.glowRims.filter((r) => !r.runOff && r.dir === dir && !this.glowGaveUp.has(r) && (lip(r) || (p.x >= r.piece.x && p.x <= r.piece.x + r.piece.width
+      && Math.abs(p.y - r.piece.y) <= 4 && (r.x - p.x) * r.dir >= 0)) && !this.glowGo(r, DARK_AHEAD[who.setting]));
+    if (!rims.length) return null;
+    const v1 = PHYS.jumpV * drowsyJump(e.drowsy) * e.dragJump;
+    const v2 = PHYS.doubleV * (1 + ASSIST.doubleJump * e.assistNow()) * drowsyJump(e.drowsy) * e.dragJump;
+    // (the second press's hold, drawn at that press: its two ends, as flickHold draws it there)
+    const lo2 = j.toX !== undefined || j.needs ? (who.readHold ?? 0) : 0;
+    const ends = j.kind === 'double' ? [flickHold(() => 0, who, lo2), flickHold(() => 1 - 1e-9, who, lo2)] : [0];
+    const solid = (this.sim.platforms as Array<{ id: number; x: number; y: number; width: number; broken?: boolean }>).filter((q) => !q.broken);
+    for (const rim of rims) {
+      const pc = rim.piece;
+      for (const h2 of ends) {
+        const b = { x: p.x, y: p.y, vx: p.vx, vy: -v1 };
+        let hold = j.hold, pressed2 = false, past = false, overIt = false;
+        for (let i = 1; i <= 120; i++) {
+          const age = (i - 1) * DT;
+          if (j.kind === 'double' && !pressed2 && i > 1 && (j.d2 >= 0 ? age >= j.d2 - 1e-6 : age > hold + DT && b.vy > j.dblAt)) {
+            pressed2 = true;
+            b.vy = secondJumpV(b.vy, v2);
+            hold = age + h2;
+          }
+          const held = age < hold;
+          if (!held && b.vy < -PHYS.cutV) b.vy = -PHYS.cutV;
+          const steer: -1 | 0 | 1 = j.toX !== undefined ? (Math.abs(b.x - j.toX) > 6 ? (j.toX > b.x ? 1 : -1) : 0) : age < j.upOnly ? 0 : dir;
+          const was = b.y;
+          (i === 1 ? takeOffStep : airStep)(b, DT, steer, held);
+          past ||= rim.dir > 0 ? b.x > pc.x + pc.width : b.x < pc.x;
+          if (past && b.y > pc.y + 4) { overIt = true; break; }
+          // (down on ground: back on the piece, or on higher ground past the rim, is no going over)
+          if (b.vy > 0 && solid.some((q) => was <= q.y && b.y >= q.y && b.x >= q.x && b.x <= q.x + q.width)) break;
+        }
+        if (overIt) return rim;
+      }
+    }
+    return null;
+  }
+
   /** may he go over this dark rim now? Its landing's light lit at least `lead` s (the engine's glowWake for a sleeping light; a clocked
    *  one's current window, ADR-004), and a clocked light still lit for the way over (gen2/dark.ts rimAir) and the step to the rim
    *  (CLOCK_SPARE): he never drops into a window about to close (3-1.md: a press that sees the landing lit lands in light) */
@@ -3673,6 +3903,92 @@ export class FirstTimerRun {
     // (any other light as before ENG-SPORE, bit for bit: lit once the engine woke it (a light laid awake is never in glowWake))
     const woke = e.glowWake.get(l.id!);
     return woke !== undefined && e.gameTime >= woke + lead;
+  }
+
+  /** creep under a watcher (rootPlan): when the stretch ahead was last seen watched, and when he may go on (his reaction after it cleared) */
+  private rootWatch: { watched: boolean; go: number } | null = null;
+
+  /** the roof root he hangs on (Rope.look 'root'), or none */
+  private onRoot(): Rope | undefined {
+    const e = this.e as unknown as { ropes: Rope[]; ropeId: number };
+    const r = this.sim.p.hanging ? e.ropes.find((q) => q.id === e.ropeId) : undefined;
+    return r?.look === 'root' ? r : undefined;
+  }
+
+  /**
+   * Take the root (ENG-ROOT item 3; 3-2.md W: "the root IS the hiding place"): on the ground just inside a roof root's near end his way
+   * (Rope.look 'root', its floor his floor; ROOT_TAKE_IN to half its length), with an animal of the cast that leaps (PredatorDef.leap) on that floor whose
+   * patrol (minX..maxX) or its sight from it reaches the root's span, he jumps straight up under the root and catches it (the engine's rope catch, hands rising
+   * through it). Then rootPlan and the hanging branch take him along it. No leaper there: he walks the floor. Its data only.
+   */
+  private rootTake(fdir: -1 | 1): Pad | null {
+    const c = this.e.cast as { members: Array<{ def: PredatorDef; s: { x: number; y: number; minX: number; maxX: number; leaving?: boolean } }> } | null;
+    const p = this.sim.p;
+    if (!c || !p.grounded || this.pending || this.jump) return null;
+    // (the stretch it holds: its whole patrol, as far as it sees from either end; never where it happens to stand this frame)
+    const holds = (m: (typeof c.members)[number], r: Rope) => {
+      const see = Math.max(m.def.sight.ahead, m.def.sight.behind);
+      return !!m.def.leap && !m.s.leaving && Math.abs(m.s.y - r.g0) < 40 && Math.min(m.s.minX, m.s.x) - see < r.x1 && Math.max(m.s.maxX, m.s.x) + see > r.x0;
+    };
+    for (const r of (this.e as unknown as { ropes: Rope[] }).ropes) {
+      if (r.look !== 'root' || Math.abs(r.g0 - p.y) > 6) continue;
+      const d = (p.x - (fdir > 0 ? r.x0 : r.x1)) * fdir;
+      if (d < ROOT_TAKE_IN || d > (r.x1 - r.x0) / 2) continue;
+      if (c.members.some((m) => holds(m, r))) return this.decide(0, 'single', false, { up: true });
+    }
+    return null;
+  }
+
+  /**
+   * Creep under a watcher (ENG-ROOT item 3; 3-2.md beat 9: "waits in the dark, creeps through each lit patch while both look away"). Hanging
+   * on a roof root (Rope.look 'root'), when the next stretch of his creep (ROOT_LOOK px his way) enters a LIT glowworm ring (zones.ts
+   * litRing: 'lit = seen') that an animal of the cast with a leap (PredatorDef.leap) has inside its sight by its facing (its ahead, or its
+   * behind), he takes his thumb off in the dark (still on a rope wakes nothing) until no such animal watches it; then, his reaction later
+   * (stopReact), he creeps on. Already in the light he creeps on (stopping there is the worst place). Its data only: no stage, kind or x.
+   */
+  private rootPlan(fdir: -1 | 1): Pad | null {
+    const c = this.e.cast as { members: Array<{ def: PredatorDef; s: RootWatcher }> } | null;
+    const p = this.sim.p, t = this.t;
+    const rope = p.hanging ? (this.e as unknown as { ropes: Rope[]; ropeId: number }).ropes.find((r) => r.id === (this.e as unknown as { ropeId: number }).ropeId) : undefined;
+    if (this.who.noRootWait || !c || !rope || rope.look !== 'root') {
+      this.rootWatch = null;
+      return null;
+    }
+    const zones = this.e.currentStage.zones;
+    const wake = (this.e as unknown as { glowWake: Map<number, number> }).glowWake;
+    const woke = (id: number) => wake.get(id);
+    const lit = (x: number) => litRing(zones, x, p.y, this.e.gameTime, woke);
+    if (lit(p.x)) {
+      this.rootWatch = null;
+      return null;
+    }
+    // (the lit stretch ahead from x, along the root: how long he is in the light if he creeps on now)
+    let lightPx = 0;
+    for (let d = 10; d <= ROOT_LIGHT_MAX; d += 10) {
+      const x = p.x + fdir * d;
+      if (x < rope.x0 || x > rope.x1 || (d > ROOT_LOOK && !lit(x))) break;
+      if (lit(x)) lightPx = d;
+    }
+    let d0 = 0;
+    for (let d = 10; d <= ROOT_LOOK && !d0; d += 10) {
+      const x = p.x + fdir * d;
+      if (x < rope.x0 || x > rope.x1) break;
+      if (lit(x)) d0 = d;
+    }
+    const ahead = d0 > 0 && rootSeen(c.members, p.x, fdir, d0, lightPx, ropeSpeed(rope), this.who.setting === 'easy');
+    if (ahead) {
+      this.rootWatch = { watched: true, go: Infinity };
+      this.rootHeld = true;
+      return {};
+    }
+    // (it has just looked away: his reaction before the thumb goes back on)
+    if (this.rootWatch?.watched) this.rootWatch = { watched: false, go: t + this.who.stopReact };
+    if (this.rootWatch && t < this.rootWatch.go) {
+      this.rootHeld = true;
+      return {};
+    }
+    this.rootWatch = null;
+    return null;
   }
 
   /**
@@ -3708,6 +4024,205 @@ export class FirstTimerRun {
    * moment's hesitation, punches it, and stands until the load is down. A trap over nothing he passes; an animal with no trap over it
    * is the walk's own business (a punch or a hop, intend). Nothing here names a stage, a kind or an x: all of it is the stage's data.
    */
+  /**
+   * RING TO CALL (ENG-LURE, R-165.502; 3-3.md beat 8; SKILLS.ringToCall): a chime stone (cast.sounds) on his ground, ahead within 260 px
+   * (or a step behind his middle), with an animal of the cast not yet cleared past it whose fear is a lure post laid on its side of the
+   * stone (the spore patch): he walks into the stone's reach, stands, and rings it with a punch when he sees the patch's cloud come in
+   * (it puffs: what a person watches for), then stands until the animal it called is cleared (chased off) or back on its round at rest,
+   * and goes on. Any stage by its data (cast.sounds, cast.lures, the stage's zones); a humming stone is never his goal.
+   */
+  /**
+   * BE THE BAIT (ENG-LURE-e, R-165.502; 3-3.md beat 6 and its bait row; SKILLS.baitAndClimb): on a high ground whose edge ahead drops
+   * onto a ground where an animal of the cast (not cleared, at rest on its round) fears a lure post laid between his landing and it,
+   * with a vine (a root) beside where he will land and no stone to ring: he stands back from the edge until the animal is in hearing of
+   * his landing (landingNoise for that fall) and the post's patch begins to glow (its zone's warn), then walks off LOUD, goes to the root
+   * and up it over the animal's sight, and holds still until it is cleared or back at rest, then goes on. Any stage by its data.
+   */
+  private baitPlan(fdir: -1 | 1): Pad | null {
+    if (!SKILLS.baitAndClimb) return null;
+    type M = { cleared: boolean; def: PredatorDef; s: PredatorState & { drawn?: boolean; minX?: number; maxX?: number } };
+    const c = this.e.cast as unknown as { lures?: readonly LurePost[]; members: M[] } | null;
+    if (!c || !c.lures?.length) return null;
+    // (his feet: p.y is where he stands, read off the toy: on a bank at y 443 he stands at p.y 443)
+    const p = this.sim.p, t = this.t, mid = p.x + p.width / 2, feet = p.y;
+    const now = (this.e as unknown as { gameTime: number }).gameTime;
+    const zones = (this.sim.stage as { zones?: [] }).zones ?? [];
+    if (this.bait) {
+      const b = this.bait, m = c.members[b.m];
+      const done = !m || m.cleared || (t > b.from + 1.5 && m.s.phase === 'rest') || t > b.from + 10;
+      if (done) {
+        this.bait = null;
+        return null;
+      }
+      // (to the root, then up it until his feet are well over its sight (the ground he landed on less its tallest look), then still)
+      if (!p.climbing) {
+        if (p.grounded && Math.abs(b.root.x - mid) > 6) return b.root.x > mid ? { right: true } : { left: true };
+        return p.grounded ? { up: true } : {};
+      }
+      return feet > b.groundY - 110 && p.y > b.root.topY + 10 ? { up: true } : {};
+    }
+    if (!p.grounded || p.climbing) return null;
+    // (the edge ahead: his ground ends within 140 px and the fall off it is a loud one onto a ground below)
+    const here = this.floorAt(p.x, p.y, 6);
+    if (!here) return null;
+    const edge = fdir > 0 ? here.x + here.width : here.x;
+    const toEdge = (edge - mid) * fdir;
+    if (toEdge < 0 || toEdge > 140) return null;
+    const landX = edge + fdir * 60;
+    const below = this.sim.stage.platforms.filter((q) => q.x <= landX && q.x + q.width >= landX && q.y > feet + 200).sort((a, b) => a.y - b.y)[0];
+    if (!below) return null;
+    const n = landingNoise(landX, below.y, 0, below.y - feet);
+    if (!n) return null;
+    // (a root beside his landing, never in his fall line: 30-160 px from where he lands, standing on that ground)
+    const root = (this.sim.stage.vines ?? []).find((v) => Math.abs(v.bottomY - below.y) < 12 && Math.abs(v.x - landX) >= 30 && Math.abs(v.x - landX) <= 160 && below.y - v.topY >= 120);
+    if (!root) return null;
+    const mi = c.members.findIndex((m) => !m.cleared && m.s.phase !== 'gone' && Math.abs(m.s.y - below.y) < 40
+      && c.lures!.some((l) => (m.def.fears ?? []).includes(l.fear as never) && Math.abs(l.y - below.y) < 40 && (l.x - landX) * (m.s.x - landX) > 0 && Math.abs(l.x - landX) < Math.abs(m.s.x - landX) + 60));
+    if (mi < 0) return null;
+    const m = c.members[mi];
+    const post = c.lures.find((l) => (m.def.fears ?? []).includes(l.fear as never) && Math.abs(l.y - below.y) < 40)!;
+    // (back from the edge a step while he waits: he goes when it is at rest in hearing of his landing and the patch begins to glow)
+    const z = zoneEffect(zones, 'spore', post.x, post.y - 10, now).zone ?? (zones as Array<{ kind: string; x0: number; x1: number }>).find((q) => q.kind === 'spore' && q.x0 <= post.x && post.x <= q.x1) ?? null;
+    // (read for the moment he will land: the walk off the edge and a 400 px fall, ~0.85 s: the patch glowing and its cloud about to come
+    //  in or in with a second left, and the animal at rest within his landing's reach less the ground it covers meanwhile)
+    const lead = 0.6 + Math.max(0, toEdge) / 150;
+    const at = z ? zoneState(z as never, now + lead) : null;
+    const zz = z as unknown as { active: number } | null;
+    const glow = !!at && !!zz && ((at.phase === 'warn' && at.untilActive <= 0.5) || (at.phase === 'active' && (1 - at.u) * zz.active >= 1.0));
+    const hears = m.s.phase === 'rest' && Math.abs(m.s.x - landX) <= n.r - 60;
+    const go = glow && hears;
+    if (go) {
+      this.bait = { from: t, root, m: mi, groundY: below.y };
+      return fdir > 0 ? { right: true } : { left: true };
+    }
+    if (toEdge < 30) return fdir > 0 ? { left: true } : { right: true };
+    return {};
+  }
+
+  /**
+   * (SKILLS.ringToCall) standing on a ground a step under a chime stone's (24 to RING_STEP px), the stone ahead within 260 px and an
+   * animal it would call (its round reaching the far side), not drawn, wherever it is now: true while it would see him at the stone
+   * (ringSeen), or would see him move where he stands (93.0 on that roll: it turned at its round's end 48 px from him). One who can stand
+   * (holdQ) holds still there until it walks on; then his walk takes him up the step and ringPlan has him ring.
+   */
+  private ringStepHold(fdir: -1 | 1): boolean {
+    if (!SKILLS.ringToCall || !this.who.holdQ) return false;
+    type M = { cleared: boolean; def: PredatorDef; s: PredatorState & { drawn?: boolean; minX?: number; maxX?: number } };
+    const c = this.e.cast as unknown as { sounds?: readonly SoundPost[]; lures?: readonly LurePost[]; members: M[]; hums(i: number): boolean } | null;
+    const p = this.sim.p;
+    if (!c || !c.sounds?.length || !c.lures?.length || !p.grounded || p.climbing) return false;
+    const mid = p.x + p.width / 2;
+    return c.sounds.some((s, i) => {
+      const up = p.y - s.y, ahead = (s.x - mid) * fdir;
+      if (up <= 24 || up > RING_STEP || ahead < 0 || ahead > 260 || c.hums(i)) return false;
+      return c.members.some((m) => !m.cleared && !m.s.drawn && m.s.phase !== 'gone' && ((fdir > 0 ? m.s.maxX : m.s.minX) ?? m.s.x) * fdir > s.x * fdir
+        && (m.s.maxX ?? m.s.x) >= s.x - NOISE.bellHear && (m.s.minX ?? m.s.x) <= s.x + NOISE.bellHear
+        && c.lures!.some((l) => (m.def.fears ?? []).includes(l.fear as never) && (l.x - s.x) * fdir > 0 && Math.abs(l.y - s.y) <= 40)
+        && (ringSeen(m.def, m.s, s.x) || ringSeen(m.def, m.s, mid)));
+    });
+  }
+
+  private ringPlan(fdir: -1 | 1): Pad | null {
+    if (!SKILLS.ringToCall) return null;
+    type M = { cleared: boolean; def: PredatorDef; s: PredatorState & { drawn?: boolean } };
+    const c = this.e.cast as unknown as { sounds?: readonly SoundPost[]; lures?: readonly LurePost[]; members: M[]; hums(i: number): boolean } | null;
+    if (!c || !c.sounds?.length || !c.lures?.length) return null;
+    const p = this.sim.p, t = this.t, mid = p.x + p.width / 2;
+    const now = (this.e as unknown as { gameTime: number }).gameTime;
+    if (this.callWait) {
+      const w = this.callWait, m = c.members[w.m];
+      const home = !!m && t > w.from + 1.5 && m.s.phase === 'rest' && !m.s.drawn;
+      // (a thumb that never lets go (no holdQ, thumbify R-165.59) cannot stand: he backs off the way he came until the call ends)
+      if (t < w.until && m && !m.cleared && !home) return this.who.holdQ ? {} : w.back;
+      this.callWait = null;
+      this.ringGoal = null;
+      return null;
+    }
+    if (!p.grounded || p.climbing) return null;
+    // (the animal a stone would call off: not cleared, its round reaching the stone's far side from him within the bell's reach, and
+    //  fearing a lure post on that far side, the stone and the post on its ground. Wherever on its round it is now: on his side of the
+    //  stone he holds back until it walks on past it, as a player waits for it to turn away)
+    type S = { minX?: number; maxX?: number };
+    //  The far side is the one he came from: kept with the goal, so a thumb that carries him past the stone keeps it)
+    const callee = (s: SoundPost, side: number = Math.sign(s.x - mid) || 1) => c.members.findIndex((m) => !m.cleared
+      && ((m.s as S).maxX ?? m.s.x) >= s.x - NOISE.bellHear && ((m.s as S).minX ?? m.s.x) <= s.x + NOISE.bellHear
+      && (side > 0 ? ((m.s as S).maxX ?? m.s.x) > s.x : ((m.s as S).minX ?? m.s.x) < s.x)
+      && c.lures!.some((l) => (m.def.fears ?? []).includes(l.fear as never) && (l.x - s.x) * side > 0 && Math.abs(l.y - s.y) <= 40));
+    // (the stone's ground: his own, or a step up ahead that his walk takes him up (a dip before it: middle Easy stood 60 px under it))
+    const level = (sy: number) => sy - p.y <= 24 && p.y - sy <= RING_STEP;
+    let si = this.ringGoal ? c.sounds.indexOf(this.ringGoal) : -1;
+    if (si < 0 || !level(c.sounds[si].y) || Math.abs(c.sounds[si].x - mid) > 420 || c.hums(si) || callee(c.sounds[si], this.ringSide) < 0) {
+      this.ringGoal = null;
+      this.cloudInAt = -1;
+      this.ringOvershot = this.ringRunUp = false;
+      si = c.sounds.findIndex((s, i) => {
+        if (!level(s.y) || c.hums(i)) return false;
+        // (or one he just passed, up to 200 px behind: a hop carries a first-timer over the stone (child Easy: airborne 13342-13789
+        //  over a stone at 13695); its animal still un-called, he turns back for it, its far side the way he was going)
+        const ahead = (s.x - mid) * fdir;
+        return ahead >= -200 && ahead <= 260 && callee(s, ahead >= -40 ? Math.sign(s.x - mid) || 1 : fdir) >= 0;
+      });
+      if (si < 0) return null;
+      this.ringGoal = c.sounds[si];
+      this.ringSide = (c.sounds[si].x - mid) * fdir >= -40 ? (c.sounds[si].x >= mid ? 1 : -1) : fdir;
+    }
+    const s = c.sounds[si], toward = this.ringSide, mi = callee(s, toward), m = c.members[mi];
+    // (it is on his side of the stone: he stops, and backs off when it comes within 160 px of him, until it is past the stone)
+    if ((m.s.x - s.x) * toward < 0) {
+      if (Math.abs(m.s.x - mid) < 160) return toward > 0 ? { left: true } : { right: true };
+      return {};
+    }
+    // (into the stone's reach on his own side of it, facing the animal's way: a blow's box reaches it from 50 px short to 10 px over)
+    const short = (s.x - mid) * toward;
+    // (on his way to the stone, one who can stand holds still while the animal it would call would see him at the stone (its own sight:
+    //  ahead if it faces the stone, behind if not, plus a step's margin): it loses a still sloth (3-2's lesson), and waits for it to walk
+    //  on, as 3-3.md beat 3's player waits in the fern. Else it sees him come, hunts, and a cloud that happens to be out sends it off with
+    //  no ring: middle Easy's clear by luck (box 5, t 88.80). Once it is drawn it notices nobody)
+    if (this.who.holdQ && short > 50 && !m.s.drawn && ringSeen(m.def, m.s, s.x)) return {};
+    if (p.y - s.y > 24) return null;
+    const post = c.lures.find((l) => (m.def.fears ?? []).includes(l.fear as never) && (l.x - s.x) * toward > 0)!;
+    const inNow = zoneEffect((this.sim.stage as { zones?: [] }).zones ?? [], 'spore', post.x, post.y - 10, now).strength >= DROWSY_MIN;
+    const hears = Math.abs(m.s.x - s.x) <= NOISE.bellHear;
+    // (a thumb that never lets go cannot stand at the stone: he rings it on the move while the cloud is in and it hears, the tap timed by
+    //  his own hesitation, and otherwise backs off a run-up and comes again, as castPlan's trap; then backs off until the call ends. He
+    //  tries to stand first: only once his thumb has carried him past the stone does he switch (the adult stands; the kid never does))
+    if (!this.who.holdQ && this.ringOvershot) {
+      const away: Pad = toward > 0 ? { left: true } : { right: true }, go: Pad = toward > 0 ? { right: true } : { left: true };
+      if (this.ringRunUp) {
+        if (short < 170) return away;
+        this.ringRunUp = false;
+      }
+      if (short < -4 || (short < 120 && !(inNow && hears))) {
+        this.ringRunUp = true;
+        return away;
+      }
+      const coming = p.vx * toward;
+      if (inNow && hears && coming > 100 && short <= 40 + coming * this.who.hesitate) {
+        this.punchAt = t + this.who.hesitate;
+        this.swapGap = between(this.r, this.who.swap);
+        this.callWait = { m: mi, from: t, until: t + 12, back: away };
+      }
+      return go;
+    }
+    if (short > 50 || short < -10) {
+      if (short < -10 && !this.who.holdQ) this.ringOvershot = true;
+      const go = (short > 0) === (toward > 0) ? { right: true } : { left: true };
+      return Math.abs(short) > 150 || Math.abs(p.vx) < 20 ? go : {};
+    }
+    if (Math.abs(p.vx) > 20) return {};
+    if ((p.facing >= 0 ? 1 : -1) !== toward) return toward > 0 ? { right: true } : { left: true };
+    // (the patch's cloud: he rings as he sees it come in, after his own reaction; never on a cloud already half gone. And it must hear
+    //  the ring: at the far end of its round it can be past the bell's reach (14468 vs a stone at 13749: 719 px))
+    if (!inNow || !hears) { this.cloudInAt = -1; return {}; }
+    if (this.cloudInAt < 0) this.cloudInAt = t;
+    if (t - this.cloudInAt > 0.9) return {};
+    if (t - this.cloudInAt < this.who.hesitate) return {};
+    this.punchAt = t + 0.01;
+    this.swapGap = between(this.r, this.who.swap);
+    this.callWait = { m: mi, from: t, until: t + 12, back: {} };
+    return {};
+  }
+
   private castPlan(fdir: -1 | 1): Pad | null {
     const c = this.e.cast as { traps: Array<{ post: TrapPost; phase: string }>; members: Array<{ cleared: boolean; s: { x: number; y: number } }> } | null;
     if (!c) return null;
@@ -4292,7 +4807,7 @@ export class FirstTimerRun {
     // (R-165.59: lastSteer is not moved on while the late lift-off runs, so for KID and ADULT this re-arms every frame and the steer is
     // never let go once held; a tier bot arms it once per let-go, as the thumb does. At the dark's stop (glowWait) every bot arms it once:
     // he means to stand, and the KID's re-arming never let him, so he walked off every dark rim)
-    if (steer === 0 && this.lastSteer !== 0 && !want.press && !((who.holdQ || this.glowStop) && this.releaseArmed)) {
+    if (steer === 0 && this.lastSteer !== 0 && !want.press && !((who.holdQ || this.glowStop || this.rootHeld) && this.releaseArmed)) {
       const [lo, hi] = who.releaseMax;
       this.releaseLeft = Math.max(lo, Math.min(hi, Math.round(Math.exp(gauss(this.r, who.release)))));
       this.releaseArmed = true;
@@ -4316,6 +4831,7 @@ export class FirstTimerRun {
     this.figTap = false;
     this.rollHeld = false;
     this.steady = false;
+    this.rootHeld = false;
     const intended = this.intend();
     const want = this.rollHeld || this.steady || this.runnerAhead() ? intended : this.rhythm(intended);
     const out = this.figTap ? this.tapped(want) : this.thumbify(want);
@@ -4331,6 +4847,8 @@ export class FirstTimerRun {
     const gj = this.glowJump(dir);
     if (gj) return gj;
     const p = this.sim.p, who = this.who;
+    // (his state as the press found it: a jump held for the dark (jumpOver, below) is put back as if never begun)
+    const was = { climbJump: this.climbJump, climbToX: this.climbToX, edge: this.edge, lateArmed: this.lateArmed, wheelHop: this.wheelHop, aimedDrop: this.aimedDrop, nextStop: this.nextStop, snapHop: this.snapHop, bonkHop: this.bonkHop, bonkHops: this.bonkHops, lianaHop: this.lianaHop, pending: this.pending, jump: this.jump };
     // (a tier bot: where a jump has failed him he holds on longer; any jump may get its second press, at his own delay)
     const overhead = this.climbJump;
     const toX = this.climbToX;
@@ -4377,6 +4895,16 @@ export class FirstTimerRun {
       // 22-231 ms) was often shorter than the hop it decided on, so a hop judged to catch fell short onto the lip's end and he walked off
       // it into the gap (ENG-B6, the MIDDLE strider at a runner liana, trace in chaseBots.test). The decision and the act now agree)
       this.jump.hold = Math.max(this.jump.hold, this.who.hold[0]);
+    }
+    // (the dark, R-165.597: judged after every draw, so a jump it does not hold is bit for bit as before. glowJump reads a press within
+    //  GLOW_JUMP of the rim; a double pressed 208 px out carried the middle on Easy over the rim dark (3-1 draft, roll 13). His planned
+    //  flight is flown: over a dark rim whose landing is not lit DARK_AHEAD, the press is not made, his state is put back, and the stop
+    //  starts as glowJump's)
+    const over = this.jumpOver(this.jump);
+    if (over) {
+      Object.assign(this, was);
+      this.glowStop = { rim: over, since: (this.e as unknown as { gameTime: number }).gameTime };
+      return {};
     }
     const out: Pad = upOnly > 0 ? {} : dir > 0 ? { right: true } : dir < 0 ? { left: true } : {};
     out.press = true;
@@ -4666,7 +5194,9 @@ export class FirstTimerRun {
   private watchRims() {
     if (this.rimWatch === undefined) {
       const rims = darkRims(this.sim.stage as Parameters<typeof darkRims>[0]);
-      this.rimWatch = rims.length ? new RimWatch(rims) : null;
+      // (the dark's lights: a crossing is lit if the light he comes down in is lit, R-165.598)
+      const lights = ((this.sim.stage as { zones?: readonly Zone[] }).zones ?? []).filter((z) => z.kind === 'dark').flatMap((z) => z.lights ?? []);
+      this.rimWatch = rims.length ? new RimWatch(rims, lights) : null;
     }
     if (!this.rimWatch) return;
     const e = this.e as unknown as { gameTime: number; glowWake: Map<number, number> };

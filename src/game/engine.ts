@@ -1,4 +1,5 @@
 import { flowerOpen, moonFlowers, type Flower } from './moon.ts';
+import { drawChimes } from './chimeArt.ts';
 import { applySetting } from './settingDials.ts';
 import { buzz } from './haptics.ts';
 import { nativeApp } from './appShell.ts';
@@ -11,7 +12,7 @@ import { lastSheet } from './atlasLoader.ts';
 import { FlipFlopWatch, frameSpread, JitterWatch } from './glitchWatch.ts';
 import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
-import { FERN_HMM, ZONE_LINE } from './dotTips.ts';
+import { FERN_HMM, zoneLine, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
 import { stretchAt } from './chase.ts';
 import { newTide, onHeld, restartTide, stepTide, surging, TIDE, type TideSetting, type TideState } from './risingTide.ts';
@@ -63,9 +64,9 @@ import { controlStyle } from './controlPrefs.ts';
 import { cardSafe, DONE_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, type LessonId } from './lessons.ts';
 import { rockAt } from './rockfall.ts';
 import { gameSpeed, startingLives } from './assist.ts';
-import { ASSIST, STAND_SIDE, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, airCarry, airTakeOff, blockBeside, lipHasRoom, secondJumpV, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState } from './physics.ts';
+import { ASSIST, STAND_SIDE, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, SIM_DTS, airCarry, airTakeOff, blockBeside, lipHasRoom, secondJumpV, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState } from './physics.ts';
 import { jumpHelp } from './jumpHelp.ts';
-import { HAND_REACH, HANG_DROP, HANG_PICK, ROPE_FROM, ROPE_GRAB, ROPE_SLIDE, ROPE_SPEED, ropeYAt } from './rope.ts';
+import { HAND_REACH, HANG_DROP, HANG_PICK, ROPE_FROM, ROPE_GRAB, ROPE_SLIDE, ropeSpeed, ropeYAt } from './rope.ts';
 import { drawRopes, ropeDip, type RopeLoad } from './ropeArt.ts';
 import { learnedSkills, type SkillId } from './skills.ts';
 import { newGlide, glideStep, glideBrake, glideLift, drawGlideLeaf } from './glide.ts';
@@ -115,7 +116,7 @@ import { driftCycle, driftProgress, driftX, floodLevel, lianasOver, logClock, lo
 import { GLOW_SHOWN, letGoLands, letGoTable, type LetGoTable } from './letGoCue.ts';
 import { heard, NOISE } from './noise.ts';
 import { mayRegrow, regrowDelay } from './regrow.ts';
-import { zoneEffect, windPush, zoneDrag, columnHit, inZone, ventLift, drowsyLevel, drowsySpeed, drowsyJump, GLOW_STILL, GLOW_REACH, glowReaches, clockGlow } from './zones.ts';
+import { zoneEffect, windPush, zoneDrag, columnHit, inZone, ventLift, drowsyLevel, drowsySpeed, drowsyJump, GLOW_STILL, GLOW_REACH, glowReaches, clockGlow, litRing } from './zones.ts';
 import { drawGlowworm, drawThornVine, drawW3Decor, drawW3Fern, drawW3Piece, GLOWWORM_H, w3FernHeight } from './w3Art.ts';
 import { inReach, VINE, vinePeriod, vinePhase, vineSees } from './thornVine.ts';
 import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
@@ -329,6 +330,12 @@ export interface GameEngineCallbacks {
 
 /** a footstep sound on every this-many footfalls of his run frames (2026-10-30; until then one every 52 px, unsynced) */
 export const STEP_EVERY = 2;
+
+/** how far under a hurt line (a gen2 heart-fall zone's `y`, the top of the bed it lies on) his feet may be and still be AT it: one sim step's
+ *  fall at full speed (the longest step, SIM_DTS[0]), so a fall onto the bed is caught the step he reaches it, while a storey further down,
+ *  under a mid-tower bed inside its x, is just ground (R-165.604 (a), box 5: with no depth the line was a half-column, and a storey
+ *  669 px under 3-1's toy bed cost a heart every frame) */
+export const HURT_LINE_DEPTH = Math.ceil(PHYS.maxFall * SIM_DTS[0]);
 /** the call a cast animal gives at its tell (the tree snake has no call of its own: it hisses like the boa, as it always has) */
 const castCall = (type: Enemy['type']): Parameters<typeof sound.playPredator>[0] => (type === 'snake' ? 'boa' : type) as Parameters<typeof sound.playPredator>[0];
 
@@ -650,6 +657,8 @@ export class GameEngine {
   private glowWake = new Map<number, number>();
   /** the stage's moonflower steps on this setting, with their open windows (moon.ts; 3-4): solid only while open (stepMoon) */
   private moonSteps: Flower<Platform>[] = [];
+  /** when a sleeping glowworm woke, by id (zones.ts litRing reads it; made once, nothing per frame) */
+  private readonly wokeAt = (id: number): number | undefined => this.glowWake.get(id);
   /** World 3's thorn vines: a lash under way (by vine index: when it saw him, which way, whether it has landed), and the cycle it was in */
   private vineLash = new Map<number, { at: number; dir: number; landed: boolean; cycle: number }>();
   /** and the noise (its game time) each vine last struck at (3-5's pebble lure: once per noise) */
@@ -2006,15 +2015,19 @@ export class GameEngine {
       // the first time a zone of each kind is close, say what it is (once a session)
       for (const z of zones) {
         if (this.zoneHinted[z.kind] || p.x < z.x0 - 420 || p.x > z.x1) continue;
+        // (one line for one lesson: while the stage's own teach of this zone's thing is still to come, its fallback waits and is tried
+        // again next frame; once the teach has played, zoneLine says nothing. dotTips zoneLineWaits)
+        if (zoneLineWaits(z, this.proto?.hints ?? [], p.x)) continue;
         this.zoneHinted[z.kind] = true;
         // (said in Dot's bubble, or Pokey's thought when she is away, once a stage: no words floating in the world, the Dot rework
         // 2026-10-29. Tips says each the first time on a save, dotTips.ts)
-        const kind = z.kind === 'dark' && z.lights?.some((l) => l.sleep) ? 'darkStill' : z.kind;
+        // (a zone line is the fallback for a lesson the stage did not teach itself: never after the stage's own teach of it, dotTips zoneLine)
         const zid = this.currentStage.config.id;
+        const zl = zoneLine(z, this.proto?.hints ?? [], (t) => tipHeard(zid, `tip:${t}`));
         // (8-4's whole stage is its dark, taught by its own jar lines: w8Lantern.ts LANTERN_LINES)
-        if (ZONE_LINE[kind] && !this.lanternRun && !tipHeard(zid, `zone:${kind}`)) {
-          markTipHeard(zid, `zone:${kind}`);
-          this.guide(ZONE_LINE[kind], 3.6);
+        if (zl && !this.lanternRun && !tipHeard(zid, `zone:${zl.kind}`)) {
+          markTipHeard(zid, `zone:${zl.kind}`);
+          this.guide(zl.text, 3.6);
         }
       }
     } else {
@@ -2949,8 +2962,9 @@ export class GameEngine {
         // (standing past a piece the help ladder counts resets it: one compare, helpLadder.ts stood)
         if (g && this.help) this.help.stood(p);
       }
-      // (a hollow's hurt floor, gen2: a heart-fall zone with a hurt line `y`; his feet reaching it inside the zone is the fall)
-      const hz = this.isGameOver ? undefined : this.currentStage.heartFalls?.find((z) => z.y !== undefined && p.x > z.x0 && p.x < z.x1 && p.y >= z.y - 1);
+      // (a hollow's hurt floor, gen2: a heart-fall zone with a hurt line `y`; his feet reaching it inside the zone is the fall, AT the line:
+      // within HURT_LINE_DEPTH under it, never every storey below a mid-tower bed)
+      const hz = this.isGameOver ? undefined : this.currentStage.heartFalls?.find((z) => z.y !== undefined && p.x > z.x0 && p.x < z.x1 && p.y >= z.y - 1 && p.y <= z.y + HURT_LINE_DEPTH);
       if (hz) this.heartFall(hz);
       // (the water a stage draws, proto.water: a splash where he goes in, once, then the stage's own fall)
       const zone = this.proto?.water?.find((z) => p.x > z.x0 && p.x < z.x1);
@@ -4784,7 +4798,7 @@ export class GameEngine {
     const world = this.currentStage.config.worldIndex;
     // (the covers: the stage's hides, and every mossy liana as cover while he holds it, 1-7 NEW 6)
     const ropes = this.vines.filter((v) => v.mossy).map((v) => ({ x: 0, w: 0, y: 0, rope: v.id }));
-    this.cast = this.proto?.cast ? new CastPlay(this.proto.cast, this.enemies, this.platforms, world, [...(this.proto.bushes ?? []), ...ropes]) : null;
+    this.cast = this.proto?.cast ? new CastPlay(this.proto.cast, this.enemies, this.platforms, world, [...(this.proto.bushes ?? []), ...ropes], this.currentStage.zones ?? []) : null;
     this.swingLenWas = NaN;
     this.quietId = -1;
     this.quietWas = false;
@@ -4816,6 +4830,7 @@ export class GameEngine {
     //  hid him in the game, BUILD-17's hanging-moss still: hanging true, calmNow 0. hangCover.test.ts)
     h.holding = !!(p.climbing || p.isVineSwinging || p.hanging);
     h.hanging = !!p.hanging;
+    h.lit = litRing(this.currentStage.zones, p.x, p.y, this.gameTime, this.wokeAt);
     h.rope = p.isVineSwinging ? p.swingVineId : p.climbing ? p.climbingVineId : undefined;
     // (the ground he stands on: quiet ground (moss, Platform.quiet) takes a landing without a sound, castPlay.ts; asked again only when he
     //  stands on another platform)
@@ -5680,7 +5695,7 @@ export class GameEngine {
     const dir = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
     p.grounded = false;
     p.vy = 0;
-    p.vx = dir * ROPE_SPEED;
+    p.vx = dir * ropeSpeed(rope);
     if (dir !== 0) p.facing = dir as 1 | -1;
     p.x += p.vx * dt;
     if (dir !== 0) this.statShimmySec += dt;
@@ -7798,6 +7813,8 @@ export class GameEngine {
     }
 
     // the stage's drop traps (castArt.ts): behind the animals they hang over
+    // the stage's chime stones (chimeArt.ts, a code-drawn stand-in): lit and humming while their call is out
+    if (this.cast?.sounds.length) drawChimes(ctx, this.cast.sounds, (i) => this.cast!.hums(i), this.gameTime, (x, y) => this.onScreen(x, y, 200));
     if (this.cast?.traps.length) drawTraps(ctx, this.cast.traps, this.gameTime, (x, y) => this.onScreen(x, y, 500), this.platforms, (c, pl) => drawBranchArt(c, pl, 'creak', 0));
     // (the stage's runtime pieces that draw behind him: pieces/index.ts, layer 'world')
     if (this.pieces.length) drawPieces(this.pieces, ctx, 'world', this.pieceHost);
@@ -9249,14 +9266,8 @@ export class GameEngine {
         woke++;
       }
     }
-    if (woke) {
-      sound.playShrineUnlocked();
-      const id = this.currentStage.config.id;
-      if (!tipHeard(id, 'glow:woke')) {
-        markTipHeard(id, 'glow:woke');
-        this.guide('The glowworms noticed you! They light up when you stop and listen.', 4.5);
-      }
-    }
+    // (no line when they wake: eng.glow.woke is retired by the story keeper, lines-3-1.md:66, a second teach of the dark's lesson)
+    if (woke) sound.playShrineUnlocked();
   }
 
   /**

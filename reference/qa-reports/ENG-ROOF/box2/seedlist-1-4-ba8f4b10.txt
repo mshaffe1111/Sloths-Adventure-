@@ -1,0 +1,4 @@
+start 1:39 PM
+seedlist 1-4: the verdicts refuse 0 of 100 listed seeds
+seedlist 1-4: PASS (100 seeds, each clean on both settings)
+seedlist 1-4 exit 0 1:42 PM

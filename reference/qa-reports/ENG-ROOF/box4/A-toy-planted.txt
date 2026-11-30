@@ -1,0 +1,9 @@
+PLANTED: runOnto (4c) out
+  error: 'tower: unmendable miss: tower: a blind drop off the piece at x 31-211, y 4150: 497 px to its landing (in view: within 300)'
+# pass 0
+# fail 1
+PLANTED: steals out of fair
+  error: 'Easy 11, easy: his middle lands at x 323, under 16 px inside x 307-518'
+# pass 0
+# fail 1
+tower.ts restored (cmp equal)

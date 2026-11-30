@@ -305,7 +305,9 @@ export type PlaceRule =
   /** `gapPx` (the designer's pixel bands, 11-06: a double's TEACH 195-205, its TEST 205-230): the gap laid in this band exactly, in place of
    *  `share`, never scaled by the roll's tempo or the jump's reach; a band past the reach fails the section by name */
   /** `hurt` (a jump, double or pit place): the gap is a HOLLOW with the world's hurt floor under it (WorldManifest.hurtFloor), no steps out */
-  | { kind: 'jump' | 'double'; after: string; dy?: Range; share?: Range; gapPx?: [number, number]; water?: boolean; soft?: boolean; hurt?: boolean; floor?: string }
+  /** `dyPx` (R-165.612, gapPx's twin; a down tower's declared drops and puff shelves): the drop (+) or rise (-) laid in this pixel band
+   *  exactly, in place of `dy` (never both), never scaled by the roll's tempo; a band past the rise's cap fails the section by name */
+  | { kind: 'jump' | 'double'; after: string; dy?: Range; dyPx?: [number, number]; share?: Range; gapPx?: [number, number]; water?: boolean; soft?: boolean; hurt?: boolean; floor?: string }
   | { kind: 'pit'; after: string; jump: 'jump' | 'double' | 'glide'; share?: Range; gapPx?: [number, number]; water?: boolean; soft?: boolean; hurt?: boolean }
   | { kind: 'on'; on: string; at: Range; h: Range }
   | { kind: 'over'; on: string; at: Range; dy: Range }
@@ -317,6 +319,15 @@ export type PlaceRule =
    *  in World 1); Easy keeps the soft pit, its stair back up to the take-off (1-6.md: "Easy: moss under every chain") */
   | { kind: 'land'; after: string; dy?: Range; share?: Range; water?: boolean; soft?: boolean; hurt?: boolean; window?: { normal?: number; easy?: number } }
   | { kind: 'climb'; on: string; at: Range; h: Range }
+  /** a ROOF ROOT (ENG-ROOT; 3-2.md NEW 2, R-165.452): a root hung `up` px over the walkable piece `on` (no posts: both its ends go into the
+   *  roof's rock), `len` px long, from `at` along that piece, its whole length over it (never over a gap: walk under it, or hang and creep).
+   *  The piece IS the root (shape 'vine', w its length): laid as a Rope with look 'root' and the root's own creep, ROOT_SPEED (rope.ts),
+   *  never a platform. `up` by setting (3-2.md: Normal 190, a held jump catches; Easy 170, a tap does). `patches`: fixed glowworm patches on
+   *  it, each `at` (0-1) along the root with its ring `r` by setting (3-2.md: Normal r 90, Easy r 60), `normalOnly` left out of Easy; each
+   *  is a light of the dark zone over it ('lit = seen': in its ring the ocelot sees him at any height). A patch under no dark zone fails the
+   *  stage by name (gen2/dark.ts rootPatches) */
+  | { kind: 'root'; on: string; at: Range; len: Range; up: { normal: number; easy: number };
+      patches?: ReadonlyArray<{ at: number; r: { normal: number; easy: number }; normalOnly?: boolean }> }
   | { kind: 'rope'; after: string; gap: Range; soft?: boolean;
       /** the rope is a try-it, never the way (a stage laid before the Shimmy skill is his, or a second road): its pit is soft with the
        *  plain steps out the far side, so he can always walk down and through, and the rope is hung `required: false` */
@@ -439,6 +450,10 @@ export interface Socket {
   link?: string;
   /** enemy sockets: the most threat it may take */
   maxThreat?: number;
+  /** enemy sockets: the stretch of its piece its animal may patrol (0 left end, 1 right end; flips with a mirrored section). Unset:
+   *  the piece's whole free run. A kit bounds a watcher this way so its patrol and its sight stay inside what the section asks
+   *  (a roof root's ends outside the floor's watch, ENG-ROOT) */
+  patch?: [number, number];
   /** a socket the roll may leave empty (0..1 chance of filling); required sockets have none */
   chance?: number;
   /** on Easy: keep it, drop it, or keep it softened (a slower creature, a longer tell). All three still answer to Easy's count cut
@@ -502,7 +517,9 @@ export interface LocalRoomSpec extends Omit<RoomSpec, 'left' | 'right' | 'beyond
  */
 export type SectionZone =
   | { kind: 'tide'; on: string; low?: Range; warn?: number; active?: number; force?: number }
-  | { kind: 'spore'; on: string; period?: number; warn?: number; active?: number }
+  /** (`span`: the patch's share of its piece, [from, to] in 0..1 along it; none, the whole piece. A patch on part of a floor lets an
+   *  animal stand on the rest and walk its round onto the patch: 3-3's lure, predators/lure.ts) */
+  | { kind: 'spore'; on: string; period?: number; warn?: number; active?: number; span?: [number, number] }
   | { kind: 'wind'; on: string; dir?: 1 | -1; idle?: Range; active?: number; force?: number }
   /** World 3's moon (3-4, ENG-MOON; moon.ts): `n` MOONFLOWER steps laid by the moon itself over the far end of the stone `on` (its own
    *  storey's stone, so a closing flower drops him onto it), each `w` wide, `step` px on from the last and `rise` px up, exactly (no
@@ -559,6 +576,12 @@ export interface SectionTemplate {
   exit: { piece: string; kind: PortKind };
   /** about how far the exit sits above (negative) or below the entry: what the corridor clamp steers by */
   exitDy: number;
+  /** a DESIGNED drop (ENG-DROP, R-165.562): the px its exit falls under its entry on purpose (3-5's 400 px walk-off onto moss). The run
+   *  lay lays it past the corridor's floor: its landing at its own depth, and the run's ground and corridor follow from there
+   *  (pipeline.ts layStage). Laid only on a run, never in a tower, and only where the landing is in view before the fall (the camera's
+   *  own look, cameraFollow.ts landingAhead, finds it from the lip; nothing lies across the fall); otherwise refused by name. A section
+   *  without it keeps the corridor as before */
+  drop?: number;
   sockets: Socket[];
   /**
    * Spelunky's sub-blocks (A5): a stretch of the section with several authored versions, one rolled per use (2 sub-blocks of 3
@@ -819,7 +842,7 @@ export interface PlacedSection {
   /** its hanging pieces (lianas and climbing vines), by key; a liana carries its own swing */
   vines: Array<{ key: string; vine: Vine; swing?: LianaSwing; window?: number; gap?: [number, number] }>;
   /** the sockets resolved to world points (filled in pass 4) */
-  sockets: Array<{ socket: Socket; x: number; y: number; piece: Platform }>;
+  sockets: Array<{ socket: Socket; x: number; y: number; piece: Platform; patch?: [number, number] }>;
   room?: RoomSpec;
   beats: Array<{ x: number; letter: SectionBeat['letter']; /** a designed group's key (Socket.group): its own animals keep no gap to it */ group?: string }>;
   /** the seconds the time model expects (the walk plus extraSeconds) */
