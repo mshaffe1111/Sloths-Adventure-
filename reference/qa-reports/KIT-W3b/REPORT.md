@@ -7,11 +7,13 @@ Head: t-kit-w3b **2baea3ed2** (pushed, ls-remote equal) = baf8b8c8a + 3-2's real
    easy 5, easy 6 and easy 8, an ocelot with socket **'topup'** stands on C's (w3-root-lit) ENTRY bank, 116 px after the glow line
    (seed 2 Normal: line x 16673, topup x 16789 y 587, the entry bank; box7/between32 probe). TRACED (a TRACE32 log in pipeline.ts,
    reverted, never committed): C's **ocelot2** IS laid by the socket fill (seed 2 Normal: at 18626, patch [18329,18675]; no skip at :3835
-   opening, :3838 patchFor or :3842 foeInZone) and is NOT spaced out by poissonPlace (:3920) on Normal 2 and 4; it is dropped AFTER: on
-   Normal the suspect is :3943 (`foeInZone` on the final x: a zone an emitter laid after the fill, likely C's Normal-only patch at 0.72 or
-   its dark ends); on Easy (6 of the 8) the 60% cut :3933-3941 (C's watchers are `easy: 'soften'`, not 'stay'). Either way the ask's
-   count is short and the ask's top-up (:3969-3970 -> topUpFoes :4136-4201) stands the missing ocelot on C's ENTRY bank. Next: confirm
-   :3943 on Normal 2/4 (one log line), then fix where the cause is: C's watcher spots outside the patch zones, and on Easy 'stay' for
+   opening, :3838 patchFor or :3842 foeInZone), is NOT spaced out by poissonPlace (:3920) on Normal 2 and 4, and at :3943 is kept=true,
+   inZone=false on EVERY try of seed 2 Normal (x 18171-18705); yet the final stage's fills hold ocelot1 at 17879 and no ocelot2. So the
+   drop (or a re-lay) is AFTER :3943, in a step not traced yet (the final ocelot1 x 17879 is none of the traced tries' xs: a later
+   repair/re-lay moves them). On Easy (6 of the 8) the 60% cut :3933-3941 also applies (C's watchers are `easy: 'soften'`). Either way
+   the ask's count ends short and the ask's top-up (:3969-3970 -> topUpFoes :4136-4201) stands it on C's ENTRY bank. Next: log the
+   final build's foes after the search picks it (gen2.repairs, the last try), find the step that removes ocelot2, then fix where the
+   cause is: C's watcher spots, on Easy 'stay' for
    an ASKED watcher (the ask fixes the count) or the top-up never on an entry bank (ENGINE-WORTHY, rule 22: the same top-up as box 6's
    open red w3Level.test.ts:261). Never by loosening the test.
 2. **The quiet line, traced as the lead asked (no data changed)**: the search's length repair (pipeline.ts:5202-5209, repairs kind
