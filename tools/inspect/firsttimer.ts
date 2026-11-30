@@ -53,7 +53,7 @@ import { RIDE } from '../../src/game/ride.ts';
 import { padShows } from '../../src/game/pieces/padPiece.ts';
 import { PAD_FAIR } from '../../src/game/gen2/rideLay.ts';
 import { beatAt, beatOf, type Beat } from '../../src/game/clock.ts';
-import { airStep, ASSIST, canGrabSwing, DOUBLE_RISE, JUMP_RISE, LAND_HALF, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, secondJumpV, takeOffStep, vineAmp, vinePeriod } from '../../src/game/physics.ts';
+import { airStep, ASSIST, canGrabSwing, DOUBLE_RISE, FORGIVE, JUMP_RISE, LAND_HALF, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, secondJumpV, takeOffStep, vineAmp, vinePeriod } from '../../src/game/physics.ts';
 import { MIN_TOUCH_JUMP_HOLD_MS } from '../../src/game/inputEngine.ts';
 import { handsAlong } from '../../src/game/pieces/vineSnakePiece.ts';
 import { onVine, type SnakeNow } from '../../src/game/vineSnake.ts';
@@ -1956,12 +1956,26 @@ export class FirstTimerRun {
    *  lip, and ran on into the s5 thorn bed #20 (expert seed 1, child seed 17; ENG-BOTS31-c's late trace, ENG-BOTS31-d). Read once at the
    *  walk-off's first look and kept for the fall: read again as he slowed, the carry came out short and he steered on again. Nothing
    *  under the lip is no thorn bed (ENG-BOTS31-c's own red: the wall band, a turn vine's shaft) */
-  private carryToLip(dir: -1 | 0 | 1): { x: number; y: number } | null {
+  private carryToLip(dir: -1 | 0 | 1): { x: number; y: number; wait?: true } | null {
     const p = this.sim.p;
     const from = this.airFrom?.t ?? -1;
     if (from >= 0 && this.carryLet?.t === from) return this.carryLet.at;
-    if (from >= 0) this.carryLet = { t: from, at: null };
-    if (dir === 0 || p.vy < 0 || dir * p.vx <= 0) return null;
+    if (dir === 0 || p.vy < 0 || dir * p.vx <= 0) { if (from >= 0) this.carryLet = { t: from, at: null }; return null; }
+    // (the wood he left: its end the way on, and whether his feet are still within the engine's reach of its top: its landing catch
+    //  (engine.ts onFloor, 14 px under the top, ASSIST.catchDrop more early on) and the lip hoist (FORGIVE.mantle 26 px), so mantle + 4
+    //  clears both. A push back there sets him back on its end: middle seed 27 on 3-1 walked off catch #70 at 478 at vx 58 and the next
+    //  frame's push back stood him on it at 477, and he stood there 9.8 s (ENG-BOTS31-d's own red, ENG-BOTS31-e; castBots.test 'he does
+    //  not push back onto the catch he left'). He coasts until he is clear, then reads the spot once, as before)
+    const af = this.airFrom;
+    let leftEnd: number | null = null, leftTop = 0;
+    if (af) for (const q of this.sim.platforms) {
+      if (q.broken || af.y - q.y < -2 || af.y - q.y > 16 || af.x < q.x - LAND_HALF || af.x > q.x + q.width + LAND_HALF) continue;
+      const e = dir > 0 ? q.x + q.width : q.x;
+      if (leftEnd === null || dir * (e - leftEnd) > 0) { leftEnd = e; leftTop = q.y; }
+    }
+    const forgive = FORGIVE[this.who.setting === 'easy' ? 'easy' : 'normal'];
+    const clear = leftEnd === null || p.y > leftTop + forgive.mantle + 4;
+    if (clear && from >= 0) this.carryLet = { t: from, at: null };
     const vx = Math.abs(p.vx);
     const hurts = (q: Platform | null) => (q as { pit?: string } | null)?.pit === 'hurt';
     const fallT = (h: number) => (-p.vy + Math.sqrt(p.vy * p.vy + 2 * PHYS.gravDown * Math.max(0, h))) / PHYS.gravDown;
@@ -1997,8 +2011,12 @@ export class FirstTimerRun {
     const T = fallT(bank.y - p.y);
     let x = lip - dir * (this.who.edgeAim + 30);
     if (dir * (x - (this.airFrom?.x ?? p.x)) < 0) x = this.airFrom?.x ?? p.x;
+    // (and never where his body would touch the end of the wood he left: LAND_HALF and the landing nudge, FORGIVE.landPx, past it)
+    if (leftEnd !== null && dir * (x - leftEnd) < LAND_HALF + forgive.landPx) x = leftEnd + dir * (LAND_HALF + forgive.landPx);
     x = dir > 0 ? Math.max(x, p.x + back(T), bank.x + 8) : Math.min(x, p.x - back(T), bank.x + bank.width - 8);
     if (dir * (lip - x) < 8) return null;
+    // (still within the hoist's reach of the wood he left: no push back yet; he coasts, and reads it again once clear)
+    if (!clear) return { x, y: bank.y, wait: true };
     if (from >= 0) this.carryLet = { t: from, at: { x, y: bank.y } };
     this.carrySet = true;
     this.carryHop = true;
@@ -3097,9 +3115,9 @@ export class FirstTimerRun {
       // in the air off a ledge he walked off: steer the way on; grab a trunk if he touches one on the way up
       // (or his carry brings him down at a run at the lip of a thorn bed: he steers to come down short of it, carryToLip)
       const short = this.carryToLip(fdir);
-      const out = short ? this.steerToLand(short.x, short.y) : this.overSmall(fdir) ? {} : side(fdir);
+      const out = short?.wait ? {} : short ? this.steerToLand(short.x, short.y) : this.overSmall(fdir) ? {} : side(fdir);
       // (where he means to coast, his late lift-off is armed once, as at the dark's stop: KID's and ADULT's re-arming never let go)
-      if (short && !out.left && !out.right) this.airLet = true;
+      if (short && !short.wait && !out.left && !out.right) this.airLet = true;
       if (e.nearTreeVine && up) out.up = true;
       if (this.learned.has('glide') && e.skills?.has('glide') && p.vy > 150) out.jump = true;
       return out;

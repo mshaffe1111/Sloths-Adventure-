@@ -260,7 +260,7 @@ test('a way down: the route turns straight down a turn vine, and drops ledge by 
 // A way DOWN in the real engine (firsttimer.ts, ENG-W3a's skills; toys ENG-DOWNBOT, no stage's numbers: a carrier stage, its ground
 // swapped for thin ledges and its gen2 for a down tower's). Each bot, a few thumbs each, on the stage's own route (towerRoutePts).
 const thin = (id: number, x: number, y: number, width: number): Platform => ({ id, x, y, width, height: 24, type: 'solid' } as Platform);
-function downArena(o: { who: FirstTimer; k: number; platforms: Platform[]; vines?: Array<{ x: number; topY: number; bottomY: number }>; route: Array<{ x: number; y: number }>; at: { x: number; y: number }; cap?: number; seen: (sim: { p: { x: number; y: number; grounded: boolean; climbing?: boolean }; standingOn: number | null }) => void }) {
+function downArena(o: { who: FirstTimer; k: number; platforms: Platform[]; vines?: Array<{ x: number; topY: number; bottomY: number }>; route: Array<{ x: number; y: number }>; at: { x: number; y: number }; fly?: { y: number; vx: number }; cap?: number; seen: (sim: { p: { x: number; y: number; grounded: boolean; climbing?: boolean }; standingOn: number | null }) => void }) {
   freshPhone(o.who.setting);
   setDifficulty(o.who.setting);
   Math.random = rng(o.k);
@@ -284,6 +284,9 @@ function downArena(o: { who: FirstTimer; k: number; platforms: Platform[]; vines
   (run as any).onTower = true; // eslint-disable-line @typescript-eslint/no-explicit-any
   (run as any).sim.stand(o.at.x, o.at.y); // eslint-disable-line @typescript-eslint/no-explicit-any
   e.player.hp = e.player.maxHp;
+  // (fly: he starts just off a ledge in the air, as a walk-off's first frame; the stand above would set him on the wood)
+  // (with the walk-off's take-off recorded as the run records it, FirstTimerRun.airFrom: the run sets it a frame late on a start)
+  if (o.fly) { Object.assign(e.player, { y: o.fly.y, vx: o.fly.vx, vy: 0, grounded: false }); (run as any).airFrom = { t: 0, x: o.at.x, y: o.at.y, cur: 0 }; } // eslint-disable-line @typescript-eslint/no-explicit-any
   return run.play();
 }
 const ALL = async () => { const m = await import('./firsttimer.ts'); return [m.FT_KID, m.FT_ADULT, m.FT_CHILD, m.FT_CHILD_EASY, m.FT_MIDDLE, m.FT_MIDDLE_EASY, m.FT_EXPERT]; };
@@ -580,6 +583,37 @@ test('a way down: walking off a shelf at a run over a bank with a thorn bed past
     }) as unknown as { harms: Array<{ kind: string }> };
     const lives = run.harms.filter((h) => h.kind === 'life').length;
     if (hurt || lives || !down) miss.push(`${who.name}${who.setting === 'easy' ? ' easy' : ''} thumb ${k}: ${lives ? `${lives} lives` : ''}${hurt ? ' on a thorn bed' : ''}${down ? '' : ` never reached the vine's storey (at ${last} at the end)`}`);
+  }
+  assert.deepEqual(miss, []);
+});
+
+// (ENG-BOTS31-e, box d's own red: middle seed 27 on 3-1 (tree3, GEN2_DRAFT=3-1) braked at catch #70's end (its 471) and walked off it
+// at x 478, 3 px under its top, at vx 58, t 45.17. carryToLip's push back came the next frame, while his feet were still within the
+// engine's catch of the catch's top (engine.ts onFloor: 14 px under it, more with the assist), and it stood him back on its end at 477;
+// he stood there 9.8 s. Here
+// he starts just off its end, in the air at vx 58 (the shapes are the walk-off carry toy's above; x 484, Easy 490: past the frame-1 catch
+// that 2-2's assist gives Easy at 484). A person pulls back only once he is clear of the wood he left. Only that is asserted here: what he does
+// on the bank after (its lip over the bed, cause L) is not this rule's)
+test('a way down: walking off a catch slowly over a bank short of a thorn bed, he does not push back onto the catch he left, and comes down on the bank', async () => {
+  const miss: string[] = [];
+  const bed = (id: number, x: number, y: number, width: number): Platform => ({ id, x, y, width, height: 90, type: 'solid', pit: 'hurt' } as Platform);
+  for (const who of await ALL()) for (let k = 1; k <= 3; k++) {
+    let back = 0, first: number | null | undefined;
+    downArena({
+      who, k, at: { x: who.setting === 'easy' ? 490 : 484, y: 322 }, fly: { y: 325, vx: 58 }, cap: 24,
+      platforms: [thin(9012, 60, 149, 299), thin(9011, 291, 322, 180), thin(9001, 359, 500, 222), bed(9002, 581, 664, 96), thin(9003, 677, 500, 204), bed(9004, 881, 670, 97),
+        thin(9005, 978, 500, 198), thin(9006, 1176, 500, 104), thin(9007, 709, 376, 222), thin(9008, 931, 376, 180), thin(9009, 0, 1017, 1600),
+        { id: 9010, x: 1280, y: -400, width: 120, height: 1500, type: 'solid' } as Platform],
+      vines: [{ x: 379, topY: 149, bottomY: 322 }, { x: 1202, topY: 500, bottomY: 1017 }],
+      route: [...Array.from({ length: 3 }, (_, i) => ({ x: 490 + i * 40, y: 500 })),
+        ...Array.from({ length: 5 }, (_, i) => ({ x: 710 + i * 40, y: 500 })), ...Array.from({ length: 6 }, (_, i) => ({ x: 990 + i * 40, y: 500 })),
+        ...Array.from({ length: 13 }, (_, i) => ({ x: 1202, y: 540 + i * 40 })), ...Array.from({ length: 4 }, (_, i) => ({ x: 1240 + i * 40, y: 1017 }))],
+      seen: (sim) => {
+        if (sim.p.grounded && first === undefined) first = sim.standingOn;
+        if (sim.p.grounded && sim.standingOn === 9011) back++;
+      },
+    });
+    if (back || first !== 9001) miss.push(`${who.name}${who.setting === 'easy' ? ' easy' : ''} thumb ${k}: ${back ? `back on the catch he left ${back} frames` : ''} first down on ${first}`);
   }
   assert.deepEqual(miss, []);
 });
