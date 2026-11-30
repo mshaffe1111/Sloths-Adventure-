@@ -1,0 +1,3 @@
+npm warn exec The following package was not found and will be installed: tsx@4.23.15
+generality check: 68 engine files (242 exempt under the engine folders), 26 literals, 26 known
+PASS
