@@ -23,8 +23,8 @@ engine lane more hours than a day holds).
   day is Matt's to set.
 - The weekly limit is at 'warning' until it resets Wed 12-02 2:00 AM ET: Tuesday runs under it.
 - MEASURED so far: none of these hours past Tuesday; every date from Wednesday is re-dated from LEVEL-LOG after 3-2 is built.
-- What a SECOND engine lane buys (Matt's call, the cap is his): the engine chain in 2 days instead of 4, World 3 done Mon 12-07
-  instead of Wed 12-09.
+- A SECOND engine lane would buy the engine chain in 2 days instead of 4 (World 3 done Mon 12-07). MATT 11-30 (R-165.635): 'Keep the
+  cap at 4'. So one engine lane from 12-01, and World 3 done Wed 12-09.
 
 ## The lanes
 | Lane | Job |
