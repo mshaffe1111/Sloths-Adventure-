@@ -9,8 +9,9 @@ NOT FROZEN, NOT READY TO LAND. Head **t-kit-w3-shared 00ed7ea06** (pushed, ls-re
    C's two prowl floors take theirs on their sockets (ocelot@27061, ocelot1@28430); on Easy the shelves' socket stays EMPTY (W's ocelot
    comes from the ask's top-up, topup@20524) and C's two ocelots are BOTH top-ups (topup@27615, topup@29502), so onSockets 0. Next: read
    fillSockets' Easy path (pipeline.ts:3825-3845: normalFoes keyed `${sec.uid}/${s.id}`, then patchFor with the socket's patch bound
-   [0.25, 0.6]) for why Easy drops the shelves' socket (likely patchFor null on Easy's widened floor / safe spots with the patch bound)
-   and why that empties C's sockets after it. Fix IN THE BRICK (law 22: never the test); if the cause is the Easy path for any patch-bound
+   [0.25, 0.6]) for why Easy drops the shelves' socket and why that empties C's sockets after it. RULED OUT this box: the patch bound
+   (socket without it, chance 0: still 'seed 3 easy: 0 on Easy', probe-142-nopatch.txt). Next suspects: Easy's drop (dropOnEasy /
+   easyFirst, pipeline.ts:3835) and the ask's count on Easy (threatLeft) once W's ask is filled by its top-up instead of the socket. Fix IN THE BRICK (law 22: never the test); if the cause is the Easy path for any patch-bound
    socket, that is ENGINE-WORTHY (tag it, file:line, to the lead).
 2. Then step 4 (stills of the 12 bricks + the shelves, lit/dark, upright/sideways, at Pokey's scale, to '@parent') and step 5: EVERY GATE
    ONCE on the exact head (suite 3 shards, the CI tool line, lockall --out base.json on 0060fbd26 / --check on the head with its counts
