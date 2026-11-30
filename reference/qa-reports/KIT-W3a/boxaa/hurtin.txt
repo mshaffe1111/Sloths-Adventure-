@@ -1,0 +1,24 @@
+normal 1: sections w3-ledge[640,965] w3-still-dark-3-1[500,1011] w3-two-roots[24,840] w3-shelf-hops[405,1256] w3-31-thorn-gaps[359,1176] w3-ledge[871,1222] w3-root-down[328,871] w3-31-puff-shelves[282,1033] w3-ledge[752,1079] w3-cap-down[24,861] w3-31-shaft-drops[408,1256] w3-ledge[362,781] w3-31-sig-puff-drop[137,827] w3-31-sig-pool-drop[91,844] w3-31-sig-fungus-steps[179,890] w3-31-sig-root-gap[133,886] w3-31-sig-curtain-drop[475,932] w3-31-sig-spray-drop[429,1087] w3-31-sig-lip-fall[344,1133] w3-31-sig-thorn-drop[298,1056] w3-ledge[711,1102]
+  LEG 4 w3-31-thorn-gaps entry 359,2602 exit 1176,2602 legs 21 secs 21
+  LEG 10 w3-31-shaft-drops entry 1256,5272 exit 408,5666 legs 21 secs 21
+  HURT x581+96 y2766 w3-thorn sec ? id 20 h90
+  HURT x881+97 y2772 w3-thorn sec ? id 21 h90
+  HURT x784+92 y5589 w3-thorn sec ? id 40 h90
+easy 1: sections w3-ledge[640,965] w3-still-dark-3-1[452,1011] w3-two-roots[24,936] w3-shelf-hops[261,1256] w3-31-thorn-gaps[215,1128] w3-ledge[823,1174] w3-root-down[232,823] w3-31-puff-shelves[186,1033] w3-ledge[752,1079] w3-cap-down[24,1005] w3-31-shaft-drops[264,1256] w3-ledge[218,637] w3-31-sig-puff-drop[470,1256] w3-31-sig-pool-drop[24,873] w3-31-sig-fungus-steps[401,1256] w3-31-sig-root-gap[355,1204] w3-31-sig-curtain-drop[745,1250] w3-31-sig-spray-drop[24,778] w3-31-sig-lip-fall[323,1256] w3-31-sig-thorn-drop[277,1131] w3-ledge[786,1177]
+  LEG 4 w3-31-thorn-gaps entry 215,2602 exit 1128,2602 legs 21 secs 21
+  LEG 10 w3-31-shaft-drops entry 1256,5485 exit 264,5879 legs 21 secs 21
+  HURT x437+96 y2769 w3-moss sec ? id 20 h90
+  HURT x785+97 y2760 w3-moss sec ? id 21 h90
+  HURT x736+92 y5796 w3-moss sec ? id 40 h90
+normal 2: sections w3-ledge[640,1060] w3-still-dark-3-1[589,1106] w3-cap-down[24,862] w3-shelf-hops[395,1256] w3-31-thorn-gaps[349,1182] w3-ledge[823,1228] w3-two-roots[24,846] w3-31-puff-shelves[118,892] w3-ledge[72,463] w3-cap-steps[449,1256] w3-31-shaft-drops[24,879] w3-ledge[583,925] w3-31-sig-root-gap[24,766] w3-31-sig-lip-fall[471,1256] w3-31-sig-spray-drop[425,1092] w3-31-sig-fungus-steps[425,1138] w3-31-sig-pool-drop[379,1141] w3-ledge[844,1187]
+  LEG 4 w3-31-thorn-gaps entry 349,2375 exit 1182,2375 legs 18 secs 18
+  LEG 10 w3-31-shaft-drops entry 24,5624 exit 879,6035 legs 18 secs 18
+  HURT x589+88 y2526 w3-thorn sec ? id 22 h90
+  HURT x887+100 y2530 w3-thorn sec ? id 23 h90
+  HURT x410+95 y5964 w3-thorn sec ? id 45 h90
+easy 2: sections w3-ledge[640,1060] w3-still-dark-3-1[541,1106] w3-cap-down[24,1006] w3-shelf-hops[251,1256] w3-31-thorn-gaps[205,1134] w3-ledge[775,1180] w3-two-roots[24,942] w3-31-puff-shelves[118,988] w3-ledge[72,463] w3-cap-steps[257,1256] w3-31-shaft-drops[211,1210] w3-ledge[914,1256] w3-31-sig-root-gap[76,914] w3-31-sig-lip-fall[30,959] w3-31-sig-spray-drop[242,1005] w3-31-sig-fungus-steps[196,1053] w3-31-sig-pool-drop[241,1099] w3-ledge[195,538]
+  LEG 4 w3-31-thorn-gaps entry 205,2375 exit 1134,2375 legs 18 secs 18
+  LEG 10 w3-31-shaft-drops entry 211,5633 exit 1210,6044 legs 18 secs 18
+  HURT x445+88 y2529 w3-moss sec ? id 22 h90
+  HURT x791+100 y2539 w3-moss sec ? id 23 h90
+  HURT x645+95 y5977 w3-moss sec ? id 44 h90

@@ -1,0 +1,28 @@
+TAP version 13
+# THORNGAPS31 counts: 4 builds
+#   normal 1: 2 hurt hollows in x [359, 1176] y [2602, 2802] 581+96 y2766 w3-thorn, 881+97 y2772 w3-thorn
+#   easy 1: 2 hurt hollows in x [215, 1128] y [2602, 2802] 437+96 y2769 w3-moss, 785+97 y2760 w3-moss
+#   normal 2: 2 hurt hollows in x [349, 1182] y [2375, 2575] 589+88 y2526 w3-thorn, 887+100 y2530 w3-thorn
+#   easy 2: 2 hurt hollows in x [205, 1134] y [2375, 2575] 445+88 y2529 w3-moss, 791+100 y2539 w3-moss
+# Subtest: w3-31-thorn-gaps declares both its gaps as hurt jump places
+ok 1 - w3-31-thorn-gaps declares both its gaps as hurt jump places
+  ---
+  duration_ms: 0.683162
+  type: 'test'
+  ...
+# Subtest: on the real row both gaps build as hurt hollows: thorns (a heart) on Normal, moss (soft) on Easy
+ok 2 - on the real row both gaps build as hurt hollows: thorns (a heart) on Normal, moss (soft) on Easy
+  ---
+  duration_ms: 24691.941387
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 25377.635001
+exit 0
