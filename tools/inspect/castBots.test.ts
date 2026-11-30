@@ -290,6 +290,28 @@ test('a way down: at a turn vine whose top stands at his ledge\'s end, he presse
   assert.deepEqual(miss, []);
 });
 
+// (a down tower's TURN in the wall band: his bough runs to the wall and joins, flush, the 70 px wall-band piece; the turn's vine stands
+//  IN that band, its top at his feet, and the way on goes down it to the storey under, then on out past his bough's far end. Read as
+//  'under his own run' by the seam rule, the vine's point sent him to the bough's far end, and he stood 56 px from the vine (GRAB_REACH
+//  54) until rescued: 3-1 seed 12 child Normal x 100 y 6421 (TAIL-31-c), 'the way on is ~93-96 px down', the top stuck reason on 3-1.
+//  A person walks to the wall and presses down. No stage's numbers: the shape only)
+test('a way down: at a turn vine in the wall band, joined flush to his bough, he walks to it and presses down (never off the far end)', async () => {
+  const miss: string[] = [];
+  for (const who of await ALL()) for (let k = 1; k <= 3; k++) {
+    let on = false, last = '';
+    downArena({
+      who, k, at: { x: 420, y: 500 }, cap: 14,
+      platforms: [thin(9001, 70, 500, 462), thin(9002, 0, 500, 70), thin(9003, 24, 847, 167), thin(9004, 150, 1200, 900), thin(9005, -400, 1900, 3000)],
+      vines: [{ x: 44, topY: 500, bottomY: 847 }],
+      route: [...Array.from({ length: 16 }, (_, i) => ({ x: 420 - i * 24, y: 500 })), { x: 44, y: 500 }, ...Array.from({ length: 14 }, (_, i) => ({ x: 44, y: 524 + i * 24 })), { x: 44, y: 847 },
+        ...Array.from({ length: 6 }, (_, i) => ({ x: 68 + i * 24, y: 847 })), ...Array.from({ length: 15 }, (_, i) => ({ x: 200, y: 871 + i * 24 })), ...Array.from({ length: 30 }, (_, i) => ({ x: 224 + i * 24, y: 1200 }))],
+      seen: (sim) => { if (on) return; if (sim.p.grounded) last = `${sim.standingOn} by x ${Math.round(sim.p.x)}`; if (sim.p.grounded && sim.standingOn === 9003) on = true; },
+    });
+    if (!on) miss.push(`${who.name}${who.setting === 'easy' ? ' easy' : ''} thumb ${k}: never down the wall-band vine to the storey (last on ${last})`);
+  }
+  assert.deepEqual(miss, []);
+});
+
 // (he stands on wide wood that lies OVER the way on: the way goes down under it and comes out past its right end. He walks off the
 //  end where the way comes out; he stood over the way, turning, until rescued: the drafted way down's catches run on over the storey
 //  under them, 'in a dip 173 px deep, the way on is 178 px down', ENG-DOWNBOT)

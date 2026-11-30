@@ -1955,7 +1955,11 @@ export class FirstTimerRun {
       //  dropped, he was turned back, and 4 px on it said the end again: to and fro at the lip for 22 s, the expert on Normal roll 15
       //  (367, y 7063), ENG-DARK box 24. Straight under him is a point over his own wood or a climb vine down)
       const d = dx > 8 ? 1 : dx < -8 ? -1 : endOf(at);
-      if (d === 0 || this.who.noSeamWalk) return d;
+      // (a point at a climb vine down is the way off where the vine stands, never 'under his own run': a down tower's turn vine stands
+      //  in the 70 px wall band, on the band's piece joined flush to his bough, so the seam rule below read it as a point under the run
+      //  and sent him to the bough's far end; he stood 56 px from the vine (GRAB_REACH 54) until rescued, 3-1 seed 12 child Normal
+      //  x 100 y 6421, the top stuck reason on 3-1 (TAIL-31-c). He walks to the vine; at its top the down press takes it)
+      if (d === 0 || this.who.noSeamWalk || downVines.some((v) => Math.abs(v.x - at.x) <= 12)) return d;
       // (a hop across is no way down: his ledge runs on over every gap narrower than his body to a piece at his height (he cannot fall
       //  through one; the engine lands him within LAND_HALF of an edge), so a way-on point past his own piece's end but under that run
       //  is no way off that end. Read as a way down, the seam's two sides each pointed him at the point under it, and he walked back and
