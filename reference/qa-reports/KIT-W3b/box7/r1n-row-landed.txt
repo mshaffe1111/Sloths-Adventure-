@@ -1,0 +1,82 @@
+R1n: the REAL row, DRAFT_TABLE '3-2' kit 'w3-32' travel 'undefined'; its graphs: w3-32-arc=A Tr1< Pg1> Pr1<:#dark Pc1> Xr1&<:#dark:&ocelot*1 R Pf1< Wm1&>:#dark:&ocelot*1 R Pg1&<:&ocelot*1 Cr1&>:#dark:&ocelot*2 R Sr1&<:#dark:&ocelot*3 E
+R1n normal 1: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wc1>] codeErrors 0 flags 0 other 2
+    laid=A Tr1< Pg1> Pr1< Pc1> Xr1< R Pf1< Wc1> R Pg1^< Cr1> R Sr1< E
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+    the quiet line: 15.9 s with nothing to do at x 26932, over 4 s (the goal run-out excluded)
+R1n easy 1: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wc1>] codeErrors 0 flags 0 other 3
+    laid=A Tr1< Pg1> Pr1< Pc1> Xr1< R Pf1< Wc1> R Pg1^< Cr1> R Sr1< E
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+    the quiet line: 15.9 s with nothing to do at x 26932, over 4 s (the goal run-out excluded)
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+R1n normal 2: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wc1>] codeErrors 0 flags 0 other 2
+    laid=A Tr1< Pg1> Pr1_< Pc1^> Xr1_< R Pf1_< Wc1> R Pg1^< Cr1_> R Sr1< E
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+    the quiet line: 11.4 s with nothing to do at x 27556, over 4 s (the goal run-out excluded)
+R1n easy 2: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wc1>] codeErrors 0 flags 0 other 3
+    laid=A Tr1< Pg1> Pr1_< Pc1^> Xr1_< R Pf1_< Wc1> R Pg1^< Cr1_> R Sr1< E
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+    the quiet line: 11.4 s with nothing to do at x 27556, over 4 s (the goal run-out excluded)
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+R1n normal 3: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wc1>] codeErrors 0 flags 0 other 2
+    laid=A Tr1< Pg1_> Pr1^< Pc1_> Xr1^< R Pf1< Wc1> R Pg1^< Cr1> R Sr1< E
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+    the quiet line: 15.7 s with nothing to do at x 26911, over 4 s (the goal run-out excluded)
+R1n easy 3: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wc1>] codeErrors 0 flags 0 other 3
+    laid=A Tr1< Pg1_> Pr1^< Pc1_> Xr1^< R Pf1< Wc1> R Pg1^< Cr1> R Sr1< E
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+    the quiet line: 15.7 s with nothing to do at x 26911, over 4 s (the goal run-out excluded)
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+R1n normal 4: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wc1>] codeErrors 0 flags 0 other 2
+    laid=A Tr1< Pg1> Pr1_< Pc1> Xr1< R Pf1^< Wc1> R Pg1_< Cr1^> R Sr1< E
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+    the quiet line: 15.7 s with nothing to do at x 26558, over 4 s (the goal run-out excluded)
+R1n easy 4: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wc1>] codeErrors 0 flags 0 other 3
+    laid=A Tr1< Pg1> Pr1_< Pc1> Xr1< R Pf1^< Wc1> R Pg1_< Cr1^> R Sr1< E
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+    the quiet line: 15.7 s with nothing to do at x 26558, over 4 s (the goal run-out excluded)
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+R1n normal 5: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wc1_>] codeErrors 0 flags 0 other 2
+    laid=A Tr1< Pg1> Pr1^< Pc1^> Xr1< R Pf1< Wc1_> R Pg1^< Cr1> R Sr1< E
+    ask: node n9 "Wc1_>": content 'm' (cover): no hide laid
+    the quiet line: 14.7 s with nothing to do at x 27180, over 4 s (the goal run-out excluded)
+R1n easy 5: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wc1_>] codeErrors 0 flags 0 other 3
+    laid=A Tr1< Pg1> Pr1^< Pc1^> Xr1< R Pf1< Wc1_> R Pg1^< Cr1> R Sr1< E
+    ask: node n9 "Wc1_>": content 'm' (cover): no hide laid
+    the quiet line: 14.7 s with nothing to do at x 27180, over 4 s (the goal run-out excluded)
+    ask: node n9 "Wc1_>": content 'm' (cover): no hide laid
+R1n normal 6: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wc1>] codeErrors 0 flags 0 other 2
+    laid=A Tr1< Pg1> Pr1< Pc1> Xr1< R Pf1^< Wc1> R Pg1< Cr1> R Sr1< E
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+    the quiet line: 15.7 s with nothing to do at x 26601, over 4 s (the goal run-out excluded)
+R1n easy 6: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wc1>] codeErrors 0 flags 0 other 3
+    laid=A Tr1< Pg1> Pr1< Pc1> Xr1< R Pf1^< Wc1> R Pg1< Cr1> R Sr1< E
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+    the quiet line: 15.7 s with nothing to do at x 26601, over 4 s (the goal run-out excluded)
+    ask: node n9 "Wc1>": content 'm' (cover): no hide laid
+R1n normal 7: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wc1_>] codeErrors 0 flags 0 other 2
+    laid=A Tr1< Pg1^> Pr1^< Pc1> Xr1< R Pf1^< Wc1_> R Pg1< Cr1> R Sr1< E
+    ask: node n9 "Wc1_>": content 'm' (cover): no hide laid
+    the quiet line: 14.6 s with nothing to do at x 26340, over 4 s (the goal run-out excluded)
+R1n easy 7: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wc1_>] codeErrors 0 flags 0 other 3
+    laid=A Tr1< Pg1^> Pr1^< Pc1> Xr1< R Pf1^< Wc1_> R Pg1< Cr1> R Sr1< E
+    ask: node n9 "Wc1_>": content 'm' (cover): no hide laid
+    the quiet line: 14.6 s with nothing to do at x 26340, over 4 s (the goal run-out excluded)
+    ask: node n9 "Wc1_>": content 'm' (cover): no hide laid
+R1n normal 8: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wc1^>] codeErrors 0 flags 0 other 2
+    laid=A Tr1< Pg1^> Pr1< Pc1_> Xr1^< R Pf1< Wc1^> R Pg1< Cr1^> R Sr1< E
+    ask: node n9 "Wc1^>": content 'm' (cover): no hide laid
+    the quiet line: 11.4 s with nothing to do at x 27761, over 4 s (the goal run-out excluded)
+R1n easy 8: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wc1^>] codeErrors 0 flags 0 other 3
+    laid=A Tr1< Pg1^> Pr1< Pc1_> Xr1^< R Pf1< Wc1^> R Pg1< Cr1^> R Sr1< E
+    ask: node n9 "Wc1^>": content 'm' (cover): no hide laid
+    the quiet line: 11.4 s with nothing to do at x 27761, over 4 s (the goal run-out excluded)
+    ask: node n9 "Wc1^>": content 'm' (cover): no hide laid
+R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS ONLY, 16 refused on something else, 0 threw; 0/16 lay every asked beat
+R1n FAMILIES (rolls of 16 carrying each):
+  16/16 ask: node n# "T": content 'm' (cover): no hide laid
+  16/16 the quiet line: #.# s with nothing to do at x #, over # s (the goal run-out excluded)
+  other-kind x16: the quiet line: # s with nothing to do at x #, over # s (the goal run-out excluded)
+  other-kind x15: ask: node n# "Wc#>": content 'm' (cover): no hide laid
+  other-kind x6: ask: node n# "Wc#_>": content 'm' (cover): no hide laid
+  other-kind x3: ask: node n# "Wc#^>": content 'm' (cover): no hide laid
+exit 0
