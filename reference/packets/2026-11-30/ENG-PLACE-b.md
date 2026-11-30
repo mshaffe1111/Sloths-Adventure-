@@ -33,9 +33,10 @@ THE LEAD'S RULINGS on box a's designs:
 STEPS:
 1. git checkout -B t-eng-place origin/t-eng-place (must be 6c217e9e8; code 75c9b6771). npm install --legacy-peer-deps first. Read box a's
    late counts (t-eng-place-late: the 3 shards with their totals lines, castBots 1-9 head vs base). Judge 1-9's move (box a's fault 3) by
-   castBots head vs base before anything lands (D170): name it in your REPORT, and send '@parent' the before/after line.
+   castBots head vs base (D170; the lead judged it OK from box a's late counts: name it in your REPORT). THE LINE MOVED: t-eng-w3 =
+   b3c361eee (the moonlight stair landed); merge it by hash before you freeze, and run the lock against it.
 2. Fault 2, then fault 4, test first each.
-3. PROVE ON 3-2's REAL ROW (on a scratch merge of origin/t-kit-w3b 4be3af20b, never pushed there): fault 1 (S laid once, no empty copy;
+3. PROVE ON 3-2's REAL ROW (on a scratch merge of origin/t-kit-w3b f3ab61d16 (3-2 with its story rows), never pushed there): fault 1 (S laid once, no empty copy;
    KIT-W3b box7/grow32.txt's probe) and fault 2 (w3Teach32 glow: no top-up between the line and its thing, 16/16). R1 on that scratch
    (16 rolls, full counts): the quiet line family should be gone. Send '@parent' that R1 line.
 4. EVERY GATE ONCE on the final head: suite 3 shards, the CI tool line, tipwalk, registrycheck, tierBots, the lock vs 0060fbd26 (every
