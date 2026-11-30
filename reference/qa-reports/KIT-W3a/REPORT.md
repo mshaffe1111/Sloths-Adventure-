@@ -1,6 +1,6 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
-## EXACT NEXT STEP (box af, KIT-W3a-af; written 12:17 PM Mon 11-30 ET by `date`, at the line)
+## EXACT NEXT STEP (box af, KIT-W3a-af; rewritten 12:25 PM Mon 11-30 ET at the line; first written 12:17 PM Mon 11-30 ET by `date`, at the line)
 Lane head: t-kit-w3a = a406a4462 + this commit (TEST PINS + proofs only; 3-1's data UNCHANGED, R1 16/16 as box ae). Side: t-kit-w3a-af-beat5 09c9619be.
 STEP 2 (first reading, beat 2 one root / beat 5 two roots, windowed copies [0,0.22]/[0.22,1] in kitLib31): w3Descent31 extended, PLANT on
  a406a4462 '# tests 1 # pass 0 # fail 1'; BUT 'R1n COUNTS: 16 rolls on the real row: 11 clean, 0 refused on FLAGS ONLY, 4 refused on
@@ -9,19 +9,23 @@ STEP 2 (first reading, beat 2 one root / beat 5 two roots, windowed copies [0,0.
  off y 2258; n5: x 483..576 under x 570 off y 2237, and on Easy tower.ts:1441 (UNMENDABLE, :382) a blind drop off x 786-1034 y 2364, 509 px
  (e5 THREW the same); the walk-offs are judged by tower.ts:297 towerDescents and placed by pipeline.ts:2314 towerJoin (storey joins, no
  look at a later section's hurt floor). e8 is NOT the tower: '3-1.teach.drop' said 1047 px before its socket, past TIP_NEAR 1026 (rule 6).
-THE LEAD'S RULING (b), NOT STARTED (line reached): keep beat 2 = w3-two-roots (a406a4462); beat 5 a BIGGER descent in 3-1's own data,
- three roots or a long root curtain, > beat 2 in roots AND drop on every roll. FIT FIRST: the tower bar is floor(0.9*(1280-140)) = 1026 px
- (W3_TOWER_WIDEST, tower.ts:40-41); w3-two-roots builds ~826 px wide (x0 24..x1 850, seed 1), so a third root laid the same way (walk on,
- +280-300) is ~1126 px: PAST the bar. The three-root brick must switch back (the third shelf under the first) or narrow its shelves; then
- window it [0.22,1] with two-roots and root-down [0,0.22], extend w3Descent31 (side branch has the extension: beat 2 check -> '<' beat 5),
- plant on a406a4462, R1 (16) + w3Teach31. If the tower trips again: park, same way.
+THE LEAD'S RULING (b), LAID ON THE SIDE BRANCH (t-kit-w3a-af-beat5, on top of 09c9619be): beat 2 keeps w3-two-roots; beat 5 takes 3-1's
+ NEW w3-31-three-roots (w3.ts: three 235 px roots, shelves narrowed to fit the 1026 px tower bar: at most 960 px; exitDy 705), windows:
+ one/two roots [0,0.22], three roots [0.22,1]. 'R1n COUNTS: 16 rolls on the real row: 16 clean, 0 refused on FLAGS ONLY, 0 refused on
+ something else, 0 threw; 16/16 lay every asked beat' (boxaf/r1n-b-SIDE.txt). RUNNING at the line (counts to t-kit-w3a-late):
+ w3Descent31 (b) on the side head, its PLANT on a406a4462, w3Teach31 on the side head. When all three are green: the lead's word to move
+ the side head onto the lane (a fast-forward of t-kit-w3a onto t-kit-w3a-af-beat5 needs 09c9619be's first reading folded: its w3.ts is
+ replaced by (b) in the same file). Then stills of beat 5 upright and sideways once bots are green (rule 29).
+NEXT, FIRST: LANDED t-eng-w3 b3c361eee (moonlight stair, the lead's note): merge BY HASH into t-kit-w3a, tsc, generality, R1 (16), w3Teach31;
+ the lock read 102/102 and no 3-1 piece uses the moon, so a moved roll is a FINDING. NOT started (line reached).
 STEP 3 DONE: w3Noise.test.ts:221 INHERITED (alone on 4d649195f '# tests 14 # pass 13 # fail 1', expected 'w3' actual 'w3-31', boxaf/
  w3Noise-alone-on-4d649195f.txt): the stale pin of box n's ruling (1), c9df31ba7, moved to 'w3-31' (intent unchanged): on the lane head
  '# tests 14 # pass 14 # fail 0'. w3Sig31t.test.ts:133 INHERITED (alone on 4d649195f '# tests 5 # pass 4 # fail 1'): TRACED (boxaf/
  sigpeek-base.txt): seed 1 normal, a freed signature slot was loosely filled by w3-drops (another job's brick), so 'short' rose 5 -> 6 while
  the signature's own bricks fell 9 -> 7; n2 4->6, e1 10->12, e2 8->12 held. RE-PROVEN BY PROPERTY (not loosened): own bricks fall by >= 2 AND
- slots not its own (short + loose fills) rise by >= 2. Runs at the line: see the commit/-late.
-STEP 4: w3Sig31v '# tests 4 # pass 4 # fail 0' (lane head src). w3ThornGaps31 RUNNING at the line (-late). w3Thorns, w3Tower NOT RUN.
+ slots not its own (short + loose fills) rise by >= 2: lane head '# tests 5 # pass 5 # fail 0' (own 9 vs 7, not its own 10 vs 12 / 15 vs 18);
+ the same on 4d649195f '# tests 5 # pass 5 # fail 0'.
+STEP 4: w3Sig31v '# tests 4 # pass 4 # fail 0', w3ThornGaps31 '# tests 2 # pass 2 # fail 0' (lane head src). w3Thorns, w3Tower NOT RUN.
 STEP 5: no LANDED hash and no ENG-W3LOOK-c sky reached this box.
 GATES: tsc 0; generality PASS; knowncheck 0 (boxaf/).
 POLISH CHECK: no stills (rule 29: bots red, R-165.637; 3-1's lay unchanged on the lane head).

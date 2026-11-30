@@ -129,14 +129,25 @@ test("box t's signature bricks declare their widest roll inside the down tower's
 
 /** the signature's slots the pool could not fill (pipeline.ts 'pool short at slot N (nK signature: ...)') */
 const sigShort = (st: Built) => (st.gen2.errors ?? []).filter((e) => /^pool short at slot \d+ \(n\d+ signature: /.test(e)).length;
+/** the signature node's laid sections whose brick serves the signature (its own) */
+let sigJob: Set<string> | undefined;
+/** (read once 3-1's row is readied, roll(): LISTED holds the draft row only after readyDraft) */
+const SIG_JOB = () => (sigJob ??= new Set(LISTED[STAGE_31].kit().manifest.sections.filter((t) => t.jobs?.includes('signature')).map((t) => t.id)));
+const sigOwn = (st: Built) => st.gen2.sections.filter((q) => q.node === sigNode(st) && SIG_JOB().has(q.template)).length;
+/** the signature's slots not filled by its own bricks: short, or loosely filled by another job's brick */
+const sigMiss = (st: Built) => sigShort(st) + st.gen2.sections.filter((q) => q.node === sigNode(st) && !SIG_JOB().has(q.template)).length;
 
 test("PLANTED: box t's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes 2 slots MORE short than with them", () => {
   for (const d of BOTH) {
     const st = roll(SEEDS[0], d, true), base = roll(SEEDS[0], d);
     const laid = st.gen2.sections.filter((s) => IDS.includes(s.template));
     assert.deepEqual(laid, [], `${d}: a dropped brick was laid`);
-    console.log(`PLANT ${d} ${SEEDS[0]}: signature slots short ${sigShort(base)} with box t's two, ${sigShort(st)} without`);
-    assert.ok(sigShort(st) >= sigShort(base) + IDS.length, `${d}: the signature short ${sigShort(st)} without box t's two vs ${sigShort(base)} with them`);
+    // (box af, by property, D151: the signature's slots WITHOUT one of its own bricks are those short plus those a loosened fill gave
+    //  another job's brick (pipeline.ts 'filled by its phase': on 4d649195f normal 1, a freed slot took w3-drops, so 'short' alone rose
+    //  5 -> 6 while the signature's own bricks fell 9 -> 7; reference/qa-reports/KIT-W3a/boxaf/sigpeek-base.txt))
+    console.log(`PLANT ${d} ${SEEDS[0]}: signature slots short ${sigShort(base)} with box t's two, ${sigShort(st)} without; own bricks ${sigOwn(base)} vs ${sigOwn(st)}; not its own ${sigMiss(base)} vs ${sigMiss(st)}`);
+    assert.ok(sigOwn(st) <= sigOwn(base) - IDS.length, `${d}: the signature lays ${sigOwn(st)} of its own bricks without box t's two vs ${sigOwn(base)} with them`);
+    assert.ok(sigMiss(st) >= sigMiss(base) + IDS.length, `${d}: the signature's slots not its own ${sigMiss(st)} without box t's two vs ${sigMiss(base)} with them`);
   }
 });
 

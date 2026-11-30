@@ -4,10 +4,10 @@
 | R | State | Proof or what is missing (owner) |
 |---|---|---|
 | R1 | MET (unchanged since box ae) | 3-1's data not moved on the lane head; the windowed first reading broke it (11/16, side branch 09c9619be, boxaf/r1n-windows-SIDE.txt). |
-| R1-design | OPEN | beat 5 > beat 2: the lead's ruling (b) (three roots / long curtain at beat 5) NOT STARTED: a third root laid on runs ~1126 px, past the 1026 px tower bar. |
+| R1-design | PART (side branch) | ruling (b): beat 5 = w3-31-three-roots (fits the 1026 px bar), R1 16/16 clean on t-kit-w3a-af-beat5; w3Descent31 (b), its plant, w3Teach31 at the line (-late). |
 | R2 | PART | no LANDED hash reached box af (the sky ENG-W3LOOK-c: not landed here). |
 | R3 | MET on a406a4462 (box ae) | not re-run: the lay did not move. |
-| R6 | PART | w3Noise 14/14 (pin fixed, inherited); w3Sig31t re-proven by property (inherited); w3Sig31v 4/4; w3ThornGaps31 at the line; w3Thorns, w3Tower NOT RUN. ENGINE-WORTHY: the tower lays a must-take walk-off over a later section's hurt floor (REPORT trace). |
+| R6 | PART | w3Noise 14/14 (pin fixed, inherited); w3Sig31t 5/5 re-proven by property (inherited; 5/5 on 4d649195f too); w3Sig31v 4/4; w3ThornGaps31 2/2; w3Thorns, w3Tower NOT RUN. ENGINE-WORTHY: the tower lays a must-take walk-off over a later section's hurt floor (REPORT trace). |
 
 ## BOX ae (11:42 AM Mon 11-30 ET): t-kit-w3a 28cebd143 (beat 2 laid by the third ruling); 3-1 is NOT READY
 | R | State | Proof or what is missing (owner) |
