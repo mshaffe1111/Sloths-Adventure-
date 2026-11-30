@@ -32,7 +32,7 @@ export const SKY = {
   /** the roof's lights open over this long (s): all woken at once, but drawn opening, never snapped on */
   bloom: 1.1,
   /** one light per this many square px of the box, at most `maxStars` */
-  per: 900,
+  per: 1800,
   maxStars: 4000,
   /** his feet within this of the lip's top, and his x within its ends plus this (px) */
   onLip: 6,
@@ -74,7 +74,7 @@ function hash(n: number): number {
 
 /**
  * The sky's lights as a flat list [x, y, size, x, y, size, ...] (world px; size 0..1), seeded by the box so a stage's sky is the same every
- * load. Denser toward the roof (glowworms hang from it), thinning down toward the floor. Called once, when the layer is baked.
+ * load. Gathered on the roof (glowworms hang from it), a few down the drop. Called once, when the layer is baked.
  */
 export function skyStars(sky: GlowSky): number[] {
   const w = Math.max(1, sky.x1 - sky.x0), h = Math.max(1, sky.bottom - sky.top);
@@ -83,7 +83,8 @@ export function skyStars(sky: GlowSky): number[] {
   const out: number[] = [];
   for (let i = 0; i < n; i++) {
     const u = hash(seed + i * 3), v = hash(seed + i * 3 + 1), s = hash(seed + i * 3 + 2);
-    out.push(sky.x0 + u * w, sky.top + v * v * h, s);
+    // (gathered on the roof and upper wall: v cubed puts half of them in the top eighth of the box, a few strays down the drop)
+    out.push(sky.x0 + u * w, sky.top + v * v * v * h, s);
   }
   return out;
 }
@@ -110,7 +111,7 @@ export function skyWake(
 }
 
 /** the dark's lift over a woken sky: a hole this wide every `step` px over the screen's share of its box (px), at this strength */
-export const SKY_HOLE = { r: 300, step: 360, a: 0.8 } as const;
+export const SKY_HOLE = { r: 300, step: 360, a: 0.45 } as const;
 
 /**
  * The veil's holes for a woken sky at `bloom` (0..1): a grid over the part of its box on screen (screen px into `out`), so the whole roof

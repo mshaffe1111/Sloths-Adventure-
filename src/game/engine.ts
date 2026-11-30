@@ -9261,7 +9261,9 @@ export class GameEngine {
       const was = st.at;
       skyWake(z.sky, st, { x: p.x, feet: p.y, still: p.grounded && Math.abs(p.vx) < 25 && !this.isGameOver }, this.gameTime, z.lights ?? [], this.glowWake, dt);
       if (was === undefined && st.at !== undefined) sound.playShrineUnlocked();
-      zoom = Math.min(zoom, skyZoom(st.at === undefined ? undefined : this.gameTime - st.at));
+      // (never pulled wider than the sky's own box: sideways, no ground past the tower shows)
+      const base = this.zoom / this.skyZ, cssW = this.camera.viewportWidth * this.zoom;
+      zoom = Math.min(zoom, Math.max(skyZoom(st.at === undefined ? undefined : this.gameTime - st.at), Math.min(1, cssW / (base * (z.sky.x1 - z.sky.x0)))));
     }
     if (zoom !== this.skyZ) {
       this.skyZ = zoom;

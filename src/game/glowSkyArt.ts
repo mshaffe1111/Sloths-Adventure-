@@ -22,23 +22,25 @@ function bake(sky: GlowSky): { c: HTMLCanvasElement; k: number } | null {
   const d = c.getContext('2d');
   if (!d) return null;
   const stars = skyStars(sky);
-  // (the halos first, then the points over them: two passes, each one path filled once)
-  d.fillStyle = 'rgba(150, 255, 200, 0.10)';
-  d.beginPath();
-  for (let i = 0; i < stars.length; i += 3) {
-    if (stars[i + 2] < 0.82) continue;
-    const x = (stars[i] - sky.x0) * k, y = (stars[i + 1] - sky.top) * k;
-    d.moveTo(x + 5, y);
-    d.arc(x, y, 5, 0, Math.PI * 2);
+  // (the halos first, then the points over them: each pass one path filled once; sizes in world px, times k)
+  for (const [min, R, a] of [[0.55, 16, 0.07], [0.55, 9, 0.12], [0.8, 26, 0.05]] as const) {
+    d.fillStyle = `rgba(150, 255, 205, ${a})`;
+    d.beginPath();
+    for (let i = 0; i < stars.length; i += 3) {
+      if (stars[i + 2] < min) continue;
+      const x = (stars[i] - sky.x0) * k, y = (stars[i + 1] - sky.top) * k, r = R * k * (0.7 + 0.6 * stars[i + 2]);
+      d.moveTo(x + r, y);
+      d.arc(x, y, r, 0, Math.PI * 2);
+    }
+    d.fill();
   }
-  d.fill();
-  const tones = ['rgba(170, 255, 215, 0.95)', 'rgba(120, 235, 200, 0.85)', 'rgba(215, 255, 170, 0.9)'];
+  const tones = ['rgba(200, 255, 230, 1)', 'rgba(150, 245, 215, 0.95)', 'rgba(225, 255, 190, 1)'];
   for (let t = 0; t < tones.length; t++) {
     d.fillStyle = tones[t];
     d.beginPath();
     for (let i = 0; i < stars.length; i += 3) {
       if (i / 3 % 3 !== t) continue;
-      const x = (stars[i] - sky.x0) * k, y = (stars[i + 1] - sky.top) * k, r = 0.6 + stars[i + 2] * 1.1;
+      const x = (stars[i] - sky.x0) * k, y = (stars[i + 1] - sky.top) * k, r = (2.2 + stars[i + 2] * 3.2) * k;
       d.moveTo(x + r, y);
       d.arc(x, y, r, 0, Math.PI * 2);
     }
