@@ -10,7 +10,7 @@ EVERY reference/ doc named below (except your own qa-reports folder) is read fro
 `git fetch origin ccr-44890de1-9ymp4v && git show origin/ccr-44890de1-9ymp4v:<path>`.
 READ FIRST (lean): reference/roles/README.md, reference/roles/CONTENT.md, reference/LAWS.md, reference/LESSONS.md (tail -40),
 reference/methods/gates.md (last sections: long runs 90-min timeouts, at most 2 at once), reference/methods/two-hour-level.md (R6),
-reference/BOTS.md (the tier bots and castBots: what each proves).
+reference/qa-reports/R-165.59/BOTS.md (the tier bots and castBots: what each proves).
 STEPS:
 1. A worktree at b64e880403e53e113d0cccb08dd5770f9929e800 (by hash; npm install --legacy-peer-deps). darkBots.test (whole file), then dark.test (whole file), as tracked
    background tasks (90-min timeouts, at most 2 long runs at once), each with its counts line; every red with its file:line and whether
