@@ -60,8 +60,18 @@ export function bandAt(b: MoonBand, t: number): { x: number; top: number; bottom
 
 /** is the point (x, y) inside the band at t? (the beam's own 'lit': zones.ts litRing reads it, one definition) */
 export function bandCovers(b: MoonBand, x: number, y: number, t: number): boolean {
-  const at = bandAt(b, t);
-  return Math.abs(x - at.x) <= b.half && y >= at.top && y <= at.bottom;
+  // bandAt's answer without its legs array or result object: litRing reads this every frame (PERFORMANCE-RULES §3.1, no allocations
+  // in the frame loop); moon.test proves the two agree on both kinds, rests and slides
+  const p = cyclePos(t, b.offset, bandPeriod(b));
+  if (b.kind === 'swing') {
+    const a = b.walls[0], z = b.walls[1], r = b.rest, s = b.slide;
+    const c = p < r ? a : p < r + s ? a + ((z - a) * (p - r)) / s : p < 2 * r + s || s === 0 ? z : z + ((a - z) * (p - 2 * r - s)) / s;
+    return Math.abs(x - c) <= b.half;
+  }
+  if (Math.abs(x - b.x) > b.half) return false;
+  const up = (b.from - b.to) / b.rise;
+  const top = p < b.rest || up === 0 ? b.from : b.from + ((b.to - b.from) * (p - b.rest)) / up;
+  return y >= top && y <= top + b.h;
 }
 
 /** the band's lit windows over the point (x, y), as [from, len) in its cycle's phase, joined across the period's end (a window that

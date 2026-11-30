@@ -158,3 +158,21 @@ test("moonlight is 'lit = seen' (R-165.529, ONE field): zones.ts litRing reads t
   assert.equal(litRing(rz, 1300, 2300 + LIT_MID - 1, 0, none, 'normal'), true, 'his middle just inside the foot: lit');
   assert.equal(litRing(rz, 1300, 2300 + LIT_MID + 1, 0, none, 'normal'), false, 'his middle just below the foot: dark');
 });
+
+test('bandCovers (read every frame by litRing) agrees with bandAt at every t, x and y on both kinds, rests and slides included; planted: a fast path that drifts, RED', () => {
+  const bands: MoonBand[] = [swing, { ...swing, offset: 2.5 }, { ...swing, slide: 0 }, rise, { ...rise, rest: 1.5, offset: 0.7 }];
+  let n = 0;
+  for (const b of bands) {
+    for (let t = -3; t <= 30; t += 0.137) {
+      for (let x = 850; x <= 1750; x += 23) {
+        for (let y = 1200; y <= 2400; y += 37) {
+          const at = bandAt(b, t);
+          const want = Math.abs(x - at.x) <= b.half && y >= at.top && y <= at.bottom;
+          assert.equal(bandCovers(b, x, y, t), want, `${b.kind} t ${t.toFixed(3)} x ${x} y ${y}`);
+          n++;
+        }
+      }
+    }
+  }
+  assert.ok(n > 100000, `${n} points`);
+});

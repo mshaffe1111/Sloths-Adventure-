@@ -10,6 +10,9 @@
    setting and returns true while a moon zone's band on that setting covers his middle (moon.ts bandCovers, the same test that opens the
    flowers); its callers pass it (engine.ts:4833 this.easy, firsttimer.ts:3960 who.setting, litSeen.test 'normal' on dark-only zones).
    Planted first: moon.test 'moonlight is lit = seen' RED (0/1) before, green after; moon.test + litSeen 15/15.
+   (c) bandCovers allocates nothing now (litRing reads it every frame; PERFORMANCE-RULES §3.1): it was bandAt's legs array + result
+   object per call. Same arithmetic as bandAt; moon.test 'bandCovers agrees with bandAt' over >100k points (swing, offset swing, slide 0,
+   rise, rest+offset rise); planted: a fast path drifting 1 px, RED 0/1, then green. moon.test + litSeen 16/16.
    3-4's codes (AUDIT-W3 codes-trim.txt:4) place no predator, so this is the shared rule only; 3-4's moon is NOT in a dark zone (no #dark
    on its pieces): its beam needs its own glow in the draw (below), the dark lights loop will not show it.
 3. THE DRAW (box 2's item 3, NOT started: cut from box c to keep every gate inside the box; law 'cut scope, never a check'):
