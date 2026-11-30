@@ -29,6 +29,7 @@ import type { SoundPost } from '../../castPlay.types.ts';
 import type { CreatureDef, SectionTemplate, WorldKit } from '../types.ts';
 import type { Enemy, LevelConfig, Platform } from '../../types.ts';
 import { W3_CAST } from './w3.ts';
+import { toyBase } from '../toyRowHarness.ts';
 import { draftRow } from './stageTable.ts';
 
 const DRAFT = '3-1';
@@ -97,8 +98,9 @@ const sectionOf = (row: Row): SectionTemplate => {
   };
 };
 const kitOf = (row: Row): WorldKit => {
-  // (World 3's real kit for the row: listed.ts KITS 'w3', through the row's draft)
-  const k = LISTED[stageOf(row)].kit();
+  // (the toys' OWN FROZEN ROW, toyRowHarness.ts toyBase/TOY_POOL (R-165.628's follow-up, the lead's ruling (a)): World 3's kit over 3-2's
+  //  draft pool as it stood on t-eng-w3 0060fbd26, by id, so a brick added to W3_LEVEL never moves a toy; played on the row's draft slot)
+  const k = toyBase();
   const ocelot: CreatureDef = { ...W3_OCELOT, threat: TOY_THREAT, ...(row === 'call' ? {} : { extra: { ...W3_OCELOT.extra, asleep: true } }) };
   return {
     ...k,

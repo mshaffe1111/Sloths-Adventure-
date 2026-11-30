@@ -1,0 +1,174 @@
+SPACED ocelot w3-fall-climb-dark ocelot 13999 placed 
+SPACED ocelot w3-shelves-dark ocelot 20455 placed 
+SPACED ocelot w3-prowl-climb-dark ocelot 24458 placed 
+SPACED ocelot w3-prowl-floor-dark ocelot 27557 placed 
+CUT ocelot 0 w3-fall-climb-dark ocelot 13999 kept
+CUT ocelot 1 w3-shelves-dark ocelot 20455 CUT
+CUT ocelot 2 w3-prowl-climb-dark ocelot 24458 kept
+CUT ocelot 3 w3-prowl-floor-dark ocelot 27557 CUT
+SPACED ocelot w3-fall-climb-dark ocelot 13999 placed 
+SPACED ocelot w3-shelves-dark ocelot 20455 placed 
+SPACED ocelot w3-prowl-climb-dark ocelot 24458 placed 
+SPACED ocelot w3-prowl-floor-dark ocelot 27557 placed 
+CUT ocelot 0 w3-fall-climb-dark ocelot 13999 kept
+CUT ocelot 1 w3-shelves-dark ocelot 20455 CUT
+CUT ocelot 2 w3-prowl-climb-dark ocelot 24458 kept
+CUT ocelot 3 w3-prowl-floor-dark ocelot 27557 CUT
+SPACED ocelot w3-fall-climb-hollow ocelot 13861 placed 
+SPACED ocelot w3-shelves-dark ocelot 20874 placed 
+SPACED ocelot w3-rise-climb-dark ocelot 25284 placed 
+SPACED ocelot w3-prowl-pair-dark ocelot1 28150 placed 
+SPACED ocelot w3-prowl-pair-dark ocelot2 28618 placed 
+CUT ocelot 0 w3-fall-climb-hollow ocelot 13861 kept
+CUT ocelot 1 w3-shelves-dark ocelot 20874 CUT
+CUT ocelot 2 w3-rise-climb-dark ocelot 25284 kept
+CUT ocelot 3 w3-prowl-pair-dark ocelot1 28150 CUT
+CUT ocelot 4 w3-prowl-pair-dark ocelot2 28618 kept
+SPACED ocelot w3-fall-climb-hollow ocelot 13861 placed 
+SPACED ocelot w3-shelves-dark ocelot 20874 placed 
+SPACED ocelot w3-rise-climb-dark ocelot 25284 placed 
+SPACED ocelot w3-prowl-pair-dark ocelot1 28150 placed 
+SPACED ocelot w3-prowl-pair-dark ocelot2 28618 placed 
+CUT ocelot 0 w3-fall-climb-hollow ocelot 13861 kept
+CUT ocelot 1 w3-shelves-dark ocelot 20874 CUT
+CUT ocelot 2 w3-rise-climb-dark ocelot 25284 kept
+CUT ocelot 3 w3-prowl-pair-dark ocelot1 28150 CUT
+CUT ocelot 4 w3-prowl-pair-dark ocelot2 28618 kept
+SPACED ocelot w3-fall-climb-hollow-dark ocelot 9956 placed 
+SPACED ocelot w3-shelves-dark ocelot 15816 placed 
+SPACED ocelot w3-prowl-climb-dark ocelot 19857 placed 
+SPACED ocelot w3-prowl-floor-dark ocelot 22779 placed 
+SPACED ocelot w3-prowl-pair-dark ocelot2 24498 placed 
+CUT ocelot 0 w3-fall-climb-hollow-dark ocelot 9956 kept
+CUT ocelot 1 w3-shelves-dark ocelot 15816 CUT
+CUT ocelot 2 w3-prowl-climb-dark ocelot 19857 kept
+CUT ocelot 3 w3-prowl-floor-dark ocelot 22779 CUT
+CUT ocelot 4 w3-prowl-pair-dark ocelot2 24498 kept
+SPACED ocelot w3-fall-climb-hollow-dark ocelot 9956 placed 
+SPACED ocelot w3-shelves-dark ocelot 15816 placed 
+SPACED ocelot w3-prowl-climb-dark ocelot 19857 placed 
+SPACED ocelot w3-prowl-floor-dark ocelot 22779 placed 
+SPACED ocelot w3-prowl-pair-dark ocelot2 24498 placed 
+CUT ocelot 0 w3-fall-climb-hollow-dark ocelot 9956 kept
+CUT ocelot 1 w3-shelves-dark ocelot 15816 CUT
+CUT ocelot 2 w3-prowl-climb-dark ocelot 19857 kept
+CUT ocelot 3 w3-prowl-floor-dark ocelot 22779 CUT
+CUT ocelot 4 w3-prowl-pair-dark ocelot2 24498 kept
+SPACED ocelot w3-rise-climb-dark ocelot 11020 placed 
+SPACED ocelot w3-shelves-dark ocelot 19689 placed 
+SPACED ocelot w3-prowl-climb-high-dark ocelot 24141 placed 
+SPACED ocelot w3-prowl-pair-dark ocelot1 27242 placed 
+SPACED ocelot w3-prowl-pair-dark ocelot2 27745 placed 
+CUT ocelot 0 w3-rise-climb-dark ocelot 11020 kept
+CUT ocelot 1 w3-shelves-dark ocelot 19689 CUT
+CUT ocelot 2 w3-prowl-climb-high-dark ocelot 24141 kept
+CUT ocelot 3 w3-prowl-pair-dark ocelot1 27242 CUT
+CUT ocelot 4 w3-prowl-pair-dark ocelot2 27745 kept
+SPACED ocelot w3-rise-climb-dark ocelot 11020 placed 
+SPACED ocelot w3-shelves-dark ocelot 19689 placed 
+SPACED ocelot w3-prowl-climb-high-dark ocelot 24141 placed 
+SPACED ocelot w3-prowl-pair-dark ocelot1 27242 placed 
+SPACED ocelot w3-prowl-pair-dark ocelot2 27745 placed 
+CUT ocelot 0 w3-rise-climb-dark ocelot 11020 kept
+CUT ocelot 1 w3-shelves-dark ocelot 19689 CUT
+CUT ocelot 2 w3-prowl-climb-high-dark ocelot 24141 kept
+CUT ocelot 3 w3-prowl-pair-dark ocelot1 27242 CUT
+CUT ocelot 4 w3-prowl-pair-dark ocelot2 27745 kept
+SPACED ocelot w3-fall-climb-hollow-dark ocelot 13443 placed 
+SPACED ocelot w3-shelves-dark ocelot 19632 placed 
+SPACED ocelot w3-prowl-climb-high-dark ocelot 24005 placed 
+SPACED ocelot w3-prowl-pair-dark ocelot1 27516 placed 
+SPACED ocelot w3-prowl-pair-dark ocelot2 28025 placed 
+CUT ocelot 0 w3-fall-climb-hollow-dark ocelot 13443 kept
+CUT ocelot 1 w3-shelves-dark ocelot 19632 CUT
+CUT ocelot 2 w3-prowl-climb-high-dark ocelot 24005 kept
+CUT ocelot 3 w3-prowl-pair-dark ocelot1 27516 CUT
+CUT ocelot 4 w3-prowl-pair-dark ocelot2 28025 kept
+SPACED ocelot w3-fall-climb-hollow-dark ocelot 13443 placed 
+SPACED ocelot w3-shelves-dark ocelot 19632 placed 
+SPACED ocelot w3-prowl-climb-high-dark ocelot 24005 placed 
+SPACED ocelot w3-prowl-pair-dark ocelot1 27516 placed 
+SPACED ocelot w3-prowl-pair-dark ocelot2 28025 placed 
+CUT ocelot 0 w3-fall-climb-hollow-dark ocelot 13443 kept
+CUT ocelot 1 w3-shelves-dark ocelot 19632 CUT
+CUT ocelot 2 w3-prowl-climb-high-dark ocelot 24005 kept
+CUT ocelot 3 w3-prowl-pair-dark ocelot1 27516 CUT
+CUT ocelot 4 w3-prowl-pair-dark ocelot2 28025 kept
+SPACED ocelot w3-fall-climb-dark ocelot 9799 placed 
+SPACED ocelot w3-shelves-dark ocelot 16168 placed 
+SPACED ocelot w3-prowl-climb-dark ocelot 20509 placed 
+SPACED ocelot w3-prowl-pair-dark ocelot1 23546 placed 
+SPACED ocelot w3-prowl-pair-dark ocelot2 24070 placed 
+CUT ocelot 0 w3-fall-climb-dark ocelot 9799 kept
+CUT ocelot 1 w3-shelves-dark ocelot 16168 CUT
+CUT ocelot 2 w3-prowl-climb-dark ocelot 20509 kept
+CUT ocelot 3 w3-prowl-pair-dark ocelot1 23546 CUT
+CUT ocelot 4 w3-prowl-pair-dark ocelot2 24070 kept
+SPACED ocelot w3-fall-climb-dark ocelot 9799 placed 
+SPACED ocelot w3-shelves-dark ocelot 16168 placed 
+SPACED ocelot w3-prowl-climb-dark ocelot 20509 placed 
+SPACED ocelot w3-prowl-pair-dark ocelot1 23546 placed 
+SPACED ocelot w3-prowl-pair-dark ocelot2 24070 placed 
+CUT ocelot 0 w3-fall-climb-dark ocelot 9799 kept
+CUT ocelot 1 w3-shelves-dark ocelot 16168 CUT
+CUT ocelot 2 w3-prowl-climb-dark ocelot 20509 kept
+CUT ocelot 3 w3-prowl-pair-dark ocelot1 23546 CUT
+CUT ocelot 4 w3-prowl-pair-dark ocelot2 24070 kept
+SPACED ocelot w3-prowl-climb-dark ocelot 11605 placed 
+SPACED ocelot w3-shelves-dark ocelot 17981 placed 
+SPACED ocelot w3-rise-climb-dark ocelot 22417 placed 
+SPACED ocelot w3-prowl-pair-dark ocelot1 25604 placed 
+SPACED ocelot w3-prowl-pair-dark ocelot2 26126 placed 
+CUT ocelot 0 w3-prowl-climb-dark ocelot 11605 kept
+CUT ocelot 1 w3-shelves-dark ocelot 17981 CUT
+CUT ocelot 2 w3-rise-climb-dark ocelot 22417 kept
+CUT ocelot 3 w3-prowl-pair-dark ocelot1 25604 CUT
+CUT ocelot 4 w3-prowl-pair-dark ocelot2 26126 kept
+SPACED ocelot w3-prowl-climb-dark ocelot 11605 placed 
+SPACED ocelot w3-shelves-dark ocelot 17981 placed 
+SPACED ocelot w3-rise-climb-dark ocelot 22417 placed 
+SPACED ocelot w3-prowl-pair-dark ocelot1 25604 placed 
+SPACED ocelot w3-prowl-pair-dark ocelot2 26126 placed 
+CUT ocelot 0 w3-prowl-climb-dark ocelot 11605 kept
+CUT ocelot 1 w3-shelves-dark ocelot 17981 CUT
+CUT ocelot 2 w3-rise-climb-dark ocelot 22417 kept
+CUT ocelot 3 w3-prowl-pair-dark ocelot1 25604 CUT
+CUT ocelot 4 w3-prowl-pair-dark ocelot2 26126 kept
+SPACED ocelot w3-fall-climb-dark ocelot 13999 placed 
+SPACED ocelot w3-shelves-dark ocelot 20455 placed 
+SPACED ocelot w3-prowl-climb-dark ocelot 24458 placed 
+SPACED ocelot w3-prowl-floor-dark ocelot 27557 placed 
+CUT ocelot 0 w3-fall-climb-dark ocelot 13999 kept
+CUT ocelot 1 w3-shelves-dark ocelot 20455 CUT
+CUT ocelot 2 w3-prowl-climb-dark ocelot 24458 kept
+CUT ocelot 3 w3-prowl-floor-dark ocelot 27557 CUT
+head seed 3 easy: laid 8 of 1
+  lv-arrive                  A                        x 640 
+  w3-rise-climb-over-dark    Tc1<                     x 1129 
+  w3-rise-climb-dark         Tc1<                     x 2737 
+  w1-stump-descent           Pg1>                     x 4200 
+  w1-stump-stones            Pg1>                     x 6714 
+  w1-low-boughs              Pf1<                     x 10134 
+  w3-fall-climb-dark         Xc1&<:&ocelot*1          x 13403 ocelot@13999
+  w3-fall-climb-hollow       Xc1&<:&ocelot*1          x 14871 
+  lv-rest                    R                        x 16319 
+  lv-rest                    R                        x 16645 
+  lv-rest                    R                        x 17055 
+  lv-rest                    R                        x 17396 
+  w3-prowl-pair-dark         Pg1<                     x 17890 
+  w3-shelves-dark            Wf1&>:&ocelot*1          x 19746 topup@20524
+  w3-shelves                 Wf1&>:&ocelot*1          x 21290 
+  lv-rest                    R                        x 22820 
+  lv-rest                    R                        x 23193 
+  lv-rest                    R                        x 23554 
+  w3-prowl-climb-dark        Pc1&<:&ocelot*1          x 23964 ocelot@24458
+  w3-rise-climb-over-dark    Pc1&<:&ocelot*1          x 25356 
+  w3-prowl-floor-dark        Cg1&>:&ocelot*2          x 26997 topup@27615
+  w3-prowl-pair-dark         Cg1&>:&ocelot*2          x 28323 topup@29502
+  lv-rest                    R                        x 30067 
+  lv-rest                    R                        x 30486 
+  lv-rest                    R                        x 30838 
+  lv-rest                    R                        x 31159 
+  w1-log-chain               Sf1&<:&ocelot*3          x 31659 topup@33504 topup@32976
+  w1-canopy-rungs-level      Sf1&<:&ocelot*3          x 34573 topup@35343
+  lv-exit                    E                        x 37630 

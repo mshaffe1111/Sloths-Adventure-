@@ -18,6 +18,7 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { ProtoExtras } from '../protoStage.ts';
 import type { NodeAsks } from './nodeAsks.ts';
 import type { Zone } from '../zones.ts';
+import type { WorldVerdict } from './worldVerdicts.ts';
 import type { ClockDef } from '../stageKit.types.ts';
 import type { Collectible, Enemy, EnemyType, LevelConfig, ObjectiveType, Platform, Vine } from '../types.ts';
 import type { Rng } from './variety.ts';
@@ -134,6 +135,9 @@ export interface WorldManifest {
    *  world's pit rules, never a world number): today only World 1's, 'w1Pits' (w1Pits.ts paints a soft pit's floor, a marked fall as a
    *  drop and a hollow's hurt floor as the thorn bed, hurtFloor.art 'w1-thorn'). Absent, nothing paints a pit floor */
   pitPainter?: 'w1Pits';
+  /** the world's own judges (R-165.537, worldVerdicts.ts WORLD_VERDICTS): every judge named here runs on every roll, on its own setting,
+   *  into gen2.errors (World 3: its dark brick's and its moon's). Absent, the world has none of its own */
+  verdicts?: readonly WorldVerdict[];
   /**
    * World 1's floor families (the planner's floor road, engine-floorroad 4fd9e992; the designer's floor ruling, WORLD-RULEBOOK 9a22b846):
    * each roll draws a hop family by weight. A hop roll (h >= `hopRoll`) keeps every soft pit's floor `shallow` under its lips and leans
@@ -517,7 +521,13 @@ export type SectionZone =
   /** (`span`: the patch's share of its piece, [from, to] in 0..1 along it; none, the whole piece. A patch on part of a floor lets an
    *  animal stand on the rest and walk its round onto the patch: 3-3's lure, predators/lure.ts) */
   | { kind: 'spore'; on: string; period?: number; warn?: number; active?: number; span?: [number, number] }
-  | { kind: 'wind'; on: string; dir?: 1 | -1; idle?: Range; active?: number; force?: number };
+  | { kind: 'wind'; on: string; dir?: 1 | -1; idle?: Range; active?: number; force?: number }
+  /** World 3's moon (3-4, ENG-MOON; moon.ts): `n` MOONFLOWER steps laid by the moon itself over the far end of the stone `on` (its own
+   *  storey's stone, so a closing flower drops him onto it), each `w` wide, `step` px on from the last and `rise` px up, exactly (no
+   *  tempo: 3-4.md's stair is flown at 100 on 120). The beam opens them: `rest` it rests on them (the teach: open and staying open),
+   *  `swing` it swings to the far wall `far` px across (+ right, mirrored with the section) and back, `rise` its band climbs the wall
+   *  over them. Its numbers are moon.ts MOON's, per setting */
+  | { kind: 'moon'; on: string; n: number; rise: number; step: number; w: number; band: 'rest' | 'swing' | 'rise'; far?: number };
 
 /** a tide zone's defaults (zones.ts tideRecipes): a long low spell, a rise you can see coming, high water */
 export const TIDE = { low: [5.6, 7.0], warn: 1.8, active: 2.2, force: 190 } as const;
