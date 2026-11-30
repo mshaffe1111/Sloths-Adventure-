@@ -876,8 +876,8 @@ test("a dark stop's light that has WOKEN is waited for, never given up: the chil
 }));
 
 /** the plant's live case, BY ITS SHAPE (R-165.637, ENG-BOTS31-b; D151): with the better down-tower bots (t-eng-bots31) the planted child
- *  on Easy no longer stops at roll 23's rim the way he did (he passes it lit; no child Easy roll 1-40 of the toy, cap 400, gives up any
- *  stop planted: the shape is gone from the rolls, not the skill). The shape hand-built in lipToy's way: on the draft's own engine his
+ *  on Easy no longer stops at roll 23's rim the way he did (he passes it lit; planted, no child Easy roll 1-40 of the toy gives up any
+ *  stop: 37 rolls to the shrine at cap 400, rolls 21, 22, 27 at cap 130; the shape is gone from the rolls, not the skill). The shape hand-built in lipToy's way: on the draft's own engine his
  *  ground and his dark are set aside for the toy's (a floor, its right end a dark rim over a landing his height below and past it; the
  *  rim's light sleeps, an id no stage light has). He stands a body's height in from the rim facing it, his stop is taken there; the
  *  light WAKES inside the give-up's window but is lit his lead after it (R-165.601's case: woke 2.1-2.3 s in, lit ~4.3 s in, given up
