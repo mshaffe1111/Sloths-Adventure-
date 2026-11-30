@@ -1624,8 +1624,11 @@ interface GroundChunks {
   epoch: Map<string, number>;
   /** the screen scale each square was painted at (R-165.650: a zooming camera keeps its squares, drawn scaled until painted again) */
   at: Map<string, number>;
-  /** the scale the last frame was drawn at: squares of another scale are painted again only once the zoom holds */
+  /** the view height (depthView, rounded) each square's darkening was laid out for: it follows the zoom as the scale does */
+  dv: Map<string, number>;
+  /** the scale and view height the last frame was drawn at: squares of another are painted again only once the zoom holds */
   last: number;
+  lastDv: number;
 }
 let chunks: GroundChunks | null = null;
 
@@ -1675,16 +1678,19 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
   if (Math.abs(m.b) > 1e-6 || Math.abs(m.c) > 1e-6 || !(m.a > 0) || Math.abs(m.a - m.d) > 1e-6) return false;
   const scale = m.a;
   // (a sheet that arrived since is not in the key: those squares are painted again a few a frame, the old ones drawn meanwhile, sheetsSince.
-  // Nor is the scale (R-165.650): an eased zoom changed it every frame, every square was thrown away and the whole ground drawn live, 3-1's
-  // sky pull at 23.8 gradients a frame; each square keeps the scale it was painted at and is drawn scaled until the zoom holds)
-  const key = `${kitWorld}|${groundLook ?? ''}|${Math.round(depthView)}|${bankSig(banks)}`;
+  // Nor are the scale and the view height (R-165.650): an eased zoom changed both every frame, every square was thrown away and the whole
+  // ground drawn live, 3-1's sky pull at 23.8 gradients a frame; each square keeps what it was painted at and is drawn scaled until the
+  // zoom holds, then painted again within the budget)
+  const dvNow = Math.round(depthView);
+  const key = `${kitWorld}|${groundLook ?? ''}|${bankSig(banks)}`;
   if (!chunks || chunks.key !== key || chunks.plats !== platforms) {
     releaseGroundChunks();
-    chunks = { key, plats: platforms, tiles: new Map(), order: [], epoch: new Map(), at: new Map(), last: scale };
+    chunks = { key, plats: platforms, tiles: new Map(), order: [], epoch: new Map(), at: new Map(), dv: new Map(), last: scale, lastDv: dvNow };
   }
   const c = chunks;
-  const held = Math.abs(scale - c.last) <= 1e-4 * scale;
+  const held = Math.abs(scale - c.last) <= 1e-4 * scale && dvNow === c.lastDv;
   c.last = scale;
+  c.lastDv = dvNow;
   const cx0 = Math.floor(view.x0 / CHUNK), cx1 = Math.floor(view.x1 / CHUNK);
   const cy0 = Math.floor(view.y0 / CHUNK), cy1 = Math.floor(view.y1 / CHUNK);
   let budget = CHUNK_BUDGET;
@@ -1696,7 +1702,7 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       // (a square the phone took back is painted again)
       if (c.tiles.has(k) && !canvasLost(c.tiles.get(k), 'ground square')) {
         // (an empty square, where no ground reaches, takes no sheet and has no scale)
-        if (c.tiles.get(k) && (c.epoch.get(k) !== sheetEpoch.n || (held && c.at.get(k) !== scale))) stale.push(k);
+        if (c.tiles.get(k) && (c.epoch.get(k) !== sheetEpoch.n || (held && (c.at.get(k) !== scale || c.dv.get(k) !== dvNow)))) stale.push(k);
         continue;
       }
       if (budget-- <= 0) {
@@ -1707,8 +1713,9 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       c.tiles.set(k, paintTile(platforms, banks, cx, cy, scale));
       c.epoch.set(k, sheetEpoch.n);
       c.at.set(k, scale);
+      c.dv.set(k, dvNow);
     }
-  sheetsSince(c, stale, budget, (cx, cy) => paintTile(platforms, banks, cx, cy, scale), scale);
+  sheetsSince(c, stale, budget, (cx, cy) => (c.dv.set(cx + ',' + cy, dvNow), paintTile(platforms, banks, cx, cy, scale)), scale);
   // (the oldest squares out of view go once too many are kept)
   const side = Math.ceil((CHUNK + 2 * CHUNK_PAD) * scale);
   const keep = Math.max(8, Math.floor(CHUNK_BYTES / (side * side * 4)));
@@ -1728,6 +1735,7 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
     c.tiles.delete(k);
     c.epoch.delete(k);
     c.at.delete(k);
+    c.dv.delete(k);
     c.order.splice(i, 1);
   }
   // (a square never painted yet: only those squares are drawn live this frame, clipped to them; a square with a tile at any scale is never

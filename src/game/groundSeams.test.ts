@@ -335,7 +335,7 @@ test('every ground lip, in every world, is sampled clear of the soil row packed 
 test('a zooming camera keeps the painted ground: across a scale change no square with an older tile is drawn by the code painter, and the squares are painted again at the new scale once the zoom holds (R-165.650)', async () => {
   const { recs, sheets, ctx2d, restore } = stubArt();
   try {
-    const { drawProtoScene, protoArtReady, setKitWorld } = await import('./protoArt.ts');
+    const { drawProtoScene, protoArtReady, setKitWorld, setDepthView } = await import('./protoArt.ts');
     const { warmGround } = await import('./groundPaint.ts');
     setKitWorld(1);
     warmGround(1);
@@ -349,7 +349,11 @@ test('a zooming camera keeps the painted ground: across a scale change no square
     const fill = GROUND_FRAMES[1].fills;
     const soil = (r: Rec) => sheets.includes(r.src as object) && r.a.length === 8 && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h);
     const square = (r: Rec) => r.into === 'main' && typeof r.src === 'object' && r.src !== null && 'getContext' in (r.src as object);
-    const at = (s: number) => main.setTransform(s, 0, 0, s, -20480 * s, -1280 * s);
+    // (as the engine draws: the view's height in world units, the soil's darkening laid out for it, follows the zoom: engine.ts setDepthView)
+    const at = (s: number) => {
+      main.setTransform(s, 0, 0, s, -20480 * s, -1280 * s);
+      setDepthView(1080 / s);
+    };
     at(2);
     for (let i = 0; i < 6; i++) drawProtoScene(main, plats, [], [], 0, view, st);
     recs.length = 0;
