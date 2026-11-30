@@ -20,5 +20,16 @@
   ],
   "take": "flatM-s23.webp",
   "units": 192.0
+ },
+ "capW": {
+  "file": "capW.png",
+  "cpu": 2.5,
+  "walk": [
+   40,
+   27,
+   634
+  ],
+  "take": "flatW-s37.webp",
+  "units": 243.0
  }
 }
