@@ -15,7 +15,8 @@ import { soundSocket } from './soundLay.ts';
 import { lureSocket } from './lureLay.ts';
 import type { CreatureDef, SectionTemplate, WorldKit } from './types.ts';
 import type { Enemy, LevelConfig, Platform } from '../types.ts';
-import { W3_CAST } from './worlds/w3.ts';
+import { W3_CAST, w3World } from './worlds/w3.ts';
+import { toyBase } from './toyRowHarness.ts';
 
 export const DRAFT = '3-2';
 if (readied !== DRAFT) readyDraft(DRAFT);
@@ -39,9 +40,10 @@ export const section: SectionTemplate = {
   zones: [{ kind: 'spore', on: 'floor', ...PATCH, span: [0.1, 0.4] }],
   entry: { piece: 'floor', kind: 'ground' }, exit: { piece: 'floor', kind: 'ground' }, exitDy: 0,
 };
-/** the toy's kit on a World 3 draft row (default the toy's own, DRAFT; another row must be readied first, tools/engine/draft.ts) */
-export const kitOf = (row: string = DRAFT): WorldKit => {
-  const k = LISTED[row].kit();
+export { TOY_POOL, toyBase } from './toyRowHarness.ts';
+/** the toy's kit: the frozen row (toyBase) with the toy section added (`row` is kept for callers; the pool never reads the row's kit) */
+export const kitOf = (_row: string = DRAFT, world: () => WorldKit = w3World): WorldKit => {
+  const k = toyBase(world);
   const ocelot: CreatureDef = { ...W3_OCELOT, threat: TOY_THREAT };
   return {
     ...k,
