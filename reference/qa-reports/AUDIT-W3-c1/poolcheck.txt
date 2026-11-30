@@ -1,0 +1,4 @@
+pools: w3.ts:kitLib32(16), w3.ts:w3World(16)
+COUNTS: 16 exported templates in 2 files, 16 in a pool, 0 in none
+pools: w3.ts:kitLib31(30), w3.ts:w3World(17)
+COUNTS: 31 exported templates in 11 files, 31 in a pool, 0 in none

@@ -1,0 +1,151 @@
+diff --git a/src/game/gen2/listed.ts b/src/game/gen2/listed.ts
+index 0b06e5969..6fe161112 100644
+--- a/src/game/gen2/listed.ts
++++ b/src/game/gen2/listed.ts
+@@ -20,6 +20,7 @@ import { finish23, kitLib23 } from './worlds/w2Arc23.ts';
+ import { kitLib24 } from './worlds/w2Arc24.ts';
+ import { kitLib25 } from './worlds/w2Arc25.ts';
+ import { kitLib32, w3World } from './worlds/w3.ts';
++import { kitAud } from './worlds/w3Aud.ts';
+ import type { Difficulty } from '../difficulty.ts';
+ import { JUDGED } from './reach.ts';
+ import type { WorldKit } from './types.ts';
+@@ -42,7 +43,7 @@ export interface ListedStage {
+ }
+ 
+ /** the world kits a row names (worlds/stageTable.ts `kit`); 'w1-12' is World 1's with 1-2's manifest-wide rows over it (w1Arc12.ts) */
+-const KITS: Record<string, () => WorldKit> = { w1: w1World, 'w1-12': () => kitLib12(), 'w1-14': kitLib14, 'w1-15': kitLib15, 'w1-16': kitLib16, 'w1-17': kitLib17, 'w1-18': kitLib18, 'w1-19': kitLib19, w2: w2World, 'w2-21': kitLib21, 'w2-22': kitLib22, 'w2-23': kitLib23, 'w2-24': kitLib24, 'w2-25': kitLib25, w3: w3World, 'w3-32': kitLib32 };
++const KITS: Record<string, () => WorldKit> = { w1: w1World, 'w1-12': () => kitLib12(), 'w1-14': kitLib14, 'w1-15': kitLib15, 'w1-16': kitLib16, 'w1-17': kitLib17, 'w1-18': kitLib18, 'w1-19': kitLib19, w2: w2World, 'w2-21': kitLib21, 'w2-22': kitLib22, 'w2-23': kitLib23, 'w2-24': kitLib24, 'w2-25': kitLib25, w3: w3World, 'w3-32': kitLib32, 'w3-33': () => kitAud('3-3'), 'w3-34': () => kitAud('3-4'), 'w3-35': () => kitAud('3-5') };
+ /** each kit's world finish (by kit name; every World 1 kit runs World 1's). A row's world finish, World 1's when it names none (a test's fixture) */
+ type WorldFinish = NonNullable<ListedStage['world']>;
+ const W1: WorldFinish = (st, squirrels) => w1Finish(st as never, squirrels) as typeof st;
+@@ -50,7 +51,7 @@ const W2: WorldFinish = (st, _squirrels, difficulty) => w2Finish(st as never, di
+ export const worldFinish = (row: Pick<ListedStage, 'world'>): WorldFinish => row.world ?? W1;
+ /** World 3's finish: none yet (its dark, glowworms and spores come with their own pieces, ENG-DARK, ENG-SPORE); never World 1's */
+ const W3: WorldFinish = (st) => st;
+-const WORLD: Record<string, WorldFinish> = { w1: W1, 'w1-12': W1, 'w1-14': W1, 'w1-15': W1, 'w1-16': W1, 'w1-17': W1, 'w1-18': W1, 'w1-19': W1, w2: W2, 'w2-21': W2, 'w2-22': W2, 'w2-23': W2, 'w2-24': W2, 'w2-25': W2, w3: W3, 'w3-32': W3 };
++const WORLD: Record<string, WorldFinish> = { w1: W1, 'w1-12': W1, 'w1-14': W1, 'w1-15': W1, 'w1-16': W1, 'w1-17': W1, 'w1-18': W1, 'w1-19': W1, w2: W2, 'w2-21': W2, 'w2-22': W2, 'w2-23': W2, 'w2-24': W2, 'w2-25': W2, w3: W3, 'w3-32': W3, 'w3-33': W3, 'w3-34': W3, 'w3-35': W3 };
+ /** the kits' own finishes, run after the world's (by kit name) */
+ const FINISH: Record<string, ListedStage['finish']> = { 'w1-14': finish14 as ListedStage['finish'], 'w1-16': finish16 as ListedStage['finish'], 'w1-17': finish17 as ListedStage['finish'], 'w1-18': finish18 as ListedStage['finish'], 'w1-19': finish19 as ListedStage['finish'], 'w2-21': finish21 as ListedStage['finish'], 'w2-23': finish23 as ListedStage['finish'] };
+ 
+diff --git a/src/game/gen2/worlds/stageTable.ts b/src/game/gen2/worlds/stageTable.ts
+index 39ba8a435..7e3d83300 100644
+--- a/src/game/gen2/worlds/stageTable.ts
++++ b/src/game/gen2/worlds/stageTable.ts
+@@ -17,7 +17,7 @@ import { FIRST_RUN_11 } from '../firstRun11.ts';
+ export interface StageRow {
+   /** the world kit the stage is rolled from, by name (listed.ts KITS): a world's own, or a world's kit with one stage's rows over it
+    *  where they are manifest-wide (1-2's corridor room, thorn row and lessons: w1Arc12.ts kitLib12) */
+-  kit: 'w1' | 'w1-12' | 'w1-14' | 'w1-15' | 'w1-16' | 'w1-17' | 'w1-18' | 'w1-19' | 'w2' | 'w2-21' | 'w2-22' | 'w2-23' | 'w2-24' | 'w2-25' | 'w3' | 'w3-32';
++  kit: 'w1' | 'w1-12' | 'w1-14' | 'w1-15' | 'w1-16' | 'w1-17' | 'w1-18' | 'w1-19' | 'w2' | 'w2-21' | 'w2-22' | 'w2-23' | 'w2-24' | 'w2-25' | 'w3' | 'w3-32' | 'w3-33' | 'w3-34' | 'w3-35';
+   /** its finish dresses squirrels (a roll where too few find a spot is never listed) */
+   squirrels?: true;
+   /** it has a fixed first run, held to its lock */
+@@ -99,6 +99,9 @@ export const DRAFT_TABLE: Readonly<Record<string, DraftRow>> = {
+   //  lists it). Its kit 'w3-32' (w3.ts kitLib32) carries 3-2.md's node string, brief and length by count, so every roll of the draft
+   //  lays that string (gen2.codeString; level.md rule 23, KIT-W3b box 4)
+   '3-2': { kit: 'w3-32' },
++  '3-3': { kit: 'w3-33' },
++  '3-4': { kit: 'w3-34', travel: 'up' },
++  '3-5': { kit: 'w3-35', travel: 'down' },
+ };
+ 
+ /** a stage's draft row; undefined when it has none */
+diff --git a/src/game/gen2/worlds/w3Aud.ts b/src/game/gen2/worlds/w3Aud.ts
+new file mode 100644
+index 000000000..a65ce5f5a
+--- /dev/null
++++ b/src/game/gen2/worlds/w3Aud.ts
+@@ -0,0 +1,17 @@
++// AUDIT-W3-c1 SCRATCH ONLY (never lands): 3-3, 3-4, 3-5's rows carrying AUDIT-W3 codes-trim.txt (the builders' starting codes,
++// lead-ruled 11-26), the way kitLib32 carries 3-2's. Brief: quiet ends, the level's trend, no forks, the string's own deal exactly.
++import { TYPE_OF_LETTER } from '../nodeAsks.ts';
++import { parseCode } from '../nodeCode.ts';
++import type { Archetype, ContentType, GraphBrief, WorldKit } from '../types.ts';
++import { w3World } from './w3.ts';
++export const AUD_CODES: Record<string, { code: string; trend: GraphBrief['trend']; arch: Archetype }> = {
++  '3-3': { arch: 'purge', trend: 'level', code: 'A Tl1&<:#spore@puff:&ocelot*1 Pf1> Pg1&<:#spore@puff:&ocelot*1 Xl1&>:#spore@puff:&ocelot*2 R Pc1^< Wg1&>:#spore@puff:&ocelot*1 R Pf1< Cg1&>:#spore@puff:&ocelot*2 R Sl1&<:#spore@puff:&ocelot*3 E' },
++  '3-4': { arch: 'ascent', trend: 'up', code: 'A Pc1^< Tp1^<:#soft@moon Pf1^< Xc1^>:#soft@moon R Pf1< Wp1^>:#soft@moon R Pb1^< Cf1^>:#soft@moon R Sp1^<:#soft@moon E' },
++  '3-5': { arch: 'stealth', trend: 'down', code: 'A Tg1<:#vine Pf1>:#vine Pg1<:#vine Xb1>:#vine R Pc1_< Wf1>:#vine R Pg1< Cb1>:#vine R Sf1<:#vine E' },
++};
++export function kitAud(stage: string): WorldKit {
++  const a = AUD_CODES[stage], k = w3World(), M = k.manifest, deal: Partial<Record<ContentType, number>> = {};
++  for (const t of parseCode(a.code)) { const ty = t.content ? TYPE_OF_LETTER[t.content] : undefined; if (ty) deal[ty] = (deal[ty] ?? 0) + 1; }
++  const brief: GraphBrief = { ends: 'quiet', trend: a.trend, branching: 'none', deal, dealExact: true };
++  return { ...k, manifest: { ...M, graphs: { chunkSeconds: 60, list: [{ id: `aud-${stage}`, archetype: a.arch, code: a.code }], briefs: { [stage]: brief } } } };
++}
+diff --git a/tools/audit/poolcheck.mts b/tools/audit/poolcheck.mts
+new file mode 100644
+index 000000000..6134913ec
+--- /dev/null
++++ b/tools/audit/poolcheck.mts
+@@ -0,0 +1,20 @@
++// AUDIT-W3-c1 check (b): every exported SectionTemplate in src/game/gen2/worlds/w3*.ts is in some World 3 pool (w3Manifest + every w3 kitLib)
++import { readdirSync } from 'node:fs';
++const root = process.argv[2];
++const dir = `${root}/src/game/gen2/worlds`;
++const files = readdirSync(dir).filter((f) => /^w3.*\.ts$/.test(f) && !f.endsWith('.test.ts'));
++const pools = new Map<string, Set<string>>();
++const tmpl: { file: string; name: string; id: string }[] = [];
++const isT = (v: any) => v && typeof v === 'object' && typeof v.id === 'string' && Array.isArray(v.pieces) && v.entry;
++for (const f of files) {
++  const m: any = await import(`${dir}/${f}`);
++  for (const [k, v] of Object.entries(m)) { if (isT(v)) tmpl.push({ file: f, name: k, id: (v as any).id }); else if (Array.isArray(v)) (v as any[]).forEach((x, i) => { if (isT(x)) tmpl.push({ file: f, name: `${k}[${i}]`, id: x.id }); }); }
++  for (const [k, v] of Object.entries(m)) if (typeof v === 'function' && /^kitLib|^w3World$/.test(k)) {
++    try { const kit = (v as any)(); pools.set(`${f}:${k}`, new Set(kit.manifest.sections.map((s: any) => s.id))); } catch (e) { console.log(`kit ${k} threw ${(e as Error).message}`); }
++  }
++}
++console.log(`pools: ${[...pools].map(([k, s]) => `${k}(${s.size})`).join(', ')}`);
++const seen = new Set<string>(); const uniq = tmpl.filter((t) => !seen.has(t.id) && seen.add(t.id)); tmpl.length = 0; tmpl.push(...uniq);
++let miss = 0;
++for (const t of tmpl) { const inP = [...pools].filter(([, s]) => s.has(t.id)).map(([k]) => k.split(':')[1]); if (!inP.length) { miss++; console.log(`NO POOL: ${t.file} ${t.name} (id '${t.id}')`); } }
++console.log(`COUNTS: ${tmpl.length} exported templates in ${files.length} files, ${tmpl.length - miss} in a pool, ${miss} in none`);
+diff --git a/tools/audit/r1n.mts b/tools/audit/r1n.mts
+new file mode 100644
+index 000000000..8cd7ec976
+--- /dev/null
++++ b/tools/audit/r1n.mts
+@@ -0,0 +1,43 @@
++// KIT-W3b box 4 (copied from KIT-W3a's probe/r1n.mts, its STAGE_31 -> STAGE_32): R1 on the REAL row ONLY (level.md rule 23): libstage buildStage('3-1') under GEN2_DRAFT=3-1, the draft row's own kit
++// ('w3-32', w3.ts kitLib32), its asked string read from that kit (ARC_32), never a probe list. Per roll: gen2.errors and levelCheck's
++// validateStage errors (not only throws: box m's proposed rule), each beat asked vs laid, and the reds counted by kind: FLAGS
++// (towerFlagBreaches' 'flag' words, the engine lane ENG-FLAG) apart from every other refusal. Usage: SEEDS=1,..,8 npx tsx <this>
++import { validateStage } from '../../src/game/levelCheck.ts';
++import '../../src/game/headlessDom.ts';
++import { readied, readyDraft } from '../../tools/engine/draft.ts';
++import { buildStage } from '../../tools/engine/libstage.ts';
++import { LISTED } from '../../src/game/gen2/listed.ts';
++import { draftRow } from '../../src/game/gen2/worlds/stageTable.ts';
++const DRAFT = process.env.AUD_STAGE!;
++if (readied !== DRAFT) readyDraft(DRAFT);
++const row = draftRow(DRAFT)!, kit = LISTED[DRAFT].kit();
++const g = kit.manifest.graphs?.list ?? [];
++const CODE = g[0]?.code ?? '';
++console.log(`R1n: the REAL row, DRAFT_TABLE '${DRAFT}' kit '${row.kit}' travel '${row.travel}'; its graphs: ${g.map((x) => x.id + '=' + x.code).join(' | ') || 'NONE'}`);
++const asked = CODE.split(' ').filter(Boolean);
++const tok = (t = '') => { const m = /^([A-Z])([a-z]?)([12]?)/.exec(t); return m ? { j: m[1], c: m[2], n: m[3] } : { j: '', c: '', n: '' }; };
++const same = (a: string, b?: string) => { const x = tok(a), y = tok(b); return x.j === y.j && (!x.c || x.c === y.c) && (!x.n || x.n === y.n); };
++let rolls = 0, clean = 0, flagOnly = 0, other = 0, thrown = 0, allBeats = 0;
++const kinds = new Map<string, number>();
++/** each refusal's FAMILY (one count a roll, the lead's table): the error with its numbers and node ids blanked */
++const fam = (e: string) => (/flag/i.test(e) ? 'FLAGS' : e.replace(/^levelCheck: /, 'levelCheck: ').replace(/slot \d+/, 'slot #').replace(/\bn\d+\b/g, 'n#').replace(/"[^"]*"/g, '"T"').replace(/\d+/g, '#')).slice(0, 110);
++const perRoll = new Map<string, number>();
++for (const seed of (process.env.SEEDS ?? '1,2,3,4,5,6,7,8').split(',').map(Number)) for (const d of ['normal', 'easy'] as const) {
++  rolls++;
++  let st: any;
++  try { st = buildStage(DRAFT, seed, d); } catch (e) { thrown++; console.log(`R1n ${d} ${seed}: THREW ${(e as Error).message.slice(0, 300)}`); continue; }
++  const errs: string[] = [...(st.gen2.errors ?? [])];
++  for (const e of validateStage(st).errors) if (!errs.includes(e)) errs.push(`levelCheck: ${e}`);
++  const laid = String(st.gen2.codeString ?? '').split(' ').filter(Boolean);
++  const miss = asked.map((t, i) => (same(t, laid[i]) ? '' : `n${i} ${t}->${laid[i] ?? '-'}`)).filter(Boolean);
++  if (!miss.length && laid.length === asked.length) allBeats++;
++  const flags = errs.filter((e) => /flag/i.test(e)), rest = errs.filter((e) => !/flag/i.test(e));
++  for (const e of rest) { const key = e.replace(/[0-9]+(\.[0-9]+)?/g, '#').slice(0, 90); kinds.set(key, (kinds.get(key) ?? 0) + 1); }
++  for (const f of new Set(errs.map(fam))) perRoll.set(f, (perRoll.get(f) ?? 0) + 1);
++  if (!errs.length) clean++; else if (!rest.length) flagOnly++; else other++;
++  console.log(`R1n ${d} ${seed}: ${errs.length ? (rest.length ? 'REFUSED(other)' : 'REFUSED(flags only)') : 'clean'} beats ${asked.length - miss.length}/${asked.length}${miss.length ? ' [' + miss.join('; ') + ']' : ''} codeErrors ${(st.gen2.codeErrors ?? []).length} flags ${flags.length} other ${rest.length}\n    laid=${st.gen2.codeString}${errs.length ? '\n    ' + errs.slice(0, 5).map((e) => e.slice(0, 260)).join('\n    ') : ''}`);
++}
++console.log(`R1n COUNTS: ${rolls} rolls on the real row: ${clean} clean, ${flagOnly} refused on FLAGS ONLY, ${other} refused on something else, ${thrown} threw; ${allBeats}/${rolls} lay every asked beat`);
++console.log(`R1n FAMILIES (rolls of ${rolls} carrying each):`);
++for (const [k, n] of [...perRoll].sort((a, b) => b[1] - a[1])) console.log(`  ${n}/${rolls} ${k}`);
++for (const [k, n] of [...kinds].sort((a, b) => b[1] - a[1])) console.log(`  other-kind x${n}: ${k}`);

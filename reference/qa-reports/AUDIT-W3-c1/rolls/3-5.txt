@@ -1,0 +1,167 @@
+R1n: the REAL row, DRAFT_TABLE '3-5' kit 'w3-35' travel 'down'; its graphs: aud-3-5=A Tg1<:#vine Pf1>:#vine Pg1<:#vine Xb1>:#vine R Pc1_< Wf1>:#vine R Pg1< Cb1>:#vine R Sf1<:#vine E
+R1n normal 1: REFUSED(other) beats 12/14 [n4 Xb1>:#vine->Xb_>; n10 Cb1>:#vine->Cb_>] codeErrors 0 flags 0 other 36
+    laid=A Tg1< Pf1_> Pg1_< Xb_> R Pc1_< Wf1^> R Pg1^< Cb_> R Sf1< E
+    pool short at slot 2 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 4 (n4 practise: asks 'g' (ground): no g section in the pool)
+    pool short at slot 5 (n5 test: asks 'b' (bounce): no b section in the pool)
+    pool short at slot 7 (n7 practise: asks 'c' (climb): no c section in the pool)
+R1n easy 1: REFUSED(other) beats 12/14 [n4 Xb1>:#vine->Xb_>; n10 Cb1>:#vine->Cb_>] codeErrors 0 flags 0 other 72
+    laid=A Tg1< Pf1_> Pg1_< Xb_> R Pc1_< Wf1^> R Pg1^< Cb_> R Sf1< E
+    pool short at slot 2 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 4 (n4 practise: asks 'g' (ground): no g section in the pool)
+    pool short at slot 5 (n5 test: asks 'b' (bounce): no b section in the pool)
+    pool short at slot 7 (n7 practise: asks 'c' (climb): no c section in the pool)
+R1n normal 2: REFUSED(other) beats 12/14 [n4 Xb1>:#vine->Xb>; n10 Cb1>:#vine->Cb_>] codeErrors 0 flags 0 other 36
+    laid=A Tg1< Pf1_> Pg1< Xb> R Pc1_< Wf1> R Pg1_< Cb_> R Sf1< E
+    pool short at slot 2 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 4 (n4 practise: asks 'g' (ground): no g section in the pool)
+    pool short at slot 5 (n5 test: asks 'b' (bounce): no b section in the pool)
+    pool short at slot 7 (n7 practise: asks 'c' (climb): no c section in the pool)
+R1n easy 2: REFUSED(other) beats 12/14 [n4 Xb1>:#vine->Xb>; n10 Cb1>:#vine->Cb_>] codeErrors 0 flags 0 other 72
+    laid=A Tg1< Pf1_> Pg1< Xb> R Pc1_< Wf1> R Pg1_< Cb_> R Sf1< E
+    pool short at slot 2 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 4 (n4 practise: asks 'g' (ground): no g section in the pool)
+    pool short at slot 5 (n5 test: asks 'b' (bounce): no b section in the pool)
+    pool short at slot 7 (n7 practise: asks 'c' (climb): no c section in the pool)
+R1n normal 3: REFUSED(other) beats 12/14 [n4 Xb1>:#vine->Xb^>; n10 Cb1>:#vine->Cb_>] codeErrors 0 flags 0 other 36
+    laid=A Tg1< Pf1> Pg1< Xb^> R Pc1_< Wf1_> R Pg1_< Cb_> R Sf1< E
+    pool short at slot 2 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 4 (n4 practise: asks 'g' (ground): no g section in the pool)
+    pool short at slot 5 (n5 test: asks 'b' (bounce): no b section in the pool)
+    pool short at slot 7 (n7 practise: asks 'c' (climb): no c section in the pool)
+R1n easy 3: REFUSED(other) beats 12/14 [n4 Xb1>:#vine->Xb^>; n10 Cb1>:#vine->Cb_>] codeErrors 0 flags 0 other 72
+    laid=A Tg1< Pf1> Pg1< Xb^> R Pc1_< Wf1_> R Pg1_< Cb_> R Sf1< E
+    pool short at slot 2 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 4 (n4 practise: asks 'g' (ground): no g section in the pool)
+    pool short at slot 5 (n5 test: asks 'b' (bounce): no b section in the pool)
+    pool short at slot 7 (n7 practise: asks 'c' (climb): no c section in the pool)
+R1n normal 4: REFUSED(other) beats 12/14 [n4 Xb1>:#vine->Xb_>; n10 Cb1>:#vine->Cb_>] codeErrors 0 flags 0 other 35
+    laid=A Tg1< Pf1_> Pg1^< Xb_> R Pc1_< Wf1> R Pg1_< Cb_> R Sf1< E
+    pool short at slot 2 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 4 (n4 practise: asks 'g' (ground): no g section in the pool)
+    pool short at slot 5 (n5 test: asks 'b' (bounce): no b section in the pool)
+    pool short at slot 7 (n7 practise: asks 'c' (climb): no c section in the pool)
+R1n easy 4: REFUSED(other) beats 12/14 [n4 Xb1>:#vine->Xb_>; n10 Cb1>:#vine->Cb_>] codeErrors 0 flags 0 other 70
+    laid=A Tg1< Pf1_> Pg1^< Xb_> R Pc1_< Wf1> R Pg1_< Cb_> R Sf1< E
+    pool short at slot 2 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 4 (n4 practise: asks 'g' (ground): no g section in the pool)
+    pool short at slot 5 (n5 test: asks 'b' (bounce): no b section in the pool)
+    pool short at slot 7 (n7 practise: asks 'c' (climb): no c section in the pool)
+R1n normal 5: REFUSED(other) beats 12/14 [n4 Xb1>:#vine->Xb>; n10 Cb1>:#vine->Cb_>] codeErrors 0 flags 0 other 35
+    laid=A Tg1< Pf1_> Pg1< Xb> R Pc1_< Wf1_> R Pg1< Cb_> R Sf1< E
+    pool short at slot 2 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 4 (n4 practise: asks 'g' (ground): no g section in the pool)
+    pool short at slot 5 (n5 test: asks 'b' (bounce): no b section in the pool)
+    pool short at slot 7 (n7 practise: asks 'c' (climb): no c section in the pool)
+R1n easy 5: REFUSED(other) beats 12/14 [n4 Xb1>:#vine->Xb>; n10 Cb1>:#vine->Cb_>] codeErrors 0 flags 0 other 70
+    laid=A Tg1< Pf1_> Pg1< Xb> R Pc1_< Wf1_> R Pg1< Cb_> R Sf1< E
+    pool short at slot 2 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 4 (n4 practise: asks 'g' (ground): no g section in the pool)
+    pool short at slot 5 (n5 test: asks 'b' (bounce): no b section in the pool)
+    pool short at slot 7 (n7 practise: asks 'c' (climb): no c section in the pool)
+R1n normal 6: REFUSED(other) beats 12/14 [n4 Xb1>:#vine->Xb_>; n10 Cb1>:#vine->Cb>] codeErrors 0 flags 0 other 35
+    laid=A Tg1< Pf1_> Pg1_< Xb_> R Pc1_< Wf1> R Pg1_< Cb> R Sf1< E
+    pool short at slot 2 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 4 (n4 practise: asks 'g' (ground): no g section in the pool)
+    pool short at slot 5 (n5 test: asks 'b' (bounce): no b section in the pool)
+    pool short at slot 7 (n7 practise: asks 'c' (climb): no c section in the pool)
+R1n easy 6: REFUSED(other) beats 12/14 [n4 Xb1>:#vine->Xb_>; n10 Cb1>:#vine->Cb>] codeErrors 0 flags 0 other 70
+    laid=A Tg1< Pf1_> Pg1_< Xb_> R Pc1_< Wf1> R Pg1_< Cb> R Sf1< E
+    pool short at slot 2 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 4 (n4 practise: asks 'g' (ground): no g section in the pool)
+    pool short at slot 5 (n5 test: asks 'b' (bounce): no b section in the pool)
+    pool short at slot 7 (n7 practise: asks 'c' (climb): no c section in the pool)
+R1n normal 7: REFUSED(other) beats 12/14 [n4 Xb1>:#vine->Xb_>; n10 Cb1>:#vine->Cb>] codeErrors 0 flags 0 other 36
+    laid=A Tg1< Pf1> Pg1< Xb_> R Pc1_< Wf1_> R Pg1_< Cb> R Sf1< E
+    pool short at slot 2 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 4 (n4 practise: asks 'g' (ground): no g section in the pool)
+    pool short at slot 5 (n5 test: asks 'b' (bounce): no b section in the pool)
+    pool short at slot 7 (n7 practise: asks 'c' (climb): no c section in the pool)
+R1n easy 7: REFUSED(other) beats 12/14 [n4 Xb1>:#vine->Xb_>; n10 Cb1>:#vine->Cb>] codeErrors 0 flags 0 other 72
+    laid=A Tg1< Pf1> Pg1< Xb_> R Pc1_< Wf1_> R Pg1_< Cb> R Sf1< E
+    pool short at slot 2 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 4 (n4 practise: asks 'g' (ground): no g section in the pool)
+    pool short at slot 5 (n5 test: asks 'b' (bounce): no b section in the pool)
+    pool short at slot 7 (n7 practise: asks 'c' (climb): no c section in the pool)
+R1n normal 8: REFUSED(other) beats 12/14 [n4 Xb1>:#vine->Xb>; n10 Cb1>:#vine->Cb_>] codeErrors 0 flags 0 other 36
+    laid=A Tg1< Pf1> Pg1_< Xb> R Pc1_< Wf1_> R Pg1< Cb_> R Sf1< E
+    pool short at slot 2 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 4 (n4 practise: asks 'g' (ground): no g section in the pool)
+    pool short at slot 5 (n5 test: asks 'b' (bounce): no b section in the pool)
+    pool short at slot 7 (n7 practise: asks 'c' (climb): no c section in the pool)
+R1n easy 8: REFUSED(other) beats 12/14 [n4 Xb1>:#vine->Xb>; n10 Cb1>:#vine->Cb_>] codeErrors 0 flags 0 other 72
+    laid=A Tg1< Pf1> Pg1_< Xb> R Pc1_< Wf1_> R Pg1< Cb_> R Sf1< E
+    pool short at slot 2 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 4 (n4 practise: asks 'g' (ground): no g section in the pool)
+    pool short at slot 5 (n5 test: asks 'b' (bounce): no b section in the pool)
+    pool short at slot 7 (n7 practise: asks 'c' (climb): no c section in the pool)
+R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS ONLY, 16 refused on something else, 0 threw; 0/16 lay every asked beat
+R1n FAMILIES (rolls of 16 carrying each):
+  16/16 pool short at slot # (n# teach: asks 'g' (ground): no g section in the pool)
+  16/16 pool short at slot # (n# practise: asks 'f' (floating): no f section in the pool)
+  16/16 pool short at slot # (n# practise: asks 'g' (ground): no g section in the pool)
+  16/16 pool short at slot # (n# test: asks 'b' (bounce): no b section in the pool)
+  16/16 pool short at slot # (n# practise: asks 'c' (climb): no c section in the pool)
+  16/16 pool short at slot # (n# twist: asks 'f' (floating): no f section in the pool)
+  16/16 pool short at slot # (n# combine: asks 'b' (bounce): no b section in the pool)
+  16/16 pool short at slot # (n# signature: asks 'f' (floating): no f section in the pool)
+  16/16 ask: node n# "T": content 'g' (ground): # of # sections are untyped
+  16/16 ask: node n# "T": hazard #vine: #vine is not a registered hazard in this world
+  16/16 ask: node n# "T": content 'f' (floating): # of # sections are untyped
+  16/16 ask: node n# "T": content 'b' (bounce): # of # sections are untyped
+  16/16 ask: node n# "T": content 'c' (climb): # of # sections are untyped
+  other-kind x279: pool short at slot # (n# signature: asks 'f' (floating): no f section in the pool)
+  other-kind x48: pool short at slot # (n# practise: asks 'g' (ground): no g section in the pool)
+  other-kind x24: pool short at slot # (n# teach: asks 'g' (ground): no g section in the pool)
+  other-kind x24: pool short at slot # (n# practise: asks 'f' (floating): no f section in the pool)
+  other-kind x24: pool short at slot # (n# test: asks 'b' (bounce): no b section in the pool)
+  other-kind x24: pool short at slot # (n# practise: asks 'c' (climb): no c section in the pool)
+  other-kind x24: pool short at slot # (n# twist: asks 'f' (floating): no f section in the pool)
+  other-kind x24: pool short at slot # (n# combine: asks 'b' (bounce): no b section in the pool)
+  other-kind x24: ask: node n# "Tg#<": content 'g' (ground): # of # sections are untyped
+  other-kind x24: ask: node n# "Tg#<": hazard #vine: #vine is not a registered hazard in this world
+  other-kind x24: ask: node n# "Pg#_<": content 'g' (ground): # of # sections are untyped
+  other-kind x24: ask: node n# "Pc#_<": content 'c' (climb): # of # sections are untyped
+  other-kind x24: ask: node n# "Sf#<": content 'f' (floating): # of # sections are untyped
+  other-kind x24: ask: node n# "Sf#<": hazard #vine: #vine is not a registered hazard in this world
+  other-kind x18: ask: node n# "Cb_>": content 'b' (bounce): # of # sections are untyped
+  other-kind x18: ask: node n# "Cb_>": hazard #vine: #vine is not a registered hazard in this world
+  other-kind x18: ask: node n# "Pg#<": content 'g' (ground): # of # sections are untyped
+  other-kind x15: ask: node n# "Pf#_>": content 'f' (floating): # of # sections are untyped
+  other-kind x15: ask: node n# "Pf#_>": hazard #vine: #vine is not a registered hazard in this world
+  other-kind x12: ask: node n# "Xb_>": content 'b' (bounce): # of # sections are untyped
+  other-kind x12: ask: node n# "Xb_>": hazard #vine: #vine is not a registered hazard in this world
+  other-kind x12: ask: node n# "Pg#<": hazard #vine: #vine is not a registered hazard in this world
+  other-kind x12: ask: node n# "Wf#_>": content 'f' (floating): # of # sections are untyped
+  other-kind x12: ask: node n# "Wf#_>": hazard #vine: #vine is not a registered hazard in this world
+  other-kind x9: ask: node n# "Pg#_<": hazard #vine: #vine is not a registered hazard in this world
+  other-kind x9: ask: node n# "Xb>": content 'b' (bounce): # of # sections are untyped
+  other-kind x9: ask: node n# "Xb>": hazard #vine: #vine is not a registered hazard in this world
+  other-kind x9: ask: node n# "Wf#>": content 'f' (floating): # of # sections are untyped
+  other-kind x9: ask: node n# "Wf#>": hazard #vine: #vine is not a registered hazard in this world
+  other-kind x9: ask: node n# "Pf#>": content 'f' (floating): # of # sections are untyped
+  other-kind x9: ask: node n# "Pf#>": hazard #vine: #vine is not a registered hazard in this world
+  other-kind x6: ask: node n# "Pg#^<": content 'g' (ground): # of # sections are untyped
+  other-kind x6: ask: node n# "Cb>": content 'b' (bounce): # of # sections are untyped
+  other-kind x6: ask: node n# "Cb>": hazard #vine: #vine is not a registered hazard in this world
+  other-kind x3: ask: node n# "Wf#^>": content 'f' (floating): # of # sections are untyped
+  other-kind x3: ask: node n# "Wf#^>": hazard #vine: #vine is not a registered hazard in this world
+  other-kind x3: ask: node n# "Xb^>": content 'b' (bounce): # of # sections are untyped
+  other-kind x3: ask: node n# "Xb^>": hazard #vine: #vine is not a registered hazard in this world
+  other-kind x3: ask: node n# "Pg#^<": hazard #vine: #vine is not a registered hazard in this world

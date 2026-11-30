@@ -1,0 +1,166 @@
+R1n: the REAL row, DRAFT_TABLE '3-3' kit 'w3-33' travel 'undefined'; its graphs: aud-3-3=A Tl1&<:#spore@puff:&ocelot*1 Pf1> Pg1&<:#spore@puff:&ocelot*1 Xl1&>:#spore@puff:&ocelot*2 R Pc1^< Wg1&>:#spore@puff:&ocelot*1 R Pf1< Cg1&>:#spore@puff:&ocelot*2 R Sl1&<:#spore@puff:&ocelot*3 E
+R1n normal 1: REFUSED(other) beats 9/14 [n1 Tl1&<:#spore@puff:&ocelot*1->Tr1<; n2 Pf1>->Pg1>; n4 Xl1&>:#spore@puff:&ocelot*2->Xr1>; n9 Pf1<->Pr1_<; n12 Sl1&<:#spore@puff:&ocelot*3->Sg1<] codeErrors 4 flags 0 other 19
+    laid=A Tr1< Pg1> Pg1< Xr1> R Pc1^< Wg1_> R Pr1_< Cg1> R Sg1< E
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 10 (n10 practise: asks 'f' (floating): no f section in the pool)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 4: 'g' on two neighbouring content nodes
+    node code: V14 at token 1: 0 'f' nodes for a deal of 3
+R1n easy 1: REFUSED(other) beats 9/14 [n1 Tl1&<:#spore@puff:&ocelot*1->Tr1<; n2 Pf1>->Pg1>; n4 Xl1&>:#spore@puff:&ocelot*2->Xr1>; n9 Pf1<->Pr1_<; n12 Sl1&<:#spore@puff:&ocelot*3->Sg1<] codeErrors 4 flags 0 other 38
+    laid=A Tr1< Pg1> Pg1< Xr1> R Pc1^< Wg1_> R Pr1_< Cg1> R Sg1< E
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 10 (n10 practise: asks 'f' (floating): no f section in the pool)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 4: 'g' on two neighbouring content nodes
+    node code: V14 at token 1: 0 'f' nodes for a deal of 3
+R1n normal 2: REFUSED(other) beats 9/14 [n1 Tl1&<:#spore@puff:&ocelot*1->Tr1<; n2 Pf1>->Pg1>; n4 Xl1&>:#spore@puff:&ocelot*2->Xr1^>; n9 Pf1<->Pr1<; n12 Sl1&<:#spore@puff:&ocelot*3->Sr1<] codeErrors 4 flags 0 other 19
+    laid=A Tr1< Pg1> Pg1_< Xr1^> R Pc1^< Wg1^> R Pr1< Cg1> R Sr1< E
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 10 (n10 practise: asks 'f' (floating): no f section in the pool)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 4: 'g' on two neighbouring content nodes
+    node code: V14 at token 1: 0 'f' nodes for a deal of 3
+R1n easy 2: REFUSED(other) beats 9/14 [n1 Tl1&<:#spore@puff:&ocelot*1->Tr1<; n2 Pf1>->Pg1>; n4 Xl1&>:#spore@puff:&ocelot*2->Xr1^>; n9 Pf1<->Pr1<; n12 Sl1&<:#spore@puff:&ocelot*3->Sr1<] codeErrors 4 flags 0 other 38
+    laid=A Tr1< Pg1> Pg1_< Xr1^> R Pc1^< Wg1^> R Pr1< Cg1> R Sr1< E
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 10 (n10 practise: asks 'f' (floating): no f section in the pool)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 4: 'g' on two neighbouring content nodes
+    node code: V14 at token 1: 0 'f' nodes for a deal of 3
+R1n normal 3: REFUSED(other) beats 9/14 [n1 Tl1&<:#spore@puff:&ocelot*1->Tr1<; n2 Pf1>->Pg1_>; n4 Xl1&>:#spore@puff:&ocelot*2->Xr1_>; n9 Pf1<->Pr1<; n12 Sl1&<:#spore@puff:&ocelot*3->Sg1<] codeErrors 4 flags 0 other 19
+    laid=A Tr1< Pg1_> Pg1^< Xr1_> R Pc1^< Wg1> R Pr1< Cg1> R Sg1< E
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 10 (n10 practise: asks 'f' (floating): no f section in the pool)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 4: 'g' on two neighbouring content nodes
+    node code: V14 at token 1: 0 'f' nodes for a deal of 3
+R1n easy 3: REFUSED(other) beats 9/14 [n1 Tl1&<:#spore@puff:&ocelot*1->Tr1<; n2 Pf1>->Pg1_>; n4 Xl1&>:#spore@puff:&ocelot*2->Xr1_>; n9 Pf1<->Pr1<; n12 Sl1&<:#spore@puff:&ocelot*3->Sg1<] codeErrors 4 flags 0 other 38
+    laid=A Tr1< Pg1_> Pg1^< Xr1_> R Pc1^< Wg1> R Pr1< Cg1> R Sg1< E
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 10 (n10 practise: asks 'f' (floating): no f section in the pool)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 4: 'g' on two neighbouring content nodes
+    node code: V14 at token 1: 0 'f' nodes for a deal of 3
+R1n normal 4: REFUSED(other) beats 9/14 [n1 Tl1&<:#spore@puff:&ocelot*1->Tr1<; n2 Pf1>->Pr1>; n4 Xl1&>:#spore@puff:&ocelot*2->Xr1>; n9 Pf1<->Pr1<; n12 Sl1&<:#spore@puff:&ocelot*3->Sg1<] codeErrors 3 flags 0 other 18
+    laid=A Tr1< Pr1> Pg1_< Xr1> R Pc1^< Wg1^> R Pr1< Cg1> R Sg1< E
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 10 (n10 practise: asks 'f' (floating): no f section in the pool)
+    node code: V11 at token 10: 4 of 8 content nodes are 'r' (cap 3)
+    node code: V14 at token 1: 0 'f' nodes for a deal of 3
+    node code: V14 at token 1: 4 'r' nodes for a deal of 1
+R1n easy 4: REFUSED(other) beats 9/14 [n1 Tl1&<:#spore@puff:&ocelot*1->Tr1<; n2 Pf1>->Pr1>; n4 Xl1&>:#spore@puff:&ocelot*2->Xr1>; n9 Pf1<->Pr1<; n12 Sl1&<:#spore@puff:&ocelot*3->Sg1<] codeErrors 3 flags 0 other 36
+    laid=A Tr1< Pr1> Pg1_< Xr1> R Pc1^< Wg1^> R Pr1< Cg1> R Sg1< E
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 10 (n10 practise: asks 'f' (floating): no f section in the pool)
+    node code: V11 at token 10: 4 of 8 content nodes are 'r' (cap 3)
+    node code: V14 at token 1: 0 'f' nodes for a deal of 3
+    node code: V14 at token 1: 4 'r' nodes for a deal of 1
+R1n normal 5: REFUSED(other) beats 9/14 [n1 Tl1&<:#spore@puff:&ocelot*1->Tr1<; n2 Pf1>->Pg1>; n4 Xl1&>:#spore@puff:&ocelot*2->Xr1^>; n9 Pf1<->Pr1_<; n12 Sl1&<:#spore@puff:&ocelot*3->Sg1<] codeErrors 4 flags 0 other 19
+    laid=A Tr1< Pg1> Pg1^< Xr1^> R Pc1^< Wg1> R Pr1_< Cg1> R Sg1< E
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 10 (n10 practise: asks 'f' (floating): no f section in the pool)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 4: 'g' on two neighbouring content nodes
+    node code: V14 at token 1: 0 'f' nodes for a deal of 3
+R1n easy 5: REFUSED(other) beats 9/14 [n1 Tl1&<:#spore@puff:&ocelot*1->Tr1<; n2 Pf1>->Pg1>; n4 Xl1&>:#spore@puff:&ocelot*2->Xr1^>; n9 Pf1<->Pr1_<; n12 Sl1&<:#spore@puff:&ocelot*3->Sg1<] codeErrors 4 flags 0 other 38
+    laid=A Tr1< Pg1> Pg1^< Xr1^> R Pc1^< Wg1> R Pr1_< Cg1> R Sg1< E
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 10 (n10 practise: asks 'f' (floating): no f section in the pool)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 4: 'g' on two neighbouring content nodes
+    node code: V14 at token 1: 0 'f' nodes for a deal of 3
+R1n normal 6: REFUSED(other) beats 9/14 [n1 Tl1&<:#spore@puff:&ocelot*1->Tr1<; n2 Pf1>->Pg1>; n4 Xl1&>:#spore@puff:&ocelot*2->Xr1>; n9 Pf1<->Pr1<; n12 Sl1&<:#spore@puff:&ocelot*3->Sg1<] codeErrors 4 flags 0 other 19
+    laid=A Tr1< Pg1> Pg1< Xr1> R Pc1^< Wg1^> R Pr1< Cg1^> R Sg1< E
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 10 (n10 practise: asks 'f' (floating): no f section in the pool)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 4: 'g' on two neighbouring content nodes
+    node code: V14 at token 1: 0 'f' nodes for a deal of 3
+R1n easy 6: REFUSED(other) beats 9/14 [n1 Tl1&<:#spore@puff:&ocelot*1->Tr1<; n2 Pf1>->Pg1>; n4 Xl1&>:#spore@puff:&ocelot*2->Xr1>; n9 Pf1<->Pr1<; n12 Sl1&<:#spore@puff:&ocelot*3->Sg1<] codeErrors 4 flags 0 other 38
+    laid=A Tr1< Pg1> Pg1< Xr1> R Pc1^< Wg1^> R Pr1< Cg1^> R Sg1< E
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 10 (n10 practise: asks 'f' (floating): no f section in the pool)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 4: 'g' on two neighbouring content nodes
+    node code: V14 at token 1: 0 'f' nodes for a deal of 3
+R1n normal 7: REFUSED(other) beats 9/14 [n1 Tl1&<:#spore@puff:&ocelot*1->Tr1<; n2 Pf1>->Pc1^>; n4 Xl1&>:#spore@puff:&ocelot*2->Xr1>; n9 Pf1<->Pr1<; n12 Sl1&<:#spore@puff:&ocelot*3->Sr1<] codeErrors 2 flags 0 other 17
+    laid=A Tr1< Pc1^> Pg1^< Xr1> R Pc1^< Wg1> R Pr1< Cg1^> R Sr1< E
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 10 (n10 practise: asks 'f' (floating): no f section in the pool)
+    node code: V14 at token 1: 0 'f' nodes for a deal of 3
+    node code: V14 at token 1: 3 'r' nodes for a deal of 1
+    ask: node n2 "Tr1<": content 'l' (lure): no lure laid
+R1n easy 7: REFUSED(other) beats 9/14 [n1 Tl1&<:#spore@puff:&ocelot*1->Tr1<; n2 Pf1>->Pc1^>; n4 Xl1&>:#spore@puff:&ocelot*2->Xr1>; n9 Pf1<->Pr1<; n12 Sl1&<:#spore@puff:&ocelot*3->Sr1<] codeErrors 2 flags 0 other 34
+    laid=A Tr1< Pc1^> Pg1^< Xr1> R Pc1^< Wg1> R Pr1< Cg1^> R Sr1< E
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 10 (n10 practise: asks 'f' (floating): no f section in the pool)
+    node code: V14 at token 1: 0 'f' nodes for a deal of 3
+    node code: V14 at token 1: 3 'r' nodes for a deal of 1
+    ask: node n2 "Tr1<": content 'l' (lure): no lure laid
+R1n normal 8: REFUSED(other) beats 9/14 [n1 Tl1&<:#spore@puff:&ocelot*1->Tr1<; n2 Pf1>->Pg1^>; n4 Xl1&>:#spore@puff:&ocelot*2->Xr1_>; n9 Pf1<->Pr1^<; n12 Sl1&<:#spore@puff:&ocelot*3->Sr1<] codeErrors 4 flags 0 other 19
+    laid=A Tr1< Pg1^> Pg1< Xr1_> R Pc1^< Wg1> R Pr1^< Cg1> R Sr1< E
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 10 (n10 practise: asks 'f' (floating): no f section in the pool)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 4: 'g' on two neighbouring content nodes
+    node code: V14 at token 1: 0 'f' nodes for a deal of 3
+R1n easy 8: REFUSED(other) beats 9/14 [n1 Tl1&<:#spore@puff:&ocelot*1->Tr1<; n2 Pf1>->Pg1^>; n4 Xl1&>:#spore@puff:&ocelot*2->Xr1_>; n9 Pf1<->Pr1^<; n12 Sl1&<:#spore@puff:&ocelot*3->Sr1<] codeErrors 4 flags 0 other 38
+    laid=A Tr1< Pg1^> Pg1< Xr1_> R Pc1^< Wg1> R Pr1^< Cg1> R Sr1< E
+    pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+    pool short at slot 10 (n10 practise: asks 'f' (floating): no f section in the pool)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 4: 'g' on two neighbouring content nodes
+    node code: V14 at token 1: 0 'f' nodes for a deal of 3
+R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS ONLY, 16 refused on something else, 0 threw; 0/16 lay every asked beat
+R1n FAMILIES (rolls of 16 carrying each):
+  16/16 pool short at slot # (n# practise: asks 'f' (floating): no f section in the pool)
+  16/16 node code: V# at token #: # 'f' nodes for a deal of #
+  16/16 node code: V# at token #: # 'r' nodes for a deal of #
+  16/16 ask: node n# "T": content 'l' (lure): no lure laid
+  16/16 ask: node n# "T": hazard #spore@puff: no section in the pool lays #spore
+  16/16 ask: node n# "T": shape ^ (rising): its sections rise # px
+  16/16 ask: node n# "T": content 'f' (floating): # of # sections are rope
+  16/16 the quiet line: #.# s with nothing to do at x #, over # s (the goal run-out excluded)
+  12/16 node code: V# at token #: # of # content nodes are 'g' (cap #)
+  12/16 node code: V# at token #: 'g' on two neighbouring content nodes
+  12/16 ask: node n# "T": content 'f' (floating): # of # sections are ground
+  8/16 levelCheck: not enough enemies for the quota
+  2/16 node code: V# at token #: # of # content nodes are 'r' (cap #)
+  2/16 ask: node n# "T": content 'f' (floating): # of # sections are climb
+  other-kind x48: pool short at slot # (n# practise: asks 'f' (floating): no f section in the pool)
+  other-kind x24: node code: V# at token #: # 'f' nodes for a deal of #
+  other-kind x24: node code: V# at token #: # 'r' nodes for a deal of #
+  other-kind x24: ask: node n# "Tr#<": content 'l' (lure): no lure laid
+  other-kind x24: ask: node n# "Tr#<": hazard #spore@puff: no section in the pool lays #spore
+  other-kind x24: ask: node n# "Pc#^<": shape ^ (rising): its sections rise # px
+  other-kind x18: node code: V# at token #: # of # content nodes are 'g' (cap #)
+  other-kind x18: node code: V# at token #: 'g' on two neighbouring content nodes
+  other-kind x18: ask: node n# "Cg#>": hazard #spore@puff: no section in the pool lays #spore
+  other-kind x16: the quiet line: # s with nothing to do at x #, over # s (the goal run-out excluded)
+  other-kind x15: ask: node n# "Sg#<": content 'l' (lure): no lure laid
+  other-kind x15: ask: node n# "Sg#<": hazard #spore@puff: no section in the pool lays #spore
+  other-kind x15: ask: node n# "Pr#<": content 'f' (floating): # of # sections are rope
+  other-kind x12: ask: node n# "Pg#>": content 'f' (floating): # of # sections are ground
+  other-kind x12: ask: node n# "Xr#>": content 'l' (lure): no lure laid
+  other-kind x12: ask: node n# "Xr#>": hazard #spore@puff: no section in the pool lays #spore
+  other-kind x12: ask: node n# "Wg#>": hazard #spore@puff: no section in the pool lays #spore
+  other-kind x9: ask: node n# "Pg#<": hazard #spore@puff: no section in the pool lays #spore
+  other-kind x9: ask: node n# "Wg#^>": hazard #spore@puff: no section in the pool lays #spore
+  other-kind x9: ask: node n# "Sr#<": content 'l' (lure): no lure laid
+  other-kind x9: ask: node n# "Sr#<": hazard #spore@puff: no section in the pool lays #spore
+  other-kind x9: ask: node n# "Pg#^<": hazard #spore@puff: no section in the pool lays #spore
+  other-kind x8: levelCheck: not enough enemies for the quota
+  other-kind x6: ask: node n# "Pr#_<": content 'f' (floating): # of # sections are rope
+  other-kind x6: ask: node n# "Pg#_<": hazard #spore@puff: no section in the pool lays #spore
+  other-kind x6: ask: node n# "Xr#^>": content 'l' (lure): no lure laid
+  other-kind x6: ask: node n# "Xr#^>": hazard #spore@puff: no section in the pool lays #spore
+  other-kind x6: ask: node n# "Xr#_>": content 'l' (lure): no lure laid
+  other-kind x6: ask: node n# "Xr#_>": hazard #spore@puff: no section in the pool lays #spore
+  other-kind x6: ask: node n# "Cg#^>": hazard #spore@puff: no section in the pool lays #spore
+  other-kind x3: ask: node n# "Wg#_>": hazard #spore@puff: no section in the pool lays #spore
+  other-kind x3: ask: node n# "Pg#_>": content 'f' (floating): # of # sections are ground
+  other-kind x3: node code: V# at token #: # of # content nodes are 'r' (cap #)
+  other-kind x3: ask: node n# "Pr#>": content 'f' (floating): # of # sections are rope
+  other-kind x3: ask: node n# "Pc#^>": content 'f' (floating): # of # sections are climb
+  other-kind x3: ask: node n# "Pg#^>": content 'f' (floating): # of # sections are ground
+  other-kind x3: ask: node n# "Pr#^<": content 'f' (floating): # of # sections are rope
