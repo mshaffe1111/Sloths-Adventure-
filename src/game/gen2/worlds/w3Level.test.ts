@@ -18,7 +18,7 @@ import { TYPE_OF_LETTER } from '../nodeAsks.ts';
 import type { ContentType, GraphBrief, SectionTemplate, WorldKit } from '../types.ts';
 import { w1World } from './w1.ts';
 import { w2World } from './w2.ts';
-import { W3_CLIMBS, W3_LEVEL, W3_LEVEL_STAGES, w3Ledge, w3World } from './w3.ts';
+import { SHELF, W3_CLIMBS, W3_FLOATS, W3_LEVEL, W3_LEVEL_STAGES, w3Ledge, w3World } from './w3.ts';
 import { W3_BRICK_KIND as BRICK_KIND } from './w3LevelBricks.ts';
 
 /** 3-2's trimmed code as the audit rolls it (codes-trim-rolled.txt: the asks the base can check; #dark joins with ENG-ASKS-b) */
@@ -89,8 +89,10 @@ const NO_SOCKETS = W3_LEVEL.map((s) => ({ ...s, sockets: s.sockets.filter((q) =>
 
 test("World 3's level bricks are in its level stages' pools only (feel), so the towers' rolls (3-1, 3-4, 3-5) never move", () => {
   assert.deepEqual([...W3_LEVEL_STAGES], ['3-2', '3-3', '3-6', '3-7', '3-8', '3-9']);
-  for (const s of W3_LEVEL) {
-    assert.deepEqual([...(s.feel ?? [])], [...W3_LEVEL_STAGES], s.id);
+  for (const s of W3_LEVEL) assert.deepEqual([...(s.feel ?? [])], [...W3_LEVEL_STAGES], s.id);
+  // (the prowl bricks: the ocelot's ground and the climb out, and the shared bounce / shaped-climb bricks, w3LevelBricks.ts; the FLOATING
+  //  bricks are held by their own block below)
+  for (const s of W3_LEVEL.filter((q) => !W3_FLOATS.includes(q))) {
     assert.equal(s.content, BRICK_KIND.get(s.id) ?? (CLIMB_IDS.has(s.id) ? 'climb' : 'ground'), s.id);
     assert.ok(!s.jobs?.includes('teach'), `${s.id}: the first ocelot is the build's (level.md rule 7)`);
     const foes = s.sockets.filter((q) => q.role === 'enemy');
@@ -111,6 +113,29 @@ test("World 3's level bricks are in its level stages' pools only (feel), so the 
     assert.ok(drops <= 1, `${s.id}: one drop, off the top`);
     if (vine) assert.equal(s.pieces.reduce((y, p) => y + (p.place.kind === 'walk' ? Number(p.place.dy ?? 0) : p.place.kind === 'over' && vine?.place.kind === 'climb' ? -Number(vine.place.h) : 0), 0), s.exitDy, `${s.id}: it leaves at its exitDy`);
     assert.ok(!s.pieces.some((p) => p.place.kind === 'jump' || p.place.kind === 'double'), `${s.id}: no jump piece (plain walks and steps)`);
+  }
+  // (the FLOATING bricks, R-165.629: the shelves stand free, so they are held to their own rule, never let off the ocelot one: content
+  //  'floating', not the first ocelot's, ocelot sockets only and each on a floor of 240 px or more (its prowl), one walk drop into the
+  //  cave and the exit within a step of the entry, every free ledge 'over' that floor at SHELF.first or more (out of the ocelot's 80 px sight) and no double; the free
+  //  shelves and the exit out of the floor's reach on the BUILT stage are w3Shelves.test's)
+  assert.ok(W3_FLOATS.length >= 1 && W3_FLOATS.every((s) => W3_LEVEL.includes(s)), 'the floating bricks are level bricks');
+  for (const s of W3_FLOATS) {
+    assert.equal(s.content, 'floating', s.id);
+    assert.ok(!s.jobs?.includes('teach'), `${s.id}: the first ocelot is the build's (level.md rule 7)`);
+    const foes = s.sockets.filter((q) => q.role === 'enemy');
+    assert.ok(foes.length >= 1 && foes.every((q) => q.allow?.length === 1 && q.allow[0] === 'ocelot'), `${s.id}: ocelot sockets only`);
+    for (const q of foes) { const p = s.pieces.find((x) => x.key === q.on)!; assert.ok(p.place.kind !== 'over' && (p.w as [number, number])[0] >= 240, `${s.id}: ${q.on} floor`); }
+    assert.ok(s.sockets.some((q) => q.role === 'find'), `${s.id}: a find socket`);
+    // (one walk DOWN into the cave, the floor in sight; every other walk a step; and the brick leaves within a step of where it came in,
+    //  its exitDy, so a level stage's corridor holds it: KIT-W3b-f's first build climbed 220 px and was swapped out 'outside the corridor')
+    let drops = 0;
+    s.pieces.forEach((p) => { if (p.place.kind === 'walk') { const vs = [p.place.dy ?? 0].flat() as number[]; if (vs.some((v) => v > 60)) drops++; else for (const v of vs) assert.ok(Math.abs(v) <= 60, `${s.id}: ${p.key} step`); } });
+    assert.ok(drops <= 1, `${s.id}: one drop, into the cave`);
+    assert.ok(Math.abs(s.exitDy) <= 100, `${s.id}: leaves ${s.exitDy} px from its entry (a step at most)`);
+    const free = s.pieces.filter((p) => p.place.kind === 'over');
+    assert.ok(free.length >= 2, `${s.id}: free ledges`);
+    for (const p of free) if (p.place.kind === 'over') for (const v of [p.place.dy].flat() as number[]) assert.ok(v <= -SHELF.first, `${s.id}: ${p.key} stands ${-v} px over the floor`);
+    assert.ok(!s.pieces.some((p) => p.place.kind === 'double'), `${s.id}: nothing asks for the double`);
   }
 });
 
