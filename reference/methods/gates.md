@@ -141,3 +141,8 @@ lureBots...) joins every D168 set that touches pipeline.ts or its clock (11-28: 
 the import-sized set missed it). And a plant pinned to a roll must find that roll BY PROPERTY (D151), never by seed.
 Long test files (dark.test, darkBots, the CI tool line, seed lists) run as tracked background tasks with a timeout of 90 minutes or more:
 the tool's 30-minute default kills them with NO counts (11-28: boxes t and u lost dark.test + darkBots twice). Two at a time on 4 CPUs at most.
+
+## A shard's totals name a file it holds (11-30, TAIL-MOON)
+ENG-MOON-c reported shard 3's counts as 'shard 1/3'; the lead told the tail to skip shard 1 on that label, and shard 1's 217 files never
+ran. Every shard's totals line now names one test file it holds (from its own log), so a mislabelled or duplicated shard is visible
+before anyone trusts it; a landing's freeze carries all three, each with its file.
