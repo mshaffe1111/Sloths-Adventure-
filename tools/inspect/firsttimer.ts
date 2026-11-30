@@ -4781,6 +4781,10 @@ export class FirstTimerRun {
       const how = u < (w.lateShare ?? 0) ? 'late' : r() < (w.standShare ?? 0) ? 'stand' : 'run';
       this.edge = { aim: drawQ(r, w.aimQ!, 0), how, stand: w.standQ ? drawQ(r, w.standQ, DT) : 0.2, late: w.lateQ ? drawQ(r, w.lateQ, 0) : 0.05 };
     }
+    // (brought down short of a thorn bed's lip by carryToLip, he is at a stand by the lip: a late press is a walk-off press made moving
+    //  (lateQ, after he leaves the ground), and taken here it came after coyote time and dropped him into the bed, CHILD easy on the toy,
+    //  ENG-BOTS31-d. He stands his time and jumps)
+    if (this.carryHop && this.edge.how === 'late') this.edge.how = 'stand';
     // (on a running chase he stands at an edge only as long as the front leaves him: the stand he drew must fit the stop budget it
     // leaves now, with a margin; else he takes the edge in stride)
     if (this.chased() && this.edge.how === 'stand' && !this.standing && this.edge.stand > this.chaseRoom() - CHASE_MARGIN) this.edge.how = 'run';
