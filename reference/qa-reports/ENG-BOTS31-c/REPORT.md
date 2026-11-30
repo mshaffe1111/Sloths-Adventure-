@@ -107,3 +107,31 @@ real 3-1 (D170) before it lands, since every widening of the look can flip more 
 Lessons applied: D170 (judged by the replay on the real 3-1, which found my own red), D168 (importer tests on the changed files, late),
 D167 (checked the bot is identical on both trees with git diff before trusting the scratch tree), CI #93 (every number has its counts
 line or says RUNNING), D15/D151 (no pin moved; no test or rule changed to pass: the toy wall matches the lay).
+
+## LATE COUNTS (landed after the line; stamped Mon 11/30 1:01 PM ET)
+
+Importer tests on 66929f56e (castBots.test.ts, src/game/gen2/darkBots.test.ts, tools/inspect/firsttimer.test.ts,
+src/game/firstTimerBot.test.ts, one run, concurrency 1): '# tests 82 # pass 82 # fail 0', EXIT 0 (importers-66929f56e.txt).
+
+The 24 life runs, Normal, BEFORE (a605804ff bot) -> AFTER (66929f56e), castBots' own lines:
+
+| bot | PASS | lives (all 'pit') | lives by piece BEFORE -> AFTER | runs identical |
+|---|---|---|---|---|
+| child (5) | 1/5 -> 1/5 | 7 -> 3 | #20: 7 -> 3 | 0 of 5 |
+| middle (6) | 0/6 -> 0/6 | 8 -> 8 | #20: 7 -> 7, #39 (s11, seed 38): 1 -> 1 | 3 of 6 (the other 3 differ only in time) |
+| expert (13) | 1/13 -> 1/13 | 16 -> 16 | #20: 16 -> 16 | 7 of 13 (the other 6 differ only in time) |
+| total | 2/24 -> 2/24 | 31 -> 27 | | |
+
+So the end-choice fix (cause L as TAIL-31-e traced it) takes 4 of the 31 lives, all child's. THE MAIN CAUSE IS THE SECOND SHAPE (§4):
+expert seed 1 (frame trace on 66929f56e, t 141.5-142.5): off the turn vine's catch shelf #73 291-471 @2424 (vine 379 2251-2424) he walks
+off its RIGHT end at vx 268, drops 178 px, lands on bank #17 359-581 @2602 at x 577 (lip 581) still at vx 268 and runs on into #20
+(t 142.47). The shelf's end is 110 px short of the bank's lip and his walk-off carry is about 106 px: a full-speed walk-off lands on
+the lip. Child seed 17 the same (#75 -> #17 at 595, lip 599). Expected to be most of the 26 lives on #20 still standing; the 26 not
+yet each traced to the frame (2 traced: child 17, expert 1).
+It is the BOT (a person lets go of the stick off the shelf, or stops on the bank and jumps the bed); the lay is fair but tight (a
+110 px bank under a shelf end over a drawn bed). NOT sent as a level defect.
+NEXT BOX, first: the run-out look (§4, item 0): offEndHurts reads to his carry plus his landing run-out and half his body, so this
+landing counts as the bed; or, closer to what a person does, in the air off a walk-off he lets go of the steer when the carry would
+take him past the lip of the wood under him (PHYS.airStop). Toy from seed 1's s5 (#73 291-471 @-178 over #17 359-581, bed 581-677,
+#18 677-881, the turn vine at 379 down to #73): RED on 66929f56e (every Normal bot into the bed, expected), GREEN, then these 24 runs
+again (D170) before the x40.
