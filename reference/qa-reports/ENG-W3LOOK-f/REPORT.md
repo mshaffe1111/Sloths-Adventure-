@@ -1,6 +1,6 @@
 # ENG-W3LOOK-f REPORT (t-eng-w3look-c; R-165.650: a zooming camera keeps its tiles). Fix landed on the branch, skydraw within limits but for R-165.649. NO FREEZE YET: gates still running at the line.
 
-**EXACT NEXT STEP** (stamped at the line, see the bottom stamp): the code head is **20a9e9b05** (report commits after it touch only
+**EXACT NEXT STEP** (stamped Mon 11/30 1:15 PM ET by `TZ=America/New_York date`, at the line): the code head is **20a9e9b05** (report commits after it touch only
 this folder). Read the late counts on `t-eng-w3look-c-late` (suite 3 shards, the stock drawcheck, the lock line vs head). Then on
 20a9e9b05, NOT RUN in this box: the CI tool line, tierBots, clipcheck ALONE, buildcheck ALONE on the line b3c361eee AND 20a9e9b05
 (1-1 Normal p95 within 150), the 16 ciTests.known files on both trees. Then FREEZE to '@parent' with every totals file.
@@ -47,11 +47,14 @@ The only breach left: shrunkOver2_5x, **R-165.649's (inherited, 3-1's art sizes;
 its limit; NOT fixed, not mine to move (no limit changed).
 
 ## Gates on 20a9e9b05 (counts at the line; finals to t-eng-w3look-c-late)
-- Suite, 3 shards of the CLAUDE.md list (653 files, guarded, each log's first line names its file count and first file):
-  shard 1 (217 files, holds src/audio/assetFetch.test.ts), shard 2 (218, holds src/audio/acts.test.ts), shard 3 (218, holds
-  src/audio/adaptive.test.ts): RUNNING; see the line stamp below for the counts then.
-- Stock drawcheck: RUNNING.
-- Lock: lockall --layouts 16 --out on the line b3c361eee, then --check on 20a9e9b05: RUNNING.
+- Suite, 3 shards of the CLAUDE.md list (653 files, guarded, each log's first line names its head, file count and first file), at the
+  line (Mon 11/30 1:15 PM ET), still RUNNING, no totals yet: shard 1 (217 files, holds src/audio/assetFetch.test.ts) 396 ok / 0 not ok; shard 2 (218,
+  holds src/audio/acts.test.ts) 425 ok / 0 not ok; shard 3 (218, holds src/audio/adaptive.test.ts) 448 ok / 0 not ok. groundSeams.test.ts
+  is in shard 1. These are NOT totals (CI #93): the `# tests/# pass/# fail` lines go to t-eng-w3look-c-late.
+- Stock drawcheck (node tools/perf/drawcheck.mjs, head 20a9e9b05): RUNNING at the line (done through 1-7 port, no breach printed yet;
+  it judges at the end).
+- Lock: lockall --layouts 16 --out on the line b3c361eee RUNNING (at 4-8 at the line); --check on 20a9e9b05 follows in the same job.
+- knowncheck on 20a9e9b05: PASS (seconds; artUse.allow 210 entries).
 - NOT RUN: CI tool line, tierBots, clipcheck, buildcheck (line + head), ciTests.known files. No claim for any (CI #93).
 - Box e's late shards: `t-eng-w3look-c-late` does not exist on origin (git ls-remote, 12:48 PM ET): box e's suite counts on c99b800e5
   were never posted; this box's shards replace them.
