@@ -5,9 +5,11 @@ Heads: t-kit-w3b **08101f1de** (2d57c55a5 + t-eng-w3 0060fbd26 by hash + R-165.6
 t-kit-w3b-row32 **33ccd1045** = 602179ef7's row + b7798cd6b + the shelves brick (R-165.629's first piece). READY-32.md: NOT READY.
 1. **LEAD TO RULE (R-165.628's remainder)**: lureBots 3/6 on 08101f1de; the 3 reds (RING Normal/Easy, BAIT Normal) are the toys rolling at
    x ~14,000 in 3-2's draft pool behind W3_ROOTS (child ends on the 240 s cap, lureBots.test.ts:68/:151; box5/childTrace.txt). Base
-   0060fbd26 is 6/6. Fix (a) the toys' own row (rootHarness ROOT_TOY '3-97' pattern) or (b) kitOf (lureHarness.ts:43) leaves W3_ROOTS and
-   the shelves out. Until it lands, NOTHING more goes into W3_LEVEL on t-kit-w3b: adding the shelves there made lureBots 2/6 and w3Noise's
-   call toy 'no roll lays the call toy' (w3Noise.test.ts:201, x3).
+   0060fbd26 is 6/6. **RULED by the lead (after the hand-over was drafted): (a), the toys' OWN FROZEN row (rootHarness.ts ROOT_TOY '3-97'
+   pattern, R-165.599), never (b); the 240 s cap stays.** Build it with its plant (adding a brick to W3_LEVEL must not move the toy's row),
+   for lureHarness AND w3Noise.test.ts's call toy (:201, the same draft row); lureBots + w3Lure + w3Noise alone on the head and on 0060fbd26.
+   Until it lands, NOTHING more goes into W3_LEVEL on t-kit-w3b: adding the shelves there made lureBots 2/6 and w3Noise 'no roll lays the
+   call toy' x3. ORDER (the lead's): the f brick's sockets (step 2), then (a), then the lines (step 4).
 2. **w3Shelves needs its ocelot socket** (the lead's R-165.629 note): w3Level.test.ts:87-96 holds every non-root W3_LEVEL brick to
    ground/climb + ocelot sockets only; the shelves (floating, no ocelot) fail it ('floating'). Add an ocelot socket on the floor under the
    shelves (allow ['ocelot'], floor >= 240 px) and EXTEND that test's rule to name the floating brick with its own invariants (free
@@ -16,8 +18,10 @@ t-kit-w3b-row32 **33ccd1045** = 602179ef7's row + b7798cd6b + the shelves brick 
 3. 3-2's own items: n8 Wm1& 'no hide laid' 16/16 -> the fern hide (w3-props#fern, pokey_scale 0.9; the standing ruling holds), a hide-
    tagged W3 brick with test + plant; then the quiet line 16/16 (x ~27,000, 11-16 s) traced to file:line (box 4: the den laid twice 14/16,
    pipeline.ts:463 fast floor). R1 again after each (probe/r1n32.mts on the row branch).
-4. Teach lines (step 3 of the packet): reference/story/lines-3-2.md is MISSING on the lead's branch; ask the lead where 3-2's approved
-   lines live before writing w3Teach32.
+4. Teach lines (step 3 of the packet; the lead's pointer): **origin/t-story ee6e08ee reference/story/lines-3-2.md** (the keeper's, 11-28):
+   3-2.teach.hang (800+ px before T, the first root), 3-2.teach.still (before C, or X if X's ocelot is on his floor), 3-2.teach.glow
+   (before S), plus note, wayside, mission, page, clue rows. W3_TIPS = {} today (w3.ts:61). w3Teach32: every id on a tip socket of a
+   section IN 3-2's pool, rule 6's 800+ px, a plant. **RULED: T's first root on a walkable floor, no #soft.**
 5. Art (R4): the shelves draw as 'branch' ledges; place the float-ok pieces (w3-next#shelfS-s37, rimS-s11; origin/t-art-next).
 
 ## Box 5: Polish check
