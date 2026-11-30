@@ -39,6 +39,11 @@ the floating-feet item below is UNVERIFIED and is the first job of box d).
    NO log drawn anywhere. So the collider is real and above its paint: he would stand in the air in play. Not yet proven: whether the
    sprite's feet meet a collider top elsewhere (dump the bounce-pair pillar the same way) and which painter draws a 'log' 90-tall floor
    as stone. That is engine/painter ground (not this kit's WRITE files): box d proves it, then the lead routes it.
+   **CORRECTION (12:24 PM, full-size look):** my 'feet meet the pillar top' was a half-size misread. In `w3-bounce-pair-normal-land.jpg`
+   his feet are ~45 px above the pillar's painted top too, and that pillar is ALSO a 'log' solid (y 447, 268 x 308, run B seed 1). The
+   gap is in EVERY still, on every 'log' solid, and Pokey is in an arms-up (air) pose in several: so it is EITHER the pin (the harness
+   sets y = top - player.height, frozen in an air frame) OR every 'log'-style solid is painted as stone ~30-45 px below its top. Box d's
+   test that settles it: a still from REAL play (Pokey walked onto the shelves' floor, no pin) on the same roll.
 2. **Floating stone** (art-director.md §4: logs, planks and boughs may float; rocks never do): the shelves and the climbs' top shelves are
    mossy STONE slabs in mid-air (`w3-shelves-*`, `w3-rise-climb-*`, `w3-rise-climb-over-*`). A question for the lead: is there a World 3
    ruling for hanging cave shelves? If not, they fail the floating rule.
