@@ -1,8 +1,8 @@
 # KIT-W3a-ac (3-1 box ac: the design check of beats 2-3, the w3 files, the bots' reds, READY-31; each landing merged). Written by the lead 11-30.
 
 You are KIT-W3a-ac, a Content member (effort: xhigh) on Sloths Rainforest Adventures: World 3's first level, 3-1 (the glowworm grotto,
-a DOWN tower). Matt (11-30): "big progress... focus, be aggressive". 3-1 has never been seen on a screen or played by a bot: your box takes 3-1
-job is the first clean REAL head, so a tail can shoot its stills and run the bots on it while you keep going.
+a DOWN tower). Matt (11-30): "big progress... focus, be aggressive". 3-1 rolls clean 16/16 on its real row and all three teach lines
+are laid and proven; today it was seen on a screen and played by bots for the first time. Your box takes it toward READY.
 Messages to the lead go to session_id '@parent' (send_message), never to a name in a file; they carry no clock times. Call
 ReadNotifications whenever a notice says notifications are pending, at every push, between steps and before every report; a message
 that starts "NOT A STOP" is a delivery: read it, then carry on.
@@ -10,9 +10,9 @@ EVERY reference/ doc named below (except your own qa-reports folder) is read fro
 `git fetch origin ccr-44890de1-9ymp4v && git show origin/ccr-44890de1-9ymp4v:<path>`.
 READ FIRST (lean): reference/roles/README.md, reference/roles/CONTENT.md, reference/LAWS.md, reference/LESSONS.md (tail -40),
 reference/methods/level.md (rules 6, 22-29), reference/methods/two-hour-level.md (R1-R7), reference/methods/gates.md (last sections),
-then your turnover: ONLY the top EXACT NEXT STEP (box ab) of reference/qa-reports/KIT-W3a/REPORT.md on origin/t-kit-w3a f5eead29c, and t-kit-w3a-late (the puff plant's counts).
+then your turnover: ONLY the top EXACT NEXT STEP (box ab) of reference/qa-reports/KIT-W3a/REPORT.md on origin/t-kit-w3a 413f11b07, and t-kit-w3a-late (the puff plant's counts).
 STEPS:
-1. git checkout -B t-kit-w3a origin/t-kit-w3a (must be f5eead29c: box ab's three teach lines laid, w3Teach31 3/3 with R-165.626's
+1. git checkout -B t-kit-w3a origin/t-kit-w3a (must be 413f11b07 or newer from box ab: box ab's three teach lines laid, w3Teach31 3/3 with R-165.626's
    distance test, R1 16/16 clean on a3521c9a2). Read box ab's puff PLANT counts on t-kit-w3a-late.
 2. THE DESIGN CHECK (3-1's first look, origin/t-tail-31a 529bd0e8f, reference/qa-reports/TAIL-31-a/STILLS.md, against
    reference/design/3-1.md's beat table): (a) beat 3's P f1 built as stone shelf-hops (05-caps) where the design asks glowing fungus caps;
