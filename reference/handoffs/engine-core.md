@@ -13,6 +13,14 @@ Merged at INT-14 (11-20, t-int-14): §0zq-25d/§0zq-25c ENG-25c (2-5's snap rows
 - TRAP: World 3's bricks that still declare `dy` on a jump keep the tempo spread; a kit that wants the depth moves each to dyPx.
 - FROZEN 67fafe60: lock 0 of 3264 builds moved; D168 set 2224/2228 (2 inherited reds: mixer/stumps.test.ts:40, support.test.ts:27); CI line 354/355 (1 todo).
 - R-165.609 (t-eng-flag-609-late b6869e45): plants 5/5 CAUGHT here; it lands after the glow marker. Item 3 (R-165.617) went to ENG-FLAGFB.
+## 0zr-FLAGFB. ENG-FLAGFB (t-eng-flagfb -> t-eng-w3, 11-28): the tower flag placer's fallback (R-165.617)
+- towerFlags (gen2/tower.ts) has THREE passes: hard (a flag `clear`-`before` ahead of each hard node), min (drops a flag under `min` after
+  the one before), span (splits any span over `max`; toward the exit `last` steps). The hard pass now falls back to the LATEST clear spot in
+  the verdict's own window [h - before, h + HARD_REACH] when none stands `clear` ahead. HARD_REACH (150) is ONE export read by the placer
+  and towerFlagBreaches: never a literal again. Blocked (keep-clear) spots never enter `cands`, so the fallback honours them.
+- Trap: a placer toy must defeat the other passes (the span pass's 2,000 px `last` steps land in a lone node's window by luck; 3-1's case
+  needs hard flags on both sides). Proof the min pass cannot strip a fallback node: a fallback lies past h - clear, so any flag under `min`
+  before it lies past h - before (toy d). OPEN: the RUN placer's twin (pipeline.ts:3611-3612 vs :2071), the lead's ruling.
 
 ## 0zr-FLAG. ENG-FLAG / ENG-FLAG-b (t-eng-flag-b from t-eng-w3 47b7953e, 11-28): the glowworms' dark is marked by its KIND (Zone.glow)
 - zones.ts `glow?: true` on Zone; `keepsClear(z)` = !(dark && glow): a glowworm dark never keeps a flag or an animal clear, awake or
