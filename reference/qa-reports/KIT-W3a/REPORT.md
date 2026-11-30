@@ -1,13 +1,13 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
-## EXACT NEXT STEP (box ac, KIT-W3a-ac; written 11:04 AM Mon 11-30 ET by `date`, at the line)
+## EXACT NEXT STEP (box ac, KIT-W3a-ac; written 11:02 AM Mon 11-30 ET by `date`, at the line)
 Heads: t-kit-w3a = this note's commit, src unchanged from 8d71a746a (= a3521c9a2, R1 16/16 clean). Side: t-kit-w3a-soft 7a455ebe2 (NOT for merge).
 STEP 2 (design check) FOUND, NOT FIXED: BEAT 2 'D_' (3-1.md:24): own ground brick w3-31-soft-shelves (w3Soft31.ts: 4 moss_stone shelves,
  3 drops 160-200 dyPx, glow ends) + 3-1's climb/bounce copies without 'descent' -> D_ lays it 14/16 (boxac/dphase-soft*.txt; seed 5 lays
  untyped w3-drops), built drops 160-199 (w3Beats31 'BEATS31 counts: 16 rolls, 14 misses': 2 wrong brick, 12 my test's x/y band catching
  other storeys and Easy pads: the test's shelf read needs the section's own pieces). R1: 'R1n COUNTS: 16 rolls on the real row: 0 clean,
  0 refused on FLAGS ONLY, 16 refused on something else' (boxac/r1n-soft.txt): V11 (4 of 8 content 'g', cap 3; 'g' beside T) + Dc1_ pool
- short (boxac/v11-errors.txt). The STRING refuses a ground beat 2; never loosen V11 (law 22). RULING ASKED of the lead (11:00 AM ET).
+ short (boxac/v11-errors.txt). The STRING refuses a ground beat 2; never loosen V11 (law 22). RULING ASKED of the lead (11:01 AM ET).
  BEAT 3 'Pf1' (3-1.md:25): shape OK (w3-shelf-hops); look = art 'needs fix' (w1-fungus-shelf-big, R4, art lane); always lit = ENGINE-WORTHY.
 NEXT, in order: 0. the lead's ruling on beat 2 -> lay it from t-kit-w3a-soft (bounce-typed or climb-typed brick per the ruling), fix
  w3Beats31's shelf read (the section's own built pieces, not an x/y band), plant (copies back -> red), R1 16, w3Teach31. 1. STEP 4 the 8

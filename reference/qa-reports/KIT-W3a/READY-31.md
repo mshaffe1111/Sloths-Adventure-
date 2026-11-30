@@ -1,6 +1,6 @@
 # READY-31: 3-1's entry gate (two-hour-level.md §3, R1-R7). KIT-W3a box y; written on t-kit-w3a (4db97ab4b = the merges of t-kit-w3a-sig2 84d005d2f and t-eng-w3 c020ffa31 BY HASH; the dyPx pass ff839793e on top)
 
-## BOX ac (11:04 AM Mon 11-30 ET): R1-R7 on t-kit-w3a 8d71a746a (= a3521c9a2's src); 3-1 is NOT READY
+## BOX ac (11:02 AM Mon 11-30 ET): R1-R7 on t-kit-w3a 8d71a746a (= a3521c9a2's src); 3-1 is NOT READY
 | R | State | Proof or what is missing (owner) |
 |---|---|---|
 | R1 | MET on a3521c9a2 | boxab/r1n-a3521c9a2.txt: 'R1n COUNTS: 16 rolls on the real row: 16 clean, 0 refused on FLAGS ONLY, 0 refused on something else, 0 threw; 16/16 lay every asked beat'. BUT the design check (TAIL-31-a's first look) finds 2 beats laying the wrong brick, below: R1 re-runs after any fix. |
