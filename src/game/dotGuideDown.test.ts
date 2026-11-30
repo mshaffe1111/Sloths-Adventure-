@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { emptyGuideView, type GuideView } from './dotGuideView.ts';
-import { fallbackSafeArea, hoverOrder, hoverSpot, landingRects, lawRects, placeBubble, pokeyRect, softAhead, type Rect } from './dotGuidePerch.ts';
+import { cardOnHim, fallbackSafeArea, hoverOrder, hoverSpot, landingRects, lawRects, placeBubble, pokeyRect, softAhead, type Rect } from './dotGuidePerch.ts';
 
 /**
  * R-165.456 (FIX-CARD-DOWN): on a stage that travels DOWN, the way on is below Pokey, so Dot's card sits ABOVE him and never covers the
@@ -94,3 +94,15 @@ for (const [w, h, bw, bh] of [
     });
   }
 }
+
+// R-165.634 (ENG-W3LOOK-b): a card ALREADY UP moves off him when the camera brings his head under it (3-1 upright, leg 4: it stayed
+// 9 px over his box, on his ears). 12 px over his box is him; 13 px is clear; beside him at his head's height is clear.
+test('a card already up: 9 px over his head is on him, 13 px is clear (R-165.634)', () => {
+  const { v } = downView(412, 915, 'down');
+  const p = pokeyRect(v, 0);
+  const bw = 300, bh = 90;
+  const at = (gap: number) => cardOnHim(v, p.x0 - 100, p.y0 - gap - bh, bw, bh);
+  assert.equal(at(9), true, '9 px over his box: on his ears');
+  assert.equal(at(13), false, '13 px over his box: clear');
+  assert.equal(cardOnHim(v, p.x1 + 6, p.y0 - 20, bw, bh), false, 'beside him: clear');
+});

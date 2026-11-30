@@ -431,6 +431,16 @@ export function placeBubble(
   return best!;
 }
 
+/**
+ * Has Pokey come under a card that is already up (at bx, by, size bw x bh, screen px)? Then it moves to the half of the screen away from
+ * him (DotGuide.tsx). His box 4 px out at his sides and feet; over his head, 12 px out: his painted head and ears (R-165.634, the same
+ * reach placeBubble keeps clear)
+ */
+export function cardOnHim(v: GuideView, bx: number, by: number, bw: number, bh: number): boolean {
+  const pr = pokeyRect(v, 4);
+  return bx < pr.x1 && bx + bw > pr.x0 && by - BUBBLE_TAG_H < pr.y1 && by + bh > pr.y0 - 8;
+}
+
 /** Pokey's box on screen, grown by `m` */
 export function pokeyRect(v: GuideView, m = 24): Rect {
   const x = toScreenX(v, v.px);
