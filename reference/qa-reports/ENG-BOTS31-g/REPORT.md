@@ -1,5 +1,5 @@
 # ENG-BOTS31-g: the tier edge's walk-off over a thorn bed FIXED toy-first; the dip label FIXED; one guard of mine taken out (it cost a real roll); C, B, A NOT started; NOT frozen
-EXACT NEXT STEP (stamped Mon 11/30 2:47 PM ET): (0) The importer tests and tierBots on e8822cf14 were RUNNING at my line; their counts go to t-eng-bots31-late. (1) OPEN RED, inherited: padPause's flick (firsttimer.ts:3284, `!floorAt(p.x + 80)`
+EXACT NEXT STEP (stamped Mon 11/30 2:53 PM ET): (0) tierBots on e8822cf14 was RUNNING at my line; its counts go to t-eng-bots31-late. (1) OPEN RED, inherited: padPause's flick (firsttimer.ts:3284, `!floorAt(p.x + 80)`
 -> a jump from where he stands) fires over a thorn bed from 77 px short of a 97 px bed: castBots.test 'come down on a bank short of a
 thorn bed', CHILD easy trial 3 x3 thumbs (186/189 on e8822cf14). My guard (no flick when thornsAhead 88 px) made the toy GREEN 189/189
 but turned 3-1 expert 27 from PASS (163.1 s) into a rescue: two stalls on #62 (824-895 @9535, 71 px, 'a drop of 140 px ahead'), where
@@ -38,9 +38,11 @@ spot #35 (796-1011 @5803/5839, 'nothing in the way the bot can see') on middle 2
 (expert-25-27-da751b067.jsonl: expert 25 rescued there), so it is box f's, NOT traced. expert 27 with the guard out: PASS 163.1 s,
 0 rescues (expert-27-noguard.jsonl), the guard's cost proven on one row.
 ## 4. Gates
-tsc clean on e8822cf14. The importer tests and tierBots: my two runs straddled edits (each test file loads firsttimer.ts when it
-starts), so I stopped them; none of their counts is claimed. Re-run on e8822cf14 at my line: late. Expected red there: the toy above,
-CHILD easy trial 3 (the open defect, not hidden). Not run: x40, seedlist 1-1, the full suite, draw/clip/kbd (no drawing changed).
+tsc clean on e8822cf14. The importer tests (castBots.test, darkBots.test, firsttimer.test, firstTimerBot.test, --test-concurrency=1) on
+e8822cf14: '# tests 86 # pass 85 # fail 1', EXIT 1 (importers-e8822cf14.out): the one fail is the bank-lip toy, CHILD easy trial 3 x3,
+the OPEN defect of §0 (1), not hidden. My two earlier runs straddled edits (each file loads firsttimer.ts when it starts): stopped, no
+count claimed. tierBots on e8822cf14: RUNNING at my line, late. roadmapcheck and timecheck cannot run in this shallow clone (both say
+so). Not run: x40, seedlist 1-1, the full suite, draw/clip/kbd (no drawing changed).
 ## Polish check: bot only (no drawing, screen, stage or seed list changed); nothing to shoot.
 ## Learned
 - A toy's "thumbs" must vary what decides: here the bot's own rng (trial), not Math.random. Box f's 84 runs were 7 runs x 12 copies.
