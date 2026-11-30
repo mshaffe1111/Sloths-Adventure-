@@ -20,6 +20,7 @@ import { firstTimer, FT_ADULT, FT_CHILD, FT_CHILD_EASY, FT_EXPERT, FT_KID, FT_MI
 import { RULES, isClimb } from './eraRoll.ts';
 import { RealPlay, levelConfig } from '../../src/game/realPlay.ts';
 import { PAD_HOP_MS } from '../../src/game/padControl.ts';
+import type { Platform } from '../../src/game/types.ts';
 
 type Setting = 'easy' | 'normal';
 /** STAGE-RULES.md:77 "Every stage takes at least 2 minutes for a quick player, on every roll ... Climbs count 20 s short": the floor a run
@@ -39,9 +40,31 @@ export const CAST_BOTS: Record<string, Partial<Record<Setting, FirstTimer>>> = {
   expert: { normal: FT_EXPERT },
 };
 
+/** where a spot is on the laid stage (ENG-BOTS31-c; TAIL-31-e Learned: on a down tower every storey spans the same x, so x alone named
+ *  nothing): the wood at or just under the spot (his feet's y: within 12 px above it to 400 px below, within 8 px of its span; the
+ *  nearest by height) as '#id x0-x1@y' with ' hurt' when it hurts, and the section whose pieces or seam laid that wood ('uid template').
+ *  Over nothing: no piece, no section (never a guess); wood no section laid: the piece, no section. */
+type PlaceStage = { platforms: readonly Platform[]; gen2?: { sections: ReadonlyArray<{ uid: string; template: string; pieces?: ReadonlyArray<{ platform: Platform }>; seam?: readonly Platform[] }> } };
+export function placeOf(st: PlaceStage, x: number, y: number): { section: string | null; piece: string | null } {
+  let best: Platform | null = null;
+  for (const q of st.platforms) {
+    if (x < q.x - 8 || x > q.x + q.width + 8 || q.y < y - 12 || q.y > y + 400) continue;
+    if (!best || q.y < best.y) best = q;
+  }
+  if (!best) return { section: null, piece: null };
+  const hurt = (best as { pit?: string }).pit === 'hurt' ? ' hurt' : '';
+  const piece = `#${best.id} ${Math.round(best.x)}-${Math.round(best.x + best.width)}@${Math.round(best.y)}${hurt}`;
+  const S = st.gen2?.sections.find((q) => (q.pieces ?? []).some((k) => k.platform === best) || (q.seam ?? []).includes(best!));
+  return { section: S ? `${S.uid} ${S.template}` : null, piece };
+}
+
 export interface CastRun {
   bot: string; setting: Setting; stage: string; seed: number; end: FTRun['end']; pass: boolean; time: number; goal: FTRun['goal'];
-  rescues: number; turnBacks: number; hits: number; lives: number; hitBy: Record<string, number>; cast: FTRun['cast'] | null; stuck: Array<{ x: number; what: string }>;
+  rescues: number; turnBacks: number; hits: number; lives: number; hitBy: Record<string, number>; cast: FTRun['cast'] | null;
+  /** each stuck spot: where (x, y), what the bot said, and placeOf's section and piece */
+  stuck: Array<{ x: number; y?: number; what: string; section?: string | null; piece?: string | null }>;
+  /** each life lost: where, when, the cause booked, and placeOf's section and piece (ENG-BOTS31-c: the lives traced from the rows) */
+  lifeAt?: Array<{ x: number; y: number; t: number; cause: string; section: string | null; piece: string | null }>;
   /** the dark: rims gone over, and the ones not lit 1 s ahead (FTRun.dark; absent on a stage with no lit dark) */
   dark?: FTRun['dark'];
   error?: string;
@@ -59,10 +82,15 @@ export function castRun(bot: string, setting: Setting, stage: string, seed: numb
   const hitBy: Record<string, number> = {};
   for (const h of r.harms) hitBy[h.cause] = (hitBy[h.cause] ?? 0) + 1;
   const goalFull = !r.goal || r.goal.got >= r.goal.need;
+  // (the stage as laid for this seed, built after the run and only when a spot needs naming: the run itself is unchanged)
+  let laid: PlaceStage | null = null;
+  const stageOf = (): PlaceStage => (laid ??= new RealPlay(stage, seed).stage as unknown as PlaceStage);
+  const lives = r.harms.filter((h) => h.kind === 'life');
   return {
     bot, setting, stage, seed, end: r.end, pass: r.end === 'shrine' && goalFull && r.rescues === 0, time: r.time, goal: r.goal, rescues: r.rescues, turnBacks: r.turnBacks ?? 0,
     hits: r.harms.filter((h) => h.kind === 'hit').length, lives: r.harms.filter((h) => h.kind === 'life').length, hitBy, cast: r.cast ?? null,
-    stuck: r.stuck.map((s) => ({ x: Math.round((s as { x: number }).x), what: String((s as { what?: string }).what ?? '') })),
+    stuck: r.stuck.map((s) => { const x = Math.round(s.x), y = Math.round(s.y); return { x, y, what: String(s.what ?? ''), ...placeOf(stageOf(), x, y) }; }),
+    ...(lives.length ? { lifeAt: lives.map((h) => { const x = Math.round(h.x), y = Math.round(h.y); return { x, y, t: +h.t.toFixed(1), cause: h.cause, ...placeOf(stageOf(), x, y) }; }) } : {}),
     ...(r.dark ? { dark: r.dark } : {}),
   };
 }

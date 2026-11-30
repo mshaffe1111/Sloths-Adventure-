@@ -1924,9 +1924,45 @@ export class FirstTimerRun {
     return null;
   }
 
+  /** stepping off the `d` end of his wood (lo-hi at his feet' height y): does the walk-off come down on a hurt piece (Platform.pit
+   *  'hurt', a thorn bed) or on nothing at all (out of the world)? The span his step-off can carry him past the end: full run speed for
+   *  the fall to the first wood under the end (PHYS.maxRun, PHYS.gravDown), read every 8 px; the first wood under each is what he lands
+   *  on (ENG-BOTS31-c, cause L) */
+  private offEndHurts(lo: number, hi: number, y: number, d: -1 | 1): boolean {
+    const end = d > 0 ? hi : lo;
+    const firstUnder = (x: number) => {
+      let best: { y: number; hurt: boolean } | null = null;
+      for (const q of this.sim.platforms) if (!q.broken && q.y > y + 4 && x >= q.x && x <= q.x + q.width && (!best || q.y < best.y)) best = { y: q.y, hurt: (q as { pit?: string }).pit === 'hurt' };
+      return best;
+    };
+    const lip = firstUnder(end + d * 8);
+    const carry = lip ? Math.min(PHYS.maxRun * Math.sqrt((2 * (lip.y - y)) / PHYS.gravDown), PHYS.maxRun * 0.5) : 24;
+    for (let o = 8; o <= Math.max(8, carry); o += 8) {
+      const u = firstUnder(end + d * o);
+      if (!u || u.hurt) return true;
+    }
+    return false;
+  }
+
+  /** the run of wood downEndOf last read him on (lo-hi at his feet), for downEnd's look under its ends */
+  private downRun: { lo: number; hi: number } | null = null;
+
+  /** a way DOWN: downEndOf's end, but never an end whose step-off comes down on a hurt piece or out of the world when the other end's
+   *  does not: the end nearest the way on alone sent him off a shelf's left end, 32 px past the bank's lip under it, into the thorn bed
+   *  beyond (by either of its reads: the point straight under him, endOf, and the point 11 px past the end, the dx read, so the look is
+   *  on the answer, not on one read); a person sees the thorns under that end and steps off the other one. 3-1's s5 thorn gaps, every
+   *  traced life of TAIL-31-e (seed 1 child Normal x 638 y 2766), ENG-BOTS31-c. Both ends bad, or both clear: the answer as it was */
+  private downEnd(p: { x: number; y: number }): -1 | 0 | 1 {
+    this.downRun = null;
+    const d = this.downEndOf(p);
+    if (d === 0 || !this.downRun) return d;
+    const { lo, hi } = this.downRun;
+    return this.offEndHurts(lo, hi, p.y, d) && !this.offEndHurts(lo, hi, p.y, d > 0 ? -1 : 1) ? (d > 0 ? -1 : 1) : d;
+  }
+
   /** a way DOWN (gen2.tower.flow 'down', ENG-W3a): which way to step off, -1 or 1: toward the first point of the way on that lies under
    *  him (the route drops off a ledge's end there, towerRoute.ts dropTo). 0 on any other stage, or when it is straight under him */
-  private downEnd(p: { x: number; y: number }): -1 | 0 | 1 {
+  private downEndOf(p: { x: number; y: number }): -1 | 0 | 1 {
     if ((this.sim.stage as { gen2?: { tower?: { flow?: string } } }).gen2?.tower?.flow !== 'down') return 0;
     const pts = this.prog.pts;
     // (the run of wood he stands on: the way on under it is no way off it. On wood that lies over the way on (a catch run on over the
@@ -1941,6 +1977,7 @@ export class FirstTimerRun {
       grew = false;
       for (const q of feet) if (q.x <= hi + 2 && q.x + q.width >= lo - 2 && (q.x < lo || q.x + q.width > hi)) { lo = Math.min(lo, q.x); hi = Math.max(hi, q.x + q.width); grew = true; }
     }
+    if (under.length) this.downRun = { lo, hi };
     // (a climb vine down from his wood's height is a way off it too: read as under his wood, he went for the far end of wall-to-wall
     //  wood and stood turning over the bottom storey, 'the way on is 93 px down')
     const downVines = this.sim.vines.filter((v) => v.vineType === 'tree_climb' && !v.off && Math.abs(v.topY - p.y) <= 20 && v.bottomY > p.y + 40);

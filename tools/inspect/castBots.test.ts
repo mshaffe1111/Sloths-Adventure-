@@ -483,3 +483,53 @@ test('castBots --input: touch drives the touch layer (its minimum hold), pad the
   assert.equal(realInputOf('pad'), PAD_HOP_MS);
   assert.equal(realInputOf('fake'), undefined);
 });
+
+// (ENG-BOTS31-c, TAIL-31-e Learned: castBots rows carried x only; on a down tower every storey spans the same x, so a stuck spot or a
+// life named nothing) placeOf names the wood under a spot and the section that laid it: on two storeys at the same x it tells them
+// apart by y; a hurt piece is named hurt; a spot over nothing names no piece and no section (never a guess).
+test('placeOf: a spot is named by the wood under it and the section that laid it, storeys apart by y; a hurt bed says hurt', async () => {
+  const { placeOf } = await import('./castBots.ts');
+  const P = (id: number, x: number, y: number, w: number, o: Partial<Platform> = {}): Platform => ({ id, x, y, width: w, height: 20, type: 'solid', ...o } as Platform);
+  const upper = P(17, 359, 2602, 222), bed = P(20, 581, 2766, 96, { pit: 'hurt' } as Partial<Platform>), lower = P(58, 359, 2900, 222), stray = P(99, 2000, 100, 50);
+  const st = {
+    platforms: [upper, bed, lower, stray],
+    gen2: { sections: [
+      { uid: 's5', template: 'w3-31-thorn-gaps', pieces: [{ platform: upper }], seam: [bed] },
+      { uid: 's6', template: 'w3-31-puff-shelves', pieces: [{ platform: lower }], seam: [] },
+      // (a section as some lays hand it on: no pieces list, no seam; it names nothing and never throws: 3-1's real rows all threw here)
+      { uid: 's7', template: 'w3-31-bare' } as never,
+    ] },
+  };
+  assert.deepEqual(placeOf(st, 400, 2602), { section: 's5 w3-31-thorn-gaps', piece: '#17 359-581@2602' }, 'on the upper storey');
+  assert.deepEqual(placeOf(st, 400, 2899), { section: 's6 w3-31-puff-shelves', piece: '#58 359-581@2900' }, 'the same x, the storey below');
+  assert.deepEqual(placeOf(st, 640, 2765), { section: 's5 w3-31-thorn-gaps', piece: '#20 581-677@2766 hurt' }, 'the thorn bed, a seam piece');
+  assert.deepEqual(placeOf(st, 1500, 2600), { section: null, piece: null }, 'over nothing: no piece, no section');
+  assert.deepEqual(placeOf(st, 2010, 100), { section: null, piece: '#99 2000-2050@100' }, 'wood no section laid: the piece, no section');
+});
+
+// (ENG-BOTS31-c, cause L: TAIL-31-e §2, 3-1 seed 1's s5 thorn gaps, shapes from the lay, no stage's numbers) A shelf hangs 124 px over a
+// bank whose left lip it overhangs by only 32 px; a thorn bed lies past that lip, another past the bank's far lip, the way on runs right
+// along the bank, over the far bed and down a vine. His jump landed him up on the shelf with the way on straight under its left end:
+// downEnd took the end NEAREST that point, his step-off carried him past the lip into the bed, a life (every one of TAIL-31-e's 6 traced).
+// A person sees the thorns under that end and steps off the other one. No life, and he reaches the vine's storey.
+test('a way down: on a shelf over the way on, he never steps off an end that drops him on a thorn bed; the other end, no life', async () => {
+  const miss: string[] = [];
+  const bed = (id: number, x: number, y: number, width: number): Platform => ({ id, x, y, width, height: 90, type: 'solid', pit: 'hurt' } as Platform);
+  for (const who of await ALL()) for (let k = 1; k <= 3; k++) {
+    let hurt = false, down = false, last = '';
+    const run = downArena({
+      who, k, at: { x: 712, y: 376 }, cap: 20,
+      platforms: [thin(9001, 359, 500, 222), bed(9002, 581, 664, 96), thin(9003, 677, 500, 204), bed(9004, 881, 670, 97), thin(9005, 978, 500, 198),
+        thin(9006, 1176, 500, 104), thin(9007, 709, 376, 222), thin(9008, 931, 376, 180), thin(9009, 0, 1017, 1600),
+        // (the tower's wall at 1280, as the lay's: its bank 1176-1280 ends at the level's edge)
+        { id: 9010, x: 1280, y: -400, width: 120, height: 1500, type: 'solid' } as Platform],
+      vines: [{ x: 1202, topY: 500, bottomY: 1017 }],
+      route: [...Array.from({ length: 5 }, (_, i) => ({ x: 710 + i * 40, y: 500 })), ...Array.from({ length: 6 }, (_, i) => ({ x: 990 + i * 40, y: 500 })),
+        ...Array.from({ length: 13 }, (_, i) => ({ x: 1202, y: 540 + i * 40 })), ...Array.from({ length: 4 }, (_, i) => ({ x: 1240 + i * 40, y: 1017 }))],
+      seen: (sim) => { last = `${Math.round(sim.p.x)},${Math.round(sim.p.y)}`; if (sim.standingOn === 9002 || sim.standingOn === 9004) hurt = true; if (sim.p.grounded && sim.standingOn === 9009) down = true; },
+    }) as unknown as { harms: Array<{ kind: string }> };
+    const lives = run.harms.filter((h) => h.kind === 'life').length;
+    if (hurt || lives || !down) miss.push(`${who.name}${who.setting === 'easy' ? ' easy' : ''} thumb ${k}: ${lives ? `${lives} lives` : ''}${hurt ? ' on a thorn bed' : ''}${down ? '' : ` never reached the vine's storey (at ${last} at the end)`}`);
+  }
+  assert.deepEqual(miss, []);
+});
