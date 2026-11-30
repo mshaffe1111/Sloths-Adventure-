@@ -42,7 +42,7 @@ Written 10:50 AM ET by `date`, at the box line (10:47 AM ET): gates running at t
 | coveragecheck | PASS (15 built stages, 5 known gaps); was FAIL (a) zone:moon on 1873d49ee, fixed (d) |
 | roadmapcheck / timecheck | PASS / PASS (634 commits, 113 stamps) |
 | the CI tool line (gates.yml rolled job's test list, CI=1 FORCE_COLOR=1, pipefail) | tests 355, pass 354, fail 0, cancelled 0 (1 todo) |
-| the unit suite, shard 1 of 3 (217 files) | RUNNING at the line, finishing; totals go to t-eng-moon-late and '@parent' |
+| the unit suite, shard 1 of 3 (217 files; running at the line, ended 11:08 AM ET) | tests 1449, pass 1448, fail 0, cancelled 0, todo 1 (a test already marked TODO: '4-3 in the real engine ... the boulder fixer') |
 | UNRUN (not started by the line; the lead's word needed) | suite shards 2 and 3; tipwalk --layouts 4 (stopped 15 s in); registrycheck; tierBots; the lock as two runs vs 0060fbd26; the 16 ciTests.known.json files on head AND base; vite build + chunkcheck; seed lists; drawcheck; clipcheck + kbdcheck + buildcheck; paintcheck parts 0-2 |
 The runners: scratchpad qA.sh (suite shards) and qB.sh (the rest), in the Method update; the next box re-runs them on its own head.
 
