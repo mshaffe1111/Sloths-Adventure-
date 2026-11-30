@@ -20,15 +20,14 @@ Head 8c7a1843b = code 20a9e9b05 (`git diff 20a9e9b05 8c7a1843b` touches only ref
   src/game/mixer/support.test.ts:27, tools/validate/validate.test.ts:216/537/547/555/568, tools/validate/world1.test.ts:20/27/31/37/42/49/54.
 - **CI tool line** (39 files from gates.yml:157) on head: `# tests 355 # pass 354 # fail 0 # cancelled 0 # todo 1`, EXIT 0, 1:28-1:37 PM ET (toolline.txt).
 - **tierBots** on head: `# tests 9 # pass 9 # fail 0`, EXIT 0, 1:32-1:37 PM ET (tierbots.txt).
-- **`# tests 124 # pass 123 # fail 1`, EXIT 1 (d168.txt). The one red is src/game/mixer/stumps.test.ts:40, a
-  ciTests.known file (not in CI) that is red on the line b3c361eee with the same name (known-line.txt): INHERITED. groundSeams.test green. set for the fix** (the 16 src tests that import protoArt.ts, incl. groundSeams.test) on head: `# tests 124 # pass 123 # fail 1`, EXIT 1 (d168.txt). The one red is src/game/mixer/stumps.test.ts:40, a
-  ciTests.known file (not in CI) that is red on the line b3c361eee with the same name (known-line.txt): INHERITED. groundSeams.test green.
+- **D168 set for the fix** (the 16 src tests that import protoArt.ts, incl. groundSeams.test) on head: `# tests 124 # pass 123 # fail 1`,
+  EXIT 1 (d168.txt). The one red is src/game/mixer/stumps.test.ts:40, a ciTests.known file (not in CI) that is red on the line b3c361eee
+  with the same name (known-line.txt): INHERITED. groundSeams.test green.
 
 ## Not run (no claim)
 - The full suite on 20a9e9b05: box f's three shards never posted totals (t-eng-w3look-c-late at 78ee2725a holds only box e's c99b800e5
   totals: 4310 tests, 4307 pass, 0 fail, 3 todo). c99b800e5 -> 20a9e9b05 changes only src/game/protoArt.ts and src/game/groundSeams.test.ts
-  in src/ and tools/; the `# tests 124 # pass 123 # fail 1`, EXIT 1 (d168.txt). The one red is src/game/mixer/stumps.test.ts:40, a
-  ciTests.known file (not in CI) that is red on the line b3c361eee with the same name (known-line.txt): INHERITED. groundSeams.test green. set above stands in for the box, NOT for the suite. The suite on the landing tree is still owed.
+  in src/ and tools/; the D168 set above stands in for the box, NOT for the suite. The suite on the landing tree is still owed.
 - Box f's stock drawcheck and lock (lockall vs b3c361eee): never posted; ran in box f's container. Not rerun (each over this box).
 
 ## Lessons applied
