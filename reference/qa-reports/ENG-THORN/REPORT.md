@@ -1,22 +1,29 @@
 # ENG-THORN (R-165.604 (b)): box 9 (ENG-THORN-i), at the line 11:30 AM Mon 11/30 by `date`; t-eng-thorn-read (step 2) and candidate 0acfb2df5 (step 1)
-**EXACT NEXT STEP:** (1) STEP 1, candidate 0acfb2df5: every owed gate is RUNNING past this line on a clean tree
-at 0acfb2df5 (suite shards 1-3/3, the CI tool line + tipwalk + registrycheck, drawcheck, clipcheck, paintcheck parts 0,1,2 in sequence); 0
-'not ok' at the line. Their counts go to t-eng-thorn-read-late and '@parent'. All green (inherited reds named on both trees; buildcheck per
-the lead's ruling (a)): FREEZE 0acfb2df5 -> '@parent'; land only on 'your turn' (MOON first). (2) STEP 2: the lead judges
+**EXACT NEXT STEP:** (1) STEP 1, candidate 0acfb2df5: RUNNING past this line on a clean 0acfb2df5 tree: suite shards
+1-3/3, the CI tool line (+ tipwalk, registrycheck), drawcheck; 0 'not ok' at the line; counts to t-eng-thorn-read-late and '@parent'.
+paintcheck 0-2: READ from t-eng-thorn-read-late 3600a4971 (h's, PASS x3 on 8c191a071, src = 0acfb2df5), per the lead; not re-run.
+**clipcheck is OWED, run ALONE on 0acfb2df5 once the running gates end (the lead's word): this box's run beside 8 others is NOT A RESULT.**
+Then FREEZE 0acfb2df5 with every totals line -> '@parent'; land only on 'your turn' (MOON first). (2) STEP 2: the lead judges
 shots/box9-danger-read-lit-sheet.jpg (THORN_TIP v3 at cbf5bc4e7). (3) STEP 3 on a pass, on this branch's head: the D168 set (hurtBedsRead,
-w3Thorns, w3HurtShelf, the importers of hurtBeds.ts/protoArt.ts, hurtFloor + the readFileSync set of gates.md), drawcheck, paintcheck x3, the
-CI tool line, the lock pair (`lockall --layouts 16 --out` on 0acfb2df5, `--check` on the head), and a 1-5 pit still pixel-diffed base vs head
--> FREEZE -> land after the mechanics.
+w3Thorns, w3HurtShelf, the importers of hurtBeds.ts/protoArt.ts, hurtFloor + the readFileSync set of gates.md; h's run on 6b7d6254b: 90/1,
+the 1 inherited stumps.test.ts:40), drawcheck, paintcheck x3, the CI tool line, the lock pair (`lockall --layouts 16 --out` on 0acfb2df5,
+`--check` on the head), and a 1-5 pit still pixel-diffed base vs head -> FREEZE -> land after the mechanics.
 (box 8's report, ENG-THORN-h: 6b7d6254b:reference/qa-reports/ENG-THORN/REPORT.md; box 7's, ENG-THORN-g: 8c191a071:reference/qa-reports/ENG-THORN/REPORT.md)
 ## Step 1: the shelf's mechanics, candidate 0acfb2df5 (all run on 0acfb2df5 itself, a clean full tree, `npm ci --legacy-peer-deps`)
 No t-eng-thorn-shelf-late and no t-eng-thorn-read-late existed at this box's start (`git ls-remote` 11:10 AM), so every owed gate was run here.
 - RUNNING at the line, all started 11:11-11:19 AM on 0acfb2df5 (counts at 11:31 AM): suite `--test-shard=1/3` 425 ok, 0 not ok; `2/3` 380
   ok, 0 not ok; `3/3` 270 ok, 0 not ok. CI tool line (gates.yml:157, then tipwalk --layouts 4, then registrycheck): 94 ok, 0 not ok so far.
-  drawcheck: 15 of 20 scenarios played per orientation, no verdict yet. clipcheck: building/walking, no verdict yet. paintcheck part 0/3:
-  stages 1-1, 1-4, 1-7, 1-10 so far (parts 1/3 and 2/3 follow in the same command).
+  drawcheck: 24 of 40 scenario runs played (11:33 AM), no verdict yet; one page 'Target crashed' (OOM, 1-2 upright) and retried by drawcheck.
+  Note: box 7 printed the same 0-'not ok' tallies (425/380/270, 94) at its line: the long files are still running; no verdict until EXIT.
 - One kernel OOM kill at about 11:24 AM: a chrome-headless of this box's BEFORE stills (`Killed process 7969 (chrome-headless)`, dmesg), not
   a gate (every gate process still alive at 11:31 AM, `ps`). Named so a gate red can be checked against it.
 - buildcheck: per the lead's ruling (a), the known flake R-165.106, not re-run. tierBots 9/9 and the lock pair: box 7's (unchanged src).
+- paintcheck: the lead's word (at 11:32 AM by its message): h's late counts on t-eng-thorn-read-late 3600a4971 are the result: 0/3 `1882
+  builds of 34 stages ... PASS`, 1/3 `2028 ... PASS`, 2/3 `1928 ... PASS`, all EXIT 0, on 8c191a071 (src = 0acfb2df5). Mine (part 0/3, 5
+  stages in) was stopped by PID as a duplicate.
+- **clipcheck: NOT A RESULT.** Run beside 8 others (the lead: it must run ALONE), stopped by PID with the duplicate paintcheck and the
+  orphan shooter vites: its 6 walks died ('Target page, context or browser has been closed'), so its 'FAIL: 44 stale known entries (1108 s)'
+  is screens never visited. OWED alone (EXACT NEXT STEP 1).
 - No verdict is claimed for any gate still running (CI #93).
 ## Step 2: the stronger danger read (t-eng-thorn-read, on 6b7d6254b)
 - The lead's ruling (b) on box 8's lit sheet: Normal's brambles still read as brown twigs upright at phone size. src/game/hurtBeds.ts only, all
