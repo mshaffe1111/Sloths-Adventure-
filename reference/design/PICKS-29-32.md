@@ -34,6 +34,11 @@ size (M), else it goes to 3-3+.
 frames, heroRope.ts); the full under-any-branch move (R-160.1) waits for World 6/8. So: ENG-ROOT (the roof-root lay: a rope under the
 roof, no posts, M) is 3-2's engine piece; no HANG-SPEC mock-up and no ART-HANG job; DESIGN-31-32 designs 3-2 on A as final.
 
+**LEAD RULING 11-30 (3-2 beat 7, the W twist; KIT-W3b-h t-kit-w3b 4be3af20b):** 3-2.md row 7 asks 'the root ends over the
+ocelot's stretch'. A root W was rolled and refused by V11 16/16 (nodeCode.ts:336: ARC_32 already holds 4 of 9 content 'r', the 40% cap;
+box8/r1n-fern-root.txt). So W is a CLIMB with the fern: he drops off the entry bank into the fern behind the ocelot while its back is
+turned and leaves up the vine. The twist (the silent drop into cover behind a prowler) is kept; only the root under it changed.
+
 ## Foundations first (D40; both pitchers said it)
 World 3 has no gen2 kit (gen2/worlds: w1, w2, w5-w8): ENG-W3a (the World 3 kit, a DOWN stage proven on a real row) and W3-ART (World 3's
 standing and climb pieces, the thinnest art in the game) come BEFORE DESIGN-31-32's finals are built. 2-9 builds after 2-4/2-5/2-6's
