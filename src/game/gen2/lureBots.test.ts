@@ -43,7 +43,7 @@ import { keptFoes } from './pipeline.ts';
 import { LISTED } from './listed.ts';
 import { packPlan, plantSeedList } from './seedList.ts';
 import type { RealPlay } from '../realPlay.ts';
-import { built, cfg as lureCfg, DRAFT, onFloor, W3_OCELOT } from './lureHarness.ts';
+import { built, cfg as lureCfg, DRAFT, onFloor, toyOcelot, W3_OCELOT } from './lureHarness.ts';
 import { firstTimer, FT_ADULT, FT_CHILD, FT_CHILD_EASY, FT_EXPERT, FT_KID, FT_MIDDLE, FT_MIDDLE_EASY, SKILLS, type FirstTimer } from '../../../tools/inspect/firsttimer.ts';
 import type { CastPlay } from '../castPlay.ts';
 
@@ -56,8 +56,8 @@ function callRun(who: FirstTimer) {
   const packed = packPlan({ seed: st.gen2.seed, rerolls: st.gen2.rerolls, plan: st.gen2.plan, foes: [...keptFoes(st)] }, dict);
   // (the game builds the setting's own roll from the pinned plan: on Easy the toy stands elsewhere, so it is read off the Easy build)
   const ref = who.setting === 'easy' ? buildGen2Stage({ config: lureCfg, kit, seed, difficulty: 'easy' }) : st;
-  const e0 = ref.enemies.find((q) => q.type === 'ocelot' && onFloor(ref.platforms, q.x, q.y + (W3_OCELOT.footY ?? 0)))!;
   const stone = ref.proto!.cast!.sounds![0];
+  const e0 = toyOcelot(ref, stone, ref.proto!.cast!.lures![0])!;
   const row = LISTED[LURE_TOY] as { kit: () => typeof kit }, realKitOf = row.kit;
   row.kit = () => kit;
   return (() => {

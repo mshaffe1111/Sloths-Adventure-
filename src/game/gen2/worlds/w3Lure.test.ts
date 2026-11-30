@@ -26,7 +26,22 @@ import type { LurePost } from '../../predators/lure.ts';
 import type { SoundPost } from '../../castPlay.types.ts';
 import type { Enemy, Platform } from '../../types.ts';
 
-import { built, cfg, DRAFT, kitOf, onFloor, PATCH, TOY_THREAT, TOY_W, W3_OCELOT } from '../lureHarness.ts';
+import { built, cfg, DRAFT, kitOf, onFloor, PATCH, TOY_THREAT, TOY_W, toyOcelot, W3_OCELOT } from '../lureHarness.ts';
+
+/** R-165.628 (KIT-W3b-e): the toy's ocelot is the one on the STONE's floor whose round holds the stone and the patch. PLANT: the old pick
+ *  ('the first ocelot on any floor >= TOY_W', lureHarness.ts:73 before this fix) takes a root brick's ocelot on 3-2's draft (W3_ROOTS lay
+ *  ocelots on long stone floors before the toy) whose round misses the stone: RED by name; the new pick holds both: GREEN. */
+test('the toy\'s ocelot is picked on the stone\'s floor (R-165.628); PLANT the old any-floor pick takes a root brick\'s ocelot that misses the stone', () => {
+  const { st } = built();
+  const stone = st.proto!.cast!.sounds![0], patch = st.proto!.cast!.lures![0];
+  const holds = (e: Enemy | undefined) => !!e && stone.x >= e.patrolMinX && stone.x <= e.patrolMaxX && patch.x >= e.patrolMinX && patch.x <= e.patrolMaxX;
+  const e = toyOcelot(st, stone, patch);
+  assert.ok(holds(e), 'the new pick: an ocelot whose round holds the stone and the patch');
+  const floor = onFloor(st.platforms, stone.x, stone.y)!;
+  assert.ok(e!.x >= floor.x && e!.x <= floor.x + floor.width, 'the new pick stands on the stone\'s floor');
+  const old = st.enemies.find((q) => q.type === 'ocelot' && onFloor(st.platforms, q.x, q.y + (W3_OCELOT.footY ?? 0)));
+  assert.ok(old && old !== e && !holds(old), `PLANT: the old any-floor pick (ocelot at x ${old && Math.round(old.x)}) must be a root brick's ocelot whose round misses the stone at x ${Math.round(stone.x)}`);
+});
 
 const teleported = (cast: CastPlay) => { (cast as unknown as { fall: FallState }).fall = newFall(); };
 interface Played { sim: RealPlay; e: Enemy; cast: CastPlay; stone: SoundPost; patch: LurePost; zones: readonly Zone[]; floor: Platform }
