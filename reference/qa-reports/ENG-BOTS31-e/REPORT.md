@@ -36,23 +36,18 @@ past the frame-1 catch that the arena's 2-2 assist gives Easy at 484. downArena'
 FirstTimerRun.airFrom would. Asserted: never grounded on the catch, and the first landing is on the bank.
 COUNTS: RED on e14ea4997's bot: '# pass 0 # fail 1', 15/21 (CHILD, CHILD easy, MIDDLE, MIDDLE easy, EXPERT: back on the catch 1-7
 frames; KID and ADULT have no push back). GREEN on 638ae3f6a: '# pass 1 # fail 0', 21/21.
-My own toy errors on the way, all caught before any commit:
-- a longer catch (to 501) showed a different 20 s stand;
-- the stand() start snapped him onto the catch;
-- the route's first point on the catch steered every bot back;
-- a start with no take-off recorded hid the fix.
+My own toy errors, all caught before any commit: a catch run to 501 (a different 20 s stand), the stand() snap onto the catch,
+a route point behind him, no take-off recorded.
 
 ## 3. The fix (tools/inspect/firsttimer.ts carryToLip, :1959)
 - The wood he left is the piece under his take-off (airFrom). While his feet are within FORGIVE.mantle + 4 of its top, the push back
   waits. That clears both the 14 (+6 assist) px landing catch and the 26 px hoist. He coasts ({}, no airLet) and reads the spot again
   each frame. The read is latched once he is clear, as before.
 - The spot is never within LAND_HALF + FORGIVE.landPx of that end.
-- Unchanged: no hurt piece past the lip, no steer.
 
 ## 4. Polish check / gates
-Bot only: no drawing, screen or stage changed. tsc: no output, so no errors. Importer tests 84/84, tierBots 9/9, 1-1 seed list PASS
-(the counts lines are at the top).
-Not run: the full suite, x40, the freeze shards.
+Bot only: no drawing, screen or stage changed. tsc clean; importer 84/84, tierBots 9/9, 1-1 PASS (counts at the top). Not run:
+the full suite, x40, the freeze shards.
 
 ## Learned
 - Check the hand-over's diagnosis against the frames before fixing. Box d's cause was right, but the mechanism is the engine's landing
