@@ -1,0 +1,30 @@
+Sun Nov 29 19:34:03 EST 2026
+head 3fc72821b
+DYDROPS normal 1: errors 0; thorn-gaps 2 hurt hollows (w3-thorn,w3-thorn); w3-still-dark@n2 drops 90 px; w3-shelf-hops@n4 drops 72/65/65 px
+DYDROPS easy 1: errors 0; thorn-gaps 2 hurt hollows (w3-moss,w3-moss); w3-still-dark@n2 drops 90 px; w3-shelf-hops@n4 drops 72/65/65 px
+DYDROPS normal 2: errors 0; thorn-gaps 2 hurt hollows (w3-thorn,w3-thorn); w3-still-dark@n2 drops 92 px; w3-shelf-hops@n4 drops 65/62/66 px
+DYDROPS easy 2: errors 0; thorn-gaps 2 hurt hollows (w3-moss,w3-moss); w3-still-dark@n2 drops 92 px; w3-shelf-hops@n4 drops 65/62/66 px
+DYDROPS normal 3: errors 0; thorn-gaps 2 hurt hollows (w3-thorn,w3-thorn); w3-still-dark@n2 drops 107 px; w3-shelf-hops@n4 drops 71/76/65 px
+DYDROPS easy 3: errors 0; thorn-gaps 2 hurt hollows (w3-moss,w3-moss); w3-still-dark@n2 drops 107 px; w3-shelf-hops@n4 drops 71/76/65 px
+DYDROPS normal 4: errors 0; thorn-gaps 2 hurt hollows (w3-thorn,w3-thorn); w3-still-dark@n2 drops 94 px; w3-drops@n3 AMBIGUOUS (2 runs); w3-shelf-hops@n4 drops 62/72/67 px
+DYDROPS easy 4: errors 0; thorn-gaps 2 hurt hollows (w3-moss,w3-moss); w3-still-dark@n2 drops 94 px; w3-drops@n3 drops 125/135 px; w3-shelf-hops@n4 drops 62/72/67 px
+DYDROPS normal 5: errors 0; thorn-gaps 2 hurt hollows (w3-thorn,w3-thorn); w3-still-dark@n2 drops 97 px; w3-drops@n3 drops 122/154 px; w3-shelf-hops@n4 drops 66/76/62 px
+DYDROPS easy 5: errors 0; thorn-gaps 2 hurt hollows (w3-moss,w3-moss); w3-still-dark@n2 drops 97 px; w3-drops@n3 drops 122/154 px; w3-shelf-hops@n4 drops 66/76/62 px
+DYDROPS normal 6: errors 0; thorn-gaps 2 hurt hollows (w3-thorn,w3-thorn); w3-still-dark@n2 drops 105 px; w3-shelf-hops@n4 drops 70/65/77 px
+DYDROPS easy 6: errors 0; thorn-gaps 2 hurt hollows (w3-moss,w3-moss); w3-still-dark@n2 drops 105 px; w3-shelf-hops@n4 drops 70/65/77 px
+DYDROPS normal 7: errors 0; thorn-gaps 2 hurt hollows (w3-thorn,w3-thorn); w3-still-dark@n2 drops 100 px; w3-shelf-hops@n4 drops 79/70/68 px
+DYDROPS easy 7: errors 0; thorn-gaps 2 hurt hollows (w3-moss,w3-moss); w3-still-dark@n2 drops 100 px; w3-shelf-hops@n4 drops 79/70/68 px
+DYDROPS normal 8: errors 0; thorn-gaps 2 hurt hollows (w3-thorn,w3-thorn); w3-still-dark@n2 drops 108 px; w3-shelf-hops@n4 drops 67/68/78 px
+DYDROPS easy 8: errors 0; thorn-gaps 2 hurt hollows (w3-moss,w3-moss); w3-still-dark@n2 drops 108 px; w3-shelf-hops@n4 drops 67/68/78 px
+DYDROPS COUNTS: 16 rolls on the real row 3-1; 36 laid sections of the three; 1 ambiguous; sight 300 px; thorn gaps with 2 hurt hollows: 16/16
+  w3-drops (w3.ts:148-149 dy [110, 150]): 6 built drops, min 122 max 154 px; past 300: 0
+  w3-shelf-hops (w3.ts:324-326 dy [60, 80]): 48 built drops, min 62 max 79 px; past 300: 0
+  w3-still-dark (w3.ts:354 dy [90, 110]): 16 built drops, min 90 max 108 px; past 300: 0
+  w3-still-dark-3-1 (w3.ts:354 via w3StillDark31 dy [90, 110]): 0 built drops, min - max - px; past 300: 0
+DYDROPS SERVES (LISTED kits' pools, 15 rows read):
+  w3-drops: 3-1
+  w3-shelf-hops: 3-1
+  w3-still-dark: 3-1
+  w3-still-dark-3-1: no listed row
+probe exit 0
+Sun Nov 29 19:36:02 EST 2026
