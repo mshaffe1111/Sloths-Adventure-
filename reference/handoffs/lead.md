@@ -11,12 +11,14 @@ higher bar you start from). This block is the status only.
 ## RIGHT NOW (11-29 SUNDAY WRAP, written ~8:35 PM ET 11-29; this block wins over everything below; the lead is still session_01FhBbYMA2VnzJXGxeHFhKxi)
 MATT 6:42 PM: 'Lets run for a couple hours'; he chose '2 helpers (Recommended)'. LIMIT: seven-day 'allowed_warning' (resets Wed 12-02
 2:00 AM ET): stay LEAN (2 lanes, one question at go). Matt set '/advisor fable' (R-165.622 in progress). NOTHING NEW STARTS until Matt's go.
-LANDER-e (session_01FhBbYLWjAHpHpDSeUmzAEv, t-eng-w3-cand, code 804ed56a5) may still be running at this wrap: ONE candidate = 7004f61b9
+LANDED 8:40 PM: t-eng-w3 = 0060fbd269270debbc506a39c517336cdb40d538 (lead checked ls-remote, ff from 7004f61b9, only qa-reports after 804ed56a5;
+LANDER-e archived, $7.28). It holds: ONE candidate = 7004f61b9
 + thorn beds 03b7c2f39 + flag fallback 018c391e7 + the clock 3db4b1181 by hash (3 hunks, none in logic) + roll 15's natural test retired
 (it could not fail; its stood twin is tighter). REPORTED by LANDER-e on 804ed56a5 (shard files NOT pushed at the wrap: reported, not read by the lead): suite 1403/0, 1495/0 (2 todo),
 1354/0 (1 todo); CI tool line 354/0 (1 todo). Lead checked: no todo/skip added 7004f61b9..804ed56a5; nothing outside qa-reports after 804ed56a5. Still running: tierBots, lock --check, and the 16 files of ciTests.known.json on BOTH 804ed56a5 and 7004f61b9 (CI's glob skips
-them; R-165.576 lives there). It LANDS ITSELF only if no red is new against the base (approved). AT GO: ls-remote t-eng-w3: if it moved
-past 7004f61b9, read the LANDER-e REPORT on t-eng-w3-cand(-late) for the totals and check the hash; if not, read its EXACT NEXT STEP.
+them; R-165.576 lives there). FINAL (lead read the files): tierBots 9/9; lock 102/102 unchanged; the 16 ciTests.known files 114/100/14 on BOTH trees, red sets
+identical: all 14 INHERITED (support:27/:42 R-165.576, stumps:40, validate x5, world1 x7). REPORT on t-eng-w3-cand-late 305a59d04.
+NOT run on it (release gates): drawcheck, clipcheck, paintcheck, the build, artcheck, chunkcheck: owed on the integration head.
 3-1 (t-kit-w3a 189c368a4; scratch t-kit-w3a-try 4a2307369): THE FIRST CLEAN 3-1: on the try tree (kit + the three heads + hurt gaps)
 R1 16/16 clean, every beat laid, one real build 6-7 s first try. Tonight's kit fixes: thorn gaps hurt (w3ThornGaps31, storey-scoped),
 the combine's gap hurt (f2892276a, w3ShaftDrops31), R-165.623 ALL THREE teach lines were unlaid (each on a 3-1 own copy in no pool):
