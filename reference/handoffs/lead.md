@@ -8,6 +8,33 @@ reference/TEAM.md "Cost rules", LESSONS.md D45. The lead never touches code (Mat
 
 READ FIRST: reference/notes/lead-retro-2026-11-27.md (your mission: 2-hour levels; trust no helper; the last lead's failures and the
 higher bar you start from). This block is the status only.
+## RIGHT NOW (11-30 MONDAY WRAP, written ~4:15 PM ET 11-30; this block wins over everything below; the lead is still session_01FhBbYMA2VnzJXGxeHFhKxi)
+MATT 10:05 AM: big progress, focus, set next week for 2-hour levels (R-165.627). 12:57 PM: 'At 90% now' (weekly limit; resets WED 12-02 2:00 AM
+ET). He chose '2 engine lanes, stop ~97%' (R-165.652): ALL LANES ARE NOW STOPPED; nothing runs. 3-1's test link moved from Tue 6 PM to WEDNESDAY
+EVENING (told). He asked 'what can we get pushed': no release (no World 3 level playable; the line is 600+ commits ahead of main d64312fb2 /
+0.10.5, none in a shipped stage; lock 102/102); landings only.
+LANDED TODAY ON t-eng-w3 (each freeze's totals files opened by the lead): b3c361eee the moonlight stair (+ World 3 verdicts on every roll, R-165.537)
+-> 2d361eafe the shared World 3 bricks -> f042d8600 the thorn shelf mechanics (R-165.604 b) -> 0cf2f2622 3-1's look items 1-5 + the GLOWWORM SKY
+(passed the lead's look at pass 3; Matt sent before/after stills) + R-165.650 (a zooming camera keeps its ground/wall tiles). LINE = 0cf2f2622.
+WED 2 AM, RESUME IN THIS ORDER (each from its branch's EXACT NEXT STEP; lanes back to the cap of 4):
+1. K1 3-1: KIT-W3a-ah packet (reference/packets/2026-11-30/KIT-W3a-ah.md) from t-kit-w3a 8bb286369: merge 0cf2f2622 by hash; R1 is 15/16 on the
+   ENGINE's R-165.648 (the dark judge does not share the tower's wall line: engine, 2 h, NO OWNER YET: give it the E lane first); w3Thorns :150/:189
+   (R-165.651) re-run now the thorn shelves are in; name the sky lip on every S brick; READY-31.
+2. E engine: R-165.648 (dark judge vs tower wall), then R-165.636's always-lit cap light, then the bots: ENG-BOTS31 resumes from t-eng-bots31
+   95bbc038b (24 life runs PASS 10/24 from 2, lives 0 from 27, rescues 20 from 75; open: #62 cause C towerRoute seam route, #35 bounce mushroom with
+   no steer, causes B, A; then x40, then BOTS31 frozen as one: a-'s shard 3 never finished). TAIL-31-d (castBots x40 on 3-1's final kit head) after.
+3. ART (HF environment): ART-W3CAP-b packet (caps: stalks to the water, organic spots, no beam; + R-165.649 re-ship 3-1's over-large art), then the
+   bough repaint (R-165.646; spec at the top of t-kit-w3-shared-2 8023c32a3's EXACT NEXT STEP; the catalog's stone rows already 'grounded').
+4. 3-2: ENG-PLACE-c from t-eng-place 1143fe139 (cadence code ce6df12d5; the 1-1 list rebuild; AND box b's lock moved 7 SHIPPED stages
+   5-9, 6-5, 6-9, 7-5, 7-9, 8-8, 8-9: bisect + castBots-judge each before anything lands, D170); then KIT-W3b-j (3-2's own quiet line in
+   w3-root-teach's run-in, R-165.645).
+ARCHIVE at the first Wed check-in (all done or stopped): ENG-W3LOOK-e/-f/-g/-h, ENG-THORN-i/-g/-h (h: check t-eng-thorn-read-late first),
+KIT-W3-SHARED-c/-d, ENG-BOTS31-a/-c/-d/-e/-f/-g/-h, ENG-PLACE-b/-c, ART-W3CAP, ENG-W3LOOK-a, KIT-W3a-ag, KIT-W3b-g, KIT-W3-SHARED-a.
+OWED: Matt's scorecard + W3-WEEK2.md re-dated (3-1 link Wed evening; every later date +1 day at least), the retro (rules proposed today:
+a toy reads frozen data; every exported SectionTemplate sits in a pool; a teach socket goes on a brick whose first lay is its beat; a landing that
+adds a judge moves rolls without moving a brick: classify on base + landing alone), LEVEL-LOG rows, DATA-DAILY (last 11-25).
+GATES.MD GAINED TODAY: a shard names a file it holds; guard every file list; check every total against its expected count.
+
 ## RIGHT NOW (11-29 SUNDAY WRAP, written ~8:35 PM ET 11-29; this block wins over everything below; the lead is still session_01FhBbYMA2VnzJXGxeHFhKxi)
 MATT 6:42 PM: 'Lets run for a couple hours'; he chose '2 helpers (Recommended)'. LIMIT: seven-day 'allowed_warning' (resets Wed 12-02
 2:00 AM ET): stay LEAN (2 lanes, one question at go). Matt set '/advisor fable' (R-165.622 in progress). NOTHING NEW STARTS until Matt's go.
