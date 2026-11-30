@@ -8,6 +8,7 @@
 import { drawPickup, pickupReady } from './pickupSprites.ts';
 import { stageLooks } from './stagePlan.ts';
 import { drawW1Pits, paintedBank, sideOverHollow, waterAcross } from './w1Pits.ts';
+import { drawHurtBeds } from './hurtBeds.ts';
 import { drawHollowLog } from './w1NewArt.ts';
 import { drawCutArt } from './w1CutArt.ts';
 import { drawCrumbleTile } from './crumbleArt.ts';
@@ -1889,6 +1890,10 @@ export function drawProtoScene(
     if (!vis(p) || !p.push || p.art) continue; // (a pushed boulder is World 4's to paint: w4Play.ts)
     drawLogArt(ctx, p, t - (st.movedAt.get(p.id) ?? -9) < 0.2);
   }
+  // (a hollow whose piece names its hurt floor's art, in a world with no pit painter of its own: its thorn bed or moss, hurtBeds.ts. Drawn
+  // after the shelves: a wall-less bed's piece IS the world's shelf (pipeline.ts, NO BED FLOATS), and drawn under it Easy's moss hid behind
+  // the slab, a plain shelf that sets him back (ENG-THORN box 4's stills). World 1's hollows name no art here: nothing drawn for them)
+  drawHurtBeds(ctx, platforms, view);
   void trees;
   return true;
 }
