@@ -11,7 +11,11 @@ NOT FROZEN YET, NOT LANDED. Code head **t-kit-w3-shared 673cd050f** (pushed, ls-
    - base 0060fbd26: `lockall-out-base-0060fbd26.txt` (`--layouts 16 --out base.json`), `known16-base-0060fbd26.txt`.
    The bar: 0 fail except the reds inherited from the base, each named by file:line from the SAME run on both trees (known16 is the
    one gate run on both). Lock: shipped stages byte-identical; World 3 draft stages moving is expected (the bricks), each named.
-   At the line (11:41): shard 1/3 366 ok / 0 not ok, shard 2/3 327 / 0 (partial), base lock at 7-2.
+   At 11:41: shard 1/3 366 ok / 0 not ok, shard 2/3 327 / 0 (partial).
+   **DONE on the base 0060fbd26 (11:47):** lock recorded, 'lock: wrote 3264 builds of 102 stages', exit 0 (base.json lives in this
+   box's scratchpad: if the container is gone, re-record it on 0060fbd26 by hash with the same `--layouts 16`); the 16 known files
+   **114 tests, 100 pass, 14 fail** (LANDER-e's freeze line on 0060fbd26 reads the same 100/14: the inherited reds; name each by
+   file:line against the head's run, `known16-base-0060fbd26.txt`).
 2. If all green: **FREEZE -> '@parent'** with every counts line; land only on 'your turn' (after the moonlight stair and the thorn shelves).
 3. **Step 4, the stills: CUT from this box, NOT SHOT** (my call at 11:40: no listed row lays the bricks; 3-2..3-9 are drafts, so it
    needs a draft harness, not shoot.mjs). The plan: ENG-LURE's pattern (commit 6a3b68110, `reference/qa-reports/ENG-LURE/stills/toyshoot.mjs.txt`
@@ -21,6 +25,11 @@ NOT FROZEN YET, NOT LANDED. Code head **t-kit-w3-shared 673cd050f** (pushed, ls-
    x0); upright 390x844 and sideways 844x390, Normal and Easy, cropped to the brick at Pokey's scale. The bounce bricks (w3-bounce-up,
    w3-bounce-pair, lit/dark) need a code with a 'b' node (3-9's 'Pb1&<:&ocelot*2'). 14 bricks: the 12 of w3LevelBricks + w3-shelves(-dark).
    Run it AFTER the gates finish (4 CPUs; the gates hold them now).
+   **Tried once at 11:43 anyway, with the CPUs on the gates: `stills/brickshoot.mjs` (this harness, committed) reached 'planted'
+   (seed 3 Normal lays 6 of the 14: w3-rise-climb-over-dark, w3-rise-climb-dark, w3-fall-climb-dark, w3-fall-climb-hollow,
+   w3-shelves-dark, w3-shelves) and then 'TIMEOUT engine': `__engine()` had no currentStage + player 240 s after `__play('3-2', 1)`,
+   no pageerror (`stills/run1-seed3-normal.log`). NO STILLS. Next: re-run on idle CPUs; if it times out again, read the page console
+   (a build that threw inside launchEngine) before raising the wait. Other seeds/codes for the other 8 (the bounce pair needs a 'b' node).**
 
 ## What this box did (every count ALONE, one file per process; files in this folder)
 - **Step 2, :142 ('seed 3 easy: 0 on Easy')**: ROOT CAUSE traced (`probe/cut-s3e.txt`, a temporary log in pipeline.ts, reverted before
