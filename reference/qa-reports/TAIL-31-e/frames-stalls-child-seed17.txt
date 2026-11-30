@@ -1,0 +1,60 @@
+    f 381.00 335,8806 g1 vx0 pad {} on 58
+    DBG t381.00 dir-1 gw- tgt424,8850
+    RET 3138
+    f 381.03 335,8806 g1 vx0 pad {} on 58
+    DBG t381.03 dir-1 gw- tgt424,8850
+    RET 3138
+    f 381.07 335,8806 g1 vx0 pad {} on 58
+    DBG t381.07 dir-1 gw- tgt424,8850
+    RET 3138
+    f 381.10 335,8806 g1 vx0 pad {} on 58
+    DBG t381.10 dir-1 gw- tgt424,8850
+    RET 3138
+    f 381.13 335,8806 g1 vx0 pad {} on 58
+    DBG t381.13 dir-1 gw- tgt424,8850
+    RET 3138
+    f 381.17 335,8806 g1 vx0 pad {} on 58
+    DBG t381.17 dir-1 gw- tgt424,8850
+    RET 3138
+    f 381.20 335,8806 g1 vx0 pad {} on 58
+    DBG t381.20 dir-1 gw- tgt424,8850
+    RET 3138
+    f 381.23 335,8806 g1 vx0 pad {} on 58
+    DBG t381.23 dir-1 gw- tgt424,8850
+    RET 3138
+    f 381.27 335,8806 g1 vx0 pad {} on 58
+    DBG t381.27 dir-1 gw- tgt424,8850
+    RET 3138
+    f 381.30 335,8806 g1 vx0 pad {} on 58
+    DBG t381.30 dir-1 gw- tgt424,8850
+    RET 3138
+    f 381.33 335,8806 g1 vx0 pad {} on 58
+    DBG t381.33 dir-1 gw- tgt424,8850
+    f 381.37 335,8806 g1 vx0 pad {} on 58
+    DBG t381.37 dir-1 gw- tgt424,8850
+    f 381.40 335,8806 g1 vx0 pad {} on 58
+    DBG t381.40 dir-1 gw- tgt424,8850
+    f 381.43 335,8806 g1 vx0 pad {} on 58
+    DBG t381.43 dir-1 gw- tgt424,8850
+    f 381.47 335,8806 g1 vx0 pad {} on 58
+    DBG t381.47 dir-1 gw- tgt424,8850
+    f 410.50 743,9419 g1 vx0 pad {} on 61
+    DBG t410.50 dir1 gw- tgt833,9419
+    f 410.53 743,9419 g1 vx0 pad {} on 61
+    DBG t410.53 dir1 gw- tgt833,9419
+    f 410.57 743,9419 g1 vx0 pad {} on 61
+    DBG t410.57 dir1 gw- tgt833,9419
+    f 410.60 743,9419 g1 vx0 pad {} on 61
+    DBG t410.60 dir1 gw- tgt833,9419
+    f 410.63 743,9419 g1 vx0 pad {} on 61
+    DBG t410.63 dir1 gw- tgt833,9419
+    f 410.67 743,9419 g1 vx0 pad {} on 61
+    DBG t410.67 dir1 gw- tgt833,9419
+    f 410.70 743,9419 g1 vx0 pad {} on 61
+    DBG t410.70 dir1 gw- tgt833,9419
+    f 410.73 743,9419 g1 vx0 pad {} on 61
+    DBG t410.73 dir1 gw- tgt833,9419
+    f 410.77 743,9419 g1 vx0 pad {} on 61
+    DBG t410.77 dir1 gw- tgt833,9419
+    f 410.80 743,9419 g1 vx0 pad {} on 61
+    DBG t410.80 dir1 gw- tgt833,9419

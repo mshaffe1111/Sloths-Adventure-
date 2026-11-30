@@ -1,0 +1,10 @@
+import '/tmp/claude-0/-home-user-Sloths-Adventure-/19ff624a-c77f-5a2f-8282-4f4d252d54af/scratchpad/tree/tools/engine/draft.ts';
+import { RealPlay } from '/tmp/claude-0/-home-user-Sloths-Adventure-/19ff624a-c77f-5a2f-8282-4f4d252d54af/scratchpad/tree/src/game/realPlay.ts';
+import { towerCorners } from '/tmp/claude-0/-home-user-Sloths-Adventure-/19ff624a-c77f-5a2f-8282-4f4d252d54af/scratchpad/tree/tools/inspect/towerRoute.ts';
+const [seed, y0, y1] = process.argv.slice(2).map(Number);
+const st: any = new RealPlay('3-1', seed).stage;
+const c = towerCorners(st, { x: st.spawnX, y: st.spawnY })!;
+console.log(c.filter((q: any) => q.y >= y0 && q.y <= y1).map((q: any) => `(${Math.round(q.x)},${Math.round(q.y)})`).join(' '));
+console.log('plats', st.platforms.filter((q: any) => q.y >= y0 - 20 && q.y <= y1).map((q: any) => `#${q.id}${q.type}[${Math.round(q.x)}-${Math.round(q.x + q.width)}@${Math.round(q.y)}]`).join(' '));
+console.log('vines', st.vines.filter((v: any) => v.bottomY >= y0 && v.topY <= y1).map((v: any) => `${v.vineType}${Math.round(v.x)}[${Math.round(v.topY)}-${Math.round(v.bottomY)}]`).join(' '));
+console.log('turns', JSON.stringify(st.gen2.tower.turns.filter((t: any) => t.from >= y0 - 300 && t.from <= y1)));

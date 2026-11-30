@@ -1,0 +1,9 @@
+== expert seed 1 end shrine rescues 1 
+STUCK [s18 w3-31-sig-spray-drop] 397,9906 t220.3 dur20 resctrue | in a dip 104 px deep | solid#112[313-618@9906] | 
+LIFE [s5 w3-31-thorn-gaps] 658,2766 t142.5 pit | solid#17[359-581@2602] solid#18[677-881@2602] solid#20[581-677@2766] solid#77[245-581@2766] | 
+== expert seed 17 end shrine rescues 5 
+STUCK [s15 w3-31-sig-lip-fall] 429,7508 t252.3 dur9.8 rescfalse | a drop of 48 px ahead, the way on is 126 px down | solid#49[189-372@7556] solid#50[435-582@7508] solid#52[372-435@7626] | 
+STUCK [s17 w3-31-sig-fungus-steps] 327,8806 t271.3 dur20 resctrue | the way on is 66 px down | solid#58[239-419@8806] solid#59[430-595@8937] solid#107[125-430@8937] | 
+STUCK [s18 w3-31-sig-pool-drop] 739,9419 t296.7 dur20 resctrue | in a dip 174 px deep, the way on is 111 px down | solid#61[630-833@9419] solid#62[421-621@9626] solid#111[621-947@9626] solid#145[833-1015@9419] | 
+LIFE [s5 w3-31-thorn-gaps] 674,2765 t106.6 pit | solid#17[377-599@2604] solid#18[693-902@2604] solid#20[599-693@2765] solid#79[263-599@2765] | 
+LIFE [s5 w3-31-thorn-gaps] 674,2765 t183.1 pit | solid#17[377-599@2604] solid#18[693-902@2604] solid#20[599-693@2765] solid#79[263-599@2765] | 

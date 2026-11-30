@@ -1,0 +1,16 @@
+== child seed 1 end shrine rescues 4 
+STUCK [s8 w3-31-puff-shelves] 765,3875 t420 dur13 rescfalse | a drop of 238 px ahead, the way on is 130 px down | solid#26[504-768@3875] | 
+STUCK [s12 w3-ledge] 390,6300 t445.1 dur9.6 rescfalse | in a dip 287 px deep, the way on is 341 px down | solid#91[248-428@6300] solid#132[402-582@6473] solid#159[66-248@6300] | 
+STUCK [s18 w3-31-sig-spray-drop] 408,9906 t530.1 dur20 resctrue | in a dip 104 px deep | solid#112[313-618@9906] | 
+LIFE [s5 w3-31-thorn-gaps] 638,2766 t180.1 pit | solid#17[359-581@2602] solid#18[677-881@2602] solid#20[581-677@2766] solid#77[245-581@2766] | 
+LIFE [s5 w3-31-thorn-gaps] 658,2766 t323.3 pit | solid#17[359-581@2602] solid#18[677-881@2602] solid#20[581-677@2766] solid#77[245-581@2766] | 
+== child seed 17 end shrine rescues 2 
+STUCK [s8 w3-31-puff-shelves] 738,3872 t260.2 dur11.1 rescfalse | the way on is 108 px down | solid#26[534-798@3872] | 
+STUCK [s15 w3-31-sig-lip-fall] 416,7626 t328.2 dur12.7 rescfalse | in a dip 70 px deep, a drop of 145 px ahead | solid#52[372-435@7626] solid#100[75-590@7771] | 
+STUCK [s17 w3-31-sig-fungus-steps] 300,8806 t382.7 dur20 resctrue | in a dip 127 px deep | solid#58[239-419@8806] solid#59[430-595@8937] solid#107[125-430@8937] | 
+STUCK [s18 w3-31-sig-pool-drop] 744,9419 t414 dur20 resctrue | in a dip 174 px deep, the way on is 99 px down | solid#61[630-833@9419] solid#62[421-621@9626] solid#111[621-947@9626] solid#145[833-1015@9419] | 
+LIFE [s5 w3-31-thorn-gaps] 674,2765 t178.1 pit | solid#17[377-599@2604] solid#18[693-902@2604] solid#20[599-693@2765] solid#79[263-599@2765] | 
+== child seed 12 end shrine rescues 2 
+STUCK [s14 w3-31-sig-lip-fall] 845,6934 t195.8 dur9.3 rescfalse | in a dip 70 px deep, a drop of 131 px ahead | solid#48[826-887@6934] solid#99[658-1188@7065] | 
+STUCK [s15 w3-31-sig-spray-drop] 388,7521 t216.1 dur20 resctrue | nothing in the way the bot can see | solid#102[293-606@7521] | 
+STUCK [s20 w3-31-sig-puff-drop] 684,10993 t302 dur20 resctrue | in a dip 113 px deep, the way on is 90 px down | solid#68[500-778@11135] solid#122[778-1119@11135] solid#157[395-575@10993] solid#158[575-803@10993] | 

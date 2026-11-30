@@ -1,0 +1,13 @@
+== middle seed 3 end shrine rescues 5 
+STUCK [s7 w3-root-down] 997,3141 t101.6 dur13.1 resctrue | a 347 px wall ahead | solid#22[851-1214@3141] solid#23[567-851@3141] | v1194[2627-3141]
+STUCK [s8 w3-31-puff-shelves] 859,4146 t130.3 dur12.4 resctrue | nothing in the way the bot can see | solid#27[747-1000@4146] solid#84[341-747@4146] | v1026[4146-4427]
+STUCK [s9 w3-ledge] 997,4427 t144.9 dur13.7 resctrue | a trunk beside him | solid#28[720-1046@4427] | v1026[4146-4427]
+STUCK [s10 w3-cap-steps] 859,4996 t171.4 dur8.8 resctrue | nothing in the way the bot can see | solid#35[619-831@4996] solid#36[831-1210@4996] | 
+STUCK [s11 w3-31-shaft-drops] 997,5476 t187.2 dur16.1 resctrue | nothing in the way the bot can see | solid#38[879-1063@5476] solid#41[788-879@5637] solid#92[879-1177@5637] | 
+== middle seed 17 end shrine rescues 2 
+STUCK [s17 w3-31-sig-fungus-steps] 342,8806 t144.4 dur20 resctrue | the way on is 87 px down | solid#58[239-419@8806] solid#59[430-595@8937] solid#107[125-430@8937] | 
+STUCK [s18 w3-31-sig-pool-drop] 741,9419 t169.8 dur20 resctrue | in a dip 174 px deep, the way on is 99 px down | solid#61[630-833@9419] solid#62[421-621@9626] solid#111[621-947@9626] solid#145[833-1015@9419] | 
+== middle seed 6 end shrine rescues 2 
+STUCK [s13 w3-31-sig-lip-fall] 859,6643 t88.6 dur14.7 rescfalse | in a dip 70 px deep, a drop of 154 px ahead | solid#48[840-902@6643] solid#98[678-1200@6797] | 
+STUCK [s14 w3-31-sig-fungus-steps] 533,7144 t111.7 dur20 resctrue | in a dip 60 px deep, a drop of 129 px ahead, the way on is 108 px down | solid#49[418-578@7144] solid#50[590-764@7273] solid#101[304-590@7273] solid#135[236-418@7144] | 
+STUCK [s16 w3-31-sig-pool-drop] 814,8663 t159.3 dur20 resctrue | the way on is 129 px down | solid#58[585-791@8657] solid#141[795-975@8663] | 

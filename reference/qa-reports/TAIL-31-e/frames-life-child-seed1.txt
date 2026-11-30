@@ -1,0 +1,40 @@
+    f 178.43 590,2566 g0 vx0 pad {"jump":true} on -1
+    DBG t178.43 dir1 gw- tgt687,2602
+    f 178.47 590,2551 g0 vx0 pad {"jump":true} on -1
+    DBG t178.47 dir1 gw- tgt664,2602
+    f 178.50 590,2538 g0 vx0 pad {"jump":true} on -1
+    DBG t178.50 dir1 gw- tgt664,2602
+    f 178.53 590,2527 g0 vx0 pad {"jump":true} on -1
+    DBG t178.53 dir1 gw- tgt641,2602
+    f 178.57 592,2518 g0 vx57 pad {"right":true,"jump":true} on -1
+    DBG t178.57 dir1 gw- tgt641,2602
+    f 178.60 596,2513 g0 vx113 pad {"right":true} on -1
+    DBG t178.60 dir1 gw- tgt617,2602
+    f 178.63 601,2509 g0 vx170 pad {"right":true} on -1
+    DBG t178.63 dir1 gw- tgt594,2602
+    f 178.67 609,2508 g0 vx227 pad {"right":true} on -1
+    DBG t178.67 dir1 gw- tgt617,2602
+    f 178.70 618,2509 g0 vx283 pad {"right":true} on -1
+    DBG t178.70 dir1 gw- tgt617,2602
+    f 178.73 628,2512 g0 vx285 pad {"right":true} on -1
+    DBG t178.73 dir1 gw- tgt617,2602
+    f 178.77 637,2496 g0 vx268 pad {"right":true,"press":true,"jump":true} on -1
+    DBG t178.77 dir1 gw- tgt641,2602
+    f 178.80 646,2482 g0 vx285 pad {"right":true,"jump":true} on -1
+    DBG t178.80 dir1 gw- tgt641,2602
+    f 178.83 655,2476 g0 vx268 pad {"right":true} on -1
+    DBG t178.83 dir1 gw- tgt664,2602
+    f 178.87 665,2473 g0 vx285 pad {"right":true} on -1
+    DBG t178.87 dir1 gw- tgt664,2602
+    f 178.90 674,2472 g0 vx268 pad {"right":true} on -1
+    DBG t178.90 dir1 gw- tgt664,2602
+    f 178.93 683,2472 g0 vx285 pad {"right":true} on -1
+    DBG t178.93 dir1 gw- tgt687,2602
+    f 178.97 692,2476 g0 vx268 pad {"right":true} on -1
+    DBG t178.97 dir1 gw- tgt687,2602
+    f 179.00 702,2478 g1 vx285 pad {"right":true} on 76
+    DBG t179.00 dir1 gw- tgt710,2602
+    f 179.03 710,2478 g1 vx268 pad {"right":true} on 76
+    DBG t179.03 dir-1 gw- tgt710,2602
+    f 179.07 716,2478 g1 vx154 pad {} on 76
+    DBG t179.07 dir-1 gw- tgt710,2602
