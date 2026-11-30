@@ -23,7 +23,7 @@ import { STAGE_ART_FRAMES } from '../stageArtData.ts';
 import { chainLines, doubleAllowed, gripsOf, heldLandings, jumpOK, SAFE_APPROACH, swingLandings, validateStage } from '../levelCheck.ts';
 import { JUMP_CLEAR, jumpEdges } from '../stageMetrics.ts';
 import { APEX, BANDS, bounceLipOverCap, CAP_UP, gapEnvelope, judgedOnArcs, linkArcs, lesserArcs, riseEnvelope, BLOCK_H, SPARE } from './reach.ts';
-import { classify, headroomOf, judgeRoll, NOT_JUDGED_ALL, TAUGHT, verdictLines, type Judged11, type RouteAsk } from './verdicts.ts';
+import { classify, fallHazard, headroomOf, judgeRoll, NOT_JUDGED_ALL, TAUGHT, verdictLines, type Judged11, type RouteAsk } from './verdicts.ts';
 import { PROMISES_11, realFalls } from './promises11.ts';
 import { gapCatchY, localExtent, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, towerFlags, towerGates, stopVines, towerHandOns, towerLids, towerSkips, TowerRefusal, towerVaults, towerVineCuts, vertical } from './tower.ts';
 import { CLIMB_CLEAR, climbX } from '../vineTop.ts';
@@ -4390,7 +4390,7 @@ function dialMisses(st: Gen2Stage, M: WorldManifest, easy: boolean): string[] {
   const tplOf = new Map(st.gen2.sections.map((q) => [q.uid, byId.get(q.template)]));
   const propTags = new Map(M.props.map((p) => [p.id, p.tags]));
   // (a node's hazard ask is a fall the node lays on its route: a hole under the route is the earth's, never the node's hazard, DropSite)
-  const falls = (st.gen2.drops ?? []).filter((d) => !d.site).map((d) => ({ x0: d.x0, x1: d.x1, kind: d.ends.kind === 'putback' ? 'soft' : d.ends.kind === 'life' ? (d.ends as { cause: string }).cause : 'hurt' }));
+  const falls = (st.gen2.drops ?? []).filter((d) => !d.site).map((d) => ({ x0: d.x0, x1: d.x1, kind: fallHazard(d) as string }));
   const out: string[] = [];
   const reg = hazardRegistry(M.hazards);
   const zones = (st.zones ?? []).map((z) => ({ x0: z.x0, x1: z.x1, kind: z.kind as string }));

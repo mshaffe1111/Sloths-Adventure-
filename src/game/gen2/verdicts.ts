@@ -131,6 +131,10 @@ export function askVerdicts(q: JudgedStage['asks'][number], setting: Difficulty,
 const SOFT_LOOKS: readonly string[] = ['ground', 'pit-floor-art', 'safe-water-art'] satisfies readonly SoftLook[];
 const LETHAL_LOOKS: readonly string[] = ['water-art', 'void-dark'] satisfies readonly LethalLook[];
 const isLethal = (d: Drop): boolean => d.ends.kind === 'life';
+/** what a drop IS to a node's hazard ask (nodeAsks.ts hazardMiss, read by pipeline.ts dialMisses; R-165.609): a life is its cause (water,
+ *  void), a heart is 'hurt' (a hurt floor: a manifest's `pit: 'hurt'` bed, or a bed that hurts on Normal), and every end that costs nothing (SoftEnd: a
+ *  put-back, a floor below to land on, a climb out) is 'soft': the same three kinds the look verdict below reads, in every world */
+export const fallHazard = (d: Drop): 'soft' | 'hurt' | 'water' | 'void' => (d.ends.kind === 'life' ? d.ends.cause : d.ends.kind === 'heart' ? 'hurt' : 'soft');
 /** each kind of end and the looks that are true of it: a soft look, a lethal look and the hurt look never stand in for one another */
 const LOOKS: Record<string, readonly string[]> = { lethal: LETHAL_LOOKS, soft: SOFT_LOOKS, heart: ['hurt-art'] satisfies readonly HurtLook[] };
 
