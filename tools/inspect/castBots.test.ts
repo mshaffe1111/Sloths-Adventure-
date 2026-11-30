@@ -649,3 +649,26 @@ test('a way down: come down on a bank short of a thorn bed, he jumps the bed fro
   }
   assert.deepEqual(miss, []);
 });
+
+// (ENG-BOTS31-g, TAIL-31-e §0 and §3's label: on a down tower 'in a dip 173/174 px deep' was the storey above him (wood within 420 px
+// over him both sides, 110 px out: dipHere), 134 of 204 dip lines in ENG-BOTS31-a's rows, NOT a hollow. Standing on a storey with the
+// next one 174 px over his head across his whole span, there is no dip; a hollow (banks either side rising from his floor, nothing
+// straight over him) still reads as one)
+test('a way down: the storey over his head on a tower is no dip; a hollow still is', () => {
+  freshPhone('normal');
+  setDifficulty('normal');
+  const read = (platforms: Platform[]) => {
+    const run = new FirstTimerRun('2-2', 1, FT_MIDDLE, { route: [{ x: 500, y: 500 }], cap: 1 });
+    const e = (run as any).e; // eslint-disable-line @typescript-eslint/no-explicit-any
+    e.platforms.length = 0;
+    e.platforms.push(...platforms);
+    (run as any).sim.stage.gen2 = { tower: { flow: 'down' } }; // eslint-disable-line @typescript-eslint/no-explicit-any
+    (run as any).onTower = true; // eslint-disable-line @typescript-eslint/no-explicit-any
+    (run as any).sim.stand(500, 500); // eslint-disable-line @typescript-eslint/no-explicit-any
+    return (run as any).describe(1) as { what: string; dip: number | null }; // eslint-disable-line @typescript-eslint/no-explicit-any
+  };
+  const storey = read([thin(9001, 200, 500, 600), thin(9002, 150, 326, 700)]);
+  assert.equal(storey.dip, null, `under the storey above: ${storey.what}`);
+  const hollow = read([thin(9001, 400, 500, 200), thin(9002, 150, 380, 250), thin(9003, 600, 380, 300)]);
+  assert.equal(hollow.dip, 120, `a hollow 120 px deep: ${hollow.what}`);
+});

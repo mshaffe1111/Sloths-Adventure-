@@ -1829,6 +1829,11 @@ export class FirstTimerRun {
     };
     const l = top(p.x - 110), r = top(p.x + 110);
     if (l === null || r === null) return null;
+    // (on a tower, wood straight over his head as low as the sides' is the storey above, no dip: 'in a dip 173/174 px deep' was that
+    //  storey on 134 of 204 dip lines on 3-1, TAIL-31-e §0; castBots.test 'the storey over his head on a tower is no dip'. A label only:
+    //  nothing decides on it. Off towers, as it was)
+    const over = top(p.x);
+    if (this.onTower && over !== null && over >= Math.max(l, r) - 2) return null;
     return Math.round(p.y - Math.max(l, r));
   }
 
