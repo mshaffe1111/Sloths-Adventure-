@@ -1,5 +1,24 @@
 # ENG-MOON: 3-4's moving moonbeam and the moonflower step (R-165.503 / R-165.449; Engine, Opus 5.5 high). Branch t-eng-moon-wip, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (ENG-MOON-c hand-over, written 10:22 AM ET Mon 11-30 by `date`; branch t-eng-moon, frozen head named in the lead message)
+1. Next box: `git fetch origin t-eng-moon t-eng-w3 && git checkout -B t-eng-moon origin/t-eng-moon`; `npm ci --legacy-peer-deps`
+   (background). ReadNotifications FIRST (the lead may have landed this head or ruled on the draw).
+2. DONE in box c: (a) t-eng-w3 0060fbd26 merged BY HASH (19d46393a; conflicts kept both sides: engine.ts imports + moonSteps/wokeAt,
+   gen2/types.ts SectionZone 'moon' after spore span/wind, firsttimer.ts SKILLS + waitForLight, moonFl beside rootHeld/glowStop.air);
+   tsc 0, generalitycheck PASS (26 literals, 26 known); on the merge moon.test + moonLay.test + worldVerdicts.test green, moonBots 1/1
+   (its planted skill-off case inside the same test). (b) 'lit = seen' reads the moon (R-165.529, ONE field): zones.ts litRing takes the
+   setting and returns true while a moon zone's band on that setting covers his middle (moon.ts bandCovers, the same test that opens the
+   flowers); its callers pass it (engine.ts:4833 this.easy, firsttimer.ts:3960 who.setting, litSeen.test 'normal' on dark-only zones).
+   Planted first: moon.test 'moonlight is lit = seen' RED (0/1) before, green after; moon.test + litSeen 15/15.
+   3-4's codes (AUDIT-W3 codes-trim.txt:4) place no predator, so this is the shared rule only; 3-4's moon is NOT in a dark zone (no #dark
+   on its pieces): its beam needs its own glow in the draw (below), the dark lights loop will not show it.
+3. THE DRAW (box 2's item 3, NOT started: cut from box c to keep every gate inside the box; law 'cut scope, never a check'):
+   flower bud / open / droop (painted moonBud / moonOpen from meecaNightData.ts:43-44 if the master catalog labels them for World 3,
+   else a NAMED code stand-in; the droop a named tilt+dim of moonOpen), the shaft as a NAMED cached-gradient stand-in from moon.mouth to
+   the band; a closed flower draws as the bud, not nothing (grep 'broken' in the engine draw). Then stills upright and sideways
+   (tools/art/kitaudit/shoot.mjs), drawcheck + paintcheck re-run, and what ART-W3 paints (box 2's list).
+4. Gates of box c's frozen head: in the lead message (every totals line); a red only on this head holds the landing.
+
 ## EXACT NEXT STEP (box 2 hand-over, written 10:29 AM ET Fri 11-27 by `date`, refreshed 10:32 AM ET; box 3 starts at step 3, the draw)
 1. Box 3: `git fetch origin t-eng-moon-wip t-eng-w3 && git checkout -B t-eng-moon-wip origin/t-eng-moon-wip`; `npm ci --legacy-peer-deps`
    (run_in_background). ReadNotifications FIRST: the lead may have ruled on the SWING GEOMETRY (below); its ruling wins.

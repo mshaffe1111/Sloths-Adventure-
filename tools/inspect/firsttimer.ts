@@ -3957,7 +3957,7 @@ export class FirstTimerRun {
     const zones = this.e.currentStage.zones;
     const wake = (this.e as unknown as { glowWake: Map<number, number> }).glowWake;
     const woke = (id: number) => wake.get(id);
-    const lit = (x: number) => litRing(zones, x, p.y, this.e.gameTime, woke);
+    const lit = (x: number) => litRing(zones, x, p.y, this.e.gameTime, woke, this.who.setting);
     if (lit(p.x)) {
       this.rootWatch = null;
       return null;

@@ -4830,7 +4830,7 @@ export class GameEngine {
     //  hid him in the game, BUILD-17's hanging-moss still: hanging true, calmNow 0. hangCover.test.ts)
     h.holding = !!(p.climbing || p.isVineSwinging || p.hanging);
     h.hanging = !!p.hanging;
-    h.lit = litRing(this.currentStage.zones, p.x, p.y, this.gameTime, this.wokeAt);
+    h.lit = litRing(this.currentStage.zones, p.x, p.y, this.gameTime, this.wokeAt, this.easy ? 'easy' : 'normal');
     h.rope = p.isVineSwinging ? p.swingVineId : p.climbing ? p.climbingVineId : undefined;
     // (the ground he stands on: quiet ground (moss, Platform.quiet) takes a landing without a sound, castPlay.ts; asked again only when he
     //  stands on another platform)

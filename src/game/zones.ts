@@ -18,6 +18,7 @@
  */
 
 import { cycle3, cyclePos } from './clock.ts';
+import { bandCovers } from './moon.ts';
 
 /**
  * A dark-zone light lit on a clock (ADR-004, ENG-SPORE: World 3's spore puff glows over its warning and its cloud): lit while the cycle
@@ -143,12 +144,18 @@ export const LIT_MID = 50;
 /**
  * Is he inside a LIT light's ring now ('lit = seen', 3-2.md NEW 1; the seam ENG-PROWL left, predators/core.ts upOf)? A dark zone's light
  * is lit while its clock's window is open (clockLitAt), once it has woken (`woke`: the engine's glowWake; a sleeping glowworm), or always
- * (a light with neither: a root's fixed glowworm patch, the cave mouth's). Its ring is `r` round it, measured to his middle. Allocates nothing
+ * (a light with neither: a root's fixed glowworm patch, the cave mouth's). Its ring is `r` round it, measured to his middle. A moon zone's
+ * beam (3-4, moon.ts) lights him while its band on the setting played (`setting`) covers his middle (bandCovers: the same test that opens
+ * its flowers). Allocates nothing
  */
-export function litRing(zones: readonly Zone[] | undefined, x: number, feet: number, t: number, woke: (id: number) => number | undefined): boolean {
+export function litRing(zones: readonly Zone[] | undefined, x: number, feet: number, t: number, woke: (id: number) => number | undefined, setting: 'normal' | 'easy'): boolean {
   if (!zones) return false;
   const y = feet - LIT_MID;
   for (const z of zones) {
+    if (z.kind === 'moon' && z.moon) {
+      if (bandCovers(z.moon.band[setting], x, y, t)) return true;
+      continue;
+    }
     if (z.kind !== 'dark' || !z.lights) continue;
     for (const l of z.lights) {
       const dx = x - l.x, dy = y - l.y;

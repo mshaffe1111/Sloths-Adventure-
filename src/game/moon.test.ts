@@ -141,3 +141,20 @@ test("the moon's verdicts: kept on a laid storey; planted: droop 0, the beam sto
   off.platforms[0].x = 1300;
   assert.match(moonVerdicts(off, 'easy').join('\n'), /x 1000, y 4900 \(easy\) stands over no stone/);
 });
+
+import { LIT_MID, litRing, type Zone } from './zones.ts';
+test("moonlight is 'lit = seen' (R-165.529, ONE field): zones.ts litRing reads the beam's band on the setting played, measured to his middle; planted: off the band, the other setting's band, the band moved away, each unlit", () => {
+  const easySwing: MoonBand = { ...swing, half: 200 };
+  const moon = { band: { normal: swing, easy: easySwing }, droop: { normal: 1.0, easy: 1.6 }, mouth: { x: 1300, y: -600 } };
+  const none = () => undefined;
+  const zs = [{ kind: 'moon', x: 900, y: -1000, w: 800, h: 4000, moon }] as unknown as Zone[];
+  // t = 1: the band rests on the left wall (centre 1000; half 60 on Normal, 200 on Easy); a swing lights every height
+  assert.equal(litRing(zs, 1040, 500, 1, none, 'normal'), true, 'inside the Normal band: lit');
+  assert.equal(litRing(zs, 1150, 500, 1, none, 'normal'), false, "outside the Normal band: dark");
+  assert.equal(litRing(zs, 1150, 500, 1, none, 'easy'), true, "inside Easy's own (wider) band: lit");
+  assert.equal(litRing(zs, 1040, 500, 7, none, 'normal'), false, 'the band rests on the far wall at 7 s: dark');
+  // a rising band (top 2000, foot 2300 at t 0): his middle (feet - LIT_MID) is what the band must cover
+  const rz = [{ kind: 'moon', x: 1000, y: 1000, w: 600, h: 1500, moon: { ...moon, band: { normal: rise, easy: rise } } }] as unknown as Zone[];
+  assert.equal(litRing(rz, 1300, 2300 + LIT_MID - 1, 0, none, 'normal'), true, 'his middle just inside the foot: lit');
+  assert.equal(litRing(rz, 1300, 2300 + LIT_MID + 1, 0, none, 'normal'), false, 'his middle just below the foot: dark');
+});
