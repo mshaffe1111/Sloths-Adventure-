@@ -1,7 +1,18 @@
-# READY-32: 3-2 (Glowworm Path) against two-hour-level.md R1-R7. KIT-W3b-e, box 5, 10:35 AM ET Mon 11-30 by `date`
-Heads: t-kit-w3b **08101f1de** (t-eng-w3 0060fbd26 merged by hash + R-165.628); the parked row t-kit-w3b-row32 **33ccd1045**
-(602179ef7's row + 08101f1de's parent b7798cd6b + the shelves brick). **NOT READY: R1, R2, R4, R5, R6, R7 open.**
+# READY-32: 3-2 (Glowworm Path) against two-hour-level.md R1-R7. KIT-W3b-f, box 6, 10:56 AM ET Mon 11-30 by `date`
+Heads: t-kit-w3b **dde94fd05** (box 6: the shelves brick a284082a1 + the toys' frozen row dde94fd05, on 86adfbdfd); the parked row
+t-kit-w3b-row32 **33ccd1045** (602179ef7's row, NOT on t-kit-w3b). **NOT READY: R1-R7 open** (box 6 rows below; box 5's text kept under them).
 
+| R | Status (box 6) | Proof (hash + counts) or what is missing, and its owner |
+|---|---|---|
+| R1 whole string, REAL row | **NOT RUN this box** | 3-2's real row (ARC_32, kit 'w3-32') is only on t-kit-w3b-row32; t-kit-w3b's 3-2 is the 'w3' draft. The shelves on dde94fd05 are rolled on 3-2's config with ARC_32's asks (w3Shelves.test 2/2, box6/w3Shelves-test.txt). Owner: the lead's ruling to land the row on t-kit-w3b (next step 1). |
+| R2 every piece on the line | **NOT MET** | Shelves on t-kit-w3b a284082a1 with ocelot + find sockets; w3Level 6/1 on it (3-3 purge count RED, ours, traced in part: box6/purge-trace.txt). No fern hide (n8). The row: parked. |
+| R3 words in the data | **NOT MET** | lines-3-2.md (t-story ee6e08ee) not yet in W3_TIPS / rows. |
+| R4 art | **NOT MET** | unchanged from box 5. |
+| R5 base frozen | **NOT MET** | t-kit-w3b moved (dde94fd05). |
+| R6 toys | **TOYS GREEN** | lureBots 6/0, w3Lure 7/0, w3Noise 12/0, lureRow 2/0 ALONE on dde94fd05 (box6/*-head.txt); 0060fbd26: 6/0, 6/0, 12/0. coveragecheck not run. |
+| R7 packet | **NOT MET** | unchanged. |
+
+## Box 5's table (kept)
 | R | Status | Proof (hash + counts) or what is missing, and its owner |
 |---|---|---|
 | R1 whole string rolls clean, 8 seeds x both, on the REAL row | **NOT MET** | 1021417f8 (row, no shelves): `R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS ONLY, 16 refused on something else, 0 threw; 0/16 lay every asked beat` (box5/r1n-row-8cee30bf5.txt): families n7 'f' pool short 16/16, n8 hide 16/16, quiet line 16/16. 33ccd1045 (with w3Shelves): same counts line (0 clean, 16 other); n7 now laid 16/16 (beats 14/15); left **n8 Wm1& 'no hide laid' 16/16** (the fern hide: Content, next) and **the quiet line 16/16** (untraced: x ~27,000, 11-16 s; box 4 saw the den laid twice, 14/16; Content traces it next). |

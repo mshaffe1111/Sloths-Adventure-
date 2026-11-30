@@ -1,5 +1,59 @@
 # KIT-W3b: World 3's LEVEL bricks (R-165.505; content/kit, Opus 5.5 high). Branch t-kit-w3b, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP for 3-2 (box 6 KIT-W3b-f hand-over at the box line, 10:56 AM ET Mon 11-30 by `date`)
+Head: t-kit-w3b **dde94fd05** (pushed, ls-remote equal) = 86adfbdfd + a284082a1 (step 1, the shelves) + dde94fd05 (step 2, the toys'
+frozen row). tsc 0; generalitycheck PASS (68 engine files, 26 literals, 26 known). Every count below is ALONE, file in box6/.
+1. **OPEN RED, OURS (needs an R-number from the lead): w3Level.test.ts:261 'the purge's exact count' 6/1** on a284082a1 and dde94fd05
+   (box6/w3Level-head.txt: seed 1 Normal laid 14 of 18, seed 3 Normal 15 of 18); base 86adfbdfd 7/0 (box6/w3Level-base-86adfbdfd.txt).
+   Cause, proven: the shelves' new OCELOT socket (with it taken out the test passes 1/1, box6/purge-nosocket.txt). NOT the safe-spot
+   purge: laid == filled (14 = 14, nothing taken out, repairs empty; box6/purge-trace.txt); the top-up simply places fewer once the
+   shelves fill 3-3's f nodes, and it stands top-up ocelots on the brick's ENTRY bank (y = floor - 205: x 6002, 3761, 7563...). Next:
+   read the top-up's floor rule (where 'topup' fills are chosen, pipeline.ts, grep "socket: 'topup'") for why it stops short, then fix
+   in the brick (likely the 280-320 px 'in' bank taking top-ups it cannot hold: widen it or mark it no-top-up the way other bricks do);
+   never by loosening the count. The bounded round (patch 0.25-0.6) stays: it keeps the ocelot over 200 px from the flag.
+2. **3-2's real row onto t-kit-w3b (LEAD TO RULE)**: R1 (step 5) and w3Teach32 (step 3: 'every teach id on a socket in 3-2's pool on
+   every roll') need ARC_32 / kitLib32 / stageTable '3-2' kit 'w3-32' (602179ef7 + 1021417f8, parked on t-kit-w3b-row32). The toys no
+   longer read the row's kit (toyRowHarness.ts TOY_POOL over w3World), so landing the row cannot move them (lureRow.test's plant).
+3. **3-2's lines (step 3, not started)**: lines-3-2.md (origin/t-story ee6e08ee): hang before T (w3-root-teach), still before C (prowl
+   floor/pair) or X, glow before S (w3-root-den); W3_TIPS = {} (w3.ts:61); tip sockets only on their own beat's brick
+   (pipeline.ts:3784-3786); w3Teach32 with the 800 px rule from tipReach (pipeline.ts:4330) and a plant.
+4. Step 4 (n8 fern hide 16/16, the end quiet line at x ~27,000) not started; step 5 R1 not run (needs 2).
+
+## Box 6 (KIT-W3b-f): what landed
+- **Step 1, a284082a1**: w3Shelves + w3ShelvesDark from 33ccd1045 onto t-kit-w3b, in W3_FLOATS (in W3_LEVEL). Added: the ocelot socket
+  on the cave floor, its round held to 0.25-0.6 of the floor (an unbounded round came within 200 px of the exit bank's flag:
+  levelCheck.ts:1076). FOUND AND FIXED in the brick: it climbed 220 px net (exitDy declared 0), so any roll that reached it high swapped
+  it out 'outside the corridor' (box6/probe/shelfRepairs.mts); the cave floor is now a walk-off drop (SHELF.drop 205) and the brick leaves
+  SHELF_EXIT_DY (-65 px) over its entry, declared. The walk off the bank lands on shelf a (it starts under the lip); the floor is the miss.
+  w3Level.test:87's invariant: the ground/climb loop untouched (W3_FLOATS left out of it), a NEW floating block (content 'floating', no
+  teach job, ocelot sockets only on a non-'over' floor >= 240 px, a find socket, one walk drop, the exit within 100 px of the entry, every
+  free ledge SHELF.first or more over the floor, no double).
+  w3Shelves.test 2/2 (box6/w3Shelves-test.txt): rolled on 3-2's config with ARC_32's asks (dark asks left off, n8 asked 'Wf1&' so the
+  ocelot socket is used), chunkSeconds 60 as kitLib32; seeds 1-4 both settings: three free shelves rising 70, exit > 190 over the floor,
+  Normal's W ocelot on the brick's own socket. PLANTS: no shelves -> the f node refused 4/4; no ocelot socket -> none on it; the OLD rise
+  (drop 53) -> test 1 RED (box6/plant-rise-old.txt).
+- **Step 2, dde94fd05**: toyRowHarness.ts TOY_POOL (11 ids: W3_DOWN + 0060fbd26's W3_LEVEL) over w3World, no side effects at import;
+  lureHarness kitOf/baitKitOf and w3Noise.test's kitOf read it. lureRow.test 2/2: the pool is TOY_POOL by id; PLANT a brick added to the
+  live pool -> the toy roll identical on seeds 1-4, the live roll moved. R-165.628's plant (w3Lure) re-pointed: the frozen row has no
+  root bricks, so the plant hands the toy kit W3_ROOTS where box 5's pool had them (its meaning kept, not loosened).
+  ALONE on dde94fd05: **lureBots 6/0** (was 3/6), **w3Lure 7/0**, **w3Noise 12/0**, **lureRow 2/0**. ALONE on 0060fbd26: lureBots 6/0,
+  w3Lure 6/0, w3Noise 12/0. The 240 s cap unchanged.
+## Box 6: Polish check
+No stills: no stage reached a screen (3-2's row is parked; level.md rule 29: no stills of a stage whose bots are red). The built geometry
+was judged (rule 27): shelves free with nothing within 98 px under them, rises 70, exit 270 over the floor, the drop-in lands on shelf a,
+the ocelot's round 230-560 px of a 930 px floor (clear of the landing and the flag). Rough spot named: top-up ocelots standing on the
+brick's 280-320 px entry bank in 3-3's rolls (next step 1).
+## Box 6: Learned
+- A brick's declared exitDy is not what the pipeline uses: it lays the brick and reads the real exit (exitDyOf, pipeline.ts:2422). A
+  climbing brick that declares 0 is swapped out on any high roll, and the R1 counts on one row hid it (n7 laid 16/16 there). Roll a new
+  brick at a second place in a string (a late node) before calling it laid.
+- A socket added to a brick changes where the top-up spends a stage's animals on every level stage in its feel, not just the stage asked
+  for: run every count test of each W3_LEVEL_STAGES row (w3Level's 3-3 purge) after a socket change.
+- A harness with side effects at import (readyDraft) breaks any test that readies drafts in another order: shared pieces go in a module
+  that runs nothing at import (toyRowHarness.ts).
+- Lessons applied: D36 (branch named before each commit), D40, D151/D168 (whole test files of every changed source, alone, on head and
+  base), D153 (counts lines with every claim), D171 (toys/bots run first), level.md rules 6, 22, 23, 27, 29.
+
 ## EXACT NEXT STEP for 3-2 (box 5 KIT-W3b-e hand-over, 10:35 AM ET Mon 11-30 by `date`)
 Heads: t-kit-w3b **08101f1de** (2d57c55a5 + t-eng-w3 0060fbd26 by hash + R-165.628), tsc 0, generalitycheck PASS. Parked side branch
 t-kit-w3b-row32 **33ccd1045** = 602179ef7's row + b7798cd6b + the shelves brick (R-165.629's first piece). READY-32.md: NOT READY.
