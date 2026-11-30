@@ -8,6 +8,31 @@ reference/TEAM.md "Cost rules", LESSONS.md D45. The lead never touches code (Mat
 
 READ FIRST: reference/notes/lead-retro-2026-11-27.md (your mission: 2-hour levels; trust no helper; the last lead's failures and the
 higher bar you start from). This block is the status only.
+## RIGHT NOW (11-29 SUNDAY WRAP, written ~8:35 PM ET 11-29; this block wins over everything below; the lead is still session_01FhBbYMA2VnzJXGxeHFhKxi)
+MATT 6:42 PM: 'Lets run for a couple hours'; he chose '2 helpers (Recommended)'. LIMIT: seven-day 'allowed_warning' (resets Wed 12-02
+2:00 AM ET): stay LEAN (2 lanes, one question at go). Matt set '/advisor fable' (R-165.622 in progress). NOTHING NEW STARTS until Matt's go.
+LANDER-e (session_01FhBbYLWjAHpHpDSeUmzAEv, t-eng-w3-cand, code 804ed56a5) may still be running at this wrap: ONE candidate = 7004f61b9
++ thorn beds 03b7c2f39 + flag fallback 018c391e7 + the clock 3db4b1181 by hash (3 hunks, none in logic) + roll 15's natural test retired
+(it could not fail; its stood twin is tighter). Green on 804ed56a5: suite 1403/0, 1495/0 (2 todo), 1354/0 (1 todo); CI tool line 354/0
+(1 todo). Still running: tierBots, lock --check, and the 16 files of ciTests.known.json on BOTH 804ed56a5 and 7004f61b9 (CI's glob skips
+them; R-165.576 lives there). It LANDS ITSELF only if no red is new against the base (approved). AT GO: ls-remote t-eng-w3: if it moved
+past 7004f61b9, read the LANDER-e REPORT on t-eng-w3-cand(-late) for the totals and check the hash; if not, read its EXACT NEXT STEP.
+3-1 (t-kit-w3a 189c368a4; scratch t-kit-w3a-try 4a2307369): THE FIRST CLEAN 3-1: on the try tree (kit + the three heads + hurt gaps)
+R1 16/16 clean, every beat laid, one real build 6-7 s first try. Tonight's kit fixes: thorn gaps hurt (w3ThornGaps31, storey-scoped),
+the combine's gap hurt (f2892276a, w3ShaftDrops31), R-165.623 ALL THREE teach lines were unlaid (each on a 3-1 own copy in no pool):
+drop (w3StillDark31, 015982f24) and still (w3Arrive31 at A only, 7d1288892) fixed; w3Teach31 '16 rolls x 3 lines, 0 misses' (plant 48).
+The puff line: level.md rule 6 (800+ px) fails on W's own brick (273-518 px), so the lead RULED it onto 3-1's own copy of every D brick
+(the roots, directly before W), 800+ px before W's first rim, nothing hurting between. dy drops RULED stay (max 154 px < 300 sight).
+3-1 LEFT FOR READY (next go, ~4 h of running): 1. kit: the puff move + R1 + w3Teach31 + rule 6's distance per line; 2. merge the LANDED
+t-eng-w3 by hash into t-kit-w3a + bring the hurt commits; R1 16 on the REAL branch; the whole w3 test files (D168); w3Sig31; 3. the
+combine: built shelves + thorned gaps per roll, CLEAN count (box aa's was 5-8 'not clean'; Normal 1 thorned vs the design's 2 of 7):
+the lead rules from it; 4. dark.test + darkBots; castBots x40; stills (the lead judges, upright and sideways, the three lines on
+screen); READY-31.md; freeze; tails; land. R-165.619 (dress bricks) before ship. 3-2 stays paused (its READY date missed).
+METHOD CHANGES TONIGHT: PM.md §4.8 (a ruling that reorders a member's queue goes 'now', 'NOT A STOP'; 'next' read 13 min late);
+packets read hurt/teach items from the DESIGN's list, not the lead's memory (the combine's gap was missed). R-165.624 (a shared teach
+check for every level) + the kit's proposed rule (every exported SectionTemplate in a pool or says why) go to the after-level retro.
+ARCHIVE at the next start (get_session each first): LANDER-e once done; last night's idle boxes (x and v show BLOCKED: answered later).
+
 ## RIGHT NOW (11-28 NIGHT WRAP, written ~8:00 PM ET 11-28; this block wins over everything below; the lead is still session_01FhBbYMA2VnzJXGxeHFhKxi)
 MATT 7:56 PM ET: "At 80% for the week... Let find a place for tonight to stop". Every member was told to stop at a clean point (push, EXACT
 NEXT STEP, end); no check-in armed. USAGE: the SEVEN-DAY limit is at ~80% (resets Wed 12-02 2:00 AM ET): Sun-Tue must be LEAN: put the
