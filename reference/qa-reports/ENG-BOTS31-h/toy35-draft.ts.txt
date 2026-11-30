@@ -1,0 +1,27 @@
+// #35 toy (ENG-BOTS31-h draft, NOT a committed test): a bounce mushroom on a floor, a ledge 129 px over it, the way on along the floor
+// through the mushroom; he comes off the ledge's end. RED if he bounces > 2 s on it.
+import { FirstTimerRun, freshPhone, rng, type FirstTimer } from '../firsttimer.ts';
+import * as M from '../firsttimer.ts';
+import { setDifficulty } from '../../../src/game/difficulty.ts';
+import type { Platform } from '../../../src/game/types.ts';
+const thin = (id: number, x: number, y: number, width: number): Platform => ({ id, x, y, width, height: 24, type: 'solid' } as Platform);
+const out: string[] = [];
+for (const name of ['FT_CHILD', 'FT_CHILD_EASY', 'FT_MIDDLE', 'FT_MIDDLE_EASY', 'FT_EXPERT']) for (const trial of [0, 1, 2, 3, 4, 5]) {
+  const who = (M as any)[name] as FirstTimer;
+  freshPhone(who.setting); setDifficulty(who.setting); Math.random = rng(1);
+  const route = [...[1100, 1060, 1020].map((x) => ({ x, y: 5674 })), { x: 987, y: 5782 }, ...Array.from({ length: 19 }, (_, i) => ({ x: 981 - i * 23.6, y: 5803 - i * 1.1 })), ...Array.from({ length: 6 }, (_, i) => ({ x: 532 - i * 24, y: 5777 }))];
+  let air = 0, worst = 0, last = '';
+  const run = new FirstTimerRun('2-2', 1, who, { route, cap: 20, onFrame: (sim: any) => { last = `${Math.round(sim.p.x)},${Math.round(sim.p.y)}`; if (!sim.p.grounded && sim.p.x > 820 && sim.p.x < 930 && sim.p.y < 5800) { air += 1 / 30; worst = Math.max(worst, air); } else if (sim.p.grounded) air = 0; }, ...(trial ? { trial } : {}) } as any);
+  const e = (run as any).e;
+  e.platforms.length = 0;
+  e.platforms.push(thin(9033, 1133, 5554, 123), thin(9034, 1011, 5674, 122), thin(9035, 796, 5803, 215), { id: 9036, x: 834, y: 5773, width: 70, height: 30, type: 'bouncy' } as Platform,
+    thin(9037, 675, 5627, 121), thin(9038, 461, 5777, 214), thin(9085, 1011, 5803, 236), thin(9088, 609, 5950, 180), thin(9099, 0, 6200, 1600));
+  e.enemies.length = 0; e.vines.length = 0; e.collectibles.length = 0; e.hazards.length = 0; e.proto.cast = { kinds: [], traps: [] }; e.proto.hints = []; e.startCast();
+  e.currentStage.config.levelHeight = 7000;
+  Object.assign(e.currentStage, { waterY: undefined, rivers: [], safeWater: [], heartFalls: [] }); if (e.proto) e.proto.water = [];
+  (run as any).sim.stage.gen2 = { tower: { flow: 'down' } }; (run as any).onTower = true; (run as any).sim.stand(1100, 5674); e.player.hp = e.player.maxHp;
+  run.play();
+  if (worst > 2) out.push(`${name} trial ${trial}: bounced ${worst.toFixed(1)} s on the mushroom (at ${last} at the end)`);
+  else console.log(`${name} trial ${trial}: ok (longest bounce ${worst.toFixed(1)} s, end ${last})`);
+}
+console.log(out.length ? `RED ${out.length}\n${out.join('\n')}` : 'GREEN');
