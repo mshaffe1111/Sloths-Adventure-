@@ -23,7 +23,7 @@ the floating-feet item was the harness's pin, settled by REAL=1 at the line).
 - Configs (run logs): A probe CODE_32 seed 3; B a bounce code seed 1; D a bounce code seed 5; F the bounce code with the pair
   dropped from the pool (lays the bounce up); G and H the probe code with the dark climbs dropped (lays the lit descents).
   DROP only takes OTHER bricks out of the pool; the brick shot is the shipped template, unchanged.
-- **Easy NOT SHOT** (cut for time). Every brick's ocelot socket is `easy: 'soften'` (w3LevelBricks.ts:29), so every brick with an ocelot
+- **Easy: two rolls shot at the line** (`stills/easy/`, REAL=1, NOT judged); the full Easy set is the lead's ruling (6): with the re-skin. Every brick's ocelot socket is `easy: 'soften'` (w3LevelBricks.ts:29), so every brick with an ocelot
   lays differently on Easy: `node stills/brickshoot.mjs <dir> <seed> easy` with the same env per config.
 
 ## Polish check (each against the still that shows it)
@@ -47,9 +47,21 @@ the floating-feet item was the harness's pin, settled by REAL=1 at the line).
    **SETTLED (12:25 PM): `REAL=1` lets go of the pin and the game's own physics lands him: `stills/REAL-w3-shelves-normal-land.jpg`
    shows his feet ON the painted floor line. The gap was the harness's pin (y = top - player.height), not the art or the collider.
    Box d: shoot every brick with REAL=1 (the stills of record), not the pinned ones.**
+   **The lead's ruling (1) met, UPRIGHT, real play (no pin):** `stills/REAL-w3-shelves-normal-port.jpg` (the shelves' floor, run A's roll,
+   Normal) and `stills/REAL-w3-bounce-pair-easy-port.jpg` (the bounce-pair pillar, run B's code and seed 1): feet ON the paint in both.
+   Plainly: the pillar's real still is that roll on EASY (`runEB-easy.log`), not Normal; Easy only softens ocelots, the pillar is the
+   same brick. If the lead wants the Normal pillar too: `REAL=1 PORT=5206 NOWIDE=bounce,climb CODE='<runB code>' node stills/brickshoot.mjs <dir> 1 normal`.
 2. **Floating stone** (art-director.md §4: logs, planks and boughs may float; rocks never do): the shelves and the climbs' top shelves are
    mossy STONE slabs in mid-air (`w3-shelves-*`, `w3-rise-climb-*`, `w3-rise-climb-over-*`). A question for the lead: is there a World 3
    ruling for hanging cave shelves? If not, they fail the floating rule.
+   **The lead's ruling (2): the rule stands; R-165.646, K3's next job, not a landing blocker.** The pieces that float as stone: the
+   shelves' slabs (w3-shelves / -dark: two or three 'branch'-style solids, 24 tall, painted as mossy stone, e.g. y 628 x 6859..7069 on
+   run A's roll) and the top shelf of w3-rise-climb, w3-rise-climb-over and their dark twins. Stand-ins: I found NO float_class (or
+   floatClass) field in src/game/art/inventory/w3.json or any world's inventory file (grep at the line), so I cannot name inventory
+   pieces that may float; K3 starts by finding where the floating rule is carried for World 3 pieces, or asks for slung-slab / fungus-
+   bracket / hanging-root art.
+   **Ruling (3): R-165.647, K3's next job. Ruling (4): noted with `w3-bounce-up-dark-normal-land.jpg`. Ruling (6): Easy not needed for
+   this landing; Easy stills of two rolls were shot anyway (REAL=1, `stills/easy/`, 18 stills; not judged in this box).**
 3. **The hollow reads as a bottomless drop** from its lip (`w3-fall-climb-hollow-normal-land.jpg`: dark blue, no floor seen), while it is
    the safe way down. A safe drop should look safe before the player commits (STAGE-RULES §5b.3).
 4. **Dark bricks: the next step is unreadable outside Pokey's light**: `w3-bounce-up-dark-normal-land.jpg` shows the bounce wall as a flat
