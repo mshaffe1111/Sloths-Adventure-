@@ -23,12 +23,13 @@ import { STAGE_ART_FRAMES } from '../stageArtData.ts';
 import { chainLines, doubleAllowed, gripsOf, heldLandings, jumpOK, SAFE_APPROACH, swingLandings, validateStage } from '../levelCheck.ts';
 import { JUMP_CLEAR, jumpEdges } from '../stageMetrics.ts';
 import { APEX, BANDS, bounceLipOverCap, CAP_UP, gapEnvelope, judgedOnArcs, linkArcs, lesserArcs, riseEnvelope, BLOCK_H, SPARE } from './reach.ts';
-import { classify, fallHazard, headroomOf, judgeRoll, NOT_JUDGED_ALL, TAUGHT, verdictLines, type Judged11, type RouteAsk } from './verdicts.ts';
+import { classify, fallHazard, headroomOf, judgeRoll, mustTakeVerdicts, NOT_JUDGED_ALL, TAUGHT, verdictLines, type Judged11, type RouteAsk } from './verdicts.ts';
 import { PROMISES_11, realFalls } from './promises11.ts';
-import { gapCatchY, localExtent, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, towerFlags, towerGates, stopVines, towerHandOns, towerLids, towerSkips, TowerRefusal, towerVaults, towerVineCuts, vertical } from './tower.ts';
+import { gapCatchY, localExtent, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, towerFlags, towerGates, stopVines, towerHandOns, towerLids, towerDescents, towerSkips, TowerRefusal, towerVaults, towerVineCuts, vertical, type Route } from './tower.ts';
 import { CLIMB_CLEAR, climbX } from '../vineTop.ts';
 import { LAND_IN, repairLandings } from './landings.ts';
 import { findW1Pits } from '../w1Pits.ts';
+import { HURT_BEDS } from '../hurtBeds.ts';
 import type { Drop, JudgedStage } from './verdicts.types.ts';
 import { AHEAD, landingAhead, SWING_CAM, SWING_SEEN } from '../cameraFollow.ts';
 import { CHAIN, chainPhase, chainWindow, DOUBLE_RISE, forwardEndLands, JUMP_RISE, LETGO_FLIGHTS, PHYS, pressWindow, reachGlide, reachJump, SWING, SWING_CLEAR, swingClearance, swingReach, TAKEOFF_SLACK, vineAmp, WALL_H, type AirBody, type SwingVine } from '../physics.ts';
@@ -55,7 +56,7 @@ import type { ClockDef } from '../stageKit.types.ts';
 import type { RiverZone } from '../river.ts';
 import { CRUMBLE_TILE_W, crumbleTime, keepsClear, tideCrossTime, type Zone } from '../zones.ts';
 import { sporeZoneOn } from './spore.ts';
-import { glowFlags, rootPatches } from './dark.ts';
+import { darkRims, glowFlags, litAfter, rootPatches, type DarkRim } from './dark.ts';
 import { creakLimb, needless } from './creak.ts';
 import { layChase } from './chaseLay.ts';
 import { rollsOf } from './rollLay.ts';
@@ -130,6 +131,9 @@ const R = Math.round;
 /** a crumbling ruin tile's thickness: the painted slab's (crumbleArt.ts draws it 46 px deep, its hanging moss not solid), so nothing
  *  stands in the air under it or clips through it */
 const CRUMBLE_H = 40;
+/** a wall-less hurt bed's bare shelf either side, px (R-165.604 box 4): about half Pokey's drawn 89.1 (heroSprite.ts), a ledge end he reads
+ * as the rock its bed lies on (STAGE-RULES §4) */
+export const HURT_BASE_LIP = 40;
 
 // ───────────────────────────── the jump envelope ─────────────────────────────
 
@@ -400,6 +404,47 @@ export function gen2Model(st: GeneratedStage & { proto?: ProtoExtras }, P: Model
   for (const l of lianas) {
     if (l.window === undefined || l.x0 === undefined || l.x1 === undefined) continue;
     t += lianaSeconds(l, l.window) - (l.x1 - l.x0) / walkSpeed(P) - TIME.swingExtra;
+  }
+  return t + glowStops(st, P);
+}
+
+/**
+ * The seconds the glowworms' dark makes him stand (R-165.615): every drop ON HIS WAY (a stage laid down a tower: the route's steps,
+ * gen2/tower.ts routeOf) that leaves a rim in the dark whose landing's light sleeps is a stop. He brakes to a stand at the rim, stands
+ * until the light wakes (dark.ts litAfter: GLOW_STILL, zones.ts, plus the wake's travel out to it at GLOW_REACH.speed; the engine's
+ * glowWake, engine.ts), then starts again: the braking and the start cost what walking that ground does not (v / 2 x deceleration and
+ * v / 2 x acceleration, PHYS's ground numbers). One stop per drop: the first rim the drop meets (the highest in its box, then the
+ * nearest its start); a light already woken by an earlier stop costs nothing. The model (stageTime's zoneExtra.dark is 0) counted none
+ * of it, so a tower down a glow dark (3-1: ~14 rims) read short and grew. A stage with no sleeping light (World 1 and 2; the fireflies'
+ * dark, whose lights never sleep) costs 0: unchanged. A stage with no route (a run in the glow dark) also costs 0 today (named: next).
+ */
+export function glowStops(st: Pick<GeneratedStage, 'platforms' | 'zones'>, P: ModelParams): number {
+  if (!st.zones?.some((z) => z.lights?.some((l) => l.sleep && !l.clock))) return 0;
+  const route = (st as { gen2?: { tower?: { route?: Route } } }).gen2?.tower?.route;
+  if (!route) return 0;
+  const v = walkSpeed(P);
+  const brake = v / (2 * PHYS.groundDec) + v / (2 * PHYS.groundAcc);
+  const rims = darkRims(st).filter((r) => r.light && r.land.y > r.y + 8);
+  const steps: Array<[{ x: number; y: number }, { x: number; y: number }]> = [];
+  let at = route.spawn;
+  for (const g of route.legs) { steps.push([at, g.entry], [g.entry, g.exit]); at = g.exit; }
+  steps.push([at, route.exit]);
+  const woken = new Set<object>();
+  let t = 0;
+  for (const [a, b] of steps) {
+    if (b.y - a.y <= 8) continue;
+    const lo = Math.min(a.x, b.x) - 60, hi = Math.max(a.x, b.x) + 60;
+    let rim: DarkRim | undefined;
+    for (const r of rims) {
+      if (r.y < a.y - 8 || r.y > b.y + 8 || r.x < lo || r.x > hi || r.land.y > b.y + 8) continue;
+      if (!rim || r.y < rim.y || (r.y === rim.y && Math.abs(r.x - a.x) < Math.abs(rim.x - a.x))) rim = r;
+    }
+    const l = rim?.light;
+    if (!rim || !l || !l.sleep || l.clock || woken.has(l)) continue;
+    const wait = litAfter(l, rim.x, rim.y, rim.dir);
+    if (!Number.isFinite(wait)) continue;
+    woken.add(l);
+    t += brake + wait;
   }
   return t;
 }
@@ -3014,10 +3059,26 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
           if (g.floor && !look) throw new Error(`gen2 ${budget.id}: section ${tpl.id} lays a hurt floor look '${g.floor}' the world's manifest has no hurtLooks row for`);
           const D = look?.depth ?? H.depth;
           const before = platforms.length, x0 = R(g0.x0), x1 = R(g0.x1), floor = R(oy + g.lo + D[0] + (x0 % (D[1] - D[0] + 1)));
-          for (const q of platforms) if ((Math.abs(q.x + q.width - x0) < 3 || Math.abs(q.x - x1) < 3) && q.y < floor && q.height >= 40) q.height = Math.max(q.height, floor + M.ground.bankH - q.y);
-          const fp = mk(x0, floor, x1 - x0, 'block', M.ground.bankH, 'moss_stone');
+          const banksAt = platforms.filter((q) => (Math.abs(q.x + q.width - x0) < 3 || Math.abs(q.x - x1) < 3) && q.y < floor && q.height >= 40);
+          for (const q of banksAt) q.height = Math.max(q.height, floor + M.ground.bankH - q.y);
+          // NO BED FLOATS (R-165.604 box 4, the lead 11/28): a hurt floor no bank reaches (a tower's: its lips are shelves) in a world
+          // with no pit painter of its own is laid as the world's own shelf (mk 'branch': the shelf look its painted layer draws, protoArt.ts
+          // paintedPlatforms), with a bare shelf HURT_BASE_LIP wide at its top either side, so the bed its art names (hurtBeds.ts, stood on
+          // the piece's top) lies on a ledge, never in the air. As a bare 90 px block it was drawn by nothing: box 3's stills, a bed hanging
+          // mid-shaft. A walled hollow (banks reaching its floor) and a world with a pit painter of its own are laid as they were
+          const shelf = !banksAt.length && !M.pitPainter;
+          const fp = shelf ? mk(x0, floor, x1 - x0, 'branch', 0) : mk(x0, floor, x1 - x0, 'block', M.ground.bankH, 'moss_stone');
           fp.pit = 'hurt';
           if (look) fp.floorArt = look.art;
+          // (a world with no pit painter of its own (WorldManifest.pitPainter absent: World 3) names its hurt floor's art on the piece, so
+          // the world-agnostic painter (hurtBeds.ts) keys on it, never on a world number; Easy's soft hollow takes the world's 'easy' look
+          // when it names one (World 3's moss, 3-1.md :30). World 1's painter draws its own: its pieces are as they were)
+          else if (!M.pitPainter) fp.floorArt = (budget.difficulty === 'easy' ? M.hurtLooks?.easy ?? H : H).art;
+          // (its lips: only where nothing solid stands at the bed's top already; a lip that cannot be laid leaves the bed short of its base,
+          // which the NO BED FLOATS test names)
+          if (shelf) for (const [a, b] of [[x0 - HURT_BASE_LIP, x0], [x1, x1 + HURT_BASE_LIP]] as const) {
+            if (!platforms.some((q) => q !== fp && q.type === 'solid' && !q.broken && q.x < b && q.x + q.width > a && q.y < floor + 24 && q.y + q.height > floor - 4)) mk(a, floor, b - a, 'branch', 0);
+          }
           heartFalls.push({ x0, x1, y: floor, ...(budget.difficulty === 'easy' ? { soft: true } : {}) });
           placed.seam.push(...platforms.slice(before));
         } else if (g.putBack) {
@@ -4749,7 +4810,12 @@ export function dropsOf(st: Gen2Stage, pits: Pick<WorldManifest, 'pitPainter'> =
     // (a hollow's hurt floor: a heart fall, on both settings (Easy waives the heart, never the look). Its look is the hurt look only where
     // the world's painter draws it; until then it is what is drawn there today, and drop.look-lies refuses it by name)
     if (ground?.pit === 'hurt') {
-      const drawn = painted && findW1Pits(st.platforms).some((q) => q.kind === 'hurt' && q.x0 < f.x1 && q.x1 > f.x0);
+      // (or a hurt floor whose piece names an art the world-agnostic painter draws as one that hurts, hurtBeds.ts HURT_BEDS: World 3's
+      // hurt floor, in a world with no painter of its own. R-165.604: before, World 3's read 'ground' and no verdict saw the lie)
+      // (Easy's soft hollow under a bed that hurts nothing (HURT_BEDS hurts false: World 3's moss, 3-1.md :30) is the soft drop it is: set
+      // back on the take-off, drawn as a painted pit floor. World 1's floors name no row: theirs read as they did)
+      if (zone && ground.floorArt && HURT_BEDS[ground.floorArt]?.hurts === false) return { ...at, ends: { kind: 'putback', to: 'take-off' }, look: 'pit-floor-art' };
+      const drawn = (painted && findW1Pits(st.platforms).some((q) => q.kind === 'hurt' && q.x0 < f.x1 && q.x1 > f.x0)) || (!!ground.floorArt && HURT_BEDS[ground.floorArt]?.hurts === true);
       return { ...at, ends: { kind: 'heart', to: 'take-off' }, look: drawn ? 'hurt-art' : painted ? 'pit-floor-art' : 'ground' } as unknown as Drop;
     }
     if (ground) return { ...at, ends: { kind: 'floor', y: R(ground.y) }, look: 'ground' };
@@ -4787,6 +4853,7 @@ function judged11(st: Gen2Stage, setting: Difficulty): Judged11 & { built: Gen2S
   return {
     stageId: st.config.id, setting, policy: st.gen2.softFalls ? 'no-lethal' : 'per-gap', drops: st.gen2.drops ?? [], asks,
     routeGaps: realFalls(st.platforms).map((q) => [q.x0, q.x1] as const), built: st,
+    ...(st.gen2.tower?.flow === 'down' ? { descents: towerDescents(st.platforms, st.gen2.tower.floorY, st.gen2.tower.width) } : {}),
   } as Judged11 & { built: Gen2Stage };
 }
 
@@ -4841,7 +4908,7 @@ function applyVerdictsOn(st: Gen2Stage, req: BuildRequest): void {
     // (and going down, nothing lies in his hop's room over a dip's lip or a climb vine's top: tower.ts towerLids, ENG-DOWNBOT)
     // (a wheel's pond is what lies under the ends over it: wheelLay.ts pondFloors)
     const ponds = pondFloors(st.rivers ?? []);
-    const falls = [...cols.flatMap((c) => [...towerFalls(c.flow, ponds.length ? [...c.own, ...ponds] : c.own, c.floorY, T.width), ...(c.flow === 'up' ? towerSkips(c.turns, c.own) : []), ...(c.flow === 'down' ? [...towerVineCuts(c.x0 ? st.vines.map((v) => ({ ...v, x: v.x - c.x0 })) : st.vines, c.own), ...towerLids(c.x0 ? st.vines.map((v) => ({ ...v, x: v.x - c.x0 })) : st.vines, c.own), ...towerHandOns(c.x0 ? c.turns.map((t) => ({ ...t, x: t.x - c.x0 })) : c.turns, c.own, T.width)] : [])].map((m) => (c.x0 ? `${m} [the column at x ${c.x0}]` : m))), ...towerGates(gates, st.platforms, st.vines), ...towerVaults(st.vines, st.platforms)];
+    const falls = [...cols.flatMap((c) => [...towerFalls(c.flow, ponds.length ? [...c.own, ...ponds] : c.own, c.floorY, T.width), ...(c.flow === 'up' ? towerSkips(c.turns, c.own) : []), ...(c.flow === 'down' ? [...towerVineCuts(c.x0 ? st.vines.map((v) => ({ ...v, x: v.x - c.x0 })) : st.vines, c.own), ...towerLids(c.x0 ? st.vines.map((v) => ({ ...v, x: v.x - c.x0 })) : st.vines, c.own), ...towerHandOns(c.x0 ? c.turns.map((t) => ({ ...t, x: t.x - c.x0 })) : c.turns, c.own, T.width), ...mustTakeVerdicts({ setting: req.difficulty, drops: (st.gen2.drops ?? []).map((d) => ({ ...d, x0: d.x0 - c.x0, x1: d.x1 - c.x0 })) as Drop[], descents: towerDescents(c.own, c.floorY, T.width) }).map((v) => `tower: ${v.line}`)] : [])].map((m) => (c.x0 ? `${m} [the column at x ${c.x0}]` : m))), ...towerGates(gates, st.platforms, st.vines), ...towerVaults(st.vines, st.platforms)];
     // (and its tips, R-165.236: none said more than TIP_NEAR px of climb before its socket, each in the first section to show what it
     // teaches: tipMisses. x alone said 1-4's four teach lines on the start floor)
     falls.push(...tipMisses(st, req.kit.manifest));
