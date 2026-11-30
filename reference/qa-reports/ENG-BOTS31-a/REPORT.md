@@ -119,3 +119,37 @@ it about 1 s (t 256.87-257.87) before pressing down. It takes the vine every tim
 D15/D59 (test first: both plants RED on the base by the stall itself before the fix), D92/D168 (every importer test file of the two
 changed sources, run whole), D151 (no roll pinned: the plants are shapes; seed 31's and 12's numbers are only in this report), D170
 (the bot fix judged on the real 3-1 by castBots, not by its toy), CI #93 (every claim carries its counts line or is marked NOT run).
+
+## LATE COUNTS (gates started before the line, finished after it; on cef58fe2e, 3-1 on the scratch tree b64e88040 + the two bot files)
+
+castBots x40 on 3-1, both settings, the three bots. BEFORE = TAIL-31-b's rows on b64e88040 (base bots); AFTER = this branch's bots,
+rows `castbots-3-1-after-cef58fe2e.jsonl` (200). 'Wall-turn shape' = a stuck line 'the way on is 90-99 px down' at x < 200 or > 1080
+with no dip named (TAIL-31-c's family 1 by shape).
+
+| bot setting | pass B -> A | rescued runs B -> A | rescues B -> A | lives B -> A (cause) | stuck lines B -> A | wall-turn shape B -> A | dip lines B -> A |
+|---|---|---|---|---|---|---|---|
+| child normal | 3/40 -> 7/40 | 37 -> 33 | 163 -> 71 | 55 -> 4 (pit) | 203 -> 106 | 42 -> 0 | 99 -> 83 |
+| child easy | 0/40 -> 12/40 | 40 -> 28 | 218 -> 68 | 0 -> 0 | 249 -> 92 | 51 -> 0 | 69 -> 50 |
+| middle normal | 0/40 -> 8/40 | 40 -> 32 | 253 -> 62 | 33 -> 2 (pit) | 259 -> 84 | 111 -> 0 | 92 -> 63 |
+| middle easy | 0/40 -> 8/40 | 40 -> 32 | 268 -> 81 | 0 -> 0 | 287 -> 131 | 116 -> 0 | 77 -> 73 |
+| expert normal | 0/40 -> 4/40 | 40 -> 36 | 258 -> 73 | 32 -> 2 (pit) | 267 -> 94 | 104 -> 0 | 102 -> 67 |
+
+Every fail is still 'shrine rescued' (none ends short of the shrine). Lives left (Normal): child seeds 1 (2), 17 (2); middle 3, 17; expert
+1, 17 (one each): 8 lives on seeds 1, 3, 17, NOT traced. The top stuck places now are dips: 'in a dip N px deep, the way on is N px
+down' at x 600-799 (46 lines), 200-399 (39), 800-999 (37), 400-599 (32), NOT traced (TAIL-31-c's family 2; with family 1 gone they are
+the stall). 3-1 is far from the bar: 4-12/40.
+
+Other late gates on cef58fe2e:
+- Importer test files (all 30 + castBots.test): tests 318, pass 314, fail 2, todo 2. Fails: darkBots.test.ts:602 and :849 (MINE, the top
+  of this report). Todos: w1Arc19.test.ts:191 (R-165.312) and the chase-bots todo (both `# TODO`, as on LANDER-e's line).
+- CI tool line (gates.yml:157 verbatim): tests 357, pass 356, fail 0, todo 1 (chase bots).
+- lockall --layouts 16: `--out` on 0060fbd26 'lock: wrote 3264 builds of 102 stages'; `--check` on cef58fe2e 'lock: 102/102 stages
+  unchanged' (exit 0).
+- The 16 ciTests.known files, each alone, on both trees: head 100 pass / 14 fail, base 0060fbd26 100 pass / 14 fail; the 14 'not ok'
+  lines are identical (diff empty): stumps 1, support 1, validate 5, world1 7. Inherited, as LANDER-e's 'dark files 100/14'.
+- Suite in 3 shards (deploy.yml's file list, `--test-shard=i/3`, concurrency 1, run one after another):
+  - shard 1/3: tests 1403, pass 1401, fail 2, todo 0. The 2 fails are darkBots.test.ts:602 and :849 (MINE, above).
+  - shard 2/3: tests 1497, pass 1495, fail 0, todo 2 (w1Arc19.test.ts:191 R-165.312; the 4-3 real-engine todo).
+  - shard 3/3: NOT COMPLETE. The run was stopped at its 2-hour background limit (the longest allowed, so not restarted) with 884
+    'ok' and 0 'not ok' so far; no totals line. LANDER-e had 1354/0 (1 todo) on its head. Shard 3 must be run again (in parallel or
+    as its own task) before any freeze.
