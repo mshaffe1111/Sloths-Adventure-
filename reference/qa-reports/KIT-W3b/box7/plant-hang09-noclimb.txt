@@ -1,0 +1,139 @@
+TAP version 13
+# TEACH32 counts: 16 rolls x 3 lines, 40 misses
+#   normal 1: hang w3-arrive-3-2 r872->1528 (656, hurts 0); still NONE; glow w3-root-lit r16409->17605 (1196, hurts 0)
+#   easy 1: hang w3-arrive-3-2 r872->1528 (656, hurts 0); still NONE; glow w3-root-lit r16406->17632 (1226, hurts 0)
+#   normal 2: hang w3-arrive-3-2 r878->1526 (648, hurts 0); still NONE; glow w3-root-lit r16533->17723 (1190, hurts 1)
+#   easy 2: hang w3-arrive-3-2 r878->1526 (648, hurts 0); still NONE; glow w3-root-lit r16505->17725 (1220, hurts 1)
+#   normal 3: hang w3-arrive-3-2 r843->1496 (653, hurts 0); still NONE; glow w3-root-lit r16470->17675 (1205, hurts 0)
+#   easy 3: hang w3-arrive-3-2 r843->1496 (653, hurts 0); still NONE; glow w3-root-lit r16494->17729 (1235, hurts 1)
+#   normal 4: hang w3-arrive-3-2 r870->1501 (631, hurts 0); still NONE; glow w3-root-lit r16130->17343 (1213, hurts 1)
+#   easy 4: hang w3-arrive-3-2 r870->1501 (631, hurts 0); still NONE; glow w3-root-lit r16153->17396 (1243, hurts 1)
+#   normal 5: hang w3-arrive-3-2 r875->1525 (650, hurts 0); still NONE; glow w3-root-lit r16519->17736 (1217, hurts 0)
+#   easy 5: hang w3-arrive-3-2 r875->1525 (650, hurts 0); still NONE; glow w3-root-lit r16492->17739 (1247, hurts 1)
+#   normal 6: hang w3-arrive-3-2 r843->1492 (649, hurts 0); still NONE; glow w3-root-lit r16202->17414 (1212, hurts 0)
+#   easy 6: hang w3-arrive-3-2 r843->1492 (649, hurts 0); still NONE; glow w3-root-lit r16227->17469 (1242, hurts 1)
+#   normal 7: hang w3-arrive-3-2 r829->1463 (634, hurts 0); still NONE; glow w3-root-lit r15717->16903 (1186, hurts 0)
+#   easy 7: hang w3-arrive-3-2 r829->1463 (634, hurts 0); still NONE; glow w3-root-lit r15692->16908 (1216, hurts 0)
+#   normal 8: hang w3-arrive-3-2 r828->1566 (738, hurts 0); still NONE; glow w3-root-lit r16675->17881 (1206, hurts 0)
+#   easy 8: hang w3-arrive-3-2 r828->1541 (713, hurts 0); still NONE; glow w3-root-lit r16625->17861 (1236, hurts 1)
+# Subtest: every W3_TEACH32 line has words in the kit, the keeper's verbatim (the socket test's premise)
+ok 1 - every W3_TEACH32 line has words in the kit, the keeper's verbatim (the socket test's premise)
+  ---
+  duration_ms: 1.046041
+  type: 'test'
+  ...
+# Subtest: on every roll of 3-2's real row, both settings, every W3_TEACH32 line is laid on a tip socket, said as TEACH, 800+ px before its thing, nothing that hurts between, in order
+not ok 2 - on every roll of 3-2's real row, both settings, every W3_TEACH32 line is laid on a tip socket, said as TEACH, 800+ px before its thing, nothing that hurts between, in order
+  ---
+  duration_ms: 4148.690294
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Teach32.test.ts:36:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    3-2's teach lines off the screen, too close, or with a hurt between
+    + actual - expected
+    
+    + [
+    +   "normal 1: '3-2.teach.hang' said r872, its thing r1528: 656 px, under 800",
+    +   "normal 1: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 1: '3-2.teach.hang' said r872, its thing r1528: 656 px, under 800",
+    +   "easy 1: '3-2.teach.still' is on no laid tip socket",
+    +   "normal 2: '3-2.teach.hang' said r878, its thing r1526: 648 px, under 800",
+    +   "normal 2: '3-2.teach.still' is on no laid tip socket",
+    +   "normal 2: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing",
+    +   "easy 2: '3-2.teach.hang' said r878, its thing r1526: 648 px, under 800",
+    +   "easy 2: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 2: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing",
+    +   "normal 3: '3-2.teach.hang' said r843, its thing r1496: 653 px, under 800",
+    +   "normal 3: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 3: '3-2.teach.hang' said r843, its thing r1496: 653 px, under 800",
+    +   "easy 3: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 3: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing",
+    +   "normal 4: '3-2.teach.hang' said r870, its thing r1501: 631 px, under 800",
+    +   "normal 4: '3-2.teach.still' is on no laid tip socket",
+    +   "normal 4: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing",
+    +   "easy 4: '3-2.teach.hang' said r870, its thing r1501: 631 px, under 800",
+    +   "easy 4: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 4: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing",
+    +   "normal 5: '3-2.teach.hang' said r875, its thing r1525: 650 px, under 800",
+    +   "normal 5: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 5: '3-2.teach.hang' said r875, its thing r1525: 650 px, under 800",
+    +   "easy 5: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 5: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing",
+    +   "normal 6: '3-2.teach.hang' said r843, its thing r1492: 649 px, under 800",
+    +   "normal 6: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 6: '3-2.teach.hang' said r843, its thing r1492: 649 px, under 800",
+    +   "easy 6: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 6: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing",
+    +   "normal 7: '3-2.teach.hang' said r829, its thing r1463: 634 px, under 800",
+    +   "normal 7: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 7: '3-2.teach.hang' said r829, its thing r1463: 634 px, under 800",
+    +   "easy 7: '3-2.teach.still' is on no laid tip socket",
+    +   "normal 8: '3-2.teach.hang' said r828, its thing r1566: 738 px, under 800",
+    +   "normal 8: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 8: '3-2.teach.hang' said r828, its thing r1541: 713 px, under 800",
+    +   "easy 8: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 8: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "normal 1: '3-2.teach.hang' said r872, its thing r1528: 656 px, under 800"
+    1: "normal 1: '3-2.teach.still' is on no laid tip socket"
+    2: "easy 1: '3-2.teach.hang' said r872, its thing r1528: 656 px, under 800"
+    3: "easy 1: '3-2.teach.still' is on no laid tip socket"
+    4: "normal 2: '3-2.teach.hang' said r878, its thing r1526: 648 px, under 800"
+    5: "normal 2: '3-2.teach.still' is on no laid tip socket"
+    6: "normal 2: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+    7: "easy 2: '3-2.teach.hang' said r878, its thing r1526: 648 px, under 800"
+    8: "easy 2: '3-2.teach.still' is on no laid tip socket"
+    9: "easy 2: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+    10: "normal 3: '3-2.teach.hang' said r843, its thing r1496: 653 px, under 800"
+    11: "normal 3: '3-2.teach.still' is on no laid tip socket"
+    12: "easy 3: '3-2.teach.hang' said r843, its thing r1496: 653 px, under 800"
+    13: "easy 3: '3-2.teach.still' is on no laid tip socket"
+    14: "easy 3: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+    15: "normal 4: '3-2.teach.hang' said r870, its thing r1501: 631 px, under 800"
+    16: "normal 4: '3-2.teach.still' is on no laid tip socket"
+    17: "normal 4: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+    18: "easy 4: '3-2.teach.hang' said r870, its thing r1501: 631 px, under 800"
+    19: "easy 4: '3-2.teach.still' is on no laid tip socket"
+    20: "easy 4: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+    21: "normal 5: '3-2.teach.hang' said r875, its thing r1525: 650 px, under 800"
+    22: "normal 5: '3-2.teach.still' is on no laid tip socket"
+    23: "easy 5: '3-2.teach.hang' said r875, its thing r1525: 650 px, under 800"
+    24: "easy 5: '3-2.teach.still' is on no laid tip socket"
+    25: "easy 5: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+    26: "normal 6: '3-2.teach.hang' said r843, its thing r1492: 649 px, under 800"
+    27: "normal 6: '3-2.teach.still' is on no laid tip socket"
+    28: "easy 6: '3-2.teach.hang' said r843, its thing r1492: 649 px, under 800"
+    29: "easy 6: '3-2.teach.still' is on no laid tip socket"
+    30: "easy 6: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+    31: "normal 7: '3-2.teach.hang' said r829, its thing r1463: 634 px, under 800"
+    32: "normal 7: '3-2.teach.still' is on no laid tip socket"
+    33: "easy 7: '3-2.teach.hang' said r829, its thing r1463: 634 px, under 800"
+    34: "easy 7: '3-2.teach.still' is on no laid tip socket"
+    35: "normal 8: '3-2.teach.hang' said r828, its thing r1566: 738 px, under 800"
+    36: "normal 8: '3-2.teach.still' is on no laid tip socket"
+    37: "easy 8: '3-2.teach.hang' said r828, its thing r1541: 713 px, under 800"
+    38: "easy 8: '3-2.teach.still' is on no laid tip socket"
+    39: "easy 8: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Teach32.test.ts:85:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4818.314658
+exit 1

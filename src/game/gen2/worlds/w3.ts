@@ -58,7 +58,18 @@ export const W3_LESSON = { down: 'down' } as const;
  * Dot's words in World 3's kit: the story keeper's only (level.md rule 17). None yet: the keeper writes 3-1's lines with its build; a
  * brick that teaches carries no tip until then (the tip socket is the build's).
  */
-export const W3_TIPS: Record<string, string> = {};
+export const W3_TIPS: Record<string, string> = {
+  // (3-2's TEACH lines, word for word from reference/story/lines-3-2.md (origin/t-story ee6e08ee, the keeper's 11-28); each on a tip socket
+  //  of 3-2's OWN copy of its brick (kitLib32's pool only), w3Teach32.test holds each socketed, said as TEACH, 800+ px before its thing)
+  /** TEACH, 800+ px before T's first root (on 3-2's own arrival, w3Arrive32; a walkable floor under the root, no #soft: ruled) */
+  '3-2.teach.hang': 'Jump up, grab a root, and creep along!',
+  /** TEACH, 800+ px before X's prowler floor (X's ocelot walks the root brick's own floor, his floor: the keeper's 'before X instead') */
+  '3-2.teach.still': 'Prowlers on the floor! Hold still, they lose you!',
+  /** TEACH, 800+ px before the first lit root patch (C's w3-root-lit on ARC_32; S's den comes after it) */
+  '3-2.teach.glow': 'Mind the glow! In the light, they see you.',
+};
+/** 3-2's teach lines (kitLib32's manifest teachTips): said as the stage's own TEACH, in this order on the route */
+export const W3_TEACH32: readonly string[] = ['3-2.teach.hang', '3-2.teach.still', '3-2.teach.glow'];
 
 /**
  * World 3's cast rows (predators/world3.ts OCELOT and JAGUAR, run by the creature kit when a brief casts them): bodies as Worlds 6-8 lay
@@ -507,7 +518,25 @@ export const BRIEF_32: GraphBrief = { ends: 'quiet', trend: 'level', branching: 
  * teach root), so the stage holds the design's 15 beats and never swells a node by the clock (3-1's row before its chunkSeconds: a node
  * of 7 slots). Archetype 'stealth': 3-2.md "Goal stealth" (stagePlan.ts:78's kind).
  */
+/** a Dot line on its own tip socket (a tip names its line by id, w1.ts dot()) */
+const say32 = (id: string, on: string, t: number, line: string): Socket => ({ id, role: 'tip', on, t, allow: [line] });
+/** A (3-2's arrival): the shared w3Ledge at the START alone, with 3-2.teach.hang at 0.1 of the ledge: T's root starts in-bank (280+) and
+ *  ROOT_IN (300) past the ledge's end, so the line is said 860+ px before the root (built: 944-964 px, box7/teach32.txt) */
+export const w3Arrive32: SectionTemplate = { ...w3Ledge, id: 'w3-arrive-3-2', name: "3-2's arrival", feel: [STAGE_32], own: true, phases: ['start'],
+  sockets: [...w3Ledge.sockets, say32('tip-hang', 'ledge', 0.1, '3-2.teach.hang')] };
+/** 3-2's rests and goal: the shared w3Ledge without its start phase (3-2's start is w3Arrive32), the same id, in kitLib32's list only */
+const w3Ledge32: SectionTemplate = { ...w3Ledge, phases: w3Ledge.phases.filter((p) => p !== 'start') };
+/** 3-2's climbs (n5 'Pc1>', the beat directly before X): 3-2.teach.still on the vine's foot at 0.7, the foot's last 30%, the shelf, the
+ *  exit bank and X's entry bank (780+ px) before X's prowler floor; the first climb on the route says it, a later one's socket unsaid */
+const climb32 = (t: SectionTemplate): SectionTemplate => ({ ...t, sockets: [...t.sockets, say32('tip-still', 'foot', 0.7, '3-2.teach.still')] });
+/** C (n12 'Cr1&>', w3-root-lit): the FIRST lit patches on ARC_32's route, so 3-2.teach.glow is said on its entry bank at 0.1, 1,100+ px
+ *  before the first patch (at 0.3 of its 3,000 px floor) */
+const rootLit32: SectionTemplate = { ...w3RootLit, sockets: [...w3RootLit.sockets, say32('tip-glow', 'in', 0.1, '3-2.teach.glow')] };
+
 export function kitLib32(): WorldKit {
-  const k = w3World(), M = k.manifest;
+  const k = w3World(), M0 = k.manifest;
+  // (3-2's own copies of A, its climbs and C carry its teach lines in THIS pool only: every other stage's roll keeps the shared bricks)
+  const sections = M0.sections.flatMap((t) => (t === w3Ledge ? [w3Arrive32, w3Ledge32] : W3_CLIMBS.includes(t) ? [climb32(t)] : t === w3RootLit ? [rootLit32] : [t]));
+  const M = { ...M0, sections, teachTips: W3_TEACH32 };
   return { ...k, manifest: { ...M, graphs: { chunkSeconds: 60, list: [{ id: 'w3-32-arc', archetype: 'stealth', code: ARC_32 }], briefs: { [STAGE_32]: BRIEF_32 } } } };
 }
