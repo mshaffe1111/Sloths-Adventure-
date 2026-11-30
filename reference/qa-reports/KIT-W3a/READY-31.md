@@ -1,5 +1,12 @@
 # READY-31: 3-1's entry gate (two-hour-level.md §3, R1-R7). KIT-W3a box y; written on t-kit-w3a (4db97ab4b = the merges of t-kit-w3a-sig2 84d005d2f and t-eng-w3 c020ffa31 BY HASH; the dyPx pass ff839793e on top)
 
+## BOX ad (11:24 AM Mon 11-30 ET): what moved since box ac (t-kit-w3a 55eacd2cc); 3-1 is NOT READY
+| R | State | Proof or what is missing (owner) |
+|---|---|---|
+| R1-design | RULED, NOT LAID | beat 2 = a climb-typed descent of short roots, never w3-cap-down (the lead's third ruling 11-30); next box lays it, its test + plant, R1 16. |
+| R6 | PART | the 8 dark reds FIXED at their root (the toy frozen as data): darkBots '# tests 38 # pass 38 # fail 0' (ab7069797 src); dark.test 24/25 there, :150 fixed in 55eacd2cc (alone 1/1; whole file running at the line, counts to -late); darkHarness 3/3. Meter and castBots x40 still wait on R1-design. |
+| R2-R5, R7 | as box ac | unchanged this box. |
+
 ## BOX ac (11:02 AM Mon 11-30 ET): R1-R7 on t-kit-w3a 8d71a746a (= a3521c9a2's src); 3-1 is NOT READY
 | R | State | Proof or what is missing (owner) |
 |---|---|---|

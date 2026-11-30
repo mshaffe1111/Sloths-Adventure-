@@ -1,5 +1,37 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box ad, KIT-W3a-ad; written 11:24 AM Mon 11-30 ET by `date`, at the line)
+Heads: t-kit-w3a 55eacd2cc (pushed, ls-remote = HEAD): ab7069797 + 55eacd2cc on box ac's 2b4fcafcf. 3-1's src unchanged (tests and harness only).
+STEP 4 DONE, the 8 reds' ROOT (the lead accepted the pushback): the dark toy was not frozen. darkHarness imported W3_DOWN/W3_LEVEL live;
+ 3-1's dark ends on w3-ledge/w3-walk (box l, ruling 11-28) moved every toy roll (probe, the toy's 11 bricks as JSON, 0060fbd26 vs
+ 462ba590b: 'CHANGED w3-ledge sockets; CHANGED w3-walk sockets', nothing else). FIX: darkToyPool.json = the 11 bricks as on 0060fbd26
+ (0 functions in them: exact). Toy rolls 1-6 x2 (sha256 of the built stage) vs the base's draft: frozen 12/12 equal, live 12/12 differ.
+ Two pinned tests never played the toy: darkBots:427 (roll 26's GREEN half; its plant :434 did) -> onDarkToy; dark:150 split: its GREEN
+ half stays on 3-1's REAL roll 1 (the ONLY real-row darkFlags check anywhere), its pinned plant on the toy. darkHarness.test:25 now
+ compares the toy with the landing base's 12 fingerprints (the live draft is 3-1's own string since kitLib31); + the lead's plant
+ (live w3-ledge's sockets emptied: toy roll identical; read live: moves). COUNTS: darkBots on ab7069797's src '# tests 38 # pass 38
+ # fail 0' (= the base); dark.test on it '# tests 25 # pass 24 # fail 1' (:150, fixed in 55eacd2cc: alone '# tests 1 # pass 1 # fail 0');
+ darkHarness.test on 55eacd2cc '# pass 3 # fail 0' (plant tree 462ba590b: '# pass 1 # fail 1'); tsc 0; generality 26/26 PASS.
+NOT RUN: dark.test whole on 55eacd2cc (RUNNING at the line; counts to t-kit-w3a-late); the other w3 files (step 5); timecheck and
+ roadmapcheck (this clone is shallow and `git fetch --unshallow` did not finish in 170 s: both refuse, exit 2); knowncheck exit 0.
+NEXT, in order: 1. BEAT 2, the lead's THIRD ruling (11-30; B withdrawn: its cushion cap does not exist, A was a label lie): beat 2 is a
+ CLIMB-typed descent of SHORT roots (w3-two-roots / w3-root-down), introducing the descent that Dc1_'s long curtain develops; NEVER
+ w3-cap-down at beat 2 (its springy w3Cap, w3.ts:249, before Pb1< teaches the bounce: 6/16 rolls today). First V11 on ARC_31 (w3.ts:699)
+ with D_ typed c (c would be 2: D and Dc1). In 3-1's own data only (kitLib31 w3.ts:725; own copies if a pool needs them). Test: every
+ roll x both settings, no bouncy piece before beat 7 (Pb1) and beat 2 lays a short-root climb; plant: cap-down back -> red. 3-1.md:24
+ rewritten citing the ruling. Then R1 (16, full counts) and w3Teach31 (the drop line's thing moves). 2. When KIT-W3-SHARED-a lands (one
+ frozen World 3 toy pool as DATA): merge by hash, point darkHarness at it, delete darkToyPool.json. 3. Step 5 (D168: the w3 files).
+ 4. Step 6: merge each LANDED engine hash the lead sends (tsc, generality, R1 16, w3Teach31).
+POLISH CHECK: no stills: nothing on screen changed (tests and a test harness only), and rule 29 (bots red).
+LEARNED: (1) A 'frozen' fixture that imports live data is not frozen: hold it as data and prove it by fingerprints of the BUILT output on
+ three trees (base, fix, live). (2) A GREEN half and its plant must play the same row: the 11-28 move missed two tests that pin a roll
+ without onDarkToy (:427, :150); grep for them when a draft row changes kit. (3) After `git checkout` in a side tree, read its HEAD
+ before starting a run (an untracked file blocked it and a run started on the old tree; stopped). (4) Never `pkill -f` a pattern the
+ calling command contains (gates.md pitfall; it survived by luck).
+SUGGESTION (ENGINE-WORTHY): darkFlags is judged by no pipeline verdict (git grep: dark.ts, dark.test, a w3.ts comment only), so 3-1's
+ real rolls are checked for a dark flag on roll 1 alone; make it a verdict R1 reads on every roll (engine lane, with a plant).
+LESSONS APPLIED: D15, D40 (beat 2 not patched before its ruling), D143, D151, D153, D168, law 22 (no label lie; no test loosened).
+
 ## EXACT NEXT STEP (box ac, KIT-W3a-ac; written 11:02 AM Mon 11-30 ET by `date`, at the line)
 Heads: t-kit-w3a = this note's commit, src unchanged from 8d71a746a (= a3521c9a2, R1 16/16 clean). Side: t-kit-w3a-soft 7a455ebe2 (NOT for merge).
 STEP 2 (design check) FOUND, NOT FIXED: BEAT 2 'D_' (3-1.md:24): own ground brick w3-31-soft-shelves (w3Soft31.ts: 4 moss_stone shelves,

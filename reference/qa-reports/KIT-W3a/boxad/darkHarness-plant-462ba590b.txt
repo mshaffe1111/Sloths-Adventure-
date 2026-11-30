@@ -1,0 +1,41 @@
+TAP version 13
+# DARKTOY counts: toy roll 1 normal built in 9.6 s, 183 platforms (engine tip 6.0 s; 240 s+ with the graph)
+# Subtest: the dark's toy row rolls what 3-1's draft rolls on the landing base (rolls 1-6, both settings): the moved tests' pins hold
+not ok 1 - the dark's toy row rolls what 3-1's draft rolls on the landing base (rolls 1-6, both settings): the moved tests' pins hold
+  ---
+  duration_ms: 14835.117067
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/d28668e4-13f3-51b3-8c3d-879f7db7b911/scratchpad/ad/head/src/game/gen2/darkHarness.test.ts:35:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    seed 1 normal: the toy rolls the draft's stage on the landing base
+    + actual - expected
+    
+    + 'a6f51faff349890b'
+    - '2fd3ad18cb14453f'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '2fd3ad18cb14453f'
+  actual: 'a6f51faff349890b'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/d28668e4-13f3-51b3-8c3d-879f7db7b911/scratchpad/ad/head/src/game/gen2/darkHarness.test.ts:45:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: the dark's toy freezes graphs too: none, so a toy roll builds in seconds on a kit with a graph; PLANT: a graph kept is refused by name
+ok 2 - the dark's toy freezes graphs too: none, so a toy roll builds in seconds on a kit with a graph; PLANT: a graph kept is refused by name
+  ---
+  duration_ms: 9649.348462
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 25536.19483
