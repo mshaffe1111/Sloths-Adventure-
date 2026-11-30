@@ -8,4 +8,6 @@ Head 673cd050f (code), base 0060fbd26. Each line from its own file in this folde
   :547, :555, :568, tools/validate/world1.test.ts:20, :27, :31, :37, :42, :49, :54. None only on the head.
 - **Suite shard 1/3** (CI's glob, `--test-shard=1/3`): 'tests 1403, pass 1403, fail 0, cancelled 0, todo 0', exit 0.
 - **drawcheck**: 'PASS (970 s)', exit 0; 40 stage/orientation rows all ✓, no ✗.
-- Suite shards 2/3, 3/3 and the CI tool line: still running when this was updated (see their files).
+- **CI tool line** (gates.yml:157): 'tests 355, pass 354, fail 0, cancelled 0, todo 1', exit 0. The todo is chaseBots.test's OPEN
+  'the CHILD bot on Normal reaches the fork on 2 or more of 3 seeds' (ENG-B4), as on LANDER-e's 0060fbd26 freeze (354/0, 1 todo).
+- Suite shards 2/3 and 3/3: still running when this was updated (see their files).
