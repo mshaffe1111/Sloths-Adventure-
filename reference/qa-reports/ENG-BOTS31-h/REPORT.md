@@ -55,6 +55,5 @@ Not run: x40 (2-3 not all green: #35, C, B, A open), seedlist 1-1, the full suit
 - `node --test` with a path that does not exist runs the rest and exits 0: every test count is checked against the expected total
   (here 86) before it is a count. Method update (gates.md, proposed): the importer set's paths written once, with its test total.
 - jumpFor's gap is read from the lip: any jump fired from a stand short of the lip needs the distance from his x (bedPastReach).
-Lessons applied: D15 (both flicks traced to the frame before the rule), D59 (every background run waited for or named), D151 (the toy
-asserts by property: no thorn bed, no life, the storey reached), D170 (the 24 real rows judged the toy fix: 23 unchanged, the one
-changed row named), CI #93 (every number with its counts line and file).
+Lessons applied: D15 (both flicks traced to the frame first), D59 (every background run waited for), D151 (toy asserts by property),
+D170 (the 24 real rows judged the toy fix: 23 unchanged, the one changed row named), CI #93 (every number with its counts file).
