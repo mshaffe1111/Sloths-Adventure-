@@ -46,7 +46,7 @@ Rows: life-fix-*.jsonl (each ends '# EXIT 0'). One row moved: expert 4 (rescues 
 ## 5. Gates (84d35c21b, worktree)
 tsc EXIT 0. Importers (castBots.test, src/game/gen2/darkBots.test, firsttimer.test, src/game/firstTimerBot.test, --test-concurrency=1):
 RUNNING (counts to come in importers-84d35c21b.out). My first importer run had two wrong paths (tools/inspect/ for both): node ran the two it found, '# tests 36 # pass 36', EXIT 0;
-it is NOT a count, overwritten by the run above. tierBots: RUNNING (tierBots-84d35c21b.out). Not run: x40, seedlist 1-1 (no 1-1 bot moved is unproven
+it is NOT a count, overwritten by the run above. tierBots: '# tests 9 # pass 9 # fail 0', EXIT 0 (tierBots-84d35c21b.out). Not run: x40, seedlist 1-1 (no 1-1 bot moved is unproven
 until tierBots reads), the full suite, draw/clip/kbd (no drawing changed).
 ## Polish check: bot only (no drawing, screen, stage or seed list changed); nothing to shoot.
 ## Learned
