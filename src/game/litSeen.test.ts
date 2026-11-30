@@ -22,14 +22,14 @@ test('litRing: inside a lit light\'s ring (measured to his middle) only; a sleep
   const z = (l: object): Zone[] => [{ kind: 'dark', x0: 0, x1: 2000, lights: [{ ...light, ...l }] } as unknown as Zone];
   const none = () => undefined;
   const feetAt = (dy: number) => light.y + LIT_MID + dy;
-  assert.equal(litRing(z({}), 1000, feetAt(0), 5, none), true, 'a fixed patch is always lit');
-  assert.equal(litRing(z({}), 1000 + 89, feetAt(0), 5, none), true, 'just inside its ring');
-  assert.equal(litRing(z({}), 1000 + 91, feetAt(0), 5, none), false, 'just outside it');
-  assert.equal(litRing(z({ sleep: true, id: 7 }), 1000, feetAt(0), 5, none), false, 'a sleeping glowworm lights nothing');
-  assert.equal(litRing(z({ sleep: true, id: 7 }), 1000, feetAt(0), 5, (id) => (id === 7 ? 4 : undefined)), true, 'once woken it does');
-  assert.equal(litRing(z({ sleep: true, id: 7 }), 1000, feetAt(0), 3, (id) => (id === 7 ? 4 : undefined)), false, 'not before it wakes');
-  assert.equal(litRing([{ kind: 'wind', x0: 0, x1: 2000, lights: [light] } as unknown as Zone], 1000, feetAt(0), 5, none), false, 'a dark zone\'s lights only');
-  assert.equal(litRing(undefined, 1000, feetAt(0), 5, none), false);
+  assert.equal(litRing(z({}), 1000, feetAt(0), 5, none, 'normal'), true, 'a fixed patch is always lit');
+  assert.equal(litRing(z({}), 1000 + 89, feetAt(0), 5, none, 'normal'), true, 'just inside its ring');
+  assert.equal(litRing(z({}), 1000 + 91, feetAt(0), 5, none, 'normal'), false, 'just outside it');
+  assert.equal(litRing(z({ sleep: true, id: 7 }), 1000, feetAt(0), 5, none, 'normal'), false, 'a sleeping glowworm lights nothing');
+  assert.equal(litRing(z({ sleep: true, id: 7 }), 1000, feetAt(0), 5, (id) => (id === 7 ? 4 : undefined), 'normal'), true, 'once woken it does');
+  assert.equal(litRing(z({ sleep: true, id: 7 }), 1000, feetAt(0), 3, (id) => (id === 7 ? 4 : undefined), 'normal'), false, 'not before it wakes');
+  assert.equal(litRing([{ kind: 'wind', x0: 0, x1: 2000, lights: [light] } as unknown as Zone], 1000, feetAt(0), 5, none, 'normal'), false, 'a dark zone\'s lights only');
+  assert.equal(litRing(undefined, 1000, feetAt(0), 5, none, 'normal'), false);
 });
 
 test('upOf: lit, the ocelot sees him at any height; dark, its own sight.up (40)', () => {
