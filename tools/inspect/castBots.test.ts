@@ -133,6 +133,22 @@ test('the tower route goes down to a sunk vine\'s foot before it climbs (a down-
   assert.ok(at(plain, 300, 1000) >= 0 && at(plain, 300, 760) === at(plain, 300, 1000) + 1, `an ordinary climb is no longer straight up: ${JSON.stringify(plain)}`);
 });
 
+// (a down leg whose way on crosses a gap at his own height, a thorn bed (a hurt floor, `pit: 'hurt'`) laid in the gap's hollow under it:
+//  the way on is ACROSS the gap, a plain jump, then off the far bank's end to the storey under. Read as wood to land on, the bed was the
+//  route's next drop, and on Normal every bot walked off the lip into it, a heart each time, until the last heart was a life: 3-1 seed
+//  31 x 411-501 y 5757 (the bed y 5919), w3-31-shaft-drops, 'set down here 8 times', 55 of child Normal's lives on b64e88040 (TAIL-31-b,
+//  TAIL-31-c). A person jumps it. No stage's numbers: the shape only)
+test('a way down: a gap at his height over a thorn bed is crossed (a jump), never dropped into', async () => {
+  const { towerCorners } = await import('./towerRoute.ts');
+  const plat = (x: number, y: number, width: number, height: number, pit?: string) => ({ x, y, width, height, type: 'solid', ...(pit ? { pit } : {}) });
+  const platforms = [plat(100, 500, 311, 252), plat(411, 662, 90, 90, 'hurt'), plat(501, 500, 183, 252), plat(696, 735, 182, 90), plat(0, 1400, 1280, 24)];
+  const stage = { gen2: { plan: [{}], tower: { flow: 'down', route: { legs: [{ entry: { x: 300, y: 500 }, exit: { x: 860, y: 735 } }], spawn: { x: 300, y: 500 } }, turns: [] } }, vines: [], platforms };
+  const c = towerCorners(stage as never, { x: 300, y: 500 })!;
+  assert.ok(!c.some((p) => p.x >= 405 && p.x <= 507 && p.y > 520), `a corner in the thorn bed's hollow: ${JSON.stringify(c)}`);
+  assert.ok(c.some((p) => p.x > 501 && p.x < 684 && Math.abs(p.y - 500) < 1), `the way never crosses to the far bank: ${JSON.stringify(c)}`);
+  assert.ok(c.some((p) => p.x >= 696 && p.x <= 878 && Math.abs(p.y - 735) < 1), `the way never reaches the storey under: ${JSON.stringify(c)}`);
+});
+
 // A way DOWN's own route (towerRoute.ts, ENG-W3a's skills, toys ENG-DOWNBOT; no stage's numbers). (1) A turn whose vine stands just past
 // his ledge's end goes straight down it: a corner in the air level with the ledge read as a gap to jump, and he jumped past the vine and
 // fell two storeys. A climb tower keeps its across-then-up corners. (2) A leg that drops with no vine walks off the end of each ledge and

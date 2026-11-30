@@ -12,6 +12,8 @@ export interface Pt { x: number; y: number }
 
 /** px of height a plain hop takes him (the bots step or jump it; more is a climb) */
 const HOP = 60;
+/** px of gap at his own height a plain running jump spans (the bots' gap reads; a way down's level gaps are 88-96 px in World 3's kit) */
+const ACROSS = 130;
 type StageLike = {
   gen2?: unknown; exitTotemX?: number; exitTotemY?: number; vines?: ReadonlyArray<{ x: number; topY: number; bottomY: number; vineType?: string }>;
   platforms?: ReadonlyArray<{ x: number; y: number; width: number; height?: number; type?: string }>;
@@ -94,10 +96,26 @@ export function towerCorners(stage: StageLike, spawn: Pt): Pt[] | null {
       //  last catch of a way down ran on into the wall by the shrine, the way slanted through it, and he was stranded on it, ENG-DOWNBOT)
       const toward = b.x < at.x ? -1 : 1;
       const offAt = (d: number) => (d < 0 ? lo - 30 : hi + 30);
-      const underAt = (d: number) => wood.filter((p) => offAt(d) >= p.x && offAt(d) <= p.x + p.width && p.y > at.y + 4).sort((p, q) => p.y - q.y)[0];
+      // (a thorn bed (a hurt floor, `pit: 'hurt'`) is no landing: read as wood, the bed in a gap's hollow was the way's next drop, and on
+      //  Normal every bot walked off the lip into it, a heart each time, to a life: 3-1 seed 31 x 411-501, w3-31-shaft-drops, ENG-BOTS31)
+      const underAt = (d: number) => wood.filter((p) => (p as { pit?: string }).pit !== 'hurt' && offAt(d) >= p.x && offAt(d) <= p.x + p.width && p.y > at.y + 4).sort((p, q) => p.y - q.y)[0];
       // (a walled end, other wood's body inside his past it, is no way off: he walked into the side of a log 17 px past a catch's end and
       //  stood there until rescued (the drafted 3-1 Normal 22), gen2 tower.ts walledEnd, ENG-DARK box 17)
       const open = (d: -1 | 1) => (walledEnd(wood as Parameters<typeof walledEnd>[0], d < 0 ? lo : hi, d, at.y) ? undefined : underAt(d));
+      // (past the end toward the way on, no landing or a thorn bed the first thing under it, and wood at his own height across a gap a
+      //  plain jump spans: across it first, then on from the far bank. A point across a gap level with his wood is a gap to jump, as the
+      //  bots read it everywhere)
+      const first = wood.filter((p) => offAt(toward) >= p.x && offAt(toward) <= p.x + p.width && p.y > at.y + 4).sort((p, q) => p.y - q.y)[0] as { pit?: string } | undefined;
+      if (!open(toward) || first?.pit === 'hurt') {
+        const across = wood.filter((p) => (p as { pit?: string }).pit !== 'hurt' && Math.abs(p.y - at.y) <= 4 && (toward > 0 ? p.x > hi + 2 && p.x - hi <= ACROSS : p.x + p.width < lo - 2 && lo - (p.x + p.width) <= ACROSS))
+          .sort((p, q) => (toward > 0 ? p.x - q.x : q.x + q.width - (p.x + p.width)))[0];
+        if (across) {
+          const x = toward > 0 ? across.x + 24 : across.x + across.width - 24;
+          out.push({ x: toward > 0 ? hi - 8 : lo + 8, y: at.y }, { x, y: at.y });
+          at = { x, y: at.y };
+          continue;
+        }
+      }
       const dir = open(toward) ? toward : (-toward as -1 | 1);
       const off = offAt(dir), under = open(dir);
       if (!under) break;
