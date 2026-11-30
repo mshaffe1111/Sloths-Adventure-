@@ -1,6 +1,6 @@
 # ENG-PLACE-b: topUpFoes' teach window and banks (R-165.638), sectionSeconds (R-165.640), growPlan's cadence (R-165.616)
 
-## EXACT NEXT STEP (stamp: see the commit; the successor re-stamps by `TZ=America/New_York date`)
+## EXACT NEXT STEP (stamped 12:49 PM ET Mon 11-30 by `TZ=America/New_York date`; head d0de271c1, pushed, ls-remote equal)
 Head on t-eng-place: see GATES (code f8244b8ad, merged line b3c361eee = f918ce6cf; the yield re-pin commit on top). The successor:
 1. The cadence red (graph.test.ts:184, below) FIRST: it gates the 1-1 rebuild. Then read the late counts on t-eng-place-late: lockall
    line b3c361eee --out vs f918ce6cf --check (each moved stage named; castBots head vs base, D170); the lock on the LAST head is not run.
@@ -67,3 +67,7 @@ No drawing, screen or art changed. Placements judged by counts (plants, w3Teach3
 
 ## Lessons applied
 D92 (plants first), D151 (yield re-pinned by property), D153 (lock base by hash, counts lines), D159, D168/D170 (named, late), CI #93.
+
+## Turnover note
+NOT rewritten (box line): planner.md needs growPlan (one-slot appends, 2+ before the last; inNode.of from the plan), the teach window
+(TEACH_CLEAR 800 / TEACH_CAP 2400) and banks in topUpFoes, sectionSeconds cast gate. The successor writes it.
