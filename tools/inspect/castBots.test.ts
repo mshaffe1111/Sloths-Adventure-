@@ -617,3 +617,32 @@ test('a way down: walking off a catch slowly over a bank short of a thorn bed, h
   }
   assert.deepEqual(miss, []);
 });
+
+// (ENG-BOTS31-f, cause L's second shape, seen in ENG-BOTS31-e's toy above: coasting off the catch at vx 58 he comes down on bank #9001
+// at 505, 75 px short of its lip (581), stands, then the middle walks off the bank's lip at vx 268 into thorn bed #9002 (f33 597,503 ->
+// f43 on 9002). A person standing on the bank jumps the bed from it. The start and shapes are the toy's above; asserted: no thorn bed,
+// no life, and he reaches the vine's storey. Mid-stage, as on the lay: started at t 0, the landing came inside the bots' first look at a
+// stage (FirstTimer.look, the blind run at firsttimer.ts 'the first moments of a stage'), and ADULT ran off the lip at 592 at t 0.53)
+test('a way down: come down on a bank short of a thorn bed, he jumps the bed from the bank and does not walk off its lip into it', async () => {
+  const miss: string[] = [];
+  const bed = (id: number, x: number, y: number, width: number): Platform => ({ id, x, y, width, height: 90, type: 'solid', pit: 'hurt' } as Platform);
+  // (and standing on the bank 20 px short of the lip, where the middle stood before he walked off it: his edge look, a press distance
+  //  drawn up to 156 px, landed on the far bank past the 96 px bed and read as floor ahead)
+  for (const who of await ALL()) for (let k = 1; k <= 3; k++) for (const fly of [true, false]) for (const k2 of fly ? [0] : [0, 10, 20]) {
+    let hurt = false, down = false, last = '';
+    const run = downArena({
+      who: { ...who, look: 0 }, k: k + k2, ...(fly ? { at: { x: who.setting === 'easy' ? 490 : 484, y: 322 }, fly: { y: 325, vx: 58 } } : { at: { x: 561, y: 500 } }), cap: 24,
+      platforms: [thin(9012, 60, 149, 299), thin(9011, 291, 322, 180), thin(9001, 359, 500, 222), bed(9002, 581, 664, 96), thin(9003, 677, 500, 204), bed(9004, 881, 670, 97),
+        thin(9005, 978, 500, 198), thin(9006, 1176, 500, 104), thin(9007, 709, 376, 222), thin(9008, 931, 376, 180), thin(9009, 0, 1017, 1600),
+        { id: 9010, x: 1280, y: -400, width: 120, height: 1500, type: 'solid' } as Platform],
+      vines: [{ x: 379, topY: 149, bottomY: 322 }, { x: 1202, topY: 500, bottomY: 1017 }],
+      route: [...Array.from({ length: 3 }, (_, i) => ({ x: 490 + i * 40, y: 500 })),
+        ...Array.from({ length: 5 }, (_, i) => ({ x: 710 + i * 40, y: 500 })), ...Array.from({ length: 6 }, (_, i) => ({ x: 990 + i * 40, y: 500 })),
+        ...Array.from({ length: 13 }, (_, i) => ({ x: 1202, y: 540 + i * 40 })), ...Array.from({ length: 4 }, (_, i) => ({ x: 1240 + i * 40, y: 1017 }))],
+      seen: (sim) => { last = `${Math.round(sim.p.x)},${Math.round(sim.p.y)}`; if (sim.standingOn === 9002 || sim.standingOn === 9004) hurt = true; if (sim.p.grounded && sim.standingOn === 9009) down = true; },
+    }) as unknown as { harms: Array<{ kind: string }> };
+    const lives = run.harms.filter((h) => h.kind === 'life').length;
+    if (hurt || lives || !down) miss.push(`${who.name}${who.setting === 'easy' ? ' easy' : ''} thumb ${k + k2}${fly ? '' : ' at 561'}: ${lives ? `${lives} lives` : ''}${hurt ? ' on a thorn bed' : ''}${down ? '' : ` never reached the vine's storey (at ${last} at the end)`}`);
+  }
+  assert.deepEqual(miss, []);
+});

@@ -2032,6 +2032,20 @@ export class FirstTimerRun {
   /** the run of wood downEndOf last read him on (lo-hi at his feet), for downEnd's look under its ends */
   private downRun: { lo: number; hi: number } | null = null;
 
+  /** a hurt piece (Platform.pit 'hurt', a thorn bed) is the first wood under his path past the end of the wood he stands on, within
+   *  `reach` px his way, read every 8 px (ENG-BOTS31-f: the jump over it is one that needs a hold, startJump's `needs`) */
+  private thornsAhead(p: { x: number; y: number }, dir: -1 | 1, reach: number): boolean {
+    const here = this.floorAt(p.x, p.y, 6);
+    if (!here) return false;
+    const lip = dir > 0 ? here.x + here.width : here.x;
+    for (let x = lip + dir * 8; dir * (x - (p.x + dir * reach)) <= 0; x += dir * 8) {
+      let best: Platform | null = null;
+      for (const q of this.sim.platforms) if (!q.broken && q.y > p.y + 4 && x >= q.x && x <= q.x + q.width && (!best || q.y < best.y)) best = q;
+      if ((best as { pit?: string } | null)?.pit === 'hurt') return true;
+    }
+    return false;
+  }
+
   /** a way DOWN: downEndOf's end, but never an end whose step-off comes down on a hurt piece when the other end's
    *  does not: the end nearest the way on alone sent him off a shelf's left end, 32 px past the bank's lip under it, into the thorn bed
    *  beyond (by either of its reads: the point straight under him, endOf, and the point 11 px past the end, the dx read, so the look is
@@ -3461,6 +3475,13 @@ export class FirstTimerRun {
               return side(dir);
             }
           }
+          // (a run press is one made moving (aimQ, measured at a run): at a stand short of a thorn bed it fired at once, a jump from 113 px
+          //  short of the lip with no run-up into the 97 px bed, CHILD easy on the bank-lip toy (castBots.test, ENG-BOTS31-f). He walks
+          //  on to his stand distance (the look below, next frame), stands his time and jumps; carryToLip's spot does the same, edgePlan)
+          if (tierEdge.how === 'run' && Math.abs(p.vx) < 10 && this.thornsAhead(p, dir, tierEdge.aim)) {
+            tierEdge.how = 'stand';
+            return side(dir);
+          }
           if (tierEdge.how === 'run') return this.startJump(dir, kind, false);
           // (KEEP-HOPPING: on a sinking pad he never stops at its edge to stand his time: he goes)
           if (tierEdge.how === 'stand' && PAD_SKILL.keepHopping && here?.pad) return this.startJump(dir, kind, false);
@@ -4802,7 +4823,10 @@ export class FirstTimerRun {
     // (brought down short of a thorn bed's lip by carryToLip, he is at a stand by the lip: a late press is a walk-off press made moving
     //  (lateQ, after he leaves the ground), and taken here it came after coyote time and dropped him into the bed, CHILD easy on the toy,
     //  ENG-BOTS31-d. He stands his time and jumps)
-    if (this.carryHop && this.edge.how === 'late') this.edge.how = 'stand';
+    //  (ENG-BOTS31-f: a run press is one made moving too (aimQ's press distances, made at a run): taken at the stand it fired at once, a
+    //  jump from 76 px short of the lip with no run-up into the 96 px bed, the expert on the bank-lip toy, castBots.test. He walks up to
+    //  his stand distance, stands his time and jumps)
+    if (this.carryHop && this.edge.how !== 'stand') this.edge.how = 'stand';
     // (on a running chase he stands at an edge only as long as the front leaves him: the stand he drew must fit the stop budget it
     // leaves now, with a margin; else he takes the edge in stride)
     if (this.chased() && this.edge.how === 'stand' && !this.standing && this.edge.stand > this.chaseRoom() - CHASE_MARGIN) this.edge.how = 'run';
@@ -4954,7 +4978,10 @@ export class FirstTimerRun {
     //  drew a tap's hold, short into the bed, child and middle Easy on the toy, ENG-BOTS31-d)
     const carried = this.carryHop;
     this.carryHop = false;
-    const needs = who.readHold !== undefined && (overhead || carried || dir !== 0 && (this.faceAhead(dir, 60) !== null || !this.floorAt(p.x + dir * ((this.edge?.aim ?? 0) + 100), p.y, 40)));
+    // (and over a thorn bed: the one look at his press distance and 100 px on came down on the far bank past a 97 px bed and read 'floor',
+    //  a tap's hold from 57 px short, into the bed, the child on the bank-lip toy (castBots.test, ENG-BOTS31-f). A person sees the thorns
+    //  between and holds the jump: thornsAhead reads every 8 px past his wood's end)
+    const needs = who.readHold !== undefined && (overhead || carried || dir !== 0 && (this.faceAhead(dir, 60) !== null || !this.floorAt(p.x + dir * ((this.edge?.aim ?? 0) + 100), p.y, 40) || this.thornsAhead(p, dir, (this.edge?.aim ?? 0) + 100)));
     let hold = flickHold(this.r, who, who.retryHold && this.mem.fails(p.x, p.y) > 0 ? who.retryHold : needs ? (who.readHold ?? 0) : 0);
     let d2 = -1;
     if (who.dbl2Q) {
