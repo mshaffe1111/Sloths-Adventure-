@@ -54,8 +54,8 @@ the full suite, x40, the freeze shards.
   catch (onFloor), not a carry. The frames gave the real clear distance.
 - A fly-start toy must look like a real walk-off's first frame (no stand snap, no route point behind him, airFrom recorded), or it
   tests the arena.
-- One frame-level fix moved every bot. Run the life runs after every fix: the numbers show what the toy can't.
-Method update (stage-fix.md, proposed): a toy that starts him in the air records the take-off (downArena `fly`).
+- One frame-level fix moved every bot. Run the life runs after every fix: the numbers show what the toy can't. Method update
+  (stage-fix.md, proposed): a toy that starts him in the air records the take-off (downArena `fly`).
 Lessons applied: D15 (the toy was checked red for the right reason before trusting it), D59 (every background run waited for or named),
 D151 (asserted by property: not back on the wood, first down on the bank), D170 (judged on the real stage's 24 runs, not the toy alone),
 CI #93 (every number has its counts line).
