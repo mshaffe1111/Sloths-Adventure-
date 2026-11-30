@@ -1,20 +1,17 @@
 # KIT-W3-SHARED-d: freeze + land World 3's shared bricks; R-165.646 / .647. Written 12:51 PM ET Mon 11-30 (by `TZ=America/New_York date`)
 
 ## EXACT NEXT STEP
-0. **R-165.646 PAINT JOB (the lead's ruling A; for the next K3 box, in the HF environment).** Repaint 4 frames of
-   `src/assets/kits/w3.webp` (2048x1229) IN THE SAME RECTS (kitAtlasData.ts '3' unchanged; nothing outside a rect touched):
-   | frame | rect x,y,w,h | footing it must keep (catalog walk_y / walk_x0..x1; protoArt.ts measure/solidTop) |
-   |---|---|---|
-   | branch | 1068,892, 564x164 | painted top at row 15, solid from x 76 to 513 |
-   | branchCreak | 957,626, 562x242 | top at row 5, x 66..516; the same bough with one crack; NO pink puff (today's magenta leftover) |
-   | snapL | 780,892, 286x168 | the left half of the same bough, splintered right end, top near row 5-15 |
-   | snapR | 1521,626, 284x181 | the right half, splintered left end, top near row 5-15 |
-   Start image: `src/assets/w1-1113/w14-roughbough.webp` (707x180: a rotting bough, bracket fungus), img2img on Hugging Face. Look: WOOD
-   (bark, moss, small bracket fungus), never stone; World 3's cool tint (about R x0.55, G x0.72, B x0.85 on the source, as
-   `stills/R646-candidates-at-pokey-scale.jpg` row 5), painted EVENLY lit (STAGE-RULES §4: the game lights it); bracket fungus may carry a
-   small teal glow. Cut on magenta #FF00FF. Proof: lock byte-identical (no collider moves), artcheck, artuse, stills of every W3 brick
-   and 3-1's shelves lit + dark, upright + sideways, Pokey on them (feet on the paint). On landing, the four rows go back to
-   float_class 'may float' (wood), with kind 'grotto bough', in the same commit.
+0. **R-165.646 PAINT JOB (ruling A; next K3 box, HF environment), 10 lines:**
+   1. Repaint 4 frames of `src/assets/kits/w3.webp` (2048x1229) IN THE SAME RECTS; kitAtlasData.ts '3' and every pixel outside them unchanged.
+   2. branch 1068,892 564x164: painted top at row 15, solid x 76..513 (catalog walk_y/x0/x1; protoArt.ts measure/solidTop).
+   3. branchCreak 957,626 562x242: top at row 5, solid x 66..516; the same bough with one crack; NO pink puff (today's magenta leftover).
+   4. snapL 780,892 286x168 and snapR 1521,626 284x181: the bough's two halves, splintered inner ends, tops at rows 5-15.
+   5. Start image: `src/assets/w1-1113/w14-roughbough.webp` (707x180, a rotting bough with bracket fungus), img2img.
+   6. Look: WOOD (bark, moss, small bracket fungus, a faint teal glow allowed on the fungus), never stone; painted evenly lit (§4).
+   7. Tint: World 3 cool, about R x0.55, G x0.72, B x0.85 (`stills/R646-candidates-at-pokey-scale.jpg` row 5). Cut on magenta #FF00FF.
+   8. No collider moves: the lock byte-identical vs the landing base; artcheck and artuse green.
+   9. Stills: every W3 brick and 3-1's shelves, lit + dark, upright + sideways, Normal + Easy, REAL=1 (his feet on the paint).
+   10. Landing: the 4 rows go back to float_class 'may float', kind 'grotto bough', in the same commit (re-emit the inventory).
 0b. **The check that would have caught it (proposal, R-number the lead's):** 'anything drawn with nothing under it is catalogued may
    float'. Where: `tools/engine/paintcheck.ts` (it already walks every stage, listed seed and setting and knows which drawer draws each
    block, R-165.292): for every block the kit's thin painter draws (drawBranchArt: frames branch/branchCreak/snapL/snapR) with no solid
