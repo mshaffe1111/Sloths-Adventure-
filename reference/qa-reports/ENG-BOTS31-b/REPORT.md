@@ -79,3 +79,8 @@ No screen changed (tests only). What I checked as a player would see it: the fou
 ## Lessons applied
 D15/D59 (the plant RED with the fault, GREEN without, each run), D151 (no roll number: a search by shape, or a toy), D168 (the whole
 test file run on both trees), D92, D170, CI #93 (every claim with its counts line or marked NOT run).
+
+## LATE (after the line; stamped Mon 11/30 12:19 PM ET)
+- The CI tool line (gates.yml:157 verbatim) on a605804ff's tree (tools/ identical to cef58fe2e): tests 357, pass 356, fail 0,
+  cancelled 0, skipped 0, todo 1 (the known 'chase bots (OPEN, todo): the CHILD bot on Normal reaches the fork' # TODO). Exit 0.
+- castBots x40 AFTER: still running (rows are written only at its end); its table follows on this branch.
