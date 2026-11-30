@@ -68,3 +68,29 @@ for (const [w, h, bw, bh] of [
     assert.deepEqual(b, a);
   });
 }
+
+// R-165.634 item 2 (ENG-W3LOOK-b): the TEACH card (335 px wide, three lines and the tap line: ~96 px tall) on a way down, Pokey at the
+// right edge of an upright phone (TAIL-31-a 10-shaft-woken upright: the card's bottom sat over his head). His head is never inside the
+// card, upright or sideways, at any height the camera holds him; and upright the card never sits over the landing below him.
+for (const [w, h, bw, bh] of [
+  [412, 915, 335, 96],
+  [390, 844, 335, 96],
+  [360, 740, 320, 96],
+  [915, 412, 335, 80],
+  [844, 390, 335, 80],
+] as const) {
+  for (const at of [0.26, 0.3, 0.34, 0.38]) {
+    test(`a way down, ${w}x${h}, Pokey at the right edge ${Math.round(at * 100)}% down: the teach card never covers his head (R-165.634)`, () => {
+      const { v, below } = downView(w, h, 'down');
+      v.px = w - v.pw - 8;
+      v.py = Math.round(h * (h > w ? at : at + 0.12));
+      const card = place(v, bw, bh);
+      const p = pokeyRect(v, 0);
+      // his head: the top 40% of his box, and the painting's ears above it (12 px)
+      const head = { x0: p.x0, y0: p.y0 - 12, x1: p.x1, y1: p.y0 + (p.y1 - p.y0) * 0.4 };
+      assert.ok(!overlaps(card, head), `the card (${card.x0},${card.y0})-(${card.x1},${card.y1}) covers his head (${head.x0},${head.y0})-(${head.x1},${head.y1})`);
+      assert.ok(!overlaps(card, p), `the card (${card.x0},${card.y0})-(${card.x1},${card.y1}) covers him (${p.x0},${p.y0})-(${p.x1},${p.y1})`);
+      if (h > w) assert.ok(!overlaps(card, below), `upright: the card covers the landing below him`);
+    });
+  }
+}
