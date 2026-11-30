@@ -6,4 +6,6 @@ Head 673cd050f (code), base 0060fbd26. Each line from its own file in this folde
 - **The 16 ciTests.known files**: base 114 tests, 100 pass, 14 fail; head 114 / 100 / 14. The SAME 14 reds by file:line on both
   trees (inherited): src/game/mixer/stumps.test.ts:40, src/game/mixer/support.test.ts:27, tools/validate/validate.test.ts:216, :537,
   :547, :555, :568, tools/validate/world1.test.ts:20, :27, :31, :37, :42, :49, :54. None only on the head.
-- Suite shards 1/3, 2/3, 3/3, the CI tool line, drawcheck: still running when this was written (see their files).
+- **Suite shard 1/3** (CI's glob, `--test-shard=1/3`): 'tests 1403, pass 1403, fail 0, cancelled 0, todo 0', exit 0.
+- **drawcheck**: 'PASS (970 s)', exit 0; 40 stage/orientation rows all ✓, no ✗.
+- Suite shards 2/3, 3/3 and the CI tool line: still running when this was updated (see their files).
