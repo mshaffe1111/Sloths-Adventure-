@@ -1,0 +1,58 @@
+Sun Nov 29 19:37:38 EST 2026
+TAP version 13
+# BUILT normal 1 w3-31-sig-spray-drop: 996-1186 y3098 | 844-986 y3213 | 519-782 y3450; drops 115, 237
+# BUILT normal 1 w3-31-sig-fungus-steps: 473-639 y3797 | 650-822 y3929 | 831-1002 y4050 | 1014-1183 y4171; drops 132, 121, 121
+# BUILT normal 1 w3-31-sig-root-gap: 1033-1229 y4518 | 820-1022 y4733 | 497-726 y4733; drops 215, 0
+# BUILT easy 1 w3-31-sig-spray-drop: 24-214 y3379 | 224-414 y3494 | 476-787 y3731; drops 115, 237
+# BUILT easy 1 w3-31-sig-fungus-steps: 1090-1256 y4078 | 859-1079 y4210 | 631-850 y4331 | 402-619 y4452; drops 132, 121, 121
+# BUILT easy 1 w3-31-sig-root-gap: 356-552 y4799 | 563-813 y5014 | 907-1184 y5014; drops 215, 0
+# BUILT normal 2 w3-31-sig-spray-drop: 1044-1240 y3036 | 887-1036 y3146 | 566-828 y3379; drops 110, 233
+# BUILT normal 2 w3-31-sig-root-gap: 135-331 y5147 | 344-559 y5367 | 648-887 y5367; drops 220, 0
+# BUILT normal 2 w3-31-sig-fungus-steps: 753-933 y5718 | 569-741 y5857 | 390-556 y5979 | 214-382 y6101; drops 139, 122, 122
+# BUILT easy 2 w3-31-sig-spray-drop: 24-220 y3317 | 228-425 y3427 | 484-794 y3660; drops 110, 233
+# BUILT easy 2 w3-31-sig-root-gap: 1045-1241 y5428 | 769-1032 y5648 | 393-680 y5648; drops 220, 0
+# BUILT easy 2 w3-31-sig-fungus-steps: 347-527 y5999 | 539-759 y6138 | 772-986 y6260 | 994-1210 y6382; drops 139, 122, 122
+# WIDEST w3-31-sig-fungus-steps: 906 of 1026
+# WIDEST w3-31-sig-root-gap: 876 of 1026
+# WIDEST w3-31-sig-spray-drop: 814 of 1026
+# PLANT normal 1: box v's bricks in S 3 with, 0 without; S short 10 with, 13 without; S asked 25 with, 28 without
+# PLANT easy 1: box v's bricks in S 3 with, 0 without; S short 20 with, 26 without; S asked 35 with, 41 without
+# Subtest: the toy's signature node holds all three of box v's falling bricks, none twice, no refusal names any, each falls and sits in the dark
+ok 1 - the toy's signature node holds all three of box v's falling bricks, none twice, no refusal names any, each falls and sits in the dark
+  ---
+  duration_ms: 254077.674024
+  type: 'test'
+  ...
+# Subtest: each of box v's built drops is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+ok 2 - each of box v's built drops is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 1.845657
+  type: 'test'
+  ...
+# Subtest: box v's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+, each a different shape
+ok 3 - box v's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+, each a different shape
+  ---
+  duration_ms: 0.490282
+  type: 'test'
+  ...
+# Subtest: PLANTED: box v's three dropped from the toy's pool too -> none is laid, the 3 slots they filled are gone, and the signature goes short
+ok 4 - PLANTED: box v's three dropped from the toy's pool too -> none is laid, the 3 slots they filled are gone, and the signature goes short
+  ---
+  duration_ms: 100747.956049
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 355453.670012
+
+real	5m55.843s
+user	6m6.385s
+sys	0m2.341s
+test exit 0
+Sun Nov 29 19:43:34 EST 2026

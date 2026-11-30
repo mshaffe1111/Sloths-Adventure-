@@ -2,6 +2,8 @@
 
 3-1 is NOT READY. Every row below names its tool, its counts line and the hash it ran on, or what it waits on.
 
+**Box z (11-29) EARLY WARNING, NOT LANDED:** on the scratch tree t-kit-w3a-try 1e9307634 (t-kit-w3a 5e14db124 + 03b7c2f39 (a) + 018c391e7 R-165.617 + 3db4b1181 R-165.615 BY HASH + 'hurt: true' on w3-31-thorn-gaps) R1 reads 'R1n COUNTS: 16 rolls on the real row: 16 clean, 0 refused on FLAGS ONLY, 0 refused on something else, 0 threw; 16/16 lay every asked beat' (boxz/r1n-try.txt); thorn gaps hurt 16/16 (boxz/dydrops-try.txt). R1 on t-kit-w3a itself stays NOT MET until those three land; R-165.609 landed here (250225909).
+
 | R | Item | State | Tool | Counts line | Hash |
 |---|---|---|---|---|---|
 | R1 | the whole node string rolls clean, real row, 8 seeds x both, 0 refusals | **NOT MET: waits on R-165.609 (#soft laid hurt, 16/16), R-165.617 (FLAGS n11, 14/16), R-165.615 (the clock: S pool short 4/16)**. R-165.612 (dyPx) LANDED and applied (ff839793e). Seed 3's only refusal is R-165.609 on both settings | probe/r1n.mts SEEDS=1..8 (the FIXED comparator, box x) | box y, alone on the CPUs (boxy/r1n-dypx.txt): `R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS ONLY, 16 refused on something else, 0 threw; 16/16 lay every asked beat`; FAMILIES: '#soft laid hurt' on T 16/16; FLAGS 14/16 (seed 3 none); S pool short 4/16 (seeds 1, 7 both); S 'g' laid untyped 2/16, bounce 2/16 (seeds 1, 7). The re-roll on the dyPx pass tree: NOT RUN (stopped for the night, the lead 11-28) | 4db97ab4b |

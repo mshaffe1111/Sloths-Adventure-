@@ -1,5 +1,52 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box z, KIT-W3a-z; written 7:49 PM Sun 11-29 ET by `date`, at the line)
+Head: t-kit-w3a = the commit after 5e14db124 (this note; pushed, ls-remote = HEAD). 250225909 = the merge of t-eng-w3 7004f61b9 BY HASH
+(R-165.609 the soft dip, LANDED; auto-merged, no conflict). tsc exit 0 (boxz/tsc.txt); generalitycheck '26 literals, 26 known' PASS.
+Only LANDED engine code is on t-kit-w3a. This note's commit (docs + probe only): tsc 0, knowncheck PASS; roadmapcheck and timecheck
+NOT RUN (a shallow clone: both refuse; `git fetch --unshallow` cut at 150 s): CI runs them. THE TRY TREE (scratch, never merged here): t-kit-w3a-try 936215450 (pushed, ls-remote = HEAD).
+1 THE EARLY-WARNING MERGES (t-kit-w3a-try from 5e14db124), BY HASH, in order; THREE conflicts, none in logic:
+ 03b7c2f39 thorn beds (R-165.604 (a)) -> pipeline.ts:26 the verdicts import: HEAD (609) adds fallHazard, (a) adds mustTakeVerdicts;
+ one line with both (commit after 5e14db124). 018c391e7 flag fallback (R-165.617, NOT landed) -> reference/handoffs/engine-core.md:5
+ only (0zr-DYPX vs 0zr-FLAGFB at one spot; both kept, DYPX first). 3db4b1181 the clock (R-165.615, NOT landed) -> pipeline.ts:28 the
+ tower import: (a) adds towerDescents, the clock adds 'type Route'; one line with both (259e18741). tsc 0, generalitycheck 26/26 PASS.
+2 THE HURT COMMIT (1e9307634 on the try tree; ONE commit; it moves to t-kit-w3a when (a) lands): 'hurt: true' on w3-31-thorn-gaps'
+ gaps b and c (try-tree w3.ts:399-400; the brick's note at :382-383 rewritten) + src/game/gen2/worlds/w3ThornGaps31.test.ts (real row, buildStage,
+ seeds 1-2 x both): '# tests 2 # pass 2 # fail 0', 'THORNGAPS31 counts: 4 builds', 2 hurt hollows each, w3-thorn on Normal, w3-moss +
+ a soft zone on Easy (boxz/thorngaps.txt). PLANT (gap c unhurt): '# pass 0 # fail 2' (boxz/thorngaps-plant.txt). NOT RUN on that
+ commit: the D168 set (every w3 test file and the text-reading tests); scratch until (a) lands, then run with the move.
+3 R1 ALONE on the try tree 1e9307634 (boxz/r1n-try.txt, 7:31-7:33 PM ET): 'R1n COUNTS: 16 rolls on the real row: 16 clean, 0 refused on
+ FLAGS ONLY, 0 refused on something else, 0 threw; 16/16 lay every asked beat'. FAMILIES: none. So no refusal names the thorn gaps (no
+ must-take verdict, no Easy moss loop, no hurt floor line), and the gaps DID roll hurt: dydrops 'thorn gaps with 2 hurt hollows: 16/16'.
+ realbuild.mts (the game's way, boxz/realbuild-try.txt): 'normal seed 1: 6.3 s; BUILT on seed 1, 1 tries, 193 platforms', 'easy seed 1:
+ 7.0 s; BUILT on seed 1, 1 tries, 167 platforms' (the file's 'exit 0' lines are tail's, not the probe's; the counts lines are the proof).
+ THE FIRST CLEAN 3-1: the three heads + (a) + the hurt gaps, rolls 1-8 both settings. No new gap at R1 for LANDER-e.
+4 THE DROPS LEFT ON dy, BUILT (probe/dydrops.mts, boxz/dydrops-try.txt: 'DYDROPS COUNTS: 16 rolls on the real row 3-1; 36 laid sections
+ of the three; 1 ambiguous; sight 300 px'): w3-drops (w3.ts:148-149, dy [110, 150]) 6 drops (laid on seeds 4-5 only; Normal 4 ambiguous,
+ 2 runs) 122-154 px; w3-shelf-hops (:324-326, dy [60, 80]) 48 drops 62-79 px; w3-still-dark (:354, dy [90, 110]) 16 drops 90-108 px.
+ 0 past 300 (worst 154, 146 px inside). Rows served (LISTED pools, 15 rows): all three 3-1 only; 3-2 (unlisted) reads w3-still-dark per
+ w3.ts:345. The lead rules. A FIND, NOT CHASED: w3StillDark31 (w3.ts:369, the copy with the 3-1.teach.drop socket) is in NO pool
+ (git grep: never used); the teach node lays w3-still-dark 16/16. Whether 'Then drop!' reaches the screen by teachTips (W3_TEACH :86)
+ is NOT CHECKED (no tip text is in the built stage; it needs a still on a clean roll).
+5 THE WIP TOYS on t-kit-w3a (5e14db124's src), one file at a time: w3Sig31v '# tests 4 # pass 4 # fail 0' (5m56s, boxz/toy-w3Sig31v.txt;
+ box v's drops built 115/237 on normal 1, inside 300). w3Sig31w '# tests 4 # pass 4 # fail 0' (5m22s, boxz/toy-w3Sig31w.txt). w3Puff31 RUNNING at the line (started 7:49 PM ET; its counts go to t-kit-w3a-late). NOT RUN: box s's w3Sig31.
+NEXT, in order: 1. w3Puff31 (late counts, t-kit-w3a-late) then w3Sig31 on t-kit-w3a, one at a time, each red traced to file:line. 2. when (a) lands: merge BY HASH,
+ cherry-pick 1e9307634's w3.ts + w3ThornGaps31.test.ts (one commit), run the D168 set. 3. when all three land: R1 again on t-kit-w3a
+ (expect the try tree's 16/16), then castBots 3-1 x40 FIRST (D171), then darkBots, dark.test (one at a time, 90 min). 4. the lead's
+ ruling on the dy drops and on the orphaned w3StillDark31. 5. NOT IN THIS PACKET, FOR THE LEAD: w3.ts:412-415 (the COMBINE w3-31-shaft-drops) says its gap also takes `hurt: true` in the commit that merges (a) (3-1.md :30 "2 of 7 dark shelves have thorns"); this box put it on the thorn gaps only, as packeted.
+POLISH CHECK: NO stills: t-kit-w3a has no clean roll (rule 29); the try tree is clean but scratch, not the head going to Matt.
+LEARNED: (1) the three engine heads clash only on the named-import lines of pipeline.ts (:26 verdicts, :28 tower) and one handoff spot:
+ a lander can resolve them by union. (2) undoing a plant with `git checkout <file>` also throws away the uncommitted fix in that file; I
+ restored it from a backup. Plant on a committed tree, or copy the file first. (3) a section probe by id finds orphaned copies: a brick
+ copied for one stage (w3StillDark31) went unused when a ruling moved the pool, and nothing failed.
+PROPOSED RULE CHANGE (level.md, for the lead): every exported SectionTemplate in worlds/*.ts sits in some kit's pool or says why, held
+ by a test (w3StillDark31 carried an approved teach line for a day with no road to the screen).
+METHOD UPDATE: probe/dydrops.mts reads a section's built drops by piecesOf's run method (x span, consecutive ids, width bands, stepping
+ down) and prints AMBIGUOUS instead of guessing; it also counts the hurt hollows per roll, so R1's '0 refusals' is proven to include them.
+LESSONS APPLIED: D15 (the hurt test with its plant), D40 (the hurt commit only on the scratch tree until (a) lands), D153 (every result
+ with its counts line; NOT RUN named), D168 (the hurt commit's set named NOT RUN), D171 (bots first once t-kit-w3a is clean), level.md
+ 22 (no rule, bar or test loosened), 23 (the real row only), 27 (drops from the built platforms), 29 (no stills).
+
 ## EXACT NEXT STEP (box y, KIT-W3a-y; written 7:57 PM Sat 11-28 ET by `date`, at the line)
 Head: t-kit-w3a = the commit after 9fdbc5653 (this note; pushed, ls-remote = HEAD). 4db97ab4b = the two merges BY HASH: t-kit-w3a-sig2 84d005d2f (KIT-W3a-w's
 lip-fall + ledge-leap) then t-eng-w3 c020ffa31 (R-165.612 dyPx landed; holds the glow marker). tsc exit 0 (boxy/tsc.txt), generalitycheck

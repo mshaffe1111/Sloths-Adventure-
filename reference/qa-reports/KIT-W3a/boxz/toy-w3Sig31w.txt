@@ -1,0 +1,54 @@
+Sun Nov 29 19:43:42 EST 2026
+head 5e14db124
+TAP version 13
+# BUILT normal 1 w3-31-sig-lip-fall: 1026-1186 y3098 | 835-1016 y3295 | 622-765 y3243 | 404-609 y3506; drops 197, -52, 263
+# BUILT normal 1 w3-31-sig-ledge-leap: 24-200 y3853 | 200-382 y3925 | 382-563 y3996 | 674-895 y4159; drops 72, 71, 163
+# BUILT easy 1 w3-31-sig-lip-fall: 24-184 y3379 | 194-423 y3576 | 493-684 y3524 | 697-950 y3787; drops 197, -52, 263
+# BUILT easy 1 w3-31-sig-ledge-leap: 820-996 y4134 | 638-820 y4206 | 457-638 y4277 | 77-346 y4440; drops 72, 71, 163
+# BUILT normal 2 w3-31-sig-ledge-leap: 1054-1240 y3036 | 875-1054 y3106 | 704-875 y3168 | 374-597 y3341; drops 70, 62, 173
+# BUILT normal 2 w3-31-sig-lip-fall: 328-496 y3688 | 505-692 y3886 | 763-913 y3839 | 927-1146 y4092; drops 198, -47, 253
+# BUILT easy 2 w3-31-sig-ledge-leap: 24-210 y3317 | 210-389 y3387 | 389-560 y3449 | 667-938 y3622; drops 70, 62, 173
+# BUILT easy 2 w3-31-sig-lip-fall: 1088-1256 y3969 | 844-1079 y4167 | 575-773 y4120 | 294-561 y4373; drops 198, -47, 253
+# WIDEST w3-31-sig-lip-fall: 984 of 1026
+# WIDEST w3-31-sig-ledge-leap: 978 of 1026
+# PLANT normal 1: box w's bricks in S 2 with, 0 without; S short 13 with, 15 without; S asked 28 with, 30 without
+# PLANT easy 1: box w's bricks in S 2 with, 0 without; S short 26 with, 30 without; S asked 41 with, 45 without
+# Subtest: the toy's signature node holds both of box w's falling bricks, none twice, no refusal names any, each falls and sits in the dark
+ok 1 - the toy's signature node holds both of box w's falling bricks, none twice, no refusal names any, each falls and sits in the dark
+  ---
+  duration_ms: 228833.712159
+  type: 'test'
+  ...
+# Subtest: each of box w's built drops is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+ok 2 - each of box w's built drops is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 2.244836
+  type: 'test'
+  ...
+# Subtest: box w's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+, each a different shape
+ok 3 - box w's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+, each a different shape
+  ---
+  duration_ms: 0.771707
+  type: 'test'
+  ...
+# Subtest: PLANTED: box w's two dropped from the toy's pool too -> none is laid, the 2 slots they filled are gone, and the signature goes short
+ok 4 - PLANTED: box w's two dropped from the toy's pool too -> none is laid, the 2 slots they filled are gone, and the signature goes short
+  ---
+  duration_ms: 92477.254023
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 321817.327351
+
+real	5m22.100s
+user	5m32.491s
+sys	0m2.283s
+test exit 0
+Sun Nov 29 19:49:04 EST 2026
