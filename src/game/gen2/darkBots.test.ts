@@ -327,8 +327,6 @@ async function wallRun(seed: number, noOpenEnd: boolean, stood = false) {
   if (at && run && run.hi + LAND_HALF >= maxX && exit.x >= run.lo && exit.x <= run.hi && exit.y > at.y) wall = { ...run, y: at.y };
   return { r, wall, exit, put };
 }
-/** the roll 15 run of the green pair (ENG-DARK box 16) */
-const wall15 = async (noOpenEnd: boolean) => (await wallRun(15, noOpenEnd)).r;
 /** the plant's roll, found BY PROPERTY (D151; the lead's ruling 11-28, ENG-TIME-c): the toy's rolls move with the clock (R-165.615's glow
  *  stops re-rolled roll 15, whose planted run then reached the shrine at 138.2 s), so the plant names no seed. His own run lands him on
  *  the wall run on few rolls (with the stops: none of 1-40, rolls 74 and 106 of 1-120; a search to there cost 620 s), and the tower's foot
@@ -340,16 +338,26 @@ async function wallRoll() {
   for (let seed = 1; seed <= WALL_ROLLS; seed++) {
     const planted = await wallRun(seed, true, true);
     if (!planted.put || planted.r.end === 'shrine' || planted.wall?.y !== planted.put.y) continue;
-    const read = (await wallRun(seed, false, true)).r;
-    if (read.end === 'shrine') return { seed, planted, read };
+    const readRun = await wallRun(seed, false, true);
+    if (readRun.r.end === 'shrine') return { seed, planted, read: readRun.r, readPut: readRun.put };
   }
   return null;
 }
+/** the found roll, searched ONCE for the green test and the plant both (the search is the cost: 14-27 s) */
+let wallFound: ReturnType<typeof wallRoll> | undefined;
+const wallOnce = () => (wallFound ??= wallRoll());
 
-test("the way on straight under a run that ends at a side wall: on Normal roll 15 the expert steps off its open end and reaches the shrine (GREEN; planted: noOpenEnd)", () => onDarkToy(async () => {
-  const r = await wall15(false);
-  assert.equal(r.end, 'shrine', `he reached the shrine (${r.end} at ${r.time}; ${JSON.stringify(r.stuck.slice(-2).map((s) => s.what))})`);
-  assert.ok(!r.stuck.some((s) => /fell back down/.test(s.what)), `never fell back down again and again (${JSON.stringify(r.stuck.map((s) => s.what))})`);
+// (RETIRED by the lead's ruling, ENG-TIME-c / LANDER-e: 'on Normal roll 15 the expert steps off its open end and reaches the shrine'.
+//  R-165.615's glow stops re-rolled roll 15: planted (noOpenEnd) it reaches the shrine too (138.2 s), so it no longer exercised the
+//  skill and could not fail. Its green half is the stood test below, on the same found roll as the plant.)
+test("the way on straight under a run that ends at a side wall: on a toy roll found by its shape, the expert stood on wood by the right wall over the shrine steps off its open end and reaches the shrine, no stall on that run (GREEN; planted: noOpenEnd)", () => onDarkToy(async () => {
+  const found = await wallOnce();
+  assert.ok(found, `a toy roll of 1-${WALL_ROLLS} whose planted stand stays on wood by the right wall over the shrine, and whose stand with the open end read reaches it`);
+  const { seed, read: r, readPut: put } = found;
+  assert.ok(put, `roll ${seed}: he was stood on the wall run over the shrine`);
+  assert.equal(r.end, 'shrine', `roll ${seed}: he reached the shrine (${r.end} at ${r.time}; ${JSON.stringify(r.stuck.slice(-2).map((s) => s.what))})`);
+  assert.ok(!r.stuck.some((s) => Math.abs(s.y - put!.y) <= 4 && s.x >= put!.lo && s.x <= put!.hi), `roll ${seed}: no stall on the wall run ${put!.lo}-${put!.hi} (y ${put!.y}) (${JSON.stringify(r.stuck)})`);
+  assert.ok(!r.stuck.some((s) => /fell back down/.test(s.what)), `roll ${seed}: never fell back down again and again (${JSON.stringify(r.stuck.map((s) => s.what))})`);
 }));
 
 /** roll 15's lip (ENG-DARK box 24): going down, the expert on Normal walks left on 367-719 (y 7063) to its end, the way on dropping
@@ -386,7 +394,7 @@ test("the lip read as straight under him (noLipEnd, the plant): the expert goes 
 }));
 
 test("no end picked under that run (noOpenEnd, the plant): on a toy roll found by its shape, the expert stood on wood by the right wall over the shrine stays there until stranded (RED)", () => onDarkToy(async () => {
-  const found = await wallRoll();
+  const found = await wallOnce();
   assert.ok(found, `a toy roll of 1-${WALL_ROLLS} whose planted stand stays on wood by the right wall over the shrine, and whose stand with the open end read reaches it`);
   const { seed, planted: { r, wall, exit, put }, read } = found;
   assert.notEqual(r.end, 'shrine', `roll ${seed}: stranded by the wall (${r.end} at ${r.time})`);
