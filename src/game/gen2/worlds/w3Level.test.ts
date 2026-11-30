@@ -19,6 +19,7 @@ import type { ContentType, GraphBrief, SectionTemplate, WorldKit } from '../type
 import { w1World } from './w1.ts';
 import { w2World } from './w2.ts';
 import { W3_CLIMBS, W3_LEVEL, W3_LEVEL_STAGES, w3Ledge, w3World } from './w3.ts';
+import { W3_BRICK_KIND as BRICK_KIND } from './w3LevelBricks.ts';
 
 /** 3-2's trimmed code as the audit rolls it (codes-trim-rolled.txt: the asks the base can check; #dark joins with ENG-ASKS-b) */
 const CODE_32 = 'A Tc1< Pg1> Pf1< Xc1&<:&ocelot*1 R Pg1< Wf1&>:&ocelot*1 R Pc1&<:&ocelot*1 Cg1&>:&ocelot*2 R Sf1&<:&ocelot*3 E';
@@ -79,8 +80,10 @@ function roll(stage: string, code: string, own: readonly SectionTemplate[], seed
 /** the refusals that name 3-2's C node (the ground beat with two ocelots) or the pool's ground at it */
 const cRefusals = (r: Rolled) => r.errors.filter((e) => /node n\d+ "C[^"]*": (threat ocelot|creatures|content 'g')|no ground section left|no section fits/.test(e));
 const LEVEL_IDS = new Set(W3_LEVEL.map((s) => s.id));
-const CLIMB_IDS = new Set(W3_CLIMBS.map((q) => q.id));
-const DARK_CLIMB_IDS = new Set(W3_CLIMBS.filter((q) => q.sockets.some((k) => k.id === 'darkFrom')).map((q) => q.id));
+// (World 3's own climbs: the climb out and the shared rising / falling climbs, w3LevelBricks.ts, each with its ocelot on its foot)
+const OWN_CLIMBS = [...W3_CLIMBS, ...W3_LEVEL.filter((q) => BRICK_KIND.get(q.id) === 'climb')];
+const CLIMB_IDS = new Set(OWN_CLIMBS.map((q) => q.id));
+const DARK_CLIMB_IDS = new Set(OWN_CLIMBS.filter((q) => q.sockets.some((k) => k.id === 'darkFrom')).map((q) => q.id));
 /** the same bricks with no animal socket (planted red 1: the count on them drops to 0) */
 const NO_SOCKETS = W3_LEVEL.map((s) => ({ ...s, sockets: s.sockets.filter((q) => q.role !== 'enemy') }));
 
@@ -88,12 +91,14 @@ test("World 3's level bricks are in its level stages' pools only (feel), so the 
   assert.deepEqual([...W3_LEVEL_STAGES], ['3-2', '3-3', '3-6', '3-7', '3-8', '3-9']);
   for (const s of W3_LEVEL) {
     assert.deepEqual([...(s.feel ?? [])], [...W3_LEVEL_STAGES], s.id);
-    assert.equal(s.content, CLIMB_IDS.has(s.id) ? 'climb' : 'ground', s.id);
+    assert.equal(s.content, BRICK_KIND.get(s.id) ?? (CLIMB_IDS.has(s.id) ? 'climb' : 'ground'), s.id);
     assert.ok(!s.jobs?.includes('teach'), `${s.id}: the first ocelot is the build's (level.md rule 7)`);
     const foes = s.sockets.filter((q) => q.role === 'enemy');
     assert.ok(foes.length >= 1 && foes.every((q) => q.allow?.length === 1 && q.allow[0] === 'ocelot'), `${s.id}: ocelot sockets only`);
     // (the ocelot prowls its own floor: past its minGround and its sight ahead, W3_CAST / predators/world3.ts)
     for (const q of foes) { const p = s.pieces.find((x) => x.key === q.on)!; assert.ok((p.w as [number, number])[0] >= 240, `${s.id}: ${q.on} floor`); }
+    // (the shared bounce and shaped-climb bricks keep their own steps, drops and exits: w3LevelBricks.test.ts, each with its plant)
+    if (BRICK_KIND.has(s.id)) continue;
     // (plain steps only: nothing asks for the double, AUDIT-W3 finding 4)
     // (a climb's one drop is the walk off its shelf back down the vine's height, R-165.524: a walk, never a jump)
     const vine = s.pieces.find((x) => x.place.kind === 'climb');

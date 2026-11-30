@@ -5,7 +5,7 @@
  * (rising): its sections rise 0 px', nodeAsks.ts:196). These are those bricks, each lit and in the dark, each with a find socket ('+')
  * and an ocelot socket, all World 3's own stone, branch, vine and bounce cap (inventory: w3#bank, w3#branch, bounce#cap-w3 'in game',
  * world_best 3, scale_ok). Sizes are Pokey's (89.1 px tall): plain steps 54 px (0.61 of him), the vine two Pokeys (180 px), a bounce lip
- * 205 px over the floor (the bounce's own reach, a lip a jump alone never makes).
+ * 200 px over the floor (the bounce's own reach, a lip a jump alone never makes).
  *
  * w3.ts takes them with ONE line (W3_LEVEL: `...w3LevelBricks(W3_LEVEL_STAGES)`), so the 3-1 and 3-2 kits' merges stay trivial; the
  * stage list comes in as an argument (w3.ts imports this file: an import back would read it before it is made).
@@ -23,7 +23,7 @@ export const STEP = 54;
 export const VINE_H = 180;
 /** a bounce lip over the floor the cap stands on (px): inside the bounce's reach (a bounce lip stands 200-225 px up, types.ts `block`),
  *  past any plain or double jump's, so the cap is the way up */
-export const LIP = 205;
+export const LIP = 200;
 
 /** an ocelot socket: World 3's prowler and nothing else, softened on Easy (as w3.ts ocelotAt) */
 const ocelot = (id: string, on: string, t: [number, number]): Socket => ({ id, role: 'enemy', on, t, dn: 0, allow: ['ocelot'], maxThreat: 3, easy: 'soften' });
@@ -153,3 +153,5 @@ export function w3LevelBricks(feel: readonly string[]): SectionTemplate[] {
   const dark_ = lit.map((s) => dark(s, `${s.name}, in the dark`));
   return [...lit, ...dark_];
 }
+/** each shared brick's kind by id (w3Level.test.ts reads it: these bricks keep their own invariants, w3LevelBricks.test.ts) */
+export const W3_BRICK_KIND: ReadonlyMap<string, SectionTemplate['content']> = new Map(w3LevelBricks([]).map((s) => [s.id, s.content]));
