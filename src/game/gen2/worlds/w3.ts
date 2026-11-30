@@ -30,6 +30,7 @@ import { soundEmitters, soundProps, type SoundRow } from '../soundLay.ts';
 import type { HazardDef, HazardLay } from '../nodeAsks.ts';
 import type { CreatureDef, NodeJob, SectionTemplate, Socket, WorldKit, WorldManifest } from '../types.ts';
 import { W1_KIT } from './w1.ts';
+import { w3LevelBricks } from './w3Level.ts';
 
 /** World 3's ground: the floor line (the bottom of the way down), a ledge's depth and how deep a soft fall's bed lies */
 export const W3_GROUND = { y: G, bankH: 90, pitDepth: 130 } as const;
@@ -268,7 +269,7 @@ export const w3ProwlFloorDark: SectionTemplate = inTheDark(w3ProwlFloor, "the oc
 export const w3ProwlPairDark: SectionTemplate = inTheDark(w3ProwlPair, 'two ocelot floors, in the dark');
 
 /** World 3's level bricks, in the order a pool reads them (the ocelot's ground, the climb out; the root rope next, ENG-ROOT) */
-export const W3_LEVEL: readonly SectionTemplate[] = [w3ProwlFloor, w3ProwlPair, w3ProwlFloorDark, w3ProwlPairDark, ...W3_CLIMBS];
+export const W3_LEVEL: readonly SectionTemplate[] = [w3ProwlFloor, w3ProwlPair, w3ProwlFloorDark, w3ProwlPairDark, ...W3_CLIMBS, ...w3LevelBricks(W3_LEVEL_STAGES)];
 // ───────────────────────────── the hazards a node code may ask ─────────────────────────────
 
 /** the puff's clock (the spore piece, gen2/spore.ts: a section's SectionZone 'spore' lays its cloud on zones.ts SPORE's beat) */
