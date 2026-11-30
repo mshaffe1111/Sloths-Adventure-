@@ -22,7 +22,6 @@ BEFORE = box d's AFTER rows (ENG-BOTS31-d/after-d-*.jsonl, 4120cc750's bot); AFT
 
 Box d's two untraced new rescues: child 1 now PASS, 0 rescues (#43@6641 gone); middle 2's #134@6594 is gone, 1 rescue left at
 #51 736-935@7857 'a drop of 119 px ahead, the way on is 119 px down' (that class is cause B/C's). Not traced to the frame: both are gone.
-
 ## 1. The red, traced on the real roll (middle seed 27, tree3, FT_FRAMES)
 At 45.10 s he is at catch #70's end (471) at full run. At 45.13 the ground logic lets go (476, vx 172, braking). At 45.17 he walks off
 at 478, y 2455, vx 58. At 45.20 carryToLip's push back ({"left":true}) sets him back on #70 at 477, y 2452. That is the engine's landing
@@ -38,7 +37,6 @@ COUNTS: RED on e14ea4997's bot: '# pass 0 # fail 1', 15/21 (CHILD, CHILD easy, M
 frames; KID and ADULT have no push back). GREEN on 638ae3f6a: '# pass 1 # fail 0', 21/21.
 My own toy errors, all caught before any commit: a catch run to 501 (a different 20 s stand), the stand() snap onto the catch,
 a route point behind him, no take-off recorded.
-
 ## 3. The fix (tools/inspect/firsttimer.ts carryToLip, :1959)
 - The wood he left is the piece under his take-off (airFrom). While his feet are within FORGIVE.mantle + 4 of its top, the push back
   waits. That clears both the 14 (+6 assist) px landing catch and the 26 px hoist. He coasts ({}, no airLet) and reads the spot again
