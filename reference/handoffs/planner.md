@@ -13,6 +13,17 @@ Next: carry `tok.dials` onto `NodeDials` (types.ts has the fields), honour conte
 count / hazard hurt, add `gen2.dialMiss` to `rollErrors`, then delete the throw. On a stage of legs the column verdicts
 (towerFalls, towerSkips) run per column, each message tagged "[the column at x N]"; strays run per run leg.
 
+**Added by ENG-PLACE-c (12:59 PM ET, 2026-11-30, t-eng-place; R-165.616 / .638 / .640, boxes a-c):** the length grow, the top-up and the clock.
+- `growPlan` (pipeline.ts): the grown slot goes to the working node furthest under its SHARE (never the signature while another can take
+  it); a node that CLIMBS AND COOLS (`climbs(n)`: dials rating 5+, the same test as the build's ramp) grows only when no plain working
+  node can (the lead's ruling, growSpread.test cases 4-5). A node of 2+ slots takes the new slot BEFORE its last (its cool-down stays last);
+  a hard node's grow also returns `cool` (the cool-down's index) and the length loop re-chooses both. One slot: appended (graph.test :90).
+  The ramp counts a node's slots in the PLAN it follows (`inNode.of`), not `n.count`.
+- `topUpFoes` (R-165.638): no top-up in a teach window [line, min(line + 2400, max(line + 800, first socketed animal))]; a section's
+  entry/exit banks are skipped while it has another main piece (topUpTeach.test).
+- `sectionSeconds` (R-165.640, exported): a socket's fight counts only if a cast creature fits it AND (dialled or chance > 0); a dialled
+  chance-0 socket counts 1 (fightCount.test).
+
 **Added by FA (11:36 AM ET, 2026-11-13, t-fa, R-165.170): a stage laid as a tower has three verdicts of its own**, folded by `rollErrors()` as
 `gen2.towerMiss` and `gen2.flagMiss`, each with a planted test in `src/game/gen2/tower.test.ts` and a planted fault in
 `reference/qa-reports/FA/planted-faults.py`:
