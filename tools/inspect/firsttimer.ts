@@ -3281,7 +3281,11 @@ export class FirstTimerRun {
       else if (t < this.padPause.until) return {};
       else {
         this.padPause = null;
-        if (dir !== 0 && !this.floorAt(p.x + dir * 80, p.y, 40)) {
+        // (never a flick over a THORN BED (pit 'hurt'), ENG-BOTS31-g: on 204 px bank #9003 of castBots.test's bank-lip toy, 77 px short
+        //  of the 97 px bed #9004's lip, the flick was a standing jump with no run-up into the bed, CHILD easy trial 3. A person walks up
+        //  to the lip and jumps it from there: the edge's own plan below does that (a run press at a stand there is a stand, box f). Read to
+        //  88 px: no floor 80 px on puts the lip inside it, and thornsAhead reads from the lip's first 8 px)
+        if (dir !== 0 && !this.floorAt(p.x + dir * 80, p.y, 40) && !this.thornsAhead(p, dir as -1 | 1, 88)) {
           const on = this.prog.target(p, 160);
           if (!(on && on.y > p.y + 50)) return this.decide(dir, this.jumpFor(p, dir, here), false, side(dir));
         }
@@ -3393,7 +3397,11 @@ export class FirstTimerRun {
       // (only over WATER: the creek he walked into. A pit gap the same width is left to the edge's own press, as before: with this look
       //  on every gap the middle bot jumped 1-8's 120 px chase gaps from his full press distance and fell in, chaseBots, INT-11 11-15)
       const wet = (x0: number, x1: number) => ((this.sim.stage as { rivers?: Array<{ x0: number; x1: number }> }).rivers ?? []).some((rv) => rv.x1 > Math.min(x0, x1) && rv.x0 < Math.max(x0, x1));
-      const past = under && dir * (p.x + dir * look - lip) > 0 && wet(lip, p.x + dir * look);
+      // (and over a THORN BED (pit 'hurt'), ENG-BOTS31-g: a person sees the thorns between. Standing 20 px short of a bed's lip, a run
+      //  plan's look (148 px, the middle; 118, the expert on castBots.test's bank-lip toy, trial 5) came down on the far bank past the
+      //  96 px bed, read as floor ahead, and he ran on and walked off the lip at 588 into it, ENG-BOTS31-f. Thorns only: the pit-gap
+      //  note above stands)
+      const past = under && dir * (p.x + dir * look - lip) > 0 && (wet(lip, p.x + dir * look) || this.thornsAhead(p, dir as -1 | 1, look));
       const ahead = this.floorAt(p.x + dir * look, p.y, 40) && (!past || this.floorAt(lip + dir * 24, p.y, 40));
       // (up the far bank, SKILLS.bankUp: at a river's far end the bank stands a step up from the log (river.ts LOG_DROP, 28 px), so it
       //  reads as floor ahead and the gap logic below never runs, and a log running back at him never carries him under it to be handed

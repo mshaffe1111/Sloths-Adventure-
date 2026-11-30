@@ -260,11 +260,11 @@ test('a way down: the route turns straight down a turn vine, and drops ledge by 
 // A way DOWN in the real engine (firsttimer.ts, ENG-W3a's skills; toys ENG-DOWNBOT, no stage's numbers: a carrier stage, its ground
 // swapped for thin ledges and its gen2 for a down tower's). Each bot, a few thumbs each, on the stage's own route (towerRoutePts).
 const thin = (id: number, x: number, y: number, width: number): Platform => ({ id, x, y, width, height: 24, type: 'solid' } as Platform);
-function downArena(o: { who: FirstTimer; k: number; platforms: Platform[]; vines?: Array<{ x: number; topY: number; bottomY: number }>; route: Array<{ x: number; y: number }>; at: { x: number; y: number }; fly?: { y: number; vx: number }; cap?: number; seen: (sim: { p: { x: number; y: number; grounded: boolean; climbing?: boolean }; standingOn: number | null }) => void }) {
+function downArena(o: { who: FirstTimer; k: number; platforms: Platform[]; vines?: Array<{ x: number; topY: number; bottomY: number }>; route: Array<{ x: number; y: number }>; at: { x: number; y: number }; fly?: { y: number; vx: number }; cap?: number; trial?: number; seen: (sim: { p: { x: number; y: number; grounded: boolean; climbing?: boolean }; standingOn: number | null }) => void }) {
   freshPhone(o.who.setting);
   setDifficulty(o.who.setting);
   Math.random = rng(o.k);
-  const run = new FirstTimerRun('2-2', 1, o.who, { route: o.route, cap: o.cap ?? 12, onFrame: (sim) => o.seen(sim as never) });
+  const run = new FirstTimerRun('2-2', 1, o.who, { route: o.route, cap: o.cap ?? 12, onFrame: (sim) => o.seen(sim as never), ...(o.trial ? { trial: o.trial } : {}) });
   const e = (run as any).e; // eslint-disable-line @typescript-eslint/no-explicit-any
   e.platforms.length = 0;
   e.platforms.push(...o.platforms);
@@ -628,10 +628,13 @@ test('a way down: come down on a bank short of a thorn bed, he jumps the bed fro
   const bed = (id: number, x: number, y: number, width: number): Platform => ({ id, x, y, width, height: 90, type: 'solid', pit: 'hurt' } as Platform);
   // (and standing on the bank 20 px short of the lip, where the middle stood before he walked off it: his edge look, a press distance
   //  drawn up to 156 px, landed on the far bank past the 96 px bed and read as floor ahead)
-  for (const who of await ALL()) for (let k = 1; k <= 3; k++) for (const fly of [true, false]) for (const k2 of fly ? [0] : [0, 10, 20]) {
+  // (and his own draws varied there, ENG-BOTS31-g: the thumb k seeds Math.random only; his edge plan comes from the run's own rng (seed
+  //  and trial, FirstTimerRun.r), so every thumb above drew the same plan (the middle: a stand, look 63) and the look that spans the
+  //  bed (box f's traced middle, a run plan's 148 px from 561, walked off at 588) was never drawn. Trials 1-5 draw other plans)
+  for (const who of await ALL()) for (let k = 1; k <= 3; k++) for (const fly of [true, false]) for (const [k2, trial] of fly ? [[0, 0]] : [[0, 0], [10, 0], [20, 0], [0, 1], [0, 2], [0, 3], [0, 4], [0, 5]]) {
     let hurt = false, down = false, last = '';
     const run = downArena({
-      who: { ...who, look: 0 }, k: k + k2, ...(fly ? { at: { x: who.setting === 'easy' ? 490 : 484, y: 322 }, fly: { y: 325, vx: 58 } } : { at: { x: 561, y: 500 } }), cap: 24,
+      who: { ...who, look: 0 }, k: k + k2, trial, ...(fly ? { at: { x: who.setting === 'easy' ? 490 : 484, y: 322 }, fly: { y: 325, vx: 58 } } : { at: { x: 561, y: 500 } }), cap: 24,
       platforms: [thin(9012, 60, 149, 299), thin(9011, 291, 322, 180), thin(9001, 359, 500, 222), bed(9002, 581, 664, 96), thin(9003, 677, 500, 204), bed(9004, 881, 670, 97),
         thin(9005, 978, 500, 198), thin(9006, 1176, 500, 104), thin(9007, 709, 376, 222), thin(9008, 931, 376, 180), thin(9009, 0, 1017, 1600),
         { id: 9010, x: 1280, y: -400, width: 120, height: 1500, type: 'solid' } as Platform],
@@ -642,7 +645,7 @@ test('a way down: come down on a bank short of a thorn bed, he jumps the bed fro
       seen: (sim) => { last = `${Math.round(sim.p.x)},${Math.round(sim.p.y)}`; if (sim.standingOn === 9002 || sim.standingOn === 9004) hurt = true; if (sim.p.grounded && sim.standingOn === 9009) down = true; },
     }) as unknown as { harms: Array<{ kind: string }> };
     const lives = run.harms.filter((h) => h.kind === 'life').length;
-    if (hurt || lives || !down) miss.push(`${who.name}${who.setting === 'easy' ? ' easy' : ''} thumb ${k + k2}${fly ? '' : ' at 561'}: ${lives ? `${lives} lives` : ''}${hurt ? ' on a thorn bed' : ''}${down ? '' : ` never reached the vine's storey (at ${last} at the end)`}`);
+    if (hurt || lives || !down) miss.push(`${who.name}${who.setting === 'easy' ? ' easy' : ''} thumb ${k + k2}${trial ? ` trial ${trial}` : ''}${fly ? '' : ' at 561'}: ${lives ? `${lives} lives` : ''}${hurt ? ' on a thorn bed' : ''}${down ? '' : ` never reached the vine's storey (at ${last} at the end)`}`);
   }
   assert.deepEqual(miss, []);
 });
