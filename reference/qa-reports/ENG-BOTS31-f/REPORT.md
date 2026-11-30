@@ -47,8 +47,7 @@ Midway (thornsAhead alone): RED 75/84 (CHILD easy x9 at 561), the hidden defect 
 ## 5. The 24 Normal life runs (tree3 = worktree of origin/t-kit-w3a 8bb286369 + this branch's castBots.ts, firsttimer.ts, towerRoute.ts,
 `diff -q` identical; GEN2_DRAFT=3-1)
 NOT RUN (the box ran out before it; the EXACT NEXT STEP has the recipe). No life-run number in this report is mine.
-## Polish check
-Bot only: no drawing, screen, stage or seed list changed; nothing to shoot.
+## Polish check: bot only (no drawing, screen, stage or seed list changed); nothing to shoot.
 ## Learned
 - A toy that starts at t 0 runs into the bots' first look at a stage (firsttimer.ts:3129): ADULT's walk-off and likely box e's KID/ADULT
   'no push back' were that blind run. Read each bot's own look from its object, never by analogy (my own miss above). A mid-stage toy says `look: 0`. Method update (stage-fix.md,
