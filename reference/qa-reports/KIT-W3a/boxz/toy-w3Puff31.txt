@@ -1,0 +1,42 @@
+Sun Nov 29 19:49:16 EST 2026
+head 5e14db124 src (t-kit-w3a)
+TAP version 13
+# Subtest: the toy's twist node holds the puff shelves, and its '\#dark@puff' is laid (no refusal on it)
+ok 1 - the toy's twist node holds the puff shelves, and its '\#dark@puff' is laid (no refusal on it)
+  ---
+  duration_ms: 509692.367073
+  type: 'test'
+  ...
+# Subtest: each puff shelf carries its spore zone, the shelf is lit by the puff (a clocked light), and the patch is off the rim he waits at
+ok 2 - each puff shelf carries its spore zone, the shelf is lit by the puff (a clocked light), and the patch is off the rim he waits at
+  ---
+  duration_ms: 0.722282
+  type: 'test'
+  ...
+# Subtest: the puff shelves declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 3 - the puff shelves declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.214232
+  type: 'test'
+  ...
+# Subtest: PLANTED: the puff bricks dropped from 3-1's pool -> the twist's '\#dark@puff' is refused by name
+ok 4 - PLANTED: the puff bricks dropped from 3-1's pool -> the twist's '\#dark@puff' is refused by name
+  ---
+  duration_ms: 186939.404349
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 697107.995745
+
+real	11m37.409s
+user	11m49.962s
+sys	0m3.779s
+test exit 0
+Sun Nov 29 20:00:54 EST 2026
