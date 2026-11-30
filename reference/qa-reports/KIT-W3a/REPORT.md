@@ -17,11 +17,11 @@ STEP 2 DONE (a3521c9a2), the puff line by the lead's ruling 11-30 on my PUSHBACK
  1938-3727 px before W's first rim 16/16. NO OTHER LINE MOVED: still, drop and T's rim per roll 16/16 identical to b64e88040
  (teachat-base-b64e8804.txt vs teachat-B.txt, diff empty). R1 on a3521c9a2 (boxab/r1n-a3521c9a2.txt, 10:38-10:40 AM ET): 'R1n COUNTS: 16
  rolls on the real row: 16 clean, 0 refused on FLAGS ONLY, 0 refused on something else, 0 threw; 16/16 lay every asked beat'. tsc 0,
- generality 26/26 PASS. PLANT (puff socket on w3StillDark31 'a' in place of w3Ledge31): RUNNING at the line in a side worktree; its
- counts go to t-kit-w3a-late (boxab/teach31-plant.txt).
-NEXT, in order: 1. Read the plant's counts (t-kit-w3a-late); if it is NOT red, the distance test is not proven: fix the test first.
- 2. Step 3: the whole w3 test files on a3521c9a2 (D168; one at a time, 90-min timeouts) and w3Sig31 (box s's, never run); dark.test and
- darkBots only if the tail has not taken them (ask '@parent'). 3. Step 5: READY-31.md, R1-R7 each with its proof or its owner.
+ generality 26/26 PASS. PLANT (puff socket on w3StillDark31 'a' in place of w3Ledge31, side worktree off a3521c9a2, done 10:42 AM ET):
+ RED: '# tests 3 # pass 2 # fail 1', 'TEACH31 DISTANCE counts: 16 rolls x 3 lines, 48 misses' (per roll: 2 hurt hollows between, said
+ not after the drop line, on section 1 not the rest before D; boxab/teach31-plant.txt). The distance test is proven.
+NEXT, in order: 1. Step 3: the whole w3 test files on a3521c9a2 (D168; one at a time, 90-min timeouts) and w3Sig31 (box s's, never run); dark.test and
+ darkBots only if the tail has not taken them (ask '@parent'). 2. Step 5: READY-31.md, R1-R7 each with its proof or its owner.
  (C) a tip socket that honours its node gate: ENGINE-WORTHY, the lead puts it on the roadmap after READY (its ruling 11-30).
 NOT RUN this box: the D168 set (every w3 test file, playerText.test, the text readers) on either head; w3Sig31; dark.test; darkBots.
 POLISH CHECK: no stills this box (rule 29: the tail shoots on the head that goes to Matt). The line's words on screen, at the rest before
