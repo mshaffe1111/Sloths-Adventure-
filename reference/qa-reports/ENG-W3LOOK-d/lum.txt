@@ -1,0 +1,12 @@
+c-pulled-2s upright: lower 2/3 mean luma pass1 0.2051 pass2 0.1179 ratio 0.575
+d-held-3.5s upright: lower 2/3 mean luma pass1 0.2074 pass2 0.1193 ratio 0.575
+c-pulled-2s sideways: lower 2/3 mean luma pass1 0.2763 pass2 0.1616 ratio 0.585
+d-held-3.5s sideways: lower 2/3 mean luma pass1 0.2755 pass2 0.1601 ratio 0.581
+a-lip-before-normal-upright footings (luma, x, y) dimmest 4: [(0.051, 342, 10885), (0.051, 788, 10685), (0.053, 555, 10885), (0.053, 702, 10428)] n 11
+d-held-3.5s-normal-upright footings (luma, x, y) dimmest 4: [(0.053, 669, 11038), (0.058, 624, 11232), (0.06, 114, 11232), (0.061, 182, 11405)] n 21
+f-shelf1-normal-upright footings (luma, x, y) dimmest 4: [(0.053, 669, 11038), (0.066, 624, 11232), (0.069, 489, 11038), (0.083, 702, 10428)] n 11
+g-shelf3-normal-upright footings (luma, x, y) dimmest 4: [(0.052, 624, 11232), (0.053, 362, 11405), (0.061, 182, 11405), (0.062, 669, 11038)] n 12
+a-lip-before-normal-sideways footings (luma, x, y) dimmest 4: [(0.057, 977, 10488), (0.058, 788, 10685), (0.063, 1069, 10314), (0.065, 276, 10601)] n 11
+d-held-3.5s-normal-sideways footings (luma, x, y) dimmest 4: [(0.065, 276, 10601), (0.073, 977, 10488), (0.108, 968, 10685), (0.112, 390, 10428)] n 10
+f-shelf1-normal-sideways footings (luma, x, y) dimmest 4: [(0.074, 162, 10885), (0.081, 242, 10885), (0.089, 977, 10488), (0.093, 555, 10885)] n 11
+g-shelf3-normal-sideways footings (luma, x, y) dimmest 4: [(0.067, 162, 10885), (0.075, 669, 11038), (0.08, 242, 10885), (0.108, 555, 10885)] n 9
