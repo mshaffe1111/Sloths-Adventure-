@@ -30,7 +30,17 @@ NOT RUN (a shallow clone: both refuse; `git fetch --unshallow` cut at 150 s): CI
  is NOT CHECKED (no tip text is in the built stage; it needs a still on a clean roll).
 5 THE WIP TOYS on t-kit-w3a (5e14db124's src), one file at a time: w3Sig31v '# tests 4 # pass 4 # fail 0' (5m56s, boxz/toy-w3Sig31v.txt;
  box v's drops built 115/237 on normal 1, inside 300). w3Sig31w '# tests 4 # pass 4 # fail 0' (5m22s, boxz/toy-w3Sig31w.txt). w3Puff31 RUNNING at the line (started 7:49 PM ET; its counts go to t-kit-w3a-late). NOT RUN: box s's w3Sig31.
-NEXT, in order: 1. w3Puff31 (late counts, t-kit-w3a-late) then w3Sig31 on t-kit-w3a, one at a time, each red traced to file:line. 2. when (a) lands: merge BY HASH,
+THE LEAD'S RULINGS (sent 7:39 PM ET, READ 7:52 PM ET, at the line: I ran the toys first, the miss is mine): (1) the dy drops STAY on
+ dy (closed). (2) R-165.623, a READY defect, goes BEFORE the WIP toys: on t-kit-w3a, 3-1's teach node lays w3StillDark31 in place of the
+ shared w3-still-dark (3-1's own data; the shared one stays for 3-2), ONE commit with a test: for every id in W3_TEACH (w3.ts:86) the
+ built stage carries a tip socket allowing it, every roll, both settings; PLANT: the shared section back = red. Then bring it onto the try
+ tree, R1 again (16 rolls, full counts), and say whether the socket lands where w3.ts:78 says (start of T's second shelf, 800+ px before
+ T's first soft drop). The class (no check proves teach lines are laid) is R-165.624, engine, not ours. NOT STARTED in this box.
+ WHERE IT STARTS: kitLib31 (w3.ts:711) builds its pool as [...M.sections, ...W3_31_GROUND, ...] (:719); M.sections holds W3_DOWN_TOWER
+ (w3.ts:464), whose first entry is the shared w3StillDark. The swap is in kitLib31's list only (map w3StillDark -> w3StillDark31), so
+ 3-2's pool keeps the shared one. w3Row31.test.ts:51-60 asserts the teach node's sections are ['w3-still-dark']: the lead's ruling moves
+ that pin to 'w3-still-dark-3-1' in the same commit (a ruled data change, not a loosened test; say so in the commit).
+NEXT, in order: 0. R-165.623 as above (FIRST). 1. w3Puff31 (late counts, t-kit-w3a-late) then w3Sig31 on t-kit-w3a, one at a time, each red traced to file:line. 2. when (a) lands: merge BY HASH,
  cherry-pick 1e9307634's w3.ts + w3ThornGaps31.test.ts (one commit), run the D168 set. 3. when all three land: R1 again on t-kit-w3a
  (expect the try tree's 16/16), then castBots 3-1 x40 FIRST (D171), then darkBots, dark.test (one at a time, 90 min). 4. the lead's
  ruling on the dy drops and on the orphaned w3StillDark31. 5. NOT IN THIS PACKET, FOR THE LEAD: w3.ts:412-415 (the COMBINE w3-31-shaft-drops) says its gap also takes `hurt: true` in the commit that merges (a) (3-1.md :30 "2 of 7 dark shelves have thorns"); this box put it on the thorn gaps only, as packeted.
