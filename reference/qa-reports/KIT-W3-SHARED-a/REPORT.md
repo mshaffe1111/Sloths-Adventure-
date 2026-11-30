@@ -1,7 +1,7 @@
 # KIT-W3-SHARED-a: World 3's shared level pieces on one branch (t-kit-w3-shared from t-eng-w3 0060fbd26). Box 1 hand-over, written 11:23 AM ET Mon 11-30 (by `TZ=America/New_York date`)
 
 ## EXACT NEXT STEP
-NOT FROZEN, NOT READY TO LAND. Head **t-kit-w3-shared 00ed7ea06** (pushed, ls-remote equal). Nothing new started after it. Next box:
+NOT FROZEN, NOT READY TO LAND. Head **t-kit-w3-shared b4209c59a** (code; this REPORT commit on top; pushed, ls-remote equal). Nothing new started after it. Next box:
 1. **ONE OPEN RED, OURS: w3Level.test.ts:142** '3-2's C beat ... both ocelots on its own sockets' -> 'seed 3 easy: 0 on Easy' (w3Level-fix.txt;
    base 0060fbd26 7/0 and bricks 56db1285c 7/0: w3Level-base-0060fbd26.txt, w3Level-bricks-56db1285c.txt). Proven: the shelves' ocelot
    socket (taken out, :142 passes: probe-nosocket.txt). What the trace shows (probe/c32-head-s3e.txt vs c32-head-s3n.txt, CODE_32 seed 3):
