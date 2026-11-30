@@ -1,7 +1,5 @@
 # ENG-BOTS31-g: the tier edge's walk-off over a thorn bed FIXED toy-first; the dip label FIXED; one guard of mine taken out (it cost a real roll); C, B, A NOT started; NOT frozen
-EXACT NEXT STEP (stamped Mon 11/30 2:47 PM ET): (0) The 24 Normal life runs on e8822cf14's bot (the head) were RUNNING at my line (tree3 = /tree3,
-worktree of 8bb286369 + this branch's castBots.ts, firsttimer.ts, towerRoute.ts, `diff -q` identical); their counts, the importer tests
-and tierBots on e8822cf14 go to t-eng-bots31-late. (1) OPEN RED, inherited: padPause's flick (firsttimer.ts:3284, `!floorAt(p.x + 80)`
+EXACT NEXT STEP (stamped Mon 11/30 2:47 PM ET): (0) The importer tests and tierBots on e8822cf14 were RUNNING at my line; their counts go to t-eng-bots31-late. (1) OPEN RED, inherited: padPause's flick (firsttimer.ts:3284, `!floorAt(p.x + 80)`
 -> a jump from where he stands) fires over a thorn bed from 77 px short of a 97 px bed: castBots.test 'come down on a bank short of a
 thorn bed', CHILD easy trial 3 x3 thumbs (186/189 on e8822cf14). My guard (no flick when thornsAhead 88 px) made the toy GREEN 189/189
 but turned 3-1 expert 27 from PASS (163.1 s) into a rescue: two stalls on #62 (824-895 @9535, 71 px, 'a drop of 140 px ahead'), where
@@ -23,16 +21,19 @@ COUNTS: RED on 3ea2c757b '# pass 0 # fail 1' 180/189 (CHILD x3, CHILD easy x3, E
 On a tower, wood straight over his head as low as the sides' is the storey above: no dip (dipHere). Off towers as it was, so 1-1 can
 not move. Toy castBots.test 'the storey over his head on a tower is no dip; a hollow still is': RED '# fail 1' ('in a dip 174 px
 deep'), GREEN '# pass 1' (dip-RED.out, dip-GREEN.out). Nothing decides on `dip` (it feeds the stall records only).
-## 3. The 24 Normal life runs on c8088ca50 (box f + `past` + the guard), tree3, GEN2_DRAFT=3-1, --json
-Under --json castBots sets the floor to 0 and prints no header (castBots.ts:139): box f's header check cannot be made that way; every
-PASS time below is over 100 s (lowest 163.1). BEFORE = box e's AFTER (638ae3f6a); box f's bot (da751b067) was never run on all 24.
+## 3. The 24 Normal life runs, tree3 (/tree3: worktree of 8bb286369 + this branch's castBots.ts, firsttimer.ts, towerRoute.ts, `diff -q`
+identical), GEN2_DRAFT=3-1, --json. THE HEAD e8822cf14 (box f + `past` + the dip label), vs box e's AFTER (638ae3f6a):
 | bot | PASS | lives | rescues | stall spots |
 |---|---|---|---|---|
-| child (5) | 2/5 -> 2/5 | 0 -> 0 | 4 -> 3 | 5 -> 4 |
+| child (5) | 2/5 -> 2/5 | 0 -> 0 | 4 -> 4 | 5 -> 5 |
 | middle (6) | 0/6 -> 1/6 | 0 -> 0 | 8 -> 7 | 9 -> 11 |
-| expert (13) | 7/13 -> 6/13 | 0 -> 0 | 9 -> 10 | 14 -> 18 |
-| total | 9/24 -> 9/24 | 0 -> 0 | 21 -> 20 | 28 -> 33 |
-Rows: life-c8088ca50-*.jsonl. Changed rows vs box e: middle 27 PASS (new); expert 27 PASS -> rescued (mine, §0 (1)); a NEW stall
+| expert (13) | 7/13 -> 7/13 | 0 -> 0 | 9 -> 9 | 14 -> 15 |
+| total | 9/24 -> 10/24 | 0 -> 0 | 21 -> 20 | 28 -> 31 |
+Rows: life-e8822cf14-*.jsonl. The storey stalls now read 'the way on is N px down' with no false dip. Earlier, c8088ca50 (with the guard):
+Under --json castBots sets the floor to 0 and prints no header (castBots.ts:139): box f's header check cannot be made that way; every
+PASS time in both tables is over 100 s (lowest 152.8, 19 passes). BEFORE = box e's AFTER (638ae3f6a); box f's bot (da751b067) was never run on all 24.
+PASS 9/24, lives 0, rescues 20, stall spots 33 (child 2/5 0 3 4; middle 1/6 0 7 11; expert 6/13 0 10 18).
+Rows: life-c8088ca50-*.jsonl. Changed rows there vs box e: middle 27 PASS (new); expert 27 PASS -> rescued (mine, §0 (1)); a NEW stall
 spot #35 (796-1011 @5803/5839, 'nothing in the way the bot can see') on middle 25, expert 25, expert 27: it is there on da751b067 too
 (expert-25-27-da751b067.jsonl: expert 25 rescued there), so it is box f's, NOT traced. expert 27 with the guard out: PASS 163.1 s,
 0 rescues (expert-27-noguard.jsonl), the guard's cost proven on one row.
