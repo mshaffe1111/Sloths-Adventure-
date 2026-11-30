@@ -147,4 +147,9 @@ Other late gates on cef58fe2e:
   unchanged' (exit 0).
 - The 16 ciTests.known files, each alone, on both trees: head 100 pass / 14 fail, base 0060fbd26 100 pass / 14 fail; the 14 'not ok'
   lines are identical (diff empty): stumps 1, support 1, validate 5, world1 7. Inherited, as LANDER-e's 'dark files 100/14'.
-- Suite in 3 shards: still running when this was written (sequential); its totals follow in the next late commit.
+- Suite in 3 shards (deploy.yml's file list, `--test-shard=i/3`, concurrency 1, run one after another):
+  - shard 1/3: tests 1403, pass 1401, fail 2, todo 0. The 2 fails are darkBots.test.ts:602 and :849 (MINE, above).
+  - shard 2/3: tests 1497, pass 1495, fail 0, todo 2 (w1Arc19.test.ts:191 R-165.312; the 4-3 real-engine todo).
+  - shard 3/3: NOT COMPLETE. The run was stopped at its 2-hour background limit (the longest allowed, so not restarted) with 884
+    'ok' and 0 'not ok' so far; no totals line. LANDER-e had 1354/0 (1 todo) on its head. Shard 3 must be run again (in parallel or
+    as its own task) before any freeze.
