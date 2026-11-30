@@ -1921,3 +1921,271 @@ ok 312 - planted: with bonkAfterSnap off, the snapper is never chased off (the r
   duration_ms: 9489.614646
   type: 'test'
   ...
+# Subtest: (a) bonkBrake: child normal bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+ok 313 - (a) bonkBrake: child normal bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+  ---
+  duration_ms: 17239.987503
+  type: 'test'
+  ...
+# Subtest: (a) bonkBrake: child easy bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+ok 314 - (a) bonkBrake: child easy bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+  ---
+  duration_ms: 8046.488828
+  type: 'test'
+  ...
+# Subtest: (a) bonkBrake: middle normal bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+ok 315 - (a) bonkBrake: middle normal bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+  ---
+  duration_ms: 7399.508517
+  type: 'test'
+  ...
+# Subtest: (a) bonkBrake: middle easy bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+ok 316 - (a) bonkBrake: middle easy bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+  ---
+  duration_ms: 9497.021896
+  type: 'test'
+  ...
+# Subtest: (a) bonkBrake: expert normal bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+ok 317 - (a) bonkBrake: expert normal bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+  ---
+  duration_ms: 5021.268935
+  type: 'test'
+  ...
+# Subtest: (a) bonkBrake: adult normal bonks once and keeps his side (never down on its far side), variants 1, 2, 3, 4, 5, 6
+ok 318 - (a) bonkBrake: adult normal bonks once and keeps his side (never down on its far side), variants 1, 2, 3, 4, 5, 6
+  ---
+  duration_ms: 2923.031784
+  type: 'test'
+  ...
+# Subtest: (a) bonkBrake: adult easy bonks once and keeps his side (never down on its far side), variants 1, 2, 3, 4, 5, 6
+ok 319 - (a) bonkBrake: adult easy bonks once and keeps his side (never down on its far side), variants 1, 2, 3, 4, 5, 6
+  ---
+  duration_ms: 5155.677466
+  type: 'test'
+  ...
+# Subtest: (b) letItSnap: child normal lets it snap and kicks it while it recovers, no bonk, variants 1, 2, 3, 4, 5, 6
+ok 320 - (b) letItSnap: child normal lets it snap and kicks it while it recovers, no bonk, variants 1, 2, 3, 4, 5, 6
+  ---
+  duration_ms: 12157.481442
+  type: 'test'
+  ...
+# Subtest: (b) letItSnap: child easy lets it snap and kicks it while it recovers, no bonk, variants 1, 2, 3, 4, 5, 6
+ok 321 - (b) letItSnap: child easy lets it snap and kicks it while it recovers, no bonk, variants 1, 2, 3, 4, 5, 6
+  ---
+  duration_ms: 13735.749295
+  type: 'test'
+  ...
+# Subtest: (b) letItSnap: kid normal never bonks it by choice, is never hurt by it, kicks only in its recovery, variants 1, 2, 3, 4, 5, 6
+ok 322 - (b) letItSnap: kid normal never bonks it by choice, is never hurt by it, kicks only in its recovery, variants 1, 2, 3, 4, 5, 6
+  ---
+  duration_ms: 4594.000631
+  type: 'test'
+  ...
+# Subtest: (b) letItSnap: kid easy never bonks it by choice, is never hurt by it, kicks only in its recovery, variants 1, 2, 3, 4, 5, 6
+ok 323 - (b) letItSnap: kid easy never bonks it by choice, is never hurt by it, kicks only in its recovery, variants 1, 2, 3, 4, 5, 6
+  ---
+  duration_ms: 4536.019456
+  type: 'test'
+  ...
+# Subtest: planted (a): with bonkBrake off, the child's bounce carries him to its far side again (2-5's loop)
+ok 324 - planted (a): with bonkBrake off, the child's bounce carries him to its far side again (2-5's loop)
+  ---
+  duration_ms: 13680.451626
+  type: 'test'
+  ...
+# Subtest: planted (b): with letItSnap off, the child and the kid bonk it by choice (as BUILD-25 saw), at least half the runs
+ok 325 - planted (b): with letItSnap off, the child and the kid bonk it by choice (as BUILD-25 saw), at least half the runs
+  ---
+  duration_ms: 20759.764931
+  type: 'test'
+  ...
+# Subtest: a kit sweeper reads as its watched stretch (E), never a fight (normal)
+ok 326 - a kit sweeper reads as its watched stretch (E), never a fight (normal)
+  ---
+  duration_ms: 251.439456
+  type: 'test'
+  ...
+# Subtest: a kit sweeper reads as its watched stretch (E), never a fight (easy)
+ok 327 - a kit sweeper reads as its watched stretch (E), never a fight (easy)
+  ---
+  duration_ms: 422.588243
+  type: 'test'
+  ...
+# Subtest: along and reached: the travel axis and its direction
+ok 328 - along and reached: the travel axis and its direction
+  ---
+  duration_ms: 9.134896
+  type: 'test'
+  ...
+# Subtest: the first-timer on an up stage (1-4): his furthest on is the best height, not the furthest right
+ok 329 - the first-timer on an up stage (1-4): his furthest on is the best height, not the furthest right
+  ---
+  duration_ms: 4456.569378
+  type: 'test'
+  ...
+# Subtest: the first-timer on a run (1-1): furthest on is still the furthest right
+ok 330 - the first-timer on a run (1-1): furthest on is still the furthest right
+  ---
+  duration_ms: 898.773638
+  type: 'test'
+  ...
+# Subtest: the tier bots on a leftward fixture: the pieces he entered and the piece he is in are counted from the right
+ok 331 - the tier bots on a leftward fixture: the pieces he entered and the piece he is in are counted from the right
+  ---
+  duration_ms: 0.568135
+  type: 'test'
+  ...
+# Subtest: rideWheel ON: every tier boards, rides and steps off the wheel: no scramble, no pond, across in about half a turn
+ok 332 - rideWheel ON: every tier boards, rides and steps off the wheel: no scramble, no pond, across in about half a turn
+  ---
+  duration_ms: 43066.103849
+  type: 'test'
+  ...
+# Subtest: PLANTED: rideWheel OFF, every tier scrambles bucket to bucket instead of riding (RED)
+ok 333 - PLANTED: rideWheel OFF, every tier scrambles bucket to bucket instead of riding (RED)
+  ---
+  duration_ms: 25968.302849
+  type: 'test'
+  ...
+# Subtest: R-165.252: a build over 480 files fails before publish, prints its count and leaves no map or page to publish
+ok 334 - R-165.252: a build over 480 files fails before publish, prints its count and leaves no map or page to publish
+  ---
+  duration_ms: 361.276638
+  type: 'test'
+  ...
+# Subtest: R-165.252 (LINK-ROOM): a build of 440 files, 40 free under the cap, passes and prints its count and room
+ok 335 - R-165.252 (LINK-ROOM): a build of 440 files, 40 free under the cap, passes and prints its count and room
+  ---
+  duration_ms: 125.409991
+  type: 'test'
+  ...
+# Subtest: R-165.252 (LINK-ROOM): a build that leaves under 40 files free fails before publish, though the artifact would still take it
+ok 336 - R-165.252 (LINK-ROOM): a build that leaves under 40 files free fails before publish, though the artifact would still take it
+  ---
+  duration_ms: 238.064126
+  type: 'test'
+  ...
+# Subtest: R-165.252 (LINK-ROOM): a file over 13 MB fails before publish (the artifact takes 16 MB a file; index.js stood at 14.6 MB)
+ok 337 - R-165.252 (LINK-ROOM): a file over 13 MB fails before publish (the artifact takes 16 MB a file; index.js stood at 14.6 MB)
+  ---
+  duration_ms: 506.67019
+  type: 'test'
+  ...
+# Subtest: R-165.252 (LINK-ROOM): the real test-link build keeps 40 files free under the cap and every file under 13 MB (audio packs 15)
+ok 338 - R-165.252 (LINK-ROOM): the real test-link build keeps 40 files free under the cap and every file under 13 MB (audio packs 15)
+  ---
+  duration_ms: 13376.612856
+  type: 'test'
+  ...
+# Subtest: R-165.252: the map is against the last PUBLISHED build, not a pre-build that was never published (D72)
+ok 339 - R-165.252: the map is against the last PUBLISHED build, not a pre-build that was never published (D72)
+  ---
+  duration_ms: 396.860123
+  type: 'test'
+  ...
+# Subtest: R-165.252: --published refuses when there is no build to mark
+ok 340 - R-165.252: --published refuses when there is no build to mark
+  ---
+  duration_ms: 79.936229
+  type: 'test'
+  ...
+# Subtest: R-165.252 (LINK-ROOM): the test link names each new URL(picture) as a ?url import, so it can go in an art pack; nothing else changes
+ok 341 - R-165.252 (LINK-ROOM): the test link names each new URL(picture) as a ?url import, so it can go in an art pack; nothing else changes
+  ---
+  duration_ms: 1396.752151
+  type: 'test'
+  ...
+# Subtest: a stamp 10 minutes ahead of its commit fails, with file:line, the stamp and the commit
+ok 342 - a stamp 10 minutes ahead of its commit fails, with file:line, the stamp and the commit
+  ---
+  duration_ms: 620.218677
+  type: 'test'
+  ...
+# Subtest: on the minute passes; the 2-minute grace holds; 3 minutes ahead fails
+ok 343 - on the minute passes; the 2-minute grace holds; 3 minutes ahead fails
+  ---
+  duration_ms: 359.633767
+  type: 'test'
+  ...
+# Subtest: a stamp from an earlier day passes, including a dateless late-night time in an after-midnight commit
+ok 344 - a stamp from an earlier day passes, including a dateless late-night time in an after-midnight commit
+  ---
+  duration_ms: 0.949356
+  type: 'test'
+  ...
+# Subtest: the shapes the repo uses are read, the day taken from the date next to the time or earlier on the line
+ok 345 - the shapes the repo uses are read, the day taken from the date next to the time or earlier on the line
+  ---
+  duration_ms: 0.670789
+  type: 'test'
+  ...
+# Subtest: weekdays, wrapped lines, colons and the one-hour dateless window (shapes met on the lead branch, 11-08..11-18)
+ok 346 - weekdays, wrapped lines, colons and the one-hour dateless window (shapes met on the lead branch, 11-08..11-18)
+  ---
+  duration_ms: 4.920035
+  type: 'test'
+  ...
+# Subtest: quotes of the future fail like any stamp; another zone and plans/deadlines are not stamps
+ok 347 - quotes of the future fail like any stamp; another zone and plans/deadlines are not stamps
+  ---
+  duration_ms: 0.790825
+  type: 'test'
+  ...
+# Subtest: a line only moved or re-indented is not judged again; a stamp corrected later is judged against the later commit and clears
+ok 348 - a line only moved or re-indented is not judged again; a stamp corrected later is judged against the later commit and clears
+  ---
+  duration_ms: 481.325037
+  type: 'test'
+  ...
+# Subtest: only the judged files are read: packets, handoffs, qa REPORT.md, STATE, LESSONS; nothing else
+ok 349 - only the judged files are read: packets, handoffs, qa REPORT.md, STATE, LESSONS; nothing else
+  ---
+  duration_ms: 383.888855
+  type: 'test'
+  ...
+# Subtest: the default range is the merge base with main; --since judges by ET day; bad arguments exit 2
+ok 350 - the default range is the merge base with main; --since judges by ET day; bad arguments exit 2
+  ---
+  duration_ms: 1111.594826
+  type: 'test'
+  ...
+# Subtest: the ET clock: November is UTC-5, July UTC-4
+ok 351 - the ET clock: November is UTC-5, July UTC-4
+  ---
+  duration_ms: 0.64644
+  type: 'test'
+  ...
+# Subtest: a stage id before a time is no date: "1-2 at 2:10 PM" committed 11-18 3:00 PM is not a 64,749-minute breach
+ok 352 - a stage id before a time is no date: "1-2 at 2:10 PM" committed 11-18 3:00 PM is not a 64,749-minute breach
+  ---
+  duration_ms: 150.012438
+  type: 'test'
+  ...
+# Subtest: a real stamp still fails: "11-18 3:15 PM ET" committed at 3:09 PM
+ok 353 - a real stamp still fails: "11-18 3:15 PM ET" committed at 3:09 PM
+  ---
+  duration_ms: 139.445288
+  type: 'test'
+  ...
+# Subtest: "10-10 boss" with no time is ignored; a real "11-17 9:00 PM ET" committed 11-18 passes
+ok 354 - "10-10 boss" with no time is ignored; a real "11-17 9:00 PM ET" committed 11-18 passes
+  ---
+  duration_ms: 207.257985
+  type: 'test'
+  ...
+# Subtest: the window's edges: 7 days before and 1 day after are dates; a real day outside it is not judged
+ok 355 - the window's edges: 7 days before and 1 day after are dates; a real day outside it is not judged
+  ---
+  duration_ms: 0.296341
+  type: 'test'
+  ...
+1..355
+# tests 355
+# suites 0
+# pass 354
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 1
+# duration_ms 721744.571506
+exit 0
