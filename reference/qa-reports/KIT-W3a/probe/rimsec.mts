@@ -4,7 +4,7 @@
 import '../../../../src/game/headlessDom.ts';
 import { readied, readyDraft } from '../../../../tools/engine/draft.ts';
 import { buildStage } from '../../../../tools/engine/libstage.ts';
-import { darkGaps } from '../../../../src/game/gen2/dark.ts';
+import { darkGaps, darkRims } from '../../../../src/game/gen2/dark.ts';
 import { STAGE_31 } from '../../../../src/game/gen2/worlds/w3.ts';
 if (readied !== STAGE_31) readyDraft(STAGE_31);
 for (const r of (process.env.ROLLS ?? '2:easy').split(',')) {
@@ -19,6 +19,7 @@ for (const r of (process.env.ROLLS ?? '2:easy').split(',')) {
       const tags = Object.fromEntries(Object.entries(p).filter(([k]) => /sec|piece|key|tmpl|template|node|src|from|tag|kind|style|id/i.test(k)));
       console.log(`   rim piece: x ${Math.round(p.x)} y ${Math.round(p.y)} w ${Math.round(p.width)} ${JSON.stringify(tags)}`);
     }
+    for (const k of darkRims(st)) if (Math.abs(k.y - ry) <= 1 && Math.abs(k.piece.x - px0) <= 2) console.log(`   darkRims: dir ${k.dir} land x ${Math.round(k.land.x)} y ${Math.round(k.land.y)} drop ${Math.round((k as any).drop ?? -1)} onto ${k.onto ? `${Math.round(k.onto.x)}-${Math.round(k.onto.x + k.onto.width)}@${Math.round(k.onto.y)}` : 'none'}`);
     const below = st.platforms.filter((p: any) => p.y > ry && p.y < ly + 40 && p.x < Math.max(px1, lx) + 300 && p.x + p.width > Math.min(px0, lx) - 300).sort((a: any, b: any) => a.y - b.y);
     console.log(`   platforms between rim and light (${below.length}): ${below.slice(0, 12).map((p: any) => `${Math.round(p.x)}-${Math.round(p.x + p.width)}@${Math.round(p.y)}${p.sec !== undefined ? ' s' + p.sec : ''}`).join(' ')}`);
     for (const z of st.zones ?? []) if (z.kind === 'dark') for (const l of z.lights ?? []) if (Math.abs(l.x - lx) < 3 && Math.abs(l.y - ly) < 3) console.log(`   light: ${JSON.stringify(l)}`);

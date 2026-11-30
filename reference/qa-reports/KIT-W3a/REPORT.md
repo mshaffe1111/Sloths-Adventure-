@@ -1,5 +1,40 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box ag, KIT-W3a-ag; written 12:56 PM Mon 11-30 ET by `date`, at the line)
+Lane head: t-kit-w3a = e9ee431b4 + this commit. Chain: b2c26cd37 -> 2a515bb39 (ruling (b) BY HASH from d868293cc: w3.ts and w3Descent31.test
+ checked out from it, the net of 09c9619be + d868293cc; the first reading is NOT on the lane, side branch only, the engine's repro for
+ R-165.642; the test title's 'one root' wording fixed to the ruled introduce, no check moved) -> 2bff0be5d (merge of LANDED t-eng-w3
+ b3c361eee, the moonlight stair) -> e9ee431b4 (the finding's proofs).
+STEP 2 DONE on 2a515bb39: 'R1n COUNTS: 16 rolls on the real row: 16 clean, 0 refused on FLAGS ONLY, 0 refused on something else, 0 threw;
+ 16/16 lay every asked beat' (boxag/r1n-b-lane.txt; laid lines identical to the side's boxaf/r1n-b-SIDE.txt); w3Teach31 '# tests 3 # pass 3
+ # fail 0', 'TEACH31 DISTANCE counts: 16 rolls x 3 lines, 0 misses'; w3Descent31 '# tests 1 # pass 1 # fail 0'; tsc 0; generality PASS.
+STEP 3 DONE, A FINDING (R-165.648, the lead's number; owner the engine lane, after the sky): on 2bff0be5d tsc 0, generality PASS (26/26),
+ w3Teach31 3/3, BUT 'R1n COUNTS: 16 rolls on the real row: 15 clean, 0 refused on FLAGS ONLY, 1 refused on something else, 0 threw; 16/16
+ lay every asked beat' (boxag/r1n-moon.txt; laid lines unchanged). b3c361eee wires World 3's verdicts (darkGaps, darkLandings, darkFlags,
+ moon) into every roll (w3.ts:665); easy 2 gets dark.ts:385 'a sleeping light no stop wakes' x3. Base check: b2c26cd37 + b3c361eee WITHOUT
+ (b): '8 clean, 0 refused on FLAGS ONLY, 8 refused on something else' (boxag/r1n-base-b2c26cd37+moon.txt): (b) cures 7 of 8. REPRO:
+ probe/rimsec.mts -> boxag/rimsec-e2.txt: darkRims (dark.ts:209-235) reads rims at x 1256 (w3-ledge@n12 914-1256 y 6846) and x 24
+ (sig-ledge-leap@n13 24-196 y 7193), within TOWER.wall 70 (tower.ts:41) of the 1280 px tower's sides, landing them 1379 / 1205 px down on
+ the wall run-ons (tower.ts:341 rule 1); and the left end of 196-383 y 7270, 77 px under the 24-196 ledge, 1128 px down. Not coded around.
+STEP 4: w3Thorns on the head '# tests 7 # pass 4 # fail 3' (boxag/w3Thorns-head.txt): w3Thorns.test.ts:57 (test 4) = R-165.648's three lines
+ (green on b2c26cd37 and on the side d868293cc, red on b2c26cd37 + moon: boxag/w3Thorns-on-*.txt). :150 (test 6, 'easy 1: the planted shelf
+ over x 437..533 at y 2369', expected ['drop.hurt-must-take'], got []) and :189 (test 7, 'normal 1: the w3-thorn bed x 581..677 y 2766
+ floats: painted shelf under it from 541 to 581 (want 541..717)') are INHERITED: red ALONE on b2c26cd37 with the same messages
+ ('# tests 7 # pass 5 # fail 2', boxag/w3Thorns-alone-on-b2c26cd37.txt) and on the side; born before box af (w3Thorns was NOT RUN in
+ boxes ae/af), R-number and owner the lead's (the thorn shelves landing may be their fix). w3Tower NOT RUN: killed by this box's own
+ 'timeout 500' with no totals (it needs more than 8 minutes alone; run it first next box, in the background, with no timeout).
+NEXT, FIRST: w3Tower on the head (background, no timeout). Then HOLD for the lead's landed hashes, in the lead's order: the shared bricks,
+ the thorn shelves (then re-run w3Thorns :150/:189), the sky ENG-W3LOOK-e (step 6: skyLip on every S brick + test + plant; R1), the caps'
+ SECOND pass (NOT dfc3c2f9b, the lead's word: the first cut reads as hovering saucers sideways). R1 is NOT MET until R-165.648 lands.
+GATES: tsc 0 (boxag/tsc-b.txt, tsc-moon.txt); generality PASS (boxag/generality-*.txt). knowncheck not re-run (no known list touched).
+POLISH CHECK: no stills (rule 29: bots red R-165.643 and R1 15/16; the caps not wired: the lead held the first cut).
+LEARNED: (1) A landing that adds a JUDGE to every roll moves rolls without moving a brick: R1 counts verdict lines, so 'the laid lines are
+ unchanged' is not 'the roll is unchanged'. (2) Classify a moved roll on the base + the landing alone (8/16 here) before blaming the
+ lane's own change. (3) A judge borrowed into a tower must share the tower's wall line; the rims within TOWER.wall of a side are not
+ walk-offs. (4) w3Tower is longer than 8 minutes: start it in the background first.
+LESSONS APPLIED: D135 (every red named with file:line and an R-number asked), D151, D153 (counts lines), D167 (base classified on real
+ trees), D168 (whole test files), law 22 (no code-around).
+
 ## EXACT NEXT STEP (box af, KIT-W3a-af; rewritten 12:25 PM Mon 11-30 ET at the line; first written 12:17 PM Mon 11-30 ET by `date`, at the line)
 Lane head: t-kit-w3a = a406a4462 + this commit (TEST PINS + proofs only; 3-1's data UNCHANGED, R1 16/16 as box ae). Side: t-kit-w3a-af-beat5 09c9619be.
 STEP 2 (first reading, beat 2 one root / beat 5 two roots, windowed copies [0,0.22]/[0.22,1] in kitLib31): w3Descent31 extended, PLANT on

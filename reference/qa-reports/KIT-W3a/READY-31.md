@@ -1,5 +1,16 @@
 # READY-31: 3-1's entry gate (two-hour-level.md §3, R1-R7). KIT-W3a box y; written on t-kit-w3a (4db97ab4b = the merges of t-kit-w3a-sig2 84d005d2f and t-eng-w3 c020ffa31 BY HASH; the dyPx pass ff839793e on top)
 
+## BOX ag (12:55 PM Mon 11-30 ET by `date`): lane head t-kit-w3a = e9ee431b4 + this commit (ruling (b) 2a515bb39, merge of LANDED b3c361eee 2bff0be5d); 3-1 is NOT READY
+| R | State | Proof or what is missing (owner) |
+|---|---|---|
+| R1 | NOT MET (R-165.648, the engine lane, after the sky) | on 2a515bb39 (ruling (b), before the moon): 'R1n COUNTS: 16 rolls on the real row: 16 clean, 0 refused on FLAGS ONLY, 0 refused on something else, 0 threw; 16/16 lay every asked beat' (boxag/r1n-b-lane.txt). After merging b3c361eee: '15 clean, 0 refused on FLAGS ONLY, 1 refused on something else, 0 threw; 16/16 lay every asked beat' (boxag/r1n-moon.txt): easy 2, dark.ts:385 x3; the dark judge (darkRims, dark.ts:209) does not share the tower's wall line (boxag/rimsec-e2.txt). b2c26cd37 + b3c361eee alone: 8 clean, 8 refused (boxag/r1n-base-b2c26cd37+moon.txt). |
+| R1-design | MET on the lane | ruling (b): beat 2 w3-two-roots 470 px, beat 5 w3-31-three-roots 705 px: w3Descent31 '# tests 1 # pass 1 # fail 0' (boxag/w3Descent31-b-lane.txt); its plant on a406a4462 red (t-kit-w3a-late 2121f3bde). |
+| R2 | PART | the moon (b3c361eee) merged; the shared bricks, the thorn shelves, the sky ENG-W3LOOK-e and the caps' second pass (ART-W3CAP, NOT the first cut dfc3c2f9b) wait on the lead's hashes. |
+| R3 | MET | w3Teach31 '# tests 3 # pass 3 # fail 0', 'TEACH31 DISTANCE counts: 16 rolls x 3 lines, 0 misses' on 2a515bb39 and on 2bff0be5d. |
+| R4 | NOT MET | the caps (second pass), the sky lip (step 6). |
+| R6 | NOT MET | w3Thorns '# tests 7 # pass 4 # fail 3' on the head: :57 (test 4) R-165.648's lines (green on b2c26cd37 and on the side); :150 (test 6, 'easy 1: the planted shelf over x 437..533 at y 2369') and :189 (test 7, 'normal 1: the w3-thorn bed x 581..677 y 2766 floats') INHERITED, red ALONE on b2c26cd37 with the same messages (boxag/w3Thorns-alone-on-b2c26cd37.txt '# tests 7 # pass 5 # fail 2'), owner the lead's. w3Tower NOT RUN (killed by this box's own 500 s timeout, no totals). The bots' dip stall R-165.643. |
+| R5, R7 | as box af | |
+
 ## BOX af (12:17 PM Mon 11-30 ET): lane head a406a4462 + test pins; 3-1 is NOT READY
 | R | State | Proof or what is missing (owner) |
 |---|---|---|

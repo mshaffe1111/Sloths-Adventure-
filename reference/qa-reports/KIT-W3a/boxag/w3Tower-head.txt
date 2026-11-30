@@ -1,0 +1,2 @@
+TAP version 13
+(killed by this box's own 'timeout 500' at the line: no totals line; NOT a result)
