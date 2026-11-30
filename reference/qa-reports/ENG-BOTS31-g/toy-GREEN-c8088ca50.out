@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: a way down: come down on a bank short of a thorn bed, he jumps the bed from the bank and does not walk off its lip into it
+ok 1 - a way down: come down on a bank short of a thorn bed, he jumps the bed from the bank and does not walk off its lip into it
+  ---
+  duration_ms: 8010.143481
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8915.282112
