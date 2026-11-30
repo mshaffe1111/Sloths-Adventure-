@@ -21,9 +21,21 @@ export interface GlowSky {
 export const SKY = {
   /** the stop that wakes it (s): the glowworms' own GLOW_STILL (zones.ts), so the lesson is the one he was taught */
   still: GLOW_STILL,
-  /** the box over and under the lip (px): the roof above him and the grotto's air down to its floor (beat 9: 4 shelves of 300-400 px) */
-  above: 760,
+  /** the box over and under the lip (px): the roof above him and the grotto's air down to its floor (beat 9: 4 shelves of 300-400 px).
+   * The roof sits this close over the lip so its band is IN the view at the moment, upright (pulled out) and sideways (looking up) */
+  above: 520,
   below: 1500,
+  /** the ROOF (the lead's pass-2 ruling, 11-30: "the stars are a roof"): this share of the lights gathered in a band this deep under the
+   * box's top; the rest thin fast below it (half again every `fall` * ln 2 px), so the drop under him holds only a sparse few */
+  roof: 240,
+  gather: 0.86,
+  fall: 150,
+  /** under a woken sky the woken glowworms in its dark light only their own pools (their holes this much of their usual reach), so the
+   * roof is the light of the moment and the grotto below goes back toward the dark (the lead's (i): about half as bright) */
+  pool: 0.6,
+  /** sideways the camera LOOKS UP instead of pulling out (never a stretch, never wider than the box): his feet at least this share of
+   * the view's height above its bottom edge */
+  feetUp: 0.18,
   /** the camera while it wakes: eased out to this zoom over `pullIn`, held, eased home over `pullOut` (s) */
   zoom: 0.7,
   pullIn: 1.4,
@@ -81,10 +93,12 @@ export function skyStars(sky: GlowSky): number[] {
   const n = Math.min(SKY.maxStars, Math.round((w * h) / SKY.per));
   const seed = Math.round(sky.lip.x0) * 7919 + Math.round(sky.lip.y) * 104729;
   const out: number[] = [];
+  const roof = Math.min(SKY.roof, h);
   for (let i = 0; i < n; i++) {
     const u = hash(seed + i * 3), v = hash(seed + i * 3 + 1), s = hash(seed + i * 3 + 2);
-    // (gathered on the roof and upper wall: v cubed puts half of them in the top eighth of the box, a few strays down the drop)
-    out.push(sky.x0 + u * w, sky.top + v * v * v * h, s);
+    // (the ROOF: SKY.gather of them in its band, densest at the top (glowworms hang from the rock); the rest thinning fast below it)
+    const y = v < SKY.gather ? (v / SKY.gather) ** 1.6 * roof : roof - Math.log(1 - (v - SKY.gather) / (1 - SKY.gather) * 0.999) * SKY.fall;
+    out.push(sky.x0 + u * w, sky.top + Math.min(h, y), s);
   }
   return out;
 }
@@ -120,10 +134,39 @@ export const SKY_HOLE = { r: 300, step: 360, a: 0.45 } as const;
 export function skyHoles(sky: GlowSky, bloom: number, cx0: number, cy0: number, vw: number, vh: number, out: Array<{ x: number; y: number; r: number; a?: number }>): void {
   if (bloom <= 0.01) return;
   const x0 = Math.max(sky.x0, cx0 - SKY_HOLE.r), x1 = Math.min(sky.x1, cx0 + vw + SKY_HOLE.r);
-  const y0 = Math.max(sky.top, cy0 - SKY_HOLE.r), y1 = Math.min(sky.bottom, cy0 + vh + SKY_HOLE.r);
+  // (the roof band only: below it the grotto keeps its dark, lit by its glowworms' own pools, the lead's (i))
+  const y0 = Math.max(sky.top, cy0 - SKY_HOLE.r), y1 = Math.min(sky.top + SKY.roof, cy0 + vh + SKY_HOLE.r);
   if (x0 > x1 || y0 > y1) return;
   const gx = Math.floor(x0 / SKY_HOLE.step) * SKY_HOLE.step, gy = Math.floor(y0 / SKY_HOLE.step) * SKY_HOLE.step;
   for (let y = gy; y <= y1; y += SKY_HOLE.step) {
     for (let x = gx; x <= x1; x += SKY_HOLE.step) out.push({ x: x - cx0, y: y - cy0, r: SKY_HOLE.r * (0.6 + 0.4 * bloom), a: SKY_HOLE.a * bloom });
   }
+}
+
+/** a woken glowworm's hole reach under its dark's woken sky at `bloom` (0..1): 1 with no sky, SKY.pool once the roof is open */
+export function skyPool(bloom: number): number {
+  return 1 - (1 - SKY.pool) * Math.max(0, Math.min(1, bloom));
+}
+
+/** what share of the lights (skyStars' flat list) inside the view `v` (world px) sit in its top third (NaN when none are in it) */
+export function roofShare(stars: ReadonlyArray<number>, v: { x: number; y: number; w: number; h: number }): number {
+  let on = 0, top = 0;
+  for (let i = 0; i < stars.length; i += 3) {
+    const x = stars[i], y = stars[i + 1];
+    if (x < v.x || x > v.x + v.w || y < v.y || y > v.y + v.h) continue;
+    on++;
+    if (y < v.y + v.h / 3) top++;
+  }
+  return on ? top / on : NaN;
+}
+
+/**
+ * Sideways the camera LOOKS UP at the roof instead of pulling out (the lead's (iii): painted art never stretched, never wider than the
+ * box): the view's top `camY` eased up by `pull` (skyPull, the same ease as the pull-out) toward the roof's top, but never so far that his
+ * feet (`feet`) sit less than SKY.feetUp of the view's height `vh` above its bottom; never down. Pure; the engine's camera aims with it.
+ */
+export function skyLook(camY: number, sky: GlowSky, feet: number, vh: number, pull: number): number {
+  if (pull <= 0) return camY;
+  const look = Math.max(sky.top - vh * 0.04, feet - (1 - SKY.feetUp) * vh);
+  return look >= camY ? camY : camY + (look - camY) * Math.min(1, pull);
 }

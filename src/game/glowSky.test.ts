@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SKY, skyStop, skyPull, skyZoom, skyBloom, skyStars, skyWake, type GlowSky } from './glowSky.ts';
+import { SKY, skyStop, skyPull, skyZoom, skyBloom, skyStars, skyWake, skyLook, skyPool, skyHoles, roofShare, type GlowSky } from './glowSky.ts';
+import { HERO_HEAD } from './cameraFollow.ts';
 
 // a lip 600-760 at feet 2000 over a grotto 400-1500 wide (no stage: the sky is data any stage's dark may carry)
 const sky: GlowSky = { lip: { x0: 600, x1: 760, y: 2000 }, x0: 400, x1: 1500, top: 2000 - SKY.above, bottom: 2000 + SKY.below };
@@ -71,4 +72,55 @@ test('the sky\'s lights: thousands, inside its box, the same every time (seeded)
   assert.equal(skyBloom(0), 0);
   assert.ok(skyBloom(SKY.bloom / 2) > 0 && skyBloom(SKY.bloom / 2) < 1, 'ramps, never snaps on');
   assert.equal(skyBloom(SKY.bloom + 1), 1);
+});
+
+// the views at the HELD moment (the real page's numbers, sky.mjs on 3-1: upright 412x915 pulled out to zoom 0.655, his feet 0.40 down the
+// view; sideways 915x412 at its home zoom 0.763, his feet 0.72 down it, looking up); the view centred on him across
+const held = SKY.pullIn + SKY.hold / 2;
+const him = { x: 680, feet: 2000 };
+const upright = (feetAt: number) => { const w = 412 / 0.655, h = 915 / 0.655; return { x: him.x - w / 2, y: him.feet - feetAt * h, w, h }; };
+const sideHome = () => { const w = 915 / 0.763, h = 412 / 0.763; return { x: him.x - w / 2, y: him.feet - 0.72 * h, w, h }; };
+
+test('the stars are a ROOF: at the held moment most of the lights on screen sit in the view\'s top third, upright and sideways', () => {
+  const stars = skyStars(sky);
+  for (const fa of [0.35, 0.4, 0.45]) {
+    const v = upright(fa), share = roofShare(stars, v);
+    assert.ok(share >= 0.6, `upright (feet ${fa} down): ${(share * 100).toFixed(0)}% of the lights on screen in its top third`);
+  }
+  const home = sideHome();
+  const v = { ...home, y: skyLook(home.y, sky, him.feet, home.h, skyPull(held)) };
+  const share = roofShare(stars, v);
+  assert.ok(share >= 0.6, `sideways (looking up): ${(share * 100).toFixed(0)}% of the lights on screen in its top third`);
+  // (and a roof, not a smear: the band under the box's top holds most of them; below it they are sparse)
+  let band = 0;
+  for (let i = 1; i < stars.length; i += 3) if (stars[i] <= sky.top + SKY.roof) band++;
+  assert.ok(band / (stars.length / 3) >= 0.8, `${band} of ${stars.length / 3} in the roof band`);
+});
+
+test('sideways the camera LOOKS UP at the roof and comes home: eased, him always in the view, his feet 15%+ above its foot', () => {
+  const home = sideHome(), end = SKY.pullIn + SKY.hold + SKY.pullOut;
+  let prev = home.y, worst = 0, most = 0;
+  for (let s = 0; s <= end + 0.5; s += 1 / 30) {
+    const y = skyLook(home.y, sky, him.feet, home.h, skyPull(s));
+    assert.ok(y <= home.y + 1e-9, `never down (${s.toFixed(2)} s)`);
+    assert.ok(him.feet <= y + 0.85 * home.h + 1e-9, `his feet at least 15% above the view's foot (${s.toFixed(2)} s)`);
+    assert.ok(him.feet - HERO_HEAD >= y, `his head in the view (${s.toFixed(2)} s)`);
+    worst = Math.max(worst, Math.abs(y - prev));
+    most = Math.max(most, home.y - y);
+    prev = y;
+  }
+  assert.ok(most >= 40, `it looks up (${most.toFixed(0)} px)`);
+  assert.equal(skyLook(home.y, sky, him.feet, home.h, skyPull(end)), home.y, 'home again');
+  assert.equal(skyLook(home.y, sky, him.feet, home.h, skyPull(undefined)), home.y, 'asleep: no look');
+  assert.ok(worst <= 6, `largest step ${worst.toFixed(1)} px a frame (never a snap)`);
+});
+
+test('under a woken sky the grotto goes back toward the dark: the glowworms light their own pools, the lift stays on the roof', () => {
+  assert.equal(skyPool(0), 1, 'before it opens: their usual reach');
+  assert.ok(skyPool(1) <= 0.7 && skyPool(1) >= 0.5, `open: ${skyPool(1)} of their reach`);
+  // the veil's lift: holes only over the roof band, none down the drop under him
+  const holes: Array<{ x: number; y: number; r: number; a?: number }> = [];
+  skyHoles(sky, 1, him.x - 315, him.feet - 560, 630, 1400, holes);
+  assert.ok(holes.length > 0 && holes.length <= 16, `${holes.length} holes`);
+  for (const h of holes) assert.ok(h.y + (him.feet - 560) <= sky.top + SKY.roof + 1e-9, `a hole at ${h.y + him.feet - 560} is under the roof band`);
 });
