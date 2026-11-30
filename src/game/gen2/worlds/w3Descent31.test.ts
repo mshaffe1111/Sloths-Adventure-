@@ -6,12 +6,12 @@
  * spring met before the bounce is shown. Judged on every roll of R1 (seeds 1-8, both settings) on the REAL row: the laid sections (the
  * pipeline's own record) AND the built stage (every bouncy platform on it belongs to a section at or after the Pb node).
  * PLANT (box ae, reference/qa-reports/KIT-W3a/boxae/): ARC_31's beat 2 back to 'D_' -> red (cap-down at beat 2).
- * INTRODUCE -> DEVELOP (the lead's ruling 11-30 on box ae's finding, box af): beat 2 lays w3-root-down (ONE root: the introduce) and
- * beat 5, the route's second descent, lays MORE: more roots (the laid brick's vines) AND a longer drop (its exit drop) than beat 2, on
- * every roll, both settings. (Read from the laid record, gen2.sections, and its brick: a built section keeps only x0/x1, not its entry
- * and exit heights, and the tower's turn vines share its x span, so its own vines cannot be told apart on the built stage.)
- * PLANT (box af, reference/qa-reports/KIT-W3a/boxaf/): this test on a406a4462 (no windowed copies: beat 2 two roots, beat 5 one root on
- * 12/16) -> red.
+ * INTRODUCE -> DEVELOP (the lead's ruling (b) 11-30 on box ae's finding, box af): beat 2 keeps w3-two-roots (the introduce) and beat 5,
+ * the route's second descent, lays MORE: more roots (the laid brick's vines) AND a longer drop (its exit drop) than beat 2, on every roll,
+ * both settings: 3-1's w3-31-three-roots (w3.ts). (Read from the laid record, gen2.sections, and its brick: a built section keeps only
+ * x0/x1, not its entry and exit heights, and the tower's turn vines share its x span, so its own vines cannot be told apart on the built
+ * stage.) PLANT (box af, reference/qa-reports/KIT-W3a/boxaf/): this test on a406a4462 (beat 5 one root on 12/16) -> red. The first
+ * reading (beat 2 shrunk to one root) broke R1 11/16 on the tower and is parked (t-kit-w3a-af-beat5 09c9619be).
  */
 import '../../headlessDom.ts';
 import { readied, readyDraft } from '../../../../tools/engine/draft.ts';
@@ -26,8 +26,8 @@ if (readied !== STAGE_31) readyDraft(STAGE_31);
 const SHORT_ROOTS = new Set(['w3-two-roots', 'w3-root-down']);
 const kit = LISTED[STAGE_31].kit();
 const byId = new Map(kit.manifest.sections.map((t) => [t.id, t]));
-/** the ruled introduce: one short root */
-const INTRO = 'w3-root-down';
+/** the ruled introduce (the lead's ruling (b), box af): beat 2 keeps the two roots; beat 5 lays more */
+const INTRO = 'w3-two-roots';
 type Placed = { template: string; node: string };
 /** a laid brick's roots (its vine pieces) and its drop (the exit it declares, laid by `walk`, never scaled by the tempo) */
 const rootsOf = (id: string) => (byId.get(id)?.pieces ?? []).filter((p) => p.shape === 'vine').length;
