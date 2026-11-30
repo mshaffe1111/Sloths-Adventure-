@@ -63,7 +63,7 @@ import { controlStyle } from './controlPrefs.ts';
 import { cardSafe, DONE_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, type LessonId } from './lessons.ts';
 import { rockAt } from './rockfall.ts';
 import { gameSpeed, startingLives } from './assist.ts';
-import { ASSIST, STAND_SIDE, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, airCarry, airTakeOff, blockBeside, lipHasRoom, secondJumpV, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState } from './physics.ts';
+import { ASSIST, STAND_SIDE, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, SIM_DTS, airCarry, airTakeOff, blockBeside, lipHasRoom, secondJumpV, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState } from './physics.ts';
 import { jumpHelp } from './jumpHelp.ts';
 import { HAND_REACH, HANG_DROP, HANG_PICK, ROPE_FROM, ROPE_GRAB, ROPE_SLIDE, ropeSpeed, ropeYAt } from './rope.ts';
 import { drawRopes, ropeDip, type RopeLoad } from './ropeArt.ts';
@@ -329,6 +329,12 @@ export interface GameEngineCallbacks {
 
 /** a footstep sound on every this-many footfalls of his run frames (2026-10-30; until then one every 52 px, unsynced) */
 export const STEP_EVERY = 2;
+
+/** how far under a hurt line (a gen2 heart-fall zone's `y`, the top of the bed it lies on) his feet may be and still be AT it: one sim step's
+ *  fall at full speed (the longest step, SIM_DTS[0]), so a fall onto the bed is caught the step he reaches it, while a storey further down,
+ *  under a mid-tower bed inside its x, is just ground (R-165.604 (a), box 5: with no depth the line was a half-column, and a storey
+ *  669 px under 3-1's toy bed cost a heart every frame) */
+export const HURT_LINE_DEPTH = Math.ceil(PHYS.maxFall * SIM_DTS[0]);
 /** the call a cast animal gives at its tell (the tree snake has no call of its own: it hisses like the boa, as it always has) */
 const castCall = (type: Enemy['type']): Parameters<typeof sound.playPredator>[0] => (type === 'snake' ? 'boa' : type) as Parameters<typeof sound.playPredator>[0];
 
@@ -2950,8 +2956,9 @@ export class GameEngine {
         // (standing past a piece the help ladder counts resets it: one compare, helpLadder.ts stood)
         if (g && this.help) this.help.stood(p);
       }
-      // (a hollow's hurt floor, gen2: a heart-fall zone with a hurt line `y`; his feet reaching it inside the zone is the fall)
-      const hz = this.isGameOver ? undefined : this.currentStage.heartFalls?.find((z) => z.y !== undefined && p.x > z.x0 && p.x < z.x1 && p.y >= z.y - 1);
+      // (a hollow's hurt floor, gen2: a heart-fall zone with a hurt line `y`; his feet reaching it inside the zone is the fall, AT the line:
+      // within HURT_LINE_DEPTH under it, never every storey below a mid-tower bed)
+      const hz = this.isGameOver ? undefined : this.currentStage.heartFalls?.find((z) => z.y !== undefined && p.x > z.x0 && p.x < z.x1 && p.y >= z.y - 1 && p.y <= z.y + HURT_LINE_DEPTH);
       if (hz) this.heartFall(hz);
       // (the water a stage draws, proto.water: a splash where he goes in, once, then the stage's own fall)
       const zone = this.proto?.water?.find((z) => p.x > z.x0 && p.x < z.x1);

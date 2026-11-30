@@ -196,6 +196,12 @@ function stepLight(platforms: readonly Platform[], r: DarkRim, z: Zone): Light |
   return light;
 }
 
+/** does a stop on `p` facing `dir` wake this light (glowReaches from a spot he can stand on, 10 px in from each end, as darkGaps reads)? */
+function stopWakes(l: { x: number; y: number }, p: Platform, dir: number): boolean {
+  for (let x = p.x + 10; x <= p.x + p.width - 10; x += 10) if (glowReaches(l, x, p.y, dir)) return true;
+  return false;
+}
+
 /** is (x, y) inside the zone's box? */
 const inBox = (z: Zone, x: number, y: number) => x >= z.x0 && x <= z.x1 && y >= z.top && y <= z.bottom;
 
@@ -212,9 +218,15 @@ export function darkRims(stage: { platforms: readonly Platform[]; zones?: readon
         if (!isRim(stage.platforms, p, dir)) continue;
         const land = landingOf(stage.platforms, p, dir, z);
         if (!land) continue;
-        // (the light nearest the landing that reaches it)
+        // (the light nearest the landing that reaches it, preferring one lit for this rim: awake, clocked, or woken by a stop on its own
+        //  piece facing it (stopWakes); a neighbour's nearer light no stop here wakes is never borrowed (R-165.601))
         let light: Light | null = null;
         for (const l of z.lights) if (Math.hypot(l.x - land.x, l.y - land.y) <= l.r && (!light || Math.hypot(l.x - land.x, l.y - land.y) < Math.hypot(light.x - land.x, light.y - land.y))) light = l;
+        if (light?.sleep && !stopWakes(light, p, dir)) {
+          let own: Light | null = null;
+          for (const l of z.lights) if (l !== light && Math.hypot(l.x - land.x, l.y - land.y) <= l.r && (!l.sleep || stopWakes(l, p, dir)) && (!own || Math.hypot(l.x - land.x, l.y - land.y) < Math.hypot(own.x - land.x, own.y - land.y))) own = l;
+          if (own) light = own;
+        }
         out.push({ piece: p, dir, x: Math.round(x), y: p.y, land: { x: land.x, y: land.y }, light, onto: land.on, drop: land.drop });
       }
     }
@@ -290,7 +302,7 @@ function layGlow(out: StageSink, a: { x: number; y: number }, b: { x: number; y:
 /** the glowworms' dark over `box` (a stretch's two ends, its box over both ends' ground; or bricks' union, layGlow): one light over every
  *  rim's landing, asleep but at the cave mouth (entryPieces) */
 function glowBox(out: StageSink, box: Box): Zone {
-  const z: Zone = { kind: 'dark', x0: box.x0, x1: box.x1, top: box.top, bottom: box.bottom, baseY: box.baseY, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, lights: [] };
+  const z: Zone = { kind: 'dark', x0: box.x0, x1: box.x1, top: box.top, bottom: box.bottom, baseY: box.baseY, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, lights: [], glow: true };
   GLOW_DARKS.add(z);
   // (the rims are read with a stand-in light that covers everything, so every rim's landing is found; then one glowworm over each landing)
   const probe: Zone = { ...z, lights: [{ x: 0, y: 0, r: 1e9 }] };
@@ -370,9 +382,7 @@ export function darkGaps(stage: { platforms: readonly Platform[]; zones?: readon
     }
     if (!r.light.sleep) continue;
     const p = r.piece, light = r.light;
-    let wakes = false;
-    for (let x = p.x + 10; x <= p.x + p.width - 10 && !wakes; x += 10) wakes = glowReaches(light, x, p.y, r.dir);
-    if (!wakes) out.push(`dark: a sleeping light no stop wakes: ${at(r)}, the light at x ${Math.round(light.x)}, y ${Math.round(light.y)}`);
+    if (!stopWakes(light, p, r.dir)) out.push(`dark: a sleeping light no stop wakes: ${at(r)}, the light at x ${Math.round(light.x)}, y ${Math.round(light.y)}`);
   }
   return out;
 }

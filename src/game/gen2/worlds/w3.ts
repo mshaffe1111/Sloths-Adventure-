@@ -409,6 +409,12 @@ export function w3Manifest(): WorldManifest {
     tips: W3_TIPS,
     required: {},
     hazards: W3_HAZARDS,
+    // (the grotto's thorns, 3-1.md :26 beat 4's gaps and :30 the shaft's thorn shelves: a hollow with World 3's thorn bed on Normal (a
+    // heart), moss on Easy (soft), painted by hurtBeds.ts from its art family; World 3 has no pit painter of its own, so its hurt
+    // floors name their art on the piece. Depth and clear start as World 1's row (w1Arc12.ts THORN_ROW): the bed 150-170 px under the
+    // lower lip, nothing that hurts in the first 1,300 px)
+    hurtFloor: { lesson: 'thorns', art: 'w3-thorn', depth: [150, 170], clearStart: 1300 },
+    hurtLooks: { easy: { art: 'w3-moss', depth: [150, 170] } },
   };
 }
 

@@ -301,7 +301,9 @@ export type PlaceRule =
   /** `gapPx` (the designer's pixel bands, 11-06: a double's TEACH 195-205, its TEST 205-230): the gap laid in this band exactly, in place of
    *  `share`, never scaled by the roll's tempo or the jump's reach; a band past the reach fails the section by name */
   /** `hurt` (a jump, double or pit place): the gap is a HOLLOW with the world's hurt floor under it (WorldManifest.hurtFloor), no steps out */
-  | { kind: 'jump' | 'double'; after: string; dy?: Range; share?: Range; gapPx?: [number, number]; water?: boolean; soft?: boolean; hurt?: boolean; floor?: string }
+  /** `dyPx` (R-165.612, gapPx's twin; a down tower's declared drops and puff shelves): the drop (+) or rise (-) laid in this pixel band
+   *  exactly, in place of `dy` (never both), never scaled by the roll's tempo; a band past the rise's cap fails the section by name */
+  | { kind: 'jump' | 'double'; after: string; dy?: Range; dyPx?: [number, number]; share?: Range; gapPx?: [number, number]; water?: boolean; soft?: boolean; hurt?: boolean; floor?: string }
   | { kind: 'pit'; after: string; jump: 'jump' | 'double' | 'glide'; share?: Range; gapPx?: [number, number]; water?: boolean; soft?: boolean; hurt?: boolean }
   | { kind: 'on'; on: string; at: Range; h: Range }
   | { kind: 'over'; on: string; at: Range; dy: Range }

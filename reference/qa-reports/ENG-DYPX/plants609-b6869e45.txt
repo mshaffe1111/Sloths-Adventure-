@@ -1,0 +1,6 @@
+CAUGHT the old line back (only a put-back reads soft; a dip reads hurt) # fail 2
+CAUGHT a heart (a thorn bed) read as soft # fail 3
+CAUGHT a floor read as hurt # fail 4
+CAUGHT a climb-out read as hurt # fail 1
+CAUGHT a hurt floor typed as a plain dip (dropsOf ignores pit 'hurt': World 1's hollows, World 3's beds) # fail 2
+CAUGHT 5 of 5

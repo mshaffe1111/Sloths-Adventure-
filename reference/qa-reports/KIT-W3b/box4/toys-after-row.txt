@@ -1,0 +1,572 @@
+TAP version 13
+# Subtest: the dark's toy row rolls what 3-1's draft rolls on the landing base (rolls 1-6, both settings): the moved tests' pins hold
+ok 1 - the dark's toy row rolls what 3-1's draft rolls on the landing base (rolls 1-6, both settings): the moved tests' pins hold
+  ---
+  duration_ms: 81469.80709
+  type: 'test'
+  ...
+# Subtest: the spore span flips with its section: on a leftward storey the cloud still covers its patch (planted RED: patch 956, cloud 356-656)
+ok 2 - the spore span flips with its section: on a leftward storey the cloud still covers its patch (planted RED: patch 956, cloud 356-656)
+  ---
+  duration_ms: 10849.274803
+  type: 'test'
+  ...
+# Subtest: RING TO CALL: the adult rings the stone as the patch puffs, the ocelot is chased off, he passes unhurt; PLANT skill off -> no ring, no clear
+not ok 3 - RING TO CALL: the adult rings the stone as the patch puffs, the ocelot is chased off, he passes unhurt; PLANT skill off -> no ring, no clear
+  ---
+  duration_ms: 5392.997737
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:90:1'
+  failureType: 'testCodeFailure'
+  error: "no roll of 3-2's draft (seeds 1-20) lays the call toy"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    built (/home/user/Sloths-Adventure-/src/game/gen2/lureHarness.ts:78:19)
+    callRun (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:54:29)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:91:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: RING TO CALL, every tier on Normal (the kid's thumb never lets go: he rings on the move, then backs off); PLANT skill off -> none clears
+not ok 4 - RING TO CALL, every tier on Normal (the kid's thumb never lets go: he rings on the move, then backs off); PLANT skill off -> none clears
+  ---
+  duration_ms: 0.226517
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:104:1'
+  failureType: 'testCodeFailure'
+  error: "no roll of 3-2's draft (seeds 1-20) lays the call toy"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    built (/home/user/Sloths-Adventure-/src/game/gen2/lureHarness.ts:78:19)
+    callRun (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:54:29)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:91:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: RING TO CALL, every tier on Easy (the toy read off the Easy build): each RINGS and passes the call unhurt with its ocelot cleared first (a clear by luck, his own hop calling it, is a red: level.md row 6, the lesson is used); PLANT skill off -> none rings
+not ok 5 - RING TO CALL, every tier on Easy (the toy read off the Easy build): each RINGS and passes the call unhurt with its ocelot cleared first (a clear by luck, his own hop calling it, is a red: level.md row 6, the lesson is used); PLANT skill off -> none rings
+  ---
+  duration_ms: 0.131769
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:118:1'
+  failureType: 'testCodeFailure'
+  error: "no roll of 3-2's draft (seeds 1-20) lays the call toy"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    built (/home/user/Sloths-Adventure-/src/game/gen2/lureHarness.ts:78:19)
+    callRun (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:54:29)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:91:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: BAIT AND CLIMB, every tier on Normal: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear than skill on
+not ok 6 - BAIT AND CLIMB, every tier on Normal: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear than skill on
+  ---
+  duration_ms: 4700.541278
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:171:3'
+  failureType: 'testCodeFailure'
+  error: "no roll of 3-2's draft (seeds 1-20) lays the bait toy"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    baitBuilt (/home/user/Sloths-Adventure-/src/game/gen2/lureHarness.ts:130:23)
+    baitRun (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:140:29)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:172:40)
+    Array.map (<anonymous>)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:172:20)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: BAIT AND CLIMB, every tier on Easy: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear than skill on
+not ok 7 - BAIT AND CLIMB, every tier on Easy: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear than skill on
+  ---
+  duration_ms: 0.086999
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:171:3'
+  failureType: 'testCodeFailure'
+  error: "no roll of 3-2's draft (seeds 1-20) lays the bait toy"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    baitBuilt (/home/user/Sloths-Adventure-/src/game/gen2/lureHarness.ts:130:23)
+    baitRun (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:140:29)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:172:40)
+    Array.map (<anonymous>)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:172:20)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: the kit: every World 3 art row it names is in the World 3 inventory, in game, usable and in scale with Pokey (R-165.107)
+ok 8 - the kit: every World 3 art row it names is in the World 3 inventory, in game, usable and in scale with Pokey (R-165.107)
+  ---
+  duration_ms: 12.859843
+  type: 'test'
+  ...
+# Subtest: the cast rows: World 3's ocelot and jaguar, each a creature kit animal (predators/world3.ts) with Worlds 6-8's body
+ok 9 - the cast rows: World 3's ocelot and jaguar, each a creature kit animal (predators/world3.ts) with Worlds 6-8's body
+  ---
+  duration_ms: 1.366783
+  type: 'test'
+  ...
+# Subtest: the draft row: 3-1 drafted on World 3's kit going down; no game path reads it (not listed, the live 3-1 is the old section maker)
+ok 10 - the draft row: 3-1 drafted on World 3's kit going down; no game path reads it (not listed, the live 3-1 is the old section maker)
+  ---
+  duration_ms: 1.431546
+  type: 'test'
+  ...
+# Subtest: the way DOWN: readied, the game builds 3-1 on gen2 storey under storey, the shrine on the grotto floor far below the start
+ok 11 - the way DOWN: readied, the game builds 3-1 on gen2 storey under storey, the shrine on the grotto floor far below the start
+  ---
+  duration_ms: 48372.757002
+  type: 'test'
+  ...
+# Subtest: every roll of the draft is clean on both settings (gen2 verdicts and levelCheck), two minutes or more for a quick player
+ok 12 - every roll of the draft is clean on both settings (gen2 verdicts and levelCheck), two minutes or more for a quick player
+  ---
+  duration_ms: 35722.25456
+  type: 'test'
+  ...
+# Subtest: the last flag is within 2000 px of way of the shrine, the floor's walk to it measured (tower.ts routeAt, down) and a spot
+ok 13 - the last flag is within 2000 px of way of the shrine, the floor's walk to it measured (tower.ts routeAt, down) and a spot
+  ---
+  duration_ms: 105913.370226
+  type: 'test'
+  ...
+# Subtest: head room on the way down: no piece of 24 raw rolls has wood across it less than his body over it, none refused for a blind drop (ENG-DOWNBOT)
+ok 14 - head room on the way down: no piece of 24 raw rolls has wood across it less than his body over it, none refused for a blind drop (ENG-DOWNBOT)
+  ---
+  duration_ms: 349.276925
+  type: 'test'
+  ...
+# Subtest: a catch crosses a vine: going down no wood lies across a climb vine; the vine stops ON the catch, whose ends hand him on within TOWER.see (the lead's ruling (b), ENG-DOWNBOT)
+ok 15 - a catch crosses a vine: going down no wood lies across a climb vine; the vine stops ON the catch, whose ends hand him on within TOWER.see (the lead's ruling (b), ENG-DOWNBOT)
+  ---
+  duration_ms: 3.240107
+  type: 'test'
+  ...
+# Subtest: a catch hands on to its storey: going down, a stopped vine's catch is never run on over ALL of its storey; off one of its ends he lands on that storey, so its leg is never skipped (the lead's ruling on LAY finding 2, ENG-DOWNBOT)
+ok 16 - a catch hands on to its storey: going down, a stopped vine's catch is never run on over ALL of its storey; off one of its ends he lands on that storey, so its leg is never skipped (the lead's ruling on LAY finding 2, ENG-DOWNBOT)
+  ---
+  duration_ms: 6.049742
+  type: 'test'
+  ...
+# Subtest: every piece of the draft is drawn by World 3's painted kit (terrain.ts footingsFor, world 3), none by World 1's cut art
+ok 17 - every piece of the draft is drawn by World 3's painted kit (terrain.ts footingsFor, world 3), none by World 1's cut art
+  ---
+  duration_ms: 40.136082
+  type: 'test'
+  ...
+# 3-3 dialled nodes short of their dial (the kit lane's, R-165.593): seed 1 normal: Xl1&>:&ocelot*2: laid 1; seed 2 normal: Xl1&>:&ocelot*2: laid 1; seed 3 normal: Xl1&>:&ocelot*2: laid 1
+# Subtest: World 3's level bricks are in its level stages' pools only (feel), so the towers' rolls (3-1, 3-4, 3-5) never move
+ok 18 - World 3's level bricks are in its level stages' pools only (feel), so the towers' rolls (3-1, 3-4, 3-5) never move
+  ---
+  duration_ms: 1.887715
+  type: 'test'
+  ...
+# Subtest: 3-2's C beat ('Cg1&>:&ocelot*2'): laid from World 3's ocelot ground, both ocelots on its own sockets, on every roll (planted reds)
+ok 19 - 3-2's C beat ('Cg1&>:&ocelot*2'): laid from World 3's ocelot ground, both ocelots on its own sockets, on every roll (planted reds)
+  ---
+  duration_ms: 11505.171969
+  type: 'test'
+  ...
+# Subtest: 3-2's climb beat P(c) ('Pc1&<:&ocelot*1'): laid from World 3's climb out, its ocelot on the brick's OWN foot socket, on every roll (planted red)
+ok 20 - 3-2's climb beat P(c) ('Pc1&<:&ocelot*1'): laid from World 3's climb out, its ocelot on the brick's OWN foot socket, on every roll (planted red)
+  ---
+  duration_ms: 5505.744923
+  type: 'test'
+  ...
+# Subtest: 3-2's dark climb X(c) ('Xc1&<:\#dark:&ocelot*1'): laid from the climb out IN THE DARK, the dark zone over its span, its ocelot on the foot socket (planted reds)
+ok 21 - 3-2's dark climb X(c) ('Xc1&<:\#dark:&ocelot*1'): laid from the climb out IN THE DARK, the dark zone over its span, its ocelot on the foot socket (planted reds)
+  ---
+  duration_ms: 4317.947973
+  type: 'test'
+  ...
+# Subtest: 3-2's dark C beat ('Cg1&>:\#dark:&ocelot*2'): laid from the ocelot's ground in the dark, both ocelots on its sockets on Normal (planted red: no dark ends)
+ok 22 - 3-2's dark C beat ('Cg1&>:\#dark:&ocelot*2'): laid from the ocelot's ground in the dark, both ocelots on its sockets on Normal (planted red: no dark ends)
+  ---
+  duration_ms: 1912.904192
+  type: 'test'
+  ...
+# Subtest: the purge's exact count (the lead's ruling, ENG-LURE-c): every animal 3-3 stands == its lay count (18 Normal, 12 Easy), 3 seeds x both settings; the top-up spends exactly what the dialled nodes left, never in a dialled node (planted RED before the fix: 17-19 on Normal)
+ok 23 - the purge's exact count (the lead's ruling, ENG-LURE-c): every animal 3-3 stands == its lay count (18 Normal, 12 Easy), 3 seeds x both settings; the top-up spends exactly what the dialled nodes left, never in a dialled node (planted RED before the fix: 17-19 on Normal)
+  ---
+  duration_ms: 54399.66289
+  type: 'test'
+  ...
+# Subtest: R-165.527: a purge's top-up never lays a node past the threat count its code names; an undialled node still takes the top-up (planted RED before the fix: seed 1 Normal laid 5 top-up animals in dialled nodes)
+ok 24 - R-165.527: a purge's top-up never lays a node past the threat count its code names; an undialled node still takes the top-up (planted RED before the fix: seed 1 Normal laid 5 top-up animals in dialled nodes)
+  ---
+  duration_ms: 51177.861865
+  type: 'test'
+  ...
+# Subtest: the toy: World 3's own stone and patch rows laid by gen2; the ocelot fears the spore and answers the lure in World 3
+not ok 25 - the toy: World 3's own stone and patch rows laid by gen2; the ocelot fears the spore and answers the lure in World 3
+  ---
+  duration_ms: 4597.425701
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Lure.test.ts:87:1'
+  failureType: 'testCodeFailure'
+  error: "no roll of 3-2's draft (seeds 1-20) lays the call toy"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    built (/home/user/Sloths-Adventure-/src/game/gen2/lureHarness.ts:78:19)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Lure.test.ts:88:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: THE CALL's verdict on the toy's real roll (lureLay.ts callFaults): fair as laid; the stone moved 700 px off -> named (planted red)
+not ok 26 - THE CALL's verdict on the toy's real roll (lureLay.ts callFaults): fair as laid; the stone moved 700 px off -> named (planted red)
+  ---
+  duration_ms: 0.146111
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Lure.test.ts:97:1'
+  failureType: 'testCodeFailure'
+  error: "no roll of 3-2's draft (seeds 1-20) lays the call toy"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    built (/home/user/Sloths-Adventure-/src/game/gen2/lureHarness.ts:78:19)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Lure.test.ts:88:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: in play: rung, cleared: called onto the patch with no cloud, it looks, and on the cloud (out 0.3 s) it yawns home
+not ok 27 - in play: rung, cleared: called onto the patch with no cloud, it looks, and on the cloud (out 0.3 s) it yawns home
+  ---
+  duration_ms: 0.256086
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Lure.test.ts:105:1'
+  failureType: 'testCodeFailure'
+  error: "no roll of 3-2's draft (seeds 1-20) lays the call toy"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    built (/home/user/Sloths-Adventure-/src/game/gen2/lureHarness.ts:78:19)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Lure.test.ts:88:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: planted: the clock gate off -> it is taken the moment it reaches the patch, with no cloud
+not ok 28 - planted: the clock gate off -> it is taken the moment it reaches the patch, with no cloud
+  ---
+  duration_ms: 0.114256
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Lure.test.ts:116:1'
+  failureType: 'testCodeFailure'
+  error: "no roll of 3-2's draft (seeds 1-20) lays the call toy"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    built (/home/user/Sloths-Adventure-/src/game/gen2/lureHarness.ts:78:19)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Lure.test.ts:88:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: planted: the stone silent -> it never comes, and is never taken
+not ok 29 - planted: the stone silent -> it never comes, and is never taken
+  ---
+  duration_ms: 0.081515
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Lure.test.ts:122:1'
+  failureType: 'testCodeFailure'
+  error: "no roll of 3-2's draft (seeds 1-20) lays the call toy"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    built (/home/user/Sloths-Adventure-/src/game/gen2/lureHarness.ts:78:19)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Lure.test.ts:88:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: one ring per call: rung again while its call is out the stone hums and makes no sound; back on its round, it rings again
+not ok 30 - one ring per call: rung again while its call is out the stone hums and makes no sound; back on its round, it rings again
+  ---
+  duration_ms: 0.112488
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Lure.test.ts:128:1'
+  failureType: 'testCodeFailure'
+  error: "no roll of 3-2's draft (seeds 1-20) lays the call toy"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    built (/home/user/Sloths-Adventure-/src/game/gen2/lureHarness.ts:78:19)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Lure.test.ts:88:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: the rows: 3-1's draft (down) and 3-2's (along) on World 3's own kit; the toy section laid by gen2 (stone in the cast, World 3's ocelot on its floor; moss quiet)
+not ok 31 - the rows: 3-1's draft (down) and 3-2's (along) on World 3's own kit; the toy section laid by gen2 (stone in the cast, World 3's ocelot on its floor; moss quiet)
+  ---
+  duration_ms: 8028.641381
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:201:1'
+  failureType: 'testCodeFailure'
+  error: "no roll of 3-2's draft lays the call toy"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    built (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:160:9)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:205:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: in play: a punch on the stone rings it; World 3's ocelot comes to look, under the stone; the punch makes ONLY the stone's sound
+not ok 32 - in play: a punch on the stone rings it; World 3's ocelot comes to look, under the stone; the punch makes ONLY the stone's sound
+  ---
+  duration_ms: 7111.370476
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:240:1'
+  failureType: 'testCodeFailure'
+  error: "no roll of 3-2's draft lays the call toy"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    built (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:160:9)
+    inPlay (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:166:29)
+    ring (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:218:10)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:241:13)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: planted: the stone's emitter off (a struck stone makes no noise) -> World 3's ocelot never comes
+not ok 33 - planted: the stone's emitter off (a struck stone makes no noise) -> World 3's ocelot never comes
+  ---
+  duration_ms: 6499.04864
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:249:1'
+  failureType: 'testCodeFailure'
+  error: "no roll of 3-2's draft lays the call toy"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    built (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:160:9)
+    inPlay (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:166:29)
+    ring (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:218:10)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:250:13)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: in play: his punch wakes World 3's ocelot asleep within 240 px; one 300 px off sleeps on
+not ok 34 - in play: his punch wakes World 3's ocelot asleep within 240 px; one 300 px off sleeps on
+  ---
+  duration_ms: 6607.618841
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:273:1'
+  failureType: 'testCodeFailure'
+  error: "no roll of 3-2's draft lays the punch toy"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    built (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:160:9)
+    inPlay (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:166:29)
+    punchBy (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:258:10)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:274:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: planted: his punch off the channel (the seam drops it) -> the sleeper 200 px off sleeps on
+not ok 35 - planted: his punch off the channel (the seam drops it) -> the sleeper 200 px off sleeps on
+  ---
+  duration_ms: 7042.343657
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:283:1'
+  failureType: 'testCodeFailure'
+  error: "no roll of 3-2's draft lays the punch toy"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    built (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:160:9)
+    inPlay (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:166:29)
+    punchBy (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:258:10)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:284:13)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: in play: a 400 px drop onto moss wakes nothing; onto stone it wakes World 3's sleeping ocelot 300 px off
+not ok 36 - in play: a 400 px drop onto moss wakes nothing; onto stone it wakes World 3's sleeping ocelot 300 px off
+  ---
+  duration_ms: 6899.442685
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:321:1'
+  failureType: 'testCodeFailure'
+  error: "no roll of 3-2's draft lays the moss toy"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    built (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:160:9)
+    inPlay (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:166:29)
+    dropOnto (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:294:10)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:322:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: planted: the ground's quiet ignored (the cast hears every landing as on stone) -> the sleeper by the moss wakes
+not ok 37 - planted: the ground's quiet ignored (the cast hears every landing as on stone) -> the sleeper by the moss wakes
+  ---
+  duration_ms: 6925.816345
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:335:1'
+  failureType: 'testCodeFailure'
+  error: "no roll of 3-2's draft lays the moss toy"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    built (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:160:9)
+    inPlay (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:166:29)
+    dropOnto (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:294:10)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:336:13)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ENG-DROP: the drop toy is laid on 3-2's run past the corridor, in view (the camera's own look finds its landing; nothing across its fall)
+not ok 38 - ENG-DROP: the drop toy is laid on 3-2's run past the corridor, in view (the camera's own look finds its landing; nothing across its fall)
+  ---
+  duration_ms: 2.185676
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:360:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'w3-32' !== 'w3'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'w3'
+  actual: 'w3-32'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:362:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: PLANTED: the corridor exemption removed (the toy's drop undeclared) -> no roll of 3-2 lays the drop toy
+ok 39 - PLANTED: the corridor exemption removed (the toy's drop undeclared) -> no roll of 3-2 lays the drop toy
+  ---
+  duration_ms: 6178.270404
+  type: 'test'
+  ...
+# undeclared: laid 0 of 40
+# Subtest: ENG-DROP: a declared drop is never laid in a tower (3-1's way down): no roll lays it
+ok 40 - ENG-DROP: a declared drop is never laid in a tower (3-1's way down): no roll lays it
+  ---
+  duration_ms: 115144.362723
+  type: 'test'
+  ...
+# tower: laid 0 of 40
+# Subtest: ENG-DROP: a designed drop not in view is refused BY NAME: wood across its fall; a fall past the view (dropSeen)
+not ok 41 - ENG-DROP: a designed drop not in view is refused BY NAME: wood across its fall; a fall past the view (dropSeen)
+  ---
+  duration_ms: 7696.01803
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:384:1'
+  failureType: 'testCodeFailure'
+  error: "no roll of 3-2's draft lays the moss toy"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    built (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:160:9)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:385:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: PLANTED (ENG-DROP, the lead's A): a designed drop whose finished fall is not its declared depth is refused BY NAME (3-2: no laid toy falls past 400 +- 12)
+not ok 42 - PLANTED (ENG-DROP, the lead's A): a designed drop whose finished fall is not its declared depth is refused BY NAME (3-2: no laid toy falls past 400 +- 12)
+  ---
+  duration_ms: 16603.972854
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:417:1'
+  failureType: 'testCodeFailure'
+  error: 'the rolls that fell deeper are refused by name ("falls N px, not its declared 400")'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:421:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# 3-2 x both: laid 0 of 80; off its declared depth: []; refused by name: 0 []
+# Subtest: the root bricks: World 3's level stages only, content 'rope', a root over the brick's own floor, the ocelot sockets bounded
+ok 43 - the root bricks: World 3's level stages only, content 'rope', a root over the brick's own floor, the ocelot sockets bounded
+  ---
+  duration_ms: 0.78829
+  type: 'test'
+  ...
+# Subtest: laid on its toy row: the root over the floor, 190 up on Normal and 170 on Easy, an ocelot of the brick on that floor
+ok 44 - laid on its toy row: the root over the floor, 190 up on Normal and 170 on Easy, an ocelot of the brick on that floor
+  ---
+  duration_ms: 928.242267
+  type: 'test'
+  ...
+# Subtest: THE WATCH RULE on every root brick with an ocelot, 8 rolls x both settings; PLANT the patch bounds taken off -> red
+ok 45 - THE WATCH RULE on every root brick with an ocelot, 8 rolls x both settings; PLANT the patch bounds taken off -> red
+  ---
+  duration_ms: 6781.762748
+  type: 'test'
+  ...
+1..45
+# tests 45
+# suites 0
+# pass 24
+# fail 21
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 283890.193187
