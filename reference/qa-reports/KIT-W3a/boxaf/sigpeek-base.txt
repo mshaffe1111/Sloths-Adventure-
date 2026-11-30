@@ -1,0 +1,25 @@
+TAP version 13
+# SIG normal 1 plant=false: short 5; laid 14: w3-31-sig-pool-drop,w3-31-sig-puff-drop,w3-31-sig-curtain-drop,w3-31-sig-thorn-drop,w3-31-sig-fungus-steps,w3-31-sig-root-gap,w3-31-sig-spray-drop,w3-31-sig-lip-fall,w3-31-sig-ledge-leap,w3-31-shaft-drops,w3-drops,w3-cap-down,w3-drops,w3-cap-down
+# SIG normal 1 plant=true: short 6; laid 13: w3-31-sig-fungus-steps,w3-31-sig-curtain-drop,w3-31-sig-pool-drop,w3-31-sig-root-gap,w3-31-sig-spray-drop,w3-31-sig-lip-fall,w3-31-sig-ledge-leap,w3-31-shaft-drops,w3-drops,w3-cap-down,w3-drops,w3-cap-down,w3-drops
+# SIG easy 1 plant=false: short 10; laid 14: w3-31-sig-pool-drop,w3-31-sig-puff-drop,w3-31-sig-curtain-drop,w3-31-sig-thorn-drop,w3-31-sig-fungus-steps,w3-31-sig-root-gap,w3-31-sig-spray-drop,w3-31-sig-lip-fall,w3-31-sig-ledge-leap,w3-31-shaft-drops,w3-drops,w3-cap-down,w3-drops,w3-cap-down
+# SIG easy 1 plant=true: short 12; laid 13: w3-31-sig-fungus-steps,w3-31-sig-curtain-drop,w3-31-sig-pool-drop,w3-31-sig-root-gap,w3-31-sig-spray-drop,w3-31-sig-lip-fall,w3-31-sig-ledge-leap,w3-31-shaft-drops,w3-drops,w3-cap-down,w3-drops,w3-cap-down,w3-drops
+# SIG normal 2 plant=false: short 4; laid 13: w3-31-sig-root-gap,w3-31-sig-lip-fall,w3-31-sig-spray-drop,w3-31-sig-fungus-steps,w3-31-sig-pool-drop,w3-31-sig-ledge-leap,w3-31-sig-curtain-drop,w3-31-sig-puff-drop,w3-31-sig-thorn-drop,w3-31-shaft-drops,w3-cap-steps,w3-shelf-hops,w3-cap-down
+# SIG normal 2 plant=true: short 6; laid 13: w3-31-sig-spray-drop,w3-31-sig-lip-fall,w3-31-sig-root-gap,w3-31-sig-ledge-leap,w3-31-sig-fungus-steps,w3-31-sig-pool-drop,w3-31-sig-curtain-drop,w3-31-shaft-drops,w3-cap-steps,w3-shelf-hops,w3-cap-down,w3-cap-steps,w3-shelf-hops
+# SIG easy 2 plant=false: short 8; laid 13: w3-31-sig-root-gap,w3-31-sig-lip-fall,w3-31-sig-spray-drop,w3-31-sig-fungus-steps,w3-31-sig-pool-drop,w3-31-sig-ledge-leap,w3-31-sig-curtain-drop,w3-31-sig-puff-drop,w3-31-sig-thorn-drop,w3-31-shaft-drops,w3-cap-steps,w3-shelf-hops,w3-cap-down
+# SIG easy 2 plant=true: short 12; laid 13: w3-31-sig-spray-drop,w3-31-sig-lip-fall,w3-31-sig-root-gap,w3-31-sig-ledge-leap,w3-31-sig-fungus-steps,w3-31-sig-pool-drop,w3-31-sig-curtain-drop,w3-31-shaft-drops,w3-cap-steps,w3-shelf-hops,w3-cap-down,w3-cap-steps,w3-shelf-hops
+# Subtest: /tmp/claude-0/-home-user-Sloths-Adventure-/c1bff60d-b71c-5f94-9cb4-fcf75559a088/scratchpad/sigpeek-base.test.mts
+ok 1 - /tmp/claude-0/-home-user-Sloths-Adventure-/c1bff60d-b71c-5f94-9cb4-fcf75559a088/scratchpad/sigpeek-base.test.mts
+  ---
+  duration_ms: 367832.174022
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 367839.836781
+EXIT 0

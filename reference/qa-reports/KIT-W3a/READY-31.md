@@ -1,5 +1,14 @@
 # READY-31: 3-1's entry gate (two-hour-level.md §3, R1-R7). KIT-W3a box y; written on t-kit-w3a (4db97ab4b = the merges of t-kit-w3a-sig2 84d005d2f and t-eng-w3 c020ffa31 BY HASH; the dyPx pass ff839793e on top)
 
+## BOX af (12:17 PM Mon 11-30 ET): lane head a406a4462 + test pins; 3-1 is NOT READY
+| R | State | Proof or what is missing (owner) |
+|---|---|---|
+| R1 | MET (unchanged since box ae) | 3-1's data not moved on the lane head; the windowed first reading broke it (11/16, side branch 09c9619be, boxaf/r1n-windows-SIDE.txt). |
+| R1-design | OPEN | beat 5 > beat 2: the lead's ruling (b) (three roots / long curtain at beat 5) NOT STARTED: a third root laid on runs ~1126 px, past the 1026 px tower bar. |
+| R2 | PART | no LANDED hash reached box af (the sky ENG-W3LOOK-c: not landed here). |
+| R3 | MET on a406a4462 (box ae) | not re-run: the lay did not move. |
+| R6 | PART | w3Noise 14/14 (pin fixed, inherited); w3Sig31t re-proven by property (inherited); w3Sig31v 4/4; w3ThornGaps31 at the line; w3Thorns, w3Tower NOT RUN. ENGINE-WORTHY: the tower lays a must-take walk-off over a later section's hurt floor (REPORT trace). |
+
 ## BOX ae (11:42 AM Mon 11-30 ET): t-kit-w3a 28cebd143 (beat 2 laid by the third ruling); 3-1 is NOT READY
 | R | State | Proof or what is missing (owner) |
 |---|---|---|

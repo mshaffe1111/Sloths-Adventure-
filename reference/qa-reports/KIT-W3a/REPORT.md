@@ -1,5 +1,35 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box af, KIT-W3a-af; written 12:17 PM Mon 11-30 ET by `date`, at the line)
+Lane head: t-kit-w3a = a406a4462 + this commit (TEST PINS + proofs only; 3-1's data UNCHANGED, R1 16/16 as box ae). Side: t-kit-w3a-af-beat5 09c9619be.
+STEP 2 (first reading, beat 2 one root / beat 5 two roots, windowed copies [0,0.22]/[0.22,1] in kitLib31): w3Descent31 extended, PLANT on
+ a406a4462 '# tests 1 # pass 0 # fail 1'; BUT 'R1n COUNTS: 16 rolls on the real row: 11 clean, 0 refused on FLAGS ONLY, 4 refused on
+ something else, 1 threw' (boxaf/r1n-windows-SIDE.txt). PARKED on the side branch (the lead's word: the engine's reproduction case).
+ TRACE (ENGINE-WORTHY, R-number the lead's): n1/e1 verdicts.ts:199 drop.hurt-must-take: hurt floor x 400..490 under the walk-off at x 485
+ off y 2258; n5: x 483..576 under x 570 off y 2237, and on Easy tower.ts:1441 (UNMENDABLE, :382) a blind drop off x 786-1034 y 2364, 509 px
+ (e5 THREW the same); the walk-offs are judged by tower.ts:297 towerDescents and placed by pipeline.ts:2314 towerJoin (storey joins, no
+ look at a later section's hurt floor). e8 is NOT the tower: '3-1.teach.drop' said 1047 px before its socket, past TIP_NEAR 1026 (rule 6).
+THE LEAD'S RULING (b), NOT STARTED (line reached): keep beat 2 = w3-two-roots (a406a4462); beat 5 a BIGGER descent in 3-1's own data,
+ three roots or a long root curtain, > beat 2 in roots AND drop on every roll. FIT FIRST: the tower bar is floor(0.9*(1280-140)) = 1026 px
+ (W3_TOWER_WIDEST, tower.ts:40-41); w3-two-roots builds ~826 px wide (x0 24..x1 850, seed 1), so a third root laid the same way (walk on,
+ +280-300) is ~1126 px: PAST the bar. The three-root brick must switch back (the third shelf under the first) or narrow its shelves; then
+ window it [0.22,1] with two-roots and root-down [0,0.22], extend w3Descent31 (side branch has the extension: beat 2 check -> '<' beat 5),
+ plant on a406a4462, R1 (16) + w3Teach31. If the tower trips again: park, same way.
+STEP 3 DONE: w3Noise.test.ts:221 INHERITED (alone on 4d649195f '# tests 14 # pass 13 # fail 1', expected 'w3' actual 'w3-31', boxaf/
+ w3Noise-alone-on-4d649195f.txt): the stale pin of box n's ruling (1), c9df31ba7, moved to 'w3-31' (intent unchanged): on the lane head
+ '# tests 14 # pass 14 # fail 0'. w3Sig31t.test.ts:133 INHERITED (alone on 4d649195f '# tests 5 # pass 4 # fail 1'): TRACED (boxaf/
+ sigpeek-base.txt): seed 1 normal, a freed signature slot was loosely filled by w3-drops (another job's brick), so 'short' rose 5 -> 6 while
+ the signature's own bricks fell 9 -> 7; n2 4->6, e1 10->12, e2 8->12 held. RE-PROVEN BY PROPERTY (not loosened): own bricks fall by >= 2 AND
+ slots not its own (short + loose fills) rise by >= 2. Runs at the line: see the commit/-late.
+STEP 4: w3Sig31v '# tests 4 # pass 4 # fail 0' (lane head src). w3ThornGaps31 RUNNING at the line (-late). w3Thorns, w3Tower NOT RUN.
+STEP 5: no LANDED hash and no ENG-W3LOOK-c sky reached this box.
+GATES: tsc 0; generality PASS; knowncheck 0 (boxaf/).
+POLISH CHECK: no stills (rule 29: bots red, R-165.637; 3-1's lay unchanged on the lane head).
+LEARNED: (1) A brick that shortens an early storey moves every later storey: a beat change is proven by R1's verdicts, not only its
+ own test (11/16 here). (2) Size a new tower brick against the bar (1026 px) BEFORE laying it. (3) A 'short' count misses loosely filled
+ slots; count what the slot holds.
+LESSONS APPLIED: D151 (plant by property), D153 (counts lines), D168, law 22 (no code-around: parked), rule 26 (ENGINE-WORTHY).
+
 ## EXACT NEXT STEP (box ae, KIT-W3a-ae; written 11:42 AM Mon 11-30 ET by `date`, at the line)
 Heads: t-kit-w3a 28cebd143 (beat 2) + this note's commit (docs/proofs only). Base 4d649195f.
 STEP 1 DONE: dark.test whole on 4d649195f (= 55eacd2cc's src; it was NOT on -late) '# tests 25 # pass 25 # fail 0' (boxae/dark-4d649195f.txt).

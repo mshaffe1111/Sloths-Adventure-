@@ -218,7 +218,10 @@ function inPlay<T>(row: Row, f: (q: Played) => T, plant?: (c: CastPlay) => void)
 }
 
 test('the rows: 3-1\'s draft (down) and 3-2\'s (along) on World 3\'s own kit; the toy section laid by gen2 (stone in the cast, World 3\'s ocelot on its floor; moss quiet)', () => {
-  assert.equal(draftRow(DRAFT)?.kit, 'w3');
+  // (3-1's row carries its own kit, World 3's with 3-1's graph over it (w3.ts kitLib31), since KIT-W3a box n, the lead's ruling (1),
+  //  c9df31ba7; this pin still said 'w3' and was red from that commit on (KIT-W3a box af, run alone on 4d649195f); w3.test:95 and
+  //  w3Row31.test hold the same)
+  assert.equal(draftRow(DRAFT)?.kit, 'w3-31');
   assert.equal(cfg.travel, 'down', 'readied: the draft travels down');
   assert.equal(castDef('ocelot', 3)?.hears, OCELOT.hears, 'the registry hands World 3 its own ocelot, which hears');
   const call = built('call').st;
