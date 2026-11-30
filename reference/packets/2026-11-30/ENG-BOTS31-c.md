@@ -14,6 +14,12 @@ reference/qa-reports/R-165.59/BOTS.md (the tier calibration: child, middle and e
 reference/methods/gates.md (last sections), the row R-165.643 in reference/ROADMAP.md, then TAIL-31-e's REPORT on origin/t-tail-31e
 1ba245d2d (§2 the stall spots, §3 the fixes and toys, §4 its castBots table, late), ENG-BOTS31-b's REPORT on origin/t-eng-bots31 a605804ff,
 and t-eng-bots31-late (a-'s late counts on cef58fe2e) + t-eng-bots31-b-late 80117ff8a.
+ADDED (TAIL-31-e's late table, t-tail-31e 89bb0e09e, rows castbots-3-1-a406a4462.jsonl): on 3-1's CURRENT head (a406a4462 + a605804ff)
+vs b64e88040: child N 7 -> 4/40, child E 12 -> 12, middle N 8 -> 7, middle E 8 -> 9, expert N 4 -> 6; LIVES on Normal ROSE 8 -> 31 (all
+booked 'pit'): child seeds {1,2,17,25,35}, middle {2,11,25,27,32,38}, expert {1,4,5,9,12,15,17,20,24,25,26,27,34}. Only 6 are traced (all
+the s5 thorn bed, cause L). FIRST STEP after the checkout: trace the other 25 by section and piece (castBots rows drop y and section,
+castBots.ts:65: add them to the rows first, test + plant). Any life that is NOT the bot (a lay a person could not read) goes to '@parent' at
+once as a level defect with its still; the kit fixes it, not you.
 STEPS (test first each: the toy RED on the current bot, then the fix, then GREEN):
 1. git checkout -B t-eng-bots31 origin/t-eng-bots31 (must be a605804ff). npm install --legacy-peer-deps.
 2. L, the lives (firsttimer.ts downEnd/endOf :1929-1975): an end whose step-off lands on a hurt piece (pit 'hurt') or into a gap is not
