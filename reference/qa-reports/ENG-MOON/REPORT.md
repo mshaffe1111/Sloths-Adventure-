@@ -13,6 +13,10 @@
    (c) bandCovers allocates nothing now (litRing reads it every frame; PERFORMANCE-RULES §3.1): it was bandAt's legs array + result
    object per call. Same arithmetic as bandAt; moon.test 'bandCovers agrees with bandAt' over >100k points (swing, offset swing, slide 0,
    rise, rest+offset rise); planted: a fast path drifting 1 px, RED 0/1, then green. moon.test + litSeen 16/16.
+   (d) coveragecheck FAIL (a) 'zone:moon: in the code, no entry in reference/design/meter-coverage.json' on 1873d49ee (the WIP's
+   boxes never ran the CI line; the base has no moon zone, so it was ours): the entry zone:moon = bot firsttimer.ts
+   FirstTimerRun.moonWait, channel null (as every zone row; 3-4 is not built), METER-COVERAGE §2 row 52. PASS: 15 built stages, 5 known
+   gaps. Frozen head b3c361eee.
    3-4's codes (AUDIT-W3 codes-trim.txt:4) place no predator, so this is the shared rule only; 3-4's moon is NOT in a dark zone (no #dark
    on its pieces): its beam needs its own glow in the draw (below), the dark lights loop will not show it.
 3. THE DRAW (box 2's item 3, NOT started: cut from box c to keep every gate inside the box; law 'cut scope, never a check'):
@@ -20,7 +24,42 @@
    else a NAMED code stand-in; the droop a named tilt+dim of moonOpen), the shaft as a NAMED cached-gradient stand-in from moon.mouth to
    the band; a closed flower draws as the bud, not nothing (grep 'broken' in the engine draw). Then stills upright and sideways
    (tools/art/kitaudit/shoot.mjs), drawcheck + paintcheck re-run, and what ART-W3 paints (box 2's list).
-4. Gates of box c's frozen head: in the lead message (every totals line); a red only on this head holds the landing.
+   SCOUTED in box c (read only, head unchanged): TODAY a closed flower draws NOTHING (terrain.ts:1349 skips `p.broken`; stepMoon,
+   engine.ts:9235, sets broken while closed) and an open one draws as a plain painted stone step: the bud has to be its own pass for
+   `p.moonflower` before that skip. The painted moonBud / moonOpen (meecaNightData.ts:43-44, drawn at puzzlePlay.ts:2658-2661) are
+   DRESSING with no walk line: reference/art/NEEDS-W2W3.md:52 lists the moonflower STEP (bud / open cup, walk top 120 px / drooping)
+   as a GAP. So the next box draws a NAMED code stand-in on the tread, and the painted step is the Hugging Face job at
+   NEEDS-W2W3.md:107 (the lead's call).
+4. Gates of box c's frozen head b3c361eee (68d3bf0d4 withdrawn: see (c); 1873d49ee: see (d)): the table below, filled as each finishes; a red only on this
+   head holds the landing.
+
+### Box c: gates of b3c361eee (CI=1 FORCE_COLOR=1, pipefail; base worktree 0060fbd26)
+GATES-TABLE
+
+### Box c: Polish check
+- Nothing drawn changed this box: litRing feeds h.lit (who sees him), and bandCovers is the same answer with nothing allocated. No still
+  was shot. NAMED plainly: on the current head a closed moonflower draws NOTHING and an open one draws as plain stone (terrain.ts:1349).
+  3-4 is NOT ready for Matt's eyes until the draw (item 3) lands.
+
+### Box c: Learned (for the next builder)
+- Merging a 3-day-old WIP onto a moved line: the conflicts were all 'both sides added a field or a union arm at the same spot'. Keep both,
+  then tsc + generality + the WIP's own tests on the merge commit BEFORE any new work, so a red on the merge is never mixed with a new rule.
+- A new piece kind (a zone, a platform flag) needs its meter-coverage row the same commit: coveragecheck (seconds) belongs with tsc and
+  generality at every step boundary, not only in the final CI line. Box c paid one re-freeze for it.
+- Re-read a rule's callers for its frame cost: putting a helper into an every-frame path (litRing) can bring in an allocation the helper
+  never had to care about before. Ask 'who calls this every frame now?' before you freeze.
+
+### Box c: Method update
+- Gate runner: two queue scripts (suite shards; everything else incl. the lock as two runs and the 16 known files on head AND base),
+  each ONE tracked background task with a 2 h timeout, each gate appending '<name> exit <rc>: <totals>' to one summary file. The queues
+  can be stopped and re-run whole when the head moves (done once this box, cost about 2 minutes). Proposed for engine.md / gates.md.
+
+### Box c: lessons applied
+D15 (the fast bandCovers is judged against bandAt, and a planted drift proves that check can fail), D59 (the session stays up until
+its queued gates finish; any not run are named UNRUN), D92 (the moon tests ran on the merge commit before any new rule; the CI tool line
+runs on the frozen head), D153 (the lock as two runs with its counts line), D151 (no list rebuilt, nothing re-pinned), D168 (the
+whole suite plus the 16 known files on both trees), D170 (any moved shipped stage gets castBots), CI #93 (every claim with its counts
+line), D156 (generality with tsc at each step), D134 (pushed and ls-remote equal before each message).
 
 ## EXACT NEXT STEP (box 2 hand-over, written 10:29 AM ET Fri 11-27 by `date`, refreshed 10:32 AM ET; box 3 starts at step 3, the draw)
 1. Box 3: `git fetch origin t-eng-moon-wip t-eng-w3 && git checkout -B t-eng-moon-wip origin/t-eng-moon-wip`; `npm ci --legacy-peer-deps`

@@ -2,6 +2,22 @@
 
 Merged at INT-14 (11-20, t-int-14): §0zq-25d/§0zq-25c ENG-25c (2-5's snap rows level, the snapper's ground, the straddle), §0zq-NOISE ENG-NOISE (one noise channel), §0zq-PROWL ENG-PROWL (sight.up + the leap), §0zq-small3 ENG-SMALL3 (R-165.317/.319/.321), and PAINT-292 (World 1's painted planks and stones; no section here). Merged at INT-13 (11-19, t-int-13): §0ENG23 ENG-23 (followers, the heron reads the line) and §0zl-168 TIME-168 (timecheck), §0zm-25b ENG-25b (the snapper bot skill, the meter's snap channel) and §0zl-25 ENG-25 (2-5's snap stones and snapper rows), §0zn-26b ENG-26b and §0zm-26 ENG-26 (the water wheel), §0W2A ART-W2A (2-3's painted follow poses), §0zo ART-W2B (the wheel's painted draw), §0zo-285c/§0zo-285b/§0zo-285 ENG-285 (the judges and bots fly the engine's Pokey), §0zp-284 FIX-284/284b (2-2's big pads, the real tap hop), §0zp-24d BUILD-24d, §0zn-24c ENG-24c (the raft look, the glow) and §0zm-24 BUILD-24 (2-4) joined; rewritten at the INT-12 merge (11-18, t-int-12): four members wrote here the same day, so labels are suffixed where they met: §0zm-22p ART-22P (CI's seed-list matrix, R-165.278); §0zl-24 ENG-24 (a liana over a river; its REPORT cites it as §0zl); §0zm BUILD-19b, §0zn ENG-19c and §0zl BUILD-19 (t-build-19, the labels its REPORT cites). Before them FIX-22b (11-15): section 0zk.
 
+## 0zr-MOON. ENG-MOON-c (t-eng-moon from t-eng-moon-wip 50b19683c + t-eng-w3 0060fbd26, 11-30): the moon's lit read; the draw still open (R-165.503)
+- WHAT: the moonlight stair (moon.ts: the band on one clock, flowerClocks, moonFlowers, layMoon, oneBeam, moonVerdicts; engine.ts
+  moonSteps/stepMoon: a closed flower is `broken`, he falls through) and the bot's waitForLight (firsttimer.ts) now sit on t-eng-w3's
+  line (merge 19d46393a). 'lit = seen' (R-165.529, ONE field) reads the moon: zones.ts litRing(zones, x, feet, t, woke, SETTING) is
+  true while a moon zone's band on that setting covers his middle (moon.ts bandCovers, the same test that opens the flowers).
+  bandCovers allocates nothing (it was bandAt's array + object per call; litRing runs every frame).
+- PROOF: moon.test 'moonlight is lit = seen' (planted RED 0/1 first) and 'bandCovers agrees with bandAt' (>100k points; a planted 1 px
+  drift RED 0/1); moon.test + litSeen 16/16; moonBots 1/1 (the skill-off plant inside it). Frozen head b3c361eee; its gates: qa-reports/ENG-MOON/REPORT.md.
+- OPEN: THE DRAW (bud / open / droop; the shaft; the beam's own glow, because 3-4's moon is in no dark zone, so the dark lights loop
+  never shows it). The REPORT's EXACT NEXT STEP item 3 has the plan. KIT RULE M1 (swing storeys' stairs at opposite walls, >= 520 px
+  Normal / 720 Easy) is the KIT's job; moonVerdicts refuses a stacked swing by name.
+- TRAP: a new zone kind needs its reference/design/meter-coverage.json row (coveragecheck (a)); zone:moon's is row 52, bot moonWait.
+- TRAP: litRing's setting is required on purpose (a default would let Easy read Normal's band). A new caller passes the setting played.
+- TRAP: on 0060fbd26 these three files conflict with moon work: engine.ts (imports, the moonSteps field beside wokeAt), gen2/types.ts
+  (SectionZone), firsttimer.ts (SKILLS, the moonFl fields). Keep both sides.
+
 ## 0zr-DYPX. ENG-DYPX (t-eng-dypx from t-eng-w3 9c01b3cc, 11-28 evening): a drop in pixels, dyPx (R-165.612)
 - WHAT: a jump or double place may declare `dyPx: [min, max]` (types.ts PlaceRule): the drop (+) or rise (-) laid in that band exactly,
   from the one draw a dy band takes, NEVER scaled by the roll's tempo (pipeline.ts layLocal, the `dy *= T.rise` line now skips it).
