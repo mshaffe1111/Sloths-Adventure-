@@ -724,6 +724,18 @@ export const BRIEF_31: GraphBrief = { ends: 'quiet', trend: 'level', branching: 
  * dphase.txt; option A said it at beat 2 on 8/16 rolls, boxab/teachat-A.txt). w3Teach31.test holds where it is said (rule 6's distance)
  */
 const w3Ledge31: SectionTemplate = { ...w3Ledge, phases: w3Ledge.phases.filter((p) => p !== 'start'), sockets: [...w3Ledge.sockets, { id: 'tip-puff', role: 'tip', on: 'ledge', t: 0.5, allow: ['3-1.teach.puff'] }] };
+/**
+ * 3-1's two climb descents, introduce -> develop (the lead's ruling 11-30 on KIT-W3a box ae's finding, box af): ARC_31's beat 2 and
+ * beat 5 are both 'Dc1_' (job descent, phase sho), so by node alone the deal drew w3-two-roots at beat 2 on 16/16 rolls and the ONE root
+ * at beat 5 on 12/16: the develop smaller than the introduce. 3-1's copies (same ids, in kitLib31's list only, so 3-2/3-3 never move)
+ * carry a placement window (SectionTemplate.window, the slot's share of the stage's chunks, the way 1-1's boughs carry theirs): the one
+ * root stands in the stage's opening stretch only (beat 2, slot 2 of 18-20: 0.13-0.14), the two roots after it only (beat 5, slot 6:
+ * 0.33-0.36). W3_31_INTRO_END splits them with room both ways (slot 2 stays under it from 12 slots up, slot 6 over it up to 29).
+ * w3Descent31.test holds it on every R1 roll, both settings, on the BUILT sections (vines and drop).
+ */
+const W3_31_INTRO_END = 0.22;
+const w3RootDown31: SectionTemplate = { ...w3RootDown, window: [0, W3_31_INTRO_END] };
+const w3TwoRoots31: SectionTemplate = { ...w3TwoRoots, window: [W3_31_INTRO_END, 1] };
 export function kitLib31(): WorldKit {
   const k = w3World(), M = k.manifest;
   // (chunkSeconds: each working node holds a COUNT of sections, not a share of the clock (pipeline.ts rolledGraph's chunk count, :738-749;
@@ -738,6 +750,7 @@ export function kitLib31(): WorldKit {
   // (and 3-1's own arrival, w3Arrive31 with 3-1.teach.still's socket, lays at the START (A) alone: the shared w3Ledge keeps the rests and
   //  the goal in 3-1's pool (a 3-1 copy of it with no 'start', the same id, so R and E lay it as before) and serves every other stage
   //  whole; the lead's ruling 11-29 on box aa, R-165.623)
-  const sections = M.sections.flatMap((t) => (t === w3StillDark ? [w3StillDark31] : t === w3Ledge ? [w3Arrive31, w3Ledge31] : [t]));
+  // (and 3-1's two roots bricks, introduce then develop: its windowed copies, same ids, above w3RootDown31; box af)
+  const sections = M.sections.flatMap((t) => (t === w3StillDark ? [w3StillDark31] : t === w3Ledge ? [w3Arrive31, w3Ledge31] : t === w3RootDown ? [w3RootDown31] : t === w3TwoRoots ? [w3TwoRoots31] : [t]));
   return { ...k, manifest: { ...M, sections: [...sections, ...W3_31_GROUND, ...W3_31_PUFF, ...W3_31_SIG_CURTAIN, ...W3_31_SIG_POOL, ...W3_31_SIG_FUNGUS, ...W3_31_SIG_ROOTS, ...W3_31_SIG_SPRAY, ...W3_31_SIG_LIP, ...W3_31_SIG_LEDGE], graphs: { chunkSeconds: 60, list: [{ id: 'w3-31-arc', archetype: 'sprint', code: ARC_31 }], briefs: { [STAGE_31]: BRIEF_31 } } } };
 }

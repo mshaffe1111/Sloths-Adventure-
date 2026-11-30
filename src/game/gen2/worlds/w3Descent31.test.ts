@@ -6,6 +6,12 @@
  * spring met before the bounce is shown. Judged on every roll of R1 (seeds 1-8, both settings) on the REAL row: the laid sections (the
  * pipeline's own record) AND the built stage (every bouncy platform on it belongs to a section at or after the Pb node).
  * PLANT (box ae, reference/qa-reports/KIT-W3a/boxae/): ARC_31's beat 2 back to 'D_' -> red (cap-down at beat 2).
+ * INTRODUCE -> DEVELOP (the lead's ruling 11-30 on box ae's finding, box af): beat 2 lays w3-root-down (ONE root: the introduce) and
+ * beat 5, the route's second descent, lays MORE: more roots (the laid brick's vines) AND a longer drop (its exit drop) than beat 2, on
+ * every roll, both settings. (Read from the laid record, gen2.sections, and its brick: a built section keeps only x0/x1, not its entry
+ * and exit heights, and the tower's turn vines share its x span, so its own vines cannot be told apart on the built stage.)
+ * PLANT (box af, reference/qa-reports/KIT-W3a/boxaf/): this test on a406a4462 (no windowed copies: beat 2 two roots, beat 5 one root on
+ * 12/16) -> red.
  */
 import '../../headlessDom.ts';
 import { readied, readyDraft } from '../../../../tools/engine/draft.ts';
@@ -20,23 +26,40 @@ if (readied !== STAGE_31) readyDraft(STAGE_31);
 const SHORT_ROOTS = new Set(['w3-two-roots', 'w3-root-down']);
 const kit = LISTED[STAGE_31].kit();
 const byId = new Map(kit.manifest.sections.map((t) => [t.id, t]));
+/** the ruled introduce: one short root */
+const INTRO = 'w3-root-down';
+type Placed = { template: string; node: string };
+/** a laid brick's roots (its vine pieces) and its drop (the exit it declares, laid by `walk`, never scaled by the tempo) */
+const rootsOf = (id: string) => (byId.get(id)?.pieces ?? []).filter((p) => p.shape === 'vine').length;
+const dropOf = (id: string) => byId.get(id)?.exitDy ?? 0;
 /** a template's bouncy pieces (the shape the engine builds as a spring) */
 const bouncyIn = (id: string) => (byId.get(id)?.pieces ?? []).filter((p) => p.shape === 'bouncy').length;
 
-test("3-1's beat 2 lays a short-root climb, and nothing bouncy lays before beat 7 (every R1 roll, both settings, built stage)", () => {
+test("3-1's beat 2 lays the one root, beat 5 more roots and a longer drop, and nothing bouncy lays before beat 7 (every R1 roll, both settings, built stage)", () => {
   const bad: string[] = [];
+  const counts: string[] = [];
   let rolls = 0;
   for (let seed = 1; seed <= 8; seed++) for (const d of ['normal', 'easy'] as const) {
     rolls++;
     const st = buildStage(STAGE_31, seed, d);
     const nodes = (st.gen2?.graph?.nodes ?? []) as { id: string; job: string; asked?: { content?: string } }[];
-    const secs = (st.gen2?.sections ?? []) as { template: string; node: string }[];
+    const secs = (st.gen2?.sections ?? []) as Placed[];
     const jobOf = (s: { node: string }) => nodes.find((n) => n.id === s.node)?.job;
     // (the route's descents in order: the first is beat 2, the one straight after the teach)
     const teachAt = secs.findIndex((s) => jobOf(s) === 'teach');
     const beat2 = secs[teachAt + 1];
     if (teachAt < 0 || !beat2 || jobOf(beat2) !== 'descent') bad.push(`${d} ${seed}: no descent straight after the teach (${secs.map((s) => s.template).join(',')})`);
     else if (!SHORT_ROOTS.has(beat2.template)) bad.push(`${d} ${seed}: beat 2 lays ${beat2.template}, not a short-root climb`);
+    // (introduce -> develop: beat 2 the one root; beat 5, the second descent, more roots and a longer drop than beat 2's brick)
+    const desc = secs.filter((s) => jobOf(s) === 'descent');
+    if (desc.length !== 2) bad.push(`${d} ${seed}: ${desc.length} descents laid, the string asks 2`);
+    else {
+      const [b2, b5] = desc, drop = (s: Placed) => dropOf(s.template), roots = (s: Placed) => rootsOf(s.template);
+      if (b2.template !== INTRO) bad.push(`${d} ${seed}: beat 2 lays ${b2.template}, not the one root (${INTRO})`);
+      if (!(roots(b5) > roots(b2))) bad.push(`${d} ${seed}: beat 5 (${b5.template}) has ${roots(b5)} roots, beat 2 (${b2.template}) ${roots(b2)}: the develop is not more`);
+      if (!(drop(b5) > drop(b2))) bad.push(`${d} ${seed}: beat 5 (${b5.template}) drops ${drop(b5)} px, beat 2 (${b2.template}) ${drop(b2)}: the develop is not longer`);
+      counts.push(`${d} ${seed}: b2 ${b2.template} ${roots(b2)}v ${drop(b2)}px | b5 ${b5.template} ${roots(b5)}v ${drop(b5)}px`);
+    }
     // (beat 7: the first section whose template carries a bouncy piece must be the Pb node's, and no section before it carries one)
     const pbAt = secs.findIndex((s) => jobOf(s) === 'practise' && bouncyIn(s.template) > 0);
     const early = secs.slice(0, pbAt < 0 ? secs.length : pbAt).filter((s) => bouncyIn(s.template) > 0);
@@ -47,6 +70,7 @@ test("3-1's beat 2 lays a short-root climb, and nothing bouncy lays before beat 
     const fromPb = secs.slice(Math.max(0, pbAt)).reduce((a, s) => a + bouncyIn(s.template), 0);
     if (built !== fromPb) bad.push(`${d} ${seed}: ${built} bouncy platforms built, ${fromPb} laid from beat 7 on`);
   }
+  console.log(`DESCENT31 counts: ${rolls} rolls\n${counts.join('\n')}`);
   assert.equal(rolls, 16, 'R1: 8 seeds x both settings');
   assert.deepEqual(bad, [], bad.join('\n'));
 });
