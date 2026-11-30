@@ -104,7 +104,15 @@ export function skyStars(sky: GlowSky): number[] {
 }
 
 /** the engine's wake for one sky, as a pure fold: the stop's clock and the moment it woke */
-export interface SkyState { still: number; at: number | undefined }
+export interface SkyState { still: number; at: number | undefined; held?: number }
+
+/**
+ * Sideways, the look's let-go (the lead's (B): the way down stays visible): 1 while he keeps still on the lip; ANY input (a touch, or him
+ * no longer still) and it is 0 at once and stays 0 for the rest of that wake, so the camera's aim is home the frame he moves.
+ */
+export function skyLetGo(held: number, touched: boolean): number {
+  return touched ? 0 : held;
+}
 
 /**
  * One step: standing still (`still`: grounded and not walking, as the glowworms' wake reads it) ON the lip for SKY.still wakes the sky at

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SKY, skyStop, skyPull, skyZoom, skyBloom, skyStars, skyWake, skyLook, skyPool, skyHoles, roofShare, type GlowSky } from './glowSky.ts';
-import { HERO_HEAD } from './cameraFollow.ts';
+import { SKY, skyStop, skyPull, skyZoom, skyBloom, skyStars, skyWake, skyLook, skyLetGo, skyPool, skyHoles, roofShare, type GlowSky } from './glowSky.ts';
+import { HERO_HEAD, RUN } from './cameraFollow.ts';
+import { PHYS } from './physics.ts';
 
 // a lip 600-760 at feet 2000 over a grotto 400-1500 wide (no stage: the sky is data any stage's dark may carry)
 const sky: GlowSky = { lip: { x0: 600, x1: 760, y: 2000 }, x0: 400, x1: 1500, top: 2000 - SKY.above, bottom: 2000 + SKY.below };
@@ -123,4 +124,23 @@ test('under a woken sky the grotto goes back toward the dark: the glowworms ligh
   skyHoles(sky, 1, him.x - 315, him.feet - 560, 630, 1400, holes);
   assert.ok(holes.length > 0 && holes.length <= 16, `${holes.length} holes`);
   for (const h of holes) assert.ok(h.y + (him.feet - 560) <= sky.top + SKY.roof + 1e-9, `a hole at ${h.y + him.feet - 560} is under the roof band`);
+});
+
+test('sideways, ANY input during the look brings the camera home before he can leave the lip (the way down stays visible)', () => {
+  // standing still on the lip's middle through the pull-in into the hold, then a touch to walk off: the eased camera (RUN.follow, the
+  // engine's own ease) is home, within a few px, by the frame his feet pass the lip's end at his full walking acceleration
+  const home = sideHome(), dt = 1 / 30;
+  let cam = home.y, held = 1, x = (sky.lip.x0 + sky.lip.x1) / 2, vx = 0, s = 0, touch = false, offAt = NaN;
+  for (let f = 0; f < 200; f++, s += dt) {
+    if (s >= SKY.pullIn + 0.4) touch = true;
+    held = skyLetGo(held, touch);
+    const aim = skyLook(home.y, sky, him.feet, home.h, skyPull(s) * held);
+    cam += (aim - cam) * Math.min(1, dt * RUN.follow);
+    if (touch) { vx = Math.min(PHYS.maxRun, vx + PHYS.groundAcc * dt); x += vx * dt; }
+    if (x > sky.lip.x1 && Number.isNaN(offAt)) { offAt = home.y - cam; break; }
+  }
+  assert.ok(!Number.isNaN(offAt), 'he walked off the lip');
+  assert.ok(offAt <= 0.03 * home.h, `the camera is home (${offAt.toFixed(1)} px still looking up) as he leaves the lip`);
+  // and it stays let go: stopping again on the lip in that same wake does not look up again
+  assert.equal(skyLetGo(skyLetGo(1, true), false), 0);
 });

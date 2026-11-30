@@ -115,7 +115,7 @@ import { driftCycle, driftProgress, driftX, floodLevel, lianasOver, logClock, lo
 import { GLOW_SHOWN, letGoLands, letGoTable, type LetGoTable } from './letGoCue.ts';
 import { heard, NOISE } from './noise.ts';
 import { mayRegrow, regrowDelay } from './regrow.ts';
-import { skyWake, skyZoom, skyPull, skyBloom, skyHoles, skyLook, skyPool, type SkyState } from './glowSky.ts';
+import { skyWake, skyZoom, skyPull, skyBloom, skyHoles, skyLook, skyPool, skyLetGo, type SkyState } from './glowSky.ts';
 import { drawGlowSky } from './glowSkyArt.ts';
 import { zoneEffect, windPush, zoneDrag, columnHit, inZone, ventLift, drowsyLevel, drowsySpeed, drowsyJump, glowHoleR, glowHoleA, GLOW_STILL, GLOW_REACH, glowReaches, clockGlow, litRing } from './zones.ts';
 import { drawGlowworm, drawThornVine, drawW3Decor, drawW3Fern, drawW3Piece, GLOWWORM_H, w3FernHeight } from './w3Art.ts';
@@ -9272,10 +9272,15 @@ export class GameEngine {
       skyWake(z.sky, st, { x: p.x, feet: p.y, still: p.grounded && Math.abs(p.vx) < 25 && !this.isGameOver }, this.gameTime, z.lights ?? [], this.glowWake, dt);
       if (was === undefined && st.at !== undefined) sound.playShrineUnlocked();
       const since = st.at === undefined ? undefined : this.gameTime - st.at;
+      // (any input while it looks (a touch, or him no longer still) lets the look go: the camera is aimed home before he leaves the lip)
+      if (st.at !== undefined) {
+        const s = this.input.state;
+        st.held = skyLetGo(st.held ?? 1, s.left || s.right || s.up || s.down || s.jumpPressed || s.jumpHeld || !(p.grounded && Math.abs(p.vx) < 25));
+      }
       // upright the camera pulls out (never wider than the sky's own box); sideways it LOOKS UP at the roof instead (updateCamera,
       // glowSky.ts skyLook: painted art is never stretched and no ground past the tower shows)
       if (this.viewCssW > this.viewCssH) {
-        const pull = skyPull(since);
+        const pull = skyPull(since) * (st.held ?? 1);
         if (pull > look) { look = pull; this.skyLookAt = z.sky; }
         continue;
       }
