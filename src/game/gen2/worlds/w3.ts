@@ -312,9 +312,13 @@ const shelves = (dark: boolean): SectionTemplate => ({
     // (chance 0: it stands an ocelot ONLY where a node asks for one (3-2's 'Wf1&>:&ocelot*1'; an ask fills a socket whatever its chance,
     //  pipeline.ts fill pass), never from the stage's threat budget. At chance 1 the time model counted a fight on every shelves brick
     //  (sectionSeconds, pipeline.ts:2155), so an undialled 'f' node was 'full' with the shelves alone and laid one section, not two:
-    //  3-3 seed 3 Normal came 1,700 px shorter and its purge's top-up found room for 13 of 18, and 3-2's Easy C beat lost its ocelot,
-    //  while the socket itself was never filled on those nodes (KIT-W3-SHARED-a probe/purge33.mts, head vs nosocket))
-    { ...ocelotAt('ocelot', 'floor', [0.4, 0.45]), patch: [0.25, 0.6], chance: 0 },
+    //  3-3 seed 3 Normal came 1,700 px shorter and its purge's top-up found room for 13 of 18, while the socket itself was never
+    //  filled on those nodes (KIT-W3-SHARED-a probe/purge33.mts, head vs nosocket))
+    // (easy 'stay': the shelves are built round the ocelot that prowls their cave floor (types.ts 'the animal a piece is built round'),
+    //  so Easy's count cut never takes it; the count is unchanged, since a node asks for it and the ask's top-up stood it again OFF the
+    //  floor when the cut took it. Taken, it also shifted the cut's order for every ocelot after it: 3-2 seed 3 Easy lost C's socket
+    //  ocelot (w3Level.test 'C beat'; KIT-W3-SHARED-b probe/cut-s3e.txt). The cut taking ANY asked animal is the engine's, R-165.640)
+    { ...ocelotAt('ocelot', 'floor', [0.4, 0.45]), patch: [0.25, 0.6], chance: 0, easy: 'stay' },
     { id: 'petal', role: 'pickup', on: 'b', t: 0.5, dn: 34 },
     { id: 'find', role: 'find', on: 'c', t: 0.5, dn: 34 },
     { id: 'flag', role: 'flag', on: 'out', t: 0.7 },

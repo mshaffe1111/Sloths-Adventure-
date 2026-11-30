@@ -124,6 +124,9 @@ test("World 3's level bricks are in its level stages' pools only (feel), so the 
     assert.ok(!s.jobs?.includes('teach'), `${s.id}: the first ocelot is the build's (level.md rule 7)`);
     const foes = s.sockets.filter((q) => q.role === 'enemy');
     assert.ok(foes.length >= 1 && foes.every((q) => q.allow?.length === 1 && q.allow[0] === 'ocelot'), `${s.id}: ocelot sockets only`);
+    // (built round the ocelot on its cave floor, so Easy's count cut never takes it (easy 'stay', types.ts): taken, the ask's top-up
+    //  stood it again off the floor and the cut's order moved for every ocelot after it; 3-2 seed 3 Easy lost the C beat's, below)
+    assert.ok(foes.every((q) => q.easy === 'stay'), `${s.id}: its ocelot stays on Easy`);
     for (const q of foes) { const p = s.pieces.find((x) => x.key === q.on)!; assert.ok(p.place.kind !== 'over' && (p.w as [number, number])[0] >= 240, `${s.id}: ${q.on} floor`); }
     assert.ok(s.sockets.some((q) => q.role === 'find'), `${s.id}: a find socket`);
     // (one walk DOWN into the cave, the floor in sight; every other walk a step; and the brick leaves within a step of where it came in,
@@ -146,6 +149,10 @@ test("3-2's C beat ('Cg1&>:&ocelot*2'): laid from World 3's ocelot ground, both 
     assert.deepEqual(cRefusals(r), [], `seed ${seed} ${d}`);
     assert.ok(r.secs.length > 0 && r.secs.every((t) => LEVEL_IDS.has(t)), `seed ${seed} ${d}: C laid ${r.secs.join(', ')}`);
     if (d === 'normal') assert.equal(r.onSockets, 2, `seed ${seed} ${d}: ocelots on the bricks' sockets`);
+    // (A LIVE HAZARD until R-165.640 lands: Easy's count cut (pipeline.ts, 'of each kind the first stays, then 60% of the rest', in
+    //  stage order) takes asked animals too and the ask's top-up stands them again OFF their sockets, so WHICH beat keeps its socket
+    //  ocelot on Easy turns on how many cuttable ocelot sockets stand before it. The shelves' socket is 'stay' (it no longer counts);
+    //  any later ocelot brick laid before C can turn this red again, KIT-W3-SHARED-b probe/cut-s3e.txt. Never loosen it: fix the cut)
     else assert.ok(r.onSockets >= 1 && r.onSockets <= 2, `seed ${seed} ${d}: ${r.onSockets} on Easy`);
     // (planted red 1: the bricks' ocelot sockets taken out, the count on them drops to 0)
     assert.equal(roll('3-2', CODE_32, NO_SOCKETS, seed, d).onSockets, 0, `seed ${seed} ${d}: sockets removed`);
