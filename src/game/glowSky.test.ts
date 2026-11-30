@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SKY, skyStop, skyPull, skyZoom, skyBloom, skyStars, skyWake, skyLook, skyLetGo, skyPool, skyHoles, roofShare, type GlowSky } from './glowSky.ts';
+import { SKY, skyStop, skyPull, skyZoom, skyBloom, skyStars, skyWake, skyLook, skyLetGo, skyShade, skyHoles, roofShare, type GlowSky } from './glowSky.ts';
 import { HERO_HEAD, RUN } from './cameraFollow.ts';
 import { PHYS } from './physics.ts';
 
@@ -116,9 +116,11 @@ test('sideways the camera LOOKS UP at the roof and comes home: eased, him always
   assert.ok(worst <= 6, `largest step ${worst.toFixed(1)} px a frame (never a snap)`);
 });
 
-test('under a woken sky the grotto goes back toward the dark: the glowworms light their own pools, the lift stays on the roof', () => {
-  assert.equal(skyPool(0), 1, 'before it opens: their usual reach');
-  assert.ok(skyPool(1) <= 0.7 && skyPool(1) >= 0.5, `open: ${skyPool(1)} of their reach`);
+test('under a woken sky the grotto goes evenly back toward the dark: a shade under the roof band, the lift stays on the roof', () => {
+  assert.equal(skyShade(sky, 0, 0).a, 0, 'before it opens: no shade');
+  const sh = skyShade(sky, 1, him.feet - 560);
+  assert.ok(sh.a >= 0.35 && sh.a <= 0.65, `open: the grotto under the band shaded ${sh.a}`);
+  assert.equal(sh.y, sky.top + SKY.roof - (him.feet - 560), 'from the roof band\'s foot down');
   // the veil's lift: holes only over the roof band, none down the drop under him
   const holes: Array<{ x: number; y: number; r: number; a?: number }> = [];
   skyHoles(sky, 1, him.x - 315, him.feet - 560, 630, 1400, holes);

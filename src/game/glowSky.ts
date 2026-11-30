@@ -30,9 +30,9 @@ export const SKY = {
   roof: 240,
   gather: 0.86,
   fall: 150,
-  /** under a woken sky the woken glowworms in its dark light only their own pools (their holes this much of their usual reach), so the
-   * roof is the light of the moment and the grotto below goes back toward the dark (the lead's (i): about half as bright) */
-  pool: 0.6,
+  /** under a woken sky the grotto below its roof band goes evenly back toward the dark: the veil laid back over the lights at this
+   * strength (the lead's (i): about half as bright), every glowworm keeping its own share of light, so no footing loses more than any other */
+  shade: 0.5,
   /** sideways the camera LOOKS UP instead of pulling out (never a stretch, never wider than the box): his feet at least this share of
    * the view's height above its bottom edge */
   feetUp: 0.18,
@@ -151,9 +151,9 @@ export function skyHoles(sky: GlowSky, bloom: number, cx0: number, cy0: number, 
   }
 }
 
-/** a woken glowworm's hole reach under its dark's woken sky at `bloom` (0..1): 1 with no sky, SKY.pool once the roof is open */
-export function skyPool(bloom: number): number {
-  return 1 - (1 - SKY.pool) * Math.max(0, Math.min(1, bloom));
+/** the veil's shade under a woken sky at `bloom` (0..1), the view's top at world y `cy0`: from the roof band's foot (veil px), at its strength */
+export function skyShade(sky: GlowSky, bloom: number, cy0: number): { y: number; a: number } {
+  return { y: sky.top + SKY.roof - cy0, a: SKY.shade * Math.max(0, Math.min(1, bloom)) };
 }
 
 /** what share of the lights (skyStars' flat list) inside the view `v` (world px) sit in its top third (NaN when none are in it) */
