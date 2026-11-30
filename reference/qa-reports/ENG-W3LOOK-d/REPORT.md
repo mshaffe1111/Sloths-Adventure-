@@ -9,10 +9,10 @@ judged head:
    probe into the scratch tree by hand: an untracked copy blocks the merge, and the shots are then taken on the OLD code (this box hit
    it once and threw those shots out). Measure with `python3 reference/qa-reports/ENG-W3LOOK-d/lum.py
    reference/qa-reports/ENG-W3LOOK-c/stills <out>`. Shoot 1x as well (the lead asked; NOT done).
-2. Plants NOT RUN for this box's last asserts: the HUD-clear assert (plant: SKY.above back to 520 -> red) and the descent assert (plant:
-   fall back to 150 -> red). Run both, restore, paste the counts.
+2. (done at the line: the plants for the HUD and descent asserts ran red, see Counts.)
 3. The pre-freeze (D168): whole test files of every changed source and its importers vs the landing base. Changed sources:
-   engine.ts, glowSky.ts, glowSkyArt.ts, zoneArt.ts (drawDarkness gained an optional `shade`). zoneArt importers NOT RUN.
+   engine.ts, glowSky.ts, glowSkyArt.ts, zoneArt.ts (drawDarkness gained an optional `shade`). zoneArt's three test importers PASS
+   (Counts). engine.ts's importers are the full suite: step 5.
 4. Brief step 3: drawcheck both ways on 3-1 with the sky awake (scratch tree: skyLip on w3-31-sig-lip-fall's piece c and DARK_SKY_PROPS
    in 3-1's props, w3.ts:668). The new per-frame work: one soft-edge drawImage + one fillRect + up to 40 footing holes in the veil
    (objects pooled in engine.skyKeep); the fade gradient is made once per sky at bake time, never per frame.
@@ -23,13 +23,16 @@ judged head:
 ## What changed (passes 2 and 3, the lead's rulings)
 | Ruling | Where | Test (planted) |
 |---|---|---|
-| (ii) the stars are a ROOF: box top lip-410; 72% in a 240 px band (densest a little under the top, top 90 px faded in); the rest a sparser field down the shaft, thinning over 1100 px | glowSky.ts SKY.above/roof/gather/fall, skyStars; glowSkyArt.ts bake (FADE) | glowSky.test.ts 'the stars are a ROOF' (plant at pass 2, gather off -> `upright (feet 0.35 down): 35% ... top third`, red); 'the long way down UNDER THE STARS' (plant NOT RUN) |
+| (ii) the stars are a ROOF: box top lip-410; 72% in a 240 px band (densest a little under the top, top 90 px faded in); the rest a sparser field down the shaft, thinning over 1100 px | glowSky.ts SKY.above/roof/gather/fall, skyStars; glowSkyArt.ts bake (FADE) | glowSky.test.ts 'the stars are a ROOF' (plants: gather off -> `upright (feet 0.35 down): 35% ... top third`, red; above 520 -> red); 'the long way down UNDER THE STARS' (plant: fall 150 -> `3 lights in its top third`, red) |
 | (iii) sideways: no zoom; the camera LOOKS UP, eased by skyPull, feet >= 18% above the foot, never down, home again | glowSky.ts skyLook; engine.ts stepGlowworms (landscape: skyLookPull/skyLookAt), updateCamera (after focusY) | 'sideways the camera LOOKS UP' (plant: look off -> `it looks up (0 px)`, red) |
 | (B) any input during the look (touch, or him no longer still) lets it go for that wake | glowSky.ts skyLetGo; engine.ts (input.state + still) | 'ANY input during the look' (plant: let-go off -> `54.0 px still looking up as he leaves the lip`, red) |
 | (i) the woken cave dims evenly: one shade in the veil under the roof band (0.62), his hole re-cut; the sky's lift holes only over the band; every footing keeps its own light after the shade | glowSky.ts skyShade, skyHoles, skyFootings; zoneArt.ts drawDarkness `shade`; engine.ts dark pass | 'goes evenly back toward the dark' (no plant: the measure is the stills, lum.txt) |
 | pass 2's 0.6x pools (skyPool) | REMOVED in pass 3 (blotches; footings at 0.053 = the asleep dark) | - |
 
 **Counts (pasted, at 1b1bbff4f):** glowSky.test.ts + gen2/darkSky.test.ts `# tests 13 # pass 13 # fail 0`; tsc exit 0.
+At the line (same code): plants: SKY.above back to 520 -> `not ok 5 - the stars are a ROOF` (`# pass 8 # fail 1`); fall back to 150 ->
+`not ok 6 ... 700 px down, view 440x977: 3 lights in its top third`; restored `# tests 9 # pass 9 # fail 0`. zoneArt importers
+(w4Stage44, stageSheets, gen2/w8Swing): `# tests 25 # pass 25 # fail 0`.
 
 **Real page (stills/shots.json, seed 16847 Normal, the lip set by hand as in box c):**
 - Held moment, upright: 601 lights on screen, 83.5% in the top third, 0 under the HUD, zoom 0.655. Sideways: 985 lights, 74.3% in the
