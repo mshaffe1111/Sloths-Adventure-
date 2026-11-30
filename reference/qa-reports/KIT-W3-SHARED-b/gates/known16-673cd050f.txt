@@ -97,3 +97,188 @@ ok 14 - every soft pit has a way out, every layout (condition 4: the vault-pit r
   duration_ms: 84.747676
   type: 'test'
   ...
+# Subtest: every engine-built stage stands up: 16 layouts, Normal and Easy
+ok 15 - every engine-built stage stands up: 16 layouts, Normal and Easy
+  ---
+  duration_ms: 8317.541908
+  type: 'test'
+  ...
+# Subtest: a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+not ok 16 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+  ---
+  duration_ms: 24669.074067
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/e14b1d6d-44ce-5cbc-b0a7-035f28cdf424/scratchpad/wh/src/game/mixer/support.test.ts:27:1'
+  failureType: 'testCodeFailure'
+  error: 'no seated island-earth stone in gen2 1-1 seeds 1-24'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/e14b1d6d-44ce-5cbc-b0a7-035f28cdf424/scratchpad/wh/src/game/mixer/support.test.ts:42:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: required move: a limited run that got past the node only by rescues fails the gate (planted: Roll A, 4 rescues)
+ok 17 - required move: a limited run that got past the node only by rescues fails the gate (planted: Roll A, 4 rescues)
+  ---
+  duration_ms: 23.408402
+  type: 'test'
+  ...
+# Subtest: required move: a soft fall inside the node counts as carried; one outside it does not
+ok 18 - required move: a soft fall inside the node counts as carried; one outside it does not
+  ---
+  duration_ms: 0.142498
+  type: 'test'
+  ...
+# Subtest: required move: the full bot rescued in a TEACH is its own breach; in a TEST it is not
+ok 19 - required move: the full bot rescued in a TEACH is its own breach; in a TEST it is not
+  ---
+  duration_ms: 0.078248
+  type: 'test'
+  ...
+# Subtest: required move: the full bot stopping inside the node fails
+ok 20 - required move: the full bot stopping inside the node fails
+  ---
+  duration_ms: 0.063036
+  type: 'test'
+  ...
+# Subtest: reachable splits: a deck he cannot reach is not a split (planted: a high deck over the floor)
+ok 21 - reachable splits: a deck he cannot reach is not a split (planted: a high deck over the floor)
+  ---
+  duration_ms: 0.510471
+  type: 'test'
+  ...
+# Subtest: against old: old's own rolls judged as new fail (planted: old against itself)
+ok 22 - against old: old's own rolls judged as new fail (planted: old against itself)
+  ---
+  duration_ms: 12.924409
+  type: 'test'
+  ...
+# Subtest: against old: a roll built of other pieces passes
+ok 23 - against old: a roll built of other pieces passes
+  ---
+  duration_ms: 0.184108
+  type: 'test'
+  ...
+# Subtest: length: a short roll fails the floors (planted: 100 s typical against a 120 s floor); a long one has no cap
+ok 24 - length: a short roll fails the floors (planted: 100 s typical against a 120 s floor); a long one has no cap
+  ---
+  duration_ms: 0.123166
+  type: 'test'
+  ...
+# Subtest: dead time: gaps over the threshold, the start and the walk to the shrine count
+ok 25 - dead time: gaps over the threshold, the start and the walk to the shrine count
+  ---
+  duration_ms: 1.140081
+  type: 'test'
+  ...
+# Subtest: weighted edit distance: same is 0, a creature swapped for a jump costs the mean weight
+ok 26 - weighted edit distance: same is 0, a creature swapped for a jump costs the mean weight
+  ---
+  duration_ms: 0.217052
+  type: 'test'
+  ...
+# Subtest: profile cosine ignores walking
+ok 27 - profile cosine ignores walking
+  ---
+  duration_ms: 0.349082
+  type: 'test'
+  ...
+# Subtest: score: a gentle stage is 0, a brutal one 100, on fixed anchors
+ok 28 - score: a gentle stage is 0, a brutal one 100, on fixed anchors
+  ---
+  duration_ms: 0.946007
+  type: 'test'
+  ...
+# Subtest: score: each part moves it the right way
+ok 29 - score: each part moves it the right way
+  ---
+  duration_ms: 0.351374
+  type: 'test'
+  ...
+# Subtest: score: the hardest jumps are the mean miss of the worst three
+ok 30 - score: the hardest jumps are the mean miss of the worst three
+  ---
+  duration_ms: 0.146801
+  type: 'test'
+  ...
+# Subtest: score: without the first-timer, only the inspector parts count (weights spread over them)
+ok 31 - score: without the first-timer, only the inspector parts count (weights spread over them)
+  ---
+  duration_ms: 0.515107
+  type: 'test'
+  ...
+# Subtest: bands: each world is the spread of its stages, the middle its median
+ok 32 - bands: each world is the spread of its stages, the middle its median
+  ---
+  duration_ms: 0.251499
+  type: 'test'
+  ...
+# Subtest: flags: a world whose band sits below the one before
+ok 33 - flags: a world whose band sits below the one before
+  ---
+  duration_ms: 0.862831
+  type: 'test'
+  ...
+# Subtest: flags: World 2 stage 8 as hard as a World 4 stage is above World 3's middle; a stage below the world before's middle
+ok 34 - flags: World 2 stage 8 as hard as a World 4 stage is above World 3's middle; a stage below the world before's middle
+  ---
+  duration_ms: 0.44092
+  type: 'test'
+  ...
+# Subtest: flags: Easy and Normal bands are judged apart
+ok 35 - flags: Easy and Normal bands are judged apart
+  ---
+  duration_ms: 0.133004
+  type: 'test'
+  ...
+# Subtest: Gemini's floors: Normal 70% in Worlds 1-5, 50% in 6-10; Easy 85% everywhere
+ok 36 - Gemini's floors: Normal 70% in Worlds 1-5, 50% in 6-10; Easy 85% everywhere
+  ---
+  duration_ms: 0.390338
+  type: 'test'
+  ...
+# Subtest: chart: one column per world, a dot per stage and setting, out-of-band stages named
+ok 37 - chart: one column per world, a dot per stage and setting, out-of-band stages named
+  ---
+  duration_ms: 0.950066
+  type: 'test'
+  ...
+# Subtest: score: timing pressure (round 4, 2026-10-28) makes a safe but demanding stage score harder, and counts only when measured
+ok 38 - score: timing pressure (round 4, 2026-10-28) makes a safe but demanding stage score harder, and counts only when measured
+  ---
+  duration_ms: 1.463298
+  type: 'test'
+  ...
+# Subtest: gate (LV-2): a Normal world under its floor, or under the world before it, fails; Easy is not gated
+ok 39 - gate (LV-2): a Normal world under its floor, or under the world before it, fails; Easy is not gated
+  ---
+  duration_ms: 0.32102
+  type: 'test'
+  ...
+# Subtest: refuses the failed bots and a checkout without the passed ones; runs on one that has them
+ok 40 - refuses the failed bots and a checkout without the passed ones; runs on one that has them
+  ---
+  duration_ms: 0.637508
+  type: 'test'
+  ...
+# Subtest: a good expert Normal row passes every check; each planted miss fails its own check by name
+ok 41 - a good expert Normal row passes every check; each planted miss fails its own check by name
+  ---
+  duration_ms: 9.296004
+  type: 'test'
+  ...
+# Subtest: the child keeps its rescues printed, Easy has no lives check, and the piece table sets candidate against baseline
+ok 42 - the child keeps its rescues printed, Easy has no lives check, and the piece table sets candidate against baseline
+  ---
+  duration_ms: 0.281603
+  type: 'test'
+  ...
+# Subtest: put-backs are judged outside the double-test pieces (INT-1-1 item 6, PUSHBACK 2 upheld): the excess at the designed test is not counted, any other is
+ok 43 - put-backs are judged outside the double-test pieces (INT-1-1 item 6, PUSHBACK 2 upheld): the excess at the designed test is not counted, any other is
+  ---
+  duration_ms: 0.234026
+  type: 'test'
+  ...
