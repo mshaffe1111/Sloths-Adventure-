@@ -46,3 +46,5 @@ root, not a storey down.
 
 ## Retired with 3-2 (new replaces old)
 `hint.3-2.dark` and `eng.glow.woke` (and dotTips.ts:40), as ruled for 3-1. The old page and mission rows above.
+
+**11-30 11:10 AM ET, placement (the lead, from the built route):** `3-2.teach.still` before X (X's ocelot is on his floor: this file's own "before X instead"); `3-2.teach.glow` before C (the built C lays the first lit root patches, w3-root-lit, over two ocelots). Neither changes what a line promises: the glow line is true where he is on lit roots, and the floor rule (hold still) is already taught at X. No word change.
