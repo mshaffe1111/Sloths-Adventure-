@@ -15,7 +15,14 @@ STEP 3 (part) on 28cebd143: w3.test '# tests 12 # pass 11 # fail 1': w3.test.ts:
  (boxae/w3test95-alone-on-4d649195f.txt), born c9df31ba7 (11-28, box n moved 3-1's row to kit 'w3-31' by the lead's ruling (1)); its pin
  still said 'w3' and contradicted w3Row31.test:31. FIXED the stale pin to the ruled row (no rule moved): alone '# tests 1 # pass 1 # fail 0'.
  w3Dark31 2/2, w3Level 7/7, darkHarness 3/3, w3HazardAsks 7/7, playerText 82/82 (all '# fail 0', boxae/*-28cebd143.txt).
-NOT RUN / RUNNING at the line (counts to t-kit-w3a-late): step 3, the other w3*.test files + dark, darkBots, darkHarness,
+MORE on 28cebd143 (whole files): dark.test 25/25, w3HurtLine 1/1, w3Lure 6/6, w3Puff31 4/4, w3ShaftDrops31 2/2 (all '# fail 0').
+ RED w3Noise.test.ts:220 ('# tests 14 # pass 13 # fail 1'): expects kit 'w3' for 3-1's row: the same stale pin as w3.test:94, NOT fixed
+ (classifying alone on 4d649195f RUNNING at the line). RED w3Sig31t.test.ts:133 ('# tests 5 # pass 4 # fail 1'): the PLANT 'box t's two
+ bricks dropped -> the signature goes 2 slots MORE short': beat 2 now always takes w3-two-roots, which may move the pool's count; alone on
+ 4d649195f RUNNING at the line: green there = MINE (trace the plant's premise vs the new deal; never loosen it), red there = inherited.
+ RUNNING at the line on 28cebd143: darkBots, w3Sig31, w3Sig31w. NOT RUN (not started at the line): w3Sig31v, w3ThornGaps31, w3Thorns,
+ w3Tower. All counts to t-kit-w3a-late.
+OLD LINE (box ae's first draft): step 3, the other w3*.test files + dark, darkBots, darkHarness,
  w3HazardAsks, playerText (every importer of w3.ts) on 28cebd143. timecheck, roadmapcheck: not run (shallow clone, box ad). Step 4: no
  LANDED hash was sent to this box. No stills (rule 29: the bots are red, R-165.637).
 OPEN FOR THE LEAD (a design finding, not changed): beat 5 'Dc1_' lays w3-root-down (ONE root, 235 px) on 12/16 rolls, right after beat
