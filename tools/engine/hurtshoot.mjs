@@ -26,7 +26,7 @@ for (const diff of ['normal', 'easy']) for (const o of [{ id: 'land', viewport: 
   const ctx = await browser.newContext({ viewport: o.viewport, deviceScaleFactor: dsf, isMobile: true, hasTouch: true });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
   await ctx.addInitScript(([d, df]) => { globalThis.__GEN2_DRAFT = d; try { localStorage.setItem('sloth_difficulty', df); } catch {} }, [id, diff]);
-  await ctx.route(/\/src\/main\.tsx(\?.*)?$/, async (r) => { const resp = await r.fetch(); r.fulfill({ response: resp, body: `import "/tools/engine/draftBoot.ts";\n${await resp.text()}` }); });
+  await ctx.route(/\/src\/main\.tsx(\?.*)?$/, async (r) => { const resp = await r.fetch({ timeout: 300000 }); r.fulfill({ response: resp, body: `import "/tools/engine/draftBoot.ts";\n${await resp.text()}` }); });
   const page = await ctx.newPage();
   page.on('pageerror', (e) => console.log('pageerror', e.message.slice(0, 200)));
   await page.goto(`http://127.0.0.1:${port}/?layout=1&lessons=off`, { timeout: 300000 });
