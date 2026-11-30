@@ -1,5 +1,39 @@
 # KIT-W3b: World 3's LEVEL bricks (R-165.505; content/kit, Opus 5.5 high). Branch t-kit-w3b, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP for 3-2 (box 5 KIT-W3b-e hand-over, 10:35 AM ET Mon 11-30 by `date`)
+Heads: t-kit-w3b **08101f1de** (2d57c55a5 + t-eng-w3 0060fbd26 by hash + R-165.628), tsc 0, generalitycheck PASS. Parked side branch
+t-kit-w3b-row32 **33ccd1045** = 602179ef7's row + b7798cd6b + the shelves brick (R-165.629's first piece). READY-32.md: NOT READY.
+1. **LEAD TO RULE (R-165.628's remainder)**: lureBots 3/6 on 08101f1de; the 3 reds (RING Normal/Easy, BAIT Normal) are the toys rolling at
+   x ~14,000 in 3-2's draft pool behind W3_ROOTS (child ends on the 240 s cap, lureBots.test.ts:68/:151; box5/childTrace.txt). Base
+   0060fbd26 is 6/6. Fix (a) the toys' own row (rootHarness ROOT_TOY '3-97' pattern) or (b) kitOf (lureHarness.ts:43) leaves W3_ROOTS and
+   the shelves out. Until it lands, NOTHING more goes into W3_LEVEL on t-kit-w3b: adding the shelves there made lureBots 2/6 and w3Noise's
+   call toy 'no roll lays the call toy' (w3Noise.test.ts:201, x3).
+2. **w3Shelves needs its ocelot socket** (the lead's R-165.629 note): w3Level.test.ts:87-96 holds every non-root W3_LEVEL brick to
+   ground/climb + ocelot sockets only; the shelves (floating, no ocelot) fail it ('floating'). Add an ocelot socket on the floor under the
+   shelves (allow ['ocelot'], floor >= 240 px) and EXTEND that test's rule to name the floating brick with its own invariants (free
+   shelves, the exit out of the floor's reach: w3Shelves.test.ts), never by dropping the check. Then the find socket ('+') fill on a row
+   that asks '+' (3-6's codes-trim line), its test + plant. A SECOND f shape is the next brick (Matt's variety rule: one f shape today).
+3. 3-2's own items: n8 Wm1& 'no hide laid' 16/16 -> the fern hide (w3-props#fern, pokey_scale 0.9; the standing ruling holds), a hide-
+   tagged W3 brick with test + plant; then the quiet line 16/16 (x ~27,000, 11-16 s) traced to file:line (box 4: the den laid twice 14/16,
+   pipeline.ts:463 fast floor). R1 again after each (probe/r1n32.mts on the row branch).
+4. Teach lines (step 3 of the packet): reference/story/lines-3-2.md is MISSING on the lead's branch; ask the lead where 3-2's approved
+   lines live before writing w3Teach32.
+5. Art (R4): the shelves draw as 'branch' ledges; place the float-ok pieces (w3-next#shelfS-s37, rimS-s11; origin/t-art-next).
+
+## Box 5: Polish check
+No stills: nothing reached a screen this box (the brick is on a parked branch, its art is not placed: R4; level.md rule 29, no stills of a
+stage whose bots are red). The built geometry was judged instead (rule 27; box5/probe/shelfLook.mts): the first build let the floor walk
+skip the shelves (exit bank only 80 px up: a 'walk' step is clamped) and Easy's wider shelves reached over the one below (a head bump);
+both fixed and held by w3Shelves.test (exit > 190 px over the floor; no piece under a shelf within 98 px), green on 8 rolls.
+## Box 5: Learned
+- A toy harness that picks 'the first X on any long floor' breaks the day the row gains bricks that lay X: pick by the toy's own anchor
+  (R-165.628). Toys must not share a growing level pool: every brick added to W3_LEVEL moves them (seen twice this box).
+- A 'walk' place with a big dy is clamped to a step; a raised exit is a 'jump' up off the last piece. Easy widens ledges: space floating
+  pieces for Easy's width, and read them in tests by build (thin), not by Normal's width.
+- Lessons applied: D36 (git status names the branch before each commit), D40 (the brick's art waits for its lay), D151/D168 (whole test
+  files of every changed source run: w3*.test, lureBots), D153 (every claim carries its counts line), D171 (bots/toys run first), level.md
+  rules 6, 22, 23, 27.
+
 ## Box 5: R-165.628 (the lead's ruling: mine, engine tier; ENGINE-FILE CHANGE: src/game/gen2/lureHarness.ts, lands with the line) (10:27 AM ET by `date`)
 - lureHarness.ts `toyOcelot(st, stone, patch)`: the ocelot on the STONE's floor whose round holds stone and patch (the bait finder's shape);
   built() uses it (was :73's any-floor pick); the same wrong pick at lureBots.test.ts:59 (callRun's e0) now uses it too.
