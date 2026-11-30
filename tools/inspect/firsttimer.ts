@@ -3095,7 +3095,6 @@ export class FirstTimerRun {
         return this.startJump(d, this.jumpFor(this.ground, d, here), true);
       }
       // in the air off a ledge he walked off: steer the way on; grab a trunk if he touches one on the way up
-      // (and he lets go when his carry brings him down at a run at the lip of a thorn bed: carryToLip)
       // (or his carry brings him down at a run at the lip of a thorn bed: he steers to come down short of it, carryToLip)
       const short = this.carryToLip(fdir);
       const out = short ? this.steerToLand(short.x, short.y) : this.overSmall(fdir) ? {} : side(fdir);
