@@ -32,6 +32,11 @@ STEPS:
    Normal one first (the worst case last time).
 5. Push t-art-w3cap; send '@parent' the hash, the spend and the stills. inventory.test (count of cut-but-unpacked pieces raised for the
    new stalks, the same way), artcheck PASS.
+6. R-165.649 (after the caps; no Hugging Face needed): 3-1 draws art shrunk more than 2.5x on screen 45.6 times a frame upright and
+   76-78 sideways (limit 32). Run ENG-W3LOOK-e's skydraw probe with NOSKY=1 (reference/qa-reports/ENG-W3LOOK-e/skydraw.mjs on
+   origin/t-eng-w3look-c) to list WHICH pieces are drawn >2.5x shrunk and at what drawn size; re-ship each at its drawn size (the
+   inventory's ship_px; no piece looks worse at 1x on a phone: a still of each before/after), artcheck PASS. Then the probe again:
+   shrunk within 32 both ways. If it does not fit your box, the piece list goes at the top of your EXACT NEXT STEP.
 Messages to the lead only for a question, the stills, or the hand-over.
 THE BAR: no claim without its counts line (CI #93). A test you commit, you run first. Never change a rule or a test to get past a defect
 (law 22). THE BOX: 28 minutes or 320k context (a sandbox job may finish past the line; terminate it, then hand over). At the line: commit,
