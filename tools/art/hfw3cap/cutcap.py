@@ -15,6 +15,31 @@ CPU, MAXH, FADE, TOPTOL = 2.5, 0.90 * 89.1, 0.40, 5
 tmp = tempfile.mktemp(suffix='.png')
 r = subprocess.run([sys.executable, '-I', 'tools/art/hfnext/cut.py', take, tmp, '1', 'glow'], capture_output=True, text=True); print(r.stdout.strip()); r.check_returncode()
 im = Image.open(tmp).convert('RGBA'); os.remove(tmp)
+# refill the stalk: cut.py's glow flood (40 px through px lighter than the grey) also reaches into the PALE STALK and un-mixes it (its
+# colour tinted cyan and thinned), leaving a hard band where the flood stops. Below the cap (the first row past the widest where the solid
+# run is under 45% of the cap), the stalk is each row's contiguous run of take px off the grey by > 45 through its middle column; its inside, 3 px in
+# from each end, gets the TAKE's own colour back (cut.py prints its box in take px at K 1) and full alpha.
+import re
+box = [int(v) for v in re.findall(r'np.int64\((\d+)\)', r.stdout)[:4]] or [int(v) for v in re.search(r'box \((\d+), (\d+), (\d+), (\d+)\)', r.stdout).groups()]
+T = np.asarray(Image.open(take).convert('RGB')).astype(np.float32)[box[1]:box[3], box[0]:box[2]]
+q = np.asarray(im).astype(np.float32); al = q[:, :, 3]
+wid = (al > 153).sum(axis=1); rmax = int(np.argmax(wid))
+below = np.where(wid[rmax:] < 0.45 * wid[rmax])[0]
+if len(below) and T.shape[:2] == q.shape[:2]:
+    # the stalk's extent from the TAKE (px well off the flat grey: the glow cut's alpha there is the flood's, not the paint's)
+    gbg = np.median(np.concatenate([T[0], T[:, 0], T[:, -1]]), axis=0); body = np.abs(T - gbg).max(axis=2) > 45
+    y0 = rmax + int(below[0]); mid = int(np.median(np.where(al[y0] > 127)[0]))
+    for y in range(y0, im.height):
+        if not body[y, mid]: continue
+        l = mid
+        while l > 0 and body[y, l - 1]: l -= 1
+        rr = mid
+        while rr < im.width - 1 and body[y, rr + 1]: rr += 1
+        if rr - l > 8:
+            q[y, l + 3: rr - 2, :3] = T[y, l + 3: rr - 2]; al[y, l + 3: rr - 2] = 255
+    q[:, :, 3] = al; im = Image.fromarray(q.astype(np.uint8))
+else:
+    print('stalk refill skipped (box', box, T.shape, q.shape, ')')
 a = np.asarray(im)[:, :, 3] / 255.0
 solid = a >= 0.6
 # the footing at the take's own size: the cap's top line and the columns whose top lies within TOPTOL world px of it
@@ -56,8 +81,14 @@ print('footing', f'{got:.1f}', 'of', units, 'OK' if abs(got - units) <= 0.02 * u
 if abs(got - units) > 0.02 * units: sys.exit(1)
 # fade the stalk's lower part: below the cap's underside, alpha ramps to 0 over the bottom FADE of the box
 y_f0 = round(im.height * (1 - FADE))
-ramp = np.ones(im.height, np.float32); ramp[y_f0:] = np.linspace(1, 0, im.height - y_f0) ** 1.4
+t = np.linspace(0, 1, im.height - y_f0); ramp = np.ones(im.height, np.float32); ramp[y_f0:] = 1 - t * t * (3 - 2 * t)   # smoothstep: no kink where it starts (a (1-t)^1.4 ramp showed a band)
 px[:, :, 3] *= ramp[:, None]
+# feather the halo's outer edge (cut.py's glow keying leaves it ragged at the grey's tolerance): where the piece is not solid paint
+# (alpha < 0.9), alpha = the lesser of itself and its blur, so the halo thins out smoothly instead of stopping at a frayed line
+from PIL import ImageFilter
+al = Image.fromarray(px[:, :, 3].clip(0, 255).astype(np.uint8)); bl = np.asarray(al.filter(ImageFilter.GaussianBlur(3 * CPU))).astype(np.float32)
+soft = px[:, :, 3] < 0.9 * 255
+px[:, :, 3] = np.where(soft, np.minimum(px[:, :, 3], bl), px[:, :, 3])
 # trim clear columns
 out = Image.fromarray(px.clip(0, 255).astype(np.uint8))
 bb = out.getbbox(); out = out.crop((bb[0], 0, bb[2], out.height)); x0 -= bb[0]; x1 -= bb[0]
