@@ -1,0 +1,19 @@
+  69 ERR pool short at slot (n: asks 'f' (floating): no f section in the pool)
+  54 ERR node code: V11
+  48 ERR node code: V14
+  30 ERR pool short at slot (n: asks 'b' (bounce): no b section in the pool)
+  30 ERR ask: node: content 'f' (floating): K of N sections are ground
+  24 ERR ask: node: hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+  24 ERR ask: node: shape ^ (rising): its sections rise N px
+  21 ERR ask: node: content 'b' (bounce): K of N sections are ground
+  16 ERR not enough enemies for the quota
+  16 ERR levelCheck: the quiet line over N s
+  12 ERR ask: node: content 'f' (floating): K of N sections are climb
+  12 ERR ask: node: threat ocelot*4: laid 3
+   6 ERR ask: node: threat ocelot*3: laid 1
+   6 ERR ask: node: content 'f' (floating): K of N sections are ground, climb
+   4 ERR ask: node: threat ocelot*2: laid 1
+   4 ERR ask: node: threat ocelot*4: laid 2
+   3 ERR ask: node: content 'b' (bounce): K of N sections are climb, ground
+   3 ERR Easy's quick player under the floor (N s, floor N s)
+   2 ERR ask: node: threat ocelot*3: laid 2

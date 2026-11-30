@@ -1,0 +1,119 @@
+8x normal ERR not enough enemies for the quota
+4x normal ERR pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+2x normal ERR pool short at slot 13 (n8 practise: asks 'b' (bounce): no b section in the pool)
+2x normal ERR pool short at slot 18 (n11 practise: asks 'f' (floating): no f section in the pool)
+1x normal ERR pool short at slot 19 (n11 practise: asks 'f' (floating): no f section in the pool)
+5x normal ERR node code: V11 at token 11: 4 of 7 content nodes are 'g' (cap 3)
+5x normal ERR node code: V14 at token 1: 4 'g' nodes for a deal of 2
+8x normal ERR node code: V14 at token 1: 0 'f' nodes for a deal of 2
+2x normal ERR ask: node n3 "Pc1<": content 'f' (floating): 1 of 1 sections are climb
+1x normal ERR ask: node n4 "Xg1>": threat ocelot*3: laid 1
+2x normal ERR ask: node n6 "Wc1>": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+4x normal ERR ask: node n8 "Pg1^<": content 'b' (bounce): 1 of 1 sections are ground
+8x normal ERR ask: node n9 "Cc1^>": shape ^ (rising): its sections rise 0 px
+1x normal ERR ask: node n11 "Pg1^<": content 'f' (floating): 2 of 2 sections are ground
+6x normal ERR ask: node n12 "Sg1<": threat ocelot*4: laid 3
+1x normal ERR the quiet line: 6.5 s with nothing to do at x 19245, over 4 s (the goal run-out excluded)
+5x normal ERR pool short at slot 4 (n3 practise: asks 'f' (floating): no f section in the pool)
+4x normal ERR pool short at slot 14 (n8 practise: asks 'b' (bounce): no b section in the pool)
+4x normal ERR pool short at slot 15 (n8 practise: asks 'b' (bounce): no b section in the pool)
+5x normal ERR pool short at slot 20 (n11 practise: asks 'f' (floating): no f section in the pool)
+3x normal ERR node code: V11 at token 11: 5 of 7 content nodes are 'g' (cap 3)
+4x normal ERR node code: V11 at token 3: 'g' on two neighbouring content nodes
+4x normal ERR node code: V11 at token 4: 'g' on two neighbouring content nodes
+3x normal ERR node code: V14 at token 1: 5 'g' nodes for a deal of 2
+1x normal ERR ask: node n3 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+1x normal ERR ask: node n8 "Pg1<": content 'b' (bounce): 2 of 2 sections are ground
+1x normal ERR ask: node n9 "Cc1^>": threat ocelot*2: laid 1
+3x normal ERR ask: node n11 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+2x normal ERR ask: node n12 "Sg1<": threat ocelot*4: laid 2
+1x normal ERR the quiet line: 6.2 s with nothing to do at x 19647, over 4 s (the goal run-out excluded)
+1x normal ERR node code: V11 at token 8: 'c' on two neighbouring content nodes
+1x normal ERR node code: V11 at token 9: 'c' on two neighbouring content nodes
+1x normal ERR ask: node n3 "Pg1_<": content 'f' (floating): 2 of 2 sections are ground, climb
+2x normal ERR ask: node n4 "Xg1^>": threat ocelot*3: laid 1
+3x normal ERR ask: node n6 "Wc1^>": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+1x normal ERR ask: node n8 "Pc1<": content 'b' (bounce): 2 of 2 sections are climb, ground
+1x normal ERR the quiet line: 6.3 s with nothing to do at x 20157, over 4 s (the goal run-out excluded)
+3x normal ERR pool short at slot 5 (n3 practise: asks 'f' (floating): no f section in the pool)
+1x normal ERR ask: node n3 "Pg1<": content 'f' (floating): 2 of 2 sections are ground, climb
+1x normal ERR ask: node n4 "Xg1_>": threat ocelot*3: laid 2
+3x normal ERR ask: node n6 "Wc1_>": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+1x normal ERR ask: node n11 "Pg1_<": content 'f' (floating): 1 of 1 sections are ground
+1x normal ERR the quiet line: 7.4 s with nothing to do at x 8791, over 4 s (the goal run-out excluded)
+2x normal ERR pool short at slot 21 (n11 practise: asks 'f' (floating): no f section in the pool)
+1x normal ERR pool short at slot 22 (n11 practise: asks 'f' (floating): no f section in the pool)
+1x normal ERR ask: node n3 "Pc1<": content 'f' (floating): 2 of 2 sections are climb
+2x normal ERR ask: node n8 "Pg1_<": content 'b' (bounce): 1 of 1 sections are ground
+1x normal ERR ask: node n11 "Pg1_<": content 'f' (floating): 2 of 2 sections are ground
+1x normal ERR the quiet line: 5.7 s with nothing to do at x 19405, over 4 s (the goal run-out excluded)
+1x normal ERR ask: node n3 "Pc1_<": content 'f' (floating): 1 of 1 sections are climb
+1x normal ERR the quiet line: 7 s with nothing to do at x 11198, over 4 s (the goal run-out excluded)
+1x normal ERR ask: node n3 "Pg1^<": content 'f' (floating): 2 of 2 sections are ground
+1x normal ERR ask: node n11 "Pg1<": content 'f' (floating): 2 of 2 sections are ground
+1x normal ERR the quiet line: 6.8 s with nothing to do at x 8697, over 4 s (the goal run-out excluded)
+1x normal ERR ask: node n3 "Pc1<": threat ocelot*2: laid 1
+1x normal ERR ask: node n11 "Pg1^<": content 'f' (floating): 1 of 1 sections are ground
+1x normal ERR the quiet line: 7.2 s with nothing to do at x 17847, over 4 s (the goal run-out excluded)
+8x easy ERR not enough enemies for the quota
+8x easy ERR pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+4x easy ERR pool short at slot 13 (n8 practise: asks 'b' (bounce): no b section in the pool)
+4x easy ERR pool short at slot 18 (n11 practise: asks 'f' (floating): no f section in the pool)
+2x easy ERR pool short at slot 19 (n11 practise: asks 'f' (floating): no f section in the pool)
+10x easy ERR node code: V11 at token 11: 4 of 7 content nodes are 'g' (cap 3)
+10x easy ERR node code: V14 at token 1: 4 'g' nodes for a deal of 2
+16x easy ERR node code: V14 at token 1: 0 'f' nodes for a deal of 2
+4x easy ERR ask: node n3 "Pc1<": content 'f' (floating): 1 of 1 sections are climb
+1x easy ERR ask: node n4 "Xg1>": threat ocelot*3: laid 1
+4x easy ERR ask: node n6 "Wc1>": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+8x easy ERR ask: node n8 "Pg1^<": content 'b' (bounce): 1 of 1 sections are ground
+16x easy ERR ask: node n9 "Cc1^>": shape ^ (rising): its sections rise 0 px
+2x easy ERR ask: node n11 "Pg1^<": content 'f' (floating): 2 of 2 sections are ground
+6x easy ERR ask: node n12 "Sg1<": threat ocelot*4: laid 3
+1x easy ERR the quiet line: 6.5 s with nothing to do at x 19245, over 4 s (the goal run-out excluded)
+1x easy ERR Easy's quick player under the floor (137.6 s, floor 142.9 s)
+10x easy ERR pool short at slot 4 (n3 practise: asks 'f' (floating): no f section in the pool)
+8x easy ERR pool short at slot 14 (n8 practise: asks 'b' (bounce): no b section in the pool)
+8x easy ERR pool short at slot 15 (n8 practise: asks 'b' (bounce): no b section in the pool)
+10x easy ERR pool short at slot 20 (n11 practise: asks 'f' (floating): no f section in the pool)
+6x easy ERR node code: V11 at token 11: 5 of 7 content nodes are 'g' (cap 3)
+8x easy ERR node code: V11 at token 3: 'g' on two neighbouring content nodes
+8x easy ERR node code: V11 at token 4: 'g' on two neighbouring content nodes
+6x easy ERR node code: V14 at token 1: 5 'g' nodes for a deal of 2
+2x easy ERR ask: node n3 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+2x easy ERR ask: node n8 "Pg1<": content 'b' (bounce): 2 of 2 sections are ground
+1x easy ERR ask: node n9 "Cc1^>": threat ocelot*2: laid 1
+6x easy ERR ask: node n11 "Pg1<": content 'f' (floating): 1 of 1 sections are ground
+2x easy ERR ask: node n12 "Sg1<": threat ocelot*4: laid 2
+1x easy ERR the quiet line: 6.2 s with nothing to do at x 19647, over 4 s (the goal run-out excluded)
+1x easy ERR Easy's quick player under the floor (127.2 s, floor 142.9 s)
+2x easy ERR node code: V11 at token 8: 'c' on two neighbouring content nodes
+2x easy ERR node code: V11 at token 9: 'c' on two neighbouring content nodes
+2x easy ERR ask: node n3 "Pg1_<": content 'f' (floating): 2 of 2 sections are ground, climb
+2x easy ERR ask: node n4 "Xg1^>": threat ocelot*3: laid 1
+6x easy ERR ask: node n6 "Wc1^>": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+2x easy ERR ask: node n8 "Pc1<": content 'b' (bounce): 2 of 2 sections are climb, ground
+1x easy ERR the quiet line: 6.3 s with nothing to do at x 20157, over 4 s (the goal run-out excluded)
+6x easy ERR pool short at slot 5 (n3 practise: asks 'f' (floating): no f section in the pool)
+2x easy ERR ask: node n3 "Pg1<": content 'f' (floating): 2 of 2 sections are ground, climb
+1x easy ERR ask: node n4 "Xg1_>": threat ocelot*3: laid 2
+6x easy ERR ask: node n6 "Wc1_>": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+2x easy ERR ask: node n11 "Pg1_<": content 'f' (floating): 1 of 1 sections are ground
+1x easy ERR the quiet line: 7.4 s with nothing to do at x 8791, over 4 s (the goal run-out excluded)
+4x easy ERR pool short at slot 21 (n11 practise: asks 'f' (floating): no f section in the pool)
+2x easy ERR pool short at slot 22 (n11 practise: asks 'f' (floating): no f section in the pool)
+2x easy ERR ask: node n3 "Pc1<": content 'f' (floating): 2 of 2 sections are climb
+4x easy ERR ask: node n8 "Pg1_<": content 'b' (bounce): 1 of 1 sections are ground
+2x easy ERR ask: node n11 "Pg1_<": content 'f' (floating): 2 of 2 sections are ground
+1x easy ERR the quiet line: 5.7 s with nothing to do at x 19405, over 4 s (the goal run-out excluded)
+2x easy ERR ask: node n3 "Pc1_<": content 'f' (floating): 1 of 1 sections are climb
+1x easy ERR the quiet line: 7 s with nothing to do at x 11198, over 4 s (the goal run-out excluded)
+1x easy ERR Easy's quick player under the floor (125.4 s, floor 142.9 s)
+2x easy ERR ask: node n3 "Pg1^<": content 'f' (floating): 2 of 2 sections are ground
+2x easy ERR ask: node n11 "Pg1<": content 'f' (floating): 2 of 2 sections are ground
+1x easy ERR the quiet line: 6.8 s with nothing to do at x 8697, over 4 s (the goal run-out excluded)
+1x easy ERR ask: node n3 "Pc1<": threat ocelot*2: laid 1
+2x easy ERR ask: node n11 "Pg1^<": content 'f' (floating): 1 of 1 sections are ground
+1x easy ERR the quiet line: 7.2 s with nothing to do at x 17847, over 4 s (the goal run-out excluded)
+clean 0/16
+(3-9 rolled in 83 s on 0060fbd26, code: A Pg1&<:#dark:&ocelot*1 Pf1&<:#dark:&ocelot*2 Xg1&>:#dark:&ocelot*3 R Wc1>:#thornvine@doze R Pb1&<:&ocelot*2 Cc1^&>:#dark:&ocelot*2 R Pf1&<:#dark:&ocelot*2 Sg1&<:#dark:&ocelot*4 E)

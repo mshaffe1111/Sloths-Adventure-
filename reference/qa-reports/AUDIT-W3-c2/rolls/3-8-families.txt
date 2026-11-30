@@ -1,0 +1,11 @@
+ 144 ERR ask: node: hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+  93 ERR pool short at slot (n: asks 'f' (floating): no f section in the pool)
+  84 ERR node code: V11
+  72 ERR ask: node: content 's' (swing): Later: the swing vine (liana) as a content block: its emitter keyed by letter is not built
+  48 ERR node code: V14
+  30 ERR ask: node: content 'f' (floating): K of N sections are ground
+  16 ERR levelCheck: the quiet line over N s
+  15 ERR ask: node: shape ^ (rising): its sections rise -N px
+   9 ERR ask: node: content 'f' (floating): K of N sections are climb, ground
+   6 ERR ask: node: content 'f' (floating): K of N sections are climb
+   3 ERR ask: node: content 'f' (floating): K of N sections are ground, climb

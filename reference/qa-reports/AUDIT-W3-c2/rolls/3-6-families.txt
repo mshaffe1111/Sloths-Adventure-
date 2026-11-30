@@ -1,0 +1,19 @@
+ 144 ERR pool short at slot (n: asks 'f' (floating): no f section in the pool)
+ 120 ERR ask: node: find (+): no find laid
+ 120 ERR ask: node: reward +keepsake: no find laid
+ 105 ERR node code: V11
+  54 ERR node code: V14
+  48 ERR pool short at slot (n: asks 'b' (bounce): no b section in the pool)
+  33 ERR ask: node: content 'f' (floating): K of N sections are ground
+  24 ERR ask: node: shape ^ (rising): its sections rise N px
+  16 ERR not enough relics for the quota
+  16 ERR levelCheck: the quiet line over N s
+  15 ERR ask: node: content 'b' (bounce): K of N sections are ground
+  15 ERR ask: node: content 'f' (floating): K of N sections are ground, climb
+  15 ERR ask: node: content 'f' (floating): K of N sections are climb, ground
+   9 ERR ask: node: content 'f' (floating): K of N sections are climb
+   8 ERR Easy could not lay Normal's plan
+   3 ERR ask: node: content 'b' (bounce): K of N sections are ground, climb
+   3 ERR ask: node: hazard #dark: no dark zone in its span
+   3 ERR ask: node: content 'b' (bounce): K of N sections are climb
+   3 ERR ask: node: content 'b' (bounce): K of N sections are climb, ground
