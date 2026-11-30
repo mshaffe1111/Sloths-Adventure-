@@ -1,0 +1,104 @@
+TAP version 13
+# BEATS31 counts: 16 rolls, 14 misses
+#   normal 1: b2 w3-31-soft-shelves tops 1352,1530,1722,1907 steps 178,192,185 hurt 0; b5 w3-two-roots; b7 w3-cap-steps
+#   easy 1: b2 w3-31-soft-shelves tops 1352,1358,1530,1531,1722,1907 steps 6,172,1,191,185 hurt 0; b5 w3-two-roots; b7 w3-cap-steps
+#   normal 2: b2 w3-31-soft-shelves tops 1300,1485,1594,1679,1856 steps 185,109,85,177 hurt 0; b5 w3-two-roots; b7 w3-cap-steps
+#   easy 2: b2 w3-31-soft-shelves tops 1300,1485,1501,1679,1856 steps 185,16,178,177 hurt 0; b5 w3-two-roots; b7 w3-cap-steps
+#   normal 3: b2 w3-31-soft-shelves tops 1299,1466,1501,1662,1824 steps 167,35,161,162 hurt 0; b5 w3-two-roots; b7 w3-cap-steps
+#   easy 3: b2 w3-31-soft-shelves tops 1299,1466,1501,1662,1674,1824 steps 167,35,161,12,150 hurt 0; b5 w3-two-roots; b7 w3-cap-steps
+#   normal 4: b2 w3-31-soft-shelves tops 1302,1480,1668,1828 steps 178,188,160 hurt 0; b5 w3-two-roots; b7 w3-cap-down
+#   easy 4: b2 w3-31-soft-shelves tops 1302,1480,1501,1668,1828 steps 178,21,167,160 hurt 0; b5 w3-two-roots; b7 w3-cap-down
+#   normal 5: b2 w3-drops
+#   easy 5: b2 w3-drops
+#   normal 6: b2 w3-31-soft-shelves tops 1313,1512,1606,1688,1881 steps 199,94,82,193 hurt 0; b5 w3-two-roots; b7 w3-cap-down
+#   easy 6: b2 w3-31-soft-shelves tops 1313,1319,1492,1512,1688,1881 steps 6,173,20,176,193 hurt 0; b5 w3-two-roots; b7 w3-cap-down
+#   normal 7: b2 w3-31-soft-shelves tops 1303,1482,1585,1671,1835 steps 179,103,86,164 hurt 0; b5 w3-two-roots; b7 w3-cap-steps
+#   easy 7: b2 w3-31-soft-shelves tops 1303,1482,1501,1671,1835 steps 179,19,170,164 hurt 0; b5 w3-two-roots; b7 w3-cap-steps
+#   normal 8: b2 w3-31-soft-shelves tops 1316,1490,1609,1680,1843 steps 174,119,71,163 hurt 0; b5 w3-two-roots; b7 w3-cap-down
+#   easy 8: b2 w3-31-soft-shelves tops 1316,1322,1490,1495,1680,1843 steps 6,168,5,185,163 hurt 0; b5 w3-two-roots; b7 w3-cap-down
+# Subtest: w3-31-soft-shelves declares three walk-off drops of 160-200 px, none hurt, a descent of ground
+ok 1 - w3-31-soft-shelves declares three walk-off drops of 160-200 px, none hurt, a descent of ground
+  ---
+  duration_ms: 1.870172
+  type: 'test'
+  ...
+# Subtest: on every roll of 3-1's real row, both settings, beats 2, 5 and 7 lay what 3-1.md asks (read from the built stage)
+not ok 2 - on every roll of 3-1's real row, both settings, beats 2, 5 and 7 lay what 3-1.md asks (read from the built stage)
+  ---
+  duration_ms: 360943.222299
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Beats31.test.ts:43:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    easy 1: beat 2 built shelf tops 1352,1358,1530,1531,1722,1907 (want four, each 160-200 below the last; steps 6,172,1,191,185)
+    normal 2: beat 2 built shelf tops 1300,1485,1594,1679,1856 (want four, each 160-200 below the last; steps 185,109,85,177)
+    easy 2: beat 2 built shelf tops 1300,1485,1501,1679,1856 (want four, each 160-200 below the last; steps 185,16,178,177)
+    normal 3: beat 2 built shelf tops 1299,1466,1501,1662,1824 (want four, each 160-200 below the last; steps 167,35,161,162)
+    easy 3: beat 2 built shelf tops 1299,1466,1501,1662,1674,1824 (want four, each 160-200 below the last; steps 167,35,161,12,150)
+    easy 4: beat 2 built shelf tops 1302,1480,1501,1668,1828 (want four, each 160-200 below the last; steps 178,21,167,160)
+    normal 5: beat 2 lays w3-drops (want w3-31-soft-shelves)
+    easy 5: beat 2 lays w3-drops (want w3-31-soft-shelves)
+    normal 6: beat 2 built shelf tops 1313,1512,1606,1688,1881 (want four, each 160-200 below the last; steps 199,94,82,193)
+    easy 6: beat 2 built shelf tops 1313,1319,1492,1512,1688,1881 (want four, each 160-200 below the last; steps 6,173,20,176,193)
+    normal 7: beat 2 built shelf tops 1303,1482,1585,1671,1835 (want four, each 160-200 below the last; steps 179,103,86,164)
+    easy 7: beat 2 built shelf tops 1303,1482,1501,1671,1835 (want four, each 160-200 below the last; steps 179,19,170,164)
+    normal 8: beat 2 built shelf tops 1316,1490,1609,1680,1843 (want four, each 160-200 below the last; steps 174,119,71,163)
+    easy 8: beat 2 built shelf tops 1316,1322,1490,1495,1680,1843 (want four, each 160-200 below the last; steps 6,168,5,185,163)
+    + actual - expected
+    
+    + [
+    +   'easy 1: beat 2 built shelf tops 1352,1358,1530,1531,1722,1907 (want four, each 160-200 below the last; steps 6,172,1,191,185)',
+    +   'normal 2: beat 2 built shelf tops 1300,1485,1594,1679,1856 (want four, each 160-200 below the last; steps 185,109,85,177)',
+    +   'easy 2: beat 2 built shelf tops 1300,1485,1501,1679,1856 (want four, each 160-200 below the last; steps 185,16,178,177)',
+    +   'normal 3: beat 2 built shelf tops 1299,1466,1501,1662,1824 (want four, each 160-200 below the last; steps 167,35,161,162)',
+    +   'easy 3: beat 2 built shelf tops 1299,1466,1501,1662,1674,1824 (want four, each 160-200 below the last; steps 167,35,161,12,150)',
+    +   'easy 4: beat 2 built shelf tops 1302,1480,1501,1668,1828 (want four, each 160-200 below the last; steps 178,21,167,160)',
+    +   'normal 5: beat 2 lays w3-drops (want w3-31-soft-shelves)',
+    +   'easy 5: beat 2 lays w3-drops (want w3-31-soft-shelves)',
+    +   'normal 6: beat 2 built shelf tops 1313,1512,1606,1688,1881 (want four, each 160-200 below the last; steps 199,94,82,193)',
+    +   'easy 6: beat 2 built shelf tops 1313,1319,1492,1512,1688,1881 (want four, each 160-200 below the last; steps 6,173,20,176,193)',
+    +   'normal 7: beat 2 built shelf tops 1303,1482,1585,1671,1835 (want four, each 160-200 below the last; steps 179,103,86,164)',
+    +   'easy 7: beat 2 built shelf tops 1303,1482,1501,1671,1835 (want four, each 160-200 below the last; steps 179,19,170,164)',
+    +   'normal 8: beat 2 built shelf tops 1316,1490,1609,1680,1843 (want four, each 160-200 below the last; steps 174,119,71,163)',
+    +   'easy 8: beat 2 built shelf tops 1316,1322,1490,1495,1680,1843 (want four, each 160-200 below the last; steps 6,168,5,185,163)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'easy 1: beat 2 built shelf tops 1352,1358,1530,1531,1722,1907 (want four, each 160-200 below the last; steps 6,172,1,191,185)'
+    1: 'normal 2: beat 2 built shelf tops 1300,1485,1594,1679,1856 (want four, each 160-200 below the last; steps 185,109,85,177)'
+    2: 'easy 2: beat 2 built shelf tops 1300,1485,1501,1679,1856 (want four, each 160-200 below the last; steps 185,16,178,177)'
+    3: 'normal 3: beat 2 built shelf tops 1299,1466,1501,1662,1824 (want four, each 160-200 below the last; steps 167,35,161,162)'
+    4: 'easy 3: beat 2 built shelf tops 1299,1466,1501,1662,1674,1824 (want four, each 160-200 below the last; steps 167,35,161,12,150)'
+    5: 'easy 4: beat 2 built shelf tops 1302,1480,1501,1668,1828 (want four, each 160-200 below the last; steps 178,21,167,160)'
+    6: 'normal 5: beat 2 lays w3-drops (want w3-31-soft-shelves)'
+    7: 'easy 5: beat 2 lays w3-drops (want w3-31-soft-shelves)'
+    8: 'normal 6: beat 2 built shelf tops 1313,1512,1606,1688,1881 (want four, each 160-200 below the last; steps 199,94,82,193)'
+    9: 'easy 6: beat 2 built shelf tops 1313,1319,1492,1512,1688,1881 (want four, each 160-200 below the last; steps 6,173,20,176,193)'
+    10: 'normal 7: beat 2 built shelf tops 1303,1482,1585,1671,1835 (want four, each 160-200 below the last; steps 179,103,86,164)'
+    11: 'easy 7: beat 2 built shelf tops 1303,1482,1501,1671,1835 (want four, each 160-200 below the last; steps 179,19,170,164)'
+    12: 'normal 8: beat 2 built shelf tops 1316,1490,1609,1680,1843 (want four, each 160-200 below the last; steps 174,119,71,163)'
+    13: 'easy 8: beat 2 built shelf tops 1316,1322,1490,1495,1680,1843 (want four, each 160-200 below the last; steps 6,168,5,185,163)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Beats31.test.ts:71:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 361654.558228
+EXIT 1

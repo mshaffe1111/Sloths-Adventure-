@@ -1,0 +1,113 @@
+start 10:52:56
+R1n: the REAL row, DRAFT_TABLE '3-1' kit 'w3-31' travel 'down'; its graphs: w3-31-arc=A Tg1:#soft D_ Pf1<:#dark Xg1>:#dark R Dc1_ Wf1>:#dark@puff R Pb1< Cg1>:#dark@puff R Sg1_<:#dark E
+R1n normal 1: REFUSED(other) beats 14/14 codeErrors 2 flags 0 other 3
+    laid=A Tg1< Dg1_> Pf1^< Xg1^> R Dc1_> Wf1^> R Pb< Cg1_> R Sg1_< E
+    pool short at slot 7 (n7 descent: no section for the job left)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 3: 'g' on two neighbouring content nodes
+R1n easy 1: REFUSED(other) beats 14/14 codeErrors 2 flags 0 other 7
+    laid=A Tg1< Dg1_> Pf1^< Xg1^> R Dc1_> Wf1^> R Pb< Cg1_> R Sg1_< E
+    pool short at slot 7 (n7 descent: no section for the job left)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 3: 'g' on two neighbouring content nodes
+    pool short at slot 7 (n7 descent: no section for the job left)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+R1n normal 2: REFUSED(other) beats 14/14 codeErrors 2 flags 0 other 3
+    laid=A Tg1< Dg1_< Pf1< Xg1> R Dc1_> Wf1> R Pb< Cg1> R Sg1_< E
+    pool short at slot 7 (n7 descent: no section for the job left)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 3: 'g' on two neighbouring content nodes
+R1n easy 2: REFUSED(other) beats 14/14 codeErrors 2 flags 0 other 6
+    laid=A Tg1< Dg1_< Pf1< Xg1> R Dc1_> Wf1> R Pb< Cg1> R Sg1_< E
+    pool short at slot 7 (n7 descent: no section for the job left)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 3: 'g' on two neighbouring content nodes
+    pool short at slot 7 (n7 descent: no section for the job left)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+R1n normal 3: REFUSED(other) beats 14/14 codeErrors 2 flags 0 other 3
+    laid=A Tg1> Dg1_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cg1> R Sg1_< E
+    pool short at slot 7 (n7 descent: no section for the job left)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 3: 'g' on two neighbouring content nodes
+R1n easy 3: REFUSED(other) beats 14/14 codeErrors 2 flags 0 other 6
+    laid=A Tg1> Dg1_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cg1> R Sg1_< E
+    pool short at slot 7 (n7 descent: no section for the job left)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 3: 'g' on two neighbouring content nodes
+    pool short at slot 7 (n7 descent: no section for the job left)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+R1n normal 4: REFUSED(other) beats 14/14 codeErrors 2 flags 0 other 3
+    laid=A Tg1< Dg1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cg1_> R Sg1_< E
+    pool short at slot 7 (n7 descent: no section for the job left)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 3: 'g' on two neighbouring content nodes
+R1n easy 4: REFUSED(other) beats 14/14 codeErrors 2 flags 0 other 6
+    laid=A Tg1< Dg1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cg1_> R Sg1_< E
+    pool short at slot 7 (n7 descent: no section for the job left)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 3: 'g' on two neighbouring content nodes
+    pool short at slot 7 (n7 descent: no section for the job left)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+R1n normal 5: REFUSED(other) beats 14/14 codeErrors 2 flags 0 other 4
+    laid=A Tg1> Dg1_< Pf1< Xg1> R Dc1_< Wf1> R Pb< Cg1_> R Sg1_< E
+    pool short at slot 7 (n7 descent: no section for the job left)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 3: 'g' on two neighbouring content nodes
+    tower: the hurt floor at x 593..686 lies under the descent at x 680 off y 2247: coming down costs a heart
+R1n easy 5: REFUSED(other) beats 14/14 codeErrors 2 flags 0 other 7
+    laid=A Tg1> Dg1_< Pf1< Xg1> R Dc1_< Wf1> R Pb< Cg1_> R Sg1_< E
+    pool short at slot 7 (n7 descent: no section for the job left)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 3: 'g' on two neighbouring content nodes
+    tower: the hurt floor at x 593..686 lies under the descent at x 680 off y 2247: coming down costs a heart
+    pool short at slot 7 (n7 descent: no section for the job left)
+R1n normal 6: REFUSED(other) beats 14/14 codeErrors 2 flags 0 other 3
+    laid=A Tg1> Dg1_> Pf1^< Xg1> R Dc1_> Wf1> R Pb< Cg1^> R Sg1_< E
+    pool short at slot 7 (n7 descent: no section for the job left)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 3: 'g' on two neighbouring content nodes
+R1n easy 6: REFUSED(other) beats 14/14 codeErrors 2 flags 0 other 6
+    laid=A Tg1> Dg1_> Pf1^< Xg1> R Dc1_> Wf1> R Pb< Cg1^> R Sg1_< E
+    pool short at slot 7 (n7 descent: no section for the job left)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 3: 'g' on two neighbouring content nodes
+    pool short at slot 7 (n7 descent: no section for the job left)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+R1n normal 7: REFUSED(other) beats 14/14 codeErrors 2 flags 0 other 4
+    laid=A Tg1< Dg1_< Pf1_< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sg1_< E
+    pool short at slot 7 (n7 descent: no section for the job left)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 3: 'g' on two neighbouring content nodes
+    tower: the hurt floor at x 588..684 lies under the descent at x 681 off y 2621: coming down costs a heart
+R1n easy 7: REFUSED(other) beats 14/14 codeErrors 2 flags 0 other 7
+    laid=A Tg1< Dg1_< Pf1_< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sg1_< E
+    pool short at slot 7 (n7 descent: no section for the job left)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 3: 'g' on two neighbouring content nodes
+    tower: the hurt floor at x 588..684 lies under the descent at x 681 off y 2621: coming down costs a heart
+    pool short at slot 7 (n7 descent: no section for the job left)
+R1n normal 8: REFUSED(other) beats 14/14 codeErrors 2 flags 0 other 3
+    laid=A Tg1< Dg1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sg1_< E
+    pool short at slot 7 (n7 descent: no section for the job left)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 3: 'g' on two neighbouring content nodes
+R1n easy 8: REFUSED(other) beats 14/14 codeErrors 2 flags 0 other 6
+    laid=A Tg1< Dg1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sg1_< E
+    pool short at slot 7 (n7 descent: no section for the job left)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+    node code: V11 at token 3: 'g' on two neighbouring content nodes
+    pool short at slot 7 (n7 descent: no section for the job left)
+    node code: V11 at token 11: 4 of 8 content nodes are 'g' (cap 3)
+R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS ONLY, 16 refused on something else, 0 threw; 16/16 lay every asked beat
+R1n FAMILIES (rolls of 16 carrying each):
+  16/16 pool short at slot # (n# descent: no section for the job left)
+  16/16 node code: V# at token #: # of # content nodes are 'g' (cap #)
+  16/16 node code: V# at token #: 'g' on two neighbouring content nodes
+  4/16 tower: the hurt floor at x #..# lies under the descent at x # off y #: coming down costs a heart
+  1/16 tower: the soft floor at x #..# lies under the descent at x # off y #: coming down sets him back on the shelf 
+  other-kind x24: pool short at slot # (n# descent: no section for the job left)
+  other-kind x24: node code: V# at token #: # of # content nodes are 'g' (cap #)
+  other-kind x24: node code: V# at token #: 'g' on two neighbouring content nodes
+  other-kind x4: tower: the hurt floor at x #..# lies under the descent at x # off y #: coming down costs a
+  other-kind x1: tower: the soft floor at x #..# lies under the descent at x # off y #: coming down sets hi
+end 10:58:58

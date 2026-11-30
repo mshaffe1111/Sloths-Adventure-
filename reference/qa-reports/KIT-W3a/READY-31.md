@@ -1,5 +1,18 @@
 # READY-31: 3-1's entry gate (two-hour-level.md §3, R1-R7). KIT-W3a box y; written on t-kit-w3a (4db97ab4b = the merges of t-kit-w3a-sig2 84d005d2f and t-eng-w3 c020ffa31 BY HASH; the dyPx pass ff839793e on top)
 
+## BOX ac (11:04 AM Mon 11-30 ET): R1-R7 on t-kit-w3a 8d71a746a (= a3521c9a2's src); 3-1 is NOT READY
+| R | State | Proof or what is missing (owner) |
+|---|---|---|
+| R1 | MET on a3521c9a2 | boxab/r1n-a3521c9a2.txt: 'R1n COUNTS: 16 rolls on the real row: 16 clean, 0 refused on FLAGS ONLY, 0 refused on something else, 0 threw; 16/16 lay every asked beat'. BUT the design check (TAIL-31-a's first look) finds 2 beats laying the wrong brick, below: R1 re-runs after any fix. |
+| R1-design | NOT MET | beat 2 'D_' (3-1.md:24 three soft shelves) lays w3-two-roots/w3-cap-down/w3-cap-steps. A ground brick for it (t-kit-w3a-soft 7a455ebe2, NOT for merge) lays at D_ 14/16 but R1 goes 'R1n COUNTS: 16 rolls on the real row: 0 clean, ... 16 refused on something else' (boxac/r1n-soft.txt; boxac/v11-errors.txt: 'V11 at token 11: 4 of 8 content nodes are g (cap 3)', 'V11 at token 3: g on two neighbouring content nodes', 'pool short at slot 7 (n7 descent)'). The design string refuses a ground beat 2: RULING asked of the lead (re-word to a climb/bounce shape, or a bounce-typed soft brick). Beat 3 'Pf1' (3-1.md:25 glowing caps, always lit): shape matches (w3-shelf-hops, plain hops); art w1-fungus-shelf-big 'needs fix' (inventory w3.json) = R4, art lane; an always-lit World 3 cap light = ENGINE-WORTHY (dark.ts:7-9: every glow sleeps but the mouth's). |
+| R2 | PART | t-eng-w3 0060fbd26 merged by hash (b64e88040). Waiting: the moonlight stair, the thorn shelves (with the lead's 11-30 ruling: every hurt landing inside a light that wakes before he decides, proven per roll + plant), ENG-W3LOOK's look fixes + glowworm sky (engine lane). |
+| R3 | PART | three teach lines laid: w3Teach31 '# tests 3 # pass 3 # fail 0', 'TEACH31 DISTANCE counts: 16 rolls x 3 lines, 0 misses' (boxab/teach31.txt); plant 48 misses. Re-run after beat 2's fix (the drop line's thing moves). Not yet seen on a still (the tail). |
+| R4 | PART | beat 3's glowing cap art 'needs fix' (art lane). Rest as box y's row below. |
+| R5 | waits | on R1-design and R2. |
+| R6 | NOT MET | 8 suite reds on 3-1's head, all 3-1's OWN (the lead 11-30: base 0060fbd26 darkBots 38/38, dark.test 25/25): darkBots.test.ts :198 :391 :427 :602 :849; dark.test.ts :44 :150 :300 (TAIL-31-b on b64e8804). UNTRACED this box (owner: KIT-W3a next box, step 4). castBots x40 on the final head: not run. |
+| R7 | MET | 3-1.md (design row, targets :14-15). |
+NOT RUN this box: the whole w3 test files (D168); w3Sig31 started 11:01 AM ET on 8d71a746a, still running at the line (to -late); dark.test, darkBots.
+
 3-1 is NOT READY. Every row below names its tool, its counts line and the hash it ran on, or what it waits on.
 
 **Box z (11-29) EARLY WARNING, NOT LANDED:** on the scratch tree t-kit-w3a-try 1e9307634 (t-kit-w3a 5e14db124 + 03b7c2f39 (a) + 018c391e7 R-165.617 + 3db4b1181 R-165.615 BY HASH + 'hurt: true' on w3-31-thorn-gaps) R1 reads 'R1n COUNTS: 16 rolls on the real row: 16 clean, 0 refused on FLAGS ONLY, 0 refused on something else, 0 threw; 16/16 lay every asked beat' (boxz/r1n-try.txt); thorn gaps hurt 16/16 (boxz/dydrops-try.txt). R1 on t-kit-w3a itself stays NOT MET until those three land; R-165.609 landed here (250225909).
