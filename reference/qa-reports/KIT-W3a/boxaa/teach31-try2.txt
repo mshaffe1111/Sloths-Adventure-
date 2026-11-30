@@ -1,0 +1,40 @@
+TAP version 13
+# TEACH31 counts: 16 rolls x 3 lines, 0 misses
+#   normal 1: still w3-arrive-3-1 x705 TEACH; drop w3-still-dark-3-1 x724 TEACH; puff w3-31-puff-shelves x292 TEACH
+#   easy 1: still w3-arrive-3-1 x705 TEACH; drop w3-still-dark-3-1 x719 TEACH; puff w3-31-puff-shelves x196 TEACH
+#   normal 2: still w3-arrive-3-1 x724 TEACH; drop w3-still-dark-3-1 x818 TEACH; puff w3-31-puff-shelves x881 TEACH
+#   easy 2: still w3-arrive-3-1 x724 TEACH; drop w3-still-dark-3-1 x813 TEACH; puff w3-31-puff-shelves x977 TEACH
+#   normal 3: still w3-arrive-3-1 x709 TEACH; drop w3-still-dark-3-1 x758 TEACH; puff w3-31-puff-shelves x42 TEACH
+#   easy 3: still w3-arrive-3-1 x709 TEACH; drop w3-still-dark-3-1 x754 TEACH; puff w3-31-puff-shelves x956 TEACH
+#   normal 4: still w3-arrive-3-1 x722 TEACH; drop w3-still-dark-3-1 x806 TEACH; puff w3-31-puff-shelves x888 TEACH
+#   easy 4: still w3-arrive-3-1 x722 TEACH; drop w3-still-dark-3-1 x802 TEACH; puff w3-31-puff-shelves x984 TEACH
+#   normal 5: still w3-arrive-3-1 x710 TEACH; drop w3-still-dark-3-1 x752 TEACH; puff w3-31-puff-shelves x896 TEACH
+#   easy 5: still w3-arrive-3-1 x710 TEACH; drop w3-still-dark-3-1 x747 TEACH; puff w3-31-puff-shelves x992 TEACH
+#   normal 6: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x772 TEACH; puff w3-31-puff-shelves x291 TEACH
+#   easy 6: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x767 TEACH; puff w3-31-puff-shelves x195 TEACH
+#   normal 7: still w3-arrive-3-1 x721 TEACH; drop w3-still-dark-3-1 x790 TEACH; puff w3-31-puff-shelves x901 TEACH
+#   easy 7: still w3-arrive-3-1 x721 TEACH; drop w3-still-dark-3-1 x786 TEACH; puff w3-31-puff-shelves x997 TEACH
+#   normal 8: still w3-arrive-3-1 x713 TEACH; drop w3-still-dark-3-1 x775 TEACH; puff w3-31-puff-shelves x251 TEACH
+#   easy 8: still w3-arrive-3-1 x713 TEACH; drop w3-still-dark-3-1 x770 TEACH; puff w3-31-puff-shelves x155 TEACH
+# Subtest: every W3_TEACH line has words in the kit (the socket test's premise)
+ok 1 - every W3_TEACH line has words in the kit (the socket test's premise)
+  ---
+  duration_ms: 0.644527
+  type: 'test'
+  ...
+# Subtest: on every roll of 3-1's real row, both settings, every W3_TEACH line is laid on a tip socket and said as the stage's TEACH
+ok 2 - on every roll of 3-1's real row, both settings, every W3_TEACH line is laid on a tip socket and said as the stage's TEACH
+  ---
+  duration_ms: 137643.614748
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 138259.746857
+exit 0

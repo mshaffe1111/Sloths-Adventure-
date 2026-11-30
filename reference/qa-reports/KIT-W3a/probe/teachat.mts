@@ -28,6 +28,13 @@ for (const seed of (process.env.SEEDS ?? '1,2,3,4,5,6,7,8').split(',').map(Numbe
   const tRim = rimOf(ti), wRim = rimOf(wi);
   const Rq = tipReach(st), at = (id: string) => Rq.find((r) => r.what === id)?.at ?? NaN;
   const sStill = at('3-1.teach.still'), sDrop = at('3-1.teach.drop'), sPuff = at('3-1.teach.puff');
+  // (box aa, the lead's ruling (2): the drop line's thing is T's first SOFT drop after it: the next section's first rim; and (3): the
+  // combine's shelves and thorned gaps on its own storey, built)
+  const nRim = rimOf(ti + 1);
+  const ci = secs.findIndex((s) => jobOf(s) === 'combine'), cg = legs[ci], cs = secs[ci];
+  const cTop = cg ? Math.min(cg.entry.y, cg.exit.y) - 60 : NaN, cBot = cg ? Math.max(cg.entry.y, cg.exit.y) + 200 : NaN;
+  const inC = (st.platforms as any[]).filter((p) => cs && p.x >= cs.x0 - 1 && p.x + p.width <= cs.x1 + 1 && p.y >= cTop && p.y <= cBot);
+  console.log(`DROPC ${d} ${seed}: still said r${Math.round(sStill)}, drop said r${Math.round(sDrop)} (gap ${Math.round(sDrop - sStill)}); next section ${secs[ti + 1]?.template} first rim r${Math.round(nRim)} (drop to it ${Math.round(nRim - sDrop)}) | COMBINE ${cs?.template}: shelves ${inC.filter((p) => !p.pit).length}, thorned gaps ${inC.filter((p) => p.pit === 'hurt' && p.floorArt === 'w3-thorn').length}, moss gaps ${inC.filter((p) => p.pit === 'hurt' && p.floorArt === 'w3-moss').length}`);
   if (tRim - sStill > 0) stillOk++;
   if (sDrop >= tRim - 5) dropOk++;
   if (wRim - sPuff >= 800) puff800++;
