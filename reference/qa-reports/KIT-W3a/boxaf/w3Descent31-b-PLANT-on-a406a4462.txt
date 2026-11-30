@@ -1,0 +1,150 @@
+TAP version 13
+# DESCENT31 counts: 16 rolls
+# normal 1: b2 w3-two-roots 2v 470px | b5 w3-root-down 1v 235px
+# easy 1: b2 w3-two-roots 2v 470px | b5 w3-root-down 1v 235px
+# normal 2: b2 w3-two-roots 2v 470px | b5 w3-root-down 1v 235px
+# easy 2: b2 w3-two-roots 2v 470px | b5 w3-root-down 1v 235px
+# normal 3: b2 w3-two-roots 2v 470px | b5 w3-root-down 1v 235px
+# easy 3: b2 w3-two-roots 2v 470px | b5 w3-root-down 1v 235px
+# normal 4: b2 w3-two-roots 2v 470px | b5 w3-two-roots 2v 470px
+# easy 4: b2 w3-two-roots 2v 470px | b5 w3-two-roots 2v 470px
+# normal 5: b2 w3-two-roots 2v 470px | b5 w3-root-down 1v 235px
+# easy 5: b2 w3-two-roots 2v 470px | b5 w3-root-down 1v 235px
+# normal 6: b2 w3-two-roots 2v 470px | b5 w3-root-down 1v 235px
+# easy 6: b2 w3-two-roots 2v 470px | b5 w3-root-down 1v 235px
+# normal 7: b2 w3-two-roots 2v 470px | b5 w3-root-down 1v 235px
+# easy 7: b2 w3-two-roots 2v 470px | b5 w3-root-down 1v 235px
+# normal 8: b2 w3-two-roots 2v 470px | b5 w3-two-roots 2v 470px
+# easy 8: b2 w3-two-roots 2v 470px | b5 w3-two-roots 2v 470px
+# Subtest: 3-1's beat 2 lays the one root, beat 5 more roots and a longer drop, and nothing bouncy lays before beat 7 (every R1 roll, both settings, built stage)
+not ok 1 - 3-1's beat 2 lays the one root, beat 5 more roots and a longer drop, and nothing bouncy lays before beat 7 (every R1 roll, both settings, built stage)
+  ---
+  duration_ms: 106930.821936
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/c1bff60d-b71c-5f94-9cb4-fcf75559a088/scratchpad/plantb/src/game/gen2/worlds/w3Descent31.test.ts:38:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    normal 1: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more
+    normal 1: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer
+    easy 1: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more
+    easy 1: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer
+    normal 2: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more
+    normal 2: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer
+    easy 2: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more
+    easy 2: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer
+    normal 3: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more
+    normal 3: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer
+    easy 3: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more
+    easy 3: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer
+    normal 4: beat 5 (w3-two-roots) has 2 roots, beat 2 (w3-two-roots) 2: the develop is not more
+    normal 4: beat 5 (w3-two-roots) drops 470 px, beat 2 (w3-two-roots) 470: the develop is not longer
+    easy 4: beat 5 (w3-two-roots) has 2 roots, beat 2 (w3-two-roots) 2: the develop is not more
+    easy 4: beat 5 (w3-two-roots) drops 470 px, beat 2 (w3-two-roots) 470: the develop is not longer
+    normal 5: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more
+    normal 5: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer
+    easy 5: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more
+    easy 5: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer
+    normal 6: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more
+    normal 6: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer
+    easy 6: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more
+    easy 6: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer
+    normal 7: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more
+    normal 7: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer
+    easy 7: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more
+    easy 7: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer
+    normal 8: beat 5 (w3-two-roots) has 2 roots, beat 2 (w3-two-roots) 2: the develop is not more
+    normal 8: beat 5 (w3-two-roots) drops 470 px, beat 2 (w3-two-roots) 470: the develop is not longer
+    easy 8: beat 5 (w3-two-roots) has 2 roots, beat 2 (w3-two-roots) 2: the develop is not more
+    easy 8: beat 5 (w3-two-roots) drops 470 px, beat 2 (w3-two-roots) 470: the develop is not longer
+    + actual - expected
+    
+    + [
+    +   'normal 1: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more',
+    +   'normal 1: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer',
+    +   'easy 1: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more',
+    +   'easy 1: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer',
+    +   'normal 2: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more',
+    +   'normal 2: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer',
+    +   'easy 2: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more',
+    +   'easy 2: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer',
+    +   'normal 3: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more',
+    +   'normal 3: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer',
+    +   'easy 3: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more',
+    +   'easy 3: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer',
+    +   'normal 4: beat 5 (w3-two-roots) has 2 roots, beat 2 (w3-two-roots) 2: the develop is not more',
+    +   'normal 4: beat 5 (w3-two-roots) drops 470 px, beat 2 (w3-two-roots) 470: the develop is not longer',
+    +   'easy 4: beat 5 (w3-two-roots) has 2 roots, beat 2 (w3-two-roots) 2: the develop is not more',
+    +   'easy 4: beat 5 (w3-two-roots) drops 470 px, beat 2 (w3-two-roots) 470: the develop is not longer',
+    +   'normal 5: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more',
+    +   'normal 5: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer',
+    +   'easy 5: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more',
+    +   'easy 5: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer',
+    +   'normal 6: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more',
+    +   'normal 6: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer',
+    +   'easy 6: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more',
+    +   'easy 6: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer',
+    +   'normal 7: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more',
+    +   'normal 7: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer',
+    +   'easy 7: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more',
+    +   'easy 7: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer',
+    +   'normal 8: beat 5 (w3-two-roots) has 2 roots, beat 2 (w3-two-roots) 2: the develop is not more',
+    +   'normal 8: beat 5 (w3-two-roots) drops 470 px, beat 2 (w3-two-roots) 470: the develop is not longer',
+    +   'easy 8: beat 5 (w3-two-roots) has 2 roots, beat 2 (w3-two-roots) 2: the develop is not more',
+    +   'easy 8: beat 5 (w3-two-roots) drops 470 px, beat 2 (w3-two-roots) 470: the develop is not longer'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'normal 1: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more'
+    1: 'normal 1: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer'
+    2: 'easy 1: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more'
+    3: 'easy 1: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer'
+    4: 'normal 2: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more'
+    5: 'normal 2: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer'
+    6: 'easy 2: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more'
+    7: 'easy 2: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer'
+    8: 'normal 3: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more'
+    9: 'normal 3: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer'
+    10: 'easy 3: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more'
+    11: 'easy 3: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer'
+    12: 'normal 4: beat 5 (w3-two-roots) has 2 roots, beat 2 (w3-two-roots) 2: the develop is not more'
+    13: 'normal 4: beat 5 (w3-two-roots) drops 470 px, beat 2 (w3-two-roots) 470: the develop is not longer'
+    14: 'easy 4: beat 5 (w3-two-roots) has 2 roots, beat 2 (w3-two-roots) 2: the develop is not more'
+    15: 'easy 4: beat 5 (w3-two-roots) drops 470 px, beat 2 (w3-two-roots) 470: the develop is not longer'
+    16: 'normal 5: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more'
+    17: 'normal 5: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer'
+    18: 'easy 5: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more'
+    19: 'easy 5: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer'
+    20: 'normal 6: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more'
+    21: 'normal 6: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer'
+    22: 'easy 6: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more'
+    23: 'easy 6: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer'
+    24: 'normal 7: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more'
+    25: 'normal 7: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer'
+    26: 'easy 7: beat 5 (w3-root-down) has 1 roots, beat 2 (w3-two-roots) 2: the develop is not more'
+    27: 'easy 7: beat 5 (w3-root-down) drops 235 px, beat 2 (w3-two-roots) 470: the develop is not longer'
+    28: 'normal 8: beat 5 (w3-two-roots) has 2 roots, beat 2 (w3-two-roots) 2: the develop is not more'
+    29: 'normal 8: beat 5 (w3-two-roots) drops 470 px, beat 2 (w3-two-roots) 470: the develop is not longer'
+    30: 'easy 8: beat 5 (w3-two-roots) has 2 roots, beat 2 (w3-two-roots) 2: the develop is not more'
+    31: 'easy 8: beat 5 (w3-two-roots) drops 470 px, beat 2 (w3-two-roots) 470: the develop is not longer'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/c1bff60d-b71c-5f94-9cb4-fcf75559a088/scratchpad/plantb/src/game/gen2/worlds/w3Descent31.test.ts:75:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 109822.087631
+EXIT 1
