@@ -9,3 +9,4 @@ not ok 1345 - 4-3 in the real engine: everything picked up, the shrine reached, 
 # todo 1
 # duration_ms 4698257.941389
 EXIT 0
+shard3.log holds: src/audio/assetFetch.test.ts ("a fetch that fails (404, 500) is a failure, not bytes to dec"); src/audio/form.test.ts ("every world: a stage is a pool of 12-16 chunks from 2-3 tune")

@@ -9,3 +9,4 @@ not ok 726 - R-165.312: raw seed 1 keeps the roost boa on its roost (flag placer
 # todo 1
 # duration_ms 4188227.130499
 EXIT 0
+shard2.log holds: src/audio/adaptive.test.ts ("calm: every part of the piece plays and no layer does"); src/audio/exitSting.test.ts ("SN-5: the shrine plays the short chime; the victory sting wa")
