@@ -2,13 +2,13 @@
 
 ## EXACT NEXT STEP (stamped 12:49 PM ET Mon 11-30 by `TZ=America/New_York date`; head d0de271c1, pushed, ls-remote equal)
 Head on t-eng-place: see GATES (code f8244b8ad, merged line b3c361eee = f918ce6cf; the yield re-pin commit on top). The successor:
-1. The cadence red (graph.test.ts:184, below) FIRST: it gates the 1-1 rebuild. Then read the late counts on t-eng-place-late: lockall
+1. The lead put the 1-1 REBUILD first (step 2); the cadence red (graph.test.ts:184, below) must be green BEFORE it, or the list is rebuilt twice. Then read the late counts on t-eng-place-late: lockall
    line b3c361eee --out vs f918ce6cf --check (each moved stage named; castBots head vs base, D170); the lock on the LAST head is not run.
 2. REBUILD the 1-1 proven list (the lead's ruling): `npx tsx tools/engine/seedlist.ts 1-1` on the final growPlan, then the before/after
    list diff (kept, dropped, added; why each dropped seed no longer replays), `seedlist.ts 1-1 --check` green, release.md step 6's widened
    pin grep (D151), tierBots (if any 1-1 PLAY change: re-run the calibration, recommit calibration-main.jsonl). seedList.test.ts:49
    (1-1 seeds 769 / 47629 replay differs) stays red until then: it is fault 1's (13/13 green alone on base 0060fbd26).
-3. 3-2's quiet line (sent to the lead): ruling needed; see 3-2 below.
+3. 3-2's quiet line: RULED by the lead (12:42 PM ET): KIT-W3b's (root-teach's empty run-in, 3-2's next kit box); not the engine's.
 4. Every gate once on the final head (not run in this box): 3 suite shards (D168 set + text-reading tests: pipeline.ts imports all),
    the CI tool line, tipwalk, registrycheck, tierBots, the 16 ciTests.known files on both trees, drawcheck. Then FREEZE.
 
