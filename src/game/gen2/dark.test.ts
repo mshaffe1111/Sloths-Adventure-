@@ -148,6 +148,10 @@ test("the glow marker: a glowworm dark whose lay left no glowworm asleep still l
 }));
 
 test("darkFlags: a flag in the glowworms' dark with no glow lit within 1 s of standing at it: RED (its glowworms taken away); the roll as laid: GREEN", () => {
+  // (the roll as laid: 3-1's REAL roll 1, the only real-row darkFlags check; the plant below pins roll 1's flag and the lights within
+  //  600 px of it, so it plays on the toy, as the other pinned dark tests (KIT-W3a-ad: on 3-1's own string the plant no longer bit))
+  assert.deepEqual(darkFlags(built(1)), []);
+  return onDarkToy(() => {
   const st = built(1);
   assert.deepEqual(darkFlags(st), []);
   const glow = (st.zones ?? []).filter((z) => z.kind === 'dark' && !keepsClear(z));
@@ -156,6 +160,7 @@ test("darkFlags: a flag in the glowworms' dark with no glow lit within 1 s of st
   const zones: Zone[] = (st.zones ?? []).map((z) => (z.kind === 'dark' && z.lights ? { ...z, lights: z.lights.map((l) => (Math.hypot(l.x - c.x, l.y - c.y) <= 600 ? { ...l, y: l.y + 2000 } : l)) } : z));
   const red = darkFlags({ ...st, zones });
   assert.ok(red.some((m) => m.includes(`x ${Math.round(c.x)}, y ${Math.round(c.y)}`)), red.join('; ') || 'no flag named');
+  });
 });
 
 /** a drop rim in the dark on seed 1 whose landing is 110-420 px under it, and a sleeping light far below it in the wake's old reach */

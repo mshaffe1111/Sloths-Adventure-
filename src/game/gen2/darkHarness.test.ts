@@ -8,7 +8,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { DARK_SECTIONS, DRAFT, darkKit, onDarkToy, toy, toyGuard } from './darkHarness.ts';
-import { kitLib31 } from './worlds/w3.ts';
+import { kitLib31, W3_DOWN, W3_LEVEL } from './worlds/w3.ts';
+import type { Socket } from './types.ts';
 import { LISTED } from './listed.ts';
 import { generateAllLevels } from '../worldsData.ts';
 import { generateStage, setLayoutVariant } from '../stageGenerator.ts';
@@ -61,4 +62,27 @@ test("the dark's toy freezes graphs too: none, so a toy roll builds in seconds o
   const s = (Date.now() - t0) / 1000;
   console.log(`DARKTOY counts: toy roll 1 normal built in ${s.toFixed(1)} s, ${JSON.parse(got).p.length} platforms (engine tip 6.0 s; 240 s+ with the graph)`);
   assert.ok(s < 60, `a toy roll builds in seconds: ${s.toFixed(1)} s`);
+});
+
+// (KIT-W3a-ad, the lead's plant on the freeze: 3-1's dark ends on the shared w3-ledge/w3-walk moved every toy roll while the pool was read live)
+test("the toy's pool is frozen DATA: a change to a shared brick's sockets in the live pool leaves the toy's rolls identical; PLANT: the pool read live (the old harness) rolls a different stage", async () => {
+  const real = LISTED[DRAFT];
+  const before = await onDarkToy(() => roll(1, 'normal'));
+  const ledge = W3_DOWN.find((s) => s.id === 'w3-ledge')! as { sockets: Socket[] };
+  const kept = ledge.sockets;
+  ledge.sockets = [];
+  try {
+    assert.equal(await onDarkToy(() => roll(1, 'normal')), before, "frozen: the toy's roll 1 is the same after the live w3-ledge lost its sockets");
+    // (PLANT: the old harness, its pool read live from w3.ts)
+    const live = { ...toy, kit: () => { const k = darkKit(); return { ...k, manifest: { ...k.manifest, sections: [...W3_DOWN, ...W3_LEVEL] } }; } };
+    LISTED[DRAFT] = live;
+    try {
+      assert.notEqual(roll(1, 'normal'), before, 'read live, the same change moves roll 1');
+    } finally {
+      LISTED[DRAFT] = real;
+    }
+  } finally {
+    ledge.sockets = kept;
+  }
+  assert.equal(LISTED[DRAFT], real, 'the real row is back');
 });
