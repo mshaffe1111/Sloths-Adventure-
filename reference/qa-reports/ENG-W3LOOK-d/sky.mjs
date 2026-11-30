@@ -4,6 +4,7 @@
 // The kit does not name the lip yet (skyLip is the kit's line to add), so this sets the sky on the roll's dark by hand: the lip is
 // w3-31-sig-lip-fall's piece c (the hop-up lip, the signature's 'glowing lip'), the box exactly as gen2/dark.ts skyOn lays it.
 // Pokey stands on the lip; frames stepped standing still; shots at named frame counts. Usage: node sky.mjs <outdir> normal|easy
+// ENG-W3LOOK-e: DSF=1 in the environment shoots at 1x (the lead asked for 1x; default 2).
 import fs from 'node:fs'; import path from 'node:path';
 import { skyStars, roofShare, SKY } from '../../../src/game/glowSky.ts';
 const { chromium } = await import('/opt/node-tools/node_modules/playwright/index.mjs');
@@ -14,7 +15,7 @@ const E = "(typeof window.__engine === 'function' ? window.__engine() : window._
 // (name, total frames stood still from the placing; GLOW_STILL 0.7 s = 21 frames)
 const SHOTS = [['a-lip-before', 12], ['b-woke-0.5s', 21 + 15], ['c-pulled-2s', 21 + 60], ['d-held-3.5s', 21 + 105], ['e-home-7s', 21 + 210], ['f-shelf1', 21 + 270, 1], ['g-shelf3', 21 + 330, 3]];
 for (const [tag, w, h] of [['upright', 412, 915], ['sideways', 915, 412]]) {
-  const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: +(process.env.DSF || 2), isMobile: true, hasTouch: true });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
   await ctx.addInitScript(([d, diff]) => { globalThis.__GEN2_DRAFT = d; try { localStorage.setItem('sloth_difficulty', diff); } catch {} }, ['3-1', diff]);
   await ctx.route(/\/src\/main\.tsx(\?.*)?$/, async (r) => { const resp = await r.fetch(); r.fulfill({ response: resp, body: `import "/tools/engine/draftBoot.ts";\n${await resp.text()}` }); });
