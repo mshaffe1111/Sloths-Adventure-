@@ -1,5 +1,42 @@
 # KIT-W3b: World 3's LEVEL bricks (R-165.505; content/kit, Opus 5.5 high). Branch t-kit-w3b, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box 7 KIT-W3b-g hand-over, 11:17 AM ET Mon 11-30 by `date`)
+Head: t-kit-w3b **2baea3ed2** (pushed, ls-remote equal) = baf8b8c8a + 3-2's real row (cd6a2d563 + a4d9a27f9, picked by hash from
+602179ef7 + 1021417f8) + ce9d8204d (step 1 counts) + 2baea3ed2 (step 2). tsc 0; generalitycheck PASS (68 files, 26/26 known).
+1. **OPEN RED, OURS: w3Teach32.test.ts (test 2) 8/16, glow only** (box7/w3Teach32.txt): on normal 2, easy 2, easy 3, normal 4, easy 4,
+   easy 5, easy 6 and easy 8, an ocelot with socket **'topup'** stands on C's (w3-root-lit) ENTRY bank, 116 px after the glow line
+   (seed 2 Normal: line x 16673, topup x 16789 y 587, the entry bank; box7/between32 probe). Cause so far: C's own **ocelot2** socket is
+   NOT laid on those rolls, so the node's ask 'ocelot*2' is topped up (pipeline.ts topUpFoes :4136-4201). Next: find which of the
+   three skip paths drops ocelot2 (pipeline.ts:3835 `opening`, :3838 `patchFor` null on its patch [0.55, 0.8], or :3842 `foeInZone` AFTER
+   the ask's count is spent), then fix it in C's brick (rootLit32 or w3RootLit); never by loosening the test. It is the same top-up onto
+   entry banks as box 6's open red (w3Level.test.ts:261): if the root is the top-up's piece choice, tag it ENGINE-WORTHY (rule 22).
+2. **The quiet line, traced as the lead asked (no data changed)**: the search's length repair (pipeline.ts:5202-5209, repairs kind
+   'length' on every roll, box7/grow32.txt) calls growPlan (:5334); its works list (:5341, nodes reversed) gives the new slot to the
+   last working node, S (n14): w3-root-den laid twice; ocelot*3 fills only the first; the second (4,380 px) is empty on Normal. Lead to rule.
+3. n8 'no hide laid' 16/16 (the fern hide, its test + plant): not started.
+4. Step 4 (merge t-eng-w3 with KIT-W3-SHARED-a's hash) waits on the lead's hash. READY-32.md not updated this box.
+
+## Box 7 (KIT-W3b-g): what landed (counts, each ALONE, files in box7/)
+- **Step 1**: the real row onto t-kit-w3b by hash, no conflicts. lureBots 6/0, w3Lure 7/0, lureRow 2/0, w3Row32 4/0; w3Noise 11/1 on the
+  row (w3Noise.test.ts:364 pinned draftRow('3-2').kit === 'w3'), base baf8b8c8a 12/0, fixed 12/0 (the pin now 'w3-32': the toy plays on
+  its own frozen kit, toyBase, so the row cannot move what it checks). R1 real row (r1n-row-landed.txt, after step 2 r1n-row-step2.txt):
+  16 rolls, 0 clean, 16 other, 0 threw, 14/15 beats on 16/16 (n7 Pf now laid by the shelves); left 16/16 n8 hide + 16/16 the quiet line.
+- **Step 2 (R-165.632)**: the keeper's three TEACH lines verbatim in W3_TIPS; W3_TEACH32 = kitLib32's teachTips; 3-2's OWN copies in
+  kitLib32's pool only: w3Arrive32 (start-only ledge, hang at 0.1), w3Ledge32 (rests/goal), the four climbs + still on the foot at 0.7
+  (n5, the beat before X), rootLit32 + glow on C's entry at 0.1. Lead's ruling (11-30): still before X (X's ocelot walks his floor), glow
+  before C (the first lit patch). w3Teach32: 48/48 socketed, said as TEACH, in order; gaps hang 926-1,030, still 965-1,255, glow
+  1,186-1,247 px; 8/16 glow 'hurt between' (item 1). PLANT (box7/plant-hang09-noclimb.txt): hang at 0.9 + no climb copies -> 40 misses
+  (16 hang under 800, 16 still on no socket, 8 glow) -> red; reverted, re-run on the final source: 8 misses (glow only).
+- Not done: the story rows (mission, page, clue, wayside, note, journal tip, find hint) where their rows live; n8 hide; the quiet line's fix.
+
+## Polish check (box 7)
+No stills: the bots and the row are red (rule 29). The lines are the keeper's verbatim (test 1 holds them).
+
+## Learned (box 7)
+- A teach line's "nothing that hurts between" must count EVERY laid animal, top-ups included: the top-up put an unasked prowler on C's
+  entry bank 116 px after the glow line; a check on the brick's own sockets alone would have passed it.
+- A test pin on a draft row's kit (w3Noise:364) goes red when the ruled row lands; the toy's own frozen kit kept the meaning.
+
 ## EXACT NEXT STEP, SHARED LANE FIRST (the lead's ruling, received after box 6's hand-over; 10:58 AM ET Mon 11-30 by `date`)
 The shelves (R-165.629), the toys' frozen row and the harness pick fix (R-165.628) go on their OWN branch **t-kit-w3-shared from t-eng-w3
 0060fbd269270debbc506a39c517336cdb40d538 by hash**, with tests + plants and w3Level.test.ts:87 extended for floating, gated (suite shards
