@@ -1,5 +1,18 @@
 # KIT-W3b: World 3's LEVEL bricks (R-165.505; content/kit, Opus 5.5 high). Branch t-kit-w3b, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP, SHARED LANE FIRST (the lead's ruling, received after box 6's hand-over; 10:58 AM ET Mon 11-30 by `date`)
+The shelves (R-165.629), the toys' frozen row and the harness pick fix (R-165.628) go on their OWN branch **t-kit-w3-shared from t-eng-w3
+0060fbd269270debbc506a39c517336cdb40d538 by hash**, with tests + plants and w3Level.test.ts:87 extended for floating, gated (suite shards
+touching w3/lure/noise, the CI tool line, lock vs 0060fbd26, the 16 ciTests.known files on both trees) -> FREEZE -> '@parent' -> land on
+'your turn'; then merge it by hash into t-kit-w3b and go on with 3-2's own items (box 6's steps 1-4 below). Box 6's dry run (each pick
+alone on 0060fbd26, nothing pushed): 08101f1de conflicts only in REPORT.md (take the code, leave the report); a284082a1 conflicts in w3.ts
+and w3Level.test.ts (0060fbd26's W3_LEVEL has no `...W3_ROOTS`: write `[prowl x4, ...W3_CLIMBS, ...W3_FLOATS]`); dde94fd05 conflicts in
+lureHarness.ts and w3Lure.test.ts. **0060fbd26 has NO W3_ROOTS** (box 3's roots live only on t-kit-w3b), so two plants need a source
+of their own there: (1) R-165.628's plant (w3Lure.test, 'the old any-floor pick takes a root brick's ocelot'): hand the toy kit a brick
+on 0060fbd26 that lays an ocelot on a long floor BEFORE the toy (a prowl floor at 'ki', or a test-only section in the plant), and keep the
+test's meaning; (2) lureRow.test imports W3_ROOTS: use W3_FLOATS only on the shared branch. Also on the shared branch: the 3-3 purge red
+(w3Level.test.ts:261, box 6 step 1 below) must be fixed before FREEZE: it is the shelves' socket, and it will show there too.
+
 ## EXACT NEXT STEP for 3-2 (box 6 KIT-W3b-f hand-over at the box line, 10:56 AM ET Mon 11-30 by `date`)
 Head: t-kit-w3b **dde94fd05** (pushed, ls-remote equal) = 86adfbdfd + a284082a1 (step 1, the shelves) + dde94fd05 (step 2, the toys'
 frozen row). tsc 0; generalitycheck PASS (68 engine files, 26 literals, 26 known). Every count below is ALONE, file in box6/.
