@@ -87,6 +87,11 @@ export interface Zone {
    */
   glow?: true;
   /**
+   * a glowworm dark's SKY (glowSky.ts; 3-1.md beat 9): one light set with its own wide reach, woken ALL at once by a stop on its named lip,
+   * with a camera pull-out. Set where the dark is laid (gen2/dark.ts skyLip), never read from its lights
+   */
+  sky?: import('./glowSky.ts').GlowSky;
+  /**
    * the puzzle kit's wind shutter (puzzleKit.ts 'shutter', World 4) has this gust lane shut: it is calm, whatever its rhythm says, until
    * the shutter opens again (the kit sets it each frame)
    */

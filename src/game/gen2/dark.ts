@@ -17,6 +17,7 @@
  * No stage, seed or x lives here: every fact is the laid stage's.
  */
 import type { Zone } from '../zones.ts';
+import { SKY, type GlowSky } from '../glowSky.ts';
 import { clockLitAt, GLOW_REACH, GLOW_STILL, glowReaches, keepsClear } from '../zones.ts';
 import { puffAt, puffLight } from './spore.ts';
 import type { Platform } from '../types.ts';
@@ -34,6 +35,13 @@ export const DARK_PROPS: PropDef[] = [
 ];
 /** and the glowworms' end, for a kit that lays them (World 3) */
 export const DARK_GLOW_PROPS: PropDef[] = [...DARK_PROPS, { id: DARK_PROP.darkToGlow, tags: [DARK_PROP.darkToGlow], w: 10, minApart: 0 }];
+/** the glowworm SKY's lip (glowSky.ts, 3-1.md beat 9): a kit that lays a sky lists this prop itself (no other kit's roll moves) */
+export const DARK_SKY_PROP = 'darkSkyLip';
+export const DARK_SKY_PROPS: PropDef[] = [{ id: DARK_SKY_PROP, tags: [DARK_SKY_PROP], w: 10, minApart: 0 }];
+/** a brick's piece `on` is its glow dark's SKY lip: a stop on it wakes the whole roof at once (glowSky.ts) */
+export const skyLip = (on: string): Socket => ({ id: 'skyLip', role: 'prop', on, t: 0.5, allow: [DARK_SKY_PROP], easy: 'keep' });
+/** a lip laid before its dark (sink.extras), waiting for the glow dark that holds it */
+const SKY_LIPS = 'darkSkyLips';
 
 /** the dark's box over its ground, and the firefly's lights: over a gap, and along the way (World 6's numbers, unchanged) */
 export const DARK_ZONE = { up: 800, down: 400, gapLight: 190, wayLight: 130, every: 420, lightUp: 90 } as const;
@@ -298,6 +306,21 @@ function layGlow(out: StageSink, a: { x: number; y: number }, b: { x: number; y:
     }
   }
   out.zones.push(glowBox(out, box));
+  skyOn(out);
+}
+/** give every lip laid so far the glow dark that holds it (laid again over a union, a dark keeps its lip: the lips stay in sink.extras) */
+function skyOn(out: StageSink) {
+  for (const lip of (out.extras[SKY_LIPS] as GlowSky['lip'][] | undefined) ?? []) {
+    const z = out.zones.find((q) => GLOW_DARKS.has(q) && lip.x0 < q.x1 && lip.x1 > q.x0 && lip.y >= q.top && lip.y <= q.bottom);
+    if (z) z.sky = { lip, x0: z.x0, x1: z.x1, top: lip.y - SKY.above, bottom: lip.y + SKY.below };
+  }
+}
+function skyLipAt(out: StageSink, x: number, y: number) {
+  const p = out.platforms.find((q) => x >= q.x && x <= q.x + q.width && Math.abs(q.y - y) < 2);
+  if (!p) return;
+  const lips = ((out.extras[SKY_LIPS] as GlowSky['lip'][] | undefined) ?? (out.extras[SKY_LIPS] = [])) as GlowSky['lip'][];
+  lips.push({ x0: p.x, x1: p.x + p.width, y: p.y });
+  skyOn(out);
 }
 /** the glowworms' dark over `box` (a stretch's two ends, its box over both ends' ground; or bricks' union, layGlow): one light over every
  *  rim's landing, asleep but at the cave mouth (entryPieces) */
@@ -345,6 +368,7 @@ export const DARK_EMIT: Record<string, PropEmitter> = {
   darkTo: (f, _p, out) => darkEnd(out, f.x, f.y, true),
   darkToBare: (f, _p, out) => darkEnd(out, f.x, f.y, false),
   darkToGlow: (f, _p, out) => darkEnd(out, f.x, f.y, 'glow'),
+  [DARK_SKY_PROP]: (f, _p, out) => skyLipAt(out, f.x, f.y),
 };
 function darkEnd(out: StageSink, x: number, y: number, lights: DarkLights | null) {
   const open = out.extras[OPEN] as { x: number; y: number; lights: DarkLights | null } | undefined;

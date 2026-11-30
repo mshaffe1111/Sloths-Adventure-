@@ -115,6 +115,8 @@ import { driftCycle, driftProgress, driftX, floodLevel, lianasOver, logClock, lo
 import { GLOW_SHOWN, letGoLands, letGoTable, type LetGoTable } from './letGoCue.ts';
 import { heard, NOISE } from './noise.ts';
 import { mayRegrow, regrowDelay } from './regrow.ts';
+import { skyWake, skyZoom, skyBloom, skyHoles, type SkyState } from './glowSky.ts';
+import { drawGlowSky } from './glowSkyArt.ts';
 import { zoneEffect, windPush, zoneDrag, columnHit, inZone, ventLift, drowsyLevel, drowsySpeed, drowsyJump, glowHoleR, glowHoleA, GLOW_STILL, GLOW_REACH, glowReaches, clockGlow, litRing } from './zones.ts';
 import { drawGlowworm, drawThornVine, drawW3Decor, drawW3Fern, drawW3Piece, GLOWWORM_H, w3FernHeight } from './w3Art.ts';
 import { inReach, VINE, vinePeriod, vinePhase, vineSees } from './thornVine.ts';
@@ -656,6 +658,9 @@ export class GameEngine {
   private glowWake = new Map<number, number>();
   /** when a sleeping glowworm woke, by id (zones.ts litRing reads it; made once, nothing per frame) */
   private readonly wokeAt = (id: number): number | undefined => this.glowWake.get(id);
+  /** the glowworm SKY (glowSky.ts, 3-1.md beat 9): each sky's stop clock and the moment it woke, by its dark; and the camera's pull for it */
+  private skyWoke = new Map<import('./zones.ts').Zone, SkyState>();
+  private skyZ = 1;
   /** World 3's thorn vines: a lash under way (by vine index: when it saw him, which way, whether it has landed), and the cycle it was in */
   private vineLash = new Map<number, { at: number; dir: number; landed: boolean; cycle: number }>();
   /** and the noise (its game time) each vine last struck at (3-5's pebble lure: once per noise) */
@@ -1113,6 +1118,8 @@ export class GameEngine {
     this.bushRustle.clear();
     this.glowStill = 0;
     this.glowWake.clear();
+    this.skyWoke.clear();
+    this.skyZ = 1;
     this.cueRivers = null;
     this.cueTables.clear();
     this.cueTab = null;
@@ -1354,7 +1361,7 @@ export class GameEngine {
     // (a puzzle room pulls back from that, past the level's height if it must: upright a room never fit across a view the level's height
     // tall; the extra is the sky over the level, updateCamera. Its floor is roomFloor, puzzleCamera.ts)
     this.roomUsual = Math.max(base * dolly * this.bossZoom, bossFight ? 0.4 : h / levelH);
-    this.zoom = bossFight ? Math.max(base * dolly * this.bossZoom * this.roomZoom, 0.4) : this.roomUsual * this.roomZoom * this.revealZoom * this.swimZoom / this.swingWide;
+    this.zoom = bossFight ? Math.max(base * dolly * this.bossZoom * this.roomZoom, 0.4) : this.roomUsual * this.roomZoom * this.revealZoom * this.skyZ * this.swimZoom / this.swingWide;
     this.camera.viewportWidth = w / this.zoom;
     this.camera.viewportHeight = h / this.zoom;
   }
@@ -7720,6 +7727,10 @@ export class GameEngine {
     this.kit?.drawBack(ctx, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
     if (this.mc) drawMeecaBack(ctx, this.mc, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth }, this.gameTime);
     this.markKeepOuts();
+    // the glowworm SKY, behind its dark's threads: one baked layer, one image a frame (glowSkyArt.ts)
+    for (const [z, st] of this.skyWoke) {
+      if (st.at !== undefined && z.sky) drawGlowSky(ctx, z.sky, skyBloom(this.gameTime - st.at), this.gameTime, { x: this.camera.x, y: this.camera.y, w: this.camera.viewportWidth, h: this.camera.viewportHeight });
+    }
     // World 3's glowworms, hanging over the dark (asleep until he stands still: stepGlowworms); the cave mouth's are laid awake
     // (gen2/dark.ts entryPieces) and hang lit from the start
     for (const z of this.currentStage.zones ?? []) {
@@ -8072,6 +8083,11 @@ export class GameEngine {
           const u = l.clock ? clockGlow(l.clock, this.gameTime) : l.sleep ? this.glowLit(l.id ?? -1) : 1;
           lights.push({ x: l.x - cx0, y: l.y - cy0, r: glowHoleR(l.r, u), a: glowHoleA(u) });
         }
+      }
+      // a woken sky lifts the dark over its box: wide soft holes on a grid over the screen's share of it (a dozen at most; glowSky.ts)
+      for (const [z, st] of this.skyWoke) {
+        if (st.at === undefined || !z.sky) continue;
+        skyHoles(z.sky, skyBloom(this.gameTime - st.at), cx0, cy0, this.camera.viewportWidth, this.camera.viewportHeight, lights);
       }
       // the puzzle kit's glowing things (World 3's mushroom), carried or set down
       for (const l of [...(this.kit?.lights() ?? []), ...(this.kit?.decorLights() ?? [])]) lights.push({ x: l.x - cx0, y: l.y - cy0, r: l.r });
@@ -9236,6 +9252,18 @@ export class GameEngine {
         }
       }
     }
+    // the SKY: a stop on its lip wakes the whole roof and every sleeping light in its dark at once, and the camera pulls out (glowSky.ts)
+    let zoom = 1;
+    for (const z of zones ?? []) {
+      if (z.kind !== 'dark' || !z.sky) continue;
+      let st = this.skyWoke.get(z);
+      if (!st) this.skyWoke.set(z, (st = { still: 0, at: undefined }));
+      const was = st.at;
+      skyWake(z.sky, st, { x: p.x, feet: p.y, still: p.grounded && Math.abs(p.vx) < 25 && !this.isGameOver }, this.gameTime, z.lights ?? [], this.glowWake, dt);
+      if (was === undefined && st.at !== undefined) sound.playShrineUnlocked();
+      zoom = Math.min(zoom, skyZoom(st.at === undefined ? undefined : this.gameTime - st.at));
+    }
+    this.skyZ = zoom;
     const dark = (zones ?? []).filter((z) => z.kind === 'dark' && z.lights?.some((l) => l.sleep) && p.x >= z.x0 - 120 && p.x <= z.x1 + 120 && p.y >= z.top - 120 && p.y <= z.bottom + 120);
     if (!dark.length) {
       this.glowStill = 0;

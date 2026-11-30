@@ -1,0 +1,63 @@
+/**
+ * The glowworm SKY's picture (glowSky.ts): its thousands of lights baked ONCE into one layer per sky (a soft green-gold point each, the
+ * brightest with a faint halo), then drawn as ONE image a frame, cropped to the view, at its bloom, breathing slowly as a whole
+ * (PERFORMANCE-RULES §3: nothing allocated per frame; §8: one drawImage, not one call per light).
+ */
+import { skyStars, type GlowSky } from './glowSky.ts';
+
+/** the layer is baked at this scale of world px (a light is a few px; half scale keeps a tall grotto's layer under 2048 px) */
+const BAKE = 0.5;
+const MAX_SIDE = 2048;
+const baked = new WeakMap<GlowSky, { c: HTMLCanvasElement; k: number }>();
+
+function bake(sky: GlowSky): { c: HTMLCanvasElement; k: number } | null {
+  const got = baked.get(sky);
+  if (got) return got;
+  if (typeof document === 'undefined') return null;
+  const w = sky.x1 - sky.x0, h = sky.bottom - sky.top;
+  const k = Math.min(BAKE, MAX_SIDE / Math.max(1, w), MAX_SIDE / Math.max(1, h));
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w * k));
+  c.height = Math.max(1, Math.round(h * k));
+  const d = c.getContext('2d');
+  if (!d) return null;
+  const stars = skyStars(sky);
+  // (the halos first, then the points over them: two passes, each one path filled once)
+  d.fillStyle = 'rgba(150, 255, 200, 0.10)';
+  d.beginPath();
+  for (let i = 0; i < stars.length; i += 3) {
+    if (stars[i + 2] < 0.82) continue;
+    const x = (stars[i] - sky.x0) * k, y = (stars[i + 1] - sky.top) * k;
+    d.moveTo(x + 5, y);
+    d.arc(x, y, 5, 0, Math.PI * 2);
+  }
+  d.fill();
+  const tones = ['rgba(170, 255, 215, 0.95)', 'rgba(120, 235, 200, 0.85)', 'rgba(215, 255, 170, 0.9)'];
+  for (let t = 0; t < tones.length; t++) {
+    d.fillStyle = tones[t];
+    d.beginPath();
+    for (let i = 0; i < stars.length; i += 3) {
+      if (i / 3 % 3 !== t) continue;
+      const x = (stars[i] - sky.x0) * k, y = (stars[i + 1] - sky.top) * k, r = 0.6 + stars[i + 2] * 1.1;
+      d.moveTo(x + r, y);
+      d.arc(x, y, r, 0, Math.PI * 2);
+    }
+    d.fill();
+  }
+  const out = { c, k };
+  baked.set(sky, out);
+  return out;
+}
+
+/** draw a woken sky (world transform in force) over the view `v` (world px) at `bloom` 0..1: one drawImage of the view's crop */
+export function drawGlowSky(ctx: CanvasRenderingContext2D, sky: GlowSky, bloom: number, t: number, v: { x: number; y: number; w: number; h: number }): void {
+  if (bloom <= 0.01) return;
+  const x0 = Math.max(sky.x0, v.x), x1 = Math.min(sky.x1, v.x + v.w), y0 = Math.max(sky.top, v.y), y1 = Math.min(sky.bottom, v.y + v.h);
+  if (x0 >= x1 || y0 >= y1) return;
+  const b = bake(sky);
+  if (!b) return;
+  const a = ctx.globalAlpha;
+  ctx.globalAlpha = a * bloom * (0.88 + 0.12 * Math.sin(t * 0.9));
+  ctx.drawImage(b.c, (x0 - sky.x0) * b.k, (y0 - sky.top) * b.k, (x1 - x0) * b.k, (y1 - y0) * b.k, x0, y0, x1 - x0, y1 - y0);
+  ctx.globalAlpha = a;
+}
