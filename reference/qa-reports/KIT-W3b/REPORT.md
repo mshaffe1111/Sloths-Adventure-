@@ -1,5 +1,20 @@
 # KIT-W3b: World 3's LEVEL bricks (R-165.505; content/kit, Opus 5.5 high). Branch t-kit-w3b, cut from t-eng-w3 13135bf6b
 
+## Box 5: R-165.628 (the lead's ruling: mine, engine tier; ENGINE-FILE CHANGE: src/game/gen2/lureHarness.ts, lands with the line) (10:27 AM ET by `date`)
+- lureHarness.ts `toyOcelot(st, stone, patch)`: the ocelot on the STONE's floor whose round holds stone and patch (the bait finder's shape);
+  built() uses it (was :73's any-floor pick); the same wrong pick at lureBots.test.ts:59 (callRun's e0) now uses it too.
+- Plant (w3Lure.test.ts 'R-165.628'): GREEN on the fix; with the old any-floor pick swapped back in, RED by name 0/1
+  'the new pick: an ocelot whose round holds the stone and the patch' (box5/plant-628-oldpick.txt).
+- Counts ALONE: this head w3Lure **7/7** (was 0/6; box5/w3Lure-fix.txt), lureBots **3/6** (was 2/6; box5/lureBots-fix.txt).
+  Base 0060fbd26 ALONE: w3Lure 6/6, lureBots 6/6 (box5/*-base-0060fbd26.txt): the reds are NOT on the landed line; they come from box 3's
+  W3_ROOTS joining W3_LEVEL (w3.ts:343) on this branch.
+- Still red (3), TRACED (box5/childTrace.txt, probe/childTrace.mts): RING Normal (child: rang false), BAIT Normal (child: landed -1):
+  the toys now roll at x ~14,000 (call 14037, bait 14843) after root bricks; the child ends on the 240 s cap (lureBots.test.ts:68 and
+  :151, cap 240) at x 14021 / 14535, 6 hurts on the way (root-brick ocelots x 7512/7697, a pit x 11512). RING Easy: kid and expert pass
+  the toy without ringing (rang false, cleared 120/138 s). Cause: the toys share 3-2's draft pool with W3_ROOTS, so the toy is laid
+  deep. Fix (not done; the cap is a test bar and stays): the toy's own row (rootHarness.ts's ROOT_TOY '3-97' pattern, R-165.599) or the
+  toy kit leaving W3_ROOTS out (kitOf, lureHarness.ts:43). LEAD TO RULE which.
+
 ## Box 5 (KIT-W3b-e) step 1 (10:22 AM ET Mon 11-30 by `date`)
 Head = 2d57c55a5 + t-eng-w3 **0060fbd269270debbc506a39c517336cdb40d538** merged BY HASH (clean). tsc exit 0 (box5/tsc.txt); generalitycheck
 PASS (68 engine files, 26 literals, 26 known). Inherited reds re-run ALONE on the merge: **w3Lure.test 0/6, lureBots.test 2/6** (box5/w3Lure-*.txt,

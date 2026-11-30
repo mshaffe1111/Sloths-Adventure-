@@ -1,0 +1,6 @@
+call seed 1 toy x 14037 stage w 0 | child: end time t 240.0 x 14021 harms 6 foe:ocelot@7512 foe:ocelot@7697 pit@11512
+call seed 1 toy x 14037 stage w 0 | kid: end shrine t 190.7 x 25648 harms 11 foe:ocelot@13019 foe:ocelot@20030 foe:ocelot@20689
+call seed 1 toy x 14037 stage w 0 | expert: end shrine t 228.8 x 28118 harms 2 pit@11995 foe:ocelot@12983
+bait seed 1 toy x 14843 stage w 0 | child: end time t 240.0 x 14535 harms 6 foe:ocelot@7512 foe:ocelot@7697 pit@11512
+bait seed 1 toy x 14843 stage w 0 | kid: end shrine t 182.5 x 24580 harms 9 foe:ocelot@13019 foe:ocelot@21270 foe:ocelot@22613
+bait seed 1 toy x 14843 stage w 0 | expert: end shrine t 216.0 x 26909 harms 2 pit@11995 foe:ocelot@12983

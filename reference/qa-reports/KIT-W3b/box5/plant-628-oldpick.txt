@@ -1,0 +1,31 @@
+TAP version 13
+# Subtest: the toy's ocelot is picked on the stone's floor (R-165.628); PLANT the old any-floor pick takes a root brick's ocelot that misses the stone
+not ok 1 - the toy's ocelot is picked on the stone's floor (R-165.628); PLANT the old any-floor pick takes a root brick's ocelot that misses the stone
+  ---
+  duration_ms: 134.586521
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Lure.test.ts:34:1'
+  failureType: 'testCodeFailure'
+  error: 'the new pick: an ocelot whose round holds the stone and the patch'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Lure.test.ts:39:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1020.409091
+exit 1

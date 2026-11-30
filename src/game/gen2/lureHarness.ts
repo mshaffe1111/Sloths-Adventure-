@@ -14,7 +14,7 @@ import { LISTED } from './listed.ts';
 import { soundSocket } from './soundLay.ts';
 import { lureSocket } from './lureLay.ts';
 import type { CreatureDef, SectionTemplate, WorldKit } from './types.ts';
-import type { LevelConfig, Platform } from '../types.ts';
+import type { Enemy, LevelConfig, Platform } from '../types.ts';
 import { W3_CAST } from './worlds/w3.ts';
 
 export const DRAFT = '3-2';
@@ -54,6 +54,15 @@ export const kitOf = (row: string = DRAFT): WorldKit => {
   };
 };
 export const onFloor = (platforms: readonly Platform[], x: number, y: number) => platforms.find((p) => p.x <= x && p.x + p.width >= x && Math.abs(p.y - y) < 3 && p.width >= TOY_W);
+/** THE TOY'S OCELOT (R-165.628, KIT-W3b-e): the ocelot standing on the STONE's own floor whose round holds the stone and the patch (the
+ *  bait finder's shape, baitBuilt). Never 'the first ocelot on any floor >= TOY_W': a level row's own bricks (W3_ROOTS' stone floors) lay
+ *  ocelots on long floors BEFORE the toy, and that pick took a root brick's ocelot whose round missed the stone on every roll. */
+export function toyOcelot(st: { platforms: readonly Platform[]; enemies: readonly Enemy[] }, stone: { x: number; y: number }, patch: { x: number }): Enemy | undefined {
+  const floor = onFloor(st.platforms, stone.x, stone.y);
+  if (!floor) return undefined;
+  return st.enemies.find((q) => q.type === 'ocelot' && Math.abs(q.y + (W3_OCELOT.footY ?? 0) - floor.y) < 3 && q.x >= floor.x && q.x <= floor.x + floor.width
+    && stone.x >= q.patrolMinX && stone.x <= q.patrolMaxX && patch.x >= q.patrolMinX && patch.x <= q.patrolMaxX);
+}
 
 let made: { st: ReturnType<typeof buildGen2Stage>; kit: WorldKit; seed: number } | null = null;
 let missed: Error | null = null;
@@ -70,10 +79,8 @@ export function built() {
     if (st.gen2.errors?.length) continue;
     const stone = st.proto?.cast?.sounds?.[0];
     const patch = st.proto?.cast?.lures?.[0];
-    const e = st.enemies.find((q) => q.type === 'ocelot' && onFloor(st.platforms, q.x, q.y + (W3_OCELOT.footY ?? 0)));
-    if (!stone || !patch || !e) continue;
-    const round = (x: number) => x >= e.patrolMinX && x <= e.patrolMaxX;
-    if (round(stone.x) && round(patch.x) && onFloor(st.platforms, stone.x, stone.y)) return (made = { st, kit, seed });
+    if (!stone || !patch) continue;
+    if (toyOcelot(st, stone, patch)) return (made = { st, kit, seed });
   }
   throw (missed = new Error(`no roll of ${DRAFT}'s draft (seeds 1-${SEARCH}) lays the call toy`));
 }
