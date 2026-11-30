@@ -59,3 +59,15 @@ test("the danger read: Easy's moss shelf is baked lifted to a fresh green with a
   assert.equal(next.made, 0, 'no canvas made after the bake');
   assert.equal(next.draws.length, 1, 'one image a bed a frame');
 });
+
+test("World 1's pits never reach this painter: a hurt floor naming no art, between two banks, draws nothing and bakes nothing (w1Pits.ts draws it)", () => {
+  const pf = [
+    { x: 800, y: 400, width: 200, height: 400, type: 'solid' } as Platform,
+    { x: 1000, y: 700, width: 160, height: 24, type: 'solid', pit: 'hurt' } as Platform,
+    { x: 1160, y: 400, width: 200, height: 400, type: 'solid' } as Platform,
+  ];
+  const f = frame(pf);
+  assert.equal(f.drew, false, 'nothing drawn');
+  assert.equal(f.draws.length, 0, 'no image drawn');
+  assert.equal(f.made, 0, 'no canvas made');
+});
