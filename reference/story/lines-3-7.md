@@ -16,3 +16,21 @@ true. **Flag for the lead (not a word change):** `3-7.find` "The Golden Guarana"
 golden find (stagePlan.ts:55-57, `guarana-golden`), and the door it belonged to (the hidden river) is cut. Two golden guaranas in one
 game blur both. Until the door returns, either H's find is another World 3 thing, or it waits with the door; tell me which and I write
 its name.
+
+## 11-30 10:40 AM ET: H's own find (the lead's ruling: its OWN find, in plain play, the kit places it)
+| Id | What | Words |
+|---|---|---|
+| `3-7.find` (CHANGED; was "The Golden Guarana") | name: **The Golden Fiddlehead** (3-7's golden find: the stage plan row's `looks.find`, as 1-5's guarana bunch; the warm glow under it stays the golden seed's) | 3 |
+| `3-7.find.card` | A fern's first curl, gold all through. It only unrolls for still sloths. | 13 |
+| `3-7.find.hint` | Dot, ONLY if the kit gives it a "shiny" hint like 1-5's (said where it is in view): Something gold, curled up in a fern. | 7 |
+| art | a tight fern crozier (fiddlehead), golden-brown and fuzzy, sitting IN a fern at H; sized to the golden seed (Pokey 89.1 px, D41). Hugging Face if the inventory has none | |
+Nature check: PASS. Tree ferns of the Neotropical forests unroll big golden-brown, hairy fiddleheads (croziers); "unrolls for still
+sloths" is storybook, World 3's stillness rule. It fits "Which Fern?" and is the one fern in the stage that is not alike. The Stage
+Cleared clue stays ("Rude Ferns", stageClue.ts:44: true).
+
+## Also found while checking the data (origin/t-eng-w3)
+| Row | Now | Ruling |
+|---|---|---|
+| `3-7.page` (pokeyJournal.ts:77) | All ferns look alike. Dot has apologized to twelve of them so far. I've only bothered eleven. | CHANGE to: All ferns look alike. Dot keeps apologizing to them. I just keep bothering them. (14; VOICE: no jokes built on counting numbers) |
+| dotLinesData.ts:184 `hint.3-7.search` | ...Crouch beside a fern that rustles | RETIRE (the crouch is retired, and `3-7.teach.listen` teaches the search) |
+| :195-197 `hint.3-7.eyes`, `.still`, `.three` | the hand build's eyes, vines and "crouching by a fern" | RETIRE (the trimmed 3-7 has no watching eyes or vine room; crouch retired; new replaces old) |
