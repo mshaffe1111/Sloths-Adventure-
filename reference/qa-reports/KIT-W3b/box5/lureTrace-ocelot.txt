@@ -1,0 +1,6 @@
+1 stone.x 14037 first ocelot x 6405 round 6128 6840 ocelots covering stone+patch 1 14437 stoneOnFloor true
+4 stone.x 13946 first ocelot x 2183 round 1935 2647 ocelots covering stone+patch 1 14346 stoneOnFloor true
+8 stone.x 21837 first ocelot x 5428 round 5080 5792 ocelots covering stone+patch 1 22237 stoneOnFloor true
+10 stone.x 20360 first ocelot x 2398 round 1894 2902 ocelots covering stone+patch 1 20760 stoneOnFloor true
+12 stone.x 21124 first ocelot x 2324 round 2005 2717 ocelots covering stone+patch 1 21524 stoneOnFloor true
+20 stone.x 21520 first ocelot x 3612 round 3108 4116 ocelots covering stone+patch 1 21920 stoneOnFloor true

@@ -1,0 +1,21 @@
+pool 17 w3-ledge w3-drops w3-walk w3-prowl-floor w3-prowl-pair w3-prowl-floor-dark w3-prowl-pair-dark w3-prowl-climb w3-prowl-climb-dark w3-prowl-climb-high w3-prowl-climb-high-dark w3-root-teach w3-root-dark w3-root-prowl w3-root-lit w3-root-den w3-lure-toy
+1 err 0  toy true stone true patch true oc 14 4
+2 err 0  toy false stone false patch false oc 13 3
+3 err 0  toy false stone false patch false oc 14 4
+4 err 0  toy true stone true patch true oc 13 6
+5 err 0  toy false stone false patch false oc 10 5
+6 err 0  toy false stone false patch false oc 14 6
+7 err 0  toy false stone false patch false oc 13 7
+8 err 0  toy true stone true patch true oc 10 3
+9 err 0  toy false stone false patch false oc 11 5
+10 err 0  toy true stone true patch true oc 15 7
+11 err 0  toy false stone false patch false oc 12 4
+12 err 0  toy true stone true patch true oc 11 4
+13 err 0  toy false stone false patch false oc 15 6
+14 err 0  toy false stone false patch false oc 17 8
+15 err 0  toy false stone false patch false oc 12 2
+16 err 0  toy false stone false patch false oc 10 4
+17 err 0  toy false stone false patch false oc 14 4
+18 err 0  toy false stone false patch false oc 17 3
+19 err 0  toy false stone false patch false oc 13 5
+20 err 0  toy true stone true patch true oc 15 4

@@ -1,5 +1,18 @@
 # KIT-W3b: World 3's LEVEL bricks (R-165.505; content/kit, Opus 5.5 high). Branch t-kit-w3b, cut from t-eng-w3 13135bf6b
 
+## Box 5 (KIT-W3b-e) step 1 (10:22 AM ET Mon 11-30 by `date`)
+Head = 2d57c55a5 + t-eng-w3 **0060fbd269270debbc506a39c517336cdb40d538** merged BY HASH (clean). tsc exit 0 (box5/tsc.txt); generalitycheck
+PASS (68 engine files, 26 literals, 26 known). Inherited reds re-run ALONE on the merge: **w3Lure.test 0/6, lureBots.test 2/6** (box5/w3Lure-*.txt,
+lureBots-*.txt): still red on the landed line. TRACED:
+- CALL toy (w3Lure 6, lureBots RING x3): the toy IS laid: 6/20 seeds (1,4,8,10,12,20) lay w3-lure-toy with stone, patch and its ocelot, 0 errors
+  (box5/lureTrace-seeds.txt). The miss is **lureHarness.ts:73**: `st.enemies.find(ocelot on ANY floor >= TOY_W)` returns the FIRST such ocelot,
+  which on every one of the 6 seeds is a root brick's ocelot (box 3's W3_ROOTS in W3_LEVEL, w3.ts:343, lay ocelots on stone floors >= 1000 px,
+  x 2183-6405), whose round misses the stone (x 13946-21837); the toy's own ocelot (stone.x + 400) covers stone and patch on all 6
+  (box5/lureTrace-ocelot.txt). Fix (engine-lane file, not mine): pick the ocelot on the STONE's floor whose round holds stone and patch
+  (the bait finder's shape, lureHarness.ts:126). A harness defect, not a game defect.
+- BAIT Normal (lureBots.test.ts:173): the bait toy is found, but the child bot never lands on the bank within the 240 s cap
+  (lureBots.test.ts:151, landed -1.00): UNTRACED past that (likely the child does not reach the toy, laid after the root bricks).
+
 ## EXACT NEXT STEP for 3-2 (box 4 KIT-W3b-d hand-over at the lead's STOP, 6:35 PM ET Sat 11-28 by `date`; 3-2's kit resumes in the morning)
 Head **fdefdbd62** = box 3's 9cabdcce6 + t-eng-w3 **9c01b3ccdee09b9f72f49bb06982badb0133882c** merged BY HASH (the packet's step 1).
 On it: tsc 0; generalitycheck PASS (68 engine files, 26 literals, 26 known). **INHERITED REDS ON THIS HEAD (not caused by box 4):**
