@@ -1,6 +1,7 @@
 // (no draft is readied here and nothing runs at import: w3Noise.test.ts readies its own rows, and lureHarness.ts readies 3-2's)
 import { w3World } from './worlds/w3.ts';
-import type { WorldKit } from './types.ts';
+import type { SectionTemplate, WorldKit } from './types.ts';
+import FROZEN from './darkToyPool.json' with { type: 'json' };
 
 /**
  * THE TOYS' OWN FROZEN ROW (R-165.628's follow-up, the lead's ruling (a); rootHarness.ts ROOT_TOY's pattern, R-165.599): the toys roll on
@@ -11,19 +12,15 @@ import type { WorldKit } from './types.ts';
  * Played on DRAFT's stage slot (its config and LISTED entry, swapped for the toy's kit while it plays); w3Noise.test.ts's call toy reads
  * the same pool. PLANT: lureRow.test.ts (a brick added to the live W3_LEVEL, the toy's pool and roll unmoved).
  */
-export const TOY_POOL: readonly string[] = [
-  'w3-ledge', 'w3-drops', 'w3-walk',
-  'w3-prowl-floor', 'w3-prowl-pair', 'w3-prowl-floor-dark', 'w3-prowl-pair-dark',
-  'w3-prowl-climb', 'w3-prowl-climb-dark', 'w3-prowl-climb-high', 'w3-prowl-climb-high-dark',
-];
-/** World 3's kit with the toys' frozen pool (`world` the kit it is read from: the plant hands one with a brick added) */
+/** the toys' frozen pool as DATA (the lead's ruling 11-30: ids over the live w3World moved with any socket change to a shared brick, as
+ *  3-1's dark ends on w3-ledge / w3-walk moved the dark toy, KIT-W3a-ad): src/game/gen2/darkToyPool.json, the ONE frozen World 3 toy pool
+ *  the dark (darkHarness.ts, t-kit-w3a), lure and noise toys all read, written from 0060fbd26's W3_DOWN + W3_LEVEL (plain data, no
+ *  function in the 11, so the copy is exact) */
+export const TOY_SECTIONS: readonly SectionTemplate[] = FROZEN as unknown as SectionTemplate[];
+export const TOY_POOL: readonly string[] = TOY_SECTIONS.map((q) => q.id);
+/** World 3's kit with the toys' frozen pool (`world` the kit the rest is read from: the plants hand one with a brick added or changed;
+ *  its sections are never read) */
 export const toyBase = (world: () => WorldKit = w3World): WorldKit => {
   const k = world();
-  const byId = new Map(k.manifest.sections.map((q) => [q.id, q]));
-  const sections = TOY_POOL.map((id) => {
-    const q = byId.get(id);
-    if (!q) throw new Error(`the toys' frozen pool names ${id}, which World 3's kit no longer has`);
-    return q;
-  });
-  return { ...k, manifest: { ...k.manifest, sections } };
+  return { ...k, manifest: { ...k.manifest, sections: TOY_SECTIONS.map((q) => ({ ...q })) } };
 };

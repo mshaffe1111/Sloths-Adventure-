@@ -16,8 +16,9 @@ NOT FROZEN, NOT READY TO LAND. Head **t-kit-w3-shared 00ed7ea06** (pushed, ls-re
 2. Then step 4 (stills of the 12 bricks + the shelves, lit/dark, upright/sideways, at Pokey's scale, to '@parent') and step 5: EVERY GATE
    ONCE on the exact head (suite 3 shards, the CI tool line, lockall --out base.json on 0060fbd26 / --check on the head with its counts
    line, the 16 ciTests.known files on BOTH trees, drawcheck) -> FREEZE -> '@parent' -> land only on 'your turn'.
-3. Re-run lureBots, w3Lure, w3Noise ALONE on the final head (this box ran them on 39168e0ed, before the chance-0 commit; lureRow was
-   re-run on the fix: 2/0).
+3. The lead's 11:13 message (data, not ids) is DONE this box (below); its planted RED side (the old id-over-live toyBase) was not run:
+   run lureRow.test's third test once against 39168e0ed's toyRowHarness.ts and record the red by name. Collapse with KIT-W3a-ad's
+   darkHarness on landing: src/game/gen2/darkToyPool.json here is a byte copy of t-kit-w3a 55eacd2cc's.
 
 ## What this box did (every count ALONE, one file per process; files in this folder)
 - **Step 1**: t-kit-w3-shared from 0060fbd26 by hash; merged 56db1285c by hash (no conflict); ported the three KIT-W3b-f commits, CODE ONLY
@@ -43,6 +44,12 @@ NOT FROZEN, NOT READY TO LAND. Head **t-kit-w3-shared 00ed7ea06** (pushed, ls-re
   t-eng-w3 does not have; w3Shelves-prefix-39168e0ed.txt). Ported to the line's 3-2 string (w3Level CODE_32's nodes, S as a climb since
   the shelves' cap is 2; teaches []), both f asks kept: **2/0 with its plants** (no shelves -> f refused; no socket -> none on it)
   (w3Shelves-fix2.txt). The W ask still stands its ocelot on the brick's socket on Normal with chance 0.
+
+- **The lead's message (sent 11:13 AM ET, read 11:24: I missed it at my second and third pushes; my miss)**: the toys' frozen row is now
+  DATA: toyRowHarness.ts reads src/game/gen2/darkToyPool.json (byte copy of t-kit-w3a 55eacd2cc's, same name and shape, the 11 sections of
+  0060fbd26's W3_DOWN + W3_LEVEL; all 11 equal to this branch's live sections, so no roll moved); TOY_POOL = its ids. New plant in
+  lureRow.test: w3-ledge's sockets emptied in the LIVE pool -> the toy's w3-ledge keeps its sockets and the toy's roll is identical on
+  seeds 1-4. ALONE on this final tree: **lureBots 6/0, w3Lure 7/0, w3Noise 12/0, lureRow 3/0** (*-frozen.txt); tsc 0; generalitycheck PASS.
 
 ## Polish check
 No stills this box (step 4 not reached): NOT DONE. The bricks and shelves have never been shot. Rough spot named, seen in the probes:

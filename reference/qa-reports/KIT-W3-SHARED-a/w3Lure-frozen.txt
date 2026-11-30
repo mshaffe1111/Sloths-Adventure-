@@ -1,0 +1,53 @@
+TAP version 13
+# Subtest: the toy's ocelot is picked on the stone's floor (R-165.628); PLANT the old any-floor pick takes a long floor's ocelot that misses the stone
+ok 1 - the toy's ocelot is picked on the stone's floor (R-165.628); PLANT the old any-floor pick takes a long floor's ocelot that misses the stone
+  ---
+  duration_ms: 393.601051
+  type: 'test'
+  ...
+# Subtest: the toy: World 3's own stone and patch rows laid by gen2; the ocelot fears the spore and answers the lure in World 3
+ok 2 - the toy: World 3's own stone and patch rows laid by gen2; the ocelot fears the spore and answers the lure in World 3
+  ---
+  duration_ms: 1.314493
+  type: 'test'
+  ...
+# Subtest: THE CALL's verdict on the toy's real roll (lureLay.ts callFaults): fair as laid; the stone moved 700 px off -> named (planted red)
+ok 3 - THE CALL's verdict on the toy's real roll (lureLay.ts callFaults): fair as laid; the stone moved 700 px off -> named (planted red)
+  ---
+  duration_ms: 1.538351
+  type: 'test'
+  ...
+# Subtest: in play: rung, cleared: called onto the patch with no cloud, it looks, and on the cloud (out 0.3 s) it yawns home
+ok 4 - in play: rung, cleared: called onto the patch with no cloud, it looks, and on the cloud (out 0.3 s) it yawns home
+  ---
+  duration_ms: 210.66815
+  type: 'test'
+  ...
+# call: arrived 2.40 s after the ring, taken 4.20 s (cloud 1.00, out 0.30 s), then flee
+# Subtest: planted: the clock gate off -> it is taken the moment it reaches the patch, with no cloud
+ok 5 - planted: the clock gate off -> it is taken the moment it reaches the patch, with no cloud
+  ---
+  duration_ms: 71.21746
+  type: 'test'
+  ...
+# Subtest: planted: the stone silent -> it never comes, and is never taken
+ok 6 - planted: the stone silent -> it never comes, and is never taken
+  ---
+  duration_ms: 134.010891
+  type: 'test'
+  ...
+# Subtest: one ring per call: rung again while its call is out the stone hums and makes no sound; back on its round, it rings again
+ok 7 - one ring per call: rung again while its call is out the stone hums and makes no sound; back on its round, it rings again
+  ---
+  duration_ms: 42.999906
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1997.802894

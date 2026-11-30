@@ -51,3 +51,14 @@ test("PLANT: a brick added to World 3's live pool -> the live pool rolls it, the
   }
   assert.ok(moved > 0, 'the live pool with the added brick moved no roll: the plant did not bite');
 });
+
+test("PLANT (the lead's ruling 11-30, data not ids): a SOCKET change to a shared brick in the live pool (w3-ledge's sockets emptied) -> the toy's pool is the frozen data and its roll unmoved (seeds 1-4, Normal)", () => {
+  const changed = (): WorldKit => {
+    const k = w3World();
+    return { ...k, manifest: { ...k.manifest, sections: k.manifest.sections.map((q) => (q.id === 'w3-ledge' ? { ...q, sockets: [] } : q)) } };
+  };
+  assert.ok(changed().manifest.sections.some((q) => q.id === 'w3-ledge' && q.sockets.length === 0), 'the plant reached the live pool');
+  assert.ok(toyBase(changed).manifest.sections.find((q) => q.id === 'w3-ledge')!.sockets.length > 0, "the toy's w3-ledge took the live socket change");
+  const rolled = (kit: WorldKit, seed: number) => { try { return shape(buildGen2Stage({ config: cfg, kit, seed, difficulty: 'normal' })); } catch (e) { return `threw: ${(e as Error).message}`; } };
+  for (const seed of [1, 2, 3, 4]) assert.equal(rolled(kitOf(undefined, changed), seed), rolled(kitOf(), seed), `seed ${seed}: the toy's roll moved with a live socket change`);
+});
