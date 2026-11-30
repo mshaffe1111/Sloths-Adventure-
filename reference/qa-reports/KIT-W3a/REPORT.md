@@ -1,5 +1,42 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box ab, KIT-W3a-ab; written 10:41 AM Mon 11-30 ET by `date`, at the line)
+Heads: t-kit-w3a = this note's commit, after a3521c9a2 (B) and b64e88040 (the first clean real head); pushed, ls-remote = HEAD.
+STEP 1 DONE (b64e88040): t-eng-w3 0060fbd26 merged BY HASH (no conflict) + the try tree's hurt commits cherry-picked clean (1e9307634,
+ 215b8b6d6, f2892276a, 1613f7653). tsc 0 (boxab/tsc.txt); generality '26 literals, 26 known' PASS. R1 alone (boxab/r1n.txt): 'R1n COUNTS:
+ 16 rolls on the real row: 16 clean, 0 refused on FLAGS ONLY, 0 refused on something else, 0 threw; 16/16 lay every asked beat'. Sent to
+ the lead at once (the tail's stills/bots base).
+STEP 2 DONE (a3521c9a2), the puff line by the lead's ruling 11-30 on my PUSHBACK (option B): D's bricks (boxab/dsec.txt: w3-root-down 6/16,
+ w3-two-roots 10/16) ALSO lay at the beat-2 descent (boxab/dphase.txt: both nodes job 'descent', phase 'sho'), and the tip fill says a line
+ at the FIRST socket allowing it (pipeline.ts:3784-3786, tipsSaid; tips read no socket phases). Option A as ruled (side branch
+ t-kit-w3a-puff 66283da42, NOT pushed, NOT for merge; boxab/teachat-A.txt): puff said 7164-7752 px before W on 8/16 rolls (at beat 2, the
+ thorn gaps between) and 2428-2767 on 8/16. Option B: '3-1.teach.puff' on w3Ledge31 (3-1's rest+goal copy of w3-ledge, kitLib31 only);
+ the first rest on the route is the R directly before Dc1_. w3Teach31 (R-165.626 added): '# tests 3 # pass 3 # fail 0'; 'TEACH31 counts:
+ 16 rolls x 3 lines, 0 misses'; 'TEACH31 DISTANCE counts: 16 rolls x 3 lines, 0 misses' (boxab/teach31.txt: each line said 800+ px before
+ its built thing, no hurt hollow between, in order; puff on the rest at index W-2). teachat on B (boxab/teachat-B.txt): puff said
+ 1938-3727 px before W's first rim 16/16. NO OTHER LINE MOVED: still, drop and T's rim per roll 16/16 identical to b64e88040
+ (teachat-base-b64e8804.txt vs teachat-B.txt, diff empty). R1 on a3521c9a2 (boxab/r1n-a3521c9a2.txt, 10:38-10:40 AM ET): 'R1n COUNTS: 16
+ rolls on the real row: 16 clean, 0 refused on FLAGS ONLY, 0 refused on something else, 0 threw; 16/16 lay every asked beat'. tsc 0,
+ generality 26/26 PASS. PLANT (puff socket on w3StillDark31 'a' in place of w3Ledge31): RUNNING at the line in a side worktree; its
+ counts go to t-kit-w3a-late (boxab/teach31-plant.txt).
+NEXT, in order: 1. Read the plant's counts (t-kit-w3a-late); if it is NOT red, the distance test is not proven: fix the test first.
+ 2. Step 3: the whole w3 test files on a3521c9a2 (D168; one at a time, 90-min timeouts) and w3Sig31 (box s's, never run); dark.test and
+ darkBots only if the tail has not taken them (ask '@parent'). 3. Step 5: READY-31.md, R1-R7 each with its proof or its owner.
+ (C) a tip socket that honours its node gate: ENGINE-WORTHY, the lead puts it on the roadmap after READY (its ruling 11-30).
+NOT RUN this box: the D168 set (every w3 test file, playerText.test, the text readers) on either head; w3Sig31; dark.test; darkBots.
+POLISH CHECK: no stills this box (rule 29: the tail shoots on the head that goes to Matt). The line's words on screen, at the rest before
+ the roots, are NOT yet seen in a still: the tail's stills on a3521c9a2 should show 'Puffs light up too! Don't land in the cloud!' at
+ the rest after the thorn gaps, upright and sideways.
+LEARNED: (1) A socket on a brick says its line wherever that brick FIRST lays: before choosing the brick, list every node it can lay at
+ (dphase) and every roll's first occurrence. (2) In a tower, tipReach's band says a line before its socket (option A on rolls 2/3/5/7:
+ said ~850 px before D's own leg); measure 'said', never the socket. (3) A rest copy is a fixed place by the arc: the first R is always
+ the same beat.
+PROPOSED RULE CHANGE (level.md rule 6): a teach line's socket goes on a brick whose FIRST lay on the route is its beat on every roll (the
+ arc's fixed rest before the thing, or a brick only that node takes); the distance test checks the said point's section index.
+METHOD UPDATE: probe/dsec.mts (D's brick per roll + W's rim), probe/dphase.mts (each section's node job/phase), teachat.mts on t-kit-w3a.
+LESSONS APPLIED: D15 (test with its plant), D143 (pushback sent; the lead answered in minutes), D151 (rolls found by property: jobs, not
+ indices), D153 (every claim with its counts line; NOT RUN named), D168 (named NOT RUN), D171 (R1 first on the head), level.md 6, 22, 23, 27, 29.
+
 ## EXACT NEXT STEP (box aa, KIT-W3a-aa; written 8:15 PM Sun 11-29 ET by `date`, at the line)
 Heads: t-kit-w3a = this note's commit, after 2eba7e6cc (pushed, ls-remote = HEAD). TRY TREE t-kit-w3a-try 4a2307369 (pushed, ls-remote = HEAD).
 On t-kit-w3a (R-165.623, the lead's rulings 11-29): 015982f24 kitLib31 lays w3StillDark31 for the shared T (3-2 keeps the shared one);
