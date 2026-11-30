@@ -1,0 +1,79 @@
+TAP version 13
+# Subtest: a grow goes to the working node furthest under its share, never the signature at the end
+ok 1 - a grow goes to the working node furthest under its share, never the signature at the end
+  ---
+  duration_ms: 1.980563
+  type: 'test'
+  ...
+# Subtest: growing again and again spreads by share and never lays the signature twice
+ok 2 - growing again and again spreads by share and never lays the signature twice
+  ---
+  duration_ms: 0.349398
+  type: 'test'
+  ...
+# Subtest: a graph whose only working node is its signature still grows (no other node to take it)
+ok 3 - a graph whose only working node is its signature still grows (no other node to take it)
+  ---
+  duration_ms: 0.119103
+  type: 'test'
+  ...
+# Subtest: a grow goes to a plain working node before a hard one, even when the hard node is further under its share
+not ok 4 - a grow goes to a plain working node before a hard one, even when the hard node is further under its share
+  ---
+  duration_ms: 1.295387
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/growSpread.test.ts:47:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the new slot went to h: the hard node's climb-then-cool flattens
+    
+    'h' !== 'b'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'b'
+  actual: 'h'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/growSpread.test.ts:51:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a hard node that must grow takes its new peak before its cool-down, and the cool-down is chosen again
+not ok 5 - a hard node that must grow takes its new peak before its cool-down, and the cool-down is chosen again
+  ---
+  duration_ms: 0.414524
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/growSpread.test.ts:55:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the cool-down is chosen again after the new peak
+    
+    undefined !== 3
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 3
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/growSpread.test.ts:61:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 3
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 216.183057

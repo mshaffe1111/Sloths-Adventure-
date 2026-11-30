@@ -2584,7 +2584,7 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
     // (a rolled node's rating dial is its want, its density a tenth either way; the SPINE's want is its tension in the band)
     // (the cadence, R1 L4: a hard node (rating 5 or more) of two or more sections climbs a tenth either side of its rating, and its last
     // section cools a quarter under it: SMBF's and Shovel Knight's ramp and cool, inside the node as across the stage)
-    const hard = n.dials && n.dials.rating >= 5 && inNode.of >= 2;
+    const hard = climbs(n) && inNode.of >= 2;
     const ramp = !hard ? 0 : inNode.k === inNode.of - 1 ? -0.25 : -0.1 + (0.2 * inNode.k) / Math.max(1, inNode.of - 2);
     const want = n.dials
       ? Math.max(0, Math.min(1, n.dials.rating / 10 + ramp + (n.dials.density === 'high' ? 0.1 : n.dials.density === 'low' ? -0.1 : 0)))
@@ -5254,7 +5254,7 @@ function buildRolledOn(req: BuildRequest): Gen2Stage {
           if (lastMeeting) return false;
           const g = growPlan(b.laid.plan, graph, byId);
           plan = g.plan;
-          open = new Set([g.open]);
+          open = new Set(g.cool === undefined ? [g.open] : [g.open, g.cool]);
           grew = true;
           repairs.push({ kind: 'length', note });
           return true;
@@ -5381,8 +5381,14 @@ function buildRolledOn(req: BuildRequest): Gen2Stage {
   return last!;
 }
 
-/** the plan with one more slot, chosen fresh (its index is returned as `open`), at the end of the node before the shrine's */
-export function growPlan(plan: readonly PlanSlot[], graph: MissionGraph, byId?: ReadonlyMap<string, SectionTemplate>): { plan: PlanSlot[]; open: number } {
+/** a hard node (dials rating 5 or more): its sections climb, then its last one cools (the ramp in the build; graph.test's cadence) */
+export const climbs = (n: MissionNode): n is MissionNode & { dials: NonNullable<MissionNode['dials']> } => !!n.dials && n.dials.rating >= 5;
+
+/**
+ * the plan with one more slot, chosen fresh (its index is returned as `open`), at the end of the node before the shrine's; when that
+ * node climbs and cools, the slot is its new peak, before its cool-down, and `cool` is the cool-down's index, to be chosen again too
+ */
+export function growPlan(plan: readonly PlanSlot[], graph: MissionGraph, byId?: ReadonlyMap<string, SectionTemplate>): { plan: PlanSlot[]; open: number; cool?: number } {
   // (a rolled graph grows a working node, never a rest, the arrival, the exit or a fork (one two-road section), so its quiet end stays
   // quiet: the last one whose new
   // section leaves every windowed section inside its window on the longer stage)
@@ -5400,15 +5406,18 @@ export function growPlan(plan: readonly PlanSlot[], graph: MissionGraph, byId?: 
     const held = works.reduce((s, n) => s + slots(n), 0);
     const under = (n: MissionNode) => ((held + 1) * n.share) / ws - slots(n);
     const growable = works.some((n) => n.job !== 'signature') ? works.filter((n) => n.job !== 'signature') : works;
-    const order = growable.map((n, k) => ({ n, k })).sort((a, b) => under(b.n) - under(a.n) || a.k - b.k).map((q) => q.n);
-    let first: { plan: PlanSlot[]; open: number } | null = null;
+    // (the lead's ruling, ENG-PLACE-c: a node that climbs and cools grows only when no other working node can take the slot: a new
+    // slot there flattens its climb-then-cool, graph.test's cadence. So the nodes without it come first, by share, then the hard ones)
+    const order = growable.map((n, k) => ({ n, k })).sort((a, b) => +climbs(a.n) - +climbs(b.n) || under(b.n) - under(a.n) || a.k - b.k).map((q) => q.n);
+    let first: { plan: PlanSlot[]; open: number; cool?: number } | null = null;
     for (const work of order) {
       // (before the node's LAST slot, the lead's ruling (ENG-PLACE-b, graph.test's cadence): a node's last section is its cool-down, so
       // it stays last and only the new peak slot is chosen fresh)
       // (a node of ONE slot keeps it first, then the new one: a teach node opens on its teach, graph.test.ts:90)
       const last = plan.reduce((k, p, i) => (p.node === work.id ? i : k), -1);
       const at = slots(work) >= 2 ? last : last + 1;
-      const grown = { plan: [...plan.slice(0, at), { template: '', mirrored: false, node: work.id, join: 'walk' as const }, ...plan.slice(at)], open: at };
+      // (a hard node's new slot is its new PEAK: its cool-down, now one on, is chosen again after it, so it cools from the new peak)
+      const grown = { plan: [...plan.slice(0, at), { template: '', mirrored: false, node: work.id, join: 'walk' as const }, ...plan.slice(at)], open: at, ...(climbs(work) && at === last ? { cool: at + 1 } : {}) };
       first ??= grown;
       if (inWindow(grown.plan)) return grown;
     }
