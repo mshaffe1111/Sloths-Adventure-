@@ -340,7 +340,47 @@ export const w3RootDen = rootBrick({ id: 'w3-root-den', name: 'the root over the
 export const W3_ROOTS: readonly SectionTemplate[] = [w3RootTeach, w3RootDark, w3RootProwl, w3RootLit, w3RootDen];
 
 /** World 3's level bricks, in the order a pool reads them (the ocelot's ground, the climb out, the roof root) */
-export const W3_LEVEL: readonly SectionTemplate[] = [w3ProwlFloor, w3ProwlPair, w3ProwlFloorDark, w3ProwlPairDark, ...W3_CLIMBS, ...W3_ROOTS];
+// ───────────────────────────── the stone shelves (World 3's LEVEL 'f' brick; R-165.629, KIT-W3b-e) ─────────────────────────────
+
+/** a shelf's width and its rise over the one before (px): each hop a short held jump up (ROOT_UP flies 190 caught, so 70 is a plain hop) */
+export const SHELF = { w: [200, 230] as [number, number], rise: 70, first: 100, out: 30 } as const;
+/**
+ * THE STONE SHELVES (R-165.629, World 3's FIRST level floating brick, built once for every W3 level row's 'f': 3-2's beat 6 'Pf1<', 3-3,
+ * 3-6, 3-7, 3-9): from a bank he drops to a cave floor and hops three shelves standing free over it (floating ledges, no post), each
+ * SHELF.rise over the last, and steps up from the last onto the exit bank, which stands too high to reach from the floor. A miss lands
+ * on the floor under them (soft, never a pit), so the shelves are practised, never paid for. A find socket ('+', the keepsake ask) on
+ * the top shelf. Art: the shelves must draw as the inventory's float-ok pieces (w3-next#shelfS-s37 / rimS, origin/t-art-next): R4.
+ */
+const shelves = (dark: boolean): SectionTemplate => ({
+  id: dark ? 'w3-shelves-dark' : 'w3-shelves', name: dark ? 'the stone shelves, in the dark' : 'the stone shelves',
+  feel: W3_LEVEL_STAGES, archetypes: 'any', phases: ['ki', 'sho', 'ten', 'ketsu'],
+  difficulty: dark ? 4 : 3, needs: ['jump'], jobs: ['practise', 'test', 'combine', 'twist'], content: 'floating', maxPerStage: 2,
+  pieces: [
+    { key: 'in', shape: 'bank', w: [280, 320], place: { kind: 'start' } },
+    { key: 'floor', shape: 'bank', w: [920, 940], place: { kind: 'walk', after: 'in', dy: [50, 56] } },
+    // (shelves 0.32 of the floor apart, about 295 px: Easy widens a shelf to about 270, and it must never reach over the one below)
+    { key: 'a', shape: 'branch', w: SHELF.w, place: { kind: 'over', on: 'floor', at: [0.04, 0.04], dy: [-SHELF.first, -SHELF.first] }, landing: true },
+    { key: 'b', shape: 'branch', w: SHELF.w, place: { kind: 'over', on: 'floor', at: [0.36, 0.36], dy: [-SHELF.first - SHELF.rise, -SHELF.first - SHELF.rise] }, landing: true, main: true },
+    { key: 'c', shape: 'branch', w: SHELF.w, place: { kind: 'over', on: 'floor', at: [0.68, 0.68], dy: [-SHELF.first - 2 * SHELF.rise, -SHELF.first - 2 * SHELF.rise] }, landing: true },
+    // (the exit is a hop UP off the top shelf: a 'walk' step after the floor is clamped to a plain step, built 80 px, and the floor walk
+    //  then skips the shelves; KIT-W3b-e box 5's first build, w3Shelves.test.ts)
+    { key: 'out', shape: 'bank', w: [280, 320], place: { kind: 'jump', after: 'c', dy: [-SHELF.out, -SHELF.out], gapPx: [30, 40] } },
+  ],
+  entry: { piece: 'in', kind: 'ground' },
+  exit: { piece: 'out', kind: 'ground' },
+  exitDy: 0,
+  sockets: [
+    ...(dark ? darkEnds('in', 'out', 'glow') : []),
+    { id: 'petal', role: 'pickup', on: 'b', t: 0.5, dn: 34 },
+    { id: 'find', role: 'find', on: 'c', t: 0.5, dn: 34 },
+    { id: 'flag', role: 'flag', on: 'out', t: 0.7 },
+  ],
+  mirrorable: false,
+});
+export const w3Shelves: SectionTemplate = shelves(false);
+export const w3ShelvesDark: SectionTemplate = shelves(true);
+
+export const W3_LEVEL: readonly SectionTemplate[] = [w3ProwlFloor, w3ProwlPair, w3ProwlFloorDark, w3ProwlPairDark, ...W3_CLIMBS, ...W3_ROOTS, w3Shelves, w3ShelvesDark];
 // ───────────────────────────── the hazards a node code may ask ─────────────────────────────
 
 /** the puff's clock (the spore piece, gen2/spore.ts: a section's SectionZone 'spore' lays its cloud on zones.ts SPORE's beat) */
