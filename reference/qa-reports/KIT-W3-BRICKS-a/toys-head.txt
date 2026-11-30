@@ -1,0 +1,227 @@
+TAP version 13
+# Subtest: the spore span flips with its section: on a leftward storey the cloud still covers its patch (planted RED: patch 956, cloud 356-656)
+ok 1 - the spore span flips with its section: on a leftward storey the cloud still covers its patch (planted RED: patch 956, cloud 356-656)
+  ---
+  duration_ms: 10633.327984
+  type: 'test'
+  ...
+# Subtest: RING TO CALL: the adult rings the stone as the patch puffs, the ocelot is chased off, he passes unhurt; PLANT skill off -> no ring, no clear
+not ok 2 - RING TO CALL: the adult rings the stone as the patch puffs, the ocelot is chased off, he passes unhurt; PLANT skill off -> no ring, no clear
+  ---
+  duration_ms: 1484.232512
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:90:1'
+  failureType: 'testCodeFailure'
+  error: 'skill on: rang false cleared 165.57 passed 169.73 hits 0'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:92:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: RING TO CALL, every tier on Normal (the kid's thumb never lets go: he rings on the move, then backs off); PLANT skill off -> none clears
+not ok 3 - RING TO CALL, every tier on Normal (the kid's thumb never lets go: he rings on the move, then backs off); PLANT skill off -> none clears
+  ---
+  duration_ms: 5009.239783
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:104:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'child: rang false cleared -1.00 passed -1.00 hits 0',
+    +   'adult: rang false cleared 165.57 passed 169.73 hits 0'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'child: rang false cleared -1.00 passed -1.00 hits 0'
+    1: 'adult: rang false cleared 165.57 passed 169.73 hits 0'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:106:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RING TO CALL, every tier on Easy (the toy read off the Easy build): each RINGS and passes the call unhurt with its ocelot cleared first (a clear by luck, his own hop calling it, is a red: level.md row 6, the lesson is used); PLANT skill off -> none rings
+not ok 4 - RING TO CALL, every tier on Easy (the toy read off the Easy build): each RINGS and passes the call unhurt with its ocelot cleared first (a clear by luck, his own hop calling it, is a red: level.md row 6, the lesson is used); PLANT skill off -> none rings
+  ---
+  duration_ms: 186.231071
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:118:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'id')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:73:133)
+    Array.find (<anonymous>)
+    Object.onFrame (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:73:107)
+    FirstTimerRun.play (/home/user/Sloths-Adventure-/tools/inspect/firsttimer.ts:5174:17)
+    firstTimer (/home/user/Sloths-Adventure-/tools/inspect/firsttimer.ts:5294:50)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:68:19)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:80:7)
+    callRun (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:85:3)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:119:41)
+    Array.map (<anonymous>)
+  ...
+# Subtest: BAIT AND CLIMB, every tier on Normal: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear than skill on
+not ok 5 - BAIT AND CLIMB, every tier on Normal: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear than skill on
+  ---
+  duration_ms: 4331.423717
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:171:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   "child: landed -1.00 cleared -1.00 by '' passed -1.00 hits 0"
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "child: landed -1.00 cleared -1.00 by '' passed -1.00 hits 0"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:173:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: BAIT AND CLIMB, every tier on Easy: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear than skill on
+not ok 6 - BAIT AND CLIMB, every tier on Easy: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear than skill on
+  ---
+  duration_ms: 147.015687
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:171:3'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'id')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:157:155)
+    Array.find (<anonymous>)
+    Object.onFrame (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:157:129)
+    FirstTimerRun.play (/home/user/Sloths-Adventure-/tools/inspect/firsttimer.ts:5174:17)
+    firstTimer (/home/user/Sloths-Adventure-/tools/inspect/firsttimer.ts:5294:50)
+    baitRun (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:153:15)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:172:40)
+    Array.map (<anonymous>)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:172:20)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+  ...
+# Subtest: the rows: 3-1's draft (down) and 3-2's (along) on World 3's own kit; the toy section laid by gen2 (stone in the cast, World 3's ocelot on its floor; moss quiet)
+ok 7 - the rows: 3-1's draft (down) and 3-2's (along) on World 3's own kit; the toy section laid by gen2 (stone in the cast, World 3's ocelot on its floor; moss quiet)
+  ---
+  duration_ms: 943.610414
+  type: 'test'
+  ...
+# Subtest: in play: a punch on the stone rings it; World 3's ocelot comes to look, under the stone; the punch makes ONLY the stone's sound
+ok 8 - in play: a punch on the stone rings it; World 3's ocelot comes to look, under the stone; the punch makes ONLY the stone's sound
+  ---
+  duration_ms: 149.276613
+  type: 'test'
+  ...
+# call: drawn 0.10 s after the press from 420 px, goal 22284 (stone 22284), closest 4 px; heard [bell]
+# Subtest: planted: the stone's emitter off (a struck stone makes no noise) -> World 3's ocelot never comes
+ok 9 - planted: the stone's emitter off (a struck stone makes no noise) -> World 3's ocelot never comes
+  ---
+  duration_ms: 97.094439
+  type: 'test'
+  ...
+# Subtest: in play: his punch wakes World 3's ocelot asleep within 240 px; one 300 px off sleeps on
+ok 10 - in play: his punch wakes World 3's ocelot asleep within 240 px; one 300 px off sleeps on
+  ---
+  duration_ms: 160.216537
+  type: 'test'
+  ...
+# punch: 200 px woke, 300 px slept
+# Subtest: planted: his punch off the channel (the seam drops it) -> the sleeper 200 px off sleeps on
+ok 11 - planted: his punch off the channel (the seam drops it) -> the sleeper 200 px off sleeps on
+  ---
+  duration_ms: 26.107816
+  type: 'test'
+  ...
+# Subtest: in play: a 400 px drop onto moss wakes nothing; onto stone it wakes World 3's sleeping ocelot 300 px off
+ok 12 - in play: a 400 px drop onto moss wakes nothing; onto stone it wakes World 3's sleeping ocelot 300 px off
+  ---
+  duration_ms: 77.123686
+  type: 'test'
+  ...
+# drop: moss (392 px) slept [] (sleeper 303 px off), stone (392 px) woke [landing] (301 px off)
+# Subtest: planted: the ground's quiet ignored (the cast hears every landing as on stone) -> the sleeper by the moss wakes
+ok 13 - planted: the ground's quiet ignored (the cast hears every landing as on stone) -> the sleeper by the moss wakes
+  ---
+  duration_ms: 32.194005
+  type: 'test'
+  ...
+# planted: moss ignored -> woke [landing] (sleeper 301 px off)
+# Subtest: ENG-DROP: the drop toy is laid on 3-2's run past the corridor, in view (the camera's own look finds its landing; nothing across its fall)
+ok 14 - ENG-DROP: the drop toy is laid on 3-2's run past the corridor, in view (the camera's own look finds its landing; nothing across its fall)
+  ---
+  duration_ms: 0.25143
+  type: 'test'
+  ...
+# 3-2 seed 3: the moss toy's drop 392 px, laid clean
+# Subtest: PLANTED: the corridor exemption removed (the toy's drop undeclared) -> no roll of 3-2 lays the drop toy
+ok 15 - PLANTED: the corridor exemption removed (the toy's drop undeclared) -> no roll of 3-2 lays the drop toy
+  ---
+  duration_ms: 2949.787998
+  type: 'test'
+  ...
+# undeclared: laid 0 of 40
+# Subtest: ENG-DROP: a declared drop is never laid in a tower (3-1's way down): no roll lays it
+ok 16 - ENG-DROP: a declared drop is never laid in a tower (3-1's way down): no roll lays it
+  ---
+  duration_ms: 144438.275031
+  type: 'test'
+  ...
+# tower: laid 0 of 40
+# Subtest: ENG-DROP: a designed drop not in view is refused BY NAME: wood across its fall; a fall past the view (dropSeen)
+ok 17 - ENG-DROP: a designed drop not in view is refused BY NAME: wood across its fall; a fall past the view (dropSeen)
+  ---
+  duration_ms: 0.454379
+  type: 'test'
+  ...
+# Subtest: PLANTED (ENG-DROP, the lead's A): a designed drop whose finished fall is not its declared depth is refused BY NAME (3-2: no laid toy falls past 400 +- 12)
+ok 18 - PLANTED (ENG-DROP, the lead's A): a designed drop whose finished fall is not its declared depth is refused BY NAME (3-2: no laid toy falls past 400 +- 12)
+  ---
+  duration_ms: 5267.463342
+  type: 'test'
+  ...
+# 3-2 x both: laid 24 of 80; off its declared depth: []; refused by name: 10 [normal 1: w3-noise-toy-moss swapped out: w3-noise-toy-moss: its designed drop of 400 px falls 531 px, not its declared 400 | normal 16: w3-noise-toy-moss swapped out: w3-noise-toy-moss: its designed drop of 400 px falls 532 px, not its declared 400 | normal 22: w3-noise-toy-moss swapped out: w3-noise-toy-moss: its designed drop of 400 px falls 501 px, not its declared 400]
+1..18
+# tests 18
+# suites 0
+# pass 13
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 156960.237786
+exit 1

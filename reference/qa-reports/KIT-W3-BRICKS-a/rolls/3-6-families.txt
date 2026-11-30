@@ -1,0 +1,15 @@
+== out/3-6-real.txt
+ 126 ERR pool short at slot (n: asks 'f' (floating): no f section in the pool)
+ 117 ERR ask: node: find (+): no find laid
+ 117 ERR ask: node: reward +keepsake: no find laid
+  45 ERR node code: V14
+  39 ERR ask: node: content 'f' (floating): K of N sections are climb
+  33 ERR node code: V11
+  18 ERR ask: node: content 'f' (floating): K of N sections are bounce
+  16 ERR not enough relics for the quota
+  16 ERR levelCheck: the quiet line over N s
+   9 ERR ask: node: content 'f' (floating): K of N sections are climb, bounce
+   8 ERR Easy could not lay Normal's plan
+   3 ERR ask: node: content 'f' (floating): K of N sections are ground, bounce
+   3 ERR ask: node: content 'f' (floating): K of N sections are ground
+   3 ERR ask: node: reward +keepsake: laid seed

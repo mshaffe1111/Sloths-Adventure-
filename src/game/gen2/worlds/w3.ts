@@ -30,6 +30,7 @@ import { soundEmitters, soundProps, type SoundRow } from '../soundLay.ts';
 import type { HazardDef, HazardLay } from '../nodeAsks.ts';
 import type { CreatureDef, NodeJob, SectionTemplate, Socket, WorldKit, WorldManifest } from '../types.ts';
 import { W1_KIT } from './w1.ts';
+import { w3LevelBricks } from './w3LevelBricks.ts';
 
 /** World 3's ground: the floor line (the bottom of the way down), a ledge's depth and how deep a soft fall's bed lies */
 export const W3_GROUND = { y: G, bankH: 90, pitDepth: 130 } as const;
@@ -267,8 +268,71 @@ const inTheDark = (s: SectionTemplate, name: string): SectionTemplate => ({
 export const w3ProwlFloorDark: SectionTemplate = inTheDark(w3ProwlFloor, "the ocelot's floor, in the dark");
 export const w3ProwlPairDark: SectionTemplate = inTheDark(w3ProwlPair, 'two ocelot floors, in the dark');
 
-/** World 3's level bricks, in the order a pool reads them (the ocelot's ground, the climb out; the root rope next, ENG-ROOT) */
-export const W3_LEVEL: readonly SectionTemplate[] = [w3ProwlFloor, w3ProwlPair, w3ProwlFloorDark, w3ProwlPairDark, ...W3_CLIMBS];
+// ───────────────────────────── the stone shelves (World 3's LEVEL 'f' brick; R-165.629, KIT-W3b-e) ─────────────────────────────
+
+/** a shelf's width and its rise over the one before (px): each hop a short held jump up (70 is a plain hop: a held jump rises about 108, JUMP_RISE) */
+export const SHELF = { w: [200, 230] as [number, number], rise: 70, first: 100, out: 30, drop: 205 } as const;
+/** where the shelves leave, over where they were entered (px, up negative): the drop to the cave floor gives back all but a step of the
+ *  climb, so a LEVEL stage's corridor holds it (KIT-W3b-f: the first build left 220 px up, and its exit, 'outside the corridor', was
+ *  swapped out on any roll that reached it high; box6/probe/shelfRepairs.mts) */
+export const SHELF_EXIT_DY = SHELF.drop - (SHELF.first + 2 * SHELF.rise + SHELF.out);
+/**
+ * THE STONE SHELVES (R-165.629, World 3's FIRST level floating brick, built once for every W3 level row's 'f': 3-2's beat 6 'Pf1<', 3-3,
+ * 3-6, 3-7, 3-9): from a bank he drops to a cave floor and hops three shelves standing free over it (floating ledges, no post), each
+ * SHELF.rise over the last, and steps up from the last onto the exit bank, which stands too high to reach from the floor. A miss lands
+ * on the floor under them (soft, never a pit), so the shelves are practised, never paid for. A find socket ('+', the keepsake ask) on
+ * the top shelf. Art: the shelves must draw as the inventory's float-ok pieces (w3-next#shelfS-s37 / rimS, origin/t-art-next): R4.
+ */
+const shelves = (dark: boolean): SectionTemplate => ({
+  id: dark ? 'w3-shelves-dark' : 'w3-shelves', name: dark ? 'the stone shelves, in the dark' : 'the stone shelves',
+  feel: W3_LEVEL_STAGES, archetypes: 'any', phases: ['ki', 'sho', 'ten', 'ketsu'],
+  difficulty: dark ? 4 : 3, needs: ['jump'], jobs: ['practise', 'test', 'combine', 'twist'], content: 'floating', maxPerStage: 2,
+  pieces: [
+    { key: 'in', shape: 'bank', w: [280, 320], place: { kind: 'start' } },
+    // (a walk off the bank down into the cave: the floor is in sight from the bank, a fall that never hurts, and it gives the climb back)
+    { key: 'floor', shape: 'bank', w: [920, 940], place: { kind: 'walk', after: 'in', dy: [SHELF.drop, SHELF.drop] } },
+    // (shelves 0.32 of the floor apart, about 295 px: Easy widens a shelf to about 270, and it must never reach over the one below)
+    { key: 'a', shape: 'branch', w: SHELF.w, place: { kind: 'over', on: 'floor', at: [0.04, 0.04], dy: [-SHELF.first, -SHELF.first] }, landing: true },
+    { key: 'b', shape: 'branch', w: SHELF.w, place: { kind: 'over', on: 'floor', at: [0.36, 0.36], dy: [-SHELF.first - SHELF.rise, -SHELF.first - SHELF.rise] }, landing: true, main: true },
+    { key: 'c', shape: 'branch', w: SHELF.w, place: { kind: 'over', on: 'floor', at: [0.68, 0.68], dy: [-SHELF.first - 2 * SHELF.rise, -SHELF.first - 2 * SHELF.rise] }, landing: true },
+    // (the exit is a hop UP off the top shelf: a 'walk' step after the floor is clamped to a plain step, built 80 px, and the floor walk
+    //  then skips the shelves; KIT-W3b-e box 5's first build, w3Shelves.test.ts)
+    { key: 'out', shape: 'bank', w: [280, 320], place: { kind: 'jump', after: 'c', dy: [-SHELF.out, -SHELF.out], gapPx: [30, 40] } },
+  ],
+  entry: { piece: 'in', kind: 'ground' },
+  exit: { piece: 'out', kind: 'ground' },
+  exitDy: SHELF_EXIT_DY,
+  sockets: [
+    ...(dark ? darkEnds('in', 'out', 'glow') : []),
+    // (the ocelot's socket on the cave floor under the shelves, R-165.629 / the lead's ask: World 3's level bricks carry find + ocelot
+    //  sockets; its sight is 80 px tall, W3_CAST, so a sloth on a shelf, SHELF.first or more up, is out of it: a miss is what it costs.
+    //  Its round is held to the floor's middle (patch 0.25..0.6, about 230..560 px): clear of the drop-in at the floor's start, and over
+    //  200 px (SAFE_APPROACH) from the flag on the exit bank, which an unbounded round reached: levelCheck.ts:1076 took it out, and
+    //  3-3's purge stood 14-15 of its 18 (w3Level.test 'the purge's exact count'; KIT-W3b-f box6/purge-*.txt)).
+    // (chance 0: it stands an ocelot ONLY where a node asks for one (3-2's 'Wf1&>:&ocelot*1'; an ask fills a socket whatever its chance,
+    //  pipeline.ts fill pass), never from the stage's threat budget. At chance 1 the time model counted a fight on every shelves brick
+    //  (sectionSeconds, pipeline.ts:2155), so an undialled 'f' node was 'full' with the shelves alone and laid one section, not two:
+    //  3-3 seed 3 Normal came 1,700 px shorter and its purge's top-up found room for 13 of 18, while the socket itself was never
+    //  filled on those nodes (KIT-W3-SHARED-a probe/purge33.mts, head vs nosocket))
+    // (easy 'stay': the shelves are built round the ocelot that prowls their cave floor (types.ts 'the animal a piece is built round'),
+    //  so Easy's count cut never takes it; the count is unchanged, since a node asks for it and the ask's top-up stood it again OFF the
+    //  floor when the cut took it. Taken, it also shifted the cut's order for every ocelot after it: 3-2 seed 3 Easy lost C's socket
+    //  ocelot (w3Level.test 'C beat'; KIT-W3-SHARED-b probe/cut-s3e.txt). The cut taking ANY asked animal is the engine's, R-165.640)
+    { ...ocelotAt('ocelot', 'floor', [0.4, 0.45]), patch: [0.25, 0.6], chance: 0, easy: 'stay' },
+    { id: 'petal', role: 'pickup', on: 'b', t: 0.5, dn: 34 },
+    { id: 'find', role: 'find', on: 'c', t: 0.5, dn: 34 },
+    { id: 'flag', role: 'flag', on: 'out', t: 0.7 },
+  ],
+  mirrorable: false,
+});
+export const w3Shelves: SectionTemplate = shelves(false);
+export const w3ShelvesDark: SectionTemplate = shelves(true);
+
+/** World 3's FLOATING level bricks (content 'floating': w3Level.test holds them to their own invariants) */
+export const W3_FLOATS: readonly SectionTemplate[] = [w3Shelves, w3ShelvesDark];
+
+/** World 3's level bricks, in the order a pool reads them (the ocelot's ground, the climb out, the shared bounce/rise/fall bricks, the free shelves; the root rope next, ENG-ROOT) */
+export const W3_LEVEL: readonly SectionTemplate[] = [w3ProwlFloor, w3ProwlPair, w3ProwlFloorDark, w3ProwlPairDark, ...W3_CLIMBS, ...w3LevelBricks(W3_LEVEL_STAGES), ...W3_FLOATS];
 // ───────────────────────────── the hazards a node code may ask ─────────────────────────────
 
 /** the puff's clock (the spore piece, gen2/spore.ts: a section's SectionZone 'spore' lays its cloud on zones.ts SPORE's beat) */
