@@ -6,6 +6,10 @@
  * own lines come with its build). The dark tests that pin a roll, an x or a y play on the toy; a verdict that judges 3-1's REAL rolls
  * stays on the real draft. `onDarkToy(fn)` swaps the toy into the listed table for fn and puts the real draft back after, even on a throw,
  * so both kinds run in one file. Nothing in the game imports this file.
+ * The toy's ROLLS still move with the clock: only the manifest is frozen, so a change to the pipeline's time model re-rolls every toy roll
+ * (11-28: R-165.615's glow stops re-rolled roll 15, and darkBots' wall plant, pinned to it, stopped biting). A test that needs a roll of a
+ * given shape finds it BY PROPERTY over the toy's rolls (D151; darkBots.test.ts wallRoll), and every landing that touches pipeline.ts or
+ * its clock runs the tests that play this toy (gates.md, the D168 set).
  */
 import '../headlessDom.ts';
 import { readied, readyDraft } from '../../../tools/engine/draft.ts';
