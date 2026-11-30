@@ -411,8 +411,9 @@ export const w3ThornGaps31: SectionTemplate = {
  * by stillness... 2 of 7 dark shelves have thorns"): the teach's drop and the test's jump in one run down. Four stone banks (moss_stone,
  * inventory w3.json 'landing/platforms solid moss_stone', 0.48 Pokey tall) stepping DOWN: a walk-off drop (160-180 px, soft: 200 or less,
  * 3-1.md :8), a plain level jump (88-96 px, under a single's 128-137 px from 70 px, reach.ts), a second walk-off drop (230-250 px, on the puff's light, below). Every
- * landing 180 px wide or more (3-1.md :8; a 160-200 px walk-off lands 106-117 px past the rim). Its gap PLAIN for now, as the test's (the
- * lead's ruling 11-28, D40): `hurt: true` goes on it in the commit that merges R-165.604 (a), the design's thorn shelf, Easy its moss.
+ * landing 180 px wide or more (3-1.md :8; a 160-200 px walk-off lands 106-117 px past the rim). Its gap (b to c) is a HURT place (KIT-W3a
+ * box aa, the lead's packet: the design's thorn shelf, 3-1.md :30, with R-165.604 (a)'s thorn bed; Easy its moss): a hollow with World 3's
+ * thorns under the level jump on Normal, moss on Easy (w3ShaftDrops31.test holds it on the built row).
  * Declared 752 px of widths + 124 of gaps + Easy's three 48 px pads = 1020, inside the tower's bar (W3_TOWER_WIDEST, 1026). A DIFFERENT
  * shape from the test's level banks: it falls 390-430 px. 3-1's pool only (`feel` 3-1, `own`); the whole run dark (darkEnds 'glow'),
  * the flag on the first bank, where a stop wakes the first landing.
@@ -441,7 +442,7 @@ export const w3ShaftDrops31: SectionTemplate = {
   pieces: [
     { key: 'a', shape: 'bank', style: 'moss_stone', w: [180, 190], place: { kind: 'start' } },
     { key: 'b', shape: 'bank', style: 'moss_stone', w: [180, 186], place: { kind: 'jump', after: 'a', dyPx: [160, 180], gapPx: [8, 14] }, landing: true },
-    { key: 'c', shape: 'bank', style: 'moss_stone', w: [180, 186], place: { kind: 'jump', after: 'b', dy: [0, 0], gapPx: [88, 96] }, landing: true },
+    { key: 'c', shape: 'bank', style: 'moss_stone', w: [180, 186], place: { kind: 'jump', after: 'b', dy: [0, 0], gapPx: [88, 96], hurt: true }, landing: true },
     { key: 'd', shape: 'bank', style: 'moss_stone', w: [180, 190], place: { kind: 'jump', after: 'c', dyPx: [230, 250], gapPx: [8, 14] }, landing: true },
   ],
   entry: { piece: 'a', kind: 'ground' },
