@@ -22,7 +22,7 @@ Base 2e3b9d4e5; head = this commit (pushed, ls-remote equal). tsc 0; generalityc
    else, 0 threw; 16/16 lay every asked beat`; the one family left is the quiet line 16/16, THE ENGINE'S (R-165.616). The probe now
    reads a FILL letter (m, l) as judged by the pipeline's own ask (nodeAsks.ts:176-178), not by the realised type letter (before: 14/15).
 4. Counts, each file alone on the head: w3Fern32 2/0, w3Row32 4/0, w3Noise 12/0, w3Shelves 2/0, w3Lure 7/0, lureRow 2/0, w3Teach32 1/1
-   (glow 5/16, item 1), **w3Level 6/1: :266 3-3's purge 'laid 14 of 18' (seed 1 Normal), INHERITED: the base 2e3b9d4e5 alone gives the same 6/1, the same 'laid 14 of 18' and 'laid 15 of 18' (box8/w3Level-base.txt)**; w3HazardAsks 7/0, w3Thorns 7/0; w3.test and w3Root still running at commit (counts to follow).
+   (glow 5/16, item 1), **w3Level 6/1: :266 3-3's purge 'laid 14 of 18' (seed 1 Normal), INHERITED: the base 2e3b9d4e5 alone gives the same 6/1, the same 'laid 14 of 18' and 'laid 15 of 18' (box8/w3Level-base.txt)**; w3HazardAsks 7/0, w3Thorns 7/0, w3 10/0, w3Root 3/0 (all eleven importers of w3.ts plus w3Fern32: 0 reds of ours).
 5. NOT DONE: step 4, the story rows (mission stagePlan.ts, page pokeyJournal.ts:72, clue stageClue.ts:39, way wayside.ts, note,
    journal ocelot tip, find hint finds.ts:418 fallback). They are shared files whose tests hold the old words (playerText, dotTips):
    one box with their tests. Step 5 (merge t-eng-w3 by KIT-W3-SHARED-a's hash) waits on the lead's hash.
