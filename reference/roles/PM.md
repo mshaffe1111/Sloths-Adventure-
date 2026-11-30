@@ -117,6 +117,9 @@ Everything else is yours on his standing permission (11-07).
    idle): past 28 minutes of work or 300k, it hands over THAT check-in; a gate already running is finished, no new work (D137, CI #76).**
    **A redirect that changes what a RUNNING session does now is sent with send_message priority 'next' (joins its running turn); a
    message with no priority waits for its turn to end (D140).**
+   **REPEAT 11-29 (KIT-W3a-z): a 'next' ruling that REORDERED a member's queue was read 13 minutes later, after the member had done
+   the work it put second (D87's failure again). A ruling that reorders a member's queue goes with priority 'now', its text starting
+   'NOT A STOP: read, then carry on' (every start prompt says that text is a delivery); 'next' only for information.**
    **The catch-ahead list names every cause any lane has booked to another lane's landing ('expected to fall at the merge'): each is a
    measurement owed today, on a trial merge (CI #83).**
    **No level build starts without its ROLLED piece list (CI #95, 11-26; level.md rule 23).** Before create_session for any level build,
