@@ -1,13 +1,12 @@
 # LANDER-e: one landing candidate on t-eng-w3 7004f61b9 (R-165.604 (a) thorn beds + R-165.617 flag fallback + R-165.615 the clock)
 
-## EXACT NEXT STEP (written Sun 11/29 08:38 PM ET by `TZ=America/New_York date`)
-FROZEN: code head 804ed56a5 (t-eng-w3-cand; the commits on top touch only reference/qa-reports/LANDER-e/). t-eng-w3 = 7004f61b9 by
-ls-remote, NOT pushed. Every gate on 804ed56a5 is green, except 14 inherited reds in the dark files. All 14 are identical, by name and
-by file:line, on 7004f61b9 (darkfiles-*.txt). One is R-165.576 (support.test.ts:27/:42), the one step 3 named. The other 13 the packet
-did not expect: stumps.test.ts:40 (ENG-DYPX named it), plus 5 in tools/validate/validate.test.ts and 7 in tools/validate/world1.test.ts
-(ciTests.known.json: 'fail on main too'). ASKED the lead: land with these 13 named as inherited, or hold. On 'land': ls-remote t-eng-w3
-(if it moved, merge by hash and re-check the files changed on both sides); then fast-forward t-eng-w3 to the t-eng-w3-cand tip; ls-remote
-equal; hash and totals to '@parent'.
+## EXACT NEXT STEP (written Sun 11/29 08:40 PM ET by `TZ=America/New_York date`)
+LANDED. t-eng-w3 7004f61b9 -> 0060fbd26 (fast-forward; ls-remote t-eng-w3 == t-eng-w3-cand == 0060fbd269270debbc506a39c517336cdb40d538).
+Code head 804ed56a5; the two commits on top touch only reference/qa-reports/LANDER-e/. The lead's ruling: land if no red is new against
+the base, each red named. None is new: all 14 dark-file reds are identical on 7004f61b9 (below). This REPORT update is on
+t-eng-w3-cand-late only (the lander's one push was the landing). NEXT for the line: 3-1 builds on t-eng-w3 0060fbd26. Open debt, unchanged
+by this landing: R-165.576 (support.test.ts:27/:42), stumps.test.ts:40, and validate.test.ts / world1.test.ts x12 (ciTests.known.json).
+The proposed rule in Learned (a lander's suite = CI glob + the ciTests.known.json files, on both trees) is the lead's to rule on.
 
 ## The candidate: t-eng-w3-cand 804ed56a5 (base t-eng-w3 7004f61b992fa0e6a1b10b18987da4196b686cee by ls-remote at the start)
 | step | commit | what | checks (counts lines in this folder) |
