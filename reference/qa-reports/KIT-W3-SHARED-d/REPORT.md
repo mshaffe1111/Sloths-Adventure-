@@ -24,12 +24,9 @@
    snapR, perch (a stone pillar), bank, mossStrip (`stills/` `stills/R646-w3-kit-stone-frames.jpg`; CSV +7/-7), inventory re-emitted by
    `python3 tools/art/catalog_master.py --emit` (w3.json and w8.json: only those 7 rows' float_class differ, checked row by row).
    inventory.test + invDress.test + w3.test: **tests 26, pass 26, fail 0, exit 0**. No engine code reads float_class (grep).
-1. **LANDING (the lead's 'your turn', in progress):** merge commit **2d361eafe** = 673cd050f + t-eng-w3 b3c361eee (by hash, clean; only
-   w3.ts changed on both sides, auto-merged). On it: tsc exit 0, generality PASS (69 files, 26/26 known). Running past the line (allowed):
-   suite 1/3, 2/3, 3/3 (CI glob, 674 files, `--test-shard=i/3`; every shard holds w3/moon files) and the lock (`--layouts 16 --out` on
-   b3c361eee, `--check` on 2d361eafe). Logs: scratchpad `lg/`, copied to `t-kit-w3-shared-late` with each `exit N`. When all are green
-   (0 fail, lock 102/102 unchanged): `git ls-remote origin t-eng-w3` (must still be b3c361eee, else merge the tip by hash and re-run
-   tsc + both sides' files), push 2d361eafe to t-eng-w3 (no force), ls-remote equal, LANDED hash to '@parent'.
+1. **LANDED: t-eng-w3 = 2d361eafe** (673cd050f + b3c361eee by hash; fast-forward, ls-remote equal). Gates on it, each with exit 0:
+   tsc, generality PASS, suite 1398/0 (+1 todo), 1457/0, 1425/0 (+2 todo), lock 102/102 vs b3c361eee. Logs: t-kit-w3-shared-late
+   c8cd18f39, reference/qa-reports/KIT-W3-SHARED-d/gates/.
 2. **R-165.646: none of the four named pieces fits (the lead's call: an art/engine job).** Sheet: `stills/R646-candidates-at-pokey-scale.jpg`.
 3. **R-165.647 CLOSED, NOT A DEFECT:** from the lip, the floor reads SAFE on seed 3 Normal AND Easy, lit and dark, upright and
    sideways (real play, REAL=1): `stills/R647-LIP-sheet-s3-normal.jpg`, `stills/R647-LIP-sheet-s3-easy.jpg` (8 stills). A second roll
@@ -64,7 +61,7 @@
 - The paint job (0) and the check (0b) above, as ready packets.
 
 ## Unresolved
-- The landing push (step 1, gates running). No brick changed this box, so no changed-brick contact sheet; the re-skin is the paint job (0).
+No brick changed this box, so no changed-brick contact sheet; the re-skin is the paint job (0).
 
 ## Learned
 - brickshoot.mjs never exits after 'done' (the vite child keeps it alive): wrap it in `timeout 200` and `pkill -f "vite --port N"`.
