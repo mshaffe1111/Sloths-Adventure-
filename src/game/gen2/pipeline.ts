@@ -2150,9 +2150,15 @@ const hashOf = (s: string): number => {
   return a | 0;
 };
 
-/** the seconds a section costs the typical first-timer (the time model's walk, its animals, its own extra) */
-function sectionSeconds(L: LocalLayout, tpl: SectionTemplate, budget: StageBudget): number {
-  const foes = L.sockets.filter((s) => s.role === 'enemy').reduce((s, k) => s + (k.chance ?? 1), 0) * budget.enemyShare;
+/**
+ * The seconds a section costs the typical first-timer (the time model's walk, its animals, its own extra). R-165.640 (the lead's ruling,
+ * ENG-PLACE-b): an animal socket's fight counts only when the socket COULD fill: some creature in the stage's cast (`rows`, castRows)
+ * passes its `allow` and `maxThreat`, and its node is dialled (`dialled`: its code names its threat count, which fills a socket whatever
+ * its chance) or its chance is above 0. A dialled node's chance-0 socket counts one fight; every other counted socket its chance, as before
+ */
+export function sectionSeconds(L: Pick<LocalLayout, 'sockets' | 'width'>, tpl: Pick<SectionTemplate, 'extraSeconds'>, budget: Pick<StageBudget, 'walkSpeed' | 'enemyShare'>, rows: readonly CreatureDef[], dialled: boolean): number {
+  const could = (k: LocalLayout['sockets'][number]) => rows.some((cr) => (!k.allow?.length || k.allow.includes(cr.id) || !!cr.tags?.some((tg) => k.allow!.includes(tg))) && cr.threat <= (k.maxThreat ?? Infinity));
+  const foes = L.sockets.filter((k) => k.role === 'enemy' && could(k) && (dialled || (k.chance ?? 1) > 0)).reduce((s, k) => s + ((k.chance ?? 1) > 0 ? k.chance ?? 1 : 1), 0) * budget.enemyShare;
   return L.width / budget.walkSpeed + foes * MODEL_TYPICAL.fightGround + (tpl.extraSeconds ?? 0);
 }
 
@@ -3175,7 +3181,7 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
       placed.beats.sort((a, b) => a.x - b.x);
       if (dx > 0) placed.beats.unshift({ x: cur.x, letter: 'J' });
       else if (join === 'step') placed.beats.unshift({ x: cur.x, letter: 'h' });
-      placed.seconds = sectionSeconds(L, tpl, budget) + dx / budget.walkSpeed;
+      placed.seconds = sectionSeconds(L, tpl, budget, castRows(M, budget.id), !!n.asked?.dials?.threat?.length) + dx / budget.walkSpeed;
       // (a tower's storey, the time model per beat: its walk, and every climb at the engine's climb speed with the grab and the step
       // off: the turn's vine before it and the section's own)
       if (tower) {
@@ -3956,6 +3962,8 @@ export function fillSockets(laid: Laid, budget: StageBudget, kit: WorldKit, seed
   // carry no socket for them (World 1 has none): the rest walk the node's own main pieces, as a purge's top-up walks the stage's,
   // under every rule a top-up keeps (the opening, a flag's lead-in, the zones, the spacing from every animal already standing). The
   // kinds it names, else the cast's walkers; what still cannot stand is named on the built stage)
+  // (R-165.638: every top-up keeps off the stretch from a teach line to what it teaches)
+  const teachGuard = () => ({ lines: hints.filter((h) => h.teach).map((h) => h.x), socketed: fills.filter((f) => f.role === 'enemy' && f.socket !== 'topup' && f.what).map((f) => f.x) });
   if (nodeAsks) {
     const standing = (): RoutePiece[] => [...foes.filter((f) => kept.has(f)), ...props, ...fills.filter((f) => f.role === 'enemy' && f.socket === 'topup' && f.what).map((f) => ({ x: f.x, kind: f.what! }))];
     let salt = 0;
@@ -3969,7 +3977,7 @@ export function fillSockets(laid: Laid, budget: StageBudget, kit: WorldKit, seed
         const have = here.filter((f) => !k.kind || f.what === k.kind).length;
         const kinds = k.kind ? rows.filter((c) => c.id === k.kind) : rows.filter((c) => c.terrain !== 'air' && !c.tags?.includes('trapped'));
         if (have >= k.count || !kinds.length) continue;
-        const more = topUpFoes(laid, budget, kit, seed, sink, safe, openX, standing(), { sections: secs, kinds, need: k.count - have, salt });
+        const more = topUpFoes(laid, budget, kit, seed, sink, safe, openX, standing(), { sections: secs, kinds, need: k.count - have, salt }, undefined, teachGuard());
         fills.push(...more);
         here.push(...more);
       }
@@ -3979,7 +3987,7 @@ export function fillSockets(laid: Laid, budget: StageBudget, kit: WorldKit, seed
   //  ask's top-up above; the purge's top-up to the goal never stands an animal in it, only in nodes with no threat dial. It runs AFTER
   //  the asks' top-up, so it spends exactly the lay count less every animal the stage already stands, dials and shortfalls included:
   //  the lead's ruling, ENG-LURE-c, every purge stage)
-  const topped = topUpFoes(laid, budget, kit, seed, sink, safe, openX, [...foes.filter((f) => kept.has(f)), ...props, ...fills.filter((f) => f.role === 'enemy' && f.socket === 'topup' && f.what).map((f) => ({ x: f.x, kind: f.what! }))], undefined, new Set(threatLeft.keys()));
+  const topped = topUpFoes(laid, budget, kit, seed, sink, safe, openX, [...foes.filter((f) => kept.has(f)), ...props, ...fills.filter((f) => f.role === 'enemy' && f.socket === 'topup' && f.what).map((f) => ({ x: f.x, kind: f.what! }))], undefined, new Set(threatLeft.keys()), teachGuard());
   fills.push(...topped);
   // (rests are allowed to be quiet: only barren stretches outside them are reported, and a top-up animal fills the stretch it is in)
   const restSpans = laid.sections.filter((s) => s.phase === 'rest' || s.phase === 'start' || s.phase === 'goal').map((s) => (route ? ([legs.get(s.uid)!.s0, legs.get(s.uid)!.s0 + legs.get(s.uid)!.len] as const) : ([s.x0, s.x1] as const)));
@@ -4118,6 +4126,10 @@ function patchFor(x: number, p: Platform, safe: ReadonlyArray<{ x: number; y: nu
 
 /** a top-up animal keeps this far from a flag it stands before (px): never waiting right at the next checkpoint */
 const FLAG_BEFORE = 400;
+/** R-165.638 (level.md rule 6): no top-up from a teach line to at least this far on (3 s at a walk), nor past the first socketed animal
+ *  after it, and never further than TEACH_CAP (the lead's ruling, ENG-PLACE-b) */
+const TEACH_CLEAR = 800;
+const TEACH_CAP = 2400;
 
 /**
  * A purge's or gauntlet's top-up (like a harvest's): its goal counts animals (5-9: 26), and the threat budgets alone lay fewer. Adds
@@ -4141,6 +4153,10 @@ function topUpFoes(
   ask?: { sections: ReadonlySet<string>; kinds: readonly CreatureDef[]; need: number; salt: number },
   /** nodes the top-up never stands an animal in (R-165.527: a node whose code names its threat count) */
   dialled?: ReadonlySet<string>,
+  /** R-165.638: the stage's TEACH lines (hints marked `teach`) and the x of every animal standing on its own socket. A top-up never
+   *  stands from a teach line to what it teaches (level.md rule 6: nothing that hurts in between): from the line's x to the later of
+   *  TEACH_CLEAR px on and the first socketed animal at or past it, never past TEACH_CAP */
+  teach?: { lines: readonly number[]; socketed: readonly number[] },
 ): FilledSocket[] {
   if (!ask && !fightsForGoal(budget)) return [];
   const M = kit.manifest;
@@ -4155,9 +4171,22 @@ function topUpFoes(
   if (!kinds.length) return [];
   const bag = new ShuffleBag<CreatureDef>(ask ? rngFor(seed, 37, 1000 + ask.salt) : rngFor(seed, 37), [...kinds]);
   const flags = safe.slice(1, -1);
+  // (R-165.638: the stretch from each teach line to what it teaches)
+  const quiet = (teach?.lines ?? []).map((t) => {
+    const next = Math.min(...(teach?.socketed ?? []).filter((x) => x >= t));
+    return [t, Math.min(t + TEACH_CAP, Math.max(t + TEACH_CLEAR, Number.isFinite(next) ? next : -Infinity))] as const;
+  });
+  // (R-165.638: a section's entry and exit banks are where he lands and takes off: a top-up stands on them only when the section's
+  //  main pieces are nothing but its banks. A bank is the main piece under the section's entry or exit anchor)
+  const under = (q: Platform, a: { x: number; y: number }) => a.x >= q.x - 2 && a.x <= q.x + q.width + 2 && Math.abs(q.y - a.y) <= 4;
+  const inner = (s: PlacedSection) => {
+    const mains = s.pieces.filter((p) => p.main);
+    const banks = mains.filter((p) => under(p.platform, s.entry) || under(p.platform, s.exit));
+    return banks.length < mains.length ? mains.filter((p) => !banks.includes(p)) : mains;
+  };
   const pieces = laid.sections
     .filter((s) => (!ask || ask.sections.has(s.uid)) && !(s.node && dialled?.has(s.node)) && s.phase !== 'start' && s.phase !== 'rest' && s.phase !== 'goal' && !s.room)
-    .flatMap((s) => s.pieces.filter((p) => p.main).map((p) => ({ s, p: p.platform })))
+    .flatMap((s) => inner(s).map((p) => ({ s, p: p.platform })))
     .sort((a, b) => b.p.width - a.p.width || a.p.x - b.p.x);
   // (where an animal may walk on each piece: clear of the jumps on and off it)
   const clear = jumpClearance(laid.platforms);
@@ -4182,6 +4211,7 @@ function topUpFoes(
         const c = bag.draw()!;
         if (x < openX || x > lastX || !terrainOK(c, p) || foeInZone(sink.zones, x, p.y - (c.footY ?? c.h / 2))) continue;
         if (flags.some((f) => x <= f.x && f.x - x < FLAG_BEFORE)) continue;
+        if (quiet.some(([a, b]) => x >= a && x <= b)) continue;
         const run = freeRun(x, p);
         if (!run) continue;
         const pf = patchFor(x, { ...p, x: run[0], width: run[1] - run[0] }, safe, c.minGround, clear.get(p));
@@ -5355,7 +5385,9 @@ export function growPlan(plan: readonly PlanSlot[], graph: MissionGraph, byId?: 
     const order = growable.map((n, k) => ({ n, k })).sort((a, b) => under(b.n) - under(a.n) || a.k - b.k).map((q) => q.n);
     let first: { plan: PlanSlot[]; open: number } | null = null;
     for (const work of order) {
-      const at = plan.reduce((k, p, i) => (p.node === work.id ? i + 1 : k), -1);
+      // (before the node's LAST slot, the lead's ruling (ENG-PLACE-b, graph.test's cadence): a node's last section is its cool-down, so
+      // it stays last and only the new peak slot is chosen fresh)
+      const at = plan.reduce((k, p, i) => (p.node === work.id ? i : k), -1);
       const grown = { plan: [...plan.slice(0, at), { template: '', mirrored: false, node: work.id, join: 'walk' as const }, ...plan.slice(at)], open: at };
       first ??= grown;
       if (inWindow(grown.plan)) return grown;
