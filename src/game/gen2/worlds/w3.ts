@@ -721,5 +721,9 @@ export function kitLib31(): WorldKit {
   //  (w1Arc16.ts, w1Arc17.ts, w1Arc19.ts): every content node one section, its teach the one teach brick (2-5 'one-stone', 1-6
   //  'w1-16-first-liana', each jobs ['teach'] once a stage). w3Row31.test holds n2 to one section, the teach brick)
   // (sections: 3-1's own ground bricks, W3_31_GROUND, join its pool here and in no other kit, so 3-2/3-3's rolls never move)
-  return { ...k, manifest: { ...M, sections: [...M.sections, ...W3_31_GROUND, ...W3_31_PUFF, ...W3_31_SIG_CURTAIN, ...W3_31_SIG_POOL, ...W3_31_SIG_FUNGUS, ...W3_31_SIG_ROOTS, ...W3_31_SIG_SPRAY, ...W3_31_SIG_LIP, ...W3_31_SIG_LEDGE], graphs: { chunkSeconds: 60, list: [{ id: 'w3-31-arc', archetype: 'sprint', code: ARC_31 }], briefs: { [STAGE_31]: BRIEF_31 } } } };
+  // (3-1's T is its own copy, w3StillDark31, with 3-1.teach.drop's socket: it takes the shared w3StillDark's place in THIS pool only, so
+  //  3-2's pool keeps the shared brick and speaks no 3-1 line; R-165.623, the lead's ruling 11-29 7:39 PM ET on KIT-W3a box z: before it
+  //  the copy sat in no pool and the drop line had no road to the screen; w3Teach31.test holds every W3_TEACH id socketed on every roll)
+  const sections = M.sections.map((t) => (t === w3StillDark ? w3StillDark31 : t));
+  return { ...k, manifest: { ...M, sections: [...sections, ...W3_31_GROUND, ...W3_31_PUFF, ...W3_31_SIG_CURTAIN, ...W3_31_SIG_POOL, ...W3_31_SIG_FUNGUS, ...W3_31_SIG_ROOTS, ...W3_31_SIG_SPRAY, ...W3_31_SIG_LIP, ...W3_31_SIG_LEDGE], graphs: { chunkSeconds: 60, list: [{ id: 'w3-31-arc', archetype: 'sprint', code: ARC_31 }], briefs: { [STAGE_31]: BRIEF_31 } } } };
 }
