@@ -9263,7 +9263,10 @@ export class GameEngine {
       if (was === undefined && st.at !== undefined) sound.playShrineUnlocked();
       zoom = Math.min(zoom, skyZoom(st.at === undefined ? undefined : this.gameTime - st.at));
     }
-    this.skyZ = zoom;
+    if (zoom !== this.skyZ) {
+      this.skyZ = zoom;
+      this.applyZoom();
+    }
     const dark = (zones ?? []).filter((z) => z.kind === 'dark' && z.lights?.some((l) => l.sleep) && p.x >= z.x0 - 120 && p.x <= z.x1 + 120 && p.y >= z.top - 120 && p.y <= z.bottom + 120);
     if (!dark.length) {
       this.glowStill = 0;
