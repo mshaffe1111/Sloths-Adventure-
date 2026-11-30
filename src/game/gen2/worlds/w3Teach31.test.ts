@@ -46,3 +46,49 @@ test("on every roll of 3-1's real row, both settings, every W3_TEACH line is lai
   console.log(`TEACH31 counts: ${lines.length} rolls x ${W3_TEACH.length} lines, ${misses.length} misses\n  ${lines.join('\n  ')}`);
   assert.deepEqual(misses, [], 'teach lines with no road to the screen');
 });
+
+/**
+ * R-165.626 (level.md rule 6, the lead's rulings 11-29 and 11-30): each 3-1 teach line is said 800+ px of route before its thing, with
+ * nothing that hurts between, and after the line before it. Said = the pipeline's own tipReach (pipeline.ts). The thing, read from the
+ * BUILT platforms (rule 27; teachat.mts's rim: the platform under the leg's entry, its far rim): still -> T's first rim (the first stop);
+ * drop -> T's first SOFT DROP (the next section's first rim); puff -> W's first rim, said at 3-1's rest directly before D (option B).
+ * Hurts: every hurt hollow (platform pit 'hurt') placed on the route (routeAt). PLANT (boxab/): the puff socket on w3StillDark31 in place of
+ * w3Ledge31 -> said before the thorn gaps and before the drop line -> red.
+ */
+test("on every roll of 3-1's real row, both settings, every teach line is said 800+ px of route before its thing, nothing that hurts between, in order", async () => {
+  const { tipReach } = await import('../pipeline.ts');
+  const { routeAt } = await import('../tower.ts');
+  const misses: string[] = [], lines: string[] = [];
+  for (const seed of SEEDS) for (const d of ['normal', 'easy'] as const) {
+    const st: any = buildStage(STAGE_31, seed, d);
+    const secs = st.gen2.sections as any[], route = st.gen2.tower?.route, legs = route?.legs ?? [], nodes = st.gen2.graph.nodes as any[];
+    const jobOf = (s: any) => nodes.find((n) => n.id === s?.node)?.job;
+    const rimOf = (i: number) => {
+      const g = legs[i]; if (!g) return NaN;
+      const a = st.platforms.find((p: any) => p.x - 2 <= g.entry.x && g.entry.x <= p.x + p.width + 2 && Math.abs(p.y - g.entry.y) < 60);
+      return a ? g.s0 + Math.abs(g.entry.x - (g.exit.x < g.entry.x ? a.x : a.x + a.width)) : NaN;
+    };
+    const ti = secs.findIndex((s) => jobOf(s) === 'teach'), wi = secs.findIndex((s) => jobOf(s) === 'twist');
+    const thing: Record<string, number> = { '3-1.teach.still': rimOf(ti), '3-1.teach.drop': rimOf(ti + 1), '3-1.teach.puff': rimOf(wi) };
+    const hurts = (st.platforms as any[]).filter((p) => p.pit === 'hurt').map((p) => routeAt(route, p.x + p.width / 2, p.y));
+    const reach = tipReach(st);
+    let before = -Infinity;
+    const got: string[] = [];
+    for (const id of W3_TEACH) {
+      const q = reach.find((r) => r.what === id), to = thing[id];
+      if (!q) { misses.push(`${d} ${seed}: '${id}' has no said point`); continue; }
+      const gap = Math.round(to - q.at), between = hurts.filter((h) => h > q.at && h < to).length;
+      if (!(gap >= 800)) misses.push(`${d} ${seed}: '${id}' said r${q.at}, its thing r${Math.round(to)}: ${gap} px, under 800`);
+      if (between) misses.push(`${d} ${seed}: '${id}' has ${between} hurt hollow(s) between its said point and its thing`);
+      if (!(q.at > before)) misses.push(`${d} ${seed}: '${id}' said r${q.at}, not after the line before it (r${before})`);
+      before = q.at;
+      got.push(`${id.replace('3-1.teach.', '')} r${q.at}->${Math.round(to)} (${gap}, hurts ${between})`);
+    }
+    const pf = st.gen2.fills.find((f: any) => f.role === 'tip' && f.what === '3-1.teach.puff');
+    const pi = secs.findIndex((s) => s.uid === pf?.section);
+    if (wi < 2 || pi !== wi - 2 || jobOf(secs[pi]) !== 'rest' || jobOf(secs[wi - 1]) !== 'descent') misses.push(`${d} ${seed}: the puff line sits on section ${pi} (${secs[pi]?.template}, ${jobOf(secs[pi])}), not the rest directly before D (${wi - 2})`);
+    lines.push(`${d} ${seed}: ${got.join('; ')}; puff on ${secs[pi]?.template} (${jobOf(secs[pi])}, index ${pi}, W ${wi})`);
+  }
+  console.log(`TEACH31 DISTANCE counts: ${lines.length} rolls x ${W3_TEACH.length} lines, ${misses.length} misses\n  ${lines.join('\n  ')}${misses.length ? `\n  MISSES:\n  ${misses.join('\n  ')}` : ''}`);
+  assert.deepEqual(misses, [], 'teach lines said too close to their thing, past a hurt, or out of order');
+});

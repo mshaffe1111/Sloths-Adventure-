@@ -714,6 +714,14 @@ export const BRIEF_31: GraphBrief = { ends: 'quiet', trend: 'level', branching: 
  * stages' rows carry theirs (w2Arc25.ts kitLib25): the graph list and briefs are 3-1's alone, so no other stage on World 3's kit (3-2's
  * toys, 3-3's call) sees a graph and its pool keeps fitting as before (types.ts SectionTemplate.jobs: read only in a world with graphs).
  */
+/**
+ * 3-1's rests and goal: the shared w3Ledge without its start phase (3-1's start is w3Arrive31), same id, in kitLib31's list only, with
+ * 3-1.teach.puff's socket (R-165.623, the lead's ruling 11-30 on KIT-W3a box ab's pushback, option B). By ARC_31 the first rest on the route is
+ * the R directly before Dc1_ (the roots before W), and the tip fill says a line at the FIRST socket allowing it (pipeline.ts tipsSaid), so
+ * the line is said there on every roll, the later rests' sockets unsaid. Not D's bricks: they lay at the beat-2 descent too (boxab/dsec.txt,
+ * dphase.txt; option A said it at beat 2 on 8/16 rolls, boxab/teachat-A.txt). w3Teach31.test holds where it is said (rule 6's distance)
+ */
+const w3Ledge31: SectionTemplate = { ...w3Ledge, phases: w3Ledge.phases.filter((p) => p !== 'start'), sockets: [...w3Ledge.sockets, { id: 'tip-puff', role: 'tip', on: 'ledge', t: 0.5, allow: ['3-1.teach.puff'] }] };
 export function kitLib31(): WorldKit {
   const k = w3World(), M = k.manifest;
   // (chunkSeconds: each working node holds a COUNT of sections, not a share of the clock (pipeline.ts rolledGraph's chunk count, :738-749;
@@ -728,6 +736,6 @@ export function kitLib31(): WorldKit {
   // (and 3-1's own arrival, w3Arrive31 with 3-1.teach.still's socket, lays at the START (A) alone: the shared w3Ledge keeps the rests and
   //  the goal in 3-1's pool (a 3-1 copy of it with no 'start', the same id, so R and E lay it as before) and serves every other stage
   //  whole; the lead's ruling 11-29 on box aa, R-165.623)
-  const sections = M.sections.flatMap((t) => (t === w3StillDark ? [w3StillDark31] : t === w3Ledge ? [w3Arrive31, { ...w3Ledge, phases: w3Ledge.phases.filter((p) => p !== 'start') }] : [t]));
+  const sections = M.sections.flatMap((t) => (t === w3StillDark ? [w3StillDark31] : t === w3Ledge ? [w3Arrive31, w3Ledge31] : [t]));
   return { ...k, manifest: { ...M, sections: [...sections, ...W3_31_GROUND, ...W3_31_PUFF, ...W3_31_SIG_CURTAIN, ...W3_31_SIG_POOL, ...W3_31_SIG_FUNGUS, ...W3_31_SIG_ROOTS, ...W3_31_SIG_SPRAY, ...W3_31_SIG_LIP, ...W3_31_SIG_LEDGE], graphs: { chunkSeconds: 60, list: [{ id: 'w3-31-arc', archetype: 'sprint', code: ARC_31 }], briefs: { [STAGE_31]: BRIEF_31 } } } };
 }
