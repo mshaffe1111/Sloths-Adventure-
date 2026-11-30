@@ -1,4 +1,4 @@
-# READY-32: 3-2 (Glowworm Path) against two-hour-level.md R1-R7. KIT-W3b-h, box 8, 11:34 AM ET Mon 11-30 by `date`
+# READY-32: 3-2 (Glowworm Path) against two-hour-level.md R1-R7. KIT-W3b-i, box 9, 12:14 PM ET Mon 11-30 by `date` (box 8's table, R3 and the W ruling updated)
 
 t-kit-w3b (box 8 head, see REPORT's EXACT NEXT STEP): 3-2's REAL row (ARC_32, kit 'w3-32'). **NOT READY: R1, R3-R5, R7 open.**
 
@@ -6,11 +6,24 @@ t-kit-w3b (box 8 head, see REPORT's EXACT NEXT STEP): 3-2's REAL row (ARC_32, ki
 |---|---|---|
 | R1 whole string, REAL row | **NOT MET (the engine's line only)** | box 8 head (REPORT): `R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS ONLY, 16 refused on something else, 0 threw; 16/16 lay every asked beat` (box8/r1n-fern-final.txt). The ONE family left: the quiet line 16/16 = **THE ENGINE'S, R-165.616** (growPlan, pipeline.ts:5334; box7/grow32.txt). n8 'no hide laid' 16/16 -> 0/16: W is 3-2's own fern climb (w3.ts climbFern32). The probe now judges a FILL letter (m, l) by the pipeline's own ask (nodeAsks.ts:176-178), not by the realised type letter (before: 0/16, W 'm' read against the section's 'c'). |
 | R2 every piece on the line | **PART** | the fern hide: 3-2's pool only (W3_STILL32 'w3-hide-fern', bush 'grotto' 170 px, kitLib32), w3Fern32 2/0 on 16 rolls + plant (box8/plant-nofern.txt); not on the shared line (the shared lane may lift W3_STILL32 into w3World). The shelves landed (a284082a1). |
-| R3 words in the data | **PART** | the three TEACH lines on 3-2's own sockets; w3Teach32 1/1 fail: **glow 5/16 'hurt between' (box8/w3Teach32.txt), the top-up ocelot: ENGINE-WORTHY** (topUpFoes :4162-4165 takes every default-main piece, :1739; never sees the hints; sent to '@parent' box 8). The story rows (mission, page, clue, wayside, note, journal tip, find hint): not started (box 9). |
+| R3 words in the data | **PART (the story rows IN; the glow teach waits on the engine)** | box 9: all seven story rows word for word from lines-3-2.md (ee6e08ee): mission (stagePlan.ts:92), page (pokeyJournal.ts:72), clue 'Never Looked Up' (stageClue.ts:39), way (wayside.ts World 3 stage 2 + dotLinesData.ts way.3-2), note (w3.ts W3_TIPS '3-2.dot.note'), ocelot tip (journal.ts:31), find hint (finds.ts:418, the keeper's fallback: no fixed flag count on the real row). story32.test 2/0 + plant red (box9/plant-oldmission.txt); the 60 test files that read those modules: base 4be3af20b and head the SAME 573 results, 571 pass, 1 fail (w3Teach32 test 2, the glow, ENGINE: topUpFoes, ENG-PLACE-a) + 1 todo (box9/story-tests-*.txt). Open: the note line is in the kit's tips but no find says a line (2-2's LINES_22.note is the same: the engine's, for the lead to number); the three TEACH lines unchanged (box 7). |
 | R4 art | **NOT MET** | unchanged from box 5. |
 | R5 base frozen | **NOT MET** | t-kit-w3b moved (box 7). |
 | R6 toys | **TOYS GREEN** | alone on ce9d8204d: lureBots 6/0, w3Lure 7/0, lureRow 2/0; w3Noise 12/0 after its :364 pin moved to 'w3-32' (box7/w3Noise-fixed.txt; base baf8b8c8a 12/0). coveragecheck not run. |
 | R7 packet | **NOT MET** | unchanged. |
+
+## W (beat 7, the TWIST): the lead's ruling, written in (box 9, KIT-W3b-i)
+**RULED (the lead, 11-30; PICKS-29-32.md '## 3-2', 'LEAD RULING 11-30'): W is a CLIMB with the fern.** He drops off the entry bank into
+the fern behind the ocelot while its back is turned and leaves up the vine, not off a root (w3.ts climbFern32: 3-2's own copies of the
+four climbs with hideSocket('fern', 'foot', 0.2), kitLib32's pool only). The twist (the silent drop into cover behind a prowler) is kept;
+only the root under it changed.
+**The reason, counted:** 3-2.md row 7 asks 'the root ends over the ocelot's stretch'. A root W was rolled first and refused by V11 on all 16
+rolls (nodeCode.ts:336, the 40% cap: ARC_32 already holds 4 of 9 content 'r'; a 5th makes 5 of 9). box8/r1n-fern-root.txt:
+`R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS ONLY, 16 refused on something else, 0 threw; 0/16 lay every asked beat`,
+with `node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)` on 24 lines of the file. W sits between 'f' and 'g' (no two
+neighbours the same), so only 'c' fits. With the fern climb: box8/r1n-fern-final.txt `... 16/16 lay every asked beat`, n8 'no hide laid'
+16/16 -> 0/16; w3Fern32 2/0 on 16 rolls (one fern, whole on W's foot, before the vine) and its plant red (box8/plant-nofern.txt).
+**For the designer:** 3-2.md :37's picture ('a root') is not the brick's type; a fill letter would leave the type to the mix (REPORT box 8 Learned).
 
 ## Box 6's table (kept)
 Heads: t-kit-w3b **dde94fd05** (box 6: the shelves brick a284082a1 + the toys' frozen row dde94fd05, on 86adfbdfd); the parked row

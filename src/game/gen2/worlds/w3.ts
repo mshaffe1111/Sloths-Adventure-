@@ -68,6 +68,9 @@ export const W3_TIPS: Record<string, string> = {
   '3-2.teach.still': 'Prowlers on the floor! Hold still, they lose you!',
   /** TEACH, 800+ px before the first lit root patch (C's w3-root-lit on ARC_32; S's den comes after it) */
   '3-2.teach.glow': 'Mind the glow! In the light, they see you.',
+  /** STORY, once, at Meeca's note (finds.ts w3_note): the find, not a socket of this file (2-2's LINES_22.note is the same; no find
+   *  says a line yet, named in KIT-W3b's REPORT box 9) */
+  '3-2.dot.note': 'Her note! Too dark for me. You read it.',
 };
 /** 3-2's teach lines (kitLib32's manifest teachTips): said as the stage's own TEACH, in this order on the route */
 export const W3_TEACH32: readonly string[] = ['3-2.teach.hang', '3-2.teach.still', '3-2.teach.glow'];

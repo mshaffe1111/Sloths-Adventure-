@@ -1,5 +1,43 @@
 # KIT-W3b: World 3's LEVEL bricks (R-165.505; content/kit, Opus 5.5 high). Branch t-kit-w3b, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box 9 KIT-W3b-i hand-over, 12:21 PM ET Mon 11-30 by `date`)
+Base 4be3af20b; head = this commit (pushed, ls-remote equal). tsc 0; generalitycheck PASS (68 files, 26 literals, 26 known) (box9/).
+1. **Step 4 (merge t-eng-w3 by the LANDED hash, ENG-PLACE-a / the shared bricks): NOT STARTED, no hash came from the lead this box.**
+   When it comes: merge by hash (the line's copies of the shared pieces replace ours), tsc, generalitycheck, R1 (16 rolls, full counts),
+   w3Teach32, w3Fern32, w3Level (:266 inherited: 3-3's purge 'laid 14 of 18', base 2e3b9d4e5 alone gives the same, box8/w3Level-base.txt).
+2. **The story rows are IN (step 2), each word for word from lines-3-2.md (origin/t-story ee6e08ee):**
+   mission stagePlan.ts:92 'Prowlers never look up. Hang high, and stay out of the light.'; page pokeyJournal.ts:72; clue stageClue.ts:39
+   ('Never Looked Up'); way wayside.ts World 3 stage 2 + its new-look row dotLinesData.ts way.3-2 (old and new text both the keeper's
+   line: dotLines.ts swaps by the old words); note w3.ts W3_TIPS '3-2.dot.note'; ocelot tip journal.ts:31 (the shared journal card: the
+   keeper's row REPLACES it for every stage, as written); find hint finds.ts:418 = the keeper's FALLBACK ('Glowworm Path. She left it
+   right on your way.': the real row lays no fixed flag count, so the landmark line is not true on every roll).
+   **No test held the old words** (grep of src and tools: the old strings only in the 7 source rows), so a new test holds the new ones:
+   src/game/story32.test.ts 2/0 (box9/story32.txt); PLANT: the old mission back -> 1/1 red on '3-2.mission' (box9/plant-oldmission.txt),
+   reverted, 2/0. **No other stage's text moved:** the 60 test files that import those modules (box9/story-test-files.txt), base
+   4be3af20b (a clean worktree) vs head: `573 tests, 571 pass, 1 fail, 1 todo` on BOTH, and the 573 top-level results are the SAME list
+   (diff empty). The 1 fail is **w3Teach32.test.ts:38 (test 2), the glow 5/16, INHERITED = box 8's engine red (topUpFoes,
+   ENG-PLACE-a's box)**; the todo is w1Arc19.test.ts:191 (R-165.312). box9/rows-diff.txt: every changed line is a 3-2 row or the
+   ocelot card. clipcheck on the head: `PASS (83 known) (463 s)`, EXIT 0, no new breach (box9/clipcheck.txt; it walks every Journal page, the Satchel's find reader, menus and Pause).
+3. **Open, for the lead to number (not mine to build):** (a) the note line is in the kit's tips table but NO find says a line: 2-2's
+   LINES_22.note (w2Arc22.ts:60) is the same, unsaid since BUILD-22. An engine piece (say a kit tip when a find is picked up).
+   (b) lines-3-2.md 'Retired with 3-2': eng.glow.woke (dotTips.ts:40, dotLinesData.ts:190) and hint.3-2.dark (dotLinesData.ts:191) are
+   still in the tables; not on my step list, untouched.
+4. **W (beat 7) ruling written into READY-32.md** with its counts (V11 'r' cap 5 of 9 on 24 lines of box8/r1n-fern-root.txt, 0/16 asked
+   beats; the fern climb 16/16).
+5. Note for the next box: node_modules was missing in this container; `npm ci` fails on a peer-dep conflict (ERESOLVE); `npm ci
+   --legacy-peer-deps` installs (459 packages).
+
+## Polish check (box 9)
+Words only, no stills: the lines are the keeper's verbatim (story32.test). Their fit on the screens: clipcheck (above). Word counts:
+way 8, note 9, find hint 9 (story32 test 2: under 10), ocelot tip 12 (journal.test: 12 or fewer), mission 12, clue 11, page 16. NOT
+judged on a phone by eye: the 3-2 stage card and clue screen are not in clipcheck's walks (it walks menus); first still on the green head.
+
+## Learned (box 9)
+- Check node_modules by its exit, not by a missing echo: tsc's 'cannot find vite/client' was the first sign; a run without it is void.
+- Never edit while a baseline that loads those files is running: tsx loads each test file when it starts, so the 'base' read my edits.
+  The baseline goes on its own worktree of the base hash (git worktree add --detach), then base and head run side by side.
+- A brief's 'their tests hold the old words' is a claim; grep the strings first. Here none did, so the words needed a NEW test, planted.
+
 ## EXACT NEXT STEP (box 8 KIT-W3b-h hand-over, 11:38 AM ET Mon 11-30 by `date`)
 Base 2e3b9d4e5; head = this commit (pushed, ls-remote equal). tsc 0; generalitycheck PASS (68 files, 26/26 known). Files in box8/.
 1. **The glow red: ENGINE-WORTHY, sent to '@parent' (rule 22; no 3-2 data patched).** In the final try of seed 2 Normal, topUpFoes

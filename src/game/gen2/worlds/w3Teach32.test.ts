@@ -32,6 +32,7 @@ test("every W3_TEACH32 line has words in the kit, the keeper's verbatim (the soc
   assert.equal(W3_TIPS['3-2.teach.hang'], 'Jump up, grab a root, and creep along!');
   assert.equal(W3_TIPS['3-2.teach.still'], 'Prowlers on the floor! Hold still, they lose you!');
   assert.equal(W3_TIPS['3-2.teach.glow'], 'Mind the glow! In the light, they see you.');
+  assert.equal(W3_TIPS['3-2.dot.note'], 'Her note! Too dark for me. You read it.');
 });
 
 test("on every roll of 3-2's real row, both settings, every W3_TEACH32 line is laid on a tip socket, said as TEACH, 800+ px before its thing, nothing that hurts between, in order", async () => {

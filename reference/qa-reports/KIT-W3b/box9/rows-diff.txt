@@ -1,0 +1,63 @@
+diff --git a/src/components/stageClue.ts b/src/components/stageClue.ts
+index d18ba2ffe..273f83389 100644
+--- a/src/components/stageClue.ts
++++ b/src/components/stageClue.ts
+@@ -39 +39 @@ export const STAGE_CLUES: Record<string, StageClue> = {
+-  '3-2': C('Still Water', 'A pool so still it holds the ceiling\'s lights like a second sky.'),
++  '3-2': C('Never Looked Up', 'The prowlers below never once looked up. You were right there.'),
+diff --git a/src/game/dotLinesData.ts b/src/game/dotLinesData.ts
+index bd535bc1c..3a8b18496 100644
+--- a/src/game/dotLinesData.ts
++++ b/src/game/dotLinesData.ts
+@@ -211 +211 @@ export const DOT_LINES: readonly DotLineRow[] = [
+-  ["way.3-2", "3-2", "wayside", "story", "Stay where I can see you... I can't see anything. Stay where I can hear you.", "Stay where I can see you, oh, I can't, hear you, then.", null, null, null],
++  ["way.3-2", "3-2", "wayside", "story", "Can't see you. Stay where I can hear you.", "Can't see you. Stay where I can hear you.", null, null, null],
+diff --git a/src/game/finds.ts b/src/game/finds.ts
+index 218488b47..ee229e5fc 100644
+--- a/src/game/finds.ts
++++ b/src/game/finds.ts
+@@ -418 +418 @@ export const DOT_HINTS: Record<string, string> = {
+-  w3_note: 'Glowworm Path: past the third flag, before the watching eyes.',
++  w3_note: 'Glowworm Path. She left it right on your way.',
+diff --git a/src/game/gen2/worlds/w3.ts b/src/game/gen2/worlds/w3.ts
+index 97005f073..4dfe052ba 100644
+--- a/src/game/gen2/worlds/w3.ts
++++ b/src/game/gen2/worlds/w3.ts
+@@ -70,0 +71,3 @@ export const W3_TIPS: Record<string, string> = {
++  /** STORY, once, at Meeca's note (finds.ts w3_note): the find, not a socket of this file (2-2's LINES_22.note is the same; no find
++   *  says a line yet, named in KIT-W3b's REPORT box 9) */
++  '3-2.dot.note': 'Her note! Too dark for me. You read it.',
+diff --git a/src/game/gen2/worlds/w3Teach32.test.ts b/src/game/gen2/worlds/w3Teach32.test.ts
+index 30ea04380..b6d00faeb 100644
+--- a/src/game/gen2/worlds/w3Teach32.test.ts
++++ b/src/game/gen2/worlds/w3Teach32.test.ts
+@@ -34,0 +35 @@ test("every W3_TEACH32 line has words in the kit, the keeper's verbatim (the soc
++  assert.equal(W3_TIPS['3-2.dot.note'], 'Her note! Too dark for me. You read it.');
+diff --git a/src/game/journal.ts b/src/game/journal.ts
+index def4516ba..61bdb9160 100644
+--- a/src/game/journal.ts
++++ b/src/game/journal.ts
+@@ -31 +31 @@ export const PREDATOR_ENTRIES: Record<PredatorId, PredatorEntry> = {
+-  ocelot: { id: 'ocelot', name: 'Ocelot', tip: 'Crouches, then pounces. Tap twice, or flick sideways to kick.', first: 3 },
++  ocelot: { id: 'ocelot', name: 'Ocelot', tip: 'Hunts the ground, never looks up. Stand still and it wanders off.', first: 3 },
+diff --git a/src/game/pokeyJournal.ts b/src/game/pokeyJournal.ts
+index feb1cb194..8d30b7c3a 100644
+--- a/src/game/pokeyJournal.ts
++++ b/src/game/pokeyJournal.ts
+@@ -72 +72 @@ export const STAGE_LINES: Record<string, string> = {
+-  '3-2': 'The glowworms only light up if you stand still and listen. Finally, a puzzle made for me.',
++  '3-2': 'Ocelots never look up, so I went along the ceiling. Finally, a puzzle made for me.',
+diff --git a/src/game/stagePlan.ts b/src/game/stagePlan.ts
+index ef317e1d3..542d3de4f 100644
+--- a/src/game/stagePlan.ts
++++ b/src/game/stagePlan.ts
+@@ -92 +92 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
+-    S('stealth', 'Glowworm Path', 'Something is watching. Keep low and keep moving.'),
++    S('stealth', 'Glowworm Path', 'Prowlers never look up. Hang high, and stay out of the light.'),
+diff --git a/src/game/wayside.ts b/src/game/wayside.ts
+index d559a6d06..ebcd441aa 100644
+--- a/src/game/wayside.ts
++++ b/src/game/wayside.ts
+@@ -115 +115 @@ export const WAYSIDE: Record<number, WorldWay> = {
+-      2: dot('start', 'Stay where I can see you... I can\'t see anything. Stay where I can hear you.'),
++      2: dot('start', 'Can\'t see you. Stay where I can hear you.'),
