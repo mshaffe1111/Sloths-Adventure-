@@ -1,0 +1,30 @@
+head seed 3 normal: laid 7 of 1
+  lv-arrive                  A                        x 640 
+  w3-rise-climb-over-dark    Tc1<                     x 1157 
+  w3-rise-climb-dark         Tc1<                     x 2765 
+  w1-stump-descent           Pg1>                     x 4228 
+  w1-stump-stones            Pg1>                     x 6574 
+  w1-low-boughs              Pf1<                     x 9727 
+  w3-fall-climb-dark         Xc1&<:&ocelot*1          x 12925 ocelot@13521
+  w3-fall-climb-hollow       Xc1&<:&ocelot*1          x 14418 
+  lv-rest                    R                        x 15866 
+  lv-rest                    R                        x 16192 
+  lv-rest                    R                        x 16602 
+  lv-rest                    R                        x 16943 
+  w3-prowl-pair-dark         Pg1<                     x 17465 
+  w3-shelves-dark            Wf1&>:&ocelot*1          x 19346 ocelot@20055
+  w3-shelves                 Wf1&>:&ocelot*1          x 20842 
+  lv-rest                    R                        x 22324 
+  lv-rest                    R                        x 22697 
+  lv-rest                    R                        x 23058 
+  w3-prowl-climb-dark        Pc1&<:&ocelot*1          x 23468 ocelot@23962
+  w3-rise-climb-over-dark    Pc1&<:&ocelot*1          x 24860 
+  w3-prowl-floor-dark        Cg1&>:&ocelot*2          x 26501 ocelot@27061
+  w3-prowl-pair-dark         Cg1&>:&ocelot*2          x 27854 ocelot1@28430
+  lv-rest                    R                        x 29598 
+  lv-rest                    R                        x 30017 
+  lv-rest                    R                        x 30369 
+  lv-rest                    R                        x 30690 
+  w1-log-chain               Sf1&<:&ocelot*3          x 31215 
+  w1-canopy-rungs-level      Sf1&<:&ocelot*3          x 33999 topup@34203 topup@36668
+  lv-exit                    E                        x 36948 

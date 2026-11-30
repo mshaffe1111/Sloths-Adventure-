@@ -19,10 +19,11 @@ import type { ContentType, GraphBrief, SectionTemplate, WorldKit } from '../type
 import { SHELF, W3_FLOATS, W3_LEVEL, w3World } from './w3.ts';
 
 const STAGE = '3-2';
-/** 3-2's parked string (ARC_32, t-kit-w3b-row32) with its dark asks left off and n8 asked as an f with its ocelot, so both f asks are
- *  rolled: 'Pf1<' (no animal) and 'Wf1&>:&ocelot*1' (the brick's floor socket); its nodes reordered so no two neighbours share a
- *  content letter and no letter passes its cap (V11) */
-const CODE = 'A Tr1< Pg1> Pr1< Pf1< Xr1&<:&ocelot*1 R Pc1> Wf1&>:&ocelot*1 R Pc1&<:&ocelot*1 Cg1&>:&ocelot*2 R Sr1&<:&ocelot*3 E';
+/** 3-2's trimmed string as World 3's line can lay it (w3Level.test CODE_32's nodes; KIT-W3-SHARED-a: t-eng-w3 has no root bricks, so
+ *  the parked ARC_32 string's 'r' nodes, t-kit-w3b's, are its ground and climb nodes here, and its S a climb, the shelves' cap being 2),
+ *  so both f asks are rolled: 'Pf1<' (no animal) and 'Wf1&>:&ocelot*1' (the brick's floor socket); no two neighbours share a content
+ *  letter and no letter passes its cap (V11) */
+const CODE = 'A Tc1< Pg1> Pf1< Xc1&<:&ocelot*1 R Pg1< Wf1&>:&ocelot*1 R Pc1&<:&ocelot*1 Cg1&>:&ocelot*2 R Sc1&<:&ocelot*3 E';
 const SEEDS = [1, 2, 3, 4];
 const SHELF_IDS = new Set(W3_FLOATS.map((s) => s.id));
 const config = { ...generateAllLevels().find((c) => c.id === STAGE && !c.secret)!, unlocked: true };
@@ -34,7 +35,7 @@ function kitWith(own: readonly SectionTemplate[]): WorldKit {
   const level = new Set(W3_LEVEL.map((q) => q.id));
   const deal: Partial<Record<ContentType, number>> = {};
   for (const t of parseCode(CODE)) { const ty = t.content ? TYPE_OF_LETTER[t.content] : undefined; if (ty) deal[ty] = (deal[ty] ?? 0) + 1; }
-  const brief: GraphBrief = { ends: 'quiet', trend: 'level', branching: 'none', teaches: ['root'], deal, dealExact: true };
+  const brief: GraphBrief = { ends: 'quiet', trend: 'level', branching: 'none', teaches: [], deal, dealExact: true };
   return { ...k, manifest: { ...M, sections: [...M.sections.filter((q) => !level.has(q.id)), ...own],
     graphs: { chunkSeconds: 60, list: [{ id: `lv-shelves-${STAGE}`, archetype: 'stealth', code: CODE }], briefs: { [STAGE]: brief } } } };
 }

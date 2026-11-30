@@ -308,8 +308,13 @@ const shelves = (dark: boolean): SectionTemplate => ({
     //  sockets; its sight is 80 px tall, W3_CAST, so a sloth on a shelf, SHELF.first or more up, is out of it: a miss is what it costs.
     //  Its round is held to the floor's middle (patch 0.25..0.6, about 230..560 px): clear of the drop-in at the floor's start, and over
     //  200 px (SAFE_APPROACH) from the flag on the exit bank, which an unbounded round reached: levelCheck.ts:1076 took it out, and
-    //  3-3's purge stood 14-15 of its 18 (w3Level.test 'the purge's exact count'; KIT-W3b-f box6/purge-*.txt))
-    { ...ocelotAt('ocelot', 'floor', [0.4, 0.45]), patch: [0.25, 0.6] },
+    //  3-3's purge stood 14-15 of its 18 (w3Level.test 'the purge's exact count'; KIT-W3b-f box6/purge-*.txt)).
+    // (chance 0: it stands an ocelot ONLY where a node asks for one (3-2's 'Wf1&>:&ocelot*1'; an ask fills a socket whatever its chance,
+    //  pipeline.ts fill pass), never from the stage's threat budget. At chance 1 the time model counted a fight on every shelves brick
+    //  (sectionSeconds, pipeline.ts:2155), so an undialled 'f' node was 'full' with the shelves alone and laid one section, not two:
+    //  3-3 seed 3 Normal came 1,700 px shorter and its purge's top-up found room for 13 of 18, and 3-2's Easy C beat lost its ocelot,
+    //  while the socket itself was never filled on those nodes (KIT-W3-SHARED-a probe/purge33.mts, head vs nosocket))
+    { ...ocelotAt('ocelot', 'floor', [0.4, 0.45]), patch: [0.25, 0.6], chance: 0 },
     { id: 'petal', role: 'pickup', on: 'b', t: 0.5, dn: 34 },
     { id: 'find', role: 'find', on: 'c', t: 0.5, dn: 34 },
     { id: 'flag', role: 'flag', on: 'out', t: 0.7 },

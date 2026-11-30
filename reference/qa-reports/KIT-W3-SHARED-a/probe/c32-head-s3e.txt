@@ -1,0 +1,30 @@
+head seed 3 easy: laid 8 of 1
+  lv-arrive                  A                        x 640 
+  w3-rise-climb-over-dark    Tc1<                     x 1129 
+  w3-rise-climb-dark         Tc1<                     x 2737 
+  w1-stump-descent           Pg1>                     x 4200 
+  w1-stump-stones            Pg1>                     x 6714 
+  w1-low-boughs              Pf1<                     x 10134 
+  w3-fall-climb-dark         Xc1&<:&ocelot*1          x 13403 ocelot@13999
+  w3-fall-climb-hollow       Xc1&<:&ocelot*1          x 14871 
+  lv-rest                    R                        x 16319 
+  lv-rest                    R                        x 16645 
+  lv-rest                    R                        x 17055 
+  lv-rest                    R                        x 17396 
+  w3-prowl-pair-dark         Pg1<                     x 17890 
+  w3-shelves-dark            Wf1&>:&ocelot*1          x 19746 topup@20524
+  w3-shelves                 Wf1&>:&ocelot*1          x 21290 
+  lv-rest                    R                        x 22820 
+  lv-rest                    R                        x 23193 
+  lv-rest                    R                        x 23554 
+  w3-prowl-climb-dark        Pc1&<:&ocelot*1          x 23964 ocelot@24458
+  w3-rise-climb-over-dark    Pc1&<:&ocelot*1          x 25356 
+  w3-prowl-floor-dark        Cg1&>:&ocelot*2          x 26997 topup@27615
+  w3-prowl-pair-dark         Cg1&>:&ocelot*2          x 28323 topup@29502
+  lv-rest                    R                        x 30067 
+  lv-rest                    R                        x 30486 
+  lv-rest                    R                        x 30838 
+  lv-rest                    R                        x 31159 
+  w1-log-chain               Sf1&<:&ocelot*3          x 31659 topup@33504 topup@32976
+  w1-canopy-rungs-level      Sf1&<:&ocelot*3          x 34573 topup@35343
+  lv-exit                    E                        x 37630 
