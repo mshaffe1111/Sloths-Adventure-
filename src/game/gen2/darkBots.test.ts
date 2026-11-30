@@ -578,31 +578,60 @@ test("going down, a ledge over him is a step up only where the way rises: at Nor
   assert.deepEqual(lip.map((s) => s.what), [], 'no stuck line at the dip');
 }));
 
-/** the plant's live case moved (R-165.432, ENG-DARK box 25): on c17 lipEnd (2805f60c2, #13's fix: a point past an end of his wood is
- *  off that end however near his middle) steps the planted child off roll 19's lip, the double still read there, so that row no longer
- *  stands (c16: "in a dip 188 px deep" at 255; c17: none). The scan (child Normal rolls 1-40, noLevelRead, c17) found the same shape on
- *  Normal roll 2: at the lip by x 458 (y 6602) the bough over it reads a double planted, a single unplanted, and the planted child
- *  stands there (in a dip 208 px deep, at 141.7 s; unplanted no stuck line there). The RED is re-pointed there, the bar unchanged
- *  (the read a double AND a stand in that dip); the GREEN stays on roll 19 */
-async function lip2(noLevelRead: boolean) {
+/** the plant's live case, found BY ITS SHAPE (R-165.637, ENG-BOTS31-b; D151: the test finds its place, no roll number). It had moved
+ *  twice by roll number (R-165.432: roll 19, then roll 2's lip by x 458, y 6602); the better down-tower bots (t-eng-bots31: the wall-band
+ *  turn vine, the thorn bed crossed) bring the planted child to roll 2's lower dips another way, and that pin no longer stands. The case
+ *  is a PLACE: on the toy's way down, a dip the planted child (noLevelRead) stands in (a stuck line with its `dip`), where the bough over
+ *  his floor reads a double planted and a single unplanted, and the unplanted child has no stand within 60 px of it. The child Normal
+ *  rolls are searched in order (1-40, the toy's x40 range) and the first such place is the RED's. The bar unchanged: the read a double
+ *  AND a stand in that dip, planted; a single and no stand there, unplanted. The GREEN stays on roll 19 (below, unchanged) */
+type LipAt = { x: number; y: number };
+async function lipRun(roll: number, noLevelRead: boolean, at: LipAt[]) {
   if (readied !== DRAFT) readyDraft(DRAFT);
   const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
   const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
-  const reads: string[] = [];
-  const r = firstTimer(DRAFT, 2, { ...CAST_BOTS.child.normal!, noLevelRead }, { cap: 240, dotSetting: true, onFrame(sim, b) {
+  const reads = new Map<number, string>();
+  const r = firstTimer(DRAFT, roll, { ...CAST_BOTS.child.normal!, noLevelRead }, { cap: 240, dotSetting: true, onFrame(sim, b) {
     const p = sim.p;
-    if (reads.length || !p.grounded || Math.abs(p.y - 6602) > 2 || Math.abs(p.x - 458) > 40) return;
-    const bot = b as unknown as { jumpFor(p: unknown, dir: number, here: unknown): string; floorAt(x: number, y: number, d: number): unknown };
-    reads.push(bot.jumpFor(p, p.facing < 0 ? -1 : 1, bot.floorAt(p.x, p.y, 6)));
+    if (!p.grounded) return;
+    at.forEach((q, i) => {
+      if (reads.has(i) || Math.abs(p.y - q.y) > 2 || Math.abs(p.x - q.x) > 40) return;
+      const bot = b as unknown as { jumpFor(p: unknown, dir: number, here: unknown): string; floorAt(x: number, y: number, d: number): unknown };
+      reads.set(i, bot.jumpFor(p, p.facing < 0 ? -1 : 1, bot.floorAt(p.x, p.y, 6)));
+    });
   } });
-  const lip = r.stuck.filter((s) => Math.abs(s.y - 6602) < 4 && Math.abs(s.x - 458) < 60);
-  return { read: reads[0], lip, end: r.end };
+  const near = (q: LipAt) => r.stuck.filter((s) => s.dip !== null && Math.abs(s.y - q.y) < 4 && Math.abs(s.x - q.x) < 60);
+  return { r, reads, near };
+}
+let lipFound: Promise<{ roll: number; at: LipAt; planted: string; plain: string; stand: string[]; plainStand: string[]; tried: number } | null> | undefined;
+function lipShape() {
+  return lipFound ??= (async () => {
+    for (let roll = 1; roll <= 40; roll++) {
+      const first = await lipRun(roll, true, []);
+      const at: LipAt[] = first.r.stuck.filter((s) => s.dip !== null).map((s) => ({ x: s.x, y: s.y }));
+      if (!at.length) continue;
+      const plain = await lipRun(roll, false, at);
+      const keep = at.map((q, i) => ({ q, i })).filter(({ q, i }) => plain.near(q).length === 0 && plain.reads.get(i) === 'single');
+      if (!keep.length) continue;
+      const planted = await lipRun(roll, true, keep.map((k) => k.q));
+      for (let j = 0; j < keep.length; j++) {
+        const stand = planted.near(keep[j].q);
+        if (planted.reads.get(j) === 'double' && stand.length) {
+          return { roll, at: keep[j].q, planted: planted.reads.get(j)!, plain: plain.reads.get(keep[j].i)!, stand: stand.map((s) => s.what), plainStand: plain.near(keep[j].q).map((s) => s.what), tried: roll };
+        }
+      }
+    }
+    return null;
+  })();
 }
 
-test("every ledge over him read as a step up (noLevelRead, the plant): at Normal roll 2's dip the child reads a double and stands at its lip (RED; R-165.432: was roll 19)", () => onDarkToy(async () => {
-  const { read, lip } = await lip2(true);
-  assert.equal(read, 'double', 'the bough over his floor read as a step up');
-  assert.ok(lip.some((s) => /in a dip 208 px deep/.test(s.what)), `stuck at the dip's lip (${JSON.stringify(lip.map((s) => s.what))})`);
+test("every ledge over him read as a step up (noLevelRead, the plant): at the first child Normal dip, by its shape, where the plant decides it, the child reads a double and stands at its lip; unplanted a single and no stand (RED; R-165.637: was roll 2 by x 458, roll 19 before)", () => onDarkToy(async () => {
+  const found = await lipShape();
+  assert.ok(found, 'a dip on the toy, child Normal rolls 1-40, where the planted child reads a double and stands, and the unplanted reads a single and does not');
+  assert.equal(found.planted, 'double', `the bough over his floor read as a step up (roll ${found.roll}, x ${found.at.x}, y ${found.at.y})`);
+  assert.ok(found.stand.some((w) => /in a dip \d+ px deep/.test(w)), `stuck at the dip's lip (${JSON.stringify(found.stand)})`);
+  assert.equal(found.plain, 'single', 'unplanted, the way on runs level across the dip: no step up');
+  assert.deepEqual(found.plainStand, [], 'unplanted, no stuck line at that dip');
 }));
 
 /** the SHAPE of roll 19's dip, hand-built (ENG-DARK box 22, the lead's ruling: a toy each way, N 19's row and the shape alone). On the
@@ -846,10 +875,86 @@ test("a dark stop's light that has WOKEN is waited for, never given up: the chil
   assert.deepEqual(r.dark.unlit, []);
 }));
 
-test("the give-up taken on a WOKEN light too (noWokeWait, the plant): the child on Easy toy roll 23 gives up the run-off rim at x 876, y 5509 (RED)", () => onDarkToy(async () => {
+/** the plant's live case, BY ITS SHAPE (R-165.637, ENG-BOTS31-b; D151): with the better down-tower bots (t-eng-bots31) the planted child
+ *  on Easy no longer stops at roll 23's rim the way he did (he passes it lit; no child Easy roll 1-40 of the toy, cap 400, gives up any
+ *  stop planted: the shape is gone from the rolls, not the skill). The shape hand-built in lipToy's way: on the draft's own engine his
+ *  ground and his dark are set aside for the toy's (a floor, its right end a dark rim over a landing his height below and past it; the
+ *  rim's light sleeps, an id no stage light has). He stands a body's height in from the rim facing it, his stop is taken there; the
+ *  light WAKES inside the give-up's window but is lit his lead after it (R-165.601's case: woke 2.1-2.3 s in, lit ~4.3 s in, given up
+ *  at 4 s). Where that window ends is the planted run's own: a first run with the light never woken gives the moment his give-up
+ *  fires (FTRun.dark.gaveUp); the light then wakes half his lead (DARK_AHEAD.easy) before it. Planted (noWokeWait): the woken light is
+ *  given up. Unplanted: he waits, and goes over lit */
+async function wokeToy(noWokeWait: boolean, wakeIn: number | null) {
+  if (readied !== DRAFT) readyDraft(DRAFT);
   const { firstTimer, FT_CHILD_EASY } = await import('../../../tools/inspect/firsttimer.ts');
-  const r = firstTimer(DRAFT, 23, { ...FT_CHILD_EASY, setting: 'easy', noWokeWait: true }, { cap: 130, dotSetting: true });
-  assert.ok(r.dark?.gaveUp.some((g) => g.startsWith('the rim at x 876, y 5509 ')), JSON.stringify(r.dark?.gaveUp));
+  const { RimWatch } = await import('./dark.ts');
+  type Piece = { id: number; x: number; y: number; width: number };
+  type Rim = { piece: Piece; dir: 1; x: number; y: number; light: { id: number; sleep: boolean } };
+  type Bot = {
+    e: { gameTime: number; glowWake: Map<number, number> };
+    glowStop: { rim: unknown; since: number } | null; glowRims: unknown; rimWatch: unknown;
+    prog: { pts: Array<{ x: number; y: number }>; cur: number }; placeAt(x: number, y: number): void; watchRims(): void;
+  };
+  let rim: Rim | undefined, since: number | undefined, woke: number | undefined;
+  const r = firstTimer(DRAFT, 1, { ...FT_CHILD_EASY, setting: 'easy', noWokeWait }, { cap: 30, dotSetting: true, onFrame(sim, b) {
+    const bot = b as unknown as Bot, p = sim.p;
+    if (!rim) {
+      const like = sim.platforms[0], tall = p.height, Y = p.y, id = Math.max(...sim.platforms.map((q) => q.id)) + 1;
+      const floor = { ...like, id, x: p.x - tall, y: Y, width: tall * 5, type: 'solid' as const, broken: false };
+      const end = floor.x + floor.width;
+      const land = { ...like, id: id + 1, x: end + p.width, y: Y + tall, width: tall * 4, type: 'solid' as const, broken: false };
+      sim.platforms.length = 0;
+      sim.platforms.push(floor, land);
+      const light = { x: land.x + land.width / 2, y: land.y - tall, r: tall * 2, sleep: true, id: Math.max(0, ...lightIds(sim.stage)) + 1 };
+      rim = { piece: floor, dir: 1, x: end, y: Y, land: { x: land.x + p.width, y: land.y }, light, onto: land, drop: true } as unknown as Rim;
+      bot.glowRims = [rim];
+      bot.rimWatch = new RimWatch([rim as never]);
+      bot.placeAt(end - tall, Y);
+      Object.assign(p, { vx: 0, facing: rim.dir });
+      bot.watchRims();
+      const pts = bot.prog.pts, way = [floor.x, end - tall, end, land.x + p.width, land.x + land.width / 2]
+        .map((x) => ({ ...pts[0], x, y: x > end ? land.y : Y }));
+      pts.splice(0, pts.length, ...way);
+      bot.prog.cur = 2;
+      return;
+    }
+    const stop = bot.glowStop;
+    if (since === undefined && stop && stop.rim === rim) since = stop.since;
+    if (wakeIn !== null && since !== undefined && woke === undefined && bot.e.gameTime - since >= wakeIn) bot.e.glowWake.set(rim.light.id, woke = bot.e.gameTime);
+  } });
+  const mine = rim && `the rim at x ${rim.x}, y ${Math.round(rim.y)} `;
+  const at = (g: string) => Number(/ at ([\d.]+) s$/.exec(g)?.[1]);
+  const gave = (r.dark?.gaveUp ?? []).filter((g) => mine && g.startsWith(mine));
+  return { since, woke, gave, giveUpIn: gave.length && since !== undefined ? at(gave[0]) - since : undefined,
+    unlit: (r.dark?.unlit ?? []).filter((u) => mine && u.includes(mine.trim())), crossed: r.dark?.crossed ?? 0 };
+}
+/** the window's end, from the planted run's own give-up on a light that never wakes; the light then wakes half his lead before it */
+let wokeWhen: Promise<number> | undefined;
+function wokeWake() {
+  return wokeWhen ??= (async () => {
+    const { DARK_AHEAD } = await import('./dark.ts');
+    const never = await wokeToy(true, null);
+    assert.ok(never.since !== undefined, 'his stop was taken at the toy rim');
+    assert.ok(never.giveUpIn !== undefined && never.giveUpIn > DARK_AHEAD.easy, `a sleeping light is given up (${JSON.stringify(never.gave)})`);
+    return never.giveUpIn - DARK_AHEAD.easy / 2;
+  })();
+}
+
+test("the give-up taken on a WOKEN light too (noWokeWait, the plant): on the toy rim (R-165.601's shape: the light woken inside the give-up's window, lit his lead after it) the child on Easy gives the woken light up (RED; R-165.637: was roll 23's rim at x 876, y 5509)", () => onDarkToy(async () => {
+  const wake = await wokeWake();
+  const r = await wokeToy(true, wake);
+  assert.ok(r.woke !== undefined, `the light woke during his stop (${wake.toFixed(2)} s in)`);
+  assert.equal(r.gave.length, 1, `the woken light was given up (${JSON.stringify(r.gave)})`);
+  assert.ok(r.giveUpIn! > wake, `given up after it woke (${r.giveUpIn} s in, woke ${wake.toFixed(2)} s in)`);
+}));
+
+test("a woken light is waited for on the same toy rim: the child on Easy waits past the give-up's moment and goes over it lit (GREEN; planted: noWokeWait)", () => onDarkToy(async () => {
+  const wake = await wokeWake();
+  const r = await wokeToy(false, wake);
+  assert.ok(r.woke !== undefined, `the light woke during his stop (${wake.toFixed(2)} s in)`);
+  assert.deepEqual(r.gave, [], 'never given up');
+  assert.ok(r.crossed >= 1, `he went over the rim (${r.crossed})`);
+  assert.deepEqual(r.unlit, [], 'and went over it lit');
 }));
 
 /** R-165.597 (ENG-DARKW box 3's trace, middle Easy 13 on f6c18672): a DOUBLE pressed 208 px out from a dark rim, past GLOW_JUMP (200),
