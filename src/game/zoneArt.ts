@@ -691,7 +691,7 @@ function shadeEdge(ink: string): HTMLCanvasElement | null {
 export function drawDarkness(
   ctx: CanvasRenderingContext2D, vw: number, vh: number, level: number,
   hero: { x: number; y: number }, lights: ReadonlyArray<{ x: number; y: number; r: number; a?: number }>, t: number,
-  opts: { heroR?: number; ink?: string; fireflies?: boolean; depth?: number; ring?: boolean; shade?: { y: number; a: number } } = {},
+  opts: { heroR?: number; ink?: string; fireflies?: boolean; depth?: number; ring?: boolean; shade?: { y: number; a: number; keep?: ReadonlyArray<{ x: number; y: number; r: number; a?: number }>; keepN?: number } } = {},
 ) {
   if (level <= 0.01 || typeof document === 'undefined') return;
   const soft = holePic('soft');
@@ -738,6 +738,9 @@ export function drawDarkness(
     d.globalAlpha = 1;
     d.globalCompositeOperation = 'destination-out';
     hole(ring, hero.x, hero.y, (opts.heroR ?? 210) + Math.sin(t * 3) * 6, 1);
+    // (and the light every footing keeps, cut after the shade: no ledge goes darker than a lit dark beat's)
+    const keep = sh.keep;
+    if (keep) for (let i = 0; i < (sh.keepN ?? keep.length); i++) hole(soft, keep[i].x, keep[i].y, keep[i].r, keep[i].a ?? 0.6);
     d.globalAlpha = 1;
     d.globalCompositeOperation = 'source-over';
   }

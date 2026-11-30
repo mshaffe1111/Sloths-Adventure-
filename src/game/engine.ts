@@ -115,7 +115,7 @@ import { driftCycle, driftProgress, driftX, floodLevel, lianasOver, logClock, lo
 import { GLOW_SHOWN, letGoLands, letGoTable, type LetGoTable } from './letGoCue.ts';
 import { heard, NOISE } from './noise.ts';
 import { mayRegrow, regrowDelay } from './regrow.ts';
-import { skyWake, skyZoom, skyPull, skyBloom, skyHoles, skyLook, skyShade, skyLetGo, type SkyState } from './glowSky.ts';
+import { skyWake, skyZoom, skyPull, skyBloom, skyHoles, skyLook, skyShade, skyFootings, skyLetGo, type SkyState } from './glowSky.ts';
 import { drawGlowSky } from './glowSkyArt.ts';
 import { zoneEffect, windPush, zoneDrag, columnHit, inZone, ventLift, drowsyLevel, drowsySpeed, drowsyJump, glowHoleR, glowHoleA, GLOW_STILL, GLOW_REACH, glowReaches, clockGlow, litRing } from './zones.ts';
 import { drawGlowworm, drawThornVine, drawW3Decor, drawW3Fern, drawW3Piece, GLOWWORM_H, w3FernHeight } from './w3Art.ts';
@@ -664,6 +664,8 @@ export class GameEngine {
   /** sideways, the sky's look up at its roof (glowSky.ts skyLook): how far along (0..1) and at which sky */
   private skyLookPull = 0;
   private skyLookAt: import('./glowSky.ts').GlowSky | null = null;
+  /** the woken sky's footing lights, reused every frame (glowSky.ts skyFootings) */
+  private skyKeep: Array<{ x: number; y: number; r: number; a: number }> = [];
   /** World 3's thorn vines: a lash under way (by vine index: when it saw him, which way, whether it has landed), and the cycle it was in */
   private vineLash = new Map<number, { at: number; dir: number; landed: boolean; cycle: number }>();
   /** and the noise (its game time) each vine last struck at (3-5's pebble lure: once per noise) */
@@ -8093,12 +8095,17 @@ export class GameEngine {
       }
       // a woken sky lifts the dark over its roof band: wide soft holes on a grid over the screen's share of it (a dozen at most), and
       // shades the grotto under the band evenly back toward the dark (glowSky.ts skyShade; zoneArt.ts drawDarkness)
-      let shade: { y: number; a: number } | undefined;
+      let shade: ReturnType<typeof skyShade> | undefined;
       for (const [z, st] of this.skyWoke) {
         if (st.at === undefined || !z.sky) continue;
         const bloom = skyBloom(this.gameTime - st.at);
         skyHoles(z.sky, bloom, cx0, cy0, this.camera.viewportWidth, this.camera.viewportHeight, lights);
-        if (z.sky.x1 > cx0 && z.sky.x0 < cx0 + this.camera.viewportWidth && z.sky.bottom > cy0 && z.sky.top < cy0 + this.camera.viewportHeight) shade = skyShade(z.sky, bloom, cy0);
+        if (z.sky.x1 > cx0 && z.sky.x0 < cx0 + this.camera.viewportWidth && z.sky.bottom > cy0 && z.sky.top < cy0 + this.camera.viewportHeight) {
+          shade = skyShade(z.sky, bloom, cy0);
+          // (every standable footing in its box and on screen keeps a light of its own: pooled holes, reused frame to frame)
+          shade.keep = this.skyKeep;
+          shade.keepN = skyFootings(z.sky, bloom, this.platforms, cx0, cy0, this.camera.viewportWidth, this.camera.viewportHeight, this.skyKeep);
+        }
       }
       // the puzzle kit's glowing things (World 3's mushroom), carried or set down
       for (const l of [...(this.kit?.lights() ?? []), ...(this.kit?.decorLights() ?? [])]) lights.push({ x: l.x - cx0, y: l.y - cy0, r: l.r });

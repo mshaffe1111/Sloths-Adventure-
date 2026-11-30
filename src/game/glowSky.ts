@@ -22,14 +22,21 @@ export const SKY = {
   /** the stop that wakes it (s): the glowworms' own GLOW_STILL (zones.ts), so the lesson is the one he was taught */
   still: GLOW_STILL,
   /** the box over and under the lip (px): the roof above him and the grotto's air down to its floor (beat 9: 4 shelves of 300-400 px).
-   * The roof sits this close over the lip so its band is IN the view at the moment, upright (pulled out) and sideways (looking up) */
-  above: 520,
+   * The roof sits this close over the lip so its band is IN the view at the moment, upright (pulled out, clear under the HUD) and sideways
+   * (looking up) */
+  above: 410,
   below: 1500,
   /** the ROOF (the lead's pass-2 ruling, 11-30: "the stars are a roof"): this share of the lights gathered in a band this deep under the
-   * box's top; the rest thin fast below it (half again every `fall` * ln 2 px), so the drop under him holds only a sparse few */
+   * box's top; the rest a sparser field down the walls of the shaft, thinning slowly (half again every `fall` * ln 2 px), so the view's top
+   * holds stars on every shelf of the long way down (pass 3: "UNDER THE STARS") */
   roof: 240,
-  gather: 0.86,
-  fall: 150,
+  gather: 0.72,
+  fall: 1100,
+  /** under a woken sky every standable footing in its box keeps this much light of its own (the roof's light on the moss): soft holes
+   * this wide every `footStep` px along its top, cut after the shade, so no ledge on the way down is darker than a lit dark beat's */
+  footR: 120,
+  footStep: 150,
+  footA: 0.6,
   /** under a woken sky the grotto below its roof band goes evenly back toward the dark: the veil laid back over the lights at this
    * strength (the lead's (i): about half as bright), every glowworm keeping its own share of light, so no footing loses more than any other */
   shade: 0.5,
@@ -97,7 +104,7 @@ export function skyStars(sky: GlowSky): number[] {
   for (let i = 0; i < n; i++) {
     const u = hash(seed + i * 3), v = hash(seed + i * 3 + 1), s = hash(seed + i * 3 + 2);
     // (the ROOF: SKY.gather of them in its band, densest at the top (glowworms hang from the rock); the rest thinning fast below it)
-    const y = v < SKY.gather ? (v / SKY.gather) ** 1.6 * roof : roof - Math.log(1 - (v - SKY.gather) / (1 - SKY.gather) * 0.999) * SKY.fall;
+    const y = v < SKY.gather ? (v / SKY.gather) ** 2 * roof : roof - Math.log(1 - (v - SKY.gather) / (1 - SKY.gather) * 0.999) * SKY.fall;
     out.push(sky.x0 + u * w, sky.top + Math.min(h, y), s);
   }
   return out;
@@ -152,7 +159,7 @@ export function skyHoles(sky: GlowSky, bloom: number, cx0: number, cy0: number, 
 }
 
 /** the veil's shade under a woken sky at `bloom` (0..1), the view's top at world y `cy0`: from the roof band's foot (veil px), at its strength */
-export function skyShade(sky: GlowSky, bloom: number, cy0: number): { y: number; a: number } {
+export function skyShade(sky: GlowSky, bloom: number, cy0: number): { y: number; a: number; keep?: ReadonlyArray<{ x: number; y: number; r: number; a?: number }>; keepN?: number } {
   return { y: sky.top + SKY.roof - cy0, a: SKY.shade * Math.max(0, Math.min(1, bloom)) };
 }
 
@@ -177,4 +184,33 @@ export function skyLook(camY: number, sky: GlowSky, feet: number, vh: number, pu
   if (pull <= 0) return camY;
   const look = Math.max(sky.top - vh * 0.04, feet - (1 - SKY.feetUp) * vh);
   return look >= camY ? camY : camY + (look - camY) * Math.min(1, pull);
+}
+
+/** at most this many footing lights a frame (a phone's view holds a dozen footings at most) */
+const FOOT_MAX = 40;
+
+/**
+ * The light every standable footing (not decorative, not soil) of a woken sky's box keeps on screen: soft holes along its top (veil px,
+ * the view's top-left at `cx0`, `cy0`) into `out`, whose objects are reused frame to frame (nothing allocated once it has grown). Returns
+ * how many it filled.
+ */
+export function skyFootings(
+  sky: GlowSky, bloom: number, plats: ReadonlyArray<{ x: number; y: number; width: number; decorative?: boolean; soil?: boolean }>,
+  cx0: number, cy0: number, vw: number, vh: number, out: Array<{ x: number; y: number; r: number; a: number }>,
+): number {
+  if (bloom <= 0.01) return 0;
+  let n = 0;
+  for (const q of plats) {
+    if (q.decorative || q.soil || q.y < sky.top + SKY.roof || q.y > sky.bottom || q.x + q.width < sky.x0 || q.x > sky.x1) continue;
+    if (q.x + q.width < cx0 - SKY.footR || q.x > cx0 + vw + SKY.footR || q.y < cy0 - SKY.footR || q.y > cy0 + vh + SKY.footR) continue;
+    const k = Math.max(1, Math.round(q.width / SKY.footStep));
+    for (let i = 0; i < k && n < FOOT_MAX; i++, n++) {
+      const o = out[n] ?? (out[n] = { x: 0, y: 0, r: 0, a: 0 });
+      o.x = q.x + (q.width * (i + 0.5)) / k - cx0;
+      o.y = q.y - 12 - cy0;
+      o.r = SKY.footR;
+      o.a = SKY.footA * bloom;
+    }
+  }
+  return n;
 }

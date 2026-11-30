@@ -84,7 +84,7 @@ const sideHome = () => { const w = 915 / 0.763, h = 412 / 0.763; return { x: him
 
 test('the stars are a ROOF: at the held moment most of the lights on screen sit in the view\'s top third, upright and sideways', () => {
   const stars = skyStars(sky);
-  for (const fa of [0.35, 0.4, 0.45]) {
+  for (const fa of [0.4, 0.45, 0.5]) {
     const v = upright(fa), share = roofShare(stars, v);
     assert.ok(share >= 0.6, `upright (feet ${fa} down): ${(share * 100).toFixed(0)}% of the lights on screen in its top third`);
   }
@@ -95,7 +95,26 @@ test('the stars are a ROOF: at the held moment most of the lights on screen sit 
   // (and a roof, not a smear: the band under the box's top holds most of them; below it they are sparse)
   let band = 0;
   for (let i = 1; i < stars.length; i += 3) if (stars[i] <= sky.top + SKY.roof) band++;
-  assert.ok(band / (stars.length / 3) >= 0.8, `${band} of ${stars.length / 3} in the roof band`);
+  assert.ok(band / (stars.length / 3) >= 0.65, `${band} of ${stars.length / 3} in the roof band`);
+  // upright, none under the HUD's art (about 130 px of world at the pulled-out zoom: the hearts, the bar, the menu leaf; pass 3 (3))
+  const u = upright(0.4);
+  let under = 0;
+  for (let i = 0; i < stars.length; i += 3) if (stars[i] >= u.x && stars[i] <= u.x + u.w && stars[i + 1] >= u.y && stars[i + 1] < u.y + 130) under++;
+  assert.equal(under, 0, `${under} lights under the HUD upright`);
+});
+
+test('the long way down UNDER THE STARS: on every shelf of the descent the view\'s top third holds stars', () => {
+  // at home zoom (upright 0.936: 440 x 977; sideways 0.763: 1199 x 540), him on shelves 120 .. 1200 px under the lip, his feet where the
+  // real page puts them (upright 0.42-0.45 down from the top, sideways 0.6 down)
+  const stars = skyStars(sky);
+  for (const d of [120, 400, 700, 1000, 1200]) {
+    for (const [w, h, fa] of [[440, 977, 0.43], [1199, 540, 0.6]] as const) {
+      const v = { x: him.x - w / 2, y: him.feet + d - fa * h, w, h };
+      let top = 0;
+      for (let i = 0; i < stars.length; i += 3) if (stars[i] >= v.x && stars[i] <= v.x + w && stars[i + 1] >= v.y && stars[i + 1] < v.y + h / 3) top++;
+      assert.ok(top >= 12, `${d} px down, view ${w}x${h}: ${top} lights in its top third`);
+    }
+  }
 });
 
 test('sideways the camera LOOKS UP at the roof and comes home: eased, him always in the view, his feet 15%+ above its foot', () => {

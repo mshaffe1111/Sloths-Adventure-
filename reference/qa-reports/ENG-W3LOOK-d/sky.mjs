@@ -68,6 +68,7 @@ for (const [tag, w, h] of [['upright', 412, 915], ['sideways', 915, 412]]) {
     const file = path.join(out, `${name}-${set.diff}-${tag}.jpg`);
     await p.screenshot({ path: file, type: 'jpeg', quality: 80 });
     const [vx, vy, vw, vh] = at.view; const stars = skyStars(set.sky); let on = 0; for (let i = 0; i < stars.length; i += 3) if (stars[i] >= vx && stars[i] <= vx + vw && stars[i + 1] >= vy && stars[i + 1] <= vy + vh) on++;
+    let hud = 0; for (let i = 0; i < stars.length; i += 3) if (stars[i] >= vx && stars[i] <= vx + vw && stars[i + 1] >= vy && stars[i + 1] < vy + 85 / at.zoom) hud++; at.hud = hud;
     at.on = on; at.share = +roofShare(stars, { x: vx, y: vy, w: vw, h: vh }).toFixed(3); at.feetUp = +((vy + vh - at.y) / vh).toFixed(3);
     rows.push({ shot: `${name}-${set.diff}-${tag}`, ...at });
     console.log('wrote', path.basename(file), JSON.stringify({ ...at, foot: at.foot.length }));
