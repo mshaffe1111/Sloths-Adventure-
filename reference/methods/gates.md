@@ -153,3 +153,8 @@ to parse, ran the whole repo on both trees for 1 h 43 min, slowed every other ga
 and was killed) and wrote over the dark-file records. Every run that takes a list guards it first: `[ -n "$F" ] || { echo "EMPTY LIST"; exit 1; }`,
 and its log's first line prints the count of files it was given. A shard with a killed test is NOT a pass: that shard runs again on a
 quiet container (a test that passes alone does not stand in for its shard).
+
+## Every total is checked against the expected count (11-30, ENG-BOTS31-h)
+`node --test` given a wrong path runs whatever files it finds and exits 0: a box's importer run read '36/36, EXIT 0' when the set holds 86
+tests. A counts line is only proof when its '# tests N' matches the number the set is known to hold: write the expected N next to every
+total (from the last good run or the file list), and a mismatch is a red, not a pass.
