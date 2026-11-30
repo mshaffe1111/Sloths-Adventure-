@@ -1,0 +1,99 @@
+TAP version 13
+# Subtest: code variety: distinct tokens, 3-gram overlap of identical rolls is 1, of NODES §8.5 rolls 1 and 2 is low
+ok 1 - code variety: distinct tokens, 3-gram overlap of identical rolls is 1, of NODES §8.5 rolls 1 and 2 is low
+  ---
+  duration_ms: 0.778442
+  type: 'test'
+  ...
+# Subtest: V18: a ground node on the floor road with stones passes; a stone in the air, a pad off water, and an r node in 1-1 are caught
+ok 2 - V18: a ground node on the floor road with stones passes; a stone in the air, a pad off water, and an r node in 1-1 are caught
+  ---
+  duration_ms: 10.764013
+  type: 'test'
+  ...
+# Subtest: V18: a bounce node needs a seated mushroom, a floating node a floating platform, a climb node rising landings
+ok 3 - V18: a bounce node needs a seated mushroom, a floating node a floating platform, a climb node rising landings
+  ---
+  duration_ms: 1.032575
+  type: 'test'
+  ...
+# Subtest: V19: a late descent made good before the exit passes; one that leaves him lower, or sits straight before the exit, is caught
+ok 4 - V19: a late descent made good before the exit passes; one that leaves him lower, or sits straight before the exit, is caught
+  ---
+  duration_ms: 0.468606
+  type: 'test'
+  ...
+# Subtest: V18 and the element reader read a bouncy piece by its TYPE: gen2's mushroom (style moss_stone) passes; no mushroom, a breaking stone, a springy limb in World 1 still FAIL (planted)
+ok 5 - V18 and the element reader read a bouncy piece by its TYPE: gen2's mushroom (style moss_stone) passes; no mushroom, a breaking stone, a springy limb in World 1 still FAIL (planted)
+  ---
+  duration_ms: 1.097452
+  type: 'test'
+  ...
+# Subtest: a planted floating prop is caught: a fern 200 px over open air, and a rock with nothing under it
+ok 6 - a planted floating prop is caught: a fern 200 px over open air, and a rock with nothing under it
+  ---
+  duration_ms: 371.679602
+  type: 'test'
+  ...
+# Subtest: nothing dressed over the exit door: a planted fern on the door is caught, one well clear of it is not
+ok 7 - nothing dressed over the exit door: a planted fern on the door is caught, one well clear of it is not
+  ---
+  duration_ms: 198.26802
+  type: 'test'
+  ...
+# Subtest: a prop hung UNDER a floating log is caught (its foot at the log underside), one standing on its top is not
+ok 8 - a prop hung UNDER a floating log is caught (its foot at the log underside), one standing on its top is not
+  ---
+  duration_ms: 0.230853
+  type: 'test'
+  ...
+# Subtest: nothing dressed through a thin platform: a tall mushroom on the floor drawn up behind a floating log is caught, one beside it is not
+ok 9 - nothing dressed through a thin platform: a tall mushroom on the floor drawn up behind a floating log is caught, one beside it is not
+  ---
+  duration_ms: 0.426116
+  type: 'test'
+  ...
+# Subtest: a dressing piece on the exit door is moved off it along its surface, away from the door (planted); one clear of it stays
+ok 10 - a dressing piece on the exit door is moved off it along its surface, away from the door (planted); one clear of it stays
+  ---
+  duration_ms: 1.065316
+  type: 'test'
+  ...
+# Subtest: stills spots: from gen2 meta, the start, both roads of every fork, the double teach block, the seed and the end log
+ok 11 - stills spots: from gen2 meta, the start, both roads of every fork, the double teach block, the seed and the end log
+  ---
+  duration_ms: 1.695462
+  type: 'test'
+  ...
+# Subtest: a log on a stump is thin and its stump meets its underside (conditions 1)
+not ok 12 - a log on a stump is thin and its stump meets its underside (conditions 1)
+  ---
+  duration_ms: 5.895141
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/e14b1d6d-44ce-5cbc-b0a7-035f28cdf424/scratchpad/wh/src/game/mixer/stumps.test.ts:40:1'
+  failureType: 'testCodeFailure'
+  error: 'no log on a stump was laid: the test reads nothing'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/e14b1d6d-44ce-5cbc-b0a7-035f28cdf424/scratchpad/wh/src/game/mixer/stumps.test.ts:54:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: every trunk stands on the first ground under it, inside that surface's drawn body, and Normal's are drawn as laid (condition 2)
+ok 13 - every trunk stands on the first ground under it, inside that surface's drawn body, and Normal's are drawn as laid (condition 2)
+  ---
+  duration_ms: 102.199457
+  type: 'test'
+  ...
+# Subtest: every soft pit has a way out, every layout (condition 4: the vault-pit rule on 16 layouts)
+ok 14 - every soft pit has a way out, every layout (condition 4: the vault-pit rule on 16 layouts)
+  ---
+  duration_ms: 84.747676
+  type: 'test'
+  ...

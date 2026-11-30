@@ -16,6 +16,10 @@ NOT FROZEN YET, NOT LANDED. Code head **t-kit-w3-shared 673cd050f** (pushed, ls-
    box's scratchpad: if the container is gone, re-record it on 0060fbd26 by hash with the same `--layouts 16`); the 16 known files
    **114 tests, 100 pass, 14 fail** (LANDER-e's freeze line on 0060fbd26 reads the same 100/14: the inherited reds; name each by
    file:line against the head's run, `known16-base-0060fbd26.txt`).
+   **DONE on the head 673cd050f (11:54): the lock, 'lock: 102/102 stages unchanged', exit 0** vs 0060fbd26's base.json, same
+   `--layouts 16` (`lockall-check-673cd050f.txt`; its 'gained verdicts and drops (not hashed)' line names 37 stages, a note, not a move).
+   At the line (11:55): shard 1/3 754 ok / 0 not ok, shard 2/3 464 / 0, both still running; shard 3/3, the CI line, known16 on the head
+   and drawcheck queued behind them in this session (results -> t-kit-w3-shared-late + '@parent').
 2. If all green: **FREEZE -> '@parent'** with every counts line; land only on 'your turn' (after the moonlight stair and the thorn shelves).
 3. **Step 4, the stills: CUT from this box, NOT SHOT** (my call at 11:40: no listed row lays the bricks; 3-2..3-9 are drafts, so it
    needs a draft harness, not shoot.mjs). The plan: ENG-LURE's pattern (commit 6a3b68110, `reference/qa-reports/ENG-LURE/stills/toyshoot.mjs.txt`
