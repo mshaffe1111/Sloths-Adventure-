@@ -2,13 +2,13 @@
 
 ## EXACT NEXT STEP
 NOT FROZEN, NOT LANDED. Code head **673cd050f** unchanged (no code change this box: no still showed a CODE defect I could prove;
-the floating-feet item below is UNVERIFIED and is the first job of box d).
+the floating-feet item was the harness's pin, settled by REAL=1 at the line).
 1. **Gates on the head 673cd050f were started in this box at 12:20 PM ET and run on past the line** (none of box b's suite shards, CI
    line or drawcheck had an `exit N` line, so all were re-run here). Files: `gates/suite3of3-673cd050f.txt`, `suite1of3-…`,
    `suite2of3-…` (CI's glob, `--test-shard=i/3`), `ciline-673cd050f.txt` (gates.yml:157), `drawcheck-673cd050f.txt`. Each ends with
    `exit N`; a file without it is NOT a result. Late counts go to `t-kit-w3-shared-late` and '@parent', never to this branch.
    Box b's own files (lock 102/102 unchanged, known16 100/14 on both trees, the same 14 reds by file:line) stand: `t-kit-w3-shared-late`.
-2. **Box d, first:** settle the polish items below (item 1 by a platform dump, items 2-4 by the lead's ruling), then FREEZE with every
+2. **Box d, first:** re-shoot all 14 with `REAL=1` (and Easy), get the lead's ruling on items 2-4, then FREEZE with every
    shard's totals line naming a file it holds; land only on 'your turn'.
 
 ## Step 2: THE STILLS (all 14 bricks, Normal, upright 390x844 and sideways 844x390): DONE
@@ -27,7 +27,7 @@ the floating-feet item below is UNVERIFIED and is the first job of box d).
   lays differently on Easy: `node stills/brickshoot.mjs <dir> <seed> easy` with the same env per config.
 
 ## Polish check (each against the still that shows it)
-1. **UNVERIFIED, likely a defect: Pokey's feet sit about 30-40 px above the painted floor** where he is pinned on a brick's lowest
+1. **CLOSED, NOT A DEFECT (my pin): Pokey's feet sat about 30-40 px above the painted floor** in the pinned stills where he is pinned on a brick's lowest
    floor: `w3-shelves-dark-normal-land.jpg` (feet ~y280, floor grass ~y315), `w3-fall-climb-normal-land.jpg`, `w3-rise-climb-normal-land.jpg`,
    `w3-shelves-normal-*`. On a pillar top (`w3-bounce-pair-normal-land.jpg`) his feet meet the paint, so the pin itself can seat him:
    that points at the floor's collider top sitting above its painted top (STAGE-RULES §5b.3: nobody stands in the air), but the pin
@@ -44,6 +44,9 @@ the floating-feet item below is UNVERIFIED and is the first job of box d).
    gap is in EVERY still, on every 'log' solid, and Pokey is in an arms-up (air) pose in several: so it is EITHER the pin (the harness
    sets y = top - player.height, frozen in an air frame) OR every 'log'-style solid is painted as stone ~30-45 px below its top. Box d's
    test that settles it: a still from REAL play (Pokey walked onto the shelves' floor, no pin) on the same roll.
+   **SETTLED (12:25 PM): `REAL=1` lets go of the pin and the game's own physics lands him: `stills/REAL-w3-shelves-normal-land.jpg`
+   shows his feet ON the painted floor line. The gap was the harness's pin (y = top - player.height), not the art or the collider.
+   Box d: shoot every brick with REAL=1 (the stills of record), not the pinned ones.**
 2. **Floating stone** (art-director.md §4: logs, planks and boughs may float; rocks never do): the shelves and the climbs' top shelves are
    mossy STONE slabs in mid-air (`w3-shelves-*`, `w3-rise-climb-*`, `w3-rise-climb-over-*`). A question for the lead: is there a World 3
    ruling for hanging cave shelves? If not, they fail the floating rule.

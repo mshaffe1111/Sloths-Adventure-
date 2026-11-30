@@ -115,6 +115,8 @@ try {
     for (const sp of spots.out) {
       await page.evaluate((p) => { window.__pin = p; }, sp);
       await sleep(1600);
+      // (box c, REAL=1: let go of the pin so the game's own physics lands him on the floor; settles polish item 1 against the pin)
+      if (process.env.REAL) { await page.evaluate(() => { window.__pin = null; }); await sleep(2500); }
       // (box c: Dot's cards are page elements (DotGuide.tsx); tap each through as a player does, so the still shows the brick)
       for (let i = 0; i < 4; i++) { const c = page.getByText(/Tap here when you|Stay where I can see you|Too dark\?/).first(); if (!(await c.isVisible().catch(() => false))) break; await c.click({ force: true, timeout: 1500 }).catch(() => {}); await sleep(700); }
       await step('shot', page.screenshot({ path: path.join(outDir, `${sp.t}-${setting}-${o.id}.png`) }), 60000);
