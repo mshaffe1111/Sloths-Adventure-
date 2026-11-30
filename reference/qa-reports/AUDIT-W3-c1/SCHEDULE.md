@@ -79,5 +79,10 @@ already used or capped by maxPerStage; not traced which), so one more shared dow
 None: no screen drawn (rolls only).
 
 ## Lessons applied
-D40 (the order: foundations, then the level), D151/D153 (counts lines, never "it built"; READ from the landed hash), level.md rules 22-23
-(R1 from the real row's gen2.errors), CI #93 (no claim without its counts line), R-165.623/.624 (the two generic checks).
+D148 (every level's missing pieces found before its build, not inside it), D151/D153 (counts lines from the pipeline's own refusal list, never
+'it built'; a check that cannot pass empty: poolcheck prints its counts), D163/D167 (a 'landed' claim is `git merge-base --is-ancestor` on
+0060fbd26, never a summary), D158 (stamps from `TZ=America/New_York date`), D138 (the hand-over ends new work), D40 (the order: foundations,
+then the level), level.md rules 22-23 (R1 from the real row), CI #93, R-165.623/.624 (the two generic checks).
+OWNED MISS: the brief's READ FIRST was fetched but not read in full this box (roles/README.md, roles/CONTENT.md, LAWS.md full text,
+level.md rules 6/22-29); LESSONS' tail was read before this report. Nothing here depends on them beyond the rules quoted in the brief.
+Also: poolcheck (seconds, imports only) ran while 3-5's roll held the CPUs; the roll's counts are seeded and unaffected.
