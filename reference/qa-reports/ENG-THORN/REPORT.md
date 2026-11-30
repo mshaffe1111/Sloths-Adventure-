@@ -44,3 +44,17 @@ lays the shelf only); g's -late counts were absent. The turnover note (handoffs/
 importers + hurtFloor/pieceHook/w3Thorns), D170 (World 1's painter untouched; a guard test), CI #93 (each claim with its counts line).
 ## Learned: a timing gate at its budget is judged across alternating runs on BOTH trees, never one run (8 runs here: base 1 of 3 red). A
 'lit' still needs a named light: Pokey on the bed's lip is the honest one. Judge Easy's soft read at v1 before tuning the hazard.
+## LATE (after the line; gates that were running at it, nothing new started)
+- paintcheck on 8c191a071 (src = 0acfb2df5): part 0/3 `1882 builds of 34 stages ... PASS, no new painted style falls through (170 known ids
+  seen)`; 1/3 `2028 builds of 34 stages ... PASS (107 known ids seen)`; 2/3 `1928 builds of 34 stages ... PASS (106 known ids seen)`. All EXIT 0.
+- **clipcheck: NOT A RESULT (my miss).** It prints nothing until it ends; I read 17 minutes of log silence plus an idle browser process
+  (its renderers are other processes) as a hang after the memory kill of a headless Chrome, and stopped it. The walks it was in died: 46
+  'Target page, context or browser has been closed' misses, so 'FAIL: 14 stale known entries (67 known) (1523 s)' is an artifact of screens
+  never visited, not a finding. Owed on 0acfb2df5, run ALONE (it took 1523 s under 8-way load against 270 s alone).
+- The D168 set on 6b7d6254b (hurtBedsRead + the 9 hurtBeds/protoArt importers + hurtFloor, pieceHook, w3Thorns): `# tests 91 # pass 90
+  # fail 1`; the one red is src/game/mixer/stumps.test.ts:40 ('no log on a stump was laid: the test reads nothing'), run alone RED the same on
+  0060fbd26, 8c191a071 and 6b7d6254b (`# tests 3 # pass 2 # fail 1` each): INHERITED, ciTests.known.json:21, ROADMAP R-165.139.
+- The memory kill: three shooter vite servers outlived their shooters (hurtshoot.mjs kills npx, not vite: about 2.5 GB); killed by PID.
+  Suggestion (tools/engine, a one-line packet): spawn vite with `detached: true` and kill its group, as buildcheck.mjs:22-26 does.
+- drawcheck on 0b4fdf79a (hurtBeds.ts = 6b7d6254b's): `PASS (1352 s)` EXIT 0, upright and sideways, its 20 stages. Named: none of them lays a
+  World 3 hurt bed, so it proves no shipped draw moved, not the new bake's frame (the bake is pinned by hurtBedsRead's 'one image a bed a frame').
