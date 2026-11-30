@@ -3,11 +3,13 @@
 1-3/3, the CI tool line (+ tipwalk, registrycheck), drawcheck; 0 'not ok' at the line; counts to t-eng-thorn-read-late and '@parent'.
 paintcheck 0-2: READ from t-eng-thorn-read-late 3600a4971 (h's, PASS x3 on 8c191a071, src = 0acfb2df5), per the lead; not re-run.
 **clipcheck is OWED, run ALONE on 0acfb2df5 once the running gates end (the lead's word): this box's run beside 8 others is NOT A RESULT.**
-Then FREEZE 0acfb2df5 with every totals line -> '@parent'; land only on 'your turn' (MOON first). (2) STEP 2: the lead judges
-shots/box9-danger-read-lit-sheet.jpg (THORN_TIP v3 at cbf5bc4e7). (3) STEP 3 on a pass, on this branch's head: the D168 set (hurtBedsRead,
-w3Thorns, w3HurtShelf, the importers of hurtBeds.ts/protoArt.ts, hurtFloor + the readFileSync set of gates.md; h's run on 6b7d6254b: 90/1,
-the 1 inherited stumps.test.ts:40), drawcheck, paintcheck x3, the CI tool line, the lock pair (`lockall --layouts 16 --out` on 0acfb2df5,
-`--check` on the head), and a 1-5 pit still pixel-diffed base vs head -> FREEZE -> land after the mechanics.
+Then FREEZE 0acfb2df5 with every totals line -> '@parent'; land only on 'your turn' (MOON first). (2) STEP 2 PASSED (the lead, on shots/box9-danger-read-lit-sheet.jpg, THORN_TIP v3 cbf5bc4e7: 'the spines now read red-brown with pale
+points, spiky, it hurts, the painted art still showing'; Easy passed in box 8). (3) STEP 3 goes to a FRESH TAIL on a67836c4e (src = cbf5bc4e7)
+after the mechanics land (the lead's word): the read's gates (the D168 set: hurtBedsRead, w3Thorns, w3HurtShelf, the importers of
+hurtBeds.ts/protoArt.ts, hurtFloor + the readFileSync set of gates.md; h's run on 6b7d6254b: 90/1, the 1 inherited stumps.test.ts:40),
+drawcheck, paintcheck x3, the CI tool line, the lock pair (`lockall --layouts 16 --out` on the landed mechanics, `--check` on the read),
+a 1-5 pit still pixel-diffed base vs head, PLUS the owed DARK still (Pokey on the storey above) and a WALLED World 3 hollow still ->
+FREEZE -> land. Any red that might be a Chrome OOM kill is re-run ALONE before it is called a defect (the lead).
 (box 8's report, ENG-THORN-h: 6b7d6254b:reference/qa-reports/ENG-THORN/REPORT.md; box 7's, ENG-THORN-g: 8c191a071:reference/qa-reports/ENG-THORN/REPORT.md)
 ## Step 1: the shelf's mechanics, candidate 0acfb2df5 (all run on 0acfb2df5 itself, a clean full tree, `npm ci --legacy-peer-deps`)
 No t-eng-thorn-shelf-late and no t-eng-thorn-read-late existed at this box's start (`git ls-remote` 11:10 AM), so every owed gate was run here.
