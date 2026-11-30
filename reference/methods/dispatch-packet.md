@@ -224,3 +224,8 @@ When more than one frozen head waits to land on the same line, the lead writes t
 its hash and HOLDS the push until the lead's 'your turn' with the tip; then it merges the tip by hash, re-checks only the files changed on
 BOTH sides and their tests (scoped), fast-forwards and reports. Racing landers re-run whole gate sets each time the tip moves (11-28:
 ENG-THORN-f re-ran 261 files three times).
+
+## A landing packet's bar names inherited reds by running both trees (11-29, LANDER-e)
+The bar reads: '0 fail, except the reds inherited from the base, each named by file:line from the SAME run on the candidate and the
+base'. The gate set includes the files CI's glob skips (src/game/ciTests.known.json): LANDER-e found 14 inherited reds there that no
+lane had ever run; the packet had named only R-165.576. A red only on the candidate holds the landing.
