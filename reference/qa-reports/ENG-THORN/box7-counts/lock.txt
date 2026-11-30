@@ -1,0 +1,5 @@
+lock-base.txt:lock: wrote 3264 builds of 102 stages
+lock-base.txt:EXIT 0
+lock-cand.txt:lock: wrote 3264 builds of 102 stages
+lock-cand.txt:EXIT 0
+cmp lock-base.json lock-cand.json: identical; sha256 72222d9be405e98a both

@@ -1,0 +1,14 @@
+=== build START 10:38:03
+=== build EXIT 0 10:38:20 ::   dist/sw.js   dist/workbox-9c191d2f.js 
+=== chunkcheck START 10:38:20
+=== chunkcheck EXIT 0 10:38:20 ::   ok       258,975 B    3,735,329 spare  assets/w6-DKGygxB3.js chunkcheck: PASS 
+=== artcheck START 10:38:20
+=== artcheck EXIT 0 10:38:21 ::   src/assets/w6to10/bosses/thornbark-anim-2.webp 2048x6942 PASS 
+=== seedlist START 10:38:21
+=== seedlist EXIT 0 10:43:52 :: seedlist 1-1: the verdicts refuse 0 of 161 listed seeds seedlist 1-1: PASS (161 seeds, each clean on both settings) 
+=== buildcheck START 10:43:52
+=== buildcheck EXIT 1 10:44:05 ::   normal: p50 70 ms, p95 267 ms, max 392 ms (30 builds, CPU x4)  OVER 150 ms   easy: p50 58 ms, p95 151 ms, max 256 ms (30 builds, CPU x4)  OVER 150 ms 
+=== kbdcheck START 10:44:05
+=== kbdcheck EXIT 0 10:47:03 ::  PASS (178 s; stills in reference/qa/tester-page-1106/keyboard/) 
+=== drawcheck START 10:47:03
+PASS (980 s; raw results in /tmp/drawcheck-JiTbMx)
