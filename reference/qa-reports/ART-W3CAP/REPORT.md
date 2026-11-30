@@ -1,6 +1,6 @@
 # ART-W3CAP (R-165.636): 3-1 beat 3's glowing fungus caps
 
-**EXACT NEXT STEP** (stamp: STAMP): NEXTSTEP
+**EXACT NEXT STEP** (stamp: Mon 11/30 12:39 PM ET): the 3-1 kit merges t-art-w3cap by hash, packs reference/art/hfw3cap/cut/cap{S,M,W}.png into its atlas and draws them on w3-shelf-hops' shelves by the mapping below (a -> capS; b, c -> capS on Normal, capM on Easy; d -> capM on Normal, capW on Easy), each box's bottom at or below the water line or in the dark, then shoots the REAL screen upright and sideways. Nothing is left for ART-W3CAP: the art half is done.
 
 Branch t-art-w3cap, cut from origin/t-eng-w3 0060fbd26: the art, its tools, its catalog rows and the emitted inventory only (the 3-1 kit merges it by hash and wires the caps into w3-shelf-hops).
 
@@ -12,7 +12,9 @@ Easy's +48 px landing pad types.ts:1026):
 
 | cap | file (cut) | take | footing (world px) | box | stands in for |
 |---|---|---|---|---|---|
-CAPROWS
+| capS | cut/capS.png 356x180 (2.5 cut px a unit) | flatS-s23 | 130 (walk y 31, x 15-341) | 142x72, 0.81 Pokey | a (124-134, both settings); b, c on Normal (136-140): stretch 0.95-1.08 |
+| capM | cut/capM.png 524x200 | flatM-s23 | 192 (walk y 33, x 23-503) | 210x80, 0.90 Pokey | b, c on Easy (184-188); d on Normal (190-200): stretch 0.96-1.04 |
+| capW | cut/capW.png 662x200 | flatW-s37 | 243 (walk y 40, x 27-634) | 265x80, 0.90 Pokey | d on Easy (238-248): stretch 0.98-1.02 |
 
 Footing = the cap's top line, measured on its dark ink outline (not the halo); the measure re-scales until the footing on the CUT is
 the width laid within 2% (cutcap.py prints `footing X of Y OK`, and exits 1 with FAIL on a dome). Every box is under 1.0 Pokey tall
@@ -36,13 +38,21 @@ w3-shelf-hops lays its shelves (85 across, 70 down), Pokey (idle, 89.1 px) on a 
 him, a stand-in band of dark water, 2 px a world px.
 
 ## Polish check
-POLISH
+- Reads as a cap he can stand on: YES. A flat lit top line, his feet on it at every cap (stills/hops-normal-upright.jpg, hops-easy-sideways.jpg).
+- Glows: YES. Teal cap lit from within, a bright rim along the top, spots, a soft cyan halo; they are the brightest things in the dark frame.
+- Belongs in this cave: YES. ART-W3's grotto mushrooms are the style source; same teal-on-dark as 3-1's glowworms.
+- Variety: capW is s37, not s23, because flatM and flatW came out near twins at the same seed; the hop row reads as a family, not one cap scaled.
+- ROUGH, named: (1) the stalks are short and fade out in the air above the water, not into it: the box is held under 1.0 Pokey (the platform scale cap; 0.9 for the stretch), and w3-shelf-hops' shelves sit 60-80 px above each other, so a stalk cannot reach the water. In 3-1's dark it reads as sinking into the dark (stills); if the lead wants the stalk to meet the water, that is a stalk-extension piece (layer support, no scale cap) the kit draws under each cap. (2) The pale stalk has a soft brighter band just under the gills where the take's painted light core meets my fade: measured smooth (no step in luminance), visible only at 2x zoom. (3) The halo edge is feathered but still slightly irregular on capS (the take's own paint).
+- The stills are a scratch mock-up (not the engine): the real-screen check belongs to the 3-1 kit once wired (law 2).
 
 ## Gates (this branch, the art only)
-GATES
+- `npx tsx --test src/game/art/*.test.ts`: tests 16, pass 16, fail 0 (on 0060fbd26 before: 16/16; inventory.test's count of cut pieces not packed 226 -> 229 for the 3 new caps, as ART-W3 raised it for its own).
+- `node tools/perf/artcheck.mjs`: PASS. Cuts 356x180, 524x200, 662x200 (none near 4096); reference/art/hfw3cap all in: 864 KB.
+- cutcap's footing check: `footing 130.0 of 130.0 OK`, `192 ... OK` (191.6-192.4), `242.8 of 243.0 OK`; every round-1 dome FAILs it.
+- Not run (art and rows only, no src code changed beside the test's count): tsc, the suite, build, drawcheck, clipcheck. The 3-1 kit runs them when it wires the caps.
 
 ## Spend
-SPEND
+ONE sandbox 6b0dafb56c5d61fff191b5bc, 12:17:54-12:37 PM ET, ~19.5 min x $2.75/60 = **~$0.89** of the $3 cap, 14 takes. Balance ~$37.0 (from ~$37.9). Logged in reference/art/HF-SPEND.md.
 
 ## Learned
 - Qwen-Image-Edit turns a "cap" start into a dome whatever the prompt says unless the START is already a flat plate: give the shape in
