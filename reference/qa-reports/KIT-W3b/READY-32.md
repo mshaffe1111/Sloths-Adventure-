@@ -1,4 +1,18 @@
-# READY-32: 3-2 (Glowworm Path) against two-hour-level.md R1-R7. KIT-W3b-f, box 6, 10:56 AM ET Mon 11-30 by `date`
+# READY-32: 3-2 (Glowworm Path) against two-hour-level.md R1-R7. KIT-W3b-g, box 7, 11:20 AM ET Mon 11-30 by `date`
+
+t-kit-w3b (box 7 head, see REPORT's EXACT NEXT STEP): 3-2's REAL row (ARC_32, kit 'w3-32') is now ON t-kit-w3b. **NOT READY: R1-R3, R5, R7 open.**
+
+| R | Status (box 7) | Proof (hash + counts) or what is missing, and its owner |
+|---|---|---|
+| R1 whole string, REAL row | **NOT MET** | ce9d8204d / 2baea3ed2: `R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS ONLY, 16 refused on something else, 0 threw`; 14/15 beats on 16/16 (box7/r1n-row-landed.txt, r1n-row-step2.txt). Left: n8 Wm 'no hide laid' 16/16 (OURS: the fern hide, not started) and the quiet line 16/16 = **THE ENGINE'S, R-165.616** (the lead's ruling 11-30: growPlan, pipeline.ts:5334, gives the length top-up (:5202-5209) to the last working node, S, so w3-root-den is laid twice and the second is empty on Normal; trace box7/grow32.txt; no 3-2 data change). |
+| R2 every piece on the line | **NOT MET** | the fern hide (n8 'm') missing; the shelves landed (a284082a1). |
+| R3 words in the data | **PART** | the three TEACH lines in W3_TIPS on 3-2's own sockets (2baea3ed2), w3Teach32 48/48 socketed, said as TEACH, in order; **OPEN RED 8/16 glow: a 'topup' ocelot on C's entry bank** (REPORT item 1). The story rows (mission, page, clue, wayside, note, journal tip, find hint) not yet in their rows. |
+| R4 art | **NOT MET** | unchanged from box 5. |
+| R5 base frozen | **NOT MET** | t-kit-w3b moved (box 7). |
+| R6 toys | **TOYS GREEN** | alone on ce9d8204d: lureBots 6/0, w3Lure 7/0, lureRow 2/0; w3Noise 12/0 after its :364 pin moved to 'w3-32' (box7/w3Noise-fixed.txt; base baf8b8c8a 12/0). coveragecheck not run. |
+| R7 packet | **NOT MET** | unchanged. |
+
+## Box 6's table (kept)
 Heads: t-kit-w3b **dde94fd05** (box 6: the shelves brick a284082a1 + the toys' frozen row dde94fd05, on 86adfbdfd); the parked row
 t-kit-w3b-row32 **33ccd1045** (602179ef7's row, NOT on t-kit-w3b). **NOT READY: R1-R7 open** (box 6 rows below; box 5's text kept under them).
 

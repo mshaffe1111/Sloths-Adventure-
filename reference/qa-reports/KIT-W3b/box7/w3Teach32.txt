@@ -19,15 +19,15 @@ TAP version 13
 # Subtest: every W3_TEACH32 line has words in the kit, the keeper's verbatim (the socket test's premise)
 ok 1 - every W3_TEACH32 line has words in the kit, the keeper's verbatim (the socket test's premise)
   ---
-  duration_ms: 1.087587
+  duration_ms: 1.402329
   type: 'test'
   ...
 # Subtest: on every roll of 3-2's real row, both settings, every W3_TEACH32 line is laid on a tip socket, said as TEACH, 800+ px before its thing, nothing that hurts between, in order
 not ok 2 - on every roll of 3-2's real row, both settings, every W3_TEACH32 line is laid on a tip socket, said as TEACH, 800+ px before its thing, nothing that hurts between, in order
   ---
-  duration_ms: 4628.08473
+  duration_ms: 4108.097785
   type: 'test'
-  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Teach32.test.ts:36:1'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Teach32.test.ts:37:1'
   failureType: 'testCodeFailure'
   error: |-
     3-2's teach lines off the screen, too close, or with a hurt between
@@ -59,7 +59,7 @@ not ok 2 - on every roll of 3-2's real row, both settings, every W3_TEACH32 line
     7: "easy 8: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
   operator: 'deepStrictEqual'
   stack: |-
-    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Teach32.test.ts:85:10)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Teach32.test.ts:92:10)
     async Test.run (node:internal/test_runner/test:1054:7)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
@@ -71,5 +71,5 @@ not ok 2 - on every roll of 3-2's real row, both settings, every W3_TEACH32 line
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 5211.396967
+# duration_ms 4794.012975
 exit 1

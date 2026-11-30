@@ -6,7 +6,8 @@
  * pipeline's own tipReach (pipeline.ts). The things, read from the BUILT stage (rule 27):
  *   hang  -> the first root's start (st.ropes look 'root', its x0): T's root;
  *   still -> the near rim of the floor X's ocelot walks (the platform under the test node's laid ocelot): his first floor with a prowler;
- *   glow  -> the near edge of the first lit root patch (an awake zone light inside a root's span, x - r): C's w3-root-lit on ARC_32.
+ *   glow  -> the near edge of the first lit root patch (an awake zone light inside a root's span, x - r) or its socketed watcher before
+ *            it, whichever is first (the lead's ruling 11-30): C's w3-root-lit on ARC_32.
  * Hurts: every hurt hollow (platform pit 'hurt') and every laid ocelot between the said point and the thing.
  * PLANTS (reference/qa-reports/KIT-W3b/box7/plant-*.txt): kitLib32 without its climb copies -> 'still' on no socket on every roll -> red;
  * the hang socket at 0.9 of the arrival ledge -> said under 800 px before the root -> red.
@@ -19,7 +20,7 @@ import assert from 'node:assert/strict';
 import { buildStage } from '../../../../tools/engine/libstage.ts';
 import { STAGE_32, W3_TEACH32, W3_TIPS } from './w3.ts';
 
-type Fill = { role: string; what?: string | null; unsaid?: boolean; x: number; y: number; section: string };
+type Fill = { role: string; what?: string | null; unsaid?: boolean; x: number; y: number; section: string; socket?: string };
 type Hint = { x: number; text: string; teach?: boolean };
 
 if (readied !== STAGE_32) readyDraft(STAGE_32);
@@ -50,10 +51,16 @@ test("on every roll of 3-2's real row, both settings, every W3_TEACH32 line is l
     const xFoe = fills.find((f) => f.role === 'enemy' && f.what === 'ocelot' && f.section === xSec?.uid);
     const xFloor = xFoe && (st.platforms as any[]).find((p) => p.x - 2 <= xFoe.x && xFoe.x <= p.x + p.width + 2 && Math.abs(p.y - xFoe.y) < 60);
     const lit = ((st.zones ?? []) as any[]).flatMap((z) => (z.lights ?? []) as any[]).filter((l) => !l.sleep && roots.some((r) => r.x0 <= l.x && l.x <= r.x1)).sort((a, b) => a.x - a.r - (b.x - b.r));
+    // (glow's thing, the lead's ruling 11-30: the line teaches 'in the light, THEY see you', so it is the first lit patch's ring edge OR
+    //  its watcher (a socketed ocelot on that patch's root floor before the edge), whichever comes first. A 'topup' ocelot is never the
+    //  watcher: the ask's top-up is no socket of the brick's, and it counts as a hurt like any other animal)
+    const litRoot = lit[0] && roots.find((r) => r.x0 <= lit[0].x && lit[0].x <= r.x1);
+    const edge = lit[0] ? lit[0].x - lit[0].r : NaN;
+    const watcher = litRoot && fills.filter((f) => f.role === 'enemy' && f.socket !== 'topup' && f.x >= litRoot.x0 - 300 && f.x < edge).sort((a, b) => a.x - b.x)[0];
     const thing: Record<string, number> = {
       '3-2.teach.hang': roots[0] ? at(roots[0].x0, roots[0].y) : NaN,
       '3-2.teach.still': xFloor ? at(xFloor.x, xFloor.y) : NaN,
-      '3-2.teach.glow': lit[0] ? at(lit[0].x - lit[0].r, lit[0].y) : NaN,
+      '3-2.teach.glow': watcher ? at(watcher.x, watcher.y) : lit[0] ? at(edge, lit[0].y) : NaN,
     };
     const hurts = [
       ...(st.platforms as any[]).filter((p) => p.pit === 'hurt').map((p) => at(p.x + p.width / 2, p.y)),

@@ -18,7 +18,10 @@ Head: t-kit-w3b **2baea3ed2** (pushed, ls-remote equal) = baf8b8c8a + 3-2's real
    open red w3Level.test.ts:261). Never by loosening the test.
 2. **The quiet line, traced as the lead asked (no data changed)**: the search's length repair (pipeline.ts:5202-5209, repairs kind
    'length' on every roll, box7/grow32.txt) calls growPlan (:5334); its works list (:5341, nodes reversed) gives the new slot to the
-   last working node, S (n14): w3-root-den laid twice; ocelot*3 fills only the first; the second (4,380 px) is empty on Normal. Lead to rule.
+   last working node, S (n14): w3-root-den laid twice; ocelot*3 fills only the first; the second (4,380 px) is empty on Normal. RULED
+   (the lead, 11-30): the ENGINE's, R-165.616, an engine box fixes it for every level; NO 3-2 data change; named in READY-32.md R1.
+   Glow's thing RULED (the lead, 11-30): the first lit patch OR its socketed watcher, whichever is first (w3Teach32 holds it; a 'topup' is
+   never the watcher). With it the 8/16 glow red stands: the hurt between is the top-up ocelot, not the watcher (box7/w3Teach32.txt).
 3. n8 'no hide laid' 16/16 (the fern hide, its test + plant): not started.
 4. Step 4 (merge t-eng-w3 with KIT-W3-SHARED-a's hash) waits on the lead's hash. READY-32.md not updated this box.
 
