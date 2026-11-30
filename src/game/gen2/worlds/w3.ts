@@ -725,6 +725,9 @@ export function kitLib31(): WorldKit {
   // (3-1's T is its own copy, w3StillDark31, with 3-1.teach.drop's socket: it takes the shared w3StillDark's place in THIS pool only, so
   //  3-2's pool keeps the shared brick and speaks no 3-1 line; R-165.623, the lead's ruling 11-29 7:39 PM ET on KIT-W3a box z: before it
   //  the copy sat in no pool and the drop line had no road to the screen; w3Teach31.test holds every W3_TEACH id socketed on every roll)
-  const sections = M.sections.map((t) => (t === w3StillDark ? w3StillDark31 : t));
+  // (and 3-1's own arrival, w3Arrive31 with 3-1.teach.still's socket, lays at the START (A) alone: the shared w3Ledge keeps the rests and
+  //  the goal in 3-1's pool (a 3-1 copy of it with no 'start', the same id, so R and E lay it as before) and serves every other stage
+  //  whole; the lead's ruling 11-29 on box aa, R-165.623)
+  const sections = M.sections.flatMap((t) => (t === w3StillDark ? [w3StillDark31] : t === w3Ledge ? [w3Arrive31, { ...w3Ledge, phases: w3Ledge.phases.filter((p) => p !== 'start') }] : [t]));
   return { ...k, manifest: { ...M, sections: [...sections, ...W3_31_GROUND, ...W3_31_PUFF, ...W3_31_SIG_CURTAIN, ...W3_31_SIG_POOL, ...W3_31_SIG_FUNGUS, ...W3_31_SIG_ROOTS, ...W3_31_SIG_SPRAY, ...W3_31_SIG_LIP, ...W3_31_SIG_LEDGE], graphs: { chunkSeconds: 60, list: [{ id: 'w3-31-arc', archetype: 'sprint', code: ARC_31 }], briefs: { [STAGE_31]: BRIEF_31 } } } };
 }

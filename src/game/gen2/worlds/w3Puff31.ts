@@ -47,7 +47,10 @@ export const w3PuffShelves31: SectionTemplate = {
   // (each puff on zones.ts SPORE's beat, 3-1's: 6.4 s, warn 1.0, active 2.2; its offset rolled per shelf, so the two glow out of step)
   zones: [{ kind: 'spore', on: 'b', span: PUFF_SPAN_31 }, { kind: 'spore', on: 'c', span: PUFF_SPAN_31 }],
   // (the flag on the first shelf, before the drops; the petal on the last shelf's clear far end, out of the cloud)
-  sockets: [...darkEnds('a', 'c', 'glow'), { id: 'flag', role: 'flag', on: 'a', t: 0.35 }, { id: 'petal', role: 'pickup', on: 'c', t: 0.88, dn: 34 }],
+  // (3-1.teach.puff, Dot's line before the puffs (3-1.md beat 6, 'First appearances': "beat 6: Dot's line before it"), on W's own brick at
+  //  its start, the teach on the beat it teaches (the lead's ruling 11-29 on KIT-W3a box aa, R-165.623): this brick is already 3-1's
+  //  alone (`own`, kitLib31's pool only), so no copy is needed; w3Teach31.test holds it laid and said on every roll)
+  sockets: [...darkEnds('a', 'c', 'glow'), { id: 'tip-puff', role: 'tip', on: 'a', t: 0.05, allow: ['3-1.teach.puff'] }, { id: 'flag', role: 'flag', on: 'a', t: 0.35 }, { id: 'petal', role: 'pickup', on: 'c', t: 0.88, dn: 34 }],
   mirrorable: false,
 };
 
