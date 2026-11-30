@@ -1,5 +1,42 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box aa, KIT-W3a-aa; written 8:15 PM Sun 11-29 ET by `date`, at the line)
+Heads: t-kit-w3a = this note's commit, after 2eba7e6cc (pushed, ls-remote = HEAD). TRY TREE t-kit-w3a-try 4a2307369 (pushed, ls-remote = HEAD).
+On t-kit-w3a (R-165.623, the lead's rulings 11-29): 015982f24 kitLib31 lays w3StillDark31 for the shared T (3-2 keeps the shared one);
+ w3Row31.test.ts teach pin -> 'w3-still-dark-3-1' BY RULING; new src/game/gen2/worlds/w3Teach31.test.ts (every W3_TEACH id on a laid tip
+ socket, said, TEACH; seeds 1-8 x both). 7d1288892 w3Arrive31 at A (the 3-1 pool's w3Ledge copy keeps rest+goal only, same id) + a puff
+ socket on w3-31-puff-shelves; 2eba7e6cc that puff socket taken back OFF (ruled: rule 6's 800 px; W gave 273-518). tsc 0 (boxaa/tsc3.txt),
+ generality 26/26 PASS. The real row refuses on t-kit-w3a until the engine lands: every count below is the TRY tree's.
+COUNTS (try tree, the same changes cherry-picked; files in boxaa/ on t-kit-w3a-try):
+ w3Teach31, drop only (45517266f): 'TEACH31 counts: 16 rolls x 3 lines, 32 misses' (drop 16/16; still, puff on no socket); PLANT shared
+ T back: '48 misses' (drop missing 16/16). All three laid (f681984a2): '16 rolls x 3 lines, 0 misses', # pass 2 # fail 0.
+ R1 on f681984a2: 'R1n COUNTS: 16 rolls on the real row: 16 clean, 0 refused on FLAGS ONLY, 0 refused on something else, 0 threw; 16/16
+ lay every asked beat'. NOTE: f681984a2 has the puff on W (since withdrawn); R1 with the puff on D's copies is NOT RUN.
+ probe/teachat.mts (tipReach, built platforms): A = w3-arrive-3-1 16/16; R, E the shared w3-ledge 16/16; still said 900-982 px before
+ T's rim 16/16. DROP per roll (dropc-try.txt): still said r565-584, drop r928-1023, gap 363-439; drop to the NEXT section's first rim
+ 1813-1977 (that section is w3-two-roots / w3-cap-down / w3-cap-steps / w3-drops by roll: NOT all soft drops; the lead rules which
+ drop is "T's first soft drop" and whether 'nothing that hurts between' holds). PUFF on W: 273-518 px (0/16 at 800).
+THE COMBINE'S GAP (step 2): try 215b8b6d6 + f2892276a, 'hurt: true' on w3-31-shaft-drops' level jump b->c + w3ShaftDrops31.test.ts:
+ # pass 2 # fail 0, 1 hurt hollow each (w3-thorn Normal, w3-moss Easy, seeds 1-2); PLANT '# pass 0 # fail 2'. w3ThornGaps31.test now
+ scoped to the brick's own storey (route leg i = section i: its x span held a hollow 2,800 px lower once the combine was hurt):
+ # pass 2 # fail 0; its PLANT # pass 0 # fail 2. Combine per roll, built: thorned gaps Normal 1 (8/8), Easy 0 thorns + 1 moss (8/8);
+ its 'shelves' read 5-8 by the storey scope (more than its 4 banks: the scope also takes pads/neighbours: NOT a clean shelf count).
+ Design 3-1.md:30 asks 2 of 7 thorned: brick NOT changed (ruled); the lead rules from these counts.
+NEXT, in order: 1. THE PUFF MOVE (ruled): 3-1's own copy of EVERY brick that can lay at D (beat 5, 'Dc1_', directly before W: by
+ dropc-try.txt's rolls the D node laid the shared tower bricks; list them per roll first), each with { role 'tip', allow
+ ['3-1.teach.puff'] } placed 800+ px of route (tipReach) before W's first rim, nothing that hurts between; swapped in kitLib31's list only.
+ Counts per roll; any roll under 800 -> per-roll numbers to the lead. 2. ONE R1 + w3Teach31 on the try tree (expect 0 misses). 3. Box
+ z's list: when (a) lands, merge BY HASH, bring the hurt commits (1e9307634, 215b8b6d6, f2892276a) onto t-kit-w3a, the D168 set.
+ 4. w3Sig31 (box s's), alone. NOT RUN this box: the D168 set (every w3 test file + playerText.test + text-readers) on any head; w3Puff31.
+POLISH CHECK: no stills: t-kit-w3a has no clean roll (rule 29); the try tree is scratch.
+LEARNED: (1) all three 3-1 teach lines sat on copies no pool read; a test over W3_TEACH on the built row found the other two in one run.
+ (2) In a DOWN tower a section's x span is not its place: scope by its route leg (leg i = section i), or another storey's piece counts.
+ (3) A socket on the beat it teaches can sit too late for rule 6 (W: 273-518 px): measure with tipReach before choosing the brick.
+PROPOSED RULE CHANGE (level.md): every world's teachTips id is held by a built-row test (socketed, said, TEACH, every roll), as w3Teach31.
+METHOD UPDATE: probe/teachat.mts reads A/R/E/T/W per roll and every 'said' point from tipReach; probe/hurtin.mts lists hollows with y.
+LESSONS APPLIED: D15 (each test with its plant, re-run after the scoping), D40 (the hurt commits on the try tree only), D151 (rolls
+ found by property), D153 (every claim with its counts line, NOT RUN named), D168 (named NOT RUN), level.md 6, 22, 23, 27, 29.
+
 ## EXACT NEXT STEP (box z, KIT-W3a-z; written 7:49 PM Sun 11-29 ET by `date`, at the line)
 Head: t-kit-w3a = the commit after 5e14db124 (this note; pushed, ls-remote = HEAD). 250225909 = the merge of t-eng-w3 7004f61b9 BY HASH
 (R-165.609 the soft dip, LANDED; auto-merged, no conflict). tsc exit 0 (boxz/tsc.txt); generalitycheck '26 literals, 26 known' PASS.
