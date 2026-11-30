@@ -1425,6 +1425,8 @@ export class FirstTimerRun {
   /** this frame he holds still on a roof root (rootPlan's wait, the hold before its end): his thumb comes off armed once, as at the
    *  dark's stop (thumbify; re-armed every frame, KID's and ADULT's late lift-off never let go and he crept on into the light) */
   private rootHeld = false;
+  /** this frame he lets go of the steer in the air off a walk-off, short of a thorn bed's lip (carryToLip): his late lift-off arms once */
+  private airLet = false;
   private readonly glowGaveUp = new Set<DarkRim>();
   /** each stop waited out unlit: the rim and the time (FTRun.dark.gaveUp) */
   readonly glowGiveUps: string[] = [];
@@ -1944,6 +1946,70 @@ export class FirstTimerRun {
     }
     return false;
   }
+
+  /** in the air off a walk-off, steering the way on (`dir`): does his carry bring him down on a hurt piece (Platform.pit 'hurt', a
+   *  thorn bed), or on wood within his edge aim of its lip with a hurt piece past that lip? Then the spot to come down at instead: on that
+   *  wood, his edge aim and 30 px short of the lip, never behind where he left the ground; null when no steer of his can get him onto
+   *  wood that does not hurt (his full push back, PHYS.airAcc + PHYS.airTurn). A person pulls the stick back there, lands on the bank and
+   *  jumps the bed from it (the game's controls keep his speed when the thumb lets go: only Down or a steer back brakes him, physics.ts
+   *  airStep). Off 3-1's turn vine catch #73 291-471 he walked off at vx 268, dropped 178 px onto bank #17 359-581 at 577, 4 px from its
+   *  lip, and ran on into the s5 thorn bed #20 (expert seed 1, child seed 17; ENG-BOTS31-c's late trace, ENG-BOTS31-d). Read once at the
+   *  walk-off's first look and kept for the fall: read again as he slowed, the carry came out short and he steered on again. Nothing
+   *  under the lip is no thorn bed (ENG-BOTS31-c's own red: the wall band, a turn vine's shaft) */
+  private carryToLip(dir: -1 | 0 | 1): { x: number; y: number } | null {
+    const p = this.sim.p;
+    const from = this.airFrom?.t ?? -1;
+    if (from >= 0 && this.carryLet?.t === from) return this.carryLet.at;
+    if (from >= 0) this.carryLet = { t: from, at: null };
+    if (dir === 0 || p.vy < 0 || dir * p.vx <= 0) return null;
+    const vx = Math.abs(p.vx);
+    const hurts = (q: Platform | null) => (q as { pit?: string } | null)?.pit === 'hurt';
+    const fallT = (h: number) => (-p.vy + Math.sqrt(p.vy * p.vy + 2 * PHYS.gravDown * Math.max(0, h))) / PHYS.gravDown;
+    // (the wood he comes down on, the steer held on toward his run speed: the highest top under his feet whose span holds his x then)
+    let land: { q: Platform; x: number } | null = null;
+    for (const q of this.sim.platforms) {
+      if (q.broken || q.y < p.y + 2) continue;
+      const T = fallT(q.y - p.y);
+      const x = p.x + dir * Math.min(PHYS.maxRun * T, vx * T + 0.5 * PHYS.airAcc * T * T);
+      if (x >= q.x && x <= q.x + q.width && (!land || q.y < land.q.y)) land = { q, x };
+    }
+    if (!land) return null;
+    // (the wood that does not hurt under his fall: the one he lands on, or, when that is a bed, the highest wood under his path short of it)
+    let bank: Platform | null = hurts(land.q) ? null : land.q;
+    const back = (T: number) => vx * T - 0.5 * (PHYS.airAcc + PHYS.airTurn) * T * T;
+    if (!bank) for (const q of this.sim.platforms) {
+      if (q.broken || hurts(q) || q.y < p.y + 2 || q.y >= land.q.y) continue;
+      const T = fallT(q.y - p.y);
+      const near = p.x + dir * back(T), far = p.x + dir * Math.min(PHYS.maxRun * T, vx * T + 0.5 * PHYS.airAcc * T * T);
+      if (Math.max(near, far) >= q.x && Math.min(near, far) <= q.x + q.width && (!bank || q.y < bank.y)) bank = q;
+    }
+    if (!bank) return null;
+    // (its lip toward the way on, flush wood counted on; past it, the first wood under)
+    let lip = dir > 0 ? bank.x + bank.width : bank.x;
+    for (let more = true; more; ) {
+      more = false;
+      for (const q of this.sim.platforms) if (!q.broken && Math.abs(q.y - bank.y) <= 2 && (dir > 0 ? q.x <= lip + 2 && q.x + q.width > lip : q.x + q.width >= lip - 2 && q.x < lip)) { lip = dir > 0 ? q.x + q.width : q.x; more = true; }
+    }
+    let under: Platform | null = null;
+    for (const q of this.sim.platforms) if (!q.broken && q.y > bank.y + 4 && lip + dir * 8 >= q.x && lip + dir * 8 <= q.x + q.width && (!under || q.y < under.y)) under = q;
+    if (!hurts(under) || (bank === land.q && dir * (lip - land.x) >= this.who.edgeAim)) return null;
+    // (the spot: his edge aim and 30 px short of the lip, on the bank, never behind his take-off, and within his push back's reach)
+    const T = fallT(bank.y - p.y);
+    let x = lip - dir * (this.who.edgeAim + 30);
+    if (dir * (x - (this.airFrom?.x ?? p.x)) < 0) x = this.airFrom?.x ?? p.x;
+    x = dir > 0 ? Math.max(x, p.x + back(T), bank.x + 8) : Math.min(x, p.x - back(T), bank.x + bank.width - 8);
+    if (dir * (lip - x) < 8) return null;
+    if (from >= 0) this.carryLet = { t: from, at: { x, y: bank.y } };
+    this.carrySet = true;
+    this.carryHop = true;
+    return { x, y: bank.y };
+  }
+  /** the walk-off (airFrom.t) carryToLip read, and the spot it chose (null: none) */
+  private carryLet: { t: number; at: { x: number; y: number } | null } | null = null;
+  /** carryToLip chose a spot for this fall: on landing, the just-landed beat is still */
+  private carrySet = false;
+  /** and his next jump, the one over the bed, is held as one that needs it (startJump's `needs`) */
+  private carryHop = false;
 
   /** the run of wood downEndOf last read him on (lo-hi at his feet), for downEnd's look under its ends */
   private downRun: { lo: number; hi: number } | null = null;
@@ -3029,7 +3095,12 @@ export class FirstTimerRun {
         return this.startJump(d, this.jumpFor(this.ground, d, here), true);
       }
       // in the air off a ledge he walked off: steer the way on; grab a trunk if he touches one on the way up
-      const out = this.overSmall(fdir) ? {} : side(fdir);
+      // (and he lets go when his carry brings him down at a run at the lip of a thorn bed: carryToLip)
+      // (or his carry brings him down at a run at the lip of a thorn bed: he steers to come down short of it, carryToLip)
+      const short = this.carryToLip(fdir);
+      const out = short ? this.steerToLand(short.x, short.y) : this.overSmall(fdir) ? {} : side(fdir);
+      // (where he means to coast, his late lift-off is armed once, as at the dark's stop: KID's and ADULT's re-arming never let go)
+      if (short && !out.left && !out.right) this.airLet = true;
       if (e.nearTreeVine && up) out.up = true;
       if (this.learned.has('glide') && e.skills?.has('glide') && p.vy > 150) out.jump = true;
       return out;
@@ -3159,6 +3230,10 @@ export class FirstTimerRun {
     // (a bonk's press comes from a stand: he holds still through his thumb's lag, never walks on into a running hop, snapperPlan)
     if (this.pending) return this.pending.still ? {} : side(this.pending.dir);
     // (just landed: the thumb comes back down before the next flick)
+    // (after a fall he steered to come down short of a thorn bed's lip, carryToLip, the thumb comes back down still: steering on blind
+    //  he ran from the spot into the bed, child Normal on the toy, ENG-BOTS31-d; the edge's own plan then takes him over it)
+    if (this.carrySet && t - this.lastLand >= 0.1) this.carrySet = false;
+    if (this.carrySet && t - this.lastLand < 0.1) return {};
     if (t - this.lastLand < 0.1) {
       // (landed on a small pad or ledge: he stops on it a beat, then flicks on from where he stands if its edge is close)
       const here = this.floorAt(p.x, p.y, 6);
@@ -4806,7 +4881,7 @@ export class FirstTimerRun {
     // (R-165.59: lastSteer is not moved on while the late lift-off runs, so for KID and ADULT this re-arms every frame and the steer is
     // never let go once held; a tier bot arms it once per let-go, as the thumb does. At the dark's stop (glowWait) every bot arms it once:
     // he means to stand, and the KID's re-arming never let him, so he walked off every dark rim)
-    if (steer === 0 && this.lastSteer !== 0 && !want.press && !((who.holdQ || this.glowStop || this.rootHeld) && this.releaseArmed)) {
+    if (steer === 0 && this.lastSteer !== 0 && !want.press && !((who.holdQ || this.glowStop || this.rootHeld || this.airLet) && this.releaseArmed)) {
       const [lo, hi] = who.releaseMax;
       this.releaseLeft = Math.max(lo, Math.min(hi, Math.round(Math.exp(gauss(this.r, who.release)))));
       this.releaseArmed = true;
@@ -4831,6 +4906,7 @@ export class FirstTimerRun {
     this.rollHeld = false;
     this.steady = false;
     this.rootHeld = false;
+    this.airLet = false;
     const intended = this.intend();
     const want = this.rollHeld || this.steady || this.runnerAhead() ? intended : this.rhythm(intended);
     const out = this.figTap ? this.tapped(want) : this.thumbify(want);
@@ -4853,7 +4929,11 @@ export class FirstTimerRun {
     const toX = this.climbToX;
     this.climbJump = false;
     this.climbToX = null;
-    const needs = who.readHold !== undefined && (overhead || dir !== 0 && (this.faceAhead(dir, 60) !== null || !this.floorAt(p.x + dir * ((this.edge?.aim ?? 0) + 100), p.y, 40)));
+    // (and the jump over the thorn bed from the spot carryToLip brought him down on: its look past the bed's far bank read 'floor' and
+    //  drew a tap's hold, short into the bed, child and middle Easy on the toy, ENG-BOTS31-d)
+    const carried = this.carryHop;
+    this.carryHop = false;
+    const needs = who.readHold !== undefined && (overhead || carried || dir !== 0 && (this.faceAhead(dir, 60) !== null || !this.floorAt(p.x + dir * ((this.edge?.aim ?? 0) + 100), p.y, 40)));
     let hold = flickHold(this.r, who, who.retryHold && this.mem.fails(p.x, p.y) > 0 ? who.retryHold : needs ? (who.readHold ?? 0) : 0);
     let d2 = -1;
     if (who.dbl2Q) {

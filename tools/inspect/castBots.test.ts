@@ -554,3 +554,32 @@ test('a way down: a turn vine at his ledge\'s end by the wall, nothing under the
   }
   assert.deepEqual(miss, []);
 });
+
+// (ENG-BOTS31-d, the walk-off carry: ENG-BOTS31-c's late frame trace, expert seed 1 on 3-1 t 141.5-142.5. Off the turn vine's catch
+// shelf #73 291-471 he walks off its right end at full run (vx 268), drops 178 px, lands on bank #17 359-581 at x 577, 4 px from its lip,
+// still at a run, and runs on into the s5 thorn bed #20 581-677. A person lets go of the stick in the air when the carry would take him to
+// the lip over the thorns, lands on the bank and jumps the bed from it. The shapes are seed 1's s5 (y 2602 -> 500), the catch shelf as
+// the lay's; he comes down the turn vine (379, 2251-2424 -> 149-322) onto it from the storey above, as on the lay: started on the catch
+// itself, the walk-off came inside the bots' first look (FirstTimer.look, 1.2 s for KID and the child), which the real lay never gives)
+test('a way down: walking off a shelf at a run over a bank with a thorn bed past its lip, he lets go in the air and lands short of the bed', async () => {
+  const miss: string[] = [];
+  const bed = (id: number, x: number, y: number, width: number): Platform => ({ id, x, y, width, height: 90, type: 'solid', pit: 'hurt' } as Platform);
+  for (const who of await ALL()) for (let k = 1; k <= 3; k++) {
+    let hurt = false, down = false, last = '';
+    const run = downArena({
+      who, k, at: { x: 200, y: 149 }, cap: 24,
+      platforms: [thin(9012, 60, 149, 299), thin(9011, 291, 322, 180), thin(9001, 359, 500, 222), bed(9002, 581, 664, 96), thin(9003, 677, 500, 204), bed(9004, 881, 670, 97),
+        thin(9005, 978, 500, 198), thin(9006, 1176, 500, 104), thin(9007, 709, 376, 222), thin(9008, 931, 376, 180), thin(9009, 0, 1017, 1600),
+        { id: 9010, x: 1280, y: -400, width: 120, height: 1500, type: 'solid' } as Platform],
+      vines: [{ x: 379, topY: 149, bottomY: 322 }, { x: 1202, topY: 500, bottomY: 1017 }],
+      route: [...Array.from({ length: 4 }, (_, i) => ({ x: 200 + i * 40, y: 149 })), ...Array.from({ length: 4 }, (_, i) => ({ x: 379, y: 189 + i * 40 })),
+        ...Array.from({ length: 3 }, (_, i) => ({ x: 390 + i * 40, y: 322 })), ...Array.from({ length: 3 }, (_, i) => ({ x: 490 + i * 40, y: 500 })),
+        ...Array.from({ length: 5 }, (_, i) => ({ x: 710 + i * 40, y: 500 })), ...Array.from({ length: 6 }, (_, i) => ({ x: 990 + i * 40, y: 500 })),
+        ...Array.from({ length: 13 }, (_, i) => ({ x: 1202, y: 540 + i * 40 })), ...Array.from({ length: 4 }, (_, i) => ({ x: 1240 + i * 40, y: 1017 }))],
+      seen: (sim) => { last = `${Math.round(sim.p.x)},${Math.round(sim.p.y)}`; if (sim.standingOn === 9002 || sim.standingOn === 9004) hurt = true; if (sim.p.grounded && sim.standingOn === 9009) down = true; },
+    }) as unknown as { harms: Array<{ kind: string }> };
+    const lives = run.harms.filter((h) => h.kind === 'life').length;
+    if (hurt || lives || !down) miss.push(`${who.name}${who.setting === 'easy' ? ' easy' : ''} thumb ${k}: ${lives ? `${lives} lives` : ''}${hurt ? ' on a thorn bed' : ''}${down ? '' : ` never reached the vine's storey (at ${last} at the end)`}`);
+  }
+  assert.deepEqual(miss, []);
+});
