@@ -18,26 +18,42 @@ im = Image.open(tmp).convert('RGBA'); os.remove(tmp)
 a = np.asarray(im)[:, :, 3] / 255.0
 solid = a >= 0.6
 # the footing at the take's own size: the cap's top line and the columns whose top lies within TOPTOL world px of it
-def footing(solid, upx):
-    tops = np.array([np.argmax(solid[:, c]) if solid[:, c].any() else 10**6 for c in range(solid.shape[1])])
-    r = int(np.argmax(solid[: solid.shape[0] // 2].sum(axis=1))); span = np.where(solid[r])[0]; c0, c1 = span.min(), span.max()
+def footing(px, upx):
+    # the cap's top line is its dark ink outline under the painted halo (the halo is near-opaque cyan right down to the line, so
+    # alpha cannot find it): per column the first row that is opaque (alpha > 0.85) and dark (luminance < 170), median-smoothed
+    al = px[:, :, 3] / 255.0; lum = px[:, :, 0] * 0.3 + px[:, :, 1] * 0.59 + px[:, :, 2] * 0.11
+    ink = (al > 0.85) & (lum < 170); solid = al >= 0.6
+    tops = np.array([np.argmax(ink[:, c]) if ink[:, c].any() else 10**6 for c in range(ink.shape[1])], dtype=float)
+    tops = np.array([np.median(tops[max(0, c - 3): c + 4]) for c in range(len(tops))])
+    r = int(np.argmax(solid[: solid.shape[0] // 2].sum(axis=1))); span = np.where(solid[r])[0]
+    if len(span) < 2: return 0, 0, 1
+    c0, c1 = span.min(), span.max()
     wy = int(np.median(tops[c0 + (c1 - c0) // 5: c1 - (c1 - c0) // 5]))
     tol = max(2, TOPTOL * upx)
     on = np.where(np.abs(tops - wy) <= tol)[0]; on = on[(on >= c0) & (on <= c1)]
+    if len(on) < 2: return wy, int(c0), int(c0) + 1
     return wy, int(on.min()), int(on.max())
 # TOPTOL is in WORLD px (his feet may hang at most that far over the dome's shoulder at the footing's ends); the take's px a unit is
 # not known until the footing is, so two passes
-wy, x0, x1 = footing(solid, 1.0)
+P0 = np.asarray(im).astype(np.float32)
+wy, x0, x1 = footing(P0, 1.0)
 for _ in range(3):
-    upx = (x1 - x0) / units; wy, x0, x1 = footing(solid, upx)
+    upx = (x1 - x0) / units; wy, x0, x1 = footing(P0, upx)
 # scale so the footing is <units> world px (the brick's shelf width it stands in for, 1:1) at CPU cut px a unit
 k = units * CPU / (x1 - x0)
-im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
-H = round(MAXH * CPU)
-top = max(0, int(np.argmax((np.asarray(im)[:, :, 3] > 8).any(axis=1))))
-im = im.crop((0, top, im.width, min(top + H, im.height)))
-px = np.asarray(im).astype(np.float32)
-wy, x0, x1 = footing(px[:, :, 3] / 255.0 >= 0.6, CPU)
+src = im
+for _ in range(4):   # rescale until the footing measured on the CUT is the brick's width within 2%
+    im = src.resize((round(src.width * k), round(src.height * k)), Image.LANCZOS)
+    H = round(MAXH * CPU)
+    top = max(0, int(np.argmax((np.asarray(im)[:, :, 3] > 8).any(axis=1))))
+    im = im.crop((0, top, im.width, min(top + H, im.height)))
+    px = np.asarray(im).astype(np.float32)
+    wy, x0, x1 = footing(px, CPU)
+    got = (x1 - x0) / CPU
+    if abs(got - units) <= 0.02 * units: break
+    k *= min(1.5, units / got)
+print('footing', f'{got:.1f}', 'of', units, 'OK' if abs(got - units) <= 0.02 * units else 'FAIL (a dome: no flat top this wide)')
+if abs(got - units) > 0.02 * units: sys.exit(1)
 # fade the stalk's lower part: below the cap's underside, alpha ramps to 0 over the bottom FADE of the box
 y_f0 = round(im.height * (1 - FADE))
 ramp = np.ones(im.height, np.float32); ramp[y_f0:] = np.linspace(1, 0, im.height - y_f0) ** 1.4
