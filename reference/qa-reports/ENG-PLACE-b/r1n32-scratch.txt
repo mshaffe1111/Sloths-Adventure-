@@ -1,0 +1,55 @@
+R1n: the REAL row, DRAFT_TABLE '3-2' kit 'w3-32' travel 'undefined'; its graphs: w3-32-arc=A Tr1< Pg1> Pr1<:#dark Pc1> Xr1&<:#dark:&ocelot*1 R Pf1< Wm1&>:#dark:&ocelot*1 R Pg1&<:&ocelot*1 Cr1&>:#dark:&ocelot*2 R Sr1&<:#dark:&ocelot*3 E
+R1n normal 1: REFUSED(other) beats 15/15 codeErrors 0 flags 0 other 1
+    laid=A Tr1< Pg1> Pr1< Pc1> Xr1< R Pf1< Wc1> R Pg1^< Cr1> R Sr1< E
+    the quiet line: 9 s with nothing to do at x 1354, over 4 s (the goal run-out excluded)
+R1n easy 1: REFUSED(other) beats 15/15 codeErrors 0 flags 0 other 1
+    laid=A Tr1< Pg1> Pr1< Pc1> Xr1< R Pf1< Wc1> R Pg1^< Cr1> R Sr1< E
+    the quiet line: 9 s with nothing to do at x 1354, over 4 s (the goal run-out excluded)
+R1n normal 2: REFUSED(other) beats 15/15 codeErrors 0 flags 0 other 1
+    laid=A Tr1< Pg1> Pr1_< Pc1^> Xr1_< R Pf1_< Wc1> R Pg1^< Cr1_> R Sr1< E
+    the quiet line: 8.8 s with nothing to do at x 1353, over 4 s (the goal run-out excluded)
+R1n easy 2: REFUSED(other) beats 15/15 codeErrors 0 flags 0 other 1
+    laid=A Tr1< Pg1> Pr1_< Pc1^> Xr1_< R Pf1_< Wc1> R Pg1^< Cr1_> R Sr1< E
+    the quiet line: 8.8 s with nothing to do at x 1353, over 4 s (the goal run-out excluded)
+R1n normal 3: REFUSED(other) beats 15/15 codeErrors 0 flags 0 other 1
+    laid=A Tr1< Pg1_> Pr1^< Pc1_> Xr1^< R Pf1< Wc1> R Pg1^< Cr1> R Sr1< E
+    the quiet line: 8.7 s with nothing to do at x 4953, over 4 s (the goal run-out excluded)
+R1n easy 3: REFUSED(other) beats 15/15 codeErrors 0 flags 0 other 1
+    laid=A Tr1< Pg1_> Pr1^< Pc1_> Xr1^< R Pf1< Wc1> R Pg1^< Cr1> R Sr1< E
+    the quiet line: 8.7 s with nothing to do at x 4953, over 4 s (the goal run-out excluded)
+R1n normal 4: REFUSED(other) beats 15/15 codeErrors 0 flags 0 other 1
+    laid=A Tr1< Pg1> Pr1_< Pc1> Xr1< R Pf1^< Wc1> R Pg1_< Cr1^> R Sr1< E
+    the quiet line: 8.7 s with nothing to do at x 1341, over 4 s (the goal run-out excluded)
+R1n easy 4: REFUSED(other) beats 15/15 codeErrors 0 flags 0 other 1
+    laid=A Tr1< Pg1> Pr1_< Pc1> Xr1< R Pf1^< Wc1> R Pg1_< Cr1^> R Sr1< E
+    the quiet line: 8.7 s with nothing to do at x 1341, over 4 s (the goal run-out excluded)
+R1n normal 5: REFUSED(other) beats 15/15 codeErrors 0 flags 0 other 1
+    laid=A Tr1< Pg1> Pr1^< Pc1^> Xr1< R Pf1< Wc1_> R Pg1^< Cr1> R Sr1< E
+    the quiet line: 8.7 s with nothing to do at x 1353, over 4 s (the goal run-out excluded)
+R1n easy 5: REFUSED(other) beats 15/15 codeErrors 0 flags 0 other 1
+    laid=A Tr1< Pg1> Pr1^< Pc1^> Xr1< R Pf1< Wc1_> R Pg1^< Cr1> R Sr1< E
+    the quiet line: 8.7 s with nothing to do at x 1353, over 4 s (the goal run-out excluded)
+R1n normal 6: REFUSED(other) beats 15/15 codeErrors 0 flags 0 other 1
+    laid=A Tr1< Pg1> Pr1< Pc1> Xr1< R Pf1^< Wc1> R Pg1< Cr1> R Sr1< E
+    the quiet line: 8.6 s with nothing to do at x 1336, over 4 s (the goal run-out excluded)
+R1n easy 6: REFUSED(other) beats 15/15 codeErrors 0 flags 0 other 1
+    laid=A Tr1< Pg1> Pr1< Pc1> Xr1< R Pf1^< Wc1> R Pg1< Cr1> R Sr1< E
+    the quiet line: 8.6 s with nothing to do at x 1336, over 4 s (the goal run-out excluded)
+R1n normal 7: REFUSED(other) beats 15/15 codeErrors 0 flags 0 other 1
+    laid=A Tr1< Pg1^> Pr1^< Pc1> Xr1< R Pf1^< Wc1_> R Pg1< Cr1> R Sr1< E
+    the quiet line: 8.8 s with nothing to do at x 1322, over 4 s (the goal run-out excluded)
+R1n easy 7: REFUSED(other) beats 15/15 codeErrors 0 flags 0 other 1
+    laid=A Tr1< Pg1^> Pr1^< Pc1> Xr1< R Pf1^< Wc1_> R Pg1< Cr1> R Sr1< E
+    the quiet line: 8.8 s with nothing to do at x 1322, over 4 s (the goal run-out excluded)
+R1n normal 8: REFUSED(other) beats 15/15 codeErrors 0 flags 0 other 1
+    laid=A Tr1< Pg1^> Pr1< Pc1_> Xr1^< R Pf1< Wc1^> R Pg1< Cr1^> R Sr1< E
+    the quiet line: 8.5 s with nothing to do at x 18879, over 4 s (the goal run-out excluded)
+R1n easy 8: REFUSED(other) beats 15/15 codeErrors 0 flags 0 other 1
+    laid=A Tr1< Pg1^> Pr1< Pc1_> Xr1^< R Pf1< Wc1^> R Pg1< Cr1^> R Sr1< E
+    the quiet line: 8.5 s with nothing to do at x 18879, over 4 s (the goal run-out excluded)
+R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS ONLY, 16 refused on something else, 0 threw; 16/16 lay every asked beat
+R1n FAMILIES (rolls of 16 carrying each):
+  14/16 the quiet line: #.# s with nothing to do at x #, over # s (the goal run-out excluded)
+  2/16 the quiet line: # s with nothing to do at x #, over # s (the goal run-out excluded)
+  other-kind x16: the quiet line: # s with nothing to do at x #, over # s (the goal run-out excluded)
+EXIT 0

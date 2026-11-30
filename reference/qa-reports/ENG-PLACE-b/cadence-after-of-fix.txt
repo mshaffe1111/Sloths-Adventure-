@@ -1,0 +1,4 @@
+not ok 1 - the cadence: a hard node climbs, then its last section cools
+  error: 'last section 3.45, the one before it 3.42'
+# pass 0
+# fail 1

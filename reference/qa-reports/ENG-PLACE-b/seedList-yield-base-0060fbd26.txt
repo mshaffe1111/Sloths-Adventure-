@@ -1,0 +1,89 @@
+TAP version 13
+# Subtest: the checker names a short list, a repeat, and a seed that fails its build
+ok 1 - the checker names a short list, a repeat, and a seed that fails its build
+  ---
+  duration_ms: 9133.366608
+  type: 'test'
+  ...
+# Subtest: 1-1's list: at least SEED_LIST_MIN distinct seeds; 12 of them, spread through it, build cleanly on both settings
+ok 2 - 1-1's list: at least SEED_LIST_MIN distinct seeds; 12 of them, spread through it, build cleanly on both settings
+  ---
+  duration_ms: 5503.413367
+  type: 'test'
+  ...
+# Subtest: a play's draw always lands on the list, any number
+ok 3 - a play's draw always lands on the list, any number
+  ---
+  duration_ms: 0.288176
+  type: 'test'
+  ...
+# Subtest: a listed seed's replay is its full search's stage; a tampered plan is named stale; Play's build is clean
+ok 4 - a listed seed's replay is its full search's stage; a tampered plan is named stale; Play's build is clean
+  ---
+  duration_ms: 6215.194394
+  type: 'test'
+  ...
+# Subtest: unfilled: every slot filled at once, each section at most its cap (the matching the deal and the lay ask)
+ok 5 - unfilled: every slot filled at once, each section at most its cap (the matching the deal and the lay ask)
+  ---
+  duration_ms: 2.249434
+  type: 'test'
+  ...
+# Subtest: the deal: a node is not dealt a type no section of its job has (was 38 fresh graphs in 200: a combine dealt bounce or climb)
+ok 6 - the deal: a node is not dealt a type no section of its job has (was 38 fresh graphs in 200: a combine dealt bounce or climb)
+  ---
+  duration_ms: 286.643818
+  type: 'test'
+  ...
+# Subtest: the deal stays the deal: a re-typed graph keeps the caps, the neighbours and the windows (its node code is clean when laid clean)
+ok 7 - the deal stays the deal: a re-typed graph keeps the caps, the neighbours and the windows (its node code is clean when laid clean)
+  ---
+  duration_ms: 31813.184754
+  type: 'test'
+  ...
+# Subtest: the yield floor: of 30 fresh 1-1 seeds at least 12 lay cleanly on BOTH settings (was 0 or 1; the probe measures 200)
+ok 8 - the yield floor: of 30 fresh 1-1 seeds at least 12 lay cleanly on BOTH settings (was 0 or 1; the probe measures 200)
+  ---
+  duration_ms: 0.392209
+  type: 'test'
+  ...
+# Subtest: a roll the search returns clean carries no after-rule; one it returns refused says so on that setting (rollUnmet is rollErrors, placed)
+ok 9 - a roll the search returns clean carries no after-rule; one it returns refused says so on that setting (rollUnmet is rollErrors, placed)
+  ---
+  duration_ms: 858.643238
+  type: 'test'
+  ...
+# Subtest: a clean roll that came through a repair or a re-roll replays from its packed plan to the same stage, on both settings
+ok 10 - a clean roll that came through a repair or a re-roll replays from its packed plan to the same stage, on both settings
+  ---
+  duration_ms: 2009.933121
+  type: 'test'
+  ...
+# Subtest: pacing the climb changes only what the plan keeps: a paced lay laid again from its plan, unpaced, is the same stage
+ok 11 - pacing the climb changes only what the plan keeps: a paced lay laid again from its plan, unpaced, is the same stage
+  ---
+  duration_ms: 441.147659
+  type: 'test'
+  ...
+# Subtest: lift: a slot asked to climb takes a section that climbs at least that much (V19b's repair)
+ok 12 - lift: a slot asked to climb takes a section that climbs at least that much (V19b's repair)
+  ---
+  duration_ms: 459.742606
+  type: 'test'
+  ...
+# Subtest: a node's record keeps its fields in the order the stage lock fingerprinted: the count after the type
+ok 13 - a node's record keeps its fields in the order the stage lock fingerprinted: the count after the type
+  ---
+  duration_ms: 5.796001
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 37944.926064
+EXIT 0

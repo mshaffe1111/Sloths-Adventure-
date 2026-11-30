@@ -1,0 +1,5 @@
+# Subtest: the cadence: a hard node climbs, then its last section cools
+not ok 1 - the cadence: a hard node climbs, then its last section cools
+  error: 'last section 3.45, the one before it 3.23'
+# pass 0
+# fail 1

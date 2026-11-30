@@ -1,0 +1,6 @@
+ok 1 - on Easy every asked node whose animal Normal stands on its socket stands it on that socket too (the 60% cut passes asked animals by)
+ok 2 - a grow goes to the working node furthest under its share, never the signature at the end
+ok 3 - growing again and again spreads by share and never lays the signature twice
+ok 4 - a graph whose only working node is its signature still grows (no other node to take it)
+# pass 4
+# fail 0

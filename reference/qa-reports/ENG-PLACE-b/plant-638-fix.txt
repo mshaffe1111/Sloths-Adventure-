@@ -1,0 +1,4 @@
+ok 1 - a top-up never stands on a section's entry or exit bank while the section has a middle floor
+ok 2 - a top-up never stands from a teach line to what it teaches (800 px on, or to the first socketed animal, capped at 2400)
+# pass 2
+# fail 0

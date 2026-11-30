@@ -24,6 +24,20 @@ const rolls = () => (cache ??= new Map(FRESH.map((seed) => [seed, {
   e: buildGen2Stage({ config: cfg, kit: w1World(), seed, difficulty: 'easy' }),
 }])));
 
+/** how far past the fresh seeds the refused case is looked for */
+const WIDER = 1000;
+/** the fresh rolls, then the first roll past them that the search refuses (on either setting), when none of the 30 is: the refused case
+ *  is found by its property, never pinned by a seed (D151; R-165.616's grow fix, ENG-PLACE-b, left all 30 clean) */
+function* withRefused(): Generator<[number, { n: Gen2Stage; e: Gen2Stage }]> {
+  let seen = false;
+  for (const [seed, r] of rolls()) { seen ||= !!(r.n.gen2.errors?.length || r.e.gen2.errors?.length); yield [seed, r]; }
+  for (let seed = FRESH[FRESH.length - 1] + 1; !seen && seed <= FRESH[FRESH.length - 1] + WIDER; seed++) {
+    const r = { n: buildGen2Stage({ config: cfg, kit: w1World(), seed, difficulty: 'normal' }), e: buildGen2Stage({ config: cfg, kit: w1World(), seed, difficulty: 'easy' }) };
+    seen = !!(r.n.gen2.errors?.length || r.e.gen2.errors?.length);
+    if (seen) yield [seed, r];
+  }
+}
+
 test('unfilled: every slot filled at once, each section at most its cap (the matching the deal and the lay ask)', () => {
   const one = () => 1;
   assert.equal(unfilled([['a'], ['a', 'b']], one), 0, 'the second slot moves to b so the first keeps a');
@@ -66,7 +80,7 @@ test('the yield floor: of 30 fresh 1-1 seeds at least 12 lay cleanly on BOTH set
 
 test('a roll the search returns clean carries no after-rule; one it returns refused says so on that setting (rollUnmet is rollErrors, placed)', () => {
   let refused = 0;
-  for (const [seed, r] of rolls()) for (const [st, difficulty] of [[r.n, 'normal'], [r.e, 'easy']] as const) {
+  for (const [seed, r] of withRefused()) for (const [st, difficulty] of [[r.n, 'normal'], [r.e, 'easy']] as const) {
     const unmet = rollUnmet(st, { config: cfg, kit: kit11(), seed, difficulty });
     if (!st.gen2.errors?.length) { assert.deepEqual(unmet, [], `seed ${seed} ${difficulty}: clean, yet an after-rule refuses it`); continue; }
     refused++;
@@ -79,7 +93,7 @@ test('a roll the search returns clean carries no after-rule; one it returns refu
     // places are Normal's build's to name)
     for (const u of unmet) if (new RegExp(`^verdict (floor\\.unmarked|drop\\.untyped) \\(${difficulty}\\)`).test(u.line)) assert.notEqual(u.slot, undefined, `seed ${seed}: ${u.line} names no slot`);
   }
-  assert.ok(refused > 0, 'no refused roll among the 30: the planted case is gone (take a wider range)');
+  assert.ok(refused > 0, `no refused roll among the 30 nor the next ${WIDER} seeds: the planted case is gone (take a wider range)`);
 });
 
 test('a clean roll that came through a repair or a re-roll replays from its packed plan to the same stage, on both settings', () => {

@@ -2845,7 +2845,9 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
     let taken = 0;
     while (opt.plan ? opt.plan[slot]?.node === n.id : n.count !== undefined ? taken < n.count : first || secs < want) {
       first = false;
-      inNode = { k: taken++, of: n.count ?? 0 };
+      // (following a plan, the node's slots in THAT plan: a grown node holds one more than its count, and its fresh slot (growPlan puts it
+      // before the node's last) ramps as a peak, never as the cool-down; graph.test's cadence, ENG-PLACE-b)
+      inNode = { k: taken++, of: opt.plan ? opt.plan.filter((p) => p.node === n.id).length : n.count ?? 0 };
       const i = slot++;
       const fixed = opt.open?.has(i) ? undefined : opt.plan?.[i];
       const tpl = fixed ? byId.get(fixed.template)! : choose(n, i);
@@ -5403,7 +5405,9 @@ export function growPlan(plan: readonly PlanSlot[], graph: MissionGraph, byId?: 
     for (const work of order) {
       // (before the node's LAST slot, the lead's ruling (ENG-PLACE-b, graph.test's cadence): a node's last section is its cool-down, so
       // it stays last and only the new peak slot is chosen fresh)
-      const at = plan.reduce((k, p, i) => (p.node === work.id ? i : k), -1);
+      // (a node of ONE slot keeps it first, then the new one: a teach node opens on its teach, graph.test.ts:90)
+      const last = plan.reduce((k, p, i) => (p.node === work.id ? i : k), -1);
+      const at = slots(work) >= 2 ? last : last + 1;
       const grown = { plan: [...plan.slice(0, at), { template: '', mirrored: false, node: work.id, join: 'walk' as const }, ...plan.slice(at)], open: at };
       first ??= grown;
       if (inWindow(grown.plan)) return grown;
