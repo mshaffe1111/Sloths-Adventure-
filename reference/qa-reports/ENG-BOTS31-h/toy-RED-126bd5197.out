@@ -1,0 +1,48 @@
+TAP version 13
+# Subtest: a way down: walking off a catch slowly over a bank short of a thorn bed, he does not push back onto the catch he left, and comes down on the bank
+ok 1 - a way down: walking off a catch slowly over a bank short of a thorn bed, he does not push back onto the catch he left, and comes down on the bank
+  ---
+  duration_ms: 1982.665011
+  type: 'test'
+  ...
+# Subtest: a way down: come down on a bank short of a thorn bed, he jumps the bed from the bank and does not walk off its lip into it
+not ok 2 - a way down: come down on a bank short of a thorn bed, he jumps the bed from the bank and does not walk off its lip into it
+  ---
+  duration_ms: 8776.146286
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/3f3c9876-b3f7-5ada-a496-42820335a66b/scratchpad/treeH/tools/inspect/castBots.test.ts:626:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'CHILD easy thumb 1 trial 3 at 561:  on a thorn bed',
+    +   'CHILD easy thumb 2 trial 3 at 561:  on a thorn bed',
+    +   'CHILD easy thumb 3 trial 3 at 561:  on a thorn bed'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'CHILD easy thumb 1 trial 3 at 561:  on a thorn bed'
+    1: 'CHILD easy thumb 2 trial 3 at 561:  on a thorn bed'
+    2: 'CHILD easy thumb 3 trial 3 at 561:  on a thorn bed'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/3f3c9876-b3f7-5ada-a496-42820335a66b/scratchpad/treeH/tools/inspect/castBots.test.ts:650:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15590.258827
+EXIT 1

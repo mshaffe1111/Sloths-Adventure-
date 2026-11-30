@@ -2039,6 +2039,24 @@ export class FirstTimerRun {
 
   /** a hurt piece (Platform.pit 'hurt', a thorn bed) is the first wood under his path past the end of the wood he stands on, within
    *  `reach` px his way, read every 8 px (ENG-BOTS31-f: the jump over it is one that needs a hold, startJump's `needs`) */
+  /** a thorn bed starting within 88 px of him (thornsAhead's read) whose far side, from where he stands, is past the jump jumpFor gives
+   *  him (a single's reach, held on Easy, as jumpFor reads it; a double's if it gives a double) */
+  private bedPastReach(p: { x: number; y: number }, dir: -1 | 1, here: Platform): boolean {
+    if (!this.thornsAhead(p, dir, 88)) return false;
+    const lip = dir > 0 ? here.x + here.width : here.x;
+    let bed = false;
+    for (let x = lip + dir * 8; Math.abs(x - lip) < 600; x += dir * 8) {
+      let best: Platform | null = null;
+      for (const q of this.sim.platforms) if (!q.broken && q.y > p.y + 4 && x >= q.x && x <= q.x + q.width && (!best || q.y < best.y)) best = q;
+      if ((best as { pit?: string } | null)?.pit === 'hurt') bed = true;
+      else if (bed) {
+        const dbl = this.jumpFor(p, dir, here) === 'double';
+        return Math.abs(x - p.x) > (this.who.setting === 'easy' ? reachJumpHeld(0, dbl) : reachJump(0, dbl));
+      }
+    }
+    return true;
+  }
+
   private thornsAhead(p: { x: number; y: number }, dir: -1 | 1, reach: number): boolean {
     const here = this.floorAt(p.x, p.y, 6);
     if (!here) return false;
@@ -3286,7 +3304,11 @@ export class FirstTimerRun {
       else if (t < this.padPause.until) return {};
       else {
         this.padPause = null;
-        if (dir !== 0 && !this.floorAt(p.x + dir * 80, p.y, 40)) {
+        // (a thorn bed whose far side is past his jump from where he stands: jumpFor reads the gap from the lip, the flick goes from his
+        //  stand; 77 px short of a 97 px bed, its far side 181 px off, past a held single's 145, CHILD easy jumped into it, the bank-lip toy
+        //  (castBots.test), ENG-BOTS31-h. A person walks on to the lip (the edge's own plan); from 3 px short of #16's lip (3-1 expert 27,
+        //  the far side 27 px off) the flick stands)
+        if (dir !== 0 && !this.floorAt(p.x + dir * 80, p.y, 40) && !this.bedPastReach(p, dir, here)) {
           const on = this.prog.target(p, 160);
           if (!(on && on.y > p.y + 50)) return this.decide(dir, this.jumpFor(p, dir, here), false, side(dir));
         }
