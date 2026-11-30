@@ -114,6 +114,22 @@ export const idleTime = (z: Pick<Zone, 'period' | 'warn' | 'active'>) => z.perio
 
 /** World 3: how long Pokey must stand still for the glowworms near him to wake (s) */
 export const GLOW_STILL = 0.7;
+
+/**
+ * A sleeping glowworm in the dark is a faint, small glint (radius px and strength of its hole in the veil): something is up there, but
+ * the layout stays dark until he stands still, so the reveal on waking is the reward. 3-1's first look (TAIL-31-a 02-T-rim-dark): a 42 px
+ * hole at full strength half-showed every shelf before he stopped.
+ */
+export const GLOW_ASLEEP_R = 12;
+export const GLOW_ASLEEP_A = 0.42;
+/** the radius of a glowworm's hole in the dark at wakefulness u (0 asleep .. 1 awake); its whole light `r` once awake */
+export function glowHoleR(r: number, u: number): number {
+  return u > 0.01 ? r * (0.35 + 0.65 * u) : GLOW_ASLEEP_R;
+}
+/** the strength of that hole at wakefulness u */
+export function glowHoleA(u: number): number {
+  return u > 0.01 ? 0.97 : GLOW_ASLEEP_A;
+}
 /**
  * World 3: sleeping glowworms this far ahead of him (and a little behind) wake when he stands still, the far ones a moment later; and only
  * this far UP and DOWN from his feet (ENG-DARK, 3-1.md: read by x alone, a stop at a shaft's rim woke a light 3000 px below and the whole

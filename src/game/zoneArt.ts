@@ -669,7 +669,7 @@ function holePic(kind: 'soft' | 'ring'): HTMLCanvasElement | null {
  */
 export function drawDarkness(
   ctx: CanvasRenderingContext2D, vw: number, vh: number, level: number,
-  hero: { x: number; y: number }, lights: ReadonlyArray<{ x: number; y: number; r: number }>, t: number,
+  hero: { x: number; y: number }, lights: ReadonlyArray<{ x: number; y: number; r: number; a?: number }>, t: number,
   opts: { heroR?: number; ink?: string; fireflies?: boolean; depth?: number; ring?: boolean } = {},
 ) {
   if (level <= 0.01 || typeof document === 'undefined') return;
@@ -700,7 +700,7 @@ export function drawDarkness(
   for (let i = 0; i < lights.length; i++) {
     const l = lights[i];
     const bob = Math.sin(t * 1.7 + i * 2.1);
-    hole(soft, l.x + Math.cos(t * 0.9 + i) * 8, l.y + bob * 6, l.r * (0.94 + 0.06 * Math.sin(t * 4 + i)), 0.97);
+    hole(soft, l.x + Math.cos(t * 0.9 + i) * 8, l.y + bob * 6, l.r * (0.94 + 0.06 * Math.sin(t * 4 + i)), l.a ?? 0.97);
   }
   d.globalAlpha = 1;
   d.globalCompositeOperation = 'source-over';
