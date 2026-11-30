@@ -1,46 +1,55 @@
-# ENG-THORN (R-165.604 (b)): box 8 (ENG-THORN-h), at the line 11:06 AM Mon 11/30 by `date`; t-eng-thorn-read from 8c191a071 (src = 0acfb2df5 + this box's draw change)
-**EXACT NEXT STEP:** (1) Step 1 (the shelf, 0acfb2df5): clipcheck and paintcheck parts 0/3, 1/3, 2/3 RUNNING at the line on 8c191a071 (src
-identical to 0acfb2df5); their counts go to t-eng-thorn-read-late. With g's shards + CI line + drawcheck (t-eng-thorn-shelf-late, not
-pushed at this box's start) and the lead's ruling on buildcheck below: FREEZE 0acfb2df5 -> '@parent'; land on 'your turn' only (MOON first).
-(2) Step 2: the lead judges shots/box8-danger-read-lit-sheet.jpg and -dark-sheet.jpg. On a pass: the D168 set and drawcheck (RUNNING at the
-line, counts to -late), then the lock pair (`lockall --layouts 16 --out` on 8c191a071, `--check` on this head), paintcheck x3, the CI tool line,
-and a 1-5 pit still pixel-diffed base vs head (tools/art/kitaudit/shoot.mjs: hurtshoot shoots drafts only, 1-5 is listed) -> FREEZE -> land.
-(box 7's report, ENG-THORN-g: 8c191a071:reference/qa-reports/ENG-THORN/REPORT.md, the shelf's mechanics, lock pair and gates.)
-## Step 1: the shelf's owed gates (on 8c191a071; `git diff --stat 0acfb2df5 8c191a071 -- src` empty)
-- **buildcheck ALONE (nothing else running), 8 runs: a coin-flip at 150 ms on BOTH trees.** Base 0060fbd26 Normal p95 145 PASS, 176 FAIL,
-  127 PASS; candidate 201 FAIL (first run, cold vite cache), 162 FAIL, 109 PASS, 121 PASS, 153 FAIL. Easy p95 71-111 ms, all 8 PASS. p50 base
-  64-72, candidate 61-89 (76, 70, 61 warm). The candidate's src on 1-1's build path: the shelf loop (empty on 1-1) and towerDescents (down
-  towers only, pipeline.ts:4876). Named, not a pass: the gate is noise-bound at its budget on the base too (R-165.545's pattern); the lead rules.
-- clipcheck: RUNNING at the line (its planted failures all caught so far). paintcheck 0/3, 1/3, 2/3: RUNNING (34 stages each; under load).
-## Step 2: the danger read (t-eng-thorn-read)
-- src/game/hurtBeds.ts only, all in the BAKE, never per frame (World 1's w1Pits.ts untouched; a World 1 pit names no floorArt, so this painter
-  never draws one): (1) the wall-less thorn bed's brambles lifted with World 1's own THORN_LIFT (unlifted = box 7's dark tangle); (2) THORN_RIM:
-  a pale rim on every top-facing edge of the brambles (the shape less itself moved 3 px down), strongest at the tips, fading down 80%: the
-  spines catch the light as points; on the shelf AND the walled World 3 hollow (its own bakeThorns canvas, never World 1's); (3) MOSS_SHEEN:
-  Easy's moss lifted to a fresh green (brightness 1.65, saturate 1.5) with a soft pale sheen on its top. The art is the painted art, kept.
-- **Planted test** src/game/hurtBedsRead.test.ts (a recording canvas: each drawImage with its composite, alpha, filter): thorns lifted + rimmed;
-  moss lifted + sheened, never rimmed; a 2nd frame makes NO canvas and draws ONE image a bed; a World 1 hollow (no floorArt) draws and bakes
-  nothing. RED on the base's painter (8c191a071 hurtBeds.ts + the two constants): `# tests 2 # pass 0 # fail 2`; the World 1 guard RED with a
-  fallback art planted (`# tests 3 # pass 2 # fail 1`); GREEN `# tests 3 # pass 3 # fail 0`.
-- tsc EXIT 0; generalitycheck PASS. RUNNING at the line: the D168 set (the 9 hurtBeds/protoArt importers + hurtFloor, pieceHook, w3Thorns + the
-  new file) and drawcheck on 0b4fdf79a's src: counts to t-eng-thorn-read-late. NOT RUN (owed, NEXT STEP 2): lock pair, paintcheck, CI line.
-## Polish check (tools/engine/hurtshoot.mjs on scratch trees = 8c191a071 + the toy shelf on w3-drops' c (never committed), dsf 2, cropped to
-the bed. NEW: HURTSHOOT_PIN=lip stands Pokey on the bed's own lip, so his World 3 glow (heroR 125) lights it = the LIT case; the default pin
-(the storey above) = the DARK case. Bed-box mean luminance (0-255) from the crops)
-1. Normal LIT, sideways + upright (lit sheet rows 1-2): BEFORE dull brown canes; AFTER lighter red-brown canes, every spine tip pale. 47.7 -> 55.0.
-   Better at phone size; at a glance it reads as brambles with sharp pale points. Named: still a MODERATE read (the spines are small at
-   upright size); stronger means a thicker rim or a warm danger accent: the lead's call.
-2. Easy LIT, sideways + upright (rows 3-4): BEFORE a shade apart from the shelf's moss; AFTER a bright fresh-green cushion, clearly not the
-   shelf's dull moss, soft-edged (no hard sides). 55.9 -> 61.2. PASS by eye.
-3. DARK (dark sheet): the bed stays a dark shape between the pools (17.5 -> 19.1): revealing it is the light's job (kit's glow per shelf).
-4. Only the half of the bed inside Pokey's 125 px glow reads; the far half is dark in both: the light's reach, not the bed.
-5. v1 (rim 2 px, alpha .95; moss brightness 1.35) was too weak for Easy (the moss barely moved): raised to v2 (above) before the line.
-## Pushback
-1. The lead's message said 'wall-less beds only'; the brief says both. Done on both World 3 beds (the walled hollow's canvas is baked for this
-   painter alone), World 1 untouched either way: one hazard, one look (law 15). Reversible: one line (hurtBeds.ts, the bakeThorns branch).
-## Unresolved: the lock pair, paintcheck and the CI line on the change; the 1-5 pixel diff; stills of the walled World 3 hollow (the toy
-lays the shelf only); g's -late counts were absent. The turnover note (handoffs/engine-core.md) is NOT rewritten this box: owed.
-## Lessons applied: D15 (planted test first), D59 (gates started before the line, named RUNNING), D92, D151 (no roll re-pinned), D168 (the
-importers + hurtFloor/pieceHook/w3Thorns), D170 (World 1's painter untouched; a guard test), CI #93 (each claim with its counts line).
-## Learned: a timing gate at its budget is judged across alternating runs on BOTH trees, never one run (8 runs here: base 1 of 3 red). A
-'lit' still needs a named light: Pokey on the bed's lip is the honest one. Judge Easy's soft read at v1 before tuning the hazard.
+# ENG-THORN (R-165.604 (b)): box 9 (ENG-THORN-i), at the line 11:30 AM Mon 11/30 by `date`; t-eng-thorn-read (step 2) and candidate 0acfb2df5 (step 1)
+**EXACT NEXT STEP:** (1) STEP 1, candidate 0acfb2df5: every owed gate is RUNNING past this line on a clean tree
+at 0acfb2df5 (suite shards 1-3/3, the CI tool line + tipwalk + registrycheck, drawcheck, clipcheck, paintcheck parts 0,1,2 in sequence); 0
+'not ok' at the line. Their counts go to t-eng-thorn-read-late and '@parent'. All green (inherited reds named on both trees; buildcheck per
+the lead's ruling (a)): FREEZE 0acfb2df5 -> '@parent'; land only on 'your turn' (MOON first). (2) STEP 2: the lead judges
+shots/box9-danger-read-lit-sheet.jpg (THORN_TIP v3 at cbf5bc4e7). (3) STEP 3 on a pass, on this branch's head: the D168 set (hurtBedsRead,
+w3Thorns, w3HurtShelf, the importers of hurtBeds.ts/protoArt.ts, hurtFloor + the readFileSync set of gates.md), drawcheck, paintcheck x3, the
+CI tool line, the lock pair (`lockall --layouts 16 --out` on 0acfb2df5, `--check` on the head), and a 1-5 pit still pixel-diffed base vs head
+-> FREEZE -> land after the mechanics.
+(box 8's report, ENG-THORN-h: 6b7d6254b:reference/qa-reports/ENG-THORN/REPORT.md; box 7's, ENG-THORN-g: 8c191a071:reference/qa-reports/ENG-THORN/REPORT.md)
+## Step 1: the shelf's mechanics, candidate 0acfb2df5 (all run on 0acfb2df5 itself, a clean full tree, `npm ci --legacy-peer-deps`)
+No t-eng-thorn-shelf-late and no t-eng-thorn-read-late existed at this box's start (`git ls-remote` 11:10 AM), so every owed gate was run here.
+- RUNNING at the line, all started 11:11-11:19 AM on 0acfb2df5 (counts at 11:31 AM): suite `--test-shard=1/3` 425 ok, 0 not ok; `2/3` 380
+  ok, 0 not ok; `3/3` 270 ok, 0 not ok. CI tool line (gates.yml:157, then tipwalk --layouts 4, then registrycheck): 94 ok, 0 not ok so far.
+  drawcheck: 15 of 20 scenarios played per orientation, no verdict yet. clipcheck: building/walking, no verdict yet. paintcheck part 0/3:
+  stages 1-1, 1-4, 1-7, 1-10 so far (parts 1/3 and 2/3 follow in the same command).
+- One kernel OOM kill at about 11:24 AM: a chrome-headless of this box's BEFORE stills (`Killed process 7969 (chrome-headless)`, dmesg), not
+  a gate (every gate process still alive at 11:31 AM, `ps`). Named so a gate red can be checked against it.
+- buildcheck: per the lead's ruling (a), the known flake R-165.106, not re-run. tierBots 9/9 and the lock pair: box 7's (unchanged src).
+- No verdict is claimed for any gate still running (CI #93).
+## Step 2: the stronger danger read (t-eng-thorn-read, on 6b7d6254b)
+- The lead's ruling (b) on box 8's lit sheet: Normal's brambles still read as brown twigs upright at phone size. src/game/hurtBeds.ts only, all
+  in the BAKE (never per frame): (1) NEW THORN_TIP, a warm red-brown accent (v3: rgb 214,70,38 at alpha .9, the painted art shows through)
+  on the brambles' top-facing ends, 14 px deep and fading .9 down the bed, laid UNDER the rim; (2) THORN_RIM thicker (dy 3 -> 4 px), still on
+  top. Each spine now reads pale point, red-brown thorn, brown cane. Both World 3 beds take it (the shelf's bakeLone and the walled hollow's
+  own bakeThorns canvas, ruling (c)); World 1's w1Pits.ts untouched (its pits name no floorArt, so this painter never draws one: the guard
+  test). Easy's moss unchanged (ruling (b): it passed). The dark stays dark: the accent is part of the bed's picture, which the world's dark
+  covers like anything else (no glow, no additive light).
+- **Planted** src/game/hurtBedsRead.test.ts (the recording canvas): THORN_TIP laid source-atop in the bake, BEFORE the rim (under it), deeper
+  than the rim; the moss never carries it. RED with the constant and no draw: `# tests 3 # pass 2 # fail 1` ('THORN_TIP: a warm red-brown
+  accent laid on the spines (source-atop) in the bake'); GREEN `# tests 3 # pass 3 # fail 0`. tsc EXIT 0; generalitycheck PASS.
+- tools/engine/hurtshoot.mjs: the main.tsx route fetch waits up to 300 s (it timed out at Playwright's 30 s default under the gates' load).
+- Tuned by eye on the lit still at dsf 2 in three steps (all pushed): v1 b47ea0bcd (alpha .6, rgb 178,54,30, 10 px, fall .7): a shade
+  redder, still brown twigs; v2 f1a1b47a5 (alpha .85, rgb 204,66,36, fall .6): mean shift about 5 levels on the bed crop, still close to box 8;
+  **v3 cbf5bc4e7 (alpha .9, rgb 214,70,38, 14 px deep, fading .9 down the bed): the spines read red-brown with pale points** (the sheet).
+- NOT RUN for the read (step 3, on a pass): the D168 set, drawcheck both ways, paintcheck, the CI tool line, the lock pair, the 1-5 diff.
+## Polish check (hurtshoot.mjs HURTSHOOT_PIN=lip, dsf 2, cropped to the bed; scratch trees = 6b7d6254b (BEFORE) and 6b7d6254b + this
+box's hurtBeds.ts (AFTER), each + the toy shelf on w3-drops' c as w3HurtShelf.test.ts lays it (never committed); sheet:
+shots/box9-danger-read-lit-sheet.jpg)
+1. Normal sideways, lit (sheet row 1): BEFORE brown canes with pale tips; AFTER the canes' upper parts warm red-brown and every spine a pale
+   point on red. Reads 'thorny, it hurts' at a glance; the painted art (the canes' shading, the spines' shapes) shows through.
+2. Normal upright, lit (row 2), the phone-size case the lead failed: AFTER the bed reads as red thorns, not twigs. Its far half sits outside
+   Pokey's 125 px glow and stays dark in both (the light's reach, box 8's Polish 4): named, not this painter's.
+3. Easy: unchanged since box 8 (the moss path is not touched; the lead passed it). Its BEFORE shoot was killed by the OOM above; AFTER Easy
+   stills were still shooting at the line: not on the sheet, named.
+4. Dark (Pokey on the storey above): not re-shot this box; the accent is part of the bed's picture under the world's dark, so unlit it stays
+   dark. Owed: one dark still with step 3.
+5. The walled World 3 hollow takes the same bake (one code path, the test's recorder proves the draw); no still of it (the toy lays the shelf
+   only): named, as box 8.
+## Lessons applied: D15 (planted test first), D59 (every gate started before the line, named RUNNING), D92, D151 (no roll re-pinned, no list
+rebuilt), D168 (step 3's set named below, owed), D170 (World 1 untouched, guard test kept green), CI #93 (each claim with its counts line).
+## Learned: a colour accent under a dark overlay loses most of itself: v1 at alpha .6 moved the lit bed's crop by only a few levels; judge
+the accent on the lit phone-size still and measure the crop's mean shift before calling it. Under 8 parallel gates on 4 cores and 15 GB, a
+Playwright route fetch needs more than 30 s and a third Chromium can be OOM-killed: shoot one tree at a time while gates run.
+## Turnover note (handoffs/engine-core.md): NOT rewritten this box (owed since box 8).
