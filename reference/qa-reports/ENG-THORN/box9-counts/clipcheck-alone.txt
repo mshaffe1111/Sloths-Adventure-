@@ -1,0 +1,7 @@
+others running before clipcheck: 0
+0acfb2df5
+0
+clip check: every menu screen at 412x915 and 915x412, on a fresh, an old and a finished save
+
+PASS (83 known) (569 s; contact sheet and breaches.json in /tmp/clipcheck-15q2CO)
+EXIT 0

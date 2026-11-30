@@ -1,0 +1,11 @@
+shard2 on 0acfb2df5: npx tsx --test --test-shard=2/3 <the suite glob>
+not ok 726 - R-165.312: raw seed 1 keeps the roost boa on its roost (flag placer) # TODO R-165.312: the flag placer, an engine job after release 1
+# tests 1385
+# suites 0
+# pass 1384
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 1
+# duration_ms 4188227.130499
+EXIT 0
