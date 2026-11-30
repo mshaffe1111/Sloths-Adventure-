@@ -3768,7 +3768,7 @@ export function fillSockets(laid: Laid, budget: StageBudget, kit: WorldKit, seed
   const creatureBag = new ShuffleBag<CreatureDef>(rng, rows);
   const pickLeft = new Map([...(nodeAsks ?? [])].flatMap(([node, a]) => (a.dials?.reward?.pickups !== undefined ? [[node, { left: a.dials.reward.pickups }] as [string, { left: number }]] : [])));
   const threatLeft = new Map([...(nodeAsks ?? [])].flatMap(([node, a]) => (a.dials?.threat ? [[node, a.dials.threat.map((k) => ({ kind: k.kind, left: k.count }))] as const] : [])));
-  const foes: Array<RoutePiece & { e: Enemy; fill: FilledSocket; sec: PlacedSection; /** its socket says `easy: 'stay'`: Easy's count cut passes it by */ stay?: true }> = [];
+  const foes: Array<RoutePiece & { e: Enemy; fill: FilledSocket; sec: PlacedSection; /** its socket says `easy: 'stay'`, or its node asks for it (R-165.640): Easy's count cut passes it by */ stay?: true }> = [];
 
   for (const [si, sec] of laid.sections.entries()) {
     // (Normal's threat on both difficulties, so the sockets roll alike; Easy's 60% is a count cut after the spacing, below. Props with
@@ -3842,7 +3842,9 @@ export function fillSockets(laid: Laid, budget: StageBudget, kit: WorldKit, seed
         if (foeInZone(sink.zones, pf.at, k.piece.y - (c.footY ?? c.h / 2))) continue;
         const e = makeEnemy(c, pf.at, k.piece.y, pf.patch, sink.nextEnemyId(), easy && (s.easy === 'soften' || s.easy === 'stay'));
         const fill: FilledSocket = { section: sec.uid, socket: s.id, role: 'enemy', what: c.id, x: pf.at, y: k.y };
-        foes.push({ x: pf.at, kind: c.id, e, fill, sec, ...(s.easy === 'stay' ? { stay: true } : {}), ...(s.group ? { group: `${sec.uid}/${s.group}` } : {}) });
+        // (R-165.640: an animal its node asks for is passed by Easy's count cut like a `stay`: the ask fixed the count, and a cut one was
+        //  stood again by the ask's top-up OFF its socket, so which beat kept its designed animal hung on how many stood before it)
+        foes.push({ x: pf.at, kind: c.id, e, fill, sec, ...(s.easy === 'stay' || ask ? { stay: true } : {}), ...(s.group ? { group: `${sec.uid}/${s.group}` } : {}) });
       } else if (s.role === 'pickup') {
         // (a node whose code fixes its pickups (`:$8`, nodeAsks.ts): its sockets lay them in order, whatever their chance, until the
         // count is met; what its sockets cannot hold is named on the built stage)
@@ -3930,7 +3932,8 @@ export function fillSockets(laid: Laid, budget: StageBudget, kit: WorldKit, seed
   if (easy) {
     const seen = new Map<string, number>();
     for (const f of foes) {
-      // (a socket that says `stay` is neither cut nor counted: the rest of its kind is cut as if it were not there)
+      // (a socket that says `stay`, or an animal its node asks for (R-165.640), is neither cut nor counted: the rest of its kind is cut
+      //  as if it were not there)
       if (!kept.has(f) || f.stay) continue;
       const k = seen.get(f.kind) ?? 0;
       seen.set(f.kind, k + 1);
@@ -5341,8 +5344,17 @@ export function growPlan(plan: readonly PlanSlot[], graph: MissionGraph, byId?: 
       return !w || ((i + 0.5) / p.length >= w[0] && (i + 0.5) / p.length <= w[1]);
     });
     const works = [...graph.nodes].reverse().filter((n) => n.role !== 'rest' && n.role !== 'start' && n.role !== 'goal' && n.job !== 'fork' && n.job !== 'reward' && plan.some((p) => p.node === n.id));
+    // (R-165.616: the new slot goes to the working node furthest under its share of the working slots (the chunk count's own split,
+    // missionGraph), a tie to the later node; never the signature while another working node can take it: the signature is one set
+    // piece, and the grow laid it twice when every new slot went to the last working node)
+    const slots = (n: MissionNode) => plan.filter((p) => p.node === n.id).length;
+    const ws = works.reduce((s, n) => s + n.share, 0) || 1;
+    const held = works.reduce((s, n) => s + slots(n), 0);
+    const under = (n: MissionNode) => ((held + 1) * n.share) / ws - slots(n);
+    const growable = works.some((n) => n.job !== 'signature') ? works.filter((n) => n.job !== 'signature') : works;
+    const order = growable.map((n, k) => ({ n, k })).sort((a, b) => under(b.n) - under(a.n) || a.k - b.k).map((q) => q.n);
     let first: { plan: PlanSlot[]; open: number } | null = null;
-    for (const work of works) {
+    for (const work of order) {
       const at = plan.reduce((k, p, i) => (p.node === work.id ? i + 1 : k), -1);
       const grown = { plan: [...plan.slice(0, at), { template: '', mirrored: false, node: work.id, join: 'walk' as const }, ...plan.slice(at)], open: at };
       first ??= grown;
