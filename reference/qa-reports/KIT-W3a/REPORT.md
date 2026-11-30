@@ -1,5 +1,32 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box ae, KIT-W3a-ae; written 11:42 AM Mon 11-30 ET by `date`, at the line)
+Heads: t-kit-w3a 28cebd143 (beat 2) + this note's commit (docs/proofs only). Base 4d649195f.
+STEP 1 DONE: dark.test whole on 4d649195f (= 55eacd2cc's src; it was NOT on -late) '# tests 25 # pass 25 # fail 0' (boxae/dark-4d649195f.txt).
+STEP 2 DONE (the lead's third ruling): ARC_31 beat 2 'D_' -> 'Dc1_' (w3.ts:701), 3-1.md :24 (cites the ruling) and its node string (:33,
+ which w3Row31 reads). V11 on the string: clean (c = 2 of 8; the probe's only line is V3 Pb1, the same on the base: it passes no `known`).
+ Laid: beat 2 = w3-two-roots 16/16; beat 7 = w3-cap-down/w3-cap-steps (boxae/dphase-beat2-c1.txt). NEW w3Descent31.test (every R1 roll,
+ both settings: beat 2 a short-root climb; no section before the Pb node carries a bouncy piece; BUILT bouncy count = the count laid
+ from beat 7 on) '# tests 1 # pass 1 # fail 0'; PLANT (the test on 4d649195f, beat 2 = D_) '# pass 0 # fail 1' (cap-down at beat 2 on
+ seed 2: all three checks fire; cap-steps on seed 3). 'R1n COUNTS: 16 rolls on the real row: 16 clean, 0 refused on FLAGS ONLY, 0 refused
+ on something else, 0 threw; 16/16 lay every asked beat'. w3Teach31 '# tests 3 # pass 3 # fail 0', 'TEACH31 DISTANCE counts: 16 rolls x
+ 3 lines, 0 misses'. w3Row31 '# tests 6 # pass 6 # fail 0'. tsc 0; generality PASS (26/26 known); knowncheck 0.
+NOT RUN / RUNNING at the line (counts to t-kit-w3a-late): step 3, the 15 other w3*.test files + dark, darkBots, darkHarness,
+ w3HazardAsks, playerText (every importer of w3.ts) on 28cebd143. timecheck, roadmapcheck: not run (shallow clone, box ad). Step 4: no
+ LANDED hash was sent to this box. No stills (rule 29: the bots are red, R-165.637).
+OPEN FOR THE LEAD (a design finding, not changed): beat 5 'Dc1_' lays w3-root-down (ONE root, 235 px) on 12/16 rolls, right after beat
+ 2's w3-two-roots (TWO roots, 470 px): the develop beat is SMALLER than the introduce, and no long root curtain lays at beat 5 (its pool
+ is the same two climb bricks). Proposal: in 3-1's own data, beat 2 = w3-root-down only (introduce: one root) and beat 5 = w3-two-roots
+ or a long-curtain brick of 3-1's own (develop); each by a 3-1 copy with its own phase/job, proven by w3Descent31 + R1.
+NEXT, in order: 1. Read -late's counts; trace any red with file:line (run alone on 4d649195f). 2. The lead's word on beat 5. 3. Each
+ LANDED hash: merge by hash, tsc, generality, R1 (16), w3Teach31, w3Descent31. 4. KIT-W3-SHARED-a: darkHarness onto it, delete darkToyPool.json.
+POLISH CHECK: no stills: rule 29 (bots red); beat 2 is now two hanging roots on screen: shoot it on the GREEN head (upright and sideways).
+LEARNED: (1) A content letter on a letterless node is the cheapest ruling to enforce: it moves the choice from the deal's dice to the
+ string, and a test over the laid sections + the BUILT count catches it. (2) Typing one beat moves the next same-type beat's pick:
+ check the develop beat is bigger than the introduce on every roll, not only the beat changed. (3) A run started before an edit holds
+ the old src: name the hash it loaded, re-run on the new head.
+LESSONS APPLIED: D15, D40 (beat 5 not patched before a ruling), D151, D153 (every claim has its counts line), D168, D171, law 22.
+
 ## EXACT NEXT STEP (box ad, KIT-W3a-ad; written 11:24 AM Mon 11-30 ET by `date`, at the line)
 Heads: t-kit-w3a 55eacd2cc (pushed, ls-remote = HEAD): ab7069797 + 55eacd2cc on box ac's 2b4fcafcf. 3-1's src unchanged (tests and harness only).
 STEP 4 DONE, the 8 reds' ROOT (the lead accepted the pushback): the dark toy was not frozen. darkHarness imported W3_DOWN/W3_LEVEL live;

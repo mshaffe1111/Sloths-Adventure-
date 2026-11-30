@@ -1,5 +1,17 @@
 # READY-31: 3-1's entry gate (two-hour-level.md §3, R1-R7). KIT-W3a box y; written on t-kit-w3a (4db97ab4b = the merges of t-kit-w3a-sig2 84d005d2f and t-eng-w3 c020ffa31 BY HASH; the dyPx pass ff839793e on top)
 
+## BOX ae (11:42 AM Mon 11-30 ET): t-kit-w3a 28cebd143 (beat 2 laid by the third ruling); 3-1 is NOT READY
+| R | State | Proof or what is missing (owner) |
+|---|---|---|
+| R1 | MET on 28cebd143 | boxae/r1n.txt: 'R1n COUNTS: 16 rolls on the real row: 16 clean, 0 refused on FLAGS ONLY, 0 refused on something else, 0 threw; 16/16 lay every asked beat'. |
+| R1-design | MET for beat 2 | ARC_31 beat 2 'Dc1_' (3-1.md :24 + its node string): w3-two-roots 16/16 (boxae/dphase-beat2-c1.txt); w3Descent31 '# tests 1 # pass 1 # fail 0', its PLANT (D_ back, on 4d649195f) '# pass 0 # fail 1'. OPEN (lead's call): beat 5 'Dc1_' lays w3-root-down (1 root, 235 px) on 12/16, SHORTER than beat 2's two roots (470 px): the develop beat is smaller than the introduce; no long root curtain lays at beat 5. |
+| R2 | PART | waits on the landings: moonlight stair, thorn shelves, World 3 shared bricks (KIT-W3-SHARED-a), ENG-W3LOOK's look fixes, the bots' turn-vine fix (none sent to this box). |
+| R3 | MET on 28cebd143 (re-proven) | w3Teach31 '# tests 3 # pass 3 # fail 0', 'TEACH31 DISTANCE counts: 16 rolls x 3 lines, 0 misses' (boxae/w3Teach31.txt). Not yet on a still (rule 29: bots red). |
+| R4 | PART | R-165.636 beat 3's glowing cap art + always-lit light (art lane); R-165.634 the sky + card; the thorn read (owner: the lead's look lane). |
+| R5 | waits | on R2 and R6. |
+| R6 | PART | R-165.637 the bots (owner: the bots lane). w3Dark31 on 28cebd143 '# tests 2 # pass 2 # fail 0'. dark.test whole on 4d649195f (= 55eacd2cc src) "# tests 25 # pass 25 # fail 0" (boxae/dark-4d649195f.txt). w3Row31 '# tests 6 # pass 6 # fail 0' on 28cebd143. The whole w3 files + dark/darkBots/darkHarness/w3HazardAsks/playerText on 28cebd143: RUNNING at the line, counts to t-kit-w3a-late. |
+| R7 | MET | 3-1.md (design row, targets :14-15). |
+
 ## BOX ad (11:24 AM Mon 11-30 ET): what moved since box ac (t-kit-w3a 55eacd2cc); 3-1 is NOT READY
 | R | State | Proof or what is missing (owner) |
 |---|---|---|

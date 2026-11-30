@@ -698,7 +698,7 @@ export const STAGE_31 = '3-1';
  *  holds the built roll's gen2.codeString to it (level.md rule 23: R1 is read from the REAL row, never a probe config). Beat 2 is 'Dc1_'
  *  (the lead's third ruling 11-30, KIT-W3a box ae): a climb-typed descent of short roots, so the deal can never type it a bounce and lay
  *  w3-cap-down's spring before beat 7 teaches it (w3Descent31.test) */
-export const ARC_31 ='A Tg1:#soft Dc1_ Pf1<:#dark Xg1>:#dark R Dc1_ Wf1>:#dark@puff R Pb1< Cg1>:#dark@puff R Sg1_<:#dark E';
+export const ARC_31 = 'A Tg1:#soft Dc1_ Pf1<:#dark Xg1>:#dark R Dc1_ Wf1>:#dark@puff R Pb1< Cg1>:#dark@puff R Sg1_<:#dark E';
 
 /** 3-1's deal, read from its own string (one source: a content letter a node names is one share of its type) */
 const DEAL_31: Partial<Record<ContentType, number>> = {};
