@@ -8,6 +8,8 @@ import { skyStars, type GlowSky } from './glowSky.ts';
 /** the layer is baked at this scale of world px (a light is a few px; half scale keeps a tall grotto's layer under 2048 px) */
 const BAKE = 0.5;
 const MAX_SIDE = 2048;
+/** the roof's top edge fades in over this many world px */
+const FADE = 90;
 const baked = new WeakMap<GlowSky, { c: HTMLCanvasElement; k: number }>();
 
 function bake(sky: GlowSky): { c: HTMLCanvasElement; k: number } | null {
@@ -46,6 +48,14 @@ function bake(sky: GlowSky): { c: HTMLCanvasElement; k: number } | null {
     }
     d.fill();
   }
+  // (the roof's top edge fades in over FADE px, baked once: the field densest at the box's top made a hard straight line on a phone)
+  const fade = d.createLinearGradient(0, 0, 0, FADE * k);
+  fade.addColorStop(0, 'rgba(0,0,0,1)');
+  fade.addColorStop(1, 'rgba(0,0,0,0)');
+  d.globalCompositeOperation = 'destination-out';
+  d.fillStyle = fade;
+  d.fillRect(0, 0, c.width, FADE * k);
+  d.globalCompositeOperation = 'source-over';
   const out = { c, k };
   baked.set(sky, out);
   return out;

@@ -34,12 +34,12 @@ export const SKY = {
   fall: 1100,
   /** under a woken sky every standable footing in its box keeps this much light of its own (the roof's light on the moss): soft holes
    * this wide every `footStep` px along its top, cut after the shade, so no ledge on the way down is darker than a lit dark beat's */
-  footR: 120,
+  footR: 95,
   footStep: 150,
-  footA: 0.6,
+  footA: 0.38,
   /** under a woken sky the grotto below its roof band goes evenly back toward the dark: the veil laid back over the lights at this
    * strength (the lead's (i): about half as bright), every glowworm keeping its own share of light, so no footing loses more than any other */
-  shade: 0.5,
+  shade: 0.62,
   /** sideways the camera LOOKS UP instead of pulling out (never a stretch, never wider than the box): his feet at least this share of
    * the view's height above its bottom edge */
   feetUp: 0.18,
