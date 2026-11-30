@@ -45,14 +45,13 @@ Rows: life-fix-*.jsonl (each ends '# EXIT 0'). One row moved: expert 4 (rescues 
 #59, #111 (was #56, #59, #111). #96 (8008) is 1,700 px further down: downstream of the changed path, NOT traced to its frame.
 ## 5. Gates (84d35c21b, worktree)
 tsc EXIT 0. Importers (castBots.test, src/game/gen2/darkBots.test, firsttimer.test, src/game/firstTimerBot.test, --test-concurrency=1):
-'# tests 86 # pass 86 # fail 0', EXIT 0, 464 s (importers-84d35c21b.out): box g's one fail (86/85/1) is gone. My first importer run had two wrong paths (tools/inspect/ for both): node ran the two it found, '# tests 36 # pass 36', EXIT 0;
-it is NOT a count, overwritten by the run above. tierBots: '# tests 9 # pass 9 # fail 0', EXIT 0 (tierBots-84d35c21b.out). Not run: x40 (steps 2-3 not all green: #35, C, B, A open), seedlist 1-1, the full
-suite, draw/clip/kbd (no drawing changed).
+'# tests 86 # pass 86 # fail 0', EXIT 0, 464 s (importers-84d35c21b.out): box g's one fail is gone (a first run of mine with two
+wrong paths read 36/36, EXIT 0: NOT a count, overwritten). tierBots '# tests 9 # pass 9 # fail 0', EXIT 0 (tierBots-84d35c21b.out).
+Not run: x40 (2-3 not all green: #35, C, B, A open), seedlist 1-1, the full suite, draw/clip/kbd (no drawing changed).
 ## Polish check: bot only (no drawing, screen, stage or seed list changed); nothing to shoot.
 ## Learned
 - Trace the guard's every firing on the row it broke before naming where it broke: box g's guard changed one flick (#16, 3 px from a
-  lip) and the rescue came 100 s later at #62, a route defect. A FLICK_PROBE line at the decision (env-gated, scratch only) found it in
-  one 10 s run.
+  lip) and the rescue came 100 s later at #62, a route defect. An env-gated probe at the decision (scratch only) found it in one run.
 - `node --test` with a path that does not exist runs the rest and exits 0: every test count is checked against the expected total
   (here 86) before it is a count. Method update (gates.md, proposed): the importer set's paths written once, with its test total.
 - jumpFor's gap is read from the lip: any jump fired from a stand short of the lip needs the distance from his x (bedPastReach).
