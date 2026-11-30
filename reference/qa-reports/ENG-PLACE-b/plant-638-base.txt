@@ -1,0 +1,260 @@
+TAP version 13
+# Subtest: a top-up never stands on a section's entry or exit bank while the section has a middle floor
+not ok 1 - a top-up never stands on a section's entry or exit bank while the section has a middle floor
+  ---
+  duration_ms: 4072.461773
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/topUpTeach.test.ts:41:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'seed 1 normal: top-up spider at x 2543 on a bank of s2 (its middle floor stands at y 510)',
+    +   'seed 1 normal: top-up spider at x 1368 on a bank of s2 (its middle floor stands at y 510)',
+    +   'seed 1 normal: top-up spider at x 6738 on a bank of s5 (its middle floor stands at y 558)',
+    +   'seed 1 normal: top-up spider at x 24115 on a bank of s15 (its middle floor stands at y 503)',
+    +   'seed 1 normal: top-up spider at x 22350 on a bank of s14 (its middle floor stands at y 559)',
+    +   'seed 1 normal: top-up spider at x 13481 on a bank of s9 (its middle floor stands at y 519)',
+    +   'seed 1 easy: top-up spider at x 2547 on a bank of s2 (its middle floor stands at y 516)',
+    +   'seed 1 easy: top-up spider at x 9778 on a bank of s6 (its middle floor stands at y 556)',
+    +   'seed 1 easy: top-up spider at x 11538 on a bank of s7 (its middle floor stands at y 506)',
+    +   'seed 1 easy: top-up spider at x 24422 on a bank of s15 (its middle floor stands at y 512)',
+    +   'seed 1 easy: top-up spider at x 22629 on a bank of s14 (its middle floor stands at y 557)',
+    +   'seed 1 easy: top-up spider at x 13638 on a bank of s9 (its middle floor stands at y 529)',
+    +   'seed 2 normal: top-up spider at x 6699 on a bank of s5 (its middle floor stands at y 553)',
+    +   'seed 2 normal: top-up spider at x 8451 on a bank of s6 (its middle floor stands at y 505)',
+    +   'seed 2 normal: top-up spider at x 10280 on a bank of s7 (its middle floor stands at y 505)',
+    +   'seed 2 normal: top-up spider at x 15505 on a bank of s10 (its middle floor stands at y 573)',
+    +   'seed 2 normal: top-up spider at x 13713 on a bank of s9 (its middle floor stands at y 573)',
+    +   'seed 2 normal: top-up spider at x 17337 on a bank of s11 (its middle floor stands at y 541)',
+    +   'seed 2 easy: top-up spider at x 11535 on a bank of s7 (its middle floor stands at y 512)',
+    +   'seed 2 easy: top-up spider at x 6770 on a bank of s5 (its middle floor stands at y 552)',
+    +   'seed 2 easy: top-up spider at x 6037 on a bank of s4 (its middle floor stands at y 552)',
+    +   'seed 2 easy: top-up spider at x 13839 on a bank of s9 (its middle floor stands at y 566)',
+    +   'seed 2 easy: top-up spider at x 17518 on a bank of s11 (its middle floor stands at y 537)',
+    +   'seed 2 easy: top-up spider at x 23098 on a bank of s14 (its middle floor stands at y 537)',
+    +   'seed 3 normal: top-up spider at x 9655 on a bank of s6 (its middle floor stands at y 527)',
+    +   'seed 3 normal: top-up spider at x 1471 on a bank of s2 (its middle floor stands at y 530)',
+    +   'seed 3 normal: top-up spider at x 10401 on a bank of s7 (its middle floor stands at y 527)',
+    +   'seed 3 normal: top-up spider at x 20874 on a bank of s13 (its middle floor stands at y 590)',
+    +   'seed 3 normal: top-up spider at x 19061 on a bank of s12 (its middle floor stands at y 590)',
+    +   'seed 3 normal: top-up spider at x 14380 on a bank of s10 (its middle floor stands at y 562)',
+    +   'seed 3 easy: top-up spider at x 9723 on a bank of s6 (its middle floor stands at y 527)',
+    +   'seed 3 easy: top-up spider at x 6130 on a bank of s4 (its middle floor stands at y 551)',
+    +   'seed 3 easy: top-up spider at x 1443 on a bank of s2 (its middle floor stands at y 530)',
+    +   'seed 3 easy: top-up spider at x 21051 on a bank of s13 (its middle floor stands at y 583)',
+    +   'seed 3 easy: top-up spider at x 19208 on a bank of s12 (its middle floor stands at y 583)',
+    +   'seed 3 easy: top-up spider at x 17394 on a bank of s11 (its middle floor stands at y 530)',
+    +   'seed 4 normal: top-up spider at x 11249 on a bank of s7 (its middle floor stands at y 583)',
+    +   'seed 4 normal: top-up spider at x 10099 on a bank of s7 (its middle floor stands at y 583)',
+    +   'seed 4 normal: top-up spider at x 9470 on a bank of s6 (its middle floor stands at y 583)',
+    +   'seed 4 normal: top-up spider at x 22208 on a bank of s14 (its middle floor stands at y 583)',
+    +   'seed 4 normal: top-up spider at x 18664 on a bank of s12 (its middle floor stands at y 583)',
+    +   'seed 4 normal: top-up spider at x 17489 on a bank of s12 (its middle floor stands at y 583)',
+    +   'seed 4 easy: top-up spider at x 11374 on a bank of s7 (its middle floor stands at y 574)',
+    +   'seed 4 easy: top-up spider at x 9565 on a bank of s6 (its middle floor stands at y 574)',
+    +   'seed 4 easy: top-up spider at x 10218 on a bank of s7 (its middle floor stands at y 574)',
+    +   'seed 4 easy: top-up spider at x 22504 on a bank of s14 (its middle floor stands at y 574)',
+    +   'seed 4 easy: top-up spider at x 18904 on a bank of s12 (its middle floor stands at y 574)',
+    +   'seed 4 easy: top-up spider at x 15325 on a bank of s10 (its middle floor stands at y 574)',
+    +   'seed 5 normal: top-up spider at x 11349 on a bank of s7 (its middle floor stands at y 580)',
+    +   'seed 5 normal: top-up spider at x 6611 on a bank of s5 (its middle floor stands at y 580)',
+    +   'seed 5 normal: top-up spider at x 8347 on a bank of s6 (its middle floor stands at y 580)',
+    +   'seed 5 normal: top-up spider at x 17964 on a bank of s12 (its middle floor stands at y 549)',
+    +   'seed 5 normal: top-up spider at x 23172 on a bank of s15 (its middle floor stands at y 489)',
+    +   'seed 5 normal: top-up spider at x 24331 on a bank of s15 (its middle floor stands at y 489)',
+    +   'seed 5 easy: top-up spider at x 11472 on a bank of s7 (its middle floor stands at y 571)',
+    +   'seed 5 easy: top-up spider at x 6696 on a bank of s5 (its middle floor stands at y 571)',
+    +   'seed 5 easy: top-up spider at x 6073 on a bank of s4 (its middle floor stands at y 571)',
+    +   'seed 5 easy: top-up spider at x 24557 on a bank of s15 (its middle floor stands at y 494)',
+    +   'seed 5 easy: top-up spider at x 13737 on a bank of s9 (its middle floor stands at y 571)',
+    +   'seed 5 easy: top-up spider at x 18113 on a bank of s12 (its middle floor stands at y 543)',
+    +   'seed 6 normal: top-up spider at x 4429 on a bank of s3 (its middle floor stands at y 563)',
+    +   'seed 6 normal: top-up spider at x 3233 on a bank of s3 (its middle floor stands at y 563)',
+    +   'seed 6 normal: top-up spider at x 1332 on a bank of s2 (its middle floor stands at y 563)',
+    +   'seed 6 normal: top-up spider at x 17713 on a bank of s12 (its middle floor stands at y 535)',
+    +   'seed 6 normal: top-up spider at x 14268 on a bank of s10 (its middle floor stands at y 535)',
+    +   'seed 6 normal: top-up spider at x 19425 on a bank of s13 (its middle floor stands at y 535)',
+    +   'seed 6 easy: top-up spider at x 4437 on a bank of s3 (its middle floor stands at y 559)',
+    +   'seed 6 easy: top-up spider at x 2489 on a bank of s2 (its middle floor stands at y 559)',
+    +   'seed 6 easy: top-up spider at x 9732 on a bank of s6 (its middle floor stands at y 539)',
+    +   'seed 6 easy: top-up spider at x 17254 on a bank of s11 (its middle floor stands at y 539)',
+    +   'seed 6 easy: top-up spider at x 22508 on a bank of s14 (its middle floor stands at y 539)',
+    +   'seed 6 easy: top-up spider at x 19013 on a bank of s12 (its middle floor stands at y 539)',
+    +   'seed 7 normal: top-up spider at x 5881 on a bank of s4 (its middle floor stands at y 553)',
+    +   'seed 7 normal: top-up spider at x 2463 on a bank of s2 (its middle floor stands at y 590)',
+    +   'seed 7 normal: top-up spider at x 4733 on a bank of s4 (its middle floor stands at y 553)',
+    +   'seed 7 normal: top-up spider at x 15088 on a bank of s10 (its middle floor stands at y 543)',
+    +   'seed 7 normal: top-up spider at x 13929 on a bank of s10 (its middle floor stands at y 543)',
+    +   'seed 7 normal: top-up spider at x 18588 on a bank of s12 (its middle floor stands at y 522)',
+    +   'seed 7 easy: top-up spider at x 5949 on a bank of s4 (its middle floor stands at y 548)',
+    +   'seed 7 easy: top-up spider at x 2470 on a bank of s2 (its middle floor stands at y 580)',
+    +   'seed 7 easy: top-up spider at x 11235 on a bank of s7 (its middle floor stands at y 500)',
+    +   'seed 7 easy: top-up spider at x 15245 on a bank of s10 (its middle floor stands at y 541)',
+    +   'seed 7 easy: top-up spider at x 18800 on a bank of s12 (its middle floor stands at y 520)',
+    +   'seed 7 easy: top-up spider at x 17037 on a bank of s11 (its middle floor stands at y 520)',
+    +   'seed 8 normal: top-up spider at x 9643 on a bank of s6 (its middle floor stands at y 559)',
+    +   'seed 8 normal: top-up spider at x 2513 on a bank of s2 (its middle floor stands at y 530)',
+    +   'seed 8 normal: top-up spider at x 11433 on a bank of s7 (its middle floor stands at y 559)',
+    +   'seed 8 normal: top-up spider at x 18694 on a bank of s12 (its middle floor stands at y 495)',
+    +   'seed 8 normal: top-up spider at x 19462 on a bank of s13 (its middle floor stands at y 495)',
+    +   'seed 8 normal: top-up spider at x 15216 on a bank of s10 (its middle floor stands at y 559)',
+    +   'seed 8 easy: top-up spider at x 9707 on a bank of s6 (its middle floor stands at y 557)',
+    +   'seed 8 easy: top-up spider at x 2494 on a bank of s2 (its middle floor stands at y 530)',
+    +   'seed 8 easy: top-up spider at x 6178 on a bank of s4 (its middle floor stands at y 557)',
+    +   'seed 8 easy: top-up spider at x 18905 on a bank of s12 (its middle floor stands at y 506)',
+    +   'seed 8 easy: top-up spider at x 20806 on a bank of s13 (its middle floor stands at y 506)',
+    +   'seed 8 easy: top-up spider at x 22588 on a bank of s14 (its middle floor stands at y 544)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'seed 1 normal: top-up spider at x 2543 on a bank of s2 (its middle floor stands at y 510)'
+    1: 'seed 1 normal: top-up spider at x 1368 on a bank of s2 (its middle floor stands at y 510)'
+    2: 'seed 1 normal: top-up spider at x 6738 on a bank of s5 (its middle floor stands at y 558)'
+    3: 'seed 1 normal: top-up spider at x 24115 on a bank of s15 (its middle floor stands at y 503)'
+    4: 'seed 1 normal: top-up spider at x 22350 on a bank of s14 (its middle floor stands at y 559)'
+    5: 'seed 1 normal: top-up spider at x 13481 on a bank of s9 (its middle floor stands at y 519)'
+    6: 'seed 1 easy: top-up spider at x 2547 on a bank of s2 (its middle floor stands at y 516)'
+    7: 'seed 1 easy: top-up spider at x 9778 on a bank of s6 (its middle floor stands at y 556)'
+    8: 'seed 1 easy: top-up spider at x 11538 on a bank of s7 (its middle floor stands at y 506)'
+    9: 'seed 1 easy: top-up spider at x 24422 on a bank of s15 (its middle floor stands at y 512)'
+    10: 'seed 1 easy: top-up spider at x 22629 on a bank of s14 (its middle floor stands at y 557)'
+    11: 'seed 1 easy: top-up spider at x 13638 on a bank of s9 (its middle floor stands at y 529)'
+    12: 'seed 2 normal: top-up spider at x 6699 on a bank of s5 (its middle floor stands at y 553)'
+    13: 'seed 2 normal: top-up spider at x 8451 on a bank of s6 (its middle floor stands at y 505)'
+    14: 'seed 2 normal: top-up spider at x 10280 on a bank of s7 (its middle floor stands at y 505)'
+    15: 'seed 2 normal: top-up spider at x 15505 on a bank of s10 (its middle floor stands at y 573)'
+    16: 'seed 2 normal: top-up spider at x 13713 on a bank of s9 (its middle floor stands at y 573)'
+    17: 'seed 2 normal: top-up spider at x 17337 on a bank of s11 (its middle floor stands at y 541)'
+    18: 'seed 2 easy: top-up spider at x 11535 on a bank of s7 (its middle floor stands at y 512)'
+    19: 'seed 2 easy: top-up spider at x 6770 on a bank of s5 (its middle floor stands at y 552)'
+    20: 'seed 2 easy: top-up spider at x 6037 on a bank of s4 (its middle floor stands at y 552)'
+    21: 'seed 2 easy: top-up spider at x 13839 on a bank of s9 (its middle floor stands at y 566)'
+    22: 'seed 2 easy: top-up spider at x 17518 on a bank of s11 (its middle floor stands at y 537)'
+    23: 'seed 2 easy: top-up spider at x 23098 on a bank of s14 (its middle floor stands at y 537)'
+    24: 'seed 3 normal: top-up spider at x 9655 on a bank of s6 (its middle floor stands at y 527)'
+    25: 'seed 3 normal: top-up spider at x 1471 on a bank of s2 (its middle floor stands at y 530)'
+    26: 'seed 3 normal: top-up spider at x 10401 on a bank of s7 (its middle floor stands at y 527)'
+    27: 'seed 3 normal: top-up spider at x 20874 on a bank of s13 (its middle floor stands at y 590)'
+    28: 'seed 3 normal: top-up spider at x 19061 on a bank of s12 (its middle floor stands at y 590)'
+    29: 'seed 3 normal: top-up spider at x 14380 on a bank of s10 (its middle floor stands at y 562)'
+    30: 'seed 3 easy: top-up spider at x 9723 on a bank of s6 (its middle floor stands at y 527)'
+    31: 'seed 3 easy: top-up spider at x 6130 on a bank of s4 (its middle floor stands at y 551)'
+    32: 'seed 3 easy: top-up spider at x 1443 on a bank of s2 (its middle floor stands at y 530)'
+    33: 'seed 3 easy: top-up spider at x 21051 on a bank of s13 (its middle floor stands at y 583)'
+    34: 'seed 3 easy: top-up spider at x 19208 on a bank of s12 (its middle floor stands at y 583)'
+    35: 'seed 3 easy: top-up spider at x 17394 on a bank of s11 (its middle floor stands at y 530)'
+    36: 'seed 4 normal: top-up spider at x 11249 on a bank of s7 (its middle floor stands at y 583)'
+    37: 'seed 4 normal: top-up spider at x 10099 on a bank of s7 (its middle floor stands at y 583)'
+    38: 'seed 4 normal: top-up spider at x 9470 on a bank of s6 (its middle floor stands at y 583)'
+    39: 'seed 4 normal: top-up spider at x 22208 on a bank of s14 (its middle floor stands at y 583)'
+    40: 'seed 4 normal: top-up spider at x 18664 on a bank of s12 (its middle floor stands at y 583)'
+    41: 'seed 4 normal: top-up spider at x 17489 on a bank of s12 (its middle floor stands at y 583)'
+    42: 'seed 4 easy: top-up spider at x 11374 on a bank of s7 (its middle floor stands at y 574)'
+    43: 'seed 4 easy: top-up spider at x 9565 on a bank of s6 (its middle floor stands at y 574)'
+    44: 'seed 4 easy: top-up spider at x 10218 on a bank of s7 (its middle floor stands at y 574)'
+    45: 'seed 4 easy: top-up spider at x 22504 on a bank of s14 (its middle floor stands at y 574)'
+    46: 'seed 4 easy: top-up spider at x 18904 on a bank of s12 (its middle floor stands at y 574)'
+    47: 'seed 4 easy: top-up spider at x 15325 on a bank of s10 (its middle floor stands at y 574)'
+    48: 'seed 5 normal: top-up spider at x 11349 on a bank of s7 (its middle floor stands at y 580)'
+    49: 'seed 5 normal: top-up spider at x 6611 on a bank of s5 (its middle floor stands at y 580)'
+    50: 'seed 5 normal: top-up spider at x 8347 on a bank of s6 (its middle floor stands at y 580)'
+    51: 'seed 5 normal: top-up spider at x 17964 on a bank of s12 (its middle floor stands at y 549)'
+    52: 'seed 5 normal: top-up spider at x 23172 on a bank of s15 (its middle floor stands at y 489)'
+    53: 'seed 5 normal: top-up spider at x 24331 on a bank of s15 (its middle floor stands at y 489)'
+    54: 'seed 5 easy: top-up spider at x 11472 on a bank of s7 (its middle floor stands at y 571)'
+    55: 'seed 5 easy: top-up spider at x 6696 on a bank of s5 (its middle floor stands at y 571)'
+    56: 'seed 5 easy: top-up spider at x 6073 on a bank of s4 (its middle floor stands at y 571)'
+    57: 'seed 5 easy: top-up spider at x 24557 on a bank of s15 (its middle floor stands at y 494)'
+    58: 'seed 5 easy: top-up spider at x 13737 on a bank of s9 (its middle floor stands at y 571)'
+    59: 'seed 5 easy: top-up spider at x 18113 on a bank of s12 (its middle floor stands at y 543)'
+    60: 'seed 6 normal: top-up spider at x 4429 on a bank of s3 (its middle floor stands at y 563)'
+    61: 'seed 6 normal: top-up spider at x 3233 on a bank of s3 (its middle floor stands at y 563)'
+    62: 'seed 6 normal: top-up spider at x 1332 on a bank of s2 (its middle floor stands at y 563)'
+    63: 'seed 6 normal: top-up spider at x 17713 on a bank of s12 (its middle floor stands at y 535)'
+    64: 'seed 6 normal: top-up spider at x 14268 on a bank of s10 (its middle floor stands at y 535)'
+    65: 'seed 6 normal: top-up spider at x 19425 on a bank of s13 (its middle floor stands at y 535)'
+    66: 'seed 6 easy: top-up spider at x 4437 on a bank of s3 (its middle floor stands at y 559)'
+    67: 'seed 6 easy: top-up spider at x 2489 on a bank of s2 (its middle floor stands at y 559)'
+    68: 'seed 6 easy: top-up spider at x 9732 on a bank of s6 (its middle floor stands at y 539)'
+    69: 'seed 6 easy: top-up spider at x 17254 on a bank of s11 (its middle floor stands at y 539)'
+    70: 'seed 6 easy: top-up spider at x 22508 on a bank of s14 (its middle floor stands at y 539)'
+    71: 'seed 6 easy: top-up spider at x 19013 on a bank of s12 (its middle floor stands at y 539)'
+    72: 'seed 7 normal: top-up spider at x 5881 on a bank of s4 (its middle floor stands at y 553)'
+    73: 'seed 7 normal: top-up spider at x 2463 on a bank of s2 (its middle floor stands at y 590)'
+    74: 'seed 7 normal: top-up spider at x 4733 on a bank of s4 (its middle floor stands at y 553)'
+    75: 'seed 7 normal: top-up spider at x 15088 on a bank of s10 (its middle floor stands at y 543)'
+    76: 'seed 7 normal: top-up spider at x 13929 on a bank of s10 (its middle floor stands at y 543)'
+    77: 'seed 7 normal: top-up spider at x 18588 on a bank of s12 (its middle floor stands at y 522)'
+    78: 'seed 7 easy: top-up spider at x 5949 on a bank of s4 (its middle floor stands at y 548)'
+    79: 'seed 7 easy: top-up spider at x 2470 on a bank of s2 (its middle floor stands at y 580)'
+    80: 'seed 7 easy: top-up spider at x 11235 on a bank of s7 (its middle floor stands at y 500)'
+    81: 'seed 7 easy: top-up spider at x 15245 on a bank of s10 (its middle floor stands at y 541)'
+    82: 'seed 7 easy: top-up spider at x 18800 on a bank of s12 (its middle floor stands at y 520)'
+    83: 'seed 7 easy: top-up spider at x 17037 on a bank of s11 (its middle floor stands at y 520)'
+    84: 'seed 8 normal: top-up spider at x 9643 on a bank of s6 (its middle floor stands at y 559)'
+    85: 'seed 8 normal: top-up spider at x 2513 on a bank of s2 (its middle floor stands at y 530)'
+    86: 'seed 8 normal: top-up spider at x 11433 on a bank of s7 (its middle floor stands at y 559)'
+    87: 'seed 8 normal: top-up spider at x 18694 on a bank of s12 (its middle floor stands at y 495)'
+    88: 'seed 8 normal: top-up spider at x 19462 on a bank of s13 (its middle floor stands at y 495)'
+    89: 'seed 8 normal: top-up spider at x 15216 on a bank of s10 (its middle floor stands at y 559)'
+    90: 'seed 8 easy: top-up spider at x 9707 on a bank of s6 (its middle floor stands at y 557)'
+    91: 'seed 8 easy: top-up spider at x 2494 on a bank of s2 (its middle floor stands at y 530)'
+    92: 'seed 8 easy: top-up spider at x 6178 on a bank of s4 (its middle floor stands at y 557)'
+    93: 'seed 8 easy: top-up spider at x 18905 on a bank of s12 (its middle floor stands at y 506)'
+    94: 'seed 8 easy: top-up spider at x 20806 on a bank of s13 (its middle floor stands at y 506)'
+    95: 'seed 8 easy: top-up spider at x 22588 on a bank of s14 (its middle floor stands at y 544)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/topUpTeach.test.ts:58:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: a top-up never stands from a teach line to what it teaches (800 px on, or to the first socketed animal, capped at 2400)
+not ok 2 - a top-up never stands from a teach line to what it teaches (800 px on, or to the first socketed animal, capped at 2400)
+  ---
+  duration_ms: 4352.917234
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/topUpTeach.test.ts:61:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'seed 1 normal: top-up spider 126 px after the teach line at 1242'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'seed 1 normal: top-up spider 126 px after the teach line at 1242'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/topUpTeach.test.ts:80:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8643.044383

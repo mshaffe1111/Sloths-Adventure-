@@ -1,0 +1,9 @@
+not ok 1 - a socket no cast animal can fill costs no fight (allow names none of the cast)
+  error: |-
+not ok 2 - a socket whose maxThreat is under every cast animal costs no fight
+  error: |-
+ok 3 - a socket a cast animal can fill costs its chance of a fight, as before
+not ok 4 - a chance-0 socket costs no fight (3-3's shelves), unless its node is dialled: then it fills, and costs one
+  error: |-
+# pass 1
+# fail 3

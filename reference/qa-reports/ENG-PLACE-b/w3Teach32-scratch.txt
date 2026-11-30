@@ -1,0 +1,38 @@
+TAP version 13
+# TEACH32 counts: 16 rolls x 3 lines, 0 misses
+#   normal 1: hang w3-arrive-3-2 r541->1528 (987, hurts 0); still w3-prowl-climb-dark r7094->8136 (1042, hurts 0); glow w3-root-lit r16409->17605 (1196, hurts 0)
+#   easy 1: hang w3-arrive-3-2 r541->1528 (987, hurts 0); still w3-prowl-climb-dark r7069->8111 (1042, hurts 0); glow w3-root-lit r16406->17603 (1197, hurts 0)
+#   normal 2: hang w3-arrive-3-2 r542->1526 (984, hurts 0); still w3-prowl-climb-high-dark r7063->8291 (1228, hurts 0); glow w3-root-lit r16746->17936 (1190, hurts 0)
+#   easy 2: hang w3-arrive-3-2 r542->1526 (984, hurts 0); still w3-prowl-climb-high-dark r7038->8266 (1228, hurts 0); glow w3-root-lit r16718->17924 (1206, hurts 0)
+#   normal 3: hang w3-arrive-3-2 r538->1496 (958, hurts 0); still w3-prowl-climb-high-dark r7113->8305 (1192, hurts 0); glow w3-root-lit r16470->17675 (1205, hurts 0)
+#   easy 3: hang w3-arrive-3-2 r538->1496 (958, hurts 0); still w3-prowl-climb-high-dark r7089->8281 (1192, hurts 0); glow w3-root-lit r16494->17726 (1232, hurts 0)
+#   normal 4: hang w3-arrive-3-2 r541->1501 (960, hurts 0); still w3-prowl-climb-dark r7047->8012 (965, hurts 0); glow w3-root-lit r16130->17343 (1213, hurts 0)
+#   easy 4: hang w3-arrive-3-2 r541->1501 (960, hurts 0); still w3-prowl-climb-dark r7022->7987 (965, hurts 0); glow w3-root-lit r16153->17396 (1243, hurts 0)
+#   normal 5: hang w3-arrive-3-2 r542->1525 (983, hurts 0); still w3-prowl-climb-high-dark r6939->8194 (1255, hurts 0); glow w3-root-lit r16752->17969 (1217, hurts 0)
+#   easy 5: hang w3-arrive-3-2 r542->1525 (983, hurts 0); still w3-prowl-climb-high-dark r6939->8194 (1255, hurts 0); glow w3-root-lit r16725->17972 (1247, hurts 0)
+#   normal 6: hang w3-arrive-3-2 r538->1492 (954, hurts 0); still w3-prowl-climb-dark r7088->8091 (1003, hurts 0); glow w3-root-lit r15990->17202 (1212, hurts 0)
+#   easy 6: hang w3-arrive-3-2 r538->1492 (954, hurts 0); still w3-prowl-climb-dark r7065->8068 (1003, hurts 0); glow w3-root-lit r16015->17257 (1242, hurts 0)
+#   normal 7: hang w3-arrive-3-2 r537->1463 (926, hurts 0); still w3-prowl-climb-dark r6398->7402 (1004, hurts 0); glow w3-root-lit r16720->17914 (1194, hurts 0)
+#   easy 7: hang w3-arrive-3-2 r537->1463 (926, hurts 0); still w3-prowl-climb-dark r6371->7375 (1004, hurts 0); glow w3-root-lit r16693->17909 (1216, hurts 0)
+#   normal 8: hang w3-arrive-3-2 r536->1566 (1030, hurts 0); still w3-prowl-climb-high-dark r7176->8424 (1248, hurts 0); glow w3-root-lit r16675->17881 (1206, hurts 0)
+#   easy 8: hang w3-arrive-3-2 r536->1541 (1005, hurts 0); still w3-prowl-climb-high-dark r7127->8375 (1248, hurts 0); glow w3-root-lit r16625->17861 (1236, hurts 0)
+# Subtest: every W3_TEACH32 line has words in the kit, the keeper's verbatim (the socket test's premise)
+ok 1 - every W3_TEACH32 line has words in the kit, the keeper's verbatim (the socket test's premise)
+  ---
+  duration_ms: 1.752227
+  type: 'test'
+# Subtest: on every roll of 3-2's real row, both settings, every W3_TEACH32 line is laid on a tip socket, said as TEACH, 800+ px before its thing, nothing that hurts between, in order
+ok 2 - on every roll of 3-2's real row, both settings, every W3_TEACH32 line is laid on a tip socket, said as TEACH, 800+ px before its thing, nothing that hurts between, in order
+  ---
+  duration_ms: 11379.628591
+  type: 'test'
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13164.362024
+EXIT 0

@@ -1,0 +1,5 @@
+ok 1 - a teach node holds the section that teaches its move, a fork node a two-road section; nothing uses a move before its teach
+not ok 2 - the cadence: a hard node climbs, then its last section cools
+  error: 'last section 3.45, the one before it 3.42'
+# pass 1
+# fail 1
