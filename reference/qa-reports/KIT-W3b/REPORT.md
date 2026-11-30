@@ -1,5 +1,42 @@
 # KIT-W3b: World 3's LEVEL bricks (R-165.505; content/kit, Opus 5.5 high). Branch t-kit-w3b, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box 8 KIT-W3b-h hand-over, 11:38 AM ET Mon 11-30 by `date`)
+Base 2e3b9d4e5; head = this commit (pushed, ls-remote equal). tsc 0; generalitycheck PASS (68 files, 26/26 known). Files in box8/.
+1. **The glow red: ENGINE-WORTHY, sent to '@parent' (rule 22; no 3-2 data patched).** In the final try of seed 2 Normal, topUpFoes
+   (pipeline.ts:4162-4165) takes every MAIN piece of the asked sections. :1739 makes a piece main by default (`pc.main ?? pl.kind !== 'over'`),
+   so rootBrick's in/out banks (w3.ts:312/:316) are main. Every t=0.5 is tried before any 0.25/0.75 (:4181-4192), and the first spaced
+   one wins (:4197). C's in@0.5 (16789) beat floor@0.125 and @0.875 (both ok); floor@0.5 was refused before the list. The function never
+   sees the hints, so no guard keeps rule 6. Proposed fix: never stand a top-up between a TEACH hint and its reach, nor on a section's
+   entry/exit piece when the section has another main piece. Same shape as 3-3's purge top-ups (w3Level :266 below). Now 5/16
+   (box8/w3Teach32.txt; base 8/16, w3Teach32-base.txt: W's brick changed which rolls hit it).
+2. **n8 'no hide laid' 16/16 -> 0/16: the fern hide.** W3_STILL32 'w3-hide-fern' is bush 'grotto' (drawW3Fern, w3-props#fern), 170 px
+   wide (BUSH_W.grotto), 105 px tall vs Pokey 89.1. W is climbFern32: 3-2's own copies of the four climbs with hideSocket('fern',
+   'foot', 0.2), the pool's ONLY twists (noTwist strips 'twist' from every other brick's copy in kitLib32 only). It is in 3-2's pool
+   only (no other stage's manifest moves). **A root W was rolled first and refused V11 16/16** (nodeCode.ts:336: ARC_32 already holds
+   4 of 9 content 'r', cap 40%; W sits between 'f' and 'g', so only 'c' fits; box8/r1n-fern-root.txt). So W drops off the entry bank
+   into the fern and leaves up the vine, not off a root. **FOR THE LEAD/DESIGNER:** 3-2.md :37 says 'the root ends over the stretch'; the
+   string's mix can't hold a 5th root. w3Fern32 2/0 on 16 rolls: one fern, whole on W's foot, before the vine. At t 0.15 it hung 3 px
+   over the step; the test caught it and the socket moved to 0.2. PLANT: no hide socket -> 16 'no hide laid' + 16 '0 ferns', red
+   (box8/plant-nofern.txt).
+3. **R1** (box8/r1n-fern-final.txt): `R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS ONLY, 16 refused on something
+   else, 0 threw; 16/16 lay every asked beat`; the one family left is the quiet line 16/16, THE ENGINE'S (R-165.616). The probe now
+   reads a FILL letter (m, l) as judged by the pipeline's own ask (nodeAsks.ts:176-178), not by the realised type letter (before: 14/15).
+4. Counts, each file alone on the head: w3Fern32 2/0, w3Row32 4/0, w3Noise 12/0, w3Shelves 2/0, w3Lure 7/0, lureRow 2/0, w3Teach32 1/1
+   (glow 5/16, item 1), **w3Level 6/1: :266 3-3's purge 'laid 14 of 18' (seed 1 Normal), INHERITED: the base 2e3b9d4e5 alone gives the same 6/1, the same 'laid 14 of 18' and 'laid 15 of 18' (box8/w3Level-base.txt)**; w3HazardAsks 7/0, w3Thorns 7/0; w3.test and w3Root still running at commit (counts to follow).
+5. NOT DONE: step 4, the story rows (mission stagePlan.ts, page pokeyJournal.ts:72, clue stageClue.ts:39, way wayside.ts, note,
+   journal ocelot tip, find hint finds.ts:418 fallback). They are shared files whose tests hold the old words (playerText, dotTips):
+   one box with their tests. Step 5 (merge t-eng-w3 by KIT-W3-SHARED-a's hash) waits on the lead's hash.
+
+## Polish check (box 8)
+No stills: R1 is red on the engine's quiet line and w3Teach32 on the engine's top-up (rule 29). The fern's fit is checked by numbers
+only: 170 px wide, 105 px tall (1.18 Pokey), whole on the floor (w3Fern32). Its look on a phone is NOT judged yet; first still on the
+GREEN head.
+
+## Learned (box 8)
+- Roll a new brick's CONTENT TYPE against the string's mix (V11: no type over 40%, no two neighbours the same) before laying it. The
+  design's picture ('a root') can't always be the brick's type; a fill letter (m) leaves the type to the mix.
+- A probe that matches beats by letter must know FILL letters: 'm' is judged by the ask, never by the laid type.
+
 ## EXACT NEXT STEP (box 7 KIT-W3b-g hand-over, 11:17 AM ET Mon 11-30 by `date`)
 Head: t-kit-w3b **2baea3ed2** (pushed, ls-remote equal) = baf8b8c8a + 3-2's real row (cd6a2d563 + a4d9a27f9, picked by hash from
 602179ef7 + 1021417f8) + ce9d8204d (step 1 counts) + 2baea3ed2 (step 2). tsc 0; generalitycheck PASS (68 files, 26/26 known).

@@ -1,0 +1,80 @@
+R1n: the REAL row, DRAFT_TABLE '3-2' kit 'w3-32' travel 'undefined'; its graphs: w3-32-arc=A Tr1< Pg1> Pr1<:#dark Pc1> Xr1&<:#dark:&ocelot*1 R Pf1< Wm1&>:#dark:&ocelot*1 R Pg1&<:&ocelot*1 Cr1&>:#dark:&ocelot*2 R Sr1&<:#dark:&ocelot*3 E
+R1n normal 1: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wr1>] codeErrors 1 flags 0 other 2
+    laid=A Tr1< Pg1> Pr1< Pc1> Xr1< R Pf1< Wr1> R Pg1^< Cr1> R Sr1< E
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+    the quiet line: 15.9 s with nothing to do at x 28122, over 4 s (the goal run-out excluded)
+R1n easy 1: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wr1>] codeErrors 1 flags 0 other 3
+    laid=A Tr1< Pg1> Pr1< Pc1> Xr1< R Pf1< Wr1> R Pg1^< Cr1> R Sr1< E
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+    the quiet line: 15.9 s with nothing to do at x 28122, over 4 s (the goal run-out excluded)
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+R1n normal 2: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wr1>] codeErrors 1 flags 0 other 2
+    laid=A Tr1< Pg1> Pr1_< Pc1^> Xr1_< R Pf1_< Wr1> R Pg1^< Cr1_> R Sr1< E
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+    the quiet line: 11.4 s with nothing to do at x 28945, over 4 s (the goal run-out excluded)
+R1n easy 2: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wr1>] codeErrors 1 flags 0 other 3
+    laid=A Tr1< Pg1> Pr1_< Pc1^> Xr1_< R Pf1_< Wr1> R Pg1^< Cr1_> R Sr1< E
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+    the quiet line: 11.4 s with nothing to do at x 28945, over 4 s (the goal run-out excluded)
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+R1n normal 3: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wr1>] codeErrors 1 flags 0 other 2
+    laid=A Tr1< Pg1_> Pr1^< Pc1_> Xr1^< R Pf1< Wr1> R Pg1^< Cr1> R Sr1< E
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+    the quiet line: 15.7 s with nothing to do at x 28079, over 4 s (the goal run-out excluded)
+R1n easy 3: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wr1>] codeErrors 1 flags 0 other 3
+    laid=A Tr1< Pg1_> Pr1^< Pc1_> Xr1^< R Pf1< Wr1> R Pg1^< Cr1> R Sr1< E
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+    the quiet line: 15.7 s with nothing to do at x 28079, over 4 s (the goal run-out excluded)
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+R1n normal 4: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wr1>] codeErrors 1 flags 0 other 2
+    laid=A Tr1< Pg1> Pr1_< Pc1> Xr1< R Pf1^< Wr1> R Pg1_< Cr1^> R Sr1< E
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+    the quiet line: 15.7 s with nothing to do at x 27720, over 4 s (the goal run-out excluded)
+R1n easy 4: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wr1>] codeErrors 1 flags 0 other 3
+    laid=A Tr1< Pg1> Pr1_< Pc1> Xr1< R Pf1^< Wr1> R Pg1_< Cr1^> R Sr1< E
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+    the quiet line: 15.7 s with nothing to do at x 27720, over 4 s (the goal run-out excluded)
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+R1n normal 5: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wr1_>] codeErrors 1 flags 0 other 2
+    laid=A Tr1< Pg1> Pr1^< Pc1^> Xr1< R Pf1< Wr1_> R Pg1^< Cr1> R Sr1< E
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+    the quiet line: 14.7 s with nothing to do at x 28553, over 4 s (the goal run-out excluded)
+R1n easy 5: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wr1_>] codeErrors 1 flags 0 other 3
+    laid=A Tr1< Pg1> Pr1^< Pc1^> Xr1< R Pf1< Wr1_> R Pg1^< Cr1> R Sr1< E
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+    the quiet line: 14.7 s with nothing to do at x 28553, over 4 s (the goal run-out excluded)
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+R1n normal 6: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wr1>] codeErrors 1 flags 0 other 2
+    laid=A Tr1< Pg1> Pr1< Pc1> Xr1< R Pf1^< Wr1> R Pg1< Cr1> R Sr1< E
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+    the quiet line: 15.7 s with nothing to do at x 27795, over 4 s (the goal run-out excluded)
+R1n easy 6: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wr1>] codeErrors 1 flags 0 other 3
+    laid=A Tr1< Pg1> Pr1< Pc1> Xr1< R Pf1^< Wr1> R Pg1< Cr1> R Sr1< E
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+    the quiet line: 15.7 s with nothing to do at x 27795, over 4 s (the goal run-out excluded)
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+R1n normal 7: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wr1_>] codeErrors 1 flags 0 other 2
+    laid=A Tr1< Pg1^> Pr1^< Pc1> Xr1< R Pf1^< Wr1_> R Pg1< Cr1> R Sr1< E
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+    the quiet line: 14.6 s with nothing to do at x 27523, over 4 s (the goal run-out excluded)
+R1n easy 7: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wr1_>] codeErrors 1 flags 0 other 3
+    laid=A Tr1< Pg1^> Pr1^< Pc1> Xr1< R Pf1^< Wr1_> R Pg1< Cr1> R Sr1< E
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+    the quiet line: 14.6 s with nothing to do at x 27523, over 4 s (the goal run-out excluded)
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+R1n normal 8: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wr1^>] codeErrors 1 flags 0 other 2
+    laid=A Tr1< Pg1^> Pr1< Pc1_> Xr1^< R Pf1< Wr1^> R Pg1< Cr1^> R Sr1< E
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+    the quiet line: 11.4 s with nothing to do at x 28433, over 4 s (the goal run-out excluded)
+R1n easy 8: REFUSED(other) beats 14/15 [n8 Wm1&>:#dark:&ocelot*1->Wr1^>] codeErrors 1 flags 0 other 3
+    laid=A Tr1< Pg1^> Pr1< Pc1_> Xr1^< R Pf1< Wr1^> R Pg1< Cr1^> R Sr1< E
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+    the quiet line: 11.4 s with nothing to do at x 28433, over 4 s (the goal run-out excluded)
+    node code: V11 at token 12: 5 of 9 content nodes are 'r' (cap 4)
+R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS ONLY, 16 refused on something else, 0 threw; 0/16 lay every asked beat
+R1n FAMILIES (rolls of 16 carrying each):
+  16/16 node code: V# at token #: # of # content nodes are 'r' (cap #)
+  16/16 the quiet line: #.# s with nothing to do at x #, over # s (the goal run-out excluded)
+  other-kind x24: node code: V# at token #: # of # content nodes are 'r' (cap #)
+  other-kind x16: the quiet line: # s with nothing to do at x #, over # s (the goal run-out excluded)
+exit 0

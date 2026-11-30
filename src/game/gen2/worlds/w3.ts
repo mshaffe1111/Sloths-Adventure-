@@ -27,6 +27,7 @@ import { G } from '../../protoStage.ts';
 import { DARK_EMIT, DARK_GLOW_PROPS, darkEnds } from '../dark.ts';
 import { lureEmitters, lureProps, type LureRow } from '../lureLay.ts';
 import { soundEmitters, soundProps, type SoundRow } from '../soundLay.ts';
+import { hideSocket, stillEmitters, stillProps, type StillRow } from '../stillLay.ts';
 import { TYPE_OF_LETTER, type HazardDef, type HazardLay } from '../nodeAsks.ts';
 import { parseCode } from '../nodeCode.ts';
 import type { ContentType, CreatureDef, GraphBrief, NodeJob, SectionTemplate, Socket, WorldKit, WorldManifest } from '../types.ts';
@@ -533,10 +534,27 @@ const climb32 = (t: SectionTemplate): SectionTemplate => ({ ...t, sockets: [...t
  *  before the first patch (at 0.3 of its 3,000 px floor) */
 const rootLit32: SectionTemplate = { ...w3RootLit, sockets: [...w3RootLit.sockets, say32('tip-glow', 'in', 0.1, '3-2.teach.glow')] };
 
+/** 3-2's hiding place (W, beat 7, 'Wm1&>': nodeAsks.ts FILL_LETTER m = a prop tagged 'hide'): the grotto fern (watcher.ts kind 'grotto',
+ *  drawn by w3Art.ts drawW3Fern from w3-props#fern), 170 px wide (protoStage.ts BUSH_W.grotto), so it stands w3FernHeight(170) = 105 px,
+ *  taller than Pokey (89.1 px): he is covered in it (predators/core.ts:675, hero.covered). In 3-2's pool only (kitLib32): no other
+ *  World 3 stage's manifest gains a prop, so no other roll moves; the shared lane may lift it into w3World */
+export const W3_STILL32: Readonly<Record<'w3-hide-fern', StillRow>> = {
+  'w3-hide-fern': { role: 'hide', bush: 'grotto', w: 170, minApart: 260 },
+};
+/** W (beat 7, 'Wm1&>:#dark:&ocelot*1', 3-2.md :37 'TWIST: drop behind him ... fern to fern, up the next root'): 3-2's own copy of
+ *  each climb brick, with the fern on its prowl floor at 0.2 (170 px whole on the 540+ px floor: at 0.15 it hung 3 px over the step, w3Fern32): he drops off the entry bank (a 54 px step, PROWL_STEP) into the fern
+ *  while the ocelot's back is turned, waits in it, and goes up the vine at the floor's far end. A CLIMB, not a root: ARC_32 already holds
+ *  4 of its 9 content nodes 'r', V11's cap (nodeCode.ts:336, 40%), and W sits between 'f' and 'g' (V11's neighbours), so only a climb
+ *  ('c', 2 of 9) fits the string; a root W was rolled and refused V11 16/16 (box8/r1n-fern-root.txt). The pool's ONLY twists */
+const climbFern32 = (t: SectionTemplate): SectionTemplate => ({ ...t, id: `${t.id}-fern-3-2`, name: `${t.name}, past a fern`, feel: [STAGE_32], own: true,
+  jobs: ['twist'], sockets: [...t.sockets, hideSocket('fern', 'foot', 0.2)] });
+
 export function kitLib32(): WorldKit {
   const k = w3World(), M0 = k.manifest;
-  // (3-2's own copies of A, its climbs and C carry its teach lines in THIS pool only: every other stage's roll keeps the shared bricks)
-  const sections = M0.sections.flatMap((t) => (t === w3Ledge ? [w3Arrive32, w3Ledge32] : W3_CLIMBS.includes(t) ? [climb32(t)] : t === w3RootLit ? [rootLit32] : [t]));
-  const M = { ...M0, sections, teachTips: W3_TEACH32 };
-  return { ...k, manifest: { ...M, graphs: { chunkSeconds: 60, list: [{ id: 'w3-32-arc', archetype: 'stealth', code: ARC_32 }], briefs: { [STAGE_32]: BRIEF_32 } } } };
+  // (3-2's own copies of A, its climbs and C carry its teach lines in THIS pool only: every other stage's roll keeps the shared bricks.
+  //  W's fern climbs are the pool's ONLY twists: every other brick's copy here serves its other jobs, so W never rolls a brick with no hide)
+  const noTwist = (t: SectionTemplate): SectionTemplate => (t.jobs?.includes('twist') ? { ...t, jobs: t.jobs.filter((j) => j !== 'twist') } : t);
+  const sections = [...M0.sections.flatMap((t) => (t === w3Ledge ? [w3Arrive32, w3Ledge32] : W3_CLIMBS.includes(t) ? [climb32(t)] : t === w3RootLit ? [rootLit32] : [t])).map(noTwist), ...W3_CLIMBS.map(climbFern32)];
+  const M = { ...M0, sections, props: [...M0.props, ...stillProps(W3_STILL32)], teachTips: W3_TEACH32 };
+  return { ...k, emit: { ...k.emit, ...stillEmitters(W3_STILL32, 2) }, manifest: { ...M, graphs: { chunkSeconds: 60, list: [{ id: 'w3-32-arc', archetype: 'stealth', code: ARC_32 }], briefs: { [STAGE_32]: BRIEF_32 } } } };
 }

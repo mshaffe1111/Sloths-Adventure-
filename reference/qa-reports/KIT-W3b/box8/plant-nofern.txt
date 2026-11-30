@@ -1,0 +1,8 @@
+PLANT: climbFern32 without its hide socket (w3.ts: sockets: [...t.sockets]); run: npx tsx --test src/game/gen2/worlds/w3Fern32.test.ts
+    0: `normal 1: ask: node n9 "Wc1>": content 'm' (cover): no hide laid`
+    1: 'normal 1: W lays 0 fern fills and 0 grotto bushes (want 1 and 1)'
+    2: `easy 1: ask: node n9 "Wc1>": content 'm' (cover): no hide laid`
+    3: 'easy 1: W lays 0 fern fills and 0 grotto bushes (want 1 and 1)'
+    4: `normal 2: ask: node n9 "Wc1>": content 'm' (cover): no hide laid`
+    5: 'normal 2: W lays 0 fern fills and 0 grotto bushes (want 1 and 1)'
+exit 1

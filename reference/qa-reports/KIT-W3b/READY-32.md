@@ -1,12 +1,12 @@
-# READY-32: 3-2 (Glowworm Path) against two-hour-level.md R1-R7. KIT-W3b-g, box 7, 11:20 AM ET Mon 11-30 by `date`
+# READY-32: 3-2 (Glowworm Path) against two-hour-level.md R1-R7. KIT-W3b-h, box 8, 11:34 AM ET Mon 11-30 by `date`
 
-t-kit-w3b (box 7 head, see REPORT's EXACT NEXT STEP): 3-2's REAL row (ARC_32, kit 'w3-32') is now ON t-kit-w3b. **NOT READY: R1-R3, R5, R7 open.**
+t-kit-w3b (box 8 head, see REPORT's EXACT NEXT STEP): 3-2's REAL row (ARC_32, kit 'w3-32'). **NOT READY: R1, R3-R5, R7 open.**
 
-| R | Status (box 7) | Proof (hash + counts) or what is missing, and its owner |
+| R | Status (box 8) | Proof (hash + counts) or what is missing, and its owner |
 |---|---|---|
-| R1 whole string, REAL row | **NOT MET** | ce9d8204d / 2baea3ed2: `R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS ONLY, 16 refused on something else, 0 threw`; 14/15 beats on 16/16 (box7/r1n-row-landed.txt, r1n-row-step2.txt). Left: n8 Wm 'no hide laid' 16/16 (OURS: the fern hide, not started) and the quiet line 16/16 = **THE ENGINE'S, R-165.616** (the lead's ruling 11-30: growPlan, pipeline.ts:5334, gives the length top-up (:5202-5209) to the last working node, S, so w3-root-den is laid twice and the second is empty on Normal; trace box7/grow32.txt; no 3-2 data change). |
-| R2 every piece on the line | **NOT MET** | the fern hide (n8 'm') missing; the shelves landed (a284082a1). |
-| R3 words in the data | **PART** | the three TEACH lines in W3_TIPS on 3-2's own sockets (2baea3ed2), w3Teach32 48/48 socketed, said as TEACH, in order; **OPEN RED 8/16 glow: a 'topup' ocelot on C's entry bank** (REPORT item 1). The story rows (mission, page, clue, wayside, note, journal tip, find hint) not yet in their rows. |
+| R1 whole string, REAL row | **NOT MET (the engine's line only)** | box 8 head (REPORT): `R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS ONLY, 16 refused on something else, 0 threw; 16/16 lay every asked beat` (box8/r1n-fern-final.txt). The ONE family left: the quiet line 16/16 = **THE ENGINE'S, R-165.616** (growPlan, pipeline.ts:5334; box7/grow32.txt). n8 'no hide laid' 16/16 -> 0/16: W is 3-2's own fern climb (w3.ts climbFern32). The probe now judges a FILL letter (m, l) by the pipeline's own ask (nodeAsks.ts:176-178), not by the realised type letter (before: 0/16, W 'm' read against the section's 'c'). |
+| R2 every piece on the line | **PART** | the fern hide: 3-2's pool only (W3_STILL32 'w3-hide-fern', bush 'grotto' 170 px, kitLib32), w3Fern32 2/0 on 16 rolls + plant (box8/plant-nofern.txt); not on the shared line (the shared lane may lift W3_STILL32 into w3World). The shelves landed (a284082a1). |
+| R3 words in the data | **PART** | the three TEACH lines on 3-2's own sockets; w3Teach32 1/1 fail: **glow 5/16 'hurt between' (box8/w3Teach32.txt), the top-up ocelot: ENGINE-WORTHY** (topUpFoes :4162-4165 takes every default-main piece, :1739; never sees the hints; sent to '@parent' box 8). The story rows (mission, page, clue, wayside, note, journal tip, find hint): not started (box 9). |
 | R4 art | **NOT MET** | unchanged from box 5. |
 | R5 base frozen | **NOT MET** | t-kit-w3b moved (box 7). |
 | R6 toys | **TOYS GREEN** | alone on ce9d8204d: lureBots 6/0, w3Lure 7/0, lureRow 2/0; w3Noise 12/0 after its :364 pin moved to 'w3-32' (box7/w3Noise-fixed.txt; base baf8b8c8a 12/0). coveragecheck not run. |
@@ -19,8 +19,8 @@ t-kit-w3b-row32 **33ccd1045** (602179ef7's row, NOT on t-kit-w3b). **NOT READY: 
 | R | Status (box 6) | Proof (hash + counts) or what is missing, and its owner |
 |---|---|---|
 | R1 whole string, REAL row | **NOT RUN this box** | 3-2's real row (ARC_32, kit 'w3-32') is only on t-kit-w3b-row32; t-kit-w3b's 3-2 is the 'w3' draft. The shelves on dde94fd05 are rolled on 3-2's config with ARC_32's asks (w3Shelves.test 2/2, box6/w3Shelves-test.txt). Owner: the lead's ruling to land the row on t-kit-w3b (next step 1). |
-| R2 every piece on the line | **NOT MET** | Shelves on t-kit-w3b a284082a1 with ocelot + find sockets; w3Level 6/1 on it (3-3 purge count RED, ours, traced in part: box6/purge-trace.txt). No fern hide (n8). The row: parked. |
-| R3 words in the data | **NOT MET** | lines-3-2.md (t-story ee6e08ee) not yet in W3_TIPS / rows. |
+| R2 every piece on the line | **PART** | the fern hide: 3-2's pool only (W3_STILL32 'w3-hide-fern', bush 'grotto' 170 px, kitLib32), w3Fern32 2/0 on 16 rolls + plant (box8/plant-nofern.txt); not on the shared line (the shared lane may lift W3_STILL32 into w3World). The shelves landed (a284082a1). |
+| R3 words in the data | **PART** | the three TEACH lines on 3-2's own sockets; w3Teach32 1/1 fail: **glow 5/16 'hurt between' (box8/w3Teach32.txt), the top-up ocelot: ENGINE-WORTHY** (topUpFoes :4162-4165 takes every default-main piece, :1739; never sees the hints; sent to '@parent' box 8). The story rows (mission, page, clue, wayside, note, journal tip, find hint): not started (box 9). |
 | R4 art | **NOT MET** | unchanged from box 5. |
 | R5 base frozen | **NOT MET** | t-kit-w3b moved (dde94fd05). |
 | R6 toys | **TOYS GREEN** | lureBots 6/0, w3Lure 7/0, w3Noise 12/0, lureRow 2/0 ALONE on dde94fd05 (box6/*-head.txt); 0060fbd26: 6/0, 6/0, 12/0. coveragecheck not run. |
