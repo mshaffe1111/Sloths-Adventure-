@@ -24,7 +24,7 @@ pull-out), first working version, then stills to '@parent' before building furth
 At the line, machine load average 45-50 on 4 cores (every gate started by 10:54 AM ET, in parallel, so all would start before the line).
 | Gate | Result at the line | Counts line |
 |---|---|---|
-| tsc | PASS | \`npx tsc --noEmit -p .\` exit 0 |
+| tsc | PASS | `npx tsc --noEmit -p .` exit 0 |
 | planted tests (items 1, 3, 4) | PASS | dotTips 14/0, zones 20/0, labelSafe 1/0 (each red first: 13/1, 19/1, 0/1) |
 | suite, 3 shards (f2df5541) | RUNNING (restarted 10:53 on the exact tree: the first run straddled item 3's edit) | late: t-eng-w3look-late |
 | CI tool line | RUNNING | late |
@@ -35,7 +35,7 @@ At the line, machine load average 45-50 on 4 cores (every gate started by 10:54 
 | paintcheck (one go) | RUNNING | late |
 | vite build (BASE_PATH) | PASS | exit 0 |
 | chunkcheck, artcheck, knowncheck, generalitycheck, kbdcheck | PASS | each exit 0 |
-| roadmapcheck, timecheck | PASS (after \`git fetch --unshallow\`: the shallow clone made both exit 2 "couldn't run"; rerun: PASS, PASS) | timecheck: 623 commits, 110 stamps |
+| roadmapcheck, timecheck | PASS (after `git fetch --unshallow`: the shallow clone made both exit 2 "couldn't run"; rerun: PASS, PASS) | timecheck: 623 commits, 110 stamps |
 | buildcheck (1-1 p95 <= 150 ms at CPU x4) | RED UNDER LOAD, NOT YET JUDGED: normal p95 710 ms, easy p95 450 ms at load ~45. My diff does not touch building a stage; it is rerun ALONE on base and head when the machine is quiet, both counts to -late | late |
 | seedlist 1-1 --check | RUNNING | late |
 | the 16 ciTests.known files | head: 100/14 (the base freeze's count, 100/14); base run RUNNING; the reds compared line by line on -late | late |
