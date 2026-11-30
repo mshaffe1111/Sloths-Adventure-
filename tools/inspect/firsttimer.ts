@@ -3286,11 +3286,7 @@ export class FirstTimerRun {
       else if (t < this.padPause.until) return {};
       else {
         this.padPause = null;
-        // (never a flick over a THORN BED (pit 'hurt'), ENG-BOTS31-g: on 204 px bank #9003 of castBots.test's bank-lip toy, 77 px short
-        //  of the 97 px bed #9004's lip, the flick was a standing jump with no run-up into the bed, CHILD easy trial 3. A person walks up
-        //  to the lip and jumps it from there: the edge's own plan below does that (a run press at a stand there is a stand, box f). Read to
-        //  88 px: no floor 80 px on puts the lip inside it, and thornsAhead reads from the lip's first 8 px)
-        if (dir !== 0 && !this.floorAt(p.x + dir * 80, p.y, 40) && !this.thornsAhead(p, dir as -1 | 1, 88)) {
+        if (dir !== 0 && !this.floorAt(p.x + dir * 80, p.y, 40)) {
           const on = this.prog.target(p, 160);
           if (!(on && on.y > p.y + 50)) return this.decide(dir, this.jumpFor(p, dir, here), false, side(dir));
         }
