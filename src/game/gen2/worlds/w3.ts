@@ -37,6 +37,7 @@ import { W3_31_PUFF } from './w3Puff31.ts';
 import { W3_31_SIG_CURTAIN } from './w3Sig31Curtain.ts';
 import { W3_31_SIG_POOL } from './w3Sig31Pool.ts';
 import { W3_31_SIG_FUNGUS } from './w3Sig31Fungus.ts';
+import { W3_31_SOFT } from './w3Soft31.ts';
 import { W3_31_SIG_ROOTS } from './w3Sig31Roots.ts';
 import { W3_31_SIG_SPRAY } from './w3Sig31Spray.ts';
 import { W3_31_SIG_LIP } from './w3Sig31Lip.ts';
@@ -736,6 +737,12 @@ export function kitLib31(): WorldKit {
   // (and 3-1's own arrival, w3Arrive31 with 3-1.teach.still's socket, lays at the START (A) alone: the shared w3Ledge keeps the rests and
   //  the goal in 3-1's pool (a 3-1 copy of it with no 'start', the same id, so R and E lay it as before) and serves every other stage
   //  whole; the lead's ruling 11-29 on box aa, R-165.623)
-  const sections = M.sections.flatMap((t) => (t === w3StillDark ? [w3StillDark31] : t === w3Ledge ? [w3Arrive31, w3Ledge31] : [t]));
-  return { ...k, manifest: { ...M, sections: [...sections, ...W3_31_GROUND, ...W3_31_PUFF, ...W3_31_SIG_CURTAIN, ...W3_31_SIG_POOL, ...W3_31_SIG_FUNGUS, ...W3_31_SIG_ROOTS, ...W3_31_SIG_SPRAY, ...W3_31_SIG_LIP, ...W3_31_SIG_LEDGE], graphs: { chunkSeconds: 60, list: [{ id: 'w3-31-arc', archetype: 'sprint', code: ARC_31 }], briefs: { [STAGE_31]: BRIEF_31 } } } };
+  // (3-1's climb and bounce bricks serve no DESCENT job in its pool (KIT-W3a box ac, the design check of TAIL-31-a's first look:
+  //  3-1.md:24 beat 2 'D_' asks three soft shelves down a wall; the letterless D_ was dealt a climb or a bounce and laid w3-two-roots,
+  //  w3-cap-down or w3-cap-steps, boxac/dphase-soft.txt). With w3SoftShelves31 the ONE type that serves a descent here, the designed
+  //  graph's deal fixes D_ to ground (pipeline.ts dealContent, dealExact); Dc1_ keeps its climb by its letter (a climb is a climb), P b1
+  //  its bounce (a practise). Same ids, 3-1's copies only: every other stage keeps the shared bricks whole. w3Beats31.test holds it)
+  const noDescent = (t: SectionTemplate): SectionTemplate => ({ ...t, jobs: (t.jobs ?? []).filter((j) => j !== 'descent') });
+  const sections = M.sections.flatMap((t) => (t === w3StillDark ? [w3StillDark31] : t === w3Ledge ? [w3Arrive31, w3Ledge31] : t === w3CapDown || t === w3CapSteps || t === w3RootDown || t === w3TwoRoots ? [noDescent(t)] : [t]));
+  return { ...k, manifest: { ...M, sections: [...sections, ...W3_31_GROUND, ...W3_31_SOFT, ...W3_31_PUFF, ...W3_31_SIG_CURTAIN, ...W3_31_SIG_POOL, ...W3_31_SIG_FUNGUS, ...W3_31_SIG_ROOTS, ...W3_31_SIG_SPRAY, ...W3_31_SIG_LIP, ...W3_31_SIG_LEDGE], graphs: { chunkSeconds: 60, list: [{ id: 'w3-31-arc', archetype: 'sprint', code: ARC_31 }], briefs: { [STAGE_31]: BRIEF_31 } } } };
 }
