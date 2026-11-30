@@ -87,7 +87,13 @@ export const LONE_MOSS_DEPTH = 22;
  *  - MOSS_SHEEN: Easy's moss lifted to a fresh green with a soft pale sheen along its top: a cushion, clearly not a plain mossy shelf.
  * World 1's own pits (w1Pits.ts) are never drawn here, so they do not move.
  */
-export const THORN_RIM = { colour: 'rgb(255, 243, 224)', alpha: 1, dy: 3, fall: 0.8 } as const;
+export const THORN_RIM = { colour: 'rgb(255, 243, 224)', alpha: 1, dy: 4, fall: 0.8 } as const;
+/**
+ * THORN_TIP (the lead's ruling on box 8's lit sheet: upright at phone size the rimmed brambles still read as brown twigs): a warm
+ * red-brown accent on the top-facing ends of the brambles, deeper than the rim and laid UNDER it, fading down them, so each spine reads
+ * pale point, red-brown thorn, brown cane: 'spiky, it hurts'. Laid at part alpha, so the painted art shows through it.
+ */
+export const THORN_TIP = { colour: 'rgb(178, 54, 30)', alpha: 0.6, dy: 10, fall: 0.7 } as const;
 export const MOSS_SHEEN = { colour: 'rgb(232, 255, 196)', alpha: 0.75, dy: 5, fall: 1, lift: 'brightness(1.65) saturate(1.5)' } as const;
 
 /** a pale rim on `c`'s top-facing edges (the shape less itself moved `dy` down), fading to nothing `fall` of the way down; in place */
@@ -151,6 +157,7 @@ function bakeLone(g: PitGap, longPic: HTMLImageElement, lowPic: HTMLImageElement
     const im = i % 2 === 0 ? long : low, bh = (bw * im.height) / im.width, x = (w - bw) * (n === 1 ? 0.5 : i / (n - 1));
     k.drawImage(im.im, x, tall - bh, bw, bh);
   }
+  rimLight(c, THORN_TIP);
   rimLight(c, THORN_RIM);
   k.globalCompositeOperation = 'destination-out';
   const sink = Math.min(THORN_BED.sink, tall * 0.3), f = k.createLinearGradient(0, tall - sink - 4, 0, tall);
@@ -227,7 +234,10 @@ export function drawHurtBeds(ctx: CanvasRenderingContext2D, platforms: readonly 
         // (bakeThorns' canvas starts at the hollow's span, the x World 1's own draw uses, w1Pits.ts h.ox)
         const c = bakeThorns(g, ims[0]!, ims[1]!);
         // (its own canvas, baked for this painter only: World 1's draw bakes its own, so the rim never reaches World 1's pits)
-        if (c) rimLight(c, THORN_RIM);
+        if (c) {
+          rimLight(c, THORN_TIP);
+          rimLight(c, THORN_RIM);
+        }
         b = c ? { c, ox: Math.floor(hollowSpan(g)[0]), oy: g.floor + THORN_BED.sink - c.height } : null;
       } else b = bakeStrip(g, bed, ims[0]!);
       baked.set(g, b);

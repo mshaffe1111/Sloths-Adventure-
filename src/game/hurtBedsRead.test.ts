@@ -4,7 +4,7 @@
 // The canvas here is a recorder (node has none): it logs each drawImage with the composite, alpha and filter it was drawn under.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { drawHurtBeds, MOSS_SHEEN, THORN_RIM } from './hurtBeds.ts';
+import { drawHurtBeds, MOSS_SHEEN, THORN_RIM, THORN_TIP } from './hurtBeds.ts';
 import { THORN_LIFT } from './w1Pits.ts';
 import type { Platform } from './types.ts';
 
@@ -43,6 +43,11 @@ test("the danger read: Normal's thorn shelf is baked lifted with a pale rim on i
   assert.ok(first.drew, 'the thorn shelf is drawn');
   assert.ok(first.draws.some((d) => d.filter === THORN_LIFT), `the brambles are lifted (${THORN_LIFT}) as World 1's are`);
   assert.ok(first.draws.some((d) => d.gco === 'source-atop' && d.alpha === THORN_RIM.alpha), 'THORN_RIM: a pale rim laid on the brambles (source-atop) in the bake');
+  // (THORN_TIP, the lead's ruling on box 8: a warm red-brown accent toward the spine tips, laid in the bake UNDER the pale rim)
+  const tip = first.draws.findIndex((d) => d.gco === 'source-atop' && d.alpha === THORN_TIP.alpha), rim = first.draws.findIndex((d) => d.gco === 'source-atop' && d.alpha === THORN_RIM.alpha);
+  assert.ok(tip >= 0, 'THORN_TIP: a warm red-brown accent laid on the spines (source-atop) in the bake');
+  assert.ok(tip < rim, 'the warm accent lies under the pale rim (laid first)');
+  assert.ok(THORN_TIP.dy > THORN_RIM.dy, 'the accent reaches deeper down the spine than the rim');
   const next = frame(pf);
   assert.equal(next.made, 0, 'no canvas made after the bake');
   assert.equal(next.draws.length, 1, 'one image a bed a frame');
@@ -55,6 +60,7 @@ test("the danger read: Easy's moss shelf is baked lifted to a fresh green with a
   assert.ok(first.draws.some((d) => d.filter === MOSS_SHEEN.lift), `the moss is lifted (${MOSS_SHEEN.lift})`);
   assert.ok(first.draws.some((d) => d.gco === 'source-atop' && d.alpha === MOSS_SHEEN.alpha), 'MOSS_SHEEN: a soft sheen laid on the moss in the bake');
   assert.ok(!first.draws.some((d) => d.gco === 'source-atop' && d.alpha === THORN_RIM.alpha), "the moss never carries the thorns' rim");
+  assert.ok(!first.draws.some((d) => d.gco === 'source-atop' && d.alpha === THORN_TIP.alpha), "the moss never carries the thorns' warm accent");
   const next = frame(pf);
   assert.equal(next.made, 0, 'no canvas made after the bake');
   assert.equal(next.draws.length, 1, 'one image a bed a frame');
