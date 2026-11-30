@@ -41,8 +41,8 @@ Code head **75c9b6771** on t-eng-place (base t-eng-w3 0060fbd26). It does NOT la
 - Suite shard 2/3: tests 1346, pass 1343, fail 2, todo 1: seedList.test.ts:49 ('1-1 seed 769 / 47629 normal+easy: replay differs from
   its search') and yield.test.ts:67 ('no refused roll among the 30: the planted case is gone'). MINE (fault 1). Not run on the base.
 - Shard 3/3: graph.test.ts:184 MINE ('the cadence: a hard node climbs, then its last section cools': 3.50 vs 3.53, needs a 0.5 gap).
-- Shard 1/3: w1Arc19.test.ts:191 is a # TODO (R-165.312), inherited.
-SHARDS_FINAL
+- SUITE FINAL (3 shards, 75c9b6771): shard 1 tests 1540 pass 1538 fail 0 todo 2 (w1Arc19:191, 4-3 real-engine: both # TODO, inherited);
+  shard 2 tests 1346 pass 1343 fail 2 todo 1; shard 3 tests 1373 pass 1372 fail 1. Total fail 3, all MINE (fault 1), none inherited.
 
 ## Polish check
 No drawing, screen or art changed; nothing to shoot. The changed placements are judged by counts (tests), the lock and castBots.
