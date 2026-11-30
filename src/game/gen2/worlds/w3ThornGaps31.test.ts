@@ -13,7 +13,7 @@ import assert from 'node:assert/strict';
 import { buildStage } from '../../../../tools/engine/libstage.ts';
 import { STAGE_31, w3ThornGaps31 } from './w3.ts';
 
-type Hole = { pit?: string; x: number; width: number; floorArt?: string };
+type Hole = { pit?: string; x: number; y: number; width: number; floorArt?: string };
 type Fall = { x0: number; x1: number; soft?: boolean };
 
 if (readied !== STAGE_31) readyDraft(STAGE_31);
@@ -28,10 +28,16 @@ test("on the real row both gaps build as hurt hollows: thorns (a heart) on Norma
   const counts: string[] = [];
   for (const seed of [1, 2]) for (const [d, art, soft] of [['normal', 'w3-thorn', false], ['easy', 'w3-moss', true]] as const) {
     const st = buildStage(STAGE_31, seed, d);
-    const sec = st.gen2!.sections.find((s: { template: string; x0: number; x1: number }) => s.template === w3ThornGaps31.id);
+    // (a DOWN tower stacks its storeys, so a brick's x span holds other storeys' hollows too (box aa: with the combine's gap hurt, the
+    // test brick's x span held 3 on Normal 1, one 2,800 px lower). The brick's own storey is its route leg's (leg i is section i): from
+    // its entry/exit height to 200 px under the lower one (a built hollow's top sits 147-170 px under its banks on seeds 1-2, boxaa/hurtin.txt))
+    const secs = st.gen2!.sections as Array<{ template: string; x0: number; x1: number }>, legs = st.gen2!.tower?.route?.legs ?? [];
+    assert.equal(legs.length, secs.length, `${d} ${seed}: one route leg per section`);
+    const i = secs.findIndex((s) => s.template === w3ThornGaps31.id), sec = secs[i], leg = legs[i];
+    const yTop = leg ? Math.min(leg.entry.y, leg.exit.y) : NaN, yBot = leg ? Math.max(leg.entry.y, leg.exit.y) + 200 : NaN;
     assert.ok(sec, `${d} ${seed}: the test brick is laid`);
-    const holes = (st.platforms as Hole[]).filter((p) => p.pit === 'hurt' && p.x >= sec.x0 - 1 && p.x + p.width <= sec.x1 + 1);
-    counts.push(`${d} ${seed}: ${holes.length} hurt hollows in [${Math.round(sec.x0)}, ${Math.round(sec.x1)}] ${holes.map((h) => `${Math.round(h.x)}+${Math.round(h.width)} ${h.floorArt}`).join(', ')}`);
+    const holes = (st.platforms as Hole[]).filter((p) => p.pit === 'hurt' && p.x >= sec.x0 - 1 && p.x + p.width <= sec.x1 + 1 && p.y >= yTop && p.y <= yBot);
+    counts.push(`${d} ${seed}: ${holes.length} hurt hollows in x [${Math.round(sec.x0)}, ${Math.round(sec.x1)}] y [${Math.round(yTop)}, ${Math.round(yBot)}] ${holes.map((h) => `${Math.round(h.x)}+${Math.round(h.width)} y${Math.round(h.y)} ${h.floorArt}`).join(', ')}`);
     assert.equal(holes.length, 2, `${d} ${seed}: ${holes.length} hurt hollows inside the test brick (want both gaps)`);
     for (const h of holes) {
       assert.equal(h.floorArt, art, `${d} ${seed}: the hollow at x ${Math.round(h.x)} paints ${h.floorArt}`);
