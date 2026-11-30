@@ -38,7 +38,10 @@ for (const diff of ['normal', 'easy']) for (const o of [{ id: 'land', viewport: 
     const s = e.currentStage;
     const h = (s.platforms || []).find((p) => p.pit === 'hurt');
     if (!h) return { none: true, seed: s.gen2?.seed };
-    const lip = (s.platforms || []).filter((p) => p.type === 'solid' && p.pit !== 'hurt' && p.y < h.y && Math.abs(p.x + p.width - h.x) < 40).sort((a, b) => b.y - a.y)[0];
+    // (the storey whose end is at the bed's left edge; failing that, the nearest storey above the bed, 400 px or less, over its x: a hurt
+    // shelf mid-shaft has no lip ending at its edge, and the first rule picked a piece 905 px up, the bed off screen: ENG-THORN-g, Easy)
+    const above = (s.platforms || []).filter((p) => p.type === 'solid' && p.pit !== 'hurt' && p.y < h.y).sort((a, b) => b.y - a.y);
+    const lip = above.find((p) => Math.abs(p.x + p.width - h.x) < 40 && h.y - p.y < 400) ?? above.find((p) => h.y - p.y < 400 && p.x < h.x + 40 && p.x + p.width > h.x - 40) ?? above.find((p) => Math.abs(p.x + p.width - h.x) < 40);
     const z = (s.heartFalls || []).find((q) => q.x0 === h.x);
     const R = Object.getPrototypeOf(e).render;
     e.render = function () { const pin = window.__pin; if (pin && this.player) { const p = this.player; p.x = pin.x; p.y = pin.y; p.vx = 0; p.vy = 0; p.grounded = true; if (this.lives < 5) this.lives = 9; } R.call(this); };

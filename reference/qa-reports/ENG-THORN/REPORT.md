@@ -1,49 +1,62 @@
-# ENG-THORN (R-165.604): box 4 (ENG-THORN-d), at the line 4:43 PM Sat 11/28 by `date`; base t-eng-thorn-wip e8975d4e6 (t-eng-w3 e55091bca merged at 01aca27f)
-**EXACT NEXT STEP (at the line):** (1) read the 3 suite shards' counts on the frozen head (scratch `suite-i.txt`; started 4:37 PM, 0 not ok
-so far) and paste their counts line here. (2) Pre-freeze (D168): that suite covers every src test file importing pipeline/verdicts/tower/hurtBeds/
-protoArt/w1Pits/w3; the CI tool line (tools/engine library/seedlist/yield/paintFall + tools/inspect travelBots, tierBots) also imports
-pipeline: NOT run yet, run it on the frozen head before the freeze. (3) FREEZE (a) (chattr; one hash) -> '@parent'; land on the lead's relay (merge t-eng-w3's then-tip by
-hash, re-check, ff, ls-remote equal). (4) (b) on the same base: the hurt shelf = a shaft shelf carrying a bed (this box's base shape).
-Box 1-3 detail: `git show e8975d4e6:reference/qa-reports/ENG-THORN/REPORT.md`.
-## Box 4 done-items
-1. **NO BED FLOATS (engine, general, rule 22).** pipeline.ts hurt branch: a hurt floor no bank reaches (`banksAt` empty: a tower's, lips are
-   24 px shelves) in a world with no pit painter is laid as the world's OWN shelf (mk 'branch': the shelf its painted layer draws, World 3's
-   W3_ART.shelf w3#branch, 24 px vs Pokey 89.1) plus a bare shelf HURT_BASE_LIP = 40 px each side at its top (laid only where nothing solid
-   stands). Walled hollows and World 1 (pitPainter) are laid exactly as before. (b)'s hurt shelf is this shape: a shelf with a bed on it.
-   **The check** (w3Thorns.test.ts "NO BED FLOATS"): under every laid hurt bed of a world with no pit painter, painted solid pieces whose top
-   is within 2 px of the bed's bottom cover from 40 px left to 40 px right of it, no hole; >= 6 beds seen. **Plant:** drop the base
-   (`shelf = false`) -> RED "normal 1: the w3-thorn bed x 760..846 y 1275 floats: painted shelf under it from nothing to 720 (want
-   720..886); pieces at its top: [[760,86,90,"moss_stone",false]]". On e8975d4e itself: RED (no HURT_BASE_LIP). Green on the fix.
-2. **THE MOSS** (w3#mossStrip at 2x, shots/box4 sheet): the frame is clean painted moss; the hard edges were the CROP: the bake's canvas cut
-   the tiles straight at the bed's ends, and its stone band hung below. Fixed in hurtBeds.ts bakeStrip, wall-less beds only: the moss runs
-   STRIP_FEATHER 16 px past each end and fades out there (full over the soft floor), hangs LONE_MOSS_DEPTH 22 px down the shelf face (never
-   below it), bottom 8 px faded. No Hugging Face job needed. protoArt.ts: drawHurtBeds now runs after the shelves (drawn before them, the
-   moss hid behind the slab: a plain shelf that sets him back; World 1 names no art there, nothing drawn for it).
-3. Thorn art: W1's brambles, unchanged (World 3 thorn cut stays the lead's art job).
-5. **Runs (counts lines):** w3Thorns + verdicts + tower on the lay fix: 96/96 pass, 0 fail. Base e8975d4e, each alone: w3Lure 6/6,
-   w3Level 7/7 (pre-edit), w3Noise 12/12 (its start straddled the edit: re-run on the frozen head). Frozen head (3424799a + draw files),
-   each alone: w3Lure 6/6, w3Level 7/7, w3Noise 12/12, w3Thorns 7/7 (all 0 fail, exit 0). tsc 0. generalitycheck PASS (26 literals, 26
-   known). knowncheck PASS. roadmapcheck PASS, timecheck PASS (after unshallow, on 8c35797f). **FULL LOCK** (per world, base e8975d4e vs
-   frozen head = 8c35797f's src, 16 layouts x both settings, every non-secret stage lockall lists): 100 stages, 3200 builds, all 10 worlds
-   key sets equal, **0 moved** (every run exit 0). D170: no shipped stage moves, so no castBots run is owed.
-   Full unit suite on the frozen head: 3 shards started 4:37 PM (results: the line under "Unresolved" when they land).
-## Polish check (box 4; tools/engine/hurtshoot.mjs, now `[port] [dsf]`, shot at dsf 2 on a frozen scratch tree = head + the toy row)
-BUILT (printed by the game, D62): Normal 'w3-thorn' zone hard, Easy 'w3-moss' zone soft; bed x 760..846 y 1275, now h 24 (a shelf).
-Sheet: reference/qa-reports/ENG-THORN/shots/box4-3-1-shelf-sheet.jpg (Normal land | Easy land / Normal port | Easy port).
-- Normal sideways / upright: PASS on the float: the brambles stand on a World 3 stone shelf, feet fading into its top, a bare lip each
-  side; reads as thorns growing on a ledge. Named, not fixed: the bramble is small (~35 px vs Pokey 89.1: bakeLone sizes it to an 86 px
-  bed); the base is three slabs whose joins show, as the tower's own rows do.
-- Easy sideways / upright: PASS on box and float: a soft-edged moss pad lying on the same shelf, no hard sides, no smear under it.
-  Named: it reads only a shade apart from the shelves' own mossy tops; whether Easy's soft floor must read more distinctly is the lead's call.
-- Toy geometry (fixture only, not 3-1's roll): its bed lies under the continuous storey above (760..912 at y 1121), so no fall reaches it.
+# ENG-THORN (R-165.604 (b), the HURT SHELF): box 7 (ENG-THORN-g), report 10:37 AM Mon 11/30 by `date` (box line 10:47); t-eng-thorn-shelf, base t-eng-w3 0060fbd26 (by hash)
+**EXACT NEXT STEP:** (1) read every gate started on the candidate **0acfb2df5** (scratch, all started 10:29-10:31 AM ET, each still running at the
+line unless its counts are below): `suite-{1,2,3}.txt` (3 shards, the CLAUDE.md glob), `ciline.txt` (gates.yml:157, CI=1 FORCE_COLOR=1,
+pipefail) then `tier.txt` (tierBots), `dark-base.txt` / `dark-cand.txt` (the 16 ciTests.known.json files, base then candidate), the lock pair
+`lock-base.json` (0060fbd26) vs `lock-cand.json` (0acfb2df5), `cmp` byte-identical, and `roadmap.txt` / `time.txt` (after the unshallow).
+Paste each counts line under "Gates". (2) The lead judges the stills (below) and rules on the dark (Polish 2). (3) All green and judged:
+FREEZE 0acfb2df5 (or the report commit above it: no src after it) -> '@parent'; LAND only on the lead's 'your turn' (queue with ENG-MOON-c):
+merge the then-tip by hash, re-check files changed on both sides, ff, ls-remote equal.
+## Done-items
+1. **Base by hash:** t-eng-thorn-shelf = 0060fbd26 + ENG-THORN-f's four (b) WIP commits (1f15b1e66, 4957ff94a, c2c8a5f1f, 8e50cc6d2)
+   cherry-picked (one import-line conflict in tower.test.ts: both sides' names kept, HARD_REACH + towerDescents). (a) is already on the base
+   (3b1e4146a is an ancestor of 0060fbd26). tsc EXIT 0, generalitycheck PASS (68 engine files, 26 literals, 26 known). Pushed 283ee055d.
+2. **(i) the landing (w3HurtShelf.test.ts "THE HURT SHELF"):** an `over` piece marked `hurt` (the section field the kits set: PlaceRule
+   over.hurt, types.ts; no stage id, world or seed in engine code) is laid as box 4's bed shape: the world's shelf, pit 'hurt', the bed's
+   art (Normal w3-thorn, Easy w3-moss), a HURT_BASE_LIP lip either side, its zone at its top; on the real engine dropped onto it Normal loses
+   exactly one heart, Easy is set back with none. Planted RED on 3b1e4146a by ENG-THORN-f (no field: no bed, no zone). GREEN here.
+3. **(ii) the verdicts:** tower.ts towerDescents marks a descent whose first catch is a hurt piece off no edge of it; verdicts.ts
+   mustTakeVerdicts refuses it by name (drop.hurt-must-take), both settings; the hollow check names its own. verdicts.test.ts planted reds
+   print the shelf lines (Normal 'costs a heart', Easy 'sets him back ... every time'); w3HurtShelf "REFUSED": on every built roll no
+   walk-off lands on a bed (planted RED on 4957ff94a: "normal 1: descents onto the bed x 253..407 y 1435"). So no route REQUIRES a hurt shelf.
+4. **(iii) the bots read it (0acfb2df5, w3HurtShelf "THE BOTS READ IT"):** the route every bot steers by (route.ts findRoute) is the check's
+   graph, which never stands him on a pit 'hurt' top (levelCheck.ts:563-564); a hurt shelf is laid pit 'hurt', so it is read by that rule,
+   not by luck. The test cuts a 160 px thorn bed into a 1-1 walk at the floor's height: the route jumps it (left lip -> right lip) and still
+   ends where the roll ends. **PLANTED RED** (levelCheck.ts:564's `|| p0.pit === 'hurt'` dropped): "the route lands on or walks the thorn bed
+   x 34243..34403 y 360". GREEN: the file `# tests 3 # pass 3 # fail 0`; with verdicts.test `# tests 37 # pass 37 # fail 0` (on 283ee055d).
+   Scan (base, seed 1, both settings, every listed stage 1-1..10-9): hurt pieces on 1-2 (33/28), 1-5 (12/12), 1-6 (2, Normal); route segs
+   onto a hurt piece **0** on every one. No bot code changed, so no shipped stage's bot run can move. Also fixed: hurtshoot.mjs's lip pick
+   (a mid-shaft shelf has no lip at its edge: it pinned Pokey 905 px up on Easy; now the nearest storey over the bed). No test imports it.
+5. **Shipped stages untouched:** no kit sets over.hurt, so nothing lays a hurt shelf; the lock pair below proves it (World 1's pits included).
+## Gates (on 0acfb2df5 unless named; counts lines pasted, or RUNNING at the line)
+- tsc EXIT 0; generalitycheck PASS (68 engine files, 26 literals, 26 known); knowncheck PASS; timecheck PASS (after the unshallow).
+- roadmapcheck FAIL (13) on the candidate AND on the base 0060fbd26, the same 14 lines (diff empty; e.g. 'R-150.1: commit 7bc9aef1 is not in
+  this history or on any branch'): INHERITED, named; this box adds no roadmap row.
+- Dark files (the 16 ciTests.known.json files, the same run on both trees): base `# tests 114 # pass 100 # fail 14`; candidate
+  `# tests 114 # pass 100 # fail 14 # todo 0` EXIT 1; the 14 red names IDENTICAL (diff empty): inherited (LANDER-e's 14).
+- Lock pair: base 0060fbd26 `lock: wrote 3264 builds of 102 stages` EXIT 0; candidate lock RUNNING at the line (then `cmp`).
+- Suite 3 shards, CI tool line, tierBots (tier-now.txt, started 10:37 AM): RUNNING at the line, 0 not ok so far (shards 366 / 268 / 202
+  ok, CI line 94 ok at 10:37 AM).
+## Polish check (tools/engine/hurtshoot.mjs on a scratch tree = 0acfb2df5 + the toy shelf on w3-drops' c, dsf 2; sheet: shots/box7-3-1-shelf-sheet.jpg)
+BUILT (printed by the game, D62): Normal 'w3-thorn' zone hard, Easy 'w3-moss' zone soft; bed x 627..781 (Easy 622..776) y 1485, h 24.
+1. Normal sideways: the brambles stand ON a World 3 shelf, feet in its moss, a bare lip either side, the shaft's storey above. PASS on shape.
+2. **Named, not fixed (the lead's call): in 3-1's dark the thorn shelf sits outside every glowworm's pool, so its brambles read only as dark
+   shapes on a dark shelf.** STAGE-RULES: what hurts must look like it hurts. The art is right; the light is the kit's: a glow socket over a
+   thorn shelf (as darkEnds does for landings), or the dark's 'lit = seen' rule. Not an engine fix (no packet field for it here).
+3. Easy (moss): the moss lies on the same shelf, soft-edged, no hard sides, lips either side; named (box 4's too): in
+   the dark it reads only a shade apart from a plain mossy shelf. Correct for Easy (soft); whether it must read more distinctly is the lead's call.
+4. Upright: both settings frame Pokey on the storey above with the shelf on screen below; the bed is smaller on a phone
+   upright and, again, unlit (Polish 2). No clipping or overflow; nothing drawn over the HUD.
 ## Pushback
-1. 3-1's own roll (this base, seed 1, both settings) lays NO hurt bed; the stills are the toy. The beat-4 thorns are on the level's branch.
-2. The lips are real ground (safe beside the bed): the look and the collision agree. A lip that cannot be laid is named by the check.
-## Unresolved
-Suite shards (running past the line: counts below when they land), FREEZE (a), landing, (b): NOT done (see EXACT NEXT STEP). One-walled hollows
-in a world with no pit painter: not covered by the check (no roll lays one).
-## Lessons applied: D40 (the base built first, (b) reuses it), D59 (runs past the line named, waited for before stop), D168 (named, not run),
-D170 (no shipped stage expected to move; the lock proves it), rule 22 (engine only, no level data), rule 29, D62, D41, D57 (queue read at push).
-## Learned: a draw that lays art "on" a piece must run after that piece's painter; a still at 2x of the bed alone (crop) shows it at once.
-## Method update (level.md / STAGE-RULES §4, proposed): "every hurt bed sits on solid painted ground its whole width plus a lip" as a rule
-with w3Thorns' check as its gate; hurtshoot.mjs at dsf 2 for the judging look. Turnover: engine-core.md at task end (ENG-THORN continues).
+1. (iii) needed no bot code: the read already exists in the check graph, and the hurt shelf inherits it by being pit 'hurt'. The new test
+   pins it with a plant so it cannot silently go. The bots' reflex jump across a gap (firsttimer.ts:3263 `across`) does not read pit 'hurt';
+   it is overridden by the drop in a down tower (wayDown) and never sees a pit floor at his height on any shipped stage I scanned. Left
+   alone (changing it moves shipped bot runs, D170); a ready packet in Suggestions.
+## Suggestions
+1. firsttimer.ts:3263: `across` skips `q.pit === 'hurt'` (a person does not jump onto thorns), with castBots on 1-2, 1-5, 1-6 vs the base.
+2. Kit (KIT-W3a): every thorn shelf gets a glow over it in the dark (Polish 2), checked by a still.
+## Unresolved: gates past the line (NEXT STEP 1), the lead's still judgement, freeze, landing; engine-core.md turnover at the landing.
+## Lessons applied: D15 (rule first, test pins it), D40 (built on (a)'s landed base, no patching), D59 (gates started before the line,
+named as running), D92, D151 (no roll re-pinned: no list rebuilt), D168 (suite whole: every src test file, plus the CI tool line), D170 (no
+shipped stage moves: lock pair; no bot code), CI #93 (no claim without its counts line).
+## Learned: before writing bot code for a hazard, ask whether the route already reads it: the check graph is where 'never stand here' lives,
+and a test with a one-line mutation plant proves the read is on purpose. A shoot tool's 'lip' rule from one shape misses the next shape.
