@@ -1,0 +1,54 @@
+"""ART-W3CAP (R-165.636): cut a cap take into a ship piece at Pokey's scale.
+    python3 -I tools/art/hfw3cap/cutcap.py <take.png> <name> <footing width in world units> <out dir>
+1. tools/art/hfnext/cut.py keys the flat grey (glow mode: the painted halo is un-mixed from the grey, not cut off).
+2. Scale so the FOOTING is <units> world px (the lead 11-30: the w3-shelf-hops shelf it stands in for, 1:1), CPU 2.5 cut px a unit.
+3. Crop the box to MAXH world px (0.90 Pokey: the platform cap 1.0, room for a 1.08x stretch) from the halo's top; the stalk's lower part fades to clear, so it
+   reads as sinking into the dark water the engine draws (the water is the engine's, not painted here).
+4. The footing: walk_y = the cap's top line (the first row whose alpha >= 0.6, the median across the middle 60% of the cap), x span =
+   the columns whose top lies within TOPTOL 5 world px of it (the dome's shoulder: his feet hang no more than that at the ends). Writes <out>/<name>.png and updates <out>/picks.json.
+"""
+import json, os, subprocess, sys, tempfile
+import numpy as np
+from PIL import Image
+take, name, units, OUT = sys.argv[1], sys.argv[2], float(sys.argv[3]), sys.argv[4]
+CPU, MAXH, FADE, TOPTOL = 2.5, 0.90 * 89.1, 0.40, 5
+tmp = tempfile.mktemp(suffix='.png')
+r = subprocess.run([sys.executable, '-I', 'tools/art/hfnext/cut.py', take, tmp, '1', 'glow'], capture_output=True, text=True); print(r.stdout.strip()); r.check_returncode()
+im = Image.open(tmp).convert('RGBA'); os.remove(tmp)
+a = np.asarray(im)[:, :, 3] / 255.0
+solid = a >= 0.6
+# the footing at the take's own size: the cap's top line and the columns whose top lies within TOPTOL world px of it
+def footing(solid, upx):
+    tops = np.array([np.argmax(solid[:, c]) if solid[:, c].any() else 10**6 for c in range(solid.shape[1])])
+    r = int(np.argmax(solid[: solid.shape[0] // 2].sum(axis=1))); span = np.where(solid[r])[0]; c0, c1 = span.min(), span.max()
+    wy = int(np.median(tops[c0 + (c1 - c0) // 5: c1 - (c1 - c0) // 5]))
+    tol = max(2, TOPTOL * upx)
+    on = np.where(np.abs(tops - wy) <= tol)[0]; on = on[(on >= c0) & (on <= c1)]
+    return wy, int(on.min()), int(on.max())
+# TOPTOL is in WORLD px (his feet may hang at most that far over the dome's shoulder at the footing's ends); the take's px a unit is
+# not known until the footing is, so two passes
+wy, x0, x1 = footing(solid, 1.0)
+for _ in range(3):
+    upx = (x1 - x0) / units; wy, x0, x1 = footing(solid, upx)
+# scale so the footing is <units> world px (the brick's shelf width it stands in for, 1:1) at CPU cut px a unit
+k = units * CPU / (x1 - x0)
+im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+H = round(MAXH * CPU)
+top = max(0, int(np.argmax((np.asarray(im)[:, :, 3] > 8).any(axis=1))))
+im = im.crop((0, top, im.width, min(top + H, im.height)))
+px = np.asarray(im).astype(np.float32)
+wy, x0, x1 = footing(px[:, :, 3] / 255.0 >= 0.6, CPU)
+# fade the stalk's lower part: below the cap's underside, alpha ramps to 0 over the bottom FADE of the box
+y_f0 = round(im.height * (1 - FADE))
+ramp = np.ones(im.height, np.float32); ramp[y_f0:] = np.linspace(1, 0, im.height - y_f0) ** 1.4
+px[:, :, 3] *= ramp[:, None]
+# trim clear columns
+out = Image.fromarray(px.clip(0, 255).astype(np.uint8))
+bb = out.getbbox(); out = out.crop((bb[0], 0, bb[2], out.height)); x0 -= bb[0]; x1 -= bb[0]
+os.makedirs(OUT, exist_ok=True)
+out.save(os.path.join(OUT, name + '.png'), optimize=True)
+pj = os.path.join(OUT, 'picks.json')
+picks = json.load(open(pj)) if os.path.exists(pj) else {}
+picks[name] = dict(file=name + '.png', cpu=CPU, walk=[wy, x0, x1], take=os.path.basename(take), units=units)
+json.dump(picks, open(pj, 'w'), indent=1)
+print(name, out.size, 'walk', wy, x0, x1, f'= {(x1 - x0) / CPU:.0f} units wide, {out.height / CPU / 89.1:.2f} Pokey tall')
