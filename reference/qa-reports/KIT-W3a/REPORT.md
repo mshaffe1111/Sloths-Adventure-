@@ -5,6 +5,12 @@ THE LEAD'S ORDER (10:19 AM ET, Matt 10:16 AM: 3-1 on his test link TODAY as a pl
 a blocker the moment it is hit, never held for the line). Nothing else comes before it.
  (1) DONE: the line merged. (2) DONE: the sky lip named. (3) NEXT, FIRST: LIST 3-1 FOR THE TEST LINK on t-testlink-31 (cut and pushed
  at 38adc917c, the lane head; NEVER main or t-eng-w3). (4) push t-testlink-31, '@parent' the hash + upright and sideways stills.
+ STARTED in box ah: t-testlink-31 = 9e3319b28 (WIP, NOT green, tsc 0): (a) the STAGE_TABLE row, out of DRAFT_TABLE; (b) HAND_STAGES lifts
+ '3-1'; (c) STAGE_PLAN 3-1 travel 'down'. OPEN: (d) the seed list; (e) the draft readers. (e) IS WIDER than 16 files: w3.test.ts
+ (:101-126, readies DRAFT and tests 'the way DOWN: readied'), w3Noise.test.ts (:39-40, :227 'readied: the draft travels down'),
+ w3Tower, w3Thorns (:58-169), w3HurtLine/w3HurtShelf (dynamic imports), thornTower.ts; worldVerdicts.test.ts:20 already takes a
+ listed row (listedStage first). ASK THE LEAD FIRST (sent): either each reader takes the listed row as worldVerdicts.test.ts:20 does
+ (tests' checks unchanged), or readyDraft treats a listed stage with no draft row as readied (a tool rule: the lead's ruling).
  DROPPED for now (later today): w3Tower, w3Thorns, READY-31.
 STEP 3's WORK, SCOPED (read, not yet changed): listing = what tools/engine/draftReady.ts readyDraft does in a process, made permanent:
  (a) stageTable.ts: '3-1' leaves DRAFT_TABLE and joins STAGE_TABLE { kit: 'w3-31' } ('a draft leaves this table in the commit that
