@@ -319,3 +319,7 @@ and polish run BEHIND his play and never in front of it; his play decides which 
 set time (6 PM ET), with one full gate run for the batch: a landing never re-gates because another landed. The bots are a background
 measurement, never a gate on Matt's link. Check every packet against this before it starts: "does this put something in Matt's hands
 sooner, or does it stand in front of him?"
+THE ONE CHECK THAT ALWAYS STANDS IN FRONT (CI #122, 12-01, R-165.662: Matt could not finish 3-1's first preview): every roll he can get
+FINISHES, start to exit, on the real engine, with only the moves the stage has taught, both settings, and the lead plays it to the end on
+the built page before the link goes out. A bot run that gets stuck is traced to the level or to the bot BEFORE the link, never filed as
+'the bot's limit' unread. A draft may be rough; it may never be unfinishable.
