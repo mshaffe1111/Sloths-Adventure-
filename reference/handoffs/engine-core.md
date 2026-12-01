@@ -2,6 +2,19 @@
 
 Merged at INT-14 (11-20, t-int-14): §0zq-25d/§0zq-25c ENG-25c (2-5's snap rows level, the snapper's ground, the straddle), §0zq-NOISE ENG-NOISE (one noise channel), §0zq-PROWL ENG-PROWL (sight.up + the leap), §0zq-small3 ENG-SMALL3 (R-165.317/.319/.321), and PAINT-292 (World 1's painted planks and stones; no section here). Merged at INT-13 (11-19, t-int-13): §0ENG23 ENG-23 (followers, the heron reads the line) and §0zl-168 TIME-168 (timecheck), §0zm-25b ENG-25b (the snapper bot skill, the meter's snap channel) and §0zl-25 ENG-25 (2-5's snap stones and snapper rows), §0zn-26b ENG-26b and §0zm-26 ENG-26 (the water wheel), §0W2A ART-W2A (2-3's painted follow poses), §0zo ART-W2B (the wheel's painted draw), §0zo-285c/§0zo-285b/§0zo-285 ENG-285 (the judges and bots fly the engine's Pokey), §0zp-284 FIX-284/284b (2-2's big pads, the real tap hop), §0zp-24d BUILD-24d, §0zn-24c ENG-24c (the raft look, the glow) and §0zm-24 BUILD-24 (2-4) joined; rewritten at the INT-12 merge (11-18, t-int-12): four members wrote here the same day, so labels are suffixed where they met: §0zm-22p ART-22P (CI's seed-list matrix, R-165.278); §0zl-24 ENG-24 (a liana over a river; its REPORT cites it as §0zl); §0zm BUILD-19b, §0zn ENG-19c and §0zl BUILD-19 (t-build-19, the labels its REPORT cites). Before them FIX-22b (11-15): section 0zk.
 
+## 0zr-W3DARK. ENG-W3DARK-a (t-eng-w3dark from t-eng-w3 0cf2f2622, 12-01): the dark judge shares the tower's wall line (R-165.648); the always-lit cap light (R-165.636, light half)
+- **One wall read for every dark judge** (dark.ts `held`): on the LAID stage (its `config.levelWidth` passed: the engine holds his middle
+  in [20, W - 20], stageModes.ts) an end within offEnd's hang (HANG.fall) of that line, or with wood whose body fills his just past it
+  (tower.ts walledEnd), is no rim (darkRims) AND no step-off (rimEnds for darkLandings / runOffRims). The first cut read it in darkRims
+  alone and 3-1's R1 went 15/16 -> 0/16: darkLandings then judged those ends as 'the rim he left outside the dark' (x16 rolls). TRAP: a
+  rule about which ends are ways off goes in rimEnds AND darkRims together (darkWalls.test.ts:57 plants that exact message).
+- The lay's own passes (awakeLights, glowBox, entryPieces) pass no config: no light moves; only World 3 names the dark verdicts (w3.ts:394).
+- **capLight(on) / DARK_CAP_PROP / DARK_CAP_PROPS**: a brick names a cap; its light {x: middle, y: top - DARK_ZONE.lightUp, r: DARK_GLOW.light}
+  has no sleep, id or clock: lit from the first frame, read lit by darkGaps/darkLandings/litAfter, drawn as a hole in drawDarkness's one
+  pass, no glowworm. A cap laid after its dark re-lays that dark (no glowworm left over a cap's landing). The kit lists DARK_CAP_PROPS
+  itself (no other roll moves). NOT YET: no 3-1 brick names it (kit lane), the cap ART (art lane), and engine.ts:8099 builds one object
+  per dark light per frame (pre-existing, every glowworm too; pooling it is its own packet with drawcheck).
+
 ## 0zr-W3LOOK. ENG-W3LOOK-a (t-eng-w3look from t-eng-w3 0060fbd26, 11-30): 3-1's first look, engine-side look gaps (items 1, 3, 4 done; 2, 5 open)
 - DONE (every stage, no stage id): (1) a zone line needs him near the zone on BOTH axes: dotTips.ts zoneLineNear + ZONE_LINE_REACH_Y
   (300 px above/below the zone box; the x lead-in unchanged), engine.ts zone loop. (3) in-world labels slide inside the screen margin:
