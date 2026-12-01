@@ -31,7 +31,10 @@ standing order, 12-01).
 - tsc: exit 0. darkWalls + darkCaps: '# pass 7 # fail 0' (7 expected). hurtFloor: '# tests 16 # pass 16 # fail 0'.
   ciTests.test: '# tests 4 # pass 4' (known list 16 entries). generalitycheck: PASS (26 literals, 26 known). knowncheck: PASS.
 - timecheck and roadmapcheck: FAIL 'shallow clone' (this container's history, not the code). CI runs both with fetch-depth 0.
-- Running at the line, counts to -late: dark.test + glowStops + sporeBots; the D168 set (13 files that read source as text); lockall x2.
+- dark.test + glowStops + sporeBots: '# tests 35 # pass 35 # fail 0' (35 expected: 25 + 3 + 7 declared). The D168 set (13 files that
+  read source as text): '# tests 200 # pass 200 # fail 0' (13 files given; the line has no count recorded to check against).
+- Lock: base 0cf2f2622 recorded 'lock: wrote 3264 builds of 102 stages'. Mine was still running at the line; the compare (lockcmp.py,
+  planted: one edited 3-1 build reads '1 builds differ; stages moved: [3-1]') goes to -late. Suite shard 1/3 was running at the line.
 - NOT RUN: the suite's 3 shards, the CI tool line, tierBots, drawcheck (they would not fit the box next to the locks).
 
 ## Polish check
