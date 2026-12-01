@@ -76,6 +76,10 @@ export const STAGE_TABLE: Readonly<Record<string, StageRow>> = {
   //  with the banks, ENG-25c) and World 2's snappers on their clock (w2Cast.ts); the hand-built 2-5 (w2Stages.ts) is deleted. Judged on its own
   //  flown rows, flownArcs.ts normal-2-5, BUILD-25c 11-20)
   '2-5': { kit: 'w2-25', judged: 'normal-2-5' },
+  // (3-1 Into the Grotto: World 3's first stage, laid DOWN (stagePlan.ts travel 'down') on its own kit 'w3-31' (w3.ts kitLib31: 3-1.md's
+  //  node string and brief, every roll lays it; level.md rule 23); the hand-built 3-1 (protoStage.ts HAND_STAGES) is lifted. Listed for
+  //  Matt's test link as a playable draft (the lead's order 12-01, KIT-W3a box ah); its seed list holds R1-clean rolls only)
+  '3-1': { kit: 'w3-31' },
 };
 
 /**
@@ -91,10 +95,6 @@ export interface DraftRow extends Pick<StageRow, 'kit' | 'squirrels'> {
   travel?: Travel;
 }
 export const DRAFT_TABLE: Readonly<Record<string, DraftRow>> = {
-  // (3-1 Into the Grotto: World 3's first stage, laid DOWN on World 3's kit (w3.ts, ENG-W3a 11-23; WORLD-3-PLAN F1). The live 3-1 is
-  //  the old section maker until 3-1's build lists it). Its kit 'w3-31' (w3.ts kitLib31) carries 3-1.md's node string and brief, so every
-  //  roll of the draft lays that string (gen2.codeString; level.md rule 23, KIT-W3a box n)
-  '3-1': { kit: 'w3-31', travel: 'down' },
   // (3-2: World 3's first stage laid ALONG on World 3's kit (ENG-DROP, R-165.562; KIT-W3a's PUSHBACK option 1): the row the drop toys
   //  play on, a designed drop past the run's corridor (SectionTemplate.drop). The live 3-2 is the hand-built stage until 3-2's build
   //  lists it)
