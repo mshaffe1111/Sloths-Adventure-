@@ -72,6 +72,9 @@ test('a trunk whose top is the floor he stands on gets the climb-down lesson, on
   assert.equal(lessonDotLine('climbdown', 'screen')!.text, 'Slide your thumb down to climb down.');
   assert.equal(lessonDotLine('climbdown', 'pad')!.text, 'Hold Pad down to climb down it.');
   assert.equal(lessonDotLine('climbdown', 'keys')!.text, 'Hold S to climb down the trunk.');
+  // (it waits its turn longer than a lesson's 9 s: on 3-1 the stage's teach lines ahead of it dropped it unseen)
+  assert.equal(lessonDotLine('climbdown', 'screen')!.waitMs, 30000);
+  assert.equal(lessonDotLine('climb', 'screen')!.waitMs, 9000);
 });
 
 test('a gap in the ground ahead gets its lesson, but a step or a join does not', () => {
