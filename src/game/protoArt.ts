@@ -254,17 +254,19 @@ export function drawCrownArt(ctx: CanvasRenderingContext2D, p: { x: number; y: n
  */
 // (PREVIEW STOPGAP, t-testlink-31 ONLY, never lands: the lead's ruling, KIT-W3a-ai 12-01. A stage that travels DOWN stacks its banks in one
 // column: painted as ground, each bank's soil ran to the bottom of every square under it, so the banks below were buried, Pokey on air at
-// 3-1's sky lip. Set, a bank's soil stops at the nearest bank under it and the ground line reads the banks near the square only. The real
+// 3-1's sky lip. Set, a bank's soil stops at the nearest bank under it. The real
 // fix is R-165.659, the engine lane's, with a toy each way and the full gates; every other stage takes the old path untouched)
 let groundDown = false;
-/** the stage travels down (the engine sets it where the stage starts, from its config's travel) */
-export function setGroundDown(on: boolean) {
+let downPlats: readonly Platform[] = [];
+/** the stage travels down (the engine sets it where the stage starts, from its config's travel), with every platform it has */
+export function setGroundDown(on: boolean, platforms: readonly Platform[] = []) {
+  downPlats = on ? platforms : [];
   if (on === groundDown) return;
   groundDown = on;
   releaseGroundChunks();
 }
-/** the stage travels down (PREVIEW STOPGAP above: terrain.ts reads it for a bounce cap's stalk) */
-export const groundIsDown = () => groundDown;
+/** a down stage's every platform, kit-painted shelves too (PREVIEW STOPGAP above: terrain.ts reads it for a bounce cap's stalk); else null */
+export const downStagePlatforms = (): readonly Platform[] | null => (groundDown ? downPlats : null);
 /** a bank's soil bottom on a down stage: the top of the nearest bank under it that overlaps it, else the view's */
 const soilFloor = (p: Platform, banks: Platform[], viewBottom: number) =>
   Math.min(viewBottom, ...banks.filter((q) => q !== p && q.y > p.y + 2 && q.x < p.x + p.width && q.x + q.width > p.x).map((q) => q.y));
@@ -1800,8 +1802,7 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
     drawBoughGround(g, banks, boughJoins, { x0: x - CHUNK_PAD - 300, x1: x + CHUNK + CHUNK_PAD + 300 }, true);
     return cv;
   }
-  // (PREVIEW STOPGAP, groundDown above: on a down stage the line reads only the banks within a view of this square in y)
-  groundDepth = groundLine(groundDown ? banks.filter((q) => q.y > y - depthView && q.y < y + CHUNK + depthView) : banks);
+  groundDepth = groundLine(banks);
   drawGround(g, platforms, banks, { x0: x - CHUNK_PAD - 300, x1: x + CHUNK + CHUNK_PAD + 300, y0: y - CHUNK_PAD, y1: y + CHUNK + CHUNK_PAD + 4 });
   groundDepth = null;
   return cv;

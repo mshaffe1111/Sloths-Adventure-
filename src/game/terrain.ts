@@ -25,7 +25,7 @@ import { crumbleArtReady, drawCrumbleTile } from './crumbleArt.ts';
 import './shelfArt.ts';
 import './worldLedges.ts';
 import { drawGroundBody, drawGroundCap } from './groundArt.ts';
-import { bankPainted, drawSwingLianaArt, groundIsDown, hasKit, paintedKitEnabled, paintedPlatforms, rockPainted, setKitWorld } from './protoArt.ts';
+import { bankPainted, drawSwingLianaArt, downStagePlatforms, hasKit, paintedKitEnabled, paintedPlatforms, rockPainted, setKitWorld } from './protoArt.ts';
 import { drawSilkStrand } from './w5Look.ts';
 import { drawStep, drawPillar } from './columnArt.ts';
 import { drawBadWater, setBadWaterWorld } from './badWaterArt.ts';
@@ -1356,7 +1356,8 @@ export function renderWorldObjects(
       // (PREVIEW STOPGAP, t-testlink-31 ONLY, never lands, KIT-W3a-ai 12-01: on a down stage a cap's stalk stops at the nearest solid
       // under it; run to the view's bottom, a cap high in 3-1's tower drew its stalk down through every shelf. R-165.659, the engine lane's)
       const cx = p.x + p.width / 2;
-      const under = groundIsDown() ? platforms.filter((q) => q !== p && q.type === 'solid' && !q.broken && q.y > p.y + 2 && q.x <= cx && q.x + q.width >= cx) : [];
+      // (every platform of the stage: with the painted kit on, `platforms` here holds only what terrain draws, not the kit's shelves)
+      const under = (downStagePlatforms() ?? []).filter((q) => q !== p && q.type === 'solid' && !q.broken && q.y > p.y + 2 && q.x <= cx && q.x + q.width >= cx);
       drawBounce(ctx, p, worldId, tp.variant, time, Math.min(bounceBottom, ...under.map((q) => q.y + 20)));
     } else if (tl === 'fragile') {
       const tp = thinPlanFor(plan, p);

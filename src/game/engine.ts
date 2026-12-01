@@ -1188,7 +1188,7 @@ export class GameEngine {
     // (the ground's look from the stage's world data: The Long Branch's bough, ENG-LOOK2; what its banks join: every solid, its chase's too)
     setGroundLook(this.currentStage.groundLook);
     // (PREVIEW STOPGAP, t-testlink-31 ONLY, never lands: a down stage's banks stack, protoArt.ts setGroundDown; R-165.659)
-    setGroundDown(this.currentStage.config.travel === 'down');
+    setGroundDown(this.currentStage.config.travel === 'down', this.platforms);
     setBoughJoins(this.currentStage.groundLook ? this.platforms.filter((pl) => pl.type === 'solid') : []);
     // (the mixer's stages: the kapok trunks its boughs grow from, scenery only)
     setDecoTrunks(this.proto?.trunks, this.proto?.leaves, this.platforms, this.proto?.water);
