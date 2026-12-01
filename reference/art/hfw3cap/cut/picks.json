@@ -3,23 +3,33 @@
   "file": "capS.png",
   "cpu": 2.5,
   "walk": [
-   31,
-   15,
-   341
+   34,
+   18,
+   342
   ],
-  "take": "flatS-s23.webp",
-  "units": 130.0
+  "take": "growS-s23.webp",
+  "units": 130.0,
+  "stalk": {
+   "file": "capS-stalk.png",
+   "dx": 61,
+   "h_world": 129.2
+  }
  },
  "capM": {
   "file": "capM.png",
   "cpu": 2.5,
   "walk": [
-   33,
+   43,
    23,
    503
   ],
-  "take": "flatM-s23.webp",
-  "units": 192.0
+  "take": "growM-s11.webp",
+  "units": 192.0,
+  "stalk": {
+   "file": "capM-stalk.png",
+   "dx": 194,
+   "h_world": 222.4
+  }
  },
  "capW": {
   "file": "capW.png",

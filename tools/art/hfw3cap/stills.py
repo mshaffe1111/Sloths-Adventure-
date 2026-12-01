@@ -7,6 +7,7 @@ as 3-1's dark draws it; the caps are drawn over the dark (their glow is painted)
 import json, os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
 C, OUT = sys.argv[1], sys.argv[2]
+ONLY = sys.argv[3].split(',') if len(sys.argv) > 3 else None   # ART-W3CAP-b: shoot only these stills
 os.makedirs(OUT, exist_ok=True)
 D, P = 2, 89.1
 picks = json.load(open(os.path.join(C, 'picks.json')))
@@ -16,10 +17,15 @@ hk = P * D / 200; pk = hero.resize((round(hero.width * hk), round(hero.height * 
 
 def piece(n):
     p = picks[n]; im = Image.open(os.path.join(C, p['file'])).convert('RGBA'); k = D / p['cpu']
-    return im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS), [v * k for v in p['walk']]
+    g = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    st = None
+    if 'stalk' in p:   # ART-W3CAP-b: the cap's stalk piece, drawn under it (its top row on the cap box's bottom), stretched to the water
+        si = Image.open(os.path.join(C, p['stalk']['file'])).convert('RGBA'); st = (si.resize((round(si.width * k), round(si.height * k)), Image.LANCZOS), round(p['stalk']['dx'] * k))
+    return g, [v * k for v in p['walk']], st
 
 
 def still(names, w, h, out, label):
+    if ONLY and out.split('.')[0] not in ONLY: return
     W, H = w * D, h * D
     im = Image.open('src/assets/backdrops/w3cavern-far.webp').convert('RGBA')
     k = max(H / im.height, W / im.width); im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
@@ -32,19 +38,25 @@ def still(names, w, h, out, label):
         for x in range((i * 37) % 90, W, 90 * D): dr.line([x, y, x + 30 * D, y], fill=(40, 90, 95, 255), width=2)
     gap = 85 * D   # w3-shelf-hops' gap (gapPx 80-89) and drop (dy 60-80): each cap 85 across and 70 down from the last
     caps = [piece(n) for n in names]
-    tw = sum(g.width for g, _ in caps) + gap * (len(caps) - 1); x = (W - tw) // 2
+    tw = sum(c[0].width for c in caps) + gap * (len(caps) - 1); x = (W - tw) // 2
     placed = []
-    low = wl - 10 * D   # the last cap's box bottom sits in the water; the ones above fade into the dark
-    for i, (g, wk) in enumerate(caps):
-        y = round(low - g.height - (len(caps) - 1 - i) * 70 * D); placed.append((g, x, y, wk)); x += g.width + gap
+    low = wl - 30 * D   # ART-W3CAP-b: every cap now stands on its stalk, the last one 30 px over the water
+    for i, (g, wk, st) in enumerate(caps):
+        y = round(low - g.height - (len(caps) - 1 - i) * 70 * D); placed.append((g, x, y, wk, st)); x += g.width + gap
     # the dark: shade the scene, a light round Pokey (on the second-to-last cap)
-    g, gx, gy, wk = placed[-2]
+    g, gx, gy, wk, _ = placed[-2]
     fx, fy = gx + wk[1] + (wk[2] - wk[1]) * 0.6, gy + wk[0]
     shade = Image.new('L', (W, H), 175); ImageDraw.Draw(shade).ellipse([fx - 120 * D, fy - 150 * D, fx + 120 * D, fy + 90 * D], fill=40)
     shade = shade.filter(ImageFilter.GaussianBlur(40 * D))
     S = Image.composite(Image.new('RGBA', (W, H), (0, 0, 0, 255)), S, shade)
-    for g, gx_, gy_, _ in placed:
+    for g, gx_, gy_, _, st in placed:
+        if st:   # the stalk from the cap box's bottom into the water (its foot 6 world px under the water line, hidden by the water redrawn)
+            # (a drop shorter than the stalk: drawn at 1x, its foot cut by the water; longer: stretched to reach it, never squashed)
+            si, dx = st; L = max(4, wl + 6 * D - (gy_ + g.height))
+            S.alpha_composite(si.resize((si.width, L), Image.LANCZOS) if L > si.height else si.crop((0, 0, si.width, L)), (gx_ + dx, gy_ + g.height))
         S.alpha_composite(g, (gx_, gy_))
+    # the water's top band redrawn over the stalks' feet (they grow FROM the water)
+    wt = Image.new('RGBA', (W, 6 * D), (8, 22, 26, 235)); S.alpha_composite(wt, (0, wl))
     S.alpha_composite(pk, (round(fx - PAX), round(fy - PAY)))
     ImageDraw.Draw(S).text((8, 8), f'MOCK-UP (scratch, not the engine): {label}', fill=(255, 255, 255, 200))
     S.convert('RGB').save(os.path.join(OUT, out), quality=90)

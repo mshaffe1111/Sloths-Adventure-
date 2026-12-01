@@ -39,26 +39,59 @@ def row(n, p):
     r = list(tl); im = Image.open(C + p['file']); cpu = p['cpu']; W, H = im.width / cpu, im.height / cpu
     wy, x0, x1 = p['walk']
     sc = H / PU; lo, hi = SCALE_RANGE['platform']
-    d = dict(id=f'w3-cap#{n}', source=SRC, file=f'origin/t-art-w3cap:{C}{p["file"]}', kind=KIND[n], w=im.width, h=im.height,
-             walk_y=wy, walk_x0=x0, walk_x1=x1, flat='y', float_class='grounded (its stalk stands in water; the foot fades into the water line)',
+    d = dict(id=f'w3-cap#{n}', file=f'origin/t-art-w3cap:{C}{p["file"]}', kind=KIND[n], w=im.width, h=im.height,
+             walk_y=wy, walk_x0=x0, walk_x1=x1, flat='y',
              world_best=3, worlds=WORLDS, no_fit=NOFIT, made_thing='n',
              engine_slot='landing/platforms solid fungus_shelf', layer='platform',
              footing=(f'the cap\'s top line: walk line y {wy} from x {x0} to {x1} (cut px; {wy / cpu:.0f} world px under the top of the box, '
-                      f'{(x1 - x0) / cpu:.0f} units to stand on). STANDS IN FOR {MAPS[n]}. Lay the box\'s bottom at or below the water line: the stalk fades out there'),
+                      f'{(x1 - x0) / cpu:.0f} units to stand on). STANDS IN FOR {MAPS[n]}. ' + ("Its stalk piece w3-cap#" + n + "-stalk is drawn under the box down to the surface below" if 'stalk' in p else "Lay the box\'s bottom at or below the water line: the stalk fades out there")),
              on_screen_px=f'{W:.0f}x{H:.0f} (world px: {cpu:g} cut px a unit)', ship_px=im.height,
              file_kb=f'{os.path.getsize(C + p["file"]) / 1024:.1f}', file_kb_ship='',
              draw_cost='one drawImage (an atlas cell once the 3-1 kit packs it)', used_in='none (not placed)',
              status='cut, not placed (ART-W3CAP): the 3-1 kit packs it and wires it into w3-shelf-hops', part='W3CAP',
              pokey_scale=f'{sc:.2f}', scale_ok='y' if (lo is None or sc >= lo) and (hi is None or sc <= hi) else 'n', scale_basis='drawn',
+             source=SRC2 if 'stalk' in p else SRC,
+             float_class=('grounded (it grows on its stalk piece from the water)' if 'stalk' in p else 'grounded (its stalk stands in water; the foot fades into the water line)'),
              notes=(f'Take {p["take"]} (ART-W3CAP picked it by eye at phone size against 3-1\'s stills: reference/qa-reports/ART-W3CAP/stills/). '
                     'The glow is painted on the cap (a light in the dark level); the engine\'s light is separate. The box is cut to 0.95 Pokey '
-                    'tall (the platform cap 1.0): the stalk\'s lower part fades to clear so it reads as sinking into the engine\'s water.'))
+                    'tall (the platform cap 1.0): the stalk\'s lower part fades to clear so it reads as sinking into the engine\'s water.'
+                    if 'stalk' not in p else ' Pass 2 (ART-W3CAP-b): organic irregular spots (the even rim row of dots gone), no bright band under the gills; '
+                    'cut at 0.90 Pokey with NO fade: its stalk piece carries on below.'))
     for k, val in d.items():
         if k in ix: r[ix[k]] = str(val)
     return r
 
 
-new = [row(n, p) for n, p in picks.items()]
+SRC2 = ('ART-W3CAP-b 2026-12-01 (R-165.636 pass 2; HF Qwen-Image-Edit-2511 img2img of the chosen takes from paste-ups '
+        'tools/art/hfw3cap/starts3.py, spec-w3cap3; cut tools/art/hfw3cap/cutcap.py GROW=1)')
+
+
+def stalk(n, p):
+    s = p['stalk']; r = list(tl); im = Image.open(C + s['file']); cpu = p['cpu']; W, H = im.width / cpu, im.height / cpu
+    d = dict(id=f'w3-cap#{n}-stalk', source=SRC2, file=f'origin/t-art-w3cap:{C}{s["file"]}',
+             kind=f'glowing grotto cap stalk (under w3-cap#{n}): a pale fungus stalk, faintly lit at its top by the cap, darkening down to the water',
+             w=im.width, h=im.height, walk_y='', walk_x0='', walk_x1='', flat='n',
+             float_class='grounded (it stands in the water: its foot is the water line; drawn under its cap, stretched to the drop)',
+             world_best=3, worlds=WORLDS.replace('a glowing cap over dark water', 'the stalk a glowing cap grows on, out of dark water'), no_fit=NOFIT, made_thing='n',
+             engine_slot='decor/support under w3-cap (not solid)', layer='support',
+             footing=(f'none (no one stands on it). Its top row meets the bottom row of w3-cap#{n}\'s box, {s["dx"]} cut px in from the cap box\'s '
+                      f'left; it is cut {H:.0f} world px long and is STRETCHED vertically to reach the surface below (3-1: 91-432 world px under '
+                      'a shelf-hops cap, median 283; ART-W3CAP-b REPORT): one piece, no tile, no seam'),
+             on_screen_px=f'{W:.0f}x{H:.0f} at 1x (stretched to the drop)', ship_px=im.height,
+             file_kb=f'{os.path.getsize(C + s["file"]) / 1024:.1f}', file_kb_ship='',
+             draw_cost='one drawImage, stretched (an atlas cell once the 3-1 kit packs it)', used_in='none (not placed)',
+             status='cut, not placed (ART-W3CAP-b): the 3-1 kit packs it and draws it under its cap', part='W3CAP',
+             pokey_scale=f'{H / PU:.2f}', scale_ok='y', scale_basis='drawn',
+             notes=f'From the same take as its cap ({p["take"]}), so the join is the take\'s own paint. Graded dimmer than the cap (the light is the cap\'s, not a beam).')
+    for k, val in d.items():
+        if k in ix: r[ix[k]] = str(val)
+    return r
+
+
+new = []
+for n, p in picks.items():
+    new.append(row(n, p))
+    if 'stalk' in p: new.append(stalk(n, p))
 last = max(i for i, r in enumerate(rows) if r[0].startswith(('w3-next#', 'w3-new#')))
 rows = rows[:last + 1] + new + rows[last + 1:]
 b = io.StringIO(); csv.writer(b, lineterminator='\r\n' if '\r\n' in raw[:2000] else '\n').writerows(rows)
