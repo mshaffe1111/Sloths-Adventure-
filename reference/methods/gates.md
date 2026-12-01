@@ -158,3 +158,7 @@ quiet container (a test that passes alone does not stand in for its shard).
 `node --test` given a wrong path runs whatever files it finds and exits 0: a box's importer run read '36/36, EXIT 0' when the set holds 86
 tests. A counts line is only proof when its '# tests N' matches the number the set is known to hold: write the expected N next to every
 total (from the last good run or the file list), and a mismatch is a red, not a pass.
+
+## A proof still comes from the built page (12-01, KIT-W3a-ai, CI #120)
+A still offered as proof of a draw or look change is taken from a FRESH load of the BUILT page (vite build, then a new browser page), never
+from a dev server after a hot reload, which can draw live what the built page does not. The report names the build hash beside each still.
