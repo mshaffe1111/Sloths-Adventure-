@@ -1,61 +1,66 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
-## EXACT NEXT STEP (box ai, KIT-W3a-ai; written 11:50 AM Tue 12-01 ET by `date`; on t-testlink-31, the PREVIEW branch: never lands)
-(Box ah's own entry is on t-kit-w3a 47310da7f; this branch was cut from the lane at 38adc917c.)
-PUSHED t-testlink-31 = e84be1407 (seed list + the lead's preview stopgap + tools/testlink/smoke31.mjs + boxai/ evidence) on box ah's
-9e3319b28 (the listing WIP). NEXT, the lead's: rebuild and republish Matt's test link from e84be1407 (`python3 tools/testlink/build.py`,
-then the Artifact tool; HANDOFF §6). Mine, still owed: the full unit rerun on the final tree (RUNNING at the line; its counts go in the
-next commit), and roadmapcheck + timecheck UNRUN (shallow clone: they need the full history; CI runs them).
-DONE, with counts:
- (1) 3-1's proven seed list: 'seedlist 3-1: 100 proven of 218 tried (46%), 1723 s; ... quiet line ... under 4 s on 100 of 100'
-     (boxai/seedlist-write.txt); seeds 1,3,4,5,6,7,8,9,10,17,... (2 out by itself: R-165.648). 'seedlist 3-1: PASS (100 seeds, each
-     clean on both settings)' (boxai/seedlist-check.txt). The yield is 46%, not box ah's 15/16: the tool tries seeds up to 218 and the
-     dark verdicts refuse the rest by name ('a sleeping light no stop wakes' 47+32, 'a gap with no light' 36+31, ...).
- (2) tsc 0; generality 'PASS' (26 literals, 26 known); knowncheck PASS; paintcheck --stages 3-1 '200 builds ... PASS ... unpainted 0'.
- (3) `BASE_PATH=/Sloths-Adventure-/ npx vite build` 'built in 9.92s'; chunkcheck PASS; artcheck PASS.
- (4) smoke, PRODUCTION build, from the menu (tools/testlink/smoke31.mjs built dist: Settings > About > ten taps on 'Shaffer' > World
-     Map > World 3 > 3-1), upright 390x844 and sideways 844x390: 'smoke31 built: PASS'; the list chunk 'seeds-3-1-CUy2Lch7.js' loads at
-     the stage start; 0 page errors, 0 failed requests (stills boxai/stills/SHEET-31-PROD-menu-start.jpg, 31-*-start-PROD.jpg).
- (5) A BLOCKER FOUND AND STOPPED (the lead's ruling, R-165.659 re-scoped by the lead to it): at the sky lip Pokey stood ON AIR. Cause
-     (draw spy + probes): protoArt.ts paintTile paints every bank into each 256 ground square (drawGround's vis is x-only) and
-     drawBankArt runs each bank's soil to the SQUARE's bottom, lowest bank first: in a down tower every bank higher in the same column
-     buried the banks under it (15-18 of 33-35 banks per roll, every bank from y ~7,200 down: boxai/bankprobe.mts). Preview-only
-     stopgap, gated on config.travel 'down' (engine.ts setGroundDown): a bank's soil stops at the nearest bank under it; the ground line
-     reads the banks near the square; a bounce cap's stalk (terrain.ts, ran to the view's bottom: a full-height grey bar the buried soil
-     had hidden) stops at the nearest solid under it. PROOFS, fresh loads of a development-mode build of the same tree served static:
-     1-1 upright ground band 'differing 0 of 497640' (SHEET-11-up-before-after-diff.jpg); the only other 'down' stage, 4-7
-     (stagePlan.ts:109), has 'banks: 0' and looks the same before/after (47-*-BEFORE/AFTER.jpg); 3-1 seed 3: Pokey on visible earth in
-     the lower tower and on the lip before, while and after the wake, both orientations, no seam where soil meets the bank below
-     (SHEET-31-up.jpg, SHEET-31-side.jpg, 31-*.jpg).
-REDS, file:line (none coded around, none edited; first run on a tree that changed under it): 59 draft-reader reds (ruling (1): files
- that ready 3-1's draft throw 'draft: 3-1 has no draft row', draftReady.ts:21). Others: the LISTING's (they read the replaced hand-built
- 3-1 or the old data; they move with 3-1's real build): artDress.test.ts:24/38 (HAND_STAGES['3-1'], w3Sections.ts:94); qaW123.test.ts:73
- ('deepGaps is not iterable'); stageModes.test.ts:73 (its data: only 4-7 travels down); stageQuality.test.ts:82 ('World 4 is shorter
- than World 3 (old-builder stages)'); stageSheets.test.ts:48 (3-1 draws 'w3-props', not 'foe:goldsnake'); rollGuard.test.ts:42 ('3-1
- ?layout=0: 7 s for a quick player (needs 100)': its time model reads x; 3-1 is 1280 wide, 10,000 deep). The ENGINE's: easyMode.test.ts:28
- (easyStage's flag step x-sorts a down stage's flags, easyMode.ts:515/538; play unaffected, engine.ts:3046 flagFurther; sent, the lead's
- number). MINE, transient: hangCover.test.ts (imported protoArt mid-edit); rootBots.test.ts:78 (W1 bots) to confirm on the rerun.
- w1Arc19.test.ts:191 is a TODO (R-165.312), not a red.
-ROUGH SPOTS (what Matt will see that is not finished): (1) the earth under each shelf is a pale stone pillar down to the shelf below: the
- stopgap's look, not designed art (the bricks ask for 'a ground chunk 0.48 Pokey tall'); (2) upright, the opening screen and the lower
- tower are mostly a dark field under Pokey until the glowworms wake; (3) the sky wakes on the LAST lip, ~930 px over the floor (the
- lead's ruling (2): as designed); (4) on Easy the flags are stored x-sorted (no play effect); (5) watch: on a cold dev server the list
- chunk came after the 3 s wait and 3-1 rolled an unlisted seed (122945); the production build loaded it at the stage start.
-POLISH CHECK: stills judged as Matt sees them, upright and sideways: lip before/while/after the wake, lower tower, start, World 3 card
- (boxai/stills/); Pokey stands on visible earth in every one; the bounce-stalk bar found in my own still and stopped (ZOOM-31-...jpg).
-METHOD USED: reference/methods/level.md's checks for a listed stage (seed list, its --check, the build), the lead's three proofs, and a
- draw spy (one frame's canvas calls that change one pixel, with their stacks: boxai/barspy.mjs) to name a draw line instead of guessing.
-LESSONS APPLIED: D19 (judge the screen the game draws), D15 (the measuring tool tested first: the pin shooter's 'none' and its
- object-vs-function hook found and fixed), D37 (claims carry a pasted run), D40, D59 (no gate left running unnamed), D62 (stills
- labelled by what the game BUILT: seed, travel), law 22 (no test or rule moved; the engine reds named, not coded around).
-LEARNED: (1) MY MISS: I sent the lead a cause (the y-blind ground line) on a still from a page that a dev hot reload had broken; it drew
- the ground live, not from the squares, so it 'proved' the wrong line. Every proof still comes from a FRESH load of a built page; a
- still taken across a file change (a seed list written, an edit) is thrown away. (2) A draw spy (pixel before/after each canvas call,
- with the stack) names the line in minutes where reading painters took an hour. (3) Removing a cover exposes what it hid: after the
- soil fix, look again for what was under it (the bounce stalk). (4) Painters written for a side-scroller (soil to the view's bottom, a
- stalk off the view) bury things in a down tower; a down stage needs every 'down off the view' painter checked.
-METHOD UPDATE (proposed): level.md, for any stage whose travel is not 'right': a still of the LOWER third pinned on a bank, and a draw spy
- at any spot where a piece looks missing, before any test link; and smoke31.mjs (or its general form) as the test link's menu-path smoke.
+## EXACT NEXT STEP (box ai, KIT-W3a-ai; written 12:20 PM Tue 12-01 ET by `date`; on t-testlink-31, the PREVIEW branch: never lands)
+(Box ah's own entry is on t-kit-w3a 47310da7f; this branch was cut from the lane at 38adc917c and sits on release 0.10.2's base.)
+PUSHED t-testlink-31 = 22cb1364c (code) + this report's commit. NEXT, the lead's (ruling 12-01): publish the 3-1 preview to a NEW private
+link that opens with '#autostart=1&level=3-1' (NOT over Matt's release-6 link: this base lacks 2-6..2-9 and releases 3-6). Mine, owed
+at the line: the full unit rerun on the final tree (RUNNING; counts in the next commit); roadmapcheck + timecheck UNRUN (shallow clone:
+they need the full history; CI runs them).
+DONE, with counts (every proof still from a FRESH load of a built folder; 'prod' = the shipping build, 'hooks' = a development-mode build
+of the SAME commit for the __engine pin; the build hash is in every still's name, boxai/stills/*@22cb1364c.jpg):
+ (1) 3-1's proven seed list: 'seedlist 3-1: 100 proven of 218 tried (46%), 1723 s; ... under 4 s on 100 of 100' (boxai/seedlist-write.txt);
+     seeds 1,3,4,5,6,7,8,9,10,17,... (2 out by itself: R-165.648). '--check: seedlist 3-1: PASS (100 seeds, each clean on both settings)'.
+     The yield is 46%: the dark verdicts refuse the rest by name ('a sleeping light no stop wakes', 'a gap with no light', ...).
+ (2) At 22cb1364c: tsc 0; generality PASS (26 literals, 26 known); knowncheck PASS; artcheck PASS; paintcheck --stages 3-1 '200 builds
+     ... PASS ... unpainted 0' (boxai/paintcheck-31.txt); `BASE_PATH=/Sloths-Adventure-/ npx vite build` 'built in 7.01s'; chunkcheck PASS.
+ (3) Fresh load of '#autostart=1&level=3-1' (hash only), upright 390x844 + sideways 844x390 (boxai/hashroute.mjs): prod and hooks
+     'PASS' x4: the World 3 card, then 3-1; the list chunk 'seeds-3-1-CUy2Lch7.js' loads; 0 page errors, 0 failed requests; hooks: 'sky
+     woke: 1', 'caps 1, each cap's stalk to the solid under it (px): [30]; caps with no solid under: 0'. The menu path too (Settings >
+     About > ten taps 'Shaffer' > World Map > World 3 > 3-1; tools/testlink/smoke31.mjs built): 'smoke31 built: PASS'.
+ (4) THE BLOCKER, STOPPED (preview-only stopgap, the lead's rulings; R-165.659 re-scoped by the lead to the burying; gated on a stage
+     whose config travels 'down', engine.ts setGroundDown): (a) protoArt.ts paintTile paints every bank into each 256 ground square
+     (drawGround's vis is x-only) and drawBankArt ran each bank's soil to the SQUARE's bottom: every bank higher in a column buried the
+     banks under it (15-18 of 33-35 per roll, boxai/bankprobe.mts). Now a bank's soil stops at the nearest bank under it (soilFloor).
+     (b) Painted lowest first, the soil stopping ON a lip covered its moss edge (seed 97, draw spy boxai/lipspy.mjs): on a down stage the
+     banks are painted highest first. (c) A bounce cap's stalk ran to the view's bottom through every shelf (terrain.ts:1343; the buried
+     soil had hidden it; draw spy boxai/barspy.mjs): it stops at the nearest solid under it, read from the stage's EVERY platform
+     (protoArt downStagePlatforms: with the painted kit, terrain gets only engine.ts:7613's paintedPlats). PROOFS: 1-1 upright ground
+     band before/after 'differing 0 of 497640' px (11-up-BEFORE/after); 'down' stages = 3-1 and 4-7 (stagePlan.ts:109): 4-7 'banks: 0',
+     looks the same before/after (SHEET-47-before-after); 3-1: Pokey on visible earth at the cap, in the lower tower, on the lip before,
+     while and after the wake, and on seed 97's lip, both orientations, no seam where soil meets the bank below (SHEET-31-up/side).
+REDS, file:line (first run on a tree that changed under it; none coded around, none edited; the rerun's counts follow): 59 draft-reader
+ reds (ruling (1): files that ready 3-1's draft throw 'draft: 3-1 has no draft row', draftReady.ts:21). The LISTING's (they read the
+ replaced hand-built 3-1 or the old data; they move with 3-1's real build): artDress.test.ts:24/38 (HAND_STAGES['3-1'], w3Sections.ts:94);
+ qaW123.test.ts:73 ('deepGaps is not iterable'); stageModes.test.ts:73 (its data: only 4-7 travels down); stageQuality.test.ts:82
+ ('World 4 is shorter than World 3 (old-builder stages)'); stageSheets.test.ts:48 (3-1 draws 'w3-props', not 'foe:goldsnake');
+ rollGuard.test.ts:42 ('3-1 ?layout=0: 7 s for a quick player (needs 100)': its time model reads x; 3-1 is 1280 wide, 10,000 deep). The
+ ENGINE's: easyMode.test.ts:28 (easyStage x-sorts a down stage's flags, easyMode.ts:515/538; play unaffected, engine.ts:3046). MINE,
+ transient: hangCover.test.ts (imported protoArt mid-edit). To confirm on the rerun: rootBots.test.ts:78 (W1 bots). w1Arc19.test.ts:191 is
+ a TODO (R-165.312).
+ROUGH SPOTS (what Matt will see that is not finished): (1) this preview is built on an older base: World 2's last stages are not in it;
+ it is for 3-1 only. (2) The earth under each shelf is a pale stone pillar down to the shelf below: the stopgap's look, not designed art
+ (the bricks ask for 'a ground chunk 0.48 Pokey tall'). (3) Upright, the opening screen and the lower tower are mostly a dark field
+ under Pokey until the glowworms wake. (4) Some light patches in the dark have hard straight edges (the glow's light boxes; seen
+ sideways at the lip, upright while the sky wakes). (5) The sky wakes on the LAST lip, ~930 px over the floor (the lead's ruling (2):
+ as designed). (6) On Easy the flags are stored x-sorted (no play effect). (7) WATCH: 4 of 10 fresh loads (this machine loaded by the
+ unit run) played an UNLISTED roll (122945 on dev, 103621, 119918, 73351, 16847 built) though the list chunk loaded: likely the 3 s list
+ wait (seedList.ts:131 SEED_LIST_WAIT_MS) ran out first; the rolls played clean (sky woke, caps on shelves), but they are not proven seeds.
+POLISH CHECK: every still judged as Matt sees it, upright and sideways (boxai/stills/); three rough spots found in my own stills and
+ stopped before the hash (the bounce-stalk bar, square seams from a line I then took out, seed 97's buried lip).
+METHOD USED: reference/methods/level.md's checks for a listed stage, the lead's proofs, and a one-frame draw spy (each canvas call that
+ changes one pixel, with its stack) to name the line instead of guessing.
+LESSONS APPLIED: D19, D15 (the pin shooter tested: its 'none', its object-vs-function hook, its camera wait, Dot's cards), D37, D40, D59,
+ D62 (stills labelled by what the game BUILT: seed, travel, build hash), law 22 (no test or rule moved; the engine reds named).
+LEARNED: (1) MY MISS: I sent the lead a cause (the y-blind ground line) on a still from a page a dev hot reload had broken; it drew the
+ ground live, so it 'proved' the wrong line, and that line later drew square seams and came out. Every proof still comes from a FRESH
+ load of a built page. (2) A draw spy names the line in minutes where reading painters took an hour; it found all three causes.
+ (3) A fix that uncovers something must be followed by a fresh look for what the cover hid (the stalk; then the buried lip on seed 97):
+ judge several seeds, not one. (4) Side-scroller painters (soil to the view's bottom, a stalk off the view, lowest first) bury things in
+ a down tower; every 'down off the view' painter needs checking for a down stage. (5) A pinned still waits for the camera to HOLD him
+ (and clears Dot's cards), or it shows an empty screen.
+METHOD UPDATE (proposed): level.md, for any stage whose travel is not 'right': stills of the lower third and of every sky/lip moment on
+ 3+ seeds from a fresh built load, a draw spy wherever a piece looks missing, before any link; and boxai/hashroute.mjs (or its general
+ form) as the preview link's smoke.
 
 ## EXACT NEXT STEP (box ag, KIT-W3a-ag; written 12:56 PM Mon 11-30 ET by `date`, at the line)
 Lane head: t-kit-w3a = e9ee431b4 + this commit. Chain: b2c26cd37 -> 2a515bb39 (ruling (b) BY HASH from d868293cc: w3.ts and w3Descent31.test
