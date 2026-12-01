@@ -17,6 +17,10 @@ LANDED TODAY ON t-eng-w3 (each freeze's totals files opened by the lead): b3c361
 -> 2d361eafe the shared World 3 bricks -> f042d8600 the thorn shelf mechanics (R-165.604 b) -> 0cf2f2622 3-1's look items 1-5 + the GLOWWORM SKY
 (passed the lead's look at pass 3; MATT APPROVED the look 7:23 PM: '3-1 is good to go' = the sky look, R-165.654; no more look passes) + R-165.650 (a zooming camera keeps its ground/wall tiles). LINE = 0cf2f2622.
 WED 2 AM, RESUME IN THIS ORDER (each from its branch's EXACT NEXT STEP; lanes back to the cap of 4):
+ 0. R-165.660 FIRST (found 12-01 11:50 AM): the World 3 line is on release 0.10.2, 1091 commits behind main; one xhigh engine box merges
+    origin/main into t-eng-w3 by hash (13 conflicted files: tower.ts, pipeline.ts, castBots.test.ts, firsttimer.ts lead), every shipped seed list +
+    the lock unchanged vs main, 3-1 R1 16/16 + teach lines; then CI #121's countermeasures (release.md step, build.py refuses a base behind
+    main's last release). Nothing else lands on the W3 line before it. 3-1's preview is on its OWN link until then, never over EnK5.
 1. K1 3-1: KIT-W3a-ah packet (reference/packets/2026-11-30/KIT-W3a-ah.md) from t-kit-w3a 8bb286369: merge 0cf2f2622 by hash; R1 is 15/16 on the
    ENGINE's R-165.648 (the dark judge does not share the tower's wall line: engine, 2 h, NO OWNER YET: give it the E lane first); w3Thorns :150/:189
    (R-165.651) re-run now the thorn shelves are in; name the sky lip on every S brick; READY-31.
