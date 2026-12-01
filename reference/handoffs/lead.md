@@ -17,7 +17,7 @@ LANDED TODAY ON t-eng-w3 (each freeze's totals files opened by the lead): b3c361
 -> 2d361eafe the shared World 3 bricks -> f042d8600 the thorn shelf mechanics (R-165.604 b) -> 0cf2f2622 3-1's look items 1-5 + the GLOWWORM SKY
 (passed the lead's look at pass 3; MATT APPROVED the look 7:23 PM: '3-1 is good to go' = the sky look, R-165.654; no more look passes) + R-165.650 (a zooming camera keeps its ground/wall tiles). LINE = 0cf2f2622.
 WED 2 AM, RESUME IN THIS ORDER (each from its branch's EXACT NEXT STEP; lanes back to the cap of 4):
- 0a. 3-1 PREVIEW (12-01): Matt's private link https://claude.ai/artifact/LvLLyy5SyqwwxQdEAPcNBP#autostart=1&level=3-1 = t-testlink-31 3099abd15
+ 0a. 3-1 PREVIEW (12-01): Matt's private link https://claude.ai/artifact/LvLLyy5SyqwwxQdEAPcNBP#autostart=1&level=3-1 = t-testlink-31 59040348f (v7)
     (never lands; on 0.10.2's base). It carries what the REAL listing must take, by commit: 66e18c0f1 the finish probe (seedlist applies it,
     both settings), aa630119b the list + stand-in (seed 3), 092c259d5 + 70b9a1307 + ed403fa9d Dot's climb-down lesson and the way-down
     trunk-top light. PM.md 4.9's finish check stands in front of every link. Open: R-165.664 (Dot's drop line blocks), R-165.665 (Easy seals drops).
