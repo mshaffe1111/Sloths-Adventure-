@@ -1,5 +1,71 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box aj, KIT-W3a-aj; written 1:58 PM Tue 12-01 ET by `date`; at my CONTEXT line; t-testlink-31, PREVIEW only)
+1. READ the two runs still going at the line (started 1:37 PM ET on aa630119b's tree), and put their counts in the next commit:
+   boxaj/seedlist-check.txt (`seedlist 3-1 --check`: its PASS/FAIL line, the probe's two count lines, EXIT) and boxaj/units.tap.txt
+   (671 files; '# tests/pass/fail', EXIT; reds so far = the base's known ones: artDress 'dressing adds pictures only', easyMode 'every
+   generated stage is still a good stage on Easy', dark/darkBots/darkHarness = 'draft: 3-1 has no draft row'). Any red not on box ai's
+   list (4df755e01: 68 fail) is traced to file:line, run alone on the base.
+2. OPEN, for the lead (not fixed, not mine): on 3-1 seed 7 sideways, a player at the first trunk-down sees Dot's bubble hold 'Then drop!
+   Little drops don't hurt.' (3-1.teach.drop, w3.ts:80; it waits for a drop he cannot make on a closed floor) with the climb-down line
+   queued behind it (+1) for 16 s+; upright the climb-down line shows 4 s after the lesson fires. The queue rule is DotGuide's (components/dot).
+3. drawcheck UNRUN (I changed drawing: two pooled light holes per on-screen way-down trunk top, in the dark only); roadmapcheck and timecheck
+   UNRUN (shallow clone); clipcheck/kbdcheck not touched (no screens).
+DONE, with counts (stills: boxaj/stills/, each named with its build hash; 'hooks' = NODE_ENV=development build of the same commit):
+ COMMITS: 66e18c0f1 the finish probe + its test (its own commit, for the real listing); 092c259d5 Dot's climb-down lesson + the dark light;
+  aa630119b the list + the stand-in; 70b9a1307 the climb-down line's 30 s wait.
+ (1) THE CHECK: tools/engine/finishProbe.ts (seedlist write and --check, both settings). finishProbe.test.ts: '# tests 5, pass 5' (5
+  expected): RED seed 6 Normal, RED seed 35 Easy only (one process, Normal/Easy/Normal, each setting played), GREEN seed 7 both settings.
+ (2) The 8 untraced: 7 finish with the climb down (layouts 7, 21, 28, 42, 47, 86, 90), 81 (seed 188) refused, no way on Normal.
+ (3) THE LIST: 'seedlist 3-1: combined 100 of 100 ordered seeds (15904 bytes)'. Re-laid: '130 kept of 182 tried', the probe refused 18;
+  every kept seed 'a closed floor whose only way down is a climb down' on Normal and Easy (the count line in each worker log). The 8
+  dropped are exactly the scope's 8 (6, 35, 122, 131, 152, 186, 187, 188); 8 new (219-234).
+ (4) STAND-IN: seed 3 (list index 1, its own roll), standIn31.ts; seedList.ts playSeedFor; standIn31.test.ts 2/2, RED on the old path
+  ('normal, layout 1: the stand-in's roll, not a search roll from 1').
+ (5) GATES at aa630119b: tsc 0; generality PASS (26 literals, 26 known); knowncheck PASS; artcheck PASS; paintcheck --stages 3-1 PASS
+  (EXIT 0, boxaj/paintcheck-31.txt); build 'built in 5.28s', chunkcheck PASS; at 70b9a1307: build 'built in 7.84s', chunkcheck PASS; Dot
+  test files 56/56 of 56; lessons.test 14/14; ciTests 4/4; seedlist+yield tests 14/14 of 14.
+ (6) THE RUNS TO THE EXIT on the built page (hooks build of aa630119b, fresh load '?layout=<i-1>#autostart=1&level=3-1'): the probe's way
+  played as a thumb tape, every frame one engine update (boxaj/run/runs.txt): 12/12 'EXIT REACHED at tape frame N of N', 0 page errors:
+  seeds 3 (the stand-in), 7, 9, 219 on Normal and 3, 7 on Easy, each upright 390x844 and sideways 844x390; each on the same frame as in
+  Node. Kept from harm as realPlay keeps him; with that off (UNSAFE) seed 7 still exits on frame 2348, and the lessons fire in order:
+  fruit, climb, gap, climbdown@y2630 (the first trunk-down), checkpoint, bounce, shrine.
+ (7) STILLS: the lip storey's trunk-down, pinned, before and after the wake, upright and sideways, seeds 7, 8, 18 (12, pin-*);
+  the runs' lip and lip-storey climb-down and exit stills (run-*); Dot's climb-down line on the bubble (idle-s7-normal-up@70b9a1307).
+ROUGH SPOTS (named, not hidden): (a) the Dot queue in step 2; (b) Dot's 3-1 teach lines run far behind where they belong ('Stand still...'
+ still queued at y 2630); (c) the trunk top still draws as a stump: the light shows the trunk going down under the floor, but the stump
+ shape is the trunk art's; (d) Easy's wider landing seals down-tower drops (easyMode.ts:162-170): 4 Easy rolls refused for it, the cause is
+ the engine job's; (e) a new player can get the climb-down lesson in World 1 (the lead: re-run 1-1's tierBots calibration and lock before
+ the real listing lands).
+POLISH CHECK: I looked at seed 7's lip storey sideways before the wake (the trunk visibly continues down through the floor, lit) and at the
+ first trunk-down when the lesson fires (a long lit trunk down the right wall; Dot's bubble on another line, rough spot (a)).
+LEARNED: (1) MY MISS: the probe set the setting by its stored key; difficulty.ts caches its first read, so my first list rebuild probed
+ Normal twice and kept 4 Easy no-ways; caught by checking the keep set against the scope; now Probe.setting + a throw + a one-process test.
+ (2) A harness that keeps Pokey from harm also keeps every lesson from firing (safeToStop): judge Dot's lines with it off. (3) A thumb tape
+ recorded on the real engine replays frame-exact on the built page: a scripted run to the exit costs one tape and one page load.
+ (4) Scope from one storey (box ai's lip) under-counted 21 vs 100: probe the whole stage from its start.
+METHOD UPDATE (proposed): level.md: every listed down/up stage runs the finish probe in its list; proofs of play use the tape runner
+ (boxaj/run/tape.mts + runTape.mjs), and lesson proofs run UNSAFE.
+LESSONS APPLIED: D15, D151, D168 (pre-freeze: whole test files of every changed source), D171 (the probe ran first), D173 (stills from fresh
+ built pages, hash in the name), D174, D175 (every roll finishes on the real engine), law 22 (no rule moved; the 'untaught climb' count
+ kept as a line, by the lead's ruling).
+THE SCOPE (box ai's 21/100 was wrong; corrected by the lead's ruling (A)): the finish probe (tools/engine/finishProbe.ts, commit 66e18c0f1) on
+ the OLD list's 100 layouts, each setting in its own process (boxaj/scope-100-final.txt): taught moves only (walk, run, drop, jump, climb up,
+ flick into a trunk): Normal 0/100, Easy 0/100 finish. With the climb down: Normal 96/100, Easy 95/100. No way at all: Normal 4 (seeds 6,
+ 131, 187, 188 = layouts 4, 56, 80, 81), Easy 5 (seeds 35, 122, 152, 186, 187 = layouts 18, 53, 63, 79, 80). Climb-downs on each way: 2 to 8
+ (most 4-5); the first near y 2600 on nearly every roll (the stone-pillar + thorn storey's right shelf, down the trunk at the right wall).
+ Box ai's 8 untraced: layouts 7, 21, 28, 42, 47, 86, 90 finish with the climb down on both settings; 81 (seed 188) has no way on Normal.
+ TRACED no-ways: seed 6 Normal (storey y 9477 wall to wall, cracks 14 and 18 px under a 44 px Pokey, no trunk); seed 35 Easy (Easy's wider
+ landing, easyMode.ts:162-170, grows a ledge across the storey's one drop at y 6112, leaving a 7 px crack; Normal keeps a 73 px drop):
+ FOR THE ENGINE JOB: Easy's landing widening must not close a drop on a 'down' stage. The other no-ways are refused untraced (the lead).
+R-165.661 CORRECTION: box ai's five 'unlisted' sightings (103621, 119918, 73351, 16847, 122945) are listed seeds' own rolls (layouts 38, 47,
+ 25, 0, 49): 29 of the 100 listed seeds play under their reroll's seed. The gap was real: generateStage's listed path read the layout number
+ as the seed while the list was away (stageGenerator.ts listed branch); now seedList.ts playSeedFor gives the row's stand-in.
+MY MISS (logged here, countermeasure in the commit): the probe set the setting by its stored key; difficulty.ts caches its first read, so
+ in one process the 'easy' run played Normal: the first list rebuild (13:08-13:23) never probed Easy and kept 4 Easy no-ways. Caught by
+ comparing its keep set with the scope. Fix: setDifficulty, Probe.setting (what the engine played), finishVerdict throws on a mismatch,
+ and the test runs Normal/Easy/Normal in one process (seed 35). The list was rebuilt from scratch (13:24).
+
 ## EXACT NEXT STEP (box ai, KIT-W3a-ai; LINE written 12:39 PM Tue 12-01 ET by `date`; STOPPED at my context line; t-testlink-31, PREVIEW only)
 HANDED OVER at my context line (12:41 PM ET), the lead's next ask, NOT started: Matt says "No way down I could see" (too dark below,
  or no ledge to drop to). On c22757744, both settings, upright 390x844 AND sideways 844x390, from the sky lip and every platform under

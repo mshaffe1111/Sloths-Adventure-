@@ -1,0 +1,13 @@
+seed 9 (roll 9) normal up: lip1-y10108: walk right at 461,10108; EXIT REACHED at tape frame 2188 of 2188; lip y 10108; page errors 0
+seed 3 (roll 3) normal up: lip1-y10079: walk right at 423,10079; EXIT REACHED at tape frame 2466 of 2466; lip y 10079; page errors 0
+seed 7 (roll 7) normal up: lip1-y9821: jump left at 426,9821; down2-y10081: CLIMB DOWN the trunk at x 103 at 108,10081; EXIT REACHED at tape frame 2348 of 2348; lip y 9821; page errors 0
+seed 9 (roll 9) normal side: lip1-y10108: walk right at 461,10108; EXIT REACHED at tape frame 2188 of 2188; lip y 10108; page errors 0
+seed 7 (roll 7) normal side: lip1-y9821: jump left at 426,9821; down2-y10081: CLIMB DOWN the trunk at x 103 at 108,10081; EXIT REACHED at tape frame 2348 of 2348; lip y 9821; page errors 0
+seed 3 (roll 3) normal side: lip1-y10079: walk right at 423,10079; EXIT REACHED at tape frame 2466 of 2466; lip y 10079; page errors 0
+seed 219 (roll 219) normal up: lip1-y10777: jump right at 937,10777; EXIT REACHED at tape frame 2332 of 2332; lip y 10777; page errors 0
+seed 7 (roll 7) easy up: lip1-y9809: walk left at 479,9809; down2-y10069: CLIMB DOWN the trunk at x 58 at 71,10069; EXIT REACHED at tape frame 2357 of 2357; lip y 9809; page errors 0
+seed 3 (roll 3) easy up: lip1-y10133: walk right at 44,10133; EXIT REACHED at tape frame 2689 of 2689; lip y 10133; page errors 0
+seed 219 (roll 219) normal side: lip1-y10777: jump right at 937,10777; EXIT REACHED at tape frame 2332 of 2332; lip y 10777; page errors 0
+seed 7 (roll 7) easy side: lip1-y9809: walk left at 479,9809; down2-y10069: CLIMB DOWN the trunk at x 58 at 71,10069; EXIT REACHED at tape frame 2357 of 2357; lip y 9809; page errors 0
+seed 3 (roll 3) easy side: lip1-y10133: walk right at 44,10133; EXIT REACHED at tape frame 2689 of 2689; lip y 10133; page errors 0
+ALL-RUNS-DONE

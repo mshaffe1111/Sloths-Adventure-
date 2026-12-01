@@ -1,0 +1,13 @@
+3-1 index 4 (roll 7) normal side pinned 163,10081 before: sky asleep (wake not asked); page errors 0 -> reference/qa-reports/KIT-W3a/boxaj/stills/pin-s7-lipstorey-side-before@aa630119b.jpg
+3-1 index 5 (roll 8) normal side pinned 155,9704 before: sky asleep (wake not asked); page errors 0 -> reference/qa-reports/KIT-W3a/boxaj/stills/pin-s8-lipstorey-side-before@aa630119b.jpg
+3-1 index 9 (roll 18) normal side pinned 1171,10286 before: sky asleep (wake not asked); page errors 0 -> reference/qa-reports/KIT-W3a/boxaj/stills/pin-s18-lipstorey-side-before@aa630119b.jpg
+3-1 index 4 (roll 7) normal side pinned 163,10081 wake: sky woken (wake woke); page errors 0 -> reference/qa-reports/KIT-W3a/boxaj/stills/pin-s7-lipstorey-side-wake@aa630119b.jpg
+3-1 index 5 (roll 8) normal side pinned 155,9704 wake: sky woken (wake woke); page errors 0 -> reference/qa-reports/KIT-W3a/boxaj/stills/pin-s8-lipstorey-side-wake@aa630119b.jpg
+3-1 index 9 (roll 18) normal side pinned 1171,10286 wake: sky woken (wake woke); page errors 0 -> reference/qa-reports/KIT-W3a/boxaj/stills/pin-s18-lipstorey-side-wake@aa630119b.jpg
+3-1 index 4 (roll 7) normal up pinned 163,10081 before: sky asleep (wake not asked); page errors 0 -> reference/qa-reports/KIT-W3a/boxaj/stills/pin-s7-lipstorey-up-before@aa630119b.jpg
+3-1 index 5 (roll 8) normal up pinned 155,9704 before: sky asleep (wake not asked); page errors 0 -> reference/qa-reports/KIT-W3a/boxaj/stills/pin-s8-lipstorey-up-before@aa630119b.jpg
+3-1 index 9 (roll 18) normal up pinned 1171,10286 before: sky asleep (wake not asked); page errors 0 -> reference/qa-reports/KIT-W3a/boxaj/stills/pin-s18-lipstorey-up-before@aa630119b.jpg
+3-1 index 4 (roll 7) normal up pinned 163,10081 wake: sky woken (wake woke); page errors 0 -> reference/qa-reports/KIT-W3a/boxaj/stills/pin-s7-lipstorey-up-wake@aa630119b.jpg
+3-1 index 5 (roll 8) normal up pinned 155,9704 wake: sky woken (wake woke); page errors 0 -> reference/qa-reports/KIT-W3a/boxaj/stills/pin-s8-lipstorey-up-wake@aa630119b.jpg
+3-1 index 9 (roll 18) normal up pinned 1171,10286 wake: sky woken (wake woke); page errors 0 -> reference/qa-reports/KIT-W3a/boxaj/stills/pin-s18-lipstorey-up-wake@aa630119b.jpg
+ALL-PINS-DONE
