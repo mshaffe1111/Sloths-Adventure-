@@ -1,0 +1,10 @@
+D168 protoArt set head 2deec411a (code 20a9e9b05) files 16 first src/game/bankCull.test.ts start 1:37PM
+EXIT 1 end 1:39PM
+# tests 124
+# pass 123
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+not ok 60 - a log on a stump is thin and its stump meets its underside (conditions 1)
+  location: '/home/user/Sloths-Adventure-/src/game/mixer/stumps.test.ts:40:1'

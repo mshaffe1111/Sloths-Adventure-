@@ -1,0 +1,14 @@
+const { chromium } = await import('/opt/node-tools/node_modules/playwright/index.mjs');
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+await ctx.route(/script\.google\.com/, (r) => r.abort());
+await ctx.addInitScript(() => { globalThis.__GEN2_DRAFT = '3-1'; });
+await ctx.route(/\/src\/main\.tsx(\?.*)?$/, async (r) => { const resp = await r.fetch(); r.fulfill({ response: resp, body: `import "/tools/engine/draftBoot.ts";\n${await resp.text()}` }); });
+const p = await ctx.newPage();
+await p.goto('http://127.0.0.1:5199/'); await p.waitForTimeout(3000);
+await p.evaluate(() => window.__play('3-1', 1)); await p.waitForTimeout(6000);
+const E = "(typeof window.__engine === 'function' ? window.__engine() : window.__engine)";
+const r = await p.evaluate((E) => { const e = eval(E); const st = e.currentStage; const x = st.spawnX, y = st.spawnY - 30;
+  return { seed: st.gen2?.seed, travel: st.config.travel, spawn: [x, st.spawnY], zones: (st.zones||[]).filter(z=>z.kind!=='dark').map(z => ({ k: z.kind, x0: Math.round(z.x0), x1: Math.round(z.x1), top: Math.round(z.top), bottom: Math.round(z.bottom), oldNear: !(x < z.x0 - 420 || x > z.x1), newNear: x >= z.x0 - 420 && x <= z.x1 && y >= z.top - 300 && y <= z.bottom + 300 })) }; }, E);
+console.log(JSON.stringify(r));
+await b.close();

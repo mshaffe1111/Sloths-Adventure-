@@ -1,0 +1,5 @@
+buildcheck ALONE head 8c7a1843b start 1:27PM
+buildcheck (1-1, budget p95 <= 150 ms at CPU x4): PASS
+  normal: p50 61 ms, p95 123 ms, max 179 ms (30 builds, CPU x4)
+  easy: p50 70 ms, p95 98 ms, max 101 ms (30 builds, CPU x4)
+EXIT 0

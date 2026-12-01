@@ -254,6 +254,19 @@ export function zoneLineWaits(z: { kind: string; lights?: readonly { sleep?: unk
   return hints.some((h) => h.teach && FIRST_OF[h.text] === thing && !h.shown && !(h.beforeX !== undefined && x > h.beforeX));
 }
 
+/**
+ * How far above or below a zone's box (world px) he may be and still be "near" it for its zone line: a third of an upright phone's view,
+ * so the zone is on his screen when Dot names it. 3-1's first look (TAIL-31-a): the line's proximity read x only, so a spore zone
+ * ~3,000 px down a DOWN tower fired "Sleepy spores puff out here." at spawn.
+ */
+export const ZONE_LINE_REACH_Y = 300;
+
+/** whether he is near enough a zone, on BOTH axes, for its zone line: up to 420 px before its left end (the lead-in a flat stage always
+ *  had), not past its right end, and within ZONE_LINE_REACH_Y of its box above or below (a tower's zone is said where he meets it) */
+export function zoneLineNear(z: { x0: number; x1: number; top: number; bottom: number }, x: number, y: number): boolean {
+  return x >= z.x0 - 420 && x <= z.x1 && y >= z.top - ZONE_LINE_REACH_Y && y <= z.bottom + ZONE_LINE_REACH_Y;
+}
+
 /** the Hush Fern, once its search has been taught: after he has walked past it twice (DOT-14) */
 export const FERN_HMM = 'Hmm, that fern...';
 

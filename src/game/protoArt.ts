@@ -1078,7 +1078,7 @@ export function drawEarthWall(ctx: CanvasRenderingContext2D, wall: { x0: number;
  * (X shaded) darkened by g toward D * 0.64 + shade * 0.36, the same pixels.
  */
 const WALL_SET_BACK: [number, number, number, number] = [28, 18, 8, 0.36];
-let wallChunks: { key: string; tiles: Map<string, HTMLCanvasElement | null>; order: string[]; epoch: Map<string, number> } | null = null;
+let wallChunks: { key: string; tiles: Map<string, HTMLCanvasElement | null>; order: string[]; epoch: Map<string, number>; at: Map<string, number>; last: number } | null = null;
 function drawWallChunks(
   ctx: CanvasRenderingContext2D, wall: { x0: number; x1: number; top: number; bottom: number }, view: { x0: number; x1: number; y0: number; y1: number },
   a: number, b: number, top: number, bottom: number,
@@ -1089,13 +1089,16 @@ function drawWallChunks(
   const scale = m.a;
   const deep = GROUND_FRAMES[kitWorld]?.deep;
   if (!deep) return false;
-  // (a sheet that arrived since is not in the key: the squares are painted again a few a frame, sheetsSince)
-  const key = `${kitWorld}|${scale.toFixed(4)}|${wall.x0},${wall.x1},${wall.top},${wall.bottom}`;
+  // (a sheet that arrived since is not in the key: the squares are painted again a few a frame, sheetsSince; nor is the scale, R-165.650:
+  // each square keeps the scale it was painted at and is drawn scaled until the zoom holds, as the ground's, drawGroundChunks)
+  const key = `${kitWorld}|${wall.x0},${wall.x1},${wall.top},${wall.bottom}`;
   if (!wallChunks || wallChunks.key !== key) {
     releaseWallChunks();
-    wallChunks = { key, tiles: new Map(), order: [], epoch: new Map() };
+    wallChunks = { key, tiles: new Map(), order: [], epoch: new Map(), at: new Map(), last: scale };
   }
   const c = wallChunks;
+  const held = Math.abs(scale - c.last) <= 1e-4 * scale;
+  c.last = scale;
   const cx0 = Math.floor(a / CHUNK), cx1 = Math.floor((b - 1e-6) / CHUNK);
   const cy0 = Math.floor(top / CHUNK), cy1 = Math.floor((bottom - 1e-6) / CHUNK);
   let budget = CHUNK_BUDGET;
@@ -1105,7 +1108,7 @@ function drawWallChunks(
     for (let cx = cx0; cx <= cx1; cx++) {
       const k = cx + ',' + cy;
       if (c.tiles.has(k) && !canvasLost(c.tiles.get(k), 'bank square')) {
-        if (c.tiles.get(k) && c.epoch.get(k) !== sheetEpoch.n) stale.push(k);
+        if (c.tiles.get(k) && (c.epoch.get(k) !== sheetEpoch.n || (held && c.at.get(k) !== scale))) stale.push(k);
         continue;
       }
       if (budget-- <= 0) {
@@ -1115,8 +1118,9 @@ function drawWallChunks(
       if (!c.tiles.has(k)) c.order.push(k);
       c.tiles.set(k, paintWallTile(wall, cx, cy, scale));
       c.epoch.set(k, sheetEpoch.n);
+      c.at.set(k, scale);
     }
-  budget = sheetsSince(c, stale, budget, (cx, cy) => paintWallTile(wall, cx, cy, scale));
+  budget = sheetsSince(c, stale, budget, (cx, cy) => paintWallTile(wall, cx, cy, scale), scale);
   const side = Math.ceil((CHUNK + 2 * CHUNK_PAD) * scale);
   const keep = Math.max(8, Math.floor(CHUNK_BYTES / 2 / (side * side * 4)));
   for (let i = 0; i < c.order.length && c.order.length > keep; ) {
@@ -1129,20 +1133,42 @@ function drawWallChunks(
     freeTile(c.tiles.get(k));
     c.tiles.delete(k);
     c.epoch.delete(k);
+    c.at.delete(k);
     c.order.splice(i, 1);
   }
-  // (a square not painted yet this frame: the whole wall is drawn live, as before)
-  if (missing) return false;
+  // (a square never painted yet: only those squares are drawn live this frame, clipped to them, the soil with its set-back shade as the
+  // live wall always was; a square with a tile at any scale is never drawn live, R-165.650)
+  if (missing) {
+    ctx.save();
+    ctx.beginPath();
+    for (let cy = cy0; cy <= cy1; cy++)
+      for (let cx = cx0; cx <= cx1; cx++) if (!c.tiles.has(cx + ',' + cy)) ctx.rect(cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
+    ctx.clip();
+    ctx.beginPath();
+    ctx.rect(a, top, b - a, bottom - top);
+    ctx.clip();
+    drawSoil(ctx, kitWorld, a, b, top, bottom, view.y1, view.y0);
+    ctx.fillStyle = 'rgba(28, 18, 8, 0.36)';
+    ctx.fillRect(a, top, b - a, bottom - top);
+    ctx.restore();
+  }
   ctx.save();
   ctx.beginPath();
+  if (missing) {
+    for (let cy = cy0; cy <= cy1; cy++)
+      for (let cx = cx0; cx <= cx1; cx++) if (c.tiles.has(cx + ',' + cy)) ctx.rect(cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
+    ctx.clip();
+    ctx.beginPath();
+  }
   ctx.rect(a, top, b - a, bottom - top);
   ctx.clip();
-  const px = CHUNK * scale;
-  const pad = CHUNK_PAD * scale;
   for (let cy = cy0; cy <= cy1; cy++)
     for (let cx = cx0; cx <= cx1; cx++) {
-      const cv = c.tiles.get(cx + ',' + cy);
-      if (cv) ctx.drawImage(cv, pad, pad, px, px, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
+      const k = cx + ',' + cy;
+      const cv = c.tiles.get(k);
+      if (!cv) continue;
+      const s = c.at.get(k) ?? scale;
+      ctx.drawImage(cv, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
     }
   // the darkening with depth, by the view (drawSoil's, with the set-back shade folded into its colour)
   const [sr, sg, sb, sa] = WALL_SET_BACK;
@@ -1596,6 +1622,13 @@ interface GroundChunks {
   order: string[];
   /** the sheets' count (sheetEpoch) each square was painted at */
   epoch: Map<string, number>;
+  /** the screen scale each square was painted at (R-165.650: a zooming camera keeps its squares, drawn scaled until painted again) */
+  at: Map<string, number>;
+  /** the view height (depthView, rounded) each square's darkening was laid out for: it follows the zoom as the scale does */
+  dv: Map<string, number>;
+  /** the scale and view height the last frame was drawn at: squares of another are painted again only once the zoom holds */
+  last: number;
+  lastDv: number;
 }
 let chunks: GroundChunks | null = null;
 
@@ -1606,7 +1639,8 @@ let chunks: GroundChunks | null = null;
  * Returns the budget left.
  */
 function sheetsSince(
-  c: { tiles: Map<string, HTMLCanvasElement | null>; epoch: Map<string, number> }, stale: string[], budget: number, paint: (cx: number, cy: number) => HTMLCanvasElement | null,
+  c: { tiles: Map<string, HTMLCanvasElement | null>; epoch: Map<string, number>; at: Map<string, number> }, stale: string[], budget: number,
+  paint: (cx: number, cy: number) => HTMLCanvasElement | null, scale: number,
 ): number {
   for (const k of stale) {
     if (budget <= 0) break;
@@ -1615,6 +1649,7 @@ function sheetsSince(
     const old = c.tiles.get(k);
     c.tiles.set(k, paint(cx, cy));
     c.epoch.set(k, sheetEpoch.n);
+    c.at.set(k, scale);
     freeTile(old);
   }
   return budget;
@@ -1642,36 +1677,45 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
   // (only a plain scale and shift: squares can't be stamped under a turn or a skew)
   if (Math.abs(m.b) > 1e-6 || Math.abs(m.c) > 1e-6 || !(m.a > 0) || Math.abs(m.a - m.d) > 1e-6) return false;
   const scale = m.a;
-  // (a sheet that arrived since is not in the key: those squares are painted again a few a frame, the old ones drawn meanwhile, sheetsSince)
-  const key = `${kitWorld}|${groundLook ?? ''}|${scale.toFixed(4)}|${Math.round(depthView)}|${bankSig(banks)}`;
+  // (a sheet that arrived since is not in the key: those squares are painted again a few a frame, the old ones drawn meanwhile, sheetsSince.
+  // Nor are the scale and the view height (R-165.650): an eased zoom changed both every frame, every square was thrown away and the whole
+  // ground drawn live, 3-1's sky pull at 23.8 gradients a frame; each square keeps what it was painted at and is drawn scaled until the
+  // zoom holds, then painted again within the budget)
+  const dvNow = Math.round(depthView);
+  const key = `${kitWorld}|${groundLook ?? ''}|${bankSig(banks)}`;
   if (!chunks || chunks.key !== key || chunks.plats !== platforms) {
     releaseGroundChunks();
-    chunks = { key, plats: platforms, tiles: new Map(), order: [], epoch: new Map() };
+    chunks = { key, plats: platforms, tiles: new Map(), order: [], epoch: new Map(), at: new Map(), dv: new Map(), last: scale, lastDv: dvNow };
   }
   const c = chunks;
+  const held = Math.abs(scale - c.last) <= 1e-4 * scale && dvNow === c.lastDv;
+  c.last = scale;
+  c.lastDv = dvNow;
   const cx0 = Math.floor(view.x0 / CHUNK), cx1 = Math.floor(view.x1 / CHUNK);
   const cy0 = Math.floor(view.y0 / CHUNK), cy1 = Math.floor(view.y1 / CHUNK);
   let budget = CHUNK_BUDGET;
-  let missing = false;
+  let missing = 0;
   const stale: string[] = [];
   for (let cy = cy0; cy <= cy1; cy++)
     for (let cx = cx0; cx <= cx1; cx++) {
       const k = cx + ',' + cy;
       // (a square the phone took back is painted again)
       if (c.tiles.has(k) && !canvasLost(c.tiles.get(k), 'ground square')) {
-        // (an empty square, where no ground reaches, takes no sheet)
-        if (c.tiles.get(k) && c.epoch.get(k) !== sheetEpoch.n) stale.push(k);
+        // (an empty square, where no ground reaches, takes no sheet and has no scale)
+        if (c.tiles.get(k) && (c.epoch.get(k) !== sheetEpoch.n || (held && (c.at.get(k) !== scale || c.dv.get(k) !== dvNow)))) stale.push(k);
         continue;
       }
       if (budget-- <= 0) {
-        missing = true;
+        missing++;
         continue;
       }
       if (!c.tiles.has(k)) c.order.push(k);
       c.tiles.set(k, paintTile(platforms, banks, cx, cy, scale));
       c.epoch.set(k, sheetEpoch.n);
+      c.at.set(k, scale);
+      c.dv.set(k, dvNow);
     }
-  sheetsSince(c, stale, budget, (cx, cy) => paintTile(platforms, banks, cx, cy, scale));
+  sheetsSince(c, stale, budget, (cx, cy) => (c.dv.set(cx + ',' + cy, dvNow), paintTile(platforms, banks, cx, cy, scale)), scale);
   // (the oldest squares out of view go once too many are kept)
   const side = Math.ceil((CHUNK + 2 * CHUNK_PAD) * scale);
   const keep = Math.max(8, Math.floor(CHUNK_BYTES / (side * side * 4)));
@@ -1690,15 +1734,30 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
     freeTile(cv);
     c.tiles.delete(k);
     c.epoch.delete(k);
+    c.at.delete(k);
+    c.dv.delete(k);
     c.order.splice(i, 1);
   }
-  if (missing) return false;
-  const px = CHUNK * scale;
-  const pad = CHUNK_PAD * scale;
+  // (a square never painted yet: only those squares are drawn live this frame, clipped to them; a square with a tile at any scale is never
+  // drawn live, R-165.650)
+  if (missing > 0) {
+    ctx.save();
+    ctx.beginPath();
+    for (let cy = cy0; cy <= cy1; cy++)
+      for (let cx = cx0; cx <= cx1; cx++) if (!c.tiles.has(cx + ',' + cy)) ctx.rect(cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
+    ctx.clip();
+    // (the whole view, as the live ground always was: its darkening with depth is by the view; the clip keeps it to the unpainted squares)
+    if (groundLook === 'bough') drawBoughGround(ctx, banks, boughJoins, view);
+    else drawGround(ctx, platforms, banks, view);
+    ctx.restore();
+  }
   for (let cy = cy0; cy <= cy1; cy++)
     for (let cx = cx0; cx <= cx1; cx++) {
-      const cv = c.tiles.get(cx + ',' + cy);
-      if (cv) ctx.drawImage(cv, pad, pad, px, px, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
+      const k = cx + ',' + cy;
+      const cv = c.tiles.get(k);
+      if (!cv) continue;
+      const s = c.at.get(k) ?? scale;
+      ctx.drawImage(cv, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
     }
   return true;
 }

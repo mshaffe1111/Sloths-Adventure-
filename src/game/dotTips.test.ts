@@ -299,3 +299,24 @@ test("World 8 does not share darkStill: no World 8 dark zone has a sleeping ligh
   }
   assert.ok(darks > 0, 'World 8 lays dark zones');
 });
+
+// ENG-W3LOOK-a item 1 (3-1's first look, TAIL-31-a teachcard-01-start): the zone-line proximity read x only, so a spore zone ~3,000 px
+// BELOW him on a DOWN tower fired "Sleepy spores puff out here." at spawn, before the still teach. Near means near on both axes.
+test('a zone line is said only when he is near the zone on BOTH axes: never from a zone far below (or above) him', async () => {
+  const { zoneLineNear, ZONE_LINE_REACH_Y } = await import('./dotTips.ts');
+  const z = { x0: 200, x1: 600, top: 3400, bottom: 3600 };
+  // 3-1's spawn: x inside the zone's run, the zone 3,000 px down the tower
+  assert.equal(zoneLineNear(z, 140, 400), false, 'a zone 3,000 px below him is not "here"');
+  assert.equal(zoneLineNear(z, 400, 400), false, 'straight above it, through the floors, is not "here" either');
+  // reaching it from above, from below, and inside it
+  assert.equal(zoneLineNear(z, 400, z.top - ZONE_LINE_REACH_Y + 1), true, 'just within reach above the zone');
+  assert.equal(zoneLineNear(z, 400, z.top - ZONE_LINE_REACH_Y - 1), false, 'just past reach above the zone');
+  assert.equal(zoneLineNear(z, 400, z.bottom + ZONE_LINE_REACH_Y - 1), true, 'just within reach below (an UP stage)');
+  assert.equal(zoneLineNear(z, 400, 3500), true, 'inside the zone');
+  // the x reach is unchanged: 420 px of lead-in on the left, nothing past the zone's right end (a flat stage reads as before)
+  assert.equal(zoneLineNear(z, z.x0 - 419, 3500), true);
+  assert.equal(zoneLineNear(z, z.x0 - 421, 3500), false);
+  assert.equal(zoneLineNear(z, z.x1 + 1, 3500), false);
+  // the reach is a slice of an upright phone's view, never a whole tower
+  assert.ok(ZONE_LINE_REACH_Y > 0 && ZONE_LINE_REACH_Y <= 400, `ZONE_LINE_REACH_Y ${ZONE_LINE_REACH_Y}`);
+});
