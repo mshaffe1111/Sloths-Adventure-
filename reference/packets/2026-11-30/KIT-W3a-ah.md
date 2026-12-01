@@ -1,4 +1,4 @@
-# KIT-W3a-ah (3-1 box ah: the landings merged (shared bricks, thorn shelves), w3Tower + w3Thorns, the caps wired, the sky's lip named, READY-31). Written by the lead 11-30.
+# KIT-W3a-ah (3-1 box ah: the line merged (moon, shared bricks, thorn shelves, the sky), the sky's lip named, w3Tower + w3Thorns, READY-31). Written by the lead 11-30, updated Tue 12-01.
 
 You are KIT-W3a-ah, a Content member (effort: xhigh) on Sloths Rainforest Adventures: World 3's first level, 3-1 (the glowworm grotto,
 a DOWN tower). Matt (11-30): "big progress... focus, be aggressive". 3-1 rolls clean 16/16 on its real row and all three teach lines
@@ -15,14 +15,16 @@ STEPS:
 1. git checkout -B t-kit-w3a origin/t-kit-w3a (must be 8bb286369: ruling (b) on the lane; the moon b3c361eee merged; R1 15/16 = R-165.648,
    the dark judge vs the tower's wall line, the ENGINE's: named, never coded around). npm install --legacy-peer-deps.
 2. START w3Tower FIRST, in the background (run_in_background; it needs more than 8 minutes; no 'timeout' shorter than 30 min).
-3. As the lead sends each LANDED hash (the shared bricks, then the thorn shelves, then the sky, then R-165.648's fix): merge t-eng-w3 by
-   hash, tsc, generalitycheck, R1 (16, full counts), w3Teach31, w3Descent31. A moved roll: classify it on base + that landing alone first.
+3. MERGE THE LINE NOW: t-eng-w3 = 0cf2f2622 (the moonlight stair b3c361eee, the shared bricks 2d361eafe, the thorn shelves f042d8600, and
+   3-1's look items 1-5 + the GLOWWORM SKY 0cf2f2622: Matt APPROVED the sky's look, 12-01). Merge BY HASH; tsc, generalitycheck, R1 (16, full
+   counts), w3Teach31, w3Descent31. R1's 15/16 is R-165.648 (the ENGINE's: ENG-W3DARK-a fixes it today); a NEW moved roll: classify it on
+   base + that landing alone first. Later landings (R-165.648, the cap light, the bots, the caps' art) come as the lead sends each hash.
 4. w3Thorns (R-165.651): re-run :150 and :189 after the thorn shelves land; if still red, trace each to file:line (the kit's data, or the
    engine: then '@parent' with the trace, never coded around).
 5. THE CAPS: when the lead sends ART-W3CAP-b's judged hash: merge it by hash and wire capS/M/W + their stalks into w3-shelf-hops' pieces
    per the rows' mapping (no collider moves: R1 byte-identical in layout); a still of beat 3 upright + sideways at Pokey's scale.
-6. THE SKY: when the sky lands: name the sky lip on EVERY one of 3-1's S bricks (skyLip + DARK_SKY_PROPS, the piece's own data), a test that
-   every roll's S lays a named lip, and a plant; R1.
+6. THE SKY (it has landed): name the sky lip on EVERY one of 3-1's S bricks (skyLip + DARK_SKY_PROPS, the piece's own data), a test that
+   every roll's S lays a named lip, and a plant; R1; then one still of the sky waking on 3-1's REAL row (no hand-set lip), upright.
 7. READY-31.md current (R1-R7, each with its counts line or the item it waits on: R-165.648, the bots R-165.643, the cap light, R-165.649).
 Messages to the lead only for a question, a red of your own, a counts line asked for above, or the hand-over.
 THE BAR: every red named with its file:line, yours or inherited (run alone on the base). No claim without its counts line (CI #93). A

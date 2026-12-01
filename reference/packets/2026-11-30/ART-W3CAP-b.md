@@ -37,6 +37,9 @@ STEPS:
    origin/t-eng-w3look-c) to list WHICH pieces are drawn >2.5x shrunk and at what drawn size; re-ship each at its drawn size (the
    inventory's ship_px; no piece looks worse at 1x on a phone: a still of each before/after), artcheck PASS. Then the probe again:
    shrunk within 32 both ways. If it does not fit your box, the piece list goes at the top of your EXACT NEXT STEP.
+7. R-165.646 (after 1-6, if the box allows; else the top of your EXACT NEXT STEP): repaint kits/w3.webp's branch, branchCreak, snapL and snapR
+   frames as a GROTTO BOUGH in the same rects (the spec is at the top of origin/t-kit-w3-shared-2 3b8e1630b's REPORT EXACT NEXT STEP; the
+   catalog's stone rows are already 'grounded'); no collider moves; stills lit + dark, upright + sideways, 3-1 included.
 Messages to the lead only for a question, the stills, or the hand-over.
 THE BAR: no claim without its counts line (CI #93). A test you commit, you run first. Never change a rule or a test to get past a defect
 (law 22). THE BOX: 28 minutes or 320k context (a sandbox job may finish past the line; terminate it, then hand over). At the line: commit,
