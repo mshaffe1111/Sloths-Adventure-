@@ -1,0 +1,50 @@
+// #35 toy (ENG-BOTS31-i draft, NOT in the suite: RED on 95bbc038b+ff6e08f64; drop it into castBots.test.ts before the
+// "A way DOWN's own route" block to run it; DBG35=1 prints the child's frames). Reproduces: child 10.4 s, child Easy 10.4 s, expert 12.2 s.
+test('a way down: stopped from the air for a dark rim, come down on a bounce mushroom, he steers off it and stands on the floor (3-1 #35)', async () => {
+  // (3-1 Normal expert 27, ENG-BOTS31-h §3, traced to the frame in ENG-BOTS31-i: running off a ledge's end toward the floor's dark rim
+  //  (its landing's light asleep), the dark's stop is taken from the air (glowWait, R-165.580): steer back, then let go to come down
+  //  short of the rim and stand. He came down on the edge of a bounce mushroom standing on that floor; a bounce never lands him, so the
+  //  air stop held {} every frame and he bounced 9 s on the same edge (73.0-81.9). A person waiting for the light steps off the mushroom
+  //  onto the floor and stands there.)
+  const R = (await import('./firsttimer.ts')) as unknown as Record<string, FirstTimer>;
+  const thin = (id: number, x: number, y: number, width: number): Platform => ({ id, x, y, width, height: 24, type: 'solid' } as Platform);
+  const corners = [{ x: 1103, y: 5674 }, { x: 1019, y: 5674 }, { x: 981, y: 5803 }, { x: 461, y: 5777 }, { x: 300, y: 5777 }];
+  const route: Array<{ x: number; y: number }> = [];
+  for (let i = 0; i + 1 < corners.length; i++) {
+    const a = corners[i], b = corners[i + 1], n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 24));
+    for (let j = 0; j < n; j++) route.push({ x: a.x + ((b.x - a.x) * j) / n, y: a.y + ((b.y - a.y) * j) / n });
+  }
+  const floor = thin(9035, 796, 5803, 215), under = thin(9088, 609, 5950, 180), deep = thin(9089, 300, 6090, 300);
+  const bad: string[] = [];
+  for (const name of ['FT_CHILD', 'FT_CHILD_EASY', 'FT_MIDDLE', 'FT_MIDDLE_EASY', 'FT_EXPERT']) {
+    const who = R[name];
+    freshPhone(who.setting); setDifficulty(who.setting); Math.random = rng(1);
+    let air = 0, worst = 0, endX = 0, stopped = false;
+    type Bot = { e: { gameTime: number; glowWake: Map<number, number>; standingOnId: number }; glowStop: { rim: unknown } | null; glowRims: unknown; rimWatch: unknown };
+    // (the floor's left end is a dark rim whose landing's light sleeps; it wakes once he stands stopped on that floor, as a person's
+    //  waiting there wakes the glowworms)
+    const rim = { piece: under, dir: -1, x: under.x, y: under.y, land: { x: 555, y: 6090 }, light: { x: 522, y: 6166, r: 190, sleep: true, id: 99001 }, onto: deep, drop: true };
+    const run = new FirstTimerRun('2-2', 1, who, { route, cap: 15, onFrame: (sim: { p: { x: number; y: number; vx: number; grounded: boolean } }, b: unknown) => {
+      const bot = b as Bot, p = sim.p;
+      endX = p.x; if (process.env.DBG35 && name === "FT_CHILD" && Math.round(bot.e.gameTime * 30) % 15 === 0) console.log("DBGF", bot.e.gameTime.toFixed(2), Math.round(p.x), Math.round(p.y), p.grounded, p.vx, JSON.stringify(bot.glowStop && { air: (bot.glowStop as any).air, x: (bot.glowStop.rim as any).x }), JSON.stringify((b as any).standing ?? null), (b as any).glowGaveUp?.size);
+      if (!p.grounded && p.x > 820 && p.x < 940 && p.y < 5800) { air += 1 / 30; worst = Math.max(worst, air); } else if (p.grounded) air = 0;
+      if (!stopped && bot.glowStop && p.grounded && p.vx === 0) { stopped = true; bot.e.glowWake.set(rim.light.id, bot.e.gameTime); }
+    } } as never);
+    const sim = run.sim as unknown as { bare(p: Platform[]): void; stand(x: number, y: number): void; stage: { gen2?: unknown }; e: { player: { hp: number; maxHp: number }; currentStage: { config: { levelHeight: number } } } };
+    sim.bare([thin(9033, 1133, 5554, 123), thin(9034, 1011, 5674, 122), floor, { id: 9036, x: 834, y: 5773, width: 70, height: 30, type: 'bouncy' } as Platform,
+      thin(9037, 675, 5627, 121), thin(9038, 461, 5777, 214), thin(9039, 70, 5777, 391), thin(9085, 1011, 5803, 236), under, deep, thin(9099, 0, 6200, 1600)]);
+    sim.e.currentStage.config.levelHeight = 7000;
+    sim.stage.gen2 = { tower: { flow: 'down' } };
+    (run as unknown as { onTower: boolean }).onTower = true;
+    Object.assign(run as unknown as Bot, { glowRims: [rim], rimWatch: null });
+    // (the traced frame: t73.10, his first bounce off the mushroom's right edge, still heading left, the floor's rim 109 px on)
+    sim.stand(1100, 5674);
+    (run as unknown as { placeAt(x: number, y: number): void }).placeAt(905.1, 5773);
+    (sim as unknown as { fly(x: number, y: number, vx: number, vy: number): void }).fly(905.1, 5773, -172, -830);
+    (sim as unknown as { p: { facing: number } }).p.facing = -1;
+    sim.e.player.hp = sim.e.player.maxHp;
+    run.play();
+    if (worst > 2 || endX > 834) bad.push(`${name}: bounced ${worst.toFixed(1)} s on the mushroom, at x ${Math.round(endX)} after 15 s`);
+  }
+  assert.deepEqual(bad, [], bad.join('; '));
+});

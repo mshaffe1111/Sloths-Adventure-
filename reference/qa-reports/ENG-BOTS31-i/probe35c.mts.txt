@@ -1,0 +1,8 @@
+import { draftCheck } from './tools/engine/draft.ts';
+import { levelConfig } from './src/game/realPlay.ts';
+import { firstTimer, FT_EXPERT, FirstTimerRun } from './tools/inspect/firsttimer.ts';
+draftCheck(levelConfig('3-1'));
+const P = (FirstTimerRun as any).prototype;
+const os = P.overStop;
+P.overStop = function (r: any, d: any) { const v = os.call(this, r, d); const p = this.sim.p; if (v && this.t > 72) console.log(`t${this.t.toFixed(2)} overStop TRUE dir${d} p ${p.x.toFixed(1)},${p.y.toFixed(1)} v ${p.vx.toFixed(0)},${p.vy.toFixed(0)} rim x${r.x} y${r.y} dir${r.dir} piece #${r.piece.id} ${r.piece.x}-${r.piece.x + r.piece.width} light ${JSON.stringify(r.light)} land ${JSON.stringify(r.land)} runOff ${r.runOff}`); return v; };
+firstTimer('3-1', 27, FT_EXPERT, { cap: 74, dotSetting: true } as any);

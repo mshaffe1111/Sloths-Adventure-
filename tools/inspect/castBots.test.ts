@@ -176,6 +176,19 @@ test('a way down: the route never runs through a slot lower than his body; over 
   assert.ok(c.some((p) => p.x < block.x && Math.abs(p.y - 9675) < 1), `the way never reaches the floor past the block: ${JSON.stringify(c)}`);
 });
 
+test('a way down: a drop onto wood whose end is a step up within a hop is no pocket: he drops onto it, never detours up (3-1 seed 25 #50)', async () => {
+  const { towerCorners } = await import('./towerRoute.ts');
+  // (ENG-BOTS31-i: the first pocket rule read #50's left end as shut (#138's body 24 px over its top lies inside his height) and sent
+  //  the way up onto #101 and 800 px round, a new stall at #138 on expert 25. A person steps up the 24 px onto #138 and walks on.)
+  const plat = (x: number, y: number, width: number, height: number) => ({ x, y, width, height, type: 'solid' });
+  const on = plat(1059, 7922, 166, 90), drop = plat(870, 8059, 179, 90), high = plat(786, 7862, 180, 24);
+  const platforms = [on, drop, high, plat(475, 7862, 311, 24), plat(672, 8035, 180, 24), plat(361, 8035, 311, 24), plat(0, 8304, 1280, 24)];
+  const stage = { gen2: { plan: [{}], tower: { flow: 'down', route: { legs: [{ entry: { x: 1200, y: 7922 }, exit: { x: 510, y: 8304 } }], spawn: { x: 1200, y: 7922 } }, turns: [] } }, vines: [], platforms };
+  const c = towerCorners(stage as never, { x: 1200, y: 7922 })!;
+  assert.ok(c.some((p) => p.x >= drop.x && p.x <= drop.x + drop.width && Math.abs(p.y - drop.y) < 1), `the way never drops onto the wood under the end: ${JSON.stringify(c)}`);
+  assert.ok(!c.some((p) => Math.abs(p.y - high.y) < 1), `the way detours up onto the wood over it: ${JSON.stringify(c)}`);
+});
+
 // A way DOWN's own route (towerRoute.ts, ENG-W3a's skills, toys ENG-DOWNBOT; no stage's numbers). (1) A turn whose vine stands just past
 // his ledge's end goes straight down it: a corner in the air level with the ledge read as a gap to jump, and he jumped past the vine and
 // fell two storeys. A climb tower keeps its across-then-up corners. (2) A leg that drops with no vine walks off the end of each ledge and

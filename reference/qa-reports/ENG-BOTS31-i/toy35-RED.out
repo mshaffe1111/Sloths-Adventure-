@@ -1,0 +1,47 @@
+TAP version 13
+# DBG FT_CHILD 10.37 848 false 
+# DBG FT_CHILD_EASY 10.40 848 false 
+# DBG FT_MIDDLE 0.97 316 false 
+# DBG FT_MIDDLE_EASY 0.97 317 false 
+# DBG FT_EXPERT 12.20 570 false 
+# Subtest: a way down: stopped from the air for a dark rim, come down on a bounce mushroom, he steers off it and stands on the floor (3-1 \#35)
+not ok 1 - a way down: stopped from the air for a dark rim, come down on a bounce mushroom, he steers off it and stands on the floor (3-1 \#35)
+  ---
+  duration_ms: 715.153271
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/tools/inspect/castBots.test.ts:179:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    FT_CHILD: bounced 10.4 s on the mushroom, at x 848 after 15 s; FT_CHILD_EASY: bounced 10.4 s on the mushroom, at x 848 after 15 s; FT_EXPERT: bounced 12.2 s on the mushroom, at x 570 after 15 s
+    + actual - expected
+    
+    + [
+    +   'FT_CHILD: bounced 10.4 s on the mushroom, at x 848 after 15 s',
+    +   'FT_CHILD_EASY: bounced 10.4 s on the mushroom, at x 848 after 15 s',
+    +   'FT_EXPERT: bounced 12.2 s on the mushroom, at x 570 after 15 s'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'FT_CHILD: bounced 10.4 s on the mushroom, at x 848 after 15 s'
+    1: 'FT_CHILD_EASY: bounced 10.4 s on the mushroom, at x 848 after 15 s'
+    2: 'FT_EXPERT: bounced 12.2 s on the mushroom, at x 570 after 15 s'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/tools/inspect/castBots.test.ts:226:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1720.906282
+EXIT 1

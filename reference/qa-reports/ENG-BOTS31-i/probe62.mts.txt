@@ -1,0 +1,13 @@
+import { draftCheck } from './tools/engine/draft.ts';
+import { RealPlay, levelConfig } from './src/game/realPlay.ts';
+import { towerCorners } from './tools/inspect/towerRoute.ts';
+draftCheck(levelConfig('3-1'));
+const [y0, y1, x0, x1] = process.argv.slice(2).map(Number);
+const st: any = new RealPlay('3-1', 27).stage;
+for (const p of st.platforms) if (p.y >= y0 && p.y <= y1 && p.x + p.width >= x0 && p.x <= x1) console.log(`#${p.id} ${p.x}-${p.x + p.width} @${p.y} h${p.height} ${p.type}${p.pit ? ' pit:' + p.pit : ''}`);
+for (const v of st.vines ?? []) if (v.bottomY >= y0 && v.topY <= y1) console.log(`vine x${v.x} ${v.topY}-${v.bottomY} ${v.vineType}`);
+const T = st.gen2.tower; console.log('flow', T.flow, 'spawn', JSON.stringify(st.playerStart ?? T.route.spawn));
+T.route.legs.forEach((l: any, k: number) => { if (Math.max(l.entry.y, l.exit.y) >= y0 && Math.min(l.entry.y, l.exit.y) <= y1) console.log('leg', k, JSON.stringify(l), st.gen2.plan[k]?.join); });
+T.turns.forEach((t: any, k: number) => { if (t.to >= y0 && t.from <= y1) console.log('turn', k, JSON.stringify(t)); });
+const c = towerCorners(st, T.route.spawn)!;
+c.forEach((p, i) => { if (p.y >= y0 && p.y <= y1) console.log('corner', i, Math.round(p.x), Math.round(p.y)); });

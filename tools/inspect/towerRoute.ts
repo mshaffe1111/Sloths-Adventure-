@@ -88,13 +88,17 @@ export function towerCorners(stage: StageLike, spawn: Pt): Pt[] | null {
     }
     return [lo, hi];
   };
-  /** no way off the run of wood at `p`: each end walled (other wood's body inside his past it) or over nothing but a thorn bed */
+  /** no way off the run of wood at `p`: each end walled (other wood's body inside his past it, its top more than a hop over his feet:
+   *  a step up within a hop is a way off, seed 25's #50 under #138 24 px up) or over nothing but a thorn bed */
   const shut = (p: Pt): boolean => {
     const run = runOf(p);
     if (!run) return false;
     return ([-1, 1] as const).every((d) => {
       const end = d < 0 ? run[0] : run[1], off = d < 0 ? end - 30 : end + 30;
-      if (walledEnd(wood as Parameters<typeof walledEnd>[0], end, d, p.y)) return true;
+      if (walledEnd(wood as Parameters<typeof walledEnd>[0], end, d, p.y)) {
+        const step = wood.some((q) => q.y < p.y - 4 && q.y >= p.y - HOP && (d < 0 ? q.x + q.width >= end - ACROSS && q.x + q.width <= end + 2 : q.x <= end + ACROSS && q.x >= end - 2));
+        return !step;
+      }
       return !wood.some((q) => (q as { pit?: string }).pit !== 'hurt' && off >= q.x && off <= q.x + q.width && q.y > p.y + 4);
     });
   };
