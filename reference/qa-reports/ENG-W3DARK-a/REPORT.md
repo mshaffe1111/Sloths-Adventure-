@@ -1,12 +1,16 @@
 # ENG-W3DARK-a REPORT (t-eng-w3dark, from t-eng-w3 0cf2f2622). Stamped Tue Dec 1 10:27 EST 2026 (`TZ=America/New_York date`)
 
 EXACT NEXT STEP (the lead, 12-01 10:35 AM ET: usage limit at 93%, no new runs until after the Wed 2 AM ET reset): THE FREEZE for the
-batch, after that reset, on code head 1507d8531 (later commits here hold only reports and counts). First read t-eng-w3dark-late: it has
-my stage lock compare (base 0cf2f2622 vs mine, both lockall --layouts 16, compared with lockcmp.py) and suite shard 1/3's totals, both
-running at this line. Then run what is still missing, once: suite shards 2/3 and 3/3 (each total names a file it holds and is checked
-against the expected count: the line's count + 7 new tests in darkWalls/darkCaps), the CI tool line, tierBots, drawcheck, and
-ciTests.known (16 files) on both trees. Merge the line by hash first if it has moved. Then send the freeze to '@parent' with every
-totals file.
+batch, after that reset, on code head 1507d8531 (later commits hold only reports and counts). Late counts are in late-counts.txt:
+the stage lock is DONE (base 0cf2f2622 vs mine: '3264 builds base, 3264 builds mine, 0 builds differ; stages moved: []'). Suite shard
+1/3 (it holds darkBots.test.ts) is '# tests 1398 # pass 1396 # fail 1 # todo 1'.
+1. FIRST, the one red: src/game/gen2/darkBots.test.ts:602 "stuck at the dip's lip ([])". This plant is pinned to 'Normal roll 2' of
+   the dark toy row, and that row runs World 3's verdicts. It is NOT YET known whether it is mine or inherited: run it alone on base
+   0cf2f2622 and on 1507d8531. If it is mine (the judge now accepts a roll it used to refuse, so roll 2 moved), the plant finds its
+   roll BY PROPERTY (D151). What it checks stays the same (law 22).
+2. Then, once: suite shards 2/3 and 3/3, and 1/3 again after the fix (each total names a file it holds and is checked against the
+   expected count: the line's count + 7 new tests), the CI tool line, tierBots, drawcheck, and ciTests.known (16) on both trees. Merge
+   the line by hash first if it has moved. Then send the freeze to '@parent' with every totals file.
 
 ## What landed (test first: each toy failed on the line before its fix)
 1. **R-165.648**: the dark judge now uses the tower's wall line (dark.ts `held`, shared by `darkRims` and `rimEnds`). On the laid stage
@@ -34,7 +38,7 @@ totals file.
 - dark.test + glowStops + sporeBots: '# tests 35 # pass 35 # fail 0' (35 expected: 25 + 3 + 7 declared). The D168 set (13 files that
   read source as text): '# tests 200 # pass 200 # fail 0' (13 files given; the line has no count recorded to check against).
 - Lock: base 0cf2f2622 recorded 'lock: wrote 3264 builds of 102 stages'. Mine was still running at the line; the compare (lockcmp.py,
-  planted: one edited 3-1 build reads '1 builds differ; stages moved: [3-1]') goes to -late. Suite shard 1/3 was running at the line.
+  planted: one edited 3-1 build reads '1 builds differ; stages moved: [3-1]'): late, 0 builds differ. Shard 1/3: 1 red, above.
 - NOT RUN: the suite's 3 shards, the CI tool line, tierBots, drawcheck (they would not fit the box next to the locks).
 
 ## Polish check
