@@ -1,6 +1,16 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
 ## EXACT NEXT STEP (box ai, KIT-W3a-ai; LINE written 12:39 PM Tue 12-01 ET by `date`; STOPPED at my context line; t-testlink-31, PREVIEW only)
+HANDED OVER at my context line (12:41 PM ET), the lead's next ask, NOT started: Matt says "No way down I could see" (too dark below,
+ or no ledge to drop to). On c22757744, both settings, upright 390x844 AND sideways 844x390, from the sky lip and every platform under
+ it: (a) the next landing from each end (dx, dy), ON SCREEN and LIT when Pokey stands at that end, before and after the wake; (b) any way
+ down that is a long drop into darkness (how far, does it hurt, does the floor/exit show); (c) whether an end that looks like a way off
+ leads down, and whether the stopgap's pale pillar under a shelf makes a drop read as a solid wall. Fresh built pages only. Tools ready:
+ boxai/r662/getdown.mts gives every end's real landing (the (dx, dy) table is one line away); boxai/shootPin.mjs pins and shoots a spot
+ (pick 'xy:X,Y') on a development-mode build of the same commit; boxai/hashroute.mjs waits for the camera to hold him and clears Dot's
+ cards. What I already know that bears on it: seed 7's way on is a trunk top flush with a wall-to-wall floor (reads as a stump, nothing
+ shows a way down); and my rough spot (2): the soil under each shelf now draws as a pale pillar down to the shelf below, which CAN read
+ as a solid wall beside a drop: judge it on (c) before ruling the stopgap stays.
 FIRST, R-165.662 (Matt, on the preview c22757744: 'I get stuck on a platform and can't get down. Right after all the glowworms'):
  REPRO: listed seed 7 (layout 5), Normal. Sky lip #63 (358-514 @ 9821). The storey below, y 10081, spans the tower wall to wall:
  #114 0-129, #64 129-348, #113 348-873, #141 873-1153, #152 1153-1280. Real engine (boxai/r662/getdown.mts): every walk-off only lands
