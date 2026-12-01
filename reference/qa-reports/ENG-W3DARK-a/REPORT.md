@@ -1,12 +1,12 @@
 # ENG-W3DARK-a REPORT (t-eng-w3dark, from t-eng-w3 0cf2f2622). Stamped Tue Dec 1 10:27 EST 2026 (`TZ=America/New_York date`)
 
-EXACT NEXT STEP: run every gate once on head 4359df84f (or later) before the 5 PM freeze. Code head 1507d8531; the commits after it hold
-only this report, the turnover note and counts files. The gates: the suite's 3 shards (each total names a file it holds and is checked
-against the expected count, which is the line's count + 7 new tests in darkWalls/darkCaps), the CI tool line, tierBots, drawcheck, and
-ciTests.known (16 files) on both trees. Then finish the stage lock: lockall --layouts 16 was recorded on base 0cf2f2622
-(scratchpad lock-base.json) and on mine (lock-mine.json); compare them, and expect shipped stages to be byte-identical. If both logs
-finished, their counts are on t-eng-w3dark-late. Freeze to '@parent' by 5 PM with every totals file, for the 6 PM batch (the lead's
-standing order, 12-01).
+EXACT NEXT STEP (the lead, 12-01 10:35 AM ET: usage limit at 93%, no new runs until after the Wed 2 AM ET reset): THE FREEZE for the
+batch, after that reset, on code head 1507d8531 (later commits here hold only reports and counts). First read t-eng-w3dark-late: it has
+my stage lock compare (base 0cf2f2622 vs mine, both lockall --layouts 16, compared with lockcmp.py) and suite shard 1/3's totals, both
+running at this line. Then run what is still missing, once: suite shards 2/3 and 3/3 (each total names a file it holds and is checked
+against the expected count: the line's count + 7 new tests in darkWalls/darkCaps), the CI tool line, tierBots, drawcheck, and
+ciTests.known (16 files) on both trees. Merge the line by hash first if it has moved. Then send the freeze to '@parent' with every
+totals file.
 
 ## What landed (test first: each toy failed on the line before its fix)
 1. **R-165.648**: the dark judge now uses the tower's wall line (dark.ts `held`, shared by `darkRims` and `rimEnds`). On the laid stage
