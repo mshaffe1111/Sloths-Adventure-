@@ -219,6 +219,16 @@ export function provenSeedFor(stageId: string, n: number): number {
   if (!s.length) throw new Error(`gen2 ${stageId}: no proven seed list (tools/engine/seedlist.ts ${stageId})`);
   return s[((Math.floor(n) % s.length) + s.length) % s.length];
 }
+/**
+ * The seed a play of a listed stage builds for layout variant `n` (stageGenerator.ts generateStage's listed path): the list's own when it
+ * is in memory; else its STAND-IN's (the header's contract: a load that failed, or is held back past the app's wait, SEED_LIST_WAIT_MS,
+ * plays one proven layout, never a search roll off the list; R-165.661, 3-1 had no stand-in and the path read `n` as the seed); else, a
+ * stage whose row has no stand-in yet, `n` itself (its guard, provenGen2Stage)
+ */
+export function playSeedFor(stageId: string, n: number): number {
+  if (seedListReady(stageId)) return provenSeedFor(stageId, n);
+  return standIn(stageId)?.seed ?? n;
+}
 /** a listed seed's proven plan; undefined off the list. With the list not in memory (a failed load), the stand-in's own plan */
 export function provenPlan(stageId: string, seed: number): Replay | undefined {
   const L = list(stageId);

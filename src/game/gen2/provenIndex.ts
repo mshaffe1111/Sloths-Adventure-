@@ -17,5 +17,5 @@ export const PROVEN_INDEX: Record<string, { n: number; version: string; load: ()
   '2-3': { n: 100, version: '744601b3', load: () => import('./proven/seeds-2-3.ts') },
   '2-4': { n: 100, version: '08c32188', load: () => import('./proven/seeds-2-4.ts') },
   '2-5': { n: 100, version: 'bf327cfd', load: () => import('./proven/seeds-2-5.ts') },
-  '3-1': { n: 100, version: '6f308f98', load: () => import('./proven/seeds-3-1.ts') },
+  '3-1': { n: 100, version: 'd0305591', load: () => import('./proven/seeds-3-1.ts') },
 };
