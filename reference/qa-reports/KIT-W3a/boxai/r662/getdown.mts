@@ -5,9 +5,9 @@ import '/home/user/Sloths-Adventure-/src/game/headlessDom.ts';
 import { RealPlay, DT } from '/home/user/Sloths-Adventure-/src/game/realPlay.ts';
 import { loadSeedList } from '/home/user/Sloths-Adventure-/src/game/gen2/seedList.ts';
 await loadSeedList('3-1');
-const [a, b] = (process.argv[2] ?? '0-0').split('-').map(Number);
+const list = (process.argv[2] ?? '0').split(',').flatMap((r) => { const [x, y] = r.split('-').map(Number); return Array.from({ length: (y ?? x) - x + 1 }, (_, i) => x + i); });
 if (process.argv[3] === 'easy') localStorage.setItem('sloth_difficulty', 'easy');
-for (let v = a; v <= (b ?? a); v++) {
+for (const v of list) {
   const rp = new RealPlay('3-1', v);
   const st = rp.stage as any;
   const sky = (st.zones ?? []).find((z: any) => z.kind === 'dark' && z.sky)?.sky;
@@ -42,5 +42,7 @@ for (let v = a; v <= (b ?? a); v++) {
   const ok = exitP && seen.has(exitP.id);
   const stuck = [...edges].filter(([id, o]) => o.every((t) => t.startsWith('BLOCKED') || Number(t) === id)).map(([id]) => id);
   console.log(`L${v} seed ${st.gen2?.seed}: lip #${lipP?.id} y ${sky.lip.y}, exit #${exitP?.id} (${Math.round(st.exitTotemX)},${Math.round(st.exitTotemY)}); ${plats.length} pieces at/below the lip; lip reaches exit by walk-offs: ${ok ? 'YES' : 'NO'}; pieces blocked both ways: ${JSON.stringify(stuck)}`);
-  if (!ok || stuck.length) console.log('   ' + res.join('\n   '));
+  // (a climb trunk whose top is on a piece the lip reaches: going down it is held down at its top)
+  const trunks = (rp.vines as any[]).filter((t) => t.vineType === 'tree_climb' && [...seen].some((id) => { const q = (rp.platforms as any[]).find((pp) => pp.id === id); return q && Math.abs(t.topY - q.y) <= 8 && t.x >= q.x - 4 && t.x <= q.x + q.width + 4; }));
+  if (!ok) console.log(`   NO: ${trunks.length ? 'TRUNK-DOWN: ' + trunks.map((t: any) => `x ${Math.round(t.x)} top ${Math.round(t.topY)} to ${Math.round(t.bottomY)}`).join('; ') : 'no trunk top in reach (a hop or other)'}`);
 }

@@ -1,0 +1,58 @@
+L3 seed 20883: lip #62 y 10036, exit #65 (1225,10961); 15 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [65]
+   NO: TRUNK-DOWN: x 52 top 10267 to 10614
+L5 seed 7: lip #63 y 9821, exit #67 (1225,10775); 18 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [65,67]
+   NO: TRUNK-DOWN: x 103 top 10081 to 10428
+L6 seed 8: lip #57 y 9461, exit #60 (1225,10051); 10 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [60]
+   NO: TRUNK-DOWN: x 95 top 9704 to 10051
+L7 seed 9: lip #60 y 10108, exit #65 (1225,11012); 17 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [63,65]
+   NO: no trunk top in reach (a hop or other)
+L9 seed 25072: lip #58 y 9705, exit #63 (1225,10802); 23 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [63]
+   NO: TRUNK-DOWN: x 94 top 10108 to 10455
+L10 seed 18: lip #62 y 10039, exit #65 (1225,10633); 10 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [65]
+   NO: TRUNK-DOWN: x 1231 top 10286 to 10633
+L19 seed 55189: lip #59 y 10156, exit #63 (1225,10755); 11 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [61,63]
+   NO: TRUNK-DOWN: x 50 top 10408 to 10755
+L20 seed 42: lip #61 y 10115, exit #65 (1225,11178); 22 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [65]
+   NO: TRUNK-DOWN: x 1125 top 10484 to 10657
+L21 seed 47: lip #59 y 10075, exit #64 (1225,10988); 15 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [62,64]
+   NO: no trunk top in reach (a hop or other)
+L24 seed 56: lip #62 y 10082, exit #65 (1225,10679); 10 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [65]
+   NO: TRUNK-DOWN: x 1197 top 10332 to 10679
+L27 seed 62: lip #70 y 11231, exit #73 (1225,11833); 11 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [73]
+   NO: TRUNK-DOWN: x 87 top 11486 to 11833
+L28 seed 65: lip #57 y 10054, exit #62 (1225,10971); 17 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [60,62]
+   NO: no trunk top in reach (a hop or other)
+L37 seed 82: lip #62 y 9368, exit #66 (1225,9984); 12 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [64,66]
+   NO: TRUNK-DOWN: x 75 top 9637 to 9984
+L42 seed 96: lip #60 y 10466, exit #65 (1225,11376); 20 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [63,65]
+   NO: no trunk top in reach (a hop or other)
+L45 seed 104: lip #58 y 10260, exit #61 (1225,10865); 10 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [61]
+   NO: TRUNK-DOWN: x 1236 top 10518 to 10865
+L46 seed 110: lip #58 y 10384, exit #63 (1225,11480); 24 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [63]
+   NO: TRUNK-DOWN: x 1191 top 10786 to 11133
+L47 seed 119918: lip #58 y 10072, exit #63 (1225,10987); 16 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [61,63]
+   NO: no trunk top in reach (a hop or other)
+L52 seed 121: lip #56 y 9341, exit #61 (1225,10064); 14 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [61]
+   NO: TRUNK-DOWN: x 101 top 9717 to 10064
+L59 seed 145: lip #59 y 9426, exit #62 (1225,10023); 10 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [62]
+   NO: TRUNK-DOWN: x 84 top 9676 to 10023
+L62 seed 151: lip #60 y 10139, exit #63 (1225,10736); 10 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [63]
+   NO: TRUNK-DOWN: x 1193 top 10389 to 10736
+L63 seed 152: lip #69 y 11134, exit #73 (1225,11744); 12 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [71,73]
+   NO: TRUNK-DOWN: x 74 top 11397 to 11744
+L65 seed 159: lip #58 y 9855, exit #61 (1225,10450); 10 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [61]
+   NO: TRUNK-DOWN: x 64 top 10103 to 10450
+L68 seed 165: lip #57 y 9703, exit #62 (1225,10788); 24 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [62]
+   NO: TRUNK-DOWN: x 88 top 10094 to 10441
+L69 seed 166: lip #62 y 10152, exit #65 (1225,10757); 10 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [65]
+   NO: TRUNK-DOWN: x 1210 top 10410 to 10757
+L73 seed 186512: lip #59 y 9313, exit #63 (1225,9924); 11 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [61,63]
+   NO: TRUNK-DOWN: x 81 top 9577 to 9924
+L81 seed 188: lip #60 y 9933, exit #64 (1225,10991); 22 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [64]
+   NO: no trunk top in reach (a hop or other)
+L86 seed 213602: lip #60 y 9914, exit #65 (1225,10812); 17 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [63,65]
+   NO: no trunk top in reach (a hop or other)
+L90 seed 214764: lip #59 y 10084, exit #64 (1225,10990); 17 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [62,64]
+   NO: no trunk top in reach (a hop or other)
+L95 seed 211: lip #66 y 11038, exit #70 (1225,11754); 14 pieces at/below the lip; lip reaches exit by walk-offs: NO; pieces blocked both ways: [70]
+   NO: TRUNK-DOWN: x 54 top 11407 to 11754

@@ -1,6 +1,39 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
-## EXACT NEXT STEP (box ai, KIT-W3a-ai; written 12:20 PM Tue 12-01 ET by `date`; on t-testlink-31, the PREVIEW branch: never lands)
+## EXACT NEXT STEP (box ai, KIT-W3a-ai; LINE written 12:39 PM Tue 12-01 ET by `date`; STOPPED at my context line; t-testlink-31, PREVIEW only)
+FIRST, R-165.662 (Matt, on the preview c22757744: 'I get stuck on a platform and can't get down. Right after all the glowworms'):
+ REPRO: listed seed 7 (layout 5), Normal. Sky lip #63 (358-514 @ 9821). The storey below, y 10081, spans the tower wall to wall:
+ #114 0-129, #64 129-348, #113 348-873, #141 873-1153, #152 1153-1280. Real engine (boxai/r662/getdown.mts): every walk-off only lands
+ on a neighbour. The ONLY way on: a tree_climb trunk at x 103, top 10081 (flush with the floor, under #114) to 10428; 'hold down 3 s'
+ at its top climbs him down to y 10428 #66 (boxai/r662/vinedown.mts); stills from a fresh built load: boxai/r662/SHEET-stuck-seed7@22cb1364c.jpg
+ (the floor reads closed; the trunk top reads as a stump at the wall).
+ SCOPE (all 100 layouts, Normal, walk-offs from every solid at/below the sky lip): 'lip reaches exit by walk-offs: NO' on 29/100.
+ TRUNK-DOWN (the only way on is a trunk whose top sits on the storey the lip hands him to), 21: layouts 3 (stand-in seed 20883), 5 (7),
+ 6 (8), 9 (stand-in 25072), 10 (18), 19 (stand-in 55189), 20 (42), 24 (56), 27 (62), 37 (82), 45 (104), 46 (110), 52 (121), 59 (145),
+ 62 (151), 63 (152), 65 (159), 68 (165), 69 (166), 73 (stand-in 186512), 95 (211). NO with no trunk top in reach, 8, NOT traced (a hop
+ or other): layouts 7 (9), 21 (47), 28 (65), 42 (96), 47 (stand-in 119918), 81 (188), 86 (stand-in 213602), 90 (stand-in 214764).
+ (My message to the lead listed '47?' among the trunks: wrong, seed 47 is layout 21, in the 8.) Easy NOT run.
+ CAUSE (the lead rules the fix; none made): the down tower turns at a wall by a climb trunk (gen2/tower.ts:1248-1255 stopVines; the
+ wall-to-wall guard tower.ts:512-517 counts the climb as the storey's way off), and climbing DOWN a trunk is taught nowhere in 3-1 (its
+ lines: 'Slide your thumb up to climb', 'Flick up into the trunk to grab it'; no down-climb line in src/game): the stage rule 'the first
+ appearance of a mechanic is taught' is missed, and the closed floor with a stump at the wall gives nothing to read.
+ NEXT (after the lead's ruling): the 8 untraced NO rolls; the same probe on Easy; the probe as a test on the real row (a closed storey
+ whose only exit is an untaught climb, by name).
+R-165.661 (the lead's number, for 3-1's REAL listing, no code now): a fresh load can play an UNLISTED roll though the list chunk loaded
+ (4 of 10 here: 103621, 119918, 73351, 16847; RealPlay layouts 3, 8, 9, 14, 15 built 20883, 18009, 25072, 34153, 36171): 3-1 has no
+ proven stand-in (seedList.ts:13-15's contract).
+TWO TRACES for the lead (no code): (1) Pokey half off the screen at the tower's right edge: the camera x is clamped to [0, levelWidth -
+ view] (engine.ts:6872) while he is held inside the mode's walls (engine.ts:989, applied engine.ts:2774): at the right wall he stands at
+ the clamped view's edge. The walls' numbers and TOWER.wall 70 (tower.ts:41) NOT traced. (2) Dot's 'Stand still. Glowworms wake...' with
+ '+3': the badge is the cards WAITING behind it (DotGuide.tsx:1268), not a repeat; a card shown while he moves is most likely a queued
+ one shown late; whether the line is laid more than once per roll NOT traced.
+UNITS, the full rerun on the final tree (units2): STILL RUNNING at the line (3772 results; no totals yet: INCOMPLETE, counts UNRUN).
+ Its reds so far, file:line: 59 draft-reader (ruling 1); artDress.test.ts:38, qaW123.test.ts:73, rollGuard.test.ts:42, stageModes.test.ts:73,
+ stageQuality.test.ts:82, stageSheets.test.ts:48 (the listing's, below); easyMode.test.ts:28 (the engine's); rootBots.test.ts:78 (W1 bots,
+ red on BOTH runs: NOT traced; my code is gated to down stages and 1-1 is pixel-identical, so most likely the base's, UNVERIFIED);
+ w1Arc19.test.ts:191 a TODO. hangCover.test.ts no longer red (it was my mid-edit).
+
+### Box ai, the preview proofs (written 12:20 PM Tue 12-01 ET)
 (Box ah's own entry is on t-kit-w3a 47310da7f; this branch was cut from the lane at 38adc917c and sits on release 0.10.2's base.)
 PUSHED t-testlink-31 = 22cb1364c (code) + this report's commit. NEXT, the lead's (ruling 12-01): publish the 3-1 preview to a NEW private
 link that opens with '#autostart=1&level=3-1' (NOT over Matt's release-6 link: this base lacks 2-6..2-9 and releases 3-6). Mine, owed
