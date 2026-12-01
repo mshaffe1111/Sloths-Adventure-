@@ -252,6 +252,22 @@ export function drawCrownArt(ctx: CanvasRenderingContext2D, p: { x: number; y: n
  * other tile mirrored, so banks, sections and the bake all meet with no seam and no repeat side by side. A bank's free end (nothing meets it
  * at its height) is the sheet's broken end (chaseBrokenL/R at the bough's thickness), never a square notch.
  */
+// (PREVIEW STOPGAP, t-testlink-31 ONLY, never lands: the lead's ruling, KIT-W3a-ai 12-01. A stage that travels DOWN stacks its banks in one
+// column: painted as ground, each bank's soil ran to the bottom of every square under it, so the banks below were buried, Pokey on air at
+// 3-1's sky lip. Set, a bank's soil stops at the nearest bank under it and the ground line reads the banks near the square only. The real
+// fix is R-165.659, the engine lane's, with a toy each way and the full gates; every other stage takes the old path untouched)
+let groundDown = false;
+/** the stage travels down (the engine sets it where the stage starts, from its config's travel) */
+export function setGroundDown(on: boolean) {
+  if (on === groundDown) return;
+  groundDown = on;
+  releaseGroundChunks();
+}
+/** the stage travels down (PREVIEW STOPGAP above: terrain.ts reads it for a bounce cap's stalk) */
+export const groundIsDown = () => groundDown;
+/** a bank's soil bottom on a down stage: the top of the nearest bank under it that overlaps it, else the view's */
+const soilFloor = (p: Platform, banks: Platform[], viewBottom: number) =>
+  Math.min(viewBottom, ...banks.filter((q) => q !== p && q.y > p.y + 2 && q.x < p.x + p.width && q.x + q.width > p.x).map((q) => q.y));
 let groundLook: 'bough' | undefined;
 /** the stage's ground look (the engine sets it where the stage starts, from GeneratedStage.groundLook) */
 export function setGroundLook(look: 'bough' | undefined) {
@@ -1499,7 +1515,7 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
     // end piece down to the floor and the pit showed a box-shaped cave there and a grey-green sliver, EN-W's Roughs 1-3, 11-11)
     const overHollow = (side: 'l' | 'r') => sideOverHollow(p, banks, side);
     const lips = p.pit === 'hurt' ? banks.filter((q) => q !== p && q.y < p.y && (Math.abs(q.x + q.width - p.x) < 2 || Math.abs(p.x + p.width - q.x) < 2)).map((q) => q.y) : [];
-    drawBankArt(ctx, p, { left: !touches('l') && !isWall && !overHollow('l'), right: !touches('r') && !overHollow('r'), leftStep: lower('l'), rightStep: lower('r'), bare: !!p.soil || isPocket(p, banks), lipless: p.pit === 'hurt', shadeFrom: lips.length ? Math.max(...lips) : undefined, underL: lipUnder(p, banks, false), underR: lipUnder(p, banks, true) }, false, view.y1 ?? 0, view, wall || undefined);
+    drawBankArt(ctx, p, { left: !touches('l') && !isWall && !overHollow('l'), right: !touches('r') && !overHollow('r'), leftStep: lower('l'), rightStep: lower('r'), bare: !!p.soil || isPocket(p, banks), lipless: p.pit === 'hurt', shadeFrom: lips.length ? Math.max(...lips) : undefined, underL: lipUnder(p, banks, false), underR: lipUnder(p, banks, true) }, false, groundDown ? soilFloor(p, banks, view.y1 ?? 0) : view.y1 ?? 0, view, wall || undefined);
   }
   // (gen2 World 1's dip pockets, over the banks: painted soil edge to edge under their lip, so a pocket reads as a soil hollow, not a
   // grey window; isPocket needs ownLook, which only gen2 World 1 sets, so every other stage draws as before)
@@ -1784,7 +1800,8 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
     drawBoughGround(g, banks, boughJoins, { x0: x - CHUNK_PAD - 300, x1: x + CHUNK + CHUNK_PAD + 300 }, true);
     return cv;
   }
-  groundDepth = groundLine(banks);
+  // (PREVIEW STOPGAP, groundDown above: on a down stage the line reads only the banks within a view of this square in y)
+  groundDepth = groundLine(groundDown ? banks.filter((q) => q.y > y - depthView && q.y < y + CHUNK + depthView) : banks);
   drawGround(g, platforms, banks, { x0: x - CHUNK_PAD - 300, x1: x + CHUNK + CHUNK_PAD + 300, y0: y - CHUNK_PAD, y1: y + CHUNK + CHUNK_PAD + 4 });
   groundDepth = null;
   return cv;

@@ -1,0 +1,37 @@
+== dev up 390x844
+  tester switch: ON
+  map shows: World 3, Mossy Grotto. Choose a world
+  stage node: Stage 3-1: Into the Grotto, Sprint
+  still /tmp/claude-0/-home-user-Sloths-Adventure-/4ab167d2-097c-5aa4-8411-092e3acb63da/scratchpad/smoke/dev7/3-1-up-0-map.png
+  the node tap opened the stage
+  still /tmp/claude-0/-home-user-Sloths-Adventure-/4ab167d2-097c-5aa4-8411-092e3acb63da/scratchpad/smoke/dev7/3-1-up-1-start.png
+  the lip's wood: [{"id":59,"x":829,"y":9866,"width":205,"height":90,"type":"solid","style":"moss_stone"}]
+  art near the lip: []
+  BUILT: travel down, flow down, graph w3-31-arc, seed 122945, 9879 px top to floor, 1 dark(s); start {"x":140,"y":580}; sky lip {"x":932,"y":9866} (floor y 10459)
+  still /tmp/claude-0/-home-user-Sloths-Adventure-/4ab167d2-097c-5aa4-8411-092e3acb63da/scratchpad/smoke/dev7/3-1-up-teach-3-dark.png
+  still /tmp/claude-0/-home-user-Sloths-Adventure-/4ab167d2-097c-5aa4-8411-092e3acb63da/scratchpad/smoke/dev7/3-1-up-3-dark.png
+  still /tmp/claude-0/-home-user-Sloths-Adventure-/4ab167d2-097c-5aa4-8411-092e3acb63da/scratchpad/smoke/dev7/3-1-up-4-down.png
+  still /tmp/claude-0/-home-user-Sloths-Adventure-/4ab167d2-097c-5aa4-8411-092e3acb63da/scratchpad/smoke/dev7/3-1-up-4b-lower.png
+  still /tmp/claude-0/-home-user-Sloths-Adventure-/4ab167d2-097c-5aa4-8411-092e3acb63da/scratchpad/smoke/dev7/3-1-up-5a-lip-before.png
+  still /tmp/claude-0/-home-user-Sloths-Adventure-/4ab167d2-097c-5aa4-8411-092e3acb63da/scratchpad/smoke/dev7/3-1-up-5-sky.png
+  still /tmp/claude-0/-home-user-Sloths-Adventure-/4ab167d2-097c-5aa4-8411-092e3acb63da/scratchpad/smoke/dev7/3-1-up-6-after.png
+  woke: sky 1, glowworm lights 119
+== dev side 844x390
+  tester switch: ON
+  map shows: World 3, Mossy Grotto. Choose a world
+  stage node: Stage 3-1: Into the Grotto, Sprint
+  still /tmp/claude-0/-home-user-Sloths-Adventure-/4ab167d2-097c-5aa4-8411-092e3acb63da/scratchpad/smoke/dev7/3-1-side-0-map.png
+  the node tap opened the stage
+  still /tmp/claude-0/-home-user-Sloths-Adventure-/4ab167d2-097c-5aa4-8411-092e3acb63da/scratchpad/smoke/dev7/3-1-side-1-start.png
+  the lip's wood: [{"id":66,"x":1031,"y":11038,"width":225,"height":90,"type":"solid","style":"moss_stone"}]
+  art near the lip: []
+  BUILT: travel down, flow down, graph w3-31-arc, seed 211, 11174 px top to floor, 1 dark(s); start {"x":140,"y":580}; sky lip {"x":1144,"y":11038} (floor y 11754)
+  still /tmp/claude-0/-home-user-Sloths-Adventure-/4ab167d2-097c-5aa4-8411-092e3acb63da/scratchpad/smoke/dev7/3-1-side-teach-3-dark.png
+  still /tmp/claude-0/-home-user-Sloths-Adventure-/4ab167d2-097c-5aa4-8411-092e3acb63da/scratchpad/smoke/dev7/3-1-side-3-dark.png
+  still /tmp/claude-0/-home-user-Sloths-Adventure-/4ab167d2-097c-5aa4-8411-092e3acb63da/scratchpad/smoke/dev7/3-1-side-4-down.png
+  still /tmp/claude-0/-home-user-Sloths-Adventure-/4ab167d2-097c-5aa4-8411-092e3acb63da/scratchpad/smoke/dev7/3-1-side-4b-lower.png
+  still /tmp/claude-0/-home-user-Sloths-Adventure-/4ab167d2-097c-5aa4-8411-092e3acb63da/scratchpad/smoke/dev7/3-1-side-5a-lip-before.png
+  still /tmp/claude-0/-home-user-Sloths-Adventure-/4ab167d2-097c-5aa4-8411-092e3acb63da/scratchpad/smoke/dev7/3-1-side-5-sky.png
+  still /tmp/claude-0/-home-user-Sloths-Adventure-/4ab167d2-097c-5aa4-8411-092e3acb63da/scratchpad/smoke/dev7/3-1-side-6-after.png
+  woke: sky 1, glowworm lights 131
+smoke31 dev: PASS

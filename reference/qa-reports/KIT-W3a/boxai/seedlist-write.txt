@@ -1,0 +1,6 @@
+  the list file src/game/gen2/proven/seeds-3-1.ts: 15976 bytes, its own chunk (the main script holds only its line in provenIndex.ts)
+seedlist 3-1: 100 proven of 218 tried (46%), 1723 s; the quiet line bound at 4 s: 0 clean seeds over it left out
+  quiet line (REPORTED, outro excluded; binds at FR9): longest 3.1 s, median 1.6 s, under 4 s on 100 of 100
+  outro (goal section): 320-419 px
+  yield, graph w3-31-arc: 100 kept of 218 fresh seeds tried (46%); refused by: dark: a sleeping light no stop wakes: the rim at x #, y # (right end o 47, dark: a gap with no light: the rim at x #, y # (left end of #-#), its  36, dark: a sleeping light no stop wakes: the rim at x #, y # (left end of 32, dark: a gap with no light: the rim at x #, y # (right end of #-#), its 31, dark: a step off lands him # px from a dark rim, under his stopping di 24
+exit 0
