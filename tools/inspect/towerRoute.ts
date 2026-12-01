@@ -7,6 +7,7 @@
  * leg's entry, the leg's exit; after the last leg, a last turn (if laid) to the shrine's ledge, then the shrine. No stage id or x.
  */
 import { walledEnd } from '../../src/game/gen2/tower.ts';
+import { JUMP_RISE } from '../../src/game/physics.ts';
 
 export interface Pt { x: number; y: number }
 
@@ -14,6 +15,8 @@ export interface Pt { x: number; y: number }
 const HOP = 60;
 /** px of gap at his own height a plain running jump spans (the bots' gap reads; a way down's level gaps are 88-96 px in World 3's kit) */
 const ACROSS = 130;
+/** px a plain jump takes him UP onto wood across a gap (a single rises JUMP_RISE; 8 px short of it, as the bots' own climbs read it) */
+const RISE = JUMP_RISE - 8;
 type StageLike = {
   gen2?: unknown; exitTotemX?: number; exitTotemY?: number; vines?: ReadonlyArray<{ x: number; topY: number; bottomY: number; vineType?: string }>;
   platforms?: ReadonlyArray<{ x: number; y: number; width: number; height?: number; type?: string }>;
@@ -85,6 +88,16 @@ export function towerCorners(stage: StageLike, spawn: Pt): Pt[] | null {
     }
     return [lo, hi];
   };
+  /** no way off the run of wood at `p`: each end walled (other wood's body inside his past it) or over nothing but a thorn bed */
+  const shut = (p: Pt): boolean => {
+    const run = runOf(p);
+    if (!run) return false;
+    return ([-1, 1] as const).every((d) => {
+      const end = d < 0 ? run[0] : run[1], off = d < 0 ? end - 30 : end + 30;
+      if (walledEnd(wood as Parameters<typeof walledEnd>[0], end, d, p.y)) return true;
+      return !wood.some((q) => (q as { pit?: string }).pit !== 'hurt' && off >= q.x && off <= q.x + q.width && q.y > p.y + 4);
+    });
+  };
   const dropTo = (a: Pt, b: Pt): Pt => {
     let at = a;
     for (let n = 0; n < 12 && b.y - at.y > HOP; n++) {
@@ -106,13 +119,22 @@ export function towerCorners(stage: StageLike, spawn: Pt): Pt[] | null {
       //  plain jump spans: across it first, then on from the far bank. A point across a gap level with his wood is a gap to jump, as the
       //  bots read it everywhere)
       const first = wood.filter((p) => offAt(toward) >= p.x && offAt(toward) <= p.x + p.width && p.y > at.y + 4).sort((p, q) => p.y - q.y)[0] as { pit?: string } | undefined;
-      if (!open(toward) || first?.pit === 'hurt') {
-        const across = wood.filter((p) => (p as { pit?: string }).pit !== 'hurt' && Math.abs(p.y - at.y) <= 4 && (toward > 0 ? p.x > hi + 2 && p.x - hi <= ACROSS : p.x + p.width < lo - 2 && lo - (p.x + p.width) <= ACROSS))
+      // (a pocket: the drop toward the way on lands on wood with no way off it, both its ends walled or over nothing (3-1's #62: a block
+      //  25 px over the thin ledge on the way-on side, the bank's face on the other). The way on from that ledge read as a slant through
+      //  the 25 px slot, a slot no body fits; he pressed into the block, hopped onto it and stepped back into the pocket, 1.6 s a loop
+      //  (ENG-BOTS31-h §2). A person jumps from the bank onto the wood over the pocket instead, up to a single's rise, and goes on from it)
+      const pocket = !!open(toward) && b.y - open(toward)!.y > HOP && shut({ x: offAt(toward), y: open(toward)!.y });
+      if (!open(toward) || first?.pit === 'hurt' || pocket) {
+        const reach = (p: (typeof wood)[number]) => (toward > 0 ? p.x > hi + 2 && p.x - hi <= ACROSS : p.x + p.width < lo - 2 && lo - (p.x + p.width) <= ACROSS);
+        const level = (p: (typeof wood)[number]) => Math.abs(p.y - at.y) <= 4 || (pocket && p.y < at.y - 4 && p.y >= at.y - RISE);
+        const across = wood.filter((p) => (p as { pit?: string }).pit !== 'hurt' && level(p) && reach(p))
           .sort((p, q) => (toward > 0 ? p.x - q.x : q.x + q.width - (p.x + p.width)))[0];
         if (across) {
-          const x = toward > 0 ? across.x + 24 : across.x + across.width - 24;
-          out.push({ x: toward > 0 ? hi - 8 : lo + 8, y: at.y }, { x, y: at.y });
-          at = { x, y: at.y };
+          // (onto wood higher than his own, the corner is at its near end: a chord further in cuts its top corner)
+          const inset = Math.abs(across.y - at.y) <= 4 ? 24 : 8;
+          const x = toward > 0 ? across.x + inset : across.x + across.width - inset;
+          out.push({ x: toward > 0 ? hi - 8 : lo + 8, y: at.y }, { x, y: across.y });
+          at = { x, y: across.y };
           continue;
         }
       }

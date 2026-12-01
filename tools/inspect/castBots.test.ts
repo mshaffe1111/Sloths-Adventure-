@@ -149,6 +149,33 @@ test('a way down: a gap at his height over a thorn bed is crossed (a jump), neve
   assert.ok(c.some((p) => p.x >= 696 && p.x <= 878 && Math.abs(p.y - 735) < 1), `the way never reaches the storey under: ${JSON.stringify(c)}`);
 });
 
+test('a way down: the route never runs through a slot lower than his body; over the wood that walls it, then off its far end (3-1 #62)', async () => {
+  const { towerCorners } = await import('./towerRoute.ts');
+  // (3-1 Normal expert 27, ENG-BOTS31-h §2: off a bank's end the only landing is a thin ledge in a pocket: a block 25 px over it on the
+  //  way-on side, the bank's face on the other. The route dropped into the pocket and slanted on through the 25 px slot under the block;
+  //  he pressed into the block, hopped onto it and stepped back into the pocket, 1.6 s a loop. A person jumps from the bank onto the
+  //  block (45 px up across 71 px) and walks off its far end.)
+  const plat = (x: number, y: number, width: number, height: number) => ({ x, y, width, height, type: 'solid' });
+  const bank = plat(895, 9465, 187, 90), block = plat(683, 9420, 141, 90), thin = plat(824, 9535, 71, 24);
+  const platforms = [bank, block, plat(458, 9675, 214, 90), thin, plat(672, 9675, 524, 24)];
+  const stage = { gen2: { plan: [{}], tower: { flow: 'down', route: { legs: [{ entry: { x: 1065, y: 9465 }, exit: { x: 458, y: 9675 } }], spawn: { x: 1065, y: 9465 } }, turns: [] } }, vines: [], platforms };
+  const c = towerCorners(stage as never, { x: 1065, y: 9465 })!;
+  // (his body: 48 px over his feet, gen2 tower.ts BODY_H; a point on a top touches it, never inside it; a walk-off's corner 8 px in from
+  //  an end slants down past that end, so 12 px at each end is the end itself)
+  const BODY = 48;
+  for (let i = 0; i + 1 < c.length; i++) {
+    const a = c[i], b = c[i + 1], n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 4);
+    for (let j = 0; j <= n; j++) {
+      const x = a.x + ((b.x - a.x) * j) / n, y = a.y + ((b.y - a.y) * j) / n;
+      const hit = platforms.find((p) => x > p.x + 12 && x < p.x + p.width - 12 && y - BODY < p.y + p.height - 2 && y > p.y + 2);
+      assert.equal(hit, undefined, `the way runs through wood or a slot lower than his body (${hit?.x}-${(hit?.x ?? 0) + (hit?.width ?? 0)} @${hit?.y}) at (${Math.round(x)}, ${Math.round(y)}) from (${a.x}, ${a.y}) to (${b.x}, ${b.y}): ${JSON.stringify(c)}`);
+    }
+  }
+  assert.ok(c.some((p) => p.x >= block.x && p.x <= block.x + block.width && Math.abs(p.y - block.y) < 1), `the way never goes over the block: ${JSON.stringify(c)}`);
+  assert.ok(!c.some((p) => p.x >= thin.x && p.x <= thin.x + thin.width && Math.abs(p.y - thin.y) < 1), `the way drops into the pocket: ${JSON.stringify(c)}`);
+  assert.ok(c.some((p) => p.x < block.x && Math.abs(p.y - 9675) < 1), `the way never reaches the floor past the block: ${JSON.stringify(c)}`);
+});
+
 // A way DOWN's own route (towerRoute.ts, ENG-W3a's skills, toys ENG-DOWNBOT; no stage's numbers). (1) A turn whose vine stands just past
 // his ledge's end goes straight down it: a corner in the air level with the ledge read as a gap to jump, and he jumped past the vine and
 // fell two storeys. A climb tower keeps its across-then-up corners. (2) A leg that drops with no vine walks off the end of each ledge and

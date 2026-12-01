@@ -1,0 +1,45 @@
+TAP version 13
+# Subtest: a way down: the route never runs through a slot lower than his body; over the wood that walls it, then off its far end (3-1 \#62)
+not ok 1 - a way down: the route never runs through a slot lower than his body; over the wood that walls it, then off its far end (3-1 \#62)
+  ---
+  duration_ms: 10.225913
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/tools/inspect/castBots.test.ts:152:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the way runs through wood or a slot lower than his body (824-895 @9535) at (857, 9538) from (865, 9535) to (458, 9675): [{"x":1065,"y":9465},{"x":903,"y":9465},{"x":865,"y":9535},{"x":458,"y":9675}]
+    + actual - expected
+    
+    + {
+    +   height: 24,
+    +   type: 'solid',
+    +   width: 71,
+    +   x: 824,
+    +   y: 9535
+    + }
+    - undefined
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+    x: 824
+    y: 9535
+    width: 71
+    height: 24
+    type: 'solid'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/tools/inspect/castBots.test.ts:171:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1673.855401
+EXIT 1
