@@ -12,7 +12,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { Platform } from '../types.ts';
 import type { Zone } from '../zones.ts';
-import { darkGaps, darkRims } from './dark.ts';
+import { darkGaps, darkLandings, darkRims, runOffRims } from './dark.ts';
 
 const W = 1280;
 const piece = (id: number, x0: number, x1: number, y: number, height = 40): Platform => ({ id, x: x0, y, width: x1 - x0, height, type: 'solid' });
@@ -52,4 +52,16 @@ test('R-165.648 planted: judged without the stage\'s walls (the lay\'s own pass)
   const named = darkGaps({ platforms: t.platforms, zones: [zone()], config: { levelWidth: W } }, 'easy');
   assert.ok(!named.some((m) => /rim at x 1256, y 1000/.test(m)), `the wall end is not named: ${named.join(' | ')}`);
   assert.ok(!named.some((m) => /rim at x 196, y 1270/.test(m)), `the walled end is not named: ${named.join(' | ')}`);
+});
+
+test('R-165.648: an end the walls hold is no step-off either: darkLandings judges no step off a walled end (it was named "the rim he left outside the dark", 3-1 x16 on the darkRims-only read)', () => {
+  // (U's left end lies under a ledge 100 px over it whose body fills his: he walks into its side; a step off there would land 12 px
+  //  from N's dark rim, its light asleep far under it)
+  const U = piece(11, 1047, 1239, 1000), lid = piece(12, 900, 1047, 900, 80), N = piece(13, 826, 1035, 1200), floor = piece(14, 0, W, 2400);
+  const z = { ...zone(), lights: [{ x: 1089, y: 2310, r: 190, sleep: true, id: 7 }] } as Zone;
+  const platforms = [U, lid, N, floor];
+  const named = darkLandings({ platforms, zones: [z], config: { levelWidth: W } }, 'normal');
+  assert.ok(!named.some((m) => /left end of 1047-1239/.test(m)), `no step off the walled end is judged: ${named.join(' | ')}`);
+  const runs = runOffRims({ platforms, zones: [z], config: { levelWidth: W } }, 'normal');
+  assert.ok(!runs.some((r) => r.piece === U && r.dir === -1), 'nor a run off it');
 });
