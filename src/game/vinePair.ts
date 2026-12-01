@@ -27,6 +27,15 @@ export function climbReach(v: Pick<Vine, 'pair'>, climbing: boolean): number {
   return (climbing ? HOLD_REACH : GRAB_REACH) + (v.pair ? v.pair / 2 : 0);
 }
 
+/**
+ * A trunk whose top is a FLOOR (a piece's top within 14 px of the trunk's top, the trunk within a grab's reach of it): its way on can be DOWN
+ * it (hold down at its top: engine.ts downAtTop), and a top flush with a floor reads as a stump. ONE test for Dot's climb-down lesson
+ * (lessons.ts pickLesson) and the dark's light at its top (engine.ts): R-165.662, Matt on 3-1, "No way down I could see"
+ */
+export function wayDownTrunk(v: { x: number; topY: number; vineType?: string }, platforms: ReadonlyArray<{ x: number; y: number; width: number; broken?: boolean }>): boolean {
+  return v.vineType === 'tree_climb' && platforms.some((p) => !p.broken && Math.abs(p.y - v.topY) <= 14 && v.x >= p.x - GRAB_REACH && v.x <= p.x + p.width + GRAB_REACH);
+}
+
 /** the climb's rustle: a soft grip per hand, about every 0.36-0.48 s on a single; quicker in step with a quicker climb */
 export function rustleGap(v: Pick<Vine, 'climbSpeed'>, rand: number): number {
   return (0.36 + rand * 0.12) * Math.min(1, CLIMB_SPEED / climbSpeedOf(v));

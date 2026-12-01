@@ -54,6 +54,26 @@ test('a trunk to climb, a vine to swing on, and the special platforms each get t
   assert.equal(pickLesson(plat('solid'), none), null);
 });
 
+test('a trunk whose top is the floor he stands on gets the climb-down lesson, once the climb lesson is had (R-165.662)', () => {
+  // (3-1's tower: a wall-to-wall floor, its way on a trunk down from its top, flush with the floor; he stands on that floor)
+  const floor = { x: 700, y: 500, width: 700, type: 'solid' };
+  const trunk = { x: 1120, topY: 500, bottomY: 850, vineType: 'tree_climb' };
+  const climbed = new Set<LessonId>(['climb']);
+  assert.equal(pickLesson(scene({ vines: [trunk], platforms: [floor] }), climbed), 'climbdown');
+  // (at a trunk's top at a floor's end, where the trunk stands just off it, within the grab's reach: the same)
+  assert.equal(pickLesson(scene({ vines: [{ ...trunk, x: 1430 }], platforms: [floor], px: 1380, view: { x0: 1000, x1: 1700, y0: 100, y1: 700 } }), climbed), 'climbdown');
+  // not: a trunk he climbs UP from the ground (its top far above him), a trunk out of reach along the floor, a top with no floor at it,
+  // or once it has been said
+  assert.equal(pickLesson(scene({ vines: [{ ...trunk, topY: 200 }], platforms: [floor] }), climbed), null);
+  assert.equal(pickLesson(scene({ vines: [{ ...trunk, x: 1300 }], platforms: [floor] }), climbed), null);
+  assert.equal(pickLesson(scene({ vines: [trunk], platforms: [{ ...floor, y: 700 }] }), climbed), null);
+  assert.equal(pickLesson(scene({ vines: [trunk], platforms: [floor] }), new Set<LessonId>(['climb', 'climbdown'])), null);
+  // its Dot line is the approved one (dotLinesData.ts lesson.climb.down), on each control
+  assert.equal(lessonDotLine('climbdown', 'screen')!.text, 'Slide your thumb down to climb down.');
+  assert.equal(lessonDotLine('climbdown', 'pad')!.text, 'Hold Pad down to climb down it.');
+  assert.equal(lessonDotLine('climbdown', 'keys')!.text, 'Hold S to climb down the trunk.');
+});
+
 test('a gap in the ground ahead gets its lesson, but a step or a join does not', () => {
   const ground = (x: number, w: number) => ({ x, y: 520, width: w, type: 'solid' });
   assert.equal(pickLesson(scene({ platforms: [ground(600, 600), ground(1340, 400)] }), none), 'gap');
