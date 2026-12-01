@@ -312,3 +312,10 @@ every rotation and whenever something looks off. Check per-task members at every
   the standard. The lead commits only through `bash tools/team/leadcommit.sh "<subject>" <paths>` (roadmapcheck by exit code, both branches).
 - **The time of any message, Matt's answers included, comes from `TZ=America/New_York date` run then (CI #105 recurrence, 11-27):** an
   AskUserQuestion answer carries no 'Now:' hook line, so a typed time is a guess.
+
+## 4.9 MATT FIRST, GATES BEHIND (Matt 12-01 10:16 AM: "why is 3-1 taking so long? ... you went right back into convenience. That's unacceptable.")
+A level goes on Matt's test link as a PLAYABLE DRAFT the day it rolls clean (rough spots listed in plain words); the READY gates, the bots
+and polish run BEHIND his play and never in front of it; his play decides which polish comes first. Work lands ONCE A DAY in one batch at a
+set time (6 PM ET), with one full gate run for the batch: a landing never re-gates because another landed. The bots are a background
+measurement, never a gate on Matt's link. Check every packet against this before it starts: "does this put something in Matt's hands
+sooner, or does it stand in front of him?"
