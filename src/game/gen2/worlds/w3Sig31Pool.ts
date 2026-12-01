@@ -11,8 +11,9 @@
  * exit's (E), not this brick's. Declared widest 210 + 14 + 220 + 48 + 14 + 340 + 48 = 894 px, inside the tower's bar (w3.ts
  * W3_TOWER_WIDEST, 1026 of the 1140 storey); every piece 190 px+ (the bar's 120 floor). The whole run dark (darkEnds 'glow', 3-1.md
  * :17-18). In 3-1's pool only (`feel` 3-1, `own`), so no other stage's roll moves. No stage, seed or x lives here.
+ * The glowworm SKY's lip (3-1.md beat 9; box ah): skyLip('b'), the rim over its 240-260 px drop, its longest: a stop there wakes the whole roof (gen2/dark.ts).
  */
-import { darkEnds } from '../dark.ts';
+import { darkEnds, skyLip } from '../dark.ts';
 import type { SectionTemplate } from '../types.ts';
 
 export const w3SigPoolDrop31: SectionTemplate = {
@@ -34,7 +35,7 @@ export const w3SigPoolDrop31: SectionTemplate = {
   exit: { piece: 'c', kind: 'ground' },
   exitDy: 460,
   // (the petal on the grotto floor's far half, out past both landings)
-  sockets: [...darkEnds('a', 'c', 'glow'), { id: 'petal', role: 'pickup', on: 'c', t: 0.75, dn: 34 }],
+  sockets: [...darkEnds('a', 'c', 'glow'), skyLip('b'), { id: 'petal', role: 'pickup', on: 'c', t: 0.75, dn: 34 }],
   mirrorable: false,
 };
 

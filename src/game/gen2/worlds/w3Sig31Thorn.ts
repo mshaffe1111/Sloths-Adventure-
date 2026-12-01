@@ -16,8 +16,9 @@
  * 0.48 Pokey tall of his 89.1 px), as 3-1's other ground bricks. Declared widest 230 + 96 + 240 + 48 + 14 + 220 + 48 (Easy's pads) =
  * 896 px, inside the tower's bar (w3.ts W3_TOWER_WIDEST, 1026 of the 1140 storey); every piece 200 px+ (the bar's 120 floor). The whole
  * drop dark (darkEnds 'glow', 3-1.md :17-18). In 3-1's pool only (`feel` 3-1, `own`). No stage, seed or x lives here.
+ * The glowworm SKY's lip (3-1.md beat 9; box ah): skyLip('a'), the rim over its 180-200 px drop: a stop there wakes the whole roof (gen2/dark.ts).
  */
-import { darkEnds } from '../dark.ts';
+import { darkEnds, skyLip } from '../dark.ts';
 import type { SectionTemplate } from '../types.ts';
 
 export const w3SigThornDrop31: SectionTemplate = {
@@ -40,7 +41,7 @@ export const w3SigThornDrop31: SectionTemplate = {
   exit: { piece: 'c', kind: 'ground' },
   exitDy: 360,
   // (the petal on the jump's shelf, past where the jump sets him down)
-  sockets: [...darkEnds('a', 'c', 'glow'), { id: 'petal', role: 'pickup', on: 'b', t: 0.7, dn: 34 }],
+  sockets: [...darkEnds('a', 'c', 'glow'), skyLip('a'), { id: 'petal', role: 'pickup', on: 'b', t: 0.7, dn: 34 }],
   mirrorable: false,
 };
 

@@ -1,0 +1,43 @@
+R1n: the REAL row, DRAFT_TABLE '3-1' kit 'w3-31' travel 'down'; its graphs: w3-31-arc=A Tg1:#soft Dc1_ Pf1<:#dark Xg1>:#dark R Dc1_ Wf1>:#dark@puff R Pb1< Cg1>:#dark@puff R Sg1_<:#dark E
+R1n normal 1: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1^< Xg1^> R Dc1_> Wf1^> R Pb< Cg1_> R Sg1_< E
+R1n easy 1: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1^< Xg1^> R Dc1_> Wf1^> R Pb< Cg1_> R Sg1_< E
+R1n normal 2: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1< Xg1> R Dc1_> Wf1> R Pb< Cg1> R Sg1_< E
+R1n easy 2: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 3
+    laid=A Tg1< Dc1_< Pf1< Xg1> R Dc1_> Wf1> R Pb< Cg1> R Sg1_< E
+    dark: a sleeping light no stop wakes: the rim at x 1256, y 6846 (right end of 914-1256), the light at x 1151, y 8135
+    dark: a sleeping light no stop wakes: the rim at x 24, y 7193 (left end of 24-196), the light at x 161, y 8308
+    dark: a sleeping light no stop wakes: the rim at x 196, y 7270 (left end of 196-383), the light at x 161, y 8308
+R1n normal 3: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cg1> R Sg1_< E
+R1n easy 3: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cg1> R Sg1_< E
+R1n normal 4: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cg1_> R Sg1_< E
+R1n easy 4: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cg1_> R Sg1_< E
+R1n normal 5: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1< Xg1> R Dc1_< Wf1> R Pb< Cg1_> R Sg1_< E
+R1n easy 5: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1< Xg1> R Dc1_< Wf1> R Pb< Cg1_> R Sg1_< E
+R1n normal 6: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1^< Xg1> R Dc1_> Wf1> R Pb< Cg1^> R Sg1_< E
+R1n easy 6: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1^< Xg1> R Dc1_> Wf1> R Pb< Cg1^> R Sg1_< E
+R1n normal 7: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1_< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sg1_< E
+R1n easy 7: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1_< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sg1_< E
+R1n normal 8: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sg1_< E
+R1n easy 8: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sg1_< E
+R1n COUNTS: 16 rolls on the real row: 15 clean, 0 refused on FLAGS ONLY, 1 refused on something else, 0 threw; 16/16 lay every asked beat
+R1n FAMILIES (rolls of 16 carrying each):
+  1/16 dark: a sleeping light no stop wakes: the rim at x #, y # (right end of #-#), the light at x #, y #
+  1/16 dark: a sleeping light no stop wakes: the rim at x #, y # (left end of #-#), the light at x #, y #
+  other-kind x2: dark: a sleeping light no stop wakes: the rim at x #, y # (left end of #-#), the light at 
+  other-kind x1: dark: a sleeping light no stop wakes: the rim at x #, y # (right end of #-#), the light at
+EXIT=0

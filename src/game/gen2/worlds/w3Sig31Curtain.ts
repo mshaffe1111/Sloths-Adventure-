@@ -13,8 +13,9 @@
  * as 3-1's other ground bricks. Declared widest 220 + 14 + 260 + 48 (Easy's pad) = 542 px, inside the tower's bar (w3.ts
  * W3_TOWER_WIDEST, 1026 of the 1140 storey); every piece 200 px+ (the bar's 120 floor). The whole drop dark (darkEnds 'glow', 3-1.md
  * :17-18). In 3-1's pool only (`feel` 3-1, `own`), so no other stage's roll moves. No stage, seed or x lives here.
+ * The glowworm SKY's lip (3-1.md beat 9; box ah): skyLip('a'), the rim over its 270-290 px drop: a stop there wakes the whole roof (gen2/dark.ts).
  */
-import { darkEnds } from '../dark.ts';
+import { darkEnds, skyLip } from '../dark.ts';
 import type { SectionTemplate } from '../types.ts';
 
 export const w3SigCurtainDrop31: SectionTemplate = {
@@ -35,7 +36,7 @@ export const w3SigCurtainDrop31: SectionTemplate = {
   exit: { piece: 'b', kind: 'ground' },
   exitDy: 280,
   // (the petal on the landing's far end, past where the walk-off sets him down)
-  sockets: [...darkEnds('a', 'b', 'glow'), { id: 'petal', role: 'pickup', on: 'b', t: 0.8, dn: 34 }],
+  sockets: [...darkEnds('a', 'b', 'glow'), skyLip('a'), { id: 'petal', role: 'pickup', on: 'b', t: 0.8, dn: 34 }],
   mirrorable: false,
 };
 

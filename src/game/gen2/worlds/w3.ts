@@ -26,7 +26,7 @@
 import { G } from '../../protoStage.ts';
 import { W3_31_SIG_THORN } from './w3Sig31Thorn.ts';
 import { W3_31_SIG_PUFF } from './w3Sig31PuffLit.ts';
-import { DARK_EMIT, DARK_GLOW_PROPS, darkEnds } from '../dark.ts';
+import { DARK_EMIT, DARK_GLOW_PROPS, DARK_SKY_PROPS, darkEnds } from '../dark.ts';
 import { lureEmitters, lureProps, type LureRow } from '../lureLay.ts';
 import { soundEmitters, soundProps, type SoundRow } from '../soundLay.ts';
 import { TYPE_OF_LETTER, type HazardDef, type HazardLay } from '../nodeAsks.ts';
@@ -846,5 +846,6 @@ export function kitLib31(): WorldKit {
   //  whole; the lead's ruling 11-29 on box aa, R-165.623)
   // (and 3-1's two roots bricks, introduce then develop: its windowed copies, same ids, above w3RootDown31; box af)
   const sections = M.sections.flatMap((t) => (t === w3StillDark ? [w3StillDark31] : t === w3Ledge ? [w3Arrive31, w3Ledge31] : t === w3RootDown ? [w3RootDown31] : t === w3TwoRoots ? [w3TwoRoots31, w3ThreeRoots31] : [t]));
-  return { ...k, manifest: { ...M, sections: [...sections, ...W3_31_GROUND, ...W3_31_PUFF, ...W3_31_SIG_CURTAIN, ...W3_31_SIG_POOL, ...W3_31_SIG_FUNGUS, ...W3_31_SIG_ROOTS, ...W3_31_SIG_SPRAY, ...W3_31_SIG_LIP, ...W3_31_SIG_LEDGE], graphs: { chunkSeconds: 60, list: [{ id: 'w3-31-arc', archetype: 'sprint', code: ARC_31 }], briefs: { [STAGE_31]: BRIEF_31 } } } };
+  // (and the glowworm SKY's lip prop: every 3-1 signature brick names its lip, skyLip; listed in THIS kit alone, so no other kit's roll moves)
+  return { ...k, manifest: { ...M, props: [...M.props, ...DARK_SKY_PROPS], sections: [...sections, ...W3_31_GROUND, ...W3_31_PUFF, ...W3_31_SIG_CURTAIN, ...W3_31_SIG_POOL, ...W3_31_SIG_FUNGUS, ...W3_31_SIG_ROOTS, ...W3_31_SIG_SPRAY, ...W3_31_SIG_LIP, ...W3_31_SIG_LEDGE], graphs: { chunkSeconds: 60, list: [{ id: 'w3-31-arc', archetype: 'sprint', code: ARC_31 }], briefs: { [STAGE_31]: BRIEF_31 } } } };
 }

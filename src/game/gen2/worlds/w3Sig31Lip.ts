@@ -15,8 +15,9 @@
  * 120 floor); the two shelves under a rim (b, d) 180 px+, the lip (c, reached by the hop up, under no rim) 140-160.
  * The whole run dark (darkEnds 'glow', 3-1.md :17-18). In 3-1's pool only (`feel` 3-1, `own`), so no other stage's roll moves. No
  * stage, seed or x lives here.
+ * The glowworm SKY's lip (3-1.md beat 9; box ah): skyLip('c'), the glowing lip over its 250-270 px fall: a stop there wakes the whole roof (gen2/dark.ts).
  */
-import { darkEnds } from '../dark.ts';
+import { darkEnds, skyLip } from '../dark.ts';
 import type { SectionTemplate } from '../types.ts';
 
 export const w3SigLipFall31: SectionTemplate = {
@@ -39,7 +40,7 @@ export const w3SigLipFall31: SectionTemplate = {
   exit: { piece: 'd', kind: 'ground' },
   exitDy: 405,
   // (the petal on the lip: the hop up is the reward's way)
-  sockets: [...darkEnds('a', 'd', 'glow'), { id: 'petal', role: 'pickup', on: 'c', t: 0.6, dn: 34 }],
+  sockets: [...darkEnds('a', 'd', 'glow'), skyLip('c'), { id: 'petal', role: 'pickup', on: 'c', t: 0.6, dn: 34 }],
   mirrorable: false,
 };
 

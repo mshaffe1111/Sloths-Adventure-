@@ -15,8 +15,9 @@
  * 180 + 14 + 228 + 14 + 228 + 14 + 228 (Easy's pads) = 906 px, inside the tower's bar (w3.ts W3_TOWER_WIDEST, 1026 of the 1140
  * storey); every piece 160 px+ (the bar's 120 floor). The whole run dark (darkEnds 'glow', 3-1.md :17-18). In 3-1's pool only
  * (`feel` 3-1, `own`), so no other stage's roll moves. No stage, seed or x lives here.
+ * The glowworm SKY's lip (3-1.md beat 9; box ah): skyLip('a'), the top of its three even 120-140 px steps: a stop there wakes the whole roof (gen2/dark.ts).
  */
-import { darkEnds } from '../dark.ts';
+import { darkEnds, skyLip } from '../dark.ts';
 import type { SectionTemplate } from '../types.ts';
 
 export const w3SigFungusSteps31: SectionTemplate = {
@@ -39,7 +40,7 @@ export const w3SigFungusSteps31: SectionTemplate = {
   exit: { piece: 'd', kind: 'ground' },
   exitDy: 390,
   // (the petal on the third shelf, between the last two drops)
-  sockets: [...darkEnds('a', 'd', 'glow'), { id: 'petal', role: 'pickup', on: 'c', t: 0.7, dn: 34 }],
+  sockets: [...darkEnds('a', 'd', 'glow'), skyLip('a'), { id: 'petal', role: 'pickup', on: 'c', t: 0.7, dn: 34 }],
   mirrorable: false,
 };
 

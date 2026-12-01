@@ -12,8 +12,9 @@
  * solid moss_stone', in game, 0.48 Pokey tall of his 89.1 px), as 3-1's other ground bricks. Declared widest 200 + 14 + 208 + 64 + 328
  * (Easy's pads) = 814 px, inside the tower's bar (w3.ts W3_TOWER_WIDEST, 1026 of the 1140 storey); every piece 140 px+ (the bar's 120
  * floor). The whole run dark (darkEnds 'glow', 3-1.md :17-18). In 3-1's pool only (`feel` 3-1, `own`). No stage, seed or x lives here.
+ * The glowworm SKY's lip (3-1.md beat 9; box ah): skyLip('b'), the rim over its 230-250 px drop, its longest: a stop there wakes the whole roof (gen2/dark.ts).
  */
-import { darkEnds } from '../dark.ts';
+import { darkEnds, skyLip } from '../dark.ts';
 import type { SectionTemplate } from '../types.ts';
 
 export const w3SigSprayDrop31: SectionTemplate = {
@@ -35,7 +36,7 @@ export const w3SigSprayDrop31: SectionTemplate = {
   exit: { piece: 'c', kind: 'ground' },
   exitDy: 350,
   // (the petal on the wide shelf, past where the jump out sets him down)
-  sockets: [...darkEnds('a', 'c', 'glow'), { id: 'petal', role: 'pickup', on: 'c', t: 0.75, dn: 34 }],
+  sockets: [...darkEnds('a', 'c', 'glow'), skyLip('b'), { id: 'petal', role: 'pickup', on: 'c', t: 0.75, dn: 34 }],
   mirrorable: false,
 };
 
