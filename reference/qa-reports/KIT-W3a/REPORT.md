@@ -1,5 +1,44 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box ah, KIT-W3a-ah; written 10:37 AM Tue 12-01 ET by `date`, at the line)
+THE LEAD'S ORDER (10:19 AM ET, Matt 10:16 AM: 3-1 on his test link TODAY as a playable draft; hash + stills to the lead BY 1:15 PM ET;
+a blocker the moment it is hit, never held for the line). Nothing else comes before it.
+ (1) DONE: the line merged. (2) DONE: the sky lip named. (3) NEXT, FIRST: LIST 3-1 FOR THE TEST LINK on t-testlink-31 (cut and pushed
+ at 38adc917c, the lane head; NEVER main or t-eng-w3). (4) push t-testlink-31, '@parent' the hash + upright and sideways stills.
+ DROPPED for now (later today): w3Tower, w3Thorns, READY-31.
+STEP 3's WORK, SCOPED (read, not yet changed): listing = what tools/engine/draftReady.ts readyDraft does in a process, made permanent:
+ (a) stageTable.ts: '3-1' leaves DRAFT_TABLE and joins STAGE_TABLE { kit: 'w3-31' } ('a draft leaves this table in the commit that
+ lists it'); (b) protoStage.ts:62 HAND_STAGES loses '3-1' (the hand-built 3-1, plan '3-1' at protoStage.ts:2307, is then unreached;
+ 'new replaces old' deletes it in the RELEASE, not on a test-link draft: the lead's call); (c) stagePlan.ts STAGE_PLAN[3][0] gets
+ travel 'down'; (d) 3-1's proven seed list (src/game/gen2/seedList.ts, tools/engine/seedlist.ts) from R1-CLEAN rolls only: on
+ 38adc917c seeds 1-8 Normal all clean, Easy all clean BUT easy 2 (R-165.648, the engine's: leave it out) (boxah/r1n-lip.txt);
+ (e) 16 files ready the draft (`git grep -l "readyDraft(STAGE_31)"`: 15 w3*.test.ts + tools/engine/runs/thornTower.ts), and readyDraft
+ THROWS once 3-1 is listed (draftReady.ts:22): each needs `if (draftRow(STAGE_31) && readied !== STAGE_31)` or the import dropped,
+ never a test's check moved; then tsc, the w3 test files, `BASE_PATH=/Sloths-Adventure-/ npx vite build`, the browser smoke (3-1 from
+ the menu, played to the sky lip, the sky wakes), stills upright + sideways.
+STEP 1 DONE (bb9d582da: t-eng-w3 0cf2f2622 merged BY HASH; ONE conflict, w3.ts's imports, kept both sides: the kit's 3-1 signature
+ imports and the line's w3LevelBricks): tsc 0 (boxah/tsc-merge.txt); generality PASS 26/26 (boxah/generality-merge.txt); 'R1n COUNTS: 16
+ rolls on the real row: 15 clean, 0 refused on FLAGS ONLY, 1 refused on something else, 0 threw; 16/16 lay every asked beat'
+ (boxah/r1n-merge.txt): the one red is easy 2, R-165.648 (the engine's), laid lines IDENTICAL to box ag's boxag/r1n-moon.txt.
+STEP 2 DONE (38adc917c): skyLip on each of the nine w3-31-sig-* bricks, on the rim over its longest drop (thorn a, puff a, curtain a,
+ pool b, fungus a, roots a, spray b, lip-fall c, ledge-leap c); DARK_SKY_PROPS in kitLib31 ALONE (World 3's shared kit unchanged: 3-2/3-3
+ never move). 'SSEC COUNTS: 16 rolls; ... rolls with a sky: 16/16' (was 0/16: boxah/ssec-before.txt -> ssec-lip.txt, probe/ssec.mts).
+ R1 unchanged: 'R1n COUNTS: 16 rolls on the real row: 15 clean, 0 refused on FLAGS ONLY, 1 refused on something else, 0 threw; 16/16 lay
+ every asked beat', laid lines identical (boxah/r1n-lip.txt). NEW src/game/gen2/worlds/w3Sky31.test.ts '# tests 3 # pass 3 # fail 0',
+ 'SKY31 counts: 16 rolls, 0 misses' (boxah/w3Sky31-green.txt); PLANT on the merge's data '# tests 3 # pass 0 # fail 3' (boxah/
+ w3Sky31-PLANT-no-lips.txt). w3Sig31 + t + v + w '# tests 17 # pass 17 # fail 0'; w3Teach31 '# tests 3 # pass 3 # fail 0'; tsc 0;
+ generality PASS.
+A FINDING (the engine's; NOT coded around; R-number the lead's): 3-1's signature lays 4-6 bricks into ONE glow dark (on normal 1 the
+ dark spans y 260-11565), and skyOn (gen2/dark.ts:311-316) gives the dark the sky of EVERY lip in turn, so the LAST lip laid wins: the sky
+ wakes on the signature's last brick (normal 1: lip y 10723, ~930 px above the floor y 11652), not its first. 3-1.md beat 9 asks the
+ wake at the top, THEN the long way down. The fix is the engine's (the first lip along the route keeps the sky) or the lead's ruling.
+w3Tower: started on bb9d582da, KILLED by the lead's order at 10:19 AM ET (no totals: boxah/w3Tower-merge.txt).
+POLISH CHECK: no stills this box (step 4's stills come from the test-link smoke). Nothing claimed on screen.
+LEARNED: (1) A signature laid as a CHAIN of bricks in one union dark lays one lip per brick; any per-zone 'one of X' the engine keeps
+ (z.sky) then goes to the last laid, so 'every brick names its lip' must be read with which lip the union keeps. (2) Listing a draft
+ is more than the table row: readyDraft's four moves (row, hand-built shadow, plan travel) plus every test that readies the draft.
+LESSONS APPLIED: D15, D40, D151, D153 (counts lines), D168, law 22 (the lip finding named, not coded around), rule 23 (the real row only).
+
 ## EXACT NEXT STEP (box ag, KIT-W3a-ag; written 12:56 PM Mon 11-30 ET by `date`, at the line)
 Lane head: t-kit-w3a = e9ee431b4 + this commit. Chain: b2c26cd37 -> 2a515bb39 (ruling (b) BY HASH from d868293cc: w3.ts and w3Descent31.test
  checked out from it, the net of 09c9619be + d868293cc; the first reading is NOT on the lane, side branch only, the engine's repro for
