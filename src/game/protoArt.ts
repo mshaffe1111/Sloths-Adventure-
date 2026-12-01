@@ -1469,7 +1469,9 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
     for (const [k, o] of pits) if (!shaded.has(k) && o.top >= y - 2) { shaded.add(k); if (!waterAcross(o.x0, o.x1)) pitShade(ctx, o); }
   };
   // (the lowest first: a pit's floor and its step go under the banks either side, whose faces then cover their ends)
-  for (const p of [...banks].sort((a, b) => b.y - a.y)) {
+  // (PREVIEW STOPGAP, groundDown above: on a down stage the HIGHEST first, so each lower bank's lip is painted over the soil that stops
+  // on it from above; lowest first, that soil covered the lip's moss edge and the two soils read as one column, Pokey on air at a lip)
+  for (const p of [...banks].sort((a, b) => (groundDown ? a.y - b.y : b.y - a.y))) {
     if (!vis(p)) continue;
     shadeUpTo(p.y);
     // (a pit's wall under a bank's end is that bank's soil already)
