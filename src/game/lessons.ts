@@ -498,14 +498,16 @@ export function cardSafe(s: CardSafety): boolean {
  * and the next line of the lesson follows it (grab the vine, then leap off it). The fuller wording stays in Pokey's Journal. The approved
  * lines are for a touch screen; a pad or a keyboard gets a short line of its own.
  */
-export const LESSON_DOT: Record<LessonId, { ids: string[]; topic: TopicId; pad?: string; keys?: string; padHeld?: string; keysHeld?: string }> = {
+export const LESSON_DOT: Record<LessonId, { ids: string[]; topic: TopicId; pad?: string; keys?: string; padHeld?: string; keysHeld?: string; waitMs?: number }> = {
   foe: { ids: ['lesson.foe.punch'], topic: 'foe', pad: 'Press Punch when it\'s close.', keys: 'Press J to punch it when it\'s close.' },
   nostomp: { ids: ['lesson.nostomp'], topic: 'foe', pad: 'Punch this one. Don\'t stomp it.', keys: 'Press J. Don\'t stomp this one.' },
   eagle: { ids: ['lesson.eagle.duck'], topic: 'foe', pad: 'Pad down to duck its dive.', keys: 'Press S to duck its dive.' },
   tough: { ids: ['lesson.tough'], topic: 'foe' },
   gap: { ids: ['lesson.gap.jump'], topic: 'gap', pad: 'Press Jump to hop up or over.', keys: 'Press Space to hop up or over.' },
   climb: { ids: ['lesson.climb.grab', 'lesson.climb.up'], topic: 'trunk', pad: 'Jump at the trunk, hold Pad up.', keys: 'Jump at the trunk, hold W.' },
-  climbdown: { ids: ['lesson.climb.down'], topic: 'trunk', pad: 'Hold Pad down to climb down it.', keys: 'Hold S to climb down the trunk.' },
+  // (it waits its turn up to 30 s, not 9: a player who cannot see a way down stands at the trunk, and on 3-1 seed 7 the stage's own teach
+  // lines still queued ahead of it, 'Stand still...' and 'Then drop!...', ran past 9 s and dropped it unseen; box aj, the built page)
+  climbdown: { ids: ['lesson.climb.down'], topic: 'trunk', pad: 'Hold Pad down to climb down it.', keys: 'Hold S to climb down the trunk.', waitMs: 30000 },
   swing: {
     ids: ['lesson.swing.grab', 'lesson.swing.leap'], topic: 'vine', pad: 'Jump into the vine to grab it.', keys: 'Jump into the vine to grab it.',
     // (already on the vine: the stage hints' words for letting go, protoStage.ts)
@@ -546,7 +548,7 @@ function lessonStep(lesson: LessonId, ids: string[], i: number, mode: InputMode)
     source: 'lesson',
     // (a first-time hazard about to hit does not wait out the Tips gap: dotGuide.ts TIPS_GAP_MS)
     ...(HARMLESS_LESSONS.has(lesson) ? {} : { soon: true }),
-    waitMs: 9000,
+    waitMs: d.waitMs ?? 9000,
     next: mode === 'screen' && i + 1 < ids.length ? lessonStep(lesson, ids, i + 1, mode) : undefined,
   };
 }
