@@ -37,7 +37,10 @@ TWO TRACES for the lead (no code): (1) Pokey half off the screen at the tower's 
  the clamped view's edge. The walls' numbers and TOWER.wall 70 (tower.ts:41) NOT traced. (2) Dot's 'Stand still. Glowworms wake...' with
  '+3': the badge is the cards WAITING behind it (DotGuide.tsx:1268), not a repeat; a card shown while he moves is most likely a queued
  one shown late; whether the line is laid more than once per roll NOT traced.
-UNITS, the full rerun on the final tree (units2): STILL RUNNING at the line (3772 results; no totals yet: INCOMPLETE, counts UNRUN).
+UNITS, the full rerun on the final tree (units2, finished 12:49 PM ET after the line): '# tests 4298 # pass 4227 # fail 68 # todo 3',
+ exit 1. NEW vs run 1, NOT traced: w4RealReach.test.ts:26 ('4-3 in the real engine: everything picked up, the shrine reached': 4-3 is
+ not a down stage, so the gated stopgap cannot reach it; the machine was heavily loaded) and zones.test.ts:76 ('every ordinary World 3 to
+ 10 stage has its zones': likely 3-1's listed rolls; UNVERIFIED). The rest as below.
  Its reds so far, file:line: 59 draft-reader (ruling 1); artDress.test.ts:38, qaW123.test.ts:73, rollGuard.test.ts:42, stageModes.test.ts:73,
  stageQuality.test.ts:82, stageSheets.test.ts:48 (the listing's, below); easyMode.test.ts:28 (the engine's); rootBots.test.ts:78 (W1 bots,
  red on BOTH runs: NOT traced; my code is gated to down stages and 1-1 is pixel-identical, so most likely the base's, UNVERIFIED);
