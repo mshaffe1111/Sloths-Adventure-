@@ -1,0 +1,175 @@
+8x normal ERR not enough relics for the quota
+7x normal ERR pool short at slot 4 (n3 practise: asks 'f' (floating): no f section in the pool)
+5x normal ERR pool short at slot 7 (n5 test: asks 'f' (floating): no f section in the pool)
+2x normal ERR pool short at slot 8 (n5 test: asks 'f' (floating): no f section in the pool)
+2x normal ERR pool short at slot 20 (n10 reward: asks 'f' (floating): no f section in the pool)
+4x normal ERR node code: V11 at token 4: 'b' on two neighbouring content nodes
+5x normal ERR node code: V11 at token 7: 'c' on two neighbouring content nodes
+8x normal ERR node code: V14 at token 1: 0 'f' nodes for a deal of 2
+2x normal ERR ask: node n2 "Pg1_<": find (+): no find laid
+2x normal ERR ask: node n2 "Pg1_<": reward +keepsake: no find laid
+2x normal ERR ask: node n3 "Pb<": content 'f' (floating): 1 of 1 sections are bounce
+3x normal ERR ask: node n3 "Pb<": reward +keepsake: laid seed
+1x normal ERR ask: node n5 "Xc1_>": content 'f' (floating): 2 of 2 sections are climb, bounce
+2x normal ERR ask: node n5 "Xc1_>": find (+): no find laid
+2x normal ERR ask: node n5 "Xc1_>": reward +keepsake: no find laid
+2x normal ERR ask: node n5 "Xc1_>": hazard #spore@puff: no section in the pool lays #spore
+2x normal ERR ask: node n8 "Wg1_<": find (+): no find laid
+2x normal ERR ask: node n8 "Wg1_<": reward +keepsake: no find laid
+4x normal ERR ask: node n10 "Hc1<": content 'f' (floating): 1 of 1 sections are climb
+4x normal ERR ask: node n10 "Hc1<": find (+): no find laid
+4x normal ERR ask: node n10 "Hc1<": reward +guarana: no find laid
+5x normal ERR ask: node n11 "Cc1>": find (+): no find laid
+5x normal ERR ask: node n11 "Cc1>": reward +keepsake: no find laid
+8x normal ERR ask: node n13 "Sg1<": find (+): no find laid
+8x normal ERR ask: node n13 "Sg1<": reward +keepsake: no find laid
+1x normal ERR the quiet line: 6.7 s with nothing to do at x 25367, over 4 s (the goal run-out excluded)
+6x normal ERR pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+6x normal ERR pool short at slot 6 (n5 test: asks 'f' (floating): no f section in the pool)
+2x normal ERR pool short at slot 17 (n10 reward: asks 'f' (floating): no f section in the pool)
+3x normal ERR node code: V11 at token 5: 'b' on two neighbouring content nodes
+5x normal ERR ask: node n2 "Pg1<": find (+): no find laid
+5x normal ERR ask: node n2 "Pg1<": reward +keepsake: no find laid
+2x normal ERR ask: node n3 "Pc1<": content 'f' (floating): 2 of 2 sections are climb
+2x normal ERR ask: node n3 "Pc1<": reward +keepsake: laid seed
+1x normal ERR ask: node n5 "Xb^>": content 'f' (floating): 1 of 1 sections are bounce
+1x normal ERR ask: node n5 "Xb^>": find (+): no find laid
+1x normal ERR ask: node n5 "Xb^>": reward +keepsake: no find laid
+1x normal ERR ask: node n5 "Xb^>": hazard #spore@puff: no section in the pool lays #spore
+2x normal ERR ask: node n8 "Wg1^<": find (+): no find laid
+2x normal ERR ask: node n8 "Wg1^<": reward +keepsake: no find laid
+4x normal ERR ask: node n10 "Hb<": content 'f' (floating): 1 of 1 sections are bounce
+4x normal ERR ask: node n10 "Hb<": find (+): no find laid
+4x normal ERR ask: node n10 "Hb<": reward +guarana: no find laid
+2x normal ERR ask: node n11 "Cc1^>": find (+): no find laid
+2x normal ERR ask: node n11 "Cc1^>": reward +keepsake: no find laid
+1x normal ERR the quiet line: 6.9 s with nothing to do at x 23563, over 4 s (the goal run-out excluded)
+3x normal ERR pool short at slot 19 (n10 reward: asks 'f' (floating): no f section in the pool)
+2x normal ERR node code: V11 at token 11: 4 of 7 content nodes are 'c' (cap 3)
+2x normal ERR node code: V14 at token 1: 4 'c' nodes for a deal of 2
+1x normal ERR ask: node n3 "Pc1_<": content 'f' (floating): 2 of 2 sections are climb
+1x normal ERR ask: node n3 "Pc1_<": reward +keepsake: laid seed
+1x normal ERR ask: node n5 "Xc1_>": content 'f' (floating): 2 of 2 sections are climb
+4x normal ERR ask: node n8 "Wg1<": find (+): no find laid
+4x normal ERR ask: node n8 "Wg1<": reward +keepsake: no find laid
+1x normal ERR ask: node n11 "Cc1_>": find (+): no find laid
+1x normal ERR ask: node n11 "Cc1_>": reward +keepsake: no find laid
+1x normal ERR the quiet line: 6.6 s with nothing to do at x 23727, over 4 s (the goal run-out excluded)
+1x normal ERR ask: node n5 "Xb>": content 'f' (floating): 1 of 1 sections are bounce
+2x normal ERR ask: node n5 "Xb>": find (+): no find laid
+2x normal ERR ask: node n5 "Xb>": reward +keepsake: no find laid
+2x normal ERR ask: node n5 "Xb>": hazard #spore@puff: no section in the pool lays #spore
+1x normal ERR the quiet line: 8.4 s with nothing to do at x 16074, over 4 s (the goal run-out excluded)
+1x normal ERR ask: node n5 "Xc1^>": content 'f' (floating): 2 of 2 sections are climb
+1x normal ERR ask: node n5 "Xc1^>": find (+): no find laid
+1x normal ERR ask: node n5 "Xc1^>": reward +keepsake: no find laid
+1x normal ERR ask: node n5 "Xc1^>": hazard #spore@puff: no section in the pool lays #spore
+1x normal ERR the quiet line: 7 s with nothing to do at x 11788, over 4 s (the goal run-out excluded)
+1x normal ERR pool short at slot 5 (n5 test: asks 'f' (floating): no f section in the pool)
+1x normal ERR pool short at slot 18 (n10 reward: asks 'f' (floating): no f section in the pool)
+1x normal ERR node code: V14 at token 1: 3 'b' nodes for a deal of 1
+1x normal ERR ask: node n2 "Pg1^<": find (+): no find laid
+1x normal ERR ask: node n2 "Pg1^<": reward +keepsake: no find laid
+1x normal ERR ask: node n3 "Pb_<": content 'f' (floating): 1 of 1 sections are bounce
+1x normal ERR ask: node n3 "Pb_<": reward +keepsake: laid seed
+1x normal ERR ask: node n5 "Xb>": content 'f' (floating): 2 of 2 sections are bounce, climb
+1x normal ERR the quiet line: 7.3 s with nothing to do at x 22982, over 4 s (the goal run-out excluded)
+1x normal ERR ask: node n3 "Pc1^<": content 'f' (floating): 2 of 2 sections are climb, bounce
+1x normal ERR ask: node n3 "Pc1^<": reward +keepsake: laid seed
+1x normal ERR ask: node n5 "Xc1>": content 'f' (floating): 2 of 2 sections are climb, bounce
+2x normal ERR ask: node n5 "Xc1>": find (+): no find laid
+2x normal ERR ask: node n5 "Xc1>": reward +keepsake: no find laid
+2x normal ERR ask: node n5 "Xc1>": hazard #spore@puff: no section in the pool lays #spore
+1x normal ERR the quiet line: 7 s with nothing to do at x 24556, over 4 s (the goal run-out excluded)
+1x normal ERR ask: node n3 "Pb<": content 'f' (floating): 2 of 2 sections are bounce
+1x normal ERR ask: node n5 "Xc1>": content 'f' (floating): 2 of 2 sections are climb
+1x normal ERR the quiet line: 8.3 s with nothing to do at x 19500, over 4 s (the goal run-out excluded)
+8x easy ERR not enough relics for the quota
+14x easy ERR pool short at slot 4 (n3 practise: asks 'f' (floating): no f section in the pool)
+10x easy ERR pool short at slot 7 (n5 test: asks 'f' (floating): no f section in the pool)
+4x easy ERR pool short at slot 8 (n5 test: asks 'f' (floating): no f section in the pool)
+4x easy ERR pool short at slot 20 (n10 reward: asks 'f' (floating): no f section in the pool)
+8x easy ERR node code: V11 at token 4: 'b' on two neighbouring content nodes
+10x easy ERR node code: V11 at token 7: 'c' on two neighbouring content nodes
+16x easy ERR node code: V14 at token 1: 0 'f' nodes for a deal of 2
+4x easy ERR ask: node n2 "Pg1_<": find (+): no find laid
+4x easy ERR ask: node n2 "Pg1_<": reward +keepsake: no find laid
+4x easy ERR ask: node n3 "Pb<": content 'f' (floating): 1 of 1 sections are bounce
+6x easy ERR ask: node n3 "Pb<": reward +keepsake: laid seed
+2x easy ERR ask: node n5 "Xc1_>": content 'f' (floating): 2 of 2 sections are climb, bounce
+4x easy ERR ask: node n5 "Xc1_>": find (+): no find laid
+4x easy ERR ask: node n5 "Xc1_>": reward +keepsake: no find laid
+4x easy ERR ask: node n5 "Xc1_>": hazard #spore@puff: no section in the pool lays #spore
+4x easy ERR ask: node n8 "Wg1_<": find (+): no find laid
+4x easy ERR ask: node n8 "Wg1_<": reward +keepsake: no find laid
+8x easy ERR ask: node n10 "Hc1<": content 'f' (floating): 1 of 1 sections are climb
+8x easy ERR ask: node n10 "Hc1<": find (+): no find laid
+8x easy ERR ask: node n10 "Hc1<": reward +guarana: no find laid
+10x easy ERR ask: node n11 "Cc1>": find (+): no find laid
+10x easy ERR ask: node n11 "Cc1>": reward +keepsake: no find laid
+16x easy ERR ask: node n13 "Sg1<": find (+): no find laid
+16x easy ERR ask: node n13 "Sg1<": reward +keepsake: no find laid
+1x easy ERR the quiet line: 6.7 s with nothing to do at x 25367, over 4 s (the goal run-out excluded)
+8x easy ERR Easy could not lay Normal's plan
+12x easy ERR pool short at slot 3 (n3 practise: asks 'f' (floating): no f section in the pool)
+12x easy ERR pool short at slot 6 (n5 test: asks 'f' (floating): no f section in the pool)
+4x easy ERR pool short at slot 17 (n10 reward: asks 'f' (floating): no f section in the pool)
+6x easy ERR node code: V11 at token 5: 'b' on two neighbouring content nodes
+10x easy ERR ask: node n2 "Pg1<": find (+): no find laid
+10x easy ERR ask: node n2 "Pg1<": reward +keepsake: no find laid
+4x easy ERR ask: node n3 "Pc1<": content 'f' (floating): 2 of 2 sections are climb
+4x easy ERR ask: node n3 "Pc1<": reward +keepsake: laid seed
+2x easy ERR ask: node n5 "Xb^>": content 'f' (floating): 1 of 1 sections are bounce
+2x easy ERR ask: node n5 "Xb^>": find (+): no find laid
+2x easy ERR ask: node n5 "Xb^>": reward +keepsake: no find laid
+2x easy ERR ask: node n5 "Xb^>": hazard #spore@puff: no section in the pool lays #spore
+4x easy ERR ask: node n8 "Wg1^<": find (+): no find laid
+4x easy ERR ask: node n8 "Wg1^<": reward +keepsake: no find laid
+8x easy ERR ask: node n10 "Hb<": content 'f' (floating): 1 of 1 sections are bounce
+8x easy ERR ask: node n10 "Hb<": find (+): no find laid
+8x easy ERR ask: node n10 "Hb<": reward +guarana: no find laid
+4x easy ERR ask: node n11 "Cc1^>": find (+): no find laid
+4x easy ERR ask: node n11 "Cc1^>": reward +keepsake: no find laid
+1x easy ERR the quiet line: 6.9 s with nothing to do at x 23563, over 4 s (the goal run-out excluded)
+6x easy ERR pool short at slot 19 (n10 reward: asks 'f' (floating): no f section in the pool)
+4x easy ERR node code: V11 at token 11: 4 of 7 content nodes are 'c' (cap 3)
+4x easy ERR node code: V14 at token 1: 4 'c' nodes for a deal of 2
+2x easy ERR ask: node n3 "Pc1_<": content 'f' (floating): 2 of 2 sections are climb
+2x easy ERR ask: node n3 "Pc1_<": reward +keepsake: laid seed
+2x easy ERR ask: node n5 "Xc1_>": content 'f' (floating): 2 of 2 sections are climb
+8x easy ERR ask: node n8 "Wg1<": find (+): no find laid
+8x easy ERR ask: node n8 "Wg1<": reward +keepsake: no find laid
+2x easy ERR ask: node n11 "Cc1_>": find (+): no find laid
+2x easy ERR ask: node n11 "Cc1_>": reward +keepsake: no find laid
+1x easy ERR the quiet line: 6.6 s with nothing to do at x 23727, over 4 s (the goal run-out excluded)
+2x easy ERR ask: node n5 "Xb>": content 'f' (floating): 1 of 1 sections are bounce
+4x easy ERR ask: node n5 "Xb>": find (+): no find laid
+4x easy ERR ask: node n5 "Xb>": reward +keepsake: no find laid
+4x easy ERR ask: node n5 "Xb>": hazard #spore@puff: no section in the pool lays #spore
+1x easy ERR the quiet line: 8.4 s with nothing to do at x 16074, over 4 s (the goal run-out excluded)
+2x easy ERR ask: node n5 "Xc1^>": content 'f' (floating): 2 of 2 sections are climb
+2x easy ERR ask: node n5 "Xc1^>": find (+): no find laid
+2x easy ERR ask: node n5 "Xc1^>": reward +keepsake: no find laid
+2x easy ERR ask: node n5 "Xc1^>": hazard #spore@puff: no section in the pool lays #spore
+1x easy ERR the quiet line: 7 s with nothing to do at x 11788, over 4 s (the goal run-out excluded)
+2x easy ERR pool short at slot 5 (n5 test: asks 'f' (floating): no f section in the pool)
+2x easy ERR pool short at slot 18 (n10 reward: asks 'f' (floating): no f section in the pool)
+2x easy ERR node code: V14 at token 1: 3 'b' nodes for a deal of 1
+2x easy ERR ask: node n2 "Pg1^<": find (+): no find laid
+2x easy ERR ask: node n2 "Pg1^<": reward +keepsake: no find laid
+2x easy ERR ask: node n3 "Pb_<": content 'f' (floating): 1 of 1 sections are bounce
+2x easy ERR ask: node n3 "Pb_<": reward +keepsake: laid seed
+2x easy ERR ask: node n5 "Xb>": content 'f' (floating): 2 of 2 sections are bounce, climb
+1x easy ERR the quiet line: 7.3 s with nothing to do at x 22982, over 4 s (the goal run-out excluded)
+2x easy ERR ask: node n3 "Pc1^<": content 'f' (floating): 2 of 2 sections are climb, bounce
+2x easy ERR ask: node n3 "Pc1^<": reward +keepsake: laid seed
+2x easy ERR ask: node n5 "Xc1>": content 'f' (floating): 2 of 2 sections are climb, bounce
+4x easy ERR ask: node n5 "Xc1>": find (+): no find laid
+4x easy ERR ask: node n5 "Xc1>": reward +keepsake: no find laid
+4x easy ERR ask: node n5 "Xc1>": hazard #spore@puff: no section in the pool lays #spore
+1x easy ERR the quiet line: 7 s with nothing to do at x 24556, over 4 s (the goal run-out excluded)
+2x easy ERR ask: node n3 "Pb<": content 'f' (floating): 2 of 2 sections are bounce
+2x easy ERR ask: node n5 "Xc1>": content 'f' (floating): 2 of 2 sections are climb
+1x easy ERR the quiet line: 8.3 s with nothing to do at x 19500, over 4 s (the goal run-out excluded)
+clean 0/16
+(3-7 rolled in 3 s on 0060fbd26, code: A Tg1+<:+keepsake Pf1+<:+keepsake Pb1> Xf1+>:#spore@puff:+keepsake R Pc1_< Wg1+<:#dark:+keepsake R Hf1+<:+guarana Cc1+&>:&ocelot*1:+keepsake R Sg1+<:+keepsake E)

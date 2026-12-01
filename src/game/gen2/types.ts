@@ -310,7 +310,8 @@ export type PlaceRule =
   | { kind: 'jump' | 'double'; after: string; dy?: Range; dyPx?: [number, number]; share?: Range; gapPx?: [number, number]; water?: boolean; soft?: boolean; hurt?: boolean; floor?: string }
   | { kind: 'pit'; after: string; jump: 'jump' | 'double' | 'glide'; share?: Range; gapPx?: [number, number]; water?: boolean; soft?: boolean; hurt?: boolean }
   | { kind: 'on'; on: string; at: Range; h: Range }
-  | { kind: 'over'; on: string; at: Range; dy: Range }
+  /** `hurt` (R-165.604 (b), 3-1.md :30): the shelf's top is the world's hurt floor, laid as a hollow's bed is (lips, zone; Easy its soft look) */
+  | { kind: 'over'; on: string; at: Range; dy: Range; hurt?: boolean }
   /** `share` (a liana `after` a liana: a chain, ENG-S5): where along the band of anchors whose chain window is LIANA.window or more */
   | { kind: 'swing'; after: string; top?: Range; reach?: Range; amp?: Range; period?: Range; grip?: LianaGrip; len?: Range; share?: Range }
   /** `window` (a perch past a liana): the release window its band must leave on each setting (s), over LIANA.window's floor: World 1's

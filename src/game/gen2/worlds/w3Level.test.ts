@@ -18,7 +18,8 @@ import { TYPE_OF_LETTER } from '../nodeAsks.ts';
 import type { ContentType, GraphBrief, SectionTemplate, WorldKit } from '../types.ts';
 import { w1World } from './w1.ts';
 import { w2World } from './w2.ts';
-import { W3_CLIMBS, W3_LEVEL, W3_LEVEL_STAGES, w3Ledge, w3World } from './w3.ts';
+import { SHELF, W3_CLIMBS, W3_FLOATS, W3_LEVEL, W3_LEVEL_STAGES, w3Ledge, w3World } from './w3.ts';
+import { W3_BRICK_KIND as BRICK_KIND } from './w3LevelBricks.ts';
 
 /** 3-2's trimmed code as the audit rolls it (codes-trim-rolled.txt: the asks the base can check; #dark joins with ENG-ASKS-b) */
 const CODE_32 = 'A Tc1< Pg1> Pf1< Xc1&<:&ocelot*1 R Pg1< Wf1&>:&ocelot*1 R Pc1&<:&ocelot*1 Cg1&>:&ocelot*2 R Sf1&<:&ocelot*3 E';
@@ -79,21 +80,27 @@ function roll(stage: string, code: string, own: readonly SectionTemplate[], seed
 /** the refusals that name 3-2's C node (the ground beat with two ocelots) or the pool's ground at it */
 const cRefusals = (r: Rolled) => r.errors.filter((e) => /node n\d+ "C[^"]*": (threat ocelot|creatures|content 'g')|no ground section left|no section fits/.test(e));
 const LEVEL_IDS = new Set(W3_LEVEL.map((s) => s.id));
-const CLIMB_IDS = new Set(W3_CLIMBS.map((q) => q.id));
-const DARK_CLIMB_IDS = new Set(W3_CLIMBS.filter((q) => q.sockets.some((k) => k.id === 'darkFrom')).map((q) => q.id));
+// (World 3's own climbs: the climb out and the shared rising / falling climbs, w3LevelBricks.ts, each with its ocelot on its foot)
+const OWN_CLIMBS = [...W3_CLIMBS, ...W3_LEVEL.filter((q) => BRICK_KIND.get(q.id) === 'climb')];
+const CLIMB_IDS = new Set(OWN_CLIMBS.map((q) => q.id));
+const DARK_CLIMB_IDS = new Set(OWN_CLIMBS.filter((q) => q.sockets.some((k) => k.id === 'darkFrom')).map((q) => q.id));
 /** the same bricks with no animal socket (planted red 1: the count on them drops to 0) */
 const NO_SOCKETS = W3_LEVEL.map((s) => ({ ...s, sockets: s.sockets.filter((q) => q.role !== 'enemy') }));
 
 test("World 3's level bricks are in its level stages' pools only (feel), so the towers' rolls (3-1, 3-4, 3-5) never move", () => {
   assert.deepEqual([...W3_LEVEL_STAGES], ['3-2', '3-3', '3-6', '3-7', '3-8', '3-9']);
-  for (const s of W3_LEVEL) {
-    assert.deepEqual([...(s.feel ?? [])], [...W3_LEVEL_STAGES], s.id);
-    assert.equal(s.content, CLIMB_IDS.has(s.id) ? 'climb' : 'ground', s.id);
+  for (const s of W3_LEVEL) assert.deepEqual([...(s.feel ?? [])], [...W3_LEVEL_STAGES], s.id);
+  // (the prowl bricks: the ocelot's ground and the climb out, and the shared bounce / shaped-climb bricks, w3LevelBricks.ts; the FLOATING
+  //  bricks are held by their own block below)
+  for (const s of W3_LEVEL.filter((q) => !W3_FLOATS.includes(q))) {
+    assert.equal(s.content, BRICK_KIND.get(s.id) ?? (CLIMB_IDS.has(s.id) ? 'climb' : 'ground'), s.id);
     assert.ok(!s.jobs?.includes('teach'), `${s.id}: the first ocelot is the build's (level.md rule 7)`);
     const foes = s.sockets.filter((q) => q.role === 'enemy');
     assert.ok(foes.length >= 1 && foes.every((q) => q.allow?.length === 1 && q.allow[0] === 'ocelot'), `${s.id}: ocelot sockets only`);
     // (the ocelot prowls its own floor: past its minGround and its sight ahead, W3_CAST / predators/world3.ts)
     for (const q of foes) { const p = s.pieces.find((x) => x.key === q.on)!; assert.ok((p.w as [number, number])[0] >= 240, `${s.id}: ${q.on} floor`); }
+    // (the shared bounce and shaped-climb bricks keep their own steps, drops and exits: w3LevelBricks.test.ts, each with its plant)
+    if (BRICK_KIND.has(s.id)) continue;
     // (plain steps only: nothing asks for the double, AUDIT-W3 finding 4)
     // (a climb's one drop is the walk off its shelf back down the vine's height, R-165.524: a walk, never a jump)
     const vine = s.pieces.find((x) => x.place.kind === 'climb');
@@ -107,6 +114,32 @@ test("World 3's level bricks are in its level stages' pools only (feel), so the 
     if (vine) assert.equal(s.pieces.reduce((y, p) => y + (p.place.kind === 'walk' ? Number(p.place.dy ?? 0) : p.place.kind === 'over' && vine?.place.kind === 'climb' ? -Number(vine.place.h) : 0), 0), s.exitDy, `${s.id}: it leaves at its exitDy`);
     assert.ok(!s.pieces.some((p) => p.place.kind === 'jump' || p.place.kind === 'double'), `${s.id}: no jump piece (plain walks and steps)`);
   }
+  // (the FLOATING bricks, R-165.629: the shelves stand free, so they are held to their own rule, never let off the ocelot one: content
+  //  'floating', not the first ocelot's, ocelot sockets only and each on a floor of 240 px or more (its prowl), one walk drop into the
+  //  cave and the exit within a step of the entry, every free ledge 'over' that floor at SHELF.first or more (out of the ocelot's 80 px sight) and no double; the free
+  //  shelves and the exit out of the floor's reach on the BUILT stage are w3Shelves.test's)
+  assert.ok(W3_FLOATS.length >= 1 && W3_FLOATS.every((s) => W3_LEVEL.includes(s)), 'the floating bricks are level bricks');
+  for (const s of W3_FLOATS) {
+    assert.equal(s.content, 'floating', s.id);
+    assert.ok(!s.jobs?.includes('teach'), `${s.id}: the first ocelot is the build's (level.md rule 7)`);
+    const foes = s.sockets.filter((q) => q.role === 'enemy');
+    assert.ok(foes.length >= 1 && foes.every((q) => q.allow?.length === 1 && q.allow[0] === 'ocelot'), `${s.id}: ocelot sockets only`);
+    // (built round the ocelot on its cave floor, so Easy's count cut never takes it (easy 'stay', types.ts): taken, the ask's top-up
+    //  stood it again off the floor and the cut's order moved for every ocelot after it; 3-2 seed 3 Easy lost the C beat's, below)
+    assert.ok(foes.every((q) => q.easy === 'stay'), `${s.id}: its ocelot stays on Easy`);
+    for (const q of foes) { const p = s.pieces.find((x) => x.key === q.on)!; assert.ok(p.place.kind !== 'over' && (p.w as [number, number])[0] >= 240, `${s.id}: ${q.on} floor`); }
+    assert.ok(s.sockets.some((q) => q.role === 'find'), `${s.id}: a find socket`);
+    // (one walk DOWN into the cave, the floor in sight; every other walk a step; and the brick leaves within a step of where it came in,
+    //  its exitDy, so a level stage's corridor holds it: KIT-W3b-f's first build climbed 220 px and was swapped out 'outside the corridor')
+    let drops = 0;
+    s.pieces.forEach((p) => { if (p.place.kind === 'walk') { const vs = [p.place.dy ?? 0].flat() as number[]; if (vs.some((v) => v > 60)) drops++; else for (const v of vs) assert.ok(Math.abs(v) <= 60, `${s.id}: ${p.key} step`); } });
+    assert.ok(drops <= 1, `${s.id}: one drop, into the cave`);
+    assert.ok(Math.abs(s.exitDy) <= 100, `${s.id}: leaves ${s.exitDy} px from its entry (a step at most)`);
+    const free = s.pieces.filter((p) => p.place.kind === 'over');
+    assert.ok(free.length >= 2, `${s.id}: free ledges`);
+    for (const p of free) if (p.place.kind === 'over') for (const v of [p.place.dy].flat() as number[]) assert.ok(v <= -SHELF.first, `${s.id}: ${p.key} stands ${-v} px over the floor`);
+    assert.ok(!s.pieces.some((p) => p.place.kind === 'double'), `${s.id}: nothing asks for the double`);
+  }
 });
 
 test("3-2's C beat ('Cg1&>:&ocelot*2'): laid from World 3's ocelot ground, both ocelots on its own sockets, on every roll (planted reds)", () => {
@@ -116,6 +149,10 @@ test("3-2's C beat ('Cg1&>:&ocelot*2'): laid from World 3's ocelot ground, both 
     assert.deepEqual(cRefusals(r), [], `seed ${seed} ${d}`);
     assert.ok(r.secs.length > 0 && r.secs.every((t) => LEVEL_IDS.has(t)), `seed ${seed} ${d}: C laid ${r.secs.join(', ')}`);
     if (d === 'normal') assert.equal(r.onSockets, 2, `seed ${seed} ${d}: ocelots on the bricks' sockets`);
+    // (A LIVE HAZARD until R-165.640 lands: Easy's count cut (pipeline.ts, 'of each kind the first stays, then 60% of the rest', in
+    //  stage order) takes asked animals too and the ask's top-up stands them again OFF their sockets, so WHICH beat keeps its socket
+    //  ocelot on Easy turns on how many cuttable ocelot sockets stand before it. The shelves' socket is 'stay' (it no longer counts);
+    //  any later ocelot brick laid before C can turn this red again, KIT-W3-SHARED-b probe/cut-s3e.txt. Never loosen it: fix the cut)
     else assert.ok(r.onSockets >= 1 && r.onSockets <= 2, `seed ${seed} ${d}: ${r.onSockets} on Easy`);
     // (planted red 1: the bricks' ocelot sockets taken out, the count on them drops to 0)
     assert.equal(roll('3-2', CODE_32, NO_SOCKETS, seed, d).onSockets, 0, `seed ${seed} ${d}: sockets removed`);

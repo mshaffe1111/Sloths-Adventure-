@@ -12,7 +12,7 @@ import { lastSheet } from './atlasLoader.ts';
 import { FlipFlopWatch, frameSpread, JitterWatch } from './glitchWatch.ts';
 import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
-import { FERN_HMM, zoneLine, zoneLineWaits } from './dotTips.ts';
+import { FERN_HMM, zoneLine, zoneLineNear, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
 import { stretchAt } from './chase.ts';
 import { newTide, onHeld, restartTide, stepTide, surging, TIDE, type TideSetting, type TideState } from './risingTide.ts';
@@ -116,7 +116,9 @@ import { driftCycle, driftProgress, driftX, floodLevel, lianasOver, logClock, lo
 import { GLOW_SHOWN, letGoLands, letGoTable, type LetGoTable } from './letGoCue.ts';
 import { heard, NOISE } from './noise.ts';
 import { mayRegrow, regrowDelay } from './regrow.ts';
-import { zoneEffect, windPush, zoneDrag, columnHit, inZone, ventLift, drowsyLevel, drowsySpeed, drowsyJump, GLOW_STILL, GLOW_REACH, glowReaches, clockGlow, litRing } from './zones.ts';
+import { skyWake, skyZoom, skyPull, skyBloom, skyHoles, skyLook, skyShade, skyFootings, skyLetGo, type SkyState } from './glowSky.ts';
+import { drawGlowSky } from './glowSkyArt.ts';
+import { zoneEffect, windPush, zoneDrag, columnHit, inZone, ventLift, drowsyLevel, drowsySpeed, drowsyJump, glowHoleR, glowHoleA, GLOW_STILL, GLOW_REACH, glowReaches, clockGlow, litRing } from './zones.ts';
 import { drawGlowworm, drawThornVine, drawW3Decor, drawW3Fern, drawW3Piece, GLOWWORM_H, w3FernHeight } from './w3Art.ts';
 import { inReach, VINE, vinePeriod, vinePhase, vineSees } from './thornVine.ts';
 import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
@@ -659,6 +661,14 @@ export class GameEngine {
   private moonSteps: Flower<Platform>[] = [];
   /** when a sleeping glowworm woke, by id (zones.ts litRing reads it; made once, nothing per frame) */
   private readonly wokeAt = (id: number): number | undefined => this.glowWake.get(id);
+  /** the glowworm SKY (glowSky.ts, 3-1.md beat 9): each sky's stop clock and the moment it woke, by its dark; and the camera's pull for it */
+  private skyWoke = new Map<import('./zones.ts').Zone, SkyState>();
+  private skyZ = 1;
+  /** sideways, the sky's look up at its roof (glowSky.ts skyLook): how far along (0..1) and at which sky */
+  private skyLookPull = 0;
+  private skyLookAt: import('./glowSky.ts').GlowSky | null = null;
+  /** the woken sky's footing lights, reused every frame (glowSky.ts skyFootings) */
+  private skyKeep: Array<{ x: number; y: number; r: number; a: number }> = [];
   /** World 3's thorn vines: a lash under way (by vine index: when it saw him, which way, whether it has landed), and the cycle it was in */
   private vineLash = new Map<number, { at: number; dir: number; landed: boolean; cycle: number }>();
   /** and the noise (its game time) each vine last struck at (3-5's pebble lure: once per noise) */
@@ -1116,6 +1126,10 @@ export class GameEngine {
     this.bushRustle.clear();
     this.glowStill = 0;
     this.glowWake.clear();
+    this.skyWoke.clear();
+    this.skyZ = 1;
+    this.skyLookPull = 0;
+    this.skyLookAt = null;
     this.moonSteps = moonFlowers(this.currentStage, this.easy ? 'easy' : 'normal');
     this.stepMoon();
     this.cueRivers = null;
@@ -1359,7 +1373,7 @@ export class GameEngine {
     // (a puzzle room pulls back from that, past the level's height if it must: upright a room never fit across a view the level's height
     // tall; the extra is the sky over the level, updateCamera. Its floor is roomFloor, puzzleCamera.ts)
     this.roomUsual = Math.max(base * dolly * this.bossZoom, bossFight ? 0.4 : h / levelH);
-    this.zoom = bossFight ? Math.max(base * dolly * this.bossZoom * this.roomZoom, 0.4) : this.roomUsual * this.roomZoom * this.revealZoom * this.swimZoom / this.swingWide;
+    this.zoom = bossFight ? Math.max(base * dolly * this.bossZoom * this.roomZoom, 0.4) : this.roomUsual * this.roomZoom * this.revealZoom * this.skyZ * this.swimZoom / this.swingWide;
     this.camera.viewportWidth = w / this.zoom;
     this.camera.viewportHeight = h / this.zoom;
   }
@@ -2014,7 +2028,7 @@ export class GameEngine {
       }
       // the first time a zone of each kind is close, say what it is (once a session)
       for (const z of zones) {
-        if (this.zoneHinted[z.kind] || p.x < z.x0 - 420 || p.x > z.x1) continue;
+        if (this.zoneHinted[z.kind] || !zoneLineNear(z, p.x, bodyY)) continue;
         // (one line for one lesson: while the stage's own teach of this zone's thing is still to come, its fallback waits and is tried
         // again next frame; once the teach has played, zoneLine says nothing. dotTips zoneLineWaits)
         if (zoneLineWaits(z, this.proto?.hints ?? [], p.x)) continue;
@@ -6810,6 +6824,8 @@ export class GameEngine {
     // and the view's foot where it fits, him whole and as much of the threat's side as fits where not (cameraFollow.ts focusY)
     const fb = this.camFocus;
     if (fb) this.camera.targetY = focusY(this.camera.targetY, fb, focusHero(p.x, p.y), vh, band);
+    // sideways, a woken glowworm sky: the view looks up at its roof (his feet kept well inside the view's foot), eased as the pull-out is
+    if (this.skyLookPull > 0 && this.skyLookAt) this.camera.targetY = skyLook(this.camera.targetY, this.skyLookAt, p.y, vh, this.skyLookPull);
 
     // Smooth damp camera
     const smoothFactor = Math.min(1, dt * RUN.follow);
@@ -7726,6 +7742,10 @@ export class GameEngine {
     this.kit?.drawBack(ctx, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
     if (this.mc) drawMeecaBack(ctx, this.mc, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth }, this.gameTime);
     this.markKeepOuts();
+    // the glowworm SKY, behind its dark's threads: one baked layer, one image a frame (glowSkyArt.ts)
+    for (const [z, st] of this.skyWoke) {
+      if (st.at !== undefined && z.sky) drawGlowSky(ctx, z.sky, skyBloom(this.gameTime - st.at), this.gameTime, { x: this.camera.x, y: this.camera.y, w: this.camera.viewportWidth, h: this.camera.viewportHeight });
+    }
     // World 3's glowworms, hanging over the dark (asleep until he stands still: stepGlowworms); the cave mouth's are laid awake
     // (gen2/dark.ts entryPieces) and hang lit from the start
     for (const z of this.currentStage.zones ?? []) {
@@ -8069,14 +8089,28 @@ export class GameEngine {
     if (this.darkShow > 0.01) {
       const cx0 = this.camera.x;
       const cy0 = this.camera.y;
-      const lights: Array<{ x: number; y: number; r: number }> = [];
+      const lights: Array<{ x: number; y: number; r: number; a?: number }> = [];
       for (const z of this.currentStage.zones ?? []) {
         if (z.kind !== 'dark' || !z.lights || z.x1 < cx0 - 300 || z.x0 > cx0 + this.camera.viewportWidth + 300) continue;
         for (const l of z.lights) {
           // a sleeping glowworm glimmers faintly (something is up there); awake, its light opens out; a clocked one (a spore puff,
           // ADR-004) opens on its own beat, over its warning and its cloud
           const u = l.clock ? clockGlow(l.clock, this.gameTime) : l.sleep ? this.glowLit(l.id ?? -1) : 1;
-          lights.push({ x: l.x - cx0, y: l.y - cy0, r: u > 0.01 ? l.r * (0.35 + 0.65 * u) : 42 });
+          lights.push({ x: l.x - cx0, y: l.y - cy0, r: glowHoleR(l.r, u), a: glowHoleA(u) });
+        }
+      }
+      // a woken sky lifts the dark over its roof band: wide soft holes on a grid over the screen's share of it (a dozen at most), and
+      // shades the grotto under the band evenly back toward the dark (glowSky.ts skyShade; zoneArt.ts drawDarkness)
+      let shade: ReturnType<typeof skyShade> | undefined;
+      for (const [z, st] of this.skyWoke) {
+        if (st.at === undefined || !z.sky) continue;
+        const bloom = skyBloom(this.gameTime - st.at);
+        skyHoles(z.sky, bloom, cx0, cy0, this.camera.viewportWidth, this.camera.viewportHeight, lights);
+        if (z.sky.x1 > cx0 && z.sky.x0 < cx0 + this.camera.viewportWidth && z.sky.bottom > cy0 && z.sky.top < cy0 + this.camera.viewportHeight) {
+          shade = skyShade(z.sky, bloom, cy0);
+          // (every standable footing in its box and on screen keeps a light of its own: pooled holes, reused frame to frame)
+          shade.keep = this.skyKeep;
+          shade.keepN = skyFootings(z.sky, bloom, this.platforms, cx0, cy0, this.camera.viewportWidth, this.camera.viewportHeight, this.skyKeep);
         }
       }
       // the puzzle kit's glowing things (World 3's mushroom), carried or set down
@@ -8090,7 +8124,7 @@ export class GameEngine {
       // World 3 has no lantern: Pokey is dim, but steady (a small glow of his own), and the grotto's dark is green-black
       const grotto = this.currentStage.config.worldIndex === 3;
       if (this.watchShadowAt) lights.push({ x: this.watchShadowAt.x - cx0, y: this.player.y - 40 - cy0, r: 150 * this.watchShadowAt.a * 2 });
-      drawDarkness(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.darkShow, { x: this.player.x - cx0, y: this.player.y - 30 - cy0 }, lights, this.gameTime, grotto ? { heroR: 125, ink: 'rgb(2, 12, 10)', fireflies: false } : this.lanternRun ? { heroR: this.lanternRun.radius(), ...LANTERN_NIGHT } : this.currentStage.config.worldIndex === 8 ? W8_DARK : undefined);
+      drawDarkness(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.darkShow, { x: this.player.x - cx0, y: this.player.y - 30 - cy0 }, lights, this.gameTime, grotto ? { heroR: 125, ink: 'rgb(2, 12, 10)', fireflies: false, shade } : this.lanternRun ? { heroR: this.lanternRun.radius(), ...LANTERN_NIGHT } : this.currentStage.config.worldIndex === 8 ? W8_DARK : undefined);
       if (this.lanternRun) {
         this.lanternRun.drawOver(ctx, cx0, cy0, this.gameTime);
         // (the jar gauge under the lives, in screen px)
@@ -9247,6 +9281,36 @@ export class GameEngine {
           if (lamps.some((m) => Math.hypot(m.x - l.x, m.y - l.y) <= m.r + 40)) this.glowWake.set(l.id, this.gameTime);
         }
       }
+    }
+    // the SKY: a stop on its lip wakes the whole roof and every sleeping light in its dark at once, and the camera pulls out (glowSky.ts)
+    let zoom = 1, look = 0;
+    for (const z of zones ?? []) {
+      if (z.kind !== 'dark' || !z.sky) continue;
+      let st = this.skyWoke.get(z);
+      if (!st) this.skyWoke.set(z, (st = { still: 0, at: undefined }));
+      const was = st.at;
+      skyWake(z.sky, st, { x: p.x, feet: p.y, still: p.grounded && Math.abs(p.vx) < 25 && !this.isGameOver }, this.gameTime, z.lights ?? [], this.glowWake, dt);
+      if (was === undefined && st.at !== undefined) sound.playShrineUnlocked();
+      const since = st.at === undefined ? undefined : this.gameTime - st.at;
+      // (any input while it looks (a touch, or him no longer still) lets the look go: the camera is aimed home before he leaves the lip)
+      if (st.at !== undefined) {
+        const s = this.input.state;
+        st.held = skyLetGo(st.held ?? 1, s.left || s.right || s.up || s.down || s.jumpPressed || s.jumpHeld || !(p.grounded && Math.abs(p.vx) < 25));
+      }
+      // upright the camera pulls out (never wider than the sky's own box); sideways it LOOKS UP at the roof instead (updateCamera,
+      // glowSky.ts skyLook: painted art is never stretched and no ground past the tower shows)
+      if (this.viewCssW > this.viewCssH) {
+        const pull = skyPull(since) * (st.held ?? 1);
+        if (pull > look) { look = pull; this.skyLookAt = z.sky; }
+        continue;
+      }
+      const base = this.zoom / this.skyZ, cssW = this.camera.viewportWidth * this.zoom;
+      zoom = Math.min(zoom, Math.max(skyZoom(since), Math.min(1, cssW / (base * (z.sky.x1 - z.sky.x0)))));
+    }
+    this.skyLookPull = look;
+    if (zoom !== this.skyZ) {
+      this.skyZ = zoom;
+      this.applyZoom();
     }
     const dark = (zones ?? []).filter((z) => z.kind === 'dark' && z.lights?.some((l) => l.sleep) && p.x >= z.x0 - 120 && p.x <= z.x1 + 120 && p.y >= z.top - 120 && p.y <= z.bottom + 120);
     if (!dark.length) {

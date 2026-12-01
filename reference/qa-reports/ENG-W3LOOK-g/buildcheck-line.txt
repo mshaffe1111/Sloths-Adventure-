@@ -1,0 +1,5 @@
+buildcheck ALONE line b3c361eee start 1:27PM
+buildcheck (1-1, budget p95 <= 150 ms at CPU x4): FAIL
+  normal: p50 101 ms, p95 275 ms, max 283 ms (30 builds, CPU x4)  OVER 150 ms
+  easy: p50 72 ms, p95 102 ms, max 106 ms (30 builds, CPU x4)
+EXIT 1

@@ -1209,6 +1209,8 @@ interface LocalPiece {
   landing: boolean;
   /** an obstacle to hop (an `on` block): a beat */
   hop: boolean;
+  /** an `over` shelf marked hurt (PlaceRule over.hurt): its top is the world's hurt floor */
+  hurtShelf?: boolean;
   /** a crumbling ruin tile (SectionPiece.crumble) */
   crumble?: boolean;
   /** a creaky limb (SectionPiece.creak; creak.ts) */
@@ -1738,7 +1740,7 @@ export function layLocal(tpl: SectionTemplate, budget: StageBudget, rng: Rng, mi
     if (landing) w += budget.landingPad;
     if (crumble) (w = CRUMBLE_TILE_W), (h = CRUMBLE_H);
     const p: LocalPiece = {
-      key: pc.key, x: R(x), y: R(y), w: R(w), h: R(h), shape: pc.shape, style: pc.style, main: crumble || root ? false : pc.main ?? pl.kind !== 'over', landing, hop: pl.kind === 'on', ...(pc.sealed ? { sealed: true } : {}),
+      key: pc.key, x: R(x), y: R(y), w: R(w), h: R(h), shape: pc.shape, style: pc.style, main: crumble || root ? false : pc.main ?? pl.kind !== 'over', landing, hop: pl.kind === 'on', ...(pl.kind === 'over' && pl.hurt ? { hurtShelf: true } : {}), ...(pc.sealed ? { sealed: true } : {}),
       ...(hang ? { hang } : {}), ...(root ? { root } : {}), ...(crumble ? { crumble } : {}), ...(pc.creak && !hang && !crumble ? { creak: true } : {}), ...(pc.quiet && !hang ? { quiet: true } : {}), ...(pl.kind === 'rope' ? { ropeFrom: pl.after, ...(pl.free ? { ropeFree: true as const } : {}), ...(pl.look ? { ropeLook: pl.look } : {}) } : {}), ...(pl.kind === 'river' ? { river: { row: pl.row, from: riverFrom ?? pl.after } } : {}), ...(pl.kind === 'pads' ? { pads: { row: pl.row, from: pl.after }, ...(pl.rope ? { ropeFrom: pl.rope } : {}) } : {}), ...(pl.kind === 'wheel' ? { wheel: { row: pl.row, from: pl.after } } : {}), ...(pc.slot && !hang && !crumble ? { slot: pc.slot } : {}),
     };
     by.set(pc.key, p);
@@ -2936,6 +2938,7 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
         pitUnder(cur.x, ox, cur.y, oy);
         placed.seam.push(...platforms.slice(before));
       }
+      const shelves: Platform[] = [];
       for (const lp of L.pieces) {
         if (lp.root) {
           // (a roof root, ENG-ROOT: a Rope over the floor it names, both ends in the roof (no posts), crept at the root's own speed; never
@@ -2972,6 +2975,7 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
         if (lp.creak) creakLimb(p, M, budget.difficulty, !creakTaught);
         if (lp.quiet) p.quiet = true;
         if (lp.sealed) sealedIds.add(p.id);
+        if (lp.hurtShelf) shelves.push(p);
         placed.pieces.push({ key: lp.key, platform: p, main: lp.main, landing: lp.landing, ...(row ? { slot: lp.slot, art: row.art[Math.floor(rngFor(seed, 83, p.x, p.y)() * row.art.length)] } : {}) });
       }
       const pieceOf = (k: string) => {
@@ -3105,6 +3109,22 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
           catchUnder(g0.x0, g0.x1, oy + g.lo);
           placed.seam.push(...platforms.slice(before));
         }
+      }
+      // (a HURT SHELF, R-165.604 (b), 3-1.md :30: an `over` shelf marked hurt, off the route. Its top is the world's hurt floor, laid as a
+      // tower hollow's bed is (NO BED FLOATS above): the shelf keeps its own look (the world's shelf, the piece's shape), names its bed's
+      // art where the world has no pit painter (Easy: its 'easy' look), a bare lip HURT_BASE_LIP wide either side where nothing solid
+      // stands, and the zone over it, end to end, carries its top as the hurt line. Normal: a heart. Easy: soft)
+      for (const fp of shelves) {
+        const H = M.hurtFloor;
+        if (!H) throw new Error(`gen2 ${budget.id}: section ${tpl.id} lays a hurt shelf and the world's manifest has no hurtFloor row`);
+        const before = platforms.length, x0 = fp.x, x1 = fp.x + fp.width;
+        fp.pit = 'hurt';
+        if (!M.pitPainter) fp.floorArt = (budget.difficulty === 'easy' ? M.hurtLooks?.easy ?? H : H).art;
+        for (const [a, b] of [[x0 - HURT_BASE_LIP, x0], [x1, x1 + HURT_BASE_LIP]] as const) {
+          if (!platforms.some((q) => q !== fp && q.type === 'solid' && !q.broken && q.x < b && q.x + q.width > a && q.y < fp.y + 24 && q.y + q.height > fp.y - 4)) mk(a, fp.y, b - a, 'branch', 0);
+        }
+        heartFalls.push({ x0, x1, y: fp.y, ...(budget.difficulty === 'easy' ? { soft: true } : {}) });
+        placed.seam.push(...platforms.slice(before));
       }
       // the sockets, bound to their piece (t along its top, dn above it)
       for (const s of L.sockets) {

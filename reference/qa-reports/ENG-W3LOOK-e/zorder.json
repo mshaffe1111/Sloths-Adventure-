@@ -1,0 +1,48 @@
+[
+ {
+  "tag": "upright",
+  "canvas": "412x915",
+  "hudZ": "35",
+  "pieces": 42,
+  "hudTop": 42,
+  "canvasTop": 0,
+  "other": 0,
+  "names": [
+   "vh-left",
+   "vh-shade",
+   "",
+   "vh-tendril",
+   "vh-hang",
+   "pic",
+   "vh-nplate",
+   "vh-num",
+   "vh-right",
+   "vh-menu",
+   "vh-menu-leaf",
+   "vh-centre"
+  ]
+ },
+ {
+  "tag": "sideways",
+  "canvas": "915x412",
+  "hudZ": "35",
+  "pieces": 45,
+  "hudTop": 45,
+  "canvasTop": 0,
+  "other": 0,
+  "names": [
+   "vh-left",
+   "vh-shade",
+   "",
+   "vh-tendril",
+   "vh-hang",
+   "pic",
+   "vh-nplate",
+   "vh-num",
+   "vh-right",
+   "vh-menu",
+   "vh-menu-leaf",
+   "vh-centre"
+  ]
+ }
+]
