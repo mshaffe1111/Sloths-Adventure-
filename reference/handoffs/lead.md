@@ -17,6 +17,10 @@ LANDED TODAY ON t-eng-w3 (each freeze's totals files opened by the lead): b3c361
 -> 2d361eafe the shared World 3 bricks -> f042d8600 the thorn shelf mechanics (R-165.604 b) -> 0cf2f2622 3-1's look items 1-5 + the GLOWWORM SKY
 (passed the lead's look at pass 3; MATT APPROVED the look 7:23 PM: '3-1 is good to go' = the sky look, R-165.654; no more look passes) + R-165.650 (a zooming camera keeps its ground/wall tiles). LINE = 0cf2f2622.
 WED 2 AM, RESUME IN THIS ORDER (each from its branch's EXACT NEXT STEP; lanes back to the cap of 4):
+ 0a. 3-1 PREVIEW (12-01): Matt's private link https://claude.ai/artifact/LvLLyy5SyqwwxQdEAPcNBP#autostart=1&level=3-1 = t-testlink-31 3099abd15
+    (never lands; on 0.10.2's base). It carries what the REAL listing must take, by commit: 66e18c0f1 the finish probe (seedlist applies it,
+    both settings), aa630119b the list + stand-in (seed 3), 092c259d5 + 70b9a1307 + ed403fa9d Dot's climb-down lesson and the way-down
+    trunk-top light. PM.md 4.9's finish check stands in front of every link. Open: R-165.664 (Dot's drop line blocks), R-165.665 (Easy seals drops).
  0. R-165.660 FIRST (found 12-01 11:44 AM): the World 3 line is on release 0.10.2, 1091 commits behind main; one xhigh engine box merges
     origin/main into t-eng-w3 by hash (13 conflicted files: tower.ts, pipeline.ts, castBots.test.ts, firsttimer.ts lead), every shipped seed list +
     the lock unchanged vs main, 3-1 R1 16/16 + teach lines; then CI #121's countermeasures (release.md step, build.py refuses a base behind
