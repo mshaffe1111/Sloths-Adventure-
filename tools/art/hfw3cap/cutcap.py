@@ -12,6 +12,7 @@ import numpy as np
 from PIL import Image
 take, name, units, OUT = sys.argv[1], sys.argv[2], float(sys.argv[3]), sys.argv[4]
 CPU, MAXH, FADE, TOPTOL = 2.5, 0.90 * 89.1, 0.40, 5
+GROW = os.environ.get('GROW') == '1'   # ART-W3CAP-b: a grown cap (the take's stalk runs down into painted water): cap + stalk pieces
 tmp = tempfile.mktemp(suffix='.png')
 r = subprocess.run([sys.executable, '-I', 'tools/art/hfnext/cut.py', take, tmp, '1', 'glow'], capture_output=True, text=True); print(r.stdout.strip()); r.check_returncode()
 im = Image.open(tmp).convert('RGBA'); os.remove(tmp)
@@ -23,7 +24,7 @@ import re
 box = [int(v) for v in re.findall(r'np.int64\((\d+)\)', r.stdout)[:4]] or [int(v) for v in re.search(r'box \((\d+), (\d+), (\d+), (\d+)\)', r.stdout).groups()]
 T = np.asarray(Image.open(take).convert('RGB')).astype(np.float32)[box[1]:box[3], box[0]:box[2]]
 q = np.asarray(im).astype(np.float32); al = q[:, :, 3]
-wid = (al > 153).sum(axis=1); rmax = int(np.argmax(wid))
+wid = (al > 153).sum(axis=1); rmax = int(np.argmax(wid[: len(wid) // 2] if GROW else wid))   # (a grown take: the painted water band is wider than the cap)
 below = np.where(wid[rmax:] < 0.45 * wid[rmax])[0]
 if len(below) and T.shape[:2] == q.shape[:2]:
     # the stalk's extent from the TAKE (px well off the flat grey: the glow cut's alpha there is the flood's, not the paint's)
@@ -37,7 +38,18 @@ if len(below) and T.shape[:2] == q.shape[:2]:
         while rr < im.width - 1 and body[y, rr + 1]: rr += 1
         if rr - l > 8:
             q[y, l + 3: rr - 2, :3] = T[y, l + 3: rr - 2]; al[y, l + 3: rr - 2] = 255
-    q[:, :, 3] = al; im = Image.fromarray(q.astype(np.uint8))
+    if GROW:
+        # the stalk graded: the take paints it pale cream, brighter than the cap (the lead: the light is the cap's, not a beam). Below the
+        # gills each stalk px is scaled so the stalk's top is at most STK of the cap face's median luminance and it darkens on down
+        # (the take's own gradient kept); the waterline: the first row below the cap where the off-grey run is over 2.2x the stalk's
+        capL = np.median((T[:y0] @ np.array([0.3, 0.59, 0.11]))[body[:y0]])
+        yw = next((y for y in range(y0 + 40, T.shape[0]) if body[y].sum() > 2.2 * max(1, body[y0 + 30].sum())), T.shape[0])
+        sl = (q[y0:yw, :, :3] @ np.array([0.3, 0.59, 0.11])); top = np.percentile(sl[:30][al[y0:y0 + 30] > 200], 90)
+        k = min(1.0, 0.80 * capL / max(1, top)); q[y0:, :, :3] *= k
+        q[yw:, :, 3] = 0   # the painted water is not shipped (the engine's water / the tier below is the world's)
+        print(f'stalk graded x{k:.2f} (cap L {capL:.0f}, stalk top L {top:.0f}); waterline at take row {yw}')
+        global Y_GILL, Y_WATER; Y_GILL, Y_WATER = y0, yw
+    q[:, :, 3] = al if not GROW else q[:, :, 3]; im = Image.fromarray(q.clip(0, 255).astype(np.uint8))
 else:
     print('stalk refill skipped (box', box, T.shape, q.shape, ')')
 a = np.asarray(im)[:, :, 3] / 255.0
@@ -77,10 +89,18 @@ for _ in range(4):   # rescale until the footing measured on the CUT is the bric
     got = (x1 - x0) / CPU
     if abs(got - units) <= 0.02 * units: break
     k *= min(1.5, units / got)
+full = src.resize((round(src.width * k), round(src.height * k)), Image.LANCZOS); ftop = top
 print('footing', f'{got:.1f}', 'of', units, 'OK' if abs(got - units) <= 0.02 * units else 'FAIL (a dome: no flat top this wide)')
 if abs(got - units) > 0.02 * units: sys.exit(1)
+# ART-W3CAP-b: a dome can still pass the footing by being scaled up until its crown is the footing wide (growM-s23: a 388-unit cap
+# on a 191 footing). The cap's widest solid row may be at most CAPW x the footing (the flat table caps of pass 1: 1.08-1.10)
+CAPW = 1.25
+capw = (np.asarray(im)[:, :, 3] >= 153).sum(axis=1).max() / CPU
+print('cap width', f'{capw:.0f}', 'of footing', units, 'OK' if capw <= CAPW * units else f'FAIL (over {CAPW}x: a dome scaled up)')
+if capw > CAPW * units: sys.exit(1)
 # fade the stalk's lower part: below the cap's underside, alpha ramps to 0 over the bottom FADE of the box
 y_f0 = round(im.height * (1 - FADE))
+if GROW: y_f0 = im.height   # no fade: the stalk piece carries on under the cap's box
 t = np.linspace(0, 1, im.height - y_f0); ramp = np.ones(im.height, np.float32); ramp[y_f0:] = 1 - t * t * (3 - 2 * t)   # smoothstep: no kink where it starts (a (1-t)^1.4 ramp showed a band)
 px[:, :, 3] *= ramp[:, None]
 # feather the halo's outer edge (cut.py's glow keying leaves it ragged at the grey's tolerance): where the piece is not solid paint
@@ -98,4 +118,13 @@ pj = os.path.join(OUT, 'picks.json')
 picks = json.load(open(pj)) if os.path.exists(pj) else {}
 picks[name] = dict(file=name + '.png', cpu=CPU, walk=[wy, x0, x1], take=os.path.basename(take), units=units)
 json.dump(picks, open(pj, 'w'), indent=1)
+if GROW:
+    # the stalk piece: the same scaled take, from the cap box's bottom row down to the waterline, cropped to the cap piece's columns then
+    # to its own alpha box; layer support (stood on by no one), drawn under the cap so its top row meets the cap box's bottom row
+    st = full.crop((bb[0], ftop + out.height, bb[2], min(full.height, round(Y_WATER * k))))
+    sb = st.getbbox(); st2 = st.crop((sb[0], 0, sb[2], sb[3]))
+    st2.save(os.path.join(OUT, name + '-stalk.png'), optimize=True)
+    picks[name]['stalk'] = dict(file=name + '-stalk.png', dx=sb[0], h_world=round(st2.height / CPU, 1))
+    json.dump(picks, open(pj, 'w'), indent=1)
+    print(name + '-stalk', st2.size, 'x off', sb[0], f'= {st2.height / CPU:.0f} world px long')
 print(name, out.size, 'walk', wy, x0, x1, f'= {(x1 - x0) / CPU:.0f} units wide, {out.height / CPU / 89.1:.2f} Pokey tall')
