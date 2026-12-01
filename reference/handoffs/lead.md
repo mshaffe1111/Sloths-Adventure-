@@ -15,7 +15,7 @@ EVENING (told). He asked 'what can we get pushed': no release (no World 3 level 
 0.10.5, none in a shipped stage; lock 102/102); landings only.
 LANDED TODAY ON t-eng-w3 (each freeze's totals files opened by the lead): b3c361eee the moonlight stair (+ World 3 verdicts on every roll, R-165.537)
 -> 2d361eafe the shared World 3 bricks -> f042d8600 the thorn shelf mechanics (R-165.604 b) -> 0cf2f2622 3-1's look items 1-5 + the GLOWWORM SKY
-(passed the lead's look at pass 3; Matt sent before/after stills) + R-165.650 (a zooming camera keeps its ground/wall tiles). LINE = 0cf2f2622.
+(passed the lead's look at pass 3; MATT APPROVED the look 7:23 PM: '3-1 is good to go' = the sky look, R-165.654; no more look passes) + R-165.650 (a zooming camera keeps its ground/wall tiles). LINE = 0cf2f2622.
 WED 2 AM, RESUME IN THIS ORDER (each from its branch's EXACT NEXT STEP; lanes back to the cap of 4):
 1. K1 3-1: KIT-W3a-ah packet (reference/packets/2026-11-30/KIT-W3a-ah.md) from t-kit-w3a 8bb286369: merge 0cf2f2622 by hash; R1 is 15/16 on the
    ENGINE's R-165.648 (the dark judge does not share the tower's wall line: engine, 2 h, NO OWNER YET: give it the E lane first); w3Thorns :150/:189
