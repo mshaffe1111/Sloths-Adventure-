@@ -51,7 +51,7 @@ reference/qa-reports/ART-W3CAP-b/stills/hops-normal-sideways.jpg and hops-normal
 
 ## Gates (this branch)
 - `npx tsx --test src/game/art/*.test.ts` BEFORE the push: `# tests 16 # pass 15 # fail 1`. The one red is "every row's image exists":
-  the two new stalk rows point at origin/t-art-w3cap, which did not yet hold the files. Re-run after the push: see the line below.
+  the two new stalk rows point at origin/t-art-w3cap, which did not yet hold the files. AFTER the push and fetch (407b37a8a): `# tests 16 # pass 16 # fail 0`.
 - `node tools/perf/artcheck.mjs`: PASS.
 - cutcap: capS `footing 129.6 of 130.0 OK`, `cap width 138 of footing 130.0 OK`; capM `footing 192.0 of 192.0 OK`, `cap width 202 of footing 192.0 OK`.
 - Not run: tsc, the suite, build, drawcheck, clipcheck (art, rows and tools only).
