@@ -12,10 +12,11 @@ import { ctestEnabled } from './playRecorder.ts';
 import type { GuideLine, TopicId } from './dotGuide.ts';
 import { dotLine, gestureMove, targetTopic } from './dotLines.ts';
 import { waterNear } from './river.ts';
+import { wayDownTrunk } from './vinePair.ts';
 
 export type LessonId =
   | 'foe' | 'nostomp' | 'eagle' | 'tough'
-  | 'gap' | 'climb' | 'swing' | 'bounce' | 'crumble' | 'moving' | 'water'
+  | 'gap' | 'climb' | 'climbdown' | 'swing' | 'bounce' | 'crumble' | 'moving' | 'water'
   | 'fruit' | 'heart' | 'cage' | 'idol' | 'power' | 'checkpoint' | 'shrine' | 'rope';
 
 export type InputMode = 'screen' | 'pad' | 'keys';
@@ -129,6 +130,19 @@ export const LESSONS: Record<LessonId, Lesson> = {
         { how: 'S or ↓', what: 'Come back down' },
         { how: 'Space', what: 'Leap off', sub: 'a big jump away from the trunk' },
       ],
+    },
+  },
+  // (a trunk whose top is the floor he stands on: its way on can be DOWN the trunk, and only the Journal and What's New said so; Matt on 3-1,
+  // R-165.662: "No way down I could see". Said in play at the first one, the climb lesson's own down line, lesson.climb.down)
+  climbdown: {
+    id: 'climbdown',
+    title: 'Down a tree',
+    face: 'face_cheer',
+    intro: 'A trunk can go down as well as up. At its top, slide down and Pokey climbs all the way down.',
+    lines: {
+      screen: [{ glyph: 'down', how: 'Slide down at the top', what: 'Climb down' }],
+      pad: [{ how: 'Pad ↓ at the top', what: 'Climb down' }],
+      keys: [{ how: 'S or ↓ at the top', what: 'Climb down' }],
     },
   },
   swing: {
@@ -422,6 +436,9 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
     }
   }
   if (want('climb') && s.vines.some((v) => v.vineType === 'tree_climb' && Math.abs(v.x - s.px) <= NEAR.climb && s.py >= v.topY - 40 && s.py <= v.bottomY + 90 && onScreen(v.x, s.py))) return 'climb';
+  // (a trunk whose top is a floor, on the floor he stands on: the way on can be down it, and a top flush with the floor reads as a stump;
+  // the climb down, said once at the first one. R-165.662: 3-1's tower turns at its walls by trunks, 2 to 8 of them a roll)
+  if (want('climbdown') && s.vines.some((v) => Math.abs(v.x - s.px) <= NEAR.climb && s.py >= v.topY - 12 && s.py <= v.topY + 14 && onScreen(v.x, v.topY) && wayDownTrunk(v, s.platforms))) return 'climbdown';
   // a rope: one of its ends (where its post stands, on a ledge) close by, at about his height
   if (want('rope') && (s.ropes ?? []).some((r) => near(r.x0, r.g0, NEAR.climb + 60) || near(r.x1, r.g1, NEAR.climb + 60))) return 'rope';
   for (const p of s.platforms) {
@@ -488,6 +505,7 @@ export const LESSON_DOT: Record<LessonId, { ids: string[]; topic: TopicId; pad?:
   tough: { ids: ['lesson.tough'], topic: 'foe' },
   gap: { ids: ['lesson.gap.jump'], topic: 'gap', pad: 'Press Jump to hop up or over.', keys: 'Press Space to hop up or over.' },
   climb: { ids: ['lesson.climb.grab', 'lesson.climb.up'], topic: 'trunk', pad: 'Jump at the trunk, hold Pad up.', keys: 'Jump at the trunk, hold W.' },
+  climbdown: { ids: ['lesson.climb.down'], topic: 'trunk', pad: 'Hold Pad down to climb down it.', keys: 'Hold S to climb down the trunk.' },
   swing: {
     ids: ['lesson.swing.grab', 'lesson.swing.leap'], topic: 'vine', pad: 'Jump into the vine to grab it.', keys: 'Jump into the vine to grab it.',
     // (already on the vine: the stage hints' words for letting go, protoStage.ts)

@@ -237,7 +237,7 @@ import { drawLianaMoss, drawMossCover, drawPerchedEagle, drawSnag, mossHeight } 
 import { drawEagleRoost } from './w19Art.ts';
 import { shakeOffset } from './screenShake.ts';
 import { POWER_UP_SECS } from './powerUps.ts';
-import { climbReach, climbSpeedOf, rustleGap } from './vinePair.ts';
+import { climbReach, climbSpeedOf, rustleGap, wayDownTrunk } from './vinePair.ts';
 import { FeelRoom } from './feelPair.ts';
 import { clusterAbove, floorUnder, handsSpan, handsSpeed, handsX, keepHands, pushClusters, stepHands, type Hands, type VineCluster } from './vineField.ts';
 import { drawClusters } from './vineFieldArt.ts';
@@ -1005,6 +1005,8 @@ export class GameEngine {
   private dbgStrike: Rect | null = null;
 
   private exitTotemReached: boolean = false;
+  /** the trunks whose top is a floor (vinePair.ts wayDownTrunk): each keeps a light at its top in the dark (R-165.662) */
+  private wayDownTops?: Vine[];
   /** which way this stage travels (stageModes.ts, from config.travel): the exit wall, which flag is further on, the progress bar */
   private mode: TravelMode = MODES.right;
   /** the mode's inputs, set once a stage (travelStart): the side walls, the start, the exit (for the bar: the level's end when there is no shrine), the best place so far */
@@ -8240,6 +8242,15 @@ export class GameEngine {
           shade.keep = this.skyKeep;
           shade.keepN = skyFootings(z.sky, bloom, this.platforms, cx0, cy0, this.camera.viewportWidth, this.camera.viewportHeight, this.skyKeep);
         }
+      }
+      // a trunk whose top is a floor is a way DOWN (3-1's tower turns at its walls by them, 2 to 8 a roll; R-165.662, Matt: "No way down I
+      // could see"): a soft light breathes down the trunk's first stretch under the floor, so the shaft shows going down in the dark
+      for (const v of (this.wayDownTops ??= this.vines.filter((q) => wayDownTrunk(q, this.platforms)))) {
+        if (v.x < cx0 - 120 || v.x > cx0 + this.camera.viewportWidth + 120 || v.topY < cy0 - 320 || v.topY > cy0 + this.camera.viewportHeight + 80) continue;
+        const b = 0.5 + 0.5 * Math.sin(this.gameTime * 2.4 + v.id);
+        const len = Math.min(240, v.bottomY - v.topY);
+        lights.push({ x: v.x - cx0, y: v.topY + len * 0.3 - cy0, r: 66 + 10 * b, a: 0.55 + 0.3 * b });
+        lights.push({ x: v.x - cx0, y: v.topY + len * 0.8 - cy0, r: 56 + 8 * b, a: 0.4 + 0.3 * b });
       }
       // the puzzle kit's glowing things (World 3's mushroom), carried or set down
       for (const l of [...(this.kit?.lights() ?? []), ...(this.kit?.decorLights() ?? [])]) lights.push({ x: l.x - cx0, y: l.y - cy0, r: l.r });
