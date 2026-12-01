@@ -23,6 +23,7 @@ import { puffAt, puffLight } from './spore.ts';
 import type { Platform } from '../types.ts';
 import { LAND_HALF, PHYS } from '../physics.ts';
 import { PAD_FAIR } from './rideLay.ts';
+import { HANG, offEnd, walledEnd } from './tower.ts';
 import type { PropDef, PropEmitter, Socket, StageSink } from './types.ts';
 
 /** the props that lay a dark stretch: its start; its end with the firefly's lights, with none (a room's end), or with glowworms */
@@ -213,9 +214,20 @@ function stopWakes(l: { x: number; y: number }, p: Platform, dir: number): boole
 /** is (x, y) inside the zone's box? */
 const inBox = (z: Zone, x: number, y: number) => x >= z.x0 && x <= z.x1 && y >= z.top && y <= z.bottom;
 
-/** every rim of every dark zone on the stage that lights a gap or rim (any zone with lights), each with its landing and the light over it */
-export function darkRims(stage: { platforms: readonly Platform[]; zones?: readonly Zone[] }): DarkRim[] {
+/** what the dark's reads take: the pieces and zones, and the LAID stage's own walls (`config.levelWidth`: the engine holds his middle
+ *  inside [20, W - 20], stageModes.ts level/walls). The lay's own passes (awakeLights, glowBox) pass no config: no light moves */
+export type DarkStage = { platforms: readonly Platform[]; zones?: readonly Zone[]; config?: object };
+/**
+ * Every rim of every dark zone on the stage that lights a gap or rim (any zone with lights), each with its landing and the light over it.
+ * On the laid stage (its config given) the judge shares the TOWER'S WALL LINE (R-165.648, KIT-W3a-ag 11-30): an end within offEnd's
+ * hang of the [20, W - 20] line is no rim (he stands at the wall: tower.ts rule 1 runs such an end on into the wall, and 3-1 Easy 2's
+ * storey ends 4 px in were judged to land 1205-1379 px down under a light no stop wakes), and an end with wood whose body fills his
+ * just past it is no rim (walledEnd: he walks into its side; that roll's end 77 px under an overhanging ledge was judged to land
+ * 1128 px down). HANG.fall: where a fall must be read, as towerDescents and openEnds read it.
+ */
+export function darkRims(stage: DarkStage): DarkRim[] {
   const out: DarkRim[] = [];
+  const lw = (stage.config as { levelWidth?: unknown } | undefined)?.levelWidth, W = typeof lw === 'number' ? lw : undefined;
   for (const z of stage.zones ?? []) {
     if (z.kind !== 'dark' || !z.lights?.length) continue;
     for (const p of stage.platforms) {
@@ -224,6 +236,7 @@ export function darkRims(stage: { platforms: readonly Platform[]; zones?: readon
         const x = dir > 0 ? p.x + p.width : p.x;
         if (!inBox(z, x, p.y)) continue;
         if (!isRim(stage.platforms, p, dir)) continue;
+        if (W !== undefined && (offEnd(x, dir, W, HANG.fall) === null || walledEnd(stage.platforms, x, dir, p.y))) continue;
         const land = landingOf(stage.platforms, p, dir, z);
         if (!land) continue;
         // (the light nearest the landing that reaches it, preferring one lit for this rim: awake, clocked, or woken by a stop on its own
@@ -393,7 +406,7 @@ const at = (r: DarkRim) => `the rim at x ${r.x}, y ${Math.round(r.y)} (${r.dir >
  * sleeping light is woken by a stop on the rim's own piece, facing the rim (glowReaches from some spot he can stand on), so a player who stops can
  * always see where he lands before he goes.
  */
-export function darkGaps(stage: { platforms: readonly Platform[]; zones?: readonly Zone[] }, setting: 'normal' | 'easy' = 'normal'): string[] {
+export function darkGaps(stage: DarkStage, setting: 'normal' | 'easy' = 'normal'): string[] {
   const out: string[] = [];
   for (const r of darkRims(stage)) {
     if (!r.light) { out.push(`dark: a gap with no light: ${at(r)}, its landing at x ${r.land.x}, y ${Math.round(r.land.y)}`); continue; }
@@ -427,7 +440,7 @@ export const darkStop = (setting: 'normal' | 'easy') => PHYS.maxRun * DARK_LAND_
  *   - (ii) a rim outside the dark gives no stop: the lay lights its landing (entryPieces: the cave mouth is lit, its lights awake), so
  *     it passes on room or an awake light only. Names; empty: kept.
  */
-export function darkLandings(stage: { platforms: readonly Platform[]; zones?: readonly Zone[] }, setting: 'normal' | 'easy'): string[] {
+export function darkLandings(stage: DarkStage, setting: 'normal' | 'easy'): string[] {
   const out: string[] = [];
   const rims = darkRims(stage);
   const ends = rimEnds(stage.platforms);
@@ -519,7 +532,7 @@ function runOffs(platforms: readonly Platform[], rims: readonly DarkRim[], ends:
  * distance of a sleeping dark rim that a stop on its piece wakes (runOffs' stops), as a rim to stop at whose light is that rim's: he
  * stands at the edge he would run off until that light is lit DARK_AHEAD, then goes (ENG-DARK box 14). runOff marks it: never a jump's stop.
  */
-export function runOffRims(stage: { platforms: readonly Platform[]; zones?: readonly Zone[] }, setting: 'normal' | 'easy'): DarkRim[] {
+export function runOffRims(stage: DarkStage, setting: 'normal' | 'easy'): DarkRim[] {
   const rims = darkRims(stage);
   return runOffs(stage.platforms, rims, rimEnds(stage.platforms), darkStop(setting)).filter((q) => q.stops).map(({ u, n, run }) => ({
     piece: u.piece, dir: u.dir, x: Math.round(u.x), y: u.piece.y, land: { x: Math.round(run.x), y: run.on.y }, light: n.light, onto: run.on, drop: true, runOff: true,
