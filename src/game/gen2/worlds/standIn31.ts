@@ -1,8 +1,8 @@
 /**
  * 3-1's STAND-IN (R-165.661; seedList.ts's contract, its header: a stage whose list is not in memory, a load that failed or is held back
  * past the app's wait, plays ONE listed seed whose proven plan is in the main script, never a search roll off the list). Picked by
- * KIT-W3a-al (12-02; first KIT-W3a-aj 12-01) from the list rebuilt under the finish probe + introduceMiss on t-kit-w3a 3e1dc9a67 (tools/engine/finishProbe.ts): the first listed seed whose plan is its
- * own first roll (no reroll, so it packs as the list packs it; standIn31.test.ts holds it to the list's entry). List index 0, seed 4.
+ * KIT-W3a-aj (12-01) from the list rebuilt under the finish probe (tools/engine/finishProbe.ts): the first listed seed whose plan is its
+ * own first roll (no reroll, so it packs as the list packs it; standIn31.test.ts holds it to the list's entry). List index 1, seed 4.
  * A list rebuild that drops or re-plans this seed fails standIn31.test.ts: re-pick it with reference/qa-reports/KIT-W3a/boxaj/run/pickStandIn.mts.
  */
 import type { BuildRequest } from '../types.ts';
