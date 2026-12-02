@@ -162,3 +162,8 @@ total (from the last good run or the file list), and a mismatch is a red, not a 
 ## A proof still comes from the built page (12-01, KIT-W3a-ai, CI #120)
 A still offered as proof of a draw or look change is taken from a FRESH load of the BUILT page (vite build, then a new browser page), never
 from a dev server after a hot reload, which can draw live what the built page does not. The report names the build hash beside each still.
+
+## A run longer than the box gets its own container (12-02, ENG-LINE31-m; four boxes in a row lost darkBots whole)
+darkBots.test.ts whole runs on ONE CPU for 30-40+ minutes and prints only at the end. A box that starts it beside its fix work either
+waits (its tests unrun at the line) or loses the run when its container goes. Any run expected past 20 minutes is its own lane, or is
+left to the landing's freeze; a fix box runs the files it changed, each alone, and never waits on such a run.
