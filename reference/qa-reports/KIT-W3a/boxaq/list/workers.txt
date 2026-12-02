@@ -1,0 +1,23 @@
+seedlist 3-1 worker 0/4: 25 kept of 74 tried, 1321 s -> /tmp/claude-0/-home-user-Sloths-Adventure-/7e583671-8a54-5bea-9b2d-f6135a0aafe3/scratchpad/list31/p0.json
+  the finish probe (R-165.662): 29 tried seeds refused ('no way to the exit'); REPORTED, 'a closed floor whose only way down is a climb down' on 25 of 25 kept (normal), 25 of 25 (easy)
+  yield, graph (none: the build threw): 0 kept of 1 fresh seeds tried (0%); refused by: threw: gen# #-# (normal): every roll refused: tower: unmendable miss: tower:  1
+  yield, graph w3-31-arc: 25 kept of 73 fresh seeds tried (34%); refused by: no way to the exit (the finish probe, R-165.662) 25, on Easy: tower: unmendable miss: tower: a blind running walk-off off t 16, the first climb-down is not an introduce (normal): the trunk at x # of 7, the first climb-down is not an introduce (easy): the trunk at x # off  5, on Easy: tower: unmendable miss: tower: a blind drop off the piece at  2, on Easy: tower: unmendable miss: tower: a catch passes its storey: the 1
+seedlist 3-1 worker 1/4: 25 kept of 62 tried, 1242 s -> /tmp/claude-0/-home-user-Sloths-Adventure-/7e583671-8a54-5bea-9b2d-f6135a0aafe3/scratchpad/list31/p1.json
+  the finish probe (R-165.662): 22 tried seeds refused ('no way to the exit'); REPORTED, 'a closed floor whose only way down is a climb down' on 25 of 25 kept (normal), 25 of 25 (easy)
+  yield, graph w3-31-arc: 25 kept of 62 fresh seeds tried (40%); refused by: on Easy: tower: unmendable miss: tower: a blind running walk-off off t 15, no way to the exit (the finish probe, R-165.662) 14, the first climb-down is not an introduce (easy): the trunk at x # off  10, the first climb-down is not an introduce (normal): the trunk at x # of 8
+seedlist 3-1 worker 2/4: 25 kept of 62 tried, 1306 s -> /tmp/claude-0/-home-user-Sloths-Adventure-/7e583671-8a54-5bea-9b2d-f6135a0aafe3/scratchpad/list31/p2.json
+  the finish probe (R-165.662): 21 tried seeds refused ('no way to the exit'); REPORTED, 'a closed floor whose only way down is a climb down' on 25 of 25 kept (normal), 25 of 25 (easy)
+  yield, graph w3-31-arc: 25 kept of 62 fresh seeds tried (40%); refused by: no way to the exit (the finish probe, R-165.662) 17, on Easy: tower: unmendable miss: tower: a blind running walk-off off t 12, the first climb-down is not an introduce (normal): the trunk at x # of 7, the first climb-down is not an introduce (easy): the trunk at x # off  4, on Easy: tower: unmendable miss: tower: a blind drop off the piece at  3, dark: a step off lands him # px from a dark rim, under his stopping di 1
+seedlist 3-1 worker 3/4: 25 kept of 68 tried, 1339 s -> /tmp/claude-0/-home-user-Sloths-Adventure-/7e583671-8a54-5bea-9b2d-f6135a0aafe3/scratchpad/list31/p3.json
+  the finish probe (R-165.662): 24 tried seeds refused ('no way to the exit'); REPORTED, 'a closed floor whose only way down is a climb down' on 25 of 25 kept (normal), 25 of 25 (easy)
+  yield, graph (none: the build threw): 0 kept of 1 fresh seeds tried (0%); refused by: threw: gen# #-# (normal): every roll refused: tower: unmendable miss: tower:  1
+  yield, graph w3-31-arc: 25 kept of 67 fresh seeds tried (37%); refused by: no way to the exit (the finish probe, R-165.662) 18, on Easy: tower: unmendable miss: tower: a blind running walk-off off t 12, the first climb-down is not an introduce (normal): the trunk at x # of 8, the first climb-down is not an introduce (easy): the trunk at x # off  6, on Easy: tower: unmendable miss: tower: a blind drop off the piece at  5, dark: a step off lands him # px from a dark rim, under his stopping di 1
+# start: Wed Dec  2 18:04:39 EST 2026 tree 087869e6f030c7cb88e02d0524da7ee3d9f63da7
+# end: Wed Dec  2 18:27:00 EST 2026
+DONE
+p0 [4,8,28,32,36,56,76,84,108,112,132,160,164,176,200,208,212,220,240,260,264,272,276,292,296]
+p1 [1,9,33,45,49,53,65,73,81,93,113,129,133,145,177,181,189,201,217,221,225,233,237,241,245]
+p2 [14,18,26,46,50,66,78,86,90,94,98,102,122,126,134,138,142,182,186,194,230,234,238,242,246]
+p3 [7,11,27,31,43,47,55,87,91,107,135,143,147,151,155,183,191,199,207,215,219,231,247,267,271]
+UNION 100 distinct, max 296
+EXIT 0
