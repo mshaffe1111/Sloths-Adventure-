@@ -8,6 +8,14 @@ reference/TEAM.md "Cost rules", LESSONS.md D45. The lead never touches code (Mat
 
 READ FIRST: reference/notes/lead-retro-2026-11-27.md (your mission: 2-hour levels; trust no helper; the last lead's failures and the
 higher bar you start from). This block is the status only.
+## RIGHT NOW (12-02 WEDNESDAY, the lead session_01FhBbYMA2VnzJXGxeHFhKxi; this block wins over everything below)
+MATT 9:30 AM (R-165.667): lean, real progress. DONE: 3-1 is on Matt's REAL test link EnK5 v274 on the current game (t-kit-w3a 717bf3118;
+list 870d23dcd 100 seeds d5efbf02; stand-in seed 4; the lead ran it to the exit both ways). The W3 line holds main (R-165.660) on t-eng-line31
+(not yet landed on t-eng-w3: its freeze reads run in ENG-LINE31-a; reds owned: ENG-LINE31-f (towerMend :69/:105, w3Thorns -> R-165.670,
+lureBots), ENG-LINE31-g (rootTake bot fix, darkBots :588)). KIT-W3a-al owes: --check line, units on the listed row, clipcheck, stills.
+The preview link LvLLyy5SyqwwxQdEAPcNBP is retired (Matt plays EnK5). Next: the line's landing, then 3-1 READY polish by Matt's notes,
+R-165.668/.669/.670/.663/.664, then 3-2.
+
 ## RIGHT NOW (11-30 MONDAY WRAP, written ~4:15 PM ET 11-30; this block wins over everything below; the lead is still session_01FhBbYMA2VnzJXGxeHFhKxi)
 MATT 10:05 AM: big progress, focus, set next week for 2-hour levels (R-165.627). 12:57 PM: 'At 90% now' (weekly limit; resets WED 12-02 2:00 AM
 ET). He chose '2 engine lanes, stop ~97%' (R-165.652): ALL LANES ARE NOW STOPPED; nothing runs. 3-1's test link moved from Tue 6 PM to WEDNESDAY
