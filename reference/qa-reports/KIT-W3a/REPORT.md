@@ -36,10 +36,11 @@ WHAT BOX AN FOUND:
    seedListChunk 2/2, verdicts 35/35, movesJournal 5/5, pacerBehindBanks 5/5, pieceHook 8/8, playerText 82/82 (line's log 77: the kit's
    added tests), w5QA5 10/10, weatherDrift 4/4; fail 0 in all (boxan/d168-*.txt).
  - Still shooter DRY RUN (old list index 0 = roll 4, dev build of bbc1c4c12, upright 390x844, DPR 2): 6 of 6 spots shot, page errors 0
-   (boxan/dry/). Not proof for Matt's link (old list). Seen: the first climb-down's topA trunk top lit at the shelf's left end; the thorn
+   (boxan/dry/; plus sideways 844x390 trunk0 and skyafter, 2 of 2, page errors 0; the trunk0 upright still was shot before the switch to the first by height, so it is a different trunk). Not proof for Matt's link (old list). Seen: the first climb-down's topA trunk top lit at the shelf's left end; the thorn
    bed's brambles read clearly from the lip above; the wake's sparkles; the exit door with 'Touch the door!'. ONE THING TO CHECK on the
    real stills: in dry-bbc1c4c12-up-skyafter.jpg the lives plaque (top left, 'x3') draws faint/ghosted under a petal glow.
 POLISH CHECK: no proof stills on the new list yet (item 3). Dry-run stills named above, judged only as a test of the shooter.
+NOT RUN: timecheck (this clone is shallow: 'couldn't run ... blame needs the full history'); the REPORT stamp came from `date` before its commit.
 LESSONS APPLIED: D173 (stills only from a fresh built load; the dev build named as such), D167 (a check's EXIT 1 read to its line: a
  throw, not a named refusal), law 5 (no run cut by a timeout counted: the list runs have none).
 LEARNED: (1) `seedlist --check` throws on a listed seed whose every roll is refused, so 'seed N refused' arrives as a crash that hides
