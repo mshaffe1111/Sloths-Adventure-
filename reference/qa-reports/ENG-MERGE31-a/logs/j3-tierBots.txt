@@ -1,0 +1,2 @@
+# file tools/inspect/tierBots.test.ts head b9b2282e9 expect 9/9
+TAP version 13
