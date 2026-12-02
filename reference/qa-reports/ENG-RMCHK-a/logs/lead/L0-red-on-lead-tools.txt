@@ -1,0 +1,9 @@
+the two tests against the lead's UNCHANGED tools (ab690139a), Wed Dec  2 17:53:38 EST 2026
+ok 1 - (control) an entry added to a list FAILs
+ok 2 - (new list) a list the base does not have is a new list, and passes with a note
+not ok 3 - (failed read) a git show that fails makes the check FAIL naming the read and its error, never "new list"
+not ok 4 - (a) a history whose commit subjects pass 1 MiB still finds its merged PR
+not ok 5 - (b) a git read that fails makes the check FAIL naming the read and its error, never false row lines
+# pass 2
+# fail 3
+EXIT 1
