@@ -356,20 +356,37 @@ test("a hop rim's step-off landing is lit (the lead's ruling A, 11-25): a SHAPE 
   assert.deepEqual(darkLandings(h.stage, 'normal').filter((m) => m.includes(named(h.hop)) && m.includes(`onto ${named(h.back)}`)), []);
 }));
 
-test("a RUN off a rim with no stop is judged where it lands (darkLandings (iii), ENG-DARK box 14): Normal roll 3 runs off x 442, y 5351 (no stop there) and comes down 36 px from the sleeping rim at x 214, y 5811; the lay wakes that light (GREEN); asleep again: RED, the running step off named", () => onDarkToy(() => {
+/** the RUN-off case, found BY ITS PROPERTY (R-165.637's way, ENG-LINE31-b; D151: no exact x). It was pinned to roll 3's landing (runs
+ *  off x 442, y 5351, down 36 px from the sleeping rim at x 214, y 5811); main's running walk-off rule (ENG-26g, tower.ts openEnds)
+ *  lays wood under that run, so on the merged line the same run comes down on the rim at x 207, y 5638 instead. The case is a PLACE: the
+ *  first Normal roll of 1-40 whose lay woke a light (not a mouth light) and whose red, those lights asleep again, names a running step
+ *  off. The bar unchanged: the lay GREEN (darkLandings []), a light woken for it, and asleep again RED naming the running step off,
+ *  the rim he leaves and the rim he lands on */
+function runOffCase() {
+  for (let seed = 1; seed <= 40; seed++) {
+    const st = built(seed, 'normal');
+    if (darkLandings(st, 'normal').length) continue;
+    const run = new Set<object>();
+    for (const z of st.zones ?? []) if (z.kind === 'dark' && z.lights?.length) {
+      const mouth = mouthLights(st, z);
+      for (const l of awakeLights(st.platforms, z)) if (!mouth.has(l)) run.add(l);
+    }
+    if (!run.size) continue;
+    const zones: Zone[] = (st.zones ?? []).map((z) => (!z.lights ? z : { ...z, lights: z.lights.map((l) => (run.has(l) ? { ...l, sleep: true } : l)) }));
+    const red = darkLandings({ ...st, zones }, 'normal');
+    if (red.some((m) => m.includes('a running step off'))) return { seed, st, run, red };
+  }
+  return null;
+}
+
+test("a RUN off a rim with no stop is judged where it lands (darkLandings (iii), ENG-DARK box 14): on the first Normal roll (1-40) whose lay wakes a light for a running step off, found by that property, the lay is GREEN; asleep again: RED, the running step off named with the rim he leaves and the rim he lands on (was roll 3, x 442, y 5351 onto x 214, y 5811)", () => onDarkToy(() => {
   // (the 3-1 trial merge of ENG-DOWNBOT: the adult Normal 12 ran off a ledge with no dark stop at 268 px/s, flew 92 px and landed 7 px
   //  from a sleeping rim, which he went over dark: 74 such crossings in 44 of 76 runs. darkLandings modelled only a slow step off)
-  const st = built(3, 'normal');
-  assert.deepEqual(darkLandings(st, 'normal'), []);
-  const run = new Set<object>();
-  for (const z of st.zones ?? []) if (z.kind === 'dark' && z.lights?.length) {
-    const mouth = mouthLights(st, z);
-    for (const l of awakeLights(st.platforms, z)) if (!mouth.has(l)) run.add(l);
-  }
-  assert.ok(run.size >= 1, 'the lay woke a light for a running step off');
-  const zones: Zone[] = (st.zones ?? []).map((z) => (!z.lights ? z : { ...z, lights: z.lights.map((l) => (run.has(l) ? { ...l, sleep: true } : l)) }));
-  const red = darkLandings({ ...st, zones }, 'normal');
-  assert.ok(red.some((m) => m.includes('a running step off') && m.includes('the rim at x 442, y 5351') && m.includes('onto the rim at x 214, y 5811')), red.join('; ') || 'nothing named');
+  const found = runOffCase();
+  assert.ok(found, 'a Normal roll of 1-40 whose lay woke a light for a running step off');
+  assert.deepEqual(darkLandings(found.st, 'normal'), [], `roll ${found.seed}: the lay is clean`);
+  assert.ok(found.run.size >= 1, `roll ${found.seed}: the lay woke a light for a running step off`);
+  assert.ok(found.red.some((m) => /a running step off/.test(m) && /: the rim at x \d+, y \d+ \((left|right) end of/.test(m) && /onto the rim at x \d+, y \d+/.test(m)), `roll ${found.seed}: ${found.red.join('; ') || 'nothing named'}`);
 }));
 
 /** a dark rim with a sleeping light on the real row, and RimWatch fed by hand (the x40's crossing judge) */
