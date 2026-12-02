@@ -128,7 +128,7 @@ test('RING TO CALL, every tier on Easy (the toy read off the Easy build): each R
 });
 
 test("THE CALL's rule, PLANTED: the luck clear (lureHarness.ts luckSection: the toy's prowler's round the whole floor, over the cloud): with the skill off a tier on Easy still clears it, its own hunt of him bringing it in (RED); the toy as laid (ROUND short of the patch's reach) clears none with the skill off", () => {
-  // (Easy, not Normal: ENG-LINE31-o's probe, the luck toy with the skill off, Normal clears 0 of 5 and Easy 2 of 5 (kid 89.20, expert
+  // (a never-run plant made live, not a loosening (the lead accepted, 12-02): m wrote it for Normal, never run. Easy, not Normal: ENG-LINE31-o's probe, the luck toy with the skill off, Normal clears 0 of 5 and Easy 2 of 5 (kid 89.20, expert
   //  88.63, no ring): the same clears ENG-LINE31-k logged as :104/:118 reds on the old toy, logs/lureBots-be17056af.txt)
   const was = SKILLS.ringToCall;
   SKILLS.ringToCall = false;

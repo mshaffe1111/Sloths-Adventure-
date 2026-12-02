@@ -1,6 +1,6 @@
-# ENG-LINE31-o REPORT (t-eng-line31-o, on origin/t-eng-line31-m 5b771a4db). Stamped Wed Dec  2 14:25:20 EST 2026 (`TZ=America/New_York date`)
+# ENG-LINE31-o REPORT (t-eng-line31-o, on origin/t-eng-line31-m 5b771a4db). Stamped Wed Dec  2 14:26:57 EST 2026 (`TZ=America/New_York date`)
 
-EXACT NEXT STEP:
+EXACT NEXT STEP (the lead's order, its message at the box line: job 2, then :171, then listRules):
 1. Job (2), the wheel toy (the lead's RULING (b)): HAND-BUILD it. The search is done: m's wheelToySearch.mts over every row of both toys
    (run: sparse edge teach top great; tower: the same), seeds 1-20, adult Easy: 0 HITS of 200; stepOff never refuses a way +1 hop on any
    row, and with it off no run is rescued (logs/wheel-*.txt). Build it as darkBots.test.ts:466 aheadToy is built: a way +1 wheel (the
@@ -9,13 +9,16 @@ EXACT NEXT STEP:
    tools/inspect/wheelStepOff.test.ts with the assertions unchanged, and add the note that 2-6 lost the shape with the ruled 'no wood
    laid twice' (seed 39; 0 of 1-100 rescue with the skill off, ENG-LINE31-m). Prove the plant: with stepOff off in the bot, the ON test
    is RED. Then run tierBots alone and expect 9/9.
-2. Job (3), lureBots :171 (BAIT AND CLIMB, Normal; now at line 186): it is CLASSIFIED as bot-side, and the bot fix is NOT done. Next: on
-   the bait toy (baitBuilt, seed 1), probe the child (FT_CHILD, Normal) at 2b0180f21~1 and at 2b0180f21. Log where he stands, every
-   glowWait stop and every harm, then find where his run splits. He landed on the bank at 227.77 s with 4 hits; on the parent he
-   cleared. Expect a bot route that leaned on the false stops (firsttimer.ts glowRimsOf :5021). Fix it test-first, then run lureBots
-   alone (7/7) and tierBots (9/9).
-3. Only if the lead wants it: listRules swept over every listed stage with the tool. The proof here is the code argument plus
-   seedlist 1-9 --check (below).
+2. Job (3), lureBots :171 (now at line 186). The lead AGREED it is bot-side: the child's bait timing leaned on false dark stops that
+   R-165.648 rightly removed. The lead's fix target: the child's bait-and-climb skill (SKILLS.baitAndClimb, firsttimer.ts) must wait on
+   what it watches (the animal taking the bait), never on an accidental stop. Work test-first on the bait toy (baitBuilt, seed 1), with
+   the assertions unchanged. To find the split: probe FT_CHILD on Normal at 2b0180f21~1 and at 2b0180f21, and log where he stands, every
+   glowWait stop (glowRimsOf :5021) and every harm. Then run lureBots alone (expect 7/7) and tierBots alone (expect 9/9).
+3. listRules (the lead's gap, NOT DONE): tools/engine/listRules.ts has no CLI, so write a script. For every registry-listed stage (LISTED
+   in src/game/gen2/listed.ts) and every listed seed, on both settings, print listRules' lureBreaches(st, difficulty, world) (the call
+   verdict's reader, listRules.ts:96). Run it on 5b771a4db (a worktree) and on this head, diff the two outputs (expected identical), and
+   put the diff line in this REPORT.
+4. Do not merge: the lead merges this tip onto the frozen landing t-eng-land31 5245d8535.
 
 ## (1) THE CALL to ruling (a): DONE, test-first (179ebe81b, c6d4823ed)
 - m's job1-wip-NOT-RUN.patch applied after I read every hunk; it applies clean on 5b771a4db.
@@ -32,19 +35,21 @@ EXACT NEXT STEP:
   - The probe: the luck toy reproduces k's old reds to the hundredth (logs/lureBots-be17056af.txt in ENG-LINE31-k): Normal child
     215.57/233.20 with no ring, middle hit at 138.77; Easy kid 89.20 and expert 88.63 with no ring.
   - With the skill OFF the luck clear shows on Easy (kid and expert clear, no ring) and not on Normal.
-  - So the plant now runs on Easy, and I added its contrast: the toy as laid, skill off, Easy clears none. Both hold. This makes a
-    never-run plant true; no test that passed was loosened.
+  - So the plant now runs on Easy, and I added its contrast: the toy as laid, skill off, Easy clears none. Both hold. This is a
+    never-run plant made live, not a loosening (the lead ACCEPTED it, 12-02; the test's comment says so). No test that passed was
+    loosened.
+  - After the comment edit: tsc 0; lureBots alone \`# tests 7 # pass 6 # fail 1\` (only :171; logs/lureBots3.txt).
 - The proof nothing listed moved:
   - callFaults only judges zone posts (isZonePost, predators/lure.ts:42). No listed stage lays one: the only shipped lure socket is the
     eagle roost (w1Arc19.ts:108, stage 1-9), which is not a zone fear, so both the old and the new verdict return [] on it.
   - `seedlist 1-9 --check`: `seedlist 1-9: PASS (100 seeds, each clean on both settings)` (logs/seed19.txt).
-  - NOT run: a listRules sweep of every stage with the tool, and seedlist --check of the other stages (the argument above covers them).
+  - NOT run: a listRules sweep of every listed stage. The lead asked for it as a run, not an argument: NEXT STEP 3.
 
 ## (2) The wheel toy: SEARCH DONE, no shape; HAND-BUILD NOT STARTED (NEXT STEP 1)
 - wheelToySearch.mts, 10 row/toy pairs, seeds 1-20 each: 0 HITS. The skill never refuses a way +1 step-off, and no run is rescued with it
   off (logs/wheel-run-*.txt, wheel-tower-*.txt).
 
-## (3) lureBots :171 BAIT AND CLIMB, Normal: CLASSIFIED bot-side; bot fix NOT DONE (NEXT STEP 2)
+## (3) lureBots :171 BAIT AND CLIMB, Normal: CLASSIFIED bot-side (the lead AGREED); bot fix NOT DONE (NEXT STEP 2)
 - Each run alone:
   - main d64312fb2: no lureBots.test.ts there.
   - 0cf2f2622: `# tests 1 # pass 1 # fail 0`.
