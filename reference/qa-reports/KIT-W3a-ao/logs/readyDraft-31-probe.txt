@@ -1,0 +1,1 @@
+readyDraft 3-1 THROWS: draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)  [on 3c2afb81e] EXIT 0
