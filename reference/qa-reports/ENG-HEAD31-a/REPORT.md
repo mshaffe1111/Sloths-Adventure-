@@ -36,7 +36,12 @@ R-165.673 (the UP flow has no guarantee like downInvariant) is NOT closed by thi
 No stage data touched (D70): every tower stage in every world goes through the same mend.
 
 ## (4) PROOF
-- Trial merge, all 100 listed 3-1 seeds both settings (tools/rolls.mts; rolls-kit.txt vs rolls-fix.txt): __ROLLS__
+- Trial merge, all 100 listed 3-1 seeds both settings (tools/rolls.mts; rolls-kit.txt vs rolls-fix.txt): HEADROOM counts on the fix: 0 of 200 listed rolls breach; 0 pairs (rolls-fix-trialmerge.txt, EXIT 0); on the kit as pushed:
+  9 of 200, 9 pairs, 0 refused (rolls-kit-a7ebe1e76.txt, EXIT 0, the same 9 as KIT-W3a-an's headroomAll). MOVED counts: 9 of 200 rolls moved
+  (normal 7, easy 2), exactly the 9 head-room seeds (moved-rolls.txt): 6 rebuild with the TRIM instead of the slide (seed 4 Normal: 717-897
+  trimmed to 725-897, checked against the down guarantee; seed 14 Normal: 752-888 to 752-858), 3 are REFUSED BY NAME (Normal 226; Easy 181
+  and 209, 'Normal's plan refused on Easy'): no slide or trim keeps his head room there, so the seed search rolls again. **The kit's list
+  rebuild (ONCE, after this lands) drops those 3 and re-runs its finish probe on the 6 moved rolls: this box did not fly them.**
 - D168 text-readers (hurtFloor.test.ts first, 15 files by gates.md's grep): # tests 221, pass 221, fail 0, EXIT 0 (textreaders.txt);
   hurtFloor alone again after the last doc-comment edit: 16/16.
 - Named tests alone (named-tests.txt): __NAMED__
