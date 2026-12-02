@@ -29,7 +29,10 @@ Expected counts: from the side the file comes from (a05192d0a for files the chai
 | tools/inspect/castBots.test.ts | # tests 28 # pass 28 # fail 0 # todo 0, EXIT 0 (logs/castBots.txt) | 28/28 (ENG-LAND31-a logs/tip-castBots.txt) | PASS |
 | tools/inspect/tierBots.test.ts | # tests 9 # pass 9 # fail 0 # todo 0, EXIT 0, 213 s (logs/tierBots.txt) | 9/9 (ENG-LINE31-p logs/tierBots.txt) | PASS |
 | the CI tool line (gates.yml's `npx tsx --test tools/engine/library.test.ts tools/engine/seedlist.test.ts ... tools/inspect/...` command, 48 files, run by its own text) | # tests 466 # pass 465 # fail 0 # cancelled 0 # todo 1, EXIT 0, 469 s (logs/ci-tool-line.txt); the todo is chaseBots #204 (OPEN, ENG-B4) | 466/465/0, todo 1 (5245d8535 read 466/464/1 with only wheelStepOff:70 red; p fixed it) | PASS |
-SEED_ROW
+| `npx tsx tools/engine/seedlist.ts 1-1 --check` (a list reader of listRules) | 'the verdicts refuse 0 of 161 listed seeds', 'PASS (161 seeds, each clean on both settings)', EXIT 0, 213 s (logs/seedlist-1-1-check.txt; its header names 4d3a0c4b6, a logs-only commit on the same src tree 84dd0c62c) | refuse 0, PASS, 161 (the lead's brief) | PASS |
+
+Job 2 verdict: every count equals its expected count; the only red is lureBots :186 (owned by ENG-LINE31-q). No unexpected red, so no
+side-by-side run on 6b2571c0b / a05192d0a was needed.
 
 Files that import lureLay.ts or lureHarness.ts (`git grep -l -E "lureLay|lureHarness" -- '*.test.ts'`): lureBots, lureLay, lureRow,
 nodeLetters, worlds/w3Lure (src/game/gen2), and tools/engine/seedlist.test.ts (names lureLay in a comment only; it runs in the CI tool
