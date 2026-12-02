@@ -39,4 +39,14 @@ EXACT NEXT STEP (DRAFT, filled at the box line)
   | src/game/gen2/towerBedEnds.test.ts | # tests 10 # pass 10 # fail 0 | 10 |
   | src/game/gen2/worlds/w3HurtShelf.test.ts | W3HURTSHELF | 3 |
 - darkBots.test.ts whole: NOT RUN here (the brief: its own lane).
+- THE D168 TEXT-READERS (gates.md 11-28: every engine landing adds them; pipeline.ts and tower.ts changed), each alone on the tip,
+  one at a time (logs/d168-*.txt): 14 of 15 GREEN (sfxGame 5/5/0, bossTells 12/12/0, bounceAura 3/3/0, chasePiece 19/19/0, dotTips
+  14/14/0, judgedTable 6/6/0, seedListChunk 2/2/0, verdicts 35/35/0, movesJournal 5/5/0, pacerBehindBanks 5/5/0, pieceHook 8/8/0,
+  playerText 77/77/0, w5QA5 10/10/0, weatherDrift 4/4/0).
+  **RED, a real defect (not an interaction): src/game/gen2/hurtFloor.test.ts:334** (#16 'general by data: no engine line says what the
+  floor IS') '# tests 16 # pass 15 # fail 1' (1 !== 0 'thorn' lines in pipeline.ts). The line: **src/game/gen2/pipeline.ts:3124**, a doc
+  comment from n's chain, 415faf631 (R-165.670 part 1): '// into the thorns is in view (D46: no blind fall)'. Same red alone on n's tip
+  4cbbcd182 ('# tests 16 # pass 15 # fail 1'); GREEN on the frozen base 76570794e ('# tests 16 # pass 16 # fail 0', 0 thorn lines).
+  The trap gates.md already names. Proposed fix (NOT made; the lead's word asked): the comment only, 'into the thorns' -> 'into the
+  hurt bed'. The test is not touched.
 - Verdict: no red but the three expected lureBots reds; no interaction between the chains found in these files; nothing re-pinned.
