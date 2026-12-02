@@ -1,5 +1,19 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box an, closing, KIT-W3a-an; written 5:06 PM Wed 12-02 ET by `date`; branch t-kit-w3a)
+HEAD: the last '@parent' message's hash. THE LIST FOR TONIGHT'S LINK is dd6455a52 (version d9430556, 100 seeds, stand-in list index 1 =
+seed 4), the lead's ruling 12-02.
+ - `seedlist 3-1 --check` on dd6455a52: 'seedlist 3-1: PASS (100 seeds, each clean on both settings)', EXIT 0; the finish probe '0 of
+   100 listed seeds refused', 816 s; 'a closed floor whose only way down is a climb down: 100 of 100 (normal), 100 of 100 (easy)'
+   (boxan/list/list-check-dd6455a52.txt). Nothing thrown.
+ - RED, STAYS RED AND NAMED: w3.test.ts:193 head room ('# tests 13 # pass 12 # fail 1'), 9 of 200 listed rolls (Normal 4, 14, 112, 142,
+   151, 220, 226; Easy 181, 209), the stand-in seed 4 among them. OWNER: R-165.677 (engine lane: the landed line's R-165.670 bed rules
+   widened a tower piece under a section's piece, d9109fb91..c8a6ee28d; facts in the section below). NO list filter, NO rebuild, NO hand
+   edit now (the lead's ruling, D40). AFTER R-165.677 lands on this branch: rebuild 3-1's list ONCE exactly as this box did (the commands
+   in box an's first section below), re-pick the stand-in, w3.test head room green on all 24 + headroomAll.mts '0 of 200', then stills.
+ - Not done here, still open from earlier boxes: box am's items 1-2 and 5 (the hurt-shelf toy row, darkHarness/sporeBots/darkBots re-pins,
+   the Easy-only no-way plant); the polish item (the upright lives badge washed out after the wake).
+
 ## EXACT NEXT STEP (box an, its second window, KIT-W3a-an; written 4:39 PM Wed 12-02 ET by `date`; branch t-kit-w3a)
 HEAD: the last '@parent' message's hash. THE NEW LIST is dd6455a52 (version d9430556, 100 seeds, stand-in list index 1 = seed 4).
 LEFT (in this order):
