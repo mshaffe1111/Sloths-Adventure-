@@ -3,8 +3,19 @@
 EXACT NEXT STEP (Wed Dec 2 1:44 PM ET; AT THE BOX LINE; the successor, read this first):
 0. origin/t-eng-line31-l = 0fd8ac12d (the rule, green) + this report, on 183657c55 (origin/t-eng-line31-j). LOCK: 'lock (fix vs base):
    102/102 stages unchanged' (control 60/102). The five seeds: the hurt-floor error GONE on all. 3-1 listed (cut at 82 of 200 builds):
-   39 moved clean, 7 REFUSED on 6 seeds (15% of the seeds read would leave the list). WAIT FOR THE LEAD'S WORD on the remedy order
-   (asked mid-box: prefer the slide; trim only when the trimmed end's run-off is still caught) BEFORE the kit lane takes this; then:
+   39 moved clean, 7 REFUSED on 6 seeds (15% of the seeds read would leave the list).
+   THE LEAD RULED (message received at the box line, 'NOT A STOP'): "YES to your remedy order. SLIDE first (carry the end on to the bank he
+   is walking toward); TRIM only when the trimmed end's own run-off is still caught (checked by the same guarantee before it is accepted);
+   else refuse by name. A remedy may never trade one fault for another. Test first (a trim that opens a blind running walk-off RED; the
+   slide GREEN), then re-run the five seeds and the 3-1 listed compare and report how many listed seeds move and how many are refused,
+   with the lock line." NOT STARTED (no time left in the box). THE BUILD, in mendBedEnds (tower.ts): (i) order the two targets by the
+   walk: a left end (side -1) tries the left bank (h.x - BED_MARGIN - 1) first, a right end the right bank, then the other; (ii) pass
+   towerCatches' guarantee in as a check (down: `(lay) => left(lay).length === 0`, the downInvariant closure; up: none yet, name it) and
+   accept ANY candidate (slide or trim) only when the trial lay passes it, so no remedy trades a fault; (iii) the toy first in
+   towerBedEnds.test.ts: a storey end whose nearer bank is behind him (a trim) and whose trimmed edge's running walk-off is blind: RED on
+   0fd8ac12d (the trim is taken), GREEN when the slide is taken. Then the five seeds, the listed compare (steps 2-3) and the lock.
+   CAUTION from step 1: seed 48's and seed 31's refusals come from a LATER towerCatches call than the one that trimmed, so an in-call
+   check may not catch them: if the listed refusals stay after (i)+(ii), log which call raises them (BEDLOG) before changing more.
 1. SEED 48 EASY IS NEWLY REFUSED (by name, the guarantee's): 'tower: unmendable miss: a blind running walk-off off the piece at x
    890-1138, y 2756: 508 px'. Before this fix it BUILT, with the heart ('the hurt floor at x 592..684 lies under the descent at x 678').
    The mends on seed 48 (BEDLOG, logs/seed48-mends.txt), the same two in the Normal build and in the Easy rebuild of Normal's plan:
