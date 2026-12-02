@@ -4,6 +4,13 @@ EXACT NEXT STEP (Wed Dec 2 2:30 PM ET): runs in progress. (1) suite shard 3/3, P
 logs/run1-suite-shard3.log; (2) then (3) in one second process, PID 2076: logs/run2-ci-tool-line.log, logs/run3-ciTests-known.log.
 Then (3) again on a worktree of main d64312fb2 (logs/run3-ciTests-known-MAIN-d64312fb2.log), and the red sets compared by test name.
 
+## Counts
+- (2) CI tool line (gates.yml:157 @ 5245d8535, identical to :157 @ 76570794e): '# tests 466 # pass 464 # fail 1 # todo 1', EXIT 1
+  (logs/run2-ci-tool-line.log). Expected 465 (freeze: 463 pass + 1 fail + 1 todo); the +1 is chain m's castBots.test.ts seam test
+  (f467a8e0b, 'a way down: wood split by a seam narrower than his body is one run'), ok 180 = pass, so 465 + 1 = 466 checks.
+  Red: tools/inspect/wheelStepOff.test.ts:70 ('stepOff PLANTED OFF, way +1 (2-6 adult Easy seed 39)'), EXPECTED (ENG-LINE31-o).
+  Todo: chase bots child-reaches-fork (OPEN, ENG-B4). No unexpected red.
+
 ## Notes
 - 4 CPUs (nproc), so (2)+(3) run in a second process beside (1), as the brief allows.
 - The suite glob is expanded WITHOUT globstar (as CI's shell does): 706 files (the freeze had 704). A first start with globstar on
