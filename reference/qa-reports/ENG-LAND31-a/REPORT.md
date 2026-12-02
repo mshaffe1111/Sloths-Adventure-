@@ -47,6 +47,10 @@ EXACT NEXT STEP (DRAFT, filled at the box line)
   floor IS') '# tests 16 # pass 15 # fail 1' (1 !== 0 'thorn' lines in pipeline.ts). The line: **src/game/gen2/pipeline.ts:3124**, a doc
   comment from n's chain, 415faf631 (R-165.670 part 1): '// into the thorns is in view (D46: no blind fall)'. Same red alone on n's tip
   4cbbcd182 ('# tests 16 # pass 15 # fail 1'); GREEN on the frozen base 76570794e ('# tests 16 # pass 16 # fail 0', 0 thorn lines).
-  The trap gates.md already names. Proposed fix (NOT made; the lead's word asked): the comment only, 'into the thorns' -> 'into the
-  hurt bed'. The test is not touched.
+  The trap gates.md already names. THE LEAD RULED (a); FIXED at **de3419702** (past the frozen hash; the proof lanes stay on 5245d8535,
+  the lead tells them this red is known): the comment only, the test not touched. tsc EXIT 0. hurtFloor.test.ts alone: RED on
+  5245d8535 '# tests 16 # pass 15 # fail 1' (logs/d168-hurtFloor.txt) -> GREEN on de3419702 '# tests 16 # pass 16 # fail 0'
+  (logs/fix-hurtFloor.txt). `git diff 5245d8535 de3419702 -- src` (and everything outside reference/) is that one line only:
+  `-          // into the thorns is in view (D46: no blind fall). Laid at the row's depth under the lower lip it lay 348 px under it on 3-1`
+  `+          // into the hurt bed is in view (D46: no blind fall). Laid at the row's depth under the lower lip it lay 348 px under it on 3-1`
 - Verdict: no red but the three expected lureBots reds; no interaction between the chains found in these files; nothing re-pinned.
