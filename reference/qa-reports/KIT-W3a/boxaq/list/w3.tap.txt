@@ -1,0 +1,2 @@
+# src/game/gen2/worlds/w3.test.ts alone, tree 8d46cf1f3, list version 91128d24; start Wed Dec  2 18:37:03 EST 2026
+TAP version 13

@@ -1,0 +1,4 @@
+# trace.mts 4 (the stand-in) in the scratch worktree = 087869e6f + list 91128d24 + the recording line (boxaq/trace-recording-line.diff.txt; never in the game)
+seed 4 normal: mends [{"from":[717,897,2407],"to":[725,897,2407],"side":-1,"kind":"trim"},{"from":[418,681,6170],"to":[404,681,6170],"side":-1,"kind":"slide"}]
+seed 4 easy: mends [{"from":[463,643,6017],"to":[452,643,6017],"side":-1,"kind":"slide"}]
+EXIT 0

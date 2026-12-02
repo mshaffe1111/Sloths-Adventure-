@@ -1,0 +1,2 @@
+# cmd: npx tsx tools/engine/seedlist.ts 3-1 --check on the NEW list, tree 8d46cf1f306eca2c4e219fbbbf8f4df1649f11f4
+# start: Wed Dec  2 18:36:48 EST 2026
