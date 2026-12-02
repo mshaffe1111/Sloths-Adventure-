@@ -1,0 +1,3 @@
+  t 228.40 x 14471 vx -285 left true right false up false cd -0.02 last -1 swungOff -1 knocked 0 vines 4:tree_climb@14479,223-443 swim false climbing false
+  t 228.50 x 14479 vx 0 left false right false up true cd -0.02 last -1 swungOff -1 knocked 0 vines 4:tree_climb@14479,223-443 swim false climbing true
+  t 228.60 x 14479 vx 0 left false right false up true cd -0.02 last -1 swungOff -1 knocked 0 vines 4:tree_climb@14479,223-443 swim false climbing true

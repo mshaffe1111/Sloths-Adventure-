@@ -1,5 +1,19 @@
 # ENG-LINE31-p REPORT (t-eng-line31-p, on origin/t-eng-line31-o 9eed5cc42). Stamped Wed Dec  2 15:20:41 EST 2026 (`TZ=America/New_York date`)
 
+THE ROOT-TAKE TRACE (the lead's question, 12-02; probe/rootTrace.mts, logs/rootTrace-head.txt; child on Normal, the bait toy, seed 1):
+- input.state.up IS true on the frames he holds up beside the root: t 228.50 and 228.60, up true, left/right false, at x 14479, the
+  root (vine 4, tree_climb, x 14479, 223-443). (The 14462 in bait171's log is the frame baitPlan first sent up, 228.43; one frame
+  later the engine has him at 14479.)
+- NO engine rule refuses the grab: vineCooldown -0.02, lastReleasedVineId -1, swungOff -1, knocked 0, not a field vine (fromAbove
+  cannot apply), p.y 443 inside 211-468, |p.x - v.x| 0 < GRAB_REACH 54. The engine TAKES it: p.climbing true from t 228.50.
+- So it is the bot: once he climbed, baitPlan was never asked (it is asked only at firsttimer.ts intend() after the trunk logic), and
+  the trunk logic took him back down and off the bank onto the ocelot's floor (hit). Fix (ii) asks baitPlan first while he climbs and
+  baits: hits 4 -> 0, the ocelot cleared by 'lure' (lureBots-fix3). No engine edit.
+- What still fails :186 (lureBots alone `# tests 7 # pass 6 # fail 1`): `child: landed 227.77 cleared 232.67 by 'lure' passed -1.00
+  hits 0`: the clear comes 4.9 s after landing (the test's window is 4 s; not widened) and `passed` never comes before the 240 s cap.
+- The lead's rulings (12-02): the 240 s cap stays; the late arrival is NOT a cause (the decision is locked to the glow); o's bisect to
+  2b0180f21 is VOID as the split (the 2b0180f21~1 probe never drops). Items b and c below are answered by these rulings.
+
 EXACT NEXT STEP (job 2, lureBots :186, is the only one open; jobs 1 and 3 are done):
 1. Two bot fixes are in (firsttimer.ts, this branch's last commit): (i) the bait wait runs from his landing (`bait.landed`), and (ii)
    baitPlan's climb is asked while he climbs (before the trunk logic in intend(): it was asked only after it, so the trunk logic took
