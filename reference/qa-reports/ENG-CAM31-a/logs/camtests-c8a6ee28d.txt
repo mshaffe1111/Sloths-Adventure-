@@ -17,3 +17,4 @@ src/game/deepRiverLid.test.ts tests=2 pass=2 fail=0 EXIT 0
 src/game/groundStack.test.ts tests=16 pass=16 fail=0 EXIT 0
 src/game/gen2/tower.test.ts tests=60 pass=60 fail=0 EXIT 0
 src/game/gen2/towerBots.test.ts tests=9 pass=9 fail=0 EXIT 0
+src/game/gen2/worlds/w3Noise.test.ts tests=12 pass=12 fail=0 EXIT 0

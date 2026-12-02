@@ -1,18 +1,28 @@
 # ENG-CAM31-a: R-165.669, the camera at a tower wall
 
-Stamped 4:21 PM ET Wed 12-02 (box line). Branch t-eng-cam31, head 242afe7a6 + this report.
+Stamped 4:30 PM ET Wed 12-02 (box line, the lead's extension for the lock run used). Branch t-eng-cam31; fix head 242afe7a6.
 
-## EXACT NEXT STEP
+## EXACT NEXT STEP (for a tail; the lead's ruling: ACCEPTED, lands in the 6 PM batch on t-eng-w3, never before)
 
-1. Read `logs/camtests-branch.txt` and `logs/camtests-c8a6ee28d.txt` (each camera/tower test file ALONE, branch 242afe7a6 vs c8a6ee28d,
-   20 files each; both end `DONE EXIT 0` when finished). Each file's `tests=/pass=` must match line for line. At this stamp 17/20 were
-   done and matched exactly (below); the 3 left are gen2/towerBots, gen2/worlds/w3Noise, gen2/graph. If the container went, re-run: `bash camloop.sh <tree> <log> <list>` (the script is in this report).
-2. Read `logs/lockall.txt`: `npx tsx tools/engine/lockall.ts --layouts 16 --check tools/engine/lockall-main-0.9.6.json`, expect 89/102 as
-   main. At the box line it had walked 1-1 ... 6-6 and had NOT finished: a snapshot, NOT a result. The fix touches no generation code
-   (only `updateCamera`'s x clamp and a pure function in cameraFollow.ts), so nothing in the lock can move; the run is the proof.
-3. The lead judges the stills (below) and decides the open polish question (the wall's invisible side, "Not fixed").
-4. Not run in this box (the lead's landing runs them): the full unit suite in shards, castBots, seedlist checks. drawcheck is NOT due:
-   no drawing code changed (the camera's x range only).
+THE LEAD'S RULING (received at the box line): the fix ACCEPTED (stills judged); the open air past the wall ACCEPTED for now, WALL_SEE
+stays 64; painted tower sides are R-165.676 (art, the lead's), not this row. 1-4's change is accepted and goes with the fix.
+
+TO RUN on 242afe7a6 (each count by hash in this report):
+1. **THE LOCK, REDONE ON THE RIGHT BASE (my miss).** My run checked against `tools/engine/lockall-main-0.9.6.json` (an old release lock)
+   and read `lock: 42/102 stages unchanged`, EXIT 1 (`logs/lockall.txt`). That number does not compare with the brief's 89/102: that
+   one is PROOF31-c's check against a lock SAVED FROM MAIN d64312fb2 (STATE 2:42 PM ET 12-02), and that lock file is not pushed
+   anywhere. Do: in a worktree at d64312fb2, `npx tsx tools/engine/lockall.ts --layouts 16 --out lock-main-d64312fb2.json` (about 16
+   min); then on 242afe7a6 `npx tsx tools/engine/lockall.ts --layouts 16 --check lock-main-d64312fb2.json`. Expect `89/102 stages
+   unchanged` with PROOF31-c's moved set (1-4, 2-6 ruled keeps; 1-8/2-7/2-9 gen2 only; 3-x intended; 3-4 unchanged), byte-identical
+   layouts to c8a6ee28d's. (Cheaper alternative: the same `--check lockall-main-0.9.6.json` on c8a6ee28d; its 42/102 summary and its 60
+   per-stage lines must equal this branch's, line for line.) Each is its own lane (past 20 min).
+2. drawcheck ALONE on 242afe7a6 (`node tools/perf/drawcheck.mjs`, about 6 min): the camera now shows up to 44 px more past a tower's
+   wall; its verdict line goes here.
+3. The CI tool line by its command text (`grep -n 'tsx --test tools/' .github/workflows/gates.yml` on 242afe7a6, run as written).
+4. D168 readers, hurtFloor.test FIRST, then the other 14 (gates.md set) on 242afe7a6: done once together (208/208 with cameraWall,
+   `logs/d168-text-readers.txt`); the lead asked hurtFloor first: re-run it alone first if that order is required.
+5. graph.test alone (`npx tsx --test src/game/gen2/graph.test.ts`), branch and c8a6ee28d: UNRUN. It was still running at the box line
+   and I stopped it by PID. The other 19 of 20 camera/tower files are done and match (below).
 
 ## What changed (branch t-eng-cam31, head 242afe7a6, on c8a6ee28d)
 
@@ -38,8 +48,8 @@ Stamped 4:21 PM ET Wed 12-02 (box line). Branch t-eng-cam31, head 242afe7a6 + th
 | tsc `logs/tsc.txt` | EXIT 0 | 0 |
 | D168 text-readers (gates.md set, 15 files) + cameraWall `logs/d168-text-readers.txt` | tests 208, pass 208, fail 0, EXIT 0 | 205 (first run of the same 15 files, b30810caf) + 3 = 208 |
 | generalitycheck `logs/generality.txt` | PASS, 26 literals 26 known, EXIT 0 | PASS |
-| camera/tower tests each alone `logs/camtests-*.txt` | 17/20 done at this stamp, all equal to c8a6ee28d and all green: camRepick 8, cameraBounce 2, cameraFollow 14, cameraLead 8, cameraReach 4, cameraTurn 3, chaseCamera 4, w1Swing 7, meecaCamera 4, puzzleCamera 4, snakeCam 10, stackViewFloor 5, swingCam 7, w5SpiderView 7, deepRiverLid 2, groundStack 16, gen2/tower 60 (= 165 tests, 165 pass) | same counts as c8a6ee28d, file by file |
-| lockall --check lockall-main-0.9.6.json `logs/lockall.txt` | RUNNING at the line (snapshot) | 89/102 as main |
+| camera/tower tests each alone `logs/camtests-*.txt` | 19/20 done, all equal to c8a6ee28d and all green: camRepick 8, cameraBounce 2, cameraFollow 14, cameraLead 8, cameraReach 4, cameraTurn 3, chaseCamera 4, w1Swing 7, meecaCamera 4, puzzleCamera 4, snakeCam 10, stackViewFloor 5, swingCam 7, w5SpiderView 7, deepRiverLid 2, groundStack 16, gen2/tower 60, gen2/towerBots 9, w3Noise 12 (= 186 tests, 186 pass); graph.test UNRUN (stopped at the line by PID) | same counts as c8a6ee28d, file by file |
+| lockall --check lockall-main-0.9.6.json `logs/lockall.txt` | 42/102 unchanged, EXIT 1: AGAINST THE WRONG BASE (an old release lock), so it proves nothing (next step 1) | 89/102 vs a lock saved from main d64312fb2 |
 
 The 1-1 test pins the camera's x on all 600 frames of a fixed tape (right held, a jump every 45 frames) on 1-1's first run, upright
 390x844 and sideways 844x390, as a sha256 of the float64 values recorded on c8a6ee28d (6a7126ad... / 30c28102...; the camera moves 0 to
@@ -96,6 +106,10 @@ on c8a6ee28d (gen2.tower); every other stage's camera is unchanged by constructi
 
 ## Learned
 
+- A lock count is only comparable against the SAME base file: "89/102 as main" meant a lock saved from main d64312fb2, not the newest
+  lockall-main-*.json in tools/engine. Before a lock run, find the line that produced the expected count (STATE, the proof lane) and
+  name its base file; a brief that names an expected lock count could name its base file with it (proposed for the brief template).
+
 - A page draft (3-1 on c8a6ee28d) is shot from a BUILT page by adding `import '../tools/engine/draftBoot.ts';` to src/main.tsx in a
   throw-away worktree and building there (`NODE_ENV=development` is needed: `--mode development` alone left `import.meta.env.DEV` false
   and no `__play`). Building in a worktree keeps the working tree frozen while its tests run.
@@ -110,7 +124,7 @@ on c8a6ee28d (gen2.tower); every other stage's camera is unchanged by constructi
   by what was built. Kept under tools/engine/runs/.
 - Box miss (mine): I stopped the first camera-test loops with `pkill -f` (a pattern) when I changed the gate, against the brief's "kill
   runs by PID only". No other job's process was in this container (lockall survived, checked by pgrep), but the rule was broken: the
-  second loops' PIDs were saved (scratchpad loopA.pid/loopB.pid) and only those may be stopped.
+  second loops were stopped at the box line by their own PIDs (27222/27223, 27286/27287 and the loop scripts), nothing else.
 
 ## Lessons applied
 
