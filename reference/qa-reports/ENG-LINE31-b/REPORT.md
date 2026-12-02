@@ -1,4 +1,4 @@
-# ENG-LINE31-b REPORT (t-eng-line31-w3): the World 3 reds the main merge brought. Stamped Wed Dec 2 10:58 AM ET (`TZ=America/New_York date`)
+# ENG-LINE31-b REPORT (t-eng-line31-w3): the World 3 reds the main merge brought. Stamped Wed Dec 2 11:07 AM ET (`TZ=America/New_York date`)
 
 EXACT NEXT STEP (at the box line, NOT FROZEN):
 1. #14/#15 (darkBots.test.ts:382 and :391, roll 15's lip, noLipEnd) and #18 (darkBots.test.ts:434, roll 26's trunk, noLandAhead):
@@ -13,7 +13,8 @@ EXACT NEXT STEP (at the box line, NOT FROZEN):
    vs 0cf2f2622). If none can be planted without changing a rule, the lead rules (law 22: no loosening).
 3. The bough over the moon stair (below): a new number for the lead; the fix belongs in tower.ts rule 2's anchors (a moonflower is
    never wood to run on) with a planted toy, and a lock of every tower stage.
-4. Then the whole darkBots.test.ts on this head (expected 38 tests) and darkBots/dark/w3/moonBots on 0cf2f2622 for the freeze.
+4. Then the whole darkBots.test.ts on this head (expected 38 tests; my full runs of it here and on 0cf2f2622 were killed by my own
+   pkill before any result: logs/darkBots-*-*.txt say so, NOT runs) for the freeze.
 
 ## Branch
 t-eng-line31-w3 = origin/t-eng-w3dark-b 5557440e3 (checked at start) + cc77802a5 (:849) + 67521e7f9 (:359) + this REPORT.
@@ -30,7 +31,9 @@ The pre-merge line for every 'here and on 0cf2f2622' run: a git worktree of 0cf2
   y 5811 (logs/dark-359-HEAD.txt: '# tests 1 # pass 0 # fail 1', the message quoted there). RE-PINNED BY PROPERTY (dark.test.ts:358-392,
   runOffCase :365, the test :382): the first Normal roll of 1-40 whose lay woke a non-mouth light and whose red, asleep again, names a running step off; the
   bar unchanged (GREEN lay, a light woken, RED naming the running step off with the rim he leaves and the rim he lands on; no x pinned).
-  Alone: '# tests 1 # pass 1 # fail 0' (logs/dark-359-repin-HEAD.txt, 1 expected). Whole file: DARKWHOLE.
+  Alone: '# tests 1 # pass 1 # fail 0' (logs/dark-359-repin-HEAD.txt, 1 expected). Whole file on this head after the re-pin:
+  '# tests 25 # pass 25 # fail 0' (logs/dark-HEAD-repin-whole.txt; 25 expected, as 0cf2f2622's '# tests 25 # pass 25 # fail 0',
+  logs/dark-BASE-0cf2f2622.txt); before it, on 5557440e3: '# tests 25 # pass 24 # fail 1', the one red :359 (logs/dark-HEAD-5557440e3.txt).
 - **darkBots.test.ts:849** (#36, noWokeWait): RE-PINNED BY PROPERTY with ENG-BOTS31-b's own hunk, taken by hash (the second hunk of
   `git diff 665b47ea0 e8784c668 -- src/game/gen2/darkBots.test.ts`: the wokeToy rim toy, now darkBots.test.ts:878-964: wokeToy :887, the RED :943). Alone
   (pattern 'WOKEN light too|woken light is waited for'): '# tests 2 # pass 2 # fail 0' (2 expected: the RED and its GREEN;
