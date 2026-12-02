@@ -1,0 +1,24 @@
+# run alone: darkBots.test.ts --test-name-pattern 'WOKEN light too|woken light is waited for' on 5557440e3 + the :849 hunk (e8784c668 hunk 2)
+TAP version 13
+# Subtest: the give-up taken on a WOKEN light too (noWokeWait, the plant): on the toy rim (R-165.601's shape: the light woken inside the give-up's window, lit his lead after it) the child on Easy gives the woken light up (RED; R-165.637: was roll 23's rim at x 876, y 5509)
+ok 1 - the give-up taken on a WOKEN light too (noWokeWait, the plant): on the toy rim (R-165.601's shape: the light woken inside the give-up's window, lit his lead after it) the child on Easy gives the woken light up (RED; R-165.637: was roll 23's rim at x 876, y 5509)
+  ---
+  duration_ms: 34230.207762
+  type: 'test'
+  ...
+# Subtest: a woken light is waited for on the same toy rim: the child on Easy waits past the give-up's moment and goes over it lit (GREEN; planted: noWokeWait)
+ok 2 - a woken light is waited for on the same toy rim: the child on Easy waits past the give-up's moment and goes over it lit (GREEN; planted: noWokeWait)
+  ---
+  duration_ms: 12841.78264
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 47821.07516
+EXIT 0

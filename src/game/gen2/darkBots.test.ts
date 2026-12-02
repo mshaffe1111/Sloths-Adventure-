@@ -875,10 +875,86 @@ test("a dark stop's light that has WOKEN is waited for, never given up: the chil
   assert.deepEqual(r.dark.unlit, []);
 }));
 
-test("the give-up taken on a WOKEN light too (noWokeWait, the plant): the child on Easy toy roll 23 gives up the run-off rim at x 876, y 5509 (RED)", () => onDarkToy(async () => {
+/** the plant's live case, BY ITS SHAPE (R-165.637, ENG-BOTS31-b; D151): with the better down-tower bots (t-eng-bots31) the planted child
+ *  on Easy no longer stops at roll 23's rim the way he did (he passes it lit; no child Easy roll 1-40 of the toy, cap 400, gives up any
+ *  stop planted: the shape is gone from the rolls, not the skill). The shape hand-built in lipToy's way: on the draft's own engine his
+ *  ground and his dark are set aside for the toy's (a floor, its right end a dark rim over a landing his height below and past it; the
+ *  rim's light sleeps, an id no stage light has). He stands a body's height in from the rim facing it, his stop is taken there; the
+ *  light WAKES inside the give-up's window but is lit his lead after it (R-165.601's case: woke 2.1-2.3 s in, lit ~4.3 s in, given up
+ *  at 4 s). Where that window ends is the planted run's own: a first run with the light never woken gives the moment his give-up
+ *  fires (FTRun.dark.gaveUp); the light then wakes half his lead (DARK_AHEAD.easy) before it. Planted (noWokeWait): the woken light is
+ *  given up. Unplanted: he waits, and goes over lit */
+async function wokeToy(noWokeWait: boolean, wakeIn: number | null) {
+  if (readied !== DRAFT) readyDraft(DRAFT);
   const { firstTimer, FT_CHILD_EASY } = await import('../../../tools/inspect/firsttimer.ts');
-  const r = firstTimer(DRAFT, 23, { ...FT_CHILD_EASY, setting: 'easy', noWokeWait: true }, { cap: 130, dotSetting: true });
-  assert.ok(r.dark?.gaveUp.some((g) => g.startsWith('the rim at x 876, y 5509 ')), JSON.stringify(r.dark?.gaveUp));
+  const { RimWatch } = await import('./dark.ts');
+  type Piece = { id: number; x: number; y: number; width: number };
+  type Rim = { piece: Piece; dir: 1; x: number; y: number; light: { id: number; sleep: boolean } };
+  type Bot = {
+    e: { gameTime: number; glowWake: Map<number, number> };
+    glowStop: { rim: unknown; since: number } | null; glowRims: unknown; rimWatch: unknown;
+    prog: { pts: Array<{ x: number; y: number }>; cur: number }; placeAt(x: number, y: number): void; watchRims(): void;
+  };
+  let rim: Rim | undefined, since: number | undefined, woke: number | undefined;
+  const r = firstTimer(DRAFT, 1, { ...FT_CHILD_EASY, setting: 'easy', noWokeWait }, { cap: 30, dotSetting: true, onFrame(sim, b) {
+    const bot = b as unknown as Bot, p = sim.p;
+    if (!rim) {
+      const like = sim.platforms[0], tall = p.height, Y = p.y, id = Math.max(...sim.platforms.map((q) => q.id)) + 1;
+      const floor = { ...like, id, x: p.x - tall, y: Y, width: tall * 5, type: 'solid' as const, broken: false };
+      const end = floor.x + floor.width;
+      const land = { ...like, id: id + 1, x: end + p.width, y: Y + tall, width: tall * 4, type: 'solid' as const, broken: false };
+      sim.platforms.length = 0;
+      sim.platforms.push(floor, land);
+      const light = { x: land.x + land.width / 2, y: land.y - tall, r: tall * 2, sleep: true, id: Math.max(0, ...lightIds(sim.stage)) + 1 };
+      rim = { piece: floor, dir: 1, x: end, y: Y, land: { x: land.x + p.width, y: land.y }, light, onto: land, drop: true } as unknown as Rim;
+      bot.glowRims = [rim];
+      bot.rimWatch = new RimWatch([rim as never]);
+      bot.placeAt(end - tall, Y);
+      Object.assign(p, { vx: 0, facing: rim.dir });
+      bot.watchRims();
+      const pts = bot.prog.pts, way = [floor.x, end - tall, end, land.x + p.width, land.x + land.width / 2]
+        .map((x) => ({ ...pts[0], x, y: x > end ? land.y : Y }));
+      pts.splice(0, pts.length, ...way);
+      bot.prog.cur = 2;
+      return;
+    }
+    const stop = bot.glowStop;
+    if (since === undefined && stop && stop.rim === rim) since = stop.since;
+    if (wakeIn !== null && since !== undefined && woke === undefined && bot.e.gameTime - since >= wakeIn) bot.e.glowWake.set(rim.light.id, woke = bot.e.gameTime);
+  } });
+  const mine = rim && `the rim at x ${rim.x}, y ${Math.round(rim.y)} `;
+  const at = (g: string) => Number(/ at ([\d.]+) s$/.exec(g)?.[1]);
+  const gave = (r.dark?.gaveUp ?? []).filter((g) => mine && g.startsWith(mine));
+  return { since, woke, gave, giveUpIn: gave.length && since !== undefined ? at(gave[0]) - since : undefined,
+    unlit: (r.dark?.unlit ?? []).filter((u) => mine && u.includes(mine.trim())), crossed: r.dark?.crossed ?? 0 };
+}
+/** the window's end, from the planted run's own give-up on a light that never wakes; the light then wakes half his lead before it */
+let wokeWhen: Promise<number> | undefined;
+function wokeWake() {
+  return wokeWhen ??= (async () => {
+    const { DARK_AHEAD } = await import('./dark.ts');
+    const never = await wokeToy(true, null);
+    assert.ok(never.since !== undefined, 'his stop was taken at the toy rim');
+    assert.ok(never.giveUpIn !== undefined && never.giveUpIn > DARK_AHEAD.easy, `a sleeping light is given up (${JSON.stringify(never.gave)})`);
+    return never.giveUpIn - DARK_AHEAD.easy / 2;
+  })();
+}
+
+test("the give-up taken on a WOKEN light too (noWokeWait, the plant): on the toy rim (R-165.601's shape: the light woken inside the give-up's window, lit his lead after it) the child on Easy gives the woken light up (RED; R-165.637: was roll 23's rim at x 876, y 5509)", () => onDarkToy(async () => {
+  const wake = await wokeWake();
+  const r = await wokeToy(true, wake);
+  assert.ok(r.woke !== undefined, `the light woke during his stop (${wake.toFixed(2)} s in)`);
+  assert.equal(r.gave.length, 1, `the woken light was given up (${JSON.stringify(r.gave)})`);
+  assert.ok(r.giveUpIn! > wake, `given up after it woke (${r.giveUpIn} s in, woke ${wake.toFixed(2)} s in)`);
+}));
+
+test("a woken light is waited for on the same toy rim: the child on Easy waits past the give-up's moment and goes over it lit (GREEN; planted: noWokeWait)", () => onDarkToy(async () => {
+  const wake = await wokeWake();
+  const r = await wokeToy(false, wake);
+  assert.ok(r.woke !== undefined, `the light woke during his stop (${wake.toFixed(2)} s in)`);
+  assert.deepEqual(r.gave, [], 'never given up');
+  assert.ok(r.crossed >= 1, `he went over the rim (${r.crossed})`);
+  assert.deepEqual(r.unlit, [], 'and went over it lit');
 }));
 
 /** R-165.597 (ENG-DARKW box 3's trace, middle Easy 13 on f6c18672): a DOUBLE pressed 208 px out from a dark rim, past GLOW_JUMP (200),
