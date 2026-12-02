@@ -1077,8 +1077,14 @@ test("going down, a catch bough whose own end is a blind drop is laid again so i
   const W = 1280, FLOOR = 1600;
   // (a shelf's open end at x 724 drops 350 px onto a mat that runs from the wall to x 800; the bough laid under the end (614-794)
   //  steps off at 818, past the mat's end, and drops 427 px, with no wood allowed under it; laid again it ends over the mat)
-  const base = [solid(0, 1000, 700, 1), solid(0, 1350, 800, 2), solid(0, FLOOR, W, 3)];
-  const cs = towerCatches('down', base, [], FLOOR, W, [], () => 0, () => false, [{ x0: 802, x1: W, y0: 1100, y1: 1590 }]);
+  // (REFIT under main's running walk-off rule (ENG-26g, kept on down towers, ENG-LINE31): a RUN off the shelf's end, and off any catch
+  //  ending over the mat's end, carries him 100-145 px on, past the mat, so the toy's wood alone had no lay at all and was refused by
+  //  name. A ledge x 840-1280 at y 1300 catches those runs (the shelf's run comes down at x 845, 300 px down), 40 px past the mat so a
+  //  step off a catch ending at 802 (its line 826) still misses it; the keep-out box now starts at the shelf's height (was y 1100), so
+  //  no catch slides out over that ledge instead of being laid again. RED with reLay and the mend both off: 'unmendable miss: a blind
+  //  drop off the piece at x 622-802, y 1173: 427 px')
+  const base = [solid(0, 1000, 700, 1), solid(0, 1350, 800, 2), solid(0, FLOOR, W, 3), solid(840, 1300, W - 840, 4)];
+  const cs = towerCatches('down', base, [], FLOOR, W, [], () => 0, () => false, [{ x0: 802, x1: W, y0: 1000, y1: 1590 }]);
   const all = [...base, ...cs.map((c, k) => solid(c.x, c.y, c.w, 100 + k))];
   assert.ok(cs.some((c) => c.x <= 724 - 30 && c.x + c.w >= 724 + 30 && c.y > 1000 && c.y < 1300), `the shelf's end is caught: ${JSON.stringify(cs)}`);
   assert.deepEqual(towerFalls('down', all, FLOOR, W), [], "no blind drop is left, off the catch's own end above all");
@@ -1089,8 +1095,13 @@ test("going down, a bridge whose far end misses the shelf under it is laid short
   const W = 1280, FLOOR = 1600;
   // (a shelf's open end at x 724; the wood 200 px under it ends at x 700 and is bridged out under the end, 700-814; its far end steps
   //  off at 838, 8 px past the shelf under it (to 830), and drops 400 px with no wood allowed under it; 700-804 steps off onto it)
-  const base = [solid(0, 1000, 700, 1), solid(0, 1200, 700, 2), solid(0, 1400, 830, 3), solid(0, FLOOR, W, 4)];
-  const cs = towerCatches('down', base, [], FLOOR, W, [], () => 0, () => false, [{ x0: 832, x1: W, y0: 1210, y1: 1590 }]);
+  // (REFIT under main's running walk-off rule (ENG-26g, kept on down towers, ENG-LINE31): a RUN off the shelf's end and off the bridge's
+  //  carries him past the shelf under it, so the toy's wood alone had no lay and was refused by name. A ledge x 840-1280 at y 1300
+  //  catches those runs (the shelf's comes down at x 845), past the bridge's line 838; the keep-out box starts at x 815 and y 1190 (was
+  //  832 and 1210), so the bridge is not run on over that ledge (to 824, its line 848) instead of laid shorter. RED with reLay and the
+  //  mend both off: 'unmendable miss: a blind drop off the piece at x 700-814, y 1200: 400 px')
+  const base = [solid(0, 1000, 700, 1), solid(0, 1200, 700, 2), solid(0, 1400, 830, 3), solid(0, FLOOR, W, 4), solid(840, 1300, W - 840, 5)];
+  const cs = towerCatches('down', base, [], FLOOR, W, [], () => 0, () => false, [{ x0: 815, x1: W, y0: 1190, y1: 1590 }]);
   const all = [...base, ...cs.map((c, k) => solid(c.x, c.y, c.w, 100 + k))];
   assert.ok(cs.some((c) => c.y === 1200 && c.x <= 700 && c.x + c.w >= 724 + 30), `the end is bridged from the wood under it: ${JSON.stringify(cs)}`);
   assert.deepEqual(towerFalls('down', all, FLOOR, W), [], "no blind drop is left, off the bridge's own end above all");
