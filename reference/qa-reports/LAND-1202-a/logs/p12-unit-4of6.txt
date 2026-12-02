@@ -1112,3 +1112,103 @@ ok 184 - a stage that was cleared has no flag to come back to
   duration_ms: 45.403109
   type: 'test'
   ...
+# Subtest: a flower tucked under a low branch moves up onto the branch
+ok 185 - a flower tucked under a low branch moves up onto the branch
+  ---
+  duration_ms: 5.301817
+  type: 'test'
+  ...
+# Subtest: a flower under a branch over the water, with nothing to land on, is out of reach
+ok 186 - a flower under a branch over the water, with nothing to land on, is out of reach
+  ---
+  duration_ms: 0.19878
+  type: 'test'
+  ...
+# Subtest: a jump arc over a gap and a let-go arc off a swing count as reachable
+ok 187 - a jump arc over a gap and a let-go arc off a swing count as reachable
+  ---
+  duration_ms: 0.180904
+  type: 'test'
+  ...
+# Subtest: every flower, fruit and leaf in every stage is somewhere he can get it
+ok 188 - every flower, fruit and leaf in every stage is somewhere he can get it
+  ---
+  duration_ms: 100422.244432
+  type: 'test'
+  ...
+# Subtest: terrainLook decides as the draw chain did, on a stage of every world
+ok 189 - terrainLook decides as the draw chain did, on a stage of every world
+  ---
+  duration_ms: 7007.175202
+  type: 'test'
+  ...
+# Subtest: footingOf follows engine-render's four rules
+ok 190 - footingOf follows engine-render's four rules
+  ---
+  duration_ms: 0.352735
+  type: 'test'
+  ...
+# Subtest: footingsFor gives every platform of a built stage a footing
+ok 191 - footingsFor gives every platform of a built stage a footing
+  ---
+  duration_ms: 529.252042
+  type: 'test'
+  ...
+# Subtest: a barge every two bars, boarded from the bank, passes on both settings (its wait, 5.7 s, is over the log beat of 4 s)
+ok 192 - a barge every two bars, boarded from the bank, passes on both settings (its wait, 5.7 s, is over the log beat of 4 s)
+  ---
+  duration_ms: 1.771813
+  type: 'test'
+  ...
+# Subtest: the same barge row is refused with no safe stand (none, or a crumbling one), with no tempo to count it by, or past two bars; a log chain at 5.7 s is refused
+ok 193 - the same barge row is refused with no safe stand (none, or a crumbling one), with no tempo to count it by, or past two bars; a log chain at 5.7 s is refused
+  ---
+  duration_ms: 0.885182
+  type: 'test'
+  ...
+# Subtest: built through the pipeline (the brief's tempo only: checkStage judges before st.tempo is set), a barge every two bars is judged by its bound, never the log's beat, on both settings (BUILD-29-c's find)
+ok 194 - built through the pipeline (the brief's tempo only: checkStage judges before st.tempo is set), a barge every two bars is judged by its bound, never the log's beat, on both settings (BUILD-29-c's find)
+  ---
+  duration_ms: 2041.388014
+  type: 'test'
+  ...
+# petals low: 2084 petals checked over 24 builds, 449 arc petals not laid, 16 on a section's stone standing in a gap
+# off road: 279 blooms at 162 off-road pickup sockets, 2254 petals on the road, over 24 builds
+# both: 16 blooms on side stones inside a gap's span, 0 petals, over 24 builds
+# harvest: 12 toy builds, every one at its laid count in petals, 296 blooms beside them
+# Subtest: no brief field: a proven 1-1 stage holds exactly what it held (nothing moves until a brief asks)
+ok 195 - no brief field: a proven 1-1 stage holds exactly what it held (nothing moves until a brief asks)
+  ---
+  duration_ms: 2302.50194
+  type: 'test'
+  ...
+# Subtest: petals 'low' by brief on 1-1's own sections: no petal over a gap, none more than 50 px over the piece under it, the same pieces
+ok 196 - petals 'low' by brief on 1-1's own sections: no petal over a gap, none more than 50 px over the piece under it, the same pieces
+  ---
+  duration_ms: 2196.68725
+  type: 'test'
+  ...
+# Subtest: offRoad 'fruit' by brief on 1-1's own sections: a pickup socket off the road lays blooms, every other one petals; the same pieces
+ok 197 - offRoad 'fruit' by brief on 1-1's own sections: a pickup socket off the road lays blooms, every other one petals; the same pieces
+  ---
+  duration_ms: 1948.404724
+  type: 'test'
+  ...
+# Subtest: both, as 1-2's brief asks: what is left inside a gap's span is a bloom on a side stone, never a petal
+ok 198 - both, as 1-2's brief asks: what is left inside a gap's span is a bloom on a side stone, never a petal
+  ---
+  duration_ms: 1139.798515
+  type: 'test'
+  ...
+# Subtest: a harvest under both fields (the toy world, test-side): the top-up still reaches its laid count in petals alone, blooms beside them
+ok 199 - a harvest under both fields (the toy world, test-side): the top-up still reaches its laid count in petals alone, blooms beside them
+  ---
+  duration_ms: 3068.676158
+  type: 'test'
+  ...
+# Subtest: petals 'few' by brief lays no more than 'low' (no arc over a gap), and the plain brief lays more (planted)
+ok 200 - petals 'few' by brief lays no more than 'low' (no arc over a gap), and the plain brief lays more (planted)
+  ---
+  duration_ms: 2723.867872
+  type: 'test'
+  ...

@@ -747,3 +747,267 @@ ok 124 - CT-4: a fresh, clearly sideways stroke on a trunk, held, still steps hi
   duration_ms: 209.27859
   type: 'test'
   ...
+# Subtest: \#ctest's 1-2 is the real 1-2, the same stage as without \#ctest (normal, layouts 1-3)
+ok 125 - \#ctest's 1-2 is the real 1-2, the same stage as without \#ctest (normal, layouts 1-3)
+  ---
+  duration_ms: 1736.140698
+  type: 'test'
+  ...
+# Subtest: \#ctest's 1-2 is the real 1-2, the same stage as without \#ctest (easy, layouts 1-3)
+ok 126 - \#ctest's 1-2 is the real 1-2, the same stage as without \#ctest (easy, layouts 1-3)
+  ---
+  duration_ms: 771.068908
+  type: 'test'
+  ...
+# Subtest: \#ctest asks for 1-2's own sheets, nothing of the control course's (World 2's river, its four creatures)
+ok 127 - \#ctest asks for 1-2's own sheets, nothing of the control course's (World 2's river, its four creatures)
+  ---
+  duration_ms: 7.464421
+  type: 'test'
+  ...
+# Subtest: calm: nothing in the first 2.5 s but a warning or the locked exit
+ok 128 - calm: nothing in the first 2.5 s but a warning or the locked exit
+  ---
+  duration_ms: 10.128959
+  type: 'test'
+  ...
+# Subtest: calm: at least 10 s from one line's start to the next, but a first-time lesson, a warning or the locked exit need not wait
+ok 129 - calm: at least 10 s from one line's start to the next, but a first-time lesson, a warning or the locked exit need not wait
+  ---
+  duration_ms: 9.698651
+  type: 'test'
+  ...
+# Subtest: calm: the same words at most twice a stage, and never again once their move is done
+ok 130 - calm: the same words at most twice a stage, and never again once their move is done
+  ---
+  duration_ms: 7.74886
+  type: 'test'
+  ...
+# Subtest: calm: a move tip goes after 12 s undone, or once its thing has been out of view 2.5 s, and does not come back
+ok 131 - calm: a move tip goes after 12 s undone, or once its thing has been out of view 2.5 s, and does not come back
+  ---
+  duration_ms: 18.12945
+  type: 'test'
+  ...
+# Subtest: a stage tip for a move done in an earlier stage is cut; first-time lessons, things and the crouch are not
+ok 132 - a stage tip for a move done in an earlier stage is cut; first-time lessons, things and the crouch are not
+  ---
+  duration_ms: 0.807003
+  type: 'test'
+  ...
+# Subtest: a way down, 390x844: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+ok 133 - a way down, 390x844: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+  ---
+  duration_ms: 2.224914
+  type: 'test'
+  ...
+# Subtest: a run, 390x844: the same scene keeps the place it had (the travel changes nothing but a way down)
+ok 134 - a run, 390x844: the same scene keeps the place it had (the travel changes nothing but a way down)
+  ---
+  duration_ms: 24.25354
+  type: 'test'
+  ...
+# Subtest: a way down, 360x740: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+ok 135 - a way down, 360x740: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+  ---
+  duration_ms: 0.198415
+  type: 'test'
+  ...
+# Subtest: a run, 360x740: the same scene keeps the place it had (the travel changes nothing but a way down)
+ok 136 - a run, 360x740: the same scene keeps the place it had (the travel changes nothing but a way down)
+  ---
+  duration_ms: 9.667006
+  type: 'test'
+  ...
+# Subtest: a way down, 844x390: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+ok 137 - a way down, 844x390: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+  ---
+  duration_ms: 0.432613
+  type: 'test'
+  ...
+# Subtest: a run, 844x390: the same scene keeps the place it had (the travel changes nothing but a way down)
+ok 138 - a run, 844x390: the same scene keeps the place it had (the travel changes nothing but a way down)
+  ---
+  duration_ms: 39.325566
+  type: 'test'
+  ...
+# Subtest: a way down, 740x360: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+ok 139 - a way down, 740x360: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+  ---
+  duration_ms: 0.261033
+  type: 'test'
+  ...
+# Subtest: a run, 740x360: the same scene keeps the place it had (the travel changes nothing but a way down)
+ok 140 - a run, 740x360: the same scene keeps the place it had (the travel changes nothing but a way down)
+  ---
+  duration_ms: 21.732419
+  type: 'test'
+  ...
+# Subtest: a way down, 412x915, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+ok 141 - a way down, 412x915, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+  ---
+  duration_ms: 6.093532
+  type: 'test'
+  ...
+# Subtest: a way down, 412x915, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+ok 142 - a way down, 412x915, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+  ---
+  duration_ms: 24.312792
+  type: 'test'
+  ...
+# Subtest: a way down, 412x915, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+ok 143 - a way down, 412x915, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+  ---
+  duration_ms: 0.170033
+  type: 'test'
+  ...
+# Subtest: a way down, 412x915, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+ok 144 - a way down, 412x915, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+  ---
+  duration_ms: 0.064763
+  type: 'test'
+  ...
+# Subtest: a way down, 390x844, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+ok 145 - a way down, 390x844, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+  ---
+  duration_ms: 1.073991
+  type: 'test'
+  ...
+# Subtest: a way down, 390x844, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+ok 146 - a way down, 390x844, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+  ---
+  duration_ms: 6.335371
+  type: 'test'
+  ...
+# Subtest: a way down, 390x844, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+ok 147 - a way down, 390x844, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+  ---
+  duration_ms: 0.702342
+  type: 'test'
+  ...
+# Subtest: a way down, 390x844, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+ok 148 - a way down, 390x844, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+  ---
+  duration_ms: 0.105769
+  type: 'test'
+  ...
+# Subtest: a way down, 360x740, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+ok 149 - a way down, 360x740, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+  ---
+  duration_ms: 0.36549
+  type: 'test'
+  ...
+# Subtest: a way down, 360x740, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+ok 150 - a way down, 360x740, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+  ---
+  duration_ms: 0.355356
+  type: 'test'
+  ...
+# Subtest: a way down, 360x740, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+ok 151 - a way down, 360x740, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+  ---
+  duration_ms: 0.368286
+  type: 'test'
+  ...
+# Subtest: a way down, 360x740, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+ok 152 - a way down, 360x740, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+  ---
+  duration_ms: 0.353324
+  type: 'test'
+  ...
+# Subtest: a way down, 915x412, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+ok 153 - a way down, 915x412, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+  ---
+  duration_ms: 0.095674
+  type: 'test'
+  ...
+# Subtest: a way down, 915x412, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+ok 154 - a way down, 915x412, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+  ---
+  duration_ms: 8.220812
+  type: 'test'
+  ...
+# Subtest: a way down, 915x412, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+ok 155 - a way down, 915x412, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+  ---
+  duration_ms: 0.149041
+  type: 'test'
+  ...
+# Subtest: a way down, 915x412, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+ok 156 - a way down, 915x412, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+  ---
+  duration_ms: 0.092109
+  type: 'test'
+  ...
+# Subtest: a way down, 844x390, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+ok 157 - a way down, 844x390, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+  ---
+  duration_ms: 0.099605
+  type: 'test'
+  ...
+# Subtest: a way down, 844x390, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+ok 158 - a way down, 844x390, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+  ---
+  duration_ms: 0.09926
+  type: 'test'
+  ...
+# Subtest: a way down, 844x390, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+ok 159 - a way down, 844x390, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+  ---
+  duration_ms: 0.092398
+  type: 'test'
+  ...
+# Subtest: a way down, 844x390, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+ok 160 - a way down, 844x390, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+  ---
+  duration_ms: 0.100089
+  type: 'test'
+  ...
+# Subtest: a card already up: 9 px over his head is on him, 13 px is clear (R-165.634)
+ok 161 - a card already up: 9 px over his head is on him, 13 px is clear (R-165.634)
+  ---
+  duration_ms: 0.239938
+  type: 'test'
+  ...
+# Subtest: C-03 (5-1, the step watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once
+ok 162 - C-03 (5-1, the step watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once
+  ---
+  duration_ms: 781.887262
+  type: 'test'
+  ...
+# Subtest: C-03 (5-1, the wall watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once
+ok 163 - C-03 (5-1, the wall watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once
+  ---
+  duration_ms: 459.434465
+  type: 'test'
+  ...
+# Subtest: C-03: Dot's guide reports an engine line shown only once it has been up its minimum time, in the engine's own words
+ok 164 - C-03: Dot's guide reports an engine line shown only once it has been up its minimum time, in the engine's own words
+  ---
+  duration_ms: 7.983118
+  type: 'test'
+  ...
+# Subtest: vGradient: one gradient per (ends, stops) and context, not one a frame
+ok 165 - vGradient: one gradient per (ends, stops) and context, not one a frame
+  ---
+  duration_ms: 1.357747
+  type: 'test'
+  ...
+# Subtest: cropToBox: a picture wholly inside is drawn whole; one across the box keeps exactly the part inside, at the same scale
+ok 166 - cropToBox: a picture wholly inside is drawn whole; one across the box keeps exactly the part inside, at the same scale
+  ---
+  duration_ms: 0.280565
+  type: 'test'
+  ...
+# Subtest: polygonInBox: one clip to the cut outline is the box and the outline in turn (a river under two painted banks, and a concave one)
+ok 167 - polygonInBox: one clip to the cut outline is the box and the outline in turn (a river under two painted banks, and a concave one)
+  ---
+  duration_ms: 83.820993
+  type: 'test'
+  ...
+# Subtest: aboveLinesPath: the outline clipAboveLines clips to, point for point
+ok 168 - aboveLinesPath: the outline clipAboveLines clips to, point for point
+  ---
+  duration_ms: 0.560645
+  type: 'test'
+  ...
