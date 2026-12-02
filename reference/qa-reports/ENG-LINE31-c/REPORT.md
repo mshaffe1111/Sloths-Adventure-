@@ -1,31 +1,38 @@
-# ENG-LINE31-c REPORT (t-eng-line31-c, from origin/t-eng-line31-w3 4b12008e8): the last four World 3 test reds the main merge brought. Stamped Wed Dec 2 11:24 AM ET (`TZ=America/New_York date`)
+# ENG-LINE31-c REPORT (t-eng-line31-c, from origin/t-eng-line31-w3 4b12008e8): the last four World 3 test reds the main merge brought. Stamped Wed Dec 2 11:29 AM ET (`TZ=America/New_York date`)
 
 EXACT NEXT STEP (at the box line; test files only, nothing in src/):
 1. DONE: #14/#15 re-pinned BY SHAPE (darkBots.test.ts:428 GREEN, :439 RED; the search lipRun15/lip15Shape at :363-426).
-2. #18 (darkBots.test.ts:484, noLandAhead; its GREEN :477 passes only because it no longer tests anything): the shape is GONE
-   FROM THE ROLLS. A roll search cannot re-pin it. Build a hand-built shape toy the way wokeToy does (darkBots.test.ts wokeToy: the
-   stage's ground set aside, bot.placeAt, prog.pts spliced). The toy: a run-off piece P at y0; under it, a floor F 400+ px lower that
-   the way reaches further on (prog.pts: a point on P, then the drop point past P's end, then points along F); a climb trunk from F up
-   past P beside his landing; him put in the air past P's end, falling onto F, with prog.cur on the point over his head (60+ px over
-   him). Planted (noLandAhead): climbs back up 2+ times. Unplanted: 0 climbs, 0 rescues, no 'on a trunk|fell back down'. The bar
-   unchanged. Evidence the rolls lost it (logs/aheadsearch-rolls-cap125.txt, probe/ahead.mts): the middle on Normal, rolls 1-40, cap 125:
-   8 rolls land ahead (aheadRun set: 7, 13, 18, 21, 28, 31, 32, 33) and the planted run climbs back 0 times on all 8. At cap 30
-   (logs/aheadsearch-rolls-cap30.txt) only roll 31 lands ahead (4.8 s), with 0 planted climbs.
-3. moonBots.test.ts:80: TRACE DONE (below). The one read is tools/inspect/firsttimer.ts:2499, overSmall():
-   `if (q.broken || q.width >= 220 || ...) continue;`. A closed flower is no longer a small landing to let go of the steer over, so the
-   planted bot (waitForLight off) hops under a closed flower and comes back down on stone instead of letting go over it. This is a bot
-   that reads better, not a defect in the game, and no rule needs to change. The toy to build, in wokeToy's way: him on stone a step
-   (100) under ONE flower whose open window is SHORTER than one step plus his reaction (MOON_STEP_T 0.8 s + stopReact), then shut for
-   longer than his reaction, then a LONG window. The flower's `broken` is driven from the toy's own clock in onFrame, and bot.moonFl is
-   set to that flower with clocks that match (check moon.ts flowerOpen/flowerLeft :128/:138 for the LightClock form). Planted: he goes
-   up in the short window and it shuts under him (through > 0). With the skill: he waits out the short window (waits > 0) and climbs in
-   the long one (through 0). Keep the assertions as they are. Only if overSmall's read (or another one) keeps the plant from ever
-   stepping into a closed flower even then: STOP and message '@parent' (law 22).
-4. On this head (8d03f5414, the #14/#15 re-pin): darkBots.test.ts whole: IN PROGRESS at the stamp (logs/darkBots-whole-8d03f5414.txt; 38 expected, 1 known red: #18 :484). moonBots.test.ts alone:
-   '# tests 1 # pass 0 # fail 1' (logs/moonBots-8d03f5414.txt; 1 expected; the one red is :80, step 3).
+2. NOT DONE: #18 (darkBots.test.ts:484, noLandAhead). Its GREEN at :477 passes only because it no longer tests anything. The shape
+   is GONE FROM THE ROLLS, so a roll search cannot re-pin it. Evidence (logs/aheadsearch-rolls-cap125.txt, probe/ahead.mts): the
+   middle on Normal, rolls 1-40, cap 125: 8 rolls land ahead (aheadRun set: 7, 13, 18, 21, 28, 31, 32, 33) and the planted run climbs
+   back 0 times on all 8. At cap 30 (logs/aheadsearch-rolls-cap30.txt) only roll 31 lands ahead (4.8 s), with 0 planted climbs.
+   NEXT: finish the hand-built toy in probe/aheadtoy.mts, built the way wokeToy is (`npx tsx <it> VX GAP TX`). In the first frame
+   after 0.5 s it sets the draft's ground and vines aside: a run-off piece P (200-500 at his y), a short piece Q (360-540, 280 under
+   P), a floor F (GAP under Q), one trunk; prog.pts spliced along P, onto Q (walking back under P), off Q's far end onto F; him flown
+   off P's end at VX. Where it stands (the paths are in the tool output, not saved):
+   - VX 200, GAP 130: unplanted lands ahead (aheadRun set), then jumps back up onto Q (a 130 px ledge is a step up to him).
+   - GAP 300: unplanted lands ahead and walks on clean (0 climbs, 0 rescues). Planted hops toward Q and gives up; the trunk at
+     x 650 is not on his way.
+   - TX -30 (trunk at x 510): he catches the trunk while falling and never lands ahead.
+   Try next: GAP 300, the trunk under Q away from his fall path (about Q.x + 60), and Q's way-on point past the trunk's top, so that
+   climbing up leads him to run off again. Bar (unchanged): planted 2+ climbs back up from F; unplanted 0 climbs, 0 rescues, no
+   'on a trunk|fell back down'. Then replace ahead26 with the toy (both tests, :477 and :484).
+3. DONE: moonBots.test.ts (the test is now :100, was :80): traced, then re-pinned by a hand-built shape (8d63b32ee). The read is
+   tools/inspect/firsttimer.ts:2499, overSmall(): `if (q.broken || q.width >= 220 || ...) continue;`. A closed flower is no longer a
+   small landing to let go of the steer over, so on the roll's own beam the planted bot (waitForLight off) hops under a closed flower
+   and comes back down on stone instead. The bot reads better; the game has no defect and no rule changed. The toy (MOON_WINDOWS,
+   moonBots.test.ts:44-50; the clocks set in fly()'s first frame, in the engine's moonSteps and in the bot's moonFl alike): every flower
+   of the stair is closed at first, open for 0.4 s at 2.5 s (under one step, MOON_STEP_T 0.8 s, plus his reaction), closed again to 8 s,
+   then open for the rest of his 30 s. The assertions did not change. On this head:
+   '# tests 1 # pass 1 # fail 0', `# moon toy {"on":{"through":0,"waits":239,...},"off":{"through":1,"waits":0,...}}`
+   (logs/moonBots-toy.txt; 1 expected). The plant bites inside the test itself: off.through 1 > 0. With the skill: 239 frames of
+   waiting, no step into a closed flower. Probe: probe/moontoy.mts.
+4. On this head (8d03f5414, the #14/#15 re-pin): darkBots.test.ts whole: STILL RUNNING at the stamp (PID 3352, started about 11:21 AM ET, no test finished yet; logs/darkBots-whole-8d03f5414.txt); NO count is claimed. Expected 38 tests with 1 known red (#18, :484). moonBots.test.ts alone:
+   on 8d03f5414 '# tests 1 # pass 0 # fail 1' (logs/moonBots-8d03f5414.txt); on 8d63b32ee (the toy) '# tests 1 # pass 1 # fail 0'
+   (logs/moonBots-toy.txt; 1 expected).
 
 ## Branch
-t-eng-line31-c = origin/t-eng-line31-w3 4b12008e8 (checked at start) + 8d03f5414 (the #14/#15 re-pin) + this REPORT and its logs.
+t-eng-line31-c = origin/t-eng-line31-w3 4b12008e8 (checked at start) + 8d03f5414 (the #14/#15 re-pin) + 8d63b32ee (the moon toy) + this REPORT and its logs.
 
 ## Each red (run ALONE first, on 4b12008e8: logs/darkBots-{14,15,18}-HEAD-4b12008e8.txt, each '# tests 1 # pass 0 # fail 1')
 - **#14 (was :382, GREEN) and #15 (was :391, RED), noLipEnd**: on 4b12008e8 'walked: he came to the lip (0.0 s there)' and 'to and fro
@@ -44,7 +51,7 @@ t-eng-line31-c = origin/t-eng-line31-w3 4b12008e8 (checked at start) + 8d03f5414
     x 395)' (logs/darkBots-14-PLANTED-noLipEnd.txt). The RED unplanted is the GREEN's stood half (at most 3 s, under the RED's 8).
 - **#18 (now :484, noLandAhead)**: on 4b12008e8 'climbed the trunk back up from the floor 0 times ([])'. NOT re-pinned: the shape is
   gone from the rolls (EXACT NEXT STEP 2).
-- **moonBots.test.ts:80**: trace done, the toy not built (EXACT NEXT STEP 3). How the trace was done
+- **moonBots.test.ts:80 (now :100)**: traced and re-pinned by a hand-built shape (EXACT NEXT STEP 3). How the trace was done
   (logs/moonbisect-HEAD-4b12008e8.txt, probe/moonbisect.sh + probe/moon.mts run on a worktree of 4b12008e8). I patched each of the 25
   lines main added that read `.broken` (vs 0cf2f2622) so that a moonflower is never read as broken there, then ran the fixture's roll
   with the skill off:
