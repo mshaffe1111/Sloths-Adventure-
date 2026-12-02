@@ -16,6 +16,7 @@
  * No stage, seed or x lives in engine code: the row's numbers live here, in the toy.
  */
 import '../headlessDom.ts';
+import { rollByNumber } from '../../../tools/engine/byNumber.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { clockLitAt, SPORE, sporeRecipes, type Zone } from '../zones.ts';
@@ -26,6 +27,8 @@ import { validateStage } from '../levelCheck.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 
 const DRAFT = '3-1', SEED = 1, RIM = { x: 846, y: 927, dir: -1 } as const;
+// (3-1 is LISTED: this process builds it ROLL BY NUMBER, as its draft was built: tools/engine/byNumber.ts, KIT-W3a-al)
+rollByNumber(DRAFT);
 type Light = NonNullable<Zone['lights']>[number];
 
 /** the row's rim, and its landing's glowworm turned into the shelf's puff (the brick's builders; offset 0: dark until 3.2 s) */

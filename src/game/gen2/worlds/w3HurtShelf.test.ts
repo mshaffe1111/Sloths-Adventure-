@@ -8,6 +8,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import '../../headlessDom.ts';
 test('THE HURT SHELF (ENG-THORN (b)): an `over` shelf marked hurt is laid as a bed on a shelf (Normal thorns, Easy moss), lips either side, its zone at its top; on the real engine dropped onto it Normal takes one heart, Easy sets him back with none', async () => {
+  // (3-1 is LISTED: built ROLL BY NUMBER in this process, as its draft was: tools/engine/byNumber.ts, KIT-W3a-al)
+  (await import('../../../../tools/engine/byNumber.ts')).rollByNumber('3-1');
   const { LISTED } = await import('../listed.ts');
   const { W3_DOWN } = await import('./w3.ts');
   const { HURT_BASE_LIP } = await import('../pipeline.ts');
@@ -54,6 +56,8 @@ test('THE HURT SHELF (ENG-THORN (b)): an `over` shelf marked hurt is laid as a b
 test('a hurt shelf under a storey end is REFUSED (ruling (a): a tower descent is the route): on every built roll no walk-off lands on a bed off its edge (R-165.604 (b))', async () => {
   // (the toy's shelf under c's front end: a walk-off lands on it on raw seeds 1 and 3. PLANTED RED on 4957ff94a, whose check let a drop on
   // another storey in the same x mask it: "normal 1: descents onto the bed x 253..407 y 1435: [{x 372, end 396, y0 1305, y1 1435}]")
+  // (3-1 is LISTED: built ROLL BY NUMBER in this process, as its draft was: tools/engine/byNumber.ts, KIT-W3a-al)
+  (await import('../../../../tools/engine/byNumber.ts')).rollByNumber('3-1');
   const { LISTED } = await import('../listed.ts');
   const { W3_DOWN } = await import('./w3.ts');
   const { towerDescents } = await import('../tower.ts');

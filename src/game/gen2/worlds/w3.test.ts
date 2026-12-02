@@ -7,6 +7,7 @@
  * Planted faults: reference/qa-reports/ENG-W3/planted-faults.py (each one turns a named test here red).
  */
 import '../../headlessDom.ts';
+import { byNumberCheck, rollByNumber } from '../../../../tools/engine/byNumber.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -23,13 +24,16 @@ import type { Platform, Vine } from '../../types.ts';
 import type { SectionTemplate } from '../types.ts';
 import { buildGen2Stage } from '../pipeline.ts';
 import { LISTED, playFinish } from '../listed.ts';
-import { DRAFT_TABLE, STAGE_TABLE, draftRow, stageRow } from './stageTable.ts';
+import { DRAFT_TABLE, STAGE_TABLE, draftRow, stageRow, type StageRow } from './stageTable.ts';
+import { STAND_IN_31 } from './standIn31.ts';
 import { HAND_STAGES } from '../../protoStage.ts';
 import { W3_ART, W3_CAST, W3_LEVEL, w3Manifest } from './w3.ts';
 import { BOUNCE_FRAMES } from '../../bounceAtlasData.ts';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
 const DRAFT = '3-1';
+// (3-1 is LISTED: this process builds it ROLL BY NUMBER, as its draft was built: tools/engine/byNumber.ts, KIT-W3a-al)
+rollByNumber(DRAFT);
 const SEEDS = [1, 2, 3, 4, 5, 6];
 const BOTH = ['normal', 'easy'] as const;
 /** how the engine draws World 3's pieces (terrain.ts footingsFor): its painted kit's bank and branch, the floor */
@@ -104,7 +108,25 @@ test('the listed row: 3-1 listed on World 3\'s kit going down; the game reads it
   assert.equal(generateAllLevels().find((c) => c.id === DRAFT)?.travel, 'down', "the game's 3-1 travels down");
 });
 
-// (listed: the game's own generateStage builds it on gen2)
+// (KIT-W3a-al) the roll-by-number switch and its PLANT: a listed stage's game build plays its list's seeds, or its stand-in while the list
+// is away (seedList.ts playSeedFor), so in a unit test every layout number built the stand-in and 'every roll' checked one roll
+test('3-1 rolls BY NUMBER in this process (tools/engine/byNumber.ts): layout numbers 1 and 2 build two rolls of their own, neither the stand-in; PLANTED: with its stand-in back, both build the stand-in', () => {
+  byNumberCheck(DRAFT);
+  const cfg = { ...generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, unlocked: true };
+  const seedOf = (n: number) => { setLayoutVariant(n); try { return (generateStage(cfg, 'normal') as unknown as { gen2: { seed: number } }).gen2.seed; } finally { setLayoutVariant(null); } };
+  // (a search roll records the seed its search kept, not the layout number: on fdec67a47 layout 1 keeps 16013227; the stand-in's own
+  //  search, from seed 3, keeps 34703)
+  const [one, two] = [seedOf(1), seedOf(2)];
+  const row = STAGE_TABLE[DRAFT];
+  (STAGE_TABLE as Record<string, StageRow>)[DRAFT] = { ...row, standIn: STAND_IN_31 };
+  let planted: number[];
+  try { planted = [seedOf(1), seedOf(2)]; } finally { (STAGE_TABLE as Record<string, StageRow>)[DRAFT] = row; }
+  assert.notEqual(one, two, 'layouts 1 and 2 build two rolls');
+  assert.equal(planted[0], planted[1], 'PLANT: with the stand-in back, layouts 1 and 2 build ONE roll (the trap this switch lifts)');
+  for (const s of [one, two]) assert.notEqual(s, planted[0], 'by number, never the stand-in\'s roll');
+});
+
+// (listed: the game's own generateStage builds it on gen2, roll by number)
 const built = new Map<string, ReturnType<typeof generateStage>>();
 const draftBuilt = (seed: number, d: (typeof BOTH)[number]) => {
   const k = `${seed}:${d}`;

@@ -11,6 +11,7 @@
  */
 import '../../headlessDom.ts';
 import { readyDraft } from '../../../../tools/engine/draft.ts';
+import { rollByNumber } from '../../../../tools/engine/byNumber.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateAllLevels } from '../../worldsData.ts';
@@ -36,7 +37,9 @@ const DRAFT = '3-1';
 /** the drop toys' row (ENG-DROP, R-165.562): 3-2's DRAFT, World 3's kit laid ALONG (DRAFT_TABLE '3-2'). The toy declares its drop
  *  (SectionTemplate.drop) and the run lay lays it past the corridor; 3-1's way down is a tower, where no drop past TOWER.see is laid */
 const ALONG = '3-2';
-// (3-1 is LISTED (STAGE_TABLE, KIT-W3a box ah/ak): no readying; 3-2 is still a draft)
+// (3-1 is LISTED (STAGE_TABLE, KIT-W3a box ah/ak): no readying, built ROLL BY NUMBER as its draft was (tools/engine/byNumber.ts);
+// 3-2 is still a draft)
+rollByNumber(DRAFT);
 readyDraft(ALONG);
 const levels = generateAllLevels();
 const cfgOf = (id: string): LevelConfig => ({ ...levels.find((c) => c.id === id && !c.secret)!, unlocked: true });
