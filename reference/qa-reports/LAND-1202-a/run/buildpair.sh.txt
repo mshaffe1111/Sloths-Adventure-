@@ -1,6 +1,6 @@
 #!/bin/bash
 # buildcheck ALONE on both trees, back to back (the lead's ask): waits for the main run (ALL DONE) and lane B, then pgrep must be empty
-until grep -q 'ALL DONE' /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/progress.txt && grep -q 'laneB done' /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/progress.txt; do sleep 15; done
+until grep -q 'ALL DONE' /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/progress.txt && grep -q 'laneB done' /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/progress.txt && grep -q 'laneC done' /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/progress.txt; do sleep 15; done
 for i in $(seq 1 40); do pgrep -af 'tsx|vite|chromium|tools/(perf|engine|inspect)' | grep -v pgrep > /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/pgrep2.txt || true; [ -s /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/pgrep2.txt ] || break; sleep 15; done
 /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/job.sh y1-buildcheck-alone-batch 'echo "pgrep at start: $(pgrep -af "tsx|vite|chromium|tools/(perf|engine|inspect)" | grep -v pgrep | wc -l) processes; uptime: $(uptime)"; node tools/perf/buildcheck.mjs'
 t0=$(date +%s)

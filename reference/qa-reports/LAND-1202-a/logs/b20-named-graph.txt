@@ -1,0 +1,4 @@
+# cmd: bash /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/laneB/20-named-graph.sh
+# tree: 44ef11445ec7 (code = batch e93f25a1a; later commits add only reference/qa-reports/LAND-1202-a)
+# start: 6:34:58 PM ET Wed 12-02
+TAP version 13
