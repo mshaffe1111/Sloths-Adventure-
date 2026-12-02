@@ -11,21 +11,22 @@ test('THE HURT SHELF (ENG-THORN (b)): an `over` shelf marked hurt is laid as a b
   // (3-1 is LISTED: built ROLL BY NUMBER in this process, as its draft was: tools/engine/byNumber.ts, KIT-W3a-al)
   (await import('../../../../tools/engine/byNumber.ts')).rollByNumber('3-1');
   const { LISTED } = await import('../listed.ts');
-  const { W3_DOWN } = await import('./w3.ts');
   const { HURT_BASE_LIP } = await import('../pipeline.ts');
   const { RealPlay, levelConfig } = await import('../../realPlay.ts');
   type RealPlay = InstanceType<typeof RealPlay>;
   const { setDifficulty } = await import('../../difficulty.ts');
   const real = LISTED['3-1'];
-  const drops = W3_DOWN.find((s) => s.pieces.some((p) => p.key === 'c' && p.place.kind === 'jump'))!;
+  // (KIT-W3a-am, the lead's ruling 12-02: THE HURT SHELF plays on a TOY row of its own, the dark's toy row (darkHarness.ts darkKit: World
+  //  3's frozen pool, no graph), never on 3-1's design string, which lays no w3-drops, so the toy was laid on no roll. The toy is built
+  //  from the FROZEN w3-drops; every assertion unchanged)
+  const { DARK_SECTIONS, darkKit } = await import('../darkHarness.ts');
+  const drops = DARK_SECTIONS.find((s) => s.pieces.some((p) => p.key === 'c' && p.place.kind === 'jump'))!;
   const shelf = { key: 'thorns', shape: 'branch' as const, w: [140, 160] as [number, number], place: { kind: 'over' as const, on: 'c', at: [-0.95, -0.9] as [number, number], dy: [170, 190] as [number, number], hurt: true } };
   const toy = { ...drops, id: 'w3-shelf-toy', maxPerStage: 1, pieces: [...drops.pieces, shelf] };
-  LISTED['3-1'] = { ...real, kit: () => { const k = real.kit(); return { ...k, manifest: { ...k.manifest, sections: [...k.manifest.sections, toy] } }; } };
+  LISTED['3-1'] = { ...real, kit: () => { const k = darkKit(); return { ...k, manifest: { ...k.manifest, sections: [...k.manifest.sections, toy] } }; } };
   type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
   try {
-    // (KIT-W3a-am: kept on raw seeds 1-3 BY NUMBER, the lead's call asked. RED on t-kit-w3a: 3-1's row lays its design string's bricks, and
-    //  the toy's source brick (w3-drops) is not in it, so the toy is laid on NO roll, by number or listed (normal 1-4, 7: 'toy laid false',
-    //  boxam/hurtshelf-toyprobe.txt); the premise moved with the row, not a seed. Raw Easy 1 also throws, R-165.669)
+    // (the toy row's rolls 1-3 by number, both settings)
     for (const d of ['normal', 'easy'] as const) for (const seed of [1, 2, 3]) {
       const mk = (): RealPlay => { setDifficulty(d); try { return new RealPlay('3-1', seed, { ...levelConfig('3-1'), unlocked: true }); } finally { setDifficulty('normal'); } };
       const s = mk();
@@ -62,22 +63,29 @@ test('a hurt shelf under a storey end is REFUSED (ruling (a): a tower descent is
   // (3-1 is LISTED: built ROLL BY NUMBER in this process, as its draft was: tools/engine/byNumber.ts, KIT-W3a-al)
   (await import('../../../../tools/engine/byNumber.ts')).rollByNumber('3-1');
   const { LISTED } = await import('../listed.ts');
-  const { W3_DOWN } = await import('./w3.ts');
   const { towerDescents } = await import('../tower.ts');
   const { RealPlay, levelConfig } = await import('../../realPlay.ts');
   const { setDifficulty } = await import('../../difficulty.ts');
   const real = LISTED['3-1'];
-  const drops = W3_DOWN.find((s) => s.pieces.some((p) => p.key === 'c' && p.place.kind === 'jump'))!;
+  // (KIT-W3a-am, the lead's ruling 12-02: THE HURT SHELF plays on a TOY row of its own, the dark's toy row (darkHarness.ts darkKit: World
+  //  3's frozen pool, no graph), never on 3-1's design string, which lays no w3-drops, so the toy was laid on no roll. The toy is built
+  //  from the FROZEN w3-drops; every assertion unchanged)
+  const { DARK_SECTIONS, darkKit } = await import('../darkHarness.ts');
+  const drops = DARK_SECTIONS.find((s) => s.pieces.some((p) => p.key === 'c' && p.place.kind === 'jump'))!;
   const shelf = { key: 'thorns', shape: 'branch' as const, w: [140, 160] as [number, number], place: { kind: 'over' as const, on: 'c', at: [0.9, 0.95] as [number, number], dy: [120, 140] as [number, number], hurt: true } };
-  LISTED['3-1'] = { ...real, kit: () => { const k = real.kit(); return { ...k, manifest: { ...k.manifest, sections: [...k.manifest.sections, { ...drops, id: 'w3-shelf-under', maxPerStage: 1, pieces: [...drops.pieces, shelf] }] } }; } };
+  LISTED['3-1'] = { ...real, kit: () => { const k = darkKit(); return { ...k, manifest: { ...k.manifest, sections: [...k.manifest.sections, { ...drops, id: 'w3-shelf-under', maxPerStage: 1, pieces: [...drops.pieces, shelf] }] } }; } };
   type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
   try {
-    // (KIT-W3a-am, the lead's ruling (A)(i): the list's first 3 seeds (the rolls Play plays), searched with the toy in the kit; were raw
-    //  seeds 1-3, and raw seed 1 throws on Easy, R-165.668/669; the bar unchanged)
-    for (const d of ['normal', 'easy'] as const) for (const seed of (await import('../../../../tools/engine/libstage.ts')).listedEntries('3-1', 3).map((e) => e.seed)) {
+    // (the toy row's rolls 1-3 by number, both settings, as test 1)
+    for (const d of ['normal', 'easy'] as const) for (const seed of [1, 2, 3]) {
       setDifficulty(d);
       let s: InstanceType<typeof RealPlay>; try { s = new RealPlay('3-1', seed, { ...levelConfig('3-1'), unlocked: true }); } finally { setDifficulty('normal'); }
       const T = (s.stage as Any).gen2.tower;
+      // (KIT-W3a-am: does the toy row lay the toy here? counted, so a pass that never met the toy reads as one)
+      const laid = (s.stage as Any).gen2.sections.some((q: Any) => q.template === 'w3-shelf-under');
+      console.log(`HURTSHELF2 ${d} ${seed}: toy laid ${laid}; hurt beds ${s.platforms.filter((q) => q.pit === 'hurt').length}`);
+      // (KIT-W3a-ao: asserted, not only logged: a pass that never met the toy is a red (laid 6 of 6 on 3c2afb81e))
+      assert.ok(laid, `${d} ${seed}: the toy row did not lay the toy (w3-shelf-under): this roll judges no toy`);
       for (const bed of s.platforms.filter((q) => q.pit === 'hurt')) {
         const onto = towerDescents(s.platforms, T.floorY, T.width).filter((q) => q.y1 === bed.y && q.x >= bed.x && q.x <= bed.x + bed.width && Math.abs(q.end - bed.x) > 2 && Math.abs(q.end - bed.x - bed.width) > 2);
         assert.deepEqual(onto, [], `${d} ${seed}: descents onto the bed x ${bed.x}..${bed.x + bed.width} y ${bed.y}`);
