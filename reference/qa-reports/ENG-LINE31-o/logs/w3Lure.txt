@@ -1,0 +1,53 @@
+TAP version 13
+# Subtest: the toy's ocelot is picked on the stone's floor (R-165.628), its round short of the patch's reach (THE CALL's rule, 12-02); PLANT the old any-floor pick takes a long floor's ocelot off the stone's floor
+ok 1 - the toy's ocelot is picked on the stone's floor (R-165.628), its round short of the patch's reach (THE CALL's rule, 12-02); PLANT the old any-floor pick takes a long floor's ocelot off the stone's floor
+  ---
+  duration_ms: 168.917277
+  type: 'test'
+  ...
+# Subtest: the toy: World 3's own stone and patch rows laid by gen2; the ocelot fears the spore and answers the lure in World 3
+ok 2 - the toy: World 3's own stone and patch rows laid by gen2; the ocelot fears the spore and answers the lure in World 3
+  ---
+  duration_ms: 0.929931
+  type: 'test'
+  ...
+# Subtest: THE CALL's verdict on the toy's real roll (lureLay.ts callFaults, THE CALL's rule, 12-02): fair as laid; the stone moved 700 px off -> named; the luck toy (its round over the patch) -> named a luck clear (planted reds)
+ok 3 - THE CALL's verdict on the toy's real roll (lureLay.ts callFaults, THE CALL's rule, 12-02): fair as laid; the stone moved 700 px off -> named; the luck toy (its round over the patch) -> named a luck clear (planted reds)
+  ---
+  duration_ms: 64.102987
+  type: 'test'
+  ...
+# Subtest: in play: rung, cleared: called onto the patch with no cloud, it looks, and on the cloud (out 0.3 s) it yawns home
+ok 4 - in play: rung, cleared: called onto the patch with no cloud, it looks, and on the cloud (out 0.3 s) it yawns home
+  ---
+  duration_ms: 103.297251
+  type: 'test'
+  ...
+# call: arrived 2.40 s after the ring, taken 4.20 s (cloud 1.00, out 0.30 s), then flee
+# Subtest: planted: the clock gate off -> it is taken the moment it reaches the patch, with no cloud
+ok 5 - planted: the clock gate off -> it is taken the moment it reaches the patch, with no cloud
+  ---
+  duration_ms: 45.086977
+  type: 'test'
+  ...
+# Subtest: planted: the stone silent -> it never comes, and is never taken
+ok 6 - planted: the stone silent -> it never comes, and is never taken
+  ---
+  duration_ms: 63.018759
+  type: 'test'
+  ...
+# Subtest: one ring per call: rung again while its call is out the stone hums and makes no sound; back on its round, it rings again
+ok 7 - one ring per call: rung again while its call is out the stone hums and makes no sound; back on its round, it rings again
+  ---
+  duration_ms: 37.730972
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4072.498081
