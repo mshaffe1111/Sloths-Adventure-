@@ -851,10 +851,30 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
         const vine = vines.some((v) => v.vineType === 'tree_climb' && Math.abs(v.x - tip) <= 44 && anchor.y >= v.topY - 6 && anchor.y <= v.bottomY + 6);
         const near = vine ? tip + (left ? -1 : 1) * (TOWER.hop + 30) : tip;
         const far = left ? Math.max(24, ax - TOWER.catchW / 2) : Math.min(width - 24, ax + TOWER.catchW / 2);
-        const x0 = Math.min(near, far), x1 = Math.max(near, far);
         // (a bough of its own a hop past a vine is 60 px or more; the wood itself run on, from its tip, is any length: by a side of the
         // tower it is that wood run on to where the engine's wall holds him, so no slot is left to fall down)
-        const L = (x1 - x0 >= 60 || (near === tip && x1 > x0)) && (!cover || (x0 <= ax && x1 >= ax)) && !overGap(x0, x1, anchor.y) && takes(x0, x1, anchor.y) ? fair(x0, x1, anchor.y, lv.get(anchor) ?? 0, [anchor]) : -1;
+        const fairAt = (f: number) => {
+          const x0 = Math.min(near, f), x1 = Math.max(near, f);
+          return (x1 - x0 >= 60 || (near === tip && x1 > x0)) && (!cover || (x0 <= ax && x1 >= ax)) && !overGap(x0, x1, anchor.y) && takes(x0, x1, anchor.y) ? fair(x0, x1, anchor.y, lv.get(anchor) ?? 0, [anchor]) : -1;
+        };
+        // (going down, THE MEND'S RE-LAY (`cover`) LAYS NO BRIDGE WITH A BLIND END IT CANNOT CLOSE: its own far end must land in view (a
+        //  step and a run off it, openEnds; an end by a side counts, rule 1 runs it into the wall), there or further along its slide
+        //  (SLIDE.out px past the fall line, up to a catch's width), where the next pass runs it on. Where none lands, no bridge is laid
+        //  off this wood: the next anchor, or a bough of its own whose ends land (rule 4, `landed`). The first lay keeps its bridges (a
+        //  later pass may close a blind end with wood under it, ENG-ROOF (b)); the re-lay is kept only where it leaves fewer misses. runon-n2's bridge under a storey's left end (fall line 768)
+        //  ended at 678; every far end from 588 to 708 drops 320 px onto 547-675 @1651, and the real engine steps him off there under the
+        //  24 px run-on 549-677 @1300 (walledEnd reads it walled; realPlay: he leaves at x 654 and falls), ENG-LINE31-h)
+        const lands = (f: number) => {
+          const x0 = Math.min(near, f), x1 = Math.max(near, f), box = { id: -1, x: x0, y: anchor.y, width: x1 - x0, height: 24, type: 'solid' } as Platform;
+          return !openEnds([...all, box], floorY, most, width).some((o) => o.p === box && o.x >= TOWER.wall + 40 && o.x <= width - TOWER.wall - 40);
+        };
+        const f = far, L = fairAt(far);
+        if (flow === 'down' && cover && L >= 0 && !lands(far)) {
+          const s = left ? -1 : 1, fs: number[] = [];
+          for (let d = 10; d <= TOWER.catchW / 2; d += 10) fs.push(far - s * d, far + s * d);
+          if (!fs.some((g) => g >= 24 && g <= width - 24 && s * (g - ax) >= SLIDE.out && s * (g - ax) <= TOWER.catchW && lands(g))) continue;
+        }
+        const x0 = Math.min(near, f), x1 = Math.max(near, f);
         if (L >= 0 && put(x0, x1, anchor.y, L)) { added++; bridged = true; break; }
       }
       if (bridged) continue;
