@@ -1,0 +1,32 @@
+import '/home/user/Sloths-Adventure-/src/game/headlessDom.ts';
+import { rollByNumber } from '/home/user/Sloths-Adventure-/tools/engine/byNumber.ts';
+rollByNumber('3-1');
+const { generateAllLevels } = await import('/home/user/Sloths-Adventure-/src/game/worldsData.ts');
+const { buildGen2Stage } = await import('/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts');
+const { LISTED } = await import('/home/user/Sloths-Adventure-/src/game/gen2/listed.ts');
+const { W3_DOWN } = await import('/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.ts');
+const { towerDescents, BED_MARGIN } = await import('/home/user/Sloths-Adventure-/src/game/gen2/tower.ts');
+const { offEnd, HANG } = await import('/home/user/Sloths-Adventure-/src/game/gen2/tower.ts') as any;
+const cfg = { ...generateAllLevels().find((c) => c.id === '3-1' && !c.secret)!, unlocked: true };
+const base = LISTED['3-1'].kit();
+const drops = W3_DOWN.find((s) => s.pieces.some((p) => p.key === 'b' && p.place.kind === 'jump'))!;
+const toy = { ...drops, id: 'w3-thorn-toy', maxPerStage: 1, pieces: drops.pieces.map((p) => (p.key === 'b' && p.place.kind === 'jump' ? { ...p, place: { ...p.place, hurt: true, gapPx: [80, 89] as [number, number] } } : p)) };
+for (const [name, kit] of [['as towerBeds built it (kitLib31 + the toy section)', { ...base, manifest: { ...base.manifest, sections: [...base.manifest.sections, toy] } }], ['the kit 3-1 alone (kitLib31)', base]] as const) {
+  let st: any;
+  try { st = buildGen2Stage({ config: cfg, kit: kit as any, seed: 1, difficulty: 'normal' }); } catch (e) { console.log(`BED602 ${name}: BUILD REFUSED: ${(e as Error).message.slice(0, 200)}`); continue; }
+  const T = st.gen2?.tower;
+  console.log(`BED602 ${name}: built; toy laid ${st.gen2.sections.some((q: any) => q.template === 'w3-thorn-toy')}; hurt beds ${st.platforms.filter((p: any) => p.pit === 'hurt').map((h: any) => `${h.x}..${h.x + h.width}@${h.y}`).join(' ')}; tower width ${T?.width} floorY ${T?.floorY}`);
+  const h = st.platforms.find((p: any) => p.pit === 'hurt' && Math.abs(p.x - 602) < 3);
+  if (!h) { console.log(`BED602 ${name}: no bed at x 602`); continue; }
+  const lips = st.platforms.filter((q: any) => q !== h && q.type === 'solid' && q.y < h.y - 30 && (Math.abs(q.x + q.width - h.x) < 3 || Math.abs(q.x - (h.x + h.width)) < 3));
+  for (const q of lips) {
+    const side = Math.abs(q.x + q.width - h.x) < 3 ? 1 : -1, end = side > 0 ? q.x + q.width : q.x;
+    const f = typeof offEnd === 'function' ? offEnd(end, side, T.width, HANG.fall) : 'n/a';
+    const under = st.platforms.filter((p: any) => p.type !== 'fragile' && typeof f === 'number' && f >= p.x && f <= p.x + p.width && p.y > q.y + 1).sort((a: any, b: any) => a.y - b.y)[0];
+    console.log(`BED602 lip ${q.x}..${q.x + q.width}@${q.y} (${q.pit ?? 'solid'}${q.main === false ? ', not main' : ''}): off its ${side > 0 ? 'right' : 'left'} end ${end}, fall line x ${typeof f === 'number' ? Math.round(f) : f}; first under it: ${under ? `${under.x}..${under.x + under.width}@${under.y}${under.pit ? ' pit ' + under.pit : ''}` : 'nothing'}; bed ${h.x}..${h.x + h.width}@${h.y} (margin ${BED_MARGIN})`);
+  }
+  const ds = towerDescents(st.platforms, T.floorY, T.width).filter((d: any) => d.x >= h.x - 60 && d.x <= h.x + h.width + 60);
+  console.log(`BED602 descents near the bed: ${JSON.stringify(ds)}`);
+  const vs = (st.gen2?.verdicts ?? st.verdicts ?? []).filter?.((v: any) => /hurt/.test(v.name ?? '')) ?? 'n/a';
+  console.log(`BED602 hurt verdicts on the stage: ${JSON.stringify(vs).slice(0, 300)}`);
+}

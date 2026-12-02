@@ -1,0 +1,12 @@
+probe: logs/bed602-probe.mts.txt on 3c2afb81e (kit 3-1 by number, normal, seed 1)
+BED602 as towerBeds built it (kitLib31 + the toy section): built; toy laid false; hurt beds 602..694@2858 902..998@2864 404..497@6512; tower width 1280 floorY 11181
+BED602 lip 412..604@2343 (solid): off its right end 604, fall line x 628; first under it: 604..687@2413; bed 602..694@2858 (margin 22)
+BED602 lip 366..602@2694 (solid): off its right end 602, fall line x 626; first under it: 602..694@2858 pit hurt; bed 602..694@2858 (margin 22)
+BED602 lip 694..902@2694 (solid): off its left end 694, fall line x 670; first under it: 602..694@2858 pit hurt; bed 602..694@2858 (margin 22)
+BED602 hurt verdicts on the stage: "n/a"
+BED602 the kit 3-1 alone (kitLib31): built; toy laid false; hurt beds 602..694@2858 902..998@2864 404..497@6512; tower width 1280 floorY 11181
+BED602 lip 412..604@2343 (solid): off its right end 604, fall line x 628; first under it: 604..687@2413; bed 602..694@2858 (margin 22)
+BED602 lip 366..602@2694 (solid): off its right end 602, fall line x 626; first under it: 602..694@2858 pit hurt; bed 602..694@2858 (margin 22)
+BED602 lip 694..902@2694 (solid): off its left end 694, fall line x 670; first under it: 602..694@2858 pit hurt; bed 602..694@2858 (margin 22)
+BED602 hurt verdicts on the stage: "n/a"
+EXIT 0
