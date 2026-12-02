@@ -1,7 +1,10 @@
 # ENG-LINE31-l REPORT (t-eng-line31-l): R-165.670 part 2 — no catch end's fall line lands in a hurt bed
 
-EXACT NEXT STEP (STAMP_HERE; the successor, read this first):
-0. origin/t-eng-line31-l = 0fd8ac12d (the rule, green) + this report, on 183657c55 (origin/t-eng-line31-j). LOCK: see "The lock" below.
+EXACT NEXT STEP (Wed Dec 2 1:44 PM ET; AT THE BOX LINE; the successor, read this first):
+0. origin/t-eng-line31-l = 0fd8ac12d (the rule, green) + this report, on 183657c55 (origin/t-eng-line31-j). LOCK: 'lock (fix vs base):
+   102/102 stages unchanged' (control 60/102). The five seeds: the hurt-floor error GONE on all. 3-1 listed (cut at 82 of 200 builds):
+   39 moved clean, 7 REFUSED on 6 seeds (15% of the seeds read would leave the list). WAIT FOR THE LEAD'S WORD on the remedy order
+   (asked mid-box: prefer the slide; trim only when the trimmed end's run-off is still caught) BEFORE the kit lane takes this; then:
 1. SEED 48 EASY IS NEWLY REFUSED (by name, the guarantee's): 'tower: unmendable miss: a blind running walk-off off the piece at x
    890-1138, y 2756: 508 px'. Before this fix it BUILT, with the heart ('the hurt floor at x 592..684 lies under the descent at x 678').
    The mends on seed 48 (BEDLOG, logs/seed48-mends.txt), the same two in the Normal build and in the Easy rebuild of Normal's plan:
@@ -63,10 +66,28 @@ logs/five-kit-d9109fb91.jsonl and logs/five-kitfix.jsonl. The 'hurt floor ... un
   walk-off off the piece at x 902-1082, y 2551: 307 px'): the kit lane's, not this.
 
 ## The lock
-LOCK_HERE
+LOCK (Wed Dec 2 1:44 PM ET): 'lock (fix vs base): 102/102 stages unchanged' (logs/lock-fix-vs-base-183657c55.txt): 3264 builds (102
+stages x 16 layouts x both settings), each tree's `lockall.ts --layouts 16 --out`, base from a worktree at 183657c55 (= 415faf631's src),
+fix from a worktree at 0fd8ac12d, compared part by part (ENG-LINE31-j/probe/lockdiff.mjs). CONTROL: the same diff of the fix lock against
+an older main lock (reference/qa-reports/FIX-SOIL/lock-main-cdffdc627.json) reads 'lock (fix vs base): 60/102 stages unchanged'
+(logs/lock-control.txt), so the diff sees a move. NO SHIPPED STAGE MOVES: no shipped tower lays a catch end within 22 px of a hurt bed.
+No seed list on this line moved (no --check owed).
 
 ## 3-1's listed seeds
-LISTED_HERE
+The list is the kit lane's (origin/t-kit-w3a d9109fb91, src/game/gen2/proven/seeds-3-1.ts, 100 seeds; logs/seeds-3-1.txt). Kit as is
+(ENG-LINE31-j's logs/listed-3-1-kit-d9109fb91.jsonl, 96 builds, seeds through 164) vs kit + 1e7c13fae..0fd8ac12d (this line's part 1 AND
+part 2), each build hashed by stageParts (what the lock hashes); probe/listedcmp.mjs, logs/listed-3-1-compare.txt, raw
+logs/listed-3-1-kitfix.jsonl. CUT AT THE LINE:
+'3-1 listed: compared 82 of 200 builds (41 of 100 seeds); moved 39 builds (all clean); refused 7 builds on 6 seeds: 31 easy, 32 easy,
+86 easy, 107 easy, 108 easy, 119 normal, 119 easy' (kit as is: 0 errors, 0 refusals on the same 82 builds).
+So far 6 of 41 listed seeds (15%) would LEAVE the list (refused by name, never shipped; the Normal builds of 31/32/86/107/108 carry
+the 'on Easy' error, so the seed is not clean on both settings). Every refusal is a BLIND RUNNING WALK-OFF the guarantee names (31 922-1102
+@2558 481 px; 86 895-1137 @2690 516 px; 107 895-1137 @2672 514 px; 108 894-1134 @2781 517 px; 119 Normal 684-838 @5716 466 px), one
+through mendBedEnds' own check (32: 'catch end over a hurt bed: its mend leaves a blind running walk-off off 596-754 @6169: 325 px').
+THE SHAPE (seed 48's log, step 1): the remedy picks the NEARER bank, which is a TRIM as often as a slide; a trim pulls the end back and
+leaves an edge whose RUNNING walk-off (openEnds' run, 90-200 px past the end) nobody catches. Raised to the lead mid-box (the remedy
+order is the ruling's): prefer the slide, trim only when the trimmed end's run-off is still caught, or re-lay after a trim. The
+moved-and-clean builds and the refusals both mean the kit lane's list is re-proved after this lands (the lead said the kit lane does it).
 
 ## Polish check
 No screen, art or drawing changed: a lay rule on where a catch bough's end stops, and tests. Nothing reaches Matt's link from this
@@ -74,8 +95,9 @@ branch. On the kit lane the slid/trimmed ends change where boughs stop by 15-30 
 (the kit lane's list must be re-proved before any of it is played). Named plainly: no still owed or taken.
 
 ## Learned
-- A margin rule fires far more often than the defect it was written for: 6 of the first 9 listed builds moved (none named before). Run
-  the listed seeds BEFORE the lock when the change is a lay rule on a lane's own world: the count is the cost the lead weighs.
+- A margin rule fires far more often than the defect it was written for: 39 of 82 listed builds moved and 7 were refused (none named
+  before; the five named seeds were the visible tip). Run the listed seeds BEFORE the lock when the change is a lay rule on a lane's own
+  world: the count is the cost the lead weighs, and it came in time to raise mid-box.
 - Mends in one towerCatches call change the platforms a later call sees: a remedy proven on its own lay can open a miss in another
   (seed 48 Easy). Log every mend by name (BEDLOG) from the first run, not after.
 - The predecessor's 'start the base lock in the first minute' paid again: the base was done before the fix was green.
