@@ -190,3 +190,10 @@ a row the kit had removed (box al moved 3-1 to rollByNumber), so darkBots, tower
 cannot see a row lookup. Before any merge ruling: list what each side REMOVED (`git diff --diff-filter=D` and the deleted exports, rows and
 registry keys in `git diff <base>..<side>`), then `git grep` the trial-merged tree (`git merge-tree --write-tree`) for every call into
 them. A hit is ruled with the conflicts, in the same message.
+
+## An expected count names its base file, and that file is pushed (12-02, ENG-CAM31-a; the lead's brief)
+A brief said 'lockall --check (same set as c8a6ee28d's 89/102)'; the 89/102 came from a lock saved from main d64312fb2 in a proof lane's container
+and never pushed, so the member checked an old release lock (0.9.6: 42/102) and proved nothing. Every expected lock, list or suite count in a
+brief names the FILE or HASH it was taken against, by path on a pushed branch. A lane that saves a base file to compare against pushes it with
+its report. A change meant to move NO layout (a camera, a renderer, a HUD) is proven directly: `lockall.ts --layouts 16 --out` on its own base
+and on the fix, then `cmp` the two files: identical, or every differing stage named.
