@@ -1,0 +1,13 @@
+3-1 layout 1 (roll 4) normal up start: the start, unpinned; sky asleep (wake not asked); page errors 0 -> 31-dd6455a52-dev-up-start.jpg
+3-1 layout 1 (roll 4) normal up trunk0: first trunk top (highest, the route order down) 1236 1772-2119 on piece 1210-1280 of 9, pinned 1298,1772; sky asleep (wake not asked); page errors 0 -> 31-dd6455a52-dev-up-trunk0.jpg
+3-1 layout 1 (roll 4) normal up thorn: hurt bed 403-499 y 6483 (moss_stone), lip 223-403 y 6329 of 3 beds, pinned 373,6329; sky asleep (wake not asked); page errors 0 -> 31-dd6455a52-dev-up-thorn.jpg
+3-1 layout 1 (roll 4) normal up skybefore: before the sky lip 315-485 y 10118, 140 px short, pinned 175,10118; sky asleep (wake not asked); page errors 0 -> 31-dd6455a52-dev-up-skybefore.jpg
+3-1 layout 1 (roll 4) normal up skyafter: sky lip 315-485 y 10118, pinned 400,10118; sky woken (wake woke); page errors 0 -> 31-dd6455a52-dev-up-skyafter.jpg
+3-1 layout 1 (roll 4) normal up exit: exit totem 1225,11194, pinned 1085,11194; sky asleep (wake not asked); page errors 0 -> 31-dd6455a52-dev-up-exit.jpg
+3-1 layout 1 (roll 4) normal side start: the start, unpinned; sky asleep (wake not asked); page errors 0 -> 31-dd6455a52-dev-side-start.jpg
+3-1 layout 1 (roll 4) normal side trunk0: first trunk top (highest, the route order down) 1236 1772-2119 on piece 1210-1280 of 9, pinned 1298,1772; sky asleep (wake not asked); page errors 0 -> 31-dd6455a52-dev-side-trunk0.jpg
+3-1 layout 1 (roll 4) normal side thorn: hurt bed 403-499 y 6483 (moss_stone), lip 223-403 y 6329 of 3 beds, pinned 373,6329; sky asleep (wake not asked); page errors 0 -> 31-dd6455a52-dev-side-thorn.jpg
+3-1 layout 1 (roll 4) normal side skybefore: before the sky lip 315-485 y 10118, 140 px short, pinned 175,10118; sky asleep (wake not asked); page errors 0 -> 31-dd6455a52-dev-side-skybefore.jpg
+3-1 layout 1 (roll 4) normal side skyafter: sky lip 315-485 y 10118, pinned 400,10118; sky woken (wake woke); page errors 0 -> 31-dd6455a52-dev-side-skyafter.jpg
+3-1 layout 1 (roll 4) normal side exit: exit totem 1225,11194, pinned 1085,11194; sky asleep (wake not asked); page errors 0 -> 31-dd6455a52-dev-side-exit.jpg
+DONE

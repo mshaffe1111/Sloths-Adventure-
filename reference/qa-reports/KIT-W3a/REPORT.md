@@ -1,5 +1,49 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box an, its second window, KIT-W3a-an; written 4:39 PM Wed 12-02 ET by `date`; branch t-kit-w3a)
+HEAD: the last '@parent' message's hash. THE NEW LIST is dd6455a52 (version d9430556, 100 seeds, stand-in list index 1 = seed 4).
+LEFT (in this order):
+ 1. `seedlist 3-1 --check` on dd6455a52: RUNNING when this was written (boxan/list/check-new.txt once it lands); its counts line goes to
+    '@parent' the moment it lands. Expected PASS on 100, finish probe refusing 0, climb-down 100 of 100 both settings, nothing thrown.
+ 2. A RED for the lead: w3.test.ts:193 'head room on the way down' (24 listed rolls, both settings) FAILS on list index 1 = seed 4 = THE
+    STAND-IN, Normal: 'x 589-897, y 2407 lies 17 px under x 597-682, y 2390' ('# tests 13 # pass 12 # fail 1', boxan/list/w3.tap.txt).
+    On screen (boxan/stills/31-dd6455a52-dev-side-headroom.jpg, -up-headroom.jpg): a short stone slab stacked 17 px proud on the left end
+    of a long shelf: a double ledge, rough. The list search has no head-room filter (it is a w3.test rule only), so it was listed. The
+    test stops at the first breach: other listed rolls are NOT known clean. NOT the kit's to fix by hand (never hand-edit a list): the
+    lead rules: (a) the head-room rule joins the list search's filters (listRules / the tower), list rebuilt; or (b) the engine stops
+    laying the stacked slab. The bar does not move (law 22).
+ 3. The other readers, each alone, on dd6455a52: w3Dark31 2/2, w3Descent31 1/1, w3Row31 6/6, w3ShaftDrops31 2/2, worldVerdicts 3/3,
+    standIn31 2/2, tsc EXIT 0 (counts match box am's).
+WHAT THIS WINDOW DID:
+ - THE LIST: 4 workers on bbc1c4c12: 100 kept of 264 tried (74/61/61/68; finish probe refused 29+21+21+25 = 96), 1348-1497 s each;
+   UNION 100 distinct, max seed 296; 4 merge parts (--in-order): 25 of 25 kept each, finish probe refused 0, climb-down 25/25 both
+   settings, 551-597 s; '--combine': 'combined 100 of 100 ordered seeds (16315 bytes); left out: 0'. Version d5efbf02 -> d9430556.
+   OLD -> NEW: 80 of the old 100 stayed; gone 20: 17 tried and refused on the new line (30,119,146,172,214,245,246,248,249,250,253,257,
+   258,266,275,277,293), 3 never tried (300,316,320: past the search's end at 296). New 20: 1,14,50,56,73,87,93,102,112,122,129,133,
+   138,142,177,182,200,219,220,240. Logs: boxan/list/.
+ - STAND-IN: pickStandIn.mts: 'list index 1, seed 4 (its own roll), 1381 bytes of plan'. Index 0 (seed 1) is a reroll, so the rule
+   (the first listed seed whose plan is its own first roll) skips it; the brief expected index 0: the tool's rule decides.
+ - PROOF STILLS on dd6455a52, upright 390x844 and sideways 844x390, DPR 2, fresh load each: 'start' from the SHIPPING build
+   (BASE_PATH=/Sloths-Adventure-/ npx vite build, layout 0; boxan/shipStart.mjs, page errors 0); the six spots from the DEVELOPMENT build
+   of the same commit (NODE_ENV=development, for the page hook; boxan/shots31.mjs): 12 of 12, every one 'roll 4', page errors 0
+   (boxan/stills/log.txt). Plus the head-room spot, both orientations.
+POLISH CHECK (each still in boxan/stills/, named 31-dd6455a52-<ship|dev>-<up|side>-<spot>.jpg):
+ - ship-up/side-start: reads: Pokey on the lit ground, three petals lead right to the trunk going down.
+ - dev-up/side-trunk0: the first climb-down's trunk top (topA) lit, Pokey beside it on the shelf.
+ - dev-up/side-thorn: the brambles in the hollow read clearly as danger from the lip above.
+ - dev-up/side-skybefore and skyafter: the wake's sparkles fill the screen; Pokey cheers. ROUGH (upright only): the lives badge ('x3')
+   and the first heart wash out under a petal's glow and the stump art at the top left: on a phone it does NOT read. Sideways is clean.
+   Named, not fixed (the lead's call: a HUD / draw-order item). Also upright: Pokey sits at the screen's left edge on the sky lip
+   (R-165.669's camera clamp, engine's, already open).
+ - dev-up/side-exit: the door with 'Touch the door!' reads.
+ - dev-up/side-headroom: ROUGH: the stacked slab (item 2).
+LESSONS APPLIED: D173 (stills from fresh built loads; the dev build named as such), D167 (w3.test's red read to its line, not
+ assumed a test pin), law 22 (no list hand-edit, no test loosened).
+LEARNED: (1) A list's --check proves only the list's own filters: run the stage's list readers (w3.test's head room) BEFORE the list goes
+ to the link: here it caught the stand-in itself. (2) The search kept 34-41% (box al's 32%): the landed line did not cut 3-1's yield.
+PROPOSED RULE (level.md, the lead's call): "every rule a listed stage's tests hold every listed roll to (head room) is a filter of its
+ list search, so the search cannot list a roll its own tests refuse."
+
 ## EXACT NEXT STEP (box an, KIT-W3a-an; written 4:01 PM Wed 12-02 ET by `date`; branch t-kit-w3a)
 HEAD: the last '@parent' message's hash. The game on t-kit-w3a is the MERGE 3c2afb81e (d9109fb91 + the landed line c8a6ee28d, --no-ff);
 every later box-an commit is logs, a probe and a still tool. THE LIST IN THE TREE IS STILL 870d23dcd's AND IT DOES NOT PASS on this game.

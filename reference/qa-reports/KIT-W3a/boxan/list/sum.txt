@@ -1,0 +1,8 @@
+FILES: src/game/gen2/worlds/w3.test.ts src/game/gen2/worlds/w3Dark31.test.ts src/game/gen2/worlds/w3Descent31.test.ts src/game/gen2/worlds/w3Row31.test.ts src/game/gen2/worlds/w3ShaftDrops31.test.ts src/game/gen2/worldVerdicts.test.ts
+w3 EXIT 1 # tests 13 # pass 12 # fail 1 
+w3Dark31 EXIT 0 # tests 2 # pass 2 # fail 0 
+w3Descent31 EXIT 0 # tests 1 # pass 1 # fail 0 
+w3Row31 EXIT 0 # tests 6 # pass 6 # fail 0 
+w3ShaftDrops31 EXIT 0 # tests 2 # pass 2 # fail 0 
+worldVerdicts EXIT 0 # tests 3 # pass 3 # fail 0 
+DONE
