@@ -189,6 +189,8 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   if (w >= 8 && cfg.objectiveType !== 'boss_lair') out.push('faces810');
   // (World 8's fungus steps and knot perches: 8-2's and 8-5's steps, 8-3's perches)
   if (w === 8 && isGen2Stage(cfg) && ['8-2', '8-3', '8-5'].includes(cfg.id)) out.push('w8-fungus');
+  // (World 3's built stages: its glowing caps over the shelf hops and the climb-down trunk tops of a down tower, w3CapsArt.ts)
+  if (w === 3 && built) out.push('w3-caps');
   // (World 8's generated stages: their set dressing, w8DecorArt.ts)
   if (w === 8 && isGen2Stage(cfg)) out.push('w8-decor');
   if (built && W4_FALL_STAGES.has(cfg.id)) out.push('w4-falls');

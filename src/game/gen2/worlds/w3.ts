@@ -830,6 +830,13 @@ const w3ThreeRoots31: SectionTemplate = {
   sockets: [...darkEnds('top', 'foot', 'glow'), { id: 'petal', role: 'pickup', on: 'm1', t: 0.6, dn: 34 }, { id: 'petal2', role: 'pickup', on: 'm2', t: 0.6, dn: 34 }, { id: 'petals', role: 'pickup', on: 'foot', t: 0.6, dn: 34, count: 2, span: 90 }, { id: 'flag', role: 'flag', on: 'foot', t: 0.8 }],
   mirrorable: false,
 };
+/**
+ * 3-1's shelf hops as World 3's glowing grotto caps (KIT-W3a-ak 12-02; ART-W3CAP's capS, capM, capW, CATALOG-MASTER w3-cap#*: "STANDS IN
+ * FOR w3-shelf-hops a, b, c, d"): the same brick, same id and geometry, each shelf of style 'fungus_shelf', which World 3's renderer draws
+ * as the cap nearest its width with its stalk grown down to whatever is under it (w3CapsArt.ts). In kitLib31's list only, so no other
+ * stage's look moves (3-2's and 3-3's pools keep the shared brick)
+ */
+const w3ShelfHops31: SectionTemplate = { ...w3ShelfHops, pieces: w3ShelfHops.pieces.map((q) => ({ ...q, style: 'fungus_shelf' as const })) };
 export function kitLib31(): WorldKit {
   const k = w3World(), M = k.manifest;
   // (chunkSeconds: each working node holds a COUNT of sections, not a share of the clock (pipeline.ts rolledGraph's chunk count, :738-749;
@@ -845,7 +852,7 @@ export function kitLib31(): WorldKit {
   //  the goal in 3-1's pool (a 3-1 copy of it with no 'start', the same id, so R and E lay it as before) and serves every other stage
   //  whole; the lead's ruling 11-29 on box aa, R-165.623)
   // (and 3-1's two roots bricks, introduce then develop: its windowed copies, same ids, above w3RootDown31; box af)
-  const sections = M.sections.flatMap((t) => (t === w3StillDark ? [w3StillDark31] : t === w3Ledge ? [w3Arrive31, w3Ledge31] : t === w3RootDown ? [w3RootDown31] : t === w3TwoRoots ? [w3TwoRoots31, w3ThreeRoots31] : [t]));
+  const sections = M.sections.flatMap((t) => (t === w3StillDark ? [w3StillDark31] : t === w3Ledge ? [w3Arrive31, w3Ledge31] : t === w3RootDown ? [w3RootDown31] : t === w3TwoRoots ? [w3TwoRoots31, w3ThreeRoots31] : t === w3ShelfHops ? [w3ShelfHops31] : [t]));
   // (and the glowworm SKY's lip prop: every 3-1 signature brick names its lip, skyLip; listed in THIS kit alone, so no other kit's roll moves)
   return { ...k, manifest: { ...M, props: [...M.props, ...DARK_SKY_PROPS], sections: [...sections, ...W3_31_GROUND, ...W3_31_PUFF, ...W3_31_SIG_CURTAIN, ...W3_31_SIG_POOL, ...W3_31_SIG_FUNGUS, ...W3_31_SIG_ROOTS, ...W3_31_SIG_SPRAY, ...W3_31_SIG_LIP, ...W3_31_SIG_LEDGE], graphs: { chunkSeconds: 60, list: [{ id: 'w3-31-arc', archetype: 'sprint', code: ARC_31 }], briefs: { [STAGE_31]: BRIEF_31 } } } };
 }
