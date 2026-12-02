@@ -1,10 +1,17 @@
 # PROOF31-a REPORT (t-proof31-a): the CI suite, shards 1 and 2 of 3, on the FROZEN landing tip 5245d8535
 
-EXACT NEXT STEP (Wed Dec 2 2:23 PM ET): both runs are in ONE background driver, one after the other, each alone: driver PID 702
-(scratchpad runs.sh), shard 1 = npm exec PID 711 -> log reference/qa-reports/PROOF31-a/logs/shard1.log (started 2:21 PM ET);
-shard 2 starts when shard 1 exits -> reference/qa-reports/PROOF31-a/logs/shard2.log. Each log ends 'EXIT n'. Wait for each to
-exit (no new work), then read its '# tests/# pass/# fail/# todo' lines and 'not ok' reds, check against the expected counts below,
-push the log and message '@parent'. Kill by PID only.
+EXACT NEXT STEP (Wed Dec 2 2:50 PM ET, at the box line): shard 1 is DONE (below). Shard 2 is running alone: driver PID 702,
+npm exec PID 6047, log reference/qa-reports/PROOF31-a/logs/shard2.log (gitignored *.log; copy to shard2.txt to push). Wait for its
+'EXIT n' (no new work), check its counts and reds against the expectations below, push shard2.txt, message '@parent', write the totals
+section. Kill by PID only.
+
+## Totals
+- shard 1/3 (holds gen2/rootBots.test.ts): '# tests 1572 # pass 1571 # fail 0 # cancelled 0 # todo 1', EXIT 0, 2:21-2:49 PM ET.
+  todo = w1Arc19.test.ts:191 (R-165.312). Zero reds. GONE vs the freeze: rootBots :78 :83 (chain m); towerMend :69 :105 and
+  w3Thorns :57 :123 (were in freeze shard 2, rotated into shard 1; chain n). Freeze shard 1 was 1579: -7, not comparable one-to-one
+  (the rotation below). Log: logs/shard1.txt.
+- shard 2/3: running. Expected reds: lureBots.test.ts :104 :118 :171 (ENG-LINE31-o) and hurtFloor.test.ts:334 #16 (pipeline.ts:3124
+  comment, chain n; ENG-LAND31-a; the lead's message); todo w4RealReach:26.
 
 ## Set-up
 - Tip: 5245d8535 (git rev-parse HEAD at the head of each log). Deps: npm install --no-audit --no-fund --legacy-peer-deps;
