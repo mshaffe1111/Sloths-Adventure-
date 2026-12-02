@@ -1,1 +1,5 @@
 PROOF31-d seedlist 2-6 --check; HEAD 65b5201ebe386cb00c44cc36ae6c37dba77273c2; tree under test 5245d8535; start Wed Dec  2 15:16:48 EST 2026
+seedlist 2-6: the verdicts refuse 0 of 100 listed seeds
+seedlist 2-6: PASS (100 seeds, each clean on both settings)
+end Wed Dec  2 15:17:24 EST 2026
+EXIT 0
