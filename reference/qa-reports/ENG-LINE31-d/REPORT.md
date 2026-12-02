@@ -1,4 +1,4 @@
-# ENG-LINE31-d REPORT (t-eng-line31-d, on origin/t-eng-line31-c 1055e6138): darkBots #18 re-pinned by a hand-built toy; #22 traced; rootBots started. Stamped Wed Dec 2 11:52 AM ET (`TZ=America/New_York date`)
+# ENG-LINE31-d REPORT (t-eng-line31-d, on origin/t-eng-line31-c 1055e6138): darkBots #18 re-pinned by a hand-built toy; #22 traced; rootBots run (merge-born, e16, untraced). Stamped Wed Dec 2 11:50 AM ET (`TZ=America/New_York date`)
 
 EXACT NEXT STEP (at the box line; test files and probes only, nothing in src/ outside the test):
 1. DONE: #18 (darkBots.test.ts, the pair now at "landed ahead on the way's own floor: on the toy way down" GREEN and "followed by the
@@ -20,9 +20,15 @@ EXACT NEXT STEP (at the box line; test files and probes only, nothing in src/ ou
    with one end walled (tower.ts walledEnd: a piece beside that end, within a body's gap, over its top), then assert the route
    leaves by the open end; if no roll has it, hand-build it (aheadToy's way). Its partner :588 (the kid, 'no rescue at the walled
    catch', y 8311-8658) passes but no longer tests a walled catch either: re-pin it with the same shape.
-4. NOT DONE: rootBots.test.ts :78/:83 (the lead's second NOT A STOP). Running alone on worktrees of 4b12008e8 and 0cf2f2622 (scratchpad
-   wt-4b12008e8, wt-0cf2f2622; logs/rootBots-4b12008e8.txt, logs/rootBots-0cf2f2622.txt). NO verdict yet. Red on both = the W3
-   line's own pre-merge red (trace whose); green on 0cf2f2622 = a pin the merge moved (re-pin by shape).
+4. NOT DONE (run, not traced): rootBots.test.ts (identical on 4b12008e8 and this head; this head's src = 4b12008e8's). Alone:
+   on 0cf2f2622 '# tests 3 # pass 3 # fail 0'; on 4b12008e8 '# tests 3 # pass 1 # fail 2' (logs/rootBots-{0cf2f2622,4b12008e8}.txt).
+   So it is NOT the W3 line's pre-merge red: the merge brought it. BOTH reds are ONE roll, Easy 16 ('e16'):
+   - :78 'e16 took true crossed true seen 116 hits 0' (the adult, unrushed, is seen 116 frames on that root);
+   - :83 'lit off, the rushed creep is unseen' fails with ['e16']: lit OFF he is STILL seen on e16.
+   Seen with the light off means the seeing on e16 is not the light, so do NOT re-pin before a trace: it may be a pin that moved
+   (main's change laid e16's root/ocelot differently) or a real defect (the ocelot sees him another way). NEXT: play e16 with
+   noLit on the head and on 0cf2f2622, print each frame he is seen (who sees, his x, the ocelot's x, lit), and diff the root and
+   ocelot pieces of e16 between the two revs; a pin moved -> re-pin by shape (D151); a real defect -> STOP and message '@parent'.
 
 ## The toy (#18; darkBots.test.ts, aheadToy)
 Roll 26's shape, built on the draft's own engine in the first frame after 0.5 s (wokeToy's way), the middle on Normal roll 1, cap 30:
