@@ -495,7 +495,9 @@ export function towerCatches(flow: 'up' | 'down', platforms: readonly Platform[]
   const beds = bedColumns(platforms, gaps);
   if (beds.length) keepOut = [...keepOut, ...beds];
   const first = layCatches(false, flow, platforms, vines, floorY, width, gaps, level, sealed, keepOut, turns);
-  if (flow !== 'down') return first;
+  // (and no catch END drops him into a hurt bed: its fall line lands on a bank, BED_MARGIN clear, or the roll is refused by name,
+  //  R-165.670 part 2 (mendBedEnds); a lay with no such end is returned as it is)
+  if (flow !== 'down') return mendBedEnds(platforms, first, gaps, width, keepOut);
   // (going down, a lay that leaves a blind drop is laid once more with every bridge reaching under the fall line it is laid for; a lay
   //  with none left is never touched. Next to a vine's top a bridge starts a hop past the vine (rule 2), and where the end's fall line
   //  lies in that hop the bridge caught nothing: the drafted 3-1's storey hole x 554-654 at y 7377, under a bounce brick's cap shelf
@@ -503,7 +505,16 @@ export function towerCatches(flow: 'up' | 'down', platforms: readonly Platform[]
   //  (Easy 2; Easy 4 the same, 477 px), ENG-CATCH-b. Kept only if it leaves fewer misses of the down tower's invariant, ENG-CATCH-c)
   const left = (cs: readonly Catch[]) => downInvariant([...withoutMerged(platforms, cs), ...cs.map((c, k) => ({ id: -1 - k, x: c.x, y: c.y, width: c.w, height: 24, type: 'solid' }) as Platform)], vines, turns, floorY, width);
   const before = left(first);
-  if (!before.length) return first;
+  const ended = (lay: Catch[]) => {
+    const ends = mendBedEnds(platforms, lay, gaps, width, keepOut);
+    // (a mended end keeps the guarantee: a slide or trim that opens a miss refuses the roll by name)
+    if (ends.some((c, k) => c !== lay[k])) {
+      const now = left(ends);
+      if (now.length) throw new TowerRefusal(`catch end over a hurt bed: its mend leaves ${now[0].line}`);
+    }
+    return ends;
+  };
+  if (!before.length) return ended(first);
   const again = layCatches(true, flow, platforms, vines, floorY, width, gaps, level, sealed, keepOut, turns);
   const after = left(again);
   const better = after.length < before.length;
@@ -513,7 +524,7 @@ export function towerCatches(flow: 'up' | 'down', platforms: readonly Platform[]
   // buildRolledOn). On the narrowed kit de6feebff, a catch against the wall whose far end saw nothing under it was returned and the
   // stage verdict named it after the build (Easy 11, 19; Normal 33): the mend's fourth shape-by-shape box, ENG-CATCH-e
   if (misses.length) throw new TowerRefusal(misses[0].line);
-  return lay;
+  return ended(lay);
 }
 
 /** a hurt bed's column (R-165.670, the lead's ruling (ii), 12-02): the bed's x, from the higher lip of the gap it lies under down to the
@@ -529,6 +540,89 @@ export function bedColumns(platforms: readonly Platform[], gaps: ReadonlyArray<{
     if (top !== undefined) out.push({ x0: h.x, x1: h.x + h.width, y0: top, y1: h.y });
   }
   return out;
+}
+
+/** how far past a hurt bed's edge, onto the bank beside it, a catch end's fall line must land: half his body (R-165.670 part 2) */
+export const BED_MARGIN = BODY_W / 2;
+
+/** the hurt bed a catch's end at `side` drops him into (its fall line in the bed, or on the bank within BED_MARGIN of its edge, with nothing
+ *  between him and the lips), else undefined. `built`: the stage's pieces with the lay's catches in it (`self`, this catch's piece) */
+function bedUnder(built: readonly Platform[], self: Platform, side: -1 | 1, gaps: ReadonlyArray<{ x0: number; x1: number; y: number }>, width: number): { h: Platform; f: number } | undefined {
+  const end = side < 0 ? self.x : self.x + self.width;
+  const f = offEnd(end, side, width, HANG.fall);
+  if (f === null) return undefined;
+  // (a neighbour at its height he walks onto: no fall there, towerDescents)
+  if (built.some((q) => q !== self && q.type !== 'fragile' && f >= q.x && f <= q.x + q.width && q.y <= self.y + 1 && q.y + q.height > self.y)) return undefined;
+  const land = catchUnder(built, f, self.y, 100000);
+  for (const h of built) {
+    if (h.pit !== 'hurt' || h.y <= self.y + 1 || f <= h.x - BED_MARGIN || f >= h.x + h.width + BED_MARGIN) continue;
+    let top = h.y;
+    for (const g of gaps) if (g.x0 <= h.x + 2 && g.x1 >= h.x + h.width - 2 && g.y < h.y && g.y > self.y && (top === h.y || g.y > top)) top = g.y;
+    // (wood between his fall and the lips catches him first: no bed under this end)
+    if (land === undefined || land >= top - 1) return { h, f };
+  }
+  return undefined;
+}
+
+/** the pieces of a lay as the built stage holds them: the stage's own (less those merged into a catch) and each catch as a bough */
+const asBuilt = (platforms: readonly Platform[], cs: readonly Catch[]) => {
+  const mine = cs.map((c, k) => ({ id: -1 - k, x: c.x, y: c.y, width: c.w, height: 24, type: 'solid' }) as Platform);
+  return { mine, built: [...withoutMerged(platforms, cs), ...mine] };
+};
+
+/** every catch end of a lay whose fall line lands in a hurt bed (or within BED_MARGIN of it on its bank): R-165.670 part 2, the RULE */
+export function bedEndMisses(platforms: readonly Platform[], cs: readonly Catch[], gaps: ReadonlyArray<{ x0: number; x1: number; y: number }>, width: number): Array<{ k: number; side: -1 | 1; line: string }> {
+  const { mine, built } = asBuilt(platforms, cs);
+  const out: Array<{ k: number; side: -1 | 1; line: string }> = [];
+  mine.forEach((self, k) => {
+    for (const side of [-1, 1] as const) {
+      const u = bedUnder(built, self, side, gaps, width);
+      if (u) out.push({ k, side, line: `the catch ${Math.round(self.x)}-${Math.round(self.x + self.width)} @${Math.round(self.y)}: its ${side < 0 ? 'left' : 'right'} end's fall line at x ${Math.round(u.f)} off y ${Math.round(self.y)} lands in the hurt bed at x ${u.h.x}..${u.h.x + u.h.width} @${u.h.y} (or within ${BED_MARGIN} px of it)` });
+    }
+  });
+  return out;
+}
+
+/**
+ * R-165.670 part 2 (the lead's ruling 12-02: (b) the RULE, (a) the first remedy): no catch end's fall line lands in a hurt bed, with
+ * BED_MARGIN past the bank's edge. A laid end that breaks it is slid (carried on) or trimmed back so its fall line lands on the NEAR bank
+ * (the bed edge nearer the line first, then the other), its far end kept; a remedy must keep the catch MEND.trim wide, every piece merged
+ * into it wholly inside, off other wood at its height and out of every keep-out box, and leave neither end over a bed. If no end can, the
+ * roll is refused BY NAME (TowerRefusal), never dropped silently. 3-1 seed 1 Normal (kit lane): catch 91 606-709 @2544, fall line 582, 1 px
+ * past bank 17 (359-581 @2668) into the bed 581-677 @2832. A lay with no such end is returned unchanged (the same objects)
+ */
+export function mendBedEnds(platforms: readonly Platform[], cs: readonly Catch[], gaps: ReadonlyArray<{ x0: number; x1: number; y: number }>, width: number,
+  keepOut: ReadonlyArray<{ x0: number; x1: number; y0: number; y1: number }>): Catch[] {
+  let lay = [...cs];
+  for (let pass = 0; pass < 2 * cs.length + 2; pass++) {
+    const misses = bedEndMisses(platforms, lay, gaps, width);
+    if (!misses.length) return lay;
+    const { k, side, line } = misses[0];
+    const { mine, built } = asBuilt(platforms, lay);
+    const self = mine[k], c = lay[k];
+    const u = bedUnder(built, self, side, gaps, width)!;
+    const banks = [u.h.x - BED_MARGIN - 1, u.h.x + u.h.width + BED_MARGIN + 1].sort((a, b) => Math.abs(a - u.f) - Math.abs(b - u.f));
+    let mended: Catch | undefined;
+    for (const target of banks) {
+      const shift = Math.round(target - u.f);
+      const x = side < 0 ? c.x + shift : c.x, w = side < 0 ? c.w - shift : c.w + shift;
+      if (w < MEND.trim || x < 0 || x + w > width) continue;
+      if ((c.into ?? []).some((id) => platforms.some((q) => q.id === id && (q.x < x - 1 || q.x + q.width > x + w + 1)))) continue;
+      const merged = new Set(lay.flatMap((d) => d.into ?? []));
+      if (built.some((q) => q !== self && !merged.has(q.id) && q.type === 'solid' && Math.abs(q.y - c.y) <= 1 && q.x < x + w - 1 && q.x + q.width > x + 1)) continue;
+      if (keepOut.some((b) => b.x0 < x + w && b.x1 > x && b.y0 < c.y + 24 && b.y1 > c.y)) continue;
+      const next: Catch = { ...c, x, w };
+      const trial = lay.map((d, j) => (j === k ? next : d));
+      if (bedEndMisses(platforms, trial, gaps, width).some((m) => m.k === k)) continue;
+      mended = next;
+      break;
+    }
+    if (!mended) throw new TowerRefusal(`catch end over a hurt bed: ${line}: no slide or trim lands it on a bank`);
+    lay = lay.map((d, j) => (j === k ? mended! : d));
+  }
+  const left = bedEndMisses(platforms, lay, gaps, width);
+  if (left.length) throw new TowerRefusal(`catch end over a hurt bed: ${left[0].line}: the mend did not settle`);
+  return lay;
 }
 
 /** the name a down tower's refusal carries: a miss the mend could not mend (towerCatches' guarantee) */

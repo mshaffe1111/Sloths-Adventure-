@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: RED: a catch end whose fall line is 1 px past the bank, in the bed, is named
+ok 1 - RED: a catch end whose fall line is 1 px past the bank, in the bed, is named
+  ---
+  duration_ms: 0.813565
+  type: 'test'
+  ...
+# Subtest: RED: a fall line on the bank but inside the margin (half his body) is named too
+ok 2 - RED: a fall line on the bank but inside the margin (half his body) is named too
+  ---
+  duration_ms: 0.109451
+  type: 'test'
+  ...
+# Subtest: GREEN: the mend slides the end so its fall line lands on the near bank, the margin clear; nothing else moves
+ok 3 - GREEN: the mend slides the end so its fall line lands on the near bank, the margin clear; nothing else moves
+  ---
+  duration_ms: 0.741508
+  type: 'test'
+  ...
+# Subtest: GREEN: a lay with no end in a bed is returned as it is (the same objects)
+ok 4 - GREEN: a lay with no end in a bed is returned as it is (the same objects)
+  ---
+  duration_ms: 0.098578
+  type: 'test'
+  ...
+# Subtest: REFUSED BY NAME: where no slide or trim can land the fall line on a bank, the roll is refused, never dropped silently
+ok 5 - REFUSED BY NAME: where no slide or trim can land the fall line on a bank, the roll is refused, never dropped silently
+  ---
+  duration_ms: 0.378071
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 387.447477
