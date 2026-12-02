@@ -1064,3 +1064,51 @@ ok 176 - the sign's lettering is baked once, baked again when the phone takes it
   duration_ms: 0.62963
   type: 'test'
   ...
+# Subtest: every find is well formed
+ok 177 - every find is well formed
+  ---
+  duration_ms: 0.88098
+  type: 'test'
+  ...
+# Subtest: finds never share a stage with a boss or the Thorn Gate
+ok 178 - finds never share a stage with a boss or the Thorn Gate
+  ---
+  duration_ms: 0.214867
+  type: 'test'
+  ...
+# Subtest: each find sits in its own stage, on ground the player can reach, clear of the start and exit
+ok 179 - each find sits in its own stage, on ground the player can reach, clear of the start and exit
+  ---
+  duration_ms: 43310.549819
+  type: 'test'
+  ...
+# Subtest: random layouts still place the find almost every time and stay beatable
+ok 180 - random layouts still place the find almost every time and stay beatable
+  ---
+  duration_ms: 10341.577067
+  type: 'test'
+  ...
+# Subtest: what has been found is read back safely
+ok 181 - what has been found is read back safely
+  ---
+  duration_ms: 0.954139
+  type: 'test'
+  ...
+# Subtest: the bonus token opens only when all 30 are found, and is never stored or hidden in a stage
+ok 182 - the bonus token opens only when all 30 are found, and is never stored or hidden in a stage
+  ---
+  duration_ms: 0.536795
+  type: 'test'
+  ...
+# Subtest: a run that came back at a flag is not recorded as a whole clean run
+ok 183 - a run that came back at a flag is not recorded as a whole clean run
+  ---
+  duration_ms: 405.021989
+  type: 'test'
+  ...
+# Subtest: a stage that was cleared has no flag to come back to
+ok 184 - a stage that was cleared has no flag to come back to
+  ---
+  duration_ms: 45.403109
+  type: 'test'
+  ...
