@@ -94,8 +94,8 @@ test("every row's image exists: src/ on disk; a cut piece on its branch where fe
     if (!held) notHere.push(`${ref} (${rows.length})`);
   }
   assert.deepEqual(missing, []);
-  assert.equal([...onBranch.values()].flat().length, 231, 'the 231 cut pieces not packed yet (194 + the 9 tall rocks of ENG-ROCK, 11-20; + ART-NEXT-b batch 1: 9, 11-20; + ART-NEXT-c batch 2: 13 + the reeds s41, 11-21; + ART-W3CAP: 3 glowing caps, 11-30; + ART-W3CAP-b: the stalks of capS and capM, 12-01)');
-  console.log(`  cut pieces not packed yet: 231; branches not in this checkout (files unchecked, rows checked not placed): ${notHere.join(', ') || 'none'}`);
+  assert.equal([...onBranch.values()].flat().length, 234, 'the 234 cut pieces not packed yet (194 + the 9 tall rocks of ENG-ROCK, 11-20; + ART-NEXT-b batch 1: 9, 11-20; + ART-NEXT-c batch 2: 13 + the reeds s41, 11-21; + ART-W3CAP: 3 glowing caps, 11-30; + ART-W3CAP-b: the stalks of capS and capM, 12-01; + ART-W3CAP-c: capW's stalk and the trunk tops topA, topB, 12-02)');
+  console.log(`  cut pieces not packed yet: 234; branches not in this checkout (files unchecked, rows checked not placed): ${notHere.join(', ') || 'none'}`);
 });
 
 test('every footing lies inside its image', () => {

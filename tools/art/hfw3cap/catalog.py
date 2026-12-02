@@ -50,7 +50,7 @@ def row(n, p):
              draw_cost='one drawImage (an atlas cell once the 3-1 kit packs it)', used_in='none (not placed)',
              status='cut, not placed (ART-W3CAP): the 3-1 kit packs it and wires it into w3-shelf-hops', part='W3CAP',
              pokey_scale=f'{sc:.2f}', scale_ok='y' if (lo is None or sc >= lo) and (hi is None or sc <= hi) else 'n', scale_basis='drawn',
-             source=SRC2 if 'stalk' in p else SRC,
+             source=SRC3 if p.get('take') == 'growW-s11.webp' else SRC2 if 'stalk' in p else SRC,
              float_class=('grounded (it grows on its stalk piece from the water)' if 'stalk' in p else 'grounded (its stalk stands in water; the foot fades into the water line)'),
              notes=(f'Take {p["take"]} (ART-W3CAP picked it by eye at phone size against 3-1\'s stills: reference/qa-reports/ART-W3CAP/stills/). '
                     'The glow is painted on the cap (a light in the dark level); the engine\'s light is separate. The box is cut to 0.95 Pokey '
@@ -62,13 +62,15 @@ def row(n, p):
     return r
 
 
+SRC3 = ('ART-W3CAP-c 2026-12-02 (R-165.636 pass 3: capW from growW-s11, spec-w3capc; cut tools/art/hfw3cap/cutcap.py GROW=1, then '
+        'polish.py (the square dabs on its face smoothed, the frayed halo edge blurred and re-coloured), stalk3.py (3-slice stalk))')
 SRC2 = ('ART-W3CAP-b 2026-12-01 (R-165.636 pass 2; HF Qwen-Image-Edit-2511 img2img of the chosen takes from paste-ups '
         'tools/art/hfw3cap/starts3.py, spec-w3cap3; cut tools/art/hfw3cap/cutcap.py GROW=1)')
 
 
 def stalk(n, p):
-    s = p['stalk']; r = list(tl); im = Image.open(C + s['file']); cpu = p['cpu']; W, H = im.width / cpu, im.height / cpu
-    d = dict(id=f'w3-cap#{n}-stalk', source=SRC2, file=f'origin/t-art-w3cap:{C}{s["file"]}',
+    s = p['stalk']; r = list(tl); src = SRC3 if p.get('take') == 'growW-s11.webp' else SRC2; im = Image.open(C + s['file']); cpu = p['cpu']; W, H = im.width / cpu, im.height / cpu
+    d = dict(id=f'w3-cap#{n}-stalk', source=src, file=f'origin/t-art-w3cap:{C}{s["file"]}',
              kind=f'glowing grotto cap stalk (under w3-cap#{n}): a pale fungus stalk, lit at its top by the cap, darkening down to the surface it grows from',
              w=im.width, h=im.height, walk_y='', walk_x0='', walk_x1='', flat='n',
              float_class='grounded (its foot stands on the surface below: water, ground or a shelf; drawn under its cap)',

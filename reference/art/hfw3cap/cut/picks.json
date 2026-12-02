@@ -53,11 +53,25 @@
   "file": "capW.png",
   "cpu": 2.5,
   "walk": [
-   40,
-   27,
-   634
+   48,
+   61,
+   669
   ],
-  "take": "flatW-s37.webp",
-  "units": 243.0
+  "take": "growW-s11.webp",
+  "units": 243.0,
+  "stalk": {
+   "file": "capW-stalk.png",
+   "dx": 251,
+   "h_world": 266.4,
+   "src": "capW-stalk-raw.png",
+   "slices": [
+    250,
+    264,
+    145
+   ],
+   "dx_raw": 0,
+   "cx": 353,
+   "tile_world": 105.6
+  }
  }
 }
