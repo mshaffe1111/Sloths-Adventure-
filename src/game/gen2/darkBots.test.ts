@@ -452,37 +452,69 @@ test("no end picked under that run (noOpenEnd, the plant): on a toy roll found b
   assert.equal(read.end, 'shrine', `roll ${seed}: with the open end read he reaches the shrine (${read.end} at ${read.time})`);
 }));
 
-/** roll 26's way down (ENG-DARK box 16): the middle on Normal runs off 5 (y 1188) past 6 (224-460, y 1469), where the way drops, onto
- *  0-703 (y 1599), the floor the way reaches 15 points on. Followed by the nearest point (on 6, over his head) he climbed the trunk at
- *  x 244 back up, ran off and fell again, three times, then a rescue ('a trunk beside him, on a trunk', 'fell back down from here 8
- *  times'); landed ahead, he is put on the way at his floor (landedAhead) */
-async function ahead26(noLandAhead: boolean) {
+/** the plant's live case, BY ITS SHAPE, hand-built (ENG-LINE31-d; D151; wokeToy's way). Was roll 26's way down (ENG-DARK box 16): the
+ *  middle on Normal ran off 5 (y 1188) past 6 (224-460, y 1469), where the way drops, onto 0-703 (y 1599), the floor the way reaches
+ *  15 points on; followed by the nearest point (over his head) he climbed the trunk at x 244 (on 6) back up, ran off and fell again,
+ *  three times, then a rescue. Main's running walk-off moved the toy's rolls: on the middle Normal rolls 1-40 (cap 125) 8 land ahead and
+ *  the planted run climbs back 0 times on all 8 (ENG-LINE31-c, logs/aheadsearch-rolls-cap125.txt): the shape is gone from the rolls.
+ *  Built here on the draft's own engine, in the first frame after 0.5 s, his ground and vines set aside for the toy's: a run-off piece
+ *  P (300 wide at his y), a short piece Q (180 wide, 280 under P, its right end 40 past P's), the floor F 200 under Q, one trunk up from
+ *  F through Q to 20 px under P (80 in on Q, as 244 is on 6). The way: along P, off its end onto Q walking back under P, off Q's far end
+ *  onto F and on along it. He is flown off P's end at a run (200 px/s), over Q onto F. Landed ahead, he is put on the way at his floor
+ *  (landedAhead); planted (noLandAhead), the point over his head pulls him up the trunk, onto P, off it and down again (ENG-LINE31-d
+ *  probe: 3 climbs from F, 3 falls back, 'fell back down from here 8 times'; unplanted: 0, 0, nothing stuck; logs/aheadtoy-*.txt) */
+async function aheadToy(noLandAhead: boolean) {
   if (readied !== DRAFT) readyDraft(DRAFT);
   const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
   const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
-  // (R-165.603: the trunk at x 244 climbed back up from the way's floor (y 1599) is counted, a climb's start, his own words for the
-  //  plant; the stuck lines' 'fell back down' needs the rescue, which one dark over touching bricks puts past the cap: piece 5's
-  //  landing, a brick seam's false cave mouth before, now sleeps and he waits 3.5 s for its light)
+  type Bot = { glowRims: unknown; glowStop: unknown; prog: { pts: Array<{ x: number; y: number }> } };
+  let toy: { Y: number; F: number; trunk: number } | undefined;
   let climbs = 0, onFloor = false, was = false;
-  const r = firstTimer(DRAFT, 26, { ...CAST_BOTS.middle.normal!, noLandAhead }, { cap: 30, onFrame(sim) {
-    const p = sim.p;
-    if (p.grounded && Math.abs(p.y - 1599) <= 4) onFloor = true;
-    const on = !!p.climbing && Math.abs(p.x - 244) <= 12 && p.y > 1188 && p.y < 1599;
+  const r = firstTimer(DRAFT, 1, { ...CAST_BOTS.middle.normal!, noLandAhead }, { cap: 30, onFrame(sim, b) {
+    const p = sim.p, bot = b as unknown as Bot;
+    if (!toy) {
+      if (sim.e.gameTime <= 0.5) return;
+      const like = sim.platforms[0], id = Math.max(...sim.platforms.map((q) => q.id)) + 1, Y = Math.round(p.y);
+      const P = { ...like, id, x: 200, y: Y, width: 300, type: 'solid' as const, broken: false };
+      const end = P.x + P.width;
+      const Q = { ...like, id: id + 1, x: end - 140, y: Y + 280, width: 180, type: 'solid' as const, broken: false };
+      const F = { ...like, id: id + 2, x: 0, y: Q.y + 200, width: end + 600, type: 'solid' as const, broken: false };
+      sim.platforms.length = 0;
+      sim.platforms.push(P, Q, F);
+      const v0 = sim.vines.find((v) => v.vineType === 'tree_climb');
+      assert.ok(v0, 'the draft has a trunk to copy');
+      const trunk = { ...v0, id: Math.max(...sim.vines.map((v) => v.id)) + 1, x: Q.x + 80, topY: Y + 20, bottomY: F.y };
+      sim.vines.length = 0;
+      sim.vines.push(trunk);
+      bot.glowRims = [];
+      bot.glowStop = null;
+      const pts = bot.prog.pts, pt = (x: number, y: number) => ({ ...pts[0], x, y });
+      pts.splice(0, pts.length, pt(P.x + 40, Y), pt(P.x + 140, Y), pt(P.x + 240, Y), pt(end, Y), pt(Q.x + Q.width - 20, Q.y),
+        pt(Q.x + 90, Q.y), pt(Q.x + 10, Q.y), pt(Q.x - 30, F.y), pt(Q.x - 130, F.y), pt(Q.x - 230, F.y), pt(60, F.y));
+      Object.assign(bot.prog, { cur: 3, hi: 3, best: 3, floor: 0, pins: [], pin: 0, pinFloor: 0 });
+      sim.fly(end + 6, Y - 2, 200, 0);
+      toy = { Y, F: F.y, trunk: trunk.x };
+      return;
+    }
+    // (a climb's start up the trunk, once he has stood on the way's floor: the planted climb back up; as ahead26 counted it)
+    if (p.grounded && Math.abs(p.y - toy.F) <= 4) onFloor = true;
+    const on = !!p.climbing && Math.abs(p.x - toy.trunk) <= 12 && p.y > toy.Y && p.y < toy.F;
     if (on && !was && onFloor) climbs++;
     was = on;
   } });
+  assert.ok(toy, 'the toy was built');
   return Object.assign(r, { climbs });
 }
 
-test("landed ahead on the way's own floor: on Normal roll 26 the middle walks on from where he came down, never back up the trunk (GREEN; planted: noLandAhead)", async () => {
-  const r = await ahead26(false);
+test("landed ahead on the way's own floor: on the toy way down (roll 26's shape) the middle on Normal walks on from where he came down, never back up the trunk (GREEN; planted: noLandAhead)", () => onDarkToy(async () => {
+  const r = await aheadToy(false);
   assert.ok(!r.stuck.some((s) => /on a trunk|fell back down/.test(s.what)), `no climb back up and fall again (${JSON.stringify(r.stuck.map((s) => s.what))})`);
   assert.equal(r.rescues, 0, `no rescue in his first 30 s (${r.rescues})`);
   assert.equal(r.climbs, 0, `never back up the trunk from the floor (${r.climbs})`);
-});
+}));
 
-test("followed by the point over his head (noLandAhead, the plant): the middle climbs roll 26's trunk back up from the way's floor and falls again, twice or more (RED)", () => onDarkToy(async () => {
-  const r = await ahead26(true);
+test("followed by the point over his head (noLandAhead, the plant): on the toy way down the middle climbs the trunk back up from the way's floor and falls again, twice or more (RED)", () => onDarkToy(async () => {
+  const r = await aheadToy(true);
   assert.ok(r.climbs >= 2, `climbed the trunk back up from the floor ${r.climbs} times (${JSON.stringify(r.stuck.map((s) => s.what))})`);
 }));
 

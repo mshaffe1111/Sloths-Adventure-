@@ -1,0 +1,6 @@
+== GAP 200 TX -200 TOPUP 260
+noLandAhead false: ahead true climbs 0 fromF 0 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":340} stuck ["nothing in the way the bot can see"]
+noLandAhead true: ahead false climbs 0 fromF 0 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":340} stuck ["nothing in the way the bot can see"]
+== GAP 200 TX -230 TOPUP 260
+noLandAhead false: ahead true climbs 0 fromF 0 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":310} stuck ["nothing in the way the bot can see"]
+noLandAhead true: ahead false climbs 0 fromF 0 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":310} stuck ["nothing in the way the bot can see"]
