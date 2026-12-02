@@ -53,3 +53,61 @@ test('REFUSED BY NAME: where no slide or trim can land the fall line on a bank, 
   const keep = [{ x0: 500, x1: 605, y0: 2500, y1: 2600 }];
   assert.throws(() => mendBedEnds(P, cs, G, W, keep), (e: unknown) => e instanceof TowerRefusal && /catch end over a hurt bed: .*fall line at x 582/.test(String(e)));
 });
+
+// ENG-LINE31-n (R-165.670 part 2, the lead's remedy ORDER, 12-02: "SLIDE first (carry the end on to the bank he is walking toward); TRIM
+// only when the trimmed end's own run-off is still caught (checked by the same guarantee before it is accepted); else refuse by name. A
+// remedy may never trade one fault for another."). On the kit lane's 3-1 listed seeds the nearer-bank remedy TRIMMED as often as it slid,
+// and a trimmed end's RUNNING walk-off flew past the near bank: 7 builds on 6 listed seeds refused (ENG-LINE31-l). The toy: a storey end
+// (catch 702-917 @2541) whose fall line (678) lands in a bed (620-684 @2832) 29 px from the bank BEHIND him (684, the trim) and 81 px from
+// the bank he walks toward (620, the slide). Trimmed to 731, his step lands on the near bank but his RUN off 731 flies past the bed's far
+// lip and the bank under it, 319 px down to the floor: a blind running walk-off (the down tower's guarantee, downInvariant, names it).
+import { downInvariant } from './tower.ts';
+const T = [br(61, 917, 1100, 2541), br(17, 300, 620, 2668), br(18, 684, 720, 2668), br(20, 620, 684, 2832, 'hurt'), br(99, 0, 1100, 2860)];
+const TG = [{ x0: 620, x1: 684, y: 2668 }];
+const TW = 1100;
+const mirror = (ps: Platform[]): Platform[] => ps.map((p) => ({ ...p, x: TW - p.x - p.width }));
+const TM = mirror(T), TGM = TG.map((g) => ({ x0: TW - g.x1, x1: TW - g.x0, y: g.y }));
+const keptBy = (ps: Platform[]) => (lay: readonly Catch[]) => downInvariant([...ps, ...lay.map((c, k) => br(-1 - k, c.x, c.x + c.w, c.y))], [], [], 3200, TW)[0]?.line;
+const storeyEnd: Catch[] = [{ x: 702, y: 2541, w: 215, level: 0 }];
+
+test('THE TOY: as laid the end is over the bed and the guarantee holds; TRIMMED to the bank behind him, the guarantee names a blind running walk-off', () => {
+  assert.equal(bedEndMisses(T, storeyEnd, TG, TW).length, 1);
+  assert.equal(keptBy(T)(storeyEnd), undefined);
+  const trimmed: Catch[] = [{ x: 731, y: 2541, w: 186, level: 0 }];
+  assert.deepEqual(bedEndMisses(T, trimmed, TG, TW), []);
+  assert.match(String(keptBy(T)(trimmed)), /a blind running walk-off off the piece at x 731-917, y 2541/);
+});
+
+test('GREEN (the ORDER): a LEFT end slides onto the bank he walks toward (the left), though the bank behind him is nearer; the guarantee holds', () => {
+  const out = mendBedEnds(T, storeyEnd, TG, TW, [], keptBy(T));
+  const c = out[0];
+  assert.equal(c.x + c.w, 917, 'the far end stays');
+  assert.ok(c.x < 702, `trimmed back to ${c.x}, not slid on`);
+  assert.ok(c.x - 24 <= 620 - BED_MARGIN && c.x - 24 > 620 - BED_MARGIN - 3, `fall line ${c.x - 24} not just ${BED_MARGIN} px onto the left bank`);
+  assert.deepEqual(bedEndMisses(T, out, TG, TW), []);
+  assert.equal(keptBy(T)(out), undefined);
+});
+
+test('GREEN (the ORDER, mirrored): a RIGHT end slides onto the right bank, though the bank behind him is nearer', () => {
+  const cs: Catch[] = [{ x: TW - 917, y: 2541, w: 215, level: 0 }];
+  assert.equal(bedEndMisses(TM, cs, TGM, TW).length, 1);
+  const c = mendBedEnds(TM, cs, TGM, TW, [], keptBy(TM))[0];
+  assert.equal(c.x, TW - 917, 'the far end stays');
+  assert.ok(c.x + c.w > TW - 702, `trimmed back to ${c.x + c.w}, not slid on`);
+  assert.equal(keptBy(TM)([c]), undefined);
+});
+
+test('REFUSED BY NAME (no trade): the slide barred, a trim whose run-off the guarantee names is never taken', () => {
+  const keep = [{ x0: 560, x1: 700, y0: 2500, y1: 2600 }]; // (a wheel's box over the slide's reach)
+  assert.throws(() => mendBedEnds(T, storeyEnd, TG, TW, keep, keptBy(T)),
+    (e: unknown) => e instanceof TowerRefusal && /catch end over a hurt bed: .*fall line at x 678.*blind running walk-off off the piece at x 731-917/.test(String(e)));
+});
+
+test('GREEN: the slide barred, the TRIM is taken when its run-off is still caught (the guarantee holds on the trial lay)', () => {
+  const caught = [...T, br(98, 540, 610, 2760)]; // (a shelf under the trimmed end's run)
+  const keep = [{ x0: 560, x1: 700, y0: 2500, y1: 2600 }];
+  assert.equal(keptBy(caught)(storeyEnd), undefined);
+  const c = mendBedEnds(caught, storeyEnd, TG, TW, keep, keptBy(caught))[0];
+  assert.equal(c.x, 731);
+  assert.equal(keptBy(caught)([c]), undefined);
+});
