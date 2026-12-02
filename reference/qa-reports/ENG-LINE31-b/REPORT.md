@@ -1,6 +1,11 @@
-# ENG-LINE31-b REPORT (t-eng-line31-w3): the World 3 reds the main merge brought. Stamped Wed Dec 2 11:07 AM ET (`TZ=America/New_York date`)
+# ENG-LINE31-b REPORT (t-eng-line31-w3): the World 3 reds the main merge brought. Stamped Wed Dec 2 11:09 AM ET (`TZ=America/New_York date`)
 
 EXACT NEXT STEP (at the box line, NOT FROZEN):
+0. DONE on the lead's delivery (11:03 AM ET): origin/t-eng-line31 2679bfadf (holds ENG-LINE31-a's tower fix 14a4230ca; no src/ or
+   tools/ change 1fcd77a12..2679bfadf) merged BY HASH, clean: 3b6909a1e. On 3b6909a1e, each run alone: :359's re-pin '# tests 1
+   # pass 1 # fail 0' (logs/dark-359-repin-MERGED-3b6909a1e.txt); :849's re-pin '# tests 2 # pass 2 # fail 0'
+   (logs/darkBots-849-repin-MERGED-3b6909a1e.txt); tsc EXIT 0. NOT yet on 3b6909a1e: dark.test.ts whole (25 expected),
+   darkBots.test.ts whole (38 expected), w3.test.ts (10 expected), moonBots.test.ts (1): run those first, then steps 1-4.
 1. #14/#15 (darkBots.test.ts:382 and :391, roll 15's lip, noLipEnd) and #18 (darkBots.test.ts:434, roll 26's trunk, noLandAhead):
    NOT re-pinned (no time left in the box). Each needs its place found BY SHAPE, as ENG-BOTS31-b did for :602: #14/#15, the first
    expert Normal roll (1-40) with a down lip whose drop's first point lies within STAND_SIDE past his wood's end (the stood run at
@@ -17,7 +22,7 @@ EXACT NEXT STEP (at the box line, NOT FROZEN):
    pkill before any result: logs/darkBots-*-*.txt say so, NOT runs) for the freeze.
 
 ## Branch
-t-eng-line31-w3 = origin/t-eng-w3dark-b 5557440e3 (checked at start) + cc77802a5 (:849) + 67521e7f9 (:359) + this REPORT.
+t-eng-line31-w3 = origin/t-eng-w3dark-b 5557440e3 (checked at start) + cc77802a5 (:849) + 67521e7f9 (:359) + this REPORT + the merge of origin/t-eng-line31 2679bfadf (3b6909a1e).
 The pre-merge line for every 'here and on 0cf2f2622' run: a git worktree of 0cf2f2622, the same node_modules.
 
 ## Each red (each file run ALONE; '# tests / pass / fail'; the logs beside this file)
