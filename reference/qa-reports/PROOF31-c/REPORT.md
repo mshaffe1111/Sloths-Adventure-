@@ -19,4 +19,5 @@ seed, the setting and the line, message the lead, do not fix it.
 - (2) tierBots: '# tests 9 # pass 9 # fail 0' (# skipped 0 # todo 0), EXIT 0. Expected 9/9: MATCH.
 - (3) registrycheck --lists: 17 lists, EXIT 0: 1-1..1-9, 2-1..2-7, 2-9 (no 2-8): MATCH.
 - (3) 1-1: 'the verdicts refuse 0 of 161 listed seeds ' 'PASS (161 seeds, each clean on both settings)', EXIT 0.
+- (3) 1-2: 'the verdicts refuse 0 of 100 listed seeds ' 'PASS (100 seeds, each clean on both settings)', EXIT 0.
 (filled as each run lands)
