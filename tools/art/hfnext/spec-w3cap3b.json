@@ -1,0 +1,20 @@
+{
+ "tag": "w3-cap3b",
+ "edits": [
+  {
+   "name": "growM",
+   "src": "gh:COMMIT:reference/art/hfw3cap/starts/growM.png",
+   "refs": [
+    "gh:COMMIT:reference/art/hfnext/starts2/ref-w3.png"
+   ],
+   "w": 768,
+   "h": 1152,
+   "seeds": [
+    11,
+    41
+   ],
+   "prompt": "Repaint the first image as one giant glowing grotto mushroom GROWING UP OUT OF DARK WATER, seen exactly side-on, a flat-topped table mushroom, in exactly the hand-painted storybook style of the glowing teal mushrooms in the second image: soft painterly gouache shading with gentle gradients, fine thin dark linework, muted colours. Keep the cap EXACTLY as the flat plate in the first image, the same outline, NOT a dome, not rounded on top: a long straight level top you could walk along, teal and blue-green, glowing softly from within, a soft rim of light along the flat top, a soft cyan halo around the cap, darker ridged gills under it. The cap is dotted with a few ORGANIC, irregular pale luminous spots of different sizes, unevenly scattered like a living fungus, some clustered, a few small ones on the top; no row of dots, no evenly spaced lights. One long thick pale stalk, matte and dimmer than the cap, only faintly lit at its very top where the cap's glow falls on it, no bright band under the gills, growing straight down with soft vertical fibres, slightly wider at its base, darkening steadily to deep blue-black as it runs off the bottom edge of the picture into the dark water. Keep the flat plain grey background around it.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, sky, cave background, ground plane, grass, moss mound, thick black outline, flat vector, clip art, harsh shadow, cast shadow, extra objects, extra mushrooms, cluster, people, animals, sloth, face, eyes, red, white spots on red, toadstool, dome, round dome, domed cap, bell shape, umbrella, row of dots, evenly spaced dots, LED lights, lamps, light beam, spotlight, glowing stalk, bright stalk, beam of light under the cap, UFO, flying saucer, hovering, floating, puddle, rock, stone, dome-shaped cap, rounded top, parasol"
+  }
+ ]
+}

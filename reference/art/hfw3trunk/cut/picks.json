@@ -1,0 +1,35 @@
+{
+ "topA": {
+  "file": "topA.png",
+  "cpu": 2.5,
+  "floor_y": 141,
+  "cx": 135,
+  "take": "topA-s11.png",
+  "trunk_w": 44,
+  "rise_world": 56.4,
+  "w_world": 108.8,
+  "h_world": 70.0
+ },
+ "topB": {
+  "file": "topB.png",
+  "cpu": 2.5,
+  "floor_y": 150,
+  "cx": 135,
+  "take": "topB-s11.png",
+  "trunk_w": 44,
+  "rise_world": 60.0,
+  "w_world": 108.0,
+  "h_world": 74.0
+ },
+ "topC": {
+  "file": "topC.png",
+  "cpu": 2.5,
+  "floor_y": 131,
+  "cx": 135,
+  "take": "topC-s11.png",
+  "trunk_w": 44,
+  "rise_world": 52.4,
+  "w_world": 108.4,
+  "h_world": 66.0
+ }
+}

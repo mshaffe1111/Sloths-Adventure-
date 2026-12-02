@@ -1,0 +1,53 @@
+{
+ "tag": "w3-cap",
+ "edits": [
+  {
+   "name": "capS",
+   "src": "gh:COMMIT:reference/art/hfw3cap/starts/capS.png",
+   "refs": [
+    "gh:COMMIT:reference/art/hfnext/starts2/ref-w3.png"
+   ],
+   "w": 512,
+   "h": 768,
+   "seeds": [
+    11,
+    23,
+    37
+   ],
+   "prompt": "Repaint the first image as one giant glowing grotto mushroom seen exactly side-on, in exactly the hand-painted storybook style of the glowing teal mushrooms in the second image: soft painterly gouache shading with gentle gradients, fine thin dark linework, muted colours. A broad low domed cap with a gently rounded, almost flat top you could stand on, teal and blue-green, glowing softly from within, pale luminous spots and a bright soft rim of light along its top edge, a soft cyan halo around the cap, darker ridged gills under the rim; one thick pale stalk, faintly glowing, running straight down and off the bottom edge of the picture, darkening toward the bottom as it sinks into dark water. A small cap, a single stepping stone. Keep its shape and size. Keep the flat plain grey background around it, with empty grey space on every side.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, sky, cave background, ground plane, grass, moss mound, thick black outline, flat vector, clip art, harsh shadow, cast shadow, extra objects, extra mushrooms, cluster, people, animals, sloth, face, eyes, red, white spots on red, toadstool"
+  },
+  {
+   "name": "capM",
+   "src": "gh:COMMIT:reference/art/hfw3cap/starts/capM.png",
+   "refs": [
+    "gh:COMMIT:reference/art/hfnext/starts2/ref-w3.png"
+   ],
+   "w": 768,
+   "h": 768,
+   "seeds": [
+    11,
+    23,
+    37
+   ],
+   "prompt": "Repaint the first image as one giant glowing grotto mushroom seen exactly side-on, in exactly the hand-painted storybook style of the glowing teal mushrooms in the second image: soft painterly gouache shading with gentle gradients, fine thin dark linework, muted colours. A broad low domed cap with a gently rounded, almost flat top you could stand on, teal and blue-green, glowing softly from within, pale luminous spots and a bright soft rim of light along its top edge, a soft cyan halo around the cap, darker ridged gills under the rim; one thick pale stalk, faintly glowing, running straight down and off the bottom edge of the picture, darkening toward the bottom as it sinks into dark water. A medium cap, a steady stepping stone. Keep its shape and size. Keep the flat plain grey background around it, with empty grey space on every side.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, sky, cave background, ground plane, grass, moss mound, thick black outline, flat vector, clip art, harsh shadow, cast shadow, extra objects, extra mushrooms, cluster, people, animals, sloth, face, eyes, red, white spots on red, toadstool"
+  },
+  {
+   "name": "capW",
+   "src": "gh:COMMIT:reference/art/hfw3cap/starts/capW.png",
+   "refs": [
+    "gh:COMMIT:reference/art/hfnext/starts2/ref-w3.png"
+   ],
+   "w": 1024,
+   "h": 768,
+   "seeds": [
+    11,
+    23,
+    37
+   ],
+   "prompt": "Repaint the first image as one giant glowing grotto mushroom seen exactly side-on, in exactly the hand-painted storybook style of the glowing teal mushrooms in the second image: soft painterly gouache shading with gentle gradients, fine thin dark linework, muted colours. A broad low domed cap with a gently rounded, almost flat top you could stand on, teal and blue-green, glowing softly from within, pale luminous spots and a bright soft rim of light along its top edge, a soft cyan halo around the cap, darker ridged gills under the rim; one thick pale stalk, faintly glowing, running straight down and off the bottom edge of the picture, darkening toward the bottom as it sinks into dark water. A wide broad cap, a big landing pad. Keep its shape and size. Keep the flat plain grey background around it, with empty grey space on every side.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, sky, cave background, ground plane, grass, moss mound, thick black outline, flat vector, clip art, harsh shadow, cast shadow, extra objects, extra mushrooms, cluster, people, animals, sloth, face, eyes, red, white spots on red, toadstool"
+  }
+ ]
+}

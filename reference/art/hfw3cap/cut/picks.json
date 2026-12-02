@@ -1,0 +1,77 @@
+{
+ "capS": {
+  "file": "capS.png",
+  "cpu": 2.5,
+  "walk": [
+   34,
+   18,
+   342
+  ],
+  "take": "growS-s23.webp",
+  "units": 130.0,
+  "stalk": {
+   "file": "capS-stalk.png",
+   "dx": 122,
+   "h_world": 129.2,
+   "src": "capS-stalk-raw.png",
+   "slices": [
+    116,
+    122,
+    67
+   ],
+   "tile_world": 48.8,
+   "dx_raw": 61,
+   "cx": 177
+  }
+ },
+ "capM": {
+  "file": "capM.png",
+  "cpu": 2.5,
+  "walk": [
+   43,
+   23,
+   503
+  ],
+  "take": "growM-s11.webp",
+  "units": 192.0,
+  "stalk": {
+   "file": "capM-stalk.png",
+   "dx": 204,
+   "h_world": 222.4,
+   "src": "capM-stalk-raw.png",
+   "slices": [
+    203,
+    214,
+    118
+   ],
+   "tile_world": 85.6,
+   "dx_raw": 194,
+   "cx": 266
+  }
+ },
+ "capW": {
+  "file": "capW.png",
+  "cpu": 2.5,
+  "walk": [
+   48,
+   61,
+   669
+  ],
+  "take": "growW-s11.webp",
+  "units": 243.0,
+  "stalk": {
+   "file": "capW-stalk.png",
+   "dx": 251,
+   "h_world": 266.4,
+   "src": "capW-stalk-raw.png",
+   "slices": [
+    250,
+    264,
+    145
+   ],
+   "dx_raw": 0,
+   "cx": 353,
+   "tile_world": 105.6
+  }
+ }
+}
