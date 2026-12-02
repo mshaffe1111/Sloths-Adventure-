@@ -8,13 +8,15 @@ reference/TEAM.md "Cost rules", LESSONS.md D45. The lead never touches code (Mat
 
 READ FIRST: reference/notes/lead-retro-2026-11-27.md (your mission: 2-hour levels; trust no helper; the last lead's failures and the
 higher bar you start from). This block is the status only.
-## RIGHT NOW (12-02 WEDNESDAY, the lead session_01FhBbYMA2VnzJXGxeHFhKxi; this block wins over everything below)
-MATT 9:30 AM (R-165.667): lean, real progress. DONE: 3-1 is on Matt's REAL test link EnK5 v274 on the current game (t-kit-w3a 717bf3118;
-list 870d23dcd 100 seeds d5efbf02; stand-in seed 4; the lead ran it to the exit both ways). The W3 line holds main (R-165.660) on t-eng-line31
-(not yet landed on t-eng-w3: its freeze reads run in ENG-LINE31-a; reds owned: ENG-LINE31-f (towerMend :69/:105, w3Thorns -> R-165.670,
-lureBots), ENG-LINE31-g (rootTake bot fix, darkBots :588)). KIT-W3a-al owes: --check line, units on the listed row, clipcheck, stills.
-The preview link LvLLyy5SyqwwxQdEAPcNBP is retired (Matt plays EnK5). Next: the line's landing, then 3-1 READY polish by Matt's notes,
-R-165.668/.669/.670/.663/.664, then 3-2.
+## RIGHT NOW (12-02 WEDNESDAY, refreshed 5:35 PM ET; the lead session_01FhBbYMA2VnzJXGxeHFhKxi; this block wins over everything below)
+MATT 9:30 AM (R-165.667): lean, real progress. MET: 3-1 on his REAL link EnK5 v275 on the LANDED World 3 line (t-eng-w3 c8a6ee28d; kit
+t-kit-w3a 2b65017c0, list dd6455a52: --check PASS 100, finish probe 0 refused, climb-down 100/100 both); the lead played seed 4 to the exit
+4 of 4; MATT 5:23 PM: "3-1 plays good" (R-165.679). TONIGHT: LAND-1202-a (session_01FhBbYMeGsYc4utGULxwmNZ) lands the 6 PM batch on
+t-eng-w3 (camera R-165.669 t-eng-cam31-b edc94e244 + head room R-165.677 t-eng-head31 45fbff157; one full gate run; lock expected
+IDENTICAL to ENG-CAM31-b/lock-c8a6ee28d.json, readers 224). THEN a kit lane: merge it into t-kit-w3a, rebuild 3-1's list ONCE (drops
+Normal 226, Easy 181/209; re-probes Normal 4/14/112/142/151/220), head room 0, --check, stand-in, stills; then the lead plays it and
+republishes EnK5 and tells Matt one line. NEXT: R-165.678 (HUD under the petal glow), .664 (Dot queue), .676 (tower wall art), then
+.668/.665/.672/.663, .673, then 3-2. Owed by the lead: the 3-1 retro (level.md W3 notes; LEVEL-LOG rows with costs), DATA-DAILY.
 
 ## RIGHT NOW (11-30 MONDAY WRAP, written ~4:15 PM ET 11-30; this block wins over everything below; the lead is still session_01FhBbYMA2VnzJXGxeHFhKxi)
 MATT 10:05 AM: big progress, focus, set next week for 2-hour levels (R-165.627). 12:57 PM: 'At 90% now' (weekly limit; resets WED 12-02 2:00 AM
