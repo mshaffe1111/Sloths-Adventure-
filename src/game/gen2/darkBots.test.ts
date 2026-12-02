@@ -561,28 +561,55 @@ test("the lip hold alone holds at the rim's very edge: the turn room off (noTurn
   assert.deepEqual(dark.unlit, [], `no rim gone over dark (the rim at ${at})`);
 });
 
-/** (ENG-DARK box 17's rule on the real row, box 18's toys) the drafted 3-1 Normal 22: turn 17's vine (x 833) stops on catch #193
- *  (824-1004, y 8384) whose LEFT end is walled (log #51, 427-807 at y 8311, 90 px thick, 17 px from it: tower.ts walledEnd). The way on
- *  steps off the open RIGHT end (x > 1004); stepping off the walled end, the kid, the middle and the adult stood at it turning until
- *  rescued. Planted: towerRoute's dropTo without walledEnd (the route); walledEnd false (lay, verdict, route and the bot's open ends) */
-async function n22() {
+/** (ENG-DARK box 17's rule; re-pinned BY SHAPE, ENG-LINE31-e, D151) a vine whose foot stops on a catch with ONE end walled (tower.ts
+ *  walledEnd: other wood's body inside his just past it), where the way on lies past that walled end: the way down must still step off
+ *  the OPEN end. Its first case was the drafted 3-1 Normal 22 (turn 17's vine at x 833 onto catch #193, its left end walled by log #51),
+ *  where the kid, the middle and the adult stood at the walled end turning until rescued. The merge moved roll 22 (#193 is gone, vine 17
+ *  now stops on #124, both ends open), so the case is FOUND by its shape over Normal rolls 1-40: every route corner at a vine's foot on
+ *  a run of wood (pieces level within 4 px, joined) with exactly one end walled, left past an end, with a later corner at the landing's
+ *  height beyond the walled end (the way on turns back under it: towerRoute's dropTo reads toward it first). On 2c2cacaf4 that is roll
+ *  32 alone (vine 18, x 1055, onto 211-1143 at y 8232, its left end walled by #176). Planted: towerRoute's dropTo without walledEnd */
+async function walledCatches() {
   if (readied !== DRAFT) readyDraft(DRAFT);
   const { generateAllLevels } = await import('../worldsData.ts');
   const { generateStage, setLayoutVariant } = await import('../stageGenerator.ts');
-  setLayoutVariant(22);
-  const st = generateStage({ ...generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, unlocked: true }, 'normal');
-  setLayoutVariant(null);
-  return st;
+  const { towerCorners } = await import('../../../tools/inspect/towerRoute.ts');
+  const { walledEnd } = await import('./tower.ts');
+  const out: Array<{ roll: number; vine: number; lo: number; hi: number; y: number; walled: -1 | 1; off: { x: number; y: number } }> = [];
+  for (let roll = 1; roll <= 40; roll++) {
+    setLayoutVariant(roll);
+    const st = generateStage({ ...generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, unlocked: true }, 'normal');
+    setLayoutVariant(null);
+    const c = towerCorners(st as never, { x: st.spawnX, y: st.spawnY });
+    if (!c) continue;
+    const wood = st.platforms;
+    c.forEach((q, k) => {
+      const v = st.vines.find((w) => Math.abs(w.x - q.x) <= 2 && Math.abs(w.bottomY - q.y) <= 2);
+      const on = wood.filter((p) => Math.abs(p.y - q.y) <= 4 && p.x <= q.x && p.x + p.width >= q.x);
+      if (!v || !on.length) return;
+      let lo = Math.min(...on.map((p) => p.x)), hi = Math.max(...on.map((p) => p.x + p.width));
+      for (let grew = true; grew; ) {
+        grew = false;
+        for (const p of wood) if (Math.abs(p.y - q.y) <= 4 && p.x <= hi + 2 && p.x + p.width >= lo - 2 && (p.x < lo || p.x + p.width > hi)) { lo = Math.min(lo, p.x); hi = Math.max(hi, p.x + p.width); grew = true; }
+      }
+      const wl = walledEnd(wood, lo, -1, q.y), wr = walledEnd(wood, hi, 1, q.y);
+      if (wl === wr) return;
+      const walled: -1 | 1 = wl ? -1 : 1;
+      const j = c.findIndex((z, i) => i > k && z.y > q.y + 2);
+      if (j < 0 || (c[j].x >= lo && c[j].x <= hi)) return;
+      const past = (x: number) => (walled < 0 ? x < lo : x > hi);
+      if (!c.slice(j + 1).some((z) => Math.abs(z.y - c[j].y) <= 4 && past(z.x))) return;
+      out.push({ roll, vine: v.id, lo, hi, y: q.y, walled, off: c[j] });
+    });
+  }
+  return out;
 }
 
-test("the way down off a walled catch goes off its OPEN end: Normal roll 22's catch under the vine at x 833 is left by its right end (GREEN; planted: dropTo without walledEnd)", () => onDarkToy(async () => {
-  const st = await n22();
-  const { towerCorners } = await import('../../../tools/inspect/towerRoute.ts');
-  const c = towerCorners(st as never, { x: st.spawnX, y: st.spawnY })!;
-  const k = c.findIndex((q) => Math.abs(q.x - 833) <= 2 && Math.abs(q.y - 8384) <= 2);
-  assert.ok(k >= 0, `the route comes down the vine onto the catch (833, 8384): ${JSON.stringify(c.filter((q) => q.y > 8200 && q.y < 8700))}`);
-  const off = c.slice(k + 1).find((q) => q.y > 8384 + 2)!;
-  assert.ok(off && off.x > 1004, `the route steps off the catch's open right end (x > 1004), not its walled left one: ${JSON.stringify(c.slice(k, k + 4))}`);
+test("the way down off a walled catch goes off its OPEN end: every vine foot on a catch with one end walled and the way on past it, Normal rolls 1-40, is left by the open end (GREEN; planted: dropTo without walledEnd)", () => onDarkToy(async () => {
+  const w = await walledCatches();
+  assert.ok(w.length >= 1, 'Normal rolls 1-40 lay a vine onto a catch with one end walled and the way on past that end');
+  const bad = w.filter((s) => (s.walled < 0 ? s.off.x < s.lo : s.off.x > s.hi));
+  assert.deepEqual(bad.map((s) => `roll ${s.roll} vine ${s.vine} run ${s.lo}-${s.hi} y ${s.y} walled ${s.walled < 0 ? 'left' : 'right'}: off at ${s.off.x},${s.off.y}`), [], 'the route steps off the open end, never the walled one');
 }));
 
 test("no rescue at the walled catch: the kid on Normal roll 22 passes the turn at x 833 (y 8311-8658) by himself (GREEN; planted: walledEnd false)", () => onDarkToy(async () => {
