@@ -209,3 +209,6 @@ gate: a read whose failure can change a verdict (git, a file, a child process) e
 read and its error; a 'no' answer is accepted only by the exact exit status that means 'no'; and a read whose size grows with history or
 stage count reads only what it needs, with a buffer sized for it. Each such gate carries a planted test that runs the REAL tool on a
 throwaway repo (tools/roadmapcheck.test.mjs, tools/perf/knowncheck.test.mjs; both on gates.yml's CI tool line).
+A merge INTO a branch takes its expected count from THAT branch's own last log plus what the merge adds, never from the other side's log
+(12-02, KIT-W3a-aq: the lead's brief said 224 from the engine line's readers; the kit's own playerText.test.ts carries 5 more tests, so
+229 was right; the member named the difference by file).
