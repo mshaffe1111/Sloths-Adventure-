@@ -3,9 +3,18 @@
 ## EXACT NEXT STEP (box al, KIT-W3a-al; written 12:16 PM Wed 12-02 ET by `date`, at the line (the lead: short actions only); branch t-kit-w3a)
 HEAD for Matt's link: the hash in the last '@parent' message (the list is 870d23dcd's; later commits are tests, tools and logs only).
 LEFT (in this order, nothing else first):
- 1. `seedlist 3-1 --check` on the head: it was RUNNING at the line (scratchpad list31/check.log); run it again if its line is not in
-    boxal/list-check-*.txt: 'seedlist 3-1 --check' must PASS (100 seeds, finish probe both settings).
- 2. The moved units on the listed row: the run on f1ddd2d3d (29 files: standIn31, dark, darkBots, darkHarness, sporeBots, worldVerdicts,
+ 1. DONE: `seedlist 3-1 --check` PASS ('100 seeds, each clean on both settings'; the finish probe '0 of 100 listed seeds refused', 753 s;
+    'a closed floor whose only way down is a climb down: 100 of 100' both settings): boxal/list-check-870d23dcd.txt (d4ec69018).
+    THE LEAD'S RULING ASKED (12:41 PM ET message) on item 2 (A).
+ 2. NAMED REDS so far on f1ddd2d3d (the run was still going at the line: re-run these files on the head and read every count):
+    (A) 'every roll' tests walking RAW rolls by number reach raw seed 1, which throws on Easy (R-165.669 family, 'Normal's plan refused on
+    Easy: ... a blind drop off the piece at x 882-1242, y 2826'); the list refuses seed 1 (it starts at 4), so Play never plays it:
+    w3.test.ts:167/:176/:188/:218/:245, w3Dark31.test.ts:57/:68, w3Descent31.test.ts:36, w3HurtShelf (THE HURT SHELF). The lead's
+    ruling: list indices (the rolls Play plays; pins stay by number) or by number until R-165.669 lands. (B) pins moved on the KIT lane:
+    worldVerdicts.test.ts:31 and darkHarness.test.ts:36 are green alone on the dark lane's 5557440e3 ('# tests 4 # pass 4 # fail 0');
+    darkBots.test.ts:370/:482/:856 (+46-50, 68, 71) and sporeBots.test.ts:71/:157 (+74-80) were being run alone on 5557440e3 at the line
+    (classify them first). (C) dark.test.ts:355: the dark lane's (red alone on 5557440e3).
+    The run on f1ddd2d3d (29 files: standIn31, dark, darkBots, darkHarness, sporeBots, worldVerdicts,
     every w3*31/w3Hurt*/w3Thorns/w3Noise/w3.test, towerTipPass, qaW123, w3Stages, playerText, artDress, finishProbe.test) was RUNNING
     at the line; read its counts (boxal/units-moved-*.tap.txt if copied, else re-run). Known INHERITED red: dark.test.ts:355 (red alone
     on the dark lane's 5557440e3, boxal/dark355-on-5557440e3.tap.txt; owner the dark lane). w3Tower.test: NOT RUN (8 min+ alone).
