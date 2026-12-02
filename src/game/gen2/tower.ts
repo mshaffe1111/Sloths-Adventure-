@@ -491,6 +491,9 @@ export function towerCatches(flow: 'up' | 'down', platforms: readonly Platform[]
   turns: ReadonlyArray<{ id: number; from: number; to: number }> = []): Catch[] {
   overlapRefused.length = 0;
   trimSeams.length = 0;
+  // (and none roofs a hurt bed: its column is the hazard the design lays, R-165.670 (bedColumns))
+  const beds = bedColumns(platforms, gaps);
+  if (beds.length) keepOut = [...keepOut, ...beds];
   const first = layCatches(false, flow, platforms, vines, floorY, width, gaps, level, sealed, keepOut, turns);
   if (flow !== 'down') return first;
   // (going down, a lay that leaves a blind drop is laid once more with every bridge reaching under the fall line it is laid for; a lay
@@ -511,6 +514,21 @@ export function towerCatches(flow: 'up' | 'down', platforms: readonly Platform[]
   // stage verdict named it after the build (Easy 11, 19; Normal 33): the mend's fourth shape-by-shape box, ENG-CATCH-e
   if (misses.length) throw new TowerRefusal(misses[0].line);
   return lay;
+}
+
+/** a hurt bed's column (R-165.670, the lead's ruling (ii), 12-02): the bed's x, from the higher lip of the gap it lies under down to the
+ *  bed's top. The hollow is the hazard the design lays: no catch rule may roof it (towerCatches adds these to its keepOut). On 3-1 seed 1
+ *  Normal (the thorn toy) rule 2's bridge off the far lip ran 760-912 @1121 across the whole hollow (bed 760-846 @1275, lips @927 and
+ *  @1121): the thorns were roofed and the drop read 'floor 1121'. A hurt piece with no gap over it (a hurt shelf off the route) has none */
+export function bedColumns(platforms: readonly Platform[], gaps: ReadonlyArray<{ x0: number; x1: number; y: number }>): Array<{ x0: number; x1: number; y0: number; y1: number }> {
+  const out: Array<{ x0: number; x1: number; y0: number; y1: number }> = [];
+  for (const h of platforms) {
+    if (h.pit !== 'hurt') continue;
+    let top: number | undefined;
+    for (const g of gaps) if (g.x0 <= h.x + 2 && g.x1 >= h.x + h.width - 2 && g.y < h.y && (top === undefined || g.y > top)) top = g.y;
+    if (top !== undefined) out.push({ x0: h.x, x1: h.x + h.width, y0: top, y1: h.y });
+  }
+  return out;
 }
 
 /** the name a down tower's refusal carries: a miss the mend could not mend (towerCatches' guarantee) */
