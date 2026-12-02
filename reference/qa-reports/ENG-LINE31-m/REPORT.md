@@ -1,7 +1,8 @@
 # ENG-LINE31-m REPORT (t-eng-line31-m, on origin/t-eng-line31-k dbcffc6f2). Stamped Wed Dec 2 2:07 PM ET (`TZ=America/New_York date`)
 
 EXACT NEXT STEP:
-1. darkBots whole: RUNNING at the stamp, NOT CLAIMED. Frozen worktree scratchpad/wt-dbcffc6f2 (dbcffc6f2 = this branch's src), npm
+1. darkBots whole: FINISHED after the stamp, `# tests 40 # pass 39 # fail 1` (see (3): #27 :756, the noLevelRead plant's shape search
+   finds no child Normal toy roll 1-40). Was: RUNNING at the stamp. Frozen worktree scratchpad/wt-dbcffc6f2 (dbcffc6f2 = this branch's src), npm
    PID 3659 (node 3688), log scratchpad/logs/darkBots-dbcffc6f2.txt, alone the whole time (only edits and git ran beside it, plus one
    tsc of seconds). It runs on ONE CPU at 100% (node --test runs the file in one process) and prints nothing until the file ends:
    29.7 min at the stamp. Expected '# tests 40 # pass 40 # fail 0'. If the container is gone: `git worktree add <dir> dbcffc6f2;
@@ -55,7 +56,12 @@ EXACT NEXT STEP:
 - Counts: NONE YET (not run: darkBots held the CPUs). Saved as job1-wip-NOT-RUN.patch; nothing here is claimed.
 
 ## (3) darkBots whole, frozen worktree of dbcffc6f2 (this branch's src), alone
-- RUNNING at the stamp, NOT CLAIMED (NEXT STEP 1).
+- DONE after the stamp (the lead: let it finish, nothing else), alone, 39.0 min (duration_ms 2338847), logs/darkBots-dbcffc6f2.txt:
+  `# tests 40 # pass 39 # fail 1`.
+- The red: #27, darkBots.test.ts:756 'every ledge over him read as a step up (noLevelRead, the plant)... (RED; R-165.637: was roll 2 by
+  x 458, roll 19 before)': 'a dip on the toy, child Normal rolls 1-40, where the planted child reads a double and stands, and the
+  unplanted reads a single and does not' (actual undefined): its shape search finds no roll on dbcffc6f2. Its hand-built twin #28 is
+  GREEN. Not traced (the lead's order: nothing else); for the successor or the lead.
 
 ## Gates run
 - wheelStepOff alone on three trees (counts above); the bisect and stage probes; tsc clean on dbcffc6f2 (before the job (1) edits; they are NOT tsc'd).
