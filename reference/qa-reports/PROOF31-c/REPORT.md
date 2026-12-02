@@ -18,4 +18,5 @@ seed, the setting and the line, message the lead, do not fix it.
 - Tree note: each log's HEAD line names a log commit on t-proof31-c; `git diff --stat 5245d8535 HEAD` = only reference/qa-reports/PROOF31-c/.
 - (2) tierBots: '# tests 9 # pass 9 # fail 0' (# skipped 0 # todo 0), EXIT 0. Expected 9/9: MATCH.
 - (3) registrycheck --lists: 17 lists, EXIT 0: 1-1..1-9, 2-1..2-7, 2-9 (no 2-8): MATCH.
+- (3) 1-1: 'the verdicts refuse 0 of 161 listed seeds ' 'PASS (161 seeds, each clean on both settings)', EXIT 0.
 (filled as each run lands)
