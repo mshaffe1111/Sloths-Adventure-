@@ -1,13 +1,10 @@
 # ENG-LINE31-h REPORT (t-eng-line31-h): towerMend:69 fixed at the root (B); R-165.670 / w3Thorns traced, not yet built
 
-EXACT NEXT STEP (Wed Dec 2 12:55 PM ET; AT THE BOX LINE; the successor, read this first):
+EXACT NEXT STEP (Wed Dec 2 1:00 PM ET; AT THE BOX LINE; the successor, read this first):
 0. origin/t-eng-line31-h = 79a87ac91 (step 1, green) + this report commit, on 7f7788dec (origin/t-eng-line31-f). Step (1) is DONE:
    towerMend.test.ts alone '# tests 14 # pass 14 # fail 0'; tower.test.ts alone '# tests 60 # pass 60 # fail 0'; tsc 0.
-   THE LOCK (my tree vs its base 7f7788dec, which reads 89/102 vs main): LOCK LINE BELOW ('## The lock'). If it reads 'not finished',
-   re-run it: on 7f7788dec `npx tsx tools/engine/lockall.ts --layouts 16 --out lock-base.json`, then on this branch
-   `npx tsx tools/engine/lockall.ts --layouts 16 --check lock-base.json` (about 8 minutes each; run them side by side). Only rolls
-   whose FIRST down lay had a miss can move (the fix is in the mend's re-lay only). Any stage it lists: seedlist --check that stage,
-   castBots it vs the base (D170), and tell '@parent' if 3-1 moves.
+   THE LOCK, done: my tree vs its base 7f7788dec (which reads 89/102 vs main): '102/102 stages unchanged' (3264 builds; a control
+   diff sees moves). My fix moves no stage; 3-1's rolls do not move.
 1. R-165.670 (w3Thorns.test.ts :57 :123; still red here: '# tests 7 # pass 5 # fail 2', logs/w3Thorns-79a87ac91.txt). THE ROOT, read
    off 3-1 seed 1 Normal (the thorn toy; logs/thorn-79a87ac91.txt): lip piece 3 (846-1099 @927), far lip piece 4 (537-760 @1121), the
    bed 6 (760-846 @1275, pit 'hurt') with banks 720-760 and 846-886 @1275. Lip 3's left end (fall line 822) drops 348 px into the bed,
@@ -54,8 +51,12 @@ EXACT NEXT STEP (Wed Dec 2 12:55 PM ET; AT THE BOX LINE; the successor, read thi
   (logs/towerMend-fix.txt). tower.test.ts alone with the fix: '# tests 60 # pass 60 # fail 0' (logs/tower-fix.txt).
 
 ## The lock
-(filled at the line; see the commit's own text if this reads 'pending')
-LOCK: pending
+LOCK (Wed Dec 2 1:00 PM ET): 'lock (fix vs base): 102/102 stages unchanged' (logs/lock-fix-vs-base-7f7788dec.txt): 3264 builds
+(102 stages x 16 layouts x both settings), each tree's `lockall.ts --layouts 16 --out` compared part by part (probe/lockdiff.mjs).
+CONTROL: the same diff of an older main lock (reference/qa-reports/FIX-SOIL/lock-main-cdffdc627.json) against this tree lists
+'60/102 stages unchanged', so the diff can see a move. So against main this branch reads exactly what its base reads (89/102, only
+the ruled 1-4, 2-6, 1-8, 2-7, 2-9, 3-x moves); my fix moves NO stage, and 3-1's rolls do not move (no list rewrite owed).
+No seed list moved, so no seedlist --check or castBots run is owed by this change (D170: nothing shipped moved).
 
 ## Polish check
 No screen, art or drawing changed: a lay rule in the mend's re-lay and a test. Nothing reaches Matt's link from this branch. No still is
