@@ -2,3 +2,9 @@
 # tree: c494baa9cdad (code = batch e93f25a1a; later commits add only reference/qa-reports/LAND-1202-a)
 # start: 6:45:09 PM ET Wed 12-02
 == 1-4
+seedlist 1-4: the verdicts refuse 0 of 100 listed seeds
+seedlist 1-4: PASS (100 seeds, each clean on both settings)
+== 1-8
+seedlist 1-8: the verdicts refuse 0 of 100 listed seeds
+seedlist 1-8: PASS (100 seeds, each clean on both settings)
+== 2-4
