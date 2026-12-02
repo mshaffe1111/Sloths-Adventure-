@@ -1423,3 +1423,675 @@ ok 236 - World 1's pool for 1-2 holds only sections that name 1-2; 1-1's holds o
   duration_ms: 0.938543
   type: 'test'
   ...
+# Subtest: a hop roll keeps its soft floors at its shallow depth, not the world's pitDepth (the toy world's is 130)
+ok 237 - a hop roll keeps its soft floors at its shallow depth, not the world's pitDepth (the toy world's is 130)
+  ---
+  duration_ms: 3281.410055
+  type: 'test'
+  ...
+# Subtest: the roll's family weighs the floor sections: a hop roll draws hop sections, a jump roll jump sections
+ok 238 - the roll's family weighs the floor sections: a hop roll draws hop sections, a jump roll jump sections
+  ---
+  duration_ms: 3930.744237
+  type: 'test'
+  ...
+# Subtest: a ledge gap has a catch bough under it; the hollow log is the art's own height; a mushroom perches on its stump
+ok 239 - a ledge gap has a catch bough under it; the hollow log is the art's own height; a mushroom perches on its stump
+  ---
+  duration_ms: 933.894406
+  type: 'test'
+  ...
+# Subtest: a catch bough hangs catchDrop under the gap's lower lip, never a step between the two (a 110 px bough drop, 16 seeds)
+ok 240 - a catch bough hangs catchDrop under the gap's lower lip, never a step between the two (a 110 px bough drop, 16 seeds)
+  ---
+  duration_ms: 1289.051624
+  type: 'test'
+  ...
+# Subtest: a world without floorRoll builds exactly as before (the toy world, 16 seeds)
+ok 241 - a world without floorRoll builds exactly as before (the toy world, 16 seeds)
+  ---
+  duration_ms: 1774.028726
+  type: 'test'
+  ...
+# Subtest: the golden seed (a 'find' socket in a required section): one a roll, more than 200 px up past a double, a mushroom within 260 px under it
+ok 242 - the golden seed (a 'find' socket in a required section): one a roll, more than 200 px up past a double, a mushroom within 260 px under it
+  ---
+  duration_ms: 1004.611905
+  type: 'test'
+  ...
+# Subtest: no shipped gen2 stage has a soft floor under the death line or under a bank's foot
+ok 243 - no shipped gen2 stage has a soft floor under the death line or under a bank's foot
+  ---
+  duration_ms: 36928.034282
+  type: 'test'
+  ...
+# Subtest: 8-6's dark glides (five shipped Normal rolls had a floor running under a bank's foot, 51-85 px): every shipped seed on Normal
+ok 244 - 8-6's dark glides (five shipped Normal rolls had a floor running under a bank's foot, 51-85 px): every shipped seed on Normal
+  ---
+  duration_ms: 3587.162667
+  type: 'test'
+  ...
+# Subtest: a bank beside a pit reaches past its floor, any slot: every listed World 1 stage builds with no slot under a bank
+ok 245 - a bank beside a pit reaches past its floor, any slot: every listed World 1 stage builds with no slot under a bank
+  ---
+  duration_ms: 46858.322425
+  type: 'test'
+  ...
+# Subtest: HUD bar along the route: on the out-and-back toy the bar rises through the out leg, never goes back, and reads 1 at the totem (the middle bot, the real engine); RED on today's measure
+ok 246 - HUD bar along the route: on the out-and-back toy the bar rises through the out leg, never goes back, and reads 1 at the totem (the middle bot, the real engine); RED on today's measure
+  ---
+  duration_ms: 3227.435462
+  type: 'test'
+  ...
+# Subtest: HUD bar along the route: a stage of one leg has no route bar (the travel mode's own measure, exactly as before)
+ok 247 - HUD bar along the route: a stage of one leg has no route bar (the travel mode's own measure, exactly as before)
+  ---
+  duration_ms: 0.139854
+  type: 'test'
+  ...
+# Subtest: the post's letters are moments of play: 'post:letter' at the first letter posted, 'post:letter:<n>' at the nth (the real engine on the post toy, the engine's moments a wayside line waits on); RED with the moment off
+ok 248 - the post's letters are moments of play: 'post:letter' at the first letter posted, 'post:letter:<n>' at the nth (the real engine on the post toy, the engine's moments a wayside line waits on); RED with the moment off
+  ---
+  duration_ms: 425.425265
+  type: 'test'
+  ...
+# Subtest: normal: the same pieces are flown once; a piece moved, broken or taken out after a judge is judged afresh
+ok 249 - normal: the same pieces are flown once; a piece moved, broken or taken out after a judge is judged afresh
+  ---
+  duration_ms: 3.103511
+  type: 'test'
+  ...
+# Subtest: easy: the same pieces are flown once; a piece moved, broken or taken out after a judge is judged afresh
+ok 250 - easy: the same pieces are flown once; a piece moved, broken or taken out after a judge is judged afresh
+  ---
+  duration_ms: 0.623856
+  type: 'test'
+  ...
+# Subtest: 1-1's built stages (3 proven seeds, both settings): every piece's clean way is the full flights' answer
+ok 251 - 1-1's built stages (3 proven seeds, both settings): every piece's clean way is the full flights' answer
+  ---
+  duration_ms: 1336.447652
+  type: 'test'
+  ...
+# Subtest: the drop judge reads the design's real-engine flight (2-4.md, swingLog.ts): share to 2 points, wait to 0.1 s
+ok 252 - the drop judge reads the design's real-engine flight (2-4.md, swingLog.ts): share to 2 points, wait to 0.1 s
+  ---
+  duration_ms: 137.435948
+  type: 'test'
+  ...
+# Subtest: the drop judge agrees with the engine itself (RealPlay at 30 fps) press by press on `long`, every 4th frame of both clocks
+ok 253 - the drop judge agrees with the engine itself (RealPlay at 30 fps) press by press on `long`, every 4th frame of both clocks
+  ---
+  duration_ms: 3557.169685
+  type: 'test'
+  ...
+# Subtest: the toy: a liana over `long` laid by place `river` after the liana builds clean on both settings, the river under the liana
+ok 254 - the toy: a liana over `long` laid by place `river` after the liana builds clean on both settings, the river under the liana
+  ---
+  duration_ms: 873.188767
+  type: 'test'
+  ...
+# Subtest: PLANTED: the toy with its logs taken out is refused (riverFaults and levelCheck)
+ok 255 - PLANTED: the toy with its logs taken out is refused (riverFaults and levelCheck)
+  ---
+  duration_ms: 888.643697
+  type: 'test'
+  ...
+# Subtest: PLANTED: logs too far apart for the drop are refused by the judge by name, on every roll
+ok 256 - PLANTED: logs too far apart for the drop are refused by the judge by name, on every roll
+  ---
+  duration_ms: 11602.397121
+  type: 'test'
+  ...
+# Subtest: the hop rule gives way only under a liana: gap280 (Normal's row; Easy pairs it with `deep`) passes under one, fails both checks without
+ok 257 - the hop rule gives way only under a liana: gap280 (Normal's row; Easy pairs it with `deep`) passes under one, fails both checks without
+  ---
+  duration_ms: 381.213016
+  type: 'test'
+  ...
+# Subtest: a liana no bank reaches is caught from the log (beat 4); on Easy its river runs at most 80 px/s
+ok 258 - a liana no bank reaches is caught from the log (beat 4); on Easy its river runs at most 80 px/s
+  ---
+  duration_ms: 1131.901342
+  type: 'test'
+  ...
+# Subtest: PLANTED (ENG-24f, the lead's ruling 11-19): a liana over a river's TAIL is judged by World 1's FAR rule, never the log-drop share
+ok 259 - PLANTED (ENG-24f, the lead's ruling 11-19): a liana over a river's TAIL is judged by World 1's FAR rule, never the log-drop share
+  ---
+  duration_ms: 3.633663
+  type: 'test'
+  ...
+# Subtest: the toys' pool is TOY_POOL exactly, by id: none of the bricks that joined W3_LEVEL after 0060fbd26 (the shelves, the shared bounce and shaped-climb bricks)
+ok 260 - the toys' pool is TOY_POOL exactly, by id: none of the bricks that joined W3_LEVEL after 0060fbd26 (the shelves, the shared bounce and shaped-climb bricks)
+  ---
+  duration_ms: 5.761279
+  type: 'test'
+  ...
+# Subtest: PLANT: a brick added to World 3's live pool -> the live pool rolls it, the toy's pool and roll are unmoved (seeds 1-4, Normal)
+ok 261 - PLANT: a brick added to World 3's live pool -> the live pool rolls it, the toy's pool and roll are unmoved (seeds 1-4, Normal)
+  ---
+  duration_ms: 2211.502666
+  type: 'test'
+  ...
+# Subtest: PLANT (the lead's ruling 11-30, data not ids): a SOCKET change to a shared brick in the live pool (w3-ledge's sockets emptied) -> the toy's pool is the frozen data and its roll unmoved (seeds 1-4, Normal)
+ok 262 - PLANT (the lead's ruling 11-30, data not ids): a SOCKET change to a shared brick in the live pool (w3-ledge's sockets emptied) -> the toy's pool is the frozen data and its roll unmoved (seeds 1-4, Normal)
+  ---
+  duration_ms: 1154.867786
+  type: 'test'
+  ...
+# Subtest: p is a NOW letter laid by a piece on a clock: a node with none fails by name, one with one passes
+ok 263 - p is a NOW letter laid by a piece on a clock: a node with none fails by name, one with one passes
+  ---
+  duration_ms: 1.405079
+  type: 'test'
+  ...
+# Subtest: 2-6's draft row: its four wheel nodes (T, X, W, S p) hold their wheels, both settings
+ok 264 - 2-6's draft row: its four wheel nodes (T, X, W, S p) hold their wheels, both settings
+  ---
+  duration_ms: 481.269506
+  type: 'test'
+  ...
+# Subtest: the bar: Easy is never tighter than Normal; both at least 6 frames (0.20 s)
+ok 265 - the bar: Easy is never tighter than Normal; both at least 6 frames (0.20 s)
+  ---
+  duration_ms: 0.951182
+  type: 'test'
+  ...
+# Subtest: one margin, GREEN: at the toy's lock every court liana's press on ONE keeps the bar early and late, gen2 clean, seeds 1-4, both settings
+ok 266 - one margin, GREEN: at the toy's lock every court liana's press on ONE keeps the bar early and late, gen2 clean, seeds 1-4, both settings
+  ---
+  duration_ms: 3509.655
+  type: 'test'
+  ...
+# Subtest: one margin, REFUSED: at lock 0.06 ONE still lands (the old check is blind) but its late side is under the bar, named in gen2's errors, both settings
+ok 267 - one margin, REFUSED: at lock 0.06 ONE still lands (the old check is blind) but its late side is under the bar, named in gen2's errors, both settings
+  ---
+  duration_ms: 891.7728
+  type: 'test'
+  ...
+# Subtest: the court's catch is never looser than the engine: the traced log-end press lands only if it lands released too
+ok 268 - the court's catch is never looser than the engine: the traced log-end press lands only if it lands released too
+  ---
+  duration_ms: 0.552329
+  type: 'test'
+  ...
+# Subtest: the court judge is never looser than the engine: 2-9's draft at lock 0.92 Normal is refused, as the engine refuses it
+ok 269 - the court judge is never looser than the engine: 2-9's draft at lock 0.92 Normal is refused, as the engine refuses it
+  ---
+  duration_ms: 6.282142
+  type: 'test'
+  ...
+# Subtest: a section's teapot room keeps its basket and its trough through placeRoom, and passes puzzleCheck
+ok 270 - a section's teapot room keeps its basket and its trough through placeRoom, and passes puzzleCheck
+  ---
+  duration_ms: 109.184995
+  type: 'test'
+  ...
+# Subtest: every seed builds a stage that passes levelCheck (and its puzzle room passes puzzleCheck)
+ok 271 - every seed builds a stage that passes levelCheck (and its puzzle room passes puzzleCheck)
+  ---
+  duration_ms: 724.427018
+  type: 'test'
+  ...
+# Subtest: the same seed gives the same stage; different seeds give different stages
+ok 272 - the same seed gives the same stage; different seeds give different stages
+  ---
+  duration_ms: 821.977344
+  type: 'test'
+  ...
+# Subtest: it is as long as the time model asks (at least 2 minutes for the quick player), by construction and checked after
+ok 273 - it is as long as the time model asks (at least 2 minutes for the quick player), by construction and checked after
+  ---
+  duration_ms: 192.829259
+  type: 'test'
+  ...
+# Subtest: Easy and Normal share the layout seed: the same sections in the same order, Easy with narrower jumps and wider landings
+ok 274 - Easy and Normal share the layout seed: the same sections in the same order, Easy with narrower jumps and wider landings
+  ---
+  duration_ms: 550.694672
+  type: 'test'
+  ...
+# Subtest: teaching and the opening seconds: nothing hurts early, and the spider tip comes before the first spider
+ok 275 - teaching and the opening seconds: nothing hurts early, and the spider tip comes before the first spider
+  ---
+  duration_ms: 248.428245
+  type: 'test'
+  ...
+# Subtest: a harvest lays enough flowers for its goal; a hand-built stage is refused
+ok 276 - a harvest lays enough flowers for its goal; a hand-built stage is refused
+  ---
+  duration_ms: 240.634891
+  type: 'test'
+  ...
+# Subtest: the difficulty bands climb world by world and every stage stays inside its own band
+ok 277 - the difficulty bands climb world by world and every stage stays inside its own band
+  ---
+  duration_ms: 0.269244
+  type: 'test'
+  ...
+# Subtest: linked pairs are both or neither (A7), props go through the world emitter, the room is placed on the stitched platforms
+ok 278 - linked pairs are both or neither (A7), props go through the world emitter, the room is placed on the stitched platforms
+  ---
+  duration_ms: 344.855689
+  type: 'test'
+  ...
+# Subtest: local repair before a re-roll: a section that cannot be crossed is swapped at its slot
+ok 279 - local repair before a re-roll: a section that cannot be crossed is swapped at its slot
+  ---
+  duration_ms: 608.787109
+  type: 'test'
+  ...
+# Subtest: a world with no sub-blocks lays exactly what it laid before sub-blocks came in (the curated seeds' geometry holds)
+ok 280 - a world with no sub-blocks lays exactly what it laid before sub-blocks came in (the curated seeds' geometry holds)
+  ---
+  duration_ms: 213.380885
+  type: 'test'
+  ...
+# Subtest: Easy rolls every socket the way Normal does (the same chance per socket, the same props), only its rules differ
+ok 281 - Easy rolls every socket the way Normal does (the same chance per socket, the same props), only its rules differ
+  ---
+  duration_ms: 373.539443
+  type: 'test'
+  ...
+# Subtest: sub-blocks: one version rolled per use, every version taking its turn before one comes back, Easy laying Normal's
+ok 282 - sub-blocks: one version rolled per use, every version taking its turn before one comes back, Easy laying Normal's
+  ---
+  duration_ms: 500.481518
+  type: 'test'
+  ...
+# Subtest: water on Easy (Matt, 2026-10-28): land falls are soft on Easy, water still costs a life there, and it is warned first
+ok 283 - water on Easy (Matt, 2026-10-28): land falls are soft on Easy, water still costs a life there, and it is warned first
+  ---
+  duration_ms: 439.518678
+  type: 'test'
+  ...
+# Subtest: a purge or gauntlet lays its goal's animals: the top-up, Poisson-spaced, never early nor at a flag; Easy held to easyMode's goal
+ok 284 - a purge or gauntlet lays its goal's animals: the top-up, Poisson-spaced, never early nor at a flag; Easy held to easyMode's goal
+  ---
+  duration_ms: 1923.956323
+  type: 'test'
+  ...
+# Subtest: the length loop converges: every roll lands in its window (or ships long, said so), and Easy's quick player makes the floor
+ok 285 - the length loop converges: every roll lands in its window (or ships long, said so), and Easy's quick player makes the floor
+  ---
+  duration_ms: 4061.995361
+  type: 'test'
+  ...
+# Subtest: a soft pit's way out is one plain jump at a time onto a tread a kid's thumb lands on, at any pitDepth (the kid bot at 85%+)
+ok 286 - a soft pit's way out is one plain jump at a time onto a tread a kid's thumb lands on, at any pitDepth (the kid bot at 85%+)
+  ---
+  duration_ms: 9188.081166
+  type: 'test'
+  ...
+# Subtest: a prop's threat is paid from its section's threat budget like a creature's (sockets in order); no threat, nothing changes
+ok 287 - a prop's threat is paid from its section's threat budget like a creature's (sockets in order); no threat, nothing changes
+  ---
+  duration_ms: 245.275637
+  type: 'test'
+  ...
+# Subtest: each roll's theme favours a third to a half of a big world's sections: rolls differ more, every section still comes, no rule broken
+ok 288 - each roll's theme favours a third to a half of a big world's sections: rolls differ more, every section still comes, no rule broken
+  ---
+  duration_ms: 2364.378249
+  type: 'test'
+  ...
+# Subtest: Easy's animals are a subset of Normal's: the spacing is decided once, on Normal's plan, and Easy drops from that list
+ok 289 - Easy's animals are a subset of Normal's: the spacing is decided once, on Normal's plan, and Easy drops from that list
+  ---
+  duration_ms: 2985.250496
+  type: 'test'
+  ...
+# Subtest: a liana swings by itself and its perch is sized from the release window (Easy 300 ms, Normal 167 ms); a vine climbs
+ok 290 - a liana swings by itself and its perch is sized from the release window (Easy 300 ms, Normal 167 ms); a vine climbs
+  ---
+  duration_ms: 2972.774915
+  type: 'test'
+  ...
+# Subtest: World 6's water: a section's water gap is water on any world and setting (a life, warned), and a tide rises over a mudflat
+ok 291 - World 6's water: a section's water gap is water on any world and setting (a life, warned), and a tide rises over a mudflat
+  ---
+  duration_ms: 326.137422
+  type: 'test'
+  ...
+# Subtest: a soft pit under a liana climbs back to the swing's ledge, never forward to its perch (the swing stays the way over)
+ok 292 - a soft pit under a liana climbs back to the swing's ledge, never forward to its perch (the swing stays the way over)
+  ---
+  duration_ms: 1556.39194
+  type: 'test'
+  ...
+# Subtest: a liana costs what a self-swinging swing takes (wait for the window, ride it), so a liana-heavy stage holds the inspector's 2:00
+ok 293 - a liana costs what a self-swinging swing takes (wait for the window, ride it), so a liana-heavy stage holds the inspector's 2:00
+  ---
+  duration_ms: 4737.246263
+  type: 'test'
+  ...
+# Subtest: a perch past a liana too narrow or too high for the release window is widened, then levelled, rather than refused
+ok 294 - a perch past a liana too narrow or too high for the release window is widened, then levelled, rather than refused
+  ---
+  duration_ms: 11958.205798
+  type: 'test'
+  ...
+# Subtest: gen2's liana model is the engine's: the same swing numbers and the same release window, or this fails
+ok 295 - gen2's liana model is the engine's: the same swing numbers and the same release window, or this fails
+  ---
+  duration_ms: 86.924121
+  type: 'test'
+  ...
+# Subtest: a stage's required sections come up on every roll (placed by the plan, never swapped or trimmed away), on Easy too
+ok 296 - a stage's required sections come up on every roll (placed by the plan, never swapped or trimmed away), on Easy too
+  ---
+  duration_ms: 4289.733419
+  type: 'test'
+  ...
+# Subtest: a glide gap (World 8): past the double jump on Normal, never past what levelCheck links, laid within it on both settings
+ok 297 - a glide gap (World 8): past the double jump on Normal, never past what levelCheck links, laid within it on both settings
+  ---
+  duration_ms: 3.731449
+  type: 'test'
+  ...
+# Subtest: a soft gap (World 8's dark): in a world whose falls cost a life, a gap rule with `soft` keeps a soft pit; the others stay deadly
+ok 298 - a soft gap (World 8's dark): in a world whose falls cost a life, a gap rule with `soft` keeps a soft pit; the others stay deadly
+  ---
+  duration_ms: 167.35895
+  type: 'test'
+  ...
+# Subtest: a seed whose build fails is never played: the game's road plays a clean seed, the same stage on both settings
+ok 299 - a seed whose build fails is never played: the game's road plays a clean seed, the same stage on both settings
+  ---
+  duration_ms: 12413.507473
+  type: 'test'
+  ...
+# Subtest: a clean seed is played as asked
+ok 300 - a clean seed is played as asked
+  ---
+  duration_ms: 196.281491
+  type: 'test'
+  ...
+# Subtest: the game's road never builds a gen2 roll without the guard
+ok 301 - the game's road never builds a gen2 roll without the guard
+  ---
+  duration_ms: 0.987343
+  type: 'test'
+  ...
+# Subtest: Easy is Normal's stage or fails by name: never a plan of its own (the red team's seeds)
+ok 302 - Easy is Normal's stage or fails by name: never a plan of its own (the red team's seeds)
+  ---
+  duration_ms: 4028.136393
+  type: 'test'
+  ...
+# Subtest: every V-rule breach is a roll error (planted: never left to whether the data happens to carry one)
+ok 303 - every V-rule breach is a roll error (planted: never left to whether the data happens to carry one)
+  ---
+  duration_ms: 0.326003
+  type: 'test'
+  ...
+# Subtest: a seed whose build throws is walked past, never thrown to the player
+ok 304 - a seed whose build throws is walked past, never thrown to the player
+  ---
+  duration_ms: 273.085034
+  type: 'test'
+  ...
+# Subtest: World 2 ground, normal: place 'river' lays the far bank the row's width past 'after', level; the water is a river gap; the crossing is a ride
+ok 305 - World 2 ground, normal: place 'river' lays the far bank the row's width past 'after', level; the water is a river gap; the crossing is a ride
+  ---
+  duration_ms: 8.280788
+  type: 'test'
+  ...
+# Subtest: World 2 ground, easy: place 'river' lays the far bank the row's width past 'after', level; the water is a river gap; the crossing is a ride
+ok 306 - World 2 ground, easy: place 'river' lays the far bank the row's width past 'after', level; the water is a river gap; the crossing is a ride
+  ---
+  duration_ms: 0.863767
+  type: 'test'
+  ...
+# Subtest: World 6 ground, normal: place 'river' lays the far bank the row's width past 'after', level; the water is a river gap; the crossing is a ride
+ok 307 - World 6 ground, normal: place 'river' lays the far bank the row's width past 'after', level; the water is a river gap; the crossing is a ride
+  ---
+  duration_ms: 0.257418
+  type: 'test'
+  ...
+# Subtest: World 6 ground, easy: place 'river' lays the far bank the row's width past 'after', level; the water is a river gap; the crossing is a ride
+ok 308 - World 6 ground, easy: place 'river' lays the far bank the row's width past 'after', level; the water is a river gap; the crossing is a ride
+  ---
+  duration_ms: 0.25523
+  type: 'test'
+  ...
+# Subtest: place 'river' fails by name: a row the world lacks, a world with no river table, a mirrored section
+ok 309 - place 'river' fails by name: a row the world lacks, a world with no river table, a mirrored section
+  ---
+  duration_ms: 0.791137
+  type: 'test'
+  ...
+# Subtest: World 2 ground, normal: a rolled stage lays each river's water and its logs, fair by riverFaults, and the check passes them
+ok 310 - World 2 ground, normal: a rolled stage lays each river's water and its logs, fair by riverFaults, and the check passes them
+  ---
+  duration_ms: 180.81587
+  type: 'test'
+  ...
+# Subtest: World 2 ground, easy: a rolled stage lays each river's water and its logs, fair by riverFaults, and the check passes them
+ok 311 - World 2 ground, easy: a rolled stage lays each river's water and its logs, fair by riverFaults, and the check passes them
+  ---
+  duration_ms: 68.09119
+  type: 'test'
+  ...
+# Subtest: World 6 ground, normal: a rolled stage lays each river's water and its logs, fair by riverFaults, and the check passes them
+ok 312 - World 6 ground, normal: a rolled stage lays each river's water and its logs, fair by riverFaults, and the check passes them
+  ---
+  duration_ms: 38.510259
+  type: 'test'
+  ...
+# Subtest: World 6 ground, easy: a rolled stage lays each river's water and its logs, fair by riverFaults, and the check passes them
+ok 313 - World 6 ground, easy: a rolled stage lays each river's water and its logs, fair by riverFaults, and the check passes them
+  ---
+  duration_ms: 29.675175
+  type: 'test'
+  ...
+# Subtest: dropsOf: a fall in a deep river is a life in its water, in a safe one a splash back to the bank he left; a log is never a floor
+ok 314 - dropsOf: a fall in a deep river is a life in its water, in a safe one a splash back to the bank he left; a log is never a floor
+  ---
+  duration_ms: 14.13061
+  type: 'test'
+  ...
+# Subtest: checkStage holds every log river to riverFaults (planted: logs pulled out of step, a near bank cut under the board)
+ok 315 - checkStage holds every log river to riverFaults (planted: logs pulled out of step, a near bank cut under the board)
+  ---
+  duration_ms: 45.38187
+  type: 'test'
+  ...
+# Subtest: World 6's own kit (6-2, its sections, its finish-free roll) lays a river section from World 2's rows, fair and clean on both settings
+ok 316 - World 6's own kit (6-2, its sections, its finish-free roll) lays a river section from World 2's rows, fair and clean on both settings
+  ---
+  duration_ms: 247.941322
+  type: 'test'
+  ...
+# Subtest: drop.unwarned: painted water wants Dot's line at the FIRST water only, no sign; a dark void still wants both, every time (planted)
+ok 317 - drop.unwarned: painted water wants Dot's line at the FIRST water only, no sign; a dark void still wants both, every time (planted)
+  ---
+  duration_ms: 1.016323
+  type: 'test'
+  ...
+# Subtest: floor.unmarked: a gap laid AS water, or inside a river, is marked by its water; the same gap with no water is unmarked (planted)
+ok 318 - floor.unmarked: a gap laid AS water, or inside a river, is marked by its water; the same gap with no water is unmarked (planted)
+  ---
+  duration_ms: 1.235821
+  type: 'test'
+  ...
+# Subtest: a river row's petals ride its logs on the built stage, and the check holds them reached (World 2's rows, both settings)
+ok 319 - a river row's petals ride its logs on the built stage, and the check holds them reached (World 2's rows, both settings)
+  ---
+  duration_ms: 80.252222
+  type: 'test'
+  ...
+# Subtest: gen2 1-1: one golden seed, in the seed perch's own find socket (16 proven seeds and Roll A, both settings)
+ok 320 - gen2 1-1: one golden seed, in the seed perch's own find socket (16 proven seeds and Roll A, both settings)
+  ---
+  duration_ms: 9385.472719
+  type: 'test'
+  ...
+# Subtest: the bar: four counts, the bite the fourth, out of a creak at the end of the third; Easy stretches it; the count reads 1-4
+ok 321 - the bar: four counts, the bite the fourth, out of a creak at the end of the third; Easy stretches it; the count reads 1-4
+  ---
+  duration_ms: 5.850575
+  type: 'test'
+  ...
+# Subtest: the lay: a snap row is stones 80 px wide, solid, painted by the pad piece, biting on the row's bar; a wave each a count later
+ok 322 - the lay: a snap row is stones 80 px wide, solid, painted by the pad piece, biting on the row's bar; a wave each a count later
+  ---
+  duration_ms: 0.878738
+  type: 'test'
+  ...
+# Subtest: the window against 2-5.md's flight (out/snapClock-*.txt): within 0.05 s, never over it
+ok 323 - the window against 2-5.md's flight (out/snapClock-*.txt): within 0.05 s, never over it
+  ---
+  duration_ms: 16.346848
+  type: 'test'
+  ...
+# Subtest: snapFaults: the toy rows are fair on a built stage; padFaults leaves snap stones to it (one model per rule)
+ok 324 - snapFaults: the toy rows are fair on a built stage; padFaults leaves snap stones to it (one model per rule)
+  ---
+  duration_ms: 324.950538
+  type: 'test'
+  ...
+# Subtest: snapFaults: each rule, planted on a built pond, is caught and names itself
+ok 325 - snapFaults: each rule, planted on a built pond, is caught and names itself
+  ---
+  duration_ms: 795.975485
+  type: 'test'
+  ...
+# Subtest: snapFaults by setting (BUILD-25): a Normal build skips Easy's comparison (its Easy twin is what Easy plays); an Easy build, and a call with no setting, still judge it
+ok 326 - snapFaults by setting (BUILD-25): a Normal build skips Easy's comparison (its Easy twin is what Easy plays); an Easy build, and a call with no setting, still judge it
+  ---
+  duration_ms: 117.806235
+  type: 'test'
+  ...
+# Subtest: PadRow.clock (BUILD-25, 2-5.md "one count for the whole river"): two rows naming one clock keep ONE bar; two bars under one name throw; unnamed, each row its own
+ok 327 - PadRow.clock (BUILD-25, 2-5.md "one count for the whole river"): two rows naming one clock keep ONE bar; two bars under one name throw; unnamed, each row its own
+  ---
+  duration_ms: 65.03132
+  type: 'test'
+  ...
+# Subtest: level with the banks (ENG-25c): every floor of a snap pond stands with its top level with the banks, as 2-5.md's flight flew it
+ok 328 - level with the banks (ENG-25c): every floor of a snap pond stands with its top level with the banks, as 2-5.md's flight flew it
+  ---
+  duration_ms: 246.548864
+  type: 'test'
+  ...
+# Subtest: in play: a snap stone is a floor always; it bites only on four, out of its creak; the bite HOLDS him (no knock off the stone)
+ok 329 - in play: a snap stone is a floor always; it bites only on four, out of its creak; the bite HOLDS him (no knock off the stone)
+  ---
+  duration_ms: 216.471293
+  type: 'test'
+  ...
+# Subtest: the straddle (ENG-25c, the lead's ruling 11-19): a stone bites him only when his MIDDLE is over it, not one his toes barely touch
+ok 330 - the straddle (ENG-25c, the lead's ruling 11-19): a stone bites him only when his MIDDLE is over it, not one his toes barely touch
+  ---
+  duration_ms: 210.755918
+  type: 'test'
+  ...
+# Subtest: SNAP_FAIR cites 2-5.md's flown tap (13 frames) and its rulings
+ok 331 - SNAP_FAIR cites 2-5.md's flown tap (13 frames) and its rulings
+  ---
+  duration_ms: 0.169994
+  type: 'test'
+  ...
+# Subtest: the jaw's frames read as the bar: counts 1-3 open a notch each; four claps (SNAP) and holds shut (SHUT); five on the sheet
+ok 332 - the jaw's frames read as the bar: counts 1-3 open a notch each; four claps (SNAP) and holds shut (SHUT); five on the sheet
+  ---
+  duration_ms: 0.266097
+  type: 'test'
+  ...
+# Subtest: a teaching row (R-165.337): the bite jolts and holds him as any bite does, and costs no heart; planted: the same row without freeBite costs one
+ok 333 - a teaching row (R-165.337): the bite jolts and holds him as any bite does, and costs no heart; planted: the same row without freeBite costs one
+  ---
+  duration_ms: 215.186084
+  type: 'test'
+  ...
+# Subtest: the wide stone's model (snapBeat) against the flights: BUILD-29-b's Normal 130+60 and ENG-STONE29's Easy 130+90, count for count
+ok 334 - the wide stone's model (snapBeat) against the flights: BUILD-29-b's Normal 130+60 and ENG-STONE29's Easy 130+90, count for count
+  ---
+  duration_ms: 17.212286
+  type: 'test'
+  ...
+# Subtest: the wide stone laid: 130 px wide, its own band, 80 px rows unchanged
+ok 335 - the wide stone laid: 130 px wide, its own band, 80 px rows unchanged
+  ---
+  duration_ms: 0.362363
+  type: 'test'
+  ...
+# Subtest: the wide stone at its measured band passes on a built stage and keeps the counts; the 80 px stone is judged as before
+ok 336 - the wide stone at its measured band passes on a built stage and keeps the counts; the 80 px stone is judged as before
+  ---
+  duration_ms: 711.980898
+  type: 'test'
+  ...
+# Subtest: the wide stone refused, each by name: 30 px of water (off the beat), Normal water on Easy, too wide, a count unflown, 4 in step, a mixed run, a knife-edge count
+ok 337 - the wide stone refused, each by name: 30 px of water (off the beat), Normal water on Easy, too wide, a count unflown, 4 in step, a mixed run, a knife-edge count
+  ---
+  duration_ms: 498.517336
+  type: 'test'
+  ...
+# Subtest: the calm between passes: World 6 and World 8 keep the numbers they shipped with, and a world writes its own band
+ok 338 - the calm between passes: World 6 and World 8 keep the numbers they shipped with, and a world writes its own band
+  ---
+  duration_ms: 1.430586
+  type: 'test'
+  ...
+# Subtest: a world's table gives its props by tag, and the sockets any section lists ask by the same tags
+ok 339 - a world's table gives its props by tag, and the sockets any section lists ask by the same tags
+  ---
+  duration_ms: 0.30719
+  type: 'test'
+  ...
+# Subtest: a hide lays a bush centred on its spot; a watcher looks along its bank and the pieces joined to it, never past a gap
+ok 340 - a hide lays a bush centred on its spot; a watcher looks along its bank and the pieces joined to it, never past a gap
+  ---
+  duration_ms: 0.975517
+  type: 'test'
+  ...
+# Subtest: a watcher's own-bank socket watches the piece it stands on only; a scare run sets him back to its start and keeps no hides
+ok 341 - a watcher's own-bank socket watches the piece it stands on only; a scare run sets him back to its start and keeps no hides
+  ---
+  duration_ms: 0.25648
+  type: 'test'
+  ...
+# Subtest: the clip: a watched stretch ends a little past its last hide, and one with nowhere to hide is no watched stretch
+ok 342 - the clip: a watched stretch ends a little past its last hide, and one with nowhere to hide is no watched stretch
+  ---
+  duration_ms: 0.247394
+  type: 'test'
+  ...
+# Subtest: the fairness check names each planted fault, and passes the same stretch laid fair
+ok 343 - the fairness check names each planted fault, and passes the same stretch laid fair
+  ---
+  duration_ms: 0.548571
+  type: 'test'
+  ...
+# Subtest: World 6's watched water (6-2, as the game builds it, 6 rolls, both settings): every stretch is fair and the watcher's rule holds on it
+ok 344 - World 6's watched water (6-2, as the game builds it, 6 rolls, both settings): every stretch is fair and the watcher's rule holds on it
+  ---
+  duration_ms: 1477.855492
+  type: 'test'
+  ...
+# Subtest: World 8's roosts (8-2, as the game builds it, 6 rolls, both settings): every stretch is fair and the watcher's rule holds on it
+ok 345 - World 8's roosts (8-2, as the game builds it, 6 rolls, both settings): every stretch is fair and the watcher's rule holds on it
+  ---
+  duration_ms: 8335.338216
+  type: 'test'
+  ...
+# Subtest: World 8's sleeping-bat run (8-1, as the game builds it, 6 rolls, both settings): every stretch is fair and the watcher's rule holds on it
+ok 346 - World 8's sleeping-bat run (8-1, as the game builds it, 6 rolls, both settings): every stretch is fair and the watcher's rule holds on it
+  ---
+  duration_ms: 2496.069644
+  type: 'test'
+  ...
+# Subtest: a world that brings only a table (the toy world, 8 seeds, both settings): its hides and its watcher are laid, clipped and fair
+ok 347 - a world that brings only a table (the toy world, 8 seeds, both settings): its hides and its watcher are laid, clipped and fair
+  ---
+  duration_ms: 1090.329733
+  type: 'test'
+  ...
+# Subtest: planted: the same table with its calm under the floor is refused by the check on the laid stage
+ok 348 - planted: the same table with its calm under the floor is refused by the check on the laid stage
+  ---
+  duration_ms: 252.731767
+  type: 'test'
+  ...
