@@ -1,13 +1,11 @@
-// ENG-THORN probe: can a `hurt` jump place (a hollow over World 3's thorn floor) sit in a DOWN tower (3-1's draft row)?
+// ENG-THORN probe: can a `hurt` jump place (a hollow over World 3's thorn floor) sit in a DOWN tower (3-1's listed row)?
 //   npx tsx tools/engine/runs/thornTower.ts
 import '../../../src/game/headlessDom.ts';
-import { readyDraft } from '../draft.ts';
 import { generateAllLevels } from '../../../src/game/worldsData.ts';
 import { buildGen2Stage } from '../../../src/game/gen2/pipeline.ts';
 import { LISTED } from '../../../src/game/gen2/listed.ts';
 import { W3_DOWN } from '../../../src/game/gen2/worlds/w3.ts';
 import type { SectionTemplate, WorldKit } from '../../../src/game/gen2/types.ts';
-readyDraft('3-1');
 const cfg = { ...generateAllLevels().find((c) => c.id === '3-1' && !c.secret)!, unlocked: true };
 const base = LISTED['3-1'].kit();
 const drops = W3_DOWN.find((s) => s.pieces.some((p) => p.key === 'b' && p.place.kind === 'jump'))!;

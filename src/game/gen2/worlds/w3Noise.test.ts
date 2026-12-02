@@ -1,6 +1,6 @@
 /**
  * THE NOISE CHANNEL on a REAL World 3 row (ENG-NOISE; level.md rule 23): the three toys of 3-5.md 'The engine order' 1, played on 3-1's
- * DRAFT row (stageTable.ts DRAFT_TABLE: World 3's own kit, w3.ts, going down), readied as the tools ready it, built by gen2 and played in
+ * row (STAGE_TABLE, listed since KIT-W3a box ah/ak; World 3's own kit, w3.ts, going down), built by gen2 and played in
  * the real engine at 30 fps (realPlay.ts). The animal is World 3's own ocelot (W3_CAST's row; its def from the registry, predators/
  * world3.ts OCELOT). World 3's kit has no chime stone, moss or sleeper yet (ENG-LURE, 3-5's moss, ENG-VINE lay them): each toy adds ONE
  * test-only section to that row's pool, here only (W3_DOWN and the draft row are untouched).
@@ -10,7 +10,7 @@
  * The toy toys of 11-19 (a toy kit) are gen2/noiseRow.test.ts.
  */
 import '../../headlessDom.ts';
-import { readied, readyDraft } from '../../../../tools/engine/draft.ts';
+import { readyDraft } from '../../../../tools/engine/draft.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateAllLevels } from '../../worldsData.ts';
@@ -30,13 +30,13 @@ import type { CreatureDef, SectionTemplate, WorldKit } from '../types.ts';
 import type { Enemy, LevelConfig, Platform } from '../../types.ts';
 import { W3_CAST } from './w3.ts';
 import { toyBase } from '../toyRowHarness.ts';
-import { draftRow } from './stageTable.ts';
+import { draftRow, stageRow } from './stageTable.ts';
 
 const DRAFT = '3-1';
 /** the drop toys' row (ENG-DROP, R-165.562): 3-2's DRAFT, World 3's kit laid ALONG (DRAFT_TABLE '3-2'). The toy declares its drop
  *  (SectionTemplate.drop) and the run lay lays it past the corridor; 3-1's way down is a tower, where no drop past TOWER.see is laid */
 const ALONG = '3-2';
-if (readied !== DRAFT) readyDraft(DRAFT);
+// (3-1 is LISTED (STAGE_TABLE, KIT-W3a box ah/ak): no readying; 3-2 is still a draft)
 readyDraft(ALONG);
 const levels = generateAllLevels();
 const cfgOf = (id: string): LevelConfig => ({ ...levels.find((c) => c.id === id && !c.secret)!, unlocked: true });
@@ -223,8 +223,9 @@ test('the rows: 3-1\'s draft (down) and 3-2\'s (along) on World 3\'s own kit; th
   // (3-1's row carries its own kit, World 3's with 3-1's graph over it (w3.ts kitLib31), since KIT-W3a box n, the lead's ruling (1),
   //  c9df31ba7; this pin still said 'w3' and was red from that commit on (KIT-W3a box af, run alone on 4d649195f); w3.test:95 and
   //  w3Row31.test hold the same)
-  assert.equal(draftRow(DRAFT)?.kit, 'w3-31');
-  assert.equal(cfg.travel, 'down', 'readied: the draft travels down');
+  // (KIT-W3a-al: 3-1 is LISTED: the kit pin reads its listed row, the travel the game's own level list)
+  assert.equal(stageRow(DRAFT)?.kit, 'w3-31');
+  assert.equal(cfg.travel, 'down', 'listed: 3-1 travels down');
   assert.equal(castDef('ocelot', 3)?.hears, OCELOT.hears, 'the registry hands World 3 its own ocelot, which hears');
   const call = built('call').st;
   assert.equal(call.proto?.cast?.sounds?.length, 1, 'one sounding stone, from its prop socket (soundLay.ts)');

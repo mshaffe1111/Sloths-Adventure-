@@ -10,7 +10,6 @@
  * double reaches the lip from the entry shelf (the bounce, the beat's job, is skipped).
  */
 import '../../headlessDom.ts';
-import { readied, readyDraft } from '../../../../tools/engine/draft.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildGen2Stage, layLocal, rngFor } from '../pipeline.ts';
@@ -61,7 +60,6 @@ const config = () => generateAllLevels().find((c) => c.id === DRAFT && !c.secret
 type Built = { gen2: { sections: Array<{ template: string; node: string }>; budget: StageBudget; codeString?: string } };
 const rolls = new Map<string, Built>();
 function roll(seed: number, d: (typeof BOTH)[number], tower: readonly SectionTemplate[] = W3_DOWN_TOWER, tag = 'kit', teaches: string[] = []): Built {
-  if (readied !== DRAFT) readyDraft(DRAFT);
   const k = `${tag}:${teaches.join('+')}:${seed}:${d}`;
   if (!rolls.has(k)) rolls.set(k, buildGen2Stage({ config: config(), kit: kitWith(tower, teaches), seed, difficulty: d }) as unknown as Built);
   return rolls.get(k)!;

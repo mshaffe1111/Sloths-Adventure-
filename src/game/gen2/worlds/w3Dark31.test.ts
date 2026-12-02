@@ -8,7 +8,6 @@
  * PLANT: the long shaft (C, w3-31-shaft-drops) built without its darkEnds -> the merged zone splits or the shaft's band goes unlit: red.
  */
 import '../../headlessDom.ts';
-import { readied, readyDraft } from '../../../../tools/engine/draft.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildStage } from '../../../../tools/engine/libstage.ts';
@@ -18,7 +17,6 @@ import { generateAllLevels } from '../../worldsData.ts';
 import type { WorldKit } from '../types.ts';
 import { STAGE_31 } from './w3.ts';
 
-if (readied !== STAGE_31) readyDraft(STAGE_31);
 const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8];
 const BOTH = ['normal', 'easy'] as const;
 /** the lit arrival under the top piece (box l's probe/darkcover.mts measure, 543 px on rolls 1-8, rounded up) */

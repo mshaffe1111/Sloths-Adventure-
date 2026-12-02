@@ -10,7 +10,6 @@
  * Planted faults: reference/qa-reports/ENG-DARK/planted-faults.py (each one turns a named test here red).
  */
 import '../headlessDom.ts';
-import { readied, readyDraft } from '../../../tools/engine/draft.ts';
 // (the dark's toy row: World 3's manifest frozen, so a test that pins a roll, an x or a y keeps it while 3-1's build grows; darkHarness.ts)
 import { onDarkToy } from './darkHarness.ts';
 import { test } from 'node:test';
@@ -25,9 +24,8 @@ import { generateAllLevels } from '../worldsData.ts';
 import { generateStage, setLayoutVariant } from '../stageGenerator.ts';
 
 const DRAFT = '3-1';
-const ready = () => { if (readied !== DRAFT) readyDraft(DRAFT); };
-/** the readied draft's own config (RealPlay's level list was built at load, before the draft was readied) */
-const draftCfg = () => { ready(); return { ...generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, unlocked: true }; };
+/** 3-1's own config, from its LISTED row (STAGE_TABLE '3-1': listed, it travels down from load; KIT-W3a-al, no draft to ready) */
+const draftCfg = () => ({ ...generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, unlocked: true });
 type Wakes = { glowWake: Map<number, number>; gameTime: number };
 
 test('the brick: World 6 lays the one lifted dark (its props and emitters ARE gen2/dark.ts\'s)', () => {
@@ -42,7 +40,6 @@ function mouthLights(st: { platforms: readonly Platform[]; zones?: readonly Zone
 }
 
 test("the brick on a real World 3 row, EVERY roll (1-40, both settings): 3-1's drops lie in the dark; every light inside the dark sleeps, EXCEPT the landings you reach from outside it: the cave mouth is lit; and the verdicts hold: darkGaps, darkFlags, darkLandings", () => onDarkToy(() => {
-  ready();
   for (let seed = 1; seed <= 40; seed++) for (const d of ['normal', 'easy'] as const) {
     setLayoutVariant(seed);
     let st;
@@ -79,7 +76,6 @@ test("the lay leaves every other stage as it was: a stage with no glowworm dark 
 
 /** the draft's roll `seed` on `d`, built as the game builds it */
 function built(seed: number, d: 'normal' | 'easy' = 'normal') {
-  ready();
   setLayoutVariant(seed);
   try { return generateStage({ ...generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, unlocked: true }, d); } finally { setLayoutVariant(null); }
 }
@@ -178,7 +174,6 @@ function shaftRim(r: RealPlay): { rim: DarkRim; far: { x: number; y: number; id?
 }
 
 test('the wake reaches below, bounded: a stop at a real rim wakes the light over its landing under him, never one in the shaft far below (one dark over the whole shaft: the reach bounds it, not a stretch\'s box)', () => {
-  ready();
   const r = new RealPlay(DRAFT, 1, draftCfg());
   const { rim, far } = shaftRim(r);
   // (every stretch's glowworms in ONE dark over the whole way down: a long shaft laid as one stretch, as 3-1's beat 8 is)
@@ -240,7 +235,6 @@ function walkOff(wait: number) {
 }
 
 test("RimWatch: a rim's piece he left some other way is no crossing when he later walks past its end on ground below it", () => {
-  ready();
   const r = new RealPlay(DRAFT, 1, draftCfg());
   const rims = darkRims(r.stage);
   const watch = new RimWatch(rims);
@@ -262,7 +256,6 @@ test("RimWatch: a rim's piece he left some other way is no crossing when he late
 test("RimWatch: a climb down a trunk past a dark rim is its own kind ('climbed'), never 'went over', and 'lit 1 s ahead' does not count it; the same pass as a drop: RED", () => {
   // (the lead's ruling, 11-25: castBots x40 on ef811c2a, middle Easy roll 4, 112.80 s: standing 27 px in from a rim, pad down, he snapped
   //  53 px onto a trunk past it and climbed; RimWatch counted 'went over' with its landing dark. A climb is not a blind drop.)
-  ready();
   const r = new RealPlay(DRAFT, 1, draftCfg());
   const rim = darkRims(r.stage).find((q) => q.light?.sleep);
   assert.ok(rim, 'a dark rim with a sleeping light on the real row');
@@ -284,7 +277,6 @@ test("RimWatch: a climb down a trunk past a dark rim is its own kind ('climbed')
 });
 
 test("'every gap lit 1 s ahead' (litAhead): walked off a dark rim at once, before its landing's light: RED", () => {
-  ready();
   const { rim, crossings, at } = walkOff(0);
   assert.equal(crossings.length, 1, `he went over one rim (${at})`);
   assert.equal(crossings[0].rim.piece, rim.piece);
@@ -294,7 +286,6 @@ test("'every gap lit 1 s ahead' (litAhead): walked off a dark rim at once, befor
 });
 
 test("'every gap lit 1 s ahead' (litAhead): stood still until the landing woke and a second more, then walked off: GREEN on Normal; Easy asks 1.6 s", () => {
-  ready();
   const { crossings } = walkOff(0.7 + 0.2 + DARK_AHEAD.normal + 0.1);
   assert.equal(crossings.length, 1);
   assert.ok(crossings[0].litAt !== undefined, 'its light woke while he stood');
@@ -379,7 +370,6 @@ test("a RUN off a rim with no stop is judged where it lands (darkLandings (iii),
 
 /** a dark rim with a sleeping light on the real row, and RimWatch fed by hand (the x40's crossing judge) */
 function watchOne(frames: ReadonlyArray<{ dx: number; dy: number; grounded: boolean }>) {
-  ready();
   const r = new RealPlay(DRAFT, 1, draftCfg());
   const rim = darkRims(r.stage).find((q) => q.light?.sleep)!;
   const watch = new RimWatch([rim]);
@@ -484,7 +474,6 @@ test("a RUN off an edge with its OWN dark stop is judged too: Normal roll 22's r
  *  in the air there, RimWatch counted the rim at x 648 gone over with its landing dark. The pass, on a real sleeping rim: on its piece
  *  30 px in, then put 260 px under it and 200 px past its end, in the air */
 function putAcross(put: boolean) {
-  ready();
   const r = new RealPlay(DRAFT, 1, draftCfg());
   const rim = darkRims(r.stage).find((q) => q.light?.sleep);
   assert.ok(rim, 'a dark rim with a sleeping light on the real row');

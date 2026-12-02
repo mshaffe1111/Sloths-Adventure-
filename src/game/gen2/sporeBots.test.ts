@@ -16,7 +16,6 @@
  * No stage, seed or x lives in engine code: the row's numbers live here, in the toy.
  */
 import '../headlessDom.ts';
-import { readied, readyDraft } from '../../../tools/engine/draft.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { clockLitAt, SPORE, sporeRecipes, type Zone } from '../zones.ts';
@@ -27,7 +26,6 @@ import { validateStage } from '../levelCheck.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 
 const DRAFT = '3-1', SEED = 1, RIM = { x: 846, y: 927, dir: -1 } as const;
-const ready = () => { if (readied !== DRAFT) readyDraft(DRAFT); };
 type Light = NonNullable<Zone['lights']>[number];
 
 /** the row's rim, and its landing's glowworm turned into the shelf's puff (the brick's builders; offset 0: dark until 3.2 s) */
@@ -46,7 +44,6 @@ function plantPuff(stage: GeneratedStage, spec: { warn?: number } = {}, lightOff
 
 /** the bot put 30 px from the rim (facing over it) at 0.5 s, the puff planted first; the run's crossings and his touchdown on the shelf */
 async function run(lightOff: boolean, cap: number, roll = 0) {
-  ready();
   const { firstTimer, FT_ADULT } = await import('../../../tools/inspect/firsttimer.ts');
   let p: ReturnType<typeof plantPuff> | undefined, put = false, landT: number | undefined, crossings: RimCrossing[] = [], end = { x: 0, y: 0 }, landAt = { x: 0, y: 0 };
   firstTimer(DRAFT, SEED, { ...FT_ADULT, setting: 'normal' }, { cap, onFrame(sim, b) {
@@ -94,7 +91,6 @@ test("PLANT the puff's light off: the bot waits at the rim forever (RED), and da
 });
 
 test("the laid row's verdicts: darkGaps keeps the puff's 3.2 s window; the light off, it names the rim; no warn, levelCheck refuses the puff (RED)", async () => {
-  ready();
   const { generateAllLevels } = await import('../worldsData.ts');
   const { generateStage, setLayoutVariant } = await import('../stageGenerator.ts');
   const build = () => { setLayoutVariant(SEED); try { return generateStage({ ...generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, unlocked: true }, 'normal'); } finally { setLayoutVariant(null); } };
@@ -112,7 +108,6 @@ test("the laid row's verdicts: darkGaps keeps the puff's 3.2 s window; the light
 });
 
 test("the bot's wait for a clocked light REMOVED (noGlowWait, rule 21's plant): put at the rim with the puff dark, he drops on the dark (RED)", async () => {
-  ready();
   const { firstTimer, FT_ADULT } = await import('../../../tools/inspect/firsttimer.ts');
   let p: ReturnType<typeof plantPuff> | undefined, put = false, crossings: RimCrossing[] = [];
   firstTimer(DRAFT, SEED, { ...FT_ADULT, setting: 'normal', noGlowWait: true }, { cap: 8, onFrame(sim, b) {
@@ -125,7 +120,6 @@ test("the bot's wait for a clocked light REMOVED (noGlowWait, rule 21's plant): 
 });
 
 test("flown (3-1.md 'A drop on a puff's light'): from a stand 30 px from the rim, a press that sees the landing lit lands in light 38-42% of the cycle", async () => {
-  ready();
   const { RealPlay } = await import('../realPlay.ts');
   const sim = new RealPlay(DRAFT, SEED);
   const { rim, light } = plantPuff(sim.stage);
@@ -161,7 +155,6 @@ test("the brick lays it: the recipe is zones.ts's data (SPORE, 3-1's beat), and 
   assert.deepEqual([SPORE.period, SPORE.warn, SPORE.active], [6.4, 1.0, 2.2]);
   const r1 = sporeRecipes(1)[0];
   assert.deepEqual([r1.period, r1.warn, r1.active], [SPORE.period, SPORE.warn, SPORE.active], "the old generator's 3-1 recipe IS SPORE");
-  ready();
   const { generateAllLevels } = await import('../worldsData.ts');
   const { generateStage, setLayoutVariant } = await import('../stageGenerator.ts');
   setLayoutVariant(SEED);

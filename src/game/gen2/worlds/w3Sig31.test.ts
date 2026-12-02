@@ -10,7 +10,6 @@
  *   - PLANT: both dropped from the pool -> neither is laid and the signature goes short without them (box y: nine bricks now fill S).
  */
 import '../../headlessDom.ts';
-import { readied, readyDraft } from '../../../../tools/engine/draft.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildGen2Stage } from '../pipeline.ts';
@@ -46,7 +45,6 @@ type Plat = { x: number; y: number; width: number } & Record<string, unknown>;
 type Built = { platforms: Plat[]; gen2: { errors?: string[]; sections: Array<{ uid: string; template: string; node: string; x0?: number; x1?: number }>; graph: { nodes: Array<{ id: string; job?: string }> } } };
 const rolls = new Map<string, Built>();
 function roll(seed: number, d: (typeof BOTH)[number], plant = false): Built {
-  if (readied !== STAGE_31) readyDraft(STAGE_31);
   const key = `${plant}:${seed}:${d}`;
   if (!rolls.has(key)) rolls.set(key, buildGen2Stage({ config: config(), kit: toyKit(plant), seed, difficulty: d }) as unknown as Built);
   return rolls.get(key)!;

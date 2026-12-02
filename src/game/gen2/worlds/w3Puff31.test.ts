@@ -10,7 +10,6 @@
  *     16/16 family before this brick, boxn/, boxo/).
  */
 import '../../headlessDom.ts';
-import { readied, readyDraft } from '../../../../tools/engine/draft.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildGen2Stage } from '../pipeline.ts';
@@ -45,7 +44,6 @@ const config = () => generateAllLevels().find((c) => c.id === STAGE_31 && !c.sec
 type Built = { zones?: Zone[]; platforms: Array<{ x: number; y: number; width: number }>; gen2: { errors?: string[]; codeString?: string; sections: Array<{ template: string; node: string }>; graph: { nodes: Array<{ id: string; job?: string }> } } };
 const rolls = new Map<string, Built>();
 function roll(seed: number, d: (typeof BOTH)[number], plant = false): Built {
-  if (readied !== STAGE_31) readyDraft(STAGE_31);
   const key = `${plant}:${seed}:${d}`;
   if (!rolls.has(key)) rolls.set(key, buildGen2Stage({ config: config(), kit: toyKit(plant), seed, difficulty: d }) as unknown as Built);
   return rolls.get(key)!;

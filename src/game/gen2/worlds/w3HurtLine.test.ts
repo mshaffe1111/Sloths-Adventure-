@@ -8,9 +8,6 @@ test('THE HURT LINE IS AT THE BED (ENG-THORN box 5): on the real engine a storey
   // (engine.ts's hurt line read p.y >= z.y - 1 with no depth: a half-column under the bed, so in a down tower every storey below a bed,
   // inside its x, cost a heart EVERY frame. Box 5's probe, toy seed 1 Normal: stood on the storey 669 px under the bed, 15 hearts lost
   // in 0.5 s. Planted RED on e94009ce. Both ways: a fix that drops the line entirely fails the second half)
-  // (the draft is readied BEFORE the listed table and the engine load, as the game's own build reads it at import)
-  const { readyDraft } = await import('../../../../tools/engine/draft.ts');
-  readyDraft('3-1');
   const { LISTED } = await import('../listed.ts');
   const { W3_DOWN } = await import('./w3.ts');
   const { RealPlay, levelConfig } = await import('../../realPlay.ts');

@@ -6,14 +6,12 @@
  * from kitLib31 -> the second and third red ('no lip prop laid', 'no sky'). No stage id, seed or x in engine code: this is the kit's test.
  */
 import '../../headlessDom.ts';
-import { readied, readyDraft } from '../../../../tools/engine/draft.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildStage } from '../../../../tools/engine/libstage.ts';
 import { DARK_SKY_PROP } from '../dark.ts';
 import { STAGE_31, kitLib31, w3World } from './w3.ts';
 
-if (readied !== STAGE_31) readyDraft(STAGE_31);
 const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8];
 const kit = kitLib31();
 const SIGS = kit.manifest.sections.filter((t) => t.feel?.includes(STAGE_31) && (t.jobs ?? []).includes('signature'));

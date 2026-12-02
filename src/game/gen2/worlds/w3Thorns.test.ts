@@ -55,13 +55,11 @@ test("the hurt-bed painter draws a World 3 hollow (a marked hurt piece between t
 // never reach down to the floor, so World 1's hollow finder (w1Pits.ts hurtPits: a wall to the floor) finds none; PLANTED RED on 4bcf06739:
 // nothing drawn. The bed is drawn on the floor's own width)
 test('a thorn floor in a DOWN tower (wall-less: lips are branches) is laid, hurts on Normal, is soft moss on Easy, and is drawn', async () => {
-  const { readyDraft } = await import('../../../../tools/engine/draft.ts');
   const { generateAllLevels } = await import('../../worldsData.ts');
   const { buildGen2Stage } = await import('../pipeline.ts');
   const { LISTED } = await import('../listed.ts');
   const { W3_DOWN } = await import('./w3.ts');
   const beds = await import('../../hurtBeds.ts');
-  readyDraft('3-1');
   const cfg = { ...generateAllLevels().find((c) => c.id === '3-1' && !c.secret)!, unlocked: true };
   const base = LISTED['3-1'].kit();
   const drops = W3_DOWN.find((s) => s.pieces.some((p) => p.key === 'b' && p.place.kind === 'jump'))!;
@@ -121,14 +119,12 @@ test("judgeRoll REFUSES a hurt floor in the column of a drop he must take (a des
 });
 
 test("on 3-1's real down tower (the thorn toy): its own descents never land in the bed, and a shelf planted above the bed is refused", async () => {
-  const { readyDraft } = await import('../../../../tools/engine/draft.ts');
   const { generateAllLevels } = await import('../../worldsData.ts');
   const { buildGen2Stage } = await import('../pipeline.ts');
   const { LISTED } = await import('../listed.ts');
   const { W3_DOWN } = await import('./w3.ts');
   const { towerDescents } = await import('../tower.ts');
   const { mustTakeVerdicts } = await import('../verdicts.ts');
-  readyDraft('3-1');
   const cfg = { ...generateAllLevels().find((c) => c.id === '3-1' && !c.secret)!, unlocked: true };
   const base = LISTED['3-1'].kit();
   const drops = W3_DOWN.find((s) => s.pieces.some((p) => p.key === 'b' && p.place.kind === 'jump'))!;
@@ -158,7 +154,6 @@ test('NO BED FLOATS (ENG-THORN box 4, the lead 11/28): every hurt bed no pit pai
   // no hole. Box 3's lay stood the bed on an unpainted 90 px block with nothing beside it: brambles floating mid-shaft (the lead's ruling on
   // box 3's stills). Planted RED on e8975d4e: the bed's own piece unpainted, no lips. The toy rolls (seeds 1-3, both settings) are the
   // ones that lay a wall-less bed on this base; 3-1's own roll lays none here)
-  const { readyDraft } = await import('../../../../tools/engine/draft.ts');
   const { generateAllLevels } = await import('../../worldsData.ts');
   const { buildGen2Stage, HURT_BASE_LIP } = await import('../pipeline.ts');
   const { LISTED } = await import('../listed.ts');
@@ -166,7 +161,6 @@ test('NO BED FLOATS (ENG-THORN box 4, the lead 11/28): every hurt bed no pit pai
   const { paintedPlatforms } = await import('../../protoArt.ts');
   const BED_REST = 2;
   assert.ok((HURT_BASE_LIP ?? 0) >= 24, `a lip of ${HURT_BASE_LIP} px does not read as a shelf's end beside an 89.1 px Pokey`);
-  readyDraft('3-1');
   const cfg = { ...generateAllLevels().find((c) => c.id === '3-1' && !c.secret)!, unlocked: true };
   const base = LISTED['3-1'].kit();
   assert.ok(!base.manifest.pitPainter, 'World 3 names no pit painter (the case this rule covers)');

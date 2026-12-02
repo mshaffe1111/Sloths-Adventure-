@@ -14,14 +14,12 @@
  * reading (beat 2 shrunk to one root) broke R1 11/16 on the tower and is parked (t-kit-w3a-af-beat5 09c9619be).
  */
 import '../../headlessDom.ts';
-import { readied, readyDraft } from '../../../../tools/engine/draft.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildStage } from '../../../../tools/engine/libstage.ts';
 import { LISTED } from '../listed.ts';
 import { STAGE_31 } from './w3.ts';
 
-if (readied !== STAGE_31) readyDraft(STAGE_31);
 /** the short-root climbs the ruling names for beat 2 */
 const SHORT_ROOTS = new Set(['w3-two-roots', 'w3-root-down']);
 const kit = LISTED[STAGE_31].kit();

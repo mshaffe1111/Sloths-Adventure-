@@ -8,7 +8,6 @@
  *   npx tsx --test src/game/gen2/worlds/w3ShaftDrops31.test.ts
  */
 import '../../headlessDom.ts';
-import { readied, readyDraft } from '../../../../tools/engine/draft.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildStage } from '../../../../tools/engine/libstage.ts';
@@ -17,7 +16,6 @@ import { STAGE_31, w3ShaftDrops31 } from './w3.ts';
 type Hole = { pit?: string; x: number; y: number; width: number; floorArt?: string };
 type Fall = { x0: number; x1: number; soft?: boolean };
 
-if (readied !== STAGE_31) readyDraft(STAGE_31);
 
 test("w3-31-shaft-drops declares its level jump as a hurt place and its two walk-off drops plain", () => {
   const hurt = w3ShaftDrops31.pieces.filter((p) => p.place.kind === 'jump' && p.place.hurt === true).map((p) => p.key);

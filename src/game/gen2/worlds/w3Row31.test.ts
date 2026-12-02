@@ -5,7 +5,6 @@
  * by one token -> tests 1 and 2 red.
  */
 import '../../headlessDom.ts';
-import { readied, readyDraft } from '../../../../tools/engine/draft.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -14,10 +13,9 @@ import { fileURLToPath } from 'node:url';
 import { buildStage } from '../../../../tools/engine/libstage.ts';
 import { LISTED } from '../listed.ts';
 import { parseCode } from '../nodeCode.ts';
-import { draftRow } from './stageTable.ts';
+import { stageRow } from './stageTable.ts';
 import { STAGE_31 } from './w3.ts';
 
-if (readied !== STAGE_31) readyDraft(STAGE_31);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
 const DOC = fs.readFileSync(path.join(ROOT, 'reference/design/3-1.md'), 'utf8');
 /** the design's string: the backticked code after the bold "THE NODE STRING (...):**" label (the label's own backticks name the sim) */
@@ -27,9 +25,9 @@ test("3-1.md names its node string (the test's source)", () => {
   assert.ok(DESIGN.startsWith('A ') && DESIGN.endsWith(' E'), `no node string read from 3-1.md: '${DESIGN}'`);
 });
 
-test("3-1's draft row lays its kit's graph, and that graph is 3-1.md's string word for word, with 3-1's brief", () => {
-  const row = draftRow(STAGE_31);
-  assert.equal(row?.kit, 'w3-31', "3-1's draft row names its own kit");
+test("3-1's listed row lays its kit's graph, and that graph is 3-1.md's string word for word, with 3-1's brief", () => {
+  const row = stageRow(STAGE_31);
+  assert.equal(row?.kit, 'w3-31', "3-1's listed row names its own kit");
   const G = LISTED[STAGE_31].kit().manifest.graphs;
   assert.ok(G, "3-1's kit carries graphs");
   assert.deepEqual(G.list.map((g) => g.code), [DESIGN], "3-1's ONE graph is the design's string");

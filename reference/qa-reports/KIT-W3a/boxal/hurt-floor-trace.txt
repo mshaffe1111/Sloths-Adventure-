@@ -1,0 +1,25 @@
+KIT-W3a-al (a): 'the hurt floor under the descent' (verdicts.ts:203 drop.hurt-must-take, via pipeline.ts:5125 mustTakeVerdicts(towerDescents))
+HEAD f03a0acdf (t-kit-w3a; the dark merge 2c8cc066d in). R1 seeds 1-16, 48, 67 both settings: boxal/r1n-f03a0acdf.txt
+ 'R1n COUNTS: 36 rolls on the real row: 18 clean, 0 refused on FLAGS ONLY, 12 refused on something else, 6 threw; 30/36 lay every asked beat'
+ the family: '8/36 tower: the hurt floor at x #..# lies under the descent at x # off y #: coming down costs a heart'
+ on: normal 1, normal 5, normal+easy 14, normal+easy 48, normal+easy 67 (easy 1 and 5 throw first on R-165.669's Easy blind walk-off).
+ (The dark families are GONE on this head: 0/36, were 14+7+5+2 of 32 on b0901083c: the dark merge 5557440e3 did that.)
+EVERY CASE, read from the BUILT stage (boxal/plat.mts: platforms, gen2.drops, towerDescents), the same shape:
+ seed  hollow (thorn bed, pit 'hurt', drop kind heart)  the piece he steps off         its end  fall line (end -/+ 24, offEnd)  into the hollow by
+ 48    592..684, lip y 2676 (bed y 2830)                  plat 73 x 702-917 y 2541       left 702  678                            6 px (bank 18 starts 684)
+ 67    593..687, lip y 2693 (bed y 2848)                  plat 75 x 706-919 y 2551       left 706  682                            5 px (bank 18 starts 687)
+ 1     581..677, lip y 2668                               plat 91 x 606-709 y 2544       left 606  582                            1 px (bank 17 ends 581)
+ 5     568..658, lip y 2693                               plat 88 x 596-699 y 2551       left 596  572                            4 px (bank 17 ends 568)
+ 14    905..1008, lip y ~2715                             plat 74 x 752-888 y 2630       right 888 912                            7 px (bank ends 905)
+WHOSE PIECE: every one is a TOWER CATCH BOUGH (engine-laid), never a 3-1 brick piece. Traced with a temporary print at pipeline.ts:2775
+ (mk of a catch; reverted, not committed), final attempt of each roll: seed 48 'CATCH id 61 x 702-894', seed 67 'CATCH id 75 x 658-929',
+ seed 1 'CATCH id 62 x 607-913', seed 5 'CATCH id 62 x 702-897' (+ the 596-699 piece), seed 14 'CATCH id 74 x 660-840' (frame y +21).
+ On 48 and 67 a second catch over the hollow itself (48: 'CATCH id 89 x 599-702'; 67: 'CATCH id 76 x 384-658') is laid and is GONE from
+ the built stage, and 67's 75 is cut from 658 to 706: a later pass takes the wood over the hollow away and leaves the neighbour's end
+ 1-7 px short of covering the fall line. towerCatches (tower.ts:487, layCatches) has no hurt-bed term: it lays a catch without asking
+ where ITS OWN ends' walk-offs come down (towerDescents, tower.ts:304-316, does, and verdicts.ts:203 refuses it).
+ The 3-1 piece under it is the thorn-gaps brick (w3-31-thorn-gaps, section s5: banks 17/18/19 + beds 20/21), laid as its data says.
+VERDICT: NOT 3-1 data. ENGINE-WORTHY (rule 22/26: any down tower with a hurt hollow under a catch's storey hits it): the tower's catch lay
+ (tower.ts:487 layCatches, and the pass that removes/cuts the catch over the hollow) leaves a catch end whose walk-off lands in a hurt bed.
+ Not coded around in 3-1. The list REFUSES these rolls by name (the roll's gen2.errors carry the verdict line; seedlist keeps only clean
+ rolls). ~5 of 18 seeds tonight. The engine lane's tower.ts fix (ENG-LINE31-a) may move it: re-count after its hash.

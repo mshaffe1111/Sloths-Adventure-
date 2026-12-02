@@ -8,7 +8,6 @@
  *   npx tsx --test src/game/gen2/worlds/w3Teach31.test.ts
  */
 import '../../headlessDom.ts';
-import { readied, readyDraft } from '../../../../tools/engine/draft.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildStage } from '../../../../tools/engine/libstage.ts';
@@ -17,7 +16,6 @@ import { STAGE_31, W3_TEACH, W3_TIPS } from './w3.ts';
 type Fill = { role: string; what?: string | null; unsaid?: boolean; x: number; section: string };
 type Hint = { x: number; text: string; teach?: boolean };
 
-if (readied !== STAGE_31) readyDraft(STAGE_31);
 const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8];
 
 test("every W3_TEACH line has words in the kit (the socket test's premise)", () => {

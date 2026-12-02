@@ -1,13 +1,12 @@
 /**
- * World 3's gen2 kit (ENG-W3a, 11-23; gen2/worlds/w3.ts) and its first stage DRAFTED on it, travelling DOWN (stageTable.ts DRAFT_TABLE,
- * the lead's ruling 11-23: a general draft state). The kit's art is World 3's own from the inventory, in game and in scale with Pokey;
- * its cast rows are the creature kit's ocelot and jaguar; the draft is readied as the tools ready it (tools/engine/draft.ts) and the
- * game builds it (generateStage) going down, storey under storey, the shrine on the grotto floor, every roll clean on both settings;
- * the draft state is general (no stage named in the readying) and no game path reads it (the live 3-1 stays the old section maker).
+ * World 3's gen2 kit (ENG-W3a, 11-23; gen2/worlds/w3.ts) and its first stage built on it, travelling DOWN: DRAFTED first (stageTable.ts
+ * DRAFT_TABLE, the lead's ruling 11-23), LISTED since KIT-W3a box ah/ak (STAGE_TABLE '3-1' kit 'w3-31', stagePlan.ts travel 'down', the
+ * hand-built 3-1 lifted from protoStage.ts HAND_STAGES). The kit's art is World 3's own from the inventory, in game and in scale with Pokey;
+ * its cast rows are the creature kit's ocelot and jaguar; the game builds 3-1 (generateStage) going down, storey under storey, the shrine
+ * on the grotto floor, every roll clean on both settings. (KIT-W3a-al: the draft-state pin moved to the listed row, its checks kept.)
  * Planted faults: reference/qa-reports/ENG-W3/planted-faults.py (each one turns a named test here red).
  */
 import '../../headlessDom.ts';
-import { readied, readyDraft } from '../../../../tools/engine/draft.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -24,7 +23,8 @@ import type { Platform, Vine } from '../../types.ts';
 import type { SectionTemplate } from '../types.ts';
 import { buildGen2Stage } from '../pipeline.ts';
 import { LISTED, playFinish } from '../listed.ts';
-import { DRAFT_TABLE, STAGE_TABLE, draftRow } from './stageTable.ts';
+import { DRAFT_TABLE, STAGE_TABLE, draftRow, stageRow } from './stageTable.ts';
+import { HAND_STAGES } from '../../protoStage.ts';
 import { W3_ART, W3_CAST, W3_LEVEL, w3Manifest } from './w3.ts';
 import { BOUNCE_FRAMES } from '../../bounceAtlasData.ts';
 
@@ -91,23 +91,22 @@ function castLeaks(sections: readonly SectionTemplate[], levelIds: readonly stri
   return out;
 }
 
-test('the draft row: 3-1 drafted on World 3\'s kit going down; no game path reads it (not listed, the live 3-1 is the old section maker)', () => {
+test('the listed row: 3-1 listed on World 3\'s kit going down; the game reads it (LISTED, the plan travels down, the hand-built 3-1 lifted)', () => {
   // (3-1's row carries its own kit, World 3's with 3-1's graph over it (w3.ts kitLib31), since KIT-W3a box n, the lead's ruling (1),
-  //  c9df31ba7; this pin still said 'w3' and was red from that commit on (KIT-W3a box ae, run alone on 4d649195f); w3Row31.test holds the same)
-  assert.deepEqual(draftRow(DRAFT), { kit: 'w3-31', travel: 'down' });
-  assert.ok(!Object.hasOwn(STAGE_TABLE, DRAFT), 'a draft is no STAGE_TABLE row');
+  //  c9df31ba7; w3Row31.test holds the same. KIT-W3a-al: the draft pin {kit 'w3-31', travel 'down'} moved to the LISTED row it became:
+  //  the kit on STAGE_TABLE, the travel on stagePlan.ts, read by the game's own level list, the draft row gone)
+  assert.equal(stageRow(DRAFT)?.kit, 'w3-31', "3-1's listed row names its own kit");
+  assert.equal(draftRow(DRAFT), undefined, 'a listed stage leaves DRAFT_TABLE');
   for (const id of Object.keys(DRAFT_TABLE)) assert.ok(!Object.hasOwn(STAGE_TABLE, id), `${id}: a listed stage leaves DRAFT_TABLE`);
-  // (before any tool readies it: the game's 3-1 is not gen2's, and travels the plan's way, not the draft's)
-  if (readied !== DRAFT) {
-    assert.ok(!Object.hasOwn(LISTED, DRAFT));
-    assert.notEqual(generateAllLevels().find((c) => c.id === DRAFT)?.travel, 'down');
-  }
+  // (the game's 3-1 is gen2's, with no tool readying it: LISTED holds it from load, the hand-built shadow is gone, it travels down)
+  assert.ok(Object.hasOwn(LISTED, DRAFT), 'LISTED holds 3-1');
+  assert.ok(!Object.hasOwn(HAND_STAGES, DRAFT), 'the hand-built 3-1 is lifted');
+  assert.equal(generateAllLevels().find((c) => c.id === DRAFT)?.travel, 'down', "the game's 3-1 travels down");
 });
 
-// (readied as the tools ready it, for the rest of this file's process: the game's own generateStage then builds it on gen2)
+// (listed: the game's own generateStage builds it on gen2)
 const built = new Map<string, ReturnType<typeof generateStage>>();
 const draftBuilt = (seed: number, d: (typeof BOTH)[number]) => {
-  if (readied !== DRAFT) readyDraft(DRAFT);
   const k = `${seed}:${d}`;
   if (!built.has(k)) {
     setLayoutVariant(seed);
@@ -123,7 +122,6 @@ type Built = {
  *  verdict names are judged here, as the seed-list search judges them: libstage.ts buildStage) */
 const raw = new Map<string, Built>();
 const draftRaw = (seed: number, d: (typeof BOTH)[number]): Built => {
-  if (readied !== DRAFT) readyDraft(DRAFT);
   const k = `${seed}:${d}`;
   if (!raw.has(k)) raw.set(k, buildGen2Stage({ config: generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, kit: LISTED[DRAFT].kit(), seed, difficulty: d }) as unknown as Built);
   return raw.get(k)!;

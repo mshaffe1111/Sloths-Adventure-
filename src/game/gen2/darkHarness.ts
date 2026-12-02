@@ -12,13 +12,11 @@
  * its clock runs the tests that play this toy (gates.md, the D168 set).
  */
 import '../headlessDom.ts';
-import { readied, readyDraft } from '../../../tools/engine/draft.ts';
 import { LISTED, type ListedStage } from './listed.ts';
 import type { SectionTemplate, WorldKit } from './types.ts';
 import FROZEN from './darkToyPool.json' with { type: 'json' };
 
 export const DRAFT = '3-1';
-if (readied !== DRAFT) readyDraft(DRAFT);
 /** the frozen pool: World 3's sections on dcccd1641, in its order (w3.ts w3Manifest), held as DATA (darkToyPool.json, written from
  *  W3_DOWN + W3_LEVEL on t-eng-w3 0060fbd26, where every dark test was green). KIT-W3a-ad: imported live from w3.ts, the pool was not
  *  frozen: 3-1's build gave w3-ledge and w3-walk their own dark ends (the lead's ruling 11-28, 3-1.md :17-18), and 8 roll-pinned dark
