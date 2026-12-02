@@ -10,6 +10,11 @@ Then (3) again on a worktree of main d64312fb2 (logs/run3-ciTests-known-MAIN-d64
   (f467a8e0b, 'a way down: wood split by a seam narrower than his body is one run'), ok 180 = pass, so 465 + 1 = 466 checks.
   Red: tools/inspect/wheelStepOff.test.ts:70 ('stepOff PLANTED OFF, way +1 (2-6 adult Easy seed 39)'), EXPECTED (ENG-LINE31-o).
   Todo: chase bots child-reaches-fork (OPEN, ENG-B4). No unexpected red.
+- (3) ciTests.known (16 files; the json's list identical on tip and main): TIP 5245d8535 '# tests 114 # pass 100 # fail 14 # todo 0',
+  EXIT 1 (logs/run3-ciTests-known.log); MAIN d64312fb2 (worktree, same command) '# tests 114 # pass 100 # fail 14 # todo 0', EXIT 1
+  (logs/run3-ciTests-known-MAIN-d64312fb2.log). Expected 114 (freeze) = 114 both. Red sets IDENTICAL by test name and by file:line
+  (logs/run3-reds-TIP.txt, logs/run3-reds-MAIN-d64312fb2.txt; diff empty): stumps:40, support:27, validate :216 :537 :547 :555 :568,
+  world1 :20 :27 :31 :37 :42 :49 :54. No red on the tip that is not on main: no unexpected red.
 
 ## Notes
 - 4 CPUs (nproc), so (2)+(3) run in a second process beside (1), as the brief allows.
