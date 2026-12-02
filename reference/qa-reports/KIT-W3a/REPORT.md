@@ -1,15 +1,16 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
-## EXACT NEXT STEP (box ak, KIT-W3a-ak; written 10:43 AM Wed 12-02 ET by `date`; at my CONTEXT line; branch t-kit-w3a, head below)
-1. MERGE the ENG-W3DARK-b frozen hash when the lead sends it (t-eng-w3dark-b was not on origin at 10:43 AM Wed 12-02), tsc, then R1 again:
-   `SEEDS=1,...,16 npx tsx reference/qa-reports/KIT-W3a/boxak/r1n.mts` (box n's R1 on the LISTED row). Today's R1 on b0901083c
-   (boxak/r1n-b0901083c.txt): clean both settings 3/16 (seeds 7, 8, 9); 37 dark lines (R-165.648, the engine branch's), 6 Easy throws
-   'blind running walk-off' / 'blind drop' at the thorn storey's exit (seeds 1, 2, 5, 12, 13, 16), 4 'hurt floor under the descent'.
-2. THE LEAD'S RULING owed on the Easy blind walk-offs (my message to @parent): ROOT tower.ts ~826 (towerCatches rule 1: an end runs on
-   into the wall only within wall+40 = 110 px of it); Easy's pads leave bank c's end 146-163 px from the wall, and no catch fits under it
-   (c's ~250 px body): the end stays open, 347-515 px blind. A data trial (a 70 px plain exit shelf after c) cleared seeds 1/2/5's throws
-   but left seeds 1 and 7 on EASY with no way to the exit (finish probe): reverted. I read it ENGINE-WORTHY. The 'hurt floor under the
-   descent' x4 (seeds 10, 14, 48): not traced.
+## EXACT NEXT STEP (box ak, KIT-W3a-ak; UPDATED 10:44 AM Wed 12-02 ET by `date` after the lead's rulings; branch t-kit-w3a, merge 2c8cc066d)
+0. RULINGS RECEIVED (the lead, 12-02): (1) origin/t-eng-w3dark-b 5557440e3 MERGED by hash (2c8cc066d; tsc 0, generality PASS; seeds 7 and 4
+   pass the finish probe + introduce both settings, seed 4 was a dark refusal before); re-merge its FROZEN tip when the lead sends it.
+   (2) Easy's blind running walk-off at the thorn exit (tower.ts ~826, wall+40) is ENGINE-worthy, the engine lane's, NOT tonight's
+   blocker: the list refuses those rolls by name. (3) LIST NOW.
+1. NOW: `seedlist 3-1` write (4 workers, the role card's command, past the yield: ~20% clean before the dark fix) under the finish probe
+   + introduceMiss, both settings, every miss refused by name, to 100; then `--check` PASS; re-pick the stand-in (boxaj/run/
+   pickStandIn.mts -> standIn31.ts; standIn31.test green). WHILE IT RUNS: trace 'the hurt floor under the descent' x4 (seeds 10, 14, 48;
+   verdicts.ts:203; boxak/r1n-b0901083c.txt): if 3-1 data, fix at the root before the list finishes (then re-run the list), else the list
+   refuses it by name. Then R1 again on the head (boxak/r1n.mts, SEEDS 1-16).
+2. Then the runs to the exit on the BUILT page (boxaj/run/runTape.mjs) on 3 listed + the stand-in, Normal and Easy, upright and sideways.
 3. STEP 7's units (boxak/units-listing.tap.txt, PARTIAL at the line): the draft-reading files throw 'draft: 3-1 has no draft row'
    (draftReady.ts:21, by design: a listed stage is no draft) and must move to the LISTED row in this branch: dark.test, darkBots.test,
    darkHarness.test, w3Dark31, w3Descent31, w3Noise, w3Row31, w3ShaftDrops31, w3Sky31, w3Teach31, w3ThornGaps31 (+ w3.test.ts's draft-state
