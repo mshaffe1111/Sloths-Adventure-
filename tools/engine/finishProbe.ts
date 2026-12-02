@@ -24,6 +24,7 @@ import { RealPlay, type Pad } from '../../src/game/realPlay.ts';
 import { packPlan, plantSeedList } from '../../src/game/gen2/seedList.ts';
 import { DIFFICULTY_KEY, difficulty as settingNow, setDifficulty } from '../../src/game/difficulty.ts';
 import { GRAB_REACH } from '../../src/game/vinePair.ts';
+import { usualZoom, VIEW_PHONES } from '../../src/game/cameraFollow.ts';
 import type { BuildRequest } from '../../src/game/gen2/types.ts';
 import type { LevelConfig, Platform, Vine } from '../../src/game/types.ts';
 
@@ -53,6 +54,9 @@ export interface Probe {
   way: Step[];
   /** frames run, all moves */
   frames: number;
+  /** the stage as played (the introduce verdict reads it): its pieces, its hurt places (gen2 heartFalls: a hurt bed on Normal, Easy's
+   *  soft one), its width */
+  scene?: { plats: Array<Pick<Platform, 'id' | 'x' | 'y' | 'width' | 'type'>>; hurts: Array<{ x0: number; x1: number; y?: number; soft?: boolean }>; width: number; height: number };
   /** following a way: where and when the run started (his rest at the start, the stage clock), and each move's first frame */
   start?: { x: number; y: number; t: number };
   marks?: Array<{ frame: number; move: string; x: number; y: number }>;
@@ -243,6 +247,8 @@ function search(rp: RealPlay, climbDown: boolean, follow?: Step[], tape?: Pad[])
   const start = rest(240);
   const reached = new Map<number, { spot: Spot; step?: Step }>();
   const probe: Probe = { setting: e.easy ? 'easy' : 'normal', finished: false, reached, way: [], frames: 0 };
+  const sc = rp.stage as unknown as { heartFalls?: Array<{ x0: number; x1: number; y?: number; soft?: boolean }>; config: { levelWidth: number; levelHeight: number } };
+  probe.scene = { plats: rp.platforms.map((p) => ({ id: p.id, x: p.x, y: p.y, width: p.width, type: p.type })), hurts: [...(sc.heartFalls ?? [])], width: sc.config.levelWidth, height: sc.config.levelHeight };
   if (!start) { probe.finished = done(); probe.frames = frames; return probe; }
   reached.set(start.id, { spot: start });
   const queue: Spot[] = [start];
@@ -332,5 +338,56 @@ export function finishVerdict(cfg: LevelConfig, replay: Replay, difficulty: Sett
   // (the first climb down on the way that leaves a floor the taught moves reach: the closed floor)
   const first = down.way.find((w) => w.move.startsWith('CLIMB DOWN') && taught.reached.has(w.from)) ?? down.way.find((w) => w.move.startsWith('CLIMB DOWN'))!;
   const T = first.trunk!;
-  return { refuse: [], climbDown: `a closed floor whose only way down is a climb down (${difficulty}): ${where(down, first.from)}, ${taught.reached.size} pieces reached with the taught moves; its way on is the trunk at x ${Math.round(T.x)} (top ${Math.round(T.topY)} to ${Math.round(T.bottomY)})` };
+  const intro = introduceMiss(down, first, difficulty);
+  return { refuse: intro ? [intro] : [], climbDown: `a closed floor whose only way down is a climb down (${difficulty}): ${where(down, first.from)}, ${taught.reached.size} pieces reached with the taught moves; its way on is the trunk at x ${Math.round(T.x)} (top ${Math.round(T.topY)} to ${Math.round(T.bottomY)})` };
+}
+
+/** the narrowest view each way, in world px (cameraFollow.ts VIEW_PHONES at the usual zoom): the trunk top must be on it */
+/** how far either side of a trunk's line its top must be on the view: the trunk (44 px at the floor) and its lit hole */
+export const TOP_SEEN = 30;
+export function viewWidths(levelH: number): { up: number; side: number } {
+  const w = (ph: ReadonlyArray<readonly [number, number]>) => Math.min(...ph.map(([a, b]) => a / usualZoom(a, b, levelH)));
+  return { up: w(VIEW_PHONES.up), side: w(VIEW_PHONES.side) };
+}
+
+/**
+ * THE INTRODUCE (R-165.663, the lead's GO 12-02 on KIT-W3a-ak's plan: "the FIRST climb-down on every roll is an INTRODUCE beat: a safe
+ * storey (no thorns, no pit under it) where the trunk going down is the only obvious way on"; and "the trunk top is on screen from where he
+ * lands on that storey, upright and sideways"). The first closed floor on the way (the first climb down the taught moves cannot do
+ * without) is judged; a miss is named, the roll refused:
+ *   - a hurt place on its storey (a hurt bed, Normal's thorns or Easy's soft moss, under any gap in the run of wood he stands on), or under
+ *     the trunk he climbs down;
+ *   - the trunk's top off the view from where he first comes to rest on that storey (the camera centred on him, held inside the stage's
+ *     width), on the narrowest upright or sideways phone.
+ */
+export function introduceMiss(down: Probe, first: Step, difficulty: Setting): string | undefined {
+  const T = first.trunk!;
+  const sc = down.scene;
+  if (!sc) return undefined;
+  const y = T.topY;
+  // (the storey: every piece of wood level with the trunk's top (2 px), the gaps he jumps between them included: the thorn storey's
+  //  hollows lie between its banks, so the run that holds the trunk alone (972-1280 on today's seed 7) would leave them out)
+  const level = sc.plats.filter((p) => p.type !== 'fragile' && Math.abs(p.y - y) <= 2);
+  const a = Math.min(T.x, ...level.map((p) => p.x)), b = Math.max(T.x, ...level.map((p) => p.x + p.width));
+  const pre = `the first climb-down is not an introduce (${difficulty}): the trunk at x ${Math.round(T.x)} off the floor at y ${Math.round(y)} (x ${Math.round(a)}-${Math.round(b)})`;
+  // (a hurt place on that storey: a bed under its floor's line, inside the run's span, within the storey's own depth; or under the trunk)
+  const onStorey = sc.hurts.find((h) => h.x1 > a && h.x0 < b && (h.y ?? Infinity) > y && (h.y ?? Infinity) < y + 400);
+  if (onStorey) return `${pre}: its storey has a hurt place (x ${Math.round(onStorey.x0)}-${Math.round(onStorey.x1)}, y ${Math.round(onStorey.y ?? NaN)}${onStorey.soft ? ', soft' : ''})`;
+  const under = sc.hurts.find((h) => h.x0 <= T.x && h.x1 >= T.x && (h.y ?? Infinity) > y && (h.y ?? Infinity) <= T.bottomY + 60);
+  if (under) return `${pre}: a hurt place lies under the trunk (x ${Math.round(under.x0)}-${Math.round(under.x1)}, y ${Math.round(under.y ?? NaN)})`;
+  // (where he first comes to rest on that storey, on the way)
+  const k = down.way.indexOf(first);
+  let land: Spot | undefined;
+  for (let i = 0; i <= k; i++) {
+    const sp = down.reached.get(down.way[i].from)?.spot;
+    if (sp && Math.abs(sp.y - y) <= 2 && sp.x >= a - 2 && sp.x <= b + 2) { land = sp; break; }
+  }
+  if (!land) return undefined;
+  const V = viewWidths(sc.height);
+  for (const [side, vw] of [['upright', V.up], ['sideways', V.side]] as const) {
+    const x0 = Math.max(0, Math.min(sc.width - vw, land.x - vw / 2));
+    // (the trunk and its lit hole, 30 px each side of its line: the cut's box runs 55 px out in its roots, past a wall the view stops at)
+    if (T.x - TOP_SEEN < x0 || T.x + TOP_SEEN > x0 + vw) return `${pre}: its top is off the ${side} view (${Math.round(vw)} px) from where he lands on the storey (x ${Math.round(land.x)})`;
+  }
+  return undefined;
 }

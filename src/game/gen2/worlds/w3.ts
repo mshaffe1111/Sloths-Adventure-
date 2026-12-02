@@ -802,7 +802,24 @@ const w3Ledge31: SectionTemplate = { ...w3Ledge, phases: w3Ledge.phases.filter((
 const W3_31_INTRO_END = 0.22;
 const w3RootDown31: SectionTemplate = { ...w3RootDown, window: [0, W3_31_INTRO_END] };
 // (the lead's ruling (b), box af: beat 2 keeps w3-two-roots, the introduce; beat 5 takes the bigger descent, three roots, below)
-const w3TwoRoots31: SectionTemplate = { ...w3TwoRoots, window: [0, W3_31_INTRO_END] };
+/**
+ * (and its FOOT is a moss_stone BANK, KIT-W3a-ak 12-02, the lead's GO on R-165.663's content half: "the FIRST climb-down on every roll is
+ * an INTRODUCE beat". A bank's body hangs ~250 px under its top (as the test's thorn banks, w3ThornGaps31), so the tower can hang no
+ * catch under the storey's end: the turn after beat 2 grows past TOWER.see, the lay runs the floor to the wall and the turn's trunk is
+ * the only way on (gen2/tower.ts towerCatches, stopVines). So the first climb-down is laid HERE, from a safe stone floor (no gap, no hurt
+ * place) with the roots of beat 2 just above it, and the thorn banks' turn becomes the develop. The finish probe holds it on every
+ * listed roll, both settings: 'the first climb-down is not an introduce' (tools/engine/finishProbe.ts))
+ */
+const w3TwoRoots31: SectionTemplate = {
+  ...w3TwoRoots,
+  window: [0, W3_31_INTRO_END],
+  pieces: [
+    { key: 'top', shape: 'branch', w: [220, 260], place: { kind: 'start' } },
+    { key: 'mid', shape: 'branch', w: [280, 300], place: { kind: 'walk', after: 'top', dy: [235, 235] }, landing: true },
+    { key: 'v1', shape: 'vine', w: 0, place: { kind: 'climb', on: 'mid', at: 0.11, h: 235 } },
+    { key: 'foot', shape: 'bank', style: 'moss_stone', w: [280, 300], place: { kind: 'walk', after: 'mid', dy: [235, 235] }, landing: true },
+  ],
+};
 /** [c] three roots down, 3-1's develop (beat 5, the lead's ruling (b) 11-30, box af): w3TwoRoots' storey once more, each root 235 px as
  *  w3RootDown's; its shelves narrower so the whole brick stays inside the down tower's bar (W3_TOWER_WIDEST of the tower's inner width,
  *  1026 px): at most 200 + 240 + 240 + 280 = 960 px */
