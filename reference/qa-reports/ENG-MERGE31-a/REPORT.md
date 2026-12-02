@@ -57,7 +57,18 @@ check passes with nothing compared: every total sits beside its expected N), D91
 D122/D123 (background runs with a 2-hour limit, two at a time on 4 CPUs), D36 (`git ls-remote` = HEAD after each push).
 
 ## Method update
-METHOD_UPDATE
+- Worked: one runner script (`one.sh <file> <expected> <log>`) writes the expected count into the log's first line, beside the head,
+  so every log carries its own 'expected' and a mismatch is visible in the file itself (gates.md 'Every total is checked'). Proposed
+  for gates.md: every per-file log's first line reads `# file <f> head <h> expect <N>`.
+- Worked: the third heavy run (seedlist --check) was queued behind the singles with an `until ... SINGLES DONE` waiter, so the box never
+  ran more than two at a time (gates.md D168 section) and nothing sat idle.
+- Failed once, caught: a redirect into a /tmp path that the container had cleaned mid-box made bash skip the whole `git merge`
+  ('MERGE EXIT 1', HEAD unchanged; checked with `git log -1 --format='%H %P'` before going on). Proposed: briefs and runners keep
+  their temporary files in the session's scratchpad, never bare /tmp, and every merge step prints `%H %P` after it.
 
 ## Learned
-LEARNED
+- For the next merge lane: the CI tool line now takes about 8 minutes (469 s) and tierBots about 3.5 minutes on this 4-CPU container,
+  so a merge lane with the CI line + tierBots + castBots + lureBots + seedlist fits a 28-minute box twice (job 2 and job 3) only when the
+  runs are two at a time from the start and the reading is done while they run.
+- The stop hook asks for a commit at every turn end while logs are still being written; commit them as clearly labelled
+  'snapshot, no EXIT line: NOT a result' so no one reads a half log as a count.

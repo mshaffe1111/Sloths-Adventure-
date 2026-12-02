@@ -1,0 +1,2 @@
+# file src/game/gen2/lureBots.test.ts head 780fa5711 expect 7/7
+TAP version 13
