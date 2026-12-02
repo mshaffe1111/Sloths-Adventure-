@@ -1,5 +1,61 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box am, KIT-W3a-am; written 1:10 PM Wed 12-02 ET by `date`, at the line; branch t-kit-w3a)
+HEAD for Matt's link: unchanged game (the list is 870d23dcd's); every box-am commit is tests, a test tool and logs. Newest hash: the last
+'@parent' message.
+LEFT (in this order, nothing else first):
+ 1. THE LEAD RULED (12-02): re-home THE HURT SHELF toy on a toy row of its own (the dark's toy row), assertions unchanged, test 2
+    judging the toy's hollow too, its plant still RED. DRAFTED, NOT COMMITTED AS A TEST: boxam/w3HurtShelf-toyrow-DRAFT.test.ts.txt (both
+    tests on darkHarness.ts darkKit + the toy from the FROZEN w3-drops; test 2 logs 'HURTSHELF2 <d> <seed>: toy laid ...'). Its first
+    run lays the toy ('HURTSHELF2 normal 1: toy laid true; hurt beds 1') but did not finish inside my 300 s limit (EXIT 124,
+    boxam/w3HurtShelf-toyrow.tap.txt): copy it over the test, run it ALONE with no limit under 15 min, read every count; if test 2's
+    toy is never laid on rolls 1-3 (the refusal rerolls it away), add the 'judges the toy' count the lead asked for; plant RED; commit.
+    Was: w3HurtShelf.test.ts test 1 (THE HURT SHELF toy) is RED on ANY roll: 3-1's row lays its design string's bricks
+    and the toy's source brick (w3-drops) is not in it, so the toy is laid on NO roll, by number or listed (normal 1, 2, 3, 4, 7: 'toy laid
+    false', boxam/hurtshelf-toyprobe.txt, script boxam/toyprobe.mts). Test 2 is green but never sees the toy (it judges the 3 real
+    hollows). Re-home the toy on a brick the string lays, or on a drafted row: the lead rules. '# tests 3 # pass 2 # fail 1'.
+ 2. (B) LEFT, the kit lane's (green alone on 5557440e3), each to re-pin BY SHAPE (the bar never moves):
+    darkHarness.test.ts:36: the toy's 12 roll fingerprints moved ('seed 1 normal' got adbcc1e76f6754f3, want 2fd3ad18cb14453f;
+    boxam/wv-dh-head.tap.txt). darkHarness.ts already rolls by number (rollByNumber at :22), so the toy roll itself moved on the kit lane;
+    its header says a landing that moves the pipeline's clock rewrites the 12 from ITS OWN BASE'S draft in the same commit: find what
+    moved it (the line merge fdec67a47 or box ak's beat-2 change, b0901083c) before rewriting a hash.
+    sporeBots.test.ts:71/:157 (tests 74-80) and darkBots.test.ts:482 (Normal roll 22's catch at 833, 8384): NOT RUN this box.
+ 3. (C) the DARK lane's, named only: dark.test.ts:355; darkBots.test.ts:370 + its plant (roll 15's lip), roll 26's trunk (noLandAhead
+    plant), :856 (toy roll 23's give-up). The line re-pinned these on t-eng-line31; they clear when the kit merges the line.
+ 4. PROOF STILLS (fresh load of the BUILT page, build hash in each name; upright 390x844 and sideways 844x390): the start, the first
+    climb-down (topA lit), the sky lip before and after the wake, the exit. NOT TAKEN this box.
+ 5. finishProbe.test's seed-36 Easy-only plant: NOT re-added: seed 36 now FINISHES on Easy too ('Easy has no way: true !== false',
+    boxam/finishProbe-plant36.tap.txt): find another Easy-only no-way seed (box ak's survey method) or the lead drops the plant.
+DONE (t-kit-w3a), each with its count:
+ - aef405a08 + fbef1f204: (A)(i), the lead's ruling: tools/engine/libstage.ts listedEntries(id, n) (the list file read on the spot, not
+   through seedList's memory, so a by-number process can read it) and buildListed(id, i, d) (the i-th entry's proven plan replayed with the
+   list's judge, no fall-back to the search). Moved, each bar unchanged: w3.test.ts :167 (list's first 6) :176 :188 (first 24) :218
+   :245 (first 12) and the finish check (entry 0): '# tests 13 # pass 13 # fail 0'; w3Dark31.test.ts :57 :68 (first 8; the plant on the
+   first 2, plans replayed on the planted kit): '# tests 2 # pass 2 # fail 0', 'DARK31 counts: 16/16 rolls on the bar', 'DARK31 PLANT
+   counts: 4/4 caught'; w3Descent31.test.ts:36 (first 8): '# tests 1 # pass 1 # fail 0', 16 rolls; w3Row31.test.ts :38 :54 :70 :89 (first
+   2): '# tests 6 # pass 6 # fail 0'; w3ShaftDrops31.test.ts:25 (first 2): '# tests 2 # pass 2 # fail 0' (one hurt hollow each, thorn
+   Normal, moss Easy); w3HurtShelf test 2 (list's first 3 seeds, searched with the toy): green.
+ - 2f315ad11: (B) worldVerdicts.test.ts:31 re-pinned BY SHAPE: the plant lifted lights only in NEW zones; on the kit lane darkToGlow
+   adds its lights to the zone darkFrom opened (probe: fired 18 times on entry 0, the one dark zone 149 lights;
+   boxam/worldVerdicts-glowprobe.txt), so it lifted none. It now lifts every light darkToGlow adds; plus (A)(i) entry 0 for raw seed 1.
+   '# tests 3 # pass 3 # fail 0'. tsc EXIT 0 (boxam/tsc.txt); generalitycheck PASS.
+ - clipcheck on 2f315ad11, ALONE: NOT A PASS. The walk reached every screen on all six runs (fresh/old/done, upright and sideways;
+   the 6 planted never-opening screens FAILED as they must; 83 breach lines printed, every one 'known'; none new printed), then MY
+   590 s timeout killed it while it wrote the contact sheet (EXIT 124, 'page.setContent: Target page ... has been closed', clipcheck.mjs
+   :994), before its verdict line: boxam/clipcheck-2f315ad11.txt. Re-run it ALONE with no timeout under 900 s.
+ROUGH SPOTS: none newly seen on screen (no stills this box). Al's two stand: the trunk top at the sideways screen's edge (R-165.669,
+ engine), the tapes' 82-96 s expert runs (w3.test's 'two minutes or more for a quick player' is GREEN on the list's first 6, both settings).
+POLISH CHECK: nothing claimed on screen this box: no proof stills (item 4). Every claim above is a test or gate count.
+LESSONS APPLIED: D173 (stills only from a fresh built load: none faked), D167 (silence is not a pass: the hurt-shelf toy's 'laid' was
+ probed, not assumed), D175 (the bar never moved to clear a red).
+LEARNED: (1) A listed stage's test reads its list from the FILE (libstage listedEntries), never through seedList's memory: rollByNumber
+ keeps the memory away on purpose, and both can then live in one process. (2) A plant that edits an emitter's output must lift what the
+ emitter ADDS, not what it adds as new zones: a later merge of zones made the old plant toothless and its test red for a reason that was
+ not the judge. (3) A toy section added to a kit whose row lays a fixed design string is never laid: check 'toy laid' before reading a toy
+ test's red as a seed's. (4) Two boxes' pushes cross: fetch before the first push (al pushed the classification after this brief).
+PROPOSED RULE (level.md, the lead's call): "A listed stage's 'every roll' tests read its list's entries through libstage buildListed;
+ a toy test first asserts its toy is laid."
+
 ## EXACT NEXT STEP (box al, KIT-W3a-al; written 12:16 PM Wed 12-02 ET by `date`, at the line (the lead: short actions only); branch t-kit-w3a)
 HEAD for Matt's link: the hash in the last '@parent' message (the list is 870d23dcd's; later commits are tests, tools and logs only).
 LEFT (in this order, nothing else first):
