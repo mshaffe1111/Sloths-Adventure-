@@ -1,0 +1,5 @@
+TOY normal 1: toy laid false (drops brick w3-drops laid 0); hurt pieces 3: 599+94@2857 910+99@2853 401+95@6494; heartFalls 3
+TOY normal 2: toy laid false (drops brick w3-drops laid 0); hurt pieces 3: 584+92@2847 889+98@2837 401+94@6479; heartFalls 3
+TOY normal 3: toy laid false (drops brick w3-drops laid 0); hurt pieces 3: 578+92@2844 876+96@2848 402+93@6494; heartFalls 3
+TOY normal 4: toy laid false (drops brick w3-drops laid 0); hurt pieces 3: 588+90@2821 879+99@2839 403+96@6483; heartFalls 3
+TOY normal 7: toy laid false (drops brick w3-drops laid 0); hurt pieces 3: 574+93@2853 874+98@2859 404+95@6516; heartFalls 3

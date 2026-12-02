@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildStage } from '../../../../tools/engine/libstage.ts';
+import { buildListed, listedEntries } from '../../../../tools/engine/libstage.ts';
 import { LISTED } from '../listed.ts';
 import { parseCode } from '../nodeCode.ts';
 import { stageRow } from './stageTable.ts';
@@ -37,8 +37,9 @@ test("3-1's listed row lays its kit's graph, and that graph is 3-1.md's string w
 
 test('every roll of the real row records the design string as its plan: the same 14 beats in order, job and content as asked', () => {
   const asked = parseCode(DESIGN);
-  for (const seed of [1, 2]) for (const d of ['normal', 'easy'] as const) {
-    const st = buildStage(STAGE_31, seed, d);
+  // (KIT-W3a-am, the lead's ruling (A)(i): the list's first 2 entries (the rolls Play plays), both settings; were raw seeds 1-2; the bar unchanged)
+  for (const { i, seed } of listedEntries(STAGE_31, 2)) for (const d of ['normal', 'easy'] as const) {
+    const st = buildListed(STAGE_31, i, d);
     const laid = String(st.gen2?.codeString ?? '');
     assert.ok(laid, `${d} ${seed}: gen2.codeString is empty (the row laid no node string)`);
     const got = parseCode(laid);
@@ -52,8 +53,9 @@ test('every roll of the real row records the design string as its plan: the same
 // THE PIN MOVED (KIT-W3a box aa, R-165.623, the lead's ruling 11-29 7:39 PM ET on box z): the brick is 3-1's own copy, w3StillDark31
 // ('w3-still-dark-3-1', the shared brick plus 3-1.teach.drop's socket), which takes the shared one's place in kitLib31's pool only)
 test("3-1's teach node holds one section, the still teach brick, and the pool never runs short on it", () => {
-  for (const seed of [1, 2]) for (const d of ['normal', 'easy'] as const) {
-    const st = buildStage(STAGE_31, seed, d);
+  // (KIT-W3a-am, the lead's ruling (A)(i): the list's first 2 entries (the rolls Play plays), both settings; were raw seeds 1-2; the bar unchanged)
+  for (const { i, seed } of listedEntries(STAGE_31, 2)) for (const d of ['normal', 'easy'] as const) {
+    const st = buildListed(STAGE_31, i, d);
     const errs = (st.gen2?.errors ?? []).filter((e: string) => /teach/.test(e) && /pool short/.test(e));
     assert.deepEqual(errs, [], `${d} ${seed}: the teach node ran short`);
     const teach = st.gen2?.graph.nodes.find((n: { id: string; job?: string }) => n.job === 'teach') as { id: string } | undefined;
@@ -69,8 +71,9 @@ test("3-1's teach node holds one section, the still teach brick, and the pool ne
 // 'pool short (n# test|combine: ... no g section)' -> red)
 test("3-1's test and combine nodes each hold their own ground brick, and neither runs short", () => {
   const want: Record<string, string> = { test: 'w3-31-thorn-gaps', combine: 'w3-31-shaft-drops' };
-  for (const seed of [1, 2]) for (const d of ['normal', 'easy'] as const) {
-    const st = buildStage(STAGE_31, seed, d);
+  // (KIT-W3a-am, the lead's ruling (A)(i): the list's first 2 entries (the rolls Play plays), both settings; were raw seeds 1-2; the bar unchanged)
+  for (const { i, seed } of listedEntries(STAGE_31, 2)) for (const d of ['normal', 'easy'] as const) {
+    const st = buildListed(STAGE_31, i, d);
     for (const [job, id] of Object.entries(want)) {
       const errs = (st.gen2?.errors ?? []).filter((e: string) => new RegExp(`n\\d+ ${job}:`).test(e) && /pool short/.test(e));
       assert.deepEqual(errs, [], `${d} ${seed}: the ${job} node ran short`);
@@ -87,8 +90,9 @@ test("3-1's test and combine nodes each hold their own ground brick, and neither
 // spore.ts puffAt). PLANT (reference/qa-reports/KIT-W3a/boxr/): the zone dropped -> the C node's 'hazard #dark@puff' line and no clocked
 // light -> red)
 test("3-1's combine node lays its own spore puff, and the puff lights its last landing", () => {
-  for (const seed of [1, 2]) for (const d of ['normal', 'easy'] as const) {
-    const st = buildStage(STAGE_31, seed, d);
+  // (KIT-W3a-am, the lead's ruling (A)(i): the list's first 2 entries (the rolls Play plays), both settings; were raw seeds 1-2; the bar unchanged)
+  for (const { i, seed } of listedEntries(STAGE_31, 2)) for (const d of ['normal', 'easy'] as const) {
+    const st = buildListed(STAGE_31, i, d);
     const errs = (st.gen2?.errors ?? []).filter((e: string) => /"C[^"]*": hazard #dark@puff/.test(e));
     assert.deepEqual(errs, [], `${d} ${seed}: the combine node's @puff ask is served`);
     const zones = (st as { zones?: Array<{ kind: string; x0: number; x1: number; lights?: Array<{ x: number; clock?: unknown }> }> }).zones ?? [];

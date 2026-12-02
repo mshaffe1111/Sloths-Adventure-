@@ -23,6 +23,9 @@ test('THE HURT SHELF (ENG-THORN (b)): an `over` shelf marked hurt is laid as a b
   LISTED['3-1'] = { ...real, kit: () => { const k = real.kit(); return { ...k, manifest: { ...k.manifest, sections: [...k.manifest.sections, toy] } }; } };
   type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
   try {
+    // (KIT-W3a-am: kept on raw seeds 1-3 BY NUMBER, the lead's call asked. RED on t-kit-w3a: 3-1's row lays its design string's bricks, and
+    //  the toy's source brick (w3-drops) is not in it, so the toy is laid on NO roll, by number or listed (normal 1-4, 7: 'toy laid false',
+    //  boxam/hurtshelf-toyprobe.txt); the premise moved with the row, not a seed. Raw Easy 1 also throws, R-165.669)
     for (const d of ['normal', 'easy'] as const) for (const seed of [1, 2, 3]) {
       const mk = (): RealPlay => { setDifficulty(d); try { return new RealPlay('3-1', seed, { ...levelConfig('3-1'), unlocked: true }); } finally { setDifficulty('normal'); } };
       const s = mk();
@@ -69,7 +72,9 @@ test('a hurt shelf under a storey end is REFUSED (ruling (a): a tower descent is
   LISTED['3-1'] = { ...real, kit: () => { const k = real.kit(); return { ...k, manifest: { ...k.manifest, sections: [...k.manifest.sections, { ...drops, id: 'w3-shelf-under', maxPerStage: 1, pieces: [...drops.pieces, shelf] }] } }; } };
   type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
   try {
-    for (const d of ['normal', 'easy'] as const) for (const seed of [1, 2, 3]) {
+    // (KIT-W3a-am, the lead's ruling (A)(i): the list's first 3 seeds (the rolls Play plays), searched with the toy in the kit; were raw
+    //  seeds 1-3, and raw seed 1 throws on Easy, R-165.668/669; the bar unchanged)
+    for (const d of ['normal', 'easy'] as const) for (const seed of (await import('../../../../tools/engine/libstage.ts')).listedEntries('3-1', 3).map((e) => e.seed)) {
       setDifficulty(d);
       let s: InstanceType<typeof RealPlay>; try { s = new RealPlay('3-1', seed, { ...levelConfig('3-1'), unlocked: true }); } finally { setDifficulty('normal'); }
       const T = (s.stage as Any).gen2.tower;

@@ -10,7 +10,7 @@
 import '../../headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildStage } from '../../../../tools/engine/libstage.ts';
+import { buildListed, listedEntries } from '../../../../tools/engine/libstage.ts';
 import { STAGE_31, w3ShaftDrops31 } from './w3.ts';
 
 type Hole = { pit?: string; x: number; y: number; width: number; floorArt?: string };
@@ -24,8 +24,9 @@ test("w3-31-shaft-drops declares its level jump as a hurt place and its two walk
 
 test("on the real row the combine's gap builds as one hurt hollow: thorns (a heart) on Normal, moss (soft) on Easy", () => {
   const counts: string[] = [];
-  for (const seed of [1, 2]) for (const [d, art, soft] of [['normal', 'w3-thorn', false], ['easy', 'w3-moss', true]] as const) {
-    const st = buildStage(STAGE_31, seed, d);
+  // (KIT-W3a-am, the lead's ruling (A)(i): the list's first 2 entries (the rolls Play plays), both settings; were raw seeds 1-2; the bar unchanged)
+  for (const { i: at, seed } of listedEntries(STAGE_31, 2)) for (const [d, art, soft] of [['normal', 'w3-thorn', false], ['easy', 'w3-moss', true]] as const) {
+    const st = buildListed(STAGE_31, at, d);
     // (a DOWN tower stacks its storeys, so a brick's x span holds other storeys' hollows too (box aa: with the combine's gap hurt, the
     // test brick's x span held 3 on Normal 1, one 2,800 px lower). The brick's own storey is its route leg's (leg i is section i): from
     // its entry/exit height to 200 px under the lower one (a built hollow's top sits 147-170 px under its banks on seeds 1-2, boxaa/hurtin.txt))

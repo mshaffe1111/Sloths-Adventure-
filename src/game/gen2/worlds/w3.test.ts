@@ -8,6 +8,7 @@
  */
 import '../../headlessDom.ts';
 import { byNumberCheck, rollByNumber } from '../../../../tools/engine/byNumber.ts';
+import { buildListed, listedEntries } from '../../../../tools/engine/libstage.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -140,14 +141,18 @@ type Built = {
   platforms: Array<{ id: number; x: number; y: number; width: number; type: string; cut?: string }>; checkpoints?: Array<{ x: number; y: number }>; exitTotemX: number; exitTotemY: number; spawnY: number;
   config: { travel?: string }; gen2: { errors?: string[]; graph: { flow: string }; tower?: { route: Parameters<typeof routeAt>[0]; floorY: number } };
 };
-/** a RAW roll of the readied draft, its verdicts as the roll made them (the game's build rerolls a roll that fails one, so the faults a
- *  verdict names are judged here, as the seed-list search judges them: libstage.ts buildStage) */
+/** a roll PLAY PLAYS: the list's i-th entry, its proven plan replayed with the list's judge, its verdicts as the build made them, no fall-back
+ *  to the search (tools/engine/libstage.ts buildListed). KIT-W3a-am, the lead's ruling (A)(i): for a listed stage the 'every roll' tests
+ *  read the list's entries, both settings (raw seed 1 throws on Easy, R-165.668/669, the engine's: the list refuses it, Play never plays
+ *  it); pins stay by number. Each bar is unchanged; only which rolls it reads moved. */
 const raw = new Map<string, Built>();
-const draftRaw = (seed: number, d: (typeof BOTH)[number]): Built => {
-  const k = `${seed}:${d}`;
-  if (!raw.has(k)) raw.set(k, buildGen2Stage({ config: generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, kit: LISTED[DRAFT].kit(), seed, difficulty: d }) as unknown as Built);
+const listedRaw = (i: number, d: (typeof BOTH)[number]): Built => {
+  const k = `${i}:${d}`;
+  if (!raw.has(k)) raw.set(k, buildListed(DRAFT, i, d) as Built);
   return raw.get(k)!;
 };
+/** the first n listed entries: [i, its seed] */
+const listed = (n: number) => listedEntries(DRAFT, n).map((e) => [e.i, e.seed] as const);
 
 test('the way DOWN: readied, the game builds 3-1 on gen2 storey under storey, the shrine on the grotto floor far below the start', () => {
   for (const d of BOTH) for (const seed of SEEDS) {
@@ -165,8 +170,8 @@ test('the way DOWN: readied, the game builds 3-1 on gen2 storey under storey, th
 });
 
 test('every roll of the draft is clean on both settings (gen2 verdicts and levelCheck), two minutes or more for a quick player', () => {
-  for (const d of BOTH) for (const seed of SEEDS) {
-    const st = draftRaw(seed, d);
+  for (const d of BOTH) for (const [i, sd] of listed(SEEDS.length)) {
+    const st = listedRaw(i, d); const seed = `listed ${i} (seed ${sd})`;
     assert.deepEqual(st.gen2.errors ?? [], [], `${d} ${seed}`);
     assert.deepEqual(validateStage(st as never).errors, [], `levelCheck ${d} ${seed}`);
     assert.ok(modelStage(st as never, MODEL_FAST).total >= 120, `${d} ${seed}: a quick player takes ${Math.round(modelStage(st as never, MODEL_FAST).total)} s`);
@@ -175,8 +180,8 @@ test('every roll of the draft is clean on both settings (gen2 verdicts and level
 
 test("the last flag is within 2000 px of way of the shrine, the floor's walk to it measured (tower.ts routeAt, down) and a spot", () => {
   // (24 rolls: the floor as a flag spot is wanted on about 1 in 12, seeds 17 and 22 when it was planted out)
-  for (const d of BOTH) for (const seed of Array.from({ length: 24 }, (_, i) => i + 1)) {
-    const st = draftRaw(seed, d);
+  for (const d of BOTH) for (const [i, sd] of listed(24)) {
+    const st = listedRaw(i, d); const seed = `listed ${i} (seed ${sd})`;
     assert.ok(!(st.gen2.errors ?? []).some((e) => e.startsWith('flags:')), `${d} ${seed}: ${(st.gen2.errors ?? []).find((e) => e.startsWith('flags:'))}`);
     const R = st.gen2.tower!.route;
     const at = (st.checkpoints ?? []).map((c) => routeAt(R, c.x, c.y));
@@ -185,11 +190,11 @@ test("the last flag is within 2000 px of way of the shrine, the floor's walk to 
   }
 });
 
-test('head room on the way down: no piece of 24 raw rolls has wood across it less than his body over it, none refused for a blind drop (ENG-DOWNBOT)', () => {
+test('head room on the way down: no piece of 24 listed rolls (both settings) has wood across it less than his body over it, none refused for a blind drop (ENG-DOWNBOT)', () => {
   // (before ENG-DOWNBOT: 1,156 such pairs on 48 of 48 rolls: bridges run on 70 px under a shelf, catches 51-60 px over the next storey,
   //  a run-on across the whole tower; head room alone then refused 7 of 48 for blind drops of 301-382 px, so the catch search widened)
-  for (const d of BOTH) for (const seed of Array.from({ length: 24 }, (_, i) => i + 1)) {
-    const st = draftRaw(seed, d);
+  for (const d of BOTH) for (const [i, sd] of listed(24)) {
+    const st = listedRaw(i, d); const seed = `listed ${i} (seed ${sd})`;
     assert.ok(!(st.gen2.errors ?? []).some((e) => e.includes('blind drop')), `${d} ${seed}: ${(st.gen2.errors ?? []).find((e) => e.includes('blind drop'))}`);
     const P = st.platforms.filter((p) => p.type !== 'fragile' && p.type !== 'block' && p.y < st.gen2.tower!.floorY - 1);
     assert.deepEqual(headRoomHits(P as unknown as Platform[]), [], `${d} ${seed}`);
@@ -218,8 +223,8 @@ test('PLANTED: head room knows only a World 3 cap on its own shelf: a 70 px piec
 test("a catch crosses a vine: going down no wood lies across a climb vine; the vine stops ON the catch, whose ends hand him on within TOWER.see (the lead's ruling (b), ENG-DOWNBOT)", () => {
   // (before: 247 vines cut on 24 of 24 rolls (seeds 1-12 x both): a turn's drop is 347-351 px, past TOWER.see, so a catch is owed under
   //  the end the turn's vine hangs from, and the catch, 173 px down and 180 px wide, lay across the vine)
-  for (const d of BOTH) for (const seed of Array.from({ length: 12 }, (_, i) => i + 1)) {
-    const st = draftRaw(seed, d);
+  for (const d of BOTH) for (const [i, sd] of listed(12)) {
+    const st = listedRaw(i, d); const seed = `listed ${i} (seed ${sd})`;
     const floorY = st.gen2.tower!.floorY;
     const { vines, platforms } = st as unknown as { vines: Vine[]; platforms: Platform[] };
     assert.deepEqual(towerVineCuts(vines, platforms), [], `${d} ${seed}`);
@@ -235,8 +240,8 @@ test("a catch hands on to its storey: going down, a stopped vine's catch is neve
   // (before: 69 stopped turns on 33 of 48 rolls (seeds 1-24 x both) passed their storey, normal 1's catch 581-1280 at y 11711 among
   //  them (off it onto 11825, over the storey but beside it, then on to 12062, past its storey 729-1144 at y 11889); 11 of the 69 ran
   //  wall to wall, with no way off)
-  for (const d of BOTH) for (const seed of Array.from({ length: 12 }, (_, i) => i + 1)) {
-    const st = draftRaw(seed, d);
+  for (const d of BOTH) for (const [i, sd] of listed(12)) {
+    const st = listedRaw(i, d); const seed = `listed ${i} (seed ${sd})`;
     const T = st.gen2.tower as unknown as { turns: Array<{ x: number; from: number; to: number }>; width: number };
     assert.deepEqual(towerHandOns(T.turns, st.platforms as Platform[], T.width), [], `${d} ${seed}`);
   }
@@ -246,8 +251,8 @@ test("every piece of the draft is drawn by World 3's painted kit (terrain.ts foo
   for (const d of BOTH) {
     const st = draftBuilt(1, d);
     const feet = footingsFor(st as never, 3);
-    // (World 3's finish is its own and lays nothing yet: never World 1's cut art, squirrels or marks; read on the raw roll)
-    const r = draftRaw(1, d);
+    // (World 3's finish is its own and lays nothing yet: never World 1's cut art, squirrels or marks; read on the list's first entry)
+    const r = listedRaw(0, d);
     assert.deepEqual(playFinish(LISTED[DRAFT], structuredClone(r), d), structuredClone(r), `${d}: World 3's finish changed the roll (World 1's?)`);
     for (const p of st.platforms) {
       const f = feet.get(p.id);
