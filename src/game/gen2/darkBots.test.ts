@@ -575,7 +575,7 @@ async function walledCatches() {
   const { generateStage, setLayoutVariant } = await import('../stageGenerator.ts');
   const { towerCorners } = await import('../../../tools/inspect/towerRoute.ts');
   const { walledEnd } = await import('./tower.ts');
-  const out: Array<{ roll: number; vine: number; lo: number; hi: number; y: number; walled: -1 | 1; off: { x: number; y: number } }> = [];
+  const out: Array<{ roll: number; vine: number; top: number; lo: number; hi: number; y: number; walled: -1 | 1; off: { x: number; y: number } }> = [];
   for (let roll = 1; roll <= 40; roll++) {
     setLayoutVariant(roll);
     const st = generateStage({ ...generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, unlocked: true }, 'normal');
@@ -599,7 +599,7 @@ async function walledCatches() {
       if (j < 0 || (c[j].x >= lo && c[j].x <= hi)) return;
       const past = (x: number) => (walled < 0 ? x < lo : x > hi);
       if (!c.slice(j + 1).some((z) => Math.abs(z.y - c[j].y) <= 4 && past(z.x))) return;
-      out.push({ roll, vine: v.id, lo, hi, y: q.y, walled, off: c[j] });
+      out.push({ roll, vine: v.id, top: v.topY, lo, hi, y: q.y, walled, off: c[j] });
     });
   }
   return out;
@@ -612,14 +612,33 @@ test("the way down off a walled catch goes off its OPEN end: every vine foot on 
   assert.deepEqual(bad.map((s) => `roll ${s.roll} vine ${s.vine} run ${s.lo}-${s.hi} y ${s.y} walled ${s.walled < 0 ? 'left' : 'right'}: off at ${s.off.x},${s.off.y}`), [], 'the route steps off the open end, never the walled one');
 }));
 
-test("no rescue at the walled catch: the kid on Normal roll 22 passes the turn at x 833 (y 8311-8658) by himself (GREEN; planted: walledEnd false)", () => onDarkToy(async () => {
-  if (readied !== DRAFT) readyDraft(DRAFT);
+/** (ENG-DARK box 17's kid case; re-pinned BY SHAPE, ENG-LINE31-g, D151) the kid on every walled catch walledCatches() finds (on this head
+ *  roll 32's vine 18, x 1055, 8059 down to the catch at 8232, off at 1173, 8406): his run from the vine's top to the way off is never
+ *  rescued and never still standing in it when the cap ends. Its first case was roll 22's turn at x 833 (y 8311-8658), gone with the merge.
+ *  On roll 32 the kid first stood turning at the vine's TOP until rescued (977, 8059, 20 s): downEnd's seam rule read the vine's foot as a
+ *  point under his run and sent him to its far end (noVineDown, the plant below) */
+async function walledKid(o: { noVineDown?: boolean } = {}) {
+  const w = await walledCatches();
   const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
   const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
-  const r = firstTimer(DRAFT, 22, CAST_BOTS.kid.normal!, { cap: 135 });
-  const at = r.stuck.filter((s) => s.rescued && s.y >= 8311 && s.y <= 8658);
-  assert.deepEqual(at.map((s) => `${s.x},${s.y} ${s.what}`), [], 'no rescue at the walled catch');
-  assert.ok(!r.stuck.some((s) => s.y >= 8311 && s.y <= 8658 && s.t + s.dur >= 134), `not still standing at it when the cap ends (${JSON.stringify(r.stuck.slice(-2))})`);
+  return w.map((s) => {
+    const r = firstTimer(DRAFT, s.roll, { ...CAST_BOTS.kid.normal!, ...o }, { cap: 135 });
+    const lo = Math.min(s.lo, s.off.x) - 60, hi = Math.max(s.hi, s.off.x) + 60;
+    const inIt = (q: { x: number; y: number }) => q.y >= s.top - 4 && q.y <= s.off.y + 4 && q.x >= lo && q.x <= hi;
+    return { s, rescued: r.stuck.filter((q) => q.rescued && inIt(q)), standing: r.stuck.filter((q) => inIt(q) && q.t + q.dur >= 134) };
+  });
+}
+
+test("no rescue at the walled catch: the kid on every walled catch found by its shape (on this head roll 32, vine 18) goes from the vine's top past the catch by himself (GREEN; planted: noVineDown)", () => onDarkToy(async () => {
+  const runs = await walledKid();
+  assert.ok(runs.length >= 1, 'a walled catch is found');
+  assert.deepEqual(runs.flatMap(({ s, rescued }) => rescued.map((q) => `roll ${s.roll} vine ${s.vine}: ${q.x},${q.y} ${q.what}`)), [], 'no rescue at the walled catch');
+  assert.deepEqual(runs.flatMap(({ s, standing }) => standing.map((q) => `roll ${s.roll} vine ${s.vine}: ${q.x},${q.y} t ${q.t}`)), [], 'not still standing at it when the cap ends');
+}));
+
+test("the climb vine down read through the seam rule (noVineDown, the plant): the kid on the walled catch's roll stands turning at the vine's top until rescued (RED)", () => onDarkToy(async () => {
+  const runs = await walledKid({ noVineDown: true });
+  assert.ok(runs.some(({ s, rescued }) => rescued.some((q) => q.y <= s.top + 4)), `rescued at a vine's top: ${JSON.stringify(runs.map(({ s, rescued }) => [s.roll, s.vine, rescued]))}`);
 }));
 
 /** (ENG-DARK box 16's change 89ef9a985, glowWait's second rim; its toy written box 18 as a SHAPE toy: the real run's child Normal 22

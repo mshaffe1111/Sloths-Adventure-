@@ -434,6 +434,9 @@ export interface FirstTimer {
   /** a seam he walks over read as a way down again (darkBots.test's seam toy only): downEnd steers him at a way-on point under a gap
    *  narrower than his body from both sides, and he walks back and forth over it */
   noSeamWalk?: boolean;
+  /** a PLANT for downEnd's climb vine down (ENG-LINE31-g): the way on's first point at a climb vine down from his wood is read through the
+   *  seam rule like any point under his run (it sent him to the run's far end; he turned to and fro at the vine's top until rescued) */
+  noVineDown?: boolean;
   /** under a seam run, his facing picks the end he steps off again, not the end the way on comes out past (darkBots.test's roll 11
    *  toy only): turned by anything else, he walks to and fro over the seam */
   seamByFacing?: boolean;
@@ -2632,7 +2635,11 @@ export class FirstTimerRun {
       //  dropped, he was turned back, and 4 px on it said the end again: to and fro at the lip for 22 s, the expert on Normal roll 15
       //  (367, y 7063), ENG-DARK box 24. Straight under him is a point over his own wood or a climb vine down)
       const d = dx > 8 ? 1 : dx < -8 ? -1 : endOf(at);
-      if (d === 0 || this.who.noSeamWalk) return d;
+      // (a point at a climb vine down from his wood is a way off it where it stands, never a point under his run: read through the seam
+      //  rule below, vine 18's foot (x 1055) past his own piece's end (#48 to 1029) but under his run (136-1280) sent him to the run's far
+      //  end, the way on coming out past it (44, 8406); 85 px on, the route's own steer turned him back: to and fro 953-977 at the vine's
+      //  top for 20 s, rescued, the kid on the 3-1 draft's Normal roll 32, ENG-LINE31-g. noVineDown is its plant)
+      if (d === 0 || this.who.noSeamWalk || (!this.who.noVineDown && downVines.some((v) => Math.abs(v.x - at.x) <= 12))) return d;
       // (a hop across is no way down: his ledge runs on over every gap narrower than his body to a piece at his height (he cannot fall
       //  through one; the engine lands him within LAND_HALF of an edge), so a way-on point past his own piece's end but under that run
       //  is no way off that end. Read as a way down, the seam's two sides each pointed him at the point under it, and he walked back and
