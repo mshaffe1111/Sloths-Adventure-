@@ -111,3 +111,64 @@ test('GREEN: the slide barred, the TRIM is taken when its run-off is still caugh
   assert.equal(c.x, 731);
   assert.equal(keptBy(caught)([c]), undefined);
 });
+
+// ENG-HEAD31-a (R-165.677): HEAD ROOM. On the kit lane's 3-1 list (t-kit-w3a a7ebe1e76) 9 of 200 listed rolls laid wood across wood with
+// less than his body between them, and every one was this mend's SLIDE (traced: reference/qa-reports/ENG-HEAD31-a/trace-mends-base.txt):
+// seed 4 Normal's catch 717-897 @2407 slid left 128 px to 589 under a section's branch 597-682 @2390, 17 px over it. A remedy is a remedy
+// only if he can still stand where it lays wood: a slide or trim that lays wood across wood (more than HEAD_ACROSS px of it) with less than
+// HEAD between them is never taken, either flow; the next remedy is tried, else the roll is refused by name. The bar is w3.test.ts
+// headRoomHits' (across > 30 px, 1 < over < 84), checked here on the mend's own output by shape (no stage's x positions).
+import { HEAD_ACROSS, headRoomClashes } from './tower.ts';
+const lowOver = (ps: readonly Platform[], lay: readonly Catch[]) => {
+  const built = [...ps, ...lay.map((c, k) => br(-1 - k, c.x, c.x + c.w, c.y))];
+  const out: string[] = [];
+  for (const a of built) for (const b of built) {
+    const across = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x), over = a.y - b.y;
+    if (across > HEAD_ACROSS && over > 1 && over < 84) out.push(`x ${a.x}-${a.x + a.width} @${a.y} lies ${over} px under x ${b.x}-${b.x + b.width} @${b.y}`);
+  }
+  return out;
+};
+// (a wide hollow, as seed 4 Normal's: the catch's left end 166 px in from the bed's left edge, so its slide runs 189 px on toward the left bank;
+//  a branch over the slide's reach, 17 px over the catch, clear of the catch as laid and of both fall lines, as seed 4's section branch lay)
+const H = [br(30, 760, 1000, 2544), br(31, 300, 500, 2668), br(32, 700, 900, 2668), br(33, 500, 700, 2832, 'hurt')];
+const HG = [{ x0: 500, x1: 700, y: 2668 }];
+const wide: Catch[] = [{ x: 690, y: 2544, w: 70, level: 0 }];
+
+test('PLANTED (head room): the slide that would lay the catch 17 px under a branch is never taken; the roll is refused by name', () => {
+  const low = br(16, 520, 600, 2527);
+  // (as laid, the catch is clear of the branch, and its end is over the bed: the clash would be the mend's own)
+  assert.deepEqual(lowOver([...H, low], wide), []);
+  assert.equal(bedEndMisses([...H, low], wide, HG, W).length, 1);
+  for (const flow of ['down', 'up'] as const) {
+    // (the up flow mends with no guarantee to pass (R-165.673): the head-room bar is the mend's own, so it holds for both flows.
+    //  PLANTED RED on c8a6ee28d: slid to 501-760 @2544, 80 px of it 17 px under the branch)
+    let out: Catch[] | undefined, err: unknown;
+    try { out = flow === 'down' ? mendBedEnds([...H, low], wide, HG, W, [], () => undefined) : mendBedEnds([...H, low], wide, HG, W, []); } catch (e) { err = e; }
+    if (out) assert.deepEqual(lowOver([...H, low], out), [], `${flow}: the mend laid wood under wood with less than his body over it: ${JSON.stringify(out)}`);
+    assert.ok(err instanceof TowerRefusal, `${flow}: the trim leaves the catch under MEND.trim, so no remedy keeps his head room: refused by name, got ${String(err)}`);
+    assert.match(String(err), /the slide to x \d+-760 lies 17 px from the wood at x 520-600 @2527/);
+  }
+});
+
+test('GREEN (head room): with his body of room over the slide, the same slide is taken and the bank is reached; wood UNDER it the same', () => {
+  for (const by of [-84, 84]) {
+    const room = br(16, 520, 600, 2544 + by);
+    const out = mendBedEnds([...H, room], wide, HG, W, []);
+    assert.deepEqual(bedEndMisses([...H, room], out, HG, W), []);
+    assert.ok(out[0].x < 520 && out[0].x + out[0].w === 760, `slid on past the wood, the far end kept (${by}): ${JSON.stringify(out[0])}`);
+    assert.deepEqual(lowOver([...H, room], out), []);
+  }
+  // (wood 17 px UNDER the slide's reach refuses it the same way: he could not stand on that wood under the slid catch)
+  assert.throws(() => mendBedEnds([...H, br(16, 520, 600, 2561)], wide, HG, W, []), (e: unknown) => e instanceof TowerRefusal && /lies 17 px from the wood at x 520-600 @2561/.test(String(e)));
+});
+
+test('headRoomClashes: counts wood over AND under, by the bar (across > 30, 1 < dy < his body); a cap on its own shelf and crumbling wood are not', () => {
+  const self = br(1, 100, 300, 1000);
+  assert.equal(headRoomClashes([self, br(2, 250, 400, 917)], self).length, 1, 'over 83 px, 50 px across');
+  assert.equal(headRoomClashes([self, br(2, 250, 400, 1083)], self).length, 1, 'under 83 px');
+  assert.equal(headRoomClashes([self, br(2, 250, 400, 916)], self).length, 0, 'his body (84) clears');
+  assert.equal(headRoomClashes([self, br(2, 270, 400, 950)], self).length, 0, '30 px across is not a roof');
+  assert.equal(headRoomClashes([self, br(2, 250, 400, 1001)], self).length, 0, 'within 1 px: the same height (a seam), not a roof');
+  assert.equal(headRoomClashes([self, { ...br(2, 150, 220, 970), type: 'bouncy' } as Platform], self).length, 0, 'a cap on its own shelf');
+  assert.equal(headRoomClashes([self, { ...br(2, 150, 260, 970), type: 'fragile' } as Platform], self).length, 0, 'crumbling wood');
+});

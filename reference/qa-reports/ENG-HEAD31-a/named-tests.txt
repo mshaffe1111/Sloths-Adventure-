@@ -1,0 +1,6 @@
+== src/game/gen2/towerBedEnds.test.ts
+# tests 13
+# pass 13
+# fail 0
+EXIT(src/game/gen2/towerBedEnds.test.ts)
+== src/game/gen2/towerBeds.test.ts
