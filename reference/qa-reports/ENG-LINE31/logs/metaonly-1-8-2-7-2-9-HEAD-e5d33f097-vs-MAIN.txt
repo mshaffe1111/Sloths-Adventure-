@@ -1,0 +1,8 @@
+metaonly 1-8: 32/32 builds moved; parts moved: gen2 x32
+   gen2 path gen2.graph.nodes.#.content x224
+metaonly 2-7: 32/32 builds moved; parts moved: gen2 x32
+   gen2 path gen2.graph.nodes.#.content x32
+metaonly 2-9: 32/32 builds moved; parts moved: gen2 x32
+   gen2 path gen2.graph.nodes.#.content x32
+
+[exited with code 0]
