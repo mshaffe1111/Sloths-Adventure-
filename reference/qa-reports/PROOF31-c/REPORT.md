@@ -24,4 +24,5 @@ seed, the setting and the line, message the lead, do not fix it.
 - (3) 1-4: 'the verdicts refuse 0 of 100 listed seeds ' 'PASS (100 seeds, each clean on both settings)', EXIT 0.
 - (3) 1-5: 'the verdicts refuse 0 of 150 listed seeds ' 'PASS (150 seeds, each clean on both settings)', EXIT 0.
 - (3) 1-6: 'the verdicts refuse 0 of 100 listed seeds ' 'PASS (100 seeds, each clean on both settings)', EXIT 0.
+- (3) 1-7: 'the verdicts refuse 0 of 100 listed seeds ' 'PASS (100 seeds, each clean on both settings)', EXIT 0.
 (filled as each run lands)
