@@ -28,7 +28,7 @@ Expected counts: from the side the file comes from (a05192d0a for files the chai
 | src/game/gen2/lureBots.test.ts | # tests 7 # pass 6 # fail 1 # todo 0, EXIT 1 (logs/lureBots.txt); the one red is :186 (#6 BAIT AND CLIMB, Normal): "child: landed 227.77 cleared 232.67 by 'lure' passed -1.00 hits 0" | 7 tests, 6 pass, 1 fail = only :186 (ENG-LINE31-p REPORT :12, the same child row), owned by ENG-LINE31-q | AS EXPECTED |
 | tools/inspect/castBots.test.ts | # tests 28 # pass 28 # fail 0 # todo 0, EXIT 0 (logs/castBots.txt) | 28/28 (ENG-LAND31-a logs/tip-castBots.txt) | PASS |
 | tools/inspect/tierBots.test.ts | # tests 9 # pass 9 # fail 0 # todo 0, EXIT 0, 213 s (logs/tierBots.txt) | 9/9 (ENG-LINE31-p logs/tierBots.txt) | PASS |
-CI_ROW
+| the CI tool line (gates.yml's `npx tsx --test tools/engine/library.test.ts tools/engine/seedlist.test.ts ... tools/inspect/...` command, 48 files, run by its own text) | # tests 466 # pass 465 # fail 0 # cancelled 0 # todo 1, EXIT 0, 469 s (logs/ci-tool-line.txt); the todo is chaseBots #204 (OPEN, ENG-B4) | 466/465/0, todo 1 (5245d8535 read 466/464/1 with only wheelStepOff:70 red; p fixed it) | PASS |
 SEED_ROW
 
 Files that import lureLay.ts or lureHarness.ts (`git grep -l -E "lureLay|lureHarness" -- '*.test.ts'`): lureBots, lureLay, lureRow,
