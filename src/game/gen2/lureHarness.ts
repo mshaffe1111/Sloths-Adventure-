@@ -29,6 +29,11 @@ export const TOY_THREAT = 1;
 /** the patch's clock: 3-3.md's teach patch (6.4 s, the cloud out 2.6 s) */
 export const PATCH = { period: 6.4, warn: 1.0, active: 2.6 } as const;
 
+/** THE CALL's rule (the lead's ruling (a), 12-02, ENG-LINE31-k; level.md World 3 notes): the animal is only ever CALLED into the cloud;
+ *  its own round ends before the patch, and the bell's call walks it along its floor past its round (core.ts drawn, `called`). This toy
+ *  does NOT obey it yet: gen2 lays the prowler's round as its whole floor (13553-14505 on seed 1, over the cloud 13629-13929), so its own
+ *  hunt of him can clear it by luck (lureBots :104/:118/:171). The REAL brick that must obey it when it is built: 3-3's call beat (its
+ *  stone, patch and prowler; PICKS-33-35.md 3-3), and this toy with it, once a section can lay a round short of its floor's end. */
 export const section: SectionTemplate = {
   id: 'w3-lure-toy', name: 'a call toy', archetypes: 'any', phases: ['ten', 'ketsu'], difficulty: 2, maxPerStage: 1, mirrorable: false,
   pieces: [{ key: 'floor', shape: 'bank', w: [TOY_W, TOY_W], place: { kind: 'start' }, main: true }],

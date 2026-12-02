@@ -1,4 +1,4 @@
-# ENG-LINE31-c REPORT (t-eng-line31-c, from origin/t-eng-line31-w3 4b12008e8): the last four World 3 test reds the main merge brought. Stamped Wed Dec 2 11:29 AM ET (`TZ=America/New_York date`)
+# ENG-LINE31-c REPORT (t-eng-line31-c, from origin/t-eng-line31-w3 4b12008e8): the last four World 3 test reds the main merge brought. Stamped Wed Dec 2 11:32 AM ET (`TZ=America/New_York date`)
 
 EXACT NEXT STEP (at the box line; test files only, nothing in src/):
 1. DONE: #14/#15 re-pinned BY SHAPE (darkBots.test.ts:428 GREEN, :439 RED; the search lipRun15/lip15Shape at :363-426).
@@ -14,8 +14,12 @@ EXACT NEXT STEP (at the box line; test files only, nothing in src/):
    - GAP 300: unplanted lands ahead and walks on clean (0 climbs, 0 rescues). Planted hops toward Q and gives up; the trunk at
      x 650 is not on his way.
    - TX -30 (trunk at x 510): he catches the trunk while falling and never lands ahead.
-   Try next: GAP 300, the trunk under Q away from his fall path (about Q.x + 60), and Q's way-on point past the trunk's top, so that
-   climbing up leads him to run off again. Bar (unchanged): planted 2+ climbs back up from F; unplanted 0 climbs, 0 rescues, no
+   - GAP 300, TX -120 (trunk at x 420, under Q; logs/aheadtoy-200-300-m120.txt): unplanted lands ahead and walks on clean
+     (climbs 0, rescues 0). Planted climbs the trunk back up from F onto Q ONCE, then stands on Q hopping at the trunk's top until
+     the cap ('a drop of 300 px ahead, a trunk beside him, the way on is 300 px down'). The old counter keeps onFloor once it is set,
+     so it counts 27 here; a counter that needs him back on F before each climb counts 1. The bar says "climbs back up from the
+     floor and falls again, twice or more". So count only climbs that start from F, and shape Q so that the way past the trunk's top
+     runs him off Q again (as roll 26's did). Bar (unchanged): planted 2+ climbs back up from F; unplanted 0 climbs, 0 rescues, no
    'on a trunk|fell back down'. Then replace ahead26 with the toy (both tests, :477 and :484).
 3. DONE: moonBots.test.ts (the test is now :100, was :80): traced, then re-pinned by a hand-built shape (8d63b32ee). The read is
    tools/inspect/firsttimer.ts:2499, overSmall(): `if (q.broken || q.width >= 220 || ...) continue;`. A closed flower is no longer a
@@ -27,7 +31,16 @@ EXACT NEXT STEP (at the box line; test files only, nothing in src/):
    '# tests 1 # pass 1 # fail 0', `# moon toy {"on":{"through":0,"waits":239,...},"off":{"through":1,"waits":0,...}}`
    (logs/moonBots-toy.txt; 1 expected). The plant bites inside the test itself: off.through 1 > 0. With the skill: 239 frames of
    waiting, no step into a closed flower. Probe: probe/moontoy.mts.
-4. On this head (8d03f5414, the #14/#15 re-pin): darkBots.test.ts whole: STILL RUNNING at the stamp (PID 3352, started about 11:21 AM ET, no test finished yet; logs/darkBots-whole-8d03f5414.txt); NO count is claimed. Expected 38 tests with 1 known red (#18, :484). moonBots.test.ts alone:
+4. darkBots.test.ts whole on 8d03f5414 (the #14/#15 re-pin): '# tests 39 # pass 37 # fail 2' (logs/darkBots-whole-8d03f5414.txt).
+   The file has 39 tests on 4b12008e8 and on this head alike (`grep -c '^test('`); the '38 expected' in the brief and in ENG-LINE31-b's
+   step 4 is one short. The 2 reds:
+   - #18, darkBots.test.ts:484 (noLandAhead): known, step 2.
+   - #22, darkBots.test.ts:546 ('the way down off a walled catch goes off its OPEN end: Normal roll 22's catch under the vine at x 833
+     ...', GREEN, planted: dropTo without walledEnd). NOT in my packet, and NOT made by my change. The same red on 4b12008e8 (its :496) run
+     alone: '# tests 1 # pass 0 # fail 1' (logs/darkBots-22-BASE-4b12008e8.txt), with the same message on this head
+     (logs/darkBots-22-HEAD.txt): 'the route comes down the vine onto the catch (833, 8384): [...]'. Most likely a roll-22 pin the main
+     merge moved, like #14/#15/#18 (not traced: the box ran out). A new number for the lead: re-pin it by shape, with the bar unchanged.
+   moonBots.test.ts alone:
    on 8d03f5414 '# tests 1 # pass 0 # fail 1' (logs/moonBots-8d03f5414.txt); on 8d63b32ee (the toy) '# tests 1 # pass 1 # fail 0'
    (logs/moonBots-toy.txt; 1 expected).
 

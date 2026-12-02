@@ -1,0 +1,38 @@
+TAP version 13
+# Subtest: the way down off a walled catch goes off its OPEN end: every vine foot on a catch with one end walled and the way on past it, Normal rolls 1-40, is left by the open end (GREEN; planted: dropTo without walledEnd)
+not ok 1 - the way down off a walled catch goes off its OPEN end: every vine foot on a catch with one end walled and the way on past it, Normal rolls 1-40, is left by the open end (GREEN; planted: dropTo without walledEnd)
+  ---
+  duration_ms: 242873.627823
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/darkBotsPlanttmp.test.ts:608:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the route steps off the open end, never the walled one
+    + actual - expected
+    
+    + [
+    +   'roll 32 vine 18 run 211-1143 y 8232 walled left: off at 181,8406'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'roll 32 vine 18 run 211-1143 y 8232 walled left: off at 181,8406'
+  operator: 'deepStrictEqual'
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/darkBotsPlanttmp.test.ts:612:10)
+    async onDarkToy (/home/user/Sloths-Adventure-/src/game/gen2/darkHarness.ts:35:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 243630.350847

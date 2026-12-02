@@ -133,6 +133,9 @@ export function checkOnClock(def: PredatorDef, clock: ClockDef): string[] {
 
 // ───────────────────────────── a predator in a stage ─────────────────────────────
 
+/** THE CALL's plant (test-only): the call clamped to the animal's round, as before ENG-LINE31-k */
+export const CALL = { toRound: false };
+
 export function newPredator(def: PredatorDef, post: Post): PredatorState {
   const facing = post.facing ?? 1;
   const eyeX = def.habit === 'sweep' ? (facing > 0 ? post.minX : post.maxX) : post.x;
@@ -140,6 +143,7 @@ export function newPredator(def: PredatorDef, post: Post): PredatorState {
     // (a sweeper that rides its eye starts where its eye does: its body IS its shadow's bird, never flying in from where it was laid)
     x: def.rides && !post.perched ? eyeX : post.x, y: post.y, asleep: !!post.asleep, stunUntil: 0,
     phase: 'rest', t: 0, facing, homeX: post.x, homeY: post.y, minX: post.minX, maxX: post.maxX,
+    ...(post.floorMinX !== undefined && post.floorMaxX !== undefined ? { floorMinX: post.floorMinX, floorMaxX: post.floorMaxX } : {}),
     eyeX,
     aimX: post.x, aimY: post.y, goalX: post.x, drawn: false, look: 0, knows: false, leaving: false,
     lost: 0, cool: 0, awayUntil: 0, saw: false, beatenBy: null, ownCool: post.cool, passes: 0, free: !!post.free,
@@ -388,6 +392,7 @@ export function hear(def: PredatorDef, s: PredatorState, n: Sound): 'woke' | 'st
   }
   if (def.habit === 'sweep' ? s.phase !== 'hunt' : s.phase !== 'rest' && s.phase !== 'hunt') return null;
   s.drawn = true;
+  s.called = n.from === 'bell';
   s.goalX = n.x;
   s.look = 0;
   return 'drawn';
@@ -627,7 +632,11 @@ export function stepPredator(def: PredatorDef, s: PredatorState, sc: Scene): Pre
       if (s.drawn) {
         // the noise lure: go to it along its own ground, look for `hears` seconds, notice nobody
         // (one that cannot walk turns to the noise and looks from where it stands)
-        const g = clamp(s.goalX, s.minX, s.maxX);
+        // (a bell's call walks it along its own FLOOR past its round's ends to the bell, never off its floor: THE CALL's rule, the
+        //  lead's ruling (a), ENG-LINE31-k; PICKS-33-35.md:9 'the noise calls the prowler into the sleepy mushrooms'. Clamped to its
+        //  round, a round short of the patch was never called in, and a round into the patch was cleared by luck. Planted: CALL.toRound)
+        const floor = s.called && !CALL.toRound && s.floorMinX !== undefined && s.floorMaxX !== undefined;
+        const g = floor ? clamp(s.goalX, s.floorMinX!, s.floorMaxX!) : clamp(s.goalX, s.minX, s.maxX);
         const walk = (def.speed.hunt || def.speed.rest) * k * dt;
         if (Math.abs(s.goalX - s.x) > AT) s.facing = s.goalX >= s.x ? 1 : -1;
         if (Math.abs(g - s.x) > AT && walk > 0) s.x = toward(s.x, g, walk);

@@ -452,37 +452,69 @@ test("no end picked under that run (noOpenEnd, the plant): on a toy roll found b
   assert.equal(read.end, 'shrine', `roll ${seed}: with the open end read he reaches the shrine (${read.end} at ${read.time})`);
 }));
 
-/** roll 26's way down (ENG-DARK box 16): the middle on Normal runs off 5 (y 1188) past 6 (224-460, y 1469), where the way drops, onto
- *  0-703 (y 1599), the floor the way reaches 15 points on. Followed by the nearest point (on 6, over his head) he climbed the trunk at
- *  x 244 back up, ran off and fell again, three times, then a rescue ('a trunk beside him, on a trunk', 'fell back down from here 8
- *  times'); landed ahead, he is put on the way at his floor (landedAhead) */
-async function ahead26(noLandAhead: boolean) {
+/** the plant's live case, BY ITS SHAPE, hand-built (ENG-LINE31-d; D151; wokeToy's way). Was roll 26's way down (ENG-DARK box 16): the
+ *  middle on Normal ran off 5 (y 1188) past 6 (224-460, y 1469), where the way drops, onto 0-703 (y 1599), the floor the way reaches
+ *  15 points on; followed by the nearest point (over his head) he climbed the trunk at x 244 (on 6) back up, ran off and fell again,
+ *  three times, then a rescue. Main's running walk-off moved the toy's rolls: on the middle Normal rolls 1-40 (cap 125) 8 land ahead and
+ *  the planted run climbs back 0 times on all 8 (ENG-LINE31-c, logs/aheadsearch-rolls-cap125.txt): the shape is gone from the rolls.
+ *  Built here on the draft's own engine, in the first frame after 0.5 s, his ground and vines set aside for the toy's: a run-off piece
+ *  P (300 wide at his y), a short piece Q (180 wide, 280 under P, its right end 40 past P's), the floor F 200 under Q, one trunk up from
+ *  F through Q to 20 px under P (80 in on Q, as 244 is on 6). The way: along P, off its end onto Q walking back under P, off Q's far end
+ *  onto F and on along it. He is flown off P's end at a run (200 px/s), over Q onto F. Landed ahead, he is put on the way at his floor
+ *  (landedAhead); planted (noLandAhead), the point over his head pulls him up the trunk, onto P, off it and down again (ENG-LINE31-d
+ *  probe: 3 climbs from F, 3 falls back, 'fell back down from here 8 times'; unplanted: 0, 0, nothing stuck; logs/aheadtoy-*.txt) */
+async function aheadToy(noLandAhead: boolean) {
   if (readied !== DRAFT) readyDraft(DRAFT);
   const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
   const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
-  // (R-165.603: the trunk at x 244 climbed back up from the way's floor (y 1599) is counted, a climb's start, his own words for the
-  //  plant; the stuck lines' 'fell back down' needs the rescue, which one dark over touching bricks puts past the cap: piece 5's
-  //  landing, a brick seam's false cave mouth before, now sleeps and he waits 3.5 s for its light)
+  type Bot = { glowRims: unknown; glowStop: unknown; prog: { pts: Array<{ x: number; y: number }> } };
+  let toy: { Y: number; F: number; trunk: number } | undefined;
   let climbs = 0, onFloor = false, was = false;
-  const r = firstTimer(DRAFT, 26, { ...CAST_BOTS.middle.normal!, noLandAhead }, { cap: 30, onFrame(sim) {
-    const p = sim.p;
-    if (p.grounded && Math.abs(p.y - 1599) <= 4) onFloor = true;
-    const on = !!p.climbing && Math.abs(p.x - 244) <= 12 && p.y > 1188 && p.y < 1599;
+  const r = firstTimer(DRAFT, 1, { ...CAST_BOTS.middle.normal!, noLandAhead }, { cap: 30, onFrame(sim, b) {
+    const p = sim.p, bot = b as unknown as Bot;
+    if (!toy) {
+      if (sim.e.gameTime <= 0.5) return;
+      const like = sim.platforms[0], id = Math.max(...sim.platforms.map((q) => q.id)) + 1, Y = Math.round(p.y);
+      const P = { ...like, id, x: 200, y: Y, width: 300, type: 'solid' as const, broken: false };
+      const end = P.x + P.width;
+      const Q = { ...like, id: id + 1, x: end - 140, y: Y + 280, width: 180, type: 'solid' as const, broken: false };
+      const F = { ...like, id: id + 2, x: 0, y: Q.y + 200, width: end + 600, type: 'solid' as const, broken: false };
+      sim.platforms.length = 0;
+      sim.platforms.push(P, Q, F);
+      const v0 = sim.vines.find((v) => v.vineType === 'tree_climb');
+      assert.ok(v0, 'the draft has a trunk to copy');
+      const trunk = { ...v0, id: Math.max(...sim.vines.map((v) => v.id)) + 1, x: Q.x + 80, topY: Y + 20, bottomY: F.y };
+      sim.vines.length = 0;
+      sim.vines.push(trunk);
+      bot.glowRims = [];
+      bot.glowStop = null;
+      const pts = bot.prog.pts, pt = (x: number, y: number) => ({ ...pts[0], x, y });
+      pts.splice(0, pts.length, pt(P.x + 40, Y), pt(P.x + 140, Y), pt(P.x + 240, Y), pt(end, Y), pt(Q.x + Q.width - 20, Q.y),
+        pt(Q.x + 90, Q.y), pt(Q.x + 10, Q.y), pt(Q.x - 30, F.y), pt(Q.x - 130, F.y), pt(Q.x - 230, F.y), pt(60, F.y));
+      Object.assign(bot.prog, { cur: 3, hi: 3, best: 3, floor: 0, pins: [], pin: 0, pinFloor: 0 });
+      sim.fly(end + 6, Y - 2, 200, 0);
+      toy = { Y, F: F.y, trunk: trunk.x };
+      return;
+    }
+    // (a climb's start up the trunk, once he has stood on the way's floor: the planted climb back up; as ahead26 counted it)
+    if (p.grounded && Math.abs(p.y - toy.F) <= 4) onFloor = true;
+    const on = !!p.climbing && Math.abs(p.x - toy.trunk) <= 12 && p.y > toy.Y && p.y < toy.F;
     if (on && !was && onFloor) climbs++;
     was = on;
   } });
+  assert.ok(toy, 'the toy was built');
   return Object.assign(r, { climbs });
 }
 
-test("landed ahead on the way's own floor: on Normal roll 26 the middle walks on from where he came down, never back up the trunk (GREEN; planted: noLandAhead)", async () => {
-  const r = await ahead26(false);
+test("landed ahead on the way's own floor: on the toy way down (roll 26's shape) the middle on Normal walks on from where he came down, never back up the trunk (GREEN; planted: noLandAhead)", () => onDarkToy(async () => {
+  const r = await aheadToy(false);
   assert.ok(!r.stuck.some((s) => /on a trunk|fell back down/.test(s.what)), `no climb back up and fall again (${JSON.stringify(r.stuck.map((s) => s.what))})`);
   assert.equal(r.rescues, 0, `no rescue in his first 30 s (${r.rescues})`);
   assert.equal(r.climbs, 0, `never back up the trunk from the floor (${r.climbs})`);
-});
+}));
 
-test("followed by the point over his head (noLandAhead, the plant): the middle climbs roll 26's trunk back up from the way's floor and falls again, twice or more (RED)", () => onDarkToy(async () => {
-  const r = await ahead26(true);
+test("followed by the point over his head (noLandAhead, the plant): on the toy way down the middle climbs the trunk back up from the way's floor and falls again, twice or more (RED)", () => onDarkToy(async () => {
+  const r = await aheadToy(true);
   assert.ok(r.climbs >= 2, `climbed the trunk back up from the floor ${r.climbs} times (${JSON.stringify(r.stuck.map((s) => s.what))})`);
 }));
 
@@ -529,38 +561,84 @@ test("the lip hold alone holds at the rim's very edge: the turn room off (noTurn
   assert.deepEqual(dark.unlit, [], `no rim gone over dark (the rim at ${at})`);
 });
 
-/** (ENG-DARK box 17's rule on the real row, box 18's toys) the drafted 3-1 Normal 22: turn 17's vine (x 833) stops on catch #193
- *  (824-1004, y 8384) whose LEFT end is walled (log #51, 427-807 at y 8311, 90 px thick, 17 px from it: tower.ts walledEnd). The way on
- *  steps off the open RIGHT end (x > 1004); stepping off the walled end, the kid, the middle and the adult stood at it turning until
- *  rescued. Planted: towerRoute's dropTo without walledEnd (the route); walledEnd false (lay, verdict, route and the bot's open ends) */
-async function n22() {
+/** (ENG-DARK box 17's rule; re-pinned BY SHAPE, ENG-LINE31-e, D151) a vine whose foot stops on a catch with ONE end walled (tower.ts
+ *  walledEnd: other wood's body inside his just past it), where the way on lies past that walled end: the way down must still step off
+ *  the OPEN end. Its first case was the drafted 3-1 Normal 22 (turn 17's vine at x 833 onto catch #193, its left end walled by log #51),
+ *  where the kid, the middle and the adult stood at the walled end turning until rescued. The merge moved roll 22 (#193 is gone, vine 17
+ *  now stops on #124, both ends open), so the case is FOUND by its shape over Normal rolls 1-40: every route corner at a vine's foot on
+ *  a run of wood (pieces level within 4 px, joined) with exactly one end walled, left past an end, with a later corner at the landing's
+ *  height beyond the walled end (the way on turns back under it: towerRoute's dropTo reads toward it first). On 2c2cacaf4 that is roll
+ *  32 alone (vine 18, x 1055, onto 211-1143 at y 8232, its left end walled by #176). Planted: towerRoute's dropTo without walledEnd */
+async function walledCatches() {
   if (readied !== DRAFT) readyDraft(DRAFT);
   const { generateAllLevels } = await import('../worldsData.ts');
   const { generateStage, setLayoutVariant } = await import('../stageGenerator.ts');
-  setLayoutVariant(22);
-  const st = generateStage({ ...generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, unlocked: true }, 'normal');
-  setLayoutVariant(null);
-  return st;
+  const { towerCorners } = await import('../../../tools/inspect/towerRoute.ts');
+  const { walledEnd } = await import('./tower.ts');
+  const out: Array<{ roll: number; vine: number; top: number; lo: number; hi: number; y: number; walled: -1 | 1; off: { x: number; y: number } }> = [];
+  for (let roll = 1; roll <= 40; roll++) {
+    setLayoutVariant(roll);
+    const st = generateStage({ ...generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, unlocked: true }, 'normal');
+    setLayoutVariant(null);
+    const c = towerCorners(st as never, { x: st.spawnX, y: st.spawnY });
+    if (!c) continue;
+    const wood = st.platforms;
+    c.forEach((q, k) => {
+      const v = st.vines.find((w) => Math.abs(w.x - q.x) <= 2 && Math.abs(w.bottomY - q.y) <= 2);
+      const on = wood.filter((p) => Math.abs(p.y - q.y) <= 4 && p.x <= q.x && p.x + p.width >= q.x);
+      if (!v || !on.length) return;
+      let lo = Math.min(...on.map((p) => p.x)), hi = Math.max(...on.map((p) => p.x + p.width));
+      for (let grew = true; grew; ) {
+        grew = false;
+        for (const p of wood) if (Math.abs(p.y - q.y) <= 4 && p.x <= hi + 2 && p.x + p.width >= lo - 2 && (p.x < lo || p.x + p.width > hi)) { lo = Math.min(lo, p.x); hi = Math.max(hi, p.x + p.width); grew = true; }
+      }
+      const wl = walledEnd(wood, lo, -1, q.y), wr = walledEnd(wood, hi, 1, q.y);
+      if (wl === wr) return;
+      const walled: -1 | 1 = wl ? -1 : 1;
+      const j = c.findIndex((z, i) => i > k && z.y > q.y + 2);
+      if (j < 0 || (c[j].x >= lo && c[j].x <= hi)) return;
+      const past = (x: number) => (walled < 0 ? x < lo : x > hi);
+      if (!c.slice(j + 1).some((z) => Math.abs(z.y - c[j].y) <= 4 && past(z.x))) return;
+      out.push({ roll, vine: v.id, top: v.topY, lo, hi, y: q.y, walled, off: c[j] });
+    });
+  }
+  return out;
 }
 
-test("the way down off a walled catch goes off its OPEN end: Normal roll 22's catch under the vine at x 833 is left by its right end (GREEN; planted: dropTo without walledEnd)", () => onDarkToy(async () => {
-  const st = await n22();
-  const { towerCorners } = await import('../../../tools/inspect/towerRoute.ts');
-  const c = towerCorners(st as never, { x: st.spawnX, y: st.spawnY })!;
-  const k = c.findIndex((q) => Math.abs(q.x - 833) <= 2 && Math.abs(q.y - 8384) <= 2);
-  assert.ok(k >= 0, `the route comes down the vine onto the catch (833, 8384): ${JSON.stringify(c.filter((q) => q.y > 8200 && q.y < 8700))}`);
-  const off = c.slice(k + 1).find((q) => q.y > 8384 + 2)!;
-  assert.ok(off && off.x > 1004, `the route steps off the catch's open right end (x > 1004), not its walled left one: ${JSON.stringify(c.slice(k, k + 4))}`);
+test("the way down off a walled catch goes off its OPEN end: every vine foot on a catch with one end walled and the way on past it, Normal rolls 1-40, is left by the open end (GREEN; planted: dropTo without walledEnd)", () => onDarkToy(async () => {
+  const w = await walledCatches();
+  assert.ok(w.length >= 1, 'Normal rolls 1-40 lay a vine onto a catch with one end walled and the way on past that end');
+  const bad = w.filter((s) => (s.walled < 0 ? s.off.x < s.lo : s.off.x > s.hi));
+  assert.deepEqual(bad.map((s) => `roll ${s.roll} vine ${s.vine} run ${s.lo}-${s.hi} y ${s.y} walled ${s.walled < 0 ? 'left' : 'right'}: off at ${s.off.x},${s.off.y}`), [], 'the route steps off the open end, never the walled one');
 }));
 
-test("no rescue at the walled catch: the kid on Normal roll 22 passes the turn at x 833 (y 8311-8658) by himself (GREEN; planted: walledEnd false)", () => onDarkToy(async () => {
-  if (readied !== DRAFT) readyDraft(DRAFT);
+/** (ENG-DARK box 17's kid case; re-pinned BY SHAPE, ENG-LINE31-g, D151) the kid on every walled catch walledCatches() finds (on this head
+ *  roll 32's vine 18, x 1055, 8059 down to the catch at 8232, off at 1173, 8406): his run from the vine's top to the way off is never
+ *  rescued and never still standing in it when the cap ends. Its first case was roll 22's turn at x 833 (y 8311-8658), gone with the merge.
+ *  On roll 32 the kid first stood turning at the vine's TOP until rescued (977, 8059, 20 s): downEnd's seam rule read the vine's foot as a
+ *  point under his run and sent him to its far end (noVineDown, the plant below) */
+async function walledKid(o: { noVineDown?: boolean } = {}) {
+  const w = await walledCatches();
   const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
   const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
-  const r = firstTimer(DRAFT, 22, CAST_BOTS.kid.normal!, { cap: 135 });
-  const at = r.stuck.filter((s) => s.rescued && s.y >= 8311 && s.y <= 8658);
-  assert.deepEqual(at.map((s) => `${s.x},${s.y} ${s.what}`), [], 'no rescue at the walled catch');
-  assert.ok(!r.stuck.some((s) => s.y >= 8311 && s.y <= 8658 && s.t + s.dur >= 134), `not still standing at it when the cap ends (${JSON.stringify(r.stuck.slice(-2))})`);
+  return w.map((s) => {
+    const r = firstTimer(DRAFT, s.roll, { ...CAST_BOTS.kid.normal!, ...o }, { cap: 135 });
+    const lo = Math.min(s.lo, s.off.x) - 60, hi = Math.max(s.hi, s.off.x) + 60;
+    const inIt = (q: { x: number; y: number }) => q.y >= s.top - 4 && q.y <= s.off.y + 4 && q.x >= lo && q.x <= hi;
+    return { s, rescued: r.stuck.filter((q) => q.rescued && inIt(q)), standing: r.stuck.filter((q) => inIt(q) && q.t + q.dur >= 134) };
+  });
+}
+
+test("no rescue at the walled catch: the kid on every walled catch found by its shape (on this head roll 32, vine 18) goes from the vine's top past the catch by himself (GREEN; planted: noVineDown)", () => onDarkToy(async () => {
+  const runs = await walledKid();
+  assert.ok(runs.length >= 1, 'a walled catch is found');
+  assert.deepEqual(runs.flatMap(({ s, rescued }) => rescued.map((q) => `roll ${s.roll} vine ${s.vine}: ${q.x},${q.y} ${q.what}`)), [], 'no rescue at the walled catch');
+  assert.deepEqual(runs.flatMap(({ s, standing }) => standing.map((q) => `roll ${s.roll} vine ${s.vine}: ${q.x},${q.y} t ${q.t}`)), [], 'not still standing at it when the cap ends');
+}));
+
+test("the climb vine down read through the seam rule (noVineDown, the plant): the kid on the walled catch's roll stands turning at the vine's top until rescued (RED)", () => onDarkToy(async () => {
+  const runs = await walledKid({ noVineDown: true });
+  assert.ok(runs.some(({ s, rescued }) => rescued.some((q) => q.y <= s.top + 4)), `rescued at a vine's top: ${JSON.stringify(runs.map(({ s, rescued }) => [s.roll, s.vine, rescued]))}`);
 }));
 
 /** (ENG-DARK box 16's change 89ef9a985, glowWait's second rim; its toy written box 18 as a SHAPE toy: the real run's child Normal 22
