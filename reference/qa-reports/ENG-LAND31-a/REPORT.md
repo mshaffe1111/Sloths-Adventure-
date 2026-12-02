@@ -1,6 +1,22 @@
 # ENG-LAND31-a REPORT (t-eng-land31): the World 3 line's landing, frozen line + every fix tip, by hash
 
-EXACT NEXT STEP (DRAFT, filled at the box line)
+EXACT NEXT STEP (Wed Dec 2 2:35 PM ET, `TZ=America/New_York date`; the successor, read this first):
+0. Job (1) DONE: the landing 5245d8535 (FROZEN; proof lanes run on it). Job (2): 20 of 21 files counted (only lureBots' three expected
+   reds) + the D168 set: ONE real red (hurtFloor.test.ts:334, a 'thorns' comment at pipeline.ts:3124 from n's 415faf631), FIXED by
+   the lead's ruling (a) at de3419702 (comment only; 16/15/1 -> 16/16/0; tsc 0).
+1. RUNNING at the stamp (both started on src = 5245d8535; the comment fix landed while they ran and cannot move a run):
+   - src/game/gen2/worlds/w3HurtShelf.test.ts alone (job 2's last file; 3 tests, its 2nd 'on every built roll'); log
+     scratchpad/logs/tip-w3HurtShelf.txt (its header names e5529b911: a reference/-only commit past 5245d8535). Expected 3/3/0.
+   - JOB (3) darkBots.test.ts #27 (:756) alone: `npx tsx --test --test-name-pattern='at the first child Normal dip, by its shape'
+     src/game/gen2/darkBots.test.ts`; log scratchpad/logs/tip-darkBots27.txt. On m's dbcffc6f2 it was RED in 784 s ('no child Normal
+     toy roll 1-40 has the shape'). If the container is gone: re-run both alone on de3419702 (`git worktree add <dir> de3419702; ln -s
+     <repo>/node_modules <dir>/`).
+2. If #27 is RED on the tip: search rolls 41-100 with the test's OWN watcher, copied unchanged:
+   `npx tsx reference/qa-reports/ENG-LAND31-a/lipSearch.mts 41 100` (prints every roll's verdict; ~20 s a roll, ~20 min; run it
+   alone or beside one other long run). A HIT at roll R: re-pin BY SHAPE = the test's search range covers R (assertions unchanged),
+   RED first = the tip's own #27 log, red, committed before the re-pin; then GREEN after it. NO HIT in 1-100: bisect m's chain c/e/g/k (suspects: g's
+   rootTake hold in tools/inspect/firsttimer.ts, k's seam join in tools/inspect/towerRoute.ts) and message '@parent' with what #28
+   (the hand-built shape, GREEN) proves, for a ruling. Do not widen or loosen any assertion.
 
 ## (1) The landing: DONE, FROZEN at 5245d8535f7629e6a8d6a108f04741c5d051cae6
 - `git checkout -B t-eng-land31 origin/t-eng-line31` = 76570794e (checked). Deps as CI: `npm install --no-audit --no-fund
