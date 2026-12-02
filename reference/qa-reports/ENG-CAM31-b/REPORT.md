@@ -1,11 +1,17 @@
 # ENG-CAM31-b: gates-only tail for R-165.669 (the camera at a tower wall)
 
-Stamped STAMP_PLACEHOLDER. Candidate t-eng-cam31 a97f181a7 (the fix is 242afe7a6); base t-eng-w3 c8a6ee28d. Branch t-eng-cam31-b.
+Stamped 5:05 PM ET Wed 12-02. Candidate t-eng-cam31 a97f181a7 (the fix is 242afe7a6); base t-eng-w3 c8a6ee28d. Branch t-eng-cam31-b.
 No code changed in this box.
 
 ## EXACT NEXT STEP
 
-NEXT_PLACEHOLDER
+NOTHING LEFT FOR A TAIL. All four jobs are done on the frozen candidate a97f181a7 and every count is green against its expected N:
+the lock is byte-identical to its base c8a6ee28d (cmp EXIT 0); graph.test 14/14; D168 text-readers 224/224 with hurtFloor first at its
+real path (16/16; ENG-CAM31-a's 208 never ran it: job note 3); cameraWall 3/3; the CI tool line 466/465/0 todo 1 (= the base); drawcheck
+PASS alone. For the lead: (a) land a97f181a7 on t-eng-w3 in the 6 PM batch as ruled; the full gate set still runs once on that
+integration head before any link or PR (law 5); (b) rule on the two method edits proposed below (a per-file `git cat-file -e` guard on
+every test list; hurtFloor's full path and count in gates.md's D168 section). drawcheck took 899 s alone here, not the ~6 min the
+brief and gates list say: size its box from that. The two scratch worktrees were removed after the runs.
 
 ## Counts (each with its expected N; logs are .txt in this folder, each ending 'EXIT n')
 
@@ -15,7 +21,7 @@ NEXT_PLACEHOLDER
 | 2 | `npx tsx --test src/game/gen2/graph.test.ts` alone on a97f181a7 (`graph-a97f181a7.txt`) | tests 14, pass 14, fail 0, EXIT 0 (379 s) | 14 (the file holds 14 tests) |
 | 3 | D168 text-readers on a97f181a7, each file alone: hurtFloor.test.ts FIRST, then the 14 by gates.md's grep, then cameraWall.test.ts (`d168-text-readers.txt`) | hurtFloor 16/16/0 EXIT 0; the 14: 205/205/0, every file EXIT 0; cameraWall 3/3/0 EXIT 0; TOTAL 224/224/0 | 224 by the file list (16 + 205 + 3). NOT the brief's 208: see job note 3 |
 | 4a | The CI tool line, `gates.yml:157` on a97f181a7 (found by `grep -n 'tsx --test tools/'`; 49 files), run as written (`ci-tool-line.txt`) | tests 466, pass 465, fail 0, cancelled 0, skipped 0, todo 1, EXIT 0 (531 s) | 466/465/0 todo 1, the same as c8a6ee28d (ENG-MERGE31-a, its head commit); the todo is chasebots' open 'CHILD reaches the fork' line |
-| 4b | `node tools/perf/drawcheck.mjs` ALONE (nothing else running: pgrep empty) on a97f181a7 (`drawcheck.txt`) | DRAW_PLACEHOLDER | PASS, EXIT 0 |
+| 4b | `node tools/perf/drawcheck.mjs` ALONE (nothing else running: pgrep empty) on a97f181a7 (`drawcheck.txt`) | PASS, 44 of 44 scenario lines (22 scenarios x upright and sideways: ctest-mix14, 1-4, 2-6, 3-3, 4-1, 7-3, 8-4, 1-1..1-3, 1-5..1-9, 2-1..2-5, 2-7, 2-9), 0 breaches, EXIT 0 (899 s); 1-4, the shipped tower, passes both ways (worst note shrunkOver2_5x 4.00 port / 9.22 land, fails over 32) | PASS, EXIT 0 |
 
 ## Job notes
 
