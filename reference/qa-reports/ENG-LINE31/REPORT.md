@@ -1,14 +1,18 @@
 # ENG-LINE31-a REPORT (t-eng-line31): the merged World 3 line, SHIPPED stages as on main, then ONE freeze. NOT FROZEN (draft)
 
-EXACT NEXT STEP (Wed Dec 2 11:06 AM ET, `TZ=America/New_York date`; on t-eng-line31 3179939c4 or later):
-1. When the lead sends ENG-LINE31-b's hash: `git fetch origin <its branch>` and merge it BY HASH; tsc + generality at once (D156).
-2. THE FREEZE, once, on that head (brief step 5), each run as a tracked background task, two at a time on 4 CPUs, logs in logs/:
-   tsc; generality; seedlist --check 1-1..1-9 and 2-1..2-9 (count line per stage); the lock vs main
-   (`npx tsx tools/engine/lockall.ts --layouts 16 --intended 1-4,2-6,1-8,2-7,2-9,3-1,3-2,3-3,3-4,3-5,3-6,3-7,3-8,3-9 --check <lock-main.json>`,
-   lock-main.json rebuilt on a worktree of d64312fb2 with `--out`; every shipped stage unchanged except the RULED moves below);
-   tierBots; the 3 suite shards (`--test-shard=i/3`, each total names a file it holds, vs the expected count); the CI tool line
-   (gates.yml); ciTests.known (16 files) on this head and on main, red sets compared; paintcheck all listed (`--part i/3`); drawcheck.
-3. Push, message '@parent' the hash + every count line + the logs' paths; on 'your turn', fast-forward t-eng-w3 (one push, ls-remote).
+EXACT NEXT STEP (Wed Dec 2 11:11 AM ET; t-eng-line31 = 4b12008e8 = ENG-LINE31-b fast-forwarded, it held 2679bfadf; src change
+since 2679bfadf: dark.test.ts + darkBots.test.ts only, so no stage moves):
+1. THE FREEZE IS RUNNING on 4b12008e8 since 11:10 AM ET, detached (setsid): the driver is in this REPORT's probe folder
+   (probe/freeze.sh; scratch copy). Two lanes: (1) suite shards 1/3, 2/3, 3/3, the CI tool line (gates.yml:157), ciTests.known HEAD;
+   (2) the lock vs main (--intended 1-4,2-6,1-8,2-7,2-9,3-1..3-9; lock-main.json from d64312fb2), the 17 registry lists' seedlist
+   --check (registrycheck --lists: 1-1..1-9, 2-1..2-7, 2-9; 2-8 has no list in the registry), tierBots, paintcheck 0/3 1/3 2/3,
+   drawcheck. Each gate's log ends 'EXIT n'; lane1.done / lane2.done mark the end. Read each log's totals; check each suite shard's
+   '# tests' against the expected (prior freeze 33eb12372: 1566, 1380, 1381 on the old tree) and name one file it holds.
+   tsc 0 and generality PASS (26/26) on 4b12008e8 already.
+2. Four reds are OWNED BY ENG-LINE31-c (test files only): darkBots #14/#15 (:382/:391, roll 15), #18 (:434, roll 26), moonBots.test.ts:80.
+   When the lead sends its hash: merge it by hash, re-run darkBots.test.ts and moonBots.test.ts alone; every other total stands.
+3. ciTests.known: main d64312fb2 '# tests 114 # pass 100 # fail 14' (logs/ciknown-MAIN-d64312fb2.txt); compare HEAD's red set to it.
+4. Push, message '@parent' the hash + every count line + log paths; on 'your turn' fast-forward t-eng-w3 (one push, ls-remote).
 RULED by the lead (12-02): 2-6 KEEP 'no wood laid twice' (4 conditions held, below); 1-4 KEEP (castBots 40/40 all rows both trees);
 1-8 / 2-7 / 2-9 metadata only (proven). If the merge of ENG-LINE31-b moves 1-4 / 2-6 / 3-1 again, re-run their proofs and tell the lead.
 
