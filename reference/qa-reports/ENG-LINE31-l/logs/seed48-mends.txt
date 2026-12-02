@@ -1,0 +1,6 @@
+BEDMEND the catch 702-917 @2541: its left end's fall line at x 678 off y 2541 lands in the hurt bed at x 592..684 @2830 (or within 22 px of it) -> 731 917
+BEDMEND the catch 599-702 @2562: its left end's fall line at x 575 off y 2562 lands in the hurt bed at x 583..675 @2871 (or within 22 px of it) -> 584 702
+{"seed":48,"d":"normal","hash":"ff81a59ccbc5","errors":1,"err":["\"on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 890-1138, y 2756: 508 px to its landing (in view: within 300)\""],"failed":[]}
+BEDMEND the catch 702-917 @2541: its left end's fall line at x 678 off y 2541 lands in the hurt bed at x 592..684 @2830 (or within 22 px of it) -> 731 917
+BEDMEND the catch 599-702 @2562: its left end's fall line at x 575 off y 2562 lands in the hurt bed at x 583..675 @2871 (or within 22 px of it) -> 584 702
+{"seed":48,"d":"easy","throws":"Error: gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 890-1138, y 2756: 508 px to its landing (in view: within 300)"}
