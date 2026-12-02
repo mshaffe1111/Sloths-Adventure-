@@ -1,5 +1,41 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box aq, KIT-W3a-aq; written 6:26 PM Wed 12-02 ET by `date`; branch t-kit-w3a-aq; t-kit-w3a NOT pushed, waits on the lead's t-eng-w3 landing word)
+HEAD: the last '@parent' message's hash. The game is the MERGE 1dd114e4e (a956466090 + the 12-02 batch e93f25a1a, --no-ff, clean).
+DONE: tsc EXIT 0 (boxaq/tsc.txt); D168 text-readers each alone 'TOTAL tests=229 pass=229 fail=0' (224 batch base LAND-1202-a/logs/
+ p03-d168-text-readers.txt + 5 = the kit's own playerText tests, file unchanged by the merge; boxaq/d168-text-readers.txt).
+ `seedlist 3-1 --check` on dd6455a52 on the merge: EXIT 1 by a THROW at Easy 181 (index 61), R-165.677's head-room refusal by name;
+ each expected entry alone: Normal 226, Easy 181, Easy 209 throw by name, 'LISTEDTHROWS counts: 3 throws over 3 listed seeds x 2
+ settings' (boxaq/list-check-dd6455a52-on-merge.txt, listedThrows-181-209-226.txt). Entries after 61 not reached by that check.
+LEFT (in this order):
+ 1. THE REBUILD, RUNNING in box aq's container since 6:04 PM ET (4 workers on 087869e6f, the same game as the merge):
+    `for i in 0 1 2 3; do npx tsx tools/engine/seedlist.ts 3-1 --count 100 --worker $i/4 --from 1 --to 90000 --part $S/list31/p$i.json & done`
+    (S = /tmp/claude-0/-home-user-Sloths-Adventure-/7e583671-8a54-5bea-9b2d-f6135a0aafe3/scratchpad; logs list31/w0..w3.log, 'DONE' in list31/workers.log). If the container is gone, start it again exactly so.
+    THEN exactly box an's steps (its first section below): union of p0..p3 (100), sorted, c0..c3.json of 25 + order.json; 4 merge parts
+    `--merge cI.json --in-order --part qI.json` (each '25 kept of 25', finish probe refusing 0, climb-down 25/25 both settings);
+    `--combine q0..q3,order.json` ('combined 100 of 100'); `seedlist 3-1 --check` PASS. Say how many of dd6455a52's 100 stayed
+    (181, 209, 226 must be gone or re-rolled). Never hand-edit; never filter by seed.
+ 2. Stand-in: `npx tsx reference/qa-reports/KIT-W3a/boxaj/run/pickStandIn.mts`; standIn31.test, tsc, then each alone: w3.test.ts (13/13,
+    :193 head room GREEN), w3Dark31, w3Descent31, w3Row31, w3ShaftDrops31, worldVerdicts; then boxan/headroomAll.mts: expected 'HEADROOM
+    counts: 0 of 200' (base boxan/list/headroomAll-dd6455a52.txt, 9 of 200). Push; '@parent' with every counts line.
+ 3. Stills: shipping build (BASE_PATH=/Sloths-Adventure-/ npx vite build; boxaq/shipStart.mjs for 'start') + a development build of the
+    same commit for the pinned spots: `node reference/qa-reports/KIT-W3a/boxaq/shots31.mjs <devdist> <100 + stand-in list index> normal
+    <up|side> <trunk0|wall|bedend|skybefore|skyafter|exit> <out>` (box aq added 'wall' and 'bedend'; dry run boxaq/dry-shots.txt 2/2,
+    page errors 0). For the TRIMMED bed end: run boxaq/trace.mts <stand-in seed> in a scratch worktree with
+    boxaq/trace-recording-line.diff.txt applied (never in the game; re-proven = ENG-HEAD31-a seed 4, boxaq/trace-seed4-proof.txt); if
+    the stand-in has a 'trim', pin with 'bedend@X,Y' at its end; else name that the stand-in has no trim and shoot 'bedend' (the
+    nearest wood-over-wood by a bed). Build hash in every file name.
+NOT DONE here: everything after step 2a. Old kit reds (box am/ao/ap) untouched; none turned red on the merge in the text-readers.
+POLISH CHECK: no proof stills on a new list yet. Dry-run stills (old list, layout 100 = roll 24766, dev build of 087869e6f, sideways):
+ wall: Pokey whole at the right wall, the wall's stump beside him, nothing cut; bedend: Pokey whole under a ledge 133 px over his piece,
+ clear head room. Not for the link.
+LESSONS APPLIED: D167 (the check's EXIT 1 read to its line: a throw, then each entry built alone), D168 (text-readers each alone, the
+ count's base named, the +5 traced to its file), D173 (stills only from built pages; the dev build named as such).
+LEARNED: (1) `seedlist --check` still crashes on the first refused entry (box an's Learned 1, again): a listed-entry builder
+ (boxaq/listedThrows.mts) names every refused entry in minutes; it should be the check's own behaviour (engine lane). (2) The search's
+ own roll and the list's stored roll differ: whichThrows (fresh search) built 181/209 Easy while the stored rolls throw; judge a list
+ by its stored rolls.
+
 ## EXACT NEXT STEP (box an, closing, KIT-W3a-an; written 5:06 PM Wed 12-02 ET by `date`; branch t-kit-w3a)
 HEAD: the last '@parent' message's hash. THE LIST FOR TONIGHT'S LINK is dd6455a52 (version d9430556, 100 seeds, stand-in list index 1 =
 seed 4), the lead's ruling 12-02.
