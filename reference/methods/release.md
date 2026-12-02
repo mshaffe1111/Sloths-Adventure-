@@ -88,6 +88,10 @@ Matt, 2026-11-06, after 0.9.5: "Make sure that you note going forward how to do 
 6. Give Matt: the live link, the testers' link, and the Releases entry link. Then tick Matt's handoff doc (the Claude Docs doc https://claude.ai/artifact/Y664eSHsuhSWhwQAq52pVa: its "Where we are today" section gets the new live version and one line for the release, and its next step; R-165.395), update STATUS and ROADMAP
    (done items name the PR), log any defect here and in CONTINUOUS-IMPROVEMENT, and run the 15-minute retro.
 7. **Never push a v* tag by hand.** build-apk.yml names the release from package.json itself, and a tag makes a duplicate release.
+8. **Every live line takes main the same day (CI #121, 12-01).** List the live lines (`git branch -r --list 'origin/t-eng-*' 'origin/t-kit-*'`
+   with a commit in the last 7 days); for each, `git merge-base --is-ancestor origin/main <line>` must pass. Any that fails gets ONE engine
+   box that merges origin/main into it by hash (every shipped seed list and the lock unchanged vs main, the line's own tests as before)
+   BEFORE anything new lands on it. A test link is never built from a line that does not hold main's last release (build.py refuses it).
 
 ## Rebuilding Matt's test link (EnK5)
 - Work in a worktree of the commit, with `npm install --legacy-peer-deps`, then `python3 tools/testlink/build.py "<note>"`.
