@@ -26,6 +26,7 @@ on t-proof31-d; it had started 2-3 when this lane was free, so this lane took no
 - (3) 1-8: 'the verdicts refuse 0 of 100 listed seeds ' 'PASS (100 seeds, each clean on both settings)', EXIT 0.
 - (3) 1-9: 'the verdicts refuse 0 of 100 listed seeds ' 'PASS (100 seeds, each clean on both settings)', EXIT 0.
 - (3) 2-1: 'the verdicts refuse 0 of 100 listed seeds ' 'PASS (100 seeds, each clean on both settings)', EXIT 0.
+- (3) 2-2: 'the verdicts refuse 0 of 100 listed seeds' 'PASS (100 seeds, each clean on both settings)', EXIT 0 (ended as below).
 
 ## TOTALS (this lane, on 5245d8535's tree)
 - Lock: 89/102 unchanged, EXIT 0, the same moved set as the last freeze. No STOP.
