@@ -171,3 +171,10 @@ from a dev server after a hot reload, which can draw live what the built page do
 darkBots.test.ts whole runs on ONE CPU for 30-40+ minutes and prints only at the end. A box that starts it beside its fix work either
 waits (its tests unrun at the line) or loses the run when its container goes. Any run expected past 20 minutes is its own lane, or is
 left to the landing's freeze; a fix box runs the files it changed, each alone, and never waits on such a run.
+
+## Cite a CI line by its command; run the suite glob as CI does (12-02, PROOF31-b; approved by the lead)
+A brief names a CI step by its command text (`grep -n 'tsx --test tools/' .github/workflows/gates.yml` on the tree under test), never by a
+line number: the lead's 'gates.yml:100' was :157 on the frozen landing. The suite glob runs in plain bash (no `shopt -s globstar`): with
+globstar on, src/components/**/ expands to 727 files instead of CI's 706. Print `ls $SUITE | wc -l` first and check it. A shard's red
+set is compared only against the files that shard holds (`ls $SUITE | awk 'NR%3==i%3'`); two new files rotate every later file to
+another shard, so only the three-shard total compares to an earlier freeze.
