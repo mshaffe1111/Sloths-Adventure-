@@ -183,3 +183,10 @@ another shard, so only the three-shard total compares to an earlier freeze.
 `*.log` is git-ignored: two proof lanes' first log pushes committed nothing (one re-ran 2-9 from the start). Every run's log is written as
 `<name>.txt` (or added with `git add -f`), and after each push `git ls-files <dir>` names it. A brief that says "logs ending 'EXIT n'" means
 a .txt file.
+
+## A merge ruling reads what the clean side brings, not only the conflicts (12-02, the lead's KIT-W3a-an ruling)
+The lead ruled darkBots.test.ts's five conflicted hunks to the line's side; the auto-merged lines around them called readyDraft('3-1'),
+a row the kit had removed (box al moved 3-1 to rollByNumber), so darkBots, towerBeds and lureBots threw on load on the merged kit. tsc
+cannot see a row lookup. Before any merge ruling: list what each side REMOVED (`git diff --diff-filter=D` and the deleted exports, rows and
+registry keys in `git diff <base>..<side>`), then `git grep` the trial-merged tree (`git merge-tree --write-tree`) for every call into
+them. A hit is ruled with the conflicts, in the same message.
