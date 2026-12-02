@@ -1,22 +1,22 @@
 # ENG-LAND31-a REPORT (t-eng-land31): the World 3 line's landing, frozen line + every fix tip, by hash
 
-EXACT NEXT STEP (Wed Dec 2 2:35 PM ET, `TZ=America/New_York date`; the successor, read this first):
-0. Job (1) DONE: the landing 5245d8535 (FROZEN; proof lanes run on it). Job (2): 20 of 21 files counted (only lureBots' three expected
-   reds) + the D168 set: ONE real red (hurtFloor.test.ts:334, a 'thorns' comment at pipeline.ts:3124 from n's 415faf631), FIXED by
-   the lead's ruling (a) at de3419702 (comment only; 16/15/1 -> 16/16/0; tsc 0).
-1. RUNNING at the stamp (both started on src = 5245d8535; the comment fix landed while they ran and cannot move a run):
-   - src/game/gen2/worlds/w3HurtShelf.test.ts alone (job 2's last file; 3 tests, its 2nd 'on every built roll'); log
-     scratchpad/logs/tip-w3HurtShelf.txt (its header names e5529b911: a reference/-only commit past 5245d8535). Expected 3/3/0.
-   - JOB (3) darkBots.test.ts #27 (:756) alone: `npx tsx --test --test-name-pattern='at the first child Normal dip, by its shape'
-     src/game/gen2/darkBots.test.ts`; log scratchpad/logs/tip-darkBots27.txt. On m's dbcffc6f2 it was RED in 784 s ('no child Normal
-     toy roll 1-40 has the shape'). If the container is gone: re-run both alone on de3419702 (`git worktree add <dir> de3419702; ln -s
-     <repo>/node_modules <dir>/`).
-2. If #27 is RED on the tip: search rolls 41-100 with the test's OWN watcher, copied unchanged:
-   `npx tsx reference/qa-reports/ENG-LAND31-a/lipSearch.mts 41 100` (prints every roll's verdict; ~20 s a roll, ~20 min; run it
-   alone or beside one other long run). A HIT at roll R: re-pin BY SHAPE = the test's search range covers R (assertions unchanged),
-   RED first = the tip's own #27 log, red, committed before the re-pin; then GREEN after it. NO HIT in 1-100: bisect m's chain c/e/g/k (suspects: g's
-   rootTake hold in tools/inspect/firsttimer.ts, k's seam join in tools/inspect/towerRoute.ts) and message '@parent' with what #28
-   (the hand-built shape, GREEN) proves, for a ruling. Do not widen or loosen any assertion.
+EXACT NEXT STEP (Wed Dec 2 2:40 PM ET, `TZ=America/New_York date`; AT THE BOX LINE; the successor, read this first):
+0. DONE: job (1) the landing 5245d8535 (FROZEN; proof lanes on it). Job (2): all 21 files counted alone (only lureBots :104 :118 :171,
+   the expected reds) + the D168 set: ONE real red, hurtFloor.test.ts:334 ('thorns' comment at pipeline.ts:3124, n's 415faf631),
+   FIXED by the lead's ruling (a) at de3419702 (comment only; 16/15/1 -> 16/16/0; tsc 0).
+   Job (3): darkBots #27 (:757 now) RED alone on src 5245d8535 '# tests 1 # pass 0 # fail 1' (787 s; logs/darkBots27-RED-5245d8535.txt,
+   committed 00811c8a4 BEFORE the re-pin). The test's own watcher (lipSearch.mts) finds the shape at child Normal ROLL 42 (1088,4919):
+   planted 'double' + 'in a dip 188 px deep', unplanted 'single', no stand. RE-PINNED BY SHAPE at eea9d0356: the search range 1-40 ->
+   1-100 (the lead's 1-100), its message and doc comment say so; assertions UNCHANGED; tsc 0.
+1. RUNNING at the stamp, alone beside one other run (two long runs at most):
+   - THE GREEN: #27 alone on eea9d0356: `npx tsx --test --test-name-pattern='at the first child Normal dip, by its shape'
+     src/game/gen2/darkBots.test.ts`; log scratchpad/logs/darkBots27-GREEN-eea9d0356.txt; expected '# tests 1 # pass 1 # fail 0',
+     about 14 min (rolls 1-42). NOT CLAIMED until its counts line. Then copy the log to logs/ and commit.
+   - lipSearch 41-70 (robustness: how many rolls carry the shape), scratchpad/logs/lipSearch-41-70.txt; at the stamp 42 HIT, 43-46 no.
+     The 71-100 half was stopped by PID (not needed: the test stops at its first hit).
+2. FOR THE LEAD: the darkBots-whole proof lane on 5245d8535 runs the OLD #27 (1-40): it will show #27 red there; eea9d0356 is its fix.
+   If the GREEN fails: the search and the test disagree on roll 42 (the test caches lipFound across its file; alone it starts clean):
+   compare the two logs' roll-42 lines before anything else.
 
 ## (1) The landing: DONE, FROZEN at 5245d8535f7629e6a8d6a108f04741c5d051cae6
 - `git checkout -B t-eng-land31 origin/t-eng-line31` = 76570794e (checked). Deps as CI: `npm install --no-audit --no-fund
@@ -71,7 +71,16 @@ EXACT NEXT STEP (Wed Dec 2 2:35 PM ET, `TZ=America/New_York date`; the successor
   `+          // into the hurt bed is in view (D46: no blind fall). Laid at the row's depth under the lower lip it lay 348 px under it on 3-1`
 - Verdict: no red but the three expected lureBots reds; no interaction between the chains found in these files; nothing re-pinned.
 
-## (3) darkBots.test.ts #27 (:756, the noLevelRead plant, R-165.637), alone on the tip: see EXACT NEXT STEP (running at the stamp)
+## (3) darkBots.test.ts #27 (:756, now :757; the noLevelRead plant, R-165.637): RED on the tip, re-pinned BY SHAPE, GREEN running
+- RED alone on src 5245d8535: '# tests 1 # pass 0 # fail 1' (787 s): 'a dip on the toy, child Normal rolls 1-40, where the planted
+  child reads a double and stands, and the unplanted reads a single and does not' (the same as on m's dbcffc6f2, 784 s).
+- The shape search (lipSearch.mts, below) over 41-70: roll 41 no dip stand; **roll 42 HIT** at (1088,4919): planted read 'double',
+  stand ["in a dip 188 px deep"], unplanted read 'single', no stand within 60 px; roll 43 kept (686,9611) but planted read 'single' (no);
+  44, 46 no dip stand; 45 its dip stand read 'double' unplanted with a stand (not kept). (The rest of 41-70 in the log when it ends.)
+- Not a defect: #28 (the SHAPE hand-built, the bough 188 px over a 97 px dip) is green and roll 42's dip is 188 px deep: the plant
+  still bites the shape; the landing's rolls only moved it past roll 40 (n's thorn-bed rule moved 110 of 3-1's listed builds).
+- Re-pin (eea9d0356): `for (let roll = 1; roll <= 40` -> `<= 100`; the assert's message '1-40' -> '1-100'; the doc comment says why.
+  `git diff 00811c8a4 eea9d0356 -- src` = those 3 lines (4 with the rewrapped comment). Every assertion unchanged.
 - Tool ready: reference/qa-reports/ENG-LAND31-a/lipSearch.mts, the test's lipRun and lipShape body copied unchanged (cap 240,
   dotSetting, the 2/40 px read window, the 4/60 px stand window, onDarkToy's frozen toy row); unlike the test it prints every roll.
 
