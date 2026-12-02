@@ -1,0 +1,22 @@
+3-1 normal 97: 122 pieces he stands on, 0 with soil or shade over their room or lip
+3-1 easy 97: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-
+3-1 normal 7: 187 pieces he stands on, 5 with soil or shade over their room or lip
+    #99 branch x 905-1191 y 7147: 4 pts, e.g. x 953 140 over y 7147; x 977 140 over y 7147; x 1001 140 over y 7147
+    #100 branch x 717-1019 y 7273: 5 pts, e.g. x 765 140 over y 7273; x 789 140 over y 7273; x 813 140 over y 7273
+    #105 branch x 627-937 y 8282: 5 pts, e.g. x 675 140 over y 8282; x 699 140 over y 8282; x 723 140 over y 8282
+    #158 branch x 414-535 y 8399: 2 pts, e.g. x 486 140 over y 8399; x 510 140 over y 8399
+    #119 branch x 415-595 y 10601: 3 pts, e.g. x 487 140 over y 10601; x 511 140 over y 10601; x 535 140 over y 10601
+3-1 easy 7: 180 pieces he stands on, 5 with soil or shade over their room or lip
+    #98 branch x 519-853 y 7135: 6 pts, e.g. x 567 140 over y 7135; x 591 140 over y 7135; x 615 140 over y 7135
+    #99 branch x 283-633 y 7261: 7 pts, e.g. x 331 140 over y 7261; x 355 140 over y 7261; x 379 140 over y 7261
+    #103 branch x 810-990 y 7986: 3 pts, e.g. x 882 140 over y 7986; x 906 140 over y 7986; x 930 140 over y 7986
+    #104 branch x 726-1036 y 8270: 5 pts, e.g. x 774 140 over y 8270; x 798 140 over y 8270; x 822 140 over y 8270
+    #63 branch x 565-627 y 9934: 2 pts, e.g. x 589 40 over y 9934; x 589 90 over y 9934
+3-1 normal 1: 130 pieces he stands on, 1 with soil or shade over their room or lip
+    #79 branch x 806-986 y 6652: 3 pts, e.g. x 878 140 over y 6652; x 902 140 over y 6652; x 926 140 over y 6652
+3-1 easy 1: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind drop off the 
+3-1 normal 2: 135 pieces he stands on, 0 with soil or shade over their room or lip
+3-1 easy 2: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-
+3-1 normal 5: 118 pieces he stands on, 0 with soil or shade over their room or lip
+3-1 easy 5: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-
+DRAWSPY COUNTS: 11 of 872 pieces covered (room 40/90/140 over, or the lip from higher up); 606 sample points left out as inside another piece's own body

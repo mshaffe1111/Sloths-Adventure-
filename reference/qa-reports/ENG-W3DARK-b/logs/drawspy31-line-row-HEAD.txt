@@ -1,0 +1,6 @@
+3-1 normal 1: 214 pieces he stands on, 0 with soil or shade over their room or lip
+3-1 easy 1: 232 pieces he stands on, 1 with soil or shade over their room or lip
+    #101 branch x 390-570 y 6072: 2 pts, e.g. x 462 140 over y 6072; x 486 140 over y 6072
+3-1 normal 2: 220 pieces he stands on, 0 with soil or shade over their room or lip
+3-1 easy 2: 219 pieces he stands on, 0 with soil or shade over their room or lip
+DRAWSPY COUNTS: 1 of 885 pieces covered (room 40/90/140 over, or the lip from higher up); 99 sample points left out as inside another piece's own body
