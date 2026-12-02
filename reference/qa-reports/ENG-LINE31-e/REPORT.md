@@ -23,6 +23,14 @@ EXACT NEXT STEP (at the box line). The lead's ruling arrived as "NOT A STOP": YE
      - Run the kid on roll 32 with walledEnd planted false, and compare.
      - Run FT_FRAMES=116,138 on the kid.
    - If it is a defect: message '@parent' with the cause and file:line. Do not re-pin :588 onto a red roll.
+   - First frames, already taken (logs/n32-kid-frames-117.txt, FT_FRAMES=116.9,117.6):
+     - He runs right on piece 48 (y 8059) at 285 px/s.
+     - At 117.33 he stops at x 977: pad {} while meant {"left":true}.
+     - He holds there 20 s with pad {} and meant {"left":true}, still on 48.
+     - So intend() turns him back 78 px short of vine 18, and something empties his pad. Suspects: a dark rim's glow stop
+       (glowStop/rootHeld at firsttimer.ts:2158), or the open-ends read turning him off the walled catch below.
+     - Next frames to read: FT_FRAMES=117.2,117.4 with FT_TRACE=1. Also look for what intend() returns at 977: glowWait, edgeWait or
+       the dark's stop.
 3. RUNNING, NOT CLAIMED: darkBots.test.ts whole on THIS head's test file (PID 2043, started 12:10 PM ET,
    logs/darkBots-whole-new.txt; about 11 min).
    - Expected: '# tests 39 # pass 39 # fail 0'.
