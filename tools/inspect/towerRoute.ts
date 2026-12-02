@@ -8,6 +8,7 @@
  */
 import { walledEnd } from '../../src/game/gen2/tower.ts';
 import { GRAB_REACH } from '../../src/game/vinePair.ts';
+import { BODY_W } from '../../src/game/narrowBank.ts';
 
 export interface Pt { x: number; y: number }
 
@@ -32,7 +33,7 @@ interface TowerMeta {
 }
 
 /** the corners of the way on, in order: null when the stage is not a tower */
-export function towerCorners(stage: StageLike, spawn: Pt): Pt[] | null {
+export function towerCorners(stage: StageLike, spawn: Pt, o: { noSeamJoin?: boolean } = {}): Pt[] | null {
   const g = stage.gen2 as TowerMeta | undefined;
   const T = g?.tower;
   if (!g || !T || !T.route?.legs?.length) return null;
@@ -77,6 +78,11 @@ export function towerCorners(stage: StageLike, spawn: Pt): Pt[] | null {
   // gen2's towerFalls; a climb never comes here)
   const down = T.flow === 'down';
   const wood = (stage.platforms ?? []).filter((p) => p.type !== 'fragile' && p.type !== 'bouncy');
+  /** the widest seam between two pieces of wood at one height that is still one run: narrower than his body (BODY_W, the engine's
+   *  player width) he walks over it and cannot fall through. A 2 px join split the 3-1 draft's Normal roll 32 catch at a 5 px seam
+   *  (pieces 868-988 and 993-1168, y 6450): the way dropped through the seam, he turned over it 19.5 s and was rescued (ENG-LINE31-k).
+   *  Planted: noSeamJoin, the old 2 px join */
+  const seam = o.noSeamJoin ? 2 : BODY_W - 1;
   /** the run of wood he walks along at his height (its x ends), or null when he stands on none */
   const runOf = (at: Pt): [number, number] | null => {
     const on = wood.filter((p) => at.x >= p.x - 2 && at.x <= p.x + p.width + 2 && Math.abs(p.y - at.y) <= 4);
@@ -84,7 +90,7 @@ export function towerCorners(stage: StageLike, spawn: Pt): Pt[] | null {
     let lo = Math.min(...on.map((p) => p.x)), hi = Math.max(...on.map((p) => p.x + p.width));
     for (let grew = true; grew; ) {
       grew = false;
-      for (const p of wood) if (Math.abs(p.y - at.y) <= 4 && p.x <= hi + 2 && p.x + p.width >= lo - 2 && (p.x < lo || p.x + p.width > hi)) { lo = Math.min(lo, p.x); hi = Math.max(hi, p.x + p.width); grew = true; }
+      for (const p of wood) if (Math.abs(p.y - at.y) <= 4 && p.x <= hi + seam && p.x + p.width >= lo - seam && (p.x < lo || p.x + p.width > hi)) { lo = Math.min(lo, p.x); hi = Math.max(hi, p.x + p.width); grew = true; }
     }
     return [lo, hi];
   };
