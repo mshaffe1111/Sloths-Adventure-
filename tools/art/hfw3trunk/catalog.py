@@ -16,11 +16,15 @@ WORLDS = {'topA': ('USED none | COULD 3 Glow Grotto: the snapped top of a climb 
                    'teal (3-1\'s down tower, R-165.663); 6 Deep Mangrove: a broken mangrove trunk through a boardwalk; 1 home forest: a snapped '
                    'trunk through a forest floor (bark matches; the teal rim would be re-tinted warm)'),
           'topB': ('USED none | COULD 3 Glow Grotto: a hollow mossy climb-trunk top with a glowing rim where a climb goes DOWN (second '
-                   'variant to topA); 6 Deep Mangrove: a hollow trunk in black swamp; 8 Twilight Treetops: a hollow lit trunk top at night')}
+                   'variant to topA); 6 Deep Mangrove: a hollow trunk in black swamp; 8 Twilight Treetops: a hollow lit trunk top at night'),
+          'topC': ('USED none | COULD 3 Glow Grotto: a split climb-trunk top, two mossy points over a lit hole where a climb goes DOWN '
+                   '(third variant to topA); 6 Deep Mangrove: a split mangrove trunk through a boardwalk; 1 home forest: a split trunk '
+                   'through a forest floor (bark matches; the teal rim would be re-tinted warm)')}
 NOFIT = ('2 sunlit river: no teal glow by day; 4 slate and mist: stone, no trunks through floors; 5 flower garden: flowers, not dead wood; '
          '7 sand-stone ruins: dry stone; 9 lava and ash: nothing wooden survives; 10 stone-and-iron fortress: made things')
 KIND = {'topA': 'climb-down trunk top (snapped): a broken, jagged, hollow trunk top standing 0.6 Pokey out of a floor, roots gripping a lit hole round it',
-        'topB': 'climb-down trunk top (hollow ring, second variant): a mossy hollow trunk top with a glowing rim, roots over the floor edge'}
+        'topB': 'climb-down trunk top (hollow ring, second variant): a mossy hollow trunk top with a glowing rim, roots over the floor edge',
+        'topC': 'climb-down trunk top (split, third variant): a trunk split into two mossy points, standing 0.6 Pokey out of a lit hole in the floor'}
 new = []
 for n, p in picks.items():
     r = list(tl); im = Image.open(C + p['file']); cpu = p['cpu']; W, H = im.width / cpu, im.height / cpu
@@ -36,7 +40,8 @@ for n, p in picks.items():
              on_screen_px=f'{W:.0f}x{H:.0f} (world px: {cpu:g} cut px a unit)', ship_px=im.height,
              file_kb=f'{os.path.getsize(C + p["file"]) / 1024:.1f}', file_kb_ship='', draw_cost='one drawImage (an atlas cell once the 3-1 kit packs it)',
              used_in='none (not placed)', status=('cut, not placed (ART-W3CAP-c): the 3-1 kit draws it at every climb-down top (R-165.663)' if n == 'topA'
-                                               else 'cut, not placed (ART-W3CAP-c): second variant; topA is the pick (topB\'s dark slit reads as a door into a stump)'),
+                                               else 'cut, not placed (ART-W3CAP-c): second variant; topA is the pick (topB\'s dark slit reads as a door into a stump)' if n == 'topB'
+                                               else 'cut, not placed (ART-W3CAP-c): third variant (variety across a route\'s 2-8 climb-downs); topA is the pick'),
              part='W3TRUNK', pokey_scale=f'{H / PU:.2f}', scale_ok='y' if H / PU <= 1.0 else 'n', scale_basis='drawn',
              notes=f'Take {p["take"]}. Stills: reference/qa-reports/ART-W3CAP/stills/trunktop-*.jpg (dark and under the glowworm sky, upright and sideways).')
     for k, v in d.items():
