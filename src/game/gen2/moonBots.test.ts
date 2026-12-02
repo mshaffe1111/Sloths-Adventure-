@@ -14,6 +14,7 @@ import { setDifficulty } from '../difficulty.ts';
 import { moonFlowers } from '../moon.ts';
 import type { SectionTemplate, WorldKit } from './types.ts';
 import type { Platform } from '../types.ts';
+import type { LightClock } from '../zones.ts';
 
 const ID = '5-94';
 const storey: SectionTemplate = {
@@ -40,6 +41,14 @@ function roll() {
   throw new Error('no clean roll laid the moon storey');
 }
 
+/** the plant's live case, BY ITS SHAPE, hand-built (ENG-LINE31-c; D151; wokeToy's way, darkBots.test.ts). Main's bot reads a closed
+ *  flower as no landing (tools/inspect/firsttimer.ts:2499, overSmall's `q.broken`: traced, ENG-LINE31-c REPORT), so on the roll's own
+ *  beam the planted bot no longer comes down into one (through 0, skill on and off). The shape set by hand: every flower of the stair,
+ *  in the engine (moonSteps) and in the bot's read (moonFl), closed at first, open for a SHORT window (0.4 s: under one step, MOON_STEP_T
+ *  0.8 s, with his reaction), closed again 5 s, then open for good (the rest of his 30 s). With the skill he waits the short window out
+ *  and climbs in the long one; planted, he goes up at the closed stair and comes down into a closed flower. The bar unchanged */
+const MOON_WINDOWS: LightClock[] = [{ period: 1000, from: 2.5, len: 0.4, offset: 0 }, { period: 1000, from: 8, len: 900, offset: 0 }];
+
 async function fly(skill: boolean) {
   const { firstTimer, FT_ADULT, SKILLS } = await import('../../../tools/inspect/firsttimer.ts');
   const r0 = roll();
@@ -51,8 +60,19 @@ async function fly(skill: boolean) {
       try {
         return withFixtureConfig(cfg, () => {
           let through = 0, lastY = NaN, waits = 0, topY = Infinity, placed = false;
+          let clocked = false;
           const run = firstTimer(ID, r0.seed, { ...FT_ADULT, setting: 'normal' }, { cap: 30, onFrame(sim, b) {
             const p = sim.p;
+            // (the stair's windows set by hand, the engine's and the bot's alike (MOON_WINDOWS): the roll's own beam no longer brings
+            //  the plant into a closed flower (ENG-LINE31-c, below))
+            if (!clocked) {
+              clocked = true;
+              const st = sim as unknown as { e: { moonSteps: Array<{ clocks: LightClock[] }> }; stage: Parameters<typeof moonFlowers>[0] };
+              for (const f of st.e.moonSteps) f.clocks = MOON_WINDOWS;
+              const bot = b as unknown as { moonFl: Array<{ clocks: LightClock[] }> };
+              bot.moonFl = moonFlowers(st.stage, 'normal');
+              for (const f of bot.moonFl) f.clocks = MOON_WINDOWS;
+            }
             const fl = (sim as unknown as { platforms: Platform[] }).platforms.filter((q) => q.moonflower);
             // (the fixture's tower is tall: he starts on the lowest storey's stone, 200 px short of its first step,
             //  the frame its first step is closed (the beam away): he arrives in the dark)
