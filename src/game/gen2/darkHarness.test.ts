@@ -24,13 +24,20 @@ const roll = (seed: number, d: 'normal' | 'easy') => {
   }
 };
 
-/** 3-1's draft rolls 1-6 on the landing base (t-eng-w3 0060fbd26, kit 'w3', every dark test green): sha256 of roll()'s JSON, first 16 hex.
+/** 3-1's draft rolls 1-6 on the landing base: sha256 of roll()'s JSON, first 16 hex.
  *  A landing that moves the pipeline's clock re-rolls the toy (the harness header): it re-pins every roll-pinned dark test BY PROPERTY
- *  (D151) and writes these 12 from its own base's draft in the same commit, never to clear a red */
+ *  (D151) and writes these 12 from its own base's draft in the same commit, never to clear a red.
+ *  KIT-W3a-ao (12-02): REWRITTEN from the landed World 3 line c8a6ee28d's draft. What moved them (bisected on the kit's first-parent
+ *  history from the pin's own commit ab7069797, where seed 1 normal still rolled 2fd3ad18cb14453f): 1f9d31163, the merge of main 0.10.5
+ *  into the World 3 line (t-eng-main31 401f4fca2: main's pipeline.ts and tower.ts), the pipeline's clock; 47310da7f before it rolls the
+ *  old pin. On c8a6ee28d the toy is still the draft's twin (its darkHarness.test compares the two live: '# tests 1 # pass 1 # fail 0'),
+ *  and its draft's 12 equal the toy's 12 on the merge 3c2afb81e, 12 of 12 (reference/qa-reports/KIT-W3a-ao/logs/fp12-*.txt). The line
+ *  re-pinned the roll-pinned dark tests by shape on its own lane (darkBots lipRun15, aheadToy, walledCatches, walledKid). Was (0060fbd26):
+ *  '1 normal' 2fd3ad18cb14453f ... '6 easy' 63a46a73dc56d69c */
 const LANDING_BASE_ROLLS: Record<string, string> = {
-  '1 normal': '2fd3ad18cb14453f', '1 easy': '8e2b53468344d4ae', '2 normal': '56d20a8b27468165', '2 easy': '60c47962e7404ede',
-  '3 normal': '795166c755b114ee', '3 easy': 'e440c8d242c13dfe', '4 normal': '2b728de6d65e1ca1', '4 easy': '0c8a859d2e716608',
-  '5 normal': '11cdf59bc4a9d276', '5 easy': 'ad7f695c2ae65619', '6 normal': '86f3844ff9dfcb5d', '6 easy': '63a46a73dc56d69c',
+  '1 normal': 'adbcc1e76f6754f3', '1 easy': 'df81a7c36ca95195', '2 normal': '05d652ef0641b3e5', '2 easy': 'e8361982636597a4',
+  '3 normal': 'cb3cd5a3f3a3c99a', '3 easy': '58bd77b398c77c53', '4 normal': 'e8fcb71b38c6cc2e', '4 easy': '0aea5b57e794b433',
+  '5 normal': 'f81a4c7e4ec476a4', '5 easy': 'b77cebb9aa25c478', '6 normal': '573a76471701c7e4', '6 easy': 'c9220326dba10db7',
 };
 
 test("the dark's toy row rolls what 3-1's draft rolls on the landing base (rolls 1-6, both settings): the moved tests' pins hold", async () => {

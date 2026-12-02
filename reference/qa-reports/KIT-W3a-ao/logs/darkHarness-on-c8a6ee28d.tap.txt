@@ -1,0 +1,18 @@
+files: 1 (darkHarness.test.ts) on c8a6ee28d (the line)
+TAP version 13
+# Subtest: the dark's toy row rolls what 3-1's draft rolls on the landing base (rolls 1-6, both settings): the moved tests' pins hold
+ok 1 - the dark's toy row rolls what 3-1's draft rolls on the landing base (rolls 1-6, both settings): the moved tests' pins hold
+  ---
+  duration_ms: 164646.332886
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 167229.944999
+EXIT 0

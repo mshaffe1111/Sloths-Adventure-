@@ -1,0 +1,10 @@
+5908e27f8   if (!row) throw new Error(`draft: ${id} has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)`);
+f73597bb3   if (!row) throw new Error(`draft: ${id} has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)`);
+2a515bb39 FP 1 normal 2fd3ad18cb14453f platforms 192
+b3eea5fba FP 1 normal bdd5d64e765dbe32 platforms 212
+f9231a0d6 FP 1 normal cc73af2c8015d5ab platforms 215
+93018cdaa FP 1 normal 2fd3ad18cb14453f platforms 192
+3b027c7e7 FP 1 normal cc73af2c8015d5ab platforms 215
+1f9d31163 FP 1 normal cc73af2c8015d5ab platforms 215
+47310da7f FP 1 normal 2fd3ad18cb14453f platforms 192
+first bad (first-parent, from ab7069797 good to d9109fb91 bad): 1f9d31163 (merge of t-eng-main31 401f4fca2, main 0.10.5 into the World 3 line); 47310da7f good. EXIT 0

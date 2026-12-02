@@ -1,0 +1,13 @@
+FP12 toy '1 normal': 'adbcc1e76f6754f3'
+FP12 toy '1 easy': 'df81a7c36ca95195'
+FP12 toy '2 normal': '05d652ef0641b3e5'
+FP12 toy '2 easy': 'e8361982636597a4'
+FP12 toy '3 normal': 'cb3cd5a3f3a3c99a'
+FP12 toy '3 easy': '58bd77b398c77c53'
+FP12 toy '4 normal': 'e8fcb71b38c6cc2e'
+FP12 toy '4 easy': '0aea5b57e794b433'
+FP12 toy '5 normal': 'f81a4c7e4ec476a4'
+FP12 toy '5 easy': 'b77cebb9aa25c478'
+FP12 toy '6 normal': '573a76471701c7e4'
+FP12 toy '6 easy': 'c9220326dba10db7'
+EXIT 0
