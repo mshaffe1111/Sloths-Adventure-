@@ -530,9 +530,10 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
   const all: Platform[] = [...platforms];
   const lv = new Map<Platform, number>(platforms.map((p) => [p, level(p)]));
   const out: Array<{ x: number; y: number; w: number; level: number }> = [];
-  /** each laid piece's platform in `all`, and the fall line (x) of the open end it was laid for */
-  const laid: Platform[] = [], served: Array<{ x: number; y: number }> = [];
-  let serving = { x: 0, y: 0 };
+  /** each laid piece's platform in `all`, and the fall line (x) of the open end it was laid for; `at`, for a RUNNING walk-off's end
+   *  (openEnds' `run`), where his run comes down to a height y (runX), the line a piece laid for it must keep (fit) */
+  const laid: Platform[] = [], served: Array<{ x: number; y: number; at?: (y: number) => number }> = [];
+  let serving: { x: number; y: number; at?: (y: number) => number } = { x: 0, y: 0 };
   // (going down, his hop's room: no bough within ROOF over a dip's lip or a climb vine's top, the rooms towerLids reads; read again
   //  after each bough, which may itself be a lip)
   let rooms: ReturnType<typeof hopRooms> | undefined;
@@ -578,7 +579,10 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
   const put = (x0: number, x1: number, y: number, L: number): boolean => {
     took = [];
     if (already(x0, x1, y)) return false;
-    const f = fit(x0, x1, y, serving.x);
+    // (the open span kept is the one under where he comes down at that height: a step's fall line, or a running walk-off's landing
+    //  along its arc. Read at the step's line, every catch main's running walk-off rule lays where the arc lands was trimmed off it
+    //  or refused: the fixture's up 4 'a running walk-off off x 572-649 drops 628 px', shipped 2-6's Easy replays the same, ENG-LINE31)
+    const f = fit(x0, x1, y, serving.at ? serving.at(y) : serving.x);
     if ('why' in f) { overlapRefused.push(f.why); return false; }
     for (const q of f.take) {
       const j = laid.indexOf(q), i = all.indexOf(q);
@@ -807,9 +811,9 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
       // (an earlier bough of this pass may already catch it)
       // (nor an end of a piece another has since taken the place of)
       if (!all.includes(e.p) || (run ? runs() : catchUnder(all, e.x, e.p.y, most) !== undefined)) continue;
-      serving = { x: e.x, y: e.p.y };
       /** where he comes down to a height `y`: a body's width out for a step off the end, along the arc for a running walk-off */
       const exAt = (y: number) => (run ? runX(run.end, run.side, y - e.p.y, width) : e.x);
+      serving = run ? { x: e.x, y: e.p.y, at: exAt } : { x: e.x, y: e.p.y };
       /** and a catch at (x0-x1, y) catches him there: for a step, it lies under the step (every rule lays it so); for a running
        *  walk-off, the flown run lands on it */
       const takes = (x0: number, x1: number, y: number) => !run || runs({ id: -1, x: x0, y, width: x1 - x0, height: 24, type: 'solid' } as Platform);

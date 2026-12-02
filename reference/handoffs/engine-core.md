@@ -14,6 +14,21 @@ Merged at INT-14 (11-20, t-int-14): §0zq-25d/§0zq-25c ENG-25c (2-5's snap rows
   pass, no glowworm. A cap laid after its dark re-lays that dark (no glowworm left over a cap's landing). The kit lists DARK_CAP_PROPS
   itself (no other roll moves). NOT YET: no 3-1 brick names it (kit lane), the cap ART (art lane), and engine.ts:8099 builds one object
   per dark light per frame (pre-existing, every glowworm too; pooling it is its own packet with drawcheck).
+## 0zt-MAIN31. ENG-MAIN31-a (t-eng-main31 from t-eng-w3 0cf2f2622 + main d64312fb2, 12-02): the World 3 line takes main (R-165.660)
+- WHAT: merge c806b8284 = 0cf2f2622 + d64312fb2 (release 0.10.5), by hash. 12 files conflicted (not 13: level.md merged clean); main
+  was 252 commits ahead (`git rev-list --count 0cf2f2622..d64312fb2`). Every hunk where both sides changed one rule is listed with
+  file:line in reference/qa-reports/ENG-MAIN31/REPORT.md. tower.ts openEnds = W3's offEnd (the engine's hang at a wall) + main's
+  running walk-off (ENG-26g); towerCatches rules 2 and 4 carry both (W3's down anchors/SLIDE/landed + main's exAt/takes/keepOut).
+  W3's local `WALL_HALF = 22` (his half-width, walledEnd) is now `WALLED_HALF`: main imports landings.ts `WALL_HALF` (a wall's half, 19).
+- build.py (tools/testlink) now REFUSES a tree that lacks main's tip and prints HEAD / main / merge-base (main_guard, D174); its tests
+  run git repos of their own, so a line behind main never reds the CI tool line.
+- TRAPS: (1) main's running walk-off rule now covers DOWN towers: every 3-1 roll moves (13-38 more catch pieces); with that one check
+  off the merged 3-1 is byte-identical to 0cf2f2622 (probe/dump31.mts). (2) the W3 line's general tower rules (no wood laid twice,
+  climbX) and R-165.541's typed graph nodes move shipped 1-4, 2-6 (geometry) and 1-8, 2-7, 2-9 (gen2.graph `content` only): the lock
+  vs main is NOT 102/102 (REPORT). (3) suite reds on the merged head (moonBots :80 traced: two causes; tower.test x8, dark.test :359, w3.test :129 not yet run alone): REPORT. (4) w3Teach31,
+  w3Sky31 and 3-1's real row (STAGE_31, kitLib31) are on t-kit-w3a / t-testlink-31, not on this line.
+- PROBES: reference/qa-reports/ENG-MAIN31/probe/ r1n.mts (KIT-W3a's, stage id line only), dump31, plan31 (a 3-1 roll part by part),
+  lockpart.mts (a stage's 32 lock builds, each part as JSON, for diffing two trees).
 
 ## 0zr-W3LOOK. ENG-W3LOOK-a (t-eng-w3look from t-eng-w3 0060fbd26, 11-30): 3-1's first look, engine-side look gaps (items 1, 3, 4 done; 2, 5 open)
 - DONE (every stage, no stage id): (1) a zone line needs him near the zone on BOTH axes: dotTips.ts zoneLineNear + ZONE_LINE_REACH_Y
