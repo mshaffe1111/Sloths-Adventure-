@@ -3746,6 +3746,13 @@ export class FirstTimerRun {
         return fig;
       }
     }
+    // (SKILLS.baitAndClimb: up the root beside his loud landing he climbs over the animal's sight and holds there, never the trunk's own
+    // way on: baitPlan was asked only below, after this, so its climb never ran and the trunk logic took him back down and off the bank
+    // onto the animal's floor (the bait toy, the child on Normal, lureBots :186, ENG-LINE31-p))
+    if (p.climbing && this.bait) {
+      const bc = this.baitPlan(fdir);
+      if (bc) return bc;
+    }
     // on a trunk: straight up to its top (down where the way goes down), then off it with a flick the way on
     if (p.climbing) {
       // (round 5, 2026-10-29: measured against lastY, which after() has already moved to where he is, this read 0 every frame, and he

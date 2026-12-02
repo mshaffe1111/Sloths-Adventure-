@@ -1,21 +1,21 @@
-# ENG-LINE31-p REPORT (t-eng-line31-p, on origin/t-eng-line31-o 9eed5cc42). Stamped Wed Dec  2 15:13:08 EST 2026 (`TZ=America/New_York date`)
+# ENG-LINE31-p REPORT (t-eng-line31-p, on origin/t-eng-line31-o 9eed5cc42). Stamped Wed Dec  2 15:20:41 EST 2026 (`TZ=America/New_York date`)
 
 EXACT NEXT STEP (job 2, lureBots :186, is the only one open; jobs 1 and 3 are done):
-1. The bait wait now runs from his landing (firsttimer.ts baitPlan, `bait.landed`, this branch's last commit). With it the child on
-   Normal is baited: `child: landed 227.77 cleared 233.07 by 'lure' passed -1.00 hits 1` (before: `cleared -1.00 by '' ... hits 4`).
-   lureBots alone is still `# tests 7 # pass 6 # fail 1` (only :186, the child on Normal). Two causes remain, both read off
-   logs/bait171-fix.txt and the probe probe/bait171.mts (run it from a checkout root):
-   a. He never takes the root. Grounded and lined up (mid 14484, root.x 14479, GRAB_REACH 54, so in reach), he holds `up` for 1.8 s
-      (t 228.43-230.23) and is never climbing; he drifts 50 px left, then from t 230.43 holding `up` again drifts 200 px right off the
-      bank onto the ocelot's floor (y 463) and is hit at 232.6. A brake before the up for a thumb with no holdQ did nothing (the child
-      HAS a holdQ; tried and reverted, logs/lureBots-fix2.txt). Next: log the engine's tree_climb pick for that root at those frames
-      (engine.ts:2257-2266: vineCooldown / lastReleasedVineId, the field `fromAbove` rule, knocked) and the pad the bot actually sends
-      (does a held `up` with a side latch ever reach input.state.up?).
-   b. He reaches the bait ledge at t 218 of the test's 240 s cap (2b0180f21: 201.7; 2b0180f21~1: 208.8, probe logs bait171-at/pre),
-      so `passed` cannot happen in time even when the bait works. That is the run before the bait (ocelot hits at x 1595-7686), not
-      the skill. Ask the lead whether the toy's cap is the child's (the lead's ruling said the bait skill; this is a second cause).
-   c. Note: the probe on 2b0180f21~1 ALSO has the child deciding at 223.90 and the wait ending at 225.43 still on the ledge (y 43), so
-      the old green was not this path either; check the bisect's own test copy before trusting 2b0180f21 as the split.
+1. Two bot fixes are in (firsttimer.ts, this branch's last commit): (i) the bait wait runs from his landing (`bait.landed`), and (ii)
+   baitPlan's climb is asked while he climbs (before the trunk logic in intend(): it was asked only after it, so the trunk logic took
+   him back down the root and off the bank onto the ocelot's floor; the engine DID put him on the root at 228.6, climbing true, probe
+   logs). With both the child on Normal: `child: landed 227.77 cleared 232.67 by 'lure' passed -1.00 hits 0` (start of this box:
+   `cleared -1.00 by '' passed -1.00 hits 4`). lureBots alone is still `# tests 7 # pass 6 # fail 1` (only :186, the child on
+   Normal; logs/lureBots-fix3.txt). What is left:
+   a. The clear comes 4.9 s after his landing; the test's window is 4 s. Probe (probe/bait171.mts, run from a checkout root) where the
+      ocelot is when he lands and when it starts toward him: whether he dropped late in the glow (the go is read for 0.6 s + toEdge/150;
+      the child walks slower than 150 px/s) or the animal is slow to come. If the go reads his own walk speed, that is the skill
+      waiting on what it watches; never widen the 4 s (law 22).
+   b. He reaches the bait ledge at t 218 of the test's 240 s cap (2b0180f21: 201.7; 2b0180f21~1: 208.8; logs/bait171-at/pre), so
+      `passed` cannot come in time even when the bait works. That is the run before the bait (ocelot hits at x 1595-7686), not the
+      skill: ask the lead whether this is a second cause to fix in the bot or the toy's cap (a test change, the lead's call only).
+   c. The probe on 2b0180f21~1 ALSO has the child's wait ending on the ledge (y 43) at 225.43, so the old green was not this path:
+      check the bisect's own test copy (ENG-LINE31-o probe/bis.sh) before trusting 2b0180f21 as the split.
 2. Then lureBots alone (expect 7/7) and tierBots alone (expect 9/9).
 3. Do not merge: the lead merges this tip onto the frozen landing t-eng-land31 5245d8535.
 
@@ -43,12 +43,15 @@ EXACT NEXT STEP (job 2, lureBots :186, is the only one open; jobs 1 and 3 are do
 - The split, read on head (logs/bait171-head.txt): the child decides to bait at t 223.93 (glow and hears) 140 px back from the edge;
   his walk takes over 1.5 s, so `done` (t > from + 1.5 with the animal at rest) ended the bait at 225.47 with him still on the ledge
   (y 43): nothing had called the animal yet. Timed from his decision, it leaned on his being near the edge (the old dark stops).
-- The fix (test-first: the red test is lureBots :186 itself, assertions unchanged): the wait runs from his landing on the ground he
-  dropped to (`bait.landed`), the animal at rest 1.5 s after THAT ends it. lureBots alone: `# tests 7 # pass 6 # fail 1`, child now
-  cleared by 'lure' (logs/lureBots-fix.txt). tierBots alone with it: `# tests 9 # pass 9 # fail 0` (logs/tierBots-bait.txt).
+- Fix (i) (test-first: the red test is lureBots :186 itself, assertions unchanged): the wait runs from his landing on the ground he
+  dropped to (`bait.landed`), the animal at rest 1.5 s after THAT ends it.
+- Fix (ii): baitPlan is asked while he climbs, before the trunk logic (intend()). lureBots alone: `# tests 7 # pass 6 # fail 1`, child
+  `cleared 232.67 by 'lure' passed -1.00 hits 0` (logs/lureBots-fix3.txt). A brake before the up was tried, did nothing (the child has
+  a holdQ) and was reverted (logs/lureBots-fix2.txt). lureBots alone: `# tests 7 # pass 6 # fail 1`, child now
+  cleared by 'lure' (logs/lureBots-fix.txt). tierBots alone with it: `# tests 9 # pass 9 # fail 0` (logs/tierBots-bait.txt); with (i) and (ii): `# tests 9 # pass 9 # fail 0` (logs/tierBots-bait2.txt).
 
 ## Gates run
-- tsc 0 at every step. Each file alone: wheelStepOff 2/2 (plant 1/2 red as it must), tierBots 9/9 (14affa571, and again with the bait wait), lureBots 6/7.
+- tsc 0 at every step. Each file alone: wheelStepOff 2/2 (plant 1/2 red as it must), tierBots 9/9 (14affa571, again with fix (i), again with (i)+(ii)), lureBots 6/7.
 - No src/game/gen2/*.ts or engine.ts edited, so the D168 text-readers were not due. Not run: the full unit suite and the perf gates
   (no drawing or game code changed: one test, one bot file, probes).
 
