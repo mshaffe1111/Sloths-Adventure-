@@ -1,11 +1,16 @@
 # ENG-LINE31-a REPORT (t-eng-line31): the merged World 3 line, SHIPPED stages as on main, then ONE freeze. NOT FROZEN (draft)
 
-EXACT NEXT STEP (Wed Dec 2 10:58 AM ET, `TZ=America/New_York date`; the successor, on t-eng-line31 cb7fbe6d6 or later):
-1. Read castBots 1-4 vs main (logs/castBots-1-4-{HEAD-cb7fbe6d6,MAIN-d64312fb2}.txt, child/middle/expert, seeds 1-40, both settings):
-   not worse for any of the three on either setting, or name each worse seed (D170). Then the same for 2-6.
-2. The metadata proof for 1-8 / 2-7 / 2-9: lockpart.mts on this head and on main (wt of d64312fb2), then
-   `node reference/qa-reports/ENG-LINE31/probe/metaonly.cjs <mainDir> <headDir> <stage>`: only gen2 moves, only at gen2.graph paths.
-3. Wait for the lead's hash of ENG-LINE31-b, merge it BY HASH, then THE FREEZE (brief step 5) on the final head.
+EXACT NEXT STEP (Wed Dec 2 11:06 AM ET, `TZ=America/New_York date`; on t-eng-line31 3179939c4 or later):
+1. When the lead sends ENG-LINE31-b's hash: `git fetch origin <its branch>` and merge it BY HASH; tsc + generality at once (D156).
+2. THE FREEZE, once, on that head (brief step 5), each run as a tracked background task, two at a time on 4 CPUs, logs in logs/:
+   tsc; generality; seedlist --check 1-1..1-9 and 2-1..2-9 (count line per stage); the lock vs main
+   (`npx tsx tools/engine/lockall.ts --layouts 16 --intended 1-4,2-6,1-8,2-7,2-9,3-1,3-2,3-3,3-4,3-5,3-6,3-7,3-8,3-9 --check <lock-main.json>`,
+   lock-main.json rebuilt on a worktree of d64312fb2 with `--out`; every shipped stage unchanged except the RULED moves below);
+   tierBots; the 3 suite shards (`--test-shard=i/3`, each total names a file it holds, vs the expected count); the CI tool line
+   (gates.yml); ciTests.known (16 files) on this head and on main, red sets compared; paintcheck all listed (`--part i/3`); drawcheck.
+3. Push, message '@parent' the hash + every count line + the logs' paths; on 'your turn', fast-forward t-eng-w3 (one push, ls-remote).
+RULED by the lead (12-02): 2-6 KEEP 'no wood laid twice' (4 conditions held, below); 1-4 KEEP (castBots 40/40 all rows both trees);
+1-8 / 2-7 / 2-9 metadata only (proven). If the merge of ENG-LINE31-b moves 1-4 / 2-6 / 3-1 again, re-run their proofs and tell the lead.
 
 ## Done
 - t-eng-line31 = 5557440e3 (t-eng-w3dark-b) + ecf6a3fdb (t-eng-main31) merged by hash: 7ab85507e (engine-core.md conflict only:
@@ -41,3 +46,29 @@ EXACT NEXT STEP (Wed Dec 2 10:58 AM ET, `TZ=America/New_York date`; the successo
 ## Probes (reference/qa-reports/ENG-LINE31/probe/)
 roll26.mts (a stage as the game builds it: seed, rerolls), replay.mts (the proven plan replayed per setting, errors printed),
 roll31.mts (3-1 rolls hashed), toys1076.mts (the toys' arcs and lays), metaonly.cjs (which gen2 paths moved).
+
+## Proofs since the draft (all on src 14a4230ca)
+- seedlist 2-6 --check 'PASS (100 seeds, each clean on both settings)', 1-4 the same (logs/seedlist-*-HEAD-e5d33f097.txt). On ecf6a3fdb's
+  code 2-6 FAILED (ENG-MAIN31-a's loop): that was the root cause fixed in 14a4230ca, not ruling (B). No shipped list is rebuilt.
+- castBots vs main (child/middle/expert, seeds 1-40, both settings; logs/castBots-*): 1-4 every row PASS 40/40 both trees (head | main:
+  child N lives 6 | 5, middle N hits 54 | 63 lives 0 | 1, expert N hits 54 | 47; the lead: noise, KEEP). 2-6 every row PASS 40/40 both
+  trees, 0 hits 0 lives both; only child E median 181.4 | 184.9 s and middle E min 132.4 | 132.2 differ.
+- 1-8 / 2-7 / 2-9 metadata only: lockpart head vs main, 32/32 builds each move ONLY gen2, ONLY at gen2.graph.nodes[].content
+  (logs/metaonly-*; probe/metaonly.cjs).
+- 2-6 stills (stills/): fresh loads of dev-hooks BUILT pages, main d64312fb2 vs this line, Normal layouts 1/2, upright + sideways,
+  Pokey on the plank at y 5280: no visible change (main's inner plank drew wholly under the wider one).
+
+## Polish check
+- 2-6 plank spot, upright and sideways, both layouts (stills/2-6-plank-v{1,2}-{up,side}-MAIN-vs-HEAD.jpg; crop
+  stills/2-6-plank-v1-up-CROP-main-top-head-bottom.jpg): identical to main; no seam, no end cap mid-plank. Pokey reads dimmer on
+  main's upright still: the tool's invincible blink, not the stage.
+- No other screen changed by my hand. 3-1's rolls moved (14a4230ca): stills of 3-1 belong to the kit lane's list run.
+
+## Learned
+- A merge of two rules into one lay (W3's overlap trim + main's running walk-off) needs every 'where he comes down' read from ONE
+  function: fit read the step line while the run's catch was placed by the arc. When two lanes add a placement rule and a trim rule,
+  grep every reader of the old 'fall line' (serving.x, served[].x) and check each against the new kind of end.
+- A toy pinned to one rule can become geometrically impossible under a later rule: prove it (the arcs, the boxes) before refitting,
+  and find the plant first: on 0cf2f2622 the ENG-CATCH toys stayed green with reLay OR mend off alone (each guarded the other).
+- Lessons applied: D15, D151, D168 (pre-freeze = whole files), D170 (castBots on both moved shipped stages vs main, first box), D171,
+  D173 (stills from built pages), D174.
