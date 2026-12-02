@@ -1,0 +1,5 @@
+list ready true
+replay 2-6 normal v8 seed 9: clean
+replay 2-6 easy v8 seed 9: clean
+replay 2-6 normal v1 seed 2: clean
+replay 2-6 easy v1 seed 2: clean
