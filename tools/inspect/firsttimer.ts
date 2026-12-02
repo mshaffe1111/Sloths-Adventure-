@@ -528,6 +528,10 @@ export const FT_CHILD_EASY: FirstTimer = {
   steerQ: ms([64, 132, 231, 444, 931]), gapQ: ms([50, 83, 297, 717, 1708]),
 };
 
+/** (baitPlan) while the patch is dark he walks on toward the drop until his middle is within this of the edge (px), and stands */
+const BAIT_EDGE = 40;
+/** (baitPlan) nearer the edge than this (px) he steps back while he waits: his stop's slide never takes him off before the glow */
+const BAIT_EDGE_MIN = 8;
 /** a rolling nut this near in front of him (px, its near side to his), closing: he hops (a full run closes about 405 px/s: 0.15 s) */
 const HOP_AT = 60;
 /** (ringPlan) a chime stone on a ground up to this far above his (px) is still his goal: his walk takes him up the step to it */
@@ -5435,7 +5439,12 @@ export class FirstTimerRun {
       this.bait = { from: t, root, m: mi, groundY: below.y, landed: -1 };
       return fdir > 0 ? { right: true } : { left: true };
     }
-    if (toEdge < 30) return fdir > 0 ? { left: true } : { right: true };
+    // (he waits AT the edge, never back from it: decided 140 px back, a slow walk (the child's thumb lifts: 1.36 s and 1.0 s stands on
+    //  that walk, ENG-LINE31-q probe/bait186) landed him 3.8 s after the glow he chose, with 0.8 s of it left, and the patch shut before
+    //  the animal reached it (lureBots :186). So while the patch is dark he walks to within BAIT_EDGE of the edge and stands; the go then
+    //  leaves only a step and the fall, which the read above times)
+    if (toEdge > BAIT_EDGE) return fdir > 0 ? { right: true } : { left: true };
+    if (toEdge < BAIT_EDGE_MIN) return fdir > 0 ? { left: true } : { right: true };
     return {};
   }
 
