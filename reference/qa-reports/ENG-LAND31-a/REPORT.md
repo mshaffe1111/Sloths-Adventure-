@@ -70,3 +70,30 @@ EXACT NEXT STEP (Wed Dec 2 2:35 PM ET, `TZ=America/New_York date`; the successor
   `-          // into the thorns is in view (D46: no blind fall). Laid at the row's depth under the lower lip it lay 348 px under it on 3-1`
   `+          // into the hurt bed is in view (D46: no blind fall). Laid at the row's depth under the lower lip it lay 348 px under it on 3-1`
 - Verdict: no red but the three expected lureBots reds; no interaction between the chains found in these files; nothing re-pinned.
+
+## (3) darkBots.test.ts #27 (:756, the noLevelRead plant, R-165.637), alone on the tip: see EXACT NEXT STEP (running at the stamp)
+- Tool ready: reference/qa-reports/ENG-LAND31-a/lipSearch.mts, the test's lipRun and lipShape body copied unchanged (cap 240,
+  dotSetting, the 2/40 px read window, the 4/60 px stand window, onDarkToy's frozen toy row); unlike the test it prints every roll.
+
+## Polish check
+- No screen, draw or look changed: the only src change is one doc comment (pipeline.ts:3124); nothing to shoot upright or sideways.
+  The landing's look is the proof lanes' and the kit lane's (3-1's 110 moved builds, n's REPORT).
+
+## Learned (for the next landing)
+- The brief's file list (files the chains changed) missed the one real red: hurtFloor.test.ts reads pipeline.ts as TEXT, and n's
+  chain added a comment with the banned word. gates.md's D168 text-reader set (15 files, all seconds) found it. Every landing runs
+  that set with its changed files, not only the files the chains touched; the lead's brief should name it.
+- A per-file runner that prints each file's counts line as it ends (xargs -P 2 over a guarded list) let the lead get counts while
+  the long files ran.
+- The bots' wall clock on this container: w3.test 419 s, w3Noise 307 s, w3HurtShelf 500+ s, w3Thorns 142 s; the rest under 2 min.
+
+## Method update (gates.md, proposed; the lead decides)
+- "A landing's pre-freeze runs the D168 text-reader set" is in gates.md (11-28); proposed: dispatch-packet.md's landing brief template
+  names it by command (`git grep -l -E "readFileSync[(][^)]*(gen2|engine[.]ts|verdicts|pipeline|tower[.]ts|floor)" -- 'src/**/*.test.ts'`
+  plus hurtFloor.test.ts), so a landing brief cannot leave it out. Proof: this landing's only real red was in that set.
+
+## Lessons applied (reference/LESSONS.md)
+- D151 (re-pin by property, never by seed): job (3)'s search is by the test's own shape. D153 (no gate without its counts line):
+  every result above has its counts line. D167 (silence is not a pass): each count checked against the file's expected N. D168 and
+  gates.md 11-28 (text-readers): found the red. 'A file list is guarded' (11-30): the runner refuses an empty list and prints its
+  count. D159 (lock base by hash): every base above is named by hash. Kill by PID only; no force-push; nothing to main or t-eng-w3.
