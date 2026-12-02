@@ -13,6 +13,7 @@ import type { BuildRequest } from '../types.ts';
 import type { Travel } from '../../stageKit.types.ts';
 import type { ReachScope } from '../verdicts.types.ts';
 import { FIRST_RUN_11 } from '../firstRun11.ts';
+import { STAND_IN_31 } from './standIn31.ts';
 
 export interface StageRow {
   /** the world kit the stage is rolled from, by name (listed.ts KITS): a world's own, or a world's kit with one stage's rows over it
@@ -86,6 +87,12 @@ export const STAGE_TABLE: Readonly<Record<string, StageRow>> = {
   // (2-9 The River King's Court: the designed arc, w2Arc29.ts, its own kit 'w2-29' (kitLib29), BUILD-29 11-26: the court's drum, the
   //  stones and lianas on the beat, the barge's posted guard, the twist's doubled drum; the hand-built 2-9 (w2Stages.ts) is deleted)
   '2-9': { kit: 'w2-29', judged: 'normal-2-9' },
+  // (3-1 Into the Grotto: World 3's first stage, laid DOWN (stagePlan.ts travel 'down') on its own kit 'w3-31' (w3.ts kitLib31: 3-1.md's
+  //  node string and brief, every roll lays it; level.md rule 23); the hand-built 3-1 (protoStage.ts HAND_STAGES) is lifted. Listed for
+  //  Matt's test link as a playable draft (the lead's order 12-01, KIT-W3a box ah); its seed list holds R1-clean rolls only)
+  // (its stand-in, R-165.661: a listed seed by its proven plan, played while its list is away; standIn31.ts, held to the list by
+  //  standIn31.test.ts)
+  '3-1': { kit: 'w3-31', standIn: STAND_IN_31 },
 };
 
 /**
@@ -101,10 +108,6 @@ export interface DraftRow extends Pick<StageRow, 'kit' | 'squirrels'> {
   travel?: Travel;
 }
 export const DRAFT_TABLE: Readonly<Record<string, DraftRow>> = {
-  // (3-1 Into the Grotto: World 3's first stage, laid DOWN on World 3's kit (w3.ts, ENG-W3a 11-23; WORLD-3-PLAN F1). The live 3-1 is
-  //  the old section maker until 3-1's build lists it). Its kit 'w3-31' (w3.ts kitLib31) carries 3-1.md's node string and brief, so every
-  //  roll of the draft lays that string (gen2.codeString; level.md rule 23, KIT-W3a box n)
-  '3-1': { kit: 'w3-31', travel: 'down' },
   // (3-2: World 3's first stage laid ALONG on World 3's kit (ENG-DROP, R-165.562; KIT-W3a's PUSHBACK option 1): the row the drop toys
   //  play on, a designed drop past the run's corridor (SectionTemplate.drop). The live 3-2 is the hand-built stage until 3-2's build
   //  lists it)
