@@ -1,9 +1,7 @@
 # PROOF31-c: the lock vs main, tierBots, every registry seed list on the frozen W3 landing 5245d8535
 
-EXACT NEXT STEP (12/2 2:46 PM ET, at the box line): (1) and (2) are DONE (below). The chain PID 719 is on (3): seedlist --check over the 17 lists
-in logs/3-lists.txt, one at a time, each to logs/3-seedlist-<stage>.log ending 'EXIT n' (1-1 running now). Wait on PID 719 (no new work); as
-each list exits, read its 'refuse' / PASS line, push the log, add its line under RESULTS and message the lead; a list that fails: name the
-seed, the setting and the line, message the lead, do not fix it.
+DONE (12/2 3:54 PM ET). No runs left: the chain PID 719 was stopped after 2-2, before it started 2-3 (the lead's split: PROOF31-d runs 2-3..2-9
+on t-proof31-d; it had started 2-3 when this lane was free, so this lane took none of them). Nothing left running in this container.
 
 ## EXPECTED (the last freeze, ENG-LINE31 REPORT.md on t-eng-line31)
 - lock: 'lock: 89/102 stages unchanged', EXIT 0; moved 1-4, 2-6, 1-8, 2-7, 2-9, 3-1..3-9 but 3-4.
@@ -28,4 +26,33 @@ seed, the setting and the line, message the lead, do not fix it.
 - (3) 1-8: 'the verdicts refuse 0 of 100 listed seeds ' 'PASS (100 seeds, each clean on both settings)', EXIT 0.
 - (3) 1-9: 'the verdicts refuse 0 of 100 listed seeds ' 'PASS (100 seeds, each clean on both settings)', EXIT 0.
 - (3) 2-1: 'the verdicts refuse 0 of 100 listed seeds ' 'PASS (100 seeds, each clean on both settings)', EXIT 0.
-(filled as each run lands)
+
+## TOTALS (this lane, on 5245d8535's tree)
+- Lock: 89/102 unchanged, EXIT 0, the same moved set as the last freeze. No STOP.
+- tierBots: 9/9, EXIT 0.
+- Seed lists, this lane's 10 of the 17: 1-1 (161), 1-2..1-4 (100 each), 1-5 (150), 1-6..1-9 (100 each), 2-1, 2-2 (100 each): each
+  'refuse 0', PASS, EXIT 0. All MATCH the last freeze. 2-3, 2-4, 2-5, 2-6, 2-7, 2-9 are PROOF31-d's (t-proof31-d).
+- No red anywhere in this lane: nothing to classify against 76570794e.
+
+## How 2-2 was ended (so its EXIT line can be trusted)
+The chain ran each list as `npx tsx seedlist.ts <s> --check >> log; echo "EXIT $?" >> log`. To stop it before 2-3 without losing 2-2's
+exit code, the chain's bash (PID 719) was paused (SIGSTOP) while 2-2 ran as its child 24878. When 2-2 ended, its exit status was read
+from the zombie's /proc/24878/stat (wait status 0 -> EXIT 0; the method was first tested on a dummy 'exit 3', which read 768 = 3<<8), the
+'EXIT 0' line was written, and PID 719 was killed (SIGKILL). The PASS line above it was printed by seedlist itself. My watcher script
+read the process state from the wrong field (the process name '(npm exec tsx to)' holds spaces), so it waited on a zombie; the last step
+was done by hand, by PID, with the same reads. No 2-3 log exists on this branch.
+
+## Polish check
+No screen or art changed in this lane (runs only, no code, no test). Checked instead: every log ends 'EXIT n'; every counts line was checked
+against its expected number (gates.md 'Every total...'); the lock's moved fields were read, not only its count; the tree under test is
+5245d8535's (`git diff --stat 5245d8535 HEAD` = only reference/qa-reports/PROOF31-c/).
+
+## Learned
+- `*.log` is in .gitignore: logs under reference/qa-reports/ need `git add -f`, or a 'pushed' log is not on the branch (my first log push
+  committed nothing; caught by `git ls-files`). Check `git ls-files` after every log push.
+- A long chain split mid-run: pause the chain's shell under its last wanted child and read the child's exit code from /proc/<pid>/stat
+  (the fields AFTER the last ')', since the command name holds spaces). That stops it cleanly before the next item.
+- The lock's 3264-build main lock took about 10 minutes, the check about 9, tierBots about 4, and the 10 seed lists 1 to 27 minutes each
+  (1-6 about 16 and 2-2 about 27 were the longest); 17 lists in one lane would not fit one box.
+- Lessons applied: D153 (the lock with --out/--check files), D159 (lock base named by hash d64312fb2), D122/D123 (runs in the background
+  with no tool time limit, one at a time), D115 (no edits to anything a run reads; only qa-report files changed), CI #93 (counts lines only).
