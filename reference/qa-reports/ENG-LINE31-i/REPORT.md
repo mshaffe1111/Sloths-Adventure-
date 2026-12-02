@@ -5,7 +5,14 @@ EXACT NEXT STEP:
    logs/darkBots-whole-9c12962f6.txt. Expected '# tests 40 # pass 40 # fail 0'. It holds the walled pair (#22, the re-pinned :588 and
    its noVineDown plant), so the pair is not run on its own. If the container is gone, rerun it from a frozen worktree of 9c12962f6
    (`git worktree add <dir> 9c12962f6; ln -s <repo>/node_modules <dir>/`), about 15 min.
-2. lureBots :104/:118/:171: WAITING ON THE LEAD'S RULING ((a) lay, (b) bot, (c) re-pin; sent to '@parent'). No fix has been made.
+2. lureBots :104/:118/:171: the lead ruled (a), a lay defect, and asked whether the real lay or only the toy allows it.
+   - ANSWERED: only the toy. No listed or drafted stage on this head lays a call beat: `soundSocket(` is used once, at lureHarness.ts:36.
+   - BLOCKED on a second ruling (sent to '@parent'). The toy's rules conflict: toyOcelot (:61-66) requires the round to hold the patch,
+     and lureBots' first test requires the cloud to cover the patch. So no geometry puts the cloud out of the round with the
+     assertions unchanged.
+   - Options: (i) change toyOcelot's pick so the round stops short of the cloud, or (ii) a W3 design rule that a call brick's round
+     ends before its cloud.
+   - Once ruled: test-first, with the luck clear planted RED.
 3. Job 4 (the kid's second rescue on roll 32): TRACED, a bot limit; fix not made (box). The fix and its plant are in (4) below. Make it
    test-first, then run darkBots whole, tierBots and every down-tower bot file (towerBots, rootBots), because every 'down' tower route
    moves.
