@@ -185,11 +185,13 @@ test("the dark zone's words: darkStill is the keeper's 3.dark.fallback word for 
 
 // the hand-built 3-1 and 3-2's old "listen" hints (protoStage.ts) RETIRE with no replacement (the story keeper's lines-3-1.md on
 // origin/t-story 71d7c56b, :35 and :65: "listen" is false, the wake is seen, a muted phone must work; 3-1's lesson is 3-1.teach.still, 3-2's
-// is taught in 3-1). Every layout of both stages, both settings: no stage hint says "listen" about the dark; each keeps its other hints.
-test('the retired "listen" hints: the hand-built 3-1 and 3-2 say no "Stand still and listen" line, and keep their other hints', async () => {
+// is taught in 3-1). Every layout of 3-2, both settings: no stage hint says "listen" about the dark; it keeps its other hints. (The
+// hand-built 3-1 is gone with its plan, KIT-W3a-al by the lead's ruling 12-02: new replaces old; the listed 3-1's one line about the dark is
+// 3-1.teach.still, w3Teach31.test; the protoStage.ts read below still holds the whole file to no "listen" hint)
+test('the retired "listen" hints: the hand-built 3-2 says no "Stand still and listen" line, and keeps its other hints', async () => {
   const { generateAllLevels } = await import('./worldsData.ts');
   const { buildProtoStage } = await import('./protoStage.ts');
-  for (const id of ['3-1', '3-2'] as const) for (const seed of [1, 2, 3]) for (const d of ['normal', 'easy'] as const) {
+  for (const id of ['3-2'] as const) for (const seed of [1, 2, 3]) for (const d of ['normal', 'easy'] as const) {
     // (the hand-built plan itself, whatever stage table a test before this one readied)
     const hints = buildProtoStage({ ...generateAllLevels().find((c) => c.id === id && !c.secret)!, unlocked: true }, seed, id, d === 'easy').proto.hints;
     assert.ok(hints.length > 0, `${id} seed ${seed} ${d}: the stage keeps its other hints`);
