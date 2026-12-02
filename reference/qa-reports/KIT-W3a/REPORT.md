@@ -1,5 +1,56 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box ak, KIT-W3a-ak; written 10:43 AM Wed 12-02 ET by `date`; at my CONTEXT line; branch t-kit-w3a, head below)
+1. MERGE the ENG-W3DARK-b frozen hash when the lead sends it (t-eng-w3dark-b was not on origin at 10:43 AM Wed 12-02), tsc, then R1 again:
+   `SEEDS=1,...,16 npx tsx reference/qa-reports/KIT-W3a/boxak/r1n.mts` (box n's R1 on the LISTED row). Today's R1 on b0901083c
+   (boxak/r1n-b0901083c.txt): clean both settings 3/16 (seeds 7, 8, 9); 37 dark lines (R-165.648, the engine branch's), 6 Easy throws
+   'blind running walk-off' / 'blind drop' at the thorn storey's exit (seeds 1, 2, 5, 12, 13, 16), 4 'hurt floor under the descent'.
+2. THE LEAD'S RULING owed on the Easy blind walk-offs (my message to @parent): ROOT tower.ts ~826 (towerCatches rule 1: an end runs on
+   into the wall only within wall+40 = 110 px of it); Easy's pads leave bank c's end 146-163 px from the wall, and no catch fits under it
+   (c's ~250 px body): the end stays open, 347-515 px blind. A data trial (a 70 px plain exit shelf after c) cleared seeds 1/2/5's throws
+   but left seeds 1 and 7 on EASY with no way to the exit (finish probe): reverted. I read it ENGINE-WORTHY. The 'hurt floor under the
+   descent' x4 (seeds 10, 14, 48): not traced.
+3. STEP 7's units (boxak/units-listing.tap.txt, PARTIAL at the line): the draft-reading files throw 'draft: 3-1 has no draft row'
+   (draftReady.ts:21, by design: a listed stage is no draft) and must move to the LISTED row in this branch: dark.test, darkBots.test,
+   darkHarness.test, w3Dark31, w3Descent31, w3Noise, w3Row31, w3ShaftDrops31, w3Sky31, w3Teach31, w3ThornGaps31 (+ w3.test.ts's draft-state
+   cases 34-43, w3Hurt*'s 46-48, w3Puff's 69-72, the signature bricks' 77-82: read each assertion against the listed row; never loosen).
+   standIn31.test: red until step 6 (no 3-1 list yet; and seed 3, the old stand-in, now has NO way to the exit on Normal: re-pick).
+   artDress 'the dressing adds pictures only': the base's known red (box aj), run alone on the base before claiming it.
+4. STEP 6 then (after 1-2): seedlist 3-1 write under the finish probe (it now refuses 'no way to the exit' AND 'the first climb-down is
+   not an introduce' by name, both settings), 4 workers past the yield (~20% clean today, more after the dark fix), --check; re-pick the
+   stand-in (pickStandIn.mts); re-add box aj's Easy-only no-way plant to finishProbe.test with seed 36 (Normal ok, Easy 'no way'; boxak/
+   introduce-survey-1-80.txt, re-check on the final head); runTape.mjs on 3 listed + the stand-in, both settings, both ways; stills.
+DONE (t-kit-w3a), each with its count:
+ - 1f9d31163 merge t-eng-main31 401f4fca2 by hash (listed.ts, stageTable kit union, level.md unioned); tsc 0; generality PASS.
+ - 3b027c7e7 the finish probe (66e18c0f1); 10b3ecc97 the stand-in mechanism from aa630119b; ff503a690/f9231a0d6/4379c1ac0 = 092c259d5,
+   70b9a1307, ed403fa9d (lessons.ts conflict unioned); 771cfa5ca 3-1 LISTED early (9e3319b28's three lines + standIn: seedlist and the
+   probe test need the listed row); f73597bb3 t-art-w3cap 5cc8e4ff6 merged (inventory re-emitted by catalog_master.py --emit; the
+   not-packed count 226 = 217 + 9; src/game/art tests 16/16).
+ - 43c6bc402 STEP 3: tools/art/w3caps/pack.py -> src/assets/kits/w3caps.webp (1300x863, 105 KB) + w3CapsData.ts; w3CapsArt.ts: topA at
+   every trunk that goes down THROUGH a floor (wayDownTrunk + 16 px inside the floor) on a down stage, a teal glow in its hollow, and the
+   dark's light at the hole; 3-1's shelf hops (w3ShelfHops31, same id and geometry) drawn as capS/capM/capW with 3-slice stalks to the
+   first surface under them. artcheck PASS; seed 7's hop shelves unchanged in x/y.
+ - 76c67f415 ENGINE PIECE R-165.664: on a tower a rolled tip goes once he stands past its section's band (engine.ts passTips);
+   towerTipPass.test 1/1, RED on the engine without it.
+ - b0901083c STEP 4 (the lead's GO, amended by the probe): beat 2's foot a moss_stone bank and its second root removed: the foot storey
+   runs wall to wall and its turn trunk is the first forced climb-down, no hurt place (seeds 2, 5, 7, 8, 9, 18, 28, 39, 45, 46, 53, 55
+   both settings). finishProbe introduceMiss (a refusal by name); finishProbe.test 7/7 (boxak/finishProbe.test.txt).
+POLISH CHECK (scratch looks, a dev build of 43c6bc402's tree, NOT proofs; rule 29: no proof stills while the bots are red):
+ - caps (boxak/look/look-caps-43c6bc402-hooks-side.jpg): flat lit tops he stands on, stalks to the floor below, no seam: GOOD.
+ - trunk top (boxak/look/look-trunktop-43c6bc402-hooks-side.jpg): the snapped hollow trunk with its teal glow beside Pokey: reads as a
+   way down. ROUGH, named: pinned at the wall the camera puts the trunk top at the screen's edge sideways; judge again on the real
+   proofs, upright and sideways, with the introduce's storey.
+LEARNED: (1) a bank alone does not close a tower storey: a bank's body is 90 px (W3 bankH); the thorn banks are deep only because of
+ their hollows. What closed beat 2's storey was removing the second root: the lay keeps a hop's gap from a vine's foot, and that gap was
+ the leak. Probe the shape on the real pipeline before sending the plan (my STEP 0 named the bank as the cause; it was not).
+ (2) buildGen2Stage(difficulty 'easy') rolls Easy's OWN plan; the game's Easy plays Normal's plan: probe Easy through the finish probe
+ (the game's path), never a direct Easy build. (3) The probe's view check must judge the trunk's own width, not the cut's root box
+ (55 px each side ran past the wall the camera stops at).
+METHOD UPDATE (proposed, level.md): a beat meant to force a move is proven by the finish probe's verdict on 8+ seeds both settings
+ before the plan goes to the lead.
+LESSONS APPLIED: D15, D151, D168 (the listing's units named by file), D171 (the probe and R1 ran before any still), D173 (no proof stills
+ from a dev build: the looks are named scratch), D174 (main's line merged first), D175 (every listed roll must finish: the probe refuses).
+
 ## EXACT NEXT STEP (box ah, KIT-W3a-ah; written 10:37 AM Tue 12-01 ET by `date`, at the line)
 THE LEAD'S ORDER (10:19 AM ET, Matt 10:16 AM: 3-1 on his test link TODAY as a playable draft; hash + stills to the lead BY 1:15 PM ET;
 a blocker the moment it is hit, never held for the line). Nothing else comes before it.

@@ -1,0 +1,114 @@
+views {"up":368.2864450127877,"side":1466.25}
+seed 1: LAY on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 882-1242, y 2826: 347 px to its landing (in view: within 300)
+seed 2: LAY on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 891-1134, y 2661: 511 px to its landing (in view: within 300)
+seed 3 normal: REFUSED no way to the exit (normal): 61 pieces reached with the climb down, the lowest the floor at y 4534 (piece #116); no closed floor
+seed 3 easy: REFUSED the first climb-down is not an introduce (easy): the trunk at x 1236 off the floor at y 1774 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 1206); a closed floor whose only way down is a climb down (easy): the floor at y 1774 (piece #9), 22 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1774 to 2121)
+seed 4: LAY dark: a sleeping light no stop wakes: the rim at x 29, y 2059 (left end of 29-442), the light at x 121, y 2731
+seed 5: LAY on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 902-1082, y 2551: 307 px to its landing (in view: within 300)
+seed 6: LAY dark: a sleeping light no stop wakes: the rim at x 25, y 2065 (left end of 25-421), the light at x 120, y 2744
+seed 7 normal: REFUSED the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 1782 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 1210); a closed floor whose only way down is a climb down (normal): the floor at y 1782 (piece #9), 20 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1782 to 2129
+seed 7 easy: REFUSED the first climb-down is not an introduce (easy): the trunk at x 1236 off the floor at y 1782 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 1210); a closed floor whose only way down is a climb down (easy): the floor at y 1782 (piece #9), 20 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1782 to 2129)
+seed 8 normal: REFUSED the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 1786 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 1221); a closed floor whose only way down is a climb down (normal): the floor at y 1786 (piece #70), 20 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1786 to 213
+seed 8 easy: REFUSED the first climb-down is not an introduce (easy): the trunk at x 1236 off the floor at y 1786 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 1221); a closed floor whose only way down is a climb down (easy): the floor at y 1786 (piece #71), 20 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1786 to 2133)
+seed 9 normal: REFUSED the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 1771 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 1206); a closed floor whose only way down is a climb down (normal): the floor at y 1771 (piece #9), 22 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1771 to 2118
+seed 9 easy: REFUSED the first climb-down is not an introduce (easy): the trunk at x 1236 off the floor at y 1771 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 1211); a closed floor whose only way down is a climb down (easy): the floor at y 1771 (piece #76), 22 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1771 to 2118)
+seed 10: LAY dark: a gap with no light: the rim at x 1256, y 5677 (right end of 1128-1256), its landing at x 1260, y 6618
+seed 11: LAY dark: a sleeping light no stop wakes: the rim at x 25, y 2096 (left end of 25-435), the light at x 20, y 2790
+seed 12: LAY on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 894-1138, y 2683: 515 px to its landing (in view: within 300)
+views {"up":368.2864450127877,"side":1466.25}
+seed 13: LAY on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 887-1244, y 2823: 347 px to its landing (in view: within 300)
+seed 14: LAY tower: the hurt floor at x 905..1008 lies under the descent at x 912 off y 2630: coming down costs a heart
+seed 15: LAY dark: a sleeping light no stop wakes: the rim at x 1256, y 2477 (right end of 1241-1256), the light at x 1260, y 2536
+seed 16: LAY on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 895-1140, y 2692: 515 px to its landing (in view: within 300)
+seed 17: LAY on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 892-1137, y 2704: 514 px to its landing (in view: within 300)
+seed 18 normal: REFUSED the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 1782 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 1210); a closed floor whose only way down is a climb down (normal): the floor at y 1782 (piece #9), 19 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1782 to 212
+seed 18 easy: REFUSED the first climb-down is not an introduce (easy): the trunk at x 1236 off the floor at y 1782 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 1210); a closed floor whose only way down is a climb down (easy): the floor at y 1782 (piece #9), 19 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1782 to 2129)
+seed 19: LAY on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 884-1131, y 2776: 502 px to its landing (in view: within 300)
+seed 20: LAY dark: a sleeping light no stop wakes: the rim at x 24, y 2062 (left end of 24-428), the light at x 120, y 2747
+seed 21: LAY on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 893-1138, y 2732: 516 px to its landing (in view: within 300)
+seed 22: LAY on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 893-1133, y 2679: 341 px to its landing (in view: within 300)
+seed 23: LAY on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 885-1244, y 2853: 347 px to its landing (in view: within 300)
+seed 24 normal: REFUSED no way to the exit (normal): 156 pieces reached with the climb down, the lowest the floor at y 9448 (piece #156); no closed floor
+seed 24 easy: REFUSED the first climb-down is not an introduce (easy): the trunk at x 1236 off the floor at y 1788 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 1237); a closed floor whose only way down is a climb down (easy): the floor at y 1788 (piece #74), 20 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1788 to 2135)
+views {"up":368.2864450127877,"side":1466.25}
+seed 25: LAY dark: a gap with no light: the rim at x 688, y 6596 (left end of 688-869), its landing at x 634, y 7230
+seed 26: LAY on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 906-1146, y 2706: 504 px to its landing (in view: within 300)
+seed 27: LAY dark: a sleeping light no stop wakes: the rim at x 681, y 6594 (left end of 681-870), the light at x 654, y 7182
+seed 28 normal: ok; a closed floor whose only way down is a climb down (normal): the floor at y 1772 (piece #72), 22 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1772 to 2119)
+seed 28 easy: ok; a closed floor whose only way down is a climb down (easy): the floor at y 1789 (piece #9), 20 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1789 to 2136)
+seed 29: LAY on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 888-1136, y 2785: 510 px to its landing (in view: within 300)
+seed 30: LAY on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 899-1145, y 2750: 516 px to its landing (in view: within 300)
+seed 31 normal: REFUSED the first climb-down is not an introduce (normal): the trunk at x 791 off the floor at y 1310 (x 279-1280): its top is off the upright view (440 px) from where he lands on the storey (x 484); a closed floor whose only way down is a climb down (normal): the floor at y 1310 (piece #5), 42 pieces reached with the taught moves; its way on is the trunk at x 791 (top 1310 to 1545
+seed 31 easy: ok; a closed floor whose only way down is a climb down (easy): the floor at y 2395 (piece #16), 44 pieces reached with the taught moves; its way on is the trunk at x 992 (top 2395 to 2910)
+seed 32: LAY dark: a gap with no light: the rim at x 24, y 7268 (left end of 24-195), its landing at x 20, y 8033
+seed 33: LAY dark: a gap with no light: the rim at x 691, y 6624 (left end of 691-873), its landing at x 637, y 7245
+seed 34: LAY on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 905-1145, y 2690: 503 px to its landing (in view: within 300)
+seed 35: LAY on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 771-1011, y 2381: 326 px to its landing (in view: within 300)
+seed 36 normal: ok; a closed floor whose only way down is a climb down (normal): the floor at y 1781 (piece #9), 20 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1781 to 2128)
+seed 36 easy: REFUSED no way to the exit (easy): 43 pieces reached with the climb down, the lowest the floor at y 3152 (piece #22); no closed floor
+seed 37: LAY dark: a gap with no light: the rim at x 1256, y 5643 (right end of 1126-1256), its landing at x 1260, y 6585
+seed 38: LAY on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 883-1239, y 2826: 347 px to its landing (in view: within 300)
+seed 39 normal: ok; a closed floor whose only way down is a climb down (normal): the floor at y 1801 (piece #69), 21 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1801 to 2148)
+seed 39 easy: ok; a closed floor whose only way down is a climb down (easy): the floor at y 1771 (piece #70), 22 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1771 to 2118)
+seed 40: LAY on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 255-523, y 5849: 307 px to its landing (in view: within 300)
+seed 41: LAY on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 896-1139, y 2683: 514 px to its landing (in view: within 300)
+seed 42: LAY dark: a gap with no light: the rim at x 688, y 6549 (left end of 688-873), its landing at x 634, y 7254
+seed 43: LAY dark: a sleeping light no stop wakes: the rim at x 696, y 6569 (left end of 696-879), the light at x 700, y 7185
+seed 44: LAY on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 888-1134, y 2690: 505 px to its landing (in view: within 300)
+seed 45 normal: ok; a closed floor whose only way down is a climb down (normal): the floor at y 1770 (piece #73), 22 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1770 to 2117)
+seed 45 easy: ok; a closed floor whose only way down is a climb down (easy): the floor at y 1770 (piece #72), 22 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1770 to 2117)
+seed 46 normal: ok; a closed floor whose only way down is a climb down (normal): the floor at y 1791 (piece #9), 20 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1791 to 2138)
+seed 46 easy: ok; a closed floor whose only way down is a climb down (easy): the floor at y 1791 (piece #9), 20 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1791 to 2138)
+seed 47: LAY dark: a sleeping light no stop wakes: the rim at x 28, y 2059 (left end of 28-426), the light at x 105, y 2722
+seed 48: LAY tower: the hurt floor at x 592..684 lies under the descent at x 678 off y 2541: coming down costs a heart
+seed 49 normal: ok; a closed floor whose only way down is a climb down (normal): the floor at y 1798 (piece #74), 21 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1798 to 2145)
+seed 49 easy: ok; a closed floor whose only way down is a climb down (easy): the floor at y 1798 (piece #73), 21 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1798 to 2145)
+seed 50 normal: ok; a closed floor whose only way down is a climb down (normal): the floor at y 1805 (piece #71), 21 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1805 to 2152)
+seed 50 easy: ok; a closed floor whose only way down is a climb down (easy): the floor at y 1785 (piece #73), 20 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1785 to 2132)
+seed 51 normal: REFUSED the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 1773 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 676); a closed floor whose only way down is a climb down (normal): the floor at y 1773 (piece #69), 20 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1773 to 212
+seed 51 easy: REFUSED the first climb-down is not an introduce (easy): the trunk at x 1236 off the floor at y 1768 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 752); a closed floor whose only way down is a climb down (easy): the floor at y 1768 (piece #76), 22 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1768 to 2115)
+seed 52: LAY dark: a gap with no light: the rim at x 1249, y 3190 (right end of 863-1249), its landing at x 1260, y 4523
+views {"up":368.2864450127877,"side":1466.25}
+seed 53 normal: ok; a closed floor whose only way down is a climb down (normal): the floor at y 1771 (piece #72), 22 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1771 to 2118)
+seed 53 easy: ok; a closed floor whose only way down is a climb down (easy): the floor at y 1784 (piece #76), 20 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1784 to 2131)
+seed 54: LAY on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 82-262, y 9706: 327 px to its landing (in view: within 300)
+seed 55 normal: ok; a closed floor whose only way down is a climb down (normal): the floor at y 1818 (piece #72), 20 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1818 to 2165)
+seed 55 easy: ok; a closed floor whose only way down is a climb down (easy): the floor at y 1818 (piece #69), 20 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1818 to 2165)
+seed 56: LAY on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 887-1135, y 2670: 509 px to its landing (in view: within 300)
+seed 57 normal: REFUSED no way to the exit (normal): 177 pieces reached with the climb down, the lowest the floor at y 10785 (piece #161); no closed floor
+seed 57 easy: REFUSED the first climb-down is not an introduce (easy): the trunk at x 1236 off the floor at y 1773 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 760); a closed floor whose only way down is a climb down (easy): the floor at y 1773 (piece #75), 21 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1773 to 2120)
+seed 58: LAY dark: a sleeping light no stop wakes: the rim at x 24, y 2094 (left end of 24-431), the light at x 20, y 2807
+seed 59: LAY dark: a sleeping light no stop wakes: the rim at x 688, y 6566 (left end of 688-872), the light at x 772, y 7281
+seed 60 normal: REFUSED no way to the exit (normal): 63 pieces reached with the climb down, the lowest the floor at y 4623 (piece #117); no closed floor
+seed 60 easy: ok; a closed floor whose only way down is a climb down (easy): the floor at y 1779 (piece #76), 19 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1779 to 2126)
+seed 61: LAY on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 889-1243, y 2910: 347 px to its landing (in view: within 300)
+seed 62 normal: ok; a closed floor whose only way down is a climb down (normal): the floor at y 2805 (piece #198), 91 pieces reached with the taught moves; its way on is the trunk at x 888 (top 2805 to 3322)
+seed 62 easy: ok; a closed floor whose only way down is a climb down (easy): the floor at y 1818 (piece #72), 21 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1818 to 2165)
+seed 63: LAY dark: a gap with no light: the rim at x 1256, y 5636 (right end of 1130-1256), its landing at x 1260, y 6565
+seed 64: LAY on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 890-1137, y 2672: 510 px to its landing (in view: within 300)
+seed 65 normal: ok; a closed floor whose only way down is a climb down (normal): the floor at y 1772 (piece #70), 22 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1772 to 2119)
+seed 65 easy: ok; a closed floor whose only way down is a climb down (easy): the floor at y 1772 (piece #71), 22 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1772 to 2119)
+seed 66: LAY on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 1138-1218, y 2694: 508 px to its landing (in view: within 300)
+seed 67: LAY tower: the hurt floor at x 593..687 lies under the descent at x 682 off y 2551: coming down costs a heart
+seed 68: LAY on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 889-1133, y 2720: 508 px to its landing (in view: within 300)
+seed 69: LAY dark: a gap with no light: the rim at x 1256, y 5615 (right end of 1129-1256), its landing at x 1260, y 6549
+seed 70 normal: REFUSED the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 1772 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 686); a closed floor whose only way down is a climb down (normal): the floor at y 1772 (piece #75), 20 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1772 to 211
+seed 70 easy: ok; a closed floor whose only way down is a climb down (easy): the floor at y 1779 (piece #72), 20 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1779 to 2126)
+seed 71: LAY on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 887-1134, y 2674: 503 px to its landing (in view: within 300)
+/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5546
+  if (!last && towerRefused) throw new Error(`gen2 ${req.config.id} (${req.difficulty}): every roll refused: ${towerRefused}`);
+                                   ^
+
+Error: gen2 3-1 (normal): every roll refused: tower: unmendable miss: tower: a blind running walk-off off the piece at x 677-818, y 5729: 466 px to its landing (in view: within 300)
+    at buildRolledOn (/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5546:36)
+    at <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5255:44)
+    at withSetting (/home/user/Sloths-Adventure-/src/game/settingDials.ts:45:12)
+    at buildRolled (/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5255:10)
+    at buildGen2StageOn (/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5204:14)
+    at <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5197:44)
+    at withSetting (/home/user/Sloths-Adventure-/src/game/settingDials.ts:45:12)
+    at buildGen2Stage (/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5197:10)
+    at <anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/84f16c01-bf5a-5d88-bfca-8081f2024223/scratchpad/verdicts.mts:14:13)
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+
+Node.js v22.23.5
