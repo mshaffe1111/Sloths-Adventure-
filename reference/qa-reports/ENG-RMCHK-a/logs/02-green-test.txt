@@ -1,0 +1,24 @@
+tools/roadmapcheck.test.mjs with the fixed tool, Wed Dec  2 17:49:01 EST 2026
+TAP version 13
+# Subtest: (a) a history whose commit subjects pass 1 MiB still finds its merged PR
+ok 1 - (a) a history whose commit subjects pass 1 MiB still finds its merged PR
+  ---
+  duration_ms: 173.136174
+  type: 'test'
+  ...
+# Subtest: (b) a git read that fails makes the check FAIL naming the read and its error, never false row lines
+ok 2 - (b) a git read that fails makes the check FAIL naming the read and its error, never false row lines
+  ---
+  duration_ms: 99.800536
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 320.563345
+EXIT 0

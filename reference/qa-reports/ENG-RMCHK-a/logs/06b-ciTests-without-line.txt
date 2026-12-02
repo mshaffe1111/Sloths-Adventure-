@@ -1,0 +1,6 @@
+ciTests.test.ts with the gates.yml line NOT added (stashed), proving it sees the new file, Wed Dec  2 17:50:46 EST 2026
+    +   'tools/roadmapcheck.test.mjs'
+    0: 'tools/roadmapcheck.test.mjs'
+# pass 3
+# fail 1
+EXIT 1

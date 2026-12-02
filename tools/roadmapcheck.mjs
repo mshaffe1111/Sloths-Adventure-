@@ -1,7 +1,8 @@
 /**
  * The roadmap check (reference/methods/roadmap.md, LAWS.md law 5): open work that lives in the repo must be on reference/ROADMAP.md.
  *
- *   node tools/roadmapcheck.mjs          (seconds; exit 1 on an orphan or a bad proof, 2 when it can't run)
+ *   node tools/roadmapcheck.mjs          (seconds; exit 1 on an orphan or a bad proof, 2 when it can't run: no git, a shallow clone, or a
+ *                                         git read that failed, which it names; it never turns a failed read into row lines)
  *
  * It fails when:
  *   1. ROADMAP.md is missing, or an R-id appears twice as an item (ids are never reused);
@@ -27,8 +28,25 @@ import { fileURLToPath } from 'node:url';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rel = (p) => path.relative(root, p).split(path.sep).join('/');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
-const git = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-const tryGit = (...a) => { try { return git(...a); } catch { return null; } };
+// Every git read either answers or FAILS the check by name (ENG-RMCHK-a, 2026-12-02): a swallowed read once turned an ENOBUFS (1 MiB
+// default buffer, 1,095,468 B of subjects on the World 3 line) into an empty merged set and 38 false "PR #N has no merge commit" lines.
+// git(...) returns stdout or throws a GitReadError naming the command and the error. ask(...) is for a yes/no question git answers
+// with its exit status (e.g. merge-base --is-ancestor: 0 yes, 1 no): it returns that status, but a read that did not run (no git, a
+// buffer wall, a signal) or exited with a status that is not one of its answers still throws.
+const GIT_BUFFER = 256 * 1024 * 1024;
+class GitReadError extends Error {}
+const why = (e) => (e.code ? `${e.code}` : e.signal ? `killed by ${e.signal}` : `exit ${e.status}`) + ((e.stderr ?? '').toString().trim() ? `: ${(e.stderr ?? '').toString().trim().split('\n')[0]}` : '');
+const git = (...a) => {
+  try { return execFileSync('git', a, { cwd: root, encoding: 'utf8', maxBuffer: GIT_BUFFER, stdio: ['ignore', 'pipe', 'pipe'] }).trim(); }
+  catch (e) { throw new GitReadError(`git ${a.join(' ')} failed (${why(e)})`); }
+};
+const ask = (answers, ...a) => {
+  try { execFileSync('git', a, { cwd: root, encoding: 'utf8', maxBuffer: GIT_BUFFER, stdio: ['ignore', 'pipe', 'pipe'] }); return 0; }
+  catch (e) {
+    if (!e.code && !e.signal && answers.includes(e.status)) return e.status;
+    throw new GitReadError(`git ${a.join(' ')} failed (${why(e)})`);
+  }
+};
 
 const fails = [];
 const fail = (m) => fails.push(m);
@@ -178,21 +196,31 @@ for (const k of JSON.parse(read('src/game/playerText.known.json')).known) {
 })(path.join(root, 'reference'));
 
 // ---- 5. done items name real proof
-const head = tryGit('rev-parse', 'HEAD');
-if (!head) { console.log('roadmap check: not a git checkout: FAIL'); process.exit(2); }
-if (tryGit('rev-parse', '--is-shallow-repository') === 'true') { console.log('roadmap check: shallow clone, proofs cannot be checked (fetch-depth 0): FAIL'); process.exit(2); }
-const merged = new Set((tryGit('log', '--format=%s', 'HEAD') ?? '').split('\n').map((s) => s.match(/^Merge pull request #(\d+) from/)?.[1]).filter(Boolean));
-for (const it of items.filter((i) => i.done)) {
-  const prs = [...it.proof.matchAll(/PR #(\d+)/g)].map((m) => m[1]);
-  const shas = [...it.proof.matchAll(/\b([0-9a-f]{7,40})\b/g)].map((m) => m[1]);
-  if (!prs.length && !shas.length) { fail(`${it.id} is done but names no PR or commit`); continue; }
-  for (const n of prs) if (!merged.has(n)) fail(`${it.id}: PR #${n} has no merge commit in this history (never merged?)`);
-  for (const s of shas) {
-    // a commit counts when it is in this history, or on a branch this clone knows (work merged on the lead's branch first)
-    if (tryGit('merge-base', '--is-ancestor', s, 'HEAD') !== null) continue;
-    if (tryGit('cat-file', '-e', `${s}^{commit}`) !== null && (tryGit('for-each-ref', '--contains', s, '--count=1', 'refs/remotes', 'refs/heads') ?? '') !== '') continue;
-    fail(`${it.id}: commit ${s} is not in this history or on any branch`);
+// A git read that fails here FAILS the check by name and stops section 5: no proof line is ever built from a read that did not answer.
+let gitFailed = null;
+try {
+  if (ask([128], 'rev-parse', 'HEAD') !== 0) { console.log('roadmap check: not a git checkout: FAIL'); process.exit(2); }
+  if (git('rev-parse', '--is-shallow-repository') === 'true') { console.log('roadmap check: shallow clone, proofs cannot be checked (fetch-depth 0): FAIL'); process.exit(2); }
+  // only the merges' subjects (--merges): the whole history's subjects passed 1 MiB on the World 3 line; the regex below still decides
+  const merged = new Set(git('log', '--merges', '--format=%s', 'HEAD').split('\n').map((s) => s.match(/^Merge pull request #(\d+) from/)?.[1]).filter(Boolean));
+  for (const it of items.filter((i) => i.done)) {
+    const prs = [...it.proof.matchAll(/PR #(\d+)/g)].map((m) => m[1]);
+    const shas = [...it.proof.matchAll(/\b([0-9a-f]{7,40})\b/g)].map((m) => m[1]);
+    if (!prs.length && !shas.length) { fail(`${it.id} is done but names no PR or commit`); continue; }
+    for (const n of prs) if (!merged.has(n)) fail(`${it.id}: PR #${n} has no merge commit in this history (never merged?)`);
+    for (const s of shas) {
+      // a commit counts when it is in this history, or on a branch this clone knows (work merged on the lead's branch first).
+      // cat-file -e answers 0 (an object) or 128 (none, or not a commit); merge-base --is-ancestor answers 0 (yes) or 1 (no).
+      if (ask([1, 128], 'cat-file', '-e', `${s}^{commit}`) !== 0) { fail(`${it.id}: commit ${s} is not in this history or on any branch`); continue; }
+      if (ask([1], 'merge-base', '--is-ancestor', s, 'HEAD') === 0) continue;
+      if (git('for-each-ref', '--contains', s, '--count=1', 'refs/remotes', 'refs/heads') !== '') continue;
+      fail(`${it.id}: commit ${s} is not in this history or on any branch`);
+    }
   }
+} catch (e) {
+  if (!(e instanceof GitReadError)) throw e;
+  gitFailed = e.message;
+  fail(`the proof checks could not read git, so no done item's PR or commit was judged: ${e.message}`);
 }
 
 // ---- totals (the estimate's table comes from these)
@@ -225,4 +253,5 @@ if (fs.existsSync(path.join(root, 'reference/BUILD-PLAN.md'))) {
 
 for (const f of fails) console.log(`✗ ${f}`);
 console.log(fails.length ? `FAIL (${fails.length})` : 'PASS');
-process.exit(fails.length ? 1 : 0);
+// a git read that failed is a check that could not run (2), even beside real row failures
+process.exit(gitFailed ? 2 : fails.length ? 1 : 0);
