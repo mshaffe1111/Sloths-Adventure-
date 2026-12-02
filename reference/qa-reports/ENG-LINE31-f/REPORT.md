@@ -1,24 +1,31 @@
 # ENG-LINE31-f REPORT (t-eng-line31-f): the merged World 3 line's unowned suite reds, classified, then traced to their roots
 
-EXACT NEXT STEP (Wed Dec 2 12:22 PM ET; the box is open; read this first, successor):
-0. Branch t-eng-line31-f = origin/t-eng-line31 (b7f15319a) + this report, the probes and the logs. NO src/ change yet. Every red below
-   was run ALONE on main d64312fb2, on the W3 line before the merge 0cf2f2622, and on head b7f15319a (src/tools = 4b12008e8 except
-   darkBots/moonBots tests). Logs: logs/<file>-<main|w3|head>.txt (swapFT / swapENG: the scratch swaps).
-1. towerMend.test.ts:105 WAITS ON THE LEAD'S RE-RULE (sent 12-02, see 'towerMend:105' below). The lead first ruled 'refit the
-   setup, assertion unchanged, with a plant'; the evidence since says the setup did not move. If the lead says (a), re-pin the expected
-   list to head's FIRST lay (11 catches, listed below) and plant: the re-pinned test run on 0cf2f2622's tree is RED (no run catches).
-   If (b): search a setup whose merged pass 1 lays the old 8 (the two-ledge try failed, below).
-2. towerMend.test.ts:69 (the lead: a REAL mend gap, fix at the root, test first, if it fits the box): the root is located (below).
-   The test exists and is red, so it is the planted-red test. Fix in tower.ts layCatches: a catch whose OWN end leaves a blind drop past
-   TOWER.see must be trimmed back until its fall line lands in view (the mend's remedy 4 trims the tower's catch over a dip; it does
-   not trim a catch for its own end). Then: towerMend.test.ts alone ('# tests 13' expected), tower.test.ts alone ('# tests 60 # pass 60'),
-   the lock vs main (npx tsx tools/engine/lockall.ts --layouts 16 --check <main lock>) must stay '89/102' with only 1-4/2-6/1-8/2-7/2-9/3-x,
-   seedlist --check 1-4 and 2-6, castBots 1-4 and 2-6 if they move again (D170), and tell '@parent' if 3-1's rolls move.
-3. w3Thorns.test.ts :57 :123 belong with R-165.670 (the lead's ruling): towerCatches KNOWS hurt beds: a catch never roofs a bed the
+EXACT NEXT STEP (Wed Dec 2 12:26 PM ET; AT THE BOX LINE; the successor, read this first):
+0. origin/t-eng-line31-f = 14146e1d2 + this report commit: origin/t-eng-line31 (b7f15319a) + the probes, the logs, and ONE src change:
+   towerMend.test.ts's 'clean' toy re-pinned (the lead's ruling (a); now at :109). towerMend.test.ts alone: '# tests 13 # pass 12
+   # fail 1' (only :69). PLANT (scratch tower.ts, a mend that adds one catch to a lay with no miss): '# tests 13 # pass 10 # fail 3',
+   :109 RED (logs/towerMend-PLANT-addcatch*.txt). Every red was run ALONE on main d64312fb2, on 0cf2f2622 and on head b7f15319a
+   (src/tools = 4b12008e8 except darkBots/moonBots tests). Logs: logs/<file>-<main|w3|head>.txt (swapFT / swapENG: the scratch swaps).
+1. towerMend.test.ts:69 (the lead: a REAL mend gap; fix at the root, test first). The root has two candidates; DECIDE WITH THE ENGINE
+   FIRST. The refused end (head's pass-1 catch 678-904 @1331, its left end) is WALLED by the run-on 549-677 @1300 at his body's height:
+   probe/walledprobe.mts prints 'walledEnd(678, left, 1331): true', while openEnds reads a 320 px drop there
+   (logs/walledprobe-head.txt). It is the same on the merge's own tower.ts (14a4230ca^), so 14a4230ca is cleared.
+   (A) The judge: openEnds (towerFalls / downInvariant) reads a drop off an end he cannot walk off; handOn already skips walled ends
+       (tower.ts:1475). This is a fix ONLY if the real engine proves he cannot step off there (a realPlay toy: walk left on the catch
+       from x 800; he must stop at 678, never fall). Otherwise it is a loosening (law 22).
+   (B) The lay: pass 1 runs the catch on from 708 to 678 and tucks its end 7 px under the wood above (1324 vs 1331), a lid at body
+       height that the bots stop at (D170). Then the fix is in layCatches (keep the end out of walledEnd's box, or trim it back until
+       its fall line lands in view), planted first.
+   After either: towerMend.test.ts alone ('# tests 13'), tower.test.ts alone ('# tests 60 # pass 60'), the lock vs main must stay
+   '89/102' with only 1-4/2-6/1-8/2-7/2-9/3-x, seedlist --check 1-4 and 2-6, castBots 1-4 and 2-6 if they move (D170), and tell
+   '@parent' if 3-1's rolls move.
+2. w3Thorns.test.ts :57 :123 belong with R-165.670 (the lead's ruling): towerCatches KNOWS hurt beds: a catch never roofs a bed the
    design lays as the hazard, and never stops short of covering one it must cover. A toy each way, test first; 3-1's list --check after.
-4. lureBots.test.ts :104 :118 :171: NOT the lay, NOT engine.ts, NOT firsttimer.ts alone (below). Next: hash the stage the bot PLAYS
+3. lureBots.test.ts :104 :118 :171: NOT the lay, NOT engine.ts, NOT firsttimer.ts alone (below). Next: hash the stage the bot PLAYS
    (firstTimer's RealPlay stage after plantSeedList, not buildGen2Stage) on both trees; if equal, bisect the engine files realPlay loads
    (git diff --stat 0cf2f2622 HEAD -- 'src/game/*.ts': protoStage, groundStack, tempo, pacer, castPlay...).
+4. Gates on 14146e1d2: tsc 0; knowncheck PASS; generality PASS; timecheck PASS. roadmapcheck reads 'FAIL (38)', and the base b7f15319a
+   reads the same 'FAIL (38)': inherited.
 
 ## The table (step 2; sent to '@parent' before any fix)
 | file:line | main d64312fb2 | W3 line 0cf2f2622 | head b7f15319a | class |
@@ -40,7 +47,7 @@ Counts lines (each file alone; expected totals from the W3 tree's run):
 The freeze counted w1Arc19's TODO line as a red: 1-9 is untouched by the line (identical counts on main).
 
 ## Verdicts
-### towerMend:105 (the 'clean' toy): a MOVED PIN, not a moved setup (re-rule asked)
+### towerMend:105 (the 'clean' toy, now :109): a MOVED PIN, re-pinned (the lead's ruling (a), with the plant)
 - Pinned 8 catches on 0cf2f2622. Head returns 11: the 8, plus [45,1344,121,19], [1100,1525,156,20], [0,1344,45,19].
 - probe/cleanprobe.mts: the old 8-lay judged by head's downInvariant has 3 blind RUNNING walk-offs (574 / 534 / 648 px; main's ENG-26g
   rule); by 0cf2f2622's, 0.
@@ -79,7 +86,7 @@ The freeze counted w1Arc19's TODO line as a red: 1-9 is untouched by the line (i
 ## Probes (reference/qa-reports/ENG-LINE31-f/probe/; each takes a tree root, so one probe judges any tree)
 mendprobe.mts (a toy laid; refusal or lay), cleanprobe.mts (0cf2f2622's lay of a toy judged by a tree's downInvariant), refitprobe.mts
 (the test's lay() with extra toy pieces; prints FIRST when the tree carries the local hook), thornprobe.mts (the thorn toy on 3-1),
-lureprobe.mts (the lure toys hashed).
+lureprobe.mts (the lure toys hashed), walledprobe.mts (is :69's refused end walled).
 
 ## Polish check
 No screen, art or drawing changed (classification and traces only); no still is owed. Nothing here reaches Matt's link.
@@ -90,3 +97,11 @@ No screen, art or drawing changed (classification and traces only); no still is 
   pass 1 never returns it any more. A one-line local hook (never committed) settled it in a minute.
 - A file absent on main cannot be INHERITED: `git cat-file -e` on all three trees first halves the runs (D167).
 Lessons applied: D15, D151, D167, D168, D170, D171.
+
+## Method update (law 4)
+- Proposed for reference/methods/gates.md, 'Every total is checked against the expected count': a freeze's red list reads '# fail' and
+  each 'not ok' WITHOUT '# TODO'. w1Arc19:191 was a TODO counted as a red; a lane was briefed for it.
+- Proposed for dispatch-packet.md (classify step): run `git cat-file -e <rev>:<file>` on all three trees first. A file absent on main
+  cannot be INHERITED, and that skipped 4 of 5 main runs here.
+- What worked: a one-line probe hook in a SCRATCH worktree (never on the branch) to read a function's inner state (towerCatches' first
+  lay). Two minutes, and it overturned a verdict ('moved setup' -> 'moved pin').
