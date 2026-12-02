@@ -1,0 +1,49 @@
+Sat Nov 28 11:47:49 EST 2026
+dist/assets/vendor-FrbPb9NH.js                                            218.74 kB │ gzip:  68.27 kB
+dist/assets/rolls-DeIPvGOw.js                                             219.55 kB │ gzip:  29.18 kB
+dist/assets/w8-CsfwDUAT.js                                                245.36 kB │ gzip:  36.37 kB
+dist/assets/w6-DIE6wxt5.js                                                259.75 kB │ gzip:  39.97 kB
+dist/assets/story-DC0zoQBW.js                                             289.86 kB │ gzip: 100.50 kB
+dist/assets/sheets-ClsAjTsv.js                                            293.05 kB │ gzip:  89.91 kB
+dist/assets/world-1-parts-BPg-pzDR.js                                     296.34 kB │ gzip:  91.89 kB
+dist/assets/index-jNddiMFD.js                                             770.67 kB │ gzip: 260.44 kB
+dist/assets/oldgen-BIRMv3o1.js                                            835.83 kB │ gzip: 274.02 kB
+dist/assets/stagekit-CgSczulM.js                                          942.92 kB │ gzip: 321.88 kB
+dist/assets/cast-DjRkAAE0.js                                            1,799.24 kB │ gzip: 103.80 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.06s
+
+PWA v2.0.0
+mode      generateSW
+precache  1158 entries (184237.96 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-9c191d2f.js
+VITE EXIT 0
+Sat Nov 28 11:47:56 EST 2026
+chunkcheck: base /Sloths-Adventure-/, budget 3,994,304 B a chunk, 67 JS files, 22 loaded at the start
+  ok     1,799,243 B    2,195,061 spare  assets/cast-DjRkAAE0.js
+  ok       942,921 B    3,051,383 spare  assets/stagekit-CgSczulM.js
+  ok       835,834 B    3,158,470 spare  assets/oldgen-BIRMv3o1.js
+  ok       770,671 B    3,223,633 spare  assets/index-jNddiMFD.js
+  ok       296,346 B    3,697,958 spare  assets/world-1-parts-BPg-pzDR.js
+  ok       293,058 B    3,701,246 spare  assets/sheets-ClsAjTsv.js
+  ok       289,860 B    3,704,444 spare  assets/story-DC0zoQBW.js
+  ok       259,757 B    3,734,547 spare  assets/w6-DIE6wxt5.js
+chunkcheck: PASS
+CHUNK EXIT 0
+  src/assets/w6to10/bosses/drake-anim.webp 2048x6066
+  src/assets/w6to10/bosses/golem-anim.webp 2048x4551
+  src/assets/w6to10/bosses/ironclaw-anim-0.webp 2048x6889
+  src/assets/w6to10/bosses/ironclaw-anim-1.webp 2048x5755
+  src/assets/w6to10/bosses/thornbark-anim-0.webp 2048x6757
+  src/assets/w6to10/bosses/thornbark-anim-1.webp 2048x6899
+  src/assets/w6to10/bosses/thornbark-anim-2.webp 2048x6942
+PASS
+ART EXIT 0
+Sat Nov 28 11:47:56 EST 2026

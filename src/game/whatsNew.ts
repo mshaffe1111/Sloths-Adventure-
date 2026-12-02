@@ -20,6 +20,38 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.5',
+    date: '2026-11-28',
+    title: 'The King’s Drum',
+    items: [
+      'New stage: The River King’s Court, the end of World 2.',
+      'The logs, the stones and the vines all move to the king’s drum.',
+      'I hop to the king’s drum and chase off the king’s snappers.',
+      'Then I ride his barge to the shrine.',
+    ],
+  },
+  {
+    version: '0.10.4',
+    date: '2026-11-27',
+    title: 'Water wheels and the mail boat',
+    items: [
+      'New stage: Up the Bank Houses. I ride the water wheels up to the top of the bank.',
+      'New stage: The Mailman’s Route. I post the letters, then race the mail boat home.',
+      'Dot warns me before deep water, on every setting.',
+      'The rivers run smoother, and the bouncy plants’ stems reach the ground they grow from.',
+    ],
+  },
+  {
+    version: '0.10.3',
+    date: '2026-11-25',
+    title: 'Two little fixes',
+    items: [
+      'Fixed: a wall I couldn’t see in First Lianas.',
+      'The two tall posts in First Lianas now look like posts wrapped in vines.',
+      'Fixed: a dark column of soil at the start of Up the Kapok.',
+    ],
+  },
+  {
     version: '0.10.2',
     date: '2026-11-23',
     title: 'Walk them home',

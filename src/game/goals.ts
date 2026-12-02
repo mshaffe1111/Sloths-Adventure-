@@ -74,7 +74,8 @@ export function goalCounts(st: Stage): { petals: number; animals: number; rescua
     //  (Collectible.walked false, petals.ts markWalked; the lead's ruling INT-10d 11-15) is a bonus: shown and counted when picked, never
     //  what the door asks for)
     petals: st.collectibles.filter((x) => (x.type === 'flower' || x.type === 'leaf') && !x.arc && x.walked !== false && !onCrumbling(x, st.platforms)).length,
-    animals: st.enemies.length + ring + guards,
+    // (a foe marked uncounted, a posted sentry (Enemy.uncounted), is never the goal's)
+    animals: st.enemies.filter((e) => !e.uncounted).length + ring + guards,
     rescuable: c((t) => t === 'cage') + (st.proto?.w5?.cocoons?.length ?? 0),
     relics: c((t) => t === 'relic'),
   };
@@ -131,6 +132,11 @@ export function easyFloor(have: number): number {
 export function kidMedian(runs: readonly number[]): number {
   const r = [...runs].sort((a, b) => a - b);
   return r[Math.floor((r.length - 1) / 2)];
+}
+
+/** a set Easy goal is in the kid bot's reach: at or under the lower median of its recorded runs (R-165.496: the runs check the goal, never set it) */
+export function kidReaches(goal: number, runs: readonly number[]): boolean {
+  return runs.length > 0 && goal <= kidMedian(runs);
 }
 
 /**

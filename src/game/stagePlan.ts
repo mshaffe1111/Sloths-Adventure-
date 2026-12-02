@@ -82,10 +82,14 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     // (the story keeper's line 7, reference/story/lines-2-5.md (t-keeper-25@a7ad4455): gen2/worlds/w2Arc25.ts MISSION_25, held equal by
     //  w2Arc25.test.ts; its goal the design's (2-5.md "Goal", every snapper laid but one: GOAL_25, R-165.336), no top-up)
     { ...S('purge', 'River Snappers', 'The stones bite on four. Hop across and send the snappers home.'), count: 8 },
-    S('ascent', 'Up the Bank Houses', 'Climb up through the village houses dug into the bank.'),
-    S('sprint', "The Mailman's Route", 'Take the long way round the river, past every door marked PLEASE BE PATIENT.'),
+    // (the story keeper's line 7, reference/story/lines-2-6.md (t-keeper-26@19f90520b): gen2/worlds/w2Arc26.ts MISSION_26, held equal by
+    //  w2Arc26.test.ts; an ascent counts nothing)
+    S('ascent', 'Up the Bank Houses', "Ride the village's water wheels up to the top of the bank."),
+    S('sprint', "The Mailman's Route", 'Carry the post up the mill-race, then race the mail boat home.'),
     S('rescue', 'Before the Water Rises', 'Free more little ones before the water rises.'),
-    S('gauntlet', "The River King's Court", "Fight through the river king's court and reach the shrine."),
+    // (the story keeper's mission, reference/story/lines-2-9.md (t-keeper-23-29): gen2/worlds/w2Arc29.ts MISSION_29; its goal the
+    //  design's (GOAL_29: 7 seated, chase off 5; the lead's ruling A on BUILD-29-b), no top-up)
+    { ...S('gauntlet', "The River King's Court", "Dance to the king's drum, chase off his snappers, reach the shrine."), count: 5 },
   ],
   3: [
     S('sprint', 'Into the Grotto', 'Stand still, and the glowworms show the way down.'),
@@ -212,6 +216,8 @@ export function goalLine(kind: 'start' | 'late' | 'sealed', world: number, type:
   const g = GOAL_WORDS(world, type);
   if (!g) return '';
   const noun = n === 1 ? g.one : g.many;
+  const fixed = kind !== 'sealed' ? GOAL_LINES[`${world}:${type}`]?.[kind] : undefined;
+  if (fixed) return fixed.replace('{n}', String(n)).replace(g.many, noun);
   if (kind === 'start') return `${g.verb} ${n} ${noun} to open the sanctuary`;
   if (kind === 'late') return `Still ${n} ${noun} to ${g.verb.toLowerCase()} before the sanctuary opens`;
   return `Sealed: ${g.verb.toLowerCase()} ${n} more ${noun} to open it`;
@@ -229,7 +235,35 @@ export const SEALED_LINES: Readonly<Record<string, string>> = {
   '1:gauntlet': 'We passed some of her petals. Back we creep!',
   // (World 2's only purge is 2-5: the story keeper's line 8, reference/story/lines-2-5.md, w2Arc25.ts SEALED_25; nobody is hurt in World 2)
   '2:purge': 'Some snappers are still back there. Send them home!',
+  // (World 2's only gauntlet is 2-9: the story keeper's `sealed`, reference/story/lines-2-9.md, w2Arc29.ts LINES_29.sealed)
+  '2:gauntlet': 'Snappers still on the court! Back we go!',
 };
+/** Dot's goal lines, 'start' and 'late', by world and goal, where the story keeper wrote them in place of goalLine's ({n} the live count,
+ *  the noun said once at n = 1). World 2's only gauntlet is 2-9: reference/story/lines-2-9.md `goalStart` / `goalLate` (the template's
+ *  'late' is 10 words, over the box's 10), held equal to w2Arc29.ts LINES_29 by w2Arc29.test.ts */
+const GOAL_LINES: Readonly<Record<string, { start: string; late: string }>> = {
+  '2:gauntlet': { start: 'Chase off {n} snappers to open the sanctuary', late: 'Still {n} snappers to chase off' },
+};
+/** the late lines that cannot be counted: a world's own late words with no {n}. Dot's guide puts the live count in place of the line's
+ *  number as it is read (dotGuide.ts countedText); with none, a stale or missing count. goalLine.test.ts refuses each by name (R-165.569) */
+export function uncountedLateLines(table: Readonly<Record<string, { start: string; late: string }>> = GOAL_LINES): string[] {
+  return Object.entries(table)
+    .filter(([, l]) => !l.late.includes('{n}'))
+    .map(([k]) => k);
+}
+/** the goals that count to a number: the ones with goal lines (goalLine) */
+const COUNTED_GOALS = ['harvest', 'relic_hunt', 'purge', 'gauntlet', 'rescue'] as const;
+/**
+ * Is `text` the goal's late line ("Still {n} ..."), as goalLine lays it in this world, whoever owns its words (the stock template, a
+ * world's GOAL_LINES)? Its count, or null. Dot's guide counts a late line by what it is, never by one switchboard row: marked by the
+ * row's id alone, 2-9's keeper words were laid uncounted and she would have said the count it was sent with (R-165.569)
+ */
+export function goalLateCount(text: string, world: number): number | null {
+  const m = /\d+/.exec(text);
+  if (!m) return null;
+  const n = Number(m[0]);
+  return COUNTED_GOALS.some((t) => goalLine('late', world, t, n) === text) ? n : null;
+}
 export const sealedLine = (world: number, type: string): string | null => SEALED_LINES[`${world}:${type}`] ?? null;
 /** a world whose purge animals are only chased off, never beaten (World 2: nobody is hurt; the story keeper's conflicts 1 and 4, KEEPER-25):
  *  its animal's word, one and many. Dot's goal lines, the counter and the purge card (hud/goalInfo.ts) all say it */
@@ -249,7 +283,8 @@ function GOAL_WORDS(world: number, type: string): { verb: string; one: string; m
   if (type === 'gauntlet' && world === 4) return { verb: 'Defeat', one: 'guard', many: 'guards' };
   // (World 2's purge, 2-5: nobody is hurt in World 2, the snappers are only chased off (the story keeper's conflict 1, KEEPER-25))
   const own = PURGE_WORDS[world];
-  if (type === 'purge' && own) return { verb: 'Chase off', one: own[0], many: own[1] };
+  // (and its gauntlet, 2-9's court: the snappers are chased off there too, the story keeper's lines-2-9.md)
+  if ((type === 'purge' || type === 'gauntlet') && own) return { verb: 'Chase off', one: own[0], many: own[1] };
   if (type === 'purge' || type === 'gauntlet') return { verb: 'Defeat', one: 'predator', many: 'predators' };
   if (type === 'rescue') return { verb: 'Free', one: 'animal', many: 'animals' };
   return null;
@@ -261,7 +296,8 @@ export function countWord(world: number, type: string): string {
   if (type === 'relic_hunt') return ({ 1: 'marks', 3: 'keepsakes', 5: 'messages', 9: 'threads' } as Record<number, string>)[world] ?? 'relics';
   // (4-9 The Aerie: the capuchin guards the wind blows off their ledges)
   if (type === 'gauntlet' && world === 4) return 'guards';
-  if (type === 'purge' && PURGE_WORDS[world]) return PURGE_WORDS[world][1];
+  // (World 2's gauntlet, 2-9, counts its snappers: the story keeper's countWord, lines-2-9.md)
+  if ((type === 'purge' || type === 'gauntlet') && PURGE_WORDS[world]) return PURGE_WORDS[world][1];
   if (type === 'purge' || type === 'gauntlet') return 'predators';
   if (type === 'rescue') return 'animals freed';
   return '';

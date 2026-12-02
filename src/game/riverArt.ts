@@ -10,9 +10,11 @@ import type { Platform } from './types.ts';
 import { endFace } from './groundPaint.ts';
 import { CELS, drawCel, warmCels } from './storyCels.ts';
 import { FONT_DISPLAY } from './fonts.ts';
-import { drawSoil } from './groundPaint.ts';
+import { drawSoilCut } from './groundPaint.ts';
+import { cropToBox, vGradient } from './drawThrift.ts';
 import { drawKitArt } from './puzzleArt.ts';
 import { drawW2New, type W2NewPiece } from './w2NewArt.ts';
+import { BARGE_DECK, drawW2Next, W2_NEXT_FRAMES } from './w2NextArt.ts';
 
 export type W2Piece = keyof typeof W2_FRAMES;
 
@@ -51,16 +53,114 @@ export function w2Sheet(): HTMLImageElement | null {
 }
 
 /** piece `n` filling the box (x, y, w, h); `flip` mirrors it */
+/**
+ * Pieces whose cut kept the generator's ground shadow as opaque PALE paint (a light grey oval painted on the sheet's white; BUILD-29-p:
+ * the court's dais showed a near-white band under the throne that read as a hole at phone size; the throne's foot has the same strip).
+ * From this share of the way down the picture, each pale, colourless pixel is re-tinted a dark shadow (shadowRetint), once, into its
+ * own canvas; the painted piece above is untouched. Not a keying fringe: the band is opaque (alpha about 250), so no key removes it.
+ */
+/**
+ * Where the throne's re-tint starts (BUILD-29-s): from just under its leaf canopy, not only at its foot. The cut left the sheet's white
+ * in the holes the key could not reach (shut in by reeds): a white diamond in the crown, a white strip left of the back and a row of
+ * white "teeth" under the right arm's pad, all read on the court's still at phone size, sideways. A hole's pure white goes see-through
+ * (shadowRetint's alpha falls to 0 as the pixel nears white) and its grey fringe a dark gap. Measured on w2-props.webp's throne (226 x
+ * 420): the canopy's last pale painted pixel is row 134, the first crown hole row 156; 0.36 starts at row 151, between them.
+ */
+export const THRONE_RETINT_FROM = 0.36;
+export const W2_SHADOW_RETINT: Partial<Record<W2Piece, number>> = { dais: 0.58, throne: THRONE_RETINT_FROM };
+/** the re-tint's pixel rule: a pale (mean over 185), colourless (spread under 35) pixel -> a dark brown shadow, as see-through as it
+ *  was pale; anything else is kept (null) */
+export function shadowRetint(r: number, g: number, b: number, a: number): [number, number, number, number] | null {
+  const lum = (r + g + b) / 3;
+  if (a < 20 || lum <= 185 || Math.max(r, g, b) - Math.min(r, g, b) >= 35) return null;
+  return [34, 27, 20, Math.round(a * Math.min(0.5, ((255 - lum) / 255) * 2.4))];
+}
+/** the band's anti-aliased rim (BUILD-29-q: at 2x, the phone's density, a hairline light rim stayed where the pale band met the pads'
+ *  dark outline: edge pixels a little darker than the band, mean 110-185, e.g. 192,188,173 under the left pad, measured): a colourless
+ *  pixel of mean over 110 that TOUCHES a re-tinted one gets the same shadow; a grey pixel that touches none (painted stone) is kept */
+export function shadowEdge(r: number, g: number, b: number, a: number): [number, number, number, number] | null {
+  const lum = (r + g + b) / 3;
+  if (a < 20 || lum <= 110 || lum > 185 || Math.max(r, g, b) - Math.min(r, g, b) >= 35) return null;
+  return [34, 27, 20, Math.round(a * Math.min(0.5, ((255 - lum) / 255) * 2.4))];
+}
+/** the band of an RGBA picture `w` x `h` re-tinted from row `fromRow` down: every pale pixel (shadowRetint), then `rims` passes over the
+ *  rim (shadowEdge, a pixel touching one already re-tinted, 8 ways); returns how many pixels changed. In place. */
+export function retintBand(px: Uint8ClampedArray | Uint8Array, w: number, h: number, fromRow: number, rims = 2): number {
+  const done = new Uint8Array(w * h);
+  let n = 0;
+  for (let k = Math.max(0, fromRow) * w; k < w * h; k++) {
+    const i = k * 4;
+    const t = shadowRetint(px[i], px[i + 1], px[i + 2], px[i + 3]);
+    if (!t) continue;
+    [px[i], px[i + 1], px[i + 2], px[i + 3]] = t;
+    done[k] = 1;
+    n++;
+  }
+  for (let pass = 0; pass < rims; pass++) {
+    const add: number[] = [];
+    for (let y = Math.max(0, fromRow); y < h; y++) for (let x = 0; x < w; x++) {
+      const k = y * w + x;
+      if (done[k]) continue;
+      let touches = false;
+      for (let dy = -1; dy <= 1 && !touches; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const xx = x + dx, yy = y + dy;
+        if (xx >= 0 && xx < w && yy >= fromRow && yy < h && done[yy * w + xx] === 1) { touches = true; break; }
+      }
+      if (touches && shadowEdge(px[k * 4], px[k * 4 + 1], px[k * 4 + 2], px[k * 4 + 3])) add.push(k);
+    }
+    for (const k of add) {
+      const i = k * 4;
+      const t = shadowEdge(px[i], px[i + 1], px[i + 2], px[i + 3])!;
+      [px[i], px[i + 1], px[i + 2], px[i + 3]] = t;
+      done[k] = 1;
+      n++;
+    }
+  }
+  return n;
+}
+const retinted = new Map<W2Piece, HTMLCanvasElement>();
+let retintedFor: HTMLImageElement | null = null;
+function retintedPiece(n: W2Piece): HTMLCanvasElement | null {
+  const from = W2_SHADOW_RETINT[n];
+  if (from === undefined || !img || typeof document === 'undefined') return null;
+  if (retintedFor !== img) {
+    retinted.clear();
+    retintedFor = img;
+  }
+  const had = retinted.get(n);
+  if (had) return had;
+  const f = W2_FRAMES[n];
+  const cv = document.createElement('canvas');
+  cv.width = f.w;
+  cv.height = f.h;
+  const g = cv.getContext('2d', { willReadFrequently: true });
+  if (!g) return null;
+  g.drawImage(img, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h);
+  try {
+    const d = g.getImageData(0, 0, f.w, f.h);
+    const px = d.data;
+    retintBand(px, f.w, f.h, Math.floor(f.h * from));
+    g.putImageData(d, 0, 0);
+  } catch {
+    return null;
+  }
+  retinted.set(n, cv);
+  return cv;
+}
+
 function blit(ctx: CanvasRenderingContext2D, n: W2Piece, x: number, y: number, w: number, h: number, flip = false) {
   const f = W2_FRAMES[n];
+  const rt = retintedPiece(n);
   if (!flip) {
-    ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+    if (rt) ctx.drawImage(rt, x, y, w, h);
+    else ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
     return;
   }
   ctx.save();
   ctx.translate(x + w, y);
   ctx.scale(-1, 1);
-  ctx.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, w, h);
+  if (rt) ctx.drawImage(rt, 0, 0, w, h);
+  else ctx.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, w, h);
   ctx.restore();
 }
 
@@ -101,6 +201,9 @@ export const RIVER_LOOK = {
 const SAFE_EARTH = ['#5e5638', '#3a3324'] as const;
 /** over the painted earth under a shallow bed: the bank wall's shadow, light at the bed and deeper below (the banks' DEPTH_DARK tone) */
 const SAFE_SHADE = ['rgba(31, 22, 15, 0.25)', 'rgba(31, 22, 15, 0.55)'] as const;
+/** the two as gradient stops (drawRiverWater, vGradient) */
+const SHADE_STOPS = [[0, SAFE_SHADE[0]], [1, SAFE_SHADE[1]]] as const;
+const EARTH_STOPS = [[0, SAFE_EARTH[0]], [1, SAFE_EARTH[1]]] as const;
 let shallow: HTMLImageElement | null = null;
 let shallowReady = false;
 function loadShallow() {
@@ -128,10 +231,17 @@ export const SAFE_OVER = { line: 0.7, alpha: 0.6, inset: 5 } as const;
 /** a raft's painting (drawRiverLog): drawn this tall for its width, its foot this share of that under the deck (the deck about a quarter
  *  down the painting, level with the raft's top, as the sluice rooms set it) */
 const RAFT = { h: 0.44, foot: 0.72 } as const;
+/** the King's Barge drawn over a log `width` px wide (world px): its whole size, the deck's height under the frame's top, and how far the
+ *  stern (`left`) and the prow (`right`) stand past the log's ends, the painting's prow pointing right (w2NextArt.ts BARGE_DECK) */
+export function bargeBox(width: number): { w: number; h: number; deck: number; left: number; right: number } {
+  const f = W2_NEXT_FRAMES.barge, k = width / (BARGE_DECK.x1 - BARGE_DECK.x0);
+  return { w: f.w * k, h: f.h * k, deck: BARGE_DECK.y * k, left: BARGE_DECK.x0 * k, right: (f.w - BARGE_DECK.x1) * k };
+}
 /** a log's painting (drawRiverLog): its piece, drawn size, and its bark's top and foot under the log's top (px), unbobbed; a raft's deck
  *  and foot (RiverRow.look 'raft') */
-export function logPaint(p: Pick<Platform, 'width'> & { drift?: { look?: 'raft' } }): { n: W2Piece; w: number; h: number; barkTop: number; barkFoot: number } {
+export function logPaint(p: Pick<Platform, 'width'> & { drift?: { look?: 'raft' | 'barge' } }): { n: W2Piece; w: number; h: number; barkTop: number; barkFoot: number } {
   if (p.drift?.look === 'raft') { const rh = p.width * RAFT.h; return { n: 'logLong', w: p.width * 1.1, h: rh, barkTop: 0, barkFoot: rh * RAFT.foot }; }
+  if (p.drift?.look === 'barge') { const b = bargeBox(p.width); return { n: 'logLong', w: b.w, h: b.h, barkTop: 0, barkFoot: b.h - b.deck }; }
   const n: W2Piece = p.width >= 140 ? 'logLong' : 'logShort';
   const f = W2_FRAMES[n];
   const w = p.width * 1.08;
@@ -140,7 +250,7 @@ export function logPaint(p: Pick<Platform, 'width'> & { drift?: { look?: 'raft' 
   return { n, w, h, barkTop: 2, barkFoot: 2 + h * 0.8 };
 }
 /** where a safe river's waterline crosses a floating log, under the log's top (px): `SAFE_OVER.line` of the way down its bark */
-export const logLineAt = (p: Pick<Platform, 'width'> & { drift?: { look?: 'raft' } }): number => { const b = logPaint(p); return b.barkTop + (b.barkFoot - b.barkTop) * SAFE_OVER.line; };
+export const logLineAt = (p: Pick<Platform, 'width'> & { drift?: { look?: 'raft' | 'barge' } }): number => { const b = logPaint(p); return b.barkTop + (b.barkFoot - b.barkTop) * SAFE_OVER.line; };
 export function drawSafeRiverOver(ctx: CanvasRenderingContext2D, logs: readonly Platform[], surfaceY: number, t: number, dir: 1 | -1, speed: number): boolean {
   if (!safeRiverArtReady()) return false;
   if (!logs.length) return true;
@@ -151,17 +261,18 @@ export function drawSafeRiverOver(ctx: CanvasRenderingContext2D, logs: readonly 
   for (const lg of logs) {
     // (a raft's painting is drawn whole on the water, no waterline over it: its own waterline is NOT proven yet, ENG-24e's still showed
     //  the band under its painting)
-    if (lg.drift?.look === 'raft') continue;
+    if (lg.drift?.look === 'raft' || lg.drift?.look === 'barge') continue;
     const line = lg.y + logLineAt(lg) + logBob(lg, t);
     const foot = lg.y + logPaint(lg).barkFoot + logBob(lg, t) + 2;
     const x0 = lg.x + SAFE_OVER.inset, x1 = lg.x + lg.width - SAFE_OVER.inset;
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(x0, line - L.h * L.crest, x1 - x0, foot - line + L.h * L.crest);
-    ctx.clip();
+    // (each repeat cut at the log's own box by its source rect, the same pixels the clip to that box let through, with no clip: one clip a
+    //  log was 2-7's clips over 19 a frame, DRESS-27b, drawThrift.ts cropToBox)
     const top = line - L.h * L.crest;
-    for (let x = Math.floor((x0 - shift) / L.w) * L.w + shift; x < x1; x += L.w - 1) ctx.drawImage(shallow!, x, top, L.w, L.h);
-    ctx.restore();
+    const iw = shallow!.naturalWidth || shallow!.width, ih = shallow!.naturalHeight || shallow!.height;
+    for (let x = Math.floor((x0 - shift) / L.w) * L.w + shift; x < x1; x += L.w - 1) {
+      const c = cropToBox(x, top, L.w, L.h, iw, ih, x0, top, x1, foot);
+      if (c) ctx.drawImage(shallow!, c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7]);
+    }
   }
   ctx.restore();
   return true;
@@ -205,6 +316,8 @@ export function drawRiverWater(
   speed: number,
   safe = false,
   soilWorld?: number,
+  /** a leg runs under this river (engine.ts drawRivers' riverLid): a deep river then has a bed, the banks' earth under its strip */
+  lidded = false,
 ): boolean {
   if (safe && safeRiverArtReady()) {
     const L = RIVER_LOOK.safe;
@@ -214,18 +327,11 @@ export function drawRiverWater(
       // (under the bed: the banks' own painted earth (groundPaint.ts drawSoil, the world's sheet, no shading passes), darkened toward the
       // bank wall in shadow; a flat olive fill showed under every safe river, the lead 11-15 2:56 PM ET, ART-W2's rule. The flat fill is
       // only the fallback until the world's ground sheet loads)
-      // (clipped to the bed and below: drawSoil lays whole tiles and leaves the clip to its caller; the river's own clip starts 30 px over
-      // the surface, and the soil showed there as a pale strip behind the logs)
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(x0, bed, x1 - x0, bottom - bed);
-      ctx.clip();
-      const soil = soilWorld !== undefined && drawSoil(ctx, soilWorld, x0, x1, bed, bottom, bottom, undefined, false);
-      ctx.restore();
-      const g = ctx.createLinearGradient(0, bed, 0, bed + 160);
-      g.addColorStop(0, soil ? SAFE_SHADE[0] : SAFE_EARTH[0]);
-      g.addColorStop(1, soil ? SAFE_SHADE[1] : SAFE_EARTH[1]);
-      ctx.fillStyle = g;
+      // (cut at the bed and below: whole tiles, uncut, showed in the river's own clip from 30 px over the surface, a pale strip behind the
+      // logs)
+      // (each soil tile cut at the bed by its own source rect, no clip; the shade's gradient made once: DRESS-27b, drawThrift.ts)
+      const soil = soilWorld !== undefined && drawSoilCut(ctx, soilWorld, x0, x1, bed, bottom);
+      ctx.fillStyle = vGradient(ctx, bed, bed + 160, soil ? SHADE_STOPS : EARTH_STOPS);
       ctx.fillRect(x0, bed, x1 - x0, bottom - bed);
     }
     const shift = (((t * speed * 0.35 * dir) % L.w) + L.w) % L.w;
@@ -242,13 +348,61 @@ export function drawRiverWater(
   //  fill): over the deep fill they drew a hard dark line across every deep river (the lead, 11-19, 2-4 beat 6 upright). The strip is
   //  drawn without them, its last whole row (38,67,71) meeting the deep fill RIVER_DEEP (38,66,71) under it, ENG-24f)
   const sh = f.h - WATER_FRAY, dh = (th * sh) / f.h;
+  const foot = top + dh - 1;
+  // (over a leg laid under this one, the deep fill would hang down to the ceiling as a flat dark-teal panel over that leg (READY-27, 2-7's
+  //  race leg upright): there the river has a bed, the banks' own painted earth under its strip (as under a still pool), the strip's last
+  //  row fading into it, and the ceiling's clip and underside end it as they end the banks' earth. Elsewhere the deep fill runs on down)
+  const fillTo = deepFillFoot(foot, bottom, lidded);
   ctx.fillStyle = RIVER_DEEP;
-  ctx.fillRect(x0, top + dh - 1, x1 - x0, Math.max(0, bottom - (top + dh - 1)));
+  ctx.fillRect(x0, foot, x1 - x0, Math.max(0, fillTo - foot));
+  if (fillTo < bottom) {
+    // (the soil cut at the fill's foot by its own source rect, no clip; the gradients made once: DRESS-27b, drawThrift.ts)
+    const soil = soilWorld !== undefined && drawSoilCut(ctx, soilWorld, x0, x1, fillTo, bottom);
+    if (!soil) {
+      // (the flat earth only until the world's ground sheet loads, as under a still pool)
+      ctx.fillStyle = vGradient(ctx, fillTo, fillTo + 160, EARTH_STOPS);
+      ctx.fillRect(x0, fillTo, x1 - x0, bottom - fillTo);
+    }
+    ctx.fillStyle = vGradient(ctx, fillTo, fillTo + DEEP_BED_FADE, DEEP_FADE_STOPS);
+    ctx.fillRect(x0, fillTo, x1 - x0, Math.min(DEEP_BED_FADE, bottom - fillTo));
+  }
   // the water slides with the current, a good deal slower than the logs (it reads as flow, not as a conveyor belt)
   const shift = (((t * speed * 0.35 * dir) % WATER_TILE) + WATER_TILE) % WATER_TILE;
   const start = Math.floor((x0 - shift) / WATER_TILE) * WATER_TILE + shift;
   for (let x = start; x < x1; x += WATER_TILE - 1) ctx.drawImage(img!, f.x, f.y, f.w, sh, x, top, WATER_TILE, dh);
   return true;
+}
+
+/** how far the deep water's colour fades into the bed under a lidded deep river (px) */
+export const DEEP_BED_FADE = 70;
+/** RIVER_DEEP at no alpha: the bed's fade ends in it */
+const RIVER_DEEP_CLEAR = 'rgba(38, 66, 71, 0)';
+const DEEP_FADE_STOPS = [[0, RIVER_DEEP], [1, RIVER_DEEP_CLEAR]] as const;
+/** a river's water over its logs (engine.ts drawRivers' over pass), painted and plain, as gradient stops (drawThrift.ts vGradient) */
+export const OVER_WATER_PAINTED = [[0, 'rgba(96, 160, 152, 0.3)'], [1, 'rgba(38, 66, 71, 0.75)']] as const;
+export const OVER_WATER_PLAIN = [[0, 'rgba(56, 148, 168, 0.55)'], [1, 'rgba(24, 90, 120, 0.8)']] as const;
+/**
+ * Where a deep river's flat fill ends (y), from its painted strip's foot: at the view's foot (`bottom`) for an open river, which runs down
+ * out of sight; at the strip's foot when a leg runs under the river (`lidded`), the banks' earth under it from there (drawRiverWater)
+ */
+export function deepFillFoot(stripFoot: number, bottom: number, lidded: boolean): number {
+  return lidded ? Math.min(stripFoot, bottom) : bottom;
+}
+
+/**
+ * How far down a river's own paint reaches under its surface before the soil under it (drawRiverWater): a still pool's shallow strip down
+ * to its bed's foot, a deep river's painted strip (the flat deep fill below it is water too, but has no picture to slice). A ceiling over an
+ * upper leg's river never runs higher than this, so the water stands whole and only the soil under it ends there (groundStack.ts
+ * UpperWater, ENG-GROUND-d). Pure: from the river's kind, not from whether its sheet has loaded, so the ceiling is the same every frame.
+ */
+export function riverPaintFoot(surfaceY: number, safe: boolean): number {
+  if (safe) {
+    const L = RIVER_LOOK.safe;
+    return surfaceY - L.h * L.crest + L.h - 2;
+  }
+  const f = W2_FRAMES.water;
+  const th = (WATER_TILE * f.h) / f.w;
+  return surfaceY - th * 0.045 + (th * (f.h - WATER_FRAY)) / f.h - 1;
 }
 
 /** a drifting log: the long painting for a long log, the short one for a short one, bobbing a touch on the current */
@@ -263,6 +417,13 @@ export function drawRiverLog(ctx: CanvasRenderingContext2D, p: Platform, t: numb
   if (p.drift?.look === 'raft') {
     const r = logPaint(p);
     if (drawKitArt(ctx, 'raft', p.x + p.width / 2, p.y + r.barkFoot + bob, { w: r.w, h: r.h })) return true;
+  }
+  // the King's Barge (RiverRow.look 'barge', ENG-29-e G3): w2-next#barge, its deck the log's whole top, the stern and prow past its ends,
+  // the prow ahead the way the river runs (the painting's prow points right); the log stands in only until World 2's next sheet is in
+  // (a stage that lays one asks for it: stageManifest.ts)
+  if (p.drift?.look === 'barge') {
+    const b = bargeBox(p.width), ahead = (p.drift.dir ?? 1) >= 0;
+    if (drawW2Next(ctx, 'w2-next#barge', p.x - (ahead ? b.left : b.right), p.y - b.deck + bob, b.w, b.h, !ahead)) return true;
   }
   const { n, w, h, barkTop } = logPaint(p);
   // the bark's top is about a fifth of the way down the painting (the moss and the twig stand up above it)
@@ -493,6 +654,8 @@ export interface W2Decor {
   k?: number;
   flip?: boolean;
   front?: boolean;
+  /** a stage's own set piece (a finish's court): the dressing sets keep clear of it (protoStage.ts dressClear) */
+  clear?: boolean;
   text?: string[];
   walk?: [number, number, number];
   /** a swing frame (2-7): the height of its beam (the posts run from there down to `b`) */
