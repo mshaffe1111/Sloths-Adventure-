@@ -1,0 +1,40 @@
+1 unplanted time@125 rescues 1 land undefined climbs 0 trunk 0
+2 unplanted time@125 rescues 1 land undefined climbs 0 trunk 0
+3 unplanted time@125 rescues 2 land undefined climbs 0 trunk 0
+4 unplanted time@125 rescues 1 land undefined climbs 0 trunk 0
+5 unplanted time@125 rescues 1 land undefined climbs 0 trunk 0
+6 unplanted time@125 rescues 1 land undefined climbs 0 trunk 0
+7 unplanted time@125 rescues 0 land {"y":6263,"lo":806,"hi":1023,"x":796,"t":114.2,"top":0} climbs 0 trunk 0 | planted climbs 0 rescues 0 ["in a dip 126 px deep, the way on is 108 px up"]
+8 unplanted time@125 rescues 1 land undefined climbs 0 trunk 0
+9 unplanted time@125 rescues 1 land undefined climbs 0 trunk 0
+10 unplanted time@125 rescues 1 land undefined climbs 0 trunk 0
+11 unplanted time@125 rescues 0 land undefined climbs 0 trunk 0
+12 unplanted time@125 rescues 1 land undefined climbs 0 trunk 0
+13 unplanted time@125 rescues 1 land {"y":7649,"lo":473,"hi":1256,"x":1163,"t":119.7,"top":0} climbs 0 trunk 0 | planted climbs 0 rescues 1 ["in a dip 281 px deep, the way on is 108 px down"]
+14 unplanted time@125 rescues 0 land undefined climbs 0 trunk 0
+15 unplanted time@125 rescues 1 land undefined climbs 0 trunk 0
+16 unplanted time@125 rescues 2 land undefined climbs 0 trunk 0
+17 unplanted time@125 rescues 1 land undefined climbs 0 trunk 0
+18 unplanted time@125 rescues 1 land {"y":5833,"lo":630,"hi":1046,"x":1029,"t":98.1,"top":0} climbs 0 trunk 0 | planted climbs 0 rescues 1 ["in a dip 281 px deep, the way on is 87 px down"]
+19 unplanted time@125 rescues 2 land undefined climbs 0 trunk 0
+20 unplanted time@125 rescues 0 land undefined climbs 0 trunk 0
+21 unplanted time@125 rescues 0 land {"y":8580,"lo":149,"hi":1280,"x":366,"t":103.8,"top":0} climbs 0 trunk 0 | planted climbs 0 rescues 0 []
+22 unplanted time@125 rescues 1 land undefined climbs 0 trunk 0
+23 unplanted time@125 rescues 0 land undefined climbs 0 trunk 0
+24 unplanted time@125 rescues 1 land undefined climbs 0 trunk 0
+25 unplanted time@125 rescues 1 land undefined climbs 0 trunk 0
+26 unplanted time@125 rescues 2 land undefined climbs 0 trunk 0
+27 unplanted time@125 rescues 1 land undefined climbs 0 trunk 0
+28 unplanted time@125 rescues 0 land {"y":8731,"lo":0,"hi":724,"x":20,"t":118.2,"top":0} climbs 0 trunk 0 | planted climbs 0 rescues 0 ["in a dip 148 px deep, the way on is 99 px down"]
+29 unplanted time@125 rescues 1 land undefined climbs 0 trunk 0
+30 unplanted time@125 rescues 1 land undefined climbs 0 trunk 0
+31 unplanted time@125 rescues 1 land {"y":1042,"lo":561,"hi":1280,"x":1256,"t":4.8,"top":0} climbs 0 trunk 0 | planted climbs 0 rescues 1 ["in a dip 281 px deep, the way on is 93 px down"]
+32 unplanted time@125 rescues 1 land {"y":3699,"lo":339,"hi":941,"x":826,"t":52.3,"top":0} climbs 0 trunk 0 | planted climbs 0 rescues 1 ["in a dip 173 px deep, the way on is 111 px down"]
+33 unplanted time@125 rescues 1 land {"y":4121,"lo":0,"hi":942,"x":843,"t":51.5,"top":0} climbs 0 trunk 0 | planted climbs 0 rescues 1 ["the way on is 94 px down"]
+34 unplanted time@125 rescues 1 land undefined climbs 0 trunk 0
+35 unplanted time@125 rescues 1 land undefined climbs 0 trunk 0
+36 unplanted time@125 rescues 1 land undefined climbs 0 trunk 0
+37 unplanted time@125 rescues 0 land undefined climbs 0 trunk 0
+38 unplanted time@125 rescues 1 land undefined climbs 0 trunk 0
+39 unplanted time@125 rescues 1 land undefined climbs 0 trunk 0
+40 unplanted time@125 rescues 2 land undefined climbs 0 trunk 0
