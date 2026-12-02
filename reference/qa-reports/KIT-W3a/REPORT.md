@@ -9,11 +9,14 @@ LEFT (in this order, nothing else first):
  2. NAMED REDS so far on f1ddd2d3d (the run was still going at the line: re-run these files on the head and read every count):
     (A) 'every roll' tests walking RAW rolls by number reach raw seed 1, which throws on Easy (R-165.669 family, 'Normal's plan refused on
     Easy: ... a blind drop off the piece at x 882-1242, y 2826'); the list refuses seed 1 (it starts at 4), so Play never plays it:
-    w3.test.ts:167/:176/:188/:218/:245, w3Dark31.test.ts:57/:68, w3Descent31.test.ts:36, w3HurtShelf (THE HURT SHELF). The lead's
+    w3.test.ts:167/:176/:188/:218/:245, w3Dark31.test.ts:57/:68, w3Descent31.test.ts:36, w3HurtShelf (THE HURT SHELF),
+    w3Row31.test.ts:38/:54/:70/:89 (buildStage seeds 1-2), w3ShaftDrops31.test.ts:25. The lead's
     ruling: list indices (the rolls Play plays; pins stay by number) or by number until R-165.669 lands. (B) pins moved on the KIT lane:
     worldVerdicts.test.ts:31 and darkHarness.test.ts:36 are green alone on the dark lane's 5557440e3 ('# tests 4 # pass 4 # fail 0');
-    darkBots.test.ts:370/:482/:856 (+46-50, 68, 71) and sporeBots.test.ts:71/:157 (+74-80) were being run alone on 5557440e3 at the line
-    (classify them first). (C) dark.test.ts:355: the dark lane's (red alone on 5557440e3).
+    so are sporeBots.test.ts:71/:157 (tests 74-80; sporeBots GREEN alone on 5557440e3) and darkBots.test.ts:482 ('the route comes down
+    the vine onto the catch (833, 8384)', Normal roll 22). (C) the DARK lane's, red alone on 5557440e3: dark.test.ts:355; darkBots.test.ts
+    :370 and its plant (Normal roll 15 at 367's lip), roll 26's trunk (noLandAhead plant), :856 toy roll 23's give-up (darkBots + sporeBots
+    alone there: '# tests 45 # pass 41 # fail 4'; boxal/darkspore-on-5557440e3.tap.txt, wv-dh-on-5557440e3.tap.txt).
     The run on f1ddd2d3d (29 files: standIn31, dark, darkBots, darkHarness, sporeBots, worldVerdicts,
     every w3*31/w3Hurt*/w3Thorns/w3Noise/w3.test, towerTipPass, qaW123, w3Stages, playerText, artDress, finishProbe.test) was RUNNING
     at the line; read its counts (boxal/units-moved-*.tap.txt if copied, else re-run). Known INHERITED red: dark.test.ts:355 (red alone
