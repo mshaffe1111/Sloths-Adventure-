@@ -711,7 +711,8 @@ test("going down, a ledge over him is a step up only where the way rises: at Nor
  *  turn vine, the thorn bed crossed) bring the planted child to roll 2's lower dips another way, and that pin no longer stands. The case
  *  is a PLACE: on the toy's way down, a dip the planted child (noLevelRead) stands in (a stuck line with its `dip`), where the bough over
  *  his floor reads a double planted and a single unplanted, and the unplanted child has no stand within 60 px of it. The child Normal
- *  rolls are searched in order (1-40, the toy's x40 range) and the first such place is the RED's. The bar unchanged: the read a double
+ *  rolls are searched in order (1-100; 1-40 until 12-02, when the W3 landing (ENG-LAND31-a) held none there, the first at roll 42)
+ *  and the first such place is the RED's. The bar unchanged: the read a double
  *  AND a stand in that dip, planted; a single and no stand there, unplanted. The GREEN stays on roll 19 (below, unchanged) */
 type LipAt = { x: number; y: number };
 async function lipRun(roll: number, noLevelRead: boolean, at: LipAt[]) {
@@ -734,7 +735,7 @@ async function lipRun(roll: number, noLevelRead: boolean, at: LipAt[]) {
 let lipFound: Promise<{ roll: number; at: LipAt; planted: string; plain: string; stand: string[]; plainStand: string[]; tried: number } | null> | undefined;
 function lipShape() {
   return lipFound ??= (async () => {
-    for (let roll = 1; roll <= 40; roll++) {
+    for (let roll = 1; roll <= 100; roll++) {
       const first = await lipRun(roll, true, []);
       const at: LipAt[] = first.r.stuck.filter((s) => s.dip !== null).map((s) => ({ x: s.x, y: s.y }));
       if (!at.length) continue;
@@ -755,7 +756,7 @@ function lipShape() {
 
 test("every ledge over him read as a step up (noLevelRead, the plant): at the first child Normal dip, by its shape, where the plant decides it, the child reads a double and stands at its lip; unplanted a single and no stand (RED; R-165.637: was roll 2 by x 458, roll 19 before)", () => onDarkToy(async () => {
   const found = await lipShape();
-  assert.ok(found, 'a dip on the toy, child Normal rolls 1-40, where the planted child reads a double and stands, and the unplanted reads a single and does not');
+  assert.ok(found, 'a dip on the toy, child Normal rolls 1-100, where the planted child reads a double and stands, and the unplanted reads a single and does not');
   assert.equal(found.planted, 'double', `the bough over his floor read as a step up (roll ${found.roll}, x ${found.at.x}, y ${found.at.y})`);
   assert.ok(found.stand.some((w) => /in a dip \d+ px deep/.test(w)), `stuck at the dip's lip (${JSON.stringify(found.stand)})`);
   assert.equal(found.plain, 'single', 'unplanted, the way on runs level across the dip: no step up');
