@@ -53,7 +53,7 @@ EXACT NEXT STEP (Wed Dec 2 2:35 PM ET, `TZ=America/New_York date`; the successor
   | src/game/gen2/towerMend.test.ts | # tests 14 # pass 14 # fail 0 (freeze red :69 :105 now green) | 14 |
   | src/game/gen2/towerBeds.test.ts | # tests 2 # pass 2 # fail 0 | 2 |
   | src/game/gen2/towerBedEnds.test.ts | # tests 10 # pass 10 # fail 0 | 10 |
-  | src/game/gen2/worlds/w3HurtShelf.test.ts | W3HURTSHELF | 3 |
+  | src/game/gen2/worlds/w3HurtShelf.test.ts | # tests 3 # pass 3 # fail 0 (536 s) | 3 |
 - darkBots.test.ts whole: NOT RUN here (the brief: its own lane).
 - THE D168 TEXT-READERS (gates.md 11-28: every engine landing adds them; pipeline.ts and tower.ts changed), each alone on the tip,
   one at a time (logs/d168-*.txt): 14 of 15 GREEN (sfxGame 5/5/0, bossTells 12/12/0, bounceAura 3/3/0, chasePiece 19/19/0, dotTips
