@@ -38,8 +38,22 @@ Files that import lureLay.ts or lureHarness.ts (`git grep -l -E "lureLay|lureHar
 nodeLetters, worlds/w3Lure (src/game/gen2), and tools/engine/seedlist.test.ts (names lureLay in a comment only; it runs in the CI tool
 line). Engine importers of lureLay.ts (not tests): lureHarness.ts, worlds/w1.ts, worlds/w1Arc19.ts, worlds/w3.ts, tools/engine/listRules.ts.
 
-## Job 3
-JOB3_TEXT
+## Job 3: q's tip 98d2f963a (t-eng-line31-q, on a05192d0a) merged by hash
+- The lead's "NOT A STOP. q's tip 98d2f963a" arrived during job 2; the merge waited until job 2's runs ended (the tree frozen while
+  they read it). `git merge-base --is-ancestor a05192d0a 98d2f963a` yes; `git diff --name-only a05192d0a 98d2f963a` = only
+  tools/inspect/firsttimer.ts (+10/-1, baitPlan) plus q's own reference/qa-reports/ENG-LINE31-q files.
+- `git merge --no-ff --no-edit 98d2f963a` onto 80e3b1e7c: merge commit 780fa5711 (parents 80e3b1e7c, 98d2f963a), 0 conflicts;
+  `git diff --name-only 80e3b1e7c HEAD -- . ':!reference'` = tools/inspect/firsttimer.ts only. tsc EXIT 0 (logs/j3-tsc.txt).
+  No src/game/gen2 or engine.ts file changed, so the D168 text-readers are not re-run (they read only those files; green in job 1).
+- Each alone on the q merge (src tree 780fa5711; later commits change only reference/):
+
+| file | counts (alone) | expected | verdict |
+|---|---|---|---|
+| src/game/gen2/lureBots.test.ts | # tests 7 # pass 7 # fail 0 # todo 0, EXIT 0, 50 s (logs/j3-lureBots.txt) | 7/7 (the lead; q's log) | PASS (:186 now green) |
+| src/game/gen2/worlds/w3Lure.test.ts | # tests 7 # pass 7 # fail 0 # todo 0, EXIT 0, 2 s (logs/j3-w3Lure.txt) | 7/7 | PASS |
+| tools/inspect/castBots.test.ts | # tests 28 # pass 28 # fail 0 # todo 0, EXIT 0, 11 s (logs/j3-castBots.txt) | 28/28 | PASS |
+| tools/inspect/tierBots.test.ts | # tests 9 # pass 9 # fail 0 # todo 0, EXIT 0, 208 s (logs/j3-tierBots.txt) | 9/9 | PASS |
+J3_CI_ROW
 
 ## Polish check
 - No screen, art or stage changed in this lane (a merge of the lure chain; its code is a verdict read only by listRules and the toy
