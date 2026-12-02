@@ -1,0 +1,18 @@
+/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5550
+  if (!last && towerRefused) throw new Error(`gen2 ${req.config.id} (${req.difficulty}): every roll refused: ${towerRefused}`);
+                                   ^
+
+Error: gen2 3-1 (normal): every roll refused: tower: unmendable miss: tower: a blind running walk-off off the piece at x 684-838, y 5716: 466 px to its landing (in view: within 300)
+    at buildRolledOn (/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5550:36)
+    at <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5259:44)
+    at withSetting (/home/user/Sloths-Adventure-/src/game/settingDials.ts:45:12)
+    at buildRolled (/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5259:10)
+    at buildGen2StageOn (/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5208:14)
+    at <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5201:44)
+    at withSetting (/home/user/Sloths-Adventure-/src/game/settingDials.ts:45:12)
+    at buildGen2Stage (/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5201:10)
+    at <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/seedList.ts:276:20)
+    at Array.forEach (<anonymous>)
+
+Node.js v22.23.5
+EXIT 1
