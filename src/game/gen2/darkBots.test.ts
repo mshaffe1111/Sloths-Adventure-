@@ -579,31 +579,60 @@ test("going down, a ledge over him is a step up only where the way rises: at Nor
   assert.deepEqual(lip.map((s) => s.what), [], 'no stuck line at the dip');
 }));
 
-/** the plant's live case moved (R-165.432, ENG-DARK box 25): on c17 lipEnd (2805f60c2, #13's fix: a point past an end of his wood is
- *  off that end however near his middle) steps the planted child off roll 19's lip, the double still read there, so that row no longer
- *  stands (c16: "in a dip 188 px deep" at 255; c17: none). The scan (child Normal rolls 1-40, noLevelRead, c17) found the same shape on
- *  Normal roll 2: at the lip by x 458 (y 6602) the bough over it reads a double planted, a single unplanted, and the planted child
- *  stands there (in a dip 208 px deep, at 141.7 s; unplanted no stuck line there). The RED is re-pointed there, the bar unchanged
- *  (the read a double AND a stand in that dip); the GREEN stays on roll 19 */
-async function lip2(noLevelRead: boolean) {
+/** the plant's live case, found BY ITS SHAPE (R-165.637, ENG-BOTS31-b; D151: the test finds its place, no roll number). It had moved
+ *  twice by roll number (R-165.432: roll 19, then roll 2's lip by x 458, y 6602); the better down-tower bots (t-eng-bots31: the wall-band
+ *  turn vine, the thorn bed crossed) bring the planted child to roll 2's lower dips another way, and that pin no longer stands. The case
+ *  is a PLACE: on the toy's way down, a dip the planted child (noLevelRead) stands in (a stuck line with its `dip`), where the bough over
+ *  his floor reads a double planted and a single unplanted, and the unplanted child has no stand within 60 px of it. The child Normal
+ *  rolls are searched in order (1-40, the toy's x40 range) and the first such place is the RED's. The bar unchanged: the read a double
+ *  AND a stand in that dip, planted; a single and no stand there, unplanted. The GREEN stays on roll 19 (below, unchanged) */
+type LipAt = { x: number; y: number };
+async function lipRun(roll: number, noLevelRead: boolean, at: LipAt[]) {
   if (readied !== DRAFT) readyDraft(DRAFT);
   const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
   const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
-  const reads: string[] = [];
-  const r = firstTimer(DRAFT, 2, { ...CAST_BOTS.child.normal!, noLevelRead }, { cap: 240, dotSetting: true, onFrame(sim, b) {
+  const reads = new Map<number, string>();
+  const r = firstTimer(DRAFT, roll, { ...CAST_BOTS.child.normal!, noLevelRead }, { cap: 240, dotSetting: true, onFrame(sim, b) {
     const p = sim.p;
-    if (reads.length || !p.grounded || Math.abs(p.y - 6602) > 2 || Math.abs(p.x - 458) > 40) return;
-    const bot = b as unknown as { jumpFor(p: unknown, dir: number, here: unknown): string; floorAt(x: number, y: number, d: number): unknown };
-    reads.push(bot.jumpFor(p, p.facing < 0 ? -1 : 1, bot.floorAt(p.x, p.y, 6)));
+    if (!p.grounded) return;
+    at.forEach((q, i) => {
+      if (reads.has(i) || Math.abs(p.y - q.y) > 2 || Math.abs(p.x - q.x) > 40) return;
+      const bot = b as unknown as { jumpFor(p: unknown, dir: number, here: unknown): string; floorAt(x: number, y: number, d: number): unknown };
+      reads.set(i, bot.jumpFor(p, p.facing < 0 ? -1 : 1, bot.floorAt(p.x, p.y, 6)));
+    });
   } });
-  const lip = r.stuck.filter((s) => Math.abs(s.y - 6602) < 4 && Math.abs(s.x - 458) < 60);
-  return { read: reads[0], lip, end: r.end };
+  const near = (q: LipAt) => r.stuck.filter((s) => s.dip !== null && Math.abs(s.y - q.y) < 4 && Math.abs(s.x - q.x) < 60);
+  return { r, reads, near };
+}
+let lipFound: Promise<{ roll: number; at: LipAt; planted: string; plain: string; stand: string[]; plainStand: string[]; tried: number } | null> | undefined;
+function lipShape() {
+  return lipFound ??= (async () => {
+    for (let roll = 1; roll <= 40; roll++) {
+      const first = await lipRun(roll, true, []);
+      const at: LipAt[] = first.r.stuck.filter((s) => s.dip !== null).map((s) => ({ x: s.x, y: s.y }));
+      if (!at.length) continue;
+      const plain = await lipRun(roll, false, at);
+      const keep = at.map((q, i) => ({ q, i })).filter(({ q, i }) => plain.near(q).length === 0 && plain.reads.get(i) === 'single');
+      if (!keep.length) continue;
+      const planted = await lipRun(roll, true, keep.map((k) => k.q));
+      for (let j = 0; j < keep.length; j++) {
+        const stand = planted.near(keep[j].q);
+        if (planted.reads.get(j) === 'double' && stand.length) {
+          return { roll, at: keep[j].q, planted: planted.reads.get(j)!, plain: plain.reads.get(keep[j].i)!, stand: stand.map((s) => s.what), plainStand: plain.near(keep[j].q).map((s) => s.what), tried: roll };
+        }
+      }
+    }
+    return null;
+  })();
 }
 
-test("every ledge over him read as a step up (noLevelRead, the plant): at Normal roll 2's dip the child reads a double and stands at its lip (RED; R-165.432: was roll 19)", () => onDarkToy(async () => {
-  const { read, lip } = await lip2(true);
-  assert.equal(read, 'double', 'the bough over his floor read as a step up');
-  assert.ok(lip.some((s) => /in a dip 208 px deep/.test(s.what)), `stuck at the dip's lip (${JSON.stringify(lip.map((s) => s.what))})`);
+test("every ledge over him read as a step up (noLevelRead, the plant): at the first child Normal dip, by its shape, where the plant decides it, the child reads a double and stands at its lip; unplanted a single and no stand (RED; R-165.637: was roll 2 by x 458, roll 19 before)", () => onDarkToy(async () => {
+  const found = await lipShape();
+  assert.ok(found, 'a dip on the toy, child Normal rolls 1-40, where the planted child reads a double and stands, and the unplanted reads a single and does not');
+  assert.equal(found.planted, 'double', `the bough over his floor read as a step up (roll ${found.roll}, x ${found.at.x}, y ${found.at.y})`);
+  assert.ok(found.stand.some((w) => /in a dip \d+ px deep/.test(w)), `stuck at the dip's lip (${JSON.stringify(found.stand)})`);
+  assert.equal(found.plain, 'single', 'unplanted, the way on runs level across the dip: no step up');
+  assert.deepEqual(found.plainStand, [], 'unplanted, no stuck line at that dip');
 }));
 
 /** the SHAPE of roll 19's dip, hand-built (ENG-DARK box 22, the lead's ruling: a toy each way, N 19's row and the shape alone). On the
