@@ -8,9 +8,9 @@ EXACT NEXT STEP (at the box line; test files and probes only, nothing in src/ ou
      # fail 1', error 'no climb back up and fall again (["the way on is 480 px up","fell back down from here 8 times"])'
      (logs/darkBots-18-GREEN-PLANTED.txt).
    - tsc: no errors (empty output).
-2. NOT DONE: darkBots.test.ts WHOLE on this test file (started on fb3663e2c, the same test file as 92a1064e6; PID 2154, started
-   11:46 AM ET; logs/darkBots-whole-fb3663e2c.txt). NO count is claimed. Expected: 39 tests; 38 pass, 1 red (#22, :578) until #22 is
-   re-pinned. Read the log's '# tests / # pass / # fail' when it ends; kill by PID only.
+2. DONE: darkBots.test.ts WHOLE on this test file (run on fb3663e2c, the same test file as 92a1064e6 and this head; PID 2154, ended
+   11:57 AM ET): '# tests 39 # pass 38 # fail 1' (logs/darkBots-whole-fb3663e2c.txt; 39 expected). The one red is #22 ('not ok 22',
+   the walled catch, step 3), the known one; #18's pair passes in the whole file.
 3. NOT DONE: #22 (darkBots.test.ts:578, GREEN 'the way down off a walled catch goes off its OPEN end'). TRACED: a PIN THE MERGE MOVED,
    not a defect. Alone on this head: '# tests 1 # pass 0 # fail 1' (logs/darkBots-22-alone.txt). Roll 22 Normal no longer lays the
    walled catch (logs/n22-pieces-head.txt, probe/n22.mts): vine 17 at x 833 now runs 8311-8484 (was to 8384), onto #124 (741-921,
@@ -51,7 +51,7 @@ t-eng-line31-d = origin/t-eng-line31-c 1055e6138 (rebased on the lead's NOT A ST
 ## Gates run
 - tsc: no errors.
 - darkBots #18 pair alone: 2/2; plant on the GREEN bites (above). #22 alone: 0/1 (traced, step 3).
-- NOT RUN (box; test file only): the whole file (running, step 2), the suite shards, tierBots, paintcheck, drawcheck, clipcheck.
+- darkBots whole: 39 tests, 38 pass, 1 fail (#22). NOT RUN (box; test file only): the suite shards, tierBots, paintcheck, drawcheck, clipcheck.
 
 ## Polish check
 No screen changed: one test file (darkBots.test.ts) and this folder. No stills; nothing draws differently.
