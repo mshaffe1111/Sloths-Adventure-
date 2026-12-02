@@ -133,7 +133,10 @@ Every gate in the table, in order. Run the full unit suite in the background (it
 ## D168 sets miss tests that read source as TEXT (11-28, LANDER-609 and ENG-THORN-d)
 A D168 set sized by imports misses the tests that read engine source as text: hurtFloor.test.ts (the general-by-data grep: no engine line
 names what a floor IS; a doc comment saying 'thorn' turns it red) and others. Every engine landing adds them to its D168 set:
-`git grep -l -E "readFileSync[(][^)]*(gen2|engine[.]ts|verdicts|pipeline|tower[.]ts|floor)" -- 'src/**/*.test.ts'` plus hurtFloor.test.ts
+`git grep -l -E "readFileSync[(][^)]*(gen2|engine[.]ts|verdicts|pipeline|tower[.]ts|floor)" -- 'src/**/*.test.ts'` plus
+src/game/gen2/hurtFloor.test.ts (THAT path: 16 tests on c8a6ee28d; 12-02 ENG-CAM31-a named src/game/hurtFloor.test.ts, a path in no tree, and
+reported 208/208 without it; ENG-CAM31-b ran the real set: 224/224). Every test list is guarded before it runs:
+`for f in $LIST; do git cat-file -e HEAD:$f || echo MISSING $f; done` prints nothing, and the expected count is written with the list
 (11-28 list: hurtFloor, verdicts, judgedTable, seedListChunk, pieceHook, chasePiece, bossTells, bounceAura, movesJournal, w5QA5,
 weatherDrift). Twice on 11-28 a comment broke hurtFloor.test (ENG-THORN-d box 4; R-165.609's fix at verdicts.ts:135).
 THIRD TIME (12-02, ENG-LINE31-n's chain, caught at ENG-LAND31-a): a doc comment in pipeline.ts saying 'into the thorns' turned
