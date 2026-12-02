@@ -1,6 +1,10 @@
 # ENG-HEAD31-a: R-165.677, wood laid under wood with less than his body of head room
 
-EXACT NEXT STEP (__STAMP__): __NEXT__
+EXACT NEXT STEP (Wed 12/2 5:26 PM ET): the lead reviews t-eng-head31 (fix 9fd4a515c + doc
+comment) for the daily batch; once it lands on the World 3 line, the KIT lane rebuilds 3-1's list ONCE on it (3 listed rolls drop: Normal 226,
+Easy 181 and 209, refused by name; 6 move and need the list's finish probe: Normal 4, 14, 112, 142, 151, 220) and re-runs w3.test.ts:193
+'head room on the way down' (expected 0 of the rebuilt list). Not done here: the built-page stills of seed 4 Normal (Polish check), the full
+unit suite. R-165.673 (the UP flow's guarantee) stays open.
 
 Base: t-eng-w3 c8a6ee28d. Branch: t-eng-head31. Trial merge (scratch only, never pushed): t-kit-w3a a7ebe1e76 onto c8a6ee28d is a FAST-FORWARD
 (t-kit-w3a holds c8a6ee28d; tower.ts is identical on both), so the trial tree is a7ebe1e76 plus this branch's tower.ts.
@@ -51,7 +55,9 @@ No stage data touched (D70): every tower stage in every world goes through the s
 - Named tests alone (named-tests.txt): each alone on the fix, EXIT 0: towerBedEnds 13/13 (13 test() in the file), towerBeds 2/2 (2),
   towerMend 14/14 (12 test() + a 3-case loop at :148), w3Thorns 7/7 (7), tower 60/60 (60), graph 14/14 (14). The full unit suite was NOT run in
   this box (the member rule: tsc + these + the text-readers + the lock); tsc --noEmit clean.
-- THE LOCK (`lockall.ts --layouts 16 --out`, c8a6ee28d vs the fix, cmp): __LOCK__
+- THE LOCK (`lockall.ts --layouts 16 --out`, c8a6ee28d vs the fix, cmp): **cmp IDENTICAL**: LOCK counts: 3264 builds of 102 stages; 0 builds
+  moved in 0 stages (lock-cmp.txt, EXIT 0; both JSONs pushed: lock-base-c8a6ee28d.json, lock-fix-9fd4a515c.json). No shipped stage moves
+  (none lays a hurt bed in a tower, so none reaches the bed mend); 3-1 on the engine line is the draft row, whose built rolls do not move either.
 
 ## Polish check
 NOT DONE in this box, named plainly: a still of seed 4 Normal's spot from a BUILT page of the trial merge needs two vite builds and a
