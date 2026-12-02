@@ -1,0 +1,10 @@
+files 20 tree 74614f341
+src/game/camRepick.test.ts tests=8 pass=8 fail=0 EXIT 0
+src/game/cameraBounce.test.ts tests=2 pass=2 fail=0 EXIT 0
+src/game/cameraFollow.test.ts tests=14 pass=14 fail=0 EXIT 0
+src/game/cameraLead.test.ts tests=8 pass=8 fail=0 EXIT 0
+src/game/cameraReach.test.ts tests=4 pass=4 fail=0 EXIT 0
+src/game/cameraTurn.test.ts tests=3 pass=3 fail=0 EXIT 0
+src/game/chaseCamera.test.ts tests=4 pass=4 fail=0 EXIT 0
+src/game/gen2/worlds/w1Swing.test.ts tests=7 pass=7 fail=0 EXIT 0
+src/game/meecaCamera.test.ts tests=4 pass=4 fail=0 EXIT 0

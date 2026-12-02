@@ -612,7 +612,8 @@ export function showBoth(tx: number, ty: number, px: number, py: number, land: B
  */
 export const HERO_KEEP = 44;
 /**
- * R-165.669: how far past a tower's wall line the view may show (px of world). In a tower (a climb or a way down) he is held inside the
+ * R-165.669: how far past a tower's wall line the view may show (px of world). In a tower (a stage laid as one: its climb or way down,
+ * gen2 tower; a hand-built climb is not one) he is held inside the
  * mode's side walls (stageModes.ts bounds: 20 px in from the level's sides), and the way-down trunk at a wall stands 44 px in (the rolls'
  * turns at a wall); clamped to the level's own sides, the view put him half off the screen at a wall (the lead's 3-1 preview, KIT-W3a-ak
  * sideways). 64 past the wall line: his drawn standing pose (about 36 each side of his middle, the stills) and the trunk's top (about 36

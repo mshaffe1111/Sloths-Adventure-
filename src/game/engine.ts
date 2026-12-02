@@ -6979,9 +6979,10 @@ export class GameEngine {
       if (!fb && Math.abs(this.camera.y - this.camera.targetY) < 1) this.camFocused = false;
     }
 
-    // Clamp camera within stage bounds (in a tower, a climb or a way down, to WALL_SEE past its wall lines: he and the trunk at a wall
-    // stay whole in the view, R-165.669 cameraFollow.ts camXRange; a run keeps the level's own sides)
-    const [camLo, camHi] = camXRange(this.currentStage.config.levelWidth, vw, this.mode.lead().dy ? this.walls : null);
+    // Clamp camera within stage bounds (on a stage laid as a tower, its climb or way down: to WALL_SEE past its wall lines, so he and the
+    // trunk at a wall stay whole in the view, R-165.669 cameraFollow.ts camXRange; any other stage keeps the level's own sides)
+    const towerWalls = (this.currentStage as { gen2?: { tower?: unknown } }).gen2?.tower ? this.walls : null;
+    const [camLo, camHi] = camXRange(this.currentStage.config.levelWidth, vw, towerWalls);
     this.camera.x = Math.max(camLo, Math.min(camHi, this.camera.x));
     const maxY = this.currentStage.config.levelHeight - vh;
     // a normal stage never shows past its top; a boss arena in a tall window may (the sky simply continues), and so may a puzzle room

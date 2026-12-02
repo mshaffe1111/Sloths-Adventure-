@@ -53,6 +53,7 @@ for (const side of [-1, 1] as const) {
     for (const [w, h] of PHONES) {
       const { r, e } = tower(w, h);
       assert.equal(e.currentStage.config.travel, 'up', 'the toy plays a tower (1-4 climbs)');
+      assert.ok(e.currentStage.gen2?.tower, 'the toy stage is laid as a tower (gen2.tower): the camera opens to its walls only there');
       assert.deepEqual(e.walls, { minX: 20, maxX: W - 20 }, 'the tower walls are [20, width - 20]');
       r.stand(side < 0 ? 320 : W - 320, FLOOR);
       for (let i = 0; i < 30; i++) r.frame({});
