@@ -24,3 +24,8 @@ EXIT(src/game/gen2/worlds/w3Thorns.test.ts)
 # fail 0
 EXIT(src/game/gen2/tower.test.ts)
 == src/game/gen2/graph.test.ts
+# tests 14
+# pass 14
+# fail 0
+EXIT(src/game/gen2/graph.test.ts)
+EXIT 0

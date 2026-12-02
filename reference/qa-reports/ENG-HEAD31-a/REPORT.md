@@ -24,7 +24,11 @@ One instrumented line in mendBedEnds (records each slide or trim it takes), the 
   a cap on its own shelf, crumbling wood).
 - RED on c8a6ee28d by behaviour (the helper added, the rule absent): `red-base-planted.txt`: # tests 13, pass 11, fail 2 (the PLANTED and
   the wood-under case), EXIT 1. GREEN on the fix: 13/13.
-- An ENGINE-tree roll by property: __SCAN__
+- An ENGINE-tree roll by property: NONE. SCAN counts: 0 of 120 built rolls breach (0 refused), seeds 1-30, 3-1's draft row and
+  the thorn toy kit (towerBeds.test.ts (2)'s), both settings (scan-engine-tree.txt, EXIT 0). So, as the brief allows: the planted case is the
+  committed test, and the trial-merged seed 4 Normal is a logged PROOF RUN, not a committed test of the kit: on a7ebe1e76 its catch slid
+  717 -> 589 under the branch 17 px over it (trace-mends-base.txt); with the fix the slide is refused and the trim 717 -> 725 is taken
+  (rolls-fix-trialmerge.txt: no HIT line for seed 4; trace-mends-fix.txt: the trim).
 
 ## (3) THE FIX (tower.ts mendBedEnds + headRoomClashes)
 A slide or trim is refused when it ADDS wood across wood (more than HEAD_ACROSS = 30 px) with less than HEAD (24 + his 48 + 12 = 84) between
@@ -44,11 +48,20 @@ No stage data touched (D70): every tower stage in every world goes through the s
   rebuild (ONCE, after this lands) drops those 3 and re-runs its finish probe on the 6 moved rolls: this box did not fly them.**
 - D168 text-readers (hurtFloor.test.ts first, 15 files by gates.md's grep): # tests 221, pass 221, fail 0, EXIT 0 (textreaders.txt);
   hurtFloor alone again after the last doc-comment edit: 16/16.
-- Named tests alone (named-tests.txt): __NAMED__
+- Named tests alone (named-tests.txt): each alone on the fix, EXIT 0: towerBedEnds 13/13 (13 test() in the file), towerBeds 2/2 (2),
+  towerMend 14/14 (12 test() + a 3-case loop at :148), w3Thorns 7/7 (7), tower 60/60 (60), graph 14/14 (14). The full unit suite was NOT run in
+  this box (the member rule: tsc + these + the text-readers + the lock); tsc --noEmit clean.
 - THE LOCK (`lockall.ts --layouts 16 --out`, c8a6ee28d vs the fix, cmp): __LOCK__
 
 ## Polish check
-__POLISH__
+NOT DONE in this box, named plainly: a still of seed 4 Normal's spot from a BUILT page of the trial merge needs two vite builds and a
+harness that loads 3-1's listed roll 1 on Normal and frames x 589-897, y 2390-2407 (shoot.mjs and clip.mjs use the dev page's hooks, which
+the built page lacks), with all 4 CPUs busy on the locks, the 200 rolls and the scan. What the fix does to the look, from the geometry
+(rolls-fix-trialmerge.txt, trace on the fix): on seed 4 Normal the catch under the section's branch is no longer 589-897 (a slab 17 px under
+the branch, 85 px of it overlapped) but 725-897, TRIMMED 8 px and clear of the branch by 43 px across, so the branch at 597-682 @2390 stands
+alone with open air under it; on seeds 14/112/142/151/220 Normal the right end is trimmed back (14: 752-858) instead of slid 44 px under the
+next storey. Three rolls are refused and leave the list. This is the lead's check before Matt plays 3-1: the kit's rebuilt list, stills of
+seed 4 Normal upright and sideways from its built page.
 
 ## Learned
 - A remedy run AFTER a lay must carry every bar the lay keeps, not only the one it was written for: mendBedEnds checked the bed and the
