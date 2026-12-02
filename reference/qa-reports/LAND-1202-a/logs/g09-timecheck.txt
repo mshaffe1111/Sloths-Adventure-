@@ -1,0 +1,6 @@
+# cmd: node tools/timecheck.mjs
+# tree: 04cd81e86629 (code = batch e93f25a1a; later commits add only reference/qa-reports/LAND-1202-a)
+# start: 5:37:54 PM ET Wed 12-02
+time-stamp check: couldn't run (a shallow clone: blame needs the full history (git fetch --unshallow; CI checks out with fetch-depth 0)): FAIL
+# end: 5:37:54 PM ET (0 s)
+EXIT 2
