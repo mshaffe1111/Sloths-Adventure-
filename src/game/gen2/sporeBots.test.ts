@@ -17,6 +17,7 @@
  */
 import '../headlessDom.ts';
 import { rollByNumber } from '../../../tools/engine/byNumber.ts';
+import { onDarkToy } from './darkHarness.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { clockLitAt, SPORE, sporeRecipes, type Zone } from '../zones.ts';
@@ -29,6 +30,9 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 const DRAFT = '3-1', SEED = 1, RIM = { x: 846, y: 927, dir: -1 } as const;
 // (3-1 is LISTED: this process builds it ROLL BY NUMBER, as its draft was built: tools/engine/byNumber.ts, KIT-W3a-al)
 rollByNumber(DRAFT);
+// (KIT-W3a-ao: every test plays on the dark's TOY row (darkHarness.ts onDarkToy), the harness's standing rule (11-28: a dark test that pins
+//  a roll, an x or a y plays on the toy). On the kit 3-1's draft rolls its own string (kitLib31) and roll 1 has no rim at (846, 927): 0 of 7
+//  on 3c2afb81e. The toy is the landed line c8a6ee28d's draft, roll for roll (darkHarness.test's 12). Every assertion unchanged)
 type Light = NonNullable<Zone['lights']>[number];
 
 /** the row's rim, and its landing's glowworm turned into the shelf's puff (the brick's builders; offset 0: dark until 3.2 s) */
@@ -68,7 +72,7 @@ async function run(lightOff: boolean, cap: number, roll = 0) {
   return { p: p!, crossings, landT, end, landAt };
 }
 
-test("the puff's light: put at the rim with the puff dark, the bot stands until it has been lit 1 s, drops, and lands in light (GREEN)", async () => {
+test("the puff's light: put at the rim with the puff dark, the bot stands until it has been lit 1 s, drops, and lands in light (GREEN)", () => onDarkToy(async () => {
   const r = await run(false, 14);
   assert.ok(r.crossings.length >= 1, 'he went over the rim onto the puff shelf');
   const c = r.crossings[0];
@@ -77,23 +81,23 @@ test("the puff's light: put at the rim with the puff dark, the bot stands until 
   assert.deepEqual(litAhead(r.crossings, 'normal'), []);
   assert.ok(Math.abs(r.landAt.y - r.p.rim.onto.y) <= 4, `he came down on the puff shelf (${r.landAt.x}, ${r.landAt.y}; the shelf ${Math.round(r.p.rim.onto.x)}-${Math.round(r.p.rim.onto.x + r.p.rim.onto.width)} at ${Math.round(r.p.rim.onto.y)})`);
   assert.ok(r.landT !== undefined && clockLitAt(r.p.light.clock!, r.landT) !== undefined, `he landed in light (${r.landT?.toFixed(2)} s, went ${r.crossings[0].t.toFixed(2)})`);
-});
+}));
 
-test("put at the rim as the puff's window is closing (lit 2.8 s, 0.4 s left: less than the way down): he does not drop into it; he waits for the next window and lands in light (GREEN)", async () => {
+test("put at the rim as the puff's window is closing (lit 2.8 s, 0.4 s left: less than the way down): he does not drop into it; he waits for the next window and lands in light (GREEN)", () => onDarkToy(async () => {
   // (the beat's offset 5.5 s: the window closes at 0.9 s and opens again at 4.1 s)
   const r = await run(false, 14, 5.5 / 6.4);
   assert.ok(r.crossings.length >= 1, 'he went over the rim onto the puff shelf');
   assert.ok(r.crossings[0].t > 4.1 + 1, `he waited for the next window (opens 4.1 s); went at ${r.crossings[0].t.toFixed(2)} s`);
   assert.ok(r.landT !== undefined && clockLitAt(r.p.light.clock!, r.landT) !== undefined, `he landed in light (${r.landT?.toFixed(2)} s)`);
-});
+}));
 
-test("PLANT the puff's light off: the bot waits at the rim forever (RED), and darkGaps names the rim (RED)", async () => {
+test("PLANT the puff's light off: the bot waits at the rim forever (RED), and darkGaps names the rim (RED)", () => onDarkToy(async () => {
   const r = await run(true, 14);
   assert.equal(r.crossings.length, 0, 'never over the rim');
   assert.ok(Math.abs(r.end.y - r.p.rim.y) <= 4 && Math.abs(r.end.x - r.p.rim.x) <= 90, `still standing at the rim at 14 s (${Math.round(r.end.x)}, ${Math.round(r.end.y)})`);
-});
+}));
 
-test("the laid row's verdicts: darkGaps keeps the puff's 3.2 s window; the light off, it names the rim; no warn, levelCheck refuses the puff (RED)", async () => {
+test("the laid row's verdicts: darkGaps keeps the puff's 3.2 s window; the light off, it names the rim; no warn, levelCheck refuses the puff (RED)", () => onDarkToy(async () => {
   const { generateAllLevels } = await import('../worldsData.ts');
   const { generateStage, setLayoutVariant } = await import('../stageGenerator.ts');
   const build = () => { setLayoutVariant(SEED); try { return generateStage({ ...generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, unlocked: true }, 'normal'); } finally { setLayoutVariant(null); } };
@@ -108,9 +112,9 @@ test("the laid row's verdicts: darkGaps keeps the puff's 3.2 s window; the light
   const nowarn = build();
   const q = plantPuff(nowarn, { warn: 0 });
   assert.ok(validateStage(nowarn).errors.some((e) => e.startsWith(`spore zone at x=${Math.round(q.puff.x0)}`) && e.includes('warning of 0s is too short')), 'no warn: refused');
-});
+}));
 
-test("the bot's wait for a clocked light REMOVED (noGlowWait, rule 21's plant): put at the rim with the puff dark, he drops on the dark (RED)", async () => {
+test("the bot's wait for a clocked light REMOVED (noGlowWait, rule 21's plant): put at the rim with the puff dark, he drops on the dark (RED)", () => onDarkToy(async () => {
   const { firstTimer, FT_ADULT } = await import('../../../tools/inspect/firsttimer.ts');
   let p: ReturnType<typeof plantPuff> | undefined, put = false, crossings: RimCrossing[] = [];
   firstTimer(DRAFT, SEED, { ...FT_ADULT, setting: 'normal', noGlowWait: true }, { cap: 8, onFrame(sim, b) {
@@ -120,9 +124,9 @@ test("the bot's wait for a clocked light REMOVED (noGlowWait, rule 21's plant): 
   } });
   assert.ok(crossings.length >= 1, 'he went over the rim');
   assert.equal(litAhead(crossings, 'normal').length, 1, "'lit 1 s ahead' names the drop");
-});
+}));
 
-test("flown (3-1.md 'A drop on a puff's light'): from a stand 30 px from the rim, a press that sees the landing lit lands in light 38-42% of the cycle", async () => {
+test("flown (3-1.md 'A drop on a puff's light'): from a stand 30 px from the rim, a press that sees the landing lit lands in light 38-42% of the cycle", () => onDarkToy(async () => {
   const { RealPlay } = await import('../realPlay.ts');
   const sim = new RealPlay(DRAFT, SEED);
   const { rim, light } = plantPuff(sim.stage);
@@ -152,9 +156,9 @@ test("flown (3-1.md 'A drop on a puff's light'): from a stand 30 px from the rim
   const air = travel.reduce((a, b) => a + b, 0) / N;
   console.log(`flown: ${good}/${N} presses land in light (${(share * 100).toFixed(1)}% of the cycle), press to touchdown ${air.toFixed(2)} s, worst wait ${worst.toFixed(2)} s`);
   assert.ok(share >= 0.38 && share <= 0.43, `lands in light ${(share * 100).toFixed(1)}% of the cycle`);
-});
+}));
 
-test("the brick lays it: the recipe is zones.ts's data (SPORE, 3-1's beat), and the glowworms' dark the brick lays over a puff shelf hangs the puff's clocked light over that landing, no glowworm", async () => {
+test("the brick lays it: the recipe is zones.ts's data (SPORE, 3-1's beat), and the glowworms' dark the brick lays over a puff shelf hangs the puff's clocked light over that landing, no glowworm", () => onDarkToy(async () => {
   assert.deepEqual([SPORE.period, SPORE.warn, SPORE.active], [6.4, 1.0, 2.2]);
   const r1 = sporeRecipes(1)[0];
   assert.deepEqual([r1.period, r1.warn, r1.active], [SPORE.period, SPORE.warn, SPORE.active], "the old generator's 3-1 recipe IS SPORE");
@@ -178,4 +182,4 @@ test("the brick lays it: the recipe is zones.ts's data (SPORE, 3-1's beat), and 
   assert.ok(lit.light.id === undefined && !lit.light.sleep, 'no glowworm: no id, never asleep');
   assert.equal(dark.lights!.filter((l) => Math.abs(l.x - rim.land.x) < 70 && Math.abs(l.y - (rim.land.y - DARK_ZONE.lightUp)) < 70 && !l.clock).length, 0, 'no glowworm over the shelf');
   assert.deepEqual(darkGaps({ platforms: st.platforms, zones: [dark] }).filter((m) => m.includes(`x ${RIM.x}, y ${RIM.y}`)), []);
-});
+}));
