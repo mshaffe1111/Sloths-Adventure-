@@ -594,7 +594,8 @@ export function bedEndMisses(platforms: readonly Platform[], cs: readonly Catch[
  * first miss's line, or undefined), and a candidate, slide or trim, is taken only when the trial lay passes it: a remedy never trades
  * one fault for another. A remedy must keep the catch MEND.trim wide, every piece merged
  * into it wholly inside, off other wood at its height and out of every keep-out box, and leave neither end over a bed. If no end can, the
- * roll is refused BY NAME (TowerRefusal), never dropped silently. 3-1 seed 1 Normal (kit lane): catch 91 606-709 @2544, fall line 582, 1 px
+ * roll is refused BY NAME (TowerRefusal), never dropped silently. HEAD ROOM, either flow (R-165.677): no remedy lays wood across wood with
+ * less than his body between them (headRoomClashes); the UP flow's guarantee (R-165.673) is still the flow's own, open: this bar is the mend's. 3-1 seed 1 Normal (kit lane): catch 91 606-709 @2544, fall line 582, 1 px
  * past bank 17 (359-581 @2668) into the bed 581-677 @2832. A lay with no such end is returned unchanged (the same objects)
  */
 export function mendBedEnds(platforms: readonly Platform[], cs: readonly Catch[], gaps: ReadonlyArray<{ x0: number; x1: number; y: number }>, width: number,

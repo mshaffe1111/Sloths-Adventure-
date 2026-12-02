@@ -4,3 +4,13 @@
 # fail 0
 EXIT(src/game/gen2/towerBedEnds.test.ts)
 == src/game/gen2/towerBeds.test.ts
+# tests 2
+# pass 2
+# fail 0
+EXIT(src/game/gen2/towerBeds.test.ts)
+== src/game/gen2/towerMend.test.ts
+# tests 14
+# pass 14
+# fail 0
+EXIT(src/game/gen2/towerMend.test.ts)
+== src/game/gen2/worlds/w3Thorns.test.ts
