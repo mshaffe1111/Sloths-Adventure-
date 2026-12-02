@@ -8,7 +8,7 @@ import '../headlessDom.ts';
 import type { Platform, Vine } from '../types.ts';
 import { withSetting } from '../settingDials.ts';
 import { clearClimbs } from './pipeline.ts';
-import { stopVines, towerCatches, towerFalls, towerHandOns, towerLids, TowerRefusal, towerVineCuts, UNMENDABLE } from './tower.ts';
+import { openEnds, stopVines, towerCatches, towerFalls, towerHandOns, towerLids, TowerRefusal, towerVineCuts, UNMENDABLE } from './tower.ts';
 
 /** a toy tower: pieces [id, x, y, width, height, type (0 solid), storey, sealed], vines [id, x, topY, bottomY, type], turns [vine id,
  *  from, to], the sections' gaps [x0, x1, y] and kept-out boxes [x0, x1, y0, y1]; `roll` names the setting (n normal, e easy) */
@@ -102,10 +102,31 @@ test("going down, the mend keeps the down tower's invariant: a turn's catch that
   assert.deepEqual(alone(out, TOYS['pass-n7'].P).filter((c) => c.w < 60), [], 'every catch that stands alone keeps a footing (a run-on joins wood)');
 });
 
+// (ENG-LINE31-h, runon-n2's root: going down, rule 2 never lays a BRIDGE whose own far end is blind and that the lay cannot close.
+// Serving the storey 792-877 @1235's left end (fall line x 768), the bough 904-1084 @1331 was run on to the left to 678, where a step
+// off the bridge's own end comes down past 675-998 @1581, 320 px onto 547-675 @1651; every far end from 588 to 708 is as blind (a run
+// off 708 lands there too). The real engine steps him off at 678 (realPlay: under the 24 px run-on 549-677 @1300 he leaves the bridge at
+// x 654 and falls; reference/qa-reports/ENG-LINE31-h probe/walkleft.mts), so the end is open, not walled. 0cf2f2622's mend moved it to
+// 708; under main's running walk-off judge that remedy takes no miss off and the roll was refused. Planted: RED on 7f7788dec
+// (TowerRefusal 'a blind drop off the piece at x 678-904, y 1331: 320 px'); GREEN with rule 2 skipping the blind bridge)
+test("going down, rule 2 lays no bridge whose own far end is blind beyond the lay's reach: runon-n2's storey end (fall line 768) is caught by wood whose ends land, ENG-LINE31-h", () => {
+  const t = TOYS['runon-n2'];
+  const { out, errs } = lay(t);
+  assert.deepEqual(errs, [], 'the lay holds the invariant');
+  const all = [...t.P.map((r) => ({ id: r[0], x: r[1], y: r[2], width: r[3], height: r[4], type: 'solid' }) as Platform), ...out.map((c, k) => ({ id: 90000 + k, x: c.x, y: c.y, width: c.w, height: 24, type: 'solid' }) as Platform)];
+  const off904 = all.filter((q) => q.id >= 90000 && q.y === 1331 && q.x < 904 && q.x + q.width >= 904 && q.x <= 768 - 60);
+  assert.deepEqual(off904.filter((q) => withSetting('normal', () => openEnds(all, t.floorY, 300, t.W)).some((o) => o.p === q)), [], `no bridge off 904-1084 leaves a blind end: ${JSON.stringify(off904)}`);
+  assert.ok(out.some((c) => c.x <= 768 && c.x + c.w >= 768 && c.y > 1235 && c.y - 1235 <= 300), `the storey's left end is caught under its fall line, in view: ${JSON.stringify(out)}`);
+});
+
+// (ENG-LINE31-f, the lead's ruling (a) 12-02: re-pinned to the merged line's FIRST lay. Main's running walk-off (ENG-26g) has pass 1 lay
+// its three run catches itself ([45,1344,121], [1100,1525,156], [0,1344,45]); that lay has 0 misses and is returned as laid (FIRST ==
+// OUT, a local hook in reference/qa-reports/ENG-LINE31-f, probe/refitprobe.mts). PLANT: a scratch mend that adds one catch to a lay
+// with no miss turns this RED; the real mend green (logs/towerMend-PLANT-*))
 test("going down, a lay with no miss of the invariant is never touched by the mend: the toy's lay as laid before it, piece for piece, ENG-CATCH-d", () => {
   const { out, errs } = lay(TOYS.clean);
   assert.deepEqual(errs, []);
-  assert.deepEqual(out.map((c) => [c.x, c.y, c.w, c.level]), [[166, 1344, 180, 19], [874, 1230, 180, 19], [346, 1344, 233, 19], [581, 1300, 180, 19], [739, 1525, 361, 20], [500, 1658, 353, 20], [52, 1631, 180, 19], [853, 1658, 361, 20]]);
+  assert.deepEqual(out.map((c) => [c.x, c.y, c.w, c.level]), [[166, 1344, 180, 19], [874, 1230, 180, 19], [346, 1344, 233, 19], [581, 1300, 180, 19], [739, 1525, 361, 20], [500, 1658, 353, 20], [45, 1344, 121, 19], [52, 1631, 180, 19], [1100, 1525, 156, 20], [853, 1658, 361, 20], [0, 1344, 45, 19]]);
 });
 
 test("THE GUARANTEE: a down tower never returns a lay with a miss; a miss its mend cannot mend refuses the roll by name, ENG-CATCH-e", () => {

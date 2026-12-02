@@ -1,0 +1,64 @@
+// ENG-LINE31-j (R-165.670, the lead's ruling (ii), 12-02): a down tower's thorn hollow. 3-1 seed 1 Normal (the thorn toy, w3Thorns.test.ts:57)
+// laid its bed 760-846 @1275 under lips 846-1099 @927 and 537-760 @1121: the higher lip's end dropped 348 px into it, past TOWER.see (300),
+// so towerCatches owed that end a catch, and rule 2's bridge off the far lip (catch 71, 760-912 @1121) ran across the whole hollow: the
+// bed the design lays as the hazard was roofed, and its drop read 'floor 1121' (dropsOf), never the heart it is.
+//   (1) no catch rule lays wood in a hurt bed's column (the bed's x, from its gap's higher lip down to the bed: towerCatches' keepOut);
+//   (2) a down tower lays the bed within TOWER.see of its HIGHER lip, so the fall into thorns is always in view (D46: no blind fall).
+//   npx tsx --test src/game/gen2/towerBeds.test.ts
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import '../headlessDom.ts';
+import type { Platform } from '../types.ts';
+import { TOWER, towerCatches, TowerRefusal } from './tower.ts';
+
+const br = (id: number, x0: number, x1: number, y: number, pit?: 'hurt'): Platform => ({ id, x: x0, y, width: x1 - x0, height: 24, type: 'solid', style: 'branch', ...(pit ? { pit } : {}) }) as Platform;
+const roofs = (cs: ReadonlyArray<{ x: number; y: number; w: number }>, bed: Platform, top: number) =>
+  cs.filter((c) => c.x < bed.x + bed.width && c.x + c.w > bed.x && c.y >= top && c.y < bed.y).map((c) => `${Math.round(c.x)}-${Math.round(c.x + c.w)} @${Math.round(c.y)}`);
+
+test('(1) no catch roofs a hurt bed: its column, from the gap\'s higher lip down to the bed, is kept out of every catch rule', () => {
+  // (3-1 seed 1's hollow, as built: the higher lip, the far lip, the bed and its bare shelves, a branch below; the gap over the bed at the
+  // higher lip's y. PLANTED RED on 1e7c13fae: bed @1275 (348 px under the higher lip) was laid a catch 760-912 @1121 across its column)
+  const lay = (bedY: number) => {
+    const bed = br(6, 760, 846, bedY, 'hurt');
+    const P = [br(3, 846, 1099, 927), br(4, 537, 760, 1121), br(5, 326, 528, 1305), bed, br(7, 720, 760, bedY), br(8, 846, 886, bedY)];
+    return { bed, cs: () => towerCatches('down', P, [], 1871, 1280, [{ x0: 760, x1: 846, y: 927 }]) };
+  };
+  // (a bed out of view of its higher lip: the end's only catch would roof the thorns, so none is laid, and the guarantee refuses the roll
+  // by name (the seed search rolls again); it never returns a lay that hides the hazard)
+  const far = lay(1275);
+  assert.throws(far.cs, (e: unknown) => e instanceof TowerRefusal && /a blind drop off the piece at x 846-1099, y 927: 348 px/.test(String(e)), 'a bed 348 px down was roofed, or refused for another miss');
+  // (a bed in view of it (within TOWER.see): the lay holds, and nothing roofs it)
+  const near = lay(927 + TOWER.see);
+  assert.deepEqual(roofs(near.cs(), near.bed, 927), [], 'a bed in view: catches roof the thorns');
+});
+
+test('(2) a down tower lays its thorn bed within TOWER.see of its HIGHER lip, under its lower lip (the fall into it is in view)', async () => {
+  const { readyDraft } = await import('../../../tools/engine/draft.ts');
+  const { generateAllLevels } = await import('../worldsData.ts');
+  const { buildGen2Stage } = await import('./pipeline.ts');
+  const { LISTED } = await import('./listed.ts');
+  const { W3_DOWN } = await import('./worlds/w3.ts');
+  readyDraft('3-1');
+  const cfg = { ...generateAllLevels().find((c) => c.id === '3-1' && !c.secret)!, unlocked: true };
+  const base = LISTED['3-1'].kit();
+  const drops = W3_DOWN.find((s) => s.pieces.some((p) => p.key === 'b' && p.place.kind === 'jump'))!;
+  const toy = { ...drops, id: 'w3-thorn-toy', maxPerStage: 1,
+    pieces: drops.pieces.map((p) => (p.key === 'b' && p.place.kind === 'jump' ? { ...p, place: { ...p.place, hurt: true, gapPx: [80, 89] as [number, number] } } : p)) };
+  const kit = { ...base, manifest: { ...base.manifest, sections: [...base.manifest.sections, toy] } };
+  // (PLANTED RED on 1e7c13fae: seed 1 Normal's bed 348 px under its higher lip; seeds 2 and 3 lay theirs 272 and 278 under: green either way)
+  let beds = 0;
+  for (const d of ['normal', 'easy'] as const) for (const seed of [1, 2, 3]) {
+    const st = buildGen2Stage({ config: cfg, kit, seed, difficulty: d });
+    for (const h of st.platforms.filter((p) => p.pit === 'hurt')) {
+      const lips = st.platforms.filter((q) => q !== h && q.type === 'solid' && q.y < h.y - 30 && (Math.abs(q.x + q.width - h.x) < 3 || Math.abs(q.x - (h.x + h.width)) < 3));
+      assert.equal(lips.length, 2, `${d} ${seed}: the bed at x ${h.x} has lips ${JSON.stringify(lips.map((q) => [q.x, q.width, q.y]))}`);
+      const hi = Math.min(...lips.map((q) => q.y)), lo = Math.max(...lips.map((q) => q.y));
+      beds++;
+      assert.ok(h.y - hi <= TOWER.see, `${d} ${seed}: the bed at x ${h.x}..${h.x + h.width} @${h.y} lies ${h.y - hi} px under its higher lip @${hi} (in view: within ${TOWER.see})`);
+      assert.ok(h.y > lo, `${d} ${seed}: the bed @${h.y} is not under its lower lip @${lo}`);
+      // (and nothing roofs it: (1) on the built stage)
+      assert.deepEqual(roofs(st.platforms.filter((q) => q !== h && q.type === 'solid').map((q) => ({ x: q.x, y: q.y, w: q.width })), h, hi + 1), [], `${d} ${seed}: wood roofs the bed`);
+    }
+  }
+  assert.ok(beds >= 6, `only ${beds} beds across the 6 toy rolls`);
+});

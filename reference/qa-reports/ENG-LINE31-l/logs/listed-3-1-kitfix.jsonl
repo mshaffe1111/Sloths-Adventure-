@@ -1,0 +1,82 @@
+{"seed":4,"d":"normal","hash":"83a0776b6f74","errors":0,"err":[],"failed":[]}
+{"seed":4,"d":"easy","hash":"02ef94f1c399","errors":0,"err":[],"failed":[]}
+{"seed":7,"d":"normal","hash":"5b20984cfb10","errors":0,"err":[],"failed":[]}
+{"seed":7,"d":"easy","hash":"12a51de95c67","errors":0,"err":[],"failed":[]}
+{"seed":8,"d":"normal","hash":"0d02d0d0999a","errors":0,"err":[],"failed":[]}
+{"seed":8,"d":"easy","hash":"c98aeedf0773","errors":0,"err":[],"failed":[]}
+{"seed":9,"d":"normal","hash":"07faffd40ec7","errors":0,"err":[],"failed":[]}
+{"seed":9,"d":"easy","hash":"356ae7f61a04","errors":0,"err":[],"failed":[]}
+{"seed":11,"d":"normal","hash":"cc8b12aaa947","errors":0,"err":[],"failed":[]}
+{"seed":11,"d":"easy","hash":"04b2d0adfa55","errors":0,"err":[],"failed":[]}
+{"seed":18,"d":"normal","hash":"dae485e26588","errors":0,"err":[],"failed":[]}
+{"seed":18,"d":"easy","hash":"d35e04c3feb0","errors":0,"err":[],"failed":[]}
+{"seed":26,"d":"normal","hash":"4d928f0e2289","errors":0,"err":[],"failed":[]}
+{"seed":26,"d":"easy","hash":"f95c31981552","errors":0,"err":[],"failed":[]}
+{"seed":27,"d":"normal","hash":"355d3493e9d9","errors":0,"err":[],"failed":[]}
+{"seed":27,"d":"easy","hash":"7af876f5a696","errors":0,"err":[],"failed":[]}
+{"seed":28,"d":"normal","hash":"849c3fcf6061","errors":0,"err":[],"failed":[]}
+{"seed":28,"d":"easy","hash":"c19c00b59f0b","errors":0,"err":[],"failed":[]}
+{"seed":30,"d":"normal","hash":"892f88991d55","errors":0,"err":[],"failed":[]}
+{"seed":30,"d":"easy","hash":"9844b0bf1fb3","errors":0,"err":[],"failed":[]}
+{"seed":31,"d":"normal","hash":"2b864dca265f","errors":1,"err":["\"on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 922-1102, y 2558: 481 px to its landing (in view: within 300)\""],"failed":[]}
+{"seed":31,"d":"easy","throws":"Error: gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 922-1102, y 2558: 481 px to its landing (in view: within 300)"}
+{"seed":32,"d":"normal","hash":"76a3cc06096c","errors":1,"err":["\"on Easy: tower: unmendable miss: catch end over a hurt bed: its mend leaves tower: a blind running walk-off off the piece at x 596-754, y 6169: 325 px to its landing (in view: within 300)\""],"failed":[]}
+{"seed":32,"d":"easy","throws":"Error: gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: catch end over a hurt bed: its mend leaves tower: a blind running walk-off off the piece at x 596-754, y 6169: 325 px to "}
+{"seed":33,"d":"normal","hash":"f4da63f73e5f","errors":0,"err":[],"failed":[]}
+{"seed":33,"d":"easy","hash":"b211f6fa51a9","errors":0,"err":[],"failed":[]}
+{"seed":36,"d":"normal","hash":"62898e833cbb","errors":0,"err":[],"failed":[]}
+{"seed":36,"d":"easy","hash":"be6aad89a4d5","errors":0,"err":[],"failed":[]}
+{"seed":43,"d":"normal","hash":"b3bb254b279b","errors":0,"err":[],"failed":[]}
+{"seed":43,"d":"easy","hash":"a2c6ee6b1885","errors":0,"err":[],"failed":[]}
+{"seed":45,"d":"normal","hash":"f2b3214f3f0c","errors":0,"err":[],"failed":[]}
+{"seed":45,"d":"easy","hash":"cfd07e200c70","errors":0,"err":[],"failed":[]}
+{"seed":46,"d":"normal","hash":"3440bdfeb3b8","errors":0,"err":[],"failed":[]}
+{"seed":46,"d":"easy","hash":"f0030c7777b1","errors":0,"err":[],"failed":[]}
+{"seed":47,"d":"normal","hash":"d94f6f888616","errors":0,"err":[],"failed":[]}
+{"seed":47,"d":"easy","hash":"49dd4acb6688","errors":0,"err":[],"failed":[]}
+{"seed":49,"d":"normal","hash":"e80889badc0b","errors":0,"err":[],"failed":[]}
+{"seed":49,"d":"easy","hash":"f43aba443e05","errors":0,"err":[],"failed":[]}
+{"seed":53,"d":"normal","hash":"438a90b9797f","errors":0,"err":[],"failed":[]}
+{"seed":53,"d":"easy","hash":"376f9810158b","errors":0,"err":[],"failed":[]}
+{"seed":55,"d":"normal","hash":"bf54a720fdb1","errors":0,"err":[],"failed":[]}
+{"seed":55,"d":"easy","hash":"fbc5b79e9b07","errors":0,"err":[],"failed":[]}
+{"seed":65,"d":"normal","hash":"d3d1dac4157a","errors":0,"err":[],"failed":[]}
+{"seed":65,"d":"easy","hash":"56f71d06edf6","errors":0,"err":[],"failed":[]}
+{"seed":66,"d":"normal","hash":"4112e391d5d2","errors":0,"err":[],"failed":[]}
+{"seed":66,"d":"easy","hash":"1990ed18ca4b","errors":0,"err":[],"failed":[]}
+{"seed":76,"d":"normal","hash":"fb5d23eb67c2","errors":0,"err":[],"failed":[]}
+{"seed":76,"d":"easy","hash":"6f631c54722b","errors":0,"err":[],"failed":[]}
+{"seed":78,"d":"normal","hash":"498c6dd5a6ff","errors":0,"err":[],"failed":[]}
+{"seed":78,"d":"easy","hash":"7b38424177b5","errors":0,"err":[],"failed":[]}
+{"seed":81,"d":"normal","hash":"143ad09d7487","errors":0,"err":[],"failed":[]}
+{"seed":81,"d":"easy","hash":"1522556b9a3a","errors":0,"err":[],"failed":[]}
+{"seed":84,"d":"normal","hash":"565a93fc5875","errors":0,"err":[],"failed":[]}
+{"seed":84,"d":"easy","hash":"8a381cd9c983","errors":0,"err":[],"failed":[]}
+{"seed":86,"d":"normal","hash":"148f9564e13c","errors":1,"err":["\"on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 895-1137, y 2690: 516 px to its landing (in view: within 300)\""],"failed":[]}
+{"seed":86,"d":"easy","throws":"Error: gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 895-1137, y 2690: 516 px to its landing (in view: within 300)"}
+{"seed":90,"d":"normal","hash":"ef8cfeb1c715","errors":0,"err":[],"failed":[]}
+{"seed":90,"d":"easy","hash":"592b3b9cbac5","errors":0,"err":[],"failed":[]}
+{"seed":91,"d":"normal","hash":"e1e6b162109e","errors":0,"err":[],"failed":[]}
+{"seed":91,"d":"easy","hash":"90cd2d020631","errors":0,"err":[],"failed":[]}
+{"seed":94,"d":"normal","hash":"82ce60def6e7","errors":0,"err":[],"failed":[]}
+{"seed":94,"d":"easy","hash":"6aed37f798f2","errors":0,"err":[],"failed":[]}
+{"seed":98,"d":"normal","hash":"3d288d643468","errors":0,"err":[],"failed":[]}
+{"seed":98,"d":"easy","hash":"20e1b8d56ffd","errors":0,"err":[],"failed":[]}
+{"seed":107,"d":"normal","hash":"cd7df29e5c2e","errors":1,"err":["\"on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 895-1137, y 2672: 514 px to its landing (in view: within 300)\""],"failed":[]}
+{"seed":107,"d":"easy","throws":"Error: gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 895-1137, y 2672: 514 px to its landing (in view: within 300)"}
+{"seed":108,"d":"normal","hash":"a149a10daaf6","errors":1,"err":["\"on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 894-1134, y 2781: 517 px to its landing (in view: within 300)\""],"failed":[]}
+{"seed":108,"d":"easy","throws":"Error: gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 894-1134, y 2781: 517 px to its landing (in view: within 300)"}
+{"seed":113,"d":"normal","hash":"37a45a10b01e","errors":0,"err":[],"failed":[]}
+{"seed":113,"d":"easy","hash":"522bb962e3d3","errors":0,"err":[],"failed":[]}
+{"seed":119,"d":"normal","throws":"Error: gen2 3-1 (normal): every roll refused: tower: unmendable miss: tower: a blind running walk-off off the piece at x 684-838, y 5716: 466 px to its landing (in view: within 300)"}
+{"seed":119,"d":"easy","throws":"Error: gen2 3-1 (normal): every roll refused: tower: unmendable miss: tower: a blind running walk-off off the piece at x 684-838, y 5716: 466 px to its landing (in view: within 300)"}
+{"seed":126,"d":"normal","hash":"167a541178c0","errors":0,"err":[],"failed":[]}
+{"seed":126,"d":"easy","hash":"f48560bd1080","errors":0,"err":[],"failed":[]}
+{"seed":132,"d":"normal","hash":"93003bb9e563","errors":0,"err":[],"failed":[]}
+{"seed":132,"d":"easy","hash":"23fdac66be83","errors":0,"err":[],"failed":[]}
+{"seed":134,"d":"normal","hash":"1152616da5eb","errors":0,"err":[],"failed":[]}
+{"seed":134,"d":"easy","hash":"2f0645afcb62","errors":0,"err":[],"failed":[]}
+{"seed":135,"d":"normal","hash":"da4fc61dc743","errors":0,"err":[],"failed":[]}
+{"seed":135,"d":"easy","hash":"0bac7a75ed66","errors":0,"err":[],"failed":[]}
+{"seed":143,"d":"normal","hash":"b99ba016e42e","errors":0,"err":[],"failed":[]}
+{"seed":143,"d":"easy","hash":"058c0d523e79","errors":0,"err":[],"failed":[]}

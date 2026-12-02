@@ -1,0 +1,10 @@
+{"seed":1,"d":"normal","hash":"ff6747c20ac3","errors":2,"err":["\"on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 882-1242, y 2826: 347 px to its landing (in view: within 300)\"","\"tower: the hurt floor at x 581..677 lies under the descent at x 582 off y 2544: coming down costs a heart\""],"failed":[]}
+{"seed":1,"d":"easy","throws":"Error: gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 882-1242, y 2826: 347 px to its landing (in view: within 300)"}
+{"seed":5,"d":"normal","hash":"be67f616cbb4","errors":2,"err":["\"on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 902-1082, y 2551: 307 px to its landing (in view: within 300)\"","\"tower: the hurt floor at x 568..658 lies under the descent at x 572 off y 2551: coming down costs a heart\""],"failed":[]}
+{"seed":5,"d":"easy","throws":"Error: gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 902-1082, y 2551: 307 px to its landing (in view: within 300)"}
+{"seed":14,"d":"normal","hash":"5ab6be1e47d8","errors":1,"err":["\"tower: the hurt floor at x 905..1008 lies under the descent at x 912 off y 2630: coming down costs a heart\""],"failed":[]}
+{"seed":14,"d":"easy","hash":"79f290da403b","errors":1,"err":["\"tower: the hurt floor at x 905..1008 lies under the descent at x 912 off y 2630: coming down costs a heart\""],"failed":[]}
+{"seed":48,"d":"normal","hash":"66accd1062ee","errors":1,"err":["\"tower: the hurt floor at x 592..684 lies under the descent at x 678 off y 2541: coming down costs a heart\""],"failed":[]}
+{"seed":48,"d":"easy","hash":"cd6c7ecf63a6","errors":1,"err":["\"tower: the hurt floor at x 592..684 lies under the descent at x 678 off y 2541: coming down costs a heart\""],"failed":[]}
+{"seed":67,"d":"normal","hash":"3dfb1f5b24be","errors":0,"err":[],"failed":[]}
+{"seed":67,"d":"easy","hash":"6a79c4898f7f","errors":0,"err":[],"failed":[]}
