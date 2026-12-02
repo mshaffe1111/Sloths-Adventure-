@@ -1,12 +1,23 @@
 # ENG-W3DARK-b REPORT (t-eng-w3dark-b). Stamped Wed Dec 2 10:34 AM ET (`TZ=America/New_York date`)
 
-EXACT NEXT STEP (at the context line, NOT FROZEN): 1) read logs/darkBots-602-HEAD.txt (the :602 re-pin's run, started at the line;
-if absent, run `npx tsx --test --test-name-pattern="noLevelRead|going down, a ledge" src/game/gen2/darkBots.test.ts`: the re-pinned
-RED test must pass, expected 2 tests). 2) If t-eng-main31 has moved past 401f4fca2, merge its tip BY HASH. 3) The freeze runs still
-missing, once, on this head: the 3 suite shards (each total names a file it holds, checked against the expected count), tierBots,
-paintcheck on every listed stage, drawcheck, ciTests.known on both trees (this head and 401f4fca2). 4) Message '@parent' with every
-count line below plus those. Nothing in src/ draws differently here (protoArt.ts, engine.ts, terrain.ts identical to 401f4fca2), so
-paintcheck/drawcheck are expected unchanged vs the base; run them anyway, the brief asks.
+EXACT NEXT STEP (updated Wed Dec 2 10:38 AM ET, at the context line, NOT FROZEN; the lead: one successor freezes the main merge and
+this work together as ONE landing):
+1) DONE at the line: the :602 re-pin's run on this head, logs/darkBots-602-repin-HEAD.txt ('--test-name-pattern="noLevelRead|going
+   down, a ledge"', 4 tests matched: '# tests 4 # pass 4 # fail 0', EXIT 0; ok 2 is the re-pinned RED, found by shape).
+2) STILL RED, inherited (identical on the base 401f4fca2 alone, logs/darkBots-BASE-401f4fca2.txt), NOT re-pinned here:
+   - :849 = darkBots #36 'the give-up taken on a WOKEN light too (noWokeWait): the child on Easy toy roll 23 gives up the run-off rim
+     at x 876, y 5509': ENG-BOTS31-b's by-property hunk is the second hunk of `git diff 665b47ea0 e8784c668 -- src/game/gen2/darkBots.test.ts`
+     (the wokeToy / wokeWake rim toy); take it by hash and run it.
+   - #14 'on Normal roll 15 the expert stands at most 3 s at 367's lip and never stalls there' and #15, its plant (noLipEnd, 'the
+     expert goes to and fro at 367's lip on Normal roll 15'): pinned to roll 15; no re-pin exists yet.
+   - #18 'followed by the point over his head (noLandAhead): the middle climbs roll 26's trunk back up ... twice or more': pinned to
+     roll 26; no re-pin exists yet.
+3) If t-eng-main31 has moved past 401f4fca2, merge its tip BY HASH.
+4) The freeze runs still missing, once, on the landing head: the 3 suite shards (each total names a file it holds, checked against
+   the expected count), tierBots, paintcheck on every listed stage, drawcheck, ciTests.known on both trees (the landing head and
+   401f4fca2). Nothing in src/ draws differently here (protoArt.ts, engine.ts, terrain.ts identical to 401f4fca2), so paintcheck and
+   drawcheck are expected unchanged vs the base; run them anyway.
+5) Message '@parent' with every count line in this REPORT plus those.
 
 ## Branch
 t-eng-w3dark-b = origin/t-eng-main31 401f4fca2 + origin/t-eng-w3dark fc9ef4bc2 merged BY HASH (665b47ea0, clean), then:
@@ -22,8 +33,8 @@ stills and count logs here.
   2's dip the child reads a double' (noLevelRead), #36 = :849 'the child on Easy toy roll 23 gives up the run-off rim' (noWokeWait).
   Every one is pinned to a roll number.
 - :602 re-pinned BY PROPERTY with ENG-BOTS31-b's own hunk (origin/t-eng-bots31 e8784c668; the bar unchanged: planted a double AND a
-  stand in that dip, unplanted a single and no stand; the dip found by shape over child Normal rolls 1-40). Its run on this head was
-  started at the line (EXACT NEXT STEP 1). #14, #15, #18 and #36 are NOT re-pinned here (the brief named :602 only): ENG-BOTS31-b's
+  stand in that dip, unplanted a single and no stand; the dip found by shape over child Normal rolls 1-40). On this head:
+  '# tests 4 # pass 4 # fail 0' (the :602 RED and the three roll-19/shape tests the pattern matches; logs/darkBots-602-repin-HEAD.txt). #14, #15, #18 and #36 are NOT re-pinned here (the brief named :602 only): ENG-BOTS31-b's
   :849 hunk is on e8784c668 for the lead to send; #14/#15/#18 have no re-pin anywhere I know of. Named for the lead, not hidden.
 
 ## 2. 3-1's R1 (counts lines)
