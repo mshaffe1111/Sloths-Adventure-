@@ -1,5 +1,51 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box an, KIT-W3a-an; written 4:01 PM Wed 12-02 ET by `date`; branch t-kit-w3a)
+HEAD: the last '@parent' message's hash. The game on t-kit-w3a is the MERGE 3c2afb81e (d9109fb91 + the landed line c8a6ee28d, --no-ff);
+every later box-an commit is logs, a probe and a still tool. THE LIST IN THE TREE IS STILL 870d23dcd's AND IT DOES NOT PASS on this game.
+LEFT (in this order):
+ 1. THE 3-1 LIST REBUILD, RUNNING in box an's container (if it is gone, start it again exactly so, in the background, log to a file):
+    4 workers on bbc1c4c12 (same game as the merge), started 3:50 PM ET:
+    `for i in 0 1 2 3; do npx tsx tools/engine/seedlist.ts 3-1 --count 100 --worker $i/4 --from 1 --to 90000 --part $S/list31/p$i.json & done`
+    (S = /tmp/claude-0/-home-user-Sloths-Adventure-/1bc3d68c-ceb9-53ee-acbc-91bcedb4244e/scratchpad; logs list31/w0..w3.log, all four into list31/workers.log, then 'DONE'). Box al's took ~44 min per worker.
+    THEN, as box al did (boxal/list-workers-fdec67a47.txt, boxal/list-merge-3e1dc9a67.txt): the UNION of p0..p3 (must be 100 seeds),
+    sorted, split into 4 files of 25 (c0..c3.json) and the sorted union as order.json; 4 merge parts in parallel:
+    `npx tsx tools/engine/seedlist.ts 3-1 --merge $S/list31/cI.json --in-order --part $S/list31/qI.json` (I = 0..3; each must print
+    '25 kept of 25 tried' and 'the finish probe ... 0 tried seeds refused' and the climb-down line 25 of 25 both settings), then
+    `npx tsx tools/engine/seedlist.ts 3-1 --combine $S/list31/q0.json,$S/list31/q1.json,$S/list31/q2.json,$S/list31/q3.json,$S/list31/order.json`
+    ('combined 100 of 100'), then `seedlist 3-1 --check` (PASS, finish probe refusing 0, the climb-down count both settings), log each.
+    Say how many of the old 100 seeds stayed (old list: 4,7,8,9,11,... ; 119 must be gone). Never hand-edit a list.
+ 2. STAND-IN: `npx tsx reference/qa-reports/KIT-W3a/boxaj/run/pickStandIn.mts` (list index 0; writes src/game/gen2/worlds/standIn31.ts),
+    then standIn31.test.ts alone, tsc, then the files that read the list (box am's set: w3.test, w3Dark31, w3Descent31, w3Row31,
+    w3ShaftDrops31, worldVerdicts), each alone, with counts. Push; message '@parent' the hash and every count line.
+ 3. PROOF STILLS on the new stand-in: build BOTH (a) `BASE_PATH=/Sloths-Adventure-/ npx vite build` (the shipping build: its hash in the
+    'start' stills) and (b) `NODE_ENV=development BASE_PATH=/Sloths-Adventure-/ npx vite build --outDir <dir>` (the same commit; only a
+    development build has the page hook the pinned spots need, box al's Learned (2)). Then, per orientation up/side, per spot:
+    `node reference/qa-reports/KIT-W3a/boxan/shots31.mjs <dist> 100 normal <up|side> <start|trunk0|thorn|skybefore|skyafter|exit> <out>`
+    (listIndex 100 = layout 99 = list index 0 on a 100-seed list: box al's Learned (3); the log line prints the roll: it must be the
+    stand-in's seed). Name each file with the build hash. Look at each the way Matt will on a phone.
+WHAT BOX AN FOUND:
+ - `seedlist 3-1 --check` on the merged tip with the OLD list: EXIT 1 by a THROW, not a named breach: seed 119 (list index 35), Normal,
+   'every roll refused: tower: unmendable miss: tower: a blind running walk-off off the piece at x 684-838, y 5716: 466 px to its landing
+   (in view: within 300)' (pipeline.ts:5550 via seedList.ts:276). The check stops there: the 64 seeds after index 35 were never checked.
+   boxan/whichThrows.mts: seed 119 throws on BOTH settings, same line ('WHICHTHROWS counts: 2 throws over 1 seeds x 2 settings').
+   FOR THE ENGINE LANE (named, not touched): seedListBreaches lets one throwing build crash the whole --check.
+ - Merge 3c2afb81e: exactly the two ruled conflicts (level.md both blocks, the kit's first; darkBots.test.ts the line's side, 5 hunks).
+   The lead's branch level.md has NO World 3 notes section, so the merged file carries both blocks. tsc EXIT 0. D168 text-readers, each
+   alone: hurtFloor 16/16, sfxGame 5/5, bossTells 12/12, bounceAura 3/3, chasePiece 19/19, dotTips 14/14, judgedTable 6/6,
+   seedListChunk 2/2, verdicts 35/35, movesJournal 5/5, pacerBehindBanks 5/5, pieceHook 8/8, playerText 82/82 (line's log 77: the kit's
+   added tests), w5QA5 10/10, weatherDrift 4/4; fail 0 in all (boxan/d168-*.txt).
+ - Still shooter DRY RUN (old list index 0 = roll 4, dev build of bbc1c4c12, upright 390x844, DPR 2): 6 of 6 spots shot, page errors 0
+   (boxan/dry/). Not proof for Matt's link (old list). Seen: the first climb-down's topA trunk top lit at the shelf's left end; the thorn
+   bed's brambles read clearly from the lip above; the wake's sparkles; the exit door with 'Touch the door!'. ONE THING TO CHECK on the
+   real stills: in dry-bbc1c4c12-up-skyafter.jpg the lives plaque (top left, 'x3') draws faint/ghosted under a petal glow.
+POLISH CHECK: no proof stills on the new list yet (item 3). Dry-run stills named above, judged only as a test of the shooter.
+LESSONS APPLIED: D173 (stills only from a fresh built load; the dev build named as such), D167 (a check's EXIT 1 read to its line: a
+ throw, not a named refusal), law 5 (no run cut by a timeout counted: the list runs have none).
+LEARNED: (1) `seedlist --check` throws on a listed seed whose every roll is refused, so 'seed N refused' arrives as a crash that hides
+ every seed after it; read the check's last lines, never only its exit code. (2) A shooter is dry-run on the old list while the list
+ rebuilds: the stills step then costs only its run time.
+
 ## EXACT NEXT STEP (box am, KIT-W3a-am; written 1:10 PM Wed 12-02 ET by `date`, at the line; branch t-kit-w3a)
 HEAD for Matt's link: unchanged game (the list is 870d23dcd's); every box-am commit is tests, a test tool and logs. Newest hash: the last
 '@parent' message.
