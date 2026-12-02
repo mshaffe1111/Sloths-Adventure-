@@ -3429,3 +3429,4 @@ lines); Matt sees them in the release.
 - 2:42 PM ET Wed 12-02: PROOF31-c LOCK on 5245d8535 vs main d64312fb2: 'lock: 89/102 stages unchanged', EXIT 0; the same 89 and the same moved set as the last freeze (1-4, 2-6 ruled keeps; 1-8/2-7/2-9 gen2 only; 3-x intended; 3-4 unchanged). No shipped stage moved by the fix chains. tierBots running, then the 17 lists.
 - 2:45 PM ET Wed 12-02: PROOF31-b (3) ciTests.known: tip 5245d8535 and main d64312fb2 both '# tests 114 # pass 100 # fail 14'; red sets IDENTICAL by name and file:line (diff empty). Only shard 3 (darkBots) still running there.
 - 2:47 PM ET Wed 12-02: PROOF31-c tierBots on 5245d8535 '# tests 9 # pass 9 # fail 0'; the 17 seed lists running one at a time (1-1 first).
+- 2:50 PM ET Wed 12-02: PROOF31-a suite shard 1/3 on 5245d8535: '# tests 1572 # pass 1571 # fail 0 # todo 1' (w1Arc19:191), EXIT 0: ZERO reds; freeze reds rootBots :78 :83, towerMend :69 :105, w3Thorns :57 :123 all green here. Shard 2 running.
