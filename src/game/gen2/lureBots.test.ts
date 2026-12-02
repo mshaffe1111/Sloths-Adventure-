@@ -127,12 +127,16 @@ test('RING TO CALL, every tier on Easy (the toy read off the Easy build): each R
   }
 });
 
-test("THE CALL's rule, PLANTED: the luck clear (lureHarness.ts luckSection: the toy's prowler's round the whole floor, over the cloud): with the skill off a tier on Normal still clears it, its own hunt of him bringing it in (RED; the toy as laid, ROUND short of the patch, clears none with the skill off)", () => {
+test("THE CALL's rule, PLANTED: the luck clear (lureHarness.ts luckSection: the toy's prowler's round the whole floor, over the cloud): with the skill off a tier on Easy still clears it, its own hunt of him bringing it in (RED); the toy as laid (ROUND short of the patch's reach) clears none with the skill off", () => {
+  // (Easy, not Normal: ENG-LINE31-o's probe, the luck toy with the skill off, Normal clears 0 of 5 and Easy 2 of 5 (kid 89.20, expert
+  //  88.63, no ring): the same clears ENG-LINE31-k logged as :104/:118 reds on the old toy, logs/lureBots-be17056af.txt)
   const was = SKILLS.ringToCall;
   SKILLS.ringToCall = false;
   try {
-    const runs = TIERS.map(([n, w]) => [n, callRun(w, true)] as const);
-    assert.ok(runs.some(([, q]) => q.clear), `the luck toy with the skill off: no tier cleared, so the plant is not live (${runs.map(([n, q]) => `${n}: ${fmt(q)}`).join('; ')})`);
+    const luck = EASY.map(([n, w]) => [n, callRun(w, true)] as const);
+    assert.ok(luck.some(([, q]) => q.clear && !q.rang), `the luck toy with the skill off: no tier cleared, so the plant is not live (${luck.map(([n, q]) => `${n}: ${fmt(q)}`).join('; ')})`);
+    const laid = EASY.map(([n, w]) => [n, callRun(w)] as const).filter(([, q]) => q.clear);
+    assert.deepEqual(laid.map(([n, q]) => `${n}: ${fmt(q)}`), [], 'the toy as laid with the skill off: a tier cleared, so THE CALL\'s rule does not hold on it');
   } finally {
     SKILLS.ringToCall = was;
   }
