@@ -1,0 +1,5 @@
+# KIT-W3a-aq: the mend tracer (ENG-HEAD31-a/tools/trace.mts, paths to a scratch worktree of 087869e6f with the 2-line recording patch trace-recording-line.diff.txt; NEVER in the game) re-proven on the current list:
+# expected = ENG-HEAD31-a/trace-mends-fix.txt seed 4 lines
+seed 4 normal: mends [{"from":[717,897,2407],"to":[725,897,2407],"side":-1,"kind":"trim"},{"from":[418,681,6170],"to":[404,681,6170],"side":-1,"kind":"slide"}]
+seed 4 easy: mends [{"from":[463,643,6017],"to":[452,643,6017],"side":-1,"kind":"slide"}]
+EXIT 0 (matches ENG-HEAD31-a/trace-mends-fix.txt for seed 4, both settings)

@@ -1,0 +1,18 @@
+diff --git a/src/game/gen2/tower.ts b/src/game/gen2/tower.ts
+index 0b493a5bc..67e8afd2a 100644
+--- a/src/game/gen2/tower.ts
++++ b/src/game/gen2/tower.ts
+@@ -633,10 +633,12 @@ export function mendBedEnds(platforms: readonly Platform[], cs: readonly Catch[]
+       if (low) { why.push(`the ${(target < u.f) === (side < 0) ? 'slide' : 'trim'} to x ${Math.round(x)}-${Math.round(x + w)} lies ${Math.round(Math.abs(low.y - c.y))} px from the wood at x ${Math.round(low.x)}-${Math.round(low.x + low.width)} @${Math.round(low.y)} (his body needs ${HEAD})`); continue; }
+       const fault = kept(trial);
+       if (fault !== undefined) { why.push(`the ${(target < u.f) === (side < 0) ? 'slide' : 'trim'} to x ${Math.round(x)}-${Math.round(x + w)} leaves ${fault}`); continue; }
++      (globalThis as any).__mk = (target < u.f) === (side < 0) ? 'slide' : 'trim';
+       mended = next;
+       break;
+     }
+     if (!mended) throw new TowerRefusal(`catch end over a hurt bed: ${line}: no slide or trim lands it on a bank${why.length ? ` (${why.join('; ')})` : ''}`);
++    (globalThis as any).__mends?.push({ from: [c.x, c.x + c.w, c.y], to: [mended.x, mended.x + mended.w, c.y], side, kind: (globalThis as any).__mk });
+     lay = lay.map((d, j) => (j === k ? mended! : d));
+   }
+   const left = bedEndMisses(platforms, lay, gaps, width);
+EXIT 0
