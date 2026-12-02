@@ -1,0 +1,14 @@
+src/game/mixer/stumps.test.ts:40:1	a log on a stump is thin and its stump meets its underside (conditions 1)
+src/game/mixer/support.test.ts:27:1	a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+tools/validate/validate.test.ts:216:1	chase: on open ground holding right pulls away (outrun); a wall that stops him lets it catch him
+tools/validate/validate.test.ts:537:1	route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+tools/validate/validate.test.ts:547:1	route: a jump down past ground in between lands on that ground first
+tools/validate/validate.test.ts:555:1	route: a fall deeper than a fall zone allows, inside the zone, is a respawn, never the way down
+tools/validate/validate.test.ts:568:1	beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked
+tools/validate/world1.test.ts:20:1	"everything feels the same": 1-1, 1-2, 1-5 and 1-6 read over 80% alike in their moves
+tools/validate/world1.test.ts:27:1	nothing bites: on 1-1, 1-2 and 1-7 a miss costs nothing on over 80% of the beats after the first 30 s (the old rule, as found)
+tools/validate/world1.test.ts:31:1	nothing bites, the truer rule (a fall of over 200 px bites, the lead 11-04): 1-2 and 1-7 still cost nothing; 1-1's high branches bite
+tools/validate/world1.test.ts:37:1	padding: 1-1's finish is over half the stage, its piece laid again and again (the supervisor's clip: about 10 times)
+tools/validate/world1.test.ts:42:1	one tempo and flat pacing: no World 1 stage asks both to hurry and to wait; most never get tight
+tools/validate/world1.test.ts:49:1	branches can be outrun: 1-5's breaking branch runs are crossed by just holding right, none giving way under him
+tools/validate/world1.test.ts:54:1	eagles can be outrun: most of 1-7's watched stretches are crossed unhurt by just holding right, never hiding
