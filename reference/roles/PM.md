@@ -129,6 +129,10 @@ Everything else is yours on his standing permission (11-07).
    **A call that needs another call's result is NEVER in the same batch (11-26 and 11-27, twice).** The lead sent a message and a trigger
    prompt carrying a session id in the SAME batch as the create_session that returns it, and wrote a placeholder both times. Create
    first, read the id, then send.
+   **Every hash in a brief resolves before EVERY create_session (CI #125, 12-02).** Copy hashes from `git rev-parse <ref>` (full, or
+   `--short=12`), never from a `cut` of ls-remote output. Then run, on the brief file: `grep -oP '(?<![-\w])[0-9a-f]{7,40}(?![-\w])' <brief> |
+   sort -u | while read h; do git rev-parse -q --verify "$h^{commit}" >/dev/null || echo BAD $h; done` (after `git fetch` of every
+   branch it names). Any BAD line: fix the brief first.
    **Count the lanes before EVERY create_session (CI #94, 11-26).** The cap (Matt 11-27, R-165.547: at most 4 COUNTED lanes; a lane is a session
    doing new work; ENG-SIM is paused, R-165.500) is checked first: a lane that waits on another lane's landing is QUEUED, not started; a tail running only the gates of
    its frozen candidate does not count, but it is archived the moment it reports. Over the cap, the newest waiting lane hands over.
