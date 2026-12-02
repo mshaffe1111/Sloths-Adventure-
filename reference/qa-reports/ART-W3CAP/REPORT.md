@@ -65,6 +65,8 @@ Branch t-art-w3cap: art, tools, catalog rows, emitted inventory, the inventory t
 - `node tools/perf/artcheck.mjs`: PASS.
 - tsc: NOT RUN here: this container has no node_modules (`Cannot find type definition file for 'vite/client'`); no .ts changed but one
   test string. Build, drawcheck, clipcheck: not run (no game code); the kit runs them when it wires the pieces.
+- knowncheck PASS; generalitycheck PASS; roadmapcheck and timecheck could not run (this clone is shallow; both need full history). I
+  touched no roadmap, STATE or handoff line; the one stamp in this REPORT is from `date`.
 
 ## Spend
 ONE sandbox 6b102d60219d723235d43bb9, ~9:38-9:51:47 AM ET, ~14 min, **~$0.64** of the $4 cap, 6 takes. Balance ~$35.6. Terminated
