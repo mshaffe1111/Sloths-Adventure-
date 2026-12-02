@@ -1,0 +1,268 @@
+# cmd: bash /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/jobs/14-unit-5of6.sh
+# tree: 69ad5b62137e (code = batch e93f25a1a; later commits add only reference/qa-reports/LAND-1202-a)
+# start: 6:54:01 PM ET Wed 12-02
+TAP version 13
+# Subtest: drum: a minute of hits on both settings, each exactly on its beat, ONE a BOOM and 2-4 a tok
+ok 1 - drum: a minute of hits on both settings, each exactly on its beat, ONE a BOOM and 2-4 a tok
+  ---
+  duration_ms: 1.049047
+  type: 'test'
+  ...
+# Subtest: drum: windows a frame apart schedule every hit once (none twice, none lost), and the twist doubles it
+ok 2 - drum: windows a frame apart schedule every hit once (none twice, none lost), and the twist doubles it
+  ---
+  duration_ms: 11.340038
+  type: 'test'
+  ...
+# Subtest: drum on the audio clock: a minute on both settings, every hit within a frame of its beat, each heard once
+ok 3 - drum on the audio clock: a minute on both settings, every hit within a frame of its beat, each heard once
+  ---
+  duration_ms: 36.548792
+  type: 'test'
+  ...
+# Subtest: a lost life's down: game time stands 0.75 s mid-bar; nothing new sounds, and the next hit falls on the clocks' next beat (no burst, no drift)
+ok 4 - a lost life's down: game time stands 0.75 s mid-bar; nothing new sounds, and the next hit falls on the clocks' next beat (no burst, no drift)
+  ---
+  duration_ms: 31.145759
+  type: 'test'
+  ...
+# Subtest: drum (planted RED): a drum that keeps WALL time through the down is named, off the clocks by the down
+ok 5 - drum (planted RED): a drum that keeps WALL time through the down is named, off the clocks by the down
+  ---
+  duration_ms: 1.226176
+  type: 'test'
+  ...
+# Subtest: drum (planted RED): without the engine's hold the stand is seen a step late, and a hit due in that step sounds inside the down
+ok 6 - drum (planted RED): without the engine's hold the stand is seen a step late, and a hit due in that step sounds inside the down
+  ---
+  duration_ms: 0.490494
+  type: 'test'
+  ...
+# Subtest: drum on late frames: the schedule lands every hit on its beat on both settings; RED on the frame, and RED anchored on the step alone
+ok 7 - drum on late frames: the schedule lands every hit on its beat on both settings; RED on the frame, and RED anchored on the step alone
+  ---
+  duration_ms: 36.505281
+  type: 'test'
+  ...
+# Subtest: a game started muted (where sound needs no tap) suspends its audio context, as muting mid-session does
+ok 8 - a game started muted (where sound needs no tap) suspends its audio context, as muting mid-session does
+  ---
+  duration_ms: 556.018006
+  type: 'test'
+  ...
+# Subtest: muted, no music is fetched or decoded; the piece asked for meanwhile starts when the sound comes back on
+ok 9 - muted, no music is fetched or decoded; the piece asked for meanwhile starts when the sound comes back on
+  ---
+  duration_ms: 477.654062
+  type: 'test'
+  ...
+# Subtest: SN-2: a remaining synthesized effect is levelled to the reference by its own loudness, then trimmed
+ok 10 - SN-2: a remaining synthesized effect is levelled to the reference by its own loudness, then trimmed
+  ---
+  duration_ms: 0.710595
+  type: 'test'
+  ...
+# Subtest: everyone who speaks in the story has a voice of their own, except the Narrator, who is read
+ok 11 - everyone who speaks in the story has a voice of their own, except the Narrator, who is read
+  ---
+  duration_ms: 0.868486
+  type: 'test'
+  ...
+# Subtest: every voice file is there and tiny
+ok 12 - every voice file is there and tiny
+  ---
+  duration_ms: 0.455714
+  type: 'test'
+  ...
+# Subtest: a syllable starts each word and recurs every few letters, never on spaces or stops
+ok 13 - a syllable starts each word and recurs every few letters, never on spaces or stops
+  ---
+  duration_ms: 0.58389
+  type: 'test'
+  ...
+# Subtest: Dot chatters more than Pokey on the same words
+ok 14 - Dot chatters more than Pokey on the same words
+  ---
+  duration_ms: 0.215105
+  type: 'test'
+  ...
+# Subtest: a question rises at its end, a statement falls, the same word picks the same take
+ok 15 - a question rises at its end, a statement falls, the same word picks the same take
+  ---
+  duration_ms: 0.156778
+  type: 'test'
+  ...
+# Subtest: UI-16: every guardian card checks dotPresent: Dot speaks where she is with Pokey, Pokey himself where she is away
+ok 16 - UI-16: every guardian card checks dotPresent: Dot speaks where she is with Pokey, Pokey himself where she is away
+  ---
+  duration_ms: 7.073675
+  type: 'test'
+  ...
+# Subtest: UI-16: World 7's guardian card is Pokey's
+ok 17 - UI-16: World 7's guardian card is Pokey's
+  ---
+  duration_ms: 1.73346
+  type: 'test'
+  ...
+# Subtest: at the start of a stage: hearts, lives and goal small, the stage name blooms, score and power hidden
+ok 18 - at the start of a stage: hearts, lives and goal small, the stage name blooms, score and power hidden
+  ---
+  duration_ms: 1.09223
+  type: 'test'
+  ...
+# Subtest: nothing changes when the same values come again (the game re-renders many times a second)
+ok 19 - nothing changes when the same values come again (the game re-renders many times a second)
+  ---
+  duration_ms: 0.771342
+  type: 'test'
+  ...
+# Subtest: a lost heart blooms the hearts with -1, then they settle small again (always visible)
+ok 20 - a lost heart blooms the hearts with -1, then they settle small again (always visible)
+  ---
+  duration_ms: 0.114878
+  type: 'test'
+  ...
+# Subtest: two hits close together add up while the bloom is still up
+ok 21 - two hits close together add up while the bloom is still up
+  ---
+  duration_ms: 0.113689
+  type: 'test'
+  ...
+# Subtest: a pickup blooms the goal counter; lives bloom for a moment and settle small, the score blooms in and goes away
+ok 22 - a pickup blooms the goal counter; lives bloom for a moment and settle small, the score blooms in and goes away
+  ---
+  duration_ms: 0.197315
+  type: 'test'
+  ...
+# Subtest: a power-up blooms when it starts, stays small while it lasts, and goes when it ends
+ok 23 - a power-up blooms when it starts, stays small while it lasts, and goes when it ends
+  ---
+  duration_ms: 0.087418
+  type: 'test'
+  ...
+# Subtest: the goal glows once at half, once at one more, and once when met; met stays gold
+ok 24 - the goal glows once at half, once at one more, and once when met; met stays gold
+  ---
+  duration_ms: 0.10045
+  type: 'test'
+  ...
+# Subtest: a restart in place (count and score back to 0) does not bloom anything
+ok 25 - a restart in place (count and score back to 0) does not bloom anything
+  ---
+  duration_ms: 0.084235
+  type: 'test'
+  ...
+# Subtest: the quota arriving from the engine (a different number) does not bloom the counter
+ok 26 - the quota arriving from the engine (a different number) does not bloom the counter
+  ---
+  duration_ms: 0.185807
+  type: 'test'
+  ...
+# Subtest: a new stage starts clean
+ok 27 - a new stage starts clean
+  ---
+  duration_ms: 0.255167
+  type: 'test'
+  ...
+# Subtest: the next edge is when the earliest bloom ends
+ok 28 - the next edge is when the earliest bloom ends
+  ---
+  duration_ms: 0.073295
+  type: 'test'
+  ...
+# Subtest: small quotas (8 or fewer) show as slots, bigger ones as a count
+ok 29 - small quotas (8 or fewer) show as slots, bigger ones as a count
+  ---
+  duration_ms: 0.054103
+  type: 'test'
+  ...
+# Subtest: layouts: portrait, landscape and short landscape, by size
+ok 30 - layouts: portrait, landscape and short landscape, by size
+  ---
+  duration_ms: 0.127385
+  type: 'test'
+  ...
+# Subtest: Dot's room is under the HUD (hearts, centre counter, boss bar) and never reaches the bottom corners
+ok 31 - Dot's room is under the HUD (hearts, centre counter, boss bar) and never reaches the bottom corners
+  ---
+  duration_ms: 0.66422
+  type: 'test'
+  ...
+# Subtest: the centre counter is the biggest thing in the HUD, and sits in the middle
+ok 32 - the centre counter is the biggest thing in the HUD, and sits in the middle
+  ---
+  duration_ms: 0.172588
+  type: 'test'
+  ...
+# Subtest: reading time: 1.5 s plus 0.5 s a word, at least the minimum
+ok 33 - reading time: 1.5 s plus 0.5 s a word, at least the minimum
+  ---
+  duration_ms: 0.117654
+  type: 'test'
+  ...
+# Subtest: the goal card's words fit the stage
+ok 34 - the goal card's words fit the stage
+  ---
+  duration_ms: 0.716661
+  type: 'test'
+  ...
+# Subtest: collect, rescue and beat-the-animals stages also show, small, how far along the stage he is (QA v200, 5-3 and 5-5 upright; 1-9 and 2-5, 2026-10-28); the others do not
+ok 35 - collect, rescue and beat-the-animals stages also show, small, how far along the stage he is (QA v200, 5-3 and 5-5 upright; 1-9 and 2-5, 2026-10-28); the others do not
+  ---
+  duration_ms: 0.152622
+  type: 'test'
+  ...
+# Subtest: no player-facing component renders the old vector <Icon> beyond the allow-list, and the list only shrinks
+ok 36 - no player-facing component renders the old vector <Icon> beyond the allow-list, and the list only shrinks
+  ---
+  duration_ms: 17.749958
+  type: 'test'
+  ...
+# Subtest: every painted icon has its file, each under 60 KB and 4096 px
+ok 37 - every painted icon has its file, each under 60 KB and 4096 px
+  ---
+  duration_ms: 1.086846
+  type: 'test'
+  ...
+# Subtest: one object per meaning on every screen: Satchel is always the satchel, How to Play always the lantern (lead, 2026-11-01)
+ok 38 - one object per meaning on every screen: Satchel is always the satchel, How to Play always the lantern (lead, 2026-11-01)
+  ---
+  duration_ms: 30.25765
+  type: 'test'
+  ...
+# Subtest: no hand-drawn icon <svg> in a player-facing component (square literal viewBox), outside the reasoned list
+ok 39 - no hand-drawn icon <svg> in a player-facing component (square literal viewBox), outside the reasoned list
+  ---
+  duration_ms: 10.198107
+  type: 'test'
+  ...
+# Subtest: the file line: stages, stories and finds travel in the save file; sound does not, and the words say exactly that
+ok 40 - the file line: stages, stories and finds travel in the save file; sound does not, and the words say exactly that
+  ---
+  duration_ms: 9.889284
+  type: 'test'
+  ...
+# Subtest: the dialog promises no sound setting, volume or mute (the file carries none)
+ok 41 - the dialog promises no sound setting, volume or mute (the file carries none)
+  ---
+  duration_ms: 0.174191
+  type: 'test'
+  ...
+# Subtest: the save-error and load-note lines are the story keeper's
+ok 42 - the save-error and load-note lines are the story keeper's
+  ---
+  duration_ms: 0.090812
+  type: 'test'
+  ...
+# Subtest: the typed count belongs to its own picture and page: a new picture starts at 0 on its first render
+ok 43 - the typed count belongs to its own picture and page: a new picture starts at 0 on its first render
+  ---
+  duration_ms: 0.589502
+  type: 'test'
+  ...
+# Subtest: StoryPlayer derives the count (no effect resets it, so the voice never sees the last line's count)
+ok 44 - StoryPlayer derives the count (no effect resets it, so the voice never sees the last line's count)
+  ---
+  duration_ms: 0.298002
+  type: 'test'
+  ...
