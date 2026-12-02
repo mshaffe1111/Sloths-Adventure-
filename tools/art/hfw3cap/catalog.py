@@ -69,20 +69,22 @@ SRC2 = ('ART-W3CAP-b 2026-12-01 (R-165.636 pass 2; HF Qwen-Image-Edit-2511 img2i
 def stalk(n, p):
     s = p['stalk']; r = list(tl); im = Image.open(C + s['file']); cpu = p['cpu']; W, H = im.width / cpu, im.height / cpu
     d = dict(id=f'w3-cap#{n}-stalk', source=SRC2, file=f'origin/t-art-w3cap:{C}{s["file"]}',
-             kind=f'glowing grotto cap stalk (under w3-cap#{n}): a pale fungus stalk, faintly lit at its top by the cap, darkening down to the water',
+             kind=f'glowing grotto cap stalk (under w3-cap#{n}): a pale fungus stalk, lit at its top by the cap, darkening down to the surface it grows from',
              w=im.width, h=im.height, walk_y='', walk_x0='', walk_x1='', flat='n',
-             float_class='grounded (it stands in the water: its foot is the water line; drawn under its cap, stretched to the drop)',
+             float_class='grounded (its foot stands on the surface below: water, ground or a shelf; drawn under its cap)',
              world_best=3, worlds=WORLDS.replace('a glowing cap over dark water', 'the stalk a glowing cap grows on, out of dark water'), no_fit=NOFIT, made_thing='n',
              engine_slot='decor/support under w3-cap (not solid)', layer='support',
-             footing=(f'none (no one stands on it). Its top row meets the bottom row of w3-cap#{n}\'s box, {s["dx"]} cut px in from the cap box\'s '
-                      f'left; it is cut {H:.0f} world px long and is STRETCHED vertically to reach the surface below (3-1: 91-432 world px under '
-                      'a shelf-hops cap, median 283; ART-W3CAP-b REPORT): one piece, no tile, no seam'),
-             on_screen_px=f'{W:.0f}x{H:.0f} at 1x (stretched to the drop)', ship_px=im.height,
+             footing=(f'none (no one stands on it). Its top row meets the bottom row of w3-cap#{n}\'s box, its centre {s.get("cx", "?")} cut px in '
+                      f'from the cap box\'s left (dx {s["dx"]}). It grows to WHATEVER surface is below (water, ground or a shelf; the lead 12-02): a '
+                      f'3-SLICE piece, slices {s.get("slices")} cut px (head | tile | foot; {cpu:g} cut px a world px): draw the head, then the tile '
+                      f'repeated (the last one cropped) to fill, then the foot on the surface; a drop shorter than head + foot draws head and foot '
+                      f'squashed together to the drop. Every join is seam-checked (tools/art/hfw3cap/stalk3.py prints dL 0.0, dwidth 0)'),
+             on_screen_px=f'{W:.0f} wide; {H:.0f} long as cut, any length by its tile', ship_px=im.height,
              file_kb=f'{os.path.getsize(C + s["file"]) / 1024:.1f}', file_kb_ship='',
-             draw_cost='one drawImage, stretched (an atlas cell once the 3-1 kit packs it)', used_in='none (not placed)',
+             draw_cost='2 + n drawImage (head, n tiles, foot; atlas cells once the 3-1 kit packs it)', used_in='none (not placed)',
              status='cut, not placed (ART-W3CAP-b): the 3-1 kit packs it and draws it under its cap', part='W3CAP',
              pokey_scale=f'{H / PU:.2f}', scale_ok='y', scale_basis='drawn',
-             notes=f'From the same take as its cap ({p["take"]}), so the join is the take\'s own paint. Graded dimmer than the cap (the light is the cap\'s, not a beam).')
+             notes=f'From the same take as its cap ({p["take"]}), so the join is the take\'s own paint. Graded dimmer than the cap (the light is the cap\'s, not a beam). Pass 3 (ART-W3CAP-c): straightened, the shaft matched in hue and tone, the painted water cut off, a foot built from the shaft\'s own texture.')
     for k, val in d.items():
         if k in ix: r[ix[k]] = str(val)
     return r

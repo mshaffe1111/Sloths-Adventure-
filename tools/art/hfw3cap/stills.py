@@ -7,6 +7,7 @@ as 3-1's dark draws it; the caps are drawn over the dark (their glow is painted)
 import json, os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
 C, OUT = sys.argv[1], sys.argv[2]
+GROUND = os.environ.get('GROUND')   # ART-W3CAP-c: a floor strip png for the surface below
 ONLY = sys.argv[3].split(',') if len(sys.argv) > 3 else None   # ART-W3CAP-b: shoot only these stills
 os.makedirs(OUT, exist_ok=True)
 D, P = 2, 89.1
@@ -20,7 +21,7 @@ def piece(n):
     g = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
     st = None
     if 'stalk' in p:   # ART-W3CAP-b: the cap's stalk piece, drawn under it (its top row on the cap box's bottom), stretched to the water
-        si = Image.open(os.path.join(C, p['stalk']['file'])).convert('RGBA'); st = (si.resize((round(si.width * k), round(si.height * k)), Image.LANCZOS), round(p['stalk']['dx'] * k))
+        si = Image.open(os.path.join(C, p['stalk']['file'])).convert('RGBA'); st = (si.resize((round(si.width * k), round(si.height * k)), Image.LANCZOS), round(p['stalk']['dx'] * k), [round(v * k) for v in p['stalk'].get('slices', [si.height, 0, 0])])
     return g, [v * k for v in p['walk']], st
 
 
@@ -33,8 +34,12 @@ def still(names, w, h, out, label):
     S = ImageEnhance.Brightness(S).enhance(0.55)
     wl = H - 95 * D   # the water line
     dr = ImageDraw.Draw(S)
-    dr.rectangle([0, wl, W, H], fill=(8, 22, 26, 255))
-    for i, y in enumerate(range(wl + 6, H, 14 * D)):
+    if GROUND:   # ART-W3CAP-c: the surface below is ground (the kit's mossy floor strip), not water
+        fl = Image.open(GROUND).convert('RGBA'); fl = fl.resize((round(fl.width * (H - wl) / fl.height * 1.0), H - wl + 10 * D), Image.LANCZOS)
+        for xx in range(0, W, fl.width): S.alpha_composite(fl, (xx, wl - 10 * D))
+        FLOOR = fl
+    else: dr.rectangle([0, wl, W, H], fill=(8, 22, 26, 255))
+    for i, y in enumerate(range(wl + 6, H if not GROUND else wl, 14 * D)):
         for x in range((i * 37) % 90, W, 90 * D): dr.line([x, y, x + 30 * D, y], fill=(40, 90, 95, 255), width=2)
     gap = 85 * D   # w3-shelf-hops' gap (gapPx 80-89) and drop (dy 60-80): each cap 85 across and 70 down from the last
     caps = [piece(n) for n in names]
@@ -52,17 +57,29 @@ def still(names, w, h, out, label):
     for g, gx_, gy_, _, st in placed:
         if st:   # the stalk from the cap box's bottom into the water (its foot 6 world px under the water line, hidden by the water redrawn)
             # (a drop shorter than the stalk: drawn at 1x, its foot cut by the water; longer: stretched to reach it, never squashed)
-            si, dx = st; L = max(4, wl + 6 * D - (gy_ + g.height))
-            S.alpha_composite(si.resize((si.width, L), Image.LANCZOS) if L > si.height else si.crop((0, 0, si.width, L)), (gx_ + dx, gy_ + g.height))
+            si, dx, (hh, th, fh) = st; L = max(4, wl + 6 * D - (gy_ + g.height)); y0 = gy_ + g.height
+            if th and L > hh + fh:   # ART-W3CAP-c: 3-slice, as the kit draws it: head, the tile repeated to fill, the foot on the surface
+                S.alpha_composite(si.crop((0, 0, si.width, hh)), (gx_ + dx, y0)); y = y0 + hh; tile = si.crop((0, hh, si.width, hh + th))
+                while y < y0 + L - fh: S.alpha_composite(tile.crop((0, 0, si.width, min(th, y0 + L - fh - y))), (gx_ + dx, y)); y += th
+                S.alpha_composite(si.crop((0, hh + th, si.width, hh + th + fh)), (gx_ + dx, y0 + L - fh))
+            else:   # a short drop: head + foot (no tile; they meet at the shaft tone) squashed together to the drop
+                hf = Image.new('RGBA', (si.width, hh + fh)); hf.alpha_composite(si.crop((0, 0, si.width, hh))); hf.alpha_composite(si.crop((0, hh + th, si.width, hh + th + fh)), (0, hh))
+                S.alpha_composite(hf.resize((si.width, L), Image.LANCZOS), (gx_ + dx, y0))
         S.alpha_composite(g, (gx_, gy_))
     # the water's top band redrawn over the stalks' feet (they grow FROM the water)
-    wt = Image.new('RGBA', (W, 6 * D), (8, 22, 26, 235)); S.alpha_composite(wt, (0, wl))
+    if not GROUND: wt = Image.new('RGBA', (W, 6 * D), (8, 22, 26, 235)); S.alpha_composite(wt, (0, wl))
+    else:   # the floor's grassy top redrawn over the feet (they grow FROM the floor)
+        for xx in range(0, W, fl.width): S.alpha_composite(fl.crop((0, 0, fl.width, 14 * D)), (xx, wl - 10 * D))
     S.alpha_composite(pk, (round(fx - PAX), round(fy - PAY)))
     ImageDraw.Draw(S).text((8, 8), f'MOCK-UP (scratch, not the engine): {label}', fill=(255, 255, 255, 200))
     S.convert('RGB').save(os.path.join(OUT, out), quality=90)
     print(out, S.size)
 
 
+if GROUND:
+    still(['capS', 'capM', 'capW'], 952, 440, 'stalks-ground-sideways.jpg', 'stalks grow to GROUND below (a cave floor): capS, capM, capW, each stalk head + tile x n + foot')
+    still(['capM', 'capW'], 440, 952, 'stalks-ground-upright.jpg', 'stalks to ground, upright: capM (Pokey on it), capW')
+    sys.exit(0)
 still(['capS', 'capS', 'capS', 'capM'], 952, 440, 'hops-normal-sideways.jpg', "3-1 hops on Normal: a, b, c = capS (130), d = capM (192); Pokey on c")
 still(['capS', 'capM', 'capM', 'capW'], 952, 440, 'hops-easy-sideways.jpg', "3-1 hops on Easy: a = capS, b, c = capM (184-188), d = capW (238-248); Pokey on c")
 still(['capS', 'capM'], 440, 952, 'hops-normal-upright.jpg', 'Normal upright: c = capS (Pokey on it), d = capM')
