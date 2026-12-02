@@ -38,7 +38,7 @@ EXACT NEXT STEP (the lead's order, its message at the box line: job 2, then :171
   - So the plant now runs on Easy, and I added its contrast: the toy as laid, skill off, Easy clears none. Both hold. This is a
     never-run plant made live, not a loosening (the lead ACCEPTED it, 12-02; the test's comment says so). No test that passed was
     loosened.
-  - After the comment edit: tsc 0; lureBots alone \`# tests 7 # pass 6 # fail 1\` (only :171; logs/lureBots3.txt).
+  - After the comment edit: tsc 0; lureBots alone `# tests 7 # pass 6 # fail 1` (only :171; logs/lureBots3.txt).
 - The proof nothing listed moved:
   - callFaults only judges zone posts (isZonePost, predators/lure.ts:42). No listed stage lays one: the only shipped lure socket is the
     eagle roost (w1Arc19.ts:108, stage 1-9), which is not a zone fear, so both the old and the new verdict return [] on it.
