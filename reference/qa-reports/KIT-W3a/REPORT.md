@@ -9,7 +9,8 @@ LEFT (in this order, nothing else first):
  2. NAMED REDS so far on f1ddd2d3d (the run was still going at the line: re-run these files on the head and read every count):
     (A) 'every roll' tests walking RAW rolls by number reach raw seed 1, which throws on Easy (R-165.669 family, 'Normal's plan refused on
     Easy: ... a blind drop off the piece at x 882-1242, y 2826'); the list refuses seed 1 (it starts at 4), so Play never plays it:
-    w3.test.ts:167/:176/:188/:218/:245, w3Dark31.test.ts:57/:68, w3Descent31.test.ts:36, w3HurtShelf (THE HURT SHELF). The lead's
+    w3.test.ts:167/:176/:188/:218/:245, w3Dark31.test.ts:57/:68, w3Descent31.test.ts:36, w3HurtShelf (THE HURT SHELF),
+    w3Row31.test.ts:38/:54/:70/:89 (buildStage seeds 1-2), w3ShaftDrops31.test.ts:25. The lead's
     ruling: list indices (the rolls Play plays; pins stay by number) or by number until R-165.669 lands. (B) pins moved on the KIT lane:
     worldVerdicts.test.ts:31 and darkHarness.test.ts:36 are green alone on the dark lane's 5557440e3 ('# tests 4 # pass 4 # fail 0');
     darkBots.test.ts:370/:482/:856 (+46-50, 68, 71) and sporeBots.test.ts:71/:157 (+74-80) were being run alone on 5557440e3 at the line
