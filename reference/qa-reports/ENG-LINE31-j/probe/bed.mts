@@ -6,7 +6,7 @@ import { generateAllLevels } from '../../../../src/game/worldsData.ts';
 import { buildGen2Stage } from '../../../../src/game/gen2/pipeline.ts';
 import { LISTED } from '../../../../src/game/gen2/listed.ts';
 import { W3_DOWN } from '../../../../src/game/gen2/worlds/w3.ts';
-readyDraft('3-1');
+try { readyDraft('3-1'); } catch { /* listed (the kit lane) */ }
 const cfg = { ...generateAllLevels().find((c) => c.id === '3-1' && !c.secret)!, unlocked: true };
 const base = LISTED['3-1'].kit();
 const drops = W3_DOWN.find((s) => s.pieces.some((p) => p.key === 'b' && p.place.kind === 'jump'))!;
