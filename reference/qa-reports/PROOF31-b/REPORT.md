@@ -1,8 +1,11 @@
 # PROOF31-b REPORT (t-proof31-b on the FROZEN landing tip 5245d8535): suite shard 3/3, the CI tool line, ciTests.known
 
-EXACT NEXT STEP (Wed Dec 2 2:30 PM ET): runs in progress. (1) suite shard 3/3, PID 1647,
-logs/run1-suite-shard3.log; (2) then (3) in one second process, PID 2076: logs/run2-ci-tool-line.log, logs/run3-ciTests-known.log.
-Then (3) again on a worktree of main d64312fb2 (logs/run3-ciTests-known-MAIN-d64312fb2.log), and the red sets compared by test name.
+EXACT NEXT STEP (Wed Dec 2 2:54 PM ET, the box line): (2) and (3) are DONE (counts below). (1) suite shard 3/3 is still running:
+runner PID 1647 (bash) / 1677 (node --test, the parent), the only live child darkBots.test.ts PID 3467 (started about 2:31 PM ET,
+18.6 CPU-min at the line); log logs/run1-suite-shard3.log (432 results printed, 0 'not ok' so far; output prints in file order, so
+it waits on darkBots). Next: wait on PID 1647 until its 'EXIT n' line, then read '# tests/pass/fail/todo', list every red by
+file:line, check it against the expected list (darkBots :756 #27, hurtFloor :334 #16, lureBots :104 :118 :171 if in this shard),
+name one file the shard holds, push the log and message '@parent'. No new work in the meantime.
 
 ## Counts
 - (2) CI tool line (gates.yml:157 @ 5245d8535, identical to :157 @ 76570794e): '# tests 466 # pass 464 # fail 1 # todo 1', EXIT 1
