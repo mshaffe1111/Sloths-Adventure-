@@ -58,7 +58,7 @@ EXACT NEXT STEP:
 - RUNNING at the stamp, NOT CLAIMED (NEXT STEP 1).
 
 ## Gates run
-- wheelStepOff alone on three trees (counts above); the bisect and stage probes; tsc clean with the job (1) edits in the tree.
+- wheelStepOff alone on three trees (counts above); the bisect and stage probes; tsc clean on dbcffc6f2 (before the job (1) edits; they are NOT tsc'd).
   Not run: job (1)'s tests (NEXT STEP 2), the full suite, the perf gates (no drawing changed).
 
 ## Polish check
