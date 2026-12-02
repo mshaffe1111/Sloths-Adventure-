@@ -1,0 +1,33 @@
+TAP version 13
+# Subtest: a RUN off a rim with no stop is judged where it lands (darkLandings (iii), ENG-DARK box 14): Normal roll 3 runs off x 442, y 5351 (no stop there) and comes down 36 px from the sleeping rim at x 214, y 5811; the lay wakes that light (GREEN); asleep again: RED, the running step off named
+not ok 1 - a RUN off a rim with no stop is judged where it lands (darkLandings (iii), ENG-DARK box 14): Normal roll 3 runs off x 442, y 5351 (no stop there) and comes down 36 px from the sleeping rim at x 214, y 5811; the lay wakes that light (GREEN); asleep again: RED, the running step off named
+  ---
+  duration_ms: 8995.10073
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-b3e/src/game/gen2/dark.test.ts:359:1'
+  failureType: 'testCodeFailure'
+  error: 'dark: a running step off lands him 95 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 442, y 5351 (left end of 442-829) onto the rim at x 207, y 5638 (left end of 207-328)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-b3e/src/game/gen2/dark.test.ts:372:10)
+    onDarkToy (/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-b3e/src/game/gen2/darkHarness.ts:35:18)
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-b3e/src/game/gen2/dark.test.ts:359:302)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10565.011285
+EXIT 1
