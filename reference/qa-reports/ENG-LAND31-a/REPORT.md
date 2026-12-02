@@ -78,7 +78,8 @@ EXACT NEXT STEP (Wed Dec 2 2:40 PM ET, `TZ=America/New_York date`; AT THE BOX LI
   stand ["in a dip 188 px deep"], unplanted read 'single', no stand within 60 px; roll 43 kept (686,9611) but planted read 'single' (no);
   44, 46 no dip stand; 45 its dip stand read 'double' unplanted with a stand (not kept). (The rest of 41-70 in the log when it ends.)
 - Not a defect: #28 (the SHAPE hand-built, the bough 188 px over a 97 px dip) is green and roll 42's dip is 188 px deep: the plant
-  still bites the shape; the landing's rolls only moved it past roll 40 (n's thorn-bed rule moved 110 of 3-1's listed builds).
+  still bites the shape; a chain's moved rolls only carried it past roll 40. (Correction, the lead: #27 was already red on m's tree
+  dbcffc6f2, before n merged, so the shape left 1-40 in m's chain (c/e/g/k, the bots), not n's.)
 - Re-pin (eea9d0356): `for (let roll = 1; roll <= 40` -> `<= 100`; the assert's message '1-40' -> '1-100'; the doc comment says why.
   `git diff 00811c8a4 eea9d0356 -- src` = those 3 lines (4 with the rewrapped comment). Every assertion unchanged.
 - Tool ready: reference/qa-reports/ENG-LAND31-a/lipSearch.mts, the test's lipRun and lipShape body copied unchanged (cap 240,
