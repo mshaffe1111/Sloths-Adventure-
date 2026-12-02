@@ -21,7 +21,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..', '..');
 const TOOL = path.join(HERE, 'knowncheck.mjs');
 const LIST_FILES = [...fs.readFileSync(TOOL, 'utf8').matchAll(/\{ file: '([^']+)'/g)].map((m) => m[1]);
-const ADDED = 'tools/engine/paintcheck.known.json'; // its ids are its entries (j.known)
+const ADDED = 'src/game/ciTests.known.json'; // its ids are its entries' files (j.known[].file)
+const PLANTED = { file: 'tools/planted.test.ts', why: 'planted by knowncheck.test.mjs' };
 
 /** base: the real lists (minus `without`); HEAD: one planted entry added to ADDED (and `without` added back). Returns dir and base. */
 function repo(without = null) {
@@ -38,7 +39,7 @@ function repo(without = null) {
   git('commit', '-q', '-m', 'base');
   const base = git('rev-parse', 'HEAD');
   const j = JSON.parse(fs.readFileSync(path.join(dir, ADDED), 'utf8'));
-  j.known.push('planted|an added entry');
+  j.known.push(PLANTED);
   put(ADDED, JSON.stringify(j, null, 2));
   if (without) put(without, fs.readFileSync(path.join(ROOT, without)));
   git('add', '-A');
@@ -59,12 +60,12 @@ test('(control) an entry added to a list FAILs', () => {
 });
 
 test('(new list) a list the base does not have is a new list, and passes with a note', () => {
-  const without = 'src/game/heroBody.known.json';
+  const without = 'tools/difficulty/coverage.known.json';
   const { dir, base } = repo(without);
   try {
     // only the new list: take the planted entry back out so the run judges that one answer
     const j = JSON.parse(fs.readFileSync(path.join(dir, ADDED), 'utf8'));
-    j.known = j.known.filter((k) => k !== 'planted|an added entry');
+    j.known = j.known.filter((k) => k.file !== PLANTED.file);
     fs.writeFileSync(path.join(dir, ADDED), JSON.stringify(j, null, 2));
     const r = run(dir, base);
     const out = r.stdout + r.stderr;
