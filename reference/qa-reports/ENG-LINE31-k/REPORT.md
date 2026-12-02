@@ -13,6 +13,10 @@ EXACT NEXT STEP:
    logs/darkBots-f467a8e0b.txt; no subtest printed after 19 min with seven other files sharing 4 CPUs). Expected '# tests 40 # pass 40
    # fail 0'. It holds the walled pair (#22 and its noVineDown plant). If the container is gone: `git worktree add <dir> f467a8e0b;
    ln -s <repo>/node_modules <dir>/`, run it alone (about 15 min). be17056af cannot move it (3-1's draft lays no bell).
+4. Scope +1 from the lead (arrived 1:23 PM ET, NOT STARTED: box line): tools/inspect/wheelStepOff.test.ts:70 ('stepOff PLANTED OFF, way
+   +1 (2-6 adult Easy seed 39)') is red on ecf6a3fdb and 4b12008e8 (CI tool line '# tests 465 # pass 463 # fail 1'). Run that file ALONE
+   on main d64312fb2, 0cf2f2622 and this head (three frozen worktrees), then classify: the plant's roll lost its property (re-pin by
+   shape), a bot change (fix test-first), or a real 2-6 change (2-6 is SHIPPED: STOP and message '@parent').
 
 ## (1) THE CALL's rule, the lead's ruling (a): DONE in the engine, test-first (be17056af)
 - The engine fact that blocked the first ruling: a bell's call walked the animal to the stone CLAMPED TO ITS ROUND
