@@ -11,7 +11,7 @@
    verdicts.ts:203; boxak/r1n-b0901083c.txt): if 3-1 data, fix at the root before the list finishes (then re-run the list), else the list
    refuses it by name. Then R1 again on the head (boxak/r1n.mts, SEEDS 1-16).
 2. Then the runs to the exit on the BUILT page (boxaj/run/runTape.mjs) on 3 listed + the stand-in, Normal and Easy, upright and sideways.
-3. STEP 7's units (boxak/units-listing.tap.txt, PARTIAL at the line): the draft-reading files throw 'draft: 3-1 has no draft row'
+3. STEP 7's units (boxak/units-listing.tap.txt, COMPLETE on b0901083c's tree, before the dark merge: '# tests 318, pass 258, fail 60', 7m28s; the 12 red files below, no others): the draft-reading files throw 'draft: 3-1 has no draft row'
    (draftReady.ts:21, by design: a listed stage is no draft) and must move to the LISTED row in this branch: dark.test, darkBots.test,
    darkHarness.test, w3Dark31, w3Descent31, w3Noise, w3Row31, w3ShaftDrops31, w3Sky31, w3Teach31, w3ThornGaps31 (+ w3.test.ts's draft-state
    cases 34-43, w3Hurt*'s 46-48, w3Puff's 69-72, the signature bricks' 77-82: read each assertion against the listed row; never loosen).

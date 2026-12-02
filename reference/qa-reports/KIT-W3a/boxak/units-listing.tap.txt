@@ -2080,3 +2080,804 @@ ok 220 - 3-3 Easy: every prowler beaten by a tap or a flick counts toward the go
   duration_ms: 939.812382
   type: 'test'
   ...
+# Subtest: 1-1: every sampled roll is long enough and passes the level check
+ok 221 - 1-1: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1721.494622
+  type: 'test'
+  ...
+# Subtest: 1-2: every sampled roll is long enough and passes the level check
+ok 222 - 1-2: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1575.352763
+  type: 'test'
+  ...
+# Subtest: 1-3: every sampled roll is long enough and passes the level check
+ok 223 - 1-3: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1285.704238
+  type: 'test'
+  ...
+# Subtest: 1-4: every sampled roll is long enough and passes the level check
+ok 224 - 1-4: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 3664.549716
+  type: 'test'
+  ...
+# Subtest: 1-5: every sampled roll is long enough and passes the level check
+ok 225 - 1-5: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1371.502296
+  type: 'test'
+  ...
+# Subtest: 1-6: every sampled roll is long enough and passes the level check
+ok 226 - 1-6: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 23350.035477
+  type: 'test'
+  ...
+# Subtest: 1-7: every sampled roll is long enough and passes the level check
+ok 227 - 1-7: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 6268.979785
+  type: 'test'
+  ...
+# Subtest: 1-8: every sampled roll is long enough and passes the level check
+ok 228 - 1-8: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1364.886162
+  type: 'test'
+  ...
+# Subtest: 1-9: every sampled roll is long enough and passes the level check
+ok 229 - 1-9: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1270.867848
+  type: 'test'
+  ...
+# Subtest: 2-1: every sampled roll is long enough and passes the level check
+ok 230 - 2-1: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 12887.061959
+  type: 'test'
+  ...
+# Subtest: 2-2: every sampled roll is long enough and passes the level check
+ok 231 - 2-2: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 545.446166
+  type: 'test'
+  ...
+# Subtest: 2-3: every sampled roll is long enough and passes the level check
+ok 232 - 2-3: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 510.556136
+  type: 'test'
+  ...
+# Subtest: 2-4: every sampled roll is long enough and passes the level check
+ok 233 - 2-4: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 4435.108131
+  type: 'test'
+  ...
+# Subtest: 2-5: every sampled roll is long enough and passes the level check
+ok 234 - 2-5: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 597.38498
+  type: 'test'
+  ...
+# Subtest: 2-6: every sampled roll is long enough and passes the level check
+ok 235 - 2-6: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 674.021388
+  type: 'test'
+  ...
+# Subtest: 2-7: every sampled roll is long enough and passes the level check
+ok 236 - 2-7: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 632.348681
+  type: 'test'
+  ...
+# Subtest: 2-8: every sampled roll is long enough and passes the level check
+ok 237 - 2-8: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 2450.806465
+  type: 'test'
+  ...
+# Subtest: 2-9: every sampled roll is long enough and passes the level check
+ok 238 - 2-9: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1016.903125
+  type: 'test'
+  ...
+# Subtest: 3-1: every sampled roll is long enough and passes the level check
+not ok 239 - 3-1: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 320901.527456
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/rollGuard.test.ts:42:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '?layout=0: 7 s for a quick player (needs 100)',
+    +   '?layout=72140: 7 s for a quick player (needs 100)',
+    +   '?layout=173901: 7 s for a quick player (needs 100)',
+    +   '?layout=932513: 7 s for a quick player (needs 100)',
+    +   '?layout=427189: 7 s for a quick player (needs 100)',
+    +   '?layout=217225: 7 s for a quick player (needs 100)',
+    +   '?layout=654936: 7 s for a quick player (needs 100)',
+    +   '?layout=896082: 7 s for a quick player (needs 100)',
+    +   '?layout=115806: 7 s for a quick player (needs 100)',
+    +   '?layout=978723: 7 s for a quick player (needs 100)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '?layout=0: 7 s for a quick player (needs 100)'
+    1: '?layout=72140: 7 s for a quick player (needs 100)'
+    2: '?layout=173901: 7 s for a quick player (needs 100)'
+    3: '?layout=932513: 7 s for a quick player (needs 100)'
+    4: '?layout=427189: 7 s for a quick player (needs 100)'
+    5: '?layout=217225: 7 s for a quick player (needs 100)'
+    6: '?layout=654936: 7 s for a quick player (needs 100)'
+    7: '?layout=896082: 7 s for a quick player (needs 100)'
+    8: '?layout=115806: 7 s for a quick player (needs 100)'
+    9: '?layout=978723: 7 s for a quick player (needs 100)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/rollGuard.test.ts:54:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 3-2: every sampled roll is long enough and passes the level check
+ok 240 - 3-2: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1753.649365
+  type: 'test'
+  ...
+# Subtest: 3-3: every sampled roll is long enough and passes the level check
+ok 241 - 3-3: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 770.285384
+  type: 'test'
+  ...
+# Subtest: 3-4: every sampled roll is long enough and passes the level check
+ok 242 - 3-4: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 583.741868
+  type: 'test'
+  ...
+# Subtest: 3-5: every sampled roll is long enough and passes the level check
+ok 243 - 3-5: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 729.875578
+  type: 'test'
+  ...
+# Subtest: 3-6: every sampled roll is long enough and passes the level check
+ok 244 - 3-6: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 476.769625
+  type: 'test'
+  ...
+# Subtest: 3-7: every sampled roll is long enough and passes the level check
+ok 245 - 3-7: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 746.23908
+  type: 'test'
+  ...
+# Subtest: 3-8: every sampled roll is long enough and passes the level check
+ok 246 - 3-8: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 4608.030962
+  type: 'test'
+  ...
+# Subtest: 3-9: every sampled roll is long enough and passes the level check
+ok 247 - 3-9: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 671.096251
+  type: 'test'
+  ...
+# Subtest: 4-1: every sampled roll is long enough and passes the level check
+ok 248 - 4-1: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 2996.855728
+  type: 'test'
+  ...
+# Subtest: 4-2: every sampled roll is long enough and passes the level check
+ok 249 - 4-2: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1761.063793
+  type: 'test'
+  ...
+# Subtest: 4-3: every sampled roll is long enough and passes the level check
+ok 250 - 4-3: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1025.534395
+  type: 'test'
+  ...
+# Subtest: 4-4: every sampled roll is long enough and passes the level check
+ok 251 - 4-4: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 6873.527512
+  type: 'test'
+  ...
+# Subtest: 4-5: every sampled roll is long enough and passes the level check
+ok 252 - 4-5: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 387.314377
+  type: 'test'
+  ...
+# Subtest: 4-6: every sampled roll is long enough and passes the level check
+ok 253 - 4-6: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 7081.177695
+  type: 'test'
+  ...
+# Subtest: 4-7: every sampled roll is long enough and passes the level check
+ok 254 - 4-7: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 673.735686
+  type: 'test'
+  ...
+# Subtest: 4-8: every sampled roll is long enough and passes the level check
+ok 255 - 4-8: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 4271.993011
+  type: 'test'
+  ...
+# Subtest: 4-9: every sampled roll is long enough and passes the level check
+ok 256 - 4-9: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 3466.991006
+  type: 'test'
+  ...
+# Subtest: right: the answers the engine gave before the mode (exit wall, flags, the bar from x 140, a piece passed at its far end)
+ok 257 - right: the answers the engine gave before the mode (exit wall, flags, the bar from x 140, a piece passed at its far end)
+  ---
+  duration_ms: 1.063259
+  type: 'test'
+  ...
+# Subtest: left: the mirror of right, and the exit on the left does not pin him at the start
+ok 258 - left: the mirror of right, and the exit on the left does not pin him at the start
+  ---
+  duration_ms: 0.208147
+  type: 'test'
+  ...
+# Subtest: up and down: height decides, the walls are the level (down keeps the shrine wall on the far side from the start)
+ok 259 - up and down: height decides, the walls are the level (down keeps the shrine wall on the far side from the start)
+  ---
+  duration_ms: 0.26542
+  type: 'test'
+  ...
+# Subtest: the data: 4-7 reads down, every climb reads up, the rest name nothing (right); and the data agrees with what the builders lay
+not ok 260 - the data: 4-7 reads down, every climb reads up, the rest name nothing (right); and the data agrees with what the builders lay
+  ---
+  duration_ms: 5.065698
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/stageModes.test.ts:73:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    3-1
+    + actual - expected
+    
+    + 'down'
+    - undefined
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual: 'down'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/stageModes.test.ts:76:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: right in the engine (1-1): the wall just past the shrine, a later flag replaces an earlier one and never the other way, the bar
+ok 261 - right in the engine (1-1): the wall just past the shrine, a later flag replaces an earlier one and never the other way, the bar
+  ---
+  duration_ms: 322.0961
+  type: 'test'
+  ...
+# Subtest: down in the engine (4-7): a lower flag is further on wherever it stands, the bar counts the lowest ledge stood on
+ok 262 - down in the engine (4-7): a lower flag is further on wherever it stands, the bar counts the lowest ledge stood on
+  ---
+  duration_ms: 308.540764
+  type: 'test'
+  ...
+# Subtest: up in the engine (1-4): a higher flag is further on, the bar is the old climb bar, no wall at the door
+ok 263 - up in the engine (1-4): a higher flag is further on, the bar is the old climb bar, no wall at the door
+  ---
+  duration_ms: 545.591544
+  type: 'test'
+  ...
+# Subtest: left in the engine (a fixture only this test builds: 1-1 read leftward, its shrine moved to the left of the start)
+ok 264 - left in the engine (a fixture only this test builds: 1-1 read leftward, its shrine moved to the left of the start)
+  ---
+  duration_ms: 107.382311
+  type: 'test'
+  ...
+# Subtest: the help ladder's past: a counted piece resets once he stands beyond it along the travel (right as before; left at its near end)
+ok 265 - the help ladder's past: a counted piece resets once he stands beyond it along the travel (right as before; left at its near end)
+  ---
+  duration_ms: 0.488744
+  type: 'test'
+  ...
+# speed: thread CPU p90 75 ms, max 277 ms (24 stages)
+# Subtest: every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+ok 266 - every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+  ---
+  duration_ms: 102014.546376
+  type: 'test'
+  ...
+# Subtest: stages grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+not ok 267 - stages grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+  ---
+  duration_ms: 29201.885215
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/stageQuality.test.ts:82:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'World 4 is shorter than World 3 (old-builder stages)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'World 4 is shorter than World 3 (old-builder stages)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/stageQuality.test.ts:94:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)
+ok 268 - two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)
+  ---
+  duration_ms: 0.344441
+  type: 'test'
+  ...
+# Subtest: the growth check reads like with like: a gen2 World 2 shorter than World 1 by 7 s fails, an old-builder World 2 is read against World 1's old stages (planted)
+ok 269 - the growth check reads like with like: a gen2 World 2 shorter than World 1 by 7 s fails, an old-builder World 2 is read against World 1's old stages (planted)
+  ---
+  duration_ms: 0.258781
+  type: 'test'
+  ...
+# Subtest: the generator lands near the seconds the level list asks for (not far under it, not far over it)
+ok 270 - the generator lands near the seconds the level list asks for (not far under it, not far over it)
+  ---
+  duration_ms: 1067.272036
+  type: 'test'
+  ...
+# Subtest: ascents take at least two minutes and ten seconds from World 1 on, and every ascent in every layout has a route up
+ok 271 - ascents take at least two minutes and ten seconds from World 1 on, and every ascent in every layout has a route up
+  ---
+  duration_ms: 8332.242526
+  type: 'test'
+  ...
+# Subtest: every ordinary stage has one to three forks, apart from each other, and not in the opening or the final approach
+ok 272 - every ordinary stage has one to three forks, apart from each other, and not in the opening or the final approach
+  ---
+  duration_ms: 3466.594586
+  type: 'test'
+  ...
+# Subtest: both lanes of every fork can be crossed on their own, and the lanes differ by at least six seconds
+ok 273 - both lanes of every fork can be crossed on their own, and the lanes differ by at least six seconds
+  ---
+  duration_ms: 69596.213627
+  type: 'test'
+  ...
+# Subtest: some forks run the other way round: a quick hollow below, the scenic high lane the long way
+not ok 274 - some forks run the other way round: a quick hollow below, the scenic high lane the long way
+  ---
+  duration_ms: 19764.175719
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/stageQuality.test.ts:177:1'
+  failureType: 'testCodeFailure'
+  error: 'most forks are the ordinary way round'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/stageQuality.test.ts:182:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the lane check catches a lane that cannot be crossed
+ok 275 - the lane check catches a lane that cannot be crossed
+  ---
+  duration_ms: 11.982669
+  type: 'test'
+  ...
+# Subtest: a fork shows its choice at a glance: the high lane is up in the branches, the low lane on or under the ground, a lure of flowers on each
+ok 276 - a fork shows its choice at a glance: the high lane is up in the branches, the low lane on or under the ground, a lure of flowers on each
+  ---
+  duration_ms: 18249.358391
+  type: 'test'
+  ...
+# Subtest: skills are respected on the lanes: no swing before the swing is taught, no double jump needed before mission 6
+ok 277 - skills are respected on the lanes: no swing before the swing is taught, no double jump needed before mission 6
+  ---
+  duration_ms: 220.289365
+  type: 'test'
+  ...
+# Subtest: every stage shows nine kinds of piece at least, never the same kind twice in a row, and no kind over a quarter of the length
+ok 278 - every stage shows nine kinds of piece at least, never the same kind twice in a row, and no kind over a quarter of the length
+  ---
+  duration_ms: 2964.138897
+  type: 'test'
+  ...
+# Subtest: fight stages are not flat yards: plain ground is under 45% of them, with relief, ledges and tiers
+ok 279 - fight stages are not flat yards: plain ground is under 45% of them, with relief, ledges and tiers
+  ---
+  duration_ms: 553.503687
+  type: 'test'
+  ...
+# Subtest: no long empty corridors: the longest stretch with nothing in the way stays under 2400 px (3200 at the very most)
+ok 280 - no long empty corridors: the longest stretch with nothing in the way stays under 2400 px (3200 at the very most)
+  ---
+  duration_ms: 2705.188194
+  type: 'test'
+  ...
+# Subtest: animals stand clear of take-offs and landings; narrow landings are rare and late
+ok 281 - animals stand clear of take-offs and landings; narrow landings are rare and late
+  ---
+  duration_ms: 23597.118403
+  type: 'test'
+  ...
+# Subtest: checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)
+ok 282 - checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)
+  ---
+  duration_ms: 925.779233
+  type: 'test'
+  ...
+# Subtest: platforms come in at least four styles per stage and no style is over 40% of the thin platforms
+ok 283 - platforms come in at least four styles per stage and no style is over 40% of the thin platforms
+  ---
+  duration_ms: 743.400399
+  type: 'test'
+  ...
+# Subtest: a harvest stage holds about 1.6 times its quota in flowers: the quota is on the shared ground, the surplus on the lanes
+ok 284 - a harvest stage holds about 1.6 times its quota in flowers: the quota is on the shared ground, the surplus on the lanes
+  ---
+  duration_ms: 105.187467
+  type: 'test'
+  ...
+# Subtest: a row or an arc of flowers is one species
+ok 285 - a row or an arc of flowers is one species
+  ---
+  duration_ms: 18717.867898
+  type: 'test'
+  ...
+# Subtest: every kind of animal the game defines turns up in the stages (the frog too: the Naturalist badge needs it)
+ok 286 - every kind of animal the game defines turns up in the stages (the frog too: the Naturalist badge needs it)
+  ---
+  duration_ms: 23964.686633
+  type: 'test'
+  ...
+# Subtest: the same stage and layout number always give the same stage, byte for byte (forks, styles and flowers included)
+ok 287 - the same stage and layout number always give the same stage, byte for byte (forks, styles and flowers included)
+  ---
+  duration_ms: 65238.572522
+  type: 'test'
+  ...
+# Subtest: generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count)
+ok 288 - generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count)
+  ---
+  duration_ms: 3657.312058
+  type: 'test'
+  ...
+# Subtest: the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to cross the bar)
+ok 289 - the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to cross the bar)
+  ---
+  duration_ms: 3306.512362
+  type: 'test'
+  ...
+# Subtest: 4-2 gets World 4 ready: both kit sheets, the World 4 props and the puzzle sheets it is dressed with, nothing else
+ok 290 - 4-2 gets World 4 ready: both kit sheets, the World 4 props and the puzzle sheets it is dressed with, nothing else
+  ---
+  duration_ms: 1.418546
+  type: 'test'
+  ...
+# Subtest: every hand-built World 3 stage gets the World 3 props and kit; 3-3 its cats too
+not ok 291 - every hand-built World 3 stage gets the World 3 props and kit; 3-3 its cats too
+  ---
+  duration_ms: 10.518946
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/stageSheets.test.ts:24:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'w3-caps',
+        'foe:jaguar',
+        'foe:ocelot',
+        'kit-pieces',
+        'water-signs',
+        'dress:3',
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'foe:jaguar'
+    1: 'foe:ocelot'
+    2: 'kit-pieces'
+    3: 'water-signs'
+    4: 'dress:3'
+    5: 'perch'
+    6: 'stage-art'
+    7: 'gate:3'
+    8: 'pit-water:3'
+  actual:
+    0: 'w3-caps'
+    1: 'foe:jaguar'
+    2: 'foe:ocelot'
+    3: 'kit-pieces'
+    4: 'water-signs'
+    5: 'dress:3'
+    6: 'perch'
+    7: 'stage-art'
+    8: 'gate:3'
+    9: 'pit-water:3'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/stageSheets.test.ts:29:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: every stage but Dot's flight gets the painted checkpoint, pickups and finds sheet, its world's gate, and Worlds 1, 3, 4 and 5 their pit water (hf-art-stage)
+ok 292 - every stage but Dot's flight gets the painted checkpoint, pickups and finds sheet, its world's gate, and Worlds 1, 3, 4 and 5 their pit water (hf-art-stage)
+  ---
+  duration_ms: 60.817886
+  type: 'test'
+  ...
+# Subtest: Dot's flight gets her own sheets only (it draws no platforms)
+ok 293 - Dot's flight gets her own sheets only (it draws no platforms)
+  ---
+  duration_ms: 0.170963
+  type: 'test'
+  ...
+# Subtest: a boss lair and a generated stage get only what they draw
+not ok 294 - a boss lair and a generated stage get only what they draw
+  ---
+  duration_ms: 0.831046
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/stageSheets.test.ts:48:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'kit:1',
+        'kit:3',
+    +   'w3-props'
+    -   'foe:goldsnake'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'kit:1'
+    1: 'kit:3'
+    2: 'foe:goldsnake'
+  actual:
+    0: 'kit:1'
+    1: 'kit:3'
+    2: 'w3-props'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/stageSheets.test.ts:60:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: every sheet a built stage draws is in its preload list, for every stage and roll 1-3 (QA 2026-10-29: blank waits at 80, 179, 201 and 650 s)
+ok 295 - every sheet a built stage draws is in its preload list, for every stage and roll 1-3 (QA 2026-10-29: blank waits at 80, 179, 201 and 650 s)
+  ---
+  duration_ms: 269066.638463
+  type: 'test'
+  ...
+# Subtest: a stage waits for its sheets, then each is drawn once at its own size into a corner
+ok 296 - a stage waits for its sheets, then each is drawn once at its own size into a corner
+  ---
+  duration_ms: 1.505257
+  type: 'test'
+  ...
+# Subtest: waiting gives up after its time
+ok 297 - waiting gives up after its time
+  ---
+  duration_ms: 59.68436
+  type: 'test'
+  ...
+# Subtest: 3-1 (a down tower): Dot's 'Then drop!' tip goes once he stands on the ground under its section's band, never while he is in it
+ok 298 - 3-1 (a down tower): Dot's 'Then drop!' tip goes once he stands on the ground under its section's band, never while he is in it
+  ---
+  duration_ms: 10366.098188
+  type: 'test'
+  ...
+# Subtest: a zone cycles idle, warn, active, then starts over
+ok 299 - a zone cycles idle, warn, active, then starts over
+  ---
+  duration_ms: 2.487377
+  type: 'test'
+  ...
+# Subtest: the effect ramps in and out so it never snaps on
+ok 300 - the effect ramps in and out so it never snaps on
+  ---
+  duration_ms: 0.204027
+  type: 'test'
+  ...
+# Subtest: the offset staggers neighbours
+ok 301 - the offset staggers neighbours
+  ---
+  duration_ms: 0.093342
+  type: 'test'
+  ...
+# Subtest: wind pushes by direction and force, less on the ground, and only inside the lane
+ok 302 - wind pushes by direction and force, less on the ground, and only inside the lane
+  ---
+  duration_ms: 0.190945
+  type: 'test'
+  ...
+# Subtest: stages teach in order: first a harmless zone on open ground, then gaps, then more of them
+ok 303 - stages teach in order: first a harmless zone on open ground, then gaps, then more of them
+  ---
+  duration_ms: 0.96673
+  type: 'test'
+  ...
+# Subtest: every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+not ok 304 - every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+  ---
+  duration_ms: 23100.741196
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/zones.test.ts:76:1'
+  failureType: 'testCodeFailure'
+  error: '3-1: wrong kind of zone for its world'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/zones.test.ts:95:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: every zone stage passes the validator (waitable, jumpable, nothing hostile inside)
+ok 305 - every zone stage passes the validator (waitable, jumpable, nothing hostile inside)
+  ---
+  duration_ms: 29838.134646
+  type: 'test'
+  ...
+# Subtest: the validator rejects a zone that cannot be waited out
+ok 306 - the validator rejects a zone that cannot be waited out
+  ---
+  duration_ms: 40.634631
+  type: 'test'
+  ...
+# Subtest: a firing column burns what stands in it, and only while it is firing
+ok 307 - a firing column burns what stands in it, and only while it is firing
+  ---
+  duration_ms: 0.603913
+  type: 'test'
+  ...
+# Subtest: a bolt is quick but always has a long warning, and every column has a pocket beside it
+ok 308 - a bolt is quick but always has a long warning, and every column has a pocket beside it
+  ---
+  duration_ms: 568.28104
+  type: 'test'
+  ...
+# Subtest: webs slow you and the mud slows you more once the tide is up
+ok 309 - webs slow you and the mud slows you more once the tide is up
+  ---
+  duration_ms: 0.318435
+  type: 'test'
+  ...
+# Subtest: the tide stays low long enough to cross, and every mudflat has dry banks
+ok 310 - the tide stays low long enough to cross, and every mudflat has dry banks
+  ---
+  duration_ms: 0.246632
+  type: 'test'
+  ...
+# Subtest: crumbling ruins: short runs with a slab to rest on, and a hold longer than a step takes
+ok 311 - crumbling ruins: short runs with a slab to rest on, and a hold longer than a step takes
+  ---
+  duration_ms: 851.60601
+  type: 'test'
+  ...
+# Subtest: every dark stretch has a firefly swarm on each of its gaps, and the dark never costs a hit
+ok 312 - every dark stretch has a firefly swarm on each of its gaps, and the dark never costs a hit
+  ---
+  duration_ms: 2959.616744
+  type: 'test'
+  ...
+# Subtest: Worlds 5 to 8 teach gently: the first stage is the mildest
+ok 313 - Worlds 5 to 8 teach gently: the first stage is the mildest
+  ---
+  duration_ms: 0.271815
+  type: 'test'
+  ...
+# Subtest: every spore cloud of every World 3 stage leaves a clear, awake spell long enough to cross
+ok 314 - every spore cloud of every World 3 stage leaves a clear, awake spell long enough to cross
+  ---
+  duration_ms: 0.147414
+  type: 'test'
+  ...
+# Subtest: the spell ends with the cloud: no lingering sleep, and a thin edge of a puff does nothing
+ok 315 - the spell ends with the cloud: no lingering sleep, and a thin edge of a puff does nothing
+  ---
+  duration_ms: 0.076798
+  type: 'test'
+  ...
+# Subtest: drowsiness grows with the cloud and never more than the full spell
+ok 316 - drowsiness grows with the cloud and never more than the full spell
+  ---
+  duration_ms: 0.068341
+  type: 'test'
+  ...
+# Subtest: a jump made in the thick of a cloud still reaches every platform the generator calls safe
+ok 317 - a jump made in the thick of a cloud still reaches every platform the generator calls safe
+  ---
+  duration_ms: 0.067217
+  type: 'test'
+  ...
+# Subtest: a sleeping glowworm is a faint small glint in the dark; waking opens its whole light
+ok 318 - a sleeping glowworm is a faint small glint in the dark; waking opens its whole light
+  ---
+  duration_ms: 0.541574
+  type: 'test'
+  ...
+1..318
+# tests 318
+# suites 0
+# pass 258
+# fail 60
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 447722.004166
+
+real	7m28.105s
+user	25m1.487s
+sys	0m17.045s
