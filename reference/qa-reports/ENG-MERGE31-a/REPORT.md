@@ -1,6 +1,6 @@
 # ENG-MERGE31-a: the lure chain (o + p, a05192d0a) onto the frozen World 3 landing (6b2571c0b)
 
-EXACT NEXT STEP (STAMP_NEXT): NEXT_STEP_TEXT
+EXACT NEXT STEP (3:45 PM ET Wed 12-02): JOBS 1, 2 AND 3 DONE; nothing is running. t-eng-land31 holds the lure chain (o + p) and q's fix, every count at its expected number (below). The one step left is the lead's: on "your turn", fast-forward t-eng-w3 to t-eng-land31's tip (`git push origin t-eng-land31:t-eng-w3`, never force; it must be a fast-forward of the remote t-eng-w3), then `git ls-remote origin t-eng-w3` must equal that tip. t-eng-w3 is untouched by this lane.
 
 ## Job 1: the merge (pushed)
 - `git checkout -B t-eng-land31 6b2571c0b && git merge --no-ff --no-edit a05192d0a`: merge commit 84dd0c62c (parents 6b2571c0b,
@@ -53,7 +53,9 @@ line). Engine importers of lureLay.ts (not tests): lureHarness.ts, worlds/w1.ts,
 | src/game/gen2/worlds/w3Lure.test.ts | # tests 7 # pass 7 # fail 0 # todo 0, EXIT 0, 2 s (logs/j3-w3Lure.txt) | 7/7 | PASS |
 | tools/inspect/castBots.test.ts | # tests 28 # pass 28 # fail 0 # todo 0, EXIT 0, 11 s (logs/j3-castBots.txt) | 28/28 | PASS |
 | tools/inspect/tierBots.test.ts | # tests 9 # pass 9 # fail 0 # todo 0, EXIT 0, 208 s (logs/j3-tierBots.txt) | 9/9 | PASS |
-J3_CI_ROW
+| the CI tool line (the same gates.yml command, 48 files) | # tests 466 # pass 465 # fail 0 # cancelled 0 # todo 1, EXIT 0, 428 s (logs/j3-ci-tool-line.txt; todo = chaseBots #204, OPEN) | 466/465/0, todo 1 | PASS |
+
+Job 3 verdict: q's fix turns lureBots :186 green (7/7) and moves nothing else in these files: tierBots, castBots, w3Lure and the CI tool line read exactly as on the pre-q tip.
 
 ## Polish check
 - No screen, art or stage changed in this lane (a merge of the lure chain; its code is a verdict read only by listRules and the toy
