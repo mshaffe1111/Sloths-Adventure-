@@ -1,0 +1,21 @@
+# KIT-W3a-aq: boxan/whichThrows.mts on the 9 moved rolls' seeds (ENG-HEAD31-a/moved-rolls.txt), tree 55b926495
+3-1 seed 4 normal: built
+3-1 seed 4 easy: built
+3-1 seed 14 normal: built
+3-1 seed 14 easy: built
+3-1 seed 112 normal: built
+3-1 seed 112 easy: built
+3-1 seed 142 normal: built
+3-1 seed 142 easy: built
+3-1 seed 151 normal: built
+3-1 seed 151 easy: built
+3-1 seed 181 normal: built
+3-1 seed 181 easy: built
+3-1 seed 209 normal: built
+3-1 seed 209 easy: built
+3-1 seed 220 normal: built
+3-1 seed 220 easy: built
+3-1 seed 226 normal: ERRORS on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 900-1140, y 2670: 497 px to its landing (in view: within 300)
+3-1 seed 226 easy: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 900-1140, y 2670: 497 px to its landing (in view: within 300)
+WHICHTHROWS counts: 1 throws over 9 seeds x 2 settings
+EXIT 0

@@ -1,0 +1,9 @@
+# tree 55b926495, list dd6455a52
+seed 181 (listed 61) normal: built
+seed 181 (listed 61) easy: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: catch end over a hurt bed: the catch 581-761 @2481: its right end's fall line at x 785 off y 2481 lands in the hurt bed at x 789..889 @2828 (or within 22 px of it): no slide or trim lands it on a bank (the slide to x 581-888 lie
+seed 209 (listed 73) normal: built
+seed 209 (listed 73) easy: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: catch end over a hurt bed: the catch 575-755 @2483: its right end's fall line at x 779 off y 2483 lands in the hurt bed at x 781..880 @2831 (or within 22 px of it): no slide or trim lands it on a bank (the slide to x 575-879 lie
+seed 226 (listed 81) normal: THREW tower: unmendable miss: catch end over a hurt bed: the catch 691-871 @2469: its left end's fall line at x 667 off y 2469 lands in the hurt bed at x 572..665 @2827 (or within 22 px of it): no slide or trim lands it on a bank (the slide to x 573-871 lies 78 px from the wood at x 596-681 @2391 (his bod
+seed 226 (listed 81) easy: built
+LISTEDTHROWS counts: 3 throws over 3 listed seeds x 2 settings
+EXIT 0
