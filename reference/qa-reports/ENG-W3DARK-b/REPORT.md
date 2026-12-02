@@ -1,6 +1,6 @@
 # ENG-W3DARK-b REPORT (t-eng-w3dark-b). Stamped Wed Dec 2 10:34 AM ET (`TZ=America/New_York date`)
 
-EXACT NEXT STEP (updated Wed Dec 2 10:38 AM ET, at the context line, NOT FROZEN; the lead: one successor freezes the main merge and
+EXACT NEXT STEP (updated Wed Dec 2 10:37 AM ET, at the context line, NOT FROZEN; the lead: one successor freezes the main merge and
 this work together as ONE landing):
 1) DONE at the line: the :602 re-pin's run on this head, logs/darkBots-602-repin-HEAD.txt ('--test-name-pattern="noLevelRead|going
    down, a ledge"', 4 tests matched: '# tests 4 # pass 4 # fail 0', EXIT 0; ok 2 is the re-pinned RED, found by shape).
@@ -73,7 +73,7 @@ stills and count logs here.
 - Lock vs t-eng-main31 401f4fca2 (lockall --layouts 16 on both, compared with ENG-W3DARK-a's lockcmp.py): 'lock compare: 3264 builds
   base, 3264 builds mine, 0 builds differ; stages moved: []'.
 - tsc: exit 0 (after the :602 hunk too). generalitycheck: PASS (26 literals, 26 known). knowncheck: PASS.
-- NOT RUN (at the context line): the 3 suite shards, tierBots, paintcheck, drawcheck, ciTests.known on both trees. EXACT NEXT STEP 3.
+- NOT RUN (at the context line): the 3 suite shards, tierBots, paintcheck, drawcheck, ciTests.known on both trees. EXACT NEXT STEP 4.
 
 ## Polish check
 - 31-i1-lip-side: Pokey stands on the lip's painted moss edge; the air over it and the storey over it are open; the kit shelf beside it
