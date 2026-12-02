@@ -102,10 +102,14 @@ test("going down, the mend keeps the down tower's invariant: a turn's catch that
   assert.deepEqual(alone(out, TOYS['pass-n7'].P).filter((c) => c.w < 60), [], 'every catch that stands alone keeps a footing (a run-on joins wood)');
 });
 
+// (ENG-LINE31-f, the lead's ruling (a) 12-02: re-pinned to the merged line's FIRST lay. Main's running walk-off (ENG-26g) has pass 1 lay
+// its three run catches itself ([45,1344,121], [1100,1525,156], [0,1344,45]); that lay has 0 misses and is returned as laid (FIRST ==
+// OUT, a local hook in reference/qa-reports/ENG-LINE31-f, probe/refitprobe.mts). PLANT: a scratch mend that adds one catch to a lay
+// with no miss turns this RED; the real mend green (logs/towerMend-PLANT-*))
 test("going down, a lay with no miss of the invariant is never touched by the mend: the toy's lay as laid before it, piece for piece, ENG-CATCH-d", () => {
   const { out, errs } = lay(TOYS.clean);
   assert.deepEqual(errs, []);
-  assert.deepEqual(out.map((c) => [c.x, c.y, c.w, c.level]), [[166, 1344, 180, 19], [874, 1230, 180, 19], [346, 1344, 233, 19], [581, 1300, 180, 19], [739, 1525, 361, 20], [500, 1658, 353, 20], [52, 1631, 180, 19], [853, 1658, 361, 20]]);
+  assert.deepEqual(out.map((c) => [c.x, c.y, c.w, c.level]), [[166, 1344, 180, 19], [874, 1230, 180, 19], [346, 1344, 233, 19], [581, 1300, 180, 19], [739, 1525, 361, 20], [500, 1658, 353, 20], [45, 1344, 121, 19], [52, 1631, 180, 19], [1100, 1525, 156, 20], [853, 1658, 361, 20], [0, 1344, 45, 19]]);
 });
 
 test("THE GUARANTEE: a down tower never returns a lay with a miss; a miss its mend cannot mend refuses the roll by name, ENG-CATCH-e", () => {
