@@ -8,7 +8,7 @@ EXACT NEXT STEP (Wed Dec 2 2:11 PM ET; AT THE BOX LINE; the successor, read this
 1. THE LEAD DECIDES: merge this to the W3 line (it replaces l's nearer-bank order; l's rule and tests stay). Then the KIT LANE re-proves
    its 3-1 list (110 of 200 builds move; 119 leaves it).
 2. FULL UNIT SUITE: started at the box line (law 5: a member branch touching game code runs the full unit tests); its counts line is
-   in 'Counts' if it finished in the box, else RUN IT FIRST: `npx tsx --test src/audio/*.test.ts src/game/*.test.ts
+   did NOT finish in the box: at 2:15 PM ET it had reported 967 top-level 'ok' and 0 'not ok' (no counts line yet; NOT A PASS). RUN IT FIRST: `npx tsx --test src/audio/*.test.ts src/game/*.test.ts
    src/components/*.test.ts src/components/**/*.test.ts src/game/gen2/*.test.ts src/game/gen2/worlds/*.test.ts src/game/art/*.test.ts`.
 3. OPEN, NAMED (not built, the lead's to rule): (a) going UP, mendBedEnds has NO guarantee to check a slide or trim against (towerFalls
    judges the up tower after the lay); (b) 'every roll refused' names the LAST roll's refusal, not the roll that was going to ship (seed
