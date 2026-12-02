@@ -1,18 +1,22 @@
 # ENG-LINE31-a REPORT (t-eng-line31): the merged World 3 line, SHIPPED stages as on main, then ONE freeze. NOT FROZEN (draft)
 
-EXACT NEXT STEP (Wed Dec 2 11:11 AM ET; t-eng-line31 = 4b12008e8 = ENG-LINE31-b fast-forwarded, it held 2679bfadf; src change
-since 2679bfadf: dark.test.ts + darkBots.test.ts only, so no stage moves):
-1. THE FREEZE IS RUNNING on 4b12008e8 since 11:10 AM ET, detached (setsid): the driver is in this REPORT's probe folder
-   (probe/freeze.sh; scratch copy). Two lanes: (1) suite shards 1/3, 2/3, 3/3, the CI tool line (gates.yml:157), ciTests.known HEAD;
-   (2) the lock vs main (--intended 1-4,2-6,1-8,2-7,2-9,3-1..3-9; lock-main.json from d64312fb2), the 17 registry lists' seedlist
-   --check (registrycheck --lists: 1-1..1-9, 2-1..2-7, 2-9; 2-8 has no list in the registry), tierBots, paintcheck 0/3 1/3 2/3,
-   drawcheck. Each gate's log ends 'EXIT n'; lane1.done / lane2.done mark the end. Read each log's totals; check each suite shard's
-   '# tests' against the expected (prior freeze 33eb12372: 1566, 1380, 1381 on the old tree) and name one file it holds.
-   tsc 0 and generality PASS (26/26) on 4b12008e8 already.
-2. Four reds are OWNED BY ENG-LINE31-c (test files only): darkBots #14/#15 (:382/:391, roll 15), #18 (:434, roll 26), moonBots.test.ts:80.
-   When the lead sends its hash: merge it by hash, re-run darkBots.test.ts and moonBots.test.ts alone; every other total stands.
-3. ciTests.known: main d64312fb2 '# tests 114 # pass 100 # fail 14' (logs/ciknown-MAIN-d64312fb2.txt); compare HEAD's red set to it.
-4. Push, message '@parent' the hash + every count line + log paths; on 'your turn' fast-forward t-eng-w3 (one push, ls-remote).
+EXACT NEXT STEP (Wed Dec 2 11:32 AM ET; AT THE CONTEXT LINE, NOT FROZEN; the successor):
+0. origin/t-eng-line31 = e0fd4249a = df01df088 + ENG-LINE31-c ddffa62a1 merged BY HASH (darkBots.test.ts + moonBots.test.ts only;
+   tsc 0). The merge was made in a worktree so the running freeze kept its tree: the main checkout's local branch is still at
+   df01df088 and must be fast-forwarded to e0fd4249a once the freeze driver is done (`git merge --ff-only e0fd4249a`).
+1. THE FREEZE RUNS on 4b12008e8's tree since 11:10 AM ET (driver probe/freeze.sh, detached; logs in the scratch freeze/ folder of
+   the session that started it; if that session is gone, RE-RUN probe/freeze.sh on the final head). Done so far:
+   lock vs main 'lock: 89/102 stages unchanged', EXIT 0: moved only 1-4, 2-6 (ruled keep), 1-8/2-7/2-9 (gen2 only, metadata),
+   3-1..3-9 except 3-4 (zones, 3-1/3-2 proto.hints). Read the rest with probe/freezesum.sh: suite 1/3 2/3 3/3 (expected total about
+   4556 tests, ENG-MAIN31-a's ecf6a3fdb run; shard 3 then 1531), the CI tool line (then 465/463/1, wheelStepOff.test.ts:70), ciKnown
+   HEAD (main: '# tests 114 # pass 100 # fail 14'; compare red sets), the 17 registry lists, tierBots (then 9/9), paintcheck 0-2/3,
+   drawcheck. Mark each of ENG-MAIN31-a's 26 + 1 reds (the lead's list: darkBots :382 :391 :434 :602 :849; lureBots :90 :104 :118;
+   towerBots :22 :98; towerMend :69 :105; w1Arc19:191; w3Thorns :57 :123; w4RealReach :26; tower.test x9; wheelStepOff:70) gone or
+   still red, and whose (run alone on main).
+2. darkBots.test.ts + moonBots.test.ts ALONE on e0fd4249a (expected darkBots 38 tests with ONE red, #18 at :484 noLandAhead, OWNED
+   by the next ENG-LINE31-c successor; moonBots green at :100): started in the worktree, logs c-darkBots.log / c-moonBots.log in the
+   scratch folder; re-run them if gone.
+3. Push, message '@parent' the hash + every count line + log paths; on 'your turn' fast-forward t-eng-w3 (one push, ls-remote).
 RULED by the lead (12-02): 2-6 KEEP 'no wood laid twice' (4 conditions held, below); 1-4 KEEP (castBots 40/40 all rows both trees);
 1-8 / 2-7 / 2-9 metadata only (proven). If the merge of ENG-LINE31-b moves 1-4 / 2-6 / 3-1 again, re-run their proofs and tell the lead.
 
