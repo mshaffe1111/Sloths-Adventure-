@@ -1,0 +1,11 @@
+seed 4 (listed 1) normal: x 589-897, y 2407 lies 17 px under x 597-682, y 2390
+seed 14 (listed 6) normal: x 752-1007, y 2630 lies 44 px under x 889-1069, y 2586
+seed 112 (listed 41) normal: x 754-1001, y 2643 lies 44 px under x 899-1079, y 2599
+seed 142 (listed 51) normal: x 758-1003, y 2628 lies 44 px under x 903-1083, y 2584
+seed 151 (listed 55) normal: x 746-1003, y 2612 lies 44 px under x 889-1069, y 2568
+seed 220 (listed 78) normal: x 752-1000, y 2628 lies 44 px under x 893-1073, y 2584
+seed 226 (listed 81) normal: x 573-871, y 2469 lies 78 px under x 596-681, y 2391
+seed 181 (listed 61) easy: x 790-919, y 2551 lies 70 px under x 581-888, y 2481
+seed 209 (listed 73) easy: x 782-911, y 2553 lies 70 px under x 575-879, y 2483
+HEADROOM counts: 9 of 200 listed rolls breach (normal 7 of 100, easy 2 of 100); 9 pairs
+EXIT 0

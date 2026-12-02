@@ -12,6 +12,17 @@ LEFT (in this order):
     test stops at the first breach: other listed rolls are NOT known clean. NOT the kit's to fix by hand (never hand-edit a list): the
     lead rules: (a) the head-room rule joins the list search's filters (listRules / the tower), list rebuilt; or (b) the engine stops
     laying the stacked slab. The bar does not move (law 22).
+    THE LEAD'S FACTS (asked after the red; NO ruling yet, stand-in stays):
+    FACT 1: headRoomHits (w3.test.ts's own judge, copied verbatim; boxan/headroomAll.mts) over ALL 100 listed seeds, both settings:
+    'HEADROOM counts: 9 of 200 listed rolls breach (normal 7 of 100, easy 2 of 100); 9 pairs' (boxan/list/headroomAll-dd6455a52.txt):
+    Normal seeds 4 (17 px), 14, 112, 142, 151, 220 (44 px each), 226 (78 px); Easy seeds 181, 209 (70 px each).
+    FACT 2 (boxan/list/slabWho-seed4-old-vs-new.txt): the UPPER piece (id 16, x 597-682, y 2390, branch) is laid the SAME on the old line
+    (d9109fb91, seed 4 Normal) and the merged line; it is a section's piece (low id). What MOVED is the LOWER piece, id 73 (y 2407, a
+    180 px piece like its neighbour id 70, a high id: laid after the sections, i.e. by the tower): old line x 717-897 (clear of id 16),
+    merged line x 589-897 (308 px: right end unchanged, run 128 px LEFT under id 16). Between d9109fb91 and c8a6ee28d tower.ts gained
+    151 lines, all R-165.670's bed rules (bedColumns, mendBedEnds: slide or trim a catch end over a hurt bed) + pipeline.ts 6 lines.
+    WHICH RULE widened id 73 is NOT TRACED (no source tag on a piece; 128 px is more than one 4c run-on, RUN_ON 120): whether it is main's
+    tower rule 2 or R-165.671's family is NOT ANSWERED; the next step is a trace of id 73 through layCatches/mendBedEnds on seed 4 Normal.
  3. The other readers, each alone, on dd6455a52: w3Dark31 2/2, w3Descent31 1/1, w3Row31 6/6, w3ShaftDrops31 2/2, worldVerdicts 3/3,
     standIn31 2/2, tsc EXIT 0 (counts match box am's).
 WHAT THIS WINDOW DID:
