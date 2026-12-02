@@ -1,0 +1,15 @@
+# moon plant trace (probe/moonbisect.sh on a worktree of 4b12008e8; probe/moon.mts skill false only = moonoff.mts): each run patches the
+# named firsttimer.ts lines so a moonflower is never read as broken there (s/\b(\w+)\.broken\b/($1.broken && !$1.moonflower)/), runs the
+# fixture's roll with SKILLS.waitForLight off, then restores the file. 'through' counts steps into a closed flower as moonBots.test.ts does.
+unpatched:                                                     skill false: end time progress 0.31 through 0
+all 25 lines main added that read .broken (vs 0cf2f2622):      skill false: end time progress 0.269 through 1
+1425 1440 2266 2315 2382 2415 2499 3219 3904:                  skill false: end time progress 0.269 through 1
+4074 4271 4309 4374 4414 4422 4460 4474 4481 4504 4512 4547 6312 6324 6336 6361: skill false: end time progress 0.31 through 0
+1425 1440 2266 2315:                                           skill false: end time progress 0.31 through 0
+2382 2415 2499 3219 3904:                                      skill false: end time progress 0.269 through 1
+2382 2415:                                                     skill false: end time progress 0.31 through 0
+2499 3219 3904:                                                skill false: end time progress 0.269 through 1
+2499:                                                          skill false: end time progress 0.269 through 1
+3219:                                                          skill false: end time progress 0.31 through 0
+3904:                                                          skill false: end time progress 0.31 through 0
+# => the one read: tools/inspect/firsttimer.ts:2499, overSmall(): `if (q.broken || q.width >= 220 || ...) continue;`
