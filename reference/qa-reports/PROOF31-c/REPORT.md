@@ -11,4 +11,9 @@ Each log ends 'EXIT n'. Wait on PID 719; push each log as it lands; compare each
 - 17 lists, each 'refuse 0', PASS, EXIT 0: 1-1 161, 1-5 150, the rest 100; 2-8 has none.
 
 ## RESULTS
+- (1a) main's lock, worktree d64312fb2: 'lock: wrote 3264 builds of 102 stages', EXIT 0 (102 x 16 layouts x 2 settings = 3264).
+- (1b) lock check on 5245d8535's tree: 'lock: 89/102 stages unchanged', EXIT 0. Moved (all intended): 1-4 (platforms, collectibles, vines,
+  gen2), 2-6 (platforms, collectibles, proto.dress, vines, gen2, proto.decor), 1-8 / 2-7 / 2-9 (gen2 only), 3-1 / 3-2 (zones, proto.hints),
+  3-3 / 3-5..3-9 (zones); 3-4 unchanged. SAME 89 and SAME moved set as the last freeze. No other stage moved: no STOP.
+- Tree note: each log's HEAD line names a log commit on t-proof31-c; `git diff --stat 5245d8535 HEAD` = only reference/qa-reports/PROOF31-c/.
 (filled as each run lands)
