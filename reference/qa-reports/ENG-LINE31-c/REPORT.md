@@ -14,8 +14,12 @@ EXACT NEXT STEP (at the box line; test files only, nothing in src/):
    - GAP 300: unplanted lands ahead and walks on clean (0 climbs, 0 rescues). Planted hops toward Q and gives up; the trunk at
      x 650 is not on his way.
    - TX -30 (trunk at x 510): he catches the trunk while falling and never lands ahead.
-   Try next: GAP 300, the trunk under Q away from his fall path (about Q.x + 60), and Q's way-on point past the trunk's top, so that
-   climbing up leads him to run off again. Bar (unchanged): planted 2+ climbs back up from F; unplanted 0 climbs, 0 rescues, no
+   - GAP 300, TX -120 (trunk at x 420, under Q; logs/aheadtoy-200-300-m120.txt): unplanted lands ahead and walks on clean
+     (climbs 0, rescues 0). Planted climbs the trunk back up from F onto Q ONCE, then stands on Q hopping at the trunk's top until
+     the cap ('a drop of 300 px ahead, a trunk beside him, the way on is 300 px down'). The old counter keeps onFloor once it is set,
+     so it counts 27 here; a counter that needs him back on F before each climb counts 1. The bar says "climbs back up from the
+     floor and falls again, twice or more". So count only climbs that start from F, and shape Q so that the way past the trunk's top
+     runs him off Q again (as roll 26's did). Bar (unchanged): planted 2+ climbs back up from F; unplanted 0 climbs, 0 rescues, no
    'on a trunk|fell back down'. Then replace ahead26 with the toy (both tests, :477 and :484).
 3. DONE: moonBots.test.ts (the test is now :100, was :80): traced, then re-pinned by a hand-built shape (8d63b32ee). The read is
    tools/inspect/firsttimer.ts:2499, overSmall(): `if (q.broken || q.width >= 220 || ...) continue;`. A closed flower is no longer a
