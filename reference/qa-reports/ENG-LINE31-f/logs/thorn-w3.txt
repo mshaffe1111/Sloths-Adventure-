@@ -1,0 +1,10 @@
+errors [] pieces 198 rerolls 0
+hurt {"id":6,"x":760,"y":1275,"w":86}
+  wood {"id":3,"x":846,"x1":1099,"y":927,"type":"solid"}
+  wood {"id":4,"x":537,"x1":760,"y":1121,"type":"solid"}
+  wood {"id":71,"x":760,"x1":912,"y":1121,"type":"solid"}
+  wood {"id":72,"x":912,"x1":1213,"y":1121,"type":"solid"}
+  wood {"id":7,"x":720,"x1":760,"y":1275,"type":"solid"}
+  wood {"id":6,"x":760,"x1":846,"y":1275,"pit":"hurt","type":"solid"}
+  wood {"id":8,"x":846,"x1":886,"y":1275,"type":"solid"}
+drop [{"x0":760,"x1":846,"lipY":927,"ends":{"kind":"heart","to":"take-off"},"look":"hurt-art"},{"x0":741,"x1":760,"lipY":1756,"ends":{"kind":"floor","y":2401},"look":"ground"},{"x0":784,"x1":795,"lipY":2225,"ends":{"kind":"floor","y":3062},"look":"ground"},{"x0":809,"x1":825,"lipY":3062,"ends":{"kind":"floor","y":3569},"look":"ground"},{"x0":748,"x1":868,"lipY":3499,"ends":{"kind":"floor","y":3569},"look":"ground"},{"x0":820,"x1":839,"lipY":4036,"ends":{"kind":"floor","y":4551},"look":"ground"},{"x0":773,"x1":884,"lipY":4481,"ends":{"kind":"floor","y":4551},"look":"ground"},{"x0":818,"x1":835,"lipY":5019,"ends":{"kind":"floor","y":5533},"look":"ground"},{"x0":787,"x1":889,"lipY":5463,"ends":{"kind":"floor","y":5533},"look":"ground"},{"x0":726,"x1":738,"lipY":8190,"ends":{"kind":"floor","y":8712},"look":"ground"},{"x0":659,"x1":749,"lipY":8642,"ends":{"kind":"floor","y":8712},"look":"ground"},{"x0":779,"x1":795,"lipY":9864,"ends":{"kind":"floor","y":10329},"look":"ground"},{"x0":686,"x1":778,"lipY":10329,"ends":{"kind":"floor","y":10399},"look":"ground"},{"x0":700,"x1":718,"lipY":10830,"ends":{"kind":"floor","y":11310},"look":"ground"}]
