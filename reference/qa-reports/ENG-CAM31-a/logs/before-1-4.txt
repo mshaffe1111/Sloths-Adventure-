@@ -1,0 +1,33 @@
+upright 1-4 L0 {"seed":16847,"travel":"up","W":1280,"walls":{"minX":20,"maxX":1260},"view":[440,952.2051282051282],"turns":[{"x":1144,"from":10888,"to":10607},{"x":88,"from":10067,"to":9706},{"x":1036,"from":9706,"to":9425},{"x":148,"from":9025,"to":8744},{"x":1192,"from":8384,"to":8103},{"x":566,"from":7743,"to":7518},{"x":138,"from":7518,"to":7237},{"x":773,"from":6837,"to":6612},{"x":1181,"from":6612,"to":6131},{"x":233,"from":5891,"to":5610},{"x":1192,"from":5610,"to":5329},{"x":549,"from":4949,"to":4668},{"x":1097,"from":4628,"to":4347},{"x":364,"from":3927,"to":3646},{"x":1012,"from":3606,"to":3325},{"x":458,"from":2965,"to":2684},{"x":1066,"from":2644,"to":2363},{"x":324,"from":1923,"to":1642},{"x":872,"from":1602,"to":1321},{"x":184,"from":641,"to":360}]}
+STILL 1-4-L0-turn0-right-upright-before-c8a6ee28d.jpg at x=1260 y=10387 camX=840 body(css)=[353,392] trunk(css)=269 viewCss=390 margin=-2
+STILL 1-4-L0-turn1-left-upright-before-c8a6ee28d.jpg at x=20 y=9425 camX=0 body(css)=[-2,37] trunk(css)=78 viewCss=390 margin=-2
+STILL 1-4-L0-turn2-right-upright-before-c8a6ee28d.jpg at x=1260 y=9706 camX=840 body(css)=[353,392] trunk(css)=174 viewCss=390 margin=-2
+STILL 1-4-L0-turn3-left-upright-before-c8a6ee28d.jpg at x=20 y=8744 camX=0 body(css)=[-2,37] trunk(css)=131 viewCss=390 margin=-2
+STILL 1-4-L0-turn4-right-upright-before-c8a6ee28d.jpg at x=1260 y=8384 camX=840 body(css)=[353,392] trunk(css)=312 viewCss=390 margin=-2
+STILL 1-4-L0-turn6-left-upright-before-c8a6ee28d.jpg at x=20 y=7518 camX=0 body(css)=[-2,37] trunk(css)=122 viewCss=390 margin=-2
+STILL 1-4-L0-turn8-right-upright-before-c8a6ee28d.jpg at x=1260 y=6131 camX=840 body(css)=[353,392] trunk(css)=302 viewCss=390 margin=-2
+STILL 1-4-L0-turn9-left-upright-before-c8a6ee28d.jpg at x=20 y=5329 camX=0 body(css)=[-2,37] trunk(css)=207 viewCss=390 margin=-2
+STILL 1-4-L0-turn10-right-upright-before-c8a6ee28d.jpg at x=1260 y=5610 camX=840 body(css)=[353,392] trunk(css)=312 viewCss=390 margin=-2
+STILL 1-4-L0-turn12-right-upright-before-c8a6ee28d.jpg at x=1260 y=4347 camX=840 body(css)=[353,392] trunk(css)=228 viewCss=390 margin=-2
+STILL 1-4-L0-turn13-left-upright-before-c8a6ee28d.jpg at x=20 y=3325 camX=0 body(css)=[-2,37] trunk(css)=323 viewCss=390 margin=-2
+STILL 1-4-L0-turn14-right-upright-before-c8a6ee28d.jpg at x=1260 y=3064 camX=840 body(css)=[353,392] trunk(css)=152 viewCss=390 margin=-2
+STILL 1-4-L0-turn16-right-upright-before-c8a6ee28d.jpg at x=1260 y=2022 camX=840 body(css)=[353,392] trunk(css)=200 viewCss=390 margin=-2
+STILL 1-4-L0-turn17-left-upright-before-c8a6ee28d.jpg at x=20 y=1321 camX=0 body(css)=[-2,37] trunk(css)=287 viewCss=390 margin=-2
+STILL 1-4-L0-turn19-left-upright-before-c8a6ee28d.jpg at x=20 y=360 camX=0 body(css)=[-2,37] trunk(css)=163 viewCss=390 margin=-2
+sideways 1-4 L0 {"seed":16847,"travel":"up","W":1280,"walls":{"minX":20,"maxX":1260},"view":[1168.6153846153845,540],"turns":[{"x":1144,"from":10888,"to":10607},{"x":88,"from":10067,"to":9706},{"x":1036,"from":9706,"to":9425},{"x":148,"from":9025,"to":8744},{"x":1192,"from":8384,"to":8103},{"x":566,"from":7743,"to":7518},{"x":138,"from":7518,"to":7237},{"x":773,"from":6837,"to":6612},{"x":1181,"from":6612,"to":6131},{"x":233,"from":5891,"to":5610},{"x":1192,"from":5610,"to":5329},{"x":549,"from":4949,"to":4668},{"x":1097,"from":4628,"to":4347},{"x":364,"from":3927,"to":3646},{"x":1012,"from":3606,"to":3325},{"x":458,"from":2965,"to":2684},{"x":1066,"from":2644,"to":2363},{"x":324,"from":1923,"to":1642},{"x":872,"from":1602,"to":1321},{"x":184,"from":641,"to":360}]}
+STILL 1-4-L0-turn0-right-sideways-before-c8a6ee28d.jpg at x=1260 y=10387 camX=111 body(css)=[814,845] trunk(css)=746 viewCss=844 margin=-1
+STILL 1-4-L0-turn1-left-sideways-before-c8a6ee28d.jpg at x=20 y=9425 camX=0 body(css)=[-1,30] trunk(css)=64 viewCss=844 margin=-1
+STILL 1-4-L0-turn2-right-sideways-before-c8a6ee28d.jpg at x=1260 y=9706 camX=111 body(css)=[814,845] trunk(css)=668 viewCss=844 margin=-1
+STILL 1-4-L0-turn3-left-sideways-before-c8a6ee28d.jpg at x=20 y=8744 camX=0 body(css)=[-1,30] trunk(css)=107 viewCss=844 margin=-1
+STILL 1-4-L0-turn4-right-sideways-before-c8a6ee28d.jpg at x=1260 y=8384 camX=111 body(css)=[814,845] trunk(css)=780 viewCss=844 margin=-1
+STILL 1-4-L0-turn6-left-sideways-before-c8a6ee28d.jpg at x=20 y=7518 camX=0 body(css)=[-1,30] trunk(css)=100 viewCss=844 margin=-1
+STILL 1-4-L0-turn8-right-sideways-before-c8a6ee28d.jpg at x=1260 y=6131 camX=111 body(css)=[814,845] trunk(css)=773 viewCss=844 margin=-1
+STILL 1-4-L0-turn9-left-sideways-before-c8a6ee28d.jpg at x=20 y=5329 camX=0 body(css)=[-1,30] trunk(css)=168 viewCss=844 margin=-1
+STILL 1-4-L0-turn10-right-sideways-before-c8a6ee28d.jpg at x=1260 y=5610 camX=111 body(css)=[814,845] trunk(css)=780 viewCss=844 margin=-1
+STILL 1-4-L0-turn12-right-sideways-before-c8a6ee28d.jpg at x=1260 y=4347 camX=111 body(css)=[814,845] trunk(css)=712 viewCss=844 margin=-1
+STILL 1-4-L0-turn13-left-sideways-before-c8a6ee28d.jpg at x=20 y=3325 camX=0 body(css)=[-1,30] trunk(css)=263 viewCss=844 margin=-1
+STILL 1-4-L0-turn14-right-sideways-before-c8a6ee28d.jpg at x=1260 y=3064 camX=111 body(css)=[814,845] trunk(css)=650 viewCss=844 margin=-1
+STILL 1-4-L0-turn16-right-sideways-before-c8a6ee28d.jpg at x=1260 y=2022 camX=111 body(css)=[814,845] trunk(css)=689 viewCss=844 margin=-1
+STILL 1-4-L0-turn17-left-sideways-before-c8a6ee28d.jpg at x=20 y=1321 camX=0 body(css)=[-1,30] trunk(css)=234 viewCss=844 margin=-1
+STILL 1-4-L0-turn19-left-sideways-before-c8a6ee28d.jpg at x=20 y=360 camX=0 body(css)=[-1,30] trunk(css)=133 viewCss=844 margin=-1
+EXIT 0
