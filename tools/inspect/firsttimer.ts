@@ -1824,8 +1824,9 @@ export class FirstTimerRun {
   private punchAt: number | null = null;
   /** (SKILLS.ringToCall) the stone he means to ring, the moment he saw its patch's cloud come in (-1: not seen in), and, once rung, the
    *  animal it called: he stands back until it is cleared (chased off) or back on its round at rest (ringPlan) */
-  /** (SKILLS.baitAndClimb) once he has dropped loud as the bait: when, the root he goes up, the animal he called and the ground he landed on */
-  private bait: { from: number; root: Vine; m: number; groundY: number } | null = null;
+  /** (SKILLS.baitAndClimb) once he has dropped loud as the bait: when, the root he goes up, the animal he called, the ground he lands on
+   *  and when he landed there (-1: not yet; the wait for the animal runs from his landing, ENG-LINE31-p) */
+  private bait: { from: number; root: Vine; m: number; groundY: number; landed: number } | null = null;
   private ringGoal: SoundPost | null = null;
   private cloudInAt = -1;
   private callWait: { m: number; from: number; until: number; back: Pad } | null = null;
@@ -5377,7 +5378,11 @@ export class FirstTimerRun {
     const zones = (this.sim.stage as { zones?: [] }).zones ?? [];
     if (this.bait) {
       const b = this.bait, m = c.members[b.m];
-      const done = !m || m.cleared || (t > b.from + 1.5 && m.s.phase === 'rest') || t > b.from + 10;
+      // (he waits on what he watches: the animal taking the bait, which can only begin once he has landed loud. Timed from his decision,
+      // a slow walk to the edge (the child, 140 px back: 1.5 s still on the ledge, the bait toy) ended the wait before he dropped, the
+      // animal at rest because nothing had called it yet. lureBots :186, ENG-LINE31-p)
+      if (b.landed < 0 && p.grounded && !p.climbing && Math.abs(feet - b.groundY) < 12) b.landed = t;
+      const done = !m || m.cleared || (b.landed >= 0 && t > b.landed + 1.5 && m.s.phase === 'rest') || t > b.from + 10;
       if (done) {
         this.bait = null;
         return null;
@@ -5420,7 +5425,7 @@ export class FirstTimerRun {
     const hears = m.s.phase === 'rest' && Math.abs(m.s.x - landX) <= n.r - 60;
     const go = glow && hears;
     if (go) {
-      this.bait = { from: t, root, m: mi, groundY: below.y };
+      this.bait = { from: t, root, m: mi, groundY: below.y, landed: -1 };
       return fdir > 0 ? { right: true } : { left: true };
     }
     if (toEdge < 30) return fdir > 0 ? { left: true } : { right: true };
