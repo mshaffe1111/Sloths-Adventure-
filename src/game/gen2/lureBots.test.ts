@@ -50,14 +50,14 @@ import type { CastPlay } from '../castPlay.ts';
 /** the toy plays on its own listed draft row (withTestStage refuses a listed row; another id loses 3-2's level row): the row's kit is
  *  swapped for the toy's for the run and put back after (test-only) */
 const LURE_TOY = DRAFT;
-function callRun(who: FirstTimer) {
-  const { st, kit, seed } = built();
+function callRun(who: FirstTimer, luck = false) {
+  const { st, kit, seed } = built(luck);
   const dict: string[] = [];
   const packed = packPlan({ seed: st.gen2.seed, rerolls: st.gen2.rerolls, plan: st.gen2.plan, foes: [...keptFoes(st)] }, dict);
   // (the game builds the setting's own roll from the pinned plan: on Easy the toy stands elsewhere, so it is read off the Easy build)
   const ref = who.setting === 'easy' ? buildGen2Stage({ config: lureCfg, kit, seed, difficulty: 'easy' }) : st;
   const stone = ref.proto!.cast!.sounds![0];
-  const e0 = toyOcelot(ref, stone, ref.proto!.cast!.lures![0])!;
+  const e0 = toyOcelot(ref, stone, ref.proto!.cast!.lures![0], luck)!;
   const row = LISTED[LURE_TOY] as { kit: () => typeof kit }, realKitOf = row.kit;
   row.kit = () => kit;
   return (() => {
@@ -122,6 +122,17 @@ test('RING TO CALL, every tier on Easy (the toy read off the Easy build): each R
   SKILLS.ringToCall = false;
   try {
     assert.deepEqual(EASY.map(([n, w]) => [n, callRun(w)] as const).filter(([, q]) => q.rang).map(([n, q]) => `${n}: ${fmt(q)}`), []);
+  } finally {
+    SKILLS.ringToCall = was;
+  }
+});
+
+test("THE CALL's rule, PLANTED: the luck clear (lureHarness.ts luckSection: the toy's prowler's round the whole floor, over the cloud): with the skill off a tier on Normal still clears it, its own hunt of him bringing it in (RED; the toy as laid, ROUND short of the patch, clears none with the skill off)", () => {
+  const was = SKILLS.ringToCall;
+  SKILLS.ringToCall = false;
+  try {
+    const runs = TIERS.map(([n, w]) => [n, callRun(w, true)] as const);
+    assert.ok(runs.some(([, q]) => q.clear), `the luck toy with the skill off: no tier cleared, so the plant is not live (${runs.map(([n, q]) => `${n}: ${fmt(q)}`).join('; ')})`);
   } finally {
     SKILLS.ringToCall = was;
   }

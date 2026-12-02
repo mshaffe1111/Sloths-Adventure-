@@ -250,27 +250,37 @@ test("in the engine's cast (CastPlay): he walks in on a boa that lies by the eag
   assert.notEqual(bare.way, 'lure');
 });
 
-// THE CALL's verdict (ENG-LURE item 3, R-165.502): a spore patch (a lure post whose fear is a zone) is a call beat's patch: a laid stone
-// rings within the bell's reach of it (noise.ts NOISE.bellHear, 680) over the round of an animal that fears it, and the patch sits on
-// that round (patrolMinX..patrolMaxX). World 3's ocelot fears spore (predators/world3.ts).
-test("the call's verdict: a spore patch and a stone within the bell's reach of it, both on one ocelot's round, is fair; the stone moved 700 px off, the stone off the round, the patch off the round, or no stone, each named (planted reds)", () => {
-  const stone = (x: number) => ({ x, y: G, w: 60, h: 70, sound: 'bell' as const });
-  const call = (ocelotX: number, patchX: number, stones: number[], over: Partial<Enemy> = {}) => ({
-    enemies: [beast('ocelot', ocelotX, { patrolMinX: ocelotX - 200, patrolMaxX: ocelotX + 200, ...over })], platforms: plats,
-    cast: { kinds: ['ocelot'], lures: [post(patchX, 'spore', 90)], sounds: stones.map(stone) },
+// THE CALL's verdict (ENG-LURE item 3, R-165.502), to THE CALL's rule (the lead's ruling (a), 12-02; ENG-LINE31-m): a spore patch (a lure
+// post whose fear is a zone) is a call beat's patch: a laid stone rings within the bell's reach of it (noise.ts NOISE.bellHear, 680); an
+// ocelot (it fears spore, predators/world3.ts) walks the floor it sits on with its round ending before the patch's reach; and a stone on
+// that floor rings over the patch and the ocelot's whole round. The old shape (the stone and the patch both on the round) is the LUCK CLEAR.
+test("the call's verdict: the patch and a stone on an ocelot's floor, its round ending before the patch's reach, the stone ringing over the patch and the whole round, is fair; the luck clear (the round over the patch), the stone 700 px off, the stone short of the round's far end, the stone or the patch on another floor, or no stone, each named (planted reds)", () => {
+  const stone = (x: number, y = G) => ({ x, y, w: 60, h: 70, sound: 'bell' as const });
+  const call = (ocelotX: number, round: [number, number], patch: LurePost, stones: Array<ReturnType<typeof stone>>) => ({
+    enemies: [beast('ocelot', ocelotX, { patrolMinX: round[0], patrolMaxX: round[1] })], platforms: plats,
+    cast: { kinds: ['ocelot'], lures: [patch], sounds: stones },
   });
-  assert.deepEqual(callFaults(call(600, 650, [450]), 3), [], 'the call laid fair: the stone and the patch both on the round (400..800), 200 px apart');
-  // (planted red 1: the stone moved 700 px off: it rings nowhere near the patch)
-  assert.deepEqual(callFaults(call(600, 650, [-50]), 3), ['call patch at 650 (spore): no stone rings within 680 px of it']);
-  // (planted red 1b: the stone within the bell's reach of the patch but off the round (300, the round 400..800))
-  assert.deepEqual(callFaults(call(600, 650, [300]), 3), ['call patch at 650 (spore): no stone within its reach stands on the round it sits on']);
-  // (planted red 2: no stone at all)
-  assert.deepEqual(callFaults(call(600, 650, []), 3), ['call patch at 650 (spore): no stone rings within 680 px of it']);
-  // (planted red 3: the patch off the round (the round 400..800, the patch at 900))
-  assert.deepEqual(callFaults(call(600, 900, [450]), 3), ['call patch at 900 (spore): it sits on no round of an animal that fears it']);
+  // (the call laid fair: the bank 0-1200, the patch at 400 (reach 310-490), the stone at 330, the round 700-950: the call walks it 250 px
+  //  past its round's near end to the stone)
+  assert.deepEqual(callFaults(call(800, [700, 950], post(400, 'spore', 90), [stone(330)]), 3), [], 'the call laid fair');
+  // (planted red 1, THE LUCK CLEAR: the old fair shape, the round 400-800 over the patch at 650 and the stone at 450 on it)
+  assert.deepEqual(callFaults(call(600, [400, 800], post(650, 'spore', 90), [stone(450)]), 3),
+    ['call patch at 650 (spore): a luck clear: the ocelot\'s round 400-800 runs into its reach (560-740)']);
+  // (planted red 2: the stone moved 700 px off: it rings nowhere near the patch)
+  assert.deepEqual(callFaults(call(800, [700, 950], post(400, 'spore', 90), [stone(-370)]), 3), ['call patch at 400 (spore): no stone rings within 680 px of it']);
+  // (planted red 3: the stone rings over the patch but not over the round's far end (1150 is 820 px from it))
+  assert.deepEqual(callFaults(call(900, [700, 1150], post(400, 'spore', 90), [stone(330)]), 3),
+    ['call patch at 400 (spore): no stone on its floor rings within 680 px of it and of the whole round of an animal that walks it']);
+  // (planted red 4: the stone on the floor 300 px under the bank)
+  assert.deepEqual(callFaults(call(800, [700, 950], post(400, 'spore', 90), [stone(330, G + 300)]), 3),
+    ['call patch at 400 (spore): no stone on its floor rings within 680 px of it and of the whole round of an animal that walks it']);
+  // (planted red 5: no stone at all)
+  assert.deepEqual(callFaults(call(800, [700, 950], post(400, 'spore', 90), []), 3), ['call patch at 400 (spore): no stone rings within 680 px of it']);
+  // (planted red 6: the patch on the floor under the bank, where no ocelot walks)
+  assert.deepEqual(callFaults(call(800, [700, 950], post(400, 'spore', 90, G + 300), [stone(330)]), 3), ['call patch at 400 (spore): no animal that fears it walks the floor it sits on']);
   // (not a call: a lure post of a creature's fear is lureFaults' to judge, and a stone with no patch is a noise beat: no call fault)
-  assert.deepEqual(callFaults({ ...call(600, 650, [300]), cast: { kinds: ['ocelot'], lures: [], sounds: [stone(450)] } }, 3), []);
-  // (an animal that does not fear spore does not make a round for it)
-  assert.deepEqual(callFaults({ ...call(600, 650, [300]), enemies: [beast('snake', 600, { patrolMinX: 400, patrolMaxX: 800 })], cast: { kinds: ['snake'], lures: [post(650, 'spore', 90)], sounds: [stone(450)] } }, 3),
-    ['call patch at 650 (spore): it sits on no round of an animal that fears it']);
+  assert.deepEqual(callFaults({ ...call(800, [700, 950], post(400, 'spore', 90), [stone(330)]), cast: { kinds: ['ocelot'], lures: [], sounds: [stone(330)] } }, 3), []);
+  // (an animal that does not fear spore walks no floor for it)
+  assert.deepEqual(callFaults({ ...call(800, [700, 950], post(400, 'spore', 90), [stone(330)]), enemies: [beast('snake', 800, { patrolMinX: 700, patrolMaxX: 950 })], cast: { kinds: ['snake'], lures: [post(400, 'spore', 90)], sounds: [stone(330)] } }, 3),
+    ['call patch at 400 (spore): no animal that fears it walks the floor it sits on']);
 });
