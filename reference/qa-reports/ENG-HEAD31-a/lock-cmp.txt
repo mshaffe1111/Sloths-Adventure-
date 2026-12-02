@@ -1,0 +1,4 @@
+ENG-HEAD31-a THE LOCK: lockall.ts --layouts 16 --out on c8a6ee28d (lock-base-c8a6ee28d.json) and on the fix 9fd4a515c (lock-fix-9fd4a515c.json; later commits on the branch change only a doc comment and reports)
+cmp: IDENTICAL
+LOCK counts: 3264 builds of 102 stages; 0 builds moved in 0 stages
+EXIT 0

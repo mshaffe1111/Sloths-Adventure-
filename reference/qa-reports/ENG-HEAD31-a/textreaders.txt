@@ -1,0 +1,275 @@
+text-readers (D168): 15 files: src/game/gen2/hurtFloor.test.ts src/audio/sfxGame.test.ts src/game/bossTells.test.ts src/game/bounceAura.test.ts src/game/chasePiece.test.ts src/game/dotTips.test.ts src/game/gen2/judgedTable.test.ts src/game/gen2/seedListChunk.test.ts src/game/gen2/verdicts.test.ts src/game/movesJournal.test.ts src/game/pacerBehindBanks.test.ts src/game/pieceHook.test.ts src/game/playerText.test.ts src/game/w5QA5.test.ts src/game/weatherDrift.test.ts 
+# Subtest: the stingers are in the music's key: every note and chord tone is a note of its scale
+# Subtest: the checkpoint stinger is about a second, and bright (it climbs to the octave and above)
+# Subtest: twelve puzzle sounds, and every puzzle event the stages fire has one of them
+# Subtest: every puzzle sound has its recorded takes (sfxRec.ts recForPuzzle)
+# Subtest: an orchestra file names its loop exactly (SN-8): start in ms and, for a held note, length in samples
+# Subtest: 1-10: Dot's tip comes before the first lunge, which rears back for at least 0.6 s with a hiss
+# Subtest: 3-10: in the dark the Prowler is drawn back over it, faintly while he prowls and lit as he winds up and strikes
+# Subtest: the hit pop says what came off the bar: half a hit, one, or two
+# Subtest: 3-10: his body never hurts by touch, before a move or during one: only his strikes do
+# Subtest: 3-10: everything that hurts when the pounce lands is inside the ring, and nothing hurts before he comes down onto it
+# Subtest: 3-10 on a fresh phone: Dot's first-time tips are said (the opening, and each move the first time), and the new look keeps them
+# Subtest: 1-10 upright: the tree, the stump and the vine stay in view through every lunge
+# Subtest: 3-10: a hero near him who dodges LEFT out of the ring to the wall still meets his back when he lands (QA repro), both ways up
+# Subtest: 1-10: his coils never hurt by touch, and Dot's cracking-stump line waits until Pokey stands on the cracking stump
+# Subtest: 3-10: a move's first wind-up, when Dot names it, runs long enough to read her line before it strikes
+# Subtest: 2-10, 4-10 and 5-10: the body never hurts by touch while the boss winds up (QA, Matt's 2up4: 4 of 8 hearts in 2-10 were touching a winding-up caiman)
+# Subtest: 2-10: Pokey standing against the caiman through his wind-ups is never hurt before a move begins
+# Subtest: the rim is the painted cap: centred on it, inside it, every world and width (red on the old ring: centre 2 px under the top, half-height 30)
+# Subtest: no rim while the cap is not drawn: before the sheet is in, bounceAuraBox gives nothing (an empty ring is what we are removing)
+# Subtest: the engine draws the mushrooms' rim from bounceAuraBox, never the old fixed ring
+# Subtest: chase piece 1-2 Normal: in stride he is never caught; the branch falls behind him; each front stops at its fork, which stays whole
+# Subtest: chase piece 1-2 Normal: he stops on a stretch: caught within the stop budget, a heart (not a life), back at his flag, the branch whole
+# Subtest: chase piece 1-2 Normal: still on a living fork for 20 s he is never caught, even at its very edge; a fall off the branch is a heart and the flag
+# Subtest: chase piece 1-2 Easy: in stride he is never caught; the branch falls behind him; each front stops at its fork, which stays whole
+# Subtest: chase piece 1-2 Easy: he stops on a stretch: caught within the stop budget, a heart (not a life), back at his flag, the branch whole
+# Subtest: chase piece 1-2 Easy: still on a living fork for 20 s he is never caught, even at its very edge; a fall off the branch is a heart and the flag
+# Subtest: chase piece 2-1 Normal: in stride he is never caught; the branch falls behind him; each front stops at its fork, which stays whole
+# Subtest: chase piece 2-1 Normal: he stops on a stretch: caught within the stop budget, a heart (not a life), back at his flag, the branch whole
+# Subtest: chase piece 2-1 Normal: still on a living fork for 20 s he is never caught, even at its very edge; a fall off the branch is a heart and the flag
+# Subtest: chase piece 2-1 Easy: in stride he is never caught; the branch falls behind him; each front stops at its fork, which stays whole
+# Subtest: chase piece 2-1 Easy: he stops on a stretch: caught within the stop budget, a heart (not a life), back at his flag, the branch whole
+# Subtest: chase piece 2-1 Easy: still on a living fork for 20 s he is never caught, even at its very edge; a fall off the branch is a heart and the flag
+# Subtest: chase piece: a stage that lays no chase starts none; every stage that lays one starts exactly one, and nothing else collapses beside it
+# Subtest: chase piece: a lay that cannot run is refused by name, never run
+# Subtest: piece hook on 1-2: a piece's toFlag hurt is a heart and back to his flag (no knock, safe time or not), every piece put back
+# Subtest: piece hook on 3-3: a piece's toFlag hurt is a heart and back to his flag (no knock, safe time or not), every piece put back
+# Subtest: a chase section is never painted as ground: paintedPlatforms leaves it to its chase drawer, even laid thin with a branch style
+# Subtest: a chase section is never in the plain draw list (the list drawn before the painted art is ready), on any stage that has one
+# Subtest: the trailing edge (C4): baked once per screen size, ONE drawImage a frame and no gradient, at the break (or the edge) at his feet, alpha by gap; baked again on a new size or a lost canvas (D6)
+# Subtest: Tips: at least 30 s between lines that can wait; a new hazard, the locked exit and a first move need not wait
+# Subtest: Tips says only what is new: a stage line about a thing already taught, a reminder or chatter is for Help
+# Subtest: no puzzle gives the answer on entry: a room names the problem; the nudge and the move come only on struggle (the move on Help only)
+# Subtest: a tip is heard only once it has been shown (DOT-1): one the setting dropped, or that waited until it was old news, is kept for later
+# Subtest: a New Game, or "Hear Dot's tips again", teaches it all again
+# Subtest: Tips: no more than two lines start in any 30 s, a warning or a first-time hazard about to hit aside
+# Subtest: a watcher's pass: one call to hide, not three in other words, even when the warning would cut in over a tip
+# Subtest: the control test: the opener teaches the jump and gap 3 the double jump (qa-fix-e, Matt-approved rows ctest.gaps and ctest.gap3)
+# Subtest: no ring and no arrow, for good (Matt, 2026-10-29: "Lets remove this from the game. Its ugly and gives everything away.")
+# Subtest: nothing marks the answer: no ring, arrow, twinkle or sparkle on a puzzle piece, Easy or Normal (Matt, 2026-10-29: "that horrible blue pointer, the helper, I want that out")
+# Subtest: a zone line is the fallback: a dark zone whose lights sleep says darkStill, never where the stage's own teach of the dark already played
+# Subtest: one line for one lesson: zoneLineWaits holds a zone's fallback while the stage's own teach of the same thing is still to come
+# Subtest: World 8 does not share darkStill: no World 8 dark zone has a sleeping light, so zoneLine gives it the fireflies' line
+# Subtest: a zone line is said only when he is near the zone on BOTH axes: never from a zone far below (or above) him
+#   Normal: the hollow 1762..1887, hurt line y 702; put back at x 1682, 1682
+#   put-back from past the pillar at 1780: x 1682 (the ledge ends at 1762)
+#   put-back from past an island at 1780..1870: x 1825
+# Subtest: laid (normal): each hollow's floor is ONE marked piece at the manifest's depth under the lip, no climb-out, and a zone lip to lip with the floor's top as its hurt line
+# Subtest: laid (easy): each hollow's floor is ONE marked piece at the manifest's depth under the lip, no climb-out, and a zone lip to lip with the floor's top as its hurt line
+# Subtest: without the mark the same kit lays its pits as today (a floor and steps out, no hurt line); with the mark and NO row the roll fails by name
+# Subtest: typed: a hollow is a heart drop with its own look; a world whose painter draws no hurt floor fails drop.look-lies by name
+# Subtest: drop.look-lies covers all three ways: a soft look, a lethal look and the hurt look never stand in for one another (planted)
+# Subtest: hazard.untaught (planted): no hurt drop starts before the END of the lesson's showing piece, none within the row's clearStart of the spawn; the lesson's own chain after `show` passes
+# Subtest: hazard.untaught reads the world's own lesson name off the built stage: the stub roll carries its row, and its showing piece's end once a section teaches the lesson
+# Subtest: the level check never stands him on a hurt floor: a hollow too wide to jump is not crossed by way of its floor (planted)
+# Subtest: hurt, Normal, the real engine with the real heartFall and loseLife: 3 falls are 3 hearts, the last one a life; each sets him back on the ledge he left
+# Subtest: hurt, Easy, the real engine: 3 falls are 0 hearts and 0 lives, each a set-back that blinks
+# Subtest: the floor itself is never where he is put back, and standing on it is the fall (no walking the hollow)
+# Subtest: the put-back: a pillar (a mushroom on it, hurt floor on both sides) is never the put-back spot; the last ledge that is not one is
+# Subtest: the put-back: an island (hurt floor on both sides, NO mushroom on it) is a put-back spot: a fall past it sets him back on the island
+# Subtest: the put-back: on a ledge with a mushroom he is put back short of the mushroom, never inside the cap
+# Subtest: the pit painter is the world's data (INT-E): World 1's kit carries it, so dropsOf draws its thorn bed and pits; a world with none paints nothing
+# Subtest: general by data: no engine line says what the floor IS (the grep, counted against the base)
+# Subtest: the table: a stage is judged where it has a row; Easy is easy-any; a stage with no row is not judged
+# Subtest: the lookups take the judged stage's own id: 1-1's figures are what they were, and a stage with no row has none on Normal, by name
+# Subtest: any stage: one table line and the fixture stage is judged (a planted 300 px gap refused band.out); without the line it is notJudged
+# Subtest: the promises read the table and the stage's brief, never a stage id: floor.unmarked judges every judged stage, the double's where the brief teaches it
+# Subtest: a chain hop is a section kind, judged cap centre to cap centre (S) against chain.md §3 by the step between the two caps; band.out names it (planted)
+# Subtest: no stage id in reach.ts or verdicts.ts: the table is world data (worlds/stageTable.ts), JUDGED reads its rows
+# Subtest: the game's main script reaches no list file by a static import; the index loads each list lazily (planted)
+# Subtest: every stage in the index has its list file, and the index's own size does not depend on a list's length
+# Subtest: the clean planted 1-1 roll is accepted on both settings, nothing left unjudged but the first run (judged on its layout)
+# Subtest: ALL_VERDICTS is the union, in order, read off verdicts.types.ts
+# Subtest: arc.single-gap-over: Easy 140 px is past a flick from 70 px (132); Normal 150 past the 143 band rule
+# red: arc.single-gap-over: single-gap at x 400 (s1): 140 px, past a flick's 132
+# red: arc.single-gap-over: single-gap at x 400 (s1): 150 px, past a flick's 143
+# Subtest: arc.single-rise-over: a 120 px single rise is over the flick climb (117, thin)
+# red: arc.single-rise-over: single-rise at x 400 (s1): 120 px, over a flick's climb 117
+# Subtest: block.lesser-passes: a 200 px "double" gap one jump crosses (246); a 120 px "double" rise one jump climbs (123); a 212 px bounce + air test a bounce alone climbs (223); a 120 px bounce teach one jump climbs (123)
+# red: block.lesser-passes: double-test-gap at x 400 (s1): one jump crosses 246, the block is 200
+# red: block.lesser-passes: double-teach-rise at x 400 (s1): one jump climbs 123, the block is 120
+# red: block.lesser-passes: bounce-air-test at x 400 (s1): a bounce alone climbs 223, the block is 212
+# red: block.lesser-passes: bounce-teach at x 400 (s1): one jump climbs 123, the block is 120
+# Subtest: the bounce teach is a plain bounce (POLISH-7, bands.md §4 "the other way"): 174-180 px over the floor passes on both settings, a double climbing it too; 168 is under the band, 186 over
+# red: band.out: bounce-teach at x 400 (s1): 168 px, under the band's 174
+# red: band.out: bounce-teach at x 400 (s1): 186 px, over the band's 180
+# Subtest: the double teach's first rise is comfortably doable (POLISH-8, R-165.228, the lead's ruling 11-14): 128-132 px passes on both settings (one jump climbs 123, the 5 px spare holds); Normal's old 136 is over the band, 127 under it, 126 spare-thin
+# red: band.out: double-teach-first at x 400 (s1): 136 px, over the band's 132
+# red: band.out: double-teach-first at x 400 (s1): 127 px, under the band's 128
+# red: block.spare-thin: double-teach-first at x 400 (s1): 3 px over what one jump reaches (123), under 5
+# Subtest: block.spare-thin: a 126 px double rise, 3 px over one jump's 123, under the 5 px spare
+# red: block.spare-thin: double-teach-rise at x 400 (s1): 3 px over what one jump reaches (123), under 5
+# Subtest: block.taught-fails: a 300 px double gap past the double flick from 70 px (283); a 330 px bounce lip past bounce + air jump (317)
+# red: block.taught-fails: double-test-gap at x 400 (s1): 300 px, past the taught double-flick's 283
+# red: block.taught-fails: bounce-air-test at x 400 (s1): 330 px, past the taught bounce-air's 317
+# Subtest: band.out: over, under, and a band that is none (Easy's double gap)
+# red: band.out: double-teach-rise at x 400 (s1): 142 px, over the band's 140
+# red: band.out: bounce-teach at x 400 (s1): 228 px, over the band's 180
+# red: band.out: double-test-gap at x 400 (s1): easy has no double-test-gap (band 'none')
+# Subtest: headroom.cuts-arc: a bough 120 px over a single gap's take-off (needs 97.2 + 48)
+# red: headroom.cuts-arc: single-gap at x 400 (s1): 120 px clear over the take-off, the single-flick needs 145
+# Subtest: floor.unmarked: a floorless gap World 1 reads as water, outside a soft zone
+# red: floor.unmarked: an unmarked floorless gap at x 2260..2600
+# Subtest: drop.lethal-in-no-lethal: a water drop on 1-1 (warned, drawn as water)
+# red: drop.lethal-in-no-lethal: a fall into water costs a life at x 1000..1300 on a no-lethal stage
+# Subtest: drop.unwarned: a lethal drop with no Dot line, and one with no sign
+# red: drop.unwarned: the lethal drop at x 1000..1300 has no Dot line
+# red: drop.unwarned: the lethal drop at x 1000..1300 has no sign
+# Subtest: drop.look-lies: a soft drop painted as water; a lethal drop drawn as ground
+# red: drop.look-lies: the soft drop at x 1000..1300 is drawn as water-art
+# red: drop.look-lies: the lethal drop at x 1000..1300 is drawn as ground
+# Subtest: drop.hurt-must-take: a hurt floor first under a descent off a storey above (ENG-THORN (a)); its own lip is the gap, accepted
+# red: drop.hurt-must-take: the hurt floor at x 1000..1088 lies under the descent at x 1040 off y 400: coming down costs a heart
+# Subtest: drop.hurt-must-take, the hurt shelf (R-165.604 (b)): a descent towerDescents marks hurt is refused, both settings, whatever drop lies on another storey in its x
+# red: drop.hurt-must-take: the hurt shelf at y 600 lies under the descent at x 1640 off y 400: coming down onto it costs a heart
+# red: drop.hurt-must-take: the hurt shelf at y 600 lies under the descent at x 1640 off y 400: coming down onto it sets him back on the storey he walked off, every time
+# red: drop.hurt-must-take: the hurt shelf at y 600 lies under the descent at x 1640 off y 400: coming down onto it costs a heart
+# Subtest: drop.untyped: a gap on the route with no Drop record
+# red: drop.untyped: a gap at x 1000..1300 the builder laid with no Drop record
+# Subtest: teach.double-no-gap-after and teach.double-gap-unsafe (Normal only, by the registry's settings)
+# red: teach.double-no-gap-after: no gap only the second jump crosses within 1,500 px of the teach (x 0)
+# red: teach.double-gap-unsafe: nothing under the double gap at 1000
+# Subtest: hazard.untaught: a hurt drop before the end of its lesson's showing piece (both settings); after it, clean (the whole rule: hurtFloor.test.ts)
+# red: hazard.untaught: a hurt drop at x 1000..1260 before the 'spikes' lesson has shown it (its showing piece ends at x 1100)
+# red: hazard.untaught: a hurt drop at x 1000..1260 before the 'spikes' lesson has shown it (its showing piece ends at x 1100)
+# Subtest: landing.dead-zone and bounce.no-purpose (Matt 11-06, 11-11): a petal log only a mid-air correction reaches; mushrooms on flat ground (the whole rule: landings.test.ts)
+# red: landing.dead-zone: a dead-zone landing at x 1080..1170 (top 672): no walk-off, full jump or bounce reaches it with margin and its arc uncut
+# red: bounce.no-purpose: a mushroom at x 300 whose bounce lands nowhere worth going (no higher road, no find, no mushroom that leads to one) | bounce.no-purpose: a mushroom at x 500 whose bounce lands nowhere worth going (no higher road, no find, no mushroom that leads to one) | bounce.no-purpose: a mushroom at x 700 whose bounce lands nowhere worth going (no higher road, no find, no mushroom that leads to one)
+# red: landing.dead-zone: a dead-zone landing at x 1080..1170 (top 672): no walk-off, full jump or bounce reaches it with margin and its arc uncut
+# red: bounce.no-purpose: a mushroom at x 300 whose bounce lands nowhere worth going (no higher road, no find, no mushroom that leads to one) | bounce.no-purpose: a mushroom at x 500 whose bounce lands nowhere worth going (no higher road, no find, no mushroom that leads to one) | bounce.no-purpose: a mushroom at x 700 whose bounce lands nowhere worth going (no higher road, no find, no mushroom that leads to one)
+# Subtest: chain.mount: a chain's first cap on a tall stem (160 px over its bank) needs more than a plain hop (R-165.138); 30 px up is a walk-on
+# red: chain.mount: the bounce cap at x 700 stands 160 px over the ground he mounts it from (x 0..1000), over a plain hop's 80 (single-rise band)
+# red: chain.mount: the bounce cap at x 700 stands 160 px over the ground he mounts it from (x 0..1000), over a plain hop's 63 (single-rise band)
+# Subtest: first-run.drift: the fixed layout built against its recorded lock
+# red: the first run (seed 7) builds ccc on easy, recorded bbb
+# Subtest: every name that can fail in a flown scope has a planted roll above (the union less reach.unflown)
+# Subtest: reach.unflown cannot fail inside a flown scope: an unflown scope (Normal on a stage never flown) states it, with the arc names, in notJudged
+# Subtest: the verdict path holds no closed-form figure: reach.ts and verdicts.ts name none, and 1-1's envelope reads the bands
+# Subtest: 5-7 (outside THE BOUNDARY) builds as on main and carries every verdict as notJudged, with its drops
+# Subtest: 7-1 (outside THE BOUNDARY) builds as on main and carries every verdict as notJudged, with its drops
+# Subtest: a bank is a block: Normal's D bank lays 136-140 and Easy's 128-132 (the block rows); a branch lip keeps the thin rows
+# Subtest: headroom: only a solid piece 50 px or taller over the take-off and the flight cuts the arc; a bough, or a bank over the landing, does not
+# Subtest: classify: a "double" place whose figure fits the single band is a single section; a declared double block stays a block
+# Subtest: 1-1's finish reach (stageGenerator finishReach): the far bank of a 256 px gap is on the route, and its flower stays
+# Subtest: floorless (the lead's ruling, 11-11): a slot is closed only by a solid piece at its lip level (top within 10 px, or one plugging the lip) across its width with no floor under it to pass in by; seed 172's deck is a real hole, seed 476's stone plugs its slot, seed 323's 23 px opening is no drop
+# Subtest: the petal pass on 1-1 judges reach with the flown arcs: a flower past a 256 px gap is not out of reach; outside 1-1 as before
+# Subtest: block.spare-thin prints its spare rounded as its measure is (4.6 prints 5, never 4)
+# Subtest: every page is complete: an id, a chapter, words and moves for touch, pad and keyboard
+# Subtest: every lesson card the game can show opens a journal page
+# Subtest: every tip a page waits for is one the game really says
+# Subtest: a new player has only the basics; the game teaching something opens its page
+# Subtest: new pages are announced once, and an older save meeting the journal is not flooded
+# Subtest: pacer behind the banks 1: drawn BEFORE the bank's face, where a bank stands over its lane (layer 'under', before the ground in the engine's frame)
+# Subtest: pacer behind the banks 2 (HOME_CODE): swept along its whole leg, nothing of it shows over a bank that stands over its lane; over a river it shows, its waterline on THAT river's surface
+# Subtest: pacer behind the banks 2 (POST_CODE): swept along its whole leg, nothing of it shows over a bank that stands over its lane; over a river it shows, its waterline on THAT river's surface
+# Subtest: pacer behind the banks 3: the leg's rivers stand at different heights, and it rides each one's own surface (never the lowest everywhere)
+# Subtest: pacer seen at both ends: waiting at its race point (before he sets it off) and docked, its whole hull is drawn over the river it lies on; home and post, both settings, seeds 1-6
+# Subtest: piece hook on 1-2: a registered piece starts, steps, hurts and respawns through the engine's one loop
+# Subtest: piece hook on 2-1: a registered piece starts, steps, hurts and respawns through the engine's one loop
+# Subtest: piece hook on 3-3: a registered piece starts, steps, hurts and respawns through the engine's one loop
+# Subtest: piece hook: render() draws every layer once, in the frame's order: 'back' behind the platforms, 'world' behind him, 'front' over him, 'screen' after the world
+# Subtest: piece hook: the registry asks a piece to draw only on the layers it names
+# Subtest: piece hook: a stage that lays none of a kind starts none of it (no ride, no ride piece)
+# Subtest: RIDE on the hook (1-2): a ride keeps its beat, carries him, and the old moving-platform loop leaves it be
+# Subtest: RIDE on the hook (2-1): a ride keeps its beat, carries him, and the old moving-platform loop leaves it be
+# Subtest: the dark zone's words: darkStill is the keeper's 3.dark.fallback word for word, and the retired zone and glow lines are gone
+# Subtest: the retired "listen" hints: the hand-built 3-1 and 3-2 say no "Stand still and listen" line, and keep their other hints
+# Subtest: player text: every known entry names a real check (a renamed list must not hide one)
+# Subtest: player text: every list has lines in it
+# Subtest: player text (known, to fix): Dot lines: exact duplicates
+# Subtest: player text: Dot lines: differ only in a number or name
+# Subtest: player text: Dot lines: banned filler
+# Subtest: player text: find hints: exact duplicates
+# Subtest: player text: find hints: differ only in a number or name
+# Subtest: player text: find hints: banned filler
+# Subtest: player text (known, to fix): find titles: exact duplicates
+# Subtest: player text: find titles: differ only in a number or name
+# Subtest: player text: find titles: banned filler
+# Subtest: player text: creature cards: exact duplicates
+# Subtest: player text: creature cards: differ only in a number or name
+# Subtest: player text: creature cards: banned filler
+# Subtest: player text: creature names: exact duplicates
+# Subtest: player text: creature names: differ only in a number or name
+# Subtest: player text: creature names: banned filler
+# Subtest: player text: creature stories: exact duplicates
+# Subtest: player text: creature stories: differ only in a number or name
+# Subtest: player text: creature stories: banned filler
+# Subtest: player text: medal names: exact duplicates
+# Subtest: player text: medal names: differ only in a number or name
+# Subtest: player text: medal names: banned filler
+# Subtest: player text: medal descriptions: exact duplicates
+# Subtest: player text (known, to fix): medal descriptions: differ only in a number or name
+# Subtest: player text: medal descriptions: banned filler
+# Subtest: player text: journal lines: exact duplicates
+# Subtest: player text: journal lines: differ only in a number or name
+# Subtest: player text: journal lines: banned filler
+# Subtest: player text (known, to fix): story beats: exact duplicates
+# Subtest: player text: story beats: differ only in a number or name
+# Subtest: player text: story beats: banned filler
+# Subtest: player text: What's New items: exact duplicates
+# Subtest: player text: What's New items: differ only in a number or name
+# Subtest: player text: What's New items: banned filler
+# Subtest: player text: journal page World 1 (old save): repeated lines
+# Subtest: player text: journal page World 1 (old save): banned filler
+# Subtest: player text: journal page World 2 (old save): repeated lines
+# Subtest: player text: journal page World 2 (old save): banned filler
+# Subtest: player text: journal page World 3 (old save): repeated lines
+# Subtest: player text: journal page World 3 (old save): banned filler
+# Subtest: player text: journal page World 4 (old save): repeated lines
+# Subtest: player text: journal page World 4 (old save): banned filler
+# Subtest: player text: journal page World 5 (old save): repeated lines
+# Subtest: player text: journal page World 5 (old save): banned filler
+# Subtest: player text: journal page World 6 (old save): repeated lines
+# Subtest: player text: journal page World 6 (old save): banned filler
+# Subtest: player text: journal page World 7 (old save): repeated lines
+# Subtest: player text: journal page World 7 (old save): banned filler
+# Subtest: player text: journal page World 8 (old save): repeated lines
+# Subtest: player text: journal page World 8 (old save): banned filler
+# Subtest: player text: journal page World 9 (old save): repeated lines
+# Subtest: player text: journal page World 9 (old save): banned filler
+# Subtest: player text: journal page World 10 (old save): repeated lines
+# Subtest: player text: journal page World 10 (old save): banned filler
+# Subtest: player text: journal page World 1 (save with records): repeated lines
+# Subtest: player text: journal page World 1 (save with records): banned filler
+# Subtest: player text: journal page World 2 (save with records): repeated lines
+# Subtest: player text: journal page World 2 (save with records): banned filler
+# Subtest: player text: journal page World 3 (save with records): repeated lines
+# Subtest: player text: journal page World 3 (save with records): banned filler
+# Subtest: player text: journal page World 4 (save with records): repeated lines
+# Subtest: player text: journal page World 4 (save with records): banned filler
+# Subtest: player text: journal page World 5 (save with records): repeated lines
+# Subtest: player text: journal page World 5 (save with records): banned filler
+# Subtest: player text: journal page World 6 (save with records): repeated lines
+# Subtest: player text: journal page World 6 (save with records): banned filler
+# Subtest: player text: journal page World 7 (save with records): repeated lines
+# Subtest: player text: journal page World 7 (save with records): banned filler
+# Subtest: player text: journal page World 8 (save with records): repeated lines
+# Subtest: player text: journal page World 8 (save with records): banned filler
+# Subtest: player text: journal page World 9 (save with records): repeated lines
+# Subtest: player text: journal page World 9 (save with records): banned filler
+# Subtest: player text: journal page World 10 (save with records): repeated lines
+# Subtest: player text: journal page World 10 (save with records): banned filler
+# Subtest: 5-5: every cocoon opens to three taps from the ground (or the branch) it hangs over, standing anywhere a fist reaches it
+# Subtest: 5-5: the wrapped chairs read as furniture (wood and cloth showing) and stand well away from the cocoons; none lies there shut
+# Subtest: World 5's jumping spiders: a clean stomp beats one, and a jump over one, crouched or rushing, costs nothing
+# Subtest: 5-1: a crouching spider's "!" is drawn over the light and the pop-up words, as large on a sideways screen as upright
+# Subtest: the pouch scene's lines are said once: a line that gives way or is cut after it has been mostly read is not said again
+# Subtest: 5-5: no picture sequence of the pouch follows 5-5 (it plays in the stage); the other worlds keep theirs, World 4 after 4-D
+# Subtest: 5-5: while the pouch scene plays, Dot's bubble keeps off Pokey and off every cocoon still shut
+# Subtest: 5-4: the silk is taught in silk words, and the let-go follows the grab at once, while he swings
+# Subtest: 5-4: with the Seamstress's lace on him at her sheet, one slide back and forth frees him as surely as separate short slides
+# Subtest: the new HUD's goal counter never fades past reading (over a log it stays at least 60% there)
+# Subtest: which worlds drift behind: the petal and leaf worlds, and only they
+# Subtest: the petals are drawn by renderDrift and left out of the overlay when the game drew them; nothing else moves
+# Subtest: on a stage the frame's foot clumps are never drawn, either way up: every one is code-drawn and the screen's bottom edge is soil (BUILD-24c)
+# Subtest: World 5's own drifting petals are drawn behind the stage too: before the ground, never in its front pass (BUILD-24c)
+# tests 221
+# suites 0
+# pass 221
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 71661.678457
+EXIT 0

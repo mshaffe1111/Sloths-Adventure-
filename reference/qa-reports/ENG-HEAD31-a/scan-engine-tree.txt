@@ -1,0 +1,3 @@
+ENG-HEAD31-a job 2: the ENGINE tree c8a6ee28d's own rolls by property: `npx tsx tools/scan.mts <c8a6ee28d tree> 30`: 3-1's draft row (readyDraft) and the thorn toy (towerBeds.test.ts (2)'s kit), seeds 1-30, both settings, w3.test.ts headRoomHits' bar
+SCAN counts: 0 of 120 built rolls breach (0 refused), seeds 1-30, kits draft+toy, both settings
+EXIT 0
