@@ -15,7 +15,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 /** a build: file name -> contents, written into dist by the stand-in for vite ('@size:N' writes N bytes) */
 type Build = Record<string, string>;
 /** run build.py's main in `dir` with `argv`; the stand-in build writes `files` into dir/dist */
-function run(dir: string, argv: string[], files: Build = {}): { code: number; out: string } {
+/** `guard`: the python expression build.main judges main's last release with; by default none (these tests are not about the line) */
+function run(dir: string, argv: string[], files: Build = {}, guard = 'lambda: []'): { code: number; out: string } {
   const src = `
 import json, sys
 from pathlib import Path
@@ -28,7 +29,7 @@ def fake():
         p = here / 'dist' / k
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(b'x' * int(v[6:])) if v.startswith('@size:') else p.write_text(v)
-sys.exit(build.main(['build.py'] + json.loads(${JSON.stringify(JSON.stringify(argv))}), here, fake))
+sys.exit(build.main(['build.py'] + json.loads(${JSON.stringify(JSON.stringify(argv))}), here, fake, ${guard}))
 `;
   const r = spawnSync('python3', ['-c', src], { encoding: 'utf8' });
   return { code: r.status ?? -1, out: `${r.stdout}${r.stderr}` };
@@ -141,4 +142,71 @@ test('R-165.252 (LINK-ROOM): the test link names each new URL(picture) as a ?url
   assert.match(out, /const B = new URL\(__tlArt1, import\.meta\.url\);/);
   // (a path that is not there, as in a comment, a template-literal name (the bundler's glob takes those), and a sound are left alone)
   assert.equal(artAsImports("// new URL('../../assets/none.webp', import.meta.url)\nnew URL(`../../assets/hud/${n}.webp`, import.meta.url);\nnew URL('../../assets/x.mp3', import.meta.url);", id), null);
+});
+
+// D174 (CI #121, R-165.660): a test link is built only from a tree that holds main's last release. The World 3 line (t-eng-w3) was cut
+// from release 0.10.2 and ran three releases behind main; a 3-1 preview nearly went over Matt's release-6 link without 2-6..2-9.
+// A git repo of the test's own: main's release B after the line forked at A; the line's tip C lacks B until main is merged into it.
+function lineRepo(): { repo: string; a: string; b: string } {
+  const repo = tmp();
+  const git = (...a: string[]) => {
+    const r = spawnSync('git', ['-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...a], { encoding: 'utf8' });
+    assert.equal(r.status, 0, `git ${a.join(' ')}: ${r.stderr}`);
+    return r.stdout.trim();
+  };
+  git('init', '-q', '-b', 'main');
+  fs.writeFileSync(path.join(repo, 'f.txt'), 'a');
+  git('add', '.'); git('commit', '-q', '-m', 'A: release 1');
+  const a = git('rev-parse', 'HEAD');
+  git('checkout', '-q', '-b', 'line');
+  fs.writeFileSync(path.join(repo, 'w3.txt'), 'c');
+  git('add', '.'); git('commit', '-q', '-m', 'C: the line');
+  git('checkout', '-q', 'main');
+  fs.writeFileSync(path.join(repo, 'f.txt'), 'b');
+  git('add', '.'); git('commit', '-q', '-m', 'B: release 2');
+  const b = git('rev-parse', 'HEAD');
+  git('checkout', '-q', 'line');
+  return { repo, a, b };
+}
+const guardOf = (repo: string) => `lambda: build.main_guard(Path(${JSON.stringify(repo)}), 'main', 'HEAD', False)`;
+
+test("D174: a tree that lacks main's last release is refused before anything is built, and its merge-base is printed", () => {
+  const { repo, a, b } = lineRepo();
+  const dir = tmp();
+  const r = run(dir, ['build.py', 'w3 preview'], many(10), guardOf(repo));
+  assert.equal(r.code, 1, r.out);
+  assert.match(r.out, new RegExp(`main's last release ${b.slice(0, 9)} \\(B: release 2\\); merge-base ${a.slice(0, 9)}`), r.out);
+  assert.match(r.out, new RegExp(`FAIL: HEAD lacks main's last release ${b.slice(0, 9)}: 1 commits of main are not in it`), r.out);
+  assert.ok(!fs.existsSync(path.join(dir, 'dist')), 'nothing was built');
+  assert.ok(!fs.existsSync(path.join(dir, 'filesmap.json')) && !fs.existsSync(path.join(dir, 'work-index.html')), 'no map or page to publish');
+});
+
+test("D174: once main is merged into the line it builds, printing main's release as the merge-base", () => {
+  const { repo, b } = lineRepo();
+  const m = spawnSync('git', ['-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@t', 'merge', '-q', '--no-edit', b], { encoding: 'utf8' });
+  assert.equal(m.status, 0, m.stderr);
+  const dir = tmp();
+  const r = run(dir, ['build.py', 'w3 preview'], many(10), guardOf(repo));
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, new RegExp(`main's last release ${b.slice(0, 9)} \\(B: release 2\\); merge-base ${b.slice(0, 9)}`), r.out);
+  assert.ok(fs.existsSync(path.join(dir, 'filesmap.json')), 'the map is written');
+});
+
+test('D174: with no main to judge against it refuses (a tree whose main was never fetched is not a pass)', () => {
+  const { repo } = lineRepo();
+  const r = run(tmp(), ['build.py'], many(10), `lambda: build.main_guard(Path(${JSON.stringify(repo)}), 'origin/main', 'HEAD', False)`);
+  assert.equal(r.code, 1, r.out);
+  assert.match(r.out, /FAIL: no origin\/main in .* to judge against: git fetch origin main/, r.out);
+});
+
+test('D174: the real build judges the real line by default (main_guard is the default guard, against origin/main, fetched)', () => {
+  const r = spawnSync('python3', ['-c', `
+import inspect, sys
+sys.path.insert(0, ${JSON.stringify(HERE)})
+import build
+d = inspect.signature(build.main).parameters['guard'].default
+g = inspect.signature(build.main_guard).parameters
+print(d is build.main_guard, g['main_ref'].default, g['fetch'].default)
+`], { encoding: 'utf8' });
+  assert.equal(r.stdout.trim(), 'True origin/main True', r.stderr);
 });
