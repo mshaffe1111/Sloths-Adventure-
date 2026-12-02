@@ -76,7 +76,9 @@ EXACT NEXT STEP (Wed Dec 2 2:40 PM ET, `TZ=America/New_York date`; AT THE BOX LI
   child reads a double and stands, and the unplanted reads a single and does not' (the same as on m's dbcffc6f2, 784 s).
 - The shape search (lipSearch.mts, below) over 41-70: roll 41 no dip stand; **roll 42 HIT** at (1088,4919): planted read 'double',
   stand ["in a dip 188 px deep"], unplanted read 'single', no stand within 60 px; roll 43 kept (686,9611) but planted read 'single' (no);
-  44, 46 no dip stand; 45 its dip stand read 'double' unplanted with a stand (not kept). (The rest of 41-70 in the log when it ends.)
+  44, 46 no dip stand; 45 its dip stand read 'double' unplanted with a stand (not kept). The whole 41-70 (logs/lipSearch-41-70.txt):
+  'DONE rolls 41-70: 4 roll(s) with the shape': 42 (188 px dip), 51 (93 px), 54 (178 px), 61 (93 px), each planted 'double' + a dip
+  stand, unplanted 'single' and no stand. The shape is common past 40, not a single roll. (71-100: stopped by PID, not needed.)
 - Not a defect: #28 (the SHAPE hand-built, the bough 188 px over a 97 px dip) is green and roll 42's dip is 188 px deep: the plant
   still bites the shape; a chain's moved rolls only carried it past roll 40. (Correction, the lead: #27 was already red on m's tree
   dbcffc6f2, before n merged, so the shape left 1-40 in m's chain (c/e/g/k, the bots), not n's.)
