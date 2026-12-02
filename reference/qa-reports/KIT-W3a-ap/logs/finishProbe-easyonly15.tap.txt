@@ -1,0 +1,18 @@
+TAP version 13
+# Subtest: RED on Easy only: 3-1 seed 15 finishes on Normal and is refused on Easy, in one process, each run on its own setting
+ok 1 - RED on Easy only: 3-1 seed 15 finishes on Normal and is refused on Easy, in one process, each run on its own setting
+  ---
+  duration_ms: 31305.901531
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 33055.179097
+seconds 34
+EXIT 0

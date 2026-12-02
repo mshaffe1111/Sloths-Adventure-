@@ -59,6 +59,23 @@ test('RED: 3-1 seed 3 (normal) has no way to the exit, even with the climb down:
   assert.ok(v.refuse[0].startsWith('no way to the exit (normal): '), v.refuse[0]);
 });
 
+// box aj's Easy-only no-way plant, re-added by KIT-W3a-ap: seeds 35 and 36 now finish on Easy too; box ak's survey (verdicts.mts,
+// seeds 1-80 on this kit) finds seed 15 finishing on Normal and 'no way to the exit (easy): 24 pieces reached' on Easy
+// (reference/qa-reports/KIT-W3a-ap/logs/easyonly-survey-1-80.txt)
+test('RED on Easy only: 3-1 seed 15 finishes on Normal and is refused on Easy, in one process, each run on its own setting', () => {
+  const rep = replayOf(15);
+  const n = finishProbe(levelConfig(ID), rep, 'normal', { climbDown: true });
+  const e = finishProbe(levelConfig(ID), rep, 'easy', { climbDown: true });
+  const n2 = finishProbe(levelConfig(ID), rep, 'normal', { climbDown: true });
+  assert.deepEqual([n.setting, e.setting, n2.setting], ['normal', 'easy', 'normal']);
+  assert.equal(n.finished, true);
+  assert.equal(n2.finished, true);
+  assert.equal(e.finished, false);
+  assert.deepEqual(finishVerdict(levelConfig(ID), rep, 'normal').refuse, []);
+  const v = finishVerdict(levelConfig(ID), rep, 'easy');
+  assert.ok(v.refuse[0]?.startsWith('no way to the exit (easy): '), JSON.stringify(v));
+});
+
 test("RED (the introduce): today's seed 7 on 3-1's kit before beat 2's stone floor: the first closed floor is the thorn storey, refused by name", () => {
   const rep = replayOf(7, kitBefore);
   const v = withKit(kitBefore, () => finishVerdict(levelConfig(ID), rep, 'normal'));
