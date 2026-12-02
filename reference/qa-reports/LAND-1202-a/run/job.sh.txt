@@ -1,5 +1,6 @@
 #!/bin/bash
 # job.sh NAME CMD : runs CMD (bash -c) in the repo, log to logs/NAME.txt, ends 'EXIT n'
+if [ "$1" = z-drawcheck-alone ]; then echo "$(TZ=America/New_York date "+%-I:%M:%S %p") z-drawcheck-alone DEFERRED from all.sh to drawalone.sh (its own 2-hour limit)" >> /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/progress.txt; exit 0; fi
 cd /home/user/Sloths-Adventure-
 L=reference/qa-reports/LAND-1202-a/logs/$1.txt
 shift
