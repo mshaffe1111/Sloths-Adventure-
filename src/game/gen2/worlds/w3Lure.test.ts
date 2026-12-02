@@ -25,6 +25,7 @@ import type { CastPlay } from '../../castPlay.ts';
 import type { LurePost } from '../../predators/lure.ts';
 import type { SoundPost } from '../../castPlay.types.ts';
 import type { Enemy, Platform } from '../../types.ts';
+import { NOISE } from '../../noise.ts';
 
 import { built, cfg, DRAFT, kitOf, onFloor, PATCH, TOY_THREAT, TOY_W, toyOcelot, W3_OCELOT } from '../lureHarness.ts';
 import { w3ProwlFloor } from './w3.ts';
@@ -53,21 +54,24 @@ function longFloorRoll() {
   }
   throw new Error('no roll of the toy with the long-floor plant (seeds 1-20) lays the call toy');
 }
-test('the toy\'s ocelot is picked on the stone\'s floor (R-165.628); PLANT the old any-floor pick takes a long floor\'s ocelot that misses the stone', () => {
-  const holdsOf = (stone: { x: number }, patch: { x: number }) => (e: Enemy | undefined) => !!e && stone.x >= e.patrolMinX && stone.x <= e.patrolMaxX && patch.x >= e.patrolMinX && patch.x <= e.patrolMaxX;
-  // (the frozen row: the new pick holds the stone and the patch, on the stone's floor)
+test('the toy\'s ocelot is picked on the stone\'s floor (R-165.628), its round short of the patch\'s reach (THE CALL\'s rule, 12-02); PLANT the old any-floor pick takes a long floor\'s ocelot off the stone\'s floor', () => {
+  // (THE CALL's rule: the pick stands on the stone's floor and its round holds no part of the patch's reach; the stone rings over it)
+  const shapeOf = (st: { platforms: readonly Platform[] }, stone: { x: number; y: number }, patch: { x: number; reach: number }) => (e: Enemy | undefined) => {
+    const floor = onFloor(st.platforms, stone.x, stone.y);
+    return !!e && !!floor && e.x >= floor.x && e.x <= floor.x + floor.width && (e.patrolMaxX < patch.x - patch.reach || e.patrolMinX > patch.x + patch.reach)
+      && Math.abs(stone.x - e.patrolMinX) <= NOISE.bellHear && Math.abs(stone.x - e.patrolMaxX) <= NOISE.bellHear;
+  };
+  // (the frozen row: the new pick has the call's shape)
   const { st } = built();
   const stone = st.proto!.cast!.sounds![0], patch = st.proto!.cast!.lures![0];
   const e = toyOcelot(st, stone, patch);
-  assert.ok(holdsOf(stone, patch)(e), 'the new pick: an ocelot whose round holds the stone and the patch');
-  const floor = onFloor(st.platforms, stone.x, stone.y)!;
-  assert.ok(e!.x >= floor.x && e!.x <= floor.x + floor.width, 'the new pick stands on the stone\'s floor');
+  assert.ok(shapeOf(st, stone, patch)(e), `the new pick: an ocelot on the stone's floor, its round ${e?.patrolMinX}-${e?.patrolMaxX} short of the patch's reach and in the stone's ring`);
   // (the plant, on the toy's kit with a long-floor ocelot brick in its pool before the toy)
-  const r = longFloorRoll(), holds = holdsOf(r.stone, r.patch);
+  const r = longFloorRoll(), shape = shapeOf(r.st, r.stone, r.patch);
   const e2 = toyOcelot(r.st, r.stone, r.patch);
-  assert.ok(holds(e2), `seed ${r.seed} with the long floor: the new pick holds the stone and the patch`);
+  assert.ok(shape(e2), `seed ${r.seed} with the long floor: the new pick has the call's shape`);
   const old = r.st.enemies.find((q) => q.type === 'ocelot' && onFloor(r.st.platforms, q.x, q.y + (W3_OCELOT.footY ?? 0)));
-  assert.ok(old && old !== e2 && !holds(old), `PLANT (seed ${r.seed}): the old any-floor pick (ocelot at x ${old && Math.round(old.x)}) must be the long floor's ocelot whose round misses the stone at x ${Math.round(r.stone.x)}`);
+  assert.ok(old && old !== e2 && !shape(old), `PLANT (seed ${r.seed}): the old any-floor pick (ocelot at x ${old && Math.round(old.x)}) must be the long floor's ocelot, off the stone's floor at x ${Math.round(r.stone.x)}`);
 });
 
 const teleported = (cast: CastPlay) => { (cast as unknown as { fall: FallState }).fall = newFall(); };
@@ -136,12 +140,14 @@ test('the toy: World 3\'s own stone and patch rows laid by gen2; the ocelot fear
   assert.deepEqual(def.beatenBy.lure, { ends: 'chasedOff' }, 'ways.ts keeps the lure for a zone fear (no creature in any cast is a spore)');
 });
 
-test("THE CALL's verdict on the toy's real roll (lureLay.ts callFaults): fair as laid; the stone moved 700 px off -> named (planted red)", () => {
+test("THE CALL's verdict on the toy's real roll (lureLay.ts callFaults, THE CALL's rule, 12-02): fair as laid; the stone moved 700 px off -> named; the luck toy (its round over the patch) -> named a luck clear (planted reds)", () => {
   const { st } = built();
   const of = (sounds: SoundPost[]) => callFaults({ enemies: st.enemies, platforms: st.platforms, cast: { ...st.proto!.cast!, sounds } }, 3);
-  assert.deepEqual(of(st.proto!.cast!.sounds!), [], 'the toy as laid: the stone and the patch on the ocelot\'s round, within the ring');
+  assert.deepEqual(of(st.proto!.cast!.sounds!), [], 'the toy as laid: the round short of the patch, the stone on its floor ringing over the patch and the round');
   const moved = st.proto!.cast!.sounds!.map((q) => ({ ...q, x: q.x - 700 }));
-  assert.match(of(moved).join(' | '), /call patch at \d+ \(spore\): (no stone rings within 680 px of it|no stone within its reach stands on the round it sits on)/);
+  assert.match(of(moved).join(' | '), /call patch at \d+ \(spore\): (no stone rings within 680 px of it|no stone on its floor rings within 680 px of it and of the whole round of an animal that walks it)/);
+  const luck = built(true).st;
+  assert.match(callFaults({ enemies: luck.enemies, platforms: luck.platforms, cast: luck.proto!.cast! }, 3).join(' | '), /call patch at \d+ \(spore\): a luck clear: the ocelot's round \d+-\d+ runs into its reach/);
 });
 
 test('in play: rung, cleared: called onto the patch with no cloud, it looks, and on the cloud (out 0.3 s) it yawns home', (t) => {

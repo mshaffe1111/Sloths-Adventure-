@@ -1,0 +1,1 @@
+    2-6 seed 39 inset 6 nth 1 cut 60 | ON shrine 142.2 r0 l0 ref 51 (+1 51) window #1 t 95.20 bucket 50 629-749 he 675 -> 635; street 47 now 889-1177 y 3068 || OFF shrine 146 r0 l0 after - window #1 t 95.20 bucket 50 629-749 he 662 -> 635; street 47 now 889-1177 y 3068
