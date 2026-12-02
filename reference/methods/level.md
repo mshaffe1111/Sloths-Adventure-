@@ -72,6 +72,9 @@ A level is DESIGNED by a person, then built as data, then PLAYED by the bots and
   water hole at the twist's foot); the lianas' own length could (410 -> 365 px, both). Fly the neighbours on BOTH settings: pick the middle of
   the band both pass, never an edge (Normal failed at 380 px, Easy's 0.60 s wait at 350).
 
+## World 3 notes (World 3's own)
+- **A call beat: the animal is only ever CALLED into the cloud** (the lead's ruling (a), 12-02, ENG-LINE31-k; PICKS-33-35.md:9 "the noise calls the prowler into the sleepy mushrooms"). Its own round holds no part of the patch's reach and ends before the cloud; the bell's call walks it along its own floor, past its round's end, to the stone in the patch (core.ts drawn, `called`). A round that runs into the patch is a clear by luck (row 6), a red. Check: castNoise.test.ts 'a bell calls the ocelot along its floor' (planted: CALL.toRound; the luck clear planted).
+
 ## Learned, level by level
 | Level | Builder | Better or worse than the last level | Rule changed |
 |---|---|---|---|
