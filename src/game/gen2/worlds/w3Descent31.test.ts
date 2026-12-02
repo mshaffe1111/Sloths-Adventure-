@@ -16,7 +16,7 @@
 import '../../headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildStage } from '../../../../tools/engine/libstage.ts';
+import { buildListed, listedEntries } from '../../../../tools/engine/libstage.ts';
 import { LISTED } from '../listed.ts';
 import { STAGE_31 } from './w3.ts';
 
@@ -33,13 +33,14 @@ const dropOf = (id: string) => byId.get(id)?.exitDy ?? 0;
 /** a template's bouncy pieces (the shape the engine builds as a spring) */
 const bouncyIn = (id: string) => (byId.get(id)?.pieces ?? []).filter((p) => p.shape === 'bouncy').length;
 
-test("3-1's beat 2 lays the two roots (the introduce), beat 5 more roots and a longer drop, and nothing bouncy lays before beat 7 (every R1 roll, both settings, built stage)", () => {
+test("3-1's beat 2 lays the two roots (the introduce), beat 5 more roots and a longer drop, and nothing bouncy lays before beat 7 (the list's first 8 entries, both settings, built stage)", () => {
   const bad: string[] = [];
   const counts: string[] = [];
   let rolls = 0;
-  for (let seed = 1; seed <= 8; seed++) for (const d of ['normal', 'easy'] as const) {
+  // (KIT-W3a-am, the lead's ruling (A)(i): the rolls Play plays, the list's first 8 entries, both settings; was raw seeds 1-8; the bar unchanged)
+  for (const { i, seed } of listedEntries(STAGE_31, 8)) for (const d of ['normal', 'easy'] as const) {
     rolls++;
-    const st = buildStage(STAGE_31, seed, d);
+    const st = buildListed(STAGE_31, i, d);
     const nodes = (st.gen2?.graph?.nodes ?? []) as { id: string; job: string; asked?: { content?: string } }[];
     const secs = (st.gen2?.sections ?? []) as Placed[];
     const jobOf = (s: { node: string }) => nodes.find((n) => n.id === s.node)?.job;
@@ -69,6 +70,6 @@ test("3-1's beat 2 lays the two roots (the introduce), beat 5 more roots and a l
     if (built !== fromPb) bad.push(`${d} ${seed}: ${built} bouncy platforms built, ${fromPb} laid from beat 7 on`);
   }
   console.log(`DESCENT31 counts: ${rolls} rolls\n${counts.join('\n')}`);
-  assert.equal(rolls, 16, 'R1: 8 seeds x both settings');
+  assert.equal(rolls, 16, 'the list\'s first 8 entries x both settings');
   assert.deepEqual(bad, [], bad.join('\n'));
 });

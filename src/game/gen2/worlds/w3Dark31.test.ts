@@ -1,6 +1,6 @@
 /**
  * 3-1's DARK COVERAGE on the REAL row (KIT-W3a box u; the kit plan's step 4, 3-1.md :16-18 "the whole grotto past the mouth dark",
- * :32 the shrine by the glowing pool = a lit pocket). The bar, every roll of R1's set (seeds 1-8, both settings, buildStage: the game's lay):
+ * :32 the shrine by the glowing pool = a lit pocket). The bar, every roll of the list's first 8 entries (both settings, libstage buildListed: the rolls Play plays; KIT-W3a-am, was raw seeds 1-8):
  *   1. ONE dark zone (R-165.603 merges touching boxes, so only the cave mouth is a mouth: a second zone is a second mouth, dark.ts entry);
  *   2. the descent past the mouth, from MOUTH px under the top piece (box l's measure: the lit arrival ledge, 543 px on rolls 1-8) down to the
  *      last landing above the grotto floor, lies 100% inside the dark zone's y band, and every piece in that band lies inside its x band;
@@ -10,7 +10,7 @@
 import '../../headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildStage } from '../../../../tools/engine/libstage.ts';
+import { buildListed, listedEntries } from '../../../../tools/engine/libstage.ts';
 import { buildGen2Stage } from '../pipeline.ts';
 import { LISTED } from '../listed.ts';
 import { generateAllLevels } from '../../worldsData.ts';
@@ -54,10 +54,11 @@ const config = () => generateAllLevels().find((c) => c.id === STAGE_31 && !c.sec
 const line = (d: string, seed: number, c: ReturnType<typeof cover>) =>
   `${d} ${seed}: ${c.zones} dark zone(s), descent ${Math.round(100 * c.share)}% dark${c.gaps.length ? `, gaps ${c.gaps.join('; ')}` : ''}${c.outside.length ? `, pieces outside ${c.outside.slice(0, 4).join(' ')}` : ''}`;
 
-test("3-1's real row: ONE dark zone, and the descent past the mouth 100% inside it but the shrine's lit floor (every roll of R1's set)", () => {
+test("3-1's real row: ONE dark zone, and the descent past the mouth 100% inside it but the shrine's lit floor (the list's first 8 entries)", () => {
   const bad: string[] = [];
-  for (const seed of SEEDS) for (const d of BOTH) {
-    const c = cover(buildStage(STAGE_31, seed, d) as Built);
+  // (KIT-W3a-am, the lead's ruling (A)(i): the rolls Play plays, the list's first SEEDS.length entries, both settings; the bar unchanged)
+  for (const { i, seed } of listedEntries(STAGE_31, SEEDS.length)) for (const d of BOTH) {
+    const c = cover(buildListed(STAGE_31, i, d) as Built);
     console.log(`DARK31 ${line(d, seed, c)}`);
     if (c.zones !== 1 || c.share < 1 || c.gaps.length || c.outside.length) bad.push(line(d, seed, c));
   }
@@ -67,8 +68,9 @@ test("3-1's real row: ONE dark zone, and the descent past the mouth 100% inside 
 
 test(`PLANTED: ${PLANT_BRICK} built without its darkEnds -> the dark bar goes red on every roll that lays it`, () => {
   let laid = 0, caught = 0;
-  for (const seed of SEEDS.slice(0, 2)) for (const d of BOTH) {
-    const st = buildGen2Stage({ config: config(), kit: plantKit(), seed, difficulty: d }) as unknown as Built;
+  // (KIT-W3a-am: the list's first 2 entries, each proven plan replayed on the planted kit)
+  for (const { seed, replay } of listedEntries(STAGE_31, 2)) for (const d of BOTH) {
+    const st = buildGen2Stage({ config: config(), kit: plantKit(), seed, difficulty: d, replay }) as unknown as Built;
     if (!st.gen2.sections.some((q) => q.template === PLANT_BRICK)) continue;
     laid++;
     const c = cover(st);
