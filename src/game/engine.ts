@@ -601,7 +601,9 @@ export class GameEngine {
   /** the stage's exit (its door), as the last update found it: its plate is drawn with the words in play (drawPopups) */
   private exitItemRef: Collectible | undefined;
   /** stage tips said that go once he is past their spot (StageHint.passX), with the words they were said in */
-  private passTips: Array<{ x: number; text: string }> = [];
+  /** a said move tip's moment: once he stands on the ground past `x`, or (a tower's rolled tip, R-165.664) past its section's height
+   *  `band` the way the stage travels, the line goes, up or waiting */
+  private passTips: Array<{ x: number; text: string; band?: readonly [number, number] }> = [];
 
   private isRunning: boolean = false;
   /** the first time a snapper hides, Dot's line says what to do about it */
@@ -3411,11 +3413,16 @@ export class GameEngine {
         const said = mode === 'pad' ? h.pad : mode === 'keys' ? h.keys : h.text;
         this.guide(said, TIP_SAY_S, h.warn ? WARN_LINE : h.teach ? TEACH_LINE : h.story ? { who: h.story } : undefined);
         if (h.passX !== undefined) this.passTips.push({ x: h.passX, text: said });
+        // (on a tower, a rolled tip's moment is its section's storeys (StageHint.band): once he stands on the ground past them, below its
+        // band going down or above it going up, it goes, up or waiting. R-165.664, 3-1 seed 7: 'Then drop!' held the bubble at the first
+        // trunk-down, 1,600 px under its shelf, and the climb-down line waited behind it)
+        else if (h.band && (this.mode.travel === 'down' || this.mode.travel === 'up')) this.passTips.push({ x: Infinity, text: said, band: h.band });
       }
-      // a move tip about one spot goes once he is on the ground past it, done or not (StageHint.passX)
+      // a move tip about one spot goes once he is on the ground past it, done or not (StageHint.passX); a tower's, past its band
       for (let i = this.passTips.length - 1; i >= 0; i--) {
         const pt = this.passTips[i];
-        if (p.x < pt.x || !p.grounded) continue;
+        const past = pt.band ? (this.mode.travel === 'down' ? feet > pt.band[1] : feet < pt.band[0]) : p.x >= pt.x;
+        if (!past || !p.grounded) continue;
         this.passTips.splice(i, 1);
         if (this.stageHint?.text === pt.text) this.stageHint = null;
         this.callbacks.onGuide?.(pt.text, 0, true);
