@@ -360,37 +360,87 @@ test("the way on straight under a run that ends at a side wall: on a toy roll fo
   assert.ok(!r.stuck.some((s) => /fell back down/.test(s.what)), `roll ${seed}: never fell back down again and again (${JSON.stringify(r.stuck.map((s) => s.what))})`);
 }));
 
-/** roll 15's lip (ENG-DARK box 24): going down, the expert on Normal walks left on 367-719 (y 7063) to its end, the way on dropping
+/** the lip (ENG-DARK box 24, roll 15's: going down, the expert on Normal walked left on 367-719 (y 7063) to its end, the way on dropping
  *  past it to 253-605 (y 7185), the drop's first point at x 362. The engine stands him to STAND_SIDE past the end, his middle at
  *  363-366 over that point: read as straight under him (downEnd's 0), the steer dropped and he was turned back, and 4 px on it named
- *  the end again: to and fro at the lip 22 s (c16), 20 s to a rescue (c13). A point past an end of his wood is off that end (lipEnd) */
-async function lip15(noLipEnd: boolean, stood = false) {
+ *  the end again: to and fro at the lip 22 s (c16), 20 s to a rescue (c13). A point past an end of his wood is off that end (lipEnd).
+ *  The plant's live case, found BY ITS SHAPE (ENG-LINE31-c; D151: the test finds its place, no roll number or x): main's running
+ *  walk-off rule (ENG-26g) re-laid the toy's rolls and roll 15's lip at 367 (y 7063) is no longer on his way (walked and stood, 0.0 s
+ *  there). The case is a PLACE: going down, an end of his wood (the run over every seam, as downEnd reads it) where the way on's first
+ *  point under him (40+ px down) lies off his wood and within 8 px of his middle as he stands at that end: the read lipEnd decides
+ *  (planted, straight under him; unplanted, off that end). The expert Normal rolls are searched in order (1-40, cap 125) and the first
+ *  such lip where the planted expert's own walk stands 8 s or more, and the unplanted one comes to it and steps off within 3 s with no
+ *  stall there, is the case; he is stood where his own walk first met that run, facing the lip (R-165.603's stand). The bar unchanged */
+type Lip = { roll: number; end: number; y: number; dir: -1 | 1; meet: number };
+/** at the lip: on his wood's y, from 13 px on it to 12 px past its end (roll 15's 355-380 by the end at 367) */
+const atLipOf = (l: Lip, x: number, y: number) => Math.abs(y - l.y) <= 4 && (x - l.end) * l.dir >= -13 && (x - l.end) * l.dir <= 12;
+async function lipRun15(roll: number, noLipEnd: boolean, watch: Lip | null, stood = false) {
   if (readied !== DRAFT) readyDraft(DRAFT);
   const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
   const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
+  type Bot = { prog: { pts: Array<{ x: number; y: number }>; cur: number } };
+  const lips = new Map<string, Lip & { t: number }>(), met = new Map<string, number>();
   let atLip = 0, put = !stood;
-  const r = firstTimer(DRAFT, 15, { ...CAST_BOTS.expert.normal!, noLipEnd }, { cap: stood ? 40 : 125, onFrame(sim) {
+  const r = firstTimer(DRAFT, roll, { ...CAST_BOTS.expert.normal!, noLipEnd }, { cap: stood ? 40 : 125, onFrame(sim, b) {
     const p = sim.p;
-    // (R-165.603: stood where his own walk meets 367-719 (x 602, facing the lip, as on f6c18672 at 96.5 s), so the lip is played
-    //  however the dark above was laid: one dark over touching bricks shifts the walk there, and the plant then never meets the lip)
-    if (!put && sim.e.gameTime > 0.5) { put = true; sim.stand(602, 7063); p.facing = -1; p.vx = 0; }
-    if (put && p.grounded && Math.abs(p.y - 7063) <= 4 && p.x >= 355 && p.x <= 380) atLip += 1 / 30;
+    if (!put && watch && sim.e.gameTime > 0.5) { put = true; sim.stand(watch.meet, watch.y); p.facing = watch.dir; p.vx = 0; }
+    if (!p.grounded) return;
+    if (watch) { if (put && atLipOf(watch, p.x, p.y)) atLip += 1 / 30; return; }
+    for (const l of lips.values()) if (atLipOf(l, p.x, p.y)) l.t += 1 / 30;
+    // (his wood as downEnd reads it: the pieces at his feet, seeded a half body either side of his middle, grown over every touching seam)
+    const feet = sim.platforms.filter((q) => !q.broken && q.type !== 'bouncy' && Math.abs(q.y - p.y) <= 4);
+    const under = feet.filter((q) => p.x >= q.x - 24 && p.x <= q.x + q.width + 24);
+    if (!under.length) return;
+    let lo = Math.min(...under.map((q) => q.x)), hi = Math.max(...under.map((q) => q.x + q.width));
+    for (let grew = true; grew; ) {
+      grew = false;
+      for (const q of feet) if (q.x <= hi + 2 && q.x + q.width >= lo - 2 && (q.x < lo || q.x + q.width > hi)) { lo = Math.min(lo, q.x); hi = Math.max(hi, q.x + q.width); grew = true; }
+    }
+    const run = `${lo},${hi},${Math.round(p.y)}`;
+    if (!met.has(run)) met.set(run, Math.round(p.x));
+    const { pts, cur } = (b as unknown as Bot).prog;
+    for (let j = cur; j < Math.min(pts.length, cur + 160); j++) {
+      const q = pts[j];
+      if (q.y <= p.y + 40) continue;
+      const end = Math.abs(p.x - lo) <= 13 ? lo : Math.abs(p.x - hi) <= 13 ? hi : null;
+      if ((q.x <= lo + 8 || q.x >= hi - 8) && Math.abs(q.x - p.x) <= 8 && end !== null && !lips.has(`${end},${Math.round(p.y)}`)) {
+        lips.set(`${end},${Math.round(p.y)}`, { roll, end, y: Math.round(p.y), dir: end === lo ? -1 : 1, meet: met.get(run)!, t: 0 });
+      }
+      break;
+    }
   } });
-  return { r, atLip };
+  return { r, atLip, lips: [...lips.values()] };
 }
+let lip15Found: Promise<Lip | null> | undefined;
+function lip15Shape() {
+  return lip15Found ??= (async () => {
+    for (let roll = 1; roll <= 40; roll++) {
+      for (const l of (await lipRun15(roll, true, null)).lips.filter((q) => q.t >= 8)) {
+        const plain = await lipRun15(roll, false, l);
+        if (plain.atLip > 0 && plain.atLip <= 3 && !plain.r.stuck.some((s) => atLipOf(l, s.x, s.y))) return { roll, end: l.end, y: l.y, dir: l.dir, meet: l.meet };
+      }
+    }
+    return null;
+  })();
+}
+const lip15Where = (l: Lip) => `Normal roll ${l.roll}, the lip at x ${l.end}, y ${l.y}, stood from x ${l.meet}`;
 
-test("at the lip over the way on's first point, he steps off that end: on Normal roll 15 the expert stands at most 3 s at 367's lip and never stalls there (GREEN; planted: noLipEnd)", () => onDarkToy(async () => {
+test("at the lip over the way on's first point, he steps off that end: at the first expert Normal lip, by its shape, where the plant decides it, the expert stands at most 3 s at the lip and never stalls there, walked and stood (GREEN; planted: noLipEnd; was roll 15's lip at 367)", () => onDarkToy(async () => {
+  const l = await lip15Shape();
+  assert.ok(l, 'a lip on the toy, expert Normal rolls 1-40, where the planted expert stands 8 s or more and the unplanted one steps off');
   for (const stood of [false, true]) {
-    const { r, atLip } = await lip15(false, stood);
-    assert.ok(atLip > 0, `${stood ? 'stood' : 'walked'}: he came to the lip (${atLip.toFixed(1)} s there)`);
-    assert.ok(atLip <= 3, `${stood ? 'stood' : 'walked'}: he stepped off the lip (${atLip.toFixed(1)} s there)`);
-    assert.ok(!r.stuck.some((s) => Math.abs(s.y - 7063) <= 4 && s.x >= 355 && s.x <= 380), `${stood ? 'stood' : 'walked'}: no stall at the lip (${JSON.stringify(r.stuck)})`);
+    const { r, atLip } = await lipRun15(l.roll, false, l, stood);
+    assert.ok(atLip > 0, `${stood ? 'stood' : 'walked'}: he came to the lip (${atLip.toFixed(1)} s there; ${lip15Where(l)})`);
+    assert.ok(atLip <= 3, `${stood ? 'stood' : 'walked'}: he stepped off the lip (${atLip.toFixed(1)} s there; ${lip15Where(l)})`);
+    assert.ok(!r.stuck.some((s) => atLipOf(l, s.x, s.y)), `${stood ? 'stood' : 'walked'}: no stall at the lip (${JSON.stringify(r.stuck)})`);
   }
 }));
 
-test("the lip read as straight under him (noLipEnd, the plant): the expert goes to and fro at 367's lip on Normal roll 15 (RED)", () => onDarkToy(async () => {
-  const { atLip } = await lip15(true, true);
-  assert.ok(atLip >= 8, `to and fro at the lip (${atLip.toFixed(1)} s there)`);
+test("the lip read as straight under him (noLipEnd, the plant): stood where his walk meets that run, the expert goes to and fro at the lip found by its shape (RED; was roll 15's lip at 367)", () => onDarkToy(async () => {
+  const l = await lip15Shape();
+  assert.ok(l, 'a lip on the toy, expert Normal rolls 1-40, where the planted expert stands 8 s or more and the unplanted one steps off');
+  const { atLip } = await lipRun15(l.roll, true, l, true);
+  assert.ok(atLip >= 8, `to and fro at the lip (${atLip.toFixed(1)} s there; ${lip15Where(l)})`);
 }));
 
 test("no end picked under that run (noOpenEnd, the plant): on a toy roll found by its shape, the expert stood on wood by the right wall over the shrine stays there until stranded (RED)", () => onDarkToy(async () => {
