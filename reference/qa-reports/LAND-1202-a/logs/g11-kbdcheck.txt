@@ -1,0 +1,3 @@
+# cmd: set -o pipefail; node tools/perf/kbdcheck.mjs | tee /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/kbdcheck.log
+# tree: 355ced134c84 (code = batch e93f25a1a; later commits add only reference/qa-reports/LAND-1202-a)
+# start: 5:51:39 PM ET Wed 12-02
