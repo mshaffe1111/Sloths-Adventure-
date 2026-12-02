@@ -497,6 +497,7 @@ export function towerCatches(flow: 'up' | 'down', platforms: readonly Platform[]
   const first = layCatches(false, flow, platforms, vines, floorY, width, gaps, level, sealed, keepOut, turns);
   // (and no catch END drops him into a hurt bed: its fall line lands on a bank, BED_MARGIN clear, or the roll is refused by name,
   //  R-165.670 part 2 (mendBedEnds); a lay with no such end is returned as it is)
+  // (going up there is no guarantee to pass in yet: the up tower's open ends are judged by towerFalls after the lay, NAMED, ENG-LINE31-n)
   if (flow !== 'down') return mendBedEnds(platforms, first, gaps, width, keepOut);
   // (going down, a lay that leaves a blind drop is laid once more with every bridge reaching under the fall line it is laid for; a lay
   //  with none left is never touched. Next to a vine's top a bridge starts a hop past the vine (rule 2), and where the end's fall line
@@ -506,7 +507,8 @@ export function towerCatches(flow: 'up' | 'down', platforms: readonly Platform[]
   const left = (cs: readonly Catch[]) => downInvariant([...withoutMerged(platforms, cs), ...cs.map((c, k) => ({ id: -1 - k, x: c.x, y: c.y, width: c.w, height: 24, type: 'solid' }) as Platform)], vines, turns, floorY, width);
   const before = left(first);
   const ended = (lay: Catch[]) => {
-    const ends = mendBedEnds(platforms, lay, gaps, width, keepOut);
+    // (every slide or trim is tried against THE GUARANTEE before it is taken: a remedy never trades one fault for another, ENG-LINE31-n)
+    const ends = mendBedEnds(platforms, lay, gaps, width, keepOut, (cs) => left(cs)[0]?.line);
     // (a mended end keeps the guarantee: a slide or trim that opens a miss refuses the roll by name)
     if (ends.some((c, k) => c !== lay[k])) {
       const now = left(ends);
@@ -585,14 +587,18 @@ export function bedEndMisses(platforms: readonly Platform[], cs: readonly Catch[
 
 /**
  * R-165.670 part 2 (the lead's ruling 12-02: (b) the RULE, (a) the first remedy): no catch end's fall line lands in a hurt bed, with
- * BED_MARGIN past the bank's edge. A laid end that breaks it is slid (carried on) or trimmed back so its fall line lands on the NEAR bank
- * (the bed edge nearer the line first, then the other), its far end kept; a remedy must keep the catch MEND.trim wide, every piece merged
+ * BED_MARGIN past the bank's edge. A laid end that breaks it is SLID first (carried on, its fall line onto the bank he walks toward: a
+ * left end the left bank, a right end the right), else TRIMMED back onto the bank behind him, its far end kept (the lead's remedy order,
+ * 12-02, ENG-LINE31-n: on the kit lane's 3-1 list the nearer-bank remedy trimmed as often as it slid, and a trimmed end's RUNNING walk-off
+ * flew past the near bank, 7 builds refused on 6 listed seeds). `kept`: the flow's guarantee (going down, the down tower's invariant: the
+ * first miss's line, or undefined), and a candidate, slide or trim, is taken only when the trial lay passes it: a remedy never trades
+ * one fault for another. A remedy must keep the catch MEND.trim wide, every piece merged
  * into it wholly inside, off other wood at its height and out of every keep-out box, and leave neither end over a bed. If no end can, the
  * roll is refused BY NAME (TowerRefusal), never dropped silently. 3-1 seed 1 Normal (kit lane): catch 91 606-709 @2544, fall line 582, 1 px
  * past bank 17 (359-581 @2668) into the bed 581-677 @2832. A lay with no such end is returned unchanged (the same objects)
  */
 export function mendBedEnds(platforms: readonly Platform[], cs: readonly Catch[], gaps: ReadonlyArray<{ x0: number; x1: number; y: number }>, width: number,
-  keepOut: ReadonlyArray<{ x0: number; x1: number; y0: number; y1: number }>): Catch[] {
+  keepOut: ReadonlyArray<{ x0: number; x1: number; y0: number; y1: number }>, kept: (lay: readonly Catch[]) => string | undefined = () => undefined): Catch[] {
   let lay = [...cs];
   for (let pass = 0; pass < 2 * cs.length + 2; pass++) {
     const misses = bedEndMisses(platforms, lay, gaps, width);
@@ -601,8 +607,11 @@ export function mendBedEnds(platforms: readonly Platform[], cs: readonly Catch[]
     const { mine, built } = asBuilt(platforms, lay);
     const self = mine[k], c = lay[k];
     const u = bedUnder(built, self, side, gaps, width)!;
-    const banks = [u.h.x - BED_MARGIN - 1, u.h.x + u.h.width + BED_MARGIN + 1].sort((a, b) => Math.abs(a - u.f) - Math.abs(b - u.f));
+    // (the bank he walks toward first: a slide; then the bank behind him: a trim)
+    const near = u.h.x - BED_MARGIN - 1, far = u.h.x + u.h.width + BED_MARGIN + 1;
+    const banks = side < 0 ? [near, far] : [far, near];
     let mended: Catch | undefined;
+    const why: string[] = [];
     for (const target of banks) {
       const shift = Math.round(target - u.f);
       const x = side < 0 ? c.x + shift : c.x, w = side < 0 ? c.w - shift : c.w + shift;
@@ -614,10 +623,12 @@ export function mendBedEnds(platforms: readonly Platform[], cs: readonly Catch[]
       const next: Catch = { ...c, x, w };
       const trial = lay.map((d, j) => (j === k ? next : d));
       if (bedEndMisses(platforms, trial, gaps, width).some((m) => m.k === k)) continue;
+      const fault = kept(trial);
+      if (fault !== undefined) { why.push(`the ${(target < u.f) === (side < 0) ? 'slide' : 'trim'} to x ${Math.round(x)}-${Math.round(x + w)} leaves ${fault}`); continue; }
       mended = next;
       break;
     }
-    if (!mended) throw new TowerRefusal(`catch end over a hurt bed: ${line}: no slide or trim lands it on a bank`);
+    if (!mended) throw new TowerRefusal(`catch end over a hurt bed: ${line}: no slide or trim lands it on a bank${why.length ? ` (${why.join('; ')})` : ''}`);
     lay = lay.map((d, j) => (j === k ? mended! : d));
   }
   const left = bedEndMisses(platforms, lay, gaps, width);
