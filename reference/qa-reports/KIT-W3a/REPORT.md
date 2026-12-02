@@ -1,5 +1,59 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box al, KIT-W3a-al; written 12:16 PM Wed 12-02 ET by `date`, at the line (the lead: short actions only); branch t-kit-w3a)
+HEAD for Matt's link: the hash in the last '@parent' message (the list is 870d23dcd's; later commits are tests, tools and logs only).
+LEFT (in this order, nothing else first):
+ 1. `seedlist 3-1 --check` on the head: it was RUNNING at the line (scratchpad list31/check.log); run it again if its line is not in
+    boxal/list-check-*.txt: 'seedlist 3-1 --check' must PASS (100 seeds, finish probe both settings).
+ 2. The moved units on the listed row: the run on f1ddd2d3d (29 files: standIn31, dark, darkBots, darkHarness, sporeBots, worldVerdicts,
+    every w3*31/w3Hurt*/w3Thorns/w3Noise/w3.test, towerTipPass, qaW123, w3Stages, playerText, artDress, finishProbe.test) was RUNNING
+    at the line; read its counts (boxal/units-moved-*.tap.txt if copied, else re-run). Known INHERITED red: dark.test.ts:355 (red alone
+    on the dark lane's 5557440e3, boxal/dark355-on-5557440e3.tap.txt; owner the dark lane). w3Tower.test: NOT RUN (8 min+ alone).
+ 3. clipcheck on the head (killed at my 30-min limit under the list's load: boxal/clipcheck-f03a0acdf-KILLED-at-30min-PARTIAL.txt).
+    drawcheck PASSED on f03a0acdf (boxal/drawcheck-f03a0acdf.txt) but its fixed set has NO 3-1: box ak's caps and trunk tops are not
+    judged by it (named; the lead's call whether 3-1 joins drawcheck's set).
+ 4. PROOF STILLS (rule 29: from a FRESH load of the BUILT page, upright and sideways): NOT TAKEN this box. runTape.mjs's own stills
+    are in the scratchpad (gone with the container). Shoot on the link's head.
+ 5. finishProbe.test: box aj's Easy-only no-way plant (seed 36) NOT re-added (box ak step 4).
+DONE (t-kit-w3a), each with its count:
+ - b3eea5fba: (b) readyDraft of 3-1 removed from 20 reader files; w3.test's draft pin, w3Row31 and w3Noise's draftRow reads moved to the
+   listed row (stageRow + the game's level list); no check loosened.
+ - fdec67a47: origin/t-eng-line31 14a4230ca merged by hash: tsc 0, generality PASS (boxal/tsc-*, generality-*).
+ - (a) the hurt floor under the descent: NOT 3-1 data: every case (seeds 1, 5, 14, 48, 67) a tower CATCH bough's end 1-7 px short of a
+   thorn hollow's fall line (towerCatches, tower.ts:487, has no hurt-bed term); R-165.670 (the lead), the engine's; the list refuses it.
+   boxal/hurt-floor-trace.txt.
+ - bc132b13a: the lead's ruling NEW REPLACES OLD: the hand-built 3-1 deleted with its tests (protoStage plan + firstWater, StagePlan,
+   w3Sections rows, qaW123 x2, artDress, w3Stages, playerText, tools/art/w3/chk.ts); 9 touched files '# tests 156 # pass 155 # fail 1'
+   then artDress '# tests 7 # pass 7 # fail 0'. Left for the story keeper: dotLinesData.ts:180-181, dotTips.ts:36 (orphan rows).
+ - 3e1dc9a67 + f1ddd2d3d: tools/engine/byNumber.ts: listed, the game's build plays the stand-in (no list) or the list's n-th seed (list
+   in, read on the spot under Node) for every layout number, so roll-pinned tests and 'every roll 1-40' checks through the game path read
+   one roll or other rolls; rollByNumber holds the list and the stand-in away in the test process (the draft's state). w3.test test +
+   PLANT '# tests 1 # pass 1 # fail 0' (with the list in the tree).
+ - THE LIST, 870d23dcd: 4 workers on fdec67a47: 100 kept of 290 tried (finish probe refused 85 'no way to the exit'; the introduce
+   check 57 lines, normal 31 / easy 26); re-laid on 3e1dc9a67 in 4 merge parts: 100 kept of 100, finish probe refused 0, every kept
+   roll's closed floor left by a climb down (both settings); 'combined 100 of 100 ordered seeds (16239 bytes)'; version d5efbf02.
+   STAND-IN re-picked: list index 0, seed 4 (was seed 3, not on the list).
+ - R1 on 870d23dcd seeds 1-16: 'R1n COUNTS: 32 rolls on the real row: 18 clean, 0 refused on FLAGS ONLY, 8 refused on something else,
+   6 threw; 26/32 lay every asked beat' (Easy blind walk-off 5, R-165.669; hurt floor 4, R-165.670; Easy blind drop 1).
+ - paintcheck --stages 3-1 on f1ddd2d3d: '200 builds ... PASS' (boxal/paintcheck-3-1-f1ddd2d3d.txt).
+ - THE RUNS TO THE EXIT on the BUILT page (development build of f1ddd2d3d, NODE_ENV=development: a plain --mode development build has
+   no __engine hook): see boxal/runs-f1ddd2d3d.txt (every EXIT REACHED line: seed, setting, orientation, page errors).
+ROUGH SPOTS, named: (1) the trunk top at the wall sits at the sideways screen's edge: the camera x is clamped to [0, levelWidth - view]
+ (engine.ts:6997 on this head) while he is held in the mode's walls (engine.ts:1032 set, :2841 applied): R-165.669, the engine's; no
+ kit work. (2) the tapes reach the exit in 2468-2873 frames (82-96 s at 30 fps): an expert's probe path, under the 2-minute bar for a
+ quick player; the time model's (w3.test 'two minutes or more for a quick player') is in the unit run above: read it.
+POLISH CHECK: no proof stills this box (item 4). Nothing claimed on screen beyond the runs' EXIT REACHED lines.
+LEARNED: (1) LISTING CHANGES WHAT THE GAME PATH BUILDS: a draft rolls the layout number; a listed stage plays its stand-in (no list) or
+ its list's n-th seed (list in; Node reads it on the spot), so every test that builds through generateStage/RealPlay by number quietly
+ reads ONE roll or OTHER rolls. A listing moves those tests to rollByNumber (or to list indices) in the same commit. (2) A dev build for
+ a page hook needs NODE_ENV=development (vite 8: --mode alone leaves import.meta.env.DEV false). (3) runTape's layout is the list index
+ minus one and wraps by the list's length: index 0 is layout 99 on a 100-seed list. (4) Count from the logs before writing a number in
+ a commit message (52 vs 57).
+METHOD UPDATE (proposed, level.md): 'a listing commit runs every test file that builds the stage through the game path, and moves each
+ to rollByNumber or to list indices, before the list is written'.
+LESSONS APPLIED: D15, D151, D153 (counts lines), D167 (classified on real trees: dark.test on b3eea5fba and 5557440e3; the old-3-1
+ reds on main), D168 (whole files), D171, D173 (no proof stills from a dev build), D174, D175 (every listed seed finishes: the probe).
+
 ## EXACT NEXT STEP (box ak, KIT-W3a-ak; UPDATED 10:44 AM Wed 12-02 ET by `date` after the lead's rulings; branch t-kit-w3a, merge 2c8cc066d)
 0. RULINGS RECEIVED (the lead, 12-02): (1) origin/t-eng-w3dark-b 5557440e3 MERGED by hash (2c8cc066d; tsc 0, generality PASS; seeds 7 and 4
    pass the finish probe + introduce both settings, seed 4 was a dark refusal before); re-merge its FROZEN tip when the lead sends it.
