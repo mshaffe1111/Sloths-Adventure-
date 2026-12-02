@@ -2095,3 +2095,703 @@ ok 348 - planted: the same table with its calm under the floor is refused by the
   duration_ms: 252.731767
   type: 'test'
   ...
+# Subtest: an ascent has a graph and it is laid up; a run names no flow and is laid right, with nothing of a tower on it
+ok 349 - an ascent has a graph and it is laid up; a run names no flow and is laid right, with nothing of a tower on it
+  ---
+  duration_ms: 589.906945
+  type: 'test'
+  ...
+# Subtest: the fixture tower rolls clean going up on 12 seeds, both settings: its own verdicts and levelCheck
+ok 350 - the fixture tower rolls clean going up on 12 seeds, both settings: its own verdicts and levelCheck
+  ---
+  duration_ms: 15942.700927
+  type: 'test'
+  ...
+# Subtest: a tower is a tower: it climbs many storeys inside its width, under the camera top, and its shrine stands at the top
+ok 351 - a tower is a tower: it climbs many storeys inside its width, under the camera top, and its shrine stands at the top
+  ---
+  duration_ms: 4.031089
+  type: 'test'
+  ...
+# Subtest: a storey is a climb: every turn rises more than any jump, on a vine that joins the two storeys
+ok 352 - a storey is a climb: every turn rises more than any jump, on a vine that joins the two storeys
+  ---
+  duration_ms: 2.101872
+  type: 'test'
+  ...
+# Subtest: the same seed is the same tower; another seed is another; and its packed plan lays it again (the seed list replay)
+ok 353 - the same seed is the same tower; another seed is another; and its packed plan lays it again (the seed list replay)
+  ---
+  duration_ms: 1434.455328
+  type: 'test'
+  ...
+# Subtest: Easy is Normal's tower: the same sections in the same order, no more animals, its flags kept
+ok 354 - Easy is Normal's tower: the same sections in the same order, no more animals, its flags kept
+  ---
+  duration_ms: 0.579435
+  type: 'test'
+  ...
+# Subtest: reflectLocal: a storey that runs left is the section mirrored about its entry, every height kept
+ok 355 - reflectLocal: a storey that runs left is the section mirrored about its entry, every height kept
+  ---
+  duration_ms: 1.352036
+  type: 'test'
+  ...
+# Subtest: storeyLimit: a storey keeps a double jump, his body and a margin clear of what it is laid over (or under)
+ok 356 - storeyLimit: a storey keeps a double jump, his body and a margin clear of what it is laid over (or under)
+  ---
+  duration_ms: 0.490985
+  type: 'test'
+  ...
+# Subtest: in a built tower no storey is skipped: with any one turn's vine gone, the summit is out of reach
+ok 357 - in a built tower no storey is skipped: with any one turn's vine gone, the summit is out of reach
+  ---
+  duration_ms: 713.828333
+  type: 'test'
+  ...
+# Subtest: towerFalls: going up, a step off any end is caught by sound wood within a trunk section; a planted hole is named
+ok 358 - towerFalls: going up, a step off any end is caught by sound wood within a trunk section; a planted hole is named
+  ---
+  duration_ms: 28.278847
+  type: 'test'
+  ...
+# Subtest: offEnd: an end 14 px in from the wall is a slot he falls down, owed a catch; an end 4 px in, or at the wall, is no way off
+ok 359 - offEnd: an end 14 px in from the wall is a slot he falls down, owed a catch; an end 4 px in, or at the wall, is no way off
+  ---
+  duration_ms: 16.453248
+  type: 'test'
+  ...
+# Subtest: a walled end is no way off: a catch whose only end over its storey is walled by a log beside it passes its storey (towerHandOns)
+ok 360 - a walled end is no way off: a catch whose only end over its storey is walled by a log beside it passes its storey (towerHandOns)
+  ---
+  duration_ms: 0.493286
+  type: 'test'
+  ...
+# Subtest: a running walk-off off any end of a built tower lands on sound wood within a trunk section (landings.ts Landings.walk, the engine's flown walk; every roll, both settings)
+ok 361 - a running walk-off off any end of a built tower lands on sound wood within a trunk section (landings.ts Landings.walk, the engine's flown walk; every roll, both settings)
+  ---
+  duration_ms: 205.773963
+  type: 'test'
+  ...
+# Subtest: towerCatches: every open end of a planted tower is given a catch, and no catch lets a jump climb a storey
+ok 362 - towerCatches: every open end of a planted tower is given a catch, and no catch lets a jump climb a storey
+  ---
+  duration_ms: 0.690705
+  type: 'test'
+  ...
+# Subtest: towerCatches going down keeps his head room both ways: no bridge under a shelf, no catch just over the storey under it, no run-on across the tower (ENG-DOWNBOT)
+ok 363 - towerCatches going down keeps his head room both ways: no bridge under a shelf, no catch just over the storey under it, no run-on across the tower (ENG-DOWNBOT)
+  ---
+  duration_ms: 50.767275
+  type: 'test'
+  ...
+# Subtest: towerCatches going down never roofs a bounce piece: his head room over it, and no catch in the column its bounce throws him up through (ENG-ROOF, R-165.594)
+ok 364 - towerCatches going down never roofs a bounce piece: his head room over it, and no catch in the column its bounce throws him up through (ENG-ROOF, R-165.594)
+  ---
+  duration_ms: 36.416253
+  type: 'test'
+  ...
+# Subtest: towerCatches going down, where every catch height under an end lies in a bounce's throw column, lays the catch beside the column: a plain walk-off lands on it with margin, his head room and the throw kept (ENG-ROOF (b), R-165.594)
+ok 365 - towerCatches going down, where every catch height under an end lies in a bounce's throw column, lays the catch beside the column: a plain walk-off lands on it with margin, his head room and the throw kept (ENG-ROOF (b), R-165.594)
+  ---
+  duration_ms: 55.475479
+  type: 'test'
+  ...
+# Subtest: towerCatches going down runs an end on past a bounce's throw column onto sound wood in view, with no bough, where a full-speed walk-off lands on that wood with margin (ENG-ROOF (b), drafted 3-1 normal 7)
+ok 366 - towerCatches going down runs an end on past a bounce's throw column onto sound wood in view, with no bough, where a full-speed walk-off lands on that wood with margin (ENG-ROOF (b), drafted 3-1 normal 7)
+  ---
+  duration_ms: 27.029381
+  type: 'test'
+  ...
+# Subtest: towerCatches going down runs a catch on at its own height onto sound wood its fall line falls short of, no bounce near: a full-speed walk-off lands on that wood with margin, its step-off fall line inside it (ENG-ROOF (A), the kit's 3-1 Easy 11 and 19)
+ok 367 - towerCatches going down runs a catch on at its own height onto sound wood its fall line falls short of, no bounce near: a full-speed walk-off lands on that wood with margin, its step-off fall line inside it (ENG-ROOF (A), the kit's 3-1 Easy 11 and 19)
+  ---
+  duration_ms: 19.270469
+  type: 'test'
+  ...
+# Subtest: going down, an end 19 px in from the wall line is run on into the wall: its slot read off the run it makes, never the run-on alone (ENG-DARK box 26, the drafted 3-1 Easy 6)
+ok 368 - going down, an end 19 px in from the wall line is run on into the wall: its slot read off the run it makes, never the run-on alone (ENG-DARK box 26, the drafted 3-1 Easy 6)
+  ---
+  duration_ms: 7.616886
+  type: 'test'
+  ...
+# Subtest: leaps: the tower's jump model says yes to everything the engine flies, and no to a turn
+ok 369 - leaps: the tower's jump model says yes to everything the engine flies, and no to a turn
+  ---
+  duration_ms: 0.149597
+  type: 'test'
+  ...
+# Subtest: towerSkips: a planted ladder (a catch bough in reach of a hop's catch) is named; without it the vine is the only way
+ok 370 - towerSkips: a planted ladder (a catch bough in reach of a hop's catch) is named; without it the vine is the only way
+  ---
+  duration_ms: 0.195329
+  type: 'test'
+  ...
+# Subtest: a section's gap catches are its own wood: its extent reaches down to them, so a storey clears what it is laid over by them too
+ok 371 - a section's gap catches are its own wood: its extent reaches down to them, so a storey clears what it is laid over by them too
+  ---
+  duration_ms: 76.257479
+  type: 'test'
+  ...
+# Subtest: a built tower with a catch gone, or a ladder added, is refused by name: the verdicts are judged and fail the roll
+ok 372 - a built tower with a catch gone, or a ladder added, is refused by name: the verdicts are judged and fail the roll
+  ---
+  duration_ms: 33.747337
+  type: 'test'
+  ...
+# Subtest: every piece of a storey, its hops' catch boughs included, lies a turn or more over the ledge its vine stands on
+ok 373 - every piece of a storey, its hops' catch boughs included, lies a turn or more over the ledge its vine stands on
+  ---
+  duration_ms: 791.38855
+  type: 'test'
+  ...
+# Subtest: levelCheck: a tower's flags are in order when each is further ALONG THE ROUTE, though x runs both ways and a storey may hold two
+ok 374 - levelCheck: a tower's flags are in order when each is further ALONG THE ROUTE, though x runs both ways and a storey may hold two
+  ---
+  duration_ms: 1027.179401
+  type: 'test'
+  ...
+# Subtest: flagFurther: two flags on one storey both count, in the order he meets them (height calls neither further)
+ok 375 - flagFurther: two flags on one storey both count, in the order he meets them (height calls neither further)
+  ---
+  duration_ms: 0.234131
+  type: 'test'
+  ...
+# Subtest: towerFlags: Matt's flag rule measured along the climb: a flag before each hard node, none close, no span over the cap, the last near the exit
+ok 376 - towerFlags: Matt's flag rule measured along the climb: a flag before each hard node, none close, no span over the cap, the last near the exit
+  ---
+  duration_ms: 6.667209
+  type: 'test'
+  ...
+# Subtest: towerFlags falls back inside its own check's window (R-165.617): where every clear spot before a hard node lies in its last `clear` px, the latest of them carries the flag; keep-clear honoured; the clear-ahead pick unchanged
+ok 377 - towerFlags falls back inside its own check's window (R-165.617): where every clear spot before a hard node lies in its last `clear` px, the latest of them carries the flag; keep-clear honoured; the clear-ahead pick unchanged
+  ---
+  duration_ms: 1.160601
+  type: 'test'
+  ...
+# Subtest: towerFlagBreaches, both ways (planted): none, too early, too far apart, a hard node with none before it, too far from the exit
+ok 378 - towerFlagBreaches, both ways (planted): none, too early, too far apart, a hard node with none before it, too far from the exit
+  ---
+  duration_ms: 0.343069
+  type: 'test'
+  ...
+# Subtest: the time model walks a tower's route, not its width, and every roll is two minutes or more for a quick player
+ok 379 - the time model walks a tower's route, not its width, and every roll is two minutes or more for a quick player
+  ---
+  duration_ms: 1.869904
+  type: 'test'
+  ...
+# Subtest: the route measure: a run is its x; a tower adds what he walks and climbs, storey by storey, never back
+ok 380 - the route measure: a run is its x; a tower adds what he walks and climbs, storey by storey, never back
+  ---
+  duration_ms: 0.188594
+  type: 'test'
+  ...
+# Subtest: a tower with a rolled graph (a designed arc) rolls clean: the same beats in the graph's order on every roll, a flag before every hard node along the climb
+ok 381 - a tower with a rolled graph (a designed arc) rolls clean: the same beats in the graph's order on every roll, a flag before every hard node along the climb
+  ---
+  duration_ms: 14857.739433
+  type: 'test'
+  ...
+# Subtest: along the climb: no animal in the opening seconds of the way, and the quiet stretches are px of way
+ok 382 - along the climb: no animal in the opening seconds of the way, and the quiet stretches are px of way
+  ---
+  duration_ms: 8.838235
+  type: 'test'
+  ...
+# Subtest: a stage whose brief asks (GraphBrief.tags) has every laid piece tagged with its section and key; any other stage carries no tag
+ok 383 - a stage whose brief asks (GraphBrief.tags) has every laid piece tagged with its section and key; any other stage carries no tag
+  ---
+  duration_ms: 3674.865847
+  type: 'test'
+  ...
+# Subtest: towerGateRoofs (planted, ENG-26n, 1-4 cause C): the lay's wood over a gate, up to the storey its way on climbs to, across its section's full width
+ok 384 - towerGateRoofs (planted, ENG-26n, 1-4 cause C): the lay's wood over a gate, up to the storey its way on climbs to, across its section's full width
+  ---
+  duration_ms: 0.35617
+  type: 'test'
+  ...
+# Subtest: towerGates (planted, B14's case): a bough the lay ran on beside a shut gate is one hop from a field vine's top; without it the gate holds
+ok 385 - towerGates (planted, B14's case): a bough the lay ran on beside a shut gate is one hop from a field vine's top; without it the gate holds
+  ---
+  duration_ms: 0.334484
+  type: 'test'
+  ...
+# Subtest: towerCatches leaves a gate alone: a sealed piece is never run on, and no catch of another piece is laid level with it or a hop from it
+ok 386 - towerCatches leaves a gate alone: a sealed piece is never run on, and no catch of another piece is laid level with it or a hop from it
+  ---
+  duration_ms: 0.866546
+  type: 'test'
+  ...
+# Subtest: towerCatches (planted, ENG-26p): an end that steps off just past a kept-out box is caught by a bough slid clear of the box, never left to fall
+ok 387 - towerCatches (planted, ENG-26p): an end that steps off just past a kept-out box is caught by a bough slid clear of the box, never left to fall
+  ---
+  duration_ms: 0.433701
+  type: 'test'
+  ...
+# Subtest: a sealed piece (a gate bough) in a built tower: nothing of the lay lies beside it, and the way on is a vine standing on it
+ok 388 - a sealed piece (a gate bough) in a built tower: nothing of the lay lies beside it, and the way on is a vine standing on it
+  ---
+  duration_ms: 12964.692369
+  type: 'test'
+  ...
+# Subtest: the flag rule's numbers are Matt's on a tower too (ROLLED_FLAGS, the one definition)
+ok 389 - the flag rule's numbers are Matt's on a tower too (ROLLED_FLAGS, the one definition)
+  ---
+  duration_ms: 0.151824
+  type: 'test'
+  ...
+# Subtest: stopVines and towerVineCuts ('a catch crosses a vine'): wood across a climb vine between its top and foot is named, and the vine stops on it; wood it hangs from or ends on is not across it (ENG-DOWNBOT)
+ok 390 - stopVines and towerVineCuts ('a catch crosses a vine'): wood across a climb vine between its top and foot is named, and the vine stops on it; wood it hangs from or ends on is not across it (ENG-DOWNBOT)
+  ---
+  duration_ms: 0.281249
+  type: 'test'
+  ...
+# Subtest: towerHandOns ('a catch hands on to its storey'): a stopped vine's catch whose ends land on its storey is kept; one run on over ALL of its storey, or wall to wall, is named (the lead's ruling on LAY finding 2, ENG-DOWNBOT)
+ok 391 - towerHandOns ('a catch hands on to its storey'): a stopped vine's catch whose ends land on its storey is kept; one run on over ALL of its storey, or wall to wall, is named (the lead's ruling on LAY finding 2, ENG-DOWNBOT)
+  ---
+  duration_ms: 3.744087
+  type: 'test'
+  ...
+# Subtest: towerCatches going down never bridges a dip's end onto a stopped vine's catch: it would run that catch on past its storey (normal 6's shape, the lead's ruling 1 on LAY finding 2, ENG-DOWNBOT)
+ok 392 - towerCatches going down never bridges a dip's end onto a stopped vine's catch: it would run that catch on past its storey (normal 6's shape, the lead's ruling 1 on LAY finding 2, ENG-DOWNBOT)
+  ---
+  duration_ms: 54.124693
+  type: 'test'
+  ...
+# Subtest: towerVaults: straight up at a vine's top must land on wood whichever way he faces; 1-4's turn-back as laid passes, and a planted bough out of the vault's reach, or none at all, is named (B14c, 11-13)
+ok 393 - towerVaults: straight up at a vine's top must land on wood whichever way he faces; 1-4's turn-back as laid passes, and a planted bough out of the vault's reach, or none at all, is named (B14c, 11-13)
+  ---
+  duration_ms: 0.312831
+  type: 'test'
+  ...
+# Subtest: a built tower whose turn vine stands out of the vault's reach of the storey above is refused by name and fails the roll
+ok 394 - a built tower whose turn vine stands out of the vault's reach of the storey above is refused by name and fails the roll
+  ---
+  duration_ms: 35.93041
+  type: 'test'
+  ...
+# Subtest: going down, his hop's room: no wood within ROOF over a dip's lip or a climb vine's top, and the lay keeps it (ENG-DOWNBOT)
+ok 395 - going down, his hop's room: no wood within ROOF over a dip's lip or a climb vine's top, and the lay keeps it (ENG-DOWNBOT)
+  ---
+  duration_ms: 0.871064
+  type: 'test'
+  ...
+# Subtest: going down, no slot: a catch beside near-level wood lies flush, a crack from it, or his body and a margin clear (ENG-DOWNBOT)
+ok 396 - going down, no slot: a catch beside near-level wood lies flush, a crack from it, or his body and a margin clear (ENG-DOWNBOT)
+  ---
+  duration_ms: 1.598437
+  type: 'test'
+  ...
+# Subtest: going down, a catch bough whose own end is a blind drop is laid again so it ends over the wood under it (the drafted 3-1's Easy 1, ENG-CATCH)
+ok 397 - going down, a catch bough whose own end is a blind drop is laid again so it ends over the wood under it (the drafted 3-1's Easy 1, ENG-CATCH)
+  ---
+  duration_ms: 9.615253
+  type: 'test'
+  ...
+# Subtest: going down, a bridge whose far end misses the shelf under it is laid shorter, so it ends over that shelf (the drafted 3-1's seed 5, ENG-CATCH)
+ok 398 - going down, a bridge whose far end misses the shelf under it is laid shorter, so it ends over that shelf (the drafted 3-1's seed 5, ENG-CATCH)
+  ---
+  duration_ms: 0.877601
+  type: 'test'
+  ...
+# Subtest: going down, no wood is run on level with a vine's catch, read where the vine will hang, if the run has no way off: it passes the storey (the drafted 3-1's seed 3, ENG-CATCH)
+ok 399 - going down, no wood is run on level with a vine's catch, read where the vine will hang, if the run has no way off: it passes the storey (the drafted 3-1's seed 3, ENG-CATCH)
+  ---
+  duration_ms: 25.478157
+  type: 'test'
+  ...
+# Subtest: going down, a bridge started a hop past a vine's top that misses the end's fall line is no catch: the end gets one of its own (the drafted 3-1's Easy 2 and 4, ENG-CATCH-b)
+ok 400 - going down, a bridge started a hop past a vine's top that misses the end's fall line is no catch: the end gets one of its own (the drafted 3-1's Easy 2 and 4, ENG-CATCH-b)
+  ---
+  duration_ms: 5.211488
+  type: 'test'
+  ...
+# Subtest: going down, no two catches overlap at one height: a later, wider catch takes the place of the one it covers and is trimmed off the storey it runs onto (ENG-CATCH-b's toy, ENG-CATCH-g)
+ok 401 - going down, no two catches overlap at one height: a later, wider catch takes the place of the one it covers and is trimmed off the storey it runs onto (ENG-CATCH-b's toy, ENG-CATCH-g)
+  ---
+  duration_ms: 3.27224
+  type: 'test'
+  ...
+# Subtest: going down, a catch that only partly overlaps wood at its height is trimmed to the open span under its fall line, or REFUSED by name when too little is left (ENG-CATCH-g)
+ok 402 - going down, a catch that only partly overlaps wood at its height is trimmed to the open span under its fall line, or REFUSED by name when too little is left (ENG-CATCH-g)
+  ---
+  duration_ms: 4.969668
+  type: 'test'
+  ...
+# Subtest: going down, a bridge started a hop past a vine's top that reaches the end's fall line is laid as before (a clean lay is never touched, ENG-CATCH-b)
+ok 403 - going down, a bridge started a hop past a vine's top that reaches the end's fall line is laid as before (a clean lay is never touched, ENG-CATCH-b)
+  ---
+  duration_ms: 0.92001
+  type: 'test'
+  ...
+# Subtest: THE DOWN TOWER'S INVARIANT names any two pieces of solid wood that overlap at one height (|dy| <= 1), the stage's own wood and the catches alike; end to end, a crack apart in height, or not both solid is no overlap (ENG-CATCH-h)
+ok 404 - THE DOWN TOWER'S INVARIANT names any two pieces of solid wood that overlap at one height (|dy| <= 1), the stage's own wood and the catches alike; end to end, a crack apart in height, or not both solid is no overlap (ENG-CATCH-h)
+  ---
+  duration_ms: 0.305468
+  type: 'test'
+  ...
+# Subtest: THE GUARANTEE refuses by name a down tower that would leave two pieces of solid wood overlapping at one height, whatever laid them: the roll is refused, never shipped (ENG-CATCH-h)
+ok 405 - THE GUARANTEE refuses by name a down tower that would leave two pieces of solid wood overlapping at one height, whatever laid them: the roll is refused, never shipped (ENG-CATCH-h)
+  ---
+  duration_ms: 10.497478
+  type: 'test'
+  ...
+# Subtest: THE TRIM LEAVES NO SEAM: a catch trimmed off wood of its own kind at its height is merged with it, one piece, never a remnant flush with it; one of another kind keeps its seam, named (1-4's middle bot stopped dead at three such seams, ENG-CATCH-m, R-165.573)
+ok 406 - THE TRIM LEAVES NO SEAM: a catch trimmed off wood of its own kind at its height is merged with it, one piece, never a remnant flush with it; one of another kind keeps its seam, named (1-4's middle bot stopped dead at three such seams, ENG-CATCH-m, R-165.573)
+  ---
+  duration_ms: 8.763744
+  type: 'test'
+  ...
+# Subtest: A MERGE IS LAID LIKE ANY CATCH: the trim's seam is merged only where the merged catch passes every check the lay runs on a catch; a merge across a climb vine's top at the seam would make a roof over it, so the seam stays, named by the invariant it fails (draft 3-1 adult Normal roll 1: 542-964 @6946 over the vine at x 848, darkBots, ENG-CATCH-n, R-165.573)
+ok 407 - A MERGE IS LAID LIKE ANY CATCH: the trim's seam is merged only where the merged catch passes every check the lay runs on a catch; a merge across a climb vine's top at the seam would make a roof over it, so the seam stays, named by the invariant it fails (draft 3-1 adult Normal roll 1: 542-964 @6946 over the vine at x 848, darkBots, ENG-CATCH-n, R-165.573)
+  ---
+  duration_ms: 1.886302
+  type: 'test'
+  ...
+# Subtest: towerDescents marks a descent onto a hurt piece `hurt` (R-165.604 (b)): off a hollow's own lip (the gap over its bed) never; onto a hurt shelf from a storey above, yes
+ok 408 - towerDescents marks a descent onto a hurt piece `hurt` (R-165.604 (b)): off a hollow's own lip (the gap over its bed) never; onto a hurt shelf from a storey above, yes
+  ---
+  duration_ms: 5.514963
+  type: 'test'
+  ...
+# Subtest: going down, the mend keeps the down tower's invariant: remedy 4: a dip floor's far end over a storey hole, the tower's own catch overhanging that end 4 px and cramping every run-on under its fall line; laid with that catch trimmed back (shelf-hops alone, normal 7), ENG-CATCH-d
+ok 409 - going down, the mend keeps the down tower's invariant: remedy 4: a dip floor's far end over a storey hole, the tower's own catch overhanging that end 4 px and cramping every run-on under its fall line; laid with that catch trimmed back (shelf-hops alone, normal 7), ENG-CATCH-d
+  ---
+  duration_ms: 146.448327
+  type: 'test'
+  ...
+# Subtest: going down, the mend keeps the down tower's invariant: remedy 4: the same shape with a 6 px overhang (shelf-hops alone, normal 9), ENG-CATCH-d
+ok 410 - going down, the mend keeps the down tower's invariant: remedy 4: the same shape with a 6 px overhang (shelf-hops alone, normal 9), ENG-CATCH-d
+  ---
+  duration_ms: 9.81417
+  type: 'test'
+  ...
+# Subtest: going down, the mend keeps the down tower's invariant: a dip floor's end whose run-on left an open end under it (shelf-hops alone, normal 2), ENG-CATCH-d
+ok 411 - going down, the mend keeps the down tower's invariant: a dip floor's end whose run-on left an open end under it (shelf-hops alone, normal 2), ENG-CATCH-d
+  ---
+  duration_ms: 123.584308
+  type: 'test'
+  ...
+# Subtest: going down, the mend keeps the down tower's invariant: a catch joined both ways, run on from 581 to the wall over its storey: re-laid with free ends, a slot's margin off the wood it ran on with (cap-steps alone, normal 12), ENG-CATCH-d
+ok 412 - going down, the mend keeps the down tower's invariant: a catch joined both ways, run on from 581 to the wall over its storey: re-laid with free ends, a slot's margin off the wood it ran on with (cap-steps alone, normal 12), ENG-CATCH-d
+  ---
+  duration_ms: 47.980852
+  type: 'test'
+  ...
+# Subtest: going down, the mend keeps the down tower's invariant: a catch walled on one side and at the wall on the other: no way off, so no trail; the mend still re-lays it (shelf-hops alone, normal 38), ENG-CATCH-d
+ok 413 - going down, the mend keeps the down tower's invariant: a catch walled on one side and at the wall on the other: no way off, so no trail; the mend still re-lays it (shelf-hops alone, normal 38), ENG-CATCH-d
+  ---
+  duration_ms: 24.393322
+  type: 'test'
+  ...
+# Subtest: going down, the mend keeps the down tower's invariant: a 454 px blind drop off a bridge (all five, Easy 2), ENG-CATCH-d
+ok 414 - going down, the mend keeps the down tower's invariant: a 454 px blind drop off a bridge (all five, Easy 2), ENG-CATCH-d
+  ---
+  duration_ms: 57.4042
+  type: 'test'
+  ...
+# Subtest: going down, the mend keeps the down tower's invariant: a dip floor's end with no catch in view (shelf-hops alone, normal 12), ENG-CATCH-d
+ok 415 - going down, the mend keeps the down tower's invariant: a dip floor's end with no catch in view (shelf-hops alone, normal 12), ENG-CATCH-d
+  ---
+  duration_ms: 34.31702
+  type: 'test'
+  ...
+# Subtest: going down, the mend keeps the down tower's invariant: a turn's catch that passes its storey (all five, normal 7), ENG-CATCH-d
+ok 416 - going down, the mend keeps the down tower's invariant: a turn's catch that passes its storey (all five, normal 7), ENG-CATCH-d
+  ---
+  duration_ms: 37.749436
+  type: 'test'
+  ...
+# Subtest: going down, rule 2 lays no bridge whose own far end is blind beyond the lay's reach: runon-n2's storey end (fall line 768) is caught by wood whose ends land, ENG-LINE31-h
+ok 417 - going down, rule 2 lays no bridge whose own far end is blind beyond the lay's reach: runon-n2's storey end (fall line 768) is caught by wood whose ends land, ENG-LINE31-h
+  ---
+  duration_ms: 53.244472
+  type: 'test'
+  ...
+# Subtest: going down, a lay with no miss of the invariant is never touched by the mend: the toy's lay as laid before it, piece for piece, ENG-CATCH-d
+ok 418 - going down, a lay with no miss of the invariant is never touched by the mend: the toy's lay as laid before it, piece for piece, ENG-CATCH-d
+  ---
+  duration_ms: 2.189312
+  type: 'test'
+  ...
+# Subtest: THE GUARANTEE: a down tower never returns a lay with a miss; a miss its mend cannot mend refuses the roll by name, ENG-CATCH-e
+ok 419 - THE GUARANTEE: a down tower never returns a lay with a miss; a miss its mend cannot mend refuses the roll by name, ENG-CATCH-e
+  ---
+  duration_ms: 8.622863
+  type: 'test'
+  ...
+# Subtest: THE GUARANTEE on the narrowed kit (de6feebff): a 180 px catch against a wall whose far end sees nothing under it (all five, Easy 11): no lay is returned with a miss; a miss no remedy mends is refused by name, ENG-CATCH-e
+ok 420 - THE GUARANTEE on the narrowed kit (de6feebff): a 180 px catch against a wall whose far end sees nothing under it (all five, Easy 11): no lay is returned with a miss; a miss no remedy mends is refused by name, ENG-CATCH-e
+  ---
+  duration_ms: 3.425022
+  type: 'test'
+  ...
+# Subtest: THE GUARANTEE on the narrowed kit (de6feebff): a 180 px catch against a wall whose far end sees nothing under it (all five, Easy 19): no lay is returned with a miss; a miss no remedy mends is refused by name, ENG-CATCH-e
+ok 421 - THE GUARANTEE on the narrowed kit (de6feebff): a 180 px catch against a wall whose far end sees nothing under it (all five, Easy 19): no lay is returned with a miss; a miss no remedy mends is refused by name, ENG-CATCH-e
+  ---
+  duration_ms: 19.224593
+  type: 'test'
+  ...
+# Subtest: THE GUARANTEE on the narrowed kit (de6feebff): a 180 px catch against a wall whose far end sees nothing under it (cap-steps alone, Normal 33): no lay is returned with a miss; a miss no remedy mends is refused by name, ENG-CATCH-e
+ok 422 - THE GUARANTEE on the narrowed kit (de6feebff): a 180 px catch against a wall whose far end sees nothing under it (cap-steps alone, Normal 33): no lay is returned with a miss; a miss no remedy mends is refused by name, ENG-CATCH-e
+  ---
+  duration_ms: 15.866079
+  type: 'test'
+  ...
+# Subtest: versionCombos: every drawable combination, an Easy-only twin left out
+ok 423 - versionCombos: every drawable combination, an Easy-only twin left out
+  ---
+  duration_ms: 5.324974
+  type: 'test'
+  ...
+# Subtest: 1-1 with a goal version that climbs out of the corridor: re-laid with its level version, never a throw (24 seeds, both settings)
+ok 424 - 1-1 with a goal version that climbs out of the corridor: re-laid with its level version, never a throw (24 seeds, both settings)
+  ---
+  duration_ms: 19660.916201
+  type: 'test'
+  ...
+# Subtest: swim.ts: he floats a set depth under the top, a dive stops at the floor, shallow water is waded, the lines are short
+ok 425 - swim.ts: he floats a set depth under the top, a dive stops at the floor, shallow water is waded, the lines are short
+  ---
+  duration_ms: 1.141411
+  type: 'test'
+  ...
+# Subtest: 6-7's shipped rolls: the well holds calm water, down a wade and up to its lip, never over the floors; 6-7 loads the swim sheets
+ok 426 - 6-7's shipped rolls: the well holds calm water, down a wade and up to its lip, never over the floors; 6-7 loads the swim sheets
+  ---
+  duration_ms: 3424.533922
+  type: 'test'
+  ...
+# Subtest: the root well in the real engine (sideways): a wade, then the water up, the first swim, swimming, diving, out by either bank and by a flick
+ok 427 - the root well in the real engine (sideways): a wade, then the water up, the first swim, swimming, diving, out by either bank and by a flick
+  ---
+  duration_ms: 136.580027
+  type: 'test'
+  ...
+# Subtest: the root well in the real engine (upright): a wade, then the water up, the first swim, swimming, diving, out by either bank and by a flick
+ok 428 - the root well in the real engine (upright): a wade, then the water up, the first swim, swimming, diving, out by either bank and by a flick
+  ---
+  duration_ms: 61.575065
+  type: 'test'
+  ...
+# Subtest: the deadly water still costs a life, beside calm water that never does
+ok 429 - the deadly water still costs a life, beside calm water that never does
+  ---
+  duration_ms: 2.363397
+  type: 'test'
+  ...
+# Subtest: carrying the root-stone he never swims: it is heavy, he walks the bottom
+ok 430 - carrying the root-stone he never swims: it is heavy, he walks the bottom
+  ---
+  duration_ms: 21.975413
+  type: 'test'
+  ...
+# Subtest: 7-5: the quick route swings on every liana and climbs every brown vine of these sections, every roll, Normal and Easy
+ok 431 - 7-5: the quick route swings on every liana and climbs every brown vine of these sections, every roll, Normal and Easy
+  ---
+  duration_ms: 13610.378003
+  type: 'test'
+  ...
+# Subtest: 7-9: the quick route swings on every liana and climbs every brown vine of these sections, every roll, Normal and Easy
+ok 432 - 7-9: the quick route swings on every liana and climbs every brown vine of these sections, every roll, Normal and Easy
+  ---
+  duration_ms: 8783.741187
+  type: 'test'
+  ...
+# Subtest: a toy: a perch between two lianas is walked from where the let-go sets him down to where the hop catches the next one
+ok 433 - a toy: a perch between two lianas is walked from where the let-go sets him down to where the hop catches the next one
+  ---
+  duration_ms: 11.468529
+  type: 'test'
+  ...
+# Subtest: 1-2 (normal): a thumb-held run is carried through every chain on a steady beat (layouts 1, 2, 3)
+ok 434 - 1-2 (normal): a thumb-held run is carried through every chain on a steady beat (layouts 1, 2, 3)
+  ---
+  duration_ms: 1531.495772
+  type: 'test'
+  ...
+# Subtest: 1-2 (normal): one stray jump press is carried on the teaching chains as often as the finale's worst, and never drops him in the lesson
+ok 435 - 1-2 (normal): one stray jump press is carried on the teaching chains as often as the finale's worst, and never drops him in the lesson
+  ---
+  duration_ms: 3178.098677
+  type: 'test'
+  ...
+# Subtest: 1-2 (easy): a thumb-held run is carried through every chain on a steady beat (layouts 1, 2, 3)
+ok 436 - 1-2 (easy): a thumb-held run is carried through every chain on a steady beat (layouts 1, 2, 3)
+  ---
+  duration_ms: 820.94048
+  type: 'test'
+  ...
+# Subtest: 1-2 (easy): one stray jump press is carried on the teaching chains as often as the finale's worst, and never drops him in the lesson
+ok 437 - 1-2 (easy): one stray jump press is carried on the teaching chains as often as the finale's worst, and never drops him in the lesson
+  ---
+  duration_ms: 8324.353572
+  type: 'test'
+  ...
+# Subtest: 1-9's lines are the story keeper's, word for word (reference/story/lines-1-9.md, KEEPER-19), and the stage says them
+ok 438 - 1-9's lines are the story keeper's, word for word (reference/story/lines-1-9.md, KEEPER-19), and the stage says them
+  ---
+  duration_ms: 358.82158
+  type: 'test'
+  ...
+# Subtest: 1-9 the arc beat for beat, on every roll and both settings
+ok 439 - 1-9 the arc beat for beat, on every roll and both settings
+  ---
+  duration_ms: 356.410392
+  type: 'test'
+  ...
+# Subtest: 1-9's boas: the designed eleven on both settings (no top-up: its goal is petals), each beside its tool; two eagles
+ok 440 - 1-9's boas: the designed eleven on both settings (no top-up: its goal is petals), each beside its tool; two eagles
+  ---
+  duration_ms: 2.234318
+  type: 'test'
+  ...
+# Subtest: beat 2: the freeze boa a root step below the bough he stands on, inside its engage from the step's edge, so a rear can't reach him there
+ok 441 - beat 2: the freeze boa a root step below the bough he stands on, inside its engage from the step's edge, so a rear can't reach him there
+  ---
+  duration_ms: 0.282907
+  type: 'test'
+  ...
+# Subtest: beat 7: he is on the creaky limb (Normal) when the roost's boa rears, and the bough under the limb is the soft moss, never a pit
+ok 442 - beat 7: he is on the creaky limb (Normal) when the roost's boa rears, and the bough under the limb is the soft moss, never a pit
+  ---
+  duration_ms: 0.182391
+  type: 'test'
+  ...
+# Subtest: every teach line 800 px or more before the boa it teaches, with no boa between (rule 6)
+ok 443 - every teach line 800 px or more before the boa it teaches, with no boa between (rule 6)
+  ---
+  duration_ms: 0.606279
+  type: 'test'
+  ...
+# Subtest: Easy is never harder than Normal: no more boas, no fewer flags
+ok 444 - Easy is never harder than Normal: no more boas, no fewer flags
+  ---
+  duration_ms: 0.121395
+  type: 'test'
+  ...
+# Subtest: 1-9's golden seed: one a roll, both settings, in the first rest (after the stair), never inside a boa read or a teach, a hop over its root
+ok 445 - 1-9's golden seed: one a roll, both settings, in the first rest (after the stair), never inside a boa read or a teach, a hop over its root
+  ---
+  duration_ms: 0.625134
+  type: 'test'
+  ...
+# Subtest: R-165.312: raw seed 1 keeps the roost boa on its roost (flag placer)
+not ok 446 - R-165.312: raw seed 1 keeps the roost boa on its roost (flag placer) # TODO R-165.312: the flag placer, an engine job after release 1
+  ---
+  duration_ms: 168.105683
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w1Arc19.test.ts:191:1'
+  failureType: 'testCodeFailure'
+  error: "raw seed 1 normal: the roost's boa 13300 in its roost's reach"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w1Arc19.test.ts:196:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the boulder stair's second boulder leaves its bough flush or at least Pokey's width each side, both settings (VAR-19d)
+ok 447 - the boulder stair's second boulder leaves its bough flush or at least Pokey's width each side, both settings (VAR-19d)
+  ---
+  duration_ms: 745.295818
+  type: 'test'
+  ...
+# Subtest: 2-1's lines are the story keeper's, word for word (reference/story/lines-2-1.md, KEEPER-21, t-story@50da9e58), and the stage says them
+ok 448 - 2-1's lines are the story keeper's, word for word (reference/story/lines-2-1.md, KEEPER-21, t-story@50da9e58), and the stage says them
+  ---
+  duration_ms: 10893.409414
+  type: 'test'
+  ...
+# Subtest: the row: 2-1 rolls from its own kit (World 2 with 2-1 rows), CLEAN on both settings, the arc beat for beat, only its own bricks
+ok 449 - the row: 2-1 rolls from its own kit (World 2 with 2-1 rows), CLEAN on both settings, the arc beat for beat, only its own bricks
+  ---
+  duration_ms: 10033.83347
+  type: 'test'
+  ...
+# Subtest: the rivers: every 2-1 row lays fault-free; Normal deep where the design is deep; every Easy row the splash-back kind, its logs as long or longer
+ok 450 - the rivers: every 2-1 row lays fault-free; Normal deep where the design is deep; every Easy row the splash-back kind, its logs as long or longer
+  ---
+  duration_ms: 1.00915
+  type: 'test'
+  ...
+# Subtest: the village at the gate (2-1.md beat 11; the keeper's canon: doors dug into the bank, PLEASE BE PATIENT): laid on the gate's bank, before the exit
+ok 451 - the village at the gate (2-1.md beat 11; the keeper's canon: doors dug into the bank, PLEASE BE PATIENT): laid on the gate's bank, before the exit
+  ---
+  duration_ms: 4.426331
+  type: 'test'
+  ...
+# Subtest: the drops tell the truth: every splash-back river is drawn as the shallow backwater, every deep one as deep water
+ok 452 - the drops tell the truth: every splash-back river is drawn as the shallow backwater, every deep one as deep water
+  ---
+  duration_ms: 0.458739
+  type: 'test'
+  ...
+# Subtest: Dot teaches before the thing, with time to read (level.md rule 6): each teach line 800+ px before its river, nothing deep between; the first deep river warned in the keeper's words
+ok 453 - Dot teaches before the thing, with time to read (level.md rule 6): each teach line 800+ px before its river, nothing deep between; the first deep river warned in the keeper's words
+  ---
+  duration_ms: 0.354669
+  type: 'test'
+  ...
+# Subtest: 2-7's lines are the story keeper's, word for word (reference/story/lines-2-7.md, KEEPER-27 t-keeper-27@0614ae0a), and the game says them
+ok 454 - 2-7's lines are the story keeper's, word for word (reference/story/lines-2-7.md, KEEPER-27 t-keeper-27@0614ae0a), and the game says them
+  ---
+  duration_ms: 1.748802
+  type: 'test'
+  ...
+# Subtest: 2-7 is gen2's: its own row and kit, the hand build deleted (new replaces old)
+ok 455 - 2-7 is gen2's: its own row and kit, the hand build deleted (new replaces old)
+  ---
+  duration_ms: 0.100199
+  type: 'test'
+  ...
+# Subtest: 2-7: every roll lays the arc beat for beat, out right, down the weir, home left, on both settings
+ok 456 - 2-7: every roll lays the arc beat for beat, out right, down the weir, home left, on both settings
+  ---
+  duration_ms: 880.818439
+  type: 'test'
+  ...
+# Subtest: 2-7: out, every river flows AT him; home, every river flows WITH him (left); Easy lays no deep river home
+ok 457 - 2-7: out, every river flows AT him; home, every river flows WITH him (left); Easy lays no deep river home
+  ---
+  duration_ms: 10.513383
+  type: 'test'
+  ...
+# Subtest: 2-7: the mail boat waits on the home leg and docks before the jetty; the post lays its doors on the way out; the weir dresses the column
+ok 458 - 2-7: the mail boat waits on the home leg and docks before the jetty; the post lays its doors on the way out; the weir dresses the column
+  ---
+  duration_ms: 0.578771
+  type: 'test'
+  ...
+# Subtest: 2-7: Dot's `handover` starts 3 s at a full run after any other line (Normal's WATER_WARN at the spawn), `race` after it
+ok 459 - 2-7: Dot's `handover` starts 3 s at a full run after any other line (Normal's WATER_WARN at the spawn), `race` after it
+  ---
+  duration_ms: 0.40802
+  type: 'test'
+  ...
+# Subtest: 2-7: way.2-7's moment, the 4th letter, is posted 3 s at a full run past the jetty's last line (`race`) on every roll (BUILD-27d: the 1st letter fell on the handover)
+ok 460 - 2-7: way.2-7's moment, the 4th letter, is posted 3 s at a full run past the jetty's last line (`race`) on every roll (BUILD-27d: the 1st letter fell on the handover)
+  ---
+  duration_ms: 0.353119
+  type: 'test'
+  ...
+# Subtest: 2-7: Dot's `turn` is said on the weir, 800+ px of his path before the first river home, nothing that hurts between (rule 6)
+ok 461 - 2-7: Dot's `turn` is said on the weir, 800+ px of his path before the first river home, nothing that hurts between (rule 6)
+  ---
+  duration_ms: 0.702207
+  type: 'test'
+  ...
+# Subtest: 2-7's race ends at the home jetty with the keeper's lines (`win` Dot's, `lose` Pokey's), and the hand-over and race challenge are story lines (Dot's), on every roll
+ok 462 - 2-7's race ends at the home jetty with the keeper's lines (`win` Dot's, `lose` Pokey's), and the hand-over and race challenge are story lines (Dot's), on every roll
+  ---
+  duration_ms: 0.678334
+  type: 'test'
+  ...
