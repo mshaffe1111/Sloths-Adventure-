@@ -178,3 +178,8 @@ line number: the lead's 'gates.yml:100' was :157 on the frozen landing. The suit
 globstar on, src/components/**/ expands to 727 files instead of CI's 706. Print `ls $SUITE | wc -l` first and check it. A shard's red
 set is compared only against the files that shard holds (`ls $SUITE | awk 'NR%3==i%3'`); two new files rotate every later file to
 another shard, so only the three-shard total compares to an earlier freeze.
+
+## A pushed log is a .txt, checked with ls-files (12-02, PROOF31-c and PROOF31-d)
+`*.log` is git-ignored: two proof lanes' first log pushes committed nothing (one re-ran 2-9 from the start). Every run's log is written as
+`<name>.txt` (or added with `git add -f`), and after each push `git ls-files <dir>` names it. A brief that says "logs ending 'EXIT n'" means
+a .txt file.
