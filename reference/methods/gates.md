@@ -136,6 +136,10 @@ names what a floor IS; a doc comment saying 'thorn' turns it red) and others. Ev
 `git grep -l -E "readFileSync[(][^)]*(gen2|engine[.]ts|verdicts|pipeline|tower[.]ts|floor)" -- 'src/**/*.test.ts'` plus hurtFloor.test.ts
 (11-28 list: hurtFloor, verdicts, judgedTable, seedListChunk, pieceHook, chasePiece, bossTells, bounceAura, movesJournal, w5QA5,
 weatherDrift). Twice on 11-28 a comment broke hurtFloor.test (ENG-THORN-d box 4; R-165.609's fix at verdicts.ts:135).
+THIRD TIME (12-02, ENG-LINE31-n's chain, caught at ENG-LAND31-a): a doc comment in pipeline.ts saying 'into the thorns' turned
+hurtFloor.test #16 red, because the fix box's full suite did not finish in its box. So: ANY box that edits src/game/gen2/*.ts or
+src/game/engine.ts runs the text-readers above (seconds each) BEFORE its first push, whether or not its full suite finishes; a box
+that cannot say 'text-readers green' does not report its fix as done.
 Also every test that ROLLS a toy through pipeline.ts by a harness (darkHarness, lureHarness, rootHarness: darkBots, dark, w3Lure,
 lureBots...) joins every D168 set that touches pipeline.ts or its clock (11-28: R-165.615's clock moved darkBots.test:323's plant roll;
 the import-sized set missed it). And a plant pinned to a roll must find that roll BY PROPERTY (D151), never by seed.
