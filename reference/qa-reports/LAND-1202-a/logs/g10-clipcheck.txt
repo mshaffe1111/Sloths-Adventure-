@@ -1,0 +1,10 @@
+# cmd: set -o pipefail; CLIPCHECK_OUT=/tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/clipcheck-out node tools/perf/clipcheck.mjs | tee /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/clipcheck.log
+# tree: 04cd81e86629 (code = batch e93f25a1a; later commits add only reference/qa-reports/LAND-1202-a)
+# start: 5:37:54 PM ET Wed 12-02
+clip check: every menu screen at 412x915 and 915x412, on a fresh, an old and a finished save
+  planted never-opening screen (done side): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+  planted never-opening screen (old up): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+  planted never-opening screen (fresh side): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+  planted never-opening screen (fresh up): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+  planted never-opening screen (old side): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+  planted never-opening screen (done up): FAILED as it must: never showed in 600 frames (the page never went still: a request)
