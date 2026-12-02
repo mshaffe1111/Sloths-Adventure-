@@ -200,3 +200,12 @@ and never pushed, so the member checked an old release lock (0.9.6: 42/102) and 
 brief names the FILE or HASH it was taken against, by path on a pushed branch. A lane that saves a base file to compare against pushes it with
 its report. A change meant to move NO layout (a camera, a renderer, a HUD) is proven directly: `lockall.ts --layouts 16 --out` on its own base
 and on the fix, then `cmp` the two files: identical, or every differing stage named.
+
+## A gate's read that fails FAILS the gate by name; never row lines or a skip (12-02, R-165.680, ENG-RMCHK-a's proposal, adopted)
+roadmapcheck read `git log --format=%s HEAD` through execFileSync's default 1 MiB buffer; on the World 3 line (1,095,468 B of subjects)
+the read threw ENOBUFS, a try/catch turned it into an empty answer, and the gate printed 38 false 'PR #N has no merge commit' lines.
+knowncheck had the same shape: a failed `git show base:list` read as 'a new list' and SKIPPED the list, a false PASS. The rule for every
+gate: a read whose failure can change a verdict (git, a file, a child process) either answers or FAILS the gate with exit 2 naming the
+read and its error; a 'no' answer is accepted only by the exact exit status that means 'no'; and a read whose size grows with history or
+stage count reads only what it needs, with a buffer sized for it. Each such gate carries a planted test that runs the REAL tool on a
+throwaway repo (tools/roadmapcheck.test.mjs, tools/perf/knowncheck.test.mjs; both on gates.yml's CI tool line).
