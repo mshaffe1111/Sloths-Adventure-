@@ -93,7 +93,7 @@ import { flownKey } from '../../src/game/gen2/wheelLay.ts';
 import { flowerLeft, flowerOpen, moonFlowers, type Flower } from '../../src/game/moon.ts';
 import { DARK_AHEAD, darkRims, litAhead, RimWatch, rimAir, runOffRims, type DarkRim, type RimCrossing } from '../../src/game/gen2/dark.ts';
 import { clockLitAt, clockLitLeft, drowsyJump, litRing, type Zone } from '../../src/game/zones.ts';
-import { ropeSpeed } from '../../src/game/rope.ts';
+import { HAND_REACH, ropeSpeed } from '../../src/game/rope.ts';
 
 /** how far ahead along a roof root a creeping first-timer looks for a watched glowworm ring (px): he stops just short of its edge, in the dark
  *  (rootPlan; at the root's 85 px/s a thumb off stops him on the frame) */
@@ -161,6 +161,28 @@ function rootSeen(members: ReadonlyArray<{ def: PredatorDef; s: RootWatcher }>, 
 /** px into a roof root's span from its near end from where he jumps up for it (rootTake): under it, never short of its end; up to half
  *  its length (a jump into the row can land him past its end; off it at its far end he is past the half, so he never takes it back) */
 const ROOT_TAKE_IN = 10;
+/**
+ * rootTake's hold (ENG-LINE31-g, the lead's ruling on rootBots e16): the shortest press, held from a stand on root `r`'s floor at height
+ * `y`, whose hop brings his hands into the engine's rope catch (engine.ts: his hands HAND_REACH over his feet, rising through the band
+ * from 12 px over the rope to 30 px under it). Flown as the engine flies it (hopFrame: takeOffStep, airStep, the cut at PHYS.cutV), with
+ * no steer and no run (the vertical flight does not read them), and judged against the root's HIGHEST point (r.y, its ends: ropeYAt only
+ * sags below it), so the hold catches wherever along the span his thumb's lag lets the press land. Holds are whole frames: the engine
+ * holds the press's own frame too (frames with (i - 1) * DT < hold), so a hold of (k - 0.5) DT holds frames 1..k, and hopFrame flies it
+ * with hold + DT (as vineFromLog's judge, runPress). null: no press up to the flick's top (0.45 s, flickHold) reaches it.
+ */
+export function rootHoldFor(r: Pick<Rope, 'y'>, y: number): number | null {
+  for (let k = 2; (k - 0.5) * DT <= 0.45; k++) {
+    const hold = (k - 0.5) * DT;
+    const b = { x: 0, y, vx: 0, vy: -PHYS.jumpV };
+    for (let i = 1; i < 60; i++) {
+      hopFrame(b, i, 1, hold + DT, 60);
+      const hand = b.y - HAND_REACH;
+      if (hand > r.y - 12 && hand < r.y + 30) return hold;
+      if (b.vy >= 0) break;
+    }
+  }
+  return null;
+}
 /** the most times he went over one rim in the dark (climbs not counted; FTRun.dark.loop): a walk back and forth over one rim (ENG-DARK box 12,
  *  the seam toy's record: since RimWatch reads a grounded step over a seam as on the piece, the loop shows here, lit or not) */
 const rimLoop = (cs: readonly RimCrossing[]) => Math.max(0, ...[...cs.filter((c) => !c.climbed).reduce((m, c) => m.set(c.rim, (m.get(c.rim) ?? 0) + 1), new Map<DarkRim, number>()).values()]);
@@ -412,6 +434,9 @@ export interface FirstTimer {
   /** a seam he walks over read as a way down again (darkBots.test's seam toy only): downEnd steers him at a way-on point under a gap
    *  narrower than his body from both sides, and he walks back and forth over it */
   noSeamWalk?: boolean;
+  /** a PLANT for downEnd's climb vine down (ENG-LINE31-g): the way on's first point at a climb vine down from his wood is read through the
+   *  seam rule like any point under his run (it sent him to the run's far end; he turned to and fro at the vine's top until rescued) */
+  noVineDown?: boolean;
   /** under a seam run, his facing picks the end he steps off again, not the end the way on comes out past (darkBots.test's roll 11
    *  toy only): turned by anything else, he walks to and fro over the seam */
   seamByFacing?: boolean;
@@ -503,6 +528,10 @@ export const FT_CHILD_EASY: FirstTimer = {
   steerQ: ms([64, 132, 231, 444, 931]), gapQ: ms([50, 83, 297, 717, 1708]),
 };
 
+/** (baitPlan) while the patch is dark he walks on toward the drop until his middle is within this of the edge (px), and stands */
+const BAIT_EDGE = 40;
+/** (baitPlan) nearer the edge than this (px) he steps back while he waits: his stop's slide never takes him off before the glow */
+const BAIT_EDGE_MIN = 8;
 /** a rolling nut this near in front of him (px, its near side to his), closing: he hops (a full run closes about 405 px/s: 0.15 s) */
 const HOP_AT = 60;
 /** (ringPlan) a chime stone on a ground up to this far above his (px) is still his goal: his walk takes him up the step to it */
@@ -1789,6 +1818,8 @@ export class FirstTimerRun {
   private runUp: { id: number; t: number } | null = null;
   /** SKILLS.runUp: the hold the run-up's jump was judged with (runPress: who.hold[0]), and when; startJump holds at least that */
   private runUpHold: { hold: number; t: number } | null = null;
+  /** rootTake's jump: the hold its catch needs (rootHoldFor), and when; startJump holds at least that, as it does runUpHold */
+  private rootHold: { hold: number; t: number } | null = null;
   /** CI-11: vineFromLog's standing press, judged with this hold at this game time; startJump flies it single, held exactly that */
   private standHold: { hold: number; t: number } | null = null;
   /** the game time a press decided on (decide) was aimed to reach the engine (pressIn), for the press this frame's pad carries */
@@ -1797,8 +1828,9 @@ export class FirstTimerRun {
   private punchAt: number | null = null;
   /** (SKILLS.ringToCall) the stone he means to ring, the moment he saw its patch's cloud come in (-1: not seen in), and, once rung, the
    *  animal it called: he stands back until it is cleared (chased off) or back on its round at rest (ringPlan) */
-  /** (SKILLS.baitAndClimb) once he has dropped loud as the bait: when, the root he goes up, the animal he called and the ground he landed on */
-  private bait: { from: number; root: Vine; m: number; groundY: number } | null = null;
+  /** (SKILLS.baitAndClimb) once he has dropped loud as the bait: when, the root he goes up, the animal he called, the ground he lands on
+   *  and when he landed there (-1: not yet; the wait for the animal runs from his landing, ENG-LINE31-p) */
+  private bait: { from: number; root: Vine; m: number; groundY: number; landed: number } | null = null;
   private ringGoal: SoundPost | null = null;
   private cloudInAt = -1;
   private callWait: { m: number; from: number; until: number; back: Pad } | null = null;
@@ -2608,7 +2640,11 @@ export class FirstTimerRun {
       //  dropped, he was turned back, and 4 px on it said the end again: to and fro at the lip for 22 s, the expert on Normal roll 15
       //  (367, y 7063), ENG-DARK box 24. Straight under him is a point over his own wood or a climb vine down)
       const d = dx > 8 ? 1 : dx < -8 ? -1 : endOf(at);
-      if (d === 0 || this.who.noSeamWalk) return d;
+      // (a point at a climb vine down from his wood is a way off it where it stands, never a point under his run: read through the seam
+      //  rule below, vine 18's foot (x 1055) past his own piece's end (#48 to 1029) but under his run (136-1280) sent him to the run's far
+      //  end, the way on coming out past it (44, 8406); 85 px on, the route's own steer turned him back: to and fro 953-977 at the vine's
+      //  top for 20 s, rescued, the kid on the 3-1 draft's Normal roll 32, ENG-LINE31-g. noVineDown is its plant)
+      if (d === 0 || this.who.noSeamWalk || (!this.who.noVineDown && downVines.some((v) => Math.abs(v.x - at.x) <= 12))) return d;
       // (a hop across is no way down: his ledge runs on over every gap narrower than his body to a piece at his height (he cannot fall
       //  through one; the engine lands him within LAND_HALF of an edge), so a way-on point past his own piece's end but under that run
       //  is no way off that end. Read as a way down, the seam's two sides each pointed him at the point under it, and he walked back and
@@ -3713,6 +3749,13 @@ export class FirstTimerRun {
         this.figTap = true;
         return fig;
       }
+    }
+    // (SKILLS.baitAndClimb: up the root beside his loud landing he climbs over the animal's sight and holds there, never the trunk's own
+    // way on: baitPlan was asked only below, after this, so its climb never ran and the trunk logic took him back down and off the bank
+    // onto the animal's floor (the bait toy, the child on Normal, lureBots :186, ENG-LINE31-p))
+    if (p.climbing && this.bait) {
+      const bc = this.baitPlan(fdir);
+      if (bc) return bc;
     }
     // on a trunk: straight up to its top (down where the way goes down), then off it with a flick the way on
     if (p.climbing) {
@@ -5225,7 +5268,13 @@ export class FirstTimerRun {
       if (r.look !== 'root' || Math.abs(r.g0 - p.y) > 6) continue;
       const d = (p.x - (fdir > 0 ? r.x0 : r.x1)) * fdir;
       if (d < ROOT_TAKE_IN || d > (r.x1 - r.x0) / 2) continue;
-      if (c.members.some((m) => holds(m, r))) return this.decide(0, 'single', false, { up: true });
+      if (c.members.some((m) => holds(m, r))) {
+        // (held as the catch needs, rootHoldFor; no draw made here. Unjudged, the flick's own draw flew it: a 2-frame tap (who.short)
+        //  peaked with his hands 3 px under the catch, ran on 123 px into the ocelot's watch and was seen; rootBots e16 after the merge)
+        const hold = rootHoldFor(r, p.y);
+        if (hold !== null) this.rootHold = { hold, t: this.t };
+        return this.decide(0, 'single', false, { up: true });
+      }
     }
     return null;
   }
@@ -5340,7 +5389,11 @@ export class FirstTimerRun {
     const zones = (this.sim.stage as { zones?: [] }).zones ?? [];
     if (this.bait) {
       const b = this.bait, m = c.members[b.m];
-      const done = !m || m.cleared || (t > b.from + 1.5 && m.s.phase === 'rest') || t > b.from + 10;
+      // (he waits on what he watches: the animal taking the bait, which can only begin once he has landed loud. Timed from his decision,
+      // a slow walk to the edge (the child, 140 px back: 1.5 s still on the ledge, the bait toy) ended the wait before he dropped, the
+      // animal at rest because nothing had called it yet. lureBots :186, ENG-LINE31-p)
+      if (b.landed < 0 && p.grounded && !p.climbing && Math.abs(feet - b.groundY) < 12) b.landed = t;
+      const done = !m || m.cleared || (b.landed >= 0 && t > b.landed + 1.5 && m.s.phase === 'rest') || t > b.from + 10;
       if (done) {
         this.bait = null;
         return null;
@@ -5383,10 +5436,15 @@ export class FirstTimerRun {
     const hears = m.s.phase === 'rest' && Math.abs(m.s.x - landX) <= n.r - 60;
     const go = glow && hears;
     if (go) {
-      this.bait = { from: t, root, m: mi, groundY: below.y };
+      this.bait = { from: t, root, m: mi, groundY: below.y, landed: -1 };
       return fdir > 0 ? { right: true } : { left: true };
     }
-    if (toEdge < 30) return fdir > 0 ? { left: true } : { right: true };
+    // (he waits AT the edge, never back from it: decided 140 px back, a slow walk (the child's thumb lifts: 1.36 s and 1.0 s stands on
+    //  that walk, ENG-LINE31-q probe/bait186) landed him 3.8 s after the glow he chose, with 0.8 s of it left, and the patch shut before
+    //  the animal reached it (lureBots :186). So while the patch is dark he walks to within BAIT_EDGE of the edge and stands; the go then
+    //  leaves only a step and the fall, which the read above times)
+    if (toEdge > BAIT_EDGE) return fdir > 0 ? { right: true } : { left: true };
+    if (toEdge < BAIT_EDGE_MIN) return fdir > 0 ? { left: true } : { right: true };
     return {};
   }
 
@@ -6406,6 +6464,15 @@ export class FirstTimerRun {
         if (kind === 'double') hold = Math.min(hold, d2 - DT);
       }
       this.runUpHold = null;
+    }
+    // (rootTake's jump straight up for a root: held at least as long as its catch needs (rootHoldFor); the draws above are kept, so the
+    //  stream is as ever. A drawn 2-frame tap missed the root on rootBots e16 by 3 px)
+    if (this.rootHold) {
+      if (this.t - this.rootHold.t < 0.5) {
+        hold = Math.max(hold, this.rootHold.hold);
+        if (kind === 'double') hold = Math.min(hold, d2 - DT);
+      }
+      this.rootHold = null;
     }
     // (CI-11: vineFromLog's standing press, single and held exactly as it was judged (catches: the engine's held frames); the draws above
     //  are kept, so the stream is as ever. On CI-10 it flew its own draw, 0.097 s on 2-4 kid Easy 35 at t 47.600, judged at 0.16)

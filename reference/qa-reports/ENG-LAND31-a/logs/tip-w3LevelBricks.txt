@@ -1,0 +1,35 @@
+# file src/game/gen2/worlds/w3LevelBricks.test.ts head e5529b911
+TAP version 13
+# Subtest: World 3's shared level bricks: lit and dark, each in W3_LEVEL, each with a find and an ocelot
+ok 1 - World 3's shared level bricks: lit and dark, each in W3_LEVEL, each with a find and an ocelot
+  ---
+  duration_ms: 1.741136
+  type: 'test'
+  ...
+# Subtest: each brick keeps its rules (the bounce is fair, the rise and the fall are the vine's), on its declared pieces
+ok 2 - each brick keeps its rules (the bounce is fair, the rise and the fall are the vine's), on its declared pieces
+  ---
+  duration_ms: 0.713395
+  type: 'test'
+  ...
+# Subtest: each brick lays where it says: the real lay leaves at its exitDy on three rolls
+ok 3 - each brick lays where it says: the real lay leaves at its exitDy on three rolls
+  ---
+  duration_ms: 19.435442
+  type: 'test'
+  ...
+# Subtest: PLANTED RED: a broken brick is refused by name
+ok 4 - PLANTED RED: a broken brick is refused by name
+  ---
+  duration_ms: 0.262588
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 549.892649

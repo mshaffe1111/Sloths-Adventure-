@@ -3120,7 +3120,11 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
           const look = g.floor ? M.hurtLooks?.[g.floor] : undefined;
           if (g.floor && !look) throw new Error(`gen2 ${budget.id}: section ${tpl.id} lays a hurt floor look '${g.floor}' the world's manifest has no hurtLooks row for`);
           const D = look?.depth ?? H.depth;
-          const before = platforms.length, x0 = R(g0.x0), x1 = R(g0.x1), floor = R(oy + g.lo + D[0] + (x0 % (D[1] - D[0] + 1)));
+          // (a DOWN tower's bed lies within TOWER.see of its HIGHER lip, R-165.670 (the lead's ruling (ii), 12-02): the fall off that lip
+          // into the hurt bed is in view (D46: no blind fall). Laid at the row's depth under the lower lip it lay 348 px under it on 3-1
+          // seed 1 Normal (lips @927, @1121) and the end was owed a catch that roofed the bed. The depth is still picked off the gap's x)
+          const deep = oy + g.lo + D[0] + (R(g0.x0) % (D[1] - D[0] + 1));
+          const before = platforms.length, x0 = R(g0.x0), x1 = R(g0.x1), floor = R(tower && flow === 'down' ? Math.min(deep, oy + g.y + TOWER.see) : deep);
           const banksAt = platforms.filter((q) => (Math.abs(q.x + q.width - x0) < 3 || Math.abs(q.x - x1) < 3) && q.y < floor && q.height >= 40);
           for (const q of banksAt) q.height = Math.max(q.height, floor + M.ground.bankH - q.y);
           // NO BED FLOATS (R-165.604 box 4, the lead 11/28): a hurt floor no bank reaches (a tower's: its lips are shelves) in a world

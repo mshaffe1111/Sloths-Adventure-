@@ -1,0 +1,23 @@
+# file src/game/gen2/towerBeds.test.ts head e5529b911
+TAP version 13
+# Subtest: (1) no catch roofs a hurt bed: its column, from the gap's higher lip down to the bed, is kept out of every catch rule
+ok 1 - (1) no catch roofs a hurt bed: its column, from the gap's higher lip down to the bed, is kept out of every catch rule
+  ---
+  duration_ms: 135.862482
+  type: 'test'
+  ...
+# Subtest: (2) a down tower lays its thorn bed within TOWER.see of its HIGHER lip, under its lower lip (the fall into it is in view)
+ok 2 - (2) a down tower lays its thorn bed within TOWER.see of its HIGHER lip, under its lower lip (the fall into it is in view)
+  ---
+  duration_ms: 50603.934515
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 50959.629177

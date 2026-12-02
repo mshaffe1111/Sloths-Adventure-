@@ -1,0 +1,3 @@
+seed 1 pieces 135 flowers 370-490@9522 490-610@9422 610-730@9322 670-790@5415 550-670@5315 430-550@5215 360-480@3027 480-600@2927 600-720@2827 374-494@1041 494-614@941 614-734@841
+skill true: end time progress 0.232 through 0 waits ?
+skill false: end time progress 0.194 through 1 waits ?

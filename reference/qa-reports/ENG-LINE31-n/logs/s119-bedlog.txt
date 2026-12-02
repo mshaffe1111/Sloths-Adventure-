@@ -1,0 +1,14 @@
+TC 1 down 52 gaps 14
+TCREFUSE 1 guarantee (lay as laid, before any bed mend) tower: a blind running walk-off off the piece at x 684-838, y 5716: 466 px to its landing (in view: within 300) before 1 again 1
+TC 2 down 49 gaps 14
+TCREFUSE 2 guarantee (lay as laid, before any bed mend) tower: a blind running walk-off off the piece at x 671-829, y 5703: 462 px to its landing (in view: within 300) before 1 again 1
+TC 3 down 50 gaps 13
+TCREFUSE 3 guarantee (lay as laid, before any bed mend) tower: a blind running walk-off off the piece at x 689-830, y 5717: 462 px to its landing (in view: within 300) before 1 again 1
+TC 4 down 50 gaps 13
+TCREFUSE 4 guarantee (lay as laid, before any bed mend) tower: a blind running walk-off off the piece at x 677-823, y 5714: 466 px to its landing (in view: within 300) before 1 again 1
+TC 5 down 51 gaps 13
+TCREFUSE 5 guarantee (lay as laid, before any bed mend) tower: a blind running walk-off off the piece at x 687-837, y 5697: 464 px to its landing (in view: within 300) before 1 again 1
+TC 6 down 50 gaps 13
+MENDREFUSE the catch 875-1055 @2593: its left end's fall line at x 851 off y 2593 lands in the hurt bed at x 870..969 @2846 (or within 22 px of it) the slide to x 871-1055 leaves tower: a lid over a dip's lip: wood at x 701-881, y 2500, lies 93 px over the lip at x 711 (y 2593), in his hop (180 px)
+TC 7 down 51 gaps 12
+TCREFUSE 7 guarantee (lay as laid, before any bed mend) tower: a blind running walk-off off the piece at x 685-836, y 5718: 462 px to its landing (in view: within 300) before 1 again 1

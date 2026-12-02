@@ -241,6 +241,32 @@ test('a way down: the route turns straight down a turn vine, and drops ledge by 
   }
 });
 
+// A way DOWN off a catch laid as two pieces with a seam narrower than his body (ENG-LINE31-k; the kid on the 3-1 draft's Normal roll 32,
+// rescued at 911,6450 after 19.5 s turning: vine 14 stops on piece 105 (993-1168), piece 168 (868-988) lies 5 px left of it, the way
+// on is left). His 44 px body (engine.ts player width, narrowBank.ts BODY_W) walks over a 5 px seam and cannot fall through it, so the
+// two pieces are one run: the way off goes off the run's far end, never down through the seam. Planted: noSeamJoin (the old 2 px join)
+test('a way down: wood split by a seam narrower than his body is one run (the drop leaves off its far end, never through the seam)', async () => {
+  const { towerCorners } = await import('./towerRoute.ts');
+  const plat = (x: number, y: number, width: number) => ({ x, y, width, type: 'solid' });
+  // (the catch: 560-755 and 760-940 at y 680, a 5 px seam at 755-760; the vine stops on the right piece; the way on is left)
+  const seamed = (gap: number) => ({ gen2: { plan: [{}, { join: 'turn' }], tower: { flow: 'down', route: { legs: [{ entry: { x: 100, y: 500 }, exit: { x: 700, y: 500 } }, { entry: { x: 760, y: 900 }, exit: { x: 200, y: 900 } }], spawn: { x: 100, y: 500 } }, turns: [{ x: 800, from: 500, to: 900 }] } },
+    vines: [{ x: 800, topY: 500, bottomY: 680, vineType: 'tree_climb' }], platforms: [plat(0, 500, 720), plat(755 - 195 - gap + 5, 680, 195), plat(760, 680, 180), plat(0, 900, 1280)] });
+  const drops = (o?: { noSeamJoin?: boolean }, gap = 5) => {
+    const c = towerCorners(seamed(gap) as never, { x: 100, y: 500 }, o)!;
+    return { c, off: c.filter((q, i) => i + 1 < c.length && Math.abs(q.y - 680) < 1 && c[i + 1].y - q.y > 60) };
+  };
+  const { c, off } = drops();
+  assert.ok(off.length >= 1, `the way never leaves the catch: ${JSON.stringify(c)}`);
+  assert.deepEqual(off.filter((q) => q.x > 560 + 16 && q.x < 940 - 16).map((q) => `${q.x},${q.y}`), [], `the way drops through the seam: ${JSON.stringify(c)}`);
+  assert.ok(c.some((q) => q.y === 900 && q.x < 560), `he never comes off the catch's far end: ${JSON.stringify(c)}`);
+  // (a gap as wide as his body is a hole he falls through: still two runs)
+  const wide = drops(undefined, 44);
+  assert.ok(wide.off.some((q) => q.x > 560 + 16 && q.x < 940 - 16), `a ${44} px gap was joined: ${JSON.stringify(wide.c)}`);
+  // (the plant: the old 2 px join drops him through the seam, as the kid on roll 32)
+  const planted = drops({ noSeamJoin: true });
+  assert.ok(planted.off.some((q) => q.x > 560 + 16 && q.x < 940 - 16), `noSeamJoin no longer drops through the seam: ${JSON.stringify(planted.c)}`);
+});
+
 // A way DOWN in the real engine (firsttimer.ts, ENG-W3a's skills; toys ENG-DOWNBOT, no stage's numbers: a carrier stage, its ground
 // swapped for thin ledges and its gen2 for a down tower's). Each bot, a few thumbs each, on the stage's own route (towerRoutePts).
 const thin = (id: number, x: number, y: number, width: number): Platform => ({ id, x, y, width, height: 24, type: 'solid' } as Platform);
