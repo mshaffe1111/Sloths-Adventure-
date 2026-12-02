@@ -1,0 +1,11 @@
+import path from 'node:path';
+const root = path.resolve(process.argv[2]);
+const I = (p: string) => import(path.join(root, p));
+await I('src/game/headlessDom.ts');
+const H = await I('src/game/gen2/lureHarness.ts');
+const { st } = H.built();
+const c = st.proto.cast;
+console.log('sounds', JSON.stringify(c.sounds), 'lures', JSON.stringify(c.lures));
+console.log('spore', JSON.stringify((st.zones ?? []).filter((z: any) => z.kind === 'spore' && z.x1 > 13000 && z.x0 < 15000)).slice(0, 600));
+const e = st.enemies.filter((q: any) => q.type === 'ocelot' && q.x > 13000 && q.x < 15000);
+console.log('ocelot', JSON.stringify(e.map((q: any) => [q.id, q.x, q.y, q.patrolMinX, q.patrolMaxX])));
