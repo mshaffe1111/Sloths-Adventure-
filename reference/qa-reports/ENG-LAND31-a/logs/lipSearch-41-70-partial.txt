@@ -1,0 +1,10 @@
+# lipSearch 41-70 on fe74a2132 (src = de3419702: 5245d8535 + one comment)
+lipSearch child Normal rolls 41-70 (30 rolls)
+roll 41: planted stands in no dip (17075 ms)
+roll 42: kept (1088,4919) planted read double stand ["in a dip 188 px deep"] plain single => HIT
+roll 42: HIT (41893 ms)
+roll 43: kept (686,9611) planted read single stand ["in a dip 357 px deep, the way on is 90 px down"] plain single => no
+roll 43: no hit (45561 ms)
+roll 44: planted stands in no dip (13949 ms)
+roll 45: 1 planted dip stand(s), none kept: (415,6707) plain read double stand 1 (30004 ms)
+roll 46: planted stands in no dip (14710 ms)
