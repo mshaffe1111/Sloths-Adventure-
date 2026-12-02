@@ -55,7 +55,7 @@ or FAILS by name (exit 2), stopping check 5 so no proof line is ever built from 
 | tools/validate/mechtable.ts:71, tools/testlink/vite.testlink.config.ts:14,23 (log -1, rev-parse --short) | under 100 B | no: stamps only | named, left |
 | 20 non-git calls (ffmpeg/ffprobe/esbuild/python/npx tsx in tools/audio, art, story-delivery, music, inspect/vineFeelClip) | ffmpeg -loglevel error: near 0 B; voices/sample/build.mjs's esbuild bundle and art/slide74 centres JSON are the only real stdout | no: none is a gate, none swallows | named, left |
 
-## Polish check (the check's own output, read as a person would)
+## Polish check (the check's own output, read as a person would; real runs in logs/16)
 - A failed read now says what failed and why, once, instead of a run of false row lines. roadmapcheck (planted git dying on log):
   `✗ the proof checks could not read git, so no done item's PR or commit was judged: git log --merges --format=%s HEAD failed (exit 128: fatal: planted read failure)` then `FAIL (1)`, exit 2.
 - knowncheck: `✗ <list>: NOT JUDGED, the base could not be read: git show <base>:<list> failed (exit 128: fatal: planted read failure)` then
