@@ -18,7 +18,7 @@ import { stream } from './protoStage.ts';
 import type { RoomTips } from './puzzleKit.ts';
 import type { Collectible, LevelConfig, Platform, Vine } from './types.ts';
 
-export type W2Plan = '2-6' | '2-7' | '2-8' | '2-9';
+export type W2Plan = '2-8';
 type Critter = 'capy' | 'duck' | 'otter';
 type Stream = ReturnType<typeof stream>;
 
@@ -52,20 +52,11 @@ export interface W2Kit {
   swingRiver(n: number, opts?: { safe?: boolean; island?: number; flow?: number; frames?: boolean }): void;
   stairs(rise: number, up: boolean): void;
   porchRun(n: number, water: boolean, tail?: number, safe?: boolean): { path: Platform | null; xs: number; px: number };
-  lift(up: boolean, high?: number): { sx: number; top: number };
-  guardedHigh(len: number): void;
-  mailman(a: number, b: number, y?: number): void;
-  patientDoor(dx: number, y?: number): void;
-  villageEnd(): void;
   floodBasin(islands: number, cageAt: number[], seconds: number, opts?: { safe?: boolean; across?: boolean; need?: number; tips?: RoomTips }): void;
   cageRoom(o: { need: number; mode: 'bank' | 'across' | 'high'; critter: Critter; safe?: boolean; tips?: RoomTips }): void;
-  bellGate(tips: RoomTips): { gateX: number; bellX: number };
-  bellGallery(guards: number): void;
   sandbar(dirA: 1 | -1, dirB: 1 | -1, speed: number, logW: number, opts?: { safe?: boolean; flowers?: number; tag?: string }): void;
   island(len: number): void;
   postUp(): void;
-  /** off the end of high ground, down to the bank */
-  dropDown(): void;
   channels(n: number, opts?: { safe?: boolean; flowers?: boolean }): void;
   heart(x: number, y: number): void;
   goldenSeed(x: number, y: number): void;
@@ -74,7 +65,6 @@ export interface W2Kit {
   arc(x0: number, x1: number, yTop: number, n: number, v?: Collectible['botanicalVariant'], lift?: number): void;
   flower(x: number, y: number, v?: Collectible['botanicalVariant']): void;
   turtle(x: number, surface?: number, range?: number): void;
-  guard(x: number, surface?: number, range?: number): void;
   snake(x: number, surface: number, range?: number): void;
   /** note a stretch as one piece of the stage (meta.pieces) */
   mark(k: string, x0: number): void;
@@ -92,11 +82,9 @@ export interface W2Kit {
   STONE: number;
 }
 
-/** the flavours each stage rolls among (2-6 is World 1's climbing stage built up the bank houses: protoStage.ts buildKapok) */
-export const W2_FLAVOURS: Record<Exclude<W2Plan, '2-6'>, readonly string[]> = {
-  '2-7': ['porches', 'lifts', 'swings', 'logs'],
+/** the flavours each stage rolls among */
+export const W2_FLAVOURS: Record<W2Plan, readonly string[]> = {
   '2-8': ['islands', 'channels', 'reeds', 'logs'],
-  '2-9': ['lilies', 'porches', 'sandbars', 'gates'],
 };
 const LOOKS: readonly W2Look[] = ['reeds', 'moorings', 'cottages'];
 
@@ -111,19 +99,17 @@ export interface W2Picks {
  * Which flavour each stage takes for a draw of 0..3. The draw is the layout number's own (the same for every stage of the world), and the
  * tables pair the stages that share a world's ideas so that one roll never gives them the same kind of way across (the 200-roll tool
  * compares each stage with the same roll of the others: "no two stages of a world alike", STAGE-RULES §2): 2-3 and 2-8 (the cages),
- * 2-4 and 2-7 (swings and lifts). (2-1, 2-2, 2-4 and 2-5 are gen2's: gen2/worlds/w2.ts, w2Arc24.ts, w2Arc25.ts)
+ * (2-1, 2-2, 2-4, 2-5, 2-6 and 2-7 are gen2's: gen2/worlds/w2.ts, w2Arc24.ts, w2Arc25.ts, w2Arc26.ts, w2Arc27.ts)
  */
-const BY_DRAW: Record<Exclude<W2Plan, '2-6'>, readonly string[]> = {
+const BY_DRAW: Record<W2Plan, readonly string[]> = {
   '2-8': ['channels', 'reeds', 'logs', 'islands'],
-  '2-7': ['porches', 'lifts', 'swings', 'logs'],
-  '2-9': ['porches', 'lilies', 'sandbars', 'gates'],
 };
 
 /** which versions a layout number gets: the stage's flavour and the bank's dressing (a retry with the same number gets the same) */
 export function w2Picks(plan: W2Plan, seed: number): W2Picks {
   const s = stream(seed * 131 + plan.charCodeAt(2) * 17 + 5);
   const draw = new ShuffleBag(stream(seed * 131 + 5).f, [0, 1, 2, 3]).draw()!;
-  const flavour = plan === '2-6' ? 'climb' : BY_DRAW[plan][draw];
+  const flavour = BY_DRAW[plan][draw];
   const look = new ShuffleBag(s.f, LOOKS).draw()!;
   return { flavour, look, rng: s.f };
 }
@@ -155,7 +141,7 @@ class Turns<K extends string> {
 }
 
 /** build a stage's sections in the order its flavour gives */
-export function buildW2Sections(plan: Exclude<W2Plan, '2-6'>, k: W2Kit, picks: W2Picks): void {
+export function buildW2Sections(plan: W2Plan, k: W2Kit, picks: W2Picks): void {
   PLANS[plan](k, picks.flavour, picks.rng);
 }
 
@@ -169,7 +155,7 @@ const pause = (k: W2Kit) => k.rest(k.R.r(300, 340), false);
 /** the river's ways across, and the banks between them, as the dealers deal them */
 type Kind =
   | 'with' | 'back' | 'wide' | 'sandbar' | 'stones' | 'pond' | 'channels' | 'snake' | 'post' | 'swing2' | 'swing3'
-  | 'frames' | 'porches' | 'lift' | 'high';
+  | 'porches' | 'high';
 /** Dot's tip the first time a kind comes in a stage (before it: STAGE-RULES §1 "Teaching"), as [touch, pad, keys] */
 const TEACH: Partial<Record<Kind, [string, string?, string?]>> = {
   with: ['Deep water now. Stay on the logs!'],
@@ -182,9 +168,7 @@ const TEACH: Partial<Record<Kind, [string, string?, string?]>> = {
   post: ['Climb the post to get up the bank!', 'Climb the post: hold Up to get up the bank!', 'Climb the post: hold W or Up to get up the bank!'],
   swing2: ['Jump into a vine to grab it. Let go at the front!'],
   swing3: ['Jump into a vine to grab it. Let go at the front!'],
-  frames: ['Swing across on the rope frames!'],
   porches: ['Up the steps, and hop along the porches!'],
-  lift: ['Step into the basket. It carries you up!'],
 };
 /** kinds that teach the same thing (a tip said for one is not said again for the other) */
 const SAME: Partial<Record<Kind, string>> = { swing2: 'swing', swing3: 'swing', with: 'logs', wide: 'logs' };
@@ -236,19 +220,10 @@ class Crossings {
     else if (kind === 'post') k.postUp();
     else if (kind === 'swing2') k.swingRiver(2);
     else if (kind === 'swing3') k.swingRiver(3);
-    else if (kind === 'frames') k.swingRiver(n % 3 === 2 ? 3 : 2, { frames: true });
     else if (kind === 'porches') {
       // (the porches along the bank, at its own height: the carved steps up and down either side were four and more seconds of plain
-      // walking, every roll of 2-7, 2026-10-28; the steps stay in the Learn)
+      // walking, 2026-10-28)
       k.porchRun(3, true);
-    } else {
-      // up by the basket, along the high road (a snake on it, then porches out over the water at its height), and a drop off its end
-      // (the ride down had nothing to do in it: with the walk on, five seconds and more, 2026-10-28. The rise stays past a double jump:
-      // at 150-170 px the kid bot jumped for the top instead of riding, and missed)
-      k.lift(true);
-      k.guardedHigh(k.R.r(240, 280));
-      k.porchRun(2, true);
-      k.dropDown();
     }
   }
   /** a golden seed over a short stretch of bank: the top of a double jump from its middle */
@@ -276,11 +251,11 @@ class Crossings {
       const known = among.find((kd) => kd !== kind && !this.tooSoon(kd) && kd !== 'post');
       if (known) kind = known;
     }
-    // (a snake's bank is its own breath; a post's drop off the high bank and the walk on are too, and so is the basket's ride down)
+    // (a snake's bank is its own breath; a post's drop off the high bank and the walk on are too)
     const after = this.last;
     this.last = kind;
     const x0 = this.k.x;
-    if (kind !== 'snake' && kind !== 'post' && after !== 'lift' && after !== 'snake' && !walked) {
+    if (kind !== 'snake' && kind !== 'post' && after !== 'snake' && !walked) {
       if (i % 3 === 2) pause(this.k);
       else this.k.breath();
     }
@@ -295,77 +270,7 @@ class Crossings {
   }
 }
 
-const PLANS: Record<Exclude<W2Plan, '2-6'>, (k: W2Kit, flavour: string, rng: Rng) => void> = {
-  // ======================================================================================================================
-  // 2-7 The Mailman's Route: the long way round the river, the way the mailman goes: up the carved steps, along the porches over the
-  // water, into the basket of a rope lift and up the bank, over the river on the logs and on the rope-swing frames, and past every door
-  // marked PLEASE BE PATIENT to the end of his round. The round he takes is rolled: the porches, the lifts and the high road, or the
-  // swing frames.
-  '2-7': (k, flavour, rng) => {
-    const { R } = k;
-    // the mailman's round, by the roll: the porches and the carved steps; the basket lifts and the high road; the rope-swing frames over
-    // the river; or the river itself, the logs and the sandbars
-    const kinds: Record<string, Kind[]> = {
-      porches: ['porches', 'porches', 'with', 'porches'],
-      lifts: ['lift', 'snake', 'lift', 'with', 'lift'],
-      swings: ['frames', 'frames', 'frames', 'back'],
-      logs: ['with', 'back', 'snake', 'sandbar', 'with'],
-    };
-    const cross = new Crossings(k, { speed: 66 });
-    cross.know('porches');
-    const turns = new Turns<Kind>(rng, kinds[flavour], 0);
-    k.beat('Learn: up the steps, along the porches', () => {
-      k.run(R.r(140, 170));
-      k.hint(140, 'Follow the mailman’s route round the village!');
-      k.mailman(160, 380);
-      k.stairs(Math.round(R.r(110, 130)), true);
-      k.hint(k.x - 100, 'Hop along the porches');
-      // the first porches: over the water, but a splash only puts him back on the steps
-      k.porchRun(3, true, undefined, true);
-      k.patientDoor(k.x - 60);
-      k.dropDown();
-      k.flag();
-      k.piece('mailbox', k.x - 40, k.G + 2, 54);
-    });
-    k.beat(`Develop: the round, ${flavour}`, () => {
-      cross.step(turns.next(), 0, turns.kinds);
-      k.heart(k.x - 60, k.G - 60);
-      cross.step(turns.next(), 1, turns.kinds);
-      cross.step(turns.next(), 2, turns.kinds);
-      k.flag();
-      k.piece('mailbox', k.x - 40, k.G + 2, 54);
-    });
-    k.beat('Twist: up the bank and over the river', () => {
-      k.breath();
-      // every round goes up by the basket lift once, and over the river on the swing frames once
-      if (flavour !== 'lifts') cross.go('lift');
-      k.breath();
-      k.patientDoor(k.x - 110);
-      if (flavour !== 'swings') cross.go('frames');
-      k.heart(k.x - 40, k.G - 60);
-      // a golden seed above the next lift's crane: a double jump from the basket at the top
-      const lf = k.lift(true);
-      k.goldenSeed(lf.sx + 48, lf.top - 175);
-      k.porchRun(2, true);
-      // (down off the high ground's end: a drop, not the carved steps' long walk)
-      k.dropDown();
-      k.flag();
-    });
-    k.beat('Finish: the end of the round', () => {
-      let n = 0;
-      const target = k.EXPERT_SECONDS - 4 + (flavour === 'logs' ? 26 : flavour === 'lifts' ? 8 : 14);
-      while (k.expert < target && n < 16) {
-        cross.step(turns.next(), n, turns.kinds);
-        if (++n % 2 === 0) k.flag();
-      }
-      // (a short bank to the village with a low rise in it: its walk is the easy walk out, and the two together were over four seconds
-      // with nothing to do on some rolls)
-      k.breath();
-      k.heart(k.x - 60, k.G - 60);
-      k.villageEnd();
-    });
-  },
-
+const PLANS: Record<W2Plan, (k: W2Kit, flavour: string, rng: Rng) => void> = {
   // ======================================================================================================================
   // 2-8 Reed Cages: more little ones caught in the reeds, in reed cages hung on pulleys off the islands of still water that rises once he
   // steps in. Each cage's island has its pile of river stones and its counter-basket: a stone in, and the cage comes up out of the water
@@ -431,156 +336,6 @@ const PLANS: Record<Exclude<W2Plan, '2-6'>, (k: W2Kit, flavour: string, rng: Rng
         if (++n % 2 === 0) k.flag();
       }
       k.rest(R.r(300, 400), false);
-    });
-  },
-
-  // ======================================================================================================================
-  // 2-9 The River King's Court: fight through the court to the king. His guards (royal snappers, upright with spears) block a blow to
-  // the front, jab further than a snapper bites, and need two hits; from behind, or open after a jab, they go down; a kick staggers one
-  // back into whoever stands behind him. The court's bell is the stage's own: rung, every guard in earshot comes to look at it
-  // (noise.ts), noticing nobody. Learn: the court gate opens to the bell, and one guard at a time; then the court, rolled: its lily ponds
-  // with guards between, its porches over the water, or its sandbars; the twist is the gallery, porches over the court floor with the
-  // bell at their head: ring it and the guards below all turn to it, and he hops down behind them; then a row of guards close enough for
-  // one good kick to bowl them over, to the king.
-  '2-9': (k, flavour, rng) => {
-    const { R } = k;
-    /** a stretch of bank with guards (and snappers between them) spread along it, clear of the flags at either end */
-    const guardBank = (n: number, spacing: [number, number], snappers = 0) => {
-      const x0g = k.x;
-      k.run(R.r(110, 140));
-      for (let i = 0; i < n; i++) {
-        k.run(R.r(spacing[0], spacing[1]));
-        k.guard(k.x);
-        if (i < snappers) {
-          k.run(R.r(spacing[0] * 0.6, spacing[1] * 0.6));
-          k.turtle(k.x);
-        }
-      }
-      k.run(R.r(200, 230));
-      k.row(x0g + 100, k.x - 100, k.G - 34, Math.max(2, Math.round((k.x - x0g) / 220)), 'hibiscus');
-      k.addExpert((k.x - x0g) / 285 + n * 2.4 + snappers * 1.6);
-      k.mark(`guards${n}`, x0g);
-    };
-    /** the court's dressing along a stretch of bank: lanterns on posts and the king's banners, taking turns (Matt's court sheet) */
-    const courtLanterns = (x0c: number, x1c: number) => {
-      let i = 0;
-      for (let lx = x0c + 80; lx < x1c - 60; lx += R.r(240, 320)) {
-        if (i++ % 2) k.piece('banner', lx, k.G + 6, 64, { flip: R.chance(0.5) });
-        else k.piece('lantern', lx, k.G + 4, 40);
-      }
-    };
-    // the court's ways between its guard banks, by the roll: its lily ponds; its porches over the water up the carved steps; its sandbars;
-    // or its gates, each opened by a bell (the guards come to look at it)
-    type T = Kind | 'gate';
-    const kinds: Record<string, T[]> = {
-      lilies: ['pond', 'pond', 'stones'],
-      porches: ['porches', 'porches', 'with'],
-      sandbars: ['sandbar', 'back', 'sandbar'],
-      gates: ['gate', 'gate', 'with'],
-    };
-    const cross = new Crossings(k, { speed: 62 });
-    cross.know('with');
-    const turns = new Turns<T>(rng, kinds[flavour], 0);
-    const way = (n: number) => {
-      const t = turns.next();
-      if (t === 'gate') {
-        k.breath();
-        // another of the court's gates: its bell, and a guard past it within earshot (a bell nobody hears is no puzzle: puzzleCheck)
-        const g = k.bellGate({});
-        // (the guard well within the bell's earshot, noise.ts NOISE.hear 520 px, and close past the gate: a long walk either side of
-        // him was the dead time on the gates' rolls)
-        k.run(R.r(130, 160));
-        k.guard(Math.max(k.x, g.bellX + 420), k.G, 100);
-        k.run(R.r(200, 230));
-        k.addExpert(4);
-      } else if (t === 'porches' && k.expert > k.EXPERT_SECONDS - 24) cross.step('with', n, [], true);
-      else cross.step(t, n, kinds[flavour].filter((x): x is Kind => x !== 'gate'), true);
-    };
-    k.beat('Learn: the court bell, one guard', () => {
-      k.run(R.r(120, 150));
-      k.hint(120, 'The river king’s court! The gate opens to the bell.');
-      k.piece('sign', 120, k.G + 4, 132, { text: ['THE KING’S', 'COURT'] });
-      // the court gate: the bell beside it (the first bell: no guard this side of the gate, and nothing to fall in)
-      const g = k.bellGate({ enter: "The court gate's shut.", open: 'Dong! The gate opens. The guards come looking.', nudge: 'That bell, by the gate.', move: 'Ring the court bell. Tap it!', mech: 'bellGate' });
-      // the first guard, past the gate: near enough to hear the bell, and come to look
-      // (the guard's tip before the first guard: it was said 240 px past him, after the first jab, the first-timer bot 2026-10-28)
-      // (and further back, by the bell: the tip 360 px short of the guard was up only after his first jab, 2026-10-28)
-      k.hint(g.bellX + 40, 'Head-on he blocks. Hit him from behind, or kick him!');
-      k.run(R.r(220, 260));
-      k.guard(Math.max(k.x, g.bellX + 520), k.G, 100);
-      k.run(R.r(280, 320));
-      k.addExpert(4);
-      guardBank(2, [320, 380]);
-      // (the court's first river costs no life, and Dot speaks of it first: the first-timer drowned in it before any word of water)
-      k.hint(k.x - 200, 'Flick up when a log drifts close.');
-      narrow(k, 1, 62, { safe: true });
-      k.flag();
-    });
-    k.beat(`Develop: the court’s ${flavour}`, () => {
-      way(0);
-      guardBank(1, [200, 240]);
-      way(1);
-      k.heart(k.x - 40, k.G - 60);
-      guardBank(2, [280, 340], 2);
-      way(2);
-      k.flag();
-    });
-    k.beat('Twist: the gallery', () => {
-      k.breath();
-      k.hint(k.x + 20, 'Up to the gallery! Ring the bell, and come down behind the guards.');
-      k.bellGallery(3);
-      k.heart(k.x - 40, k.G - 60);
-      const c0 = k.x;
-      // close together: a guard kicked along this bank meets every one behind him
-      k.hint(k.x + 20, 'The court! Kick one guard into the rest!');
-      guardBank(4, [110, 140]);
-      courtLanterns(c0, k.x);
-      // a golden seed high over the court: the top of a double jump from the middle of the bank
-      k.goldenSeed((c0 + k.x) / 2, k.G - 190);
-      way(3);
-      k.flag();
-    });
-    k.beat('Finish: to the king', () => {
-      let n = 0;
-      while (k.expert < k.EXPERT_SECONDS + 8 && n < 14) {
-        k.breath();
-        const c = k.x;
-        // (the court's guards by the roll too: rows of four on the porches' court, pairs by the ponds, one at each gate, and snappers
-        // out on the sandbars)
-        if (flavour === 'porches') guardBank(n % 2 ? 3 : 4, [120, 150]);
-        else if (flavour === 'gates') guardBank(n % 2 ? 1 : 2, [260, 320], 1);
-        else if (flavour === 'sandbars') {
-          guardBank(1, [200, 240]);
-          k.island(R.r(470, 520));
-          k.turtle(k.x - R.r(250, 290), k.G, 90);
-          k.turtle(k.x - R.r(120, 140), k.G, 60);
-          k.addExpert(4);
-        } else guardBank(n % 3 === 0 ? 4 : 2, n % 3 === 0 ? [120, 150] : [260, 320], n % 2);
-        courtLanterns(c, k.x);
-        way(n + 4);
-        if (++n % 2 === 0) k.flag();
-      }
-      // the king's court: through the archway, along the lily-pad carpet between the banners, to his throne on its dais, the shell
-      // gong beside it. (The throne is empty: the king waits in his lair, the boss fight.)
-      k.rest(R.r(140, 200), false);
-      const k0 = k.x;
-      k.run(100);
-      k.piece('archway', k.x, k.G + 6, 230);
-      k.run(110);
-      k.piece('sign', k.x, k.G + 4, 140, { text: ['BOW TO', 'THE KING'] });
-      // the king's own guard at the foot of the carpet, the last of them
-      k.guard(k.x + 150, k.G, 90);
-      k.addExpert(2.4);
-      k.run(100);
-      for (let i = 0; i < 3; i++) k.piece('lilyCarpet', k.x + 90 + i * 170, k.G + 16, 200);
-      k.piece('banner', k.x + 30, k.G + 6, 70);
-      k.piece('banner', k.x + 480, k.G + 6, 70, { flip: true });
-      k.run(460);
-      k.piece('gong', k.x - 30, k.G + 6, 120);
-      k.piece('dais', k.x + 140, k.G + 14, 250);
-      k.piece('throne', k.x + 140, k.G - 30, 200);
-      k.run(480); // the sanctuary door stands past the dais, not in front of the throne
-      k.addExpert((k.x - k0) / 285);
     });
   },
 };

@@ -30,16 +30,11 @@ import { buildW2Sections, w2Picks, type W2Kit, type W2Look, type W2Plan } from '
 
 export type { W2Plan } from './w2Sections.ts';
 export const W2_STAGES: Record<string, W2Plan> = {
-  '2-6': '2-6',
-  '2-7': '2-7',
   '2-8': '2-8',
-  '2-9': '2-9',
 };
 
 /** 2-8 Reed Cages asks for 7 more little ones (the stage holds about one and a half times that) */
 export const CAGES_28 = 7;
-/** 2-9 The River King's Court asks for 14 of the court's guards and snappers (it holds about one and a half times that) */
-export const COURT_GOAL_29 = 14;
 /** a reed island's top in a rising river: just above the still water (it starts 20 px below), so the water covers it as it rises */
 export const ISLAND_TOP = 600;
 /**
@@ -47,9 +42,9 @@ export const ISLAND_TOP = 600;
  * so Dot's first tip (she waits 2.5 s at a stage's start: dotGuide.ts CALM) is up before anything can hurt him (stageStart.test.ts)
  */
 export const START_WALK = 1150;
-/** the stages with puzzle rooms (puzzleKit.ts): the reed cages on their pulleys (2-8), the court's bell (2-9). (2-3's is gone with its
- *  hand build: the designed 2-3 has none, the lead's ruling 8:05 PM ET 11-20; World 2 keeps two, STAGE-RULES' 2-3 per world) */
-export const W2_PUZZLES: ReadonlySet<string> = new Set(['2-8', '2-9']);
+/** the stages with puzzle rooms (puzzleKit.ts): the reed cages on their pulleys (2-8). (2-3's is gone with its hand build:
+ *  the designed 2-3 has none, the lead's ruling 8:05 PM ET 11-20; 2-9's court bell went with 2-9's hand build, BUILD-29 11-26) */
+export const W2_PUZZLES: ReadonlySet<string> = new Set(['2-8']);
 /** a stone weighs this much in a counter-basket (puzzleKit.ts ITEM.stone) */
 const STONE = 2;
 /** a hanging cage's pool: a hop across, the cage over its middle; how far over the bank the cage comes up, its floor dropping open */
@@ -63,27 +58,6 @@ const BANK_H = 90;
 export const SURFACE = G + surfaceBelowBank;
 const LOG_Y = G + LOG_DROP;
 
-/**
- * 2-6 (World 1's climb, built up the bank houses: protoStage.ts buildKapok): no animal's patch within 200 px of a flag (levelCheck
- * SAFE_APPROACH; 123 of 200 rolls had one, 2026-10-28). Its patrol is cut back to stop short of the flag; one standing too near to cut
- * back loses the flag instead (the flags either side of it still hold).
- */
-function clearFlags<S extends GeneratedStage>(st: S): S {
-  const away = SAFE_APPROACH + 8;
-  const flags = st.checkpoints ?? [];
-  for (const e of st.enemies) {
-    if (e.type === 'eagle') continue;
-    for (let i = flags.length - 1; i >= 0; i--) {
-      const f = flags[i];
-      if (Math.abs(e.y - f.y) >= 400) continue;
-      if (Math.abs(e.x - f.x) < away) flags.splice(i, 1);
-      else if (f.x < e.x) e.patrolMinX = Math.max(e.patrolMinX, f.x + away);
-      else e.patrolMaxX = Math.min(e.patrolMaxX, f.x - away);
-    }
-  }
-  return st;
-}
-
 export function buildW2Stage(config: LevelConfig, seed = 1, plan: W2Plan): GeneratedStage & { proto: ProtoExtras } {
   // water taught before it costs a life (LV-8)
   const st = petalPass(teachWater(buildW2Plan(config, seed, plan)));
@@ -91,8 +65,6 @@ export function buildW2Stage(config: LevelConfig, seed = 1, plan: W2Plan): Gener
 }
 
 function buildW2Plan(config: LevelConfig, seed: number, plan: W2Plan): GeneratedStage & { proto: ProtoExtras } {
-  // 2-6 Up the Bank Houses: World 1's climbing stage (1-4) built up the riverbank village instead of the kapok
-  if (plan === '2-6') return clearFlags(buildKapok(config, seed, true));
   const R = stream(seed * 7 + 2);
   const P: Platform[] = [];
   const V: Vine[] = [];
@@ -187,14 +159,6 @@ function buildW2Plan(config: LevelConfig, seed: number, plan: W2Plan): Generated
     E.push({
       id: eid++, type: 'turtle', x: tx, y: surface - 14, vx: 22, vy: 0, width: 48, height: 24, hp: 1, maxHp: 1, facing: R.chance(0.5) ? 1 : -1,
       patrolMinX: tx - range / 2, patrolMaxX: tx + range / 2, attackCooldown: 1.5, telegraphTimer: 0, isAttacking: false,
-      animTimer: 0, hitFlashTimer: 0, defeated: false, koTimer: 0, behaviorTimer: 0,
-    } as Enemy);
-  };
-  /** one of the river king's guards (2-9): a royal snapper, upright with a spear, marching his patch (predatorAI.ts, `royal`) */
-  const guard = (gx: number, surface = G, range = 120) => {
-    E.push({
-      id: eid++, type: 'turtle', royal: true, x: gx, y: surface - 14, vx: 20, vy: 0, width: 36, height: 66, hp: 2, maxHp: 2, facing: R.chance(0.5) ? 1 : -1,
-      patrolMinX: gx - range / 2, patrolMaxX: gx + range / 2, attackCooldown: 1.6, telegraphTimer: 0, isAttacking: false,
       animTimer: 0, hitFlashTimer: 0, defeated: false, koTimer: 0, behaviorTimer: 0,
     } as Enemy);
   };
@@ -628,77 +592,6 @@ function buildW2Plan(config: LevelConfig, seed: number, plan: W2Plan): Generated
     return { path, xs, px };
   }
 
-  /** a basket on the rope (2-7): `up` rides from the path up to high ground on the right, else from high ground down to the path */
-  function lift(up: boolean, high = G - Math.round(R.r(220, 240))) {
-    const x0l = x;
-    run(R.r(70, 90));
-    const W = 96;
-    let sx: number;
-    const top = up ? high : bankY;
-    if (up) {
-      // the path runs up to the foot of the high ground; the shaft is the last stretch of path before the rock
-      sx = x + 6;
-      run(W + 12);
-      close();
-      open(x, top);
-    } else {
-      close();
-      sx = x + 6;
-      open(x, G);
-      run(W + 12);
-    }
-    P.push({
-      id: pid++, x: sx, y: G, width: W, height: 18, type: 'moving', art: 'lift',
-      // (a brisk basket, and not long at the bottom: at 95 px/s with 1.6 s waits the ride was the longest stretch with nothing to do in 2-7)
-      lift: { top, bottom: G, speed: 130, wait: 1.0, phase: R.r(0, 3), postRight: up },
-    });
-    // flowers up the shaft: the ride collects them (the lower two: a jump from the path reaches them too)
-    for (let i = 1; i <= 2; i++) flower(sx + W / 2, G - ((G - top) * i) / 4 - 40, 'hibiscus');
-    run(R.r(90, 110));
-    expert += (x - x0l) / RUN + (G - top) / 130 + 1.8;
-    pieces.push({ k: up ? 'liftUp' : 'liftDown', x0: x0l, x1: x });
-    return { sx, top };
-  }
-
-  /** a stretch of high ground with a snake on it, about its middle (clear of a flag at the far end) */
-  function guardedHigh(len: number) {
-    rest(len);
-    snake(x - len * 0.5, bankY);
-  }
-
-  /** the mailman on his round: walks back and forth along a stretch of path ahead */
-  const mailman = (a: number, b: number, y = G) => decor.push({ cel: 'po.carry_stand', celWalk: 'po.walk_parcel', x: a, b: y + 2, k: 0.42, walk: [a, b, 9] });
-
-  /** a house door in the bank with its sign: PLEASE BE PATIENT (the village's motto) */
-  const patientDoor = (dx: number, y = G) => {
-    piece('door', dx, y + 6, 170);
-    piece('sign', dx - 150, y + 4, 112, { text: ['PLEASE BE', 'PATIENT'] });
-  };
-
-  /** the village at the end of a stage (2-1, 2-7): the jetty, the sign, the mailbox, doors in the bank, washing, a chimney and Gruntlewick */
-  function villageEnd() {
-    const v0 = x;
-    // the jetty reaches out over the last river, when the village's bank is where one ends
-    if (rivers.some((r) => Math.abs(r.x1 - bankFrom) < 2)) piece('jetty', bankFrom - 50, SURFACE + 26, 210, { flip: true });
-    run(90);
-    piece('sign', x, G + 4, 132, { text: ['PLEASE BE', 'PATIENT'] });
-    run(90);
-    piece('mailbox', x, G + 2, 54);
-    run(90);
-    mailman(x, x + 300);
-    piece('door', x + 60, G + 6, 210);
-    piece('window', x + 230, G - 30, 82);
-    run(200);
-    piece('laundry', x, G + 4, 200);
-    run(150);
-    piece('door', x, G + 6, 190, { flip: true });
-    piece('chimney', x + 120, G - 72, 60);
-    decor.push({ cel: 'tc.scroll', x: x + 220, b: G + 2, k: 0.42, flip: true });
-    // (the shrine a little sooner: with the creek's last hop the walk in came to four seconds and more, 2026-10-28)
-    run(230);
-    expert += (x - v0) / RUN;
-  }
-
   // ----- 2-8 Reed Cages: still water that rises -----
 
   /**
@@ -785,17 +678,6 @@ function buildW2Plan(config: LevelConfig, seed: number, plan: W2Plan): Generated
     run(R.r(145, 160));
     expert += (x - x0s) / RUN + n * 0.35;
     pieces.push({ k: 'stones', x0: x0s, x1: x });
-  }
-
-  /** off the end of high ground, down to the bank's level (a drop, as off a mooring post's high bank) */
-  function dropDown() {
-    const x0 = x;
-    run(R.r(60, 80));
-    close();
-    open(x, G);
-    run(R.r(90, 110));
-    expert += (x - x0) / RUN + 0.4;
-    pieces.push({ k: 'drop', x0, x1: x });
   }
 
   /**
@@ -962,71 +844,6 @@ function buildW2Plan(config: LevelConfig, seed: number, plan: W2Plan): Generated
   }
 
 
-  /**
-   * The court gate (2-9): a latched gate in the court's wall, the court bell beside it. Ring the bell (a tap by it) and the gate opens
-   * and stays open, and every guard in earshot comes to look at the bell for a while (noise.ts): a guard stands past the gate to hear it.
-   */
-  function bellGate(tips: RoomTips) {
-    const ri = rooms.length;
-    const x0 = x;
-    run(R.r(60, 70));
-    const postX = x;
-    run(R.r(120, 140));
-    const bellX = x;
-    run(R.r(150, 170));
-    const gateX = x;
-    run(R.r(110, 130));
-    const A = close()!;
-    open(x);
-    rooms.push({
-      id: `bell${ri}`, left: at(A, x0 + 2), right: at(A, A.x + A.width - 10), above: 420, below: 80,
-      pieces: [
-        { kind: 'reset', id: `post${ri}`, at: at(A, postX) },
-        { kind: 'bell', id: `bell${ri}`, at: at(A, bellX) },
-        { kind: 'gate', id: `gate${ri}`, at: at(A, gateX), open: `bell${ri}`, latch: true, look: 'reeds' },
-      ],
-      exit: `gate${ri}`, beyond: at(A, gateX + 110), ground: [A.id], tips,
-    });
-    piece('archway', gateX, G + 6, 230);
-    expert += (x - x0) / RUN + 2;
-    pieces.push({ k: 'bellGate', x0, x1: x });
-    return { gateX, bellX };
-  }
-
-  /**
-   * The court's gallery (2-9's twist): up the carved steps to a walk of porches over the court, the court bell at the top of the steps,
-   * the guards on the court floor below. Ring the bell and they all go to stand under it, looking at it (noise.ts), their backs to the
-   * far end of the gallery, where he hops down behind them. A pile of pebbles waits there: a pebble thrown back along the court turns
-   * them again.
-   */
-  function bellGallery(guards: number) {
-    const ri = rooms.length;
-    const x0 = x;
-    stairs(Math.round(R.r(130, 150)), true);
-    const high = bankY;
-    run(R.r(40, 60));
-    const bellX = x;
-    const gal = porchRun(4, false, Math.round(R.r(220, 260)));
-    const path = gal.path!;
-    // the guards keep to the court floor under the porches, within earshot of the bell and clear of where he hops down at its far end
-    const span = Math.min(440, gal.px - gal.xs - 380);
-    for (let i = 0; i < guards; i++) guard(gal.xs + 110 + (span * i) / Math.max(1, guards - 1), G, 110);
-    const pileX = gal.px - 70;
-    const highBank = P.find((p) => p.type === 'solid' && Math.abs(p.y - high) < 1 && p.x <= bellX && p.x + p.width >= bellX)!;
-    rooms.push({
-      id: `gallery${ri}`, left: at(highBank, Math.max(highBank.x + 4, bellX - 140)), right: at(path, gal.px - 4), above: 300, below: G - high + 80,
-      pieces: [
-        { kind: 'bell', id: `bell${ri}`, at: at(highBank, bellX) },
-        { kind: 'source', id: `pile${ri}`, variant: 'pebble', at: at(path, pileX), look: 'pile' },
-        { kind: 'item', id: `pebble${ri}`, variant: 'pebble', source: `pile${ri}` },
-      ],
-      exit: `bell${ri}`, beyond: at(path, gal.px - 20), ground: [path.id],
-      tips: { enter: 'Too many guards. Can we distract them?', hold: 'Throw it back along the court. Clack!', nudge: 'That bell up there is loud.', move: 'Ring the bell. The guards come to look.' },
-    });
-    expert += guards * 2.4 + 2;
-    pieces.push({ k: 'gallery', x0, x1: x });
-  }
-
   // ----- the stage: its sections in the versions the roll picks (w2Sections.ts) -----
   const picks = w2Picks(plan, seed);
   const sec: W2Kit = {
@@ -1035,10 +852,10 @@ function buildW2Plan(config: LevelConfig, seed: number, plan: W2Plan): Generated
     get bankY() { return bankY; },
     get expert() { return expert; },
     addExpert: (s) => { expert += s; },
-    run, open, beat, flag, hint, rest, breath, snakeBank, guardedRest, river, stones, lilyPond, swingRiver, stairs, porchRun, lift, guardedHigh,
-    mailman, patientDoor, villageEnd, floodBasin, cageRoom, bellGate, bellGallery, sandbar, island, postUp, dropDown, channels, startWalk, heart, goldenSeed,
+    run, open, beat, flag, hint, rest, breath, snakeBank, guardedRest, river, stones, lilyPond, swingRiver, stairs, porchRun,
+    floodBasin, cageRoom, sandbar, island, postUp, channels, startWalk, heart, goldenSeed,
     piece: (n, px, b, w, extra) => piece(n as W2Decor['n'], px, b, w, extra as Partial<W2Decor>),
-    row, arc, flower, turtle, guard, snake,
+    row, arc, flower, turtle, snake,
     mark: (k, x0) => pieces.push({ k, x0, x1: x }),
     nextCid: () => cid++,
     enemies: () => E.length,
@@ -1070,7 +887,7 @@ function buildW2Plan(config: LevelConfig, seed: number, plan: W2Plan): Generated
   });
 
   const width = Math.ceil(x + 20);
-  const targetCount = plan === '2-8' ? CAGES_28 : plan === '2-9' ? COURT_GOAL_29 : config.targetCount;
+  const targetCount = plan === '2-8' ? CAGES_28 : config.targetCount;
   const cfg: LevelConfig = {
     ...config,
     levelWidth: width,

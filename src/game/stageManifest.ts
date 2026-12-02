@@ -7,6 +7,7 @@
  * the same keys (stagePreload.ts start):
  *   foe:<name>    every creature it holds, the animals a ring drops in, the eagle over a watched stretch (sheetWarm.ts stageAnims)
  *   props2        bushes, trunk hollows, or a liana (it hangs from a painted bush): World 1's second sheet
+ *   w2-next       a laid pacer, post or column dress (2-7's mail boat, the open door, the letters and replies, the weir: w2NextArt.ts)
  *   vine, rope    Pokey on a liana, on a shimmy rope (and the painted rope)
  *   boss:<w>      the world's guardian, or World 4's watcher (asked for by drawing a still of it off screen: stageReady.ts), and
  *                 for a guardian World 4's sheet (its rocks and stone debris)
@@ -23,6 +24,8 @@
  * 279-730 ms freezes as 'props2', the eagle's, the turtle's and the golden snake's sheets arrived mid-run.
  */
 import { stageAnims, stageExtras, type StageDraws } from './sheetWarm.ts';
+import { narrowPosts } from './narrowBank.ts';
+import type { Platform } from './types.ts';
 
 /** the sheets every stage draws or may draw from its first frame, whatever it holds */
 export const ALWAYS: readonly string[] = ['hud', 'perch', 'hero-clips', 'pickups'];
@@ -37,13 +40,18 @@ export interface RevealStrips {
 /** the parts of a built stage (stageGenerator.ts GeneratedStage) that say what it draws */
 export interface BuiltStage extends StageDraws {
   config: { worldIndex: number; id: string; secret?: string };
-  platforms: ReadonlyArray<{ type?: string; crumbleAfter?: number }>;
+  platforms: ReadonlyArray<{ type?: string; crumbleAfter?: number; drift?: { look?: string } }>;
   boss?: unknown;
   proto?: (NonNullable<StageDraws['proto']> & { reveal?: { strips: RevealStrips } }) | null;
   daisyX?: number;
   kit?: unknown;
   rivers?: readonly unknown[];
   waterY?: number;
+  /** a laid pacer and a laid post (stageGenerator.ts GeneratedStage.pacer, .post): World 2's next sheet */
+  pacer?: unknown;
+  post?: unknown;
+  /** a laid column dress (GeneratedStage.columnDress): its pieces' inventory ids */
+  columnDress?: ReadonlyArray<{ art: string }>;
   /** a laid chase (stageGenerator.ts GeneratedStage.chase): its sections draw off the long-branch sheet */
   chase?: unknown;
 }
@@ -61,6 +69,8 @@ export function builtStageKeys(st: BuiltStage): string[] {
   if (x.rope) out.add('rope');
   // (a vine snake on a liana: its hanging and hissing poses, vineSnakeArt.ts)
   if ((st.vines ?? []).some((v) => !!(v as { snake?: unknown }).snake)) out.add('vine-snake');
+  // (a bank narrower than Pokey standing alone, drawn as the live post: narrowBank.ts, livePostArt.ts, R-165.440)
+  if (narrowPosts(st.platforms as unknown as readonly Platform[]).length) out.add('live-post');
   // (the art director's cut World 1 pieces, gen2 1-1's stones, stumps and planks: w1CutArt.ts)
   if (st.platforms.some((p) => (p as { cut?: string }).cut)) out.add('w1-cut');
   // (World 1's moss cover, the Spanish moss on a mossy liana and the perched eagle on its snag: w17Art.ts, 1-7)
@@ -90,5 +100,11 @@ export function builtStageKeys(st: BuiltStage): string[] {
   // (a laid chase draws its sections off the long-branch sheet, which loaded on the first section drawn: flat brown bars for the first
   // frames a chase came on screen, B2 11-14)
   if (st.chase) out.add('props3');
+  // (a laid pacer or post draws World 2's next sheet: the mail boat, the open door, the letters: w2NextArt.ts)
+  if (st.pacer || st.post) out.add('w2-next');
+  // (a laid column dress draws its piece off its own sheet: 2-7's weir on World 2's next sheet)
+  if (st.columnDress?.some((d) => d.art.startsWith('w2-next#'))) out.add('w2-next');
+  // (a river row of barges draws the King's Barge off the same sheet: riverArt.ts drawRiverLog, ENG-29-e)
+  if (st.platforms.some((p) => p.drift?.look === 'barge')) out.add('w2-next');
   return [...out];
 }

@@ -16,6 +16,7 @@ import { trackAtlas } from './atlasLoader.ts';
 import { GROUND_FRAMES, type GroundSheet } from './groundAtlasData.ts';
 import { lookHash } from './artRoll.ts';
 import { canvasLost } from './canvasLost.ts';
+import { cropToBox } from './drawThrift.ts';
 
 type C = CanvasRenderingContext2D;
 
@@ -54,6 +55,8 @@ function sheet(w: number): { img: HTMLImageElement; g: GroundSheet } | null {
   const img = imgs.get(w);
   return img ? { img, g: GROUND_FRAMES[w] } : null;
 }
+/** a world's ground sheet once it has loaded (groundStack.ts draws a painted underside strip from it), or null */
+export const groundSheetImage = (w: number): HTMLImageElement | null => sheet(w)?.img ?? null;
 
 /**
  * which soil tile (col, row) wears. With four (the clean sweep, G1): (col + 2 row) mod 4, so a tile never matches the one beside it or
@@ -138,7 +141,7 @@ const BLOB_PERIOD = 3000;
  */
 export type DepthAt = (x: number) => [number, number];
 /** the strips the darkening is drawn in when it follows the ground (world units; drawn once, into the ground's squares) */
-const DEPTH_STRIP = 16;
+export const DEPTH_STRIP = 16;
 
 /**
  * Paint the world's soil over the box x0..x1 by top..bottom (already clipped by the caller to the bank's shape), with the darkening
@@ -157,6 +160,25 @@ export function drawSoil(
     ctx.drawImage(img, sx, sy, sw, sh, cell.x, cell.y, SOIL_TILE + 0.6, SOIL_TILE + 0.6);
   }
   if (shade) shadeSoil(ctx, w, x0, x1, top, bottom, viewBottom, viewTop, depthAt);
+  return true;
+}
+
+/**
+ * drawSoil's tiles with no shading, each cut at the box x0..x1, top..bottom by its own source rect (drawThrift.ts cropToBox): the same
+ * pixels as drawSoil under a clip to that box, with no clip and none of a 600-unit tile's area past the box drawn (DRESS-27b: the clip
+ * a river laid under its bed's soil was 1 of 2-7's 21-24 clips a frame, and the tiles' overhang counted in its drawImage screens)
+ */
+export function drawSoilCut(ctx: C, w: number, x0: number, x1: number, top: number, bottom: number): boolean {
+  const s = sheet(w);
+  if (!s) return false;
+  if (x1 <= x0 || bottom <= top) return true;
+  const { img, g } = s;
+  const T = SOIL_TILE + 0.6;
+  for (const cell of soilCells(x0, x1, top, bottom, SOIL_TILE, g.fills.length)) {
+    const [sx, sy, sw, sh] = fillSrc(g.fills[cell.v % g.fills.length]);
+    const c = cropToBox(cell.x, cell.y, T, T, sw, sh, x0, top, x1, bottom);
+    if (c) ctx.drawImage(img, sx + c[0], sy + c[1], c[2], c[3], c[4], c[5], c[6], c[7]);
+  }
   return true;
 }
 
@@ -181,15 +203,25 @@ export function shadeSoil(ctx: C, w: number, x0: number, x1: number, top: number
     depthBand(ctx, g.deep, x0, x1, top, bottom, viewBottom, viewTop ?? viewBottom - 900);
     return true;
   }
-  // (strips where the line runs level are one band: over a flat bank that is one gradient, as before)
+  for (const r of depthRuns(x0, x1, depthAt)) depthBand(ctx, g.deep, r.x0, r.x1, top, bottom, r.vb, r.vt);
+  return true;
+}
+
+/**
+ * The bands the darkening with depth is drawn in over x0..x1 when it follows the ground (shadeSoil): DEPTH_STRIP strips, each laid out
+ * from the line at its middle, strips where the line runs level joined into one band (over a flat bank, one gradient). The paint gate
+ * reads these same bands (tools/engine/paintFall.ts depthSteps, R-165.451): what is drawn, not a copy of the rule.
+ */
+export function depthRuns(x0: number, x1: number, depthAt: DepthAt): Array<{ x0: number; x1: number; vt: number; vb: number }> {
+  const out: Array<{ x0: number; x1: number; vt: number; vb: number }> = [];
   let run = -1, rt = 0, rb = 0;
   for (let x = Math.floor(x0 / DEPTH_STRIP) * DEPTH_STRIP; x < x1; x += DEPTH_STRIP) {
     const [vt, vb] = depthAt(x + DEPTH_STRIP / 2).map(Math.round);
-    if (run >= 0 && (vt !== rt || vb !== rb)) depthBand(ctx, g.deep, Math.max(x0, run), x, top, bottom, rb, rt);
+    if (run >= 0 && (vt !== rt || vb !== rb)) out.push({ x0: Math.max(x0, run), x1: x, vt: rt, vb: rb });
     if (run < 0 || vt !== rt || vb !== rb) { run = x; rt = vt; rb = vb; }
   }
-  if (run >= 0) depthBand(ctx, g.deep, Math.max(x0, run), x1, top, bottom, rb, rt);
-  return true;
+  if (run >= 0) out.push({ x0: Math.max(x0, run), x1, vt: rt, vb: rb });
+  return out;
 }
 
 /** the darkening with depth over x0..x1: nothing above the view's middle, DEPTH_DARK by its bottom and below */
@@ -229,6 +261,93 @@ export function drawLip(ctx: C, w: number, x0: number, x1: number, y: number, vi
   return true;
 }
 
+/** where a lip's underside starts, as a share of its height: in every world's lips the moss band ends at row 79-81 of 160, and from about
+ *  row 59 it is the turf's rooty underside (R-165.441) */
+export const LIP_MAT = 0.37;
+/** the underside's art at its two ends fades out over this many units (no straight end on a strip) */
+const UNDER_FADE = 28;
+/** the band's bottom (row 80 of 160 in every world): the roots under it are hung a little longer under a bank than along its top */
+const LIP_BAND = 0.5;
+/** how much longer (R-165.441: at the top's length, 20-25 units, they read as a fringe, not roots) */
+const ROOTS_LONG = 1.8;
+/** the underside's turf is in the overhang's shade: darkened toward the world's deep tone by this much (World 2's lip has a pale clay rim
+ *  under its grass, which under a bank stood as a cream stripe across 2-6's earth wall) */
+const UNDER_TURF_SHADE = 0.55;
+/** baked undersides kept (one a floating bank; a stage has one or two), the oldest let go */
+const UNDER_KEEP = 4;
+/** how fine an underside is baked (canvas px a world unit: the ground's squares are painted at about 2-3) */
+const UNDER_RES = 3;
+const underBakes = new Map<string, HTMLCanvasElement | null>();
+
+/**
+ * A bank's painted underside where open space lies under it (R-165.441, protoArt.ts drawBankArt): the lip's own turf underside (the moss
+ * band's rooty lower half and the roots hanging from it) laid along the soil's bottom edge `edge(x)` over x0..x1, `hide` units of it up
+ * under the soil, which the caller draws next, so the soil's edge covers where it starts. Faded out at both ends. Baked once per bank
+ * (`key`: its world, place and size) and drawn as one image; false until the sheet has loaded, or where the page cannot bake it.
+ */
+export function drawUnderside(ctx: C, w: number, key: string, x0: number, x1: number, edge: (x: number) => number, hide: number): boolean {
+  const s = sheet(w);
+  if (!s || x1 - x0 < 2 * UNDER_FADE) return false;
+  const { img, g } = s;
+  const ls = g.lips ?? [g.lip];
+  const k = g.lip.w / LIP_W;
+  const sy0 = Math.round(g.lip.h * LIP_MAT), sb = Math.round(g.lip.h * LIP_BAND);
+  // (in world units: the band's part, then its roots hung ROOTS_LONG long)
+  const bandH = (sb - sy0) / k, rootH = ((g.lip.h - LIP_INSET - sb) / k) * ROOTS_LONG;
+  let lo = Infinity, hi = -Infinity;
+  for (let x = x0; x <= x1; x += 2) { const y = edge(x); lo = Math.min(lo, y); hi = Math.max(hi, y); }
+  const oy = lo - hide, H = hi - lo + hide + bandH + rootH + 2, W = x1 - x0;
+  const id = `${w}:${key}`;
+  let cv = underBakes.get(id);
+  if (cv && canvasLost(cv, 'bank underside')) cv = undefined;
+  if (cv === undefined) {
+    cv = null;
+    try {
+      const c = document.createElement('canvas');
+      c.width = Math.ceil(W * UNDER_RES);
+      c.height = Math.ceil(H * UNDER_RES);
+      const b = c.getContext('2d')!;
+      b.scale(UNDER_RES, UNDER_RES);
+      // (in slices 2 units wide, each hung from the edge where it is: the strip follows the soil's bottom, its own painted edge and
+      // roots under it)
+      for (let x = x0; x < x1; ) {
+        const t = Math.floor(x / LIP_W);
+        const xe = Math.min(x1, x + 2, (t + 1) * LIP_W);
+        const l = ls[(((t + 1) % ls.length) + ls.length) % ls.length];
+        const sx = l.x + (x - t * LIP_W) * k, top = edge((x + xe) / 2) - hide - oy;
+        b.drawImage(img, sx, l.y + sy0, (xe - x) * k, sb - sy0, x - x0, top, xe - x + 0.3, bandH + 0.3);
+        b.drawImage(img, sx, l.y + sb, (xe - x) * k, g.lip.h - LIP_INSET - sb, x - x0, top + bandH, xe - x + 0.3, rootH);
+        x = xe;
+      }
+      b.setTransform(1, 0, 0, 1, 0, 0);
+      b.globalCompositeOperation = 'source-atop';
+      b.fillStyle = `rgba(${g.deep[0]},${g.deep[1]},${g.deep[2]},${UNDER_TURF_SHADE})`;
+      b.fillRect(0, 0, c.width, c.height);
+      b.globalCompositeOperation = 'destination-in';
+      const f = UNDER_FADE / W;
+      const gr = b.createLinearGradient(0, 0, c.width, 0);
+      gr.addColorStop(0, 'rgba(0,0,0,0)');
+      gr.addColorStop(f, 'rgba(0,0,0,1)');
+      gr.addColorStop(1 - f, 'rgba(0,0,0,1)');
+      gr.addColorStop(1, 'rgba(0,0,0,0)');
+      b.fillStyle = gr;
+      b.fillRect(0, 0, c.width, c.height);
+      cv = c;
+    } catch {
+      cv = null;
+    }
+    underBakes.set(id, cv);
+    for (const [k2, old] of underBakes) {
+      if (underBakes.size <= UNDER_KEEP) break;
+      if (old) old.width = old.height = 0;
+      underBakes.delete(k2);
+    }
+  }
+  if (!cv) return false;
+  ctx.drawImage(cv, x0, oy, W, H);
+  return true;
+}
+
 /**
  * How far inside its frame a lip is sampled at its top and bottom, in sheet pixels. Lips 0 and 1 are packed right under the soil fills,
  * and the sheet row above them is opaque soil in every world: drawn to the frame's top edge, the filter pulled that row in, and every
@@ -244,11 +363,14 @@ export function lipSrc(l: { x: number; y: number; w: number; h: number }): [numb
   return [l.x, l.y + LIP_INSET, l.w, l.h - 2 * LIP_INSET];
 }
 
+/** how far the wobble's centre keeps out from the bank's other side (its swing is at most 19), and the depth it eases out over */
+export const FACE_CLEAR = 28, FACE_EASE = 120;
+
 /**
  * The bank end's shape for a right end at x (the walkable end) with the walking line at y: where the face runs at each height, down to
  * `bottom` (below the painted piece the edge carries on down with a wobble). For a left end, mirrored about x.
  */
-export function endFace(w: number, x: number, y: number, bottom: number, right: boolean): Array<[number, number]> {
+export function endFace(w: number, x: number, y: number, bottom: number, right: boolean, inner?: number): Array<[number, number]> {
   const g = GROUND_FRAMES[w];
   if (!g) return [[x, y], [x, bottom]];
   const e = endFrame(g, x);
@@ -262,10 +384,15 @@ export function endFace(w: number, x: number, y: number, bottom: number, right: 
   for (let i = 0; i < e.face.length; i++) pts.push([px(e.face[i]), top + (END_H * i) / (e.face.length - 1)]);
   const [lx, ly] = pts[pts.length - 1];
   const seed = Math.round(x);
+  // (`inner`: the bank's other side. On a bank narrower than the piece's foot comes in (a 60-wide wall), the wobble swung back in past
+  // that side, the soil's outline crossed itself, and past the floor's end nothing was painted from about 240 under the wall's foot down:
+  // the lead's corner still, ENG-GROUND-e. Its centre keeps FACE_CLEAR out from that side, eased in over FACE_EASE, the wobble kept)
+  const base = inner === undefined ? lx : right ? Math.max(lx, inner + FACE_CLEAR) : Math.min(lx, inner - FACE_CLEAR);
   for (let yy = ly + 24; yy < bottom + 24; yy += 24) {
     const t = yy - ly;
     const wob = 10 * Math.sin(t / 41 + lookHash(seed, 3) * 6) + 6 * Math.sin(t / 17 + lookHash(seed, 5) * 6) + (lookHash(seed + yy, 9) - 0.5) * 6;
-    pts.push([lx + dir * wob, yy]);
+    const u = Math.min(1, t / FACE_EASE), at = lx + (base - lx) * u * u * (3 - 2 * u);
+    pts.push([at + dir * wob, yy]);
   }
   return pts;
 }

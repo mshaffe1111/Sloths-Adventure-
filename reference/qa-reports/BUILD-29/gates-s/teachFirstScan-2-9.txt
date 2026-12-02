@@ -1,0 +1,2 @@
+teachFirstScan: 0 miss(es) over 40 roll(s) of 1 listed stage(s)
+teachFirstScan EXIT 0
