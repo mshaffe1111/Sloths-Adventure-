@@ -1,0 +1,2 @@
+# run alone: dark.test.ts whole file on cc77802a5 + the :359 re-pin
+TAP version 13
