@@ -1,0 +1,1 @@
+npx tsx tools/engine/paintcheck.ts --part 0/3
