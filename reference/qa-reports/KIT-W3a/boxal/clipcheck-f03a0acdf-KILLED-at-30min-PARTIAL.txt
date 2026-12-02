@@ -1,0 +1,152 @@
+clip check: every menu screen at 412x915 and 915x412, on a fresh, an old and a finished save
+  planted never-opening screen (done up): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+  planted never-opening screen (done side): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+  planted never-opening screen (fresh side): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+  planted never-opening screen (fresh up): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+  planted never-opening screen (old side): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+  planted never-opening screen (old up): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+  waits (old side): 41 settled still, 0 met 300 frames, 1452 frames waited
+  waits (done side): 43 settled still, 0 met 300 frames, 1476 frames waited
+  waits (done up): 35 settled still, 0 met 300 frames, 1212 frames waited
+  waits (old up): 26 settled still, 0 met 300 frames, 984 frames waited
+  waits (fresh side): 37 settled still, 0 met 300 frames, 1308 frames waited
+  waits (fresh up): 35 settled still, 0 met 300 frames, 1128 frames waited
+
+  known cut .nv-card.nv-confirm > .kit-plaque.nv-plaque > span  "Start a new game?"  (right cut by its own box (overflow hidden))
+      settings: New Game question @ up/old; settings: New Game question (scrolled to the end) @ up/old; settings: New Game question @ up/done; settings: New Game question (scrolled to the end) @ up/done
+  known overflow .st-row > .st-row-t > small  "Created and made by Matt"  (10px taller than its box)
+      settings: About @ up/fresh; settings: About (scrolled to the end) @ up/fresh; about: What’s New @ up/fresh; about: What’s New (scrolled to the end) @ up/fresh; +7 more
+  known overflow .st-rows > .st-row > .st-row-t  "Sloths Rainforest Adventures"  (10px taller than its box)
+      settings: About @ up/fresh; settings: About (scrolled to the end) @ up/fresh; about: What’s New @ up/fresh; about: What’s New (scrolled to the end) @ up/fresh; +7 more
+  known overflow .st-rows > .st-row > .st-row-t  "This version"  (10px taller than its box)
+      settings: About @ up/fresh; settings: About (scrolled to the end) @ up/fresh; about: What’s New @ up/fresh; about: What’s New (scrolled to the end) @ up/fresh; +13 more
+  known small .pm-sound > .pm-row > .pm-vol  ""  (356x34 px tap area)
+      settings: Sound @ side/fresh; settings: Sound @ side/old; settings: Sound @ side/done
+  known small .pm-sound > .pm-sound-h > .pm-mute.pm-polish  "Off"  (57x36 px tap area)
+      settings: Game @ up/fresh; settings: Game (scrolled to the end) @ up/fresh; settings: Game @ side/fresh; settings: Game (scrolled to the end) @ side/fresh; +8 more
+  known small .pm-sound > .pm-sound-h > .pm-mute.pm-polish  "On"  (50x36 px tap area)
+      settings: Game (scrolled to the end) @ up/fresh; settings: Game (scrolled to the end) @ side/fresh; settings: Game (scrolled to the end) @ up/old; settings: Game (scrolled to the end) @ side/old; +2 more
+  known small .pm-sound > .pm-sound-h > .pm-mute  "Mute all"  (84x36 px tap area)
+      settings: Sound @ up/fresh; settings: Sound @ side/fresh; settings: Sound @ up/old; settings: Sound @ side/old; +2 more
+  known small .pm-sound-h > .flex.items-center > input  "Touch sensitivity"  (120x16 px tap area)
+      settings: Game @ up/fresh; settings: Game (scrolled to the end) @ up/fresh; settings: Game @ up/old; settings: Game (scrolled to the end) @ up/old; +2 more
+  known small .pm-sound-h > .pm-seg > button  "100%"  (63x33 px tap area)
+      settings: Game @ up/fresh; settings: Game (scrolled to the end) @ up/fresh; settings: Game (scrolled to the end) @ side/fresh; settings: Game @ up/old; +5 more
+  known small .pm-sound-h > .pm-seg > button  "+2"  (43x33 px tap area)
+      settings: Game @ up/fresh; settings: Game (scrolled to the end) @ up/fresh; settings: Game (scrolled to the end) @ side/fresh; settings: Game @ up/old; +5 more
+  known small .pm-sound-h > .pm-seg > button  "Auto"  (58x33 px tap area)
+      settings: Game @ up/fresh; settings: Game (scrolled to the end) @ up/fresh; settings: Game @ up/old; settings: Game (scrolled to the end) @ up/old; +2 more
+  known small .pm-sound-h > .pm-seg > button  "Easy"  (55x33 px tap area)
+      settings: Game @ up/fresh; settings: Game @ side/fresh; settings: Game @ up/old; settings: Game @ side/old; +2 more
+  known small .pm-sound-h > .pm-seg > button  "Full"  (50x33 px tap area)
+      settings: Game @ up/fresh; settings: Game (scrolled to the end) @ up/fresh; settings: Game @ up/old; settings: Game (scrolled to the end) @ up/old; +2 more
+  known small .pm-sound-h > .pm-seg > button  "Gentle"  (68x33 px tap area)
+      settings: Game @ up/fresh; settings: Game (scrolled to the end) @ up/fresh; settings: Game @ up/old; settings: Game (scrolled to the end) @ up/old; +2 more
+  known small .pm-sound-h > .pm-seg > button  "Left"  (56x33 px tap area)
+      settings: Game @ up/fresh; settings: Game (scrolled to the end) @ up/fresh; settings: Game @ side/fresh; settings: Game @ up/old; +5 more
+  known small .pm-sound-h > .pm-seg > button  "None"  (57x33 px tap area)
+      settings: Game @ up/fresh; settings: Game (scrolled to the end) @ up/fresh; settings: Game (scrolled to the end) @ side/fresh; settings: Game @ up/old; +5 more
+  known small .pm-sound-h > .pm-seg > button  "Normal"  (71x33 px tap area)
+      settings: Game @ up/fresh; settings: Game @ side/fresh; settings: Game @ up/old; settings: Game @ side/old; +2 more
+  known small .pm-sound-h > .pm-seg > button  "Off"  (51x33 px tap area)
+      settings: Game @ up/fresh; settings: Game (scrolled to the end) @ up/fresh; settings: Game @ side/fresh; settings: Game @ up/old; +5 more
+  known small .pm-sound-h > .pm-seg > button  "On"  (44x33 px tap area)
+      settings: Game @ up/fresh; settings: Game (scrolled to the end) @ up/fresh; settings: Game @ side/fresh; settings: Game @ up/old; +5 more
+  known small .pm-sound-h > .pm-seg > button  "On + forward"  (112x33 px tap area)
+      settings: Game @ up/fresh; settings: Game (scrolled to the end) @ up/fresh; settings: Game @ side/fresh; settings: Game @ up/old; +5 more
+  known small .pm-sound-h > .pm-seg > button  "Pad"  (50x33 px tap area)
+      settings: Game @ up/fresh; settings: Game @ side/fresh; settings: Game @ up/old; settings: Game @ side/old; +2 more
+  known small .pm-sound-h > .pm-seg > button  "Right"  (61x33 px tap area)
+      settings: Game @ up/fresh; settings: Game (scrolled to the end) @ up/fresh; settings: Game @ side/fresh; settings: Game @ up/old; +5 more
+  known small .pm-sound-h > .pm-seg > button  "Screen"  (68x33 px tap area)
+      settings: Game @ up/fresh; settings: Game @ side/fresh; settings: Game @ up/old; settings: Game @ side/old; +2 more
+  known small .st-row-t > small > .title-credit-btn  "Check for updates"  (133x38 px tap area)
+      settings: About @ up/fresh; settings: About (scrolled to the end) @ up/fresh; about: What’s New @ up/fresh; about: What’s New (scrolled to the end) @ up/fresh; +13 more
+  known small .st-row-t > small > .title-credit-btn  "Shaffer"  (63x38 px tap area)
+      settings: About @ up/fresh; settings: About (scrolled to the end) @ up/fresh; about: What’s New @ up/fresh; about: What’s New (scrolled to the end) @ up/fresh; +7 more
+  known small .ui-panel.ui-saveload > .ui-tabs > button  "Load"  (156x39 px tap area)
+      settings: Save / Load @ up/fresh; settings: Save / Load @ side/fresh; settings: Save / Load @ up/old; settings: Save / Load @ side/old; +2 more
+  known small .ui-panel.ui-saveload > .ui-tabs > button  "Save"  (156x39 px tap area)
+      settings: Save / Load @ up/fresh; settings: Save / Load @ side/fresh; settings: Save / Load @ up/old; settings: Save / Load @ side/old; +2 more
+
+could not open:
+  fresh up: settings: page.evaluate: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-fresh-up-settings.png)
+  fresh up: how to play: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-fresh-up-how_to_play.png)
+  fresh up: world map: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-fresh-up-world_map.png)
+  fresh up: satchel: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-fresh-up-satchel.png)
+  fresh up: pause: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-fresh-up-pause.png)
+  fresh up: help offer: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-fresh-up-help_offer.png)
+  fresh up: 2-3 HUD faces: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-fresh-up-2_3_HUD_faces.png)
+  fresh up: Dot's first tip: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-fresh-up-Dot_s_first_tip.png)
+  fresh up: stories and run cards: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-fresh-up-stories_and_run_cards.png)
+  fresh up: testers link: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-fresh-up-testers_link.png)
+  fresh side: how to play: locator.evaluate: Target page, context or browser has been closed [2m  - waiting for locator('.ttl-leaf:has-text("How to Play")').first()[22m (screen: /tmp/clipcheck-s0aKoY/shots/miss-fresh-side-how_to_play.png)
+  fresh side: world map: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-fresh-side-world_map.png)
+  fresh side: satchel: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-fresh-side-satchel.png)
+  fresh side: pause: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-fresh-side-pause.png)
+  fresh side: help offer: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-fresh-side-help_offer.png)
+  fresh side: 2-3 HUD faces: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-fresh-side-2_3_HUD_faces.png)
+  fresh side: Dot's first tip: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-fresh-side-Dot_s_first_tip.png)
+  fresh side: stories and run cards: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-fresh-side-stories_and_run_cards.png)
+  fresh side: testers link: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-fresh-side-testers_link.png)
+  old up: about pop-up 1: page.evaluate: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-old-up-about_pop_up_1.png)
+  old up: about pop-up 2: locator.innerText: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-old-up-about_pop_up_2.png)
+  old up: about pop-up 3: locator.innerText: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-old-up-about_pop_up_3.png)
+  old up: settings: keyboard.press: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-old-up-settings.png)
+  old up: how to play: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-old-up-how_to_play.png)
+  old up: world map: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-old-up-world_map.png)
+  old up: satchel: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-old-up-satchel.png)
+  old up: pause: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-old-up-pause.png)
+  old up: stories and run cards: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-old-up-stories_and_run_cards.png)
+  old side: how to play: locator.isVisible: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-old-side-how_to_play.png)
+  old side: world map: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-old-side-world_map.png)
+  old side: satchel: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-old-side-satchel.png)
+  old side: pause: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-old-side-pause.png)
+  old side: stories and run cards: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-old-side-stories_and_run_cards.png)
+  done up: about pop-up 3: page.evaluate: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-done-up-about_pop_up_3.png)
+  done up: settings: keyboard.press: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-done-up-settings.png)
+  done up: how to play: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-done-up-how_to_play.png)
+  done up: world map: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-done-up-world_map.png)
+  done up: satchel: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-done-up-satchel.png)
+  done up: pause: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-done-up-pause.png)
+  done up: stories and run cards: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-done-up-stories_and_run_cards.png)
+  done side: how to play: page.evaluate: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-done-side-how_to_play.png)
+  done side: world map: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-done-side-world_map.png)
+  done side: satchel: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-done-side-satchel.png)
+  done side: pause: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-done-side-pause.png)
+  done side: stories and run cards: page.goto: Target page, context or browser has been closed  (screen: /tmp/clipcheck-s0aKoY/shots/miss-done-side-stories_and_run_cards.png)
+
+✗ stale known entries: fixed, so delete them from tools/perf/clipknown.json (the list only shrinks):
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face Crocus Rex. Watch for the warning before each attack, then hit ba"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face General Iron-Claw. Watch for the warning before each attack, then"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face Magma Drake. Watch for the warning before each attack, then hit b"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face Marsh Reaver. Watch for the warning before each attack, then hit "
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face Night-Wing Monarch. Watch for the warning before each attack, the"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face Shadow Prowler. Watch for the warning before each attack, then hi"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face Stone Idol Golem. Watch for the warning before each attack, then "
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face Venom Fang. Watch for the warning before each attack, then hit ba"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Fly Meeca's note through the General's iron netting, to the one gap as"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Run the high branches of the kapok trees and reach the shrine."
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "The night Meeca got away. Learn each rule the hard way, and carve it o"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "Crocus Rex's Lair"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "General Iron-Claw's Lair"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "Magma Drake's Lair"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "Marsh Reaver's Lair"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "Night-Wing Monarch's Lair"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "Shadow Prowler's Lair"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "Stone Idol Golem's Lair"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "Venom Fang's Lair"
+  inset .wm.fixed > .relative.z-10 > .map-node.done "1"
+  inset .wm.fixed > .relative.z-10 > .map-node.locked "Stage 1-10: Venom Fang's Lair, Boss, locked"
+  inset .wm.fixed > .relative.z-10 > .map-node.ready "1"
+  cut .wm-name > .kit-plaque.wm-plaque > span "Orchid Sanctuary"
+  cut .wm-name > .kit-plaque.wm-plaque > span "Stormy Highlands Fortress"
+  cut .wm-name > .kit-plaque.wm-plaque > span "Twilight Treetops"
+  small .fr-card.fr-note > .fr-foot > .fr-btn.fr-close "Close"
+  small .sc-page > .sc-words > .sc-read "What it looks like"
+  inset .jr-main > .jr-grid > .jr-tile "Duck"
+  inset .jr-split > .jr-chapters > .jr-ch "Moving 3/6"
+  inset .jr-split > .jr-chapters > .jr-ch.jr-ch-extra "Stars, lives & saving"
+  inset .ui-panel.jr > .jr-head > .nv-x.nv-inline "Close"
+  small .jr-split > .jr-chapters > .jr-ch "Dangers 0/5"
+  small .jr-split > .jr-chapters > .jr-ch.jr-ch-extra "Stars, lives & saving"
