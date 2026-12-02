@@ -1,2 +1,1 @@
 TAP version 13
-EXIT 143
