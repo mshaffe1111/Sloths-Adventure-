@@ -5,6 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import '../headlessDom.ts';
 import { readyDraft } from '../../../tools/engine/draft.ts';
+import { listedEntries } from '../../../tools/engine/libstage.ts';
 import { buildGen2Stage } from './pipeline.ts';
 import { draftListed, listedStage } from './listed.ts';
 import { DARK_EMIT, darkGaps } from './dark.ts';
@@ -32,22 +33,28 @@ test('darkGaps through the pipeline (planted): a World 3 roll whose glowworms ha
   const row = w3Row();
   const kit = row.kit();
   // (the plant: the kit's own glowworm end, every light it lays lifted 3000 px, so no landing in the dark has a light over it)
+  // (KIT-W3a-am, re-pinned BY SHAPE: on the kit lane darkToGlow adds its lights to the dark zone darkFrom already opened, not to a new zone,
+  //  so lifting only new zones' lights lifted none ('normal: the planted roll has an unlit gap' on every roll; probe: darkToGlow fired 18
+  //  times, 0 new zones). The plant now lifts every light darkToGlow adds, in a new zone or an old one: the same plant, the bar unchanged)
   const glow: PropEmitter = (f, p, out) => {
-    const n = out.zones.length;
+    const n = out.zones.length, had = out.zones.map((z) => z.lights?.length ?? 0);
     DARK_EMIT.darkToGlow(f, p, out);
-    for (const z of out.zones.slice(n)) z.lights = z.lights?.map((l) => ({ ...l, y: l.y - 3000 }));
+    out.zones.forEach((z, i) => { const from = i < n ? had[i] : 0; z.lights = z.lights?.map((l, j) => (j >= from ? { ...l, y: l.y - 3000 } : l)); });
   };
   const bad: WorldKit = { ...kit, emit: { ...kit.emit, darkToGlow: glow } };
+  // (KIT-W3a-am, the lead's ruling (A)(i): 3-1 is LISTED, so the plant rides the roll Play plays: the list's first entry, its proven plan
+  //  replayed on the planted kit (was raw seed 1); the bar unchanged)
+  const [{ seed, replay }] = listedEntries(W3_STAGE, 1);
   for (const difficulty of ['normal', 'easy'] as const) {
-    const st = buildGen2Stage({ config: w3Cfg(), kit: bad, seed: 1, difficulty });
+    const st = buildGen2Stage({ config: w3Cfg(), kit: bad, seed, difficulty, replay });
     const lines = darkGaps(st, difficulty);
     assert.ok(lines.length > 0, `${difficulty}: the planted roll has an unlit gap`);
     for (const l of lines) assert.ok(st.gen2.errors.includes(l), `${difficulty}: refused by its line: ${l}`);
-    const was = buildGen2Stage({ config: w3Cfg(), kit: off(bad), seed: 1, difficulty });
+    const was = buildGen2Stage({ config: w3Cfg(), kit: off(bad), seed, difficulty, replay });
     assert.deepEqual(was.gen2.errors.filter((e) => e.startsWith('dark: a gap')), [], `${difficulty}: darkGaps off the manifest: the gap is not refused`);
   }
   // (and the kit as it is: the same seed is clean through its judges on both settings)
-  for (const difficulty of ['normal', 'easy'] as const) assert.deepEqual(buildGen2Stage({ config: w3Cfg(), kit, seed: 1, difficulty }).gen2.errors, [], difficulty);
+  for (const difficulty of ['normal', 'easy'] as const) assert.deepEqual(buildGen2Stage({ config: w3Cfg(), kit, seed, difficulty, replay }).gen2.errors, [], difficulty);
 });
 
 /** a moon storey whose steps stand `step` apart (the moon's own is 120); at 300 the first step hangs off its stone's near end */
