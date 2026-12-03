@@ -1,0 +1,58 @@
+probe: tools/perf/run.mjs at ecfd14b1d (tool) on the game tree 0721eec5e (wtA), PERF_Q=0 PERF_SPOTS=6 PERF_SRCLOG=1, deviceScaleFactor 3 (drawcheck's own setup)
+
+## 3-1 port shrunk/frame by spot {0: 0.0, 1: 4.0, 2: 0.0, 3: 0.0, 4: 5.0, 5: 0.0} spots [(640, 11194, False, 1, 0), (721, 9493, False, 1, 0), (65, 7727, False, 1, 0), (372, 5287, False, 1, 0), (1077, 2671, False, 1, 0), (846, 580, False, 1, 0)]
+    1.50/fr  down 0.22..3.01  img 2048x1229  largest draw 1746x98 dev px from rect 386x164  w3.webp
+     site src/game/protoArt.ts:977 drawBranchArt 1.5 downMax 3.01 2048x1229
+
+## 3-1-sky port shrunk/frame by spot {0: 0.0, 1: 3.0, 2: 8.0, 3: 2.0, 4: 2.0, 5: 0.0} spots [(400, 10118, False, 1, 0), (770, 10231, False, 1, 0), (969, 10500, False, 1, 0), (891, 10673, False, 1, 0), (1127, 11020, False, 1, 0), (640, 11194, False, 1, 0)]
+    2.60/fr  down 0.22..2.79  img 2048x1229  largest draw 1746x98 dev px from rect 386x164  w3.webp
+     site src/game/protoArt.ts:977 drawBranchArt 2.6 downMax 2.79 2048x1229
+
+## 3-1 land shrunk/frame by spot {0: 6.6, 1: 10.0, 2: 7.0, 3: 1.6, 4: 4.0, 5: 10.0} spots [(640, 11194, False, 1, 0), (721, 9493, False, 1, 0), (65, 7727, False, 1, 0), (372, 5287, False, 1, 0), (1077, 2671, False, 1, 0), (846, 580, False, 1, 0)]
+    3.41/fr  down 0.27..3.69  img 2048x1229  largest draw 1423x80 dev px from rect 386x164  w3.webp
+    2.30/fr  down 0.41..2.97  img 128x128  largest draw 311x311 dev px from rect 128x128  canvas 128x128 <- (drawn in code)
+    0.48/fr  down 2.37..2.80  img 125x102  largest draw 53x43 dev px from rect 125x102  canvas 125x102 <- flowers-atlas.webp
+    0.28/fr  down 1.05..2.66  img 64x64  largest draw 61x61 dev px from rect 64x64  canvas 64x64 <- (drawn in code)
+    0.09/fr  down 2.41..2.58  img 1024x1003  largest draw 66x60 dev px from rect 160x144  stage-art.webp
+     site src/game/protoArt.ts:977 drawBranchArt 3.41 downMax 3.69 2048x1229
+     site src/game/envPlants.ts:70 glowDot 2.3 downMax 2.97 128x128
+     site src/game/paintedScenery.ts:102 drawGroundFlora 0.33 downMax 2.8 125x102
+     site src/game/scenery.ts:2571 renderWeather 0.28 downMax 2.66 64x64
+     site src/game/paintedScenery.ts:104 drawGroundFlora 0.15 downMax 2.51 125x102
+     site src/game/stageArt.ts:96 blitAt 0.09 downMax 2.58 1024x1003
+
+## 3-1-sky land shrunk/frame by spot {0: 5.2, 1: 11.9, 2: 5.7, 3: 6.1, 4: 5.0, 5: 8.0} spots [(400, 10118, False, 1, 0), (770, 10231, False, 1, 0), (969, 10500, False, 1, 0), (891, 10673, False, 1, 0), (1127, 11020, False, 1, 0), (640, 11194, False, 1, 0)]
+    4.96/fr  down 0.27..3.43  img 2048x1229  largest draw 1423x80 dev px from rect 386x164  w3.webp
+    1.48/fr  down 0.41..2.97  img 128x128  largest draw 311x311 dev px from rect 128x128  canvas 128x128 <- (drawn in code)
+    0.18/fr  down 2.27..2.63  img 1024x1003  largest draw 71x63 dev px from rect 160x144  stage-art.webp
+    0.16/fr  down 2.80..2.80  img 125x102  largest draw 45x36 dev px from rect 125x102  canvas 125x102 <- flowers-atlas.webp
+    0.14/fr  down 1.04..2.66  img 64x64  largest draw 62x62 dev px from rect 64x64  canvas 64x64 <- (drawn in code)
+     site src/game/protoArt.ts:977 drawBranchArt 4.96 downMax 3.43 2048x1229
+     site src/game/envPlants.ts:70 glowDot 1.48 downMax 2.97 128x128
+     site src/game/stageArt.ts:96 blitAt 0.18 downMax 2.63 1024x1003
+     site src/game/paintedScenery.ts:102 drawGroundFlora 0.16 downMax 2.8 125x102
+     site src/game/scenery.ts:2571 renderWeather 0.14 downMax 2.66 64x64
+
+## 3-1-sky port shrunk/frame by spot {0: 8.9, 1: 18.0, 2: 8.9, 3: 2.0, 4: 2.0, 5: 0.0} spots [(400, 10166, True, 0.7, 0), (770, 10231, True, 0.7, 0), (969, 10500, True, 0.92, 0), (891, 10673, True, 1, 0), (1127, 11020, True, 1, 0), (640, 11194, True, 1, 0)]
+    5.33/fr  down 0.22..3.99  img 2048x1229  largest draw 1746x98 dev px from rect 386x164  w3.webp
+    1.04/fr  down 0.34..3.32  img 128x128  largest draw 382x382 dev px from rect 128x128  canvas 128x128 <- (drawn in code)
+    0.29/fr  down 0.85..2.81  img 64x64  largest draw 76x76 dev px from rect 64x64  canvas 64x64 <- (drawn in code)
+    0.16/fr  down 1.35..2.62  img 125x102  largest draw 92x75 dev px from rect 125x102  canvas 125x102 <- plants-atlas.webp
+    0.04/fr  down 2.96..2.99  img 1024x1003  largest draw 54x49 dev px from rect 160x144  stage-art.webp
+     site src/game/protoArt.ts:977 drawBranchArt 5.33 downMax 3.99 2048x1229
+     site src/game/envPlants.ts:70 glowDot 1.04 downMax 3.32 128x128
+     site src/game/scenery.ts:2571 renderWeather 0.29 downMax 2.81 64x64
+     site src/game/paintedScenery.ts:102 drawGroundFlora 0.16 downMax 2.62 125x102
+     site src/game/stageArt.ts:96 blitAt 0.04 downMax 2.99 1024x1003
+
+## 3-1-sky land shrunk/frame by spot {0: 7.9, 1: 11.2, 2: 5.0, 3: 6.0, 4: 5.0, 5: 8.0} spots [(400, 10166, True, 1, 1), (770, 10231, True, 1, 0), (969, 10500, True, 1, 0), (891, 10673, True, 1, 0), (1127, 11020, True, 1, 0), (640, 11194, True, 1, 0)]
+    5.50/fr  down 0.27..3.43  img 2048x1229  largest draw 1423x80 dev px from rect 386x164  w3.webp
+    1.30/fr  down 0.41..2.97  img 128x128  largest draw 311x311 dev px from rect 128x128  canvas 128x128 <- (drawn in code)
+    0.16/fr  down 2.80..2.80  img 125x102  largest draw 45x36 dev px from rect 125x102  canvas 125x102 <- flowers-atlas.webp
+    0.14/fr  down 2.27..2.61  img 1024x1003  largest draw 70x63 dev px from rect 160x144  stage-art.webp
+    0.06/fr  down 1.05..2.65  img 64x64  largest draw 61x61 dev px from rect 64x64  canvas 64x64 <- (drawn in code)
+     site src/game/protoArt.ts:977 drawBranchArt 5.5 downMax 3.43 2048x1229
+     site src/game/envPlants.ts:70 glowDot 1.3 downMax 2.97 128x128
+     site src/game/paintedScenery.ts:102 drawGroundFlora 0.16 downMax 2.8 125x102
+     site src/game/stageArt.ts:96 blitAt 0.14 downMax 2.61 1024x1003
+     site src/game/scenery.ts:2571 renderWeather 0.06 downMax 2.65 64x64
