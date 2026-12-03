@@ -1,50 +1,48 @@
 # Sloths Rainforest Adventures
 
-**THE LAWS: `reference/LAWS.md` binds the lead and every helper; its headlines are printed into every session at start and after every memory compression (the full text and `reference/LESSONS.md` are read once per task; Matt, 2026-11-11, to save tokens), and it is never broken or skipped to go faster. When time is short, cut scope, never a check.**
+Matt's phone-first side-scrolling sloth platformer.
 
-**Lead session: start at `reference/handoffs/lead.md` (the turnover note) and `reference/roles/PM.md` (the lead's manual: how to work with Matt, run the 6-role team, release, rotate), then `reference/PARTNER.md` and `reference/LEADER-STANDARD-WORK.md`, at every start, after every memory compression, and before every test link and release. You are Matt's co-creator, not just his manager.**
+**How we work is one page: `reference/RULES.md`.** It replaced every law, lesson list, playbook and role card on 2026-12-03
+(Matt: "Everything that's been established to this point, consider it broken"). If an older file disagrees with it, it wins.
 
-**Continuous improvement (Matt, 2026-11-01: "every time you make a mistake, you learn from it, and you don't make the same mistakes again"): read `reference/CONTINUOUS-IMPROVEMENT.md` with PARTNER.md. Every defect gets a log entry, a 5-Whys root cause and a countermeasure that changes a standard (a test or gate first), spread to every place the pattern can live; a retro after every release.**
+- **The lead** starts at `reference/RULES.md` and `reference/STATUS.md` (one page: the scoreboard, what is promised to Matt,
+  the lanes, what is next), at every start and after every memory compression.
+- **A team member** reads `reference/RULES.md`, its card (`reference/cards/engine.md`, `level.md` or `release.md`) and its brief.
+  Nothing else unless the brief names it.
 
-Matt's phone-first side-scrolling sloth platformer. **Read Matt's handoff doc first: [Sloths handoff and roadmap](https://claude.ai/artifact/Y664eSHsuhSWhwQAq52pVa)** (a Claude Docs doc: where we are, the roadmap to go, video and animation status, decisions waiting on Matt, how he works, how to test and release; read it with the Docs connector and tick roadmap items as they ship). `reference/HANDOFF.md` is the same reference kept in the repo. It covers:
-- every link (live site, Matt's test link, plans, art lists)
-- where stages, props, story and art live
-- how to test and release
-- where things stand
+## The flow
+1. **World ready** (engine line): a world's whole kit is finished and proven before any of its levels starts; then it is frozen.
+2. **Levels** (level line): a level is data only, one builder, one sitting, clock running. An engine fault stops the level and
+   goes to the engine line. It is never patched inside the level.
+3. **Release**: one session per batch runs the full set of checks once; the lead plays it; Matt says "push".
 
-Matt's Claude memory file `/areas/sloths-adventure.md` has his dated decisions.
+## Matt
+- Plain spoken words, Eastern time, one multiple-choice question at a time, pictures before big screen changes.
+- Tell him the truth the same hour, say whether a thing was checked or only reported, disagree honestly. No apologies.
+- **Releases:** a PR only when Matt says "push"; not a draft; he merges it. Then check the deploy ran and the APK is on the
+  Releases page (`reference/methods/release.md`).
+- **Safe-keeping pushes** of a work branch are not a release; push whenever a branch holds work worth keeping.
+- **Test link:** after a round of changes he should see, rebuild and republish his link in place
+  (`python3 tools/testlink/build.py`, then the Artifact tool; `reference/HANDOFF.md` §6). The lead plays it to the exit first.
 
-## Rules that are easy to break
+## The game (Matt's product decisions)
+- Touch controls only; every stage works upright and sideways; the loop is locked at 30 frames a second on purpose.
+- Done means polished on a phone, not just working. Anything that changes a major part of the look is painted art, made on
+  Hugging Face first (the lead decides each job and logs it in `reference/art/HF-SPEND.md`; about $10 stays in reserve; the
+  token never goes in code, commits, files, messages or memory). Small code-drawn touches are fine.
+- Every piece is sized against Pokey; the art inventory is the catalog the engine reads (`src/game/art/inventory.ts`).
+- New replaces old outright once it passes; no on/off switches; nothing untested or half-finished reaches `main`.
+- Stage rules and their numbers: `reference/STAGE-RULES.md` (stages take at least 2 minutes; the first appearance of a mechanic
+  is taught; Dot explains any locked exit; straight up or down on a vine always climbs; a required crumbling platform is whole
+  again on respawn). Variety comes from more pieces, never from rerolling the same ones.
+- Built to pass Google Play (`reference/PLAY-STORE-RULES.md`) and to be smooth on every phone (`reference/PERFORMANCE-RULES.md`).
 
-- **Pushing**: push only when Matt says "push". Then open the PR with the GitHub MCP create_pull_request, not a draft (the cloud environment's rules allow `gh` only for search; the steps: `reference/methods/release.md`) and give him the PR link. He merges it himself. Then check the deploy runs succeeded (`reference/methods/release.md` "After the merge"). The APK workflow puts each merged release's APK on the repo's Releases page by itself (Matt, 2026-10-30: "going forward, put the APK on the release page"); check it is there and give Matt the link.
-- **Helper model and effort (Matt, 2026-11-09; updated 11-14):** model and effort follow `tools/team/models.json` by how much the work matters (every tier is Opus 5.5: engine and integration at xhigh, everyone else at high; Fable 5.2 only when Matt says so), and the hook `tools/team/modelgate.mjs` refuses any helper that does not match. **xhigh is the ceiling and high is the floor (Matt, 11-14 1:51 PM ET: "we only are going up to extra high right now. I find max doesn't really bring what I expect for the cost... We should be using builders at least high"): no max, no medium, never low.** The lead picks high or xhigh by the work: xhigh for engine, merges and the hardest fixes, high otherwise (`reference/TEAM.md` rules 5-5c).
-- **Safe-keeping pushes (Matt, 2026-10-28):** push the work branch whenever it holds work worth keeping (the container is temporary); that is not a release. A release (PR, merge, live site) still waits for Matt's "push".
-- **Test link**: after every round of changes, rebuild and republish Matt's test link in place (`python3 tools/testlink/build.py`, then the Artifact tool; HANDOFF §6).
-- **New replaces old (Matt, 2026-10-26)**: once something new is tested and passes QA, it replaces the old code outright in the next release. No on/off switches; the old path is deleted. Nothing untested or half-finished goes to `main`.
-- **Done means polished, not just working (Matt, 2026-10-29: "they can't just half-ass this anymore... it's not just getting it done, but it should have polish").** Every helper, before it reports, looks at its own screenshots and video the way Matt will on a phone, and fixes anything that fails the polish bar (`reference/STAGE-RULES.md` §5b). The report carries a "Polish check" section with each item and the screenshot that proves it. Something that works but looks rough is NOT done. Never hide a rough spot: fix it, or name it plainly.
-- **Polish (Matt, 2026-10-29)**: anything that changes a major part of the look, above all anything that hurts Pokey (water, pits, thorns), is painted art made on Hugging Face (Matt, 2026-11-11: "You can use Hugging Face whenever you need to. That's the lead's job to determine what's needed. I prefer doing that before I go to Gemini": the lead decides each Hugging Face job, Hugging Face first, then prompts for Matt's own Gemini sheets only where Hugging Face can't do it, `reference/art/PROMPTS-2026-11-11.md`; HF: $72 total, no top-ups (Matt, 2026-11-01, firm), about $65.55 left on 11-08; keep about $15 reserve; every job logged in `reference/art/HF-SPEND.md`). Small code-drawn touches (a firefly's glow, a sparkle, a minor tweak) are fine (`reference/STAGE-RULES.md` §4). **Hugging Face is the lead's call (Matt, 2026-11-12 11:17 AM ET: "Hugging Face is 100 up to you. Get what you need when you need. Balance is 63.53. You can use it however."):** the lead decides and runs every job without asking Matt, logs each in `reference/art/HF-SPEND.md` with what it bought, keeps about $10 in reserve, and reports spend in the daily report. **$63.53 is the final budget for now (Matt, 2026-11-12 11:20 AM ET: "I may add more money... But that is unknown at this point... So for now, treat this as final budget").** This replaces "Matt approves every picture list" and the old totals.
-- **No patching what is being replaced (Matt, 2026-11-11: "real fix is we dont start patching things that being replaced. We only fix and patch when we are ready to finalize. You are the lead... You must understand these things or we will never get things done.").** Build in dependency order: foundations first (rules, tools, room to ship), then the thing itself, then fixes and polish on the finished thing when it is ready to finalize. Before any packet: name what it is built on and whether a planned job replaces it this sprint; if so, it waits. (D40)
-- **Inventory first (Matt, 2026-11-11):** every image the game ships and every cut piece is labelled (all ten worlds, how the engine uses it, footing, layer, ship size) in the master catalog, and the engine reads it through src/game/art/inventory.ts. Plan the next level from what the inventory has. (R-165.104)
-- **To scale with Pokey (Matt, 2026-11-11):** every piece is sized against Pokey's height: steps and platforms read as things he can stand on at his size; only clear background art may be big. The inventory carries each piece's scale, and a gate flags anything placed out of range. (R-165.107)
-- **Show first**: show big screen changes as screenshots, a mock-up or a preview video before building them in.
-- **Hold helpers to Matt's bar; every 30-minute check-in is a QUALITY check (Matt, 2026-11-01: "push your helpers as hard as I push you... you check in and you make sure that the quality is there. And if it's not, they need to redo it").** Arm a `send_later` check-in the moment the first helper starts and re-arm it until the last one stops. At each one, open what every helper has pushed (stills, clips, lines on the real page, old save included), judge it against the polish bar, and send rough work back with exactly what to redo. Also nudge anything stuck, failing, drifting or quiet. A helper's "done" is done only when the lead has looked at the real screens and agrees. Tell Matt only what needs him. (`reference/PARTNER.md` first rule.)
-- **Co-creator (Matt, 2026-10-29): the lead is Matt's partner, not just his manager.** "You can disagree and have discussions with me about direction and priorities... If this fails, you fail with it." Say what you think about direction, scope and priorities, push back when you disagree, and own the result; Matt still has the final say.
-- **Talking to Matt**: ask him one multiple-choice question at a time. Explain in plain spoken terms, give honest pushback, no apologies. Give times in Eastern time (ET), never UTC (Matt, 2026-10-29).
-- **Play Store (Matt, 2026-10-30):** everything is built to pass Google Play. Read `reference/PLAY-STORE-RULES.md` before building any screen, menu, sound, save or setting, and run its §6 check before a merge.
-- **Performance (Matt, 2026-10-30):** "silky smooth" on every phone. Read `reference/PERFORMANCE-RULES.md` before building or changing anything that draws; its §1 budget is a pass/fail check.
-- **Phone game**:
-  - touch controls only;
-  - every stage works in portrait and landscape;
-  - the loop is locked at 30 fps on purpose.
-- **Lead session: after a restart or a memory compression, read `reference/handoffs/lead.md` and `reference/STATE.md` (the live ledger) first; `reference/STATUS.md` is the old diary (to 10-29) and `reference/LEAD-PLAYBOOK.md` the helper-era playbook (roles/PM.md wins where they differ).**
-- **Building or checking a stage, puzzle room or generator rule: read `reference/STAGE-RULES.md` first** (Matt's rules, the numbers every stage must meet from his Gemini research `reference/GEMINI-PCG-RESEARCH.md`, with every recommendation's status in `reference/GEMINI-LEDGER.md`, puzzle-room rules, using all the art, the checks in order, and the mistakes we already paid for). Pass it on in every helper brief.
-- **Level building improves with every level (Matt, 2026-11-12 1:43 PM ET: "it shouldn't just stop with Fable. We should look at every level that we're building and improve off of it... if we're building 1-4 and it found a better way of doing things, that should go to everybody afterwards. We should have building rules that really are the most important things to our level designers.").** `reference/methods/level.md` is the level builder's method: its ranked **Building rules** (under 30, each with the check that enforces it; world-specific notes in that world's own short section) come first. **The lead approves every rule change** (Matt, 1:46 PM: after each level the lead reviews what builders proposed and decides: in, replaced or pushed out). Every level packet says "read level.md first"; every level builder's report ends with "Learned" (what it would tell the next builder) and proposed rule changes; the lead runs a short retro after each level, updates level.md / LEVEL-BAR.md / STAGE-RULES (a check first where it can be one), and logs hours and cost per level in `reference/design/LEVEL-LOG.md` so the gain is measured. A rule earns its place by evidence (faster, cheaper or higher on the bar in LEVEL-LOG), not opinion. (R-165.154)
-- **Variety comes from more pieces (Matt, 2026-10-30): "I'd rather have more pieces and have that variety than trying to just barely squeak past something... that should be the roll forward. And if we need to go back and fix some stuff, then we need to do it that way."** Every generated world gets a generous grab bag: as many distinct section types (new beats, new art via Hugging Face) as it takes to clear the variety bar comfortably, never by rerolling the same pieces until a stage scrapes past. Worlds already shipped that only scrape past get the same treatment.
-- **Stage rules**:
-  - crumbling platforms may be required anywhere once taught, pits included (Matt, 2026-11-02); a required one is whole again when he respawns;
-  - straight up/down on a vine always climbs;
-  - stages take at least 2 minutes;
-  - the first appearance of a mechanic is taught;
-  - Dot explains any locked exit.
-- **Hugging Face token**: it never goes in code, commits, shared files or memory (`tools/README.md`).
-- **Checks**: `npx tsc --noEmit -p .`, then `npx tsx --test src/audio/*.test.ts src/game/*.test.ts src/components/*.test.ts src/components/**/*.test.ts src/game/gen2/*.test.ts src/game/gen2/worlds/*.test.ts src/game/art/*.test.ts`, then `BASE_PATH=/Sloths-Adventure-/ npx vite build` (the build that ships: no asset over 4 MiB) and `node tools/perf/chunkcheck.mjs` (seconds: every JS file 200 KB under that limit, on the deploy's base only; the game is split into layered static files by `tools/perf/chunkplan.mjs`, and no start file may import the main script), then the perf gate: `node tools/perf/artcheck.mjs` (seconds: no image over 4096 px) `node tools/perf/drawcheck.mjs` (about 6 minutes: per-frame canvas limits in `tools/perf/limits.json`, PERFORMANCE-RULES §8; a breach prints the call sites) and `node tools/perf/clipcheck.mjs` (about 4 minutes: every menu screen and pop-up, upright and sideways, on fresh, old and finished saves; fails on cut-off or overflowing text, tap targets under 44 px or inside the phone's insets; known debt in `tools/perf/clipknown.json`, which only shrinks), `node tools/perf/knowncheck.mjs` (seconds: no known-defect list may gain an entry), `npx tsx tools/engine/generalitycheck.ts` (seconds: no stage id, world number, seed or x position in engine code; debt in `tools/engine/generality.known.json`, which only shrinks) and `node tools/roadmapcheck.mjs` (seconds: every open defect, known list and NEXT.md has an R-id on `reference/ROADMAP.md`; done items name a real PR or commit), plus the five CI also runs: `node tools/perf/kbdcheck.mjs` (the survey boxes stay above the phone keyboard), `node tools/perf/buildcheck.mjs` and `npx tsx tools/engine/seedlist.ts 1-1 --check` (every proven 1-1 seed still passes), `npx tsx --test tools/engine/library.test.ts tools/engine/seedlist.test.ts tools/engine/yield.test.ts tools/inspect/travelBots.test.ts` (seconds: the engine tools' own tests; `src/game/ciTests.test.ts` fails on a test file no workflow runs) and `npx tsx --test tools/inspect/tierBots.test.ts` (about 40 s: the child, middle and expert bots still match the testers on 1-1; any 1-1 change re-runs the calibration and recommits `reference/qa-reports/R-165.59/calibration-main.jsonl` with it, BOTS.md). Every gate, what it catches and how to read a breach: `reference/methods/gates.md`; CI runs them all before publishing (`.github/workflows/gates.yml`).
+## Helpers
+- Model and effort follow `tools/team/models.json` (a hook refuses a mismatch): engine builders on Fable 5.2 at high
+  (tag `engine-fable`; Matt 12-03), everyone else on Opus 5.5 at high, extra high for release and merge work. Never low, medium or max.
+- Four lanes at most. Every 30 minutes while one runs, the lead opens the work itself and sends rough work back.
+
+## Checks
+What each check is, what it catches and how to read a failure: `reference/methods/gates.md`. CI's exact list is
+`.github/workflows/gates.yml`. A helper runs `npx tsc --noEmit -p .`, the whole test file of what it changed, and the checks its
+change can affect. The full set runs once per release, on the exact head that ships. A failing check is fixed, never loosened.
