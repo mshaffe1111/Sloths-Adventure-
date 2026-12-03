@@ -1,0 +1,3 @@
+# cmd: npx tsx tools/engine/teachFirstScan.ts --check --seeds 20
+# tree: 6a1d937ec9fe (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
+# start: 2:58:12 PM ET Thu 12-03
