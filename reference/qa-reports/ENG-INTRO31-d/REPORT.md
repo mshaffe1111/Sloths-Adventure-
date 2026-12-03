@@ -1,20 +1,41 @@
 # ENG-INTRO31-d: R-165.663, the risen trunk meets the lid rule (rise before the lay, capped by room)
 
-## EXACT NEXT STEP (stamped STAMP_HERE)
+## EXACT NEXT STEP (stamped 3:55 PM ET, Thu 12/3)
 BRANCHES: engine side t-eng-intro31-d. Code at f023b92cd = c's 526e440c9 + rulings (2)(3) in pipeline.ts only; later commits add only
 logs and this REPORT. Kit side t-kit-w3a-rise a1cace2f8 is unchanged (never onto t-kit-w3a).
-DONE this box: step 1 (the facts), step 2 (test first + the fix), D168 on the fix. Step 3's counts are below (§2).
-SENT TO THE LEAD, NO ANSWER YET: the facts and the fix shape, with two points for its ruling. (a) The cap counts ALL wood already there
-when the trunk rises, catch wood an earlier lay call laid included, because keepOut steers only wood laid after it. That caps more trunks
-than the pre-fix estimate and gives the smallest capped rise 48. (b) The keepOut box is hopRooms' BODY_HALF 21 px each side, exactly what
-towerLids reads, not the ROOF_SIDE 30 px the ruling's text names. Read ReadNotifications first; the lead's answer may change (a) or (b).
+DONE this box: step 1 (the facts, accepted by the lead), step 2 (L1 RED on 526e440c9 / GREEN on f023b92cd, accepted), D168 224/224,
+w3.test.ts 10/10 alone (accepted), step 3's counts (§2: clean 24/24 on BOTH settings, wood over a risen top 0).
+THE LEAD'S RULINGS (12-03, received this box; do not re-ask):
+ (b) The keepOut box is 21 px each side (hopRooms' own BODY_HALF, the box towerLids reads). That is what f023b92cd does: keep it.
+ (a) YES, dependency order. Which trunks rise is part of the shape, so decide it before ANY lay call: a keepOut over every trunk that
+     WILL rise goes in before the first lay call, in pipeline.ts only, in lines ABOVE the towerCatches call. Do NOT touch the call itself:
+     ENG-EASY31-d may change its argument list (rule 4d scoped to Easy).
+     Accepted only if 3-1 stays clean 24/24 on BOTH settings, w3.test.ts stays 10/10 alone, and the FULL-rise count rises (now Normal
+     61 full / 41 capped / 19 flush; Easy 65 / 95 / 25). If clean rolls drop, or any new refusal appears, the numbers go to the lead
+     before the change is kept.
+FOUND AT THE LINE, NOT YET SENT IN FULL: the 3-1 draft is a PLAIN down tower (tower.flow 'down', no legs; seed 2 Normal read at the
+line), so its lay runs ONCE, at the final layCatches(floorY) (pipeline.ts ~3367). The one at ~2863 is endLeg's, for legs only. The rise
+at layCatches' first line therefore ALREADY runs before any lay wood on 3-1. So the 41/95 capped trunks are NOT capped by an earlier lay
+call's wood. They come from either (i) section wood present before the lay, possibly pieces the lay later merges away (towerCatches'
+c.into: "any other is taken out of the stage"), or (ii) the AFTER-lay riseRoomed (~3396) rising a trunk whose floor only spans it once
+the lay has grown a piece (c.into grows the first piece to the catch) or laid one, capped then by the lay's own wood.
 The next box, in order:
-1. Finish step 3, SHOW FIRST. The still pair of the smallest capped rise, upright + sideways, settled by physics, dump numbers beside each
-   (feet y, grounded, the trunk's top y, the floor y; CI #127). The 3-1 draft lives on the KIT MERGE: scratch-merge t-kit-w3a-rise
-   a1cace2f8 + f023b92cd (never pushed) and build the dev page (BASE_PATH=/Sloths-Adventure-/ npx vite build --mode development, as
-   ENG-INTRO31-a). Find the smallest capped rise ON THE LISTED LAYOUTS the page plays: riseCounts31.ts reads raw seeds 1-24, which are not
-   the listed rolls. Shoot it with ENG-INTRO31-a/shots31.mjs, adding a 'capped' spot that stands Pokey on the capped trunk's floor and
-   lets him settle. Push the stills; message the lead with them and the counts; wait for its answer.
+0. Read ReadNotifications. Send the lead the finding above and SPLIT the capped and flush trunks BY DATA before any code change: which
+   call rose each one (before-lay vs after-lay), and what capped it (section piece / a piece the lay later removed / the lay's own wood).
+   Add a per-call counter to a SCRATCH copy of riseRoomed, as lidFacts31 did, never in the branch. Then build ruling (a) to fit the cause:
+   for (ii), a keepOut over each trunk that WILL rise once the lay grows its floor, decided before the lay. Every line goes above the
+   towerCatches call, which stays untouched. Then re-run the acceptance set: riseCounts31 both settings (clean 24/24 each, full count
+   up), w3.test.ts alone 10/10, L1 GREEN, D168 224 before the push.
+1. SHOW FIRST, the still pair of the smallest capped rise that REMAINS after (a), upright + sideways, settled by physics, dump numbers
+   beside each (feet y, grounded, the trunk's top y, the floor y; CI #127). The lead: "A 48 px rise must read as a tree going on down at
+   a phone's size, or I raise the floor." The 3-1 draft lives on the KIT MERGE: scratch-merge t-kit-w3a-rise a1cace2f8 + the fix (never
+   pushed), then `BASE_PATH=/Sloths-Adventure-/ npx vite build --mode development --outDir <scratch>`. That build passed this box (EXIT 0)
+   on a1cace2f8 + f023b92cd. Shooter: reference/qa-reports/ENG-INTRO31-d/shotsCapped.mjs <dist> <listIndex> <normal|easy> <up|side>
+   <capped|full> <out.jpg>. It sets Pokey ONCE beside the trunk a hair over its floor, lets physics run 3 s with no pin, and dumps the
+   numbers. THIS BOX'S FIRST LOAD DID NOT START inside 120 s and the 300 s retry did not finish before the line: a fresh load of 3-1 on
+   the kit merge builds the draft in the browser (c: a probe of one layout took 4 min). Keep the retry (the lead's ask). Run the shooter
+   ALONE, with no lock or test beside it, one phone at a time, and give it 600 s. Exit 2 means no capped trunk on that listed roll: try
+   the next index.
 2. Bars (ruling 5), each in a CLEAN worktree at f023b92cd, two heavy runs at most:
    - w3.test.ts alone: 10/10. Base ENG-INTRO31-a/base-1451a3bfa/w3.test.txt. The run started this box is in §2: read its log line.
    - 3-1 refusals by cause per setting against the base. Only layout 26 seed 73 Easy is known; anything new goes to the lead.
@@ -61,10 +82,16 @@ The batch function table (b's and c's rows stand, plus mine):
 | L1 towerRiseRoom.test.ts | 526e440c9 | pass 0, fail 1 ("113 roofs over a risen top"), EXIT 1: RED by behaviour | red/L1-towerRiseRoom-526e440c9.txt |
 | L1 towerRiseRoom.test.ts | f023b92cd | pass 1, fail 0, EXIT 0: GREEN | green/L1-towerRiseRoom-f023b92cd.txt |
 | D168 text-readers (c's d168.sh) | f023b92cd | tests 224, pass 224, fail 0, EXIT 0 (expected 224: LAND-1202-a/logs/p03-d168-text-readers.txt on origin/t-batch-1202) | logs/d168-f023b92cd.txt |
-COUNTS_ROWS
+| w3.test.ts | f023b92cd | tests 10, pass 10, fail 0, EXIT 0 (base 10/10: ENG-INTRO31-a/base-1451a3bfa/w3.test.txt; b's bfda46e69 7/10) | green/w3.test-f023b92cd.txt |
+| riseCounts31 (step 3), 3-1 draft raw seeds 1-24 | f023b92cd | Normal: clean 24/24 (526e440c9: 2/24); full 61, capped 41, flush 19; smallest capped 48 (seed 2, vine 4, x 367, floor y 2255); wood over a risen top 0; introduce on 24/24. Easy: clean 24/24 (526e440c9: 0/24); full 65, capped 95, flush 25; smallest capped 48 (seed 2, vine 4, x 271, floor y 2255); wood over a risen top 0; introduce on 23/24 (seed 21: risen 101/101/101/71, no full rise, so no introduce). EXIT 0 | logs/riseCounts31-f023b92cd.txt |
+| lockall --layouts 16 | f023b92cd (clean worktree) | RUNNING at the line (past 3-x when last read) | $S/lockall-f023b92cd.txt in this container; the next box re-runs it if no EXIT line was committed |
 
 ## 3. Stages that move
-LOCK_LINE
+- Not yet known: the lock on f023b92cd was running at the line. Reasoning to be PROVEN, never assumed: the cap and the before-lay rise
+  only act on a stage with a way-down trunk, and on c's 526e440c9 no lock stage rises one (0 of 3264 moved). The 3-1 DRAFT (not in the
+  lock) moves on every roll: catch boughs move out of the risen tops' rooms, and trunks rise 48-110 px or stay flush.
+- Easy seed 21 marks NO introduce: all of its risen trunks are capped (101, 101, 101, 71). Sent to the lead: does a stage with no
+  full-rise trunk need its own climb-down lesson, or another full trunk?
 
 ## Polish check
 - No stills this box: the SHOW FIRST pair of the smallest capped rise and the AFTER stills are steps 1 and 4 of the EXACT NEXT STEP.
