@@ -12,10 +12,7 @@
    `SP=/tmp/claude-0/-home-user-Sloths-Adventure-/1dc895d3-796b-503c-a562-66fde031c8d1/scratchpad`, logs under $SP/logs, each ends
    'EXIT n' when done; no EXIT line = still running or cut: NOT a result):
    - DONE: tower.ts's readers, 21/21 files, 190/190 (Counts below).
-   - `lock-fix-ffa58eda4.{txt,json}`: `npx tsx tools/engine/lockall.ts --layouts 16` on the fix; diff with c's base lock:
-     `python3 -I reference/qa-reports/ENG-EASY31-c/tools/lockdiff.py reference/qa-reports/ENG-EASY31-c/logs/lock-base-1451a3bfa.json
-     $SP/logs/lock-fix-ffa58eda4.json`. Expected 0 stages moved (c: 1451a3bfa vs e00d65c23 moved 0 of 3264; the fix only takes 4d away
-     from Normal).
+   - DONE: the lock, 0 of 3264 builds' stages moved (Counts below).
    - `movers-3-1-kit-708789804.txt` (kit base) and `movers-3-1-kitmine-050a645ff.txt` (kit + this fix, scratch merge 050a645ff, never
      pushed): c's movers.mts, 3-1 seeds 1-200, Normal + Easy replay. Diff: `python3 -I reference/qa-reports/ENG-EASY31-c/tools/moverdiff.py
      <kit> <kitmine>`. Every NORMAL REROLLED / NORMAL RELAID seed is a Normal mover to class (step 3 below).
@@ -83,7 +80,11 @@
 - tower.ts's readers each alone on ffa58eda4 (logs/readers-fix-ffa58eda4.txt, EXIT 0): 21 of 21 files rc=0, 190 tests, 190 pass, 0 fail.
   Every one of c's 20 at c's counts (base reference/qa-reports/ENG-EASY31-c/logs/readers-fix-e00d65c23.txt on t-eng-easy31-c: 20/20,
   187/187; diff of the per-file lines: only towerWallNormal.test.ts added, 3/3).
-- the lock, the 3-1 movers and Easy by cause: RUNNING (EXACT NEXT STEP 1).
+- **The lock, base 1451a3bfa vs fix ffa58eda4** (logs/lockdiff-1451a3bfa-vs-ffa58eda4.txt, EXIT 0): `builds compared 3264; stages moved 0:
+  none`. Base file: reference/qa-reports/ENG-EASY31-c/logs/lock-base-1451a3bfa.json (c's); fix: logs/lock-fix-ffa58eda4.{txt,json}
+  ('lock: wrote 3264 builds of 102 stages', EXIT 0). No shipped stage moves: no seedlist --check or castBots owed (D170). Named: as c's,
+  this is the engine line's lock; 3-1's moves live on the kit (the movers run).
+- the 3-1 movers and Easy by cause: RUNNING (EXACT NEXT STEP 1).
 - NOT RUN, named: pipeline.ts's readers each alone (156 test files import it directly: the whole suite; this box changed one argument
   there). The lock (every stage, 16 layouts) is this box's proof that the argument moves no stage it does not mean to; the CI shards run
   the suite at the batch. No realPlay proof: the defect is which lay rules each setting runs, not what the engine lets him do (no move,
