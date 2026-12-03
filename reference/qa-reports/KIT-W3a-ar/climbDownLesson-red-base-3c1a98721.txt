@@ -1,0 +1,8 @@
+not ok 1 - 3-1 layout 0: standing at the first trunk-down's top, the lesson asked is the climb down, never the grab
+  error: "the grab is never asked at a trunk-down's top (asked: climb)"
+not ok 2 - 3-1 layout 3: standing at the first trunk-down's top, the lesson asked is the climb down, never the grab
+  error: "the grab is never asked at a trunk-down's top (asked: climb)"
+# tests 2
+# pass 0
+# fail 2
+EXIT 1

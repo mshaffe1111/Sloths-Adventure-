@@ -93,6 +93,11 @@ export interface GuideLine {
    *  plain information line already up its minimum time, as a first-time lesson does (1-3's trap tip waited behind the flag's card
    *  until he had passed the first trap) */
   stageTeach?: true;
+  /** the way on from where he stands (lessons.ts WAY_ON_LESSONS: the climb down at a way-down trunk's top, the only move that takes him
+   *  on from there): it may come in over the stage's own teach line once that line has been up its whole reading time, and the cut card
+   *  counts as heard (R-165.664, the lead's ruling A: 3-1's start tip 'Stand still...' held the climb down about 13 s on the phone).
+   *  Every other lesson still never cuts in over a teach line (DOT-6, R-165.175) */
+  wayOn?: true;
   /** starts even while he is in danger (blinking after a set-back, in the air): 1-1's help ladder line, about the move he keeps missing,
    *  said while he is set back again and again (INT-1-1, the Critic's find: at a set-back every 2 s it never started) */
   anyway?: boolean;
@@ -387,8 +392,10 @@ export class GuideQueue {
     const cur = this.cur;
     // (on the phone a plain lesson waits until the card up has been read; a hazard about to hit or the stage's own teach line comes in at
     // the minimum time as before, and the card it cut comes back to be read in full: push's `heard`)
-    const floor = line.soon || line.stageTeach || !cur ? GUIDE.minShowMs : this.readFloor(cur);
-    return this.calm && line.kind === 'teach' && !!cur && now >= CALM.startMs && now - cur.startedAt >= floor && (cur.line.kind === 'story' || ((line.source === 'lesson' || !!line.stageTeach) && cur.line.kind === 'info'));
+    // (the way on from where he stands may come in over the stage's own teach line, never sooner than that line's whole reading time)
+    const overTeach = !!line.wayOn && line.source === 'lesson' && !!cur && cur.line.kind === 'teach' && !!cur.line.stageTeach && !GuideQueue.lessonish(cur.line);
+    const floor = overTeach && cur ? this.readFloor(cur) : line.soon || line.stageTeach || !cur ? GUIDE.minShowMs : this.readFloor(cur);
+    return this.calm && line.kind === 'teach' && !!cur && now >= CALM.startMs && now - cur.startedAt >= floor && (overTeach || cur.line.kind === 'story' || ((line.source === 'lesson' || !!line.stageTeach) && cur.line.kind === 'info'));
   }
   /** how long a line must have been up before another may cut in over it and it counts as heard: its minimum time, or on the phone
    *  (readDone) its whole reading time: a newer line never cuts one short mid-read (R-165.175; 1-2: the petals card cut at 1.5 s) */

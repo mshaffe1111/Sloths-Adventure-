@@ -77,6 +77,21 @@ test('a trunk whose top is the floor he stands on gets the climb-down lesson, on
   assert.equal(lessonDotLine('climb', 'screen')!.waitMs, 9000);
 });
 
+test("at a way-down trunk's top the lesson is the climb DOWN, never the grab: its thing, a trunk to flick up into, is not there (R-165.664)", () => {
+  // (3-1 seed 4 Easy sideways, the lead 12-02: at the first trunk-down Dot held 'Flick up into the trunk to grab it.' and the climb-down
+  // line came 11 s later; pickLesson asked for the grab first at a trunk whose top is the floor he stands on)
+  const floor = { x: 700, y: 500, width: 700, type: 'solid' };
+  const trunk = { x: 1120, topY: 500, bottomY: 850, vineType: 'tree_climb' };
+  // (a fresh save, nothing had: the climb down, not the grab)
+  assert.equal(pickLesson(scene({ vines: [trunk], platforms: [floor] }), none), 'climbdown');
+  assert.equal(pickLesson(scene({ vines: [{ ...trunk, x: 1430 }], platforms: [floor], px: 1380, view: { x0: 1000, x1: 1700, y0: 100, y1: 700 } }), none), 'climbdown');
+  // (once the climb down is had, the grab is not asked at that top either)
+  assert.equal(pickLesson(scene({ vines: [trunk], platforms: [floor] }), new Set<LessonId>(['climbdown'])), null);
+  // (still: a trunk he climbs UP from the floor gets the grab; and a way-down trunk he stands BESIDE at its foot, under its top)
+  assert.equal(pickLesson(scene({ vines: [{ ...trunk, topY: 200 }], platforms: [floor] }), none), 'climb');
+  assert.equal(pickLesson(scene({ vines: [trunk], platforms: [floor, { x: 700, y: 840, width: 700, type: 'solid' }], py: 840, view: { x0: 700, x1: 1400, y0: 400, y1: 1000 } }), none), 'climb');
+});
+
 test('a gap in the ground ahead gets its lesson, but a step or a join does not', () => {
   const ground = (x: number, w: number) => ({ x, y: 520, width: w, type: 'solid' });
   assert.equal(pickLesson(scene({ platforms: [ground(600, 600), ground(1340, 400)] }), none), 'gap');

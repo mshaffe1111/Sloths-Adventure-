@@ -404,6 +404,9 @@ export const NEAR = { foe: 400, thing: 340, climb: 170, dy: 230 } as const;
 export const SWING_SPAN = { grabX: 60, below: 30 } as const;
 
 /** lessons about something that cannot hurt him: the breather after one of them does not hold back a lesson about a danger ahead */
+/** the lessons that are the way on from where he stands: pickLesson asks the climb down only at a way-down trunk's top (atWayDownTop),
+ *  where it is the one move that takes him on (dotGuide.ts GuideLine.wayOn, R-165.664) */
+export const WAY_ON_LESSONS: ReadonlySet<LessonId> = new Set<LessonId>(['climbdown']);
 export const HARMLESS_LESSONS: ReadonlySet<LessonId> = new Set<LessonId>(['fruit', 'heart', 'idol', 'power', 'checkpoint', 'shrine', 'cage']);
 
 /** the lesson to show now, if something new is close ahead; the foe lesson first, then the rest by how soon they matter */
@@ -435,10 +438,13 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
       if (ps[i + 1].x - edge > 60 && edge >= s.px && edge - s.px <= NEAR.thing && onScreen(edge, s.py)) return 'gap';
     }
   }
-  if (want('climb') && s.vines.some((v) => v.vineType === 'tree_climb' && Math.abs(v.x - s.px) <= NEAR.climb && s.py >= v.topY - 40 && s.py <= v.bottomY + 90 && onScreen(v.x, s.py))) return 'climb';
   // (a trunk whose top is a floor, on the floor he stands on: the way on can be down it, and a top flush with the floor reads as a stump;
   // the climb down, said once at the first one. R-165.662: 3-1's tower turns at its walls by trunks, 2 to 8 of them a roll)
-  if (want('climbdown') && s.vines.some((v) => Math.abs(v.x - s.px) <= NEAR.climb && s.py >= v.topY - 12 && s.py <= v.topY + 14 && onScreen(v.x, v.topY) && wayDownTrunk(v, s.platforms))) return 'climbdown';
+  const atWayDownTop = (v: LessonScene['vines'][number]) => s.py >= v.topY - 12 && s.py <= v.topY + 14 && wayDownTrunk(v, s.platforms);
+  // (at such a top the way on is down: the climb down first, and the grab is never asked of that trunk, there is no trunk to flick up
+  // into, he stands on it. 3-1 seed 4 Easy sideways: 'Flick up into the trunk to grab it.' held the bubble at the first trunk-down)
+  if (want('climbdown') && s.vines.some((v) => Math.abs(v.x - s.px) <= NEAR.climb && atWayDownTop(v) && onScreen(v.x, v.topY))) return 'climbdown';
+  if (want('climb') && s.vines.some((v) => v.vineType === 'tree_climb' && Math.abs(v.x - s.px) <= NEAR.climb && s.py >= v.topY - 40 && s.py <= v.bottomY + 90 && onScreen(v.x, s.py) && !atWayDownTop(v))) return 'climb';
   // a rope: one of its ends (where its post stands, on a ledge) close by, at about his height
   if (want('rope') && (s.ropes ?? []).some((r) => near(r.x0, r.g0, NEAR.climb + 60) || near(r.x1, r.g1, NEAR.climb + 60))) return 'rope';
   for (const p of s.platforms) {
@@ -548,6 +554,8 @@ function lessonStep(lesson: LessonId, ids: string[], i: number, mode: InputMode)
     source: 'lesson',
     // (a first-time hazard about to hit does not wait out the Tips gap: dotGuide.ts TIPS_GAP_MS)
     ...(HARMLESS_LESSONS.has(lesson) ? {} : { soon: true }),
+    // (the way on from where he stands: pickLesson asks it only there, dotGuide.ts GuideLine.wayOn)
+    ...(i === 0 && WAY_ON_LESSONS.has(lesson) ? { wayOn: true as const } : {}),
     waitMs: d.waitMs ?? 9000,
     next: mode === 'screen' && i + 1 < ids.length ? lessonStep(lesson, ids, i + 1, mode) : undefined,
   };
