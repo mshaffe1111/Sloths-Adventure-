@@ -29,6 +29,13 @@ RUNNING MEMBERS (they message '@parent' = the OUTGOING session; the new lead sen
         of its named Normal movers). REL-0106 proposes re-planting test 2 on another no-way seed at the same assertion. Rule it against
         D151 (never re-pin a test by a roll number): the outgoing lead's view is that a plant found by property (a roll with no way out,
         searched, not hard-coded) is allowed; a fixed seed number is not.
+    5:39 PM ET REL-0106: a SECOND red blocks 0.10.6, needs the new lead's ruling: src/game/artUse.test.ts:20 'unused art: W3
+        src/game/w3PropsData.ts#grottoMouth' (same on 2735205b4 and t-kit-w3a 498acd501; the deploy runs it). Root: KIT-W3a-al bc132b13a
+        deleted the hand-built 3-1 and with it the only draw of the grotto mouth; its commit ran a targeted test set, not artUse (D157's
+        shape). allow.json is ruled out (law 22; knowncheck fails an added entry). Its options: (A, recommended) dress the grotto mouth at
+        the listed 3-1's start (w3Arrive31), stills first, lock moves 3-1 only, drawcheck/paintcheck; (B) draw it elsewhere in World 3.
+        Either is a look change Matt has not seen. Property-based test 2 is ready on rel-0106-replant-prop 324a9a7fe (no seed number).
+        Logs t-rel-0106-notes 954eae2a0. The 10 PM PR depends on this ruling coming fast.
   READY-32 session_01FhBbYMrCyMbdduA8uvceYK (high): REDIRECTED by message to the REAL 3-2 row (t-kit-w3b-row32 33ccd1045, as t-build-32),
     not the placeholder draft; checkpoint ~6:45 PM ET (re-apply, tsc, tests), finish ~8 PM ET. The lead re-dates 3-2 at 10 PM and tells Matt.
     5:38 PM ET READY-32 asked for a ruling, NOT ANSWERED by the outgoing lead (it proceeds on silence after 20 min, its branch only):
