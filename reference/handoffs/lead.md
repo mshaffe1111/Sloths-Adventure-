@@ -1,4 +1,5 @@
-LEAD SESSION (blockers route here): session_01FhBbYMA2VnzJXGxeHFhKxi (from 11-27 2:39 PM ET; the NEW lead writes its id here and moves this one to line 2 as the backup)
+LEAD SESSION (blockers route here): session_01FhBbYNaMzqjyr4Y3Ldjhke (from 12-03 5:45 PM ET; Matt replaced the lead; the NEW lead writes its id here and moves this one to line 2 as the backup)
+Backup lead: session_01FhBbYMA2VnzJXGxeHFhKxi (lead 11-27 2:39 PM ET to 12-03 5:27 PM ET; questions of fact only; each message is a paid turn at about 260k context)
 Backup lead: session_01FhBbYN2CVHnFXg7XzqKXpM (lead 11-14 6:03 PM ET to 11-27 2:39 PM ET; questions of fact only)
 # Turnover note: the lead (PM). Last handover: 2026-11-12 late evening by session_01FhBbYP63h7cCX8DyW69stq (rotation; Matt)
 
@@ -8,6 +9,22 @@ reference/TEAM.md "Cost rules", LESSONS.md D45. The lead never touches code (Mat
 
 READ FIRST: reference/notes/lead-retro-2026-11-27.md (your mission: 2-hour levels; trust no helper; the last lead's failures and the
 higher bar you start from). This block is the status only.
+## TAKEOVER (12-03 6:05 PM ET by `date`; the lead session_01FhBbYNaMzqjyr4Y3Ldjhke; this block wins over everything below)
+MATT 5:45 PM ET: the last lead got nothing done; the goal is 2-HOUR LEVELS; engine builders (Fable) work AHEAD and finish every piece a
+world needs; level builders come behind and only build levels; an engine-wide fault is fixed in the engine once, never on one level.
+THE NUMBERS (LEVEL-LOG, MEASURE-1127): 2-6 37 helper-h / $399 (the lay 8.7 h); 2-7 31 h / $393 (the lay 0.6 h); 2-8 22 h / $237;
+3-1 26 h / $259 before its build began. The lay is 1-3 h; the rest is engine made for that one level, merging, and reds.
+RULED 5:55-6:05 PM ET (all three members told to report HERE):
+  REL-0106: What's New 'Into the Grotto' 5 lines APPROVED; finishProbe test 2 = the property-based plant rel-0106-replant-prop 324a9a7fe
+    APPROVED (no seed number); artUse red = option A, the grotto mouth as DRESSING ONLY at 3-1's start, lock must stay IDENTICAL, two
+    stills to the lead by 6:45 PM ET before it enters the candidate; not clean by 7:15 PM -> the lead decides if 3-1 slips. Green by 9:30 PM.
+  READY-32: carry the four t-kit-w3b commits onto t-build-32: YES. Owes at ~6:45 PM a plain list of every engine piece 3-2 needs that
+    is not landed on t-eng-w3. No engine-wide fix on t-build-32.
+  PERCH-e: stills opened by the lead: vine + smudge + bottom edge ACCEPTED; SENT BACK for the hard-edged rectangle on the stump top
+    behind Pokey (1-4 and 5-8, all three panels, older than its change): name what draws it, fix at root, before/after pair. Merge HELD.
+    The stump fix does not ride 0.10.6.
+CHECK-IN: trig_01GJNHNbmr4i7FWB3FFRWh9q (6:19 PM ET, one-shot; re-arm while a lane runs).
+
 ## LEAD TURNOVER (12-03 5:27 PM ET by `date`; Matt 5:26 PM: "You are being replaced". The outgoing lead session_01FhBbYMA2VnzJXGxeHFhKxi; this block wins over everything below)
 DONE AT HANDOVER: 3-1 is on Matt's test link (EnK5, version 277, the game 61cb9e1fb on t-kit-w3a-at 498acd501; `build.py --published` run).
   The outgoing lead played seed 4 to the exit, Normal + Easy, upright + sideways, page errors 0 (stills in the lead's scratch only).
