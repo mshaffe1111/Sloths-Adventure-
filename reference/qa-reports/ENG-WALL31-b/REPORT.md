@@ -37,7 +37,8 @@ Next, in order (the runs below already started finish in this container and land
 - Geometry diff merge vs merge + mend, 100 layouts x both (probe/geodiff.mts): **1-4: 200 rolls, 0 differ, EXIT 0**
   (logs/geodiff-1-4-100x2-MERGE-vs-MINE.txt); **2-6: 200 rolls, 0 differ, EXIT 0** (logs/geodiff-2-6-100x2-MERGE-vs-MINE.txt): the
   shipped towers do not move.
-- **3-1: still running at the line; by layout 37 already 8 rolls differ** (L2 Easy, L5 Normal, L8 Normal, L11 Normal, L17 Normal,
+- **3-1 FINAL (15:10 ET): 200 rolls, 30 differ, EXIT 0** (logs/geodiff-3-1-100x2-MERGE-vs-MINE.txt): the 8 of the 7 layouts plus 22
+  margin-only rolls. Earlier at the line: by layout 37, 8 rolls differed (L2 Easy, L5 Normal, L8 Normal, L11 Normal, L17 Normal,
   L28 Easy, L36 Easy, L37 Easy), only L11 one of the 7. The others are ends in the MARGIN (band edge to band edge + 9.5 px), trimmed
   1-7 px (e.g. L36 Easy 1003 -> 1007 and 277 -> 278, L37 Easy 1005 -> 1012). The final count is the log's last line
   (logs/geodiff-3-1-100x2-MERGE-vs-MINE.txt, '200 rolls, <m> differ', EXIT). Refusals: none new (the band scan's 1 is a's layout 26).
