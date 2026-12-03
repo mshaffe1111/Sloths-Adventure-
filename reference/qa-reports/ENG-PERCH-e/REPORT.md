@@ -1,23 +1,22 @@
 # ENG-PERCH-e: R-165.687 onto Matt's link: W1's ghost vine, the merge guard, the proofs (picked up from ENG-PERCH-d)
 
-## EXACT NEXT STEP (stamped Thu Dec  3 17:13:51 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch-e, code head 3bd5094be)
-0. READ THE LEAD'S ANSWER on W1/W5 first (my message after bfba66bff: (1) take cba0e0656's read as is, (2) the lead's read (b) as written,
-   or (3) back to 5bf012428 for tonight). It decides the final head. My recommendation: (1).
-   - (1): the final head is 3bd5094be's code (t-eng-perch-e f8e9a5d18 + logs); go to step 1.
-   - (2): in the climb loop (protoArt.ts ~2296-2330: the 'trunk' blits), the trunk pieces under a FRONT perch stop where the perch
-     body's alpha passes 0.5. That needs the perch's geometry before the climb draws (drawPerchArt runs later, :2391). Plant first:
-     perchVine.test.ts would need loosening for (2) (the vine shows at 50-100% under the half-faded body), so the lead must restate the
-     rule before any test is touched (law 22: never loosen a test to fit a fix).
-   - (3): revert cba0e0656's protoArt.ts hunk only (keep perchVine.test.ts OUT of tonight's branch, since it is RED there) and keep 3bd5094be's guard.
-1. READ the proofs started at 5:12 PM on f8e9a5d18 (code = 3bd5094be) in this container (D59: UNRUN until each EXIT line):
-   - logs/readers-f8e9a5d18.txt (each reader alone: d's 34 + perchVine + catalogMerge, tools/readers-list-e.txt) vs
-     reference/qa-reports/ENG-PERCH-b/logs/readers-base-1451a3bfa.txt row by row; then logs/unit-full-f8e9a5d18.txt (the full suite once).
-   - logs/lock-run-f8e9a5d18.txt (`--check` vs ENG-PERCH-d/logs/lock-1451a3bfa.txt, `--out` logs/lock-f8e9a5d18.txt): 0 moves
+## EXACT NEXT STEP (stamped Thu Dec  3 17:24:43 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch-e, code head 82fd17510)
+0. THE LEAD'S RULING (its message after f8e9a5d18; it stands): TAKE read (1), with two rough spots fixed in this job: (a) W5's hard flat
+   stump bottom gets a short soft edge into the trunk; (b) W1's purple-pink smudge named and removed. BOTH DONE in 82fd17510 (below, "The
+   lead's two rough spots"); pairs sent to the lead (1fe7ab638). FINISH TIME (the lead): the proofs done and t-kit-w3a-perch pushed by
+   8:30 PM ET; over that, send what passed and stop. The 9,364-vs-9,573 merge hazard is the lead's (filed); do not touch it.
+1. READ the proofs started at 5:24 PM on 1fe7ab638 (code 82fd17510) in this container (D59: UNRUN until each EXIT line):
+   - logs/readers-1fe7ab638.txt (each reader alone: d's 34 + perchVine + catalogMerge, tools/readers-list-e.txt) vs
+     reference/qa-reports/ENG-PERCH-b/logs/readers-base-1451a3bfa.txt row by row (perchVine and catalogMerge are new: no base row;
+     their counts are in the RED/GREEN lines below); then logs/unit-full-1fe7ab638.txt (the full suite once).
+   - logs/lock-run-1fe7ab638.txt (`--check` vs ENG-PERCH-d/logs/lock-1451a3bfa.txt, `--out` logs/lock-1fe7ab638.txt): 0 moves
      expected (draw and tool only). A move on any stage STOPS you and goes to the lead.
-   - logs/seedlist-1-4-f8e9a5d18.txt (PASS expected), logs/drawcheck-f8e9a5d18.txt (EXIT 0 expected: one mask canvas a front bake,
-     baked once; no per-frame draw added), logs/paintcheck-f8e9a5d18.txt (EXIT 0 expected).
-   If the container is gone, re-run each from tools/readers-e.sh, tools/lock-e.sh, tools/paint-e.sh (paths inside them are this
-   container's scratchpad: point them at your own clean worktree).
+   - logs/seedlist-1-4-1fe7ab638.txt (PASS expected), logs/drawcheck-1fe7ab638.txt (EXIT 0 expected: one mask canvas a front bake,
+     baked once; no per-frame draw added), logs/paintcheck-1fe7ab638.txt (EXIT 0 expected).
+   Re-run: tools/readers-e.sh <commit> <clean worktree> <logdir> tools/readers-list-e.txt; tools/lock-e.sh <commit> <worktree> <logdir>;
+   tools/paint-e.sh <commit> <worktree> <logdir>. The runs started at 5:12 PM on f8e9a5d18 were STOPPED by me (superseded by the
+   ruling's code change): logs/*-f8e9a5d18-STOPPED.txt and readers-f8e9a5d18-PARTIAL-stopped.txt are UNRUN, not passes.
+   timecheck and roadmapcheck could not run in this container (a shallow clone; they need fetch-depth 0, as CI checks out): UNRUN here.
 2. One World 5 stage BEFORE/AFTER is done (5-8 L1 p5, below). W8's front row is in no stage on this base (the perch scan,
    ENG-PERCH-a/logs/perchscan-1451a3bfa-part*.txt, has no 8-x row: W8's stages use the fungus and roost brackets), so W8 is held by
    perchVine.test.ts only.
@@ -73,6 +72,35 @@
   read), stills/pair-1-4-{up,side}-5bf012428-vs-cba0e0656.png, stills/crop-5-8-up-5bf012428-vs-cba0e0656.png,
   stills/pair-5-8-side-5bf012428-vs-cba0e0656.png.
 
+### The lead's two rough spots on read (1) (code 82fd17510; the lead's ruling after f8e9a5d18)
+- **(b) The smudge, named: my own mask in cba0e0656.** It cut the front body by the climb trunk PICTURE's alpha; W1's trunk picture has
+  its vine loop sticking out past its bark at the lower left, so inside the loop's outline the stump went solid while the margin beside
+  it stayed faded (G), and the frame's own purple-pink shade on the stump's left showed in a loop shape (where the BEFORE's ghost loop
+  ran; stills/zoom-1-4-up-bottom.png, middle). Removed: the front body is whole across the trunk's drawn BOX (its pieces' 84-wide width,
+  tx +- tw/2) under the walk line, not its picture.
+- **(a) The soft edge:** over that box the mask is the frame's own alpha, laid back in PERCH_FRONT_STEPS = 15 steps (`lighter`, each at
+  1/15: 255/15 = 17 exactly, so the steps sum to whole with no 8-bit shortfall) raised by up to PERCH_FRONT_EDGE = 8 world px, so the
+  stump's real painted bottom eases into the post over 8 px and follows its sawn shape; the gradient is filled only outside the box
+  (above the walk line, left and right of it). Nothing is cut for a front row.
+- **The test, perchVine.test.ts, gains the ruling's two rules** (EDGE: the body's end over the trunk eases over at least 3 rows, at most
+  RAMP = 10 world px, never rising again; OUTLINE: above the edge the body's alpha is the same on 5 columns across the trunk's width,
+  the trunk picture stubbed see-through in its outer fifths). A partial vine is allowed ONLY inside that <= 10 px edge (the vine comes
+  out from under it): the lead's ruling written into the test, named to the lead; above the edge the ghost rule is as strict as before.
+  - **RED on 5bf012428:** `# tests 1 # pass 0 # fail 1` EXIT 1 (GHOST 4, EDGE 4) (logs/test-perchVine-final-RED-5bf012428.txt).
+  - **RED on cba0e0656:** `# tests 1 # pass 0 # fail 1` EXIT 1 (EDGE 4, OUTLINE 4) (logs/test-perchVine-final-RED-cba0e0656.txt).
+  - **GREEN on 82fd17510:** `# tests 1 # pass 1 # fail 0` EXIT 0; perchBody `# tests 2 # pass 2 # fail 0` EXIT 0; perchFooting
+    `# tests 1 # pass 1 # fail 0` EXIT 0; tsc EXIT 0 (logs/test-*-82fd17510.txt, tsc-82fd17510.txt).
+  - The middle commit aeaff2596 cleared the box with destination-out; perchBody's see-through guard (test 2) reads the first
+    destination-out draw in any canvas as the climb cut, and went `# pass 1 # fail 1`. 82fd17510 builds the same mask without any cut
+    (a front row has none). No test was changed for it.
+- **Stills** (fresh dev build of 82fd17510, logs/devbuild-82fd17510.txt EXIT 0; settled by physics):
+  | still | p.y | piece top | grounded | frame | k | dump |
+  |---|---|---|---|---|---|---|
+  | after-f-w1 up / side (1-4 L1 p30) | 5891 | 5891 | yes | 291 5849 260 216 | 0.586 | logs/dump-after-f-w1-{up,side}.txt EXIT 0 |
+  | after-f-w5 up / side (5-8 L1 p5) | 7093.4 | 7093.4 | yes | 1011 7051 260 216 | 0.586 | logs/dump-after-f-w5-{up,side}.txt EXIT 0 |
+  Sheets: stills/trio-1-4-up.png and trio-5-8-up.png (5bf012428 | cba0e0656 | 82fd17510), zoom-1-4-up-bottom.png and
+  zoom-5-8-up-bottom.png (the edge close), pair-1-4-side-5bf012428-vs-82fd17510.png, pair-5-8-side-5bf012428-vs-82fd17510.png.
+
 ### Step 2: the merge guard (code 3bd5094be)
 - **Root fix, tools/art/catalog_master.py merge():** before writing, it reads the master as it stands and carries each row's `meets` and,
   on a row whose scale_basis starts "lead's pick", its pokey_scale, scale_ok and scale_basis whole (a picked scale is never recomputed);
@@ -93,29 +121,27 @@
   H22P 13, ENG-ROCK 11, H18 8, ENG-27c 7, W2B 5 and 7 single rows) and 39 B4 rows, and it reorders the rest (exit 1: images under
   src/assets with no row; logs/merge-real-3bd5094be.txt). No one may re-merge the master today without losing them.
 
-### Step 3: the proofs: STARTED, UNRUN at this stamp (step 1 above)
+### Step 3: the proofs on 1fe7ab638: STARTED 5:24 PM, UNRUN at this stamp (step 1 above)
 
 ## Function table (for the 12-04 6 PM batch; ENG-PERCH-b's, c's and d's rows stand; neighbours ENG-INTRO31-f, ENG-WALL31-g, KIT-W3a-au: none of their files touched)
 | file | what changed |
 |---|---|
-| src/game/protoArt.ts | perchBody: a FRONT body's fade through a mask canvas (the gradient + the climb trunk's picture on its own pieces under the walk line), so it stays whole over the trunk; 'behind' unchanged |
-| src/game/perchVine.test.ts | NEW: no partial-strength vine under a front body (replayed bake; vine laid over must sit on the climb's pieces) |
+| src/game/protoArt.ts | perchBody: a FRONT body's fade through a mask canvas: the gradient outside the climb trunk's box under the walk line; in the box the frame's own alpha eased over its last PERCH_FRONT_EDGE (NEW consts PERCH_FRONT_EDGE = 8, PERCH_FRONT_STEPS = 15); 'behind' unchanged |
+| src/game/perchVine.test.ts | NEW: no partial-strength vine under a front body above its soft edge (GHOST), a short soft edge over the trunk (EDGE), not the trunk picture's outline (OUTLINE); replayed bakes |
 | tools/art/catalog_master.py | merge(): carries meets and a "lead's pick" scale from the master; writes the meets column |
 | src/game/art/catalogMerge.test.ts | NEW: a re-merge keeps meets and the picked scales byte for byte |
 | ENG-PERCH-d's rows | src/game/perchBody.test.ts (second test; meets), protoArt.ts drawPerchArt passes foot.meets / perchBody front, src/game/art/inventory.ts FrameFoot + meets (THE TYPE CHANGE: the lead accepts it), catalog_master.py emit carries meets, CATALOG-MASTER.csv + inventory/feet.json, w4.json, w9.json, w10.json |
 | ENG-PERCH-c's and b's rows | as in ENG-PERCH-d/REPORT.md |
 
-## Polish check (each still opened and looked at the way Matt will on a phone, upright and sideways)
-- **W1 1-4 p30 upright** (crop-1-4-up-...): the ghost vine is gone; the stump reads whole down to its painted bottom over the trunk; its
-  right flank still fades into the dark; he stands on the rim (dump). The joint (the stump's bottom over the climb piece's pale sawn top)
-  is as on ENG-PERCH-b's BEFORE (the lead filed it; the inventory row already flags the sawn top as a made thing in W1). A faint leaf
-  left of the stump in the AFTER is the ambient leaf drift (leaves are in the air in both side stills), not the perch.
-- **W1 1-4 p30 sideways** (pair-1-4-side-...): the stump sits at the screen's foot in both; the same read as upright; nothing new.
-- **W5 5-8 L1 p5 upright** (crop-5-8-up-...): ROUGH, NAMED: the ghost vine is gone, but over W5's own trunk (mossy, paler than the
-  stump) the stump now ends in a hard, flat, darker bottom edge on the post where the BEFORE faded into the trunk: a block on a post.
-  This is the trade the lead must judge (step 0).
-- **W5 5-8 L1 p5 sideways** (pair-5-8-side-...): the block-on-a-post look is milder at this size; the BEFORE's ghost vine is visible
-  there, the AFTER has none.
+## Polish check (each still opened and looked at the way Matt will on a phone, upright and sideways; final code 82fd17510)
+- **W1 1-4 p30 upright** (trio-1-4-up, zoom-1-4-up-bottom): no ghost vine; no loop-shaped smudge; the stump whole over the trunk with
+  only the frame's own even shading down its left side (as ENG-PERCH-b's BEFORE drew the frame whole); its bottom eases over 8 px into
+  the climb piece's pale sawn top (that joint is ENG-PERCH-b's BEFORE's too, the lead's filed item). He stands on the rim (dump).
+- **W1 1-4 p30 sideways** (pair-1-4-side-...-82fd17510): the stump at the screen's foot, the same read as the BEFORE; nothing new.
+- **W5 5-8 L1 p5 upright** (trio-5-8-up, zoom-5-8-up-bottom): no ghost; the hard flat dark cut of cba0e0656 is gone: the stump's
+  bottom eases into the mossy post and the post's vine comes out from under that short edge. MILD, NAMED: a faint tone step where the
+  solid stump over the trunk's width meets the faded flank at the branch junction (right of the trunk; on cba0e0656 too).
+- **W5 5-8 L1 p5 sideways** (pair-5-8-side-...-82fd17510): the stump eases into its post; no block-on-a-post look at this size.
 
 ## Learned
 - Before building on a helper's cut-out, measure what it keeps on THIS world's frame: trunkVine() was right for the pillar's grey
@@ -125,6 +151,10 @@
   of the two a rule picks before mocking.
 - The master catalog holds rows no part holds (209 today): any tool that rebuilds a file from parts must be proven on the REAL parts in
   a scratch copy, not only on a fixture, or the fixture proves the guard and hides the bigger loss.
+- A mask built from a climb's PICTURE carries every outline of that picture (here a vine loop past the bark) into the body; where the
+  rule means "over the trunk", use the trunk's drawn box. Look at the edges of a new mask's region at 2x before calling it done.
+- A test that finds "the cut" as the first destination-out draw in any canvas will read any clear as a cut: building a mask without a
+  clear kept that guard honest rather than changing it.
 - Dev stills need `NODE_ENV=development` on the vite build (the `__play` hook is `import.meta.env.DEV` only): `--mode development`
   alone builds without it.
 
