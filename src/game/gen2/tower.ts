@@ -1645,7 +1645,7 @@ export function towerVineCuts(vines: readonly Vine[], platforms: readonly Platfo
 }
 
 /** the run of sound wood at height `y` that the span x0-x1 is part of: wood level with it (1 px), end to end (2 px) */
-function runOf(solid: readonly Platform[], x0: number, x1: number, y: number): { a: number; b: number; y: number } {
+export function runOf(solid: readonly Platform[], x0: number, x1: number, y: number): { a: number; b: number; y: number } {
   let a = x0, b = x1, grew = true;
   while (grew) {
     grew = false;

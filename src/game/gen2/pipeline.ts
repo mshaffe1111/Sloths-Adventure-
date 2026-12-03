@@ -33,13 +33,13 @@ import { JUMP_CLEAR, jumpEdges } from '../stageMetrics.ts';
 import { APEX, BANDS, bounceLipOverCap, CAP_UP, gapEnvelope, judgedOnArcs, linkArcs, lesserArcs, riseEnvelope, BLOCK_H, SPARE } from './reach.ts';
 import { classify, fallHazard, headroomOf, judgeRoll, mustTakeVerdicts, NOT_JUDGED_ALL, TAUGHT, verdictLines, type Judged11, type RouteAsk } from './verdicts.ts';
 import { PROMISES_11, realFalls } from './promises11.ts';
-import { gapCatchY, localExtent, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, towerFlags, towerGates, stopVines, riseTrunks, introTrunk, towerHandOns, towerLids, towerDescents, towerSkips, TowerRefusal, towerVaults, towerVineCuts, vertical, type Route, alongOf, inMetOrder, towerGateRoofs, gateBand } from './tower.ts';
+import { gapCatchY, localExtent, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, towerFlags, towerGates, stopVines, riseTrunks, introTrunk, towerHandOns, towerLids, towerDescents, towerSkips, TowerRefusal, towerVaults, towerVineCuts, vertical, runOf, walledEnd, firstMet, type Route, alongOf, inMetOrder, towerGateRoofs, gateBand } from './tower.ts';
 import { CLIMB_CLEAR, climbX } from '../vineTop.ts';
 import { LAND_IN, repairLandings } from './landings.ts';
 import { findW1Pits } from '../w1Pits.ts';
 import { HURT_BEDS } from '../hurtBeds.ts';
 import type { Drop, JudgedStage } from './verdicts.types.ts';
-import { AHEAD, landingAhead, SWING_CAM, SWING_SEEN } from '../cameraFollow.ts';
+import { AHEAD, landingAhead, SWING_CAM, SWING_SEEN, PORTRAIT_VIEW_W, WORLD_VIEW_H } from '../cameraFollow.ts';
 import { CHAIN, chainPhase, chainWindow, DOUBLE_RISE, forwardEndLands, JUMP_RISE, LETGO_FLIGHTS, PHYS, pressWindow, reachGlide, reachJump, SWING, SWING_CLEAR, swingClearance, swingReach, TAKEOFF_SLACK, vineAmp, WALL_H, type AirBody, type SwingVine } from '../physics.ts';
 import { bounceReusedAt, comboGuaranteedAt, missionOf, skillGuaranteedAt } from '../skills.ts';
 import { SHRINE_STOP } from '../rules.ts';
@@ -4929,6 +4929,43 @@ export function tipMisses(st: Parameters<typeof tipReach>[0] & { gen2: Pick<Gen2
   return out;
 }
 
+/**
+ * The climb-down introduce's quiet storey (R-165.663 ruling (c), the lead 12-03), each miss by name: the introduce (gen2.tower.intro,
+ * tower.ts introTrunk) is a teaching beat, so the roll is refused when its storey lays (i) a hurt bed, (ii) a tip socket within one view of
+ * the introduce trunk, (iii) a first mechanic, or (iv) is closed (walled at both ends, tower.ts walledEnd) with no trunk reaching below.
+ * The storey is the run of sound wood at the introduce's floor that holds its trunk (tower.ts runOf), widened by half an upright view
+ * (cameraFollow.ts PORTRAIT_VIEW_W) at each end: what the camera shows beside it. One view is one upright phone screen around the trunk
+ * (PORTRAIT_VIEW_W across, WORLD_VIEW_H tall): the camera's own rule, never a new number. A first mechanic is the first piece of a kind
+ * other than plain wood (fragile, bouncy, moving, drift) the route meets (tower.ts firstMet). A hurt bed counts from the floor down to
+ * TOWER.see under it. No introduce: no misses.
+ */
+export function introduceMisses(st: Pick<Gen2Stage, 'platforms' | 'vines'> & { gen2: Pick<Gen2Stage['gen2'], 'tower' | 'fills'> }): string[] {
+  const intro = st.gen2.tower?.intro, route = st.gen2.tower?.route;
+  if (!intro) return [];
+  const solid = st.platforms.filter((p) => p.type === 'solid' && !p.pit);
+  const run = runOf(solid, intro.x, intro.x, intro.y);
+  const half = PORTRAIT_VIEW_W / 2, a = run.a - half, b = run.b + half;
+  const over = (p: { x: number; width: number }) => p.x < b && p.x + p.width > a;
+  const at = `the climb-down introduce (trunk x ${intro.x}, floor ${intro.y}; its storey x ${Math.round(run.a)}-${Math.round(run.b)})`;
+  const out: string[] = [];
+  for (const p of st.platforms) if (p.pit === 'hurt' && over(p) && p.y >= intro.y - 2 && p.y <= intro.y + TOWER.see) out.push(`${at}: a hurt bed on its storey at x ${Math.round(p.x)}-${Math.round(p.x + p.width)}, y ${Math.round(p.y)}`);
+  for (const f of st.gen2.fills) if (f.role === 'tip' && !f.unsaid && Math.abs(f.x - intro.x) <= PORTRAIT_VIEW_W && Math.abs(f.y - intro.y) <= WORLD_VIEW_H) out.push(`${at}: a tip socket "${f.what ?? f.role}" within one view of it at x ${Math.round(f.x)}, y ${Math.round(f.y)}`);
+  const kinds = new Set(st.platforms.map((p) => p.type).filter((k) => k !== 'solid'));
+  for (const k of kinds) {
+    const pieces = st.platforms.filter((p) => p.type === k);
+    const first = route ? firstMet((x: number, y: number) => routeAt(route, x, y), pieces, (p) => ({ x: p.x + p.width / 2, y: p.y })) : [...pieces].sort((p, q) => p.x - q.x)[0];
+    if (first && over(first) && Math.abs(first.y - intro.y) <= 2) out.push(`${at}: a first mechanic on its storey: the first ${k} piece at x ${Math.round(first.x)}-${Math.round(first.x + first.width)}, y ${Math.round(first.y)}`);
+  }
+  if (walledEnd(st.platforms, run.a, -1, run.y) && walledEnd(st.platforms, run.b, 1, run.y) && !st.vines.some((v) => v.vineType === 'tree_climb' && v.x > run.a && v.x < run.b && v.topY <= run.y + 2 && v.bottomY > run.y + 20)) out.push(`${at}: a closed storey (walled at both ends) with no trunk reaching the storey below`);
+  return out;
+}
+
+/** the introduce's quiet storey as a refusal by name (introduceMisses): a roll that lays one is a TowerRefusal, never shipped */
+export function towerIntroduce(st: Parameters<typeof introduceMisses>[0], _M?: unknown): void {
+  const m = introduceMisses(st);
+  if (m.length) throw new TowerRefusal(m[0]);
+}
+
 /** a Dot line's id to the words a tip says: the kit's own (manifest.tips, World 1's W1_TIPS built from dotLinesData), one source;
  *  undefined when the kit has none, and the roll fails by name (the lead, 11-06: a kit that forgets a tip fails loudly) */
 export function tipWords(tips: Readonly<Record<string, string>> | undefined, id: string): string | undefined {
@@ -5137,6 +5174,9 @@ function applyVerdictsOn(st: Gen2Stage, req: BuildRequest): void {
     // (and its tips, R-165.236: none said more than TIP_NEAR px of climb before its socket, each in the first section to show what it
     // teaches: tipMisses. x alone said 1-4's four teach lines on the start floor)
     falls.push(...tipMisses(st, req.kit.manifest));
+    // (and the climb-down introduce's storey is quiet, R-165.663 ruling (c): no hurt bed, no tip in its view, no first mechanic, never
+    // closed with no trunk on down: introduceMisses, each by name; towerIntroduce refuses the same lines as a TowerRefusal)
+    falls.push(...introduceMisses(st).map((m) => `tower: ${m}`));
     if (falls.length) st.gen2.towerMiss = falls;
   }
   // (the designer's asks, nodeAsks.ts: each laid, or the roll fails by name)
