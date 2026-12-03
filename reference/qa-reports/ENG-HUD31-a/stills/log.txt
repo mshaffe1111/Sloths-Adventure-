@@ -1,0 +1,5 @@
+HUD pieces 9, faded 3: [{"cls":"vh-hang vh-heart vh-see","see":true,"op":"0.3","x":14,"y":18,"w":24,"h":24},{"cls":"vh-hang vh-heart vh-see","see":true,"op":"0.3","x":40,"y":22,"w":23,"h":23},{"cls":"vh-hang vh-medal-wrap vh-see","see":true,"op":"0.3","x":-10,"y":48,"w":72,"h":39}]
+3-1 layout 1 (roll 4) normal up skyafter: sky lip 315-485 y 10118, pinned 400,10118; sky woken (wake woke); page errors 0 -> st/before-up-skyafter.jpg
+HUD pieces 9, faded 3: [{"cls":"vh-hang vh-heart vh-see","see":true,"op":"0.62","x":14,"y":18,"w":24,"h":24},{"cls":"vh-hang vh-heart vh-see","see":true,"op":"0.62","x":40,"y":22,"w":23,"h":23},{"cls":"vh-hang vh-medal-wrap vh-see","see":true,"op":"0.62","x":-10,"y":48,"w":72,"h":39}]
+3-1 layout 1 (roll 4) normal up skyafter: sky lip 315-485 y 10118, pinned 400,10118; sky woken (wake woke); page errors 0 -> st/mock-up-skyafter.jpg
+# (the dev build: NODE_ENV=development BASE_PATH=/Sloths-Adventure-/ npx vite build --mode development, of origin/t-kit-w3a-aq 3c1a98721 = the scratch merge: e93f25a1a is already its ancestor; MOCK = the planned CSS injected)
