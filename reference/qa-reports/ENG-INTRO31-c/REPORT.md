@@ -116,7 +116,7 @@ behaviour ("Missing expected exception"). R4's plant asserts walledEnd reads bot
 | b's earlier readers (camRepick 8, cameraFollow 14, cameraWall 3, easyRouted 1, firstMet 2, glowStops 3, legs 10; legsLay 10) | bfda46e69 | each = base | ENG-INTRO31-b/logs/readers-bfda46e69/, green/legsLay-fix2.txt |
 | downReach --layouts 16 | bfda46e69 (clean worktree) | QUEUED behind the readers (two heavy runs at most) | logs/downReach-bfda46e69.txt |
 | probe31 (3-1, layouts 1-4, both settings) | scratch merge a1cace2f8 + 526e440c9 (never pushed) | 3-1 Normal 1 THROWS (no seed of 24 builds cleanly; first miss a roof over a vine's top); then CUT by my own 240 s timeout, EXIT 124: NOT A PASS | logs/probe31-merge.txt |
-| probe31 control, 3-1 Normal 1 | scratch merge a1cace2f8 + bfda46e69 (no refuser) | QUEUED / RUNNING at the line | logs/probe31-control-bfda46e69.txt |
+| probe31 control, 3-1 layout 1 | scratch merge a1cace2f8 + bfda46e69 (NO refuser) | Normal and Easy both THROW: no seed of 24 builds cleanly; the first misses are all towerLids "a roof over a vine's top" (75-171 px over the top, in his 180 px climb-off). EXIT 0. The rise alone is the cause, as w3 showed | logs/probe31-control-bfda46e69.txt |
 | probe31, 3-1 Normal 1, full messages | scratch merge a1cace2f8 + 526e440c9 | QUEUED behind the control | logs/probe31-merge-l1.txt |
 
 ## 3. Stages that move
