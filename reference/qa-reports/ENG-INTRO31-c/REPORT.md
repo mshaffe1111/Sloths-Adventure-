@@ -14,13 +14,18 @@ Sent to the lead with three options: (a) rise only as far as the room allows, by
 keep-out keeps wood off the risen top (towerCatches is ENG-WALL31-c's lane); (c) a smaller TOWER.rise. I lean (b). DO NOT build any
 fix before the lead's ruling. Then test first: w3 #4/#5/#10 are the RED (each = base 10/10 after), plus a toy for the chosen rule.
 
+SECOND FIND (sent to the lead): downReach on bfda46e69 lists a SHIPPED stage: "1-4 builds=32 risen=0 reached=291" (first: normal 1,
+trunk x 1161 (6131-6612) passes piece 69 solid/branch x 915-1249 y 6331); 1-1/1-2/1-3 reach 0. On 1-4, down on a branch a climb trunk
+passes now takes hold of the trunk: play changes with no lock move. D170: seedlist --check 1-4 and castBots on its reached layouts, base
+1451a3bfa vs fix, judged in the REPORT. The rest of the list: logs/downReach-bfda46e69.txt (still running at the line).
+
 The next box, in order (after the ruling):
 1. Read the runs that finished in this container after the line (each must end EXIT n; a run with no EXIT line is NOT a pass: re-run it
    as a tracked background task, never cut by a timeout):
    - DONE at the line: lock on 526e440c9, 'wrote 3264 builds of 102 stages', EXIT 0; lockdiff against the 1451a3bfa base: 0 stages
      moved (logs/lockdiff-base-vs-526e440c9.txt). The 3-1 draft is not in the lock: w3.test is the reader that builds it.
    - DONE: the 20 tower.ts readers on bfda46e69, each alone, 184 of the base's 187: every file = base except w3 7/10 (above).
-     qaW123 8, towerBots 9, tower 60, climbDownRisen 4/4 (logs/readers-bfda46e69-wt/summary.txt; the rest above)..
+     qaW123 8, towerBots 9, tower 60, climbDownRisen 4/4 (logs/readers-bfda46e69-wt/summary.txt; the rest above).
    - logs/downReach-bfda46e69.txt: by data, every stage the engine.ts down rule reaches. Every SHIPPED stage it lists (1-x, 2-x) gets
      `npx tsx tools/engine/seedlist.ts <id> --check` and castBots on its reached layouts, on 1451a3bfa and on 526e440c9 (D170): the down
      rule changes play there without moving the lock.
