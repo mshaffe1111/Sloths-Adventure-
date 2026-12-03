@@ -1,5 +1,46 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box aq, closing, KIT-W3a-aq; written 7:16 PM Wed 12-02 ET by `date`; branch t-kit-w3a-aq)
+HEAD: the last '@parent' message's hash. THE GAME: 8d46cf1f3 = the merge 1dd114e4e (a956466090 + the 12-02 batch e93f25a1a) + 3-1's list
+REBUILT ONCE on it (version d9430556 -> 91128d24). Every later commit is logs, stills and the shooter.
+LEFT: ONE STEP, on the lead's 'NOT A STOP' with t-eng-w3's landed hash: `git merge --no-ff origin/t-eng-w3` into t-kit-w3a-aq (first
+ `git diff --stat e93f25a1a origin/t-eng-w3 -- src tools` must be EMPTY; if not, stop and message '@parent'), then
+ `git push origin t-kit-w3a-aq:t-kit-w3a` (a fast-forward of a956466090a09; NEVER force). If the lead says the batch did NOT land:
+ nothing of this reaches t-kit-w3a. The lead plays 3-1 to the exit and publishes Matt's link.
+DONE (each file alone; base files named):
+ - Merge clean; tsc EXIT 0; D168 text-readers 229/229 (224 batch base + 5 kit playerText) (boxaq/d168-text-readers.txt).
+ - dd6455a52 on the merge: --check EXIT 1 by a throw at Easy 181 (index 61); Normal 226, Easy 181, Easy 209 each throw BY NAME (R-165.677),
+   'LISTEDTHROWS counts: 3 throws over 3 listed seeds x 2 settings' (boxaq/listedThrows-181-209-226.txt).
+ - REBUILD (boxaq/list/): workers 100 kept of 266 tried (25 each, 1242-1339 s), union 100, max 296; merge parts 4 x '25 kept of 25',
+   finish probe 0, climb-down 25/25 both; 'combined 100 of 100 ... left out 0'. 98 of dd6455a52's 100 stayed (gone 209, 226; new 245,
+   246; 181 kept on the search's fresh roll).
+ - `seedlist 3-1 --check` on 91128d24: 'PASS (100 seeds, each clean on both settings)', finish probe '0 of 100 listed seeds refused',
+   climb-down '100 of 100 (normal), 100 of 100 (easy)', EXIT 0 (list-check-new.txt).
+ - Stand-in: 'list index 1, seed 4 (its own roll), 1381 bytes of plan' (standIn31.ts unchanged). Its Normal lay: the TRIM 717-897 ->
+   725-897 @2407 (trace-standin-seed4.txt; scratch tracer, never in the game).
+ - w3.test 13/13 (head room GREEN; base boxan 12/13); 'HEADROOM counts: 0 of 200 listed rolls breach' (base boxan 9 of 200);
+   standIn31 2/2, w3Dark31 2/2, w3Descent31 1/1, w3Row31 6/6, w3ShaftDrops31 2/2, worldVerdicts 3/3; tsc EXIT 0.
+POLISH CHECK (boxaq/stills/31-8d46cf1f3-<ship|dev>-<up|side>-<spot>.jpg; 14 of 14, page errors 0; fresh loads of built pages: 'start'
+ from the SHIPPING build, the pinned spots from the development build of the same commit, every one 'roll 4'):
+ - ship-up/side-start: Pokey on the lit ground at the top of the grotto; dark as the stage means it, his shelf lit.
+ - dev-up/side-trunk0: the first climb-down's stump top lit (topA glow), Pokey on the shelf beside it, whole.
+ - dev-up/side-wall: R-165.669: Pokey whole beside the right wall's stump trunk, the trunk whole on screen, both ways up. Clean.
+ - dev-up/side-bedend: R-165.677: the 17 px stacked double ledge is GONE; the slab's trimmed left end is clean, a 43 px gap to the small
+   ledge beside it reads as a separate step; clear room over his head. Clean.
+ - dev-up/side-skybefore, skyafter: the wake fills the screen with sparkles. ROUGH, NAMED, NOT FIXED (HUD / draw order, the lead's
+   call, same as box an): upright skyafter, the lives badge 'x3' and the first heart wash out under a petal glow at the top left; Pokey
+   stands at the screen's left edge (whole). Sideways clean.
+ - dev-up/side-exit: the door with 'Touch the door!' reads, Pokey on the lit floor before it.
+ - Shooter fault fixed: box an's trunk0 rule pinned him at 1298 past the wall at 1260 (cut at the screen edge upright); re-shot inside.
+LESSONS APPLIED: D167 (the check's EXIT 1 read to its line, then each entry alone), D168 (each file alone, the count's base named and the
+ +5 traced to its file), D173 (stills only from fresh loads of built pages; the dev build named), law 22 (no list hand-edit, no filter
+ by seed, no test touched).
+LEARNED: (1) `seedlist --check` crashes on the first refused entry (box an's Learned 1, again); boxaq/listedThrows.mts names every one
+ in minutes: the check should do it itself (engine lane). (2) A fresh search roll and the list's stored roll differ (181 Easy: stored
+ throws, fresh builds): judge a list by its stored rolls. (3) A still that pins Pokey must keep the pin inside the tower walls, or it
+ shows a camera fault that is the shooter's (trunk0, 1298 > 1260). (4) The rebuild ran 22 min for workers + 9 min merge parts + 12 min
+ check with 4 CPUs: one box of 28 min cannot hold it; start it at minute 1 and dry-run the shooter meanwhile.
+
 ## EXACT NEXT STEP (box aq, KIT-W3a-aq; written 6:26 PM Wed 12-02 ET by `date`; branch t-kit-w3a-aq; t-kit-w3a NOT pushed, waits on the lead's t-eng-w3 landing word)
 HEAD: the last '@parent' message's hash. The game is the MERGE 1dd114e4e (a956466090 + the 12-02 batch e93f25a1a, --no-ff, clean).
 DONE: tsc EXIT 0 (boxaq/tsc.txt); D168 text-readers each alone 'TOTAL tests=229 pass=229 fail=0' (224 batch base LAND-1202-a/logs/
