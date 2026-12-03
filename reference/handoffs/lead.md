@@ -31,6 +31,11 @@ RUNNING MEMBERS (they message '@parent' = the OUTGOING session; the new lead sen
         searched, not hard-coded) is allowed; a fixed seed number is not.
   READY-32 session_01FhBbYMrCyMbdduA8uvceYK (high): REDIRECTED by message to the REAL 3-2 row (t-kit-w3b-row32 33ccd1045, as t-build-32),
     not the placeholder draft; checkpoint ~6:45 PM ET (re-apply, tsc, tests), finish ~8 PM ET. The lead re-dates 3-2 at 10 PM and tells Matt.
+    5:38 PM ET READY-32 asked for a ruling, NOT ANSWERED by the outgoing lead (it proceeds on silence after 20 min, its branch only):
+    origin/t-kit-w3b f3ab61d16 holds more of the real 3-2 than row32 (c70685f18 fern hide, 2baea3ed2 + 2e3b9d4e5 teach lines,
+    f3ab61d16 story rows); it will carry those four onto t-build-32 (e43388f51), each with its own test, then re-roll. On e43388f51 the
+    real row throws at pipeline.ts:5250 (n9 'm' cover: no hide laid), castBots refuses every seed, libstage 0/12 clean (hide 12/12,
+    quiet line 12/12). Outgoing lead's read: its plan is right (the real 3-2 is the whole kit, not the row alone); check its re-roll.
   PERCH-e session_01FhBbYM6QhtHnXRguchd4nj (stump fix): take cba0e0656 (removes the ghost vine); fix W5's hard flat bottom edge (soft
     alpha ramp) and W1's purple smudge; proofs by 8:30 PM ET. Found: catalog_master --merge from parts drops 209 master rows (file R-165.697).
     5:23 PM ET report: both done on t-eng-perch-e 1fe7ab638 (code 82fd17510): smudge was its own mask (now cut by the trunk's drawn box, not
