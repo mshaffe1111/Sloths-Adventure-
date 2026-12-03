@@ -20,6 +20,18 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.6',
+    date: '2026-12-03',
+    title: 'Down into the dark',
+    items: [
+      'New world: the Mossy Grotto. It opens with a new stage, Into the Grotto.',
+      'This time I go down, down, down into the dark.',
+      'When I stand still, the glowworms wake up and light the way down.',
+      'Dot shows me how to climb down a tree: slide down at its top.',
+      'On Easy, a ledge close to the wall now runs right up to it, so I never drop blind.',
+    ],
+  },
+  {
     version: '0.10.5',
     date: '2026-11-28',
     title: 'The King’s Drum',
