@@ -1,8 +1,10 @@
 // THE FINISH PROBE's own test (R-165.662, R-165.663; tools/engine/finishProbe.ts; the lead's rulings (A) 12-01 and the GO 12-02 on
 // KIT-W3a-ak's plan), on the REAL engine, both settings. Re-planted by KIT-W3a-ak on the merged line (main's walk-off rule moved every
 // 3-1 roll: box aj's no-way plants, seeds 6 and 35, now finish):
-//  RED: a 3-1 roll with NO way to the exit, even with the climb down, is refused by that name (seed 3 on Normal, traced by the probe:
-//       61 pieces reached, the lowest at y 4534);
+//  RED: a 3-1 roll with NO way to the exit, even with the climb down, is refused by that name (seed 6 on Normal: re-planted by REL-0106
+//       on release 0.10.6, the bar unchanged: R-165.668's Easy-only rule 4d moved seed 3's Normal roll (an indirect mover, ENG-EASY31-d
+//       logs/normal-movers-by-cause.txt) and it now finishes; scanned on the candidate, seed 6 is the first of 1-7 with no way: 155
+//       pieces reached with the climb down, the lowest the floor at y 9546);
 //  RED (the introduce, R-165.663): today's seed 7 on 3-1's kit as it was before beat 2's foot became a stone bank (beat 2 its two roots,
 //       its foot a branch): the first closed floor is the test's thorn storey (Xg1), and the roll is refused 'the first climb-down is not
 //       an introduce: its storey has a hurt place'; and the view rule, planted on the real probe with his landing moved 400 px off;
@@ -53,8 +55,8 @@ test('the probe judges a down tower only', () => {
   assert.deepEqual(finishVerdict({ ...levelConfig(ID), travel: 'right' } as never, replayOf(7), 'normal'), { refuse: [] });
 });
 
-test('RED: 3-1 seed 3 (normal) has no way to the exit, even with the climb down: refused by name', () => {
-  const v = finishVerdict(levelConfig(ID), replayOf(3), 'normal');
+test('RED: 3-1 seed 6 (normal) has no way to the exit, even with the climb down: refused by name', () => {
+  const v = finishVerdict(levelConfig(ID), replayOf(6), 'normal');
   assert.equal(v.refuse.length, 1, JSON.stringify(v));
   assert.ok(v.refuse[0].startsWith('no way to the exit (normal): '), v.refuse[0]);
 });
