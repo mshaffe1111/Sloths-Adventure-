@@ -23,6 +23,20 @@ RULED 5:47-5:49 PM ET (all three members told to report HERE):
   PERCH-e: stills opened by the lead: vine + smudge + bottom edge ACCEPTED; SENT BACK for the hard-edged rectangle on the stump top
     behind Pokey (1-4 and 5-8, all three panels, older than its change): name what draws it, fix at root, before/after pair. Merge HELD.
     The stump fix does not ride 0.10.6.
+3-1 RELEASE SLIPPED (6:03 PM ET by `date`; the lead's ruling A on REL-0106's blocker, both misses checked by the lead on 0721eec5e):
+  registrycheck fails 3-1 twice and CI runs it: 'drawcheck' (3-1 is no limits.json scenario; R-165.649, open since 11-30: art drawn
+  more than 2.5x shrunk 45.6/frame upright, 76-78 sideways, limit 32) and 'flown' (no judged scope). The old packet's red list missed both.
+  NEW DATE TOLD TO MATT: 0.10.6 ready for his push FRI 12-04 by 1 PM ET. REL-0106 tonight: JOB 1 fly 3-1 + judged scope (one scope for
+  all of World 3 if it can be) + ONE list rebuild + re-proofs; JOB 2 R-165.649 ship each over-shrunk piece at drawn size, 3-1 into
+  drawcheck's scenarios, drawcheck alone, before/after stills of two pieces to the lead; then registrycheck first, then the full gate.
+  ROOT (CI row owed): a release date was promised before `registrycheck --stage <id>` (seconds) was run. COUNTERMEASURE (to write into
+  PM.md + release.md, a check first): no date for a level reaches Matt until the lead has run registrycheck for that stage himself.
+  READY-32 told to run `registrycheck --stage 3-2` now and list every miss with its engine-gap list.
+  GROTTO MOUTH: stills opened by the lead (t-rel-0106-notes 4637cfe34), ACCEPTED; data row w3decor on the stage row, 12 lines, general.
+  WHAT'S NEW title = 'Down into the dark' ('Into the Grotto' fails playerText.test:220, a bare stage name).
+  PERCH-e: root found = the climb trunk's 30 px overshoot above a perch (protoArt.ts climb loop), every world; fix 6b0455673 with
+    climbTop.test.ts (RED on 82fd17510); sheet opened by the lead, ACCEPTED (4-2 strip + 10-1 post named for those worlds' passes,
+    R-165.692). NO merge tonight: proofs on the final head, FREEZE, lands on t-eng-w3 in the 12-04 morning batch.
 CHECK-IN: trig_01GJNHNbmr4i7FWB3FFRWh9q (6:19 PM ET, one-shot; re-arm while a lane runs).
 
 ## LEAD TURNOVER (12-03 5:27 PM ET by `date`; Matt 5:26 PM: "You are being replaced". The outgoing lead session_01FhBbYMA2VnzJXGxeHFhKxi; this block wins over everything below)
