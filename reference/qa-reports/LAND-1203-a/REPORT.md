@@ -51,7 +51,7 @@ Expected counts, each from its base file (LAND-1202-a's logs on origin/t-batch-1
 | artcheck, chunkcheck, knowncheck, generality (74 files, 26 literals), coverage (18 stages, 31 pieces, 5 gaps) | PASS each (g02-g07) | **PASS each, EXIT 0**: artcheck PASS; chunkcheck PASS; knowncheck PASS; generality 74 engine files, 26 literals, 26 known; coverage 18 built stages, 31 pieces, 5 known gaps (270 s) |
 | roadmapcheck (g08) | **PASS** now (the base's 38 false lines are what item 1 fixes; g08c on c8a6ee28d) | **PASS, EXIT 0** (15 s) on full history (shallow: false): read whole, 0 'no merge commit' lines, 'roadmap: 507 open, 62 done', no read failure printed |
 | timecheck (g09) | PASS (stamp count grows by the batch's own commits) | **PASS, EXIT 0**: 923 commits, 66 files, 170 stamps (base g09b: 854, 63, 166). 923 = `git rev-list --count d64312fb2..e93f25a1a` 852 + 71 since (LAND-1202-a's own commits, rmchk 7, hud31 5, 2 merges, this box's); +3 files = the ENG-RMCHK-a, ENG-HUD31-a and LAND-1203-a REPORTs |
-| clipcheck (g10) | PASS, 83 known (g10; ENG-HUD31-a's own clipcheck on the fix: PASS 83 known) | queued |
+| clipcheck (g10) | PASS, 83 known (g10; ENG-HUD31-a's own clipcheck on the fix: PASS 83 known) | **PASS (83 known), EXIT 0** (747 s under load); its 6 planted never-opening screens FAILED as they must (the base log has the same 6) |
 | kbdcheck, seed plan, tipwalk, storyTipScan, teachFirstScan, registrycheck, tierBots | as g11-g17 (tierBots 9/9/0) | queued |
 | the lock + cmp (p01) | 3264 builds of 102 stages; IDENTICAL to origin/t-batch-1202:reference/qa-reports/LAND-1202-a/lock-e93f25a1a.json | queued |
 | unit suite, 6 shards | 707 files (no new suite file); 4589 + 1 (seeThrough 3 -> 4) = **4590 tests, 4587 pass, 0 fail, todo 3** | queued |
