@@ -120,7 +120,7 @@ behaviour ("Missing expected exception"). R4's plant asserts walledEnd reads bot
 | downReach --layouts 16 | bfda46e69 (clean worktree) | 1-4 291, 1-5 4, 1-6 176, 1-7 32, 1-9 32, 6-8 18; TOTAL reached=553 over 102 stages, EXIT 0 | logs/downReach-bfda46e69.txt |
 | probe31 (3-1, layouts 1-4, both settings) | scratch merge a1cace2f8 + 526e440c9 (never pushed) | 3-1 Normal 1 THROWS (no seed of 24 builds cleanly; first miss a roof over a vine's top); then CUT by my own 240 s timeout, EXIT 124: NOT A PASS | logs/probe31-merge.txt |
 | probe31 control, 3-1 layout 1 | scratch merge a1cace2f8 + bfda46e69 (NO refuser) | Normal and Easy both THROW: no seed of 24 builds cleanly; the first misses are all towerLids "a roof over a vine's top" (75-171 px over the top, in his 180 px climb-off). EXIT 0. The rise alone is the cause, as w3 showed | logs/probe31-control-bfda46e69.txt |
-| probe31, 3-1 Normal 1, full messages | scratch merge a1cace2f8 + 526e440c9 | QUEUED behind the control | logs/probe31-merge-l1.txt |
+| probe31, 3-1 layout 1, full messages | scratch merge a1cace2f8 + 526e440c9 | Normal and Easy both THROW with the SAME lines as the control (diffed): the refusal adds nothing to roll 1's misses. The error names only the first roll's misses; the other 23 rolls' causes need the per-cause count of ruling (4)/(5). EXIT 0 | logs/probe31-merge-l1.txt |
 
 ## 3. Stages that move
 - On bfda46e69 against 1451a3bfa: NONE (0 of 3264 builds). The engine branch alone has no stage with a way-down trunk, so riseTrunks
