@@ -435,10 +435,13 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
       if (ps[i + 1].x - edge > 60 && edge >= s.px && edge - s.px <= NEAR.thing && onScreen(edge, s.py)) return 'gap';
     }
   }
-  if (want('climb') && s.vines.some((v) => v.vineType === 'tree_climb' && Math.abs(v.x - s.px) <= NEAR.climb && s.py >= v.topY - 40 && s.py <= v.bottomY + 90 && onScreen(v.x, s.py))) return 'climb';
   // (a trunk whose top is a floor, on the floor he stands on: the way on can be down it, and a top flush with the floor reads as a stump;
   // the climb down, said once at the first one. R-165.662: 3-1's tower turns at its walls by trunks, 2 to 8 of them a roll)
-  if (want('climbdown') && s.vines.some((v) => Math.abs(v.x - s.px) <= NEAR.climb && s.py >= v.topY - 12 && s.py <= v.topY + 14 && onScreen(v.x, v.topY) && wayDownTrunk(v, s.platforms))) return 'climbdown';
+  const atWayDownTop = (v: LessonScene['vines'][number]) => s.py >= v.topY - 12 && s.py <= v.topY + 14 && wayDownTrunk(v, s.platforms);
+  // (the grab is never asked at such a top: there is no trunk to flick up into, he stands on it. R-165.664, 3-1 seed 4 Easy sideways:
+  // 'Flick up into the trunk to grab it.' held the bubble at the first trunk-down and the climb-down line came 11 s later)
+  if (want('climb') && s.vines.some((v) => v.vineType === 'tree_climb' && Math.abs(v.x - s.px) <= NEAR.climb && s.py >= v.topY - 40 && s.py <= v.bottomY + 90 && onScreen(v.x, s.py) && !atWayDownTop(v))) return 'climb';
+  if (want('climbdown') && s.vines.some((v) => Math.abs(v.x - s.px) <= NEAR.climb && atWayDownTop(v) && onScreen(v.x, v.topY))) return 'climbdown';
   // a rope: one of its ends (where its post stands, on a ledge) close by, at about his height
   if (want('rope') && (s.ropes ?? []).some((r) => near(r.x0, r.g0, NEAR.climb + 60) || near(r.x1, r.g1, NEAR.climb + 60))) return 'rope';
   for (const p of s.platforms) {
