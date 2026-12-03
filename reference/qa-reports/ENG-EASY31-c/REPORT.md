@@ -71,6 +71,20 @@
 - **tower.ts's readers each alone, base 1451a3bfa** (readers-base-1451a3bfa.txt, EXIT 0): 19 of 19 files rc=0, 184 tests, 184 pass, 0 fail
   (camRepick 8, cameraFollow 14, cameraWall 3, easyRouted 1, firstMet 2, legs 10, legsLay 10, tower 60, towerBedEnds 13, towerBeds 2,
   towerBots 9, towerCatchWater 2, towerFoot 1, towerMend 14, waterWarnRouted 2, w1Arc14 12, w2DryGap 3, w3 10, qaW123 8). Fix: running.
+- **3-1 Easy by cause, seeds 1-200 (tools/bycause.mts; Normal built, its plan replayed on Easy)**:
+  - base, kit 708789804 (bycause-3-1-easy-kit-708789804.txt, EXIT 0): `easy OK 143, easy refused 55, normal refused 2, R-165.668 cause
+    46` (41 running walk-offs + 5 drops off an end within catchW of the side: seeds 2 12 13 16 17 19 21 23 29 34 38 41 44 68 71 74 80
+    83 88 92 95 96 97 104 105 111 117 118 130 141 149 150 156 158 165 166 167 168 170 171 174 179 180 196 197 198); mid-tower
+    (R-165.683) 7: seeds 3 5 35 40 82 131 161; one dark-rim error (51); one 'a catch passes its storey' (64).
+  - fix, kit + e00d65c23 (ce9cb7d33; bycause-3-1-easy-kitfix-ce9cb7d33.txt, EXIT 0): `easy OK 197, easy refused 1, normal refused 2,
+    R-165.668 cause 0`. **DONE WHEN met: the R-165.668 cause is 0 on the fix.** The one Easy refusal is seed 35, R-165.683, the SAME
+    line as the base ('a blind drop off the piece at x 771-1011, y 2381: 326 px'), not this lane's. Normal refused on both trees,
+    unchanged: seeds 72 and 119 ('every roll refused: ... a blind running walk-off off the piece at x 677-818 / 684-838, y 5729 / 5716':
+    mid-tower, not 4d's reach).
+  - Named: the classifier is this script's own (an end within TOWER.catchW 180 of x 0 or 1280 = R-165.668 cause), not a's count.py;
+    seed 3's end at x 1091 is 189 px from the side, so it counts as mid-tower here, and it builds on the fix (its roll moves: the
+    movers run below names why). The other mid-tower and odd refusals that build on the fix (5 40 82 131 161, 51, 64) are rolls the fix
+    MOVES, not ends it mends: the movers diff names each one's cause.
 - **R-165.665, easyMode's widenings over 3-1 Easy at 708789804** (widen665-3-1-easy-kit-708789804.txt, EXIT 0): `COUNTS 3-1 Easy seeds
   1-200: rolls built 144, refused 56; easyMode widened 0, added 0`. NOT REPRODUCED in easyMode.ts on every roll the base builds; the 56
   refused rolls never reach easyStage (refused in the gen2 lay first), so the same count runs on kit + fix (ce9cb7d33), where rule 4d
