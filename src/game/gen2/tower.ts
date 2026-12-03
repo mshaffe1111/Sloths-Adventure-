@@ -692,7 +692,8 @@ export const BAND = (() => {
 export function bandCauses(platforms: readonly Platform[], end: number, dir: -1 | 1, y: number, self?: Platform): Platform[] {
   if (walledEnd(platforms, end, dir, y)) return [];
   const past = (q: { x: number; width: number }, reach: number) => (dir < 0 ? q.x < end && q.x + q.width > end - reach : q.x < end + reach && q.x + q.width > end);
-  return platforms.filter((q) => q !== self && !q.broken && q.y < y - SLOT.step && past(q, bandEdge(q, y)));
+  // (an edge of 0: the wood cannot catch him from this end at all, even lying over it)
+  return platforms.filter((q) => { const r = q !== self && !q.broken && q.y < y - SLOT.step ? bandEdge(q, y) : 0; return r > 0 && past(q, r); });
 }
 
 /** how far past a run end (his feet at `y`) the wood `q` keeps the end in the wrong-OPEN band (0: it cannot): a wall face's BAND.wall, a

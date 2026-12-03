@@ -25,7 +25,7 @@ const W = 1280;
 /** the property: an end is OPEN on every setting (no wall face within WALL_EDGE over his body, no step-on wood within stepEdge) or
  *  WALLED on every setting (walledEnd at HANG.fall). Anything else is in the band */
 const inBand = (P: readonly Platform[], end: number, dir: -1 | 1, y: number) => !walledEnd(P, end, dir, y)
-  && P.some((q) => q.y < y - 8 && (dir < 0 ? q.x + q.width > end - stepEdge(q, y) && q.x < end : q.x < end + stepEdge(q, y) && q.x + q.width > end));
+  && P.some((q) => q.y < y - 8 && stepEdge(q, y) > 0 && (dir < 0 ? q.x + q.width > end - stepEdge(q, y) && q.x < end : q.x < end + stepEdge(q, y) && q.x + q.width > end));
 
 // L55's shape: a section block 290-507 @10481 (90 px), the lay's catch bough's left end 34 px off it at 541 @10594
 const P55 = [block(63, 290, 507, 10481)];

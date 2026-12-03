@@ -49,7 +49,7 @@ function bandEnds(platforms: readonly Platform[], cs: readonly Catch[], width: n
     if (solid.some((q) => q !== p && Math.abs(q.y - y) <= 1 && (dir < 0 ? q.x < end && q.x + q.width >= end - 2 : q.x <= end + 2 && q.x + q.width > end))) continue;
     if (walledEnd(B, end, dir, y)) continue;
     const cause = B.find((q) => q !== p && !q.broken && q.y < y - 8 && (mine.includes(p) || mine.includes(q))
-      && (dir < 0 ? q.x < end && q.x + q.width > end - stepEdge(q, y) : q.x < end + stepEdge(q, y) && q.x + q.width > end));
+      && stepEdge(q, y) > 0 && (dir < 0 ? q.x < end && q.x + q.width > end - stepEdge(q, y) : q.x < end + stepEdge(q, y) && q.x + q.width > end));
     if (cause) out.push(`end x ${Math.round(end)} @${Math.round(y)} (${dir < 0 ? 'left' : 'right'}): wood x ${Math.round(cause.x)}-${Math.round(cause.x + cause.width)} @${Math.round(cause.y)} h ${cause.height ?? 24}`);
   }
   return out;
