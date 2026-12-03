@@ -104,7 +104,9 @@
 - **R-165.665, easyMode's widenings over 3-1 Easy at 708789804** (widen665-3-1-easy-kit-708789804.txt, EXIT 0): `COUNTS 3-1 Easy seeds
   1-200: rolls built 144, refused 56; easyMode widened 0, added 0`. NOT REPRODUCED in easyMode.ts on every roll the base builds; the 56
   refused rolls never reach easyStage (refused in the gen2 lay first), so the same count runs on kit + fix (ce9cb7d33), where rule 4d
-  builds more of them: widen665-3-1-easy-kitfix-ce9cb7d33.txt (running).
+  builds more of them: widen665-3-1-easy-kitfix-ce9cb7d33.txt (EXIT 0): `COUNTS 3-1 Easy seeds 1-200: rolls built 197, refused 3;
+  easyMode widened 0, added 0` (refused: 35, R-165.683; 72 and 119, Normal itself). **Together: easyMode.ts widens and adds nothing on
+  every 3-1 Easy roll either tree builds (all 200 seeds but 35, 72, 119). R-165.665 NOT REPRODUCED in easyMode.ts.**
 
 ## Step 3: would rule 4d reach ENG-WALL31-a's 3-1 layout 26 (seed 73, Easy) end 'x 881-1123, y 2717'? (logs/side73-*.txt)
 - **On the base (origin/t-kit-w3a 708789804), seed 73**: Normal lays the storey at y 2717 as 977-1171 (bank) + 1171-1280 (rule 1's
