@@ -9,7 +9,9 @@ reproduced, with its counts line (no code). Runs STARTED in this container finis
    upright 390x844 and sideways 844x390. The page plays a listed stage's LIST (?layout=n is the list index; listed.ts), and no page
    hook plants one, so: in a scratch copy of the kit merge `$S/kitfix` (4c347e77d, never pushed), plant a one-seed 3-1 list holding
    seed 2 and its packed Normal plan (packPlan, as finishProbe plants it), dev build (NODE_ENV=development for window.__engine),
-   load 3-1 Easy ?layout=0, pin Pokey on the bank (tools/art/kitaudit/shoot.mjs's pin rule) and shoot both ways. BEFORE: the same on
+   load 3-1 Easy ?layout=0 (STARTED at the line: `$S/kitfix` is rewriting its 3-1 list to seed 2 alone, `seedlist.ts 3-1 --merge
+   $S/seed2.json --count 1`, log `$S/logs/stills-list-seed2.txt`; scratch only, NEVER pushed; if it refuses seed 2 on either
+   setting, its log names why), pin Pokey on the bank (tools/art/kitaudit/shoot.mjs's pin rule) and shoot both ways. BEFORE: the same on
    `$S/kit` (708789804) refuses Easy 2 ('Normal's plan refused on Easy'), so its BEFORE is Normal seed 2 at the same storey (the bank
    115 px from the side, run on by rule 1: the shape 4d copies) plus the refusal line. Push both to
    reference/qa-reports/ENG-EASY31-a/stills/ and message the lead; build nothing until it answers.
