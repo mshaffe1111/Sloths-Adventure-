@@ -1,0 +1,61 @@
+# ENG-EASY31-b: R-165.668 (+ .665) show-first stills, then the counts (box 1)
+
+## EXACT NEXT STEP (stamped Thu Dec 3 14:54 EST 2026 by `TZ=America/New_York date`; branch t-eng-easy31-b)
+1. **WAIT for the lead's go on the stills below** (step 1 of the brief). Nothing more is built until it answers.
+2. Step 2: when ENG-EASY31-a's runs land on origin/t-eng-easy31 (its REPORT step 2: lock-base/lock-fix, r1e by-cause base/fix,
+   readers-base/readers-fix, widen665-base.txt), `git merge origin/t-eng-easy31` (never force), read each and report each counts line:
+   3-1 Easy by cause base vs fix ('R-165.668 cause' must be 0 on fix); lockall base vs fix (every moved stage named; a moved SHIPPED
+   stage judged: seedlist <id> --check + castBots on its moved rolls, base vs fix, D170); tower.ts's 19 readers each alone base vs fix;
+   R-165.665's widening counts (0 and 0 over 200 => back to the lead as NOT REPRODUCED in easyMode, with the line).
+3. Then one line to the lead (its 12-03 message): would rule 4d reach ENG-WALL31-a's 3-1 layout 26 (seed 73, Easy) end 'a blind
+   running walk-off off the piece at x 881-1123, y 2717' (within TOWER.catchW 180 px of the side it faces, going down)? By reading the
+   geometry: the right side here is x 1280 (seed 2's run-on ends there on both settings), so 1123 is 157 px from it, inside 180; the
+   lead's ruling decides; do NOT merge t-eng-wall31.
+4. D168 text-readers (expected 224, LAND-1202-a p03) run before the FIRST push of any edit to src/game/gen2/*.ts or engine.ts (CI #126,
+   the lead's correction). This box edited no source: its pushes carry stills, logs and scratch tools only.
+
+## Step 1: the stills (show first)
+How (scratch only, NEVER pushed as code): two worktrees in this container's scratchpad, `kit` = origin/t-kit-w3a 708789804 (the BASE)
+and `kitfix` = 708789804 + origin/t-eng-easy31 e00d65c23 (clean merge 61e9db845, the FIX). In each, `tools/plant.mts` (copied to
+tools/ here) builds 3-1 seed 2 on Normal, packs its plan (seedList.ts packPlan, as finishProbe plants it) and writes a ONE-seed 3-1
+list (seedlistFile.ts writeSeedList: the list file and its provenIndex line), then replays the plan on Easy. Then `tools/shoot31.mjs`
+starts vite dev in that worktree (window.__engine), sets the setting in localStorage before load, loads `?layout=0&lessons=off`,
+`__play('3-1', 0)`, prints the loaded stage's pieces at y 2661 (the proof the right roll loaded), pins Pokey on the storey (shoot.mjs's
+pin rule) and shoots sideways 844x390 and upright 390x844, dsf 1, fresh context each.
+
+**The roll loaded, by the page's own pieces at y 2661** (logs/shoot-*.txt):
+- BEFORE, base 708789804, **Normal 2**: `solid 677-887`, `solid 987-1182` (the bank), `solid 1182-1280` (rule 1's run-on, 98 px, into
+  the right side at 1280).
+- BEFORE, base, **Easy 2**: REFUSED, nothing to shoot. The refusal line (logs/plant-base.txt, EXIT 0 of the script; the throw caught):
+  `gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 891-1134,
+  y 2661: 511 px to its landing (in view: within 300)`; Normal 2's own gen2.errors carry the same line ('on Easy: ...').
+- AFTER, fix, **Easy 2**: `solid 533-791`, `solid 891-1134` (the bank, Easy's landing pad +48 px puts its end 146 px from the side),
+  `solid 1134-1280` (**rule 4d's run-on, 146 px, into the right side at 1280**). Easy 2 replays Normal's plan with `errors: []`;
+  Normal 2 on the fix: `errors: []`, its pieces at y 2661 unchanged (677-887, 987-1182, 1182-1280).
+
+| still | what it shows |
+|---|---|
+| stills/before-normal2-land-x1050.png, -port-x1050 | Normal 2, Pokey on the bank |
+| stills/before-normal2-land-x1215.png, -port-x1215 | Normal 2, Pokey on rule 1's run-on against the right wall |
+| stills/after-easy2-land-x1000.png, -port-x1000 | Easy 2 on the fix, Pokey on the bank |
+| stills/after-easy2-land-x1190.png, -port-x1190 | Easy 2 on the fix, Pokey on rule 4d's run-on against the right wall |
+| *-boxes.png (if pushed) | the same frames with each piece at y 2661 outlined (yellow, its x span) and Pokey's box (cyan) |
+
+## Polish check (each still looked at the way Matt will on a phone)
+- after-easy2-land-x1190 / -port-x1190: the run-on draws as the same painted mossy stump top that rule 1's run-on draws on Normal
+  (before-normal2-land-x1215 / -port-x1215): a flat mossy top he stands on, roots running down, meeting the right side with no gap; level
+  with the bank. To scale: the stump top is about two Pokey-widths, his feet on the moss. It reads as something to stand on.
+- after-easy2-land-x1000: the bank and the stump read as one floor at his feet height; no floating piece, no seam visible at the join.
+- Named plainly: 3-1 is the dark stage ('still dark'): outside Pokey's light the bank is hard to see on both settings, BEFORE and AFTER
+  alike; that is the stage's look, not this change. Whether the 146 px box matches the painted stump's top edge to edge is what the
+  -boxes stills prove; until they are pushed, it is NOT claimed.
+
+## Learned
+- Two vite dev servers sharing one node_modules (a symlink) clash on the dep-optimize cache: the second page never got window.__play.
+  Shoot worktrees one at a time, or give each its own node_modules.
+- A shoot script that spawns vite through npx must exit itself (process.exit): killing the npx parent leaves vite holding the pipe.
+- `pkill -f <pattern>` inside a `bash -c` whose own command line holds that pattern kills the chain itself. Kill by PID (the brief's rule).
+
+## Lessons applied
+Show first (nothing built before the stills are judged); D151 (no roll number pinned in a test: none written); kill by PID; logs as .txt
+ending EXIT n.

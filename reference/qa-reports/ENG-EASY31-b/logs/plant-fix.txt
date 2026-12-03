@@ -1,0 +1,10 @@
+normal errors: []
+easy (Normal plan replayed) errors: []
+planted 3-1 seed 2 973 bytes
+N solid x 677 - 887 y 2661 w 210 18
+N solid x 987 - 1182 y 2661 w 195 19
+N solid x 1182 - 1280 y 2661 w 98 78
+E solid x 891 - 1134 y 2661 w 243 19
+E solid x 1134 - 1280 y 2661 w 146 78
+stage width 0
+EXIT 0
