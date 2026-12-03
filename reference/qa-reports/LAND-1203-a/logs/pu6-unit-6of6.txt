@@ -1110,3 +1110,363 @@ ok 182 - no animal can ever stand past the edge of its ground, even with a bad p
   duration_ms: 21.748328
   type: 'test'
   ...
+# Subtest: 1-4 normal: every petal on a paired stretch hangs between the pair and a two-hand climb takes it
+ok 183 - 1-4 normal: every petal on a paired stretch hangs between the pair and a two-hand climb takes it
+  ---
+  duration_ms: 3449.469354
+  type: 'test'
+  ...
+# Subtest: 1-4 easy: every petal on a paired stretch hangs between the pair and a two-hand climb takes it
+ok 184 - 1-4 easy: every petal on a paired stretch hangs between the pair and a two-hand climb takes it
+  ---
+  duration_ms: 2143.178982
+  type: 'test'
+  ...
+# Subtest: planted: a petal left on a vine's line (as 0.9.8 laid it) is missed by the two-hand climb
+ok 185 - planted: a petal left on a vine's line (as 0.9.8 laid it) is missed by the two-hand climb
+  ---
+  duration_ms: 186.85133
+  type: 'test'
+  ...
+# Subtest: two hands climb up 1.6x one hand, one hand slides down 2x (DK Jr.'s rule, measured on the engine)
+ok 186 - two hands climb up 1.6x one hand, one hand slides down 2x (DK Jr.'s rule, measured on the engine)
+  ---
+  duration_ms: 213.570189
+  type: 'test'
+  ...
+# Subtest: 1-4 normal: a two-hand climb up the whole paired column takes every petal in it, the top one too
+ok 187 - 1-4 normal: a two-hand climb up the whole paired column takes every petal in it, the top one too
+  ---
+  duration_ms: 1655.771277
+  type: 'test'
+  ...
+# Subtest: 1-4 easy: a two-hand climb up the whole paired column takes every petal in it, the top one too
+ok 188 - 1-4 easy: a two-hand climb up the whole paired column takes every petal in it, the top one too
+  ---
+  duration_ms: 2015.013636
+  type: 'test'
+  ...
+# Subtest: the adult (Normal): on flat ground he walks, never hops, and never "stops dead"
+ok 189 - the adult (Normal): on flat ground he walks, never hops, and never "stops dead"
+  ---
+  duration_ms: 999.214832
+  type: 'test'
+  ...
+# Subtest: the adult (Normal): at a ledge's end he takes off within edgeAim of it, once, and gets across
+ok 190 - the adult (Normal): at a ledge's end he takes off within edgeAim of it, once, and gets across
+  ---
+  duration_ms: 864.556198
+  type: 'test'
+  ...
+# Subtest: the adult (Normal): he stops dead only where something really blocks him, and that is where he jumps
+ok 191 - the adult (Normal): he stops dead only where something really blocks him, and that is where he jumps
+  ---
+  duration_ms: 406.065845
+  type: 'test'
+  ...
+# Subtest: the kid (Easy): on flat ground he walks, never hops, and never "stops dead"
+ok 192 - the kid (Easy): on flat ground he walks, never hops, and never "stops dead"
+  ---
+  duration_ms: 485.587376
+  type: 'test'
+  ...
+# Subtest: the kid (Easy): at a ledge's end he takes off within edgeAim of it, once, and gets across
+ok 193 - the kid (Easy): at a ledge's end he takes off within edgeAim of it, once, and gets across
+  ---
+  duration_ms: 773.248219
+  type: 'test'
+  ...
+# Subtest: the kid (Easy): he stops dead only where something really blocks him, and that is where he jumps
+ok 194 - the kid (Easy): he stops dead only where something really blocks him, and that is where he jumps
+  ---
+  duration_ms: 506.037056
+  type: 'test'
+  ...
+# Subtest: a climb he keeps falling back down: after the third fall from the same spot he is put past it, not left looping to the cap
+ok 195 - a climb he keeps falling back down: after the third fall from the same spot he is put past it, not left looping to the cap
+  ---
+  duration_ms: 1747.590984
+  type: 'test'
+  ...
+# Subtest: put past a puzzle room he goes on from there, not back into it: 6-3's seesaw reaches the shrine (the kid, every roll)
+ok 196 - put past a puzzle room he goes on from there, not back into it: 6-3's seesaw reaches the shrine (the kid, every roll)
+  ---
+  duration_ms: 12569.759826
+  type: 'test'
+  ...
+# Subtest: a room starts again only when he has fallen back down into it, never while he stands on its top (4-1's knot pulley lift)
+ok 197 - a room starts again only when he has fallen back down into it, never while he stands on its top (4-1's knot pulley lift)
+  ---
+  duration_ms: 10789.324716
+  type: 'test'
+  ...
+# Subtest: a rescue from no further on than the last one puts him further on, never back on the spot he just failed
+ok 198 - a rescue from no further on than the last one puts him further on, never back on the spot he just failed
+  ---
+  duration_ms: 246.837176
+  type: 'test'
+  ...
+# Subtest: 5-9's Easy goal rests on the kid's runs: re-measured, they are still the ones recorded (gen2/game.ts KID_RUNS_59)
+ok 199 - 5-9's Easy goal rests on the kid's runs: re-measured, they are still the ones recorded (gen2/game.ts KID_RUNS_59)
+  ---
+  duration_ms: 18257.48417
+  type: 'test'
+  ...
+# Subtest: 5-9's Easy goal is Matt's 5 of 18 and only has to be in the kid's reach; no re-record of the kid's runs moves it (R-165.496)
+ok 200 - 5-9's Easy goal is Matt's 5 of 18 and only has to be in the kid's reach; no re-record of the kid's runs moves it (R-165.496)
+  ---
+  duration_ms: 0.148975
+  type: 'test'
+  ...
+# Subtest: immobile: the boa (no speed of its own) is; the eagle (a sweeper) and the jaguar (it walks) are not
+ok 201 - immobile: the boa (no speed of its own) is; the eagle (a sweeper) and the jaguar (it walks) are not
+  ---
+  duration_ms: 0.598278
+  type: 'test'
+  ...
+# Subtest: Normal: a boa beaten by his stillness slides AWAY from him, off its bough's end and out of sight, then comes back home; never hurts
+ok 202 - Normal: a boa beaten by his stillness slides AWAY from him, off its bough's end and out of sight, then comes back home; never hurts
+  ---
+  duration_ms: 2.964433
+  type: 'test'
+  ...
+# Subtest: Normal: from the other side it slides the other way (away from him, whichever side he is on)
+ok 203 - Normal: from the other side it slides the other way (away from him, whichever side he is on)
+  ---
+  duration_ms: 4.95676
+  type: 'test'
+  ...
+# Subtest: Easy: a boa beaten by his stillness slides AWAY from him, off its bough's end and out of sight, then comes back home; never hurts
+ok 204 - Easy: a boa beaten by his stillness slides AWAY from him, off its bough's end and out of sight, then comes back home; never hurts
+  ---
+  duration_ms: 0.884073
+  type: 'test'
+  ...
+# Subtest: Easy: from the other side it slides the other way (away from him, whichever side he is on)
+ok 205 - Easy: from the other side it slides the other way (away from him, whichever side he is on)
+  ---
+  duration_ms: 0.70637
+  type: 'test'
+  ...
+# Subtest: a walking animal's flee is today's: it walks home (the ocelot beaten by stillness at home stays there), never the slide
+ok 206 - a walking animal's flee is today's: it walks home (the ocelot beaten by stillness at home stays there), never the slide
+  ---
+  duration_ms: 0.225957
+  type: 'test'
+  ...
+# Subtest: a chased-off boa never leaves through him: with him close on the side away from what scared it, it leaves the other way
+ok 207 - a chased-off boa never leaves through him: with him close on the side away from what scared it, it leaves the other way
+  ---
+  duration_ms: 0.585498
+  type: 'test'
+  ...
+# Subtest: in the real engine an animal gone on its own plays no knock-out: no landing burst where it went (the roost boa's brown burst)
+ok 208 - in the real engine an animal gone on its own plays no knock-out: no landing burst where it went (the roost boa's brown burst)
+  ---
+  duration_ms: 530.340632
+  type: 'test'
+  ...
+# Subtest: toy 1, the line on a bare floor: he runs 600 px and lets go; widest 357 +-10 px, bunched 1.0 +-0.2 s after he stands (2-3.md flight)
+ok 209 - toy 1, the line on a bare floor: he runs 600 px and lets go; widest 357 +-10 px, bunched 1.0 +-0.2 s after he stands (2-3.md flight)
+  ---
+  duration_ms: 237.733794
+  type: 'test'
+  ...
+# Subtest: toy 1 planted: with no pace cap the line never stretches (widest is the bunched 170 px), so the toy goes RED
+ok 210 - toy 1 planted: with no pace cap the line never stretches (widest is the bunched 170 px), so the toy goes RED
+  ---
+  duration_ms: 72.60966
+  type: 'test'
+  ...
+# Subtest: toy 2, the hop replay: the first little one hops where he hopped, each apex at his apex x +-4 px
+ok 211 - toy 2, the hop replay: the first little one hops where he hopped, each apex at his apex x +-4 px
+  ---
+  duration_ms: 37.96491
+  type: 'test'
+  ...
+# Subtest: toy 2 planted: a trail recorded only on the ground has no hops in it, so the toy goes RED
+ok 212 - toy 2 planted: a trail recorded only on the ground has no hops in it, so the toy goes RED
+  ---
+  duration_ms: 58.007808
+  type: 'test'
+  ...
+# Subtest: toy 3, the climb: while he climbs no little one passes the foot or leaves the ground; down 60 px on, they rejoin
+ok 213 - toy 3, the climb: while he climbs no little one passes the foot or leaves the ground; down 60 px on, they rejoin
+  ---
+  duration_ms: 0.812645
+  type: 'test'
+  ...
+# Subtest: toy 3 planted: with the WAIT ignored (his climb recorded as a walk) the line climbs the post after him, so the toy goes RED
+ok 214 - toy 3 planted: with the WAIT ignored (his climb recorded as a walk) the line climbs the post after him, so the toy goes RED
+  ---
+  duration_ms: 1.887849
+  type: 'test'
+  ...
+# Subtest: toy 3, the engine's mode: climbing, swinging, hanging and riding are holds; his own hop and a walk off an edge are walks (followPlay.ts)
+ok 215 - toy 3, the engine's mode: climbing, swinging, hanging and riding are holds; his own hop and a walk off an edge are walks (followPlay.ts)
+  ---
+  duration_ms: 0.382565
+  type: 'test'
+  ...
+# Subtest: toy 7, a step down (the lead's ruling 3:01 PM): he walks off a 60 px step and the line follows him down HIS way, none left in the air
+ok 216 - toy 7, a step down (the lead's ruling 3:01 PM): he walks off a 60 px step and the line follows him down HIS way, none left in the air
+  ---
+  duration_ms: 70.759015
+  type: 'test'
+  ...
+# Subtest: toy 7 planted: the contract as first written (a walk off an edge is a hold, opened only on the same ground) leaves the line at the lip
+ok 217 - toy 7 planted: the contract as first written (a walk off an edge is a hold, opened only on the same ground) leaves the line at the lip
+  ---
+  duration_ms: 63.865312
+  type: 'test'
+  ...
+# Subtest: toy 8, a drop deeper than a step (200 px > 90): the line waits at the lip and never goes over it
+ok 218 - toy 8, a drop deeper than a step (200 px > 90): the line waits at the lip and never goes over it
+  ---
+  duration_ms: 64.597595
+  type: 'test'
+  ...
+# Subtest: toy 8 planted: with no step limit the line goes over the 200 px drop after him
+ok 219 - toy 8 planted: with no step limit the line goes over the 200 px drop after him
+  ---
+  duration_ms: 70.927776
+  type: 'test'
+  ...
+# Subtest: toy 4, the heron reads the line: one still in the open is spooked back to the stretch start, one still in the reeds is not; never him
+ok 220 - toy 4, the heron reads the line: one still in the open is spooked back to the stretch start, one still in the reeds is not; never him
+  ---
+  duration_ms: 7.664191
+  type: 'test'
+  ...
+# Subtest: toy 4 planted: a watcher that reads him sees him (he stands still in the open beside the post), so the toy goes RED
+ok 221 - toy 4 planted: a watcher that reads him sees him (he stands still in the open beside the post), so the toy goes RED
+  ---
+  duration_ms: 7.137445
+  type: 'test'
+  ...
+# Subtest: toy 4, the look sweeps the stretch in WORLD x, past the view: a little one 600 px behind him upright is read
+ok 222 - toy 4, the look sweeps the stretch in WORLD x, past the view: a little one 600 px behind him upright is read
+  ---
+  duration_ms: 1.08111
+  type: 'test'
+  ...
+# Subtest: toy 5, the regroup at a flag: a lost heart re-forms the whole line, a spooked one too, bunched behind him
+ok 223 - toy 5, the regroup at a flag: a lost heart re-forms the whole line, a spooked one too, bunched behind him
+  ---
+  duration_ms: 0.381001
+  type: 'test'
+  ...
+# Subtest: toy 5 planted: a regroup that leaves a spooked one where it hid strands it at its reed, so the toy goes RED
+ok 224 - toy 5 planted: a regroup that leaves a spooked one where it hid strands it at its reed, so the toy goes RED
+  ---
+  duration_ms: 0.095823
+  type: 'test'
+  ...
+# Subtest: toy 6, the goal "bring N home": Normal 5, Easy 3 (goals.ts); freed ones do not open the door, home ones do
+ok 225 - toy 6, the goal "bring N home": Normal 5, Easy 3 (goals.ts); freed ones do not open the door, home ones do
+  ---
+  duration_ms: 204.929132
+  type: 'test'
+  ...
+# Subtest: toy 6 planted: a goal that counts the freed (no follow row) opens the door before anyone is home, so the toy goes RED
+ok 226 - toy 6 planted: a goal that counts the freed (no follow row) opens the door before anyone is home, so the toy goes RED
+  ---
+  duration_ms: 44.09231
+  type: 'test'
+  ...
+# Subtest: the engine: a lost heart re-forms the line bunched behind him at the flag (respawnAtCheckpoint), spooked ones too
+ok 227 - the engine: a lost heart re-forms the line bunched behind him at the flag (respawnAtCheckpoint), spooked ones too
+  ---
+  duration_ms: 105.612081
+  type: 'test'
+  ...
+# Subtest: the engine: the line paddles over splash-back water on his path and nobody is hurt (no life, no heart)
+ok 228 - the engine: the line paddles over splash-back water on his path and nobody is hurt (no life, no heart)
+  ---
+  duration_ms: 44.99871
+  type: 'test'
+  ...
+# Subtest: toy 4, the engine: on a stage whose little ones follow him, the watcher never reads HIM (no dive, no heart) standing in the open
+ok 229 - toy 4, the engine: on a stage whose little ones follow him, the watcher never reads HIM (no dive, no heart) standing in the open
+  ---
+  duration_ms: 64.424115
+  type: 'test'
+  ...
+# Subtest: toy 4 planted, the engine: without the follow row the same stretch is the eagle, which reads him in the open, so the toy goes RED
+ok 230 - toy 4 planted, the engine: without the follow row the same stretch is the eagle, which reads him in the open, so the toy goes RED
+  ---
+  duration_ms: 37.323971
+  type: 'test'
+  ...
+# Subtest: A-12 an update error on every other frame ends the stage cleanly (onFatal), not 10 s of a half-applied stage
+ok 231 - A-12 an update error on every other frame ends the stage cleanly (onFatal), not 10 s of a half-applied stage
+  ---
+  duration_ms: 454.916471
+  type: 'test'
+  ...
+# Subtest: A-12 an update error on every third frame ends the stage too
+ok 232 - A-12 an update error on every third frame ends the stage too
+  ---
+  duration_ms: 187.870118
+  type: 'test'
+  ...
+# Subtest: A-12 control: an error once in four frames, or once in ten, for a whole minute never ends the stage
+ok 233 - A-12 control: an error once in four frames, or once in ten, for a whole minute never ends the stage
+  ---
+  duration_ms: 881.57414
+  type: 'test'
+  ...
+# Subtest: a 236 px bounce wall (206 over the cap) is refused while no stage teaches the bounce + air jump; passes once one does (planted)
+ok 234 - a 236 px bounce wall (206 over the cap) is refused while no stage teaches the bounce + air jump; passes once one does (planted)
+  ---
+  duration_ms: 1.028624
+  type: 'test'
+  ...
+# Subtest: the builder holds a bounce wall to the bounce alone while no stage teaches the bounce + air jump: a toy section (planted)
+ok 235 - the builder holds a bounce wall to the bounce alone while no stage teaches the bounce + air jump: a toy section (planted)
+  ---
+  duration_ms: 819.343825
+  type: 'test'
+  ...
+# Subtest: a stage the old builder laid is judged by the closed form even when its id has a JUDGED row; a gen2-built stage by the arcs
+ok 236 - a stage the old builder laid is judged by the closed form even when its id has a JUDGED row; a gen2-built stage by the arcs
+  ---
+  duration_ms: 9572.945733
+  type: 'test'
+  ...
+# Subtest: 1-1 as Play builds it is still judged on its arcs (nothing moves)
+ok 237 - 1-1 as Play builds it is still judged on its arcs (nothing moves)
+  ---
+  duration_ms: 252.994845
+  type: 'test'
+  ...
+# Subtest: earthHoles: a hole is a span with no earth (90 px deep) at any depth; logs and boughs over it do not fill it (planted)
+ok 238 - earthHoles: a hole is a span with no earth (90 px deep) at any depth; logs and boughs over it do not fill it (planted)
+  ---
+  duration_ms: 1.157202
+  type: 'test'
+  ...
+# Subtest: 1-1 normal, layouts 1-4: every hole in its earth is one soft zone and one put-back Drop, lip to lip
+ok 239 - 1-1 normal, layouts 1-4: every hole in its earth is one soft zone and one put-back Drop, lip to lip
+  ---
+  duration_ms: 846.725381
+  type: 'test'
+  ...
+# Subtest: 1-1 easy, layouts 1-4: every hole in its earth is one soft zone and one put-back Drop, lip to lip
+ok 240 - 1-1 easy, layouts 1-4: every hole in its earth is one soft zone and one put-back Drop, lip to lip
+  ---
+  duration_ms: 610.384547
+  type: 'test'
+  ...
+# Subtest: 1-2 Normal (no softFalls in its brief) lays no soft zone over a hole: its hollows stay hard
+ok 241 - 1-2 Normal (no softFalls in its brief) lays no soft zone over a hole: its hollows stay hard
+  ---
+  duration_ms: 410.577975
+  type: 'test'
+  ...
+# Subtest: a hole under the route is still a drop to the drop verdicts (look-lies, lethal, untyped)
+ok 242 - a hole under the route is still a drop to the drop verdicts (look-lies, lethal, untyped)
+  ---
+  duration_ms: 0.535085
+  type: 'test'
+  ...

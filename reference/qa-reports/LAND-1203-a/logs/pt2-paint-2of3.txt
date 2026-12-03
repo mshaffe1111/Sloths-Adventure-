@@ -1,0 +1,4 @@
+# cmd: bash /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/jobs/t2-paint-2of3.sh
+# tree: 1c3fdc8e98c3 (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
+# start: 3:44:45 PM ET Thu 12-03
+paintcheck: stages per part 0/3: 34, 1/3: 34, 2/3: 34; this run part 2/3
