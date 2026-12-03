@@ -376,10 +376,13 @@ test('--check names every refused listed roll by cause and checks the rest: a pl
   const planted: typeof real = (st, d) => { if (st.gen2.seed === seeds[1] && d === 'normal') throw new TowerRefusal(MISS); return real(st, d); };
   // (a) the base's path: the plant reaches the real build, and the list's breaches throw at it (what --check did: RED)
   assert.throws(() => seedListBreaches(cfg, row.kit, seeds, 0, undefined, planted), TowerRefusal, 'the plant reaches the build');
-  // (b) the check's list pass names it, by seed, setting and cause, and still checks the other two (clean: no line)
+  // (b) the check's list pass names it, by seed, setting and cause, and still checks the other two (clean: no line). Easy's build lays
+  // Normal's plan first and judges it with the Normal judge (pipeline.ts buildRolledOn, the `n` build: `req.also?.(n, 'normal')`), so a
+  // refusal of Normal's plan refuses the roll on BOTH settings, as on 3-1 ("Normal's plan refused on Easy", ENG-WALL31-e mine log)
   const got = L.listedBreaches(cfg, row.kit, seeds, 0, undefined, planted);
-  assert.deepEqual(got.refused.map((r) => [r.seed, r.difficulty, r.cause]), [[seeds[1], 'normal', 'unmendable miss: tower: a run end in the wrong-OPEN band']]);
-  assert.deepEqual(got.lines, [`1-1 seed ${seeds[1]} normal: refused: ${new TowerRefusal(MISS).message}`], 'the refused roll is a breach line: the check never passes on it (law 22)');
+  const C = 'unmendable miss: tower: a run end in the wrong-OPEN band';
+  assert.deepEqual(got.refused.map((r) => [r.seed, r.difficulty, r.cause]), [[seeds[1], 'normal', C], [seeds[1], 'easy', C]]);
+  assert.deepEqual(got.lines, (['normal', 'easy'] as const).map((d) => `1-1 seed ${seeds[1]} ${d}: refused: ${new TowerRefusal(MISS).message}`), 'the refused roll is a breach line on each setting: the check never passes on it (law 22)');
   assert.equal(L.refusedLine(got.refused, seeds.length), 'refused 1 of 3 listed: unmendable miss: tower: a run end in the wrong-OPEN band x 1');
   // (c) the success path is the old one: no refusal, the same lines as seedListBreaches, nothing refused, no count line
   const clean = L.listedBreaches(cfg, row.kit, seeds, 0, undefined, real);
