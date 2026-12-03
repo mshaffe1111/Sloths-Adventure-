@@ -139,6 +139,8 @@ Everything else is yours on his standing permission (11-07).
    **A 'he stands on X' still is judged by the page's numbers (CI #127, 12-03).** Its dump prints his feet y and grounded=true after he
    settles by physics, and X's top y; they agree within 2 px, or the still proves nothing about standing. A still that pins him is
    labelled PINNED. Look for the numbers before the picture.
+   **A brief that adds height names the lid rule as a reader (CI #128, 12-03)**, and a ruling that caps by an inventory number first asks the
+   row's basis (CI #129, 12-03): a number the draw code wrote for itself is not a cap.
    **Count the lanes before EVERY create_session (CI #94, 11-26).** The cap (Matt 11-27, R-165.547: at most 4 COUNTED lanes; a lane is a session
    doing new work; ENG-SIM is paused, R-165.500) is checked first: a lane that waits on another lane's landing is QUEUED, not started; a tail running only the gates of
    its frozen candidate does not count, but it is archived the moment it reports. Over the cap, the newest waiting lane hands over.
