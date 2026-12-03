@@ -23,6 +23,7 @@ import { finish26, kitLib26 } from './worlds/w2Arc26.ts';
 import { kitLib27 } from './worlds/w2Arc27.ts';
 import { finish29, kitLib29 } from './worlds/w2Arc29.ts';
 import { kitLib31, w3World } from './worlds/w3.ts';
+import type { W3Decor } from '../w3Art.ts';
 import type { Difficulty } from '../difficulty.ts';
 import { JUDGED } from './reach.ts';
 import type { WorldKit } from './types.ts';
@@ -57,10 +58,20 @@ const WORLD: Record<string, WorldFinish> = { w1: W1, 'w1-12': W1, 'w1-14': W1, '
 /** the kits' own finishes, run after the world's (by kit name) */
 const FINISH: Record<string, ListedStage['finish']> = { 'w1-14': finish14 as ListedStage['finish'], 'w1-16': finish16 as ListedStage['finish'], 'w1-17': finish17 as ListedStage['finish'], 'w1-18': finish18 as ListedStage['finish'], 'w1-19': finish19 as ListedStage['finish'], 'w2-21': finish21 as ListedStage['finish'], 'w2-23': finish23 as ListedStage['finish'], 'w2-26': finish26 as ListedStage['finish'], 'w2-29': finish29 as ListedStage['finish'] };
 
+/** a row's World 3 start pictures (stageTable.ts `w3decor`), added to proto.w3decor after its world's finish, placed about his spawn and the
+ *  piece he spawns on (the highest piece under his spawn x at or below his feet). Pictures only: no platform, collider or random draw, so
+ *  every roll, judge and bot reads the stage as before (the lock moves only by proto.w3decor). A row that declares none keeps its finish */
+const withStartDecor = (base: WorldFinish, decor: StageRow['w3decor']): WorldFinish => !decor?.length ? base : (st, squirrels, difficulty) => {
+  const done = base(st, squirrels, difficulty);
+  const s = done as unknown as { spawnX: number; spawnY: number; platforms: ReadonlyArray<{ x: number; y: number; width: number }>; proto?: { w3decor?: W3Decor[] } };
+  const under = s.platforms.filter((p) => p.x <= s.spawnX && s.spawnX <= p.x + p.width && p.y >= s.spawnY - 4).sort((a, b) => a.y - b.y)[0];
+  if (under && s.proto) s.proto.w3decor = [...(s.proto.w3decor ?? []), ...decor.map((d) => ({ n: d.n, x: s.spawnX + d.dx, b: under.y + d.db, w: d.w, ...(d.front ? { front: true } : {}) }))];
+  return done;
+};
 /** the rows, from the ONE stage table (worlds/stageTable.ts, world data): each stage's kit and its own flags */
-const listedOf = (r: Pick<StageRow, 'kit' | 'squirrels' | 'firstRun' | 'pick'>): ListedStage => ({
+const listedOf = (r: Pick<StageRow, 'kit' | 'squirrels' | 'firstRun' | 'pick' | 'w3decor'>): ListedStage => ({
   kit: KITS[r.kit],
-  world: WORLD[r.kit],
+  world: withStartDecor(WORLD[r.kit], r.w3decor),
   ...(FINISH[r.kit] ? { finish: FINISH[r.kit] } : {}),
   ...(r.squirrels ? { squirrels: true as const } : {}),
   ...(r.firstRun ? { firstRun: true as const } : {}),

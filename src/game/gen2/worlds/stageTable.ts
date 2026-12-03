@@ -10,6 +10,7 @@
  * it, entering its rows in reach.ts and giving its row `judged`.
  */
 import type { BuildRequest } from '../types.ts';
+import type { W3Piece } from '../../w3Art.ts';
 import type { Travel } from '../../stageKit.types.ts';
 import type { ReachScope } from '../verdicts.types.ts';
 import { FIRST_RUN_11 } from '../firstRun11.ts';
@@ -29,6 +30,10 @@ export interface StageRow {
   judged?: ReachScope;
   /** played when its list cannot be had: one listed seed with its proven plan (seedList.ts standIn) */
   standIn?: NonNullable<BuildRequest['replay']>;
+  /** World 3 pictures laid about his start (listed.ts withStartDecor fills proto.w3decor from them; engine.ts drawW3Decor draws them):
+   *  DRESSING ONLY, no footing, collider or random draw, so no roll moves. Each: the piece, its centre `dx` px from his spawn, its bottom
+   *  `db` px below the top of the piece he spawns on, its width; `front` draws it over him */
+  w3decor?: ReadonlyArray<{ n: W3Piece; dx: number; db: number; w: number; front?: true }>;
 }
 
 export const STAGE_TABLE: Readonly<Record<string, StageRow>> = {
@@ -92,7 +97,9 @@ export const STAGE_TABLE: Readonly<Record<string, StageRow>> = {
   //  Matt's test link as a playable draft (the lead's order 12-01, KIT-W3a box ah); its seed list holds R1-clean rolls only)
   // (its stand-in, R-165.661: a listed seed by its proven plan, played while its list is away; standIn31.ts, held to the list by
   //  standIn31.test.ts)
-  '3-1': { kit: 'w3-31', standIn: STAND_IN_31 },
+  // (its start: the grotto mouth behind him on the start ledge, as the hand-built 3-1 began (its beat 'Start: the grotto mouth', deleted
+  //  with it in bc132b13a); the lead's ruling 12-03 (REL-0106, artUse: the mouth is World 3 art nothing else draws))
+  '3-1': { kit: 'w3-31', standIn: STAND_IN_31, w3decor: [{ n: 'grottoMouth', dx: 20, db: 8, w: 320 }] },
 };
 
 /**
