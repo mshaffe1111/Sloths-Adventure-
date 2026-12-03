@@ -9,7 +9,8 @@ BUILT (each RED/GREEN line below in "Step 4 so far"): data 81b743465 (meets on t
 --emit), the planted test ff2587f48 (RED), the code cb181a294 + 5bf012428 (GREEN). NOT done, in order:
 1. READ the runs I started (D59: UNRUN until their EXIT line): readers each alone then the full unit suite, alone, on 5bf012428
    (tools/readers-d.sh in ../wt-readers: logs/readers-5bf012428.txt vs ENG-PERCH-b/logs/readers-base-1451a3bfa.txt row by row, then
-   logs/unit-full-5bf012428.txt); the base lock (logs/lock-run-1451a3bfa.txt, --out logs/lock-1451a3bfa.txt); the AFTER stills
+   logs/unit-full-5bf012428.txt); the base lock: DONE, `lock: wrote 3264 builds of 102 stages` EXIT 0 (logs/lock-run-1451a3bfa.txt, --out logs/lock-1451a3bfa.txt); the lock on
+   5bf012428 with `--check` against it (../wt-lockbase, logs/lock-run-5bf012428.txt, --out logs/lock-5bf012428.txt; 0 moves expected); the AFTER stills
    (tools/after-d.sh: W1 W3 W4 W9 W10 up and side on 5bf012428's fresh dev build, dumps logs/dump-after-*.txt). The AFTER stills ARE read (below); the readers had 8 of 34 rows when stamped (UNRUN); the full suite starts after them.
 2. Judge the AFTER stills at phone size, up and side, against the lead's two watch items: W9 at k 1, the green shoot on the stump's top
    about a head high beside his feet (judged below: a sprout, not a spike, by my eye; the lead's call); W4's pillar top: DONE, on the
