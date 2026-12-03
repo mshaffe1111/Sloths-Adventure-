@@ -1,0 +1,2 @@
+3-1 layouts 1-100 x normal, easy: builds refused 0 (REFUSED lines); run ends 29153; in the wrong-OPEN band 0; base->fix moved: walled->OPEN 0, open->WALLED 0
+EXIT 0

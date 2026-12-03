@@ -2,23 +2,30 @@
 
 Branch t-eng-wall31, from t-eng-w3 1451a3bfa. Code fix at ba060c5c5; the realPlay-flown test at 797b4030d.
 
-## EXACT NEXT STEP (stamped at the box line; see the stamp in the last section)
+## EXACT NEXT STEP (stamped Thu Dec  3 14:37:21 EST 2026, at the box line)
 
-Runs started in this container that finish here (logs stream into `logs/`, each ends `EXIT n`):
-1. `logs/base/SUMMARY.txt` and `logs/fix/SUMMARY.txt`: each of the 31 test files that read tower.ts / dark.ts / towerRoute.ts, ALONE,
-   on base 1451a3bfa and on fix ba060c5c5. Next: diff the two summaries file by file; any file whose pass/fail differs is read, and a
-   red on the fix is either a real move (judged below) or a defect to fix. Logs:
-   reference/qa-reports/ENG-WALL31-a/logs/base|fix/<file>.txt.
-2. `logs/lock-base-1451a3bfa.txt` / `logs/lock-fix-ba060c5c5.txt` (lockall --layouts 16, json in the scratchpad: lock-base.json,
-   lock-fix.json). Next: `npx tsx tools/engine/lockall.ts --layouts 16 --check <lock-base.json>` on the fix tree, or diff the two jsons
-   with reference/qa-reports/ENG-LINE31-h/probe/lockdiff.mjs; name every moved stage. Expected movers: the towers (1-4, 2-6, World 3's
-   3-1) where a laid end changes reading; nothing else reads walledEnd.
-3. For every SHIPPED stage that moves (1-4, 2-6 or any 1-x/2-x): `npx tsx tools/engine/seedlist.ts <id> --check` on base and fix, and
-   `npx tsx tools/inspect/castBots.ts --stage <id> --seeds <moved rolls> --setting both` before/after (D170). Not started yet: wait for the
-   lock to name them (CPU is full with 6 runs).
-4. 3-1 on the kit (scratch merge 27e033551 = t-kit-w3a 70878980 + ba060c5c5, never pushed): `logs/seedlist-3-1-check-KIT-70878980.txt`
-   vs `logs/seedlist-3-1-check-KITMERGE-27e033551.txt` (100 listed layouts x Normal and Easy = 200 rolls, the finish probe verdict among
-   the verdicts; its "refused by each name" line is the refusal-by-cause table the lead asked for), and `logs/bandscan-3-1-KITMERGE-27e033551.txt`.
+Runs started in this container keep going and write into `logs/` (each ends `EXIT n`); the scratch trees are in /tmp/claude-0/-home-user-Sloths-Adventure-/9f07bb63-9acf-5f8a-9476-d59a0dd28400/scratchpad/ (base = 1451a3bfa,
+fix = ba060c5c5, kit = the scratch merge 27e033551 = t-kit-w3a 70878980 + ba060c5c5, never pushed; kitbase = 70878980). In order:
+1. THE LOCK. Base done: `logs/lock-base-1451a3bfa.txt` 'lock: wrote 3264 builds of 102 stages EXIT 0', json pushed as
+   `logs/lock-base-1451a3bfa.json`. Fix: `logs/lock-fix-ba060c5c5.txt` (json /tmp/claude-0/-home-user-Sloths-Adventure-/9f07bb63-9acf-5f8a-9476-d59a0dd28400/scratchpad/lock-fix.json). When it ends EXIT 0: copy the json to
+   `logs/lock-fix-ba060c5c5.json`, run `node reference/qa-reports/ENG-LINE31-h/probe/lockdiff.mjs logs/lock-base-1451a3bfa.json
+   logs/lock-fix-ba060c5c5.json > logs/lockdiff-base-vs-fix.txt`, and name every moved stage and part in this REPORT with why (only the
+   towers read walledEnd: expect 1-4, 2-6 and World 3's 3-x; anything else moving is a defect to trace).
+2. SHIPPED MOVERS. For each moved 1-x / 2-x stage: `npx tsx tools/engine/seedlist.ts <id> --check` on base and on fix (each tree), and
+   `npx tsx tools/inspect/castBots.ts --stage <id> --seeds <the moved layouts> --setting both` before/after (D170). Two long runs at a time.
+3. THE 31 READER FILES, each alone: `logs/base/SUMMARY.txt` vs `logs/fix/SUMMARY.txt` (dark.test.ts base: tests 25 pass 25). When both end
+   'LANE DONE', compare file by file (each file's base count is the base line); a fix red is re-run ALONE on a quiet CPU before it is read
+   (6+ runs shared 4 CPUs), then judged a real move or fixed.
+4. THE BAND COUNT (the lead's ruling (2); bar 0): `logs/bandscan-3-1-KITMERGE-27e033551.txt` (3-1, 100 layouts x Normal, Easy on the merge),
+   `logs/bandscan-1-4-FIX-ba060c5c5.txt`, `logs/bandscan-2-6-FIX-ba060c5c5.txt`. Their last line counts ends 'in the wrong-OPEN band' and
+   'of them the wall band'; every BAND line names layout, seed, setting and the end. Any count above 0 goes to the lead as its own defect,
+   by seed (no loosening, no re-read). Before: `logs/bandscan-3-1-KIT-70878980.txt` = 200 rolls built, 0 refused, 29153 run ends.
+5. THE REFUSED 3-1 PLAN (the lead's ruling (1): do NOT rebuild 3-1's list): copy every 'REFUSED layout <n> seed <s> <setting>: ...' line
+   of `logs/bandscan-3-1-KITMERGE-27e033551.txt` into this REPORT (first seen: Easy, 'tower: unmendable miss: tower: a blind running
+   walk-off off the piece at x 881-1123, y 2717: 498 px to its landing (in view: within 300)'), with a note that ENG-EASY31-b's rule 4d
+   toWall (80733d182) lands in the same batch and may mend that end. Cross-check with `logs/seedlist-3-1-check-KIT-70878980.txt` vs
+   `logs/seedlist-3-1-check-KITMERGE-27e033551.txt` (their 'refused by each name' line is the refusal-by-cause table, before vs after).
+6. Push the logs (`git ls-files reference/qa-reports/ENG-WALL31-a/logs` names each), message '@parent' with every count line.
 
 ## What was wrong (root cause)
 
@@ -94,7 +101,9 @@ he walks off).
 
 ## Lock, shipped stages, seed lists
 
-Pending (EXACT NEXT STEP 2-4). Nothing in this box is claimed about the lock or any seed list yet.
+Base lock done (3264 builds of 102 stages, EXIT 0, json pushed). The fix lock, the shipped seed lists and castBots are pending (EXACT
+NEXT STEP 1-2). Nothing in this box is claimed about a moved stage yet. 3-1 on the kit: before (70878980) 200 rolls built, 0 refused;
+after (the merge) at least one listed plan is refused on Easy (EXACT NEXT STEP 5).
 
 ## Polish check
 
