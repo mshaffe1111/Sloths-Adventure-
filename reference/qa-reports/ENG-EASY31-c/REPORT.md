@@ -82,7 +82,9 @@ bare draw clips) or scale it to Pokey (the inventory's pokey_scale) and the lead
   meets nothing at its height; reads as a tall stump he would have to climb, not a floor. ROUGH (the defect).
 - before-marked-before-normal2-land-x1050: the same on Normal, ~81 px. ROUGH (the same defect, rule 1).
 - MOCK-zoom-after-easy2-land-x1000: the stump top level with the bank's top, one floor at his feet; too big a stump and unlit (named above).
-- Upright: not shot this box (b's upright stills show the same geometry; the AFTER must be shot upright before it is called done).
+- Upright (b's after-easy2-port-x1000, looked at full size): the same float. The stump's mossy top at screen y ~250 against the bank's
+  floor at ~335 (zoom 0.88: about 95 world px), the vine's glowing top at the floor line, the stump body below it. ROUGH (the same
+  defect). No AFTER was built, so no AFTER upright exists: the R-165.687 box shoots both orientations.
 - Named: b's stills pinned Pokey ~50 px ABOVE the run-on (feet at ~y 2612, screen 185 against the floor line at 220): its x1190/x1215
   stills show him in the air beside the stump top, not standing on the run-on. A shooter must prove his feet on the floor first.
 
