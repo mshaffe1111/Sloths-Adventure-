@@ -1,6 +1,6 @@
 # ENG-PERCH-c: R-165.687 body rule (c), the perch frame's body (picked up from ENG-PERCH-b)
 
-## EXACT NEXT STEP (stamped Thu Dec  3 16:23:01 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch-c, code head 92a5fce4f, test head 749c6085a)
+## EXACT NEXT STEP (stamped Thu Dec  3 16:25:16 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch-c, code head 92a5fce4f, test head 749c6085a)
 Built and pushed: body rule (c), planted RED first, GREEN on the fix. NOT done: the two-size mock (the lead's answer 2), the target
 column (answer 3, waits on the pick), the rest of step 5. In order:
 0. THE LEAD'S ANSWERS (its message after 4a83398df; they stand): (1) W9's cut phase FIRST, then the mock: planted and built here
@@ -16,14 +16,12 @@ column (answer 3, waits on the pick), the rest of step 5. In order:
    CAUTION (my miss): to run that RED I wrote the new test into the 7dbd1fa3d worktree where the full unit suite was running, for about
    25 s (16:22:2x), then restored it. If logs/unit-full-7dbd1fa3d.txt shows perchBody failing with "trunk pieces cut", that is this, not
    the code: re-run the full suite on the final head anyway.
-1. W9 IS STILL ROUGH AFTER (c) (stills/pair2-9-1-p54.png on 92a5fce4f, right half; pair-9-1-p54.png on 7dbd1fa3d): the charred stump
-   nearly vanishes behind the ladder; what reads is a slab on a ladder. NOT the cut's phase: 92a5fce4f lays the cut at the climb loop's
-   own piece places (counted up from the foot) and the still is the same. Facts for the hunt: W9's kit 'trunk' frame IS the see-through
-   ladder (775 0 243 398; alpha >= 128 on 43%; looked at on magenta); the stump frame is 304 x 380, walk_y 10, drawn at k 0.422 (128 x 160
-   world), so PERCH_FADE_FROM keeps it solid only to world y 389 (the slab bough covers 324-371), fading to 0 at 482. Between the rails
-   the stump should show from 371 to about 440 and does not. Next: bake perchBody for W9 alone in a page (or node-canvas) and look at
-   the canvas itself: is it the cut (the ladder at 84/k frame px, centred on tx 153), the fade, or the frame's own picture (is the body
-   narrower than the rails' gap)? If the body sits inside the ladder's width, a see-through climb should not cut at all (ask the lead).
+1. W9, FOUND AT THE LINE: THE BAKE IS RIGHT. tools/perchbake-c.mjs saved the page's own baked canvas (stills/bake-9-1-92a5fce4f.png, on
+   magenta): the stump whole, the ladder cut out rail for rail and rung for rung, the body showing between the rails and fading out at
+   the bottom. At full size (stills/zoom-9-1-92a5fce4f-up.png, the upright still cropped, not halved) the charred body IS there behind the
+   ladder, between its rails, fading down; the half-size pair hid it (dark stump, dark ladder, dusk). So W9 now reads as a slab on a
+   ladder with a dark stump behind it: whether that is enough is the lead's eye, in the mock. The stump's top rim is the slab's grey and
+   blends into it.
 2. Look at W1 (stills/pair-1-4-p30.png) and W10 (pair-10-1-p51.png) with the lead: the climb trunk now passes in front of the stump from
    just under its rim (PERCH_TRUNK_IN 6, soft over 14) and the body fades out under it; W1 reads as a kapok climbing up the front of the
    stump, its straight column edge plain on the stump's face. It is the ruling as written; the lead judges it.
@@ -102,7 +100,9 @@ pair-4-2-p8.png, pair-10-1-p51.png (left before, right after).
   behind. The body no longer ends in the air: it fades out into the dark under the bough. The climb trunk now runs up in FRONT of the
   stump's face to just under its rim. NOT a stump on a pole any more, but the trunk's straight edges show as a column laid on the stump:
   MILD ROUGH, the lead's eye (step 2).
-- W9 9-1 up / side (pair-9-1-p54; pair2-9-1-p54 on 92a5fce4f, the same): ROUGH. He stands on the slab (326 = 326, grounded), but the charred stump is nearly gone behind the
+- W9 9-1 up / side (pair-9-1-p54; pair2-9-1-p54 on 92a5fce4f; zoom-9-1-92a5fce4f-up at full size): at half size it read as gone; at
+  full size the body is behind the ladder between its rails, dark on dark, fading down (the bake: bake-9-1-92a5fce4f.png). MILD ROUGH
+  (dark on dark), the lead's eye. Earlier text in this line: He stands on the slab (326 = 326, grounded), but the charred stump is nearly gone behind the
   ladder; what is left reads as a slab on a ladder. Step 1.
 - W4 4-2 up / side (pair-4-2-p8): the gnarled body now runs down and left BEHIND the blue-grey climb pillar and fades out; he stands in
   its crook (329 = 329, grounded). Reads right. The pillar's square top still stands over the floor beside him (answer 5: not checked yet).
