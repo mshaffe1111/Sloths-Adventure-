@@ -1,0 +1,4 @@
+src/game/art/invDress.test.ts: tests 6 pass 6 fail 0 (exit 0)
+src/game/art/inventory.test.ts: tests 10 pass 10 fail 0 (exit 0)
+src/game/bankCull.test.ts: tests 2 pass 2 fail 0 (exit 0)
+src/game/boughSpans.test.ts: tests 2 pass 2 fail 0 (exit 0)
