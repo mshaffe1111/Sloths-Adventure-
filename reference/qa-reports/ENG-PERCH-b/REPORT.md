@@ -99,7 +99,9 @@ stumps.test.ts fails 1 of 3 on the BASE too (a log on a stump, conditions 1): no
 | src/game/gen2/brickSlots.test.ts | tests 5 pass 5 fail 0 (exit 0) | tests 5 pass 5 fail 0 (exit 0) | PASS (same as base; finished after the line, log EXIT 0) |
 | src/game/dressArt.test.ts | tests 2 pass 2 fail 0 (exit 0) | tests 2 pass 2 fail 0 (exit 0) | PASS (same as base; finished after the line, log EXIT 0) |
 
-Full unit suite (the CLAUDE.md line) on 795933d73: logs/unit-full-795933d73.txt, started near the line: UNRUN until its EXIT line is read.
+Full unit suite (the CLAUDE.md line) on 795933d73: logs/unit-full-795933d73.txt, finished after the line: # tests 4590, # pass 4587, # fail 0,
+# todo 3 (the three marked TODO: R-165.312 flag placer, the 4-3 boulder wall check twice; not this lane), EXIT 0. src/game/mixer/ is not in
+that line's globs, so stumps.test is read only in the readers table above (its 1 fail is on the base too).
 
 ## The lock
 PASS: `npx tsx tools/engine/lockall.ts --layouts 16 --out` on the base 1451a3bfa (logs/lock-1451a3bfa.txt: wrote 3264 builds of 102
