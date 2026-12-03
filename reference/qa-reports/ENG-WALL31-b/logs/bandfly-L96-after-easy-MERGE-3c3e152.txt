@@ -1,0 +1,9 @@
+3-1 L96 normal seed 306124 easy=false: end x 624 y 7469 dir -1; walledEnd fall=false off=true (HANG fall 11.4 off 15.8)
+  piece solid x 446-591 top 7387 h 90 (face 33.0 px past the end, top 82.0 px over his feet)
+  piece solid x 624-745 top 7469 h 24 (face -121.0 px past the end, top 0.0 px over his feet)
+ENGINE OPEN: he falls off (x 610.0, feet 16.7 px under the run; middle reached 14.0 px past the end)
+3-1 L96 after-easy seed 306124 easy=false: end x 624 y 7469 dir -1; walledEnd fall=false off=true (HANG fall 11.4 off 15.8)
+  piece solid x 446-591 top 7387 h 90 (face 33.0 px past the end, top 82.0 px over his feet)
+  piece solid x 624-745 top 7469 h 24 (face -121.0 px past the end, top 0.0 px over his feet)
+ENGINE WALLED: he stops, his middle 14.0 px past the end (x 610.0), 150 frames
+EXIT 0

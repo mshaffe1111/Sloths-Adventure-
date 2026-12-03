@@ -1,13 +1,14 @@
 // ENG-WALL31-b (R-165.684 show first): fly a band end on the real engine (RealPlay, the stage as Play builds it) on the setting given:
 // stand him on the run 120 px in from the end, walk toward it, and print whether he stops (and where) or falls off, next to the pieces
 // past the end and walledEnd's two readings (HANG.fall, HANG.off).
-// usage: npx tsx probe/bandfly.mts <tree> <stage> <layout> <normal|easy> <end x> <run y> <dir -1|1>
+// usage: npx tsx probe/bandfly.mts <tree> <stage> <layout> <normal|easy|after-easy> <end x> <run y> <dir -1|1>
 import path from 'node:path';
 const [rootA, id, lay, diff, ex, ey, dr] = process.argv.slice(2);
 const root = path.resolve(rootA), end = +ex, y = +ey, dir = +dr as -1 | 1;
 await import(path.join(root, 'src/game/headlessDom.ts'));
-const { setDifficulty } = await import(path.join(root, 'src/game/difficulty.ts'));
-setDifficulty(diff as 'easy' | 'normal');
+const { setDifficulty, switchDifficulty } = await import(path.join(root, 'src/game/difficulty.ts'));
+// ('after-easy': Normal right after a switch from Easy in the menu (switchDifficulty), easeInShare 1 on the first stage after it)
+if (diff === 'after-easy') { setDifficulty('easy'); switchDifficulty('normal'); } else setDifficulty(diff as 'easy' | 'normal');
 const { RealPlay } = await import(path.join(root, 'src/game/realPlay.ts'));
 const { walledEnd, HANG } = await import(path.join(root, 'src/game/gen2/tower.ts'));
 const r = new RealPlay(id, +lay);

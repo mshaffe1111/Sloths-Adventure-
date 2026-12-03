@@ -3,21 +3,48 @@
 Branch t-eng-wall31-b from origin/t-eng-wall31 a853dd14b. Trees used (scratch, never pushed): base-built kit = t-kit-w3a 70878980;
 fix = ba060c5c5 (a's walledEnd); merge = 70878980 + ba060c5c5 rebuilt here as 3c3e152b4 (a's 27e033551 is the same two parents).
 
-## EXACT NEXT STEP (stamped Thu Dec  3 14:56 EST 2026; WAITING FOR THE LEAD'S GO on step 2's plan)
+## EXACT NEXT STEP (stamped Thu Dec  3 14:59 EST 2026 by `TZ=America/New_York date`; the lead said GO on plan B at 14:56 ET)
 
-1. STEP 2 IS DONE AND PUSHED; the lead's go is awaited. On go (plan B below), step 3 in this order:
-   a. Base logs first on 1451a3bfa for every test file that reads tower.ts (each alone), then the toys (RED on the base, GREEN on the
-      fix, found BY PROPERTY: an end whose walledEnd(HANG.off) and walledEnd(HANG.fall) differ; never by roll number, D151).
-   b. Extend walledFlown.test.ts to the band: fly a wall at 31-34.8 px and a step-on bough at 23-31.7 px, Normal fresh, Normal just
-      after a switch from Easy (easeInShare 1) and Easy; assert the lay never leaves an end where those three disagree.
-   c. Code (tower.ts only): `bandEnd(platforms, end, dir, y)` = walledEnd(.., HANG.off) && !walledEnd(.., HANG.fall); the lay trims
-      the run's end inward until it is out of the band (OPEN on every setting), re-judges the end's landing, and refuses by name
-      ('tower: an end in the wrong-OPEN band ...') when the trim cannot keep the landing. Name every tower.ts function touched.
-   d. Counts: band 0 on 3-1 (100 layouts x both, on the merge with the fix) and on 1-4, 2-6 (200 rolls each); rolls moved and refused
-      by cause; the finish probe on 3-1 by cause before/after; D168 (expected 224, base LAND-1202-a p03 log); the lock base vs fix.
-2. STEP 1 (a's runs): at 14:53 ET nothing new had landed on origin/t-eng-wall31 (still a853dd14b, logs PARTIAL). Merge it (never
-   force) when it lands and read each counts line here; if not landed by step 3's proof, run the lock, shipped movers and 31 readers here.
-3. Cleanup: the scratch trees and the static server (port 8731) are in this container's scratchpad only.
+THE LEAD'S GO (two messages, 14:56 ET): plan B approved, shape `mendBandEnds` in tower.ts, mending ONLY the lay's own catch boughs
+(never a section piece): trim or slide, re-judge, refuse by name. Three conditions set before the result:
+ (1) MARGIN: trim to the band's edge plus one frame of his top run speed. Engine constant: physics.ts PHYS.maxRun = 285 px/s, one 30 fps
+     frame = 9.5 px. Wall band edge WALL_HALF 19 + HANG.off 15.84 = 34.84 px -> a wall face at >= 44.34, i.e. **45 px** off the end.
+     Step-on band edge 2 x HANG.off = 31.68 px (a's falling-frame catch 22.9-31.7) -> step-on wood at >= 41.2, i.e. **42 px** off.
+     Trims on the 7 (to OPEN): L55 34 -> 45 = 11 px; L61 33 -> 12; L63 32 -> 13; L84 32 -> 13; L96 33 -> 12 (each the lay's run bough);
+     L11 step-on 28 -> 42 = 14 px; L49 23 -> 42 = 19 px (the lay's bough past the block's end, trimmed or slid away). On boughs of
+     121-228 px. The lead: the trim must stay invisible on screen (one AFTER still of L55 on the built page, upright and sideways).
+ (2) FLIGHT: walledFlown/realPlay flies every trimmed end on Normal fresh, Easy, AND Normal right after Easy at full easeInShare
+     (probe/bandfly.mts 'after-easy': setDifficulty('easy') then switchDifficulty('normal'), assistNow 1: proven headless, below). He
+     must leave the end and land on the lay's judged landing in all three.
+ (3) REFUSALS by cause on 3-1 (100 x both), 1-4 and 2-6 (200 rolls each) before landing; more refusals than the 7 rolls B moves ->
+     the numbers go to the lead BEFORE landing.
+In order:
+1. Base logs (each alone) of the 16 test files that import tower.ts, on 1451a3bfa: running here at the line in two lanes,
+   logs/base-1451a3bfa/SUMMARY-lane.aa.txt and SUMMARY-lane.ab.txt (each file's line, 'LANE DONE' at the end). First 6 in: camRepick
+   8/8, cameraFollow 14/14, cameraWall 3/3, easyRouted 1/1, firstMet 2/2, legs 10/10, all EXIT 0. a's 31-reader lanes (indirect readers
+   too) land on t-eng-wall31 from a's container: merge origin/t-eng-wall31 (never force) when they do.
+2. TEST FIRST: a toy (gen2/toyTower.ts is the fixture to try first) where layCatches lays a catch bough whose end stops 32 px from a
+   section's 90 px block (the 7's shape), and one whose bough lies 23-28 px past a block's end 9-12 px up (L11/L49's shape). Assert BY
+   PROPERTY (every solid run end of the lay: not (walledEnd(.., HANG.off + 9.5 margin) && !walledEnd(.., HANG.fall - margin)), the band
+   predicate, exported as `bandEnd`): RED on 1451a3bfa and on ba060c5c5, GREEN on the fix. Never by roll number (D151).
+3. Code: `bandEnd` + `mendBandEnds` (tower.ts, new), called from towerCatches after mendBedEnds on both flows, its trial checks the
+   same as mendBedEnds' (bedEndMisses, headRoomClashes, keepOut, `kept` = downInvariant going down), refusal text
+   'tower: a run end in the wrong-OPEN band: ...'. tower.ts functions touched: towerCatches (two call lines), new bandEnd, mendBandEnds.
+   ENG-EASY31-b edits layCatches (rule 4d toWall) and ENG-INTRO31-a stopVines: no overlap expected; say so in the batch note.
+4. D168 text-readers (expected 224, base reference/qa-reports/LAND-1202-a/logs/p03-d168-text-readers.txt on origin/t-batch-1202)
+   BEFORE the first push of the tower.ts edit. Then: the 16 files each alone vs step 1's base lines; walledFlown.test.ts extended
+   (condition 2); the band count 0 (probe/baseband.mts style scan on the merge with the fix: 3-1 x 100 x both; 1-4, 2-6 x 200); moved
+   and refused by cause (condition 3); the finish probe on 3-1 by cause before/after; the lock base vs fix
+   (`npx tsx tools/engine/lockall.ts --layouts 16 --out <file>`), every moved stage named; 1-4/2-6 seed list --check + castBots on any
+   moved roll (D170); the AFTER still of L55 (probe/bandshot.mjs on a dev build: NODE_ENV=development npx vite build --mode development).
+5. Scratch trees (this container only): base 1451a3bfa, kit 70878980, fix ba060c5c5, merge 3c3e152b4 (kit + fix), dist-merge on
+   port 8731, all under this session's scratchpad.
+
+## The flight that settles A vs B (logs/bandfly-L96-after-easy-MERGE-3c3e152.txt, EXIT 0)
+
+3-1 layout 96, Normal, end x 624 y 7469 (a 90 px block 33 px off). Fresh Normal: **ENGINE OPEN, he falls off** (middle 14 px out).
+Normal right after a switch from Easy (switchDifficulty, easeInShare 1, assistNow 1): **ENGINE WALLED, he stops, middle 14 px out**.
+The same stage, the same setting, two outcomes: no Normal reading of this end is exact. B removes the end from the band instead.
 
 ## STEP 2 (a): the honest before (counted, each run alone)
 
