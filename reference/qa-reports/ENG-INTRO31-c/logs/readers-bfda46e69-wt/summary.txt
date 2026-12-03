@@ -1,0 +1,3 @@
+w3.test # pass 7 # fail 3 # todo 0  EXIT 1
+qaW123.test # pass 8 # fail 0 # todo 0  EXIT 0
+towerBots.test # pass 9 # fail 0 # todo 0  EXIT 0

@@ -5,15 +5,22 @@ TWO BRANCHES for the 12-04 6 PM batch:
 - engine side: t-eng-intro31-c. Code at 526e440c9 (= b's bfda46e69 + the refusals below). Later commits add only logs and this REPORT.
 - kit side: t-kit-w3a-rise at a1cace2f8, unchanged this box (never onto t-kit-w3a).
 
-The next box, in order:
+STOP FIRST: R-165.663 AS BUILT CANNOT SHIP. b's rise (bfda46e69) breaks the 3-1 gen2 draft on its own, with no refuser:
+w3.test.ts on bfda46e69 (clean worktree, alone) pass 7, fail 3, EXIT 1; base 10/10 (ENG-INTRO31-a/base-1451a3bfa/w3.test.txt). The
+reds are #4 (the game builds 3-1 on gen2), #5 (every roll clean, both settings) and #10 (Easy). Each is "no seed of 24 builds cleanly",
+and every first miss is towerLids: "a roof over a vine's top: wood ... 86-155 px over the top of the vine ... in his climb-off (180 px)".
+Rising a top 110 px puts it under wood within his climb-off on every roll. The lock moved 0 because the live 3-1 is not the draft (w3 #3).
+Sent to the lead with three options: (a) rise only as far as the room allows, by data; (b) rise BEFORE the catches lay, so the lay's
+keep-out keeps wood off the risen top (towerCatches is ENG-WALL31-c's lane); (c) a smaller TOWER.rise. I lean (b). DO NOT build any
+fix before the lead's ruling. Then test first: w3 #4/#5/#10 are the RED (each = base 10/10 after), plus a toy for the chosen rule.
+
+The next box, in order (after the ruling):
 1. Read the runs that finished in this container after the line (each must end EXIT n; a run with no EXIT line is NOT a pass: re-run it
    as a tracked background task, never cut by a timeout):
-   - logs/lockall-526e440c9.txt must end 'wrote 3264 builds of 102 stages' / EXIT 0. Then
-     `node reference/qa-reports/ENG-INTRO31-c/lockdiff.mjs reference/qa-reports/ENG-INTRO31-a/base-1451a3bfa/lock-base-1451a3bfa.json
-     reference/qa-reports/ENG-INTRO31-c/logs/lock-526e440c9.json`. Expected 0 moved, as on bfda46e69: on the engine branch alone no stage
-     marks an introduce (no shipped stage there has a way-down trunk). Any stage that moves is named and judged (D170).
-   - logs/readers-bfda46e69-wt/summary.txt: w3, qaW123, towerBots, tower, climbDownRisen (clean worktree at bfda46e69). Base counts:
-     ENG-INTRO31-a/base-1451a3bfa/summary.txt (w3 10, qaW123 8, towerBots 9, tower 60).
+   - DONE at the line: lock on 526e440c9, 'wrote 3264 builds of 102 stages', EXIT 0; lockdiff against the 1451a3bfa base: 0 stages
+     moved (logs/lockdiff-base-vs-526e440c9.txt). The 3-1 draft is not in the lock: w3.test is the reader that builds it.
+   - logs/readers-bfda46e69-wt/summary.txt: w3 7/10 RED (above), qaW123 8/8 (= base); towerBots, tower and climbDownRisen were still
+     running at the line (base: towerBots 9, tower 60).
    - logs/downReach-bfda46e69.txt: by data, every stage the engine.ts down rule reaches. Every SHIPPED stage it lists (1-x, 2-x) gets
      `npx tsx tools/engine/seedlist.ts <id> --check` and castBots on its reached layouts, on 1451a3bfa and on 526e440c9 (D170): the down
      rule changes play there without moving the lock.
@@ -74,7 +81,10 @@ behaviour ("Missing expected exception"). R4's plant asserts walledEnd reads bot
 | D168 text-readers | bfda46e69 + the toy file, working tree | 224/224 EXIT 0, BUT my pipeline.ts edit landed while it ran: a MIXED tree, NOT A PASS for either tree | logs/d168-toys-on-bfda46e69.txt |
 | lockall --layouts 16 | bfda46e69 (b's code; loaded before my edit, one process) | wrote 3264 builds of 102 stages, EXIT 0 | logs/lockall-bfda46e69.txt, logs/lock-bfda46e69.json |
 | lock diff vs ENG-INTRO31-a/base-1451a3bfa/lock-base-1451a3bfa.json | bfda46e69 | 3264 = 3264 builds; 0 stages moved, EXIT 0 | logs/lockdiff-base-vs-bfda46e69.txt |
-| lockall --layouts 16 | 526e440c9 (clean worktree) | RUNNING at the line | logs/lockall-526e440c9.txt |
+| lockall --layouts 16 | 526e440c9 (clean worktree) | wrote 3264 builds of 102 stages, EXIT 0 | logs/lockall-526e440c9.txt, logs/lock-526e440c9.json |
+| lock diff vs the 1451a3bfa base | 526e440c9 | 3264 = 3264; 0 stages moved, EXIT 0 | logs/lockdiff-base-vs-526e440c9.txt |
+| w3.test.ts | bfda46e69 (clean worktree) | pass 7, fail 3, EXIT 1: RED against base 10/10 (b's rise: towerLids on every 3-1 draft roll) | logs/readers-bfda46e69-wt/w3.test.txt |
+| qaW123.test.ts | bfda46e69 (clean worktree) | pass 8, fail 0, EXIT 0 (base 8) | logs/readers-bfda46e69-wt/qaW123.test.txt |
 | vineTop.test.ts (new reader of vineTop.ts) | 1451a3bfa (clean worktree) | pass 5, fail 0, EXIT 0 | logs/readers-1451a3bfa/vineTop.test.txt |
 | tower.ts/vineTop.ts readers, each alone | bfda46e69 | vineTop 5/5, towerFoot 1/1, towerBeds 2/2, towerCatchWater 2/2, waterWarnRouted 2/2, towerMend 14/14, towerBedEnds 13/13, w2DryGap 3/3, w1Arc14 12/12: each = base. Ran on the working tree BEFORE my edit; CUT by PID at the edit (w3 mid-run) | logs/readers-bfda46e69/summary.txt |
 | the rest: w3, qaW123, towerBots, tower, climbDownRisen | bfda46e69 (clean worktree) | RUNNING at the line | logs/readers-bfda46e69-wt/summary.txt |
@@ -87,7 +97,9 @@ behaviour ("Missing expected exception"). R4's plant asserts walledEnd reads bot
 ## 3. Stages that move
 - On bfda46e69 against 1451a3bfa: NONE (0 of 3264 builds). The engine branch alone has no stage with a way-down trunk, so riseTrunks
   rises nothing and no stage marks an introduce. 3-1's move lives on the kit merge (the 12-04 rebuild).
-- On 526e440c9: the lock is running. introduceMisses returns nothing without an introduce, so 0 is expected; the log decides.
+- On 526e440c9: 0 of 3264 builds move (logs/lockdiff-base-vs-526e440c9.txt).
+- NOT IN THE LOCK: the 3-1 gen2 draft (World 3's kit, not listed). On bfda46e69 it builds no stage on either setting (w3.test 7/10).
+  This is the move that matters, and it is a defect, not a judged change.
 - The engine.ts down rule is keyed by data, so it can change PLAY on a shipped stage without moving the lock: downReach decides which
   (queued). No shipped stage is waved through: each one it lists gets seedlist --check and castBots, base and fix (D170).
 
