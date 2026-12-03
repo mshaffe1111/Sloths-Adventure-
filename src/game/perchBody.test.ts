@@ -4,11 +4,22 @@
 // so is every offscreen canvas the painter bakes. A frame drawn straight from the sheet, solid, into the frame's lowest quarter or over the
 // climb trunk's core under the walk line is a miss; whatever of the frame shows there must come from a bake that fades it out to alpha 0
 // (a gradient mask) and cuts the trunk out of it. RED on 795933d73 (the frame drawn whole, solid, over the trunk), GREEN on the fix.
+// Held to the row's meets (ENG-PERCH-d, the lead's pick 12-03): a 'front' row is faded but NOT cut; a 'behind' row is cut (and faded).
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { KIT_FRAMES } from './kitAtlasData.ts';
 import { PROTO_FRAMES } from './protoAtlasData.ts';
+import feet from './art/inventory/feet.json' with { type: 'json' };
+
+/** how each world's perch frame meets its climb, as its inventory row says (the lead's pick 12-03 on ENG-PERCH-d's mock: 'front' for
+ *  the stump-and-branch shape, the body in front of the trunk with no cut-out, its lower part fading into it; 'behind' for the rest) */
+const meetsOf = (w: number): string | null => {
+  const file = w !== 1 && KIT_FRAMES[w]?.perch ? `src/assets/kits/w${w}.webp` : 'src/assets/proto/props-atlas.webp';
+  const F = feet.cols.indexOf('file'), FR = feet.cols.indexOf('frame'), M = feet.cols.indexOf('meets');
+  const r = (feet.rows as unknown[][]).find((q) => q[F] === file && /^perch(\s|$)/.test(String(q[FR] ?? '')));
+  return M < 0 || !r ? null : (r[M] as string | null);
+};
 
 const WORLDS = [1, ...Object.keys(KIT_FRAMES).map(Number).filter((w) => w !== 1 && KIT_FRAMES[w]?.perch)];
 /** boxes as the stages lay them (perchscan: 70-220 wide, the climb's top 26-90 px in from the left end); the climb's foot far below */
@@ -98,7 +109,10 @@ test('a perch frame whose body would end in open air is faded over its lower par
           reach = Math.max(reach, (c.a[2] as number) + (c.a[4] as number));
           if (!rec.comp.includes('destination-in') || !rec.stops.length || rec.stops[rec.stops.length - 1] > 0.01)
             misses.push(`${tag}: a bake of the frame drawn with no fade to alpha 0 (cut flat, not faded)`);
-          if (!rec.comp.includes('destination-out')) misses.push(`${tag}: a bake of the frame drawn with nothing cut out for the climb trunk (drawn over it)`);
+          const meets = meetsOf(w);
+          if (meets !== 'front' && meets !== 'behind') misses.push(`${tag}: its inventory row says nothing of how it meets its climb (meets: ${String(meets)})`);
+          if (meets === 'behind' && !rec.comp.includes('destination-out')) misses.push(`${tag}: a bake of the frame drawn with nothing cut out for the climb trunk (drawn over it; its row meets it behind)`);
+          if (meets === 'front' && rec.comp.includes('destination-out')) misses.push(`${tag}: a bake of the frame with the climb trunk cut out of it (its row meets the climb in front: the body whole over the trunk, fading into it)`);
         }
         if (reach < bottom - 1) misses.push(`${tag}: the body stops at ${reach.toFixed(0)}, short of its whole length (${bottom.toFixed(0)})`);
         // (the lead, 12-03: the trunk cut out of the body is the trunk drawn: its pieces where the climb loop lays them, counted up from
