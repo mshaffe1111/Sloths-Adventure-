@@ -32,6 +32,18 @@ Next, in order (the runs below already started finish in this container and land
     bandCauses, bandEndMisses, mendBandEnds (inserted after mendBedEnds, before HEAD ROOM). ENG-EASY31-b (layCatches rule 4d) and
     ENG-INTRO31-a (stopVines) touch neither.
 
+## The 7 trims, measured by geometry (logs/geodiff-3-1-the7-MERGE-vs-MINE.txt, probe/geodiff.mts, EXIT 0; 15:05 ET)
+
+Merge (scratch 3c3e152b4) vs merge + the mend, the 7 layouts x both settings = 14 rolls: **8 differ**, one catch bough each:
+- L55 Easy 541-721 -> 552-721 (11 px; the block's face 45 px off), L61 Easy 475-703 -> 475-691 (12; 45), L63 Easy 500-680 -> 500-667
+  (13; 45), L84 Easy 530-710 -> 543-710 (13; 45), L96 Normal 624-745 -> 636-745 (12; 45): the run bough's own end, to the wall edge.
+- L11 Normal 463-691 -> 463-677 (14; the block's end 42 px off), L49 Normal 793-973 -> 812-973 (19; 42): the step-on bough past the end.
+- **And an 8th: L55 NORMAL 1021-1201 @8747 -> 1023-1201 (2 px)**, an end in the MARGIN (outside the 7's band, inside band + 9.5 px).
+  So the margin moves rolls the band count alone does not show. The full count of moved rolls is running at the line:
+  logs/geodiff-{3-1,1-4,2-6}-100x2-MERGE-vs-MINE.txt (last line '<n> rolls, <m> differ', then EXIT). The lead's bar was "B moves the
+  7": if m on 3-1 is above 8, or 1-4 / 2-6 move at all, the numbers go to the lead before landing (1-4 and 2-6 then get seed list
+  --check and castBots on the moved rolls, D170).
+
 ## STEP 3 so far (counts, each run alone; expected counts name their base log)
 
 | run | tree | result | log |

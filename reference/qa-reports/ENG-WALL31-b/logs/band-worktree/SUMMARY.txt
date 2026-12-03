@@ -8,3 +8,8 @@ src/game/gen2/legsLay.test.ts # tests 10 # pass 10 # fail 0  EXIT 0
 src/game/gen2/tower.test.ts # tests 61 # pass 61 # fail 0  EXIT 0
 src/game/gen2/towerBedEnds.test.ts # tests 13 # pass 13 # fail 0  EXIT 0
 src/game/gen2/towerBeds.test.ts # tests 2 # pass 2 # fail 0  EXIT 0
+src/game/gen2/towerBots.test.ts # tests 9 # pass 9 # fail 0  EXIT 0
+src/game/gen2/towerCatchWater.test.ts # tests 2 # pass 2 # fail 0  EXIT 0
+src/game/gen2/towerFoot.test.ts # tests 1 # pass 1 # fail 0  EXIT 0
+src/game/gen2/towerMend.test.ts # tests 14 # pass 14 # fail 0  EXIT 0
+src/game/gen2/waterWarnRouted.test.ts # tests 2 # pass 2 # fail 0  EXIT 0

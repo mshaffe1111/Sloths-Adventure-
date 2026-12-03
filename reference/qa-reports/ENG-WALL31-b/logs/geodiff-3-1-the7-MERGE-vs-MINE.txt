@@ -1,0 +1,10 @@
+L11 normal: A only [solid x 463-691 @8311 h 24] | B only [solid x 463-677 @8311 h 24]
+L49 normal: A only [solid x 793-973 @7769 h 24] | B only [solid x 812-973 @7769 h 24]
+L55 normal: A only [solid x 1021-1201 @8747 h 24] | B only [solid x 1023-1201 @8747 h 24]
+L55 easy: A only [solid x 541-721 @10594 h 24] | B only [solid x 552-721 @10594 h 24]
+L61 easy: A only [solid x 475-703 @8237 h 24] | B only [solid x 475-691 @8237 h 24]
+L63 easy: A only [solid x 500-680 @9453 h 24] | B only [solid x 500-667 @9453 h 24]
+L84 easy: A only [solid x 530-710 @9257 h 24] | B only [solid x 543-710 @9257 h 24]
+L96 normal: A only [solid x 624-745 @7469 h 24] | B only [solid x 636-745 @7469 h 24]
+3-1: 14 rolls, 8 differ (A /tmp/claude-0/-home-user-Sloths-Adventure-/0addd779-6ea7-5338-a701-570ea9eccb9a/scratchpad/merge vs B /tmp/claude-0/-home-user-Sloths-Adventure-/0addd779-6ea7-5338-a701-570ea9eccb9a/scratchpad/mine)
+EXIT 0
