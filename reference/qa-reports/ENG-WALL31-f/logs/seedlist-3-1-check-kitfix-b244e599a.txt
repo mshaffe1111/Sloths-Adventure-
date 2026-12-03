@@ -1,1 +1,10 @@
 # npx tsx tools/engine/seedlist.ts 3-1 --check on scratch b244e599a = kit 708789804 + 7b23fee56 (tower.ts = d581d2576): the known failing tree (ENG-WALL31-e logs/seedlist-3-1-check-fix.txt)
+seedlist 3-1: refused 8 of 100 listed: unmendable miss: tower: a blind running walk-off off the piece x 6, unmendable miss: tower: a blind drop off the piece x 2
+  3-1 seed 32 easy: unmendable miss: tower: a blind running walk-off off the piece
+  3-1 seed 65 easy: unmendable miss: tower: a blind running walk-off off the piece
+  3-1 seed 108 easy: unmendable miss: tower: a blind running walk-off off the piece
+  3-1 seed 113 easy: unmendable miss: tower: a blind drop off the piece
+  3-1 seed 177 easy: unmendable miss: tower: a blind drop off the piece
+  3-1 seed 182 easy: unmendable miss: tower: a blind running walk-off off the piece
+  3-1 seed 200 easy: unmendable miss: tower: a blind running walk-off off the piece
+  3-1 seed 272 easy: unmendable miss: tower: a blind running walk-off off the piece
