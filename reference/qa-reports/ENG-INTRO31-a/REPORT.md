@@ -26,7 +26,8 @@ THE NEXT BOX, in order (branch t-eng-intro31 at this commit; the base is 1451a3b
 2. The fix: TOWER.rise, a raise pass next to stopVines (pipeline.ts:3389-3390, both the routed and the unrouted way), the stopVines/
    vineCuts skip for the trunk's own floor, the introduce pick and its verdict, the engine.ts down rule (climbables only), and the
    renderer: the trunk-top cut and the lit hole at the risen top.
-3. Proof: the D168 text-readers before the engine.ts push (expected 224, base reference/qa-reports/LAND-1202-a/logs/p03-d168-text-readers.txt
+3. Proof: the D168 text-readers (gates.md D168: the readFileSync grep set plus src/game/gen2/hurtFloor.test.ts) before the FIRST push of
+   ANY edit to src/game/gen2/*.ts or src/game/engine.ts (the lead's correction, CI #126) (expected 224, base reference/qa-reports/LAND-1202-a/logs/p03-d168-text-readers.txt
    on origin/t-batch-1202). Every engine.ts and tower.ts reader alone, against the base counts below. Then the lock: --check against
    base-1451a3bfa/lock-base-1451a3bfa.json (committed: `lockall --layouts 16 --out` on 1451a3bfa, 'wrote 3264 builds of 102 stages',
    EXIT 0, log base-1451a3bfa/lockall-base.txt). SHIPPED stages where a trunk passes a floor at his feet (found BY DATA over every listed stage,
