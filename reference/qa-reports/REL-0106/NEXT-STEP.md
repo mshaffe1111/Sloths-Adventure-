@@ -1,5 +1,18 @@
 # REL-0106: EXACT NEXT STEP (the full recipe; REPORT.md has the summary)
 
+RULED (the lead, 12-03, after the hand-over question): OPTION (2), the ENGINE fix, now, BEFORE any list rebuild. Start from
+t-rel-0106-w3scope 519b26859 (= release-0.10.6 0721eec5e + normal-w3 + 3-1 judged). The bar, test first:
+ a. pipeline.ts gapFor (:186-190) on a JUDGED stage credits a drop's extra air, from the same physics maxGap uses; no stage id, world
+    number or brick name in code (generalitycheck clean).
+ b. Never more than he can do: prove the widest gap it now allows on EASY at 3-1's drop (120 px over a 160-180 px drop) and one step
+    past the new limit with REAL flights (InputEngine, as reference/specs/sims/flight.ts flies): lands every time at the limit; the test
+    names the first width that fails.
+ c. Every SHIPPED stage's lock IDENTICAL (1-1..2-9 are judged and have small drops). If any moves: STOP, tell the lead the stage and the
+    part; the fallback the lead named is to gate the credit on what the scope has flown (a scope with no drop rows behaves as today).
+ d. A test RED on 519b26859 (w3-31-sig-ledge-leap unlayable on Easy) and green after; registrycheck's 3-1 'sheets' clean.
+ Then lock + yield on 3-1 to the lead, then the ONE rebuild below. JOB 2's probe may run alongside; drawcheck itself runs ALONE.
+ If not proven by 9 AM ET tomorrow, the lead re-decides.
+
 JOB 1 (flown) waits on ONE lead ruling, sent 12-03: with 'normal-w3', w3-31-sig-ledge-leap's piece d (a jump DOWN 160-180 px, gapPx
 [104,120], w3Sig31Ledge.ts) throws on Easy: pipeline.ts:186-190 gapFor on a judged stage returns the band for any rise <= 20 (reach.ts:156
 gapEnvelope = bandHi('single-gap'): Normal 143, Easy 114; logs from tools/env31.mts) and never credits a drop's extra air, so 120 > 114
