@@ -1,0 +1,8 @@
+# cmd: bash /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/jobs/21-d168-text-readers.sh
+# tree: aaba77c14bef (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
+# start: 4:09:25 PM ET Thu 12-03
+files 16 (hurtFloor FIRST, then 14 by the gates.md grep, then cameraWall; each alone)
+src/game/gen2/hurtFloor.test.ts: tests 16 pass 16 fail 0 EXIT 0
+src/audio/sfxGame.test.ts: tests 5 pass 5 fail 0 EXIT 0
+src/game/bossTells.test.ts: tests 12 pass 12 fail 0 EXIT 0
+src/game/bounceAura.test.ts: tests 3 pass 3 fail 0 EXIT 0
