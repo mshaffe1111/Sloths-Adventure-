@@ -25,7 +25,10 @@ const placed = await p.evaluate((pid) => {
   return { x: q.x, x1: q.x + q.width, y: q.y };
 }, PID);
 if (placed.err) { console.log(placed.err); await b.close(); process.exit(2); }
+// (sideways the camera needs longer than 2.5 s to reach a dropped Pokey: wait until he is grounded and in view, up to 15 s)
 await p.waitForTimeout(2500);
+await p.waitForFunction(() => { const e = (typeof window.__engine === 'function' ? window.__engine() : window.__engine); const c = e.camera, pl = e.player; return pl.grounded && pl.y > c.y + 40 && pl.y < c.y + c.viewportHeight - 20 && pl.x > c.x && pl.x < c.x + c.viewportWidth; }, null, { timeout: 15000 }).catch(() => console.log('NOT-IN-VIEW'));
+await p.waitForTimeout(500);
 const d = await p.evaluate(([pid, FW, FH, WY, WX0, WX1]) => {
   const e = (typeof window.__engine === 'function' ? window.__engine() : window.__engine); e.isPaused = true;
   const pl = e.player, q = e.platforms.find((x) => String(x.id) === pid);

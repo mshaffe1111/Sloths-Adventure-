@@ -1,15 +1,15 @@
 # ENG-PERCH-a: R-165.687, every kit's perch frame drawn by its inventory footing. Step 1 (show first, no code)
 
-## EXACT NEXT STEP (stamped Thu Dec  3 15:27:03 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch, base 1451a3bfa)
+## EXACT NEXT STEP (stamped Thu Dec  3 15:28:52 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch, base 1451a3bfa)
 1. WAITING ON THE LEAD'S GO (message sent with this push). Rulings asked: (a) the walk line for World 1's frame (props-atlas#perch, also drawn
    in World 5): the inventory says its STUMP TOP (walk_y 72) is the floor; the painter puts the floor at 0.42 h, at the branch's root
    beside the stump. On screen (1-4, shipped) he stands in front of the stump, its top 28 px over his feet. Fixing to the inventory
    MOVES a shipped world's look (World 1): stills below come to the lead first, per the brief. (b) W4's frame (a twisted bough) sits
    20-25 px high: in or out of this fix.
-2. Not done this box, named: SIDEWAYS stills for W3/W4/W9/W10 (the 3-1 sideways shot was taken before the camera reached him: deleted,
-   its dump line marked INVALID); the planned AFTER mock for World 3 is ENG-EASY31-c's (origin/t-eng-easy31-c
-   reference/qa-reports/ENG-EASY31-c/stills/MOCK-after-*.png), the World 1 AFTER mock is NOT made. Reshoot sideways with a longer
-   settle (the camera needs more than 2.5 s sideways): `node reference/qa-reports/ENG-PERCH-a/tools/perchshot.mjs <port> ...` on a
+2. Not done this box, named: the World 1 AFTER mock (the World 3 AFTER mock is ENG-EASY31-c's, origin/t-eng-easy31-c
+   reference/qa-reports/ENG-EASY31-c/stills/MOCK-after-*.png). Sideways stills for W3/W4/W9/W10 DONE after the first push (the shooter
+   now waits until he is grounded and in the camera's view, up to 15 s; the first 3-1 sideways, shot before the camera reached him,
+   was deleted and its dump line marked INVALID). Shooter: `node reference/qa-reports/ENG-PERCH-a/tools/perchshot.mjs <port> ...` on a
    `NODE_ENV=development npx vite build --mode development` build (PW=/opt/node-tools/node_modules/playwright/index.js).
 3. On GO: TEST FIRST (a data test over every kit's perch frame: walk line within 2 px of the piece top, walk span covers the box; RED on
    1451a3bfa), then drawPerchArt reads KIT_FRAMES' footing, then lock / paintcheck / drawcheck and AFTER stills in every world below.
@@ -72,8 +72,9 @@ feet) unless the lead rules (a) the other way.
 - before-9-1 up: in front of the stump's middle. ROUGH.
 - before-10-1 up: standing on nothing, a shelf over his head. ROUGH (the worst read).
 - before-2-6 up: a plank deck and a ladder, reads right (no perch drawn).
-- Sideways: only 1-4 and 2-6 shot (1-4 side: same numbers); 3-1 sideways was shot before the camera reached him (deleted). NOT DONE for
-  W3/W4/W9/W10: named in the next step.
+- Sideways (stills/before-w3-w4-w9-w10-side-sheet.png, and each -side.png; same dump numbers as upright, grounded true on all):
+  3-1 he is inside the stump, its moss over his head; 4-2 sunk in the crook; 9-1 in front of the stump's middle; 10-1 standing in air
+  beside the post, the shelf over his head. ROUGH, the same defect each way. 1-4 and 2-6 sideways: as upright.
 
 ## Learned
 - The perch's real draw path has two gates outside drawPerchArt's own loop: paintKit (engine.ts 7729) and the ladder swap of the vine
