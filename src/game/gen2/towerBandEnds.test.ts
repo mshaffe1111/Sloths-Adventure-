@@ -53,3 +53,13 @@ test('RED then GREEN: a bough 23 px past a block end, 9 px up: named, then slid 
   const c = mendBandEnds(P49, cs, W, [])[0];
   assert.ok(c.x - 770 >= stepEdge({ ...P49[0], y: c.y, height: 24 } as Platform, 7778), `bough ${c.x - 770} px off, edge ${stepEdge({ ...P49[0], y: c.y, height: 24 } as Platform, 7778)}`);
 });
+// The 0-edge (ENG-WALL31-e, the lead's ask 12-03): wood his reach cannot catch (BAND.step 0: over CATCH_DROP + ASSIST.catchDrop up) is no
+// cause, even lying over the end. The shape is the real one the first edit named (3-1 L2 Easy: a run end x 1051 @927, a catch bough 939-1119
+// @753, 174 px over it): RED on a272ba7e1 (past by 0 matched it), GREEN on d581d2576.
+test('RED then GREEN: a catch bough 174 px over a run end is no band cause (its step reach is 0), the lay unchanged', () => {
+  const run = { id: 7, x: 800, y: 927, width: 251, height: 24, type: 'solid', style: 'moss_stone' } as Platform;
+  const cs: Catch[] = [{ x: 939, y: 753, w: 180, level: 0 }];
+  assert.equal(BAND.step(927 - 753), 0, 'the reach 174 px up');
+  assert.deepEqual(bandEndMisses([run], cs, W), []);
+  assert.equal(mendBandEnds([run], cs, W, [])[0], cs[0], 'the bough is returned unchanged');
+});
