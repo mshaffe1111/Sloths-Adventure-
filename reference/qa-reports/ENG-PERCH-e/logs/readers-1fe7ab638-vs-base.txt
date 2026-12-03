@@ -1,0 +1,6 @@
+readers on 1fe7ab638 (code 82fd17510): 36 files; same as base 1451a3bfa: 32; differ: 0; new (no base row): 4; base rows not run: 0
+  NEW src/game/perchFooting.test.ts ('1', '1', '0', '0')
+  NEW src/game/perchBody.test.ts ('2', '2', '0', '0')
+  NEW src/game/perchVine.test.ts ('1', '1', '0', '0')
+  NEW src/game/art/catalogMerge.test.ts ('1', '1', '0', '0')
+any fail or nonzero exit: ['src/game/mixer/stumps.test.ts']
