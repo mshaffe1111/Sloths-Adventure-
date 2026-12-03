@@ -1062,8 +1062,10 @@ function perchBody(img: HTMLImageElement, f: ProtoFrame, k: number, wy: number, 
       for (let y = phase - (th - 6 / k); y < f.h; y += th - 6 / k) if (y + th > top) c2.drawImage(t.img, t.f.x, t.f.y, t.f.w, t.f.h, tx - tw / 2, y, tw, th);
       c2.restore();
     }
-    // its lower part faded out to nothing by `stop` (solid to PERCH_FADE_FROM of the body under the walk line)
-    c2.globalCompositeOperation = 'destination-in';
+    // its lower part faded out to nothing by `stop` (solid to PERCH_FADE_FROM of the body under the walk line), only where it would end in
+    // open air: a FRONT body stays whole over the climb trunk's own picture (by its alpha, on the climb's own pieces, under the walk line),
+    // so the trunk and the vine painted on it are hidden under the stump and come out whole below it, never a half-see-through ghost
+    // through the fade (W1's ghost vine, the lead 12-03); beside the trunk it fades into the air as before
     const g = c2.createLinearGradient(0, 0, 0, f.h);
     const from = wy + PERCH_FADE_FROM * (stop - wy);
     g.addColorStop(0, 'rgba(0,0,0,1)');
@@ -1071,8 +1073,26 @@ function perchBody(img: HTMLImageElement, f: ProtoFrame, k: number, wy: number, 
     g.addColorStop(Math.min(1, (from + 0.55 * (stop - from)) / f.h), 'rgba(0,0,0,0.35)');
     g.addColorStop(Math.min(1, stop / f.h), 'rgba(0,0,0,0)');
     if (stop < f.h) g.addColorStop(1, 'rgba(0,0,0,0)');
-    c2.fillStyle = g;
-    c2.fillRect(0, 0, f.w, f.h);
+    const mask = front ? document.createElement('canvas') : null;
+    const m2 = mask?.getContext('2d') ?? null;
+    if (mask && m2) {
+      mask.width = f.w;
+      mask.height = f.h;
+      m2.fillStyle = g;
+      m2.fillRect(0, 0, f.w, f.h);
+      m2.save();
+      m2.beginPath();
+      m2.rect(0, wy, f.w, f.h - wy);
+      m2.clip();
+      for (let y = phase - (th - 6 / k); y < f.h; y += th - 6 / k) if (y + th > wy) m2.drawImage(t.img, t.f.x, t.f.y, t.f.w, t.f.h, tx - tw / 2, y, tw, th);
+      m2.restore();
+    }
+    c2.globalCompositeOperation = 'destination-in';
+    if (mask && m2) c2.drawImage(mask, 0, 0, f.w, f.h);
+    else {
+      c2.fillStyle = g;
+      c2.fillRect(0, 0, f.w, f.h);
+    }
     return cv;
   });
 }

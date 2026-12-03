@@ -1,0 +1,48 @@
+TAP version 13
+# Subtest: under a perch body that meets its climb in front, the climb's vine never shows at partial strength (R-165.687, W1's ghost vine)
+not ok 1 - under a perch body that meets its climb in front, the climb's vine never shows at partial strength (R-165.687, W1's ghost vine)
+  ---
+  duration_ms: 376.158849
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/perchVine.test.ts:36:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    4 front perch bodies show the climb's vine as a ghost through their fade:
+    W1 box 1165-1280: 510 rows (over 3 columns) show the climb's vine at partial strength under the body (at worst 0.50 from whole or hidden, frame row 265 of 368; walk line 72)
+    W1 box 195-415: 510 rows (over 3 columns) show the climb's vine at partial strength under the body (at worst 0.50 from whole or hidden, frame row 265 of 368; walk line 72)
+    W8 box 1165-1280: 579 rows (over 3 columns) show the climb's vine at partial strength under the body (at worst 0.50 from whole or hidden, frame row 228 of 345; walk line 9)
+    W8 box 195-415: 579 rows (over 3 columns) show the climb's vine at partial strength under the body (at worst 0.50 from whole or hidden, frame row 228 of 345; walk line 9)
+    + actual - expected
+    
+    + [
+    +   "W1 box 1165-1280: 510 rows (over 3 columns) show the climb's vine at partial strength under the body (at worst 0.50 from whole or hidden, frame row 265 of 368; walk line 72)",
+    +   "W1 box 195-415: 510 rows (over 3 columns) show the climb's vine at partial strength under the body (at worst 0.50 from whole or hidden, frame row 265 of 368; walk line 72)",
+    +   "W8 box 1165-1280: 579 rows (over 3 columns) show the climb's vine at partial strength under the body (at worst 0.50 from whole or hidden, frame row 228 of 345; walk line 9)",
+    +   "W8 box 195-415: 579 rows (over 3 columns) show the climb's vine at partial strength under the body (at worst 0.50 from whole or hidden, frame row 228 of 345; walk line 9)"
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "W1 box 1165-1280: 510 rows (over 3 columns) show the climb's vine at partial strength under the body (at worst 0.50 from whole or hidden, frame row 265 of 368; walk line 72)"
+    1: "W1 box 195-415: 510 rows (over 3 columns) show the climb's vine at partial strength under the body (at worst 0.50 from whole or hidden, frame row 265 of 368; walk line 72)"
+    2: "W8 box 1165-1280: 579 rows (over 3 columns) show the climb's vine at partial strength under the body (at worst 0.50 from whole or hidden, frame row 228 of 345; walk line 9)"
+    3: "W8 box 195-415: 579 rows (over 3 columns) show the climb's vine at partial strength under the body (at worst 0.50 from whole or hidden, frame row 228 of 345; walk line 9)"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/perchVine.test.ts:156:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 532.301487
+EXIT 1
