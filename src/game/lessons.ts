@@ -404,6 +404,9 @@ export const NEAR = { foe: 400, thing: 340, climb: 170, dy: 230 } as const;
 export const SWING_SPAN = { grabX: 60, below: 30 } as const;
 
 /** lessons about something that cannot hurt him: the breather after one of them does not hold back a lesson about a danger ahead */
+/** the lessons that are the way on from where he stands: pickLesson asks the climb down only at a way-down trunk's top (atWayDownTop),
+ *  where it is the one move that takes him on (dotGuide.ts GuideLine.wayOn, R-165.664) */
+export const WAY_ON_LESSONS: ReadonlySet<LessonId> = new Set<LessonId>(['climbdown']);
 export const HARMLESS_LESSONS: ReadonlySet<LessonId> = new Set<LessonId>(['fruit', 'heart', 'idol', 'power', 'checkpoint', 'shrine', 'cage']);
 
 /** the lesson to show now, if something new is close ahead; the foe lesson first, then the rest by how soon they matter */
@@ -551,6 +554,8 @@ function lessonStep(lesson: LessonId, ids: string[], i: number, mode: InputMode)
     source: 'lesson',
     // (a first-time hazard about to hit does not wait out the Tips gap: dotGuide.ts TIPS_GAP_MS)
     ...(HARMLESS_LESSONS.has(lesson) ? {} : { soon: true }),
+    // (the way on from where he stands: pickLesson asks it only there, dotGuide.ts GuideLine.wayOn)
+    ...(i === 0 && WAY_ON_LESSONS.has(lesson) ? { wayOn: true as const } : {}),
     waitMs: d.waitMs ?? 9000,
     next: mode === 'screen' && i + 1 < ids.length ? lessonStep(lesson, ids, i + 1, mode) : undefined,
   };
