@@ -413,7 +413,9 @@ const laysToy = (config: LevelConfig, kit: WorldKit) => {
 
 test('ENG-DROP: the drop toy is laid on 3-2\'s run past the corridor, in view (the camera\'s own look finds its landing; nothing across its fall)', (t) => {
   assert.equal(along.travel ?? 'right', 'right', '3-2\'s draft travels along');
-  assert.equal(draftRow(ALONG)?.kit, 'w3');
+  // (3-2's draft row is its REAL row since KIT-W3b-g step 1 (kit 'w3-32', w3.ts kitLib32, the lead's ruling 11-30); the toy never reads
+  //  it: it plays on its own frozen kit (kitOf: toyRowHarness.ts toyBase), so the row landing cannot move what this test checks)
+  assert.equal(draftRow(ALONG)?.kit, 'w3-32');
   const { st, seed } = built('moss');
   const e = st.enemies.find((q) => q.type === 'ocelot' && toyFloor(st.platforms, q, W3_OCELOT.footY ?? 0, 'moss'))!;
   const floor = toyFloor(st.platforms, e, W3_OCELOT.footY ?? 0, 'moss')!;

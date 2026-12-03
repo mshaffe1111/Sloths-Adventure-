@@ -29,6 +29,7 @@ import { W3_31_SIG_PUFF } from './w3Sig31PuffLit.ts';
 import { DARK_EMIT, DARK_GLOW_PROPS, DARK_SKY_PROPS, darkEnds } from '../dark.ts';
 import { lureEmitters, lureProps, type LureRow } from '../lureLay.ts';
 import { soundEmitters, soundProps, type SoundRow } from '../soundLay.ts';
+import { hideSocket, stillEmitters, stillProps, type StillRow } from '../stillLay.ts';
 import { TYPE_OF_LETTER, type HazardDef, type HazardLay } from '../nodeAsks.ts';
 import { parseCode } from '../nodeCode.ts';
 import type { ContentType, CreatureDef, GraphBrief, NodeJob, SectionPiece, SectionTemplate, Socket, WorldKit, WorldManifest } from '../types.ts';
@@ -82,9 +83,22 @@ export const W3_TIPS: Record<string, string> = {
   '3-1.teach.puff': "Puffs light up too! Don't land in the cloud!",
   /** STORY, once at S, when he stands still on the last rim and they all wake at once */
   '3-1.dot.sky': 'Oh. Oh, Pokey. They all woke up for you.',
+  // (3-2's TEACH lines, word for word from reference/story/lines-3-2.md (origin/t-story ee6e08ee, the keeper's 11-28); each on a tip socket
+  //  of 3-2's OWN copy of its brick (kitLib32's pool only), w3Teach32.test holds each socketed, said as TEACH, 800+ px before its thing)
+  /** TEACH, 800+ px before T's first root (on 3-2's own arrival, w3Arrive32; a walkable floor under the root, no #soft: ruled) */
+  '3-2.teach.hang': 'Jump up, grab a root, and creep along!',
+  /** TEACH, 800+ px before X's prowler floor (X's ocelot walks the root brick's own floor, his floor: the keeper's 'before X instead') */
+  '3-2.teach.still': 'Prowlers on the floor! Hold still, they lose you!',
+  /** TEACH, 800+ px before the first lit root patch (C's w3-root-lit on ARC_32; S's den comes after it) */
+  '3-2.teach.glow': 'Mind the glow! In the light, they see you.',
+  /** STORY, once, at Meeca's note (finds.ts w3_note): the find, not a socket of this file (2-2's LINES_22.note is the same; no find
+   *  says a line yet, named in KIT-W3b's REPORT box 9) */
+  '3-2.dot.note': 'Her note! Too dark for me. You read it.',
 };
 /** World 3's teach lines (WorldManifest.teachTips): said as the stage's own TEACH on Normal's default Tips and on Help (D50) */
 export const W3_TEACH: readonly string[] = ['3-1.teach.still', '3-1.teach.drop', '3-1.teach.puff'];
+/** 3-2's teach lines (kitLib32's manifest teachTips): said as the stage's own TEACH, in this order on the route */
+export const W3_TEACH32: readonly string[] = ['3-2.teach.hang', '3-2.teach.still', '3-2.teach.glow'];
 
 /**
  * World 3's cast rows (predators/world3.ts OCELOT and JAGUAR, run by the creature kit when a brief casts them): bodies as Worlds 6-8 lay
@@ -975,7 +989,42 @@ export const BRIEF_32: GraphBrief = { ends: 'quiet', trend: 'level', branching: 
  * teach root), so the stage holds the design's 15 beats and never swells a node by the clock (3-1's row before its chunkSeconds: a node
  * of 7 slots). Archetype 'stealth': 3-2.md "Goal stealth" (stagePlan.ts:78's kind).
  */
+/** a Dot line on its own tip socket (a tip names its line by id, w1.ts dot()) */
+const say32 = (id: string, on: string, t: number, line: string): Socket => ({ id, role: 'tip', on, t, allow: [line] });
+/** A (3-2's arrival): the shared w3Ledge at the START alone, with 3-2.teach.hang at 0.1 of the ledge: T's root starts in-bank (280+) and
+ *  ROOT_IN (300) past the ledge's end, so the line is said 860+ px before the root (built: 944-964 px, box7/teach32.txt) */
+export const w3Arrive32: SectionTemplate = { ...w3Ledge, id: 'w3-arrive-3-2', name: "3-2's arrival", feel: [STAGE_32], own: true, phases: ['start'],
+  sockets: [...w3Ledge.sockets, say32('tip-hang', 'ledge', 0.1, '3-2.teach.hang')] };
+/** 3-2's rests and goal: the shared w3Ledge without its start phase (3-2's start is w3Arrive32), the same id, in kitLib32's list only */
+const w3Ledge32: SectionTemplate = { ...w3Ledge, phases: w3Ledge.phases.filter((p) => p !== 'start') };
+/** 3-2's climbs (n5 'Pc1>', the beat directly before X): 3-2.teach.still on the vine's foot at 0.7, the foot's last 30%, the shelf, the
+ *  exit bank and X's entry bank (780+ px) before X's prowler floor; the first climb on the route says it, a later one's socket unsaid */
+const climb32 = (t: SectionTemplate): SectionTemplate => ({ ...t, sockets: [...t.sockets, say32('tip-still', 'foot', 0.7, '3-2.teach.still')] });
+/** C (n12 'Cr1&>', w3-root-lit): the FIRST lit patches on ARC_32's route, so 3-2.teach.glow is said on its entry bank at 0.1, 1,100+ px
+ *  before the first patch (at 0.3 of its 3,000 px floor) */
+const rootLit32: SectionTemplate = { ...w3RootLit, sockets: [...w3RootLit.sockets, say32('tip-glow', 'in', 0.1, '3-2.teach.glow')] };
+
+/** 3-2's hiding place (W, beat 7, 'Wm1&>': nodeAsks.ts FILL_LETTER m = a prop tagged 'hide'): the grotto fern (watcher.ts kind 'grotto',
+ *  drawn by w3Art.ts drawW3Fern from w3-props#fern), 170 px wide (protoStage.ts BUSH_W.grotto), so it stands w3FernHeight(170) = 105 px,
+ *  taller than Pokey (89.1 px): he is covered in it (predators/core.ts:675, hero.covered). In 3-2's pool only (kitLib32): no other
+ *  World 3 stage's manifest gains a prop, so no other roll moves; the shared lane may lift it into w3World */
+export const W3_STILL32: Readonly<Record<'w3-hide-fern', StillRow>> = {
+  'w3-hide-fern': { role: 'hide', bush: 'grotto', w: 170, minApart: 260 },
+};
+/** W (beat 7, 'Wm1&>:#dark:&ocelot*1', 3-2.md :37 'TWIST: drop behind him ... fern to fern, up the next root'): 3-2's own copy of
+ *  each climb brick, with the fern on its prowl floor at 0.2 (170 px whole on the 540+ px floor: at 0.15 it hung 3 px over the step, w3Fern32): he drops off the entry bank (a 54 px step, PROWL_STEP) into the fern
+ *  while the ocelot's back is turned, waits in it, and goes up the vine at the floor's far end. A CLIMB, not a root: ARC_32 already holds
+ *  4 of its 9 content nodes 'r', V11's cap (nodeCode.ts:336, 40%), and W sits between 'f' and 'g' (V11's neighbours), so only a climb
+ *  ('c', 2 of 9) fits the string; a root W was rolled and refused V11 16/16 (box8/r1n-fern-root.txt). The pool's ONLY twists */
+const climbFern32 = (t: SectionTemplate): SectionTemplate => ({ ...t, id: `${t.id}-fern-3-2`, name: `${t.name}, past a fern`, feel: [STAGE_32], own: true,
+  jobs: ['twist'], sockets: [...t.sockets, hideSocket('fern', 'foot', 0.2)] });
+
 export function kitLib32(): WorldKit {
-  const k = w3World(), M = k.manifest;
-  return { ...k, manifest: { ...M, graphs: { chunkSeconds: 60, list: [{ id: 'w3-32-arc', archetype: 'stealth', code: ARC_32 }], briefs: { [STAGE_32]: BRIEF_32 } } } };
+  const k = w3World(), M0 = k.manifest;
+  // (3-2's own copies of A, its climbs and C carry its teach lines in THIS pool only: every other stage's roll keeps the shared bricks.
+  //  W's fern climbs are the pool's ONLY twists: every other brick's copy here serves its other jobs, so W never rolls a brick with no hide)
+  const noTwist = (t: SectionTemplate): SectionTemplate => (t.jobs?.includes('twist') ? { ...t, jobs: t.jobs.filter((j) => j !== 'twist') } : t);
+  const sections = [...M0.sections.flatMap((t) => (t === w3Ledge ? [w3Arrive32, w3Ledge32] : W3_CLIMBS.includes(t) ? [climb32(t)] : t === w3RootLit ? [rootLit32] : [t])).map(noTwist), ...W3_CLIMBS.map(climbFern32)];
+  const M = { ...M0, sections, props: [...M0.props, ...stillProps(W3_STILL32)], teachTips: W3_TEACH32 };
+  return { ...k, emit: { ...k.emit, ...stillEmitters(W3_STILL32, 2) }, manifest: { ...M, graphs: { chunkSeconds: 60, list: [{ id: 'w3-32-arc', archetype: 'stealth', code: ARC_32 }], briefs: { [STAGE_32]: BRIEF_32 } } } };
 }
