@@ -131,7 +131,17 @@
   H22P 13, ENG-ROCK 11, H18 8, ENG-27c 7, W2B 5 and 7 single rows) and 39 B4 rows, and it reorders the rest (exit 1: images under
   src/assets with no row; logs/merge-real-3bd5094be.txt). No one may re-merge the master today without losing them.
 
-### Step 3: the proofs on 1fe7ab638: STARTED 5:24 PM, UNRUN at this stamp (step 1 above)
+### Step 3: the proofs on 1fe7ab638 (code 82fd17510), each alone in a clean worktree
+- **The lock** vs ENG-PERCH-d/logs/lock-1451a3bfa.txt: `lock: wrote 3264 builds of 102 stages`, `lock: 102/102 stages unchanged`, EXIT 0
+  (logs/lock-run-1fe7ab638.txt, --out logs/lock-1fe7ab638.txt). 0 moves.
+- **The readers**, each alone (tools/readers-list-e.txt: d's 34 + perchVine + catalogMerge) vs ENG-PERCH-b/logs/readers-base-1451a3bfa.txt:
+  36 files; 32 the same as the base row for row; 0 differ; 4 new with no base row, all green (perchFooting 1/1, perchBody 2/2,
+  perchVine 1/1, catalogMerge 1/1); EXIT 0 (logs/readers-1fe7ab638.txt, readers-1fe7ab638-vs-base.txt). ONE RED, PRE-EXISTING, NAMED:
+  src/game/mixer/stumps.test.ts `tests 3 pass 2 fail 1 (exit 1)`, the same on the base ("a log on a stump is thin...": 'no log on a
+  stump was laid: the test reads nothing'); src/game/mixer/ is in no workflow's globs (deploy.yml, gates.yml: 0 hits), so CI never runs it.
+- **seedlist 1-4 --check:** `seedlist 1-4: PASS (100 seeds, each clean on both settings)` EXIT 0 (logs/seedlist-1-4-1fe7ab638.txt).
+- STILL RUNNING at this stamp (UNRUN until EXIT): the full unit suite (logs/unit-full-1fe7ab638.txt), drawcheck
+  (logs/drawcheck-1fe7ab638.txt), paintcheck (logs/paintcheck-1fe7ab638.txt); on the merge, seedlist 3-1 then drawcheck.
 
 ## Function table (for the 12-04 6 PM batch; ENG-PERCH-b's, c's and d's rows stand; neighbours ENG-INTRO31-f, ENG-WALL31-g, KIT-W3a-au: none of their files touched)
 | file | what changed |
