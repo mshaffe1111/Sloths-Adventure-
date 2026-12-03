@@ -27,6 +27,33 @@ fix = ba060c5c5, kit = the scratch merge 27e033551 = t-kit-w3a 70878980 + ba060c
    `logs/seedlist-3-1-check-KITMERGE-27e033551.txt` (their 'refused by each name' line is the refusal-by-cause table, before vs after).
 6. Push the logs (`git ls-files reference/qa-reports/ENG-WALL31-a/logs` names each), message '@parent' with every count line.
 
+## THE BAND COUNT and THE REFUSED PLAN (measured Thu Dec  3 14:37:56 EST 2026; the lead's rulings (1) and (2))
+
+| stage | tree | rolls | refused | run ends | in the wrong-OPEN band | readings moved base -> fix | log |
+|---|---|---|---|---|---|---|---|
+| 3-1 | kit 70878980 (before) | 100 layouts x Normal, Easy | 0 | 29153 | 0 | (none: same walledEnd) | logs/bandscan-3-1-KIT-70878980.txt |
+| 3-1 | scratch merge 27e033551 (after) | 100 layouts x Normal, Easy | 1 | 28997 | **7** | walled->OPEN 1135, open->WALLED 20 | logs/bandscan-3-1-KITMERGE-27e033551-v1.txt |
+| 1-4 (shipped) | fix ba060c5c5 | 200 seed x setting rolls | 0 | 16034 | 0 | walled->OPEN 1363, open->WALLED 0 | logs/bandscan-1-4-FIX-ba060c5c5.txt |
+| 2-6 (shipped) | fix ba060c5c5 | 200 seed x setting rolls | 0 | 10048 | 0 | walled->OPEN 3000, open->WALLED 0 | logs/bandscan-2-6-FIX-ba060c5c5.txt |
+
+The band is read with Easy's hang (HANG.off: a >= 50 px wall 30.4-34.8 px past the end, or wood within the 14 px catch 22.9-31.7 px past
+it). **3-1 is over the bar (0): 7 ends, a defect for the lead, by seed** (the kit's playSeedFor('3-1', layout)):
+- layout 11, seed 31, Normal: end x 719, y 8323, left
+- layout 49, seed 135, Normal: end x 770, y 7778, right
+- layout 55, seed 151, Easy: end x 541, y 10594, left
+- layout 61, seed 181, Easy: end x 703, y 8237, right
+- layout 63, seed 183, Easy: end x 680, y 9453, right
+- layout 84, seed 237, Easy: end x 530, y 9257, left
+- layout 96, seed 272, Normal: end x 624, y 7469, left
+Which band each is in (wall or step on) prints in the rerun `logs/bandscan-3-1-KITMERGE-27e033551.txt` (running at the line). The shipped
+towers 1-4 and 2-6 have none.
+
+THE REFUSED PLAN (do not rebuild; the 12-04 batch's one kit rebuild re-checks it by name): 3-1 layout 26, seed 73, Easy: "gen2 3-1 (easy):
+Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 881-1123, y 2717: 498 px to its
+landing (in view: within 300)". An end the base read walled is open to the engine there, and the lay cannot mend the drop. ENG-EASY31-b's
+rule 4d toWall (80733d182: going down, an end no bough fits under within 180 px of its wall runs on into the wall) lands in the same batch
+and may be what mends that end; not merged here.
+
 ## What was wrong (root cause)
 
 walledEnd (tower.ts) modelled the wall as "any wood but crumbling/bouncy, more than 8 px over his feet, whose body overlaps his 48 px,
