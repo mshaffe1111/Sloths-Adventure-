@@ -1,0 +1,3 @@
+seedlist 3-1 --check on 61cb9e1fb24a5ab599f759989a1ef46827d2e6a7, started Thu Dec  3 16:52:42 EST 2026
+STOPPED by KIT-W3a-au at Thu Dec  3 17:11:11 EST 2026 (kill by PID, no verdict printed): redundant; box at's run on the same commit 61cb9e1fb printed PASS first (boxat/job2/seedlist31.txt, commit 498acd501)
+EXIT 143

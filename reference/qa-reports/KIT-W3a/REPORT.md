@@ -1,5 +1,44 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box au, KIT-W3a-au, closing; written 5:11 PM Thu 12-03 ET by `date`; branch t-kit-w3a-at)
+NOTHING LEFT for this lane's brief. t-kit-w3a = 498acd501 (box at's fast-forward on its own PASS; it holds 61cb9e1fb, at's two PASS logs
+and au's stills 118e904ac). au pushed nothing to t-kit-w3a (the lead's race rule: at saw PASS first). The lead plays 3-1 to the exit
+and publishes Matt's link. KNOWN RED, NOT OURS: tools/engine/finishProbe.test.ts 6/7 (test 2, seed 3's Easy blind walk-off,
+R-165.668; red on 70878980 too); ENG-EASY31-d's fix brings it in the 12-04 batch.
+DONE (box au):
+ - Both builds of 61cb9e1fb rebuilt in au's container from a clean worktree: shipping (BASE_PATH=/Sloths-Adventure-/) EXIT 0,
+   development (--mode development) EXIT 0 (boxau/build-ship-61cb9e1fb.txt, build-dev-61cb9e1fb.txt).
+ - Job 3, the proof stills (boxau/stills/31-61cb9e1fb-<ship|dev>-<up|side>-<start|firstClimbDown|exit>.jpg, 6 of 6, each a fresh load of
+   the built page, every shooter run EXIT 0, page errors 0; dumps boxau/shots-61cb9e1fb.txt). The shooter is box at's shots31at.mjs
+   unchanged: set down ONCE at p.y = top - 2, settled by physics, no pin.
+   firstClimbDown (roll 4; first trunk-down x 1077 y 580-753, floor 640-1051 log): up and side, feet (player.y) 580 = floor top 580,
+   grounded, STANDS ON IT: yes; Dot's card 'Slide your thumb down to climb down.' first in the page at +7.07 s (up) / +7.1 s (side)
+   after he was grounded at the top; still at 8.57 s / 8.63 s; card box 16,624 319x90 (up), 110,88 289x85 (side), opacity 1.00, in view.
+   exit (totem 1225,11194; floor 0-1280 log): up and side, feet 11194 = top 11194, grounded, STANDS ON IT: yes.
+   start (shipping build, unmoved, 8 s): hearts els 6, lives badge 'x3', up and side.
+ - au's own `seedlist 3-1 --check` on 61cb9e1fb (clean worktree, started 4:52 PM ET) printed NO verdict: STOPPED by PID after 18 min
+   because box at's run on the same commit printed 'PASS (100 seeds, each clean on both settings)', EXIT 0 first (boxat/job2/seedlist31.txt,
+   498acd501). It is a duplicate, not a pass of au's (boxau/seedlist31-61cb9e1fb.txt, 'EXIT 143').
+POLISH CHECK (each still looked at at phone size, the whole screen, not only the job):
+ - ship-up-start: Pokey whole, on model (satchel strap, wraps), on the lit shelf; hearts and the x3 badge read clearly over World 3's
+   dark. ROUGH, NAMED: below his shelf about 60% of the upright screen is near-black down to one dim ledge at the bottom: dark as the
+   stage means it (light from sources), but a lot of empty screen (polish bar 6).
+ - ship-side-start: clean: Pokey lit at left, the petals glow ahead, the first trunk and a glowworm at the right edge lead the eye.
+ - dev-up-firstClimbDown: clean: Pokey on the log beside the trunk's top, the trunk standing on the lower ledge reads as the way down,
+   Dot beside him; the card sits low, whole, under 10 words, not over Pokey, the trunk or its landing.
+ - dev-side-firstClimbDown: clean: the card at the top left over the empty dark, Pokey at the floor's end by the trunk, the landing in view.
+ - dev-up-exit: the door and 'Touch the door!' read; Pokey on the lit floor before it. ROUGH, NAMED: the door piece's base plate ends in a
+   hard straight vertical cut on its left, a square edge standing on the floor beside Pokey (reads as a pasted rectangle, bar 2).
+ - dev-side-exit: the same hard left edge of the door's base; and the door sits at the screen's right edge with the menu leaf over the
+   top right of its roof (bar 6). Both filed by the lead (its message: 'the three rough items filed by the lead').
+LESSONS APPLIED: D173 (stills only from fresh loads of BUILT pages, build hash in every file name, the dev build named); D167 (box at's
+ seedlist logs were not on its branch, so absence was not read as a pass: the check was run here); D90 (stills judged cropped where a
+ detail mattered: the door's base); D162 (the inherited finishProbe red named with its R-number and owner).
+LEARNED: (1) Two boxes running the same 12-20 min check in a race wastes one container; when a box hands over mid-check, the next box
+ should first ask the lead whether the old container is still alive before starting its own copy. (2) The exit still's 'seconds since
+ grounded' read 0.5-0.7 s of game time for 4 s of wall clock while the seedlist shared the 4 CPUs: game time, not wall time, is the
+ figure to quote, and a still that needs a settled wait should not share CPUs with a check.
+
 ## EXACT NEXT STEP (box at, KIT-W3a-at, at the line; written 4:46 PM Thu 12-03 ET by `date`; branch t-kit-w3a-at)
 HEAD: the last '@parent' message's hash. THE GAME on it: 61cb9e1fb = t-kit-w3a 70878980 + as 263dbff0b (Dot's climb-down tip, merge
 25d7ec975, clean) + t-eng-w3 d3f5c2137 (the 12-03 batch, merge 61cb9e1fb). No layout moved (the batch: hud.css, seeThrough.ts, two tools).
