@@ -37,7 +37,10 @@ keepOut (each RED on 526e440c9, GREEN on the fix).
 SECOND FIND (sent to the lead): downReach on bfda46e69 lists a SHIPPED stage: "1-4 builds=32 risen=0 reached=291" (first: normal 1,
 trunk x 1161 (6131-6612) passes piece 69 solid/branch x 915-1249 y 6331); 1-1/1-2/1-3 reach 0. On 1-4, down on a branch a climb trunk
 passes now takes hold of the trunk: play changes with no lock move. D170: seedlist --check 1-4 and castBots on its reached layouts, base
-1451a3bfa vs fix, judged in the REPORT. The rest of the list: logs/downReach-bfda46e69.txt (still running at the line).
+1451a3bfa vs fix, judged in the REPORT. THE FULL LIST (finished after the line, EXIT 0, logs/downReach-bfda46e69.txt): 1-4 291, 1-5 4,
+1-6 176, 1-7 32, 1-9 32, 6-8 18; TOTAL 553 over 102 stages, none risen. The lead's ruling (6) named 1-4 and 1-5 from the partial list;
+1-6, 1-7, 1-9 and 6-8 were sent to the lead after the line: ruling (6)'s data (what down did on the base at each place) and D170
+(seedlist --check, castBots on the reached layouts, base vs fix) apply to every stage on this list unless the lead rules otherwise.
 
 The next box, in order (the rulings above come first; then these):
 1. Read the runs that finished in this container after the line (each must end EXIT n; a run with no EXIT line is NOT a pass: re-run it
@@ -114,7 +117,7 @@ behaviour ("Missing expected exception"). R4's plant asserts walledEnd reads bot
 | tower.ts/vineTop.ts readers, each alone | bfda46e69 | vineTop 5/5, towerFoot 1/1, towerBeds 2/2, towerCatchWater 2/2, waterWarnRouted 2/2, towerMend 14/14, towerBedEnds 13/13, w2DryGap 3/3, w1Arc14 12/12: each = base. Ran on the working tree BEFORE my edit; CUT by PID at the edit (w3 mid-run) | logs/readers-bfda46e69/summary.txt |
 | the rest: w3, qaW123, towerBots, tower, climbDownRisen | bfda46e69 (clean worktree) | RUNNING at the line | logs/readers-bfda46e69-wt/summary.txt |
 | b's earlier readers (camRepick 8, cameraFollow 14, cameraWall 3, easyRouted 1, firstMet 2, glowStops 3, legs 10; legsLay 10) | bfda46e69 | each = base | ENG-INTRO31-b/logs/readers-bfda46e69/, green/legsLay-fix2.txt |
-| downReach --layouts 16 | bfda46e69 (clean worktree) | QUEUED behind the readers (two heavy runs at most) | logs/downReach-bfda46e69.txt |
+| downReach --layouts 16 | bfda46e69 (clean worktree) | 1-4 291, 1-5 4, 1-6 176, 1-7 32, 1-9 32, 6-8 18; TOTAL reached=553 over 102 stages, EXIT 0 | logs/downReach-bfda46e69.txt |
 | probe31 (3-1, layouts 1-4, both settings) | scratch merge a1cace2f8 + 526e440c9 (never pushed) | 3-1 Normal 1 THROWS (no seed of 24 builds cleanly; first miss a roof over a vine's top); then CUT by my own 240 s timeout, EXIT 124: NOT A PASS | logs/probe31-merge.txt |
 | probe31 control, 3-1 layout 1 | scratch merge a1cace2f8 + bfda46e69 (NO refuser) | Normal and Easy both THROW: no seed of 24 builds cleanly; the first misses are all towerLids "a roof over a vine's top" (75-171 px over the top, in his 180 px climb-off). EXIT 0. The rise alone is the cause, as w3 showed | logs/probe31-control-bfda46e69.txt |
 | probe31, 3-1 Normal 1, full messages | scratch merge a1cace2f8 + 526e440c9 | QUEUED behind the control | logs/probe31-merge-l1.txt |
