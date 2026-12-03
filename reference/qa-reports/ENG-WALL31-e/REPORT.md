@@ -9,9 +9,8 @@ read BAND.step). Scratch trees (never pushed): **mine** edbc0df62 = kit 70878980
 
 (stamped Thu Dec  3 16:08:30 EST 2026 by `TZ=America/New_York date`)
 
-Steps a and b are DONE and pushed (code d581d2576). c is done, and d is done within ruling 4. e is done except the lock's tail and the mine
-side of the finish probe (both started in this container: they finish here, logs/lock-fix-d581d2576.txt and
-logs/seedlist-3-1-check-mine.txt). **Nothing has landed. Two things go to the lead first:**
+Steps a and b are DONE and pushed (code d581d2576). c is done, and d is done within ruling 4. e is done except the mine side of the finish probe (started in
+this container: it finishes here, logs/seedlist-3-1-check-mine.txt). The lock: 102/102 stages unchanged, EXIT 0. **Nothing has landed. Two things go to the lead first:**
  1. **The 3-1 seed list is hit by the refusals (the lead's call, ruling 4).** `seedlist.ts 3-1 --check` on fix (the finish probe's way in)
     stops on its FIRST listed roll with an uncaught TowerRefusal: L1 Normal's band refusal (logs/seedlist-3-1-check-fix.txt, EXIT 1). The
     9 refused rolls are listed rolls today, so the 3-1 list must be re-proven (seedlist.ts write) on the fix before 3-1 can ship, and the
@@ -19,8 +18,8 @@ logs/seedlist-3-1-check-mine.txt). **Nothing has landed. Two things go to the le
     than the count comes to the lead). The finish probe by cause on fix is therefore NOT measured.
  2. The stills of the two largest trims (L64 Normal, L64 Easy, 59 px each) are pushed and sent; the lead's answer on the polish gate.
 On the lead's go:
- a. Wait for the lock to finish (it runs in this container): name every stage that moves and why. The geodiff predicts 3-1 alone on the
-    World 3 line (1-4 and 2-6: 0 of 200); a SHIPPED stage that moves is judged (seed list --check, castBots before and after, D170).
+ a. The lock is done (102/102 unchanged on this line). After the 12-04 merge (the kit in), the batch's lock names 3-1 as moved, by this
+    fix (the geodiff: 53 of 200 rolls on 3-1; 1-4 and 2-6 0 of 200).
  b. The 3-1 seed list re-proven on the fix by the lead's ruled route (who rewrites it, and whether the check should name a refused listed
     roll instead of throwing), then the finish probe by cause before and after.
  c. Judge the "another piece" landings (18 Normal ends, 5 Easy) one by one: a piece above the judged floor is his route, not a hazard,
@@ -131,7 +130,12 @@ count equals its base line. towerFlags (ruling 5): tower.test.ts `ok 28 - towerF
 
 `npx tsx tools/engine/lockall.ts --layouts 16 --out logs/lock-fix-d581d2576.json --check <the base record>`, the base record being
 ENG-WALL31-a's reference/qa-reports/ENG-WALL31-a/logs/lock-base-1451a3bfa.json (made on 1451a3bfa with the same lockall.ts: `git diff
-1451a3bfa d581d2576 -- tools/engine/lockall.ts` 0 lines). **At the box line it was still running** (it had built through world 8, no result line yet); it finishes in this container and its log ends with the lock's own `stages unchanged` line and EXIT. No claim is made from it here.
+1451a3bfa d581d2576 -- tools/engine/lockall.ts` 0 lines). Result: `lock: wrote 3264 builds of 102 stages`, **`lock: 102/102 stages unchanged`**, EXIT 0 (logs/lock-fix-d581d2576.txt; the
+fix's own record logs/lock-fix-d581d2576.json). **No stage moves on this line**, shipped or not: 1-x, 2-x and the towers are byte-for-byte
+the base's at 16 layouts x both settings, so no seed list --check or castBots before/after is owed for a moved shipped stage. 3-1 moves
+only with the kit merged (the geodiff in (c), kit 708789804 + the fix): this line's base t-eng-w3 does not build 3-1's tower from the
+kit's pieces. (The lock's `gen2 gained verdicts and drops` line lists the stages whose gen2 carries those two unhashed fields on this
+tree, lockall.ts line 29; it is not a difference from the base.)
 
 ### The finish probe by cause (through the seed list)
 

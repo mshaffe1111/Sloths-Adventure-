@@ -1,1 +1,19 @@
 # the finish probe by cause through the seed list: npx tsx tools/engine/seedlist.ts 3-1 --check on mine (edbc0df62; kit 708789804 + 0704b0021)
+/tmp/claude-0/-home-user-Sloths-Adventure-/7cbb93dc-33c1-53d9-a41c-58890c8d3f7b/scratchpad/wt-mine/src/game/gen2/pipeline.ts:5300
+      if (e instanceof TowerRefusal) throw new Error(`gen2 ${req.config.id} (easy): Normal's plan refused on Easy: ${e.message}`);
+                                           ^
+
+Error: gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 881-1123, y 2717: 498 px to its landing (in view: within 300)
+    at buildRolledOn (/tmp/claude-0/-home-user-Sloths-Adventure-/7cbb93dc-33c1-53d9-a41c-58890c8d3f7b/scratchpad/wt-mine/src/game/gen2/pipeline.ts:5300:44)
+    at <anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/7cbb93dc-33c1-53d9-a41c-58890c8d3f7b/scratchpad/wt-mine/src/game/gen2/pipeline.ts:5259:44)
+    at withSetting (/tmp/claude-0/-home-user-Sloths-Adventure-/7cbb93dc-33c1-53d9-a41c-58890c8d3f7b/scratchpad/wt-mine/src/game/settingDials.ts:45:12)
+    at buildRolled (/tmp/claude-0/-home-user-Sloths-Adventure-/7cbb93dc-33c1-53d9-a41c-58890c8d3f7b/scratchpad/wt-mine/src/game/gen2/pipeline.ts:5259:10)
+    at buildGen2StageOn (/tmp/claude-0/-home-user-Sloths-Adventure-/7cbb93dc-33c1-53d9-a41c-58890c8d3f7b/scratchpad/wt-mine/src/game/gen2/pipeline.ts:5208:14)
+    at <anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/7cbb93dc-33c1-53d9-a41c-58890c8d3f7b/scratchpad/wt-mine/src/game/gen2/pipeline.ts:5201:44)
+    at withSetting (/tmp/claude-0/-home-user-Sloths-Adventure-/7cbb93dc-33c1-53d9-a41c-58890c8d3f7b/scratchpad/wt-mine/src/game/settingDials.ts:45:12)
+    at buildGen2Stage (/tmp/claude-0/-home-user-Sloths-Adventure-/7cbb93dc-33c1-53d9-a41c-58890c8d3f7b/scratchpad/wt-mine/src/game/gen2/pipeline.ts:5201:10)
+    at <anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/7cbb93dc-33c1-53d9-a41c-58890c8d3f7b/scratchpad/wt-mine/src/game/gen2/seedList.ts:284:19)
+    at Array.forEach (<anonymous>)
+
+Node.js v22.23.5
+EXIT 1
