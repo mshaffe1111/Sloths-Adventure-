@@ -386,6 +386,7 @@ code-checked plan (ENGINE-NEEDS.md); "add a level" in one step; every lead keeps
 - **Hugging Face is the lead's call** ($63.53 final budget 11-12; ~$10 reserve; every job in HF-SPEND.md).
 
 ## READ THIS FIRST, every start and after every compaction (Matt 11-23 11:27 AM ET, R-165.405: "Your job isn't to touch work. Your job is to manage... You just lack drive and urgency.")
+0. **12-03 5:05 PM ET, IN FORCE (R-165.694, after Matt: 'Do you even have a plan?'): a stage ships as the layouts that pass every gate; a failing layout is left off the list, never fixed; engine work only for a defect on a LISTED layout or a gate; one member owns a stage READY-to-listed (2-hour budget, Eastern report-by; the 320k context line is the only hand-off). 3-1's last work is the 12-04 6 PM batch. World 3 target TUE 12-08: 3-2 on Matt's link 12-04 afternoon (R-165.693), designs for 3-3/3-6-3-9 tonight (R-165.696), then two stages a day.**
 0. **MATT'S EXPECTATION (11-23, LAWS 23): World 2 DONE and World 3 designed and READY to build THIS WEEK; every level a 2-HOUR job; the
    game in weeks, not 4-5 months.** Plans in hours, never days. Ask after every compaction: what lands on Matt's link today, by when, is every slot on that path?
 1. **Today's goal, with Eastern times** (set with Matt each morning in one line; every check-in and every report to him measures against it):
