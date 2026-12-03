@@ -22,7 +22,14 @@ still running in this container at the line. The next box, in order:
    (ii) a tip socket within one view of the introduce trunk;
    (iii) a first mechanic on its storey;
    (iv) a closed storey with no trunk reaching the storey below.
-   Read first how the probe's introduceMiss (ENG-INTRO31-a firstDown.mts) and pipeline.ts tipMisses (:5139) find hurt beds and sockets.
+   Pointers, checked at the line:
+   - TowerRefusal is at tower.ts:666 (`new TowerRefusal(miss)`; the miss text is the by-name reason).
+   - The tip sockets and their reach: pipeline.ts TIP_NEAR (:4911) and tipMisses (:4917); tipMisses runs at the verdict site (:5139).
+   - The stage's hurt places: pipeline.ts hurtMeta (:4986) gives gen2.hurt.
+   - The introduce: introTrunk (tower.ts) gives the trunk and its floor y. Its storey is the run of wood at that y (tower.ts runOf). Its
+     "view" is one phone screen around the trunk; take the size from the camera rule the tip reach uses, never a new number.
+   - firstDown.mts holds no introduceMiss code. a's REPORT names the rules only. Build them in tower.ts as `towerIntroduce(...)` next to
+     introTrunk, and throw at the pipeline's verdict site.
 3. The engine.ts readers, each alone, base (1451a3bfa) and fix. Find them with
    `git grep -l -E "engine(\.ts)?'|RealPlay|realPlay" -- 'src/**/*.test.ts'`. Add the vineTop.ts readers
    (`git grep -l "vineTop" -- 'src/**/*.test.ts'`). Run in the background, two heavy runs at most.

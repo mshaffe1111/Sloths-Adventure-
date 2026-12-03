@@ -1,0 +1,7 @@
+camRepick.test # pass 8 # fail 0 # todo 0  EXIT 0
+cameraFollow.test # pass 14 # fail 0 # todo 0  EXIT 0
+cameraWall.test # pass 3 # fail 0 # todo 0  EXIT 0
+easyRouted.test # pass 1 # fail 0 # todo 0  EXIT 0
+firstMet.test # pass 2 # fail 0 # todo 0  EXIT 0
+glowStops.test # pass 3 # fail 0 # todo 0  EXIT 0
+legs.test # pass 10 # fail 0 # todo 0  EXIT 0
