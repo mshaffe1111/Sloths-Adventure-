@@ -136,7 +136,8 @@ async function playOne(browser, scen, orient) {
       const lv = [];
       for (const q of (e.platforms || []).filter((q) => !q.decorative && !q.soil && q.width >= 60 && q.x < k.x1 && q.x + q.width > k.x0 && q.y > L.y + 100 && q.y < k.bottom).sort((a, c) => a.y - c.y))
         if (!lv.length || q.y - lv[lv.length - 1].y > 100) lv.push(q);
-      const spots = [{ x: Math.round((L.x0 + L.x1) / 2), y: L.y, lip: true }];
+      // (the lip: his FEET on it, as the sky's own stop reads them (engine.ts skyWake feet: p.y); the pin above sets y = spot.y - height)
+      const spots = [{ x: Math.round((L.x0 + L.x1) / 2), y: L.y + (e.player.height || 40), lip: true }];
       for (let i = 1; i < n && lv.length; i++) { const q = lv[Math.min(lv.length - 1, Math.round(((i - 1) * (lv.length - 1)) / Math.max(1, n - 2)))]; spots.push({ x: Math.round(q.x + q.width / 2), y: q.y }); }
       return { stageName: st.config && st.config.name, objective: st.config && st.config.objectiveType, nPlatforms: (st.platforms || []).length, vertical: true, sky: { lip: L, x0: k.x0, x1: k.x1, top: k.top, bottom: k.bottom }, spots };
     }
