@@ -60,7 +60,7 @@ step 5. In order:
 
 ## Readers (each file alone, clean worktrees; base logs run by me on 1451a3bfa)
 Base: logs/readers-base-1451a3bfa.txt (EXIT 0, every file). Fix: logs/readers-fix-795933d73.txt (a run started in my container; rows
-marked UNRUN were not finished at the line: D59, they count as UNRUN until the next member reads the log's EXIT line or re-runs them).
+the last four rows finished after the line; the log ends EXIT 0 and every row is read: 33 of 33 files: 31 equal to the base, perchFooting new and GREEN, stumps the same 1 fail as on the base).
 stumps.test.ts fails 1 of 3 on the BASE too (a log on a stump, conditions 1): not this lane's.
 
 | file | base 1451a3bfa | fix 795933d73 | verdict |
@@ -94,10 +94,10 @@ stumps.test.ts fails 1 of 3 on the BASE too (a log on a stump, conditions 1): no
 | src/game/art/invDress.test.ts | tests 6 pass 6 fail 0 (exit 0) | tests 6 pass 6 fail 0 (exit 0) | PASS (same as base) |
 | src/game/gen2/worlds/w2.test.ts | tests 10 pass 10 fail 0 (exit 0) | tests 10 pass 10 fail 0 (exit 0) | PASS (same as base) |
 | src/game/gen2/worlds/w2Arc29.test.ts | tests 14 pass 14 fail 0 (exit 0) | tests 14 pass 14 fail 0 (exit 0) | PASS (same as base) |
-| src/game/gen2/worlds/w3.test.ts | tests 10 pass 10 fail 0 (exit 0) | UNRUN at the line (run still going) | UNRUN |
-| src/game/gen2/worlds/w1Arc18.test.ts | tests 14 pass 14 fail 0 (exit 0) | UNRUN at the line (run still going) | UNRUN |
-| src/game/gen2/brickSlots.test.ts | tests 5 pass 5 fail 0 (exit 0) | UNRUN at the line (run still going) | UNRUN |
-| src/game/dressArt.test.ts | tests 2 pass 2 fail 0 (exit 0) | UNRUN at the line (run still going) | UNRUN |
+| src/game/gen2/worlds/w3.test.ts | tests 10 pass 10 fail 0 (exit 0) | tests 10 pass 10 fail 0 (exit 0) | PASS (same as base; finished after the line, log EXIT 0) |
+| src/game/gen2/worlds/w1Arc18.test.ts | tests 14 pass 14 fail 0 (exit 0) | tests 14 pass 14 fail 0 (exit 0) | PASS (same as base; finished after the line, log EXIT 0) |
+| src/game/gen2/brickSlots.test.ts | tests 5 pass 5 fail 0 (exit 0) | tests 5 pass 5 fail 0 (exit 0) | PASS (same as base; finished after the line, log EXIT 0) |
+| src/game/dressArt.test.ts | tests 2 pass 2 fail 0 (exit 0) | tests 2 pass 2 fail 0 (exit 0) | PASS (same as base; finished after the line, log EXIT 0) |
 
 Full unit suite (the CLAUDE.md line) on 795933d73: logs/unit-full-795933d73.txt, started near the line: UNRUN until its EXIT line is read.
 
