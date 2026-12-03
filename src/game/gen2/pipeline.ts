@@ -4947,6 +4947,14 @@ export function tipMisses(st: Parameters<typeof tipReach>[0] & { gen2: Pick<Gen2
  */
 export function introduceMisses(st: Pick<Gen2Stage, 'platforms' | 'vines'> & { gen2: Pick<Gen2Stage['gen2'], 'tower' | 'fills'> }): string[] {
   const intro = st.gen2.tower?.intro, route = st.gen2.tower?.route;
+  // (R-165.663 rulings (c)/(d), way C: the climb-down is taught on a FULL rise (TOWER.rise), never a capped one. A tower whose way-down
+  // trunks rose but none in full (the lay capped each) has no lesson trunk, and an introduce left on a capped trunk teaches the lower
+  // shape: both refused by name, never taught on a capped trunk and never a lowered full rise)
+  const risen = st.vines.filter((v) => v.vineType === 'tree_climb' && v.risen);
+  const capped = (v: Vine) => (v.risen ?? 0) < TOWER.rise;
+  const on = intro && st.vines.find((v) => v.id === intro.vine);
+  if (on && on.risen && capped(on)) return [`no full-rise lesson trunk: the climb-down introduce (trunk x ${intro.x}, floor ${intro.y}) is on a capped rise (${on.risen} px, under the full ${TOWER.rise})`];
+  if (!intro && risen.length && risen.every(capped)) return [`no full-rise lesson trunk: every risen way-down trunk is capped (${risen.map((v) => `x ${Math.round(v.x)} risen ${v.risen}`).join(', ')}; the full rise is ${TOWER.rise})`];
   if (!intro) return [];
   const solid = st.platforms.filter((p) => p.type === 'solid' && !p.pit);
   const run = runOf(solid, intro.x, intro.x, intro.y);

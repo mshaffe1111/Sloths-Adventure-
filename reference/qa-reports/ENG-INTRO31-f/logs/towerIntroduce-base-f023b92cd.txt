@@ -1,0 +1,114 @@
+TAP version 13
+# Subtest: R0 (control): an unplanted down tower with an introduce is never refused for it
+not ok 1 - R0 (control): an unplanted down tower with an introduce is never refused for it
+  ---
+  duration_ms: 1.149325
+  type: 'test'
+  location: '/tmp/claude-0/s/438234509677/scratchpad/base/src/game/gen2/towerIntroduce.test.ts:49:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Got unwanted exception: seed 2
+    Actual message: "tower: unmendable miss: the climb-down introduce (trunk x 44, floor 2456; its storey x 0-922): a tip socket "spider" within one view of it at x 475, y 2105"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: 'tower: unmendable miss: the climb-down introduce (trunk x 44, floor 2456; its storey x 0-922): a tip socket "spider" within one view of it at x 475, y 2105'
+  stack: |-
+    towerIntroduce (/tmp/claude-0/s/438234509677/scratchpad/base/src/game/gen2/pipeline.ts:4972:23)
+    judge (/tmp/claude-0/s/438234509677/scratchpad/base/src/game/gen2/towerIntroduce.test.ts:29:36)
+    <anonymous> (/tmp/claude-0/s/438234509677/scratchpad/base/src/game/gen2/towerIntroduce.test.ts:51:64)
+    getActual (node:assert:609:5)
+    Function.doesNotThrow (node:assert:777:32)
+    TestContext.<anonymous> (/tmp/claude-0/s/438234509677/scratchpad/base/src/game/gen2/towerIntroduce.test.ts:51:45)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  operator: 'doesNotThrow'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/438234509677/scratchpad/base/src/game/gen2/towerIntroduce.test.ts:51:45)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: R1: a hurt bed on the introduce's storey is refused by name
+ok 2 - R1: a hurt bed on the introduce's storey is refused by name
+  ---
+  duration_ms: 2.139792
+  type: 'test'
+  ...
+# Subtest: R2: a tip socket within one view of the introduce trunk is refused by name
+ok 3 - R2: a tip socket within one view of the introduce trunk is refused by name
+  ---
+  duration_ms: 1.357663
+  type: 'test'
+  ...
+# Subtest: R3: a first mechanic on the introduce's storey is refused by name
+not ok 4 - R3: a first mechanic on the introduce's storey is refused by name
+  ---
+  duration_ms: 1.385207
+  type: 'test'
+  location: '/tmp/claude-0/s/438234509677/scratchpad/base/src/game/gen2/towerIntroduce.test.ts:74:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /introduce.*first mechanic/. Input:
+    
+    'tower: unmendable miss: the climb-down introduce (trunk x 44, floor 2456; its storey x 0-922): a tip socket "spider" within one view of it at x 475, y 2105'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'tower: unmendable miss: the climb-down introduce (trunk x 44, floor 2456; its storey x 0-922): a tip socket "spider" within one view of it at x 475, y 2105'
+  operator: 'match'
+  stack: |-
+    Object.<anonymous> (/tmp/claude-0/s/438234509677/scratchpad/base/src/game/gen2/towerIntroduce.test.ts:44:10)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.throws (node:assert:757:3)
+    TestContext.<anonymous> (/tmp/claude-0/s/438234509677/scratchpad/base/src/game/gen2/towerIntroduce.test.ts:80:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: R4: a closed storey with no trunk reaching the storey below is refused by name
+not ok 5 - R4: a closed storey with no trunk reaching the storey below is refused by name
+  ---
+  duration_ms: 1.502142
+  type: 'test'
+  location: '/tmp/claude-0/s/438234509677/scratchpad/base/src/game/gen2/towerIntroduce.test.ts:84:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /introduce.*closed storey/. Input:
+    
+    'tower: unmendable miss: the climb-down introduce (trunk x 44, floor 2456; its storey x 0-922): a tip socket "spider" within one view of it at x 475, y 2105'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'tower: unmendable miss: the climb-down introduce (trunk x 44, floor 2456; its storey x 0-922): a tip socket "spider" within one view of it at x 475, y 2105'
+  operator: 'match'
+  stack: |-
+    Object.<anonymous> (/tmp/claude-0/s/438234509677/scratchpad/base/src/game/gen2/towerIntroduce.test.ts:44:10)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.throws (node:assert:757:3)
+    TestContext.<anonymous> (/tmp/claude-0/s/438234509677/scratchpad/base/src/game/gen2/towerIntroduce.test.ts:93:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 2
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23037.619855
+EXIT 1

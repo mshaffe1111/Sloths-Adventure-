@@ -6,6 +6,10 @@
  *   R2 a tip socket within one view of the introduce trunk (one phone screen; the size is the camera rule the tip reach uses);
  *   R3 a first mechanic on its storey (the first piece of a kind the stage has not shown before: here the first crumbling piece);
  *   R4 a closed storey (walled at both ends) with no trunk reaching the storey below.
+ *   R5 (ruling (c)/(d), ENG-INTRO31-f, way C) no FULL-rise lesson trunk: the lay capped every risen way-down trunk (the 3-1 Easy shape
+ *      101, 101, 101, 71), so there is nothing to teach the climb-down on: (a) no introduce marked at all, or (b) one left on a capped
+ *      trunk. Both are refused by name ('no full-rise lesson trunk'). The trunks are found by property (risen at TOWER.rise), never
+ *      by a roll's number (D151); the plant caps each to TOWER.rise - 9 (101), its top lowered by what it lost.
  * Each toy builds a real down tower, PLANTS the one defect on the built stage, and hands it to the refuser (`towerIntroduce(st, M)`).
  * On the base nothing refuses: the plant goes through, and the toy is RED by behaviour ("Missing expected exception"). On the fix it
  * throws a TowerRefusal whose message names the cause. R0 is the control: the unplanted stage is never refused (green on both).
@@ -91,5 +95,33 @@ test('R4: a closed storey with no trunk reaching the storey below is refused by 
     p.platforms.push({ ...wall, id: 990003, x: s.a - 30, y: s.y - 400, width: 30, height: 400 }, { ...wall, id: 990004, x: s.b, y: s.y - 400, width: 30, height: 400 });
     assert.ok(tower.walledEnd(p.platforms, s.a, -1, s.y) && tower.walledEnd(p.platforms, s.b, 1, s.y), `seed ${seed}: the plant walls both ends (${s.a}, ${s.b})`);
     assert.throws(() => judge(p), refusedFor(/introduce.*closed storey/), `seed ${seed}: the storey ${s.a}-${s.b} at y ${s.y} is closed and no trunk reaches below it (trunk x ${intro.x})`);
+  }
+});
+
+/** the plant of R5: the lay's wood capped every full rise (risen TOWER.rise) to TOWER.rise - 9, each top lowered by what it lost */
+function capAll(p: Gen2Stage): number[] {
+  const capped: number[] = [];
+  for (const v of p.vines) if (v.vineType === 'tree_climb' && v.risen && v.risen >= tower.TOWER.rise) {
+    const r = tower.TOWER.rise - 9;
+    v.topY += v.risen - r; v.risen = r; capped.push(v.id);
+  }
+  return capped;
+}
+
+test('R5a: every risen trunk capped and no introduce marked is refused by name (no full-rise lesson trunk)', () => {
+  for (const { seed, st } of intros) {
+    const p = clone(st), capped = capAll(p);
+    assert.ok(capped.length > 0, `seed ${seed}: the toy has a full rise to cap`);
+    delete p.gen2.tower!.intro;
+    assert.ok(!p.vines.some((v) => v.risen && v.risen >= tower.TOWER.rise), `seed ${seed}: no full rise is left after the plant`);
+    assert.throws(() => judge(p), refusedFor(/no full-rise lesson trunk/), `seed ${seed}: trunks ${capped.join(', ')} capped to ${tower.TOWER.rise - 9}, no introduce marked`);
+  }
+});
+
+test('R5b: an introduce left on a capped trunk is refused by name (no full-rise lesson trunk)', () => {
+  for (const { seed, st } of intros) {
+    const p = clone(st), capped = capAll(p), intro = p.gen2.tower!.intro!;
+    assert.ok(capped.includes(intro.vine), `seed ${seed}: the introduce trunk ${intro.vine} was a full rise the plant capped`);
+    assert.throws(() => judge(p), refusedFor(/no full-rise lesson trunk/), `seed ${seed}: the introduce stays on trunk ${intro.vine}, capped to ${tower.TOWER.rise - 9}`);
   }
 });

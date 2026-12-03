@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: R0 (control): an unplanted down tower with an introduce is never refused for it
+ok 1 - R0 (control): an unplanted down tower with an introduce is never refused for it
+  ---
+  duration_ms: 0.903925
+  type: 'test'
+  ...
+# Subtest: R1: a hurt bed on the introduce's storey is refused by name
+ok 2 - R1: a hurt bed on the introduce's storey is refused by name
+  ---
+  duration_ms: 2.173341
+  type: 'test'
+  ...
+# Subtest: R2: a tip socket within one view of the introduce trunk is refused by name
+ok 3 - R2: a tip socket within one view of the introduce trunk is refused by name
+  ---
+  duration_ms: 1.304419
+  type: 'test'
+  ...
+# Subtest: R3: a first mechanic on the introduce's storey is refused by name
+ok 4 - R3: a first mechanic on the introduce's storey is refused by name
+  ---
+  duration_ms: 2.241475
+  type: 'test'
+  ...
+# Subtest: R4: a closed storey with no trunk reaching the storey below is refused by name
+ok 5 - R4: a closed storey with no trunk reaching the storey below is refused by name
+  ---
+  duration_ms: 5.438257
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22819.546464
+EXIT 0
