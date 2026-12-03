@@ -68,6 +68,14 @@
   on the World 3 kit (origin/t-kit-w3a), which this lock does not build (step 3's seed 73 moves there on both settings). A kit lock
   (708789804 vs 708789804 + the fix) was NOT run; it would name 3-1's moved rolls.
 
+- **tower.ts's readers each alone, base 1451a3bfa** (readers-base-1451a3bfa.txt, EXIT 0): 19 of 19 files rc=0, 184 tests, 184 pass, 0 fail
+  (camRepick 8, cameraFollow 14, cameraWall 3, easyRouted 1, firstMet 2, legs 10, legsLay 10, tower 60, towerBedEnds 13, towerBeds 2,
+  towerBots 9, towerCatchWater 2, towerFoot 1, towerMend 14, waterWarnRouted 2, w1Arc14 12, w2DryGap 3, w3 10, qaW123 8). Fix: running.
+- **R-165.665, easyMode's widenings over 3-1 Easy at 708789804** (widen665-3-1-easy-kit-708789804.txt, EXIT 0): `COUNTS 3-1 Easy seeds
+  1-200: rolls built 144, refused 56; easyMode widened 0, added 0`. NOT REPRODUCED in easyMode.ts on every roll the base builds; the 56
+  refused rolls never reach easyStage (refused in the gen2 lay first), so the same count runs on kit + fix (ce9cb7d33), where rule 4d
+  builds more of them: widen665-3-1-easy-kitfix-ce9cb7d33.txt (running).
+
 ## Step 3: would rule 4d reach ENG-WALL31-a's 3-1 layout 26 (seed 73, Easy) end 'x 881-1123, y 2717'? (logs/side73-*.txt)
 - **On the base (origin/t-kit-w3a 708789804), seed 73**: Normal lays the storey at y 2717 as 977-1171 (bank) + 1171-1280 (rule 1's
   run-on, into the right side at x 1280; vine x 1197); Easy lays 881-1123 (the bank ENG-WALL31-a names) with NO run-on, vine x 1149
