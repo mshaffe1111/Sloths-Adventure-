@@ -110,3 +110,4 @@
 7-9 builds=32 risen=0 reached=0
 7-10 builds=32 risen=0 reached=0
 8-1 builds=32 risen=0 reached=0
+8-2 builds=32 risen=0 reached=0
