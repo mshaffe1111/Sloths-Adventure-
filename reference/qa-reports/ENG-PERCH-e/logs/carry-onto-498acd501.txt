@@ -1,0 +1,8 @@
+rows before 9582 after 9582 cols before 30 after 31 added ['meets']
+rows whose old cells changed: 4
+   ('props-atlas#perch', ['scale_basis'])
+   ('w4#perch', ['scale_basis'])
+   ('game/kits/w10#perch', ['scale_basis'])
+   ('game/kits/w9#perch', ['pokey_scale', 'scale_basis'])
+rows with a meets cell: 9
+byte check of everything but the new column: True

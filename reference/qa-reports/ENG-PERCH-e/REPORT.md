@@ -22,7 +22,16 @@
    ENG-PERCH-a/logs/perchscan-1451a3bfa-part*.txt, has no 8-x row: W8's stages use the fungus and roost brackets), so W8 is held by
    perchVine.test.ts only.
 3. TONIGHT'S BRANCH (step 4 of the brief) once 0-1 pass: `git fetch origin t-kit-w3a`, name its head, merge the final head into it on a NEW
-   branch t-kit-w3a-perch (never onto t-kit-w3a), push it. On that merge, each alone: tsc, perchBody, perchFooting, perchVine,
+   branch t-kit-w3a-perch (never onto t-kit-w3a), push it. DRY-RUN DONE (scratch worktree, never pushed, then reset): onto t-kit-w3a
+   498acd501 (contains 61cb9e1fb) the merge of 9eaba663b conflicts ONLY in data: reference/art/CATALOG-MASTER.csv and
+   src/game/art/inventory/w1.json, w6.json, w8.json; protoArt.ts, catalog_master.py and the tests merge clean. THE RESOLUTION (proven):
+   (i) `git checkout --ours` those four (t-kit-w3a's); (ii) `python3 -I reference/qa-reports/ENG-PERCH-e/tools/carry-picks.py <the perch
+   branch's master, e.g. git show <final head>:reference/art/CATALOG-MASTER.csv > /tmp/m.csv> reference/art/CATALOG-MASTER.csv` (the guard's
+   own rule, \n line ends); (iii) `python3 tools/art/catalog_master.py --emit` (EXIT 0); (iv) `git add` the master and
+   src/game/art/inventory/. Result vs t-kit-w3a (logs/carry-onto-498acd501.txt): 9,582 rows both sides; +1 column (meets, 9 cells); old
+   cells changed on exactly 4 rows (props-atlas#perch, w4#perch, game/kits/w10#perch scale_basis; game/kits/w9#perch pokey_scale +
+   scale_basis); the JSONs: w1, w2, w5, w6, w7, w8 0 lines vs t-kit-w3a, w4/w9/w10 2 lines each (W9's 4.27), feet.json 1 line (meets).
+   Then on that merge, each alone: tsc, perchBody, perchFooting, perchVine,
    catalogMerge, `npx tsx tools/engine/seedlist.ts 3-1 --check` (PASS expected, the list unchanged), drawcheck, and the 3-1 perch still
    up and side (ENG-PERCH-d's after-d.sh W3 args "3-1 2 80 1617 0 260 366 3 67 177" were NOT a perch on 5bf012428; on the t-kit-w3a
    merge ENG-PERCH-b's 3-1 perch had piece top 2696: find its piece id with ENG-PERCH-a/tools/perchscan.mts on the merge). Message
