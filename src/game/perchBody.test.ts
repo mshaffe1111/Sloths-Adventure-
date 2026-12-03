@@ -48,6 +48,7 @@ test('a perch frame whose body would end in open air is faded over its lower par
     return cv;
   };
   const misses: string[] = [];
+  const phase: string[] = [];
   try {
     const { drawPerchArt, protoArtReady, setKitWorld } = await import('./protoArt.ts');
     for (const w of WORLDS) {
@@ -100,6 +101,21 @@ test('a perch frame whose body would end in open air is faded over its lower par
           if (!rec.comp.includes('destination-out')) misses.push(`${tag}: a bake of the frame drawn with nothing cut out for the climb trunk (drawn over it)`);
         }
         if (reach < bottom - 1) misses.push(`${tag}: the body stops at ${reach.toFixed(0)}, short of its whole length (${bottom.toFixed(0)})`);
+        // (the lead, 12-03: the trunk cut out of the body is the trunk drawn: its pieces where the climb loop lays them, counted up from
+        //  the climb's foot, `foot + 10 - th`, a step of `th - 6`; a cut counted down from the walk line cuts rungs no climb draws there)
+        for (const c of baked) {
+          const rec = bakes.get(c.a[0] as object)!;
+          const k = (c.a[3] as number) / fr.w, by = c.a[2] as number;
+          let cutting = false;
+          for (const o of rec.ops) {
+            if (o.op === 'set:globalCompositeOperation') cutting = o.args[0] === 'destination-out';
+            else if (cutting && o.op === 'drawImage' && o.args.length === 9) {
+              const yw = by + (o.args[6] as number) * k, th = (o.args[8] as number) * k;
+              const off = (((yw - (footY + 10 - th)) % (th - 6)) + (th - 6)) % (th - 6);
+              if (Math.min(off, th - 6 - off) > 0.5) phase.push(`${tag}: a trunk piece cut at y ${yw.toFixed(1)}, ${off.toFixed(1)} off the climb's own pieces (counted up from its foot ${footY})`);
+            }
+          }
+        }
       }
     }
   } finally {
@@ -107,4 +123,5 @@ test('a perch frame whose body would end in open air is faded over its lower par
     doc.createElement = wasCreate;
   }
   assert.deepEqual(misses, [], `${misses.length} perch bodies drawn solid into the air or over the trunk:\n${misses.join('\n')}`);
+  assert.deepEqual(phase, [], `${phase.length} trunk pieces cut out of a perch body off the climb's own pieces:\n${phase.join('\n')}`);
 });
