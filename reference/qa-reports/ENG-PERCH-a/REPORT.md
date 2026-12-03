@@ -1,13 +1,13 @@
 # ENG-PERCH-a: R-165.687, every kit's perch frame drawn by its inventory footing. Step 1 (show first, no code)
 
-## EXACT NEXT STEP (stamped Thu Dec  3 15:28:52 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch, base 1451a3bfa)
+## EXACT NEXT STEP (stamped Thu Dec  3 15:30:45 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch, base 1451a3bfa)
 1. WAITING ON THE LEAD'S GO (message sent with this push). Rulings asked: (a) the walk line for World 1's frame (props-atlas#perch, also drawn
    in World 5): the inventory says its STUMP TOP (walk_y 72) is the floor; the painter puts the floor at 0.42 h, at the branch's root
    beside the stump. On screen (1-4, shipped) he stands in front of the stump, its top 28 px over his feet. Fixing to the inventory
    MOVES a shipped world's look (World 1): stills below come to the lead first, per the brief. (b) W4's frame (a twisted bough) sits
    20-25 px high: in or out of this fix.
-2. Not done this box, named: the World 1 AFTER mock (the World 3 AFTER mock is ENG-EASY31-c's, origin/t-eng-easy31-c
-   reference/qa-reports/ENG-EASY31-c/stills/MOCK-after-*.png). Sideways stills for W3/W4/W9/W10 DONE after the first push (the shooter
+2. AFTER mocks DONE from the real page (below, 'The planned AFTER'): W1 1-4, W3 3-1, W9 9-1, W10 10-1 upright, on scratch trees
+   never pushed (tools/mock-scratch-patch.py is the scratch edit). Not mocked: sideways AFTER, W4, W5. Sideways stills for W3/W4/W9/W10 DONE after the first push (the shooter
    now waits until he is grounded and in the camera's view, up to 15 s; the first 3-1 sideways, shot before the camera reached him,
    was deleted and its dump line marked INVALID). Shooter: `node reference/qa-reports/ENG-PERCH-a/tools/perchshot.mjs <port> ...` on a
    `NODE_ENV=development npx vite build --mode development` build (PW=/opt/node-tools/node_modules/playwright/index.js).
@@ -58,7 +58,16 @@ walk-line y (drawPerchArt's own numbers + the inventory row), walk span.
 - before-10-1-L1-normal-p51-up (W10): feet = top 352.57, grounded; walk line 248.3: **-104.3**; he stands in AIR beside the post, the
   shelf 104 px over his head. stills/before-w4-w9-w10-up-sheet.png shows the three side by side.
 
-## The planned AFTER (the brief's fix shape; mock for W3: ENG-EASY31-c's MOCK-after-*.png; W1 mock not made, named above)
+## The planned AFTER (mocked on the real page: stills/MOCK-after-*-up.png, side by side with BEFORE in
+## stills/BEFORE-vs-MOCK-after-up-sheet.png; logs/dump-MOCK-after-scratch.txt: feet = piece top, grounded, on all four)
+The mock (scratch edit of drawPerchArt, never pushed): walk line on the piece top, walk span over the box with 4 px tucked each end,
+the frame's body clipped 90 px under the floor. What it shows, judged the way Matt will:
+- W10 10-1: the shelf now under his feet, the post beside him: reads right.
+- W3 3-1: the mossy stump top at his feet, one floor with the bank: reads right on top; under it see the next point.
+- W1 1-4 and W9 9-1: the stump top at his feet, BUT the 90 px clip leaves a flat-bottomed block (a cut stump floating on air; W1's
+  reads as a crate). ROUGH: the real fix must not hard-clip a stump's body. Options for the build (lead's call): let the body run down
+  to the next floor or behind the tower wall, or fade it out (as branchSlices' bare draw does), or scale it to Pokey without a crop.
+- W1's frame scaled by the inventory walk span (2-426, stump + leaves) makes the stump narrow vs the box: ruling (a) again.
 drawPerchArt places the frame by its own footing: `top = y - walk_y * k`, `left` so `[walk_x0, walk_x1] * k` covers [p.x, p.x + p.width]
 (k from the box: k = width / (walk_x1 - walk_x0), capped so the frame stays to Pokey's scale, and the lower body cropped as
 branchSlices' bare draw clips, never a giant stump). W2 is not drawn (no change). World 1 and 5 move by 22-48 px (the stump drops to his
