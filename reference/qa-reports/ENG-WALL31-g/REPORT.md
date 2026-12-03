@@ -1,7 +1,7 @@
 # ENG-WALL31-g: R-165.684's finish probe by cause read and judged, the flights judged one by one, the probe's stand-off from the engine, the L64 Easy retake
 
 Branch t-eng-wall31-g from origin/t-eng-wall31-f (a9ce84e78, then f's log pushes 23aa10a4a, fef7b4692, 039e2c6e4 merged: logs only).
-**No edit to src/ or tools/** (only this folder: two qa-reports probes and logs), so D168 is not owed and the lock is f's (below).
+**No edit to src/ or tools/** (only this folder: qa-reports probes, logs and stills), so D168 is not owed and the lock is f's (below).
 Every run read a clean, frozen worktree (`chattr -R +i` on src and tools), never the tree I edit; each background run's cwd listed from
 /proc/<pid>/cwd before its result was read (f's D115 miss).
 
@@ -11,11 +11,12 @@ The two scratch trees (never pushed; rebuilt, f's were in f's container):
   seedlist.ts) + d4497a5dd's verdicts line, nothing else: `git diff 708789804 3fbbdc2bc -- tools/engine/seedlist.ts` against f's diff file
   differs by exactly that one line (logs/scratch-3fbbdc2bc-seedlist-vs-kit.diff.txt); no conflict markers (grep 0); tower.ts blob 315a6f040
   = d581d2576's. src/ = b244e599a's src (7b23fee56 -> d4497a5dd changes only seedlist.ts and its test).
-- My bycause re-runs on these trees reproduce f's logs byte for byte so far (mine seeds 1-68, fix 1-69: `diff` empty), so the trees are f's.
+- My bycause re-runs on these trees reproduce f's logs byte for byte so far (mine seeds 1-148, fix 1-150 at the box line: `diff` empty),
+  so the trees are f's.
 
 ## EXACT NEXT STEP
 
-(stamped Thu Dec  3 17:05:07 EST 2026 by `TZ=America/New_York date`)
+(stamped Thu Dec  3 17:05:46 EST 2026 by `TZ=America/New_York date`)
 
  1. **A LANDING BLOCKER, PROVEN: with d581d2576 the GAME's engine cannot build listed 3-1 seeds 4 and 7 on fresh Normal; that is
     why the 12-04 batch's 3-1 --check dies on a throw (the lead's note (4) NOT met; sent to '@parent').** f's run on b244e599a names
@@ -50,9 +51,13 @@ The two scratch trees (never pushed; rebuilt, f's were in f's container):
     My full 3-1 --check re-run (long stack, logs/seedlist-3-1-check-fix-3fbbdc2bc.txt) is still running; recorded when it ends.
  2. **The fix-only Easy refusals (the lead's note (1), sent to '@parent'):** 12 rolls refused on the fix and OK on mine, 0 the other way
     (f's logs/bycause-3-1-MINE-vs-FIX-by-seed.txt, EXIT 0): Normal band throw seed 24; Easy blind walk-off / drop at 22, 32, 65, 108,
-    113, 124, 150, 177, 182, 196, 200. Five of the eight listed refusals (32, 65, 108, 113, 177, also 182, 200) are among them. The lead
+    113, 124, 150, 177, 182, 196, 200. Seven of the eight listed refusals (32, 65, 108, 113, 177, 182, 200) are among them (272 is past bycause's 200; my
+    first message to '@parent' said five, read from f's log at seed 178). The lead
     rules whether d581d2576 lands with them (they are R-165.668's kind, but on rolls mine keeps clean).
- 3. Mine vs fix bycause on MY trees to seed 200 (running; recorded when they end) to confirm f's counts.
+ 3. **Still running at the box line, in this container** (snapshots without an EXIT line, NOT verdicts: logs/*-INPROGRESS-no-EXIT.txt):
+    bycause mine 556831bf5 and fix 3fbbdc2bc, identical to f's line for line so far (mine seeds 1-148, fix 1-150, `diff` empty), and the
+    3-1 --check on 3fbbdc2bc with --stack-trace-limit=100 (its first run was killed by PID to restart it with the long stack; no verdict
+    taken: logs/superseded/). Each is UNRUN until its log ends with EXIT: the next box re-runs any that did not land.
 
 ## (1) THE FINISH PROBE BY CAUSE (the lead's note (1)): seeds 1-200, no list, mine vs fix
 
@@ -81,7 +86,7 @@ line. How layouts map to listed seeds and why the list pass keeps them is not pr
 line (seed 51). But by ROLL the fix adds 11 Easy blind walk-off / drop refusals mine does not have** (named in the table above; full lines
 sent to '@parent' before the flights' results). Not explained away: on mine these rolls are Easy-clean.
 
-## (4) THE 3-1 --check ON THE KIT MERGE (f's b244e599a; mine 3fbbdc2bc re-running)
+## (4) THE 3-1 --check ON THE KIT MERGE (f's b244e599a, ended; mine on 3fbbdc2bc still running)
 
 f's log, ended (reference/qa-reports/ENG-WALL31-f/logs/seedlist-3-1-check-kitfix-b244e599a.txt):
 `seedlist 3-1: refused 8 of 100 listed: unmendable miss: tower: a blind running walk-off off the piece x 6, unmendable miss: tower: a blind

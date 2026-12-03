@@ -1,0 +1,4 @@
+# npx tsx tools/engine/seedlist.ts 3-1 --check on FIX 3fbbdc2bc = kit 708789804 + d4497a5dd (seedlist.ts = f's resolution b244e599a + d4497a5dd's verdicts line), frozen wt-fix
+Terminated
+EXIT 143
+KILLED by PID (1124 1092 1091 1044) at 16:58:33, restarted with --stack-trace-limit=100 to name the pass that throws; no verdict taken
