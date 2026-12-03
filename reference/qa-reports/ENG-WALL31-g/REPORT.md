@@ -11,14 +11,41 @@ The two scratch trees (never pushed; rebuilt, f's were in f's container):
   seedlist.ts) + d4497a5dd's verdicts line, nothing else: `git diff 708789804 3fbbdc2bc -- tools/engine/seedlist.ts` against f's diff file
   differs by exactly that one line (logs/scratch-3fbbdc2bc-seedlist-vs-kit.diff.txt); no conflict markers (grep 0); tower.ts blob 315a6f040
   = d581d2576's. src/ = b244e599a's src (7b23fee56 -> d4497a5dd changes only seedlist.ts and its test).
-- My bycause re-runs on these trees reproduce f's logs byte for byte so far (mine seeds 1-148, fix 1-150 at the box line: `diff` empty),
-  so the trees are f's.
+- My bycause re-runs on these trees reproduce f's logs byte for byte (fix: the whole log, EXIT 0; mine: through seed 199 when killed
+  on R-165.694; `diff` empty), so the trees are f's.
 
 ## EXACT NEXT STEP
 
-(stamped Thu Dec  3 17:05:46 EST 2026 by `TZ=America/New_York date`)
+(stamped Thu Dec  3 17:11:02 EST 2026 by `TZ=America/New_York date`)
 
- 1. **A LANDING BLOCKER, PROVEN: with d581d2576 the GAME's engine cannot build listed 3-1 seeds 4 and 7 on fresh Normal; that is
+**STOPPED on the lead's ruling R-165.694:** d581d2576 (the band trim) is HELD out of the 12-04 batch, and the band work ends here. With
+d581d2576 the game cannot build listed 3-1 seeds 4 and 7 on fresh Normal; without it (mine) both build (proof in A below). Nothing is
+running: the long-stack 3-1 --check and the mine bycause re-run were killed by PID on the ruling (logs/superseded/*-KILLED-by-pid-lead-
+stop-R-165.694*.txt, EXIT 143, no verdict taken). The FIX bycause re-run had already ended: identical to f's whole log, header aside,
+`COUNTS seeds 1-200: easy OK 142, easy refused 55, normal refused 3`, EXIT 0 (logs/bycause-3-1-FIX-3fbbdc2bc.txt). The mine re-run
+matched f's line for line through seed 199 when it was killed.
+
+**The next job is R-165.695 (the lead filed it: a separate engine job of about 1 h, NOT started here).** It is about the seedlist --check
+gate, not the band. The plan, in my words, in order, test first:
+ 1. **A planted test (seedlist.test.ts):** a listed roll whose listed plan's REPLAY throws on one setting while its SEARCH from the seed
+    builds (3-1 seed 4 on Normal is the real case with d581d2576). It must come out REFUSED by name on that setting, be counted in
+    `refused N of M listed`, and be left out of `kept`. RED on d4497a5dd: today it is the line "its list pass threw, but neither
+    setting's build alone did", it is not counted, and it stays in `kept` (logs/listedone-3-1-seed4-fix.txt shows exactly that).
+    GREEN on the fix.
+ 2. **The fix in listRules.ts listedBreaches:** the naming build at listRules.ts:227 replays the listed plan
+    (`replay: unpackPlan(plans.plans[i], plans.dict)` when `plans` is given), the same build seedListBreaches made when it threw
+    (seedList.ts:285). The search build stays only as a second try for the "neither setting's build alone did" line.
+ 3. **The kit's finishLines (seedlist.ts, R-165.662, from t-kit-w3a) catches a throw from finishVerdict** and refuses that roll by name
+    on its setting (law 22: a breach line, never a pass, never a crash), with its own planted test: a kept roll whose finish build
+    throws. This is the pass that crashed the 3-1 check.
+ 4. **Proof:** both tests RED on the base and GREEN on the fix, each test file run alone. 1-1 and 2-2 --check byte-identical to the base
+    (the success path). A plant like f's (a list whose only bad roll is a replay-only throw) FAILS, EXIT 1, with listed = kept + refused
+    on their lines. If d581d2576 or another lay that refuses listed rolls is still in reach, the 3-1 --check on it: every refused roll
+    named, the finish line covering every kept seed, EXIT 1, never a throw.
+ 5. **Method:** gates.md (the seedlist --check gate): every pass that builds a listed roll rebuilds the SAME build that threw and refuses
+    it by name; a run whose verdict may be a throw starts with NODE_OPTIONS=--stack-trace-limit=100.
+
+ **A. A LANDING BLOCKER, PROVEN (the proof the ruling rests on): with d581d2576 the GAME's engine cannot build listed 3-1 seeds 4 and 7 on fresh Normal; that is
     why the 12-04 batch's 3-1 --check dies on a throw (the lead's note (4) NOT met; sent to '@parent').** f's run on b244e599a names
     `refused 8 of 100 listed` (all Easy), then throws an uncaught TowerRefusal, EXIT 1, with no finish-probe or FAIL line. **The pass:** the
     kit's finish probe (seedlist.ts finishLines -> finishProbe.ts finishVerdict, no catch). **The cause:** probe/finishone.mts calls
@@ -41,23 +68,11 @@ The two scratch trees (never pushed; rebuilt, f's were in f's container):
     dials (settingDials.ts applySetting sets only the swing, and builds use withSetting) and not `unlocked`.
     **So the band's refusals ARE in the 3-1 list** (seeds 4 and 7 proven; e's 9 expected), each misfiled as "neither setting's build alone
     did" behind the throw.
-    **Next, in order (test first):** (a) a planted test in seedlist.test.ts: a listed roll whose REPLAY throws and whose search builds must
-    be REFUSED by name on that setting, counted, and left out of `kept`: RED on d4497a5dd (today it is "neither ... did" and kept), GREEN on
-    the fix; (b) the fix: listRules.ts:227's naming build replays the listed plan (`replay: unpackPlan(plans.plans[i], plans.dict)` when
-    `plans`), the same build seedListBreaches made, and keeps the search as a second try only for the "neither" line; (c) the kit's
-    finishLines catches and refuses by name too (law 22), its own planted test; (d) re-run the 3-1 --check on the kit merge: the band's
-    rolls by name on Normal, listed = kept + refused, the finish line over every kept seed, EXIT 1; (e) the lead rules d581d2576 vs the
-    kit's 3-1 list (rebuilt on the fix, or d581d2576 held): with this list the game cannot build listed seeds 4 and 7 on fresh Normal.
-    My full 3-1 --check re-run (long stack, logs/seedlist-3-1-check-fix-3fbbdc2bc.txt) is still running; recorded when it ends.
- 2. **The fix-only Easy refusals (the lead's note (1), sent to '@parent'):** 12 rolls refused on the fix and OK on mine, 0 the other way
+ **B. The fix-only Easy refusals (the lead's note (1), sent to '@parent'):** 12 rolls refused on the fix and OK on mine, 0 the other way
     (f's logs/bycause-3-1-MINE-vs-FIX-by-seed.txt, EXIT 0): Normal band throw seed 24; Easy blind walk-off / drop at 22, 32, 65, 108,
     113, 124, 150, 177, 182, 196, 200. Seven of the eight listed refusals (32, 65, 108, 113, 177, 182, 200) are among them (272 is past bycause's 200; my
     first message to '@parent' said five, read from f's log at seed 178). The lead
     rules whether d581d2576 lands with them (they are R-165.668's kind, but on rolls mine keeps clean).
- 3. **Still running at the box line, in this container** (snapshots without an EXIT line, NOT verdicts: logs/*-INPROGRESS-no-EXIT.txt):
-    bycause mine 556831bf5 and fix 3fbbdc2bc, identical to f's line for line so far (mine seeds 1-148, fix 1-150, `diff` empty), and the
-    3-1 --check on 3fbbdc2bc with --stack-trace-limit=100 (its first run was killed by PID to restart it with the long stack; no verdict
-    taken: logs/superseded/). Each is UNRUN until its log ends with EXIT: the next box re-runs any that did not land.
 
 ## (1) THE FINISH PROBE BY CAUSE (the lead's note (1)): seeds 1-200, no list, mine vs fix
 
@@ -86,7 +101,7 @@ line. How layouts map to listed seeds and why the list pass keeps them is not pr
 line (seed 51). But by ROLL the fix adds 11 Easy blind walk-off / drop refusals mine does not have** (named in the table above; full lines
 sent to '@parent' before the flights' results). Not explained away: on mine these rolls are Easy-clean.
 
-## (4) THE 3-1 --check ON THE KIT MERGE (f's b244e599a, ended; mine on 3fbbdc2bc still running)
+## (4) THE 3-1 --check ON THE KIT MERGE (f's b244e599a, ended; my long-stack re-run killed on R-165.694, its pass named by A instead)
 
 f's log, ended (reference/qa-reports/ENG-WALL31-f/logs/seedlist-3-1-check-kitfix-b244e599a.txt):
 `seedlist 3-1: refused 8 of 100 listed: unmendable miss: tower: a blind running walk-off off the piece x 6, unmendable miss: tower: a blind
