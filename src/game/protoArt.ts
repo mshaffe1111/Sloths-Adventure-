@@ -1084,15 +1084,16 @@ function perchBody(img: HTMLImageElement, f: ProtoFrame, k: number, wy: number, 
     if (mask && m2) {
       mask.width = f.w;
       mask.height = f.h;
+      // (the fade everywhere but the trunk's box under the walk line; nothing is cut: a front row has no cut)
+      const bx0 = Math.max(0, tx - tw / 2), bx1 = Math.min(f.w, tx + tw / 2);
       m2.fillStyle = g;
-      m2.fillRect(0, 0, f.w, f.h);
+      m2.fillRect(0, 0, f.w, wy);
+      m2.fillRect(0, wy, bx0, f.h - wy);
+      m2.fillRect(bx1, wy, f.w - bx1, f.h - wy);
       m2.save();
       m2.beginPath();
-      m2.rect(tx - tw / 2, wy, tw, f.h - wy);
+      m2.rect(bx0, wy, bx1 - bx0, f.h - wy);
       m2.clip();
-      m2.globalCompositeOperation = 'destination-out';
-      m2.fillStyle = '#000';
-      m2.fillRect(tx - tw / 2, wy, tw, f.h - wy);
       m2.globalCompositeOperation = 'lighter';
       m2.globalAlpha = 1 / PERCH_FRONT_STEPS;
       const r = PERCH_FRONT_EDGE / k;
