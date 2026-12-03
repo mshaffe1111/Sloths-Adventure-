@@ -61,6 +61,13 @@
   W1 proto props-atlas#perch 0.196; w2#perch 0.410; w3#perch 0.008; w4#perch 0.339; kits/w6 0.398; kits/w7 0.375; kits/w8 0.026;
   kits/w9 0.026; kits/w10 0.183. Only W2's frame is near 0.42. NOT yet judged on a real still in any world but 3 (named, not claimed).
 
+## Step 2: the counts (each with its base file; logs/)
+- **lockall --layouts 16, base 1451a3bfa vs fix e00d65c23**: `builds compared 3264; stages moved 0: none` (lockdiff-1451a3bfa-vs-
+  e00d65c23.txt, EXIT 0; lock-base-1451a3bfa.txt and lock-fix-e00d65c23.txt each 'wrote 3264 builds of 102 stages', EXIT 0). No shipped
+  stage moves, so no seedlist --check / castBots is owed (D170). NAMED: this is the engine line's lock; the move rule 4d makes on 3-1 lives
+  on the World 3 kit (origin/t-kit-w3a), which this lock does not build (step 3's seed 73 moves there on both settings). A kit lock
+  (708789804 vs 708789804 + the fix) was NOT run; it would name 3-1's moved rolls.
+
 ## Step 3: would rule 4d reach ENG-WALL31-a's 3-1 layout 26 (seed 73, Easy) end 'x 881-1123, y 2717'? (logs/side73-*.txt)
 - **On the base (origin/t-kit-w3a 708789804), seed 73**: Normal lays the storey at y 2717 as 977-1171 (bank) + 1171-1280 (rule 1's
   run-on, into the right side at x 1280; vine x 1197); Easy lays 881-1123 (the bank ENG-WALL31-a names) with NO run-on, vine x 1149
