@@ -1,6 +1,6 @@
 # ENG-EASY31-c: rule 4d's seam (R-165.668), step 1 show-first: ROOT CAUSE FOUND, it is not 4d's and not a seam (now R-165.687)
 
-## EXACT NEXT STEP (stamped Thu Dec  3 15:15:25 EST 2026 by `TZ=America/New_York date`; branch t-eng-easy31-c)
+## EXACT NEXT STEP (stamped Thu Dec  3 15:26:03 EST 2026 by `TZ=America/New_York date`; branch t-eng-easy31-c)
 1. STEP 1 RULED by the lead (12-03): option (a), as its OWN lane and R-id, **R-165.687** (drawPerchArt places every kit's perch frame
    by fixed fractions, not by the inventory footing). A new Engine box takes it, show first across every world with Pokey settled by
    physics (never pinned to the art), reading the root-cause section below. Not a D40 park. THIS LANE BUILDS NOTHING ON THE PERCH.
@@ -30,8 +30,9 @@
      counting pieces it widens/moves and adds; refused rolls named, not counted). 0 and 0 over the built rolls => back to the lead as
      NOT REPRODUCED in easyMode, with that line (first 4 seeds: 0 and 0, refusals at 2, 3, 5).
    Copy each finished log into reference/qa-reports/ENG-EASY31-c/logs/ and send the lead every counts line with its base file.
-   **UNRUN until read (D59):** at this box's line none had an EXIT line (by-cause ~13 of 200 seeds per tree, ~10 s a seed: about 40
-   min; readers 3 of 19 on the base; lock at 1-7 on both trees; widen665 9 of 200). If this container is reclaimed they are lost and
+   **UNRUN until read (D59):** at this box's line (Thu Dec  3 15:26:03 EST 2026) none had an EXIT line: by-cause 87/200 (kit) and 94/200
+   (kitfix); readers 17 of 19 on the base (all 17 rc=0 so far), fix not started; lock at 3-7 on both trees; widen665 105/200. At about
+   10 s a seed the counts need ~15-20 more minutes; the lock is still in World 3. If this container is reclaimed they are lost and
    must be started again with the same tools (reference/qa-reports/ENG-EASY31-c/tools/*), never reported from a partial log.
 4. Step 3 DONE (below, 'Step 3'): the one line is sent. The rest of item 4 is how it was read: The dump tool (tools/dump.mts here) prints seed 73's side and vines at its y:
    `npx tsx <dump.mts> 73 2717` in a kit worktree (origin/t-kit-w3a + origin/t-eng-easy31), then read whether 1123 is within 180 of the side.
