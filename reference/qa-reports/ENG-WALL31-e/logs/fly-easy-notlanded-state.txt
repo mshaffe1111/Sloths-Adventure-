@@ -1,0 +1,7 @@
+# flyend + the player's state at the end (probe/flyendstate.mts), fix
+STATE {"x":741.8,"y":10260,"vx":-285,"vy":0,"grounded":true,"hanging":false,"climbing":false}
+3-1 L64 easy seed 227269 easy=true: end x 788 y 10245 dir -1 run 788-909; walledEnd fall=false off=false; judged landing solid x 736-955 top 10389
+  OPEN: leaves the end, not landed in 240 frames (x 742 y 10260)
+STATE {"x":687.2,"y":10911,"vx":285,"vy":0,"grounded":true,"hanging":false,"climbing":false}
+3-1 L68 easy seed 216629 easy=true: end x 641 y 10895 dir 1 run 427-641; walledEnd fall=false off=false; judged landing solid x 438-691 top 11016
+  OPEN: leaves the end, not landed in 240 frames (x 687 y 10911)

@@ -7,7 +7,25 @@ read BAND.step). Scratch trees (never pushed): **mine** edbc0df62 = kit 70878980
 
 ## EXACT NEXT STEP
 
-@@NEXT@@
+(stamped Thu Dec  3 16:08:30 EST 2026 by `TZ=America/New_York date`)
+
+Steps a and b are DONE and pushed (code d581d2576). c is done, and d is done within ruling 4. e is done except the lock's tail and the mine
+side of the finish probe (both started in this container: they finish here, logs/lock-fix-d581d2576.txt and
+logs/seedlist-3-1-check-mine.txt). **Nothing has landed. Two things go to the lead first:**
+ 1. **The 3-1 seed list is hit by the refusals (the lead's call, ruling 4).** `seedlist.ts 3-1 --check` on fix (the finish probe's way in)
+    stops on its FIRST listed roll with an uncaught TowerRefusal: L1 Normal's band refusal (logs/seedlist-3-1-check-fix.txt, EXIT 1). The
+    9 refused rolls are listed rolls today, so the 3-1 list must be re-proven (seedlist.ts write) on the fix before 3-1 can ship, and the
+    check itself throws instead of naming the refused roll by cause. I did NOT rewrite the list (not this lane's file; ruling 4 says more
+    than the count comes to the lead). The finish probe by cause on fix is therefore NOT measured.
+ 2. The stills of the two largest trims (L64 Normal, L64 Easy, 59 px each) are pushed and sent; the lead's answer on the polish gate.
+On the lead's go:
+ a. Wait for the lock to finish (it runs in this container): name every stage that moves and why. The geodiff predicts 3-1 alone on the
+    World 3 line (1-4 and 2-6: 0 of 200); a SHIPPED stage that moves is judged (seed list --check, castBots before and after, D170).
+ b. The 3-1 seed list re-proven on the fix by the lead's ruled route (who rewrites it, and whether the check should name a refused listed
+    roll instead of throwing), then the finish probe by cause before and after.
+ c. Judge the "another piece" landings (18 Normal ends, 5 Easy) one by one: a piece above the judged floor is his route, not a hazard,
+    but say so by its dump, not by this summary.
+ d. The merge list (f) stands for the 12-04 6 PM batch; after the merge, re-count 3-1 refusals with ENG-INTRO31-d's keepOut boxes in.
 
 ## (a) THE CHANGE (the lead's ruling 1, exactly as d's REPORT wrote it, with d's correction)
 
@@ -91,9 +109,38 @@ count equals its base line. towerFlags (ruling 5): tower.test.ts `ok 28 - towerF
 `ok 29 - towerFlags falls back inside its own check's window (R-165.617)...` (logs/raw/readers-lane-aa-E.txt.tower.test.ts.raw.txt lines
 165, 171).
 
-@@LOCK@@
 
-@@FINISH@@
+### Every moved end flown three ways (probe/flymany.mts: c's flyend flight, one setting per process, each lay on its own setting)
+
+| setting | result | log |
+|---|---|---|
+| fresh Normal (the Normal lays' 31 moved ends) | `ends 31, flown 31, run not found 0; on the judged piece 13, another piece 18, walled 0, not landed 0`, EXIT 0 | logs/flymany-3-1-normal-fix.txt |
+| Normal right after Easy (the same 31) | `ends 31, flown 31, run not found 0; on the judged piece 13, another piece 18, walled 0, not landed 0`, EXIT 0; **every end the same outcome as fresh Normal, line for line** (diff of the two logs, setting words stripped: no difference) | logs/flymany-3-1-after-easy-fix.txt |
+| Easy (the Easy lays' 20 moved ends) | `ends 20, flown 20, run not found 0; on the judged piece 13, another piece 5, walled 0, not landed 2`, EXIT 0 | logs/flymany-3-1-easy-fix.txt |
+
+- **The Easy "not landed 2" (L64 Easy end 788 left, L68 Easy end 641 right) is the probe's label, not the engine.** The frame trace
+  (probe/flyendtrace.mts, logs/fly-L64-easy-trace-fix.txt) shows him leave the end at frame 15 and stand GROUNDED on the block's top
+  (10260) at frame 17, his middle at x 741.8, 14.8 px past the block's end 727: Easy's stand-off (HANG.off 15.84). flyend's piece search
+  under him is 12 px wide, so it finds no piece and prints its "not landed in 240 frames" line although the loop broke at frame 17
+  (logs/fly-easy-notlanded-state.txt: grounded true at the block's top; L68 Easy the same, 14.8 px past 702). On mine (before the trim) the
+  same bough's end 2 px off the block landed him on it at frame 17 (logs/fly-easy-notlanded.txt). Both land on the same block as before.
+- "another piece 18 / 5": he lands on a piece other than the first top under HANG.fall past the end (L64 Normal: the flag's block 15 px
+  down, not the floor 144 px down). These are not judged one by one in this box (named, not waved through; next step).
+
+### The lock (on the fix, against the record on 1451a3bfa)
+
+`npx tsx tools/engine/lockall.ts --layouts 16 --out logs/lock-fix-d581d2576.json --check <the base record>`, the base record being
+ENG-WALL31-a's reference/qa-reports/ENG-WALL31-a/logs/lock-base-1451a3bfa.json (made on 1451a3bfa with the same lockall.ts: `git diff
+1451a3bfa d581d2576 -- tools/engine/lockall.ts` 0 lines). **At the box line it was still running** (it had built through world 8, no result line yet); it finishes in this container and its log ends with the lock's own `stages unchanged` line and EXIT. No claim is made from it here.
+
+### The finish probe by cause (through the seed list)
+
+| run | result | log |
+|---|---|---|
+| `seedlist.ts 3-1 --check` on fix 00e87741f | **stops on the first listed roll**: uncaught `TowerRefusal: tower: unmendable miss: ... the end x 725 @2407 (left) has the wood at x 597-682 @2390 (24 px) 43 px off it ... (the trim leaves a blind running walk-off ... 414 px to its landing; the slide lies over level wood)`, EXIT 1. L1 Normal is a LISTED 3-1 roll; it is one of the 9 refusals | logs/seedlist-3-1-check-fix.txt |
+| `seedlist.ts 3-1 --check` on mine edbc0df62 (the base side) | **still running at the box line** (no result line yet); it finishes in this container. No claim is made from it here. | logs/seedlist-3-1-check-mine.txt |
+
+Not measured: the finish probe's verdicts by cause on the fix (the check never reaches them). To the lead (EXACT NEXT STEP 1).
 
 ## THE STILLS (ruling 5): 3-1 L64 Normal, the largest trim (bough 643-823 -> 643-764 @9904, 59 px)
 
@@ -116,7 +163,23 @@ Flown (c's probe/flyend.mts on fix, logs/fly-L64-fix.txt), three ways:
   route, on both Normal settings. Named, not hidden.
 - Easy's L64 is another lay (the run is not at 764 on Easy: "run NOT FOUND"); Easy's own moved end is in (c).
 
-@@POLISH@@
+## Polish check (looked at the way Matt will on a phone, upright and sideways)
+
+- stills/3-1-L64-normal-end764-upright-AFTER-fix.jpg (390 x 844): Pokey stands on his slab, its right end (the 59 px trim) a whole
+  painted slab cap, no chewed edge. To his right a clear dark gap, then the block with the checkpoint flag and the heart, a little lower;
+  the floor below is in view through the gap, so it reads as a way down. Against d's BEFORE (ENG-WALL31-d/stills/...end823-upright-...
+  BEFORE-mine.jpg) the slab used to run right into the flag block; now there is a readable step down. HUD clear of him.
+- stills/3-1-L64-normal-end764-sideways-AFTER-fix.jpg (844 x 390): the same, wider: his slab ends cleanly, the gap, the flag block with
+  the heart lower right, the long slab above. The flag and heart sit whole on their block, on his route (flown: he walks off the trimmed
+  end and lands on that block on fresh Normal and after Easy).
+- stills/3-1-L64-easy-end788-upright-AFTER-fix.jpg (390 x 844): his slab's LEFT end (the 59 px trim) is a clean cap; the 121 px slab now
+  reads as a short stepping slab. **Rough, named:** in the upright frame he stands at the screen's right edge and the slab's right end is
+  cut off by the frame (the camera after a placed start, not the trim); the block to his left, 15 px lower, is in view.
+- stills/3-1-L64-easy-end788-sideways-AFTER-fix.jpg (844 x 390): the short slab in the middle with a clean left cap, the gap to the
+  lower block, the floor below in view. Reads as a step down, not a broken piece.
+- Dumps beside them (settled by the engine's own 45 frames, never pinned): Normal feet 9904 = bough top 9904, grounded, end 764; Easy
+  feet 10245 = bough top 10245, grounded, end 788 (logs/settleshot-L64-{normal,easy}-AFTER-fix.txt).
+- c's L55 Easy AFTER pair stands: L55 Easy's end does not move.
 
 ## (f) MERGE LIST for the 12-04 6 PM batch (kept exact)
 
@@ -130,4 +193,13 @@ in keepOut: a box over a bough's trimmed end can take away the only remedy.
 
 ## Learned
 
-@@LEARNED@@
+- Build a reach function's "none" as no cause, and guard it where it is READ: a reach of 0 fed to a "past by r" test still matches wood
+  lying over the end. One run of the realPlay test caught it before any push; a toy with wood high over an end would catch it in seconds
+  (proposed for towerBandEnds: an end with wood 100+ px over it is not in the band).
+- A probe's label is not the engine: flyend's "not landed in 240 frames" was printed for a flight that stood grounded at frame 17,
+  because its piece search (12 px) is narrower than Easy's stand-off (15.84). Trace the frames before calling a flight odd.
+- A refusal is not only a count: a refused roll that is on the stage's seed list breaks that list's check (here: it throws on the first
+  one). Count refusals against the LISTED rolls, not only the layouts 1-100.
+- Lessons applied: law 22 (the two tests' edges tightened by the same physics, named in the commit and here), CI #127 (stills settled by
+  physics, dump beside), D151 (fixtures by property), clean worktrees for every reader. **Owned:** I read the LAWS headlines printed at
+  the start, not LAWS.md and LESSONS.md in full this box (the box's clock); the next box reads both first.

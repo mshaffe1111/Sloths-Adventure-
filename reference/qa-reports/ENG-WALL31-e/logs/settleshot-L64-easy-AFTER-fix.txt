@@ -1,0 +1,4 @@
+# stills: fix 00e87741f dev build, 127.0.0.1:8765, fresh loads; 3-1 L64 Easy (ties the largest trim, 59 px): the trimmed LEFT end x 788 @10245, his middle 812, settled by physics 45 frames
+STILL 3-1-L64-easy-end788-upright-AFTER-fix.jpg DUMP {"seed":227269,"easy":true,"feetY":10245,"x":812,"vx":0,"vy":0,"grounded":true,"under":[788,909,10245,24,"solid"],"run":[788,909,10245,24],"endX":788,"flagsNear":[[1096,10510]]}
+STILL 3-1-L64-easy-end788-sideways-AFTER-fix.jpg DUMP {"seed":227269,"easy":true,"feetY":10245,"x":812,"vx":0,"vy":0,"grounded":true,"under":[788,909,10245,24,"solid"],"run":[788,909,10245,24],"endX":788,"flagsNear":[[1096,10510]]}
+EXIT 0

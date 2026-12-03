@@ -1,1 +1,34 @@
 # every moved 3-1 end (logs/trims-3-1-MINE-vs-FIX.txt) flown on fix 00e87741f, setting after-easy, probe/flymany.mts
+L64 after-easy easy=false: end x 764 @9904 dir 1 run 643-764; walledEnd fall=false: OPEN: lands frame 18 x 819 on solid x 825-992 top 9919 NOT THE JUDGED PIECE (judged 645-816 top 10048)
+L40 after-easy easy=false: end x 498 @9423 dir 1 run 375-498; walledEnd fall=false: OPEN: lands frame 18 x 553 on solid x 559-737 top 9440 NOT THE JUDGED PIECE (judged 377-548 top 9562)
+L77 after-easy easy=false: end x 670 @10281 dir -1 run 670-802; walledEnd fall=false: OPEN: lands frame 18 x 625 on solid x 450-619 top 10299 NOT THE JUDGED PIECE (judged 628-795 top 10434)
+L78 after-easy easy=false: end x 737 @9404 dir 1 run 599-737; walledEnd fall=false: OPEN: lands frame 18 x 782 on solid x 788-967 top 9424 NOT THE JUDGED PIECE (judged 604-780 top 9553)
+L27 after-easy easy=false: end x 479 @8116 dir 1 run 341-479; walledEnd fall=false: OPEN: lands frame 18 x 524 on solid x 530-691 top 8135 NOT THE JUDGED PIECE (judged 348-521 top 8256)
+L89 after-easy easy=false: end x 741 @9446 dir 1 run 601-741; walledEnd fall=false: OPEN: lands frame 18 x 786 on solid x 792-969 top 9466 NOT THE JUDGED PIECE (judged 603-781 top 9602)
+L51 after-easy easy=false: end x 541 @2278 dir -1 run 541-688; walledEnd fall=false: OPEN: lands frame 25 x 429 on solid x 414-605 top 2440 LANDED ON JUDGED
+L49 after-easy easy=false: end x 840 @7769 dir -1 run 840-973; walledEnd fall=false: OPEN: lands frame 27 x 789 on solid x 501-832 top 8011 LANDED ON JUDGED
+L72 after-easy easy=false: end x 730 @2411 dir -1 run 730-888; walledEnd fall=false: OPEN: lands frame 28 x 590 on solid x 352-584 top 2673 NOT THE JUDGED PIECE (judged 672-872 top 2673)
+L8 after-easy easy=false: end x 372 @9336 dir 1 run 220-372; walledEnd fall=false: OPEN: lands frame 18 x 427 on solid x 433-601 top 9349 NOT THE JUDGED PIECE (judged 256-420 top 9479)
+L19 after-easy easy=false: end x 571 @10193 dir -1 run 571-735; walledEnd fall=false: OPEN: lands frame 18 x 516 on solid x 336-510 top 10210 NOT THE JUDGED PIECE (judged 520-693 top 10348)
+L84 after-easy easy=false: end x 880 @10222 dir -1 run 880-1046; walledEnd fall=false: OPEN: lands frame 18 x 825 on solid x 640-819 top 10237 NOT THE JUDGED PIECE (judged 833-997 top 10365)
+L100 after-easy easy=false: end x 768 @10203 dir -1 run 768-934; walledEnd fall=false: OPEN: lands frame 18 x 723 on solid x 553-717 top 10222 NOT THE JUDGED PIECE (judged 729-901 top 10355)
+L67 after-easy easy=false: end x 430 @9844 dir 1 run 263-430; walledEnd fall=false: OPEN: lands frame 18 x 485 on solid x 491-670 top 9861 NOT THE JUDGED PIECE (judged 309-481 top 9993)
+L32 after-easy easy=false: end x 943 @10508 dir -1 run 943-1110; walledEnd fall=false: OPEN: lands frame 18 x 888 on solid x 704-882 top 10523 NOT THE JUDGED PIECE (judged 800-1224 top 10696)
+L99 after-easy easy=false: end x 1020 @9546 dir 1 run 852-1020; walledEnd fall=false: OPEN: lands frame 25 x 1132 on solid x 964-1146 top 9720 LANDED ON JUDGED
+L49 after-easy easy=false: end x 507 @7502 dir 1 run 339-507; walledEnd fall=false: OPEN: lands frame 25 x 611 on solid x 407-605 top 7676 LANDED ON JUDGED
+L62 after-easy easy=false: end x 353 @11298 dir 1 run 184-353; walledEnd fall=false: OPEN: lands frame 25 x 465 on solid x 252-609 top 11472 LANDED ON JUDGED
+L22 after-easy easy=false: end x 464 @9072 dir -1 run 464-636; walledEnd fall=false: OPEN: lands frame 18 x 419 on solid x 250-413 top 9090 NOT THE JUDGED PIECE (judged 424-601 top 9224)
+L97 after-easy easy=false: end x 915 @9172 dir -1 run 915-1088; walledEnd fall=false: OPEN: lands frame 18 x 860 on solid x 688-854 top 9186 NOT THE JUDGED PIECE (judged 864-1027 top 9315)
+L24 after-easy easy=false: end x 1023 @7737 dir 1 run 847-1023; walledEnd fall=false: OPEN: lands frame 25 x 1135 on solid x 959-1141 top 7911 LANDED ON JUDGED
+L80 after-easy easy=false: end x 811 @9000 dir 1 run 634-811; walledEnd fall=false: OPEN: lands frame 25 x 923 on solid x 674-923 top 9171 LANDED ON JUDGED
+L60 after-easy easy=false: end x 455 @8247 dir -1 run 455-632; walledEnd fall=false: OPEN: lands frame 25 x 343 on solid x 276-376 top 8424 NOT THE JUDGED PIECE (judged 376-600 top 8424)
+L55 after-easy easy=false: end x 452 @10932 dir -1 run 452-629; walledEnd fall=false: OPEN: lands frame 25 x 344 on solid x 350-601 top 11101 LANDED ON JUDGED
+L52 after-easy easy=false: end x 1022 @7772 dir 1 run 845-1022; walledEnd fall=false: OPEN: lands frame 25 x 1134 on solid x 957-1139 top 7946 LANDED ON JUDGED
+L39 after-easy easy=false: end x 1025 @9443 dir 1 run 848-1025; walledEnd fall=false: OPEN: lands frame 25 x 1137 on solid x 960-1142 top 9621 LANDED ON JUDGED
+L29 after-easy easy=false: end x 1018 @7855 dir 1 run 841-1018; walledEnd fall=false: OPEN: lands frame 25 x 1130 on solid x 953-1135 top 8029 LANDED ON JUDGED
+L27 after-easy easy=false: end x 532 @10913 dir -1 run 532-709; walledEnd fall=false: OPEN: lands frame 25 x 420 on solid x 367-615 top 11089 LANDED ON JUDGED
+L22 after-easy easy=false: end x 494 @2278 dir 1 run 317-494; walledEnd fall=false: OPEN: lands frame 25 x 606 on solid x 402-599 top 2460 LANDED ON JUDGED
+L19 after-easy easy=false: end x 502 @2238 dir 1 run 325-502; walledEnd fall=false: OPEN: lands frame 25 x 614 on solid x 595-742 top 2419 NOT THE JUDGED PIECE (judged 400-595 top 2419)
+L74 after-easy easy=false: end x 463 @8675 dir -1 run 463-641; walledEnd fall=false: OPEN: lands frame 18 x 408 on solid x 224-402 top 8689 NOT THE JUDGED PIECE (judged 414-582 top 8818)
+3-1 after-easy: ends 31, flown 31, run not found 0; on the judged piece 13, another piece 18, walled 0, not landed 0
+EXIT 0

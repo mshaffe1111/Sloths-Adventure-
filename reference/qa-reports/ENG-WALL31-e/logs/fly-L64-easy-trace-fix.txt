@@ -1,0 +1,22 @@
+# frame trace (probe/flyendtrace.mts), fix, 3-1 L64 Easy, the trimmed end x 788 @10245 left
+F 0 {"x":905.1,"y":10245,"vy":0,"g":true,"h":false,"left":false}
+F 1 {"x":899.3,"y":10245,"vy":0,"g":true,"h":false,"left":false}
+F 2 {"x":890.7,"y":10245,"vy":0,"g":true,"h":false,"left":false}
+F 3 {"x":881.2,"y":10245,"vy":0,"g":true,"h":false,"left":false}
+F 4 {"x":872.2,"y":10245,"vy":0,"g":true,"h":false,"left":false}
+F 5 {"x":862.7,"y":10245,"vy":0,"g":true,"h":false,"left":false}
+F 6 {"x":853.8,"y":10245,"vy":0,"g":true,"h":false,"left":false}
+F 7 {"x":844.3,"y":10245,"vy":0,"g":true,"h":false,"left":false}
+F 8 {"x":835.4,"y":10245,"vy":0,"g":true,"h":false,"left":false}
+F 9 {"x":825.9,"y":10245,"vy":0,"g":true,"h":false,"left":false}
+F 10 {"x":817,"y":10245,"vy":0,"g":true,"h":false,"left":false}
+F 11 {"x":807.5,"y":10245,"vy":0,"g":true,"h":false,"left":false}
+F 12 {"x":798.6,"y":10245,"vy":0,"g":true,"h":false,"left":false}
+F 13 {"x":789.1,"y":10245,"vy":0,"g":true,"h":false,"left":false}
+F 14 {"x":780.1,"y":10245,"vy":0,"g":true,"h":false,"left":false}
+F 15 {"x":770.6,"y":10247.8,"vy":83,"g":false,"h":false,"left":false}
+F 16 {"x":761.7,"y":10253.3,"vy":167,"g":false,"h":false,"left":false}
+F 17 {"x":741.8,"y":10260,"vy":0,"g":true,"h":false,"left":false}
+STATE {"x":741.8,"y":10260,"vx":-285,"vy":0,"grounded":true,"hanging":false,"climbing":false}
+3-1 L64 easy seed 227269 easy=true: end x 788 y 10245 dir -1 run 788-909; walledEnd fall=false off=false; judged landing solid x 736-955 top 10389
+  OPEN: leaves the end, not landed in 240 frames (x 742 y 10260)
