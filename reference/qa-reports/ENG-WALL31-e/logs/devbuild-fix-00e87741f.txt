@@ -1,0 +1,7 @@
+# dev build of fix 00e87741f (kit 708789804 + d581d2576) for the stills: NODE_ENV=development npx vite build --mode development --outDir /tmp/claude-0/-home-user-Sloths-Adventure-/7cbb93dc-33c1-53d9-a41c-58890c8d3f7b/scratchpad/dist-fix
+mode      generateSW
+precache  1160 entries (184794.56 KiB)
+files generated
+  ../dist-fix/sw.js
+  ../dist-fix/workbox-7e5eb42b.js
+EXIT 0

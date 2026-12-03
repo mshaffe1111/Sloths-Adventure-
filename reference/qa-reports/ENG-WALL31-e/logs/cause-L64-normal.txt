@@ -1,0 +1,9 @@
+# pieces near 3-1 L64 Normal x 800 @9904 (window 120 px, tops within 40 px), probe/cause.mts
+== mine
+solid x 825-992 @9919 h 90 rise -15
+solid x 643-823 @9904 h 24 rise 0
+EXIT 0
+== fix
+solid x 825-992 @9919 h 90 rise -15
+solid x 643-764 @9904 h 24 rise 0
+EXIT 0

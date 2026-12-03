@@ -1,0 +1,4 @@
+# stills: fix 00e87741f dev build (logs/devbuild-fix-00e87741f.txt), served 127.0.0.1:8765, fresh loads; 3-1 L64 Normal, the trimmed end x 764 @9904 (right), his middle 740, settled by physics 45 frames
+STILL 3-1-L64-normal-end764-upright-AFTER-fix.jpg DUMP {"seed":227269,"easy":false,"feetY":9904,"x":740,"vx":0,"vy":0,"grounded":true,"under":[643,764,9904,24,"solid"],"run":[643,764,9904,24],"endX":764,"flagsNear":[[905,9919]]}
+STILL 3-1-L64-normal-end764-sideways-AFTER-fix.jpg DUMP {"seed":227269,"easy":false,"feetY":9904,"x":740,"vx":0,"vy":0,"grounded":true,"under":[643,764,9904,24,"solid"],"run":[643,764,9904,24],"endX":764,"flagsNear":[[905,9919]]}
+EXIT 0

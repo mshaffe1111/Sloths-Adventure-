@@ -1,0 +1,4 @@
+# geodiff A = mine edbc0df62 (kit 708789804 + 0704b0021: tower.ts 2d0fa7435) vs B = fix 00e87741f (kit + d581d2576); 2-6 100 layouts x Normal, Easy
+npm warn exec The following package was not found and will be installed: tsx@4.23.15
+2-6: 200 rolls, 0 differ (A /tmp/claude-0/-home-user-Sloths-Adventure-/7cbb93dc-33c1-53d9-a41c-58890c8d3f7b/scratchpad/wt-mine vs B /tmp/claude-0/-home-user-Sloths-Adventure-/7cbb93dc-33c1-53d9-a41c-58890c8d3f7b/scratchpad/wt-fix)
+EXIT 0

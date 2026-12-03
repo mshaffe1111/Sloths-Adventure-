@@ -1,0 +1,5 @@
+# geodiff A = mine edbc0df62 (kit 708789804 + 0704b0021: tower.ts 2d0fa7435) vs B = fix 00e87741f (kit + d581d2576); 1-4 100 layouts x Normal, Easy
+npm warn exec The following package was not found and will be installed: tsx@4.23.15
+npm warn tar TAR_ENTRY_ERROR ENOENT: no such file or directory, open '/root/.npm/_npx/fd45a72a545557e9/node_modules/esbuild/bin/esbuild'
+1-4: 200 rolls, 0 differ (A /tmp/claude-0/-home-user-Sloths-Adventure-/7cbb93dc-33c1-53d9-a41c-58890c8d3f7b/scratchpad/wt-mine vs B /tmp/claude-0/-home-user-Sloths-Adventure-/7cbb93dc-33c1-53d9-a41c-58890c8d3f7b/scratchpad/wt-fix)
+EXIT 0

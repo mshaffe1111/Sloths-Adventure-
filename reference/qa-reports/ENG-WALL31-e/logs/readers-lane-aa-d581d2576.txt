@@ -1,0 +1,13 @@
+# tree d581d2576; b's tower.ts readers lane aa, each alone; base reference/qa-reports/ENG-WALL31-b/logs/base-1451a3bfa/SUMMARY-lane.aa.txt
+files 9; each alone
+src/game/camRepick.test.ts tests=8 pass=8 fail=0 EXIT 0
+src/game/cameraFollow.test.ts tests=14 pass=14 fail=0 EXIT 0
+src/game/cameraWall.test.ts tests=3 pass=3 fail=0 EXIT 0
+src/game/gen2/easyRouted.test.ts tests=1 pass=1 fail=0 EXIT 0
+src/game/gen2/firstMet.test.ts tests=2 pass=2 fail=0 EXIT 0
+src/game/gen2/legs.test.ts tests=10 pass=10 fail=0 EXIT 0
+src/game/gen2/legsLay.test.ts tests=10 pass=10 fail=0 EXIT 0
+src/game/gen2/tower.test.ts tests=61 pass=61 fail=0 EXIT 0
+src/game/gen2/towerBedEnds.test.ts tests=13 pass=13 fail=0 EXIT 0
+TOTAL tests=122 pass=122
+EXIT 0

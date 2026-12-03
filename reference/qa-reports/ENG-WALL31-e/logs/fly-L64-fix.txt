@@ -1,0 +1,14 @@
+# 3-1 L64 Normal-lay ends flown on fix 00e87741f (kit + d581d2576), c's probe/flyend.mts (walks off from 120 px in, lets go off the end), three ways
+3-1 L64 normal seed 227269 easy=false: end x 764 y 9904 dir 1 run 643-764; walledEnd fall=false off=false; judged landing solid x 645-816 top 10048
+  OPEN: leaves the end, lands frame 18 at x 819 feet 9919 on solid x 825-992 top 9919: NOT THE JUDGED PIECE
+3-1 L64 easy seed 227269 easy=true: end x 764 y 9904 dir 1 run NOT FOUND; walledEnd fall=false off=false; judged landing solid x 755-1198 top 10072
+  OPEN: leaves the end, lands frame 10 at x 712 feet 10072 on solid x 575-755 top 10072: NOT THE JUDGED PIECE
+3-1 L64 after-easy seed 227269 easy=false: end x 764 y 9904 dir 1 run 643-764; walledEnd fall=false off=false; judged landing solid x 645-816 top 10048
+  OPEN: leaves the end, lands frame 18 at x 819 feet 9919 on solid x 825-992 top 9919: NOT THE JUDGED PIECE
+3-1 L64 normal seed 227269 easy=false: end x 825 y 9919 dir -1 run 825-992; walledEnd fall=false off=false; judged landing solid x 645-816 top 10048
+  OPEN: leaves the end, lands frame 24 at x 723 feet 10048 on solid x 645-816 top 10048: LANDED ON JUDGED
+3-1 L64 easy seed 227269 easy=true: end x 825 y 9919 dir -1 run NOT FOUND; walledEnd fall=false off=false; judged landing solid x 755-1198 top 10072
+  OPEN: leaves the end, lands frame 10 at x 877 feet 10072 on solid x 755-1198 top 10072: LANDED ON JUDGED
+3-1 L64 after-easy seed 227269 easy=false: end x 825 y 9919 dir -1 run 825-992; walledEnd fall=false off=false; judged landing solid x 645-816 top 10048
+  OPEN: leaves the end, lands frame 24 at x 723 feet 10048 on solid x 645-816 top 10048: LANDED ON JUDGED
+EXIT 0

@@ -1,0 +1,56 @@
+# geodiff A = mine edbc0df62 (kit 708789804 + 0704b0021: tower.ts 2d0fa7435) vs B = fix 00e87741f (kit + d581d2576); 3-1 100 layouts x Normal, Easy
+L1 normal: A built | B REFUSED tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 725 @2407 (left) has the wood at x 597-682 @2390 (24 px) 43 px off it: held on one se
+L2 normal: A built | B REFUSED tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 915 @7080 (left) has the wood at x 692-872 @7068 (24 px) 43 px off it: held on one se
+L8 normal: A only [solid x 220-391 @9336 h 24] | B only [solid x 220-372 @9336 h 24]
+L11 normal: A built | B REFUSED tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 719 @8323 (left) has the wood at x 463-691 @8311 (24 px) 28 px off it: held on one se
+L12 normal: A built | B REFUSED tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 616 @9303 (left) has the wood at x 364-592 @9283 (24 px) 24 px off it: held on one se
+L19 normal: A only [solid x 325-505 @2238 h 24; solid x 555-735 @10193 h 24] | B only [solid x 325-502 @2238 h 24; solid x 571-735 @10193 h 24]
+L22 normal: A only [solid x 317-497 @2278 h 24; solid x 456-636 @9072 h 24] | B only [solid x 317-494 @2278 h 24; solid x 464-636 @9072 h 24]
+L23 easy: A only [solid x 506-734 @9556 h 24] | B only [solid x 506-721 @9556 h 24]
+L24 normal: A only [solid x 847-1027 @7737 h 24] | B only [solid x 847-1023 @7737 h 24]
+L27 normal: A only [solid x 341-521 @8116 h 24; solid x 529-709 @10913 h 24] | B only [solid x 341-479 @8116 h 24; solid x 532-709 @10913 h 24]
+L27 easy: A only [solid x 437-617 @8104 h 24; solid x 577-757 @10901 h 24] | B only [solid x 437-575 @8104 h 24; solid x 580-757 @10901 h 24]
+L29 normal: A only [solid x 841-1021 @7855 h 24] | B only [solid x 841-1018 @7855 h 24]
+L30 easy: A only [solid x 473-653 @8054 h 24] | B only [solid x 476-653 @8054 h 24]
+L32 normal: A only [solid x 930-1110 @10508 h 24] | B only [solid x 943-1110 @10508 h 24]
+L33 easy: A only [solid x 346-526 @8013 h 24] | B only [solid x 346-523 @8013 h 24]
+L35 easy: A only [solid x 317-497 @11201 h 24] | B only [solid x 317-494 @11201 h 24]
+L39 normal: A only [solid x 848-1028 @9443 h 24] | B only [solid x 848-1025 @9443 h 24]
+L40 normal: A only [solid x 375-555 @9423 h 24] | B only [solid x 375-498 @9423 h 24]
+L40 easy: A built | B REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 685 @9081 (right) has the wood at x 6
+L42 normal: A built | B REFUSED tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 545 @9743 (left) has the wood at x 291-519 @9726 (24 px) 26 px off it: held on one se
+L42 easy: A only [solid x 878-1058 @2339 h 24] | B only [solid x 926-1058 @2339 h 24]
+L43 easy: A only [solid x 284-464 @8210 h 24] | B only [solid x 284-461 @8210 h 24]
+L49 normal: A only [solid x 339-519 @7502 h 24; solid x 812-973 @7769 h 24] | B only [solid x 339-507 @7502 h 24; solid x 840-973 @7769 h 24]
+L51 normal: A only [solid x 508-688 @2278 h 24] | B only [solid x 541-688 @2278 h 24]
+L52 normal: A only [solid x 845-1025 @7772 h 24] | B only [solid x 845-1022 @7772 h 24]
+L53 normal: A built | B REFUSED tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 874 @8474 (left) has the wood at x 602-830 @8457 (24 px) 44 px off it: held on one se
+L55 normal: A only [solid x 449-629 @10932 h 24] | B only [solid x 452-629 @10932 h 24]
+L60 normal: A only [solid x 452-632 @8247 h 24] | B only [solid x 455-632 @8247 h 24]
+L62 normal: A only [solid x 184-364 @11298 h 24] | B only [solid x 184-353 @11298 h 24]
+L64 normal: A only [solid x 643-823 @9904 h 24] | B only [solid x 643-764 @9904 h 24]
+L64 easy: A only [solid x 475-655 @8100 h 24; solid x 729-909 @10245 h 24] | B only [solid x 478-655 @8100 h 24; solid x 788-909 @10245 h 24]
+L67 normal: A only [solid x 263-443 @9844 h 24] | B only [solid x 263-430 @9844 h 24]
+L68 easy: A only [solid x 427-655 @10895 h 24] | B only [solid x 427-641 @10895 h 24]
+L69 normal: A built | B REFUSED tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 746 @9875 (left) has the wood at x 476-704 @9858 (24 px) 42 px off it: held on one se
+L69 easy: A only [solid x 390-677 @2510 h 24] | B only [solid x 396-677 @2510 h 24]
+L72 normal: A only [solid x 703-888 @2411 h 24] | B only [solid x 730-888 @2411 h 24]
+L73 easy: A only [solid x 495-675 @8022 h 24] | B only [solid x 498-675 @8022 h 24]
+L74 normal: A only [solid x 461-641 @8675 h 24] | B only [solid x 463-641 @8675 h 24]
+L77 normal: A only [solid x 622-802 @10281 h 24] | B only [solid x 670-802 @10281 h 24]
+L77 easy: A only [solid x 718-898 @10269 h 24] | B only [solid x 766-898 @10269 h 24]
+L78 normal: A only [solid x 599-779 @9404 h 24] | B only [solid x 599-737 @9404 h 24]
+L78 easy: A only [solid x 503-683 @9387 h 24] | B only [solid x 503-641 @9387 h 24]
+L80 normal: A only [solid x 634-814 @9000 h 24] | B only [solid x 634-811 @9000 h 24]
+L84 normal: A only [solid x 866-1046 @10222 h 24] | B only [solid x 880-1046 @10222 h 24]
+L84 easy: A only [solid x 543-710 @9257 h 24] | B only [solid x 562-710 @9257 h 24]
+L86 easy: A only [solid x 252-432 @11251 h 24; solid x 319-499 @10841 h 24] | B only [solid x 262-432 @11251 h 24; solid x 319-496 @10841 h 24]
+L88 easy: A only [solid x 634-900 @2403 h 24] | B only [solid x 640-900 @2403 h 24]
+L89 normal: A only [solid x 601-781 @9446 h 24] | B only [solid x 601-741 @9446 h 24]
+L89 easy: A only [solid x 505-685 @9446 h 24] | B only [solid x 505-645 @9446 h 24]
+L96 normal: A built | B REFUSED tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 653 @10046 (right) has the wood at x 697-877 @10030 (24 px) 44 px off it: held on one
+L97 normal: A only [solid x 908-1088 @9172 h 24] | B only [solid x 915-1088 @9172 h 24]
+L99 normal: A only [solid x 852-1032 @9546 h 24] | B only [solid x 852-1020 @9546 h 24]
+L100 normal: A only [solid x 754-934 @10203 h 24] | B only [solid x 768-934 @10203 h 24]
+3-1: 200 rolls, 53 differ (A /tmp/claude-0/-home-user-Sloths-Adventure-/7cbb93dc-33c1-53d9-a41c-58890c8d3f7b/scratchpad/wt-mine vs B /tmp/claude-0/-home-user-Sloths-Adventure-/7cbb93dc-33c1-53d9-a41c-58890c8d3f7b/scratchpad/wt-fix)
+EXIT 0
