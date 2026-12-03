@@ -50,12 +50,13 @@ const cands = await page.evaluate(() => {
   const C = (e.collectibles || []).filter((c) => !c.collected && !c.hidden);
   const out = [];
   for (const c of C) for (const p of P) {
-    const dy = p.y - c.y, x = Math.max(p.x + 20, Math.min(p.x + p.width - 20, c.x + 40));
-    if (dy > 150 && dy < 520 && Math.abs(x - c.x) < 200) out.push({ x: Math.round(x), y: Math.round(p.y), c: [Math.round(c.x), Math.round(c.y), c.type] });
+    const dy = p.y - c.y;
+    if (!(dy > 180 && dy < 560)) continue;
+    for (const dx of [180, 240, 300, 360]) { const x = c.x + dx; if (x >= p.x + 20 && x <= p.x + p.width - 20) { out.push({ x: Math.round(x), y: Math.round(p.y), c: [Math.round(c.x), Math.round(c.y), c.type] }); break; } }
   }
-  return out.slice(0, 400);
+  return out.slice(0, 300);
 });
-let spot = null;
+let spot = null; console.log('candidates ' + cands.length);
 for (const c of cands) {
   await page.evaluate((p) => { window.__pin = p; }, { x: c.x, y: c.y });
   await sleep(500);

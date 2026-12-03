@@ -1,6 +1,6 @@
 # ENG-HUD31-a: R-165.678 the HUD reads over World 3's glow (3-1 READY polish)
 
-EXACT NEXT STEP (Wed 12/2 7:47 PM ET): IN PROGRESS: wait for the two lock runs (base e93f25a1a and fix, --layouts 16, running in this container), cmp them, write the cmp line here; then clipcheck's counts, the sideways forced-fade still and a 1-1 still with a pickup under the hearts; then report to the lead.
+EXACT NEXT STEP (Wed 12/2 8:01 PM ET, box line): the fix is DONE and proven upright at the wake on 3-1 (lock IDENTICAL, clipcheck PASS, tests green). Two proof stills the lead asked for are NOT shot: (a) sideways with something under the hearts (a forced fade did not take: see Polish check), (b) another world with a pickup under the hearts (1-1 search found no pin spot). Next box: shoot (b) on a stage with pickups near the top (e.g. 2-x or 4-2, the v189 case) with shotAny.mjs, and (a) by pinning Pokey under the hearts sideways (needsUnder counts Pokey himself) rather than forcing the class.
 
 Branch t-eng-hud31 from e93f25a1a. Fix commit d3ded858f (CSS + one constant); planted test f25c6e17b. Lead's GO on the show-first
 (BEFORE + mock-up) before the fix was committed.
@@ -29,9 +29,9 @@ the kit's "sideways is clean").
   logs/fix-w5QA5.test.txt `tests 10, pass 10, fail 0`.
 - All hud tests + w5QA5 together on the fix: logs/hud-readers.txt `tests 46, pass 46, fail 0` EXIT 0.
 - tsc: logs/tsc.txt EXIT 0.
-- clipcheck: running (started on the fix); counts line to come.
+- clipcheck (on the fix): logs/clipcheck.txt `PASS (83 known)` EXIT 0; tools/perf/clipknown.json unchanged vs e93f25a1a (0 diff lines).
 - Lock (`lockall.ts --layouts 16`, base e93f25a1a vs fix; the fix run started with the fix in the working tree, same bytes as d3ded858f):
-  running; cmp line to come.
+  logs/lock-cmp.txt `IDENTICAL`, 3264 builds of 102 stages each, EXIT 0.
 
 ## Stills (fresh loads of the BUILT page: a development build, NODE_ENV=development vite build --mode development, of the scratch
 merge = origin/t-kit-w3a-aq 3c1a98721, which already contains e93f25a1a; the AFTER build is the same plus the fix's two files; never pushed)
@@ -44,10 +44,11 @@ pickup sits under the hearts). Logs: stills/log-before-mock.txt, stills/log-afte
 - 31-after-up-skyafter.jpg (+ -corner.png): the fix's built page, upright, at the wake: `faded 3`, each op 0.62. All five hearts read
   red, the badge's sloth face and 'x3' read; the petal shows above the badge. Clean.
 - 31-after-side-skyafter.jpg: sideways at the wake: `faded 0`, hearts, badge, goal log and Menu all whole and bright. Clean.
-- (to come) 31-after-forced-side-skyafter.jpg vs 31-before-forced-side-skyafter.jpg: every heart and the badge forced faded sideways, base vs fix.
-- (to come) 11-after-up-pickup.jpg: 1-1 with a pickup under the hearts on the fix.
+- NOT SHOT (named, not hidden): sideways with something under the hearts. My forced fade did not take: the first try the HUD's own fade loop removed the class (`faded 0`); the second (re-added every frame) left computed opacity 1 on base and fix alike (stills/log-forced-INVALID.txt), so neither still proves anything and neither is committed. The fix is one orientation-free CSS rule, but the sideways proof still owes a still.
+- NOT SHOT: another world. shotAny.mjs on 1-1 roll (layout 0) upright: `candidates 9`, `NO SPOT` (stills/log-any.txt): 1-1's pickups sit low; next box tries a stage with pickups near the top.
 
 ## Learned
+- A forced CSS class is not proof: the HUD's fade loop owns `vh-see`. To show a fade, put the real thing under the piece (pin Pokey there: needsUnder counts him) and dump computed opacity in the same evaluate; a still whose dump disagrees is thrown out.
 - "Washed out under a glow" was a CSS rule doing its job without a floor: dump the HUD pieces' classes and computed opacity from the
   real page (one evaluate) before reasoning about draw order. It named the root in one still.
 - A floor on one HUD piece (the goal counter, QA v198) is a pattern: every piece the child reads at a glance needs it. Proposed rule for

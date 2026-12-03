@@ -124,7 +124,7 @@ if (spot.wake) {
 await sleep(spot.start ? 1500 : 4500);
 const sky = await page.evaluate(`(() => { const e = ${eng}; for (const [, st] of e.skyWoke || []) if (st.at !== undefined) return 'sky woken'; return 'sky asleep'; })()`);
 if (process.env.MOCK) await page.addStyleTag({ content: process.env.MOCK });
-if (process.env.FORCE) await page.evaluate(() => { for (const el of document.querySelectorAll('.vh-heart[data-hud-fade], .vh-medal-wrap[data-hud-fade]')) el.classList.add('vh-see'); }); // (FORCE: every heart and the badge faded, as if a pickup sat under each)
+if (process.env.FORCE) await page.evaluate(() => { const f = () => { for (const el of document.querySelectorAll('.vh-heart[data-hud-fade], .vh-medal-wrap[data-hud-fade]')) el.classList.add('vh-see'); requestAnimationFrame(f); }; f(); }); // (FORCE: every heart and the badge faded, as if a pickup sat under each)
 await sleep(400);
 const faded = await page.evaluate(() => [...document.querySelectorAll('[data-hud-fade]')].map((el) => { const r = el.getBoundingClientRect(); return { cls: el.className, see: el.classList.contains('vh-see'), op: getComputedStyle(el).opacity, x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }; }));
 console.log('HUD pieces ' + faded.length + ', faded ' + faded.filter((f) => f.see).length + ': ' + JSON.stringify(faded.filter((f) => f.see)));
