@@ -1,0 +1,25 @@
+1-4	proto	true	ladders	false	trunkTops	24	kitTrunks	0	perchesDrawn(L1 normal)	4
+2-6	proto	true	ladders	true	trunkTops	11	kitTrunks	0	perchesDrawn(L1 normal)	0
+3-4	proto	true	ladders	false	trunkTops	14	kitTrunks	0	perchesDrawn(L1 normal)	1
+4-1	proto	true	ladders	false	trunkTops	21	kitTrunks	0	perchesDrawn(L1 normal)	1
+4-2	proto	true	ladders	false	trunkTops	13	kitTrunks	0	perchesDrawn(L1 normal)	13
+4-4	proto	true	ladders	false	trunkTops	0	kitTrunks	0	perchesDrawn(L1 normal)	0
+4-5	proto	true	ladders	false	trunkTops	8	kitTrunks	0	perchesDrawn(L1 normal)	7
+4-6	proto	true	ladders	false	trunkTops	21	kitTrunks	0	perchesDrawn(L1 normal)	1
+4-8	proto	true	ladders	false	trunkTops	6	kitTrunks	0	perchesDrawn(L1 normal)	2
+5-M	proto	true	ladders	false	trunkTops	12	kitTrunks	3	perchesDrawn(L1 normal)	5
+5-6	proto	false	ladders	false	trunkTops	8	kitTrunks	0	perchesDrawn(L1 normal)	2
+5-8	proto	false	ladders	false	trunkTops	9	kitTrunks	0	perchesDrawn(L1 normal)	1
+9-1	proto	false	ladders	false	trunkTops	2	kitTrunks	0	perchesDrawn(L1 normal)	1
+9-3	proto	false	ladders	false	trunkTops	2	kitTrunks	0	perchesDrawn(L1 normal)	1
+9-4	proto	false	ladders	false	trunkTops	7	kitTrunks	0	perchesDrawn(L1 normal)	2
+9-5	proto	false	ladders	false	trunkTops	3	kitTrunks	0	perchesDrawn(L1 normal)	1
+9-6	proto	false	ladders	false	trunkTops	1	kitTrunks	0	perchesDrawn(L1 normal)	1
+9-8	proto	false	ladders	false	trunkTops	5	kitTrunks	0	perchesDrawn(L1 normal)	2
+9-9	proto	false	ladders	false	trunkTops	3	kitTrunks	0	perchesDrawn(L1 normal)	0
+10-1	proto	false	ladders	false	trunkTops	1	kitTrunks	0	perchesDrawn(L1 normal)	1
+10-3	proto	false	ladders	false	trunkTops	11	kitTrunks	0	perchesDrawn(L1 normal)	0
+10-6	proto	false	ladders	false	trunkTops	1	kitTrunks	0	perchesDrawn(L1 normal)	0
+10-7	proto	false	ladders	false	trunkTops	1	kitTrunks	0	perchesDrawn(L1 normal)	0
+10-9	proto	false	ladders	false	trunkTops	2	kitTrunks	0	perchesDrawn(L1 normal)	1
+EXIT 0

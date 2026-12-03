@@ -1,0 +1,7 @@
+W1	pieces(16 layouts x 2)	97	offset	-47.5..-22.4	spanL past box left	77	stages 1-4
+W3	pieces(16 layouts x 2)	32	offset	-127.5..-127.5	spanL past box left	32	stages 3-4
+W4	pieces(16 layouts x 2)	604	offset	-25.3..-20.3	spanL past box left	604	stages 4-1 4-4 4-6 4-2 4-5 4-8
+W5	pieces(16 layouts x 2)	234	offset	-40.8..-22.4	spanL past box left	228	stages 5-8 5-M 5-6
+W9	pieces(16 layouts x 2)	196	offset	-98.4..-59.1	spanL past box left	196	stages 9-3 9-6 9-9 9-1 9-4 9-5 9-8
+W10	pieces(16 layouts x 2)	121	offset	-104.2..-104.2	spanL past box left	121	stages 10-3 10-6 10-9 10-1 10-7
+EXIT 0
