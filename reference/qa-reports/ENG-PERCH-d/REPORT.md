@@ -1,10 +1,21 @@
 # ENG-PERCH-d: R-165.687, the two-size mock (with W1's in-front variant), W9's see-through guard, then step 4 (picked up from ENG-PERCH-c)
 
-## EXACT NEXT STEP (stamped Thu Dec  3 16:48:44 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch-d, code head 5bf012428)
+## EXACT NEXT STEP (stamped Thu Dec  3 16:49:13 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch-d, code head 5bf012428)
 THE LEAD'S PICK (its message after 91d72e99f; it stands): W1 1-4 IN FRONT at the cap (k 0.586), W5 and W8 follow by shape; W4 BEHIND at
 the cap (0.765); W9 BEHIND (cut by the ladder's alpha) at k 1; W10 BEHIND at the cap (0.303); W3 one still at its shape's size. FEET:
 judge by p.y (the lead filed engine.ts:3391 as R-165.691, CI #131); new dumps drop the +48 column (perchshot-d.mjs still prints feetY =
 p.y + p.height: drop it, judge by playerTop).
+THE LEAD ON THE AFTER SHEET (its message after 2c3273c55; it stands): W9 at k 1 ACCEPTED (the shoot a sprout, not a hazard; check it
+once more sideways: after-w9-side.jpg, my read below: a small blade, not a spike); W10 at the cap ACCEPTED; W4 at the cap ACCEPTED for
+the perch (its pillar top: on the base too, compared below). W1 'in front' has ONE ROUGH: the climb's vine shows as a half-see-through
+ghost through the stump's lower fade (left half, mid-height down; stills/pair-1-4-joint-before-b-vs-after-d-up.png, right). The joint
+where the fade meets the trunk piece below: ON THE BEFORE TOO (same pair, left: ENG-PERCH-b's ruleA still, the frame drawn whole, the
+climb piece's pale sawn top under the stump at the same place): the climb's own piece art, not fixed here.
+0. FIRST: W1's ghost vine, one of two clean reads, picked by which reads better, shown as a pair (up + side) to the lead: (a) the vine
+   drawn whole OVER the stump (as a vine wrapping the trunk would be), or (b) the vine hidden wherever the stump's body is more than half
+   opaque. Do NOT change the fade. Find where the climb's vine is drawn (the tree_climb loop's vine, before the perch) and whether it is
+   drawn in the same pass; plant a test by behaviour first (a 'front' perch: no vine pixel drawn at partial alpha under the body, i.e.
+   the vine either fully over or cut by the body's alpha >= 0.5), RED on 5bf012428. A front row's rule, never a per-world branch.
 BUILT (each RED/GREEN line below in "Step 4 so far"): data 81b743465 (meets on the perch rows; W9 pokey_scale 4.27; the pick as basis;
 --emit), the planted test ff2587f48 (RED), the code cb181a294 + 5bf012428 (GREEN). NOT done, in order:
 1. READ the runs I started (D59: UNRUN until their EXIT line): readers each alone then the full unit suite, alone, on 5bf012428
