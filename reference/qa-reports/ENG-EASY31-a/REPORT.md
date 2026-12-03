@@ -1,22 +1,31 @@
 # ENG-EASY31-a: R-165.665 + R-165.668, Easy keeps a down tower's ways open (box 1)
 
-## EXACT NEXT STEP (stamped Thu Dec 3 14:28 EST 2026 by `TZ=America/New_York date`; branch t-eng-easy31, head after this commit)
-The runs below were STARTED in this container and finish there (none was cut). All are under the scratchpad
+## EXACT NEXT STEP (stamped Thu Dec 3 14:32 EST 2026 by `TZ=America/New_York date`; branch t-eng-easy31)
+The lead's rulings (12-03, box 1): rule 4d's shape is right; NO MORE BUILDING until the stills below are judged; 'blind end, mid-tower'
+is R-165.683 (not this lane: counted by cause only); R-165.665 is traced on 200 Easy rolls at base 708789804 or goes back as not
+reproduced, with its counts line (no code). Runs STARTED in this container finish there (none cut); all under the scratchpad
 `/tmp/claude-0/-home-user-Sloths-Adventure-/5a2ecb55-8d16-5d37-9d59-c6f5092a432b/scratchpad` ($S):
-1. When `$S/logs/after-done.txt` reads `EXIT 0`: copy `$S/logs/{lock-base,lock-fix}.{txt,json}`, `r1e-base-*.txt`, `r1e-fix-*.txt`,
-   `readers-base.txt`, `readers-fix.txt` and the `r-*` per-file logs into `reference/qa-reports/ENG-EASY31-a/logs/`, then:
-   - the 3-1 Easy count by cause, before and after: `python3 $S/count.py base` and `python3 $S/count.py fix` (seeds 1-200 on the kit
-     scratch merge; base = origin/t-kit-w3a 708789804, which already holds 1451a3bfa; fix = 4c347e77d = 708789804 + 80733d182, never
-     pushed). DONE WHEN the 'R-165.668 cause' line is 0 on fix.
-   - the lock: `npx tsx tools/engine/lockall.ts --layouts 16 --check $S/logs/lock-base.json` against lock-fix (or diff the two json):
-     name every stage that moves and why. Rule 4d acts only where an end was left OPEN after rules 1-4c, which the tower's invariant
-     refuses, so a shipped roll that moves is expected only where mend() used to close that end another way: judge each (seedlist
-     <id> --check + castBots on its moved rolls, base vs fix, D170).
-   - each tower.ts reader alone, base vs fix: `readers-base.txt` vs `readers-fix.txt` (19 files; counts per file).
-2. R-165.665 is NOT REPRODUCED yet (below): run the finish probe on 3-1 Easy over the kit's rolls with the widening logged
-   (`$S/dump/wt` holds the kit with a DUMP_W log line in easyMode.ts easyHoldSoften's wider-landing branch; scratch, never pushed),
-   find the 4 refusals and which widening (easyHoldSoften's or easyPadsWider's) closed which drop; then its toy RED on 1451a3bfa.
-3. Before any change to what Matt sees beyond this rule: BEFORE/AFTER stills to the lead (show first; see below).
+1. **STILLS FIRST (the lead's gate):** BEFORE/AFTER of 3-1 seed 2 Easy at the bank 891-1134 @2661, fresh loads of the built page,
+   upright 390x844 and sideways 844x390. The page plays a listed stage's LIST (?layout=n is the list index; listed.ts), and no page
+   hook plants one, so: in a scratch copy of the kit merge `$S/kitfix` (4c347e77d, never pushed), plant a one-seed 3-1 list holding
+   seed 2 and its packed Normal plan (packPlan, as finishProbe plants it), dev build (NODE_ENV=development for window.__engine),
+   load 3-1 Easy ?layout=0, pin Pokey on the bank (tools/art/kitaudit/shoot.mjs's pin rule) and shoot both ways. BEFORE: the same on
+   `$S/kit` (708789804) refuses Easy 2 ('Normal's plan refused on Easy'), so its BEFORE is Normal seed 2 at the same storey (the bank
+   115 px from the side, run on by rule 1: the shape 4d copies) plus the refusal line. Push both to
+   reference/qa-reports/ENG-EASY31-a/stills/ and message the lead; build nothing until it answers.
+2. When `$S/logs/after-done.txt` reads `EXIT 0`: copy `$S/logs/{lock-base,lock-fix}.{txt,json}`, `r1e-base-*.txt`, `r1e-fix-*.txt`,
+   `readers-base.txt`, `readers-fix.txt`, the `r-*` per-file logs, `widen665-base.txt` and `$S/dump/w.jsonl` into
+   reference/qa-reports/ENG-EASY31-a/logs/, then report each counts line:
+   - 3-1 Easy by cause, before/after: `python3 $S/count.py base`, `python3 $S/count.py fix` (seeds 1-200 on the kit scratch merge;
+     DONE WHEN 'R-165.668 cause' is 0 on fix; 'blind end, mid-tower' = R-165.683, counted only).
+   - lockall base vs fix (diff `$S/logs/lock-base.json` and `lock-fix.json`): name every moved stage and why; 4d is down-flow only
+     and acts only on an end left open after rules 1-4c, so a moved SHIPPED stage is judged (seedlist <id> --check + castBots on
+     its moved rolls, base vs fix, D170).
+   - each of tower.ts's 19 direct readers alone (`$S/readers.txt`), base vs fix: `readers-base.txt` vs `readers-fix.txt`.
+3. **R-165.665:** `python3 $S/widen665.py` on the finished `widen665-base.txt` run (every easyMode widening over 3-1 Easy seeds
+   1-200 at 708789804, logged in the scratch `$S/dump/wt`). By reading (below) it should be 0 and 0. If so, report the counts
+   line and send it back to the lead as NOT REPRODUCED in easyMode.ts. Name `pipeline.ts:1746` (`w += budget.landingPad`, gen2's
+   EASY_LANDING 48 px) as the only Easy landing widening that acts on 3-1. It is not one of this lane's functions; the lead decides.
 
 ## What was done
 - **R-165.668 FIXED in tower.ts (commit 80733d182): rule 4d, `toWall`.** Going down, where no bough fits under an open end (rules
@@ -38,17 +47,24 @@ The runs below were STARTED in this container and finish there (none was cut). A
     either side (x 662-862 @2668, 668-831 @5675-5804): not this cause, named for the lead.
 - `npx tsc --noEmit -p .`: EXIT 0 (logs/tsc-fix.txt).
 
-## Counts so far (3-1 Easy on the kit scratch merge, by cause; FINAL numbers come from step 1)
-Base (708789804), first 141 of 200 rolls (`python3 $S/count.py base`, interim): 94 clean, **40 'R-165.668 cause: blind end within 180 px
-of a side'**, 7 'blind end, mid-tower (not this cause)'. The count reads the refusal's own piece span (an end within 180 px of either
-side); it is a classifier, not a trace, so the fix's count is the proof.
+## Counts so far (3-1 Easy on the kit scratch merge, by cause; FINAL numbers come from step 2)
+Base (708789804), INTERIM, 184 of 200 rolls (`python3 logs/count.py base`, the copy of $S/count.py; ran 14:31 ET): 133 clean,
+**42 'R-165.668 cause: blind end within 180 px of a side'**, 8 'blind end, mid-tower' (R-165.683, not this lane), 1 refused
+(levelCheck/flags). The count reads the span of the refusal's own piece (an end within 180 px of either side). That is a classifier,
+not a trace; the fix's own count is the proof (step 2).
 
-## R-165.665: NOT reproduced this box
-No trace of it exists on the kit (git grep of reference/qa-reports/KIT-W3a for easyMode / wider landing: none). The roadmap's
-easyMode.ts:162-170 is easyHoldSoften's outer loop on today's file (identical on 1451a3bfa and the kit). A log on its wider-landing
-branch over 3-1 Easy rolls 1-10 on the kit logged **0 widenings** (rolls 2, 3, 5 refused before it; the rest clean): the cause may be
-on rolls the finish probe refuses further down the list, or in easyPadsWider (the pads widened 20 px a side, the same widening R-165.668
-names). Not guessed at: no code changed for it.
+## R-165.665: NOT reproduced this box (counts so far; the 200-roll log finishes in the container)
+- No trace of it exists on the kit: a git grep of reference/qa-reports/KIT-W3a for easyMode / wider landing finds nothing.
+- **By reading (easyMode.ts easyStage, identical on 1451a3bfa and the kit), none of easyMode's widenings acts on a gen2 stage like 3-1.**
+  easyHoldSoften (the wider landing, the roadmap's :162-170) runs only `if (stage.proto)` (hand-built stages). easyPadsWider grows
+  World 2's lily pads and creek stones only. easyWaterLandings and easyStones are `!gen2`.
+- The only Easy landing widening that does act on 3-1 is gen2's own `pipeline.ts:1746`: `if (landing) w += budget.landingPad`,
+  EASY_LANDING 48 px on the side the jump comes from (types.ts:387, :1061). That matches R-165.668's numbers: the bank's end sits
+  31-48 px further from the side on Easy (146-163 px) than on Normal (115 px). If a down tower's drop is sealed on Easy, this is the
+  place to trace. It is pipeline.ts, not this lane's easyMode.ts: the lead's call.
+- Logged: easyHoldSoften's wider-landing branch over 3-1 Easy seeds 1-10 on the kit fired **0 times**. Seed 36 Easy, the only
+  Easy-only 'no way to the exit' in the kit's 1-80 survey (boxak/introduce-survey-1-80.txt), **finishes on 708789804**: 'finished
+  true reached 144' (reach.mts against the kit; logs: $S/logs/reach36-easy.txt, to copy). No code changed for R-165.665.
 
 ## Show first
 NOT followed before building, named plainly: rule 4d lays wood Matt can see (a branch run on into the wall on Easy rolls the tower

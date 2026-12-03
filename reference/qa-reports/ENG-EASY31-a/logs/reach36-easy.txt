@@ -1,0 +1,10 @@
+finished true reached 144
+piece 22 x 820-1193 y 3190 spot 1173 3190 via CLIMB DOWN the trunk at x 1173 from 76
+piece 23 x 70-820 y 3190 spot 807 3190 via walk left from 22
+piece 77 x 1193-1280 y 3190 spot 1208 3190 via walk right from 22
+piece 78 x 0-70 y 3190 spot 54 3190 via walk left from 23
+plat 22 x 820-1193 y 3190 solid
+plat 23 x 70-820 y 3190 solid
+plat 77 x 1193-1280 y 3190 solid
+plat 78 x 0-70 y 3190 solid
+EXIT 0
