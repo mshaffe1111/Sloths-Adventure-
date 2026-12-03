@@ -32,8 +32,12 @@ The next box, in order:
    pushed), then `BASE_PATH=/Sloths-Adventure-/ npx vite build --mode development --outDir <scratch>`. That build passed this box (EXIT 0)
    on a1cace2f8 + f023b92cd. Shooter: reference/qa-reports/ENG-INTRO31-d/shotsCapped.mjs <dist> <listIndex> <normal|easy> <up|side>
    <capped|full> <out.jpg>. It sets Pokey ONCE beside the trunk a hair over its floor, lets physics run 3 s with no pin, and dumps the
-   numbers. THIS BOX'S FIRST LOAD DID NOT START inside 120 s and the 300 s retry did not finish before the line: a fresh load of 3-1 on
-   the kit merge builds the draft in the browser (c: a probe of one layout took 4 min). Keep the retry (the lead's ask). Run the shooter
+   numbers. THIS BOX: BOTH LOADS FAILED TO START (layout 1 Normal upright, 120 s and then 300 s), each printing 'NOT STARTED []' with no
+   page error. Two possible causes: a slow in-browser build, OR 3-1 layout 1 still builds no stage on the kit merge (c found layout 1
+   THROWS on a1cace2f8 + 526e440c9: "no seed of 24 builds cleanly"). Started at the line, in this container, on the kit merge
+   a1cace2f8 + f023b92cd: c's probe31.mts on 3-1 layout 1, both settings (log $S/probe31-merge-f023b92cd-l1.txt here; committed
+   if it ends before I stop). Read it FIRST. If layout 1 still throws, its first miss names the cause: it goes to the lead with the miss
+   lines before any still, and probe31 then runs on layouts 1-16 with no timeout. Keep the retry (the lead's ask). Run the shooter
    ALONE, with no lock or test beside it, one phone at a time, and give it 600 s. Exit 2 means no capped trunk on that listed roll: try
    the next index.
 2. Bars (ruling 5), each in a CLEAN worktree at f023b92cd, two heavy runs at most:
@@ -41,9 +45,7 @@ The next box, in order:
    - 3-1 refusals by cause per setting against the base. Only layout 26 seed 73 Easy is known; anything new goes to the lead.
    - Every reader of pipeline.ts, each alone, against the base's 187: c's readers.sh list plus towerRiseRoom, towerIntroduce, towerRise,
      climbDownRisen and vineTop.
-   - The lock: this box's lockall run on f023b92cd is in §2. Diff it against ENG-INTRO31-a/base-1451a3bfa/lock-base-1451a3bfa.json with
-     ENG-INTRO31-c/lockdiff.mjs. Shipped must be 0 moved: the cap and the before-lay rise only touch stages with a way-down trunk, which
-     no engine-only stage has.
+   - The lock: DONE on f023b92cd, 0 of 3264 moved (§2). Re-run it on the ruling-(a) commit and diff it the same way.
 3. Shipped stages (ruling 6 + the lead's note of 12-03). For every place on c's logs/downReach-bfda46e69.txt (1-4 291, 1-5 4, 1-6 176,
    1-7 32, 1-9 32, 6-8 18), record by data what down did there on 1451a3bfa. Anything other than "nothing" goes to the lead before
    landing. D170: seedlist --check plus castBots on the reached layouts, base 1451a3bfa vs fix, for 1-4, 1-5, 1-6, 1-7 and 1-9 (6-8 is
@@ -84,12 +86,15 @@ The batch function table (b's and c's rows stand, plus mine):
 | D168 text-readers (c's d168.sh) | f023b92cd | tests 224, pass 224, fail 0, EXIT 0 (expected 224: LAND-1202-a/logs/p03-d168-text-readers.txt on origin/t-batch-1202) | logs/d168-f023b92cd.txt |
 | w3.test.ts | f023b92cd | tests 10, pass 10, fail 0, EXIT 0 (base 10/10: ENG-INTRO31-a/base-1451a3bfa/w3.test.txt; b's bfda46e69 7/10) | green/w3.test-f023b92cd.txt |
 | riseCounts31 (step 3), 3-1 draft raw seeds 1-24 | f023b92cd | Normal: clean 24/24 (526e440c9: 2/24); full 61, capped 41, flush 19; smallest capped 48 (seed 2, vine 4, x 367, floor y 2255); wood over a risen top 0; introduce on 24/24. Easy: clean 24/24 (526e440c9: 0/24); full 65, capped 95, flush 25; smallest capped 48 (seed 2, vine 4, x 271, floor y 2255); wood over a risen top 0; introduce on 23/24 (seed 21: risen 101/101/101/71, no full rise, so no introduce). EXIT 0 | logs/riseCounts31-f023b92cd.txt |
-| lockall --layouts 16 | f023b92cd (clean worktree) | RUNNING at the line (past 3-x when last read) | $S/lockall-f023b92cd.txt in this container; the next box re-runs it if no EXIT line was committed |
+| lockall --layouts 16 | f023b92cd (clean worktree) | lock: wrote 3264 builds of 102 stages, EXIT 0 | logs/lockall-f023b92cd.txt, logs/lock-f023b92cd.json |
+| lock diff vs ENG-INTRO31-a/base-1451a3bfa/lock-base-1451a3bfa.json (c's lockdiff.mjs) | f023b92cd | builds: base 3264, fix 3264; stages moved: 0; EXIT 0 | logs/lockdiff-base-vs-f023b92cd.txt |
 
 ## 3. Stages that move
-- Not yet known: the lock on f023b92cd was running at the line. Reasoning to be PROVEN, never assumed: the cap and the before-lay rise
-  only act on a stage with a way-down trunk, and on c's 526e440c9 no lock stage rises one (0 of 3264 moved). The 3-1 DRAFT (not in the
-  lock) moves on every roll: catch boughs move out of the risen tops' rooms, and trunks rise 48-110 px or stay flush.
+- The lock on f023b92cd against 1451a3bfa: 0 of 3264 builds moved (logs/lockdiff-base-vs-f023b92cd.txt). No lock stage has a way-down
+  trunk, so neither the cap nor the before-lay rise acts on one. The 3-1 DRAFT is not in the lock, and it moves on every roll: catch
+  boughs move out of the risen tops' rooms, and trunks rise 48-110 px or stay flush (§2).
+- NOT covered by the lock: the engine.ts down rule (b's) changes PLAY on 1-4, 1-5, 1-6, 1-7, 1-9 and 6-8 (c's downReach). That is the
+  next box's step 3 (D170).
 - Easy seed 21 marks NO introduce: all of its risen trunks are capped (101, 101, 101, 71). Sent to the lead: does a stage with no
   full-rise trunk need its own climb-down lesson, or another full trunk?
 
