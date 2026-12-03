@@ -80,3 +80,26 @@ seed 78 easy OK
 seed 79 easy OK
 seed 80 easy REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 894-1134, y 2692: 512 px to its landing (in view: within 300)
 seed 81 easy OK
+seed 82 easy REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 735-975, y 2394: 326 px to its landing (in view: within 300)
+seed 83 easy OK
+seed 84 easy OK
+seed 85 easy OK
+seed 86 easy OK
+seed 87 easy OK
+seed 88 easy REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 889-1133, y 2774: 513 px to its landing (in view: within 300)
+seed 89 easy OK
+seed 90 easy OK
+seed 91 easy OK
+seed 92 easy REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 890-1134, y 2696: 507 px to its landing (in view: within 300)
+seed 93 easy OK
+seed 94 easy OK
+seed 95 easy OK
+seed 96 easy REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 892-1134, y 2743: 509 px to its landing (in view: within 300)
+seed 97 easy REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 896-1142, y 2702: 513 px to its landing (in view: within 300)
+seed 98 easy OK
+seed 99 easy OK
+seed 100 easy OK
+seed 101 easy OK
+seed 102 easy OK
+seed 103 easy OK
+seed 104 easy REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 892-1137, y 2696: 513 px to its landing (in view: within 300)
