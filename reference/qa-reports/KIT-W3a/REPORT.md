@@ -17,6 +17,9 @@ LEFT:
     opacity, and the seconds since he was grounded at the top. TRIAL (box at, a dev build of 25d7ec975, up/normal, not a proof still):
     feet 580 = floor top 580, grounded; 'Slide your thumb down to climb down.' first in the page at about +6.9 s, card whole at the
     bottom (16,624 319x90 CSS px), opacity 1, in view; hearts and the x3 badge read over the dark.
+ 4. (The lead's correction, received at the line, applied: shots31at.mjs sets him down at p.y = top - 2, prints feet = p.y, and says
+    'STANDS ON IT: yes' only for feet within 2 px of the floor's top and grounded. The one trial dump above was read from the raw p.y
+    (580 = 580); no proof still was taken with the old formula.)
  4. FOR THE LEAD (law 3, the fact checked): the brief's feet formula 'player.y + player.height' does NOT match the engine: a landing sets
     p.y = plat.y (engine.ts:2985; also 2678, 2867, 2926), so player.y IS his feet, and y + height is 48 px under the floor. engine.ts:3391
     on 61cb9e1fb is the pass-tips loop, not a feet line. The shooter prints both and names player.y as feet.

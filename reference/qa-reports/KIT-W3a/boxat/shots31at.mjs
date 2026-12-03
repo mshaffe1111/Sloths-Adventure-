@@ -1,6 +1,6 @@
 // KIT-W3a-at: the proof stills of 3-1 on the merged tip, from a FRESH load of the BUILT page (one fresh load per still). as's shooter
 // (KIT-W3a-as/shots31.mjs) without its pin: CI #127, a still that says he stands on X is SETTLED BY PHYSICS. He is set down ONCE with his
-// feet 50 px over X's top, nothing holds him after, and the still is taken only once the engine says grounded; it prints feet y,
+// feet (player.y) 2 px over X's top (the lead's correction), nothing holds him after, and the still is taken only once the engine says grounded; it prints feet y,
 // grounded and X's top y. FEET = player.y: the engine lands him with p.y = plat.y (engine.ts:2985, 2678, 2867, 2926); player.y +
 // player.height (the brief's formula) is printed beside it and is 48 px under his feet.
 //   node shots31at.mjs <dist> <listIndex> <normal|easy> <up|side> <start|firstClimbDown|exit> <out.jpg>
@@ -70,7 +70,7 @@ const spot = await page.evaluate((what) => {
 }, what);
 if (!spot) { console.log('NO SPOT', what); await done(1); }
 // set down ONCE, feet 2 px over the top; nothing holds him after
-await page.evaluate((s) => { const e = typeof window.__engine === 'function' ? window.__engine() : window.__engine; const p = e.player; p.x = s.x; p.y = s.top - p.height - 2; p.vx = 0; p.vy = 0; if (e.lives < 5) e.lives = 9; }, spot);
+await page.evaluate((s) => { const e = typeof window.__engine === 'function' ? window.__engine() : window.__engine; const p = e.player; p.x = s.x; p.y = s.top - 2; p.vx = 0; p.vy = 0; if (e.lives < 5) e.lives = 9; }, spot);
 const state = async () => page.evaluate((s) => { const e = typeof window.__engine === 'function' ? window.__engine() : window.__engine; const p = e.player; return { feet: Math.round(p.y * 10) / 10, yh: Math.round((p.y + p.height) * 10) / 10, grounded: !!p.grounded, x: Math.round(p.x), t: e.gameTime, top: Math.round(s.top * 10) / 10 }; }, spot);
 let st0 = null;
 for (let t = Date.now(); Date.now() - t < 5000; ) { const s = await state(); if (s.grounded) { st0 = s; break; } await sleep(50); }
@@ -85,5 +85,5 @@ const s1 = await state();
 wait = Math.round((s1.t - st0.t) * 100) / 100;
 await page.screenshot({ path: out, type: 'jpeg', quality: 80 });
 line = await bub();
-console.log(`3-1 DEV build list index ${idx} (roll ${info.seed}) ${setting} ${orient} ${what}: ${spot.info}; set down once at x ${spot.x}, settled by physics: on arrival feet (player.y, the engine's own: engine.ts:2985 p.y = plat.y) ${st0.feet} grounded ${st0.grounded}; at the still feet ${s1.feet} (player.y + player.height ${s1.yh}) grounded ${s1.grounded} x ${s1.x}; floor top ${s1.top}; ${wait} s of game time since he was grounded at the top (the climb-down line first in the page at +${firstAt === null ? 'never' : Math.round((firstAt - st0.t) * 100) / 100} s); card: ${line}; ${await hud()}; page errors ${errs.length}${errs.length ? ' ' + errs[0] : ''} -> ${out}`);
+console.log(`3-1 DEV build list index ${idx} (roll ${info.seed}) ${setting} ${orient} ${what}: ${spot.info}; set down once at x ${spot.x}, settled by physics: on arrival feet (player.y, the engine's own: engine.ts:2985 p.y = plat.y) ${st0.feet} grounded ${st0.grounded}; at the still feet ${s1.feet} (player.y + player.height ${s1.yh}) grounded ${s1.grounded} x ${s1.x}; floor top ${s1.top}; STANDS ON IT: ${s1.grounded && Math.abs(s1.feet - s1.top) <= 2 ? 'yes' : 'NO'} (feet within 2 px of the top, grounded); ${wait} s of game time since he was grounded at the top (the climb-down line first in the page at +${firstAt === null ? 'never' : Math.round((firstAt - st0.t) * 100) / 100} s); card: ${line}; ${await hud()}; page errors ${errs.length}${errs.length ? ' ' + errs[0] : ''} -> ${out}`);
 await done(0);
