@@ -2,3 +2,4 @@
 # tree: 07f7d232b755 (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
 # start: 3:24:18 PM ET Thu 12-03
 paintcheck: stages per part 0/3: 34, 1/3: 34, 2/3: 34; this run part 1/3
+1-2 1-5 1-8 
