@@ -3,19 +3,23 @@
 ## EXACT NEXT STEP (stamped Thu Dec  3 15:54:48 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch-b, head 795933d73 + this report commit)
 Built and pushed: steps 2 and 3 and the lead's ruling (A). NOT built: body rule (c). NOT done: the show-first mock with (c), the rest of
 step 5. In order:
-1. THE LEAD RULED on the scale flag (message after 795933d73): the show-first mock decides it; if W9 or W10 reads too small, the fix is the
-   catalog rows (never a typed number): measure W6-W10's on_screen_px "the way W1-W4's were", write the method in each row, --emit,
-   re-mock. I answered (last message): W1-W4's rows were NOT measured on the real draw either: their on_screen_px ("260x216 (perch w =
-   reach + 70 (protoArt.ts:541))") is the OLD painter's formula at one nominal width, 260; W6-W10's a bare nominal 160. So every perch
-   row's pokey_scale describes the old draw at a nominal width and the cap reads it back (circular). My proposal: a TARGET scale per
-   perch row, judged on the mock against Pokey, written in the catalog with its basis, then --emit. Read the lead's answer first.
-   The lead also asked (do it): the REPORT says every listed piece now gets a bough, 1284 of 1284, not 995 (written below).
+1. THE LEAD RULED (its last message to me, after my answer that the scale is circular): every perch row gets a TARGET scale (how tall
+   this stump or post should read, in Pokey heights). The lead picks it from a mock; the catalog row records it with its basis ("lead's
+   pick on <mock file>"), then `python3 tools/art/catalog_master.py --emit`; the engine reads the row, never a typed number. THE MOCK the
+   lead asks for (with (c) built in, step 2): per world W1 1-4 (L1 normal piece 30), W4 4-2 (L1 normal piece 8), W9 9-1 (L1 normal piece
+   54) and W10 10-1 (L1 normal piece 51), TWO sizes side by side, each with Pokey settled on it by physics: (1) the current capped size
+   (stills/ruleA-*.png are that size WITHOUT (c)); (2) the largest size at k <= 1 that covers the box, or the nearest to it. Upright and
+   sideways, dumps (feet y, grounded, piece top, walk-line y, bough bark-top y). The lead picks per world; W3, W5 and W8 follow the pick
+   by shape (W5 uses W1's frame; W8 is the same stump-and-branch shape; W3 gets a still at the picked size). Where the row's target is
+   recorded, drawPerchArt's cap already reads it (feet.json maxH = pokey_scale x pokey_units): put the target in a column the emit
+   reads (the lead's call whether pokey_scale itself is overwritten with the target or a new column carries it; ask in one line).
+   The lead also asked (done below): every listed piece now gets a bough, 1284 of 1284, not 995.
 2. Body rule (c) (the lead's ruling, stands): the frame's body runs down whole at its scale, drawn BEHIND what it meets (the climb trunk,
    the floor or wall below); where it would end in open air it fades over its lower part. Today (795933d73) the body is drawn whole, in
    the platform loop (protoArt.ts drawProtoScene, the 'branch' loop), over the trunks: its painted base ends in the air on a high perch.
    Look at stills/ruleA-*.png first (this box's AFTER of (A) without (c)). A fade needs an offscreen bake (columnDress.ts cachedBake is
    the pattern, keyed by frame and k); drawcheck (PERFORMANCE-RULES §1) must stay inside the budget.
-3. SHOW FIRST (the lead, ruling A item 6 and its scale ruling): mock W1 1-4 (L1 normal piece 30), W9 9-1 (L1 normal piece 54), ONE W4
+3. SHOW FIRST (the lead, ruling A item 6; the two sizes in item 1): mock W1 1-4 (L1 normal piece 30), W9 9-1 (L1 normal piece 54), ONE W4
    piece (4-2 L1 normal piece 8) and W10 10-1 (L1 normal piece 51, beside ENG-PERCH-a's uncapped MOCK-after-10-1) with (c), upright and sideways, settled by physics, dumps (feet y, grounded, piece top, walk-line y, bough top y) with
    tools/perchshot-b.mjs (reads the real drawImage call; args in logs/dump-ruleA-795933d73.txt's command lines below), message '@parent',
    build on its word.
