@@ -51,3 +51,4 @@ screen, upright and sideways, before you call it done. You have shipped PixiJS a
 - A test may require properties of a pinned roll (counts, kinds), never its exact x positions.
 - CI turns colour on: a gate that reads tool output strips ANSI codes (kbdcheck failed the deploy this way).
 - D168 text-readers run before the FIRST push of ANY edit to src/game/gen2/*.ts (tower.ts, pipeline.ts...) or src/game/engine.ts, not only engine.ts (gates.md D168; CI #126: a brief said 'engine.ts' and a tower.ts box ran them late).
+- A still that shows him standing on a piece lets him SETTLE by physics (never pins him to the art) and prints feet y, grounded, and the piece's top y in its dump; pinned stills say PINNED (CI #127: a pinned still hid a stump drawn 81 px above his floor).

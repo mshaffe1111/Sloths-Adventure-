@@ -136,6 +136,9 @@ Everything else is yours on his standing permission (11-07).
    **A brief's gate scope is quoted from gates.md, never paraphrased (CI #126, 12-03).** The D168 line reads 'D168 text-readers before the
    first push of ANY edit to src/game/gen2/*.ts or src/game/engine.ts'. Check with the hash check: `grep -q D168 <brief> && ! grep -qF
    'src/game/gen2/*.ts or src/game/engine.ts' <brief> && echo BAD D168 scope` prints nothing.
+   **A 'he stands on X' still is judged by the page's numbers (CI #127, 12-03).** Its dump prints his feet y and grounded=true after he
+   settles by physics, and X's top y; they agree within 2 px, or the still proves nothing about standing. A still that pins him is
+   labelled PINNED. Look for the numbers before the picture.
    **Count the lanes before EVERY create_session (CI #94, 11-26).** The cap (Matt 11-27, R-165.547: at most 4 COUNTED lanes; a lane is a session
    doing new work; ENG-SIM is paused, R-165.500) is checked first: a lane that waits on another lane's landing is QUEUED, not started; a tail running only the gates of
    its frozen candidate does not count, but it is archived the moment it reports. Over the cap, the newest waiting lane hands over.
