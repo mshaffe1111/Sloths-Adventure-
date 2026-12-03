@@ -15,7 +15,9 @@
    /tmp/claude-0/-home-user-Sloths-Adventure-/6228da3f-2781-5665-ae08-946b1cc4a40d/scratchpad/logs/, each ends 'EXIT n' when done (no
    EXIT line = still running or cut: NOT a result). Trees: $SP/base1451 = 1451a3bfa (the engine base); this checkout = e00d65c23's code
    (the fix; t-eng-easy31-c adds reports only); $SP/kit = origin/t-kit-w3a 708789804; $SP/kitfix = 708789804 + origin/t-eng-easy31 (ce9cb7d33).
-   - lock: `lock-base-1451a3bfa.{txt,json}` (base1451) and `lock-fix-e00d65c23.{txt,json}` (this checkout): diff the two json; name every
+   - lock: `lock-base-1451a3bfa.{txt,json}` (base1451) and `lock-fix-e00d65c23.{txt,json}` (this checkout): diff the two json with
+     `python3 -I reference/qa-reports/ENG-EASY31-c/tools/lockdiff.py <base.json> <fix.json>` (tried on tools/engine/lockall-main-0.9.5 vs
+     0.9.6: 'stages moved 1: 1-1', 32 builds, parts named); name every
      moved stage; a moved SHIPPED stage (1-x, 2-x, towers) is judged: `npx tsx tools/engine/seedlist.ts <id> --check` and castBots on
      its moved rolls, base vs fix (D170). Expected: 3-1 moves (seed 73 already does, step 3); a shipped mover needs its why.
    - readers each alone: `readers-base-1451a3bfa.txt` (19 files, logs/readers-list-base-19.txt) and `readers-fix-e00d65c23.txt` (20: the
