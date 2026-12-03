@@ -944,6 +944,17 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
     }
     return false;
   };
+  // 4d. ON TO THE WALL (going down, R-165.668): where no bough fits under an end (rules 2-4c laid nothing) and the end lies within a
+  //  catch's width (TOWER.catchW) of the side of the tower it faces, the piece runs on into that wall at its own height, as rule 1 runs
+  //  an end within wall+40: no more wood than the catch it stands in for, and no end left to fall off; his head room, a gate's band and
+  //  a climb's storey kept as rule 1 keeps them. Easy's wider pads left 3-1's bank end 146-163 px from the side (Normal 115), past rule
+  //  1's reach, with the bank's 250 px body under it cramping every catch: the end stayed open, a 347-516 px blind drop or running
+  //  walk-off (the kit's 3-1 Easy 1, 2, 5, 12, 13, 16; KIT-W3a-ak)
+  const toWall = (e: { p: Platform; x: number }, Le: number): boolean => {
+    const [w0, w1] = e.x < e.p.x ? [0, e.p.x] : [e.p.x + e.p.width, width];
+    if (w1 - w0 > TOWER.catchW || sealed(e.p) || byGate(w0, w1, e.p.y) || cramped(w0, w1, e.p.y, [e.p]) || passes(w0, w1, e.p.y) || lidded(w0, w1, e.p.y)) return false;
+    return put(w0, w1, e.p.y, Le);
+  };
   for (let pass = 0; pass < 10; pass++) {
     const ends = openEnds(all, floorY, most, width);
     if (!ends.length) break;
@@ -1092,7 +1103,7 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
         if (pick && (flow !== 'down' || landed(pick.bx, pick.y))) break;
       }
       if (pick && put(pick.bx, pick.bx + TOWER.catchW, pick.y, pick.L)) added++;
-      else if (flow === 'down' && (beside(e, Le, landed) || runOnto(e, Le))) added++;
+      else if (flow === 'down' && (beside(e, Le, landed) || runOnto(e, Le) || toWall(e, Le))) added++;
     }
     if (!added) break;
   }
