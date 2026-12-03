@@ -151,8 +151,9 @@
   src/game/mixer/stumps.test.ts `tests 3 pass 2 fail 1 (exit 1)`, the same on the base ("a log on a stump is thin...": 'no log on a
   stump was laid: the test reads nothing'); src/game/mixer/ is in no workflow's globs (deploy.yml, gates.yml: 0 hits), so CI never runs it.
 - **seedlist 1-4 --check:** `seedlist 1-4: PASS (100 seeds, each clean on both settings)` EXIT 0 (logs/seedlist-1-4-1fe7ab638.txt).
-- STILL RUNNING at this stamp (UNRUN until EXIT): the full unit suite (logs/unit-full-1fe7ab638.txt), drawcheck
-  (logs/drawcheck-1fe7ab638.txt), paintcheck (logs/paintcheck-1fe7ab638.txt).
+- **drawcheck:** `PASS (991 s ...)` EXIT 0 (logs/drawcheck-1fe7ab638.txt).
+- STILL RUNNING at this stamp (UNRUN until EXIT): the full unit suite (logs/unit-full-1fe7ab638.txt), paintcheck
+  (logs/paintcheck-1fe7ab638.txt).
 
 ## Function table (for the 12-04 6 PM batch; ENG-PERCH-b's, c's and d's rows stand; neighbours ENG-INTRO31-f, ENG-WALL31-g, KIT-W3a-au: none of their files touched)
 | file | what changed |
