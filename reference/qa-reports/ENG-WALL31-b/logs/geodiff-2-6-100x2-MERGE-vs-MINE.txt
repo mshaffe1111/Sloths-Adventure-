@@ -1,0 +1,2 @@
+2-6: 200 rolls, 0 differ (A /tmp/claude-0/-home-user-Sloths-Adventure-/0addd779-6ea7-5338-a701-570ea9eccb9a/scratchpad/merge vs B /tmp/claude-0/-home-user-Sloths-Adventure-/0addd779-6ea7-5338-a701-570ea9eccb9a/scratchpad/mine)
+EXIT 0

@@ -13,3 +13,5 @@ src/game/gen2/towerCatchWater.test.ts # tests 2 # pass 2 # fail 0  EXIT 0
 src/game/gen2/towerFoot.test.ts # tests 1 # pass 1 # fail 0  EXIT 0
 src/game/gen2/towerMend.test.ts # tests 14 # pass 14 # fail 0  EXIT 0
 src/game/gen2/waterWarnRouted.test.ts # tests 2 # pass 2 # fail 0  EXIT 0
+src/game/qaW123.test.ts # tests 8 # pass 8 # fail 0  EXIT 0
+LANE DONE

@@ -32,6 +32,21 @@ Next, in order (the runs below already started finish in this container and land
     bandCauses, bandEndMisses, mendBandEnds (inserted after mendBedEnds, before HEAD ROOM). ENG-EASY31-b (layCatches rule 4d) and
     ENG-INTRO31-a (stopVines) touch neither.
 
+## AT THE LINE (15:08 ET): B MOVES MORE THAN THE 7 ON 3-1. NUMBERS TO THE LEAD BEFORE LANDING (the lead's condition 3)
+
+- Geometry diff merge vs merge + mend, 100 layouts x both (probe/geodiff.mts): **1-4: 200 rolls, 0 differ, EXIT 0**
+  (logs/geodiff-1-4-100x2-MERGE-vs-MINE.txt); **2-6: 200 rolls, 0 differ, EXIT 0** (logs/geodiff-2-6-100x2-MERGE-vs-MINE.txt): the
+  shipped towers do not move.
+- **3-1: still running at the line; by layout 37 already 8 rolls differ** (L2 Easy, L5 Normal, L8 Normal, L11 Normal, L17 Normal,
+  L28 Easy, L36 Easy, L37 Easy), only L11 one of the 7. The others are ends in the MARGIN (band edge to band edge + 9.5 px), trimmed
+  1-7 px (e.g. L36 Easy 1003 -> 1007 and 277 -> 278, L37 Easy 1005 -> 1012). The final count is the log's last line
+  (logs/geodiff-3-1-100x2-MERGE-vs-MINE.txt, '200 rolls, <m> differ', EXIT). Refusals: none new (the band scan's 1 is a's layout 26).
+- The question for the lead (next box brings it with the final m): the margin (one 30 fps frame of maxRun) roughly triples the moved
+  rolls, each by a trim of a few px with no refusal. Keep the full margin (every end a frame clear), or a smaller one? The lead's ruling
+  (1) asked for the full frame; the count is what it costs.
+- The 16 tower.ts importers on the fix (2d0fa7435), each alone: **16 files 160 pass 160 fail 0, all EXIT 0** (logs/band-worktree/SUMMARY.txt)
+  vs base 1451a3bfa 159/159 (logs/base-1451a3bfa/SUMMARY-lane.*.txt). The one difference: tower.test.ts 61 vs 60, a's R-165.672 test.
+
 ## The 7 trims, measured by geometry (logs/geodiff-3-1-the7-MERGE-vs-MINE.txt, probe/geodiff.mts, EXIT 0; 15:05 ET)
 
 Merge (scratch 3c3e152b4) vs merge + the mend, the 7 layouts x both settings = 14 rolls: **8 differ**, one catch bough each:
@@ -58,7 +73,7 @@ Merge (scratch 3c3e152b4) vs merge + the mend, the 7 layouts x both settings = 1
 | D168 text-readers (16 files, a's list and order, each alone) | the working tree = 2d0fa7435 | TOTAL tests=224 pass=224 (expected 224, base reference/qa-reports/LAND-1202-a/logs/p03-d168-text-readers.txt on origin/t-batch-1202), EXIT 0 | logs/d168-text-readers-BAND-worktree.txt |
 | tsc --noEmit | 2d0fa7435 | EXIT 0 (no output) | (run inline) |
 | the 16 tower.ts importers, base | 1451a3bfa | 16 files: tests 159 pass 159 fail 0, all EXIT 0 | logs/base-1451a3bfa/SUMMARY-lane.*.txt |
-| the same 16, fix | 2d0fa7435 | running at the line (first 9 equal to base, tower.test 61 = 60 + a's test) | logs/band-worktree/SUMMARY.txt |
+| the same 16, fix | 2d0fa7435 | 16 files: tests 160 pass 160 fail 0, all EXIT 0 (tower.test 61 = base 60 + a's R-165.672 test; every other file equal to base) | logs/band-worktree/SUMMARY.txt |
 
 The toy's RED is honestly weak (a missing export). The defect's RED by property is the stage scan: 7 band ends on the merge, 0 with
 the mend. A stronger toy RED (the toy's shapes laid by towerCatches itself, the property asserted on its output) is next step (b)'s work.
