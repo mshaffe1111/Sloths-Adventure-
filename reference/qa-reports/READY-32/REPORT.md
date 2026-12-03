@@ -1,161 +1,146 @@
-# READY-32: 3-2's REAL row re-applied on t-kit-w3a, rolled, played and shot (R-165.693)
+# READY-32: 3-2's REAL row on t-kit-w3a, re-applied, carried, rolled, played and shot (R-165.693)
 
-READY-32 (Content, high), 12-03. Brief: the READY job on the 3-2 draft. REDIRECTED by the lead the same evening to the REAL row
-(origin/t-kit-w3b-row32 33ccd1045), re-applied by hand onto origin/t-kit-w3a 498acd501 as **t-build-32**. Every number names its head.
-Logs end `EXIT n`; scratch scripts used are in `scripts/` (.txt). The placeholder-row work from before the redirect was thrown away
-(kept as one finding under "Found, not mine").
+READY-32 (Content, high), 12-03. Brief: the READY job on the 3-2 draft. REDIRECTED by the old lead to the REAL row
+(origin/t-kit-w3b-row32 33ccd1045), re-applied by hand onto origin/t-kit-w3a 498acd501 as **t-build-32**; then, by the NEW lead's ruling
+(YES), 3-2's later kit work from origin/t-kit-w3b f3ab61d16 carried on top. Every number names its head. Logs end `EXIT n`.
+`tests/` = e43388f51 (the row32 re-apply), `carry/` = 2d846198e (the code head), `suite/` = the full unit suite on 2d846198e,
+`PROBE-*` = a scratch tree only, `scripts/` = the scratch scripts used (.txt). The placeholder-row work from before the redirect was thrown away
+(one finding kept under "Found, not mine").
 
 ## EXACT NEXT STEP
-See the bottom section "EXIT STATE" (written last).
+See "EXIT STATE" at the bottom (written last).
 
-## 1. The re-apply (t-build-32 e43388f51 on 498acd501)
+## 1. What is on t-build-32
 
-| Carried from 33ccd1045 (row32) | Where on t-build-32 | Note |
+| Commit | What | From |
 |---|---|---|
-| ROOT_UP, ROOT_RING, ROOT_IN, watcherAt, rootBrick, w3RootTeach/Dark/Prowl/Lit/Den, W3_ROOTS | w3.ts, before W3_LEVEL | word for word |
-| W3_LEVEL gains `...W3_ROOTS` | w3.ts W3_LEVEL | APPENDED LAST (row32 put them before its shelves): every brick already in the pool keeps its place |
-| STAGE_32, ARC_32, DEAL_32, BRIEF_32, kitLib32 | w3.ts, end | word for word |
-| kit 'w3-32' in StageRow.kit; DRAFT_TABLE '3-2' -> 'w3-32' | stageTable.ts | |
-| KITS / WORLD 'w3-32' | listed.ts | import kitLib32 |
-| W3_ROOTS out of the prowl-brick loop; root patches off in the two unlit plants | w3Level.test.ts | onto the base's newer test (W3_FLOATS loop kept) |
-| w3Root.test.ts, w3Row32.test.ts | new files | as on row32 |
-| **NOT carried:** row32's `shelves()` / its SHELF | | the base already has its own NEWER w3Shelves, W3_FLOATS and w3Shelves.test (with the ocelot socket and the drop-in) |
-| **NOT carried (could not, without a ruling):** w3Noise.test.ts:416 pins 3-2's draft row to kit 'w3' | | re-apply turns it red (13/1); base 14/0. Its fix is t-kit-w3b 2baea3ed2 (see §5) |
+| e43388f51 | w3.ts: ROOT_UP, ROOT_RING, ROOT_IN, watcherAt, rootBrick, w3RootTeach/Dark/Prowl/Lit/Den, W3_ROOTS (APPENDED LAST to W3_LEVEL, so every brick already in the pool keeps its place; row32 had them before its shelves), STAGE_32, ARC_32, DEAL_32, BRIEF_32, kitLib32. stageTable.ts: kit 'w3-32', DRAFT_TABLE '3-2' -> 'w3-32'. listed.ts: KITS/WORLD 'w3-32'. w3Level.test.ts: roots out of the prowl loop, patches off in the two unlit plants. New: w3Root.test.ts, w3Row32.test.ts | row32 33ccd1045 (12 commits; the src diff from merge-base 0060fbd26) |
+| (not carried) | row32's own `shelves()`/SHELF | the base has its own NEWER w3Shelves, W3_FLOATS, w3Shelves.test |
+| 2d846198e | w3.ts: W3_TIPS '3-2.teach.hang/.still/.glow' + '3-2.dot.note', W3_TEACH32, say32, w3Arrive32, w3Ledge32, climb32, rootLit32, W3_STILL32 'w3-hide-fern', climbFern32, noTwist, kitLib32 with props/emit; stillLay import. Story rows: stageClue.ts, dotLinesData.ts, finds.ts, journal.ts, pokeyJournal.ts, stagePlan.ts, wayside.ts. w3Noise.test.ts:416 pin 'w3' -> 'w3-32'. New: w3Fern32.test.ts, w3Teach32.test.ts, story32.test.ts | t-kit-w3b c70685f18, 2baea3ed2, 2e3b9d4e5, f3ab61d16 (ONE commit: the four share w3.ts hunks). Two context conflicts by hand: stageClue.ts and stagePlan.ts, the base's 3-1 rows kept, only the 3-2 rows taken |
 
-### Gates on e43388f51 (each test file ALONE, `tests/<name>.txt`)
-- `npx tsc --noEmit -p .` EXIT 0 (tsc.txt); `generalitycheck` PASS, 26 literals, 26 known (generalitycheck.txt).
-- `BASE_PATH=/Sloths-Adventure-/ npx vite build` EXIT 0 (vitebuild-e43388f51.txt).
-- The five named: w3Row32 4/0, w3Root 3/0, w3Level 7/0, w3 13/0, w3Tower (see EXIT STATE).
-- Every test that reads stageTable.ts: **23 on the base** (24 with w3Row32; list in scripts/stageTable-readers.txt). Results:
-  dark 25/0, darkBots **1/39**, flagClear 2/0, judgedTable 6/0, listedWheelSheet 1/0, sporeBots **0/7**, standIn31 2/0, w2 10/0, w2Arc21 6/0,
-  w2Arc22 8/0, w2Arc23 6/0, w2Arc24 6/0, w2Arc25 9/0, w2Arc27 9/0, w2Arc29 14/0, w3 13/0, w3Noise **13/1**, w3Row31 6/0, riverRaft 6/0,
-  cageBot 4/0, sweeper 2/0, libstage.test and posted.test (see EXIT STATE).
-- **The three reds, each run on the untouched base 498acd501 (tests/BASE-*):** darkBots 1/39 on the base too ('draft: 3-1 has no draft row':
-  3-1 moved to STAGE_TABLE, the bots test still readies it as a draft) and sporeBots 0/7 on the base too ("the draft's roll 1 has its dark drop at
-  (846, 927), its landing's light asleep"): INHERITED, not mine. w3Noise 14/0 on the base: its one red is THE RE-APPLY'S (above).
+### Gates
+- tsc EXIT 0 on e43388f51 (tsc.txt) and 2d846198e (tsc-carry.txt); generalitycheck PASS 26/26 known on both.
+- `BASE_PATH=/Sloths-Adventure-/ npx vite build` EXIT 0 on e43388f51 (vitebuild-e43388f51.txt). Not re-run on 2d846198e (see EXIT STATE).
+- Each test file ALONE on e43388f51 (tests/): w3Row32 4/0, w3Root 3/0, w3Level 7/0, w3 13/0, w3Tower 11/2, and the **23 base readers of
+  stageTable.ts** (24 with w3Row32; scripts/stageTable-readers.txt): dark 25/0, darkBots 1/39, flagClear 2/0, judgedTable 6/0,
+  listedWheelSheet 1/0, sporeBots 0/7, standIn31 2/0, w2 10/0, w2Arc21 6/0, w2Arc22 8/0, w2Arc23 6/0, w2Arc24 6/0, w2Arc25 9/0, w2Arc27 9/0,
+  w2Arc29 14/0, w3Noise 13/1, w3Row31 6/0, riverRaft 6/0, cageBot 4/0, sweeper 2/0, posted 7/0, libstage.test 3/1.
+- On 2d846198e (carry/): w3Row32 4/0, w3Fern32 2/0, story32 2/0, w3Noise 14/0 (the re-apply's one red fixed by 2baea3ed2's pin), w3Teach32 1/1.
+- **Inherited, the same on the untouched base 498acd501 (tests/BASE-*):** darkBots 1/39 ('draft: 3-1 has no draft row': 3-1 was listed, the
+  test still readies it as a draft), sporeBots 0/7 ('the draft's roll 1 has its dark drop at (846, 927), its landing's light asleep'), w3Tower
+  11/2 (3-1's tests 4 and 5), libstage.test 3/1 ('3-1: clean on both = listed'). Base w3Noise 14/0 (so its red on e43388f51 was the re-apply's).
+- w3Teach32's red on 2d846198e, two causes: '3-2.teach.still' on no laid tip socket on 10 of 16 rolls (NEW, §4 item 2) and '3-2.teach.glow'
+  has one hurting thing between, 6 of 16 (R-165.638, the top-up ocelot).
+- The full unit suite (CI's 6 shards): see EXIT STATE.
 
-## 2. The real row, rolled (libstage x12, both settings, e43388f51)
-`GEN2_DRAFT=3-2 npx tsx tools/engine/libstage.ts --stage 3-2 --seeds 12 --json` (libstage-3-2.jsonl.txt, EXIT 0):
-**COUNTS: normal CLEAN 0 of 12, thrown 0; easy CLEAN 0 of 12, thrown 0; seconds 186-193; width 29,244-30,402 px; 8 ocelots every roll, BOTH
-settings.** Every roll fails the same two:
-1. **W (n9, 'Wm1&>'): "content 'm' (cover): no hide laid" 12/12 both settings.** The pool has no hide; the node loosens to a climb
-   (laid: prowl-climb-high-dark 4, fall-climb-hollow-dark 4, rise-climb-dark 3, prowl-climb-dark 1 of 12 Normal).
-2. **The quiet line 12/12 Normal: 11.4-15.9 s, ALWAYS at slot 14, the SECOND w3-root-den in S (n14).** Cause, traced (count.mts):
-   every node's count is 1, but the length repair adds "one more section (typical 166 s, fast 132 s ...)" (the fast floor 142.9 s), and
-   growPlan (pipeline.ts:5559-5571) gives it to the LAST working node, S: S lays two dens on 24/24 rolls; the copy holds 0 ocelots on 7/12 and
-   the den's 3 are split 2+1 across the two on 5/12. **This is R-165.616 (known).**
-   **NEW, under it (quiet-all-3-2.txt, every stretch over 4 s by slot, 12 seeds Normal):** with the copy gone, EVERY root brick still has
-   quiet stretches over 4 s: teach root 5.4-7.2 s (12/12), root-dark 5.5-8.7 s (12/12), root-prowl 4.4-6.3 s and 5.8 s (12/12), root-lit up to
-   8.5 s, first den 4.8-6.6 s. **Root cause:** the quiet line is measured on the inspector's route, and that route never takes a root:
-   tools/inspect/route.ts:189-197 links a rope's two end LEDGES, but a root's two ends hang over ONE floor (`a === b`, skipped), so the route
-   walks the empty floor under it and the creep (beats.ts:142, 'V' shimmy) is never counted. Whether a creep is a beat is a ruling (law 22:
-   the measure is fixed, never the line loosened): if YES, the route gains a root edge (tool, every World 3 root stage); if NO, every root
-   brick needs something to do on its floor.
+## 2. The real row, rolled (libstage x12, both settings)
+- **e43388f51 (row32 only): normal CLEAN 0 of 12, easy 0 of 12, thrown 0.** Refusals: W (n9 'Wm1&>') "content 'm' (cover): no hide laid" 12/12
+  both settings; the quiet line 12/12 Normal.
+- **2d846198e (with the carry): normal CLEAN 0 of 12, easy 0 of 12, thrown 0; 183-192 s; 8 ocelots on every roll, BOTH settings.** The ONE
+  refusal left: **the quiet line, 12/12.** W lays its fern climb on 10/10 Normal rolls (w3-prowl-climb-dark-fern-3-2 7, -high-dark-fern-3-2 3).
+- **The quiet line, two causes:**
+  1. **R-165.616 (known): growPlan gives the length repair's slot to S.** Every node counts 1, but the repair adds 'one more section (typical
+     166 s, fast 132 s ...)' (fast floor 142.9 s) and growPlan (pipeline.ts:5564) hands it to the LAST working node: S lays two dens on every
+     roll; the copy holds 0 ocelots on 7/12 (the den's 3 split 2+1 on 5/12) and reads 11.4-15.9 s of nothing, always at slot 14 (e43388f51).
+  2. **NEW: the measured route never takes a root.** quiet-all-3-2.txt lists every stretch over 4 s by slot (12 seeds Normal): with the copy
+     gone, every root brick still reads quiet: teach root 5.4-7.2 s, root-dark 5.5-8.7 s, root-prowl 4.4-6.3 s, root-lit up to 8.5 s, den 4.8-6.6 s.
+     The line is measured on the inspector's route; tools/inspect/route.ts:189-197 joins a rope's two END LEDGES, but a root's two ends hang
+     over ONE floor (`a === b`, skipped), so the route walks the empty floor and the creep (beats.ts:142, 'V') never counts. Law 22: the
+     measure is fixed, never the line loosened; which fix needs the lead's ruling (a creep is a beat, or every root floor needs beats).
 
-## 3. Bots (castBots seeds 1-10, both settings)
-**On the real row (e43388f51): castBots cannot play it.** castbots-3-2.txt EXIT 1: `Error: gen2 3-2 (normal): no seed of 24 from 1 builds
-cleanly (the first: ask: node n9 "Wc1>": content 'm' (cover): no hide laid)` at pipeline.ts:5250 provenGen2Stage, through
-seedList.ts:251 buildPlayStage <- stageGenerator.ts:2956/2895 generateStage <- engine.ts:1112 <- realPlay.ts:156 <- castBots.ts:30 stageFloor
-(:114). **The game's own build refuses it the same way: on a phone, 3-2 on this row does not load.**
+## 3. Bots (castBots seeds 1-10, both settings, floor 120 s)
+**e43388f51: castBots could not play it, and neither could the game.** castbots-3-2.txt EXIT 1: `no seed of 24 from 1 builds cleanly (... no
+hide laid)` at pipeline.ts:5250 provenGen2Stage <- seedList.ts:251 <- stageGenerator.ts:2956 <- engine.ts:1112 <- realPlay.ts:156 <- castBots.ts:30
+(:114). On a phone that row does not load. (A scratch PROBE with W's 'm' taken off played; PROBE-* files; its misses are the same two as below.)
 
-**PROBE (scratch tree only, NOT on the branch; scripts/PROBE.diff.txt): W's 'm' taken off the string ('Wm1&>' -> 'W1&>'), so the game builds.**
-libstage x4 on the probe: the only refusal left is the quiet line (which the game's build does not apply).
-`PROBE-castbots-3-2.txt` EXIT 0, seeds 1-10, floor 120 s:
+**2d846198e (carry/castbots-3-2.txt EXIT 0):**
 
-| bot | N | E | misses |
+| bot | Normal | Easy | misses |
 |---|---|---|---|
-| kid | 7/10 | 8/10 | N: shrine rescued seeds 1, 8 (x1), 2 (x2); E: rescued seeds 1, 2 |
-| adult | 8/10 | 8/10 | rescued seeds 1, 2 on both |
-| child | 10/10 (median 416.8 s; hits 192, lives 29) | 10/10 (262.1 s; hits 106) | none, but 29 lives on Normal |
-| middle | 9/10 | 10/10 | N: rescued seed 5 |
-| expert | 10/10 | - | none |
+| kid | 6/10 (hits 81, lives 14) | 8/10 | N: rescued seeds 2, 8 (x1), 4, 5 (x2); E: 4, 5 |
+| adult | 8/10 (hits 8, lives 8) | 8/10 | 4, 5 on both |
+| child | 10/10 (median 417.5 s; hits 163, lives 23) | 10/10 (260.5 s) | none |
+| middle | 9/10 | 10/10 | N: 5 |
+| expert | 10/10 (172.6 s) | - | none |
 
-Every miss traced (PROBE-castbots-3-2-rows.jsonl.txt; PROBE-slots-3-2.jsonl.txt maps x to slot; two runs per cause, level.md rule 28):
-- **A. The dark shelves' far wall (n8 'Pf1<', w3-shelves-dark, slot 7): kid N seed 2 x 12,513 'the way on is 240 px up'; kid N seed 8
-  x 12,359 'in a dip 240 px deep, the way on is 255 px up'; middle N seed 5 x 12,488 '... 250 px up'.** A missed shelf drops him on the
-  cave floor at its FAR end, under an exit bank 250 px up; the only way back up is shelf a, about 900 px behind him in the dark. In
-  stills/3-2-s2-land-x12100 the far bank is a sheer rock wall: a child reads it as a dead end. Bot or brick: not settled (the bot never
-  turns back, turnBacks 0); a player stranded in the dark at a wall is the brick's to fix either way (rule 5, nothing strands him).
-- **B. A dark walk-off on W's stand-in climb (n9, w3-prowl-climb-high-dark, slot 8): adult N seed 1 'no jump, ground 13736,448 -> LIFE
-  LOST' x3 (75.0 s, 87.1 s, 99.1 s); adult N seed 2 ground 14114,448 x3 (74.1, 85.8, 97.5 s), with "dark: went over the rim at x 13847 ...
-  its landing dark" (PROBE-trace-adult-normal-s1/s2.txt).** Walking off the climb's high shelf in the dark costs a life on Normal, three times,
-  then a rescue. On the real row W becomes the fern climb (§5), but this brick is still in the pool for 'Pc1>' (n5 laid it 3/12).
-- Not traced to a spot: kid's ocelot hits (81 N, 80 E) and the child's 192 on Normal. One heart per catch; they show 3-2 is hard for the
-  younger bots on Normal, which Easy is for (level.md rule 4), but the child's 29 lives on Normal want a look by the lead.
+Every miss traced (carry/castbots-3-2-rows.jsonl.txt + carry/slots-3-2.jsonl.txt map x to slot; two runs or more per cause):
+- **A. The dark shelves' far wall (n8 'Pf1<', w3-shelves-dark):** kid N seed 2 x 12,513 'the way on is 240 px up'; kid N 4 x 12,266, kid N 5
+  x 12,488, kid N 8 x 12,359, middle N 5 x 12,488: 'in a dip 240 px deep, the way on is 250-255 px up'. A missed shelf leaves him on the cave
+  floor at its far end under the exit bank; the way up (shelf a) is about 900 px behind him, in the dark (turnBacks 0). The far bank is a sheer
+  wall in stills/3-2-s2-*-x12100: a child reads a dead end.
+- **B. No floor under the high climb's top (n9, W, w3-prowl-climb-high-dark-fern-3-2; the shared w3ProwlClimbHigh(Dark) under it):** traced on
+  the BUILT stage (carry/under-s4-easy.txt, seed 4 Easy): floor y 628 to x 13,472; vine at 13,446; top shelf y 448 x 13,472-13,710; branch y 394
+  x 13,710-13,927 (54 px UP); exit bank y 574 from 13,927; **nothing under 13,472-13,927 (455 px).** Walking right off the top shelf drops him
+  into it: adult Easy seed 4 'no jump, ground 13720,448 -> PUT BACK' x3 then rescued; seed 5 at 14,028 x3 (carry/trace-adult-easy-s4/s5.txt);
+  adult Normal 4 and 5 lose 3 lives each ('dark: went over the rim at x 13786, y 448 ... landing dark'); the same at 13,736 / 14,114 on the probe
+  (seeds 1, 2).
+- The kid's ocelot hits (81 N, 79 E) and the child's 163 / 23 lives on Normal pass the stage; Normal is not softened for the child (level.md
+  rule 4), but the lead should see the count.
 
-## 4. The look (stills: seed 2, Normal (no saved setting: 'difficulty key null'), PROBE tree, 390x844 and 844x390 at 2x)
-Pokey pinned with his feet ON the floor under each x (p.y = the platform's top, grounded, by the shooter's pin; scripts/shoot32.mjs.txt).
-The build printed: seed 2, flow right, 8 ocelots at x 9531, 13514, 15648, 17002, 18092, 22085, 24038, 26566.
-See "Polish check" below.
-
-## 5. What 3-2 still needs to list (ranked; R-ids where the roadmap has one; NEW = needs a number from the lead)
-
-1. **The W hide (and the teach lines and story rows) are BUILT on origin/t-kit-w3b and not on this line.** c70685f18 (the fern climb,
-   W3_STILL32 'w3-hide-fern', climbFern32, w3Fern32.test), 2baea3ed2 + 2e3b9d4e5 (3-2's three TEACH lines, w3Teach32.test, w3Noise's pin to
-   'w3-32'), f3ab61d16 (3-2's story rows, story32.test). Without the fern, 3-2 does not load (§3). **S (about 1 h: carried in scratch already,
-   tsc 0, libstage x4: hide 0/8, quiet line 8/8; story32 2/0, w3Fern32 2/0, w3Noise 14/0; w3Teach32 1/1, see 2 and 6). 3-2's pool only.**
-2. **NEW: '3-2.teach.still' is on no laid socket on 10/16 rolls once (1) is carried** (scratch run): n5 'Pc1>' now also rolls the kit's newer
-   climbs (w3-rise-climb*, w3-fall-climb*, w3LevelBricks.ts), and kitLib32's climb32 copies only W3_CLIMBS (w3.ts kitLib32). Every climb a
-   'c' node can roll must carry the line. **S, 3-2's pool.**
-3. **The quiet line, part 1: R-165.616** (growPlan gives the grown slot to S; the empty second den, 11.4-15.9 s, 12/12). Engine, 1 h, open.
-4. **NEW: the quiet line, part 2: the measure's route never takes a root** (route.ts:189-197; §2): 4.2-8.7 s on every root brick, every seed,
-   even without part 1. Needs the ruling 'is a creep a beat' first; then **S (a root edge in route.ts + a planted test) if yes, M (beats on
-   every root floor) if no. World-3-wide (every root stage).**
-5. **NEW: the dark shelves strand him at their far wall** (§3 A, 3 runs, seeds 2, 5, 8): a way up at the far end (a step or a root
-   to the bank) or the bot's turn-back, after a trace that settles which. **S-M, World-3-wide (w3Shelves is the shared 'f' brick).** The
-   shelves also float as stone slabs in mid-air (stills x12100, both ways): **R-165.646** (art).
-6. **R-165.638: the top-up ocelot inside the glow teach window** (w3Teach32 'glow has 1 hurting thing between' 6/16 on the scratch carry).
-   Engine, open.
-7. **NEW: the dark walk-off on w3-prowl-climb-high-dark costs a life three times in a row** (§3 B, 2 seeds, 6 lives): the walk-off off its high
-   shelf lands where the dark judge did not light (the bot's 'unlit' line names the rim). **S-M; World-3-wide (W3_CLIMBS).**
-8. **Easy lays Normal's 8 ocelots** (libstage 12/12 both settings: 8 and 8). 3-2.md asks C 'Easy one' and S 'Easy 1: normalOnly on two'; the
-   root bricks' watchers are `easy: 'soften'` (w3.ts watcherAt via ocelotAt). Related: **R-165.640** (Easy's count cut). **S, the root bricks.**
-9. **NEW: 'Pg1>' (beat 2, the design's lit 'moss floor, rests') lays a DARK ocelot floor with no ocelot on 10/12 rolls** (prowl-pair-dark 8,
-   prowl-floor-dark 2): the stage goes dark before its first '#dark' beat, and the player walks an animal's floor with no animal. A plain lit
-   World 3 ground brick for an unasked 'g' (no socket for an animal, no dark), and the dark twins kept to nodes that ask '#dark'. **S, World-3-wide.**
-10. **The root's look** (stills x1960, x9500, x18050, both ways): World 1's twisted vine rope, bright yellow-green in a lit ring, no ends in the
-    rock (3-2.md's art line: the W7 anchors set in rock, darkened in the grotto light). In the all-dark X root (x9500) it is a faint line under
-    the HUD's own vine border: easy to miss on a phone. **S (tint + the inventory's game/w7/vine-anchors at both ends), World-3-wide.**
+## 4. What 3-2 still needs to list (ranked; R-id where the roadmap has one, NEW = needs one; ENGINE = not for t-build-32)
+1. **ENGINE, NEW: the quiet line's route takes no root** (§2 cause 2; route.ts:189-197). Every root brick, every seed, 4.2-8.7 s. FIRST the
+   lead's ruling 'is a creep a beat'; then S (a root edge in the inspector's route + a planted test; every root stage, World 3 and later) or
+   M (beats on every root floor: World-3-wide data).
+2. **3-2 data, NEW: '3-2.teach.still' unsaid on 10/16 rolls** (w3Teach32): n5 'Pc1>' rolls the kit's newer climbs (w3-rise-climb*,
+   w3-fall-climb*: w3LevelBricks.ts), and kitLib32's climb32 copies only W3_CLIMBS. S (every climb a 'c' node can roll carries the line).
+3. **ENGINE, R-165.616: growPlan's empty second den** (§2 cause 1). Engine, 1 h; D170 lock + castBots on every shipped stage it moves.
+4. **World 3 brick, NEW: no floor under w3-prowl-climb-high(-dark)'s top** (§3 B): 455 px open under the shelf and branch, a walk-off pit in the
+   dark: 6 lives on Normal over 2 seeds, 4 rescues. S (a floor under the top, or the branch level with the shelf). World-3-wide (W3_CLIMBS).
+5. **World 3 brick, NEW: the dark shelves strand him at the far wall** (§3 A, 5 runs on 4 seeds). S-M: a way up at the far end (a step, a root
+   to the bank) after a trace that settles bot or brick. World-3-wide (w3Shelves is the shared 'f'). The slabs also float in mid-air (stills
+   x12100 both ways): **R-165.646** (art).
+6. **ENGINE, R-165.638: the top-up ocelot inside the glow teach window** (w3Teach32 6/16; topUpFoes pipeline.ts:4279 takes main pieces, sees
+   no teach window).
+7. **3-2 data + ENGINE R-165.640: Easy lays Normal's 8 ocelots** (12/12 both settings). 3-2.md asks C one and S one on Easy; the root bricks'
+   watchers are `easy: 'soften'` (w3.ts watcherAt). S for the data; R-165.640 for the Easy cut that re-stands asked animals.
+8. **World 3 data, NEW: 'Pg1>' (beat 2, the design's lit 'moss floor, rests') lays a DARK, EMPTY ocelot floor on 10/12 rolls**
+   (prowl-pair-dark 8, prowl-floor-dark 2): dark before the first '#dark' beat, and an animal's floor with no animal. A plain lit World 3 'g'
+   brick for unasked nodes; the dark twins kept to nodes that ask '#dark'. S, World-3-wide.
+9. **Art, World-3-wide: the root's look** (stills x1960, x9500, x18050): World 1's twisted vine rope, bright yellow-green when lit, no ends in the
+   rock (3-2.md: game/w7/vine-anchors, darkened). In the all-dark X root it is a faint line under the HUD's own vine border. S.
 
 ## Found, not mine
-- darkBots 1/39 and sporeBots 0/7 are RED on the kit base 498acd501 itself (tests/BASE-*): darkBots readies 3-1 as a draft after 3-1 was listed.
-- Before the redirect, on the placeholder row ('3-2': kit 'w3', no graph): the old SPINE fills each node by the clock (pipeline.ts:2895
-  `secs < want`), and its two rest nodes (n4, n6) have only w3-ledge to fill with (the pool's only 'rest' phase), so 4-5 plain ledges in a row
-  on 40/40 seeds. Moot for 3-2 (its row now has a graph by count), but every World 3 level stage still on the plain 'w3' kit (3-3, 3-6..3-9) would
-  roll the same until it gets its own graph.
-- The 3-1 Dot line 'So dark. Follow the fireflies.' (dotTips.ts:210, ZONE_LINE.dark) is said on 3-2 at its first dark zone (every still): 3-2's
-  own lines (item 1) do not replace it; R-165.645 lists two retired 3-2 lines still in dotTips.ts.
+- darkBots 1/39, sporeBots 0/7, w3Tower 11/2 and libstage.test 3/1 are RED on the kit base 498acd501 itself (tests/BASE-*): all about 3-1
+  after its listing.
+- The redirect named the PARKED branch: 3-2's work went on for six more boxes on origin/t-kit-w3b (f3ab61d16, with its own READY-32.md,
+  reference/qa-reports/KIT-W3b/READY-32.md, and the lead's 11-30 W ruling). Found by grepping a Dot line on a still; carried by the new lead's YES.
+- Before the redirect, on the placeholder row (kit 'w3', no graph): the old SPINE fills each node by the clock (pipeline.ts:2895
+  `secs < want`) and its two rest nodes have only w3-ledge, so 4-5 plain ledges in a row on 40/40 seeds. Moot for 3-2 (it has a graph by
+  count now), but 3-3 and 3-6..3-9 on the plain 'w3' kit would roll the same until each gets its own graph.
 
-## Polish check (seed 2, Normal, PROBE tree; judged as Matt on a phone)
-- **land/port x850 (the start):** the arrival is dark; upright, the top two-thirds is empty black rock and Dot is half off the left edge. Nothing
-  says what this stage is about. ROUGH.
-- **land/port x1960 (the teach root):** the root reads as a rope you could grab, lit, over a safe floor. Dot says the 3-1 dark line here, not
-  "Jump up, grab a root" (item 1 fixes the words). The root has no ends in the rock (item 10). PASS on shape, ROUGH on words and ends.
-- **land/port x3700 (n3, the dark ocelot floor, no ocelot):** dark already, before the design's first dark beat; glowworms on threads; reads fine
-  as a cave but it is an empty animal floor (item 9). ROUGH.
-- **land/port x9500 (X, the first ocelot under its root):** sideways the root is a faint line just under the HUD's vine border and the ocelot is at
-  the far left edge; upright the ocelot is off screen and the root barely visible. A first-timer cannot read "creep over its head" from here.
-  ROUGH (item 10; rule 8 wants the stills at every beat measured by the build).
-- **land/port x12100 (the dark shelves):** the shelves are clear and the petal draws the eye up; but they are stone slabs floating in mid-air
-  (R-165.646) and the far bank is a sheer wall a child cannot climb (item 5). ROUGH.
-- **land/port x18050 (C, the lit root):** the glow ring, the glowworm on the root and the ocelot below read well together, both ways: the best
-  frame of the stage. The rope look (item 10) still says World 1. PASS on reading, ROUGH on the root's art.
-- **land/port x23000 (S, the den):** the long root and the glow read; with no ocelot in the frame at this spot the den does not feel like a den.
-- **land/port x27500 (the grown second den):** the same root, floor and glowworm as x23000 with nothing on it: it looks copy-pasted and is
-  11.4 s of nothing (item 3). ROUGH.
-- Dot's box stays up in every still because the shooter pins him and never taps it; not a game fault.
+## Polish check (seed 2, Normal: the page built seed 2 with no saved setting; 390x844 and 844x390 at 2x; Pokey pinned feet ON the floor)
+PROBE tree (stills/): the beats the carry did not change. 2d846198e (carry/stills/): the start, the teach root and W.
+- **carry/stills land+port x760 (the start):** Dot says 3-2's own line, "Jump up, grab a root, and creep along!", a short box clear of the
+  path. The arrival is dark; upright, two-thirds of the screen is black rock above him. ROUGH (framing).
+- **carry/stills land+port x1960 / stills x1960 (the teach root):** reads as something to grab, lit, over a safe floor. No ends in the rock
+  (item 9). PASS on shape, ROUGH on art.
+- **stills x3700 (n3):** dark and empty before the design's first dark beat (item 8). ROUGH.
+- **stills x9500 (X, the first ocelot):** sideways the root is a faint line under the HUD border and the ocelot sits at the far left edge;
+  upright the ocelot is off screen. A first-timer cannot read "creep over its head" from here. ROUGH (items 9; level.md rule 8).
+- **stills x12100 (the dark shelves):** clear shelves and a petal that leads the eye up; floating stone (R-165.646) and a sheer far wall
+  (item 5). ROUGH.
+- **carry/stills x13380, x13560 (W, the fern):** the grotto fern is painted, full and taller than Pokey: it reads as a hiding place, both ways.
+  NOT judged: the shooter pins him without holding still, so the hearts he loses there prove nothing about cover. PASS on art.
+- **stills x18050 (C, the lit root):** the glow ring, the glowworm on the root and the ocelot below read together, both ways: the best frame.
+  The rope look still says World 1 (item 9).
+- **stills x23000, x27500 (S and its copy):** the same root, floor and glowworm twice, the copy with nothing on it: copy-pasted and 11.4 s of
+  nothing (item 3). ROUGH.
+- Dot's box stays up in the PROBE stills because the shooter never taps it; not a game fault.
 
 ## Learned
-- A redirect brief can still name the wrong branch: the row named (t-kit-w3b-row32) was the PARKED copy; the work went on for six more boxes on
-  t-kit-w3b. Before re-applying a branch, `git branch -r --contains` its newest commit's subject words and read the newest READY/REPORT file on
-  every branch that carries the row; I found it 25 minutes in, by grepping the Dot line on a still.
-- A tool that refuses an unlisted draft may be the GAME refusing it: castBots' error came from the game's own build (pipeline.ts:5250). Name
-  that as 'the stage does not load', not as a tool limit.
-- A quiet line measured on the inspector's route is only as true as the route: on a stage built round a move the route cannot make (a root over
-  its own floor), the measure says 'nothing to do' where the design's whole action is. Check the route takes each new move before trusting the
-  line on a new kind of stage.
+- **Find the newest work on a row before re-applying it.** The named branch was the parked copy; `git branch -r --contains` on the row's
+  commit subjects, and the newest READY/REPORT file of every branch carrying the row, would have found t-kit-w3b in a minute. I found it 25
+  minutes in by a Dot line on a still.
+- **A tool's refusal on a draft can be the game's.** castBots' error was the game's own build (pipeline.ts:5250): name it 'the stage does not
+  load', never 'a tool limit'.
+- **A measure is only as true as its route.** On a stage built round a move the route cannot make (a root over its own floor) the quiet line
+  reads 'nothing to do' where the design's whole action is. Before trusting a measure on a new move, check the route takes the move.
+- **Two branches meeting move the pool under a test:** the carried w3Teach32 was green-ish on t-kit-w3b and lost a line on 10/16 here because the
+  base's NEW climbs fill the same node. After a carry, re-run every pool-reading test of the stage, not only the carried ones.
+- Proposed rule for level.md (for the lead): 'A brick whose route a bot or player walks off in the dark has ground under every walk-off, or the
+  walk-off is the brick's declared drop' (cause B).
 
-## Lessons applied (LESSONS.md)
-D125/D171 (bots first: castBots ran at the start of step 2, and its refusal is the first finding), D163/D167 (facts from the branches and files,
-each checked with git, not from the brief), D173 (stills from a fresh dev server on a frozen worktree), D115 (no edits while it shot), law 22
-(no test loosened: w3Noise's red named, not changed).
+## Lessons applied
+D125/D171 (bots at the start of the step; their refusal is the first finding), D163/D167 (facts from branches and files, each checked with
+git), D173 (stills from a fresh dev server on a frozen worktree), D115 (nothing edited in a tree while it was read), D143 (20 minutes, then the
+reversible recommendation; the new lead's YES came first), law 22 (no test loosened: w3Noise's red named and left until its real fix arrived).
