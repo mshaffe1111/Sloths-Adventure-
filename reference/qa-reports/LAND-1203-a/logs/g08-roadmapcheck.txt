@@ -1,0 +1,4 @@
+# cmd: echo "shallow: $(git rev-parse --is-shallow-repository); unshallow: $(tail -1 /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/unshallow.txt)"; node tools/roadmapcheck.mjs
+# tree: 3a3e42623a89 (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
+# start: 2:41:29 PM ET Thu 12-03
+shallow: false; unshallow: EXIT 0

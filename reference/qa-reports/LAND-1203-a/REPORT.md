@@ -48,7 +48,7 @@ Expected counts, each from its base file (LAND-1202-a's logs on origin/t-batch-1
 | deploy build (g03) | EXIT 0 | EXIT 0 (6 s) |
 | drawcheck ALONE (x) | PASS 44/44 (LAND-1202-a/logs/x-drawcheck-alone.txt); the batch draws nothing new on the canvas | **PASS, 44 of 44 lines (22 scenarios x upright and sideways), 0 breaches, EXIT 0 (923 s)**; pgrep 0 at start; 1-4 note shrunkOver2_5x 4.00 upright, 9.13 sideways (base 4.00 / 9.00; fails over 32) |
 | buildcheck ALONE, batch (y1) then base 1451a3bfa (y2) | PASS each (LAND-1202-a y1-y4: batch normal p95 117 / 92, base 122 / 127 ms) | y1 batch **FAIL** normal p50 53 / p95 161 / max 163 ms, easy 55 / 91 / 108, EXIT 1: **NOT ALONE** (my git commit+push ran beside it; load 2.44 at start): not a result. y2 base PASS normal 66 / 124 / 141, easy 42 / 56 / 59, EXIT 0 (load 1.72). Two clean pairs y3-y6 queued (ypair.sh) |
-| artcheck (g02: PASS, EXIT 0), chunkcheck, knowncheck, generality (74 files, 26 literals), coverage (18 stages, 31 pieces, 5 gaps) | PASS each (g02-g07) | queued |
+| artcheck, chunkcheck, knowncheck, generality (74 files, 26 literals), coverage (18 stages, 31 pieces, 5 gaps) | PASS each (g02-g07) | **PASS each, EXIT 0**: artcheck PASS; chunkcheck PASS; knowncheck PASS; generality 74 engine files, 26 literals, 26 known; coverage 18 built stages, 31 pieces, 5 known gaps (270 s) |
 | roadmapcheck (g08) | **PASS** now (the base's 38 false lines are what item 1 fixes; g08c on c8a6ee28d) | queued |
 | timecheck (g09) | PASS (stamp count grows by the batch's own commits) | queued |
 | clipcheck (g10) | PASS, 83 known (g10; ENG-HUD31-a's own clipcheck on the fix: PASS 83 known) | queued |
