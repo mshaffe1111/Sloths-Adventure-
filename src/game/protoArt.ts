@@ -23,6 +23,7 @@ import type { Collectible, Platform } from './types.ts';
 import { sheetEpoch, trackAtlas } from './atlasLoader.ts';
 import { PROTO_FRAMES, type ProtoFrame } from './protoAtlasData.ts';
 import { KIT_FRAMES } from './kitAtlasData.ts';
+import { loadInventory } from './art/inventory.ts';
 import { assignRockLooks, isPaintedRock, KIT_BOULDER, rockFramesOf, rockSheet, ROCK_SEAT, type RockLook } from './rockLooks.ts';
 import { PROTO2_FRAMES } from './proto2AtlasData.ts';
 import { PROTO3_FRAMES } from './proto3AtlasData.ts';
@@ -599,8 +600,25 @@ export function warmKit(w: number) {
 }
 export function protoArtReady() {
   load(1);
-  if (kitWorld !== 1) load(kitWorld);
-  return ready.has(1) && (kitWorld === 1 || ready.has(kitWorld));
+  loadFoot(1);
+  if (kitWorld !== 1) { load(kitWorld); loadFoot(kitWorld); }
+  return ready.has(1) && footDone.has(1) && (kitWorld === 1 || (ready.has(kitWorld) && footDone.has(kitWorld)));
+}
+
+/** a perch frame's footing in its own pixels, as the inventory has it (R-165.104): the walk line's y and the walk span's x ends */
+interface PerchFoot { y: number; x0: number; x1: number }
+/** each sheet's perch footing (sheet 1 is World 1's props-atlas, else the kit), read from its world's inventory once (R-165.687) */
+const perchFeet = new Map<number, PerchFoot>();
+const footTried = new Set<number>(), footDone = new Set<number>();
+function loadFoot(w: number) {
+  if (footTried.has(w)) return;
+  footTried.add(w);
+  const file = w === 1 ? 'src/assets/proto/props-atlas.webp' : `src/assets/kits/w${w}.webp`;
+  // (a sheet with no perch row, or an inventory that fails to load: no perch is drawn, never one placed by a guess)
+  loadInventory(w).then((inv) => {
+    const r = inv.rows.find((q) => q.file === file && /^perch(\s|$)/.test(q.frame ?? ''));
+    if (r && r.walk_y !== null && r.walk_x0 !== null && r.walk_x1 !== null && r.walk_x1 > r.walk_x0) perchFeet.set(w, { y: r.walk_y, x0: r.walk_x0, x1: r.walk_x1 });
+  }, () => undefined).finally(() => footDone.add(w));
 }
 
 type Name = keyof typeof PROTO_FRAMES;
@@ -978,14 +996,21 @@ export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state:
   return true;
 }
 
-/** the perch branch at the top of a climb trunk, growing out to the right */
-export function drawPerchArt(ctx: CanvasRenderingContext2D, trunkX: number, perchY: number, perchRight: number): boolean {
+/** how far the frame's walk span runs past each end of the box, so its painted rim tucks under nothing (world units) */
+const PERCH_TUCK = 4;
+/**
+ * The perch at the top of a climb trunk: its frame placed by its own footing in the inventory (R-165.687), its walk line on the piece's
+ * top (perchY) and its walk span over the piece's box (perchLeft to perchRight, PERCH_TUCK past each end), so he stands on the painted
+ * top, never on air beside it or inside the stump. (The climb's x, trunkX, no longer places it: the box does.)
+ */
+export function drawPerchArt(ctx: CanvasRenderingContext2D, _trunkX: number, perchY: number, perchRight: number, perchLeft: number): boolean {
   if (!protoArtReady()) return false;
-  const f = frameOf('perch').f;
-  const w = Math.max(120, perchRight - trunkX + 70);
-  const h = (w * f.h) / f.w;
-  // the art's trunk stub is its left third: centre that on the trunk
-  blit(ctx, 'perch', trunkX - w * 0.2, perchY - h * 0.42, w, h);
+  const own = kitWorld !== 1 && !!KIT_FRAMES[kitWorld]?.perch && ready.has(kitWorld);
+  const foot = perchFeet.get(own ? kitWorld : 1);
+  if (!foot) return false;
+  const { img, f } = frameOf('perch');
+  const k = (perchRight - perchLeft + 2 * PERCH_TUCK) / (foot.x1 - foot.x0);
+  ctx.drawImage(img, f.x, f.y, f.w, f.h, perchLeft - PERCH_TUCK - foot.x0 * k, perchY - foot.y * k, f.w * k, f.h * k);
   return true;
 }
 
@@ -2300,7 +2325,7 @@ export function drawProtoScene(
     const trunk = tops.find((v) => v.x >= p.x && v.x <= p.x + p.width && Math.abs(v.topY + 2 - p.y) < 4);
     // (a creaky limb at a trunk's top keeps its own notched look: drawn as a perch it read as a sound branch, gen2/creak.ts)
     if (trunk && p.width <= 220 && p.type !== 'fragile') {
-      drawPerchArt(ctx, trunk.x, p.y, p.x + p.width);
+      drawPerchArt(ctx, trunk.x, p.y, p.x + p.width, p.x);
       continue;
     }
     // (World 7's crumbling tiles: Matt's painted crumble frames, crumbleArt.ts; their falling pieces are zoneArt's drawCrumbleTiles)
