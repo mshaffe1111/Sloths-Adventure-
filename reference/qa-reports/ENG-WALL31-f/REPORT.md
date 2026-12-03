@@ -68,11 +68,26 @@ cases all pass on the fix (the GREEN run above).
 
 __31__
 
+## (e) THE LEAD'S PLANT: a list whose ONLY bad roll is a refused one must still FAIL (scratch worktree, never pushed)
+
+The plant (logs/plant-only-refused-2-2-scratch.diff.txt): listRules.ts listJudge throws a real TowerRefusal when it judges 2-2's 5th
+listed seed; nothing else changed. 2-2's list is otherwise clean (its --check PASSES on base and fix, (c)).
+
+| run | result | log |
+|---|---|---|
+| `seedlist.ts 2-2 --check` on scratch a8077b21f (815ea5453 + the plant) | `seedlist 2-2: refused 1 of 100 listed: unmendable miss: tower: a run end in the wrong-OPEN band x 1`, the roll named on each setting (`2-2 seed 5 normal: ...`, `2-2 seed 5 easy: ...`), then `seedlist 2-2: FAIL` with the two `refused:` breach lines (whole message), **EXIT 1**. listed 100 = kept 99 + refused 1 | logs/plant-only-refused-2-2-check-a8077b21f.txt |
+| what the plant also showed | the verdicts line said `refuse 0 of 100 listed seeds` though it judged the 99 kept: a counter that did not count what it says. Fixed in d4497a5dd: `of ${kept.length}` plus `(the N refused above not judged again)` when any is refused; with none refused the line is byte-for-byte the old one | (inline) |
+| the same plant on d4497a5dd (scratch 35c532b3c) | __PLANT2__ | logs/plant-only-refused-2-2-check-35c532b3c.txt |
+| `seedlist.ts 2-2 --check` on d4497a5dd (no plant) | __22FINAL__ | logs/seedlist-2-2-check-fix-d4497a5dd.txt |
+| seedlist.test.ts alone on d4497a5dd | __GREENFINAL__ | logs/seedlist-test-GREEN-d4497a5dd.txt |
+
 ## THE LOCK
 
-Not run this box, and not owed by this change: it touches tools/ only (listRules.ts, seedlist.ts, seedlist.test.ts); lockall builds
-stages through src/game, which this branch does not change since caeddf4da (`git diff caeddf4da 815ea5453 --stat -- src/` is empty).
-e's lock 102/102 on d581d2576 stands for this line.
+`npx tsx tools/engine/lockall.ts --layouts 16 --out logs/lock-fix-815ea5453.json --check <ENG-WALL31-a's
+reference/qa-reports/ENG-WALL31-a/logs/lock-base-1451a3bfa.json>` on frozen wt-fixh 815ea5453 (`git diff 1451a3bfa HEAD --
+tools/engine/lockall.ts`: 0 lines). This line changes tools/ only; src/ differs from e's d581d2576 by one test file
+(towerBandEnds.test.ts, the 0-edge toy) that lockall never imports, and d4497a5dd changes only seedlist.ts's verdicts line, which
+lockall never imports. Result: __LOCK__
 
 ## Polish check
 
