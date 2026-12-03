@@ -1,0 +1,8 @@
+L11 normal end 719: run id 55 moss_stone x 719-895 h 90 of 206 pieces; past the end: id 152 branch x 463-691 top 8311 h 24
+L49 normal end 770: run id 52 moss_stone x 615-770 h 90 of 191 pieces; past the end: id 142 branch x 793-973 top 7769 h 24
+L96 normal end 624: run id 164 branch x 624-745 h 24 of 200 pieces; past the end: id 49 moss_stone x 446-591 top 7387 h 90
+L55 easy end 541: run id 157 branch x 541-721 h 24 of 187 pieces; past the end: id 63 moss_stone x 290-507 top 10481 h 90
+L61 easy end 703: run id 140 branch x 475-703 h 24 of 177 pieces; past the end: id 47 moss_stone x 736-940 top 8124 h 90
+L63 easy end 680: run id 148 branch x 500-680 h 24 of 184 pieces; past the end: id 57 moss_stone x 712-922 top 9340 h 90
+L84 easy end 530: run id 144 branch x 530-710 h 24 of 183 pieces; past the end: id 54 moss_stone x 232-498 top 9242 h 90
+EXIT 0

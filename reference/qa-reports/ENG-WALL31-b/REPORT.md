@@ -76,6 +76,10 @@ Why B, by counts and engine facts (not opinion):
   each); 1-4 **0 of 200**; 2-6 **0 of 200** (a's fix scans, logs/bandscan-1-4/2-6-FIX-ba060c5c5.txt, and this box's base-built scans):
   B moves no shipped tower roll. Trims needed to clear the band (to 36 px for a wall, 33 px for a step-on): layout 55 2 px, 61 3,
   63 4, 84 4, 96 3, 11 5, 49 10, each on a 121-228 px run.
+- **Whose wood (logs/whose-3-1-MERGE-3c3e152.txt, probe/whose.mts): all 7 are ONE shape**: a section's 90 px moss_stone block (id < 70)
+  and a lay's 24 px catch bough (branch, ids 140-164). In 5 the bough is the run whose end is in the band (L55/61/63/84 Easy, L96
+  Normal); in 2 the bough is the step-on wood past a block's end (L11, L49 Normal). So B never touches a section piece: it is a mend of
+  the lay's own catch boughs, the shape mendBedEnds already uses (trim or slide, re-judge, refuse by name), here `mendBandEnds`.
 - **B's refusals: NOT YET COUNTED** (needs the step 3 code). A trim moves the end's drop point by 2-10 px, so each of the 7 re-judges
   its landing; a refusal is named by cause and the 12-04 kit rebuild picks another roll. I will report moved and refused by cause on
   3-1 x both and 1-4, 2-6 x 200 before landing; if refusals exceed the 7 moved rolls' share I bring it back to the lead.
