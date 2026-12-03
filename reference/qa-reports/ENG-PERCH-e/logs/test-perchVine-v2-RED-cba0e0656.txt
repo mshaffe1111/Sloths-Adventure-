@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: under a perch body that meets its climb in front, the climb's vine never shows at partial strength (R-165.687, W1's ghost vine)
+not ok 1 - under a perch body that meets its climb in front, the climb's vine never shows at partial strength (R-165.687, W1's ghost vine)
+  ---
+  duration_ms: 90.551112
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/perchVine.test.ts:46:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    8 front perch bodies miss the rule (a ghost vine, no short soft edge, or the trunk picture's outline):
+    EDGE W1 box 1165-1280: the body ends over the trunk in a hard cut at frame row 367 (0 soft rows; a short soft edge into the trunk wanted)
+    EDGE W1 box 195-415: the body ends over the trunk in a hard cut at frame row 367 (0 soft rows; a short soft edge into the trunk wanted)
+    EDGE W8 box 1165-1280: the body ends over the trunk in a hard cut at frame row 344 (0 soft rows; a short soft edge into the trunk wanted)
+    EDGE W8 box 195-415: the body ends over the trunk in a hard cut at frame row 344 (0 soft rows; a short soft edge into the trunk wanted)
+    OUTLINE W1 box 1165-1280: on 152 rows above its edge the body over the trunk differs across the trunk's width (from frame row 193): it follows the trunk picture's outline
+    OUTLINE W1 box 195-415: on 152 rows above its edge the body over the trunk differs across the trunk's width (from frame row 193): it follows the trunk picture's outline
+    OUTLINE W8 box 1165-1280: on 171 rows above its edge the body over the trunk differs across the trunk's width (from frame row 147): it follows the trunk picture's outline
+    OUTLINE W8 box 195-415: on 171 rows above its edge the body over the trunk differs across the trunk's width (from frame row 147): it follows the trunk picture's outline
+    + actual - expected
+    
+    + [
+    +   'EDGE W1 box 1165-1280: the body ends over the trunk in a hard cut at frame row 367 (0 soft rows; a short soft edge into the trunk wanted)',
+    +   'EDGE W1 box 195-415: the body ends over the trunk in a hard cut at frame row 367 (0 soft rows; a short soft edge into the trunk wanted)',
+    +   'EDGE W8 box 1165-1280: the body ends over the trunk in a hard cut at frame row 344 (0 soft rows; a short soft edge into the trunk wanted)',
+    +   'EDGE W8 box 195-415: the body ends over the trunk in a hard cut at frame row 344 (0 soft rows; a short soft edge into the trunk wanted)',
+    +   "OUTLINE W1 box 1165-1280: on 152 rows above its edge the body over the trunk differs across the trunk's width (from frame row 193): it follows the trunk picture's outline",
+    +   "OUTLINE W1 box 195-415: on 152 rows above its edge the body over the trunk differs across the trunk's width (from frame row 193): it follows the trunk picture's outline",
+    +   "OUTLINE W8 box 1165-1280: on 171 rows above its edge the body over the trunk differs across the trunk's width (from frame row 147): it follows the trunk picture's outline",
+    +   "OUTLINE W8 box 195-415: on 171 rows above its edge the body over the trunk differs across the trunk's width (from frame row 147): it follows the trunk picture's outline"
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'EDGE W1 box 1165-1280: the body ends over the trunk in a hard cut at frame row 367 (0 soft rows; a short soft edge into the trunk wanted)'
+    1: 'EDGE W1 box 195-415: the body ends over the trunk in a hard cut at frame row 367 (0 soft rows; a short soft edge into the trunk wanted)'
+    2: 'EDGE W8 box 1165-1280: the body ends over the trunk in a hard cut at frame row 344 (0 soft rows; a short soft edge into the trunk wanted)'
+    3: 'EDGE W8 box 195-415: the body ends over the trunk in a hard cut at frame row 344 (0 soft rows; a short soft edge into the trunk wanted)'
+    4: "OUTLINE W1 box 1165-1280: on 152 rows above its edge the body over the trunk differs across the trunk's width (from frame row 193): it follows the trunk picture's outline"
+    5: "OUTLINE W1 box 195-415: on 152 rows above its edge the body over the trunk differs across the trunk's width (from frame row 193): it follows the trunk picture's outline"
+    6: "OUTLINE W8 box 1165-1280: on 171 rows above its edge the body over the trunk differs across the trunk's width (from frame row 147): it follows the trunk picture's outline"
+    7: "OUTLINE W8 box 195-415: on 171 rows above its edge the body over the trunk differs across the trunk's width (from frame row 147): it follows the trunk picture's outline"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/perchVine.test.ts:217:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 264.424871
+EXIT 1

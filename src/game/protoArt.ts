@@ -987,6 +987,10 @@ const PERCH_FADE_FROM = 0.4;
 /** body rule (c): how far under the walk line the climb trunk starts to pass in front of the body, and over how much it comes in soft
  *  (world units): the stump's top, where he stands, stays over the trunk's top */
 const PERCH_TRUNK_IN = 6, PERCH_TRUNK_SOFT = 14;
+/** a FRONT body over its climb trunk (the lead's ruling 12-03 on ENG-PERCH-e's pair): whole across the trunk's drawn width, its painted
+ *  bottom eased out into the trunk over this many world units (a short soft edge, not a hard cut on the post), in PERCH_FRONT_STEPS steps
+ *  of the frame's own alpha raised (15: 255 / 15 = 17 exactly, so the steps sum to whole with no 8-bit shortfall) */
+const PERCH_FRONT_EDGE = 8, PERCH_FRONT_STEPS = 15;
 /** each perch body, baked once (the frame at its painted size, the climb trunk cut out of it, its lower part faded): kept by world, scale,
  *  the trunk's place in it and where it ends; cleared as each stage starts (setClimbFeet), baked again if the phone takes it back */
 const perchBakes = new Map<string, HTMLCanvasElement>();
@@ -1063,9 +1067,11 @@ function perchBody(img: HTMLImageElement, f: ProtoFrame, k: number, wy: number, 
       c2.restore();
     }
     // its lower part faded out to nothing by `stop` (solid to PERCH_FADE_FROM of the body under the walk line), only where it would end in
-    // open air: a FRONT body stays whole over the climb trunk's own picture (by its alpha, on the climb's own pieces, under the walk line),
-    // so the trunk and the vine painted on it are hidden under the stump and come out whole below it, never a half-see-through ghost
-    // through the fade (W1's ghost vine, the lead 12-03); beside the trunk it fades into the air as before
+    // open air: a FRONT body stays whole across the climb trunk's drawn width under the walk line (its box, not its picture: the picture's
+    // vine loops past its bark cut a loop-shaped solid patch into the faded margin, the purple smudge on 1-4), so the trunk and the vine
+    // painted on it are hidden under the stump, never a half-see-through ghost through the fade (W1's ghost vine, the lead 12-03); its
+    // painted bottom there eases out into the trunk over PERCH_FRONT_EDGE (the frame's own alpha raised by up to that, a step at a time:
+    // the edge follows the stump's real bottom); beside the trunk it fades into the air as before
     const g = c2.createLinearGradient(0, 0, 0, f.h);
     const from = wy + PERCH_FADE_FROM * (stop - wy);
     g.addColorStop(0, 'rgba(0,0,0,1)');
@@ -1082,9 +1088,15 @@ function perchBody(img: HTMLImageElement, f: ProtoFrame, k: number, wy: number, 
       m2.fillRect(0, 0, f.w, f.h);
       m2.save();
       m2.beginPath();
-      m2.rect(0, wy, f.w, f.h - wy);
+      m2.rect(tx - tw / 2, wy, tw, f.h - wy);
       m2.clip();
-      for (let y = phase - (th - 6 / k); y < f.h; y += th - 6 / k) if (y + th > wy) m2.drawImage(t.img, t.f.x, t.f.y, t.f.w, t.f.h, tx - tw / 2, y, tw, th);
+      m2.globalCompositeOperation = 'destination-out';
+      m2.fillStyle = '#000';
+      m2.fillRect(tx - tw / 2, wy, tw, f.h - wy);
+      m2.globalCompositeOperation = 'lighter';
+      m2.globalAlpha = 1 / PERCH_FRONT_STEPS;
+      const r = PERCH_FRONT_EDGE / k;
+      for (let i = 1; i <= PERCH_FRONT_STEPS; i++) m2.drawImage(img, f.x, f.y, f.w, f.h, 0, -(r * i) / PERCH_FRONT_STEPS, f.w, f.h);
       m2.restore();
     }
     c2.globalCompositeOperation = 'destination-in';

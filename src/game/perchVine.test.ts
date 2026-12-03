@@ -5,9 +5,17 @@
 // wrapping on over the stump), or the body hides it outright. Read by BEHAVIOUR: each front bake is replayed on three columns of the climb
 // trunk (its centre and a quarter of its width either side), its body's alpha A per row (the frame drawn, the fade's gradient applied, any
 // cut) and the strength V of a vine picture laid over the body after the fade; the climb's trunk, drawn whole under the perch, carries its
-// vine at full strength, so the vine reads at A*V + (1 - A). A row under the walk line where that is between 0.02 and 0.98 is a ghost.
+// vine at full strength, so the vine reads at A*V + (1 - A) (weighted by the trunk picture's own alpha at the column). A row under the
+// walk line where that is between 0.02 and 0.98 is a ghost.
 // The vine laid over must sit on the climb's own pieces (counted up from its foot, `foot + 10 - th`, a step of `th - 6`), or it is a
-// second vine beside the first. RED on 5bf012428 (the fade, nothing over it), GREEN on the fix.
+// second vine beside the first. RED on 5bf012428 (the fade, nothing over it), GREEN on cba0e0656.
+// THE LEAD'S RULING after cba0e0656's pair (12-03): (a) the body's end over the climb trunk is a SHORT SOFT EDGE into the trunk, not a hard
+// flat cut (W5 5-8: a block pasted on a post): its alpha eases from whole to nothing over at most RAMP world px above where it ends, never
+// rising again on the way; a partial vine is allowed in that edge only, never above it. (b) The body over the trunk's drawn width does
+// not follow the trunk PICTURE's outline (cba0e0656 cut it by the picture's alpha: the trunk's vine loop, which sticks out past its bark,
+// cut a loop-shaped solid patch into the stump's faded margin and showed the frame's own purple-pink shade there): read on five columns
+// across the trunk's width with the trunk picture stubbed see-through in its outer fifths, the body's alpha is the same on all five above
+// the edge. Both RED on cba0e0656 (a hard cut; the outline followed), GREEN on the fix.
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -24,6 +32,8 @@ const meetsOf = (w: number): string | null => {
 };
 const WORLDS = [1, ...Object.keys(KIT_FRAMES).map(Number).filter((w) => w !== 1 && KIT_FRAMES[w]?.perch)];
 /** boxes as the stages lay them (perchBody.test.ts's two: a narrow one and W1 1-4 p30's) */
+/** the soft edge's longest allowed run (world px; the lead: 'the body's last few px', a narrow ramp, not the old long fade) */
+const RAMP = 10;
 const BOXES = [
   { x: 1165, w: 115, trunk: 1191, y: 2696 },
   { x: 195, w: 220, trunk: 335, y: 5891 },
@@ -65,6 +75,8 @@ test('under a perch body that meets its climb in front, the climb\'s vine never 
     return cv;
   };
   const ghosts: string[] = [];
+  const edges: string[] = [];
+  const outline: string[] = [];
   const off: string[] = [];
   let seen = 0;
   try {
@@ -92,7 +104,10 @@ test('under a perch body that meets its climb in front, the climb\'s vine never 
         const k = dw / fr.w;
         const H = fr.h;
         const tx = (b.trunk - dx) / k, twf = 84 / k, wy = (b.y - dy) / k;
-        const cols = [tx - 0.25 * twf, tx, tx + 0.25 * twf];
+        const cols = [tx - 0.45 * twf, tx - 0.25 * twf, tx, tx + 0.25 * twf, tx + 0.45 * twf];
+        const trunkF = w === 1 ? PROTO_FRAMES.trunk : (KIT_FRAMES[w].trunk ?? PROTO_FRAMES.trunk);
+        // (the trunk picture stubbed see-through in its outer fifths: its outline and any vine loop past its bark, as W1's has)
+        const pic = (u: number) => (u < 0.2 || u > 0.8 ? 0 : 1);
         // (a canvas's alpha on the columns, replayed from its ops: the bake, and any mask canvas drawn into it)
         const replay = (cv0: Cv, bake: boolean) => {
           const A = cols.map(() => new Float64Array(H).fill(0));
@@ -120,7 +135,11 @@ test('under a perch body that meets its climb in front, the climb\'s vine never 
             else if (o.op === 'clip') clip = pending;
             else if (o.op === 'save') stack.push([clip, ga, mode]);
             else if (o.op === 'restore') [clip, ga, mode] = stack.pop() ?? [null, 1, 'source-over'];
-            else if (o.op === 'fillRect' && fill) {
+            else if (o.op === 'fillRect' && !fill) {
+              const [x, y, rw, rh] = o.args as number[];
+              if (mode === 'destination-out') cover(x, y, rw, rh, (c, py) => void (A[c][py] *= 1 - ga));
+              else if (mode === 'source-over' || mode === 'lighter') cover(x, y, rw, rh, (c, py) => void (A[c][py] = Math.min(1, A[c][py] + (1 - A[c][py]) * ga)));
+            } else if (o.op === 'fillRect' && fill) {
               const [x, y, rw, rh] = o.args as number[];
               if (mode === 'destination-in') { faded = true; cover(x, y, rw, rh, (c, py) => void (A[c][py] *= at(fill!, py + 0.5))); }
               else if (mode === 'source-over') cover(x, y, rw, rh, (c, py) => void (A[c][py] += (1 - A[c][py]) * ga * at(fill!, py + 0.5)));
@@ -130,10 +149,12 @@ test('under a perch body that meets its climb in front, the climb\'s vine never 
               const sub = cvs.has(a[0] as unknown as Cv) ? (a[0] as unknown as Cv) : null;
               if (sub) assert.ok(a.length === 5 && x === 0 && y === 0 && rw === fr.w && rh === fr.h, `${tag}: a canvas drawn into the bake not at its own size (the replay reads it 1:1)`);
               const subA = sub && sub !== cv0 ? replay(sub, false).A : null;
-              const src = (c: number, py: number) => (subA ? subA[c][py] : 1);
+              const isTrunk = a.length === 9 && a[1] === trunkF.x && a[2] === trunkF.y && a[3] === trunkF.w && a[4] === trunkF.h;
+              const src = (c: number, py: number) => (subA ? subA[c][py] : isTrunk ? pic((cols[c] - x) / rw) : 1);
               if (!framed && mode === 'source-over') { framed = true; cover(x, y, rw, rh, (c, py) => void (A[c][py] = 1)); }
               else if (mode === 'destination-in') { faded = true; cover(x, y, rw, rh, (c, py) => void (A[c][py] *= src(c, py))); }
               else if (mode === 'destination-out') cover(x, y, rw, rh, (c, py) => void (A[c][py] *= 1 - ga * src(c, py)));
+              else if (mode === 'lighter') cover(x, y, rw, rh, (c, py) => void (A[c][py] = Math.min(1, A[c][py] + ga * src(c, py))));
               else if (!bake && mode === 'source-over') cover(x, y, rw, rh, (c, py) => void (A[c][py] += (1 - A[c][py]) * ga * src(c, py)));
               else if (bake && faded && (mode === 'source-atop' || mode === 'source-over')) {
                 cover(x, y, rw, rh, (c, py) => void (V[c][py] = Math.max(V[c][py], ga * src(c, py))));
@@ -149,14 +170,40 @@ test('under a perch body that meets its climb in front, the climb\'s vine never 
         const { A, V, faded } = replay(cv, true);
         if (!faded) ghosts.push(`${tag}: the body is not faded at all (rule c: it fades where it ends in open air)`);
         seen++;
+        // per column: where the body ends over the trunk (its last row with alpha over 0.02) and its soft edge (at most RAMP world px above)
+        const band = RAMP / k;
+        const ends = cols.map((_px, c) => { let e = -1; for (let py = Math.ceil(wy) + 1; py < H; py++) if (A[c][py] > 0.02) e = py; return e; });
         let worst = 0, rows = 0, at0 = -1;
         cols.forEach((_px, c) => {
           for (let py = Math.ceil(wy) + 1; py < H; py++) {
-            const s = A[c][py] * V[c][py] + (1 - A[c][py]);
+            if (py > ends[c] - band && py <= ends[c] + 1) continue;
+            // (the vine under the body is the trunk picture's, where that picture is there: its stubbed alpha at this column)
+            const s = A[c][py] * V[c][py] + (1 - A[c][py]) * pic(0.5 + (cols[c] - tx) / twf);
+            if (pic(0.5 + (cols[c] - tx) / twf) === 0) continue;
             if (s > 0.02 && s < 0.98) { rows++; const g = Math.min(s, 1 - s); if (g > worst) { worst = g; at0 = py; } }
           }
         });
-        if (rows) ghosts.push(`${tag}: ${rows} rows (over 3 columns) show the climb's vine at partial strength under the body (at worst ${worst.toFixed(2)} from whole or hidden, frame row ${at0} of ${H}; walk line ${wy.toFixed(0)})`);
+        if (rows) ghosts.push(`${tag}: ${rows} rows (over ${cols.length} columns) show the climb's vine at partial strength under the body above its soft edge (at worst ${worst.toFixed(2)} from whole or hidden, frame row ${at0} of ${H}; walk line ${wy.toFixed(0)})`);
+        // (a) the soft edge: at the trunk's centre the body eases out over at least 3 rows, never rising on the way, all within RAMP
+        const C = 2, e = ends[C];
+        let soft = 0, rise = 0, first = -1;
+        for (let py = Math.ceil(wy) + 1; py <= Math.min(H - 1, e + 1); py++) {
+          if (A[C][py] > 0.05 && A[C][py] < 0.95) { soft++; if (first < 0) first = py; }
+          if (py > Math.ceil(wy) + 1 && A[C][py] > A[C][py - 1] + 0.01 && py > e - band) rise++;
+        }
+        if (e >= 0 && soft < 3) edges.push(`${tag}: the body ends over the trunk in a hard cut at frame row ${e} (${soft} soft rows; a short soft edge into the trunk wanted)`);
+        if (first >= 0 && e - first > band + 1) edges.push(`${tag}: the body's edge over the trunk eases over ${e - first} frame rows, longer than ${RAMP} world px (${band.toFixed(1)}): the old long fade`);
+        if (rise) edges.push(`${tag}: the body's soft edge over the trunk rises again ${rise} times`);
+        // (b) no outline: above the edge, the body's alpha is the same across the trunk's drawn width (not cut by the trunk picture's shape)
+        // (only the columns inside the frame: a trunk near the box's end puts an outer column past the frame's edge)
+        const ins = cols.map((px, c) => c).filter((c) => cols[c] >= 0 && cols[c] < fr.w && ends[c] >= 0);
+        const top = Math.min(...ins.map((c) => ends[c])) - band;
+        let split = 0, at1 = -1;
+        for (let py = Math.ceil(wy) + 1; py < top; py++) {
+          const vs = ins.map((c) => A[c][py]);
+          if (Math.max(...vs) - Math.min(...vs) > 0.02) { split++; if (at1 < 0) at1 = py; }
+        }
+        if (split) outline.push(`${tag}: on ${split} rows above its edge the body over the trunk differs across the trunk's width (from frame row ${at1}): it follows the trunk picture's outline`);
       }
     }
   } finally {
@@ -165,5 +212,7 @@ test('under a perch body that meets its climb in front, the climb\'s vine never 
   }
   assert.ok(seen > 0, 'no perch row meets its climb in front: nothing to read');
   assert.deepEqual(off, [], `${off.length} vine pieces laid over a perch body off the climb's own pieces:\n${off.join('\n')}`);
-  assert.deepEqual(ghosts, [], `${ghosts.length} front perch bodies show the climb's vine as a ghost through their fade:\n${ghosts.join('\n')}`);
+  // (one assert, so a run names every miss of all three rules)
+  const misses = [...ghosts.map((m) => `GHOST ${m}`), ...edges.map((m) => `EDGE ${m}`), ...outline.map((m) => `OUTLINE ${m}`)];
+  assert.deepEqual(misses, [], `${misses.length} front perch bodies miss the rule (a ghost vine, no short soft edge, or the trunk picture's outline):\n${misses.join('\n')}`);
 });
