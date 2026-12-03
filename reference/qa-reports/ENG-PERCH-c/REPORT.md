@@ -1,15 +1,16 @@
 # ENG-PERCH-c: R-165.687 body rule (c), the perch frame's body (picked up from ENG-PERCH-b)
 
-## EXACT NEXT STEP (stamped Thu Dec  3 16:17:34 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch-c, code head 7dbd1fa3d)
+## EXACT NEXT STEP (stamped Thu Dec  3 16:22:10 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch-c, code head 92a5fce4f)
 Built and pushed: body rule (c), planted RED first, GREEN on the fix. NOT done: the two-size mock (the lead's answer 2), the target
 column (answer 3, waits on the pick), the rest of step 5. In order:
-1. W9 IS ROUGH AFTER (c) (stills/pair-9-1-p54.png, right half): the charred stump almost vanishes behind the ladder; what reads is a
-   slab on a ladder. The body is drawn (dump viaBake true, frame [15599, 322, 128, 160]) but the trunk cut takes nearly all of it. Check
-   first whether W9's climb on screen is drawn by drawProtoScene's trunk loop with the kit 'trunk' frame (the ladder, alpha >= 128 on 43%
-   of its rect) at the same phase as the cut (the cut repeats from the walk line down; the climb loop counts its pieces up from the
-   ground: `bottom + 10 - th`, step `th - 6`): a phase mismatch cuts rungs where none are drawn. Fix: give perchBody the climb's
-   `bottom` and repeat the cut from it exactly as the loop does (the key then carries the phase mod (th - 6)). If the stump still reads
-   gone, ask the lead whether a ladder climb cuts at all (a ladder is see-through; a body "behind" it should show between the rungs).
+1. W9 IS STILL ROUGH AFTER (c) (stills/pair2-9-1-p54.png on 92a5fce4f, right half; pair-9-1-p54.png on 7dbd1fa3d): the charred stump
+   nearly vanishes behind the ladder; what reads is a slab on a ladder. NOT the cut's phase: 92a5fce4f lays the cut at the climb loop's
+   own piece places (counted up from the foot) and the still is the same. Facts for the hunt: W9's kit 'trunk' frame IS the see-through
+   ladder (775 0 243 398; alpha >= 128 on 43%; looked at on magenta); the stump frame is 304 x 380, walk_y 10, drawn at k 0.422 (128 x 160
+   world), so PERCH_FADE_FROM keeps it solid only to world y 389 (the slab bough covers 324-371), fading to 0 at 482. Between the rails
+   the stump should show from 371 to about 440 and does not. Next: bake perchBody for W9 alone in a page (or node-canvas) and look at
+   the canvas itself: is it the cut (the ladder at 84/k frame px, centred on tx 153), the fade, or the frame's own picture (is the body
+   narrower than the rails' gap)? If the body sits inside the ladder's width, a see-through climb should not cut at all (ask the lead).
 2. Look at W1 (stills/pair-1-4-p30.png) and W10 (pair-10-1-p51.png) with the lead: the climb trunk now passes in front of the stump from
    just under its rim (PERCH_TRUNK_IN 6, soft over 14) and the body fades out under it; W1 reads as a kapok climbing up the front of the
    stump, its straight column edge plain on the stump's face. It is the ruling as written; the lead judges it.
@@ -23,6 +24,8 @@ column (answer 3, waits on the pick), the rest of step 5. In order:
    formula", `python3 tools/art/catalog_master.py --emit`), answer 4 (BEFORE/AFTER 1-4 and one World 5 stage to the lead; seedlist
    --check 1-4), answer 5 (W4's pillar top vs ENG-PERCH-a's before-4-2 still), step 5 (readers on the final head, the lock, paintcheck,
    drawcheck, AFTER stills W1 W3 W4 W5 W9 W10, W2 W6-W8 unchanged, 3-1 on a scratch merge into 708789804).
+92a5fce4f (the cut's phase) is draw-only like 7dbd1fa3d: perchBody 1/1, perchFooting 1/1, tsc EXIT 0 on it (logs/*-92a5fce4f.txt);
+stills c2-*.png and dumps logs/dump-c2-92a5fce4f-*.txt (every dump the same as 7dbd1fa3d's: feet = walk line, grounded, the same bark tops).
 RUNS STARTED IN MY CONTAINER AT THE LINE (D59: UNRUN until their EXIT line is read): the lock on 7dbd1fa3d (logs/lock-run-7dbd1fa3d.txt,
 --out logs/lock-7dbd1fa3d.txt; ENG-PERCH-b's base run log has no --out file pushed, so compare against a fresh `--out` on 1451a3bfa);
 the full unit suite on 7dbd1fa3d (logs/unit-full-7dbd1fa3d.txt); the readers on 38142ac84 (logs/readers-fix-38142ac84.txt, 29 of 34
@@ -76,7 +79,7 @@ pair-4-2-p8.png, pair-10-1-p51.png (left before, right after).
 ## their files touched)
 | file | what changed |
 |---|---|
-| src/game/protoArt.ts | drawPerchArt (+ footY; one baked draw), NEW perchBody, PERCH_FADE_FROM, PERCH_TRUNK_IN, PERCH_TRUNK_SOFT, perchBakes; setClimbFeet clears perchBakes; the branch loop's call passes the climb's foot |
+| src/game/protoArt.ts | drawPerchArt (+ footY; one baked draw; the cut's phase), NEW perchBody (+ phase), PERCH_FADE_FROM, PERCH_TRUNK_IN, PERCH_TRUNK_SOFT, perchBakes; setClimbFeet clears perchBakes; the branch loop's call passes the climb's foot |
 | src/game/perchBody.test.ts | NEW (rule c, by property) |
 | src/game/perchFooting.test.ts | finds the frame through its bake too (same checks) |
 | ENG-PERCH-b's rows | protoArt.ts drawPerchArt/PERCH_TUCK, inventory.ts frameFoot, inventory/feet.json, the two catalog rows, catalog_master.py emit |
@@ -86,7 +89,7 @@ pair-4-2-p8.png, pair-10-1-p51.png (left before, right after).
   behind. The body no longer ends in the air: it fades out into the dark under the bough. The climb trunk now runs up in FRONT of the
   stump's face to just under its rim. NOT a stump on a pole any more, but the trunk's straight edges show as a column laid on the stump:
   MILD ROUGH, the lead's eye (step 2).
-- W9 9-1 up / side (pair-9-1-p54): ROUGH. He stands on the slab (326 = 326, grounded), but the charred stump is nearly gone behind the
+- W9 9-1 up / side (pair-9-1-p54; pair2-9-1-p54 on 92a5fce4f, the same): ROUGH. He stands on the slab (326 = 326, grounded), but the charred stump is nearly gone behind the
   ladder; what is left reads as a slab on a ladder. Step 1.
 - W4 4-2 up / side (pair-4-2-p8): the gnarled body now runs down and left BEHIND the blue-grey climb pillar and fades out; he stands in
   its crook (329 = 329, grounded). Reads right. The pillar's square top still stands over the floor beside him (answer 5: not checked yet).
