@@ -34,3 +34,4 @@ src/game/w6WheelArt.test.ts
 src/game/perchBody.test.ts
 src/game/perchVine.test.ts
 src/game/art/catalogMerge.test.ts
+src/game/climbTop.test.ts

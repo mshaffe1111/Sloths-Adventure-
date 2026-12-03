@@ -1,6 +1,23 @@
 # ENG-PERCH-e: R-165.687 onto Matt's link: W1's ghost vine, the merge guard, the proofs (picked up from ENG-PERCH-d)
 
-## EXACT NEXT STEP (stamped Thu Dec  3 17:24:43 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch-e, code head 82fd17510)
+## EXACT NEXT STEP (stamped Thu Dec  3 17:56:42 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch-e, code head 6b0455673)
+A. THE NEW LEAD's GO (session_01FhBbYNaMzqjyr4Y3Ldjhke, 5:53 PM ET): the block behind Pokey is the climb trunk's 30 px tuck; fix it at
+   the root in the climb loop (MY lane), test first. DONE in 6b0455673: `perchable(p)` + `perchOver(v, p)` (protoArt.ts, before
+   drawProtoScene) are the branch loop's own perch match, shared by both loops; the climb loop ends a climb whose top carries a perch at
+   the perch's walk line (`top`: the clip, the pieces, the cull, the foot bake and drawFallsPillar's top), every other climb keeps
+   `v.topY - 30`; fungus shelves and roost boughs keep the tuck. R-165.692 (W4 4-2's pillar top) is the SAME ROOT, fixed by the same line.
+   climbTop.test.ts (NEW): RED on 82fd17510 `# tests 1 # pass 0 # fail 1` EXIT 1 (9 worlds' perch climbs 32 px over the walk line);
+   GREEN on 6b0455673 `# tests 1 # pass 1 # fail 0` EXIT 0; perchVine 1/1, perchBody 2/2, perchFooting 1/1, tsc EXIT 0 (logs/*-6b0455673.txt).
+B. OWED TO THE LEAD, in order: (1) the proofs on the FINAL head 6b0455673 (or later), each alone in a clean worktree: the lock vs
+   ENG-PERCH-d/logs/lock-1451a3bfa.txt (IDENTICAL; a move stops you), readers (tools/readers-list-e.txt + climbTop) vs
+   ENG-PERCH-b/logs/readers-base-1451a3bfa.txt, the full suite, seedlist 1-4 --check, drawcheck, paintcheck (tools/lock-e.sh,
+   readers-e.sh, paint-e.sh: `<commit> <worktree> <logdir>`). (2) ONE before/after sheet at phone size: 1-4 (L1 p30), 5-8 (L1 p5),
+   3-1 (L2 p80: only on a LOCAL merge with t-kit-w3a, never pushed: the recipe in step 3; BEFORE = merge 38960e4a7), 4-2 (L1 p8, frame
+   1029 0 340 425 144 101 251), 9-1 (L1 p54, 1020 0 304 380 10 76 233), 10-1 (L1 p51, 403 0 241 530 97 1 240), plus a climb that tucks
+   under a bough (1-4's side still: the tall trunk at the left into the long mossy bough). BEFORE = 82fd17510's dev build. (3) Send the
+   lead the head hash, the sheet's path and every counts line copied from its log; the merge stays HELD until the lead has opened the sheet.
+   Superseded and STOPPED (UNRUN, not passes): the 1fe7ab638 full suite and paintcheck (logs/*-1fe7ab638-STOPPED.txt); its lock
+   (102/102 unchanged), readers (32 same + 4 new green), seedlist 1-4 (PASS) and drawcheck (PASS) were on 82fd17510's code.
 0. THE LEAD'S RULING (its message after f8e9a5d18; it stands): TAKE read (1), with two rough spots fixed in this job: (a) W5's hard flat
    stump bottom gets a short soft edge into the trunk; (b) W1's purple-pink smudge named and removed. BOTH DONE in 82fd17510 (below, "The
    lead's two rough spots"); pairs sent to the lead (1fe7ab638). FINISH TIME (the lead): the proofs done and t-kit-w3a-perch pushed by

@@ -1,0 +1,63 @@
+TAP version 13
+# Subtest: a climb whose top carries a perch ends at its top (no trunk above the walk line); every other climb keeps its 30 px tuck (R-165.687/.692)
+not ok 1 - a climb whose top carries a perch ends at its top (no trunk above the walk line); every other climb keeps its 30 px tuck (R-165.687/.692)
+  ---
+  duration_ms: 146.522552
+  type: 'test'
+  location: '/tmp/claude-0/s/223332844375/scratchpad/wt-base/src/game/climbTop.test.ts:65:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    9 climb tops drawn wrong:
+    W1 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891
+    W2 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891
+    W3 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891
+    W4 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891
+    W6 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891
+    W7 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891
+    W8 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891
+    W9 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891
+    W10 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891
+    + actual - expected
+    
+    + [
+    +   "W1 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891",
+    +   "W2 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891",
+    +   "W3 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891",
+    +   "W4 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891",
+    +   "W6 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891",
+    +   "W7 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891",
+    +   "W8 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891",
+    +   "W9 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891",
+    +   "W10 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891"
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "W1 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891"
+    1: "W2 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891"
+    2: "W3 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891"
+    3: "W4 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891"
+    4: "W6 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891"
+    5: "W7 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891"
+    6: "W8 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891"
+    7: "W9 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891"
+    8: "W10 a perch (climb x 335): its trunk shows from y 5859.0, 32.0 px above the perch's walk line 5891"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/223332844375/scratchpad/wt-base/src/game/climbTop.test.ts:93:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 273.151509
+EXIT 1
