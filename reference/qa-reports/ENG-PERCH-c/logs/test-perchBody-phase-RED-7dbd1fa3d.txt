@@ -1,0 +1,324 @@
+TAP version 13
+# Subtest: a perch frame whose body would end in open air is faded over its lower part and drawn behind the climb trunk (R-165.687 rule c)
+not ok 1 - a perch frame whose body would end in open air is faded over its lower part and drawn behind the climb trunk (R-165.687 rule c)
+  ---
+  duration_ms: 216.857938
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/0ad4d760-f753-5f66-b0f8-5936899d07fc/scratchpad/wt-c3/src/game/perchBody.test.ts:24:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    96 trunk pieces cut out of a perch body off the climb's own pieces:
+    W1 box 1165-1280: a trunk piece cut at y 2702.0, 223.9 off the climb's own pieces (counted up from its foot 3596)
+    W1 box 1165-1280: a trunk piece cut at y 2702.0, 223.9 off the climb's own pieces (counted up from its foot 3596)
+    W1 box 1165-1280: a trunk piece cut at y 2702.0, 223.9 off the climb's own pieces (counted up from its foot 3596)
+    W1 box 1165-1280: a trunk piece cut at y 2702.0, 223.9 off the climb's own pieces (counted up from its foot 3596)
+    W1 box 195-415: a trunk piece cut at y 5897.0, 223.9 off the climb's own pieces (counted up from its foot 6791)
+    W1 box 195-415: a trunk piece cut at y 5897.0, 223.9 off the climb's own pieces (counted up from its foot 6791)
+    W1 box 195-415: a trunk piece cut at y 5897.0, 223.9 off the climb's own pieces (counted up from its foot 6791)
+    W1 box 195-415: a trunk piece cut at y 5897.0, 223.9 off the climb's own pieces (counted up from its foot 6791)
+    W2 box 1165-1280: a trunk piece cut at y 2702.0, 246.8 off the climb's own pieces (counted up from its foot 3596)
+    W2 box 1165-1280: a trunk piece cut at y 2702.0, 246.8 off the climb's own pieces (counted up from its foot 3596)
+    W2 box 1165-1280: a trunk piece cut at y 2702.0, 246.8 off the climb's own pieces (counted up from its foot 3596)
+    W2 box 1165-1280: a trunk piece cut at y 2702.0, 246.8 off the climb's own pieces (counted up from its foot 3596)
+    W2 box 195-415: a trunk piece cut at y 5897.0, 246.8 off the climb's own pieces (counted up from its foot 6791)
+    W2 box 195-415: a trunk piece cut at y 5897.0, 246.8 off the climb's own pieces (counted up from its foot 6791)
+    W2 box 195-415: a trunk piece cut at y 5897.0, 246.8 off the climb's own pieces (counted up from its foot 6791)
+    W2 box 195-415: a trunk piece cut at y 5897.0, 246.8 off the climb's own pieces (counted up from its foot 6791)
+    W3 box 1165-1280: a trunk piece cut at y 2702.0, 124.5 off the climb's own pieces (counted up from its foot 3596)
+    W3 box 1165-1280: a trunk piece cut at y 2848.1, 124.5 off the climb's own pieces (counted up from its foot 3596)
+    W3 box 1165-1280: a trunk piece cut at y 2994.1, 124.5 off the climb's own pieces (counted up from its foot 3596)
+    W3 box 1165-1280: a trunk piece cut at y 2702.0, 124.5 off the climb's own pieces (counted up from its foot 3596)
+    W3 box 1165-1280: a trunk piece cut at y 2848.1, 124.5 off the climb's own pieces (counted up from its foot 3596)
+    W3 box 1165-1280: a trunk piece cut at y 2994.1, 124.5 off the climb's own pieces (counted up from its foot 3596)
+    W3 box 1165-1280: a trunk piece cut at y 2702.0, 124.5 off the climb's own pieces (counted up from its foot 3596)
+    W3 box 1165-1280: a trunk piece cut at y 2848.1, 124.5 off the climb's own pieces (counted up from its foot 3596)
+    W3 box 1165-1280: a trunk piece cut at y 2994.1, 124.5 off the climb's own pieces (counted up from its foot 3596)
+    W3 box 1165-1280: a trunk piece cut at y 2702.0, 124.5 off the climb's own pieces (counted up from its foot 3596)
+    W3 box 1165-1280: a trunk piece cut at y 2848.1, 124.5 off the climb's own pieces (counted up from its foot 3596)
+    W3 box 1165-1280: a trunk piece cut at y 2994.1, 124.5 off the climb's own pieces (counted up from its foot 3596)
+    W3 box 195-415: a trunk piece cut at y 5897.0, 124.5 off the climb's own pieces (counted up from its foot 6791)
+    W3 box 195-415: a trunk piece cut at y 6043.1, 124.5 off the climb's own pieces (counted up from its foot 6791)
+    W3 box 195-415: a trunk piece cut at y 6189.1, 124.5 off the climb's own pieces (counted up from its foot 6791)
+    W3 box 195-415: a trunk piece cut at y 5897.0, 124.5 off the climb's own pieces (counted up from its foot 6791)
+    W3 box 195-415: a trunk piece cut at y 6043.1, 124.5 off the climb's own pieces (counted up from its foot 6791)
+    W3 box 195-415: a trunk piece cut at y 6189.1, 124.5 off the climb's own pieces (counted up from its foot 6791)
+    W3 box 195-415: a trunk piece cut at y 5897.0, 124.5 off the climb's own pieces (counted up from its foot 6791)
+    W3 box 195-415: a trunk piece cut at y 6043.1, 124.5 off the climb's own pieces (counted up from its foot 6791)
+    W3 box 195-415: a trunk piece cut at y 6189.1, 124.5 off the climb's own pieces (counted up from its foot 6791)
+    W3 box 195-415: a trunk piece cut at y 5897.0, 124.5 off the climb's own pieces (counted up from its foot 6791)
+    W3 box 195-415: a trunk piece cut at y 6043.1, 124.5 off the climb's own pieces (counted up from its foot 6791)
+    W3 box 195-415: a trunk piece cut at y 6189.1, 124.5 off the climb's own pieces (counted up from its foot 6791)
+    W4 box 1165-1280: a trunk piece cut at y 2702.0, 67.8 off the climb's own pieces (counted up from its foot 3596)
+    W4 box 1165-1280: a trunk piece cut at y 2863.0, 67.8 off the climb's own pieces (counted up from its foot 3596)
+    W4 box 1165-1280: a trunk piece cut at y 2702.0, 67.8 off the climb's own pieces (counted up from its foot 3596)
+    W4 box 1165-1280: a trunk piece cut at y 2863.0, 67.8 off the climb's own pieces (counted up from its foot 3596)
+    W4 box 1165-1280: a trunk piece cut at y 2702.0, 67.8 off the climb's own pieces (counted up from its foot 3596)
+    W4 box 1165-1280: a trunk piece cut at y 2863.0, 67.8 off the climb's own pieces (counted up from its foot 3596)
+    W4 box 1165-1280: a trunk piece cut at y 2702.0, 67.8 off the climb's own pieces (counted up from its foot 3596)
+    W4 box 1165-1280: a trunk piece cut at y 2863.0, 67.8 off the climb's own pieces (counted up from its foot 3596)
+    W4 box 195-415: a trunk piece cut at y 5897.0, 67.8 off the climb's own pieces (counted up from its foot 6791)
+    W4 box 195-415: a trunk piece cut at y 6058.0, 67.8 off the climb's own pieces (counted up from its foot 6791)
+    W4 box 195-415: a trunk piece cut at y 5897.0, 67.8 off the climb's own pieces (counted up from its foot 6791)
+    W4 box 195-415: a trunk piece cut at y 6058.0, 67.8 off the climb's own pieces (counted up from its foot 6791)
+    W4 box 195-415: a trunk piece cut at y 5897.0, 67.8 off the climb's own pieces (counted up from its foot 6791)
+    W4 box 195-415: a trunk piece cut at y 6058.0, 67.8 off the climb's own pieces (counted up from its foot 6791)
+    W4 box 195-415: a trunk piece cut at y 5897.0, 67.8 off the climb's own pieces (counted up from its foot 6791)
+    W4 box 195-415: a trunk piece cut at y 6058.0, 67.8 off the climb's own pieces (counted up from its foot 6791)
+    W6 box 1165-1280: a trunk piece cut at y 2702.0, 77.0 off the climb's own pieces (counted up from its foot 3596)
+    W6 box 1165-1280: a trunk piece cut at y 2702.0, 77.0 off the climb's own pieces (counted up from its foot 3596)
+    W6 box 1165-1280: a trunk piece cut at y 2702.0, 77.0 off the climb's own pieces (counted up from its foot 3596)
+    W6 box 1165-1280: a trunk piece cut at y 2702.0, 77.0 off the climb's own pieces (counted up from its foot 3596)
+    W6 box 195-415: a trunk piece cut at y 5897.0, 77.0 off the climb's own pieces (counted up from its foot 6791)
+    W6 box 195-415: a trunk piece cut at y 5897.0, 77.0 off the climb's own pieces (counted up from its foot 6791)
+    W6 box 195-415: a trunk piece cut at y 5897.0, 77.0 off the climb's own pieces (counted up from its foot 6791)
+    W6 box 195-415: a trunk piece cut at y 5897.0, 77.0 off the climb's own pieces (counted up from its foot 6791)
+    W7 box 1165-1280: a trunk piece cut at y 2702.0, 102.2 off the climb's own pieces (counted up from its foot 3596)
+    W7 box 1165-1280: a trunk piece cut at y 2702.0, 102.2 off the climb's own pieces (counted up from its foot 3596)
+    W7 box 1165-1280: a trunk piece cut at y 2702.0, 102.2 off the climb's own pieces (counted up from its foot 3596)
+    W7 box 1165-1280: a trunk piece cut at y 2702.0, 102.2 off the climb's own pieces (counted up from its foot 3596)
+    W7 box 195-415: a trunk piece cut at y 5897.0, 102.2 off the climb's own pieces (counted up from its foot 6791)
+    W7 box 195-415: a trunk piece cut at y 5897.0, 102.2 off the climb's own pieces (counted up from its foot 6791)
+    W7 box 195-415: a trunk piece cut at y 5897.0, 102.2 off the climb's own pieces (counted up from its foot 6791)
+    W7 box 195-415: a trunk piece cut at y 5897.0, 102.2 off the climb's own pieces (counted up from its foot 6791)
+    W8 box 1165-1280: a trunk piece cut at y 2702.0, 70.4 off the climb's own pieces (counted up from its foot 3596)
+    W8 box 1165-1280: a trunk piece cut at y 2702.0, 70.4 off the climb's own pieces (counted up from its foot 3596)
+    W8 box 1165-1280: a trunk piece cut at y 2702.0, 70.4 off the climb's own pieces (counted up from its foot 3596)
+    W8 box 1165-1280: a trunk piece cut at y 2702.0, 70.4 off the climb's own pieces (counted up from its foot 3596)
+    W8 box 195-415: a trunk piece cut at y 5897.0, 70.4 off the climb's own pieces (counted up from its foot 6791)
+    W8 box 195-415: a trunk piece cut at y 5897.0, 70.4 off the climb's own pieces (counted up from its foot 6791)
+    W8 box 195-415: a trunk piece cut at y 5897.0, 70.4 off the climb's own pieces (counted up from its foot 6791)
+    W8 box 195-415: a trunk piece cut at y 5897.0, 70.4 off the climb's own pieces (counted up from its foot 6791)
+    W9 box 1165-1280: a trunk piece cut at y 2702.0, 23.1 off the climb's own pieces (counted up from its foot 3596)
+    W9 box 1165-1280: a trunk piece cut at y 2833.6, 23.1 off the climb's own pieces (counted up from its foot 3596)
+    W9 box 1165-1280: a trunk piece cut at y 2702.0, 23.1 off the climb's own pieces (counted up from its foot 3596)
+    W9 box 1165-1280: a trunk piece cut at y 2833.6, 23.1 off the climb's own pieces (counted up from its foot 3596)
+    W9 box 1165-1280: a trunk piece cut at y 2702.0, 23.1 off the climb's own pieces (counted up from its foot 3596)
+    W9 box 1165-1280: a trunk piece cut at y 2833.6, 23.1 off the climb's own pieces (counted up from its foot 3596)
+    W9 box 1165-1280: a trunk piece cut at y 2702.0, 23.1 off the climb's own pieces (counted up from its foot 3596)
+    W9 box 1165-1280: a trunk piece cut at y 2833.6, 23.1 off the climb's own pieces (counted up from its foot 3596)
+    W9 box 195-415: a trunk piece cut at y 5897.0, 23.1 off the climb's own pieces (counted up from its foot 6791)
+    W9 box 195-415: a trunk piece cut at y 6028.6, 23.1 off the climb's own pieces (counted up from its foot 6791)
+    W9 box 195-415: a trunk piece cut at y 5897.0, 23.1 off the climb's own pieces (counted up from its foot 6791)
+    W9 box 195-415: a trunk piece cut at y 6028.6, 23.1 off the climb's own pieces (counted up from its foot 6791)
+    W9 box 195-415: a trunk piece cut at y 5897.0, 23.1 off the climb's own pieces (counted up from its foot 6791)
+    W9 box 195-415: a trunk piece cut at y 6028.6, 23.1 off the climb's own pieces (counted up from its foot 6791)
+    W9 box 195-415: a trunk piece cut at y 5897.0, 23.1 off the climb's own pieces (counted up from its foot 6791)
+    W9 box 195-415: a trunk piece cut at y 6028.6, 23.1 off the climb's own pieces (counted up from its foot 6791)
+    + actual - expected
+    
+    + [
+    +   "W1 box 1165-1280: a trunk piece cut at y 2702.0, 223.9 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W1 box 1165-1280: a trunk piece cut at y 2702.0, 223.9 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W1 box 1165-1280: a trunk piece cut at y 2702.0, 223.9 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W1 box 1165-1280: a trunk piece cut at y 2702.0, 223.9 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W1 box 195-415: a trunk piece cut at y 5897.0, 223.9 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W1 box 195-415: a trunk piece cut at y 5897.0, 223.9 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W1 box 195-415: a trunk piece cut at y 5897.0, 223.9 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W1 box 195-415: a trunk piece cut at y 5897.0, 223.9 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W2 box 1165-1280: a trunk piece cut at y 2702.0, 246.8 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W2 box 1165-1280: a trunk piece cut at y 2702.0, 246.8 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W2 box 1165-1280: a trunk piece cut at y 2702.0, 246.8 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W2 box 1165-1280: a trunk piece cut at y 2702.0, 246.8 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W2 box 195-415: a trunk piece cut at y 5897.0, 246.8 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W2 box 195-415: a trunk piece cut at y 5897.0, 246.8 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W2 box 195-415: a trunk piece cut at y 5897.0, 246.8 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W2 box 195-415: a trunk piece cut at y 5897.0, 246.8 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W3 box 1165-1280: a trunk piece cut at y 2702.0, 124.5 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W3 box 1165-1280: a trunk piece cut at y 2848.1, 124.5 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W3 box 1165-1280: a trunk piece cut at y 2994.1, 124.5 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W3 box 1165-1280: a trunk piece cut at y 2702.0, 124.5 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W3 box 1165-1280: a trunk piece cut at y 2848.1, 124.5 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W3 box 1165-1280: a trunk piece cut at y 2994.1, 124.5 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W3 box 1165-1280: a trunk piece cut at y 2702.0, 124.5 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W3 box 1165-1280: a trunk piece cut at y 2848.1, 124.5 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W3 box 1165-1280: a trunk piece cut at y 2994.1, 124.5 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W3 box 1165-1280: a trunk piece cut at y 2702.0, 124.5 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W3 box 1165-1280: a trunk piece cut at y 2848.1, 124.5 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W3 box 1165-1280: a trunk piece cut at y 2994.1, 124.5 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W3 box 195-415: a trunk piece cut at y 5897.0, 124.5 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W3 box 195-415: a trunk piece cut at y 6043.1, 124.5 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W3 box 195-415: a trunk piece cut at y 6189.1, 124.5 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W3 box 195-415: a trunk piece cut at y 5897.0, 124.5 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W3 box 195-415: a trunk piece cut at y 6043.1, 124.5 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W3 box 195-415: a trunk piece cut at y 6189.1, 124.5 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W3 box 195-415: a trunk piece cut at y 5897.0, 124.5 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W3 box 195-415: a trunk piece cut at y 6043.1, 124.5 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W3 box 195-415: a trunk piece cut at y 6189.1, 124.5 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W3 box 195-415: a trunk piece cut at y 5897.0, 124.5 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W3 box 195-415: a trunk piece cut at y 6043.1, 124.5 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W3 box 195-415: a trunk piece cut at y 6189.1, 124.5 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W4 box 1165-1280: a trunk piece cut at y 2702.0, 67.8 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W4 box 1165-1280: a trunk piece cut at y 2863.0, 67.8 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W4 box 1165-1280: a trunk piece cut at y 2702.0, 67.8 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W4 box 1165-1280: a trunk piece cut at y 2863.0, 67.8 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W4 box 1165-1280: a trunk piece cut at y 2702.0, 67.8 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W4 box 1165-1280: a trunk piece cut at y 2863.0, 67.8 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W4 box 1165-1280: a trunk piece cut at y 2702.0, 67.8 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W4 box 1165-1280: a trunk piece cut at y 2863.0, 67.8 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W4 box 195-415: a trunk piece cut at y 5897.0, 67.8 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W4 box 195-415: a trunk piece cut at y 6058.0, 67.8 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W4 box 195-415: a trunk piece cut at y 5897.0, 67.8 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W4 box 195-415: a trunk piece cut at y 6058.0, 67.8 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W4 box 195-415: a trunk piece cut at y 5897.0, 67.8 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W4 box 195-415: a trunk piece cut at y 6058.0, 67.8 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W4 box 195-415: a trunk piece cut at y 5897.0, 67.8 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W4 box 195-415: a trunk piece cut at y 6058.0, 67.8 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W6 box 1165-1280: a trunk piece cut at y 2702.0, 77.0 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W6 box 1165-1280: a trunk piece cut at y 2702.0, 77.0 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W6 box 1165-1280: a trunk piece cut at y 2702.0, 77.0 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W6 box 1165-1280: a trunk piece cut at y 2702.0, 77.0 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W6 box 195-415: a trunk piece cut at y 5897.0, 77.0 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W6 box 195-415: a trunk piece cut at y 5897.0, 77.0 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W6 box 195-415: a trunk piece cut at y 5897.0, 77.0 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W6 box 195-415: a trunk piece cut at y 5897.0, 77.0 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W7 box 1165-1280: a trunk piece cut at y 2702.0, 102.2 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W7 box 1165-1280: a trunk piece cut at y 2702.0, 102.2 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W7 box 1165-1280: a trunk piece cut at y 2702.0, 102.2 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W7 box 1165-1280: a trunk piece cut at y 2702.0, 102.2 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W7 box 195-415: a trunk piece cut at y 5897.0, 102.2 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W7 box 195-415: a trunk piece cut at y 5897.0, 102.2 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W7 box 195-415: a trunk piece cut at y 5897.0, 102.2 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W7 box 195-415: a trunk piece cut at y 5897.0, 102.2 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W8 box 1165-1280: a trunk piece cut at y 2702.0, 70.4 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W8 box 1165-1280: a trunk piece cut at y 2702.0, 70.4 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W8 box 1165-1280: a trunk piece cut at y 2702.0, 70.4 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W8 box 1165-1280: a trunk piece cut at y 2702.0, 70.4 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W8 box 195-415: a trunk piece cut at y 5897.0, 70.4 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W8 box 195-415: a trunk piece cut at y 5897.0, 70.4 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W8 box 195-415: a trunk piece cut at y 5897.0, 70.4 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W8 box 195-415: a trunk piece cut at y 5897.0, 70.4 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W9 box 1165-1280: a trunk piece cut at y 2702.0, 23.1 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W9 box 1165-1280: a trunk piece cut at y 2833.6, 23.1 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W9 box 1165-1280: a trunk piece cut at y 2702.0, 23.1 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W9 box 1165-1280: a trunk piece cut at y 2833.6, 23.1 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W9 box 1165-1280: a trunk piece cut at y 2702.0, 23.1 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W9 box 1165-1280: a trunk piece cut at y 2833.6, 23.1 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W9 box 1165-1280: a trunk piece cut at y 2702.0, 23.1 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W9 box 1165-1280: a trunk piece cut at y 2833.6, 23.1 off the climb's own pieces (counted up from its foot 3596)",
+    +   "W9 box 195-415: a trunk piece cut at y 5897.0, 23.1 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W9 box 195-415: a trunk piece cut at y 6028.6, 23.1 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W9 box 195-415: a trunk piece cut at y 5897.0, 23.1 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W9 box 195-415: a trunk piece cut at y 6028.6, 23.1 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W9 box 195-415: a trunk piece cut at y 5897.0, 23.1 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W9 box 195-415: a trunk piece cut at y 6028.6, 23.1 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W9 box 195-415: a trunk piece cut at y 5897.0, 23.1 off the climb's own pieces (counted up from its foot 6791)",
+    +   "W9 box 195-415: a trunk piece cut at y 6028.6, 23.1 off the climb's own pieces (counted up from its foot 6791)"
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "W1 box 1165-1280: a trunk piece cut at y 2702.0, 223.9 off the climb's own pieces (counted up from its foot 3596)"
+    1: "W1 box 1165-1280: a trunk piece cut at y 2702.0, 223.9 off the climb's own pieces (counted up from its foot 3596)"
+    2: "W1 box 1165-1280: a trunk piece cut at y 2702.0, 223.9 off the climb's own pieces (counted up from its foot 3596)"
+    3: "W1 box 1165-1280: a trunk piece cut at y 2702.0, 223.9 off the climb's own pieces (counted up from its foot 3596)"
+    4: "W1 box 195-415: a trunk piece cut at y 5897.0, 223.9 off the climb's own pieces (counted up from its foot 6791)"
+    5: "W1 box 195-415: a trunk piece cut at y 5897.0, 223.9 off the climb's own pieces (counted up from its foot 6791)"
+    6: "W1 box 195-415: a trunk piece cut at y 5897.0, 223.9 off the climb's own pieces (counted up from its foot 6791)"
+    7: "W1 box 195-415: a trunk piece cut at y 5897.0, 223.9 off the climb's own pieces (counted up from its foot 6791)"
+    8: "W2 box 1165-1280: a trunk piece cut at y 2702.0, 246.8 off the climb's own pieces (counted up from its foot 3596)"
+    9: "W2 box 1165-1280: a trunk piece cut at y 2702.0, 246.8 off the climb's own pieces (counted up from its foot 3596)"
+    10: "W2 box 1165-1280: a trunk piece cut at y 2702.0, 246.8 off the climb's own pieces (counted up from its foot 3596)"
+    11: "W2 box 1165-1280: a trunk piece cut at y 2702.0, 246.8 off the climb's own pieces (counted up from its foot 3596)"
+    12: "W2 box 195-415: a trunk piece cut at y 5897.0, 246.8 off the climb's own pieces (counted up from its foot 6791)"
+    13: "W2 box 195-415: a trunk piece cut at y 5897.0, 246.8 off the climb's own pieces (counted up from its foot 6791)"
+    14: "W2 box 195-415: a trunk piece cut at y 5897.0, 246.8 off the climb's own pieces (counted up from its foot 6791)"
+    15: "W2 box 195-415: a trunk piece cut at y 5897.0, 246.8 off the climb's own pieces (counted up from its foot 6791)"
+    16: "W3 box 1165-1280: a trunk piece cut at y 2702.0, 124.5 off the climb's own pieces (counted up from its foot 3596)"
+    17: "W3 box 1165-1280: a trunk piece cut at y 2848.1, 124.5 off the climb's own pieces (counted up from its foot 3596)"
+    18: "W3 box 1165-1280: a trunk piece cut at y 2994.1, 124.5 off the climb's own pieces (counted up from its foot 3596)"
+    19: "W3 box 1165-1280: a trunk piece cut at y 2702.0, 124.5 off the climb's own pieces (counted up from its foot 3596)"
+    20: "W3 box 1165-1280: a trunk piece cut at y 2848.1, 124.5 off the climb's own pieces (counted up from its foot 3596)"
+    21: "W3 box 1165-1280: a trunk piece cut at y 2994.1, 124.5 off the climb's own pieces (counted up from its foot 3596)"
+    22: "W3 box 1165-1280: a trunk piece cut at y 2702.0, 124.5 off the climb's own pieces (counted up from its foot 3596)"
+    23: "W3 box 1165-1280: a trunk piece cut at y 2848.1, 124.5 off the climb's own pieces (counted up from its foot 3596)"
+    24: "W3 box 1165-1280: a trunk piece cut at y 2994.1, 124.5 off the climb's own pieces (counted up from its foot 3596)"
+    25: "W3 box 1165-1280: a trunk piece cut at y 2702.0, 124.5 off the climb's own pieces (counted up from its foot 3596)"
+    26: "W3 box 1165-1280: a trunk piece cut at y 2848.1, 124.5 off the climb's own pieces (counted up from its foot 3596)"
+    27: "W3 box 1165-1280: a trunk piece cut at y 2994.1, 124.5 off the climb's own pieces (counted up from its foot 3596)"
+    28: "W3 box 195-415: a trunk piece cut at y 5897.0, 124.5 off the climb's own pieces (counted up from its foot 6791)"
+    29: "W3 box 195-415: a trunk piece cut at y 6043.1, 124.5 off the climb's own pieces (counted up from its foot 6791)"
+    30: "W3 box 195-415: a trunk piece cut at y 6189.1, 124.5 off the climb's own pieces (counted up from its foot 6791)"
+    31: "W3 box 195-415: a trunk piece cut at y 5897.0, 124.5 off the climb's own pieces (counted up from its foot 6791)"
+    32: "W3 box 195-415: a trunk piece cut at y 6043.1, 124.5 off the climb's own pieces (counted up from its foot 6791)"
+    33: "W3 box 195-415: a trunk piece cut at y 6189.1, 124.5 off the climb's own pieces (counted up from its foot 6791)"
+    34: "W3 box 195-415: a trunk piece cut at y 5897.0, 124.5 off the climb's own pieces (counted up from its foot 6791)"
+    35: "W3 box 195-415: a trunk piece cut at y 6043.1, 124.5 off the climb's own pieces (counted up from its foot 6791)"
+    36: "W3 box 195-415: a trunk piece cut at y 6189.1, 124.5 off the climb's own pieces (counted up from its foot 6791)"
+    37: "W3 box 195-415: a trunk piece cut at y 5897.0, 124.5 off the climb's own pieces (counted up from its foot 6791)"
+    38: "W3 box 195-415: a trunk piece cut at y 6043.1, 124.5 off the climb's own pieces (counted up from its foot 6791)"
+    39: "W3 box 195-415: a trunk piece cut at y 6189.1, 124.5 off the climb's own pieces (counted up from its foot 6791)"
+    40: "W4 box 1165-1280: a trunk piece cut at y 2702.0, 67.8 off the climb's own pieces (counted up from its foot 3596)"
+    41: "W4 box 1165-1280: a trunk piece cut at y 2863.0, 67.8 off the climb's own pieces (counted up from its foot 3596)"
+    42: "W4 box 1165-1280: a trunk piece cut at y 2702.0, 67.8 off the climb's own pieces (counted up from its foot 3596)"
+    43: "W4 box 1165-1280: a trunk piece cut at y 2863.0, 67.8 off the climb's own pieces (counted up from its foot 3596)"
+    44: "W4 box 1165-1280: a trunk piece cut at y 2702.0, 67.8 off the climb's own pieces (counted up from its foot 3596)"
+    45: "W4 box 1165-1280: a trunk piece cut at y 2863.0, 67.8 off the climb's own pieces (counted up from its foot 3596)"
+    46: "W4 box 1165-1280: a trunk piece cut at y 2702.0, 67.8 off the climb's own pieces (counted up from its foot 3596)"
+    47: "W4 box 1165-1280: a trunk piece cut at y 2863.0, 67.8 off the climb's own pieces (counted up from its foot 3596)"
+    48: "W4 box 195-415: a trunk piece cut at y 5897.0, 67.8 off the climb's own pieces (counted up from its foot 6791)"
+    49: "W4 box 195-415: a trunk piece cut at y 6058.0, 67.8 off the climb's own pieces (counted up from its foot 6791)"
+    50: "W4 box 195-415: a trunk piece cut at y 5897.0, 67.8 off the climb's own pieces (counted up from its foot 6791)"
+    51: "W4 box 195-415: a trunk piece cut at y 6058.0, 67.8 off the climb's own pieces (counted up from its foot 6791)"
+    52: "W4 box 195-415: a trunk piece cut at y 5897.0, 67.8 off the climb's own pieces (counted up from its foot 6791)"
+    53: "W4 box 195-415: a trunk piece cut at y 6058.0, 67.8 off the climb's own pieces (counted up from its foot 6791)"
+    54: "W4 box 195-415: a trunk piece cut at y 5897.0, 67.8 off the climb's own pieces (counted up from its foot 6791)"
+    55: "W4 box 195-415: a trunk piece cut at y 6058.0, 67.8 off the climb's own pieces (counted up from its foot 6791)"
+    56: "W6 box 1165-1280: a trunk piece cut at y 2702.0, 77.0 off the climb's own pieces (counted up from its foot 3596)"
+    57: "W6 box 1165-1280: a trunk piece cut at y 2702.0, 77.0 off the climb's own pieces (counted up from its foot 3596)"
+    58: "W6 box 1165-1280: a trunk piece cut at y 2702.0, 77.0 off the climb's own pieces (counted up from its foot 3596)"
+    59: "W6 box 1165-1280: a trunk piece cut at y 2702.0, 77.0 off the climb's own pieces (counted up from its foot 3596)"
+    60: "W6 box 195-415: a trunk piece cut at y 5897.0, 77.0 off the climb's own pieces (counted up from its foot 6791)"
+    61: "W6 box 195-415: a trunk piece cut at y 5897.0, 77.0 off the climb's own pieces (counted up from its foot 6791)"
+    62: "W6 box 195-415: a trunk piece cut at y 5897.0, 77.0 off the climb's own pieces (counted up from its foot 6791)"
+    63: "W6 box 195-415: a trunk piece cut at y 5897.0, 77.0 off the climb's own pieces (counted up from its foot 6791)"
+    64: "W7 box 1165-1280: a trunk piece cut at y 2702.0, 102.2 off the climb's own pieces (counted up from its foot 3596)"
+    65: "W7 box 1165-1280: a trunk piece cut at y 2702.0, 102.2 off the climb's own pieces (counted up from its foot 3596)"
+    66: "W7 box 1165-1280: a trunk piece cut at y 2702.0, 102.2 off the climb's own pieces (counted up from its foot 3596)"
+    67: "W7 box 1165-1280: a trunk piece cut at y 2702.0, 102.2 off the climb's own pieces (counted up from its foot 3596)"
+    68: "W7 box 195-415: a trunk piece cut at y 5897.0, 102.2 off the climb's own pieces (counted up from its foot 6791)"
+    69: "W7 box 195-415: a trunk piece cut at y 5897.0, 102.2 off the climb's own pieces (counted up from its foot 6791)"
+    70: "W7 box 195-415: a trunk piece cut at y 5897.0, 102.2 off the climb's own pieces (counted up from its foot 6791)"
+    71: "W7 box 195-415: a trunk piece cut at y 5897.0, 102.2 off the climb's own pieces (counted up from its foot 6791)"
+    72: "W8 box 1165-1280: a trunk piece cut at y 2702.0, 70.4 off the climb's own pieces (counted up from its foot 3596)"
+    73: "W8 box 1165-1280: a trunk piece cut at y 2702.0, 70.4 off the climb's own pieces (counted up from its foot 3596)"
+    74: "W8 box 1165-1280: a trunk piece cut at y 2702.0, 70.4 off the climb's own pieces (counted up from its foot 3596)"
+    75: "W8 box 1165-1280: a trunk piece cut at y 2702.0, 70.4 off the climb's own pieces (counted up from its foot 3596)"
+    76: "W8 box 195-415: a trunk piece cut at y 5897.0, 70.4 off the climb's own pieces (counted up from its foot 6791)"
+    77: "W8 box 195-415: a trunk piece cut at y 5897.0, 70.4 off the climb's own pieces (counted up from its foot 6791)"
+    78: "W8 box 195-415: a trunk piece cut at y 5897.0, 70.4 off the climb's own pieces (counted up from its foot 6791)"
+    79: "W8 box 195-415: a trunk piece cut at y 5897.0, 70.4 off the climb's own pieces (counted up from its foot 6791)"
+    80: "W9 box 1165-1280: a trunk piece cut at y 2702.0, 23.1 off the climb's own pieces (counted up from its foot 3596)"
+    81: "W9 box 1165-1280: a trunk piece cut at y 2833.6, 23.1 off the climb's own pieces (counted up from its foot 3596)"
+    82: "W9 box 1165-1280: a trunk piece cut at y 2702.0, 23.1 off the climb's own pieces (counted up from its foot 3596)"
+    83: "W9 box 1165-1280: a trunk piece cut at y 2833.6, 23.1 off the climb's own pieces (counted up from its foot 3596)"
+    84: "W9 box 1165-1280: a trunk piece cut at y 2702.0, 23.1 off the climb's own pieces (counted up from its foot 3596)"
+    85: "W9 box 1165-1280: a trunk piece cut at y 2833.6, 23.1 off the climb's own pieces (counted up from its foot 3596)"
+    86: "W9 box 1165-1280: a trunk piece cut at y 2702.0, 23.1 off the climb's own pieces (counted up from its foot 3596)"
+    87: "W9 box 1165-1280: a trunk piece cut at y 2833.6, 23.1 off the climb's own pieces (counted up from its foot 3596)"
+    88: "W9 box 195-415: a trunk piece cut at y 5897.0, 23.1 off the climb's own pieces (counted up from its foot 6791)"
+    89: "W9 box 195-415: a trunk piece cut at y 6028.6, 23.1 off the climb's own pieces (counted up from its foot 6791)"
+    90: "W9 box 195-415: a trunk piece cut at y 5897.0, 23.1 off the climb's own pieces (counted up from its foot 6791)"
+    91: "W9 box 195-415: a trunk piece cut at y 6028.6, 23.1 off the climb's own pieces (counted up from its foot 6791)"
+    92: "W9 box 195-415: a trunk piece cut at y 5897.0, 23.1 off the climb's own pieces (counted up from its foot 6791)"
+    93: "W9 box 195-415: a trunk piece cut at y 6028.6, 23.1 off the climb's own pieces (counted up from its foot 6791)"
+    94: "W9 box 195-415: a trunk piece cut at y 5897.0, 23.1 off the climb's own pieces (counted up from its foot 6791)"
+    95: "W9 box 195-415: a trunk piece cut at y 6028.6, 23.1 off the climb's own pieces (counted up from its foot 6791)"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/0ad4d760-f753-5f66-b0f8-5936899d07fc/scratchpad/wt-c3/src/game/perchBody.test.ts:126:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1004.950792
+EXIT 1

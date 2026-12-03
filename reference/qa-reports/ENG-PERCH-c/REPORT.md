@@ -1,8 +1,21 @@
 # ENG-PERCH-c: R-165.687 body rule (c), the perch frame's body (picked up from ENG-PERCH-b)
 
-## EXACT NEXT STEP (stamped Thu Dec  3 16:21:49 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch-c, code head 92a5fce4f)
+## EXACT NEXT STEP (stamped Thu Dec  3 16:23:01 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch-c, code head 92a5fce4f, test head 749c6085a)
 Built and pushed: body rule (c), planted RED first, GREEN on the fix. NOT done: the two-size mock (the lead's answer 2), the target
 column (answer 3, waits on the pick), the rest of step 5. In order:
+0. THE LEAD'S ANSWERS (its message after 4a83398df; they stand): (1) W9's cut phase FIRST, then the mock: planted and built here
+   (below). (2) W4 and W10 'behind' ACCEPTED. (3) W1 is ROUGH by the lead's eye (the pale pole across the stump's face, two trunks in one
+   place; the BEFORE read better): for the stump-and-branch shape (W1, and W5/W8 that follow it) the mock adds ONE variant beside
+   'behind': the body IN FRONT of the climb trunk, no cut-out, its lower part fading into the trunk below so the stump reads as the
+   trunk's own top; same capped size, up + side, dumps. If the pick is 'in front', it is carried as DATA on the inventory row (how the
+   frame meets its climb), never a per-world branch in code, and perchBody's case is held to it.
+   THE PHASE, PLANTED (749c6085a, perchBody.test.ts, a second assertion in the same test): every trunk piece cut out of the body sits on
+   the climb's own pieces counted up from its foot (`foot + 10 - th`, step `th - 6`). **On 7dbd1fa3d: `# tests 1 # pass 0 # fail 1`, 96
+   pieces off** (logs/test-perchBody-phase-RED-7dbd1fa3d.txt; the 4 soft strips each repeat a piece, so a piece counts up to 4 times).
+   **On 749c6085a (code 92a5fce4f): `# tests 1 # pass 1 # fail 0`** (logs/test-perchBody-phase-GREEN-749c6085a.txt).
+   CAUTION (my miss): to run that RED I wrote the new test into the 7dbd1fa3d worktree where the full unit suite was running, for about
+   25 s (16:22:2x), then restored it. If logs/unit-full-7dbd1fa3d.txt shows perchBody failing with "trunk pieces cut", that is this, not
+   the code: re-run the full suite on the final head anyway.
 1. W9 IS STILL ROUGH AFTER (c) (stills/pair2-9-1-p54.png on 92a5fce4f, right half; pair-9-1-p54.png on 7dbd1fa3d): the charred stump
    nearly vanishes behind the ladder; what reads is a slab on a ladder. NOT the cut's phase: 92a5fce4f lays the cut at the climb loop's
    own piece places (counted up from the foot) and the still is the same. Facts for the hunt: W9's kit 'trunk' frame IS the see-through
