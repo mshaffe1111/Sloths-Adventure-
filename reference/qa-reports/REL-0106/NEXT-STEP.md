@@ -12,6 +12,10 @@ t-rel-0106-w3scope 519b26859 (= release-0.10.6 0721eec5e + normal-w3 + 3-1 judge
  d. A test RED on 519b26859 (w3-31-sig-ledge-leap unlayable on Easy) and green after; registrycheck's 3-1 'sheets' clean.
  Then lock + yield on 3-1 to the lead, then the ONE rebuild below. JOB 2's probe may run alongside; drawcheck itself runs ALONE.
  If not proven by 9 AM ET tomorrow, the lead re-decides.
+ALSO RED, the kit line's (found by the trial suite on 7decd298b, logs/trial-suite-7decd298b.txt, STOPPED at 1545 results, so the rest of
+the suite is UNKNOWN): src/game/gen2/darkBots.test.ts (tests 1354-1393, about 38) and darkHarness.test.ts:36 throw 'draft: 3-1 has no
+draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)': they still lay 3-1 as a DRAFT after the kit listed it (D114's shape). Each
+must lay the LISTED 3-1 (listedStage) and re-pin by property (D151), never loosened. Run the FULL suite on the box's base first (6 shards).
 
 JOB 1 (flown) waits on ONE lead ruling, sent 12-03: with 'normal-w3', w3-31-sig-ledge-leap's piece d (a jump DOWN 160-180 px, gapPx
 [104,120], w3Sig31Ledge.ts) throws on Easy: pipeline.ts:186-190 gapFor on a judged stage returns the band for any rise <= 20 (reach.ts:156

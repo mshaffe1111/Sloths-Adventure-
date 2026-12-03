@@ -29,7 +29,7 @@ shared draw sites in NEXT-STEP.md, stills before/after first. Then the full gate
 | paintcheck --stages 3-1 --layouts 4 | bea1966b8 | PASS, 200 builds of 1 stages | PASS |
 | generalitycheck | bea1966b8, 519b26859 | PASS (26 literals, 26 known) | PASS |
 | registrycheck | bea1966b8 / 519b26859 | FAIL: 3-1 drawcheck + flown / FAIL: 3-1 drawcheck + sheets (the brick) | FAIL |
-| trial suite (low priority, 7decd298b) | 7decd298b | incomplete at hand-over; 1 red seen: artUse (fixed) | NOT A VERDICT |
+| trial suite (low priority, 7decd298b) | 7decd298b | stopped at 1545 results: artUse (fixed) + darkBots.test ~38 + darkHarness.test (3-1 laid as a draft) | NOT A VERDICT; red |
 NOT RUN on any final head: the full suite, every seed list, drawcheck, clipcheck, kbdcheck, buildcheck, build:store, tierBots, teachFirst
 full, storyTipScan, tipwalk, funcheck, roadmapcheck, timecheck, knowncheck, the whole lock vs main. PLAY-STORE §6: not checked (no final head).
 
