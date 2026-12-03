@@ -5,23 +5,13 @@ files under reference/qa-reports/LAND-1203-a/.
 
 ## EXACT NEXT STEP
 
-(stamped 2:37 PM ET Thu 12-03, the box line)
+(stamped 4:20 PM ET Thu 12-03, the gate run finished)
 
-NOT LANDED. The full gate run is RUNNING detached in this container (`run/all.sh.txt`, started 2:20:24 PM ET Thu 12-03; progress in the
-scratchpad's run/progress.txt, each step's log in logs/ ending 'EXIT n'). Phase 1 is finished: tsc EXIT 0, deploy build EXIT 0, drawcheck
-ALONE PASS 44/44, buildcheck base 1451a3bfa ALONE PASS, but **buildcheck on the batch (y1) FAIL, normal p95 161 ms > 150**. That y1 was NOT
-alone: my own `git commit` + `git push` of the drawcheck log ran during its 8 s (commit f68946059, the log's tree line), with the load
-average at 2.44 just after drawcheck. So y1 is NOT a result in either direction; the batch changes no build-path file (hud.css, seeThrough.ts,
-tools only). `run/ypair.sh.txt` (launched, detached) waits for ALL DONE and the stills, then for no tool process AND a 1-minute load
-under 0.5, and runs two clean pairs: y3 batch, y4 base, y5 batch, y6 base. While `ALONE-NOW` exists in the scratchpad run/ folder, NO git
-command runs. Phase 2 (lane A beside the 3-worker pool) and the R-165.678 stills (`run/stills.sh.txt`, `hudPin.mjs`) started at 2:36:30 PM.
-
-Next box, in order: (1) read progress.txt; each log as it ends against the expected column below; push logs between runs (never while
-ALONE-NOW exists). (2) The stills: open each in stills/ upright and sideways, read its dump (logs/h-*.txt): Pokey over the target, the
-target piece carries vh-see and computed opacity 0.62 (not 0.3); a still whose dump disagrees is thrown out. (3) y3-y6: the batch PASSes
-alone on both clean pairs, or the red goes to the lead with both trees' numbers. (4) LAND only if every row is green: `git fetch origin
-t-eng-w3`; if it is still 1451a3bfa, `git push origin t-batch-1203:t-eng-w3` (fast-forward, never force); message '@parent' the landed hash
-with every count line. A run a restart cuts is marked CUT, NOT a result, and re-run whole.
+LAND. Every step of the full gate run is green on d9042f542 (56 logs, each ending 'EXIT 0' but y1, which the lead's ruling threw out: my own git
+push ran beside it; the two clean batch runs y3 and y5 pass the 150 ms bound, 120 and 136 ms). The R-165.678 stills pass my look and the lead's.
+Steps: `git fetch origin t-eng-w3`; if it is still 1451a3bfa9cc, `git push origin t-batch-1203:t-eng-w3` (a fast-forward, never force);
+`git ls-remote` both; message '@parent' the landed hash with every count line; add the landed hash at the foot of this REPORT; remove the
+scratch base worktree.
 
 ## Job 1: the batch (done, pushed)
 
@@ -47,7 +37,7 @@ Expected counts, each from its base file (LAND-1202-a's logs on origin/t-batch-1
 | tsc (g01) | EXIT 0 | EXIT 0 (5 s) |
 | deploy build (g03) | EXIT 0 | EXIT 0 (6 s) |
 | drawcheck ALONE (x) | PASS 44/44 (LAND-1202-a/logs/x-drawcheck-alone.txt); the batch draws nothing new on the canvas | **PASS, 44 of 44 lines (22 scenarios x upright and sideways), 0 breaches, EXIT 0 (923 s)**; pgrep 0 at start; 1-4 note shrunkOver2_5x 4.00 upright, 9.13 sideways (base 4.00 / 9.00; fails over 32) |
-| buildcheck ALONE, batch (y1) then base 1451a3bfa (y2) | PASS each (LAND-1202-a y1-y4: batch normal p95 117 / 92, base 122 / 127 ms) | y1 batch **FAIL** normal p50 53 / p95 161 / max 163 ms, easy 55 / 91 / 108, EXIT 1: **NOT ALONE** (my git commit+push ran beside it; load 2.44 at start): not a result. y2 base PASS normal 66 / 124 / 141, easy 42 / 56 / 59, EXIT 0 (load 1.72). Two clean pairs y3-y6 queued (ypair.sh) |
+| buildcheck ALONE, batch (y1) then base 1451a3bfa (y2) | PASS each (LAND-1202-a y1-y4: batch normal p95 117 / 92, base 122 / 127 ms) | y1 batch **FAIL** normal p50 53 / p95 161 / max 163 ms, easy 55 / 91 / 108, EXIT 1: **NOT ALONE** (my git commit+push ran beside it; load 2.44 at start): not a result. y2 base PASS normal 66 / 124 / 141, easy 42 / 56 / 59, EXIT 0 (load 1.72). Two clean pairs (ypair.sh: after ALL DONE, pgrep 0 and 1-minute load under 0.5 at each start; no git beside them): **y3 batch PASS normal 48 / 120 / 125, easy 42 / 60 / 61 (load 0.49); y4 base PASS 64 / 140 / 145, easy 45 / 78 / 83 (0.49); y5 batch PASS normal 58 / 136 / 155, easy 53 / 65 / 77 (0.48); y6 base PASS 74 / 138 / 160, easy 59 / 99 / 100 (0.42)**; each EXIT 0. The lead's rule (set before any result): the batch passes only if BOTH y3 and y5 are within 150 ms: both are (120, 136) |
 | artcheck, chunkcheck, knowncheck, generality (74 files, 26 literals), coverage (18 stages, 31 pieces, 5 gaps) | PASS each (g02-g07) | **PASS each, EXIT 0**: artcheck PASS; chunkcheck PASS; knowncheck PASS; generality 74 engine files, 26 literals, 26 known; coverage 18 built stages, 31 pieces, 5 known gaps (270 s) |
 | roadmapcheck (g08) | **PASS** now (the base's 38 false lines are what item 1 fixes; g08c on c8a6ee28d) | **PASS, EXIT 0** (15 s) on full history (shallow: false): read whole, 0 'no merge commit' lines, 'roadmap: 507 open, 62 done', no read failure printed |
 | timecheck (g09) | PASS (stamp count grows by the batch's own commits) | **PASS, EXIT 0**: 923 commits, 66 files, 170 stamps (base g09b: 854, 63, 166). 923 = `git rev-list --count d64312fb2..e93f25a1a` 852 + 71 since (LAND-1202-a's own commits, rmchk 7, hud31 5, 2 merges, this box's); +3 files = the ENG-RMCHK-a, ENG-HUD31-a and LAND-1203-a REPORTs |
@@ -61,7 +51,7 @@ Expected counts, each from its base file (LAND-1202-a's logs on origin/t-batch-1
 | D168 text-readers | 224/224 (LAND-1202-a p03; the batch touches no gen2/engine file and adds no text-reader) | **TOTAL tests 224, pass 224, fail 0**, every file EXIT 0: the same 16 files (hurtFloor first, 14 by the grep, cameraWall) with the same per-file counts as p03 (`diff` after normalising the count format) |
 | named: seeThrough.test | **4/4** (3 on the base) | **4/4/0, EXIT 0**: test 4 'the hearts and the lives badge never fade past reading ... (R-165.678)' ok |
 | named: roadmapcheck.test, knowncheck.test alone | 2/2, 3/3 | **2/2/0 and 3/3/0, each EXIT 0**: (a) >1 MiB of subjects still finds its merged PR; (b) a failed git read FAILs by name; knowncheck control, new list, failed read |
-| named: towerBedEnds, cameraWall, graph | 13, 3, 14 (LAND-1202-a p04, p05, b20) | towerBedEnds **13/13/0**, cameraWall **3/3/0**, each EXIT 0; graph running |
+| named: towerBedEnds, cameraWall, graph | 13, 3, 14 (LAND-1202-a p04, p05, b20) | towerBedEnds **13/13/0**, cameraWall **3/3/0**, graph **14/14/0**, each EXIT 0 |
 
 ## R-165.678's owed stills (BUILT page, fresh loads)
 

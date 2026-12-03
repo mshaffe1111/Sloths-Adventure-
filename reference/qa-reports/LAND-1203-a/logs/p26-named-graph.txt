@@ -2,3 +2,98 @@
 # tree: 4a4cd464472d (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
 # start: 4:10:52 PM ET Thu 12-03
 TAP version 13
+# Subtest: the graphs vary roll to roll, and every roll keeps the order rules and the brief
+ok 1 - the graphs vary roll to roll, and every roll keeps the order rules and the brief
+  ---
+  duration_ms: 33819.547052
+  type: 'test'
+  ...
+# Subtest: a teach node holds the section that teaches its move, a fork node a two-road section; nothing uses a move before its teach
+ok 2 - a teach node holds the section that teaches its move, a fork node a two-road section; nothing uses a move before its teach
+  ---
+  duration_ms: 3759.267303
+  type: 'test'
+  ...
+# Subtest: Easy lays Normal's graph
+ok 3 - Easy lays Normal's graph
+  ---
+  duration_ms: 13611.458198
+  type: 'test'
+  ...
+# Subtest: a stage with no brief, or a world with no graphs, takes the SPINE
+ok 4 - a stage with no brief, or a world with no graphs, takes the SPINE
+  ---
+  duration_ms: 228.579981
+  type: 'test'
+  ...
+# Subtest: length from the chunk count: quiet nodes and forks hold one section, every node at least one, no section twice (the hard no-repeat)
+ok 5 - length from the chunk count: quiet nodes and forks hold one section, every node at least one, no section twice (the hard no-repeat)
+  ---
+  duration_ms: 70684.209235
+  type: 'test'
+  ...
+# Subtest: a windowed section stands only in its stretch of the stage
+ok 6 - a windowed section stands only in its stretch of the stage
+  ---
+  duration_ms: 63060.258106
+  type: 'test'
+  ...
+# Subtest: the cadence: a hard node climbs, then its last section cools
+ok 7 - the cadence: a hard node climbs, then its last section cools
+  ---
+  duration_ms: 63521.19939
+  type: 'test'
+  ...
+# Subtest: the content deal: every content node typed, the counts the deal's give or take 1, no type over 40% or on two neighbours, floating only late
+ok 8 - the content deal: every content node typed, the counts the deal's give or take 1, no type over 40% or on two neighbours, floating only late
+  ---
+  duration_ms: 24661.778796
+  type: 'test'
+  ...
+# Subtest: a required section stands in its own reward node (the key's H), right before the signature, in the last third
+ok 9 - a required section stands in its own reward node (the key's H), right before the signature, in the last third
+  ---
+  duration_ms: 68611.005994
+  type: 'test'
+  ...
+# Subtest: a section whose laid exit leaves the corridor is swapped, never kept, whatever exitDy it declares
+ok 10 - a section whose laid exit leaves the corridor is swapped, never kept, whatever exitDy it declares
+  ---
+  duration_ms: 762.484924
+  type: 'test'
+  ...
+# Subtest: a roll its rules cannot fill FAILS, the missing piece named (Law 22): a required section whose move is never taught, never an exception
+ok 11 - a roll its rules cannot fill FAILS, the missing piece named (Law 22): a required section whose move is never taught, never an exception
+  ---
+  duration_ms: 16192.869034
+  type: 'test'
+  ...
+# Subtest: V19: in a trend-up stage the node after a descent in the last third takes a rising section, by rule (graph C, 8 seeds)
+ok 12 - V19: in a trend-up stage the node after a descent in the last third takes a rising section, by rule (graph C, 8 seeds)
+  ---
+  duration_ms: 15036.721093
+  type: 'test'
+  ...
+# Subtest: the clue (R-165.31): a bootprint decor socket on the end log is filled every roll, once, reported as dressing at the log's top
+ok 13 - the clue (R-165.31): a bootprint decor socket on the end log is filled every roll, once, reported as dressing at the log's top
+  ---
+  duration_ms: 2486.268242
+  type: 'test'
+  ...
+# Subtest: a rolled stage that climbs past the camera's reach is moved down whole: its highest platform, pickup and totem sit inside it
+ok 14 - a rolled stage that climbs past the camera's reach is moved down whole: its highest platform, pickup and totem sit inside it
+  ---
+  duration_ms: 3028.625532
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 379932.598071
+# end: 4:17:12 PM ET (380 s)
+EXIT 0
