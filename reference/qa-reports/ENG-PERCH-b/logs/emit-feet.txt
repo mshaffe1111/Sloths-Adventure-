@@ -1,0 +1,13 @@
+w1.json: 875 rows, 201 KB
+w2.json: 921 rows, 210 KB
+w3.json: 957 rows, 215 KB
+w4.json: 623 rows, 136 KB
+w5.json: 901 rows, 198 KB
+w6.json: 1141 rows, 259 KB
+w7.json: 764 rows, 168 KB
+w8.json: 1091 rows, 245 KB
+w9.json: 564 rows, 128 KB
+w10.json: 889 rows, 203 KB
+cast.json: 7361 rows, 1778 KB
+feet.json: 9 rows (the perch frames drawPerchArt places by their footing)
+EXIT 0

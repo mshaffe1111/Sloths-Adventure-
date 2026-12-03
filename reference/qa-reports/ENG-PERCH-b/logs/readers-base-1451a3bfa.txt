@@ -1,0 +1,14 @@
+src/game/mixer/stumps.test.ts: tests 3 pass 2 fail 1 (exit 1)
+    not ok 1 - a log on a stump is thin and its stump meets its underside (conditions 1)
+      name: 'AssertionError'
+src/game/helpLadder11.test.ts: tests 5 pass 5 fail 0 (exit 0)
+src/game/towerGround.test.ts: tests 3 pass 3 fail 0 (exit 0)
+src/game/perchFooting.test.ts: not on this commit
+src/game/columnDressFoot.test.ts: tests 3 pass 3 fail 0 (exit 0)
+src/game/w1NewArt.test.ts: tests 12 pass 12 fail 0 (exit 0)
+src/game/chasePiece.test.ts: tests 19 pass 19 fail 0 (exit 0)
+src/game/w1Pits.test.ts: tests 21 pass 21 fail 0 (exit 0)
+src/game/footing.test.ts: tests 3 pass 3 fail 0 (exit 0)
+src/game/rockLooks.test.ts: tests 6 pass 6 fail 0 (exit 0)
+src/game/bankCull.test.ts: tests 2 pass 2 fail 0 (exit 0)
+src/game/groundSeams.test.ts: tests 11 pass 11 fail 0 (exit 0)

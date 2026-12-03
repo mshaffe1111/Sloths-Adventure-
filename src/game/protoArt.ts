@@ -23,7 +23,7 @@ import type { Collectible, Platform } from './types.ts';
 import { sheetEpoch, trackAtlas } from './atlasLoader.ts';
 import { PROTO_FRAMES, type ProtoFrame } from './protoAtlasData.ts';
 import { KIT_FRAMES } from './kitAtlasData.ts';
-import { loadInventory } from './art/inventory.ts';
+import { frameFoot } from './art/inventory.ts';
 import { assignRockLooks, isPaintedRock, KIT_BOULDER, rockFramesOf, rockSheet, ROCK_SEAT, type RockLook } from './rockLooks.ts';
 import { PROTO2_FRAMES } from './proto2AtlasData.ts';
 import { PROTO3_FRAMES } from './proto3AtlasData.ts';
@@ -600,25 +600,8 @@ export function warmKit(w: number) {
 }
 export function protoArtReady() {
   load(1);
-  loadFoot(1);
-  if (kitWorld !== 1) { load(kitWorld); loadFoot(kitWorld); }
-  return ready.has(1) && footDone.has(1) && (kitWorld === 1 || (ready.has(kitWorld) && footDone.has(kitWorld)));
-}
-
-/** a perch frame's footing in its own pixels, as the inventory has it (R-165.104): the walk line's y and the walk span's x ends */
-interface PerchFoot { y: number; x0: number; x1: number }
-/** each sheet's perch footing (sheet 1 is World 1's props-atlas, else the kit), read from its world's inventory once (R-165.687) */
-const perchFeet = new Map<number, PerchFoot>();
-const footTried = new Set<number>(), footDone = new Set<number>();
-function loadFoot(w: number) {
-  if (footTried.has(w)) return;
-  footTried.add(w);
-  const file = w === 1 ? 'src/assets/proto/props-atlas.webp' : `src/assets/kits/w${w}.webp`;
-  // (a sheet with no perch row, or an inventory that fails to load: no perch is drawn, never one placed by a guess)
-  loadInventory(w).then((inv) => {
-    const r = inv.rows.find((q) => q.file === file && /^perch(\s|$)/.test(q.frame ?? ''));
-    if (r && r.walk_y !== null && r.walk_x0 !== null && r.walk_x1 !== null && r.walk_x1 > r.walk_x0) perchFeet.set(w, { y: r.walk_y, x0: r.walk_x0, x1: r.walk_x1 });
-  }, () => undefined).finally(() => footDone.add(w));
+  if (kitWorld !== 1) load(kitWorld);
+  return ready.has(1) && (kitWorld === 1 || ready.has(kitWorld));
 }
 
 type Name = keyof typeof PROTO_FRAMES;
@@ -1006,7 +989,8 @@ const PERCH_TUCK = 4;
 export function drawPerchArt(ctx: CanvasRenderingContext2D, _trunkX: number, perchY: number, perchRight: number, perchLeft: number): boolean {
   if (!protoArtReady()) return false;
   const own = kitWorld !== 1 && !!KIT_FRAMES[kitWorld]?.perch && ready.has(kitWorld);
-  const foot = perchFeet.get(own ? kitWorld : 1);
+  // (the frame's footing as the inventory has it; a frame the catalog gives none is not drawn, never placed by a guess)
+  const foot = frameFoot(own ? `src/assets/kits/w${kitWorld}.webp` : 'src/assets/proto/props-atlas.webp', 'perch');
   if (!foot) return false;
   const { img, f } = frameOf('perch');
   const k = (perchRight - perchLeft + 2 * PERCH_TUCK) / (foot.x1 - foot.x0);

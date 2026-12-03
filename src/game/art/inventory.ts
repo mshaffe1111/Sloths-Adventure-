@@ -8,6 +8,7 @@
  * Matt, 11-11: made things (sawn, carved, built) are never World 1 art; `byWorld(1, ...)` leaves them out unless `includeMade`.
  */
 
+import feetFile from './inventory/feet.json';
 export type Layer =
   | 'platform' | 'step' | 'soft landing' | 'climb' | 'danger look' | 'decor near' | 'decor mid' | 'backdrop'
   // a support (a pole or post that holds a bough or plank up; he does not stand on it): no scale cap (the lead, 11-14, ART-678b)
@@ -151,6 +152,21 @@ export class Inventory {
       return !(m && Number(m[1]) !== w);
     }).sort();
   }
+}
+
+/** a frame's footing in its own pixels (the inventory's walk_y, walk_x0, walk_x1): where a painter puts the line he walks on */
+export interface FrameFoot { y: number; x0: number; x1: number }
+const FEET = feetFile as unknown as InventoryFile;
+const feetRows = new Inventory(FEET).rows;
+/**
+ * The footing of frame `frame` of sheet `file` (repo path, e.g. 'src/assets/kits/w3.webp'), from inventory/feet.json: the few rows a
+ * painter places by their footing as it draws (R-165.687: every world sheet's perch), emitted with the world files and read with no wait.
+ * Null when the catalog gives it no walk line or span.
+ */
+export function frameFoot(file: string, frame: string): FrameFoot | null {
+  const r = feetRows.find((q) => q.file === file && (q.frame === frame || (q.frame ?? '').startsWith(`${frame} `)));
+  if (!r || r.walk_y === null || r.walk_x0 === null || r.walk_x1 === null || !(r.walk_x1 > r.walk_x0)) return null;
+  return { y: r.walk_y, x0: r.walk_x0, x1: r.walk_x1 };
 }
 
 // one loader a file, spelled out so the bundler gives each its own chunk and nothing else is pulled in

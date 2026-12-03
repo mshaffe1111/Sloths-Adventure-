@@ -1,0 +1,7 @@
+W1: 97 pieces, box 114-220; NEW k 0.83-1.55 (median 1.37), height 3.4-6.4 Pokey (median 5.7); TODAY k 0.27-0.58, height 1.1-2.4 Pokey; pieces with NEW k > today max: 97; k > 1 (art upscaled): 77
+W3: 32 pieces, box 190-190; NEW k 1.80-1.80 (median 1.80), height 7.4-7.4 Pokey (median 7.4); TODAY k 0.85-0.85, height 3.5-3.5 Pokey; pieces with NEW k > today max: 32; k > 1 (art upscaled): 32
+W4: 604 pieces, box 170-219; NEW k 1.19-1.51 (median 1.19), height 5.7-7.2 Pokey (median 5.7); TODAY k 0.59-0.73, height 2.8-3.5 Pokey; pieces with NEW k > today max: 604; k > 1 (art upscaled): 604
+W5: 234 pieces, box 80-220; NEW k 0.60-1.55 (median 0.60), height 2.5-6.4 Pokey (median 2.5); TODAY k 0.27-0.49, height 1.1-2.0 Pokey; pieces with NEW k > today max: 234; k > 1 (art upscaled): 86
+W9: 196 pieces, box 160-220; NEW k 1.07-1.45 (median 1.45), height 4.6-6.2 Pokey (median 6.2); TODAY k 0.39-0.66, height 1.7-2.8 Pokey; pieces with NEW k > today max: 196; k > 1 (art upscaled): 196
+W10: 121 pieces, box 220-220; NEW k 0.95-0.95 (median 0.95), height 5.7-5.7 Pokey (median 5.7); TODAY k 0.83-0.83, height 4.9-4.9 Pokey; pieces with NEW k > today max: 121; k > 1 (art upscaled): 0
+EXIT 0

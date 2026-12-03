@@ -1,0 +1,2 @@
+W3: 273 pieces, box 70-170; NEW k 0.71-1.62 (median 0.71), height 2.9-6.6 Pokey (median 2.9); TODAY k 0.46-0.82, height 1.9-3.4 Pokey; pieces with NEW k > today max: 88; k > 1 (art upscaled): 54
+EXIT 0

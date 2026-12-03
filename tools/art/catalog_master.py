@@ -881,6 +881,15 @@ def emit(args):
         with open(p, 'w') as fh:
             json.dump(body, fh, separators=(',', ':'), ensure_ascii=False); fh.write('\n')
         print(f'{name}.json: {len(rows)} rows, {os.path.getsize(p) / 1024:.0f} KB')
+    # feet.json: the rows a painter places by their footing as a frame draws (R-165.687: every world sheet's perch frame, drawPerchArt),
+    # small enough for the painter to import with no wait (the world files are lazy chunks); the same cols and rows as a world file
+    F, FR = EMIT_COLS.index('file'), EMIT_COLS.index('frame')
+    sheet = re.compile(r'^src/assets/(proto/props-atlas|kits/w\d+)\.webp$')
+    feet = [r for r in out if sheet.match(r[F] or '') and re.match(r'^perch(\s|$)', r[FR] or '')]
+    p = os.path.join(d, 'feet.json')
+    with open(p, 'w') as fh:
+        json.dump({'note': note, 'file': 'feet', 'pokey_units': round(pokey_units(), 2), 'cols': EMIT_COLS, 'rows': feet}, fh, separators=(',', ':'), ensure_ascii=False); fh.write('\n')
+    print(f'feet.json: {len(feet)} rows (the perch frames drawPerchArt places by their footing)')
     return 0
 
 
