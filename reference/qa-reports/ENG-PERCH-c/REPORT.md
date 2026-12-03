@@ -37,10 +37,15 @@ column (answer 3, waits on the pick), the rest of step 5. In order:
    drawcheck, AFTER stills W1 W3 W4 W5 W9 W10, W2 W6-W8 unchanged, 3-1 on a scratch merge into 708789804).
 92a5fce4f (the cut's phase) is draw-only like 7dbd1fa3d: perchBody 1/1, perchFooting 1/1, tsc EXIT 0 on it (logs/*-92a5fce4f.txt);
 stills c2-*.png and dumps logs/dump-c2-92a5fce4f-*.txt (every dump the same as 7dbd1fa3d's: feet = walk line, grounded, the same bark tops).
-RUNS STARTED IN MY CONTAINER AT THE LINE (D59: UNRUN until their EXIT line is read): the lock on 7dbd1fa3d (logs/lock-run-7dbd1fa3d.txt,
---out logs/lock-7dbd1fa3d.txt; ENG-PERCH-b's base run log has no --out file pushed, so compare against a fresh `--out` on 1451a3bfa);
-the full unit suite on 7dbd1fa3d (logs/unit-full-7dbd1fa3d.txt); the readers on 38142ac84 (logs/readers-fix-38142ac84.txt, 29 of 34
-rows at the line; 7dbd1fa3d differs from it only by the bake guard, so re-run the readers on the final head).
+RUNS FINISHED AFTER THE LINE (read from their EXIT lines; logs pushed):
+- The full unit suite on 7dbd1fa3d (logs/unit-full-7dbd1fa3d.txt): `# tests 4591 # pass 4588 # fail 0 # todo 3`, EXIT 0 (the 3 todo are
+  the known TODO rows, e.g. R-165.312). It shows no perchBody failure, so it read the committed test, not the one I wrote into its
+  worktree for 25 s. NOT re-run on the final code head 92a5fce4f (the phase change): the next member runs it there.
+- The lock on 7dbd1fa3d: `lock: wrote 3264 builds of 102 stages`, EXIT 0 (logs/lock-run-7dbd1fa3d.txt; --out logs/lock-7dbd1fa3d.txt).
+  NOT YET COMPARED: ENG-PERCH-b never pushed its base --out file, so the next member runs `--out` on 1451a3bfa and compares the two files.
+  The code after 7dbd1fa3d (92a5fce4f) changes only the bake, which builds no stage.
+- The readers on 38142ac84 (logs/readers-fix-38142ac84.txt): 34 of 34, EXIT 0, every row the same as the base
+  (ENG-PERCH-b/logs/readers-base-1451a3bfa.txt; stumps.test 3/2/1 fails on the base too), perchBody 1/1. NOT on the final head.
 
 ## What was done (each with its counts line)
 - **Planted (D151, by property): src/game/perchBody.test.ts.** Every picture drawn into the scene and into every offscreen canvas is
@@ -67,12 +72,12 @@ rows at the line; 7dbd1fa3d differs from it only by the bake guard, so re-run th
 - ENG-PERCH-b's line logs merged (1ce90ccb1: logs/unit-full-795933d73.txt, no EXIT line: UNRUN as b said).
 
 ## Readers (each file alone, clean worktree; base ENG-PERCH-b/logs/readers-base-1451a3bfa.txt)
-On 38142ac84 (logs/readers-fix-38142ac84.txt), 29 rows at the line, every one the same as the base: stumps.test 3/2/1 (red on the base
+On 38142ac84 (logs/readers-fix-38142ac84.txt, EXIT 0), 34 of 34, every one the same as the base: stumps.test 3/2/1 (fails on the base
 too), helpLadder11 5/5, towerGround 3/3, perchFooting 1/1, columnDressFoot 3/3, w1NewArt 12/12, chasePiece 19/19, w1Pits 21/21, footing
 3/3, rockLooks 6/6, bankCull 2/2, groundSeams 11/11, stageManifest 6/6, boughSpans 2/2, pitPocket 2/2, qaW123 8/8, groundStack 16/16,
 deepRiverLid 2/2, columnDressLay 5/5, w1Arc17 10/10, w3Thorns 7/7, pieceHook 8/8, stackViewFloor 5/5, w2NextArt 2/2, w6WheelArt 4/4,
-inventory 10/10, invDress 6/6, w2 10/10, w2Arc29 14/14. UNRUN at the line: w3, w1Arc18, brickSlots, dressArt, perchBody. NOT yet on the
-final head 7dbd1fa3d (next member).
+inventory 10/10, invDress 6/6, w2 10/10, w2Arc29 14/14, w3 10/10, w1Arc18 14/14, brickSlots 5/5, dressArt 2/2, perchBody (new) 1/1.
+NOT yet on the final code head 92a5fce4f (next member).
 
 ## Stills (AFTER of (c) at the capped size; dev build of 7dbd1fa3d; Pokey dropped over the piece and landed by physics)
 Dumps: logs/dump-c-7dbd1fa3d-a.txt, -b.txt (tools/perchshot-c.mjs: the perch's REAL draw on the page, found as the scene draw of the
