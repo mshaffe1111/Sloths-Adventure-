@@ -1,0 +1,5 @@
+L64 easy easy=true assist=1: end x 788 @10245 dir -1 run 788-909; walledEnd fall=false: OPEN: lands frame 17 x 742 on solid x 512-727 top 10260 NOT THE JUDGED PIECE (judged 736-955 top 10389) | DUMP frame 17: feet y 10260.0 (= player.y), grounded true, middle x 741.8; engine's piece solid id 59 x 512-727 top 10260.0, |feet - top| 0.0 px, middle 14.8 px past its right end (stand-off 15.8 px); search (stand-off) AGREES; +15 frames: feet y 10260.0, grounded true, x 734.2, SETTLED
+L64 easy easy=true assist=1: end x 478 @8100 dir -1 run 478-655; walledEnd fall=false: OPEN: lands frame 25 x 366 on solid x 337-634 top 8272 LANDED ON JUDGED | DUMP frame 25: feet y 8272.0 (= player.y), grounded true, middle x 366.2; engine's piece solid id 51 x 337-634 top 8272.0, |feet - top| 0.0 px, middle over it (stand-off 15.8 px); search (stand-off) AGREES; +15 frames: feet y 8272.0, grounded true, x 358.5, SETTLED
+3-1 easy: ends 2, flown 2, run not found 0; on the judged piece 1, another piece 1, walled 0, not landed 0; search vs engine disagree 0, not settled 0
+EXIT 0
+EXIT 0

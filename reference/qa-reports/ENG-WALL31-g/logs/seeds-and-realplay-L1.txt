@@ -1,0 +1,12 @@
+# provenSeeds('3-1') on FIX 3fbbdc2bc (the kit's list) and RealPlay('3-1', L) fresh builds, frozen wt-fix (probe/seeds.mts)
+3-1 listed 100 first 12: 1,4,7,8,9,11,14,18,26,27,28,31 positions of 32,65,108,113,177,182,200,272: 13,25,41,43,61,63,70,97
+/home/user/wt-fix/src/game/gen2/tower.ts:786
+    if (!mended) throw new TowerRefusal(`${m.line}: no trim or slide clears it (${why.join('; ')})`);
+                       ^
+
+TowerRefusal: tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 725 @2407 (left) has the wood at x 597-682 @2390 (24 px) 43 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the trim leaves tower: a blind running walk-off off the piece at x 743-897, y 2407: 414 px to its landing (in view: within 300); the slide lies over level wood)
+  miss: 'tower: a run end in the wrong-OPEN band: the end x 725 @2407 (left) has the wood at x 597-682 @2390 (24 px) 43 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the trim leaves tower: a blind running walk-off off the piece at x 743-897, y 2407: 414 px to its landing (in view: within 300); the slide lies over level wood)'
+}
+
+Node.js v22.23.5
+EXIT 1

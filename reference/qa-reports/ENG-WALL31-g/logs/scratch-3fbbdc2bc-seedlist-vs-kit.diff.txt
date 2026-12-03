@@ -1,0 +1,59 @@
+diff --git a/tools/engine/seedlist.ts b/tools/engine/seedlist.ts
+index fa88296b9..5a61d3b6b 100644
+--- a/tools/engine/seedlist.ts
++++ b/tools/engine/seedlist.ts
+@@ -16,8 +16,8 @@ import { buildGen2Stage, keptFoes } from '../../src/game/gen2/pipeline.ts';
+ import { listedStage, playFinish } from '../../src/game/gen2/listed.ts';
+ import { judgedOnArcs } from '../../src/game/gen2/reach.ts';
+ import { searchYield } from './yield.ts';
+-import { asPlayedBreaches, helpRoomBreaches, listJudge, quietOf as quietAt } from './listRules.ts';
+-import { hasSeedList, listVersion, loadSeedList, packPlan, provenList, provenPlan, seedListError, provenSeeds, QUIET_MAX, seedListBreaches, SEED_LIST_MIN, stageParts } from '../../src/game/gen2/seedList.ts';
++import { asPlayedBreaches, helpRoomBreaches, listedBreaches, listJudge, quietOf as quietAt, refusedLine } from './listRules.ts';
++import { hasSeedList, listVersion, loadSeedList, packPlan, provenList, provenPlan, seedListError, provenSeeds, QUIET_MAX, SEED_LIST_MIN, stageParts } from '../../src/game/gen2/seedList.ts';
+ import { PROVEN_INDEX } from '../../src/game/gen2/provenIndex.ts';
+ import { loadInventory } from '../../src/game/art/inventory.ts';
+ import { fillSlots, listFile, variantIndex, writeSeedList, type ProvenCandidate } from './seedlistFile.ts';
+@@ -49,14 +49,23 @@ if (process.argv.includes('--check')) {
+   // fails there by name: 0 proven seeds. Writing a list, below, needs no old list)
+   if (hasSeedList(id) && !(await loadSeedList(id))) { console.log(`seedlist ${id}: FAIL\n  the list did not load: ${seedListError(id)}`); process.exit(1); }
+   const L = provenList(id);
+-  const b = seedListBreaches(cfg, kit, provenSeeds(id), SEED_LIST_MIN, L ? { dict: L.dict, plans: L.plans } : undefined, also);
++  // (R-165.690: a listed roll whose build throws is refused BY NAME and the rest still checked: listRules.ts listedBreaches; with none, the
++  // same seedListBreaches as before)
++  const listed = listedBreaches(cfg, kit, provenSeeds(id), SEED_LIST_MIN, L ? { dict: L.dict, plans: L.plans } : undefined, also);
++  const b = listed.lines;
++  const out = new Set(listed.refused.map((r) => r.seed));
++  // (printed at once, before any later pass can rebuild a refused roll; none on a list with no refusal)
++  const counted = refusedLine(listed.refused, provenSeeds(id).length);
++  if (counted) console.log(`seedlist ${id}: ${counted}\n  ${listed.refused.map((r) => `${id} seed ${r.seed} ${r.difficulty}: ${r.cause}`).join('\n  ')}`);
+   // (each listed seed AS PLAY BUILDS IT, on each setting (D19): a finish that throws refused by name, ENG-DR (1); the quiet line on
+   // Normal, room for help on each setting and the dressing rows its finish lays (by inventory id, at scale) judged on the rest:
+   // listRules.ts asPlayedBreaches)
+-  b.push(...asPlayedBreaches(cfg, kit, provenSeeds(id), played, QUIET_MAX, await loadInventory(cfg.worldIndex)));
++  // (a refused roll is a breach already: the passes below judge the rest, so none rebuilds it; with no refusal, every listed seed)
++  const kept = provenSeeds(id).filter((seed) => !out.has(seed));
++  b.push(...asPlayedBreaches(cfg, kit, kept, played, QUIET_MAX, await loadInventory(cfg.worldIndex)));
+   // (R-165.662, the finish probe: each listed seed AS PLAY BUILDS IT, on the real engine from the start, on each setting: a roll with no
+   // way to the exit, even with the climb down, is refused by name; its closed floors left only by a climb down are a count line)
+-  if (probesFinish(cfg)) b.push(...finishLines([...provenSeeds(id)], (seed) => provenPlan(id, seed)));
++  if (probesFinish(cfg)) b.push(...finishLines([...kept], (seed) => provenPlan(id, seed)));
+   if (L && L.plans.length !== L.seeds.length) b.push(`${id}: ${L.seeds.length} seeds but ${L.plans.length} plans`);
+   // (the index, all the main script holds of the list, names this very list: its count and its version)
+   const ix = PROVEN_INDEX[id];
+@@ -65,13 +74,13 @@ if (process.argv.includes('--check')) {
+   if (judgedOnArcs(id)) {
+     const by = new Map<string, number>();
+     let refused = 0;
+-    for (const seed of provenSeeds(id)) {
++    for (const seed of kept) {
+       const n = new Set<string>();
+       for (const difficulty of ['normal', 'easy'] as const) { const v = buildGen2Stage({ config: cfg, kit: kit(), seed, difficulty, also }).gen2.verdicts?.[difficulty]; if (v && !v.accepted) for (const f of v.failed) n.add(f.name); }
+       if (n.size) refused++;
+       for (const x of n) by.set(x, (by.get(x) ?? 0) + 1);
+     }
+-    console.log(`seedlist ${id}: the verdicts refuse ${refused} of ${provenSeeds(id).length} listed seeds${by.size ? `; seeds refused by each name: ${[...by].sort((a, c) => c[1] - a[1]).map(([k, c]) => `${k} ${c}`).join(', ')}` : ''}`);
++    console.log(`seedlist ${id}: the verdicts refuse ${refused} of ${kept.length} listed seeds${out.size ? ` (the ${out.size} refused above not judged again)` : ''}${by.size ? `; seeds refused by each name: ${[...by].sort((a, c) => c[1] - a[1]).map(([k, c]) => `${k} ${c}`).join(', ')}` : ''}`);
+   }
+   if (row.firstRun) b.push(...await firstRunBreaches());
+   console.log(b.length ? `seedlist ${id}: FAIL\n  ${b.slice(0, 20).join('\n  ')}` : `seedlist ${id}: PASS (${provenSeeds(id).length} seeds, each clean on both settings)`);
+EXIT 0

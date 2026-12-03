@@ -1,0 +1,4 @@
+# dev build of FIX 3fbbdc2bc (kit 708789804 + d4497a5dd; src = kit + d581d2576) for the L64 Easy still: NODE_ENV=development npx vite build --mode development --outDir /tmp/claude-0/s/669281430231/scratchpad/dist-fix, frozen wt-fix
+  ../../../tmp/claude-0/s/669281430231/scratchpad/dist-fix/sw.js
+  ../../../tmp/claude-0/s/669281430231/scratchpad/dist-fix/workbox-7e5eb42b.js
+EXIT 0

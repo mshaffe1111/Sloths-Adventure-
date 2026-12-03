@@ -1,0 +1,51 @@
+# every "another piece" landing of ENG-WALL31-g logs/flymany-3-1-{normal,easy,after-easy}-fix.txt, one line each (parsed from the dumps):
+# drop = the piece's top - the run's top (px, + = down); gap = from the end to the piece's near end along his way; kind: NEIGHBOUR (a near-level piece across a gap, drop < 40), FLUSH (abuts the judged piece, same top), LOWER (a deeper piece, not the judged)
+normal     L 64 end x 764 @9904 dir +1: lands frame 18 on 825-992 top 9919 (drop +15, gap 61), judged 645-816 top 10048; feet 0.0 px off its top, middle 6.0 px past its left end, settled SETTLED: NEIGHBOUR
+normal     L 40 end x 498 @9423 dir +1: lands frame 18 on 559-737 top 9440 (drop +17, gap 61), judged 377-548 top 9562; feet 0.0 px off its top, middle 6.0 px past its left end, settled SETTLED: NEIGHBOUR
+normal     L 77 end x 670 @10281 dir -1: lands frame 18 on 450-619 top 10299 (drop +18, gap 51), judged 628-795 top 10434; feet 0.0 px off its top, middle 5.7 px past its right end, settled SETTLED: NEIGHBOUR
+normal     L 78 end x 737 @9404 dir +1: lands frame 18 on 788-967 top 9424 (drop +20, gap 51), judged 604-780 top 9553; feet 0.0 px off its top, middle 5.7 px past its left end, settled SETTLED: NEIGHBOUR
+normal     L 27 end x 479 @8116 dir +1: lands frame 18 on 530-691 top 8135 (drop +19, gap 51), judged 348-521 top 8256; feet 0.0 px off its top, middle 5.7 px past its left end, settled SETTLED: NEIGHBOUR
+normal     L 89 end x 741 @9446 dir +1: lands frame 18 on 792-969 top 9466 (drop +20, gap 51), judged 603-781 top 9602; feet 0.0 px off its top, middle 5.7 px past its left end, settled SETTLED: NEIGHBOUR
+normal     L 72 end x 730 @2411 dir -1: lands frame 28 on 352-584 top 2673 (drop +262, gap 146), judged 672-872 top 2673; feet 0.0 px off its top, middle 5.7 px past its right end, settled SETTLED: SAME-HEIGHT OTHER SIDE
+normal     L  8 end x 372 @9336 dir +1: lands frame 18 on 433-601 top 9349 (drop +13, gap 61), judged 256-420 top 9479; feet 0.0 px off its top, middle 6.0 px past its left end, settled SETTLED: NEIGHBOUR
+normal     L 19 end x 571 @10193 dir -1: lands frame 18 on 336-510 top 10210 (drop +17, gap 61), judged 520-693 top 10348; feet 0.0 px off its top, middle 6.0 px past its right end, settled SETTLED: NEIGHBOUR
+normal     L 84 end x 880 @10222 dir -1: lands frame 18 on 640-819 top 10237 (drop +15, gap 61), judged 833-997 top 10365; feet 0.0 px off its top, middle 6.0 px past its right end, settled SETTLED: NEIGHBOUR
+normal     L100 end x 768 @10203 dir -1: lands frame 18 on 553-717 top 10222 (drop +19, gap 51), judged 729-901 top 10355; feet 0.0 px off its top, middle 5.7 px past its right end, settled SETTLED: NEIGHBOUR
+normal     L 67 end x 430 @9844 dir +1: lands frame 18 on 491-670 top 9861 (drop +17, gap 61), judged 309-481 top 9993; feet 0.0 px off its top, middle 6.0 px past its left end, settled SETTLED: NEIGHBOUR
+normal     L 32 end x 943 @10508 dir -1: lands frame 18 on 704-882 top 10523 (drop +15, gap 61), judged 800-1224 top 10696; feet 0.0 px off its top, middle 6.0 px past its right end, settled SETTLED: NEIGHBOUR
+normal     L 22 end x 464 @9072 dir -1: lands frame 18 on 250-413 top 9090 (drop +18, gap 51), judged 424-601 top 9224; feet 0.0 px off its top, middle 5.7 px past its right end, settled SETTLED: NEIGHBOUR
+normal     L 97 end x 915 @9172 dir -1: lands frame 18 on 688-854 top 9186 (drop +14, gap 61), judged 864-1027 top 9315; feet 0.0 px off its top, middle 6.0 px past its right end, settled SETTLED: NEIGHBOUR
+normal     L 60 end x 455 @8247 dir -1: lands frame 25 on 276-376 top 8424 (drop +177, gap 79), judged none; feet 0.0 px off its top, middle over it, settled SETTLED: FLUSH
+normal     L 22 end x 494 @2278 dir +1: lands frame 25 on 599-1197 top 2460 (drop +182, gap 105), judged none; feet 0.0 px off its top, middle over it, settled SETTLED: FLUSH
+normal     L 19 end x 502 @2238 dir +1: lands frame 25 on 595-742 top 2419 (drop +181, gap 93), judged none; feet 0.0 px off its top, middle over it, settled SETTLED: FLUSH
+normal     L 74 end x 463 @8675 dir -1: lands frame 18 on 224-402 top 8689 (drop +14, gap 61), judged 414-582 top 8818; feet 0.0 px off its top, middle 6.0 px past its right end, settled SETTLED: NEIGHBOUR
+normal: NEIGHBOUR 15, FLUSH 3, LOWER 0, SAME-HEIGHT OTHER SIDE 1
+easy       L 64 end x 788 @10245 dir -1: lands frame 17 on 512-727 top 10260 (drop +15, gap 61), judged 736-955 top 10389; feet 0.0 px off its top, middle 14.8 px past its right end, settled SETTLED: NEIGHBOUR
+easy       L 77 end x 766 @10269 dir -1: lands frame 18 on 498-715 top 10287 (drop +18, gap 51), judged 724-939 top 10422; feet 0.0 px off its top, middle 5.7 px past its right end, settled SETTLED: NEIGHBOUR
+easy       L 78 end x 641 @9387 dir +1: lands frame 18 on 692-919 top 9407 (drop +20, gap 51), judged 460-684 top 9536; feet 0.0 px off its top, middle 5.7 px past its left end, settled SETTLED: NEIGHBOUR
+easy       L 27 end x 575 @8104 dir +1: lands frame 18 on 626-835 top 8123 (drop +19, gap 51), judged 396-617 top 8244; feet 0.0 px off its top, middle 5.7 px past its left end, settled SETTLED: NEIGHBOUR
+easy       L 89 end x 645 @9446 dir +1: lands frame 18 on 696-921 top 9466 (drop +20, gap 51), judged 459-685 top 9602; feet 0.0 px off its top, middle 5.7 px past its left end, settled SETTLED: NEIGHBOUR
+easy       L 68 end x 641 @10895 dir +1: lands frame 17 on 702-1029 top 10911 (drop +16, gap 61), judged 438-691 top 11016; feet 0.0 px off its top, middle 14.8 px past its left end, settled SETTLED: NEIGHBOUR
+easy       L 88 end x 640 @2403 dir -1: lands frame 25 on 377-557 top 2563 (drop +160, gap 83), judged 524-773 top 2671; feet 0.0 px off its top, middle over it, settled SETTLED: LOWER
+easy: NEIGHBOUR 6, FLUSH 0, LOWER 1, SAME-HEIGHT OTHER SIDE 0
+after-easy L 64 end x 764 @9904 dir +1: lands frame 18 on 825-992 top 9919 (drop +15, gap 61), judged 645-816 top 10048; feet 0.0 px off its top, middle 6.0 px past its left end, settled SETTLED: NEIGHBOUR
+after-easy L 40 end x 498 @9423 dir +1: lands frame 18 on 559-737 top 9440 (drop +17, gap 61), judged 377-548 top 9562; feet 0.0 px off its top, middle 6.0 px past its left end, settled SETTLED: NEIGHBOUR
+after-easy L 77 end x 670 @10281 dir -1: lands frame 18 on 450-619 top 10299 (drop +18, gap 51), judged 628-795 top 10434; feet 0.0 px off its top, middle 5.7 px past its right end, settled SETTLED: NEIGHBOUR
+after-easy L 78 end x 737 @9404 dir +1: lands frame 18 on 788-967 top 9424 (drop +20, gap 51), judged 604-780 top 9553; feet 0.0 px off its top, middle 5.7 px past its left end, settled SETTLED: NEIGHBOUR
+after-easy L 27 end x 479 @8116 dir +1: lands frame 18 on 530-691 top 8135 (drop +19, gap 51), judged 348-521 top 8256; feet 0.0 px off its top, middle 5.7 px past its left end, settled SETTLED: NEIGHBOUR
+after-easy L 89 end x 741 @9446 dir +1: lands frame 18 on 792-969 top 9466 (drop +20, gap 51), judged 603-781 top 9602; feet 0.0 px off its top, middle 5.7 px past its left end, settled SETTLED: NEIGHBOUR
+after-easy L 72 end x 730 @2411 dir -1: lands frame 28 on 352-584 top 2673 (drop +262, gap 146), judged 672-872 top 2673; feet 0.0 px off its top, middle 5.7 px past its right end, settled SETTLED: SAME-HEIGHT OTHER SIDE
+after-easy L  8 end x 372 @9336 dir +1: lands frame 18 on 433-601 top 9349 (drop +13, gap 61), judged 256-420 top 9479; feet 0.0 px off its top, middle 6.0 px past its left end, settled SETTLED: NEIGHBOUR
+after-easy L 19 end x 571 @10193 dir -1: lands frame 18 on 336-510 top 10210 (drop +17, gap 61), judged 520-693 top 10348; feet 0.0 px off its top, middle 6.0 px past its right end, settled SETTLED: NEIGHBOUR
+after-easy L 84 end x 880 @10222 dir -1: lands frame 18 on 640-819 top 10237 (drop +15, gap 61), judged 833-997 top 10365; feet 0.0 px off its top, middle 6.0 px past its right end, settled SETTLED: NEIGHBOUR
+after-easy L100 end x 768 @10203 dir -1: lands frame 18 on 553-717 top 10222 (drop +19, gap 51), judged 729-901 top 10355; feet 0.0 px off its top, middle 5.7 px past its right end, settled SETTLED: NEIGHBOUR
+after-easy L 67 end x 430 @9844 dir +1: lands frame 18 on 491-670 top 9861 (drop +17, gap 61), judged 309-481 top 9993; feet 0.0 px off its top, middle 6.0 px past its left end, settled SETTLED: NEIGHBOUR
+after-easy L 32 end x 943 @10508 dir -1: lands frame 18 on 704-882 top 10523 (drop +15, gap 61), judged 800-1224 top 10696; feet 0.0 px off its top, middle 6.0 px past its right end, settled SETTLED: NEIGHBOUR
+after-easy L 22 end x 464 @9072 dir -1: lands frame 18 on 250-413 top 9090 (drop +18, gap 51), judged 424-601 top 9224; feet 0.0 px off its top, middle 5.7 px past its right end, settled SETTLED: NEIGHBOUR
+after-easy L 97 end x 915 @9172 dir -1: lands frame 18 on 688-854 top 9186 (drop +14, gap 61), judged 864-1027 top 9315; feet 0.0 px off its top, middle 6.0 px past its right end, settled SETTLED: NEIGHBOUR
+after-easy L 60 end x 455 @8247 dir -1: lands frame 25 on 276-376 top 8424 (drop +177, gap 79), judged none; feet 0.0 px off its top, middle over it, settled SETTLED: FLUSH
+after-easy L 22 end x 494 @2278 dir +1: lands frame 25 on 599-1197 top 2460 (drop +182, gap 105), judged none; feet 0.0 px off its top, middle over it, settled SETTLED: FLUSH
+after-easy L 19 end x 502 @2238 dir +1: lands frame 25 on 595-742 top 2419 (drop +181, gap 93), judged none; feet 0.0 px off its top, middle over it, settled SETTLED: FLUSH
+after-easy L 74 end x 463 @8675 dir -1: lands frame 18 on 224-402 top 8689 (drop +14, gap 61), judged 414-582 top 8818; feet 0.0 px off its top, middle 6.0 px past its right end, settled SETTLED: NEIGHBOUR
+after-easy: NEIGHBOUR 15, FLUSH 3, LOWER 0, SAME-HEIGHT OTHER SIDE 1
+EXIT 0
