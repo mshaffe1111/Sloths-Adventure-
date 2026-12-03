@@ -1,6 +1,10 @@
 # KIT-W3a-as REPORT (R-165.664 part 2: the way on cuts in over a read card; 3-1 READY polish)
 
 ## EXACT NEXT STEP (stamped 8:19 PM ET Wed 12-02)
+0. THE LEAD'S RULING (after this report): the STRICT bound stands (arrival + the card's reading time + 1 s = 6.0 s here). So
+   R-165.664 stays OPEN with the 0.53 s gap. Tomorrow: first make tools/engine/climbDownWait.ts's --check strict (bound from arrival;
+   it will then go RED 400/400 on 9f348921c, as it should), then work the 1.53 s before 'Stand still' (or the two teach beats sharing
+   one spot) and the walked sweep (step 3). The '0 late' in Counts is by the looser bound and is NOT a DONE claim.
 1. All runs are finished and committed; nothing is left running in this container. clipcheck PASS (83 known), EXIT 0.
 2. THE LEAD'S CALL on the DONE bound (below, "One honest gap"): by the card-up-when-asked reading the sweep is 400/400 on time; by the
    strictest reading (arrival + the card's 5.0 s + 1 s = 6.0 s) every run is 0.53 s over, because 'Stand still...' itself starts 1.53 s
