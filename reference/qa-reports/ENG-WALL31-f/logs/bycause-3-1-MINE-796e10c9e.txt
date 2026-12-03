@@ -188,3 +188,22 @@ seed 186 easy OK
 seed 187 easy OK
 seed 188 easy OK
 seed 189 easy OK
+seed 190 easy OK
+seed 191 easy OK
+seed 192 easy OK
+seed 193 easy OK
+seed 194 easy OK
+seed 195 easy OK
+seed 196 easy OK
+seed 197 easy REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 900-1142, y 2718: 501 px to its landing (in view: within 300)
+seed 198 easy REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 892-1138, y 2758: 514 px to its landing (in view: within 300)
+seed 199 easy OK
+seed 200 easy OK
+COUNTS seeds 1-200: easy OK 154, easy refused 44, normal refused 2, R-165.668 cause 35
+  CAUSE 29 blind running walk-off off a piece within catchW of the side (R-165.668 cause)
+  CAUSE 6 blind drop off a piece within catchW of the side (R-165.668 cause)
+  CAUSE 4 blind running walk-off off a piece mid-tower (R-165.683)
+  CAUSE 3 blind drop off a piece mid-tower (R-165.683)
+  CAUSE 1 errors: ["dark: a step off lands him # px from a dark rim, under his stopping distance # px (easy), its light asleep: the rim at x #, y # (right end of #-#) ont
+  CAUSE 1 Normal's plan refused on Easy: tower: unmendable miss: tower: a catch passes its storey: the catch at x #-#, y #, where the vine at x # stops, hands him past it
+EXIT 0

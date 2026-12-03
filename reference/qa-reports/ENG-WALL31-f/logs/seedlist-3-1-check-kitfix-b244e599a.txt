@@ -8,3 +8,23 @@ seedlist 3-1: refused 8 of 100 listed: unmendable miss: tower: a blind running w
   3-1 seed 182 easy: unmendable miss: tower: a blind running walk-off off the piece
   3-1 seed 200 easy: unmendable miss: tower: a blind running walk-off off the piece
   3-1 seed 272 easy: unmendable miss: tower: a blind running walk-off off the piece
+/tmp/claude-0/s/840881552427/scratchpad/wt-kitfix2/src/game/gen2/tower.ts:786
+    if (!mended) throw new TowerRefusal(`${m.line}: no trim or slide clears it (${why.join('; ')})`);
+                       ^
+
+TowerRefusal: tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 725 @2407 (left) has the wood at x 597-682 @2390 (24 px) 43 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the trim leaves tower: a blind running walk-off off the piece at x 743-897, y 2407: 414 px to its landing (in view: within 300); the slide lies over level wood)
+    at mendBandEnds (/tmp/claude-0/s/840881552427/scratchpad/wt-kitfix2/src/game/gen2/tower.ts:786:24)
+    at lay (/tmp/claude-0/s/840881552427/scratchpad/wt-kitfix2/src/game/gen2/tower.ts:514:18)
+    at towerCatches (/tmp/claude-0/s/840881552427/scratchpad/wt-kitfix2/src/game/gen2/tower.ts:522:30)
+    at floorY (/tmp/claude-0/s/840881552427/scratchpad/wt-kitfix2/src/game/gen2/pipeline.ts:2757:21)
+    at layStage (/tmp/claude-0/s/840881552427/scratchpad/wt-kitfix2/src/game/gen2/pipeline.ts:3361:5)
+    at assemble (/tmp/claude-0/s/840881552427/scratchpad/wt-kitfix2/src/game/gen2/pipeline.ts:4460:16)
+    at buildRolledOn (/tmp/claude-0/s/840881552427/scratchpad/wt-kitfix2/src/game/gen2/pipeline.ts:5321:15)
+    at <anonymous> (/tmp/claude-0/s/840881552427/scratchpad/wt-kitfix2/src/game/gen2/pipeline.ts:5259:44)
+    at withSetting (/tmp/claude-0/s/840881552427/scratchpad/wt-kitfix2/src/game/settingDials.ts:45:12)
+    at buildRolled (/tmp/claude-0/s/840881552427/scratchpad/wt-kitfix2/src/game/gen2/pipeline.ts:5259:10) {
+  miss: 'tower: a run end in the wrong-OPEN band: the end x 725 @2407 (left) has the wood at x 597-682 @2390 (24 px) 43 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the trim leaves tower: a blind running walk-off off the piece at x 743-897, y 2407: 414 px to its landing (in view: within 300); the slide lies over level wood)'
+}
+
+Node.js v22.23.5
+EXIT 1

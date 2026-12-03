@@ -1,0 +1,18 @@
+mine vs fix by seed, seeds 1-200 (bycause.mts; Normal built, its plan replayed on Easy)
+refused on FIX, OK on MINE: 12
+  seed 22 easy REFUSED blind running walk-off
+  seed 24 NORMAL THROWS wrong-OPEN band
+  seed 32 easy REFUSED blind running walk-off
+  seed 65 easy REFUSED blind running walk-off
+  seed 108 easy REFUSED blind running walk-off
+  seed 113 easy REFUSED blind drop
+  seed 124 easy REFUSED blind drop
+  seed 150 easy REFUSED blind running walk-off
+  seed 177 easy REFUSED blind drop
+  seed 182 easy REFUSED blind running walk-off
+  seed 196 easy REFUSED blind running walk-off
+  seed 200 easy REFUSED blind running walk-off
+refused on MINE, OK on FIX: 0
+refused on both, the line differs: 0
+NEW on FIX by kind: {('easy REFUSED', 'blind running walk-off'): 8, ('NORMAL THROWS', 'wrong-OPEN band'): 1, ('easy REFUSED', 'blind drop'): 3}
+EXIT 0
