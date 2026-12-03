@@ -1,0 +1,4 @@
+# cmd: node tools/perf/buildcheck.mjs  (in a worktree at c8a6ee28d15b, node_modules linked: package.json, package-lock.json, vite.config.ts and buildcheck.mjs are identical on both trees)
+# tree: c8a6ee28d15b
+# start: 8:06:12 PM ET Wed 12-02
+pgrep at start: 2 processes; uptime:  01:06:12 up 14 min,  0 user,  load average: 2.69, 2.96, 1.91
