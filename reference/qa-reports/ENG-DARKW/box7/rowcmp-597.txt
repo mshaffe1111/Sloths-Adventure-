@@ -1,0 +1,1 @@
+rows base 360 head 360: same 360, moved 0; base rows with a give-up: none

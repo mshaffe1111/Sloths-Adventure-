@@ -1,0 +1,6 @@
+R1 normal 3: REFUSED beats 0/14 codeErrors 0  laid=undefined
+    flags: 5448 px of way apart after the flag at x 338, y 6781 (900-4000)
+R1 easy 3: REFUSED beats 0/14 codeErrors 0  laid=undefined
+    flags: 5448 px of way apart after the flag at x 338, y 6781 (900-4000)
+    flags: 5690 px of way apart after the flag at x 632, y 6781 (900-4000)
+R1 COUNTS: 2 rolls, 0 clean, 2 refused, 0/2 with every beat laid as asked

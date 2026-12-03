@@ -1,0 +1,191 @@
+TAP version 13
+# Subtest: the brick: World 6 lays the one lifted dark (its props and emitters ARE gen2/dark.ts's)
+ok 1 - the brick: World 6 lays the one lifted dark (its props and emitters ARE gen2/dark.ts's)
+  ---
+  duration_ms: 0.698066
+  type: 'test'
+  ...
+# Subtest: the brick on a real World 3 row, EVERY roll (1-40, both settings): 3-1's drops lie in the dark; every light inside the dark sleeps, EXCEPT the landings you reach from outside it: the cave mouth is lit; and the verdicts hold: darkGaps, darkFlags, darkLandings
+ok 2 - the brick on a real World 3 row, EVERY roll (1-40, both settings): 3-1's drops lie in the dark; every light inside the dark sleeps, EXCEPT the landings you reach from outside it: the cave mouth is lit; and the verdicts hold: darkGaps, darkFlags, darkLandings
+  ---
+  duration_ms: 224159.101423
+  type: 'test'
+  ...
+# Subtest: the lay leaves every other stage as it was: a stage with no glowworm dark (World 1's, World 6's firefly dark) builds with no glowworm counter in its gen2 extras (lockall moved 37 stages' proto.gen2 when glowFlags wrote it everywhere)
+ok 3 - the lay leaves every other stage as it was: a stage with no glowworm dark (World 1's, World 6's firefly dark) builds with no glowworm counter in its gen2 extras (lockall moved 37 stages' proto.gen2 when glowFlags wrote it everywhere)
+  ---
+  duration_ms: 1636.943576
+  type: 'test'
+  ...
+# Subtest: ruling A: the glowworms' dark is the grotto's air: 3-1's first draft roll builds with its flags standing in it (the fireflies' dark keeps the rule)
+ok 4 - ruling A: the glowworms' dark is the grotto's air: 3-1's first draft roll builds with its flags standing in it (the fireflies' dark keeps the rule)
+  ---
+  duration_ms: 3573.032597
+  type: 'test'
+  ...
+# Subtest: darkFlags: a flag in the glowworms' dark with no glow lit within 1 s of standing at it: RED (its glowworms taken away); the roll as laid: GREEN
+ok 5 - darkFlags: a flag in the glowworms' dark with no glow lit within 1 s of standing at it: RED (its glowworms taken away); the roll as laid: GREEN
+  ---
+  duration_ms: 3546.995272
+  type: 'test'
+  ...
+# Subtest: the wake reaches below, bounded: a stop at a real rim wakes the light over its landing under him, never one in the shaft far below (one dark over the whole shaft: the reach bounds it, not a stretch's box)
+ok 6 - the wake reaches below, bounded: a stop at a real rim wakes the light over its landing under him, never one in the shaft far below (one dark over the whole shaft: the reach bounds it, not a stretch's box)
+  ---
+  duration_ms: 3534.532737
+  type: 'test'
+  ...
+# Subtest: RimWatch: a rim's piece he left some other way is no crossing when he later walks past its end on ground below it
+ok 7 - RimWatch: a rim's piece he left some other way is no crossing when he later walks past its end on ground below it
+  ---
+  duration_ms: 3706.242237
+  type: 'test'
+  ...
+# Subtest: RimWatch: a climb down a trunk past a dark rim is its own kind ('climbed'), never 'went over', and 'lit 1 s ahead' does not count it; the same pass as a drop: RED
+ok 8 - RimWatch: a climb down a trunk past a dark rim is its own kind ('climbed'), never 'went over', and 'lit 1 s ahead' does not count it; the same pass as a drop: RED
+  ---
+  duration_ms: 3848.616143
+  type: 'test'
+  ...
+# Subtest: 'every gap lit 1 s ahead' (litAhead): walked off a dark rim at once, before its landing's light: RED
+ok 9 - 'every gap lit 1 s ahead' (litAhead): walked off a dark rim at once, before its landing's light: RED
+  ---
+  duration_ms: 3585.8674
+  type: 'test'
+  ...
+# Subtest: 'every gap lit 1 s ahead' (litAhead): stood still until the landing woke and a second more, then walked off: GREEN on Normal; Easy asks 1.6 s
+ok 10 - 'every gap lit 1 s ahead' (litAhead): stood still until the landing woke and a second more, then walked off: GREEN on Normal; Easy asks 1.6 s
+  ---
+  duration_ms: 3677.912787
+  type: 'test'
+  ...
+# Subtest: the cave mouth is lit (ruling (ii)): adult Easy roll 30 drops in from OUTSIDE the dark (x 175) onto a piece whose rim light is laid awake: darkLandings GREEN; that entry landing asleep: RED, the drop named
+ok 11 - the cave mouth is lit (ruling (ii)): adult Easy roll 30 drops in from OUTSIDE the dark (x 175) onto a piece whose rim light is laid awake: darkLandings GREEN; that entry landing asleep: RED, the drop named
+  ---
+  duration_ms: 3403.079866
+  type: 'test'
+  ...
+# Subtest: a hop rim's step-off landing is lit (the lead's ruling A, 11-25): a SHAPE toy on a real hop rim (hopStep): its step-off piece ends 13 px behind his touchdown; the lay's second light over that touchdown lights it (darkLandings GREEN); the lay without the second lights: RED, the hop rim named
+ok 12 - a hop rim's step-off landing is lit (the lead's ruling A, 11-25): a SHAPE toy on a real hop rim (hopStep): its step-off piece ends 13 px behind his touchdown; the lay's second light over that touchdown lights it (darkLandings GREEN); the lay without the second lights: RED, the hop rim named
+  ---
+  duration_ms: 31207.937651
+  type: 'test'
+  ...
+# Subtest: a RUN off a rim with no stop is judged where it lands (darkLandings (iii), ENG-DARK box 14): Normal roll 3 runs off x 442, y 5351 (no stop there) and comes down 36 px from the sleeping rim at x 214, y 5811; the lay wakes that light (GREEN); asleep again: RED, the running step off named
+ok 13 - a RUN off a rim with no stop is judged where it lands (darkLandings (iii), ENG-DARK box 14): Normal roll 3 runs off x 442, y 5351 (no stop there) and comes down 36 px from the sleeping rim at x 214, y 5811; the lay wakes that light (GREEN); asleep again: RED, the running step off named
+  ---
+  duration_ms: 2481.025734
+  type: 'test'
+  ...
+# Subtest: RimWatch: a grounded slide on the edge grace that turns back is no going over (the lead's ruling, 11-25: child Easy 21 x 191 slid 2 px past and turned); a real step off still is
+ok 14 - RimWatch: a grounded slide on the edge grace that turns back is no going over (the lead's ruling, 11-25: child Easy 21 x 191 slid 2 px past and turned); a real step off still is
+  ---
+  duration_ms: 7126.676756
+  type: 'test'
+  ...
+# Subtest: RimWatch: a jump UP over a rim onto higher ground is no crossing (the lead's ruling, 11-25: middle Easy 1 x 517 passed 161 px above it); the same jump coming down below the rim is
+ok 15 - RimWatch: a jump UP over a rim onto higher ground is no crossing (the lead's ruling, 11-25: middle Easy 1 x 517 passed 161 px above it); the same jump coming down below the rim is
+  ---
+  duration_ms: 7349.379809
+  type: 'test'
+  ...
+# Subtest: a wall rim's light hangs no deeper than a stop on the rim reaches (GLOW_REACH.down): a SHAPE toy, a deep drop on a real rim (deepDrop): its light hangs within the reach and a stop wakes it (darkGaps GREEN); its light hung over the landing as before, past the reach: RED
+ok 16 - a wall rim's light hangs no deeper than a stop on the rim reaches (GLOW_REACH.down): a SHAPE toy, a deep drop on a real rim (deepDrop): its light hangs within the reach and a stop wakes it (darkGaps GREEN); its light hung over the landing as before, past the reach: RED
+  ---
+  duration_ms: 4052.733635
+  type: 'test'
+  ...
+# Subtest: an edge BEHIND a dark-rim drop's landing is no edge he lands toward (the lead's ruling (i)): a SHAPE toy, a deep drop on a real rim whose landing piece ends 60 px behind his touchdown (BEHIND), out of that drop's light: darkLandings GREEN; that edge judged as one he lands toward: RED (the plant)
+ok 17 - an edge BEHIND a dark-rim drop's landing is no edge he lands toward (the lead's ruling (i)): a SHAPE toy, a deep drop on a real rim whose landing piece ends 60 px behind his touchdown (BEHIND), out of that drop's light: darkLandings GREEN; that edge judged as one he lands toward: RED (the plant)
+  ---
+  duration_ms: 3684.21314
+  type: 'test'
+  ...
+# Subtest: a RUN off an edge with its OWN dark stop is judged too: Normal roll 22's run off piece 106's left end (699, 5658) is a rim to stop at for the rim it meets (GREEN; planted: such an edge skipped)
+ok 18 - a RUN off an edge with its OWN dark stop is judged too: Normal roll 22's run off piece 106's left end (699, 5658) is a rim to stop at for the rim it meets (GREEN; planted: such an edge skipped)
+  ---
+  duration_ms: 3251.793122
+  type: 'test'
+  ...
+# Subtest: RimWatch: a put-back (a rescue) from a rim's piece to past its end is no crossing: the watch starts again where he is put (GREEN; planted: put() a no-op)
+ok 19 - RimWatch: a put-back (a rescue) from a rim's piece to past its end is no crossing: the watch starts again where he is put (GREEN; planted: put() a no-op)
+  ---
+  duration_ms: 3616.20307
+  type: 'test'
+  ...
+# Subtest: RimWatch without the put-back (the old watch): the same put across the rim counts it gone over, its landing dark (RED)
+ok 20 - RimWatch without the put-back (the old watch): the same put across the rim counts it gone over, its landing dark (RED)
+  ---
+  duration_ms: 3871.724633
+  type: 'test'
+  ...
+# Subtest: the first-timer creeps the root unseen under its ocelot: on it, across, never seen, never hit, both settings, 16 rolls
+ok 21 - the first-timer creeps the root unseen under its ocelot: on it, across, never seen, never hit, both settings, 16 rolls
+  ---
+  duration_ms: 23117.069099
+  type: 'test'
+  ...
+# Subtest: PLANTS: without the wait he is seen; without the light (Prey.lit false) the same creep is never seen
+ok 22 - PLANTS: without the wait he is seen; without the light (Prey.lit false) the same creep is never seen
+  ---
+  duration_ms: 31574.588721
+  type: 'test'
+  ...
+# Subtest: his creep on the root is the root's 85 px/s; PLANT the rope's own speed away and it is 120
+ok 23 - his creep on the root is the root's 85 px/s; PLANT the rope's own speed away and it is 120
+  ---
+  duration_ms: 834.104057
+  type: 'test'
+  ...
+# flown: 53/128 presses land in light (41.4% of the cycle), press to touchdown 0.57 s, worst wait 3.75 s
+# Subtest: the puff's light: put at the rim with the puff dark, the bot stands until it has been lit 1 s, drops, and lands in light (GREEN)
+ok 24 - the puff's light: put at the rim with the puff dark, the bot stands until it has been lit 1 s, drops, and lands in light (GREEN)
+  ---
+  duration_ms: 27214.986331
+  type: 'test'
+  ...
+# Subtest: put at the rim as the puff's window is closing (lit 2.8 s, 0.4 s left: less than the way down): he does not drop into it; he waits for the next window and lands in light (GREEN)
+ok 25 - put at the rim as the puff's window is closing (lit 2.8 s, 0.4 s left: less than the way down): he does not drop into it; he waits for the next window and lands in light (GREEN)
+  ---
+  duration_ms: 14929.348527
+  type: 'test'
+  ...
+# Subtest: PLANT the puff's light off: the bot waits at the rim forever (RED), and darkGaps names the rim (RED)
+ok 26 - PLANT the puff's light off: the bot waits at the rim forever (RED), and darkGaps names the rim (RED)
+  ---
+  duration_ms: 13227.982403
+  type: 'test'
+  ...
+# Subtest: the laid row's verdicts: darkGaps keeps the puff's 3.2 s window; the light off, it names the rim; no warn, levelCheck refuses the puff (RED)
+ok 27 - the laid row's verdicts: darkGaps keeps the puff's 3.2 s window; the light off, it names the rim; no warn, levelCheck refuses the puff (RED)
+  ---
+  duration_ms: 12880.385077
+  type: 'test'
+  ...
+# Subtest: the bot's wait for a clocked light REMOVED (noGlowWait, rule 21's plant): put at the rim with the puff dark, he drops on the dark (RED)
+ok 28 - the bot's wait for a clocked light REMOVED (noGlowWait, rule 21's plant): put at the rim with the puff dark, he drops on the dark (RED)
+  ---
+  duration_ms: 7272.979
+  type: 'test'
+  ...
+# Subtest: flown (3-1.md 'A drop on a puff's light'): from a stand 30 px from the rim, a press that sees the landing lit lands in light 38-42% of the cycle
+ok 29 - flown (3-1.md 'A drop on a puff's light'): from a stand 30 px from the rim, a press that sees the landing lit lands in light 38-42% of the cycle
+  ---
+  duration_ms: 4320.051593
+  type: 'test'
+  ...
+# Subtest: the brick lays it: the recipe is zones.ts's data (SPORE, 3-1's beat), and the glowworms' dark the brick lays over a puff shelf hangs the puff's clocked light over that landing, no glowworm
+ok 30 - the brick lays it: the recipe is zones.ts's data (SPORE, 3-1's beat), and the glowworms' dark the brick lays over a puff shelf hangs the puff's clocked light over that landing, no glowworm
+  ---
+  duration_ms: 3463.785053
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 323285.411567

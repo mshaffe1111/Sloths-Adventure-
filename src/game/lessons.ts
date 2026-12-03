@@ -12,10 +12,11 @@ import { ctestEnabled } from './playRecorder.ts';
 import type { GuideLine, TopicId } from './dotGuide.ts';
 import { dotLine, gestureMove, targetTopic } from './dotLines.ts';
 import { waterNear } from './river.ts';
+import { wayDownTrunk } from './vinePair.ts';
 
 export type LessonId =
   | 'foe' | 'nostomp' | 'eagle' | 'tough'
-  | 'gap' | 'climb' | 'swing' | 'bounce' | 'crumble' | 'moving' | 'water'
+  | 'gap' | 'climb' | 'climbdown' | 'swing' | 'bounce' | 'crumble' | 'moving' | 'water'
   | 'fruit' | 'heart' | 'cage' | 'idol' | 'power' | 'checkpoint' | 'shrine' | 'rope';
 
 export type InputMode = 'screen' | 'pad' | 'keys';
@@ -129,6 +130,19 @@ export const LESSONS: Record<LessonId, Lesson> = {
         { how: 'S or ↓', what: 'Come back down' },
         { how: 'Space', what: 'Leap off', sub: 'a big jump away from the trunk' },
       ],
+    },
+  },
+  // (a trunk whose top is the floor he stands on: its way on can be DOWN the trunk, and only the Journal and What's New said so; Matt on 3-1,
+  // R-165.662: "No way down I could see". Said in play at the first one, the climb lesson's own down line, lesson.climb.down)
+  climbdown: {
+    id: 'climbdown',
+    title: 'Down a tree',
+    face: 'face_cheer',
+    intro: 'A trunk can go down as well as up. At its top, slide down and Pokey climbs all the way down.',
+    lines: {
+      screen: [{ glyph: 'down', how: 'Slide down at the top', what: 'Climb down' }],
+      pad: [{ how: 'Pad ↓ at the top', what: 'Climb down' }],
+      keys: [{ how: 'S or ↓ at the top', what: 'Climb down' }],
     },
   },
   swing: {
@@ -390,6 +404,9 @@ export const NEAR = { foe: 400, thing: 340, climb: 170, dy: 230 } as const;
 export const SWING_SPAN = { grabX: 60, below: 30 } as const;
 
 /** lessons about something that cannot hurt him: the breather after one of them does not hold back a lesson about a danger ahead */
+/** the lessons that are the way on from where he stands: pickLesson asks the climb down only at a way-down trunk's top (atWayDownTop),
+ *  where it is the one move that takes him on (dotGuide.ts GuideLine.wayOn, R-165.664) */
+export const WAY_ON_LESSONS: ReadonlySet<LessonId> = new Set<LessonId>(['climbdown']);
 export const HARMLESS_LESSONS: ReadonlySet<LessonId> = new Set<LessonId>(['fruit', 'heart', 'idol', 'power', 'checkpoint', 'shrine', 'cage']);
 
 /** the lesson to show now, if something new is close ahead; the foe lesson first, then the rest by how soon they matter */
@@ -421,7 +438,13 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
       if (ps[i + 1].x - edge > 60 && edge >= s.px && edge - s.px <= NEAR.thing && onScreen(edge, s.py)) return 'gap';
     }
   }
-  if (want('climb') && s.vines.some((v) => v.vineType === 'tree_climb' && Math.abs(v.x - s.px) <= NEAR.climb && s.py >= v.topY - 40 && s.py <= v.bottomY + 90 && onScreen(v.x, s.py))) return 'climb';
+  // (a trunk whose top is a floor, on the floor he stands on: the way on can be down it, and a top flush with the floor reads as a stump;
+  // the climb down, said once at the first one. R-165.662: 3-1's tower turns at its walls by trunks, 2 to 8 of them a roll)
+  const atWayDownTop = (v: LessonScene['vines'][number]) => s.py >= v.topY - 12 && s.py <= v.topY + 14 && wayDownTrunk(v, s.platforms);
+  // (at such a top the way on is down: the climb down first, and the grab is never asked of that trunk, there is no trunk to flick up
+  // into, he stands on it. 3-1 seed 4 Easy sideways: 'Flick up into the trunk to grab it.' held the bubble at the first trunk-down)
+  if (want('climbdown') && s.vines.some((v) => Math.abs(v.x - s.px) <= NEAR.climb && atWayDownTop(v) && onScreen(v.x, v.topY))) return 'climbdown';
+  if (want('climb') && s.vines.some((v) => v.vineType === 'tree_climb' && Math.abs(v.x - s.px) <= NEAR.climb && s.py >= v.topY - 40 && s.py <= v.bottomY + 90 && onScreen(v.x, s.py) && !atWayDownTop(v))) return 'climb';
   // a rope: one of its ends (where its post stands, on a ledge) close by, at about his height
   if (want('rope') && (s.ropes ?? []).some((r) => near(r.x0, r.g0, NEAR.climb + 60) || near(r.x1, r.g1, NEAR.climb + 60))) return 'rope';
   for (const p of s.platforms) {
@@ -481,13 +504,16 @@ export function cardSafe(s: CardSafety): boolean {
  * and the next line of the lesson follows it (grab the vine, then leap off it). The fuller wording stays in Pokey's Journal. The approved
  * lines are for a touch screen; a pad or a keyboard gets a short line of its own.
  */
-export const LESSON_DOT: Record<LessonId, { ids: string[]; topic: TopicId; pad?: string; keys?: string; padHeld?: string; keysHeld?: string }> = {
+export const LESSON_DOT: Record<LessonId, { ids: string[]; topic: TopicId; pad?: string; keys?: string; padHeld?: string; keysHeld?: string; waitMs?: number }> = {
   foe: { ids: ['lesson.foe.punch'], topic: 'foe', pad: 'Press Punch when it\'s close.', keys: 'Press J to punch it when it\'s close.' },
   nostomp: { ids: ['lesson.nostomp'], topic: 'foe', pad: 'Punch this one. Don\'t stomp it.', keys: 'Press J. Don\'t stomp this one.' },
   eagle: { ids: ['lesson.eagle.duck'], topic: 'foe', pad: 'Pad down to duck its dive.', keys: 'Press S to duck its dive.' },
   tough: { ids: ['lesson.tough'], topic: 'foe' },
   gap: { ids: ['lesson.gap.jump'], topic: 'gap', pad: 'Press Jump to hop up or over.', keys: 'Press Space to hop up or over.' },
   climb: { ids: ['lesson.climb.grab', 'lesson.climb.up'], topic: 'trunk', pad: 'Jump at the trunk, hold Pad up.', keys: 'Jump at the trunk, hold W.' },
+  // (it waits its turn up to 30 s, not 9: a player who cannot see a way down stands at the trunk, and on 3-1 seed 7 the stage's own teach
+  // lines still queued ahead of it, 'Stand still...' and 'Then drop!...', ran past 9 s and dropped it unseen; box aj, the built page)
+  climbdown: { ids: ['lesson.climb.down'], topic: 'trunk', pad: 'Hold Pad down to climb down it.', keys: 'Hold S to climb down the trunk.', waitMs: 30000 },
   swing: {
     ids: ['lesson.swing.grab', 'lesson.swing.leap'], topic: 'vine', pad: 'Jump into the vine to grab it.', keys: 'Jump into the vine to grab it.',
     // (already on the vine: the stage hints' words for letting go, protoStage.ts)
@@ -528,7 +554,9 @@ function lessonStep(lesson: LessonId, ids: string[], i: number, mode: InputMode)
     source: 'lesson',
     // (a first-time hazard about to hit does not wait out the Tips gap: dotGuide.ts TIPS_GAP_MS)
     ...(HARMLESS_LESSONS.has(lesson) ? {} : { soon: true }),
-    waitMs: 9000,
+    // (the way on from where he stands: pickLesson asks it only there, dotGuide.ts GuideLine.wayOn)
+    ...(i === 0 && WAY_ON_LESSONS.has(lesson) ? { wayOn: true as const } : {}),
+    waitMs: d.waitMs ?? 9000,
     next: mode === 'screen' && i + 1 < ids.length ? lessonStep(lesson, ids, i + 1, mode) : undefined,
   };
 }

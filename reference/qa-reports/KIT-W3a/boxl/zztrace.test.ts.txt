@@ -1,0 +1,48 @@
+/**
+ * THE DARK as one gen2 brick (gen2/dark.ts, ENG-DARK, R-165.449; WORLD-3-PLAN F2), proven on a REAL row (level.md rule 23): World 3's
+ * first stage drafted down (stageTable.ts DRAFT_TABLE '3-1', readied as the tools ready it), its drops laid in the glowworms' dark.
+ *   - the brick: World 6's dark is the one lifted (its names are this file's), every drop's rim in the dark has a sleeping light over
+ *     its landing that a stop on the rim's own piece wakes (darkGaps, both settings);
+ *   - THE WAKE REACHES BELOW, BOUNDED (zones.ts GLOW_REACH up / down, glowReaches): in the real engine, a stop at a rim wakes the light
+ *     over its landing under him, and NOT one in the shaft far below (3-1.md: read by x alone, one stop lit the whole shaft);
+ *   - 'every gap lit 1 s ahead' (litAhead, GAME-MAP B9): walked off the rim at once, its landing still dark: RED; stood still until the
+ *     landing woke and a second more, then walked off: GREEN.
+ * Planted faults: reference/qa-reports/ENG-DARK/planted-faults.py (each one turns a named test here red).
+ */
+import '../headlessDom.ts';
+import { readied, readyDraft } from '../../../tools/engine/draft.ts';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { RealPlay } from '../realPlay.ts';
+import { GLOW_REACH, glowReaches, keepsClear, type Zone } from '../zones.ts';
+import { awakeLights, DARK_AHEAD, DARK_EMIT, DARK_GLOW, DARK_PROPS, DARK_ZONE, darkFlags, darkGaps, darkLandings, darkRims, darkStop, entryPieces, litAhead, RimWatch, runOffRims, type DarkRim } from './dark.ts';
+import type { Platform } from '../types.ts';
+import type { StageSink } from './types.ts';
+import { W6S_EMIT, W6S_PROPS } from './worlds/w6Swing.ts';
+import { generateAllLevels } from '../worldsData.ts';
+import { generateStage, setLayoutVariant } from '../stageGenerator.ts';
+
+const DRAFT = '3-1';
+const ready = () => { if (readied !== DRAFT) readyDraft(DRAFT); };
+/** the readied draft's own config (RealPlay's level list was built at load, before the draft was readied) */
+const draftCfg = () => { ready(); return { ...generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, unlocked: true }; };
+type Wakes = { glowWake: Map<number, number>; gameTime: number };
+function built(seed: number, d: 'normal' | 'easy' = 'normal') {
+  ready();
+  setLayoutVariant(seed);
+  try { return generateStage({ ...generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, unlocked: true }, d); } finally { setLayoutVariant(null); }
+}
+void RealPlay; void W6S_EMIT; void GLOW_REACH; void glowReaches; void awakeLights; void DARK_AHEAD; void DARK_PROPS; void DARK_ZONE; void darkStop; void litAhead; void RimWatch; void runOffRims; void draftCfg;
+const rolls: Array<[number, 'normal' | 'easy']> = (process.env.SEEDS ?? '30').split(',').flatMap((s) => (['normal', 'easy'] as const).map((d) => [Number(s), d] as [number, 'normal' | 'easy']));
+test('trace', () => {
+  for (const [seed, d] of rolls) {
+    let st: any;
+    try { st = built(seed, d); } catch (e) { console.log(`ROLL ${d} ${seed}: THROW ${(e as Error).message.slice(0, 160)}`); continue; }
+    const out = [...darkLandings(st, d).map((m: string) => 'L: ' + m), ...darkGaps(st).map((m: string) => 'G: ' + m), ...darkFlags(st).map((m: string) => 'F: ' + m)];
+    const dark = (st.zones ?? []).filter((z: any) => z.kind === 'dark');
+    const secs = (st.proto?.gen2?.sections ?? []).map((s: any) => `${s.template}@${Math.round(s.x0)}-${Math.round(s.x1)}`).join(' ');
+    const flags = (st.checkpoints ?? []).filter((c: any) => dark.some((z: any) => !keepsClear(z) && c.x >= z.x0 && c.x <= z.x1 && c.y >= z.top && c.y <= z.bottom)).length;
+    const ys = st.platforms.map((p: any) => p.y); const lo = Math.min(...ys), hi = Math.max(...ys); const iv = dark.map((z: any) => [z.top, z.bottom]).sort((a: number[], b: number[]) => a[0] - b[0]); let cov = 0, end = -1e9; for (const [a, b] of iv) { const s0 = Math.max(a, end, lo), s1 = Math.min(b, hi); if (s1 > s0) cov += s1 - s0; end = Math.max(end, b); } console.log(`COVER ${d} ${seed}: dark ${dark.length}, descent y ${Math.round(lo)}-${Math.round(hi)} (${Math.round(hi - lo)} px), in the dark ${Math.round(cov)} px = ${Math.round(100 * cov / (hi - lo))}%`);
+    console.log(`ROLL ${d} ${seed}: ${out.length} breaches; dark ${dark.length} [${dark.map((z: any) => `${Math.round(z.x0)}-${Math.round(z.x1)} y${Math.round(z.top)}-${Math.round(z.bottom)} L${z.lights?.length}`).join(' | ')}] flagsInDark ${flags}\n  ${out.join('\n  ')}\n  secs: ${secs}`);
+  }
+});

@@ -238,3 +238,24 @@ test('a jump made in the thick of a cloud still reaches every platform the gener
   const rise = JUMP_RISE * drowsyJump(1) ** 2;
   assert.ok(rise >= SAFE.rise1, `a drowsy jump rises ${rise.toFixed(0)} px; safe platforms are at most ${SAFE.rise1} px up`);
 });
+
+// ENG-W3LOOK-a item 4 (3-1's first look, TAIL-31-a 02-T-rim-dark): a sleeping glowworm opened a 42 px hole in the dark at full strength,
+// so the sleeping lights half-showed the layout before he stood still. Asleep is a faint, small glint; the reveal on waking is the reward.
+test('a sleeping glowworm is a faint small glint in the dark; waking opens its whole light', async () => {
+  const { glowHoleR, glowHoleA, GLOW_ASLEEP_R, GLOW_ASLEEP_A } = await import('./zones.ts');
+  const r = 240;
+  assert.ok(GLOW_ASLEEP_R <= 16, `asleep hole radius ${GLOW_ASLEEP_R} px (was 42): a glint, not a window on the layout`);
+  assert.ok(GLOW_ASLEEP_A <= 0.5, `asleep hole strength ${GLOW_ASLEEP_A} (was 0.97): faint`);
+  assert.equal(glowHoleR(r, 0), GLOW_ASLEEP_R);
+  assert.equal(glowHoleA(0), GLOW_ASLEEP_A);
+  // waking: the light opens out to its full reach and full strength, and only ever grows as it wakes
+  assert.equal(glowHoleR(r, 1), r);
+  assert.equal(glowHoleA(1), 0.97);
+  let lastR = glowHoleR(r, 0), lastA = glowHoleA(0);
+  for (let u = 0.02; u <= 1; u += 0.02) {
+    assert.ok(glowHoleR(r, u) >= lastR && glowHoleA(u) >= lastA, `the light never shrinks as it wakes (u ${u.toFixed(2)})`);
+    lastR = glowHoleR(r, u); lastA = glowHoleA(u);
+  }
+  // the first frame awake is already much more than the glint: the reveal reads at once
+  assert.ok(glowHoleR(r, 0.02) >= 4 * GLOW_ASLEEP_R);
+});

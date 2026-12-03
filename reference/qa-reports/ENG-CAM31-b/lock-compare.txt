@@ -1,0 +1,13 @@
+lock compare, base c8a6ee28d (t-eng-w3) vs fix a97f181a7 (t-eng-cam31); each written by 'npx tsx tools/engine/lockall.ts --layouts 16 --out <file>' in its own worktree after npm install
+base: lock: wrote 3264 builds of 102 stages
+base: EXIT 0
+fix: lock: wrote 3264 builds of 102 stages
+fix: EXIT 0
+-rw-r--r-- 1 root root 1790896 Dec  2 21:44 lock-a97f181a7.json
+-rw-r--r-- 1 root root 1790896 Dec  2 21:44 lock-c8a6ee28d.json
+54b9510130557814dcac8626bc2fd84039ea4b8c8d56335dd466bfb10f9693b2  lock-a97f181a7.json
+54b9510130557814dcac8626bc2fd84039ea4b8c8d56335dd466bfb10f9693b2  lock-c8a6ee28d.json
+cmp EXIT 0
+builds base 3264 (expected 3264 = 102 x 2 x 16) fix 3264 parts 66745 differing parts 0 error builds 0 stages 102
+VERDICT: IDENTICAL (no stage's layout moved)
+EXIT 0

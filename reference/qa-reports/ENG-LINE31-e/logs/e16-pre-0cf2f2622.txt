@@ -1,0 +1,76 @@
+seed 16 root {"x0":13244,"x1":14844,"g0":586,"y":416,"speed":85}
+enemy ocelot {"id":500,"type":"ocelot","x":14044,"y":568,"vx":0,"vy":0,"width":48,"height":28,"hp":2,"maxHp":2,"facing":-1,"patrolMinX":13540,"patrolMaxX":14548,"attackCooldown":1.2,"telegraphTimer":0,"isAttacking":false,"animTimer":0,"hitFlashTimer":0,"defeated":false,"koTimer":0,"behaviorTimer":0}
+floor 47 solid 12944 15144 586
+  3.80 single from 1014,580 hold 0.24 up 0.00 -> 1182,561 ok
+  5.40 single from 1332,561 hold 0.23 up 0.00 -> 1508,561 ok
+  6.93 single from 1766,561 hold 0.17 up 0.07 -> 1934,566 ok
+  8.53 single from 2121,566 hold 0.16 up 0.00 -> 2278,566 ok
+  10.40 single from 2600,566 hold 0.23 up 0.00 -> 2794,614 ok
+  11.90 single from 2929,614 hold 0.14 up 0.00 -> 3086,614 ok
+  13.67 single from 3418,614 hold 0.13 up 0.00 -> 3576,628 ok
+  15.20 single from 3717,628 hold 0.21 up 0.13 -> 3894,628 ok
+  16.87 single from 4179,628 hold 0.26 up 0.00 -> 4356,640 ok
+  18.47 single from 4536,640 hold 0.19 up 0.00 -> 4702,640 ok
+  20.13 single from 4996,640 hold 0.20 up 0.09 -> 5160,640 ok
+  21.73 single from 5327,640 hold 0.21 up 0.07 -> 5501,640 ok
+  23.30 single from 5759,640 hold 0.23 up 0.00 -> 5933,640 ok
+  24.97 single from 6110,640 hold 0.23 up 0.00 -> 6285,640 ok
+  26.53 single from 6552,640 hold 0.21 up 0.00 -> 6720,627 ok
+  27.73 single from 6876,627 hold 0.28 up 0.12 -> 7050,627 ok
+  29.33 single from 7317,627 hold 0.21 up 0.00 -> 7494,640 ok
+  30.67 single from 7671,640 hold 0.23 up 0.00 -> 7846,640 ok
+  32.43 single from 8168,640 hold 0.18 up 0.00 -> 8332,640 ok
+  34.07 single from 8519,640 hold 0.21 up 0.00 -> 8694,640 ok
+  36.17 single from 9164,679 hold 0.15 up 0.11 -> 9273,611 ok
+  37.20 single from 9309,611 hold 0.24 up 0.00 -> 9470,611 ok
+  38.80 single from 9737,611 hold 0.19 up 0.11 -> 9912,640 ok
+  40.43 single from 10081,640 hold 0.19 up 0.00 -> 10247,640 ok
+  42.13 single from 10551,640 hold 0.19 up 0.00 -> 10715,640 ok
+  43.77 single from 10884,640 hold 0.24 up 0.00 -> 11059,640 ok
+  45.50 single from 11372,640 hold 0.18 up 0.14 -> 11537,631 ok
+  [t 50.23 x 12845 y 631 cast: ocelot rest @13713,586 patrol 13540-14548]
+  53.80 single from 12916,631 hold 0.30 up 0.13 -> 13009,586 ok
+    f 54.63 13239,586 g1 vx285 pad {"right":true} on 47
+    f 54.67 13248,586 g1 vx268 pad {"right":true} on 47
+    f 54.70 13258,586 g1 vx285 pad {"right":true} on 47
+    f 54.73 13267,586 g1 vx268 pad {"up":true,"right":true} on 47
+    f 54.77 13276,586 g1 vx285 pad {"right":true} on 47
+    f 54.80 13286,567 g0 vx285 pad {"press":true,"jump":true} on -1
+    f 54.83 13295,550 g0 vx285 pad {"jump":true} on -1
+    f 54.87 13305,535 g0 vx285 pad {"jump":true} on -1
+    f 54.90 13314,522 g0 vx285 pad {"jump":true} on -1
+    f 54.93 13324,511 g0 vx285 pad {"jump":true} on -1
+    f 54.97 13324,504 g0 vx0 pad {"jump":true} on -1
+  54.97 single from 13276,586 hold 0.17 up 0.00 -> 13324,504 ok
+    f 55.00 13326,504 g0 vx85 pad {"right":true} on -1
+    f 55.03 13329,504 g0 vx85 pad {"right":true} on -1
+    f 55.07 13332,504 g0 vx85 pad {"right":true} on -1
+    f 55.10 13335,505 g0 vx85 pad {"right":true} on -1
+    f 55.13 13338,505 g0 vx85 pad {"right":true} on -1
+    f 55.17 13341,505 g0 vx85 pad {"right":true} on -1
+    f 55.20 13343,505 g0 vx85 pad {"right":true} on -1
+  83.27 single from 15135,586 hold 0.18 up 0.00 -> 15319,640 ok
+  84.43 single from 15475,640 hold 0.19 up 0.00 -> 15641,640 ok
+  86.30 single from 15991,640 hold 0.16 up 0.12 -> 16046,681 FELL BACK
+  87.30 single from 16038,681 hold 0.24 up 0.00 -> 16162,621 ok
+  88.40 single from 16300,621 hold 0.18 up 0.00 -> 16466,621 ok
+  90.23 single from 16798,621 hold 0.19 up 0.09 -> 16971,640 ok
+  91.43 single from 17136,640 hold 0.19 up 0.00 -> 17302,640 ok
+  93.63 single from 17772,670 hold 0.19 up 0.00 -> 17911,610 ok
+  94.70 single from 17916,610 hold 0.17 up 0.09 -> 18038,610 ok
+  96.70 single from 18416,610 hold 0.20 up 0.00 -> 18592,621 ok
+  99.80 single from 19292,621 hold 0.26 up 0.09 -> 19450,590 ok
+  101.30 single from 19708,590 hold 0.22 up 0.00 -> 19864,553 ok
+  102.53 single from 20048,553 hold 0.12 up 0.11 -> 20203,607 ok
+  104.03 single from 20371,607 hold 0.07 up 0.13 -> 20490,607 ok
+  105.73 single from 20812,607 hold 0.15 up 0.00 -> 20958,591 ok
+  107.43 single from 21155,591 hold 0.24 up 0.09 -> 21331,591 ok
+  108.97 single from 21589,591 hold 0.17 up 0.00 -> 21756,620 ok
+  110.50 single from 21927,620 hold 0.25 up 0.00 -> 22102,620 ok
+  112.07 single from 22360,620 hold 0.19 up 0.10 -> 22535,640 ok
+  113.53 single from 22743,640 hold 0.18 up 0.11 -> 22907,640 ok
+  115.27 single from 23212,640 hold 0.21 up 0.00 -> 23388,640 ok
+  116.97 single from 23567,640 hold 0.26 up 0.00 -> 23741,640 ok
+  118.43 single from 23981,640 hold 0.18 up 0.00 -> 24145,640 ok
+  119.93 single from 24353,640 hold 0.18 up 0.00 -> 24519,640 ok
+seen frames 0 harms [] end "time"

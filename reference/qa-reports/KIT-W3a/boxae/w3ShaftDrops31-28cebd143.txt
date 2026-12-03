@@ -1,0 +1,30 @@
+start 11:49:39 AM
+TAP version 13
+# SHAFTDROPS31 counts: 4 builds
+#   normal 1: 1 hurt hollows in x [408, 1256] y [5272, 5866] 784+92 y5589 w3-thorn
+#   easy 1: 1 hurt hollows in x [264, 1256] y [5485, 6079] 736+92 y5796 w3-moss
+#   normal 2: 1 hurt hollows in x [401, 1256] y [5262, 5873] 775+95 y5610 w3-thorn
+#   easy 2: 1 hurt hollows in x [257, 1256] y [5271, 5882] 727+95 y5613 w3-moss
+# Subtest: w3-31-shaft-drops declares its level jump as a hurt place and its two walk-off drops plain
+ok 1 - w3-31-shaft-drops declares its level jump as a hurt place and its two walk-off drops plain
+  ---
+  duration_ms: 1.542155
+  type: 'test'
+  ...
+# Subtest: on the real row the combine's gap builds as one hurt hollow: thorns (a heart) on Normal, moss (soft) on Easy
+ok 2 - on the real row the combine's gap builds as one hurt hollow: thorns (a heart) on Normal, moss (soft) on Easy
+  ---
+  duration_ms: 26323.840599
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26992.805424
+EXIT 0
+end 11:50:06 AM

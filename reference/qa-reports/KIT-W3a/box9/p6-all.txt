@@ -1,0 +1,8 @@
+KEEP w3-still-dark,w3-root-down,w3-two-roots,w3-cap-down,w3-cap-steps,w3-shelf-hops ok 80 of 80 reds - throws 0
+  laid widest w3-still-dark - laid 0 times
+  laid widest w3-root-down 641 laid 248 times
+  laid widest w3-two-roots 943 laid 154 times
+  laid widest w3-cap-down 1010 laid 144 times
+  laid widest w3-cap-steps 1014 laid 142 times
+  laid widest w3-shelf-hops 1017 laid 152 times
+EXIT 0

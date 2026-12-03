@@ -21,7 +21,9 @@ import type { LevelConfig } from './types.ts';
 
 const levels = generateAllLevels();
 const cfg = (id: string): LevelConfig => levels.find((l) => l.id === id)!;
-const W34 = ['1-6', '1-7', '3-1', '3-2', '3-3', '3-4', '3-5', '3-6', '3-7', '3-8', '3-9', '4-1', '4-2', '4-3', '4-4', '4-5', '4-6', '4-7', '4-8', '4-9'] as StagePlan[];
+// (no '3-1': the hand-built 3-1 went with its plan, KIT-W3a-al by the lead's ruling 12-02: new replaces old; the listed 3-1's pieces are
+// drawn by World 3's painted kit, w3.test 'every piece of the draft is drawn by World 3's painted kit', and paintcheck holds it)
+const W34 = ['1-6', '1-7', '3-2', '3-3', '3-4', '3-5', '3-6', '3-7', '3-8', '3-9', '4-1', '4-2', '4-3', '4-4', '4-5', '4-6', '4-7', '4-8', '4-9'] as StagePlan[];
 
 test('every piece of the puzzle kit atlas is drawn somewhere in the game', () => {
   const dir = new URL('.', import.meta.url).pathname;
@@ -74,7 +76,9 @@ test('World 3 floor sets and World 4 bridges: never the same set in two stages i
     return [...n].sort().join(',');
   };
   for (const w of [3, 4]) {
-    for (let m = 1; m < 9; m++) {
+    // (World 3 from 3-2: the hand-built 3-1 went with its plan, KIT-W3a-al by the lead's ruling 12-02, new replaces old; the listed 3-1
+    // is gen2's, its pieces World 3's painted kit (w3.test), its dressing no hand-built floor set)
+    for (let m = w === 3 ? 2 : 1; m < 9; m++) {
       const a = sets(`${w}-${m}` as StagePlan, 1);
       const b = sets(`${w}-${m + 1}` as StagePlan, 7);
       if (a && b) assert.notEqual(a, b, `${w}-${m} and ${w}-${m + 1}`);

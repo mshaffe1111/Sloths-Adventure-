@@ -1,0 +1,53 @@
+{
+ "tag": "w3-cap2",
+ "edits": [
+  {
+   "name": "flatS",
+   "src": "gh:COMMIT:reference/art/hfw3cap/starts/flatS.png",
+   "refs": [
+    "gh:COMMIT:reference/art/hfnext/starts2/ref-w3.png"
+   ],
+   "w": 1024,
+   "h": 512,
+   "seeds": [
+    11,
+    23,
+    37
+   ],
+   "prompt": "Repaint the first image as one giant glowing grotto mushroom seen exactly side-on, a flat-topped table mushroom, in exactly the hand-painted storybook style of the glowing teal mushrooms in the second image: soft painterly gouache shading with gentle gradients, fine thin dark linework, muted colours. Its cap is a broad thick FLAT plate, the top surface a long straight level line you could walk along, rounded only at its two ends, teal and blue-green, glowing softly from within, pale luminous spots along its front, a bright soft rim of light along the flat top, a soft cyan halo around the cap, darker ridged gills under it; one short thick pale stalk, faintly glowing, running straight down and off the bottom edge of the picture, darkening toward the bottom. Keep its shape and size exactly: a flat top, not a dome. Keep the flat plain grey background around it.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, sky, cave background, ground plane, grass, moss mound, thick black outline, flat vector, clip art, harsh shadow, cast shadow, extra objects, extra mushrooms, cluster, people, animals, sloth, face, eyes, red, white spots on red, toadstool, dome, round dome, domed cap, bell shape, umbrella, tall thin stalk, puddle, rock, stone"
+  },
+  {
+   "name": "flatM",
+   "src": "gh:COMMIT:reference/art/hfw3cap/starts/flatM.png",
+   "refs": [
+    "gh:COMMIT:reference/art/hfnext/starts2/ref-w3.png"
+   ],
+   "w": 1024,
+   "h": 512,
+   "seeds": [
+    11,
+    23,
+    37
+   ],
+   "prompt": "Repaint the first image as one giant glowing grotto mushroom seen exactly side-on, a flat-topped table mushroom, in exactly the hand-painted storybook style of the glowing teal mushrooms in the second image: soft painterly gouache shading with gentle gradients, fine thin dark linework, muted colours. Its cap is a broad thick FLAT plate, the top surface a long straight level line you could walk along, rounded only at its two ends, teal and blue-green, glowing softly from within, pale luminous spots along its front, a bright soft rim of light along the flat top, a soft cyan halo around the cap, darker ridged gills under it; one short thick pale stalk, faintly glowing, running straight down and off the bottom edge of the picture, darkening toward the bottom. Keep its shape and size exactly: a flat top, not a dome. Keep the flat plain grey background around it.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, sky, cave background, ground plane, grass, moss mound, thick black outline, flat vector, clip art, harsh shadow, cast shadow, extra objects, extra mushrooms, cluster, people, animals, sloth, face, eyes, red, white spots on red, toadstool, dome, round dome, domed cap, bell shape, umbrella, tall thin stalk, puddle, rock, stone"
+  },
+  {
+   "name": "flatW",
+   "src": "gh:COMMIT:reference/art/hfw3cap/starts/flatW.png",
+   "refs": [
+    "gh:COMMIT:reference/art/hfnext/starts2/ref-w3.png"
+   ],
+   "w": 1024,
+   "h": 512,
+   "seeds": [
+    11,
+    23,
+    37
+   ],
+   "prompt": "Repaint the first image as one giant glowing grotto mushroom seen exactly side-on, a flat-topped table mushroom, in exactly the hand-painted storybook style of the glowing teal mushrooms in the second image: soft painterly gouache shading with gentle gradients, fine thin dark linework, muted colours. Its cap is a broad thick FLAT plate, the top surface a long straight level line you could walk along, rounded only at its two ends, teal and blue-green, glowing softly from within, pale luminous spots along its front, a bright soft rim of light along the flat top, a soft cyan halo around the cap, darker ridged gills under it; one short thick pale stalk, faintly glowing, running straight down and off the bottom edge of the picture, darkening toward the bottom. Keep its shape and size exactly: a flat top, not a dome. Keep the flat plain grey background around it.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, sky, cave background, ground plane, grass, moss mound, thick black outline, flat vector, clip art, harsh shadow, cast shadow, extra objects, extra mushrooms, cluster, people, animals, sloth, face, eyes, red, white spots on red, toadstool, dome, round dome, domed cap, bell shape, umbrella, tall thin stalk, puddle, rock, stone"
+  }
+ ]
+}

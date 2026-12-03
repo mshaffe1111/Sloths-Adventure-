@@ -1,0 +1,19 @@
+Runs to the exit on the BUILT page: development build (NODE_ENV=development, for the __engine hook) of f1ddd2d3d (the list head 870d23dcd's game: later commits are tests/tools/logs), fresh load per run, runTape.mjs playing the finish probe's tape (tape.mts) frame by frame; stand-in seed 4 at layout 99 (list index 0, the page wraps by the list's length); listed seeds 7 (index 1), 176 (index 49), 320 (index 99).
+seed 176 (roll 217179) easy side: EXIT REACHED at tape frame 2468 of 2468; lessons fired: none; lip y 9775; page errors 0
+seed 176 (roll 217179) easy up: EXIT REACHED at tape frame 2468 of 2468; lessons fired: none; lip y 9775; page errors 0
+seed 176 (roll 217179) normal side: EXIT REACHED at tape frame 2854 of 2854; lessons fired: none; lip y 10127; page errors 0
+seed 176 (roll 217179) normal up: EXIT REACHED at tape frame 2854 of 2854; lessons fired: none; lip y 10127; page errors 0
+seed 320 (roll 320) easy side: EXIT REACHED at tape frame 2775 of 2775; lessons fired: none; lip y 10125; page errors 0
+seed 320 (roll 320) easy up: EXIT REACHED at tape frame 2775 of 2775; lessons fired: none; lip y 10125; page errors 0
+seed 320 (roll 320) normal side: EXIT REACHED at tape frame 2728 of 2728; lessons fired: none; lip y 10122; page errors 0
+seed 320 (roll 320) normal up: EXIT REACHED at tape frame 2728 of 2728; lessons fired: none; lip y 10122; page errors 0
+seed 4 (roll 4) easy side: lip1-y10106: walk right at 44,10106; down2-y10488: CLIMB DOWN the trunk at x 936 at 924,10488; EXIT REACHED at tape frame 2873 of 2873; lessons fired: none; lip y 10106; page errors 0
+seed 4 (roll 4) easy up: lip1-y10106: walk right at 44,10106; down2-y10488: CLIMB DOWN the trunk at x 936 at 924,10488; EXIT REACHED at tape frame 2873 of 2873; lessons fired: none; lip y 10106; page errors 0
+seed 4 (roll 4) normal side: EXIT REACHED at tape frame 2729 of 2729; lessons fired: none; lip y 10118; page errors 0
+seed 4 (roll 4) normal up: EXIT REACHED at tape frame 2729 of 2729; lessons fired: none; lip y 10118; page errors 0
+seed 7 (roll 7) easy side: lip1-y9875: walk left at 484,9875; down2-y10135: CLIMB DOWN the trunk at x 58 at 76,10135; EXIT REACHED at tape frame 2786 of 2786; lessons fired: none; lip y 9875; page errors 0
+seed 7 (roll 7) easy up: lip1-y9875: walk left at 484,9875; down2-y10135: CLIMB DOWN the trunk at x 58 at 76,10135; EXIT REACHED at tape frame 2786 of 2786; lessons fired: none; lip y 9875; page errors 0
+seed 7 (roll 7) normal side: lip1-y9887: jump left at 512,9887; down2-y10147: CLIMB DOWN the trunk at x 103 at 102,10147; EXIT REACHED at tape frame 2713 of 2713; lessons fired: none; lip y 9887; page errors 0
+seed 7 (roll 7) normal up: lip1-y9887: jump left at 512,9887; down2-y10147: CLIMB DOWN the trunk at x 103 at 102,10147; EXIT REACHED at tape frame 2713 of 2713; lessons fired: none; lip y 9887; page errors 0
+COUNT: 16 of 16 runs reached the exit; page errors:      16 page errors 0 
+(the first attempt of seed 4 at layout -1 started roll 8, runTape refused it by name: NOT STARTED ON THE TAPE'S ROLL; the build before NODE_ENV=development had no __engine hook)

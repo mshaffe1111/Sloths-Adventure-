@@ -611,6 +611,25 @@ export function showBoth(tx: number, ty: number, px: number, py: number, land: B
  * swinging back on a long silk line, he went out past the left edge while the camera caught up)
  */
 export const HERO_KEEP = 44;
+/**
+ * R-165.669: how far past a tower's wall line the view may show (px of world). In a tower (a stage laid as one: its climb or way down,
+ * gen2 tower; a hand-built climb is not one) he is held inside the
+ * mode's side walls (stageModes.ts bounds: 20 px in from the level's sides), and the way-down trunk at a wall stands 44 px in (the rolls'
+ * turns at a wall); clamped to the level's own sides, the view put him half off the screen at a wall (the lead's 3-1 preview, KIT-W3a-ak
+ * sideways). 64 past the wall line: his drawn standing pose (about 36 each side of his middle, the stills) and the trunk's top (about 36
+ * each side of it) clear the view's edge by 28 and 52, upright and sideways.
+ */
+export const WALL_SEE = 64;
+/**
+ * the camera x's range on a level `levelW` wide with a view `vw` wide: the level's own sides, [0, levelW - vw] (a view wider than the level
+ * sits at 0); in a tower (`walls`: the mode's side walls) each side opens out to WALL_SEE past its wall line, and no further
+ */
+export function camXRange(levelW: number, vw: number, walls: { minX: number; maxX: number } | null): [number, number] {
+  const hi = levelW - vw;
+  if (!walls) return [0, Math.max(0, hi)];
+  const lo = Math.min(0, walls.minX - WALL_SEE);
+  return [lo, Math.max(lo, hi, walls.maxX + WALL_SEE - vw)];
+}
 /** the camera's left edge, moved just enough to keep his middle (at px) HERO_KEEP px inside a view `vw` wide (or centred, if narrower) */
 export function keepHeroX(camX: number, px: number, vw: number): number {
   const keep = Math.min(HERO_KEEP, vw / 2);

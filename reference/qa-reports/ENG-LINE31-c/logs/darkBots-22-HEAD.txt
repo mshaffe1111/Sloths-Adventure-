@@ -1,0 +1,29 @@
+TAP version 13
+# Subtest: the way down off a walled catch goes off its OPEN end: Normal roll 22's catch under the vine at x 833 is left by its right end (GREEN; planted: dropTo without walledEnd)
+not ok 1 - the way down off a walled catch goes off its OPEN end: Normal roll 22's catch under the vine at x 833 is left by its right end (GREEN; planted: dropTo without walledEnd)
+  ---
+  duration_ms: 7688.917949
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/darkBots.test.ts:546:1'
+  failureType: 'testCodeFailure'
+  error: 'the route comes down the vine onto the catch (833, 8384): [{"x":77,"y":8311},{"x":427,"y":8311},{"x":807,"y":8311},{"x":833,"y":8311},{"x":833,"y":8484},{"x":749,"y":8484},{"x":711,"y":8658},{"x":610,"y":8658}]'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/darkBots.test.ts:551:10)
+    async onDarkToy (/home/user/Sloths-Adventure-/src/game/gen2/darkHarness.ts:35:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8281.752718

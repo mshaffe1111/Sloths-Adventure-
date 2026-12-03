@@ -1,0 +1,17 @@
+1 planted time@125 long []
+2 planted time@125 long []
+3 planted time@125 long [{"end":394,"y":5811,"t":9,"first":92}] | unplanted at 394,5811: 14.0 s, stall false
+4 planted time@125 long [{"end":491,"y":3193,"t":15.8,"first":42.3}] | unplanted at 491,3193: 0.1 s, stall false
+5 planted time@125 long []
+6 planted time@125 long []
+11 planted time@125 long []
+12 planted time@125 long [{"end":478,"y":4177,"t":12.2,"first":51.7}] | unplanted at 478,4177: 0.1 s, stall false
+13 planted time@125 long []
+14 planted time@125 long [{"end":776,"y":4131,"t":18.1,"first":58.2},{"end":671,"y":4215,"t":19.8,"first":77.8}] | unplanted at 776,4131: 0.1 s, stall false | unplanted at 671,4215: 0.1 s, stall false
+21 planted time@125 long [{"end":592,"y":1085,"t":8.8,"first":11.3},{"end":423,"y":6474,"t":10.5,"first":87.4},{"end":1101,"y":6694,"t":14,"first":103}] | unplanted at 592,1085: 8.9 s, stall true | unplanted at 423,6474: 0.1 s, stall false | unplanted at 1101,6694: 0.1 s, stall false
+22 planted time@125 long []
+23 planted time@125 long [{"end":258,"y":1885,"t":18.8,"first":23.3}] | unplanted at 258,1885: 0.1 s, stall false
+31 planted time@125 long [{"end":988,"y":2489,"t":8.7,"first":37}] | unplanted at 988,2489: 0.1 s, stall false
+32 planted time@125 long []
+33 planted time@125 long []
+34 planted time@125 long [{"end":640,"y":4344,"t":13.1,"first":57.8}] | unplanted at 640,4344: 0.1 s, stall false

@@ -1,0 +1,13 @@
+# cmd: bash /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/jobs/01-lock.sh
+# tree: f68946059142 (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
+# start: 2:36:30 PM ET Thu 12-03
+1-1 1-2 1-3 1-4 1-5 1-6 1-7 1-8 1-9 1-10 2-1 2-2 2-3 2-4 2-5 2-6 2-7 2-8 2-9 2-10 3-1 3-2 3-3 3-4 3-5 3-6 3-7 3-8 3-9 3-10 4-1 4-2 4-3 4-4 4-5 4-D 4-6 4-7 4-8 4-9 4-10 5-M 5-1 5-2 5-3 5-4 5-5 5-6 5-7 5-8 5-9 5-10 6-1 6-2 6-3 6-4 6-5 6-6 6-7 6-8 6-9 6-10 7-1 7-2 7-3 7-4 7-5 7-6 7-7 7-8 7-9 7-10 8-1 8-2 8-3 8-4 8-5 8-6 8-7 8-8 8-9 8-10 9-1 9-2 9-3 9-4 9-5 9-6 9-7 9-8 9-9 9-10 10-1 10-2 10-3 10-4 10-5 10-6 10-7 10-8 10-9 10-10 
+lock: wrote 3264 builds of 102 stages
+lockall EXIT 0
+-rw-r--r-- 1 root root 1790896 Dec  3 20:03 /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/lock-e93f25a1a.json
+-rw-r--r-- 1 root root 1790896 Dec  3 20:03 reference/qa-reports/LAND-1203-a/lock-d9042f542.json
+54b9510130557814dcac8626bc2fd84039ea4b8c8d56335dd466bfb10f9693b2  reference/qa-reports/LAND-1203-a/lock-d9042f542.json
+54b9510130557814dcac8626bc2fd84039ea4b8c8d56335dd466bfb10f9693b2  /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/lock-e93f25a1a.json
+cmp: IDENTICAL (with origin/t-batch-1202:reference/qa-reports/LAND-1202-a/lock-e93f25a1a.json)
+# end: 3:03:37 PM ET (1627 s)
+EXIT 0

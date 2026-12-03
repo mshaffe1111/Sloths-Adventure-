@@ -1,0 +1,6 @@
+{"stage":"3-1 gen2 DRAFT (draftBoot), layout 1","built_seed":16847,"travel":"down","spawn":[140,580],"bodyY_used":550,
+ "zones":[{"k":"spore","x0":504,"x1":689,"top":3655,"bottom":3915,"oldNear":true,"newNear":false},
+          {"k":"spore","x0":786,"x1":959,"top":3893,"bottom":4153,"oldNear":false,"newNear":false},
+          {"k":"spore","x0":463,"x1":590,"top":5446,"bottom":5706,"oldNear":true,"newNear":false},
+          {"k":"spore","x0":432,"x1":615,"top":6391,"bottom":6651,"oldNear":true,"newNear":false}],
+ "how":"read on the real page (scratch tree t-eng-w3look d32e52a6 + t-kit-w3a b64e8804 merged by hash), every non-dark zone, old rule = x only (engine.ts:2012 on 0060fbd26), new rule = zoneLineNear"}

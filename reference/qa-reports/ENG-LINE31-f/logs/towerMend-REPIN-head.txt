@@ -1,0 +1,106 @@
+files: 1 (src/game/gen2/towerMend.test.ts) tree 58f8a7a57 start 12:24:53
+TAP version 13
+# Subtest: going down, the mend keeps the down tower's invariant: remedy 4: a dip floor's far end over a storey hole, the tower's own catch overhanging that end 4 px and cramping every run-on under its fall line; laid with that catch trimmed back (shelf-hops alone, normal 7), ENG-CATCH-d
+ok 1 - going down, the mend keeps the down tower's invariant: remedy 4: a dip floor's far end over a storey hole, the tower's own catch overhanging that end 4 px and cramping every run-on under its fall line; laid with that catch trimmed back (shelf-hops alone, normal 7), ENG-CATCH-d
+  ---
+  duration_ms: 56.766442
+  type: 'test'
+  ...
+# Subtest: going down, the mend keeps the down tower's invariant: remedy 4: the same shape with a 6 px overhang (shelf-hops alone, normal 9), ENG-CATCH-d
+ok 2 - going down, the mend keeps the down tower's invariant: remedy 4: the same shape with a 6 px overhang (shelf-hops alone, normal 9), ENG-CATCH-d
+  ---
+  duration_ms: 5.89964
+  type: 'test'
+  ...
+# Subtest: going down, the mend keeps the down tower's invariant: a dip floor's end whose run-on left an open end under it (shelf-hops alone, normal 2), ENG-CATCH-d
+not ok 3 - going down, the mend keeps the down tower's invariant: a dip floor's end whose run-on left an open end under it (shelf-hops alone, normal 2), ENG-CATCH-d
+  ---
+  duration_ms: 41.315547
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/towerMend.test.ts:69:1'
+  failureType: 'testCodeFailure'
+  error: 'tower: unmendable miss: tower: a blind drop off the piece at x 678-904, y 1331: 320 px to its landing (in view: within 300)'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TowerRefusal'
+  stack: |-
+    towerCatches (/home/user/Sloths-Adventure-/src/game/gen2/tower.ts:512:28)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/towerMend.test.ts:48:17)
+    withSetting (/home/user/Sloths-Adventure-/src/game/settingDials.ts:45:12)
+    lay (/home/user/Sloths-Adventure-/src/game/gen2/towerMend.test.ts:47:10)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/towerMend.test.ts:70:25)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: going down, the mend keeps the down tower's invariant: a catch joined both ways, run on from 581 to the wall over its storey: re-laid with free ends, a slot's margin off the wood it ran on with (cap-steps alone, normal 12), ENG-CATCH-d
+ok 4 - going down, the mend keeps the down tower's invariant: a catch joined both ways, run on from 581 to the wall over its storey: re-laid with free ends, a slot's margin off the wood it ran on with (cap-steps alone, normal 12), ENG-CATCH-d
+  ---
+  duration_ms: 16.59335
+  type: 'test'
+  ...
+# Subtest: going down, the mend keeps the down tower's invariant: a catch walled on one side and at the wall on the other: no way off, so no trail; the mend still re-lays it (shelf-hops alone, normal 38), ENG-CATCH-d
+ok 5 - going down, the mend keeps the down tower's invariant: a catch walled on one side and at the wall on the other: no way off, so no trail; the mend still re-lays it (shelf-hops alone, normal 38), ENG-CATCH-d
+  ---
+  duration_ms: 9.580575
+  type: 'test'
+  ...
+# Subtest: going down, the mend keeps the down tower's invariant: a 454 px blind drop off a bridge (all five, Easy 2), ENG-CATCH-d
+ok 6 - going down, the mend keeps the down tower's invariant: a 454 px blind drop off a bridge (all five, Easy 2), ENG-CATCH-d
+  ---
+  duration_ms: 6.970968
+  type: 'test'
+  ...
+# Subtest: going down, the mend keeps the down tower's invariant: a dip floor's end with no catch in view (shelf-hops alone, normal 12), ENG-CATCH-d
+ok 7 - going down, the mend keeps the down tower's invariant: a dip floor's end with no catch in view (shelf-hops alone, normal 12), ENG-CATCH-d
+  ---
+  duration_ms: 7.917698
+  type: 'test'
+  ...
+# Subtest: going down, the mend keeps the down tower's invariant: a turn's catch that passes its storey (all five, normal 7), ENG-CATCH-d
+ok 8 - going down, the mend keeps the down tower's invariant: a turn's catch that passes its storey (all five, normal 7), ENG-CATCH-d
+  ---
+  duration_ms: 6.961736
+  type: 'test'
+  ...
+# Subtest: going down, a lay with no miss of the invariant is never touched by the mend: the toy's lay as laid before it, piece for piece, ENG-CATCH-d
+ok 9 - going down, a lay with no miss of the invariant is never touched by the mend: the toy's lay as laid before it, piece for piece, ENG-CATCH-d
+  ---
+  duration_ms: 8.510648
+  type: 'test'
+  ...
+# Subtest: THE GUARANTEE: a down tower never returns a lay with a miss; a miss its mend cannot mend refuses the roll by name, ENG-CATCH-e
+ok 10 - THE GUARANTEE: a down tower never returns a lay with a miss; a miss its mend cannot mend refuses the roll by name, ENG-CATCH-e
+  ---
+  duration_ms: 7.215964
+  type: 'test'
+  ...
+# Subtest: THE GUARANTEE on the narrowed kit (de6feebff): a 180 px catch against a wall whose far end sees nothing under it (all five, Easy 11): no lay is returned with a miss; a miss no remedy mends is refused by name, ENG-CATCH-e
+ok 11 - THE GUARANTEE on the narrowed kit (de6feebff): a 180 px catch against a wall whose far end sees nothing under it (all five, Easy 11): no lay is returned with a miss; a miss no remedy mends is refused by name, ENG-CATCH-e
+  ---
+  duration_ms: 1.403027
+  type: 'test'
+  ...
+# Subtest: THE GUARANTEE on the narrowed kit (de6feebff): a 180 px catch against a wall whose far end sees nothing under it (all five, Easy 19): no lay is returned with a miss; a miss no remedy mends is refused by name, ENG-CATCH-e
+ok 12 - THE GUARANTEE on the narrowed kit (de6feebff): a 180 px catch against a wall whose far end sees nothing under it (all five, Easy 19): no lay is returned with a miss; a miss no remedy mends is refused by name, ENG-CATCH-e
+  ---
+  duration_ms: 7.515002
+  type: 'test'
+  ...
+# Subtest: THE GUARANTEE on the narrowed kit (de6feebff): a 180 px catch against a wall whose far end sees nothing under it (cap-steps alone, Normal 33): no lay is returned with a miss; a miss no remedy mends is refused by name, ENG-CATCH-e
+ok 13 - THE GUARANTEE on the narrowed kit (de6feebff): a 180 px catch against a wall whose far end sees nothing under it (cap-steps alone, Normal 33): no lay is returned with a miss; a miss no remedy mends is refused by name, ENG-CATCH-e
+  ---
+  duration_ms: 17.220525
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 12
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 513.23929
+EXIT 1 end 12:24:54

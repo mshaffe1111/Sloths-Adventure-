@@ -1,0 +1,21 @@
+P 47 solid 325 661 8059
+P 48 solid 661 1029 8059
+P 118 solid 136 325 8059
+P 119 solid 211 391 8232
+P 120 solid 391 1143 8232
+P 175 solid 1029 1179 8059
+P 176 solid 24 204 8212
+P 206 solid 1179 1280 8059
+f 117.23 961,8059 g1 vx285 meant {"right":true} glowStop none gave 0 game 117.23
+    f 117.23 961,8059 g1 vx285 pad {"right":true} meant {"right":true} on 48
+f 117.27 970,8059 g1 vx268 meant {"right":true} glowStop none gave 0 game 117.27
+    f 117.27 970,8059 g1 vx268 pad {"right":true} meant {"right":true} on 48
+f 117.30 975,8059 g1 vx154 meant {"left":true} glowStop none gave 0 game 117.30
+    f 117.30 975,8059 g1 vx154 pad {} meant {"left":true} on 48
+f 117.33 977,8059 g1 vx41 meant {"left":true} glowStop none gave 0 game 117.33
+    f 117.33 977,8059 g1 vx41 pad {} meant {"left":true} on 48
+f 117.37 977,8059 g1 vx0 meant {"left":true} glowStop none gave 0 game 117.37
+    f 117.37 977,8059 g1 vx0 pad {} meant {"left":true} on 48
+f 117.40 977,8059 g1 vx0 meant {"left":true} glowStop none gave 0 game 117.40
+    f 117.40 977,8059 g1 vx0 pad {} meant {"left":true} on 48
+f 117.43 977,8059 g1 vx0 meant {"left":true} glowStop none gave 0 game 117.43

@@ -1,0 +1,963 @@
+TAP version 13
+# Subtest: every piece of the puzzle kit atlas is drawn somewhere in the game
+ok 1 - every piece of the puzzle kit atlas is drawn somewhere in the game
+  ---
+  duration_ms: 969.137473
+  type: 'test'
+  ...
+# Subtest: the dressing adds pictures only: platforms, pickups, enemies and rooms are the same as without it
+ok 2 - the dressing adds pictures only: platforms, pickups, enemies and rooms are the same as without it
+  ---
+  duration_ms: 34467.546679
+  type: 'test'
+  ...
+# Subtest: 3-7's hollows: the three ferns of each are one kind (only Dot's stones tell them apart), and the rolls use all of Matt's
+ok 3 - 3-7's hollows: the three ferns of each are one kind (only Dot's stones tell them apart), and the rolls use all of Matt's
+  ---
+  duration_ms: 14632.224813
+  type: 'test'
+  ...
+# Subtest: World 3 floor sets and World 4 bridges: never the same set in two stages in a row
+not ok 4 - World 3 floor sets and World 4 bridges: never the same set in two stages in a row
+  ---
+  duration_ms: 13.656638
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-del/src/game/artDress.test.ts:73:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'start')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    w3Pick (/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-del/src/game/w3Sections.ts:113:23)
+    buildPlan (/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-del/src/game/protoStage.ts:2016:41)
+    buildProtoStage (/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-del/src/game/protoStage.ts:390:27)
+    sets (/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-del/src/game/artDress.test.ts:75:24)
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-del/src/game/artDress.test.ts:80:17)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: World 1's rooms: a petal bundle for every room
+ok 5 - World 1's rooms: a petal bundle for every room
+  ---
+  duration_ms: 0.414793
+  type: 'test'
+  ...
+# Subtest: the dressing sheets: every piece is in a set, every set piece is on the sheet
+ok 6 - the dressing sheets: every piece is in a set, every set piece is on the sheet
+  ---
+  duration_ms: 0.453347
+  type: 'test'
+  ...
+# Subtest: Worlds 1 and 5: their stages wear dressing sets, two stages in a row never the same bank set, and only pictures are added
+ok 7 - Worlds 1 and 5: their stages wear dressing sets, two stages in a row never the same bank set, and only pictures are added
+  ---
+  duration_ms: 4392.623538
+  type: 'test'
+  ...
+# Subtest: no punch, no line: a stage run starts with no moments, and walking and waiting make none
+ok 8 - no punch, no line: a stage run starts with no moments, and walking and waiting make none
+  ---
+  duration_ms: 2971.734147
+  type: 'test'
+  ...
+# Subtest: the first punch that sends a snake gliding: the moment, and Dot's "excuse me" is due
+ok 9 - the first punch that sends a snake gliding: the moment, and Dot's "excuse me" is due
+  ---
+  duration_ms: 611.073057
+  type: 'test'
+  ...
+# Subtest: a punch that only shoves it (mid-branch) is no moment, and no line
+ok 10 - a punch that only shoves it (mid-branch) is no moment, and no line
+  ---
+  duration_ms: 565.758695
+  type: 'test'
+  ...
+# Subtest: a trap is its own moment, never the punch's: the trap line stays the stage's own (castPlay said.trap), and "excuse me" waits
+ok 11 - a trap is its own moment, never the punch's: the trap line stays the stage's own (castPlay said.trap), and "excuse me" waits
+  ---
+  duration_ms: 699.928628
+  type: 'test'
+  ...
+# Subtest: a stage hint its data marks `teach` reaches Dot as the stage's own teach line (onGuide o.teach); a plain hint does not
+ok 12 - a stage hint its data marks `teach` reaches Dot as the stage's own teach line (onGuide o.teach); a plain hint does not
+  ---
+  duration_ms: 396.780666
+  type: 'test'
+  ...
+# Subtest: the engine fires no stock foe lesson at a snake under a set drop trap; with the trap gone, it does
+ok 13 - the engine fires no stock foe lesson at a snake under a set drop trap; with the trap gone, it does
+  ---
+  duration_ms: 312.389797
+  type: 'test'
+  ...
+# Subtest: Matt's lines keep to the limits: 8 words for a move tip, 12 for a story line or anything else
+ok 14 - Matt's lines keep to the limits: 8 words for a move tip, 12 for a story line or anything else
+  ---
+  duration_ms: 2.622232
+  type: 'test'
+  ...
+# Subtest: Matt's lines use touch words only: no keys, buttons or sides of the screen
+ok 15 - Matt's lines use touch words only: no keys, buttons or sides of the screen
+  ---
+  duration_ms: 4.163892
+  type: 'test'
+  ...
+# Subtest: every id is unique, and every gesture named is one the guide knows
+ok 16 - every id is unique, and every gesture named is one the guide knows
+  ---
+  duration_ms: 0.426937
+  type: 'test'
+  ...
+# Subtest: a line is swapped by its old words, a cut one is not said, and one the review does not have is said as it is
+ok 17 - a line is swapped by its old words, a cut one is not said, and one the review does not have is said as it is
+  ---
+  duration_ms: 1.278554
+  type: 'test'
+  ...
+# Subtest: the goal lines fill their holes: the verb, the count and the noun
+ok 18 - the goal lines fill their holes: the verb, the count and the noun
+  ---
+  duration_ms: 0.520693
+  type: 'test'
+  ...
+# Subtest: 4-9's goal says guards, as its counter does
+ok 19 - 4-9's goal says guards, as its counter does
+  ---
+  duration_ms: 0.187604
+  type: 'test'
+  ...
+# Subtest: every story aside the stages say has its approved line (or is cut on purpose)
+ok 20 - every story aside the stages say has its approved line (or is cut on purpose)
+  ---
+  duration_ms: 0.63419
+  type: 'test'
+  ...
+# Subtest: the move a tip waits for comes from its gesture and what it points at
+ok 21 - the move a tip waits for comes from its gesture and what it points at
+  ---
+  duration_ms: 1.239163
+  type: 'test'
+  ...
+# Subtest: Dot's in-play lines keep under the QA rule's 10 words where QA found them over (2026-10-29: 4-3's molting line, the tough lesson, 3-2's fern)
+ok 22 - Dot's in-play lines keep under the QA rule's 10 words where QA found them over (2026-10-29: 4-3's molting line, the tough lesson, 3-2's fern)
+  ---
+  duration_ms: 0.462395
+  type: 'test'
+  ...
+# Subtest: every line paired as saying the same thing (SAME_TIP) is a line of the review, and the pairs name each other
+ok 23 - every line paired as saying the same thing (SAME_TIP) is a line of the review, and the pairs name each other
+  ---
+  duration_ms: 0.614807
+  type: 'test'
+  ...
+# Subtest: 4-3 Easy: the fall's tip is not said 10 s after the stage hint said the same (QA 2026-10-29), and still comes without the hint
+ok 24 - 4-3 Easy: the fall's tip is not said 10 s after the stage hint said the same (QA 2026-10-29), and still comes without the hint
+  ---
+  duration_ms: 39.348098
+  type: 'test'
+  ...
+# Subtest: Tips: at least 30 s between lines that can wait; a new hazard, the locked exit and a first move need not wait
+ok 25 - Tips: at least 30 s between lines that can wait; a new hazard, the locked exit and a first move need not wait
+  ---
+  duration_ms: 91.458695
+  type: 'test'
+  ...
+# Subtest: Tips says only what is new: a stage line about a thing already taught, a reminder or chatter is for Help
+ok 26 - Tips says only what is new: a stage line about a thing already taught, a reminder or chatter is for Help
+  ---
+  duration_ms: 7.597975
+  type: 'test'
+  ...
+# Subtest: no puzzle gives the answer on entry: a room names the problem; the nudge and the move come only on struggle (the move on Help only)
+ok 27 - no puzzle gives the answer on entry: a room names the problem; the nudge and the move come only on struggle (the move on Help only)
+  ---
+  duration_ms: 1053.968286
+  type: 'test'
+  ...
+# Subtest: a tip is heard only once it has been shown (DOT-1): one the setting dropped, or that waited until it was old news, is kept for later
+ok 28 - a tip is heard only once it has been shown (DOT-1): one the setting dropped, or that waited until it was old news, is kept for later
+  ---
+  duration_ms: 8.12591
+  type: 'test'
+  ...
+# Subtest: a New Game, or "Hear Dot's tips again", teaches it all again
+ok 29 - a New Game, or "Hear Dot's tips again", teaches it all again
+  ---
+  duration_ms: 8.673123
+  type: 'test'
+  ...
+# Subtest: Tips: no more than two lines start in any 30 s, a warning or a first-time hazard about to hit aside
+ok 30 - Tips: no more than two lines start in any 30 s, a warning or a first-time hazard about to hit aside
+  ---
+  duration_ms: 21.621083
+  type: 'test'
+  ...
+# Subtest: a watcher's pass: one call to hide, not three in other words, even when the warning would cut in over a tip
+ok 31 - a watcher's pass: one call to hide, not three in other words, even when the warning would cut in over a tip
+  ---
+  duration_ms: 1.850319
+  type: 'test'
+  ...
+# Subtest: the control test: the opener teaches the jump and gap 3 the double jump (qa-fix-e, Matt-approved rows ctest.gaps and ctest.gap3)
+ok 32 - the control test: the opener teaches the jump and gap 3 the double jump (qa-fix-e, Matt-approved rows ctest.gaps and ctest.gap3)
+  ---
+  duration_ms: 1.04651
+  type: 'test'
+  ...
+# Subtest: no ring and no arrow, for good (Matt, 2026-10-29: "Lets remove this from the game. Its ugly and gives everything away.")
+ok 33 - no ring and no arrow, for good (Matt, 2026-10-29: "Lets remove this from the game. Its ugly and gives everything away.")
+  ---
+  duration_ms: 8.403635
+  type: 'test'
+  ...
+# Subtest: nothing marks the answer: no ring, arrow, twinkle or sparkle on a puzzle piece, Easy or Normal (Matt, 2026-10-29: "that horrible blue pointer, the helper, I want that out")
+ok 34 - nothing marks the answer: no ring, arrow, twinkle or sparkle on a puzzle piece, Easy or Normal (Matt, 2026-10-29: "that horrible blue pointer, the helper, I want that out")
+  ---
+  duration_ms: 30.736525
+  type: 'test'
+  ...
+# Subtest: a zone line is the fallback: a dark zone whose lights sleep says darkStill, never where the stage's own teach of the dark already played
+ok 35 - a zone line is the fallback: a dark zone whose lights sleep says darkStill, never where the stage's own teach of the dark already played
+  ---
+  duration_ms: 37.583874
+  type: 'test'
+  ...
+# Subtest: one line for one lesson: zoneLineWaits holds a zone's fallback while the stage's own teach of the same thing is still to come
+ok 36 - one line for one lesson: zoneLineWaits holds a zone's fallback while the stage's own teach of the same thing is still to come
+  ---
+  duration_ms: 25.951317
+  type: 'test'
+  ...
+# Subtest: World 8 does not share darkStill: no World 8 dark zone has a sleeping light, so zoneLine gives it the fireflies' line
+ok 37 - World 8 does not share darkStill: no World 8 dark zone has a sleeping light, so zoneLine gives it the fireflies' line
+  ---
+  duration_ms: 50053.909227
+  type: 'test'
+  ...
+# Subtest: a zone line is said only when he is near the zone on BOTH axes: never from a zone far below (or above) him
+ok 38 - a zone line is said only when he is near the zone on BOTH axes: never from a zone far below (or above) him
+  ---
+  duration_ms: 0.386777
+  type: 'test'
+  ...
+# Subtest: every page is complete: an id, a chapter, words and moves for touch, pad and keyboard
+ok 39 - every page is complete: an id, a chapter, words and moves for touch, pad and keyboard
+  ---
+  duration_ms: 1.436549
+  type: 'test'
+  ...
+# Subtest: every lesson card the game can show opens a journal page
+ok 40 - every lesson card the game can show opens a journal page
+  ---
+  duration_ms: 14.031345
+  type: 'test'
+  ...
+# Subtest: every tip a page waits for is one the game really says
+ok 41 - every tip a page waits for is one the game really says
+  ---
+  duration_ms: 7554.503185
+  type: 'test'
+  ...
+# Subtest: a new player has only the basics; the game teaching something opens its page
+ok 42 - a new player has only the basics; the game teaching something opens its page
+  ---
+  duration_ms: 14.774704
+  type: 'test'
+  ...
+# Subtest: new pages are announced once, and an older save meeting the journal is not flooded
+ok 43 - new pages are announced once, and an older save meeting the journal is not flooded
+  ---
+  duration_ms: 0.341375
+  type: 'test'
+  ...
+# Subtest: the dark zone's words: darkStill is the keeper's 3.dark.fallback word for word, and the retired zone and glow lines are gone
+ok 44 - the dark zone's words: darkStill is the keeper's 3.dark.fallback word for word, and the retired zone and glow lines are gone
+  ---
+  duration_ms: 9.844823
+  type: 'test'
+  ...
+# Subtest: the retired "listen" hints: the hand-built 3-2 says no "Stand still and listen" line, and keeps its other hints
+ok 45 - the retired "listen" hints: the hand-built 3-2 says no "Stand still and listen" line, and keeps its other hints
+  ---
+  duration_ms: 3892.162266
+  type: 'test'
+  ...
+# Subtest: player text: every known entry names a real check (a renamed list must not hide one)
+ok 46 - player text: every known entry names a real check (a renamed list must not hide one)
+  ---
+  duration_ms: 0.746907
+  type: 'test'
+  ...
+# Subtest: player text: every list has lines in it
+ok 47 - player text: every list has lines in it
+  ---
+  duration_ms: 0.092344
+  type: 'test'
+  ...
+# Subtest: player text (known, to fix): Dot lines: exact duplicates
+ok 48 - player text (known, to fix): Dot lines: exact duplicates
+  ---
+  duration_ms: 0.071573
+  type: 'test'
+  ...
+# Subtest: player text: Dot lines: differ only in a number or name
+ok 49 - player text: Dot lines: differ only in a number or name
+  ---
+  duration_ms: 0.072795
+  type: 'test'
+  ...
+# Subtest: player text: Dot lines: banned filler
+ok 50 - player text: Dot lines: banned filler
+  ---
+  duration_ms: 0.101458
+  type: 'test'
+  ...
+# Subtest: player text: find hints: exact duplicates
+ok 51 - player text: find hints: exact duplicates
+  ---
+  duration_ms: 0.048182
+  type: 'test'
+  ...
+# Subtest: player text: find hints: differ only in a number or name
+ok 52 - player text: find hints: differ only in a number or name
+  ---
+  duration_ms: 0.156518
+  type: 'test'
+  ...
+# Subtest: player text: find hints: banned filler
+ok 53 - player text: find hints: banned filler
+  ---
+  duration_ms: 0.251071
+  type: 'test'
+  ...
+# Subtest: player text (known, to fix): find titles: exact duplicates
+ok 54 - player text (known, to fix): find titles: exact duplicates
+  ---
+  duration_ms: 0.043435
+  type: 'test'
+  ...
+# Subtest: player text: find titles: differ only in a number or name
+ok 55 - player text: find titles: differ only in a number or name
+  ---
+  duration_ms: 0.02766
+  type: 'test'
+  ...
+# Subtest: player text: find titles: banned filler
+ok 56 - player text: find titles: banned filler
+  ---
+  duration_ms: 0.02242
+  type: 'test'
+  ...
+# Subtest: player text: creature cards: exact duplicates
+ok 57 - player text: creature cards: exact duplicates
+  ---
+  duration_ms: 0.025273
+  type: 'test'
+  ...
+# Subtest: player text: creature cards: differ only in a number or name
+ok 58 - player text: creature cards: differ only in a number or name
+  ---
+  duration_ms: 0.050121
+  type: 'test'
+  ...
+# Subtest: player text: creature cards: banned filler
+ok 59 - player text: creature cards: banned filler
+  ---
+  duration_ms: 0.02239
+  type: 'test'
+  ...
+# Subtest: player text: creature names: exact duplicates
+ok 60 - player text: creature names: exact duplicates
+  ---
+  duration_ms: 0.021355
+  type: 'test'
+  ...
+# Subtest: player text: creature names: differ only in a number or name
+ok 61 - player text: creature names: differ only in a number or name
+  ---
+  duration_ms: 0.018098
+  type: 'test'
+  ...
+# Subtest: player text: creature names: banned filler
+ok 62 - player text: creature names: banned filler
+  ---
+  duration_ms: 0.016351
+  type: 'test'
+  ...
+# Subtest: player text: creature stories: exact duplicates
+ok 63 - player text: creature stories: exact duplicates
+  ---
+  duration_ms: 0.017171
+  type: 'test'
+  ...
+# Subtest: player text: creature stories: differ only in a number or name
+ok 64 - player text: creature stories: differ only in a number or name
+  ---
+  duration_ms: 0.021519
+  type: 'test'
+  ...
+# Subtest: player text: creature stories: banned filler
+ok 65 - player text: creature stories: banned filler
+  ---
+  duration_ms: 0.017764
+  type: 'test'
+  ...
+# Subtest: player text: medal names: exact duplicates
+ok 66 - player text: medal names: exact duplicates
+  ---
+  duration_ms: 0.017166
+  type: 'test'
+  ...
+# Subtest: player text: medal names: differ only in a number or name
+ok 67 - player text: medal names: differ only in a number or name
+  ---
+  duration_ms: 0.077331
+  type: 'test'
+  ...
+# Subtest: player text: medal names: banned filler
+ok 68 - player text: medal names: banned filler
+  ---
+  duration_ms: 0.030469
+  type: 'test'
+  ...
+# Subtest: player text: medal descriptions: exact duplicates
+ok 69 - player text: medal descriptions: exact duplicates
+  ---
+  duration_ms: 0.024067
+  type: 'test'
+  ...
+# Subtest: player text (known, to fix): medal descriptions: differ only in a number or name
+ok 70 - player text (known, to fix): medal descriptions: differ only in a number or name
+  ---
+  duration_ms: 0.022177
+  type: 'test'
+  ...
+# Subtest: player text: medal descriptions: banned filler
+ok 71 - player text: medal descriptions: banned filler
+  ---
+  duration_ms: 0.018368
+  type: 'test'
+  ...
+# Subtest: player text: journal lines: exact duplicates
+ok 72 - player text: journal lines: exact duplicates
+  ---
+  duration_ms: 0.019785
+  type: 'test'
+  ...
+# Subtest: player text: journal lines: differ only in a number or name
+ok 73 - player text: journal lines: differ only in a number or name
+  ---
+  duration_ms: 0.019494
+  type: 'test'
+  ...
+# Subtest: player text: journal lines: banned filler
+ok 74 - player text: journal lines: banned filler
+  ---
+  duration_ms: 0.017211
+  type: 'test'
+  ...
+# Subtest: player text (known, to fix): story beats: exact duplicates
+ok 75 - player text (known, to fix): story beats: exact duplicates
+  ---
+  duration_ms: 0.016156
+  type: 'test'
+  ...
+# Subtest: player text: story beats: differ only in a number or name
+ok 76 - player text: story beats: differ only in a number or name
+  ---
+  duration_ms: 0.017996
+  type: 'test'
+  ...
+# Subtest: player text: story beats: banned filler
+ok 77 - player text: story beats: banned filler
+  ---
+  duration_ms: 0.015802
+  type: 'test'
+  ...
+# Subtest: player text: What's New items: exact duplicates
+ok 78 - player text: What's New items: exact duplicates
+  ---
+  duration_ms: 0.049463
+  type: 'test'
+  ...
+# Subtest: player text: What's New items: differ only in a number or name
+ok 79 - player text: What's New items: differ only in a number or name
+  ---
+  duration_ms: 0.022146
+  type: 'test'
+  ...
+# Subtest: player text: What's New items: banned filler
+ok 80 - player text: What's New items: banned filler
+  ---
+  duration_ms: 0.018486
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 1 (old save): repeated lines
+ok 81 - player text: journal page World 1 (old save): repeated lines
+  ---
+  duration_ms: 0.019653
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 1 (old save): banned filler
+ok 82 - player text: journal page World 1 (old save): banned filler
+  ---
+  duration_ms: 0.018912
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 2 (old save): repeated lines
+ok 83 - player text: journal page World 2 (old save): repeated lines
+  ---
+  duration_ms: 0.015081
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 2 (old save): banned filler
+ok 84 - player text: journal page World 2 (old save): banned filler
+  ---
+  duration_ms: 0.018363
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 3 (old save): repeated lines
+ok 85 - player text: journal page World 3 (old save): repeated lines
+  ---
+  duration_ms: 0.017456
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 3 (old save): banned filler
+ok 86 - player text: journal page World 3 (old save): banned filler
+  ---
+  duration_ms: 0.018322
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 4 (old save): repeated lines
+ok 87 - player text: journal page World 4 (old save): repeated lines
+  ---
+  duration_ms: 0.01936
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 4 (old save): banned filler
+ok 88 - player text: journal page World 4 (old save): banned filler
+  ---
+  duration_ms: 0.018702
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 5 (old save): repeated lines
+ok 89 - player text: journal page World 5 (old save): repeated lines
+  ---
+  duration_ms: 0.116612
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 5 (old save): banned filler
+ok 90 - player text: journal page World 5 (old save): banned filler
+  ---
+  duration_ms: 0.030354
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 6 (old save): repeated lines
+ok 91 - player text: journal page World 6 (old save): repeated lines
+  ---
+  duration_ms: 0.021529
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 6 (old save): banned filler
+ok 92 - player text: journal page World 6 (old save): banned filler
+  ---
+  duration_ms: 0.06732
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 7 (old save): repeated lines
+ok 93 - player text: journal page World 7 (old save): repeated lines
+  ---
+  duration_ms: 0.025789
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 7 (old save): banned filler
+ok 94 - player text: journal page World 7 (old save): banned filler
+  ---
+  duration_ms: 0.048532
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 8 (old save): repeated lines
+ok 95 - player text: journal page World 8 (old save): repeated lines
+  ---
+  duration_ms: 0.024958
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 8 (old save): banned filler
+ok 96 - player text: journal page World 8 (old save): banned filler
+  ---
+  duration_ms: 0.022441
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 9 (old save): repeated lines
+ok 97 - player text: journal page World 9 (old save): repeated lines
+  ---
+  duration_ms: 0.018989
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 9 (old save): banned filler
+ok 98 - player text: journal page World 9 (old save): banned filler
+  ---
+  duration_ms: 0.020867
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 10 (old save): repeated lines
+ok 99 - player text: journal page World 10 (old save): repeated lines
+  ---
+  duration_ms: 0.022559
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 10 (old save): banned filler
+ok 100 - player text: journal page World 10 (old save): banned filler
+  ---
+  duration_ms: 160.298892
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 1 (save with records): repeated lines
+ok 101 - player text: journal page World 1 (save with records): repeated lines
+  ---
+  duration_ms: 0.08898
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 1 (save with records): banned filler
+ok 102 - player text: journal page World 1 (save with records): banned filler
+  ---
+  duration_ms: 0.03706
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 2 (save with records): repeated lines
+ok 103 - player text: journal page World 2 (save with records): repeated lines
+  ---
+  duration_ms: 0.032204
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 2 (save with records): banned filler
+ok 104 - player text: journal page World 2 (save with records): banned filler
+  ---
+  duration_ms: 0.028816
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 3 (save with records): repeated lines
+ok 105 - player text: journal page World 3 (save with records): repeated lines
+  ---
+  duration_ms: 4.615804
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 3 (save with records): banned filler
+ok 106 - player text: journal page World 3 (save with records): banned filler
+  ---
+  duration_ms: 0.101762
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 4 (save with records): repeated lines
+ok 107 - player text: journal page World 4 (save with records): repeated lines
+  ---
+  duration_ms: 0.047617
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 4 (save with records): banned filler
+ok 108 - player text: journal page World 4 (save with records): banned filler
+  ---
+  duration_ms: 0.044453
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 5 (save with records): repeated lines
+ok 109 - player text: journal page World 5 (save with records): repeated lines
+  ---
+  duration_ms: 0.035747
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 5 (save with records): banned filler
+ok 110 - player text: journal page World 5 (save with records): banned filler
+  ---
+  duration_ms: 0.0347
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 6 (save with records): repeated lines
+ok 111 - player text: journal page World 6 (save with records): repeated lines
+  ---
+  duration_ms: 0.034743
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 6 (save with records): banned filler
+ok 112 - player text: journal page World 6 (save with records): banned filler
+  ---
+  duration_ms: 0.046552
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 7 (save with records): repeated lines
+ok 113 - player text: journal page World 7 (save with records): repeated lines
+  ---
+  duration_ms: 0.037193
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 7 (save with records): banned filler
+ok 114 - player text: journal page World 7 (save with records): banned filler
+  ---
+  duration_ms: 0.081065
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 8 (save with records): repeated lines
+ok 115 - player text: journal page World 8 (save with records): repeated lines
+  ---
+  duration_ms: 0.046289
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 8 (save with records): banned filler
+ok 116 - player text: journal page World 8 (save with records): banned filler
+  ---
+  duration_ms: 0.038794
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 9 (save with records): repeated lines
+ok 117 - player text: journal page World 9 (save with records): repeated lines
+  ---
+  duration_ms: 0.034573
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 9 (save with records): banned filler
+ok 118 - player text: journal page World 9 (save with records): banned filler
+  ---
+  duration_ms: 0.037798
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 10 (save with records): repeated lines
+ok 119 - player text: journal page World 10 (save with records): repeated lines
+  ---
+  duration_ms: 0.026586
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 10 (save with records): banned filler
+ok 120 - player text: journal page World 10 (save with records): banned filler
+  ---
+  duration_ms: 0.024465
+  type: 'test'
+  ...
+# Subtest: 3-1's words: the stage card's mission, the Stage Cleared clue and Pokey's page are the keeper's lines word for word
+ok 121 - 3-1's words: the stage card's mission, the Stage Cleared clue and Pokey's page are the keeper's lines word for word
+  ---
+  duration_ms: 30.746474
+  type: 'test'
+  ...
+# Subtest: the Glowworms journal card: its tip and its lore are the keeper's lines word for word, on 3-1's and 3-2's road
+ok 122 - the Glowworms journal card: its tip and its lore are the keeper's lines word for word, on 3-1's and 3-2's road
+  ---
+  duration_ms: 0.588686
+  type: 'test'
+  ...
+# Subtest: 3-1's Dot lines: the kit holds the keeper's words exactly, the three teaches are teach tips, the retired rows are gone
+ok 123 - 3-1's Dot lines: the kit holds the keeper's words exactly, the three teaches are teach tips, the retired rows are gone
+  ---
+  duration_ms: 390.678213
+  type: 'test'
+  ...
+# Subtest: 3-1's T: its own copy of the still brick holds 3-1.teach.drop on the second shelf, and the shared brick holds no tip
+ok 124 - 3-1's T: its own copy of the still brick holds 3-1.teach.drop on the second shelf, and the shared brick holds no tip
+  ---
+  duration_ms: 0.32812
+  type: 'test'
+  ...
+# Subtest: 3-1's arrival: its own, it holds 3-1.teach.still, and World 3's shared ledge holds no tip
+ok 125 - 3-1's arrival: its own, it holds 3-1.teach.still, and World 3's shared ledge holds no tip
+  ---
+  duration_ms: 0.242841
+  type: 'test'
+  ...
+# Subtest: watcher: a freeFirst stretch's first pass is harmless, its second is not, and a plain stretch is as before
+ok 126 - watcher: a freeFirst stretch's first pass is harmless, its second is not, and a plain stretch is as before
+  ---
+  duration_ms: 1.022862
+  type: 'test'
+  ...
+# Subtest: 2-6: the first thing to use is the climb up to the first wheel's jetty, and a hopping walk comes to rest beside it (every roll, both settings)
+ok 127 - 2-6: the first thing to use is the climb up to the first wheel's jetty, and a hopping walk comes to rest beside it (every roll, both settings)
+  ---
+  duration_ms: 4315.471601
+  type: 'test'
+  ...
+# Subtest: 2-6: Dot's ride line goes up while a plain walk stands on the bank before the climb to the first wheel (every roll, both settings, both views, taught or not)
+ok 128 - 2-6: Dot's ride line goes up while a plain walk stands on the bank before the climb to the first wheel (every roll, both settings, both views, taught or not)
+  ---
+  duration_ms: 9275.150842
+  type: 'test'
+  ...
+# Subtest: 2-6: a plain walk to a street's dead end falls no further than TOWER.fall, never onto the floor (every roll, Normal and Easy)
+ok 129 - 2-6: a plain walk to a street's dead end falls no further than TOWER.fall, never onto the floor (every roll, Normal and Easy)
+  ---
+  duration_ms: 3841.494689
+  type: 'test'
+  ...
+# Subtest: the painted plank's slanted ends sit on the collider's ends: no 20-90 px of air at a porch's end, and a hop gap still shows
+ok 130 - the painted plank's slanted ends sit on the collider's ends: no 20-90 px of air at a porch's end, and a hop gap still shows
+  ---
+  duration_ms: 1.449322
+  type: 'test'
+  ...
+# Subtest: 3-3 Easy: every prowler beaten by a tap or a flick counts toward the goal (rolls 1-3)
+ok 131 - 3-3 Easy: every prowler beaten by a tap or a flick counts toward the goal (rolls 1-3)
+  ---
+  duration_ms: 5278.957629
+  type: 'test'
+  ...
+# Subtest: World 3: the stages with puzzle rooms are the ones listed (their pieces load with the stage), and each room is fit to learn in
+ok 132 - World 3: the stages with puzzle rooms are the ones listed (their pieces load with the stage), and each room is fit to learn in
+  ---
+  duration_ms: 7557.421919
+  type: 'test'
+  ...
+# Subtest: 3-2: the mushroom rooms: a ledge there only in the glow, the way up out of the patch's light, and the high one out of any light on the floor
+ok 133 - 3-2: the mushroom rooms: a ledge there only in the glow, the way up out of the patch's light, and the high one out of any light on the floor
+  ---
+  duration_ms: 4634.546868
+  type: 'test'
+  ...
+# Subtest: 3-5: an awake vine never sleeps, and sees whatever moves in its reach unless it is listening to a noise
+ok 134 - 3-5: an awake vine never sleeps, and sees whatever moves in its reach unless it is listening to a noise
+  ---
+  duration_ms: 479.381766
+  type: 'test'
+  ...
+# Subtest: 3-7: which fern? one stone by the ferns is the twin of the one by the door, and that fern holds the thing; only the light shows them
+ok 135 - 3-7: which fern? one stone by the ferns is the twin of the one by the door, and that fern holds the thing; only the light shows them
+  ---
+  duration_ms: 679.473699
+  type: 'test'
+  ...
+# Subtest: 3-2 in play: the little ledge by the patch is there in its glow; the mushroom carried to the bank and set down there lights the way up
+ok 136 - 3-2 in play: the little ledge by the patch is there in its glow; the mushroom carried to the bank and set down there lights the way up
+  ---
+  duration_ms: 272.064387
+  type: 'test'
+  ...
+# Subtest: 3-2 in play: the high room's last ledge stays dark from the floor, and lights once the mushroom is thrown up onto the stone
+ok 137 - 3-2 in play: the high room's last ledge stays dark from the floor, and lights once the mushroom is thrown up onto the stone
+  ---
+  duration_ms: 1069.239563
+  type: 'test'
+  ...
+# Subtest: 3-5 in play: the awake vine swats him back out of its reach and costs no heart; a rung bell or a thrown pebble lets him by
+ok 138 - 3-5 in play: the awake vine swats him back out of its reach and costs no heart; a rung bell or a thrown pebble lets him by
+  ---
+  duration_ms: 117.154887
+  type: 'test'
+  ...
+# Subtest: 3-5 in play: one pebble between the two awake vines is heard by both, and he walks past the pair
+ok 139 - 3-5 in play: one pebble between the two awake vines is heard by both, and he walks past the pair
+  ---
+  duration_ms: 73.1882
+  type: 'test'
+  ...
+# Subtest: 3-7 in play: beside the right fern nothing says so; the stones show in the carried light; crouching at the marked fern finds the thing
+ok 140 - 3-7 in play: beside the right fern nothing says so; the stones show in the carried light; crouching at the marked fern finds the thing
+  ---
+  duration_ms: 158.023212
+  type: 'test'
+  ...
+# Subtest: World 3 stone plates: a root gate a plate holds open, a pebble heap by the door; fails without the pebbles, and on some rolls of 3-2, 3-5 and 3-7
+ok 141 - World 3 stone plates: a root gate a plate holds open, a pebble heap by the door; fails without the pebbles, and on some rolls of 3-2, 3-5 and 3-7
+  ---
+  duration_ms: 23251.913768
+  type: 'test'
+  ...
+# Subtest: World 3 stone plate in play: a pebble set on the plate holds the roots open, and he walks through; stepping off without one shuts them
+ok 142 - World 3 stone plate in play: a pebble set on the plate holds the roots open, and he walks through; stepping off without one shuts them
+  ---
+  duration_ms: 189.838498
+  type: 'test'
+  ...
+# Subtest: World 3 trio: every roll passes the reachability check, has one exit, and is at least two minutes for a quick player
+ok 143 - World 3 trio: every roll passes the reachability check, has one exit, and is at least two minutes for a quick player
+  ---
+  duration_ms: 33676.861895
+  type: 'test'
+  ...
+# Subtest: World 3 trio: the beats are always there, in order
+ok 144 - World 3 trio: the beats are always there, in order
+  ---
+  duration_ms: 4137.367871
+  type: 'test'
+  ...
+# Subtest: World 3 dark: the glowworms are asleep, one hangs over the way in, and one stop always lights the next gap
+ok 145 - World 3 dark: the glowworms are asleep, one hangs over the way in, and one stop always lights the next gap
+  ---
+  duration_ms: 8302.694181
+  type: 'test'
+  ...
+# Subtest: 3-2: the eyes watch the ferns, and every fern in the dark stands where he stops before a gap
+ok 146 - 3-2: the eyes watch the ferns, and every fern in the dark stands where he stops before a gap
+  ---
+  duration_ms: 663.442316
+  type: 'test'
+  ...
+# Subtest: 3-3: about one and a half times the prowlers it asks for, and jaguars among them
+ok 147 - 3-3: about one and a half times the prowlers it asks for, and jaguars among them
+  ---
+  duration_ms: 1614.594652
+  type: 'test'
+  ...
+# Subtest: thorn vines: asleep, then a warning, then a look; a look sees him only moving within its reach
+ok 148 - thorn vines: asleep, then a warning, then a look; a look sees him only moving within its reach
+  ---
+  duration_ms: 0.74265
+  type: 'test'
+  ...
+# Subtest: 3-5: rows of vines with room to freeze between them, and the medal in a Hush Fern
+ok 149 - 3-5: rows of vines with room to freeze between them, and the medal in a Hush Fern
+  ---
+  duration_ms: 546.187737
+  type: 'test'
+  ...
+# Subtest: 3-6: Grandma's things hidden in ferns, more than it asks for, each one in a fern of its own
+ok 150 - 3-6: Grandma's things hidden in ferns, more than it asks for, each one in a fern of its own
+  ---
+  duration_ms: 1288.802296
+  type: 'test'
+  ...
+# Subtest: 3-6, 3-7 (planted, R-165.321): a hunt's finds name different things of Grandma's, none twice before every name is used
+ok 151 - 3-6, 3-7 (planted, R-165.321): a hunt's finds name different things of Grandma's, none twice before every name is used
+  ---
+  duration_ms: 2813.736873
+  type: 'test'
+  ...
+# Subtest: 3-2 holds World 3's note in plain sight
+ok 152 - 3-2 holds World 3's note in plain sight
+  ---
+  duration_ms: 241.177142
+  type: 'test'
+  ...
+# Subtest: 3-7: more of Grandma's things than it asks for, some under thorn vines, some where the eyes watch, and a vine never over a flag
+ok 153 - 3-7: more of Grandma's things than it asks for, some under thorn vines, some where the eyes watch, and a vine never over a flag
+  ---
+  duration_ms: 1487.61587
+  type: 'test'
+  ...
+# Subtest: 3-8: a thorn vine in every gap of a liana chain, and a leap through it while it looks is seen
+ok 154 - 3-8: a thorn vine in every gap of a liana chain, and a leap through it while it looks is seen
+  ---
+  duration_ms: 2638.441217
+  type: 'test'
+  ...
+# Subtest: 3-8 on Easy: the slower swing still carries every liana to the next
+ok 155 - 3-8 on Easy: the slower swing still carries every liana to the next
+  ---
+  duration_ms: 3474.012522
+  type: 'test'
+  ...
+# Subtest: 3-9: enough prowlers for the goal, a jaguar among them, and a ring whose waves leap in from the dark
+ok 156 - 3-9: enough prowlers for the goal, a jaguar among them, and a ring whose waves leap in from the dark
+  ---
+  duration_ms: 530.017892
+  type: 'test'
+  ...
+1..156
+# tests 156
+# suites 0
+# pass 155
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 124631.227386
+EXIT 1

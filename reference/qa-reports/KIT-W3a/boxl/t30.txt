@@ -1,0 +1,23 @@
+TAP version 13
+# ROLL normal 30: 0 breaches; dark 2 [24-752 y1123-1939 L5 | 161-814 y4678-5549 L7] flagsInDark 1
+#   
+#   secs: 
+# ROLL easy 30: 0 breaches; dark 2 [24-848 y1123-1939 L6 | 24-773 y5025-5896 L4] flagsInDark 3
+#   
+#   secs: 
+# Subtest: trace
+ok 1 - trace
+  ---
+  duration_ms: 8543.118821
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11909.555062
+EXIT 0

@@ -1,0 +1,6 @@
+PLATFORM STYLES (seeds 1-2 x both): solid/log x28, solid/branch x696, solid/moss_stone x72, bouncy/moss_stone x16
+OTHER LAID THINGS: vines:1 x4, vines:2 x4, vines:3 x4, vines:4 x4, vines:5 x4, vines:6 x4, vines:7 x4, vines:8 x4, vines:9 x4, vines:10 x4, vines:11 x4, vines:12 x4, vines:13 x4, vines:14 x4, vines:15 x4, vines:16 x4, vines:17 x4, vines:18 x4, vines:19 x4, vines:20 x4, vines:21 x4, vines:22 x4, vines:23 x2, collectibles:flower x196, collectibles:exit_totem x4, checkpoints:? x53, zones:spore x16, zones:dark x4
+style log: 11 W3 inventory rows; pokey_scale 0.88-0.88; scale_ok false 0; e.g. W1-17-a (platform, null); W1-27-a (platform, null); W1-27-b (platform, null)
+style branch: 6 W3 inventory rows; pokey_scale 0.44-1.8; scale_ok false 1; e.g. props-atlas#branch (platform, 0.61); w3#branch (platform, 0.61); w4#branch (platform, 0.61)
+style moss_stone: 46 W3 inventory rows; pokey_scale 0.48-1.57; scale_ok false 9; e.g. w1-ground-chunk-w1 (platform, 0.48); w1-ground-chunk (platform, 0.48); W1-03-a (platform, 1.5)
+ART31 counts: 63 rows matched; scale_ok not false 53, false 10

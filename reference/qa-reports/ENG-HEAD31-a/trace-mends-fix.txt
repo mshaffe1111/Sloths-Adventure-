@@ -1,0 +1,6 @@
+ENG-HEAD31-a: seed 4 and 14 (both settings) on the trial merge WITH the fix's tower.ts (+ the one recording line): `npx tsx trace.mts 4,14`; no 'lower id' line = no head-room pair
+seed 4 normal: mends [{"from":[717,897,2407],"to":[725,897,2407],"side":-1,"kind":"trim"},{"from":[418,681,6170],"to":[404,681,6170],"side":-1,"kind":"slide"}]
+seed 14 normal: mends [{"from":[752,888,2630],"to":[752,858,2630],"side":1,"kind":"trim"}]
+seed 4 easy: mends [{"from":[463,643,6017],"to":[452,643,6017],"side":-1,"kind":"slide"}]
+seed 14 easy: mends [{"from":[476,656,2630],"to":[455,656,2630],"side":-1,"kind":"slide"}]
+EXIT 0

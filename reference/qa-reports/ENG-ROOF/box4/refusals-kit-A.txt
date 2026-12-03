@@ -1,0 +1,7 @@
+Sat Nov 28 14:44:03 EST 2026
+kit e80ca0aa + box 4 (A) tower.ts 8d5a460b7201 + probe-pipeline.patch
+trace exit 0
+easy 23: 0 refusal(s)
+easy 24: 0 refusal(s)
+TOTAL: 0 of 48 seeds had a refused roll; 0 refusals
+Sat Nov 28 14:45:55 EST 2026

@@ -1,0 +1,8 @@
+ok 1 - going down, a ledge over him is a step up only where the way rises: at Normal roll 19's dip, the way level across it, the child reads a single, and crosses without a stand at its lip (GREEN; planted: noLevelRead)
+ok 2 - every ledge over him read as a step up (noLevelRead, the plant): at the first child Normal dip, by its shape, where the plant decides it, the child reads a double and stands at its lip; unplanted a single and no stand (RED; R-165.637: was roll 2 by x 458, roll 19 before)
+ok 3 - going down, a ledge over him is a step up only where the way rises: the SHAPE hand-built (a 97 px dip, a bough 188 px over its lip): the way level across it, a single; the way rising 120 px past it, a double (GREEN; planted: noLevelRead)
+ok 4 - every ledge over him read as a step up (noLevelRead, the plant): the SHAPE hand-built, the way level across the dip, reads a double (RED)
+# tests 4
+# pass 4
+# fail 0
+EXIT 0

@@ -1,0 +1,41 @@
+who.release [0.7,0.5] releaseMax [1,4] speed? undefined
+t 77.333 x 505.8 vx -285.0 gr false on -1 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 77.367 x 496.9 vx -267.7 gr false on -1 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 77.400 x 487.4 vx -285.0 gr false on -1 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 77.433 x 478.4 vx -267.7 gr false on -1 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 77.467 x 468.9 vx -285.0 gr false on -1 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 77.500 x 460.0 vx -267.7 gr false on -1 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 77.533 x 450.5 vx -285.0 gr false on -1 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 77.567 x 441.6 vx -267.7 gr false on -1 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 77.600 x 432.1 vx -285.0 gr false on -1 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 77.633 x 423.2 vx -267.7 gr false on -1 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 77.667 x 413.7 vx -285.0 gr false on -1 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 77.700 x 404.7 vx -267.7 gr false on -1 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 77.733 x 395.2 vx -285.0 gr false on -1 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 77.767 x 386.3 vx -267.7 gr false on -1 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 77.800 x 376.8 vx -285.0 gr false on -1 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 77.833 x 367.9 vx -267.7 gr true on 29 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 77.867 x 358.4 vx -285.0 gr true on 29 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 77.900 x 349.5 vx -267.7 gr true on 29 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 77.933 x 340.0 vx -285.0 gr true on 29 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 77.967 x 331.1 vx -267.7 gr true on 29 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 78.000 x 321.6 vx -285.0 gr true on 29 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 78.033 x 312.6 vx -267.7 gr true on 29 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 78.067 x 303.1 vx -285.0 gr true on 29 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 78.100 x 294.2 vx -267.7 gr true on 29 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 78.133 x 284.7 vx -285.0 gr true on 29 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 78.167 x 275.8 vx -267.7 gr true on 29 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 78.200 x 266.3 vx -285.0 gr true on 29 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 78.233 x 257.4 vx -267.7 gr true on 29 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 78.267 x 247.9 vx -285.0 gr true on 29 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 78.300 x 238.9 vx -267.7 gr true on 29 in L stop - relLeft 0 armed false lastSteer -1 w 44
+t 78.333 x 229.4 vx -285.0 gr true on 29 in L stop - relLeft 1 armed true lastSteer -1 w 44
+t 78.367 x 220.5 vx -267.7 gr true on 29 in L stop - relLeft 0 armed true lastSteer -1 w 44
+t 78.400 x 215.4 vx -154.3 gr true on 29 in  stop - relLeft 0 armed true lastSteer 0 w 44
+t 78.433 x 214.0 vx -41.0 gr true on 29 in  stop - relLeft 0 armed true lastSteer 0 w 44
+t 78.467 x 214.0 vx 0.0 gr true on 29 in  stop - relLeft 0 armed true lastSteer 0 w 44
+t 78.500 x 214.0 vx 0.0 gr true on 29 in  stop - relLeft 0 armed true lastSteer 0 w 44
+t 78.533 x 214.0 vx 0.0 gr true on 29 in  stop - relLeft 0 armed true lastSteer 0 w 44
+t 78.567 x 214.0 vx 0.0 gr true on 29 in  stop - relLeft 0 armed true lastSteer 0 w 44
+t 78.600 x 214.0 vx 0.0 gr true on 29 in  stop - relLeft 0 armed true lastSteer 0 w 44
+end time unlit []

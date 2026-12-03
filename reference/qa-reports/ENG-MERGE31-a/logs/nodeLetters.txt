@@ -1,0 +1,49 @@
+# file src/game/gen2/nodeLetters.test.ts head e7864efd2 expect all pass (6 test calls)
+TAP version 13
+# Subtest: one letter grammar: NODE-KEY.html shows every job and content letter exactly as the table has it (tools/engine/nodekey.ts)
+ok 1 - one letter grammar: NODE-KEY.html shows every job and content letter exactly as the table has it (tools/engine/nodekey.ts)
+  ---
+  duration_ms: 2.094739
+  type: 'test'
+  ...
+# Subtest: one letter grammar: the parser reads exactly the table letters, liana is s (not r), and m is a letter
+ok 2 - one letter grammar: the parser reads exactly the table letters, liana is s (not r), and m is a letter
+  ---
+  duration_ms: 1.14643
+  type: 'test'
+  ...
+# Subtest: one letter grammar: a job the code refuses (V13 LATER) is never shown as now; K (a chase now) is 1-8 by story
+ok 3 - one letter grammar: a job the code refuses (V13 LATER) is never shown as now; K (a chase now) is 1-8 by story
+  ---
+  duration_ms: 0.358727
+  type: 'test'
+  ...
+# Subtest: one letter grammar: a letter the deal does not lay is later in the key and names why (nodeAsks LATER_CONTENT)
+ok 4 - one letter grammar: a letter the deal does not lay is later in the key and names why (nodeAsks LATER_CONTENT)
+  ---
+  duration_ms: 0.2226
+  type: 'test'
+  ...
+# Subtest: one letter grammar: m (cover) and h (rolling hazard) name their dials and the packet that lays them
+ok 5 - one letter grammar: m (cover) and h (rolling hazard) name their dials and the packet that lays them
+  ---
+  duration_ms: 0.492001
+  type: 'test'
+  ...
+# Subtest: one letter grammar: l is the lure (a roost), laid by what its node fills (a lure post, gen2/lureLay.ts), so the key says now (ENG-19a NEW 3, 1-9)
+ok 6 - one letter grammar: l is the lure (a roost), laid by what its node fills (a lure post, gen2/lureLay.ts), so the key says now (ENG-19a NEW 3, 1-9)
+  ---
+  duration_ms: 0.527205
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 276.945729
+# seconds 1
+EXIT 0

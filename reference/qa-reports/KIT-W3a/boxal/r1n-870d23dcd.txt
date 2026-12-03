@@ -1,0 +1,78 @@
+R1n: the REAL row (LISTED, KIT-W3a-ak), STAGE_TABLE '3-1' kit 'w3-31' travel 'down (listed, stagePlan)'; its graphs: w3-31-arc=A Tg1:#soft Dc1_ Pf1<:#dark Xg1>:#dark R Dc1_ Wf1>:#dark@puff R Pb1< Cg1>:#dark@puff R Sg1_<:#dark E
+R1n normal 1: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 2
+    laid=A Tg1< Dc1_> Pf1^< Xg1^> R Dc1_> Wf1^> R Pb< Cg1_> R Sg1_< E
+    on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 882-1242, y 2826: 347 px to its landing (in view: within 300)
+    tower: the hurt floor at x 581..677 lies under the descent at x 582 off y 2544: coming down costs a heart
+R1n easy 1: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 882-1242, y 2826: 347 px to its landing (in view: within 300)
+R1n normal 2: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 1
+    laid=A Tg1< Dc1_< Pf1< Xg1> R Dc1_> Wf1> R Pb< Cg1> R Sg1_< E
+    on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 891-1134, y 2661: 511 px to its landing (in view: within 300)
+R1n easy 2: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 891-1134, y 2661: 511 px to its landing (in view: within 300)
+R1n normal 3: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cg1> R Sg1_< E
+R1n easy 3: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cg1> R Sg1_< E
+R1n normal 4: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cg1_> R Sg1_< E
+R1n easy 4: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cg1_> R Sg1_< E
+R1n normal 5: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 2
+    laid=A Tg1> Dc1_< Pf1< Xg1> R Dc1_< Wf1> R Pb< Cg1_> R Sg1_< E
+    on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 902-1082, y 2551: 307 px to its landing (in view: within 300)
+    tower: the hurt floor at x 568..658 lies under the descent at x 572 off y 2551: coming down costs a heart
+R1n easy 5: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 902-1082, y 2551: 307 px to its landing (in view: within 300)
+R1n normal 6: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1^< Xg1> R Dc1_> Wf1> R Pb< Cg1^> R Sg1_< E
+R1n easy 6: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1^< Xg1> R Dc1_> Wf1> R Pb< Cg1^> R Sg1_< E
+R1n normal 7: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1_< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sg1_< E
+R1n easy 7: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1_< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sg1_< E
+R1n normal 8: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sg1_< E
+R1n easy 8: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sg1_< E
+R1n normal 9: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1_< Xg1_> R Dc1_> Wf1_> R Pb< Cg1> R Sg1_< E
+R1n easy 9: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1_< Xg1_> R Dc1_> Wf1_> R Pb< Cg1> R Sg1_< E
+R1n normal 10: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1< Xg1^> R Dc1_< Wf1^> R Pb_< Cg1> R Sg1_< E
+R1n easy 10: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1< Xg1^> R Dc1_< Wf1^> R Pb_< Cg1> R Sg1_< E
+R1n normal 11: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1< Xg1> R Dc1_< Wf1> R Pb^< Cg1_> R Sg1_< E
+R1n easy 11: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1< Xg1> R Dc1_< Wf1> R Pb^< Cg1_> R Sg1_< E
+R1n normal 12: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 1
+    laid=A Tg1< Dc1_> Pf1_< Xg1_> R Dc1_< Wf1_> R Pb< Cg1> R Sg1_< E
+    on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 894-1138, y 2683: 515 px to its landing (in view: within 300)
+R1n easy 12: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 894-1138, y 2683: 515 px to its landing (in view: within 300)
+R1n normal 13: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 1
+    laid=A Tg1< Dc1_< Pf1_< Xg1> R Dc1_> Wf1^> R Pb< Cg1_> R Sg1_< E
+    on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 888-1135, y 2690: 511 px to its landing (in view: within 300)
+R1n easy 13: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 888-1135, y 2690: 511 px to its landing (in view: within 300)
+R1n normal 14: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 1
+    laid=A Tg1< Dc1_< Pf1^< Xg1> R Dc1_> Wf1> R Pb< Cg1> R Sg1_< E
+    tower: the hurt floor at x 905..1008 lies under the descent at x 912 off y 2630: coming down costs a heart
+R1n easy 14: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 1
+    laid=A Tg1< Dc1_< Pf1^< Xg1> R Dc1_> Wf1> R Pb< Cg1> R Sg1_< E
+    tower: the hurt floor at x 905..1008 lies under the descent at x 912 off y 2630: coming down costs a heart
+R1n normal 15: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1< Xg1> R Dc1_< Wf1_> R Pb< Cg1> R Sg1_< E
+R1n easy 15: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1< Xg1> R Dc1_< Wf1_> R Pb< Cg1> R Sg1_< E
+R1n normal 16: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 1
+    laid=A Tg1> Dc1_> Pf1< Xg1> R Dc1_> Wf1_> R Pb_< Cg1> R Sg1_< E
+    on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 895-1140, y 2692: 515 px to its landing (in view: within 300)
+R1n easy 16: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 895-1140, y 2692: 515 px to its landing (in view: within 300)
+R1n COUNTS: 32 rolls on the real row: 18 clean, 0 refused on FLAGS ONLY, 8 refused on something else, 6 threw; 26/32 lay every asked beat
+R1n FAMILIES (rolls of 32 carrying each):
+  5/32 on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x #-#, y #: # px to its land
+  4/32 tower: the hurt floor at x #..# lies under the descent at x # off y #: coming down costs a heart
+  1/32 on Easy: tower: unmendable miss: tower: a blind drop off the piece at x #-#, y #: # px to its landing (in view
+  other-kind x5: on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x #-#, y
+  other-kind x4: tower: the hurt floor at x #..# lies under the descent at x # off y #: coming down costs a
+  other-kind x1: on Easy: tower: unmendable miss: tower: a blind drop off the piece at x #-#, y #: # px to 
+EXIT 0

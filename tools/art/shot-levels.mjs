@@ -47,6 +47,9 @@ for (const [tag, w, h] of [['up', 390, 844], ['side', 844, 390]]) {
       await p.keyboard.up('ArrowRight');
     }
     await p.waitForTimeout((s.wait ?? 1.2) * 1000);
+    // (his hurt-proof timer ends before the shot: while it runs he is drawn blinking and Dot reads him as hurt, her lines held; ENG-ROAR)
+    await p.evaluate(() => { const e = (typeof window.__engine === 'function' ? window.__engine() : window.__engine); if (e?.player) e.player.invincibleTimer = 0; });
+    await p.waitForTimeout(120);
     await p.screenshot({ path: `${out}/${s.name}-${tag}.png` });
     console.log('shot', s.name, tag);
   }

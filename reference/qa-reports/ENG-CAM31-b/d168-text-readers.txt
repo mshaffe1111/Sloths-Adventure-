@@ -1,0 +1,22 @@
+files 16 tree a97f181a7 (hurtFloor FIRST, then the 14 by the gates.md grep, then cameraWall; each alone)
+src/game/gen2/hurtFloor.test.ts tests=16 pass=16 fail=0 EXIT 0
+src/audio/sfxGame.test.ts tests=5 pass=5 fail=0 EXIT 0
+src/game/bossTells.test.ts tests=12 pass=12 fail=0 EXIT 0
+src/game/bounceAura.test.ts tests=3 pass=3 fail=0 EXIT 0
+src/game/chasePiece.test.ts tests=19 pass=19 fail=0 EXIT 0
+src/game/dotTips.test.ts tests=14 pass=14 fail=0 EXIT 0
+src/game/gen2/judgedTable.test.ts tests=6 pass=6 fail=0 EXIT 0
+src/game/gen2/seedListChunk.test.ts tests=2 pass=2 fail=0 EXIT 0
+src/game/gen2/verdicts.test.ts tests=35 pass=35 fail=0 EXIT 0
+src/game/movesJournal.test.ts tests=5 pass=5 fail=0 EXIT 0
+src/game/pacerBehindBanks.test.ts tests=5 pass=5 fail=0 EXIT 0
+src/game/pieceHook.test.ts tests=8 pass=8 fail=0 EXIT 0
+src/game/playerText.test.ts tests=77 pass=77 fail=0 EXIT 0
+src/game/w5QA5.test.ts tests=10 pass=10 fail=0 EXIT 0
+src/game/weatherDrift.test.ts tests=4 pass=4 fail=0 EXIT 0
+src/game/cameraWall.test.ts tests=3 pass=3 fail=0 EXIT 0
+TOTAL tests=224 pass=224 fail=0
+EXPECTED by the file list: 224 = hurtFloor 16 + the 14 grep files 205 + cameraWall 3. The brief's 208 is ENG-CAM31-a's total, whose list named
+src/game/hurtFloor.test.ts, a path in NO tree (a97f181a7, c8a6ee28d, b30810caf, the lead branch all hold src/game/gen2/hurtFloor.test.ts):
+its 208 = 205 + cameraWall 3 never ran hurtFloor. Here hurtFloor ran FIRST at its real path: 16/16.
+EXIT 0

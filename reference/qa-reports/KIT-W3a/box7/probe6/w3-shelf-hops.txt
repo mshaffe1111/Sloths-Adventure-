@@ -1,0 +1,10 @@
+   normal 13 tower: a blind drop off the piece at x 535-892, y 3382: 311 px to its landing (in view: within 300)
+   normal 24 tower: a blind drop off the piece at x 475-605, y 6639: 314 px to its landing (in view: within 300)
+   normal 24 tower: a blind drop off the piece at x 703-929, y 9889: 307 px to its landing (in view: within 300)
+   normal 36 tower: a blind drop off the piece at x 578-930, y 3418: 314 px to its landing (in view: within 300)
+   easy 13 tower: a blind drop off the piece at x 535-892, y 3382: 311 px to its landing (in view: within 300)
+   easy 24 tower: a blind drop off the piece at x 475-605, y 6639: 314 px to its landing (in view: within 300)
+   easy 24 tower: a blind drop off the piece at x 703-929, y 9889: 307 px to its landing (in view: within 300)
+   easy 36 tower: a blind drop off the piece at x 578-930, y 3418: 314 px to its landing (in view: within 300)
+KEEP w3-shelf-hops ok 74 of 80 reds n13 n24 n36 e13 e24 e36 throws 0
+  laid widest w3-shelf-hops 1013 laid 438 times

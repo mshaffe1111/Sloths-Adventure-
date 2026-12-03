@@ -1,0 +1,36 @@
+R1F normal 1: errors 0 flags 0 families {}
+R1 normal 1: clean beats 0/14 [n0 A->; n1 Tg1->-; n2 D_->-; n3 Pf1<->-; n4 Xg1>->-; n5 R->-; n6 Dc1_->-; n7 Wf1>->-; n8 R->-; n9 Pb1<->-; n10 Cg1>->-; n11 R->-; n12 Sf1_<->-; n13 E->-] codeErrors 0  laid=undefined
+R1F easy 1: errors 0 flags 0 families {}
+R1 easy 1: clean beats 0/14 [n0 A->; n1 Tg1->-; n2 D_->-; n3 Pf1<->-; n4 Xg1>->-; n5 R->-; n6 Dc1_->-; n7 Wf1>->-; n8 R->-; n9 Pb1<->-; n10 Cg1>->-; n11 R->-; n12 Sf1_<->-; n13 E->-] codeErrors 0  laid=undefined
+R1F normal 2: errors 0 flags 0 families {}
+R1 normal 2: clean beats 0/14 [n0 A->; n1 Tg1->-; n2 D_->-; n3 Pf1<->-; n4 Xg1>->-; n5 R->-; n6 Dc1_->-; n7 Wf1>->-; n8 R->-; n9 Pb1<->-; n10 Cg1>->-; n11 R->-; n12 Sf1_<->-; n13 E->-] codeErrors 0  laid=undefined
+R1F easy 2: errors 0 flags 0 families {}
+R1 easy 2: clean beats 0/14 [n0 A->; n1 Tg1->-; n2 D_->-; n3 Pf1<->-; n4 Xg1>->-; n5 R->-; n6 Dc1_->-; n7 Wf1>->-; n8 R->-; n9 Pb1<->-; n10 Cg1>->-; n11 R->-; n12 Sf1_<->-; n13 E->-] codeErrors 0  laid=undefined
+R1F normal 3: errors 0 flags 0 families {}
+R1 normal 3: clean beats 0/14 [n0 A->; n1 Tg1->-; n2 D_->-; n3 Pf1<->-; n4 Xg1>->-; n5 R->-; n6 Dc1_->-; n7 Wf1>->-; n8 R->-; n9 Pb1<->-; n10 Cg1>->-; n11 R->-; n12 Sf1_<->-; n13 E->-] codeErrors 0  laid=undefined
+R1F easy 3: errors 0 flags 0 families {}
+R1 easy 3: clean beats 0/14 [n0 A->; n1 Tg1->-; n2 D_->-; n3 Pf1<->-; n4 Xg1>->-; n5 R->-; n6 Dc1_->-; n7 Wf1>->-; n8 R->-; n9 Pb1<->-; n10 Cg1>->-; n11 R->-; n12 Sf1_<->-; n13 E->-] codeErrors 0  laid=undefined
+R1F normal 4: errors 0 flags 0 families {}
+R1 normal 4: clean beats 0/14 [n0 A->; n1 Tg1->-; n2 D_->-; n3 Pf1<->-; n4 Xg1>->-; n5 R->-; n6 Dc1_->-; n7 Wf1>->-; n8 R->-; n9 Pb1<->-; n10 Cg1>->-; n11 R->-; n12 Sf1_<->-; n13 E->-] codeErrors 0  laid=undefined
+R1F easy 4: errors 0 flags 0 families {}
+R1 easy 4: clean beats 0/14 [n0 A->; n1 Tg1->-; n2 D_->-; n3 Pf1<->-; n4 Xg1>->-; n5 R->-; n6 Dc1_->-; n7 Wf1>->-; n8 R->-; n9 Pb1<->-; n10 Cg1>->-; n11 R->-; n12 Sf1_<->-; n13 E->-] codeErrors 0  laid=undefined
+R1F normal 5: errors 0 flags 0 families {}
+R1 normal 5: clean beats 0/14 [n0 A->; n1 Tg1->-; n2 D_->-; n3 Pf1<->-; n4 Xg1>->-; n5 R->-; n6 Dc1_->-; n7 Wf1>->-; n8 R->-; n9 Pb1<->-; n10 Cg1>->-; n11 R->-; n12 Sf1_<->-; n13 E->-] codeErrors 0  laid=undefined
+R1F easy 5: errors 0 flags 0 families {}
+R1 easy 5: clean beats 0/14 [n0 A->; n1 Tg1->-; n2 D_->-; n3 Pf1<->-; n4 Xg1>->-; n5 R->-; n6 Dc1_->-; n7 Wf1>->-; n8 R->-; n9 Pb1<->-; n10 Cg1>->-; n11 R->-; n12 Sf1_<->-; n13 E->-] codeErrors 0  laid=undefined
+R1F normal 6: errors 0 flags 0 families {}
+R1 normal 6: clean beats 0/14 [n0 A->; n1 Tg1->-; n2 D_->-; n3 Pf1<->-; n4 Xg1>->-; n5 R->-; n6 Dc1_->-; n7 Wf1>->-; n8 R->-; n9 Pb1<->-; n10 Cg1>->-; n11 R->-; n12 Sf1_<->-; n13 E->-] codeErrors 0  laid=undefined
+R1F easy 6: errors 0 flags 0 families {}
+R1 easy 6: clean beats 0/14 [n0 A->; n1 Tg1->-; n2 D_->-; n3 Pf1<->-; n4 Xg1>->-; n5 R->-; n6 Dc1_->-; n7 Wf1>->-; n8 R->-; n9 Pb1<->-; n10 Cg1>->-; n11 R->-; n12 Sf1_<->-; n13 E->-] codeErrors 0  laid=undefined
+R1F normal 7: errors 0 flags 0 families {}
+R1 normal 7: clean beats 0/14 [n0 A->; n1 Tg1->-; n2 D_->-; n3 Pf1<->-; n4 Xg1>->-; n5 R->-; n6 Dc1_->-; n7 Wf1>->-; n8 R->-; n9 Pb1<->-; n10 Cg1>->-; n11 R->-; n12 Sf1_<->-; n13 E->-] codeErrors 0  laid=undefined
+R1F easy 7: errors 0 flags 0 families {}
+R1 easy 7: clean beats 0/14 [n0 A->; n1 Tg1->-; n2 D_->-; n3 Pf1<->-; n4 Xg1>->-; n5 R->-; n6 Dc1_->-; n7 Wf1>->-; n8 R->-; n9 Pb1<->-; n10 Cg1>->-; n11 R->-; n12 Sf1_<->-; n13 E->-] codeErrors 0  laid=undefined
+R1F normal 8: errors 0 flags 0 families {}
+R1 normal 8: clean beats 0/14 [n0 A->; n1 Tg1->-; n2 D_->-; n3 Pf1<->-; n4 Xg1>->-; n5 R->-; n6 Dc1_->-; n7 Wf1>->-; n8 R->-; n9 Pb1<->-; n10 Cg1>->-; n11 R->-; n12 Sf1_<->-; n13 E->-] codeErrors 0  laid=undefined
+R1F easy 8: errors 0 flags 0 families {}
+R1 easy 8: clean beats 0/14 [n0 A->; n1 Tg1->-; n2 D_->-; n3 Pf1<->-; n4 Xg1>->-; n5 R->-; n6 Dc1_->-; n7 Wf1>->-; n8 R->-; n9 Pb1<->-; n10 Cg1>->-; n11 R->-; n12 Sf1_<->-; n13 E->-] codeErrors 0  laid=undefined
+R1F FAMILIES (errors / rolls): 
+R1F FLAGS: 0 of 16 rolls carry a flag error
+R1 COUNTS: 16 rolls, 16 clean, 0 refused, 0/16 with every beat laid as asked
+exit 0

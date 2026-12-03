@@ -1,0 +1,52 @@
+ tools/inspect/firsttimer.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+TAP version 13
+# Subtest: the way on straight under a run that ends at a side wall: on a toy roll found by its shape, the expert stood on wood by the right wall over the shrine steps off its open end and reaches the shrine, no stall on that run (GREEN; planted: noOpenEnd)
+not ok 1 - the way on straight under a run that ends at a side wall: on a toy roll found by its shape, the expert stood on wood by the right wall over the shrine steps off its open end and reaches the shrine, no stall on that run (GREEN; planted: noOpenEnd)
+  ---
+  duration_ms: 274016.80243
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/darkBots.test.ts:353:1'
+  failureType: 'testCodeFailure'
+  error: 'a toy roll of 1-40 whose planted stand stays on wood by the right wall over the shrine, and whose stand with the open end read reaches it'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/darkBots.test.ts:355:10)
+    async onDarkToy (/home/user/Sloths-Adventure-/src/game/gen2/darkHarness.ts:35:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: no end picked under that run (noOpenEnd, the plant): on a toy roll found by its shape, the expert stood on wood by the right wall over the shrine stays there until stranded (RED)
+not ok 2 - no end picked under that run (noOpenEnd, the plant): on a toy roll found by its shape, the expert stood on wood by the right wall over the shrine stays there until stranded (RED)
+  ---
+  duration_ms: 0.491279
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/darkBots.test.ts:396:1'
+  failureType: 'testCodeFailure'
+  error: 'a toy roll of 1-40 whose planted stand stays on wood by the right wall over the shrine, and whose stand with the open end read reaches it'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/darkBots.test.ts:398:10)
+    async onDarkToy (/home/user/Sloths-Adventure-/src/game/gen2/darkHarness.ts:35:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 274581.716102
+EXIT 1 wall 275 s
+reverted

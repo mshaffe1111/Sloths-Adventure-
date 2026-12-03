@@ -1,0 +1,22 @@
+nosocket seed 3 normal: laid 18 of 18
+  lv-arrive                  A                        x 640 
+  w3-rise-climb-over-dark    Tl1&<:&ocelot*1          x 1163 ocelot@1670
+  w3-shelves-dark            Pf1>                     x 2771 topup@3550 topup@2926
+  w1-low-boughs              Pf1>                     x 4289 topup@5109 topup@6567 topup@4494 topup@5723
+  w1-stump-descent           Pg1&<:&ocelot*1          x 7506 
+  w1-canopy-rungs-level      Xl1&>:&ocelot*2          x 9821 topup@10025
+  lv-rest                    R                        x 12887 
+  lv-rest                    R                        x 13281 
+  w3-rise-climb              Pc1^<                    x 13609 topup@14192
+  w3-prowl-pair-dark         Wg1&>:&ocelot*1          x 15003 ocelot1@15573
+  lv-rest                    R                        x 16802 
+  lv-rest                    R                        x 17143 
+  lv-rest                    R                        x 17528 
+  w3-shelves-dark            Pf1<                     x 17915 topup@18693 topup@18072
+  w3-shelves                 Pf1<                     x 19411 topup@20188 topup@20753
+  w3-prowl-pair              Cg1&>:&ocelot*2          x 21020 ocelot1@21583 ocelot2@22103
+  lv-rest                    R                        x 22743 
+  lv-rest                    R                        x 23104 
+  lv-rest                    R                        x 23514 
+  w3-bounce-pair-dark        Sl1&<:&ocelot*3          x 23845 ocelot2@25319 topup@24892
+  lv-exit                    E                        x 25848 

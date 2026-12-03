@@ -1,0 +1,31 @@
+== src/game/gen2/towerBedEnds.test.ts
+# tests 13
+# pass 13
+# fail 0
+EXIT(src/game/gen2/towerBedEnds.test.ts)
+== src/game/gen2/towerBeds.test.ts
+# tests 2
+# pass 2
+# fail 0
+EXIT(src/game/gen2/towerBeds.test.ts)
+== src/game/gen2/towerMend.test.ts
+# tests 14
+# pass 14
+# fail 0
+EXIT(src/game/gen2/towerMend.test.ts)
+== src/game/gen2/worlds/w3Thorns.test.ts
+# tests 7
+# pass 7
+# fail 0
+EXIT(src/game/gen2/worlds/w3Thorns.test.ts)
+== src/game/gen2/tower.test.ts
+# tests 60
+# pass 60
+# fail 0
+EXIT(src/game/gen2/tower.test.ts)
+== src/game/gen2/graph.test.ts
+# tests 14
+# pass 14
+# fail 0
+EXIT(src/game/gen2/graph.test.ts)
+EXIT 0

@@ -1,0 +1,12 @@
+ENG-HEAD31-a: listed 3-1 rolls whose built platforms moved, kit a7ebe1e76 (rolls-kit-a7ebe1e76.txt) vs a7ebe1e76 + the fix's tower.ts (rolls-fix-trialmerge.txt); rolls.mts hashes x,y,width,type of every platform
+easy 181 REFUSED by name
+easy 209 REFUSED by name
+normal 112 moved, built
+normal 14 moved, built
+normal 142 moved, built
+normal 151 moved, built
+normal 220 moved, built
+normal 226 REFUSED by name
+normal 4 moved, built
+MOVED counts: 9 of 200 rolls moved (normal 7, easy 2); 3 refused by name (TowerRefusal, the seed search rolls again; the kit's list rebuild drops them); moved seeds: 4 14 112 142 151 181 209 220 226 = exactly the 9 head-room rolls
+EXIT 0

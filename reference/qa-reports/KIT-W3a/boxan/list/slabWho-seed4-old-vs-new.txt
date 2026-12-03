@@ -1,0 +1,15 @@
+slabWho.mts on the MERGED line (dd6455a52, new list index 1 = seed 4, Normal):
+listed 1 seed 4 normal; tower floorY 11194
+{"id":13,"x":403,"y":2320,"width":194,"height":24,"type":"solid","style":"fungus_shelf"}
+{"id":15,"x":821,"y":2323,"width":83,"height":24,"type":"solid","style":"branch"}
+{"id":16,"x":597,"y":2390,"width":85,"height":24,"type":"solid","style":"branch"}
+{"id":70,"x":911,"y":2406,"width":180,"height":24,"type":"solid","style":"branch"}
+{"id":73,"x":589,"y":2407,"width":308,"height":24,"type":"solid","style":"branch"}
+
+slabWho.mts on the OLD line (d9109fb91 worktree, old list index 0 = seed 4, Normal):
+listed 0 seed 4 normal; tower floorY 11194
+{"id":13,"x":403,"y":2320,"width":194,"height":24,"type":"solid","style":"fungus_shelf"}
+{"id":15,"x":821,"y":2323,"width":83,"height":24,"type":"solid","style":"branch"}
+{"id":16,"x":597,"y":2390,"width":85,"height":24,"type":"solid","style":"branch"}
+{"id":70,"x":911,"y":2406,"width":180,"height":24,"type":"solid","style":"branch"}
+{"id":73,"x":717,"y":2407,"width":180,"height":24,"type":"solid","style":"branch"}

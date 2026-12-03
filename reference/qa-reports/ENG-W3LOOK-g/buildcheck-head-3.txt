@@ -1,0 +1,5 @@
+buildcheck ALONE head run3 8c7a1843b start 1:28PM
+buildcheck (1-1, budget p95 <= 150 ms at CPU x4): FAIL
+  normal: p50 78 ms, p95 207 ms, max 224 ms (30 builds, CPU x4)  OVER 150 ms
+  easy: p50 55 ms, p95 170 ms, max 203 ms (30 builds, CPU x4)  OVER 150 ms
+EXIT 1

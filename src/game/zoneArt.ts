@@ -663,14 +663,35 @@ function holePic(kind: 'soft' | 'ring'): HTMLCanvasElement | null {
   return cv;
 }
 
+/** the shade's soft top edge (px of the veil's space) and its picture, baked once per ink (clear at the top, the ink at the foot) */
+const SHADE_EDGE = 140;
+const shadeEdges = new Map<string, HTMLCanvasElement>();
+function shadeEdge(ink: string): HTMLCanvasElement | null {
+  const have = shadeEdges.get(ink);
+  if (have) return have;
+  const cv = document.createElement('canvas');
+  cv.width = 4;
+  cv.height = 64;
+  const g = cv.getContext('2d');
+  if (!g) return null;
+  for (let y = 0; y < 64; y++) {
+    const u = (y + 0.5) / 64;
+    g.globalAlpha = u * u * (3 - 2 * u);
+    g.fillStyle = ink;
+    g.fillRect(0, y, 4, 1);
+  }
+  shadeEdges.set(ink, cv);
+  return cv;
+}
+
 /**
  * The dark itself, drawn over the finished scene in screen space: a near-black veil with soft holes cut out for Pokey's lantern
  * and every firefly. `level` fades it in and out at the edges of a dark stretch.
  */
 export function drawDarkness(
   ctx: CanvasRenderingContext2D, vw: number, vh: number, level: number,
-  hero: { x: number; y: number }, lights: ReadonlyArray<{ x: number; y: number; r: number }>, t: number,
-  opts: { heroR?: number; ink?: string; fireflies?: boolean; depth?: number; ring?: boolean } = {},
+  hero: { x: number; y: number }, lights: ReadonlyArray<{ x: number; y: number; r: number; a?: number }>, t: number,
+  opts: { heroR?: number; ink?: string; fireflies?: boolean; depth?: number; ring?: boolean; shade?: { y: number; a: number; keep?: ReadonlyArray<{ x: number; y: number; r: number; a?: number }>; keepN?: number } } = {},
 ) {
   if (level <= 0.01 || typeof document === 'undefined') return;
   const soft = holePic('soft');
@@ -700,10 +721,29 @@ export function drawDarkness(
   for (let i = 0; i < lights.length; i++) {
     const l = lights[i];
     const bob = Math.sin(t * 1.7 + i * 2.1);
-    hole(soft, l.x + Math.cos(t * 0.9 + i) * 8, l.y + bob * 6, l.r * (0.94 + 0.06 * Math.sin(t * 4 + i)), 0.97);
+    hole(soft, l.x + Math.cos(t * 0.9 + i) * 8, l.y + bob * 6, l.r * (0.94 + 0.06 * Math.sin(t * 4 + i)), l.a ?? 0.97);
   }
   d.globalAlpha = 1;
   d.globalCompositeOperation = 'source-over';
+  // an even SHADE laid back over the lights under screen y (a woken glowworm sky, glowSky.ts skyShade: the roof is the light of the moment
+  // and the grotto under it goes evenly back toward the dark, every light keeping its own share), soft over SHADE_EDGE; his own glow is
+  // cut again after it, so he is never dimmed
+  const sh = opts.shade;
+  if (sh && sh.a > 0.01 && sh.y < vh) {
+    const edge = shadeEdge(opts.ink ?? 'rgb(3, 6, 22)');
+    d.globalAlpha = sh.a;
+    if (edge) d.drawImage(edge, 0, sh.y - SHADE_EDGE, vw, SHADE_EDGE);
+    d.fillStyle = opts.ink ?? 'rgb(3, 6, 22)';
+    d.fillRect(0, Math.max(0, sh.y), vw, vh - Math.max(0, sh.y));
+    d.globalAlpha = 1;
+    d.globalCompositeOperation = 'destination-out';
+    hole(ring, hero.x, hero.y, (opts.heroR ?? 210) + Math.sin(t * 3) * 6, 1);
+    // (and the light every footing keeps, cut after the shade: no ledge goes darker than a lit dark beat's)
+    const keep = sh.keep;
+    if (keep) for (let i = 0; i < (sh.keepN ?? keep.length); i++) hole(soft, keep[i].x, keep[i].y, keep[i].r, keep[i].a ?? 0.6);
+    d.globalAlpha = 1;
+    d.globalCompositeOperation = 'source-over';
+  }
   ctx.save();
   ctx.globalAlpha = (opts.depth ?? 0.9) * level;
   ctx.imageSmoothingEnabled = true;

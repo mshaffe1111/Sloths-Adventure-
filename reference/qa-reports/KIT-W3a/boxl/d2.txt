@@ -1,0 +1,97 @@
+TAP version 13
+# ZZ2 1 normal: 2 stretches
+# ZZ2 1 easy: 2 stretches
+# ZZ2 2 normal: 3 stretches
+# ZZ2 2 easy: 3 stretches
+# ZZ2 3 normal: 4 stretches
+# ZZ2 3 easy: 4 stretches
+# ZZ2 4 normal: 3 stretches
+# ZZ2 4 easy: 3 stretches
+# ZZ2 5 normal: 4 stretches
+# ZZ2 5 easy: 4 stretches
+# ZZ2 6 normal: 2 stretches
+# ZZ2 6 easy: 2 stretches
+# ZZ2 7 normal: 3 stretches
+# ZZ2 7 easy: 3 stretches
+# ZZ2 8 normal: 4 stretches
+# ZZ2 8 easy: 4 stretches
+# ZZ2 9 normal: 4 stretches
+# ZZ2 9 easy: 4 stretches
+# ZZ2 10 normal: 3 stretches
+# ZZ2 10 easy: 3 stretches
+# ZZ2 11 normal: 3 stretches
+# ZZ2 11 easy: 3 stretches
+# ZZ2 12 normal: 2 stretches
+# ZZ2 12 easy: 2 stretches
+# ZZ2 13 normal: 4 stretches
+# ZZ2 13 easy: 4 stretches
+# ZZ2 14 normal: 4 stretches
+# ZZ2 14 easy: 4 stretches
+# ZZ2 15 normal: 3 stretches
+# ZZ2 15 easy: 3 stretches
+# ZZ2 16 normal: 2 stretches
+# ZZ2 16 easy: 2 stretches
+# ZZ2 17 normal: 4 stretches
+# ZZ2 17 easy: 4 stretches
+# ZZ2 18 normal: 2 stretches
+# ZZ2 18 easy: 2 stretches
+# ZZ2 19 normal: 3 stretches
+# ZZ2 19 easy: 3 stretches
+# ZZ2 20 normal: 3 stretches
+# ZZ2 20 easy: 3 stretches
+# ZZ2 21 normal: 4 stretches
+# ZZ2 21 easy: 4 stretches
+# ZZ2 22 normal: 3 stretches
+# ZZ2 22 easy: 3 stretches
+# ZZ2 23 normal: 3 stretches
+# ZZ2 23 easy: 3 stretches
+# ZZ2 24 normal: 3 stretches
+# ZZ2 24 easy: 3 stretches
+# ZZ2 25 normal: 3 stretches
+# ZZ2 25 easy: 3 stretches
+# ZZ2 26 normal: 2 stretches
+# ZZ2 26 easy: 2 stretches
+# ZZ2 27 normal: 3 stretches
+# ZZ2 27 easy: 3 stretches
+# ZZ2 28 normal: 3 stretches
+# ZZ2 28 easy: 3 stretches
+# ZZ2 29 normal: 4 stretches
+# ZZ2 29 easy: 4 stretches
+# ZZ2 30 normal: 2 stretches
+# ZZ2 30 easy: 2 stretches
+# ZZ2 31 normal: 3 stretches
+# ZZ2 31 easy: 3 stretches
+# ZZ2 32 normal: 2 stretches
+# ZZ2 32 easy: 2 stretches
+# ZZ2 33 normal: 2 stretches
+# ZZ2 33 easy: 2 stretches
+# ZZ2 34 normal: 4 stretches
+# ZZ2 34 easy: 4 stretches
+# ZZ2 35 normal: 4 stretches
+# ZZ2 35 easy: 4 stretches
+# ZZ2 36 normal: 4 stretches
+# ZZ2 36 easy: 4 stretches
+# ZZ2 37 normal: 2 stretches
+# ZZ2 37 easy: 2 stretches
+# ZZ2 38 normal: 3 stretches
+# ZZ2 38 easy: 3 stretches
+# ZZ2 39 normal: 4 stretches
+# ZZ2 39 easy: 4 stretches
+# ZZ2 40 normal: 4 stretches
+# ZZ2 40 easy: 4 stretches
+# Subtest: ZZ2 the brick on a real World 3 row, EVERY roll (1-40, both settings): 3-1's drops lie in the dark; every light inside the dark sleeps, EXCEPT the landings you reach from outside it: the cave mouth is lit; and the verdicts hold: darkGaps, darkFlags, darkLandings
+ok 1 - ZZ2 the brick on a real World 3 row, EVERY roll (1-40, both settings): 3-1's drops lie in the dark; every light inside the dark sleeps, EXCEPT the landings you reach from outside it: the cave mouth is lit; and the verdicts hold: darkGaps, darkFlags, darkLandings
+  ---
+  duration_ms: 241044.592988
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 241829.8306
+EXIT 0

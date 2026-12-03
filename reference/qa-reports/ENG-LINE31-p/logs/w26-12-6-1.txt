@@ -1,0 +1,1 @@
+    2-6 seed 12 inset 6 nth 1 | ON shrine 135.6 r0 l0 ref 23 (+1 23) window #1 t 88.93 bucket 52 622-742 he 715 -> 628 || OFF shrine 139.1 r0 l0 after - window #1 t 95.20 bucket 50 621-741 he 660 -> 627

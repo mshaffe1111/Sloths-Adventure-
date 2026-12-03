@@ -1,0 +1,129 @@
+8x normal ERR not enough relics for the quota
+8x normal ERR pool short at slot 4 (n3 practise: asks 'f' (floating): no f section in the pool)
+6x normal ERR pool short at slot 5 (n3 practise: asks 'f' (floating): no f section in the pool)
+8x normal ERR pool short at slot 8 (n5 test: asks 'f' (floating): no f section in the pool)
+2x normal ERR pool short at slot 9 (n5 test: asks 'f' (floating): no f section in the pool)
+7x normal ERR pool short at slot 21 (n10 combine: asks 'f' (floating): no f section in the pool)
+4x normal ERR pool short at slot 22 (n10 combine: asks 'f' (floating): no f section in the pool)
+5x normal ERR node code: V11 at token 4: 'c' on two neighbouring content nodes
+1x normal ERR node code: V11 at token 7: 'g' on two neighbouring content nodes
+8x normal ERR node code: V14 at token 1: 0 'f' nodes for a deal of 3
+6x normal ERR node code: V14 at token 1: 3 'c' nodes for a deal of 1
+2x normal ERR ask: node n2 "Pg1_<": find (+): no find laid
+2x normal ERR ask: node n2 "Pg1_<": reward +keepsake: no find laid
+1x normal ERR ask: node n3 "Pc1>": content 'f' (floating): 2 of 2 sections are climb, bounce
+7x normal ERR ask: node n4 "Pc1^<": find (+): no find laid
+7x normal ERR ask: node n4 "Pc1^<": reward +keepsake: no find laid
+1x normal ERR ask: node n5 "Xg1_>": content 'f' (floating): 2 of 2 sections are ground, bounce
+2x normal ERR ask: node n7 "Wg1<": find (+): no find laid
+2x normal ERR ask: node n7 "Wg1<": reward +keepsake: no find laid
+1x normal ERR ask: node n10 "Cc1^>": content 'f' (floating): 2 of 2 sections are climb, bounce
+2x normal ERR ask: node n10 "Cc1^>": find (+): no find laid
+2x normal ERR ask: node n10 "Cc1^>": reward +keepsake: no find laid
+8x normal ERR ask: node n12 "Sg1<": find (+): no find laid
+8x normal ERR ask: node n12 "Sg1<": reward +keepsake: no find laid
+1x normal ERR the quiet line: 6.8 s with nothing to do at x 13881, over 4 s (the goal run-out excluded)
+2x normal ERR pool short at slot 7 (n5 test: asks 'f' (floating): no f section in the pool)
+4x normal ERR pool short at slot 20 (n10 combine: asks 'f' (floating): no f section in the pool)
+3x normal ERR node code: V11 at token 5: 'c' on two neighbouring content nodes
+5x normal ERR ask: node n2 "Pg1<": find (+): no find laid
+5x normal ERR ask: node n2 "Pg1<": reward +keepsake: no find laid
+2x normal ERR ask: node n3 "Pb>": content 'f' (floating): 1 of 1 sections are bounce
+1x normal ERR ask: node n5 "Xc1^>": content 'f' (floating): 2 of 2 sections are climb, bounce
+2x normal ERR ask: node n7 "Wg1^<": find (+): no find laid
+2x normal ERR ask: node n7 "Wg1^<": reward +keepsake: no find laid
+3x normal ERR ask: node n10 "Cc1>": content 'f' (floating): 2 of 2 sections are climb
+3x normal ERR ask: node n10 "Cc1>": find (+): no find laid
+3x normal ERR ask: node n10 "Cc1>": reward +keepsake: no find laid
+1x normal ERR the quiet line: 6.7 s with nothing to do at x 26729, over 4 s (the goal run-out excluded)
+1x normal ERR pool short at slot 23 (n10 combine: asks 'f' (floating): no f section in the pool)
+1x normal ERR node code: V11 at token 10: 4 of 7 content nodes are 'c' (cap 3)
+1x normal ERR node code: V14 at token 1: 4 'c' nodes for a deal of 1
+2x normal ERR ask: node n3 "Pc1_>": content 'f' (floating): 2 of 2 sections are climb
+1x normal ERR ask: node n5 "Xc1_>": content 'f' (floating): 2 of 2 sections are climb
+4x normal ERR ask: node n7 "Wg1_<": find (+): no find laid
+4x normal ERR ask: node n7 "Wg1_<": reward +keepsake: no find laid
+1x normal ERR the quiet line: 6.6 s with nothing to do at x 2942, over 4 s (the goal run-out excluded)
+2x normal ERR ask: node n3 "Pc1>": content 'f' (floating): 2 of 2 sections are climb
+4x normal ERR ask: node n5 "Xb>": content 'f' (floating): 1 of 1 sections are bounce
+3x normal ERR ask: node n10 "Cc1_>": content 'f' (floating): 2 of 2 sections are climb
+3x normal ERR ask: node n10 "Cc1_>": find (+): no find laid
+3x normal ERR ask: node n10 "Cc1_>": reward +keepsake: no find laid
+1x normal ERR the quiet line: 8.2 s with nothing to do at x 17092, over 4 s (the goal run-out excluded)
+1x normal ERR ask: node n5 "Xc1^>": content 'f' (floating): 2 of 2 sections are climb
+1x normal ERR the quiet line: 7.2 s with nothing to do at x 24343, over 4 s (the goal run-out excluded)
+1x normal ERR ask: node n2 "Pg1^<": find (+): no find laid
+1x normal ERR ask: node n2 "Pg1^<": reward +keepsake: no find laid
+1x normal ERR ask: node n10 "Cc1^>": content 'f' (floating): 2 of 2 sections are climb
+1x normal ERR the quiet line: 6.6 s with nothing to do at x 23789, over 4 s (the goal run-out excluded)
+1x normal ERR node code: V11 at token 3: 'g' on two neighbouring content nodes
+1x normal ERR ask: node n3 "Pg1^>": content 'f' (floating): 2 of 2 sections are ground
+1x normal ERR ask: node n4 "Pc1^<": reward +keepsake: laid seed
+1x normal ERR the quiet line: 8.1 s with nothing to do at x 25628, over 4 s (the goal run-out excluded)
+1x normal ERR the quiet line: 8.6 s with nothing to do at x 25515, over 4 s (the goal run-out excluded)
+8x easy ERR not enough relics for the quota
+16x easy ERR pool short at slot 4 (n3 practise: asks 'f' (floating): no f section in the pool)
+12x easy ERR pool short at slot 5 (n3 practise: asks 'f' (floating): no f section in the pool)
+16x easy ERR pool short at slot 8 (n5 test: asks 'f' (floating): no f section in the pool)
+4x easy ERR pool short at slot 9 (n5 test: asks 'f' (floating): no f section in the pool)
+14x easy ERR pool short at slot 21 (n10 combine: asks 'f' (floating): no f section in the pool)
+8x easy ERR pool short at slot 22 (n10 combine: asks 'f' (floating): no f section in the pool)
+10x easy ERR node code: V11 at token 4: 'c' on two neighbouring content nodes
+2x easy ERR node code: V11 at token 7: 'g' on two neighbouring content nodes
+16x easy ERR node code: V14 at token 1: 0 'f' nodes for a deal of 3
+12x easy ERR node code: V14 at token 1: 3 'c' nodes for a deal of 1
+4x easy ERR ask: node n2 "Pg1_<": find (+): no find laid
+4x easy ERR ask: node n2 "Pg1_<": reward +keepsake: no find laid
+2x easy ERR ask: node n3 "Pc1>": content 'f' (floating): 2 of 2 sections are climb, bounce
+14x easy ERR ask: node n4 "Pc1^<": find (+): no find laid
+14x easy ERR ask: node n4 "Pc1^<": reward +keepsake: no find laid
+2x easy ERR ask: node n5 "Xg1_>": content 'f' (floating): 2 of 2 sections are ground, bounce
+4x easy ERR ask: node n7 "Wg1<": find (+): no find laid
+4x easy ERR ask: node n7 "Wg1<": reward +keepsake: no find laid
+2x easy ERR ask: node n10 "Cc1^>": content 'f' (floating): 2 of 2 sections are climb, bounce
+4x easy ERR ask: node n10 "Cc1^>": find (+): no find laid
+4x easy ERR ask: node n10 "Cc1^>": reward +keepsake: no find laid
+16x easy ERR ask: node n12 "Sg1<": find (+): no find laid
+16x easy ERR ask: node n12 "Sg1<": reward +keepsake: no find laid
+1x easy ERR the quiet line: 6.8 s with nothing to do at x 13881, over 4 s (the goal run-out excluded)
+8x easy ERR Easy could not lay Normal's plan
+4x easy ERR pool short at slot 7 (n5 test: asks 'f' (floating): no f section in the pool)
+8x easy ERR pool short at slot 20 (n10 combine: asks 'f' (floating): no f section in the pool)
+6x easy ERR node code: V11 at token 5: 'c' on two neighbouring content nodes
+10x easy ERR ask: node n2 "Pg1<": find (+): no find laid
+10x easy ERR ask: node n2 "Pg1<": reward +keepsake: no find laid
+4x easy ERR ask: node n3 "Pb>": content 'f' (floating): 1 of 1 sections are bounce
+2x easy ERR ask: node n5 "Xc1^>": content 'f' (floating): 2 of 2 sections are climb, bounce
+4x easy ERR ask: node n7 "Wg1^<": find (+): no find laid
+4x easy ERR ask: node n7 "Wg1^<": reward +keepsake: no find laid
+6x easy ERR ask: node n10 "Cc1>": content 'f' (floating): 2 of 2 sections are climb
+6x easy ERR ask: node n10 "Cc1>": find (+): no find laid
+6x easy ERR ask: node n10 "Cc1>": reward +keepsake: no find laid
+1x easy ERR the quiet line: 6.7 s with nothing to do at x 26729, over 4 s (the goal run-out excluded)
+2x easy ERR pool short at slot 23 (n10 combine: asks 'f' (floating): no f section in the pool)
+2x easy ERR node code: V11 at token 10: 4 of 7 content nodes are 'c' (cap 3)
+2x easy ERR node code: V14 at token 1: 4 'c' nodes for a deal of 1
+4x easy ERR ask: node n3 "Pc1_>": content 'f' (floating): 2 of 2 sections are climb
+2x easy ERR ask: node n5 "Xc1_>": content 'f' (floating): 2 of 2 sections are climb
+8x easy ERR ask: node n7 "Wg1_<": find (+): no find laid
+8x easy ERR ask: node n7 "Wg1_<": reward +keepsake: no find laid
+1x easy ERR the quiet line: 6.6 s with nothing to do at x 2942, over 4 s (the goal run-out excluded)
+4x easy ERR ask: node n3 "Pc1>": content 'f' (floating): 2 of 2 sections are climb
+8x easy ERR ask: node n5 "Xb>": content 'f' (floating): 1 of 1 sections are bounce
+6x easy ERR ask: node n10 "Cc1_>": content 'f' (floating): 2 of 2 sections are climb
+6x easy ERR ask: node n10 "Cc1_>": find (+): no find laid
+6x easy ERR ask: node n10 "Cc1_>": reward +keepsake: no find laid
+1x easy ERR the quiet line: 8.2 s with nothing to do at x 17092, over 4 s (the goal run-out excluded)
+2x easy ERR ask: node n5 "Xc1^>": content 'f' (floating): 2 of 2 sections are climb
+1x easy ERR the quiet line: 7.2 s with nothing to do at x 24343, over 4 s (the goal run-out excluded)
+2x easy ERR ask: node n2 "Pg1^<": find (+): no find laid
+2x easy ERR ask: node n2 "Pg1^<": reward +keepsake: no find laid
+2x easy ERR ask: node n10 "Cc1^>": content 'f' (floating): 2 of 2 sections are climb
+1x easy ERR the quiet line: 6.6 s with nothing to do at x 23789, over 4 s (the goal run-out excluded)
+2x easy ERR node code: V11 at token 3: 'g' on two neighbouring content nodes
+2x easy ERR ask: node n3 "Pg1^>": content 'f' (floating): 2 of 2 sections are ground
+2x easy ERR ask: node n4 "Pc1^<": reward +keepsake: laid seed
+1x easy ERR the quiet line: 8.1 s with nothing to do at x 25628, over 4 s (the goal run-out excluded)
+1x easy ERR the quiet line: 8.6 s with nothing to do at x 25515, over 4 s (the goal run-out excluded)
+clean 0/16
+(3-6 rolled in 27 s on 0060fbd26, code: A Tg1+<:#dark:+keepsake Pf1>:#dark Pc1^+<:#dark:+keepsake Xf1>:#dark R Wg1+<:#dark:+keepsake R Pb1> Cf1+>:#dark:+keepsake R Sg1+<:#dark:+keepsake E)

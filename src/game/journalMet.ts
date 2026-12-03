@@ -11,6 +11,7 @@
 /** the stages each road card is met in */
 export const ROAD_STAGES = {
   royal_guard: ['2-9'],
+  glowworms: ['3-1', '3-2'],
   capuchin: ['4-3', '4-5', '4-8', '4-9'],
   eaglet: ['4-6'],
   butler: ['5-2', '5-M'],

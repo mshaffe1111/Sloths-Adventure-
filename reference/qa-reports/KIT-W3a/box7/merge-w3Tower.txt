@@ -1,0 +1,65 @@
+TAP version 13
+# Subtest: 3-1's trimmed code asks one climb and one bounce beat, and the tower holds two shapes of each (more pieces, never fewer), and one floating
+ok 1 - 3-1's trimmed code asks one climb and one bounce beat, and the tower holds two shapes of each (more pieces, never fewer), and one floating
+  ---
+  duration_ms: 1.605985
+  type: 'test'
+  ...
+# Subtest: 3-1's falling floating beat (Sf1_<) holds World 3's floating brick, w3-shelf-hops, on every roll (4 seeds x both)
+ok 2 - 3-1's falling floating beat (Sf1_<) holds World 3's floating brick, w3-shelf-hops, on every roll (4 seeds x both)
+  ---
+  duration_ms: 26206.303625
+  type: 'test'
+  ...
+# Subtest: PLANTED: w3-shelf-hops out of the pool -> no roll lays a falling floating brick in the beat
+ok 3 - PLANTED: w3-shelf-hops out of the pool -> no roll lays a falling floating brick in the beat
+  ---
+  duration_ms: 48238.820579
+  type: 'test'
+  ...
+# Subtest: every c and b beat of 3-1 is laid by the tower bricks of its kind, and every brick is laid and counted (4 seeds x both)
+ok 4 - every c and b beat of 3-1 is laid by the tower bricks of its kind, and every brick is laid and counted (4 seeds x both)
+  ---
+  duration_ms: 0.808695
+  type: 'test'
+  ...
+# Subtest: PLANTED: a brick taken out of the pool is counted by no roll, and the beat is laid by its other shape
+ok 5 - PLANTED: a brick taken out of the pool is counted by no roll, and the beat is laid by its other shape
+  ---
+  duration_ms: 17234.629469
+  type: 'test'
+  ...
+# Subtest: w3-cap-down's lip lies past a double from the entry shelf at every lay (the bounce is the beat's way)
+ok 6 - w3-cap-down's lip lies past a double from the entry shelf at every lay (the bounce is the beat's way)
+  ---
+  duration_ms: 2.996297
+  type: 'test'
+  ...
+# Subtest: PLANTED: w3-cap-down's ledge back at 240-260 lets the double reach the lip (the check goes red)
+ok 7 - PLANTED: w3-cap-down's ledge back at 240-260 lets the double reach the lip (the check goes red)
+  ---
+  duration_ms: 1.774596
+  type: 'test'
+  ...
+# Subtest: every down tower brick declares its widest roll at least 10% under a storey (1026 of 1140 px, Easy's pad counted)
+ok 8 - every down tower brick declares its widest roll at least 10% under a storey (1026 of 1140 px, Easy's pad counted)
+  ---
+  duration_ms: 1.225009
+  type: 'test'
+  ...
+# Subtest: PLANTED: w3-cap-steps back at its box-4 widths (960 px of widths, 1152 declared) is refused by name
+ok 9 - PLANTED: w3-cap-steps back at its box-4 widths (960 px of widths, 1152 declared) is refused by name
+  ---
+  duration_ms: 0.519978
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 92883.642079
+exit 0

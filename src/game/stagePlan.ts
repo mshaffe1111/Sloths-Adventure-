@@ -92,7 +92,7 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     { ...S('gauntlet', "The River King's Court", "Dance to the king's drum, chase off his snappers, reach the shrine."), count: 5 },
   ],
   3: [
-    S('sprint', 'Into the Grotto', 'Follow the glowworm light down into the grotto.'),
+    { ...S('sprint', 'Into the Grotto', 'Stand still, and the glowworms show the way down.'), travel: 'down' },
     S('stealth', 'Glowworm Path', 'Something is watching. Keep low and keep moving.'),
     S('purge', 'Footprints in a Circle', 'Drive off the prowlers circling in the dark.'),
     S('ascent', 'The Sinkhole', 'Climb the sinkhole wall toward the moonlight.'),

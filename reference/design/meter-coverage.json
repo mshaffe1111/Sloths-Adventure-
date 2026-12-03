@@ -564,6 +564,13 @@
     "55"
    ]
   },
+  "zone:moon": {
+   "bot": "tools/inspect/firsttimer.ts#FirstTimerRun.moonWait",
+   "channel": null,
+   "rows": [
+    "52"
+   ]
+  },
   "zone:spore": {
    "bot": null,
    "channel": null,

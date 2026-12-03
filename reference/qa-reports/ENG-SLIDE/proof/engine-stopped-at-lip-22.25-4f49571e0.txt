@@ -1,0 +1,35 @@
+stopIn 15.4 26.1 33.9 44.5 lagMed 2 past 15.8 land at 22.3
+stopDist 44.5 flight 82.6 frames 9 JUMP_RISE 107.8
+rim 846 927 -1 piece 846 253 3
+t 0.567 x 941.4 y 822.0 vx -285.0 gr false on -1 in  stop - relLeft 0 lastSteer -1
+t 0.600 x 931.9 y 827.5 vx -285.0 gr false on -1 in  stop - relLeft 0 lastSteer -1
+t 0.633 x 922.4 y 835.9 vx -285.0 gr false on -1 in  stop - relLeft 0 lastSteer -1
+t 0.667 x 912.9 y 847.0 vx -285.0 gr false on -1 in  stop - relLeft 0 lastSteer -1
+t 0.700 x 903.4 y 860.9 vx -285.0 gr false on -1 in  stop - relLeft 0 lastSteer -1
+t 0.733 x 893.9 y 877.5 vx -285.0 gr false on -1 in  stop - relLeft 0 lastSteer -1
+t 0.767 x 884.9 y 897.0 vx -267.7 gr false on -1 in L stop - relLeft 0 lastSteer -1
+t 0.800 x 875.4 y 919.2 vx -285.0 gr false on -1 in L stop - relLeft 0 lastSteer -1
+t 0.833 x 866.5 y 927.0 vx -267.7 gr true on 3 in L stop - relLeft 0 lastSteer -1
+t 0.867 x 857.0 y 927.0 vx -285.0 gr true on 3 in L stop 0.83 relLeft 2 lastSteer -1
+t 0.900 x 848.1 y 927.0 vx -267.7 gr true on 3 in L stop 0.83 relLeft 1 lastSteer -1
+t 0.933 x 838.6 y 927.0 vx -285.0 gr true on 3 in L stop 0.83 relLeft 0 lastSteer -1
+t 0.967 x 832.9 y 927.0 vx -171.7 gr true on 3 in  stop 0.83 relLeft 0 lastSteer 0
+t 1.000 x 830.9 y 927.0 vx -58.3 gr true on 3 in  stop 0.83 relLeft 0 lastSteer 0
+t 1.033 x 830.9 y 927.0 vx 0.0 gr true on 3 in  stop 0.83 relLeft 0 lastSteer 0
+t 1.067 x 830.9 y 927.0 vx 0.0 gr true on 3 in  stop 0.83 relLeft 0 lastSteer 0
+t 1.100 x 830.9 y 927.0 vx 0.0 gr true on 3 in  stop 0.83 relLeft 0 lastSteer 0
+t 1.133 x 830.9 y 927.0 vx 0.0 gr true on 3 in  stop 0.83 relLeft 0 lastSteer 0
+t 1.167 x 830.9 y 927.0 vx 0.0 gr true on 3 in  stop 0.83 relLeft 0 lastSteer 0
+t 1.200 x 830.9 y 927.0 vx 0.0 gr true on 3 in  stop 0.83 relLeft 0 lastSteer 0
+t 1.233 x 830.9 y 927.0 vx 0.0 gr true on 3 in  stop 0.83 relLeft 0 lastSteer 0
+t 1.267 x 830.9 y 927.0 vx 0.0 gr true on 3 in  stop 0.83 relLeft 0 lastSteer 0
+t 1.300 x 830.9 y 927.0 vx 0.0 gr true on 3 in  stop 0.83 relLeft 0 lastSteer 0
+t 1.333 x 830.9 y 927.0 vx 0.0 gr true on 3 in  stop 0.83 relLeft 0 lastSteer 0
+t 1.367 x 830.9 y 927.0 vx 0.0 gr true on 3 in  stop 0.83 relLeft 0 lastSteer 0
+t 1.400 x 830.9 y 927.0 vx 0.0 gr true on 3 in  stop 0.83 relLeft 0 lastSteer 0
+t 1.433 x 830.9 y 927.0 vx 0.0 gr true on 3 in  stop 0.83 relLeft 0 lastSteer 0
+t 1.467 x 830.9 y 927.0 vx 0.0 gr true on 3 in  stop 0.83 relLeft 0 lastSteer 0
+t 1.500 x 830.9 y 927.0 vx 0.0 gr true on 3 in  stop 0.83 relLeft 0 lastSteer 0
+t 1.533 x 830.9 y 927.0 vx 0.0 gr true on 3 in  stop 0.83 relLeft 0 lastSteer 0
+t 1.567 x 830.9 y 927.0 vx 0.0 gr true on 3 in  stop 0.83 relLeft 0 lastSteer 0
+end time unlit []

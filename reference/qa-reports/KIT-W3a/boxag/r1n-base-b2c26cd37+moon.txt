@@ -1,0 +1,54 @@
+R1n: the REAL row, DRAFT_TABLE '3-1' kit 'w3-31' travel 'down'; its graphs: w3-31-arc=A Tg1:#soft Dc1_ Pf1<:#dark Xg1>:#dark R Dc1_ Wf1>:#dark@puff R Pb1< Cg1>:#dark@puff R Sg1_<:#dark E
+R1n normal 1: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1^< Xg1^> R Dc1_> Wf1^> R Pb< Cg1_> R Sg1_< E
+R1n easy 1: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 1
+    laid=A Tg1< Dc1_> Pf1^< Xg1^> R Dc1_> Wf1^> R Pb< Cg1_> R Sg1_< E
+    dark: a step off lands him 18 px from a dark rim, under his stopping distance 149 px (easy), its light asleep: the rim at x 533, y 2769 (right end of 437-533) onto the rim at x 575, y 3567 (right end of 232-575)
+R1n normal 2: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1< Xg1> R Dc1_> Wf1> R Pb< Cg1> R Sg1_< E
+R1n easy 2: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 2
+    laid=A Tg1< Dc1_< Pf1< Xg1> R Dc1_> Wf1> R Pb< Cg1> R Sg1_< E
+    dark: a sleeping light no stop wakes: the rim at x 1256, y 6376 (right end of 1084-1256), the light at x 1119, y 7491
+    dark: a sleeping light no stop wakes: the rim at x 1084, y 6453 (right end of 897-1084), the light at x 1119, y 7491
+R1n normal 3: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cg1> R Sg1_< E
+R1n easy 3: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cg1> R Sg1_< E
+R1n normal 4: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 2
+    laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cg1_> R Sg1_< E
+    dark: a sleeping light no stop wakes: the rim at x 24, y 6887 (left end of 24-209), the light at x 182, y 8005
+    dark: a sleeping light no stop wakes: the rim at x 209, y 6960 (left end of 209-393), the light at x 182, y 8005
+R1n easy 4: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 2
+    laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cg1_> R Sg1_< E
+    dark: a sleeping light no stop wakes: the rim at x 24, y 6887 (left end of 24-209), the light at x 182, y 8005
+    dark: a sleeping light no stop wakes: the rim at x 209, y 6960 (left end of 209-393), the light at x 182, y 8005
+R1n normal 5: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 2
+    laid=A Tg1> Dc1_< Pf1< Xg1> R Dc1_< Wf1> R Pb< Cg1_> R Sg1_< E
+    dark: a sleeping light no stop wakes: the rim at x 600, y 5679 (right end of 412-600), the light at x 626, y 6318
+    dark: a sleeping light no stop wakes: the rim at x 792, y 5610 (left end of 792-884), the light at x 626, y 6318
+R1n easy 5: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 2
+    laid=A Tg1> Dc1_< Pf1< Xg1> R Dc1_< Wf1> R Pb< Cg1_> R Sg1_< E
+    dark: a sleeping light no stop wakes: the rim at x 600, y 5679 (right end of 412-600), the light at x 626, y 6318
+    dark: a sleeping light no stop wakes: the rim at x 792, y 5610 (left end of 792-884), the light at x 626, y 6318
+R1n normal 6: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1^< Xg1> R Dc1_> Wf1> R Pb< Cg1^> R Sg1_< E
+R1n easy 6: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 1
+    laid=A Tg1> Dc1_> Pf1^< Xg1> R Dc1_> Wf1> R Pb< Cg1^> R Sg1_< E
+    dark: a step off lands him 8 px from a dark rim, under his stopping distance 149 px (easy), its light asleep: the rim at x 528, y 2791 (right end of 434-528) onto the rim at x 560, y 3592 (right end of 230-560)
+R1n normal 7: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1_< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sg1_< E
+R1n easy 7: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 1
+    laid=A Tg1< Dc1_< Pf1_< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sg1_< E
+    dark: a step off lands him 18 px from a dark rim, under his stopping distance 149 px (easy), its light asleep: the rim at x 523, y 2790 (right end of 430-523) onto the rim at x 565, y 3588 (right end of 237-565)
+R1n normal 8: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sg1_< E
+R1n easy 8: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sg1_< E
+R1n COUNTS: 16 rolls on the real row: 8 clean, 0 refused on FLAGS ONLY, 8 refused on something else, 0 threw; 16/16 lay every asked beat
+R1n FAMILIES (rolls of 16 carrying each):
+  4/16 dark: a sleeping light no stop wakes: the rim at x #, y # (left end of #-#), the light at x #, y #
+  3/16 dark: a step off lands him # px from a dark rim, under his stopping distance # px (easy), its light asleep: th
+  3/16 dark: a sleeping light no stop wakes: the rim at x #, y # (right end of #-#), the light at x #, y #
+  other-kind x6: dark: a sleeping light no stop wakes: the rim at x #, y # (left end of #-#), the light at 
+  other-kind x4: dark: a sleeping light no stop wakes: the rim at x #, y # (right end of #-#), the light at
+  other-kind x3: dark: a step off lands him # px from a dark rim, under his stopping distance # px (easy), 

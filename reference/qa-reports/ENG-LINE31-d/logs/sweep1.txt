@@ -1,0 +1,24 @@
+== GAP 200 TX -170
+noLandAhead false: ahead true climbs 0 fromF 0 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":370} stuck ["nothing in the way the bot can see"]
+noLandAhead true: ahead false climbs 2 fromF 1 fellAgain 1 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":370} stuck ["nothing in the way the bot can see"]
+== GAP 200 TX -140
+noLandAhead false: ahead true climbs 0 fromF 0 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":400} stuck ["nothing in the way the bot can see"]
+noLandAhead true: ahead false climbs 27 fromF 1 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":400} stuck ["in a dip 280 px deep, a drop of 200 px ahead, the way on is 200 px down"]
+== GAP 200 TX -100
+noLandAhead false: ahead true climbs 0 fromF 0 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":440} stuck ["nothing in the way the bot can see"]
+noLandAhead true: ahead false climbs 38 fromF 1 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":440} stuck ["the way on is 200 px down","a trunk beside him, the way on is 200 px down"]
+== GAP 200 TX -60
+noLandAhead false: ahead true climbs 0 fromF 0 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":480} stuck ["nothing in the way the bot can see"]
+noLandAhead true: ahead false climbs 1 fromF 1 fellAgain 1 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":480} stuck ["nothing in the way the bot can see"]
+== GAP 300 TX -170
+noLandAhead false: ahead true climbs 0 fromF 0 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1160,"Q":860,"trunk":370} stuck ["nothing in the way the bot can see"]
+noLandAhead true: ahead false climbs 1 fromF 1 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1160,"Q":860,"trunk":370} stuck ["nothing in the way the bot can see"]
+== GAP 300 TX -140
+noLandAhead false: ahead true climbs 0 fromF 0 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1160,"Q":860,"trunk":400} stuck ["nothing in the way the bot can see"]
+noLandAhead true: ahead false climbs 27 fromF 1 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1160,"Q":860,"trunk":400} stuck ["in a dip 280 px deep, a drop of 300 px ahead, a trunk beside him, the way on is 300 px down"]
+== GAP 300 TX -100
+noLandAhead false: ahead true climbs 0 fromF 0 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1160,"Q":860,"trunk":440} stuck ["nothing in the way the bot can see"]
+noLandAhead true: ahead false climbs 26 fromF 1 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1160,"Q":860,"trunk":440} stuck ["a trunk beside him, the way on is 300 px down"]
+== GAP 300 TX -60
+noLandAhead false: ahead true climbs 0 fromF 0 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1160,"Q":860,"trunk":480} stuck ["nothing in the way the bot can see"]
+noLandAhead true: ahead false climbs 1 fromF 1 fellAgain 1 rescues 0 built {"Y":580,"end":500,"F":1160,"Q":860,"trunk":480} stuck ["nothing in the way the bot can see"]

@@ -11,7 +11,7 @@
  */
 import { checkClock } from '../clock.ts';
 import { hears as reaches, sound, stunned as isStunned, type Sound } from '../heroNoise.ts';
-import { ROPE_SPEED } from '../rope.ts';
+import { ROOT_SPEED, ROPE_SPEED } from '../rope.ts';
 import { watcherSees } from '../stillness.ts';
 import type { ClockDef } from '../stageKit.types.ts';
 import type { Act, Box, Glance, Outcome, Phase, Post, PredatorDef, PredatorEvents, PredatorState, Prey, Scene, Way } from './types.ts';
@@ -87,7 +87,8 @@ export function checkPredator(def: PredatorDef): string[] {
     // off when it ends (Easy's calm-in is under every tell: STILLNESS.easy.calmIn 0.35 s < TELL_MIN), or CREEP ON along the rope away from
     // it: the leap goes where he hung when the tell began, so the creep must carry his body clear of its box in the Easy tell)
     if (!def.callsOff) say('a leaper calls its tell off when it no longer sees him: freezing on the rope must stop the leap');
-    const creep = ROPE_SPEED * tellOf(def, true), clear = l.reach / 2 + HERO_HALF_W;
+    // (held to the SLOWEST creep a rope has: a root's, ROOT_SPEED, is under every shipped rope's ROPE_SPEED)
+    const creep = Math.min(ROPE_SPEED, ROOT_SPEED) * tellOf(def, true), clear = l.reach / 2 + HERO_HALF_W;
     if (!(creep >= clear)) say(`creeping on along the rope for its Easy tell (${Math.round(creep)} px) does not clear its leap (${Math.round(clear)} px from where he hung)`);
   }
   if (!real(def.giveUp) || !(def.recover >= 0) || !(def.cool >= 0) || !real(def.engage)) say('giveUp and engage above 0; recover and cool not below 0');
@@ -132,6 +133,9 @@ export function checkOnClock(def: PredatorDef, clock: ClockDef): string[] {
 
 // ───────────────────────────── a predator in a stage ─────────────────────────────
 
+/** THE CALL's plant (test-only): the call clamped to the animal's round, as before ENG-LINE31-k */
+export const CALL = { toRound: false };
+
 export function newPredator(def: PredatorDef, post: Post): PredatorState {
   const facing = post.facing ?? 1;
   const eyeX = def.habit === 'sweep' ? (facing > 0 ? post.minX : post.maxX) : post.x;
@@ -139,6 +143,7 @@ export function newPredator(def: PredatorDef, post: Post): PredatorState {
     // (a sweeper that rides its eye starts where its eye does: its body IS its shadow's bird, never flying in from where it was laid)
     x: def.rides && !post.perched ? eyeX : post.x, y: post.y, asleep: !!post.asleep, stunUntil: 0,
     phase: 'rest', t: 0, facing, homeX: post.x, homeY: post.y, minX: post.minX, maxX: post.maxX,
+    ...(post.floorMinX !== undefined && post.floorMaxX !== undefined ? { floorMinX: post.floorMinX, floorMaxX: post.floorMaxX } : {}),
     eyeX,
     aimX: post.x, aimY: post.y, goalX: post.x, drawn: false, look: 0, knows: false, leaving: false,
     lost: 0, cool: 0, awayUntil: 0, saw: false, beatenBy: null, ownCool: post.cool, passes: 0, free: !!post.free,
@@ -262,13 +267,13 @@ export const eyeOf = (def: PredatorDef, s: PredatorState): number => (def.habit 
  * carries ENG-DARK's report that he is inside a light's ring, this returns Infinity for him. Not built here (D40: ENG-DARK defines how a
  * ring is reported); the one place `up` is read is this function, so ENG-DARK changes only it (and Prey, and castPlay's prey fill)
  */
-export const upOf = (def: PredatorDef): number => def.sight.up ?? def.sight.tall;
+export const upOf = (def: PredatorDef, hero?: Pick<Prey, 'lit'>): number => (hero?.lit ? Infinity : def.sight.up ?? def.sight.tall);
 
 const inSight = (def: PredatorDef, s: PredatorState, hero: Prey): boolean => {
   const dx = hero.x - eyeOf(def, s);
   // (above its feet up to `up`, below them down to `tall`: the y axis points down, so he is above when his feet are under its y)
   const over = s.y - hero.y;
-  return Math.abs(dx) <= (dx * s.facing >= 0 ? def.sight.ahead : def.sight.behind) && (over > 0 ? over <= upOf(def) : -over <= def.sight.tall);
+  return Math.abs(dx) <= (dx * s.facing >= 0 ? def.sight.ahead : def.sight.behind) && (over > 0 ? over <= upOf(def, hero) : -over <= def.sight.tall);
 };
 
 /** does it see him this frame? Its own box, then stillness.ts's rule */
@@ -387,6 +392,7 @@ export function hear(def: PredatorDef, s: PredatorState, n: Sound): 'woke' | 'st
   }
   if (def.habit === 'sweep' ? s.phase !== 'hunt' : s.phase !== 'rest' && s.phase !== 'hunt') return null;
   s.drawn = true;
+  s.called = n.from === 'bell';
   s.goalX = n.x;
   s.look = 0;
   return 'drawn';
@@ -626,7 +632,11 @@ export function stepPredator(def: PredatorDef, s: PredatorState, sc: Scene): Pre
       if (s.drawn) {
         // the noise lure: go to it along its own ground, look for `hears` seconds, notice nobody
         // (one that cannot walk turns to the noise and looks from where it stands)
-        const g = clamp(s.goalX, s.minX, s.maxX);
+        // (a bell's call walks it along its own FLOOR past its round's ends to the bell, never off its floor: THE CALL's rule, the
+        //  lead's ruling (a), ENG-LINE31-k; PICKS-33-35.md:9 'the noise calls the prowler into the sleepy mushrooms'. Clamped to its
+        //  round, a round short of the patch was never called in, and a round into the patch was cleared by luck. Planted: CALL.toRound)
+        const floor = s.called && !CALL.toRound && s.floorMinX !== undefined && s.floorMaxX !== undefined;
+        const g = floor ? clamp(s.goalX, s.floorMinX!, s.floorMaxX!) : clamp(s.goalX, s.minX, s.maxX);
         const walk = (def.speed.hunt || def.speed.rest) * k * dt;
         if (Math.abs(s.goalX - s.x) > AT) s.facing = s.goalX >= s.x ? 1 : -1;
         if (Math.abs(g - s.x) > AT && walk > 0) s.x = toward(s.x, g, walk);

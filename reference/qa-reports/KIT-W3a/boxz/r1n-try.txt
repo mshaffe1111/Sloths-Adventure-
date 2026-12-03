@@ -1,0 +1,39 @@
+Sun Nov 29 19:31:18 EST 2026
+head 1e9307634
+R1n: the REAL row, DRAFT_TABLE '3-1' kit 'w3-31' travel 'down'; its graphs: w3-31-arc=A Tg1:#soft D_ Pf1<:#dark Xg1>:#dark R Dc1_ Wf1>:#dark@puff R Pb1< Cg1>:#dark@puff R Sg1_<:#dark E
+R1n normal 1: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1^< Xg1^> R Dc1_> Wf1^> R Pb< Cg1_> R Sg1_< E
+R1n easy 1: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1^< Xg1^> R Dc1_> Wf1^> R Pb< Cg1_> R Sg1_< E
+R1n normal 2: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Db_< Pf1< Xg1> R Dc1_> Wf1> R Pb< Cg1> R Sg1_< E
+R1n easy 2: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Db_< Pf1< Xg1> R Dc1_> Wf1> R Pb< Cg1> R Sg1_< E
+R1n normal 3: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Db_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cg1> R Sg1_< E
+R1n easy 3: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Db_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cg1> R Sg1_< E
+R1n normal 4: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cg1_> R Sg1_< E
+R1n easy 4: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cg1_> R Sg1_< E
+R1n normal 5: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1< Xg1> R Dc1_< Wf1> R Pb< Cg1_> R Sg1_< E
+R1n easy 5: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1< Xg1> R Dc1_< Wf1> R Pb< Cg1_> R Sg1_< E
+R1n normal 6: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1^< Xg1> R Dc1_> Wf1> R Pb< Cg1^> R Sg1_< E
+R1n easy 6: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1^< Xg1> R Dc1_> Wf1> R Pb< Cg1^> R Sg1_< E
+R1n normal 7: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Db_< Pf1_< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sg1_< E
+R1n easy 7: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Db_< Pf1_< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sg1_< E
+R1n normal 8: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sg1_< E
+R1n easy 8: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sg1_< E
+R1n COUNTS: 16 rolls on the real row: 16 clean, 0 refused on FLAGS ONLY, 0 refused on something else, 0 threw; 16/16 lay every asked beat
+R1n FAMILIES (rolls of 16 carrying each):
+exit 0
+Sun Nov 29 19:33:16 EST 2026

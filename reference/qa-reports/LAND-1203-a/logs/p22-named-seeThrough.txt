@@ -1,0 +1,39 @@
+# cmd: bash /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/jobs/22-named-seeThrough.sh
+# tree: 4a4cd464472d (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
+# start: 4:10:43 PM ET Thu 12-03
+TAP version 13
+# Subtest: a HUD piece fades when a pickup, an animal or Pokey is under it, and comes back when clear (QA v189, 4-2 at 918x370)
+ok 1 - a HUD piece fades when a pickup, an animal or Pokey is under it, and comes back when clear (QA v189, 4-2 at 918x370)
+  ---
+  duration_ms: 0.804323
+  type: 'test'
+  ...
+# Subtest: the fade is off while no stage runs
+ok 2 - the fade is off while no stage runs
+  ---
+  duration_ms: 0.101819
+  type: 'test'
+  ...
+# Subtest: a log, a bank or a branch top under the hearts never fades them: the HUD stays over the world (R-164.7, Matt's still 03, 1-5)
+ok 3 - a log, a bank or a branch top under the hearts never fades them: the HUD stays over the world (R-164.7, Matt's still 03, 1-5)
+  ---
+  duration_ms: 0.188952
+  type: 'test'
+  ...
+# Subtest: the hearts and the lives badge never fade past reading: over a glowing petal on dark 3-1 they washed out at 30% (R-165.678)
+ok 4 - the hearts and the lives badge never fade past reading: over a glowing petal on dark 3-1 they washed out at 30% (R-165.678)
+  ---
+  duration_ms: 1.997702
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 164.509263
+# end: 4:10:44 PM ET (1 s)
+EXIT 0

@@ -36,7 +36,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '2-9': C('A Crooked Crown', 'A crooked crown of petals floats past. Somebody will want that back.'),
   '2-10': C('Never Crooked', 'Crocus Rex straightens his crown with one claw, then puts it back crooked.'),
   // ── World 3 · Mossy Grotto
-  '3-1': C('Glowworm Threads', 'The glowworms light up as you pass. They seem to like slow visitors.'),
+  '3-1': C('Glowworm Threads', 'The glowworms light up as you pass. They seem to like still visitors.'),
   '3-2': C('Still Water', 'A pool so still it holds the ceiling\'s lights like a second sky.'),
   '3-3': C('The Circle', 'The big footprints go round in a circle again, and stop where you are standing.'),
   '3-4': C('Moonlight', 'At the top of the sinkhole, a coin of moonlight. The way out is up.'),

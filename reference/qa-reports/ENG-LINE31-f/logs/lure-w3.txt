@@ -1,0 +1,4 @@
+call normal seed 1 P 72 330bc7fc84 E 18 cffbe95253 V 4 98b64269d2 cast ad952fe1bf errors []
+call easy seed 1 P 72 d8135cdd68 E 11 3d362ce6fb V 4 4e8f9f0168 cast f96ef245ac errors []
+bait normal seed 1 P 68 a547b02094 E 17 894dfffeff V 6 15b351881d cast 50fa5d37b9 errors []
+bait easy seed 1 P 68 ae5f7b37cd E 10 613df43ced V 6 3383b26cdd cast 464d39c61e errors []

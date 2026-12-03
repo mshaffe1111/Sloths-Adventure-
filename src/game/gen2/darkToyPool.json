@@ -1,0 +1,1538 @@
+[
+ {
+  "id": "w3-ledge",
+  "name": "ledge",
+  "archetypes": "any",
+  "phases": [
+   "start",
+   "rest",
+   "goal"
+  ],
+  "difficulty": 1,
+  "pieces": [
+   {
+    "key": "ledge",
+    "shape": "bank",
+    "w": [
+     320,
+     420
+    ],
+    "place": {
+     "kind": "start"
+    }
+   }
+  ],
+  "entry": {
+   "piece": "ledge",
+   "kind": "ground"
+  },
+  "exit": {
+   "piece": "ledge",
+   "kind": "ground"
+  },
+  "exitDy": 0,
+  "sockets": [
+   {
+    "id": "petals",
+    "role": "pickup",
+    "on": "ledge",
+    "t": [
+     0.3,
+     0.6
+    ],
+    "dn": 34,
+    "count": 3,
+    "span": 160,
+    "allow": [
+     "pickups"
+    ]
+   },
+   {
+    "id": "flag",
+    "role": "flag",
+    "on": "ledge",
+    "t": 0.75
+   }
+  ],
+  "mirrorable": false
+ },
+ {
+  "id": "w3-drops",
+  "name": "drops down",
+  "archetypes": "any",
+  "phases": [
+   "ki",
+   "sho",
+   "ten",
+   "ketsu"
+  ],
+  "difficulty": 3,
+  "pieces": [
+   {
+    "key": "a",
+    "shape": "branch",
+    "w": [
+     200,
+     260
+    ],
+    "place": {
+     "kind": "start"
+    }
+   },
+   {
+    "key": "b",
+    "shape": "branch",
+    "w": [
+     200,
+     250
+    ],
+    "place": {
+     "kind": "jump",
+     "after": "a",
+     "dy": [
+      110,
+      150
+     ],
+     "gapPx": [
+      8,
+      20
+     ]
+    },
+    "landing": true
+   },
+   {
+    "key": "c",
+    "shape": "branch",
+    "w": [
+     200,
+     260
+    ],
+    "place": {
+     "kind": "jump",
+     "after": "b",
+     "dy": [
+      110,
+      150
+     ],
+     "gapPx": [
+      8,
+      20
+     ]
+    },
+    "landing": true
+   }
+  ],
+  "entry": {
+   "piece": "a",
+   "kind": "ledge"
+  },
+  "exit": {
+   "piece": "c",
+   "kind": "ledge"
+  },
+  "exitDy": 260,
+  "sockets": [
+   {
+    "id": "darkFrom",
+    "role": "prop",
+    "on": "a",
+    "t": 0,
+    "allow": [
+     "darkFrom"
+    ],
+    "easy": "keep"
+   },
+   {
+    "id": "darkTo",
+    "role": "prop",
+    "on": "c",
+    "t": 1,
+    "allow": [
+     "darkToGlow"
+    ],
+    "easy": "keep"
+   },
+   {
+    "id": "petal",
+    "role": "pickup",
+    "on": "b",
+    "t": 0.5,
+    "dn": 34
+   },
+   {
+    "id": "flag",
+    "role": "flag",
+    "on": "c",
+    "t": 0.6
+   }
+  ],
+  "mirrorable": false
+ },
+ {
+  "id": "w3-walk",
+  "name": "shelf walk",
+  "archetypes": "any",
+  "phases": [
+   "sho",
+   "ten",
+   "ketsu"
+  ],
+  "difficulty": 2,
+  "pieces": [
+   {
+    "key": "near",
+    "shape": "branch",
+    "w": [
+     200,
+     240
+    ],
+    "place": {
+     "kind": "start"
+    }
+   },
+   {
+    "key": "far",
+    "shape": "branch",
+    "w": [
+     300,
+     380
+    ],
+    "place": {
+     "kind": "jump",
+     "after": "near",
+     "dy": 0,
+     "share": [
+      0.45,
+      0.7
+     ]
+    },
+    "landing": true
+   }
+  ],
+  "entry": {
+   "piece": "near",
+   "kind": "ledge"
+  },
+  "exit": {
+   "piece": "far",
+   "kind": "ledge"
+  },
+  "exitDy": 0,
+  "sockets": [
+   {
+    "id": "petals",
+    "role": "pickup",
+    "on": "far",
+    "t": 0.4,
+    "dn": 34,
+    "count": 2,
+    "span": 90
+   },
+   {
+    "id": "flag",
+    "role": "flag",
+    "on": "far",
+    "t": 0.75
+   }
+  ],
+  "mirrorable": false
+ },
+ {
+  "id": "w3-prowl-floor",
+  "name": "the ocelot's floor",
+  "feel": [
+   "3-2",
+   "3-3",
+   "3-6",
+   "3-7",
+   "3-8",
+   "3-9"
+  ],
+  "archetypes": "any",
+  "phases": [
+   "ki",
+   "sho",
+   "ten",
+   "ketsu"
+  ],
+  "difficulty": 3,
+  "needs": [
+   "jump"
+  ],
+  "jobs": [
+   "practise",
+   "test",
+   "combine",
+   "twist",
+   "signature"
+  ],
+  "content": "ground",
+  "maxPerStage": 4,
+  "pieces": [
+   {
+    "key": "in",
+    "shape": "bank",
+    "w": [
+     300,
+     340
+    ],
+    "place": {
+     "kind": "start"
+    }
+   },
+   {
+    "key": "floor",
+    "shape": "bank",
+    "w": [
+     540,
+     620
+    ],
+    "place": {
+     "kind": "walk",
+     "after": "in",
+     "dy": [
+      50,
+      56
+     ]
+    }
+   },
+   {
+    "key": "out",
+    "shape": "bank",
+    "w": [
+     280,
+     320
+    ],
+    "place": {
+     "kind": "walk",
+     "after": "floor",
+     "dy": [
+      -56,
+      -50
+     ]
+    }
+   }
+  ],
+  "entry": {
+   "piece": "in",
+   "kind": "ground"
+  },
+  "exit": {
+   "piece": "out",
+   "kind": "ground"
+  },
+  "exitDy": 0,
+  "sockets": [
+   {
+    "id": "petals",
+    "role": "pickup",
+    "on": "in",
+    "t": [
+     0.3,
+     0.5
+    ],
+    "dn": 34,
+    "count": 2,
+    "span": 90,
+    "allow": [
+     "pickups"
+    ]
+   },
+   {
+    "id": "ocelot",
+    "role": "enemy",
+    "on": "floor",
+    "t": [
+     0.4,
+     0.5
+    ],
+    "dn": 0,
+    "allow": [
+     "ocelot"
+    ],
+    "maxThreat": 3,
+    "easy": "soften"
+   },
+   {
+    "id": "petal",
+    "role": "pickup",
+    "on": "out",
+    "t": 0.35,
+    "dn": 34
+   },
+   {
+    "id": "flag",
+    "role": "flag",
+    "on": "out",
+    "t": 0.7
+   }
+  ],
+  "mirrorable": false
+ },
+ {
+  "id": "w3-prowl-pair",
+  "name": "two ocelot floors",
+  "feel": [
+   "3-2",
+   "3-3",
+   "3-6",
+   "3-7",
+   "3-8",
+   "3-9"
+  ],
+  "archetypes": "any",
+  "phases": [
+   "sho",
+   "ten",
+   "ketsu"
+  ],
+  "difficulty": 4,
+  "needs": [
+   "jump"
+  ],
+  "jobs": [
+   "practise",
+   "test",
+   "combine",
+   "twist",
+   "signature"
+  ],
+  "content": "ground",
+  "maxPerStage": 3,
+  "pieces": [
+   {
+    "key": "in",
+    "shape": "bank",
+    "w": [
+     280,
+     320
+    ],
+    "place": {
+     "kind": "start"
+    }
+   },
+   {
+    "key": "low",
+    "shape": "bank",
+    "w": [
+     540,
+     620
+    ],
+    "place": {
+     "kind": "walk",
+     "after": "in",
+     "dy": [
+      50,
+      56
+     ]
+    }
+   },
+   {
+    "key": "high",
+    "shape": "bank",
+    "w": [
+     540,
+     620
+    ],
+    "place": {
+     "kind": "walk",
+     "after": "low",
+     "dy": [
+      -56,
+      -50
+     ]
+    }
+   },
+   {
+    "key": "out",
+    "shape": "bank",
+    "w": [
+     260,
+     300
+    ],
+    "place": {
+     "kind": "walk",
+     "after": "high",
+     "dy": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "entry": {
+   "piece": "in",
+   "kind": "ground"
+  },
+  "exit": {
+   "piece": "out",
+   "kind": "ground"
+  },
+  "exitDy": 0,
+  "sockets": [
+   {
+    "id": "petals",
+    "role": "pickup",
+    "on": "in",
+    "t": [
+     0.3,
+     0.5
+    ],
+    "dn": 34,
+    "count": 2,
+    "span": 90,
+    "allow": [
+     "pickups"
+    ]
+   },
+   {
+    "id": "ocelot1",
+    "role": "enemy",
+    "on": "low",
+    "t": [
+     0.4,
+     0.5
+    ],
+    "dn": 0,
+    "allow": [
+     "ocelot"
+    ],
+    "maxThreat": 3,
+    "easy": "soften"
+   },
+   {
+    "id": "ocelot2",
+    "role": "enemy",
+    "on": "high",
+    "t": [
+     0.3,
+     0.4
+    ],
+    "dn": 0,
+    "allow": [
+     "ocelot"
+    ],
+    "maxThreat": 3,
+    "easy": "soften"
+   },
+   {
+    "id": "petal",
+    "role": "pickup",
+    "on": "out",
+    "t": 0.35,
+    "dn": 34
+   },
+   {
+    "id": "flag",
+    "role": "flag",
+    "on": "out",
+    "t": 0.7
+   }
+  ],
+  "mirrorable": false
+ },
+ {
+  "id": "w3-prowl-floor-dark",
+  "name": "the ocelot's floor, in the dark",
+  "feel": [
+   "3-2",
+   "3-3",
+   "3-6",
+   "3-7",
+   "3-8",
+   "3-9"
+  ],
+  "archetypes": "any",
+  "phases": [
+   "ki",
+   "sho",
+   "ten",
+   "ketsu"
+  ],
+  "difficulty": 4,
+  "needs": [
+   "jump"
+  ],
+  "jobs": [
+   "practise",
+   "test",
+   "combine",
+   "twist",
+   "signature"
+  ],
+  "content": "ground",
+  "maxPerStage": 4,
+  "pieces": [
+   {
+    "key": "in",
+    "shape": "bank",
+    "w": [
+     300,
+     340
+    ],
+    "place": {
+     "kind": "start"
+    }
+   },
+   {
+    "key": "floor",
+    "shape": "bank",
+    "w": [
+     540,
+     620
+    ],
+    "place": {
+     "kind": "walk",
+     "after": "in",
+     "dy": [
+      50,
+      56
+     ]
+    }
+   },
+   {
+    "key": "out",
+    "shape": "bank",
+    "w": [
+     280,
+     320
+    ],
+    "place": {
+     "kind": "walk",
+     "after": "floor",
+     "dy": [
+      -56,
+      -50
+     ]
+    }
+   }
+  ],
+  "entry": {
+   "piece": "in",
+   "kind": "ground"
+  },
+  "exit": {
+   "piece": "out",
+   "kind": "ground"
+  },
+  "exitDy": 0,
+  "sockets": [
+   {
+    "id": "darkFrom",
+    "role": "prop",
+    "on": "in",
+    "t": 0,
+    "allow": [
+     "darkFrom"
+    ],
+    "easy": "keep"
+   },
+   {
+    "id": "darkTo",
+    "role": "prop",
+    "on": "out",
+    "t": 1,
+    "allow": [
+     "darkToGlow"
+    ],
+    "easy": "keep"
+   },
+   {
+    "id": "petals",
+    "role": "pickup",
+    "on": "in",
+    "t": [
+     0.3,
+     0.5
+    ],
+    "dn": 34,
+    "count": 2,
+    "span": 90,
+    "allow": [
+     "pickups"
+    ]
+   },
+   {
+    "id": "ocelot",
+    "role": "enemy",
+    "on": "floor",
+    "t": [
+     0.4,
+     0.5
+    ],
+    "dn": 0,
+    "allow": [
+     "ocelot"
+    ],
+    "maxThreat": 3,
+    "easy": "soften"
+   },
+   {
+    "id": "petal",
+    "role": "pickup",
+    "on": "out",
+    "t": 0.35,
+    "dn": 34
+   },
+   {
+    "id": "flag",
+    "role": "flag",
+    "on": "out",
+    "t": 0.7
+   }
+  ],
+  "mirrorable": false
+ },
+ {
+  "id": "w3-prowl-pair-dark",
+  "name": "two ocelot floors, in the dark",
+  "feel": [
+   "3-2",
+   "3-3",
+   "3-6",
+   "3-7",
+   "3-8",
+   "3-9"
+  ],
+  "archetypes": "any",
+  "phases": [
+   "sho",
+   "ten",
+   "ketsu"
+  ],
+  "difficulty": 5,
+  "needs": [
+   "jump"
+  ],
+  "jobs": [
+   "practise",
+   "test",
+   "combine",
+   "twist",
+   "signature"
+  ],
+  "content": "ground",
+  "maxPerStage": 3,
+  "pieces": [
+   {
+    "key": "in",
+    "shape": "bank",
+    "w": [
+     280,
+     320
+    ],
+    "place": {
+     "kind": "start"
+    }
+   },
+   {
+    "key": "low",
+    "shape": "bank",
+    "w": [
+     540,
+     620
+    ],
+    "place": {
+     "kind": "walk",
+     "after": "in",
+     "dy": [
+      50,
+      56
+     ]
+    }
+   },
+   {
+    "key": "high",
+    "shape": "bank",
+    "w": [
+     540,
+     620
+    ],
+    "place": {
+     "kind": "walk",
+     "after": "low",
+     "dy": [
+      -56,
+      -50
+     ]
+    }
+   },
+   {
+    "key": "out",
+    "shape": "bank",
+    "w": [
+     260,
+     300
+    ],
+    "place": {
+     "kind": "walk",
+     "after": "high",
+     "dy": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "entry": {
+   "piece": "in",
+   "kind": "ground"
+  },
+  "exit": {
+   "piece": "out",
+   "kind": "ground"
+  },
+  "exitDy": 0,
+  "sockets": [
+   {
+    "id": "darkFrom",
+    "role": "prop",
+    "on": "in",
+    "t": 0,
+    "allow": [
+     "darkFrom"
+    ],
+    "easy": "keep"
+   },
+   {
+    "id": "darkTo",
+    "role": "prop",
+    "on": "out",
+    "t": 1,
+    "allow": [
+     "darkToGlow"
+    ],
+    "easy": "keep"
+   },
+   {
+    "id": "petals",
+    "role": "pickup",
+    "on": "in",
+    "t": [
+     0.3,
+     0.5
+    ],
+    "dn": 34,
+    "count": 2,
+    "span": 90,
+    "allow": [
+     "pickups"
+    ]
+   },
+   {
+    "id": "ocelot1",
+    "role": "enemy",
+    "on": "low",
+    "t": [
+     0.4,
+     0.5
+    ],
+    "dn": 0,
+    "allow": [
+     "ocelot"
+    ],
+    "maxThreat": 3,
+    "easy": "soften"
+   },
+   {
+    "id": "ocelot2",
+    "role": "enemy",
+    "on": "high",
+    "t": [
+     0.3,
+     0.4
+    ],
+    "dn": 0,
+    "allow": [
+     "ocelot"
+    ],
+    "maxThreat": 3,
+    "easy": "soften"
+   },
+   {
+    "id": "petal",
+    "role": "pickup",
+    "on": "out",
+    "t": 0.35,
+    "dn": 34
+   },
+   {
+    "id": "flag",
+    "role": "flag",
+    "on": "out",
+    "t": 0.7
+   }
+  ],
+  "mirrorable": false
+ },
+ {
+  "id": "w3-prowl-climb",
+  "name": "the climb out",
+  "feel": [
+   "3-2",
+   "3-3",
+   "3-6",
+   "3-7",
+   "3-8",
+   "3-9"
+  ],
+  "archetypes": "any",
+  "phases": [
+   "sho",
+   "ten",
+   "ketsu"
+  ],
+  "difficulty": 3,
+  "needs": [
+   "climb"
+  ],
+  "jobs": [
+   "practise",
+   "test",
+   "combine",
+   "twist",
+   "signature"
+  ],
+  "content": "climb",
+  "maxPerStage": 3,
+  "pieces": [
+   {
+    "key": "in",
+    "shape": "bank",
+    "w": [
+     280,
+     320
+    ],
+    "place": {
+     "kind": "start"
+    }
+   },
+   {
+    "key": "foot",
+    "shape": "bank",
+    "w": [
+     540,
+     620
+    ],
+    "place": {
+     "kind": "walk",
+     "after": "in",
+     "dy": 54
+    }
+   },
+   {
+    "key": "vine",
+    "shape": "vine",
+    "w": 0,
+    "place": {
+     "kind": "climb",
+     "on": "foot",
+     "at": 1,
+     "h": 180
+    }
+   },
+   {
+    "key": "shelf",
+    "shape": "branch",
+    "w": [
+     220,
+     260
+    ],
+    "place": {
+     "kind": "over",
+     "on": "vine",
+     "at": 0,
+     "dy": 0
+    },
+    "main": true
+   },
+   {
+    "key": "out",
+    "shape": "bank",
+    "w": [
+     280,
+     320
+    ],
+    "place": {
+     "kind": "walk",
+     "after": "shelf",
+     "dy": 126
+    }
+   }
+  ],
+  "entry": {
+   "piece": "in",
+   "kind": "ground"
+  },
+  "exit": {
+   "piece": "out",
+   "kind": "ground"
+  },
+  "exitDy": 0,
+  "sockets": [
+   {
+    "id": "ocelot",
+    "role": "enemy",
+    "on": "foot",
+    "t": [
+     0.3,
+     0.45
+    ],
+    "dn": 0,
+    "allow": [
+     "ocelot"
+    ],
+    "maxThreat": 3,
+    "easy": "soften"
+   },
+   {
+    "id": "petals",
+    "role": "pickup",
+    "on": "shelf",
+    "t": [
+     0.4,
+     0.6
+    ],
+    "dn": 34,
+    "count": 2,
+    "span": 90,
+    "allow": [
+     "pickups"
+    ]
+   },
+   {
+    "id": "petal",
+    "role": "pickup",
+    "on": "out",
+    "t": 0.35,
+    "dn": 34
+   },
+   {
+    "id": "flag",
+    "role": "flag",
+    "on": "out",
+    "t": 0.7
+   }
+  ],
+  "mirrorable": false
+ },
+ {
+  "id": "w3-prowl-climb-dark",
+  "name": "the climb out, in the dark",
+  "feel": [
+   "3-2",
+   "3-3",
+   "3-6",
+   "3-7",
+   "3-8",
+   "3-9"
+  ],
+  "archetypes": "any",
+  "phases": [
+   "sho",
+   "ten",
+   "ketsu"
+  ],
+  "difficulty": 4,
+  "needs": [
+   "climb"
+  ],
+  "jobs": [
+   "practise",
+   "test",
+   "combine",
+   "twist",
+   "signature"
+  ],
+  "content": "climb",
+  "maxPerStage": 3,
+  "pieces": [
+   {
+    "key": "in",
+    "shape": "bank",
+    "w": [
+     280,
+     320
+    ],
+    "place": {
+     "kind": "start"
+    }
+   },
+   {
+    "key": "foot",
+    "shape": "bank",
+    "w": [
+     540,
+     620
+    ],
+    "place": {
+     "kind": "walk",
+     "after": "in",
+     "dy": 54
+    }
+   },
+   {
+    "key": "vine",
+    "shape": "vine",
+    "w": 0,
+    "place": {
+     "kind": "climb",
+     "on": "foot",
+     "at": 1,
+     "h": 180
+    }
+   },
+   {
+    "key": "shelf",
+    "shape": "branch",
+    "w": [
+     220,
+     260
+    ],
+    "place": {
+     "kind": "over",
+     "on": "vine",
+     "at": 0,
+     "dy": 0
+    },
+    "main": true
+   },
+   {
+    "key": "out",
+    "shape": "bank",
+    "w": [
+     280,
+     320
+    ],
+    "place": {
+     "kind": "walk",
+     "after": "shelf",
+     "dy": 126
+    }
+   }
+  ],
+  "entry": {
+   "piece": "in",
+   "kind": "ground"
+  },
+  "exit": {
+   "piece": "out",
+   "kind": "ground"
+  },
+  "exitDy": 0,
+  "sockets": [
+   {
+    "id": "darkFrom",
+    "role": "prop",
+    "on": "in",
+    "t": 0,
+    "allow": [
+     "darkFrom"
+    ],
+    "easy": "keep"
+   },
+   {
+    "id": "darkTo",
+    "role": "prop",
+    "on": "out",
+    "t": 1,
+    "allow": [
+     "darkToGlow"
+    ],
+    "easy": "keep"
+   },
+   {
+    "id": "ocelot",
+    "role": "enemy",
+    "on": "foot",
+    "t": [
+     0.3,
+     0.45
+    ],
+    "dn": 0,
+    "allow": [
+     "ocelot"
+    ],
+    "maxThreat": 3,
+    "easy": "soften"
+   },
+   {
+    "id": "petals",
+    "role": "pickup",
+    "on": "shelf",
+    "t": [
+     0.4,
+     0.6
+    ],
+    "dn": 34,
+    "count": 2,
+    "span": 90,
+    "allow": [
+     "pickups"
+    ]
+   },
+   {
+    "id": "petal",
+    "role": "pickup",
+    "on": "out",
+    "t": 0.35,
+    "dn": 34
+   },
+   {
+    "id": "flag",
+    "role": "flag",
+    "on": "out",
+    "t": 0.7
+   }
+  ],
+  "mirrorable": false
+ },
+ {
+  "id": "w3-prowl-climb-high",
+  "name": "the climb out and up",
+  "feel": [
+   "3-2",
+   "3-3",
+   "3-6",
+   "3-7",
+   "3-8",
+   "3-9"
+  ],
+  "archetypes": "any",
+  "phases": [
+   "sho",
+   "ten",
+   "ketsu"
+  ],
+  "difficulty": 3,
+  "needs": [
+   "climb"
+  ],
+  "jobs": [
+   "practise",
+   "test",
+   "combine",
+   "twist",
+   "signature"
+  ],
+  "content": "climb",
+  "maxPerStage": 3,
+  "pieces": [
+   {
+    "key": "in",
+    "shape": "bank",
+    "w": [
+     280,
+     320
+    ],
+    "place": {
+     "kind": "start"
+    }
+   },
+   {
+    "key": "foot",
+    "shape": "bank",
+    "w": [
+     540,
+     620
+    ],
+    "place": {
+     "kind": "walk",
+     "after": "in",
+     "dy": 54
+    }
+   },
+   {
+    "key": "vine",
+    "shape": "vine",
+    "w": 0,
+    "place": {
+     "kind": "climb",
+     "on": "foot",
+     "at": 1,
+     "h": 180
+    }
+   },
+   {
+    "key": "shelf",
+    "shape": "branch",
+    "w": [
+     220,
+     260
+    ],
+    "place": {
+     "kind": "over",
+     "on": "vine",
+     "at": 0,
+     "dy": 0
+    },
+    "main": true
+   },
+   {
+    "key": "ledge",
+    "shape": "branch",
+    "w": [
+     200,
+     240
+    ],
+    "place": {
+     "kind": "walk",
+     "after": "shelf",
+     "dy": -54
+    }
+   },
+   {
+    "key": "out",
+    "shape": "bank",
+    "w": [
+     280,
+     320
+    ],
+    "place": {
+     "kind": "walk",
+     "after": "ledge",
+     "dy": 180
+    }
+   }
+  ],
+  "entry": {
+   "piece": "in",
+   "kind": "ground"
+  },
+  "exit": {
+   "piece": "out",
+   "kind": "ground"
+  },
+  "exitDy": 0,
+  "sockets": [
+   {
+    "id": "ocelot",
+    "role": "enemy",
+    "on": "foot",
+    "t": [
+     0.3,
+     0.45
+    ],
+    "dn": 0,
+    "allow": [
+     "ocelot"
+    ],
+    "maxThreat": 3,
+    "easy": "soften"
+   },
+   {
+    "id": "petals",
+    "role": "pickup",
+    "on": "ledge",
+    "t": [
+     0.4,
+     0.6
+    ],
+    "dn": 34,
+    "count": 2,
+    "span": 90,
+    "allow": [
+     "pickups"
+    ]
+   },
+   {
+    "id": "petal",
+    "role": "pickup",
+    "on": "out",
+    "t": 0.35,
+    "dn": 34
+   },
+   {
+    "id": "flag",
+    "role": "flag",
+    "on": "out",
+    "t": 0.7
+   }
+  ],
+  "mirrorable": false
+ },
+ {
+  "id": "w3-prowl-climb-high-dark",
+  "name": "the climb out and up, in the dark",
+  "feel": [
+   "3-2",
+   "3-3",
+   "3-6",
+   "3-7",
+   "3-8",
+   "3-9"
+  ],
+  "archetypes": "any",
+  "phases": [
+   "sho",
+   "ten",
+   "ketsu"
+  ],
+  "difficulty": 4,
+  "needs": [
+   "climb"
+  ],
+  "jobs": [
+   "practise",
+   "test",
+   "combine",
+   "twist",
+   "signature"
+  ],
+  "content": "climb",
+  "maxPerStage": 3,
+  "pieces": [
+   {
+    "key": "in",
+    "shape": "bank",
+    "w": [
+     280,
+     320
+    ],
+    "place": {
+     "kind": "start"
+    }
+   },
+   {
+    "key": "foot",
+    "shape": "bank",
+    "w": [
+     540,
+     620
+    ],
+    "place": {
+     "kind": "walk",
+     "after": "in",
+     "dy": 54
+    }
+   },
+   {
+    "key": "vine",
+    "shape": "vine",
+    "w": 0,
+    "place": {
+     "kind": "climb",
+     "on": "foot",
+     "at": 1,
+     "h": 180
+    }
+   },
+   {
+    "key": "shelf",
+    "shape": "branch",
+    "w": [
+     220,
+     260
+    ],
+    "place": {
+     "kind": "over",
+     "on": "vine",
+     "at": 0,
+     "dy": 0
+    },
+    "main": true
+   },
+   {
+    "key": "ledge",
+    "shape": "branch",
+    "w": [
+     200,
+     240
+    ],
+    "place": {
+     "kind": "walk",
+     "after": "shelf",
+     "dy": -54
+    }
+   },
+   {
+    "key": "out",
+    "shape": "bank",
+    "w": [
+     280,
+     320
+    ],
+    "place": {
+     "kind": "walk",
+     "after": "ledge",
+     "dy": 180
+    }
+   }
+  ],
+  "entry": {
+   "piece": "in",
+   "kind": "ground"
+  },
+  "exit": {
+   "piece": "out",
+   "kind": "ground"
+  },
+  "exitDy": 0,
+  "sockets": [
+   {
+    "id": "darkFrom",
+    "role": "prop",
+    "on": "in",
+    "t": 0,
+    "allow": [
+     "darkFrom"
+    ],
+    "easy": "keep"
+   },
+   {
+    "id": "darkTo",
+    "role": "prop",
+    "on": "out",
+    "t": 1,
+    "allow": [
+     "darkToGlow"
+    ],
+    "easy": "keep"
+   },
+   {
+    "id": "ocelot",
+    "role": "enemy",
+    "on": "foot",
+    "t": [
+     0.3,
+     0.45
+    ],
+    "dn": 0,
+    "allow": [
+     "ocelot"
+    ],
+    "maxThreat": 3,
+    "easy": "soften"
+   },
+   {
+    "id": "petals",
+    "role": "pickup",
+    "on": "ledge",
+    "t": [
+     0.4,
+     0.6
+    ],
+    "dn": 34,
+    "count": 2,
+    "span": 90,
+    "allow": [
+     "pickups"
+    ]
+   },
+   {
+    "id": "petal",
+    "role": "pickup",
+    "on": "out",
+    "t": 0.35,
+    "dn": 34
+   },
+   {
+    "id": "flag",
+    "role": "flag",
+    "on": "out",
+    "t": 0.7
+   }
+  ],
+  "mirrorable": false
+ }
+]

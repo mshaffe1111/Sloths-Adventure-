@@ -1,0 +1,18 @@
+ciTests.known line b3c361eee files 16 first src/game/mixer/codeVariety.test.ts start 1:30PM
+EXIT 1 end 1:31PM
+# tests 114
+# pass 100
+# fail 14
+# cancelled 0
+# skipped 0
+# todo 0
+not ok 12 - a log on a stump is thin and its stump meets its underside (conditions 1)
+not ok 16 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+not ok 80 - chase: on open ground holding right pulls away (outrun); a wall that stops him lets it catch him
+not ok 104 - route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+not ok 105 - route: a jump down past ground in between lands on that ground first
+not ok 106 - route: a fall deeper than a fall zone allows, inside the zone, is a respawn, never the way down
+not ok 107 - beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked
+not ok 108 - "everything feels the same": 1-1, 1-2, 1-5 and 1-6 read over 80% alike in their moves
+not ok 109 - nothing bites: on 1-1, 1-2 and 1-7 a miss costs nothing on over 80% of the beats after the first 30 s (the old rule, as found)
+not ok 110 - nothing bites, the truer rule (a fall of over 200 px bites, the lead 11-04): 1-2 and 1-7 still cost nothing; 1-1's high branches bite

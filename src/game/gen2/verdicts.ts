@@ -17,7 +17,7 @@ import type {
 /** every name, in the union's order (the test checks this list against verdicts.types.ts, so a new name can't be missed here) */
 export const ALL_VERDICTS: readonly VerdictName[] = [
   'reach.unflown', 'arc.single-gap-over', 'arc.single-rise-over', 'block.lesser-passes', 'block.taught-fails', 'block.spare-thin', 'band.out',
-  'headroom.cuts-arc', 'floor.unmarked', 'drop.lethal-in-no-lethal', 'drop.unwarned', 'drop.look-lies', 'drop.untyped', 'hazard.untaught', 'chain.mount',
+  'headroom.cuts-arc', 'floor.unmarked', 'drop.lethal-in-no-lethal', 'drop.unwarned', 'drop.look-lies', 'drop.hurt-must-take', 'drop.untyped', 'hazard.untaught', 'chain.mount',
   'teach.double-no-gap-after', 'teach.double-gap-unsafe', 'landing.dead-zone', 'bounce.no-purpose', 'first-run.drift',
 ];
 /** the checks that need a flown arc: not judged (with `reach.unflown`) where the setting and place have none (ADR-001 §3) */
@@ -132,6 +132,10 @@ export function askVerdicts(q: JudgedStage['asks'][number], setting: Difficulty,
 const SOFT_LOOKS: readonly string[] = ['ground', 'pit-floor-art', 'safe-water-art'] satisfies readonly SoftLook[];
 const LETHAL_LOOKS: readonly string[] = ['water-art', 'void-dark'] satisfies readonly LethalLook[];
 const isLethal = (d: Drop): boolean => d.ends.kind === 'life';
+/** what a drop IS to a node's hazard ask (nodeAsks.ts hazardMiss, read by pipeline.ts dialMisses; R-165.609): a life is its cause (water,
+ *  void), a heart is 'hurt' (a hurt floor: a manifest's `pit: 'hurt'` bed, or a bed that hurts on Normal), and every end that costs nothing (SoftEnd: a
+ *  put-back, a floor below to land on, a climb out) is 'soft': the same three kinds the look verdict below reads, in every world */
+export const fallHazard = (d: Drop): 'soft' | 'hurt' | 'water' | 'void' => (d.ends.kind === 'life' ? d.ends.cause : d.ends.kind === 'heart' ? 'hurt' : 'soft');
 /** each kind of end and the looks that are true of it: a soft look, a lethal look and the hurt look never stand in for one another */
 const LOOKS: Record<string, readonly string[]> = { lethal: LETHAL_LOOKS, soft: SOFT_LOOKS, heart: ['hurt-art'] satisfies readonly HurtLook[] };
 
@@ -175,7 +179,40 @@ export function firstRunVerdicts(layout: Pick<FirstRunLayout, 'seed' | 'lock'>, 
 // ───────────────────────── a roll ─────────────────────────
 
 /** what judgeRoll reads: the judged stage, the gaps the built stage shows, and the promise registry (promises11.ts) */
-export interface Judged11 extends JudgedStage { routeGaps: ReadonlyArray<readonly [number, number]> }
+export interface Judged11 extends JudgedStage {
+  routeGaps: ReadonlyArray<readonly [number, number]>;
+  /** each walk-off fall line he may be asked to come down by (a down tower's storey ends, tower.ts towerDescents): x, the top he steps
+   *  off (y0) and the first catch under it (y1) */
+  descents?: ReadonlyArray<{ x: number; end: number; y0: number; y1: number; hurt?: true }>;
+}
+
+/**
+ * A hurt floor first under a descent he must take is refused (R-165.604, the lead's ruling (a)): coming down a storey is the route, so a
+ * hurt bed in its fall line costs a heart no jump avoids. A fall line off the hollow's own lips (y0 at the drop's lip) is the gap he is
+ * asked to jump, judged by the drop's own record, never this.
+ * Any drop that SETS HIM BACK is refused there, not only a heart (R-165.604 box 3, the lead's ruling, THE EASY SOFT-FLOOR LOOP): Easy's soft
+ * hurt floor is a put-back to the take-off, and under a must-take descent the take-off is the shelf he walked off (engine.ts softAt, the last still
+ * ground), so he would fall in again, forever. Ground below to walk on (`floor`) or a climb out sets him back nowhere: never refused here.
+ */
+export function mustTakeVerdicts(st: Pick<Judged11, 'setting' | 'drops' | 'descents'>): Verdict[] {
+  const out: Verdict[] = [];
+  for (const d of st.drops as readonly Drop[]) {
+    if (d.ends.kind !== 'heart' && d.ends.kind !== 'putback') continue;
+    // (a lip's end is at the hollow's edge: stepping off it is the gap itself)
+    const f = (st.descents ?? []).find((q) => q.x > d.x0 && q.x < d.x1 && q.y0 < d.lipY - 2 && q.y1 > d.lipY + 2 && Math.abs(q.end - d.x0) > 2 && Math.abs(q.end - d.x1) > 2);
+    if (f) out.push({ name: 'drop.hurt-must-take', setting: st.setting, at: { x0: R(d.x0), x1: R(d.x1) }, line: `the ${d.ends.kind === 'heart' ? 'hurt' : 'soft'} floor at x ${R(d.x0)}..${R(d.x1)} lies under the descent at x ${R(f.x)} off y ${R(f.y0)}: coming down ${d.ends.kind === 'heart' ? 'costs a heart' : 'sets him back on the shelf he walked off, a loop'}` });
+  }
+  // (a HURT SHELF, R-165.604 (b): a descent tower.ts towerDescents marks `hurt` (its first catch a hurt piece, off no edge of it: a shelf's
+  // top is its bed, no gap over it). The same ruling as a hollow's: coming down a storey is the route, so a descent onto it costs a heart
+  // (Easy: sets him back, forever). One the check above already names (from above into a hollow, at that hollow's own height) is not named twice)
+  const named = (q: { x: number; end: number; y0: number; y1: number }) => (st.drops as readonly Drop[]).some((d) => (d.ends.kind === 'heart' || d.ends.kind === 'putback') &&
+    q.x > d.x0 && q.x < d.x1 && q.y0 < d.lipY - 2 && q.y1 > d.lipY + 2 && Math.abs(q.end - d.x0) > 2 && Math.abs(q.end - d.x1) > 2);
+  for (const q of st.descents ?? []) {
+    if (!q.hurt || named(q)) continue;
+    out.push({ name: 'drop.hurt-must-take', setting: st.setting, at: { x0: R(q.x), x1: R(q.x) }, line: `the hurt shelf at y ${R(q.y1)} lies under the descent at x ${R(q.x)} off y ${R(q.y0)}: coming down onto it ${st.setting === 'easy' ? 'sets him back on the storey he walked off, every time' : 'costs a heart'}` });
+  }
+  return out;
+}
 
 /**
  * A roll's verdict on one setting: the arcs (unless the scope is unflown: then `reach.unflown` and the arc names are notJudged), the
@@ -187,7 +224,7 @@ export function judgeRoll(st: Judged11, promises: PromiseRegistry = []): RollVer
   const notJudged: VerdictName[] = ['first-run.drift'];
   if (scopeOf(st.stageId, st.setting)) for (const q of st.asks) failed.push(...askVerdicts(q, st.setting, st.stageId));
   else notJudged.push('reach.unflown', ...ARC_VERDICTS);
-  failed.push(...dropVerdicts(st, (st as Judged11 & { built?: object }).built), ...untypedVerdicts(st, st.routeGaps));
+  failed.push(...dropVerdicts(st, (st as Judged11 & { built?: object }).built), ...mustTakeVerdicts(st), ...untypedVerdicts(st, st.routeGaps));
   for (const p of promises) {
     if (p.stages !== 'all' && !p.stages.includes(st.stageId)) continue;
     if (!p.settings.includes(st.setting)) { if (!notJudged.includes(p.id)) notJudged.push(p.id); continue; }

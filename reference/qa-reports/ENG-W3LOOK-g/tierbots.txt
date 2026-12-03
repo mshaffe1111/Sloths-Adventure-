@@ -1,0 +1,8 @@
+tierBots head d46a672de (code 20a9e9b05) file tools/inspect/tierBots.test.ts start 1:32PM
+EXIT 0 end 1:37PM
+# tests 9
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

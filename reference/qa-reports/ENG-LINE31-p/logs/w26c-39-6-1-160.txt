@@ -1,0 +1,1 @@
+HIT 2-6 seed 39 inset 6 nth 1 cut 160 | ON shrine 160.3 r0 l0 ref 188 (+1 188) window #1 t 95.20 bucket 50 629-749 he 675 -> 635; street 47 now 989-1177 y 3068 || OFF shrine 145.7 r1 l0 after 1 window #1 t 95.20 bucket 50 629-749 he 662 -> 635; street 47 now 989-1177 y 3068; rescue

@@ -17,9 +17,41 @@
  * a zone is doing at any moment.
  */
 
-import { cycle3 } from './clock.ts';
+import { cycle3, cyclePos } from './clock.ts';
+import { bandCovers } from './moon.ts';
 
-export type ZoneKind = 'spore' | 'wind' | 'geyser' | 'bolt' | 'web' | 'tide' | 'dark' | 'crumble';
+/**
+ * A dark-zone light lit on a clock (ADR-004, ENG-SPORE: World 3's spore puff glows over its warning and its cloud): lit while the cycle
+ * position (clock.ts cyclePos of `offset`, `period`) is in [`from`, `from` + `len`). Unset on a light: it behaves as it always has.
+ */
+export interface LightClock {
+  period: number;
+  from: number;
+  len: number;
+  offset: number;
+}
+/** the game time the clocked light's CURRENT lit window opened (undefined: dark now) */
+export function clockLitAt(c: LightClock, t: number): number | undefined {
+  const into = cyclePos(t, c.offset, c.period) - c.from;
+  return into >= 0 && into < c.len ? t - into : undefined;
+}
+/** seconds left in the clocked light's current lit window (0: dark now) */
+export function clockLitLeft(c: LightClock, t: number): number {
+  const into = cyclePos(t, c.offset, c.period) - c.from;
+  return into >= 0 && into < c.len ? c.len - into : 0;
+}
+/** the ramp a clocked light opens and closes over (s): it never snaps on or off on screen (its verdict window is the whole `len`) */
+export const CLOCK_RAMP = 0.25;
+/** how lit a clocked light is drawn at t, 0..1 */
+export function clockGlow(c: LightClock, t: number): number {
+  const into = cyclePos(t, c.offset, c.period) - c.from;
+  if (into < 0 || into >= c.len) return 0;
+  return Math.min(1, into / CLOCK_RAMP, (c.len - into) / CLOCK_RAMP);
+}
+/** a spore zone's puff, as a clock: it glows over its warning and its cloud (zoneState's warn and active phases, cycle3's order) */
+export const sporeClock = (z: Pick<Zone, 'period' | 'warn' | 'active' | 'offset'>): LightClock => ({ period: z.period, from: z.period - z.warn - z.active, len: z.warn + z.active, offset: z.offset });
+
+export type ZoneKind = 'spore' | 'wind' | 'geyser' | 'bolt' | 'web' | 'tide' | 'dark' | 'crumble' | 'moon';
 
 export interface Zone {
   kind: ZoneKind;
@@ -48,12 +80,26 @@ export interface Zone {
    * darkness: the fireflies and lanterns that light the way (world px). World 3's glowworms are `sleep`ing lights: dark until Pokey stands
    * still near them for a moment (GLOW_STILL), then they wake one after another and stay lit (engine.ts). `id` names one for its threads.
    */
-  lights?: Array<{ x: number; y: number; r: number; sleep?: boolean; id?: number }>;
+  lights?: Array<{ x: number; y: number; r: number; sleep?: boolean; id?: number; clock?: LightClock }>;
+  /**
+   * darkness: the glowworms' dark (World 3: gen2/dark.ts glowZone, protoStage.ts glowDark and roomDark, kitStage.ts's light room), the
+   * grotto's own air: a flag or an animal may stand in it (keepsClear). The KIND, set where the dark is made, never read from its lights:
+   * the lay wakes the cave mouth's and run-offs' glowworms (dark.ts), and a glowworm dark with none asleep is still a glowworm dark.
+   */
+  glow?: true;
+  /**
+   * a glowworm dark's SKY (glowSky.ts; 3-1.md beat 9): one light set with its own wide reach, woken ALL at once by a stop on its named lip,
+   * with a camera pull-out. Set where the dark is laid (gen2/dark.ts skyLip), never read from its lights
+   */
+  sky?: import('./glowSky.ts').GlowSky;
   /**
    * the puzzle kit's wind shutter (puzzleKit.ts 'shutter', World 4) has this gust lane shut: it is calm, whatever its rhythm says, until
    * the shutter opens again (the kit sets it each frame)
    */
   shut?: boolean;
+  /** a 'moon' zone (3-4, ENG-MOON; moon.ts): the moving beam on its clock, each setting's band and droop; the moonflower steps in its box
+   *  open and close by it. World px, as the lights are (the pipeline moves and mirrors it with the zone) */
+  moon?: import('./moon.ts').MoonDef;
   /** webs: a web bridge strung over a gap (painted as the silk bridge, zoneArt.ts), not a patch on the ground */
   bridge?: boolean;
 }
@@ -77,11 +123,76 @@ export const idleTime = (z: Pick<Zone, 'period' | 'warn' | 'active'>) => z.perio
 
 /** World 3: how long Pokey must stand still for the glowworms near him to wake (s) */
 export const GLOW_STILL = 0.7;
-/** World 3: sleeping glowworms this far ahead of him (and a little behind) wake when he stands still, the far ones a moment later */
-export const GLOW_REACH = { back: 260, ahead: 1050, speed: 900, fade: 0.6 } as const;
+
+/**
+ * A sleeping glowworm in the dark is a faint, small glint (radius px and strength of its hole in the veil): something is up there, but
+ * the layout stays dark until he stands still, so the reveal on waking is the reward. 3-1's first look (TAIL-31-a 02-T-rim-dark): a 42 px
+ * hole at full strength half-showed every shelf before he stopped.
+ */
+export const GLOW_ASLEEP_R = 12;
+export const GLOW_ASLEEP_A = 0.42;
+/** the radius of a glowworm's hole in the dark at wakefulness u (0 asleep .. 1 awake); its whole light `r` once awake */
+export function glowHoleR(r: number, u: number): number {
+  return u > 0.01 ? r * (0.35 + 0.65 * u) : GLOW_ASLEEP_R;
+}
+/** the strength of that hole at wakefulness u */
+export function glowHoleA(u: number): number {
+  return u > 0.01 ? 0.97 : GLOW_ASLEEP_A;
+}
+/**
+ * World 3: sleeping glowworms this far ahead of him (and a little behind) wake when he stands still, the far ones a moment later; and only
+ * this far UP and DOWN from his feet (ENG-DARK, 3-1.md: read by x alone, a stop at a shaft's rim woke a light 3000 px below and the whole
+ * shaft with it; bounded, a stop wakes the landing under the rim, the next one waits for the next stop)
+ */
+export const GLOW_REACH = { back: 260, ahead: 1050, up: 240, down: 420, speed: 900, fade: 0.6 } as const;
+
+/**
+ * does a stop at (`x`, his feet `feet`), facing `facing`, reach this sleeping light? Ahead is the way he faces (a way down runs both ways
+ * storey by storey); the engine's wake, the dark brick's verdict and the bots' wait all read this one test
+ */
+export function glowReaches(l: { x: number; y: number }, x: number, feet: number, facing: number = 1): boolean {
+  const ahead = (l.x - x) * (facing < 0 ? -1 : 1);
+  return ahead >= -GLOW_REACH.back && ahead <= GLOW_REACH.ahead && l.y >= feet - GLOW_REACH.up && l.y <= feet + GLOW_REACH.down;
+}
+
+/**
+ * may nothing stand inside this zone (a flag, an animal: pipeline flagInZone / foeInZone, levelCheck)? Every zone but the glowworms' dark:
+ * that is a grotto's own air, not a hazard (its lights sleep until he stops; ENG-DARK, the lead's ruling A pending): 3-1's flags and 3-2's
+ * prowlers stand in it. The fireflies' dark (Worlds 6 and 8) keeps the rule, unchanged.
+ */
+/** how far over his feet a light's ring is measured to (px): his middle, hanging or standing (rope.ts HANG_PICK) */
+export const LIT_MID = 50;
+/**
+ * Is he inside a LIT light's ring now ('lit = seen', 3-2.md NEW 1; the seam ENG-PROWL left, predators/core.ts upOf)? A dark zone's light
+ * is lit while its clock's window is open (clockLitAt), once it has woken (`woke`: the engine's glowWake; a sleeping glowworm), or always
+ * (a light with neither: a root's fixed glowworm patch, the cave mouth's). Its ring is `r` round it, measured to his middle. A moon zone's
+ * beam (3-4, moon.ts) lights him while its band on the setting played (`setting`) covers his middle (bandCovers: the same test that opens
+ * its flowers). Allocates nothing
+ */
+export function litRing(zones: readonly Zone[] | undefined, x: number, feet: number, t: number, woke: (id: number) => number | undefined, setting: 'normal' | 'easy'): boolean {
+  if (!zones) return false;
+  const y = feet - LIT_MID;
+  for (const z of zones) {
+    if (z.kind === 'moon' && z.moon) {
+      if (bandCovers(z.moon.band[setting], x, y, t)) return true;
+      continue;
+    }
+    if (z.kind !== 'dark' || !z.lights) continue;
+    for (const l of z.lights) {
+      const dx = x - l.x, dy = y - l.y;
+      if (dx * dx + dy * dy > l.r * l.r) continue;
+      const at = l.clock ? clockLitAt(l.clock, t) : l.sleep ? (l.id === undefined ? undefined : woke(l.id)) : -Infinity;
+      if (at !== undefined && t >= at) return true;
+    }
+  }
+  return false;
+}
+
+/** a zone nothing may stand inside (levelCheck, gen2's flag and animal placers): all but the glowworms' dark (`glow`, by its kind) */
+export const keepsClear = (z: Pick<Zone, 'kind' | 'glow'>) => !(z.kind === 'dark' && z.glow);
 
 /** webs, darkness and crumbling ruins never change: they are simply on */
-export const isStatic = (z: Pick<Zone, 'kind'>) => z.kind === 'web' || z.kind === 'dark' || z.kind === 'crumble';
+export const isStatic = (z: Pick<Zone, 'kind'>) => z.kind === 'web' || z.kind === 'dark' || z.kind === 'crumble' || z.kind === 'moon';
 
 export function zoneState(z: Zone, t: number): ZoneState {
   if (z.shut) return { phase: 'idle', u: 0, strength: 0, untilActive: Infinity };
@@ -262,8 +373,13 @@ export interface ZonePiece {
   len: number;
 }
 
-const spore = (shape: ZoneShape, count = 0, period = 6.4, active = 2.2): ZonePiece => ({
-  kind: 'spore', shape, count, dir: 1, period, warn: 1.0, active, force: 0, len: 0,
+/** World 3's spore beat (3-1's numbers: a puff every 6.4 s, a 1 s warning, 2.2 s of cloud): the old generator's recipes and gen2's
+ *  spore zone (gen2/types.ts SectionZone 'spore') read it */
+export const SPORE = { period: 6.4, warn: 1.0, active: 2.2 } as const;
+/** a spore cloud's box over the ground its mushroom stands on (px; the hand build's, protoStage.ts sporeZone) */
+export const SPORE_BOX = { up: 220, down: 40 } as const;
+const spore = (shape: ZoneShape, count = 0, period: number = SPORE.period, active: number = SPORE.active): ZonePiece => ({
+  kind: 'spore', shape, count, dir: 1, period, warn: SPORE.warn, active, force: 0, len: 0,
 });
 /** `idle` is the quiet spell between gusts: later stages shorten it a little, but never below two seconds */
 const gust = (shape: ZoneShape, dir: 1 | -1, force = 120, idle = 2.8, active = 2.2): ZonePiece => ({

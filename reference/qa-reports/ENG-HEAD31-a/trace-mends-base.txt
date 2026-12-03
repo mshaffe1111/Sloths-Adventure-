@@ -1,0 +1,31 @@
+ENG-HEAD31-a job 1: TRACE. Tree: the trial merge of t-kit-w3a a7ebe1e76 onto c8a6ee28d (a fast-forward: t-kit-w3a holds c8a6ee28d; tower.ts identical),
+in a scratch worktree, tower.ts instrumented with ONE line in mendBedEnds (after `mended = next;`) recording each slide/trim taken:
+  ((globalThis as any).__mends ??= []).push({ from: [c.x, c.x + c.w, c.y], to: [x, x + w, c.y], side, kind: ... 'slide' : 'trim' });
+Script: tools/trace.mts (this folder); the judge is w3.test.ts headRoomHits' bar (across > 30, 1 < over < 84, cap-on-shelf exempt), as
+KIT-W3a-an's headroomAll.mts. Run 1: `npx tsx trace.mts 4,14,112,142,151,220,226,181,209` (the 9 seeds, both settings, with every mend):
+seed 4 normal: lower id 73 589-897 @2407 [slide side -1 from 717-897] under upper id 16 597-682 @2390 [no mend] over 17
+seed 14 normal: lower id 74 752-1007 @2630 [slide side 1 from 752-888] under upper id 75 889-1069 @2586 [no mend] over 44
+seed 112 normal: lower id 76 754-1001 @2643 [slide side 1 from 754-891] under upper id 77 899-1079 @2599 [no mend] over 44
+seed 142 normal: lower id 75 758-1003 @2628 [slide side 1 from 758-894] under upper id 76 903-1083 @2584 [no mend] over 44
+seed 151 normal: lower id 77 746-1003 @2612 [slide side 1 from 746-884] under upper id 78 889-1069 @2568 [no mend] over 44
+seed 220 normal: lower id 72 752-1000 @2628 [slide side 1 from 752-889] under upper id 73 893-1073 @2584 [no mend] over 44
+seed 226 normal: lower id 69 573-871 @2469 [slide side -1 from 691-871] under upper id 16 596-681 @2391 [no mend] over 78
+seed 181 easy: lower id 77 790-919 @2551 [no mend] under upper id 72 581-888 @2481 [slide side 1 from 581-761] over 70
+seed 209 easy: lower id 81 782-911 @2553 [slide side -1 from 794-911] under upper id 77 575-879 @2483 [slide side 1 from 575-755] over 70
+(Run 1 also printed each seed's full mend list; the head-room lines above are verbatim.)
+Run 2: the same script over ALL 100 listed seeds both settings (no seed filter): `grep -c "lower id"` = 9 (the same 9 pairs; no other pair).
+
+CLASSIFICATION (one line each; the rule is R-165.670 part 2's bed mend, mendBedEnds (tower.ts), its SLIDE remedy, in every case):
+ 4 N   : the LOWER catch's LEFT end slid 128 px on (717 -> 589) under a section's branch 17 px over it (the slab).
+ 14 N  : the LOWER catch's RIGHT end slid 119 px on (888 -> 1007) under the next storey's piece 44 px over it.
+ 112 N : the same shape as 14 (RIGHT end slid 110 px, 891 -> 1001; 44 px under).
+ 142 N : the same shape as 14 (RIGHT end slid 109 px, 894 -> 1003; 44 px under).
+ 151 N : the same shape as 14 (RIGHT end slid 119 px, 884 -> 1003; 44 px under).
+ 220 N : the same shape as 14 (RIGHT end slid 111 px, 889 -> 1000; 44 px under).
+ 226 N : the LOWER catch's LEFT end slid 118 px on (691 -> 573) under a section's branch 78 px over it (4's shape).
+ 181 E : the UPPER catch's RIGHT end slid 127 px on (761 -> 888) over a piece 70 px under it (the lower piece unmoved).
+ 209 E : the UPPER catch's RIGHT end slid 124 px on (755 -> 879) over a catch 70 px under it, whose own LEFT end then slid 12 px (794 -> 782).
+No pair comes from a run-on (RUN_ON, runOnto: it lays through fair(), which keeps HEAD), a bridge, a bough or mergeSeams.
+WHY THE MEND COULD: mendBedEnds' candidate checks (MEND.trim width, merged pieces inside, no wood AT its height, keep-out boxes, no end over
+a bed, the flow's guarantee) had no head-room term: the lay's own HEAD rule (fair/cramped) is in layCatches, which the mend runs after.
+EXIT 0

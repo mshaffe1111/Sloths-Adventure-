@@ -1,0 +1,24 @@
+== GAP 200 TX -210 TOPUP 150
+noLandAhead false: ahead true climbs 0 fromF 0 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":330} stuck ["nothing 
+noLandAhead true: ahead false climbs 0 fromF 0 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":330} stuck ["nothing 
+== GAP 200 TX -170 TOPUP 150
+noLandAhead false: ahead true climbs 0 fromF 0 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":370} stuck ["nothing 
+noLandAhead true: ahead false climbs 1 fromF 1 fellAgain 1 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":370} stuck ["nothing 
+== GAP 200 TX -100 TOPUP 150
+noLandAhead false: ahead true climbs 0 fromF 0 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":440} stuck ["nothing 
+noLandAhead true: ahead false climbs 1 fromF 1 fellAgain 1 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":440} stuck ["nothing 
+== GAP 200 TX -60 TOPUP 150
+noLandAhead false: ahead true climbs 0 fromF 0 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":480} stuck ["nothing 
+noLandAhead true: ahead false climbs 1 fromF 1 fellAgain 1 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":480} stuck ["nothing 
+== GAP 200 TX -210 TOPUP 260
+noLandAhead false: ahead true climbs 0 fromF 0 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":330} stuck ["nothing 
+noLandAhead true: ahead false climbs 0 fromF 0 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":330} stuck ["nothing 
+== GAP 200 TX -170 TOPUP 260
+noLandAhead false: ahead true climbs 0 fromF 0 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":370} stuck ["nothing 
+noLandAhead true: ahead false climbs 2 fromF 2 fellAgain 1 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":370} stuck ["nothing 
+== GAP 200 TX -100 TOPUP 260
+noLandAhead false: ahead true climbs 0 fromF 0 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":440} stuck ["nothing 
+noLandAhead true: ahead false climbs 3 fromF 3 fellAgain 3 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":440} stuck ["the way 
+== GAP 200 TX -60 TOPUP 260
+noLandAhead false: ahead true climbs 0 fromF 0 fellAgain 0 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":480} stuck ["nothing 
+noLandAhead true: ahead false climbs 2 fromF 2 fellAgain 2 rescues 0 built {"Y":580,"end":500,"F":1060,"Q":860,"trunk":480} stuck ["the way 

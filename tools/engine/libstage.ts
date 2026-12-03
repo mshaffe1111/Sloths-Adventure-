@@ -13,11 +13,15 @@
  * Exit 1 when no seed is clean on both settings (a stage the list search cannot list), 2 on a stage with no row.
  */
 import '../../src/game/headlessDom.ts';
+// (a draft stage, GEN2_DRAFT=<id>, is readied before anything builds the levels: draft.ts)
+import './draft.ts';
 import { fileURLToPath } from 'node:url';
 import { buildGen2Stage, stagePool } from '../../src/game/gen2/pipeline.ts';
 import { listedStage, playFinish } from '../../src/game/gen2/listed.ts';
 import { generateAllLevels } from '../../src/game/worldsData.ts';
 import { listJudge } from './listRules.ts';
+import { unpackPlan, type PackedList } from '../../src/game/gen2/seedList.ts';
+import { createRequire } from 'node:module';
 import type { LevelConfig } from '../../src/game/types.ts';
 import type { WorldKit } from '../../src/game/gen2/types.ts';
 
@@ -40,6 +44,28 @@ export function buildStage(stageId: string, seed: number, difficulty: Setting): 
   const { kit, cfg } = stageSource(stageId);
   const row = listedStage(stageId)!;
   return buildGen2Stage({ config: cfg, kit: kit(), seed, difficulty, also: listJudge(cfg, (st, d) => playFinish(row, st, d), undefined, kit) });
+}
+
+/**
+ * A LISTED stage's proven entries, the rolls Play plays (KIT-W3a-am, the lead's ruling (A)(i), 12-02: for a listed stage the 'every roll'
+ * tests read the list's entries, both settings, as 1-1's do; pins stay by number). Read from the stage's list file on the spot, never
+ * through seedList.ts's memory, so a process that builds the stage BY NUMBER (tools/engine/byNumber.ts keeps its list away) can still
+ * read the list. The first `n` entries, in the list's order: { i, seed, replay }.
+ */
+export function listedEntries(stageId: string, n = Infinity): Array<{ i: number; seed: number; replay: ReturnType<typeof unpackPlan> }> {
+  const L = (createRequire(import.meta.url)(`../../src/game/gen2/proven/seeds-${stageId}.ts`) as { LIST?: PackedList }).LIST;
+  if (!L?.seeds?.length) throw new Error(`libstage: ${stageId} has no proven list (src/game/gen2/proven/seeds-${stageId}.ts)`);
+  return L.seeds.slice(0, Math.min(n, L.seeds.length)).map((seed, i) => ({ i, seed, replay: unpackPlan(L.plans[i], L.dict) }));
+}
+
+/** the list's i-th entry on one setting, built as Play builds it (seedList.ts buildPlayStage: its proven plan replayed), with the list's
+ *  whole judge as `also` (as buildStage), and WITHOUT Play's fall-back to the search: a replay that fails shows its errors here */
+export function buildListed(stageId: string, i: number, difficulty: Setting): Any {
+  const { kit, cfg } = stageSource(stageId);
+  const row = listedStage(stageId)!;
+  const e = listedEntries(stageId, i + 1)[i];
+  if (!e) throw new Error(`libstage: ${stageId}'s list has no entry ${i}`);
+  return buildGen2Stage({ config: cfg, kit: kit(), seed: e.seed, difficulty, replay: e.replay, also: listJudge(cfg, (st, d) => playFinish(row, st, d), undefined, kit) });
 }
 
 export interface StageRoll {

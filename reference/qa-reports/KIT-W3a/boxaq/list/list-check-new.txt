@@ -1,0 +1,7 @@
+# cmd: npx tsx tools/engine/seedlist.ts 3-1 --check on the NEW list, tree 8d46cf1f306eca2c4e219fbbbf8f4df1649f11f4
+# start: Wed Dec  2 18:36:48 EST 2026
+seedlist 3-1: the finish probe (the real engine, from the start, the climb down allowed; R-165.662): 0 of 100 listed seeds refused ('no way to the exit'), 737 s
+seedlist 3-1: REPORTED, 'a closed floor whose only way down is a climb down': 100 of 100 (normal), 100 of 100 (easy)
+seedlist 3-1: PASS (100 seeds, each clean on both settings)
+# end: Wed Dec  2 19:13:43 EST 2026
+EXIT 0

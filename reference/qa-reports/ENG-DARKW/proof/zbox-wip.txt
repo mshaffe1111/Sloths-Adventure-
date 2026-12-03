@@ -1,0 +1,4 @@
+start x 140 feet 628
+dark box x 396-1099 y 607-1565 lights 5 asleep 4
+dark box x 350-1031 y 1266-2204 lights 7 asleep 5
+dark box x 410-1077 y 1905-2846 lights 9 asleep 7

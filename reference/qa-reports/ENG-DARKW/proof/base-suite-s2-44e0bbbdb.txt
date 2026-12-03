@@ -1,0 +1,12 @@
+✔ the spell ends with the cloud: no lingering sleep, and a thin edge of a puff does nothing (0.1575ms)
+✔ drowsiness grows with the cloud and never more than the full spell (0.111407ms)
+✔ a jump made in the thick of a cloud still reaches every platform the generator calls safe (0.067462ms)
+ℹ tests 1383
+ℹ suites 0
+ℹ pass 1383
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2841325.727536
+EXIT 0

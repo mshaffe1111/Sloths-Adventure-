@@ -33,6 +33,7 @@ import {
   aheadMoveOf,
   perchPoseFor,
   placeBubble,
+  cardOnHim,
   popupRects,
   weakSpotRect,
   cornerBubble,
@@ -1237,7 +1238,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         // never on Pokey (the lead, 2026-10-29: a story box sat on him at 6-8's crown): if he has come under it, or the camera has
         // carried him there, it moves to the half of the screen away from him (at most twice a second)
         const pr = pokeyRect(v, 4);
-        if (bx < pr.x1 && bx + run.bw > pr.x0 && by - BUBBLE_TAG_H < pr.y1 && by + run.bh > pr.y0 && now - run.awayAt > 500) {
+        if (cardOnHim(v, bx, by, run.bw, run.bh) && now - run.awayAt > 500) {
           run.awayAt = now;
           const far = awayHalf(v, safeNow(), pr);
           hardNow();

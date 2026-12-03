@@ -1,0 +1,28 @@
+nosocket seed 3 easy: laid 8 of 1
+  lv-arrive                  A                        x 640 
+  w3-rise-climb-over-dark    Tc1<                     x 1129 
+  w3-rise-climb-dark         Tc1<                     x 2737 
+  w1-stump-descent           Pg1>                     x 4200 
+  w1-stump-stones            Pg1>                     x 6714 
+  w1-low-boughs              Pf1<                     x 10134 
+  w3-fall-climb-dark         Xc1&<:&ocelot*1          x 13403 ocelot@13999
+  w3-fall-climb-hollow       Xc1&<:&ocelot*1          x 14871 
+  lv-rest                    R                        x 16319 
+  lv-rest                    R                        x 16645 
+  lv-rest                    R                        x 17055 
+  lv-rest                    R                        x 17396 
+  w3-prowl-pair-dark         Pg1<                     x 17890 
+  w1-dipping-boughs-twist    Wf1&>:&ocelot*1          x 19759 topup@20073
+  lv-rest                    R                        x 23191 
+  lv-rest                    R                        x 23590 
+  lv-rest                    R                        x 23963 
+  w3-fall-climb-dark         Pc1&<:&ocelot*1          x 24324 
+  w3-prowl-climb-dark        Pc1&<:&ocelot*1          x 25714 topup@26288
+  w3-prowl-pair-dark         Cg1&>:&ocelot*2          x 27106 ocelot1@27661 topup@28286
+  lv-rest                    R                        x 28852 
+  lv-rest                    R                        x 29214 
+  lv-rest                    R                        x 29561 
+  lv-rest                    R                        x 29980 
+  w1-canopy-rungs-level      Sf1&<:&ocelot*3          x 30433 topup@31208
+  w1-log-chain               Sf1&<:&ocelot*3          x 33537 topup@36002 topup@35388
+  lv-exit                    E                        x 36410 

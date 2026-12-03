@@ -12,6 +12,8 @@
  * A seed is the stage's layout variant (RealPlay -> setLayoutVariant): on a listed stage its n-th proven seed, on a test-side roll its
  * gen2 seed (tools/engine/runs/page13.py's hook in a worktree).
  */
+// (a draft stage, GEN2_DRAFT=<id>, is readied before realPlay.ts builds the levels at load: tools/engine/draft.ts)
+import { draftCheck } from '../engine/draft.ts';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { firstTimer, FT_ADULT, FT_CHILD, FT_CHILD_EASY, FT_EXPERT, FT_KID, FT_MIDDLE, FT_MIDDLE_EASY, W1_CAP, type FirstTimer, type FTRun } from './firsttimer.ts';
@@ -40,6 +42,8 @@ export const CAST_BOTS: Record<string, Partial<Record<Setting, FirstTimer>>> = {
 export interface CastRun {
   bot: string; setting: Setting; stage: string; seed: number; end: FTRun['end']; pass: boolean; time: number; goal: FTRun['goal'];
   rescues: number; turnBacks: number; hits: number; lives: number; hitBy: Record<string, number>; cast: FTRun['cast'] | null; stuck: Array<{ x: number; what: string }>;
+  /** the dark: rims gone over, and the ones not lit 1 s ahead (FTRun.dark; absent on a stage with no lit dark) */
+  dark?: FTRun['dark'];
   error?: string;
 }
 
@@ -59,6 +63,7 @@ export function castRun(bot: string, setting: Setting, stage: string, seed: numb
     bot, setting, stage, seed, end: r.end, pass: r.end === 'shrine' && goalFull && r.rescues === 0, time: r.time, goal: r.goal, rescues: r.rescues, turnBacks: r.turnBacks ?? 0,
     hits: r.harms.filter((h) => h.kind === 'hit').length, lives: r.harms.filter((h) => h.kind === 'life').length, hitBy, cast: r.cast ?? null,
     stuck: r.stuck.map((s) => ({ x: Math.round((s as { x: number }).x), what: String((s as { what?: string }).what ?? '') })),
+    ...(r.dark ? { dark: r.dark } : {}),
   };
 }
 
@@ -68,6 +73,7 @@ const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? p
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
   const stage = arg('--stage');
   if (!stage) throw new Error('--stage <id>');
+  draftCheck(levelConfig(stage));
   const bots = (arg('--bots') ?? 'kid,adult,child,middle,expert').split(',');
   const seeds = range(arg('--seeds') ?? '1-20');
   const want = arg('--setting') ?? 'both';

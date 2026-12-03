@@ -1,0 +1,17 @@
+DSEC normal 1: D=w3-root-down node descent/ leg r7740 | W=w3-31-puff-shelves rim r9047 | 
+DSEC easy 1: D=w3-root-down node descent/ leg r8193 | W=w3-31-puff-shelves rim r9548 | 
+DSEC normal 2: D=w3-two-roots node descent/ leg r8914 | W=w3-31-puff-shelves rim r10751 | 
+DSEC easy 2: D=w3-two-roots node descent/ leg r9115 | W=w3-31-puff-shelves rim r11048 | 
+DSEC normal 3: D=w3-two-roots node descent/ leg r7578 | W=w3-31-puff-shelves rim r9395 | 
+DSEC easy 3: D=w3-two-roots node descent/ leg r8980 | W=w3-31-puff-shelves rim r10893 | 
+DSEC normal 4: D=w3-two-roots node descent/ leg r8835 | W=w3-31-puff-shelves rim r10680 | 
+DSEC easy 4: D=w3-two-roots node descent/ leg r9081 | W=w3-31-puff-shelves rim r11022 | 
+DSEC normal 5: D=w3-two-roots node descent/ leg r8809 | W=w3-31-puff-shelves rim r10647 | 
+DSEC easy 5: D=w3-two-roots node descent/ leg r8998 | W=w3-31-puff-shelves rim r10932 | 
+DSEC normal 6: D=w3-root-down node descent/ leg r7879 | W=w3-31-puff-shelves rim r9198 | 
+DSEC easy 6: D=w3-root-down node descent/ leg r8332 | W=w3-31-puff-shelves rim r9699 | 
+DSEC normal 7: D=w3-two-roots node descent/ leg r8845 | W=w3-31-puff-shelves rim r10698 | 
+DSEC easy 7: D=w3-two-roots node descent/ leg r9098 | W=w3-31-puff-shelves rim r11047 | 
+DSEC normal 8: D=w3-root-down node descent/ leg r7884 | W=w3-31-puff-shelves rim r9221 | 
+DSEC easy 8: D=w3-root-down node descent/ leg r8337 | W=w3-31-puff-shelves rim r9722 | 
+DSEC COUNTS: bricks at D: w3-root-down 6, w3-two-roots 10

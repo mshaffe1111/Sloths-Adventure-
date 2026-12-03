@@ -1,0 +1,28 @@
+# cmd: npx tsx tools/engine/seedlist.ts 3-1 --check (list dd6455a52, version d9430556) on tree 087869e6f030c7cb88e02d0524da7ee3d9f63da7 (merge 1dd114e4e)
+# start: Wed Dec  2 18:04:39 EST 2026
+/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5300
+      if (e instanceof TowerRefusal) throw new Error(`gen2 ${req.config.id} (easy): Normal's plan refused on Easy: ${e.message}`);
+                                           ^
+
+Error: gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: catch end over a hurt bed: the catch 581-761 @2481: its right end's fall line at x 785 off y 2481 lands in the hurt bed at x 789..889 @2828 (or within 22 px of it): no slide or trim lands it on a bank (the slide to x 581-888 lies 70 px from the wood at x 790-919 @2551 (his body needs 84); the trim to x 581-742 leaves tower: a blind drop off the piece at x 772-856, y 2323: 343 px to its landing (in view: within 300))
+    at buildRolledOn (/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5300:44)
+    at <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5259:44)
+    at withSetting (/home/user/Sloths-Adventure-/src/game/settingDials.ts:45:12)
+    at buildRolled (/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5259:10)
+    at buildGen2StageOn (/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5208:14)
+    at <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5201:44)
+    at withSetting (/home/user/Sloths-Adventure-/src/game/settingDials.ts:45:12)
+    at buildGen2Stage (/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5201:10)
+    at <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/seedList.ts:284:19)
+    at Array.forEach (<anonymous>)
+
+Node.js v22.23.5
+# end: Wed Dec  2 18:22:57 EST 2026
+EXIT 1
+# READING (KIT-W3a-aq, D167: read to its line): EXIT 1 by a THROW, not a named-breach line: the check stops at the FIRST listed entry
+# whose stored roll the merged engine refuses: Easy seed 181 (list index 61), 'Normal's plan refused on Easy: ... catch end over a hurt
+# bed ... (the slide to x 581-888 lies 70 px from the wood at x 790-919 @2551 (his body needs 84)' = R-165.677's head-room refusal BY NAME.
+# Every listed entry of the three expected, built alone (listedThrows-181-209-226.txt): Normal 226, Easy 181, Easy 209 THROW by name
+# (TowerRefusal); their other settings build. The 9 moved seeds by the search's own roll (whichThrows-moved.txt): 1 throw (226 Easy,
+# a blind walk-off; the search rolls again). The rest of the 100 after index 61 were NOT checked by this run (the throw hides them);
+# the rebuild replaces this list.

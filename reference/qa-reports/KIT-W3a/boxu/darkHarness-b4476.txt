@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: the dark's toy row rolls what 3-1's draft rolls on the landing base (rolls 1-6, both settings): the moved tests' pins hold
+not ok 1 - the dark's toy row rolls what 3-1's draft rolls on the landing base (rolls 1-6, both settings): the moved tests' pins hold
+  ---
+  duration_ms: 948864.444415
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/darkHarness.test.ts:24:1'
+  failureType: 'testCodeFailure'
+  error: `gen2 3-1 (normal): no seed of 24 from 1 builds cleanly (the first: pool short at slot 17 (n13 signature: asks 'g' (ground): no g section left (6 in the pool, 6 laid already)); pool short at slot 18 (n13 signature: asks 'g' (ground): no g section left (6 in the pool, 6 laid already)); pool short at slot 19 (n13 signature: asks 'g' (ground): no g section left (6 in the pool, 6 laid already)); pool short at slot 20 (n13 signature: asks 'g' (ground): no g section left (6 in the pool, 6 laid already)); pool short at slot 21 (n13 signature: asks 'g' (ground): no g section left (6 in the pool, 6 laid already)); flags: none before the hard node n11, 12417 px along the way (within 2400 px); ask: node n2 "Tg1<": hazard #soft: laid hurt; ask: node n13 "Sg1_<": content 'g' (ground): 5 of 9 sections are untyped, bounce)`
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    provenGen2Stage (/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:4957:9)
+    buildPlayStage (/home/user/Sloths-Adventure-/src/game/gen2/seedList.ts:241:10)
+    generateStageOn (/home/user/Sloths-Adventure-/src/game/stageGenerator.ts:2943:28)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/stageGenerator.ts:2884:40)
+    withSetting (/home/user/Sloths-Adventure-/src/game/settingDials.ts:45:12)
+    generateStage (/home/user/Sloths-Adventure-/src/game/stageGenerator.ts:2884:10)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/darkHarness.test.ts:17:16)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/darkHarness.test.ts:31:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 952053.000525
+exit 1

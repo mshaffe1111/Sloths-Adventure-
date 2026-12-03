@@ -1,0 +1,2 @@
+lockdiff: builds base 3264 fix 3264; stages 102; unchanged 102/102
+md5 both: 5ded36cf0ab1b28f3caf045d7bc91bc4 (byte-identical JSON, lockall --layouts 16 --out on 4c7712a9 and on 032c75c2)

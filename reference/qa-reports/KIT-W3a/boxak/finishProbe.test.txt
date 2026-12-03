@@ -1,0 +1,56 @@
+TAP version 13
+# Subtest: the probe judges a down tower only
+ok 1 - the probe judges a down tower only
+  ---
+  duration_ms: 5961.083668
+  type: 'test'
+  ...
+# Subtest: RED: 3-1 seed 3 (normal) has no way to the exit, even with the climb down: refused by name
+ok 2 - RED: 3-1 seed 3 (normal) has no way to the exit, even with the climb down: refused by name
+  ---
+  duration_ms: 8580.1502
+  type: 'test'
+  ...
+# Subtest: RED (the introduce): today's seed 7 on 3-1's kit before beat 2's stone floor: the first closed floor is the thorn storey, refused by name
+ok 3 - RED (the introduce): today's seed 7 on 3-1's kit before beat 2's stone floor: the first closed floor is the thorn storey, refused by name
+  ---
+  duration_ms: 9209.454316
+  type: 'test'
+  ...
+# Subtest: RED (the introduce, the view): seed 7 on the real kit with his landing on that storey moved 400 px from the trunk: its top is off the upright view
+ok 4 - RED (the introduce, the view): seed 7 on the real kit with his landing on that storey moved 400 px from the trunk: its top is off the upright view
+  ---
+  duration_ms: 12278.851056
+  type: 'test'
+  ...
+# Subtest: in ONE process each setting is the setting played (Normal, Easy, Normal)
+ok 5 - in ONE process each setting is the setting played (Normal, Easy, Normal)
+  ---
+  duration_ms: 11887.763701
+  type: 'test'
+  ...
+# Subtest: GREEN: 3-1 seed 7 (normal) finishes with the climb down, is not refused, and its first closed floor (beat 2's stone floor) is reported
+ok 6 - GREEN: 3-1 seed 7 (normal) finishes with the climb down, is not refused, and its first closed floor (beat 2's stone floor) is reported
+  ---
+  duration_ms: 10120.922833
+  type: 'test'
+  ...
+# Subtest: GREEN: 3-1 seed 7 (easy) finishes with the climb down, is not refused, and its first closed floor (beat 2's stone floor) is reported
+ok 7 - GREEN: 3-1 seed 7 (easy) finishes with the climb down, is not refused, and its first closed floor (beat 2's stone floor) is reported
+  ---
+  duration_ms: 9758.39284
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 68813.502402
+
+real	1m9.131s
+user	1m12.900s
+sys	0m0.816s

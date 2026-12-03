@@ -1,0 +1,18 @@
+import '../headlessDom.ts';
+import { readied, readyDraft } from '../../../tools/engine/draft.ts';
+import { test } from 'node:test';
+const DRAFT = '3-1';
+// (darkBots 21: roll 1 FT_ADULT cap 60; 29: roll 6 FT_ADULT normal cap 200; 31: roll 29 CAST_BOTS.adult.normal cap 200) + a second roll each
+const RUNS: Array<[string, number, string, number]> = [['21', 1, 'ft', 60], ['21b', 2, 'ft', 60], ['29', 6, 'ftn', 200], ['29b', 7, 'ftn', 200], ['31', 29, 'cast', 200], ['31b', 30, 'cast', 200]];
+test('ZZB', async () => {
+  if (readied !== DRAFT) readyDraft(DRAFT);
+  const { firstTimer, FT_ADULT } = await import('../../../tools/inspect/firsttimer.ts');
+  const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
+  const only = process.env.ONLY?.split(',');
+  for (const [k, seed, kind, cap] of RUNS) {
+    if (only && !only.includes(k)) continue;
+    const bot = kind === 'ft' ? FT_ADULT : kind === 'ftn' ? { ...FT_ADULT, setting: 'normal' as const } : CAST_BOTS.adult.normal!;
+    const r: any = await firstTimer(DRAFT, seed, bot as never, { cap });
+    console.log(`ZZB ${k} roll ${seed} ${kind} cap ${cap}: end ${r.end} at ${r.time}; crossed ${r.dark?.crossed} loop ${r.dark?.loop} unlit ${JSON.stringify(r.dark?.unlit ?? null)}`);
+  }
+});

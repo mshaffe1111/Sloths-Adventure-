@@ -1,0 +1,74 @@
+TAP version 13
+# Subtest: the brick on a real World 3 row, EVERY roll (1-40, both settings): 3-1's drops lie in the dark; every light inside the dark sleeps, EXCEPT the landings you reach from outside it: the cave mouth is lit; and the verdicts hold: darkGaps, darkFlags, darkLandings
+not ok 1 - the brick on a real World 3 row, EVERY roll (1-40, both settings): 3-1's drops lie in the dark; every light inside the dark sleeps, EXCEPT the landings you reach from outside it: the cave mouth is lit; and the verdicts hold: darkGaps, darkFlags, darkLandings
+  ---
+  duration_ms: 4456.46558
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/8d1c3e2c-4ebd-5461-892d-33304697597f/scratchpad/wt-merge/src/game/gen2/dark.test.ts:42:1'
+  failureType: 'testCodeFailure'
+  error: 'seed 1 normal: the drops lie in the dark (2 stretches)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/8d1c3e2c-4ebd-5461-892d-33304697597f/scratchpad/wt-merge/src/game/gen2/dark.test.ts:49:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: the cave mouth is lit (ruling (ii)): adult Easy roll 30 drops in from OUTSIDE the dark (x 175) onto a piece whose rim light is laid awake: darkLandings GREEN; that entry landing asleep: RED, the drop named
+not ok 2 - the cave mouth is lit (ruling (ii)): adult Easy roll 30 drops in from OUTSIDE the dark (x 175) onto a piece whose rim light is laid awake: darkLandings GREEN; that entry landing asleep: RED, the drop named
+  ---
+  duration_ms: 5421.845442
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/8d1c3e2c-4ebd-5461-892d-33304697597f/scratchpad/wt-merge/src/game/gen2/dark.test.ts:257:1'
+  failureType: 'testCodeFailure'
+  error: 'dark: a step off lands him 90 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 861, y 1162 (right end of 528-861) onto the rim at x 795, y 1449 (left end of 795-975); dark: a step off lands him 142 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 961, y 1162 (left end of 961-1219) onto the rim at x 795, y 1449 (left end of 795-975); dark: a running step off lands him 26 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 961, y 1162 (left end of 961-1219) onto the rim at x 795, y 1449 (left end of 795-975)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/8d1c3e2c-4ebd-5461-892d-33304697597f/scratchpad/wt-merge/src/game/gen2/dark.test.ts:266:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+  ...
+# Subtest: a wall rim's light hangs no deeper than a stop on the rim reaches (GLOW_REACH.down): a SHAPE toy, a deep drop on a real rim (deepDrop): its light hangs within the reach and a stop wakes it (darkGaps GREEN); its light hung over the landing as before, past the reach: RED
+not ok 3 - a wall rim's light hangs no deeper than a stop on the rim reaches (GLOW_REACH.down): a SHAPE toy, a deep drop on a real rim (deepDrop): its light hangs within the reach and a stop wakes it (darkGaps GREEN); its light hung over the landing as before, past the reach: RED
+  ---
+  duration_ms: 2263.602367
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/8d1c3e2c-4ebd-5461-892d-33304697597f/scratchpad/wt-merge/src/game/gen2/dark.test.ts:357:1'
+  failureType: 'testCodeFailure'
+  error: 'its light 470 px under the rim'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/8d1c3e2c-4ebd-5461-892d-33304697597f/scratchpad/wt-merge/src/game/gen2/dark.test.ts:365:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    node:internal/test_runner/test:981:31
+    node:internal/process/task_queues:149:7
+    AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+    AsyncResource.runMicrotask (node:internal/process/task_queues:146:8)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 0
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13046.546722
+EXIT 1

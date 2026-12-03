@@ -1,0 +1,29 @@
+3-1 normal 1: 191 pieces he stands on, 159 with soil or shade over their room or lip
+    #3 branch x 846-1099 y 927: 36 pts, e.g. x 870 40 over y 927; x 870 90 over y 927; x 870 140 over y 927
+    #70 branch x 987-1167 y 753: 4 pts, e.g. x 1011 40 over y 753; LIP x 1011 20 over y 753; LIP x 1011 0 over y 753
+    #4 branch x 607-830 y 1121: 48 pts, e.g. x 631 40 over y 1121; x 631 90 over y 1121; x 631 140 over y 1121
+    #5 branch x 396-598 y 1305: 42 pts, e.g. x 420 40 over y 1305; x 420 90 over y 1305; x 420 140 over y 1305
+    #6 branch x 350-577 y 1586: 47 pts, e.g. x 374 40 over y 1586; x 374 90 over y 1586; x 374 140 over y 1586
+    #71 branch x 830-1213 y 1121: 38 pts, e.g. x 854 40 over y 1121; x 854 90 over y 1121; x 854 140 over y 1121
+3-1 easy 1: 199 pieces he stands on, 171 with soil or shade over their room or lip
+    #3 branch x 846-1099 y 927: 36 pts, e.g. x 870 40 over y 927; x 870 90 over y 927; x 870 140 over y 927
+    #71 branch x 987-1167 y 753: 4 pts, e.g. x 1011 40 over y 753; LIP x 1011 20 over y 753; LIP x 1011 0 over y 753
+    #4 branch x 559-830 y 1121: 60 pts, e.g. x 583 40 over y 1121; x 583 90 over y 1121; x 583 140 over y 1121
+    #5 branch x 300-550 y 1305: 54 pts, e.g. x 324 40 over y 1305; x 324 90 over y 1305; x 324 140 over y 1305
+    #6 branch x 254-481 y 1586: 48 pts, e.g. x 278 40 over y 1586; x 278 90 over y 1586; x 278 140 over y 1586
+    #72 branch x 830-1213 y 1121: 38 pts, e.g. x 854 40 over y 1121; x 854 90 over y 1121; x 854 140 over y 1121
+3-1 normal 2: 186 pieces he stands on, 167 with soil or shade over their room or lip
+    #3 branch x 867-1106 y 927: 33 pts, e.g. x 891 40 over y 927; x 891 90 over y 927; x 891 140 over y 927
+    #4 branch x 621-857 y 1041: 48 pts, e.g. x 645 40 over y 1041; x 645 90 over y 1041; x 645 140 over y 1041
+    #71 branch x 994-1174 y 753: 4 pts, e.g. x 1018 40 over y 753; LIP x 1018 20 over y 753; LIP x 1018 0 over y 753
+    #72 branch x 857-1220 y 1041: 30 pts, e.g. x 881 40 over y 1041; x 881 140 over y 1041; x 905 40 over y 1041
+    #5 branch x 377-607 y 1185: 48 pts, e.g. x 401 40 over y 1185; x 401 90 over y 1185; x 401 140 over y 1185
+    #6 branch x 331-572 y 1466: 53 pts, e.g. x 355 40 over y 1466; x 355 90 over y 1466; x 355 140 over y 1466
+3-1 easy 2: 187 pieces he stands on, 165 with soil or shade over their room or lip
+    #3 branch x 867-1106 y 927: 33 pts, e.g. x 891 40 over y 927; x 891 90 over y 927; x 891 140 over y 927
+    #4 branch x 573-857 y 1041: 60 pts, e.g. x 597 40 over y 1041; x 597 90 over y 1041; x 597 140 over y 1041
+    #73 branch x 994-1174 y 753: 4 pts, e.g. x 1018 40 over y 753; LIP x 1018 20 over y 753; LIP x 1018 0 over y 753
+    #74 branch x 857-1220 y 1041: 30 pts, e.g. x 881 40 over y 1041; x 881 140 over y 1041; x 905 40 over y 1041
+    #5 branch x 281-559 y 1185: 60 pts, e.g. x 305 40 over y 1185; x 305 90 over y 1185; x 305 140 over y 1185
+    #6 branch x 235-476 y 1466: 54 pts, e.g. x 259 40 over y 1466; x 259 90 over y 1466; x 259 140 over y 1466
+DRAWSPY COUNTS: 662 of 763 pieces covered (room 40/90/140 over, or the lip from higher up); 1032 sample points left out as inside another piece's own body

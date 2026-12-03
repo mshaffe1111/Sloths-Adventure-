@@ -1,0 +1,5 @@
+not ok 7 - at a way-down trunk's top the lesson is the climb DOWN, never the grab: its thing, a trunk to flick up into, is not there (R-165.664)
+# tests 15
+# pass 14
+# fail 1
+EXIT 1

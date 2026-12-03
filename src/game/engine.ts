@@ -1,3 +1,5 @@
+import { flowerOpen, moonFlowers, type Flower } from './moon.ts';
+import { drawChimes } from './chimeArt.ts';
 import { applySetting } from './settingDials.ts';
 import { buzz } from './haptics.ts';
 import { nativeApp } from './appShell.ts';
@@ -10,7 +12,7 @@ import { lastSheet } from './atlasLoader.ts';
 import { FlipFlopWatch, frameSpread, JitterWatch } from './glitchWatch.ts';
 import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
-import { FERN_HMM, ZONE_LINE } from './dotTips.ts';
+import { FERN_HMM, zoneLine, zoneLineNear, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
 import { drawPostItem } from './postDraw.ts';
 import { stretchAt } from './chase.ts';
@@ -66,9 +68,9 @@ import { controlStyle } from './controlPrefs.ts';
 import { cardSafe, DONE_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, type LessonId } from './lessons.ts';
 import { rockAt } from './rockfall.ts';
 import { gameSpeed, startingLives } from './assist.ts';
-import { ASSIST, DOWN_SECS, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, airCarry, airTakeOff, blockBeside, lipHasRoom, secondJumpV, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState } from './physics.ts';
+import { ASSIST, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, airCarry, airTakeOff, blockBeside, lipHasRoom, secondJumpV, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState, STAND_SIDE, SIM_DTS, DOWN_SECS } from './physics.ts';
 import { jumpHelp } from './jumpHelp.ts';
-import { HAND_REACH, HANG_DROP, HANG_PICK, ROPE_FROM, ROPE_GRAB, ROPE_SLIDE, ROPE_SPEED, ropeYAt } from './rope.ts';
+import { HAND_REACH, HANG_DROP, HANG_PICK, ROPE_FROM, ROPE_GRAB, ROPE_SLIDE, ropeSpeed, ropeYAt } from './rope.ts';
 import { drawRopes, ropeDip, type RopeLoad } from './ropeArt.ts';
 import { learnedSkills, type SkillId } from './skills.ts';
 import { newGlide, glideStep, glideBrake, glideLift, drawGlideLeaf } from './glide.ts';
@@ -111,6 +113,8 @@ import { stageClock, type StageClock } from './clock.ts';
 import { moveRide } from './ridePlay.ts';
 /** how far inside a bank's end the water drawn over him stays (its painted face leans up to about this far) */
 const ZONE_INSET = 14;
+/** a glowworm laid awake (the cave mouth's) is drawn as one awake this long (s): past its first wave, hanging lit */
+const GLOW_AWAKE_AGE = 60;
 import { drawLadder, drawLily, drawLogComing, drawRiverFoam, drawRiverLog, drawRiverTailEnd, TAIL_END, drawReedClump, drawRiverWater, drawSafeRiverOver, safeLogLine, riverWaterOutline, drawW2Cage, drawW2Decor, drawW2Lift, riverArtReady, RIVER_UNDER_BANK, w2Sheet, deepFillFoot, riverPaintFoot } from './riverArt.ts';
 import type { RiverZone } from './river.ts';
 import { rideHidden, ridersOf, stepRiders, type Riders } from './ridePickups.ts';
@@ -120,7 +124,9 @@ import { driftCycle, driftProgress, driftX, floodLevel, lianasOver, logClock, lo
 import { GLOW_SHOWN, letGoLands, letGoTable, type LetGoTable } from './letGoCue.ts';
 import { heard, NOISE } from './noise.ts';
 import { mayRegrow, regrowDelay } from './regrow.ts';
-import { zoneEffect, windPush, zoneDrag, columnHit, inZone, ventLift, drowsyLevel, drowsySpeed, drowsyJump, GLOW_STILL, GLOW_REACH } from './zones.ts';
+import { skyWake, skyZoom, skyPull, skyBloom, skyHoles, skyLook, skyShade, skyFootings, skyLetGo, type SkyState } from './glowSky.ts';
+import { drawGlowSky } from './glowSkyArt.ts';
+import { zoneEffect, windPush, zoneDrag, columnHit, inZone, ventLift, drowsyLevel, drowsySpeed, drowsyJump, glowHoleR, glowHoleA, GLOW_STILL, GLOW_REACH, glowReaches, clockGlow, litRing } from './zones.ts';
 import { drawGlowworm, drawThornVine, drawW3Decor, drawW3Fern, drawW3Piece, GLOWWORM_H, w3FernHeight } from './w3Art.ts';
 import { inReach, VINE, vinePeriod, vinePhase, vineSees } from './thornVine.ts';
 import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
@@ -157,7 +163,7 @@ import { FALLS } from './waterfalls.ts';
 import { drawNest } from './w4Nests.ts';
 import { drawCheckpointArt } from './stageArt.ts';
 import { drawW4Bush } from './w4Art.ts';
-import { camAnchor, hurtFocus, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, type Box } from './cameraFollow.ts';
+import { camAnchor, hurtFocus, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
 import { ArrivalWarm, warmStageSheets } from './sheetWarm.ts';
 import { drawZoneBases, drawZoneEffects, drawDrowsyVeil, drawCrumbleTiles, drawDarkness } from './zoneArt.ts';
 import {
@@ -231,8 +237,9 @@ import { drawLianaMoss, drawMossCover, drawPerchedEagle, drawSnag, mossHeight } 
 import { drawEagleRoost } from './w19Art.ts';
 import { shakeOffset } from './screenShake.ts';
 import { POWER_UP_SECS } from './powerUps.ts';
-import { climbReach, climbSpeedOf, rustleGap } from './vinePair.ts';
+import { climbReach, climbSpeedOf, rustleGap, wayDownTrunk } from './vinePair.ts';
 import { FeelRoom } from './feelPair.ts';
+import { drawTrunkTop, throughFloor, trunkTopBox } from './w3CapsArt.ts';
 import { clusterAbove, floorUnder, handsSpan, handsSpeed, handsX, keepHands, pushClusters, stepHands, type Hands, type VineCluster } from './vineField.ts';
 import { drawClusters } from './vineFieldArt.ts';
 import { FieldPlay, type FieldHost } from './fieldPlay.ts';
@@ -340,6 +347,12 @@ export interface GameEngineCallbacks {
 
 /** a footstep sound on every this-many footfalls of his run frames (2026-10-30; until then one every 52 px, unsynced) */
 export const STEP_EVERY = 2;
+
+/** how far under a hurt line (a gen2 heart-fall zone's `y`, the top of the bed it lies on) his feet may be and still be AT it: one sim step's
+ *  fall at full speed (the longest step, SIM_DTS[0]), so a fall onto the bed is caught the step he reaches it, while a storey further down,
+ *  under a mid-tower bed inside its x, is just ground (R-165.604 (a), box 5: with no depth the line was a half-column, and a storey
+ *  669 px under 3-1's toy bed cost a heart every frame) */
+export const HURT_LINE_DEPTH = Math.ceil(PHYS.maxFall * SIM_DTS[0]);
 /** the call a cast animal gives at its tell (the tree snake has no call of its own: it hisses like the boa, as it always has) */
 const castCall = (type: Enemy['type']): Parameters<typeof sound.playPredator>[0] => (type === 'snake' ? 'boa' : type) as Parameters<typeof sound.playPredator>[0];
 
@@ -588,7 +601,9 @@ export class GameEngine {
   /** the stage's exit (its door), as the last update found it: its plate is drawn with the words in play (drawPopups) */
   private exitItemRef: Collectible | undefined;
   /** stage tips said that go once he is past their spot (StageHint.passX), with the words they were said in */
-  private passTips: Array<{ x: number; text: string }> = [];
+  /** a said move tip's moment: once he stands on the ground past `x`, or (a tower's rolled tip, R-165.664) past its section's height
+   *  `band` the way the stage travels, the line goes, up or waiting */
+  private passTips: Array<{ x: number; text: string; band?: readonly [number, number] }> = [];
 
   private isRunning: boolean = false;
   /** the first time a snapper hides, Dot's line says what to do about it */
@@ -672,6 +687,18 @@ export class GameEngine {
   /** World 3's glowworms (zones.ts): how long he has stood still in the dark, and when each sleeping light woke (game time, by id) */
   private glowStill = 0;
   private glowWake = new Map<number, number>();
+  /** the stage's moonflower steps on this setting, with their open windows (moon.ts; 3-4): solid only while open (stepMoon) */
+  private moonSteps: Flower<Platform>[] = [];
+  /** when a sleeping glowworm woke, by id (zones.ts litRing reads it; made once, nothing per frame) */
+  private readonly wokeAt = (id: number): number | undefined => this.glowWake.get(id);
+  /** the glowworm SKY (glowSky.ts, 3-1.md beat 9): each sky's stop clock and the moment it woke, by its dark; and the camera's pull for it */
+  private skyWoke = new Map<import('./zones.ts').Zone, SkyState>();
+  private skyZ = 1;
+  /** sideways, the sky's look up at its roof (glowSky.ts skyLook): how far along (0..1) and at which sky */
+  private skyLookPull = 0;
+  private skyLookAt: import('./glowSky.ts').GlowSky | null = null;
+  /** the woken sky's footing lights, reused every frame (glowSky.ts skyFootings) */
+  private skyKeep: Array<{ x: number; y: number; r: number; a: number }> = [];
   /** World 3's thorn vines: a lash under way (by vine index: when it saw him, which way, whether it has landed), and the cycle it was in */
   private vineLash = new Map<number, { at: number; dir: number; landed: boolean; cycle: number }>();
   /** and the noise (its game time) each vine last struck at (3-5's pebble lure: once per noise) */
@@ -981,6 +1008,12 @@ export class GameEngine {
   private dbgStrike: Rect | null = null;
 
   private exitTotemReached: boolean = false;
+  /** the trunks whose top is a floor (vinePair.ts wayDownTrunk): each keeps a light at its top in the dark (R-165.662) */
+  private wayDownTops?: Vine[];
+  /** the stage's trunks whose top is a floor (vinePair.ts wayDownTrunk), found once a stage: the dark's light, a down tower's trunk tops */
+  private wayDownTrunks(): Vine[] {
+    return (this.wayDownTops ??= this.vines.filter((q) => wayDownTrunk(q, this.platforms)));
+  }
   /** which way this stage travels (stageModes.ts, from config.travel): the exit wall, which flag is further on, the progress bar */
   private mode: TravelMode = MODES.right;
   /** the mode's inputs, set once a stage (travelStart): the side walls, the start, the exit (for the bar: the level's end when there is no shrine), the best place so far */
@@ -1138,6 +1171,12 @@ export class GameEngine {
     this.bushRustle.clear();
     this.glowStill = 0;
     this.glowWake.clear();
+    this.skyWoke.clear();
+    this.skyZ = 1;
+    this.skyLookPull = 0;
+    this.skyLookAt = null;
+    this.moonSteps = moonFlowers(this.currentStage, this.easy ? 'easy' : 'normal');
+    this.stepMoon();
     this.cueRivers = null;
     this.cueTables.clear();
     this.cueTab = null;
@@ -1383,7 +1422,7 @@ export class GameEngine {
     // (a puzzle room pulls back from that, past the level's height if it must: upright a room never fit across a view the level's height
     // tall; the extra is the sky over the level, updateCamera. Its floor is roomFloor, puzzleCamera.ts)
     this.roomUsual = Math.max(base * dolly * this.bossZoom, bossFight ? 0.4 : h / levelH);
-    this.zoom = bossFight ? Math.max(base * dolly * this.bossZoom * this.roomZoom, 0.4) : this.roomUsual * this.roomZoom * this.revealZoom * this.swimZoom / this.swingWide;
+    this.zoom = bossFight ? Math.max(base * dolly * this.bossZoom * this.roomZoom, 0.4) : this.roomUsual * this.roomZoom * this.revealZoom * this.skyZ * this.swimZoom / this.swingWide;
     this.camera.viewportWidth = w / this.zoom;
     this.camera.viewportHeight = h / this.zoom;
   }
@@ -2058,16 +2097,20 @@ export class GameEngine {
       }
       // the first time a zone of each kind is close, say what it is (once a session)
       for (const z of zones) {
-        if (this.zoneHinted[z.kind] || p.x < z.x0 - 420 || p.x > z.x1) continue;
+        if (this.zoneHinted[z.kind] || !zoneLineNear(z, p.x, bodyY)) continue;
+        // (one line for one lesson: while the stage's own teach of this zone's thing is still to come, its fallback waits and is tried
+        // again next frame; once the teach has played, zoneLine says nothing. dotTips zoneLineWaits)
+        if (zoneLineWaits(z, this.proto?.hints ?? [], p.x)) continue;
         this.zoneHinted[z.kind] = true;
         // (said in Dot's bubble, or Pokey's thought when she is away, once a stage: no words floating in the world, the Dot rework
         // 2026-10-29. Tips says each the first time on a save, dotTips.ts)
-        const kind = z.kind === 'dark' && z.lights?.some((l) => l.sleep) ? 'darkStill' : z.kind;
+        // (a zone line is the fallback for a lesson the stage did not teach itself: never after the stage's own teach of it, dotTips zoneLine)
         const zid = this.currentStage.config.id;
+        const zl = zoneLine(z, this.proto?.hints ?? [], (t) => tipHeard(zid, `tip:${t}`));
         // (8-4's whole stage is its dark, taught by its own jar lines: w8Lantern.ts LANTERN_LINES)
-        if (ZONE_LINE[kind] && !this.lanternRun && !tipHeard(zid, `zone:${kind}`)) {
-          markTipHeard(zid, `zone:${kind}`);
-          this.guide(ZONE_LINE[kind], 3.6);
+        if (zl && !this.lanternRun && !tipHeard(zid, `zone:${zl.kind}`)) {
+          markTipHeard(zid, `zone:${zl.kind}`);
+          this.guide(zl.text, 3.6);
         }
       }
     } else {
@@ -2081,12 +2124,14 @@ export class GameEngine {
       let want = 0;
       for (const z of zones ?? []) {
         if (z.kind !== 'dark') continue;
-        const out = Math.max(z.x0 - p.x, p.x - z.x1, 0);
+        // (by its box, up and down too: a dark stretch in a shaft darkens its own storeys, not every storey over and under it; ENG-DARK)
+        const out = Math.max(z.x0 - p.x, p.x - z.x1, z.top - p.y, p.y - z.bottom, 0);
         want = Math.max(want, Math.max(0, 1 - out / 220));
       }
       if (this.lanternRun) want = this.lanternRun.night();
       this.darkShow += (want - this.darkShow) * Math.min(1, dt * 3);
       this.stepGlowworms(dt, zones);
+      this.stepMoon();
       if (this.proto?.thorns) this.stepThornVines();
       if (this.w4) this.stepW4(dt);
       if (this.w5) this.stepW5(dt);
@@ -2903,7 +2948,7 @@ export class GameEngine {
         // Check if player is horizontally within platform (generous width tolerance)
         // How far the player's CENTRE may hang past a ledge and still count as standing on it. It was 0.48 (21 px), which left
         // Pokey standing in mid-air with most of his body off the cliff. 0.26 (about 11 px) keeps a foot on the ledge.
-        const side = plat.type === 'drift' ? DRIFT_CATCH.side + (this.easy ? DRIFT_CATCH.easySide : 0) : 0.26 + ASSIST.landSide * assist;
+        const side = plat.type === 'drift' ? DRIFT_CATCH.side + (this.easy ? DRIFT_CATCH.easySide : 0) : STAND_SIDE + ASSIST.landSide * assist;
         const catchDrop = plat.type === 'drift' ? DRIFT_CATCH.drop : 14 + ASSIST.catchDrop * assist;
         if (!(p.x + p.width * side > plat.x && p.x - p.width * side < plat.x + plat.width)) {
           // ledge-landing forgiveness (physics.ts FORGIVE.landPx, every stage): falling onto it from above, a foot that misses its edge
@@ -2930,7 +2975,7 @@ export class GameEngine {
       const plat = pickFloor(floors, p.x);
       if (plat && (plat.type !== 'drift' || this.easy)) {
         // (caught by the ledge-landing forgiveness: on with a foot, as far as the usual tolerance needs)
-        const side = plat.type === 'drift' ? DRIFT_CATCH.side + DRIFT_CATCH.easySide : 0.26 + ASSIST.landSide * assist;
+        const side = plat.type === 'drift' ? DRIFT_CATCH.side + DRIFT_CATCH.easySide : STAND_SIDE + ASSIST.landSide * assist;
         const missL = plat.x - (p.x + p.width * side);
         const missR = p.x - p.width * side - (plat.x + plat.width);
         if (missL >= 0) p.x += missL + 1;
@@ -3000,8 +3045,9 @@ export class GameEngine {
         // (standing past a piece the help ladder counts resets it: one compare, helpLadder.ts stood)
         if (g && this.help) this.help.stood(p);
       }
-      // (a hollow's hurt floor, gen2: a heart-fall zone with a hurt line `y`; his feet reaching it inside the zone is the fall)
-      const hz = this.isGameOver ? undefined : this.currentStage.heartFalls?.find((z) => z.y !== undefined && p.x > z.x0 && p.x < z.x1 && p.y >= z.y - 1);
+      // (a hollow's hurt floor, gen2: a heart-fall zone with a hurt line `y`; his feet reaching it inside the zone is the fall, AT the line:
+      // within HURT_LINE_DEPTH under it, never every storey below a mid-tower bed)
+      const hz = this.isGameOver ? undefined : this.currentStage.heartFalls?.find((z) => z.y !== undefined && p.x > z.x0 && p.x < z.x1 && p.y >= z.y - 1 && p.y <= z.y + HURT_LINE_DEPTH);
       if (hz) this.heartFall(hz);
       // (the water a stage draws, proto.water: a splash where he goes in, once, then the stage's own fall)
       const zone = this.proto?.water?.find((z) => p.x > z.x0 && p.x < z.x1);
@@ -3367,11 +3413,16 @@ export class GameEngine {
         const said = mode === 'pad' ? h.pad : mode === 'keys' ? h.keys : h.text;
         this.guide(said, TIP_SAY_S, h.warn ? WARN_LINE : h.teach ? TEACH_LINE : h.story ? { who: h.story } : undefined);
         if (h.passX !== undefined) this.passTips.push({ x: h.passX, text: said });
+        // (on a tower, a rolled tip's moment is its section's storeys (StageHint.band): once he stands on the ground past them, below its
+        // band going down or above it going up, it goes, up or waiting. R-165.664, 3-1 seed 7: 'Then drop!' held the bubble at the first
+        // trunk-down, 1,600 px under its shelf, and the climb-down line waited behind it)
+        else if (h.band && (this.mode.travel === 'down' || this.mode.travel === 'up')) this.passTips.push({ x: Infinity, text: said, band: h.band });
       }
-      // a move tip about one spot goes once he is on the ground past it, done or not (StageHint.passX)
+      // a move tip about one spot goes once he is on the ground past it, done or not (StageHint.passX); a tower's, past its band
       for (let i = this.passTips.length - 1; i >= 0; i--) {
         const pt = this.passTips[i];
-        if (p.x < pt.x || !p.grounded) continue;
+        const past = pt.band ? (this.mode.travel === 'down' ? feet > pt.band[1] : feet < pt.band[0]) : p.x >= pt.x;
+        if (!past || !p.grounded) continue;
         this.passTips.splice(i, 1);
         if (this.stageHint?.text === pt.text) this.stageHint = null;
         this.callbacks.onGuide?.(pt.text, 0, true);
@@ -4839,7 +4890,7 @@ export class GameEngine {
     const world = this.currentStage.config.worldIndex;
     // (the covers: the stage's hides, and every mossy liana as cover while he holds it, 1-7 NEW 6)
     const ropes = this.vines.filter((v) => v.mossy).map((v) => ({ x: 0, w: 0, y: 0, rope: v.id }));
-    this.cast = this.proto?.cast ? new CastPlay(this.proto.cast, this.enemies, this.platforms, world, [...(this.proto.bushes ?? []), ...ropes]) : null;
+    this.cast = this.proto?.cast ? new CastPlay(this.proto.cast, this.enemies, this.platforms, world, [...(this.proto.bushes ?? []), ...ropes], this.currentStage.zones ?? []) : null;
     this.swingLenWas = NaN;
     this.quietId = -1;
     this.quietWas = false;
@@ -4871,6 +4922,7 @@ export class GameEngine {
     //  hid him in the game, BUILD-17's hanging-moss still: hanging true, calmNow 0. hangCover.test.ts)
     h.holding = !!(p.climbing || p.isVineSwinging || p.hanging);
     h.hanging = !!p.hanging;
+    h.lit = litRing(this.currentStage.zones, p.x, p.y, this.gameTime, this.wokeAt, this.easy ? 'easy' : 'normal');
     h.rope = p.isVineSwinging ? p.swingVineId : p.climbing ? p.climbingVineId : undefined;
     // (the ground he stands on: quiet ground (moss, Platform.quiet) takes a landing without a sound, castPlay.ts; asked again only when he
     //  stands on another platform)
@@ -5738,7 +5790,7 @@ export class GameEngine {
     const dir = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
     p.grounded = false;
     p.vy = 0;
-    p.vx = dir * ROPE_SPEED;
+    p.vx = dir * ropeSpeed(rope);
     if (dir !== 0) p.facing = dir as 1 | -1;
     p.x += p.vx * dt;
     if (dir !== 0) this.statShimmySec += dt;
@@ -6898,6 +6950,8 @@ export class GameEngine {
     // and the view's foot where it fits, him whole and as much of the threat's side as fits where not (cameraFollow.ts focusY)
     const fb = this.camFocus;
     if (fb) this.camera.targetY = focusY(this.camera.targetY, fb, focusHero(p.x, p.y), vh, band);
+    // sideways, a woken glowworm sky: the view looks up at its roof (his feet kept well inside the view's foot), eased as the pull-out is
+    if (this.skyLookPull > 0 && this.skyLookAt) this.camera.targetY = skyLook(this.camera.targetY, this.skyLookAt, p.y, vh, this.skyLookPull);
 
     // Smooth damp camera
     const smoothFactor = Math.min(1, dt * RUN.follow);
@@ -6939,8 +6993,11 @@ export class GameEngine {
       if (!fb && Math.abs(this.camera.y - this.camera.targetY) < 1) this.camFocused = false;
     }
 
-    // Clamp camera within stage bounds
-    this.camera.x = Math.max(0, Math.min(this.currentStage.config.levelWidth - vw, this.camera.x));
+    // Clamp camera within stage bounds (on a stage laid as a tower, its climb or way down: to WALL_SEE past its wall lines, so he and the
+    // trunk at a wall stay whole in the view, R-165.669 cameraFollow.ts camXRange; any other stage keeps the level's own sides)
+    const towerWalls = (this.currentStage as { gen2?: { tower?: unknown } }).gen2?.tower ? this.walls : null;
+    const [camLo, camHi] = camXRange(this.currentStage.config.levelWidth, vw, towerWalls);
+    this.camera.x = Math.max(camLo, Math.min(camHi, this.camera.x));
     const maxY = this.currentStage.config.levelHeight - vh;
     // a normal stage never shows past its top; a boss arena in a tall window may (the sky simply continues), and so may a puzzle room
     // pulled back further than the level is tall (upright): its foot stays the level's foot, the extra is sky over the top
@@ -7215,6 +7272,7 @@ export class GameEngine {
     out.flight = !!this.dotRun;
     out.slide = !!this.slideRun?.sliding;
     out.stageId = cfg.id;
+    out.travel = this.mode.travel;
     out.t = this.gameTime;
     out.paused = this.isPaused;
     out.zoom = this.zoom;
@@ -7759,6 +7817,11 @@ export class GameEngine {
     // the bounce plants' caps and their cue over the painted ground, so one at a bank's end is never hidden under its lip
     if (!(ownScene && lair)) drawBounceCaps(ctx, world.id, this.withoutPaintedLogs(world.id, this.paintKit && protoArtReady() ? this.paintedPlats : this.drawPlats), this.camera, this.gameTime);
     profMark(ctx, 'ground');
+    // a down tower's way-down trunks: the snapped hollow trunk top (w3-trunktop#topA) over the floor it goes down through, under Pokey, so
+    // the way down reads by its shape, never a stump (R-165.663; Matt on 3-1: "I didn't know that there was things you had to climb down")
+    if (this.mode.travel === 'down') {
+      for (const v of this.wayDownTrunks()) if (this.onScreen(v.x, v.topY, 120) && throughFloor(v, this.platforms)) drawTrunkTop(ctx, v.x, v.topY, this.gameTime, v.id);
+    }
     // World 1's new painted dressing a stage lays (proto.mixDress: 1-1's squirrels), standing on the ground behind Pokey (w1NewArt.ts)
     // (1-1's clue, the bootprint, lies flush in the end log's moss: its own picture, drawW1Clue, only where a stage reports its place)
     for (const d of this.proto?.mixDress ?? []) if (this.onScreen(d.x, d.b - 40, 160)) { if (d.n === CLUE_NAME) drawW1Clue(ctx, d.x, d.b); else drawW1Dress(ctx, d.n, d.x, d.b, d.flip); }
@@ -7827,13 +7890,18 @@ export class GameEngine {
     this.kit?.drawBack(ctx, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
     if (this.mc) drawMeecaBack(ctx, this.mc, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth }, this.gameTime);
     this.markKeepOuts();
-    // World 3's glowworms, hanging over the dark (asleep until he stands still: stepGlowworms)
+    // the glowworm SKY, behind its dark's threads: one baked layer, one image a frame (glowSkyArt.ts)
+    for (const [z, st] of this.skyWoke) {
+      if (st.at !== undefined && z.sky) drawGlowSky(ctx, z.sky, skyBloom(this.gameTime - st.at), this.gameTime, { x: this.camera.x, y: this.camera.y, w: this.camera.viewportWidth, h: this.camera.viewportHeight });
+    }
+    // World 3's glowworms, hanging over the dark (asleep until he stands still: stepGlowworms); the cave mouth's are laid awake
+    // (gen2/dark.ts entryPieces) and hang lit from the start
     for (const z of this.currentStage.zones ?? []) {
       if (z.kind !== 'dark' || !z.lights) continue;
       for (const l of z.lights) {
-        if (!l.sleep || !this.onScreen(l.x, l.y, 200)) continue;
-        const at = this.glowWake.get(l.id ?? -1);
-        drawGlowworm(ctx, l.x, l.y - GLOWWORM_H / 2, at === undefined || this.gameTime < at ? -1 : this.gameTime - at, this.gameTime, l.id ?? 0);
+        if (l.id === undefined || !this.onScreen(l.x, l.y, 200)) continue;
+        const at = l.sleep ? this.glowWake.get(l.id) : -GLOW_AWAKE_AGE;
+        drawGlowworm(ctx, l.x, l.y - GLOWWORM_H / 2, at === undefined || this.gameTime < at ? -1 : this.gameTime - at, this.gameTime, l.id);
       }
     }
     // trunk hollows (1-4): over the trunk, glowing once he is close enough to see in
@@ -7915,6 +7983,8 @@ export class GameEngine {
     }
 
     // the stage's drop traps (castArt.ts): behind the animals they hang over
+    // the stage's chime stones (chimeArt.ts, a code-drawn stand-in): lit and humming while their call is out
+    if (this.cast?.sounds.length) drawChimes(ctx, this.cast.sounds, (i) => this.cast!.hums(i), this.gameTime, (x, y) => this.onScreen(x, y, 200));
     if (this.cast?.traps.length) drawTraps(ctx, this.cast.traps, this.gameTime, (x, y) => this.onScreen(x, y, 500), this.platforms, (c, pl) => drawBranchArt(c, pl, 'creak', 0));
     // (the stage's runtime pieces that draw behind him: pieces/index.ts, layer 'world')
     if (this.pieces.length) drawPieces(this.pieces, ctx, 'world', this.pieceHost);
@@ -8169,14 +8239,40 @@ export class GameEngine {
     if (this.darkShow > 0.01) {
       const cx0 = this.camera.x;
       const cy0 = this.camera.y;
-      const lights: Array<{ x: number; y: number; r: number }> = [];
+      const lights: Array<{ x: number; y: number; r: number; a?: number }> = [];
       for (const z of this.currentStage.zones ?? []) {
         if (z.kind !== 'dark' || !z.lights || z.x1 < cx0 - 300 || z.x0 > cx0 + this.camera.viewportWidth + 300) continue;
         for (const l of z.lights) {
-          // a sleeping glowworm glimmers faintly (something is up there); awake, its light opens out
-          const u = l.sleep ? this.glowLit(l.id ?? -1) : 1;
-          lights.push({ x: l.x - cx0, y: l.y - cy0, r: u > 0.01 ? l.r * (0.35 + 0.65 * u) : 42 });
+          // a sleeping glowworm glimmers faintly (something is up there); awake, its light opens out; a clocked one (a spore puff,
+          // ADR-004) opens on its own beat, over its warning and its cloud
+          const u = l.clock ? clockGlow(l.clock, this.gameTime) : l.sleep ? this.glowLit(l.id ?? -1) : 1;
+          lights.push({ x: l.x - cx0, y: l.y - cy0, r: glowHoleR(l.r, u), a: glowHoleA(u) });
         }
+      }
+      // a woken sky lifts the dark over its roof band: wide soft holes on a grid over the screen's share of it (a dozen at most), and
+      // shades the grotto under the band evenly back toward the dark (glowSky.ts skyShade; zoneArt.ts drawDarkness)
+      let shade: ReturnType<typeof skyShade> | undefined;
+      for (const [z, st] of this.skyWoke) {
+        if (st.at === undefined || !z.sky) continue;
+        const bloom = skyBloom(this.gameTime - st.at);
+        skyHoles(z.sky, bloom, cx0, cy0, this.camera.viewportWidth, this.camera.viewportHeight, lights);
+        if (z.sky.x1 > cx0 && z.sky.x0 < cx0 + this.camera.viewportWidth && z.sky.bottom > cy0 && z.sky.top < cy0 + this.camera.viewportHeight) {
+          shade = skyShade(z.sky, bloom, cy0);
+          // (every standable footing in its box and on screen keeps a light of its own: pooled holes, reused frame to frame)
+          shade.keep = this.skyKeep;
+          shade.keepN = skyFootings(z.sky, bloom, this.platforms, cx0, cy0, this.camera.viewportWidth, this.camera.viewportHeight, this.skyKeep);
+        }
+      }
+      // a trunk whose top is a floor is a way DOWN (3-1's tower turns at its walls by them, 2 to 8 a roll; R-165.662, Matt: "No way down I
+      // could see"): a soft light breathes down the trunk's first stretch under the floor, so the shaft shows going down in the dark
+      for (const v of this.wayDownTrunks()) {
+        if (v.x < cx0 - 120 || v.x > cx0 + this.camera.viewportWidth + 120 || v.topY < cy0 - 320 || v.topY > cy0 + this.camera.viewportHeight + 80) continue;
+        const b = 0.5 + 0.5 * Math.sin(this.gameTime * 2.4 + v.id);
+        const len = Math.min(240, v.bottomY - v.topY);
+        lights.push({ x: v.x - cx0, y: v.topY + len * 0.3 - cy0, r: 66 + 10 * b, a: 0.55 + 0.3 * b });
+        lights.push({ x: v.x - cx0, y: v.topY + len * 0.8 - cy0, r: 56 + 8 * b, a: 0.4 + 0.3 * b });
+        // (and its top on the floor, where a down tower draws the snapped trunk top: its teal-lit hollow shows in the dark, w3CapsArt.ts)
+        if (this.mode.travel === 'down' && throughFloor(v, this.platforms)) lights.push({ x: v.x - cx0, y: trunkTopBox(v.x, v.topY).holeY - cy0, r: 46 + 6 * b, a: 0.6 + 0.25 * b });
       }
       // the puzzle kit's glowing things (World 3's mushroom), carried or set down
       for (const l of [...(this.kit?.lights() ?? []), ...(this.kit?.decorLights() ?? [])]) lights.push({ x: l.x - cx0, y: l.y - cy0, r: l.r });
@@ -8189,7 +8285,7 @@ export class GameEngine {
       // World 3 has no lantern: Pokey is dim, but steady (a small glow of his own), and the grotto's dark is green-black
       const grotto = this.currentStage.config.worldIndex === 3;
       if (this.watchShadowAt) lights.push({ x: this.watchShadowAt.x - cx0, y: this.player.y - 40 - cy0, r: 150 * this.watchShadowAt.a * 2 });
-      drawDarkness(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.darkShow, { x: this.player.x - cx0, y: this.player.y - 30 - cy0 }, lights, this.gameTime, grotto ? { heroR: 125, ink: 'rgb(2, 12, 10)', fireflies: false } : this.lanternRun ? { heroR: this.lanternRun.radius(), ...LANTERN_NIGHT } : this.currentStage.config.worldIndex === 8 ? W8_DARK : undefined);
+      drawDarkness(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.darkShow, { x: this.player.x - cx0, y: this.player.y - 30 - cy0 }, lights, this.gameTime, grotto ? { heroR: 125, ink: 'rgb(2, 12, 10)', fireflies: false, shade } : this.lanternRun ? { heroR: this.lanternRun.radius(), ...LANTERN_NIGHT } : this.currentStage.config.worldIndex === 8 ? W8_DARK : undefined);
       if (this.lanternRun) {
         this.lanternRun.drawOver(ctx, cx0, cy0, this.gameTime);
         // (the jar gauge under the lives, in screen px)
@@ -9338,6 +9434,12 @@ export class GameEngine {
    * World 3's glowworms: standing still in the dark for GLOW_STILL wakes the sleeping lights near him, the far ones a moment later, and
    * they stay lit (the story: he stopped to listen, and the glowworms noticed).
    */
+  /** the moonflowers open and close on the beam's clock (moon.ts): a closed one is out of the world, as a broken crumble is (he falls
+   *  through it the frame it closes; w3flight35.ts flew it so) */
+  private stepMoon() {
+    for (const f of this.moonSteps) f.p.broken = !flowerOpen(f.clocks, this.gameTime);
+  }
+
   private stepGlowworms(dt: number, zones: readonly import('./zones.ts').Zone[] | undefined) {
     const p = this.player;
     // a glowing mushroom's light wakes the glowworms it reaches, carried or set down (puzzleKit.ts ITEM.mushroom)
@@ -9351,7 +9453,37 @@ export class GameEngine {
         }
       }
     }
-    const dark = (zones ?? []).filter((z) => z.kind === 'dark' && z.lights?.some((l) => l.sleep) && p.x >= z.x0 - 120 && p.x <= z.x1 + 120);
+    // the SKY: a stop on its lip wakes the whole roof and every sleeping light in its dark at once, and the camera pulls out (glowSky.ts)
+    let zoom = 1, look = 0;
+    for (const z of zones ?? []) {
+      if (z.kind !== 'dark' || !z.sky) continue;
+      let st = this.skyWoke.get(z);
+      if (!st) this.skyWoke.set(z, (st = { still: 0, at: undefined }));
+      const was = st.at;
+      skyWake(z.sky, st, { x: p.x, feet: p.y, still: p.grounded && Math.abs(p.vx) < 25 && !this.isGameOver }, this.gameTime, z.lights ?? [], this.glowWake, dt);
+      if (was === undefined && st.at !== undefined) sound.playShrineUnlocked();
+      const since = st.at === undefined ? undefined : this.gameTime - st.at;
+      // (any input while it looks (a touch, or him no longer still) lets the look go: the camera is aimed home before he leaves the lip)
+      if (st.at !== undefined) {
+        const s = this.input.state;
+        st.held = skyLetGo(st.held ?? 1, s.left || s.right || s.up || s.down || s.jumpPressed || s.jumpHeld || !(p.grounded && Math.abs(p.vx) < 25));
+      }
+      // upright the camera pulls out (never wider than the sky's own box); sideways it LOOKS UP at the roof instead (updateCamera,
+      // glowSky.ts skyLook: painted art is never stretched and no ground past the tower shows)
+      if (this.viewCssW > this.viewCssH) {
+        const pull = skyPull(since) * (st.held ?? 1);
+        if (pull > look) { look = pull; this.skyLookAt = z.sky; }
+        continue;
+      }
+      const base = this.zoom / this.skyZ, cssW = this.camera.viewportWidth * this.zoom;
+      zoom = Math.min(zoom, Math.max(skyZoom(since), Math.min(1, cssW / (base * (z.sky.x1 - z.sky.x0)))));
+    }
+    this.skyLookPull = look;
+    if (zoom !== this.skyZ) {
+      this.skyZ = zoom;
+      this.applyZoom();
+    }
+    const dark = (zones ?? []).filter((z) => z.kind === 'dark' && z.lights?.some((l) => l.sleep) && p.x >= z.x0 - 120 && p.x <= z.x1 + 120 && p.y >= z.top - 120 && p.y <= z.bottom + 120);
     if (!dark.length) {
       this.glowStill = 0;
       return;
@@ -9363,19 +9495,14 @@ export class GameEngine {
     for (const z of dark) {
       for (const l of z.lights!) {
         if (!l.sleep || l.id === undefined || this.glowWake.has(l.id)) continue;
-        if (l.x < p.x - GLOW_REACH.back || l.x > p.x + GLOW_REACH.ahead) continue;
-        this.glowWake.set(l.id, this.gameTime + Math.max(0, l.x - p.x) / GLOW_REACH.speed);
+        // (in reach ahead and behind, and up and down from his feet: zones.ts glowReaches, ENG-DARK)
+        if (!glowReaches(l, p.x, p.y, p.facing)) continue;
+        this.glowWake.set(l.id, this.gameTime + Math.max(0, (l.x - p.x) * (p.facing < 0 ? -1 : 1)) / GLOW_REACH.speed);
         woke++;
       }
     }
-    if (woke) {
-      sound.playShrineUnlocked();
-      const id = this.currentStage.config.id;
-      if (!tipHeard(id, 'glow:woke')) {
-        markTipHeard(id, 'glow:woke');
-        this.guide('The glowworms noticed you! They light up when you stop and listen.', 4.5);
-      }
-    }
+    // (no line when they wake: eng.glow.woke is retired by the story keeper, lines-3-1.md:66, a second teach of the dark's lesson)
+    if (woke) sound.playShrineUnlocked();
   }
 
   /**

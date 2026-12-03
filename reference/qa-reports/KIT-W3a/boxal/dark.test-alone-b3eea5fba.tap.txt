@@ -1,0 +1,233 @@
+TAP version 13
+# Subtest: the brick: World 6 lays the one lifted dark (its props and emitters ARE gen2/dark.ts's)
+ok 1 - the brick: World 6 lays the one lifted dark (its props and emitters ARE gen2/dark.ts's)
+  ---
+  duration_ms: 0.959596
+  type: 'test'
+  ...
+# Subtest: the brick on a real World 3 row, EVERY roll (1-40, both settings): 3-1's drops lie in the dark; every light inside the dark sleeps, EXCEPT the landings you reach from outside it: the cave mouth is lit; and the verdicts hold: darkGaps, darkFlags, darkLandings
+ok 2 - the brick on a real World 3 row, EVERY roll (1-40, both settings): 3-1's drops lie in the dark; every light inside the dark sleeps, EXCEPT the landings you reach from outside it: the cave mouth is lit; and the verdicts hold: darkGaps, darkFlags, darkLandings
+  ---
+  duration_ms: 585594.219842
+  type: 'test'
+  ...
+# Subtest: the lay leaves every other stage as it was: a stage with no glowworm dark (World 1's, World 6's firefly dark) builds with no glowworm counter in its gen2 extras (lockall moved 37 stages' proto.gen2 when glowFlags wrote it everywhere)
+ok 3 - the lay leaves every other stage as it was: a stage with no glowworm dark (World 1's, World 6's firefly dark) builds with no glowworm counter in its gen2 extras (lockall moved 37 stages' proto.gen2 when glowFlags wrote it everywhere)
+  ---
+  duration_ms: 2350.372291
+  type: 'test'
+  ...
+# Subtest: ruling A: the glowworms' dark is the grotto's air: 3-1's first draft roll builds with its flags standing in it (the fireflies' dark keeps the rule)
+ok 4 - ruling A: the glowworms' dark is the grotto's air: 3-1's first draft roll builds with its flags standing in it (the fireflies' dark keeps the rule)
+  ---
+  duration_ms: 6488.309984
+  type: 'test'
+  ...
+# Subtest: the glow marker: a glowworm dark whose lay left no glowworm asleep still lets a flag stand (its kind, never its lights)
+ok 5 - the glow marker: a glowworm dark whose lay left no glowworm asleep still lets a flag stand (its kind, never its lights)
+  ---
+  duration_ms: 5838.112811
+  type: 'test'
+  ...
+# Subtest: darkFlags: a flag in the glowworms' dark with no glow lit within 1 s of standing at it: RED (its glowworms taken away); the roll as laid: GREEN
+ok 6 - darkFlags: a flag in the glowworms' dark with no glow lit within 1 s of standing at it: RED (its glowworms taken away); the roll as laid: GREEN
+  ---
+  duration_ms: 13727.63216
+  type: 'test'
+  ...
+# Subtest: the wake reaches below, bounded: a stop at a real rim wakes the light over its landing under him, never one in the shaft far below (one dark over the whole shaft: the reach bounds it, not a stretch's box)
+ok 7 - the wake reaches below, bounded: a stop at a real rim wakes the light over its landing under him, never one in the shaft far below (one dark over the whole shaft: the reach bounds it, not a stretch's box)
+  ---
+  duration_ms: 6695.473176
+  type: 'test'
+  ...
+# Subtest: RimWatch: a jump past a dark rim is judged by the light he comes down in (R-165.598); down in the dark it is still named
+ok 8 - RimWatch: a jump past a dark rim is judged by the light he comes down in (R-165.598); down in the dark it is still named
+  ---
+  duration_ms: 0.665976
+  type: 'test'
+  ...
+# Subtest: RimWatch: a rim's piece he left some other way is no crossing when he later walks past its end on ground below it
+ok 9 - RimWatch: a rim's piece he left some other way is no crossing when he later walks past its end on ground below it
+  ---
+  duration_ms: 6886.875454
+  type: 'test'
+  ...
+# Subtest: RimWatch: a climb down a trunk past a dark rim is its own kind ('climbed'), never 'went over', and 'lit 1 s ahead' does not count it; the same pass as a drop: RED
+ok 10 - RimWatch: a climb down a trunk past a dark rim is its own kind ('climbed'), never 'went over', and 'lit 1 s ahead' does not count it; the same pass as a drop: RED
+  ---
+  duration_ms: 6814.940268
+  type: 'test'
+  ...
+# Subtest: 'every gap lit 1 s ahead' (litAhead): walked off a dark rim at once, before its landing's light: RED
+ok 11 - 'every gap lit 1 s ahead' (litAhead): walked off a dark rim at once, before its landing's light: RED
+  ---
+  duration_ms: 8168.068902
+  type: 'test'
+  ...
+# Subtest: 'every gap lit 1 s ahead' (litAhead): stood still until the landing woke and a second more, then walked off: GREEN on Normal; Easy asks 1.6 s
+ok 12 - 'every gap lit 1 s ahead' (litAhead): stood still until the landing woke and a second more, then walked off: GREEN on Normal; Easy asks 1.6 s
+  ---
+  duration_ms: 7439.503839
+  type: 'test'
+  ...
+# Subtest: the cave mouth is lit (ruling (ii)): adult Easy roll 30 drops in from OUTSIDE the dark (x 1015, R-165.603: was x 175, a seam between two touching bricks' boxes) onto a piece whose rim light is laid awake: darkLandings GREEN; that entry landing asleep: RED, the drop named
+not ok 13 - the cave mouth is lit (ruling (ii)): adult Easy roll 30 drops in from OUTSIDE the dark (x 1015, R-165.603: was x 175, a seam between two touching bricks' boxes) onto a piece whose rim light is laid awake: darkLandings GREEN; that entry landing asleep: RED, the drop named
+  ---
+  duration_ms: 6176.160145
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-b3e/src/game/gen2/dark.test.ts:296:1'
+  failureType: 'testCodeFailure'
+  error: 'dark: a step off lands him 90 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 1021, y 580 (right end of 640-1021) onto the rim at x 955, y 753 (left end of 955-1135); dark: a step off lands him 90 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 1021, y 580 (right end of 640-1021) onto the rim at x 1135, y 753 (right end of 955-1135); dark: a step off lands him 90 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 411, y 3063 (left end of 411-806) onto the rim at x 297, y 3236 (left end of 297-477); dark: a step off lands him 90 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 411, y 3063 (left end of 411-806) onto the rim at x 477, y 3236 (right end of 297-477); dark: a step off lands him 90 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 406, y 5215 (left end of 406-791) onto the rim at x 472, y 5502 (right end of 292-472); dark: a running step off lands him 8 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 1021, y 580 (right end of 640-1021) onto the rim at x 1135, y 753 (right end of 955-1135); dark: a running step off lands him 8 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 411, y 3063 (left end of 411-806) onto the rim at x 297, y 3236 (left end of 297-477); dark: a running step off lands him 88 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 252, y 9262 (right end of 72-252) onto the rim at x 455, y 9559 (right end of 254-455)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-b3e/src/game/gen2/dark.test.ts:305:10)
+    onDarkToy (/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-b3e/src/game/gen2/darkHarness.ts:45:18)
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-b3e/src/game/gen2/dark.test.ts:296:287)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a hop rim's step-off landing is lit (the lead's ruling A, 11-25): a SHAPE toy on a real hop rim (hopStep): its step-off piece ends 13 px behind his touchdown; the lay's second light over that touchdown lights it (darkLandings GREEN); the lay without the second lights: RED, the hop rim named
+not ok 14 - a hop rim's step-off landing is lit (the lead's ruling A, 11-25): a SHAPE toy on a real hop rim (hopStep): its step-off piece ends 13 px behind his touchdown; the lay's second light over that touchdown lights it (darkLandings GREEN); the lay without the second lights: RED, the hop rim named
+  ---
+  duration_ms: 246399.111701
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-b3e/src/game/gen2/dark.test.ts:347:1'
+  failureType: 'testCodeFailure'
+  error: 'a hop rim whose step-off edge behind him no other light shows (rolls 1-40)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-b3e/src/game/gen2/dark.test.ts:351:10)
+    onDarkToy (/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-b3e/src/game/gen2/darkHarness.ts:45:18)
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-b3e/src/game/gen2/dark.test.ts:347:307)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a RUN off a rim with no stop is judged where it lands (darkLandings (iii), ENG-DARK box 14): Normal roll 3 runs off x 442, y 5351 (no stop there) and comes down 36 px from the sleeping rim at x 214, y 5811; the lay wakes that light (GREEN); asleep again: RED, the running step off named
+not ok 15 - a RUN off a rim with no stop is judged where it lands (darkLandings (iii), ENG-DARK box 14): Normal roll 3 runs off x 442, y 5351 (no stop there) and comes down 36 px from the sleeping rim at x 214, y 5811; the lay wakes that light (GREEN); asleep again: RED, the running step off named
+  ---
+  duration_ms: 5753.451902
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-b3e/src/game/gen2/dark.test.ts:355:1'
+  failureType: 'testCodeFailure'
+  error: 'dark: a running step off lands him 95 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 442, y 5351 (left end of 442-829) onto the rim at x 207, y 5638 (left end of 207-328)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-b3e/src/game/gen2/dark.test.ts:368:10)
+    onDarkToy (/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-b3e/src/game/gen2/darkHarness.ts:45:18)
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-b3e/src/game/gen2/dark.test.ts:355:302)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RimWatch: a grounded slide on the edge grace that turns back is no going over (the lead's ruling, 11-25: child Easy 21 x 191 slid 2 px past and turned); a real step off still is
+ok 16 - RimWatch: a grounded slide on the edge grace that turns back is no going over (the lead's ruling, 11-25: child Easy 21 x 191 slid 2 px past and turned); a real step off still is
+  ---
+  duration_ms: 14357.02104
+  type: 'test'
+  ...
+# Subtest: RimWatch: a jump UP over a rim onto higher ground is no crossing (the lead's ruling, 11-25: middle Easy 1 x 517 passed 161 px above it); the same jump coming down below the rim is
+ok 17 - RimWatch: a jump UP over a rim onto higher ground is no crossing (the lead's ruling, 11-25: middle Easy 1 x 517 passed 161 px above it); the same jump coming down below the rim is
+  ---
+  duration_ms: 15690.367189
+  type: 'test'
+  ...
+# Subtest: a wall rim's light hangs no deeper than a stop on the rim reaches (GLOW_REACH.down): a SHAPE toy, a deep drop on a real rim (deepDrop): its light hangs within the reach and a stop wakes it (darkGaps GREEN); its light hung over the landing as before, past the reach: RED
+ok 18 - a wall rim's light hangs no deeper than a stop on the rim reaches (GLOW_REACH.down): a SHAPE toy, a deep drop on a real rim (deepDrop): its light hangs within the reach and a stop wakes it (darkGaps GREEN); its light hung over the landing as before, past the reach: RED
+  ---
+  duration_ms: 6586.874453
+  type: 'test'
+  ...
+# Subtest: R-165.601: a rim takes a light its OWN stop wakes over a neighbour's nearer one: a SHAPE toy, deepDrop's 560 px drop plus a neighbour's sleeping light nearer its landing that no stop on the rim's piece wakes: darkRims gives the rim its own light and darkGaps is GREEN
+ok 19 - R-165.601: a rim takes a light its OWN stop wakes over a neighbour's nearer one: a SHAPE toy, deepDrop's 560 px drop plus a neighbour's sleeping light nearer its landing that no stop on the rim's piece wakes: darkRims gives the rim its own light and darkGaps is GREEN
+  ---
+  duration_ms: 6385.73293
+  type: 'test'
+  ...
+# Subtest: an edge BEHIND a dark-rim drop's landing is no edge he lands toward (the lead's ruling (i)): a SHAPE toy, a deep drop on a real rim whose landing piece ends 60 px behind his touchdown (BEHIND), out of that drop's light: darkLandings GREEN; that edge judged as one he lands toward: RED (the plant)
+ok 20 - an edge BEHIND a dark-rim drop's landing is no edge he lands toward (the lead's ruling (i)): a SHAPE toy, a deep drop on a real rim whose landing piece ends 60 px behind his touchdown (BEHIND), out of that drop's light: darkLandings GREEN; that edge judged as one he lands toward: RED (the plant)
+  ---
+  duration_ms: 6535.119074
+  type: 'test'
+  ...
+# Subtest: a RUN off an edge with its OWN dark stop is judged too: Normal roll 22's run off piece 106's left end (699, 5658) is a rim to stop at for the rim it meets (GREEN; planted: such an edge skipped)
+not ok 21 - a RUN off an edge with its OWN dark stop is judged too: Normal roll 22's run off piece 106's left end (699, 5658) is a rim to stop at for the rim it meets (GREEN; planted: such an edge skipped)
+  ---
+  duration_ms: 5199.690824
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-b3e/src/game/gen2/dark.test.ts:464:1'
+  failureType: 'testCodeFailure'
+  error: 'the edge has a dark stop of its own (its rim, light asleep)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-b3e/src/game/gen2/dark.test.ts:466:10)
+    onDarkToy (/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-b3e/src/game/gen2/darkHarness.ts:45:18)
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/f0a786fa-cff3-53c8-bb1b-cb070a4a69c6/scratchpad/wt-b3e/src/game/gen2/dark.test.ts:464:209)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RimWatch: a put-back (a rescue) from a rim's piece to past its end is no crossing: the watch starts again where he is put (GREEN; planted: put() a no-op)
+ok 22 - RimWatch: a put-back (a rescue) from a rim's piece to past its end is no crossing: the watch starts again where he is put (GREEN; planted: put() a no-op)
+  ---
+  duration_ms: 8644.044819
+  type: 'test'
+  ...
+# Subtest: RimWatch without the put-back (the old watch): the same put across the rim counts it gone over, its landing dark (RED)
+ok 23 - RimWatch without the put-back (the old watch): the same put across the rim counts it gone over, its landing dark (RED)
+  ---
+  duration_ms: 7154.212707
+  type: 'test'
+  ...
+# Subtest: a dark laid in touching bricks is ONE dark: only the true cave mouth is lit; the landing past the second brick's first piece sleeps until a stop wakes it, and the one zone covers both bricks (R-165.603, RED on f6c18672)
+ok 24 - a dark laid in touching bricks is ONE dark: only the true cave mouth is lit; the landing past the second brick's first piece sleeps until a stop wakes it, and the one zone covers both bricks (R-165.603, RED on f6c18672)
+  ---
+  duration_ms: 0.759625
+  type: 'test'
+  ...
+# Subtest: bricks apart stay two darks (the control): 10 px of light between them, the second brick's first piece is reached from outside it, its own cave mouth, lit (GREEN on f6c18672)
+ok 25 - bricks apart stay two darks (the control): 10 px of light between them, the second brick's first piece is reached from outside it, its own cave mouth, lit (GREEN on f6c18672)
+  ---
+  duration_ms: 0.22454
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 21
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 987627.84567
+EXIT 1

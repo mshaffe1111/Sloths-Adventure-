@@ -1,0 +1,5 @@
+OLD (dd6455a52, 100 seeds) -> NEW (union of the 4 workers on 087869e6f, 100 seeds): 98 of the old 100 stayed
+gone (2): 209,226
+new (2): 245,246
+the 3 refused on dd6455a52 (Normal 226, Easy 181, Easy 209): 181 IN the new union (the search's own roll, judged anew); 209 gone; 226 gone
+EXIT 0

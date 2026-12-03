@@ -1,0 +1,12 @@
+const R = process.env.ROOT!;
+await import(R + '/src/game/headlessDom.ts');
+const { readyDraft } = await import(R + '/tools/engine/draft.ts');
+const { buildGen2Stage } = await import(R + '/src/game/gen2/pipeline.ts');
+const { LISTED } = await import(R + '/src/game/gen2/listed.ts');
+const { generateAllLevels } = await import(R + '/src/game/worldsData.ts');
+readyDraft('3-1');
+const cfg = generateAllLevels().find((c: any) => c.id === '3-1' && !c.secret)!;
+const [d, s, x0, x1, y0, y1] = process.env.Q!.split(':');
+const st: any = buildGen2Stage({ config: cfg, kit: LISTED['3-1'].kit(), seed: Number(s), difficulty: d as any });
+console.log(`${d} ${s} used ${st.gen2.seed}`);
+for (const p of st.platforms) if (p.x < +x1 && p.x + p.width > +x0 && p.y >= +y0 && p.y <= +y1) console.log(`  ${p.type} ${Math.round(p.x)}-${Math.round(p.x + p.width)} @${Math.round(p.y)} h${p.height}`);

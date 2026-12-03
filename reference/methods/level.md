@@ -72,6 +72,14 @@ A level is DESIGNED by a person, then built as data, then PLAYED by the bots and
   water hole at the twist's foot); the lianas' own length could (410 -> 365 px, both). Fly the neighbours on BOTH settings: pick the middle of
   the band both pass, never an edge (Normal failed at 380 px, Easy's 0.60 s wait at 350).
 
+## World 3 notes (World 3's own)
+- PROPOSED (KIT-W3a, 11-27, for the retro): in a DOWN tower nothing in a brick rises over the shelf he enters on. The tower hangs the
+  turn's catch in the band over a section's entry, and a lip 180 px over it was laid level with that catch: "a catch passes its storey"
+  on 9 of 12 draft rolls. Check: the brick's probe (reference/qa-reports/KIT-W3a/probe/one.mts) on the 3-1 draft, 12 rolls clean.
+- A vine's height is not scaled by the roll's tempo, a jump's drop is (pipeline.ts `dy *= T.rise`): a drop to a vine's foot is laid as a
+  `walk` (unscaled) until the engine lane rules (ENGINE-WORTHY, the lead's row).
+- **A call beat: the animal is only ever CALLED into the cloud** (the lead's ruling (a), 12-02, ENG-LINE31-k; PICKS-33-35.md:9 "the noise calls the prowler into the sleepy mushrooms"). Its own round holds no part of the patch's reach and ends before the cloud; the bell's call walks it along its own floor, past its round's end, to the stone in the patch (core.ts drawn, `called`). A round that runs into the patch is a clear by luck (row 6), a red. Check: castNoise.test.ts 'a bell calls the ocelot along its floor' (planted: CALL.toRound; the luck clear planted). The verdict: lureLay.ts callFaults names a round that runs into the patch's reach ('a luck clear') and a stone that does not ring over the patch and the animal's whole round from its floor (ENG-LINE31-m; it replaced the old 'stone and patch both inside one animal's patrol'); a section lays the round short with its enemy socket's `patch` (lureHarness.ts ROUND). Checks: lureLay.test.ts 'the call's verdict', w3Lure.test.ts, lureBots.test.ts 'the luck clear' (planted).
+
 ## Learned, level by level
 | Level | Builder | Better or worse than the last level | Rule changed |
 |---|---|---|---|

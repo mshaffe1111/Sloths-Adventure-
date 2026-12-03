@@ -1,0 +1,22 @@
+normal:5: plat 190->191 removed 4 added 5 secsSame true other []
+  removed: solid 424-604@3670 free | solid 331-511@6884 free | solid 277-424@3778 free | solid 198-331@6992 free
+  added:   solid 420-604@3670 free | solid 328-511@6884 free | solid 246-426@3864 free | solid 164-344@7078 free | solid 50-198@7242 free
+normal:8: plat 176->177 removed 5 added 6 secsSame true other []
+  removed: solid 470-630@4104 free | solid 543-723@6920 free | solid 606-786@9854 free | solid 408-543@7028 free | solid 786-922@9962 free
+  added:   solid 470-683@4104 free | solid 540-723@6920 free | solid 606-795@9854 free | solid 677-857@4258 free | solid 376-556@7114 free | solid 769-949@10048 free
+normal:14: plat 177->176 removed 3 added 2 secsSame true other []
+  removed: solid 481-700@9665 free | solid 784-929@9809 free | solid 604-784@9752 free
+  added:   solid 481-726@9665 free | solid 744-929@9809 free
+normal:16: plat 193->194 removed 3 added 4 secsSame true other []
+  removed: solid 468-648@2614 free | solid 623-759@8410 free | solid 357-468@2722 free
+  added:   solid 463-648@2614 free | solid 623-815@8410 free | solid 319-499@2808 free | solid 809-989@8564 free
+easy:5: plat 170->171 removed 4 added 5 secsSame true other []
+  removed: solid 494-654@3142 free | solid 404-584@5636 free | solid 528-708@6884 free | solid 347-528@6992 free
+  added:   solid 494-835@3142 free | solid 434-650@5605 free | solid 523-708@6884 free | solid 829-1009@3226 free | solid 349-529@6968 free
+easy:14: plat 186->188 removed 2 added 4 secsSame true other []
+  removed: solid 645-721@2820 free | solid 595-755@5665 free
+  added:   solid 645-775@2820 free | solid 595-951@5665 free | solid 769-949@2904 free | solid 945-1125@5749 free
+easy:16: plat 183->185 removed 3 added 5 secsSame true other []
+  removed: solid 372-552@2614 free | solid 624-748@8410 free | solid 213-372@2722 free
+  added:   solid 364-552@2614 free | solid 624-806@8410 free | solid 210-390@2808 free | solid 800-980@8494 free | solid 96-213@2972 free
+keys id,x,y,width,height,type,style

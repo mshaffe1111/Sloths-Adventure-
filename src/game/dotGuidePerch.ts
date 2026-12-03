@@ -402,8 +402,10 @@ export function placeBubble(
     if (law.length && body && box.y0 > body.y1) cost += 1.5e5;
     // (on Pokey: worse than anything else it could do)
     // (with the law in force the room round him is one of the law's keep-outs, weighed by how much is covered; "on him" is his own body,
-    // 4 px out: 2 px of the room grazed by the band under the HUD lost to a box in the middle of a glide's way down, 4-2 on 360x740)
-    const onHim = body ? overlap(box, law.length ? { x0: body.x0 + 20, y0: body.y0 + 20, x1: body.x1 - 20, y1: body.y1 - 20 } : body) : 0;
+    // 4 px out at his sides and feet: 2 px of the room grazed by the band under the HUD lost to a box in the middle of a glide's way
+    // down, 4-2 on 360x740. Over his head, 12 px out: his painted head and ears stand above his box, and a wide card's corner sat on
+    // them, R-165.634, 3-1's shaft upright)
+    const onHim = body ? overlap(box, law.length ? { x0: body.x0 + 20, y0: body.y0 + 12, x1: body.x1 - 20, y1: body.y1 - 20 } : body) : 0;
     if (onHim > 0) cost += 1e8 + onHim * 100;
     // she must not end up under her own bubble (it was pushed over her by the edge)
     cost += overlap(box, { x0: sx - me, y0: sy - meH, x1: sx + me, y1: sy + meH }) * 20;
@@ -427,6 +429,16 @@ export function placeBubble(
     }
   }
   return best!;
+}
+
+/**
+ * Has Pokey come under a card that is already up (at bx, by, size bw x bh, screen px)? Then it moves to the half of the screen away from
+ * him (DotGuide.tsx). His box 4 px out at his sides and feet; over his head, 12 px out: his painted head and ears (R-165.634, the same
+ * reach placeBubble keeps clear)
+ */
+export function cardOnHim(v: GuideView, bx: number, by: number, bw: number, bh: number): boolean {
+  const pr = pokeyRect(v, 4);
+  return bx < pr.x1 && bx + bw > pr.x0 && by - BUBBLE_TAG_H < pr.y1 && by + bh > pr.y0 - 8;
 }
 
 /** Pokey's box on screen, grown by `m` */
@@ -529,6 +541,18 @@ export function landingRects(v: GuideView, out: Rect[]): Rect[] {
     if (q.broken) continue;
     // (the one under his feet)
     if (q.x <= v.px + v.pw && q.x + q.width >= v.px && Math.abs(q.y - v.py) < 8) continue;
+    if (v.travel === 'down') {
+      // a way DOWN (R-165.634): the ledge he drops to is below him, to either side, as far down as the screen shows (a soft drop is
+      // often more than 160 px); the near 220 px of it either side of him is where he lands and reads what is there
+      if (q.y <= v.py + 8 || q.y > v.py + v.cssH / z) continue;
+      const mid = v.px + v.pw / 2;
+      const a = Math.max(q.x, mid - range), b = Math.min(q.x + q.width, mid + range);
+      if (b <= a) continue;
+      const c = Math.max(a, Math.min(b, mid));
+      const a2 = Math.max(a, c - 220), b2 = Math.min(b, c + 220);
+      out.push({ x0: toScreenX(v, a2), y0: toScreenY(v, q.y) - 80 * z, x1: toScreenX(v, b2), y1: toScreenY(v, q.y) + 14 * z });
+      continue;
+    }
     const near = v.facing > 0 ? q.x : q.x + q.width;
     const ahead = (near - front) * v.facing;
     if (ahead < -40 || ahead > range) continue;
@@ -560,7 +584,7 @@ export const AHEAD_JUMPS = 1.5;
  * feet (the lip, the ledge) up to the top of a double jump over his head. Climbing, it is the vine above him; falling or gliding, it
  * reaches down ahead of him too. Clipped to the screen.
  */
-export type AheadProbe = Pick<GuideView, 'px' | 'py' | 'pw' | 'ph' | 'zoom' | 'camX' | 'camY' | 'cssW' | 'cssH' | 'facing' | 'climbing' | 'grounded' | 'vy' | 'gliding'>;
+export type AheadProbe = Pick<GuideView, 'px' | 'py' | 'pw' | 'ph' | 'zoom' | 'camX' | 'camY' | 'cssW' | 'cssH' | 'facing' | 'climbing' | 'grounded' | 'vy' | 'gliding'> & Partial<Pick<GuideView, 'travel'>>;
 /** (`out`: filled in place, for a caller in the frame loop that may not allocate: Meeca's thought cloud) */
 /**
  * the move the words are about, which sets the shape of the way ahead (the lead's check, 4-2 upright: a glide tip's box sat where the
@@ -586,7 +610,17 @@ export function aheadZone(v: AheadProbe, out: Rect = { x0: 0, y0: 0, x1: 0, y1: 
   let a: number, b: number, c: number, d: number;
   // (what he is doing now wins over what the words are about: on the vine it is the climb, in the air falling it is the way down)
   const m: AheadMove = v.climbing ? 'climb' : !v.grounded && (v.gliding || v.vy > 120) ? 'glide' : move;
-  if (m === 'climb') {
+  if (v.travel === 'down') {
+    // a stage that travels DOWN (R-165.456): the way on is below him, to either side, wherever the next ledge is; the words go above.
+    // On a vine, the stretch under his feet as well as over his head (straight up or down on a vine always climbs). Off it, from just
+    // over the ledge he stands on (the lip he drops from) to the bottom of the screen, 1.5 jumps either side; falling, from his head
+    const mid = (x0 + x1) / 2;
+    const reach = JUMP_RISE * AHEAD_JUMPS * z;
+    a = m === 'climb' ? x0 - 70 * z : mid - len;
+    b = m === 'climb' ? head - reach : m === 'glide' ? head - 30 * z : feet - 34 * z;
+    c = m === 'climb' ? x1 + 70 * z : mid + len;
+    d = m === 'climb' ? feet + reach : v.cssH;
+  } else if (m === 'climb') {
     // up the vine: the stretch above him, and the leap off it either side of his hands
     a = x0 - 70 * z;
     b = head - JUMP_RISE * AHEAD_JUMPS * z;
@@ -796,6 +830,8 @@ export function cornerBubble(v: GuideView, w: number, h: number, safe: SafeArea,
 export function hoverOrder(v: GuideView): ('above' | 'below' | 'left' | 'right')[] {
   const back = v.facing > 0 ? 'left' : 'right';
   const front = v.facing > 0 ? 'right' : 'left';
+  // (a way down: above him first, then beside him; under him is the way on, R-165.456)
+  if (v.travel === 'down') return ['above', back, front, 'below'];
   return v.cssH > v.cssW ? ['above', back, 'below', front] : [back, 'above', 'below', front];
 }
 

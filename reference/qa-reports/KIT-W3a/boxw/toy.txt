@@ -1,0 +1,74 @@
+TAP version 13
+# BUILT normal 1 w3-31-sig-lip-fall: 1026-1186 y3257 | 835-1016 y3519 | 622-765 y3450 | 404-609 y3799; drops 262, -69, 349
+# BUILT normal 1 w3-31-sig-ledge-leap: 24-200 y4146 | 200-382 y4218 | 382-563 y4289 | 674-895 y4506; drops 72, 71, 217
+# BUILT easy 1 w3-31-sig-lip-fall: 24-184 y3538 | 194-423 y3800 | 493-684 y3733 | 697-950 y4082; drops 262, -67, 349
+# BUILT easy 1 w3-31-sig-ledge-leap: 820-996 y4429 | 638-820 y4501 | 457-638 y4572 | 77-346 y4789; drops 72, 71, 217
+# BUILT normal 2 w3-31-sig-ledge-leap: 1054-1240 y3028 | 875-1054 y3098 | 704-875 y3160 | 374-597 y3330; drops 70, 62, 170
+# BUILT normal 2 w3-31-sig-lip-fall: 328-496 y3677 | 505-692 y3871 | 763-913 y3825 | 927-1146 y4073; drops 194, -46, 248
+# BUILT easy 2 w3-31-sig-ledge-leap: 24-210 y3309 | 210-389 y3379 | 389-560 y3441 | 667-938 y3611; drops 70, 62, 170
+# BUILT easy 2 w3-31-sig-lip-fall: 1088-1256 y3958 | 844-1079 y4152 | 575-773 y4106 | 294-561 y4354; drops 194, -46, 248
+# WIDEST w3-31-sig-lip-fall: 984 of 1026
+# WIDEST w3-31-sig-ledge-leap: 978 of 1026
+# PLANT normal 1: box w's bricks in S 2 with, 0 without; S short 13 with, 15 without; S asked 28 with, 30 without
+# PLANT easy 1: box w's bricks in S 2 with, 0 without; S short 26 with, 30 without; S asked 41 with, 45 without
+# Subtest: the toy's signature node holds both of box w's falling bricks, none twice, no refusal names any, each falls and sits in the dark
+ok 1 - the toy's signature node holds both of box w's falling bricks, none twice, no refusal names any, each falls and sits in the dark
+  ---
+  duration_ms: 262051.175401
+  type: 'test'
+  ...
+# Subtest: each of box w's built drops is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+not ok 2 - each of box w's built drops is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 7.04893
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31w.test.ts:104:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    past the tower's sight 300: normal 1: w3-31-sig-lip-fall drop 3 built 349 px; easy 1: w3-31-sig-lip-fall drop 3 built 349 px
+    + actual - expected
+    
+    + [
+    +   'normal 1: w3-31-sig-lip-fall drop 3 built 349 px',
+    +   'easy 1: w3-31-sig-lip-fall drop 3 built 349 px'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'normal 1: w3-31-sig-lip-fall drop 3 built 349 px'
+    1: 'easy 1: w3-31-sig-lip-fall drop 3 built 349 px'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31w.test.ts:117:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: box w's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+, each a different shape
+ok 3 - box w's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+, each a different shape
+  ---
+  duration_ms: 0.674925
+  type: 'test'
+  ...
+# Subtest: PLANTED: box w's two dropped from the toy's pool too -> none is laid, the 2 slots they filled are gone, and the signature goes short
+ok 4 - PLANTED: box w's two dropped from the toy's pool too -> none is laid, the 2 slots they filled are gone, and the signature goes short
+  ---
+  duration_ms: 123663.930211
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 388676.725409
+EXIT 1

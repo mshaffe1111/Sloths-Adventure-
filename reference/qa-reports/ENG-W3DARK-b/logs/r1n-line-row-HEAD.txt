@@ -1,0 +1,36 @@
+R1n: the REAL row, DRAFT_TABLE '3-1' kit 'w3' travel 'down'; its graphs: NONE
+R1n normal 1: clean beats 0/0 codeErrors 0 flags 0 other 0
+    laid=undefined
+R1n easy 1: clean beats 0/0 codeErrors 0 flags 0 other 0
+    laid=undefined
+R1n normal 2: clean beats 0/0 codeErrors 0 flags 0 other 0
+    laid=undefined
+R1n easy 2: clean beats 0/0 codeErrors 0 flags 0 other 0
+    laid=undefined
+R1n normal 3: clean beats 0/0 codeErrors 0 flags 0 other 0
+    laid=undefined
+R1n easy 3: clean beats 0/0 codeErrors 0 flags 0 other 0
+    laid=undefined
+R1n normal 4: clean beats 0/0 codeErrors 0 flags 0 other 0
+    laid=undefined
+R1n easy 4: clean beats 0/0 codeErrors 0 flags 0 other 0
+    laid=undefined
+R1n normal 5: clean beats 0/0 codeErrors 0 flags 0 other 0
+    laid=undefined
+R1n easy 5: clean beats 0/0 codeErrors 0 flags 0 other 0
+    laid=undefined
+R1n normal 6: clean beats 0/0 codeErrors 0 flags 0 other 0
+    laid=undefined
+R1n easy 6: clean beats 0/0 codeErrors 0 flags 0 other 0
+    laid=undefined
+R1n normal 7: clean beats 0/0 codeErrors 0 flags 0 other 0
+    laid=undefined
+R1n easy 7: clean beats 0/0 codeErrors 0 flags 0 other 0
+    laid=undefined
+R1n normal 8: clean beats 0/0 codeErrors 0 flags 0 other 0
+    laid=undefined
+R1n easy 8: clean beats 0/0 codeErrors 0 flags 0 other 0
+    laid=undefined
+R1n COUNTS: 16 rolls on the real row: 16 clean, 0 refused on FLAGS ONLY, 0 refused on something else, 0 threw; 16/16 lay every asked beat
+R1n FAMILIES (rolls of 16 carrying each):
+EXIT 0

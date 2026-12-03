@@ -359,6 +359,7 @@ export function buildKitStage(config: LevelConfig): GeneratedStage & { proto: Pr
         { x: R.light + 420, y: G - 300, r: 200, sleep: true, id: 2 },
         { x: bankC.x + 120, y: G - 420, r: 220, sleep: true, id: 3 },
       ],
+      glow: true,
     },
   ];
   // the bell room's old thorn vine, over the path past the bell (asleep, then it stirs and looks, on a long beat)

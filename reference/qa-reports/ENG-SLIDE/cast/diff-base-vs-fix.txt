@@ -1,0 +1,46 @@
+child  easy   base: pass 2/40 unlit 0 gaveUp 1 edgeTurns 0 rescues 80 | fix: pass 2/40 unlit 0 gaveUp 0 edgeTurns 0 rescues 75
+child  normal base: pass 15/40 unlit 0 gaveUp 0 edgeTurns 0 rescues 37 | fix: pass 16/40 unlit 0 gaveUp 0 edgeTurns 0 rescues 33
+middle easy   base: pass 1/40 unlit 1 gaveUp 0 edgeTurns 0 rescues 115 | fix: pass 1/40 unlit 1 gaveUp 0 edgeTurns 0 rescues 112
+middle normal base: pass 9/40 unlit 1 gaveUp 0 edgeTurns 0 rescues 52 | fix: pass 9/40 unlit 1 gaveUp 0 edgeTurns 0 rescues 52
+moved rows (base -> fix):
+  child easy 1: end shrine->shrine pass False->False time 276.6->277.5 rescues 2->1 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child easy 2: end shrine->shrine pass False->False time 323.4->314.4 rescues 3->3 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child easy 3: end shrine->shrine pass False->False time 262.3->264.1 rescues 2->2 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child easy 5: end shrine->shrine pass False->False time 291.4->259.3 rescues 3->1 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child easy 6: end shrine->shrine pass False->False time 246.2->291.8 rescues 4->3 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child easy 7: end shrine->shrine pass False->False time 257.9->222.7 rescues 2->2 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child easy 8: end shrine->shrine pass False->False time 312.2->275.6 rescues 2->1 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child easy 10: end shrine->shrine pass False->False time 238.8->270.7 rescues 1->2 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child easy 12: end shrine->shrine pass False->False time 210.2->201.4 rescues 2->2 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child easy 15: end shrine->shrine pass False->False time 263.3->233.8 rescues 4->3 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child easy 18: end shrine->shrine pass False->False time 305.7->269.9 rescues 2->3 unlit 0->0 gaveUp 1->0 edgeTurns 0->0
+  child easy 20: end shrine->shrine pass False->False time 210.1->264 rescues 1->2 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child easy 22: end shrine->shrine pass False->False time 289.7->320.8 rescues 3->3 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child easy 27: end shrine->shrine pass False->False time 283.1->299 rescues 3->3 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child easy 30: end shrine->shrine pass False->False time 216.1->238.6 rescues 1->1 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child easy 35: end shrine->shrine pass False->False time 260->241.5 rescues 1->1 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child easy 36: end shrine->shrine pass False->False time 283.5->260.6 rescues 4->3 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child easy 39: end shrine->shrine pass False->False time 303.4->268.2 rescues 3->2 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child easy 40: end shrine->shrine pass False->False time 223->265.2 rescues 1->1 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child normal 6: end shrine->shrine pass True->True time 237.3->231 rescues 0->0 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child normal 9: end shrine->shrine pass False->False time 270.6->268.8 rescues 1->1 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child normal 17: end shrine->shrine pass True->True time 334.1->323.3 rescues 0->0 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child normal 27: end shrine->shrine pass False->False time 283.3->261.8 rescues 3->1 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child normal 29: end shrine->shrine pass False->False time 255.8->258.3 rescues 2->2 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child normal 30: end shrine->shrine pass False->True time 239.8->268.9 rescues 1->0 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child normal 31: end shrine->shrine pass False->False time 281.4->257.2 rescues 2->1 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child normal 32: end shrine->shrine pass False->False time 226.8->225.5 rescues 1->1 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child normal 37: end shrine->shrine pass False->False time 235.2->228.1 rescues 1->1 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  child normal 38: end shrine->shrine pass True->True time 244.1->245.9 rescues 0->0 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  middle easy 2: end shrine->shrine pass False->False time 288.7->267.6 rescues 5->4 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  middle easy 6: end shrine->shrine pass False->False time 256.1->194.2 rescues 5->2 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  middle easy 9: end shrine->shrine pass False->False time 213.8->224.5 rescues 1->2 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  middle easy 14: end shrine->shrine pass False->False time 196.9->185.6 rescues 2->1 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  middle easy 20: end shrine->shrine pass False->False time 186->195.4 rescues 2->2 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  middle easy 22: end shrine->shrine pass False->False time 235.5->239.5 rescues 3->3 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  middle easy 25: end shrine->shrine pass False->False time 219.8->255.7 rescues 3->4 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  middle easy 34: end shrine->shrine pass False->False time 248.2->249.8 rescues 4->4 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  middle normal 6: end shrine->shrine pass True->True time 147.5->148.9 rescues 0->0 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  middle normal 18: end shrine->shrine pass False->False time 176.3->167 rescues 1->1 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  middle normal 27: end shrine->shrine pass False->False time 246.6->246.9 rescues 5->5 unlit 0->0 gaveUp 0->0 edgeTurns 0->0
+  middle normal 39: end shrine->shrine pass False->False time 212.3->213.7 rescues 2->2 unlit 0->0 gaveUp 0->0 edgeTurns 0->0

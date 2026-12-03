@@ -1,0 +1,1 @@
+npx tsx --test src/game/gen2/graph.test.ts

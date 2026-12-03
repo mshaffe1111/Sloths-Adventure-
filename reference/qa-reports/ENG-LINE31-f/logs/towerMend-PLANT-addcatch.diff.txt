@@ -1,0 +1,14 @@
+diff --git a/src/game/gen2/tower.ts b/src/game/gen2/tower.ts
+index 354a9eeb2..19ddeb22f 100644
+--- a/src/game/gen2/tower.ts
++++ b/src/game/gen2/tower.ts
+@@ -500,7 +500,8 @@ export function towerCatches(flow: 'up' | 'down', platforms: readonly Platform[]
+   //  (Easy 2; Easy 4 the same, 477 px), ENG-CATCH-b. Kept only if it leaves fewer misses of the down tower's invariant, ENG-CATCH-c)
+   const left = (cs: readonly Catch[]) => downInvariant([...withoutMerged(platforms, cs), ...cs.map((c, k) => ({ id: -1 - k, x: c.x, y: c.y, width: c.w, height: 24, type: 'solid' }) as Platform)], vines, turns, floorY, width);
+   const before = left(first);
+-  if (!before.length) return first;
++  // PLANT (ENG-LINE31-f, scratch only): a broken mend that touches a lay with no miss: adds one catch
++  if (!before.length) return [...first, { x: 0, y: first[0].y + 200, w: 60, level: first[0].level }];
+   const again = layCatches(true, flow, platforms, vines, floorY, width, gaps, level, sealed, keepOut, turns);
+   const after = left(again);
+   const better = after.length < before.length;

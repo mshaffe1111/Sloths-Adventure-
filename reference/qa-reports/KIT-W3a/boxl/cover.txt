@@ -1,0 +1,80 @@
+TAP version 13
+# COVER normal 1: dark 2, descent y 580-10402 (9822 px), in the dark 1878 px = 19%
+# ROLL normal 1: 0 breaches; dark 2 [471-1152 y1123-2061 L9 | 190-926 y6683-7623 L7] flagsInDark 2
+#   
+#   secs: 
+# COVER easy 1: dark 2, descent y 580-10819 (10239 px), in the dark 1878 px = 18%
+# ROLL easy 1: 0 breaches; dark 2 [423-1200 y1123-2061 L10 | 129-961 y6683-7623 L10] flagsInDark 4
+#   
+#   secs: 
+# COVER normal 2: dark 3, descent y 580-10135 (9555 px), in the dark 2531 px = 26%
+# ROLL normal 2: 0 breaches; dark 3 [24-771 y1123-1986 L6 | 168-918 y5611-6456 L6 | 386-1114 y8132-8955 L12] flagsInDark 3
+#   
+#   secs: 
+# COVER easy 2: dark 3, descent y 580-10486 (9906 px), in the dark 2531 px = 26%
+# ROLL easy 2: 0 breaches; dark 3 [24-867 y1123-1986 L6 | 216-1062 y5611-6456 L7 | 262-1086 y8483-9306 L12] flagsInDark 3
+#   
+#   secs: 
+# COVER normal 3: dark 4, descent y 580-11100 (10520 px), in the dark 3366 px = 32%
+# ROLL normal 3: 0 breaches; dark 4 [324-1033 y607-1442 L3 | 168-882 y1659-2514 L7 | 153-820 y3497-4308 L8 | 264-957 y6812-7677 L6] flagsInDark 4
+#   
+#   secs: 
+# COVER easy 3: dark 4, descent y 580-11030 (10450 px), in the dark 3366 px = 32%
+# ROLL easy 3: 0 breaches; dark 4 [228-1033 y607-1442 L3 | 446-1256 y1659-2514 L6 | 103-866 y3497-4308 L8 | 467-1256 y6742-7607 L4] flagsInDark 5
+#   
+#   secs: 
+# COVER normal 4: dark 3, descent y 580-10548 (9968 px), in the dark 2200 px = 22%
+# ROLL normal 4: 0 breaches; dark 3 [436-1181 y1123-1988 L8 | 506-1227 y1689-2519 L8 | 169-879 y6120-6924 L8] flagsInDark 3
+#   
+#   secs: 
+# COVER easy 4: dark 3, descent y 580-10618 (10038 px), in the dark 2200 px = 22%
+# ROLL easy 4: 0 breaches; dark 3 [24-865 y1123-1988 L5 | 94-911 y1689-2519 L5 | 169-975 y6190-6994 L7] flagsInDark 2
+#   
+#   secs: 
+# COVER normal 5: dark 4, descent y 580-10893 (10313 px), in the dark 3350 px = 32%
+# ROLL normal 5: 0 breaches; dark 4 [349-1103 y607-1449 L4 | 183-916 y1666-2478 L8 | 307-1033 y3989-4829 L11 | 112-822 y8612-9468 L6] flagsInDark 4
+#   
+#   secs: 
+# COVER easy 5: dark 4, descent y 580-10823 (10243 px), in the dark 3350 px = 33%
+# ROLL easy 5: 0 breaches; dark 4 [253-1103 y607-1449 L4 | 427-1256 y1666-2478 L5 | 408-1230 y3989-4829 L9 | 24-830 y8542-9398 L6] flagsInDark 6
+#   
+#   secs: 
+# COVER normal 6: dark 2, descent y 580-9937 (9357 px), in the dark 1632 px = 17%
+# ROLL normal 6: 0 breaches; dark 2 [476-1154 y1123-1949 L8 | 135-850 y7250-8056 L4] flagsInDark 2
+#   
+#   secs: 
+# COVER easy 6: dark 2, descent y 580-10713 (10133 px), in the dark 1632 px = 16%
+# ROLL easy 6: 0 breaches; dark 2 [428-1202 y1123-1949 L8 | 24-835 y8026-8832 L4] flagsInDark 2
+#   
+#   secs: 
+# COVER normal 7: dark 3, descent y 580-10178 (9598 px), in the dark 2541 px = 26%
+# ROLL normal 7: 0 breaches; dark 3 [346-1088 y607-1425 L4 | 170-889 y1642-2502 L8 | 181-915 y4902-5765 L9] flagsInDark 3
+#   
+#   secs: 
+# COVER easy 7: dark 3, descent y 580-10169 (9589 px), in the dark 2541 px = 26%
+# ROLL easy 7: 0 breaches; dark 3 [250-1088 y607-1425 L4 | 441-1256 y1642-2502 L6 | 171-1001 y4968-5831 L6] flagsInDark 4
+#   
+#   secs: 
+# COVER normal 8: dark 4, descent y 580-10813 (10233 px), in the dark 3347 px = 33%
+# ROLL normal 8: 0 breaches; dark 4 [397-1050 y607-1471 L4 | 215-968 y1688-2517 L9 | 526-1256 y4922-5740 L3 | 223-929 y8354-9190 L5] flagsInDark 4
+#   
+#   secs: 
+# COVER easy 8: dark 4, descent y 580-10813 (10233 px), in the dark 3347 px = 33%
+# ROLL easy 8: 0 breaches; dark 4 [301-1050 y607-1471 L3 | 71-920 y1688-2517 L8 | 115-941 y4922-5740 L6 | 271-1073 y8354-9190 L6] flagsInDark 3
+#   
+#   secs: 
+# Subtest: trace
+ok 1 - trace
+  ---
+  duration_ms: 42422.892967
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 43387.356402

@@ -1,0 +1,62 @@
+TAP version 13
+# TEACH31 counts: 16 rolls x 3 lines, 0 misses
+#   normal 1: still w3-arrive-3-1 x705 TEACH; drop w3-still-dark-3-1 x724 TEACH; puff w3-ledge x1047 TEACH
+#   easy 1: still w3-arrive-3-1 x705 TEACH; drop w3-still-dark-3-1 x719 TEACH; puff w3-ledge x999 TEACH
+#   normal 2: still w3-arrive-3-1 x724 TEACH; drop w3-still-dark-3-1 x818 TEACH; puff w3-ledge x1026 TEACH
+#   easy 2: still w3-arrive-3-1 x724 TEACH; drop w3-still-dark-3-1 x813 TEACH; puff w3-ledge x978 TEACH
+#   normal 3: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x769 TEACH; puff w3-ledge x1033 TEACH
+#   easy 3: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x764 TEACH; puff w3-ledge x985 TEACH
+#   normal 4: still w3-arrive-3-1 x722 TEACH; drop w3-still-dark-3-1 x806 TEACH; puff w3-ledge x1053 TEACH
+#   easy 4: still w3-arrive-3-1 x722 TEACH; drop w3-still-dark-3-1 x802 TEACH; puff w3-ledge x1005 TEACH
+#   normal 5: still w3-arrive-3-1 x710 TEACH; drop w3-still-dark-3-1 x752 TEACH; puff w3-ledge x1038 TEACH
+#   easy 5: still w3-arrive-3-1 x710 TEACH; drop w3-still-dark-3-1 x747 TEACH; puff w3-ledge x990 TEACH
+#   normal 6: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x772 TEACH; puff w3-ledge x1046 TEACH
+#   easy 6: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x767 TEACH; puff w3-ledge x998 TEACH
+#   normal 7: still w3-arrive-3-1 x713 TEACH; drop w3-still-dark-3-1 x764 TEACH; puff w3-ledge x1032 TEACH
+#   easy 7: still w3-arrive-3-1 x713 TEACH; drop w3-still-dark-3-1 x760 TEACH; puff w3-ledge x984 TEACH
+#   normal 8: still w3-arrive-3-1 x713 TEACH; drop w3-still-dark-3-1 x775 TEACH; puff w3-ledge x1031 TEACH
+#   easy 8: still w3-arrive-3-1 x713 TEACH; drop w3-still-dark-3-1 x770 TEACH; puff w3-ledge x983 TEACH
+# TEACH31 DISTANCE counts: 16 rolls x 3 lines, 0 misses
+#   normal 1: still r565->1465 (900, hurts 0); drop r928->2811 (1883, hurts 0); puff r7109->11081 (3972, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 1: still r565->1465 (900, hurts 0); drop r928->2811 (1883, hurts 0); puff r7338->11405 (4067, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 2: still r584->1566 (982, hurts 0); drop r1023->3016 (1993, hurts 0); puff r7303->11293 (3990, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 2: still r584->1566 (982, hurts 0); drop r1023->3016 (1993, hurts 0); puff r7554->11638 (4084, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 3: still r576->1531 (955, hurts 0); drop r984->2938 (1954, hurts 0); puff r7241->11199 (3958, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 3: still r576->1531 (955, hurts 0); drop r984->2938 (1954, hurts 0); puff r7469->11523 (4054, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 4: still r582->1549 (967, hurts 0); drop r1014->2985 (1971, hurts 0); puff r7287->11287 (4000, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 4: still r582->1549 (967, hurts 0); drop r1014->2985 (1971, hurts 0); puff r7516->11611 (4095, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 5: still r570->1491 (921, hurts 0); drop r951->2880 (1929, hurts 0); puff r7172->11180 (4008, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 5: still r570->1491 (921, hurts 0); drop r951->2880 (1929, hurts 0); puff r7408->11513 (4105, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 6: still r576->1530 (954, hurts 0); drop r984->2961 (1977, hurts 0); puff r7254->11238 (3984, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 6: still r576->1530 (954, hurts 0); drop r984->2961 (1977, hurts 0); puff r7483->11562 (4079, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 7: still r573->1507 (934, hurts 0); drop r968->2906 (1938, hurts 0); puff r7209->11157 (3948, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 7: still r573->1507 (934, hurts 0); drop r968->2906 (1938, hurts 0); puff r7437->11481 (4044, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 8: still r573->1497 (924, hurts 0); drop r967->2915 (1948, hurts 0); puff r7233->11228 (3995, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 8: still r573->1497 (924, hurts 0); drop r967->2915 (1948, hurts 0); puff r7461->11552 (4091, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+# Subtest: every W3_TEACH line has words in the kit (the socket test's premise)
+ok 1 - every W3_TEACH line has words in the kit (the socket test's premise)
+  ---
+  duration_ms: 0.661206
+  type: 'test'
+  ...
+# Subtest: on every roll of 3-1's real row, both settings, every W3_TEACH line is laid on a tip socket and said as the stage's TEACH
+ok 2 - on every roll of 3-1's real row, both settings, every W3_TEACH line is laid on a tip socket and said as the stage's TEACH
+  ---
+  duration_ms: 102337.838159
+  type: 'test'
+  ...
+# Subtest: on every roll of 3-1's real row, both settings, every teach line is said 800+ px of route before its thing, nothing that hurts between, in order
+ok 3 - on every roll of 3-1's real row, both settings, every teach line is said 800+ px of route before its thing, nothing that hurts between, in order
+  ---
+  duration_ms: 78568.529659
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 181947.173805

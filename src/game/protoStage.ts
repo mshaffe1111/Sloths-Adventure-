@@ -57,8 +57,8 @@ import { buildSinkhole, w3Pick } from './w3Sections.ts';
 import { addKitPlatforms, roomBox, type Anchor, type KitExtras, type RoomSpec, type RoomTips } from './puzzleKit.ts';
 
 /** every stage built the new way so far (behind the New stages switch): stage id -> its plan */
-export type StagePlan = '1-1' | '1-9' | '3-1' | '3-2' | '3-3' | '3-4' | '3-5' | '3-6' | '3-7' | '3-8' | '3-9' | '4-1' | '4-2' | '4-3' | '4-4' | '4-5' | '4-6' | '4-7' | '4-8' | '4-9' | '5-1' | '5-2' | '5-3' | '5-4' | '5-5' | '6-8' | '7-4' | '8-4';
-export const HAND_STAGES: Record<string, StagePlan> = { '1-1': '1-1', '3-1': '3-1', '3-2': '3-2', '3-3': '3-3', '3-4': '3-4', '3-5': '3-5', '3-6': '3-6', '3-7': '3-7', '3-8': '3-8', '3-9': '3-9', '4-1': '4-1', '4-2': '4-2', '4-3': '4-3', '4-4': '4-4', '4-5': '4-5', '4-6': '4-6', '4-7': '4-7', '4-8': '4-8', '4-9': '4-9', '5-1': '5-1', '5-2': '5-2', '5-3': '5-3', '5-4': '5-4', '6-8': '6-8' };
+export type StagePlan = '1-1' | '1-9' | '3-2' | '3-3' | '3-4' | '3-5' | '3-6' | '3-7' | '3-8' | '3-9' | '4-1' | '4-2' | '4-3' | '4-4' | '4-5' | '4-6' | '4-7' | '4-8' | '4-9' | '5-1' | '5-2' | '5-3' | '5-4' | '5-5' | '6-8' | '7-4' | '8-4';
+export const HAND_STAGES: Record<string, StagePlan> = { '1-1': '1-1', '3-2': '3-2', '3-3': '3-3', '3-4': '3-4', '3-5': '3-5', '3-6': '3-6', '3-7': '3-7', '3-8': '3-8', '3-9': '3-9', '4-1': '4-1', '4-2': '4-2', '4-3': '4-3', '4-4': '4-4', '4-5': '4-5', '4-6': '4-6', '4-7': '4-7', '4-8': '4-8', '4-9': '4-9', '5-1': '5-1', '5-2': '5-2', '5-3': '5-3', '5-4': '5-4', '6-8': '6-8' };
 // 5-5 Caught in Silk (w5Stages.ts): the cocoons and the pouch scene
 HAND_STAGES['5-5'] = '5-5';
 // 7-4 The Way Down (Matt, 2026-10-29: not a climb; the floor crumbles into a slide seen from behind: w7Slide.ts)
@@ -1916,7 +1916,7 @@ function buildPlan(config: LevelConfig, seed: number, plan: StagePlan, easy = fa
     go(seg, true);
     // a glowworm every 450 px or so along the flat too, so once they wake the whole way is lit
     for (let gx = zx0 + 450; gx < x - 150; gx += 450) if (!lights.some((l) => Math.abs(l.x - gx) < 220)) glow(gx);
-    GZ.push({ kind: 'dark', x0: zx0, x1: x - 40, top: G - 700, bottom: G + 260, baseY: G, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, lights });
+    GZ.push({ kind: 'dark', x0: zx0, x1: x - 40, top: G - 700, bottom: G + 260, baseY: G, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, lights, glow: true });
     // out of the dark before anything else (a flag never stands in it)
     run(220);
     if (opts.ferns) for (const sx of stops) bush(sx - BUSH_W.grotto / 2, 'grotto');
@@ -2051,33 +2051,6 @@ function buildPlan(config: LevelConfig, seed: number, plan: StagePlan, easy = fa
    * chain, a vine over a gap): the first-timer drowned before it where the first drop was not a run of stones (new, needs Matt's approval)
    */
   const deepTip = (at: number) => once('deep', () => hint(at - 260, 'No moss down there. Jump true!'));
-  /**
-   * World 3's first water (3-1, QA 2026-10-29: plain hops lost all three lives in about 10 s at 3-1's first gap over the stream, with no
-   * tip before it: Dot's line waited behind the spores' tip and the lessons, and the gap came 270 px out of the spore cloud, 56-64 px
-   * wide, a slot the eye barely sees). Dot's water line first, on open floor in the light (no spores, no dark, no stone to land on), two
-   * grotto rocks to hop on the way, then one level gap over the stream: a plain jump (40-45% of one, wider than the slot, well inside
-   * the shortest flick from a run), petals over it where the hop goes, and a wide landing. Every later water of the stage comes after it.
-   */
-  function firstWater() {
-    const x0 = x;
-    run(R.r(180, 220));
-    // (Dot's line about 1500 px, five seconds, before the edge: it may wait behind a lesson, she keeps ten seconds between lines)
-    once('deep', () => hint(x, 'No moss down there. Jump true!'));
-    for (let k = 0; k < 3; k++) {
-      run(R.r(240, 280));
-      logHop(R.i(34, 42));
-    }
-    run(R.r(300, 340));
-    const edge = x;
-    close();
-    const far = Math.round(edge + reachJump(0, false) * R.r(0.4, 0.45));
-    arc(edge - 40, far + 40, G - 110, 3);
-    open(far);
-    // (the landing: plain floor, nothing on it for a long hop that runs on)
-    run(R.r(340, 380));
-    expert += (x - x0) / RUN + 0.6;
-    pieces.push({ k: 'gorge', x0, x1: x });
-  }
   /** a stone pillar standing up out of the deep (no floor under it: the water below costs a life) */
   const deepStone = (x0: number, w: number, top: number) => {
     const p: Platform = { id: pid++, x: Math.round(x0), y: Math.round(top), width: Math.round(w), height: WATER + 40 - Math.round(top), type: 'solid', style: 'moss_stone' };
@@ -2174,7 +2147,7 @@ function buildPlan(config: LevelConfig, seed: number, plan: StagePlan, easy = fa
   const roomDark = (x0: number, x1: number, at: Array<[number, number]>) =>
     GZ.push({
       kind: 'dark', x0: Math.round(x0), x1: Math.round(x1), top: G - 760, bottom: G + 260, baseY: G, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0,
-      lights: at.map(([lx, ly]) => ({ x: Math.round(lx), y: Math.round(ly), r: 260, sleep: true, id: glowN++ })),
+      lights: at.map(([lx, ly]) => ({ x: Math.round(lx), y: Math.round(ly), r: 260, sleep: true, id: glowN++ })), glow: true,
     });
   /**
    * 3-2's glowing mushroom (the kit's carried light): a dark hollow the glowworms do not reach, and a bank too high to jump. The room shows
@@ -2326,60 +2299,6 @@ function buildPlan(config: LevelConfig, seed: number, plan: StagePlan, easy = fa
     }
   };
 
-  if (plan === '3-1') {
-    // 3-1 Into the Grotto: follow the glowworm light down into the grotto. Run and hop on the grotto's stones, wait out the sleepy
-    // spores, and in the twist meet the dark: stand still, and the glowworms wake.
-    // (The variety pass, 2026-10-28: two or three versions of each section, picked by the roll (w3Sections.ts); the stone pits have a
-    // one-jump way out of every gap (w3Stones); from the Develop on, real jumps over the grotto's stream (deepRun), World 3's step up
-    // from World 2.)
-    const v = W3P!;
-    beat('Start: the grotto mouth', () => {
-      rest(R.r(340, 380));  // (round 2: a shorter walk in, the opening was 2-3 quiet seconds)
-      W3D.push({ n: 'grottoMouth', x: x - 140, b: G + 8, w: 320 });
-      hint(x - 300, 'Into the grotto!');
-      w3Start(v.start);
-      flag();
-    });
-    beat('Learn: the grotto stones', () => {
-      if (v.learn === 0) w3Order(() => stumps(), () => busy(1), () => w3Stones([60, 120, 60], [0.5, 0.62]));
-      // (the mushroom first: its lesson well before the water's tip, which waits ten seconds after any line before it)
-      else { highRoadOver(); w3Stones([50, 90, 130, 80], [0.5, 0.62]); }
-      busy(1);
-      // (QA 2026-10-29: the stage's first water, taught, before anything else over the stream on every roll; late in the Learn, so the
-      // first lessons have had their say and Dot's line is not held back behind them)
-      firstWater();
-      flag();
-    });
-    beat('Develop: the sleepy spores', () => {
-      hint(x + 40, 'Mushrooms puff sleepy spores. Wait for them to clear');
-      sporeRest(R.r(440, 500));
-      if (v.develop === 0) w3Order(() => sporeGap(), () => w3Stones(R.shuffle([40, 100, 140, 80]), [0.55, 0.68]), () => sporeGap(true));
-      else if (v.develop === 1) w3Order(() => deepRun(3, 1), () => sporeGap(true), () => deepRun(3, 1));
-      else w3Order(() => w3Vines(), () => sporeGap(true), () => w3Vines());
-      flag();
-    });
-    beat('Twist: the dark', () => {
-      hint(x + 60, 'Too dark to see. Stand still and listen...');
-      // (the first dark is flat, stones in it; what comes round it changes with the roll: spores, the stream, or vines)
-      glowDark(R.r(1000, 1100), 0, { rocks: true });
-      if (v.twist === 0) { sporeGap(); glowDark(R.r(1250, 1400), 1, { rocks: true }); sporeGap(true); }
-      else if (v.twist === 1) { deepRun(3, 1); glowDark(R.r(1250, 1400), 2, { rocks: true }); }
-      else { w3Vines(); glowDark(R.r(1150, 1300), 1, { }); w3Vines(); }
-      flag();
-    });
-    beat('Finish', () => {
-      // (each version leans on one thing, drawn from a shuffle bag: lianas over the stream, the spores and the dark, or the deep)
-      const kits: Array<Array<() => void>> = [
-        [() => w3Vines(), () => { w3Vines(); busy(1); }, () => highRoadOver(), () => { w3Vines(); busy(1); }],
-        // (round 2: no long cloud to wait under here, it was most of the spore roll's quiet seconds: gaps in the spores, stones between)
-        [() => { sporeGap(true); w3Stones(R.shuffle([40, 80, 60]), [0.5, 0.6]); }, () => glowDark(R.r(1100, 1250), 1, { rocks: true }), () => { sporeGap(true); sporeGap(); }, () => { sporeGap(); deepRun(2, 1); }],
-        [() => deepRun(4, 2), () => w3Stones(R.shuffle([50, 110, 70, 130]), [0.5, 0.6]), () => deepRun(3, 1), () => busy(3, ['log', 'dip'])],
-      ];
-      w3Finish(EXPERT_SECONDS + 18, kits[v.finish], 3);
-      homeRun();
-    });
-  }
-
   if (plan === '3-2') {
     // 3-2 Glowworm Path: something is watching. First the dark alone (stop and listen, and the glowworms light the gaps), then the eyes
     // alone (hide in the ferns while they look), then both: stop inside a fern, where the eyes cannot see him and the glowworms can.
@@ -2394,7 +2313,6 @@ function buildPlan(config: LevelConfig, seed: number, plan: StagePlan, easy = fa
       flag();
     });
     beat('Learn: stop and listen', () => {
-      hint(x + 20, 'Too dark to see the way. Stand still and listen...');
       if (v.learn === 0) {
         glowDark(R.r(1150, 1300), 1, { rocks: true });
         busy(1);

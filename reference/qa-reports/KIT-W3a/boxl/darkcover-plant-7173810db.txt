@@ -1,0 +1,9 @@
+normal 1: 2 dark boxes, descent y 1180-10402, in the dark 20%; GAPS: y 2061-6683 (4622 px; 82 pieces x 0-1280); y 7623-10402 (2779 px; 39 pieces x 0-1280)
+  PLANT (first dark box taken away): 10% CAUGHT
+easy 1: 2 dark boxes, descent y 1180-10819, in the dark 19%; GAPS: y 2061-6683 (4622 px; 76 pieces x 0-1280); y 7623-10819 (3196 px; 45 pieces x 0-1280)
+  PLANT (first dark box taken away): 10% CAUGHT
+normal 6: 2 dark boxes, descent y 1180-9937, in the dark 18%; GAPS: y 1949-7250 (5301 px; 96 pieces x 0-1280); y 8056-9937 (1881 px; 35 pieces x 0-1280)
+  PLANT (first dark box taken away): 9% CAUGHT
+easy 6: 2 dark boxes, descent y 1180-10713, in the dark 17%; GAPS: y 1949-8026 (6077 px; 113 pieces x 0-1280); y 8832-10713 (1881 px; 33 pieces x 0-1280)
+  PLANT (first dark box taken away): 8% CAUGHT
+DARKCOVER: worst 17% over 4 rolls (target 100%); plants all CAUGHT

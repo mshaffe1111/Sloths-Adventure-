@@ -1,0 +1,6 @@
+# cmd: npx tsx tools/engine/storyTipScan.ts --check
+# tree: 27ef8b239c06 (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
+# start: 2:57:44 PM ET Thu 12-03
+storyTipScan: 0 laid tip line(s) dropped on Tips (Normal's default) over 17 listed stage(s), 158 laid line(s) read
+# end: 2:58:12 PM ET (28 s)
+EXIT 0

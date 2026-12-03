@@ -1,0 +1,13 @@
+normal:21: plat 203->202 removed 3 added 2 secsSame true other []
+  removed: solid 359-539@2614 free | solid 205-385@6454 free | solid 261-359@2722 free
+  added:   solid 269-539@2614 free | solid 185-395@6454 free
+easy:2: plat 169->169 removed 1 added 1 secsSame true other []
+  removed: solid 689-773@9600 free
+  added:   solid 619-773@9600 free
+easy:6: plat 177->176 removed 2 added 1 secsSame true other []
+  removed: solid 313-516@3115 free | solid 212-251@3265 free
+  added:   solid 212-493@3050 free
+easy:20: plat 185->183 removed 4 added 2 secsSame true other []
+  removed: solid 309-518@3104 free | solid 312-523@5727 free | solid 216-247@3254 free | solid 216-263@5877 free
+  added:   solid 216-489@3040 free | solid 216-492@5660 free
+keys id,x,y,width,height,type,style

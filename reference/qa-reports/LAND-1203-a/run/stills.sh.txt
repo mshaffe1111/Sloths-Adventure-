@@ -1,0 +1,10 @@
+#!/bin/bash
+# R-165.678's owed stills: waits for phase 1 (the alone-runs), then a development build of the batch (ENG-HUD31-a's recipe) into the scratchpad,
+# then hudPin.mjs per still (fresh load each): 3-1 layout 3 (ENG-HUD31-a's roll) and 1-1 layout 0, sideways and upright, under the hearts and under the badge
+cd /home/user/Sloths-Adventure-
+until grep -q 'phase1 done' /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/progress.txt; do sleep 15; done
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh h0-devbuild 'NODE_ENV=development BASE_PATH=/Sloths-Adventure-/ npx vite build --mode development --outDir /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/dist-dev --emptyOutDir'
+for st in "3-1 3" "1-1 0"; do set -- $st; for o in side up; do for t in heart medal; do
+  /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh h-$1-L$2-$o-$t "node reference/qa-reports/LAND-1203-a/hudPin.mjs /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/dist-dev $1 $2 normal $o $t reference/qa-reports/LAND-1203-a/stills/$1-L$2-$o-$t.jpg"
+done; done; done
+echo "stills done $(TZ=America/New_York date)" >> /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/progress.txt

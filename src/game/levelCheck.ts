@@ -24,7 +24,7 @@ import { checkRooms, kitSolved, type KitWall } from './puzzleCheck.ts';
 import { hopLimit, lianasOver, lianasOverLogs, onRiver } from './river.ts';
 import { logCatches } from './gen2/riverLay.ts';
 import { skillGuaranteedAt, skillHeldAt } from './skills.ts';
-import { idleTime, isDamaging, sporeClearTime, SPORE_CLEAR_MIN, isStatic, tideCrossTime, CRUMBLE_TILE_W, CRUMBLE_RUN_MAX, CRUMBLE_STEP } from './zones.ts';
+import { idleTime, isDamaging, sporeClearTime, SPORE_CLEAR_MIN, isStatic, keepsClear, tideCrossTime, CRUMBLE_TILE_W, CRUMBLE_RUN_MAX, CRUMBLE_STEP } from './zones.ts';
 import {
   PHYS,
   SAFE,
@@ -95,6 +95,15 @@ const LIFT_SLACK = 30;
 export const PICKUP_APART = 36;
 /** the clear approach kept around the start, every flag and the exit: no animal's patch comes closer than this */
 export const SAFE_APPROACH = 200;
+
+/** is there standing floor at height y under the whole of x0..x1 (still pieces only, joined end to end within 2 px)? */
+function floorUnder(plats: readonly Platform[], y: number, x0: number, x1: number): boolean {
+  const spans = plats.filter((p) => Math.abs(p.y - y) < 3 && p.type !== 'moving' && p.type !== 'drift' && p.type !== 'fragile' && !p.broken)
+    .map((p) => [p.x, p.x + p.width] as const).sort((a, b) => a[0] - b[0]);
+  let at = x0;
+  for (const [a, b] of spans) { if (a > at + 2) break; at = Math.max(at, b); if (at >= x1) return true; }
+  return false;
+}
 
 const ext = (p: Platform): [number, number] =>
   p.type === 'moving'
@@ -892,6 +901,9 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     for (const r of stage.ropes ?? []) {
       if (firstWalk && r.required && !ropesCount) errors.push(`rope #${r.id} is needed here, but the player may not have learned the skill yet`);
       if (!ropesCount) continue;
+      // (a rope hung over walkable floor its whole length, 3-2's roof root (gen2 place 'root'), crosses no gap: the floor under it already
+      //  joins its ends, so it adds no edge and is no fault. Read from the floor, never the rope's look)
+      if (floorUnder(plats, r.g0, r.x0, r.x1)) continue;
       const gapStart = r.x0 + ROPE_OVERLAP;
       const gapEnd = r.x1 - ROPE_OVERLAP;
       const left = plats.filter((p) => Math.abs(p.y - r.g0) < 3 && Math.abs(ext(p)[1] - gapStart) < 8);
@@ -1184,10 +1196,10 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     }
     if (z.active > 3.0) errors.push(`${at}: stays active ${z.active}s, longer than a player should have to wait`);
     if (z.kind === 'wind' && z.force > 160) errors.push(`${at}: gust of ${z.force} px/s is too strong`);
-    for (const e of stage.enemies) {
+    for (const e of keepsClear(z) ? stage.enemies : []) {
       if (e.x > z.x0 - 30 && e.x < z.x1 + 30 && e.y > (isDamaging(z) ? z.baseY - 150 : z.top) && e.y < z.bottom + 60) errors.push(`enemy #${e.id} stands inside the ${at}`);
     }
-    for (const c of stage.checkpoints ?? []) {
+    for (const c of keepsClear(z) ? stage.checkpoints ?? [] : []) {
       if (c.x > z.x0 && c.x < z.x1 && c.y > z.top && c.y < z.bottom) errors.push(`a checkpoint flag stands inside the ${at}`);
     }
     // every gap the zone covers: a plain jump must cross it, and a headwind must still leave the double jump a way over

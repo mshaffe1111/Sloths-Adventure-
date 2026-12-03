@@ -1,3 +1,4 @@
+import { safeLabelX } from './labelSafe.ts';
 import { FONT_UI } from './fonts.ts';
 /**
  * The way out at the end of a stage: each world's own painted gate (stageArt.ts drawGateArt, hf-art-stage 2026-10-29, VI-10), shut while
@@ -88,9 +89,11 @@ export function drawSanctuaryDoor(ctx: CanvasRenderingContext2D, time: number, l
   // (inside the way through, a little over his head, not above the gate: on a phone held sideways the top of the gate is up under the
   // HUD when he stands at it, and the prompt was crowded in with it)
   const y = BASE_Y - GATE_H * 0.62 + bounce;
-  ctx.strokeText(text, 0, y);
+  // (kept inside the screen near its edge, the caret still over the door: labelSafe.ts)
+  const tx = safeLabelX(ctx, text, 0);
+  ctx.strokeText(text, tx, y);
   ctx.fillStyle = '#fde047';
-  ctx.fillText(text, 0, y);
+  ctx.fillText(text, tx, y);
   ctx.beginPath();
   ctx.moveTo(-6, y + 12);
   ctx.lineTo(6, y + 12);

@@ -1,0 +1,45 @@
+TAP version 13
+# DARK31 normal 4: 1 dark zone(s), descent 100% dark
+# DARK31 easy 4: 1 dark zone(s), descent 100% dark
+# DARK31 normal 7: 1 dark zone(s), descent 100% dark
+# DARK31 easy 7: 1 dark zone(s), descent 100% dark
+# DARK31 normal 8: 1 dark zone(s), descent 100% dark
+# DARK31 easy 8: 1 dark zone(s), descent 100% dark
+# DARK31 normal 9: 1 dark zone(s), descent 100% dark
+# DARK31 easy 9: 1 dark zone(s), descent 100% dark
+# DARK31 normal 11: 1 dark zone(s), descent 100% dark
+# DARK31 easy 11: 1 dark zone(s), descent 100% dark
+# DARK31 normal 18: 1 dark zone(s), descent 100% dark
+# DARK31 easy 18: 1 dark zone(s), descent 100% dark
+# DARK31 normal 26: 1 dark zone(s), descent 100% dark
+# DARK31 easy 26: 1 dark zone(s), descent 100% dark
+# DARK31 normal 27: 1 dark zone(s), descent 100% dark
+# DARK31 easy 27: 1 dark zone(s), descent 100% dark
+# DARK31 counts: 16/16 rolls on the bar
+# DARK31 PLANT normal 4: 2 dark zone(s), descent 95% dark, gaps y 6116-6587, pieces outside 24,6164 223,6329 499,6329 693,6560 -> CAUGHT
+# DARK31 PLANT easy 4: 2 dark zone(s), descent 95% dark, gaps y 6104-6575, pieces outside 24,6152 223,6317 547,6317 789,6548 -> CAUGHT
+# DARK31 PLANT normal 7: 2 dark zone(s), descent 98% dark, gaps y 6144-6288, pieces outside 24,6192 675,6198 855,6198 403,6198 -> CAUGHT
+# DARK31 PLANT easy 7: 2 dark zone(s), descent 95% dark, gaps y 6132-6623, pieces outside 208,6180 407,6349 731,6349 972,6596 -> CAUGHT
+# DARK31 PLANT counts: 4/4 caught
+# Subtest: 3-1's real row: ONE dark zone, and the descent past the mouth 100% inside it but the shrine's lit floor (the list's first 8 entries)
+ok 1 - 3-1's real row: ONE dark zone, and the descent past the mouth 100% inside it but the shrine's lit floor (the list's first 8 entries)
+  ---
+  duration_ms: 16204.135413
+  type: 'test'
+  ...
+# Subtest: PLANTED: w3-31-shaft-drops built without its darkEnds -> the dark bar goes red on every roll that lays it
+ok 2 - PLANTED: w3-31-shaft-drops built without its darkEnds -> the dark bar goes red on every roll that lays it
+  ---
+  duration_ms: 1704.613276
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20789.491159
+EXIT 0

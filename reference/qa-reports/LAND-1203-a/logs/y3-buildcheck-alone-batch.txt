@@ -1,0 +1,10 @@
+# cmd: /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/alone.sh; echo "loadavg $(cat /proc/loadavg)"; node tools/perf/buildcheck.mjs
+# tree: 7472e3da2e01 (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
+# start: 4:18:12 PM ET Thu 12-03
+pgrep at start: 0 processes; uptime:  21:18:12 up  2:03,  0 user,  load average: 0.49, 2.64, 4.62
+loadavg 0.49 2.64 4.62 1/128 2596
+buildcheck (1-1, budget p95 <= 150 ms at CPU x4): PASS
+  normal: p50 48 ms, p95 120 ms, max 125 ms (30 builds, CPU x4)
+  easy: p50 42 ms, p95 60 ms, max 61 ms (30 builds, CPU x4)
+# end: 4:18:19 PM ET (7 s)
+EXIT 0

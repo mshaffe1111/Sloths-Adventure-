@@ -33,9 +33,7 @@ export const FIRST_OF: Readonly<Record<string, string>> = {
   'hint.2-2.upstream': 'upstream',
   'hint.2-2.pads': 'lilyPads',
   // World 3
-  'hint.3-1.dark': 'dark',
   'hint.3-1.spores': 'spores',
-  'eng.glow.woke': 'glowworms',
   'hint.3-2.eyes': 'eyes',
   'eng.watch.hide.fern': 'eyes',
   'hint.3-3.prowler': 'prowler',
@@ -114,7 +112,9 @@ export const FIRST_OF: Readonly<Record<string, string>> = {
   'Sticky webs! They slow you down.': 'web',
   'The tide rises and falls.': 'tide',
   'So dark. Follow the fireflies.': 'firefly',
-  'Too dark to see. Stand still and listen...': 'dark',
+  'Too dark? Stand still. The glowworms will wake.': 'dark',
+  // (the story keeper's 3-1.teach.still, World 3's kit: the dark's own teach, so the zone's fallback is never said after it, zoneLine)
+  'Stand still. Glowworms wake for still sloths!': 'dark',
   'These tiles crumble!': 'crumbleTiles',
   'Sleepy spores puff out here.': 'spores',
   'Gusts blow on a beat. Watch the leaves.': 'gusts',
@@ -138,7 +138,6 @@ export const REMINDS_OF: Readonly<Record<string, string>> = {
   'hint.2-8.deep': 'lesson:water',
   'hint.2-9.kick': 'spearGuard',
   // World 3
-  'hint.3-2.dark': 'dark',
   'hint.3-2.fern': 'eyes',
   'Hide! Into a fern!': 'eyes',
   'hint.3-6.dark': 'glowworms',
@@ -209,13 +208,58 @@ export const ZONE_LINE: Readonly<Record<string, string>> = {
   web: 'Sticky webs! They slow you down.',
   tide: 'The tide rises and falls.',
   dark: 'So dark. Follow the fireflies.',
-  darkStill: 'Too dark to see. Stand still and listen...',
+  /** the story keeper's 3.dark.fallback (reference/story/lines-3-1.md, t-story 3557af5c), word for word: a dark zone whose lights sleep */
+  darkStill: 'Too dark? Stand still. The glowworms will wake.',
   crumble: 'These tiles crumble!',
   spore: 'Sleepy spores puff out here.',
   wind: 'Gusts blow on a beat. Watch the leaves.',
   geyser: 'Vents erupt on a beat.',
   bolt: 'Lightning strikes where the rods charge.',
 };
+
+/**
+ * The zone line said the first time a zone of a kind is close (engine.ts), or undefined: a dark zone whose lights sleep says `darkStill`.
+ * A zone line is the FALLBACK for a lesson the stage did not teach itself, so it is never said where the stage's own teach line
+ * (StageHint.teach) about the same thing (FIRST_OF) already played on this stage (`played`: the engine's tip memory). The story keeper,
+ * lines-3-1.md (t-story 3557af5c): 3.dark.fallback, "Never where 3-1.teach.still already played".
+ */
+export function zoneLine(z: { kind: string; lights?: readonly { sleep?: unknown }[] }, hints: readonly { text: string; teach?: true }[], played: (text: string) => boolean): { kind: string; text: string } | undefined {
+  const kind = zoneKind(z);
+  const text = ZONE_LINE[kind];
+  if (!text) return undefined;
+  const thing = FIRST_OF[text];
+  if (thing && hints.some((h) => h.teach && FIRST_OF[h.text] === thing && played(h.text))) return undefined;
+  return { kind, text };
+}
+
+/** the zone's line kind: a dark zone whose lights sleep is `darkStill`, every other zone its own kind */
+const zoneKind = (z: { kind: string; lights?: readonly { sleep?: unknown }[] }): string => (z.kind === 'dark' && z.lights?.some((l) => l.sleep) ? 'darkStill' : z.kind);
+
+/**
+ * One line for one lesson (ENG-DARKW box 2, the lead's ruling): true while a zone's fallback WAITS for the stage's own teach of the same
+ * thing (StageHint.teach, keyed in FIRST_OF) that is still to come: not shown yet, its window not closed (past its StageHint.beforeX at
+ * `x`). The engine's zone loop asks this BEFORE it marks the kind hinted, so the zone is tried again on the next frame; once the teach has
+ * played, zoneLine says nothing. (3-1's first dark box is close on his first frame, before the kit's arrival teach: both were said.)
+ */
+export function zoneLineWaits(z: { kind: string; lights?: readonly { sleep?: unknown }[] }, hints: readonly { text: string; teach?: true; shown?: boolean; beforeX?: number }[], x: number): boolean {
+  const text = ZONE_LINE[zoneKind(z)];
+  const thing = text ? FIRST_OF[text] : undefined;
+  if (!thing) return false;
+  return hints.some((h) => h.teach && FIRST_OF[h.text] === thing && !h.shown && !(h.beforeX !== undefined && x > h.beforeX));
+}
+
+/**
+ * How far above or below a zone's box (world px) he may be and still be "near" it for its zone line: a third of an upright phone's view,
+ * so the zone is on his screen when Dot names it. 3-1's first look (TAIL-31-a): the line's proximity read x only, so a spore zone
+ * ~3,000 px down a DOWN tower fired "Sleepy spores puff out here." at spawn.
+ */
+export const ZONE_LINE_REACH_Y = 300;
+
+/** whether he is near enough a zone, on BOTH axes, for its zone line: up to 420 px before its left end (the lead-in a flat stage always
+ *  had), not past its right end, and within ZONE_LINE_REACH_Y of its box above or below (a tower's zone is said where he meets it) */
+export function zoneLineNear(z: { x0: number; x1: number; top: number; bottom: number }, x: number, y: number): boolean {
+  return x >= z.x0 - 420 && x <= z.x1 && y >= z.top - ZONE_LINE_REACH_Y && y <= z.bottom + ZONE_LINE_REACH_Y;
+}
 
 /** the Hush Fern, once its search has been taught: after he has walked past it twice (DOT-14) */
 export const FERN_HMM = 'Hmm, that fern...';

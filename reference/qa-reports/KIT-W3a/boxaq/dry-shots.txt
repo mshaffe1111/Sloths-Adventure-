@@ -1,0 +1,5 @@
+# KIT-W3a-aq DRY RUN of the two new spots (shots31.mjs wall, bedend) on a DEVELOPMENT build of 087869e6f (old list dd6455a52; not proof for the link)
+3-1 layout 100 (roll 24766) normal side wall: right wall 1260, its trunk 1236 1780-2127 on piece 1210-1280 of 7 wall trunks, pinned 1190,1780; sky asleep (wake not asked); page errors 0
+3-1 layout 100 (roll 24766) normal side bedend: under wood 603-922 y 2561, 133 px over his piece 694-902 y 2694; hurt bed 602-694 y 2858, pinned 798,2694; sky asleep (wake not asked); page errors 0
+# seen: wall: Pokey whole at the right wall, the wall's stump top beside him, inside the view. bedend: Pokey whole under a ledge, clear room over his head.
+EXIT 0

@@ -234,3 +234,89 @@ test('nothing marks the answer: no ring, arrow, twinkle or sparkle on a puzzle p
   const kit = fs.readFileSync('src/game/puzzlePlay.ts', 'utf8');
   assert.doesNotMatch(kit, /drawSparkle|\.sparkle\b/);
 });
+
+// a zone line is the FALLBACK for a lesson the stage did not teach itself (the story keeper, reference/story/lines-3-1.md:67-68 on
+// origin/t-story 3557af5c: 3.dark.fallback "Never where 3-1.teach.still already played"): the engine asks zoneLine (engine.ts, the zones'
+// first lines), so this is the code the player gets
+test("a zone line is the fallback: a dark zone whose lights sleep says darkStill, never where the stage's own teach of the dark already played", async () => {
+  const { zoneLine, ZONE_LINE, firstOf } = await import('./dotTips.ts');
+  const still = 'Stand still. Glowworms wake for still sloths!';
+  assert.equal(firstOf(still), 'dark', "the keeper's 3-1.teach.still is the dark's first line");
+  const asleep = { kind: 'dark', lights: [{ sleep: true }, {}] };
+  const lit = { kind: 'dark', lights: [{}] };
+  const never = () => false;
+  assert.deepEqual(zoneLine(asleep, [], never), { kind: 'darkStill', text: ZONE_LINE.darkStill }, 'no teach on the stage: the fallback');
+  assert.deepEqual(zoneLine(asleep, [{ text: still, teach: true }], never), { kind: 'darkStill', text: ZONE_LINE.darkStill }, 'the teach not played yet (a later flag): the fallback');
+  assert.equal(zoneLine(asleep, [{ text: still, teach: true }], (t) => t === still), undefined, 'the teach played on this stage: no fallback');
+  assert.deepEqual(zoneLine(asleep, [{ text: still }], (t) => t === still), { kind: 'darkStill', text: ZONE_LINE.darkStill }, 'a plain hint with the words is not the stage teach');
+  assert.deepEqual(zoneLine(asleep, [{ text: "Puffs light up too! Don't land in the cloud!", teach: true }], () => true), { kind: 'darkStill', text: ZONE_LINE.darkStill }, 'a teach about another thing: the fallback');
+  assert.deepEqual(zoneLine(lit, [{ text: still, teach: true }], () => true), { kind: 'dark', text: ZONE_LINE.dark }, "an always-lit dark (World 8's fireflies) keeps its own line");
+  assert.equal(zoneLine({ kind: 'nothing' }, [], never), undefined, 'a zone kind with no line');
+  const fs = await import('node:fs');
+  const engine = fs.readFileSync('src/game/engine.ts', 'utf8');
+  assert.match(engine, /zoneLine\(z, /, 'the engine says the zones\' first lines through zoneLine');
+});
+
+// One line for one lesson (ENG-DARKW box 2): a zone's fallback WAITS while the stage's own teach of the same thing (StageHint.teach, FIRST_OF)
+// is still to come: unshown, its window not closed (StageHint.beforeX). The engine's zone loop asks zoneLineWaits before it marks the
+// kind hinted, so the line is tried again next frame; once the teach has shown, zoneLine's rule says nothing (darkBots.test: the real engine).
+test("one line for one lesson: zoneLineWaits holds a zone's fallback while the stage's own teach of the same thing is still to come", async () => {
+  const { zoneLineWaits } = await import('./dotTips.ts');
+  const still = 'Stand still. Glowworms wake for still sloths!';
+  const asleep = { kind: 'dark', lights: [{ sleep: true }] };
+  assert.equal(zoneLineWaits(asleep, [], 140), false, 'no teach on the stage: no wait');
+  assert.equal(zoneLineWaits(asleep, [{ text: still, teach: true }], 140), true, 'the teach still to come: the fallback waits');
+  assert.equal(zoneLineWaits(asleep, [{ text: still, teach: true, shown: true }], 140), false, 'the teach shown (played, or passed at a later flag): no wait');
+  assert.equal(zoneLineWaits(asleep, [{ text: still, teach: true, beforeX: 100 }], 140), false, 'a teach whose window closed (past its beforeX) never shows: no wait');
+  assert.equal(zoneLineWaits(asleep, [{ text: still, teach: true, beforeX: 400 }], 140), true, 'its window still open: the fallback waits');
+  assert.equal(zoneLineWaits(asleep, [{ text: still }], 140), false, 'a plain hint with the words is not the stage teach');
+  assert.equal(zoneLineWaits(asleep, [{ text: "Puffs light up too! Don't land in the cloud!", teach: true }], 140), false, 'a teach about another thing: no wait');
+  assert.equal(zoneLineWaits({ kind: 'nothing' }, [{ text: still, teach: true }], 140), false, 'a zone kind with no line: no wait');
+  const fs = await import('node:fs');
+  const engine = fs.readFileSync('src/game/engine.ts', 'utf8');
+  const loop = engine.slice(engine.indexOf('zoneLineWaits(z, '), engine.indexOf('zoneLine(z, '));
+  assert.ok(loop.includes('this.zoneHinted[z.kind] = true'), 'the engine asks zoneLineWaits BEFORE it marks the kind hinted (a wait tries again next frame)');
+});
+
+// World 8 does not share darkStill (ENG-SLIDE box 2): its dark zones lay the fireflies' always-lit lights, so every World 8 stage, two
+// layouts, both settings, says the firefly line through zoneLine, never 3-1's fallback (8-4 is a lanternRun: the engine says no zone line)
+test("World 8 does not share darkStill: no World 8 dark zone has a sleeping light, so zoneLine gives it the fireflies' line", async () => {
+  const { zoneLine, ZONE_LINE } = await import('./dotTips.ts');
+  const { generateAllLevels } = await import('./worldsData.ts');
+  const { generateStage, setLayoutVariant } = await import('./stageGenerator.ts');
+  const ids = generateAllLevels().filter((c) => c.id.startsWith('8-') && !c.secret).map((c) => c.id);
+  assert.ok(ids.length >= 8, `World 8's stages: ${ids.join(', ')}`);
+  let darks = 0;
+  for (const id of ids) for (const seed of [1, 2]) for (const d of ['normal', 'easy'] as const) {
+    setLayoutVariant(seed);
+    let st;
+    try { st = generateStage({ ...generateAllLevels().find((c) => c.id === id && !c.secret)!, unlocked: true }, d); } finally { setLayoutVariant(null); }
+    for (const z of (st.zones ?? []).filter((q) => q.kind === 'dark')) {
+      darks++;
+      assert.ok(!z.lights?.some((l) => l.sleep), `${id} seed ${seed} ${d}: a dark zone with a sleeping light`);
+      assert.equal(zoneLine(z, [], () => false)?.text, ZONE_LINE.dark, `${id} seed ${seed} ${d}`);
+    }
+  }
+  assert.ok(darks > 0, 'World 8 lays dark zones');
+});
+
+// ENG-W3LOOK-a item 1 (3-1's first look, TAIL-31-a teachcard-01-start): the zone-line proximity read x only, so a spore zone ~3,000 px
+// BELOW him on a DOWN tower fired "Sleepy spores puff out here." at spawn, before the still teach. Near means near on both axes.
+test('a zone line is said only when he is near the zone on BOTH axes: never from a zone far below (or above) him', async () => {
+  const { zoneLineNear, ZONE_LINE_REACH_Y } = await import('./dotTips.ts');
+  const z = { x0: 200, x1: 600, top: 3400, bottom: 3600 };
+  // 3-1's spawn: x inside the zone's run, the zone 3,000 px down the tower
+  assert.equal(zoneLineNear(z, 140, 400), false, 'a zone 3,000 px below him is not "here"');
+  assert.equal(zoneLineNear(z, 400, 400), false, 'straight above it, through the floors, is not "here" either');
+  // reaching it from above, from below, and inside it
+  assert.equal(zoneLineNear(z, 400, z.top - ZONE_LINE_REACH_Y + 1), true, 'just within reach above the zone');
+  assert.equal(zoneLineNear(z, 400, z.top - ZONE_LINE_REACH_Y - 1), false, 'just past reach above the zone');
+  assert.equal(zoneLineNear(z, 400, z.bottom + ZONE_LINE_REACH_Y - 1), true, 'just within reach below (an UP stage)');
+  assert.equal(zoneLineNear(z, 400, 3500), true, 'inside the zone');
+  // the x reach is unchanged: 420 px of lead-in on the left, nothing past the zone's right end (a flat stage reads as before)
+  assert.equal(zoneLineNear(z, z.x0 - 419, 3500), true);
+  assert.equal(zoneLineNear(z, z.x0 - 421, 3500), false);
+  assert.equal(zoneLineNear(z, z.x1 + 1, 3500), false);
+  // the reach is a slice of an upright phone's view, never a whole tower
+  assert.ok(ZONE_LINE_REACH_Y > 0 && ZONE_LINE_REACH_Y <= 400, `ZONE_LINE_REACH_Y ${ZONE_LINE_REACH_Y}`);
+});

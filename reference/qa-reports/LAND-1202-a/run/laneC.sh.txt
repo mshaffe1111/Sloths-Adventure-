@@ -1,0 +1,5 @@
+#!/bin/bash
+# lane C: seed-list shards 4/5 and 2/5, moved from the pool's queue; starts when lane B ends
+until grep -q 'laneB done' /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/progress.txt; do sleep 15; done
+for n in 13-seeds-4of5 15-seeds-2of5; do /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/job.sh c$n "bash /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/laneC/$n.sh"; done
+echo "laneC done $(TZ=America/New_York date)" >> /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/progress.txt

@@ -1,0 +1,14 @@
+#!/bin/bash
+# buildcheck ALONE again, two clean pairs (batch, base, batch, base): y1 was NOT alone (the member's own git commit+push of the drawcheck log
+# ran beside it, load 2.44 trailing drawcheck). Waits for the whole run (ALL DONE) and the stills, then no tool process AND the 1-minute
+# load under 0.5, and writes a marker so no git push runs beside it (the member checks /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/ALONE-NOW before any push).
+cd /home/user/Sloths-Adventure-
+until grep -q 'ALL DONE' /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/progress.txt && grep -q 'stills done' /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/progress.txt; do sleep 20; done
+calm() { /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/quiet.sh; for i in $(seq 1 120); do l=$(cut -d' ' -f1 /proc/loadavg); awk -v l=$l 'BEGIN{exit !(l<0.5)}' && return 0; sleep 10; done; echo "LOAD NOT UNDER 0.5 after 20 min: $(cat /proc/loadavg)" >> /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/progress.txt; }
+touch /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/ALONE-NOW
+for k in 3 5; do
+  calm; /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh y$k-buildcheck-alone-batch '/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/alone.sh; echo "loadavg $(cat /proc/loadavg)"; node tools/perf/buildcheck.mjs'
+  calm; /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh y$((k+1))-buildcheck-alone-base-1451a3bfa '/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/alone.sh; echo "loadavg $(cat /proc/loadavg)"; cd /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/wt-base && node tools/perf/buildcheck.mjs'
+done
+rm -f /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/ALONE-NOW
+echo "ypair done $(TZ=America/New_York date)" >> /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/progress.txt

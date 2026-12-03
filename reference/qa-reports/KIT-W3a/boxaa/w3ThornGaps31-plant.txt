@@ -1,0 +1,57 @@
+TAP version 13
+# Subtest: w3-31-thorn-gaps declares both its gaps as hurt jump places
+not ok 1 - w3-31-thorn-gaps declares both its gaps as hurt jump places
+  ---
+  duration_ms: 1.372313
+  type: 'test'
+  location: '/home/user/plant/src/game/gen2/worlds/w3ThornGaps31.test.ts:21:1'
+  failureType: 'testCodeFailure'
+  error: "gap 'c' is not a hurt place"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/plant/src/game/gen2/worlds/w3ThornGaps31.test.ts:24:32)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: on the real row both gaps build as hurt hollows: thorns (a heart) on Normal, moss (soft) on Easy
+not ok 2 - on the real row both gaps build as hurt hollows: thorns (a heart) on Normal, moss (soft) on Easy
+  ---
+  duration_ms: 7699.773869
+  type: 'test'
+  location: '/home/user/plant/src/game/gen2/worlds/w3ThornGaps31.test.ts:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    normal 1: 1 hurt hollows inside the test brick (want both gaps)
+    
+    1 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/plant/src/game/gen2/worlds/w3ThornGaps31.test.ts:41:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8548.765039
+exit 1

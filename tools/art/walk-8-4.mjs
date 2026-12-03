@@ -38,6 +38,9 @@ for (const [size, [w, h]] of Object.entries(SIZES)) {
       e.camCut = true;
     }, [x, level]);
     await p.waitForTimeout(450);
+    // (his hurt-proof timer ends before the shot: while it runs he is drawn blinking and Dot reads him as hurt, her lines held; ENG-ROAR)
+    await p.evaluate(() => { const e = (typeof window.__engine === 'function' ? window.__engine() : window.__engine); if (e?.player) e.player.invincibleTimer = 0; });
+    await p.waitForTimeout(120);
     await p.screenshot({ path: `${out}/${size}-${String(n).padStart(3, '0')}.jpg`, quality: 70, type: 'jpeg' });
   }
   console.log(size, n, 'frames');
