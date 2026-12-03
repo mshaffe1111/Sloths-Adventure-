@@ -1,0 +1,83 @@
+TAP version 13
+# Subtest: --merge carries the lead's picks: every perch row's meets and a picked pokey_scale survive a re-merge byte for byte
+not ok 1 - --merge carries the lead's picks: every perch row's meets and a picked pokey_scale survive a re-merge byte for byte
+  ---
+  duration_ms: 340.649985
+  type: 'test'
+  location: '/tmp/claude-0/s/223332844375/scratchpad/wt-base/src/game/art/catalogMerge.test.ts:45:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    15 of the lead's picks lost by a re-merge:
+    the merged master has no meets column
+    props-atlas#perch: meets "front" -> "(no cell)"
+    w2#perch: meets "behind" -> "(no cell)"
+    w3#perch: meets "behind" -> "(no cell)"
+    w4#perch: meets "behind" -> "(no cell)"
+    game/kits/w10#perch: meets "behind" -> "(no cell)"
+    game/kits/w6#perch: meets "behind" -> "(no cell)"
+    game/kits/w7#perch: meets "behind" -> "(no cell)"
+    game/kits/w8#perch: meets "front" -> "(no cell)"
+    game/kits/w9#perch: meets "behind" -> "(no cell)"
+    props-atlas#perch: scale_basis "lead's pick 12-03 on reference/qa-reports/ENG-PERCH-d/stills/sheet-w1-up.png; was the painter's formula (drawn)" -> "drawn" (a picked scale recomputed)
+    w4#perch: scale_basis "lead's pick 12-03 on reference/qa-reports/ENG-PERCH-d/stills/sheet-w4-up.png; was the painter's formula (drawn)" -> "drawn" (a picked scale recomputed)
+    game/kits/w10#perch: scale_basis "lead's pick 12-03 on reference/qa-reports/ENG-PERCH-d/stills/sheet-w10-up.png; was the painter's formula (drawn)" -> "drawn" (a picked scale recomputed)
+    game/kits/w9#perch: pokey_scale "4.27" -> "1.80" (a picked scale recomputed)
+    game/kits/w9#perch: scale_basis "lead's pick 12-03 on reference/qa-reports/ENG-PERCH-d/stills/sheet-w9-up.png; was the painter's formula (drawn)" -> "drawn" (a picked scale recomputed)
+    + actual - expected
+    
+    + [
+    +   'the merged master has no meets column',
+    +   'props-atlas#perch: meets "front" -> "(no cell)"',
+    +   'w2#perch: meets "behind" -> "(no cell)"',
+    +   'w3#perch: meets "behind" -> "(no cell)"',
+    +   'w4#perch: meets "behind" -> "(no cell)"',
+    +   'game/kits/w10#perch: meets "behind" -> "(no cell)"',
+    +   'game/kits/w6#perch: meets "behind" -> "(no cell)"',
+    +   'game/kits/w7#perch: meets "behind" -> "(no cell)"',
+    +   'game/kits/w8#perch: meets "front" -> "(no cell)"',
+    +   'game/kits/w9#perch: meets "behind" -> "(no cell)"',
+    +   `props-atlas#perch: scale_basis "lead's pick 12-03 on reference/qa-reports/ENG-PERCH-d/stills/sheet-w1-up.png; was the painter's formula (drawn)" -> "drawn" (a picked scale recomputed)`,
+    +   `w4#perch: scale_basis "lead's pick 12-03 on reference/qa-reports/ENG-PERCH-d/stills/sheet-w4-up.png; was the painter's formula (drawn)" -> "drawn" (a picked scale recomputed)`,
+    +   `game/kits/w10#perch: scale_basis "lead's pick 12-03 on reference/qa-reports/ENG-PERCH-d/stills/sheet-w10-up.png; was the painter's formula (drawn)" -> "drawn" (a picked scale recomputed)`,
+    +   'game/kits/w9#perch: pokey_scale "4.27" -> "1.80" (a picked scale recomputed)',
+    +   `game/kits/w9#perch: scale_basis "lead's pick 12-03 on reference/qa-reports/ENG-PERCH-d/stills/sheet-w9-up.png; was the painter's formula (drawn)" -> "drawn" (a picked scale recomputed)`
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'the merged master has no meets column'
+    1: 'props-atlas#perch: meets "front" -> "(no cell)"'
+    2: 'w2#perch: meets "behind" -> "(no cell)"'
+    3: 'w3#perch: meets "behind" -> "(no cell)"'
+    4: 'w4#perch: meets "behind" -> "(no cell)"'
+    5: 'game/kits/w10#perch: meets "behind" -> "(no cell)"'
+    6: 'game/kits/w6#perch: meets "behind" -> "(no cell)"'
+    7: 'game/kits/w7#perch: meets "behind" -> "(no cell)"'
+    8: 'game/kits/w8#perch: meets "front" -> "(no cell)"'
+    9: 'game/kits/w9#perch: meets "behind" -> "(no cell)"'
+    10: `props-atlas#perch: scale_basis "lead's pick 12-03 on reference/qa-reports/ENG-PERCH-d/stills/sheet-w1-up.png; was the painter's formula (drawn)" -> "drawn" (a picked scale recomputed)`
+    11: `w4#perch: scale_basis "lead's pick 12-03 on reference/qa-reports/ENG-PERCH-d/stills/sheet-w4-up.png; was the painter's formula (drawn)" -> "drawn" (a picked scale recomputed)`
+    12: `game/kits/w10#perch: scale_basis "lead's pick 12-03 on reference/qa-reports/ENG-PERCH-d/stills/sheet-w10-up.png; was the painter's formula (drawn)" -> "drawn" (a picked scale recomputed)`
+    13: 'game/kits/w9#perch: pokey_scale "4.27" -> "1.80" (a picked scale recomputed)'
+    14: `game/kits/w9#perch: scale_basis "lead's pick 12-03 on reference/qa-reports/ENG-PERCH-d/stills/sheet-w9-up.png; was the painter's formula (drawn)" -> "drawn" (a picked scale recomputed)`
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/223332844375/scratchpad/wt-base/src/game/art/catalogMerge.test.ts:84:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 515.791896
+EXIT 1
