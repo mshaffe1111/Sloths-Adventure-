@@ -1,0 +1,51 @@
+(B4 rows shown in menus only: worlds = menu): 849
+(images under src/assets covered): 902/1013
+A catalog-cut: 363
+B1: 812
+B2: 3531
+B2 overlap with B4 (dropped): 7
+B3: 200
+B4: 4458
+B4 overlap with B2 (dropped): 76
+master rows 9364 problems 111
+  BAD ('-', 'src/assets/backdrops/w1dusk-far.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/backdrops/w1dusk-mid.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/backdrops/w1dusk-near.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/backdrops/w1dusk-sky.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/enemies/leafcutter.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/enemies/oropendola.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/flora/petals-river.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/hero/hero-climb2.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/pickups/fruit-banana.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/pickups/fruit-cacao.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/pickups/fruit-coconut.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/pickups/fruit-dragonfruit.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/pickups/fruit-mango.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/pickups/fruit-papaya.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/pickups/fruit-passionfruit.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/pickups/fruit-pineapple.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/pickups/fruit-wildfig.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/pickups/guarana-golden.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/pickups/petal-folded.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/pickups/petal-hyacinth.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/props/pits/w1-thorn-long.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/props/pits/w1-thorn-low.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/props/pitwater/w15-creek.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/props/w1-traps.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/props/w2-wheel.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/ui/ctest-1-2.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/ui/ctest-1-3.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/ui/ctest-1-4.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/ui/ctest-1-5.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/ui/ctest-1-6.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/ui/ctest-1-7.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/ui/ctest-1-8.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/ui/ctest-1-9.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/w1-1113/w14-figcluster.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/w1-1113/w14-fluff.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/w1-1113/w14-kapokpod-burst.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/w1-1113/w14-kapokpod.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/w1-1113/w14-passiontangle.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/w1-1113/w14-roughbough.webp', 'image under src/assets with no row')
+  BAD ('-', 'src/assets/w1-1113/w15-leafcurtain.webp', 'image under src/assets with no row')
+EXIT 1
