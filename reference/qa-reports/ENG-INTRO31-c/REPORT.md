@@ -1,6 +1,6 @@
 # ENG-INTRO31-c: R-165.663, the climb-down introduce's quiet storey refused by name (ruling (c)), and b's cut runs re-run
 
-## EXACT NEXT STEP (stamped STAMP_PENDING)
+## EXACT NEXT STEP (stamped 3:29 PM ET, Thu 12/3)
 TWO BRANCHES for the 12-04 6 PM batch:
 - engine side: t-eng-intro31-c. Code at 526e440c9 (= b's bfda46e69 + the refusals below). Later commits add only logs and this REPORT.
 - kit side: t-kit-w3a-rise at a1cace2f8, unchanged this box (never onto t-kit-w3a).
@@ -20,7 +20,7 @@ The next box, in order (after the ruling):
    - DONE at the line: lock on 526e440c9, 'wrote 3264 builds of 102 stages', EXIT 0; lockdiff against the 1451a3bfa base: 0 stages
      moved (logs/lockdiff-base-vs-526e440c9.txt). The 3-1 draft is not in the lock: w3.test is the reader that builds it.
    - logs/readers-bfda46e69-wt/summary.txt: w3 7/10 RED (above), qaW123 8/8 (= base); towerBots, tower and climbDownRisen were still
-     running at the line (base: towerBots 9, tower 60).
+     running at the line (base: towerBots 9, tower 60). towerBots finished: 9/9 (= base).
    - logs/downReach-bfda46e69.txt: by data, every stage the engine.ts down rule reaches. Every SHIPPED stage it lists (1-x, 2-x) gets
      `npx tsx tools/engine/seedlist.ts <id> --check` and castBots on its reached layouts, on 1451a3bfa and on 526e440c9 (D170): the down
      rule changes play there without moving the lock.
