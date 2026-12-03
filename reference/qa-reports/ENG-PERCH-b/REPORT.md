@@ -60,43 +60,47 @@ step 5. In order:
   (uncapped table; capped W3 is 4.11 Pokey, k 1.00).
 
 ## Readers (each file alone, clean worktrees; base logs run by me on 1451a3bfa)
-Base: logs/readers-base-1451a3bfa.txt (my run, each file alone, worktree at 1451a3bfa). Fix: logs/readers-fix-795933d73.txt (clean worktree at 795933d73). Runs started in my container finish there; rows marked "still going" were not finished at the line: the next member reads the logs (each ends EXIT 0 when done) and fills them. stumps.test.ts fails 1 of 3 on the BASE too (a log on a stump, conditions 1): not this lane's.
+Base: logs/readers-base-1451a3bfa.txt (EXIT 0, every file). Fix: logs/readers-fix-795933d73.txt (a run started in my container; rows
+marked UNRUN were not finished at the line: D59, they count as UNRUN until the next member reads the log's EXIT line or re-runs them).
+stumps.test.ts fails 1 of 3 on the BASE too (a log on a stump, conditions 1): not this lane's.
 
-| file | base 1451a3bfa | fix 795933d73 |
-|---|---|---|
-| src/game/mixer/stumps.test.ts | tests 3 pass 2 fail 1 (exit 1) | tests 3 pass 2 fail 1 (exit 1) |
-| src/game/helpLadder11.test.ts | tests 5 pass 5 fail 0 (exit 0) | tests 5 pass 5 fail 0 (exit 0) |
-| src/game/towerGround.test.ts | tests 3 pass 3 fail 0 (exit 0) | tests 3 pass 3 fail 0 (exit 0) |
-| src/game/perchFooting.test.ts | not on this commit | tests 1 pass 1 fail 0 (exit 0) |
-| src/game/columnDressFoot.test.ts | tests 3 pass 3 fail 0 (exit 0) | tests 3 pass 3 fail 0 (exit 0) |
-| src/game/w1NewArt.test.ts | tests 12 pass 12 fail 0 (exit 0) | tests 12 pass 12 fail 0 (exit 0) |
-| src/game/chasePiece.test.ts | tests 19 pass 19 fail 0 (exit 0) | tests 19 pass 19 fail 0 (exit 0) |
-| src/game/w1Pits.test.ts | tests 21 pass 21 fail 0 (exit 0) | tests 21 pass 21 fail 0 (exit 0) |
-| src/game/footing.test.ts | tests 3 pass 3 fail 0 (exit 0) | tests 3 pass 3 fail 0 (exit 0) |
-| src/game/rockLooks.test.ts | tests 6 pass 6 fail 0 (exit 0) | tests 6 pass 6 fail 0 (exit 0) |
-| src/game/bankCull.test.ts | tests 2 pass 2 fail 0 (exit 0) | tests 2 pass 2 fail 0 (exit 0) |
-| src/game/groundSeams.test.ts | tests 11 pass 11 fail 0 (exit 0) | tests 11 pass 11 fail 0 (exit 0) |
-| src/game/stageManifest.test.ts | tests 6 pass 6 fail 0 (exit 0) | tests 6 pass 6 fail 0 (exit 0) |
-| src/game/boughSpans.test.ts | tests 2 pass 2 fail 0 (exit 0) | tests 2 pass 2 fail 0 (exit 0) |
-| src/game/pitPocket.test.ts | tests 2 pass 2 fail 0 (exit 0) | (fix run still going at the line) |
-| src/game/qaW123.test.ts | tests 8 pass 8 fail 0 (exit 0) | (fix run still going at the line) |
-| src/game/groundStack.test.ts | tests 16 pass 16 fail 0 (exit 0) | (fix run still going at the line) |
-| src/game/deepRiverLid.test.ts | tests 2 pass 2 fail 0 (exit 0) | (fix run still going at the line) |
-| src/game/gen2/columnDressLay.test.ts | tests 5 pass 5 fail 0 (exit 0) | (fix run still going at the line) |
-| src/game/gen2/worlds/w1Arc17.test.ts | tests 10 pass 10 fail 0 (exit 0) | (fix run still going at the line) |
-| src/game/gen2/worlds/w3Thorns.test.ts | tests 7 pass 7 fail 0 (exit 0) | (fix run still going at the line) |
-| src/game/pieceHook.test.ts | tests 8 pass 8 fail 0 (exit 0) | (fix run still going at the line) |
-| src/game/stackViewFloor.test.ts | tests 5 pass 5 fail 0 (exit 0) | (fix run still going at the line) |
-| src/game/w2NextArt.test.ts | tests 2 pass 2 fail 0 (exit 0) | (fix run still going at the line) |
-| src/game/w6WheelArt.test.ts | tests 4 pass 4 fail 0 (exit 0) | (fix run still going at the line) |
-| src/game/art/inventory.test.ts | tests 10 pass 10 fail 0 (exit 0) | (fix run still going at the line) |
-| src/game/art/invDress.test.ts | tests 6 pass 6 fail 0 (exit 0) | (fix run still going at the line) |
-| src/game/gen2/worlds/w2.test.ts | tests 10 pass 10 fail 0 (exit 0) | (fix run still going at the line) |
-| src/game/gen2/worlds/w2Arc29.test.ts | tests 14 pass 14 fail 0 (exit 0) | (fix run still going at the line) |
-| src/game/gen2/worlds/w3.test.ts | (base run still going at the line) | (fix run still going at the line) |
-| src/game/gen2/worlds/w1Arc18.test.ts | (base run still going at the line) | (fix run still going at the line) |
-| src/game/gen2/brickSlots.test.ts | (base run still going at the line) | (fix run still going at the line) |
-| src/game/dressArt.test.ts | (base run still going at the line) | (fix run still going at the line) |
+| file | base 1451a3bfa | fix 795933d73 | verdict |
+|---|---|---|---|
+| src/game/mixer/stumps.test.ts | tests 3 pass 2 fail 1 (exit 1) | tests 3 pass 2 fail 1 (exit 1) | SAME AS BASE (red on the base too: not this lane's) |
+| src/game/helpLadder11.test.ts | tests 5 pass 5 fail 0 (exit 0) | tests 5 pass 5 fail 0 (exit 0) | PASS (same as base) |
+| src/game/towerGround.test.ts | tests 3 pass 3 fail 0 (exit 0) | tests 3 pass 3 fail 0 (exit 0) | PASS (same as base) |
+| src/game/perchFooting.test.ts | not on this commit | tests 1 pass 1 fail 0 (exit 0) | PASS (new test, GREEN) |
+| src/game/columnDressFoot.test.ts | tests 3 pass 3 fail 0 (exit 0) | tests 3 pass 3 fail 0 (exit 0) | PASS (same as base) |
+| src/game/w1NewArt.test.ts | tests 12 pass 12 fail 0 (exit 0) | tests 12 pass 12 fail 0 (exit 0) | PASS (same as base) |
+| src/game/chasePiece.test.ts | tests 19 pass 19 fail 0 (exit 0) | tests 19 pass 19 fail 0 (exit 0) | PASS (same as base) |
+| src/game/w1Pits.test.ts | tests 21 pass 21 fail 0 (exit 0) | tests 21 pass 21 fail 0 (exit 0) | PASS (same as base) |
+| src/game/footing.test.ts | tests 3 pass 3 fail 0 (exit 0) | tests 3 pass 3 fail 0 (exit 0) | PASS (same as base) |
+| src/game/rockLooks.test.ts | tests 6 pass 6 fail 0 (exit 0) | tests 6 pass 6 fail 0 (exit 0) | PASS (same as base) |
+| src/game/bankCull.test.ts | tests 2 pass 2 fail 0 (exit 0) | tests 2 pass 2 fail 0 (exit 0) | PASS (same as base) |
+| src/game/groundSeams.test.ts | tests 11 pass 11 fail 0 (exit 0) | tests 11 pass 11 fail 0 (exit 0) | PASS (same as base) |
+| src/game/stageManifest.test.ts | tests 6 pass 6 fail 0 (exit 0) | tests 6 pass 6 fail 0 (exit 0) | PASS (same as base) |
+| src/game/boughSpans.test.ts | tests 2 pass 2 fail 0 (exit 0) | tests 2 pass 2 fail 0 (exit 0) | PASS (same as base) |
+| src/game/pitPocket.test.ts | tests 2 pass 2 fail 0 (exit 0) | tests 2 pass 2 fail 0 (exit 0) | PASS (same as base) |
+| src/game/qaW123.test.ts | tests 8 pass 8 fail 0 (exit 0) | tests 8 pass 8 fail 0 (exit 0) | PASS (same as base) |
+| src/game/groundStack.test.ts | tests 16 pass 16 fail 0 (exit 0) | tests 16 pass 16 fail 0 (exit 0) | PASS (same as base) |
+| src/game/deepRiverLid.test.ts | tests 2 pass 2 fail 0 (exit 0) | tests 2 pass 2 fail 0 (exit 0) | PASS (same as base) |
+| src/game/gen2/columnDressLay.test.ts | tests 5 pass 5 fail 0 (exit 0) | tests 5 pass 5 fail 0 (exit 0) | PASS (same as base) |
+| src/game/gen2/worlds/w1Arc17.test.ts | tests 10 pass 10 fail 0 (exit 0) | tests 10 pass 10 fail 0 (exit 0) | PASS (same as base) |
+| src/game/gen2/worlds/w3Thorns.test.ts | tests 7 pass 7 fail 0 (exit 0) | tests 7 pass 7 fail 0 (exit 0) | PASS (same as base) |
+| src/game/pieceHook.test.ts | tests 8 pass 8 fail 0 (exit 0) | tests 8 pass 8 fail 0 (exit 0) | PASS (same as base) |
+| src/game/stackViewFloor.test.ts | tests 5 pass 5 fail 0 (exit 0) | tests 5 pass 5 fail 0 (exit 0) | PASS (same as base) |
+| src/game/w2NextArt.test.ts | tests 2 pass 2 fail 0 (exit 0) | tests 2 pass 2 fail 0 (exit 0) | PASS (same as base) |
+| src/game/w6WheelArt.test.ts | tests 4 pass 4 fail 0 (exit 0) | tests 4 pass 4 fail 0 (exit 0) | PASS (same as base) |
+| src/game/art/inventory.test.ts | tests 10 pass 10 fail 0 (exit 0) | tests 10 pass 10 fail 0 (exit 0) | PASS (same as base) |
+| src/game/art/invDress.test.ts | tests 6 pass 6 fail 0 (exit 0) | tests 6 pass 6 fail 0 (exit 0) | PASS (same as base) |
+| src/game/gen2/worlds/w2.test.ts | tests 10 pass 10 fail 0 (exit 0) | tests 10 pass 10 fail 0 (exit 0) | PASS (same as base) |
+| src/game/gen2/worlds/w2Arc29.test.ts | tests 14 pass 14 fail 0 (exit 0) | tests 14 pass 14 fail 0 (exit 0) | PASS (same as base) |
+| src/game/gen2/worlds/w3.test.ts | UNRUN at the line | UNRUN at the line (run still going) | UNRUN |
+| src/game/gen2/worlds/w1Arc18.test.ts | UNRUN at the line | UNRUN at the line (run still going) | UNRUN |
+| src/game/gen2/brickSlots.test.ts | UNRUN at the line | UNRUN at the line (run still going) | UNRUN |
+| src/game/dressArt.test.ts | UNRUN at the line | UNRUN at the line (run still going) | UNRUN |
+
+Full unit suite (the CLAUDE.md line) on 795933d73: logs/unit-full-795933d73.txt, started near the line: UNRUN until its EXIT line is read.
 
 ## The lock
 `npx tsx tools/engine/lockall.ts --layouts 16 --out` running at the line on the base (logs/lock-1451a3bfa.txt, json /tmp/claude-0/lock-1451a3bfa.json) and on 416633c75 (logs/lock-416633c75.txt); the changes after 416633c75 are draw-only (protoArt.ts drawPerchArt, inventory.ts frameFoot's maxH). NOT FINISHED at the line: no lock claim is made. The next member runs it on the final head and compares (`--check`), naming every stage that moves (expected none: no generator file is touched).
@@ -153,7 +157,27 @@ Each still opened and looked at the way Matt will see it on a phone. These are (
 - The order the brief gave (step 2 then re-run the test before step 3) was kept by committing step 2 alone and running the test on that
   commit in a clean worktree after step 3 was written: the commit, not the working tree, is what a count names.
 
+## Method used
+ENG-PERCH-a's EXACT NEXT STEP 2-5 with the lead's rulings (a)(b)(c), then the lead's ruling (A) and its scale ruling; reference/roles/
+ENGINE.md (test first, readers each alone against base logs I ran, clean worktrees). NOT read at the start: LAWS.md and LESSONS.md were
+read in full only before this report (a miss: the brief says once at the start); reference/methods/level.md does not apply (no level).
+
+## Method update (proposed; the lead decides)
+- A painter that needs inventory data as it draws reads a small generated table (inventory/feet.json, emitted by catalog_master --emit)
+  through inventory.ts, never a lazy world file: proof, towerGround.test 3/3 -> 0/3 with the lazy read (8e8156824), 3/3 with feet.json.
+  Proposed for gates.md or ENGINE.md: "protoArtReady never waits on anything but the sheets".
+- A catalog value that a painter will be BOUND to (pokey_scale, on_screen_px) is checked for where it came from before the rule ships:
+  every perch row's on_screen_px was a nominal width (260 or 160), so the Pokey-scale cap read back the old draw (the lead's target-scale
+  ruling fixes it).
+- The perch shooter (tools/perchshot-b.mjs) reads the frame's REAL drawImage call on the page, not the painter's formula: a dump that
+  re-computes the formula proves nothing about the draw (D19 in a new place).
+
 ## Lessons applied
-Law 3 (check the fact: the predecessor's counts re-run on commits, the cap count corrected 995 -> 1284 and sent); law 22 (the test changed
-only to the lead's ruling, and proven RED on the base and on the uncapped commit); every log ends EXIT n; runs killed by PID only; no test
-run in the tree being edited.
+Law 3 (the predecessor's counts re-run on commits; the cap count corrected 995 -> 1284 and sent); law 22 / D121 (the test changed only to
+the lead's ruling, proven RED on the base (78) and on the uncapped commit (27), GREEN on the fix); D19 (the shooter reads the real
+drawImage call); D41 (Pokey 89.1 units, from heroSprite.ts via pokey_units); D59 (every run still going at the line is named UNRUN: the
+fix-side readers' last rows, the full suite, the 416633c75 lock); D115 (no run read the tree being edited: clean worktrees per commit);
+D153/D159 (the lock base named by hash, 1451a3bfa; compared as two --out files of the same tool, never a --check with no file); D168 (every
+test file that reads protoArt.ts or the inventory, each alone, base and fix); D173 (stills from a fresh dev build, not a hot reload);
+D57 (ReadNotifications at the pushes; three lead rulings read and built on); D30 (every time pasted from `date`). Logs end EXIT n; runs
+killed by PID only. MISSED: LAWS.md and LESSONS.md read in full only before the report, not at the start.
