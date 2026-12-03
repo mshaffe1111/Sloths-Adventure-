@@ -1,20 +1,17 @@
 # LAND-1202-a: the 12-02 6 PM batch onto the World 3 line (R-165.669 camera + R-165.677 head room)
 
-Stamped 5:52 PM ET Wed 12-02 (the 28-minute box line; the gate run started in this container is still running and finishes here). Base t-eng-w3 c8a6ee28d15b. Batch branch t-batch-1202, head e93f25a1a (the merge); later commits add only
+Stamped 8:07 PM ET Wed 12-02 (the gate run is finished: every step green but the ruled base red; landing next). Base t-eng-w3 c8a6ee28d15b. Batch branch t-batch-1202, head e93f25a1a (the merge); later commits add only
 files under reference/qa-reports/LAND-1202-a/. No code changed in this box.
 
 ## EXACT NEXT STEP
 
-THE GATE RUN IS STILL RUNNING in this container (`run/all.sh.txt`, one background run, timeout 2 h); it finishes here. Then:
-1. Every row below that reads RUNNING gets its counts line and verdict from its log's last lines (each ends 'EXIT n'); drawcheck runs
-   ALONE after the pool and lane A end (pgrep empty first). Then `node tools/timecheck.mjs` once more on the final head (this box's own
-   commits add REPORT stamps).
-2. If EVERY step is green except roadmapcheck (the lead's ruling (A): the one named base red, proof `logs/g08d-roadmapcheck-root-cause.txt`)
-   and `TZ=America/New_York date` reads the brief's landing hour (six in the evening, ET) or later: `git fetch origin t-eng-w3`; if it is still c8a6ee28d15b,
-   `git push origin t-batch-1202:t-eng-w3` (a fast-forward, never force) and message the lead the new t-eng-w3 hash.
-3. Any other RED: run that step alone on c8a6ee28d (a worktree), name base or batch, message the lead, and do NOT land.
-NOT done yet at the line: the lock + cmp, the 5 seed-list shards, the 6 unit shards, the CI tool line, paintcheck 0/3-2/3, graph.test,
-kbdcheck, tipwalk, storyTipScan, teachFirstScan, registrycheck (and its shard plan), tierBots, buildcheck, drawcheck.
+LAND (job 3), then a final short update. Every step of the full gate run is green on e93f25a1a except roadmapcheck, the one base red the
+lead ruled (A), proof `logs/g08d-roadmapcheck-root-cause.txt`; the tools lane the lead started owns its fix. Steps:
+`git fetch origin t-eng-w3`; if it is still c8a6ee28d15b, `git push origin t-batch-1202:t-eng-w3` (a fast-forward, never force); message
+the lead the new t-eng-w3 hash with every count line; then add the landed hash at the foot of this REPORT and stop.
+Two container restarts cut three runs on the way (unit 5/6 and 6/6, then drawcheck); each cut log is marked CUT and NOT a result, and each
+step was re-run whole (r14, r16, x). Two lanes were added beside the pool so the run fitted the tool's 2-hour limit (run/laneB.sh.txt,
+run/laneC.sh.txt); every moved job's pool log is a MOVED stub, NOT a result.
 
 ## Job 1: the batch (done, pushed)
 
@@ -56,14 +53,14 @@ Chromium and Playwright are used (installing another copy breaks it); (b) deploy
 | D168 text-readers, each file alone, hurtFloor FIRST at src/game/gen2/, then gates.md's grep (14), then cameraWall; every path checked with `git cat-file -e` first (p03) | TOTAL tests 224, pass 224, fail 0; every file EXIT 0 | 224 = 16 + 205 + 3 (ENG-CAM31-b/d168-text-readers.txt on edc94e244: same 16 files, same per-file counts, by `diff`) |
 | `npx tsx --test src/game/gen2/towerBedEnds.test.ts` alone (p04) | tests 13, pass 13, fail 0, EXIT 0 | 13 (ENG-HEAD31-a/named-tests.txt) |
 | `npx tsx --test src/game/cameraWall.test.ts` alone (p05) | tests 3, pass 3, fail 0, EXIT 0 | 3 (ENG-CAM31-b REPORT, job 3) |
-| THE LOCK: `npx tsx tools/engine/lockall.ts --layouts 16 --out lock-e93f25a1a.json`, then `cmp` with ENG-CAM31-b/lock-c8a6ee28d.json (p02) | RUNNING | IDENTICAL, 3264 builds of 102 stages |
-| seed lists, gates.yml:127 by its text, shards 1/5..5/5 (plan g12) (p01, p08, p11, p13, p15) | RUNNING | every list --check PASS |
-| unit suite, deploy.yml:38 `--test-shard=k/6`, plain bash, 707 files (706 on c8a6ee28d + cameraWall) (p06, p07, p10, p12, p14, p16) | RUNNING | every shard fail 0 |
-| the CI tool line, gates.yml:157 by its text (49 files) (p09) | RUNNING | 466/465/0 todo 1 (ENG-CAM31-b/ci-tool-line.txt) |
-| `npx tsx tools/engine/paintcheck.ts --part i/3`, i = 0, 1, 2 (CI's 0-based parts) (p17-p19) | RUNNING | PASS each |
-| `npx tsx --test src/game/gen2/graph.test.ts` alone (p20) | RUNNING | 14/14 (ENG-CAM31-b/graph-a97f181a7.txt) |
-| kbdcheck, tipwalk --layouts 4, storyTipScan --check, teachFirstScan --check --seeds 20, registrycheck, tierBots, buildcheck (g11-g18) | RUNNING (lane A, in order) | PASS each; tierBots 9/9 (ENG-MERGE31-a, c8a6ee28d) |
-| `node tools/perf/drawcheck.mjs` ALONE (z) | NOT STARTED (runs last, alone) | PASS (ENG-CAM31-b/drawcheck.txt, 899 s alone) |
+| THE LOCK: `npx tsx tools/engine/lockall.ts --layouts 16 --out lock-e93f25a1a.json`, then `cmp` with ENG-CAM31-b/lock-c8a6ee28d.json (p02) | `lock: wrote 3264 builds of 102 stages`, EXIT 0; `cmp: IDENTICAL` (both sha256 54b9510130557814..., 1,790,896 B); lock-e93f25a1a.json pushed | IDENTICAL, 3264 builds of 102 stages |
+| seed lists, gates.yml:127 by its text, shards 1/5..5/5 (plan g12) (p01, p08, p11; c13, c15 in lane C) | all 17 lists PASS, each EXIT 0: 1/5 1-1 (161 seeds, 0 refused), 2-1, 2-6; 2/5 1-5 (150), 1-9, 2-5; 3/5 1-2, 1-6, 2-2, 2-7; 4/5 1-3, 1-7, 2-3, 2-9; 5/5 1-4, 1-8, 2-4 (100 seeds each unless named; 'each clean on both settings') | every list --check PASS |
+| unit suite, deploy.yml:38 `--test-shard=k/6`, plain bash, 707 files (706 on c8a6ee28d + cameraWall) (p06, p07, p10, p12; r14, r16 re-run whole after the restart) | 1/6 738/738/0 (holds src/audio/acts.test.ts); 2/6 810/809/0 todo 1 (src/audio/adaptive.test.ts); 3/6 741/740/0 todo 1 (src/audio/assetFetch.test.ts); 4/6 706/705/0 todo 1 (src/audio/composer.test.ts); 5/6 751/751/0 (src/audio/drum.test.ts); 6/6 843/843/0 (src/audio/drumBus.test.ts); every shard cancelled 0, EXIT 0. **TOTAL tests 4589, pass 4586, fail 0, todo 3** (R-165.312's flag placer; 4-3's wall check; the wall check under a boulder) | every shard fail 0 |
+| the CI tool line, gates.yml:157 by its text (49 files, each `git cat-file -e` present) (p09) | tests 466, pass 465, fail 0, cancelled 0, skipped 0, todo 1. The job file also held gates.yml:177 (tierBots), because the grep matched both lines; that ran tierBots a second time (9/9/0) and its EXIT 0 is the job's exit, so :157's verdict is its counts | 466/465/0 todo 1 (ENG-CAM31-b/ci-tool-line.txt): equal |
+| `npx tsx tools/engine/paintcheck.ts --part i/3`, i = 0, 1, 2 (CI's 0-based parts; lane B: b17-b19) | 0/3 PASS (2218 builds of 34 stages); 1/3 PASS (2196 builds of 34); 2/3 PASS (1928 builds of 34); each EXIT 0 | PASS each |
+| `npx tsx --test src/game/gen2/graph.test.ts` alone (lane B: b20) | tests 14, pass 14, fail 0, EXIT 0 | 14/14 (ENG-CAM31-b/graph-a97f181a7.txt) |
+| kbdcheck (g11), seed-shard plan (g12), tipwalk --layouts 4 (g13), storyTipScan --check (g14), teachFirstScan --check --seeds 20 (g15), registrycheck (g16), tierBots (g17), buildcheck (g18, then y1-y4 alone) | kbdcheck PASS; plan 5 shards; tipwalk PASS; storyTipScan 0 dropped over 17 listed stages (158 lines); teachFirstScan 0 misses over 680 rolls of 17 stages; registrycheck PASS (17 stages, 17 lists); tierBots 9/9/0; each EXIT 0. buildcheck under load (g18): FAIL, normal p95 177 ms > 150 (load ~8 on 4 CPUs: not a reading of the code). ALONE (pgrep empty): batch normal p50 56 / p95 117 / max 122 ms, easy 39 / 59 / 63 (y1); base c8a6ee28d normal 54 / 122 / 123, easy 47 / 66 / 89 (y2: 2 processes at its start, y1's vite closing); clean pair 2: batch normal 47 / 92 / 118, easy 45 / 61 / 62 (y3); base normal 56 / 127 / 129, easy 49 / 71 / 72 (y4); all PASS, EXIT 0 | PASS each; tierBots 9/9 (commit a8e8b8bdc, ENG-MERGE31-a on the base line) |
+| `node tools/perf/drawcheck.mjs` ALONE (x; pgrep 0 at start; x0 was cut by the second restart, NOT a result) | PASS, 44 of 44 scenario lines (22 scenarios x upright and sideways), 0 breaches, EXIT 0 (836 s); 1-4 worst note shrunkOver2_5x 4.00 upright, 9.00 sideways (fails over 32) | PASS (ENG-CAM31-b/drawcheck.txt: 44/44, 1-4 4.00 / 9.22) |
 
 **roadmapcheck's base red, root cause (measured, `logs/g08d-roadmapcheck-root-cause.txt`):** tools/roadmapcheck.mjs:30 runs
 `git log --format=%s HEAD` through execFileSync with Node's default maxBuffer (1,048,576 B). The World 3 line's subjects are 1,095,468 B at
@@ -90,6 +87,15 @@ layout of any of the 102 stages moved, so no still is owed. The camera's look wa
   character (the lead's `cut` miss, CI #125); git refused them loudly, and the branch heads matched by their 12-character prefixes.
 - Running the unit shards 3 at a time beside the lock, a seed shard and clipcheck put the load at ~18 on 4 CPUs (node --test runs files in
   parallel inside each shard); clipcheck took 824 s but passed. A batch box sizes its wall time from that.
+
+- gates.md's `grep -n 'tsx --test tools/' .github/workflows/gates.yml` now matches TWO lines (:157, the CI tool line, and :177,
+  tierBots), so a job built from the grep runs both and its EXIT is the last one's. Take the line with the file list (49 files) and
+  check it by `sed -n <N>p` before the run. (Proposed: gates.md names the grep as `grep -n 'tsx --test tools/engine/library'`.)
+- The container restarted twice in one evening (no warning; disk kept, processes lost). One long chain of steps loses whatever is
+  mid-run; the logs on disk and the per-step EXIT lines made the re-run exact (only the cut steps, each whole). A landing box keeps every
+  step its own log with an EXIT line and pushes after each step, so a restart costs one step, not the run.
+- The run's 2-hour tool limit is a real budget for a full gate set on 4 CPUs: unit shards took 10-77 minutes each under load; moving
+  queue tails to side lanes (and drawcheck to its own task) kept every run inside it.
 
 ## Method used
 

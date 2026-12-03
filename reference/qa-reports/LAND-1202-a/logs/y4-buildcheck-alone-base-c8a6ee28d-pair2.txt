@@ -1,0 +1,10 @@
+# cmd: node tools/perf/buildcheck.mjs  (tree dir /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/wt-base; node_modules shared: package.json, package-lock.json, vite.config.ts and buildcheck.mjs identical on both trees)
+# tree: c8a6ee28d15b
+# start: 8:07:01 PM ET Wed 12-02
+pgrep at start: 0 processes: 
+uptime:  01:07:01 up 15 min,  0 user,  load average: 1.58, 2.65, 1.86
+buildcheck (1-1, budget p95 <= 150 ms at CPU x4): PASS
+  normal: p50 56 ms, p95 127 ms, max 129 ms (30 builds, CPU x4)
+  easy: p50 49 ms, p95 71 ms, max 72 ms (30 builds, CPU x4)
+# end: 8:07:09 PM ET (8 s)
+EXIT 0
