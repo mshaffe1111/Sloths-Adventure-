@@ -1,18 +1,27 @@
 # ENG-PERCH-a: R-165.687, every kit's perch frame drawn by its inventory footing. Step 1 (show first, no code)
 
-## EXACT NEXT STEP (stamped Thu Dec  3 15:30:45 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch, base 1451a3bfa)
-1. WAITING ON THE LEAD'S GO (message sent with this push). Rulings asked: (a) the walk line for World 1's frame (props-atlas#perch, also drawn
-   in World 5): the inventory says its STUMP TOP (walk_y 72) is the floor; the painter puts the floor at 0.42 h, at the branch's root
-   beside the stump. On screen (1-4, shipped) he stands in front of the stump, its top 28 px over his feet. Fixing to the inventory
-   MOVES a shipped world's look (World 1): stills below come to the lead first, per the brief. (b) W4's frame (a twisted bough) sits
-   20-25 px high: in or out of this fix.
-2. AFTER mocks DONE from the real page (below, 'The planned AFTER'): W1 1-4, W3 3-1, W9 9-1, W10 10-1 upright, on scratch trees
-   never pushed (tools/mock-scratch-patch.py is the scratch edit). Not mocked: sideways AFTER, W4, W5. Sideways stills for W3/W4/W9/W10 DONE after the first push (the shooter
-   now waits until he is grounded and in the camera's view, up to 15 s; the first 3-1 sideways, shot before the camera reached him,
-   was deleted and its dump line marked INVALID). Shooter: `node reference/qa-reports/ENG-PERCH-a/tools/perchshot.mjs <port> ...` on a
-   `NODE_ENV=development npx vite build --mode development` build (PW=/opt/node-tools/node_modules/playwright/index.js).
-3. On GO: TEST FIRST (a data test over every kit's perch frame: walk line within 2 px of the piece top, walk span covers the box; RED on
-   1451a3bfa), then drawPerchArt reads KIT_FRAMES' footing, then lock / paintcheck / drawcheck and AFTER stills in every world below.
+## EXACT NEXT STEP (stamped Thu Dec  3 15:34:45 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch, base 1451a3bfa)
+THE LEAD RULED (message after step 1): (a) W1/W5/W8 floor = the STUMP TOP (walk_y stands); the inventory WALK SPAN of those rows is the
+coarse part: correct it to the stump's flat top, measured by alpha on the art, in reference/art/CATALOG-MASTER.csv (then
+`python3 tools/art/catalog_master.py --emit`; the json is never hand-edited), noting how it was measured. Shipped 1-4 moving 22-48 px is
+accepted. (b) W4 is IN: one rule, every world, no per-world offsets. (c) THE BODY: never a hard cut in the air; the body runs down whole
+at its scale, drawn BEHIND what it meets (the climb trunk, the floor or wall below); where it would end in open air it fades over its
+lower part as branchSlices' bare draw does. The walk span covers the box, capped to Pokey's scale: COUNT the pieces the cap cannot cover
+and send the lead the count.
+1. DONE: TEST FIRST, src/game/perchFooting.test.ts (by behaviour: the perch frame's drawImage call into a recording context, footing
+   read from the inventory json at run time). RED on 1451a3bfa: `# tests 1 # pass 0 # fail 1`, 66 draws off their footing across all 9
+   frames (W1 -22.4..-38.8, W2 -2.1..-3.7, W3, W4, W6-W10; spans short of the box), logs/test-perchFooting-RED-1451a3bfa.txt.
+   NOTE: W2/W6-W8 frames are never drawn on a listed stage today; the test still holds them to the rule (one rule for every frame).
+2. NEXT: correct the W1 (props-atlas#perch) and W8 (kits/w8#perch) walk span rows by alpha (ruling a); re-run the test (W1/W8 lines move).
+3. Then drawPerchArt(ctx, trunkX, y, right, left): `k` from the box over the walk span, capped to Pokey's scale (inventory pokey_scale);
+   top = y - walk_y*k; left so the walk span covers the box; the call site (protoArt.ts ~2303) passes p.x. GREEN on the test.
+4. SHOW FIRST before the body treatment (c) is built in: mock W1 1-4 and W9 9-1 with (c), upright and sideways, settled, dumps; send the
+   lead; build on its word.
+5. Then D168 text-readers is NOT needed (no gen2/engine.ts edit) unless one is made; each test that reads protoArt.ts alone, counts from
+   base logs; lock (`npx tsx tools/engine/lockall.ts --layouts 16 --out`, base and fix: draw-only, must not move), paintcheck, drawcheck;
+   AFTER stills in W1, W3, W4, W5, W9, W10 upright and sideways; W2 and W6-W8 pixel-identical (none drawn on a listed stage).
+Tools: reference/qa-reports/ENG-PERCH-a/tools/ (perchshot.mjs on a `NODE_ENV=development npx vite build --mode development` build,
+PW=/opt/node-tools/node_modules/playwright/index.js; perchscan.mts; drawpath.mts; mock-scratch-patch.py).
 
 ## Step 1: where a perch is drawn, by data on the real draw path (logs/perchscan-1451a3bfa-part{0,1,2}.txt, logs/drawpath-1451a3bfa.txt)
 - **The scan** (tools/perchscan.mts): every listed stage (102, generateAllLevels, not secret), both settings, layouts 1-16, every 'branch'
