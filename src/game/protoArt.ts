@@ -982,19 +982,29 @@ export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state:
 /** how far the frame's walk span runs past each end of the box, so its painted rim tucks under nothing (world units) */
 const PERCH_TUCK = 4;
 /**
- * The perch at the top of a climb trunk: its frame placed by its own footing in the inventory (R-165.687), its walk line on the piece's
- * top (perchY) and its walk span over the piece's box (perchLeft to perchRight, PERCH_TUCK past each end), so he stands on the painted
- * top, never on air beside it or inside the stump. (The climb's x, trunkX, no longer places it: the box does.)
+ * The perch at the top of a climb trunk (R-165.687): its frame placed by its own footing in the inventory, its walk line on the piece's
+ * top (perchY), its walk span over the climb (trunkX) inside the box (perchLeft to perchRight). It covers the box (PERCH_TUCK past each
+ * end) where it can, but is never drawn past its painted size (k <= 1: no blur) nor past its row's scale against Pokey (R-165.107):
+ * the rest of the box is drawn as the bough it is (`bough`, drawBranchArt: the piece's own style), its top on the same floor, running
+ * in behind the stump's body (cut at the stump's middle on a side the stump closes), so he never stands on air.
  */
-export function drawPerchArt(ctx: CanvasRenderingContext2D, _trunkX: number, perchY: number, perchRight: number, perchLeft: number): boolean {
+export function drawPerchArt(ctx: CanvasRenderingContext2D, trunkX: number, perchY: number, perchRight: number, perchLeft: number, bough?: Platform): boolean {
   if (!protoArtReady()) return false;
   const own = kitWorld !== 1 && !!KIT_FRAMES[kitWorld]?.perch && ready.has(kitWorld);
   // (the frame's footing as the inventory has it; a frame the catalog gives none is not drawn, never placed by a guess)
   const foot = frameFoot(own ? `src/assets/kits/w${kitWorld}.webp` : 'src/assets/proto/props-atlas.webp', 'perch');
   if (!foot) return false;
   const { img, f } = frameOf('perch');
-  const k = (perchRight - perchLeft + 2 * PERCH_TUCK) / (foot.x1 - foot.x0);
-  ctx.drawImage(img, f.x, f.y, f.w, f.h, perchLeft - PERCH_TUCK - foot.x0 * k, perchY - foot.y * k, f.w * k, f.h * k);
+  const lo = perchLeft - PERCH_TUCK, hi = perchRight + PERCH_TUCK;
+  const k = Math.min((hi - lo) / (foot.x1 - foot.x0), 1, foot.maxH !== null ? foot.maxH / f.h : 1);
+  const s = (foot.x1 - foot.x0) * k;
+  const L = Math.max(lo, Math.min(hi - s, trunkX - s / 2));
+  if (L + s < hi - 0.5 || L > lo + 0.5) {
+    if (!bough) return false;
+    const mid = L + s / 2;
+    drawBranchArt(ctx, { ...bough, drawX0: L <= lo + 0.5 ? mid : bough.drawX0, drawX1: L + s >= hi - 0.5 ? mid : bough.drawX1 }, 'whole', 0);
+  }
+  ctx.drawImage(img, f.x, f.y, f.w, f.h, L - foot.x0 * k, perchY - foot.y * k, f.w * k, f.h * k);
   return true;
 }
 
@@ -2309,7 +2319,7 @@ export function drawProtoScene(
     const trunk = tops.find((v) => v.x >= p.x && v.x <= p.x + p.width && Math.abs(v.topY + 2 - p.y) < 4);
     // (a creaky limb at a trunk's top keeps its own notched look: drawn as a perch it read as a sound branch, gen2/creak.ts)
     if (trunk && p.width <= 220 && p.type !== 'fragile') {
-      drawPerchArt(ctx, trunk.x, p.y, p.x + p.width, p.x);
+      drawPerchArt(ctx, trunk.x, p.y, p.x + p.width, p.x, p);
       continue;
     }
     // (World 7's crumbling tiles: Matt's painted crumble frames, crumbleArt.ts; their falling pieces are zoneArt's drawCrumbleTiles)

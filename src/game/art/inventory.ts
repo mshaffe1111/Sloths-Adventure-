@@ -155,7 +155,11 @@ export class Inventory {
 }
 
 /** a frame's footing in its own pixels (the inventory's walk_y, walk_x0, walk_x1): where a painter puts the line he walks on */
-export interface FrameFoot { y: number; x0: number; x1: number }
+export interface FrameFoot {
+  y: number; x0: number; x1: number;
+  /** the tallest it may be drawn, in world units: its row's scale against Pokey (pokey_scale x Pokey's height, R-165.107); null: none */
+  maxH: number | null;
+}
 const FEET = feetFile as unknown as InventoryFile;
 const feetRows = new Inventory(FEET).rows;
 /**
@@ -166,7 +170,7 @@ const feetRows = new Inventory(FEET).rows;
 export function frameFoot(file: string, frame: string): FrameFoot | null {
   const r = feetRows.find((q) => q.file === file && (q.frame === frame || (q.frame ?? '').startsWith(`${frame} `)));
   if (!r || r.walk_y === null || r.walk_x0 === null || r.walk_x1 === null || !(r.walk_x1 > r.walk_x0)) return null;
-  return { y: r.walk_y, x0: r.walk_x0, x1: r.walk_x1 };
+  return { y: r.walk_y, x0: r.walk_x0, x1: r.walk_x1, maxH: r.pokey_scale !== null ? r.pokey_scale * FEET.pokey_units : null };
 }
 
 // one loader a file, spelled out so the bundler gives each its own chunk and nothing else is pulled in

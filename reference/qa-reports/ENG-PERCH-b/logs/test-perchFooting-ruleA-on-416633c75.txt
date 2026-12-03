@@ -1,0 +1,117 @@
+TAP version 13
+# Subtest: every kit perch frame is drawn by its inventory footing: walk line on the piece top (2 px), capped to its painted size and Pokey scale, the box covered by it and the bough behind it (R-165.687)
+not ok 1 - every kit perch frame is drawn by its inventory footing: walk line on the piece top (2 px), capped to its painted size and Pokey scale, the box covered by it and the bough behind it (R-165.687)
+  ---
+  duration_ms: 855.179416
+  type: 'test'
+  location: '/tmp/claude-0/wt-red-416633c75/src/game/perchFooting.test.ts:42:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    27 perch draws off their footing:
+    W1 box 1165-1280: frame drawn at k 0.837, past its cap 0.586 (painted size / Pokey scale)
+    W1 box 1536-1700: frame drawn at k 1.170, past its cap 0.586 (painted size / Pokey scale)
+    W1 box 195-415: frame drawn at k 1.551, past its cap 0.586 (painted size / Pokey scale)
+    W3 box 1165-1280: frame drawn at k 1.118, past its cap 1.000 (painted size / Pokey scale)
+    W3 box 1536-1700: frame drawn at k 1.564, past its cap 1.000 (painted size / Pokey scale)
+    W3 box 195-415: frame drawn at k 2.073, past its cap 1.000 (painted size / Pokey scale)
+    W4 box 1165-1280: frame drawn at k 0.820, past its cap 0.765 (painted size / Pokey scale)
+    W4 box 1536-1700: frame drawn at k 1.147, past its cap 0.765 (painted size / Pokey scale)
+    W4 box 195-415: frame drawn at k 1.520, past its cap 0.765 (painted size / Pokey scale)
+    W6 box 1165-1280: frame drawn at k 0.504, past its cap 0.368 (painted size / Pokey scale)
+    W6 box 1536-1700: frame drawn at k 0.705, past its cap 0.368 (painted size / Pokey scale)
+    W6 box 195-415: frame drawn at k 0.934, past its cap 0.368 (painted size / Pokey scale)
+    W7 box 1165-1280: frame drawn at k 0.521, past its cap 0.354 (painted size / Pokey scale)
+    W7 box 1536-1700: frame drawn at k 0.729, past its cap 0.354 (painted size / Pokey scale)
+    W7 box 195-415: frame drawn at k 0.966, past its cap 0.354 (painted size / Pokey scale)
+    W8 box 0-70: frame drawn at k 0.574, past its cap 0.460 (painted size / Pokey scale)
+    W8 box 1165-1280: frame drawn at k 0.904, past its cap 0.460 (painted size / Pokey scale)
+    W8 box 1536-1700: frame drawn at k 1.265, past its cap 0.460 (painted size / Pokey scale)
+    W8 box 195-415: frame drawn at k 1.676, past its cap 0.460 (painted size / Pokey scale)
+    W9 box 0-70: frame drawn at k 0.497, past its cap 0.422 (painted size / Pokey scale)
+    W9 box 1165-1280: frame drawn at k 0.783, past its cap 0.422 (painted size / Pokey scale)
+    W9 box 1536-1700: frame drawn at k 1.096, past its cap 0.422 (painted size / Pokey scale)
+    W9 box 195-415: frame drawn at k 1.452, past its cap 0.422 (painted size / Pokey scale)
+    W10 box 0-70: frame drawn at k 0.326, past its cap 0.303 (painted size / Pokey scale)
+    W10 box 1165-1280: frame drawn at k 0.515, past its cap 0.303 (painted size / Pokey scale)
+    W10 box 1536-1700: frame drawn at k 0.720, past its cap 0.303 (painted size / Pokey scale)
+    W10 box 195-415: frame drawn at k 0.954, past its cap 0.303 (painted size / Pokey scale)
+    + actual - expected
+    
+    + [
+    +   'W1 box 1165-1280: frame drawn at k 0.837, past its cap 0.586 (painted size / Pokey scale)',
+    +   'W1 box 1536-1700: frame drawn at k 1.170, past its cap 0.586 (painted size / Pokey scale)',
+    +   'W1 box 195-415: frame drawn at k 1.551, past its cap 0.586 (painted size / Pokey scale)',
+    +   'W3 box 1165-1280: frame drawn at k 1.118, past its cap 1.000 (painted size / Pokey scale)',
+    +   'W3 box 1536-1700: frame drawn at k 1.564, past its cap 1.000 (painted size / Pokey scale)',
+    +   'W3 box 195-415: frame drawn at k 2.073, past its cap 1.000 (painted size / Pokey scale)',
+    +   'W4 box 1165-1280: frame drawn at k 0.820, past its cap 0.765 (painted size / Pokey scale)',
+    +   'W4 box 1536-1700: frame drawn at k 1.147, past its cap 0.765 (painted size / Pokey scale)',
+    +   'W4 box 195-415: frame drawn at k 1.520, past its cap 0.765 (painted size / Pokey scale)',
+    +   'W6 box 1165-1280: frame drawn at k 0.504, past its cap 0.368 (painted size / Pokey scale)',
+    +   'W6 box 1536-1700: frame drawn at k 0.705, past its cap 0.368 (painted size / Pokey scale)',
+    +   'W6 box 195-415: frame drawn at k 0.934, past its cap 0.368 (painted size / Pokey scale)',
+    +   'W7 box 1165-1280: frame drawn at k 0.521, past its cap 0.354 (painted size / Pokey scale)',
+    +   'W7 box 1536-1700: frame drawn at k 0.729, past its cap 0.354 (painted size / Pokey scale)',
+    +   'W7 box 195-415: frame drawn at k 0.966, past its cap 0.354 (painted size / Pokey scale)',
+    +   'W8 box 0-70: frame drawn at k 0.574, past its cap 0.460 (painted size / Pokey scale)',
+    +   'W8 box 1165-1280: frame drawn at k 0.904, past its cap 0.460 (painted size / Pokey scale)',
+    +   'W8 box 1536-1700: frame drawn at k 1.265, past its cap 0.460 (painted size / Pokey scale)',
+    +   'W8 box 195-415: frame drawn at k 1.676, past its cap 0.460 (painted size / Pokey scale)',
+    +   'W9 box 0-70: frame drawn at k 0.497, past its cap 0.422 (painted size / Pokey scale)',
+    +   'W9 box 1165-1280: frame drawn at k 0.783, past its cap 0.422 (painted size / Pokey scale)',
+    +   'W9 box 1536-1700: frame drawn at k 1.096, past its cap 0.422 (painted size / Pokey scale)',
+    +   'W9 box 195-415: frame drawn at k 1.452, past its cap 0.422 (painted size / Pokey scale)',
+    +   'W10 box 0-70: frame drawn at k 0.326, past its cap 0.303 (painted size / Pokey scale)',
+    +   'W10 box 1165-1280: frame drawn at k 0.515, past its cap 0.303 (painted size / Pokey scale)',
+    +   'W10 box 1536-1700: frame drawn at k 0.720, past its cap 0.303 (painted size / Pokey scale)',
+    +   'W10 box 195-415: frame drawn at k 0.954, past its cap 0.303 (painted size / Pokey scale)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'W1 box 1165-1280: frame drawn at k 0.837, past its cap 0.586 (painted size / Pokey scale)'
+    1: 'W1 box 1536-1700: frame drawn at k 1.170, past its cap 0.586 (painted size / Pokey scale)'
+    2: 'W1 box 195-415: frame drawn at k 1.551, past its cap 0.586 (painted size / Pokey scale)'
+    3: 'W3 box 1165-1280: frame drawn at k 1.118, past its cap 1.000 (painted size / Pokey scale)'
+    4: 'W3 box 1536-1700: frame drawn at k 1.564, past its cap 1.000 (painted size / Pokey scale)'
+    5: 'W3 box 195-415: frame drawn at k 2.073, past its cap 1.000 (painted size / Pokey scale)'
+    6: 'W4 box 1165-1280: frame drawn at k 0.820, past its cap 0.765 (painted size / Pokey scale)'
+    7: 'W4 box 1536-1700: frame drawn at k 1.147, past its cap 0.765 (painted size / Pokey scale)'
+    8: 'W4 box 195-415: frame drawn at k 1.520, past its cap 0.765 (painted size / Pokey scale)'
+    9: 'W6 box 1165-1280: frame drawn at k 0.504, past its cap 0.368 (painted size / Pokey scale)'
+    10: 'W6 box 1536-1700: frame drawn at k 0.705, past its cap 0.368 (painted size / Pokey scale)'
+    11: 'W6 box 195-415: frame drawn at k 0.934, past its cap 0.368 (painted size / Pokey scale)'
+    12: 'W7 box 1165-1280: frame drawn at k 0.521, past its cap 0.354 (painted size / Pokey scale)'
+    13: 'W7 box 1536-1700: frame drawn at k 0.729, past its cap 0.354 (painted size / Pokey scale)'
+    14: 'W7 box 195-415: frame drawn at k 0.966, past its cap 0.354 (painted size / Pokey scale)'
+    15: 'W8 box 0-70: frame drawn at k 0.574, past its cap 0.460 (painted size / Pokey scale)'
+    16: 'W8 box 1165-1280: frame drawn at k 0.904, past its cap 0.460 (painted size / Pokey scale)'
+    17: 'W8 box 1536-1700: frame drawn at k 1.265, past its cap 0.460 (painted size / Pokey scale)'
+    18: 'W8 box 195-415: frame drawn at k 1.676, past its cap 0.460 (painted size / Pokey scale)'
+    19: 'W9 box 0-70: frame drawn at k 0.497, past its cap 0.422 (painted size / Pokey scale)'
+    20: 'W9 box 1165-1280: frame drawn at k 0.783, past its cap 0.422 (painted size / Pokey scale)'
+    21: 'W9 box 1536-1700: frame drawn at k 1.096, past its cap 0.422 (painted size / Pokey scale)'
+    22: 'W9 box 195-415: frame drawn at k 1.452, past its cap 0.422 (painted size / Pokey scale)'
+    23: 'W10 box 0-70: frame drawn at k 0.326, past its cap 0.303 (painted size / Pokey scale)'
+    24: 'W10 box 1165-1280: frame drawn at k 0.515, past its cap 0.303 (painted size / Pokey scale)'
+    25: 'W10 box 1536-1700: frame drawn at k 0.720, past its cap 0.303 (painted size / Pokey scale)'
+    26: 'W10 box 195-415: frame drawn at k 0.954, past its cap 0.303 (painted size / Pokey scale)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/wt-red-416633c75/src/game/perchFooting.test.ts:94:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1300.129085
+EXIT 1

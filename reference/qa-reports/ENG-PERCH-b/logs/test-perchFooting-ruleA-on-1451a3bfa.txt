@@ -1,0 +1,270 @@
+TAP version 13
+# Subtest: every kit perch frame is drawn by its inventory footing: walk line on the piece top (2 px), capped to its painted size and Pokey scale, the box covered by it and the bough behind it (R-165.687)
+not ok 1 - every kit perch frame is drawn by its inventory footing: walk line on the piece top (2 px), capped to its painted size and Pokey scale, the box covered by it and the bough behind it (R-165.687)
+  ---
+  duration_ms: 1079.429778
+  type: 'test'
+  location: '/tmp/claude-0/wt-red-1451a3bfa/src/game/perchFooting.test.ts:42:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    78 perch draws off their footing:
+    W1 box 0-70 at y 3186: walk line drawn at 3163.6 (-22.4)
+    W1 box 0-70: frame 21-135 and bough cover only to 0, short of the box
+    W1 box 1165-1280 at y 2696: walk line drawn at 2666.4 (-29.6)
+    W1 box 1536-1700 at y 6161: walk line drawn at 6122.2 (-38.8)
+    W1 box 195-415 at y 5891: walk line drawn at 5863.0 (-28.0)
+    W1 box 195-415: frame 306-449 and bough cover only to 195, short of the box
+    W2 box 0-70 at y 3186: walk line drawn at 3183.9 (-2.1)
+    W2 box 0-70: frame 22-139 and bough cover only to 0, short of the box
+    W2 box 1165-1280 at y 2696: walk line drawn at 2693.2 (-2.8)
+    W2 box 1536-1700 at y 6161: walk line drawn at 6157.3 (-3.7)
+    W2 box 195-415 at y 5891: walk line drawn at 5888.3 (-2.7)
+    W2 box 195-415: frame 308-453 and bough cover only to 195, short of the box
+    W3 box 0-70 at y 3186: walk line drawn at 3116.4 (-69.6)
+    W3 box 0-70: frame 51-102 and bough cover only to 0, short of the box
+    W3 box 1165-1280 at y 2696: walk line drawn at 2603.8 (-92.2)
+    W3 box 1165-1280: frame 1200-1267 and bough cover only to 1165, short of the box
+    W3 box 1536-1700 at y 6161: walk line drawn at 6040.4 (-120.6)
+    W3 box 1536-1700: frame 1574-1662 and bough cover only to 1536, short of the box
+    W3 box 195-415 at y 5891: walk line drawn at 5804.0 (-87.0)
+    W3 box 195-415: frame 344-407 and bough cover only to 195, short of the box
+    W4 box 0-70 at y 3186: walk line drawn at 3173.8 (-12.2)
+    W4 box 0-70: frame 56-109 and bough cover only to 0, short of the box
+    W4 box 1165-1280 at y 2696: walk line drawn at 2679.9 (-16.1)
+    W4 box 1165-1280: frame 1206-1277 and bough cover only to 1165, short of the box
+    W4 box 1536-1700 at y 6161: walk line drawn at 6139.9 (-21.1)
+    W4 box 1536-1700: frame 1582-1674 and bough cover only to 1536, short of the box
+    W4 box 195-415 at y 5891: walk line drawn at 5875.8 (-15.2)
+    W4 box 195-415: frame 350-416 and bough cover only to 195, short of the box
+    W6 box 0-70 at y 3186: walk line drawn at 3183.6 (-2.4)
+    W6 box 0-70: frame 22-90 and bough cover only to 0, short of the box
+    W6 box 1165-1280 at y 2696: walk line drawn at 2692.9 (-3.1)
+    W6 box 1165-1280: frame 1162-1252 and bough cover only to 1252, short of the box
+    W6 box 1536-1700 at y 6161: walk line drawn at 6156.9 (-4.1)
+    W6 box 1536-1700: frame drawn at k 0.479, past its cap 0.368 (painted size / Pokey scale)
+    W6 box 1536-1700: frame 1525-1642 and bough cover only to 1642, short of the box
+    W6 box 195-415 at y 5891: walk line drawn at 5888.0 (-3.0)
+    W6 box 195-415: frame 308-392 and bough cover only to 195, short of the box
+    W7 box 0-70 at y 3186: walk line drawn at 3179.6 (-6.4)
+    W7 box 0-70: frame 66-140 and bough cover only to 0, short of the box
+    W7 box 1165-1280 at y 2696: walk line drawn at 2687.6 (-8.4)
+    W7 box 1165-1280: frame drawn at k 0.416, past its cap 0.354 (painted size / Pokey scale)
+    W7 box 1165-1280: frame 1220-1318 and bough cover only to 1165, short of the box
+    W7 box 1536-1700 at y 6161: walk line drawn at 6150.0 (-11.0)
+    W7 box 1536-1700: frame drawn at k 0.545, past its cap 0.354 (painted size / Pokey scale)
+    W7 box 1536-1700: frame 1599-1728 and bough cover only to 1536, short of the box
+    W7 box 195-415 at y 5891: walk line drawn at 5883.0 (-8.0)
+    W7 box 195-415: frame drawn at k 0.393, past its cap 0.354 (painted size / Pokey scale)
+    W7 box 195-415: frame 362-455 and bough cover only to 195, short of the box
+    W8 box 0-70 at y 3186: walk line drawn at 3139.3 (-46.7)
+    W8 box 0-70: frame 31-140 and bough cover only to 0, short of the box
+    W8 box 1165-1280 at y 2696: walk line drawn at 2634.1 (-61.9)
+    W8 box 1165-1280: frame 1174-1318 and bough cover only to 1165, short of the box
+    W8 box 1536-1700 at y 6161: walk line drawn at 6080.0 (-81.0)
+    W8 box 1536-1700: frame drawn at k 0.596, past its cap 0.460 (painted size / Pokey scale)
+    W8 box 1536-1700: frame 1540-1728 and bough cover only to 1536, short of the box
+    W8 box 195-415 at y 5891: walk line drawn at 5832.6 (-58.4)
+    W8 box 195-415: frame 319-455 and bough cover only to 195, short of the box
+    W9 box 0-70 at y 3186: walk line drawn at 3126.9 (-59.1)
+    W9 box 0-70: frame 50-112 and bough cover only to 0, short of the box
+    W9 box 1165-1280 at y 2696: walk line drawn at 2617.8 (-78.2)
+    W9 box 1165-1280: frame drawn at k 0.523, past its cap 0.422 (painted size / Pokey scale)
+    W9 box 1165-1280: frame 1199-1281 and bough cover only to 1165, short of the box
+    W9 box 1536-1700 at y 6161: walk line drawn at 6058.6 (-102.4)
+    W9 box 1536-1700: frame drawn at k 0.684, past its cap 0.422 (painted size / Pokey scale)
+    W9 box 1536-1700: frame 1572-1680 and bough cover only to 1536, short of the box
+    W9 box 195-415 at y 5891: walk line drawn at 5817.2 (-73.8)
+    W9 box 195-415: frame drawn at k 0.493, past its cap 0.422 (painted size / Pokey scale)
+    W9 box 195-415: frame 343-420 and bough cover only to 195, short of the box
+    W10 box 0-70 at y 3186: walk line drawn at 3123.5 (-62.5)
+    W10 box 0-70: frame drawn at k 0.498, past its cap 0.303 (painted size / Pokey scale)
+    W10 box 0-70: frame 20-140 and bough cover only to 0, short of the box
+    W10 box 1165-1280 at y 2696: walk line drawn at 2613.1 (-82.9)
+    W10 box 1165-1280: frame drawn at k 0.660, past its cap 0.303 (painted size / Pokey scale)
+    W10 box 1536-1700 at y 6161: walk line drawn at 6052.6 (-108.4)
+    W10 box 1536-1700: frame drawn at k 0.863, past its cap 0.303 (painted size / Pokey scale)
+    W10 box 195-415 at y 5891: walk line drawn at 5812.8 (-78.2)
+    W10 box 195-415: frame drawn at k 0.622, past its cap 0.303 (painted size / Pokey scale)
+    W10 box 195-415: frame 306-454 and bough cover only to 195, short of the box
+    + actual - expected
+    
+    + [
+    +   'W1 box 0-70 at y 3186: walk line drawn at 3163.6 (-22.4)',
+    +   'W1 box 0-70: frame 21-135 and bough cover only to 0, short of the box',
+    +   'W1 box 1165-1280 at y 2696: walk line drawn at 2666.4 (-29.6)',
+    +   'W1 box 1536-1700 at y 6161: walk line drawn at 6122.2 (-38.8)',
+    +   'W1 box 195-415 at y 5891: walk line drawn at 5863.0 (-28.0)',
+    +   'W1 box 195-415: frame 306-449 and bough cover only to 195, short of the box',
+    +   'W2 box 0-70 at y 3186: walk line drawn at 3183.9 (-2.1)',
+    +   'W2 box 0-70: frame 22-139 and bough cover only to 0, short of the box',
+    +   'W2 box 1165-1280 at y 2696: walk line drawn at 2693.2 (-2.8)',
+    +   'W2 box 1536-1700 at y 6161: walk line drawn at 6157.3 (-3.7)',
+    +   'W2 box 195-415 at y 5891: walk line drawn at 5888.3 (-2.7)',
+    +   'W2 box 195-415: frame 308-453 and bough cover only to 195, short of the box',
+    +   'W3 box 0-70 at y 3186: walk line drawn at 3116.4 (-69.6)',
+    +   'W3 box 0-70: frame 51-102 and bough cover only to 0, short of the box',
+    +   'W3 box 1165-1280 at y 2696: walk line drawn at 2603.8 (-92.2)',
+    +   'W3 box 1165-1280: frame 1200-1267 and bough cover only to 1165, short of the box',
+    +   'W3 box 1536-1700 at y 6161: walk line drawn at 6040.4 (-120.6)',
+    +   'W3 box 1536-1700: frame 1574-1662 and bough cover only to 1536, short of the box',
+    +   'W3 box 195-415 at y 5891: walk line drawn at 5804.0 (-87.0)',
+    +   'W3 box 195-415: frame 344-407 and bough cover only to 195, short of the box',
+    +   'W4 box 0-70 at y 3186: walk line drawn at 3173.8 (-12.2)',
+    +   'W4 box 0-70: frame 56-109 and bough cover only to 0, short of the box',
+    +   'W4 box 1165-1280 at y 2696: walk line drawn at 2679.9 (-16.1)',
+    +   'W4 box 1165-1280: frame 1206-1277 and bough cover only to 1165, short of the box',
+    +   'W4 box 1536-1700 at y 6161: walk line drawn at 6139.9 (-21.1)',
+    +   'W4 box 1536-1700: frame 1582-1674 and bough cover only to 1536, short of the box',
+    +   'W4 box 195-415 at y 5891: walk line drawn at 5875.8 (-15.2)',
+    +   'W4 box 195-415: frame 350-416 and bough cover only to 195, short of the box',
+    +   'W6 box 0-70 at y 3186: walk line drawn at 3183.6 (-2.4)',
+    +   'W6 box 0-70: frame 22-90 and bough cover only to 0, short of the box',
+    +   'W6 box 1165-1280 at y 2696: walk line drawn at 2692.9 (-3.1)',
+    +   'W6 box 1165-1280: frame 1162-1252 and bough cover only to 1252, short of the box',
+    +   'W6 box 1536-1700 at y 6161: walk line drawn at 6156.9 (-4.1)',
+    +   'W6 box 1536-1700: frame drawn at k 0.479, past its cap 0.368 (painted size / Pokey scale)',
+    +   'W6 box 1536-1700: frame 1525-1642 and bough cover only to 1642, short of the box',
+    +   'W6 box 195-415 at y 5891: walk line drawn at 5888.0 (-3.0)',
+    +   'W6 box 195-415: frame 308-392 and bough cover only to 195, short of the box',
+    +   'W7 box 0-70 at y 3186: walk line drawn at 3179.6 (-6.4)',
+    +   'W7 box 0-70: frame 66-140 and bough cover only to 0, short of the box',
+    +   'W7 box 1165-1280 at y 2696: walk line drawn at 2687.6 (-8.4)',
+    +   'W7 box 1165-1280: frame drawn at k 0.416, past its cap 0.354 (painted size / Pokey scale)',
+    +   'W7 box 1165-1280: frame 1220-1318 and bough cover only to 1165, short of the box',
+    +   'W7 box 1536-1700 at y 6161: walk line drawn at 6150.0 (-11.0)',
+    +   'W7 box 1536-1700: frame drawn at k 0.545, past its cap 0.354 (painted size / Pokey scale)',
+    +   'W7 box 1536-1700: frame 1599-1728 and bough cover only to 1536, short of the box',
+    +   'W7 box 195-415 at y 5891: walk line drawn at 5883.0 (-8.0)',
+    +   'W7 box 195-415: frame drawn at k 0.393, past its cap 0.354 (painted size / Pokey scale)',
+    +   'W7 box 195-415: frame 362-455 and bough cover only to 195, short of the box',
+    +   'W8 box 0-70 at y 3186: walk line drawn at 3139.3 (-46.7)',
+    +   'W8 box 0-70: frame 31-140 and bough cover only to 0, short of the box',
+    +   'W8 box 1165-1280 at y 2696: walk line drawn at 2634.1 (-61.9)',
+    +   'W8 box 1165-1280: frame 1174-1318 and bough cover only to 1165, short of the box',
+    +   'W8 box 1536-1700 at y 6161: walk line drawn at 6080.0 (-81.0)',
+    +   'W8 box 1536-1700: frame drawn at k 0.596, past its cap 0.460 (painted size / Pokey scale)',
+    +   'W8 box 1536-1700: frame 1540-1728 and bough cover only to 1536, short of the box',
+    +   'W8 box 195-415 at y 5891: walk line drawn at 5832.6 (-58.4)',
+    +   'W8 box 195-415: frame 319-455 and bough cover only to 195, short of the box',
+    +   'W9 box 0-70 at y 3186: walk line drawn at 3126.9 (-59.1)',
+    +   'W9 box 0-70: frame 50-112 and bough cover only to 0, short of the box',
+    +   'W9 box 1165-1280 at y 2696: walk line drawn at 2617.8 (-78.2)',
+    +   'W9 box 1165-1280: frame drawn at k 0.523, past its cap 0.422 (painted size / Pokey scale)',
+    +   'W9 box 1165-1280: frame 1199-1281 and bough cover only to 1165, short of the box',
+    +   'W9 box 1536-1700 at y 6161: walk line drawn at 6058.6 (-102.4)',
+    +   'W9 box 1536-1700: frame drawn at k 0.684, past its cap 0.422 (painted size / Pokey scale)',
+    +   'W9 box 1536-1700: frame 1572-1680 and bough cover only to 1536, short of the box',
+    +   'W9 box 195-415 at y 5891: walk line drawn at 5817.2 (-73.8)',
+    +   'W9 box 195-415: frame drawn at k 0.493, past its cap 0.422 (painted size / Pokey scale)',
+    +   'W9 box 195-415: frame 343-420 and bough cover only to 195, short of the box',
+    +   'W10 box 0-70 at y 3186: walk line drawn at 3123.5 (-62.5)',
+    +   'W10 box 0-70: frame drawn at k 0.498, past its cap 0.303 (painted size / Pokey scale)',
+    +   'W10 box 0-70: frame 20-140 and bough cover only to 0, short of the box',
+    +   'W10 box 1165-1280 at y 2696: walk line drawn at 2613.1 (-82.9)',
+    +   'W10 box 1165-1280: frame drawn at k 0.660, past its cap 0.303 (painted size / Pokey scale)',
+    +   'W10 box 1536-1700 at y 6161: walk line drawn at 6052.6 (-108.4)',
+    +   'W10 box 1536-1700: frame drawn at k 0.863, past its cap 0.303 (painted size / Pokey scale)',
+    +   'W10 box 195-415 at y 5891: walk line drawn at 5812.8 (-78.2)',
+    +   'W10 box 195-415: frame drawn at k 0.622, past its cap 0.303 (painted size / Pokey scale)',
+    +   'W10 box 195-415: frame 306-454 and bough cover only to 195, short of the box'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'W1 box 0-70 at y 3186: walk line drawn at 3163.6 (-22.4)'
+    1: 'W1 box 0-70: frame 21-135 and bough cover only to 0, short of the box'
+    2: 'W1 box 1165-1280 at y 2696: walk line drawn at 2666.4 (-29.6)'
+    3: 'W1 box 1536-1700 at y 6161: walk line drawn at 6122.2 (-38.8)'
+    4: 'W1 box 195-415 at y 5891: walk line drawn at 5863.0 (-28.0)'
+    5: 'W1 box 195-415: frame 306-449 and bough cover only to 195, short of the box'
+    6: 'W2 box 0-70 at y 3186: walk line drawn at 3183.9 (-2.1)'
+    7: 'W2 box 0-70: frame 22-139 and bough cover only to 0, short of the box'
+    8: 'W2 box 1165-1280 at y 2696: walk line drawn at 2693.2 (-2.8)'
+    9: 'W2 box 1536-1700 at y 6161: walk line drawn at 6157.3 (-3.7)'
+    10: 'W2 box 195-415 at y 5891: walk line drawn at 5888.3 (-2.7)'
+    11: 'W2 box 195-415: frame 308-453 and bough cover only to 195, short of the box'
+    12: 'W3 box 0-70 at y 3186: walk line drawn at 3116.4 (-69.6)'
+    13: 'W3 box 0-70: frame 51-102 and bough cover only to 0, short of the box'
+    14: 'W3 box 1165-1280 at y 2696: walk line drawn at 2603.8 (-92.2)'
+    15: 'W3 box 1165-1280: frame 1200-1267 and bough cover only to 1165, short of the box'
+    16: 'W3 box 1536-1700 at y 6161: walk line drawn at 6040.4 (-120.6)'
+    17: 'W3 box 1536-1700: frame 1574-1662 and bough cover only to 1536, short of the box'
+    18: 'W3 box 195-415 at y 5891: walk line drawn at 5804.0 (-87.0)'
+    19: 'W3 box 195-415: frame 344-407 and bough cover only to 195, short of the box'
+    20: 'W4 box 0-70 at y 3186: walk line drawn at 3173.8 (-12.2)'
+    21: 'W4 box 0-70: frame 56-109 and bough cover only to 0, short of the box'
+    22: 'W4 box 1165-1280 at y 2696: walk line drawn at 2679.9 (-16.1)'
+    23: 'W4 box 1165-1280: frame 1206-1277 and bough cover only to 1165, short of the box'
+    24: 'W4 box 1536-1700 at y 6161: walk line drawn at 6139.9 (-21.1)'
+    25: 'W4 box 1536-1700: frame 1582-1674 and bough cover only to 1536, short of the box'
+    26: 'W4 box 195-415 at y 5891: walk line drawn at 5875.8 (-15.2)'
+    27: 'W4 box 195-415: frame 350-416 and bough cover only to 195, short of the box'
+    28: 'W6 box 0-70 at y 3186: walk line drawn at 3183.6 (-2.4)'
+    29: 'W6 box 0-70: frame 22-90 and bough cover only to 0, short of the box'
+    30: 'W6 box 1165-1280 at y 2696: walk line drawn at 2692.9 (-3.1)'
+    31: 'W6 box 1165-1280: frame 1162-1252 and bough cover only to 1252, short of the box'
+    32: 'W6 box 1536-1700 at y 6161: walk line drawn at 6156.9 (-4.1)'
+    33: 'W6 box 1536-1700: frame drawn at k 0.479, past its cap 0.368 (painted size / Pokey scale)'
+    34: 'W6 box 1536-1700: frame 1525-1642 and bough cover only to 1642, short of the box'
+    35: 'W6 box 195-415 at y 5891: walk line drawn at 5888.0 (-3.0)'
+    36: 'W6 box 195-415: frame 308-392 and bough cover only to 195, short of the box'
+    37: 'W7 box 0-70 at y 3186: walk line drawn at 3179.6 (-6.4)'
+    38: 'W7 box 0-70: frame 66-140 and bough cover only to 0, short of the box'
+    39: 'W7 box 1165-1280 at y 2696: walk line drawn at 2687.6 (-8.4)'
+    40: 'W7 box 1165-1280: frame drawn at k 0.416, past its cap 0.354 (painted size / Pokey scale)'
+    41: 'W7 box 1165-1280: frame 1220-1318 and bough cover only to 1165, short of the box'
+    42: 'W7 box 1536-1700 at y 6161: walk line drawn at 6150.0 (-11.0)'
+    43: 'W7 box 1536-1700: frame drawn at k 0.545, past its cap 0.354 (painted size / Pokey scale)'
+    44: 'W7 box 1536-1700: frame 1599-1728 and bough cover only to 1536, short of the box'
+    45: 'W7 box 195-415 at y 5891: walk line drawn at 5883.0 (-8.0)'
+    46: 'W7 box 195-415: frame drawn at k 0.393, past its cap 0.354 (painted size / Pokey scale)'
+    47: 'W7 box 195-415: frame 362-455 and bough cover only to 195, short of the box'
+    48: 'W8 box 0-70 at y 3186: walk line drawn at 3139.3 (-46.7)'
+    49: 'W8 box 0-70: frame 31-140 and bough cover only to 0, short of the box'
+    50: 'W8 box 1165-1280 at y 2696: walk line drawn at 2634.1 (-61.9)'
+    51: 'W8 box 1165-1280: frame 1174-1318 and bough cover only to 1165, short of the box'
+    52: 'W8 box 1536-1700 at y 6161: walk line drawn at 6080.0 (-81.0)'
+    53: 'W8 box 1536-1700: frame drawn at k 0.596, past its cap 0.460 (painted size / Pokey scale)'
+    54: 'W8 box 1536-1700: frame 1540-1728 and bough cover only to 1536, short of the box'
+    55: 'W8 box 195-415 at y 5891: walk line drawn at 5832.6 (-58.4)'
+    56: 'W8 box 195-415: frame 319-455 and bough cover only to 195, short of the box'
+    57: 'W9 box 0-70 at y 3186: walk line drawn at 3126.9 (-59.1)'
+    58: 'W9 box 0-70: frame 50-112 and bough cover only to 0, short of the box'
+    59: 'W9 box 1165-1280 at y 2696: walk line drawn at 2617.8 (-78.2)'
+    60: 'W9 box 1165-1280: frame drawn at k 0.523, past its cap 0.422 (painted size / Pokey scale)'
+    61: 'W9 box 1165-1280: frame 1199-1281 and bough cover only to 1165, short of the box'
+    62: 'W9 box 1536-1700 at y 6161: walk line drawn at 6058.6 (-102.4)'
+    63: 'W9 box 1536-1700: frame drawn at k 0.684, past its cap 0.422 (painted size / Pokey scale)'
+    64: 'W9 box 1536-1700: frame 1572-1680 and bough cover only to 1536, short of the box'
+    65: 'W9 box 195-415 at y 5891: walk line drawn at 5817.2 (-73.8)'
+    66: 'W9 box 195-415: frame drawn at k 0.493, past its cap 0.422 (painted size / Pokey scale)'
+    67: 'W9 box 195-415: frame 343-420 and bough cover only to 195, short of the box'
+    68: 'W10 box 0-70 at y 3186: walk line drawn at 3123.5 (-62.5)'
+    69: 'W10 box 0-70: frame drawn at k 0.498, past its cap 0.303 (painted size / Pokey scale)'
+    70: 'W10 box 0-70: frame 20-140 and bough cover only to 0, short of the box'
+    71: 'W10 box 1165-1280 at y 2696: walk line drawn at 2613.1 (-82.9)'
+    72: 'W10 box 1165-1280: frame drawn at k 0.660, past its cap 0.303 (painted size / Pokey scale)'
+    73: 'W10 box 1536-1700 at y 6161: walk line drawn at 6052.6 (-108.4)'
+    74: 'W10 box 1536-1700: frame drawn at k 0.863, past its cap 0.303 (painted size / Pokey scale)'
+    75: 'W10 box 195-415 at y 5891: walk line drawn at 5812.8 (-78.2)'
+    76: 'W10 box 195-415: frame drawn at k 0.622, past its cap 0.303 (painted size / Pokey scale)'
+    77: 'W10 box 195-415: frame 306-454 and bough cover only to 195, short of the box'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/wt-red-1451a3bfa/src/game/perchFooting.test.ts:94:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1336.116425
+EXIT 1
