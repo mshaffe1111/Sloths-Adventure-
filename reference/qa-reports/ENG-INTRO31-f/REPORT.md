@@ -1,34 +1,30 @@
 # ENG-INTRO31-f: R-165.663 by way C: the standing fact, rulings (c)/(d) built test-first, the rim found and shown first
 
-## EXACT NEXT STEP (stamped 5:07 PM ET, Thu 12/3)
+## EXACT NEXT STEP (stamped 5:11 PM ET, Thu 12/3)
+STOPPED on the lead's ruling R-165.694 (12-03): engine work goes only to a defect on a LISTED layout or a gate. Dot's climb-down card is
+on the kit (61cb9e1fb) and Matt plays it tonight. The rise work (t-kit-w3a-rise a1cace2f8, f023b92cd, this branch's cca4cf441) does NOT
+land 12-04 UNLESS his play says the climb-down still does not read. R0/R3/R4 and T1 are moot (not edited). The rim is on the rise branch
+only, not on Matt's link: A/B not built. The cost shards were killed by PID. Nothing is running and nothing is unpushed.
 BRANCHES: engine side t-eng-intro31-f (from t-eng-intro31-e 3892f387). Code: f023b92cd + introduceMisses' full-rise lines (cca4cf441).
-Kit side t-kit-w3a-rise a1cace2f8 unchanged (nothing built there).
-DONE: (3) the standing fact (§1). (1)+(2) on way C: rulings (c)/(d) built in introduceMisses. The (f) toys R5a/R5b are RED on f023b92cd and
-GREEN on the fix. D168 224/224, tsc EXIT 0, merge-tree clean against easy31-d and wall31-f (§2). (4) the rim found by its real draw
-call and messaged with the BEFORE pair and the planned AFTER; nothing built (§3).
-WAITING ON THE LEAD (sent; do not start before the word):
- (i) towerIntroduce.test.ts R0/R3/R4 are broken ON THE BASE f023b92cd: tests 5 pass 2 fail 3, against 5/5 on 526e440c9 (§2). My change
-     does not touch them. The lead picks: (A) the toy picks its three rolls by property, (B) introOf moves off a noisy storey, (C) other.
- (ii) the rim's AFTER: (A) on a risen trunk, the topA ring drawn at the FLOOR and the snapped top clipped to the bark at its risen top,
-     or (B) the ring clipped off. Kit side, t-kit-w3a-rise only.
-THEN, in order:
- 0. WAITING ON THE LEAD (iii), sent: way C's cost is OVER 10 of 200 on Easy (12 named at the line, 9 on Normal, shards about 65-70%
-    through). The lead picks (A) way A in the batch after 12-04, keeping C's refusals now, (B) C as is, (C) other. Nothing more is built
-    on the shape until that word.
- 1. Read the four shard logs from the scratch container if it lives (scratchpad f/fullCost31-fix-*.txt). If it is gone, re-run them:
-    `npx tsx reference/qa-reports/ENG-INTRO31-f/fullCost31.ts <A> <B> <normal|easy>` in a clean worktree of cca4cf441, 4 shards, no
-    timeout. Put the final count line in §2 and send the lead the full seed lists. Then read on those seeds WHY the rise is 101 (a
-    by-cause read, as e's split did).
- 2. THE LOCK on the fix: `npx tsx tools/engine/lockall.ts --layouts 16 --out <file>` in a clean worktree. Diff it against d's
-    logs/lock-f023b92cd.json with c's lockdiff.mjs. Expected 0 moved: no lock stage has a risen trunk, and the change only adds a
-    refusal where one has. Any stage that moves is judged: seedlist --check plus castBots, before and after (D170).
- 3. towerRise.test.ts T1: base f023b92cd 3/4 (a break of d's). WAITING ON THE LEAD (iv), sent: does T1 restate the rule as way C rules
-    it? Not edited (law 22). towerIntroduce R0/R3/R4: (i) above.
- 3b. NOT RUN this box (named): the full unit suite (CLAUDE.md's checks list) on cca4cf441, and the lock on the fix (step 2). Run both
-    in clean worktrees, no timeout, before the batch.
- 4. On the lead's rim word, the rim toy RED first, then the AFTER pair at the same spot (3-1 list index 1 Normal, vine 6), upright and
-    sideways, with dumps. Then d's step 1 still (the smallest capped rise, settled by physics; the shooter's x is p.x = his CENTRE, §1),
-    then d's steps 2-4.
+Kit side t-kit-w3a-rise a1cace2f8 unchanged.
+WHAT STANDS, to resume ONLY if Matt's play asks for the rise:
+ - The standing fact (§1): he stands on moss_stone block id 19 (x 978-1176, top 2671), feet = p.y 2671, grounded. p.x is his CENTRE.
+ - The rim (§3): w3CapsArt.ts drawTrunkTop (kit side; engine.ts:7827 on the kit merge) draws topA's lit floor ring at a RISEN top, 85 px
+   over the floor. It is draw only, and the engine has no solid there. Plan A (the lead's word on A vs B never came): on a risen trunk,
+   draw the ring at the floor and the snapped top clipped to the bark. A toy first (the ring's dest y = the floor's top: RED now).
+ - The two base breaks on f023b92cd, unedited: towerIntroduce.test.ts R0/R3/R4 (5/5 on 526e440c9 -> 2/5) and towerRise.test.ts T1 (4/4 ->
+   3/4). Both need the lead's word before any edit (law 22, D151).
+ - Way C's toys R5a/R5b: RED on f023b92cd, GREEN on cca4cf441 (§2).
+ - !! A DEFECT IN cca4cf441, found at the stop (§2, the cost count): on EASY, 9 rolls are refused 'no full-rise lesson trunk' while the
+   FINISHED stage has full rises AND an introduce on one. The line lists a different trunk set from the finished stage's (Easy seed 44's
+   line, word for word, is Normal seed 44's: 'x 51 risen 101'). So the verdict ran on vines that were not the final ones, or a Normal
+   pass's line was carried into the Easy roll. NOT CHECKED which. Normal: 0 such. cca4cf441 is NOT clean on Easy and must not land as is.
+   FIRST STEP on resume: find where introduceMisses / towerMiss sees that vine set (read the Easy build path from the Normal roll; log
+   the vine ids at the verdict on Easy seed 44 in a scratch copy). Plant a toy for it RED first, then fix, then re-count.
+ - Way C's real cost (the shape: risen trunks, none at full rise; §2): NORMAL 11 of 200 (over 10), EASY 10 of 189 read (seeds 90-100 not
+   read: the shard was killed).
+THEN, if resumed: the lock on the fix (lockall --layouts 16, diff against d's lock-f023b92cd.json; expected 0 moved), the full unit suite,
+d's step 1 still and steps 2-4.
 
 ## 1. The standing fact (brief (3))
 Tree: kit merge a1cace2f8 + f023b92cd (scratch, never pushed). Dev page built with NODE_ENV=development (EXIT 0). d's exact set-and-settle
@@ -64,7 +60,7 @@ only, d's f023b92cd), BAND / seedlist / listRules (ENG-WALL31-f), protoArt.ts (E
 | towerRise.test.ts, alone | the fix | tests 4 pass 3 fail 1 EXIT 1: the same T1 line; base = fix | logs/towerRise-fix.txt |
 | towerRiseRoom.test.ts (L1), alone | the fix | tests 1 pass 1 fail 0 EXIT 0 (base 1/1: d's green/L1-towerRiseRoom-f023b92cd.txt) | logs/towerRiseRoom-fix.txt |
 | w3.test.ts (src/game/gen2/worlds/), alone | the fix | tests 10 pass 10 fail 0 EXIT 0 (base 10/10: d's green/w3.test-f023b92cd.txt) | logs/w3-fix.txt |
-| fullCost31.ts, 3-1 draft raw rolls seeds 1-200 x both, 4 shards (1-100, 101-200 per setting) | the fix | PARTIAL at the line (shards about 65-70% through, still running in the container; each log ends 'EXIT n' only when done). Named 'no full-rise lesson trunk' so far: EASY 12, seeds 21, 27, 44, 62, 106, 109, 114, 139, 145, 150, 162, 167; NORMAL 9, seeds 44, 62, 73, 106, 109, 139, 145, 150, 167. Every no-full-rise shape so far is named (shape = named on every printed line). Easy is OVER the brief's 10 of 200, so the seeds went to the lead and I stopped on the shape | logs/fullCost31-fix-*-PARTIAL.txt |
+| fullCost31.ts, 3-1 draft raw rolls, 4 shards | the fix | NORMAL 1-100: risen on 99, introduce on 95, shape (risen, none full) 4 [44,62,73,82], named 4 [same], threw 0, EXIT 0. NORMAL 101-200: risen 99, introduce 92, shape 7 [106,109,139,145,150,167,189], named 7 [same], EXIT 0. EASY 101-200: risen 100, introduce 94, shape 6 [106,114,162,174,180,185], NAMED 12 [106,109,114,139,145,150,162,167,174,180,185,189], EXIT 0. EASY 1-100: KILLED by PID at seed 89 (the lead's stop; EXIT 143, not a pass); named lines 21,27,44,62,73,82,89, of which shape 21,27,82,89. TOTALS: Normal shape 11 of 200 = named 11 (over the 10 bar). Easy shape 10 of 189 read; named 19, so 9 NAMED WITH A FULL RISE ON THE FINISHED STAGE (44, 62, 73, 109, 139, 145, 150, 167, 189): a defect of cca4cf441 (EXACT NEXT STEP) | logs/fullCost31-fix-*.txt |
 | fullCost31.ts, both settings in one run | f023b92cd | CUT by PID at Normal seed 44, to re-run as 4 shards on the fix (so the named lines count on the fix tree itself). Read so far: Normal seed 44 'risen 101; intro none; named NO' (the base names nothing: the shape exists and is silent) | logs/fullCost31-base-f023b92cd-CUT-at-seed44.txt |
 Most capped rises are 101 (the full 110 less 9). WHY 101 repeats is NOT checked. The only checked cause is e's split: the cap is mostly the
 lay's own wood (Normal 50 of 62, Easy 91 of 120).
@@ -111,6 +107,10 @@ meets the rim were kept (rimFind.mjs; logs/rimFind-l1-normal-up.txt, EXIT 0). Th
   the floor. When a piece's anchor moves, the parts of its art that belong to the ground must stay with the ground.
 - A reader the lists missed broke silently for a box: towerIntroduce.test.ts is not a D168 text-reader, and d's readers step was not done.
   A box that changes a pipeline function runs every test that names it (grep the function names), not only the readFileSync readers.
+- A refusal's count is checked BOTH ways: every roll with the shape is named, AND every named roll has the shape on the FINISHED stage.
+  At the line I checked only the first ('0 silent, 0 extra'), and told the lead so. The second, read at the stop, found 9 Easy rolls
+  named with a full rise standing. A verdict line that lists trunks the finished stage does not have is read against the finished stage,
+  never trusted from its own text.
 - e's proposed level.md rule, named as the lead asked: "a shape that changes a piece's top is decided where the piece under it is laid."
   The lead rules it at the 3-1 retro. My note for it: on way C the rise is decided AFTER the lay, so the rule as worded describes way A.
 

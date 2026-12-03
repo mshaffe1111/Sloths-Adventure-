@@ -7,3 +7,8 @@ easy seed 150: risen 88 101 101 101 110 101; intro 22; named tower: no full-rise
 easy seed 162: risen 82 101 101 101 101 101; intro none; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 967 risen 82, x 268 risen 101, x 44 risen 101, x 925 risen 101, x 1199 risen 101, x 1009 risen 101; the full rise is 110)
 easy seed 167: risen 93 93 101 110 110 101 104; intro 13; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 1051 risen 93, x 97 risen 101, x 81 risen 87, x 1122 risen 101; the full rise is 110)
 easy seed 174: risen 105 101 101 101; intro none; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 1203 risen 105, x 608 risen 101, x 263 risen 101, x 620 risen 101; the full rise is 110)
+easy seed 180: risen 85 101 100 101 101; intro none; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 1210 risen 85, x 207 risen 101, x 1006 risen 100, x 394 risen 101, x 76 risen 101; the full rise is 110)
+easy seed 185: risen 49 101 101 101 101 101; intro none; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 975 risen 49, x 218 risen 101, x 524 risen 101, x 245 risen 101, x 592 risen 101, x 44 risen 101; the full rise is 110)
+easy seed 189: risen 72 80 110 110 101 83 101; intro 9; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 89 risen 101, x 105 risen 77; the full rise is 110)
+TOTAL easy seeds 101-200 (100): rolls with a risen trunk 100; marking an introduce 94; no full rise (ruling (d)'s shape) 6 [106,114,162,174,180,185]; refused by name 'no full-rise lesson trunk' 12 [106,109,114,139,145,150,162,167,174,180,185,189]; threw 0 []
+EXIT 0

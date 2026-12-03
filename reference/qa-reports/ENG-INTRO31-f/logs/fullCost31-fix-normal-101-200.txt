@@ -4,3 +4,6 @@ normal seed 139: risen 101; intro none; named tower: no full-rise lesson trunk: 
 normal seed 145: risen 97 101 101; intro none; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 817 risen 97, x 614 risen 101, x 60 risen 101; the full rise is 110)
 normal seed 150: risen 79 101 101 101; intro none; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 381 risen 79, x 447 risen 101, x 535 risen 101, x 645 risen 101; the full rise is 110)
 normal seed 167: risen 93 101 87 101; intro none; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 1051 risen 93, x 97 risen 101, x 81 risen 87, x 1122 risen 101; the full rise is 110)
+normal seed 189: risen 101 77; intro none; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 89 risen 101, x 105 risen 77; the full rise is 110)
+TOTAL normal seeds 101-200 (100): rolls with a risen trunk 99; marking an introduce 92; no full rise (ruling (d)'s shape) 7 [106,109,139,145,150,167,189]; refused by name 'no full-rise lesson trunk' 7 [106,109,139,145,150,167,189]; threw 0 []
+EXIT 0

@@ -3,3 +3,6 @@ easy seed 27: risen 89 74 101; intro none; named tower: no full-rise lesson trun
 easy seed 44: risen 93 68 51 110 110 101 101 101 101; intro 9; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 51 risen 101; the full rise is 110)
 easy seed 62: risen 79 101 101 83 101 110 101; intro 24; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 725 risen 101, x 675 risen 101; the full rise is 110)
 easy seed 73: risen 66 101 110 101 110 101 101 101; intro 8; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 167 risen 101, x 1222 risen 101; the full rise is 110)
+easy seed 82: risen 101 101; intro none; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 83 risen 101, x 669 risen 101; the full rise is 110)
+easy seed 89: risen 77 51 97 101 101 101; intro none; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 959 risen 77, x 931 risen 51, x 839 risen 97, x 215 risen 101, x 380 risen 101, x 1103 risen 101; the full rise is 110)
+EXIT 143 (KILLED by PID at seed 89 on the lead's stop ruling R-165.694; not a pass)
