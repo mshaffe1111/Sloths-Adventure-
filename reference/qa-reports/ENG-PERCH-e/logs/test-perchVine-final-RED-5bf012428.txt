@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: under a perch body that meets its climb in front, the climb's vine never shows at partial strength (R-165.687, W1's ghost vine)
+not ok 1 - under a perch body that meets its climb in front, the climb's vine never shows at partial strength (R-165.687, W1's ghost vine)
+  ---
+  duration_ms: 94.918447
+  type: 'test'
+  location: '/tmp/claude-0/s/223332844375/scratchpad/wt-base/src/game/perchVine.test.ts:46:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    8 front perch bodies miss the rule (a ghost vine, no short soft edge, or the trunk picture's outline):
+    GHOST W1 box 1165-1280: 456 rows (over 5 columns) show the climb's vine at partial strength under the body above its soft edge (at worst 0.50 from whole or hidden, frame row 265 of 368; walk line 72)
+    GHOST W1 box 195-415: 456 rows (over 5 columns) show the climb's vine at partial strength under the body above its soft edge (at worst 0.50 from whole or hidden, frame row 265 of 368; walk line 72)
+    GHOST W8 box 1165-1280: 513 rows (over 5 columns) show the climb's vine at partial strength under the body above its soft edge (at worst 0.50 from whole or hidden, frame row 228 of 345; walk line 9)
+    GHOST W8 box 195-415: 513 rows (over 5 columns) show the climb's vine at partial strength under the body above its soft edge (at worst 0.50 from whole or hidden, frame row 228 of 345; walk line 9)
+    EDGE W1 box 1165-1280: the body's edge over the trunk eases over 164 frame rows, longer than 10 world px (17.1): the old long fade
+    EDGE W1 box 195-415: the body's edge over the trunk eases over 164 frame rows, longer than 10 world px (17.1): the old long fade
+    EDGE W8 box 1165-1280: the body's edge over the trunk eases over 187 frame rows, longer than 10 world px (21.8): the old long fade
+    EDGE W8 box 195-415: the body's edge over the trunk eases over 187 frame rows, longer than 10 world px (21.8): the old long fade
+    + actual - expected
+    
+    + [
+    +   "GHOST W1 box 1165-1280: 456 rows (over 5 columns) show the climb's vine at partial strength under the body above its soft edge (at worst 0.50 from whole or hidden, frame row 265 of 368; walk line 72)",
+    +   "GHOST W1 box 195-415: 456 rows (over 5 columns) show the climb's vine at partial strength under the body above its soft edge (at worst 0.50 from whole or hidden, frame row 265 of 368; walk line 72)",
+    +   "GHOST W8 box 1165-1280: 513 rows (over 5 columns) show the climb's vine at partial strength under the body above its soft edge (at worst 0.50 from whole or hidden, frame row 228 of 345; walk line 9)",
+    +   "GHOST W8 box 195-415: 513 rows (over 5 columns) show the climb's vine at partial strength under the body above its soft edge (at worst 0.50 from whole or hidden, frame row 228 of 345; walk line 9)",
+    +   "EDGE W1 box 1165-1280: the body's edge over the trunk eases over 164 frame rows, longer than 10 world px (17.1): the old long fade",
+    +   "EDGE W1 box 195-415: the body's edge over the trunk eases over 164 frame rows, longer than 10 world px (17.1): the old long fade",
+    +   "EDGE W8 box 1165-1280: the body's edge over the trunk eases over 187 frame rows, longer than 10 world px (21.8): the old long fade",
+    +   "EDGE W8 box 195-415: the body's edge over the trunk eases over 187 frame rows, longer than 10 world px (21.8): the old long fade"
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "GHOST W1 box 1165-1280: 456 rows (over 5 columns) show the climb's vine at partial strength under the body above its soft edge (at worst 0.50 from whole or hidden, frame row 265 of 368; walk line 72)"
+    1: "GHOST W1 box 195-415: 456 rows (over 5 columns) show the climb's vine at partial strength under the body above its soft edge (at worst 0.50 from whole or hidden, frame row 265 of 368; walk line 72)"
+    2: "GHOST W8 box 1165-1280: 513 rows (over 5 columns) show the climb's vine at partial strength under the body above its soft edge (at worst 0.50 from whole or hidden, frame row 228 of 345; walk line 9)"
+    3: "GHOST W8 box 195-415: 513 rows (over 5 columns) show the climb's vine at partial strength under the body above its soft edge (at worst 0.50 from whole or hidden, frame row 228 of 345; walk line 9)"
+    4: "EDGE W1 box 1165-1280: the body's edge over the trunk eases over 164 frame rows, longer than 10 world px (17.1): the old long fade"
+    5: "EDGE W1 box 195-415: the body's edge over the trunk eases over 164 frame rows, longer than 10 world px (17.1): the old long fade"
+    6: "EDGE W8 box 1165-1280: the body's edge over the trunk eases over 187 frame rows, longer than 10 world px (21.8): the old long fade"
+    7: "EDGE W8 box 195-415: the body's edge over the trunk eases over 187 frame rows, longer than 10 world px (21.8): the old long fade"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/223332844375/scratchpad/wt-base/src/game/perchVine.test.ts:217:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 243.061563
+EXIT 1
