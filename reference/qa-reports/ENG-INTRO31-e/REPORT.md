@@ -5,7 +5,7 @@ BRANCHES: engine side t-eng-intro31-e (from t-eng-intro31-d f13ebac7). CODE UNCH
 reader, its scratch patch and its log. Kit side t-kit-w3a-rise a1cace2f8 unchanged.
 DONE: step 0's split, by data (§1). NOT DONE (cut by the box, named): rulings (a) and (c)-(f) not built (they wait on the lead's word on
 §1's finding, which changes WHERE (a) can live); (f)'s toy not planted; (g) the rim not found (no stills page built, no draw call read);
-(i) d's pair not retaken; steps 1-4 not started. No push of src/ in this box, so no D168 run was owed.
+(i) corrected by the lead (y is feet), one fact open (below); steps 1-4 not started. No push of src/ in this box, so no D168 run was owed.
 THE FINDING (sent to the lead): on the 3-1 draft the before-lay riseRoomed (layCatches' first line) runs on every roll and rises NOTHING:
 riseTrunks finds no floor at any trunk's top before the lay ('would 0' on all 48 rolls). Every trunk's floor is made BY THE LAY: Normal
 102 laid by the lay + 19 section floors the lay grew under the trunk (c.into) + 2 unread; Easy 125 + 60. Section floor already there:
@@ -22,8 +22,9 @@ for the lead to rule (do not start before the word):
      from the after-lay full rises only, with (d)'s named refusal for Easy seed 21's shape.
 My lean: A (the rise is the catch's shape; one rule in one place), else C now and A in the batch after 12-04.
 THEN, in order (h): the chosen way with (f)'s toy RED first; (g) the rim found by its real draw call on the NODE_ENV=development page
-(ruling (j)), messaged with the BEFORE pair and the planned AFTER, nothing built; (i) d's pair retaken settled on the floor beside the
-trunk (feet = y + height, engine.ts:3391), naming the piece at 2719; then d's steps 1-4.
+(ruling (j)), messaged with the BEFORE pair and the planned AFTER, nothing built; (i) CORRECTED by the lead 12-03: player.y IS his feet
+(landings set p.y = plat.y, engine.ts:2858/2917/2976); no retake owed. Open fact: in d's dump his box is x 1118-1162 (width 44, side
+flipped left by shotsCapped.mjs:60), 14 px LEFT of the trunk's floor piece 1176-1280 (y 2671): name the wood he stands on; then d's steps 1-4.
 
 ## 1. Counts (each file alone; every log ends EXIT n)
 | run | tree | count line | log |
