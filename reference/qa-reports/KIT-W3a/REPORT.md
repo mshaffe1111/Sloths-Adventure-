@@ -1,5 +1,38 @@
 # KIT-W3a: World 3's TOWER bricks (R-165.504; content/kit, Opus 5.5 high). Branch t-kit-w3a, cut from t-eng-w3 13135bf6b
 
+## EXACT NEXT STEP (box at, KIT-W3a-at, at the line; written 4:46 PM Thu 12-03 ET by `date`; branch t-kit-w3a-at)
+HEAD: the last '@parent' message's hash. THE GAME on it: 61cb9e1fb = t-kit-w3a 70878980 + as 263dbff0b (Dot's climb-down tip, merge
+25d7ec975, clean) + t-eng-w3 d3f5c2137 (the 12-03 batch, merge 61cb9e1fb). No layout moved (the batch: hud.css, seeThrough.ts, two tools).
+LEFT:
+ 1. `seedlist 3-1 --check` on 25d7ec975 (job 1) and on 61cb9e1fb (job 2) were STARTED in box at's container; if their logs
+    (boxat/job1/seedlist31.txt, boxat/job2/seedlist31.txt) do not end 'EXIT 0' with 'PASS (100 seeds ...)', re-run on 61cb9e1fb alone.
+ 2. On that PASS: `git push origin t-kit-w3a-at:t-kit-w3a` (a fast-forward of 70878980482653343f74693965cf45ad4d558ce9; NEVER force),
+    unless box at's last message says it was done.
+ 3. Job 3, NOT SHOT (the box ended): the proof stills. The builds of 61cb9e1fb exist only in box at's container; rebuild both:
+    `BASE_PATH=/Sloths-Adventure-/ npx vite build --outDir <S>/dist-ship` and `NODE_ENV=development BASE_PATH=/Sloths-Adventure-/ npx
+    vite build --mode development --outDir <S>/dist-dev`; then, list index 1 (the stand-in, roll 4), normal, up and side:
+    `node reference/qa-reports/KIT-W3a/boxat/shots31at.mjs <S>/dist-ship 1 normal <up|side> start <out>` and
+    `... <S>/dist-dev 1 normal <up|side> <firstClimbDown|exit> <out>`; file names carry 61cb9e1fb. The shooter sets him down ONCE and
+    lets physics settle him (no pin, CI #127), waits for 'grounded', prints feet, grounded, the floor's top, the card's text, box and
+    opacity, and the seconds since he was grounded at the top. TRIAL (box at, a dev build of 25d7ec975, up/normal, not a proof still):
+    feet 580 = floor top 580, grounded; 'Slide your thumb down to climb down.' first in the page at about +6.9 s, card whole at the
+    bottom (16,624 319x90 CSS px), opacity 1, in view; hearts and the x3 badge read over the dark.
+ 4. FOR THE LEAD (law 3, the fact checked): the brief's feet formula 'player.y + player.height' does NOT match the engine: a landing sets
+    p.y = plat.y (engine.ts:2985; also 2678, 2867, 2926), so player.y IS his feet, and y + height is 48 px under the floor. engine.ts:3391
+    on 61cb9e1fb is the pass-tips loop, not a feet line. The shooter prints both and names player.y as feet.
+DONE (each file alone; base files named):
+ - Job 1, merge 25d7ec975 (clean): tsc EXIT 0; climbDownLesson 2/2, climbDownWait 4/4; the 29 test files that import dotGuide.ts or
+   lessons.ts (boxat/job1/readers-list.txt, grep of imports) each IDENTICAL to as's base (KIT-W3a-as/readers-a1f0fd44c.txt), lessons 15/15;
+   31 files 266 pass 0 fail (boxat/job1/readers-vs-base.txt). tipwalk --layouts 4 PASS EXIT 0; storyTipScan --check 0 dropped over 18
+   stages, 164 lines, EXIT 0 (as: same); teachFirstScan --check --seeds 20 0 misses over 720 rolls of 18 stages, EXIT 0 (as: same).
+ - Job 2, merge 61cb9e1fb: ONE conflict, gates.yml's `tsx --test tools/` line, resolved by keeping both: kit side 50 files, batch side 51,
+   resolved 52 = the union, 0 duplicates (boxat/job2/gates-union.txt). Nothing removed by either side; the batch brings exactly its 8
+   files. tsc EXIT 0; seeThrough 4/4, roadmapcheck.test 2/2, knowncheck.test 3/3, ciTests 4/4 (each = the tests the file declares).
+ - finishProbe.test.ts 6/7, RED, an OLD KIT RED, not the merge's: test 2 'RED: 3-1 seed 3 (normal) has no way...' fails at 'seed 3
+   lays cleanly' with 'on Easy: tower: unmendable miss: ... blind running walk-off off the piece at x 911-1091, y 2560: 305 px to its
+   landing (in view: within 300)'. Same 6/7, same message on 25d7ec975 and on t-kit-w3a's own tip 70878980 (boxat/job1/finishProbe-*.txt).
+   Not re-pinned (the brief). It is on CI's tools line, so CI's gates go red on it until it is fixed: the lead's call.
+
 ## EXACT NEXT STEP (box aq, closing, KIT-W3a-aq; written 7:16 PM Wed 12-02 ET by `date`; branch t-kit-w3a-aq)
 HEAD: the last '@parent' message's hash. THE GAME: 8d46cf1f3 = the merge 1dd114e4e (a956466090 + the 12-02 batch e93f25a1a) + 3-1's list
 REBUILT ONCE on it (version d9430556 -> 91128d24). Every later commit is logs, stills and the shooter.

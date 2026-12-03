@@ -1,0 +1,6 @@
+src/components/hud/seeThrough.test.ts # tests 4 # pass 4 # fail 0  EXIT 0
+tools/roadmapcheck.test.mjs # tests 2 # pass 2 # fail 0  EXIT 0
+tools/perf/knowncheck.test.mjs # tests 3 # pass 3 # fail 0  EXIT 0
+tools/engine/finishProbe.test.ts # tests 7 # pass 6 # fail 1  EXIT 1
+src/game/ciTests.test.ts # tests 4 # pass 4 # fail 0  EXIT 0
+DONE
