@@ -37,3 +37,4 @@ seed 35 easy REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unme
 seed 36 easy OK
 seed 37 easy OK
 seed 38 easy REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 887-1244, y 2862: 347 px to its landing (in view: within 300)
+seed 39 easy OK

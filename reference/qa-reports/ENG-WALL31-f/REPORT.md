@@ -77,8 +77,8 @@ listed seed; nothing else changed. 2-2's list is otherwise clean (its --check PA
 |---|---|---|
 | `seedlist.ts 2-2 --check` on scratch a8077b21f (815ea5453 + the plant) | `seedlist 2-2: refused 1 of 100 listed: unmendable miss: tower: a run end in the wrong-OPEN band x 1`, the roll named on each setting (`2-2 seed 5 normal: ...`, `2-2 seed 5 easy: ...`), then `seedlist 2-2: FAIL` with the two `refused:` breach lines (whole message), **EXIT 1**. listed 100 = kept 99 + refused 1 | logs/plant-only-refused-2-2-check-a8077b21f.txt |
 | what the plant also showed | the verdicts line said `refuse 0 of 100 listed seeds` though it judged the 99 kept: a counter that did not count what it says. Fixed in d4497a5dd: `of ${kept.length}` plus `(the N refused above not judged again)` when any is refused; with none refused the line is byte-for-byte the old one | (inline) |
-| the same plant on d4497a5dd (scratch 35c532b3c) | __PLANT2__ | logs/plant-only-refused-2-2-check-35c532b3c.txt |
-| `seedlist.ts 2-2 --check` on d4497a5dd (no plant) | __22FINAL__ | logs/seedlist-2-2-check-fix-d4497a5dd.txt |
+| the same plant on d4497a5dd (scratch 35c532b3c) | `seedlist 2-2: refused 1 of 100 listed: unmendable miss: tower: a run end in the wrong-OPEN band x 1`, named on normal and easy; **`the verdicts refuse 0 of 99 listed seeds (the 1 refused above not judged again)`**; `seedlist 2-2: FAIL` with both `refused:` lines; **EXIT 1**. listed 100 = kept 99 + refused 1, each number on its line | logs/plant-only-refused-2-2-check-35c532b3c.txt |
+| `seedlist.ts 2-2 --check` on d4497a5dd (no plant) | `the verdicts refuse 0 of 100 listed seeds`, `PASS (100 seeds, ...)`, EXIT 0; **identical** to the base's log (header aside) | logs/seedlist-2-2-check-fix-d4497a5dd.txt |
 | seedlist.test.ts alone on d4497a5dd | __GREENFINAL__ | logs/seedlist-test-GREEN-d4497a5dd.txt |
 
 ## THE LOCK
