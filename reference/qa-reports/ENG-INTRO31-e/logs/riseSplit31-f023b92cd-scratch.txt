@@ -1,0 +1,233 @@
+normal seed 1: runs 15, matched yes; calls before(vines 22, would 0, already risen 0) after(vines 22, would 7, already risen 0); errors 0; intro vine 11; lay ids 147; decisions a10:ca101 a11:fu110 a12:fu110 a14:fl16 a16:ca62 a20:fu110 a22:fu110
+  vine 10 x 59 floor 5463 capped rise 101 via after by lay-own cap [{"id":206,"x":40,"w":182,"y":5182}]
+  vine 14 x 97 floor 7477 flush rise 16 via after by lay-own cap [{"id":171,"x":38,"w":180,"y":7281}]
+  vine 16 x 88 floor 8357 capped rise 62 via after by lay-own cap [{"id":143,"x":66,"w":121,"y":8115}]
+normal seed 2: runs 15, matched yes; calls before(vines 22, would 0, already risen 0) after(vines 22, would 5, already risen 0); errors 0; intro vine 11; lay ids 157; decisions a4:ca48 a11:fu110 a14:fu110 a17:ca101 a21:fl3
+  vine 4 x 367 floor 2255 capped rise 48 via after by lay-own cap [{"id":146,"x":352,"w":281,"y":2027}]
+  vine 17 x 1183 floor 7887 capped rise 101 via after by lay-own cap [{"id":191,"x":1070,"w":180,"y":7606}]
+  vine 21 x 1107 floor 9905 flush rise 3 via after by lay-own cap [{"id":196,"x":1071,"w":180,"y":9722}]
+normal seed 3: runs 18, matched yes; calls before(vines 23, would 0, already risen 0) after(vines 23, would 6, already risen 0); errors 0; intro vine 10; lay ids 147; decisions a3:fl13 a10:fu110 a13:fl45 a15:ca55 a17:ca83 a18:fu110
+  vine 3 x 1106 floor 1710 flush rise 13 via after by lay-own cap [{"id":177,"x":960,"w":180,"y":1517}]
+  vine 13 x 97 floor 5947 flush rise 45 via after by lay-own cap [{"id":198,"x":37,"w":180,"y":5722}]
+  vine 15 x 60 floor 6820 capped rise 55 via after by lay-own cap [{"id":140,"x":73,"w":121,"y":6585}]
+  vine 17 x 176 floor 7607 capped rise 83 via after by lay-own cap [{"id":113,"x":143,"w":180,"y":7344}]
+normal seed 4: runs 15, matched yes; calls before(vines 24, would 0, already risen 0) after(vines 24, would 5, already risen 0); errors 0; intro vine 18; lay ids 159; decisions a10:ca101 a16:fl5 a17:ca101 a18:fu110 a24:ca101
+  vine 10 x 81 floor 4818 capped rise 101 via after by lay-own cap [{"id":204,"x":24,"w":136,"y":4537}]
+  vine 16 x 1083 floor 7238 flush rise 5 via after by lay-own cap [{"id":173,"x":1074,"w":180,"y":7053}]
+  vine 17 x 77 floor 7519 capped rise 101 via after by lay-own cap [{"id":175,"x":87,"w":363,"y":7238}]
+  vine 24 x 743 floor 10368 capped rise 101 via after by section cap [{"id":65,"x":703,"w":90,"y":10087}]
+normal seed 5: runs 15, matched yes; calls before(vines 23, would 0, already risen 0) after(vines 23, would 4, already risen 0); errors 0; intro vine 17; lay ids 154; decisions a10:ca101 a17:fu110 a18:fu110 a22:fl6
+  vine 10 x 94 floor 4830 capped rise 101 via after by lay-own cap [{"id":190,"x":24,"w":151,"y":4549}]
+  vine 22 x 1179 floor 10079 flush rise 6 via after by lay-own cap [{"id":204,"x":1032,"w":180,"y":9893}]
+normal seed 6: runs 15, matched yes; calls before(vines 23, would 0, already risen 0) after(vines 23, would 3, already risen 0); errors 0; intro vine 10; lay ids 149; decisions a10:fu110 a13:fl18 a18:ca101
+  vine 13 x 208 floor 6052 flush rise 18 via after by lay-own cap [{"id":178,"x":90,"w":180,"y":5854}]
+  vine 18 x 1208 floor 8121 capped rise 101 via after by lay-own cap [{"id":196,"x":1041,"w":180,"y":7840}]
+normal seed 7: runs 18, matched yes; calls before(vines 23, would 0, already risen 0) after(vines 23, would 6, already risen 0); errors 0; intro vine 9; lay ids 155; decisions a9:fu110 a12:fu110 a14:fu110 a15:fu110 a20:ca83 a23:ca87
+  vine 20 x 1128 floor 8406 capped rise 83 via after by lay-own cap [{"id":201,"x":971,"w":180,"y":8143}]
+  vine 23 x 81 floor 9644 capped rise 87 via after by lay-own cap [{"id":178,"x":24,"w":180,"y":9377}]
+normal seed 8: runs 15, matched yes; calls before(vines 25, would 0, already risen 0) after(vines 25, would 4, already risen 0); errors 0; intro vine 20; lay ids 185; decisions a10:ca101 a16:fl4 a20:fu110 a25:ca101
+  vine 10 x 199 floor 4848 capped rise 101 via after by lay-own cap [{"id":215,"x":34,"w":189,"y":4567}]
+  vine 16 x 1061 floor 7281 flush rise 4 via after by lay-own cap [{"id":181,"x":1069,"w":180,"y":7097}]
+  vine 25 x 602 floor 10743 capped rise 101 via after by section cap [{"id":64,"x":542,"w":101,"y":10462}]
+normal seed 9: runs 15, matched yes; calls before(vines 22, would 0, already risen 0) after(vines 22, would 7, already risen 0); errors 0; intro vine 4; lay ids 155; decisions a4:fu110 a7:fu110 a9:ca60 a10:ca101 a11:ca97 a16:fu110 a17:fu110
+  vine 9 x 1217 floor 4587 capped rise 60 via after by lay-own cap [{"id":139,"x":1099,"w":121,"y":4347}]
+  vine 10 x 235 floor 4868 capped rise 101 via after by lay-own cap [{"id":155,"x":243,"w":379,"y":4587},{"id":190,"x":54,"w":189,"y":4587}]
+  vine 11 x 913 floor 5215 capped rise 97 via after by section cap [{"id":29,"x":930,"w":83,"y":4938}]
+normal seed 10: runs 15, matched yes; calls before(vines 24, would 0, already risen 0) after(vines 24, would 7, already risen 0); errors 0; intro vine 13; lay ids 142; decisions a11:fl31 a13:fu110 a17:fu110 a18:ca101 a19:fl45 a21:ca107 a23:ca68
+  vine 11 x 742 floor 5205 flush rise 31 via after by section cap [{"id":29,"x":761,"w":111,"y":4994}]
+  vine 18 x 450 floor 7774 capped rise 101 via after by section cap [{"id":46,"x":116,"w":360,"y":7493}]
+  vine 19 x 1236 floor 7999 flush rise 45 via after by lay-own cap [{"id":179,"x":1123,"w":121,"y":7774}]
+  vine 21 x 1208 floor 8990 capped rise 107 via after by lay-own cap [{"id":142,"x":1141,"w":115,"y":8703}]
+  vine 23 x 1173 floor 9876 capped rise 68 via after by lay-own cap [{"id":143,"x":1121,"w":121,"y":9628}]
+normal seed 11: runs 15, matched yes; calls before(vines 23, would 0, already risen 0) after(vines 23, would 3, already risen 0); errors 0; intro vine 20; lay ids 166; decisions a13:fl6 a20:fu110 a22:ca58
+  vine 13 x 206 floor 5992 flush rise 6 via after by lay-own cap [{"id":188,"x":94,"w":180,"y":5806}]
+  vine 22 x 1213 floor 9828 capped rise 58 via after by lay-own cap [{"id":145,"x":1102,"w":121,"y":9590}]
+normal seed 12: runs 18, matched yes; calls before(vines 24, would 0, already risen 0) after(vines 24, would 4, already risen 0); errors 0; intro vine 23; lay ids 151; decisions a5:ca82 a10:ca101 a22:ca109 a23:fu110
+  vine 5 x 1026 floor 2808 capped rise 82 via after by lay-own cap [{"id":153,"x":788,"w":280,"y":2546}]
+  vine 10 x 128 floor 4904 capped rise 101 via after by lay-own cap [{"id":161,"x":138,"w":358,"y":4623},{"id":192,"x":24,"w":114,"y":4623}]
+  vine 22 x 748 floor 9898 capped rise 109 via after by lay-own cap [{"id":144,"x":740,"w":180,"y":9609}]
+normal seed 13: runs 18, matched yes; calls before(vines 22, would 0, already risen 0) after(vines 22, would 3, already risen 0); errors 0; intro vine 10; lay ids 158; decisions a10:fu110 a19:fu110 a21:fu110
+normal seed 14: runs 18, matched yes; calls before(vines 22, would 0, already risen 0) after(vines 22, would 4, already risen 0); errors 0; intro vine 12; lay ids 136; decisions a12:fu110 a15:fu110 a17:fu110 a22:fu110
+normal seed 15: runs 15, matched yes; calls before(vines 25, would 0, already risen 0) after(vines 25, would 4, already risen 0); errors 0; intro vine 13; lay ids 162; decisions a13:fu110 a16:fl8 a20:fu110 a25:fl31
+  vine 16 x 1181 floor 7185 flush rise 8 via after by lay-own cap [{"id":177,"x":981,"w":180,"y":6997}]
+  vine 25 x 732 floor 10453 flush rise 31 via after by section cap [{"id":64,"x":734,"w":105,"y":10242}]
+normal seed 16: runs 21, matched yes; calls before(vines 19, would 0, already risen 0) after(vines 19, would 7, already risen 0); errors 0; intro vine 11; lay ids 134; decisions a10:ca101 a11:fu110 a13:fu110 a14:fu110 a16:fu110 a17:fu110 a18:fu110
+  vine 10 x 90 floor 5465 capped rise 101 via after by lay-own cap [{"id":182,"x":41,"w":182,"y":5184}]
+normal seed 17: runs 18, matched yes; calls before(vines 21, would 0, already risen 0) after(vines 21, would 7, already risen 0); errors 0; intro vine 9; lay ids 140; decisions a9:fu110 a10:ca101 a13:ca104 a15:ca101 a18:fu110 a19:fu110 a21:fl30
+  vine 10 x 95 floor 4823 capped rise 101 via after by lay-own cap [{"id":153,"x":75,"w":353,"y":4542}]
+  vine 13 x 86 floor 5966 capped rise 104 via after by lay-own cap [{"id":201,"x":34,"w":188,"y":5682}]
+  vine 15 x 529 floor 6771 capped rise 101 via after by lay-own cap [{"id":106,"x":336,"w":180,"y":6490}]
+  vine 21 x 44 floor 9435 flush rise 30 via after by lay-own cap [{"id":125,"x":158,"w":180,"y":9225},{"id":133,"x":37,"w":121,"y":9225}]
+normal seed 18: runs 15, matched yes; calls before(vines 24, would 0, already risen 0) after(vines 24, would 4, already risen 0); errors 0; intro vine 10; lay ids 149; decisions a10:fu110 a18:fl31 a23:fu110 a24:ca101
+  vine 18 x 668 floor 7883 flush rise 31 via after by section cap [{"id":47,"x":667,"w":100,"y":7672}]
+  vine 24 x 174 floor 10248 capped rise 101 via after by lay-own cap [{"id":183,"x":165,"w":359,"y":9967},{"id":206,"x":24,"w":141,"y":9967}]
+normal seed 19: runs 18, matched yes; calls before(vines 22, would 0, already risen 0) after(vines 22, would 6, already risen 0); errors 0; intro vine 9; lay ids 163; decisions a9:fu110 a11:fl18 a16:fl14 a17:ca101 a18:fu110 a21:ca77
+  vine 11 x 1205 floor 5755 flush rise 18 via after by lay-own cap [{"id":96,"x":1071,"w":180,"y":5557}]
+  vine 16 x 99 floor 8408 flush rise 14 via after by lay-own cap [{"id":167,"x":118,"w":180,"y":8214}]
+  vine 17 x 1156 floor 8689 capped rise 101 via after by lay-own cap [{"id":215,"x":1067,"w":182,"y":8408}]
+  vine 21 x 1203 floor 10738 capped rise 77 via after by lay-own cap [{"id":177,"x":1076,"w":180,"y":10481}]
+normal seed 20: runs 15, matched yes; calls before(vines 25, would 0, already risen 0) after(vines 25, would 4, already risen 0); errors 0; intro vine 14; lay ids 152; decisions a11:ca101 a14:fu110 a18:ca101 a25:ca101
+  vine 11 x 725 floor 5116 capped rise 101 via after by section cap [{"id":28,"x":403,"w":371,"y":4835}]
+  vine 18 x 456 floor 7653 capped rise 101 via after by section cap [{"id":46,"x":149,"w":347,"y":7372}]
+  vine 25 x 561 floor 10256 capped rise 101 via after by section cap [{"id":63,"x":253,"w":347,"y":9975}]
+normal seed 21: runs 18, matched yes; calls before(vines 24, would 0, already risen 0) after(vines 24, would 5, already risen 0); errors 0; intro vine 17; lay ids 165; decisions a11:fl31 a17:fu110 a20:fu110 a22:ca89 a23:fu110
+  vine 11 x 717 floor 5675 flush rise 31 via after by section cap [{"id":29,"x":721,"w":116,"y":5464}]
+  vine 22 x 753 floor 10826 capped rise 89 via after by lay-own cap [{"id":144,"x":701,"w":121,"y":10557}]
+normal seed 22: runs 15, matched yes; calls before(vines 22, would 0, already risen 0) after(vines 22, would 6, already risen 0); errors 0; intro vine 11; lay ids 152; decisions a10:ca101 a11:fu110 a12:fu110 a16:fl36 a17:fu110 a18:fu110
+  vine 10 x 89 floor 5138 capped rise 101 via after by lay-own cap [{"id":213,"x":43,"w":182,"y":4857}]
+  vine 16 x 77 floor 7964 flush rise 36 via after by lay-own cap [{"id":203,"x":32,"w":180,"y":7748}]
+normal seed 23: runs 21, matched yes; calls before(vines 21, would 0, already risen 0) after(vines 21, would 7, already risen 0); errors 0; intro vine 7; lay ids 119; decisions a7:fu110 a12:fl45 a15:ca97 a17:fu110 a18:fu110 a19:fu110 a21:ca95
+  vine 12 x 1226 floor 5336 flush rise 45 via after by lay-own cap [{"id":93,"x":908,"w":337,"y":5111}]
+  vine 15 x 501 floor 6753 capped rise 97 via after by lay-own cap [{"id":101,"x":302,"w":180,"y":6476}]
+  vine 21 x 128 floor 9410 capped rise 95 via after by lay-own cap [{"id":127,"x":29,"w":180,"y":9135}]
+normal seed 24: runs 15, matched yes; calls before(vines 23, would 0, already risen 0) after(vines 23, would 5, already risen 0); errors 0; intro vine 9; lay ids 145; decisions a9:fu110 a10:ca101 a18:fl14 a20:fu110 a23:ca101
+  vine 10 x 176 floor 4873 capped rise 101 via after by lay-own cap [{"id":161,"x":196,"w":388,"y":4592},{"id":192,"x":24,"w":172,"y":4592}]
+  vine 18 x 46 floor 8026 flush rise 14 via after by lay-own cap [{"id":197,"x":27,"w":180,"y":7832}]
+  vine 23 x 513 floor 10167 capped rise 101 via after by section cap [{"id":65,"x":474,"w":113,"y":9886}]
+TOTAL normal: WHY floor laid by the lay: 102; WHY no-floor?: 2; WHY section floor grown by the lay: 19; capped via after capped-by lay-own: 33; capped via after capped-by section: 8; flush via after capped-by lay-own: 17; flush via after capped-by section: 4; full via after: 61; layStage runs in all 396
+easy seed 1: runs 16, matched yes; calls before(vines 26, would 0, already risen 0) after(vines 26, would 8, already risen 0); errors 0; intro vine 13; lay ids 161; decisions a7:ca105 a11:fl31 a13:fu110 a14:fu110 a16:fu110 a20:fl14 a21:fl42 a25:ca83
+  vine 7 x 1218 floor 4200 capped rise 105 via after by lay-own cap [{"id":194,"x":1071,"w":180,"y":3915}]
+  vine 11 x 530 floor 5674 flush rise 31 via after by section cap [{"id":30,"x":548,"w":81,"y":5463}]
+  vine 20 x 1236 floor 9491 flush rise 14 via after by lay-own cap [{"id":118,"x":1072,"w":180,"y":9297}]
+  vine 21 x 419 floor 10173 flush rise 42 via after by lay-own cap [{"id":180,"x":272,"w":180,"y":9951}]
+  vine 25 x 100 floor 12114 capped rise 83 via after by lay-own cap [{"id":189,"x":32,"w":180,"y":11851}]
+easy seed 2: runs 16, matched yes; calls before(vines 25, would 0, already risen 0) after(vines 25, would 9, already risen 0); errors 0; intro vine 7; lay ids 154; decisions a3:ca88 a4:ca48 a5:ca67 a6:ca101 a7:fu110 a11:fl31 a12:fl45 a18:ca101 a19:fu110
+  vine 3 x 1062 floor 1740 capped rise 88 via after by lay-own cap [{"id":147,"x":723,"w":362,"y":1472}]
+  vine 4 x 271 floor 2255 capped rise 48 via after by lay-own cap [{"id":150,"x":256,"w":379,"y":2027},{"id":188,"x":135,"w":121,"y":2027}]
+  vine 5 x 1058 floor 2789 capped rise 67 via after by lay-own cap [{"id":152,"x":739,"w":355,"y":2542}]
+  vine 6 x 422 floor 3070 capped rise 101 via after by lay-own cap [{"id":84,"x":378,"w":401,"y":2789}]
+  vine 11 x 544 floor 5067 flush rise 31 via after by section cap [{"id":30,"x":553,"w":105,"y":4856}]
+  vine 12 x 1215 floor 5292 flush rise 45 via after by lay-own cap [{"id":191,"x":1173,"w":83,"y":5067}]
+  vine 18 x 925 floor 7972 capped rise 101 via after by lay-own cap [{"id":118,"x":528,"w":393,"y":7691},{"id":173,"x":921,"w":335,"y":7691}]
+easy seed 3: runs 19, matched yes; calls before(vines 23, would 0, already risen 0) after(vines 23, would 8, already risen 0); errors 0; intro vine 7; lay ids 126; decisions a3:fl13 a7:fu110 a9:ca80 a10:fu110 a11:ca101 a12:fl45 a14:ca101 a18:ca101
+  vine 3 x 1106 floor 1710 flush rise 13 via after by lay-own cap [{"id":176,"x":960,"w":180,"y":1517}]
+  vine 9 x 792 floor 4428 capped rise 80 via after by lay-own cap [{"id":132,"x":734,"w":180,"y":4168}]
+  vine 11 x 432 floor 4990 capped rise 101 via after by section cap [{"id":29,"x":111,"w":409,"y":4709}]
+  vine 12 x 1204 floor 5215 flush rise 45 via after by lay-own cap [{"id":173,"x":1141,"w":115,"y":4990}]
+  vine 14 x 1023 floor 6092 capped rise 101 via after by lay-own cap [{"id":99,"x":681,"w":394,"y":5811}]
+  vine 18 x 1180 floor 7822 capped rise 101 via after by lay-own cap [{"id":161,"x":808,"w":386,"y":7541}]
+easy seed 4: runs 16, matched yes; calls before(vines 27, would 0, already risen 0) after(vines 27, would 11, already risen 0); errors 0; intro vine 7; lay ids 137; decisions a3:ca74 a4:ca61 a5:fl37 a7:fu110 a10:ca101 a12:fl45 a13:fu110 a16:ca101 a19:ca101 a24:ca101 a27:fl31
+  vine 3 x 1057 floor 1707 capped rise 74 via after by lay-own cap [{"id":146,"x":721,"w":369,"y":1453}]
+  vine 4 x 289 floor 2235 capped rise 61 via after by lay-own cap [{"id":149,"x":251,"w":367,"y":1994}]
+  vine 5 x 1047 floor 2739 flush rise 37 via after by lay-own cap [{"id":151,"x":729,"w":352,"y":2522}]
+  vine 10 x 213 floor 4748 capped rise 101 via after by lay-own cap [{"id":98,"x":163,"w":396,"y":4467}]
+  vine 12 x 995 floor 5254 flush rise 45 via after by lay-own cap [{"id":100,"x":664,"w":327,"y":5029},{"id":159,"x":991,"w":189,"y":5029}]
+  vine 16 x 1059 floor 6774 capped rise 101 via after by lay-own cap [{"id":108,"x":685,"w":420,"y":6493}]
+  vine 19 x 516 floor 7941 capped rise 101 via after by section cap [{"id":49,"x":438,"w":422,"y":7660}]
+  vine 24 x 217 floor 9622 capped rise 101 via after by lay-own cap [{"id":126,"x":167,"w":401,"y":9341}]
+  vine 27 x 744 floor 10809 flush rise 31 via after by section cap [{"id":70,"x":752,"w":71,"y":10598}]
+easy seed 5: runs 16, matched yes; calls before(vines 25, would 0, already risen 0) after(vines 25, would 8, already risen 0); errors 0; intro vine 13; lay ids 150; decisions a4:fl46 a11:ca101 a13:fu110 a15:fu110 a19:ca101 a20:fu110 a22:ca101 a24:fl6
+  vine 4 x 240 floor 2228 flush rise 46 via after by lay-own cap [{"id":144,"x":229,"w":348,"y":2002},{"id":178,"x":108,"w":121,"y":2002}]
+  vine 11 x 468 floor 5041 capped rise 101 via after by section cap [{"id":29,"x":149,"w":407,"y":4760}]
+  vine 19 x 382 floor 8271 capped rise 101 via after by lay-own cap [{"id":113,"x":361,"w":393,"y":7990}]
+  vine 22 x 1092 floor 9498 capped rise 101 via after by lay-own cap [{"id":118,"x":720,"w":413,"y":9217}]
+  vine 24 x 1173 floor 10637 flush rise 6 via after by lay-own cap [{"id":203,"x":1026,"w":180,"y":10451}]
+easy seed 6: runs 16, matched yes; calls before(vines 25, would 0, already risen 0) after(vines 25, would 4, already risen 0); errors 0; intro vine 7; lay ids 153; decisions a7:fu110 a11:ca101 a13:fu110 a20:fu110
+  vine 11 x 538 floor 5093 capped rise 101 via after by section cap [{"id":29,"x":182,"w":383,"y":4812}]
+easy seed 7: runs 19, matched yes; calls before(vines 24, would 0, already risen 0) after(vines 24, would 5, already risen 0); errors 0; intro vine 9; lay ids 140; decisions a9:fu110 a13:fu110 a14:fu110 a18:ca101 a24:ca101
+  vine 18 x 607 floor 7712 capped rise 101 via after by section cap [{"id":46,"x":238,"w":405,"y":7431}]
+  vine 24 x 723 floor 9803 capped rise 101 via after by section cap [{"id":60,"x":677,"w":376,"y":9522}]
+easy seed 8: runs 16, matched yes; calls before(vines 25, would 0, already risen 0) after(vines 25, would 12, already risen 0); errors 0; intro vine 7; lay ids 151; decisions a3:ca74 a7:fu110 a10:ca101 a11:ca101 a14:fl14 a16:ca101 a18:ca101 a19:fu110 a21:ca103 a22:fu110 a24:ca101 a25:fl31
+  vine 3 x 1077 floor 1752 capped rise 74 via after by lay-own cap [{"id":146,"x":745,"w":321,"y":1498},{"id":182,"x":1066,"w":121,"y":1498}]
+  vine 10 x 184 floor 4778 capped rise 101 via after by lay-own cap [{"id":94,"x":137,"w":394,"y":4497}]
+  vine 11 x 530 floor 5059 capped rise 101 via after by section cap [{"id":29,"x":210,"w":355,"y":4778}]
+  vine 14 x 1205 floor 5978 flush rise 14 via after by lay-own cap [{"id":196,"x":1053,"w":180,"y":5784}]
+  vine 16 x 1073 floor 6868 capped rise 101 via after by lay-own cap [{"id":109,"x":740,"w":388,"y":6587}]
+  vine 18 x 927 floor 7773 capped rise 101 via after by lay-own cap [{"id":116,"x":576,"w":402,"y":7492}]
+  vine 21 x 487 floor 8997 capped rise 103 via after by lay-own cap [{"id":123,"x":361,"w":180,"y":8714}]
+  vine 24 x 1003 floor 10186 capped rise 101 via after by lay-own cap [{"id":131,"x":656,"w":408,"y":9905}]
+  vine 25 x 604 floor 10467 flush rise 31 via after by section cap [{"id":66,"x":517,"w":80,"y":10256}]
+easy seed 9: runs 16, matched yes; calls before(vines 26, would 0, already risen 0) after(vines 26, would 9, already risen 0); errors 0; intro vine 15; lay ids 162; decisions a5:ca83 a11:ca101 a13:ca83 a15:fu110 a16:fu110 a19:ca101 a20:fu110 a24:ca101 a25:fu110
+  vine 5 x 1111 floor 2816 capped rise 83 via after by lay-own cap [{"id":154,"x":785,"w":351,"y":2553}]
+  vine 11 x 637 floor 5079 capped rise 101 via after by section cap [{"id":29,"x":316,"w":376,"y":4798}]
+  vine 13 x 44 floor 5651 capped rise 83 via after by lay-own cap [{"id":190,"x":24,"w":180,"y":5388}]
+  vine 19 x 422 floor 8298 capped rise 101 via after by lay-own cap [{"id":116,"x":379,"w":421,"y":8017}]
+  vine 24 x 866 floor 10416 capped rise 101 via after by lay-own cap [{"id":128,"x":517,"w":409,"y":10135}]
+easy seed 10: runs 16, matched yes; calls before(vines 24, would 0, already risen 0) after(vines 24, would 7, already risen 0); errors 0; intro vine 9; lay ids 151; decisions a3:ca84 a4:ca74 a9:fu110 a10:ca101 a12:fl45 a17:ca101 a24:ca101
+  vine 3 x 1005 floor 1761 capped rise 84 via after by lay-own cap [{"id":149,"x":640,"w":373,"y":1497},{"id":187,"x":1013,"w":121,"y":1497}]
+  vine 4 x 189 floor 2302 capped rise 74 via after by lay-own cap [{"id":151,"x":182,"w":379,"y":2048},{"id":188,"x":61,"w":121,"y":2048}]
+  vine 10 x 128 floor 4924 capped rise 101 via after by lay-own cap [{"id":195,"x":24,"w":143,"y":4643}]
+  vine 12 x 1209 floor 5496 flush rise 45 via after by lay-own cap [{"id":140,"x":1123,"w":112,"y":5271}]
+  vine 17 x 632 floor 7563 capped rise 101 via after by section cap [{"id":45,"x":558,"w":408,"y":7282}]
+  vine 24 x 556 floor 10227 capped rise 101 via after by section cap [{"id":62,"x":478,"w":417,"y":9946}]
+easy seed 11: runs 16, matched yes; calls before(vines 25, would 0, already risen 0) after(vines 25, would 6, already risen 0); errors 0; intro vine 13; lay ids 157; decisions a3:ca97 a11:ca101 a13:fu110 a19:ca101 a20:fu110 a24:fu110
+  vine 3 x 1042 floor 1751 capped rise 97 via after by lay-own cap [{"id":141,"x":709,"w":355,"y":1474}]
+  vine 11 x 489 floor 5025 capped rise 101 via after by section cap [{"id":29,"x":160,"w":389,"y":4744}]
+  vine 19 x 301 floor 8217 capped rise 101 via after by lay-own cap [{"id":111,"x":315,"w":388,"y":7936}]
+easy seed 12: runs 19, matched yes; calls before(vines 25, would 0, already risen 0) after(vines 25, would 7, already risen 0); errors 0; intro vine 9; lay ids 151; decisions a4:ca67 a5:ca82 a8:ca101 a9:fu110 a11:fl31 a13:fu110 a20:fu110
+  vine 4 x 267 floor 2259 capped rise 67 via after by lay-own cap [{"id":144,"x":239,"w":350,"y":2012}]
+  vine 5 x 1026 floor 2808 capped rise 82 via after by lay-own cap [{"id":146,"x":700,"w":368,"y":2546}]
+  vine 8 x 44 floor 4004 capped rise 101 via after by lay-own cap [{"id":152,"x":64,"w":358,"y":3723}]
+  vine 11 x 574 floor 5185 flush rise 31 via after by section cap [{"id":30,"x":594,"w":66,"y":4974}]
+easy seed 13: runs 19, matched yes; calls before(vines 25, would 0, already risen 0) after(vines 25, would 8, already risen 0); errors 0; intro vine 13; lay ids 141; decisions a3:ca87 a4:ca98 a5:fl37 a11:ca101 a13:fu110 a15:fu110 a19:ca101 a20:fu110
+  vine 3 x 1035 floor 1714 capped rise 87 via after by lay-own cap [{"id":137,"x":684,"w":358,"y":1447},{"id":172,"x":1042,"w":121,"y":1447}]
+  vine 4 x 254 floor 2279 capped rise 98 via after by lay-own cap [{"id":139,"x":223,"w":389,"y":2001}]
+  vine 5 x 1042 floor 2783 flush rise 37 via after by lay-own cap [{"id":141,"x":689,"w":387,"y":2566}]
+  vine 11 x 479 floor 5048 capped rise 101 via after by section cap [{"id":29,"x":163,"w":373,"y":4767}]
+  vine 19 x 264 floor 8263 capped rise 101 via after by lay-own cap [{"id":112,"x":272,"w":428,"y":7982}]
+easy seed 14: runs 19, matched yes; calls before(vines 23, would 0, already risen 0) after(vines 23, would 9, already risen 0); errors 0; intro vine 7; lay ids 137; decisions a4:ca96 a7:fu110 a10:ca101 a11:fu110 a17:ca101 a18:ca101 a20:fu110 a21:ca101 a22:fu110
+  vine 4 x 280 floor 2249 capped rise 96 via after by lay-own cap [{"id":140,"x":256,"w":371,"y":1973}]
+  vine 10 x 73 floor 4824 capped rise 101 via after by lay-own cap [{"id":179,"x":24,"w":156,"y":4543}]
+  vine 17 x 878 floor 7822 capped rise 101 via after by lay-own cap [{"id":111,"x":536,"w":391,"y":7541}]
+  vine 18 x 551 floor 8103 capped rise 101 via after by section cap [{"id":50,"x":513,"w":465,"y":7822}]
+  vine 21 x 366 floor 9231 capped rise 101 via after by lay-own cap [{"id":120,"x":319,"w":377,"y":8950}]
+easy seed 15: runs 16, matched yes; calls before(vines 26, would 0, already risen 0) after(vines 26, would 8, already risen 0); errors 0; intro vine 20; lay ids 137; decisions a4:ca99 a11:ca101 a12:fl45 a18:ca101 a20:fu110 a22:ca104 a23:fu110 a26:ca101
+  vine 4 x 162 floor 2254 capped rise 99 via after by lay-own cap [{"id":147,"x":164,"w":352,"y":1975},{"id":182,"x":43,"w":121,"y":1975}]
+  vine 11 x 787 floor 5137 capped rise 101 via after by section cap [{"id":28,"x":402,"w":418,"y":4856}]
+  vine 12 x 1183 floor 5362 flush rise 45 via after by lay-own cap [{"id":97,"x":861,"w":395,"y":5137}]
+  vine 18 x 628 floor 7677 capped rise 101 via after by section cap [{"id":46,"x":291,"w":403,"y":7396}]
+  vine 22 x 474 floor 9123 capped rise 104 via after by lay-own cap [{"id":123,"x":277,"w":180,"y":8839}]
+  vine 26 x 646 floor 10594 capped rise 101 via after by section cap [{"id":66,"x":596,"w":417,"y":10313}]
+easy seed 16: runs 22, matched yes; calls before(vines 23, would 0, already risen 0) after(vines 23, would 7, already risen 0); errors 0; intro vine 7; lay ids 142; decisions a7:fu110 a10:fu110 a11:ca101 a17:fu110 a19:fu110 a20:fu110 a21:ca101
+  vine 11 x 450 floor 5676 capped rise 101 via after by section cap [{"id":29,"x":115,"w":424,"y":5395}]
+  vine 21 x 225 floor 10098 capped rise 101 via after by lay-own cap [{"id":117,"x":163,"w":401,"y":9817}]
+easy seed 17: runs 19, matched yes; calls before(vines 23, would 0, already risen 0) after(vines 23, would 7, already risen 0); errors 0; intro vine 9; lay ids 141; decisions a3:ca80 a6:ca101 a9:fu110 a12:ca104 a14:ca101 a17:ca101 a18:fu110
+  vine 3 x 940 floor 1697 capped rise 80 via after by lay-own cap [{"id":140,"x":665,"w":337,"y":1437}]
+  vine 6 x 256 floor 3030 capped rise 101 via after by lay-own cap [{"id":80,"x":236,"w":404,"y":2749}]
+  vine 12 x 101 floor 5741 capped rise 104 via after by lay-own cap [{"id":97,"x":72,"w":180,"y":5457}]
+  vine 14 x 433 floor 6546 capped rise 101 via after by lay-own cap [{"id":104,"x":325,"w":180,"y":6265}]
+  vine 17 x 935 floor 7700 capped rise 101 via after by lay-own cap [{"id":112,"x":556,"w":417,"y":7419}]
+easy seed 18: runs 16, matched yes; calls before(vines 25, would 0, already risen 0) after(vines 25, would 9, already risen 0); errors 0; intro vine 21; lay ids 132; decisions a4:ca84 a5:ca103 a6:ca101 a10:ca101 a11:ca101 a12:fl45 a15:ca101 a18:ca101 a21:fu110
+  vine 4 x 196 floor 2305 capped rise 84 via after by lay-own cap [{"id":142,"x":177,"w":336,"y":2041},{"id":175,"x":56,"w":121,"y":2041}]
+  vine 5 x 948 floor 2875 capped rise 103 via after by lay-own cap [{"id":145,"x":631,"w":339,"y":2592}]
+  vine 6 x 327 floor 3156 capped rise 101 via after by lay-own cap [{"id":84,"x":283,"w":395,"y":2875}]
+  vine 10 x 184 floor 4844 capped rise 101 via after by lay-own cap [{"id":94,"x":136,"w":392,"y":4563}]
+  vine 11 x 500 floor 5125 capped rise 101 via after by section cap [{"id":29,"x":84,"w":482,"y":4844}]
+  vine 12 x 1227 floor 5350 flush rise 45 via after by lay-own cap [{"id":177,"x":1174,"w":82,"y":5125}]
+  vine 15 x 216 floor 6522 capped rise 101 via after by lay-own cap [{"id":105,"x":172,"w":403,"y":6241}]
+  vine 18 x 720 floor 7677 capped rise 101 via after by section cap [{"id":48,"x":343,"w":424,"y":7396}]
+easy seed 19: runs 19, matched yes; calls before(vines 25, would 0, already risen 0) after(vines 25, would 7, already risen 0); errors 0; intro vine 9; lay ids 152; decisions a6:ca101 a9:fu110 a10:fu110 a11:fu110 a14:fu110 a20:fu110 a21:ca108
+  vine 6 x 343 floor 3430 capped rise 101 via after by lay-own cap [{"id":84,"x":295,"w":398,"y":3149}]
+  vine 21 x 408 floor 10286 capped rise 108 via after by lay-own cap [{"id":187,"x":233,"w":180,"y":9998}]
+easy seed 20: runs 16, matched yes; calls before(vines 24, would 0, already risen 0) after(vines 24, would 7, already risen 0); errors 0; intro vine 8; lay ids 140; decisions a3:ca81 a8:fu110 a9:fu110 a11:ca101 a16:fl0 a19:fl45 a24:ca101
+  vine 3 x 994 floor 1720 capped rise 81 via after by lay-own cap [{"id":145,"x":657,"w":374,"y":1459}]
+  vine 11 x 472 floor 5116 capped rise 101 via after by section cap [{"id":29,"x":150,"w":419,"y":4835}]
+  vine 16 x 1184 floor 7161 flush rise 0 via after by lay-own cap [{"id":167,"x":1064,"w":180,"y":6981}]
+  vine 19 x 1220 floor 8014 flush rise 45 via after by lay-own cap [{"id":140,"x":1095,"w":112,"y":7789}]
+  vine 24 x 674 floor 10045 capped rise 101 via after by section cap [{"id":63,"x":587,"w":395,"y":9764}]
+easy seed 21: runs 19, matched yes; calls before(vines 22, would 0, already risen 0) after(vines 22, would 4, already risen 0); errors 0; intro NONE; lay ids 138; decisions a10:ca101 a15:ca101 a17:ca101 a18:ca71
+  vine 10 x 151 floor 5394 capped rise 101 via after by lay-own cap [{"id":147,"x":162,"w":339,"y":5113}]
+  vine 15 x 969 floor 7648 capped rise 101 via after by lay-own cap [{"id":102,"x":633,"w":385,"y":7367}]
+  vine 17 x 1192 floor 8636 capped rise 101 via after by lay-own cap [{"id":154,"x":870,"w":373,"y":8355}]
+  vine 18 x 462 floor 9347 capped rise 71 via after by lay-own cap [{"id":169,"x":267,"w":180,"y":9096}]
+easy seed 22: runs 16, matched yes; calls before(vines 26, would 0, already risen 0) after(vines 26, would 8, already risen 0); errors 0; intro vine 3; lay ids 157; decisions a3:fu110 a5:ca104 a7:fu110 a11:fl31 a13:fu110 a17:ca101 a19:ca101 a20:fl14
+  vine 5 x 1038 floor 2949 capped rise 104 via after by lay-own cap [{"id":154,"x":712,"w":331,"y":2665},{"id":190,"x":1043,"w":121,"y":2665}]
+  vine 11 x 544 floor 5349 flush rise 31 via after by section cap [{"id":30,"x":554,"w":68,"y":5138}]
+  vine 17 x 310 floor 7794 capped rise 101 via after by lay-own cap [{"id":110,"x":261,"w":402,"y":7513}]
+  vine 19 x 353 floor 8751 capped rise 101 via after by lay-own cap [{"id":175,"x":62,"w":332,"y":8470}]
+  vine 20 x 1236 floor 9098 flush rise 14 via after by lay-own cap [{"id":118,"x":1072,"w":180,"y":8904}]
+easy seed 23: runs 22, matched yes; calls before(vines 23, would 0, already risen 0) after(vines 23, would 10, already risen 0); errors 0; intro vine 8; lay ids 133; decisions a3:ca50 a5:ca67 a6:ca101 a8:fu110 a11:ca101 a13:ca65 a15:fu110 a18:fu110 a19:fu110 a21:ca101
+  vine 3 x 983 floor 1712 capped rise 50 via after by lay-own cap [{"id":135,"x":629,"w":409,"y":1482}]
+  vine 5 x 985 floor 2783 capped rise 67 via after by lay-own cap [{"id":140,"x":644,"w":346,"y":2536}]
+  vine 6 x 341 floor 3064 capped rise 101 via after by lay-own cap [{"id":78,"x":294,"w":401,"y":2783}]
+  vine 11 x 576 floor 5111 capped rise 101 via after by section cap [{"id":29,"x":201,"w":402,"y":4830}]
+  vine 13 x 207 floor 5952 capped rise 65 via after by lay-own cap [{"id":188,"x":145,"w":180,"y":5707}]
+  vine 21 x 211 floor 9173 capped rise 101 via after by lay-own cap [{"id":116,"x":168,"w":396,"y":8892}]
+easy seed 24: runs 16, matched yes; calls before(vines 27, would 0, already risen 0) after(vines 27, would 7, already risen 0); errors 0; intro vine 7; lay ids 140; decisions a3:ca53 a5:ca62 a7:fu110 a12:fl45 a15:ca95 a21:fu110 a27:fl31
+  vine 3 x 992 floor 1722 capped rise 53 via after by lay-own cap [{"id":145,"x":635,"w":364,"y":1489},{"id":185,"x":999,"w":121,"y":1489}]
+  vine 5 x 1006 floor 2785 capped rise 62 via after by lay-own cap [{"id":150,"x":714,"w":322,"y":2543}]
+  vine 12 x 1055 floor 5309 flush rise 45 via after by lay-own cap [{"id":100,"x":737,"w":305,"y":5084},{"id":160,"x":1042,"w":189,"y":5084}]
+  vine 15 x 450 floor 6455 capped rise 95 via after by lay-own cap [{"id":106,"x":263,"w":180,"y":6180}]
+  vine 27 x 657 floor 10829 flush rise 31 via after by section cap [{"id":70,"x":666,"w":89,"y":10618}]
+TOTAL easy: WHY floor laid by the lay: 125; WHY section floor grown by the lay: 60; capped via after capped-by lay-own: 73; capped via after capped-by section: 22; flush via after capped-by lay-own: 18; flush via after capped-by section: 7; full via after: 65; layStage runs in all 420
+EXIT 0

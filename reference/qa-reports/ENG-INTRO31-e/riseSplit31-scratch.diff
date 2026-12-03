@@ -1,0 +1,68 @@
+diff --git a/src/game/gen2/pipeline.ts b/src/game/gen2/pipeline.ts
+index a80eb505e..a5022ee1e 100644
+--- a/src/game/gen2/pipeline.ts
++++ b/src/game/gen2/pipeline.ts
+@@ -2175,6 +2175,7 @@ function sectionSeconds(L: LocalLayout, tpl: SectionTemplate, budget: StageBudge
+  * stream, so a swap at one slot leaves the others' geometry as it was.
+  */
+ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit, seed: number, opt: LayOptions = {}): Laid {
++  ((globalThis as unknown as { __rr?: unknown[] }).__rr ??= []).push({ phase: 'RUN' });
+   const M = kit.manifest;
+   const byId = new Map(M.sections.map((t) => [t.id, t]));
+   const pickRng = rngFor(seed, 3);
+@@ -2737,7 +2738,7 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
+     const fx = frame.x0;
+     // (going down, every way-down trunk rises BEFORE the lay, each only as far as the room over it allows (riseRoomed, R-165.663 rulings
+     //  (2)(3)): the lay then keeps each risen top's climb-off room (below), so no catch of its own is laid over a risen top)
+-    if (flow === 'down') riseRoomed(!routed ? vines : vines.slice(mark.v), platforms);
++    if (flow === 'down') riseRoomed(!routed ? vines : vines.slice(mark.v), platforms, 'before');
+     const P0 = !routed ? platforms : platforms.slice(mark.p).filter((q) => !wallIds.has(q.id)).map((q) => ({ ...q, x: q.x - fx }));
+     // (a river's water catches a miss off its bank, a wheel's jetty, street and buckets (a splash back, or a deep river's life): to the catch
+     // boughs it is what lies under those ends, never wood to run on or a ledge with ends of its own (wheelLay.ts waterFloors))
+@@ -3393,7 +3394,7 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
+   // (going down, a climb vine stops on the highest wood across it, a landing on the way down: a turn's drop is past TOWER.see, so the
+   //  catch owed under the end its vine hangs from lay across the vine (tower.ts stopVines; the lead's ruling (b), ENG-DOWNBOT))
+   // (going down, every way-down trunk first rises out of the floor it passes, which stopVines then passes: tower.ts riseTrunks, R-165.663)
+-  if (!routed) { if (flow === 'down') { riseRoomed(vines, platforms); stopVines(vines, platforms); } }
++  if (!routed) { if (flow === 'down') { riseRoomed(vines, platforms, 'after'); stopVines(vines, platforms); } }
+   else for (const g of laidLegs) if (g.travel === 'down') { const vs = vines.filter((v) => v.x > g.x0 && v.x < g.x1 && v.bottomY > g.y0 && v.topY < g.y1 + 1), ps = platforms.filter((q) => q.x < g.x1 && q.x + q.width > g.x0); riseRoomed(vs, ps); stopVines(vs, ps); }
+   // (a turn's x is its vine's, where clearClimbs left it)
+   for (const t of turns) t.x = t.vine.x;
+@@ -3542,7 +3543,7 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
+     bottom: routed ? R(Math.max(...platforms.map((q) => q.y + q.height))) : flow === 'down' ? floorY + M.ground.bankH : baseline + shiftedDown,
+     ...(routed
+       ? { tower: { flow: 'legs' as const, legs: laidLegs.map(({ t0, t1, ...g }) => ({ ...g, ...(g.frame ? { turns: turns.slice(t0, t1).map(({ x, from, to }) => ({ x, from, to })) } : {}) })), width: TW, floorY: Math.max(floorY + shiftedDown * 0, ...laidLegs.map((g) => g.floorY ?? -Infinity)), turns: turns.map(({ x, from, to, turned }) => ({ x, from, to, turned })), runouts, ...(sealedIds.size ? { sealed: [...sealedIds], gates: [...sealedIds].map((id) => ({ id, own: (gateSec.get(id)?.pieces ?? []).map((pp) => pp.platform.id) })), lay: [...layIds] } : {}) } }
+-      : tower && vertical(flow) ? { tower: { flow, width: TW, floorY, turns: turns.map(({ x, from, to, turned }) => ({ x, from, to, turned })), runouts, ...(sealedIds.size ? { sealed: [...sealedIds], gates: [...sealedIds].map((id) => ({ id, own: (gateSec.get(id)?.pieces ?? []).map((pp) => pp.platform.id) })), lay: [...layIds] } : {}) } } : {}),
++      : tower && vertical(flow) ? { tower: { flow, width: TW, floorY, turns: turns.map(({ x, from, to, turned }) => ({ x, from, to, turned })), runouts, ...(sealedIds.size ? { sealed: [...sealedIds], gates: [...sealedIds].map((id) => ({ id, own: (gateSec.get(id)?.pieces ?? []).map((pp) => pp.platform.id) })), lay: [...layIds] } : { lay: [...layIds] }) } } : {}),
+     nextId: pid,
+     ...(themeShare < 1 ? { theme: M.sections.filter((t) => near.get(t.id)! < themeShare).map((t) => t.id) } : {}),
+   };
+@@ -4532,7 +4533,7 @@ function assemble(req: BuildRequest, budget: StageBudget, graph: MissionGraph, s
+     // (the stage's own brief, never the world's: 1-1 alone, R-165.86)
+     ...(req.kit.manifest.graphs?.briefs?.[budget.id]?.softFalls ? { softFalls: true as const } : {}),
+     ...hurtMeta(laid, req.kit.manifest),
+-    ...(laid.tower ? { tower: { flow: laid.tower.flow, ...(laid.tower.legs ? { legs: laid.tower.legs } : {}), width: laid.tower.width, floorY: laid.tower.floorY, runouts: laid.tower.runouts, turns: laid.tower.turns.map(({ x, from, to }) => ({ x, from, to })), ...introOf(laid.tower.flow, routeOf(laid.tower.flow, laid.sections, laid.spawn, laid.exit), laid.vines), ...(laid.tower.sealed ? { sealed: laid.tower.sealed, ...(laid.tower.gates ? { gates: laid.tower.gates } : {}), ...(laid.tower.lay ? { lay: laid.tower.lay } : {}) } : {}), route: routeOf(laid.tower.flow, laid.sections, laid.spawn, laid.exit) } } : {}),
++    ...(laid.tower ? { tower: { flow: laid.tower.flow, ...(laid.tower.legs ? { legs: laid.tower.legs } : {}), width: laid.tower.width, floorY: laid.tower.floorY, runouts: laid.tower.runouts, turns: laid.tower.turns.map(({ x, from, to }) => ({ x, from, to })), ...introOf(laid.tower.flow, routeOf(laid.tower.flow, laid.sections, laid.spawn, laid.exit), laid.vines), ...(laid.tower.sealed ? { sealed: laid.tower.sealed, ...(laid.tower.gates ? { gates: laid.tower.gates } : {}), ...(laid.tower.lay ? { lay: laid.tower.lay } : {}) } : { ...(laid.tower.lay ? { lay: laid.tower.lay } : {}) }), route: routeOf(laid.tower.flow, laid.sections, laid.spawn, laid.exit) } } : {}),
+     sections: laid.sections.map(({ uid, template, node, phase, tension, mirrored, x0, x1, seconds }) => ({ uid, template, node, phase, tension, mirrored, x0, x1, seconds })),
+     fills: filled.fills,
+     ...(laid.theme ? { theme: laid.theme } : {}),
+@@ -5028,7 +5029,9 @@ export function rollErrors(g: Pick<Gen2Stage['gen2'], 'errors' | 'fills' | 'loos
+  * capped rise under his body height (reach.ts BODY_H, the engine's) leaves the trunk FLUSH. Run before the lay (layCatches) and again after it (stopVines) for a
+  * trunk whose floor the lay laid. Returns the risen.
+  */
+-function riseRoomed(vines: readonly Vine[], platforms: readonly Platform[]): Vine[] {
++function riseRoomed(vines: readonly Vine[], platforms: readonly Platform[], phase = '?'): Vine[] {
++  const LOG = ((globalThis as unknown as { __rr?: unknown[] }).__rr ??= []);
++  LOG.push({ phase: 'CALL:' + phase, n: vines.length, would: riseTrunks(vines.map((v) => ({ ...v })), platforms).length, risenIn: vines.filter((v) => v.risen).length, ...(phase === 'before' ? { P: platforms.map((q) => ({ id: q.id, x: Math.round(q.x), w: Math.round(q.width), y: Math.round(q.y), t: q.type })), V: vines.map((v) => ({ id: v.id, x: Math.round(v.x), top: Math.round(v.topY), bot: Math.round(v.bottomY), ty: v.vineType })) } : {}) });
+   const out: Vine[] = [];
+   // (which trunks riseTrunks would rise: tried on copies, so its own rule stays the one rule of which trunk rises)
+   const would = new Set(riseTrunks(vines.map((v) => ({ ...v })), platforms).map((v) => v.id));
+@@ -5038,6 +5041,8 @@ function riseRoomed(vines: readonly Vine[], platforms: readonly Platform[]): Vin
+     const floor = v.topY;
+     const over = platforms.filter((q) => q.type === 'solid' && q.x < r.x1 && q.x + q.width > r.x0 && q.y < floor - 4).reduce((m, q) => Math.max(m, q.y), -Infinity);
+     const rise = Math.min(TOWER.rise, Math.floor(floor - over - ROOF));
++    { const cap = platforms.filter((q) => q.type === 'solid' && q.x < r.x1 && q.x + q.width > r.x0 && q.y < floor - 4 && q.y === over).map((q) => ({ id: q.id, x: Math.round(q.x), w: Math.round(q.width), y: Math.round(q.y) }));
++      LOG.push({ phase, id: v.id, x: Math.round(v.x), floor: Math.round(floor), rise, outcome: rise < BODY_H.px ? 'flush' : rise >= TOWER.rise ? 'full' : 'capped', cap }); }
+     if (rise < BODY_H.px) continue;
+     if (rise >= TOWER.rise) { out.push(...riseTrunks([v], platforms)); continue; }
+     v.risen = rise;
