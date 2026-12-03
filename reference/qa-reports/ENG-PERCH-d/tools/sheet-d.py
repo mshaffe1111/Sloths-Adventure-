@@ -14,7 +14,7 @@ y0 = min(d['frameRect'][1] for d in ds.values()) - 110
 y1 = max(d['frameRect'][1] + d['frameRect'][3] for d in ds.values()) + 60
 tiles = []
 for v in vs:
-    d = ds[v]; cam = d['cam']; im = Image.open(f'stills/mock-{w}-{v}-{ori}.png')
+    d = ds[v]; cam = d['cam']; im = Image.open(f'stills/mock-{w}-{v}-{ori}.jpg')
     bx = (max(0, (x0 - cam['x']) * 2), max(0, (y0 - cam['y']) * 2), min(im.width, (x1 - cam['x']) * 2), min(im.height, (y1 - cam['y']) * 2))
     # (sideways the camera draws the world scaled to fit, which the dump does not carry: the whole screen at half size instead)
     t = im.resize((im.width // 2, im.height // 2)) if ori == 'side' else im.crop(tuple(int(b) for b in bx))

@@ -14,3 +14,4 @@ for ori in up side; do
   shot w9 full $ori $W9 & shot w10 cap $ori $W10 & shot w10 full $ori $W10 & wait
 done
 echo ALLDONE
+# (the pngs were then saved as .jpg, quality 88, to keep the branch small; sheet-d.py reads the .jpg)
