@@ -37,6 +37,10 @@ const SCENARIOS = [
 ];
 // (any other stage id given on the command line is played like the stages above)
 for (const id of (scenArg || '').split(',')) if (/^\d+-\d+$/.test(id) && !SCENARIOS.some((s) => s.id === id)) SCENARIOS.push({ id, stage: id, q: '', spots: 8 });
+// '<stage>-sky' (R-165.649): the same stage with its glowworm SKY awake. The first spot is the sky's lip, held there until the sky has
+// woken and the camera stands at its widest look (upright pulled out, sideways looking up: the frame where the art is drawn smallest);
+// the rest are the footings on the way down under the woken roof (any stage whose dark names a sky; none: the scenario fails)
+for (const id of (scenArg || '').split(',')) if (/^\d+-\d+-sky$/.test(id) && !SCENARIOS.some((s) => s.id === id)) SCENARIOS.push({ id, stage: id.replace(/-sky$/, ''), q: '', spots: 8, sky: true });
 const RUN = SCENARIOS.filter((s) => !scenArg || scenArg.split(',').includes(s.id));
 // PERF_Q=2 measures the lightest picture (q2, canvas at 1x CSS) instead of q0
 const QUALITY = Number(process.env.PERF_Q || 0);
@@ -68,6 +72,8 @@ async function playOne(browser, scen, orient) {
   const ctx = await browser.newContext({ viewport: orient.viewport, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
   await ctx.addInitScript({ path: path.join(here, 'instrument.js') });
+  // PERF_SRCLOG=1: also name the image behind every draw and its largest drawn size (srclog.js; it changes no judged count)
+  if (process.env.PERF_SRCLOG) await ctx.addInitScript({ path: path.join(here, 'srclog.js') });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message.slice(0, 200)));
@@ -92,7 +98,7 @@ async function playOne(browser, scen, orient) {
   }
 
   // the harness's render(): pin Pokey, then time, count or just draw
-  const info = await page.evaluate(({ n }) => {
+  const info = await page.evaluate(({ n, sky }) => {
     const e = window.__perf.engine();
     if (!e) return { error: 'no engine' };
     const S = window.__perf;
@@ -122,6 +128,18 @@ async function playOne(browser, scen, orient) {
     // the governor never changes the picture during a measurement (the quality is set by the harness at every spot)
     if (e.gov) { e.gov.takeUp = () => false; e.gov.feed = () => false; }
     const st = e.currentStage;
+    if (sky) {
+      // the sky's lip, then the footings under its roof, top to bottom (one per 100 px band), as the player meets them on the way down
+      const z = (st.zones || []).find((q) => q.kind === 'dark' && q.sky);
+      if (!z) return { error: 'no dark with a sky on this stage' };
+      const k = z.sky, L = k.lip;
+      const lv = [];
+      for (const q of (e.platforms || []).filter((q) => !q.decorative && !q.soil && q.width >= 60 && q.x < k.x1 && q.x + q.width > k.x0 && q.y > L.y + 100 && q.y < k.bottom).sort((a, c) => a.y - c.y))
+        if (!lv.length || q.y - lv[lv.length - 1].y > 100) lv.push(q);
+      const spots = [{ x: Math.round((L.x0 + L.x1) / 2), y: L.y, lip: true }];
+      for (let i = 1; i < n && lv.length; i++) { const q = lv[Math.min(lv.length - 1, Math.round(((i - 1) * (lv.length - 1)) / Math.max(1, n - 2)))]; spots.push({ x: Math.round(q.x + q.width / 2), y: q.y }); }
+      return { stageName: st.config && st.config.name, objective: st.config && st.config.objectiveType, nPlatforms: (st.platforms || []).length, vertical: true, sky: { lip: L, x0: k.x0, x1: k.x1, top: k.top, bottom: k.bottom }, spots };
+    }
     const plats = (st.platforms || []).filter((p) => p.type === 'solid' && p.width >= 60 && !p.broken);
     const xs = plats.map((p) => p.x), ys = plats.map((p) => p.y);
     const spanX = Math.max(...xs) - Math.min(...xs), spanY = Math.max(...ys) - Math.min(...ys);
@@ -138,7 +156,7 @@ async function playOne(browser, scen, orient) {
       spawn: [st.spawnX, st.spawnY], exit: [st.exitTotemX, st.exitTotemY], spots,
       dotRun: !!e.dotRun, slideRun: !!e.slideRun, proto: !!e.proto,
     };
-  }, { n: SPOTS || scen.spots });
+  }, { n: SPOTS || scen.spots, sky: !!scen.sky });
   if (info.error) { await ctx.close(); return { scenario: scen.id, orient: orient.id, error: info.error, errors }; }
 
   const spotsOut = [];
@@ -150,10 +168,20 @@ async function playOne(browser, scen, orient) {
       if (e.quality !== q) { e.quality = q; e.resizeCanvas(); }
     }, { spot, si, q: QUALITY });
     for (let k = 0; k < 3; k++) { await page.clock.runFor(SETTLE_MS / 3); await sleep(200); }
+    // (the sky's lip: stand still until it wakes and the look is at its widest: the zoom at its floor upright, the look-up full sideways)
+    if (spot.lip) {
+      for (let k = 0; k < 40; k++) {
+        const at = await page.evaluate(() => { const e = window.__perf.engine(); let woke = false; for (const [z, st] of e.skyWoke) if (z.sky && st.at !== undefined) woke = true; return woke && (e.viewCssW > e.viewCssH ? e.skyLookPull >= 0.999 : e.skyZ <= 0.7001); });
+        if (at) break;
+        await page.clock.runFor(250); await sleep(100);
+      }
+    }
     const state = await page.evaluate((q) => {
       const e = window.__perf.engine();
       if (e.quality !== q) { e.quality = q; e.resizeCanvas(); }
-      return { quality: e.quality, canvas: `${e.canvas.width}x${e.canvas.height}`, cam: [Math.round(e.camera.x), Math.round(e.camera.y)], paused: !!e.isPaused, running: !!e.isRunning, px: Math.round(e.player.x), py: Math.round(e.player.y) };
+      let skyAwake = null;
+      for (const [z, st] of e.skyWoke || []) if (z.sky) skyAwake = st.at !== undefined;
+      return { skyAwake, skyZ: e.skyZ, skyLook: e.skyLookPull, quality: e.quality, canvas: `${e.canvas.width}x${e.canvas.height}`, cam: [Math.round(e.camera.x), Math.round(e.camera.y)], paused: !!e.isPaused, running: !!e.isRunning, px: Math.round(e.player.x), py: Math.round(e.player.y) };
     }, QUALITY);
     await page.evaluate(() => { window.__perf.mode = 'time'; });
     if (TIME_FRAMES) await page.clock.runFor(TIME_FRAMES * 33.4);
@@ -164,7 +192,7 @@ async function playOne(browser, scen, orient) {
   }
   const dump = await page.evaluate(() => {
     const d = window.__perf.dump();
-    return { ...d, times: window.__perf.times };
+    return { ...d, times: window.__perf.times, srclog: window.__srclog ? window.__srclog.dump() : undefined };
   });
   const shot = path.join(outDir, 'shots', `${name}-${scen.id}-${orient.id}.png`);
   fs.mkdirSync(path.dirname(shot), { recursive: true });
