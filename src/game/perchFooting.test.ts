@@ -49,6 +49,20 @@ test('every kit perch frame is drawn by its inventory footing: walk line on the 
     decode() { return Promise.resolve(); }
     constructor() { setTimeout(() => this.onload?.(), 0); }
   };
+  // (body rule c: the frame may reach the scene through its bake; every offscreen canvas records the sheet rects drawn into it)
+  const doc = G.document as Record<string, unknown>;
+  const wasCreate = doc.createElement;
+  const baked = new Map<object, number[][]>();
+  doc.createElement = () => {
+    const into: number[][] = [];
+    const c2 = new Proxy({} as Record<string, unknown>, {
+      get: (_t, k) => (k === 'drawImage' ? (_img: unknown, ...a: number[]) => void into.push(a) : k === 'createLinearGradient' ? () => ({ addColorStop: () => {} }) : () => {}),
+      set: () => true,
+    });
+    const cv = { width: 0, height: 0, style: {}, getContext: () => c2 };
+    baked.set(cv, into);
+    return cv;
+  };
   const misses: string[] = [];
   try {
     const { drawPerchArt, protoArtReady, setKitWorld } = await import('./protoArt.ts');
@@ -61,17 +75,20 @@ test('every kit perch frame is drawn by its inventory footing: walk line on the 
       assert.equal(foot.w, fr.w, `World ${w}: the inventory row ${foot.id} is the frame the painter cuts`);
       for (const b of BOXES) {
         const calls: number[][] = [];
+        const imgs: unknown[] = [];
         const clips: number[][] = [];
         const ctx = new Proxy({} as Record<string, unknown>, {
-          get: (_t, k) => (k === 'drawImage' ? (_img: unknown, ...a: number[]) => void calls.push(a) : k === 'rect' ? (...a: number[]) => void clips.push(a) : () => {}),
+          get: (_t, k) => (k === 'drawImage' ? (img: unknown, ...a: number[]) => void (calls.push(a), imgs.push(img)) : k === 'rect' ? (...a: number[]) => void clips.push(a) : () => {}),
           set: () => true,
         });
         // (the box's left end is passed too: a painter that reads only the climb's x cannot cover the box; and the piece, for its bough)
         const piece = { id: 1, x: b.x, y: b.y, width: b.w, height: 20, style: 'branch' };
         (drawPerchArt as (...a: unknown[]) => boolean)(ctx, b.trunk, b.y, b.x + b.w, b.x, piece);
-        const at = calls.findIndex((a) => a.length === 8 && a[0] === fr.x && a[1] === fr.y && a[2] === fr.w && a[3] === fr.h);
+        const isFrame = (a: number[]) => a.length === 8 && a[0] === fr.x && a[1] === fr.y && a[2] === fr.w && a[3] === fr.h;
+        // (the frame straight from the sheet, or its bake: a canvas the frame was drawn into whole, at its painted size, drawn into the scene)
+        const at = calls.findIndex((a, i) => isFrame(a) || (a.length === 4 && !!baked.get(imgs[i] as object)?.some((b2) => isFrame(b2) && b2[4] === 0 && b2[5] === 0 && b2[6] === fr.w && b2[7] === fr.h)));
         if (at < 0) { misses.push(`W${w} box ${b.x}-${b.x + b.w}: no perch frame drawn`); continue; }
-        const [, , , , dx, dy, dw, dh] = calls[at];
+        const [dx, dy, dw, dh] = calls[at].slice(-4);
         const walk = dy + (foot.wy * dh) / fr.h;
         const l = dx + (foot.x0 * dw) / fr.w, r = dx + (foot.x1 * dw) / fr.w;
         if (Math.abs(walk - b.y) > 2) misses.push(`W${w} box ${b.x}-${b.x + b.w} at y ${b.y}: walk line drawn at ${walk.toFixed(1)} (${(walk - b.y).toFixed(1)})`);
@@ -81,7 +98,7 @@ test('every kit perch frame is drawn by its inventory footing: walk line on the 
         const clip = clips.length ? clips[clips.length - 1] : [-Infinity, 0, Infinity, 0];
         const spans: Array<[number, number]> = [[l, r]];
         for (const a of calls.slice(0, at)) if (a.length === 8) spans.push([Math.max(a[4], clip[0]), Math.min(a[4] + a[6], clip[0] + clip[2])]);
-        for (const a of calls.slice(at + 1)) if (a.length === 8) misses.push(`W${w} box ${b.x}-${b.x + b.w}: a picture drawn over the perch frame (the bough must run in behind it)`);
+        for (const a of calls.slice(at + 1)) if (a.length === 8 || a.length === 4) misses.push(`W${w} box ${b.x}-${b.x + b.w}: a picture drawn over the perch frame (the bough must run in behind it)`);
         spans.sort((p, q) => p[0] - q[0]);
         let reach = b.x;
         for (const [s0, s1] of spans) if (s0 <= reach + 0.5) reach = Math.max(reach, s1);
@@ -90,6 +107,7 @@ test('every kit perch frame is drawn by its inventory footing: walk line on the 
     }
   } finally {
     G.Image = wasImage;
+    doc.createElement = wasCreate;
   }
   assert.deepEqual(misses, [], `${misses.length} perch draws off their footing:\n${misses.join('\n')}`);
 });

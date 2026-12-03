@@ -630,6 +630,7 @@ const footBakes = new Map<string, HTMLCanvasElement>();
 export function setClimbFeet(f: readonly DressFoot[]) {
   climbFeet = f;
   footBakes.clear();
+  perchBakes.clear();
 }
 /** frame `n` stacked up a column from `foot` to `top`, `w` wide with its shape kept, centred on cx; the top piece cut by its source box,
  *  so nothing is clipped (DRESS-27: a porch post; a clip each was 28 clips a frame at 2-7's porches, PERFORMANCE-RULES limit 19). False
@@ -981,14 +982,26 @@ export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state:
 
 /** how far the frame's walk span runs past each end of the box, so its painted rim tucks under nothing (world units) */
 const PERCH_TUCK = 4;
+/** body rule (c): the share of the frame's body under its walk line that stays solid before it fades out into the air */
+const PERCH_FADE_FROM = 0.4;
+/** body rule (c): how far under the walk line the climb trunk starts to pass in front of the body, and over how much it comes in soft
+ *  (world units): the stump's top, where he stands, stays over the trunk's top */
+const PERCH_TRUNK_IN = 6, PERCH_TRUNK_SOFT = 14;
+/** each perch body, baked once (the frame at its painted size, the climb trunk cut out of it, its lower part faded): kept by world, scale,
+ *  the trunk's place in it and where it ends; cleared as each stage starts (setClimbFeet), baked again if the phone takes it back */
+const perchBakes = new Map<string, HTMLCanvasElement>();
 /**
  * The perch at the top of a climb trunk (R-165.687): its frame placed by its own footing in the inventory, its walk line on the piece's
  * top (perchY), its walk span over the climb (trunkX) inside the box (perchLeft to perchRight). It covers the box (PERCH_TUCK past each
  * end) where it can, but is never drawn past its painted size (k <= 1: no blur) nor past its row's scale against Pokey (R-165.107):
  * the rest of the box is drawn as the bough it is (`bough`, drawBranchArt: the piece's own style), its top on the same floor, running
  * in behind the stump's body (cut at the stump's middle on a side the stump closes), so he never stands on air.
+ * Body rule (c) (the lead, 12-03): the body runs down whole at its scale, BEHIND the climb trunk it stands on (the trunk, drawn before
+ * it, shows through where the trunk's own picture is cut out of the body, from just under the walk line down); where it would end in
+ * open air (the climb's foot, `footY`, under its bottom) it fades out over its lower part, never cut flat in the air; where the floor
+ * meets it first it fades out at the floor. One baked picture a perch (cachedBake), one drawImage a frame.
  */
-export function drawPerchArt(ctx: CanvasRenderingContext2D, trunkX: number, perchY: number, perchRight: number, perchLeft: number, bough?: Platform): boolean {
+export function drawPerchArt(ctx: CanvasRenderingContext2D, trunkX: number, perchY: number, perchRight: number, perchLeft: number, bough?: Platform, footY?: number): boolean {
   if (!protoArtReady()) return false;
   const own = kitWorld !== 1 && !!KIT_FRAMES[kitWorld]?.perch && ready.has(kitWorld);
   // (the frame's footing as the inventory has it; a frame the catalog gives none is not drawn, never placed by a guess)
@@ -1004,8 +1017,54 @@ export function drawPerchArt(ctx: CanvasRenderingContext2D, trunkX: number, perc
     const mid = L + s / 2;
     drawBranchArt(ctx, { ...bough, drawX0: L <= lo + 0.5 ? mid : bough.drawX0, drawX1: L + s >= hi - 0.5 ? mid : bough.drawX1 }, 'whole', 0);
   }
-  ctx.drawImage(img, f.x, f.y, f.w, f.h, L - foot.x0 * k, perchY - foot.y * k, f.w * k, f.h * k);
+  const dx = L - foot.x0 * k, dy = perchY - foot.y * k;
+  const baked = typeof document === 'undefined' ? null : perchBody(img, f, k, foot.y, (trunkX - dx) / k, footY === undefined ? f.h : (footY - dy) / k);
+  if (baked) ctx.drawImage(baked, dx, dy, f.w * k, f.h * k);
+  // (no 2D context to bake in: the frame whole, as before rule c)
+  else ctx.drawImage(img, f.x, f.y, f.w, f.h, dx, dy, f.w * k, f.h * k);
   return true;
+}
+
+/** the perch body baked at the frame's painted size (rule c): the frame, the climb trunk (`tx`, frame px) cut out of it from just under its
+ *  walk line (`wy`) down, and faded out to nothing by `end` (frame px: its bottom in open air, or the floor where the floor meets it) */
+function perchBody(img: HTMLImageElement, f: ProtoFrame, k: number, wy: number, tx: number, end: number): HTMLCanvasElement | null {
+  const stop = Math.max(wy + 4, Math.min(f.h, end));
+  const key = `${kitWorld}:${f.x}:${f.y}:${k.toFixed(3)}:${Math.round(tx)}:${Math.round(stop)}`;
+  return cachedBake(perchBakes, key, () => {
+    const cv = document.createElement('canvas');
+    cv.width = f.w;
+    cv.height = f.h;
+    const c2 = cv.getContext('2d');
+    if (!c2) return null;
+    c2.drawImage(img, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h);
+    // the climb trunk in front of the body: its own picture (the width the climb draws it, 84) cut out, coming in soft from under the rim
+    c2.globalCompositeOperation = 'destination-out';
+    const t = frameOf('trunk');
+    const tw = 84 / k, th = (tw * t.f.h) / t.f.w;
+    const top = wy + PERCH_TRUNK_IN / k, soft = PERCH_TRUNK_SOFT / k;
+    const steps = 4;
+    for (let i = 0; i < steps; i++) {
+      c2.save();
+      c2.beginPath();
+      c2.rect(0, top + (soft * i) / steps, f.w, i < steps - 1 ? soft / steps : f.h);
+      c2.clip();
+      c2.globalAlpha = (i + 1) / steps;
+      for (let y = top; y < f.h; y += th - 6 / k) c2.drawImage(t.img, t.f.x, t.f.y, t.f.w, t.f.h, tx - tw / 2, y, tw, th);
+      c2.restore();
+    }
+    // its lower part faded out to nothing by `stop` (solid to PERCH_FADE_FROM of the body under the walk line)
+    c2.globalCompositeOperation = 'destination-in';
+    const g = c2.createLinearGradient(0, 0, 0, f.h);
+    const from = wy + PERCH_FADE_FROM * (stop - wy);
+    g.addColorStop(0, 'rgba(0,0,0,1)');
+    g.addColorStop(Math.min(1, from / f.h), 'rgba(0,0,0,1)');
+    g.addColorStop(Math.min(1, (from + 0.55 * (stop - from)) / f.h), 'rgba(0,0,0,0.35)');
+    g.addColorStop(Math.min(1, stop / f.h), 'rgba(0,0,0,0)');
+    if (stop < f.h) g.addColorStop(1, 'rgba(0,0,0,0)');
+    c2.fillStyle = g;
+    c2.fillRect(0, 0, f.w, f.h);
+    return cv;
+  });
 }
 
 /**
@@ -2319,7 +2378,7 @@ export function drawProtoScene(
     const trunk = tops.find((v) => v.x >= p.x && v.x <= p.x + p.width && Math.abs(v.topY + 2 - p.y) < 4);
     // (a creaky limb at a trunk's top keeps its own notched look: drawn as a perch it read as a sound branch, gen2/creak.ts)
     if (trunk && p.width <= 220 && p.type !== 'fragile') {
-      drawPerchArt(ctx, trunk.x, p.y, p.x + p.width, p.x, p);
+      drawPerchArt(ctx, trunk.x, p.y, p.x + p.width, p.x, p, trunk.bottomY ?? trunk.topY + 300);
       continue;
     }
     // (World 7's crumbling tiles: Matt's painted crumble frames, crumbleArt.ts; their falling pieces are zoneArt's drawCrumbleTiles)
