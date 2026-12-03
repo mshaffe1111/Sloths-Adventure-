@@ -1,0 +1,11 @@
+land {"setting":"easy","near":["solid 533-791 @2661","solid 891-1134 @2661","solid 1134-1280 @2661"]}
+shot /tmp/claude-0/-home-user-Sloths-Adventure-/7584bc08-0fe3-52d5-be38-6fb9dc9b9855/scratchpad/stills/after-easy2-land-x1000.png
+boxes {"zoom":0.7221443007767794,"cam":[155,2356],"n":6}
+shot /tmp/claude-0/-home-user-Sloths-Adventure-/7584bc08-0fe3-52d5-be38-6fb9dc9b9855/scratchpad/stills/after-easy2-land-x1190.png
+boxes {"zoom":0.7222222222222222,"cam":[155,2357],"n":6}
+port {"setting":"easy","near":["solid 533-791 @2661","solid 891-1134 @2661","solid 1134-1280 @2661"]}
+shot /tmp/claude-0/-home-user-Sloths-Adventure-/7584bc08-0fe3-52d5-be38-6fb9dc9b9855/scratchpad/stills/after-easy2-port-x1000.png
+boxes {"zoom":0.8837816030123723,"cam":[872,2286],"n":3}
+shot /tmp/claude-0/-home-user-Sloths-Adventure-/7584bc08-0fe3-52d5-be38-6fb9dc9b9855/scratchpad/stills/after-easy2-port-x1190.png
+boxes {"zoom":0.8863636363636364,"cam":[884,2292],"n":3}
+EXIT 0

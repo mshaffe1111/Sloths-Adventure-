@@ -58,3 +58,4 @@ for (const o of [{ id: 'land', viewport: { width: 844, height: 390 } }, { id: 'p
   await ctx.close();
 }
 } finally { await browser.close(); vite.kill(); }
+process.exit(0);

@@ -1,6 +1,6 @@
 # ENG-EASY31-b: R-165.668 (+ .665) show-first stills, then the counts (box 1)
 
-## EXACT NEXT STEP (stamped Thu Dec 3 14:54 EST 2026 by `TZ=America/New_York date`; branch t-eng-easy31-b)
+## EXACT NEXT STEP (stamped Thu Dec 3 14:53 EST 2026 by `TZ=America/New_York date`; branch t-eng-easy31-b)
 1. **WAIT for the lead's go on the stills below** (step 1 of the brief). Nothing more is built until it answers.
 2. Step 2: when ENG-EASY31-a's runs land on origin/t-eng-easy31 (its REPORT step 2: lock-base/lock-fix, r1e by-cause base/fix,
    readers-base/readers-fix, widen665-base.txt), `git merge origin/t-eng-easy31` (never force), read each and report each counts line:
@@ -8,9 +8,9 @@
    stage judged: seedlist <id> --check + castBots on its moved rolls, base vs fix, D170); tower.ts's 19 readers each alone base vs fix;
    R-165.665's widening counts (0 and 0 over 200 => back to the lead as NOT REPRODUCED in easyMode, with the line).
 3. Then one line to the lead (its 12-03 message): would rule 4d reach ENG-WALL31-a's 3-1 layout 26 (seed 73, Easy) end 'a blind
-   running walk-off off the piece at x 881-1123, y 2717' (within TOWER.catchW 180 px of the side it faces, going down)? By reading the
-   geometry: the right side here is x 1280 (seed 2's run-on ends there on both settings), so 1123 is 157 px from it, inside 180; the
-   lead's ruling decides; do NOT merge t-eng-wall31.
+   running walk-off off the piece at x 881-1123, y 2717' (within TOWER.catchW 180 px of the side it faces, going down)? Read seed 73's
+   own side x on the base (NOT yet read: seed 2's right side is x 1280; if seed 73's is too, 1123 is 157 px from it, inside 180, but
+   that is unchecked); do NOT merge t-eng-wall31.
 4. D168 text-readers (expected 224, LAND-1202-a p03) run before the FIRST push of any edit to src/game/gen2/*.ts or engine.ts (CI #126,
    the lead's correction). This box edited no source: its pushes carry stills, logs and scratch tools only.
 
@@ -48,7 +48,14 @@ pin rule) and shoots sideways 844x390 and upright 390x844, dsf 1, fresh context 
 - after-easy2-land-x1000: the bank and the stump read as one floor at his feet height; no floating piece, no seam visible at the join.
 - Named plainly: 3-1 is the dark stage ('still dark'): outside Pokey's light the bank is hard to see on both settings, BEFORE and AFTER
   alike; that is the stage's look, not this change. Whether the 146 px box matches the painted stump's top edge to edge is what the
-  -boxes stills prove; until they are pushed, it is NOT claimed.
+  -boxes stills prove (below).
+- **The boxes (stills/*-boxes.png; logs/shoot-after2.txt, shoot-before2.txt: zoom 0.72 sideways, 0.88 upright):** horizontally the
+  run-on's box lies on the painted stump's top edge to edge, both ways: AFTER sideways x1190, 1134-1280 boxed at screen 708-811 against
+  the stump top at about 712-812; AFTER upright x1190, boxed 222-350 against about 232-350; BEFORE (Normal) sideways x1215, 1182-1280
+  boxed 741-811 against about 745-825. Its right end is the right side (screen 811 sideways, the wall's dark beyond). So the wood he
+  stands on is the wood drawn: no standing on air past the stump, no stump past the box. NAMED: the overlay sits a constant ~70-75 px
+  LOW on every box, Pokey's own box included (my overlay reads camera.y before the render's snap/lead, not the game's), so the boxes
+  prove the x spans only; the heights are proven by the page's own piece list (all three at y 2661, the bank's top = the run-on's).
 
 ## Learned
 - Two vite dev servers sharing one node_modules (a symlink) clash on the dep-optimize cache: the second page never got window.__play.
