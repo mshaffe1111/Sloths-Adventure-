@@ -38,7 +38,9 @@ RUNNING MEMBERS (they message '@parent' = the OUTGOING session; the new lead sen
     1/1; tsc 0. Named MILD: a faint tone step on W5 at the branch junction. Now running proofs on 82fd17510 (readers, full suite, lock vs
     d's base, seedlist 1-4, drawcheck, paintcheck), then the merge on t-kit-w3a-perch. Judge its stills (stills/trio-*, zoom-*, pair-*).
   PERCH-c ARCHIVED 5:29 PM ET (idle, unpushed false). Its open item for d/e: full suite, readers and the lock compare on 92a5fce4f.
-  Tail to archive after a fresh get_session shows idle / no run / unpushed false: PERCH-d session_01FhBbYNwH6awG54k9R6RDX8.
+  Tail to archive after a fresh get_session shows idle / no run / unpushed false: PERCH-d session_01FhBbYNwH6awG54k9R6RDX8. It STOPPED
+    5:34 PM ET, all pushed (t-eng-perch-d a7bf95de8, code 5bf012428); its readers (16/34), full suite and lock on 5bf012428 are UNRUN and
+    are PERCH-e's to re-run on its final head. Its turn was still ending at 5:35 PM ET, so not yet archived.
 HELD (do not land): WALL band trim d581d2576 (breaks listed 3-1 seeds 4 and 7 on fresh Normal); the INTRO rise work (t-kit-w3a-rise,
   cca4cf441: 9 false Easy refusals). Not started: K2 (World 3 READY table from t-design-33-35 / t-design-36-39; no w3.ts edit until
   t-build-32 lands), E1 (thorn vine, reference/packets/2026-11-25/ENG-VINE.md).
