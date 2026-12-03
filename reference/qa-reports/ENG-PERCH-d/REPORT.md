@@ -12,8 +12,8 @@ BUILT (each RED/GREEN line below in "Step 4 so far"): data 81b743465 (meets on t
    logs/unit-full-5bf012428.txt); the base lock (logs/lock-run-1451a3bfa.txt, --out logs/lock-1451a3bfa.txt); the AFTER stills
    (tools/after-d.sh: W1 W3 W4 W9 W10 up and side on 5bf012428's fresh dev build, dumps logs/dump-after-*.txt). The AFTER stills ARE read (below); the readers had 8 of 34 rows when stamped (UNRUN); the full suite starts after them.
 2. Judge the AFTER stills at phone size, up and side, against the lead's two watch items: W9 at k 1, the green shoot on the stump's top
-   about a head high beside his feet (a spike or hazard? say so with the still); W4's pillar top about a Pokey over his floor vs
-   ENG-PERCH-a's before-4-2 still. Then W5 (W1's frame: find a 5-x perch piece with tools/perchshot-d.mjs's args from a stage scan) and
+   about a head high beside his feet (judged below: a sprout, not a spike, by my eye; the lead's call); W4's pillar top: DONE, on the
+   base too (below). Then W5 (W1's frame: find a 5-x perch piece with tools/perchshot-d.mjs's args from a stage scan) and
    W8 (its own frame, now front) up and side; W2, W6, W7 unchanged (behind as before).
 3. The lock on the final head vs logs/lock-1451a3bfa.txt (0 moves expected: draw and data only, no layout), seedlist --check 1-4,
    paintcheck (18 min, background), drawcheck (6 min), BEFORE/AFTER 1-4 and one World 5 stage to the lead, 3-1 on a scratch merge into
@@ -110,7 +110,9 @@ AFTER the pick (after-sheet-up, after-sheet-side):
   reads as a sprout or a shard of glass, not a spike, and nothing near it hurts him. NOT a hazard look by my eye; the lead's to judge
   (after-w9-up.jpg, after-w9-side.jpg).
 - W4 4-2 behind, cap: as the mock. The pillar's square top stands over his floor to his left (about half a Pokey on the upright crop);
-  NOT yet compared with ENG-PERCH-a's before-4-2 (step 2).
+  COMPARED (stills/pair-4-2-before-a-vs-after-d-up.png: ENG-PERCH-a's before-4-2-L1-normal-p8-up.png beside after-w4-up.jpg, same
+  size): the pillar's square top stands over his floor by the same height in BOTH, so it is ON THE BASE, not from rule c or the pick
+  (the lead files it). What changed: the gnarled body drew solid over the pillar before and runs behind it now.
 - W10 10-1 behind, cap: as the mock. Sideways he is caught in his landing puff (dust round his feet), grounded; a moment, not a defect.
 THE MOCK (before the pick):
 - W1 1-4 (sheet-w1-up, sheet-w1-side): cap 'behind': the pale climb column with its vine runs across the stump's face to under the rim:
