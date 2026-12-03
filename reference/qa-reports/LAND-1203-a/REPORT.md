@@ -7,7 +7,7 @@ files under reference/qa-reports/LAND-1203-a/.
 
 (stamped 4:20 PM ET Thu 12-03, the gate run finished)
 
-LAND. Every step of the full gate run is green on d9042f542 (56 logs, each ending 'EXIT 0' but y1, which the lead's ruling threw out: my own git
+LANDED (see 'Landed' at the foot). Nothing left in this box but the scratch worktree's removal. Every step of the full gate run is green on d9042f542 (56 logs, each ending 'EXIT 0' but y1, which the lead's ruling threw out: my own git
 push ran beside it; the two clean batch runs y3 and y5 pass the 150 ms bound, 120 and 136 ms). The R-165.678 stills pass my look and the lead's.
 Steps: `git fetch origin t-eng-w3`; if it is still 1451a3bfa9cc, `git push origin t-batch-1203:t-eng-w3` (a fast-forward, never force);
 `git ls-remote` both; message '@parent' the landed hash with every count line; add the landed hash at the foot of this REPORT; remove the
@@ -128,3 +128,10 @@ CI tool line by its text so tierBots is not run twice), law 22 (the y1 red is re
 - gates.md, under buildcheck ALONE: a timing run is alone only if the member runs nothing beside it either (no git, no file copies): the
   run's script writes a marker file while it runs and waits for the 1-minute load under 0.5 as well as an empty pgrep (ypair.sh). Proof:
   y1 here, p95 161 ms with my push beside it; y2 a minute later, 124 ms.
+
+## Landed
+
+4:21 PM ET Thu 12-03: t-eng-w3 = d3f5c21372e318c8a789153e967b88abee50d161, a fast-forward from 1451a3bfa (origin/t-eng-w3 re-fetched as
+1451a3bfa9cc just before; `git push origin t-batch-1203:t-eng-w3`, no force; `git ls-remote` shows t-eng-w3 and t-batch-1203 both at
+d3f5c2137). timecheck re-run on that head before the push: PASS (962 commits, 66 files, 170 stamps). The lead has the landing message with
+every count line. This commit (the landed hash, on t-batch-1203 only) is the last of this box; the scratch base worktree is removed after.
