@@ -20,6 +20,15 @@ RUNNING MEMBERS (they message '@parent' = the OUTGOING session; the new lead sen
     51d5e00d0, rebuild 3-1's seed list (EASY moves 123 Normal rolls), version + whatsNew (it sends draft lines and WAITS for the lead's
     word), full gate; candidate green by 9:30 PM ET. Brief: reference/handoffs/briefs-1203/rel0106.txt.
     The PR is opened by the lead via `gh api` REST, not a draft, only on Matt's word "push" (he said he expects 3-1 out tonight: ask him).
+    5:31 PM ET report, TWO DECISIONS WAITING ON THE NEW LEAD (told to hold both, keep running the rest):
+    (1) What's New draft, title 'Into the Grotto', 5 lines checked against code by REL-0106: "New world: the Mossy Grotto. It opens with
+        a new stage, Into the Grotto." / "This time I go down, down, down into the dark." / "When I stand still, the glowworms wake up and
+        light the way down." / "Dot shows me how to climb down a tree: slide down at its top." / "On Easy, a ledge close to the wall now
+        runs right up to it, so I never drop blind." Outgoing lead's read: accurate and in Pokey's voice; approve or trim.
+    (2) Candidate 2735205b4 (tsc 0): finishProbe.test.ts 6/7 still red, now because seed 3's Normal roll FINISHES after the EASY fix (one
+        of its named Normal movers). REL-0106 proposes re-planting test 2 on another no-way seed at the same assertion. Rule it against
+        D151 (never re-pin a test by a roll number): the outgoing lead's view is that a plant found by property (a roll with no way out,
+        searched, not hard-coded) is allowed; a fixed seed number is not.
   READY-32 session_01FhBbYMrCyMbdduA8uvceYK (high): REDIRECTED by message to the REAL 3-2 row (t-kit-w3b-row32 33ccd1045, as t-build-32),
     not the placeholder draft; checkpoint ~6:45 PM ET (re-apply, tsc, tests), finish ~8 PM ET. The lead re-dates 3-2 at 10 PM and tells Matt.
   PERCH-e session_01FhBbYM6QhtHnXRguchd4nj (stump fix): take cba0e0656 (removes the ghost vine); fix W5's hard flat bottom edge (soft
