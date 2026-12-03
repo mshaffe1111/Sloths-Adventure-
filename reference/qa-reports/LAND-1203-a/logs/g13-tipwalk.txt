@@ -1,0 +1,3 @@
+# cmd: npx tsx tools/engine/tipwalk.ts --layouts 4
+# tree: 48b7f852f5c5 (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
+# start: 2:56:59 PM ET Thu 12-03
