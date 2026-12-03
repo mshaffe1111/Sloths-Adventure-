@@ -7,26 +7,32 @@ read BAND.step). Scratch trees (never pushed): **mine** edbc0df62 = kit 70878980
 
 ## EXACT NEXT STEP
 
-(stamped Thu Dec  3 16:13:23 EST 2026 by `TZ=America/New_York date`)
+(stamped Thu Dec  3 16:16:53 EST 2026 by `TZ=America/New_York date`)
 
-Steps a and b are DONE and pushed (code d581d2576). c is done, and d is done within ruling 4. e is done except the finish probe by cause, which the 3-1 seed list
-check never reaches on either side (1 below). The lock: 102/102 stages unchanged, EXIT 0. **Nothing has landed. Two things go to the lead first:**
- 1. **The 3-1 seed list is hit by the refusals (the lead's call, ruling 4).** `seedlist.ts 3-1 --check` on fix (the finish probe's way in)
-    stops on its FIRST listed roll with an uncaught TowerRefusal: L1 Normal's band refusal (logs/seedlist-3-1-check-fix.txt, EXIT 1). The
-    9 refused rolls are listed rolls today, so the 3-1 list must be re-proven (seedlist.ts write) on the fix before 3-1 can ship, and the
-    check itself throws instead of naming the refused roll by cause. **The base side fails too**: on mine (kit + b's mend, before this
-    fix) the same check stops on an Easy "blind running walk-off ... 498 px to its landing" refusal (logs/seedlist-3-1-check-mine.txt,
-    EXIT 1): the 3-1 list is broken on the kit merge already, by another kind of refusal. I did NOT rewrite the list (not this lane's
-    file; ruling 4). The finish probe by cause is NOT measured on either side.
- 2. The stills of the two largest trims (L64 Normal, L64 Easy, 59 px each) are pushed and sent; the lead's answer on the polish gate.
-On the lead's go:
- a. The lock is done (102/102 unchanged on this line). After the 12-04 merge (the kit in), the batch's lock names 3-1 as moved, by this
-    fix (the geodiff: 53 of 200 rolls on 3-1; 1-4 and 2-6 0 of 200).
- b. The 3-1 seed list re-proven on the fix by the lead's ruled route (who rewrites it, and whether the check should name a refused listed
-    roll instead of throwing), then the finish probe by cause before and after.
- c. Judge the "another piece" landings (18 Normal ends, 5 Easy) one by one: a piece above the judged floor is his route, not a hazard,
-    but say so by its dump, not by this summary.
- d. The merge list (f) stands for the 12-04 6 PM batch; after the merge, re-count 3-1 refusals with ENG-INTRO31-d's keepOut boxes in.
+This box is closed: nothing running, nothing landed. Code d581d2576 plus the 0-edge toy 5dc57cc0d. **The lead ACCEPTED** (12-03, by
+message): the lock 102/102 unchanged; geodiff 3-1 53/200 with 9 refusals = d's 9, one kind; 1-4 and 2-6 0/200; moved ends 51 / rolls 44 /
+largest 59 / shortest left 121; L55 Easy unmoved (c's pair stands); the 0-edge toy; D168 224; the 16 readers 160/160; the L64 Normal AFTER
+pair (opened by the lead: whole slab cap, the gap a way down, flag and heart on their block on the route, feet 9904 = bough top, grounded).
+The next WALL box starts from the lead's rulings, in this order:
+ 1. **seedlist --check names every refused listed roll (R-165.690), FIRST (the 12-04 rebuild needs it).** Test first in
+    tools/engine/seedlist.test.ts: a list whose roll throws TowerRefusal is NAMED by cause and the rest are still checked and counted;
+    RED on the base (today it throws at the first: logs/seedlist-3-1-check-{mine,fix}.txt), GREEN on the fix. The check goes on to the
+    end, prints a count line (`refused N of M listed: <cause> x k ...`) and still EXITS 1 when any is refused (never passes on a
+    refusal: law 22).
+ 2. **The 3-1 list is NOT this lane's** (the lead's ruling 1): it is re-proven once, in the 12-04 rebuild, after INTRO, EASY, WALL and
+    PERCH land together on the kit. No engine lane edits it. Both failing checks are recorded and expected (the generator lanes move
+    listed rolls): logs/seedlist-3-1-check-mine.txt (an Easy blind-walk-off refusal, before this fix), logs/seedlist-3-1-check-fix.txt
+    (L1 Normal's band refusal).
+ 3. **The finish probe by cause, measured WITHOUT the list:** seeds 1-200, both settings, on the kit merge, mine vs fix (as ENG-EASY31-c
+    measured R-165.665). Any refusal cause other than the band's 9 goes to the lead before landing.
+ 4. **Flights:** judge the 18 Normal / 5 Easy "another piece" landings one by one (logs/flymany-3-1-{normal,easy}-fix.txt): which piece,
+    on the route or not, any pickup, flag or heart skipped, any longer way back. The 2 Easy "not landed": the probe's piece search must
+    read the setting's stand-off from the engine (HANG.off on Easy / with the help, not a typed 12 px): fix probe/flymany.mts and
+    flyend's search with its own case (the L64 Easy trace, logs/fly-L64-easy-trace-fix.txt: grounded at frame 17, 14.8 px past the
+    block's end), then re-fly all three settings.
+ 5. **L64 Easy upright still, retaken** with the camera settled (let it catch up after the placed start, never pinned) so the slab's end
+    and the gap are in frame; the dump beside it (feet, grounded, bough top, end x).
+ Then the merge list (f) stands for the 12-04 6 PM batch; after the merge, re-count 3-1 refusals with ENG-INTRO31-d's keepOut boxes in.
 
 ## (a) THE CHANGE (the lead's ruling 1, exactly as d's REPORT wrote it, with d's correction)
 
