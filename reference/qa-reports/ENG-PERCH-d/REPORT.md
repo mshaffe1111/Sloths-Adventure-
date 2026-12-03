@@ -16,6 +16,12 @@ climb piece's pale sawn top under the stump at the same place): the climb's own 
    opaque. Do NOT change the fade. Find where the climb's vine is drawn (the tree_climb loop's vine, before the perch) and whether it is
    drawn in the same pass; plant a test by behaviour first (a 'front' perch: no vine pixel drawn at partial alpha under the body, i.e.
    the vine either fully over or cut by the body's alpha >= 0.5), RED on 5bf012428. A front row's rule, never a per-world branch.
+   WHERE (read at the line, not built): in W1 the vine is PAINTED ON the trunk frame itself (the climb loop, protoArt.ts ~2296-2330,
+   blits 'trunk' pieces; drawPerchArt is called after it at :2391), so what ghosts through the fade is the trunk picture's vine. For (a)
+   the cut-out already exists: trunkVine() (protoArt.ts:1635) keeps the trunk frame's olive strands and takes its stone out (made for
+   the falls pillar); drawn over a front perch's body at the climb's own pieces (the same phase as the cut, `foot + 10 - th`, step
+   `th - 6`), clipped to the body, it is the vine wrapping on over the stump. For (b) the trunk pieces would have to stop where the
+   body passes 0.5 alpha (the whole trunk, not only its vine, since they are one picture).
 BUILT (each RED/GREEN line below in "Step 4 so far"): data 81b743465 (meets on the perch rows; W9 pokey_scale 4.27; the pick as basis;
 --emit), the planted test ff2587f48 (RED), the code cb181a294 + 5bf012428 (GREEN). NOT done, in order:
 1. READ the runs I started (D59: UNRUN until their EXIT line): readers each alone then the full unit suite, alone, on 5bf012428
