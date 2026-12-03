@@ -1,6 +1,6 @@
 # ENG-PERCH-b: R-165.687, every kit's perch frame drawn by its inventory footing (the build, steps 2-3 and the lead's ruling A)
 
-## EXACT NEXT STEP (stamped Thu Dec  3 15:54:48 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch-b, head 795933d73 + this report commit)
+## EXACT NEXT STEP (stamped Thu Dec  3 16:00:33 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch-b, code head 795933d73; reports after it)
 Built and pushed: steps 2 and 3 and the lead's ruling (A). NOT built: body rule (c). NOT done: the show-first mock with (c), the rest of
 step 5. In order:
 1. THE LEAD RULED (its last message to me, after my answer that the scale is circular): every perch row gets a TARGET scale (how tall
@@ -24,8 +24,7 @@ step 5. In order:
    tools/perchshot-b.mjs (reads the real drawImage call; args in logs/dump-ruleA-795933d73.txt's command lines below), message '@parent',
    build on its word.
 4. Step 5: readers each alone (logs/readers-base-1451a3bfa.txt vs logs/readers-fix-795933d73.txt; list logs/readers-list.txt), the lock
-   (logs/lock-1451a3bfa.txt base; logs/lock-416633c75.txt; protoArt/inventory.ts changes after 416633c75 are draw-only, but run it on the
-   final head), paintcheck, drawcheck, AFTER stills W1 W3 W4 W5 W9 W10 up and side, W2 and W6-W8 unchanged, World 3 3-1 on a scratch
+   (PASS on 416633c75 vs 1451a3bfa, 0 builds differ: logs/lock-compare-1451a3bfa-vs-416633c75.txt; re-run on the final head), paintcheck, drawcheck, AFTER stills W1 W3 W4 W5 W9 W10 up and side, W2 and W6-W8 unchanged, World 3 3-1 on a scratch
    merge into origin/t-kit-w3a (70878980482653343f74693965cf45ad4d558ce9), never pushed. Shipped 1-4 and World 5: BEFORE/AFTER pairs to
    the lead before anything lands; seedlist --check and castBots on 1-4's moved rolls are NOT needed for geometry (draw-only: the lock
    proves it) but the brief asks for them for a shipped stage that moves on screen: ask the lead.
@@ -95,15 +94,19 @@ stumps.test.ts fails 1 of 3 on the BASE too (a log on a stump, conditions 1): no
 | src/game/art/invDress.test.ts | tests 6 pass 6 fail 0 (exit 0) | tests 6 pass 6 fail 0 (exit 0) | PASS (same as base) |
 | src/game/gen2/worlds/w2.test.ts | tests 10 pass 10 fail 0 (exit 0) | tests 10 pass 10 fail 0 (exit 0) | PASS (same as base) |
 | src/game/gen2/worlds/w2Arc29.test.ts | tests 14 pass 14 fail 0 (exit 0) | tests 14 pass 14 fail 0 (exit 0) | PASS (same as base) |
-| src/game/gen2/worlds/w3.test.ts | UNRUN at the line | UNRUN at the line (run still going) | UNRUN |
-| src/game/gen2/worlds/w1Arc18.test.ts | UNRUN at the line | UNRUN at the line (run still going) | UNRUN |
-| src/game/gen2/brickSlots.test.ts | UNRUN at the line | UNRUN at the line (run still going) | UNRUN |
-| src/game/dressArt.test.ts | UNRUN at the line | UNRUN at the line (run still going) | UNRUN |
+| src/game/gen2/worlds/w3.test.ts | tests 10 pass 10 fail 0 (exit 0) | UNRUN at the line (run still going) | UNRUN |
+| src/game/gen2/worlds/w1Arc18.test.ts | tests 14 pass 14 fail 0 (exit 0) | UNRUN at the line (run still going) | UNRUN |
+| src/game/gen2/brickSlots.test.ts | tests 5 pass 5 fail 0 (exit 0) | UNRUN at the line (run still going) | UNRUN |
+| src/game/dressArt.test.ts | tests 2 pass 2 fail 0 (exit 0) | UNRUN at the line (run still going) | UNRUN |
 
 Full unit suite (the CLAUDE.md line) on 795933d73: logs/unit-full-795933d73.txt, started near the line: UNRUN until its EXIT line is read.
 
 ## The lock
-`npx tsx tools/engine/lockall.ts --layouts 16 --out` running at the line on the base (logs/lock-1451a3bfa.txt, json /tmp/claude-0/lock-1451a3bfa.json) and on 416633c75 (logs/lock-416633c75.txt); the changes after 416633c75 are draw-only (protoArt.ts drawPerchArt, inventory.ts frameFoot's maxH). NOT FINISHED at the line: no lock claim is made. The next member runs it on the final head and compares (`--check`), naming every stage that moves (expected none: no generator file is touched).
+PASS: `npx tsx tools/engine/lockall.ts --layouts 16 --out` on the base 1451a3bfa (logs/lock-1451a3bfa.txt: wrote 3264 builds of 102
+stages, EXIT 0) and on 416633c75 (logs/lock-416633c75.txt: 3264 builds, EXIT 0), compared file to file (logs/lock-compare-1451a3bfa-vs-
+416633c75.txt): **builds that differ: 0; stages moved: none**. 416633c75 carries every catalog, json and feet.json change; the commits
+after it (795933d73 and the REPORT commits) change only drawPerchArt's drawing and frameFoot's maxH (no generator file), so no stage's
+build can move. The next member re-runs it on the final head after (c) (the lock is cheap: about 13 minutes).
 
 ## Stills (AFTER of ruling A, WITHOUT body rule (c); built dev page of 795933d73, Pokey dropped over the piece and landed by physics)
 Dumps: logs/dump-ruleA-795933d73.txt (perchshot-b.mjs, the frame's REAL drawImage call on the page; walk line = its dest y + walk_y x k).
@@ -176,7 +179,7 @@ read in full only before this report (a miss: the brief says once at the start);
 Law 3 (the predecessor's counts re-run on commits; the cap count corrected 995 -> 1284 and sent); law 22 / D121 (the test changed only to
 the lead's ruling, proven RED on the base (78) and on the uncapped commit (27), GREEN on the fix); D19 (the shooter reads the real
 drawImage call); D41 (Pokey 89.1 units, from heroSprite.ts via pokey_units); D59 (every run still going at the line is named UNRUN: the
-fix-side readers' last rows, the full suite, the 416633c75 lock); D115 (no run read the tree being edited: clean worktrees per commit);
+fix-side readers' last rows and the full suite); D115 (no run read the tree being edited: clean worktrees per commit);
 D153/D159 (the lock base named by hash, 1451a3bfa; compared as two --out files of the same tool, never a --check with no file); D168 (every
 test file that reads protoArt.ts or the inventory, each alone, base and fix); D173 (stills from a fresh dev build, not a hot reload);
 D57 (ReadNotifications at the pushes; three lead rulings read and built on); D30 (every time pasted from `date`). Logs end EXIT n; runs
