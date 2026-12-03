@@ -667,8 +667,80 @@ export const w3ShelvesDark: SectionTemplate = shelves(true);
 /** World 3's FLOATING level bricks (content 'floating': w3Level.test holds them to their own invariants) */
 export const W3_FLOATS: readonly SectionTemplate[] = [w3Shelves, w3ShelvesDark];
 
-/** World 3's level bricks, in the order a pool reads them (the ocelot's ground, the climb out, the shared bounce/rise/fall bricks, the free shelves; the root rope next, ENG-ROOT) */
-export const W3_LEVEL: readonly SectionTemplate[] = [w3ProwlFloor, w3ProwlPair, w3ProwlFloorDark, w3ProwlPairDark, ...W3_CLIMBS, ...w3LevelBricks(W3_LEVEL_STAGES), ...W3_FLOATS];
+// ───────────────────────────── the roof root (3-2's 'r' beats; ENG-ROOT's place `root`, KIT-W3b box 3) ─────────────────────────────
+
+/** the root's height over its floor (px; 3-2.md:11, flown: on Normal a held jump catches at 190, on Easy a tap at 170) */
+const ROOT_UP = { normal: 190, easy: 170 } as const;
+/** a glowworm patch's lit ring on a root (px; 3-2.md:16, flown: Normal r 90, Easy r 60) */
+const ROOT_RING = { normal: 90, easy: 60 } as const;
+/** where the root starts on its floor (px in from the floor's near end): the walk in from the step down to the root's foot */
+const ROOT_IN = 300;
+
+/** an ocelot held to its stretch of the root's floor (Socket.patch, 0..1 of the floor). THE WATCH RULE (ENG-ROOT's spec; rootRow.test):
+ *  its patrol less its sight ahead (240) starts at or past the root's start, and its patrol plus 240 ends at or before the root's end, so
+ *  the root starts and ends outside its watch of the floor; the patch leaves it room to walk away from a lit patch (not the middle only) */
+const watcherAt = (id: string, t: [number, number], patch: [number, number]): Socket => ({ ...ocelotAt(id, 'floor', t), patch });
+
+/** a root brick: an entry bank, a plain step down onto the root's stone floor (walkable its whole length, the place's rule), the root
+ *  over it (`len` px from ROOT_IN), a plain step up onto the exit bank; the dark over the floor (darkEnds 'glow') when `dark`. The root is
+ *  laid as a Rope (look 'root', 85 px/s, never main, never a landing); he can always walk the floor below instead (the root is the
+ *  hiding place, never the only way) */
+function rootBrick(o: {
+  id: string; name: string; jobs: NodeJob[]; difficulty: number; floor: number; dark: boolean;
+  /** the section `teaches` id (a teach brick: 3-2's lesson, the hang under the roof) */
+  teaches?: string;
+  patches?: ReadonlyArray<{ at: number; normalOnly?: boolean }>; watchers?: readonly Socket[];
+}): SectionTemplate {
+  const len = o.floor - 2 * ROOT_IN;
+  return {
+    id: o.id, name: o.name, feel: W3_LEVEL_STAGES, archetypes: 'any', phases: ['ki', 'sho', 'ten', 'ketsu'],
+    difficulty: o.difficulty, needs: ['rope'], jobs: o.jobs, content: 'rope', maxPerStage: 4, ...(o.teaches ? { teaches: o.teaches } : {}),
+    pieces: [
+      { key: 'in', shape: 'bank', w: [280, 320], place: { kind: 'start' } },
+      { key: 'floor', shape: 'bank', w: [o.floor, o.floor], place: { kind: 'walk', after: 'in', dy: [50, 56] }, main: true },
+      { key: 'root', shape: 'vine', w: [0, 0], place: { kind: 'root', on: 'floor', at: [0.5, 0.5], len: [len, len], up: { ...ROOT_UP },
+        patches: (o.patches ?? []).map((p) => ({ at: p.at, r: { ...ROOT_RING }, ...(p.normalOnly ? { normalOnly: true } : {}) })) } },
+      { key: 'out', shape: 'bank', w: [280, 320], place: { kind: 'walk', after: 'floor', dy: [-56, -50] } },
+    ],
+    entry: { piece: 'in', kind: 'ground' },
+    exit: { piece: 'out', kind: 'ground' },
+    exitDy: 0,
+    sockets: [
+      ...(o.dark ? darkEnds('in', 'out', 'glow') : []),
+      { id: 'petals', role: 'pickup', on: 'in', t: [0.3, 0.5], dn: 34, count: 2, span: 90, allow: ['pickups'] },
+      ...(o.watchers ?? []),
+      { id: 'petal', role: 'pickup', on: 'out', t: 0.35, dn: 34 },
+      // (a flag stands on the exit bank, never on the floor: a safe spot within SAFE_APPROACH takes an ocelot's patch away)
+      { id: 'flag', role: 'flag', on: 'out', t: 0.7 },
+    ],
+    mirrorable: false,
+  };
+}
+
+/** T (3-2.md beat 1): the first root, lit, nothing below and a walkable floor under it (the keeper's 3-2.teach.hang: 'no #soft, first
+ *  try cannot fail'; the design's '#soft' ask is the lead's to rule): jump up, hold, creep, let go (600 px: 7 s at 85 px/s) */
+export const w3RootTeach = rootBrick({ id: 'w3-root-teach', name: 'the first root', jobs: ['teach'], difficulty: 2, floor: 1200, dark: false,
+  teaches: 'root' });
+/** P (beat 3, 'Pr1<:#dark'): a root in the dark, nothing below */
+export const w3RootDark = rootBrick({ id: 'w3-root-dark', name: 'a root in the dark', jobs: ['practise'], difficulty: 3, floor: 1200, dark: true });
+/** X (beat 5, 'Xr1&<:#dark:&ocelot*1'): one ocelot under an all-dark root (no patch: the first prowler cannot see him, rule 7); the
+ *  toy's proven numbers (rootHarness.ts): floor 2200, root 300..1900, patrol 0.26..0.74 = 596..1604, its watch 356..1844 */
+export const w3RootProwl = rootBrick({ id: 'w3-root-prowl', name: 'a root over an ocelot', jobs: ['test'], difficulty: 4,
+  floor: 2200, dark: true, watchers: [watcherAt('ocelot', [0.5, 0.5], [0.26, 0.74])] });
+/** W (beat 7, 'Wm1&>:#dark:&ocelot*1'; ENG-ROOT: the root IS the hiding place, it spans the watch, starting and ending outside it) and
+ *  C (beat 9, 'Cr1&>:#dark:&ocelot*2'): two ocelots, two glowworm patches over the far end of each one's stretch (Easy: the first patch) */
+export const w3RootLit = rootBrick({ id: 'w3-root-lit', name: 'a root through the glow', jobs: ['twist', 'combine'], difficulty: 5,
+  floor: 3000, dark: true, patches: [{ at: 0.3 }, { at: 0.72, normalOnly: true }],
+  watchers: [watcherAt('ocelot1', [0.3, 0.35], [0.2, 0.45]), watcherAt('ocelot2', [0.65, 0.7], [0.55, 0.8])] });
+/** S (beat 10, 'Sr1&<:#dark:&ocelot*3'): the longest root, over three ocelots, a patch over each stretch */
+export const w3RootDen = rootBrick({ id: 'w3-root-den', name: 'the root over the den', jobs: ['signature'], difficulty: 6,
+  floor: 3800, dark: true, patches: [{ at: 0.25 }, { at: 0.5, normalOnly: true }, { at: 0.75 }],
+  watchers: [watcherAt('ocelot1', [0.22, 0.26], [0.15, 0.35]), watcherAt('ocelot2', [0.48, 0.52], [0.42, 0.58]), watcherAt('ocelot3', [0.72, 0.76], [0.65, 0.85])] });
+export const W3_ROOTS: readonly SectionTemplate[] = [w3RootTeach, w3RootDark, w3RootProwl, w3RootLit, w3RootDen];
+
+/** World 3's level bricks, in the order a pool reads them (the ocelot's ground, the climb out, the shared bounce/rise/fall bricks, the free shelves,
+ *  the roof roots last: carried from t-kit-w3b-row32 33ccd1045 by READY-32, appended so every brick before them keeps its place in the pool) */
+export const W3_LEVEL: readonly SectionTemplate[] = [w3ProwlFloor, w3ProwlPair, w3ProwlFloorDark, w3ProwlPairDark, ...W3_CLIMBS, ...w3LevelBricks(W3_LEVEL_STAGES), ...W3_FLOATS, ...W3_ROOTS];
 // ───────────────────────────── the hazards a node code may ask ─────────────────────────────
 
 /** the puff's clock (the spore piece, gen2/spore.ts: a section's SectionZone 'spore' lays its cloud on zones.ts SPORE's beat) */
@@ -872,4 +944,38 @@ export function kitLib31(): WorldKit {
   const sections = M.sections.flatMap((t) => (t === w3StillDark ? [w3StillDark31] : t === w3Ledge ? [w3Arrive31, w3Ledge31] : t === w3RootDown ? [w3RootDown31] : t === w3TwoRoots ? [w3TwoRoots31, w3ThreeRoots31] : t === w3ShelfHops ? [w3ShelfHops31] : [t]));
   // (and the glowworm SKY's lip prop: every 3-1 signature brick names its lip, skyLip; listed in THIS kit alone, so no other kit's roll moves)
   return { ...k, manifest: { ...M, props: [...M.props, ...DARK_SKY_PROPS], sections: [...sections, ...W3_31_GROUND, ...W3_31_PUFF, ...W3_31_SIG_CURTAIN, ...W3_31_SIG_POOL, ...W3_31_SIG_FUNGUS, ...W3_31_SIG_ROOTS, ...W3_31_SIG_SPRAY, ...W3_31_SIG_LIP, ...W3_31_SIG_LEDGE], graphs: { chunkSeconds: 60, list: [{ id: 'w3-31-arc', archetype: 'sprint', code: ARC_31 }], briefs: { [STAGE_31]: BRIEF_31 } } } };
+}
+
+// ───────────────────────────── 3-2's row: its graph and brief ─────────────────────────────
+
+/** the stage 3-2's graph and brief are keyed by (the brief is read by the stage id gen2 was handed) */
+export const STAGE_32 = '3-2';
+
+/** 3-2's ONE graph: reference/design/3-2.md's node string (origin/t-design-31-32 98a419dd9, "THE NODE STRING", :43) word for word but
+ *  n2, by the lead's ruling (2) of 11-28 5:13 PM ET (reference/STATE.md): THE KEEPER HOLDS ('first try cannot fail', lines-3-2.md
+ *  3-2.teach.hang), so the teach root lies over a walkable floor and n2 reads 'Tr1<' (the design's 'Tr1<:#soft'; for the designer).
+ *  w3Row32.test holds every built roll's gen2.codeString to this (level.md rule 23: R1 is read from the REAL row) */
+export const ARC_32 = 'A Tr1< Pg1> Pr1<:#dark Pc1> Xr1&<:#dark:&ocelot*1 R Pf1< Wm1&>:#dark:&ocelot*1 R Pg1&<:&ocelot*1 Cr1&>:#dark:&ocelot*2 R Sr1&<:#dark:&ocelot*3 E';
+
+/** 3-2's deal, read from its own string (one source: a content letter a node names is one share of its type) */
+const DEAL_32: Partial<Record<ContentType, number>> = {};
+for (const t of parseCode(ARC_32)) {
+  const ty = t.content ? TYPE_OF_LETTER[t.content] : undefined;
+  if (ty) DEAL_32[ty] = (DEAL_32[ty] ?? 0) + 1;
+}
+
+/** 3-2's brief, all of it data (the brief KIT-W3b box 3's design roll used, rolls/roll32.mts.txt: quiet ends, level trend, no forks; it
+ *  teaches the root, rootBrick's 'root', the teach node Tr1<; the dealt content exactly the string's) */
+export const BRIEF_32: GraphBrief = { ends: 'quiet', trend: 'level', branching: 'none', teaches: ['root'], deal: DEAL_32, dealExact: true };
+
+/**
+ * World 3's kit with 3-2's graph and brief over it (stageTable.ts DRAFT_TABLE '3-2' kit 'w3-32', listed.ts KITS), the way 3-1's row
+ * carries its own (t-kit-w3a kitLib31) and the shipped stages theirs (w2Arc25.ts kitLib25). The LENGTH is the design's by COUNT
+ * (chunkSeconds 60, pipeline.ts rolledGraph's chunk count): each working node one section, the teach node one section (the one cap-1
+ * teach root), so the stage holds the design's 15 beats and never swells a node by the clock (3-1's row before its chunkSeconds: a node
+ * of 7 slots). Archetype 'stealth': 3-2.md "Goal stealth" (stagePlan.ts:78's kind).
+ */
+export function kitLib32(): WorldKit {
+  const k = w3World(), M = k.manifest;
+  return { ...k, manifest: { ...M, graphs: { chunkSeconds: 60, list: [{ id: 'w3-32-arc', archetype: 'stealth', code: ARC_32 }], briefs: { [STAGE_32]: BRIEF_32 } } } };
 }
