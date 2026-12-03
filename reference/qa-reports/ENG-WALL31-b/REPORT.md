@@ -3,42 +3,53 @@
 Branch t-eng-wall31-b from origin/t-eng-wall31 a853dd14b. Trees used (scratch, never pushed): base-built kit = t-kit-w3a 70878980;
 fix = ba060c5c5 (a's walledEnd); merge = 70878980 + ba060c5c5 rebuilt here as 3c3e152b4 (a's 27e033551 is the same two parents).
 
-## EXACT NEXT STEP (stamped Thu Dec  3 14:59 EST 2026 by `TZ=America/New_York date`; the lead said GO on plan B at 14:56 ET)
+## EXACT NEXT STEP (stamped Thu Dec  3 15:04:15 EST 2026 by `TZ=America/New_York date`, at the box line)
 
-THE LEAD'S GO (two messages, 14:56 ET): plan B approved, shape `mendBandEnds` in tower.ts, mending ONLY the lay's own catch boughs
-(never a section piece): trim or slide, re-judge, refuse by name. Three conditions set before the result:
- (1) MARGIN: trim to the band's edge plus one frame of his top run speed. Engine constant: physics.ts PHYS.maxRun = 285 px/s, one 30 fps
-     frame = 9.5 px. Wall band edge WALL_HALF 19 + HANG.off 15.84 = 34.84 px -> a wall face at >= 44.34, i.e. **45 px** off the end.
-     Step-on band edge 2 x HANG.off = 31.68 px (a's falling-frame catch 22.9-31.7) -> step-on wood at >= 41.2, i.e. **42 px** off.
-     Trims on the 7 (to OPEN): L55 34 -> 45 = 11 px; L61 33 -> 12; L63 32 -> 13; L84 32 -> 13; L96 33 -> 12 (each the lay's run bough);
-     L11 step-on 28 -> 42 = 14 px; L49 23 -> 42 = 19 px (the lay's bough past the block's end, trimmed or slid away). On boughs of
-     121-228 px. The lead: the trim must stay invisible on screen (one AFTER still of L55 on the built page, upright and sideways).
- (2) FLIGHT: walledFlown/realPlay flies every trimmed end on Normal fresh, Easy, AND Normal right after Easy at full easeInShare
-     (probe/bandfly.mts 'after-easy': setDifficulty('easy') then switchDifficulty('normal'), assistNow 1: proven headless, below). He
-     must leave the end and land on the lay's judged landing in all three.
- (3) REFUSALS by cause on 3-1 (100 x both), 1-4 and 2-6 (200 rolls each) before landing; more refusals than the 7 rolls B moves ->
-     the numbers go to the lead BEFORE landing.
-In order:
-1. Base logs (each alone) of the 16 test files that import tower.ts, on 1451a3bfa: running here at the line in two lanes,
-   logs/base-1451a3bfa/SUMMARY-lane.aa.txt and SUMMARY-lane.ab.txt (each file's line, 'LANE DONE' at the end). First 6 in: camRepick
-   8/8, cameraFollow 14/14, cameraWall 3/3, easyRouted 1/1, firstMet 2/2, legs 10/10, all EXIT 0. a's 31-reader lanes (indirect readers
-   too) land on t-eng-wall31 from a's container: merge origin/t-eng-wall31 (never force) when they do.
-2. TEST FIRST: a toy (gen2/toyTower.ts is the fixture to try first) where layCatches lays a catch bough whose end stops 32 px from a
-   section's 90 px block (the 7's shape), and one whose bough lies 23-28 px past a block's end 9-12 px up (L11/L49's shape). Assert BY
-   PROPERTY (every solid run end of the lay: not (walledEnd(.., HANG.off + 9.5 margin) && !walledEnd(.., HANG.fall - margin)), the band
-   predicate, exported as `bandEnd`): RED on 1451a3bfa and on ba060c5c5, GREEN on the fix. Never by roll number (D151).
-3. Code: `bandEnd` + `mendBandEnds` (tower.ts, new), called from towerCatches after mendBedEnds on both flows, its trial checks the
-   same as mendBedEnds' (bedEndMisses, headRoomClashes, keepOut, `kept` = downInvariant going down), refusal text
-   'tower: a run end in the wrong-OPEN band: ...'. tower.ts functions touched: towerCatches (two call lines), new bandEnd, mendBandEnds.
-   ENG-EASY31-b edits layCatches (rule 4d toWall) and ENG-INTRO31-a stopVines: no overlap expected; say so in the batch note.
-4. D168 text-readers (expected 224, base reference/qa-reports/LAND-1202-a/logs/p03-d168-text-readers.txt on origin/t-batch-1202)
-   BEFORE the first push of the tower.ts edit. Then: the 16 files each alone vs step 1's base lines; walledFlown.test.ts extended
-   (condition 2); the band count 0 (probe/baseband.mts style scan on the merge with the fix: 3-1 x 100 x both; 1-4, 2-6 x 200); moved
-   and refused by cause (condition 3); the finish probe on 3-1 by cause before/after; the lock base vs fix
-   (`npx tsx tools/engine/lockall.ts --layouts 16 --out <file>`), every moved stage named; 1-4/2-6 seed list --check + castBots on any
-   moved roll (D170); the AFTER still of L55 (probe/bandshot.mjs on a dev build: NODE_ENV=development npx vite build --mode development).
-5. Scratch trees (this container only): base 1451a3bfa, kit 70878980, fix ba060c5c5, merge 3c3e152b4 (kit + fix), dist-merge on
-   port 8731, all under this session's scratchpad.
+THE CODE IS IN (2d0fa7435, tower.ts; D168 224/224 before its push). The lead's GO on B (14:56 ET) set three conditions; status:
+ (1) MARGIN: DONE in code. tower.ts BAND = { frame: PHYS.maxRun / 30 = 9.5 px, wall: WALL_HALF 19 + HANG.off 15.84 + 9.5 = 44.34 px,
+     step: 2 x HANG.off + 9.5 = 41.18 px }. Expected trims on the 7 (to OPEN): L55 11 px, L61 12, L63 13, L84 13, L96 12 (the run
+     bough's own end); L11 14, L49 19 (the bough past the block's end). NOT YET MEASURED on the built 7: next step (a).
+ (2) FLIGHT on Normal fresh / Easy / Normal after Easy: NOT DONE. Next step (b).
+ (3) REFUSALS by cause: 3-1 refused 1 of 200 (the SAME layout 26 seed 73 Easy plan a named on ba060c5c5, not a new one: mendBandEnds
+     refused nothing); 1-4 0 of 200; 2-6 0 of 200. Under the lead's bar (B moved <= 7, refused 0 new).
+Next, in order (the runs below already started finish in this container and land in logs/):
+ a. The moved rolls, by geometry: diff every 3-1 roll's platforms on the merge (scratch 3c3e152b4) vs mine (3c3e152b4 + 2d0fa7435's
+    tower.ts) over 100 x both; expect exactly the 7 rolls, one bough each, trimmed or slid by the sizes in (1). Any other roll that
+    moves is a defect to trace. The band count WITH the margin (bandCauses on every run end, not only the lay's): 0 is the bar.
+ b. Condition (2): extend walledFlown.test.ts (or a new realPlay test beside towerBandEnds.test.ts) to fly a toy band end before and
+    after the mend on Normal fresh, Easy and Normal after Easy (probe/bandfly.mts 'after-easy': setDifficulty('easy') then
+    switchDifficulty('normal')): he leaves the end and lands on the lay's judged landing in all three. Find the ends by PROPERTY.
+ c. The 16 tower.ts readers on the fix, each alone: logs/band-worktree/SUMMARY.txt (running at the line) vs the base lines
+    logs/base-1451a3bfa/SUMMARY-lane.aa.txt + .ab.txt (1451a3bfa: 16 files 159 pass 159, all EXIT 0). tower.test.ts is 60 on the base
+    and 61 on a's fix (a added the R-165.672 test): read it so. Then a's 31 readers when they land on t-eng-wall31 (merge, never force).
+ d. The lock: `npx tsx tools/engine/lockall.ts --layouts 16 --out <file>` on 1451a3bfa (a's logs/lock-base-1451a3bfa.json) and on
+    2d0fa7435; name every stage that moves. 1-4 and 2-6: `npx tsx tools/engine/seedlist.ts <id> --check` and castBots on any moved roll
+    (D170); the band scans say they did not move (same run ends and readings as a's fix).
+ e. The finish probe on 3-1 by cause before/after (tools/engine/finishProbe.ts, on the merge and on mine).
+ f. The AFTER still of L55 Easy on the built page (probe/bandshot.mjs, a dev build of mine: NODE_ENV=development npx vite build --mode
+    development), upright and sideways: the trim must be invisible. Look at it the way Matt will.
+ g. tower.ts functions touched (for the 12-04 batch's merge order): towerCatches (the up return line and `ended`), and new BAND,
+    bandCauses, bandEndMisses, mendBandEnds (inserted after mendBedEnds, before HEAD ROOM). ENG-EASY31-b (layCatches rule 4d) and
+    ENG-INTRO31-a (stopVines) touch neither.
+
+## STEP 3 so far (counts, each run alone; expected counts name their base log)
+
+| run | tree | result | log |
+|---|---|---|---|
+| towerBandEnds.test.ts (new toy: L55's and L49's shapes, by property) | base 1451a3bfa | tests 1 pass 0 fail 1: RED by a MISSING EXPORT only (bandEndMisses), a weak RED | logs/toy-RED-on-base.txt |
+| same | a's fix ba060c5c5 | tests 1 pass 0 fail 1: the same weak RED | logs/toy-RED-on-fix.txt |
+| same | 2d0fa7435 | tests 3 pass 3 fail 0 | logs/toy-GREEN-on-band-worktree.txt |
+| the stage-level RED/GREEN (a's probe/bandscan.mts, the lead's bar 0) | 3-1 merge (a's) | band 7, refused 1 | ENG-WALL31-a/logs/bandscan-3-1-KITMERGE-27e033551-v1.txt |
+| same | 3-1 merge + the mend | **band 0**, refused 1 (the same layout 26 Easy plan), run ends 28997 (same), readings moved base->fix the same (1135 / 20) | logs/bandscan-3-1-MINE-kitmerge+band.txt |
+| same | 1-4 merge + the mend | band 0, refused 0, run ends 16034, moved 1363 / 0: identical to a's fix scan | logs/bandscan-1-4-MINE-kitmerge+band.txt |
+| same | 2-6 merge + the mend | band 0, refused 0, run ends 10048, moved 3000 / 0: identical to a's fix scan | logs/bandscan-2-6-MINE-kitmerge+band.txt |
+| D168 text-readers (16 files, a's list and order, each alone) | the working tree = 2d0fa7435 | TOTAL tests=224 pass=224 (expected 224, base reference/qa-reports/LAND-1202-a/logs/p03-d168-text-readers.txt on origin/t-batch-1202), EXIT 0 | logs/d168-text-readers-BAND-worktree.txt |
+| tsc --noEmit | 2d0fa7435 | EXIT 0 (no output) | (run inline) |
+| the 16 tower.ts importers, base | 1451a3bfa | 16 files: tests 159 pass 159 fail 0, all EXIT 0 | logs/base-1451a3bfa/SUMMARY-lane.*.txt |
+| the same 16, fix | 2d0fa7435 | running at the line (first 9 equal to base, tower.test 61 = 60 + a's test) | logs/band-worktree/SUMMARY.txt |
+
+The toy's RED is honestly weak (a missing export). The defect's RED by property is the stage scan: 7 band ends on the merge, 0 with
+the mend. A stronger toy RED (the toy's shapes laid by towerCatches itself, the property asserted on its output) is next step (b)'s work.
 
 ## The flight that settles A vs B (logs/bandfly-L96-after-easy-MERGE-3c3e152.txt, EXIT 0)
 
@@ -118,9 +129,27 @@ Why B, by counts and engine facts (not opinion):
   That is the defect a child on Easy meets: he pushes at the rock and nothing happens. Looked at: HUD clear of him, no clipping.
 - BEFORE sideways (844 x 390, 2x): same pose, the floor below and its petals in view, which is where the lay expects him to drop.
 - AFTER mock upright and sideways: he is in the gap, falling, under the run's end. Rough (named above): dim light and the climb bar
-  empty in the mock. Not a shipped screen; the real AFTER comes from the fixed build in step 3.
+  empty in the mock. Not a shipped screen.
+- THE REAL AFTER (the lead's condition: L55 on the built page with the code in, upright and sideways, the trim invisible): NOT SHOT at
+  the line. The code that trims is pushed (2d0fa7435); the still is EXACT NEXT STEP (f). Nothing on screen is claimed polished yet.
+
+## Lessons applied (reference/LESSONS.md, read in part at the line: the lines on flying, D-numbers below; the whole file is next box's)
+
+- D39: a change to the stage is flown over every seed and both settings: the 7 flown on their setting, L96 on fresh Normal and after Easy;
+  the trimmed ends' flight is still owed (next step b).
+- D145: a ruled number names the flight that confirms it: the 45 / 42 px margins are named with PHYS.maxRun; their flight is next step b.
+- D151: by property, never by roll number: the toy's shapes are the 7's shapes; the scans read every run end.
+- D168: D168 text-readers ran 224/224 before the first push of the tower.ts edit; the 16 importers each alone vs their base lines.
+- D170: a moved shipped stage gets castBots: the 1-4 and 2-6 scans read the same ends and readings as a's fix (no move seen); the lock
+  (next step d) proves it or names the move.
 
 ## Learned
+
+- Fly the help levels the engine really has, not the setting's name: 'Normal' covers a fresh player and one fading off Easy
+  (switchDifficulty, not setDifficulty, starts the fade: a headless probe that used setDifficulty twice flew a fresh Normal by mistake;
+  caught because the outcome did not change, then fixed and re-flown).
+- A mend can follow an existing one's shape exactly (mendBedEnds: trim, slide, the same trial checks, refuse by name): the band mend
+  took 15 minutes because the pattern, its checks and its refusal shape were already in the file.
 
 - Count the base before reading a fix's residual: a's 7 looked like new ends; on the base-built tree the base had 27 and the fix
   left 7 of them. The before count turns "the fix made a defect" into "the fix narrowed one".
@@ -129,4 +158,4 @@ Why B, by counts and engine facts (not opinion):
 - A judge that depends on the hang must name every source of hang: Easy, the early help by stage number, AND the fade after a switch
   from Easy (easeInShare). The last makes the hang a property of the player's history, not the stage.
 
-## Tower.ts functions touched so far: none (step 2 is probes and stills only).
+## tower.ts functions touched: towerCatches (2 lines), new BAND, bandCauses, bandEndMisses, mendBandEnds (see EXACT NEXT STEP g).
