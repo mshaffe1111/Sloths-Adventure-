@@ -128,6 +128,10 @@ THE MOCK (before the pick):
 My recommendation to the lead: W1 in front at cap; W9 k 1 (or a middle k); W4 cap; W10 cap or a middle k.
 
 ## Learned
+- A data pick that a generator can recompute is held only while the generator agrees: `--emit` reads the csv, but `--merge` recomputes
+  pokey_scale and knows no meets column. Name the regenerating path the same turn the data lands.
+- A front/behind switch that leaves a composite MODE set with nothing drawn still reads as a cut to a test of the bake: set no mode at
+  all (cb181a294 RED, 5bf012428 GREEN).
 - A sideways still is drawn through a camera scale the dump does not carry: crop by world units only upright, or dump the scale.
 - A guard that finds its subject by the very thing a regression would change (the trunk picture) fails a regression as "nothing to
   read": find the cut by its mode (destination-out), then judge its pixels.
@@ -144,4 +148,4 @@ My recommendation to the lead: W1 in front at cap; W9 k 1 (or a middle k); W4 ca
 Law 3 (the brief's feet formula checked against the engine), D151 (the guard by behaviour, proven to bite with a mutant), D115 (every
 count from a clean worktree per commit), D59 (runs going at the line named UNRUN), D30 (times pasted from `date`), D173 (stills from a
 fresh dev build, not a hot reload), CI #127 (settled by physics, dumps beside each), CI #129 (the pick will be the basis of pokey_scale,
-named in its note). LESSONS.md read: its newest entries (D173-D175) only, not in full in this box: MISSED, named.
+named in its note; done: scale_basis on the four picked rows). LESSONS.md read: its newest entries (D173-D175) only, not in full in this box: MISSED, named.
