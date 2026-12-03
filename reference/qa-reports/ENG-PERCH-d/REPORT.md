@@ -1,6 +1,6 @@
 # ENG-PERCH-d: R-165.687, the two-size mock (with W1's in-front variant), W9's see-through guard, then step 4 (picked up from ENG-PERCH-c)
 
-## EXACT NEXT STEP (stamped Thu Dec  3 16:49:13 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch-d, code head 5bf012428)
+## EXACT NEXT STEP (stamped Thu Dec  3 17:33:08 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch-d, code head 5bf012428)
 THE LEAD'S PICK (its message after 91d72e99f; it stands): W1 1-4 IN FRONT at the cap (k 0.586), W5 and W8 follow by shape; W4 BEHIND at
 the cap (0.765); W9 BEHIND (cut by the ladder's alpha) at k 1; W10 BEHIND at the cap (0.303); W3 one still at its shape's size. FEET:
 judge by p.y (the lead filed engine.ts:3391 as R-165.691, CI #131); new dumps drop the +48 column (perchshot-d.mjs still prints feetY =
@@ -28,7 +28,7 @@ BUILT (each RED/GREEN line below in "Step 4 so far"): data 81b743465 (meets on t
    (tools/readers-d.sh in ../wt-readers: logs/readers-5bf012428.txt vs ENG-PERCH-b/logs/readers-base-1451a3bfa.txt row by row, then
    logs/unit-full-5bf012428.txt); the base lock: DONE, `lock: wrote 3264 builds of 102 stages` EXIT 0 (logs/lock-run-1451a3bfa.txt, --out logs/lock-1451a3bfa.txt); the lock on
    5bf012428 with `--check` against it (../wt-lockbase, logs/lock-run-5bf012428.txt, --out logs/lock-5bf012428.txt; 0 moves expected); the AFTER stills
-   (tools/after-d.sh: W1 W3 W4 W9 W10 up and side on 5bf012428's fresh dev build, dumps logs/dump-after-*.txt). The AFTER stills ARE read (below); the readers had 15 of 34 rows when stamped (UNRUN); the full suite starts after them.
+   (tools/after-d.sh: W1 W3 W4 W9 W10 up and side on 5bf012428's fresh dev build, dumps logs/dump-after-*.txt). The AFTER stills ARE read (below); the readers had 16 of 34 rows when stamped (UNRUN; every row so far exit 0; the lead handed over at 5:32 PM and this lane passed to ENG-PERCH-e: re-run them, the full suite and the lock on the final head; my container's runs are partial); the full suite starts after them.
 2. Judge the AFTER stills at phone size, up and side, against the lead's two watch items: W9 at k 1, the green shoot on the stump's top
    about a head high beside his feet (judged below: a sprout, not a spike, by my eye; the lead's call); W4's pillar top: DONE, on the
    base too (below). Then W5 (W1's frame: find a 5-x perch piece with tools/perchshot-d.mjs's args from a stage scan) and
