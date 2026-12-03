@@ -1018,9 +1018,12 @@ export function drawPerchArt(ctx: CanvasRenderingContext2D, trunkX: number, perc
     drawBranchArt(ctx, { ...bough, drawX0: L <= lo + 0.5 ? mid : bough.drawX0, drawX1: L + s >= hi - 0.5 ? mid : bough.drawX1 }, 'whole', 0);
   }
   const dx = L - foot.x0 * k, dy = perchY - foot.y * k;
-  const baked = typeof document === 'undefined' ? null : perchBody(img, f, k, foot.y, (trunkX - dx) / k, footY === undefined ? f.h : (footY - dy) / k);
+  // (baked only once both sheets have decoded: a bake made before would keep an empty picture; the climb foot's rule, canBake)
+  const tImg = frameOf('trunk').img;
+  const canBake = typeof document !== 'undefined' && img.complete && img.naturalWidth > 0 && tImg.complete && tImg.naturalWidth > 0 && (kitWorld === 1 || ready.has(kitWorld));
+  const baked = canBake ? perchBody(img, f, k, foot.y, (trunkX - dx) / k, footY === undefined ? f.h : (footY - dy) / k) : null;
   if (baked) ctx.drawImage(baked, dx, dy, f.w * k, f.h * k);
-  // (no 2D context to bake in: the frame whole, as before rule c)
+  // (no 2D context to bake in, or the sheets still decoding: the frame whole this frame, as before rule c)
   else ctx.drawImage(img, f.x, f.y, f.w, f.h, dx, dy, f.w * k, f.h * k);
   return true;
 }
