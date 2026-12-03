@@ -1,0 +1,7 @@
+# the kit's finishVerdict on kept listed seeds 4, 7, as seedlist.ts finishLines calls it, MINE 556831bf5 (kit + 0704b0021), frozen wt-mine, probe/finishone.mts, --stack-trace-limit=100
+3-1 seed 4 normal: refuse 0, climbDown a closed floor whose only way down is a climb down (normal): the floor at y 1772 (piece #69), 22 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1772 to 2119)
+3-1 seed 4 easy: refuse 0, climbDown a closed floor whose only way down is a climb down (easy): the floor at y 1772 (piece #70), 22 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1772 to 2119)
+3-1 seed 7 normal: refuse 0, climbDown a closed floor whose only way down is a climb down (normal): the floor at y 1782 (piece #9), 20 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1782 to 2129)
+3-1 seed 7 easy: refuse 0, climbDown a closed floor whose only way down is a climb down (easy): the floor at y 1782 (piece #9), 20 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1782 to 2129)
+3-1: seeds 4,7: threw 0
+EXIT 0

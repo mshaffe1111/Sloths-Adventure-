@@ -15,21 +15,25 @@ The two scratch trees (never pushed; rebuilt, f's were in f's container):
 
 ## EXACT NEXT STEP
 
-(stamped Thu Dec  3 17:00:27 EST 2026 by `TZ=America/New_York date`)
+(stamped Thu Dec  3 17:02:55 EST 2026 by `TZ=America/New_York date`)
 
- 1. **THE 12-04 BATCH'S 3-1 --check DIES ON A THROW, NOT ITS FAIL LINE (the lead's note (4) NOT met; to the lead before landing).** f's run
-    on b244e599a ended: it prints `refused 8 of 100 listed` and names all 8, then a LATER pass throws an uncaught `TowerRefusal` (the band:
-    `the end x 725 @2407 (left) has the wood at x 597-682 @2390 (24 px) 43 px off it`, e's L1 N) and the process ends EXIT 1 with no FAIL
-    line and no finish-probe line. Node's 10-frame stack stops inside pipeline.ts, so the pass is not named. **My re-run with
-    `--stack-trace-limit=100` on 3fbbdc2bc is running (logs/seedlist-3-1-check-fix-3fbbdc2bc.txt, recorded when it ends): read its stack
-    for the seedlist.ts / listRules.ts / finishProbe.ts frame.** By reading the code (not yet proven): no finish-probe count line was
-    printed, so it is asPlayedBreaches or finishLines (finishLines prints only at its end); finishProbe.ts plants a one-seed list and builds
-    through RealPlay -> seedList.ts buildPlayStage, whose doc says a replay that fails its check FALLS BACK to the guard (a fresh search),
-    and the game's own build of layout 1 on the fix throws exactly this band refusal (RealPlay('3-1', 1), EXIT 1:
-    logs/seeds-and-realplay-L1.txt). Which listed seed layout 1 is (finishProbe.ts: "variant 0 is the list's 0th seed", so layout 1 may be
-    seed 4) and why the list pass keeps it is NOT yet proven: the long stack decides.
-    The fix is a catch in the pass the stack names, refusing the roll by name like listedBreaches does (law 22: a breach line, never a
-    pass), with its own planted test (a kept roll whose LATER pass throws): RED on d4497a5dd, GREEN on the fix.
+ 1. **A LANDING BLOCKER, PROVEN: with d581d2576 the GAME's engine cannot build listed 3-1 seeds 4 and 7 on fresh Normal; that is
+    why the 12-04 batch's 3-1 --check dies on a throw (the lead's note (4) NOT met; sent to '@parent').** f's run on b244e599a names
+    `refused 8 of 100 listed` (all Easy), then throws an uncaught TowerRefusal, EXIT 1, with no finish-probe or FAIL line. **The pass:** the
+    kit's finish probe (seedlist.ts finishLines -> finishProbe.ts finishVerdict, no catch). **The cause:** probe/finishone.mts calls
+    finishVerdict exactly as finishLines does, with --stack-trace-limit=100 (logs/finishone-3-1-seed4-7-fix.txt, EXIT 0):
+    `3-1 seed 4 normal: THROWS TowerRefusal: ... a run end in the wrong-OPEN band: the end x 725 @2407 (left) has the wood at x 597-682
+    @2390 (24 px) 43 px off it ...` at buildPlayStage (seedList.ts:248, the listed plan's REPLAY) <- new GameEngine (engine.ts:1112, after
+    applySetting) <- new RealPlay (realPlay.ts:156) <- finishProbe (finishProbe.ts:86) <- finishVerdict (finishProbe.ts:327); seed 7 Normal
+    the same (`end x 915 @7080 ... 43 px off`); Easy on both refuse 0; seed 1 clean on both (logs/finishone-3-1-seed1-fix.txt).
+    **On mine 556831bf5 the same calls: threw 0, refuse 0 on both settings** (logs/finishone-3-1-seed4-7-mine.txt, EXIT 0). Seed 4 is list
+    position 2, which is e's "L1 N" (layouts are 0-based: RealPlay('3-1', 1) throws the same line, logs/seeds-and-realplay-L1.txt).
+    The list pass and asPlayedBreaches build the same seeds without a throw. **My reading, not proven:** their build skips the engine's
+    applySetting dials (the stage help on fresh Normal 3-1, 1/6), and the band's mend reads exactly that ("held on one setting or help
+    level"). **Next:** (a) the lead rules: the 3-1 list rebuilt on the fix, or d581d2576 held; (b) the gate: finishLines catches and refuses
+    by name (law 22: a breach line), AND the list pass builds as the engine builds, each with a planted test (a listed roll only the
+    engine's build refuses): RED on d4497a5dd + kit, GREEN on the fix; (c) prove the dial reading by building seed 4 Normal with and without
+    applySetting in one process. My full 3-1 --check re-run (long stack, logs/seedlist-3-1-check-fix-3fbbdc2bc.txt) is still running.
  2. **The fix-only Easy refusals (the lead's note (1), sent to '@parent'):** 12 rolls refused on the fix and OK on mine, 0 the other way
     (f's logs/bycause-3-1-MINE-vs-FIX-by-seed.txt, EXIT 0): Normal band throw seed 24; Easy blind walk-off / drop at 22, 32, 65, 108,
     113, 124, 150, 177, 182, 196, 200. Five of the eight listed refusals (32, 65, 108, 113, 177, also 182, 200) are among them. The lead
@@ -71,7 +75,8 @@ drop off the piece x 2`, then one line per roll: seed 32, 65, 108, 182, 200, 272
 positions 13, 25, 41, 43, 61, 63, 70, 97 of seeds 1, 4, 7, 8, 9, 11, ...; logs/seeds-and-realplay-L1.txt). So **listed 100 = kept 92 +
 refused 8**. **Then the process THROWS** (uncaught TowerRefusal, the band, `end x 725 @2407`), `EXIT 1`: no verdicts line, no finish-probe
 line, no FAIL line. **The lead's (4) is NOT met**: EXIT 1 yes, every refused roll named yes, but the finish lines do NOT cover the kept
-seeds (never printed) and the check ends on a throw. EXACT NEXT STEP 1.
+seeds (never printed) and the check ends on a throw: the kit's finish probe, when the game's engine builds kept seed 4 on Normal (PROVEN,
+EXACT NEXT STEP 1).
 
 ## (2) THE FLIGHTS, ONE BY ONE, WITH THE PROBE'S STAND-OFF FROM THE ENGINE
 
@@ -162,7 +167,8 @@ lockall never imports), so no stage moves on it; no shipped stage moved, no seed
 - "The camera had not caught up" is checkable: run the engine on and measure the camera. Here it was already at rest; the framing was the
   look-ahead. Check the cause before naming it in a REPORT.
 - A tool that refuses by name in one pass is only safe if every later pass catches too: R-165.690 caught the list pass, and a later pass
-  (one that builds the roll again) still throws on the kit merge. **Proposed for gates.md (seedlist --check):** every pass after
+  (one that builds the roll again) still throws on the kit merge. And a gate whose build differs from the game's (here, maybe the
+  engine's applySetting dials) can pass a roll the game cannot build: the finish probe, the only pass through the real engine, caught it. **Proposed for gates.md (seedlist --check):** every pass after
   the list pass that builds a roll catches and refuses by name; a planted test per pass.
 - Node cuts a stack at 10 frames: a run whose verdict may be a throw is started with `NODE_OPTIONS=--stack-trace-limit=100`, so the
   throwing pass is named the first time.

@@ -1,0 +1,17 @@
+# the kit's finishVerdict on kept listed seeds 4, 7 (list positions 2, 3), as seedlist.ts finishLines calls it, FIX 3fbbdc2bc, frozen wt-fix, probe/finishone.mts, --stack-trace-limit=100
+3-1 seed 4 normal: THROWS TowerRefusal: tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 725 @2407 (left) has the wood at x 597-682 @2390 (24 px) 43 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the trim leaves tower: a blind running walk-off off the piece at x 74
+    at buildPlayStage (/home/user/wt-fix/src/game/gen2/seedList.ts:248:16)
+    at new GameEngine (/home/user/wt-fix/src/game/engine.ts:1112:101)
+    at new RealPlay (/home/user/wt-fix/src/game/realPlay.ts:156:15)
+    at finishProbe (/home/user/wt-fix/tools/engine/finishProbe.ts:86:19)
+    at finishVerdict (/home/user/wt-fix/tools/engine/finishProbe.ts:327:16)
+3-1 seed 4 easy: refuse 0, climbDown a closed floor whose only way down is a climb down (easy): the floor at y 1772 (piece #70), 22 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1772 to 2119)
+3-1 seed 7 normal: THROWS TowerRefusal: tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 915 @7080 (left) has the wood at x 692-872 @7068 (24 px) 43 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the trim leaves tower: a blind running walk-off off the piece at x 57
+    at buildPlayStage (/home/user/wt-fix/src/game/gen2/seedList.ts:248:16)
+    at new GameEngine (/home/user/wt-fix/src/game/engine.ts:1112:101)
+    at new RealPlay (/home/user/wt-fix/src/game/realPlay.ts:156:15)
+    at finishProbe (/home/user/wt-fix/tools/engine/finishProbe.ts:86:19)
+    at finishVerdict (/home/user/wt-fix/tools/engine/finishProbe.ts:327:16)
+3-1 seed 7 easy: refuse 0, climbDown a closed floor whose only way down is a climb down (easy): the floor at y 1782 (piece #9), 20 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1782 to 2129)
+3-1: seeds 4,7: threw 2
+EXIT 0
