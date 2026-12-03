@@ -107,7 +107,8 @@ Dumps: logs/dump-ruleA-795933d73.txt (perchshot-b.mjs, the frame's REAL drawImag
 - stills/ruleA-9-1-L1-normal-p54-side.png: feet 326.0, grounded True, piece top 326.0, walk line 326 (offset 0), k 0.422, frame [15599, 322, 128, 160], stump walk span [15631, 15697] in box 15574-15794; drawn just before it (the bough slices and trunk, dest x y w h): [[15622, 315, 84, 138], [15622, 183, 84, 138], [15559, 324, 37, 47], [15595, 324, 174, 47], [15769, 324, 43, 47]]
 - stills/ruleA-4-2-L1-normal-p8-side.png: feet 329.0, grounded True, piece top 329.0, walk line 329 (offset 0), k 0.765, frame [1001, 219, 260, 325], stump walk span [1078, 1193] in box 1082-1252; drawn just before it (the bough slices and trunk, dest x y w h): [[1080, 417, 84, 167], [1080, 256, 84, 167], [1077, 326, 17, 30], [1093, 326, 147, 30], [1240, 326, 18, 30]]
 - Bough top: drawBranchArt's own rule (protoArt.ts drawBranchArt: the bark top 2 px under the walkable top); the dump records the bough's slices' dest rects, not its bark line: the next member adds the bough's bark-top y to the dump (the lead asked for it).
-- W10 10-1 (the lead asked for it at the capped 1.8 Pokey, beside ENG-PERCH-a's uncapped MOCK-after-10-1): shooting at the line (logs/dump-ruleA-10-1-795933d73.txt, stills/ruleA-10-1-*).
+- stills/ruleA-10-1-L1-normal-p51-up.png (W10 at the row's capped 1.8 Pokey, the lead asked for it beside ENG-PERCH-a's uncapped stills/MOCK-after-10-1-L1-normal-p51-up.png; logs/dump-ruleA-10-1-795933d73.txt): feet 352.6, grounded True, piece top 352.6, walk line 352.6 (offset 0), k 0.303, frame [15392, 323, 73, 160], shelf walk span [15393, 15465] in box 15339-15559
+- stills/ruleA-10-1-L1-normal-p51-side.png (W10 at the row's capped 1.8 Pokey, the lead asked for it beside ENG-PERCH-a's uncapped stills/MOCK-after-10-1-L1-normal-p51-up.png; logs/dump-ruleA-10-1-795933d73.txt): feet 352.6, grounded True, piece top 352.6, walk line 352.6 (offset 0), k 0.303, frame [15392, 323, 73, 160], shelf walk span [15393, 15465] in box 15339-15559
 
 ## Function table (for the 12-04 6 PM batch; neighbours: ENG-EASY31-c tower.ts rule 4d, ENG-INTRO31-d pipeline.ts/engine.ts/vineTop.ts,
 ## ENG-WALL31-d tower.ts BAND: none of their files is touched here)
@@ -132,7 +133,11 @@ Each still opened and looked at the way Matt will see it on a phone. These are (
   right. Its twisted body runs down and left in front of the climb's blue-grey pillar and ends over the ground. The pillar's square top
   stands about 60 px over the floor beside him. Its pillar is drawn the same way on the base, so that is not from this change, but the
   next member checks it against ENG-PERCH-a's before-4-2 still. MILD ROUGH.
-- Not done in this box: the W3, W5, W10 AFTER stills; W2 and W6-W8 unchanged (none is drawn on a listed stage, ENG-PERCH-a drawpath).
+- ruleA-10-1 up / side (W10, capped 1.8 Pokey, k 0.303): he stands on the iron grate bough, and the rusty post's small shelf sits under
+  his feet at the grate's left end, one floor (352.6 = 352.6, grounded). The shelf is small (72 units) but the grate carries the floor, so
+  it reads as a post holding up a grate. Reads RIGHT ON TOP, and to my eye truer to his scale than a's uncapped 4.9 Pokey post. ROUGH:
+  the post's bottom ends in the air over the scaffold and the water. That is (c).
+- Not done in this box: the W3 and W5 AFTER stills; W2 and W6-W8 unchanged (none is drawn on a listed stage, ENG-PERCH-a drawpath).
 
 ## Learned
 - A painter must never wait on a lazy load to say it is ready: protoArtReady gates every painted piece, so making it wait on a 200 KB
