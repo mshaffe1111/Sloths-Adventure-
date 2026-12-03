@@ -80,6 +80,22 @@ B. OWED TO THE LEAD, in order: (1) the proofs on the FINAL head 6b0455673 (or la
    merge ENG-PERCH-b's 3-1 perch had piece top 2696: find its piece id with ENG-PERCH-a/tools/perchscan.mts on the merge). Message
    '@parent' the hash with every count line. Deadline for the lead: about 8:15 PM ET.
 
+## FROZEN (code head 6b0455673; proofs on branch head 8c34e999c = that code + report/logs; each alone, in a clean worktree)
+- lock vs ENG-PERCH-d/logs/lock-1451a3bfa.txt: `lock: 102/102 stages unchanged` EXIT 0 (logs/lock-run-8c34e999c.txt). IDENTICAL.
+- readers (tools/readers-list-e.txt, + climbTop) vs ENG-PERCH-b/logs/readers-base-1451a3bfa.txt: 37 files; 32 the same as the base row for
+  row; 0 differ; 5 new with no base row, all green (perchFooting 1/1, perchBody 2/2, perchVine 1/1, catalogMerge 1/1, climbTop 1/1); EXIT 0
+  (logs/readers-8c34e999c.txt, readers-8c34e999c-vs-base.txt). The one red row is pre-existing and the same on the base:
+  src/game/mixer/stumps.test.ts `tests 3 pass 2 fail 1 (exit 1)` (in no workflow).
+- seedlist 1-4 --check: `seedlist 1-4: PASS (100 seeds, each clean on both settings)` EXIT 0 (logs/seedlist-1-4-8c34e999c.txt).
+- drawcheck: `PASS (918 s; ...)` EXIT 0 (logs/drawcheck-8c34e999c.txt).
+- paintcheck: `paintcheck: PASS, no new painted style falls through to code terrain (383 known ids seen, R-165.292; 0 known depth steps
+  seen, R-165.487)` EXIT 0 (logs/paintcheck-8c34e999c.txt).
+- climbTop RED on 82fd17510 `# tests 1 # pass 0 # fail 1` EXIT 1; GREEN on 6b0455673 `# tests 1 # pass 1 # fail 0` EXIT 0; perchVine 1/1,
+  perchBody 2/2, perchFooting 1/1, tsc EXIT 0 (logs/*-6b0455673.txt).
+- the full unit suite: the first run was CUT by the container's restart (logs/unit-full-8c34e999c-CUT-by-restart.txt: UNRUN); re-run
+  started 6:5x PM ET (tools/suite-e.sh; logs/unit-full-8c34e999c.txt): UNRUN until its EXIT line.
+- NOT RUN here: timecheck and roadmapcheck (a shallow clone; CI runs them with fetch-depth 0).
+
 ## What was done (each with its counts line; every run alone, in a clean worktree, never the edit tree)
 ### Step 1: W1's ghost vine (code cba0e0656)
 - **Read (a) is not buildable cleanly.** trunkVine() (protoArt.ts:1635, made for the falls pillar) keeps 94% of W1's trunk picture
