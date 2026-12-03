@@ -1,13 +1,12 @@
 # KIT-W3a-ar REPORT (R-165.664: Dot's tips on 3-1 fire where their thing is)
 
-## EXACT NEXT STEP (stamped 7:57 PM ET Wed 12-02, box at its line)
-1. WAIT for the lead's ruling on the second hold ("Open" below: A, B or C). DONE is NOT met: on seed 4 (list index 1) and on index 4,
-   before AND after, upright and sideways, Normal and Easy, at +3 s the bubble holds the start's teach 'Stand still. Glowworms wake for
-   still sloths!' with +1 waiting (the climb-down); at +1 s no bubble (stills-firstClimbDown-idx1.txt, stills-firstClimbDown.txt).
-2. On ruling A: plant in dotGuide.test (RED on c98c096bf+), change GuideQueue.cutsIn so a lesson for the way on from where he stands may
-   come in over a stage teach line read its reading time; re-run the 46 readers each alone vs readers-69dfc4fdb.txt, teachFirstScan,
-   tipwalk, storyTipScan, clipcheck; re-shoot index 1 and 4 with shots31.mjs firstClimbDown.
-3. The full-list bubble sweep the lead asked for (every layout, text only) needs the lead's call on scope: about 11 hours one at a time.
+## EXACT NEXT STEP (stamped 7:58 PM ET Wed 12-02): HANDED OVER, this member stops
+The lead ruled (A) on the second hold: the climb-down at a way-down top, flagged on the line, may cut in over a stage teach card once it
+has been up its readFloor; the cut card counts as heard; no other lesson cuts in over a teach line. That fix AND the sweep (headless over
+ALL of 3-1's list: real engine + lessons + GuideQueue; built-page stills for index 1 and 4 only) went to KIT-W3a-as, branch
+t-kit-w3a-as from c98c096bf. Its bases: readers-69dfc4fdb.txt (46/46 fail 0), teachFirstScan-69dfc4fdb.txt (0/720),
+stills-firstClimbDown-idx1.txt and stills-firstClimbDown.txt (the BEFORE of the hold), shots31.mjs firstClimbDown (the shooter).
+All runs started in this container finished and are committed. Nothing is left running.
 
 ## What was wrong (the ROOT) and the fix (SHARED CODE, separate commits, no 3-1 data commit)
 - src/game/lessons.ts pickLesson checked the grab lesson ('climb': "Flick up into the trunk to grab it.") BEFORE the climb-down,
