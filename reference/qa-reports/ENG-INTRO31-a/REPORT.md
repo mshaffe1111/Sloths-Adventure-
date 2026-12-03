@@ -1,14 +1,40 @@
 # ENG-INTRO31-a: R-165.663, the first climb-down TAUGHT BY SHAPE (an introduce beat) on every down tower
 
-## EXACT NEXT STEP (stamped 2:31 PM ET, Thu 12/3)
-WAITING FOR THE LEAD'S GO on the PLAN below (show first: a big screen change). Nothing in src/ has been touched. Once the lead says go:
-1. Write toy T0 (an engine fact, RED on the base by reading engine.ts:2297-2318): on a down-tower toy, Pokey stands on a floor with a
-   trunk rising 110 px out of it and going on down, and holds DOWN. Today nothing happens: `downAtTop` needs his feet within 14 px of the
-   trunk's top (engine.ts `p.y <= nearTreeVine.topY + 14`), and a grounded down grabs nothing else. UP grabs it (taught), and climbing
-   already passes down through the floor he stood on (today's flush-top climb-down does exactly that). So build A needs one engine.ts rule:
-   "down, standing where a trunk passes his feet and goes on below them, climbs down it" (STAGE-RULES: straight up/down on a vine always
-   climbs). The D168 text-readers run before that push (expected 224, base LAND-1202-a p03).
-2. Then toys T1-T4 RED on 1451a3bfa, the base logs (every test that reads tower.ts, each alone), the fix, the lock and the kit-merge proof.
+## EXACT NEXT STEP (stamped 2:38 PM ET, Thu 12/3)
+The lead's GO arrived this box, with these rulings. (a) BUILD A, RISE 110: down on the floor where a CLIMBABLE trunk passes his feet
+climbs it, scoped to climbables only. The top is not cut flat, and the light is drawn at the risen top. (b) EVERY way-down trunk rises;
+the first is also the introduce beat. (c) The first way-down trunk he MEETS is the introduce (the start ledge's optional turn trunk at
+x 1077/1085 comes before n3's): ruled in the generator, refused by name. Kit side, named for the kit and not edited by me: Dot's
+climb-down lesson picks the marked introduce trunk, and 'tip-still' moves to the first shelf. No src change yet; the box ran out after
+the base logs.
+THE NEXT BOX, in order (branch t-eng-intro31 at this commit; the base is 1451a3bfa):
+1. RED toys first, each run on 1451a3bfa, logs as .txt ending EXIT n:
+   - T0 realPlay (engine.ts): on a down-tower toy, Pokey stands where a tree_climb trunk passes his feet and goes on down (top 110 px
+     over his floor) and holds DOWN: he climbs down to the storey below. It is RED today: downAtTop needs `p.y <= nearTreeVine.topY + 14`
+     (engine.ts around 2297). The other way, both must do exactly what they did: DOWN on plain floor, and DOWN in a bush.
+   - T1 (tower.ts): on the down fixture (toyTower.ts towerCfg('5-93', 'sprint', 'down'), upKit, seeds 1-6; it lays way-down trunks with
+     floors at their tops, e.g. seed 1: x 1236 1337-2010 on floor 212-1280), EVERY way-down trunk's top is RISE (TOWER.rise = 110) over
+     its floor, and its bottom still reaches the storey below (stopVines does not cut it at the floor it rises out of).
+     "Way-down trunk" means a tree_climb whose top is level (2 px) with wood he stands on and which goes on down. RED today: flush.
+   - T2: the up fixture changes nothing, and neither do vines that are not way-down trunks.
+   - T3: the introduce is the FIRST MET way-down trunk (route order: tower.ts firstMet/routeAt, never "highest" or "first by x", D130).
+     It is marked on the stage. Plant a hurt bed on its storey, a tip socket within one view of it, or a first mechanic there: each is
+     refused by name (a TowerRefusal). A closed storey with no trunk reaching below is refused by name.
+   - T4 walledEnd: a risen trunk is a Vine (vineType 'tree_climb'), never a Platform. walledEnd (tower.ts:1475) reads platforms only, so
+     it cannot read the trunk as a wall. A toy proves it, and so do ENG-WALL31-a's readers on the merge. No platform is added for the
+     trunk; if the art needs one, ASK the lead first.
+2. The fix: TOWER.rise, a raise pass next to stopVines (pipeline.ts:3389-3390, both the routed and the unrouted way), the stopVines/
+   vineCuts skip for the trunk's own floor, the introduce pick and its verdict, the engine.ts down rule (climbables only), and the
+   renderer: the trunk-top cut and the lit hole at the risen top.
+3. Proof: the D168 text-readers before the engine.ts push (expected 224, base reference/qa-reports/LAND-1202-a/logs/p03-d168-text-readers.txt
+   on origin/t-batch-1202). Every engine.ts and tower.ts reader alone, against the base counts below. Then the lock: --check against
+   /tmp/claude-0/.../scratchpad/lock-base-1451a3bfa.json if that container lives; else rerun --out on 1451a3bfa (log:
+   base-1451a3bfa/lockall-base.txt). SHIPPED stages where a trunk passes a floor at his feet (found BY DATA over every listed stage,
+   not by memory) each get seedlist --check and castBots before/after. Then the kit merge: the finish verdict on 3-1's list (Normal and
+   Easy), and AFTER stills at the same spots.
+
+BASE COUNTS on 1451a3bfa (every test that imports tower.ts, each alone, base-1451a3bfa/*.txt, readers.txt): 20 files, 187 pass, 0 fail,
+0 todo, 20 EXIT 0. engine.ts readers: not yet run (next box, before the engine.ts edit).
 
 ## 1. What was looked at (BEFORE: fresh loads of the BUILT page)
 Build: a development build (NODE_ENV=development, --mode development, for the __engine hook) of a scratch merge of t-eng-intro31
@@ -105,6 +131,11 @@ same four spots.
   with a floor at its top, which is the start ledge's optional turn trunk. The finish probe means the first CLOSED floor, the one he must
   climb down from. The introduce beat must be keyed to the probe's meaning. Any tool that says "first trunk-down" should say which one.
 
+- Twelve headless phones at once crash the page ('Target crashed'), so two shot logs were lost; four at a time ran clean. I also ran the
+  base tests three at a time beside lockall, more than the two heavy runs D123 allows. None timed out (20 of 20 EXIT 0), but the next box
+  keeps to two.
+
 ## Lessons applied
 Show first (no build before the lead's go). Check the fact before acting: the closed floor was traced on the real engine (the probe),
-not taken from the brief's "near y 2600". The brief's y matches neither layout; the real first is y 1771-1772.
+not taken from the brief's "near y 2600". The brief's y matches neither layout; the real first is y 1771-1772. D173: every still is from a fresh load of a built page. D159: the lock base is named by hash (1451a3bfa). D130: the
+introduce is picked by route order (first met), not by height or x. D168: whole reader files, each alone, base first.

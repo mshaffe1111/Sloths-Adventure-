@@ -1,0 +1,21 @@
+cameraFollow.test.ts # pass 14 # fail 0 # todo 0  EXIT 0
+cameraWall.test.ts # pass 3 # fail 0 # todo 0  EXIT 0
+easyRouted.test.ts # pass 1 # fail 0 # todo 0  EXIT 0
+glowStops.test.ts # pass 3 # fail 0 # todo 0  EXIT 0
+legs.test.ts # pass 10 # fail 0 # todo 0  EXIT 0
+camRepick.test.ts # pass 8 # fail 0 # todo 0  EXIT 0
+firstMet.test.ts # pass 2 # fail 0 # todo 0  EXIT 0
+towerBedEnds.test.ts # pass 13 # fail 0 # todo 0  EXIT 0
+tower.test.ts # pass 60 # fail 0 # todo 0  EXIT 0
+legsLay.test.ts # pass 10 # fail 0 # todo 0  EXIT 0
+towerCatchWater.test.ts # pass 2 # fail 0 # todo 0  EXIT 0
+towerBeds.test.ts # pass 2 # fail 0 # todo 0  EXIT 0
+towerMend.test.ts # pass 14 # fail 0 # todo 0  EXIT 0
+waterWarnRouted.test.ts # pass 2 # fail 0 # todo 0  EXIT 0
+w1Arc14.test.ts # pass 12 # fail 0 # todo 0  EXIT 0
+w2DryGap.test.ts # pass 3 # fail 0 # todo 0  EXIT 0
+towerBots.test.ts # pass 9 # fail 0 # todo 0  EXIT 0
+qaW123.test.ts # pass 8 # fail 0 # todo 0  EXIT 0
+towerFoot.test.ts # pass 1 # fail 0 # todo 0  EXIT 0
+w3.test.ts # pass 10 # fail 0 # todo 0  EXIT 0
+ALL DONE
