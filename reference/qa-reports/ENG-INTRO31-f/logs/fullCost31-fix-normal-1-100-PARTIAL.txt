@@ -1,0 +1,3 @@
+normal seed 44: risen 101; intro none; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 51 risen 101; the full rise is 110)
+normal seed 62: risen 101 101; intro none; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 725 risen 101, x 675 risen 101; the full rise is 110)
+normal seed 73: risen 101 101; intro none; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 167 risen 101, x 1222 risen 101; the full rise is 110)

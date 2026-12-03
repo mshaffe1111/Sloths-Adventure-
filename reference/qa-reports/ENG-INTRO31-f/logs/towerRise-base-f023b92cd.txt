@@ -1,0 +1,49 @@
+TAP version 13
+# Subtest: T1: going down, every way-down trunk rises TOWER.rise over the floor it passes, and still reaches the storey below
+not ok 1 - T1: going down, every way-down trunk rises TOWER.rise over the floor it passes, and still reaches the storey below
+  ---
+  duration_ms: 5780.369127
+  type: 'test'
+  location: '/tmp/claude-0/s/438234509677/scratchpad/base/src/game/gen2/towerRise.test.ts:41:1'
+  failureType: 'testCodeFailure'
+  error: 'seed 1: the trunk at x 1073 rises out of its floor at y 6683 (top 6683, flush)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/438234509677/scratchpad/base/src/game/gen2/towerRise.test.ts:50:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: T2: the other way: an up tower lays no risen trunk and no introduce (the lock proves every other vine kept: lockall --check)
+ok 2 - T2: the other way: an up tower lays no risen trunk and no introduce (the lock proves every other vine kept: lockall --check)
+  ---
+  duration_ms: 4384.723056
+  type: 'test'
+  ...
+# Subtest: T3: the introduce is the first way-down trunk he MEETS by route (firstMet), marked on the stage
+ok 3 - T3: the introduce is the first way-down trunk he MEETS by route (firstMet), marked on the stage
+  ---
+  duration_ms: 64157.492948
+  type: 'test'
+  ...
+# Subtest: T4: a risen trunk stays a Vine (tree_climb) and no platform is laid for it
+ok 4 - T4: a risen trunk stays a Vine (tree_climb) and no platform is laid for it
+  ---
+  duration_ms: 67807.7918
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 142472.470612
+EXIT 1

@@ -1,7 +1,7 @@
 // ENG-INTRO31-f (2): way C's cost. 3-1 draft raw rolls seeds A-B x both settings: rolls whose way-down trunks rose but NONE at the full
 // rise (TOWER.rise), the shape ruling (d) refuses by name ('no full-rise lesson trunk'), named by seed; and every introduce/full-rise
 // line from the built stage's towerMiss. Read-only. Run from the repo root of the tree judged:
-//   npx tsx reference/qa-reports/ENG-INTRO31-f/fullCost31.ts (run as probe/fullCost31.ts in the scratch worktree) <A> <B>
+//   npx tsx reference/qa-reports/ENG-INTRO31-f/fullCost31.ts <A> <B> [normal|easy] (run as probe/fullCost31.ts in the scratch worktree)
 import '../../../src/game/headlessDom.ts';
 import { readyDraft } from '../../../tools/engine/draft.ts';
 import { generateAllLevels } from '../../../src/game/worldsData.ts';
@@ -13,7 +13,8 @@ import type { Platform, Vine } from '../../../src/game/types.ts';
 const DRAFT = '3-1', A = Number(process.argv[2] ?? 1), B = Number(process.argv[3] ?? 200);
 readyDraft(DRAFT);
 const cfg = generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!;
-for (const d of ['normal', 'easy'] as const) {
+const ONLY = process.argv[4];
+for (const d of (['normal', 'easy'] as const).filter((x) => !ONLY || x === ONLY)) {
   const noFull: number[] = [], named: number[] = [], threw: number[] = [];
   let withRisen = 0, intro = 0, n = 0;
   for (let seed = A; seed <= B; seed++) {

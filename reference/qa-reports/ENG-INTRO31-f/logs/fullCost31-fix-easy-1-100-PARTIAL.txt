@@ -1,0 +1,5 @@
+easy seed 21: risen 101 101 101 71; intro none; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 151 risen 101, x 969 risen 101, x 1192 risen 101, x 462 risen 71; the full rise is 110)
+easy seed 27: risen 89 74 101; intro none; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 219 risen 89, x 976 risen 74, x 673 risen 101; the full rise is 110)
+easy seed 44: risen 93 68 51 110 110 101 101 101 101; intro 9; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 51 risen 101; the full rise is 110)
+easy seed 62: risen 79 101 101 83 101 110 101; intro 24; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 725 risen 101, x 675 risen 101; the full rise is 110)
+easy seed 73: risen 66 101 110 101 110 101 101 101; intro 8; named tower: no full-rise lesson trunk: every risen way-down trunk is capped (x 167 risen 101, x 1222 risen 101; the full rise is 110)

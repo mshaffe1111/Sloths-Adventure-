@@ -1,0 +1,2 @@
+normal seed 44: risen 101; intro none; named NO
+EXIT 143
