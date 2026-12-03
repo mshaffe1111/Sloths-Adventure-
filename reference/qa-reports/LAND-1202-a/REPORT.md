@@ -119,3 +119,7 @@ law 22 (the roadmapcheck red is reported, not loosened or re-pinned).
   EXIT 2 here, then g09b PASS after the unshallow.
 - gates.md: the tool gates that read git output through execFileSync need a size plant (roadmapcheck's ENOBUFS, g08d); the tools lane
   the lead started owns it.
+
+## Landed
+
+8:08 PM ET Wed 12-02: t-eng-w3 = 1451a3bfa9ccecaabf4ffdb9db677588fe796d73, a fast-forward from c8a6ee28d (origin/t-eng-w3 re-fetched as c8a6ee28d15b just before; `git push origin t-batch-1202:t-eng-w3`, no force; `git ls-remote` shows both t-eng-w3 and t-batch-1202 at 1451a3bfa). The lead has the landing message with every count line. This commit (the landed hash, on t-batch-1202 only) is the last of this box. Scratch worktree removed after.
