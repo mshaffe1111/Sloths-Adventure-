@@ -1,0 +1,5 @@
+seedlist 3-1 worker 2/4: 25 kept of 32 tried, 2141 s -> /tmp/claude-0/s/466118419078/scratchpad/list31/p2.json
+  the finish probe (R-165.662): 7 tried seeds refused ('no way to the exit'); REPORTED, 'a closed floor whose only way down is a climb down' on 25 of 25 kept (normal), 25 of 25 (easy)
+  yield, graph w3-31-arc: 25 kept of 32 fresh seeds tried (78%); refused by: no way to the exit (the finish probe, R-165.662) 5, the first climb-down is not an introduce (normal): the trunk at x # of 2, the first climb-down is not an introduce (easy): the trunk at x # off  1
+EXIT 0
+(worker 2 had already finished: EXIT 0 above; workers 0, 1, 3 were stopped by PID)
