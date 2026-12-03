@@ -51,7 +51,11 @@ const spot = await page.evaluate((what) => {
     const ts = V.filter((v) => v.vineType === 'tree_climb' && P.some((p) => Math.abs(p.y - v.topY) <= 14 && v.x >= p.x + 16 && v.x <= p.x + p.width - 16)).sort((a, b) => a.topY - b.topY);
     const v = ts[0]; if (!v) return null;
     const p = P.find((p) => Math.abs(p.y - v.topY) <= 14 && v.x >= p.x + 16 && v.x <= p.x + p.width - 16);
-    const side = v.x - p.x > 80 ? -1 : 1;
+    // (box aq: the pin stays inside the tower walls, where he can stand: box an's rule put him at 1298 past a wall at 1260 on roll 4)
+    const Wl = e.walls || { minX: 20, maxX: st.config.levelWidth - 20 };
+    let side = v.x - p.x > 80 ? -1 : 1;
+    if (v.x + side * 62 > Wl.maxX - 22) side = -1;
+    if (v.x + side * 62 < Wl.minX + 22) side = 1;
     return { x: Math.round(v.x + side * 62), y: Math.round(p.y), info: 'first trunk top (highest, the route order down) ' + Math.round(v.x) + ' ' + Math.round(v.topY) + '-' + Math.round(v.bottomY) + ' on piece ' + Math.round(p.x) + '-' + Math.round(p.x + p.width) + ' of ' + ts.length };
   }
   if (what === 'thorn') {

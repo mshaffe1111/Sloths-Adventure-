@@ -1,0 +1,22 @@
+3-1 SHIPPING build layout 0 normal up start: page errors 0 -> reference/qa-reports/KIT-W3a/boxaq/stills/31-8d46cf1f3-ship-up-start.jpg
+3-1 layout 1 (roll 4) normal up trunk0: first trunk top (highest, the route order down) 1236 1772-2119 on piece 1210-1280 of 9, pinned 1298,1772; sky asleep (wake not asked); page errors 0 -> reference/qa-reports/KIT-W3a/boxaq/stills/31-8d46cf1f3-dev-up-trunk0.jpg
+3-1 layout 1 (roll 4) normal up wall: right wall 1260, its trunk 1236 1772-2119 on piece 1210-1280 of 7 wall trunks, pinned 1190,1772; sky asleep (wake not asked); page errors 0 -> reference/qa-reports/KIT-W3a/boxaq/stills/31-8d46cf1f3-dev-up-wall.jpg
+3-1 layout 1 (roll 4) normal up bedend@760,2407: the traced trim end, pinned, pinned 760,2407; sky asleep (wake not asked); page errors 0 -> reference/qa-reports/KIT-W3a/boxaq/stills/31-8d46cf1f3-dev-up-bedend.jpg
+3-1 layout 1 (roll 4) normal up skybefore: before the sky lip 315-485 y 10118, 140 px short, pinned 175,10118; sky asleep (wake not asked); page errors 0 -> reference/qa-reports/KIT-W3a/boxaq/stills/31-8d46cf1f3-dev-up-skybefore.jpg
+3-1 layout 1 (roll 4) normal up skyafter: sky lip 315-485 y 10118, pinned 400,10118; sky woken (wake woke); page errors 0 -> reference/qa-reports/KIT-W3a/boxaq/stills/31-8d46cf1f3-dev-up-skyafter.jpg
+3-1 layout 1 (roll 4) normal up exit: exit totem 1225,11194, pinned 1085,11194; sky asleep (wake not asked); page errors 0 -> reference/qa-reports/KIT-W3a/boxaq/stills/31-8d46cf1f3-dev-up-exit.jpg
+3-1 SHIPPING build layout 0 normal side start: page errors 0 -> reference/qa-reports/KIT-W3a/boxaq/stills/31-8d46cf1f3-ship-side-start.jpg
+3-1 layout 1 (roll 4) normal side trunk0: first trunk top (highest, the route order down) 1236 1772-2119 on piece 1210-1280 of 9, pinned 1298,1772; sky asleep (wake not asked); page errors 0 -> reference/qa-reports/KIT-W3a/boxaq/stills/31-8d46cf1f3-dev-side-trunk0.jpg
+3-1 layout 1 (roll 4) normal side wall: right wall 1260, its trunk 1236 1772-2119 on piece 1210-1280 of 7 wall trunks, pinned 1190,1772; sky asleep (wake not asked); page errors 0 -> reference/qa-reports/KIT-W3a/boxaq/stills/31-8d46cf1f3-dev-side-wall.jpg
+3-1 layout 1 (roll 4) normal side bedend@760,2407: the traced trim end, pinned, pinned 760,2407; sky asleep (wake not asked); page errors 0 -> reference/qa-reports/KIT-W3a/boxaq/stills/31-8d46cf1f3-dev-side-bedend.jpg
+3-1 layout 1 (roll 4) normal side skybefore: before the sky lip 315-485 y 10118, 140 px short, pinned 175,10118; sky asleep (wake not asked); page errors 0 -> reference/qa-reports/KIT-W3a/boxaq/stills/31-8d46cf1f3-dev-side-skybefore.jpg
+3-1 layout 1 (roll 4) normal side skyafter: sky lip 315-485 y 10118, pinned 400,10118; sky woken (wake woke); page errors 0 -> reference/qa-reports/KIT-W3a/boxaq/stills/31-8d46cf1f3-dev-side-skyafter.jpg
+3-1 layout 1 (roll 4) normal side exit: exit totem 1225,11194, pinned 1085,11194; sky asleep (wake not asked); page errors 0 -> reference/qa-reports/KIT-W3a/boxaq/stills/31-8d46cf1f3-dev-side-exit.jpg
+EXIT 0
+# RE-SHOT (KIT-W3a-aq): trunk0 up and side. The first shots pinned Pokey at 1298, PAST the right wall at 1260 (box an's side rule;
+# a place he cannot stand: the upright still cut him at the screen edge, the shooter's fault, not the game's). shots31.mjs now keeps
+# the pin inside the walls; the two files above are overwritten:
+3-1 layout 1 (roll 4) normal up trunk0: first trunk top (highest, the route order down) 1236 1772-2119 on piece 1210-1280 of 9, pinned 1174,1772; sky asleep (wake not asked); page errors 0
+3-1 layout 1 (roll 4) normal side trunk0: first trunk top (highest, the route order down) 1236 1772-2119 on piece 1210-1280 of 9, pinned 1174,1772; sky asleep (wake not asked); page errors 0
+STILLS counts: 14 of 14 shot (2 shipping 'start' + 12 development spots), every pinned one 'roll 4', page errors 0 in all
+EXIT 0

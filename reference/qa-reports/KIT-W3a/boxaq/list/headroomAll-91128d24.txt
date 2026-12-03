@@ -1,0 +1,3 @@
+# headroomAll.mts (boxan, w3.test headRoomHits verbatim) over all listed, both settings; base boxan/list/headroomAll-dd6455a52.txt (9 of 200)
+HEADROOM counts: 0 of 200 listed rolls breach (normal 0 of 100, easy 0 of 100); 0 pairs
+EXIT 0
