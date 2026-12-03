@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: pacer behind the banks 1: drawn BEFORE the bank's face, where a bank stands over its lane (layer 'under', before the ground in the engine's frame)
+ok 1 - pacer behind the banks 1: drawn BEFORE the bank's face, where a bank stands over its lane (layer 'under', before the ground in the engine's frame)
+  ---
+  duration_ms: 342.059529
+  type: 'test'
+  ...
+# Subtest: pacer behind the banks 2 (HOME_CODE): swept along its whole leg, nothing of it shows over a bank that stands over its lane; over a river it shows, its waterline on THAT river's surface
+ok 2 - pacer behind the banks 2 (HOME_CODE): swept along its whole leg, nothing of it shows over a bank that stands over its lane; over a river it shows, its waterline on THAT river's surface
+  ---
+  duration_ms: 464.690228
+  type: 'test'
+  ...
+# Subtest: pacer behind the banks 2 (POST_CODE): swept along its whole leg, nothing of it shows over a bank that stands over its lane; over a river it shows, its waterline on THAT river's surface
+ok 3 - pacer behind the banks 2 (POST_CODE): swept along its whole leg, nothing of it shows over a bank that stands over its lane; over a river it shows, its waterline on THAT river's surface
+  ---
+  duration_ms: 453.980397
+  type: 'test'
+  ...
+# Subtest: pacer behind the banks 3: the leg's rivers stand at different heights, and it rides each one's own surface (never the lowest everywhere)
+ok 4 - pacer behind the banks 3: the leg's rivers stand at different heights, and it rides each one's own surface (never the lowest everywhere)
+  ---
+  duration_ms: 121.155334
+  type: 'test'
+  ...
+# Subtest: pacer seen at both ends: waiting at its race point (before he sets it off) and docked, its whole hull is drawn over the river it lies on; home and post, both settings, seeds 1-6
+ok 5 - pacer seen at both ends: waiting at its race point (before he sets it off) and docked, its whole hull is drawn over the river it lies on; home and post, both settings, seeds 1-6
+  ---
+  duration_ms: 2398.504129
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4832.713779

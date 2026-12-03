@@ -1,0 +1,26 @@
+TAP version 13
+# Subtest: the fixtures are real band shapes (each unmended lay left an end in the band when captured)
+ok 1 - the fixtures are real band shapes (each unmended lay left an end in the band when captured)
+  ---
+  duration_ms: 0.845129
+  type: 'test'
+  ...
+# Subtest: towerCatches leaves no run end in the wrong-OPEN band, or refuses the roll by name
+ok 2 - towerCatches leaves no run end in the wrong-OPEN band, or refuses the roll by name
+  ---
+  duration_ms: 11043.089139
+  type: 'test'
+  ...
+# refused by name: 3-1 layout 11 normal (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 719 @8323 (left) has the wood at x 463-691 @8311 (24 px) 28 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the trim 
+# refused by name: 3-1 layout 96 normal (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 653 @10046 (right) has the wood at x 697-877 @10030 (24 px) 44 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# 30 fixtures: laid 28, refused by name 2, band ends left 0
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11331.339725
+EXIT 0

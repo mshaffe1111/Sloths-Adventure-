@@ -1,0 +1,24 @@
+TAP version 13
+# Subtest: the three players read the help as the engine does (fresh Normal: the stage's own early help only; Easy and just after: all of it)
+ok 1 - the three players read the help as the engine does (fresh Normal: the stage's own early help only; Easy and just after: all of it)
+  ---
+  duration_ms: 1.101228
+  type: 'test'
+  ...
+# Subtest: every OPEN end the lay makes, with step-on wood past it, does the same on every setting, help level and phase (or the roll is refused by name)
+ok 2 - every OPEN end the lay makes, with step-on wood past it, does the same on every setting, help level and phase (or the roll is refused by name)
+  ---
+  duration_ms: 13479.777876
+  type: 'test'
+  ...
+# 30 fixtures: ends flown 23 (x 3 settings x 20 phases), refused by name 2, ends whose outcome depends on the setting or the phase 0; HANG.off 15.84
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14953.298447
+EXIT 0

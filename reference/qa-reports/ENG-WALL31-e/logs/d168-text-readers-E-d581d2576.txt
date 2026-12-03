@@ -1,0 +1,20 @@
+# tree: t-eng-wall31-e d581d2576 (tower.ts BAND by rise); clean worktree; D168 16 files, c/d's list and order; expected 224, base reference/qa-reports/LAND-1202-a/logs/p03-d168-text-readers.txt on origin/t-batch-1202
+files 16; each alone
+src/game/gen2/hurtFloor.test.ts tests=16 pass=16 fail=0 EXIT 0
+src/audio/sfxGame.test.ts tests=5 pass=5 fail=0 EXIT 0
+src/game/bossTells.test.ts tests=12 pass=12 fail=0 EXIT 0
+src/game/bounceAura.test.ts tests=3 pass=3 fail=0 EXIT 0
+src/game/chasePiece.test.ts tests=19 pass=19 fail=0 EXIT 0
+src/game/dotTips.test.ts tests=14 pass=14 fail=0 EXIT 0
+src/game/gen2/judgedTable.test.ts tests=6 pass=6 fail=0 EXIT 0
+src/game/gen2/seedListChunk.test.ts tests=2 pass=2 fail=0 EXIT 0
+src/game/gen2/verdicts.test.ts tests=35 pass=35 fail=0 EXIT 0
+src/game/movesJournal.test.ts tests=5 pass=5 fail=0 EXIT 0
+src/game/pacerBehindBanks.test.ts tests=5 pass=5 fail=0 EXIT 0
+src/game/pieceHook.test.ts tests=8 pass=8 fail=0 EXIT 0
+src/game/playerText.test.ts tests=77 pass=77 fail=0 EXIT 0
+src/game/w5QA5.test.ts tests=10 pass=10 fail=0 EXIT 0
+src/game/weatherDrift.test.ts tests=4 pass=4 fail=0 EXIT 0
+src/game/cameraWall.test.ts tests=3 pass=3 fail=0 EXIT 0
+TOTAL tests=224 pass=224
+EXIT 0

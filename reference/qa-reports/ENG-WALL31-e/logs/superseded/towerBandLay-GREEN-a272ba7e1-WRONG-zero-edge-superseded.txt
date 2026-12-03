@@ -1,0 +1,54 @@
+TAP version 13
+# Subtest: the fixtures are real band shapes (each unmended lay left an end in the band when captured)
+ok 1 - the fixtures are real band shapes (each unmended lay left an end in the band when captured)
+  ---
+  duration_ms: 0.651984
+  type: 'test'
+  ...
+# Subtest: towerCatches leaves no run end in the wrong-OPEN band, or refuses the roll by name
+ok 2 - towerCatches leaves no run end in the wrong-OPEN band, or refuses the roll by name
+  ---
+  duration_ms: 12396.58546
+  type: 'test'
+  ...
+# refused by name: 3-1 layout 2 easy (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1051 @927 (right) has the wood at x 939-1119 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 5 normal (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1057 @927 (right) has the wood at x 945-1125 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 8 normal (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1125 @2117 (left) has the wood at x 984-1164 @1214 (24 px) -39 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 11 normal (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1088 @927 (right) has the wood at x 976-1156 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 17 normal (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1051 @927 (right) has the wood at x 939-1119 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 28 easy (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1032 @927 (right) has the wood at x 920-1100 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 36 easy (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1105 @927 (right) has the wood at x 993-1173 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 37 easy (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1131 @2120 (left) has the wood at x 963-1143 @753 (24 px) -12 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tri
+# refused by name: 3-1 layout 46 easy (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1126 @2155 (left) has the wood at x 773-1166 @1057 (24 px) -40 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 47 easy (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1127 @2156 (left) has the wood at x 1007-1189 @927 (24 px) -62 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 48 easy (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1088 @927 (right) has the wood at x 976-1156 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 49 normal (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1046 @927 (right) has the wood at x 934-1114 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 55 normal (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1042 @927 (right) has the wood at x 930-1110 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 55 easy (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1042 @927 (right) has the wood at x 930-1110 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 58 normal (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1128 @2125 (left) has the wood at x 957-1137 @753 (24 px) -9 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the trim
+# refused by name: 3-1 layout 61 easy (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1079 @927 (right) has the wood at x 967-1147 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 63 easy (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1023 @927 (right) has the wood at x 911-1091 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 64 easy (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1025 @927 (right) has the wood at x 913-1093 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 70 normal (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1039 @927 (right) has the wood at x 927-1107 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 75 easy (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1083 @927 (right) has the wood at x 971-1151 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 83 easy (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1049 @927 (right) has the wood at x 937-1117 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 84 easy (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1124 @2152 (left) has the wood at x 798-1165 @1054 (24 px) -41 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 85 easy (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1089 @927 (right) has the wood at x 977-1157 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 88 easy (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1091 @927 (right) has the wood at x 979-1159 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 92 normal (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1074 @927 (right) has the wood at x 962-1142 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 95 normal (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1035 @927 (right) has the wood at x 923-1103 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 95 easy (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1035 @927 (right) has the wood at x 923-1103 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 96 normal (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1125 @2121 (left) has the wood at x 948-1128 @753 (24 px) -3 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the trim
+# refused by name: 3-1 layout 97 easy (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1014 @927 (right) has the wood at x 902-1082 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# refused by name: 3-1 layout 100 easy (found by the band property): tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 1021 @927 (right) has the wood at x 909-1089 @753 (24 px) -112 px off it: held on one setting or help level, a way off on another: no trim or slide clears it (the tr
+# 30 fixtures: laid 0, refused by name 30, band ends left 0
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12803.227155
+EXIT 0
