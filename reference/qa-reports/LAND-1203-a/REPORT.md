@@ -79,7 +79,9 @@ evaluate dumps every `[data-hud-fade]` piece's class and computed opacity. Shots
   46,49-78,84 over the badge 26,47-98,86: `vh-hang vh-medal-wrap vh-see` **opacity 0.62**; every heart 1 (his box is under them).
 - 3-1 UPRIGHT under the hearts (h-3-1-L3-up-heart): hearts 1, 2 and the badge `vh-see` **0.62** (his box overlaps all three). Under the
   badge (h-3-1-L3-up-medal, corner x2): heart 2 and the badge `vh-see` **0.62**. Page errors 0 in all four; each EXIT 0.
-- (b) the other world: 1-1 layout 0 sideways and upright, hearts and badge: RUNNING at the box line (logs/h-1-1-*.txt).
+- (b) the other world, 1-1 layout 0 (roll 791759), Normal, SIDEWAYS under the hearts (stills/1-1-L0-side-heart.jpg, corner x2
+  -corner-x2.png; logs/h-1-1-L0-side-heart.txt): cam 0,0, Pokey's box 9,7-41,41; hearts 1 and 2 `vh-see` **opacity 0.62**, the rest 1;
+  page errors 0, EXIT 0. The 1-1 badge and upright shots were running at the box line (logs/h-1-1-*.txt).
 
 ## Polish check
 
@@ -95,7 +97,9 @@ evaluate dumps every `[data-hud-fade]` piece's class and computed opacity. Shots
 - stills/3-1-L3-up-medal-corner-x2.png, upright: the faded badge reads; Pokey behind it reads. Named: the badge's DOM box starts at x -10
   upright (the plank's left end at the screen's edge); the batch moves no layout (hud.css adds only the two opacity floors; clipcheck runs
   in lane A), so this is the base's upright layout, to be compared with a base still if the lead asks.
-- The other world (1-1) and the 3-1 upright heart still: not yet looked at (the 1-1 shots ran at the line); the next box judges each one
+- stills/1-1-L0-side-heart-corner-x2.png, sideways on the bright jungle: the two faded hearts read clearly as hearts; the badge and the
+  other hearts are full. Staged the same way as 3-1 (Pokey above the canopy at the corner, part of his body behind the hearts).
+- The 1-1 badge and upright stills and the 3-1 upright heart still: not yet looked at (the 1-1 shots ran at the line); the next box judges each one
   before the land.
 
 ## Learned
