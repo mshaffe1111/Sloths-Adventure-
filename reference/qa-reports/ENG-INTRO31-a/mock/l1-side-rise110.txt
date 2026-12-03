@@ -1,0 +1,2 @@
+3-1 layout 1 (roll 4) normal side trunk0rise: MOCK raised 110 px; first trunk top (highest, the route order down) 1236 1662-2119 on piece 1210-1280 of 9, pinned 1174,1772; sky asleep (wake not asked); page errors 0 -> reference/qa-reports/ENG-INTRO31-a/mock/l1-side-rise110.jpg
+EXIT 0

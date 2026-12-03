@@ -1,0 +1,2 @@
+3-1 layout 4 (roll 17000) normal up trunk0: first trunk top (highest, the route order down) 1236 1771-2118 on piece 1210-1280 of 7, pinned 1174,1771; sky asleep (wake not asked); page errors 0 -> reference/qa-reports/ENG-INTRO31-a/before/l4-up-trunk0.jpg
+EXIT 0
