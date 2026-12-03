@@ -182,3 +182,5 @@ seed 180 easy REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unm
 seed 181 easy OK
 seed 182 easy REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 921-1101, y 2541: 477 px to its landing (in view: within 300)
 seed 183 easy OK
+seed 184 easy OK
+seed 185 easy OK
