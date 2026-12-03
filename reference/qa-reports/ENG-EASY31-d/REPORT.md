@@ -5,8 +5,7 @@
    e00d65c23 and GREEN on the fix (below). NOT YET DONE (running in this container, scratch
    `SP=/tmp/claude-0/-home-user-Sloths-Adventure-/1dc895d3-796b-503c-a562-66fde031c8d1/scratchpad`, logs under $SP/logs, each ends
    'EXIT n' when done; no EXIT line = still running or cut: NOT a result):
-   - `readers-fix-ffa58eda4.txt`: tower.ts's readers each alone, 21 files (c's 20 + towerWallNormal.test.ts; list logs/readers-list-fix-21.txt).
-     Expected: c's 20 at c's counts (logs/readers-fix-e00d65c23.txt on t-eng-easy31-c: 20/20 files, 187/187) + the toy 3/3 = 190/190.
+   - DONE: tower.ts's readers, 21/21 files, 190/190 (Counts below).
    - `lock-fix-ffa58eda4.{txt,json}`: `npx tsx tools/engine/lockall.ts --layouts 16` on the fix; diff with c's base lock:
      `python3 -I reference/qa-reports/ENG-EASY31-c/tools/lockdiff.py reference/qa-reports/ENG-EASY31-c/logs/lock-base-1451a3bfa.json
      $SP/logs/lock-fix-ffa58eda4.json`. Expected 0 stages moved (c: 1451a3bfa vs e00d65c23 moved 0 of 3264; the fix only takes 4d away
@@ -75,7 +74,10 @@
 - D168 text-readers on ffa58eda4 (logs/d168-text-readers-fix-ffa58eda4.txt, EXIT 0): 16 files each alone, `TOTAL tests=224 pass=224`
   (expected 224, base reference/qa-reports/LAND-1202-a/logs/p03-d168-text-readers.txt on origin/t-batch-1202; the same 16 files).
 - tsc --noEmit on the fix: clean.
-- tower.ts readers, the lock, the 3-1 movers and Easy by cause: RUNNING (EXACT NEXT STEP 1).
+- tower.ts's readers each alone on ffa58eda4 (logs/readers-fix-ffa58eda4.txt, EXIT 0): 21 of 21 files rc=0, 190 tests, 190 pass, 0 fail.
+  Every one of c's 20 at c's counts (base reference/qa-reports/ENG-EASY31-c/logs/readers-fix-e00d65c23.txt on t-eng-easy31-c: 20/20,
+  187/187; diff of the per-file lines: only towerWallNormal.test.ts added, 3/3).
+- the lock, the 3-1 movers and Easy by cause: RUNNING (EXACT NEXT STEP 1).
 - NOT RUN, named: pipeline.ts's readers each alone (156 test files import it directly: the whole suite; this box changed one argument
   there). The lock (every stage, 16 layouts) is this box's proof that the argument moves no stage it does not mean to; the CI shards run
   the suite at the batch. No realPlay proof: the defect is which lay rules each setting runs, not what the engine lets him do (no move,
