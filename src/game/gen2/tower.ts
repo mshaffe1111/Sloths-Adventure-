@@ -498,7 +498,8 @@ export function towerCatches(flow: 'up' | 'down', platforms: readonly Platform[]
   // (and no catch END drops him into a hurt bed: its fall line lands on a bank, BED_MARGIN clear, or the roll is refused by name,
   //  R-165.670 part 2 (mendBedEnds); a lay with no such end is returned as it is)
   // (going up there is no guarantee to pass in yet: the up tower's open ends are judged by towerFalls after the lay, NAMED, ENG-LINE31-n)
-  if (flow !== 'down') return mendBedEnds(platforms, first, gaps, width, keepOut);
+  // (and no run end in the wrong-OPEN band: a way off on every setting and help level, or the roll is refused by name, R-165.684)
+  if (flow !== 'down') return mendBandEnds(platforms, mendBedEnds(platforms, first, gaps, width, keepOut), width, keepOut, gaps);
   // (going down, a lay that leaves a blind drop is laid once more with every bridge reaching under the fall line it is laid for; a lay
   //  with none left is never touched. Next to a vine's top a bridge starts a hop past the vine (rule 2), and where the end's fall line
   //  lies in that hop the bridge caught nothing: the drafted 3-1's storey hole x 554-654 at y 7377, under a bounce brick's cap shelf
@@ -508,7 +509,9 @@ export function towerCatches(flow: 'up' | 'down', platforms: readonly Platform[]
   const before = left(first);
   const ended = (lay: Catch[]) => {
     // (every slide or trim is tried against THE GUARANTEE before it is taken: a remedy never trades one fault for another, ENG-LINE31-n)
-    const ends = mendBedEnds(platforms, lay, gaps, width, keepOut, (cs) => left(cs)[0]?.line);
+    const bed = mendBedEnds(platforms, lay, gaps, width, keepOut, (cs) => left(cs)[0]?.line);
+    // (then every run end out of the wrong-OPEN band, against the same guarantee, R-165.684 (mendBandEnds))
+    const ends = mendBandEnds(platforms, bed, width, keepOut, gaps, (cs) => left(cs)[0]?.line);
     // (a mended end keeps the guarantee: a slide or trim that opens a miss refuses the roll by name)
     if (ends.some((c, k) => c !== lay[k])) {
       const now = left(ends);
@@ -641,6 +644,117 @@ export function mendBedEnds(platforms: readonly Platform[], cs: readonly Catch[]
   }
   const left = bedEndMisses(platforms, lay, gaps, width);
   if (left.length) throw new TowerRefusal(`catch end over a hurt bed: ${left[0].line}: the mend did not settle`);
+  return lay;
+}
+
+/**
+ * THE WRONG-OPEN BAND (R-165.684, ENG-WALL31-b; the lead's plan B and margin, 12-03). walledEnd reads the FEWEST walls (HANG.fall), but
+ * the engine holds him further out on Easy, with the early help, and on Normal for five stages after a switch from Easy (engine.ts
+ * assistNow, difficulty.ts easeInShare): 3-1 layout 96 Normal, a 90 px block 33 px off, drops a fresh Normal player and holds one just
+ * off Easy. And wood 23-28 px past an end 9-12 px up catches his feet in his first falling frames on any setting (layouts 11, 49 Normal).
+ * No reading of such an end is right for every player, so the lay keeps every end OUT of the band: open on every setting and help level
+ * (no wall face within WALL_HALF + HANG.off, no step-on wood within 2 x HANG.off, each plus one 30 fps frame of his top run speed) or
+ * walled on every one (walledEnd at HANG.fall).
+ */
+export const BAND = (() => {
+  const frame = PHYS.maxRun / 30;
+  return { frame, wall: WALL_HALF.px + HANG.off + frame, step: 2 * HANG.off + frame } as const;
+})();
+
+/** the wood that puts the end at `end` (a run's end, `dir` its way out, his feet at `y`) in the wrong-OPEN band (empty: none). `self`: the
+ *  run itself, never its own cause */
+export function bandCauses(platforms: readonly Platform[], end: number, dir: -1 | 1, y: number, self?: Platform): Platform[] {
+  if (walledEnd(platforms, end, dir, y)) return [];
+  const past = (q: { x: number; width: number }, reach: number) => (dir < 0 ? q.x < end && q.x + q.width > end - reach : q.x < end + reach && q.x + q.width > end);
+  return platforms.filter((q) => q !== self && !q.broken && q.y < y - SLOT.step && (
+    (q.type === 'solid' && (q.height ?? 24) >= WALL_H && q.y + (q.height ?? 24) > y + WALL_SINK - BODY_H && past(q, BAND.wall))
+    || (q.type !== 'fragile' && q.type !== 'bouncy' && q.y >= y - CATCH_DROP.px && past(q, BAND.step))));
+}
+
+/** every end in a lay's built wood that sits in the wrong-OPEN band because of a catch bough (its own end, or the bough as the wood past
+ *  another run's end): `k` the catch, `own` whether the end is the catch's, `line` by name. A band end of a section's wood alone is the
+ *  section's design, not the lay's: not listed */
+export function bandEndMisses(platforms: readonly Platform[], cs: readonly Catch[], width: number): Array<{ k: number; own: boolean; side: -1 | 1; end: number; y: number; cause: Platform; line: string }> {
+  const { mine, built } = asBuilt(platforms, cs);
+  const R = Math.round;
+  const out: Array<{ k: number; own: boolean; side: -1 | 1; end: number; y: number; cause: Platform; line: string }> = [];
+  const solid = built.filter((p) => p.type === 'solid');
+  for (const p of solid) for (const side of [-1, 1] as const) {
+    const end = side < 0 ? p.x : p.x + p.width;
+    if (end <= 0 || end >= width) continue;
+    // (a run's end only: level wood carrying on past it is no end)
+    if (solid.some((q) => q !== p && Math.abs(q.y - p.y) <= 1 && (side < 0 ? q.x < end && q.x + q.width >= end - 2 : q.x <= end + 2 && q.x + q.width > end))) continue;
+    const kp = mine.indexOf(p);
+    for (const c of bandCauses(built, end, side, p.y, p)) {
+      const kc = mine.indexOf(c);
+      const k = kp >= 0 ? kp : kc;
+      if (k < 0) continue;
+      const gap = side < 0 ? end - (c.x + c.width) : c.x - end;
+      out.push({ k, own: kp >= 0, side, end, y: p.y, cause: c, line: `tower: a run end in the wrong-OPEN band: the end x ${R(end)} @${R(p.y)} (${side < 0 ? 'left' : 'right'}) has the wood at x ${R(c.x)}-${R(c.x + c.width)} @${R(c.y)} (${R(c.height ?? 24)} px) ${R(gap)} px off it: held on one setting or help level, a way off on another` });
+      break;
+    }
+  }
+  return out;
+}
+
+/**
+ * The lay's catch boughs mended out of the wrong-OPEN band (R-165.684): each miss's bough is TRIMMED (its own end in, or its near end
+ * away from the run it lies past) until the cause is BAND clear, then SLID the same way if a trim is too short; a remedy is taken only if
+ * the bough keeps MEND.trim px, stays in the tower, keeps its merged pieces, lies over no level wood, keeps out of every keep-out box,
+ * opens no hurt-bed end, no low ceiling (HEAD) and no fault of `kept`. If none is, the roll is refused BY NAME. A lay with no band end is
+ * returned unchanged (the same objects)
+ */
+export function mendBandEnds(platforms: readonly Platform[], cs: readonly Catch[], width: number, keepOut: ReadonlyArray<{ x0: number; x1: number; y0: number; y1: number }>,
+  gaps: ReadonlyArray<{ x0: number; x1: number; y: number }> = [], kept: (lay: readonly Catch[]) => string | undefined = () => undefined): Catch[] {
+  let lay = [...cs];
+  for (let pass = 0; pass < 2 * cs.length + 2; pass++) {
+    const misses = bandEndMisses(platforms, lay, width);
+    if (!misses.length) return lay;
+    const m = misses[0], c = lay[m.k];
+    const cause = m.cause;
+    // (how far the bough's end must move, away from the end or the cause: to the band's edge, rounded up)
+    let need: number, moveLeft: boolean;
+    if (m.own) {
+      const gap = m.side < 0 ? m.end - (cause.x + cause.width) : cause.x - m.end;
+      need = Math.ceil(((cause.height ?? 24) >= WALL_H ? BAND.wall : BAND.step) - gap);
+      moveLeft = m.side > 0; // (its right end comes in: the end moves left)
+    } else {
+      const gap = m.side < 0 ? m.end - (c.x + c.w) : c.x - m.end;
+      need = Math.ceil(BAND.step - gap);
+      moveLeft = m.side < 0; // (the bough lies left of a left end: its right end goes further left)
+    }
+    const { mine, built } = asBuilt(platforms, lay);
+    const self = mine[m.k];
+    const had = new Set(headRoomClashes(built, self).map(woodKey));
+    const merged = new Set(lay.flatMap((d) => d.into ?? []));
+    const why: string[] = [];
+    let mended: Catch | undefined;
+    // (the trim first: only the end that faces the band moves; then the slide: the whole bough moves)
+    const near = m.own ? (m.side < 0 ? 'left' : 'right') : (m.side < 0 ? 'right' : 'left');
+    for (const kind of ['trim', 'slide'] as const) {
+      const d = moveLeft ? -need : need;
+      const x = kind === 'slide' || near === 'left' ? c.x + d : c.x, w = kind === 'slide' ? c.w : c.w - need;
+      if (w < MEND.trim || x < 0 || x + w > width) { why.push(`the ${kind} leaves ${Math.round(w)} px or leaves the tower`); continue; }
+      if ((c.into ?? []).some((id) => platforms.some((q) => q.id === id && (q.x < x - 1 || q.x + q.width > x + w + 1)))) { why.push(`the ${kind} uncovers a merged piece`); continue; }
+      if (built.some((q) => q !== self && !merged.has(q.id) && q.type === 'solid' && Math.abs(q.y - c.y) <= 1 && q.x < x + w - 1 && q.x + q.width > x + 1)) { why.push(`the ${kind} lies over level wood`); continue; }
+      if (keepOut.some((b) => b.x0 < x + w && b.x1 > x && b.y0 < c.y + 24 && b.y1 > c.y)) { why.push(`the ${kind} enters a keep-out box`); continue; }
+      const next: Catch = { ...c, x, w };
+      const trial = lay.map((e, j) => (j === m.k ? next : e));
+      if (bandEndMisses(platforms, trial, width).some((n) => n.k === m.k)) { why.push(`the ${kind} to x ${Math.round(x)}-${Math.round(x + w)} is still in the band`); continue; }
+      if (bedEndMisses(platforms, trial, gaps, width).some((n) => n.k === m.k)) { why.push(`the ${kind} drops an end into a hurt bed`); continue; }
+      const tb = asBuilt(platforms, trial);
+      const low = headRoomClashes(tb.built, tb.mine[m.k]).find((q) => !had.has(woodKey(q)));
+      if (low) { why.push(`the ${kind} lies ${Math.round(Math.abs(low.y - c.y))} px from the wood at x ${Math.round(low.x)}-${Math.round(low.x + low.width)} @${Math.round(low.y)}`); continue; }
+      const fault = kept(trial);
+      if (fault !== undefined) { why.push(`the ${kind} leaves ${fault}`); continue; }
+      mended = next;
+      break;
+    }
+    if (!mended) throw new TowerRefusal(`${m.line}: no trim or slide clears it (${why.join('; ')})`);
+    lay = lay.map((e, j) => (j === m.k ? mended! : e));
+  }
+  const left = bandEndMisses(platforms, lay, width);
+  if (left.length) throw new TowerRefusal(`${left[0].line}: the mend did not settle`);
   return lay;
 }
 
