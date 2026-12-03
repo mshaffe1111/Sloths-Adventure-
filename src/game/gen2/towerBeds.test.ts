@@ -33,12 +33,13 @@ test('(1) no catch roofs a hurt bed: its column, from the gap\'s higher lip down
 });
 
 test('(2) a down tower lays its thorn bed within TOWER.see of its HIGHER lip, under its lower lip (the fall into it is in view)', async () => {
-  const { readyDraft } = await import('../../../tools/engine/draft.ts');
+  // (3-1 is LISTED: built roll by number, the one helper every listed-3-1 test uses (tools/engine/byNumber.ts); its draft row is gone)
+  const { rollByNumber } = await import('../../../tools/engine/byNumber.ts');
   const { generateAllLevels } = await import('../worldsData.ts');
   const { buildGen2Stage } = await import('./pipeline.ts');
   const { LISTED } = await import('./listed.ts');
   const { W3_DOWN } = await import('./worlds/w3.ts');
-  readyDraft('3-1');
+  rollByNumber('3-1');
   const cfg = { ...generateAllLevels().find((c) => c.id === '3-1' && !c.secret)!, unlocked: true };
   const base = LISTED['3-1'].kit();
   const drops = W3_DOWN.find((s) => s.pieces.some((p) => p.key === 'b' && p.place.kind === 'jump'))!;
