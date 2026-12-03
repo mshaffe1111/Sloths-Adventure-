@@ -33,6 +33,8 @@ DONE (each file alone; base files named):
  - Job 2, merge 61cb9e1fb: ONE conflict, gates.yml's `tsx --test tools/` line, resolved by keeping both: kit side 50 files, batch side 51,
    resolved 52 = the union, 0 duplicates (boxat/job2/gates-union.txt). Nothing removed by either side; the batch brings exactly its 8
    files. tsc EXIT 0; seeThrough 4/4, roadmapcheck.test 2/2, knowncheck.test 3/3, ciTests 4/4 (each = the tests the file declares).
+   seedlist 3-1 --check on 61cb9e1fb: 'PASS (100 seeds, each clean on both settings)', finish probe 0 of 100 refused (756 s), climb-down
+   100 of 100 normal, 100 of 100 easy, EXIT 0 (boxat/job2/seedlist31.txt). LEFT 1 is DONE; LEFT 2 is done by box at (see its last message).
  - finishProbe.test.ts 6/7, RED, an OLD KIT RED, not the merge's: test 2 'RED: 3-1 seed 3 (normal) has no way...' fails at 'seed 3
    lays cleanly' with 'on Easy: tower: unmendable miss: ... blind running walk-off off the piece at x 911-1091, y 2560: 305 px to its
    landing (in view: within 300)'. Same 6/7, same message on 25d7ec975 and on t-kit-w3a's own tip 70878980 (boxat/job1/finishProbe-*.txt).
