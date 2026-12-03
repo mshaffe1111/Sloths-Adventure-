@@ -1,17 +1,13 @@
 # KIT-W3a-ar REPORT (R-165.664: Dot's tips on 3-1 fire where their thing is)
 
-## EXACT NEXT STEP (stamped 7:54 PM ET Wed 12-02, after the lead's two messages)
-1. stills-firstClimbDown-idx1.txt is running in this container (list index 1 = seed 4, BEFORE 3c1a98721 / AFTER 69dfc4fdb, up/side,
-   Normal/Easy, +1 s/+3 s, bubble text from the DOM, images saved): read it when it ends 'EXIT 0'; commit it and its 16 stills.
-   (The first set, stills-firstClimbDown.txt, is list index 4, roll 17000: my mistake, the brief's seed 4 is index 1. Kept as the
-   'other layout'.)
-2. The lead's sweep of EVERY layout in 3-1's list (bubble text only): 100 layouts x 8 runs x 2 builds at about 25 s a fresh load is
-   about 11 hours one at a time. Needs the lead's call: a sampled set (every 10th), or a parallel shooter (one browser, N pages).
-3. DONE is NOT met: on index 4 the start's own teach line ('Stand still...') holds the bubble at +3 s with the climb-down waiting
-   (+1), before and after. Needs the lead's ruling ("Open" below, options A/B/C) before any queue change.
-4. Counts still to commit on 69dfc4fdb: readers-69dfc4fdb.txt (each Dot reader alone vs readers-base.txt; expected identical except
-   lessons.test 14 -> 15) and teachFirstScan-69dfc4fdb.txt (expected PASS, 0 misses, as g15). Both were running at this stamp.
-5. 'NOT FOUND': the lead's own play tool's word, not a game string (lead, 12-02). Dropped.
+## EXACT NEXT STEP (stamped 7:57 PM ET Wed 12-02, box at its line)
+1. WAIT for the lead's ruling on the second hold ("Open" below: A, B or C). DONE is NOT met: on seed 4 (list index 1) and on index 4,
+   before AND after, upright and sideways, Normal and Easy, at +3 s the bubble holds the start's teach 'Stand still. Glowworms wake for
+   still sloths!' with +1 waiting (the climb-down); at +1 s no bubble (stills-firstClimbDown-idx1.txt, stills-firstClimbDown.txt).
+2. On ruling A: plant in dotGuide.test (RED on c98c096bf+), change GuideQueue.cutsIn so a lesson for the way on from where he stands may
+   come in over a stage teach line read its reading time; re-run the 46 readers each alone vs readers-69dfc4fdb.txt, teachFirstScan,
+   tipwalk, storyTipScan, clipcheck; re-shoot index 1 and 4 with shots31.mjs firstClimbDown.
+3. The full-list bubble sweep the lead asked for (every layout, text only) needs the lead's call on scope: about 11 hours one at a time.
 
 ## What was wrong (the ROOT) and the fix (SHARED CODE, separate commits, no 3-1 data commit)
 - src/game/lessons.ts pickLesson checked the grab lesson ('climb': "Flick up into the trunk to grab it.") BEFORE the climb-down,
@@ -37,8 +33,11 @@
 - tipwalk --layouts 4 on 69dfc4fdb: PASS, EXIT 0 (tipwalk-69dfc4fdb.txt; expected as g13: PASS).
 - storyTipScan --check on 69dfc4fdb: 0 dropped over 18 listed stages, 164 lines read, EXIT 0 (g14 read 17 stages/158 lines on
   t-batch-1202: this branch carries 3-1's list too).
-- teachFirstScan --check --seeds 20 and the readers on 69dfc4fdb: see EXACT NEXT STEP 2.
+- teachFirstScan --check --seeds 20 on 69dfc4fdb: 0 misses over 720 rolls of 18 listed stages, EXIT 0 (teachFirstScan-69dfc4fdb.txt; g15: 0 over 680 of 17).
+- The 46 Dot readers each alone (readers-69dfc4fdb.txt vs readers-base.txt): 46 of 46 fail 0; identical to base but lessons.test 14 -> 15 (the planted case).
 - (An earlier run of readers/tipwalk/storyTipScan/teachFirstScan straddled my mid-run edit of lessons.ts: deleted, not claimed.)
+
+## Stills, seed 4 = list index 1 (stills-firstClimbDown-idx1.txt, 16 stills 31-<hash>-idx1-*): the same as index 4 below, every one; page errors 0.
 
 ## Stills (FRESH load of the BUILT page, dev build, 3-1 list index 4 = layout 3, roll 17000; spot firstClimbDown, lessons ON)
 - stills/31-<hash>-<up|side>-<normal|easy>-firstClimbDown-<1s|3s>.jpg, BEFORE 3c1a98721 and AFTER 69dfc4fdb; log
