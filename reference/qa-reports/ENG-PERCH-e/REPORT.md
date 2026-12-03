@@ -16,9 +16,9 @@
    recipe in step 3. On it, each alone: perchBody `# tests 2 # pass 2 # fail 0` EXIT 0; perchFooting `# tests 1 # pass 1 # fail 0` EXIT 0;
    perchVine `# tests 1 # pass 1 # fail 0` EXIT 0; catalogMerge `# tests 1 # pass 1 # fail 0` EXIT 0; inventory `# tests 10 # pass 10
    # fail 0` EXIT 0; tsc EXIT 0 (logs/m-*-38960e4a7.txt); the 3-1 perch still (L2 p80, W3 behind, k 1): p.y 2696 = piece top 2696,
-   grounded, perchDrawn via its bake (logs/m-dump-w3-3-1-{up,side}.txt EXIT 0; stills/m-sheet-3-1.png). Started before the handover and
-   left to finish: `seedlist 3-1 --check` then drawcheck on it (logs/m-seedlist-3-1-38960e4a7.txt, m-drawcheck-38960e4a7.txt; UNRUN
-   until EXIT). If the container is gone: redo the merge from 448c246b9 (or the final head) by step 3's recipe; tools/merge-e.sh runs its checks.
+   grounded, perchDrawn via its bake (logs/m-dump-w3-3-1-{up,side}.txt EXIT 0; stills/m-sheet-3-1.png). `seedlist 3-1 --check` and drawcheck
+   on it: STOPPED at the new lead's word (the merge is held and will be redone on another head after the release; they are not in the
+   owed list): UNRUN (logs/m-seedlist-3-1-38960e4a7-STOPPED.txt; drawcheck never started). If the container is gone: redo the merge from 448c246b9 (or the final head) by step 3's recipe; tools/merge-e.sh runs its checks.
 1. READ the proofs started at 5:24 PM on 1fe7ab638 (code 82fd17510) in this container (D59: UNRUN until each EXIT line):
    - logs/readers-1fe7ab638.txt (each reader alone: d's 34 + perchVine + catalogMerge, tools/readers-list-e.txt) vs
      reference/qa-reports/ENG-PERCH-b/logs/readers-base-1451a3bfa.txt row by row (perchVine and catalogMerge are new: no base row;
@@ -145,7 +145,7 @@
   stump was laid: the test reads nothing'); src/game/mixer/ is in no workflow's globs (deploy.yml, gates.yml: 0 hits), so CI never runs it.
 - **seedlist 1-4 --check:** `seedlist 1-4: PASS (100 seeds, each clean on both settings)` EXIT 0 (logs/seedlist-1-4-1fe7ab638.txt).
 - STILL RUNNING at this stamp (UNRUN until EXIT): the full unit suite (logs/unit-full-1fe7ab638.txt), drawcheck
-  (logs/drawcheck-1fe7ab638.txt), paintcheck (logs/paintcheck-1fe7ab638.txt); on the merge, seedlist 3-1 then drawcheck.
+  (logs/drawcheck-1fe7ab638.txt), paintcheck (logs/paintcheck-1fe7ab638.txt).
 
 ## Function table (for the 12-04 6 PM batch; ENG-PERCH-b's, c's and d's rows stand; neighbours ENG-INTRO31-f, ENG-WALL31-g, KIT-W3a-au: none of their files touched)
 | file | what changed |
