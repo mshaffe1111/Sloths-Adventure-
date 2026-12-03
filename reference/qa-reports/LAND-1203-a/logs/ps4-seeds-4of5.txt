@@ -1,0 +1,4 @@
+# cmd: bash /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/jobs/s4-seeds-4of5.sh
+# tree: dee4a0afb28a (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
+# start: 3:55:59 PM ET Thu 12-03
+== 1-3
