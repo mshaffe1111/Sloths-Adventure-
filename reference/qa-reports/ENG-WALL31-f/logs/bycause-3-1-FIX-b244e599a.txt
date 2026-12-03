@@ -54,3 +54,32 @@ seed 52 easy OK
 seed 53 easy OK
 seed 54 easy OK
 seed 55 easy OK
+seed 56 easy OK
+seed 57 easy OK
+seed 58 easy OK
+seed 59 easy OK
+seed 60 easy OK
+seed 61 easy OK
+seed 62 easy OK
+seed 63 easy OK
+seed 64 easy REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a catch passes its storey: the catch at x 792-1250, y 2927, where the vine at x 1162 stops, hands him past its storey at y 3273 (it runs wall to wall: no way off)
+seed 65 easy REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 889-1134, y 2777: 506 px to its landing (in view: within 300)
+seed 66 easy OK
+seed 67 easy OK
+seed 68 easy OK
+seed 69 easy OK
+seed 70 easy OK
+seed 71 easy OK
+seed 72 NORMAL THROWS gen2 3-1 (normal): every roll refused: tower: unmendable miss: tower: a blind running walk-off off the piece at x 677-818, y 5729: 466 px to its landing (in view: within 300)
+seed 73 easy OK
+seed 74 easy OK
+seed 75 easy OK
+seed 76 easy OK
+seed 77 easy OK
+seed 78 easy OK
+seed 79 easy OK
+seed 80 easy REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 894-1134, y 2692: 512 px to its landing (in view: within 300)
+seed 81 easy OK
+seed 82 easy REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 735-975, y 2394: 326 px to its landing (in view: within 300)
+seed 83 easy OK
+seed 84 easy OK
