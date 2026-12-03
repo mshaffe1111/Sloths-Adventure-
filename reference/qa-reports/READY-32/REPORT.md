@@ -7,8 +7,15 @@ READY-32 (Content, high), 12-03. Brief: the READY job on the 3-2 draft. REDIRECT
 `PROBE-*` = a scratch tree only, `scripts/` = the scratch scripts used (.txt). The placeholder-row work from before the redirect was thrown away
 (one finding kept under "Found, not mine").
 
-## EXACT NEXT STEP
-See "EXIT STATE" at the bottom (written last).
+## EXACT NEXT STEP (the lead, 12-03: 3-2 is NOT ready to build; READY-32 stops here)
+Nothing is left for READY-32. 3-2 goes on Matt's link only after its pieces land. For the engine line, in this order:
+1. **E2** (RULED: a creep along a root is a beat): a root edge in tools/inspect/route.ts (the `a === b` skip at :189-197), with a planted test;
+   then re-measure 3-2's quiet line (scripts/quiet.mts.txt prints every stretch over 4 s by slot).
+2. **E1** R-165.616 (growPlan), then **E3** R-165.638 (topUpFoes and the teach window), then **E4** R-165.640 (Easy's cut).
+3. World 3 bricks: **B** (a floor under w3-prowl-climb-high's top), **A** (the dark shelves' far wall).
+4. Then a 3-2 Content box from t-build-32 (it carries the real row and t-kit-w3b's kit work): **D1** (climb32 on every 'c' brick), **D2**
+   (a lit unasked 'g'), the Easy counts in the root bricks (E4's data half), registrycheck's drawcheck/flown/sheets, re-roll x40 both settings
+   and castBots x40, then the stills at every beat.
 
 ## 1. What is on t-build-32
 
