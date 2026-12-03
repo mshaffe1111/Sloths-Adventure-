@@ -1,0 +1,10 @@
+# tree e00d65c23 (base; base = e00d65c23 with the toy and its fixture copied in, untracked)
+not ok 1 - going down, Normal's lay never runs an end on into the left wall by rule 4d; Easy's lay of the same tower still does (R-165.668, the lead 12-03)
+    Normal laid rule 4d's run-on: [{"x":0,"y":9811,"w":173,"level":14}]
+not ok 2 - going down, Normal's lay never runs an end on into the right (mirrored) wall by rule 4d; Easy's lay of the same tower still does (R-165.668, the lead 12-03)
+    Normal laid rule 4d's run-on: [{"x":1107,"y":9811,"w":173,"level":14}]
+not ok 3 - a lay that names no setting is Normal's: rule 4d never lays (only the pipeline's Easy lay asks for it)
+# tests 3
+# pass 0
+# fail 3
+EXIT 1
