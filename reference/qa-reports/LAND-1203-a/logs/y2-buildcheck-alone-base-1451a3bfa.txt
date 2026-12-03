@@ -1,0 +1,10 @@
+# cmd: /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/alone.sh; echo "worktree /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/wt-base at $(git -C /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/wt-base rev-parse --short=12 HEAD), node_modules linked"; cd /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/wt-base && node tools/perf/buildcheck.mjs
+# tree: f68946059142 (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
+# start: 2:36:21 PM ET Thu 12-03
+pgrep at start: 0 processes; uptime:  19:36:21 up 21 min,  0 user,  load average: 1.72, 2.63, 2.05
+worktree /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/wt-base at 1451a3bfa9cc, node_modules linked
+buildcheck (1-1, budget p95 <= 150 ms at CPU x4): PASS
+  normal: p50 66 ms, p95 124 ms, max 141 ms (30 builds, CPU x4)
+  easy: p50 42 ms, p95 56 ms, max 59 ms (30 builds, CPU x4)
+# end: 2:36:30 PM ET (9 s)
+EXIT 0

@@ -5,16 +5,23 @@ files under reference/qa-reports/LAND-1203-a/.
 
 ## EXACT NEXT STEP
 
-(stamp: see the commit that carries this line; the run is in progress)
+(stamped 2:37 PM ET Thu 12-03, the box line)
 
-The full gate run is RUNNING detached in this container (`run/all.sh.txt`, started 2:20:24 PM ET Thu 12-03; progress in the scratchpad's
-run/progress.txt, each step's log in logs/ ending 'EXIT n'). Phase 1 (tsc, the deploy build, drawcheck ALONE, buildcheck ALONE on the batch
-then on the base 1451a3bfa in a worktree) runs first; then lane A (gates.yml's gates and tools single steps in CI order) beside a 3-worker
-pool (`run/order.txt`: the lock + cmp, 6 unit shards, 5 seed shards, 3 paintcheck parts, the CI tool line, D168 readers, named tests). The
-owed R-165.678 stills (`run/stills.sh.txt`, `hudPin.mjs`) start when phase 1 ends. Next: read each log as it ends against the expected
-column below; push logs at each green step; when ALL DONE and stills done, judge the stills, fill the table, and LAND only if every row is
-green: `git fetch origin t-eng-w3`; if it is still 1451a3bfa, `git push origin t-batch-1203:t-eng-w3` (fast-forward, never force); message
-'@parent' the landed hash with every count line. A run a restart cuts is marked CUT, NOT a result, and re-run whole.
+NOT LANDED. The full gate run is RUNNING detached in this container (`run/all.sh.txt`, started 2:20:24 PM ET Thu 12-03; progress in the
+scratchpad's run/progress.txt, each step's log in logs/ ending 'EXIT n'). Phase 1 is finished: tsc EXIT 0, deploy build EXIT 0, drawcheck
+ALONE PASS 44/44, buildcheck base 1451a3bfa ALONE PASS, but **buildcheck on the batch (y1) FAIL, normal p95 161 ms > 150**. That y1 was NOT
+alone: my own `git commit` + `git push` of the drawcheck log ran during its 8 s (commit f68946059, the log's tree line), with the load
+average at 2.44 just after drawcheck. So y1 is NOT a result in either direction; the batch changes no build-path file (hud.css, seeThrough.ts,
+tools only). `run/ypair.sh.txt` (launched, detached) waits for ALL DONE and the stills, then for no tool process AND a 1-minute load
+under 0.5, and runs two clean pairs: y3 batch, y4 base, y5 batch, y6 base. While `ALONE-NOW` exists in the scratchpad run/ folder, NO git
+command runs. Phase 2 (lane A beside the 3-worker pool) and the R-165.678 stills (`run/stills.sh.txt`, `hudPin.mjs`) started at 2:36:30 PM.
+
+Next box, in order: (1) read progress.txt; each log as it ends against the expected column below; push logs between runs (never while
+ALONE-NOW exists). (2) The stills: open each in stills/ upright and sideways, read its dump (logs/h-*.txt): Pokey over the target, the
+target piece carries vh-see and computed opacity 0.62 (not 0.3); a still whose dump disagrees is thrown out. (3) y3-y6: the batch PASSes
+alone on both clean pairs, or the red goes to the lead with both trees' numbers. (4) LAND only if every row is green: `git fetch origin
+t-eng-w3`; if it is still 1451a3bfa, `git push origin t-batch-1203:t-eng-w3` (fast-forward, never force); message '@parent' the landed hash
+with every count line. A run a restart cuts is marked CUT, NOT a result, and re-run whole.
 
 ## Job 1: the batch (done, pushed)
 
@@ -39,9 +46,9 @@ Expected counts, each from its base file (LAND-1202-a's logs on origin/t-batch-1
 |---|---|---|
 | tsc (g01) | EXIT 0 | EXIT 0 (5 s) |
 | deploy build (g03) | EXIT 0 | EXIT 0 (6 s) |
-| drawcheck ALONE (x) | PASS 44/44 (LAND-1202-a/logs/x-drawcheck-alone.txt); the batch draws nothing new on the canvas | running |
-| buildcheck ALONE, batch (y1) then base 1451a3bfa (y2) | PASS each (LAND-1202-a y1-y4) | queued |
-| artcheck, chunkcheck, knowncheck, generality (74 files, 26 literals), coverage (18 stages, 31 pieces, 5 gaps) | PASS each (g02-g07) | queued |
+| drawcheck ALONE (x) | PASS 44/44 (LAND-1202-a/logs/x-drawcheck-alone.txt); the batch draws nothing new on the canvas | **PASS, 44 of 44 lines (22 scenarios x upright and sideways), 0 breaches, EXIT 0 (923 s)**; pgrep 0 at start; 1-4 note shrunkOver2_5x 4.00 upright, 9.13 sideways (base 4.00 / 9.00; fails over 32) |
+| buildcheck ALONE, batch (y1) then base 1451a3bfa (y2) | PASS each (LAND-1202-a y1-y4: batch normal p95 117 / 92, base 122 / 127 ms) | y1 batch **FAIL** normal p50 53 / p95 161 / max 163 ms, easy 55 / 91 / 108, EXIT 1: **NOT ALONE** (my git commit+push ran beside it; load 2.44 at start): not a result. y2 base PASS normal 66 / 124 / 141, easy 42 / 56 / 59, EXIT 0 (load 1.72). Two clean pairs y3-y6 queued (ypair.sh) |
+| artcheck (g02: PASS, EXIT 0), chunkcheck, knowncheck, generality (74 files, 26 literals), coverage (18 stages, 31 pieces, 5 gaps) | PASS each (g02-g07) | queued |
 | roadmapcheck (g08) | **PASS** now (the base's 38 false lines are what item 1 fixes; g08c on c8a6ee28d) | queued |
 | timecheck (g09) | PASS (stamp count grows by the batch's own commits) | queued |
 | clipcheck (g10) | PASS, 83 known (g10; ENG-HUD31-a's own clipcheck on the fix: PASS 83 known) | queued |
@@ -58,15 +65,32 @@ Expected counts, each from its base file (LAND-1202-a's logs on origin/t-batch-1
 
 ## R-165.678's owed stills (BUILT page, fresh loads)
 
-Tool `hudPin.mjs` (built from ENG-HUD31-a/shots31hud.mjs): a development build of the batch (ENG-HUD31-a's recipe), Pokey pinned and steered
-from the live camera until his screen box overlaps the target piece (the hearts, then the lives badge), then ONE evaluate dumps every
-`[data-hud-fade]` piece's class and computed opacity. Expected: the hearts and the badge at 0.62 when faded (not 0.3). Shots: 3-1 layout 3
-and 1-1 layout 0, sideways and upright. Pending (they start when phase 1 ends, so the alone-runs stay alone).
+Tool `hudPin.mjs` (built from ENG-HUD31-a/shots31hud.mjs): a development build of the batch (ENG-HUD31-a's recipe: `NODE_ENV=development
+BASE_PATH=/Sloths-Adventure-/ npx vite build --mode development`, into the scratchpad; logs/h0-devbuild.txt EXIT 0), one fresh load per still,
+Pokey pinned and steered from the live camera until his screen box overlaps the target (the hearts, then the lives badge), then ONE
+evaluate dumps every `[data-hud-fade]` piece's class and computed opacity. Shots: 3-1 layout 3 and 1-1 layout 0, sideways and upright.
+
+- (a) 3-1 layout 3, Normal, SIDEWAYS, under the hearts (stills/3-1-L3-side-heart.jpg, corner x3: stills/3-1-L3-side-heart-corner-x3.png;
+  logs/h-3-1-L3-side-heart.txt): cam 0,0 (clamped at the stage's corner), Pokey's screen box 9,7-41,41 over hearts 1 and 2. Dump, same
+  evaluate: hearts 1 and 2 `vh-hang vh-heart vh-see` **opacity 0.62**; hearts 3-5 `vh-heart` 1; badge `vh-medal-wrap` 1 (nothing under
+  it); goal counter 1; menu 1; page errors 0. Pixels: the two faded hearts' red reads 128 and 124 against 207, 192 and 191 for the clear
+  three.
+- The rest (3-1 side badge, 3-1 upright both, 1-1 sideways and upright both) were running at the box line: logs/h-*.txt, stills/*.jpg.
 
 ## Polish check
 
-Pending the stills.
+- stills/3-1-L3-side-heart.jpg, looked at as Matt will see it on a phone held sideways: the two hearts over Pokey are dimmed but still read
+  as hearts at a glance (the floor does its job); the three beside them are full. The rough spot, named plainly: this is a STAGED proof
+  state. To get Pokey under the hearts, the pin puts him above the canopy at the stage's top-left corner, where the camera stops, so he
+  shows only as a cut-off body behind the hearts. No player stands there; the still proves the fade path (needsUnder counts him) and the
+  0.62 floor, not a moment of play.
+- Upright and the other world: not yet looked at (running at the line); the next box judges each one before the land.
 
 ## Learned
 
-Pending.
+- An ALONE run is alone only if the member's own commands stay off the machine too: I pushed the drawcheck log the second drawcheck ended,
+  and git's commit and push (on a just-unshallowed 9000-commit history) ran inside buildcheck's 8-second window; y1 read p95 161 ms. A
+  timing gate's script now writes a marker file while it runs (ypair.sh: ALONE-NOW) and waits for the 1-minute load under 0.5, not only
+  for an empty pgrep; the member runs no git while the marker exists. (Proposed for gates.md, under 'buildcheck ALONE'.)
+- `git fetch --unshallow origin` fetches every branch and tag (it ran about 6 minutes beside drawcheck's start); a landing box needs only the
+  history: `git fetch --unshallow origin t-eng-w3` is lighter. It must still finish before roadmapcheck and timecheck (lane A waits on it).

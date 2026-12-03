@@ -1,0 +1,9 @@
+# cmd: /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/alone.sh; node tools/perf/buildcheck.mjs
+# tree: 1b313be3c954 (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
+# start: 2:35:58 PM ET Thu 12-03
+pgrep at start: 0 processes; uptime:  19:35:58 up 21 min,  0 user,  load average: 2.44, 2.83, 2.10
+buildcheck (1-1, budget p95 <= 150 ms at CPU x4): FAIL
+  normal: p50 53 ms, p95 161 ms, max 163 ms (30 builds, CPU x4)  OVER 150 ms
+  easy: p50 55 ms, p95 91 ms, max 108 ms (30 builds, CPU x4)
+# end: 2:36:06 PM ET (8 s)
+EXIT 1
