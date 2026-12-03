@@ -177,3 +177,14 @@ seed 175 easy OK
 seed 176 easy OK
 seed 177 easy OK
 seed 178 easy OK
+seed 179 easy REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 883-1239, y 2836: 347 px to its landing (in view: within 300)
+seed 180 easy REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 896-1135, y 2656: 513 px to its landing (in view: within 300)
+seed 181 easy OK
+seed 182 easy OK
+seed 183 easy OK
+seed 184 easy OK
+seed 185 easy OK
+seed 186 easy OK
+seed 187 easy OK
+seed 188 easy OK
+seed 189 easy OK

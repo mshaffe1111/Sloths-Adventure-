@@ -184,3 +184,12 @@ seed 182 easy REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unm
 seed 183 easy OK
 seed 184 easy OK
 seed 185 easy OK
+seed 186 easy OK
+seed 187 easy OK
+seed 188 easy OK
+seed 189 easy OK
+seed 190 easy OK
+seed 191 easy OK
+seed 192 easy OK
+seed 193 easy OK
+seed 194 easy OK
