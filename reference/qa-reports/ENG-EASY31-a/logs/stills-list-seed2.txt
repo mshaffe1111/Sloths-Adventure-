@@ -1,0 +1,6 @@
+  the list file src/game/gen2/proven/seeds-3-1.ts: 977 bytes, its own chunk (the main script holds only its line in provenIndex.ts)
+seedlist 3-1: 1 proven of 1 tried (100%), 28 s; the quiet line bound at 4 s: 0 clean seeds over it left out
+  quiet line (REPORTED, outro excluded; binds at FR9): longest 2.1 s, median 2.1 s, under 4 s on 1 of 1
+  outro (goal section): 343-343 px
+  the finish probe (R-165.662): 0 tried seeds refused ('no way to the exit'); REPORTED, 'a closed floor whose only way down is a climb down' on 1 of 1 kept (normal), 1 of 1 (easy)
+EXIT 0

@@ -1,0 +1,50 @@
+R1n: the REAL row (LISTED, KIT-W3a-ak), STAGE_TABLE '3-1' kit 'w3-31' travel 'down (listed, stagePlan)'; its graphs: w3-31-arc=A Tg1:#soft Dc1_ Pf1<:#dark Xg1>:#dark R Dc1_ Wf1>:#dark@puff R Pb1< Cg1>:#dark@puff R Sg1_<:#dark E
+R1n easy 135: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1_< Xg1_> R Dc1_< Wf1> R Pb< Cg1> R Sg1_< E
+R1n easy 136: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1< Xg1> R Dc1_< Wf1> R Pb< Cg1^> R Sg1_< E
+R1n easy 137: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1_< Xg1> R Dc1_> Wf1^> R Pb< Cg1> R Sg1_< E
+R1n easy 138: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1< Xg1> R Dc1_< Wf1> R Pb_< Cg1_> R Sg1_< E
+R1n easy 139: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1_< Xg1> R Dc1_< Wf1_> R Pb< Cg1^> R Sg1_< E
+R1n easy 140: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1^< Xg1> R Dc1_< Wf1> R Pb< Cg1^> R Sg1_< E
+R1n easy 141: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1^< Xg1_> R Dc1_< Wf1^> R Pb^< Cg1> R Sg1_< E
+R1n easy 142: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1< Xg1_> R Dc1_> Wf1> R Pb< Cg1_> R Sg1_< E
+R1n easy 143: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1< Xg1> R Dc1_> Wf1^> R Pb_< Cg1_> R Sg1_< E
+R1n easy 144: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_> Wf1> R Pb^< Cg1^> R Sg1_< E
+R1n easy 145: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1^< Xg1> R Dc1_< Wf1_> R Pb< Cg1^> R Sg1_< E
+R1n easy 146: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1< Xg1> R Dc1_< Wf1_> R Pb^< Cg1^> R Sg1_< E
+R1n easy 147: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1< Xg1^> R Dc1_< Wf1> R Pb_< Cg1> R Sg1_< E
+R1n easy 148: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_> Wf1^> R Pb< Cg1> R Sg1_< E
+R1n easy 149: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1_< Xg1^> R Dc1_> Wf1> R Pb_< Cg1> R Sg1_< E
+R1n easy 150: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1_< Xg1_> R Dc1_> Wf1> R Pb_< Cg1> R Sg1_< E
+R1n easy 151: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1^< Xg1^> R Dc1_> Wf1> R Pb< Cg1_> R Sg1_< E
+R1n easy 152: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1^< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1> R Sg1_< E
+R1n easy 153: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1< Xg1> R Dc1_< Wf1> R Pb< Cg1^> R Sg1_< E
+R1n easy 154: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1^< Xg1> R Dc1_< Wf1> R Pb< Cg1> R Sg1_< E
+R1n easy 155: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1> R Pb_< Cg1> R Sg1_< E
+R1n easy 156: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1< Xg1_> R Dc1_> Wf1> R Pb_< Cg1> R Sg1_< E
+R1n easy 157: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1^< Xg1_> R Dc1_< Wf1> R Pb< Cg1^> R Sg1_< E
+R1n easy 158: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1< Xg1> R Dc1_< Wf1_> R Pb< Cg1> R Sg1_< E
+PARTIAL: the run's process was gone with no EXIT line (cut before the end); counted as partial, never a pass

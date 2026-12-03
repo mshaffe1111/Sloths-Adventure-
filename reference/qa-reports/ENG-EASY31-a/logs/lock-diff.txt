@@ -1,0 +1,3 @@
+top keys ['1-1 normal 1', '1-1 normal 2', '1-1 normal 3', '1-1 normal 4', '1-1 normal 5', '1-1 normal 6']
+stages: 3264 base, 3264 fix; moved: 0: []
+EXIT 0

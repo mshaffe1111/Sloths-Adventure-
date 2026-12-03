@@ -1,0 +1,47 @@
+R1n: the REAL row (LISTED, KIT-W3a-ak), STAGE_TABLE '3-1' kit 'w3-31' travel 'down (listed, stagePlan)'; its graphs: w3-31-arc=A Tg1:#soft Dc1_ Pf1<:#dark Xg1>:#dark R Dc1_ Wf1>:#dark@puff R Pb1< Cg1>:#dark@puff R Sg1_<:#dark E
+R1n easy 68: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1< Xg1_> R Dc1_< Wf1> R Pb_< Cg1^> R Sg1_< E
+R1n easy 69: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1_< Xg1> R Dc1_> Wf1> R Pb< Cg1> R Sg1_< E
+R1n easy 70: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sg1_< E
+R1n easy 71: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1_< Xg1_> R Dc1_> Wf1> R Pb< Cg1_> R Sg1_< E
+R1n easy 72: THREW gen2 3-1 (normal): every roll refused: tower: unmendable miss: tower: a blind running walk-off off the piece at x 677-818, y 5729: 466 px to its landing (in view: within 300)
+R1n easy 73: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb< Cg1> R Sg1_< E
+R1n easy 74: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1^< Xg1> R Dc1_> Wf1> R Pb^< Cg1^> R Sg1_< E
+R1n easy 75: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1^< Xg1^> R Dc1_> Wf1^> R Pb< Cg1> R Sg1_< E
+R1n easy 76: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1^< Xg1> R Dc1_< Wf1> R Pb_< Cg1^> R Sg1_< E
+R1n easy 77: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1< Xg1_> R Dc1_> Wf1> R Pb^< Cg1> R Sg1_< E
+R1n easy 78: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1_< Xg1> R Dc1_> Wf1_> R Pb^< Cg1_> R Sg1_< E
+R1n easy 79: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1_< Xg1> R Dc1_> Wf1^> R Pb< Cg1> R Sg1_< E
+R1n easy 80: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1< Xg1> R Dc1_> Wf1^> R Pb^< Cg1_> R Sg1_< E
+R1n easy 81: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1< Xg1> R Dc1_> Wf1> R Pb_< Cg1> R Sg1_< E
+R1n easy 82: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1< Xg1^> R Dc1_< Wf1^> R Pb< Cg1> R Sg1_< E
+R1n easy 83: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1_< Xg1> R Dc1_< Wf1> R Pb_< Cg1> R Sg1_< E
+R1n easy 84: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1< Xg1> R Dc1_> Wf1_> R Pb^< Cg1> R Sg1_< E
+R1n easy 85: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1_< Xg1^> R Dc1_> Wf1> R Pb< Cg1_> R Sg1_< E
+R1n easy 86: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1< Xg1^> R Dc1_> Wf1> R Pb^< Cg1^> R Sg1_< E
+R1n easy 87: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1^< Xg1^> R Dc1_> Wf1_> R Pb_< Cg1> R Sg1_< E
+R1n easy 88: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1_> R Pb< Cg1^> R Sg1_< E
+R1n easy 89: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1_< Xg1^> R Dc1_> Wf1> R Pb< Cg1_> R Sg1_< E
+R1n easy 90: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1< Xg1> R Dc1_< Wf1_> R Pb< Cg1> R Sg1_< E
+PARTIAL: the run's process was gone with no EXIT line (cut before the end); counted as partial, never a pass

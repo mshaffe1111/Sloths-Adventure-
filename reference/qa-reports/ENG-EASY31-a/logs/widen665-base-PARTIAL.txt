@@ -1,0 +1,113 @@
+R1n: the REAL row (LISTED, KIT-W3a-ak), STAGE_TABLE '3-1' kit 'w3-31' travel 'down (listed, stagePlan)'; its graphs: w3-31-arc=A Tg1:#soft Dc1_ Pf1<:#dark Xg1>:#dark R Dc1_ Wf1>:#dark@puff R Pb1< Cg1>:#dark@puff R Sg1_<:#dark E
+R1n easy 1: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1^< Xg1^> R Dc1_> Wf1^> R Pb< Cg1_> R Sg1_< E
+R1n easy 2: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 891-1134, y 2661: 511 px to its landing (in view: within 300)
+R1n easy 3: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 911-1091, y 2560: 305 px to its landing (in view: within 300)
+R1n easy 4: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cg1_> R Sg1_< E
+R1n easy 5: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 902-1082, y 2551: 307 px to its landing (in view: within 300)
+R1n easy 6: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1^< Xg1> R Dc1_> Wf1> R Pb< Cg1^> R Sg1_< E
+R1n easy 7: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1_< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sg1_< E
+R1n easy 8: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sg1_< E
+R1n easy 9: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1_< Xg1_> R Dc1_> Wf1_> R Pb< Cg1> R Sg1_< E
+R1n easy 10: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1< Xg1^> R Dc1_< Wf1^> R Pb_< Cg1> R Sg1_< E
+R1n easy 11: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1< Xg1> R Dc1_< Wf1> R Pb^< Cg1_> R Sg1_< E
+R1n easy 12: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 894-1138, y 2683: 515 px to its landing (in view: within 300)
+R1n easy 13: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 888-1135, y 2690: 511 px to its landing (in view: within 300)
+R1n easy 14: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1^< Xg1> R Dc1_> Wf1> R Pb< Cg1> R Sg1_< E
+R1n easy 15: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1< Xg1> R Dc1_< Wf1_> R Pb< Cg1> R Sg1_< E
+R1n easy 16: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 895-1140, y 2692: 515 px to its landing (in view: within 300)
+R1n easy 17: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 892-1137, y 2704: 514 px to its landing (in view: within 300)
+R1n easy 18: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1< Xg1> R Dc1_< Wf1> R Pb^< Cg1_> R Sg1_< E
+R1n easy 19: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 884-1131, y 2776: 502 px to its landing (in view: within 300)
+R1n easy 20: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1_< Xg1> R Dc1_< Wf1_> R Pb< Cg1^> R Sg1_< E
+R1n easy 21: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 893-1138, y 2732: 516 px to its landing (in view: within 300)
+R1n easy 22: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1_< Xg1^> R Dc1_< Wf1> R Pb^< Cg1_> R Sg1_< E
+R1n easy 23: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 885-1244, y 2853: 347 px to its landing (in view: within 300)
+R1n easy 24: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1< Xg1_> R Dc1_< Wf1> R Pb< Cg1> R Sg1_< E
+R1n easy 25: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1< Xg1> R Dc1_> Wf1^> R Pb_< Cg1> R Sg1_< E
+R1n easy 26: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1_< Xg1_> R Dc1_> Wf1^> R Pb< Cg1> R Sg1_< E
+R1n easy 27: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1< Xg1> R Dc1_> Wf1> R Pb^< Cg1> R Sg1_< E
+R1n easy 28: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1< Xg1^> R Dc1_< Wf1> R Pb< Cg1^> R Sg1_< E
+R1n easy 29: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 888-1134, y 2682: 507 px to its landing (in view: within 300)
+R1n easy 30: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1< Xg1> R Dc1_< Wf1> R Pb< Cg1> R Sg1_< E
+R1n easy 31: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1^< Xg1> R Dc1_< Wf1> R Pb< Cg1^> R Sg1_< E
+R1n easy 32: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sg1_< E
+R1n easy 33: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_> Wf1^> R Pb< Cg1> R Sg1_< E
+R1n easy 34: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 905-1145, y 2690: 503 px to its landing (in view: within 300)
+R1n easy 35: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 771-1011, y 2381: 326 px to its landing (in view: within 300)
+R1n easy 36: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1< Xg1> R Dc1_< Wf1_> R Pb_< Cg1> R Sg1_< E
+R1n easy 37: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1^< Xg1_> R Dc1_> Wf1> R Pb< Cg1> R Sg1_< E
+R1n easy 38: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 887-1244, y 2862: 347 px to its landing (in view: within 300)
+R1n easy 39: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1^< Xg1^> R Dc1_> Wf1> R Pb^< Cg1> R Sg1_< E
+R1n easy 40: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 255-523, y 5849: 307 px to its landing (in view: within 300)
+R1n easy 41: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 896-1139, y 2683: 514 px to its landing (in view: within 300)
+R1n easy 42: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1< Xg1> R Dc1_< Wf1^> R Pb^< Cg1^> R Sg1_< E
+R1n easy 43: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1< Xg1> R Dc1_> Wf1^> R Pb^< Cg1_> R Sg1_< E
+R1n easy 44: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 888-1134, y 2690: 505 px to its landing (in view: within 300)
+R1n easy 45: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1< Xg1^> R Dc1_< Wf1> R Pb< Cg1^> R Sg1_< E
+R1n easy 46: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1< Xg1> R Dc1_< Wf1^> R Pb^< Cg1> R Sg1_< E
+R1n easy 47: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1_< Xg1^> R Dc1_> Wf1> R Pb^< Cg1> R Sg1_< E
+R1n easy 48: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_> Pf1< Xg1> R Dc1_< Wf1_> R Pb_< Cg1_> R Sg1_< E
+R1n easy 49: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1^< Xg1^> R Dc1_< Wf1> R Pb< Cg1^> R Sg1_< E
+R1n easy 50: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1_< Xg1> R Dc1_< Wf1> R Pb< Cg1^> R Sg1_< E
+R1n easy 51: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 1
+    laid=A Tg1> Dc1_< Pf1^< Xg1> R Dc1_< Wf1_> R Pb^< Cg1_> R Sg1_< E
+    dark: a step off lands him 120 px from a dark rim, under his stopping distance 149 px (easy), its light asleep: the rim at x 234, y 9939 (right end of 54-234) onto the rim at x 138, y 10226 (left end of 138-318)
+R1n easy 52: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1< Xg1> R Dc1_< Wf1^> R Pb< Cg1^> R Sg1_< E
+R1n easy 53: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1< Xg1_> R Dc1_> Wf1^> R Pb< Cg1^> R Sg1_< E
+R1n easy 54: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1^< Xg1_> R Dc1_> Wf1> R Pb< Cg1^> R Sg1_< E
+R1n easy 55: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1< Xg1> R Dc1_< Wf1> R Pb< Cg1> R Sg1_< E
+R1n easy 56: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1< Xg1> R Dc1_< Wf1> R Pb_< Cg1^> R Sg1_< E
+R1n easy 57: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_> Pf1^< Xg1^> R Dc1_> Wf1> R Pb< Cg1> R Sg1_< E
+R1n easy 58: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1^< Xg1> R Dc1_> Wf1> R Pb^< Cg1_> R Sg1_< E
+R1n easy 59: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1_< Xg1^> R Dc1_> Wf1^> R Pb< Cg1> R Sg1_< E
+R1n easy 60: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1_< Xg1> R Dc1_< Wf1> R Pb< Cg1_> R Sg1_< E
+R1n easy 61: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1< Xg1_> R Dc1_> Wf1^> R Pb< Cg1^> R Sg1_< E
+R1n easy 62: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1< Dc1_< Pf1< Xg1_> R Dc1_> Wf1^> R Pb^< Cg1^> R Sg1_< E
+R1n easy 63: clean beats 14/14 codeErrors 0 flags 0 other 0
+    laid=A Tg1> Dc1_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb^< Cg1> R Sg1_< E
+R1n easy 64: THREW gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a catch passes its storey: the catch at x 792-1250, y 2927, where the vine at x 1162 stops, hands him past its storey at y 3273 (it runs wall to wall: no way off)
+PARTIAL: the run's process was gone with no EXIT line (cut before the end); counted as partial, never a pass

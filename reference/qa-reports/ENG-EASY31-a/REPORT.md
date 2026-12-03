@@ -1,5 +1,17 @@
 # ENG-EASY31-a: R-165.665 + R-165.668, Easy keeps a down tower's ways open (box 1)
 
+## LANE CLOSED (the lead, 12-03 3:44 PM ET: the work goes on in ENG-EASY31-c). Final state of what ran here; nothing is running.
+- 3-1 Easy by cause, base 708789804, 200 of 200 rolls (logs/count-base.txt): 143 clean, **46 R-165.668 cause**, 9 blind end
+  mid-tower (R-165.683), 1 levelCheck/flags, 1 'a catch passes its storey'.
+- Fix merge 4c347e77d, PARTIAL: cut at 70 of 200 rolls (logs/count-fix-PARTIAL.txt, r1e-fix-*-PARTIAL.txt): 69 clean, 0 R-165.668
+  cause, 1 blind end mid-tower. Not a pass.
+- lockall --layouts 16, base 1451a3bfa vs fix 80733d182, both EXIT 0: **0 of 3264 roll entries moved** (logs/lock-diff.txt,
+  lock-base.txt, lock-fix.txt; the two 1.8 MB json files were left in the scratchpad).
+- R-165.665 widening log at 708789804, PARTIAL: cut at 64 of 200 rolls (logs/widen665-PARTIAL.txt): easyHoldSoften wider landings
+  0; gaps of 66 px or more narrowed under 66: 0 (easyHoldSoften 0, easyPadsWider 0).
+- tower.ts's 19 readers alone: NEVER STARTED here (the chain stopped before them); ENG-EASY31-c ran them.
+- The stills' one-seed list write finished (logs/stills-list-seed2.txt, EXIT 0); no stills were taken.
+
 ## EXACT NEXT STEP (stamped Thu Dec 3 14:32 EST 2026 by `TZ=America/New_York date`; branch t-eng-easy31)
 The lead's rulings (12-03, box 1): rule 4d's shape is right; NO MORE BUILDING until the stills below are judged; 'blind end, mid-tower'
 is R-165.683 (not this lane: counted by cause only); R-165.665 is traced on 200 Easy rolls at base 708789804 or goes back as not

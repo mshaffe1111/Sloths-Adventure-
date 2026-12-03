@@ -1,0 +1,7 @@
+base: 200 Easy rolls (seeds 1-200), files ['EXIT 0', 'EXIT 0', 'EXIT 0']
+   143  clean
+    46  R-165.668 cause: blind end within 180 px of a side
+     9  blind end, mid-tower (not this cause)
+     1  refused (levelCheck/flags)
+     1  other refusal: gen# #-# (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a catch passes its storey: the
+EXIT 0
