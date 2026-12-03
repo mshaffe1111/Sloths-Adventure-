@@ -1,0 +1,56 @@
+# cmd: bash /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/jobs/23-named-rmchk-tests.sh
+# tree: 4a4cd464472d (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
+# start: 4:10:44 PM ET Thu 12-03
+TAP version 13
+# Subtest: (a) a history whose commit subjects pass 1 MiB still finds its merged PR
+ok 1 - (a) a history whose commit subjects pass 1 MiB still finds its merged PR
+  ---
+  duration_ms: 377.904656
+  type: 'test'
+  ...
+# Subtest: (b) a git read that fails makes the check FAIL naming the read and its error, never false row lines
+ok 2 - (b) a git read that fails makes the check FAIL naming the read and its error, never false row lines
+  ---
+  duration_ms: 221.115139
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 767.686935
+TAP version 13
+# Subtest: (control) an entry added to a list FAILs
+ok 1 - (control) an entry added to a list FAILs
+  ---
+  duration_ms: 189.675098
+  type: 'test'
+  ...
+# Subtest: (new list) a list the base does not have is a new list, and passes with a note
+ok 2 - (new list) a list the base does not have is a new list, and passes with a note
+  ---
+  duration_ms: 209.513549
+  type: 'test'
+  ...
+# Subtest: (failed read) a git show that fails makes the check FAIL naming the read and its error, never "new list"
+ok 3 - (failed read) a git show that fails makes the check FAIL naming the read and its error, never "new list"
+  ---
+  duration_ms: 230.486804
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 790.94377
+roadmapcheck.test EXIT 0; knowncheck.test EXIT 0
+# end: 4:10:47 PM ET (3 s)
+EXIT 0

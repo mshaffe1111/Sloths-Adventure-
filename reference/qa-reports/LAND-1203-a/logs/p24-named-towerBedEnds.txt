@@ -1,0 +1,93 @@
+# cmd: bash /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/jobs/24-named-towerBedEnds.sh
+# tree: 4a4cd464472d (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
+# start: 4:10:47 PM ET Thu 12-03
+TAP version 13
+# Subtest: RED: a catch end whose fall line is 1 px past the bank, in the bed, is named
+ok 1 - RED: a catch end whose fall line is 1 px past the bank, in the bed, is named
+  ---
+  duration_ms: 0.857474
+  type: 'test'
+  ...
+# Subtest: RED: a fall line on the bank but inside the margin (half his body) is named too
+ok 2 - RED: a fall line on the bank but inside the margin (half his body) is named too
+  ---
+  duration_ms: 0.118579
+  type: 'test'
+  ...
+# Subtest: GREEN: the mend slides the end so its fall line lands on the near bank, the margin clear; nothing else moves
+ok 3 - GREEN: the mend slides the end so its fall line lands on the near bank, the margin clear; nothing else moves
+  ---
+  duration_ms: 0.90931
+  type: 'test'
+  ...
+# Subtest: GREEN: a lay with no end in a bed is returned as it is (the same objects)
+ok 4 - GREEN: a lay with no end in a bed is returned as it is (the same objects)
+  ---
+  duration_ms: 0.093587
+  type: 'test'
+  ...
+# Subtest: REFUSED BY NAME: where no slide or trim can land the fall line on a bank, the roll is refused, never dropped silently
+ok 5 - REFUSED BY NAME: where no slide or trim can land the fall line on a bank, the roll is refused, never dropped silently
+  ---
+  duration_ms: 0.333975
+  type: 'test'
+  ...
+# Subtest: THE TOY: as laid the end is over the bed and the guarantee holds; TRIMMED to the bank behind him, the guarantee names a blind running walk-off
+ok 6 - THE TOY: as laid the end is over the bed and the guarantee holds; TRIMMED to the bank behind him, the guarantee names a blind running walk-off
+  ---
+  duration_ms: 2.39924
+  type: 'test'
+  ...
+# Subtest: GREEN (the ORDER): a LEFT end slides onto the bank he walks toward (the left), though the bank behind him is nearer; the guarantee holds
+ok 7 - GREEN (the ORDER): a LEFT end slides onto the bank he walks toward (the left), though the bank behind him is nearer; the guarantee holds
+  ---
+  duration_ms: 0.319642
+  type: 'test'
+  ...
+# Subtest: GREEN (the ORDER, mirrored): a RIGHT end slides onto the right bank, though the bank behind him is nearer
+ok 8 - GREEN (the ORDER, mirrored): a RIGHT end slides onto the right bank, though the bank behind him is nearer
+  ---
+  duration_ms: 0.224508
+  type: 'test'
+  ...
+# Subtest: REFUSED BY NAME (no trade): the slide barred, a trim whose run-off the guarantee names is never taken
+ok 9 - REFUSED BY NAME (no trade): the slide barred, a trim whose run-off the guarantee names is never taken
+  ---
+  duration_ms: 0.461184
+  type: 'test'
+  ...
+# Subtest: GREEN: the slide barred, the TRIM is taken when its run-off is still caught (the guarantee holds on the trial lay)
+ok 10 - GREEN: the slide barred, the TRIM is taken when its run-off is still caught (the guarantee holds on the trial lay)
+  ---
+  duration_ms: 0.558311
+  type: 'test'
+  ...
+# Subtest: PLANTED (head room): the slide that would lay the catch 17 px under a branch is never taken; the roll is refused by name
+ok 11 - PLANTED (head room): the slide that would lay the catch 17 px under a branch is never taken; the roll is refused by name
+  ---
+  duration_ms: 0.381075
+  type: 'test'
+  ...
+# Subtest: GREEN (head room): with his body of room over the slide, the same slide is taken and the bank is reached; wood UNDER it the same
+ok 12 - GREEN (head room): with his body of room over the slide, the same slide is taken and the bank is reached; wood UNDER it the same
+  ---
+  duration_ms: 0.187364
+  type: 'test'
+  ...
+# Subtest: headRoomClashes: counts wood over AND under, by the bar (across > 30, 1 < dy < his body); a cap on its own shelf and crumbling wood are not
+ok 13 - headRoomClashes: counts wood over AND under, by the bar (across > 30, 1 < dy < his body); a cap on its own shelf and crumbling wood are not
+  ---
+  duration_ms: 0.072461
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 211.512308
+# end: 4:10:47 PM ET (0 s)
+EXIT 0

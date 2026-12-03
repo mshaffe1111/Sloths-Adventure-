@@ -58,10 +58,10 @@ Expected counts, each from its base file (LAND-1202-a's logs on origin/t-batch-1
 | seed lists 1/5..5/5 | 17 lists PASS (LAND-1202-a p08, c15, p01, c13, p11) | 1/5 **PASS**, EXIT 0: 1-1 (161 seeds), 2-1 (100), 2-6 (100), each clean on both settings = base p08 (831 s); 2/5 **PASS**, EXIT 0: 1-5 (150), 1-9 (100), 2-5 (100) = base c15 (633 s); 4/5 **PASS**, EXIT 0: 1-3, 1-7, 2-3, 2-9 (100 each) = base c13 (398 s); 3/5 **PASS**, EXIT 0: 1-2, 1-6, 2-2, 2-7 (100 each) = base p01 (1421 s); 5/5 running |
 | paintcheck 0/3, 1/3, 2/3 | PASS: 2218, 2196, 1928 builds (LAND-1202-a b17-b19) | 0/3 **PASS** (2218 builds of 34 stages, 170 known ids), EXIT 0, output IDENTICAL to b17 (`diff` empty; 410 s); 1/3 **PASS** (2196 builds of 34 stages, 107 known ids), EXIT 0, output IDENTICAL to b18 (653 s); 2/3 **PASS** (1928 builds of 34 stages, 106 known ids), EXIT 0, output IDENTICAL to b19 (674 s) |
 | the CI tool line (gates.yml:157 only) | 466 + 2 + 3 = **471 tests, 470 pass, 0 fail, todo 1** (LAND-1202-a p09: 466/465/0 todo 1) | queued |
-| D168 text-readers | 224/224 (LAND-1202-a p03; the batch touches no gen2/engine file and adds no text-reader) | queued |
-| named: seeThrough.test | **4/4** (3 on the base) | queued |
-| named: roadmapcheck.test, knowncheck.test alone | 2/2, 3/3 | queued |
-| named: towerBedEnds, cameraWall, graph | 13, 3, 14 (LAND-1202-a p04, p05, b20) | queued |
+| D168 text-readers | 224/224 (LAND-1202-a p03; the batch touches no gen2/engine file and adds no text-reader) | **TOTAL tests 224, pass 224, fail 0**, every file EXIT 0: the same 16 files (hurtFloor first, 14 by the grep, cameraWall) with the same per-file counts as p03 (`diff` after normalising the count format) |
+| named: seeThrough.test | **4/4** (3 on the base) | **4/4/0, EXIT 0**: test 4 'the hearts and the lives badge never fade past reading ... (R-165.678)' ok |
+| named: roadmapcheck.test, knowncheck.test alone | 2/2, 3/3 | **2/2/0 and 3/3/0, each EXIT 0**: (a) >1 MiB of subjects still finds its merged PR; (b) a failed git read FAILs by name; knowncheck control, new list, failed read |
+| named: towerBedEnds, cameraWall, graph | 13, 3, 14 (LAND-1202-a p04, p05, b20) | towerBedEnds **13/13/0**, cameraWall **3/3/0**, each EXIT 0; graph running |
 
 ## R-165.678's owed stills (BUILT page, fresh loads)
 
