@@ -1,0 +1,4 @@
+# cmd: npx tsx --test tools/inspect/tierBots.test.ts
+# tree: 925fbbd9825e (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
+# start: 3:03:42 PM ET Thu 12-03
+TAP version 13
