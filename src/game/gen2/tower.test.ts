@@ -1290,4 +1290,9 @@ test('R-165.672: walledEnd reads the engine\'s real wall: a bough under WALL_H h
   assert.equal(walledEnd([{ ...box(549, 677, 1300, 90), type: 'fragile' } as Platform], 678, -1, 1331), false, 'a crumbling piece is no wall');
   assert.equal(walledEnd([box(800, 950, 1300, 90)], 904, 1, 1331), true, 'the mirror: a log flush past a right end');
   assert.equal(walledEnd([box(800, 950, 1300, 40)], 904, 1, 1331), false, 'the mirror: a bough past a right end');
+  // (the step on, flown too: a bough whose top is within the floor's 14 px catch over his feet steps him up, no way off; 18 px up he
+  //  walks under it and falls)
+  assert.equal(walledEnd([box(400, 678, 1321, 24)], 678, -1, 1331), true, '24 px bough 10 px up, flush: he steps up onto it (no way off)');
+  assert.equal(walledEnd([box(400, 658, 1317, 40)], 678, -1, 1331), true, '40 px bough 14 px up, 20 px off: he steps up onto it');
+  assert.equal(walledEnd([box(400, 678, 1313, 24)], 678, -1, 1331), false, '24 px bough 18 px up, flush: he walks under it and falls (OPEN)');
 });

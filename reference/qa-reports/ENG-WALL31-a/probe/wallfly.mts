@@ -20,16 +20,22 @@ const shapes: Array<[string, number, number, number, number]> = [
   ['90 px log, 31 px off the end (past 19 + 11.4)', 549, 647, 1300, 90],
   ['90 px log, its bottom 1 px over his head (top 91+48 up)', 549, 677, 1192, 90],
   ['90 px log, its bottom 1 px into his head', 549, 677, 1194, 90],
+  ['90 px log, its bottom 3 px into his head', 549, 677, 1196, 90],
+  ['24 px bough 10 px up, flush (the floor catches his feet: a step up)', 400, 678, 1321, 24],
+  ['40 px bough 14 px up, 20 px off (a step up)', 400, 658, 1317, 40],
+  ['24 px bough 18 px up, flush (past the 14 px catch)', 400, 678, 1313, 24],
+  ['24 px bough 9 px up, 30 px off (past 2 x his hang)', 400, 648, 1322, 24],
 ];
 for (const [name, x0, x1, top, h] of shapes) {
   const other = P(53, x0, top, x1 - x0, h);
   const r = new RealPlay('3-1', 1);
   r.bare([other, P(1, 678, 1331, 226), P(99, 0, 2600, 1280)] as never);
   r.stand(800, 1331);
-  let fell = false, minX = Infinity;
-  for (let i = 0; i < 120; i++) { r.frame({ left: true }); const p = (r as any).e.player; minX = Math.min(minX, p.x); if (p.y > 1340) fell = true; }
+  // (OPEN: he falls off the run's end, under the other piece; a step up onto the other piece, or a stop, is no way off this end)
+  let fell = false, up = false, minX = Infinity;
+  for (let i = 0; i < 120 && !fell && !up; i++) { r.frame({ left: true }); const p = (r as any).e.player; minX = Math.min(minX, p.x); if (p.y > 1340) fell = true; if (p.y < 1330) up = true; }
   const p = (r as any).e.player;
-  const engine = fell ? 'OPEN (he falls)' : `WALLED (stops at x ${p.x.toFixed(1)}, y ${p.y.toFixed(1)})`;
+  const engine = fell ? `OPEN (he falls: at x ${p.x.toFixed(1)} his feet are 9 px under the run)` : up ? `WALLED (no way off: he goes up onto it at x ${p.x.toFixed(1)})` : `WALLED (stops at x ${p.x.toFixed(1)}, y ${p.y.toFixed(1)})`;
   const judged = walledEnd([other], 678, -1, 1331) ? 'WALLED' : 'OPEN';
   console.log(`${engine.startsWith(judged) ? 'AGREE ' : 'DIFFER'} engine ${engine} | walledEnd ${judged} | ${name}`);
 }

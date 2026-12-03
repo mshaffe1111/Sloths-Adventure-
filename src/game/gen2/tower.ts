@@ -1479,12 +1479,18 @@ const SLOT = { step: 8, walk: 21, clear: 42 + 24 } as const;
  *  him with a frame's gravity already in his feet (WALL_SINK: PHYS.gravDown x dt^2, the larger step, 2.8 px at 30 fps; realPlay: a log
  *  whose underside is 1-2 px into his head does not stop him, 3 px does), so his head line is that much lower. Both read the FEWEST walls
  *  (the tower's rule for a fall that must be caught, HANG): an end the engine might walk him off is judged, never skipped.
+ *  AND THE STEP ON (engine.ts platform collisions, onFloor): any wood whose top is within CATCH_DROP (14 px) over his feet, thin or
+ *  thick, catches his feet as he walks into it (realPlay: a 24 or 40 px bough 9-15 px up steps him up; 18 px up he walks under it and
+ *  falls), and he meets it while still on the run when it starts within his hang either side of the end (2 x hang): no way off there.
  *  reference/qa-reports/ENG-WALL31-a probe/wallfly.mts flies every shape. */
 const WALL_SINK = Math.max(...SIM_DTS.map((dt) => PHYS.gravDown * dt * dt));
 export function walledEnd(platforms: ReadonlyArray<Pick<Platform, 'x' | 'y' | 'width' | 'type'> & { height?: number; broken?: boolean }>, end: number, dir: -1 | 1, y: number, hang: number = HANG.fall): boolean {
-  const reach = WALL_HALF.px + hang, a = dir < 0 ? end - reach : end, b = dir < 0 ? end : end + reach;
-  return platforms.some((q) => q.type === 'solid' && !q.broken && (q.height ?? 24) >= WALL_H && q.y < y - SLOT.step && q.y + (q.height ?? 24) > y + WALL_SINK - BODY_H
-    && q.x < b && q.x + q.width > a);
+  const past = (q: { x: number; width: number }, reach: number) => (dir < 0 ? q.x < end && q.x + q.width > end - reach : q.x < end + reach && q.x + q.width > end);
+  return platforms.some((q) => !q.broken && q.y < y - SLOT.step && (
+    // the wall that stops him (or hoists him onto its top: either way this end drops him nowhere)
+    (q.type === 'solid' && (q.height ?? 24) >= WALL_H && q.y + (q.height ?? 24) > y + WALL_SINK - BODY_H && past(q, WALL_HALF.px + hang))
+    // or wood whose top is within the floor's catch over his feet (CATCH_DROP): he steps up onto it before his middle leaves the end
+    || (q.type !== 'fragile' && q.type !== 'bouncy' && q.y >= y - CATCH_DROP.px && past(q, 2 * hang))));
 }
 
 /**
