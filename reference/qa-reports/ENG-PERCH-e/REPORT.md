@@ -177,6 +177,8 @@ B. OWED TO THE LEAD, in order: (1) the proofs on the FINAL head 6b0455673 (or la
 |---|---|
 | src/game/protoArt.ts | perchBody: a FRONT body's fade through a mask canvas: the gradient outside the climb trunk's box under the walk line; in the box the frame's own alpha eased over its last PERCH_FRONT_EDGE (NEW consts PERCH_FRONT_EDGE = 8, PERCH_FRONT_STEPS = 15); 'behind' unchanged |
 | src/game/perchVine.test.ts | NEW: no partial-strength vine under a front body above its soft edge (GHOST), a short soft edge over the trunk (EDGE), not the trunk picture's outline (OUTLINE); replayed bakes |
+| src/game/protoArt.ts (2) | NEW perchable(p), perchOver(v, p) (the branch loop's perch match, shared); drawProtoScene's climb loop: `top` (a climb carrying a perch ends at its walk line; R-165.692 the same root); the branch loop uses the two helpers |
+| src/game/climbTop.test.ts | NEW: no climb trunk above a perch's walk line; a wide bough and a creaky limb keep the 30 px tuck; every world with a perch frame |
 | tools/art/catalog_master.py | merge(): carries meets and a "lead's pick" scale from the master; writes the meets column |
 | src/game/art/catalogMerge.test.ts | NEW: a re-merge keeps meets and the picked scales byte for byte |
 | ENG-PERCH-d's rows | src/game/perchBody.test.ts (second test; meets), protoArt.ts drawPerchArt passes foot.meets / perchBody front, src/game/art/inventory.ts FrameFoot + meets (THE TYPE CHANGE: the lead accepts it), catalog_master.py emit carries meets, CATALOG-MASTER.csv + inventory/feet.json, w4.json, w9.json, w10.json |
@@ -191,6 +193,12 @@ B. OWED TO THE LEAD, in order: (1) the proofs on the FINAL head 6b0455673 (or la
   bottom eases into the mossy post and the post's vine comes out from under that short edge. MILD, NAMED: a faint tone step where the
   solid stump over the trunk's width meets the faded flank at the branch junction (right of the trunk; on cba0e0656 too).
 - **W5 5-8 L1 p5 sideways** (pair-5-8-side-...-82fd17510): the stump eases into its post; no block-on-a-post look at this size.
+
+## Polish check, the climb top (stills/sheet-climb-top-82fd17510-vs-6b0455673.png, zoom-climb-top-3-1-4-2-10-1.png; upright, phone size)
+- 1-4, 5-8, 9-1: the slab or stub behind him is gone. 3-1 (local merge, never pushed): the dark slab is gone; the broken stump is W3's
+  frame art. 4-2 (R-165.692): the pillar no longer rises above the perch; MILD, NAMED: its top ends flat at the walk line, a thin strip
+  under the branch's rim. 10-1: the iron bits over the post are gone; the boxy post stays (in the W10 frame's painted area above its
+  walk line, not the climb). The tuck under a long bough (1-4 side): unchanged.
 
 ## Learned
 - Before building on a helper's cut-out, measure what it keeps on THIS world's frame: trunkVine() was right for the pillar's grey
