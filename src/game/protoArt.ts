@@ -1048,7 +1048,7 @@ function perchBody(img: HTMLImageElement, f: ProtoFrame, k: number, wy: number, 
     c2.drawImage(img, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h);
     // the climb trunk in front of the body: its own picture (the width the climb draws it, 84) cut out, coming in soft from under the rim
     // (none where its row meets the climb in FRONT: the body whole over the trunk's top, its lower part fading into the trunk below)
-    c2.globalCompositeOperation = 'destination-out';
+    if (!front) c2.globalCompositeOperation = 'destination-out';
     const t = frameOf('trunk');
     const tw = 84 / k, th = (tw * t.f.h) / t.f.w;
     const top = wy + PERCH_TRUNK_IN / k, soft = PERCH_TRUNK_SOFT / k;
