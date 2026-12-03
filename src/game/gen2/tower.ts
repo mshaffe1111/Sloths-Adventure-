@@ -59,6 +59,9 @@ export const TOWER = {
   /** the summit's (or the crown's) plain ledge: the shrine stands on it, the totem `totem` px along it */
   summit: 420,
   totem: 250,
+  /** going down, a way-down trunk rises this far over the floor it passes (R-165.663, the lead's ruling 12-03: RISE 110, about his
+   *  height and a head), so its shape says the tree goes on down past the floor: riseTrunks */
+  rise: 110,
 } as const;
 
 /** the least a bough's top lies from the top of other wood it shares an x with: its thickness, his body and a margin (he walks under
@@ -1595,9 +1598,35 @@ export function vineCuts(vines: readonly Vine[], platforms: readonly Platform[])
   const out: Array<{ v: Vine; p: Platform }> = [];
   for (const v of vines) {
     if (v.vineType !== 'tree_climb') continue;
-    for (const p of platforms) if (p.type === 'solid' && p.x + 6 < v.x && p.x + p.width - 6 > v.x && p.y > v.topY + 10 && p.y < v.bottomY - 10) out.push({ v, p });
+    // (a risen way-down trunk's own floor is passed, never across it: it stays whole and he climbs down from it, riseTrunks)
+    for (const p of platforms) if (p.type === 'solid' && p.x + 6 < v.x && p.x + p.width - 6 > v.x && p.y > v.topY + 10 && p.y < v.bottomY - 10 && !(v.risen && Math.abs(p.y - (v.topY + v.risen)) <= 2)) out.push({ v, p });
   }
   return out;
+}
+
+/**
+ * Going down, EVERY way-down trunk RISES TOWER.rise over the floor it passes (R-165.663, the lead's rulings 12-03 (a)(b)): a climb trunk
+ * whose top lies level (2 px) with wood across its x that he stands on, going on down past it. Flush, its top read as a stump at the
+ * floor's end; risen, the shape says the tree goes on down past the floor. The floor stays whole (engine.ts: down on the floor where a
+ * climbable trunk passes his feet climbs it), and stopVines passes it (vineCuts). It stays a Vine, never a platform. Returns the risen.
+ */
+export function riseTrunks(vines: readonly Vine[], platforms: readonly Platform[]): Vine[] {
+  const out: Vine[] = [];
+  for (const v of vines) {
+    if (v.vineType !== 'tree_climb' || v.risen || v.bottomY <= v.topY + 20) continue;
+    if (!platforms.some((p) => p.type === 'solid' && Math.abs(p.y - v.topY) <= 2 && p.x + 6 < v.x && p.x + p.width - 6 > v.x)) continue;
+    v.risen = TOWER.rise;
+    v.topY -= TOWER.rise;
+    out.push(v);
+  }
+  return out;
+}
+
+/** the climb-down introduce (R-165.663 ruling (c)): the first risen way-down trunk he MEETS along the route (firstMet: never the highest
+ *  nor the first by x, D130), as the stage marks it (gen2.tower.intro) for Dot's climb-down lesson: its vine id, its x and its floor */
+export function introTrunk(route: Route, vines: readonly Vine[]): { vine: number; x: number; y: number } | undefined {
+  const v = firstMet((x: number, y: number) => routeAt(route, x, y), vines.filter((q) => q.risen), (q) => ({ x: q.x, y: q.topY + (q.risen ?? 0) }));
+  return v ? { vine: v.id, x: Math.round(v.x), y: Math.round(v.topY + (v.risen ?? 0)) } : undefined;
 }
 
 /**

@@ -2296,7 +2296,11 @@ export class GameEngine {
     else this.upIntent = Math.max(0, this.upIntent - dt);
     // (down grabs in the air, and standing on the branch at a trunk's very top: straight down there climbs back down it, as straight up
     // climbed it. Until 2026-10-31 down on that branch did nothing, so once up a trunk the only way down was to jump off)
-    const downAtTop = !!nearTreeVine && p.grounded && this.input.state.down && p.y <= nearTreeVine.topY + 14 && !this.input.state.left && !this.input.state.right;
+    // (and standing on a floor that a climb trunk passes, going on down past his feet, straight down climbs it too: a way-down trunk
+    // rises out of its floor going down a tower, R-165.663, and its floor stays whole. Only a trunk he can climb that goes on below
+    // him: plain floor, a trunk standing on the floor and a bush do what they did)
+    const passes = !!nearTreeVine && p.y > nearTreeVine.topY + 14 && p.y < nearTreeVine.bottomY - 10;
+    const downAtTop = !!nearTreeVine && p.grounded && this.input.state.down && (p.y <= nearTreeVine.topY + 14 || passes) && !this.input.state.left && !this.input.state.right;
     let wantGrab = this.input.state.up || this.upIntent > 0 || (!p.grounded && this.input.state.down) || downAtTop;
     // (only a jump straight up or toward the trunk grabs it, and not while steering away; in the air, only moving toward it or holding up
     // or down without leaning or steering away: any jump within reach grabbed it, so a leap away from beside a trunk stuck to it, CT-10)

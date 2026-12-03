@@ -464,6 +464,9 @@ export interface Vine {
   swaySpeed: number;
   swayPhase: number;
   vineType?: 'tree_climb' | 'swing_liana';
+  /** a way-down trunk going down a tower (R-165.663, gen2 tower.ts riseTrunks): it rises this many px over the floor it passes (its
+   *  floor is at topY + risen, and stays whole). The renderer draws its cut top and the way-down light at its risen top */
+  risen?: number;
   treeId?: number;
   isSwingingVine?: boolean;
   /** where its swing has it now (radians; the engine sets it every frame from the vines' clock: physics.ts vineAngle) */

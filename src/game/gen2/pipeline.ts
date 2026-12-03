@@ -33,7 +33,7 @@ import { JUMP_CLEAR, jumpEdges } from '../stageMetrics.ts';
 import { APEX, BANDS, bounceLipOverCap, CAP_UP, gapEnvelope, judgedOnArcs, linkArcs, lesserArcs, riseEnvelope, BLOCK_H, SPARE } from './reach.ts';
 import { classify, fallHazard, headroomOf, judgeRoll, mustTakeVerdicts, NOT_JUDGED_ALL, TAUGHT, verdictLines, type Judged11, type RouteAsk } from './verdicts.ts';
 import { PROMISES_11, realFalls } from './promises11.ts';
-import { gapCatchY, localExtent, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, towerFlags, towerGates, stopVines, towerHandOns, towerLids, towerDescents, towerSkips, TowerRefusal, towerVaults, towerVineCuts, vertical, type Route, alongOf, inMetOrder, towerGateRoofs, gateBand } from './tower.ts';
+import { gapCatchY, localExtent, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, towerFlags, towerGates, stopVines, riseTrunks, introTrunk, towerHandOns, towerLids, towerDescents, towerSkips, TowerRefusal, towerVaults, towerVineCuts, vertical, type Route, alongOf, inMetOrder, towerGateRoofs, gateBand } from './tower.ts';
 import { CLIMB_CLEAR, climbX } from '../vineTop.ts';
 import { LAND_IN, repairLandings } from './landings.ts';
 import { findW1Pits } from '../w1Pits.ts';
@@ -3386,8 +3386,9 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
   clearClimbs(vines, platforms);
   // (going down, a climb vine stops on the highest wood across it, a landing on the way down: a turn's drop is past TOWER.see, so the
   //  catch owed under the end its vine hangs from lay across the vine (tower.ts stopVines; the lead's ruling (b), ENG-DOWNBOT))
-  if (!routed) { if (flow === 'down') stopVines(vines, platforms); }
-  else for (const g of laidLegs) if (g.travel === 'down') stopVines(vines.filter((v) => v.x > g.x0 && v.x < g.x1 && v.bottomY > g.y0 && v.topY < g.y1 + 1), platforms.filter((q) => q.x < g.x1 && q.x + q.width > g.x0));
+  // (going down, every way-down trunk first rises out of the floor it passes, which stopVines then passes: tower.ts riseTrunks, R-165.663)
+  if (!routed) { if (flow === 'down') { riseTrunks(vines, platforms); stopVines(vines, platforms); } }
+  else for (const g of laidLegs) if (g.travel === 'down') { const vs = vines.filter((v) => v.x > g.x0 && v.x < g.x1 && v.bottomY > g.y0 && v.topY < g.y1 + 1), ps = platforms.filter((q) => q.x < g.x1 && q.x + q.width > g.x0); riseTrunks(vs, ps); stopVines(vs, ps); }
   // (a turn's x is its vine's, where clearClimbs left it)
   for (const t of turns) t.x = t.vine.x;
   // (a stage of legs: a leg laid left may run past x 0, so the whole stage is moved right until it begins at x 0, and its width and
@@ -4525,7 +4526,7 @@ function assemble(req: BuildRequest, budget: StageBudget, graph: MissionGraph, s
     // (the stage's own brief, never the world's: 1-1 alone, R-165.86)
     ...(req.kit.manifest.graphs?.briefs?.[budget.id]?.softFalls ? { softFalls: true as const } : {}),
     ...hurtMeta(laid, req.kit.manifest),
-    ...(laid.tower ? { tower: { flow: laid.tower.flow, ...(laid.tower.legs ? { legs: laid.tower.legs } : {}), width: laid.tower.width, floorY: laid.tower.floorY, runouts: laid.tower.runouts, turns: laid.tower.turns.map(({ x, from, to }) => ({ x, from, to })), ...(laid.tower.sealed ? { sealed: laid.tower.sealed, ...(laid.tower.gates ? { gates: laid.tower.gates } : {}), ...(laid.tower.lay ? { lay: laid.tower.lay } : {}) } : {}), route: routeOf(laid.tower.flow, laid.sections, laid.spawn, laid.exit) } } : {}),
+    ...(laid.tower ? { tower: { flow: laid.tower.flow, ...(laid.tower.legs ? { legs: laid.tower.legs } : {}), width: laid.tower.width, floorY: laid.tower.floorY, runouts: laid.tower.runouts, turns: laid.tower.turns.map(({ x, from, to }) => ({ x, from, to })), ...introOf(laid.tower.flow, routeOf(laid.tower.flow, laid.sections, laid.spawn, laid.exit), laid.vines), ...(laid.tower.sealed ? { sealed: laid.tower.sealed, ...(laid.tower.gates ? { gates: laid.tower.gates } : {}), ...(laid.tower.lay ? { lay: laid.tower.lay } : {}) } : {}), route: routeOf(laid.tower.flow, laid.sections, laid.spawn, laid.exit) } } : {}),
     sections: laid.sections.map(({ uid, template, node, phase, tension, mirrored, x0, x1, seconds }) => ({ uid, template, node, phase, tension, mirrored, x0, x1, seconds })),
     fills: filled.fills,
     ...(laid.theme ? { theme: laid.theme } : {}),
@@ -4976,6 +4977,12 @@ export function rollErrors(g: Pick<Gen2Stage['gen2'], 'errors' | 'fills' | 'loos
 }
 
 /** a stage that lays a hurt floor carries its row's lesson and clearStart, and where the lesson's showing piece ends (Gen2Meta.hurt) */
+/** the climb-down introduce a tower marks (R-165.663): the first risen way-down trunk met by route (tower.ts introTrunk), when it has one */
+function introOf(_flow: string, route: Route, vines: readonly Vine[]): { intro?: { vine: number; x: number; y: number } } {
+  const intro = introTrunk(route, vines);
+  return intro ? { intro } : {};
+}
+
 function hurtMeta(laid: Laid, M: WorldManifest): Pick<Gen2Stage['gen2'], 'hurt'> {
   const H = M.hurtFloor;
   if (!H || !laid.heartFalls.some((z) => z.y !== undefined)) return {};
