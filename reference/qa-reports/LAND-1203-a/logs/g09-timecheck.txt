@@ -1,0 +1,8 @@
+# cmd: echo "shallow: $(git rev-parse --is-shallow-repository)"; node tools/timecheck.mjs
+# tree: 85edb0fec89f (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
+# start: 2:41:44 PM ET Thu 12-03
+shallow: false
+time-stamp check over d64312fb2ac4316ae8114a88df80927a791ba77c..HEAD: 923 commits, 66 files, 7893 lines they wrote, 170 stamps
+PASS
+# end: 2:41:52 PM ET (8 s)
+EXIT 0

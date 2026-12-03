@@ -1,0 +1,4 @@
+# cmd: set -o pipefail; CLIPCHECK_OUT=/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/clipcheck-out node tools/perf/clipcheck.mjs | tee /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/clipcheck.txt
+# tree: 85edb0fec89f (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
+# start: 2:41:52 PM ET Thu 12-03
+clip check: every menu screen at 412x915 and 915x412, on a fresh, an old and a finished save
