@@ -1,0 +1,82 @@
+# cmd: (kitprobe = origin/t-kit-w3a 708789804 + merge e00d65c23 = 95ec31612, + tools/kitprobe-hooks.diff, scratch, never pushed) npx tsx tools/probe4d.mts 3 40 <out>
+# 'normal N' = calls whose BUDGET (pipeline budget.difficulty) is Normal in which toWall laid; 'dial-vs-budget mismatches' = calls where settingDials' dialsSetting() disagreed with the budget
+cands 0
+seed 3 4d fired: normal 0, easy 12: 
+cands 0
+seed 4 4d fired: normal 0, easy 10: 
+cands 0
+seed 5 4d fired: normal 0, easy 10: 
+cands 0
+seed 6 4d fired: normal 0, easy 12: 
+cands 0
+seed 7 4d fired: normal 0, easy 10: 
+cands 0
+seed 8 4d fired: normal 0, easy 10: 
+cands 0
+seed 9 4d fired: normal 0, easy 0: 
+cands 0
+seed 10 4d fired: normal 0, easy 12: 
+cands 0
+seed 11 4d fired: normal 0, easy 0: 
+cands 0
+seed 12 4d fired: normal 0, easy 10: 
+cands 0
+seed 13 4d fired: normal 0, easy 10: 
+cands 0
+seed 14 4d fired: normal 0, easy 10: 
+cands 2
+dumped a clean call of seed 15
+seed 15 4d fired: normal 2, easy 12: 0-173@9811 0-173@9811
+cands 0
+seed 16 4d fired: normal 0, easy 10: 
+cands 0
+seed 17 4d fired: normal 0, easy 10: 
+cands 0
+seed 18 4d fired: normal 0, easy 10: 
+cands 0
+seed 19 4d fired: normal 0, easy 12: 
+cands 0
+seed 20 4d fired: normal 0, easy 10: 
+cands 0
+seed 21 4d fired: normal 0, easy 14: 
+cands 0
+seed 22 4d fired: normal 0, easy 12: 
+cands 0
+seed 23 4d fired: normal 0, easy 12: 
+cands 0
+seed 24 4d fired: normal 0, easy 12: 
+cands 6
+seed 25 4d fired: normal 6, easy 10: 1123-1280@6192 1123-1280@6192 1123-1280@6192 1123-1280@6192 1123-1280@6192 1123-1280@6192
+cands 0
+seed 26 4d fired: normal 0, easy 12: 
+cands 5
+seed 27 4d fired: normal 5, easy 10: 1125-1280@6156 1125-1280@6156 1125-1280@6156 1125-1280@6156 1125-1280@6156
+cands 0
+seed 28 4d fired: normal 0, easy 0: 
+cands 0
+seed 29 4d fired: normal 0, easy 10: 
+cands 0
+seed 30 4d fired: normal 0, easy 12: 
+cands 4
+seed 31 4d fired: normal 4, easy 16: 1122-1280@6206 1122-1280@6206 1122-1280@6206 1122-1280@6206
+cands 1
+seed 32 4d fired: normal 1, easy 12: 1116-1280@6232
+cands 0
+seed 33 4d fired: normal 0, easy 10: 
+cands 0
+seed 34 4d fired: normal 0, easy 8: 
+cands 1
+seed 35 4d fired: normal 1, easy 0: 1125-1280@2127
+cands 0
+seed 36 4d fired: normal 0, easy 0: 
+cands 0
+seed 37 4d fired: normal 0, easy 12: 
+cands 1
+seed 38 4d fired: normal 1, easy 10: 1146-1280@7185
+cands 0
+seed 39 4d fired: normal 0, easy 0: 
+cands 0
+seed 40 4d fired: normal 0, easy 14: 
+dial-vs-budget mismatches 176
+EXIT 0
+EXIT 0

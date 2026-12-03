@@ -2754,7 +2754,7 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
     // (going down, the column's turn vines and the storeys each joins: the catch each hands on is kept by the tower's invariant, tower.ts
     //  downInvariant, ENG-CATCH-c)
     const T = turns.slice(mark.t).map((t) => ({ id: t.vine.id, from: t.from, to: t.to }));
-    for (const c of towerCatches(flow as 'up' | 'down', P, V, floorY, TW, Gp, (q) => storeyOf.get(q.id) ?? 0, (q) => sealedIds.has(q.id), keepOut, T)) {
+    for (const c of towerCatches(flow as 'up' | 'down', P, V, floorY, TW, Gp, (q) => storeyOf.get(q.id) ?? 0, (q) => sealedIds.has(q.id), keepOut, T, budget.difficulty)) {
       storeyNow = c.level;
       const cx = c.x + fx;
       // (a catch merged with the stage's own pieces at its height (tower.ts mergeSeams, ENG-CATCH-m): the first grows to the catch, one

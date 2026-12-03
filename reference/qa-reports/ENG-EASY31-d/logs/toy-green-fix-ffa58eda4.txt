@@ -1,0 +1,8 @@
+# tree ffa58eda4 (the fix, clean worktree)
+ok 1 - going down, Normal's lay never runs an end on into the left wall by rule 4d; Easy's lay of the same tower still does (R-165.668, the lead 12-03)
+ok 2 - going down, Normal's lay never runs an end on into the right (mirrored) wall by rule 4d; Easy's lay of the same tower still does (R-165.668, the lead 12-03)
+ok 3 - a lay that names no setting is Normal's: rule 4d never lays (only the pipeline's Easy lay asks for it)
+# tests 3
+# pass 3
+# fail 0
+EXIT 0

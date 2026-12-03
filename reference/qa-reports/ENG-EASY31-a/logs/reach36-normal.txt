@@ -1,0 +1,11 @@
+finished true reached 151
+piece 22 x 868-1241 y 3204 spot 1221 3204 via CLIMB DOWN the trunk at x 1221 from 75
+piece 23 x 70-868 y 3204 spot 855 3204 via walk left from 22
+piece 76 x 1241-1280 y 3204 spot 1256 3204 via walk right from 22
+piece 77 x 0-70 y 3204 spot 57 3204 via walk left from 23
+plat 22 x 868-1241 y 3204 solid
+plat 23 x 70-868 y 3204 solid
+plat 76 x 1241-1280 y 3204 solid
+plat 77 x 0-70 y 3204 solid
+plat 122 x 131-311 y 3030 solid
+EXIT 0

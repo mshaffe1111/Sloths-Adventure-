@@ -1,0 +1,33 @@
+diff --git a/src/game/gen2/pipeline.ts b/src/game/gen2/pipeline.ts
+index 82cba59e9..04ade3da3 100644
+--- a/src/game/gen2/pipeline.ts
++++ b/src/game/gen2/pipeline.ts
+@@ -2754,6 +2754,7 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
+     // (going down, the column's turn vines and the storeys each joins: the catch each hands on is kept by the tower's invariant, tower.ts
+     //  downInvariant, ENG-CATCH-c)
+     const T = turns.slice(mark.t).map((t) => ({ id: t.vine.id, from: t.from, to: t.to }));
++    (globalThis as any).__diff = budget.difficulty;
+     for (const c of towerCatches(flow as 'up' | 'down', P, V, floorY, TW, Gp, (q) => storeyOf.get(q.id) ?? 0, (q) => sealedIds.has(q.id), keepOut, T)) {
+       storeyNow = c.level;
+       const cx = c.x + fx;
+diff --git a/src/game/gen2/tower.ts b/src/game/gen2/tower.ts
+index 886b0c937..03089c8ed 100644
+--- a/src/game/gen2/tower.ts
++++ b/src/game/gen2/tower.ts
+@@ -490,6 +490,7 @@ export function towerCatches(flow: 'up' | 'down', platforms: readonly Platform[]
+   /** going down, the column's turn vines by id and the storeys each joins (pipeline.ts turns): the catch each hands on (downInvariant) */
+   turns: ReadonlyArray<{ id: number; from: number; to: number }> = []): Catch[] {
+   overlapRefused.length = 0;
++  (globalThis as any).__tcArgs = JSON.parse(JSON.stringify({ flow, platforms, vines, floorY, width, gaps, levels: platforms.map((q) => level(q)), sealed: platforms.filter((q) => sealed(q)).map((q) => q.id), keepOut, turns }));
+   trimSeams.length = 0;
+   // (and none roofs a hurt bed: its column is the hazard the design lays, R-165.670 (bedColumns))
+   const beds = bedColumns(platforms, gaps);
+@@ -953,7 +954,7 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
+   const toWall = (e: { p: Platform; x: number }, Le: number): boolean => {
+     const [w0, w1] = e.x < e.p.x ? [0, e.p.x] : [e.p.x + e.p.width, width];
+     if (w1 - w0 > TOWER.catchW || sealed(e.p) || byGate(w0, w1, e.p.y) || cramped(w0, w1, e.p.y, [e.p]) || passes(w0, w1, e.p.y) || lidded(w0, w1, e.p.y)) return false;
+-    return put(w0, w1, e.p.y, Le);
++    const ok4d = put(w0, w1, e.p.y, Le); if (ok4d) (globalThis as any).__on4d?.({ w0, w1, y: e.p.y, pid: e.p.id }); return ok4d;
+   };
+   for (let pass = 0; pass < 10; pass++) {
+     const ends = openEnds(all, floorY, most, width);
