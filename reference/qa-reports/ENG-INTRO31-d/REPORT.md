@@ -97,11 +97,19 @@ The batch function table (b's and c's rows stand, plus mine):
   full-rise trunk need its own climb-down lesson, or another full trunk?
 
 ## Polish check
-- No stills this box: the SHOW FIRST pair of the smallest capped rise and the AFTER stills are steps 1 and 4 of the EXACT NEXT STEP.
-  Nothing Matt sees is claimed done. On the draft, the fix changes how high a trunk rises (full 110, capped 48-107, or flush) and where
-  the lay's catch boughs go (out of each risen top's room). Whether a 48 px rise still reads as "one tree going down past the floor" is
-  the open polish question, and the still pair answers it.
-
+SHOW FIRST pair, the smallest capped rise on the page Matt would load: kit merge a1cace2f8 + f023b92cd (scratch, never pushed), dev page
+built with NODE_ENV=development, 3-1 list index 1 Normal (roll 4). Fresh load each; Pokey set once beside the trunk, then 3 s of physics,
+no pin (show/shot-l1-up.txt, show/shot-l1-side.txt, both EXIT 0, page errors 0):
+- show/capped-l1-normal-up.jpg and show/capped-l1-normal-side.jpg: vine 6 at x 1202, risen 85 px (capped; this roll's rises 110, 85,
+  110, 101, 110 x4), top y 2586, bottom y 3186; floor y 2671 (piece x 1176-1280). His y 2671 = the floor's 2671 (0 px), grounded true,
+  vy 0. The engine's player.y IS his feet: the dump's "feet y 2719" adds his 48 px height to it by mistake. Read "y" as his feet.
+- Looked at the way Matt will. Upright: one tree, its broken cut top a head over him, its trunk going on down past the floor to the
+  storey below, to scale with Pokey. Sideways: the same, at the right of the frame, top and trunk in view.
+- ROUGH, named and not fixed (not my lane): at the cut top, a thin teal line sticks out to the LEFT of the trunk, wider than the trunk.
+  In both stills it reads as a thin floating ledge he might stand on. It is likely the lit hole's rim (the risen top's draw). The lead
+  decides whose it is.
+- NOT shot: 48 px is the smallest capped rise in raw seeds 1-24 (seed 2), but it is not on listed index 1. The AFTER stills (mid-climb
+  down, the top after climbing up), and 1-4 / 1-6, are the next box's.
 ## Learned
 - Class a verdict's hits by owner before choosing a fix. The ruling expected mostly section wood; by data, 74% of the 3-1 hits were the
   lay's own (156 of 210), so the before-lay rise plus keepOut carries most of the fix, and the cap is the smaller part.

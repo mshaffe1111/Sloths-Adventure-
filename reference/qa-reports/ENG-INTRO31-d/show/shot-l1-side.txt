@@ -1,0 +1,2 @@
+3-1 layout 1 (roll 4) normal side capped: vine 6 at x 1202, risen 85 px, top y 2586, bottom y 3186; floor y 2671 (piece x 1176-1280); set at x 1118, settled 3 s by physics: feet y 2719 (y 2671, height 48), grounded true, vy 0; feet - floor 48 px; risen on this roll [110,85,110,101,110,110,110,110]; page errors 0 -> /home/user/Sloths-Adventure-/reference/qa-reports/ENG-INTRO31-d/show/capped-l1-normal-side.jpg
+EXIT 0
