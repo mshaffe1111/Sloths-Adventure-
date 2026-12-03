@@ -26,7 +26,7 @@ const mirror = (d: Fix): Fix => ({
 const lay = (d: Fix): Catch[] => {
   const lv = new Map(d.platforms.map((p, k) => [p.id, d.levels[k]]));
   const sealed = new Set(d.sealed);
-  return towerCatches('down', d.platforms, d.vines, d.floorY, d.width, d.gaps, (p) => lv.get(p.id) ?? 0, (p) => sealed.has(p.id), d.keepOut, d.turns);
+  return towerCatches('down', d.platforms, d.vines, d.floorY, d.width, d.gaps, (p) => lv.get(p.id) ?? 0, (p) => sealed.has(p.id), d.keepOut, d.turns, 'easy');
 };
 /** the bank: the piece whose end was left open, and that end */
 const BANK_Y = 2661;

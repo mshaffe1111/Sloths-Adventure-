@@ -488,13 +488,15 @@ export function towerCatches(flow: 'up' | 'down', platforms: readonly Platform[]
   /** boxes no bough may lie in (a water wheel's sweep and its rider over it, ENG-26: a bough there knocks him out of his bucket) */
   keepOut: ReadonlyArray<{ x0: number; x1: number; y0: number; y1: number }> = [],
   /** going down, the column's turn vines by id and the storeys each joins (pipeline.ts turns): the catch each hands on (downInvariant) */
-  turns: ReadonlyArray<{ id: number; from: number; to: number }> = []): Catch[] {
+  turns: ReadonlyArray<{ id: number; from: number; to: number }> = [],
+  /** the setting the lay is for: rule 4d (toWall) is Easy's run-on and lays only on Easy (R-165.668; Normal's lay is the base's) */
+  setting: 'normal' | 'easy' = 'normal'): Catch[] {
   overlapRefused.length = 0;
   trimSeams.length = 0;
   // (and none roofs a hurt bed: its column is the hazard the design lays, R-165.670 (bedColumns))
   const beds = bedColumns(platforms, gaps);
   if (beds.length) keepOut = [...keepOut, ...beds];
-  const first = layCatches(false, flow, platforms, vines, floorY, width, gaps, level, sealed, keepOut, turns);
+  const first = layCatches(false, flow, platforms, vines, floorY, width, gaps, level, sealed, keepOut, turns, setting);
   // (and no catch END drops him into a hurt bed: its fall line lands on a bank, BED_MARGIN clear, or the roll is refused by name,
   //  R-165.670 part 2 (mendBedEnds); a lay with no such end is returned as it is)
   // (going up there is no guarantee to pass in yet: the up tower's open ends are judged by towerFalls after the lay, NAMED, ENG-LINE31-n)
@@ -517,7 +519,7 @@ export function towerCatches(flow: 'up' | 'down', platforms: readonly Platform[]
     return ends;
   };
   if (!before.length) return ended(first);
-  const again = layCatches(true, flow, platforms, vines, floorY, width, gaps, level, sealed, keepOut, turns);
+  const again = layCatches(true, flow, platforms, vines, floorY, width, gaps, level, sealed, keepOut, turns, setting);
   const after = left(again);
   const better = after.length < before.length;
   const lay = better ? again : first, misses = better ? after : before;
@@ -669,7 +671,7 @@ export class TowerRefusal extends Error {
 
 /** towerCatches' lay. `cover`: a bridge is laid only where it reaches under the fall line of the end it is laid for */
 function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Platform[], vines: readonly Vine[], floorY: number, width: number, gaps: ReadonlyArray<{ x0: number; x1: number; y: number }>, level: (p: Platform) => number, sealed: (p: Platform) => boolean,
-  keepOut: ReadonlyArray<{ x0: number; x1: number; y0: number; y1: number }>, turns: ReadonlyArray<{ id: number; from: number; to: number }>): Catch[] {
+  keepOut: ReadonlyArray<{ x0: number; x1: number; y0: number; y1: number }>, turns: ReadonlyArray<{ id: number; from: number; to: number }>, setting: 'normal' | 'easy'): Catch[] {
   const most = flow === 'up' ? TOWER.fall : TOWER.see;
   const all: Platform[] = [...platforms];
   const lv = new Map<Platform, number>(platforms.map((p) => [p, level(p)]));
@@ -949,8 +951,10 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
   //  an end within wall+40: no more wood than the catch it stands in for, and no end left to fall off; his head room, a gate's band and
   //  a climb's storey kept as rule 1 keeps them. Easy's wider pads left 3-1's bank end 146-163 px from the side (Normal 115), past rule
   //  1's reach, with the bank's 250 px body under it cramping every catch: the end stayed open, a 347-516 px blind drop or running
-  //  walk-off (the kit's 3-1 Easy 1, 2, 5, 12, 13, 16; KIT-W3a-ak)
+  //  walk-off (the kit's 3-1 Easy 1, 2, 5, 12, 13, 16; KIT-W3a-ak). EASY'S ONLY (the lead, 12-03, ENG-EASY31-d): Normal's lay never runs
+  //  it (on the kit, 3-1 Normal 1's own lay ran it twice and moved the roll)
   const toWall = (e: { p: Platform; x: number }, Le: number): boolean => {
+    if (setting !== 'easy') return false;
     const [w0, w1] = e.x < e.p.x ? [0, e.p.x] : [e.p.x + e.p.width, width];
     if (w1 - w0 > TOWER.catchW || sealed(e.p) || byGate(w0, w1, e.p.y) || cramped(w0, w1, e.p.y, [e.p]) || passes(w0, w1, e.p.y) || lidded(w0, w1, e.p.y)) return false;
     return put(w0, w1, e.p.y, Le);
