@@ -9,12 +9,12 @@ reference/TEAM.md "Cost rules", LESSONS.md D45. The lead never touches code (Mat
 
 READ FIRST: reference/notes/lead-retro-2026-11-27.md (your mission: 2-hour levels; trust no helper; the last lead's failures and the
 higher bar you start from). This block is the status only.
-## TAKEOVER (12-03 6:05 PM ET by `date`; the lead session_01FhBbYNaMzqjyr4Y3Ldjhke; this block wins over everything below)
+## TAKEOVER (12-03 5:49 PM ET by `date`; the lead session_01FhBbYNaMzqjyr4Y3Ldjhke; this block wins over everything below)
 MATT 5:45 PM ET: the last lead got nothing done; the goal is 2-HOUR LEVELS; engine builders (Fable) work AHEAD and finish every piece a
 world needs; level builders come behind and only build levels; an engine-wide fault is fixed in the engine once, never on one level.
 THE NUMBERS (LEVEL-LOG, MEASURE-1127): 2-6 37 helper-h / $399 (the lay 8.7 h); 2-7 31 h / $393 (the lay 0.6 h); 2-8 22 h / $237;
 3-1 26 h / $259 before its build began. The lay is 1-3 h; the rest is engine made for that one level, merging, and reds.
-RULED 5:55-6:05 PM ET (all three members told to report HERE):
+RULED 5:47-5:49 PM ET (all three members told to report HERE):
   REL-0106: What's New 'Into the Grotto' 5 lines APPROVED; finishProbe test 2 = the property-based plant rel-0106-replant-prop 324a9a7fe
     APPROVED (no seed number); artUse red = option A, the grotto mouth as DRESSING ONLY at 3-1's start, lock must stay IDENTICAL, two
     stills to the lead by 6:45 PM ET before it enters the candidate; not clean by 7:15 PM -> the lead decides if 3-1 slips. Green by 9:30 PM.
