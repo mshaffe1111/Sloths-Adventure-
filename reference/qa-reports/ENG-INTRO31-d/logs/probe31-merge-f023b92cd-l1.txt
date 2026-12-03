@@ -1,0 +1,4 @@
+3-1 normal 1: seed 4 rerolls 0 risen 8 intro vine 4 x 1236 floor 1772 | introduce refusals in its repairs 0 | misses on the shipped build 0
+3-1 easy 1: seed 4 rerolls 0 risen 8 intro vine 4 x 1236 floor 1772 | introduce refusals in its repairs 0 | misses on the shipped build 0
+EXIT-PROBE
+EXIT 0

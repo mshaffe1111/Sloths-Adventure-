@@ -32,14 +32,12 @@ The next box, in order:
    pushed), then `BASE_PATH=/Sloths-Adventure-/ npx vite build --mode development --outDir <scratch>`. That build passed this box (EXIT 0)
    on a1cace2f8 + f023b92cd. Shooter: reference/qa-reports/ENG-INTRO31-d/shotsCapped.mjs <dist> <listIndex> <normal|easy> <up|side>
    <capped|full> <out.jpg>. It sets Pokey ONCE beside the trunk a hair over its floor, lets physics run 3 s with no pin, and dumps the
-   numbers. THIS BOX: BOTH LOADS FAILED TO START (layout 1 Normal upright, 120 s and then 300 s), each printing 'NOT STARTED []' with no
-   page error. Two possible causes: a slow in-browser build, OR 3-1 layout 1 still builds no stage on the kit merge (c found layout 1
-   THROWS on a1cace2f8 + 526e440c9: "no seed of 24 builds cleanly"). Started at the line, in this container, on the kit merge
-   a1cace2f8 + f023b92cd: c's probe31.mts on 3-1 layout 1, both settings (log $S/probe31-merge-f023b92cd-l1.txt here; committed
-   if it ends before I stop). Read it FIRST. If layout 1 still throws, its first miss names the cause: it goes to the lead with the miss
-   lines before any still, and probe31 then runs on layouts 1-16 with no timeout. Keep the retry (the lead's ask). Run the shooter
-   ALONE, with no lock or test beside it, one phone at a time, and give it 600 s. Exit 2 means no capped trunk on that listed roll: try
-   the next index.
+   numbers. THIS BOX: both loads failed to start ('NOT STARTED []'). The CAUSE, found at the line: window.__engine was undefined.
+   App.tsx:723 sets it only under import.meta.env.DEV, and `vite build --mode development` alone still builds with NODE_ENV production.
+   BUILD THE STILLS PAGE WITH: NODE_ENV=development BASE_PATH=/Sloths-Adventure-/ npx vite build --mode development --outDir <scratch>.
+   NOT a build throw: c's probe31 on the kit merge a1cace2f8 + f023b92cd, 3-1 layout 1, read "normal 1: seed 4 rerolls 0 risen 8 intro
+   vine 4 x 1236 floor 1772 | introduce refusals 0 | misses 0" and the same on Easy, EXIT 0 (logs/probe31-merge-f023b92cd-l1.txt).
+   On a1cace2f8 + 526e440c9 the same layout THREW (c). Then run probe31 on layouts 1-16, both settings, with no timeout.
 2. Bars (ruling 5), each in a CLEAN worktree at f023b92cd, two heavy runs at most:
    - w3.test.ts alone: 10/10. Base ENG-INTRO31-a/base-1451a3bfa/w3.test.txt. The run started this box is in §2: read its log line.
    - 3-1 refusals by cause per setting against the base. Only layout 26 seed 73 Easy is known; anything new goes to the lead.
