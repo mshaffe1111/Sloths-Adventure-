@@ -1,6 +1,12 @@
 # ENG-EASY31-d: rule 4d scoped to Easy (R-165.668), then the Normal movers by cause
 
-## EXACT NEXT STEP (stamped Thu Dec  3 16:00:05 EST 2026 by `TZ=America/New_York date`; branch t-eng-easy31-d)
+## EXACT NEXT STEP (stamped Thu Dec  3 16:16:45 EST 2026 by `TZ=America/New_York date`; branch t-eng-easy31-d; THE BOX LINE)
+0. THE LEAD'S RULING (12-03, on 959a3fcf5): a Normal mover whose ONLY changed input is the Easy gate's verdict is (ii'), whatever line in
+   Easy's lay changed it; one whose base refusal lies past 4d's reach is tagged '(ii') indirect' (tools/traceclass.py does it) in
+   logs/normal-movers-by-cause.txt. A mover through the clock (5478) or anything else is NOT (ii'): named by seed to the lead.
+   At the line the trace had 139 of 200 seeds on both trees (no EXIT, not a result): moved on Normal 89; (ii') GATE 83, (ii') indirect 6,
+   CLOCK 0, OTHER 0. This box finishes its started runs in its container and commits their logs (copy each, run traceclass.py into
+   logs/normal-movers-by-cause.txt, moverdiff.py into logs/movers-diff-3-1-kit-vs-kitmine.txt, lockdiff into logs/lockdiff-...).
 1. THE FIX IS BUILT AND GREEN ON ITS TOY: ffa58eda4 (on c's 50d58790c). Its D168 text-readers 224/224 (expected 224). The toy is RED on
    e00d65c23 and GREEN on the fix (below). NOT YET DONE (running in this container, scratch
    `SP=/tmp/claude-0/-home-user-Sloths-Adventure-/1dc895d3-796b-503c-a562-66fde031c8d1/scratchpad`, logs under $SP/logs, each ends
