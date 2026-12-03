@@ -1,0 +1,15 @@
+catchW 180 wall 70 stage width undefined
+N errors []
+N piece solid branch x 160 - 362 y 2670 h 24 id 132
+N piece solid moss_stone x 362 - 598 y 2670 h 250 id 17
+N piece solid moss_stone x 687 - 895 y 2670 h 253 id 18
+N piece solid moss_stone x 992 - 1186 y 2670 h 253 id 19
+N piece solid branch x 1186 - 1280 y 2670 h 24 id 81
+N vine tree_climb x 1212 top 2670 bottom 3180
+E errors []
+E piece solid moss_stone x 218 - 454 y 2670 h 253 id 17
+E piece solid moss_stone x 543 - 799 y 2670 h 253 id 18
+E piece solid moss_stone x 896 - 1138 y 2670 h 241 id 19
+E piece solid branch x 1138 - 1280 y 2670 h 24 id 82
+E vine tree_climb x 1164 top 2670 bottom 3168
+EXIT 0

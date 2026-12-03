@@ -11,7 +11,7 @@
    table below). Then stills of the real page, both settings, upright and sideways, with Pokey truly ON the run-on (b's pin left him in the
    air at ~y 2612: see 'Named'). Then the lock (lockall --layouts 16, base vs fix: a draw-only change must move no stage) and paintcheck.
 3. Step 2 (a's counts): NOT LANDED at my last read (origin/t-eng-easy31 still e00d65c23). Not started here (step 1 came first, per brief).
-4. Step 3 (ENG-WALL31-a layout 26, seed 73): not started. The dump tool (tools/dump.mts here) prints seed 73's side and vines at its y:
+4. Step 3 DONE (below, 'Step 3'): the one line is sent. The rest of item 4 is how it was read: The dump tool (tools/dump.mts here) prints seed 73's side and vines at its y:
    `npx tsx <dump.mts> 73 2717` in a kit worktree (origin/t-kit-w3a + origin/t-eng-easy31), then read whether 1123 is within 180 of the side.
    Scratch here (while this container lives): /tmp/claude-0/-home-user-Sloths-Adventure-/6228da3f-2781-5665-ae08-946b1cc4a40d/scratchpad
    `kitfix` = origin/t-kit-w3a 708789804 + merge origin/t-eng-easy31 (ce9cb7d33), node_modules symlinked from the main checkout.
@@ -35,6 +35,17 @@
 - **Every kit is placed by the same 0.42 / 0.2** while their frames' walk lines differ (walk_y / h, from src/game/art/inventory/*.json):
   W1 proto props-atlas#perch 0.196; w2#perch 0.410; w3#perch 0.008; w4#perch 0.339; kits/w6 0.398; kits/w7 0.375; kits/w8 0.026;
   kits/w9 0.026; kits/w10 0.183. Only W2's frame is near 0.42. NOT yet judged on a real still in any world but 3 (named, not claimed).
+
+## Step 3: would rule 4d reach ENG-WALL31-a's 3-1 layout 26 (seed 73, Easy) end 'x 881-1123, y 2717'? (logs/side73-*.txt)
+- **On the base (origin/t-kit-w3a 708789804), seed 73**: Normal lays the storey at y 2717 as 977-1171 (bank) + 1171-1280 (rule 1's
+  run-on, into the right side at x 1280; vine x 1197); Easy lays 881-1123 (the bank ENG-WALL31-a names) with NO run-on, vine x 1149
+  (2717-2868), errors [] on both (the base does not refuse it; ENG-WALL31-a's refusal is on its own merge, walledEnd reading the end open).
+- **The line**: the side it faces is x 1280 at y 2717 (Normal's run-on ends there; nothing lies past it), so the end at 1123 is
+  **157 px from the side, inside TOWER.catchW 180, going down: within rule 4d's reach by distance**. Whether 4d's guards (sealed, byGate,
+  cramped, passes, lidded) let it lay there on t-eng-wall31's tree is NOT proven (that needs the merge, which the brief forbids here).
+- **Named, a mover**: on the kit base + the fix (ce9cb7d33) seed 73 is a DIFFERENT roll on BOTH settings: its storey moves from y 2717 to
+  y 2670 (Easy: 896-1138 + rule 4d's run-on 1138-1280, vine 1164; Normal: 992-1186 + 1186-1280), errors [] on both. So rule 4d moves
+  3-1 seed 73's Normal too (a reroll or plan change upstream, not yet traced). 3-1 is not shipped; the lock (step 2) must name it.
 
 ## The planned AFTER (mock, NOT built: stills/MOCK-after-*.png, MOCK-zoom-*.png)
 drawPerchArt places the frame by its own inventory footing: its walk line on the piece's y (top = y - walk_y * k), its walk span
