@@ -1,6 +1,12 @@
 # ENG-PERCH-e: R-165.687 onto Matt's link: W1's ghost vine, the merge guard, the proofs (picked up from ENG-PERCH-d)
 
 ## EXACT NEXT STEP (stamped Thu Dec  3 17:56:42 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch-e, code head 6b0455673)
+0. FROZEN. EXACT NEXT STEP: LAND ON THE ENGINE LINE t-eng-w3 IN THE 12-04 MORNING BATCH (the lead, 6:00 PM ET: no merge onto
+   t-kit-w3a-perch tonight; it lands once, on the engine line, tomorrow; no extra branch while the release runs). Frozen code head
+   6b0455673; the frozen branch head and every proof's counts line: "FROZEN" below. The lead ACCEPTED the climb-top sheet (40d620c11);
+   filed by the lead, NOT this lane: 4-2's flat blue pillar strip left of the branch rim (what is left of R-165.692) and 10-1's boxy post
+   (W10 frame art). The local merges 38960e4a7 and the sheet's 3-1 merge were never pushed: redo the merge on the engine line by step 3's
+   data recipe (tools/carry-picks.py, then --emit).
 A. THE NEW LEAD's GO (session_01FhBbYNaMzqjyr4Y3Ldjhke, 5:53 PM ET): the block behind Pokey is the climb trunk's 30 px tuck; fix it at
    the root in the climb loop (MY lane), test first. DONE in 6b0455673: `perchable(p)` + `perchOver(v, p)` (protoArt.ts, before
    drawProtoScene) are the branch loop's own perch match, shared by both loops; the climb loop ends a climb whose top carries a perch at
