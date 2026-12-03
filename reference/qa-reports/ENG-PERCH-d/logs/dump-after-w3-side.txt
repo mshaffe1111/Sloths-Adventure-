@@ -1,0 +1,2 @@
+{"id":"3-1","layout":2,"diff":"normal","ori":"side","piece":"80","mock":{},"playerH":48,"playerTop":477,"feetY":525,"feetX":19733.8,"grounded":true,"climbing":false,"pieceTop":477,"pieceX0":19630,"pieceX1":19803,"perchDrawn":false,"viaBake":null,"frameRect":null,"k":null,"walkLineY":null,"frameBottomY":null,"walkSpan":null,"boughBarkTopY":null,"cam":{"x":19260,"y":176,"zoom":1},"offset":null}
+EXIT 0

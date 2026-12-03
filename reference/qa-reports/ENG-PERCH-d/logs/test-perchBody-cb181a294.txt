@@ -1,0 +1,54 @@
+TAP version 13
+# Subtest: a perch frame whose body would end in open air is faded over its lower part and drawn behind the climb trunk (R-165.687 rule c)
+not ok 1 - a perch frame whose body would end in open air is faded over its lower part and drawn behind the climb trunk (R-165.687 rule c)
+  ---
+  duration_ms: 319.266746
+  type: 'test'
+  location: '/home/user/wt-guard/src/game/perchBody.test.ts:35:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    4 perch bodies drawn solid into the air or over the trunk:
+    W1 box 1165-1280: a bake of the frame with the climb trunk cut out of it (its row meets the climb in front: the body whole over the trunk, fading into it)
+    W1 box 195-415: a bake of the frame with the climb trunk cut out of it (its row meets the climb in front: the body whole over the trunk, fading into it)
+    W8 box 1165-1280: a bake of the frame with the climb trunk cut out of it (its row meets the climb in front: the body whole over the trunk, fading into it)
+    W8 box 195-415: a bake of the frame with the climb trunk cut out of it (its row meets the climb in front: the body whole over the trunk, fading into it)
+    + actual - expected
+    
+    + [
+    +   'W1 box 1165-1280: a bake of the frame with the climb trunk cut out of it (its row meets the climb in front: the body whole over the trunk, fading into it)',
+    +   'W1 box 195-415: a bake of the frame with the climb trunk cut out of it (its row meets the climb in front: the body whole over the trunk, fading into it)',
+    +   'W8 box 1165-1280: a bake of the frame with the climb trunk cut out of it (its row meets the climb in front: the body whole over the trunk, fading into it)',
+    +   'W8 box 195-415: a bake of the frame with the climb trunk cut out of it (its row meets the climb in front: the body whole over the trunk, fading into it)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'W1 box 1165-1280: a bake of the frame with the climb trunk cut out of it (its row meets the climb in front: the body whole over the trunk, fading into it)'
+    1: 'W1 box 195-415: a bake of the frame with the climb trunk cut out of it (its row meets the climb in front: the body whole over the trunk, fading into it)'
+    2: 'W8 box 1165-1280: a bake of the frame with the climb trunk cut out of it (its row meets the climb in front: the body whole over the trunk, fading into it)'
+    3: 'W8 box 195-415: a bake of the frame with the climb trunk cut out of it (its row meets the climb in front: the body whole over the trunk, fading into it)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-guard/src/game/perchBody.test.ts:139:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: a see-through climb shows the perch body through its gaps: the cut is by the climb picture's alpha, not its box (R-165.687)
+ok 2 - a see-through climb shows the perch body through its gaps: the cut is by the climb picture's alpha, not its box (R-165.687)
+  ---
+  duration_ms: 13.293959
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 495.766504
+EXIT 1

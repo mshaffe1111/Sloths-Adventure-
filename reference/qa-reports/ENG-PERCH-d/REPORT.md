@@ -1,24 +1,56 @@
 # ENG-PERCH-d: R-165.687, the two-size mock (with W1's in-front variant), W9's see-through guard, then step 4 (picked up from ENG-PERCH-c)
 
-## EXACT NEXT STEP (stamped Thu Dec  3 16:36:42 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch-d, base 812e109d3 (t-eng-perch-c), test head 5f3a231c6, code = 92a5fce4f's protoArt.ts)
-Built and pushed: the two-size mock for W1 (with the in-front variant), W4, W9 and W10 (message to the lead with the sheets, ecd77ab47),
-and W9's see-through GUARD in perchBody.test.ts (5f3a231c6). WAITING ON: the lead's pick (layering for the stump-and-branch shape, size
-for each world). NOT done: step 4 (it waits on the pick). In order:
-1. Read the lead's pick (ReadNotifications). If 'in front' for the stump-and-branch shape: it is DATA on the inventory row (how the frame
-   meets its climb, e.g. a `meets: front|behind` cell on the perch rows of W1, W5, W8), read by drawPerchArt through frameFoot (no
-   per-world branch), and perchBody.test.ts's 'cuts the trunk out' check is held to that cell (a front row: NO destination-out, and its
-   body still fades; a behind row: as now). Plant it RED first (the test reads the cell; RED on 5f3a231c6 for W1), then build.
-   The scratch build's `front` (no cut, same fade) is the look the lead saw: commit 1739e4311 in ../mockd (never pushed).
-2. The sizes: overwrite pokey_scale on each perch row with the pick (basis in the note cell: "lead's pick 12-03 on
-   reference/qa-reports/ENG-PERCH-d/stills/sheet-<w>-up.png; was the painter's formula", CI #129), then
-   `python3 tools/art/catalog_master.py --emit`. k 1 for a world = no maxH cap (the box-cover term and the painted size stay).
-3. Then c's step 4 as the brief writes it: BEFORE/AFTER 1-4 and one World 5 stage to the lead; seedlist --check 1-4; W4's pillar top vs
-   ENG-PERCH-a's before-4-2 still (the square top stands about a Pokey over the floor beside him at both sizes: sheet-w4-up.png); readers
-   on the FINAL head each alone (base: reference/qa-reports/ENG-PERCH-b/logs/readers-base-1451a3bfa.txt); D168 text-readers if engine.ts
-   or gen2 is touched (none so far); the full unit suite once on the final head, alone (the lead: c's 7dbd1fa3d run is suspect); the
-   lock on the final head vs logs/lock-1451a3bfa.txt (0 moves expected: draw-only); paintcheck; drawcheck; AFTER stills W1 W3 W4 W5 W9
-   W10 up and side with dumps; W2 and W6-W8 unchanged; 3-1 on a scratch merge into origin/t-kit-w3a (its head at the time, named).
-RUNS STARTED IN MY CONTAINER AT THE LINE (D59: UNRUN until their EXIT line is read): the lock on 1451a3bfa (worktree ../wt-lockbase, `--layouts 16 --out logs/lock-1451a3bfa.txt`, its run log logs/lock-run-1451a3bfa.txt, at 1-5 when stamped); pushed when its EXIT line is read.
+## EXACT NEXT STEP (stamped Thu Dec  3 16:46:09 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch-d, code head 5bf012428)
+THE LEAD'S PICK (its message after 91d72e99f; it stands): W1 1-4 IN FRONT at the cap (k 0.586), W5 and W8 follow by shape; W4 BEHIND at
+the cap (0.765); W9 BEHIND (cut by the ladder's alpha) at k 1; W10 BEHIND at the cap (0.303); W3 one still at its shape's size. FEET:
+judge by p.y (the lead filed engine.ts:3391 as R-165.691, CI #131); new dumps drop the +48 column (perchshot-d.mjs still prints feetY =
+p.y + p.height: drop it, judge by playerTop).
+BUILT (each RED/GREEN line below in "Step 4 so far"): data 81b743465 (meets on the perch rows; W9 pokey_scale 4.27; the pick as basis;
+--emit), the planted test ff2587f48 (RED), the code cb181a294 + 5bf012428 (GREEN). NOT done, in order:
+1. READ the runs I started (D59: UNRUN until their EXIT line): readers each alone then the full unit suite, alone, on 5bf012428
+   (tools/readers-d.sh in ../wt-readers: logs/readers-5bf012428.txt vs ENG-PERCH-b/logs/readers-base-1451a3bfa.txt row by row, then
+   logs/unit-full-5bf012428.txt); the base lock (logs/lock-run-1451a3bfa.txt, --out logs/lock-1451a3bfa.txt); the AFTER stills
+   (tools/after-d.sh: W1 W3 W4 W9 W10 up and side on 5bf012428's fresh dev build, dumps logs/dump-after-*.txt). The AFTER stills ARE read (below); the readers had 8 of 34 rows when stamped (UNRUN); the full suite starts after them.
+2. Judge the AFTER stills at phone size, up and side, against the lead's two watch items: W9 at k 1, the green shoot on the stump's top
+   about a head high beside his feet (a spike or hazard? say so with the still); W4's pillar top about a Pokey over his floor vs
+   ENG-PERCH-a's before-4-2 still. Then W5 (W1's frame: find a 5-x perch piece with tools/perchshot-d.mjs's args from a stage scan) and
+   W8 (its own frame, now front) up and side; W2, W6, W7 unchanged (behind as before).
+3. The lock on the final head vs logs/lock-1451a3bfa.txt (0 moves expected: draw and data only, no layout), seedlist --check 1-4,
+   paintcheck (18 min, background), drawcheck (6 min), BEFORE/AFTER 1-4 and one World 5 stage to the lead, 3-1 on a scratch merge into
+   origin/t-kit-w3a (its head at the time, named; never pushed). D168 text-readers: not owed so far (no engine.ts or gen2 edit).
+4. HAZARD to name to the lead: `catalog_master.py --merge` rewrites CATALOG-MASTER.csv from its parts: it recomputes pokey_scale (add_scale)
+   and drops the new meets column, so a re-merge would undo the pick. Either merge carries meets and the picked scales, or a test pins
+   feet.json's meets and the picked pokey_scale (the next member's call with the lead).
+
+## Step 4 so far (each with its counts line; every count from the clean worktree ../wt-guard at that commit)
+- **Data, 81b743465:** CATALOG-MASTER.csv gains a `meets` column (round-trip of the csv proven identical before the edit): 'front' on
+  props-atlas#perch (W1's frame; W5 has no kit perch and draws it) and game/kits/w8#perch; 'behind' on w2, w3, w4, w6, w7, w9, w10's
+  perch rows. game/kits/w9#perch pokey_scale 1.80 -> 4.27 (380 / 89.1 = 4.265, rounded up so the cap gives k 1 exactly). scale_basis on
+  the four picked rows: "lead's pick 12-03 on reference/qa-reports/ENG-PERCH-d/stills/sheet-<w>-up.png; was the painter's formula
+  (<old basis>)". catalog_master.py --emit: feet.json alone carries meets (cols + ['meets']); w4/w9/w10.json change only by W9's
+  pokey_scale (that row lists worlds 9, 4, 10); no other world file changes.
+- **Planted, ff2587f48 (perchBody.test.ts test 1 held to the row's meets):** a 'front' row's bake may not cut (no destination-out); a
+  'behind' row's must; a row with no meets cell is a miss. **On ff2587f48 (code = 81b743465): `# tests 2 # pass 1 # fail 1`, EXIT 1,
+  12 lines "cut out of it (its row meets the climb in front...)" for W1 and W8** (logs/test-perchBody-meets-RED-ff2587f48.txt).
+- **The code, cb181a294 + 5bf012428:** inventory.ts FrameFoot gains `meets` ('front' | 'behind'; read from feet.json's cell, anything but
+  'front' is behind); protoArt.ts drawPerchArt passes `foot.meets === 'front'` to perchBody, which then sets no cut mode and draws no
+  cut (the fade unchanged), and keys the bake by it. cb181a294 alone was still RED (`# pass 1 # fail 1`: the mode was set before an
+  empty loop; logs/test-perchBody-cb181a294.txt); **5bf012428: perchBody `# tests 2 # pass 2 # fail 0` EXIT 0, perchFooting `# tests 1
+  # pass 1 # fail 0` EXIT 0, tsc EXIT 0** (logs/test-perchBody-5bf012428.txt, test-perchFooting-5bf012428.txt, tsc-5bf012428.txt).
+  A type changed (FrameFoot, inventory.ts): named for the lead (ENGINE.md: interfaces are the Architect's; ENG-PERCH-b added it).
+
+## AFTER stills of the pick (5bf012428, a FRESH dev build of it, logs/devbuild-5bf012428.txt EXIT 0; tools/after-d.sh; dumps logs/dump-after-*.txt, all EXIT 0, none NOT-IN-VIEW)
+Sheets: stills/after-sheet-up.png (cropped round each perch), stills/after-sheet-side.png (whole screens, half size); raw stills
+stills/after-<w>-<up|side>.jpg.
+| still | p.y (his feet) | piece top | grounded | walk line | k | frame (x y w h) | bark top |
+|---|---|---|---|---|---|---|---|
+| after-w1 up / side (front) | 5891 | 5891 | yes | 5891 | 0.586 | 291 5849 260 216 | 5893.3 |
+| after-w9 up / side (behind, k 1) | 326.0 | 326.0 | yes | 326 | 1 | 15509 316 304 380 | 326.8 |
+| after-w4 up / side (behind) | 329 | 329 | yes | 329 | 0.765 | 1001 219 260 325 | 329.8 |
+| after-w10 up / side (behind) | 352.6 | 352.6 | yes | 352.6 | 0.303 | 15392 323 73 160 | 354.6 |
+| after-w3 up / side | 477 | 477 | yes | (no perch) | - | - | - |
+W3: 3-1 layout 2 piece 80 is NOT a perch on this base (ENG-PERCH-b's 3-1 perch was on the t-kit-w3a merge, piece top 2696): W3's still
+belongs to step 4's scratch merge into t-kit-w3a. The after-w3 stills are kept as proof of that, not as a W3 AFTER.
 
 ## What was done (each with its counts line)
 - **The two-size mock** (the lead's answers 1 and 2; brief update (c): W1 + in-front, W4, W10 AND W9 in one message). Scratch commit
@@ -60,11 +92,27 @@ RUNS STARTED IN MY CONTAINER AT THE LINE (D59: UNRUN until their EXIT line is re
 ## Function table (for the 12-04 6 PM batch; ENG-PERCH-b's and ENG-PERCH-c's rows stand; neighbours ENG-INTRO31-e, ENG-WALL31-f, ENG-EASY31-d, KIT-W3a-at: none of their files touched)
 | file | what changed |
 |---|---|
-| src/game/perchBody.test.ts | NEW second test: the see-through guard (the cut by the climb picture's alpha, not its box) |
+| src/game/perchBody.test.ts | NEW second test: the see-through guard (the cut by the climb picture's alpha, not its box); test 1 held to the row's meets (meetsOf) |
+| src/game/protoArt.ts | drawPerchArt passes foot.meets; perchBody (+ front: no cut mode, no cut; key + f/b) |
+| src/game/art/inventory.ts | FrameFoot + meets; frameFoot reads feet.json's meets cell |
+| tools/art/catalog_master.py | emit: feet.json carries meets |
+| reference/art/CATALOG-MASTER.csv, src/game/art/inventory/feet.json, w4.json, w9.json, w10.json | meets column; W9 pokey_scale 4.27; the pick as scale_basis (--emit) |
 | ENG-PERCH-c's rows | src/game/protoArt.ts drawPerchArt (+ footY; one baked draw; the cut's phase), NEW perchBody (+ phase), PERCH_FADE_FROM, PERCH_TRUNK_IN, PERCH_TRUNK_SOFT, perchBakes; setClimbFeet clears perchBakes; the branch loop's call passes the climb's foot; src/game/perchBody.test.ts NEW (rule c, + the phase assert); src/game/perchFooting.test.ts finds the frame through its bake too |
 | ENG-PERCH-b's rows | protoArt.ts drawPerchArt/PERCH_TUCK, inventory.ts frameFoot, inventory/feet.json, the two catalog rows, catalog_master.py emit |
 
 ## Polish check (each still opened and looked at the way Matt will on a phone, upright and sideways)
+AFTER the pick (after-sheet-up, after-sheet-side):
+- W1 1-4 front, cap: one stump on the trunk's top, he stands on its rim, the body fades into the trunk below. MILD ROUGH, named: where
+  the fade ends, the climb trunk's next piece shows its own pale sawn top (upright, under the stump), a seam; the vine shows faintly
+  through the fade. Same as the mock's 'front' the lead picked.
+- W9 9-1 behind, k 1: a stone stump with the ladder up its face, the body between the rails. The lead's watch item, the green shoot on
+  the stump's top at his right foot: at phone size it is a small green blade, about a third of his height upright, less sideways; it
+  reads as a sprout or a shard of glass, not a spike, and nothing near it hurts him. NOT a hazard look by my eye; the lead's to judge
+  (after-w9-up.jpg, after-w9-side.jpg).
+- W4 4-2 behind, cap: as the mock. The pillar's square top stands over his floor to his left (about half a Pokey on the upright crop);
+  NOT yet compared with ENG-PERCH-a's before-4-2 (step 2).
+- W10 10-1 behind, cap: as the mock. Sideways he is caught in his landing puff (dust round his feet), grounded; a moment, not a defect.
+THE MOCK (before the pick):
 - W1 1-4 (sheet-w1-up, sheet-w1-side): cap 'behind': the pale climb column with its vine runs across the stump's face to under the rim:
   two trunks in one place, ROUGH (the lead's call stands). Cap 'in front': one wide stump on the trunk's top, he stands on its rim; the
   fade into the trunk below is soft; the stump is wider than the trunk under it and the vine shows faintly through the fade: MILD, reads
