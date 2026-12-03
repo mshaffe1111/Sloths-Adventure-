@@ -1,0 +1,4 @@
+registrycheck: FAIL
+  3-1 drawcheck: tools/perf/limits.json "scenarios" does not list "3-1" (drawcheck never plays it; D51)
+  3-1 sheets: its rolls draw sheets its preload list (stageSheets.ts) lacks: (listed seed 1 threw: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 11), (listed seed 4 threw: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 11), (listed seed 7 threw: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 11), (no seed of 1-7 builds on both settings: its sheets are unchecked)
+EXIT 1

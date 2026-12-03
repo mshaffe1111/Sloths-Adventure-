@@ -1,0 +1,8 @@
+  ...n29('single-hold', [123, 113], [134, 217, 243], 'chain.md §1 "2-9: single-hold 123 / 113, gap 134 / 217 / 243"'),
+  ...n29('single-flick', [123, 112], [125, 208, 234], 'chain.md §1 "2-9: single-flick 123 / 112, gap 125 / 208 / 234"'),
+  ...n29('single-tap', [87, 77], [77, 160, 180], 'chain.md §1 "2-9: single-tap 87 / 77, gap 77 / 160 / 180"'),
+  ...n29('double-hold', [200, 190], [280, 362, 390], 'chain.md §1 "2-9: double-hold 200 / 190, gap 280 / 362 / 390"'),
+  ...n29('double-flick', [199, 188], [261, 344, 372], 'chain.md §1 "2-9: double-flick 199 / 188, gap 261 / 344 / 372"'),
+  ...n29('double-tap-tap', [146, 136], [187, 270, 296], 'chain.md §1 "2-9: double-tap-tap 146 / 136, gap 187 / 270 / 296"'),
+  ...n29('bounce', [223, 213], [175, 175, 175], 'chain.md §1 "2-9: bounce 223 / 213, gap 175"'),
+  ...n29('bounce-air', [302, 290], [323, 323, 323], 'chain.md §1 "2-9: bounce-air 302 / 290, gap 323"'),

@@ -1,0 +1,183 @@
+
+[consts] the builder's numbers (normal, margin 0.82)
+                 JUMP_RISE    107.8
+               DOUBLE_RISE    184.5
+              BOUNCE_REACH    258.0
+       reachJump(0) single    174.7
+       reachJump(0) double    313.2
+     reachBounce(0) single    221.1
+          maxGap(0) single    143.3
+          maxGap(0) double    229.8
+          riseLimit single     88.4laid x0.9     79.5
+          riseLimit double    151.3laid x0.95    143.7
+ TAKEOFF_SLACK / LAND_HALF     70.0     21.0
+   engine on 1-1: coyote s      0.2   landPx      8.0    stand     15.8
+      double launch on 1-1    604.8
+
+[apex] normal: highest his feet rise over the take-off floor (px), standing start, no piece to land on
+               single hold     97.8
+          double hold best    173.4     f2=2min f2 2-12: 165.3
+              single flick     97.2
+         double flick best    172.4     f2=4min f2 2-12: 161.5
+                single tap     61.7
+           double tap best    120.1     f2=3min f2 2-12: 68.1
+        bounce (Jump free)    197.6
+        bounce (Jump held)    198.1
+   bounce+double hold best    273.9     f=10
+  bounce+double flick best    273.9
+  (bounce figures are over the FLOOR; the cap is 30 px up, so over the cap = figure - 30)
+
+[rise] normal: the highest top he ends up standing on (px over the floor), running at it, best of the take-off spots
+                              block    (worst spot)    thin   (worst spot)
+               single hold    123.0     84.0    112.0     73.0
+               double hold    199.0    197.0    188.0    186.0
+              single flick    123.0     70.0    112.0     59.0
+              double flick    197.0    196.0    186.0    185.0
+                single tap     87.0     39.0     76.0     39.0
+                double tap    146.0    128.0    135.0    117.0
+              bounce alone    223.0    106.0    212.0    119.0
+        bounce+double hold    300.0    294.0    288.0    284.0
+       bounce+double flick    300.0    292.0    288.0    283.0
+         bounce+double tap    300.0    292.0    288.0    283.0
+
+[rshare] normal: share of tries that end standing on a BLOCK top H px over the floor. Take-off 10-110 px from the face (11 spots); a double's second press 2-16 frames after the first
+     H  1 hold  1 flick   1 tap  2 hold 2 flick   2 tap
+    84    100%    100%     64%    100%    100%     97%
+   100    100%    100%      0%    100%    100%     66%
+   110    100%    100%      0%    100%    100%     59%
+   114     91%     91%      0%    100%    100%     59%
+   118     91%     91%      0%    100%    100%     59%
+   123     91%     91%      0%    100%    100%     53%
+   124      0%      0%      0%    100%    100%     53%
+   128      0%      0%      0%    100%    100%     51%
+   132      0%      0%      0%    100%     99%     42%
+   136      0%      0%      0%    100%     99%     36%
+   140      0%      0%      0%    100%     99%     18%
+   150      0%      0%      0%     99%     93%      0%
+   165      0%      0%      0%     93%     86%      0%
+   180      0%      0%      0%     79%     78%      0%
+   195      0%      0%      0%     48%     36%      0%
+   205      0%      0%      0%      0%      0%      0%
+   212      0%      0%      0%      0%      0%      0%
+   215      0%      0%      0%      0%      0%      0%
+
+[rshare] normal: the floor mushroom (70 x 30). Its right edge 20-100 px from the face (5 spots); an air jump 6-36 frames after the cap throws him
+     H  bounce alone  +flick   +tap   frames of the 31 that clear (+flick, mushroom 40 px from the face)
+   190        100%    100%    100%   ###############################
+   200         80%     92%     91%   ###############################
+   210         80%     91%     90%   ###############################
+   216         80%     91%     90%   ###############################
+   220         60%     82%     81%   ###############################
+   223         60%     81%     81%   ###############################
+   226          0%     59%     55%   ################...............
+   232          0%     59%     55%   ################...............
+   240          0%     59%     52%   ################...............
+   246          0%     55%     52%   ###############................
+   250          0%     55%     52%   ###############................
+   260          0%     52%     49%   ##############.................
+   280          0%     49%     43%   #############..................
+   300          0%      3%      3%   ...............................
+   310          0%      0%      0%   ...............................
+
+[tshare] normal: share of tries that end standing on a THIN top H px over the floor. Take-off 10-110 px before its near end (11 spots); a double's second press 2-16 frames after the first
+     H  1 hold  1 flick   1 tap  2 hold 2 flick   2 tap
+   110    100%    100%      0%    100%    100%     53%
+   114      0%      0%      0%    100%    100%     53%
+   117      0%      0%      0%    100%    100%     53%
+   118      0%      0%      0%    100%    100%     53%
+   122      0%      0%      0%    100%    100%     46%
+   125      0%      0%      0%    100%    100%     40%
+   128      0%      0%      0%    100%    100%     27%
+   131      0%      0%      0%    100%     93%      7%
+   134      0%      0%      0%    100%     93%      7%
+   136      0%      0%      0%    100%     93%      0%
+   140      0%      0%      0%    100%     93%      0%
+   150      0%      0%      0%     93%     87%      0%
+   180      0%      0%      0%     73%     60%      0%
+   200      0%      0%      0%      0%      0%      0%
+   206      0%      0%      0%      0%      0%      0%
+   209      0%      0%      0%      0%      0%      0%
+
+[dist] normal: widest gap crossed (px, lip to lip), full run, far top 0 px up; by where the jump registered
+                              block     thin    (coyote: most airborne frames that still jumped)
+  single hold   (coyote frames 7)
+           >=70 before lip    134.0    134.0
+           >=35 before lip    169.0    169.0
+      centre at/before lip    204.0    204.0
+         last ground frame    216.0    216.0
+                coyote 1-2    225.0    226.0
+                 coyote 3+    243.0    236.0
+            ANY (physical)    243.0    236.0
+  single flick   (coyote frames 7)
+           >=70 before lip    124.0    124.0
+           >=35 before lip    159.0    159.0
+      centre at/before lip    194.0    194.0
+         last ground frame    207.0    207.0
+                coyote 1-2    216.0    217.0
+                 coyote 3+    233.0    226.0
+            ANY (physical)    233.0    226.0
+  single tap   (coyote frames 7)
+           >=70 before lip     77.0     70.0
+           >=35 before lip    112.0    105.0
+      centre at/before lip    147.0    141.0
+         last ground frame    159.0    153.0
+                coyote 1-2    170.0    171.0
+                 coyote 3+    179.0    180.0
+            ANY (physical)    179.0    180.0
+
+[ddist] normal: widest gap crossed (px, lip to lip), full run, far top 0 px up; by where the jump registered
+                              block     thin    (coyote: most airborne frames that still jumped)
+  double hold   (coyote frames 7)
+           >=70 before lip    279.0    279.0
+           >=35 before lip    316.0    316.0
+      centre at/before lip    350.0    350.0
+         last ground frame    362.0    362.0
+                coyote 1-2    379.0    372.0
+                 coyote 3+    389.0    382.0
+            ANY (physical)    389.0    382.0
+  double flick   (coyote frames 7)
+           >=70 before lip    261.0    262.0
+           >=35 before lip    298.0    298.0
+      centre at/before lip    332.0    333.0
+         last ground frame    343.0    345.0
+                coyote 1-2    362.0    362.0
+                 coyote 3+    371.0    371.0
+            ANY (physical)    371.0    371.0
+  double tap   (coyote frames 7)
+           >=70 before lip    187.0    188.0
+           >=35 before lip    224.0    225.0
+      centre at/before lip    258.0    259.0
+         last ground frame    270.0    271.0
+                coyote 1-2    287.0    280.0
+                 coyote 3+    296.0    290.0
+            ANY (physical)    296.0    290.0
+
+[bdist] normal: widest level gap crossed off a floor mushroom whose right edge is d px before the lip (block far side)
+                         d    bounce alone   +air jump (best moment)
+                         0    175.0    322.0
+                        20    155.0    302.0
+                        40    135.0    282.0
+
+[touch] normal: the Pad's Jump button TAPPED twice over a level gap. Share of take-offs that cross (first tap from 70 px before the lip to the last ground frame; second tap 3-14 frames later)
+                gap    tap,tap   flick,flick   hold,hold   (block far side)
+               150    95% (312)   100% (312)   100% (312)
+               195    67% (312)    98% (312)    99% (312)
+               205    52% (312)    93% (312)    95% (312)
+               228    28% (312)    79% (312)    83% (312)
+               245    13% (312)    61% (312)    66% (312)
+               250    10% (312)    57% (312)    63% (312)
+               256     6% (312)    50% (312)    56% (312)
+               262     3% (312)    43% (312)    49% (312)
+               270     0% (312)    32% (312)    38% (312)
+               283     0% (312)    21% (312)    27% (312)
+               300     0% (312)    10% (312)    13% (312)
+
+[harness] normal: realPlay's FakeInput against the game's InputEngine (pressKeep 0.166 s; FakeInput keeps a press 0.160 s)
+                              real     fake
+          apex single hold     97.8     97.8
+         apex single flick     97.2     29.6
+           apex single tap     61.7     29.6
+  widest single hold block    242.0    242.0
+   widest single hold thin    235.0    235.0
+ early press kept (frames)      4.0      4.0
+EXIT 0

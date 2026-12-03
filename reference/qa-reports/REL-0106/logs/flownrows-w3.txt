@@ -1,0 +1,8 @@
+  ...nW3('single-hold', [123, 111], [133, 215, 242], 'chain.md §1 "w3: single-hold 123 / 111, gap 133 / 215 / 242"'),
+  ...nW3('single-flick', [123, 111], [123, 206, 233], 'chain.md §1 "w3: single-flick 123 / 111, gap 123 / 206 / 233"'),
+  ...nW3('single-tap', [87, 75], [77, 159, 178], 'chain.md §1 "w3: single-tap 87 / 75, gap 77 / 159 / 178"'),
+  ...nW3('double-hold', [196, 184], [278, 361, 379], 'chain.md §1 "w3: double-hold 196 / 184, gap 278 / 361 / 379"'),
+  ...nW3('double-flick', [194, 182], [260, 343, 370], 'chain.md §1 "w3: double-flick 194 / 182, gap 260 / 343 / 370"'),
+  ...nW3('double-tap-tap', [145, 133], [186, 269, 296], 'chain.md §1 "w3: double-tap-tap 145 / 133, gap 186 / 269 / 296"'),
+  ...nW3('bounce', [223, 211], [174, 174, 174], 'chain.md §1 "w3: bounce 223 / 211, gap 174"'),
+  ...nW3('bounce-air', [297, 284], [322, 322, 322], 'chain.md §1 "w3: bounce-air 297 / 284, gap 322"'),
