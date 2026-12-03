@@ -1,0 +1,338 @@
+TAP version 13
+# Subtest: a judged stage lays a single DOWN a drop to the drop's reach: 3-1's ledge leap (gapPx 104-120 down 160-180) lays on every stream, both settings
+ok 1 - a judged stage lays a single DOWN a drop to the drop's reach: 3-1's ledge leap (gapPx 104-120 down 160-180) lays on every stream, both settings
+  ---
+  duration_ms: 18.975011
+  type: 'test'
+  ...
+# Subtest: the judge accepts a single the drop's reach allows on every judged stage: 120 px down 160 and 180, never as a level gap's band.out
+ok 2 - the judge accepts a single the drop's reach allows on every judged stage: 120 px down 160 and 180, never as a level gap's band.out
+  ---
+  duration_ms: 1.092362
+  type: 'test'
+  ...
+# Subtest: never more than he can do: at 160 and 180 px down, the widest the rule allows is landed EVERY TIME (30 and 25 fps, Normal at help 0); the first width past it that is not is named, more than SPARE past
+ok 3 - never more than he can do: at 160 and 180 px down, the widest the rule allows is landed EVERY TIME (30 and 25 fps, Normal at help 0); the first width past it that is not is named, more than SPARE past
+  ---
+  duration_ms: 10834.929457
+  type: 'test'
+  ...
+# easy 160 px down: the rule allows 151; every flick lands it; the first width that fails is 178 (1 of 146 tries miss at 25 fps)
+# easy 180 px down: the rule allows 162; every flick lands it; the first width that fails is 168 (2 of 146 tries miss at 25 fps)
+# normal 160 px down: the rule allows 165; every flick lands it; the first width that fails is 185 (2 of 116 tries miss at 25 fps)
+# normal 180 px down: the rule allows 177; every flick lands it; the first width that fails is 183 (2 of 116 tries miss at 25 fps)
+# Subtest: the drop table is the engine's: each row's least drop, flown again, gives its figure (tools/engine/droptable.ts --check flies every drop)
+ok 4 - the drop table is the engine's: each row's least drop, flown again, gives its figure (tools/engine/droptable.ts --check flies every drop)
+  ---
+  duration_ms: 41090.420374
+  type: 'test'
+  ...
+# Subtest: the judge: a single down a drop is refused one px past the drop's ask, and a gap within LEVEL_DROP of level keeps the level band
+ok 5 - the judge: a single down a drop is refused one px past the drop's ask, and a gap within LEVEL_DROP of level keeps the level band
+  ---
+  duration_ms: 3.417729
+  type: 'test'
+  ...
+# Subtest: nothing a share or a seam join lays moves: gapFor's value on a judged stage is the level band at every drop, as before
+ok 6 - nothing a share or a seam join lays moves: gapFor's value on a judged stage is the level band at every drop, as before
+  ---
+  duration_ms: 0.352076
+  type: 'test'
+  ...
+# Subtest: the clean planted 1-1 roll is accepted on both settings, nothing left unjudged but the first run (judged on its layout)
+ok 7 - the clean planted 1-1 roll is accepted on both settings, nothing left unjudged but the first run (judged on its layout)
+  ---
+  duration_ms: 10.7544
+  type: 'test'
+  ...
+# Subtest: ALL_VERDICTS is the union, in order, read off verdicts.types.ts
+ok 8 - ALL_VERDICTS is the union, in order, read off verdicts.types.ts
+  ---
+  duration_ms: 0.356144
+  type: 'test'
+  ...
+# Subtest: arc.single-gap-over: Easy 140 px is past a flick from 70 px (132); Normal 150 past the 143 band rule
+ok 9 - arc.single-gap-over: Easy 140 px is past a flick from 70 px (132); Normal 150 past the 143 band rule
+  ---
+  duration_ms: 7.015843
+  type: 'test'
+  ...
+# red: arc.single-gap-over: single-gap at x 400 (s1): 140 px, past a flick's 132
+# red: arc.single-gap-over: single-gap at x 400 (s1): 150 px, past a flick's 143
+# Subtest: arc.single-rise-over: a 120 px single rise is over the flick climb (117, thin)
+ok 10 - arc.single-rise-over: a 120 px single rise is over the flick climb (117, thin)
+  ---
+  duration_ms: 0.279273
+  type: 'test'
+  ...
+# red: arc.single-rise-over: single-rise at x 400 (s1): 120 px, over a flick's climb 117
+# Subtest: block.lesser-passes: a 200 px "double" gap one jump crosses (246); a 120 px "double" rise one jump climbs (123); a 212 px bounce + air test a bounce alone climbs (223); a 120 px bounce teach one jump climbs (123)
+ok 11 - block.lesser-passes: a 200 px "double" gap one jump crosses (246); a 120 px "double" rise one jump climbs (123); a 212 px bounce + air test a bounce alone climbs (223); a 120 px bounce teach one jump climbs (123)
+  ---
+  duration_ms: 0.566432
+  type: 'test'
+  ...
+# red: block.lesser-passes: double-test-gap at x 400 (s1): one jump crosses 246, the block is 200
+# red: block.lesser-passes: double-teach-rise at x 400 (s1): one jump climbs 123, the block is 120
+# red: block.lesser-passes: bounce-air-test at x 400 (s1): a bounce alone climbs 223, the block is 212
+# red: block.lesser-passes: bounce-teach at x 400 (s1): one jump climbs 123, the block is 120
+# Subtest: the bounce teach is a plain bounce (POLISH-7, bands.md §4 "the other way"): 174-180 px over the floor passes on both settings, a double climbing it too; 168 is under the band, 186 over
+ok 12 - the bounce teach is a plain bounce (POLISH-7, bands.md §4 "the other way"): 174-180 px over the floor passes on both settings, a double climbing it too; 168 is under the band, 186 over
+  ---
+  duration_ms: 0.489343
+  type: 'test'
+  ...
+# red: band.out: bounce-teach at x 400 (s1): 168 px, under the band's 174
+# red: band.out: bounce-teach at x 400 (s1): 186 px, over the band's 180
+# Subtest: the double teach's first rise is comfortably doable (POLISH-8, R-165.228, the lead's ruling 11-14): 128-132 px passes on both settings (one jump climbs 123, the 5 px spare holds); Normal's old 136 is over the band, 127 under it, 126 spare-thin
+ok 13 - the double teach's first rise is comfortably doable (POLISH-8, R-165.228, the lead's ruling 11-14): 128-132 px passes on both settings (one jump climbs 123, the 5 px spare holds); Normal's old 136 is over the band, 127 under it, 126 spare-thin
+  ---
+  duration_ms: 0.524381
+  type: 'test'
+  ...
+# red: band.out: double-teach-first at x 400 (s1): 136 px, over the band's 132
+# red: band.out: double-teach-first at x 400 (s1): 127 px, under the band's 128
+# red: block.spare-thin: double-teach-first at x 400 (s1): 3 px over what one jump reaches (123), under 5
+# Subtest: block.spare-thin: a 126 px double rise, 3 px over one jump's 123, under the 5 px spare
+ok 14 - block.spare-thin: a 126 px double rise, 3 px over one jump's 123, under the 5 px spare
+  ---
+  duration_ms: 0.12247
+  type: 'test'
+  ...
+# red: block.spare-thin: double-teach-rise at x 400 (s1): 3 px over what one jump reaches (123), under 5
+# Subtest: block.taught-fails: a 300 px double gap past the double flick from 70 px (283); a 330 px bounce lip past bounce + air jump (317)
+ok 15 - block.taught-fails: a 300 px double gap past the double flick from 70 px (283); a 330 px bounce lip past bounce + air jump (317)
+  ---
+  duration_ms: 0.240032
+  type: 'test'
+  ...
+# red: block.taught-fails: double-test-gap at x 400 (s1): 300 px, past the taught double-flick's 283
+# red: block.taught-fails: bounce-air-test at x 400 (s1): 330 px, past the taught bounce-air's 317
+# Subtest: band.out: over, under, and a band that is none (Easy's double gap)
+ok 16 - band.out: over, under, and a band that is none (Easy's double gap)
+  ---
+  duration_ms: 23.417711
+  type: 'test'
+  ...
+# red: band.out: double-teach-rise at x 400 (s1): 142 px, over the band's 140
+# red: band.out: bounce-teach at x 400 (s1): 228 px, over the band's 180
+# red: band.out: double-test-gap at x 400 (s1): easy has no double-test-gap (band 'none')
+# Subtest: headroom.cuts-arc: a bough 120 px over a single gap's take-off (needs 97.2 + 48)
+ok 17 - headroom.cuts-arc: a bough 120 px over a single gap's take-off (needs 97.2 + 48)
+  ---
+  duration_ms: 1.315487
+  type: 'test'
+  ...
+# red: headroom.cuts-arc: single-gap at x 400 (s1): 120 px clear over the take-off, the single-flick needs 145
+# Subtest: floor.unmarked: a floorless gap World 1 reads as water, outside a soft zone
+ok 18 - floor.unmarked: a floorless gap World 1 reads as water, outside a soft zone
+  ---
+  duration_ms: 0.28373
+  type: 'test'
+  ...
+# red: floor.unmarked: an unmarked floorless gap at x 2260..2600
+# Subtest: drop.lethal-in-no-lethal: a water drop on 1-1 (warned, drawn as water)
+ok 19 - drop.lethal-in-no-lethal: a water drop on 1-1 (warned, drawn as water)
+  ---
+  duration_ms: 7.893601
+  type: 'test'
+  ...
+# red: drop.lethal-in-no-lethal: a fall into water costs a life at x 1000..1300 on a no-lethal stage
+# Subtest: drop.unwarned: a lethal drop with no Dot line, and one with no sign
+ok 20 - drop.unwarned: a lethal drop with no Dot line, and one with no sign
+  ---
+  duration_ms: 3.681015
+  type: 'test'
+  ...
+# red: drop.unwarned: the lethal drop at x 1000..1300 has no Dot line
+# red: drop.unwarned: the lethal drop at x 1000..1300 has no sign
+# Subtest: drop.look-lies: a soft drop painted as water; a lethal drop drawn as ground
+ok 21 - drop.look-lies: a soft drop painted as water; a lethal drop drawn as ground
+  ---
+  duration_ms: 0.362171
+  type: 'test'
+  ...
+# red: drop.look-lies: the soft drop at x 1000..1300 is drawn as water-art
+# red: drop.look-lies: the lethal drop at x 1000..1300 is drawn as ground
+# Subtest: drop.hurt-must-take: a hurt floor first under a descent off a storey above (ENG-THORN (a)); its own lip is the gap, accepted
+ok 22 - drop.hurt-must-take: a hurt floor first under a descent off a storey above (ENG-THORN (a)); its own lip is the gap, accepted
+  ---
+  duration_ms: 0.240304
+  type: 'test'
+  ...
+# red: drop.hurt-must-take: the hurt floor at x 1000..1088 lies under the descent at x 1040 off y 400: coming down costs a heart
+# Subtest: drop.hurt-must-take, the hurt shelf (R-165.604 (b)): a descent towerDescents marks hurt is refused, both settings, whatever drop lies on another storey in its x
+ok 23 - drop.hurt-must-take, the hurt shelf (R-165.604 (b)): a descent towerDescents marks hurt is refused, both settings, whatever drop lies on another storey in its x
+  ---
+  duration_ms: 0.240661
+  type: 'test'
+  ...
+# red: drop.hurt-must-take: the hurt shelf at y 600 lies under the descent at x 1640 off y 400: coming down onto it costs a heart
+# red: drop.hurt-must-take: the hurt shelf at y 600 lies under the descent at x 1640 off y 400: coming down onto it sets him back on the storey he walked off, every time
+# red: drop.hurt-must-take: the hurt shelf at y 600 lies under the descent at x 1640 off y 400: coming down onto it costs a heart
+# Subtest: drop.untyped: a gap on the route with no Drop record
+ok 24 - drop.untyped: a gap on the route with no Drop record
+  ---
+  duration_ms: 0.134555
+  type: 'test'
+  ...
+# red: drop.untyped: a gap at x 1000..1300 the builder laid with no Drop record
+# Subtest: teach.double-no-gap-after and teach.double-gap-unsafe (Normal only, by the registry's settings)
+ok 25 - teach.double-no-gap-after and teach.double-gap-unsafe (Normal only, by the registry's settings)
+  ---
+  duration_ms: 0.217585
+  type: 'test'
+  ...
+# red: teach.double-no-gap-after: no gap only the second jump crosses within 1,500 px of the teach (x 0)
+# red: teach.double-gap-unsafe: nothing under the double gap at 1000
+# Subtest: hazard.untaught: a hurt drop before the end of its lesson's showing piece (both settings); after it, clean (the whole rule: hurtFloor.test.ts)
+ok 26 - hazard.untaught: a hurt drop before the end of its lesson's showing piece (both settings); after it, clean (the whole rule: hurtFloor.test.ts)
+  ---
+  duration_ms: 0.204087
+  type: 'test'
+  ...
+# red: hazard.untaught: a hurt drop at x 1000..1260 before the 'spikes' lesson has shown it (its showing piece ends at x 1100)
+# red: hazard.untaught: a hurt drop at x 1000..1260 before the 'spikes' lesson has shown it (its showing piece ends at x 1100)
+# Subtest: landing.dead-zone and bounce.no-purpose (Matt 11-06, 11-11): a petal log only a mid-air correction reaches; mushrooms on flat ground (the whole rule: landings.test.ts)
+ok 27 - landing.dead-zone and bounce.no-purpose (Matt 11-06, 11-11): a petal log only a mid-air correction reaches; mushrooms on flat ground (the whole rule: landings.test.ts)
+  ---
+  duration_ms: 17.820525
+  type: 'test'
+  ...
+# red: landing.dead-zone: a dead-zone landing at x 1080..1170 (top 672): no walk-off, full jump or bounce reaches it with margin and its arc uncut
+# red: bounce.no-purpose: a mushroom at x 300 whose bounce lands nowhere worth going (no higher road, no find, no mushroom that leads to one) | bounce.no-purpose: a mushroom at x 500 whose bounce lands nowhere worth going (no higher road, no find, no mushroom that leads to one) | bounce.no-purpose: a mushroom at x 700 whose bounce lands nowhere worth going (no higher road, no find, no mushroom that leads to one)
+# red: landing.dead-zone: a dead-zone landing at x 1080..1170 (top 672): no walk-off, full jump or bounce reaches it with margin and its arc uncut
+# red: bounce.no-purpose: a mushroom at x 300 whose bounce lands nowhere worth going (no higher road, no find, no mushroom that leads to one) | bounce.no-purpose: a mushroom at x 500 whose bounce lands nowhere worth going (no higher road, no find, no mushroom that leads to one) | bounce.no-purpose: a mushroom at x 700 whose bounce lands nowhere worth going (no higher road, no find, no mushroom that leads to one)
+# Subtest: chain.mount: a chain's first cap on a tall stem (160 px over its bank) needs more than a plain hop (R-165.138); 30 px up is a walk-on
+ok 28 - chain.mount: a chain's first cap on a tall stem (160 px over its bank) needs more than a plain hop (R-165.138); 30 px up is a walk-on
+  ---
+  duration_ms: 4.330236
+  type: 'test'
+  ...
+# red: chain.mount: the bounce cap at x 700 stands 160 px over the ground he mounts it from (x 0..1000), over a plain hop's 80 (single-rise band)
+# red: chain.mount: the bounce cap at x 700 stands 160 px over the ground he mounts it from (x 0..1000), over a plain hop's 63 (single-rise band)
+# Subtest: first-run.drift: the fixed layout built against its recorded lock
+ok 29 - first-run.drift: the fixed layout built against its recorded lock
+  ---
+  duration_ms: 0.205004
+  type: 'test'
+  ...
+# red: the first run (seed 7) builds ccc on easy, recorded bbb
+# Subtest: every name that can fail in a flown scope has a planted roll above (the union less reach.unflown)
+ok 30 - every name that can fail in a flown scope has a planted roll above (the union less reach.unflown)
+  ---
+  duration_ms: 0.33913
+  type: 'test'
+  ...
+# Subtest: reach.unflown cannot fail inside a flown scope: an unflown scope (Normal on a stage never flown) states it, with the arc names, in notJudged
+ok 31 - reach.unflown cannot fail inside a flown scope: an unflown scope (Normal on a stage never flown) states it, with the arc names, in notJudged
+  ---
+  duration_ms: 5.201944
+  type: 'test'
+  ...
+# Subtest: the verdict path holds no closed-form figure: reach.ts and verdicts.ts name none, and 1-1's envelope reads the bands
+ok 32 - the verdict path holds no closed-form figure: reach.ts and verdicts.ts name none, and 1-1's envelope reads the bands
+  ---
+  duration_ms: 1.065293
+  type: 'test'
+  ...
+# Subtest: 5-7 (outside THE BOUNDARY) builds as on main and carries every verdict as notJudged, with its drops
+ok 33 - 5-7 (outside THE BOUNDARY) builds as on main and carries every verdict as notJudged, with its drops
+  ---
+  duration_ms: 446.841098
+  type: 'test'
+  ...
+# Subtest: 7-1 (outside THE BOUNDARY) builds as on main and carries every verdict as notJudged, with its drops
+ok 34 - 7-1 (outside THE BOUNDARY) builds as on main and carries every verdict as notJudged, with its drops
+  ---
+  duration_ms: 246.343455
+  type: 'test'
+  ...
+# Subtest: a bank is a block: Normal's D bank lays 136-140 and Easy's 128-132 (the block rows); a branch lip keeps the thin rows
+ok 35 - a bank is a block: Normal's D bank lays 136-140 and Easy's 128-132 (the block rows); a branch lip keeps the thin rows
+  ---
+  duration_ms: 0.919227
+  type: 'test'
+  ...
+# Subtest: headroom: only a solid piece 50 px or taller over the take-off and the flight cuts the arc; a bough, or a bank over the landing, does not
+ok 36 - headroom: only a solid piece 50 px or taller over the take-off and the flight cuts the arc; a bough, or a bank over the landing, does not
+  ---
+  duration_ms: 0.235126
+  type: 'test'
+  ...
+# Subtest: classify: a "double" place whose figure fits the single band is a single section; a declared double block stays a block
+ok 37 - classify: a "double" place whose figure fits the single band is a single section; a declared double block stays a block
+  ---
+  duration_ms: 0.204847
+  type: 'test'
+  ...
+# Subtest: 1-1's finish reach (stageGenerator finishReach): the far bank of a 256 px gap is on the route, and its flower stays
+ok 38 - 1-1's finish reach (stageGenerator finishReach): the far bank of a 256 px gap is on the route, and its flower stays
+  ---
+  duration_ms: 0.662796
+  type: 'test'
+  ...
+# Subtest: floorless (the lead's ruling, 11-11): a slot is closed only by a solid piece at its lip level (top within 10 px, or one plugging the lip) across its width with no floor under it to pass in by; seed 172's deck is a real hole, seed 476's stone plugs its slot, seed 323's 23 px opening is no drop
+ok 39 - floorless (the lead's ruling, 11-11): a slot is closed only by a solid piece at its lip level (top within 10 px, or one plugging the lip) across its width with no floor under it to pass in by; seed 172's deck is a real hole, seed 476's stone plugs its slot, seed 323's 23 px opening is no drop
+  ---
+  duration_ms: 0.522532
+  type: 'test'
+  ...
+# Subtest: the petal pass on 1-1 judges reach with the flown arcs: a flower past a 256 px gap is not out of reach; outside 1-1 as before
+ok 40 - the petal pass on 1-1 judges reach with the flown arcs: a flower past a 256 px gap is not out of reach; outside 1-1 as before
+  ---
+  duration_ms: 0.533262
+  type: 'test'
+  ...
+# Subtest: block.spare-thin prints its spare rounded as its measure is (4.6 prints 5, never 4)
+ok 41 - block.spare-thin prints its spare rounded as its measure is (4.6 prints 5, never 4)
+  ---
+  duration_ms: 0.213105
+  type: 'test'
+  ...
+# BUILT normal 1 w3-31-sig-lip-fall: 1021-1174 y3042 | 824-1012 y3232 | 627-767 y3183 | 402-617 y3451; drops 190, -49, 268
+# BUILT normal 1 w3-31-sig-ledge-leap: 24-196 y3798 | 196-370 y3868 | 370-559 y3935 | 667-895 y4112; drops 70, 67, 177
+# BUILT easy 1 w3-31-sig-lip-fall: 24-177 y3323 | 186-422 y3513 | 479-667 y3464 | 677-940 y3732; drops 190, -49, 268
+# BUILT easy 1 w3-31-sig-ledge-leap: 1084-1256 y4079 | 910-1084 y4149 | 721-910 y4216 | 337-613 y4393; drops 70, 67, 177
+# BUILT normal 2 w3-31-sig-ledge-leap: 134-320 y2777 | 320-499 y2840 | 499-689 y2915 | 801-1035 y3081; drops 63, 75, 166
+# BUILT normal 2 w3-31-sig-lip-fall: 930-1081 y3428 | 729-918 y3626 | 506-657 y3582 | 281-497 y3843; drops 198, -44, 261
+# BUILT easy 2 w3-31-sig-ledge-leap: 1054-1240 y3124 | 875-1054 y3187 | 685-875 y3262 | 291-573 y3428; drops 63, 75, 166
+# BUILT easy 2 w3-31-sig-lip-fall: 245-396 y3775 | 408-645 y3973 | 717-916 y3929 | 925-1189 y4190; drops 198, -44, 261
+# WIDEST w3-31-sig-lip-fall: 984 of 1026
+# WIDEST w3-31-sig-ledge-leap: 978 of 1026
+# PLANT normal 1: box w's bricks in S 2 with, 0 without; S short 7 with, 8 without; S asked 16 with, 16 without
+# PLANT easy 1: box w's bricks in S 2 with, 0 without; S short 14 with, 16 without; S asked 23 with, 24 without
+# Subtest: the toy's signature node holds both of box w's falling bricks, none twice, no refusal names any, each falls and sits in the dark
+ok 42 - the toy's signature node holds both of box w's falling bricks, none twice, no refusal names any, each falls and sits in the dark
+  ---
+  duration_ms: 297862.040605
+  type: 'test'
+  ...
+# Subtest: each of box w's built drops is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+ok 43 - each of box w's built drops is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 1.406032
+  type: 'test'
+  ...
+# Subtest: box w's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+, each a different shape
+ok 44 - box w's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+, each a different shape
+  ---
+  duration_ms: 1.156922
+  type: 'test'
+  ...
+# Subtest: PLANTED: box w's two dropped from the toy's pool too -> none is laid, the 2 slots they filled are gone, and the signature goes short
+ok 45 - PLANTED: box w's two dropped from the toy's pool too -> none is laid, the 2 slots they filled are gone, and the signature goes short
+  ---
+  duration_ms: 103630.264585
+  type: 'test'
+  ...
+1..45
+# tests 45
+# suites 0
+# pass 45
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 406500.773626
+EXIT 0
