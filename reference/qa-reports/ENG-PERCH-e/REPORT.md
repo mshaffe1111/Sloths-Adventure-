@@ -5,6 +5,10 @@
    stump bottom gets a short soft edge into the trunk; (b) W1's purple-pink smudge named and removed. BOTH DONE in 82fd17510 (below, "The
    lead's two rough spots"); pairs sent to the lead (1fe7ab638). FINISH TIME (the lead): the proofs done and t-kit-w3a-perch pushed by
    8:30 PM ET; over that, send what passed and stop. The 9,364-vs-9,573 merge hazard is the lead's (filed); do not touch it.
+   THE NEW LEAD (its message 12-03 5:48 PM ET; it stands): reports go to session_01FhBbYNaMzqjyr4Y3Ldjhke. Finish the proofs on 82fd17510;
+   KEEP HOLDING the t-kit-w3a-perch merge (the lead is opening the stills on 1fe7ab638 and will rule on them and on the W5 tone step).
+   The stump fix does NOT ride tonight's 3-1 release (0.10.6 is frozen on its three inputs): nothing may touch t-kit-w3a or the release
+   branch. When the proofs finish: send the head hash and each counts line copied from its log, then stop and wait for the word.
    HANDOVER (the outgoing lead's message after 2f1ec536a, NOT A STOP): a new lead is starting. Until it messages: run the proofs (step 1),
    push each log, and do NOT push t-kit-w3a-perch until the new lead has looked at the stills and says go; start nothing else. From its
    first message, reports go to the new lead's session. TONIGHT'S MERGE IS PREPARED, NOT PUSHED: 38960e4a7 (parents t-kit-w3a 498acd501
