@@ -1,0 +1,3 @@
+src/game/camRepick.test.ts # tests 8 # pass 8 # fail 0  EXIT 0
+src/game/cameraFollow.test.ts # tests 14 # pass 14 # fail 0  EXIT 0
+src/game/cameraWall.test.ts # tests 3 # pass 3 # fail 0  EXIT 0

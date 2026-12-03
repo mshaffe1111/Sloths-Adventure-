@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: a walled end is no way off: a catch whose only end over its storey is walled by a log beside it passes its storey (towerHandOns)
+ok 1 - a walled end is no way off: a catch whose only end over its storey is walled by a log beside it passes its storey (towerHandOns)
+  ---
+  duration_ms: 2.115716
+  type: 'test'
+  ...
+# Subtest: R-165.672: walledEnd reads the engine's real wall: a bough under WALL_H he walks under is an OPEN end, a log that stops him is WALLED (realPlay-flown shapes)
+ok 2 - R-165.672: walledEnd reads the engine's real wall: a bough under WALL_H he walks under is an OPEN end, a log that stops him is WALLED (realPlay-flown shapes)
+  ---
+  duration_ms: 0.323203
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1151.28983
+EXIT 0

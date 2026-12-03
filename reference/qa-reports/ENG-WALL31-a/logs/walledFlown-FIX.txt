@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: R-165.672: walledEnd agrees with the real engine on every shape, both ways (no early help: 3-5), each end's outcome flown
+ok 1 - R-165.672: walledEnd agrees with the real engine on every shape, both ways (no early help: 3-5), each end's outcome flown
+  ---
+  duration_ms: 860.24185
+  type: 'test'
+  ...
+# Subtest: R-165.672: walledEnd never reads a wall where the engine walks him off: every shape and the fewest-walls band, on 3-5 and on 3-1 (its early help), both ways; the band reads OPEN where the engine holds him (named)
+ok 2 - R-165.672: walledEnd never reads a wall where the engine walks him off: every shape and the fewest-walls band, on 3-5 and on 3-1 (its early help), both ways; the band reads OPEN where the engine holds him (named)
+  ---
+  duration_ms: 1097.288129
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3368.0075
+EXIT 0

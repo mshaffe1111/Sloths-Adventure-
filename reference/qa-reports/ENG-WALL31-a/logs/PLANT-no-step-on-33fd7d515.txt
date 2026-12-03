@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: a walled end is no way off: a catch whose only end over its storey is walled by a log beside it passes its storey (towerHandOns)
+ok 1 - a walled end is no way off: a catch whose only end over its storey is walled by a log beside it passes its storey (towerHandOns)
+  ---
+  duration_ms: 2.033948
+  type: 'test'
+  ...
+# Subtest: R-165.672: walledEnd reads the engine's real wall: a bough under WALL_H he walks under is an OPEN end, a log that stops him is WALLED (realPlay-flown shapes)
+not ok 2 - R-165.672: walledEnd reads the engine's real wall: a bough under WALL_H he walks under is an OPEN end, a log that stops him is WALLED (realPlay-flown shapes)
+  ---
+  duration_ms: 0.983799
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/9f07bb63-9acf-5f8a-9476-d59a0dd28400/scratchpad/plant/src/game/gen2/towerWALL672red.test.ts:1283:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    24 px bough 10 px up, flush: he steps up onto it (no way off)
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/9f07bb63-9acf-5f8a-9476-d59a0dd28400/scratchpad/plant/src/game/gen2/towerWALL672red.test.ts:1295:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1399.126115
+EXIT 1

@@ -1,0 +1,57 @@
+TAP version 13
+# Subtest: R-165.672: walledEnd agrees with the real engine on every shape, both ways (no early help: 3-5), each end's outcome flown
+not ok 1 - R-165.672: walledEnd agrees with the real engine on every shape, both ways (no early help: 3-5), each end's outcome flown
+  ---
+  duration_ms: 230.396361
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/9f07bb63-9acf-5f8a-9476-d59a0dd28400/scratchpad/base/src/game/gen2/walledFlownRED.test.ts:61:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    walledEnd, left end: ENG-LINE31-h: a 40 px bough, top 31 px up, flush (its underside 9 px under his feet)
+    
+    'walled' !== 'open'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'open'
+  actual: 'walled'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/9f07bb63-9acf-5f8a-9476-d59a0dd28400/scratchpad/base/src/game/gen2/walledFlownRED.test.ts:66:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: R-165.672: walledEnd never reads a wall where the engine walks him off: every shape and the fewest-walls band, on 3-5 and on 3-1 (its early help), both ways; the band reads OPEN where the engine holds him (named)
+not ok 2 - R-165.672: walledEnd never reads a wall where the engine walks him off: every shape and the fewest-walls band, on 3-5 and on 3-1 (its early help), both ways; the band reads OPEN where the engine holds him (named)
+  ---
+  duration_ms: 19.581721
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/9f07bb63-9acf-5f8a-9476-d59a0dd28400/scratchpad/base/src/game/gen2/walledFlownRED.test.ts:70:1'
+  failureType: 'testCodeFailure'
+  error: '3-5, left end: read walled but he walks off: ENG-LINE31-h: a 40 px bough, top 31 px up, flush (its underside 9 px under his feet)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'open'
+  actual: 'open'
+  operator: 'notStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/9f07bb63-9acf-5f8a-9476-d59a0dd28400/scratchpad/base/src/game/gen2/walledFlownRED.test.ts:73:45)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1842.222754
+EXIT 1

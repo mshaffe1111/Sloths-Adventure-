@@ -292,7 +292,8 @@ test('a walled end is no way off: a catch whose only end over its storey is wall
   assert.match(named[0], /the catch at x 408-588, y 753, where the vine at x 500 stops, hands him past its storey at y 927/);
   assert.deepEqual(towerHandOns(turn, [c, storey, floor], 1280), [], 'without the log the left end hands him on');
   assert.equal(walledEnd([log], 408, -1, 753), true, '17 px from a 90 px log 73 px up: walled');
-  // (R-165.672, ENG-WALL31-a: re-flown on realPlay, probe/wallfly.mts: a 24 px bough is no wall to the engine, he walks under it and falls)
+  // (R-165.672, ENG-WALL31-a: CORRECTED BY FLIGHT, flown on realPlay in walledFlown.test.ts every run: a 24 px bough is no wall to the
+  //  engine, he walks under it and falls)
   assert.equal(walledEnd([solid(150, 691, 258, 2)], 408, -1, 753), false, 'flush with a 24 px bough 62 px up: OPEN (no wall under WALL_H)');
   assert.equal(walledEnd([solid(100, 691, 280, 2)], 408, -1, 753), false, '28 px off: he goes by');
   assert.equal(walledEnd([solid(100, 753, 300, 2)], 408, -1, 753), false, 'level wood: a run on, not a wall');
