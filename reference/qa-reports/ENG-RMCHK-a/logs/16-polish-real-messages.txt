@@ -1,0 +1,11 @@
+both FIXED tools run on this worktree with a planted git that dies on log and show, Wed Dec  2 17:55:25 EST 2026
+--- roadmapcheck (last 3 lines)
+  all: 1467.6 helper hours (Matt's own items and the decisions left out: 23)
+✗ the proof checks could not read git, so no done item's PR or commit was judged: git log --merges --format=%s HEAD failed (exit 128: fatal: planted read failure)
+FAIL (1)
+EXIT 2
+--- knowncheck
+known-list check against d64312fb
+✗ tools/perf/clipknown.json: NOT JUDGED, the base could not be read: git show d64312fb2ac4316ae8114a88df80927a791ba77c:tools/perf/clipknown.json failed (exit 128: fatal: planted read failure)
+FAIL (a git read failed; the known lists were not all compared with the base)
+EXIT 2

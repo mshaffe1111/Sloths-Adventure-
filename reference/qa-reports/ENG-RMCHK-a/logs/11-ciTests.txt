@@ -1,0 +1,12 @@
+ciTests.test.ts alone with both test files on the CI tool line, Wed Dec  2 17:52:05 EST 2026
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 110.408788
+EXIT 0
