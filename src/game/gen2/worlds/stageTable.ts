@@ -99,7 +99,8 @@ export const STAGE_TABLE: Readonly<Record<string, StageRow>> = {
   //  standIn31.test.ts)
   // (its start: the grotto mouth behind him on the start ledge, as the hand-built 3-1 began (its beat 'Start: the grotto mouth', deleted
   //  with it in bc132b13a); the lead's ruling 12-03 (REL-0106, artUse: the mouth is World 3 art nothing else draws))
-  '3-1': { kit: 'w3-31', standIn: STAND_IN_31, w3decor: [{ n: 'grottoMouth', dx: 20, db: 8, w: 320 }] },
+  // (judged on World 3's one flown scope, flownArcs.ts 'normal-w3' (REL-0106, the lead's ruling 12-03: every World 3 row takes it))
+  '3-1': { kit: 'w3-31', judged: 'normal-w3', standIn: STAND_IN_31, w3decor: [{ n: 'grottoMouth', dx: 20, db: 8, w: 320 }] },
 };
 
 /**
