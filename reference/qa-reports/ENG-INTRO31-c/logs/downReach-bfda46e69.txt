@@ -14,3 +14,76 @@
    normal 16: trunk x 13569 (504-669) passes piece 56 solid/moss_stone x 13295-13555 y 610
    easy 10: trunk x 13851 (466-631) passes piece 57 solid/moss_stone x 13577-13837 y 598
    easy 16: trunk x 13643 (482-647) passes piece 56 solid/moss_stone x 13369-13629 y 600
+1-6 builds=32 risen=0 reached=176
+   normal 1: trunk x 8625 (639-879) passes piece 28 solid/moss_stone x 8625-8865 y 669
+   normal 1: trunk x 26819 (639-881) passes piece 114 solid/moss_stone x 26819-27079 y 669
+   normal 1: trunk x 31832 (520-760) passes piece 139 solid/moss_stone x 31832-32132 y 550
+   normal 1: trunk x 40857 (581-821) passes piece 174 solid/moss_stone x 40857-41097 y 611
+   normal 2: trunk x 8742 (617-857) passes piece 29 solid/moss_stone x 8742-8982 y 647
+   normal 2: trunk x 10882 (691-933) passes piece 47 solid/moss_stone x 10882-11142 y 721
+   ... 170 more
+1-7 builds=32 risen=0 reached=32
+   normal 1: trunk x 19172 (650-892) passes piece 71 solid/moss_stone x 19172-19452 y 680
+   normal 2: trunk x 23434 (638-880) passes piece 91 solid/moss_stone x 23434-23714 y 668
+   normal 3: trunk x 12221 (635-877) passes piece 45 solid/moss_stone x 12221-12501 y 665
+   normal 4: trunk x 24158 (648-890) passes piece 94 solid/moss_stone x 24158-24438 y 678
+   normal 5: trunk x 13080 (613-855) passes piece 48 solid/moss_stone x 13080-13360 y 643
+   normal 6: trunk x 19417 (611-853) passes piece 72 solid/moss_stone x 19417-19697 y 641
+   ... 26 more
+1-8 builds=32 risen=0 reached=0
+1-9 builds=32 risen=0 reached=32
+   normal 1: trunk x 11516 (389-631) passes piece 62 solid/moss_stone x 11516-11776 y 419
+   normal 2: trunk x 15130 (388-630) passes piece 83 solid/moss_stone x 15130-15390 y 418
+   normal 3: trunk x 8042 (387-629) passes piece 43 solid/moss_stone x 8042-8302 y 417
+   normal 4: trunk x 11493 (391-633) passes piece 62 solid/moss_stone x 11493-11753 y 421
+   normal 5: trunk x 11781 (391-633) passes piece 64 solid/moss_stone x 11781-12041 y 421
+   normal 6: trunk x 24294 (389-631) passes piece 134 solid/moss_stone x 24294-24554 y 419
+   ... 26 more
+1-10 builds=32 risen=0 reached=0
+2-1 builds=32 risen=0 reached=0
+2-2 builds=32 risen=0 reached=0
+2-3 builds=32 risen=0 reached=0
+2-4 builds=32 risen=0 reached=0
+2-5 builds=32 risen=0 reached=0
+2-6 builds=32 risen=0 reached=0
+2-7 builds=32 risen=0 reached=0
+2-8 builds=32 risen=0 reached=0
+2-9 builds=32 risen=0 reached=0
+2-10 builds=32 risen=0 reached=0
+3-1 builds=32 risen=0 reached=0
+3-2 builds=32 risen=0 reached=0
+3-3 builds=32 risen=0 reached=0
+3-4 builds=32 risen=0 reached=0
+3-5 builds=32 risen=0 reached=0
+3-6 builds=32 risen=0 reached=0
+3-7 builds=32 risen=0 reached=0
+3-8 builds=32 risen=0 reached=0
+3-9 builds=32 risen=0 reached=0
+3-10 builds=32 risen=0 reached=0
+4-1 builds=32 risen=0 reached=0
+4-2 builds=32 risen=0 reached=0
+4-3 builds=32 risen=0 reached=0
+4-4 builds=32 risen=0 reached=0
+4-5 builds=32 risen=0 reached=0
+4-D builds=32 risen=0 reached=0
+4-6 builds=32 risen=0 reached=0
+4-7 builds=32 risen=0 reached=0
+4-8 builds=32 risen=0 reached=0
+4-9 builds=32 risen=0 reached=0
+4-10 builds=32 risen=0 reached=0
+5-M builds=32 risen=0 reached=0
+5-1 builds=32 risen=0 reached=0
+5-2 builds=32 risen=0 reached=0
+5-3 builds=32 risen=0 reached=0
+5-4 builds=32 risen=0 reached=0
+5-5 builds=32 risen=0 reached=0
+5-6 builds=32 risen=0 reached=0
+5-7 builds=32 risen=0 reached=0
+5-8 builds=32 risen=0 reached=0
+5-9 builds=32 risen=0 reached=0
+5-10 builds=32 risen=0 reached=0
+6-1 builds=32 risen=0 reached=0
+6-2 builds=32 risen=0 reached=0
+6-3 builds=32 risen=0 reached=0
+6-4 builds=32 risen=0 reached=0
+6-5 builds=32 risen=0 reached=0

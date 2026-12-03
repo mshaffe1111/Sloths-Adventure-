@@ -1,6 +1,6 @@
 # ENG-INTRO31-c: R-165.663, the climb-down introduce's quiet storey refused by name (ruling (c)), and b's cut runs re-run
 
-## EXACT NEXT STEP (stamped 3:29 PM ET, Thu 12/3)
+## EXACT NEXT STEP (stamped 3:34 PM ET, Thu 12/3)
 TWO BRANCHES for the 12-04 6 PM batch:
 - engine side: t-eng-intro31-c. Code at 526e440c9 (= b's bfda46e69 + the refusals below). Later commits add only logs and this REPORT.
 - kit side: t-kit-w3a-rise at a1cace2f8, unchanged this box (never onto t-kit-w3a).
@@ -11,15 +11,35 @@ reds are #4 (the game builds 3-1 on gen2), #5 (every roll clean, both settings) 
 and every first miss is towerLids: "a roof over a vine's top: wood ... 86-155 px over the top of the vine ... in his climb-off (180 px)".
 Rising a top 110 px puts it under wood within his climb-off on every roll. The lock moved 0 because the live 3-1 is not the draft (w3 #3).
 Sent to the lead with three options: (a) rise only as far as the room allows, by data; (b) rise BEFORE the catches lay, so the lay's
-keep-out keeps wood off the risen top (towerCatches is ENG-WALL31-c's lane); (c) a smaller TOWER.rise. I lean (b). DO NOT build any
-fix before the lead's ruling. Then test first: w3 #4/#5/#10 are the RED (each = base 10/10 after), plus a toy for the chosen rule.
+keep-out keeps wood off the risen top (towerCatches is ENG-WALL31-c's lane); (c) a smaller TOWER.rise.
+THE LEAD'S RULINGS (received at the line, 12-03; do not re-ask):
+ (1) towerLids stays exactly as it is (law 22): the shape must meet it (vineTop.ts 46-48: the vault off a risen top starts at the top).
+ (2) Option (b), in pipeline.ts only: riseTrunks runs BEFORE the lay (before towerCatches at the lay site), and each risen top's hop room
+     (the box towerLids/hopRooms reads: ROOF over the top, ROOF_SIDE each side) goes into the lay's existing keepOut, built just above
+     the towerCatches call. Do NOT edit towerCatches or anything in tower.ts's lay (ENG-WALL31-d owns bandCauses/mendBandEnds today). If
+     towerCatches must change, STOP and message the lead the exact lines first.
+ (3) Where the wood in a risen top's hop room is NOT the lay's own (a section piece or a storey), the rise is capped by the room, by
+     data: rise = min(TOWER.rise, room - ROOF). A capped rise under his body height (read BODY_H) leaves the trunk FLUSH (not risen),
+     and only a full-rise trunk can be the introduce (introTrunk). Never a blanket smaller TOWER.rise.
+ (4) Count before building past it: on 3-1's 24 seeds x both settings, each lid hit classed lay's own vs section piece; after the fix,
+     trunks full / capped / flush per setting and the smallest capped rise. SHOW FIRST: a still pair (upright + sideways, settled, dump
+     numbers, CI #127) of the smallest capped rise, to the lead with the counts.
+ (5) BARS: w3.test.ts 10/10 alone on the fix; 3-1 refusals by cause per setting against the base (only layout 26 seed 73 Easy is
+     known; anything new goes to the lead before landing); readers vs the base's 187; the shipped lock 0 moved.
+ (6) 1-4 (291 reached) and 1-5 (4 reached): Matt's rule is "straight up/down on a vine always climbs", so the change is in line ONLY where
+     down did nothing there before. By data, for every reached place: what down did on the base (nothing, drop-through, anything else);
+     any place where it did something goes to the lead before landing. Plus D170: seedlist --check 1-4 and 1-5 and castBots on the
+     reached layouts, base 1451a3bfa vs fix, and one still pair (upright + sideways) of a reached 1-4 spot: down on the branch takes
+     the trunk.
+Test first: w3 #4/#5/#10 are the RED on bfda46e69 (logs/readers-bfda46e69-wt/w3.test.txt), plus a toy for the room cap and one for the
+keepOut (each RED on 526e440c9, GREEN on the fix).
 
 SECOND FIND (sent to the lead): downReach on bfda46e69 lists a SHIPPED stage: "1-4 builds=32 risen=0 reached=291" (first: normal 1,
 trunk x 1161 (6131-6612) passes piece 69 solid/branch x 915-1249 y 6331); 1-1/1-2/1-3 reach 0. On 1-4, down on a branch a climb trunk
 passes now takes hold of the trunk: play changes with no lock move. D170: seedlist --check 1-4 and castBots on its reached layouts, base
 1451a3bfa vs fix, judged in the REPORT. The rest of the list: logs/downReach-bfda46e69.txt (still running at the line).
 
-The next box, in order (after the ruling):
+The next box, in order (the rulings above come first; then these):
 1. Read the runs that finished in this container after the line (each must end EXIT n; a run with no EXIT line is NOT a pass: re-run it
    as a tracked background task, never cut by a timeout):
    - DONE at the line: lock on 526e440c9, 'wrote 3264 builds of 102 stages', EXIT 0; lockdiff against the 1451a3bfa base: 0 stages
