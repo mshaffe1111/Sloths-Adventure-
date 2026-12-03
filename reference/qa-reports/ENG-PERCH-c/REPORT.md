@@ -1,6 +1,6 @@
 # ENG-PERCH-c: R-165.687 body rule (c), the perch frame's body (picked up from ENG-PERCH-b)
 
-## EXACT NEXT STEP (stamped Thu Dec  3 16:22:10 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch-c, code head 92a5fce4f)
+## EXACT NEXT STEP (stamped Thu Dec  3 16:21:49 EST 2026 by `TZ=America/New_York date`; branch t-eng-perch-c, code head 92a5fce4f)
 Built and pushed: body rule (c), planted RED first, GREEN on the fix. NOT done: the two-size mock (the lead's answer 2), the target
 column (answer 3, waits on the pick), the rest of step 5. In order:
 1. W9 IS STILL ROUGH AFTER (c) (stills/pair2-9-1-p54.png on 92a5fce4f, right half; pair-9-1-p54.png on 7dbd1fa3d): the charred stump
