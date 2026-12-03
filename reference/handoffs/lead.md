@@ -18,7 +18,7 @@ WAITING ON THE LINE FOR THE 12-03 6 PM BATCH (one landing lane, one full gate ru
  1. t-tool-rmchk 8a2e36ed6 (R-165.680: roadmapcheck + knowncheck read failures fail by name).
  2. t-eng-hud31 755c656ef (R-165.678 DONE-on-branch: fix d3ded858f, HUD hearts + lives badge get the goal counter's .62 reading floor,
     every world; lock IDENTICAL, clipcheck PASS). OWED stills (named): sideways with Pokey pinned under the hearts + another world.
- 3. Dot (R-165.664), SHARED code, all on t-kit-w3a-as 9f348921c (it holds t-kit-w3a-ar 4bb5ae7a1): lessons.ts asks the climb-down
+ 3. Dot (R-165.664), SHARED code, all on t-kit-w3a-as 263dbff0b (its REPORT final; it holds t-kit-w3a-ar 4bb5ae7a1): lessons.ts asks the climb-down
     before the grab at a way-down top (46ec70bf1 + 69dfc4fdb); ruling A, the way-on lesson cuts in over a read teach card (a1f0fd44c).
     Sweep of ALL 3-1 layouts (400 runs): the climb-down is up at +6.53 s every time (was 17.1 s), held only by 'Stand still...'. OPEN GAP,
     NOT re-read (law 22): the strict bound (arrival + card 5.0 s + 1 s = 6.0 s) is missed by 0.53 s on every run, because 'Stand still'
@@ -29,7 +29,7 @@ WAITING ON THE LINE FOR THE 12-03 6 PM BATCH (one landing lane, one full gate ru
 THEN 3-1 READY polish: .668/.665/.672/.663, .673, .676 (wall art), .674/.675/.671; then 3-2.
 OWED BY THE LEAD: the 3-1 retro (level.md W3 notes; members' Learned: show first even for logic fixes; a HUD piece with a number or a
 life states its floor in hud.css with a test; GuideQueue is pure logic: sweep headless, not by page loads), LEVEL-LOG rows (LAND $14.56,
-HUD31 $4.78, W3a-ar $6.20, RMCHK $2.95, KIT-aq $5.16, W3a-as $2.74; evening row in LEVEL-LOG, add W3a-as), DATA-DAILY, the lead branch's merge from main (PRs #77/#78/#81).
+HUD31 $4.78, W3a-ar $6.20, RMCHK $2.95, KIT-aq $5.16, W3a-as $2.89; evening row in LEVEL-LOG, add W3a-as), DATA-DAILY, the lead branch's merge from main (PRs #77/#78/#81).
 
 ## RIGHT NOW (12-02 WEDNESDAY, refreshed 5:35 PM ET; SUPERSEDED by the night wrap above; the lead session_01FhBbYMA2VnzJXGxeHFhKxi; this block wins over everything below)
 MATT 9:30 AM (R-165.667): lean, real progress. MET: 3-1 on his REAL link EnK5 v275 on the LANDED World 3 line (t-eng-w3 c8a6ee28d; kit
