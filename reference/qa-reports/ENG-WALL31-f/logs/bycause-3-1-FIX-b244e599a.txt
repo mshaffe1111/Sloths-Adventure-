@@ -50,3 +50,7 @@ seed 48 easy OK
 seed 49 easy OK
 seed 50 easy OK
 seed 51 easy REFUSED errors: ["dark: a step off lands him 120 px from a dark rim, under his stopping distance 149 px (easy), its light asleep: the rim at x 234, y 9939 (right end of 54-234) onto the rim at x 138, y 10226 (left end of 138-318)"]
+seed 52 easy OK
+seed 53 easy OK
+seed 54 easy OK
+seed 55 easy OK

@@ -7,9 +7,26 @@ frozen worktree (chattr -R +i on src and tools), never the tree I edit.
 
 ## EXACT NEXT STEP
 
-(stamped __STAMP__ by `TZ=America/New_York date`)
+(stamped Thu Dec  3 16:42:20 EST 2026 by `TZ=America/New_York date`)
 
-__NEXT__
+This box: R-165.690 done and proven (the lead's note (1)); the lead's three asks on the kit-merge resolution answered in (d) and (e).
+Nothing of steps (3)-(5) was started. The next WALL box, in the lead's order:
+ 1. **The 12-04 batch takes tools/engine/seedlist.ts with the kit's resolution exactly as (a) names it** (imports union; the kit's
+    `finishLines([...kept], ...)`): the batch's seedlist --check on 3-1 must print the refused-by-cause line and reach its FAIL line,
+    never a throw. A batch that merges t-kit-w3a and this line without the second hunk throws in the finish probe.
+ 2. **The finish probe by cause, seeds 1-200 (the lead's note (2)), read from (f)'s logs** (ENG-EASY31-c's bycause.mts: Normal built,
+    its plan replayed on Easy, no list; mine 796e10c9e = kit + 0704b0021 vs fix b244e599a = kit + d581d2576): the two logs were still running at the box line (in this container; recorded in (f) when they end). Read their COUNTS and CAUSE lines; mine vs fix by roll and kind; any cause on the fix other than the band's ("a run end in the wrong-OPEN band") that mine does not have goes to the lead before landing. Early lines (seeds 1-~50) already show, on BOTH trees, Easy "blind running walk-off" / "blind drop" refusals (R-165.668, ENG-EASY31's fix is not on kit 708789804), and on the fix one Normal band throw and one Easy dark-rim error not yet matched against mine: judge them by seed when the logs end.
+ 3. **Flights (e's step 4) as written:** judge the 18 Normal / 5 Easy "another piece" landings one by one (ENG-WALL31-e
+    logs/flymany-3-1-{normal,easy}-fix.txt); fix the probe's piece search to read the setting's stand-off from the engine (HANG.off on
+    Easy / with the help; tower.ts or physics.ts file:line named in the probe), its own case = the L64 Easy trace (e's
+    logs/fly-L64-easy-trace-fix.txt: grounded at frame 17, 14.8 px past the block's end), then re-fly all three settings.
+ 4. **L64 Easy upright still retaken (e's step 5)** with the camera settled after the placed start (never pinned): the slab's end and the
+    gap in frame; dump beside it (feet, grounded, bough top, end x). **Feet = p.y (the lead's correction 12-03: every landing sets
+    p.y = plat.y, engine.ts:2858/2917/2976; the head is drawn at p.y - p.height, 6681/8461; engine.ts:3391's y + height is the odd one
+    out, being filed)**, within 2 px of the bough's top, grounded, settled by physics. The same for every flight dump in 3.
+
+**Still running at the box line (in this container, recorded here when each ends):** 3-1 --check on b244e599a (d), the two bycause
+logs (f), the lock on 815ea5453. If this report still shows a placeholder for one, that run is UNRUN: re-run it.
 
 ## (a) THE CHANGE (function table for the 12-04 batch; tools/engine/seedlist.ts is shared by every lane and every gate)
 
@@ -56,7 +73,7 @@ runs on 7b23fee56 are the head's code.
 
 | run | base caeddf4da | fix 7b23fee56 | diff of the logs (header line aside) |
 |---|---|---|---|
-| `npx tsx tools/engine/seedlist.ts 1-1 --check` (CI's) | __11BASE__ | on **815ea5453** (frozen wt-fixh; = 7b23fee56's code): `the verdicts refuse 0 of 161 listed seeds`, `seedlist 1-1: PASS (161 seeds, each clean on both settings)`, EXIT 0 | __11DIFF__ |
+| `npx tsx tools/engine/seedlist.ts 1-1 --check` (CI's) | `the verdicts refuse 0 of 161 listed seeds`, `seedlist 1-1: PASS (161 seeds, each clean on both settings)`, EXIT 0 (the re-run, frozen wt-base) | on **815ea5453** (frozen wt-fixh; = 7b23fee56's code): `the verdicts refuse 0 of 161 listed seeds`, `seedlist 1-1: PASS (161 seeds, each clean on both settings)`, EXIT 0 | **identical** |
 | `npx tsx tools/engine/seedlist.ts 2-2 --check` | `the verdicts refuse 0 of 100 listed seeds`, `PASS (100 seeds, ...)`, EXIT 0 | the same two lines, EXIT 0 | **identical** |
 
 Logs: logs/seedlist-{1-1,2-2}-check-base-caeddf4da.txt, logs/seedlist-1-1-check-fix-815ea5453.txt, logs/seedlist-2-2-check-fix-7b23fee56.txt.
@@ -66,7 +83,9 @@ cases all pass on the fix (the GREEN run above).
 
 ## (d) THE KNOWN FAILING TREE: 3-1 on the kit merge (kit 708789804 + the fix, b244e599a; tower.ts = d581d2576, as e's 00e87741f)
 
-__31__
+RUNNING at the box line (started on frozen wt-kitfix2; recorded here when it ends). The lead's three asks are read from it: listed =
+kept + refused (the count line `refused N of M listed`; the verdicts line `of <kept>`; the kit's finish-probe line `of <kept> listed
+seeds`), EXIT 1 with every refused roll named by seed, setting and cause, and the finish probe's line covering every kept seed.
 
 ## (e) THE LEAD'S PLANT: a list whose ONLY bad roll is a refused one must still FAIL (scratch worktree, never pushed)
 
@@ -87,7 +106,12 @@ listed seed; nothing else changed. 2-2's list is otherwise clean (its --check PA
 reference/qa-reports/ENG-WALL31-a/logs/lock-base-1451a3bfa.json>` on frozen wt-fixh 815ea5453 (`git diff 1451a3bfa HEAD --
 tools/engine/lockall.ts`: 0 lines). This line changes tools/ only; src/ differs from e's d581d2576 by one test file
 (towerBandEnds.test.ts, the 0-edge toy) that lockall never imports, and d4497a5dd changes only seedlist.ts's verdicts line, which
-lockall never imports. Result: __LOCK__
+lockall never imports. Result: RUNNING at the box line (recorded here when it ends).
+
+## (f) THE FINISH PROBE BY CAUSE (the lead's note (2)): seeds 1-200, no list, mine vs fix
+
+ENG-EASY31-c's tools/bycause.mts (copied as is: reference/qa-reports/ENG-WALL31-f/bycause.mts): each seed's Normal built, its plan
+replayed on Easy. Mine 796e10c9e = kit 708789804 + 0704b0021 (tower.ts = 2d0fa7435, as e's edbc0df62); fix b244e599a. __BYCAUSE__
 
 ## Polish check
 
