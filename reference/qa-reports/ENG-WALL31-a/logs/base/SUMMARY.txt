@@ -2,3 +2,4 @@ src/game/camRepick.test.ts # tests 8 # pass 8 # fail 0  EXIT 0
 src/game/cameraFollow.test.ts # tests 14 # pass 14 # fail 0  EXIT 0
 src/game/cameraWall.test.ts # tests 3 # pass 3 # fail 0  EXIT 0
 src/game/gen2/dark.test.ts # tests 25 # pass 25 # fail 0  EXIT 0
+PARTIAL: the run stopped (no process left in the container at Thu Dec  3 15:45:00 EST 2026); not a result
