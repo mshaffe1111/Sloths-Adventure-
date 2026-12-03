@@ -84,7 +84,16 @@
   none`. Base file: reference/qa-reports/ENG-EASY31-c/logs/lock-base-1451a3bfa.json (c's); fix: logs/lock-fix-ffa58eda4.{txt,json}
   ('lock: wrote 3264 builds of 102 stages', EXIT 0). No shipped stage moves: no seedlist --check or castBots owed (D170). Named: as c's,
   this is the engine line's lock; 3-1's moves live on the kit (the movers run).
-- the 3-1 movers and Easy by cause: RUNNING (EXACT NEXT STEP 1).
+- **3-1 Normal movers by cause, seeds 1-200** (logs/normal-movers-by-cause.txt, EXIT 0; tools/traceclass.py over
+  logs/trace-3-1-normal-kit-708789804.txt (base, the kit) and logs/trace-3-1-normal-kitmine-050a645ff.txt (kit + ffa58eda4), both EXIT 0):
+  `seeds compared 200; moved on Normal 126: (ii') GATE 119, (ii') GATE indirect 7, (ii'') CLOCK 0, (i?) OTHER 0; unmoved 74`.
+  **ZERO class (i)** (as built: Normal's lay is the kit's) and **zero through the clock or any other input**: every Normal mover's first
+  changed line is the Easy gate's verdict (the base refused the plan on Easy, the fix's Easy lays it clean). '(ii') indirect' (the lead's
+  ruling 12-03: still (ii'), tagged): seeds 3, 5, 25, 54, 110, 131, 161 (the base refusal's piece lies past 4d's reach). Every mover is
+  named by seed with its base refusal line in the log, for the 12-04 3-1 list rebuild. Normal refused on BOTH trees, unchanged: seeds 72
+  and 119 ('every roll refused ... blind running walk-off', as c found). Trace 'moved' = a decision line differs; cross-checked against
+  the movers fingerprints when that run lands (EXACT NEXT STEP 1).
+- the 3-1 movers (fingerprints) and Easy by cause: RUNNING (EXACT NEXT STEP 1).
 - NOT RUN, named: pipeline.ts's readers each alone (156 test files import it directly: the whole suite; this box changed one argument
   there). The lock (every stage, 16 layouts) is this box's proof that the argument moves no stage it does not mean to; the CI shards run
   the suite at the batch. No realPlay proof: the defect is which lay rules each setting runs, not what the engine lets him do (no move,
