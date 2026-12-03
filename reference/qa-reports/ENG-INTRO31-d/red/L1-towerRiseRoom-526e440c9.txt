@@ -1,0 +1,264 @@
+TAP version 13
+# Subtest: L1: on every 3-1 draft roll, both settings, no wood lies in a risen trunk top's climb-off room
+not ok 1 - L1: on every 3-1 draft roll, both settings, no wood lies in a risen trunk top's climb-off room
+  ---
+  duration_ms: 68967.111542
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/93e8200a-a035-5e9f-ab40-a0f450d6eed4/scratchpad/wt-base/src/game/gen2/towerRiseRoom.test.ts:23:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    113 roofs over a risen top
+    + actual - expected
+    
+    + [
+    +   'normal 1: wood at x 66-187, y 8115 lies 132 px over the risen top at x 88 (y 8247)',
+    +   'normal 1: wood at x 38-218, y 7281 lies 86 px over the risen top at x 97 (y 7367)',
+    +   'normal 1: wood at x 40-222, y 5182 lies 171 px over the risen top at x 59 (y 5353)',
+    +   "normal 1: refused: tower: a roof over a vine's top: wood at x 66-187, y 8115, lies 132 px over the top of the vine at x 88 (y 8247), in his climb-off (180 px)",
+    +   "normal 1: refused: tower: a roof over a vine's top: wood at x 38-218, y 7281, lies 86 px over the top of the vine at x 97 (y 7367), in his climb-off (180 px)",
+    +   "normal 1: refused: tower: a roof over a vine's top: wood at x 40-222, y 5182, lies 171 px over the top of the vine at x 59 (y 5353), in his climb-off (180 px)",
+    +   'normal 2: wood at x 352-633, y 2027 lies 118 px over the risen top at x 367 (y 2145)',
+    +   'normal 2: wood at x 1070-1250, y 7606 lies 171 px over the risen top at x 1183 (y 7777)',
+    +   "normal 2: refused: tower: a roof over a vine's top: wood at x 352-633, y 2027, lies 118 px over the top of the vine at x 367 (y 2145), in his climb-off (180 px)",
+    +   "normal 2: refused: tower: a roof over a vine's top: wood at x 1070-1250, y 7606, lies 171 px over the top of the vine at x 1183 (y 7777), in his climb-off (180 px)",
+    +   'normal 3: wood at x 143-323, y 7344 lies 153 px over the risen top at x 176 (y 7497)',
+    +   'normal 3: wood at x 73-194, y 6585 lies 125 px over the risen top at x 60 (y 6710)',
+    +   'normal 3: wood at x 960-1140, y 1517 lies 83 px over the risen top at x 1106 (y 1600)',
+    +   'normal 3: wood at x 37-217, y 5722 lies 115 px over the risen top at x 97 (y 5837)',
+    +   "normal 3: refused: tower: a roof over a vine's top: wood at x 143-323, y 7344, lies 153 px over the top of the vine at x 176 (y 7497), in his climb-off (180 px)",
+    +   "normal 3: refused: tower: a roof over a vine's top: wood at x 73-194, y 6585, lies 125 px over the top of the vine at x 60 (y 6710), in his climb-off (180 px)",
+    +   "normal 3: refused: tower: a roof over a vine's top: wood at x 960-1140, y 1517, lies 83 px over the top of the vine at x 1106 (y 1600), in his climb-off (180 px)",
+    +   "normal 3: refused: tower: a roof over a vine's top: wood at x 37-217, y 5722, lies 115 px over the top of the vine at x 97 (y 5837), in his climb-off (180 px)",
+    +   'normal 4: wood at x 703-793, y 10087 lies 171 px over the risen top at x 743 (y 10258)',
+    +   'normal 4: wood at x 1074-1254, y 7053 lies 75 px over the risen top at x 1083 (y 7128)',
+    +   'normal 4: wood at x 87-450, y 7238 lies 171 px over the risen top at x 77 (y 7409)',
+    +   'normal 4: wood at x 24-160, y 4537 lies 171 px over the risen top at x 81 (y 4708)',
+    +   "normal 4: refused: tower: a roof over a vine's top: wood at x 703-793, y 10087, lies 171 px over the top of the vine at x 743 (y 10258), in his climb-off (180 px)",
+    +   "normal 4: refused: tower: a roof over a vine's top: wood at x 1074-1254, y 7053, lies 75 px over the top of the vine at x 1083 (y 7128), in his climb-off (180 px)",
+    +   "normal 4: refused: tower: a roof over a vine's top: wood at x 87-450, y 7238, lies 171 px over the top of the vine at x 77 (y 7409), in his climb-off (180 px)",
+    +   "normal 4: refused: tower: a roof over a vine's top: wood at x 24-160, y 4537, lies 171 px over the top of the vine at x 81 (y 4708), in his climb-off (180 px)",
+    +   'normal 5: wood at x 24-175, y 4549 lies 171 px over the risen top at x 94 (y 4720)',
+    +   'normal 5: wood at x 1032-1212, y 9893 lies 76 px over the risen top at x 1179 (y 9969)',
+    +   "normal 5: refused: tower: a roof over a vine's top: wood at x 24-175, y 4549, lies 171 px over the top of the vine at x 94 (y 4720), in his climb-off (180 px)",
+    +   "normal 5: refused: tower: a roof over a vine's top: wood at x 1032-1212, y 9893, lies 76 px over the top of the vine at x 1179 (y 9969), in his climb-off (180 px)",
+    +   'normal 6: wood at x 90-270, y 5854 lies 88 px over the risen top at x 208 (y 5942)',
+    +   'normal 6: wood at x 1041-1221, y 7840 lies 171 px over the risen top at x 1208 (y 8011)',
+    +   "normal 6: refused: tower: a roof over a vine's top: wood at x 90-270, y 5854, lies 88 px over the top of the vine at x 208 (y 5942), in his climb-off (180 px)",
+    +   "normal 6: refused: tower: a roof over a vine's top: wood at x 1041-1221, y 7840, lies 171 px over the top of the vine at x 1208 (y 8011), in his climb-off (180 px)",
+    +   'easy 1: wood at x 139-548, y 5393 lies 171 px over the risen top at x 530 (y 5564)',
+    +   'easy 1: wood at x 548-629, y 5463 lies 101 px over the risen top at x 530 (y 5564)',
+    +   'easy 1: wood at x 1072-1252, y 9297 lies 84 px over the risen top at x 1236 (y 9381)',
+    +   'easy 1: wood at x 272-452, y 9951 lies 112 px over the risen top at x 419 (y 10063)',
+    +   'easy 1: wood at x 1071-1251, y 3915 lies 175 px over the risen top at x 1218 (y 4090)',
+    +   "easy 1: refused: tower: a roof over a vine's top: wood at x 139-548, y 5393, lies 171 px over the top of the vine at x 530 (y 5564), in his climb-off (180 px)",
+    +   "easy 1: refused: tower: a roof over a vine's top: wood at x 548-629, y 5463, lies 101 px over the top of the vine at x 530 (y 5564), in his climb-off (180 px)",
+    +   "easy 1: refused: tower: a roof over a vine's top: wood at x 1072-1252, y 9297, lies 84 px over the top of the vine at x 1236 (y 9381), in his climb-off (180 px)",
+    +   "easy 1: refused: tower: a roof over a vine's top: wood at x 272-452, y 9951, lies 112 px over the top of the vine at x 419 (y 10063), in his climb-off (180 px)",
+    +   "easy 1: refused: tower: a roof over a vine's top: wood at x 1071-1251, y 3915, lies 175 px over the top of the vine at x 1218 (y 4090), in his climb-off (180 px)",
+    +   'easy 2: wood at x 146-553, y 4786 lies 171 px over the risen top at x 544 (y 4957)',
+    +   'easy 2: wood at x 553-658, y 4856 lies 101 px over the risen top at x 544 (y 4957)',
+    +   'easy 2: wood at x 378-779, y 2789 lies 171 px over the risen top at x 422 (y 2960)',
+    +   'easy 2: wood at x 528-921, y 7691 lies 171 px over the risen top at x 925 (y 7862)',
+    +   'easy 2: wood at x 723-1085, y 1472 lies 158 px over the risen top at x 1062 (y 1630)',
+    +   'easy 2: wood at x 256-635, y 2027 lies 118 px over the risen top at x 271 (y 2145)',
+    +   'easy 2: wood at x 739-1094, y 2542 lies 137 px over the risen top at x 1058 (y 2679)',
+    +   'easy 2: wood at x 921-1256, y 7691 lies 171 px over the risen top at x 925 (y 7862)',
+    +   'easy 2: wood at x 135-256, y 2027 lies 118 px over the risen top at x 271 (y 2145)',
+    +   'easy 2: wood at x 1173-1256, y 5067 lies 115 px over the risen top at x 1215 (y 5182)',
+    +   "easy 2: refused: tower: a roof over a vine's top: wood at x 146-553, y 4786, lies 171 px over the top of the vine at x 544 (y 4957), in his climb-off (180 px)",
+    +   "easy 2: refused: tower: a roof over a vine's top: wood at x 553-658, y 4856, lies 101 px over the top of the vine at x 544 (y 4957), in his climb-off (180 px)",
+    +   "easy 2: refused: tower: a roof over a vine's top: wood at x 378-779, y 2789, lies 171 px over the top of the vine at x 422 (y 2960), in his climb-off (180 px)",
+    +   "easy 2: refused: tower: a roof over a vine's top: wood at x 528-921, y 7691, lies 171 px over the top of the vine at x 925 (y 7862), in his climb-off (180 px)",
+    +   "easy 2: refused: tower: a roof over a vine's top: wood at x 723-1085, y 1472, lies 158 px over the top of the vine at x 1062 (y 1630), in his climb-off (180 px)",
+    +   "easy 2: refused: tower: a roof over a vine's top: wood at x 256-635, y 2027, lies 118 px over the top of the vine at x 271 (y 2145), in his climb-off (180 px)",
+    +   "easy 2: refused: tower: a roof over a vine's top: wood at x 739-1094, y 2542, lies 137 px over the top of the vine at x 1058 (y 2679), in his climb-off (180 px)",
+    +   "easy 2: refused: tower: a roof over a vine's top: wood at x 921-1256, y 7691, lies 171 px over the top of the vine at x 925 (y 7862), in his climb-off (180 px)",
+    +   "easy 2: refused: tower: a roof over a vine's top: wood at x 135-256, y 2027, lies 118 px over the top of the vine at x 271 (y 2145), in his climb-off (180 px)",
+    +   "easy 2: refused: tower: a roof over a vine's top: wood at x 1173-1256, y 5067, lies 115 px over the top of the vine at x 1215 (y 5182), in his climb-off (180 px)",
+    +   'easy 3: wood at x 111-520, y 4709 lies 171 px over the risen top at x 432 (y 4880)',
+    +   'easy 3: wood at x 681-1075, y 5811 lies 171 px over the risen top at x 1023 (y 5982)',
+    +   'easy 3: wood at x 734-914, y 4168 lies 150 px over the risen top at x 792 (y 4318)',
+    +   'easy 3: wood at x 808-1194, y 7541 lies 171 px over the risen top at x 1180 (y 7712)',
+    +   'easy 3: wood at x 1141-1256, y 4990 lies 115 px over the risen top at x 1204 (y 5105)',
+    +   'easy 3: wood at x 960-1140, y 1517 lies 83 px over the risen top at x 1106 (y 1600)',
+    +   "easy 3: refused: tower: a roof over a vine's top: wood at x 960-1140, y 1517, lies 83 px over the top of the vine at x 1106 (y 1600), in his climb-off (180 px)",
+    +   "easy 3: refused: tower: a roof over a vine's top: wood at x 111-520, y 4709, lies 171 px over the top of the vine at x 432 (y 4880), in his climb-off (180 px)",
+    +   "easy 3: refused: tower: a roof over a vine's top: wood at x 681-1075, y 5811, lies 171 px over the top of the vine at x 1023 (y 5982), in his climb-off (180 px)",
+    +   "easy 3: refused: tower: a roof over a vine's top: wood at x 734-914, y 4168, lies 150 px over the top of the vine at x 792 (y 4318), in his climb-off (180 px)",
+    +   "easy 3: refused: tower: a roof over a vine's top: wood at x 808-1194, y 7541, lies 171 px over the top of the vine at x 1180 (y 7712), in his climb-off (180 px)",
+    +   "easy 3: refused: tower: a roof over a vine's top: wood at x 1141-1256, y 4990, lies 115 px over the top of the vine at x 1204 (y 5105), in his climb-off (180 px)",
+    +   "easy 3: refused: tower: a roof over a vine's top: wood at x 960-1140, y 1517, lies 83 px over the top of the vine at x 1106 (y 1600), in his climb-off (180 px)",
+    +   'easy 4: wood at x 438-860, y 7660 lies 171 px over the risen top at x 516 (y 7831)',
+    +   'easy 4: wood at x 398-752, y 10528 lies 171 px over the risen top at x 744 (y 10699)',
+    +   'easy 4: wood at x 752-823, y 10598 lies 101 px over the risen top at x 744 (y 10699)',
+    +   'easy 4: wood at x 163-559, y 4467 lies 171 px over the risen top at x 213 (y 4638)',
+    +   'easy 4: wood at x 664-991, y 5029 lies 115 px over the risen top at x 995 (y 5144)',
+    +   'easy 4: wood at x 685-1105, y 6493 lies 171 px over the risen top at x 1059 (y 6664)',
+    +   'easy 4: wood at x 167-568, y 9341 lies 171 px over the risen top at x 217 (y 9512)',
+    +   'easy 4: wood at x 721-1090, y 1453 lies 144 px over the risen top at x 1057 (y 1597)',
+    +   'easy 4: wood at x 251-618, y 1994 lies 131 px over the risen top at x 289 (y 2125)',
+    +   'easy 4: wood at x 729-1081, y 2522 lies 107 px over the risen top at x 1047 (y 2629)',
+    +   'easy 4: wood at x 991-1180, y 5029 lies 115 px over the risen top at x 995 (y 5144)',
+    +   "easy 4: refused: tower: a roof over a vine's top: wood at x 438-860, y 7660, lies 171 px over the top of the vine at x 516 (y 7831), in his climb-off (180 px)",
+    +   "easy 4: refused: tower: a roof over a vine's top: wood at x 398-752, y 10528, lies 171 px over the top of the vine at x 744 (y 10699), in his climb-off (180 px)",
+    +   "easy 4: refused: tower: a roof over a vine's top: wood at x 752-823, y 10598, lies 101 px over the top of the vine at x 744 (y 10699), in his climb-off (180 px)",
+    +   "easy 4: refused: tower: a roof over a vine's top: wood at x 163-559, y 4467, lies 171 px over the top of the vine at x 213 (y 4638), in his climb-off (180 px)",
+    +   "easy 4: refused: tower: a roof over a vine's top: wood at x 664-991, y 5029, lies 115 px over the top of the vine at x 995 (y 5144), in his climb-off (180 px)",
+    +   "easy 4: refused: tower: a roof over a vine's top: wood at x 685-1105, y 6493, lies 171 px over the top of the vine at x 1059 (y 6664), in his climb-off (180 px)",
+    +   "easy 4: refused: tower: a roof over a vine's top: wood at x 167-568, y 9341, lies 171 px over the top of the vine at x 217 (y 9512), in his climb-off (180 px)",
+    +   "easy 4: refused: tower: a roof over a vine's top: wood at x 721-1090, y 1453, lies 144 px over the top of the vine at x 1057 (y 1597), in his climb-off (180 px)",
+    +   "easy 4: refused: tower: a roof over a vine's top: wood at x 251-618, y 1994, lies 131 px over the top of the vine at x 289 (y 2125), in his climb-off (180 px)",
+    +   "easy 4: refused: tower: a roof over a vine's top: wood at x 729-1081, y 2522, lies 107 px over the top of the vine at x 1047 (y 2629), in his climb-off (180 px)",
+    +   "easy 4: refused: tower: a roof over a vine's top: wood at x 991-1180, y 5029, lies 115 px over the top of the vine at x 995 (y 5144), in his climb-off (180 px)",
+    +   'easy 5: wood at x 149-556, y 4760 lies 171 px over the risen top at x 468 (y 4931)',
+    +   'easy 5: wood at x 361-754, y 7990 lies 171 px over the risen top at x 382 (y 8161)',
+    +   'easy 5: wood at x 720-1133, y 9217 lies 171 px over the risen top at x 1092 (y 9388)',
+    +   'easy 5: wood at x 229-577, y 2002 lies 116 px over the risen top at x 240 (y 2118)',
+    +   'easy 5: wood at x 108-229, y 2002 lies 116 px over the risen top at x 240 (y 2118)',
+    +   'easy 5: wood at x 1026-1206, y 10451 lies 76 px over the risen top at x 1173 (y 10527)',
+    +   "easy 5: refused: tower: a roof over a vine's top: wood at x 149-556, y 4760, lies 171 px over the top of the vine at x 468 (y 4931), in his climb-off (180 px)",
+    +   "easy 5: refused: tower: a roof over a vine's top: wood at x 361-754, y 7990, lies 171 px over the top of the vine at x 382 (y 8161), in his climb-off (180 px)",
+    +   "easy 5: refused: tower: a roof over a vine's top: wood at x 720-1133, y 9217, lies 171 px over the top of the vine at x 1092 (y 9388), in his climb-off (180 px)",
+    +   "easy 5: refused: tower: a roof over a vine's top: wood at x 229-577, y 2002, lies 116 px over the top of the vine at x 240 (y 2118), in his climb-off (180 px)",
+    +   "easy 5: refused: tower: a roof over a vine's top: wood at x 108-229, y 2002, lies 116 px over the top of the vine at x 240 (y 2118), in his climb-off (180 px)",
+    +   "easy 5: refused: tower: a roof over a vine's top: wood at x 1026-1206, y 10451, lies 76 px over the top of the vine at x 1173 (y 10527), in his climb-off (180 px)",
+    +   'easy 6: wood at x 182-565, y 4812 lies 171 px over the risen top at x 538 (y 4983)',
+    +   "easy 6: refused: tower: a roof over a vine's top: wood at x 182-565, y 4812, lies 171 px over the top of the vine at x 538 (y 4983), in his climb-off (180 px)"
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'normal 1: wood at x 66-187, y 8115 lies 132 px over the risen top at x 88 (y 8247)'
+    1: 'normal 1: wood at x 38-218, y 7281 lies 86 px over the risen top at x 97 (y 7367)'
+    2: 'normal 1: wood at x 40-222, y 5182 lies 171 px over the risen top at x 59 (y 5353)'
+    3: "normal 1: refused: tower: a roof over a vine's top: wood at x 66-187, y 8115, lies 132 px over the top of the vine at x 88 (y 8247), in his climb-off (180 px)"
+    4: "normal 1: refused: tower: a roof over a vine's top: wood at x 38-218, y 7281, lies 86 px over the top of the vine at x 97 (y 7367), in his climb-off (180 px)"
+    5: "normal 1: refused: tower: a roof over a vine's top: wood at x 40-222, y 5182, lies 171 px over the top of the vine at x 59 (y 5353), in his climb-off (180 px)"
+    6: 'normal 2: wood at x 352-633, y 2027 lies 118 px over the risen top at x 367 (y 2145)'
+    7: 'normal 2: wood at x 1070-1250, y 7606 lies 171 px over the risen top at x 1183 (y 7777)'
+    8: "normal 2: refused: tower: a roof over a vine's top: wood at x 352-633, y 2027, lies 118 px over the top of the vine at x 367 (y 2145), in his climb-off (180 px)"
+    9: "normal 2: refused: tower: a roof over a vine's top: wood at x 1070-1250, y 7606, lies 171 px over the top of the vine at x 1183 (y 7777), in his climb-off (180 px)"
+    10: 'normal 3: wood at x 143-323, y 7344 lies 153 px over the risen top at x 176 (y 7497)'
+    11: 'normal 3: wood at x 73-194, y 6585 lies 125 px over the risen top at x 60 (y 6710)'
+    12: 'normal 3: wood at x 960-1140, y 1517 lies 83 px over the risen top at x 1106 (y 1600)'
+    13: 'normal 3: wood at x 37-217, y 5722 lies 115 px over the risen top at x 97 (y 5837)'
+    14: "normal 3: refused: tower: a roof over a vine's top: wood at x 143-323, y 7344, lies 153 px over the top of the vine at x 176 (y 7497), in his climb-off (180 px)"
+    15: "normal 3: refused: tower: a roof over a vine's top: wood at x 73-194, y 6585, lies 125 px over the top of the vine at x 60 (y 6710), in his climb-off (180 px)"
+    16: "normal 3: refused: tower: a roof over a vine's top: wood at x 960-1140, y 1517, lies 83 px over the top of the vine at x 1106 (y 1600), in his climb-off (180 px)"
+    17: "normal 3: refused: tower: a roof over a vine's top: wood at x 37-217, y 5722, lies 115 px over the top of the vine at x 97 (y 5837), in his climb-off (180 px)"
+    18: 'normal 4: wood at x 703-793, y 10087 lies 171 px over the risen top at x 743 (y 10258)'
+    19: 'normal 4: wood at x 1074-1254, y 7053 lies 75 px over the risen top at x 1083 (y 7128)'
+    20: 'normal 4: wood at x 87-450, y 7238 lies 171 px over the risen top at x 77 (y 7409)'
+    21: 'normal 4: wood at x 24-160, y 4537 lies 171 px over the risen top at x 81 (y 4708)'
+    22: "normal 4: refused: tower: a roof over a vine's top: wood at x 703-793, y 10087, lies 171 px over the top of the vine at x 743 (y 10258), in his climb-off (180 px)"
+    23: "normal 4: refused: tower: a roof over a vine's top: wood at x 1074-1254, y 7053, lies 75 px over the top of the vine at x 1083 (y 7128), in his climb-off (180 px)"
+    24: "normal 4: refused: tower: a roof over a vine's top: wood at x 87-450, y 7238, lies 171 px over the top of the vine at x 77 (y 7409), in his climb-off (180 px)"
+    25: "normal 4: refused: tower: a roof over a vine's top: wood at x 24-160, y 4537, lies 171 px over the top of the vine at x 81 (y 4708), in his climb-off (180 px)"
+    26: 'normal 5: wood at x 24-175, y 4549 lies 171 px over the risen top at x 94 (y 4720)'
+    27: 'normal 5: wood at x 1032-1212, y 9893 lies 76 px over the risen top at x 1179 (y 9969)'
+    28: "normal 5: refused: tower: a roof over a vine's top: wood at x 24-175, y 4549, lies 171 px over the top of the vine at x 94 (y 4720), in his climb-off (180 px)"
+    29: "normal 5: refused: tower: a roof over a vine's top: wood at x 1032-1212, y 9893, lies 76 px over the top of the vine at x 1179 (y 9969), in his climb-off (180 px)"
+    30: 'normal 6: wood at x 90-270, y 5854 lies 88 px over the risen top at x 208 (y 5942)'
+    31: 'normal 6: wood at x 1041-1221, y 7840 lies 171 px over the risen top at x 1208 (y 8011)'
+    32: "normal 6: refused: tower: a roof over a vine's top: wood at x 90-270, y 5854, lies 88 px over the top of the vine at x 208 (y 5942), in his climb-off (180 px)"
+    33: "normal 6: refused: tower: a roof over a vine's top: wood at x 1041-1221, y 7840, lies 171 px over the top of the vine at x 1208 (y 8011), in his climb-off (180 px)"
+    34: 'easy 1: wood at x 139-548, y 5393 lies 171 px over the risen top at x 530 (y 5564)'
+    35: 'easy 1: wood at x 548-629, y 5463 lies 101 px over the risen top at x 530 (y 5564)'
+    36: 'easy 1: wood at x 1072-1252, y 9297 lies 84 px over the risen top at x 1236 (y 9381)'
+    37: 'easy 1: wood at x 272-452, y 9951 lies 112 px over the risen top at x 419 (y 10063)'
+    38: 'easy 1: wood at x 1071-1251, y 3915 lies 175 px over the risen top at x 1218 (y 4090)'
+    39: "easy 1: refused: tower: a roof over a vine's top: wood at x 139-548, y 5393, lies 171 px over the top of the vine at x 530 (y 5564), in his climb-off (180 px)"
+    40: "easy 1: refused: tower: a roof over a vine's top: wood at x 548-629, y 5463, lies 101 px over the top of the vine at x 530 (y 5564), in his climb-off (180 px)"
+    41: "easy 1: refused: tower: a roof over a vine's top: wood at x 1072-1252, y 9297, lies 84 px over the top of the vine at x 1236 (y 9381), in his climb-off (180 px)"
+    42: "easy 1: refused: tower: a roof over a vine's top: wood at x 272-452, y 9951, lies 112 px over the top of the vine at x 419 (y 10063), in his climb-off (180 px)"
+    43: "easy 1: refused: tower: a roof over a vine's top: wood at x 1071-1251, y 3915, lies 175 px over the top of the vine at x 1218 (y 4090), in his climb-off (180 px)"
+    44: 'easy 2: wood at x 146-553, y 4786 lies 171 px over the risen top at x 544 (y 4957)'
+    45: 'easy 2: wood at x 553-658, y 4856 lies 101 px over the risen top at x 544 (y 4957)'
+    46: 'easy 2: wood at x 378-779, y 2789 lies 171 px over the risen top at x 422 (y 2960)'
+    47: 'easy 2: wood at x 528-921, y 7691 lies 171 px over the risen top at x 925 (y 7862)'
+    48: 'easy 2: wood at x 723-1085, y 1472 lies 158 px over the risen top at x 1062 (y 1630)'
+    49: 'easy 2: wood at x 256-635, y 2027 lies 118 px over the risen top at x 271 (y 2145)'
+    50: 'easy 2: wood at x 739-1094, y 2542 lies 137 px over the risen top at x 1058 (y 2679)'
+    51: 'easy 2: wood at x 921-1256, y 7691 lies 171 px over the risen top at x 925 (y 7862)'
+    52: 'easy 2: wood at x 135-256, y 2027 lies 118 px over the risen top at x 271 (y 2145)'
+    53: 'easy 2: wood at x 1173-1256, y 5067 lies 115 px over the risen top at x 1215 (y 5182)'
+    54: "easy 2: refused: tower: a roof over a vine's top: wood at x 146-553, y 4786, lies 171 px over the top of the vine at x 544 (y 4957), in his climb-off (180 px)"
+    55: "easy 2: refused: tower: a roof over a vine's top: wood at x 553-658, y 4856, lies 101 px over the top of the vine at x 544 (y 4957), in his climb-off (180 px)"
+    56: "easy 2: refused: tower: a roof over a vine's top: wood at x 378-779, y 2789, lies 171 px over the top of the vine at x 422 (y 2960), in his climb-off (180 px)"
+    57: "easy 2: refused: tower: a roof over a vine's top: wood at x 528-921, y 7691, lies 171 px over the top of the vine at x 925 (y 7862), in his climb-off (180 px)"
+    58: "easy 2: refused: tower: a roof over a vine's top: wood at x 723-1085, y 1472, lies 158 px over the top of the vine at x 1062 (y 1630), in his climb-off (180 px)"
+    59: "easy 2: refused: tower: a roof over a vine's top: wood at x 256-635, y 2027, lies 118 px over the top of the vine at x 271 (y 2145), in his climb-off (180 px)"
+    60: "easy 2: refused: tower: a roof over a vine's top: wood at x 739-1094, y 2542, lies 137 px over the top of the vine at x 1058 (y 2679), in his climb-off (180 px)"
+    61: "easy 2: refused: tower: a roof over a vine's top: wood at x 921-1256, y 7691, lies 171 px over the top of the vine at x 925 (y 7862), in his climb-off (180 px)"
+    62: "easy 2: refused: tower: a roof over a vine's top: wood at x 135-256, y 2027, lies 118 px over the top of the vine at x 271 (y 2145), in his climb-off (180 px)"
+    63: "easy 2: refused: tower: a roof over a vine's top: wood at x 1173-1256, y 5067, lies 115 px over the top of the vine at x 1215 (y 5182), in his climb-off (180 px)"
+    64: 'easy 3: wood at x 111-520, y 4709 lies 171 px over the risen top at x 432 (y 4880)'
+    65: 'easy 3: wood at x 681-1075, y 5811 lies 171 px over the risen top at x 1023 (y 5982)'
+    66: 'easy 3: wood at x 734-914, y 4168 lies 150 px over the risen top at x 792 (y 4318)'
+    67: 'easy 3: wood at x 808-1194, y 7541 lies 171 px over the risen top at x 1180 (y 7712)'
+    68: 'easy 3: wood at x 1141-1256, y 4990 lies 115 px over the risen top at x 1204 (y 5105)'
+    69: 'easy 3: wood at x 960-1140, y 1517 lies 83 px over the risen top at x 1106 (y 1600)'
+    70: "easy 3: refused: tower: a roof over a vine's top: wood at x 960-1140, y 1517, lies 83 px over the top of the vine at x 1106 (y 1600), in his climb-off (180 px)"
+    71: "easy 3: refused: tower: a roof over a vine's top: wood at x 111-520, y 4709, lies 171 px over the top of the vine at x 432 (y 4880), in his climb-off (180 px)"
+    72: "easy 3: refused: tower: a roof over a vine's top: wood at x 681-1075, y 5811, lies 171 px over the top of the vine at x 1023 (y 5982), in his climb-off (180 px)"
+    73: "easy 3: refused: tower: a roof over a vine's top: wood at x 734-914, y 4168, lies 150 px over the top of the vine at x 792 (y 4318), in his climb-off (180 px)"
+    74: "easy 3: refused: tower: a roof over a vine's top: wood at x 808-1194, y 7541, lies 171 px over the top of the vine at x 1180 (y 7712), in his climb-off (180 px)"
+    75: "easy 3: refused: tower: a roof over a vine's top: wood at x 1141-1256, y 4990, lies 115 px over the top of the vine at x 1204 (y 5105), in his climb-off (180 px)"
+    76: "easy 3: refused: tower: a roof over a vine's top: wood at x 960-1140, y 1517, lies 83 px over the top of the vine at x 1106 (y 1600), in his climb-off (180 px)"
+    77: 'easy 4: wood at x 438-860, y 7660 lies 171 px over the risen top at x 516 (y 7831)'
+    78: 'easy 4: wood at x 398-752, y 10528 lies 171 px over the risen top at x 744 (y 10699)'
+    79: 'easy 4: wood at x 752-823, y 10598 lies 101 px over the risen top at x 744 (y 10699)'
+    80: 'easy 4: wood at x 163-559, y 4467 lies 171 px over the risen top at x 213 (y 4638)'
+    81: 'easy 4: wood at x 664-991, y 5029 lies 115 px over the risen top at x 995 (y 5144)'
+    82: 'easy 4: wood at x 685-1105, y 6493 lies 171 px over the risen top at x 1059 (y 6664)'
+    83: 'easy 4: wood at x 167-568, y 9341 lies 171 px over the risen top at x 217 (y 9512)'
+    84: 'easy 4: wood at x 721-1090, y 1453 lies 144 px over the risen top at x 1057 (y 1597)'
+    85: 'easy 4: wood at x 251-618, y 1994 lies 131 px over the risen top at x 289 (y 2125)'
+    86: 'easy 4: wood at x 729-1081, y 2522 lies 107 px over the risen top at x 1047 (y 2629)'
+    87: 'easy 4: wood at x 991-1180, y 5029 lies 115 px over the risen top at x 995 (y 5144)'
+    88: "easy 4: refused: tower: a roof over a vine's top: wood at x 438-860, y 7660, lies 171 px over the top of the vine at x 516 (y 7831), in his climb-off (180 px)"
+    89: "easy 4: refused: tower: a roof over a vine's top: wood at x 398-752, y 10528, lies 171 px over the top of the vine at x 744 (y 10699), in his climb-off (180 px)"
+    90: "easy 4: refused: tower: a roof over a vine's top: wood at x 752-823, y 10598, lies 101 px over the top of the vine at x 744 (y 10699), in his climb-off (180 px)"
+    91: "easy 4: refused: tower: a roof over a vine's top: wood at x 163-559, y 4467, lies 171 px over the top of the vine at x 213 (y 4638), in his climb-off (180 px)"
+    92: "easy 4: refused: tower: a roof over a vine's top: wood at x 664-991, y 5029, lies 115 px over the top of the vine at x 995 (y 5144), in his climb-off (180 px)"
+    93: "easy 4: refused: tower: a roof over a vine's top: wood at x 685-1105, y 6493, lies 171 px over the top of the vine at x 1059 (y 6664), in his climb-off (180 px)"
+    94: "easy 4: refused: tower: a roof over a vine's top: wood at x 167-568, y 9341, lies 171 px over the top of the vine at x 217 (y 9512), in his climb-off (180 px)"
+    95: "easy 4: refused: tower: a roof over a vine's top: wood at x 721-1090, y 1453, lies 144 px over the top of the vine at x 1057 (y 1597), in his climb-off (180 px)"
+    96: "easy 4: refused: tower: a roof over a vine's top: wood at x 251-618, y 1994, lies 131 px over the top of the vine at x 289 (y 2125), in his climb-off (180 px)"
+    97: "easy 4: refused: tower: a roof over a vine's top: wood at x 729-1081, y 2522, lies 107 px over the top of the vine at x 1047 (y 2629), in his climb-off (180 px)"
+    98: "easy 4: refused: tower: a roof over a vine's top: wood at x 991-1180, y 5029, lies 115 px over the top of the vine at x 995 (y 5144), in his climb-off (180 px)"
+    99: 'easy 5: wood at x 149-556, y 4760 lies 171 px over the risen top at x 468 (y 4931)'
+    100: 'easy 5: wood at x 361-754, y 7990 lies 171 px over the risen top at x 382 (y 8161)'
+    101: 'easy 5: wood at x 720-1133, y 9217 lies 171 px over the risen top at x 1092 (y 9388)'
+    102: 'easy 5: wood at x 229-577, y 2002 lies 116 px over the risen top at x 240 (y 2118)'
+    103: 'easy 5: wood at x 108-229, y 2002 lies 116 px over the risen top at x 240 (y 2118)'
+    104: 'easy 5: wood at x 1026-1206, y 10451 lies 76 px over the risen top at x 1173 (y 10527)'
+    105: "easy 5: refused: tower: a roof over a vine's top: wood at x 149-556, y 4760, lies 171 px over the top of the vine at x 468 (y 4931), in his climb-off (180 px)"
+    106: "easy 5: refused: tower: a roof over a vine's top: wood at x 361-754, y 7990, lies 171 px over the top of the vine at x 382 (y 8161), in his climb-off (180 px)"
+    107: "easy 5: refused: tower: a roof over a vine's top: wood at x 720-1133, y 9217, lies 171 px over the top of the vine at x 1092 (y 9388), in his climb-off (180 px)"
+    108: "easy 5: refused: tower: a roof over a vine's top: wood at x 229-577, y 2002, lies 116 px over the top of the vine at x 240 (y 2118), in his climb-off (180 px)"
+    109: "easy 5: refused: tower: a roof over a vine's top: wood at x 108-229, y 2002, lies 116 px over the top of the vine at x 240 (y 2118), in his climb-off (180 px)"
+    110: "easy 5: refused: tower: a roof over a vine's top: wood at x 1026-1206, y 10451, lies 76 px over the top of the vine at x 1173 (y 10527), in his climb-off (180 px)"
+    111: 'easy 6: wood at x 182-565, y 4812 lies 171 px over the risen top at x 538 (y 4983)'
+    112: "easy 6: refused: tower: a roof over a vine's top: wood at x 182-565, y 4812, lies 171 px over the top of the vine at x 538 (y 4983), in his climb-off (180 px)"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/93e8200a-a035-5e9f-ab40-a0f450d6eed4/scratchpad/wt-base/src/game/gen2/towerRiseRoom.test.ts:41:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 70803.476705
+EXIT 1

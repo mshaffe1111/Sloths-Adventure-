@@ -1,0 +1,568 @@
+normal seed 1: errors 3 (roof-over-a-vine's-top lines 3); lid hits 3; first error: tower: a roof over a vine's top: wood at x 66-187, y 8115, lies 132 px over the top of the vine at x 88 (y 8247), in his climb-off (180 px)
+  hit: lay wood id 138 x 66-187 y 8115, 132 px over the risen (110) top of vine 16 at x 88 (y 8247)
+  hit: lay wood id 164 x 38-218 y 7281, 86 px over the risen (110) top of vine 14 at x 97 (y 7367)
+  hit: lay wood id 202 x 40-222 y 5182, 171 px over the risen (110) top of vine 10 at x 59 (y 5353)
+  risen vine 10 x 59 floor y 5463: lowest wood over (any) 281 px up, over (not the lay's) 4883 px up: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 819 floor y 5810: lowest wood over (any) 347 px up, over (not the lay's) 347 px up: rise by ruling (3) 110 -> FULL
+  risen vine 12 x 85 floor y 6510: lowest wood over (any) 700 px up, over (not the lay's) 700 px up: rise by ruling (3) 110 -> FULL
+  risen vine 14 x 97 floor y 7477: lowest wood over (any) 196 px up, over (not the lay's) 686 px up: rise by ruling (3) 110 -> FULL
+  risen vine 16 x 88 floor y 8357: lowest wood over (any) 242 px up, over (not the lay's) 599 px up: rise by ruling (3) 110 -> FULL
+  risen vine 20 x 75 floor y 10323: lowest wood over (any) 299 px up, over (not the lay's) 1619 px up: rise by ruling (3) 110 -> FULL
+  risen vine 21 x 1232 floor y 10953: lowest wood over (any) 457 px up, over (not the lay's) 2914 px up: rise by ruling (3) 110 -> FULL
+normal seed 2: errors 2 (roof-over-a-vine's-top lines 2); lid hits 2; first error: tower: a roof over a vine's top: wood at x 352-633, y 2027, lies 118 px over the top of the vine at x 367 (y 2145), in his climb-off (180 px)
+  hit: lay wood id 152 x 352-633 y 2027, 118 px over the risen (110) top of vine 4 at x 367 (y 2145)
+  hit: lay wood id 200 x 1070-1250 y 7606, 171 px over the risen (110) top of vine 17 at x 1183 (y 7777)
+  risen vine 4 x 367 floor y 2255: lowest wood over (any) 228 px up, over (not the lay's) 789 px up: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 1208 floor y 5207: lowest wood over (any) 351 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 14 x 87 floor y 6721: lowest wood over (any) 327 px up, over (not the lay's) 6141 px up: rise by ruling (3) 110 -> FULL
+  risen vine 17 x 1183 floor y 7887: lowest wood over (any) 281 px up, over (not the lay's) 2333 px up: rise by ruling (3) 110 -> FULL
+normal seed 3: errors 4 (roof-over-a-vine's-top lines 4); lid hits 4; first error: tower: a roof over a vine's top: wood at x 143-323, y 7344, lies 153 px over the top of the vine at x 176 (y 7497), in his climb-off (180 px)
+  hit: lay wood id 113 x 143-323 y 7344, 153 px over the risen (110) top of vine 17 at x 176 (y 7497)
+  hit: lay wood id 140 x 73-194 y 6585, 125 px over the risen (110) top of vine 15 at x 60 (y 6710)
+  hit: lay wood id 177 x 960-1140 y 1517, 83 px over the risen (110) top of vine 3 at x 1106 (y 1600)
+  hit: lay wood id 198 x 37-217 y 5722, 115 px over the risen (110) top of vine 13 at x 97 (y 5837)
+  risen vine 3 x 1106 floor y 1710: lowest wood over (any) 193 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 10 x 77 floor y 4779: lowest wood over (any) 394 px up, over (not the lay's) 4199 px up: rise by ruling (3) 110 -> FULL
+  risen vine 13 x 97 floor y 5947: lowest wood over (any) 225 px up, over (not the lay's) 821 px up: rise by ruling (3) 110 -> FULL
+  risen vine 15 x 60 floor y 6820: lowest wood over (any) 235 px up, over (not the lay's) 592 px up: rise by ruling (3) 110 -> FULL
+  risen vine 17 x 176 floor y 7607: lowest wood over (any) 263 px up, over (not the lay's) 506 px up: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 904 floor y 7954: lowest wood over (any) 347 px up, over (not the lay's) 461 px up: rise by ruling (3) 110 -> FULL
+normal seed 4: errors 4 (roof-over-a-vine's-top lines 4); lid hits 4; first error: tower: a roof over a vine's top: wood at x 703-793, y 10087, lies 171 px over the top of the vine at x 743 (y 10258), in his climb-off (180 px)
+  hit: section wood id 65 x 703-793 y 10087, 171 px over the risen (110) top of vine 24 at x 743 (y 10258)
+  hit: lay wood id 173 x 1074-1254 y 7053, 75 px over the risen (110) top of vine 16 at x 1083 (y 7128)
+  hit: lay wood id 175 x 87-450 y 7238, 171 px over the risen (110) top of vine 17 at x 77 (y 7409)
+  hit: lay wood id 204 x 24-160 y 4537, 171 px over the risen (110) top of vine 10 at x 81 (y 4708)
+  risen vine 10 x 81 floor y 4818: lowest wood over (any) 281 px up, over (not the lay's) 4238 px up: rise by ruling (3) 110 -> FULL
+  risen vine 16 x 1083 floor y 7238: lowest wood over (any) 185 px up, over (not the lay's) 2420 px up: rise by ruling (3) 110 -> FULL
+  risen vine 17 x 77 floor y 7519: lowest wood over (any) 281 px up, over (not the lay's) 2354 px up: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 816 floor y 7866: lowest wood over (any) 347 px up, over (not the lay's) 347 px up: rise by ruling (3) 110 -> FULL
+  risen vine 24 x 743 floor y 10368: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+normal seed 5: errors 2 (roof-over-a-vine's-top lines 2); lid hits 2; first error: tower: a roof over a vine's top: wood at x 24-175, y 4549, lies 171 px over the top of the vine at x 94 (y 4720), in his climb-off (180 px)
+  hit: lay wood id 190 x 24-175 y 4549, 171 px over the risen (110) top of vine 10 at x 94 (y 4720)
+  hit: lay wood id 204 x 1032-1212 y 9893, 76 px over the risen (110) top of vine 22 at x 1179 (y 9969)
+  risen vine 10 x 94 floor y 4830: lowest wood over (any) 281 px up, over (not the lay's) 4250 px up: rise by ruling (3) 110 -> FULL
+  risen vine 17 x 89 floor y 7779: lowest wood over (any) 298 px up, over (not the lay's) 2602 px up: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 1169 floor y 8060: lowest wood over (any) 399 px up, over (not the lay's) 3230 px up: rise by ruling (3) 110 -> FULL
+  risen vine 22 x 1179 floor y 10079: lowest wood over (any) 186 px up, over (not the lay's) 1672 px up: rise by ruling (3) 110 -> FULL
+normal seed 6: errors 2 (roof-over-a-vine's-top lines 2); lid hits 2; first error: tower: a roof over a vine's top: wood at x 90-270, y 5854, lies 88 px over the top of the vine at x 208 (y 5942), in his climb-off (180 px)
+  hit: lay wood id 178 x 90-270 y 5854, 88 px over the risen (110) top of vine 13 at x 208 (y 5942)
+  hit: lay wood id 196 x 1041-1221 y 7840, 171 px over the risen (110) top of vine 18 at x 1208 (y 8011)
+  risen vine 10 x 116 floor y 4882: lowest wood over (any) 427 px up, over (not the lay's) 4302 px up: rise by ruling (3) 110 -> FULL
+  risen vine 13 x 208 floor y 6052: lowest wood over (any) 198 px up, over (not the lay's) 823 px up: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 1208 floor y 8121: lowest wood over (any) 281 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+normal seed 7: errors 2 (roof-over-a-vine's-top lines 2); lid hits 2; first error: tower: a roof over a vine's top: wood at x 24-204, y 9377, lies 157 px over the top of the vine at x 81 (y 9534), in his climb-off (180 px)
+  hit: lay wood id 178 x 24-204 y 9377, 157 px over the risen (110) top of vine 23 at x 81 (y 9534)
+  hit: lay wood id 201 x 971-1151 y 8143, 153 px over the risen (110) top of vine 20 at x 1128 (y 8296)
+  risen vine 9 x 932 floor y 4534: lowest wood over (any) 300 px up, over (not the lay's) 587 px up: rise by ruling (3) 110 -> FULL
+  risen vine 12 x 44 floor y 5513: lowest wood over (any) 347 px up, over (not the lay's) 4933 px up: rise by ruling (3) 110 -> FULL
+  risen vine 14 x 562 floor y 6395: lowest wood over (any) 292 px up, over (not the lay's) 535 px up: rise by ruling (3) 110 -> FULL
+  risen vine 15 x 1227 floor y 6676: lowest wood over (any) 535 px up, over (not the lay's) 535 px up: rise by ruling (3) 110 -> FULL
+  risen vine 20 x 1128 floor y 8406: lowest wood over (any) 263 px up, over (not the lay's) 572 px up: rise by ruling (3) 110 -> FULL
+  risen vine 23 x 81 floor y 9644: lowest wood over (any) 267 px up, over (not the lay's) 3784 px up: rise by ruling (3) 110 -> FULL
+normal seed 8: errors 3 (roof-over-a-vine's-top lines 3); lid hits 3; first error: tower: a roof over a vine's top: wood at x 542-643, y 10462, lies 171 px over the top of the vine at x 602 (y 10633), in his climb-off (180 px)
+  hit: section wood id 64 x 542-643 y 10462, 171 px over the risen (110) top of vine 25 at x 602 (y 10633)
+  hit: lay wood id 181 x 1069-1249 y 7097, 74 px over the risen (110) top of vine 16 at x 1061 (y 7171)
+  hit: lay wood id 215 x 34-223 y 4567, 171 px over the risen (110) top of vine 10 at x 199 (y 4738)
+  risen vine 10 x 199 floor y 4848: lowest wood over (any) 281 px up, over (not the lay's) 4268 px up: rise by ruling (3) 110 -> FULL
+  risen vine 16 x 1061 floor y 7281: lowest wood over (any) 184 px up, over (not the lay's) 2433 px up: rise by ruling (3) 110 -> FULL
+  risen vine 20 x 1098 floor y 8607: lowest wood over (any) 347 px up, over (not the lay's) 1045 px up: rise by ruling (3) 110 -> FULL
+  risen vine 25 x 602 floor y 10743: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+normal seed 9: errors 4 (roof-over-a-vine's-top lines 4); lid hits 4; first error: tower: a roof over a vine's top: wood at x 930-1013, y 4938, lies 167 px over the top of the vine at x 913 (y 5105), in his climb-off (180 px)
+  hit: section wood id 29 x 930-1013 y 4938, 167 px over the risen (110) top of vine 11 at x 913 (y 5105)
+  hit: lay wood id 145 x 1099-1220 y 4347, 130 px over the risen (110) top of vine 9 at x 1217 (y 4477)
+  hit: lay wood id 162 x 243-622 y 4587, 171 px over the risen (110) top of vine 10 at x 235 (y 4758)
+  hit: lay wood id 198 x 54-243 y 4587, 171 px over the risen (110) top of vine 10 at x 235 (y 4758)
+  risen vine 4 x 470 floor y 2266: lowest wood over (any) 380 px up, over (not the lay's) 799 px up: rise by ruling (3) 110 -> FULL
+  risen vine 7 x 1180 floor y 3709: lowest wood over (any) 612 px up, over (not the lay's) 1715 px up: rise by ruling (3) 110 -> FULL
+  risen vine 9 x 1217 floor y 4587: lowest wood over (any) 240 px up, over (not the lay's) 597 px up: rise by ruling (3) 110 -> FULL
+  risen vine 10 x 235 floor y 4868: lowest wood over (any) 281 px up, over (not the lay's) 4288 px up: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 913 floor y 5215: lowest wood over (any) 277 px up, over (not the lay's) 277 px up: rise by ruling (3) 97 -> CAPPED
+  risen vine 16 x 89 floor y 7581: lowest wood over (any) 333 px up, over (not the lay's) 7001 px up: rise by ruling (3) 110 -> FULL
+  risen vine 17 x 1166 floor y 7862: lowest wood over (any) 430 px up, over (not the lay's) 2994 px up: rise by ruling (3) 110 -> FULL
+normal seed 10: errors 7 (roof-over-a-vine's-top lines 7); lid hits 7; first error: tower: a roof over a vine's top: wood at x 402-761, y 4924, lies 171 px over the top of the vine at x 742 (y 5095), in his climb-off (180 px)
+  hit: section wood id 28 x 402-761 y 4924, 171 px over the risen (110) top of vine 11 at x 742 (y 5095)
+  hit: section wood id 29 x 761-872 y 4994, 101 px over the risen (110) top of vine 11 at x 742 (y 5095)
+  hit: section wood id 46 x 116-476 y 7493, 171 px over the risen (110) top of vine 18 at x 450 (y 7664)
+  hit: section wood id 61 x 774-1093 y 9622, 171 px over the risen (110) top of vine 24 at x 777 (y 9793)
+  hit: section wood id 62 x 669-774 y 9692, 101 px over the risen (110) top of vine 24 at x 777 (y 9793)
+  hit: lay wood id 138 x 1141-1256 y 8703, 177 px over the risen (110) top of vine 21 at x 1208 (y 8880)
+  hit: lay wood id 175 x 1123-1244 y 7774, 115 px over the risen (110) top of vine 19 at x 1236 (y 7889)
+  risen vine 11 x 742 floor y 5205: lowest wood over (any) 211 px up, over (not the lay's) 211 px up: rise by ruling (3) 31 -> FLUSH
+  risen vine 13 x 515 floor y 5777: lowest wood over (any) 347 px up, over (not the lay's) 572 px up: rise by ruling (3) 110 -> FULL
+  risen vine 17 x 90 floor y 7493: lowest wood over (any) 540 px up, over (not the lay's) 540 px up: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 450 floor y 7774: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+  risen vine 19 x 1236 floor y 7999: lowest wood over (any) 225 px up, over (not the lay's) 1327 px up: rise by ruling (3) 110 -> FULL
+  risen vine 21 x 1208 floor y 8990: lowest wood over (any) 287 px up, over (not the lay's) 644 px up: rise by ruling (3) 110 -> FULL
+  risen vine 24 x 777 floor y 9903: lowest wood over (any) 211 px up, over (not the lay's) 211 px up: rise by ruling (3) 31 -> FLUSH
+normal seed 11: errors 2 (roof-over-a-vine's-top lines 2); lid hits 2; first error: tower: a roof over a vine's top: wood at x 1102-1223, y 9590, lies 128 px over the top of the vine at x 1213 (y 9718), in his climb-off (180 px)
+  hit: lay wood id 145 x 1102-1223 y 9590, 128 px over the risen (110) top of vine 22 at x 1213 (y 9718)
+  hit: lay wood id 188 x 94-274 y 5806, 76 px over the risen (110) top of vine 13 at x 206 (y 5882)
+  risen vine 13 x 206 floor y 5992: lowest wood over (any) 186 px up, over (not the lay's) 831 px up: rise by ruling (3) 110 -> FULL
+  risen vine 20 x 1204 floor y 8952: lowest wood over (any) 312 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 22 x 1213 floor y 9828: lowest wood over (any) 238 px up, over (not the lay's) 595 px up: rise by ruling (3) 110 -> FULL
+normal seed 12: errors 4 (roof-over-a-vine's-top lines 4); lid hits 4; first error: tower: a roof over a vine's top: wood at x 740-920, y 9609, lies 179 px over the top of the vine at x 748 (y 9788), in his climb-off (180 px)
+  hit: lay wood id 144 x 740-920 y 9609, 179 px over the risen (110) top of vine 22 at x 748 (y 9788)
+  hit: lay wood id 153 x 788-1068 y 2546, 152 px over the risen (110) top of vine 5 at x 1026 (y 2698)
+  hit: lay wood id 161 x 138-496 y 4623, 171 px over the risen (110) top of vine 10 at x 128 (y 4794)
+  hit: lay wood id 192 x 24-138 y 4623, 171 px over the risen (110) top of vine 10 at x 128 (y 4794)
+  risen vine 5 x 1026 floor y 2808: lowest wood over (any) 262 px up, over (not the lay's) 802 px up: rise by ruling (3) 110 -> FULL
+  risen vine 10 x 128 floor y 4904: lowest wood over (any) 281 px up, over (not the lay's) 4324 px up: rise by ruling (3) 110 -> FULL
+  risen vine 22 x 748 floor y 9898: lowest wood over (any) 289 px up, over (not the lay's) 532 px up: rise by ruling (3) 110 -> FULL
+  risen vine 23 x 71 floor y 10442: lowest wood over (any) 544 px up, over (not the lay's) 795 px up: rise by ruling (3) 110 -> FULL
+normal seed 13: errors 0 (roof-over-a-vine's-top lines 0); lid hits 0
+  risen vine 10 x 127 floor y 4837: lowest wood over (any) 396 px up, over (not the lay's) 4257 px up: rise by ruling (3) 110 -> FULL
+  risen vine 19 x 44 floor y 8399: lowest wood over (any) 347 px up, over (not the lay's) 7819 px up: rise by ruling (3) 110 -> FULL
+  risen vine 21 x 99 floor y 9273: lowest wood over (any) 527 px up, over (not the lay's) 527 px up: rise by ruling (3) 110 -> FULL
+normal seed 14: errors 0 (roof-over-a-vine's-top lines 0); lid hits 0
+  risen vine 12 x 57 floor y 5771: lowest wood over (any) 309 px up, over (not the lay's) 5191 px up: rise by ruling (3) 110 -> FULL
+  risen vine 15 x 1236 floor y 6873: lowest wood over (any) 540 px up, over (not the lay's) 540 px up: rise by ruling (3) 110 -> FULL
+  risen vine 17 x 1175 floor y 7756: lowest wood over (any) 532 px up, over (not the lay's) 532 px up: rise by ruling (3) 110 -> FULL
+  risen vine 22 x 1192 floor y 9666: lowest wood over (any) 501 px up, over (not the lay's) 1629 px up: rise by ruling (3) 110 -> FULL
+normal seed 15: errors 3 (roof-over-a-vine's-top lines 3); lid hits 3; first error: tower: a roof over a vine's top: wood at x 365-734, y 10172, lies 171 px over the top of the vine at x 732 (y 10343), in his climb-off (180 px)
+  hit: section wood id 63 x 365-734 y 10172, 171 px over the risen (110) top of vine 25 at x 732 (y 10343)
+  hit: section wood id 64 x 734-839 y 10242, 101 px over the risen (110) top of vine 25 at x 732 (y 10343)
+  hit: lay wood id 177 x 981-1161 y 6997, 78 px over the risen (110) top of vine 16 at x 1181 (y 7075)
+  risen vine 13 x 415 floor y 5709: lowest wood over (any) 347 px up, over (not the lay's) 572 px up: rise by ruling (3) 110 -> FULL
+  risen vine 16 x 1181 floor y 7185: lowest wood over (any) 188 px up, over (not the lay's) 604 px up: rise by ruling (3) 110 -> FULL
+  risen vine 20 x 284 floor y 8385: lowest wood over (any) 347 px up, over (not the lay's) 572 px up: rise by ruling (3) 110 -> FULL
+  risen vine 25 x 732 floor y 10453: lowest wood over (any) 211 px up, over (not the lay's) 211 px up: rise by ruling (3) 31 -> FLUSH
+normal seed 16: errors 1 (roof-over-a-vine's-top lines 1); lid hits 1; first error: tower: a roof over a vine's top: wood at x 41-223, y 5184, lies 171 px over the top of the vine at x 90 (y 5355), in his climb-off (180 px)
+  hit: lay wood id 186 x 41-223 y 5184, 171 px over the risen (110) top of vine 10 at x 90 (y 5355)
+  risen vine 10 x 90 floor y 5465: lowest wood over (any) 281 px up, over (not the lay's) 4885 px up: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 1236 floor y 5812: lowest wood over (any) 347 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 13 x 1192 floor y 6747: lowest wood over (any) 588 px up, over (not the lay's) 588 px up: rise by ruling (3) 110 -> FULL
+  risen vine 14 x 462 floor y 7442: lowest wood over (any) 408 px up, over (not the lay's) 695 px up: rise by ruling (3) 110 -> FULL
+  risen vine 16 x 56 floor y 8413: lowest wood over (any) 403 px up, over (not the lay's) 2601 px up: rise by ruling (3) 110 -> FULL
+  risen vine 17 x 818 floor y 8760: lowest wood over (any) 347 px up, over (not the lay's) 512 px up: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 70 floor y 9447: lowest wood over (any) 687 px up, over (not the lay's) 687 px up: rise by ruling (3) 110 -> FULL
+normal seed 17: errors 5 (roof-over-a-vine's-top lines 5); lid hits 5; first error: tower: a roof over a vine's top: wood at x 336-516, y 6490, lies 171 px over the top of the vine at x 529 (y 6661), in his climb-off (180 px)
+  hit: lay wood id 106 x 336-516 y 6490, 171 px over the risen (110) top of vine 15 at x 529 (y 6661)
+  hit: lay wood id 125 x 158-338 y 9225, 100 px over the risen (110) top of vine 21 at x 149 (y 9325)
+  hit: lay wood id 133 x 37-158 y 9225, 100 px over the risen (110) top of vine 21 at x 149 (y 9325)
+  hit: lay wood id 153 x 75-428 y 4542, 171 px over the risen (110) top of vine 10 at x 95 (y 4713)
+  hit: lay wood id 201 x 34-222 y 5682, 174 px over the risen (110) top of vine 13 at x 86 (y 5856)
+  risen vine 9 x 1046 floor y 4542: lowest wood over (any) 334 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 10 x 95 floor y 4823: lowest wood over (any) 281 px up, over (not the lay's) 4243 px up: rise by ruling (3) 110 -> FULL
+  risen vine 13 x 86 floor y 5966: lowest wood over (any) 284 px up, over (not the lay's) 796 px up: rise by ruling (3) 110 -> FULL
+  risen vine 15 x 529 floor y 6771: lowest wood over (any) 281 px up, over (not the lay's) 524 px up: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 785 floor y 7991: lowest wood over (any) 347 px up, over (not the lay's) 476 px up: rise by ruling (3) 110 -> FULL
+  risen vine 19 x 60 floor y 8587: lowest wood over (any) 596 px up, over (not the lay's) 2340 px up: rise by ruling (3) 110 -> FULL
+  risen vine 21 x 149 floor y 9435: lowest wood over (any) 210 px up, over (not the lay's) 567 px up: rise by ruling (3) 110 -> FULL
+normal seed 18: errors 4 (roof-over-a-vine's-top lines 4); lid hits 4; first error: tower: a roof over a vine's top: wood at x 291-667, y 7602, lies 171 px over the top of the vine at x 668 (y 7773), in his climb-off (180 px)
+  hit: section wood id 46 x 291-667 y 7602, 171 px over the risen (110) top of vine 18 at x 668 (y 7773)
+  hit: section wood id 47 x 667-767 y 7672, 101 px over the risen (110) top of vine 18 at x 668 (y 7773)
+  hit: lay wood id 183 x 165-524 y 9967, 171 px over the risen (110) top of vine 24 at x 174 (y 10138)
+  hit: lay wood id 206 x 24-165 y 9967, 171 px over the risen (110) top of vine 24 at x 174 (y 10138)
+  risen vine 10 x 111 floor y 4914: lowest wood over (any) 395 px up, over (not the lay's) 4334 px up: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 668 floor y 7883: lowest wood over (any) 211 px up, over (not the lay's) 211 px up: rise by ruling (3) 31 -> FLUSH
+  risen vine 23 x 1177 floor y 9967: lowest wood over (any) 305 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 24 x 174 floor y 10248: lowest wood over (any) 281 px up, over (not the lay's) 4064 px up: rise by ruling (3) 110 -> FULL
+normal seed 19: errors 4 (roof-over-a-vine's-top lines 4); lid hits 4; first error: tower: a roof over a vine's top: wood at x 1071-1251, y 5557, lies 88 px over the top of the vine at x 1205 (y 5645), in his climb-off (180 px)
+  hit: lay wood id 99 x 1071-1251 y 5557, 88 px over the risen (110) top of vine 11 at x 1205 (y 5645)
+  hit: lay wood id 173 x 118-298 y 8214, 84 px over the risen (110) top of vine 16 at x 99 (y 8298)
+  hit: lay wood id 184 x 1076-1256 y 10481, 147 px over the risen (110) top of vine 21 at x 1203 (y 10628)
+  hit: lay wood id 222 x 1067-1249 y 8408, 171 px over the risen (110) top of vine 17 at x 1156 (y 8579)
+  risen vine 9 x 1051 floor y 5123: lowest wood over (any) 422 px up, over (not the lay's) 1693 px up: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 1205 floor y 5755: lowest wood over (any) 198 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 16 x 99 floor y 8408: lowest wood over (any) 194 px up, over (not the lay's) 7828 px up: rise by ruling (3) 110 -> FULL
+  risen vine 17 x 1156 floor y 8689: lowest wood over (any) 281 px up, over (not the lay's) 2587 px up: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 437 floor y 9036: lowest wood over (any) 347 px up, over (not the lay's) 347 px up: rise by ruling (3) 110 -> FULL
+  risen vine 21 x 1203 floor y 10738: lowest wood over (any) 257 px up, over (not the lay's) 673 px up: rise by ruling (3) 110 -> FULL
+normal seed 20: errors 3 (roof-over-a-vine's-top lines 3); lid hits 3; first error: tower: a roof over a vine's top: wood at x 403-774, y 4835, lies 171 px over the top of the vine at x 725 (y 5006), in his climb-off (180 px)
+  hit: section wood id 28 x 403-774 y 4835, 171 px over the risen (110) top of vine 11 at x 725 (y 5006)
+  hit: section wood id 46 x 149-496 y 7372, 171 px over the risen (110) top of vine 18 at x 456 (y 7543)
+  hit: section wood id 63 x 253-600 y 9975, 171 px over the risen (110) top of vine 25 at x 561 (y 10146)
+  risen vine 11 x 725 floor y 5116: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+  risen vine 14 x 1176 floor y 6280: lowest wood over (any) 305 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 456 floor y 7653: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+  risen vine 25 x 561 floor y 10256: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+normal seed 21: errors 3 (roof-over-a-vine's-top lines 3); lid hits 3; first error: tower: a roof over a vine's top: wood at x 399-721, y 5394, lies 171 px over the top of the vine at x 717 (y 5565), in his climb-off (180 px)
+  hit: section wood id 28 x 399-721 y 5394, 171 px over the risen (110) top of vine 11 at x 717 (y 5565)
+  hit: section wood id 29 x 721-837 y 5464, 101 px over the risen (110) top of vine 11 at x 717 (y 5565)
+  hit: lay wood id 144 x 701-822 y 10557, 159 px over the risen (110) top of vine 22 at x 753 (y 10716)
+  risen vine 11 x 717 floor y 5675: lowest wood over (any) 211 px up, over (not the lay's) 211 px up: rise by ruling (3) 31 -> FLUSH
+  risen vine 17 x 266 floor y 8580: lowest wood over (any) 420 px up, over (not the lay's) 707 px up: rise by ruling (3) 110 -> FULL
+  risen vine 20 x 1212 floor y 9919: lowest wood over (any) 424 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 22 x 753 floor y 10826: lowest wood over (any) 269 px up, over (not the lay's) 626 px up: rise by ruling (3) 110 -> FULL
+  risen vine 23 x 96 floor y 11445: lowest wood over (any) 446 px up, over (not the lay's) 964 px up: rise by ruling (3) 110 -> FULL
+normal seed 22: errors 2 (roof-over-a-vine's-top lines 2); lid hits 2; first error: tower: a roof over a vine's top: wood at x 32-212, y 7748, lies 106 px over the top of the vine at x 77 (y 7854), in his climb-off (180 px)
+  hit: lay wood id 203 x 32-212 y 7748, 106 px over the risen (110) top of vine 16 at x 77 (y 7854)
+  hit: lay wood id 213 x 43-225 y 4857, 171 px over the risen (110) top of vine 10 at x 89 (y 5028)
+  risen vine 10 x 89 floor y 5138: lowest wood over (any) 281 px up, over (not the lay's) 4558 px up: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 791 floor y 5485: lowest wood over (any) 347 px up, over (not the lay's) 347 px up: rise by ruling (3) 110 -> FULL
+  risen vine 12 x 102 floor y 6148: lowest wood over (any) 663 px up, over (not the lay's) 663 px up: rise by ruling (3) 110 -> FULL
+  risen vine 16 x 77 floor y 7964: lowest wood over (any) 216 px up, over (not the lay's) 1535 px up: rise by ruling (3) 110 -> FULL
+  risen vine 17 x 833 floor y 8311: lowest wood over (any) 347 px up, over (not the lay's) 533 px up: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 91 floor y 8955: lowest wood over (any) 644 px up, over (not the lay's) 644 px up: rise by ruling (3) 110 -> FULL
+normal seed 23: errors 3 (roof-over-a-vine's-top lines 3); lid hits 3; first error: tower: a roof over a vine's top: wood at x 908-1245, y 5111, lies 115 px over the top of the vine at x 1226 (y 5226), in his climb-off (180 px)
+  hit: lay wood id 93 x 908-1245 y 5111, 115 px over the risen (110) top of vine 12 at x 1226 (y 5226)
+  hit: lay wood id 101 x 302-482 y 6476, 167 px over the risen (110) top of vine 15 at x 501 (y 6643)
+  hit: lay wood id 127 x 29-209 y 9135, 165 px over the risen (110) top of vine 21 at x 128 (y 9300)
+  risen vine 7 x 1039 floor y 3660: lowest wood over (any) 309 px up, over (not the lay's) 596 px up: rise by ruling (3) 110 -> FULL
+  risen vine 12 x 1226 floor y 5336: lowest wood over (any) 225 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 15 x 501 floor y 6753: lowest wood over (any) 277 px up, over (not the lay's) 520 px up: rise by ruling (3) 110 -> FULL
+  risen vine 17 x 47 floor y 7654: lowest wood over (any) 333 px up, over (not the lay's) 1421 px up: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 838 floor y 8001: lowest wood over (any) 347 px up, over (not the lay's) 466 px up: rise by ruling (3) 110 -> FULL
+  risen vine 19 x 89 floor y 8611: lowest wood over (any) 610 px up, over (not the lay's) 610 px up: rise by ruling (3) 110 -> FULL
+  risen vine 21 x 128 floor y 9410: lowest wood over (any) 275 px up, over (not the lay's) 518 px up: rise by ruling (3) 110 -> FULL
+normal seed 24: errors 4 (roof-over-a-vine's-top lines 4); lid hits 4; first error: tower: a roof over a vine's top: wood at x 474-587, y 9886, lies 171 px over the top of the vine at x 513 (y 10057), in his climb-off (180 px)
+  hit: section wood id 65 x 474-587 y 9886, 171 px over the risen (110) top of vine 23 at x 513 (y 10057)
+  hit: lay wood id 161 x 196-584 y 4592, 171 px over the risen (110) top of vine 10 at x 176 (y 4763)
+  hit: lay wood id 192 x 24-196 y 4592, 171 px over the risen (110) top of vine 10 at x 176 (y 4763)
+  hit: lay wood id 197 x 27-207 y 7832, 84 px over the risen (110) top of vine 18 at x 46 (y 7916)
+  risen vine 9 x 1212 floor y 4592: lowest wood over (any) 629 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 10 x 176 floor y 4873: lowest wood over (any) 281 px up, over (not the lay's) 4293 px up: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 46 floor y 8026: lowest wood over (any) 194 px up, over (not the lay's) 7446 px up: rise by ruling (3) 110 -> FULL
+  risen vine 20 x 74 floor y 8900: lowest wood over (any) 523 px up, over (not the lay's) 523 px up: rise by ruling (3) 110 -> FULL
+  risen vine 23 x 513 floor y 10167: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+easy seed 1: errors 8 (roof-over-a-vine's-top lines 8); lid hits 5; first error: tower: a roof over a vine's top: wood at x 66-187, y 8115, lies 132 px over the top of the vine at x 88 (y 8247), in his climb-off (180 px)
+  hit: section wood id 29 x 139-548 y 5393, 171 px over the risen (110) top of vine 11 at x 530 (y 5564)
+  hit: section wood id 30 x 548-629 y 5463, 101 px over the risen (110) top of vine 11 at x 530 (y 5564)
+  hit: lay wood id 115 x 1072-1252 y 9297, 84 px over the risen (110) top of vine 20 at x 1236 (y 9381)
+  hit: lay wood id 172 x 272-452 y 9951, 112 px over the risen (110) top of vine 21 at x 419 (y 10063)
+  hit: lay wood id 184 x 1071-1251 y 3915, 175 px over the risen (110) top of vine 7 at x 1218 (y 4090)
+  risen vine 7 x 1218 floor y 4200: lowest wood over (any) 285 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 530 floor y 5674: lowest wood over (any) 211 px up, over (not the lay's) 211 px up: rise by ruling (3) 31 -> FLUSH
+  risen vine 13 x 44 floor y 6246: lowest wood over (any) 572 px up, over (not the lay's) 1484 px up: rise by ruling (3) 110 -> FULL
+  risen vine 14 x 874 floor y 6946: lowest wood over (any) 413 px up, over (not the lay's) 700 px up: rise by ruling (3) 110 -> FULL
+  risen vine 16 x 910 floor y 7913: lowest wood over (any) 399 px up, over (not the lay's) 686 px up: rise by ruling (3) 110 -> FULL
+  risen vine 20 x 1236 floor y 9491: lowest wood over (any) 194 px up, over (not the lay's) 5010 px up: rise by ruling (3) 110 -> FULL
+  risen vine 21 x 419 floor y 10173: lowest wood over (any) 222 px up, over (not the lay's) 682 px up: rise by ruling (3) 110 -> FULL
+easy seed 2: errors 12 (roof-over-a-vine's-top lines 12); lid hits 10; first error: tower: a roof over a vine's top: wood at x 352-633, y 2027, lies 118 px over the top of the vine at x 367 (y 2145), in his climb-off (180 px)
+  hit: section wood id 29 x 146-553 y 4786, 171 px over the risen (110) top of vine 11 at x 544 (y 4957)
+  hit: section wood id 30 x 553-658 y 4856, 101 px over the risen (110) top of vine 11 at x 544 (y 4957)
+  hit: lay wood id 84 x 378-779 y 2789, 171 px over the risen (110) top of vine 6 at x 422 (y 2960)
+  hit: lay wood id 118 x 528-921 y 7691, 171 px over the risen (110) top of vine 18 at x 925 (y 7862)
+  hit: lay wood id 147 x 723-1085 y 1472, 158 px over the risen (110) top of vine 3 at x 1062 (y 1630)
+  hit: lay wood id 150 x 256-635 y 2027, 118 px over the risen (110) top of vine 4 at x 271 (y 2145)
+  hit: lay wood id 152 x 739-1094 y 2542, 137 px over the risen (110) top of vine 5 at x 1058 (y 2679)
+  hit: lay wood id 173 x 921-1256 y 7691, 171 px over the risen (110) top of vine 18 at x 925 (y 7862)
+  hit: lay wood id 188 x 135-256 y 2027, 118 px over the risen (110) top of vine 4 at x 271 (y 2145)
+  hit: lay wood id 191 x 1173-1256 y 5067, 115 px over the risen (110) top of vine 12 at x 1215 (y 5182)
+  risen vine 3 x 1062 floor y 1740: lowest wood over (any) 268 px up, over (not the lay's) 813 px up: rise by ruling (3) 110 -> FULL
+  risen vine 4 x 271 floor y 2255: lowest wood over (any) 228 px up, over (not the lay's) 789 px up: rise by ruling (3) 110 -> FULL
+  risen vine 5 x 1058 floor y 2789: lowest wood over (any) 247 px up, over (not the lay's) 768 px up: rise by ruling (3) 110 -> FULL
+  risen vine 6 x 422 floor y 3070: lowest wood over (any) 281 px up, over (not the lay's) 534 px up: rise by ruling (3) 110 -> FULL
+  risen vine 7 x 1227 floor y 3661: lowest wood over (any) 304 px up, over (not the lay's) 872 px up: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 544 floor y 5067: lowest wood over (any) 211 px up, over (not the lay's) 211 px up: rise by ruling (3) 31 -> FLUSH
+  risen vine 12 x 1215 floor y 5292: lowest wood over (any) 225 px up, over (not the lay's) 1350 px up: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 925 floor y 7972: lowest wood over (any) 281 px up, over (not the lay's) 534 px up: rise by ruling (3) 110 -> FULL
+  risen vine 19 x 44 floor y 8319: lowest wood over (any) 347 px up, over (not the lay's) 4096 px up: rise by ruling (3) 110 -> FULL
+easy seed 3: errors 10 (roof-over-a-vine's-top lines 10); lid hits 6; first error: tower: a roof over a vine's top: wood at x 143-323, y 7344, lies 153 px over the top of the vine at x 176 (y 7497), in his climb-off (180 px)
+  hit: section wood id 29 x 111-520 y 4709, 171 px over the risen (110) top of vine 11 at x 432 (y 4880)
+  hit: lay wood id 99 x 681-1075 y 5811, 171 px over the risen (110) top of vine 14 at x 1023 (y 5982)
+  hit: lay wood id 132 x 734-914 y 4168, 150 px over the risen (110) top of vine 9 at x 792 (y 4318)
+  hit: lay wood id 161 x 808-1194 y 7541, 171 px over the risen (110) top of vine 18 at x 1180 (y 7712)
+  hit: lay wood id 173 x 1141-1256 y 4990, 115 px over the risen (110) top of vine 12 at x 1204 (y 5105)
+  hit: lay wood id 176 x 960-1140 y 1517, 83 px over the risen (110) top of vine 3 at x 1106 (y 1600)
+  risen vine 3 x 1106 floor y 1710: lowest wood over (any) 193 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 7 x 1215 floor y 3644: lowest wood over (any) 294 px up, over (not the lay's) 1934 px up: rise by ruling (3) 110 -> FULL
+  risen vine 9 x 792 floor y 4428: lowest wood over (any) 260 px up, over (not the lay's) 503 px up: rise by ruling (3) 110 -> FULL
+  risen vine 10 x 85 floor y 4709: lowest wood over (any) 503 px up, over (not the lay's) 503 px up: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 432 floor y 4990: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+  risen vine 12 x 1204 floor y 5215: lowest wood over (any) 225 px up, over (not the lay's) 1290 px up: rise by ruling (3) 110 -> FULL
+  risen vine 14 x 1023 floor y 6092: lowest wood over (any) 281 px up, over (not the lay's) 530 px up: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 1180 floor y 7822: lowest wood over (any) 281 px up, over (not the lay's) 2260 px up: rise by ruling (3) 110 -> FULL
+easy seed 4: errors 15 (roof-over-a-vine's-top lines 15); lid hits 11; first error: tower: a roof over a vine's top: wood at x 703-793, y 10087, lies 171 px over the top of the vine at x 743 (y 10258), in his climb-off (180 px)
+  hit: section wood id 49 x 438-860 y 7660, 171 px over the risen (110) top of vine 19 at x 516 (y 7831)
+  hit: section wood id 69 x 398-752 y 10528, 171 px over the risen (110) top of vine 27 at x 744 (y 10699)
+  hit: section wood id 70 x 752-823 y 10598, 101 px over the risen (110) top of vine 27 at x 744 (y 10699)
+  hit: lay wood id 98 x 163-559 y 4467, 171 px over the risen (110) top of vine 10 at x 213 (y 4638)
+  hit: lay wood id 100 x 664-991 y 5029, 115 px over the risen (110) top of vine 12 at x 995 (y 5144)
+  hit: lay wood id 108 x 685-1105 y 6493, 171 px over the risen (110) top of vine 16 at x 1059 (y 6664)
+  hit: lay wood id 126 x 167-568 y 9341, 171 px over the risen (110) top of vine 24 at x 217 (y 9512)
+  hit: lay wood id 146 x 721-1090 y 1453, 144 px over the risen (110) top of vine 3 at x 1057 (y 1597)
+  hit: lay wood id 149 x 251-618 y 1994, 131 px over the risen (110) top of vine 4 at x 289 (y 2125)
+  hit: lay wood id 151 x 729-1081 y 2522, 107 px over the risen (110) top of vine 5 at x 1047 (y 2629)
+  hit: lay wood id 159 x 991-1180 y 5029, 115 px over the risen (110) top of vine 12 at x 995 (y 5144)
+  risen vine 3 x 1057 floor y 1707: lowest wood over (any) 254 px up, over (not the lay's) 780 px up: rise by ruling (3) 110 -> FULL
+  risen vine 4 x 289 floor y 2235: lowest wood over (any) 241 px up, over (not the lay's) 788 px up: rise by ruling (3) 110 -> FULL
+  risen vine 5 x 1047 floor y 2739: lowest wood over (any) 217 px up, over (not the lay's) 751 px up: rise by ruling (3) 110 -> FULL
+  risen vine 7 x 1188 floor y 3658: lowest wood over (any) 351 px up, over (not the lay's) 919 px up: rise by ruling (3) 110 -> FULL
+  risen vine 10 x 213 floor y 4748: lowest wood over (any) 281 px up, over (not the lay's) 528 px up: rise by ruling (3) 110 -> FULL
+  risen vine 12 x 995 floor y 5254: lowest wood over (any) 225 px up, over (not the lay's) 1315 px up: rise by ruling (3) 110 -> FULL
+  risen vine 13 x 44 floor y 5601: lowest wood over (any) 347 px up, over (not the lay's) 1381 px up: rise by ruling (3) 110 -> FULL
+  risen vine 16 x 1059 floor y 6774: lowest wood over (any) 281 px up, over (not the lay's) 545 px up: rise by ruling (3) 110 -> FULL
+  risen vine 19 x 516 floor y 7941: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+  risen vine 24 x 217 floor y 9622: lowest wood over (any) 281 px up, over (not the lay's) 547 px up: rise by ruling (3) 110 -> FULL
+  risen vine 27 x 744 floor y 10809: lowest wood over (any) 211 px up, over (not the lay's) 211 px up: rise by ruling (3) 31 -> FLUSH
+easy seed 5: errors 8 (roof-over-a-vine's-top lines 8); lid hits 6; first error: tower: a roof over a vine's top: wood at x 24-175, y 4549, lies 171 px over the top of the vine at x 94 (y 4720), in his climb-off (180 px)
+  hit: section wood id 29 x 149-556 y 4760, 171 px over the risen (110) top of vine 11 at x 468 (y 4931)
+  hit: lay wood id 113 x 361-754 y 7990, 171 px over the risen (110) top of vine 19 at x 382 (y 8161)
+  hit: lay wood id 118 x 720-1133 y 9217, 171 px over the risen (110) top of vine 22 at x 1092 (y 9388)
+  hit: lay wood id 144 x 229-577 y 2002, 116 px over the risen (110) top of vine 4 at x 240 (y 2118)
+  hit: lay wood id 178 x 108-229 y 2002, 116 px over the risen (110) top of vine 4 at x 240 (y 2118)
+  hit: lay wood id 203 x 1026-1206 y 10451, 76 px over the risen (110) top of vine 24 at x 1173 (y 10527)
+  risen vine 4 x 240 floor y 2228: lowest wood over (any) 226 px up, over (not the lay's) 758 px up: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 468 floor y 5041: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+  risen vine 13 x 44 floor y 5613: lowest wood over (any) 572 px up, over (not the lay's) 1388 px up: rise by ruling (3) 110 -> FULL
+  risen vine 15 x 60 floor y 6500: lowest wood over (any) 540 px up, over (not the lay's) 540 px up: rise by ruling (3) 110 -> FULL
+  risen vine 19 x 382 floor y 8271: lowest wood over (any) 281 px up, over (not the lay's) 515 px up: rise by ruling (3) 110 -> FULL
+  risen vine 20 x 1236 floor y 8618: lowest wood over (any) 347 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 22 x 1092 floor y 9498: lowest wood over (any) 281 px up, over (not the lay's) 533 px up: rise by ruling (3) 110 -> FULL
+  risen vine 24 x 1173 floor y 10637: lowest wood over (any) 186 px up, over (not the lay's) 1672 px up: rise by ruling (3) 110 -> FULL
+easy seed 6: errors 3 (roof-over-a-vine's-top lines 3); lid hits 1; first error: tower: a roof over a vine's top: wood at x 90-270, y 5854, lies 88 px over the top of the vine at x 208 (y 5942), in his climb-off (180 px)
+  hit: section wood id 29 x 182-565 y 4812, 171 px over the risen (110) top of vine 11 at x 538 (y 4983)
+  risen vine 7 x 1207 floor y 3712: lowest wood over (any) 314 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 538 floor y 5093: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+  risen vine 13 x 44 floor y 5665: lowest wood over (any) 347 px up, over (not the lay's) 1391 px up: rise by ruling (3) 110 -> FULL
+  risen vine 20 x 1236 floor y 8679: lowest wood over (any) 347 px up, over (not the lay's) 4686 px up: rise by ruling (3) 110 -> FULL
+easy seed 7: errors 4 (roof-over-a-vine's-top lines 4); lid hits 2; first error: tower: a roof over a vine's top: wood at x 24-204, y 9377, lies 157 px over the top of the vine at x 81 (y 9534), in his climb-off (180 px)
+  hit: section wood id 46 x 238-643 y 7431, 171 px over the risen (110) top of vine 18 at x 607 (y 7602)
+  hit: section wood id 60 x 677-1053 y 9522, 171 px over the risen (110) top of vine 24 at x 723 (y 9693)
+  risen vine 9 x 1071 floor y 4534: lowest wood over (any) 300 px up, over (not the lay's) 3607 px up: rise by ruling (3) 110 -> FULL
+  risen vine 13 x 65 floor y 5668: lowest wood over (any) 347 px up, over (not the lay's) 5088 px up: rise by ruling (3) 110 -> FULL
+  risen vine 14 x 835 floor y 6273: lowest wood over (any) 605 px up, over (not the lay's) 605 px up: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 607 floor y 7712: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+  risen vine 24 x 723 floor y 9803: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+easy seed 8: errors 14 (roof-over-a-vine's-top lines 14); lid hits 11; first error: tower: a roof over a vine's top: wood at x 542-643, y 10462, lies 171 px over the top of the vine at x 602 (y 10633), in his climb-off (180 px)
+  hit: section wood id 29 x 210-565 y 4778, 171 px over the risen (110) top of vine 11 at x 530 (y 4949)
+  hit: section wood id 65 x 597-1103 y 10186, 171 px over the risen (110) top of vine 25 at x 604 (y 10357)
+  hit: section wood id 66 x 517-597 y 10256, 101 px over the risen (110) top of vine 25 at x 604 (y 10357)
+  hit: lay wood id 94 x 137-531 y 4497, 171 px over the risen (110) top of vine 10 at x 184 (y 4668)
+  hit: lay wood id 109 x 740-1128 y 6587, 171 px over the risen (110) top of vine 16 at x 1073 (y 6758)
+  hit: lay wood id 116 x 576-978 y 7492, 171 px over the risen (110) top of vine 18 at x 927 (y 7663)
+  hit: lay wood id 123 x 361-541 y 8714, 173 px over the risen (110) top of vine 21 at x 487 (y 8887)
+  hit: lay wood id 131 x 656-1064 y 9905, 171 px over the risen (110) top of vine 24 at x 1003 (y 10076)
+  hit: lay wood id 146 x 745-1066 y 1498, 144 px over the risen (110) top of vine 3 at x 1077 (y 1642)
+  hit: lay wood id 182 x 1066-1187 y 1498, 144 px over the risen (110) top of vine 3 at x 1077 (y 1642)
+  hit: lay wood id 196 x 1053-1233 y 5784, 84 px over the risen (110) top of vine 14 at x 1205 (y 5868)
+  risen vine 3 x 1077 floor y 1752: lowest wood over (any) 254 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 7 x 1208 floor y 3702: lowest wood over (any) 335 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 10 x 184 floor y 4778: lowest wood over (any) 281 px up, over (not the lay's) 514 px up: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 530 floor y 5059: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+  risen vine 14 x 1205 floor y 5978: lowest wood over (any) 194 px up, over (not the lay's) 1995 px up: rise by ruling (3) 110 -> FULL
+  risen vine 16 x 1073 floor y 6868: lowest wood over (any) 281 px up, over (not the lay's) 539 px up: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 927 floor y 7773: lowest wood over (any) 281 px up, over (not the lay's) 554 px up: rise by ruling (3) 110 -> FULL
+  risen vine 19 x 138 floor y 8124: lowest wood over (any) 351 px up, over (not the lay's) 3860 px up: rise by ruling (3) 110 -> FULL
+  risen vine 21 x 487 floor y 8997: lowest wood over (any) 283 px up, over (not the lay's) 526 px up: rise by ruling (3) 110 -> FULL
+  risen vine 22 x 1178 floor y 9278: lowest wood over (any) 526 px up, over (not the lay's) 526 px up: rise by ruling (3) 110 -> FULL
+  risen vine 24 x 1003 floor y 10186: lowest wood over (any) 281 px up, over (not the lay's) 557 px up: rise by ruling (3) 110 -> FULL
+  risen vine 25 x 604 floor y 10467: lowest wood over (any) 211 px up, over (not the lay's) 211 px up: rise by ruling (3) 31 -> FLUSH
+easy seed 9: errors 9 (roof-over-a-vine's-top lines 9); lid hits 5; first error: tower: a roof over a vine's top: wood at x 930-1013, y 4938, lies 167 px over the top of the vine at x 913 (y 5105), in his climb-off (180 px)
+  hit: section wood id 29 x 316-692 y 4798, 171 px over the risen (110) top of vine 11 at x 637 (y 4969)
+  hit: lay wood id 116 x 379-800 y 8017, 171 px over the risen (110) top of vine 19 at x 422 (y 8188)
+  hit: lay wood id 128 x 517-926 y 10135, 171 px over the risen (110) top of vine 24 at x 866 (y 10306)
+  hit: lay wood id 154 x 785-1136 y 2553, 153 px over the risen (110) top of vine 5 at x 1111 (y 2706)
+  hit: lay wood id 190 x 24-204 y 5388, 153 px over the risen (110) top of vine 13 at x 44 (y 5541)
+  risen vine 5 x 1111 floor y 2816: lowest wood over (any) 263 px up, over (not the lay's) 822 px up: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 637 floor y 5079: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+  risen vine 13 x 44 floor y 5651: lowest wood over (any) 263 px up, over (not the lay's) 2273 px up: rise by ruling (3) 110 -> FULL
+  risen vine 15 x 74 floor y 6536: lowest wood over (any) 538 px up, over (not the lay's) 538 px up: rise by ruling (3) 110 -> FULL
+  risen vine 16 x 902 floor y 7116: lowest wood over (any) 293 px up, over (not the lay's) 1465 px up: rise by ruling (3) 110 -> FULL
+  risen vine 19 x 422 floor y 8298: lowest wood over (any) 281 px up, over (not the lay's) 550 px up: rise by ruling (3) 110 -> FULL
+  risen vine 20 x 1236 floor y 8645: lowest wood over (any) 347 px up, over (not the lay's) 5829 px up: rise by ruling (3) 110 -> FULL
+  risen vine 24 x 866 floor y 10416: lowest wood over (any) 281 px up, over (not the lay's) 522 px up: rise by ruling (3) 110 -> FULL
+  risen vine 25 x 95 floor y 11037: lowest wood over (any) 334 px up, over (not the lay's) 4150 px up: rise by ruling (3) 110 -> FULL
+easy seed 10: errors 15 (roof-over-a-vine's-top lines 15); lid hits 8; first error: tower: a roof over a vine's top: wood at x 402-761, y 4924, lies 171 px over the top of the vine at x 742 (y 5095), in his climb-off (180 px)
+  hit: section wood id 45 x 558-966 y 7282, 171 px over the risen (110) top of vine 17 at x 632 (y 7453)
+  hit: section wood id 59 x 375-742 y 9411, 171 px over the risen (110) top of vine 23 at x 691 (y 9582)
+  hit: lay wood id 132 x 1123-1235 y 5271, 115 px over the risen (110) top of vine 12 at x 1209 (y 5386)
+  hit: lay wood id 141 x 640-1013 y 1497, 154 px over the risen (110) top of vine 3 at x 1005 (y 1651)
+  hit: lay wood id 143 x 182-561 y 2048, 144 px over the risen (110) top of vine 4 at x 189 (y 2192)
+  hit: lay wood id 177 x 1013-1134 y 1497, 154 px over the risen (110) top of vine 3 at x 1005 (y 1651)
+  hit: lay wood id 178 x 61-182 y 2048, 144 px over the risen (110) top of vine 4 at x 189 (y 2192)
+  hit: lay wood id 185 x 24-167 y 4643, 171 px over the risen (110) top of vine 10 at x 128 (y 4814)
+  risen vine 3 x 1005 floor y 1761: lowest wood over (any) 264 px up, over (not the lay's) 834 px up: rise by ruling (3) 110 -> FULL
+  risen vine 4 x 189 floor y 2302: lowest wood over (any) 254 px up, over (not the lay's) 811 px up: rise by ruling (3) 110 -> FULL
+  risen vine 9 x 1201 floor y 4643: lowest wood over (any) 321 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 10 x 128 floor y 4924: lowest wood over (any) 281 px up, over (not the lay's) 2341 px up: rise by ruling (3) 110 -> FULL
+  risen vine 12 x 1209 floor y 5496: lowest wood over (any) 225 px up, over (not the lay's) 572 px up: rise by ruling (3) 110 -> FULL
+  risen vine 17 x 632 floor y 7563: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+  risen vine 23 x 691 floor y 9692: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+easy seed 11: errors 5 (roof-over-a-vine's-top lines 5); lid hits 3; first error: tower: a roof over a vine's top: wood at x 1102-1223, y 9590, lies 128 px over the top of the vine at x 1213 (y 9718), in his climb-off (180 px)
+  hit: section wood id 29 x 160-549 y 4744, 171 px over the risen (110) top of vine 11 at x 489 (y 4915)
+  hit: lay wood id 111 x 315-703 y 7936, 171 px over the risen (110) top of vine 19 at x 301 (y 8107)
+  hit: lay wood id 141 x 709-1064 y 1474, 167 px over the risen (110) top of vine 3 at x 1042 (y 1641)
+  risen vine 3 x 1042 floor y 1751: lowest wood over (any) 277 px up, over (not the lay's) 824 px up: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 489 floor y 5025: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+  risen vine 13 x 44 floor y 5597: lowest wood over (any) 572 px up, over (not the lay's) 1361 px up: rise by ruling (3) 110 -> FULL
+  risen vine 19 x 301 floor y 8217: lowest wood over (any) 281 px up, over (not the lay's) 514 px up: rise by ruling (3) 110 -> FULL
+  risen vine 20 x 1236 floor y 8564: lowest wood over (any) 347 px up, over (not the lay's) 4609 px up: rise by ruling (3) 110 -> FULL
+  risen vine 24 x 1190 floor y 10590: lowest wood over (any) 378 px up, over (not the lay's) 795 px up: rise by ruling (3) 110 -> FULL
+easy seed 12: errors 9 (roof-over-a-vine's-top lines 9); lid hits 5; first error: tower: a roof over a vine's top: wood at x 740-920, y 9609, lies 179 px over the top of the vine at x 748 (y 9788), in his climb-off (180 px)
+  hit: section wood id 29 x 236-594 y 4904, 171 px over the risen (110) top of vine 11 at x 574 (y 5075)
+  hit: section wood id 30 x 594-660 y 4974, 101 px over the risen (110) top of vine 11 at x 574 (y 5075)
+  hit: lay wood id 144 x 239-589 y 2012, 137 px over the risen (110) top of vine 4 at x 267 (y 2149)
+  hit: lay wood id 146 x 700-1068 y 2546, 152 px over the risen (110) top of vine 5 at x 1026 (y 2698)
+  hit: lay wood id 152 x 64-422 y 3723, 171 px over the risen (110) top of vine 8 at x 44 (y 3894)
+  risen vine 4 x 267 floor y 2259: lowest wood over (any) 247 px up, over (not the lay's) 794 px up: rise by ruling (3) 110 -> FULL
+  risen vine 5 x 1026 floor y 2808: lowest wood over (any) 262 px up, over (not the lay's) 802 px up: rise by ruling (3) 110 -> FULL
+  risen vine 8 x 44 floor y 4004: lowest wood over (any) 281 px up, over (not the lay's) 3424 px up: rise by ruling (3) 110 -> FULL
+  risen vine 9 x 833 floor y 4623: lowest wood over (any) 332 px up, over (not the lay's) 549 px up: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 574 floor y 5185: lowest wood over (any) 211 px up, over (not the lay's) 211 px up: rise by ruling (3) 31 -> FLUSH
+  risen vine 13 x 44 floor y 5757: lowest wood over (any) 347 px up, over (not the lay's) 1402 px up: rise by ruling (3) 110 -> FULL
+  risen vine 20 x 1236 floor y 8769: lowest wood over (any) 347 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+easy seed 13: errors 6 (roof-over-a-vine's-top lines 6); lid hits 6; first error: tower: a roof over a vine's top: wood at x 163-536, y 4767, lies 171 px over the top of the vine at x 479 (y 4938), in his climb-off (180 px)
+  hit: section wood id 29 x 163-536 y 4767, 171 px over the risen (110) top of vine 11 at x 479 (y 4938)
+  hit: lay wood id 112 x 272-700 y 7982, 171 px over the risen (110) top of vine 19 at x 264 (y 8153)
+  hit: lay wood id 137 x 684-1042 y 1447, 157 px over the risen (110) top of vine 3 at x 1035 (y 1604)
+  hit: lay wood id 139 x 223-612 y 2001, 168 px over the risen (110) top of vine 4 at x 254 (y 2169)
+  hit: lay wood id 141 x 689-1076 y 2566, 107 px over the risen (110) top of vine 5 at x 1042 (y 2673)
+  hit: lay wood id 172 x 1042-1163 y 1447, 157 px over the risen (110) top of vine 3 at x 1035 (y 1604)
+  risen vine 3 x 1035 floor y 1714: lowest wood over (any) 267 px up, over (not the lay's) 787 px up: rise by ruling (3) 110 -> FULL
+  risen vine 4 x 254 floor y 2279: lowest wood over (any) 278 px up, over (not the lay's) 838 px up: rise by ruling (3) 110 -> FULL
+  risen vine 5 x 1042 floor y 2783: lowest wood over (any) 217 px up, over (not the lay's) 788 px up: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 479 floor y 5048: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+  risen vine 13 x 44 floor y 5620: lowest wood over (any) 572 px up, over (not the lay's) 1364 px up: rise by ruling (3) 110 -> FULL
+  risen vine 15 x 92 floor y 6501: lowest wood over (any) 534 px up, over (not the lay's) 534 px up: rise by ruling (3) 110 -> FULL
+  risen vine 19 x 264 floor y 8263: lowest wood over (any) 281 px up, over (not the lay's) 521 px up: rise by ruling (3) 110 -> FULL
+  risen vine 20 x 1236 floor y 8610: lowest wood over (any) 347 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+easy seed 14: errors 5 (roof-over-a-vine's-top lines 5); lid hits 5; first error: tower: a roof over a vine's top: wood at x 513-978, y 7822, lies 171 px over the top of the vine at x 551 (y 7993), in his climb-off (180 px)
+  hit: section wood id 50 x 513-978 y 7822, 171 px over the risen (110) top of vine 18 at x 551 (y 7993)
+  hit: lay wood id 111 x 536-927 y 7541, 171 px over the risen (110) top of vine 17 at x 878 (y 7712)
+  hit: lay wood id 120 x 319-696 y 8950, 171 px over the risen (110) top of vine 21 at x 366 (y 9121)
+  hit: lay wood id 140 x 256-627 y 1973, 166 px over the risen (110) top of vine 4 at x 280 (y 2139)
+  hit: lay wood id 179 x 24-180 y 4543, 171 px over the risen (110) top of vine 10 at x 73 (y 4714)
+  risen vine 4 x 280 floor y 2249: lowest wood over (any) 276 px up, over (not the lay's) 795 px up: rise by ruling (3) 110 -> FULL
+  risen vine 7 x 1176 floor y 3647: lowest wood over (any) 305 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 10 x 73 floor y 4824: lowest wood over (any) 281 px up, over (not the lay's) 4244 px up: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 1236 floor y 5171: lowest wood over (any) 347 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 17 x 878 floor y 7822: lowest wood over (any) 281 px up, over (not the lay's) 532 px up: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 551 floor y 8103: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+  risen vine 20 x 948 floor y 8950: lowest wood over (any) 335 px up, over (not the lay's) 1128 px up: rise by ruling (3) 110 -> FULL
+  risen vine 21 x 366 floor y 9231: lowest wood over (any) 281 px up, over (not the lay's) 556 px up: rise by ruling (3) 110 -> FULL
+  risen vine 22 x 1188 floor y 9802: lowest wood over (any) 571 px up, over (not the lay's) 4284 px up: rise by ruling (3) 110 -> FULL
+easy seed 15: errors 10 (roof-over-a-vine's-top lines 10); lid hits 7; first error: tower: a roof over a vine's top: wood at x 365-734, y 10172, lies 171 px over the top of the vine at x 732 (y 10343), in his climb-off (180 px)
+  hit: section wood id 28 x 402-820 y 4856, 171 px over the risen (110) top of vine 11 at x 787 (y 5027)
+  hit: section wood id 46 x 291-694 y 7396, 171 px over the risen (110) top of vine 18 at x 628 (y 7567)
+  hit: section wood id 66 x 596-1013 y 10313, 171 px over the risen (110) top of vine 26 at x 646 (y 10484)
+  hit: lay wood id 97 x 861-1256 y 5137, 115 px over the risen (110) top of vine 12 at x 1183 (y 5252)
+  hit: lay wood id 123 x 277-457 y 8839, 174 px over the risen (110) top of vine 22 at x 474 (y 9013)
+  hit: lay wood id 147 x 164-516 y 1975, 169 px over the risen (110) top of vine 4 at x 162 (y 2144)
+  hit: lay wood id 182 x 43-164 y 1975, 169 px over the risen (110) top of vine 4 at x 162 (y 2144)
+  risen vine 4 x 162 floor y 2254: lowest wood over (any) 279 px up, over (not the lay's) 803 px up: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 787 floor y 5137: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+  risen vine 12 x 1183 floor y 5362: lowest wood over (any) 225 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 628 floor y 7677: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+  risen vine 20 x 44 floor y 8249: lowest wood over (any) 347 px up, over (not the lay's) 2259 px up: rise by ruling (3) 110 -> FULL
+  risen vine 22 x 474 floor y 9123: lowest wood over (any) 284 px up, over (not the lay's) 527 px up: rise by ruling (3) 110 -> FULL
+  risen vine 23 x 1177 floor y 9404: lowest wood over (any) 527 px up, over (not the lay's) 527 px up: rise by ruling (3) 110 -> FULL
+  risen vine 26 x 646 floor y 10594: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+easy seed 16: errors 3 (roof-over-a-vine's-top lines 3); lid hits 2; first error: tower: a roof over a vine's top: wood at x 41-223, y 5184, lies 171 px over the top of the vine at x 90 (y 5355), in his climb-off (180 px)
+  hit: section wood id 29 x 115-539 y 5395, 171 px over the risen (110) top of vine 11 at x 450 (y 5566)
+  hit: lay wood id 117 x 163-564 y 9817, 171 px over the risen (110) top of vine 21 at x 225 (y 9988)
+  risen vine 7 x 1173 floor y 4188: lowest wood over (any) 437 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 10 x 89 floor y 5395: lowest wood over (any) 645 px up, over (not the lay's) 645 px up: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 450 floor y 5676: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+  risen vine 17 x 95 floor y 8502: lowest wood over (any) 403 px up, over (not the lay's) 2826 px up: rise by ruling (3) 110 -> FULL
+  risen vine 19 x 44 floor y 9130: lowest wood over (any) 347 px up, over (not the lay's) 4380 px up: rise by ruling (3) 110 -> FULL
+  risen vine 20 x 862 floor y 9817: lowest wood over (any) 400 px up, over (not the lay's) 687 px up: rise by ruling (3) 110 -> FULL
+  risen vine 21 x 225 floor y 10098: lowest wood over (any) 281 px up, over (not the lay's) 621 px up: rise by ruling (3) 110 -> FULL
+easy seed 17: errors 10 (roof-over-a-vine's-top lines 10); lid hits 5; first error: tower: a roof over a vine's top: wood at x 336-516, y 6490, lies 171 px over the top of the vine at x 529 (y 6661), in his climb-off (180 px)
+  hit: lay wood id 77 x 236-640 y 2749, 171 px over the risen (110) top of vine 6 at x 256 (y 2920)
+  hit: lay wood id 94 x 72-252 y 5457, 174 px over the risen (110) top of vine 12 at x 101 (y 5631)
+  hit: lay wood id 101 x 325-505 y 6265, 171 px over the risen (110) top of vine 14 at x 433 (y 6436)
+  hit: lay wood id 109 x 556-973 y 7419, 171 px over the risen (110) top of vine 17 at x 935 (y 7590)
+  hit: lay wood id 133 x 665-1002 y 1437, 150 px over the risen (110) top of vine 3 at x 940 (y 1587)
+  risen vine 3 x 940 floor y 1697: lowest wood over (any) 260 px up, over (not the lay's) 770 px up: rise by ruling (3) 110 -> FULL
+  risen vine 6 x 256 floor y 3030: lowest wood over (any) 281 px up, over (not the lay's) 512 px up: rise by ruling (3) 110 -> FULL
+  risen vine 9 x 1213 floor y 4542: lowest wood over (any) 334 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 12 x 101 floor y 5741: lowest wood over (any) 284 px up, over (not the lay's) 3223 px up: rise by ruling (3) 110 -> FULL
+  risen vine 14 x 433 floor y 6546: lowest wood over (any) 281 px up, over (not the lay's) 524 px up: rise by ruling (3) 110 -> FULL
+  risen vine 17 x 935 floor y 7700: lowest wood over (any) 281 px up, over (not the lay's) 522 px up: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 44 floor y 8047: lowest wood over (any) 347 px up, over (not the lay's) 7467 px up: rise by ruling (3) 110 -> FULL
+easy seed 18: errors 13 (roof-over-a-vine's-top lines 13); lid hits 9; first error: tower: a roof over a vine's top: wood at x 291-667, y 7602, lies 171 px over the top of the vine at x 668 (y 7773), in his climb-off (180 px)
+  hit: section wood id 29 x 84-566 y 4844, 171 px over the risen (110) top of vine 11 at x 500 (y 5015)
+  hit: section wood id 48 x 343-767 y 7396, 171 px over the risen (110) top of vine 18 at x 720 (y 7567)
+  hit: lay wood id 84 x 283-678 y 2875, 171 px over the risen (110) top of vine 6 at x 327 (y 3046)
+  hit: lay wood id 94 x 136-528 y 4563, 171 px over the risen (110) top of vine 10 at x 184 (y 4734)
+  hit: lay wood id 105 x 172-575 y 6241, 171 px over the risen (110) top of vine 15 at x 216 (y 6412)
+  hit: lay wood id 142 x 177-513 y 2041, 154 px over the risen (110) top of vine 4 at x 196 (y 2195)
+  hit: lay wood id 145 x 631-970 y 2592, 173 px over the risen (110) top of vine 5 at x 948 (y 2765)
+  hit: lay wood id 175 x 56-177 y 2041, 154 px over the risen (110) top of vine 4 at x 196 (y 2195)
+  hit: lay wood id 177 x 1174-1256 y 5125, 115 px over the risen (110) top of vine 12 at x 1227 (y 5240)
+  risen vine 4 x 196 floor y 2305: lowest wood over (any) 264 px up, over (not the lay's) 819 px up: rise by ruling (3) 110 -> FULL
+  risen vine 5 x 948 floor y 2875: lowest wood over (any) 283 px up, over (not the lay's) 840 px up: rise by ruling (3) 110 -> FULL
+  risen vine 6 x 327 floor y 3156: lowest wood over (any) 281 px up, over (not the lay's) 570 px up: rise by ruling (3) 110 -> FULL
+  risen vine 10 x 184 floor y 4844: lowest wood over (any) 281 px up, over (not the lay's) 515 px up: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 500 floor y 5125: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+  risen vine 12 x 1227 floor y 5350: lowest wood over (any) 225 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 15 x 216 floor y 6522: lowest wood over (any) 281 px up, over (not the lay's) 544 px up: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 720 floor y 7677: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+  risen vine 21 x 1207 floor y 8888: lowest wood over (any) 352 px up, over (not the lay's) 3191 px up: rise by ruling (3) 110 -> FULL
+easy seed 19: errors 6 (roof-over-a-vine's-top lines 6); lid hits 2; first error: tower: a roof over a vine's top: wood at x 1071-1251, y 5557, lies 88 px over the top of the vine at x 1205 (y 5645), in his climb-off (180 px)
+  hit: lay wood id 84 x 295-693 y 3149, 171 px over the risen (110) top of vine 6 at x 343 (y 3320)
+  hit: lay wood id 187 x 233-413 y 9998, 178 px over the risen (110) top of vine 21 at x 408 (y 10176)
+  risen vine 6 x 343 floor y 3430: lowest wood over (any) 281 px up, over (not the lay's) 625 px up: rise by ruling (3) 110 -> FULL
+  risen vine 9 x 1216 floor y 5123: lowest wood over (any) 422 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 10 x 108 floor y 5404: lowest wood over (any) 443 px up, over (not the lay's) 4824 px up: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 1236 floor y 5751: lowest wood over (any) 347 px up, over (not the lay's) 347 px up: rise by ruling (3) 110 -> FULL
+  risen vine 14 x 379 floor y 7399: lowest wood over (any) 420 px up, over (not the lay's) 1648 px up: rise by ruling (3) 110 -> FULL
+  risen vine 20 x 1236 floor y 9538: lowest wood over (any) 347 px up, over (not the lay's) 3440 px up: rise by ruling (3) 110 -> FULL
+  risen vine 21 x 408 floor y 10286: lowest wood over (any) 288 px up, over (not the lay's) 748 px up: rise by ruling (3) 110 -> FULL
+easy seed 20: errors 8 (roof-over-a-vine's-top lines 8); lid hits 5; first error: tower: a roof over a vine's top: wood at x 403-774, y 4835, lies 171 px over the top of the vine at x 725 (y 5006), in his climb-off (180 px)
+  hit: section wood id 29 x 150-569 y 4835, 171 px over the risen (110) top of vine 11 at x 472 (y 5006)
+  hit: section wood id 63 x 587-982 y 9764, 171 px over the risen (110) top of vine 24 at x 674 (y 9935)
+  hit: lay wood id 140 x 1095-1207 y 7789, 115 px over the risen (110) top of vine 19 at x 1220 (y 7904)
+  hit: lay wood id 145 x 657-1031 y 1459, 151 px over the risen (110) top of vine 3 at x 994 (y 1610)
+  hit: lay wood id 167 x 1064-1244 y 6981, 70 px over the risen (110) top of vine 16 at x 1184 (y 7051)
+  risen vine 3 x 994 floor y 1720: lowest wood over (any) 261 px up, over (not the lay's) 793 px up: rise by ruling (3) 110 -> FULL
+  risen vine 8 x 44 floor y 3959: lowest wood over (any) 394 px up, over (not the lay's) 3379 px up: rise by ruling (3) 110 -> FULL
+  risen vine 9 x 848 floor y 4554: lowest wood over (any) 308 px up, over (not the lay's) 525 px up: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 472 floor y 5116: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+  risen vine 16 x 1184 floor y 7161: lowest wood over (any) 180 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 19 x 1220 floor y 8014: lowest wood over (any) 225 px up, over (not the lay's) 572 px up: rise by ruling (3) 110 -> FULL
+  risen vine 24 x 674 floor y 10045: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+easy seed 21: errors 7 (roof-over-a-vine's-top lines 7); lid hits 4; first error: tower: a roof over a vine's top: wood at x 399-721, y 5394, lies 171 px over the top of the vine at x 717 (y 5565), in his climb-off (180 px)
+  hit: lay wood id 102 x 633-1018 y 7367, 171 px over the risen (110) top of vine 15 at x 969 (y 7538)
+  hit: lay wood id 147 x 162-501 y 5113, 171 px over the risen (110) top of vine 10 at x 151 (y 5284)
+  hit: lay wood id 154 x 870-1243 y 8355, 171 px over the risen (110) top of vine 17 at x 1192 (y 8526)
+  hit: lay wood id 169 x 267-447 y 9096, 141 px over the risen (110) top of vine 18 at x 462 (y 9237)
+  risen vine 10 x 151 floor y 5394: lowest wood over (any) 281 px up, over (not the lay's) 4814 px up: rise by ruling (3) 110 -> FULL
+  risen vine 15 x 969 floor y 7648: lowest wood over (any) 281 px up, over (not the lay's) 640 px up: rise by ruling (3) 110 -> FULL
+  risen vine 17 x 1192 floor y 8636: lowest wood over (any) 281 px up, over (not the lay's) 1628 px up: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 462 floor y 9347: lowest wood over (any) 251 px up, over (not the lay's) 711 px up: rise by ruling (3) 110 -> FULL
+easy seed 22: errors 9 (roof-over-a-vine's-top lines 9); lid hits 7; first error: tower: a roof over a vine's top: wood at x 32-212, y 7748, lies 106 px over the top of the vine at x 77 (y 7854), in his climb-off (180 px)
+  hit: section wood id 29 x 158-554 y 5068, 171 px over the risen (110) top of vine 11 at x 544 (y 5239)
+  hit: section wood id 30 x 554-622 y 5138, 101 px over the risen (110) top of vine 11 at x 544 (y 5239)
+  hit: lay wood id 110 x 261-663 y 7513, 171 px over the risen (110) top of vine 17 at x 310 (y 7684)
+  hit: lay wood id 118 x 1072-1252 y 8904, 84 px over the risen (110) top of vine 20 at x 1236 (y 8988)
+  hit: lay wood id 154 x 712-1043 y 2665, 174 px over the risen (110) top of vine 5 at x 1038 (y 2839)
+  hit: lay wood id 175 x 62-394 y 8470, 171 px over the risen (110) top of vine 19 at x 353 (y 8641)
+  hit: lay wood id 190 x 1043-1164 y 2665, 174 px over the risen (110) top of vine 5 at x 1038 (y 2839)
+  risen vine 3 x 1040 floor y 1802: lowest wood over (any) 294 px up, over (not the lay's) 875 px up: rise by ruling (3) 110 -> FULL
+  risen vine 5 x 1038 floor y 2949: lowest wood over (any) 284 px up, over (not the lay's) 866 px up: rise by ruling (3) 110 -> FULL
+  risen vine 7 x 1197 floor y 3883: lowest wood over (any) 366 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 544 floor y 5349: lowest wood over (any) 211 px up, over (not the lay's) 211 px up: rise by ruling (3) 31 -> FLUSH
+  risen vine 13 x 44 floor y 5921: lowest wood over (any) 572 px up, over (not the lay's) 1476 px up: rise by ruling (3) 110 -> FULL
+  risen vine 17 x 310 floor y 7794: lowest wood over (any) 281 px up, over (not the lay's) 578 px up: rise by ruling (3) 110 -> FULL
+  risen vine 19 x 353 floor y 8751: lowest wood over (any) 281 px up, over (not the lay's) 606 px up: rise by ruling (3) 110 -> FULL
+  risen vine 20 x 1236 floor y 9098: lowest wood over (any) 194 px up, over (not the lay's) 4934 px up: rise by ruling (3) 110 -> FULL
+easy seed 23: errors 9 (roof-over-a-vine's-top lines 9); lid hits 6; first error: tower: a roof over a vine's top: wood at x 908-1245, y 5111, lies 115 px over the top of the vine at x 1226 (y 5226), in his climb-off (180 px)
+  hit: section wood id 29 x 201-603 y 4830, 171 px over the risen (110) top of vine 11 at x 576 (y 5001)
+  hit: lay wood id 78 x 294-695 y 2783, 171 px over the risen (110) top of vine 6 at x 341 (y 2954)
+  hit: lay wood id 116 x 168-564 y 8892, 171 px over the risen (110) top of vine 21 at x 211 (y 9063)
+  hit: lay wood id 135 x 629-1038 y 1482, 120 px over the risen (110) top of vine 3 at x 983 (y 1602)
+  hit: lay wood id 140 x 644-990 y 2536, 137 px over the risen (110) top of vine 5 at x 985 (y 2673)
+  hit: lay wood id 188 x 145-325 y 5707, 135 px over the risen (110) top of vine 13 at x 207 (y 5842)
+  risen vine 3 x 983 floor y 1712: lowest wood over (any) 230 px up, over (not the lay's) 785 px up: rise by ruling (3) 110 -> FULL
+  risen vine 5 x 985 floor y 2783: lowest wood over (any) 247 px up, over (not the lay's) 790 px up: rise by ruling (3) 110 -> FULL
+  risen vine 6 x 341 floor y 3064: lowest wood over (any) 281 px up, over (not the lay's) 534 px up: rise by ruling (3) 110 -> FULL
+  risen vine 8 x 44 floor y 3941: lowest wood over (any) 526 px up, over (not the lay's) 3361 px up: rise by ruling (3) 110 -> FULL
+  risen vine 11 x 576 floor y 5111: lowest wood over (any) 281 px up, over (not the lay's) 281 px up: rise by ruling (3) 101 -> CAPPED
+  risen vine 13 x 207 floor y 5952: lowest wood over (any) 245 px up, over (not the lay's) 841 px up: rise by ruling (3) 110 -> FULL
+  risen vine 15 x 70 floor y 6823: lowest wood over (any) 303 px up, over (not the lay's) 2531 px up: rise by ruling (3) 110 -> FULL
+  risen vine 18 x 1162 floor y 7935: lowest wood over (any) 550 px up, over (not the lay's) 550 px up: rise by ruling (3) 110 -> FULL
+  risen vine 19 x 44 floor y 8282: lowest wood over (any) 628 px up, over (not the lay's) 1178 px up: rise by ruling (3) 110 -> FULL
+  risen vine 21 x 211 floor y 9173: lowest wood over (any) 281 px up, over (not the lay's) 544 px up: rise by ruling (3) 110 -> FULL
+easy seed 24: errors 12 (roof-over-a-vine's-top lines 12); lid hits 8; first error: tower: a roof over a vine's top: wood at x 474-587, y 9886, lies 171 px over the top of the vine at x 513 (y 10057), in his climb-off (180 px)
+  hit: section wood id 69 x 279-666 y 10548, 171 px over the risen (110) top of vine 27 at x 657 (y 10719)
+  hit: section wood id 70 x 666-755 y 10618, 101 px over the risen (110) top of vine 27 at x 657 (y 10719)
+  hit: lay wood id 100 x 737-1042 y 5084, 115 px over the risen (110) top of vine 12 at x 1055 (y 5199)
+  hit: lay wood id 106 x 263-443 y 6180, 165 px over the risen (110) top of vine 15 at x 450 (y 6345)
+  hit: lay wood id 145 x 635-999 y 1489, 123 px over the risen (110) top of vine 3 at x 992 (y 1612)
+  hit: lay wood id 150 x 714-1036 y 2543, 132 px over the risen (110) top of vine 5 at x 1006 (y 2675)
+  hit: lay wood id 160 x 1042-1231 y 5084, 115 px over the risen (110) top of vine 12 at x 1055 (y 5199)
+  hit: lay wood id 185 x 999-1120 y 1489, 123 px over the risen (110) top of vine 3 at x 992 (y 1612)
+  risen vine 3 x 992 floor y 1722: lowest wood over (any) 233 px up, over (not the lay's) 795 px up: rise by ruling (3) 110 -> FULL
+  risen vine 5 x 1006 floor y 2785: lowest wood over (any) 242 px up, over (not the lay's) 782 px up: rise by ruling (3) 110 -> FULL
+  risen vine 7 x 1200 floor y 3682: lowest wood over (any) 329 px up, over (not the lay's) none: rise by ruling (3) 110 -> FULL
+  risen vine 12 x 1055 floor y 5309: lowest wood over (any) 225 px up, over (not the lay's) 1346 px up: rise by ruling (3) 110 -> FULL
+  risen vine 15 x 450 floor y 6455: lowest wood over (any) 275 px up, over (not the lay's) 518 px up: rise by ruling (3) 110 -> FULL
+  risen vine 21 x 1236 floor y 8481: lowest wood over (any) 347 px up, over (not the lay's) 2263 px up: rise by ruling (3) 110 -> FULL
+  risen vine 27 x 657 floor y 10829: lowest wood over (any) 211 px up, over (not the lay's) 211 px up: rise by ruling (3) 31 -> FLUSH
+TOTAL normal: rolls 24, clean 2, rolls with a lid hit 22; hits: lay's own 53, section piece/storey 18 (over a risen top 71, over an unrisen top 0); risen tops 122: by ruling (3) (cap by non-lay wood) full 109, capped 8, flush 5, smallest capped rise 97
+TOTAL easy: rolls 24, clean 0, rolls with a lid hit 24; hits: lay's own 103, section piece/storey 36 (over a risen top 139, over an unrisen top 0); risen tops 184: by ruling (3) (cap by non-lay wood) full 155, capped 22, flush 7, smallest capped rise 101
+ROOF 180, BODY_H 48, TOWER.rise 110
+EXIT 0

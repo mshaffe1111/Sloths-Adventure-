@@ -1,0 +1,22 @@
+diff --git a/src/game/gen2/pipeline.ts b/src/game/gen2/pipeline.ts
+index c56e37d0d..86f8b8b15 100644
+--- a/src/game/gen2/pipeline.ts
++++ b/src/game/gen2/pipeline.ts
+@@ -3536,7 +3536,7 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
+     bottom: routed ? R(Math.max(...platforms.map((q) => q.y + q.height))) : flow === 'down' ? floorY + M.ground.bankH : baseline + shiftedDown,
+     ...(routed
+       ? { tower: { flow: 'legs' as const, legs: laidLegs.map(({ t0, t1, ...g }) => ({ ...g, ...(g.frame ? { turns: turns.slice(t0, t1).map(({ x, from, to }) => ({ x, from, to })) } : {}) })), width: TW, floorY: Math.max(floorY + shiftedDown * 0, ...laidLegs.map((g) => g.floorY ?? -Infinity)), turns: turns.map(({ x, from, to, turned }) => ({ x, from, to, turned })), runouts, ...(sealedIds.size ? { sealed: [...sealedIds], gates: [...sealedIds].map((id) => ({ id, own: (gateSec.get(id)?.pieces ?? []).map((pp) => pp.platform.id) })), lay: [...layIds] } : {}) } }
+-      : tower && vertical(flow) ? { tower: { flow, width: TW, floorY, turns: turns.map(({ x, from, to, turned }) => ({ x, from, to, turned })), runouts, ...(sealedIds.size ? { sealed: [...sealedIds], gates: [...sealedIds].map((id) => ({ id, own: (gateSec.get(id)?.pieces ?? []).map((pp) => pp.platform.id) })), lay: [...layIds] } : {}) } } : {}),
++      : tower && vertical(flow) ? { tower: { flow, width: TW, floorY, turns: turns.map(({ x, from, to, turned }) => ({ x, from, to, turned })), runouts, ...(sealedIds.size ? { sealed: [...sealedIds], gates: [...sealedIds].map((id) => ({ id, own: (gateSec.get(id)?.pieces ?? []).map((pp) => pp.platform.id) })), lay: [...layIds] } : { lay: [...layIds] }) } } : {}),
+     nextId: pid,
+     ...(themeShare < 1 ? { theme: M.sections.filter((t) => near.get(t.id)! < themeShare).map((t) => t.id) } : {}),
+   };
+@@ -4526,7 +4526,7 @@ function assemble(req: BuildRequest, budget: StageBudget, graph: MissionGraph, s
+     // (the stage's own brief, never the world's: 1-1 alone, R-165.86)
+     ...(req.kit.manifest.graphs?.briefs?.[budget.id]?.softFalls ? { softFalls: true as const } : {}),
+     ...hurtMeta(laid, req.kit.manifest),
+-    ...(laid.tower ? { tower: { flow: laid.tower.flow, ...(laid.tower.legs ? { legs: laid.tower.legs } : {}), width: laid.tower.width, floorY: laid.tower.floorY, runouts: laid.tower.runouts, turns: laid.tower.turns.map(({ x, from, to }) => ({ x, from, to })), ...introOf(laid.tower.flow, routeOf(laid.tower.flow, laid.sections, laid.spawn, laid.exit), laid.vines), ...(laid.tower.sealed ? { sealed: laid.tower.sealed, ...(laid.tower.gates ? { gates: laid.tower.gates } : {}), ...(laid.tower.lay ? { lay: laid.tower.lay } : {}) } : {}), route: routeOf(laid.tower.flow, laid.sections, laid.spawn, laid.exit) } } : {}),
++    ...(laid.tower ? { tower: { flow: laid.tower.flow, ...(laid.tower.legs ? { legs: laid.tower.legs } : {}), width: laid.tower.width, floorY: laid.tower.floorY, runouts: laid.tower.runouts, turns: laid.tower.turns.map(({ x, from, to }) => ({ x, from, to })), ...introOf(laid.tower.flow, routeOf(laid.tower.flow, laid.sections, laid.spawn, laid.exit), laid.vines), ...(laid.tower.sealed ? { sealed: laid.tower.sealed, ...(laid.tower.gates ? { gates: laid.tower.gates } : {}), ...(laid.tower.lay ? { lay: laid.tower.lay } : {}) } : { ...(laid.tower.lay ? { lay: laid.tower.lay } : {}) }), route: routeOf(laid.tower.flow, laid.sections, laid.spawn, laid.exit) } } : {}),
+     sections: laid.sections.map(({ uid, template, node, phase, tension, mirrored, x0, x1, seconds }) => ({ uid, template, node, phase, tension, mirrored, x0, x1, seconds })),
+     fills: filled.fills,
+     ...(laid.theme ? { theme: laid.theme } : {}),
