@@ -172,11 +172,15 @@ test('a see-through climb shows the perch body through its gaps: the cut is by t
         (drawPerchArt as (...a: unknown[]) => boolean)(ctx, b.trunk, b.y, b.x + b.w, b.x, { id: 1, x: b.x, y: b.y, width: b.w, height: 20, style: 'branch' }, b.y + 900);
         for (const cv of cvs.slice(from)) {
           // the cut replayed on two columns of the bake (the body opaque before it): the trunk's centre (between the rails) and a rail
-          const cuts = cv.ops.filter((o) => o.op === 'drawImage' && o.args.length === 9);
-          const first = cuts.find((o) => o.args[1] === trunkF.x && o.args[2] === trunkF.y);
+          // (the first thing drawn in destination-out mode is the trunk's place, whether drawn as its picture or filled as its box)
+          let m0 = 'source-over', first: { op: string; args: unknown[] } | undefined;
+          for (const o of cv.ops) {
+            if (o.op === 'set:globalCompositeOperation') m0 = String(o.args[0]);
+            else if (m0 === 'destination-out' && ((o.op === 'drawImage' && o.args.length === 9) || o.op === 'fillRect')) { first = o; break; }
+          }
           if (!first) continue;
           seen++;
-          const [, , , , , dx0, , dw] = first.args as number[];
+          const [dx0, , dw] = (first.op === 'fillRect' ? first.args : first.args.slice(5)) as number[];
           const cols = { gap: dx0 + 0.5 * dw, rail: dx0 + 0.225 * dw };
           const H = cv.height;
           const alpha = { gap: new Float64Array(H).fill(1), rail: new Float64Array(H).fill(1) };
