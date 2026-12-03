@@ -79,7 +79,7 @@ listed seed; nothing else changed. 2-2's list is otherwise clean (its --check PA
 | what the plant also showed | the verdicts line said `refuse 0 of 100 listed seeds` though it judged the 99 kept: a counter that did not count what it says. Fixed in d4497a5dd: `of ${kept.length}` plus `(the N refused above not judged again)` when any is refused; with none refused the line is byte-for-byte the old one | (inline) |
 | the same plant on d4497a5dd (scratch 35c532b3c) | `seedlist 2-2: refused 1 of 100 listed: unmendable miss: tower: a run end in the wrong-OPEN band x 1`, named on normal and easy; **`the verdicts refuse 0 of 99 listed seeds (the 1 refused above not judged again)`**; `seedlist 2-2: FAIL` with both `refused:` lines; **EXIT 1**. listed 100 = kept 99 + refused 1, each number on its line | logs/plant-only-refused-2-2-check-35c532b3c.txt |
 | `seedlist.ts 2-2 --check` on d4497a5dd (no plant) | `the verdicts refuse 0 of 100 listed seeds`, `PASS (100 seeds, ...)`, EXIT 0; **identical** to the base's log (header aside) | logs/seedlist-2-2-check-fix-d4497a5dd.txt |
-| seedlist.test.ts alone on d4497a5dd | __GREENFINAL__ | logs/seedlist-test-GREEN-d4497a5dd.txt |
+| seedlist.test.ts alone on d4497a5dd | **GREEN**: `tests 13, pass 13, fail 0, todo 0`, EXIT 0 | logs/seedlist-test-GREEN-d4497a5dd.txt |
 
 ## THE LOCK
 
