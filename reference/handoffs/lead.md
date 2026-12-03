@@ -37,6 +37,27 @@ RULED 5:47-5:49 PM ET (all three members told to report HERE):
   PERCH-e: root found = the climb trunk's 30 px overshoot above a perch (protoArt.ts climb loop), every world; fix 6b0455673 with
     climbTop.test.ts (RED on 82fd17510); sheet opened by the lead, ACCEPTED (4-2 strip + 10-1 post named for those worlds' passes,
     R-165.692). NO merge tonight: proofs on the final head, FREEZE, lands on t-eng-w3 in the 12-04 morning batch.
+LANES AT 6:19 PM ET (by `date`): REL-0106 HANDED OVER at its line (get_session: 494,801 used, $23.05, unpushed_work TRUE though its three
+  heads are on the remote by the lead's ls-remote: release-0.10.6 0721eec5e, t-rel-0106-w3scope 519b26859, t-rel-0106-notes 51860c6bb;
+  NOT archived until the lead knows what is unpushed). Its JOB 1 found: with 'normal-w3' in (ONE scope for all of World 3, the lead's
+  ruling), registrycheck's 'flown' miss is gone, but gapFor on a judged stage gives a drop no extra air (pipeline.ts:186-190), so 3-1's
+  signature leap (120 px over a 160-180 px drop) is unlayable on Easy (band 114). RULED (2): fix the ENGINE now, not the brick.
+  STARTED 6:18 PM: ENG-DROP-a session_01FhBbYLz2ymKMLKnT8mGAMu (engine xhigh; base t-rel-0106-w3scope 519b26859; branch t-eng-dropair,
+    NOT t-eng-drop: that name is an older branch f7e76b765402, the lead's brief miss, corrected by message): gapFor credits a drop, real
+    flights at the limit, every SHIPPED lock identical or STOP, RED-first test; then 3-1's lock + yield; no list rebuild.
+  STARTED 6:19 PM: READY-31-a session_01FhBbYJZERRfYE8Jp56p4Eh (integration high; base release-0.10.6 0721eec5e; branch t-ready-31):
+    A the suite's red list in 6 shards, each red classified; B darkBots/darkHarness (+ sporeBots) lay 3-1 as LISTED, assertions
+    untouched; C R-165.649 art at drawn size + 3-1 into drawcheck (alone), before/after pair to the lead. TRAP named: catalog_master --merge.
+  TOMORROW AM: one release box merges t-eng-dropair + t-ready-31, rebuilds 3-1's list ONCE, runs registrycheck then the full gate.
+  READY-32 6:08 PM checkpoint (t-build-32 40f99065a): 3-2 is NOT ready: E1 R-165.616 growPlan's empty second root den; E2 the quiet line
+    never routes a root (RULED: a creep is a beat, a route edge, route.ts:189-197); E3 R-165.638 topUpFoes in the teach window; E4
+    R-165.640 Easy lays Normal's 8 ocelots; bricks A w3-shelves-dark (cave floor, way up 900 px back) and B w3-prowl-climb-high-dark-fern
+    (no floor, 455 px pit); castBots kid N 6/10. Told: fix nothing, write the REPORT with which other W3 stages each bites, stop by 8 PM.
+    3-2 does NOT go on Matt's link Fri 6 PM (told Matt 6:12 PM); its date comes with the 12-04 noon page.
+  PERCH-d ARCHIVED 6:19 PM (idle, unpushed false, $7.83).
+  THE LEAD'S MISSES TONIGHT (CI rows owed): typed a time (6:05) before reading the clock, fixed next commit; three commits made outside
+    tools/team/leadcommit.sh; a brief naming a branch that already existed. Countermeasure for the last: ls-remote the new branch name
+    before every create_session (a leadguard check to add).
 CHECK-IN: trig_01GJNHNbmr4i7FWB3FFRWh9q (6:19 PM ET, one-shot; re-arm while a lane runs).
 
 ## LEAD TURNOVER (12-03 5:27 PM ET by `date`; Matt 5:26 PM: "You are being replaced". The outgoing lead session_01FhBbYMA2VnzJXGxeHFhKxi; this block wins over everything below)
