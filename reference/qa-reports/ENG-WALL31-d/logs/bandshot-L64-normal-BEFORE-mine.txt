@@ -1,0 +1,5 @@
+upright 3-1 L64 normal {"seed":227269,"easy":false,"run":[643,823,9904,24]}
+STILL 3-1-L64-normal-end823-upright-L64-normal-end823-BEFORE-mine.jpg his middle x=833 y=9904 (css 117 of 390)
+sideways 3-1 L64 normal {"seed":227269,"easy":false,"run":[643,823,9904,24]}
+STILL 3-1-L64-normal-end823-sideways-L64-normal-end823-BEFORE-mine.jpg his middle x=833 y=9904 (css 489 of 844)
+EXIT 0

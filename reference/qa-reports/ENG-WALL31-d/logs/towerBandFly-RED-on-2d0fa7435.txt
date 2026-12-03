@@ -1,0 +1,68 @@
+TAP version 13
+# Subtest: the three players read the help as the engine does (fresh Normal: the stage's own early help only; Easy and just after: all of it)
+ok 1 - the three players read the help as the engine does (fresh Normal: the stage's own early help only; Easy and just after: all of it)
+  ---
+  duration_ms: 0.655758
+  type: 'test'
+  ...
+# Subtest: every OPEN end the lay makes, with step-on wood past it, does the same on every setting, help level and phase (or the roll is refused by name)
+not ok 2 - every OPEN end the lay makes, with step-on wood past it, does the same on every setting, help level and phase (or the roll is refused by name)
+  ---
+  duration_ms: 12106.982642
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/towerBandFly.test.ts:92:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    7 of 26 OPEN ends are in the wrong-OPEN band by behaviour
+    + actual - expected
+    
+    + [
+    +   '3-1 layout 8 normal: end x 433 @9349 (left), wood x 220-391 @9336 h 24 (13 px up) 42 px off: fresh Normal: up 0, drop 20, held 0 of 20; Easy: up 17, drop 3, held 0 of 20; Normal after Easy: up 17, drop 3, held 0 of 20',
+    +   '3-1 layout 11 normal: end x 719 @8323 (left), wood x 463-677 @8311 h 24 (12 px up) 42 px off: fresh Normal: up 2, drop 18, held 0 of 20; Easy: up 17, drop 3, held 0 of 20; Normal after Easy: up 17, drop 3, held 0 of 20',
+    +   '3-1 layout 49 normal: end x 770 @7778 (right), wood x 812-973 @7769 h 24 (9 px up) 42 px off: fresh Normal: up 2, drop 18, held 0 of 20; Easy: up 20, drop 0, held 0 of 20; Normal after Easy: up 20, drop 0, held 0 of 20',
+    +   '3-1 layout 49 normal: end x 519 @7502 (right), wood x 558-738 @7482 h 24 (20 px up) 39 px off: fresh Normal: up 0, drop 20, held 0 of 20; Easy: up 3, drop 17, held 0 of 20; Normal after Easy: up 3, drop 17, held 0 of 20',
+    +   '3-1 layout 84 easy: end x 543 @9257 (left), wood x 232-498 @9242 h 90 (15 px up) 45 px off: fresh Normal: up 10, drop 10, held 0 of 20; Easy: up 17, drop 3, held 0 of 20; Normal after Easy: up 17, drop 3, held 0 of 20',
+    +   '3-1 layout 96 normal: end x 653 @10046 (right), wood x 697-877 @10030 h 24 (16 px up) 44 px off: fresh Normal: up 0, drop 20, held 0 of 20; Easy: up 12, drop 8, held 0 of 20; Normal after Easy: up 12, drop 8, held 0 of 20',
+    +   '3-1 layout 96 normal: end x 229 @9762 (right), wood x 237-417 @9743 h 24 (19 px up) 8 px off: fresh Normal: up 0, drop 20, held 0 of 20; Easy: up 20, drop 0, held 0 of 20; Normal after Easy: up 20, drop 0, held 0 of 20'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '3-1 layout 8 normal: end x 433 @9349 (left), wood x 220-391 @9336 h 24 (13 px up) 42 px off: fresh Normal: up 0, drop 20, held 0 of 20; Easy: up 17, drop 3, held 0 of 20; Normal after Easy: up 17, drop 3, held 0 of 20'
+    1: '3-1 layout 11 normal: end x 719 @8323 (left), wood x 463-677 @8311 h 24 (12 px up) 42 px off: fresh Normal: up 2, drop 18, held 0 of 20; Easy: up 17, drop 3, held 0 of 20; Normal after Easy: up 17, drop 3, held 0 of 20'
+    2: '3-1 layout 49 normal: end x 770 @7778 (right), wood x 812-973 @7769 h 24 (9 px up) 42 px off: fresh Normal: up 2, drop 18, held 0 of 20; Easy: up 20, drop 0, held 0 of 20; Normal after Easy: up 20, drop 0, held 0 of 20'
+    3: '3-1 layout 49 normal: end x 519 @7502 (right), wood x 558-738 @7482 h 24 (20 px up) 39 px off: fresh Normal: up 0, drop 20, held 0 of 20; Easy: up 3, drop 17, held 0 of 20; Normal after Easy: up 3, drop 17, held 0 of 20'
+    4: '3-1 layout 84 easy: end x 543 @9257 (left), wood x 232-498 @9242 h 90 (15 px up) 45 px off: fresh Normal: up 10, drop 10, held 0 of 20; Easy: up 17, drop 3, held 0 of 20; Normal after Easy: up 17, drop 3, held 0 of 20'
+    5: '3-1 layout 96 normal: end x 653 @10046 (right), wood x 697-877 @10030 h 24 (16 px up) 44 px off: fresh Normal: up 0, drop 20, held 0 of 20; Easy: up 12, drop 8, held 0 of 20; Normal after Easy: up 12, drop 8, held 0 of 20'
+    6: '3-1 layout 96 normal: end x 229 @9762 (right), wood x 237-417 @9743 h 24 (19 px up) 8 px off: fresh Normal: up 0, drop 20, held 0 of 20; Easy: up 20, drop 0, held 0 of 20; Normal after Easy: up 20, drop 0, held 0 of 20'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/towerBandFly.test.ts:119:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# 30 fixtures: ends flown 26 (x 3 settings x 20 phases), refused by name 0, ends whose outcome depends on the setting or the phase 7; HANG.off 15.84
+# 3-1 layout 8 normal: end x 433 @9349 (left), wood x 220-391 @9336 h 24 (13 px up) 42 px off: fresh Normal: up 0, drop 20, held 0 of 20; Easy: up 17, drop 3, held 0 of 20; Normal after Easy: up 17, drop 3, held 0 of 20
+# 3-1 layout 11 normal: end x 719 @8323 (left), wood x 463-677 @8311 h 24 (12 px up) 42 px off: fresh Normal: up 2, drop 18, held 0 of 20; Easy: up 17, drop 3, held 0 of 20; Normal after Easy: up 17, drop 3, held 0 of 20
+# 3-1 layout 49 normal: end x 770 @7778 (right), wood x 812-973 @7769 h 24 (9 px up) 42 px off: fresh Normal: up 2, drop 18, held 0 of 20; Easy: up 20, drop 0, held 0 of 20; Normal after Easy: up 20, drop 0, held 0 of 20
+# 3-1 layout 49 normal: end x 519 @7502 (right), wood x 558-738 @7482 h 24 (20 px up) 39 px off: fresh Normal: up 0, drop 20, held 0 of 20; Easy: up 3, drop 17, held 0 of 20; Normal after Easy: up 3, drop 17, held 0 of 20
+# 3-1 layout 84 easy: end x 543 @9257 (left), wood x 232-498 @9242 h 90 (15 px up) 45 px off: fresh Normal: up 10, drop 10, held 0 of 20; Easy: up 17, drop 3, held 0 of 20; Normal after Easy: up 17, drop 3, held 0 of 20
+# 3-1 layout 96 normal: end x 653 @10046 (right), wood x 697-877 @10030 h 24 (16 px up) 44 px off: fresh Normal: up 0, drop 20, held 0 of 20; Easy: up 12, drop 8, held 0 of 20; Normal after Easy: up 12, drop 8, held 0 of 20
+# 3-1 layout 96 normal: end x 229 @9762 (right), wood x 237-417 @9743 h 24 (19 px up) 8 px off: fresh Normal: up 0, drop 20, held 0 of 20; Easy: up 20, drop 0, held 0 of 20; Normal after Easy: up 20, drop 0, held 0 of 20
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13405.084467
+EXIT 1

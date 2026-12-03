@@ -1,0 +1,72 @@
+stepreach normal: help a=0.16666666666666663
+bough rise 8.5: farthest stepped-up gap 42.35 (worst input held); physics 43.35 (landing K 2); WITHIN ONE FRAME (1.00 px)
+    held 42.35; held/causeFirst 42.35; release 31.35; release/causeFirst 31.35; slow 42.35; slow/causeFirst 42.35; nudge 26.85; nudge/causeFirst 26.85
+bough rise 9: farthest stepped-up gap 42.35 (worst input held); physics 43.35 (landing K 2); WITHIN ONE FRAME (1.00 px)
+    held 42.35; held/causeFirst 42.35; release 31.35; release/causeFirst 31.35; slow 42.35; slow/causeFirst 42.35; nudge 26.85; nudge/causeFirst 26.85
+bough rise 10: farthest stepped-up gap 42.35 (worst input held); physics 43.35 (landing K 2); WITHIN ONE FRAME (1.00 px)
+    held 42.35; held/causeFirst 42.35; release 31.35; release/causeFirst 31.35; slow 42.35; slow/causeFirst 42.35; nudge 26.85; nudge/causeFirst 26.85
+bough rise 11: farthest stepped-up gap 42.35 (worst input held); physics 43.35 (landing K 2); WITHIN ONE FRAME (1.00 px)
+    held 42.35; held/causeFirst 42.35; release 31.35; release/causeFirst 31.35; slow 42.35; slow/causeFirst 42.35; nudge 26.85; nudge/causeFirst 26.85
+bough rise 12: farthest stepped-up gap 42.35 (worst input held); physics 43.35 (landing K 2); WITHIN ONE FRAME (1.00 px)
+    held 42.35; held/causeFirst 42.35; release 31.35; release/causeFirst 31.35; slow 42.35; slow/causeFirst 42.35; nudge 26.85; nudge/causeFirst 26.85
+bough rise 13: farthest stepped-up gap 33.35 (worst input held); physics 33.85 (landing K 1); MATCH (0.50 px under the bound: the 0.5 px phase and 0.25 px gap grid)
+    held 33.35; held/causeFirst 33.35; release 26.10; release/causeFirst 26.10; slow 33.35; slow/causeFirst 33.35; nudge 26.85; nudge/causeFirst 26.85
+bough rise 14: farthest stepped-up gap 33.35 (worst input held); physics 33.85 (landing K 1); MATCH (0.50 px under the bound: the 0.5 px phase and 0.25 px gap grid)
+    held 33.35; held/causeFirst 33.35; release 26.10; release/causeFirst 26.10; slow 33.35; slow/causeFirst 33.35; nudge 26.85; nudge/causeFirst 26.85
+bough rise 15: farthest stepped-up gap 33.35 (worst input held); physics 33.85 (landing K 1); MATCH (0.50 px under the bound: the 0.5 px phase and 0.25 px gap grid)
+    held 33.35; held/causeFirst 33.35; release 26.10; release/causeFirst 26.10; slow 33.35; slow/causeFirst 33.35; nudge 26.85; nudge/causeFirst 26.85
+bough rise 16: farthest stepped-up gap never (worst input -); physics never; MATCH (never)
+    held never; held/causeFirst never; release never; release/causeFirst never; slow never; slow/causeFirst never; nudge never; nudge/causeFirst never
+bough rise 17: farthest stepped-up gap never (worst input -); physics never; MATCH (never)
+    held never; held/causeFirst never; release never; release/causeFirst never; slow never; slow/causeFirst never; nudge never; nudge/causeFirst never
+bough rise 18: farthest stepped-up gap never (worst input -); physics never; MATCH (never)
+    held never; held/causeFirst never; release never; release/causeFirst never; slow never; slow/causeFirst never; nudge never; nudge/causeFirst never
+bough rise 19: farthest stepped-up gap never (worst input -); physics never; MATCH (never)
+    held never; held/causeFirst never; release never; release/causeFirst never; slow never; slow/causeFirst never; nudge never; nudge/causeFirst never
+bough rise 20: farthest stepped-up gap never (worst input -); physics never; MATCH (never)
+    held never; held/causeFirst never; release never; release/causeFirst never; slow never; slow/causeFirst never; nudge never; nudge/causeFirst never
+bough rise 21: farthest stepped-up gap never (worst input -); physics never; MATCH (never)
+    held never; held/causeFirst never; release never; release/causeFirst never; slow never; slow/causeFirst never; nudge never; nudge/causeFirst never
+bough rise 23: farthest stepped-up gap never (worst input -); physics never; MATCH (never)
+    held never; held/causeFirst never; release never; release/causeFirst never; slow never; slow/causeFirst never; nudge never; nudge/causeFirst never
+bough rise 25: farthest stepped-up gap never (worst input -); physics never; MATCH (never)
+    held never; held/causeFirst never; release never; release/causeFirst never; slow never; slow/causeFirst never; nudge never; nudge/causeFirst never
+bough rise 26: farthest stepped-up gap never (worst input -); physics never; MATCH (never)
+    held never; held/causeFirst never; release never; release/causeFirst never; slow never; slow/causeFirst never; nudge never; nudge/causeFirst never
+block rise 8.5: farthest stepped-up gap 58.67 (worst input held); physics 59.67 (lip hoist K' 3); WITHIN ONE FRAME (1.00 px)
+    held 58.67; held/causeFirst 58.67; release 43.92; release/causeFirst 43.92; slow 58.67; slow/causeFirst 58.67; nudge 33.67; nudge/causeFirst 36.67
+block rise 9: farthest stepped-up gap 58.67 (worst input held); physics 59.67 (lip hoist K' 3); WITHIN ONE FRAME (1.00 px)
+    held 58.67; held/causeFirst 58.67; release 43.92; release/causeFirst 43.92; slow 58.67; slow/causeFirst 58.67; nudge 33.67; nudge/causeFirst 36.67
+block rise 10: farthest stepped-up gap 49.17 (worst input held); physics 50.17 (lip hoist K' 2); WITHIN ONE FRAME (1.00 px)
+    held 49.17; held/causeFirst 49.17; release 38.17; release/causeFirst 38.17; slow 49.17; slow/causeFirst 49.17; nudge 33.67; nudge/causeFirst 36.67
+block rise 11: farthest stepped-up gap 49.17 (worst input held); physics 50.17 (lip hoist K' 2); WITHIN ONE FRAME (1.00 px)
+    held 49.17; held/causeFirst 49.17; release 38.17; release/causeFirst 38.17; slow 49.17; slow/causeFirst 49.17; nudge 33.67; nudge/causeFirst 36.67
+block rise 12: farthest stepped-up gap 49.17 (worst input held); physics 50.17 (lip hoist K' 2); WITHIN ONE FRAME (1.00 px)
+    held 49.17; held/causeFirst 49.17; release 38.17; release/causeFirst 38.17; slow 49.17; slow/causeFirst 49.17; nudge 33.67; nudge/causeFirst 36.67
+block rise 13: farthest stepped-up gap 49.17 (worst input held); physics 50.17 (lip hoist K' 2); WITHIN ONE FRAME (1.00 px)
+    held 49.17; held/causeFirst 49.17; release 38.17; release/causeFirst 38.17; slow 49.17; slow/causeFirst 49.17; nudge 33.67; nudge/causeFirst 36.67
+block rise 14: farthest stepped-up gap 49.17 (worst input held); physics 50.17 (lip hoist K' 2); WITHIN ONE FRAME (1.00 px)
+    held 49.17; held/causeFirst 49.17; release 38.17; release/causeFirst 38.17; slow 49.17; slow/causeFirst 49.17; nudge 33.67; nudge/causeFirst 36.67
+block rise 15: farthest stepped-up gap 49.17 (worst input held); physics 50.17 (lip hoist K' 2); WITHIN ONE FRAME (1.00 px)
+    held 49.17; held/causeFirst 49.17; release 38.17; release/causeFirst 38.17; slow 49.17; slow/causeFirst 49.17; nudge 33.67; nudge/causeFirst 36.67
+block rise 16: farthest stepped-up gap 49.17 (worst input held); physics 50.17 (lip hoist K' 2); WITHIN ONE FRAME (1.00 px)
+    held 49.17; held/causeFirst 49.17; release 38.17; release/causeFirst 38.17; slow 49.17; slow/causeFirst 49.17; nudge 33.67; nudge/causeFirst 36.67
+block rise 17: farthest stepped-up gap 49.17 (worst input held); physics 50.17 (lip hoist K' 2); WITHIN ONE FRAME (1.00 px)
+    held 49.17; held/causeFirst 49.17; release 38.17; release/causeFirst 38.17; slow 49.17; slow/causeFirst 49.17; nudge 33.67; nudge/causeFirst 36.67
+block rise 18: farthest stepped-up gap 40.17 (worst input held); physics 40.67 (lip hoist K' 1); MATCH (0.50 px under the bound: the 0.5 px phase and 0.25 px gap grid)
+    held 40.17; held/causeFirst 40.17; release 32.92; release/causeFirst 32.92; slow 40.17; slow/causeFirst 40.17; nudge 33.67; nudge/causeFirst 33.67
+block rise 19: farthest stepped-up gap 40.17 (worst input held); physics 40.67 (lip hoist K' 1); MATCH (0.50 px under the bound: the 0.5 px phase and 0.25 px gap grid)
+    held 40.17; held/causeFirst 40.17; release 32.92; release/causeFirst 32.92; slow 40.17; slow/causeFirst 40.17; nudge 33.67; nudge/causeFirst 33.67
+block rise 20: farthest stepped-up gap 40.17 (worst input held); physics 40.67 (lip hoist K' 1); MATCH (0.50 px under the bound: the 0.5 px phase and 0.25 px gap grid)
+    held 40.17; held/causeFirst 40.17; release 32.92; release/causeFirst 32.92; slow 40.17; slow/causeFirst 40.17; nudge 33.67; nudge/causeFirst 33.67
+block rise 21: farthest stepped-up gap 40.17 (worst input held); physics 40.67 (lip hoist K' 1); MATCH (0.50 px under the bound: the 0.5 px phase and 0.25 px gap grid)
+    held 40.17; held/causeFirst 40.17; release 32.92; release/causeFirst 32.92; slow 40.17; slow/causeFirst 40.17; nudge 33.67; nudge/causeFirst 33.67
+block rise 23: farthest stepped-up gap 40.17 (worst input held); physics 40.67 (lip hoist K' 1); MATCH (0.50 px under the bound: the 0.5 px phase and 0.25 px gap grid)
+    held 40.17; held/causeFirst 40.17; release 32.92; release/causeFirst 32.92; slow 40.17; slow/causeFirst 40.17; nudge 33.67; nudge/causeFirst 33.67
+block rise 25: farthest stepped-up gap never (worst input -); physics 31.17 (lip hoist K' 0); NO MATCH
+    held never; held/causeFirst never; release never; release/causeFirst never; slow never; slow/causeFirst never; nudge never; nudge/causeFirst never
+block rise 26: farthest stepped-up gap never (worst input -); physics 31.17 (lip hoist K' 0); NO MATCH
+    held never; held/causeFirst never; release never; release/causeFirst never; slow never; slow/causeFirst never; nudge never; nudge/causeFirst never
+engine assistNow 0.16666666666666663; worst: {"bough":42.346666666666664,"block":58.67333333333333}
+EXIT 0
+EXIT 0

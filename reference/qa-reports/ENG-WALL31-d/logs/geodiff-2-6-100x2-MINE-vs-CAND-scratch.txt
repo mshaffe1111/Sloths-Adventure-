@@ -1,0 +1,2 @@
+2-6: 200 rolls, 0 differ (A /tmp/claude-0/-home-user-Sloths-Adventure-/f9485d3d-e028-5e5b-8006-bc0817f63dd2/scratchpad/mine vs B /tmp/claude-0/-home-user-Sloths-Adventure-/f9485d3d-e028-5e5b-8006-bc0817f63dd2/scratchpad/cand)
+EXIT 0
