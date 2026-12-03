@@ -23,8 +23,22 @@
    Easy's lay. TWO places in pipeline.ts read Easy's lay inside Normal's search (both on this tree): (ii') the clean-lay gate at
    pipeline.ts:5390-5400 ('a plan is taken only when Easy lays it cleanly too', RT-ENGINE #4), and (ii'') the clock at pipeline.ts:5478-5480
    (`easyFast < easyBudget.seconds.fastFloor` makes a roll 'short'). A mover through (ii'') is NOT the lead's (ii'): it goes to the lead
-   with its cause before anything lands. To tell them apart per seed: a probe printing each Normal attempt's Easy verdict (ev.ok / ev.why)
-   and the clock line, on kit and on kit + fix; the first attempt whose line differs names the gate. NOT BUILT in this box.
+   with its cause before anything lands. THE PROBE IS BUILT AND RUNNING: tools/trace.mts + tools/trace-hooks.diff (3 trace lines in
+   pipeline.ts: each attempt's Normal check, its Easy GATE verdict, its CLOCK line with 'BY-EASY' when only Easy's fast model made it
+   short), on scratch trees $SP/kitT (708789804) and $SP/kitmineT (050a645ff), seeds 1-200 Normal:
+   `trace-3-1-normal-kit-708789804.txt` and `trace-3-1-normal-kitmine-050a645ff.txt`. Class: `python3 -I
+   reference/qa-reports/ENG-EASY31-d/tools/traceclass.py <kit trace> <kitmine trace>` (the first differing line per seed: GATE = (ii'),
+   CLOCK = (ii''), anything else = (i?) to the lead). Cross-check its moved set against moverdiff's NORMAL REROLLED + NORMAL RELAID.
+   Tried on seed 2 (kit): roll 0, 4 and 5 each 'GATE easy REFUSED ... blind running walk-off / blind drop' off the 3-1 thorn-storey bank
+   (x 891-1134 y 2661, 897-1145 y 2697, 882-1243 y 2860: R-165.668's), END rerolls 0 (the search fell back to roll 0's refused roll).
+   PARTIAL traceclass at 8 seeds (no EXIT, NOT a result, only the shape): moved on Normal 5, all (ii') GATE: seeds 1, 2, 6 (the base's
+   Easy refusal off a piece whose nearer end lies within 4d's reach: 38, 146, 42 px) and seeds 3, 5 (the base's Easy refusal off a piece
+   whose ends are BOTH past 4d's reach: x 911-1091 y 2560 and x 902-1082 y 2551, 189 and 198 px; the fix's Easy lays those plans clean
+   because 4d's wood elsewhere in the tower changed the lay below it). QUESTION FOR THE LEAD when the full count lands: is a gate mover
+   whose base refusal was past 4d's reach (seeds like 3, 5) (ii') as ruled, or a class of its own? It reaches Normal only through the
+   gate, but the refusal it clears is not R-165.668's shape. 4, 7, 8 unmoved on Normal (Easy relaid only), as moverdiff says.
+   PARTIAL moverdiff at 26 seeds (no EXIT, NOT a result, only the shape): moved 24; NORMAL REROLLED 10, NORMAL RELAID 9 (every RELAID
+   one 'Easy refused -> built'), EASY RELAID 5. Normal moves on most seeds: the 12-04 list rebuild judges many.
 
 ## The fix (ffa58eda4; the lead's ruling (a))
 - `src/game/gen2/tower.ts`: towerCatches takes the setting its lay is for, a LAST parameter `setting: 'normal' | 'easy' = 'normal'`
@@ -62,6 +76,10 @@
   (expected 224, base reference/qa-reports/LAND-1202-a/logs/p03-d168-text-readers.txt on origin/t-batch-1202; the same 16 files).
 - tsc --noEmit on the fix: clean.
 - tower.ts readers, the lock, the 3-1 movers and Easy by cause: RUNNING (EXACT NEXT STEP 1).
+- NOT RUN, named: pipeline.ts's readers each alone (156 test files import it directly: the whole suite; this box changed one argument
+  there). The lock (every stage, 16 layouts) is this box's proof that the argument moves no stage it does not mean to; the CI shards run
+  the suite at the batch. No realPlay proof: the defect is which lay rules each setting runs, not what the engine lets him do (no move,
+  input or physics changes).
 
 ## Merge table (the 12-04 6 PM batch; line numbers on ffa58eda4)
 | file | lines (ffa58eda4) | what | neighbour lines |
