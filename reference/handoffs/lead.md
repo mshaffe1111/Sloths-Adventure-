@@ -42,6 +42,11 @@ RUNNING MEMBERS (they message '@parent' = the OUTGOING session; the new lead sen
 HELD (do not land): WALL band trim d581d2576 (breaks listed 3-1 seeds 4 and 7 on fresh Normal); the INTRO rise work (t-kit-w3a-rise,
   cca4cf441: 9 false Easy refusals). Not started: K2 (World 3 READY table from t-design-33-35 / t-design-36-39; no w3.ts edit until
   t-build-32 lands), E1 (thorn vine, reference/packets/2026-11-25/ENG-VINE.md).
+NOTIFIED 5:34 PM ET that a new lead is starting (each told: stay inside its brief, push at each step, start nothing new, report to the
+  new lead once it messages them): REL-0106, READY-32, PERCH-e (hold the t-kit-w3a-perch merge until the new lead judges its stills),
+  PERCH-d (push anything unpushed, then stop). These four are the only sessions with live work today. About 100 older child sessions
+  (11-28 to 12-01) sit IDLE but not archived, with no live work; they were NOT messaged, because a message wakes each one for a paid
+  turn. The new lead archives them (fresh get_session first: idle, no run, unpushed false) or asks Matt if he wants each one told.
 CHECK-IN: the outgoing lead's one-shot check-in trig_01BR3bDyb3RPm7H4tMH2mMiw (5:45 PM ET) is DISABLED at handover; the new lead arms its own.
 TONIGHT'S COSTS: WALL-g $7.78, INTRO-f $5.97, KIT-at $4.27, KIT-au $2.01, PERCH-b $8.55, WALL-f $11.21.
 
