@@ -99,8 +99,13 @@ evaluate dumps every `[data-hud-fade]` piece's class and computed opacity. Shots
   in lane A), so this is the base's upright layout, to be compared with a base still if the lead asks.
 - stills/1-1-L0-side-heart-corner-x2.png, sideways on the bright jungle: the two faded hearts read clearly as hearts; the badge and the
   other hearts are full. Staged the same way as 3-1 (Pokey above the canopy at the corner, part of his body behind the hearts).
-- The 1-1 badge and upright stills and the 3-1 upright heart still: not yet looked at (the 1-1 shots ran at the line); the next box judges each one
-  before the land.
+- The other four, one tile each (stills/four-corners-31upHeart-11sideMedal-11upHeart-11upMedal.png, the HUD corner of each full still):
+  3-1 upright under the hearts: hearts 1-2 and the badge dimmed, all read; 1-1 sideways under the badge: the badge dimmed with Pokey whole
+  behind it, its "x3" reads, the hearts full; 1-1 upright under the hearts (pink sky): hearts 1-2 and the badge dimmed and readable; 1-1
+  upright under the badge: the badge dimmed, its "x3" reads on the pink sky at lower contrast but at a glance. Dumps: every piece over
+  Pokey `vh-see` 0.62 (logs/h-1-1-*.txt, h-3-1-L3-up-heart.txt), page errors 0. The two named observations show again here (his painted
+  face behind a full heart on 1-1; the upright badge's plank at the left edge); the lead has logged both as their own defects.
+- The lead's look (message, before any y3-y6 result): R-165.678 PASSES on 3-1 L3 sideways heart, its x3 corner and the upright badge corner.
 
 ## Learned
 
