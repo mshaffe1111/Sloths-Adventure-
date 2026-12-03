@@ -1,6 +1,20 @@
 # ENG-EASY31-c: rule 4d's seam (R-165.668), step 1 show-first: ROOT CAUSE FOUND, it is not 4d's and not a seam (now R-165.687)
 
-## EXACT NEXT STEP (stamped Thu Dec  3 15:26:03 EST 2026 by `TZ=America/New_York date`; branch t-eng-easy31-c)
+## EXACT NEXT STEP (stamped Thu Dec  3 15:48:07 EST 2026 by `TZ=America/New_York date`; branch t-eng-easy31-c)
+0. **THE LEAD'S RULINGS ON THE NORMAL MOVERS (12-03, after the by-cause counts were accepted):**
+   (a) **Scope rule 4d to Easy.** A FRESH box builds it, **ENG-EASY31-d**, from this branch: a toy RED by behaviour (a Normal roll
+       whose own lay runs toWall changes on e00d65c23) then GREEN (Normal's lay never runs 4d; Easy's still does). NOT built here.
+       Proof it is needed (this box, scratch probe, never pushed: kitprobe = ce9cb7d33 + two probe lines): towerCatches
+       (tower.ts:487) takes no setting and toWall (80733d182) has no Easy gate, so Normal's OWN lay runs 4d (seed 1: two run-ons,
+       1134+146@1054 and 0+167@2398). The 200-seed count: logs/probe4d-normal-lay-3-1-kitprobe.txt ('COUNTS ... Normal's own lay ran
+       rule 4d on N seeds').
+   (b) **The (ii') movers are ACCEPTED** as the shared Easy gate working as designed (pipeline.ts ~5387 'a plan is taken only when Easy
+       lays it cleanly too', RT-ENGINE #4; pipeline.ts:5293 the search hands back a refused roll when none is clean): where the base's
+       Easy hit R-165.668, Normal's search fell back or swapped; with Easy fixed it takes the plan it refused (seed 2: Normal's lay runs
+       no 4d, rerolls 0 on both, the plan grows 1019 -> 1338 chars). They are NAMED BY SEED (logs/movers-diff-3-1-kit-vs-kitfix.txt +
+       the probe) and judged at the 12-04 3-1 list rebuild by the same bars as every listed roll.
+   ENG-EASY31-d reads this box's later logs from this branch: movers-3-1-*.txt, movers-diff-3-1-kit-vs-kitfix.txt,
+   probe4d-normal-lay-3-1-kitprobe.txt, widen665-3-1-easy-kitfix-ce9cb7d33.txt (each ends EXIT n).
 1. STEP 1 RULED by the lead (12-03): option (a), as its OWN lane and R-id, **R-165.687** (drawPerchArt places every kit's perch frame
    by fixed fractions, not by the inventory footing). A new Engine box takes it, show first across every world with Pokey settled by
    physics (never pinned to the art), reading the root-cause section below. Not a D40 park. THIS LANE BUILDS NOTHING ON THE PERCH.
@@ -70,7 +84,9 @@
 
 - **tower.ts's readers each alone, base 1451a3bfa** (readers-base-1451a3bfa.txt, EXIT 0): 19 of 19 files rc=0, 184 tests, 184 pass, 0 fail
   (camRepick 8, cameraFollow 14, cameraWall 3, easyRouted 1, firstMet 2, legs 10, legsLay 10, tower 60, towerBedEnds 13, towerBeds 2,
-  towerBots 9, towerCatchWater 2, towerFoot 1, towerMend 14, waterWarnRouted 2, w1Arc14 12, w2DryGap 3, w3 10, qaW123 8). Fix: running.
+  towerBots 9, towerCatchWater 2, towerFoot 1, towerMend 14, waterWarnRouted 2, w1Arc14 12, w2DryGap 3, w3 10, qaW123 8).
+- **tower.ts's readers each alone, fix e00d65c23** (readers-fix-e00d65c23.txt, EXIT 0): 20 of 20 files rc=0, 187 tests, 187 pass, 0 fail.
+  The ONLY difference from the base: src/game/gen2/towerWallOn.test.ts (new on the fix, 3 of 3). Every one of the 19 has the same counts.
 - **3-1 Easy by cause, seeds 1-200 (tools/bycause.mts; Normal built, its plan replayed on Easy)**:
   - base, kit 708789804 (bycause-3-1-easy-kit-708789804.txt, EXIT 0): `easy OK 143, easy refused 55, normal refused 2, R-165.668 cause
     46` (41 running walk-offs + 5 drops off an end within catchW of the side: seeds 2 12 13 16 17 19 21 23 29 34 38 41 44 68 71 74 80

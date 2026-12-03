@@ -1,0 +1,21 @@
+src/game/camRepick.test.ts rc=0 # tests 8 # pass 8 # fail 0 # todo 0 
+src/game/cameraFollow.test.ts rc=0 # tests 14 # pass 14 # fail 0 # todo 0 
+src/game/cameraWall.test.ts rc=0 # tests 3 # pass 3 # fail 0 # todo 0 
+src/game/gen2/easyRouted.test.ts rc=0 # tests 1 # pass 1 # fail 0 # todo 0 
+src/game/gen2/firstMet.test.ts rc=0 # tests 2 # pass 2 # fail 0 # todo 0 
+src/game/gen2/legs.test.ts rc=0 # tests 10 # pass 10 # fail 0 # todo 0 
+src/game/gen2/legsLay.test.ts rc=0 # tests 10 # pass 10 # fail 0 # todo 0 
+src/game/gen2/tower.test.ts rc=0 # tests 60 # pass 60 # fail 0 # todo 0 
+src/game/gen2/towerBedEnds.test.ts rc=0 # tests 13 # pass 13 # fail 0 # todo 0 
+src/game/gen2/towerBeds.test.ts rc=0 # tests 2 # pass 2 # fail 0 # todo 0 
+src/game/gen2/towerBots.test.ts rc=0 # tests 9 # pass 9 # fail 0 # todo 0 
+src/game/gen2/towerCatchWater.test.ts rc=0 # tests 2 # pass 2 # fail 0 # todo 0 
+src/game/gen2/towerFoot.test.ts rc=0 # tests 1 # pass 1 # fail 0 # todo 0 
+src/game/gen2/towerMend.test.ts rc=0 # tests 14 # pass 14 # fail 0 # todo 0 
+src/game/gen2/towerWallOn.test.ts rc=0 # tests 3 # pass 3 # fail 0 # todo 0 
+src/game/gen2/waterWarnRouted.test.ts rc=0 # tests 2 # pass 2 # fail 0 # todo 0 
+src/game/gen2/worlds/w1Arc14.test.ts rc=0 # tests 12 # pass 12 # fail 0 # todo 0 
+src/game/gen2/worlds/w2DryGap.test.ts rc=0 # tests 3 # pass 3 # fail 0 # todo 0 
+src/game/gen2/worlds/w3.test.ts rc=0 # tests 10 # pass 10 # fail 0 # todo 0 
+src/game/qaW123.test.ts rc=0 # tests 8 # pass 8 # fail 0 # todo 0 
+EXIT 0
