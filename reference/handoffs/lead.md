@@ -8,6 +8,30 @@ reference/TEAM.md "Cost rules", LESSONS.md D45. The lead never touches code (Mat
 
 READ FIRST: reference/notes/lead-retro-2026-11-27.md (your mission: 2-hour levels; trust no helper; the last lead's failures and the
 higher bar you start from). This block is the status only.
+## LEAD TURNOVER (12-03 5:27 PM ET by `date`; Matt 5:26 PM: "You are being replaced". The outgoing lead session_01FhBbYMA2VnzJXGxeHFhKxi; this block wins over everything below)
+DONE AT HANDOVER: 3-1 is on Matt's test link (EnK5, version 277, the game 61cb9e1fb on t-kit-w3a-at 498acd501; `build.py --published` run).
+  The outgoing lead played seed 4 to the exit, Normal + Easy, upright + sideways, page errors 0 (stills in the lead's scratch only).
+OPEN PROMISES TO MATT (made 5:05-5:25 PM ET today): 3-1 release PR ready for him to merge by 10 PM ET tonight; the stump fix on his link
+  about 9 PM ET; 3-2 on his link FRI 12-04 6 PM ET; the written plan doc by 6:15 PM ET (Claude Doc https://claude.ai/artifact/W28vNEN3HySrwt6CVX6u9v:
+  s1, s2, s7 filled; s3 World 3 stage by stage, s4 whole game to 12-31, s5 cost, s6 risks still PENDING; s7 still says "3-2 by 3 PM" and
+  "3-1 in the 6 PM batch": both wrong, fix to 6 PM Fri and the 10 PM PR). The plan itself: item 0 below (date fixed 12-31, scope flexes).
+RUNNING MEMBERS (they message '@parent' = the OUTGOING session; the new lead send_messages each one to report to it instead):
+  REL-0106 session_01FhBbYMi3aZjUgJfEFzVQDJ (xhigh): release-0.10.6 = origin/main d64312fb2 + t-kit-w3a 498acd501 + t-eng-easy31-d
+    51d5e00d0, rebuild 3-1's seed list (EASY moves 123 Normal rolls), version + whatsNew (it sends draft lines and WAITS for the lead's
+    word), full gate; candidate green by 9:30 PM ET. Brief: reference/handoffs/briefs-1203/rel0106.txt.
+    The PR is opened by the lead via `gh api` REST, not a draft, only on Matt's word "push" (he said he expects 3-1 out tonight: ask him).
+  READY-32 session_01FhBbYMrCyMbdduA8uvceYK (high): REDIRECTED by message to the REAL 3-2 row (t-kit-w3b-row32 33ccd1045, as t-build-32),
+    not the placeholder draft; checkpoint ~6:45 PM ET (re-apply, tsc, tests), finish ~8 PM ET. The lead re-dates 3-2 at 10 PM and tells Matt.
+  PERCH-e session_01FhBbYM6QhtHnXRguchd4nj (stump fix): take cba0e0656 (removes the ghost vine); fix W5's hard flat bottom edge (soft
+    alpha ramp) and W1's purple smudge; proofs by 8:30 PM ET. Found: catalog_master --merge from parts drops 209 master rows (file R-165.697).
+  Tails to archive after a fresh get_session shows idle / no run / unpushed false: PERCH-d session_01FhBbYNwH6awG54k9R6RDX8,
+    PERCH-c session_01FhBbYNS5BFwLj7nbuhnkHn.
+HELD (do not land): WALL band trim d581d2576 (breaks listed 3-1 seeds 4 and 7 on fresh Normal); the INTRO rise work (t-kit-w3a-rise,
+  cca4cf441: 9 false Easy refusals). Not started: K2 (World 3 READY table from t-design-33-35 / t-design-36-39; no w3.ts edit until
+  t-build-32 lands), E1 (thorn vine, reference/packets/2026-11-25/ENG-VINE.md).
+CHECK-IN: the outgoing lead's one-shot check-in trig_01BR3bDyb3RPm7H4tMH2mMiw (5:45 PM ET) is DISABLED at handover; the new lead arms its own.
+TONIGHT'S COSTS: WALL-g $7.78, INTRO-f $5.97, KIT-at $4.27, KIT-au $2.01, PERCH-b $8.55, WALL-f $11.21.
+
 ## RIGHT NOW (12-03 THURSDAY, written 2:38 PM ET by `date`; the lead session_01FhBbYMA2VnzJXGxeHFhKxi; this block wins over everything below)
 MATT 2:06 PM 'Go ahead and continue' (R-165.682). TOLD MATT: 6 PM the HUD reading floor lands (+ owed stills); TONIGHT 3-1 on his link
 EnK5 with the HUD floor + Dot's climb-down tip (6.5 s, was 17 s), lead plays it to the exit first; FRI 12-04 6 PM the three down-tower
