@@ -1,1 +1,9 @@
 # PLANT on d4497a5dd: npx tsx tools/engine/seedlist.ts 2-2 --check on scratch 35c532b3c = d4497a5dd + the plant (logs/plant-only-refused-2-2-scratch.diff.txt): must FAIL, EXIT 1
+seedlist 2-2: refused 1 of 100 listed: unmendable miss: tower: a run end in the wrong-OPEN band x 1
+  2-2 seed 5 normal: unmendable miss: tower: a run end in the wrong-OPEN band
+  2-2 seed 5 easy: unmendable miss: tower: a run end in the wrong-OPEN band
+seedlist 2-2: the verdicts refuse 0 of 99 listed seeds (the 1 refused above not judged again)
+seedlist 2-2: FAIL
+  2-2 seed 5 normal: refused: tower: unmendable miss: tower: a run end in the wrong-OPEN band: PLANTED on the list's 5th seed: the end x 725 @2407 (left) has the wood at x 597-682 @2390 (24 px) 43 px off it
+  2-2 seed 5 easy: refused: tower: unmendable miss: tower: a run end in the wrong-OPEN band: PLANTED on the list's 5th seed: the end x 725 @2407 (left) has the wood at x 597-682 @2390 (24 px) 43 px off it
+EXIT 1
