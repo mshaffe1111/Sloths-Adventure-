@@ -1,6 +1,6 @@
 # ENG-INTRO31-d: R-165.663, the risen trunk meets the lid rule (rise before the lay, capped by room)
 
-## EXACT NEXT STEP (stamped 3:55 PM ET, Thu 12/3)
+## EXACT NEXT STEP (stamped 4:01 PM ET, Thu 12/3)
 BRANCHES: engine side t-eng-intro31-d. Code at f023b92cd = c's 526e440c9 + rulings (2)(3) in pipeline.ts only; later commits add only
 logs and this REPORT. Kit side t-kit-w3a-rise a1cace2f8 is unchanged (never onto t-kit-w3a).
 DONE this box: step 1 (the facts, accepted by the lead), step 2 (L1 RED on 526e440c9 / GREEN on f023b92cd, accepted), D168 224/224,
@@ -13,7 +13,18 @@ THE LEAD'S RULINGS (12-03, received this box; do not re-ask):
      Accepted only if 3-1 stays clean 24/24 on BOTH settings, w3.test.ts stays 10/10 alone, and the FULL-rise count rises (now Normal
      61 full / 41 capped / 19 flush; Easy 65 / 95 / 25). If clean rolls drop, or any new refusal appears, the numbers go to the lead
      before the change is kept.
-FOUND AT THE LINE, NOT YET SENT IN FULL: the 3-1 draft is a PLAIN down tower (tower.flow 'down', no legs; seed 2 Normal read at the
+THE LEAD'S RULINGS on Easy seed 21 (12-03, set before the split; they stand whatever it shows):
+ (c) THE LESSON TRUNK IS PART OF THE SHAPE, so it is chosen BEFORE the lay with the rest of the rise. The climb-down is taught on a FULL
+     rise (TOWER.rise), never on a capped one. Pick the lesson trunk first (introOf's own order: introTrunk / firstMet by route), and
+     put its full ROOF box into keepOut before the first lay call, so the lay cannot cap it. pipeline.ts, above the towerCatches call.
+ (d) If SECTION wood present before the lay (cause i) already caps every candidate, the roll REFUSES BY NAME ('no full-rise lesson
+     trunk'), counted per setting. It never teaches on a capped trunk and never lowers the full rise to fit.
+ (e) Acceptance adds: an introduce on 24/24 rolls on both settings, or every miss is a named (d) refusal. Any (d) refusal on 3-1 goes to
+     the lead with its seed, setting and the wood that capped it, before it is kept. The bars above stand.
+ (f) PLANT IT FIRST: a toy where the lay would cap the only full-rise candidate, RED on f023b92cd (no introduce, or one on a capped
+     trunk), GREEN on the fix (the lesson trunk keeps its full rise), found by property (D151).
+The lead ACCEPTED the finding below and the plan (step 0 first).
+FOUND AT THE LINE (accepted by the lead): the 3-1 draft is a PLAIN down tower (tower.flow 'down', no legs; seed 2 Normal read at the
 line), so its lay runs ONCE, at the final layCatches(floorY) (pipeline.ts ~3367). The one at ~2863 is endLeg's, for legs only. The rise
 at layCatches' first line therefore ALREADY runs before any lay wood on 3-1. So the 41/95 capped trunks are NOT capped by an earlier lay
 call's wood. They come from either (i) section wood present before the lay, possibly pieces the lay later merges away (towerCatches'
@@ -24,7 +35,8 @@ The next box, in order:
    call rose each one (before-lay vs after-lay), and what capped it (section piece / a piece the lay later removed / the lay's own wood).
    Add a per-call counter to a SCRATCH copy of riseRoomed, as lidFacts31 did, never in the branch. Then build ruling (a) to fit the cause:
    for (ii), a keepOut over each trunk that WILL rise once the lay grows its floor, decided before the lay. Every line goes above the
-   towerCatches call, which stays untouched. Then re-run the acceptance set: riseCounts31 both settings (clean 24/24 each, full count
+   towerCatches call, which stays untouched. With it, rulings (c)-(f): (f)'s toy RED first, then the lesson trunk and (d)'s refusal.
+   Then re-run the acceptance set (introduce on 24/24 both settings, or named (d) refusals, added): riseCounts31 both settings (clean 24/24 each, full count
    up), w3.test.ts alone 10/10, L1 GREEN, D168 224 before the push.
 1. SHOW FIRST, the still pair of the smallest capped rise that REMAINS after (a), upright + sideways, settled by physics, dump numbers
    beside each (feet y, grounded, the trunk's top y, the floor y; CI #127). The lead: "A 48 px rise must read as a tree going on down at
