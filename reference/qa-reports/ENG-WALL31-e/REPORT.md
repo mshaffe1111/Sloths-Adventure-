@@ -58,6 +58,8 @@ BAND.step (it no longer runs on a tree without the mend; the lead's ruling).
 | towerBandFly.test.ts (d's realPlay RED) | tests 2 pass 2 fail 0: `30 fixtures: ends flown 23 (x 3 settings x 20 phases), refused by name 2, ends whose outcome depends on the setting or the phase 0`, EXIT 0 (RED on 2d0fa7435: 7, d's logs/towerBandFly-RED-on-2d0fa7435.txt) | logs/towerBandFly-GREEN-d581d2576.txt |
 | towerBandLay.test.ts (on the physics) | tests 2 pass 2 fail 0: `30 fixtures: laid 28, refused by name 2, band ends left 0`, EXIT 0. Refused: 3-1 L11 Normal (end x 719 @8323, wood 463-691 @8311, 28 px off), L96 Normal (end x 653 @10046, wood 697-877 @10030, 44 px off): both "unmendable miss: a run end in the wrong-OPEN band", both on d's predicted 9 | logs/towerBandLay-GREEN-d581d2576.txt |
 | towerBandEnds.test.ts (b's toys, on the physics) | tests 3 pass 3 fail 0, EXIT 0 | logs/towerBandEnds-GREEN-d581d2576.txt |
+| towerBandEnds.test.ts + the 0-edge toy (the lead's ask: a catch bough 174 px over a run end, the real shape my first edit named, is no cause) | RED on a272ba7e1 (my first edit, its test file swapped in): tests 4 pass 3 fail 1, `not ok 4 - RED then GREEN: a catch bough 174 px over a run end is no band cause`, EXIT 1. GREEN on 5dc57cc0d: tests 4 pass 4 fail 0, EXIT 0 | logs/towerBandEnds-zeroedge-RED-on-a272ba7e1.txt, logs/towerBandEnds-GREEN-5dc57cc0d.txt |
+| D168 again on 5dc57cc0d (a gen2 test file changed) | TOTAL tests=224 pass=224 (expected 224, the same base), EXIT 0 | logs/d168-text-readers-E-5dc57cc0d.txt |
 | tsc | no output, EXIT 0 | (inline) |
 
 ## (c) WHAT MOVES: geodiff, kit merge, mine vs fix (100 layouts x Normal, Easy)
@@ -201,7 +203,7 @@ in keepOut: a box over a bough's trimmed end can take away the only remedy.
 
 - Build a reach function's "none" as no cause, and guard it where it is READ: a reach of 0 fed to a "past by r" test still matches wood
   lying over the end. One run of the realPlay test caught it before any push; a toy with wood high over an end would catch it in seconds
-  (proposed for towerBandEnds: an end with wood 100+ px over it is not in the band).
+  (now planted: towerBandEnds test 4, RED on a272ba7e1, GREEN on 5dc57cc0d).
 - A probe's label is not the engine: flyend's "not landed in 240 frames" was printed for a flight that stood grounded at frame 17,
   because its piece search (12 px) is narrower than Easy's stand-off (15.84). Trace the frames before calling a flight odd.
 - A refusal is not only a count: a refused roll that is on the stage's seed list breaks that list's check (here: it throws on the first

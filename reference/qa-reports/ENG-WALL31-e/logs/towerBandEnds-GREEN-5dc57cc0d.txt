@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: RED: a catch bough whose end stops 34 px from a 90 px block is in the band, named
+ok 1 - RED: a catch bough whose end stops 34 px from a 90 px block is in the band, named
+  ---
+  duration_ms: 1.306764
+  type: 'test'
+  ...
+# Subtest: GREEN: the mend trims the bough until the block is WALL_EDGE clear; the other end and every other catch stay
+ok 2 - GREEN: the mend trims the bough until the block is WALL_EDGE clear; the other end and every other catch stay
+  ---
+  duration_ms: 1.870118
+  type: 'test'
+  ...
+# Subtest: RED then GREEN: a bough 23 px past a block end, 9 px up: named, then slid or trimmed its step reach by rise clear
+ok 3 - RED then GREEN: a bough 23 px past a block end, 9 px up: named, then slid or trimmed its step reach by rise clear
+  ---
+  duration_ms: 0.310958
+  type: 'test'
+  ...
+# Subtest: RED then GREEN: a catch bough 174 px over a run end is no band cause (its step reach is 0), the lay unchanged
+ok 4 - RED then GREEN: a catch bough 174 px over a run end is no band cause (its step reach is 0), the lay unchanged
+  ---
+  duration_ms: 0.450402
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 135.76862
+EXIT 0

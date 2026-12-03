@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: the game's main script reaches no list file by a static import; the index loads each list lazily (planted)
+ok 1 - the game's main script reaches no list file by a static import; the index loads each list lazily (planted)
+  ---
+  duration_ms: 117.66999
+  type: 'test'
+  ...
+# Subtest: every stage in the index has its list file, and the index's own size does not depend on a list's length
+ok 2 - every stage in the index has its list file, and the index's own size does not depend on a list's length
+  ---
+  duration_ms: 0.240687
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 228.957672

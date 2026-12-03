@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: every page is complete: an id, a chapter, words and moves for touch, pad and keyboard
+ok 1 - every page is complete: an id, a chapter, words and moves for touch, pad and keyboard
+  ---
+  duration_ms: 1.289507
+  type: 'test'
+  ...
+# Subtest: every lesson card the game can show opens a journal page
+ok 2 - every lesson card the game can show opens a journal page
+  ---
+  duration_ms: 0.255515
+  type: 'test'
+  ...
+# Subtest: every tip a page waits for is one the game really says
+ok 3 - every tip a page waits for is one the game really says
+  ---
+  duration_ms: 1750.656557
+  type: 'test'
+  ...
+# Subtest: a new player has only the basics; the game teaching something opens its page
+ok 4 - a new player has only the basics; the game teaching something opens its page
+  ---
+  duration_ms: 1.345881
+  type: 'test'
+  ...
+# Subtest: new pages are announced once, and an older save meeting the journal is not flooded
+ok 5 - new pages are announced once, and an older save meeting the journal is not flooded
+  ---
+  duration_ms: 0.466972
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2540.674329
