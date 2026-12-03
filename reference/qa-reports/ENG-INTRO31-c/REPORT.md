@@ -19,8 +19,8 @@ The next box, in order (after the ruling):
    as a tracked background task, never cut by a timeout):
    - DONE at the line: lock on 526e440c9, 'wrote 3264 builds of 102 stages', EXIT 0; lockdiff against the 1451a3bfa base: 0 stages
      moved (logs/lockdiff-base-vs-526e440c9.txt). The 3-1 draft is not in the lock: w3.test is the reader that builds it.
-   - logs/readers-bfda46e69-wt/summary.txt: w3 7/10 RED (above), qaW123 8/8 (= base); towerBots, tower and climbDownRisen were still
-     running at the line (base: towerBots 9, tower 60). towerBots finished: 9/9 (= base).
+   - DONE: the 20 tower.ts readers on bfda46e69, each alone, 184 of the base's 187: every file = base except w3 7/10 (above).
+     qaW123 8, towerBots 9, tower 60, climbDownRisen 4/4 (logs/readers-bfda46e69-wt/summary.txt; the rest above)..
    - logs/downReach-bfda46e69.txt: by data, every stage the engine.ts down rule reaches. Every SHIPPED stage it lists (1-x, 2-x) gets
      `npx tsx tools/engine/seedlist.ts <id> --check` and castBots on its reached layouts, on 1451a3bfa and on 526e440c9 (D170): the down
      rule changes play there without moving the lock.
