@@ -1,0 +1,22 @@
+0 ok 86 W 1280
+1 ok 75 W 1280
+2 THREW tower: unmendable miss: tower: a blind running walk-off off the piece at x 672-831, y 5804: 462 px to its landing (in view: within 300) W 1280
+3 THREW tower: unmendable miss: tower: a blind running walk-off off the piece at x 677-824, y 5675: 462 px to its landing (in view: within 300) W 1280
+4 THREW tower: unmendable miss: tower: a blind running walk-off off the piece at x 668-827, y 5710: 463 px to its landing (in view: within 300) W 1280
+5 ok 69 W 1280
+6 ok 64 W 1280
+7 ok 70 W 1280
+8 ok 35 W 1280
+9 THREW tower: unmendable miss: tower: a blind drop off the piece at x 662-862, y 2668: 513 px to its landing (in view: within 300) W 1280
+10 ok 86 W 1280
+11 ok 75 W 1280
+12 THREW tower: unmendable miss: tower: a blind running walk-off off the piece at x 672-831, y 5804: 462 px to its landing (in view: within 300) W 1280
+13 THREW tower: unmendable miss: tower: a blind running walk-off off the piece at x 677-824, y 5675: 462 px to its landing (in view: within 300) W 1280
+14 THREW tower: unmendable miss: tower: a blind running walk-off off the piece at x 668-827, y 5710: 463 px to its landing (in view: within 300) W 1280
+15 ok 69 W 1280
+16 ok 64 W 1280
+17 ok 70 W 1280
+18 ok 35 W 1280
+19 THREW tower: unmendable miss: tower: a blind drop off the piece at x 662-862, y 2668: 513 px to its landing (in view: within 300) W 1280
+20 ok 75 W 1280
+EXIT 0
