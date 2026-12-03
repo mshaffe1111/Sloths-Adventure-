@@ -1,0 +1,110 @@
+the guard as committed next, against a box-cut mutant of 79f9f6344's protoArt.ts (never committed):
+diff --git a/src/game/protoArt.ts b/src/game/protoArt.ts
+index d4da6b527..99cea4394 100644
+--- a/src/game/protoArt.ts
++++ b/src/game/protoArt.ts
+@@ -1057,7 +1057,7 @@ function perchBody(img: HTMLImageElement, f: ProtoFrame, k: number, wy: number,
+       c2.rect(0, top + (soft * i) / steps, f.w, i < steps - 1 ? soft / steps : f.h);
+       c2.clip();
+       c2.globalAlpha = (i + 1) / steps;
+-      for (let y = phase - (th - 6 / k); y < f.h; y += th - 6 / k) if (y + th > top) c2.drawImage(t.img, t.f.x, t.f.y, t.f.w, t.f.h, tx - tw / 2, y, tw, th);
++      for (let y = phase - (th - 6 / k); y < f.h; y += th - 6 / k) if (y + th > top) c2.fillRect(tx - tw / 2, y, tw, th);
+       c2.restore();
+     }
+     // its lower part faded out to nothing by `stop` (solid to PERCH_FADE_FROM of the body under the walk line)
+TAP version 13
+# Subtest: a perch frame whose body would end in open air is faded over its lower part and drawn behind the climb trunk (R-165.687 rule c)
+ok 1 - a perch frame whose body would end in open air is faded over its lower part and drawn behind the climb trunk (R-165.687 rule c)
+  ---
+  duration_ms: 163.567264
+  type: 'test'
+  ...
+# Subtest: a see-through climb shows the perch body through its gaps: the cut is by the climb picture's alpha, not its box (R-165.687)
+not ok 2 - a see-through climb shows the perch body through its gaps: the cut is by the climb picture's alpha, not its box (R-165.687)
+  ---
+  duration_ms: 9.713465
+  type: 'test'
+  location: '/home/user/wt-guard/src/game/perchBody.test.ts:135:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    18 perch bodies cut by the climb's box, not its picture:
+    W1 box 1165-1280: only 0 of 266 rows of the body survive between the rails (cut by the climb's box, not its picture)
+    W1 box 195-415: only 0 of 266 rows of the body survive between the rails (cut by the climb's box, not its picture)
+    W2 box 1165-1280: only 0 of 315 rows of the body survive between the rails (cut by the climb's box, not its picture)
+    W2 box 195-415: only 0 of 337 rows of the body survive between the rails (cut by the climb's box, not its picture)
+    W3 box 1165-1280: only 0 of 345 rows of the body survive between the rails (cut by the climb's box, not its picture)
+    W3 box 195-415: only 0 of 345 rows of the body survive between the rails (cut by the climb's box, not its picture)
+    W4 box 1165-1280: only 0 of 258 rows of the body survive between the rails (cut by the climb's box, not its picture)
+    W4 box 195-415: only 0 of 258 rows of the body survive between the rails (cut by the climb's box, not its picture)
+    W6 box 1165-1280: only 0 of 187 rows of the body survive between the rails (cut by the climb's box, not its picture)
+    W6 box 195-415: only 0 of 187 rows of the body survive between the rails (cut by the climb's box, not its picture)
+    W7 box 1165-1280: only 0 of 235 rows of the body survive between the rails (cut by the climb's box, not its picture)
+    W7 box 195-415: only 0 of 235 rows of the body survive between the rails (cut by the climb's box, not its picture)
+    W8 box 1165-1280: only 0 of 299 rows of the body survive between the rails (cut by the climb's box, not its picture)
+    W8 box 195-415: only 0 of 299 rows of the body survive between the rails (cut by the climb's box, not its picture)
+    W9 box 1165-1280: only 0 of 329 rows of the body survive between the rails (cut by the climb's box, not its picture)
+    W9 box 195-415: only 0 of 329 rows of the body survive between the rails (cut by the climb's box, not its picture)
+    W10 box 1165-1280: only 0 of 377 rows of the body survive between the rails (cut by the climb's box, not its picture)
+    W10 box 195-415: only 0 of 377 rows of the body survive between the rails (cut by the climb's box, not its picture)
+    + actual - expected
+    
+    + [
+    +   "W1 box 1165-1280: only 0 of 266 rows of the body survive between the rails (cut by the climb's box, not its picture)",
+    +   "W1 box 195-415: only 0 of 266 rows of the body survive between the rails (cut by the climb's box, not its picture)",
+    +   "W2 box 1165-1280: only 0 of 315 rows of the body survive between the rails (cut by the climb's box, not its picture)",
+    +   "W2 box 195-415: only 0 of 337 rows of the body survive between the rails (cut by the climb's box, not its picture)",
+    +   "W3 box 1165-1280: only 0 of 345 rows of the body survive between the rails (cut by the climb's box, not its picture)",
+    +   "W3 box 195-415: only 0 of 345 rows of the body survive between the rails (cut by the climb's box, not its picture)",
+    +   "W4 box 1165-1280: only 0 of 258 rows of the body survive between the rails (cut by the climb's box, not its picture)",
+    +   "W4 box 195-415: only 0 of 258 rows of the body survive between the rails (cut by the climb's box, not its picture)",
+    +   "W6 box 1165-1280: only 0 of 187 rows of the body survive between the rails (cut by the climb's box, not its picture)",
+    +   "W6 box 195-415: only 0 of 187 rows of the body survive between the rails (cut by the climb's box, not its picture)",
+    +   "W7 box 1165-1280: only 0 of 235 rows of the body survive between the rails (cut by the climb's box, not its picture)",
+    +   "W7 box 195-415: only 0 of 235 rows of the body survive between the rails (cut by the climb's box, not its picture)",
+    +   "W8 box 1165-1280: only 0 of 299 rows of the body survive between the rails (cut by the climb's box, not its picture)",
+    +   "W8 box 195-415: only 0 of 299 rows of the body survive between the rails (cut by the climb's box, not its picture)",
+    +   "W9 box 1165-1280: only 0 of 329 rows of the body survive between the rails (cut by the climb's box, not its picture)",
+    +   "W9 box 195-415: only 0 of 329 rows of the body survive between the rails (cut by the climb's box, not its picture)",
+    +   "W10 box 1165-1280: only 0 of 377 rows of the body survive between the rails (cut by the climb's box, not its picture)",
+    +   "W10 box 195-415: only 0 of 377 rows of the body survive between the rails (cut by the climb's box, not its picture)"
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "W1 box 1165-1280: only 0 of 266 rows of the body survive between the rails (cut by the climb's box, not its picture)"
+    1: "W1 box 195-415: only 0 of 266 rows of the body survive between the rails (cut by the climb's box, not its picture)"
+    2: "W2 box 1165-1280: only 0 of 315 rows of the body survive between the rails (cut by the climb's box, not its picture)"
+    3: "W2 box 195-415: only 0 of 337 rows of the body survive between the rails (cut by the climb's box, not its picture)"
+    4: "W3 box 1165-1280: only 0 of 345 rows of the body survive between the rails (cut by the climb's box, not its picture)"
+    5: "W3 box 195-415: only 0 of 345 rows of the body survive between the rails (cut by the climb's box, not its picture)"
+    6: "W4 box 1165-1280: only 0 of 258 rows of the body survive between the rails (cut by the climb's box, not its picture)"
+    7: "W4 box 195-415: only 0 of 258 rows of the body survive between the rails (cut by the climb's box, not its picture)"
+    8: "W6 box 1165-1280: only 0 of 187 rows of the body survive between the rails (cut by the climb's box, not its picture)"
+    9: "W6 box 195-415: only 0 of 187 rows of the body survive between the rails (cut by the climb's box, not its picture)"
+    10: "W7 box 1165-1280: only 0 of 235 rows of the body survive between the rails (cut by the climb's box, not its picture)"
+    11: "W7 box 195-415: only 0 of 235 rows of the body survive between the rails (cut by the climb's box, not its picture)"
+    12: "W8 box 1165-1280: only 0 of 299 rows of the body survive between the rails (cut by the climb's box, not its picture)"
+    13: "W8 box 195-415: only 0 of 299 rows of the body survive between the rails (cut by the climb's box, not its picture)"
+    14: "W9 box 1165-1280: only 0 of 329 rows of the body survive between the rails (cut by the climb's box, not its picture)"
+    15: "W9 box 195-415: only 0 of 329 rows of the body survive between the rails (cut by the climb's box, not its picture)"
+    16: "W10 box 1165-1280: only 0 of 377 rows of the body survive between the rails (cut by the climb's box, not its picture)"
+    17: "W10 box 195-415: only 0 of 377 rows of the body survive between the rails (cut by the climb's box, not its picture)"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-guard/src/game/perchBody.test.ts:226:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 382.957481
+EXIT 1

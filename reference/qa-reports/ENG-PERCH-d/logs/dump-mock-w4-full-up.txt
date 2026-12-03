@@ -1,0 +1,2 @@
+{"id":"4-2","layout":1,"diff":"normal","ori":"up","piece":"8","mock":{"full":true},"playerH":48,"playerTop":329,"feetY":377,"feetX":1183.8473984817974,"grounded":true,"climbing":false,"pieceTop":329,"pieceX0":1081.8473984817974,"pieceX1":1251.8473984817974,"trunkX":1121.8473984817974,"trunkFoot":574,"perchDrawn":true,"viaBake":true,"frameRect":[977,185,340,425],"k":1,"walkLineY":329,"frameBottomY":610,"walkSpan":[1078,1228],"boughBarkTopY":329.8,"cam":{"x":1042,"y":0,"zoom":1},"offset":0}
+EXIT 0
