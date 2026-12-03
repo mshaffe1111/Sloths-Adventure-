@@ -8,7 +8,7 @@
  *
  * Nothing here names a stage, a seed or a place: a tower's width is its world's data (WorldManifest.tower).
  */
-import { PHYS, DOUBLE_RISE, reachJump, ASSIST, JUMP_RISE, STAND_SIDE, WALL_H } from '../physics.ts';
+import { PHYS, DOUBLE_RISE, reachJump, ASSIST, JUMP_RISE, STAND_SIDE, WALL_H, SIM_DTS } from '../physics.ts';
 import type { Platform, Vine } from '../types.ts';
 import type { LocalLayout } from './pipeline.ts';
 import { climbX, CLIMB_CLEAR, ledgeOut, vaultSide } from '../vineTop.ts';
@@ -1463,18 +1463,27 @@ const SLOT = { step: 8, walk: 21, clear: 42 + 24 } as const;
 
 /**
  * A WALLED end: going down, the end of the run of wood at height `y` (its end at `end`, stepping off toward `dir`) is no way off when
- * other wood, not level with it (past SLOT.step), lies within his half-width past that end (WALLED_HALF: he drops once his middle is
+ * other wood, not level with it (past SLOT.step), lies within reach past that end (the engine's wall, below: he drops once his middle is
  * past the end) with its own body (its top to its underside) inside his (BODY_H over his feet): he walks into its side and stands
  * there. 28 px past an end, 8 px into his height, he goes by (the same lay's Normal 22, y 11421). ENG-DOWNBOT's catch across a
  * climb vine (stopVines) was laid 17 px from a 90 px log 73 px over it (the drafted 3-1 Normal 22) and flush with a bough 62 px over it
  * (Easy 37): handOn and the route stepped off that end, and the kid, the middle and the adult stood at it, turning, until rescued (the
  * rescue kinds 'a waist-high step ahead, a drop ahead, a trunk beside him', new on every x40 since the merge, ENG-DARK box 17).
  */
-/** his half-width (engine.ts: the player is 44 px wide): how far past an end his body still reaches when he starts to drop */
-const WALLED_HALF = 22;
-export function walledEnd(platforms: ReadonlyArray<Pick<Platform, 'x' | 'y' | 'width' | 'type'> & { height?: number }>, end: number, dir: -1 | 1, y: number): boolean {
-  const a = dir < 0 ? end - WALLED_HALF : end, b = dir < 0 ? end : end + WALLED_HALF;
-  return platforms.some((q) => q.type !== 'fragile' && q.type !== 'bouncy' && q.y < y - SLOT.step && q.y + (q.height ?? 24) > y - BODY_H
+/** (R-165.672, ENG-WALL31-a) THE ENGINE'S REAL WALL (engine.ts "Solid ground blocks", physics.ts blockBeside): only a 'solid', unbroken
+ *  piece at least WALL_H (50 px) thick stops him, and only with its body inside his (its top over his feet by more than 6 px, its
+ *  underside under his head, BODY_H). A thinner bough is no wall: he walks through it (realPlay: a 40 px bough whose top is 31 px over
+ *  his feet, flush with the end, does not stop him, he leaves at x 653.7 and falls; a 90 px log there stops him at x 696). It stops
+ *  his middle WALL_HALF (19 px) short of its face, and he stands while his middle is within `hang` of the end (HANG.fall, Normal, the
+ *  least: an end walled on Normal is walled on Easy too), so a face up to WALL_HALF + hang past the end walls it. The wall pass meets
+ *  him with a frame's gravity already in his feet (WALL_SINK: PHYS.gravDown x dt^2, the larger step, 2.8 px at 30 fps; realPlay: a log
+ *  whose underside is 1-2 px into his head does not stop him, 3 px does), so his head line is that much lower. Both read the FEWEST walls
+ *  (the tower's rule for a fall that must be caught, HANG): an end the engine might walk him off is judged, never skipped.
+ *  reference/qa-reports/ENG-WALL31-a probe/wallfly.mts flies every shape. */
+const WALL_SINK = Math.max(...SIM_DTS.map((dt) => PHYS.gravDown * dt * dt));
+export function walledEnd(platforms: ReadonlyArray<Pick<Platform, 'x' | 'y' | 'width' | 'type'> & { height?: number; broken?: boolean }>, end: number, dir: -1 | 1, y: number, hang: number = HANG.fall): boolean {
+  const reach = WALL_HALF.px + hang, a = dir < 0 ? end - reach : end, b = dir < 0 ? end : end + reach;
+  return platforms.some((q) => q.type === 'solid' && !q.broken && (q.height ?? 24) >= WALL_H && q.y < y - SLOT.step && q.y + (q.height ?? 24) > y + WALL_SINK - BODY_H
     && q.x < b && q.x + q.width > a);
 }
 

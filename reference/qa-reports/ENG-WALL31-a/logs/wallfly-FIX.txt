@@ -1,0 +1,12 @@
+AGREE  engine OPEN (he falls) | walledEnd OPEN | ENG-LINE31-h 40 px bough, top 31 up, flush (its bottom 9 px under his feet)
+AGREE  engine WALLED (stops at x 696.0, y 1331.0) | walledEnd WALLED | ENG-LINE31-h 90 px log, top 31 up, flush
+AGREE  engine WALLED (stops at x 680.0, y 1331.0) | walledEnd WALLED | tower.test pin: 90 px log 73 px up, 17 px off the end
+AGREE  engine OPEN (he falls) | walledEnd OPEN | tower.test pin: 24 px bough 62 px up, flush
+AGREE  engine OPEN (he falls) | walledEnd OPEN | tower.test pin: 24 px bough 62 px up, 28 px off
+AGREE  engine OPEN (he falls) | walledEnd OPEN | 49 px block, top 31 up, flush (one under the wall height)
+AGREE  engine WALLED (stops at x 696.0, y 1331.0) | walledEnd WALLED | 50 px block, top 31 up, flush (the wall height)
+AGREE  engine WALLED (stops at x 667.0, y 1331.0) | walledEnd WALLED | 90 px log, 30 px off the end (inside 19 + 11.4)
+DIFFER engine WALLED (stops at x 666.0, y 1331.0) | walledEnd OPEN | 90 px log, 31 px off the end (past 19 + 11.4)
+AGREE  engine OPEN (he falls) | walledEnd OPEN | 90 px log, its bottom 1 px over his head (top 91+48 up)
+DIFFER engine OPEN (he falls) | walledEnd WALLED | 90 px log, its bottom 1 px into his head
+EXIT 0

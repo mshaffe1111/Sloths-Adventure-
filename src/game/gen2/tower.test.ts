@@ -292,7 +292,8 @@ test('a walled end is no way off: a catch whose only end over its storey is wall
   assert.match(named[0], /the catch at x 408-588, y 753, where the vine at x 500 stops, hands him past its storey at y 927/);
   assert.deepEqual(towerHandOns(turn, [c, storey, floor], 1280), [], 'without the log the left end hands him on');
   assert.equal(walledEnd([log], 408, -1, 753), true, '17 px from a 90 px log 73 px up: walled');
-  assert.equal(walledEnd([solid(150, 691, 258, 2)], 408, -1, 753), true, 'flush with a bough 62 px up: walled');
+  // (R-165.672, ENG-WALL31-a: re-flown on realPlay, probe/wallfly.mts: a 24 px bough is no wall to the engine, he walks under it and falls)
+  assert.equal(walledEnd([solid(150, 691, 258, 2)], 408, -1, 753), false, 'flush with a 24 px bough 62 px up: OPEN (no wall under WALL_H)');
   assert.equal(walledEnd([solid(100, 691, 280, 2)], 408, -1, 753), false, '28 px off: he goes by');
   assert.equal(walledEnd([solid(100, 753, 300, 2)], 408, -1, 753), false, 'level wood: a run on, not a wall');
 });
@@ -1273,4 +1274,20 @@ test('towerDescents marks a descent onto a hurt piece `hurt` (R-165.604 (b)): of
   const off = (end: number) => d.find((q) => q.end === end);
   assert.deepEqual([off(300)?.y1, !!off(300)?.hurt, off(388)?.y1, !!off(388)?.hurt], [1160, false, 1160, false], `the hollow's own lips: ${JSON.stringify(d)}`);
   assert.deepEqual([off(760)?.y1, off(760)?.hurt], [1600, true], `the storey over the shelf: ${JSON.stringify(d)}`);
+});
+
+// (R-165.672, ENG-WALL31-a) walledEnd reads the ENGINE'S wall, flown on realPlay each way (reference/qa-reports/ENG-WALL31-a
+// probe/wallfly.mts, Normal 3-1, walking left off 678 @1331): a 40 px bough whose top is 31 px up, flush with the end, does not stop him
+// (he falls: OPEN); a 90 px log there stops him at x 696 (WALLED); a 50 px block (WALL_H) stops him, a 49 px one does not; a log 30 px
+// off the end still stops him (19 px half + his hang). RED on 1451a3bfa (the bough and the 49 px block read walled, the 30 px log open).
+test('R-165.672: walledEnd reads the engine\'s real wall: a bough under WALL_H he walks under is an OPEN end, a log that stops him is WALLED (realPlay-flown shapes)', () => {
+  const box = (x0: number, x1: number, top: number, h: number) => ({ ...solid(x0, top, x1 - x0, 2), height: h }) as Platform;
+  assert.equal(walledEnd([box(549, 677, 1300, 40)], 678, -1, 1331), false, '40 px bough, top 31 up, flush: he walks under it and falls (OPEN)');
+  assert.equal(walledEnd([box(549, 677, 1300, 90)], 678, -1, 1331), true, '90 px log, top 31 up, flush: he stops at x 696 (WALLED)');
+  assert.equal(walledEnd([box(549, 677, 1300, 49)], 678, -1, 1331), false, '49 px block: no wall (OPEN)');
+  assert.equal(walledEnd([box(549, 677, 1300, 50)], 678, -1, 1331), true, '50 px block (WALL_H): WALLED');
+  assert.equal(walledEnd([box(549, 648, 1300, 90)], 678, -1, 1331), true, '90 px log 30 px off the end: he stops at x 667 (WALLED)');
+  assert.equal(walledEnd([{ ...box(549, 677, 1300, 90), type: 'fragile' } as Platform], 678, -1, 1331), false, 'a crumbling piece is no wall');
+  assert.equal(walledEnd([box(800, 950, 1300, 90)], 904, 1, 1331), true, 'the mirror: a log flush past a right end');
+  assert.equal(walledEnd([box(800, 950, 1300, 40)], 904, 1, 1331), false, 'the mirror: a bough past a right end');
 });
