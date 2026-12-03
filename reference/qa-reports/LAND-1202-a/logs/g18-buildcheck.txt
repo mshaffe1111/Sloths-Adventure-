@@ -1,0 +1,8 @@
+# cmd: node tools/perf/buildcheck.mjs
+# tree: 575cee15580c (code = batch e93f25a1a; later commits add only reference/qa-reports/LAND-1202-a)
+# start: 6:09:21 PM ET Wed 12-02
+buildcheck (1-1, budget p95 <= 150 ms at CPU x4): FAIL
+  normal: p50 69 ms, p95 177 ms, max 208 ms (30 builds, CPU x4)  OVER 150 ms
+  easy: p50 55 ms, p95 94 ms, max 107 ms (30 builds, CPU x4)
+# end: 6:09:30 PM ET (10 s)
+EXIT 1

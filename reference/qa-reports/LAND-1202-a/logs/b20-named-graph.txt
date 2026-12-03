@@ -1,0 +1,99 @@
+# cmd: bash /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/laneB/20-named-graph.sh
+# tree: 44ef11445ec7 (code = batch e93f25a1a; later commits add only reference/qa-reports/LAND-1202-a)
+# start: 6:34:58 PM ET Wed 12-02
+TAP version 13
+# Subtest: the graphs vary roll to roll, and every roll keeps the order rules and the brief
+ok 1 - the graphs vary roll to roll, and every roll keeps the order rules and the brief
+  ---
+  duration_ms: 25870.810646
+  type: 'test'
+  ...
+# Subtest: a teach node holds the section that teaches its move, a fork node a two-road section; nothing uses a move before its teach
+ok 2 - a teach node holds the section that teaches its move, a fork node a two-road section; nothing uses a move before its teach
+  ---
+  duration_ms: 3007.900414
+  type: 'test'
+  ...
+# Subtest: Easy lays Normal's graph
+ok 3 - Easy lays Normal's graph
+  ---
+  duration_ms: 11462.971381
+  type: 'test'
+  ...
+# Subtest: a stage with no brief, or a world with no graphs, takes the SPINE
+ok 4 - a stage with no brief, or a world with no graphs, takes the SPINE
+  ---
+  duration_ms: 188.189988
+  type: 'test'
+  ...
+# Subtest: length from the chunk count: quiet nodes and forks hold one section, every node at least one, no section twice (the hard no-repeat)
+ok 5 - length from the chunk count: quiet nodes and forks hold one section, every node at least one, no section twice (the hard no-repeat)
+  ---
+  duration_ms: 72113.234134
+  type: 'test'
+  ...
+# Subtest: a windowed section stands only in its stretch of the stage
+ok 6 - a windowed section stands only in its stretch of the stage
+  ---
+  duration_ms: 69704.065888
+  type: 'test'
+  ...
+# Subtest: the cadence: a hard node climbs, then its last section cools
+ok 7 - the cadence: a hard node climbs, then its last section cools
+  ---
+  duration_ms: 74649.575894
+  type: 'test'
+  ...
+# Subtest: the content deal: every content node typed, the counts the deal's give or take 1, no type over 40% or on two neighbours, floating only late
+ok 8 - the content deal: every content node typed, the counts the deal's give or take 1, no type over 40% or on two neighbours, floating only late
+  ---
+  duration_ms: 29585.165893
+  type: 'test'
+  ...
+# Subtest: a required section stands in its own reward node (the key's H), right before the signature, in the last third
+ok 9 - a required section stands in its own reward node (the key's H), right before the signature, in the last third
+  ---
+  duration_ms: 76975.761227
+  type: 'test'
+  ...
+# Subtest: a section whose laid exit leaves the corridor is swapped, never kept, whatever exitDy it declares
+ok 10 - a section whose laid exit leaves the corridor is swapped, never kept, whatever exitDy it declares
+  ---
+  duration_ms: 1120.442174
+  type: 'test'
+  ...
+# Subtest: a roll its rules cannot fill FAILS, the missing piece named (Law 22): a required section whose move is never taught, never an exception
+ok 11 - a roll its rules cannot fill FAILS, the missing piece named (Law 22): a required section whose move is never taught, never an exception
+  ---
+  duration_ms: 17333.072506
+  type: 'test'
+  ...
+# Subtest: V19: in a trend-up stage the node after a descent in the last third takes a rising section, by rule (graph C, 8 seeds)
+ok 12 - V19: in a trend-up stage the node after a descent in the last third takes a rising section, by rule (graph C, 8 seeds)
+  ---
+  duration_ms: 16809.503417
+  type: 'test'
+  ...
+# Subtest: the clue (R-165.31): a bootprint decor socket on the end log is filled every roll, once, reported as dressing at the log's top
+ok 13 - the clue (R-165.31): a bootprint decor socket on the end log is filled every roll, once, reported as dressing at the log's top
+  ---
+  duration_ms: 2826.288388
+  type: 'test'
+  ...
+# Subtest: a rolled stage that climbs past the camera's reach is moved down whole: its highest platform, pickup and totem sit inside it
+ok 14 - a rolled stage that climbs past the camera's reach is moved down whole: its highest platform, pickup and totem sit inside it
+  ---
+  duration_ms: 2787.590611
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 404987.51737
+# end: 6:41:44 PM ET (406 s)
+EXIT 0

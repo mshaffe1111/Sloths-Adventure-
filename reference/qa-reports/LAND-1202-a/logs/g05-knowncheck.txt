@@ -1,0 +1,17 @@
+# cmd: node tools/perf/knowncheck.mjs
+# tree: e93f25a1aaea (code = batch e93f25a1a; later commits add only reference/qa-reports/LAND-1202-a)
+# start: 5:35:09 PM ET Wed 12-02
+known-list check against d64312fb
+✓ tools/perf/clipknown.json: 44 entries
+✓ src/game/playerText.known.json: 4 entries
+✓ tools/perf/limits.json: 14 entries
+✓ tools/engine/generality.known.json: 26 entries
+✓ src/game/ciTests.known.json: 16 entries
+✓ tools/difficulty/coverage.known.json: 6 entries
+✓ tools/engine/paintcheck.known.json: 383 entries
+✓ tools/engine/depthSteps.known.json: 0 entries
+✓ src/game/heroBody.known.json: 2 entries
+✓ src/game/artUse.allow.json: 210 entries
+PASS
+# end: 5:35:09 PM ET (0 s)
+EXIT 0

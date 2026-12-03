@@ -1,0 +1,1 @@
+# MOVED after the lock finished (see laneB.sh.txt): p17-p20 were the pool queue tail; the pool runs a stub for each that prints MOVED (its p-log is NOT a result); the real commands run in lane B, logs b17-b20.
