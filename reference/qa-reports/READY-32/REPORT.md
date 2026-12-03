@@ -29,7 +29,7 @@ See "EXIT STATE" at the bottom (written last).
 - **Inherited, the same on the untouched base 498acd501 (tests/BASE-*):** darkBots 1/39 ('draft: 3-1 has no draft row': 3-1 was listed, the
   test still readies it as a draft), sporeBots 0/7 ('the draft's roll 1 has its dark drop at (846, 927), its landing's light asleep'), w3Tower
   11/2 (3-1's tests 4 and 5), libstage.test 3/1 ('3-1: clean on both = listed'). Base w3Noise 14/0 (so its red on e43388f51 was the re-apply's).
-- w3Teach32's red on 2d846198e, two causes: '3-2.teach.still' on no laid tip socket on 10 of 16 rolls (NEW, §4 item 2) and '3-2.teach.glow'
+- w3Teach32's red on 2d846198e, two causes: '3-2.teach.still' on no laid tip socket on 10 of 16 rolls (NEW, §4 D1) and '3-2.teach.glow'
   has one hurting thing between, 6 of 16 (R-165.638, the top-up ocelot).
 - The full unit suite (CI's 6 shards): see EXIT STATE.
 
@@ -77,27 +77,43 @@ Every miss traced (carry/castbots-3-2-rows.jsonl.txt + carry/slots-3-2.jsonl.txt
 - The kid's ocelot hits (81 N, 79 E) and the child's 163 / 23 lives on Normal pass the stage; Normal is not softened for the child (level.md
   rule 4), but the lead should see the count.
 
-## 4. What 3-2 still needs to list (ranked; R-id where the roadmap has one, NEW = needs one; ENGINE = not for t-build-32)
-1. **ENGINE, NEW: the quiet line's route takes no root** (§2 cause 2; route.ts:189-197). Every root brick, every seed, 4.2-8.7 s. FIRST the
-   lead's ruling 'is a creep a beat'; then S (a root edge in the inspector's route + a planted test; every root stage, World 3 and later) or
-   M (beats on every root floor: World-3-wide data).
-2. **3-2 data, NEW: '3-2.teach.still' unsaid on 10/16 rolls** (w3Teach32): n5 'Pc1>' rolls the kit's newer climbs (w3-rise-climb*,
-   w3-fall-climb*: w3LevelBricks.ts), and kitLib32's climb32 copies only W3_CLIMBS. S (every climb a 'c' node can roll carries the line).
-3. **ENGINE, R-165.616: growPlan's empty second den** (§2 cause 1). Engine, 1 h; D170 lock + castBots on every shipped stage it moves.
-4. **World 3 brick, NEW: no floor under w3-prowl-climb-high(-dark)'s top** (§3 B): 455 px open under the shelf and branch, a walk-off pit in the
-   dark: 6 lives on Normal over 2 seeds, 4 rescues. S (a floor under the top, or the branch level with the shelf). World-3-wide (W3_CLIMBS).
-5. **World 3 brick, NEW: the dark shelves strand him at the far wall** (§3 A, 5 runs on 4 seeds). S-M: a way up at the far end (a step, a root
-   to the bank) after a trace that settles bot or brick. World-3-wide (w3Shelves is the shared 'f'). The slabs also float in mid-air (stills
-   x12100 both ways): **R-165.646** (art).
-6. **ENGINE, R-165.638: the top-up ocelot inside the glow teach window** (w3Teach32 6/16; topUpFoes pipeline.ts:4279 takes main pieces, sees
-   no teach window).
-7. **3-2 data + ENGINE R-165.640: Easy lays Normal's 8 ocelots** (12/12 both settings). 3-2.md asks C one and S one on Easy; the root bricks'
-   watchers are `easy: 'soften'` (w3.ts watcherAt). S for the data; R-165.640 for the Easy cut that re-stands asked animals.
-8. **World 3 data, NEW: 'Pg1>' (beat 2, the design's lit 'moss floor, rests') lays a DARK, EMPTY ocelot floor on 10/12 rolls**
-   (prowl-pair-dark 8, prowl-floor-dark 2): dark before the first '#dark' beat, and an animal's floor with no animal. A plain lit World 3 'g'
-   brick for unasked nodes; the dark twins kept to nodes that ask '#dark'. S, World-3-wide.
-9. **Art, World-3-wide: the root's look** (stills x1960, x9500, x18050): World 1's twisted vine rope, bright yellow-green when lit, no ends in the
-   rock (3-2.md: game/w7/vine-anchors, darkened). In the all-dark X root it is a faint line under the HUD's own vine border. S.
+## 4. THE HAND-OFF: what 3-2 still needs to list (ranked; the lead, 12-03: 3-2 is NOT ready to build; nothing below is fixed on t-build-32)
+'Other stages' is read from the kit: every World 3 level brick (W3_LEVEL: the prowl floors, W3_CLIMBS, w3LevelBricks, W3_FLOATS, W3_ROOTS)
+has `feel: W3_LEVEL_STAGES` = 3-2, 3-3, 3-6, 3-7, 3-8, 3-9 (w3.ts W3_LEVEL_STAGES); the towers 3-1, 3-4, 3-5 never draw them. Only 3-1 has a
+stage-table row today; the others will roll these bricks when they get theirs.
+
+| # | Item | Where it bites | Evidence (file) | Rolls / seeds | Size | Other stages |
+|---|---|---|---|---|---|---|
+| E2 | **RULED by the lead 12-03: a creep along a root IS a beat, like any rope crossing; the `a === b` skip is a TOOL GAP: a route edge for every root stage (engine line).** The quiet line's route never takes a root | tools/inspect/route.ts:189-197 (`if (a === b) continue`: a root's two ends hang over ONE floor); beats.ts:142 never sees the 'V' | quiet-all-3-2.txt | 12/12 Normal seeds: teach root 5.4-7.2 s, root-dark 5.5-8.7, root-prowl 4.4-6.3, root-lit to 8.5, den 4.8-6.6 | S (the edge + a planted test) | every stage with a root: 3-2 now; any later stage that lays W3_ROOTS (3-3, 3-6..3-9 by feel) or a root in another world; and every list the quiet line judges (seedlist, libstage, yield) |
+| E1 | **R-165.616** growPlan hands the length repair's slot to the LAST working node | pipeline.ts:5564 (growPlan `works = [...graph.nodes].reverse()`), called from the length repair (pipeline.ts:5423 `grow`) | count.mts (repairs: 'one more section (typical 166 s, fast 132 s ...)'), real-slots-3-2.jsonl.txt | S lays two dens 12/12 x both; the copy has 0 ocelots 7/12, a 2+1 split 5/12; 11.4-15.9 s quiet, slot 14, 12/12 | 1 h (roadmap) + D170 | EVERY rolled stage that grows, any world |
+| E3 | **R-165.638** the top-up ocelot stands inside the glow line's teach window | pipeline.ts:4279 topUpFoes (main pieces only; no teach window) | carry/w3Teach32.test.txt | 6/16 rolls ('3-2.teach.glow' has 1 hurting thing between) | engine | every stage whose asks top up (3-3's purge count red has the same shape, R-165.638) |
+| E4 | **R-165.640** Easy's count cut and the asks' top-up | pipeline.ts:4057 (the cut); the root watchers `easy: 'soften'` (w3.ts watcherAt) | carry/libstage-3-2.jsonl.txt | Easy 8 ocelots = Normal 8, 12/12; 3-2.md wants C one and S one on Easy | engine + S data | every stage whose nodes ask animals (all World 3 level stages) |
+| B | **No floor under w3-prowl-climb-high(-dark)'s top**: shelf y 448 to a branch 54 px UP, nothing under x 13,472-13,927 (455 px) | brick w3ProwlClimbHigh / w3ProwlClimbHighDark (w3.ts prowlClimb(.., true)) and 3-2's fern copies | carry/under-s4-easy.txt, carry/trace-adult-easy-s4/s5.txt, PROBE-trace-adult-normal-s1/s2.txt | adult N seeds 4, 5: 3 lives each; adult/kid E 4, 5: put back x3 then rescued; probe seeds 1, 2 the same | S | 3-2, 3-3, 3-6, 3-7, 3-8, 3-9 (W3_CLIMBS, by feel) |
+| A | **The dark shelves strand him at the far wall**: a miss lands on the cave floor under the 250 px exit bank, the way up 900 px behind in the dark | brick w3-shelves-dark (w3.ts shelves(true), W3_FLOATS) | carry/castbots-3-2-rows.jsonl.txt (stuck x 12,266-12,513) | kid N 2, 4, 5, 8; middle N 5 (5 runs, 4 seeds) | S-M (after a bot-or-brick trace) | 3-2, 3-3, 3-6, 3-7, 3-8, 3-9 (W3_FLOATS, by feel); its float look is R-165.646 |
+| D1 | '3-2.teach.still' on no laid socket: n5 'Pc1>' rolls the kit's newer climbs, which climb32 does not copy | w3.ts kitLib32 (climb32 maps W3_CLIMBS only; w3LevelBricks.ts rise/fall climbs) | carry/w3Teach32.test.txt | 10/16 rolls | S | 3-2's pool only |
+| D2 | 'Pg1>' (beat 2, lit 'moss floor, rests') lays a DARK, EMPTY ocelot floor | the pool: prowl floors' dark twins fill an unasked 'g' | real-slots-3-2.jsonl.txt | 10/12 Normal (prowl-pair-dark 8, prowl-floor-dark 2) | S (a plain lit 'g' brick) | every World 3 level stage with an unasked 'g' |
+| D3 | The root's look: World 1's vine rope, bright when lit, no ends in the rock | rope look 'root' (types.ts Rope.look) drawn with the vine tile | stills x1960, x9500, x18050 | every root | S (art: tint + game/w7/vine-anchors) | every root stage |
+
+### registrycheck --stage 3-2 (the lead's 6:03 PM ask), verbatim
+`npx tsx tools/engine/registrycheck.ts --stage 3-2` on t-build-32 (registrycheck-3-2.txt, EXIT 1; the same with GEN2_DRAFT=3-2):
+```
+registrycheck 3-2: 1 missing
+  row         3-2 has no row in src/game/gen2/worlds/stageTable.ts
+```
+The tool reads STAGE_TABLE only and stops at 'row' for a draft (registrycheck.ts:152), so it checks nothing else. Its OWN `stageMisses`
+with the draft row handed in (scripts/reg.mts.txt; nothing else changed; registrycheck-3-2-draft.txt):
+```
+registrycheck 3-2 (draft row handed in): 4 missing
+  drawcheck   tools/perf/limits.json "scenarios" does not list "3-2" (drawcheck never plays it; D51)
+  seeds       no proven seed list (src/game/gen2/provenIndex.ts; write it: npx tsx tools/engine/seedlist.ts 3-2) and no standIn in its row
+  flown       its row is not judged (no `judged` scope): it lays to the unflown reach (reach.unflown). Fly it: FLIGHT_STAGE=3-2 npx tsx reference/specs/sims/flight.ts normal all
+  sheets      its rolls draw sheets its preload list (stageSheets.ts) lacks: foe:ocelot (seed 1 normal), foe:ocelot (seed 1 easy), foe:ocelot (seed 2 normal), foe:ocelot (seed 2 easy), foe:ocelot (seed 3 normal), foe:ocelot (seed 3 easy)
+```
+'row' and 'seeds' are the listing's own steps. **drawcheck and flown are the two 3-1 met** (as the lead expected); **sheets is a third: the
+ocelot's sheet is not in 3-2's preload list**, so the first ocelot would load late on a phone. **One judged scope for all of World 3 (REL-0106's
+question):** the flown rows are per stage and drift stage by stage (flownArcs.ts: double-hold 'any' 409 px at 1-1, 404 at 1-7, 393 at 2-6, 390
+at 2-9; single-hold 'lastGround' 223 to 217), so one shared World 3 scope would be several px off by its far stages; whether that is inside the
+judge's tolerance is the engine line's call. I did not fly anything.
 
 ## Found, not mine
 - darkBots 1/39, sporeBots 0/7, w3Tower 11/2 and libstage.test 3/1 are RED on the kit base 498acd501 itself (tests/BASE-*): all about 3-1
@@ -113,18 +129,18 @@ PROBE tree (stills/): the beats the carry did not change. 2d846198e (carry/still
 - **carry/stills land+port x760 (the start):** Dot says 3-2's own line, "Jump up, grab a root, and creep along!", a short box clear of the
   path. The arrival is dark; upright, two-thirds of the screen is black rock above him. ROUGH (framing).
 - **carry/stills land+port x1960 / stills x1960 (the teach root):** reads as something to grab, lit, over a safe floor. No ends in the rock
-  (item 9). PASS on shape, ROUGH on art.
-- **stills x3700 (n3):** dark and empty before the design's first dark beat (item 8). ROUGH.
+  (D3). PASS on shape, ROUGH on art.
+- **stills x3700 (n3):** dark and empty before the design's first dark beat (D2). ROUGH.
 - **stills x9500 (X, the first ocelot):** sideways the root is a faint line under the HUD border and the ocelot sits at the far left edge;
-  upright the ocelot is off screen. A first-timer cannot read "creep over its head" from here. ROUGH (items 9; level.md rule 8).
+  upright the ocelot is off screen. A first-timer cannot read "creep over its head" from here. ROUGH (D3; level.md rule 8).
 - **stills x12100 (the dark shelves):** clear shelves and a petal that leads the eye up; floating stone (R-165.646) and a sheer far wall
-  (item 5). ROUGH.
+  (A). ROUGH.
 - **carry/stills x13380, x13560 (W, the fern):** the grotto fern is painted, full and taller than Pokey: it reads as a hiding place, both ways.
   NOT judged: the shooter pins him without holding still, so the hearts he loses there prove nothing about cover. PASS on art.
 - **stills x18050 (C, the lit root):** the glow ring, the glowworm on the root and the ocelot below read together, both ways: the best frame.
-  The rope look still says World 1 (item 9).
+  The rope look still says World 1 (D3).
 - **stills x23000, x27500 (S and its copy):** the same root, floor and glowworm twice, the copy with nothing on it: copy-pasted and 11.4 s of
-  nothing (item 3). ROUGH.
+  nothing (E1). ROUGH.
 - Dot's box stays up in the PROBE stills because the shooter never taps it; not a game fault.
 
 ## Learned

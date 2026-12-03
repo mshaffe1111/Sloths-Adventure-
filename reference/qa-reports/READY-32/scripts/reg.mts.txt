@@ -1,0 +1,11 @@
+// READY-32: registrycheck's own stageMisses for a DRAFT (the tool reads STAGE_TABLE only; this hands it the draft row, nothing else changed)
+import '/home/user/Sloths-Adventure-/tools/engine/draft.ts';
+import { realInputs, stageMisses } from '/home/user/Sloths-Adventure-/tools/engine/registrycheck.ts';
+import { draftRow } from '/home/user/Sloths-Adventure-/src/game/gen2/worlds/stageTable.ts';
+const id = process.argv[2] ?? '3-2';
+const I = realInputs();
+const draft = { ...I, row: (s: string) => I.row(s) ?? draftRow(s) };
+const m = await stageMisses(id, draft);
+console.log(`registrycheck ${id} (draft row handed in): ${m.length} missing`);
+for (const x of m) console.log(`  ${x.need.padEnd(10)}  ${x.line}`);
+console.log('EXIT 0');
