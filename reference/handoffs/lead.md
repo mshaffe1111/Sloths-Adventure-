@@ -24,8 +24,12 @@ RUNNING MEMBERS (they message '@parent' = the OUTGOING session; the new lead sen
     not the placeholder draft; checkpoint ~6:45 PM ET (re-apply, tsc, tests), finish ~8 PM ET. The lead re-dates 3-2 at 10 PM and tells Matt.
   PERCH-e session_01FhBbYM6QhtHnXRguchd4nj (stump fix): take cba0e0656 (removes the ghost vine); fix W5's hard flat bottom edge (soft
     alpha ramp) and W1's purple smudge; proofs by 8:30 PM ET. Found: catalog_master --merge from parts drops 209 master rows (file R-165.697).
-  Tails to archive after a fresh get_session shows idle / no run / unpushed false: PERCH-d session_01FhBbYNwH6awG54k9R6RDX8,
-    PERCH-c session_01FhBbYNS5BFwLj7nbuhnkHn.
+    5:23 PM ET report: both done on t-eng-perch-e 1fe7ab638 (code 82fd17510): smudge was its own mask (now cut by the trunk's drawn box, not
+    its picture); edge eases over 8 px. perchVine RED on 5bf012428 and cba0e0656, GREEN on 82fd17510 (1/1); perchBody 2/2; perchFooting
+    1/1; tsc 0. Named MILD: a faint tone step on W5 at the branch junction. Now running proofs on 82fd17510 (readers, full suite, lock vs
+    d's base, seedlist 1-4, drawcheck, paintcheck), then the merge on t-kit-w3a-perch. Judge its stills (stills/trio-*, zoom-*, pair-*).
+  PERCH-c ARCHIVED 5:29 PM ET (idle, unpushed false). Its open item for d/e: full suite, readers and the lock compare on 92a5fce4f.
+  Tail to archive after a fresh get_session shows idle / no run / unpushed false: PERCH-d session_01FhBbYNwH6awG54k9R6RDX8.
 HELD (do not land): WALL band trim d581d2576 (breaks listed 3-1 seeds 4 and 7 on fresh Normal); the INTRO rise work (t-kit-w3a-rise,
   cca4cf441: 9 false Easy refusals). Not started: K2 (World 3 READY table from t-design-33-35 / t-design-36-39; no w3.ts edit until
   t-build-32 lands), E1 (thorn vine, reference/packets/2026-11-25/ENG-VINE.md).
