@@ -125,3 +125,99 @@ test('a perch frame whose body would end in open air is faded over its lower par
   assert.deepEqual(misses, [], `${misses.length} perch bodies drawn solid into the air or over the trunk:\n${misses.join('\n')}`);
   assert.deepEqual(phase, [], `${phase.length} trunk pieces cut out of a perch body off the climb's own pieces:\n${phase.join('\n')}`);
 });
+
+// GUARD (the lead's answer 3, ENG-PERCH-d 12-03): 'behind what it meets' is behind the climb's OPAQUE pixels only. A see-through climb (W9's
+// ladder: rails and rungs with gaps) shows the body through its gaps, as painting the body first and the climb over it would: the cut is by
+// the climb picture's own alpha, never by its box. Read by BEHAVIOUR: each bake's cut is replayed on a pixel column with the trunk sheet's
+// picture stubbed as a ladder (two rails, rungs a fifth of its height apart, clear between); under the cut's soft edge a body pixel on a
+// rail is cut out and a body pixel between the rails, off a rung, survives. GREEN on 92a5fce4f (a guard: the rule already holds there);
+// a box cut (fillRect, or the trunk's rect) cuts the gap too and fails it.
+test('a see-through climb shows the perch body through its gaps: the cut is by the climb picture\'s alpha, not its box (R-165.687)', async () => {
+  const G = globalThis as unknown as Record<string, unknown>;
+  const wasImage = G.Image;
+  const doc = G.document as Record<string, unknown>;
+  const wasCreate = doc.createElement;
+  const cvs: Array<{ width: number; height: number; ops: Array<{ op: string; args: unknown[] }> }> = [];
+  G.Image = class {
+    onload: (() => void) | null = null;
+    width = 4096; height = 4096; naturalWidth = 4096; naturalHeight = 4096; complete = true;
+    src = '';
+    decode() { return Promise.resolve(); }
+    constructor() { setTimeout(() => this.onload?.(), 0); }
+  };
+  doc.createElement = () => {
+    const cv = { width: 0, height: 0, style: {}, ops: [] as Array<{ op: string; args: unknown[] }>, getContext: () => c2 };
+    const c2: Record<string, unknown> = new Proxy({} as Record<string, unknown>, {
+      get: (_t, k) => k === 'createLinearGradient' ? () => ({ addColorStop: () => {} }) : (...a: unknown[]) => void cv.ops.push({ op: String(k), args: a }),
+      set: (_t, k, v) => { cv.ops.push({ op: `set:${String(k)}`, args: [v] }); return true; },
+    });
+    cvs.push(cv);
+    return cv;
+  };
+  // the ladder: alpha 1 on its rails (u 0.15-0.30, 0.70-0.85) and on its rungs (every fifth of v, a fifth of that thick), 0 between
+  const ladder = (u: number, v: number) => (u < 0.15 || u > 0.85 ? 0 : (u <= 0.3 || u >= 0.7) ? 1 : ((v * 5) % 1 + 1) % 1 < 0.2 ? 1 : 0);
+  const fails: string[] = [];
+  let seen = 0;
+  try {
+    const { drawPerchArt, protoArtReady, setKitWorld, setClimbFeet } = await import('./protoArt.ts');
+    for (const w of WORLDS) {
+      setKitWorld(w);
+      setClimbFeet([]); // (each perch baked afresh here, not taken from the test above)
+      for (let i = 0; i < 50 && !protoArtReady(); i++) await new Promise((r) => setTimeout(r, 5));
+      const trunkF = w === 1 ? PROTO_FRAMES.trunk : (KIT_FRAMES[w].trunk ?? PROTO_FRAMES.trunk);
+      for (const b of BOXES) {
+        const tag = `W${w} box ${b.x}-${b.x + b.w}`;
+        const from = cvs.length;
+        const ctx = new Proxy({} as Record<string, unknown>, { get: () => () => {}, set: () => true });
+        (drawPerchArt as (...a: unknown[]) => boolean)(ctx, b.trunk, b.y, b.x + b.w, b.x, { id: 1, x: b.x, y: b.y, width: b.w, height: 20, style: 'branch' }, b.y + 900);
+        for (const cv of cvs.slice(from)) {
+          // the cut replayed on two columns of the bake (the body opaque before it): the trunk's centre (between the rails) and a rail
+          const cuts = cv.ops.filter((o) => o.op === 'drawImage' && o.args.length === 9);
+          const first = cuts.find((o) => o.args[1] === trunkF.x && o.args[2] === trunkF.y);
+          if (!first) continue;
+          seen++;
+          const [, , , , , dx0, , dw] = first.args as number[];
+          const cols = { gap: dx0 + 0.5 * dw, rail: dx0 + 0.225 * dw };
+          const H = cv.height;
+          const alpha = { gap: new Float64Array(H).fill(1), rail: new Float64Array(H).fill(1) };
+          let mode = 'source-over', ga = 1, clip: number[] | null = null, pending: number[] | null = null, softEnd = 0;
+          const stack: Array<[number[] | null, number]> = [];
+          for (const o of cv.ops) {
+            if (o.op === 'set:globalCompositeOperation') { mode = String(o.args[0]); if (mode === 'destination-in') break; }
+            else if (o.op === 'set:globalAlpha') ga = Number(o.args[0]);
+            else if (o.op === 'rect') pending = o.args as number[];
+            else if (o.op === 'clip') { clip = pending; if (mode === 'destination-out' && clip) softEnd = Math.max(softEnd, clip[1]); }
+            else if (o.op === 'save') stack.push([clip, ga]);
+            else if (o.op === 'restore') [clip, ga] = stack.pop() ?? [null, 1];
+            else if (mode === 'destination-out' && (o.op === 'drawImage' || o.op === 'fillRect')) {
+              const isImg = o.op === 'drawImage';
+              const a = o.args as number[];
+              const [x, y, rw, rh] = isImg ? (a.length === 9 ? a.slice(5) : [a[1], a[2], a[3], a[4]]) : a;
+              for (const key of ['gap', 'rail'] as const) {
+                const px = cols[key];
+                if (px < x || px >= x + rw || (clip && (px < clip[0] || px >= clip[0] + clip[2]))) continue;
+                for (let py = Math.max(0, Math.floor(y)); py < Math.min(H, Math.ceil(y + rh)); py++) {
+                  const cy = py + 0.5;
+                  if (cy < y || cy >= y + rh || (clip && (cy < clip[1] || cy >= clip[1] + clip[3]))) continue;
+                  const src = isImg && a.length === 9 && a[1] === trunkF.x && a[2] === trunkF.y ? ladder((px - x) / rw, (cy - y) / rh) : 1;
+                  alpha[key][py] *= 1 - ga * src;
+                }
+              }
+            }
+          }
+          // under the soft edge (the last soft step's top): the rail cut out everywhere, the gap kept wherever no rung crosses it
+          let railKept = 0, gapKept = 0, rows = 0;
+          for (let py = Math.ceil(softEnd) + 1; py < H; py++) { rows++; if (alpha.rail[py] > 0.01) railKept++; if (alpha.gap[py] > 0.99) gapKept++; }
+          if (rows < 10) { fails.push(`${tag}: the cut leaves under 10 rows to read (${rows})`); continue; }
+          if (railKept > 0.02 * rows) fails.push(`${tag}: ${railKept} of ${rows} rows of the body show through the climb's opaque rail (not cut behind it)`);
+          if (gapKept < 0.6 * rows) fails.push(`${tag}: only ${gapKept} of ${rows} rows of the body survive between the rails (cut by the climb's box, not its picture)`);
+        }
+      }
+    }
+  } finally {
+    G.Image = wasImage;
+    doc.createElement = wasCreate;
+  }
+  assert.ok(seen > 0, 'no bake cut the climb trunk out of a perch body: nothing to read');
+  assert.deepEqual(fails, [], `${fails.length} perch bodies cut by the climb's box, not its picture:\n${fails.join('\n')}`);
+});
