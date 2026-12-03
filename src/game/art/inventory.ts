@@ -159,6 +159,9 @@ export interface FrameFoot {
   y: number; x0: number; x1: number;
   /** the tallest it may be drawn, in world units: its row's scale against Pokey (pokey_scale x Pokey's height, R-165.107); null: none */
   maxH: number | null;
+  /** how the frame meets its climb (feet.json's meets, the lead's pick 12-03): 'front', the body over the climb's top fading into it;
+   *  'behind' (or no cell), the climb's opaque picture cut out of the body (R-165.687 rule c) */
+  meets: 'front' | 'behind';
 }
 const FEET = feetFile as unknown as InventoryFile;
 const feetRows = new Inventory(FEET).rows;
@@ -170,7 +173,8 @@ const feetRows = new Inventory(FEET).rows;
 export function frameFoot(file: string, frame: string): FrameFoot | null {
   const r = feetRows.find((q) => q.file === file && (q.frame === frame || (q.frame ?? '').startsWith(`${frame} `)));
   if (!r || r.walk_y === null || r.walk_x0 === null || r.walk_x1 === null || !(r.walk_x1 > r.walk_x0)) return null;
-  return { y: r.walk_y, x0: r.walk_x0, x1: r.walk_x1, maxH: r.pokey_scale !== null ? r.pokey_scale * FEET.pokey_units : null };
+  const meets = (r as unknown as { meets?: string | null }).meets === 'front' ? 'front' : 'behind';
+  return { y: r.walk_y, x0: r.walk_x0, x1: r.walk_x1, maxH: r.pokey_scale !== null ? r.pokey_scale * FEET.pokey_units : null, meets };
 }
 
 // one loader a file, spelled out so the bundler gives each its own chunk and nothing else is pulled in

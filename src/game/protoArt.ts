@@ -1025,19 +1025,20 @@ export function drawPerchArt(ctx: CanvasRenderingContext2D, trunkX: number, perc
   //  the trunk drawn, rung for rung on a see-through climb)
   const tf = frameOf('trunk').f, th = (84 * tf.h) / tf.w;
   const phase = footY === undefined ? 0 : ((((footY + 10 - th - dy) / k) % ((th - 6) / k)) + (th - 6) / k) % ((th - 6) / k);
-  const baked = canBake ? perchBody(img, f, k, foot.y, (trunkX - dx) / k, footY === undefined ? f.h : (footY - dy) / k, phase) : null;
+  const baked = canBake ? perchBody(img, f, k, foot.y, (trunkX - dx) / k, footY === undefined ? f.h : (footY - dy) / k, phase, foot.meets === 'front') : null;
   if (baked) ctx.drawImage(baked, dx, dy, f.w * k, f.h * k);
   // (no 2D context to bake in, or the sheets still decoding: the frame whole this frame, as before rule c)
   else ctx.drawImage(img, f.x, f.y, f.w, f.h, dx, dy, f.w * k, f.h * k);
   return true;
 }
 
-/** the perch body baked at the frame's painted size (rule c): the frame, the climb trunk (`tx`, frame px) cut out of it from just under its
+/** the perch body baked at the frame's painted size (rule c): the frame, the climb trunk (`tx`, frame px) cut out of it (unless `front`: its
+ *  row meets the climb in front, the lead's pick 12-03) from just under its
  *  walk line (`wy`) down, its pieces at the trunk loop's own places (`phase`: the first piece's top, frame px, mod one piece's step),
  *  and faded out to nothing by `end` (frame px: its bottom in open air, or the floor where the floor meets it) */
-function perchBody(img: HTMLImageElement, f: ProtoFrame, k: number, wy: number, tx: number, end: number, phase: number): HTMLCanvasElement | null {
+function perchBody(img: HTMLImageElement, f: ProtoFrame, k: number, wy: number, tx: number, end: number, phase: number, front: boolean): HTMLCanvasElement | null {
   const stop = Math.max(wy + 4, Math.min(f.h, end));
-  const key = `${kitWorld}:${f.x}:${f.y}:${k.toFixed(3)}:${Math.round(tx)}:${Math.round(stop)}:${Math.round(phase)}`;
+  const key = `${kitWorld}:${f.x}:${f.y}:${k.toFixed(3)}:${Math.round(tx)}:${Math.round(stop)}:${Math.round(phase)}:${front ? 'f' : 'b'}`;
   return cachedBake(perchBakes, key, () => {
     const cv = document.createElement('canvas');
     cv.width = f.w;
@@ -1046,12 +1047,13 @@ function perchBody(img: HTMLImageElement, f: ProtoFrame, k: number, wy: number, 
     if (!c2) return null;
     c2.drawImage(img, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h);
     // the climb trunk in front of the body: its own picture (the width the climb draws it, 84) cut out, coming in soft from under the rim
+    // (none where its row meets the climb in FRONT: the body whole over the trunk's top, its lower part fading into the trunk below)
     c2.globalCompositeOperation = 'destination-out';
     const t = frameOf('trunk');
     const tw = 84 / k, th = (tw * t.f.h) / t.f.w;
     const top = wy + PERCH_TRUNK_IN / k, soft = PERCH_TRUNK_SOFT / k;
     const steps = 4;
-    for (let i = 0; i < steps; i++) {
+    for (let i = 0; i < (front ? 0 : steps); i++) {
       c2.save();
       c2.beginPath();
       c2.rect(0, top + (soft * i) / steps, f.w, i < steps - 1 ? soft / steps : f.h);
