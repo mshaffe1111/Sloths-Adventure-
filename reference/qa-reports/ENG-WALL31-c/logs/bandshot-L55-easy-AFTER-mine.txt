@@ -1,0 +1,9 @@
+upright 3-1 L55 easy {"seed":199873,"easy":true,"run":[552,721,10594,24]}
+STILL 3-1-L55-easy-end552-upright-AFTER-standing-mine.jpg his middle x=566 y=10594 (css 276 of 390)
+sideways 3-1 L55 easy {"seed":199873,"easy":true,"run":[552,721,10594,24]}
+STILL 3-1-L55-easy-end552-sideways-AFTER-standing-mine.jpg his middle x=566 y=10594 (css 436 of 844)
+upright 3-1 L55 easy {"seed":199873,"easy":true,"run":[552,721,10594,24]}
+STILL 3-1-L55-easy-end552-upright-AFTER-dropping-mine.jpg his middle x=526 y=10654 (css 226 of 390)
+sideways 3-1 L55 easy {"seed":199873,"easy":true,"run":[552,721,10594,24]}
+STILL 3-1-L55-easy-end552-sideways-AFTER-dropping-mine.jpg his middle x=526 y=10654 (css 412 of 844)
+EXIT 0

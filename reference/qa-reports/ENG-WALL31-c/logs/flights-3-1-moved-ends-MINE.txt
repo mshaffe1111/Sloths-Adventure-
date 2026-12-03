@@ -1,0 +1,85 @@
+3-1 L2 easy seed 7 easy=true: end x 1006 y 6473 dir -1 run 1006-1185; walledEnd fall=false off=false; judged landing solid x 972-1201 top 6596
+  OPEN: leaves the end, lands frame 29 at x 980 feet 6596 on solid x 972-1201 top 6596: LANDED ON JUDGED
+3-1 L5 after-easy seed 11 easy=false: end x 738 y 7372 dir -1 run 738-912; walledEnd fall=false off=false; judged landing solid x 703-955 top 7539
+  OPEN: leaves the end, lands frame 25 at x 712 feet 7539 on solid x 703-955 top 7539: LANDED ON JUDGED
+3-1 L5 normal seed 11 easy=false: end x 738 y 7372 dir -1 run 738-912; walledEnd fall=false off=false; judged landing solid x 703-955 top 7539
+  OPEN: leaves the end, lands frame 25 at x 712 feet 7539 on solid x 703-955 top 7539: LANDED ON JUDGED
+3-1 L8 after-easy seed 57910 easy=false: end x 433 y 9349 dir -1 run 433-601; walledEnd fall=false off=false; judged landing solid x 420-715 top 9479
+  WALLED: steps up
+3-1 L8 normal seed 57910 easy=false: end x 433 y 9349 dir -1 run 433-601; walledEnd fall=false off=false; judged landing solid x 420-715 top 9479
+  OPEN: leaves the end, lands frame 24 at x 331 feet 9479 on solid x 256-420 top 9479: NOT THE JUDGED PIECE
+3-1 L11 after-easy seed 55036 easy=false: end x 719 y 8323 dir -1 run 719-895; walledEnd fall=false off=false; judged landing solid x 706-1009 top 8447
+  WALLED: steps up
+3-1 L11 normal seed 55036 easy=false: end x 719 y 8323 dir -1 run 719-895; walledEnd fall=false off=false; judged landing solid x 706-1009 top 8447
+  OPEN: leaves the end, lands frame 23 at x 626 feet 8447 on solid x 531-706 top 8447: NOT THE JUDGED PIECE
+3-1 L17 after-easy seed 78090 easy=false: end x 264 y 10284 dir 1 run 85-264; walledEnd fall=false off=false; judged landing solid x 88-300 top 10432
+  OPEN: leaves the end, lands frame 24 at x 290 feet 10432 on solid x 88-300 top 10432: LANDED ON JUDGED
+3-1 L17 normal seed 78090 easy=false: end x 264 y 10284 dir 1 run 85-264; walledEnd fall=false off=false; judged landing solid x 88-300 top 10432
+  OPEN: leaves the end, lands frame 24 at x 290 feet 10432 on solid x 88-300 top 10432: LANDED ON JUDGED
+3-1 L28 easy seed 102459 easy=true: end x 1000 y 6472 dir -1 run 1000-1178; walledEnd fall=false off=false; judged landing solid x 967-1197 top 6597
+  OPEN: leaves the end, lands frame 39 at x 974 feet 6597 on solid x 967-1197 top 6597: LANDED ON JUDGED
+3-1 L36 easy seed 94 easy=true: end x 278 y 8920 dir -1 run 278-457; walledEnd fall=false off=false; judged landing solid x 244-546 top 9077
+  OPEN: leaves the end, lands frame 25 at x 252 feet 9077 on solid x 244-546 top 9077: LANDED ON JUDGED
+3-1 L36 easy seed 94 easy=true: end x 1007 y 6438 dir -1 run 1007-1183; walledEnd fall=false off=false; judged landing solid x 973-1201 top 6568
+  OPEN: leaves the end, lands frame 33 at x 981 feet 6568 on solid x 973-1201 top 6568: LANDED ON JUDGED
+3-1 L37 easy seed 98 easy=true: end x 1012 y 6475 dir -1 run 1012-1185; walledEnd fall=false off=false; judged landing solid x 976-1207 top 6576
+  OPEN: leaves the end, lands frame 39 at x 986 feet 6576 on solid x 976-1207 top 6576: LANDED ON JUDGED
+3-1 L46 easy seed 132 easy=true: end x 673 y 9521 dir 1 run 454-673; walledEnd fall=false off=false; judged landing solid x 392-709 top 9664
+  OPEN: leaves the end, lands frame 39 at x 715 feet 9664 on solid x 392-709 top 9664: LANDED ON JUDGED
+3-1 L47 easy seed 133 easy=true: end x 1004 y 6505 dir -1 run 1004-1180; walledEnd fall=false off=false; judged landing solid x 970-1200 top 6633
+  OPEN: leaves the end, lands frame 40 at x 978 feet 6633 on solid x 970-1200 top 6633: LANDED ON JUDGED
+3-1 L48 easy seed 151044 easy=true: end x 1015 y 6452 dir -1 run 1015-1189; walledEnd fall=false off=false; judged landing solid x 979-1208 top 6584
+  OPEN: leaves the end, lands frame 24 at x 989 feet 6584 on solid x 979-1208 top 6584: LANDED ON JUDGED
+3-1 L49 after-easy seed 135 easy=false: end x 770 y 7778 dir 1 run 615-770; walledEnd fall=false off=false; judged landing solid x 501-832 top 8011
+  WALLED: steps up
+3-1 L49 normal seed 135 easy=false: end x 770 y 7778 dir 1 run 615-770; walledEnd fall=false off=false; judged landing solid x 501-832 top 8011
+  OPEN: leaves the end, lands frame 27 at x 901 feet 8011 on solid x 832-1112 top 8011: NOT THE JUDGED PIECE
+3-1 L55 after-easy seed 199873 easy=false: end x 1023 y 8747 dir -1 run 1023-1201; walledEnd fall=false off=false; judged landing solid x 990-1199 top 8918
+  OPEN: leaves the end, lands frame 25 at x 997 feet 8918 on solid x 990-1199 top 8918: LANDED ON JUDGED
+3-1 L55 easy seed 199873 easy=true: end x 552 y 10594 dir -1 run 552-721; walledEnd fall=false off=false; judged landing solid x 521-820 top 10763
+  OPEN: leaves the end, lands frame 25 at x 526 feet 10763 on solid x 521-820 top 10763: LANDED ON JUDGED
+3-1 L55 normal seed 199873 easy=false: end x 1023 y 8747 dir -1 run 1023-1201; walledEnd fall=false off=false; judged landing solid x 990-1199 top 8918
+  OPEN: leaves the end, lands frame 25 at x 997 feet 8918 on solid x 990-1199 top 8918: LANDED ON JUDGED
+3-1 L58 after-easy seed 164 easy=false: end x 631 y 7486 dir -1 run 631-923; walledEnd fall=false off=false; judged landing solid x 520-699 top 7577
+  OPEN: leaves the end, lands frame 22 at x 605 feet 7577 on solid x 520-699 top 7577: LANDED ON JUDGED
+3-1 L58 normal seed 164 easy=false: end x 631 y 7486 dir -1 run 631-923; walledEnd fall=false off=false; judged landing solid x 520-699 top 7577
+  OPEN: leaves the end, lands frame 22 at x 605 feet 7577 on solid x 520-699 top 7577: LANDED ON JUDGED
+3-1 L61 easy seed 222224 easy=true: end x 691 y 8237 dir 1 run 475-691; walledEnd fall=false off=false; judged landing solid x 410-727 top 8382
+  OPEN: leaves the end, lands frame 34 at x 717 feet 8382 on solid x 410-727 top 8382: LANDED ON JUDGED
+3-1 L63 easy seed 200485 easy=true: end x 667 y 9453 dir 1 run 500-667; walledEnd fall=false off=false; judged landing solid x 394-703 top 9596
+  OPEN: leaves the end, lands frame 27 at x 693 feet 9596 on solid x 394-703 top 9596: LANDED ON JUDGED
+3-1 L64 easy seed 227269 easy=true: end x 938 y 9543 dir 1 run 759-938; walledEnd fall=false off=false; judged landing solid x 652-970 top 9683
+  OPEN: leaves the end, lands frame 24 at x 964 feet 9683 on solid x 652-970 top 9683: LANDED ON JUDGED
+3-1 L70 after-easy seed 250323 easy=false: end x 469 y 10315 dir -1 run 469-647; walledEnd fall=false off=false; judged landing solid x 358-538 top 10399
+  OPEN: leaves the end, lands frame 22 at x 443 feet 10399 on solid x 358-538 top 10399: LANDED ON JUDGED
+3-1 L70 normal seed 250323 easy=false: end x 469 y 10315 dir -1 run 469-647; walledEnd fall=false off=false; judged landing solid x 358-538 top 10399
+  OPEN: leaves the end, lands frame 22 at x 443 feet 10399 on solid x 358-538 top 10399: LANDED ON JUDGED
+3-1 L75 easy seed 226872 easy=true: end x 1013 y 6518 dir -1 run 1013-1191; walledEnd fall=false off=false; judged landing solid x 978-1207 top 6643
+  OPEN: leaves the end, lands frame 23 at x 987 feet 6643 on solid x 978-1207 top 6643: LANDED ON JUDGED
+3-1 L83 easy seed 251944 easy=true: end x 733 y 10861 dir 1 run 509-733; walledEnd fall=false off=false; judged landing solid x 473-768 top 11019
+  OPEN: leaves the end, lands frame 25 at x 759 feet 11019 on solid x 473-768 top 11019: LANDED ON JUDGED
+3-1 L84 easy seed 237 easy=true: end x 543 y 9257 dir -1 run 543-710; walledEnd fall=false off=false; judged landing solid x 510-883 top 9484
+  WALLED: steps up
+3-1 L85 easy seed 279737 easy=true: end x 1006 y 6416 dir -1 run 1006-1182; walledEnd fall=false off=false; judged landing solid x 972-1209 top 6530
+  OPEN: leaves the end, lands frame 23 at x 980 feet 6530 on solid x 972-1209 top 6530: LANDED ON JUDGED
+3-1 L88 easy seed 260016 easy=true: end x 1008 y 6435 dir -1 run 1008-1186; walledEnd fall=false off=false; judged landing solid x 972-1203 top 6555
+  OPEN: leaves the end, lands frame 23 at x 982 feet 6555 on solid x 972-1203 top 6555: LANDED ON JUDGED
+3-1 L92 after-easy seed 270259 easy=false: end x 436 y 10393 dir -1 run 436-608; walledEnd fall=false off=false; judged landing solid x 325-505 top 10477
+  OPEN: leaves the end, lands frame 22 at x 410 feet 10477 on solid x 325-505 top 10477: LANDED ON JUDGED
+3-1 L92 normal seed 270259 easy=false: end x 436 y 10393 dir -1 run 436-608; walledEnd fall=false off=false; judged landing solid x 325-505 top 10477
+  OPEN: leaves the end, lands frame 22 at x 410 feet 10477 on solid x 325-505 top 10477: LANDED ON JUDGED
+3-1 L95 after-easy seed 281358 easy=false: end x 309 y 8899 dir -1 run 309-485; walledEnd fall=false off=false; judged landing solid x 273-458 top 8984
+  OPEN: leaves the end, lands frame 22 at x 283 feet 8984 on solid x 273-458 top 8984: LANDED ON JUDGED
+3-1 L95 easy seed 281358 easy=true: end x 309 y 8887 dir -1 run 309-485; walledEnd fall=false off=false; judged landing solid x 273-506 top 8972
+  OPEN: leaves the end, lands frame 22 at x 283 feet 8972 on solid x 273-506 top 8972: LANDED ON JUDGED
+3-1 L95 normal seed 281358 easy=false: end x 309 y 8899 dir -1 run 309-485; walledEnd fall=false off=false; judged landing solid x 273-458 top 8984
+  OPEN: leaves the end, lands frame 22 at x 283 feet 8984 on solid x 273-458 top 8984: LANDED ON JUDGED
+3-1 L96 after-easy seed 306124 easy=false: end x 636 y 7469 dir -1 run 636-745; walledEnd fall=false off=false; judged landing solid x 601-811 top 7645
+  OPEN: leaves the end, lands frame 25 at x 610 feet 7645 on solid x 601-811 top 7645: LANDED ON JUDGED
+3-1 L96 normal seed 306124 easy=false: end x 636 y 7469 dir -1 run 636-745; walledEnd fall=false off=false; judged landing solid x 601-811 top 7645
+  OPEN: leaves the end, lands frame 25 at x 610 feet 7645 on solid x 601-811 top 7645: LANDED ON JUDGED
+3-1 L97 easy seed 276 easy=true: end x 291 y 8873 dir -1 run 291-463; walledEnd fall=false off=false; judged landing solid x 258-558 top 9037
+  OPEN: leaves the end, lands frame 25 at x 265 feet 9037 on solid x 258-558 top 9037: LANDED ON JUDGED
+3-1 L100 easy seed 24766 easy=true: end x 1005 y 6468 dir -1 run 1005-1182; walledEnd fall=false off=false; judged landing solid x 970-1208 top 6587
+  OPEN: leaves the end, lands frame 35 at x 979 feet 6587 on solid x 970-1208 top 6587: LANDED ON JUDGED
+EXIT 0
