@@ -1,0 +1,18 @@
+TAP version 13
+# built 37, refused by name 0, turns from a boulder's ledge 409
+# Subtest: a tower turn's foot is kept clear of blocks: none within TOWER.foot of a turn's vine on its ledge (toy tower, 24 rolls, both settings)
+ok 1 - a tower turn's foot is kept clear of blocks: none within TOWER.foot of a turn's vine on its ledge (toy tower, 24 rolls, both settings)
+  ---
+  duration_ms: 28240.635657
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28526.044315
+EXIT 0

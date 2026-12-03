@@ -5,3 +5,15 @@ easyRouted.test # pass 1 # fail 0 # todo 0  EXIT 0
 firstMet.test # pass 2 # fail 0 # todo 0  EXIT 0
 glowStops.test # pass 3 # fail 0 # todo 0  EXIT 0
 legs.test # pass 10 # fail 0 # todo 0  EXIT 0
+legsLay.test # pass 10 # fail 0 # todo 0  EXIT 0
+tower.test # pass 60 # fail 0 # todo 0  EXIT 0
+towerBedEnds.test # pass 13 # fail 0 # todo 0  EXIT 0
+towerBeds.test # pass 2 # fail 0 # todo 0  EXIT 0
+towerBots.test # pass 9 # fail 0 # todo 0  EXIT 0
+towerCatchWater.test # pass 2 # fail 0 # todo 0  EXIT 0
+towerFoot.test # pass 1 # fail 0 # todo 0  EXIT 0
+towerMend.test # pass 14 # fail 0 # todo 0  EXIT 0
+waterWarnRouted.test # pass 2 # fail 0 # todo 0  EXIT 0
+w1Arc14.test # pass 12 # fail 0 # todo 0  EXIT 0
+w2DryGap.test # pass 3 # fail 0 # todo 0  EXIT 0
+PARTIAL: the loop ended at w3.test with no summary line and no ALL DONE; qaW123 never ran (no process left at 3:44 PM ET). NOT A PASS. ENG-INTRO31-c re-ran the readers on bfda46e69 in full.
