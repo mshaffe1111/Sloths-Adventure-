@@ -110,3 +110,26 @@ evaluate dumps every `[data-hud-fade]` piece's class and computed opacity. Shots
   for an empty pgrep; the member runs no git while the marker exists. (Proposed for gates.md, under 'buildcheck ALONE'.)
 - `git fetch --unshallow origin` fetches every branch and tag (it ran about 6 minutes beside drawcheck's start); a landing box needs only the
   history: `git fetch --unshallow origin t-eng-w3` is lighter. It must still finish before roadmapcheck and timecheck (lane A waits on it).
+
+## Method used
+
+reference/methods/gates.md (the lead branch's copy): 'Cite a CI line by its command' (the CI tool line read from gates.yml:157 by its text,
+checked to start with its first file before the run, its 51 files each `git cat-file -e`; the suite glob in plain bash), the D168 set with
+hurtFloor first and its guard, 'Every total is checked against the expected count' (each row names its base file), 'A pushed log is a .txt',
+'An expected count names its base file' (the lock `cmp` against LAND-1202-a's pushed lock-e93f25a1a.json), 'A proof still comes from the
+built page' (a development build, fresh loads, the build's hash in each log's tree line). LAND-1202-a's run scripts were reused, with the
+alone-runs moved FIRST as the brief asks.
+
+## Lessons applied
+
+D59/D122/D123 (the whole run detached, so no tool time limit can cut it), D57/D87 (ReadNotifications at each push), D93 (every row carries
+its verdict word), D94 (the buildcheck base is the integration base 1451a3bfa, in a worktree), D106/D109 (no clock times in messages to the
+lead), D30/D158 (the stamp pasted from `date`), D153/D167 (the lock compares two real files; paths checked with `git cat-file -e`), D168
+(text-readers), CI #120 (stills from the built page), LAND-1202-a's Learned (`--unshallow` first; full hashes checked with `^{commit}`; the
+CI tool line by its text so tierBots is not run twice), law 22 (the y1 red is reported and re-run clean, not loosened).
+
+## Method update (proposed; the lead decides)
+
+- gates.md, under buildcheck ALONE: a timing run is alone only if the member runs nothing beside it either (no git, no file copies): the
+  run's script writes a marker file while it runs and waits for the 1-minute load under 0.5 as well as an empty pgrep (ypair.sh). Proof:
+  y1 here, p95 161 ms with my push beside it; y2 a minute later, 124 ms.
