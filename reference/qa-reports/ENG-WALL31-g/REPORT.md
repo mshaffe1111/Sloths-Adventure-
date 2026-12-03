@@ -15,7 +15,7 @@ The two scratch trees (never pushed; rebuilt, f's were in f's container):
 
 ## EXACT NEXT STEP
 
-(stamped Thu Dec  3 17:02:55 EST 2026 by `TZ=America/New_York date`)
+(stamped Thu Dec  3 17:05:07 EST 2026 by `TZ=America/New_York date`)
 
  1. **A LANDING BLOCKER, PROVEN: with d581d2576 the GAME's engine cannot build listed 3-1 seeds 4 and 7 on fresh Normal; that is
     why the 12-04 batch's 3-1 --check dies on a throw (the lead's note (4) NOT met; sent to '@parent').** f's run on b244e599a names
@@ -28,12 +28,26 @@ The two scratch trees (never pushed; rebuilt, f's were in f's container):
     the same (`end x 915 @7080 ... 43 px off`); Easy on both refuse 0; seed 1 clean on both (logs/finishone-3-1-seed1-fix.txt).
     **On mine 556831bf5 the same calls: threw 0, refuse 0 on both settings** (logs/finishone-3-1-seed4-7-mine.txt, EXIT 0). Seed 4 is list
     position 2, which is e's "L1 N" (layouts are 0-based: RealPlay('3-1', 1) throws the same line, logs/seeds-and-realplay-L1.txt).
-    The list pass and asPlayedBreaches build the same seeds without a throw. **My reading, not proven:** their build skips the engine's
-    applySetting dials (the stage help on fresh Normal 3-1, 1/6), and the band's mend reads exactly that ("held on one setting or help
-    level"). **Next:** (a) the lead rules: the 3-1 list rebuilt on the fix, or d581d2576 held; (b) the gate: finishLines catches and refuses
-    by name (law 22: a breach line), AND the list pass builds as the engine builds, each with a planted test (a listed roll only the
-    engine's build refuses): RED on d4497a5dd + kit, GREEN on the fix; (c) prove the dial reading by building seed 4 Normal with and without
-    applySetting in one process. My full 3-1 --check re-run (long stack, logs/seedlist-3-1-check-fix-3fbbdc2bc.txt) is still running.
+    **WHY THE CHECK MISSES IT, PROVEN: R-165.690's own naming step (f's listedBreaches) builds the wrong roll.** probe/listedone.mts on
+    seed 4 alone, as --check calls it (logs/listedone-3-1-seed4-fix.txt, EXIT 0): `seedListBreaches THROWS ... wrong-OPEN band ... end x 725
+    @2407`; `search normal: builds`, **`replay normal: THROWS`** (the band), `search easy: builds`, `replay easy: builds`; and
+    `listedBreaches(3-1 [4]): refused 0; lines 1: 3-1 seed 4: its list pass threw, but neither setting's build alone did`. The naming
+    build at **tools/engine/listRules.ts:227 is the SEARCH** (`buildGen2Stage({ config, kit, seed, difficulty, also })`, no `replay`), but
+    what threw was the listed plan's REPLAY (seedList.ts:285, `replay: unpackPlan(plans.plans[i], plans.dict)`). The search re-rolls past
+    the band, so the roll is not counted as refused (`refused 8 of 100` undercounts), stays in `kept`, and the finish probe (no catch)
+    replays it and throws. buildPlayStage outside the engine throws the same on Normal (logs/playbuild-3-1-seed4-fix.txt), so the GAME's
+    build of listed seed 4 on fresh Normal throws on the fix (seedList.ts:248 has no catch and no fallback for a throw); not the engine's
+    dials (settingDials.ts applySetting sets only the swing, and builds use withSetting) and not `unlocked`.
+    **So the band's refusals ARE in the 3-1 list** (seeds 4 and 7 proven; e's 9 expected), each misfiled as "neither setting's build alone
+    did" behind the throw.
+    **Next, in order (test first):** (a) a planted test in seedlist.test.ts: a listed roll whose REPLAY throws and whose search builds must
+    be REFUSED by name on that setting, counted, and left out of `kept`: RED on d4497a5dd (today it is "neither ... did" and kept), GREEN on
+    the fix; (b) the fix: listRules.ts:227's naming build replays the listed plan (`replay: unpackPlan(plans.plans[i], plans.dict)` when
+    `plans`), the same build seedListBreaches made, and keeps the search as a second try only for the "neither" line; (c) the kit's
+    finishLines catches and refuses by name too (law 22), its own planted test; (d) re-run the 3-1 --check on the kit merge: the band's
+    rolls by name on Normal, listed = kept + refused, the finish line over every kept seed, EXIT 1; (e) the lead rules d581d2576 vs the
+    kit's 3-1 list (rebuilt on the fix, or d581d2576 held): with this list the game cannot build listed seeds 4 and 7 on fresh Normal.
+    My full 3-1 --check re-run (long stack, logs/seedlist-3-1-check-fix-3fbbdc2bc.txt) is still running; recorded when it ends.
  2. **The fix-only Easy refusals (the lead's note (1), sent to '@parent'):** 12 rolls refused on the fix and OK on mine, 0 the other way
     (f's logs/bycause-3-1-MINE-vs-FIX-by-seed.txt, EXIT 0): Normal band throw seed 24; Easy blind walk-off / drop at 22, 32, 65, 108,
     113, 124, 150, 177, 182, 196, 200. Five of the eight listed refusals (32, 65, 108, 113, 177, also 182, 200) are among them. The lead
@@ -75,8 +89,8 @@ drop off the piece x 2`, then one line per roll: seed 32, 65, 108, 182, 200, 272
 positions 13, 25, 41, 43, 61, 63, 70, 97 of seeds 1, 4, 7, 8, 9, 11, ...; logs/seeds-and-realplay-L1.txt). So **listed 100 = kept 92 +
 refused 8**. **Then the process THROWS** (uncaught TowerRefusal, the band, `end x 725 @2407`), `EXIT 1`: no verdicts line, no finish-probe
 line, no FAIL line. **The lead's (4) is NOT met**: EXIT 1 yes, every refused roll named yes, but the finish lines do NOT cover the kept
-seeds (never printed) and the check ends on a throw: the kit's finish probe, when the game's engine builds kept seed 4 on Normal (PROVEN,
-EXACT NEXT STEP 1).
+seeds (never printed) and the check ends on a throw: the kit's finish probe, when the game's engine builds kept seed 4 on Normal; seed 4
+is kept because R-165.690's naming step builds the search, not the replay that threw (PROVEN, EXACT NEXT STEP 1).
 
 ## (2) THE FLIGHTS, ONE BY ONE, WITH THE PROBE'S STAND-OFF FROM THE ENGINE
 
@@ -166,6 +180,8 @@ lockall never imports), so no stage moves on it; no shipped stage moved, no seed
   landed". Read the tolerance from the engine (or better, the engine's own answer: standingOnId), and print both when they disagree.
 - "The camera had not caught up" is checkable: run the engine on and measure the camera. Here it was already at rest; the framing was the
   look-ahead. Check the cause before naming it in a REPORT.
+- A naming step must rebuild the SAME roll that threw (here the listed plan's replay), never a near one (the search): R-165.690's
+  plant threw in the judge, which both builds share, so its test could not see it. A plant per build path.
 - A tool that refuses by name in one pass is only safe if every later pass catches too: R-165.690 caught the list pass, and a later pass
   (one that builds the roll again) still throws on the kit merge. And a gate whose build differs from the game's (here, maybe the
   engine's applySetting dials) can pass a roll the game cannot build: the finish probe, the only pass through the real engine, caught it. **Proposed for gates.md (seedlist --check):** every pass after

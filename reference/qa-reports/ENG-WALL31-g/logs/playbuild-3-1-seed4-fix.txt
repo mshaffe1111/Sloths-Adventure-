@@ -1,0 +1,14 @@
+# listed 3-1 seeds 4 and 1 built by seedList.ts buildPlayStage outside the engine, cfg and unlocked, both settings; FIX 3fbbdc2bc, frozen wt-fix, probe/playbuild.mts
+3-1 seed 4 cfg normal: THROWS TowerRefusal: tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 725 @2407 (left) has the wood at x 597-682 @2390 (24 px) 43 px off it: held on one setting or help level, a way off on anothe
+    at buildRolledOn (/home/user/wt-fix/src/game/gen2/pipeline.ts:5321:15)
+    at <anonymous> (/home/user/wt-fix/src/game/gen2/pipeline.ts:5259:44)
+    at buildRolled (/home/user/wt-fix/src/game/gen2/pipeline.ts:5259:10)
+    at buildGen2StageOn (/home/user/wt-fix/src/game/gen2/pipeline.ts:5208:14)
+3-1 seed 4 cfg easy: builds, gen2.seed 4, errors 0
+3-1 seed 4 unlocked normal: THROWS TowerRefusal: tower: unmendable miss: tower: a run end in the wrong-OPEN band: the end x 725 @2407 (left) has the wood at x 597-682 @2390 (24 px) 43 px off it: held on one setting or help level, a way off on anothe
+    at buildRolledOn (/home/user/wt-fix/src/game/gen2/pipeline.ts:5321:15)
+    at <anonymous> (/home/user/wt-fix/src/game/gen2/pipeline.ts:5259:44)
+    at buildRolled (/home/user/wt-fix/src/game/gen2/pipeline.ts:5259:10)
+    at buildGen2StageOn (/home/user/wt-fix/src/game/gen2/pipeline.ts:5208:14)
+3-1 seed 4 unlocked easy: builds, gen2.seed 4, errors 0
+EXIT 0
