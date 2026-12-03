@@ -8,7 +8,19 @@ reference/TEAM.md "Cost rules", LESSONS.md D45. The lead never touches code (Mat
 
 READ FIRST: reference/notes/lead-retro-2026-11-27.md (your mission: 2-hour levels; trust no helper; the last lead's failures and the
 higher bar you start from). This block is the status only.
-## RIGHT NOW (12-02 NIGHT WRAP, written 8:15 PM ET by `date`, closed 8:25 PM ET: every lane archived, the check-in trigger trig_01BR3bDyb3RPm7H4tMH2mMiw DISABLED (re-arm it with the first lane); MATT 8:05 PM "Lets call it a night here soon" (R-165.681); the lead session_01FhBbYMA2VnzJXGxeHFhKxi; this block wins over everything below)
+## RIGHT NOW (12-03 THURSDAY, written 2:38 PM ET by `date`; the lead session_01FhBbYMA2VnzJXGxeHFhKxi; this block wins over everything below)
+MATT 2:06 PM 'Go ahead and continue' (R-165.682). TOLD MATT: 6 PM the HUD reading floor lands (+ owed stills); TONIGHT 3-1 on his link
+EnK5 with the HUD floor + Dot's climb-down tip (6.5 s, was 17 s), lead plays it to the exit first; FRI 12-04 6 PM the three down-tower
+generator fixes land (.663 / .665+.668 / .672) with ONE 3-1 list rebuild on the kit; then 3-2.
+LANES (check-in trig_01BR3bDyb3RPm7H4tMH2mMiw, re-armed every 30 min; its prompt lists every lane):
+ - LAND-1203-a (xhigh, t-batch-1203): rmchk 8a2e36ed6 + hud31 755c656ef onto t-eng-w3 1451a3bfa; drawcheck/buildcheck alone first; ff only if green.
+ - ENG-INTRO31-a (xhigh, t-eng-intro31, R-165.663): GO'd build A (down beside a passing climbable trunk climbs), RISE 110, every way-down trunk rises, first met = introduce.
+ - ENG-EASY31-a at its line (rule 4d toWall 80733d182, t-eng-easy31 e00d65c23); runs finish in its container, then archive. ENG-EASY31-b (xhigh, t-eng-easy31-b) takes the show-first stills, then a's counts. pipeline.ts Easy landing pad STAYS.
+ - ENG-WALL31-a (xhigh, t-eng-wall31, R-165.672): flight test 0/2 -> 2/2; 3-1's list WILL move on Easy (a plan refused by the tower lay): expected, the 12-04 rebuild takes it; residual wrong-OPEN band to be counted (0 is the bar).
+DOT rides WITH THE KIT (t-kit-w3a-as 263dbff0b), not the line batch (lessons.ts conflicts on t-eng-w3). After LAND: a kit lane merges Dot + the landed line into t-kit-w3a; the lead plays 3-1 to the exit (both settings, upright + sideways) and republishes EnK5 (v277).
+OWED BY THE LEAD: the 3-1 retro (level.md W3 notes), LEVEL-LOG (W3a-as $2.89 + 12-03 rows), DATA-DAILY, the lead branch's merge from main, a CI row (LAND-1202-a past 320k context; restarts cutting runs).
+
+## RIGHT NOW (12-02 NIGHT WRAP; SUPERSEDED by 12-03 above; written 8:15 PM ET by `date`, closed 8:25 PM ET: every lane archived, the check-in trigger trig_01BR3bDyb3RPm7H4tMH2mMiw DISABLED (re-arm it with the first lane); MATT 8:05 PM "Lets call it a night here soon" (R-165.681); the lead session_01FhBbYMA2VnzJXGxeHFhKxi; this block wins over everything below)
 TODAY (Matt 9:30 AM, R-165.667: lean, real progress): MET. 3-1 is on his link EnK5 v276 (built from t-kit-w3a-aq 07bae7aa4 = the kit +
 the 6 PM batch code e93f25a1a + list 91128d24; lead played seed 4 to the exit 4/4); MATT 5:23 PM "3-1 plays good" (R-165.679).
 LANDED 8:08 PM: t-eng-w3 = 1451a3bfa; the kit t-kit-w3a = 708789804 (merge of it, src+tools = 3c1a98721) (ff from c8a6ee28d; code e93f25a1a = camera R-165.669 + head room R-165.677, both DONE); full gate run
