@@ -9,13 +9,15 @@ read BAND.step). Scratch trees (never pushed): **mine** edbc0df62 = kit 70878980
 
 (stamped Thu Dec  3 16:08:30 EST 2026 by `TZ=America/New_York date`)
 
-Steps a and b are DONE and pushed (code d581d2576). c is done, and d is done within ruling 4. e is done except the mine side of the finish probe (started in
-this container: it finishes here, logs/seedlist-3-1-check-mine.txt). The lock: 102/102 stages unchanged, EXIT 0. **Nothing has landed. Two things go to the lead first:**
+Steps a and b are DONE and pushed (code d581d2576). c is done, and d is done within ruling 4. e is done except the finish probe by cause, which the 3-1 seed list
+check never reaches on either side (1 below). The lock: 102/102 stages unchanged, EXIT 0. **Nothing has landed. Two things go to the lead first:**
  1. **The 3-1 seed list is hit by the refusals (the lead's call, ruling 4).** `seedlist.ts 3-1 --check` on fix (the finish probe's way in)
     stops on its FIRST listed roll with an uncaught TowerRefusal: L1 Normal's band refusal (logs/seedlist-3-1-check-fix.txt, EXIT 1). The
     9 refused rolls are listed rolls today, so the 3-1 list must be re-proven (seedlist.ts write) on the fix before 3-1 can ship, and the
-    check itself throws instead of naming the refused roll by cause. I did NOT rewrite the list (not this lane's file; ruling 4 says more
-    than the count comes to the lead). The finish probe by cause on fix is therefore NOT measured.
+    check itself throws instead of naming the refused roll by cause. **The base side fails too**: on mine (kit + b's mend, before this
+    fix) the same check stops on an Easy "blind running walk-off ... 498 px to its landing" refusal (logs/seedlist-3-1-check-mine.txt,
+    EXIT 1): the 3-1 list is broken on the kit merge already, by another kind of refusal. I did NOT rewrite the list (not this lane's
+    file; ruling 4). The finish probe by cause is NOT measured on either side.
  2. The stills of the two largest trims (L64 Normal, L64 Easy, 59 px each) are pushed and sent; the lead's answer on the polish gate.
 On the lead's go:
  a. The lock is done (102/102 unchanged on this line). After the 12-04 merge (the kit in), the batch's lock names 3-1 as moved, by this
@@ -142,7 +144,7 @@ tree, lockall.ts line 29; it is not a difference from the base.)
 | run | result | log |
 |---|---|---|
 | `seedlist.ts 3-1 --check` on fix 00e87741f | **stops on the first listed roll**: uncaught `TowerRefusal: tower: unmendable miss: ... the end x 725 @2407 (left) has the wood at x 597-682 @2390 (24 px) 43 px off it ... (the trim leaves a blind running walk-off ... 414 px to its landing; the slide lies over level wood)`, EXIT 1. L1 Normal is a LISTED 3-1 roll; it is one of the 9 refusals | logs/seedlist-3-1-check-fix.txt |
-| `seedlist.ts 3-1 --check` on mine edbc0df62 (the base side) | **still running at the box line** (no result line yet); it finishes in this container. No claim is made from it here. | logs/seedlist-3-1-check-mine.txt |
+| `seedlist.ts 3-1 --check` on mine edbc0df62 (the base side: kit + b's mend, BEFORE this fix) | **ALSO stops, EXIT 1**, on another refusal: `gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 881-1123, y 2717: 498 px to its landing (in view: within 300)`. **The 3-1 seed list is already broken on the kit merge before this fix** (a refusal of another kind, not the band's); this fix adds the band's 9 on top | logs/seedlist-3-1-check-mine.txt |
 
 Not measured: the finish probe's verdicts by cause on the fix (the check never reaches them). To the lead (EXACT NEXT STEP 1).
 
