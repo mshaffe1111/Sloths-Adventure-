@@ -1,0 +1,29 @@
+TAP version 13
+# Subtest: a sleeping glow rim costs the engine-derived wake: brake + GLOW_STILL + the wake travel, in typical and fast alike
+ok 1 - a sleeping glow rim costs the engine-derived wake: brake + GLOW_STILL + the wake travel, in typical and fast alike
+  ---
+  duration_ms: 1.668807
+  type: 'test'
+  ...
+# Subtest: no sleeping light, no stop: an awake light, the fireflies-style dark and a stage with no dark cost 0
+ok 2 - no sleeping light, no stop: an awake light, the fireflies-style dark and a stage with no dark cost 0
+  ---
+  duration_ms: 0.225589
+  type: 'test'
+  ...
+# Subtest: gen2Model carries the stops: the same stage reads longer by exactly glowStops when its light sleeps
+ok 3 - gen2Model carries the stops: the same stage reads longer by exactly glowStops when its light sleeps
+  ---
+  duration_ms: 0.511821
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 295.855999
+EXIT 0

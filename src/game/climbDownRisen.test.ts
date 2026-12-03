@@ -63,3 +63,17 @@ test('the other way: a flush way-down trunk (its top level with his floor) is cl
   hold(r, 5);
   assert.ok(Math.abs(r.p.y - G) < 8, `climbed down to its foot (y ${r.p.y.toFixed(0)})`);
 });
+
+test('climbing UP a risen way-down trunk, straight up at its top vaults him off onto the floor it rises out of (towerVaults)', () => {
+  for (const [what, floorX, floorW] of [['floor both sides', 300, 900], ['floor ending 26 px past the trunk', 300, TRUNK.x + 26 - 300]] as const) {
+    const r = new RealPlay('1-1', 1);
+    r.bare(
+      [{ id: 1, x: 0, y: G, width: 20000, height: 300, type: 'solid' }, { id: 2, x: floorX, y: FLOOR, width: floorW, height: 26, type: 'solid' }] as never,
+      [{ ...TRUNK, risen: RISE }] as never,
+    );
+    r.climb(r.e.vines[0], FLOOR + 200);
+    for (let i = 0; i < 150 && (r.p.climbing || !r.p.grounded); i++) r.frame({ up: true });
+    r.wait(0.5);
+    assert.ok(r.p.grounded && Math.abs(r.p.y - FLOOR) < 2, `${what}: he lands on the floor (y ${r.p.y.toFixed(0)}, x ${r.p.x.toFixed(0)}, grounded ${r.p.grounded})`);
+  }
+});

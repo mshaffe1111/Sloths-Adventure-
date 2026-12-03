@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: standing on the floor where a risen way-down trunk passes his feet, straight down climbs it all the way to its foot
+ok 1 - standing on the floor where a risen way-down trunk passes his feet, straight down climbs it all the way to its foot
+  ---
+  duration_ms: 565.923164
+  type: 'test'
+  ...
+# Subtest: the other way: down on plain floor and down beside a trunk standing on the floor leave him standing on it, as before
+ok 2 - the other way: down on plain floor and down beside a trunk standing on the floor leave him standing on it, as before
+  ---
+  duration_ms: 144.919024
+  type: 'test'
+  ...
+# Subtest: the other way: a flush way-down trunk (its top level with his floor) is climbed down from its top as before
+ok 3 - the other way: a flush way-down trunk (its top level with his floor) is climbed down from its top as before
+  ---
+  duration_ms: 75.467349
+  type: 'test'
+  ...
+# Subtest: climbing UP a risen way-down trunk, straight up at its top vaults him off onto the floor it rises out of (towerVaults)
+ok 4 - climbing UP a risen way-down trunk, straight up at its top vaults him off onto the floor it rises out of (towerVaults)
+  ---
+  duration_ms: 157.265069
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1818.053345
+EXIT 0

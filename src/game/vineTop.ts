@@ -43,12 +43,15 @@ function woodAt(platforms: readonly Platform[], x: number, topY: number): boolea
  * the vault does not reach it. Where wood begins within 10 px this is exactly the old finder's reach.
  */
 export function ledgeOut(v: Vine, platforms: readonly Platform[], dir: 1 | -1): number {
+  // (a risen way-down trunk's ledge is the floor it rises out of, `risen` under its top: the vault off its top comes down there,
+  //  R-165.663; read at the top's height, the vault went the way he faced and could fall past the floor's end)
+  const y = v.topY + (v.risen ?? 0);
   let d = STEP;
   // (the clear gap first: a cleared vine's bough begins CLIMB_CLEAR out)
-  while (d <= VAULT_GAP && !woodAt(platforms, v.x + dir * d, v.topY)) d += STEP;
+  while (d <= VAULT_GAP && !woodAt(platforms, v.x + dir * d, y)) d += STEP;
   if (d > VAULT_GAP) return 0;
   let n = 0;
-  while (d <= FAR && woodAt(platforms, v.x + dir * d, v.topY)) {
+  while (d <= FAR && woodAt(platforms, v.x + dir * d, y)) {
     n += STEP;
     d += STEP;
   }
