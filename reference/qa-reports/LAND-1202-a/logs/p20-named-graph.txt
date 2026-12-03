@@ -1,0 +1,6 @@
+# cmd: bash /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/jobs/20-named-graph.sh
+# tree: 1d7319585d09 (code = batch e93f25a1a; later commits add only reference/qa-reports/LAND-1202-a)
+# start: 7:11:53 PM ET Wed 12-02
+MOVED: this job runs in lane B (logs/b20-named-graph.txt); this log is NOT a result
+# end: 7:11:53 PM ET (0 s)
+EXIT 0
