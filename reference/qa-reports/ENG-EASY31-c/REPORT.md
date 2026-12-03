@@ -1,6 +1,6 @@
 # ENG-EASY31-c: rule 4d's seam (R-165.668), step 1 show-first: ROOT CAUSE FOUND, it is not 4d's and not a seam (now R-165.687)
 
-## EXACT NEXT STEP (stamped Thu Dec  3 15:08:36 EST 2026 by `TZ=America/New_York date`; branch t-eng-easy31-c)
+## EXACT NEXT STEP (stamped Thu Dec  3 15:15:25 EST 2026 by `TZ=America/New_York date`; branch t-eng-easy31-c)
 1. STEP 1 RULED by the lead (12-03): option (a), as its OWN lane and R-id, **R-165.687** (drawPerchArt places every kit's perch frame
    by fixed fractions, not by the inventory footing). A new Engine box takes it, show first across every world with Pokey settled by
    physics (never pinned to the art), reading the root-cause section below. Not a D40 park. THIS LANE BUILDS NOTHING ON THE PERCH.
@@ -28,6 +28,9 @@
      counting pieces it widens/moves and adds; refused rolls named, not counted). 0 and 0 over the built rolls => back to the lead as
      NOT REPRODUCED in easyMode, with that line (first 4 seeds: 0 and 0, refusals at 2, 3, 5).
    Copy each finished log into reference/qa-reports/ENG-EASY31-c/logs/ and send the lead every counts line with its base file.
+   **UNRUN until read (D59):** at this box's line none had an EXIT line (by-cause ~13 of 200 seeds per tree, ~10 s a seed: about 40
+   min; readers 3 of 19 on the base; lock at 1-7 on both trees; widen665 9 of 200). If this container is reclaimed they are lost and
+   must be started again with the same tools (reference/qa-reports/ENG-EASY31-c/tools/*), never reported from a partial log.
 4. Step 3 DONE (below, 'Step 3'): the one line is sent. The rest of item 4 is how it was read: The dump tool (tools/dump.mts here) prints seed 73's side and vines at its y:
    `npx tsx <dump.mts> 73 2717` in a kit worktree (origin/t-kit-w3a + origin/t-eng-easy31), then read whether 1123 is within 180 of the side.
    Scratch here (while this container lives): /tmp/claude-0/-home-user-Sloths-Adventure-/6228da3f-2781-5665-ae08-946b1cc4a40d/scratchpad
@@ -95,6 +98,22 @@ bare draw clips) or scale it to Pokey (the inventory's pokey_scale) and the lead
 - The box was nearly lost to grepping for the painter by name (stump, kit frame); the fast route was the platform loop itself
   (protoArt.ts drawProto's 'branches' loop) and the inventory row.
 
+## Fast gates on this branch (law 5, scoped: this branch changes no game code; logs/fastgates-bf5ae3aaf.txt)
+knowncheck PASS; generalitycheck PASS (26 literals, 26 known); roadmapcheck and timecheck COULD NOT RUN here (shallow clone: 'proofs
+cannot be checked' / 'blame needs the full history'): NOT passed, named; tsc PASS (logs/tsc-bf5ae3aaf.txt: no output, EXIT 0; the first run's exit was hidden by a pipe, D91, so it was run again plainly).
+
+## Method used / Method update
+- Used: reference/roles/ENGINE.md's test-first and show-first; the brief's lock and readers steps; b's tools (plant.mts's build-and-replay
+  pattern) re-used as tools/dump.mts and tools/side73.mts.
+- Update (proposed, for the lead): (1) a box-vs-paint check starts from the PAINTER, not the pixels: print which draw function draws the
+  piece and the rect it draws (tools/dump.mts does this for perches), then compare to the inventory footing; pixels in a dark stage are a
+  second witness only. (2) A still that claims a stand prints his feet y and grounded from the page (the lead's note). (3) A long count
+  (by-cause, widenings) runs base and fix side by side from the first start, never chained, and logs one line per seed so a cut run
+  still shows how far it got.
+
 ## Lessons applied
-Check the fact before acting on it (law 3: b's "rule 1 has no seam" and "Pokey on the run-on" re-read on the real stills; both wrong);
+Check the fact before acting on it (law 3, D7/D24: b's "rule 1 has no seam" and "Pokey on the run-on" re-read on the real stills;
+both wrong); test the measuring tool first (D15: b's brightness columns caught different parts of the art on each setting); D59 (runs
+left in flight named UNRUN, not results); D83 (the scratch tools pushed here import by process.cwd(), never an absolute /home path);
+D91 (a gate's verdict word read from its output, never its exit through a pipe);
 show first (nothing built; mock + BEFORE pushed, the lead asked); no roll numbers in any test (none written); logs as .txt ending EXIT n.

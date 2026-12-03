@@ -1,0 +1,19 @@
+== node tools/perf/knowncheck.mjs
+✓ tools/engine/depthSteps.known.json: 0 entries
+✓ src/game/heroBody.known.json: 2 entries
+✓ src/game/artUse.allow.json: 210 entries
+PASS
+rc=0
+== npx tsx tools/engine/generalitycheck.ts
+generality check: 74 engine files (274 exempt under the engine folders), 26 literals, 26 known
+PASS
+rc=0
+== node tools/roadmapcheck.mjs
+roadmap check: shallow clone, proofs cannot be checked (fetch-depth 0): FAIL
+rc=0
+== node tools/timecheck.mjs
+time-stamp check: couldn't run (a shallow clone: blame needs the full history (git fetch --unshallow; CI checks out with fetch-depth 0)): FAIL
+rc=0
+== npx tsc --noEmit -p .
+rc=0
+EXIT 0
