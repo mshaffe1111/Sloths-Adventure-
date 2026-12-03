@@ -1,0 +1,51 @@
+normal seed 1: errors 0; risen 10:101 11:110 12:110 16:62 20:110 22:110; wood over a risen top 0; intro 11
+normal seed 2: errors 0; risen 4:48 11:110 14:110 17:101; wood over a risen top 0; intro 11
+normal seed 3: errors 0; risen 10:110 15:55 17:83 18:110; wood over a risen top 0; intro 10
+normal seed 4: errors 0; risen 10:101 17:101 18:110 24:101; wood over a risen top 0; intro 18
+normal seed 5: errors 0; risen 10:101 17:110 18:110; wood over a risen top 0; intro 17
+normal seed 6: errors 0; risen 10:110 18:101; wood over a risen top 0; intro 10
+normal seed 7: errors 0; risen 9:110 12:110 14:110 15:110 20:83 23:87; wood over a risen top 0; intro 9
+normal seed 8: errors 0; risen 10:101 20:110 25:101; wood over a risen top 0; intro 20
+normal seed 9: errors 0; risen 4:110 7:110 9:60 10:101 11:97 16:110 17:110; wood over a risen top 0; intro 4
+normal seed 10: errors 0; risen 13:110 17:110 18:101 21:107 23:68; wood over a risen top 0; intro 13
+normal seed 11: errors 0; risen 20:110 22:58; wood over a risen top 0; intro 20
+normal seed 12: errors 0; risen 5:82 10:101 22:109 23:110; wood over a risen top 0; intro 23
+normal seed 13: errors 0; risen 10:110 19:110 21:110; wood over a risen top 0; intro 10
+normal seed 14: errors 0; risen 12:110 15:110 17:110 22:110; wood over a risen top 0; intro 12
+normal seed 15: errors 0; risen 13:110 20:110; wood over a risen top 0; intro 13
+normal seed 16: errors 0; risen 10:101 11:110 13:110 14:110 16:110 17:110 18:110; wood over a risen top 0; intro 11
+normal seed 17: errors 0; risen 9:110 10:101 13:104 15:101 18:110 19:110; wood over a risen top 0; intro 9
+normal seed 18: errors 0; risen 10:110 23:110 24:101; wood over a risen top 0; intro 10
+normal seed 19: errors 0; risen 9:110 17:101 18:110 21:77; wood over a risen top 0; intro 9
+normal seed 20: errors 0; risen 11:101 14:110 18:101 25:101; wood over a risen top 0; intro 14
+normal seed 21: errors 0; risen 17:110 20:110 22:89 23:110; wood over a risen top 0; intro 17
+normal seed 22: errors 0; risen 10:101 11:110 12:110 17:110 18:110; wood over a risen top 0; intro 11
+normal seed 23: errors 0; risen 7:110 15:97 17:110 18:110 19:110 21:95; wood over a risen top 0; intro 7
+normal seed 24: errors 0; risen 9:110 10:101 20:110 23:101; wood over a risen top 0; intro 9
+TOTAL normal: clean 24 of 24; trunks full 61, capped 41, flush 19; smallest capped rise 48 (seed 2, vine 4 at x 367, floor y 2255); wood over a risen top 0; rolls marking an introduce 24
+easy seed 1: errors 0; risen 7:105 13:110 14:110 16:110 25:83; wood over a risen top 0; intro 13
+easy seed 2: errors 0; risen 3:88 4:48 5:67 6:101 7:110 18:101 19:110; wood over a risen top 0; intro 7
+easy seed 3: errors 0; risen 7:110 9:80 10:110 11:101 14:101 18:101; wood over a risen top 0; intro 7
+easy seed 4: errors 0; risen 3:74 4:61 7:110 10:101 13:110 16:101 19:101 24:101; wood over a risen top 0; intro 7
+easy seed 5: errors 0; risen 11:101 13:110 15:110 19:101 20:110 22:101; wood over a risen top 0; intro 13
+easy seed 6: errors 0; risen 7:110 11:101 13:110 20:110; wood over a risen top 0; intro 7
+easy seed 7: errors 0; risen 9:110 13:110 14:110 18:101 24:101; wood over a risen top 0; intro 9
+easy seed 8: errors 0; risen 3:74 7:110 10:101 11:101 16:101 18:101 19:110 21:103 22:110 24:101; wood over a risen top 0; intro 7
+easy seed 9: errors 0; risen 5:83 11:101 13:83 15:110 16:110 19:101 20:110 24:101 25:110; wood over a risen top 0; intro 15
+easy seed 10: errors 0; risen 3:84 4:74 9:110 10:101 17:101 24:101; wood over a risen top 0; intro 9
+easy seed 11: errors 0; risen 3:97 11:101 13:110 19:101 20:110 24:110; wood over a risen top 0; intro 13
+easy seed 12: errors 0; risen 4:67 5:82 8:101 9:110 13:110 20:110; wood over a risen top 0; intro 9
+easy seed 13: errors 0; risen 3:87 4:98 11:101 13:110 15:110 19:101 20:110; wood over a risen top 0; intro 13
+easy seed 14: errors 0; risen 4:96 7:110 10:101 11:110 17:101 18:101 20:110 21:101 22:110; wood over a risen top 0; intro 7
+easy seed 15: errors 0; risen 4:99 11:101 18:101 20:110 22:104 23:110 26:101; wood over a risen top 0; intro 20
+easy seed 16: errors 0; risen 7:110 10:110 11:101 17:110 19:110 20:110 21:101; wood over a risen top 0; intro 7
+easy seed 17: errors 0; risen 3:80 6:101 9:110 12:104 14:101 17:101 18:110; wood over a risen top 0; intro 9
+easy seed 18: errors 0; risen 4:84 5:103 6:101 10:101 11:101 15:101 18:101 21:110; wood over a risen top 0; intro 21
+easy seed 19: errors 0; risen 6:101 9:110 10:110 11:110 14:110 20:110 21:108; wood over a risen top 0; intro 9
+easy seed 20: errors 0; risen 3:81 8:110 9:110 11:101 24:101; wood over a risen top 0; intro 8
+easy seed 21: errors 0; risen 10:101 15:101 17:101 18:71; wood over a risen top 0; intro none
+easy seed 22: errors 0; risen 3:110 5:104 7:110 13:110 17:101 19:101; wood over a risen top 0; intro 3
+easy seed 23: errors 0; risen 3:50 5:67 6:101 8:110 11:101 13:65 15:110 18:110 19:110 21:101; wood over a risen top 0; intro 8
+easy seed 24: errors 0; risen 3:53 5:62 7:110 15:95 21:110; wood over a risen top 0; intro 7
+TOTAL easy: clean 24 of 24; trunks full 65, capped 95, flush 25; smallest capped rise 48 (seed 2, vine 4 at x 271, floor y 2255); wood over a risen top 0; rolls marking an introduce 23
+EXIT 0
