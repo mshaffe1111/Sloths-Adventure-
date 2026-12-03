@@ -1,0 +1,2 @@
+PASS (83 known) (990 s; contact sheet and breaches.json in /tmp/clipcheck-YjGi5V)
+EXIT 0

@@ -13,6 +13,9 @@ import type { GuideView } from '../../game/dotGuideView.ts';
  *  this (hud.css .vh-goal.vh-see; QA v198, 5-5 sideways: faded over a log the counter was nearly unreadable) */
 export const FADE_OPACITY = 0.3;
 export const GOAL_MIN_OPACITY = 0.62;
+/** the hearts' and the lives badge's floor: lives and hearts are what a child checks (hud.css .vh-heart.vh-see, .vh-medal-wrap.vh-see;
+ *  R-165.678, 3-1 upright after the wake: at 30% over a glowing petal on the dark stage they did not read) */
+export const VITAL_MIN_OPACITY = 0.62;
 
 export interface FadePiece {
   el: Element;
