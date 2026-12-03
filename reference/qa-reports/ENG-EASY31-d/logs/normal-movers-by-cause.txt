@@ -1,6 +1,7 @@
-# python3 -I reference/qa-reports/ENG-EASY31-d/tools/traceclass.py logs/trace-3-1-normal-kit-708789804.txt logs/trace-3-1-normal-kitmine-050a645ff.txt  (base kit 708789804, fix kit+ffa58eda4 = scratch merge 050a645ff)
-seeds compared 200 (base EXIT True, fix EXIT True); moved on Normal 126
-(ii') GATE: 119
+# python3 -I reference/qa-reports/ENG-EASY31-d/tools/traceclass.py logs/trace-3-1-normal-kit-708789804.txt logs/trace-3-1-normal-kitmine-050a645ff.txt logs/movers-diff-3-1-kit-vs-kitmine.txt  (base kit 708789804; fix kit + ffa58eda4 = scratch merge 050a645ff)
+seeds compared 200 (base EXIT True, fix EXIT True); trace differs on 126
+moved on Normal by FINGERPRINT 123 (the moverdiff's Normal set 123)
+(ii') GATE: 117
    1: base: roll 2 GATE easy REFUSED tower: unmendable miss: tower: a blind drop off the piece at x 882-1242, y 2826: 347 px to its landing (in view: within 300) | fix: roll 2 GATE easy ok [its nearer end 38 px from a side: within 4d reach]
    2: base: roll 0 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 891-1134, y 2661: 511 px to its landing (in view: within 300) | fix: roll 0 GATE easy ok [its nearer end 146 px from a side: within 4d reach]
    6: base: roll 0 GATE easy REFUSED tower: unmendable miss: tower: a blind drop off the piece at x 882-1238, y 2851: 347 px to its landing (in view: within 300) | fix: roll 0 GATE easy ok [its nearer end 42 px from a side: within 4d reach]
@@ -58,7 +59,6 @@ seeds compared 200 (base EXIT True, fix EXIT True); moved on Normal 126
    86: base: roll 3 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 895-1137, y 2690: 516 px to its landing (in view: within 300) | fix: roll 3 GATE easy ok [its nearer end 143 px from a side: within 4d reach]
    88: base: roll 0 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 889-1133, y 2774: 513 px to its landing (in view: within 300) | fix: roll 0 GATE easy ok [its nearer end 147 px from a side: within 4d reach]
    89: base: roll 0 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 892-1135, y 2686: 514 px to its landing (in view: within 300) | fix: roll 0 GATE easy ok [its nearer end 145 px from a side: within 4d reach]
-   90: base: roll 0 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 920-1100, y 2548: 481 px to its landing (in view: within 300) | fix: roll 0 GATE easy ok [its nearer end 180 px from a side: within 4d reach]
    92: base: roll 1 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 890-1134, y 2696: 507 px to its landing (in view: within 300) | fix: roll 1 GATE easy ok [its nearer end 146 px from a side: within 4d reach]
    93: base: roll 1 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 893-1141, y 2685: 516 px to its landing (in view: within 300) | fix: roll 1 GATE easy ok [its nearer end 139 px from a side: within 4d reach]
    95: base: roll 0 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 903-1146, y 2695: 501 px to its landing (in view: within 300) | fix: roll 0 GATE easy ok [its nearer end 134 px from a side: within 4d reach]
@@ -105,7 +105,6 @@ seeds compared 200 (base EXIT True, fix EXIT True); moved on Normal 126
    174: base: roll 4 GATE easy REFUSED tower: unmendable miss: tower: a blind drop off the piece at x 881-1243, y 2842: 347 px to its landing (in view: within 300) | fix: roll 4 GATE easy ok [its nearer end 37 px from a side: within 4d reach]
    175: base: roll 0 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 900-1146, y 2667: 517 px to its landing (in view: within 300) | fix: roll 0 GATE easy ok [its nearer end 134 px from a side: within 4d reach]
    176: base: roll 0 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 901-1146, y 2669: 497 px to its landing (in view: within 300) | fix: roll 0 GATE easy ok [its nearer end 134 px from a side: within 4d reach]
-   177: base: roll 0 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 897-1140, y 2691: 509 px to its landing (in view: within 300) | fix: roll 0 GATE easy REFUSED tower: unmendable miss: tower: a blind drop off the piece at x 249-512, y 5864: 310 px to its l [its nearer end 140 px from a side: within 4d reach]
    178: base: roll 0 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 885-1132, y 2692: 514 px to its landing (in view: within 300) | fix: roll 0 GATE easy ok [its nearer end 148 px from a side: within 4d reach]
    179: base: roll 0 GATE easy REFUSED tower: unmendable miss: tower: a blind drop off the piece at x 883-1239, y 2836: 347 px to its landing (in view: within 300) | fix: roll 0 GATE easy ok [its nearer end 41 px from a side: within 4d reach]
    180: base: roll 3 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 896-1135, y 2656: 513 px to its landing (in view: within 300) | fix: roll 3 GATE easy ok [its nearer end 145 px from a side: within 4d reach]
@@ -120,16 +119,17 @@ seeds compared 200 (base EXIT True, fix EXIT True); moved on Normal 126
    197: base: roll 0 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 900-1142, y 2718: 501 px to its landing (in view: within 300) | fix: roll 0 GATE easy ok [its nearer end 138 px from a side: within 4d reach]
    198: base: roll 0 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 892-1138, y 2758: 514 px to its landing (in view: within 300) | fix: roll 0 GATE easy ok [its nearer end 142 px from a side: within 4d reach]
    200: base: roll 0 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 892-1134, y 2690: 514 px to its landing (in view: within 300) | fix: roll 0 GATE easy ok [its nearer end 146 px from a side: within 4d reach]
-(ii') GATE indirect: 7
+(ii') GATE indirect: 6
    3: base: roll 1 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 911-1091, y 2560: 305 px to its landing (in view: within 300) | fix: roll 1 GATE easy ok [its nearer end 189 px from a side: PAST 4d reach]
    5: base: roll 3 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 902-1082, y 2551: 307 px to its landing (in view: within 300) | fix: roll 3 GATE easy ok [its nearer end 198 px from a side: PAST 4d reach]
-   25: base: roll 0 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 912-1092, y 2550: 303 px to its landing (in view: within 300) | fix: roll 0 GATE easy ok [its nearer end 188 px from a side: PAST 4d reach]
    54: base: roll 3 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 918-1098, y 2552: 481 px to its landing (in view: within 300) | fix: roll 3 GATE easy ok [its nearer end 182 px from a side: PAST 4d reach]
    110: base: roll 1 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 909-1089, y 2546: 488 px to its landing (in view: within 300) | fix: roll 1 GATE easy ok [its nearer end 191 px from a side: PAST 4d reach]
    131: base: roll 0 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 904-1084, y 2571: 305 px to its landing (in view: within 300) | fix: roll 0 GATE easy ok [its nearer end 196 px from a side: PAST 4d reach]
    161: base: roll 0 GATE easy REFUSED tower: unmendable miss: tower: a blind running walk-off off the piece at x 918-1098, y 2552: 476 px to its landing (in view: within 300) | fix: roll 0 GATE easy ok [its nearer end 182 px from a side: PAST 4d reach]
 (ii'') CLOCK: 0
 (i?) OTHER: 0
+gate verdict changed, Normal stage unchanged: 3
+   25 90 177
 unmoved: 74
    4 7 8 9 11 18 20 24 28 33 35 36 37 39 42 43 46 47 53 57 58 60 62 65 72 75 77 87 91 94 98 99 100 101 102 106 113 115 116 119 122 123 126 128 132 133 135 136 137 138 140 142 144 145 146 147 148 152 157 159 160 162 163 164 169 182 184 186 187 189 191 192 193 199
 EXIT 0

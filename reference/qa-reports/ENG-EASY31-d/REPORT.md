@@ -1,45 +1,50 @@
 # ENG-EASY31-d: rule 4d scoped to Easy (R-165.668), then the Normal movers by cause
 
-## EXACT NEXT STEP (stamped Thu Dec  3 16:16:45 EST 2026 by `TZ=America/New_York date`; branch t-eng-easy31-d; THE BOX LINE)
-0. THE LEAD'S RULING (12-03, on 959a3fcf5): a Normal mover whose ONLY changed input is the Easy gate's verdict is (ii'), whatever line in
-   Easy's lay changed it; one whose base refusal lies past 4d's reach is tagged '(ii') indirect' (tools/traceclass.py does it) in
-   logs/normal-movers-by-cause.txt. A mover through the clock (5478) or anything else is NOT (ii'): named by seed to the lead.
-   At the line the trace had 139 of 200 seeds on both trees (no EXIT, not a result): moved on Normal 89; (ii') GATE 83, (ii') indirect 6,
-   CLOCK 0, OTHER 0. This box finishes its started runs in its container and commits their logs (copy each, run traceclass.py into
-   logs/normal-movers-by-cause.txt, moverdiff.py into logs/movers-diff-3-1-kit-vs-kitmine.txt, lockdiff into logs/lockdiff-...).
-1. THE FIX IS BUILT AND GREEN ON ITS TOY: ffa58eda4 (on c's 50d58790c). Its D168 text-readers 224/224 (expected 224). The toy is RED on
-   e00d65c23 and GREEN on the fix (below). NOT YET DONE (running in this container, scratch
-   `SP=/tmp/claude-0/-home-user-Sloths-Adventure-/1dc895d3-796b-503c-a562-66fde031c8d1/scratchpad`, logs under $SP/logs, each ends
-   'EXIT n' when done; no EXIT line = still running or cut: NOT a result):
-   - DONE: tower.ts's readers, 21/21 files, 190/190 (Counts below).
-   - DONE: the lock, 0 of 3264 builds' stages moved (Counts below).
-   - `movers-3-1-kit-708789804.txt` (kit base) and `movers-3-1-kitmine-050a645ff.txt` (kit + this fix, scratch merge 050a645ff, never
-     pushed): c's movers.mts, 3-1 seeds 1-200, Normal + Easy replay. Diff: `python3 -I reference/qa-reports/ENG-EASY31-c/tools/moverdiff.py
-     <kit> <kitmine>`. Every NORMAL REROLLED / NORMAL RELAID seed is a Normal mover to class (step 3 below).
-   - DONE: 3-1 Easy by cause on kit + fix: OK 197, refused 1 (seed 35), cause 0 (Counts below).
-2. Copy each finished log into reference/qa-reports/ENG-EASY31-d/logs/, send the lead every counts line with its base file.
-3. CLASS THE NORMAL MOVERS. By construction there is NO class (i) left: the only code difference kit -> kit + fix is tower.ts (toWall's
-   gate + the setting threaded to it) and pipeline.ts's one argument, and with setting 'normal' toWall returns false before anything, so
-   Normal's own lay IS the kit's lay (the toy proves the behaviour on a real Normal input). So every Normal mover reaches Normal through
-   Easy's lay. TWO places in pipeline.ts read Easy's lay inside Normal's search (both on this tree): (ii') the clean-lay gate at
-   pipeline.ts:5390-5400 ('a plan is taken only when Easy lays it cleanly too', RT-ENGINE #4), and (ii'') the clock at pipeline.ts:5478-5480
-   (`easyFast < easyBudget.seconds.fastFloor` makes a roll 'short'). A mover through (ii'') is NOT the lead's (ii'): it goes to the lead
-   with its cause before anything lands. THE PROBE IS BUILT AND RUNNING: tools/trace.mts + tools/trace-hooks.diff (3 trace lines in
-   pipeline.ts: each attempt's Normal check, its Easy GATE verdict, its CLOCK line with 'BY-EASY' when only Easy's fast model made it
-   short), on scratch trees $SP/kitT (708789804) and $SP/kitmineT (050a645ff), seeds 1-200 Normal:
-   `trace-3-1-normal-kit-708789804.txt` and `trace-3-1-normal-kitmine-050a645ff.txt`. Class: `python3 -I
-   reference/qa-reports/ENG-EASY31-d/tools/traceclass.py <kit trace> <kitmine trace>` (the first differing line per seed: GATE = (ii'),
-   CLOCK = (ii''), anything else = (i?) to the lead). Cross-check its moved set against moverdiff's NORMAL REROLLED + NORMAL RELAID.
-   Tried on seed 2 (kit): roll 0, 4 and 5 each 'GATE easy REFUSED ... blind running walk-off / blind drop' off the 3-1 thorn-storey bank
-   (x 891-1134 y 2661, 897-1145 y 2697, 882-1243 y 2860: R-165.668's), END rerolls 0 (the search fell back to roll 0's refused roll).
-   PARTIAL traceclass at 8 seeds (no EXIT, NOT a result, only the shape): moved on Normal 5, all (ii') GATE: seeds 1, 2, 6 (the base's
-   Easy refusal off a piece whose nearer end lies within 4d's reach: 38, 146, 42 px) and seeds 3, 5 (the base's Easy refusal off a piece
-   whose ends are BOTH past 4d's reach: x 911-1091 y 2560 and x 902-1082 y 2551, 189 and 198 px; the fix's Easy lays those plans clean
-   because 4d's wood elsewhere in the tower changed the lay below it). QUESTION FOR THE LEAD when the full count lands: is a gate mover
-   whose base refusal was past 4d's reach (seeds like 3, 5) (ii') as ruled, or a class of its own? It reaches Normal only through the
-   gate, but the refusal it clears is not R-165.668's shape. 4, 7, 8 unmoved on Normal (Easy relaid only), as moverdiff says.
-   PARTIAL moverdiff at 26 seeds (no EXIT, NOT a result, only the shape): moved 24; NORMAL REROLLED 10, NORMAL RELAID 9 (every RELAID
-   one 'Easy refused -> built'), EASY RELAID 5. Normal moves on most seeds: the 12-04 list rebuild judges many.
+## EXACT NEXT STEP (stamped Thu Dec  3 16:28:17 EST 2026 by `TZ=America/New_York date`; branch t-eng-easy31-d)
+**THE LANE IS DONE. No next box is needed.** Every run this box started has finished and its log is committed (each ends EXIT n; nothing
+is running in this container). What is left is the 12-04 6 PM batch:
+1. MERGE ffa58eda4 (the fix: tower.ts + pipeline.ts's one argument + the two tests and the fixture) by the merge table below. Trial
+   merges with ENG-WALL31-d, ENG-INTRO31-d and ENG-PERCH-b are clean in any order.
+2. THE 12-04 3-1 LIST REBUILD judges the Normal movers named by seed in logs/normal-movers-by-cause.txt by the same bars as every listed
+   roll (the lead's ruling (b)): 123 Normal rolls whose kept stage changes, all (ii'): 117 through the Easy gate at the refused piece, 6
+   '(ii') indirect' (3, 5, 54, 110, 131, 161: the base's Easy refusal lies past 4d's reach, the lead's ruling 12-03). ZERO class (i), ZERO
+   through the clock, ZERO other.
+3. NOT RUN, named (the lead decides; the batch's CI shards run them): pipeline.ts's readers each alone (156 test files import it). This
+   box changed one argument there; the lock (0 of 3264 moved) is the behaviour proof.
+4. To the lead, not this lane's: pipeline.ts:5478 (the clock) assembles Easy's stage on Normal's dials and does not catch a TowerRefusal
+   (section 'Named, not this lane's'). It needs an R-id.
+
+## The counts that close the lane (every log EXIT 0, each with its base)
+- **3-1 Easy by cause, kit + ffa58eda4**: `easy OK 197, easy refused 1 (seed 35, R-165.683), normal refused 2, R-165.668 cause 0`, the
+  same as kit + e00d65c23 (c). DONE WHEN met: cause 0 holds, refused stays at c's 1.
+- **3-1 movers, fingerprints, seeds 1-200** (logs/movers-diff-3-1-kit-vs-kitmine.txt): kit 708789804 vs kit + ffa58eda4 (scratch merge
+  050a645ff, never pushed): `moved 163: NORMAL REROLLED 76, NORMAL RELAID 47, EASY RELAID 40, EASY RESCUED 0, EASY NOW REFUSED 0`. The
+  kit base run (logs/movers-3-1-kit-708789804.txt) is IDENTICAL to c's, all 398 lines (cmp), so c's base and this box's are one run.
+- **Normal movers by cause** (logs/normal-movers-by-cause.txt; the trace's first changed decision line, gated by the fingerprint):
+  `moved on Normal by FINGERPRINT 123: (ii') GATE 117, (ii') GATE indirect 6, (ii'') CLOCK 0, (i?) OTHER 0`; 3 seeds (25, 90, 177) where
+  the Easy gate's verdict changes in the search but the kept Normal stage does not (not movers); 74 unmoved.
+- **The reconciliation with ENG-EASY31-c, BY SEED** (logs/normal-movers-reconcile-c-vs-d.txt, tools/reconcile.py; the lead's ask):
+  - The trees: c compared kit 708789804 with kit + ce9cb7d33 (origin/t-eng-easy31: rule 4d on BOTH settings). This box compares the SAME
+    kit 708789804 with kit + ffa58eda4 (050a645ff: rule 4d on Easy only). The only code difference between c's fix tree and this box's is
+    toWall's Easy gate and the setting threaded to it (tower.ts) and pipeline.ts's one argument.
+  - **c's 124 -> this box's 123, by seed: the same 124 seeds less one, seed 146.** Nothing is in c's set that is not here except 146;
+    nothing is here that is not in c's set. c's (ii') 106 all still move, all through the gate.
+  - **c's 18 class (i) seeds** (1 15 27 31 32 38 54 86 96 97 104 125 131 146 170 174 180 194), each now:
+    - **146 STOPS MOVING**: its Normal stage is the kit's again (fingerprint 97f41ec71c95 on both). c's move there was rule 4d in Normal's
+      own lay alone; the scope fix takes it back.
+    - **12 move to the SAME Normal stage as in c's tree, through the gate: 1, 31, 32, 38, 54 (indirect), 86, 96, 97, 104, 170, 174, 180.**
+      Their kept Normal fingerprint with 4d on Normal (c) equals the one without (here): 4d ran in Normal's lay only in attempts the
+      search did not keep, while the move itself was the Easy gate's. So these were (ii') all along; c's classifier called a seed (i)
+      when the probe saw 4d in ANY Normal-budget lay of the seed (its own 'Normal's lay runs 4d' set) and Normal moved. The cause of the
+      count change is c's classifier, not code or the base.
+    - **5 still move, through the gate, but to a DIFFERENT Normal stage than c's: 15, 27, 125, 131 (indirect), 194.** In c's tree 4d
+      was in the kept Normal stage (a true (i) part, e.g. 15's 0+173 @ 9811, the toy's input); with it taken back, the gate's move
+      remains and Normal keeps a stage with no 4d wood. These were (i) AND (ii') in c's tree; they are (ii') only here.
+  - **The 126 vs 124 the lead asked about**: 126 was this box's TRACE count (a decision line differs), not a fingerprint count. Gated by
+    the fingerprint it is 123: the trace's 3 extra (25, 90, 177) change the Easy gate's verdict inside the search but end on the same
+    Normal stage, so they are not movers. 123 = c's 124 - 146. No count was replaced: both are in the logs, reconciled by seed.
+- Earlier counts (each still stands): toy RED on e00d65c23 3/3 fail, GREEN on ffa58eda4 3/3; D168 text-readers 224/224; tower.ts readers
+  21/21 files 190/190; the lock 0 of 3264 builds moved (Counts below).
 
 ## The fix (ffa58eda4; the lead's ruling (a))
 - `src/game/gen2/tower.ts`: towerCatches takes the setting its lay is for, a LAST parameter `setting: 'normal' | 'easy' = 'normal'`
@@ -90,14 +95,15 @@
   changed line is the Easy gate's verdict (the base refused the plan on Easy, the fix's Easy lays it clean). '(ii') indirect' (the lead's
   ruling 12-03: still (ii'), tagged): seeds 3, 5, 25, 54, 110, 131, 161 (the base refusal's piece lies past 4d's reach). Every mover is
   named by seed with its base refusal line in the log, for the 12-04 3-1 list rebuild. Normal refused on BOTH trees, unchanged: seeds 72
-  and 119 ('every roll refused ... blind running walk-off', as c found). Trace 'moved' = a decision line differs; cross-checked against
-  the movers fingerprints when that run lands (EXACT NEXT STEP 1).
+  and 119 ('every roll refused ... blind running walk-off', as c found). SUPERSEDED BY ITS FINGERPRINT-GATED FORM (the counts at the
+  top): this first count (126, indirect 7) was the trace's 'a decision line differs'; 3 of those seeds (25 indirect, 90, 177) end on the
+  same Normal stage, so the movers are 123 (gate 117, indirect 6). The file logs/normal-movers-by-cause.txt now holds the gated form.
 - **3-1 Easy by cause, seeds 1-200, kit + ffa58eda4** (logs/bycause-3-1-easy-kitmine-050a645ff.txt, EXIT 0; c's bycause.mts): `easy OK
   197, easy refused 1, normal refused 2, R-165.668 cause 0`, the one refusal seed 35 (R-165.683, 'a blind drop off the piece at x
   771-1011, y 2381: 326 px', the same line as the base). **Cause 0 holds and refused does not rise past c's 1**: identical counts to
   kit + e00d65c23 (base file reference/qa-reports/ENG-EASY31-c/logs/bycause-3-1-easy-kitfix-ce9cb7d33.txt on t-eng-easy31-c); the kit
   base 708789804: OK 143, refused 55, cause 46 (bycause-3-1-easy-kit-708789804.txt, c's).
-- the 3-1 movers (fingerprints): RUNNING (EXACT NEXT STEP 1).
+- the 3-1 movers and the Normal movers by cause: in 'The counts that close the lane' above.
 - NOT RUN, named: pipeline.ts's readers each alone (156 test files import it directly: the whole suite; this box changed one argument
   there). The lock (every stage, 16 layouts) is this box's proof that the argument moves no stage it does not mean to; the CI shards run
   the suite at the batch. No realPlay proof: the defect is which lay rules each setting runs, not what the engine lets him do (no move,
