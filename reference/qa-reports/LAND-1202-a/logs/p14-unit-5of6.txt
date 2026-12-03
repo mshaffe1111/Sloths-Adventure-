@@ -1455,3 +1455,4 @@ ok 242 - every rolled stage: no flag stands in a mushroom, root or stone, and th
   duration_ms: 169531.963289
   type: 'test'
   ...
+# CUT: the container restarted mid-run (no EXIT line); this log is NOT a result. Re-run whole: logs/r14-unit-5of6.txt

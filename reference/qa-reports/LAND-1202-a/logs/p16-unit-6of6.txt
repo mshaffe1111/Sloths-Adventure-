@@ -1469,3 +1469,4 @@ ok 242 - a hole under the route is still a drop to the drop verdicts (look-lies,
   duration_ms: 0.349199
   type: 'test'
   ...
+# CUT: the container restarted mid-run (no EXIT line); this log is NOT a result. Re-run whole: logs/r16-unit-6of6.txt
