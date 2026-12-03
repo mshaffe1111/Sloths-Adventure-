@@ -1,0 +1,99 @@
+# ENG-WALL31-f: R-165.690, seedlist --check names every refused listed roll by cause (the lead's note (1), FIRST)
+
+Branch t-eng-wall31-f from origin/t-eng-wall31-e caeddf4da (code d581d2576 + the 0-edge toy 5dc57cc0d, both ACCEPTED). **The fix:
+add94930b + 7b23fee56 (code) + 815ea5453 (the test's expectation, see (b))**. tools/ only: no edit to src/game/gen2/*.ts or engine.ts, so
+D168 is not owed (the brief: "before the first push of ANY edit to src/game/gen2/*.ts or src/game/engine.ts"). Every run below read a clean,
+frozen worktree (chattr -R +i on src and tools), never the tree I edit.
+
+## EXACT NEXT STEP
+
+(stamped __STAMP__ by `TZ=America/New_York date`)
+
+__NEXT__
+
+## (a) THE CHANGE (function table for the 12-04 batch; tools/engine/seedlist.ts is shared by every lane and every gate)
+
+| file | function | change |
+|---|---|---|
+| tools/engine/listRules.ts | `listedBreaches` (new, exported, at the end) | the check's list pass: seedList.ts `seedListBreaches` over the whole list exactly as before; ONLY when that throws, every listed seed is judged again one by one (`seedListBreaches(cfg, kit, [seed], 0, its plan, also)`); a seed that throws is REFUSED, named on each setting its build throws on, and is a breach line `<id> seed <s> <setting>: refused: <the whole message>` (the check never passes on it, law 22); the list's two whole-list lines (under the minimum; a seed twice) judged here too on this path, in seedList.ts:261-262's words |
+| tools/engine/listRules.ts | `refusalCause` (new) | the cause by KIND: for a tower refusal, the text after the LAST `UNMENDABLE` (tower.ts:808), its segments up to the first holding a number (or that segment's words before its number when only "tower" comes before it); any other throw: its class name and words up to the first number |
+| tools/engine/listRules.ts | `refusedLine` (new) | `refused N of M listed: <cause> x k, ...` (N and k counted by seed); undefined when none |
+| tools/engine/listRules.ts | imports | + `seedListBreaches` (seedList.ts), + `buildGen2Stage` (pipeline.ts), + `UNMENDABLE` (tower.ts) |
+| tools/engine/seedlist.ts | the `--check` block | `seedListBreaches(...)` -> `listedBreaches(...)` (same arguments); the refused rolls print AT ONCE after it (count line + one line per roll and setting); `kept` = the listed seeds not refused; asPlayedBreaches and the verdicts loop judge `kept` (with no refusal `kept` is every listed seed, so the success path builds and prints exactly as before) |
+| tools/engine/seedlist.ts | imports | + `listedBreaches`, `refusedLine`; - `seedListBreaches` (no longer read here) |
+| tools/engine/seedlist.test.ts | test 13 (new, at the end) | the planted case (b) |
+
+**The merge with the kit (KIT-W3a-at's t-kit-w3a 708789804) CONFLICTS in tools/engine/seedlist.ts, two hunks, both resolved on scratch
+b244e599a (never pushed), the exact diff vs the kit in logs/kitmerge-seedlist-resolution-b244e599a.diff.txt:**
+1. the imports: the union (the kit's `provenPlan` + this line's `listedBreaches`, `refusedLine`; `seedListBreaches` dropped).
+2. the kit's finish probe (R-165.662, `finishLines`) sits right after asPlayedBreaches: it must judge `kept`, not `provenSeeds(id)`:
+   `if (probesFinish(cfg)) b.push(...finishLines([...kept], (seed) => provenPlan(id, seed)));`. Without it the finish probe rebuilds a
+   refused roll and THROWS (finishProbe.ts finishVerdict has no catch), so the check dies before its FAIL line. The 12-04 batch takes
+   this resolution as written.
+
+## (b) TEST FIRST: the planted refusal, RED on the base, GREEN on the fix (each alone, clean worktree)
+
+The plant goes through the check's own path: the list's judge (`BuildRequest.also`, called INSIDE the build, pipeline.ts:5222 and
+buildRolledOn's `req.also?.(n, 'normal')`) throws a real `TowerRefusal` with 3-1 L1 Normal's miss text on 1-1's 2nd listed seed's
+Normal judging; seeds 1 and 3 run the real judge. (a) the base path (`seedListBreaches`) THROWS TowerRefusal at it (what --check did);
+(b) `listedBreaches` names it by seed, setting and cause, the other two clean; (c) with no plant it returns exactly `seedListBreaches`'
+lines and nothing refused, no count line; (d) the cause of the kit merge's wrapped Easy refusal and of a non-tower throw; (e) seedlist.ts
+reads it.
+
+| run | result | log |
+|---|---|---|
+| seedlist.test.ts alone on base caeddf4da (its test file = add94930b's) | **RED**: `tests 13, pass 12, fail 1`, `not ok 13`, `L.listedBreaches is not a function` AFTER assertion (a) passed (the plant reaches the build and the base path throws), EXIT 1 | logs/seedlist-test-RED-on-caeddf4da.txt |
+| seedlist.test.ts alone on 7b23fee56 | `tests 13, pass 12, fail 1`: MY OWN expectation was wrong, not the fix: it named Normal only; the fix named the roll on BOTH settings, because Easy's build lays Normal's plan and judges it with the Normal judge first (pipeline.ts buildRolledOn, `const n = ... buildRolled({ ...req, difficulty: 'normal' })` then `req.also?.(n, 'normal')`), exactly as 3-1's "Normal's plan refused on Easy" (ENG-WALL31-e mine log). Corrected in 815ea5453 (two entries asserted, by setting; nothing loosened: the count by seed stays `refused 1 of 3`) | logs/superseded/seedlist-test-7b23fee56-FAIL-1-my-own-expectation-named-normal-only-corrected.txt |
+| seedlist.test.ts alone on 815ea5453 | __GREEN__ | logs/seedlist-test-GREEN-815ea5453.txt |
+| src/game/ciTests.test.ts alone on 815ea5453 | __CITESTS__ | logs/ciTests-815ea5453.txt |
+| tsc (`npx tsc --noEmit -p .`) on 7b23fee56 | no output, EXIT 0. **Named:** the repo's tsconfig excludes tools/ (only files a src test imports, like listRules.ts, are checked); seedlist.ts is NOT type-checked by it. A tsconfig that includes the three files shows 15 errors in them on this tree and 15 on the kit merge, all no-node-typings cascades (TS7006 on `l` in old tests, TS18048 `row` at the top), none in the new lines | (inline) |
+| generalitycheck on 7b23fee56 | PASS | (inline) |
+
+## (c) THE SUCCESS PATH IS UNCHANGED (the gate every shipped list runs through)
+
+`git diff 7b23fee56 815ea5453 -- tools/engine/seedlist.ts tools/engine/listRules.ts`: 0 lines (815ea5453 changes only the test), so the
+runs on 7b23fee56 are the head's code.
+
+| run | base caeddf4da | fix 7b23fee56 | diff of the logs (header line aside) |
+|---|---|---|---|
+| `npx tsx tools/engine/seedlist.ts 1-1 --check` (CI's) | `the verdicts refuse 0 of 161 listed seeds`, `seedlist 1-1: PASS (161 seeds, each clean on both settings)`, EXIT 0 | __11FIX__ | __11DIFF__ |
+| `npx tsx tools/engine/seedlist.ts 2-2 --check` | `the verdicts refuse 0 of 100 listed seeds`, `PASS (100 seeds, ...)`, EXIT 0 | the same two lines, EXIT 0 | **identical** |
+
+Logs: logs/seedlist-{1-1,2-2}-check-base-caeddf4da.txt, logs/seedlist-{1-1,2-2}-check-fix-7b23fee56.txt. seedlist.test.ts's 12 existing
+cases all pass on the fix (the GREEN run above).
+
+## (d) THE KNOWN FAILING TREE: 3-1 on the kit merge (kit 708789804 + the fix, b244e599a; tower.ts = d581d2576, as e's 00e87741f)
+
+__31__
+
+## THE LOCK
+
+Not run this box, and not owed by this change: it touches tools/ only (listRules.ts, seedlist.ts, seedlist.test.ts); lockall builds
+stages through src/game, which this branch does not change since caeddf4da (`git diff caeddf4da 815ea5453 --stat -- src/` is empty).
+e's lock 102/102 on d581d2576 stands for this line.
+
+## Polish check
+
+No screen, still or clip changes in this box: the change is a gate tool's failure path (what the check prints when a listed roll is
+refused). Its "screen" is the log a lane reads: each refused roll is one line with its seed, setting and cause by kind, and one count line
+`refused N of M listed: <cause> x k`, printed BEFORE any later pass can rebuild a refused roll; then the FAIL list and EXIT 1. Looked at in
+logs/seedlist-3-1-check-kitfix-b244e599a.txt (d). The L64 Easy upright retake (step 5) is NOT done this box: named in the next step.
+
+## Learned
+
+- A test's expectation about the engine is a claim like any other: I wrote "refused on Normal only" from the plant, not from the build;
+  the first GREEN run showed Easy's build judges Normal's plan first (pipeline.ts buildRolledOn). Read the build path the plant runs
+  through before writing what it should name.
+- A tool's later passes must not re-walk what an earlier pass refused: the kit's finish probe has no catch, so a refusal named by the
+  list pass would still kill the check one pass later. Print the names FIRST, then judge only what is kept.
+- `npx tsc --noEmit -p .` does not cover tools/engine/seedlist.ts (tools/ is excluded; listRules.ts is checked only because a src test
+  imports it): a merge with conflict markers in seedlist.ts passed it on my scratch tree. A resolved merge is grepped for markers before
+  it is committed or read.
+- Lessons applied: D115/D131 (every run on a frozen, chattr'd worktree), D153/CI #93 (counts lines, EXIT n on every log), D59 (runs
+  already started finish in this container), law 22 (a refusal is a breach line: never a pass), D167 (git diff on both revs before any
+  'same' claim: 815ea5453's code = 7b23fee56's). LAWS.md and LESSONS.md read in full at the start of this box.
+
+## Method update (proposed)
+
+- gates.md, the seedlist --check gate: add "a listed roll whose build throws is refused by name (`refused N of M listed: <cause> x k`),
+  every other listed roll still judged; EXIT 1". And: any pass added to --check after the list pass judges `kept`, never `provenSeeds`.
