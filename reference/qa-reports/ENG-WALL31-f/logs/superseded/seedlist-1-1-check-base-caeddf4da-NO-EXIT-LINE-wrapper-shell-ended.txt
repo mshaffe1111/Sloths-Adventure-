@@ -1,0 +1,4 @@
+# npx tsx tools/engine/seedlist.ts 1-1 --check on base caeddf4da
+seedlist 1-1: the verdicts refuse 0 of 161 listed seeds
+seedlist 1-1: PASS (161 seeds, each clean on both settings)
+NO EXIT LINE: the wrapper subshell was started inside a run_in_background Bash that ended at once; node printed PASS, the 'EXIT' echo never ran. Not counted; re-run on frozen wt-base.

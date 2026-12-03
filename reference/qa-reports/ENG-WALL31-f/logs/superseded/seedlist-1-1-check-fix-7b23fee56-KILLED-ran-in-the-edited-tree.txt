@@ -1,0 +1,2 @@
+# npx tsx tools/engine/seedlist.ts 1-1 --check on the fix 7b23fee56
+KILLED by PID (no verdict): this run was started in the main tree I edit (my 'cd worktree && nohup ... &' ran the cd in a subshell; the next nohup ran in the main tree). Does not count. Re-run on frozen wt-fixh 815ea5453.

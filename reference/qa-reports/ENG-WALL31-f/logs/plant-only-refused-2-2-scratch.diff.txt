@@ -1,0 +1,28 @@
+diff --git a/tools/engine/listRules.ts b/tools/engine/listRules.ts
+index 6b6f9a988..383db23b2 100644
+--- a/tools/engine/listRules.ts
++++ b/tools/engine/listRules.ts
+@@ -3,11 +3,11 @@
+ // yield probe; `quietJudge` hands it to the search as BuildRequest.also (R-165.120), so a roll is repaired for it, not thrown away.
+ import { withSetting } from '../../src/game/settingDials.ts';
+ import { withGoals } from '../../src/game/goals.ts';
+-import { buildPlayStage, QUIET_MAX, seedListBreaches } from '../../src/game/gen2/seedList.ts';
++import { buildPlayStage, provenSeeds, QUIET_MAX, seedListBreaches } from '../../src/game/gen2/seedList.ts';
+ import { pickRoute } from '../inspect/eraRoll.ts';
+ import { deadTime, NORMAL_GAP } from '../inspect/analyze.ts';
+ import { buildGen2Stage, softFallStage } from '../../src/game/gen2/pipeline.ts';
+-import { UNMENDABLE } from '../../src/game/gen2/tower.ts';
++import { TowerRefusal, UNMENDABLE } from '../../src/game/gen2/tower.ts';
+ import { roomBreaches } from '../../src/game/gen2/helpRoom.ts';
+ import { easyStage } from '../../src/game/easyMode.ts';
+ import type { BuildRequest, Gen2Stage, WorldKit } from '../../src/game/gen2/types.ts';
+@@ -77,6 +77,8 @@ const thrown = (difficulty: 'normal' | 'easy', err: unknown) => `the finish thro
+  */
+ export function listJudge(cfg: LevelConfig, finish: RollFinish, max: number = QUIET_MAX, kit?: () => WorldKit): NonNullable<BuildRequest['also']> {
+   return (st, difficulty) => {
++    // PLANTED (ENG-WALL31-f, scratch worktree only, never pushed): the list's 5th seed refuses as 3-1 L1 Normal's band end does
++    if (st.gen2.seed === provenSeeds(cfg.id)[4]) throw new TowerRefusal('tower: a run end in the wrong-OPEN band: PLANTED on the list\'s 5th seed: the end x 725 @2407 (left) has the wood at x 597-682 @2390 (24 px) 43 px off it');
+     let played: Gen2Stage;
+     try { played = finish(structuredClone(st), difficulty); } catch (err) { return [{ line: thrown(difficulty, err) }]; }
+     // (each lure post works on an animal that fears it, on each setting: a line with no slot, so the stage is rolled again; VAR-19d;
+EXIT 0

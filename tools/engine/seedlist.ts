@@ -76,7 +76,7 @@ if (process.argv.includes('--check')) {
       if (n.size) refused++;
       for (const x of n) by.set(x, (by.get(x) ?? 0) + 1);
     }
-    console.log(`seedlist ${id}: the verdicts refuse ${refused} of ${provenSeeds(id).length} listed seeds${by.size ? `; seeds refused by each name: ${[...by].sort((a, c) => c[1] - a[1]).map(([k, c]) => `${k} ${c}`).join(', ')}` : ''}`);
+    console.log(`seedlist ${id}: the verdicts refuse ${refused} of ${kept.length} listed seeds${out.size ? ` (the ${out.size} refused above not judged again)` : ''}${by.size ? `; seeds refused by each name: ${[...by].sort((a, c) => c[1] - a[1]).map(([k, c]) => `${k} ${c}`).join(', ')}` : ''}`);
   }
   if (row.firstRun) b.push(...await firstRunBreaches());
   console.log(b.length ? `seedlist ${id}: FAIL\n  ${b.slice(0, 20).join('\n  ')}` : `seedlist ${id}: PASS (${provenSeeds(id).length} seeds, each clean on both settings)`);

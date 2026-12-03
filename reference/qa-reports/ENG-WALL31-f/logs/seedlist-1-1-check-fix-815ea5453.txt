@@ -1,3 +1,4 @@
-# npx tsx tools/engine/seedlist.ts 1-1 --check on base caeddf4da
+# npx tsx tools/engine/seedlist.ts 1-1 --check on the fix 815ea5453 (frozen worktree wt-fixh)
 seedlist 1-1: the verdicts refuse 0 of 161 listed seeds
 seedlist 1-1: PASS (161 seeds, each clean on both settings)
+EXIT 0

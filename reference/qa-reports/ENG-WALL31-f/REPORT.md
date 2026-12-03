@@ -44,8 +44,8 @@ reads it.
 |---|---|---|
 | seedlist.test.ts alone on base caeddf4da (its test file = add94930b's) | **RED**: `tests 13, pass 12, fail 1`, `not ok 13`, `L.listedBreaches is not a function` AFTER assertion (a) passed (the plant reaches the build and the base path throws), EXIT 1 | logs/seedlist-test-RED-on-caeddf4da.txt |
 | seedlist.test.ts alone on 7b23fee56 | `tests 13, pass 12, fail 1`: MY OWN expectation was wrong, not the fix: it named Normal only; the fix named the roll on BOTH settings, because Easy's build lays Normal's plan and judges it with the Normal judge first (pipeline.ts buildRolledOn, `const n = ... buildRolled({ ...req, difficulty: 'normal' })` then `req.also?.(n, 'normal')`), exactly as 3-1's "Normal's plan refused on Easy" (ENG-WALL31-e mine log). Corrected in 815ea5453 (two entries asserted, by setting; nothing loosened: the count by seed stays `refused 1 of 3`) | logs/superseded/seedlist-test-7b23fee56-FAIL-1-my-own-expectation-named-normal-only-corrected.txt |
-| seedlist.test.ts alone on 815ea5453 | __GREEN__ | logs/seedlist-test-GREEN-815ea5453.txt |
-| src/game/ciTests.test.ts alone on 815ea5453 | __CITESTS__ | logs/ciTests-815ea5453.txt |
+| seedlist.test.ts alone on 815ea5453 | **GREEN**: `tests 13, pass 13, fail 0, todo 0`, EXIT 0 (the 12 existing cases all pass) | logs/seedlist-test-GREEN-815ea5453.txt |
+| src/game/ciTests.test.ts alone on 815ea5453 | `tests 4, pass 4, fail 0`, EXIT 0 | logs/ciTests-815ea5453.txt |
 | tsc (`npx tsc --noEmit -p .`) on 7b23fee56 | no output, EXIT 0. **Named:** the repo's tsconfig excludes tools/ (only files a src test imports, like listRules.ts, are checked); seedlist.ts is NOT type-checked by it. A tsconfig that includes the three files shows 15 errors in them on this tree and 15 on the kit merge, all no-node-typings cascades (TS7006 on `l` in old tests, TS18048 `row` at the top), none in the new lines | (inline) |
 | generalitycheck on 7b23fee56 | PASS | (inline) |
 
@@ -56,10 +56,12 @@ runs on 7b23fee56 are the head's code.
 
 | run | base caeddf4da | fix 7b23fee56 | diff of the logs (header line aside) |
 |---|---|---|---|
-| `npx tsx tools/engine/seedlist.ts 1-1 --check` (CI's) | `the verdicts refuse 0 of 161 listed seeds`, `seedlist 1-1: PASS (161 seeds, each clean on both settings)`, EXIT 0 | __11FIX__ | __11DIFF__ |
+| `npx tsx tools/engine/seedlist.ts 1-1 --check` (CI's) | __11BASE__ | on **815ea5453** (frozen wt-fixh; = 7b23fee56's code): `the verdicts refuse 0 of 161 listed seeds`, `seedlist 1-1: PASS (161 seeds, each clean on both settings)`, EXIT 0 | __11DIFF__ |
 | `npx tsx tools/engine/seedlist.ts 2-2 --check` | `the verdicts refuse 0 of 100 listed seeds`, `PASS (100 seeds, ...)`, EXIT 0 | the same two lines, EXIT 0 | **identical** |
 
-Logs: logs/seedlist-{1-1,2-2}-check-base-caeddf4da.txt, logs/seedlist-{1-1,2-2}-check-fix-7b23fee56.txt. seedlist.test.ts's 12 existing
+Logs: logs/seedlist-{1-1,2-2}-check-base-caeddf4da.txt, logs/seedlist-1-1-check-fix-815ea5453.txt, logs/seedlist-2-2-check-fix-7b23fee56.txt.
+The first base 1-1 log printed the same two lines but no `EXIT` line (its wrapper shell was ended by the tool): not counted, kept in
+logs/superseded/, re-run. The first fix 1-1 ran in the edited tree: killed, not counted (Learned). seedlist.test.ts's 12 existing
 cases all pass on the fix (the GREEN run above).
 
 ## (d) THE KNOWN FAILING TREE: 3-1 on the kit merge (kit 708789804 + the fix, b244e599a; tower.ts = d581d2576, as e's 00e87741f)
@@ -89,6 +91,11 @@ logs/seedlist-3-1-check-kitfix-b244e599a.txt (d). The L64 Easy upright retake (s
 - `npx tsc --noEmit -p .` does not cover tools/engine/seedlist.ts (tools/ is excluded; listRules.ts is checked only because a src test
   imports it): a merge with conflict markers in seedlist.ts passed it on my scratch tree. A resolved merge is grepped for markers before
   it is committed or read.
+- **Owned (D115 shape, a 4th time):** my first fix-side 1-1 --check ran in the MAIN tree I edit: `cd <worktree> && nohup ... &` puts
+  the cd in the backgrounded subshell, so the NEXT line's nohup started in the main tree. Found by listing each run's /proc/<pid>/cwd;
+  killed by PID, no verdict taken (logs/superseded/seedlist-1-1-check-fix-7b23fee56-KILLED-ran-in-the-edited-tree.txt), re-run on frozen
+  wt-fixh. The check that caught it: before reading any run's result, `readlink /proc/<pid>/cwd` for every running reader. Proposed for
+  dispatch-packet.md D115: start every background run as `(cd <frozen tree> && nohup ... &)`, one subshell per run, then list the cwds.
 - Lessons applied: D115/D131 (every run on a frozen, chattr'd worktree), D153/CI #93 (counts lines, EXIT n on every log), D59 (runs
   already started finish in this container), law 22 (a refusal is a breach line: never a pass), D167 (git diff on both revs before any
   'same' claim: 815ea5453's code = 7b23fee56's). LAWS.md and LESSONS.md read in full at the start of this box.
