@@ -1,0 +1,2 @@
+teachFirstScan: 0 miss(es) over 720 roll(s) of 18 listed stage(s)
+EXIT 0

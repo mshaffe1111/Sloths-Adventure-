@@ -1,0 +1,2 @@
+storyTipScan: 0 laid tip line(s) dropped on Tips (Normal's default) over 18 listed stage(s), 164 laid line(s) read
+EXIT 0
