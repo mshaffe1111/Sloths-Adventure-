@@ -9,6 +9,13 @@
    KEEP HOLDING the t-kit-w3a-perch merge (the lead is opening the stills on 1fe7ab638 and will rule on them and on the W5 tone step).
    The stump fix does NOT ride tonight's 3-1 release (0.10.6 is frozen on its three inputs): nothing may touch t-kit-w3a or the release
    branch. When the proofs finish: send the head hash and each counts line copied from its log, then stop and wait for the word.
+   THE NEW LEAD'S RULING ON THE STILLS (its message 5:49 PM ET): ACCEPTED (ghost gone, smudge gone, the edge eases in; the W5 tone step
+   ships). One more rough spot asked: the flat block on the stump's top behind Pokey. ANSWERED (1), STOPPED THERE (my message after
+   c5e8b8b38): it is the CLIMB TRUNK's 30 px overshoot, protoArt.ts:2330 (the clip from `v.topY - 30`) and :2335 (pieces up to it),
+   not the perch's draw; proven by a scratch build with the clip from `v.topY + 2` (block gone on 1-4 and 5-8, nothing else moves:
+   stills/proof-climb-overshoot-1-4-5-8.png); it shows on every short-topped perch in every world (W1, W5, W3, W4 = R-165.692's root,
+   W9, W10). The root fix proposed (a climb whose top carries a perch ends at its top) waits on the lead's go and its lane call
+   (ENG-INTRO31-f owns any risen-top draw).
    HANDOVER (the outgoing lead's message after 2f1ec536a, NOT A STOP): a new lead is starting. Until it messages: run the proofs (step 1),
    push each log, and do NOT push t-kit-w3a-perch until the new lead has looked at the stills and says go; start nothing else. From its
    first message, reports go to the new lead's session. TONIGHT'S MERGE IS PREPARED, NOT PUSHED: 38960e4a7 (parents t-kit-w3a 498acd501
