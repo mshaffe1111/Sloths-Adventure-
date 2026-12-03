@@ -1,0 +1,93 @@
+w1-12-long.kp0 jump dy [24,30] gapPx [66,70]  <-  1-2
+w1-12-long.kp0 jump dy [24,30] gapPx [91,95]  <-  1-2
+w1-18-at-pace.d jump dy [50,56] gapPx [40,46]  <-  1-8
+w1-18-first-run.f jump dy [40,46] gapPx [100,120]  <-  1-8
+w1-18-first-run.f jump dy [40,46] gapPx [40,46]  <-  1-8
+w1-18-high-bough.d jump dy [96,104] gapPx [100,118]  <-  1-8
+w1-18-high-bough.d jump dy [96,104] gapPx [40,46]  <-  1-8
+w1-bough-bench-up.ast jump dy [66,74] share [0.15,0.2]  <-  1-1 1-3
+w1-bough-bench.ast jump dy [66,74] share [0.15,0.2]  <-  1-1 1-3
+w1-bough-descent.as0 jump dy [108,112] share [0.4,0.5]  <-  1-1 1-3
+w1-bough-descent.as0 jump dy [33,37] share [0.4,0.5]  <-  1-1 1-3
+w1-bough-descent.as1 jump dy [108,112] share [0.4,0.5]  <-  1-1 1-3
+w1-bough-descent.out jump dy [108,112] share [0.4,0.5]  <-  1-1 1-3
+w1-bough-descent.out jump dy [33,37] share [0.4,0.5]  <-  1-1 1-3
+w1-bounce-stair-level.ho jump dy [70,78] share [0.4,0.5]  <-  1-1 1-3
+w1-bounce-stair-level.jo jump dy [70,78] share [0.4,0.5]  <-  1-1 1-3
+w1-bounce-stair-level.ko jump dy [70,78] share [0.4,0.5]  <-  1-1 1-3
+w1-bounce-stair-level.lo jump dy [70,78] share [0.4,0.5]  <-  1-1 1-3
+w1-bounce-stair-level.mF jump dy [50,60] share [0.3,0.4]  <-  1-1 1-3
+w1-cache-stones.ds1 jump dy [30,30] share [0.58,0.7]  <-  1-1 1-3
+w1-cache-stones.ds2 jump dy [30,30] share [0.55,0.68]  <-  1-1 1-3
+w1-cache-stones.ds3 jump dy [30,30] share [0.55,0.68]  <-  1-1 1-3
+w1-cache-stones.ds3 jump dy [30,30] share [0.58,0.7]  <-  1-1 1-3
+w1-cache-stones.ds3 jump dy [40,40] share [0.55,0.68]  <-  1-1 1-3
+w1-cache-stones.out jump dy [100,100] share [0.5,0.6]  <-  1-1 1-3
+w1-cache-stones.out jump dy [40,40] share [0.5,0.6]  <-  1-1 1-3
+w1-cache-stones.out jump dy [60,60] share [0.5,0.6]  <-  1-1 1-3
+w1-cache-stones.out jump dy [70,70] share [0.5,0.6]  <-  1-1 1-3
+w1-canopy-drop.as0 jump dy [38,42] share [0.4,0.5]  <-  1-1 1-3
+w1-canopy-drop.as0 jump dy [55,59] share [0.45,0.55]  <-  1-1 1-3
+w1-canopy-drop.as1 jump dy [128,132] share [0.4,0.5]  <-  1-1 1-3
+w1-canopy-drop.as1 jump dy [55,59] share [0.45,0.55]  <-  1-1 1-3
+w1-canopy-drop.out jump dy [55,59] share [0.45,0.55]  <-  1-1 1-3
+w1-canopy-weave.am0 jump dy [25,35] share [0.45,0.55]  <-  1-1 1-3
+w1-canopy-weave.out jump dy [70,78] share [0.3,0.4]  <-  1-1 1-3
+w1-dipping-boughs-twist.ab jump dy [38,42] share [0.5,0.6]  <-  1-1 1-3
+w1-dipping-boughs-twist.ac jump dy [38,42] share [0.5,0.6]  <-  1-1 1-3
+w1-dipping-boughs-twist.ac jump dy [58,62] share [0.5,0.6]  <-  1-1 1-3
+w1-high-step-twist.out jump dy [62,70] share [0.5,0.6]  <-  1-1 1-3
+w1-high-walk-up.ast jump dy [66,74] share [0.15,0.2]  <-  1-1 1-3
+w1-high-walk.ast jump dy [66,74] share [0.15,0.2]  <-  1-1 1-3
+w1-knot-bank.b0o jump dy [101,111] share [0.25,0.35]  <-  1-1 1-3
+w1-knot-bank.b0o jump dy [154,164] share [0.25,0.35]  <-  1-1 1-3
+w1-knot-bank.out jump dy [101,111] share [0.25,0.35]  <-  1-1 1-3
+w1-knot-bank.out jump dy [154,164] share [0.25,0.35]  <-  1-1 1-3
+w1-leap-stones.cf jump dy [50,50] share [0.5,0.6]  <-  1-1 1-3
+w1-leap-stones.cs2 jump dy [20,20] share [0.5,0.6]  <-  1-1 1-3
+w1-leap-stones.df jump dy [50,50] share [0.5,0.6]  <-  1-1 1-3
+w1-leap-stones.ds2 jump dy [20,20] share [0.5,0.6]  <-  1-1 1-3
+w1-leap-stones.out jump dy [50,50] share [0.5,0.6]  <-  1-1 1-3
+w1-ledges.bb jump dy [100,110] share [0.45,0.55]  <-  1-1 1-3
+w1-ledges.out jump dy [100,110] share [0.45,0.55]  <-  1-1 1-3
+w1-log-chain.ac1 jump dy [48,52] share [0.5,0.6]  <-  1-1 1-3
+w1-log-stair-test-back.go jump dy [70,78] share [0.4,0.5]  <-  1-1 1-3
+w1-log-stair-test-back.ho jump dy [70,78] share [0.4,0.5]  <-  1-1 1-3
+w1-log-stair-test-back.jF jump dy [50,60] share [0.3,0.4]  <-  1-1 1-3
+w1-log-stair-test-back.kF jump dy [50,60] share [0.3,0.4]  <-  1-1 1-3
+w1-log-steps-descent.as0 jump dy [73,77] share [0.4,0.5]  <-  1-1 1-3
+w1-log-steps-descent.as1 jump dy [108,112] share [0.4,0.5]  <-  1-1 1-3
+w1-log-steps-descent.as1 jump dy [33,37] share [0.4,0.5]  <-  1-1 1-3
+w1-log-steps-descent.as2 jump dy [73,77] share [0.4,0.5]  <-  1-1 1-3
+w1-log-steps-descent.out jump dy [108,112] share [0.4,0.5]  <-  1-1 1-3
+w1-log-steps-descent.out jump dy [33,37] share [0.4,0.5]  <-  1-1 1-3
+w1-mushroom-chain-back.cc2 jump dy [70,78] share [0.5,0.6]  <-  1-1 1-3
+w1-mushroom-chain-back.out jump dy [70,78] share [0.5,0.6]  <-  1-1 1-3
+w1-second-jump.es2 jump dy [20,20] share [0.5,0.6]  <-  1-1 1-3
+w1-second-jump.out jump dy [50,50] share [0.5,0.6]  <-  1-1 1-3
+w1-stilt-logs.bo jump dy [292,300] share [0.25,0.35]  <-  1-1 1-3
+w1-stilt-logs.bo jump dy [366,374] share [0.25,0.35]  <-  1-1 1-3
+w1-stone-dips.bf jump dy [60,60] share [0.5,0.6]  <-  1-1 1-3
+w1-stone-dips.bs2 jump dy [50,50] share [0.5,0.62]  <-  1-1 1-3
+w1-stone-road.bf jump dy [100,100] share [0.5,0.6]  <-  1-1 1-3
+w1-stone-road.bf jump dy [40,40] share [0.5,0.6]  <-  1-1 1-3
+w1-stone-road.bf jump dy [70,70] share [0.5,0.6]  <-  1-1 1-3
+w1-stone-road.bs2 jump dy [30,30] share [0.55,0.68]  <-  1-1 1-3
+w1-stone-road.bs3 jump dy [30,30] share [0.55,0.68]  <-  1-1 1-3
+w1-stone-road.bs3 jump dy [40,40] share [0.55,0.68]  <-  1-1 1-3
+w1-stones.bf jump dy [60,60] share [0.5,0.6]  <-  1-1 1-3
+w1-stones.bs2 jump dy [50,50] share [0.5,0.62]  <-  1-1 1-3
+w1-stones.ds2 jump dy [30,30] share [0.55,0.68]  <-  1-1 1-3
+w1-stones.ds3 jump dy [30,30] share [0.55,0.68]  <-  1-1 1-3
+w1-stones.ds3 jump dy [40,40] share [0.55,0.68]  <-  1-1 1-3
+w1-stones.out jump dy [100,100] share [0.5,0.6]  <-  1-1 1-3
+w1-stones.out jump dy [40,40] share [0.5,0.6]  <-  1-1 1-3
+w1-stones.out jump dy [70,70] share [0.5,0.6]  <-  1-1 1-3
+w1-stump-stones.bf jump dy [60,60] share [0.5,0.6]  <-  1-1 1-3
+w1-stump-stones.bs2 jump dy [50,50] share [0.5,0.62]  <-  1-1 1-3
+w1-stump-towers.bo jump dy [292,300] share [0.25,0.35]  <-  1-1 1-3
+w1-stump-towers.bo jump dy [366,374] share [0.25,0.35]  <-  1-1 1-3
+w1-twin-bounce.ao jump dy [450,470] share [0.25,0.35]  <-  1-1 1-3
+w1-twin-bounce.ao jump dy [570,590] share [0.25,0.35]  <-  1-1 1-3
+(the lines of 'npx tsx dropscan.mts' (logs/dropscan.mts.txt) not fed only by 3-1, run on 519b26859's src through 'grep -v'; the tool's own exit was not kept)
+EXIT 0 (the pipeline's, i.e. grep's)

@@ -8,7 +8,7 @@
  */
 import type { Difficulty } from '../difficulty.ts';
 import type { Platform } from '../types.ts';
-import { APEX, arc, BAND_SOURCE, BANDS, BLOCK_H, BODY_H, chainBand, lesserArcs, linkArcs, scopeFor, scopeOf, SPARE, TAKEOFF } from './reach.ts';
+import { APEX, arc, BAND_SOURCE, BANDS, BLOCK_H, BODY_H, chainBand, dropArc, lesserArcs, linkArcs, scopeFor, scopeOf, SPARE, TAKEOFF } from './reach.ts';
 import { firstMet } from './tower.ts';
 import type {
   Drop, FirstRunLayout, HurtLook, JudgedStage, LethalLook, Measure, PromiseRegistry, ReachMove, RollVerdict, SectionKind, SoftLook, Verdict, VerdictName,
@@ -89,16 +89,20 @@ export function askVerdicts(q: JudgedStage['asks'][number], setting: Difficulty,
   const at = { x0: R(q.x0), x1: R(q.x1), section: q.section };
   const v = (name: VerdictName, line: string, measure?: Measure) => out.push({ name, setting, at, ...(measure ? { measure } : {}), line });
   // (a chain hop's band goes by the step between its two caps, chain.md §3; every other kind's by the setting)
-  const band = q.kind === 'chain-hop' ? chainBand(q.step ?? 0) : BANDS[q.kind][setting];
-  const where = `${q.kind}${q.step ? `, a step of ${R(q.step)} px,` : ''} at x ${R(q.x0)} (${q.section})`;
+  // (a single gap DOWN a drop: the level band's top and a flick's reach both credited with the drop's flown extra air, reach.ts dropArc)
+  const down = q.kind === 'single-gap' && q.drop !== undefined ? dropArc(setting, q.drop) : undefined;
+  const level = BANDS[q.kind][setting];
+  const band = q.kind === 'chain-hop' ? chainBand(q.step ?? 0) : down && level !== 'none' ? { ...level, hi: down.ask } : level;
+  const where = `${q.kind}${q.step ? `, a step of ${R(q.step)} px,` : ''}${down ? `, ${R(q.drop!)} px down,` : ''} at x ${R(q.x0)} (${q.section})`;
   if (band === 'none') v('band.out', `${where}: ${setting} has no ${q.kind} (band 'none')`, meas(q.figure, 0, true, BAND_SOURCE[q.kind]));
-  else if (q.figure > band.hi) v('band.out', `${where}: ${R(q.figure)} px, over the band's ${band.hi}`, meas(q.figure, band.hi, true, BAND_SOURCE[q.kind]));
+  else if (q.figure > band.hi) v('band.out', `${where}: ${R(q.figure)} px, over the band's ${band.hi}`, meas(q.figure, band.hi, true, down ? down.source : BAND_SOURCE[q.kind]));
   else if (q.figure < band.lo) v('band.out', `${where}: ${R(q.figure)} px, under the band's ${band.lo}`, meas(q.figure, band.lo, false, BAND_SOURCE[q.kind]));
   const scope = scopeFor(setting, stageId);
   const link = linkArcs(setting, stageId), lesser = lesserArcs(setting, stageId);
   const thin = q.kind === 'double-teach-rise-thin';
-  if (q.kind === 'single-gap' && q.figure > link.single.gap) {
-    v('arc.single-gap-over', `${where}: ${R(q.figure)} px, past a flick's ${link.single.gap}`, meas(q.figure, link.single.gap, true, setting === 'normal' ? BAND_SOURCE['single-gap'] + ' (a flick from 55 px)' : arc('single-flick', scope).source + ' from 70 px'));
+  const flick = down ? Math.max(link.single.gap, down.flick) : link.single.gap;
+  if (q.kind === 'single-gap' && q.figure > flick) {
+    v('arc.single-gap-over', `${where}: ${R(q.figure)} px, past a flick's ${flick}`, meas(q.figure, flick, true, down && down.flick > link.single.gap ? down.source : setting === 'normal' ? BAND_SOURCE['single-gap'] + ' (a flick from 55 px)' : arc('single-flick', scope).source + ' from 70 px'));
   }
   // (a single rise: judged against the thin climb, 117, the lower of the two: an ask does not say whether its lip is a block)
   if (q.kind === 'single-rise' && q.figure > link.single.climb.thin) v('arc.single-rise-over', `${where}: ${R(q.figure)} px, over a flick's climb ${link.single.climb.thin}`, meas(q.figure, link.single.climb.thin, true, arc('single-flick', scope).source + ' climb, thin'));

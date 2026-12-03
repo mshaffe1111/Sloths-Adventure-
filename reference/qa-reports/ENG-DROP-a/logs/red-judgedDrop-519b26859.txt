@@ -1,0 +1,199 @@
+TAP version 13
+# Subtest: a judged stage lays a single DOWN a drop to the drop's reach: 3-1's ledge leap (gapPx 104-120 down 160-180) lays on every stream, both settings
+not ok 1 - a judged stage lays a single DOWN a drop to the drop's reach: 3-1's ledge leap (gapPx 104-120 down 160-180) lays on every stream, both settings
+  ---
+  duration_ms: 9.581646
+  type: 'test'
+  location: '/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/judgedDrop.test.ts:26:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    24 of 48 lays failed:
+    easy stream 0: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -173 px rise
+    easy stream 1: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -162 px rise
+    easy stream 2: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -170 px rise
+    easy stream 3: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -170 px rise
+    easy stream 4: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -170 px rise
+    easy stream 5: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -160 px rise
+    + actual - expected
+    
+    + [
+    +   "easy stream 0: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -173 px rise",
+    +   "easy stream 1: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -162 px rise",
+    +   "easy stream 2: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -170 px rise",
+    +   "easy stream 3: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -170 px rise",
+    +   "easy stream 4: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -170 px rise",
+    +   "easy stream 5: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -160 px rise",
+    +   "easy stream 6: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -169 px rise",
+    +   "easy stream 7: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -175 px rise",
+    +   "easy stream 8: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -161 px rise",
+    +   "easy stream 9: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -176 px rise",
+    +   "easy stream 10: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -165 px rise",
+    +   "easy stream 11: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -164 px rise",
+    +   "easy stream 12: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -161 px rise",
+    +   "easy stream 13: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -160 px rise",
+    +   "easy stream 14: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -180 px rise",
+    +   "easy stream 15: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -167 px rise",
+    +   "easy stream 16: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -164 px rise",
+    +   "easy stream 17: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -176 px rise",
+    +   "easy stream 18: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -163 px rise",
+    +   "easy stream 19: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -170 px rise",
+    +   "easy stream 20: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -173 px rise",
+    +   "easy stream 21: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -178 px rise",
+    +   "easy stream 22: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -170 px rise",
+    +   "easy stream 23: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -167 px rise"
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "easy stream 0: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -173 px rise"
+    1: "easy stream 1: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -162 px rise"
+    2: "easy stream 2: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -170 px rise"
+    3: "easy stream 3: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -170 px rise"
+    4: "easy stream 4: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -170 px rise"
+    5: "easy stream 5: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -160 px rise"
+    6: "easy stream 6: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -169 px rise"
+    7: "easy stream 7: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -175 px rise"
+    8: "easy stream 8: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -161 px rise"
+    9: "easy stream 9: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -176 px rise"
+    10: "easy stream 10: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -165 px rise"
+    11: "easy stream 11: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -164 px rise"
+    12: "easy stream 12: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -161 px rise"
+    13: "easy stream 13: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -160 px rise"
+    14: "easy stream 14: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -180 px rise"
+    15: "easy stream 15: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -167 px rise"
+    16: "easy stream 16: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -164 px rise"
+    17: "easy stream 17: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -176 px rise"
+    18: "easy stream 18: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -163 px rise"
+    19: "easy stream 19: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -170 px rise"
+    20: "easy stream 20: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -173 px rise"
+    21: "easy stream 21: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -178 px rise"
+    22: "easy stream 22: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -170 px rise"
+    23: "easy stream 23: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -167 px rise"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/judgedDrop.test.ts:44:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: the judge accepts a single the drop's reach allows on every judged stage: 120 px down 160 and 180, never as a level gap's band.out
+not ok 2 - the judge accepts a single the drop's reach allows on every judged stage: 120 px down 160 and 180, never as a level gap's band.out
+  ---
+  duration_ms: 2.150757
+  type: 'test'
+  location: '/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/judgedDrop.test.ts:47:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    36 refused:
+    1-1 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114
+    1-1 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114
+    1-2 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114
+    1-2 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114
+    1-3 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114
+    1-3 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114
+    + actual - expected
+    
+    + [
+    +   "1-1 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "1-1 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "1-2 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "1-2 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "1-3 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "1-3 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "1-4 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "1-4 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "1-5 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "1-5 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "1-6 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "1-6 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "1-7 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "1-7 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "1-8 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "1-8 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "1-9 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "1-9 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "2-1 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "2-1 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "2-2 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "2-2 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "2-3 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "2-3 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "2-4 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "2-4 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "2-5 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "2-5 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "2-6 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "2-6 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "2-7 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "2-7 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "2-9 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "2-9 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "3-1 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114",
+    +   "3-1 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "1-1 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    1: "1-1 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    2: "1-2 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    3: "1-2 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    4: "1-3 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    5: "1-3 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    6: "1-4 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    7: "1-4 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    8: "1-5 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    9: "1-5 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    10: "1-6 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    11: "1-6 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    12: "1-7 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    13: "1-7 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    14: "1-8 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    15: "1-8 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    16: "1-9 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    17: "1-9 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    18: "2-1 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    19: "2-1 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    20: "2-2 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    21: "2-2 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    22: "2-3 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    23: "2-3 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    24: "2-4 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    25: "2-4 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    26: "2-5 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    27: "2-5 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    28: "2-6 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    29: "2-6 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    30: "2-7 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    31: "2-7 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    32: "2-9 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    33: "2-9 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    34: "3-1 easy down 160: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+    35: "3-1 easy down 180: band.out single-gap at x 1000 (w3-31-sig-ledge-leap): 120 px, over the band's 114"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/judgedDrop.test.ts:56:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 547.194902
+EXIT 1

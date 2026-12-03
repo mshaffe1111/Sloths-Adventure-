@@ -30,7 +30,7 @@ import { FLAG_H } from '../stageArt.ts';
 import { STAGE_ART_FRAMES } from '../stageArtData.ts';
 import { chainLines, doubleAllowed, gripsOf, heldLandings, jumpOK, SAFE_APPROACH, swingLandings, validateStage } from '../levelCheck.ts';
 import { JUMP_CLEAR, jumpEdges } from '../stageMetrics.ts';
-import { APEX, BANDS, bounceLipOverCap, CAP_UP, gapEnvelope, judgedOnArcs, linkArcs, lesserArcs, riseEnvelope, BLOCK_H, SPARE } from './reach.ts';
+import { APEX, BANDS, bounceLipOverCap, CAP_UP, dropArc, gapEnvelope, judgedOnArcs, linkArcs, lesserArcs, riseEnvelope, BLOCK_H, LEVEL_DROP, SPARE } from './reach.ts';
 import { classify, fallHazard, headroomOf, judgeRoll, mustTakeVerdicts, NOT_JUDGED_ALL, TAUGHT, verdictLines, type Judged11, type RouteAsk } from './verdicts.ts';
 import { PROMISES_11, realFalls } from './promises11.ts';
 import { gapCatchY, localExtent, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, towerFlags, towerGates, stopVines, towerHandOns, towerLids, towerDescents, towerSkips, TowerRefusal, towerVaults, towerVineCuts, vertical, type Route, alongOf, inMetOrder, towerGateRoofs, gateBand } from './tower.ts';
@@ -1492,9 +1492,13 @@ export function layLocal(tpl: SectionTemplate, budget: StageBudget, rng: Rng, mi
       dy = cap !== undefined ? Math.max(dy, cap - a.y) : Math.max(-riseCap(dbl, 0.95, budget, thinLaid(pc, w)), dy);
       if (dyPx && dy !== dy0) throw new Error(`gen2 section ${tpl.id}: ${pc.key}'s dyPx ${dyPx[0]}-${dyPx[1]} is past the ${cap !== undefined ? 'bounce lip' : dbl ? 'double' : 'jump'}'s rise cap (laid ${R(dy)} px, drew ${R(dy0)} px)`);
       const g = glide ? glideGap(-dy, budget) : gapFor(-dy, dbl, budget);
+      // (a single DOWN a drop on a judged stage may ASK up to the drop's flown reach, reach.ts dropArc, which the judge reads too; a share
+      // and every seam join keep gapFor's level band, so nothing laid by a share moves)
+      const down = !glide && pl.kind === 'jump' && !pc.block && cap === undefined && judgedOnArcs(budget.id) ? dropArc(budget.difficulty, dy) : undefined;
+      const reach = down ? Math.max(g, down.ask) : g;
       // (a pixel band, gapPx: laid in it exactly from the same one draw a share takes, so the stream after it is unchanged; never past the
       // jump's reach at this rise, which fails the section by name)
-      if (pl.gapPx && pl.gapPx[1] > g) throw new Error(`gen2 section ${tpl.id}: ${pc.key}'s gapPx ${pl.gapPx[0]}-${pl.gapPx[1]} is past the ${glide ? 'glide' : dbl ? 'double' : 'jump'}'s reach ${R(g)} px at a ${R(-dy)} px rise`);
+      if (pl.gapPx && pl.gapPx[1] > reach) throw new Error(`gen2 section ${tpl.id}: ${pc.key}'s gapPx ${pl.gapPx[0]}-${pl.gapPx[1]} is past the ${glide ? 'glide' : dbl ? 'double' : 'jump'}'s reach ${R(reach)} px at a ${R(-dy)} px rise`);
       const gap = pl.gapPx ? R(roll(rng, pl.gapPx)) : Math.max(60, R(shareFor(pl.share) * (g > 0 ? g : 60)));
       x = a.x + a.w + gap;
       y = a.y + dy;
@@ -5062,7 +5066,9 @@ function judged11(st: Gen2Stage, setting: Difficulty): Judged11 & { built: Gen2S
   for (const r of read) if (r.teach && r.kind === 'double-teach-rise' && r.a.x0 < (first.get(r.node) ?? Infinity)) first.set(r.node, r.a.x0);
   const asks: JudgedStage['asks'][number][] = read.map(({ a, node, teach, kind: k, figure }) => {
     const kind: typeof k = teach && k === 'double-teach-rise' && first.get(node) === a.x0 ? 'double-teach-first' : k;
-    return { section: a.section, kind, x0: a.x0, x1: a.x1, figure, move: TAUGHT[kind], headroom: headroomOf(a, st.platforms) };
+    // (a single gap down a drop carries its drop, unrounded as layLocal read it, so both pick the same row: reach.ts dropArc)
+    const drop = kind === 'single-gap' && a.yLand - a.yTake > LEVEL_DROP.px ? { drop: a.yLand - a.yTake } : {};
+    return { section: a.section, kind, x0: a.x0, x1: a.x1, figure, move: TAUGHT[kind], headroom: headroomOf(a, st.platforms), ...drop };
   });
   return {
     stageId: st.config.id, setting, policy: st.gen2.softFalls ? 'no-lethal' : 'per-gap', drops: st.gen2.drops ?? [], asks,
