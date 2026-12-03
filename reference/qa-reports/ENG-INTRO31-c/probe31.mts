@@ -8,7 +8,7 @@ const N = Number(process.argv[2] ?? 4), ids = (process.argv[3] ?? '3-1').split('
 for (const c of generateAllLevels().filter((q) => ids.includes(q.id))) for (const setting of ['normal', 'easy'] as const) for (let v = 1; v <= N; v++) {
   setLayoutVariant(v);
   let st: any;
-  try { st = generateStage({ ...c, unlocked: true }, setting); } catch (e) { console.log(`${c.id} ${setting} ${v}: THROWS ${(e as Error).message.slice(0, 200)}`); setLayoutVariant(null); continue; }
+  try { st = generateStage({ ...c, unlocked: true }, setting); } catch (e) { console.log(`${c.id} ${setting} ${v}: THROWS ${(e as Error).message.slice(0, 1200)}`); setLayoutVariant(null); continue; }
   setLayoutVariant(null);
   const g = st.gen2 ?? {};
   const intro = g.tower?.intro, risen = (st.vines ?? []).filter((q: any) => q.risen).length;

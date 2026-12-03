@@ -17,10 +17,15 @@ The next box, in order:
    - logs/downReach-bfda46e69.txt: by data, every stage the engine.ts down rule reaches. Every SHIPPED stage it lists (1-x, 2-x) gets
      `npx tsx tools/engine/seedlist.ts <id> --check` and castBots on its reached layouts, on 1451a3bfa and on 526e440c9 (D170): the down
      rule changes play there without moving the lock.
-   - logs/probe31-merge.txt: 3-1 on the scratch merge (below), layouts 1-4, both settings: its intro, and how many rolls the introduce
-     refusal turned away. IF the refusal turns away most 3-1 rolls (for example the kit's 'tip-still' or a crumbling piece sitting on the
-     introduce's storey), STOP and send the lead the numbers and the miss lines before going on: the lead rules whether the kit moves
-     the piece or the rule narrows. Never loosen the rule to pass (law 22).
+   - 3-1 ON THE KIT MERGE THROWS (found at the line, sent to the lead): on a1cace2f8 + 526e440c9, 3-1 Normal layout 1 builds no stage:
+     "no seed of 24 from 4 builds cleanly (the first: tower: a roof over a vine's top: wood at x 1091-1240, y 2406, lies 155 px over the
+     top of the vine at x 1202 (y 2561) ...)" (logs/probe31-merge.txt, cut by my 240 s timeout after that build: NOT a pass). Two runs
+     queued here to tell the cause apart, layout 1 Normal, full messages: logs/probe31-control-bfda46e69.txt (a1cace2f8 + bfda46e69, NO
+     refuser) and logs/probe31-merge-l1.txt (a1cace2f8 + 526e440c9). If the control throws too, b's rise breaks 3-1 by itself
+     (towerLids: wood within his climb-out over a top raised 110 px; then probe the kit alone, origin/t-kit-w3a 708789804, the same way,
+     to prove 3-1 layout 1 built before the rise); if only the fix throws, it is the introduce refusal (read which
+     miss). Either way, send the lead the numbers and the miss lines and WAIT for its ruling (rise, the roof rule, or the kit moving a
+     piece). Never loosen a rule to pass (law 22). Then run probe31 on layouts 1-16, both settings, with no timeout.
 2. The readers of pipeline.ts on 526e440c9, each alone: re-run ENG-INTRO31-a's 20-file list (logs/readers-list.txt on b's folder) plus
    src/game/vineTop.test.ts, src/game/climbDownRisen.test.ts, src/game/gen2/towerRise.test.ts and src/game/gen2/towerIntroduce.test.ts,
    in a CLEAN WORKTREE at 526e440c9 (never the working tree you edit: my miss below), two heavy runs at most. Base counts:
@@ -75,7 +80,9 @@ behaviour ("Missing expected exception"). R4's plant asserts walledEnd reads bot
 | the rest: w3, qaW123, towerBots, tower, climbDownRisen | bfda46e69 (clean worktree) | RUNNING at the line | logs/readers-bfda46e69-wt/summary.txt |
 | b's earlier readers (camRepick 8, cameraFollow 14, cameraWall 3, easyRouted 1, firstMet 2, glowStops 3, legs 10; legsLay 10) | bfda46e69 | each = base | ENG-INTRO31-b/logs/readers-bfda46e69/, green/legsLay-fix2.txt |
 | downReach --layouts 16 | bfda46e69 (clean worktree) | QUEUED behind the readers (two heavy runs at most) | logs/downReach-bfda46e69.txt |
-| probe31 (3-1, layouts 1-4, both settings) | scratch merge a1cace2f8 + 526e440c9 (never pushed) | RUNNING at the line | logs/probe31-merge.txt |
+| probe31 (3-1, layouts 1-4, both settings) | scratch merge a1cace2f8 + 526e440c9 (never pushed) | 3-1 Normal 1 THROWS (no seed of 24 builds cleanly; first miss a roof over a vine's top); then CUT by my own 240 s timeout, EXIT 124: NOT A PASS | logs/probe31-merge.txt |
+| probe31 control, 3-1 Normal 1 | scratch merge a1cace2f8 + bfda46e69 (no refuser) | QUEUED / RUNNING at the line | logs/probe31-control-bfda46e69.txt |
+| probe31, 3-1 Normal 1, full messages | scratch merge a1cace2f8 + 526e440c9 | QUEUED behind the control | logs/probe31-merge-l1.txt |
 
 ## 3. Stages that move
 - On bfda46e69 against 1451a3bfa: NONE (0 of 3264 builds). The engine branch alone has no stage with a way-down trunk, so riseTrunks
@@ -89,6 +96,9 @@ behaviour ("Missing expected exception"). R4's plant asserts walledEnd reads bot
   whose introduce storey is not quiet. What Matt sees changes only where 3-1 rerolls on the merge (probe31 names how many).
 
 ## Learned
+- Build the one shipped stage the lane is for (3-1) on the real merge FIRST, before toys and locks: the engine-only lock moved 0 builds
+  while 3-1 on the kit merge builds no stage at all. A probe of one layout took 4 minutes and told more than the 3264-build lock.
+- Never put a timeout on a probe you mean to read: mine cut itself (EXIT 124) after one build.
 - Run every long check in a clean worktree at the commit, never in the tree you are editing. My pipeline.ts edit landed while the readers
   and the text-readers ran from the working tree: one cut by PID, one marked MIXED. A worktree costs seconds (`git worktree add --detach`
   plus a node_modules symlink).

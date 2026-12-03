@@ -1,0 +1,3 @@
+3-1 normal 1: THROWS gen2 3-1 (normal): no seed of 24 from 4 builds cleanly (the first: tower: a roof over a vine's top: wood at x 1091-1240, y 2406, lies 155 px over the top of the vine at x 1202 (y 2561), in his climb-o
+EXIT 124
+# CUT by my own 240 s timeout (EXIT 124): NOT A PASS. Only 3-1 normal 1 ran, message cut at 200 chars. Re-run: probe31-merge-l1.txt
