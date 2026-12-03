@@ -1021,7 +1021,11 @@ export function drawPerchArt(ctx: CanvasRenderingContext2D, trunkX: number, perc
   // (baked only once both sheets have decoded: a bake made before would keep an empty picture; the climb foot's rule, canBake)
   const tImg = frameOf('trunk').img;
   const canBake = typeof document !== 'undefined' && img.complete && img.naturalWidth > 0 && tImg.complete && tImg.naturalWidth > 0 && (kitWorld === 1 || ready.has(kitWorld));
-  const baked = canBake ? perchBody(img, f, k, foot.y, (trunkX - dx) / k, footY === undefined ? f.h : (footY - dy) / k) : null;
+  // (the climb's pieces as the trunk loop lays them, counted up from its foot: the cut's first piece in frame px, so the trunk cut out is
+  //  the trunk drawn, rung for rung on a see-through climb)
+  const tf = frameOf('trunk').f, th = (84 * tf.h) / tf.w;
+  const phase = footY === undefined ? 0 : ((((footY + 10 - th - dy) / k) % ((th - 6) / k)) + (th - 6) / k) % ((th - 6) / k);
+  const baked = canBake ? perchBody(img, f, k, foot.y, (trunkX - dx) / k, footY === undefined ? f.h : (footY - dy) / k, phase) : null;
   if (baked) ctx.drawImage(baked, dx, dy, f.w * k, f.h * k);
   // (no 2D context to bake in, or the sheets still decoding: the frame whole this frame, as before rule c)
   else ctx.drawImage(img, f.x, f.y, f.w, f.h, dx, dy, f.w * k, f.h * k);
@@ -1029,10 +1033,11 @@ export function drawPerchArt(ctx: CanvasRenderingContext2D, trunkX: number, perc
 }
 
 /** the perch body baked at the frame's painted size (rule c): the frame, the climb trunk (`tx`, frame px) cut out of it from just under its
- *  walk line (`wy`) down, and faded out to nothing by `end` (frame px: its bottom in open air, or the floor where the floor meets it) */
-function perchBody(img: HTMLImageElement, f: ProtoFrame, k: number, wy: number, tx: number, end: number): HTMLCanvasElement | null {
+ *  walk line (`wy`) down, its pieces at the trunk loop's own places (`phase`: the first piece's top, frame px, mod one piece's step),
+ *  and faded out to nothing by `end` (frame px: its bottom in open air, or the floor where the floor meets it) */
+function perchBody(img: HTMLImageElement, f: ProtoFrame, k: number, wy: number, tx: number, end: number, phase: number): HTMLCanvasElement | null {
   const stop = Math.max(wy + 4, Math.min(f.h, end));
-  const key = `${kitWorld}:${f.x}:${f.y}:${k.toFixed(3)}:${Math.round(tx)}:${Math.round(stop)}`;
+  const key = `${kitWorld}:${f.x}:${f.y}:${k.toFixed(3)}:${Math.round(tx)}:${Math.round(stop)}:${Math.round(phase)}`;
   return cachedBake(perchBakes, key, () => {
     const cv = document.createElement('canvas');
     cv.width = f.w;
@@ -1052,7 +1057,7 @@ function perchBody(img: HTMLImageElement, f: ProtoFrame, k: number, wy: number, 
       c2.rect(0, top + (soft * i) / steps, f.w, i < steps - 1 ? soft / steps : f.h);
       c2.clip();
       c2.globalAlpha = (i + 1) / steps;
-      for (let y = top; y < f.h; y += th - 6 / k) c2.drawImage(t.img, t.f.x, t.f.y, t.f.w, t.f.h, tx - tw / 2, y, tw, th);
+      for (let y = phase - (th - 6 / k); y < f.h; y += th - 6 / k) if (y + th > top) c2.drawImage(t.img, t.f.x, t.f.y, t.f.w, t.f.h, tx - tw / 2, y, tw, th);
       c2.restore();
     }
     // its lower part faded out to nothing by `stop` (solid to PERCH_FADE_FROM of the body under the walk line)
