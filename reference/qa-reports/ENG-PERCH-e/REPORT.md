@@ -5,6 +5,16 @@
    stump bottom gets a short soft edge into the trunk; (b) W1's purple-pink smudge named and removed. BOTH DONE in 82fd17510 (below, "The
    lead's two rough spots"); pairs sent to the lead (1fe7ab638). FINISH TIME (the lead): the proofs done and t-kit-w3a-perch pushed by
    8:30 PM ET; over that, send what passed and stop. The 9,364-vs-9,573 merge hazard is the lead's (filed); do not touch it.
+   HANDOVER (the outgoing lead's message after 2f1ec536a, NOT A STOP): a new lead is starting. Until it messages: run the proofs (step 1),
+   push each log, and do NOT push t-kit-w3a-perch until the new lead has looked at the stills and says go; start nothing else. From its
+   first message, reports go to the new lead's session. TONIGHT'S MERGE IS PREPARED, NOT PUSHED: 38960e4a7 (parents t-kit-w3a 498acd501
+   + t-eng-perch-e 448c246b9; local branch t-kit-w3a-perch in this container's repo; the scratch worktree wt-m), data resolved by the
+   recipe in step 3. On it, each alone: perchBody `# tests 2 # pass 2 # fail 0` EXIT 0; perchFooting `# tests 1 # pass 1 # fail 0` EXIT 0;
+   perchVine `# tests 1 # pass 1 # fail 0` EXIT 0; catalogMerge `# tests 1 # pass 1 # fail 0` EXIT 0; inventory `# tests 10 # pass 10
+   # fail 0` EXIT 0; tsc EXIT 0 (logs/m-*-38960e4a7.txt); the 3-1 perch still (L2 p80, W3 behind, k 1): p.y 2696 = piece top 2696,
+   grounded, perchDrawn via its bake (logs/m-dump-w3-3-1-{up,side}.txt EXIT 0; stills/m-sheet-3-1.png). Started before the handover and
+   left to finish: `seedlist 3-1 --check` then drawcheck on it (logs/m-seedlist-3-1-38960e4a7.txt, m-drawcheck-38960e4a7.txt; UNRUN
+   until EXIT). If the container is gone: redo the merge from 448c246b9 (or the final head) by step 3's recipe; tools/merge-e.sh runs its checks.
 1. READ the proofs started at 5:24 PM on 1fe7ab638 (code 82fd17510) in this container (D59: UNRUN until each EXIT line):
    - logs/readers-1fe7ab638.txt (each reader alone: d's 34 + perchVine + catalogMerge, tools/readers-list-e.txt) vs
      reference/qa-reports/ENG-PERCH-b/logs/readers-base-1451a3bfa.txt row by row (perchVine and catalogMerge are new: no base row;
