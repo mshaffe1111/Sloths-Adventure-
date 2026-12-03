@@ -16,8 +16,7 @@
    - `movers-3-1-kit-708789804.txt` (kit base) and `movers-3-1-kitmine-050a645ff.txt` (kit + this fix, scratch merge 050a645ff, never
      pushed): c's movers.mts, 3-1 seeds 1-200, Normal + Easy replay. Diff: `python3 -I reference/qa-reports/ENG-EASY31-c/tools/moverdiff.py
      <kit> <kitmine>`. Every NORMAL REROLLED / NORMAL RELAID seed is a Normal mover to class (step 3 below).
-   - `bycause-3-1-easy-kitmine-050a645ff.txt`: c's bycause.mts on kit + this fix. DONE WHEN 'R-165.668 cause 0' and 'easy refused' <= 1
-     (c's kit + e00d65c23: easy OK 197, refused 1 (seed 35, R-165.683), cause 0; base kit: OK 143, refused 55, cause 46).
+   - DONE: 3-1 Easy by cause on kit + fix: OK 197, refused 1 (seed 35), cause 0 (Counts below).
 2. Copy each finished log into reference/qa-reports/ENG-EASY31-d/logs/, send the lead every counts line with its base file.
 3. CLASS THE NORMAL MOVERS. By construction there is NO class (i) left: the only code difference kit -> kit + fix is tower.ts (toWall's
    gate + the setting threaded to it) and pipeline.ts's one argument, and with setting 'normal' toWall returns false before anything, so
@@ -93,7 +92,12 @@
   named by seed with its base refusal line in the log, for the 12-04 3-1 list rebuild. Normal refused on BOTH trees, unchanged: seeds 72
   and 119 ('every roll refused ... blind running walk-off', as c found). Trace 'moved' = a decision line differs; cross-checked against
   the movers fingerprints when that run lands (EXACT NEXT STEP 1).
-- the 3-1 movers (fingerprints) and Easy by cause: RUNNING (EXACT NEXT STEP 1).
+- **3-1 Easy by cause, seeds 1-200, kit + ffa58eda4** (logs/bycause-3-1-easy-kitmine-050a645ff.txt, EXIT 0; c's bycause.mts): `easy OK
+  197, easy refused 1, normal refused 2, R-165.668 cause 0`, the one refusal seed 35 (R-165.683, 'a blind drop off the piece at x
+  771-1011, y 2381: 326 px', the same line as the base). **Cause 0 holds and refused does not rise past c's 1**: identical counts to
+  kit + e00d65c23 (base file reference/qa-reports/ENG-EASY31-c/logs/bycause-3-1-easy-kitfix-ce9cb7d33.txt on t-eng-easy31-c); the kit
+  base 708789804: OK 143, refused 55, cause 46 (bycause-3-1-easy-kit-708789804.txt, c's).
+- the 3-1 movers (fingerprints): RUNNING (EXACT NEXT STEP 1).
 - NOT RUN, named: pipeline.ts's readers each alone (156 test files import it directly: the whole suite; this box changed one argument
   there). The lock (every stage, 16 layouts) is this box's proof that the argument moves no stage it does not mean to; the CI shards run
   the suite at the batch. No realPlay proof: the defect is which lay rules each setting runs, not what the engine lets him do (no move,
