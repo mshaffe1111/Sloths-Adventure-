@@ -1,0 +1,8 @@
+pokey_units 89.1
+W1 (frame of W1): 97 pieces; CAPPED height 2.42-2.42 Pokey (k 0.59-0.59); TODAY 1.12-2.38 Pokey (k 0.27-0.58); bough beside the stump: 97 of 97
+W3 (frame of W3): 32 pieces; CAPPED height 4.11-4.11 Pokey (k 1.00-1.00); TODAY 3.48-3.48 Pokey (k 0.85-0.85); bough beside the stump: 32 of 32
+W4 (frame of W4): 604 pieces; CAPPED height 3.65-3.65 Pokey (k 0.77-0.77); TODAY 2.81-3.49 Pokey (k 0.59-0.73); bough beside the stump: 604 of 604
+W5 (frame of W1): 234 pieces; CAPPED height 2.42-2.42 Pokey (k 0.59-0.59); TODAY 1.12-2.04 Pokey (k 0.27-0.49); bough beside the stump: 234 of 234
+W9 (frame of W9): 196 pieces; CAPPED height 1.80-1.80 Pokey (k 0.42-0.42); TODAY 1.68-2.81 Pokey (k 0.39-0.66); bough beside the stump: 196 of 196
+W10 (frame of W10): 121 pieces; CAPPED height 1.80-1.80 Pokey (k 0.30-0.30); TODAY 4.94-4.94 Pokey (k 0.83-0.83); bough beside the stump: 121 of 121
+EXIT 0
