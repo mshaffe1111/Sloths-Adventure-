@@ -1,0 +1,19 @@
+N errors []
+N piece solid moss_stone x 349 - 589 y 2661 h 241 id 17
+N piece solid moss_stone x 677 - 887 y 2661 h 245 id 18
+N piece solid moss_stone x 987 - 1182 y 2661 h 245 id 19
+N piece solid branch x 1182 - 1280 y 2661 h 24 id 78
+N piece solid branch x 167 - 349 y 2661 h 24 id 129
+N vine x 1208 top 2661 bottom 3163
+N PERCH for 1182 - 1280 trunk 1208 art 1179.6 - 1321.6 walk top 1216.2 - 1276.3 box start - top start -34.2
+N no perch for 167 - 349
+E errors []
+E piece solid moss_stone x 205 - 445 y 2661 h 244 id 17
+E piece solid moss_stone x 533 - 791 y 2661 h 254 id 18
+E piece solid moss_stone x 891 - 1134 y 2661 h 254 id 19
+E piece solid branch x 1134 - 1280 y 2661 h 24 id 78
+E piece solid branch x 24 - 205 y 2661 h 24 id 128
+E vine x 1160 top 2661 bottom 3172
+E PERCH for 1134 - 1280 trunk 1160 art 1122.0 - 1312.0 walk top 1171.0 - 1251.3 box start - top start -37.0
+E no perch for 24 - 205
+EXIT 0
