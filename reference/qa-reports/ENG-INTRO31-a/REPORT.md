@@ -28,8 +28,8 @@ THE NEXT BOX, in order (branch t-eng-intro31 at this commit; the base is 1451a3b
    renderer: the trunk-top cut and the lit hole at the risen top.
 3. Proof: the D168 text-readers before the engine.ts push (expected 224, base reference/qa-reports/LAND-1202-a/logs/p03-d168-text-readers.txt
    on origin/t-batch-1202). Every engine.ts and tower.ts reader alone, against the base counts below. Then the lock: --check against
-   /tmp/claude-0/.../scratchpad/lock-base-1451a3bfa.json if that container lives; else rerun --out on 1451a3bfa (log:
-   base-1451a3bfa/lockall-base.txt). SHIPPED stages where a trunk passes a floor at his feet (found BY DATA over every listed stage,
+   base-1451a3bfa/lock-base-1451a3bfa.json (committed: `lockall --layouts 16 --out` on 1451a3bfa, 'wrote 3264 builds of 102 stages',
+   EXIT 0, log base-1451a3bfa/lockall-base.txt). SHIPPED stages where a trunk passes a floor at his feet (found BY DATA over every listed stage,
    not by memory) each get seedlist --check and castBots before/after. Then the kit merge: the finish verdict on 3-1's list (Normal and
    Easy), and AFTER stills at the same spots.
 
