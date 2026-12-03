@@ -2257,6 +2257,16 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
   return cv;
 }
 
+/** a platform the branch loop may draw as a PERCH (drawPerchArt) over a climb's top: its own filter (R-165.687) */
+function perchable(p: Platform): boolean {
+  return !p.push && !p.art && p.height < 50 && (p.style === 'branch' || (ownKit() && thinKit(p)));
+}
+/** the climb `v`'s top carries the perch `p`: the branch loop's match (the climb's top under the piece, within 4; a short, sound piece:
+ *  a creaky limb keeps its own notched bough look, gen2/creak.ts). The climb loop ends such a climb at the perch's walk line (R-165.692) */
+function perchOver(v: { x: number; topY: number }, p: Platform): boolean {
+  return v.x >= p.x && v.x <= p.x + p.width && Math.abs(v.topY + 2 - p.y) < 4 && p.width <= 220 && p.type !== 'fragile';
+}
+
 /**
  * The painted layer of the hand-built stage, drawn after the ground: the bank tops, the moss floors and the root wall over the drawn
  * ground, then the branches, perches, the rock and the log. Returns false (draw nothing) until the atlas is loaded.
@@ -2294,13 +2304,18 @@ export function drawProtoScene(
   afterGround?.();
   // the climb trunks: the painted kapok trunk with its vine, stacked from the ground up to the branch it reaches
   const tf = frameOf('trunk').f;
+  // (each climb runs 30 px past its top, tucked up under the bough it reaches; a climb whose top carries a PERCH ends at the perch's walk
+  //  line: past it, the trunk's top showed over a short perch's rim, cut flat, a slab behind him on every short-topped perch, R-165.692.
+  //  Fungus shelves and roost boughs draw their own brackets and keep the tuck)
+  const perchTops = platforms.filter((p) => perchable(p) && p.style !== 'fungus_shelf' && p.style !== 'roost_branch');
   for (const v of vines) {
     // (a vine hanging down a cliff is not a trunk: its stage draws it)
     if (v.vineType !== 'tree_climb' || v.rope || v.x < view.x0 - 120 || v.x > view.x1 + 120) continue;
     // (a way up held down by a shut gate's bough is not there to see or take until the bough opens: vineField.ts ClusterGate.ways)
     if (v.off && !v.kit) continue;
     const bottom = (v as { bottomY?: number }).bottomY ?? v.topY + 300;
-    if (bottom + 14 < vy0 - 40 || v.topY - 30 > vy1 + 40) continue;
+    const top = perchTops.find((p) => perchOver(v, p))?.y ?? v.topY - 30;
+    if (bottom + 14 < vy0 - 40 || top > vy1 + 40) continue;
     // (a draped pair is a liana thrown over the bough, not a trunk: pairArt.ts)
     if (v.pair) {
       drawDrapedPair(ctx, v.x, v.topY, bottom, v.pair);
@@ -2327,18 +2342,18 @@ export function drawProtoScene(
     const end = cut ? cut.solid : bottom + 14;
     ctx.save();
     ctx.beginPath();
-    ctx.rect(v.x - tw, v.topY - 30, tw * 2, end - (v.topY - 30));
+    ctx.rect(v.x - tw, top, tw * 2, end - top);
     ctx.clip();
-    const vine = st.pillars && drawFallsPillar(ctx, v.x, tw, v.topY - 30, bottom + 14) ? trunkVine() : null;
+    const vine = st.pillars && drawFallsPillar(ctx, v.x, tw, top, bottom + 14) ? trunkVine() : null;
     // (the pieces stay where they were, counted up from the ground; only those on screen are drawn)
     const pieces = (y0: number, y1: number) => {
-      for (let y = bottom + 10 - th; y > v.topY - 30 - th; y -= th - 6) {
+      for (let y = bottom + 10 - th; y > top - th; y -= th - 6) {
         if (y > Math.min(vy1 + 20, y1) || y + th < Math.max(vy0 - 20, y0)) continue;
         if (vine) ctx.drawImage(vine, v.x - tw / 2, y, tw, th);
         else blit(ctx, 'trunk', v.x - tw / 2, y, tw, th);
       }
     };
-    pieces(v.topY - 30, end);
+    pieces(top, end);
     ctx.restore();
     // (its fading foot: baked once, the pole's own pieces under a soft gradient, then one draw a frame: strips drawn one by one showed
     //  seams between them against the white water)
@@ -2354,7 +2369,7 @@ export function drawProtoScene(
         if (!c2) return null;
         c2.scale(k, k);
         c2.translate(-(v.x - tw), -end);
-        for (let y = bottom + 10 - th; y > v.topY - 30 - th; y -= th - 6) {
+        for (let y = bottom + 10 - th; y > top - th; y -= th - 6) {
           if (y > end + DRESS_FOOT.fade || y + th < end) continue;
           if (vine) c2.drawImage(vine, v.x - tw / 2, y, tw, th);
           else blit(c2, 'trunk', v.x - tw / 2, y, tw, th);
@@ -2414,13 +2429,13 @@ export function drawProtoScene(
   // (a draped pair hangs over a plain bough: no kapok perch at its top, pairArt.ts)
   const tops = vines.filter((v) => v.vineType === 'tree_climb' && !v.rope && !v.pair && !v.field);
   for (const p of platforms) {
-    if (!vis(p) || p.push || p.art || p.height >= 50 || (p.style !== 'branch' && !(ownKit() && thinKit(p)))) continue;
+    if (!vis(p) || !perchable(p)) continue;
     // (World 8's fungus steps and knot perches: the painted brackets, w8FungusArt.ts)
     if (p.style === 'fungus_shelf' && drawW8Fungus(ctx, p)) continue;
     if (p.style === 'roost_branch' && drawRoostBough(ctx, p)) continue;
-    const trunk = tops.find((v) => v.x >= p.x && v.x <= p.x + p.width && Math.abs(v.topY + 2 - p.y) < 4);
-    // (a creaky limb at a trunk's top keeps its own notched look: drawn as a perch it read as a sound branch, gen2/creak.ts)
-    if (trunk && p.width <= 220 && p.type !== 'fragile') {
+    // (a creaky limb at a trunk's top keeps its own notched look: drawn as a perch it read as a sound branch, gen2/creak.ts; perchOver)
+    const trunk = tops.find((v) => perchOver(v, p));
+    if (trunk) {
       drawPerchArt(ctx, trunk.x, p.y, p.x + p.width, p.x, p, trunk.bottomY ?? trunk.topY + 300);
       continue;
     }

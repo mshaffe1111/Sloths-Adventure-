@@ -7964,3 +7964,4 @@ ok 1322 - Matt's look-alike rule for now (--apart-near, 2026-10-29): a stage's n
   duration_ms: 0.820645
   type: 'test'
   ...
+STOPPED by ENG-PERCH-e (superseded: the lead's GO on the climb-top fix changes the code; proofs re-run on the final head): UNRUN
