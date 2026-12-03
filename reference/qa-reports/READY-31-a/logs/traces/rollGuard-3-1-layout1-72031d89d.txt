@@ -1,0 +1,10 @@
+guardRoll layout 1: {"quick":7,"floor":100,"ok":true}
+stage: spawn 140 580 exit 1225 11194 platforms 196 objective sprint layoutSeconds undefined mode undefined
+route traced check segs 6
+   walk 140 580 -> 143 580
+   drop 143 580 -> 143 1772
+   hop 143 1772 -> 129 7727
+   hop 129 7727 -> 156 10787
+   drop 156 10787 -> 156 11194
+   walk 156 11194 -> 1225 11194
+expert layout 1: {"end":"shrine","time":269.1}
