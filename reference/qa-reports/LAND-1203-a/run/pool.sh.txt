@@ -1,0 +1,4 @@
+#!/bin/bash
+# 3-worker pool over order.txt; each job's log is p<name>
+cat /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/order.txt | xargs -P 3 -I{} /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh p{} "bash /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/jobs/{}.sh"
+echo "pool done $(TZ=America/New_York date)" >> /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/progress.txt

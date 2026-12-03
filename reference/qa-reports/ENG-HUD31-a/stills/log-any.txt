@@ -1,0 +1,3 @@
+candidates 9
+NO SPOT any
+EXIT 1

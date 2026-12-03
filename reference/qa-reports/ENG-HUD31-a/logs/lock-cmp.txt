@@ -1,0 +1,2 @@
+IDENTICAL: lock-base (e93f25a1a) vs lock-fix (d3ded858f bytes), 54b9510130557814, 1790896 bytes, 3264 builds of 102 stages
+EXIT 0

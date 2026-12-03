@@ -1,0 +1,6 @@
+npx tsc --noEmit -p . (timed), Wed Dec  2 17:50:46 EST 2026
+
+real	0m4.520s
+user	0m13.624s
+sys	0m2.997s
+EXIT 0

@@ -1,0 +1,11 @@
+#!/bin/bash
+# job.sh NAME CMD : runs CMD (bash -c) in the repo, log to reference/qa-reports/LAND-1203-a/logs/NAME.txt, ends 'EXIT n'
+cd /home/user/Sloths-Adventure-
+L=reference/qa-reports/LAND-1203-a/logs/$1.txt
+shift
+t0=$(date +%s)
+{ echo "# cmd: $*"; echo "# tree: $(git rev-parse --short=12 HEAD) (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)"; echo "# start: $(TZ=America/New_York date '+%-I:%M:%S %p ET %a %-m-%d')"; } > "$L"
+bash -c "$*" >> "$L" 2>&1
+rc=$?
+{ echo "# end: $(TZ=America/New_York date '+%-I:%M:%S %p ET') ($(( $(date +%s) - t0 )) s)"; echo "EXIT $rc"; } >> "$L"
+echo "$(TZ=America/New_York date '+%-I:%M:%S %p') $(basename $L .txt) EXIT $rc ($(( $(date +%s) - t0 )) s)" >> /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/progress.txt

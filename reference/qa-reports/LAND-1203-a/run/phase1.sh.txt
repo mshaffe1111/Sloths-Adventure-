@@ -1,0 +1,12 @@
+#!/bin/bash
+# PHASE 1 (the brief: the long alone-runs FIRST): tsc, the deploy build, then drawcheck ALONE, then buildcheck ALONE on the batch and on the base 1451a3bfa
+echo "phase1 start $(TZ=America/New_York date)" >> /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/progress.txt
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh g01-tsc 'npx tsc --noEmit'
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh g03-vitebuild 'BASE_PATH=/Sloths-Adventure-/ npx vite build'
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/quiet.sh
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh x-drawcheck-alone '/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/alone.sh; node tools/perf/drawcheck.mjs'
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/quiet.sh
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh y1-buildcheck-alone-batch '/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/alone.sh; node tools/perf/buildcheck.mjs'
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/quiet.sh
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh y2-buildcheck-alone-base-1451a3bfa '/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/alone.sh; echo "worktree /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/wt-base at $(git -C /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/wt-base rev-parse --short=12 HEAD), node_modules linked"; cd /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/wt-base && node tools/perf/buildcheck.mjs'
+echo "phase1 done $(TZ=America/New_York date)" >> /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/progress.txt

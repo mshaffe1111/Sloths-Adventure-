@@ -1,0 +1,7 @@
+# cmd: npx tsx tools/difficulty/coveragecheck.ts
+# tree: f68946059142 (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
+# start: 2:36:59 PM ET Thu 12-03
+meter coverage: 18 built stages (1-1 1-2 1-3 1-4 1-5 1-6 1-7 1-8 1-9 1-10 2-1 2-2 2-3 2-4 2-5 2-6 2-7 2-9), 31 pieces used, 5 known gaps
+coveragecheck: PASS
+# end: 2:41:29 PM ET (270 s)
+EXIT 0

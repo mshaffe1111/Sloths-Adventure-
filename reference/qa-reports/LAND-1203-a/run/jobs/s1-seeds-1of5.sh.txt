@@ -1,0 +1,1 @@
+L=$(npx tsx tools/engine/registrycheck.ts --lists --shard 1/5) || exit 1; for s in $L; do echo "== $s"; npx tsx tools/engine/seedlist.ts "$s" --check || exit 1; done

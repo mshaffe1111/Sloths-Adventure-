@@ -86,3 +86,19 @@ test("a log, a bank or a branch top under the hearts never fades them: the HUD s
   v.py = 200 + 30 / 0.75;
   assert.equal(fadeCovered(v, pieces), 1);
 });
+
+test("the hearts and the lives badge never fade past reading: over a glowing petal on dark 3-1 they washed out at 30% (R-165.678)", async () => {
+  // (KIT-W3a-an's still, 3-1 upright after the glowworms wake: a petal under the top left faded the 'x3' badge and the first heart to
+  // 30%, and on the dark stage over the petal's glow they did not read. Lives and hearts are what a child checks: like the goal
+  // counter, they keep a floor; whatever is under them still shows through)
+  const fs = await import('node:fs');
+  const { VITAL_MIN_OPACITY } = await import('./seeThrough.ts');
+  const css = fs.readFileSync(new URL('./hud.css', import.meta.url), 'utf8');
+  for (const piece of ['vh-heart', 'vh-medal-wrap']) {
+    const m = new RegExp(`\\.${piece}\\.vh-see:not\\(\\.hidden\\)[^{]*\\{\\s*opacity:\\s*([\\d.]+)\\s*!important`).exec(css)
+      ?? new RegExp(`\\.${piece}\\.vh-see:not\\(\\.hidden\\)\\s*,[^{]*\\{\\s*opacity:\\s*([\\d.]+)\\s*!important`).exec(css);
+    assert.ok(m, `${piece} has its own floor in hud.css`);
+    assert.equal(Number(m![1]), VITAL_MIN_OPACITY, `${piece}'s floor is VITAL_MIN_OPACITY`);
+  }
+  assert.ok(VITAL_MIN_OPACITY >= 0.6, 'at least 60% there');
+});
