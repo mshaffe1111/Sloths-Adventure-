@@ -75,7 +75,11 @@ evaluate dumps every `[data-hud-fade]` piece's class and computed opacity. Shots
   evaluate: hearts 1 and 2 `vh-hang vh-heart vh-see` **opacity 0.62**; hearts 3-5 `vh-heart` 1; badge `vh-medal-wrap` 1 (nothing under
   it); goal counter 1; menu 1; page errors 0. Pixels: the two faded hearts' red reads 128 and 124 against 207, 192 and 191 for the clear
   three.
-- The rest (3-1 side badge, 3-1 upright both, 1-1 sideways and upright both) were running at the box line: logs/h-*.txt, stills/*.jpg.
+- 3-1 SIDEWAYS under the badge (stills/3-1-L3-side-medal.jpg, corner x2 -medal-corner-x2.png; logs/h-3-1-L3-side-medal.txt): Pokey's box
+  46,49-78,84 over the badge 26,47-98,86: `vh-hang vh-medal-wrap vh-see` **opacity 0.62**; every heart 1 (his box is under them).
+- 3-1 UPRIGHT under the hearts (h-3-1-L3-up-heart): hearts 1, 2 and the badge `vh-see` **0.62** (his box overlaps all three). Under the
+  badge (h-3-1-L3-up-medal, corner x2): heart 2 and the badge `vh-see` **0.62**. Page errors 0 in all four; each EXIT 0.
+- (b) the other world: 1-1 layout 0 sideways and upright, hearts and badge: RUNNING at the box line (logs/h-1-1-*.txt).
 
 ## Polish check
 
@@ -84,7 +88,15 @@ evaluate dumps every `[data-hud-fade]` piece's class and computed opacity. Shots
   state. To get Pokey under the hearts, the pin puts him above the canopy at the stage's top-left corner, where the camera stops, so he
   shows only as a cut-off body behind the hearts. No player stands there; the still proves the fade path (needsUnder counts him) and the
   0.62 floor, not a moment of play.
-- Upright and the other world: not yet looked at (running at the line); the next box judges each one before the land.
+- stills/3-1-L3-side-medal.jpg (corner x2), sideways: Pokey stands whole behind the badge; the badge is dimmed and its "x3" still reads at
+  a glance. Named, NOT this batch's change: his painted head reaches above his body box, so the second heart covers his face at full
+  opacity (the fade judges the box needsUnder is given, p.width x p.height; the sprite is taller). For the lead to rule whether it is a
+  defect (R-number) or by design.
+- stills/3-1-L3-up-medal-corner-x2.png, upright: the faded badge reads; Pokey behind it reads. Named: the badge's DOM box starts at x -10
+  upright (the plank's left end at the screen's edge); the batch moves no layout (hud.css adds only the two opacity floors; clipcheck runs
+  in lane A), so this is the base's upright layout, to be compared with a base still if the lead asks.
+- The other world (1-1) and the 3-1 upright heart still: not yet looked at (the 1-1 shots ran at the line); the next box judges each one
+  before the land.
 
 ## Learned
 
