@@ -28,6 +28,8 @@ DONE (each file alone; base files named):
    lessons.ts (boxat/job1/readers-list.txt, grep of imports) each IDENTICAL to as's base (KIT-W3a-as/readers-a1f0fd44c.txt), lessons 15/15;
    31 files 266 pass 0 fail (boxat/job1/readers-vs-base.txt). tipwalk --layouts 4 PASS EXIT 0; storyTipScan --check 0 dropped over 18
    stages, 164 lines, EXIT 0 (as: same); teachFirstScan --check --seeds 20 0 misses over 720 rolls of 18 stages, EXIT 0 (as: same).
+   seedlist 3-1 --check on 25d7ec975: 'PASS (100 seeds, each clean on both settings)', finish probe 0 of 100 refused (695 s), climb-down
+   100 of 100 normal, 100 of 100 easy, EXIT 0 (boxat/job1/seedlist31.txt; = aq's list-check-new.txt on 91128d24).
  - Job 2, merge 61cb9e1fb: ONE conflict, gates.yml's `tsx --test tools/` line, resolved by keeping both: kit side 50 files, batch side 51,
    resolved 52 = the union, 0 duplicates (boxat/job2/gates-union.txt). Nothing removed by either side; the batch brings exactly its 8
    files. tsc EXIT 0; seeThrough 4/4, roadmapcheck.test 2/2, knowncheck.test 3/3, ciTests 4/4 (each = the tests the file declares).
