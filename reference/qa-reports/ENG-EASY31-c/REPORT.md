@@ -1,16 +1,33 @@
-# ENG-EASY31-c: rule 4d's seam (R-165.668), step 1 show-first: ROOT CAUSE FOUND, it is not 4d's and not a seam
+# ENG-EASY31-c: rule 4d's seam (R-165.668), step 1 show-first: ROOT CAUSE FOUND, it is not 4d's and not a seam (now R-165.687)
 
 ## EXACT NEXT STEP (stamped Thu Dec  3 15:08:36 EST 2026 by `TZ=America/New_York date`; branch t-eng-easy31-c)
-1. WAITING ON THE LEAD (message sent with this push): the "seam" is one symptom of a shared painter defect, so step 1's brief
-   ("rule 1's run-on must not change") cannot hold: rule 1 has the same defect. Lead to rule scope: (a) fix `drawPerchArt`
-   (src/game/protoArt.ts:982) to place each kit's perch by its own inventory footing (walk_y, walk_x0..walk_x1), every world, as a new
-   R-id; or (b) a narrower World 3 fix; or (c) park it (D40) if a planned job replaces the W3 perch. No code was changed in this box.
-2. On GO for (a): TEST FIRST: a data test (no pixels, no roll numbers, D151) that for every kit's perch frame drawn by drawPerchArt over a
-   piece [x0, x1] at y, the frame's walk line (top + walk_y*k) is within 2 px of y and its walk span covers [x0, x1]; RED on e00d65c23
-   (World 3: walk line 0.41 h above y), GREEN on the fix. The inventory numbers: src/game/art/inventory/*.json, rows '<kit>#perch' (the
-   table below). Then stills of the real page, both settings, upright and sideways, with Pokey truly ON the run-on (b's pin left him in the
-   air at ~y 2612: see 'Named'). Then the lock (lockall --layouts 16, base vs fix: a draw-only change must move no stage) and paintcheck.
-3. Step 2 (a's counts): NOT LANDED at my last read (origin/t-eng-easy31 still e00d65c23). Not started here (step 1 came first, per brief).
+1. STEP 1 RULED by the lead (12-03): option (a), as its OWN lane and R-id, **R-165.687** (drawPerchArt places every kit's perch frame
+   by fixed fractions, not by the inventory footing). A new Engine box takes it, show first across every world with Pokey settled by
+   physics (never pinned to the art), reading the root-cause section below. Not a D40 park. THIS LANE BUILDS NOTHING ON THE PERCH.
+   **Rule 4d's look depends on R-165.687 landing in the same 12-04 batch**: until it does, 4d's run-on (and rule 1's) draws as a stump
+   whose top floats 81-110 px over the floor he walks on (World 3).
+2. (For the R-165.687 box, from this lane's reading; not this lane's work) TEST FIRST: a data test (no pixels, no roll numbers, D151)
+   that for every kit's perch frame drawn by drawPerchArt over a piece [x0, x1] at y, the frame's walk line (top + walk_y*k) is within
+   2 px of y and its walk span covers [x0, x1]; RED on e00d65c23 (World 3: walk line 0.41 h above y), GREEN on the fix. The inventory
+   numbers: src/game/art/inventory/*.json, rows '<kit>#perch' (the table below).
+3. STEP 2: a's runs NOT LANDED (origin/t-eng-easy31 still e00d65c23 at my last read; they live in a's container), so this box STARTED
+   the missing ones here (brief: run them yourself, each named, each with its base). All stream under $SP =
+   /tmp/claude-0/-home-user-Sloths-Adventure-/6228da3f-2781-5665-ae08-946b1cc4a40d/scratchpad/logs/, each ends 'EXIT n' when done (no
+   EXIT line = still running or cut: NOT a result). Trees: $SP/base1451 = 1451a3bfa (the engine base); this checkout = e00d65c23's code
+   (the fix; t-eng-easy31-c adds reports only); $SP/kit = origin/t-kit-w3a 708789804; $SP/kitfix = 708789804 + origin/t-eng-easy31 (ce9cb7d33).
+   - lock: `lock-base-1451a3bfa.{txt,json}` (base1451) and `lock-fix-e00d65c23.{txt,json}` (this checkout): diff the two json; name every
+     moved stage; a moved SHIPPED stage (1-x, 2-x, towers) is judged: `npx tsx tools/engine/seedlist.ts <id> --check` and castBots on
+     its moved rolls, base vs fix (D170). Expected: 3-1 moves (seed 73 already does, step 3); a shipped mover needs its why.
+   - readers each alone: `readers-base-1451a3bfa.txt` (19 files, logs/readers-list-base-19.txt) and `readers-fix-e00d65c23.txt` (20: the
+     19 + towerWallOn.test.ts), one line per file with tests/pass/fail; any file whose counts differ base vs fix is named.
+   - 3-1 Easy by cause, seeds 1-200: `bycause-3-1-easy-kit-708789804.txt` vs `bycause-3-1-easy-kitfix-ce9cb7d33.txt` (tools/bycause.mts:
+     its COUNTS line + CAUSE lines; 'R-165.668 cause' = a blind walk-off/drop off a piece whose end is within TOWER.catchW 180 of x 0 or
+     1280, this script's own reading, not a's count.py). DONE WHEN 'R-165.668 cause 0' on kitfix. ('CUT-bycause-first-start.txt' is a
+     first start killed by PID to run base and fix side by side: not a result.)
+   - R-165.665: `widen665-3-1-easy-kit-708789804.txt` (tools/widen665.mts: easyMode.ts easyStage over each 3-1 Easy roll at 708789804,
+     counting pieces it widens/moves and adds; refused rolls named, not counted). 0 and 0 over the built rolls => back to the lead as
+     NOT REPRODUCED in easyMode, with that line (first 4 seeds: 0 and 0, refusals at 2, 3, 5).
+   Copy each finished log into reference/qa-reports/ENG-EASY31-c/logs/ and send the lead every counts line with its base file.
 4. Step 3 DONE (below, 'Step 3'): the one line is sent. The rest of item 4 is how it was read: The dump tool (tools/dump.mts here) prints seed 73's side and vines at its y:
    `npx tsx <dump.mts> 73 2717` in a kit worktree (origin/t-kit-w3a + origin/t-eng-easy31), then read whether 1123 is within 180 of the side.
    Scratch here (while this container lives): /tmp/claude-0/-home-user-Sloths-Adventure-/6228da3f-2781-5665-ae08-946b1cc4a40d/scratchpad
@@ -18,10 +35,12 @@
 
 ## Step 1: why rule 4d's paint sits where it does (read from the real draw path and the inventory; logs/dump-kitfix-ce9cb7d33-seed2.txt)
 - **Who draws the run-on**: both run-ons (rule 1 on Normal 2, rule 4d on Easy 2) are 'branch' pieces (h 24) with the way-down climb
-  vine's top standing inside them, so protoArt.ts:2299-2305 draws each as `drawPerchArt(ctx, trunk.x, p.y, p.x + p.width)` (the
+  vine's top standing inside them, so the branches loop draws each as (line numbers on e00d65c23 / this branch; on the kit base
+  708789804: 983-989, 2295, 2308, 2311): src/game/protoArt.ts:2294 `tops` = tree_climb vines (no rope, pair or field); :2300 `trunk` = a top with
+  `v.x` inside the piece and `|v.topY + 2 - p.y| < 4`; :2302-2303 when `p.width <= 220` and not fragile: `drawPerchArt(ctx, trunk.x, p.y, p.x + p.width)` (the
   'perch at a climb top'), not as a branch fitted to its box. The dump (kit base + fix, 3-1 seed 2): Normal run-on 1182-1280, vine x 1208;
   Easy run-on 1134-1280, vine x 1160. The vine is 26 px inside the box on BOTH settings.
-- **Where the painter puts it**: `w = max(120, right - trunkX + 70)`, left `= trunkX - 0.2 w`, frame top `= y - 0.42 h`
+- **Where the painter puts it** (src/game/protoArt.ts:982 drawPerchArt; :985 the width, :988 the blit): `w = max(120, right - trunkX + 70)`, left `= trunkX - 0.2 w`, frame top `= y - 0.42 h`
   (h = w * f.h / f.w). Hard-coded numbers, the same for every kit's perch frame: the art is placed by the VINE and by fixed fractions,
   never by the frame's own footing nor the box.
 - **The frame's own footing (inventory, w3.json row 'w3#perch', 260 x 366)**: walk_y 3, walk_x0 67, walk_x1 177 (checked on the pixels:
@@ -65,6 +84,8 @@ bare draw clips) or scale it to Pokey (the inventory's pokey_scale) and the lead
   stills show him in the air beside the stump top, not standing on the run-on. A shooter must prove his feet on the floor first.
 
 ## Learned
+- **(the lead's note, 12-03)** A still that claims 'he stands on X' prints his feet y, whether he is grounded, and X's top y, from the
+  page; never a pin, never the art. b's stills and the lead's reading of them both missed his feet ~50 px over the floor.
 - Read the draw path for the exact piece before measuring paint: a 'branch' piece can be drawn by a different painter (here the perch at a
   climb top) placed by a neighbour (the vine), not by its own box. The dump (tools/dump.mts) printing each piece's painter and the art's
   rect would have shown the 81-110 px float before any pixels were read.
