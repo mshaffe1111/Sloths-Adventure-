@@ -1,0 +1,7 @@
+readers on 8c34e999c (code 6b0455673): 37 files; same as base 1451a3bfa: 32; differ: 0; new (no base row): 5; base rows not run: 0
+  NEW src/game/perchFooting.test.ts ('1', '1', '0', '0')
+  NEW src/game/perchBody.test.ts ('2', '2', '0', '0')
+  NEW src/game/perchVine.test.ts ('1', '1', '0', '0')
+  NEW src/game/art/catalogMerge.test.ts ('1', '1', '0', '0')
+  NEW src/game/climbTop.test.ts ('1', '1', '0', '0')
+red rows: [('src/game/mixer/stumps.test.ts', ('3', '2', '1', '1'))]
