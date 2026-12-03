@@ -1,0 +1,28 @@
+diff --git a/src/game/gen2/pipeline.ts b/src/game/gen2/pipeline.ts
+index 82cba59e9..032894354 100644
+--- a/src/game/gen2/pipeline.ts
++++ b/src/game/gen2/pipeline.ts
+@@ -2754,6 +2754,7 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
+     // (going down, the column's turn vines and the storeys each joins: the catch each hands on is kept by the tower's invariant, tower.ts
+     //  downInvariant, ENG-CATCH-c)
+     const T = turns.slice(mark.t).map((t) => ({ id: t.vine.id, from: t.from, to: t.to }));
++    (globalThis as any).__layDiff = budget.difficulty; // SCRATCH PROBE, never pushed
+     for (const c of towerCatches(flow as 'up' | 'down', P, V, floorY, TW, Gp, (q) => storeyOf.get(q.id) ?? 0, (q) => sealedIds.has(q.id), keepOut, T)) {
+       storeyNow = c.level;
+       const cx = c.x + fx;
+diff --git a/src/game/gen2/tower.ts b/src/game/gen2/tower.ts
+index 886b0c937..60526d8ea 100644
+--- a/src/game/gen2/tower.ts
++++ b/src/game/gen2/tower.ts
+@@ -953,7 +953,9 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
+   const toWall = (e: { p: Platform; x: number }, Le: number): boolean => {
+     const [w0, w1] = e.x < e.p.x ? [0, e.p.x] : [e.p.x + e.p.width, width];
+     if (w1 - w0 > TOWER.catchW || sealed(e.p) || byGate(w0, w1, e.p.y) || cramped(w0, w1, e.p.y, [e.p]) || passes(w0, w1, e.p.y) || lidded(w0, w1, e.p.y)) return false;
+-    return put(w0, w1, e.p.y, Le);
++    const ok = put(w0, w1, e.p.y, Le);
++    if (ok) { const c = out[out.length - 1]; ((globalThis as any).__wallOn ??= []).push({ x: c.x, y: c.y, w: c.w, d: (globalThis as any).__layDiff }); } // SCRATCH PROBE, never pushed
++    return ok;
+   };
+   for (let pass = 0; pass < 10; pass++) {
+     const ends = openEnds(all, floorY, most, width);
+EXIT 0

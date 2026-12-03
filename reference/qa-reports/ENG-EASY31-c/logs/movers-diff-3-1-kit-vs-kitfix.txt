@@ -1,0 +1,171 @@
+seeds read 200 (base 200, fix 200); moved 164
+EASY RESCUED: 0
+EASY NOW REFUSED: 0
+NORMAL REROLLED: 76
+   1 (rerolls 3->2; Easy built->built)
+   6 (rerolls 6->0; Easy built->built)
+   10 (rerolls 2->0; Easy built->built)
+   14 (rerolls 4->0; Easy built->built)
+   15 (rerolls 2->1; Easy built->built)
+   19 (rerolls 0->2; Easy refused->built)
+   22 (rerolls 2->0; Easy built->built)
+   26 (rerolls 4->1; Easy built->built)
+   27 (rerolls 1->0; Easy built->built)
+   30 (rerolls 1->0; Easy built->built)
+   31 (rerolls 3->2; Easy built->built)
+   32 (rerolls 3->2; Easy built->built)
+   40 (rerolls 1->3; Easy refused->built)
+   45 (rerolls 2->0; Easy built->built)
+   48 (rerolls 2->0; Easy built->built)
+   49 (rerolls 6->2; Easy built->built)
+   50 (rerolls 2->0; Easy built->built)
+   51 (rerolls 1->0; Easy built->built)
+   52 (rerolls 4->0; Easy built->built)
+   54 (rerolls 6->3; Easy built->built)
+   55 (rerolls 2->1; Easy built->built)
+   56 (rerolls 3->0; Easy built->built)
+   59 (rerolls 3->0; Easy built->built)
+   61 (rerolls 3->2; Easy built->built)
+   63 (rerolls 1->0; Easy built->built)
+   64 (rerolls 2->5; Easy refused->built)
+   66 (rerolls 6->1; Easy built->built)
+   67 (rerolls 4->2; Easy built->built)
+   69 (rerolls 6->0; Easy built->built)
+   70 (rerolls 2->0; Easy built->built)
+   73 (rerolls 4->2; Easy built->built)
+   76 (rerolls 2->0; Easy built->built)
+   78 (rerolls 3->0; Easy built->built)
+   79 (rerolls 4->0; Easy built->built)
+   81 (rerolls 1->0; Easy built->built)
+   82 (rerolls 1->2; Easy refused->built)
+   84 (rerolls 6->0; Easy built->built)
+   85 (rerolls 6->1; Easy built->built)
+   86 (rerolls 6->3; Easy built->built)
+   89 (rerolls 2->0; Easy built->built)
+   93 (rerolls 3->1; Easy built->built)
+   103 (rerolls 4->3; Easy built->built)
+   107 (rerolls 5->0; Easy built->built)
+   108 (rerolls 6->1; Easy built->built)
+   109 (rerolls 5->0; Easy built->built)
+   110 (rerolls 4->1; Easy built->built)
+   112 (rerolls 1->0; Easy built->built)
+   114 (rerolls 6->2; Easy built->built)
+   120 (rerolls 4->0; Easy built->built)
+   121 (rerolls 1->0; Easy built->built)
+   124 (rerolls 4->2; Easy built->built)
+   125 (rerolls 6->2; Easy built->built)
+   127 (rerolls 5->4; Easy built->built)
+   129 (rerolls 2->0; Easy built->built)
+   134 (rerolls 2->0; Easy built->built)
+   139 (rerolls 1->0; Easy built->built)
+   143 (rerolls 4->1; Easy built->built)
+   151 (rerolls 6->1; Easy built->built)
+   153 (rerolls 4->0; Easy built->built)
+   154 (rerolls 4->2; Easy built->built)
+   155 (rerolls 4->0; Easy built->built)
+   171 (rerolls 0->1; Easy refused->built)
+   172 (rerolls 2->0; Easy built->built)
+   173 (rerolls 6->4; Easy built->built)
+   175 (rerolls 4->0; Easy built->built)
+   176 (rerolls 5->0; Easy built->built)
+   178 (rerolls 2->0; Easy built->built)
+   181 (rerolls 5->1; Easy built->built)
+   183 (rerolls 2->1; Easy built->built)
+   185 (rerolls 1->0; Easy built->built)
+   188 (rerolls 5->0; Easy built->built)
+   190 (rerolls 3->0; Easy built->built)
+   194 (rerolls 3->0; Easy built->built)
+   195 (rerolls 6->0; Easy built->built)
+   198 (rerolls 0->2; Easy refused->built)
+   200 (rerolls 5->0; Easy built->built)
+NORMAL RELAID: 48
+   2 (rerolls 0->0; Easy refused->built)
+   3 (rerolls 1->1; Easy refused->built)
+   5 (rerolls 3->3; Easy refused->built)
+   12 (rerolls 0->0; Easy refused->built)
+   13 (rerolls 0->0; Easy refused->built)
+   16 (rerolls 1->1; Easy refused->built)
+   17 (rerolls 1->1; Easy refused->built)
+   21 (rerolls 0->0; Easy refused->built)
+   23 (rerolls 0->0; Easy refused->built)
+   29 (rerolls 5->5; Easy refused->built)
+   34 (rerolls 2->2; Easy refused->built)
+   38 (rerolls 3->3; Easy refused->built)
+   41 (rerolls 1->1; Easy refused->built)
+   44 (rerolls 3->3; Easy refused->built)
+   68 (rerolls 2->2; Easy refused->built)
+   71 (rerolls 1->1; Easy refused->built)
+   74 (rerolls 4->4; Easy refused->built)
+   80 (rerolls 0->0; Easy refused->built)
+   83 (rerolls 2->2; Easy refused->built)
+   88 (rerolls 0->0; Easy refused->built)
+   92 (rerolls 1->1; Easy refused->built)
+   95 (rerolls 0->0; Easy refused->built)
+   96 (rerolls 4->4; Easy refused->built)
+   97 (rerolls 3->3; Easy refused->built)
+   104 (rerolls 1->1; Easy refused->built)
+   105 (rerolls 1->1; Easy refused->built)
+   111 (rerolls 1->1; Easy refused->built)
+   117 (rerolls 2->2; Easy refused->built)
+   118 (rerolls 0->0; Easy refused->built)
+   130 (rerolls 4->4; Easy refused->built)
+   131 (rerolls 0->0; Easy refused->built)
+   141 (rerolls 0->0; Easy refused->built)
+   146 (rerolls 0->0; Easy built->built)
+   149 (rerolls 2->2; Easy refused->built)
+   150 (rerolls 3->3; Easy refused->built)
+   156 (rerolls 2->2; Easy refused->built)
+   158 (rerolls 3->3; Easy refused->built)
+   161 (rerolls 0->0; Easy refused->built)
+   165 (rerolls 1->1; Easy refused->built)
+   166 (rerolls 0->0; Easy refused->built)
+   167 (rerolls 1->1; Easy refused->built)
+   168 (rerolls 3->3; Easy refused->built)
+   170 (rerolls 2->2; Easy refused->built)
+   174 (rerolls 4->4; Easy refused->built)
+   179 (rerolls 0->0; Easy refused->built)
+   180 (rerolls 3->3; Easy refused->built)
+   196 (rerolls 2->2; Easy refused->built)
+   197 (rerolls 0->0; Easy refused->built)
+EASY RELAID: 40
+   4
+   7
+   8
+   18
+   20
+   24
+   33
+   37
+   42
+   43
+   46
+   47
+   53
+   58
+   60
+   65
+   87
+   99
+   102
+   113
+   115
+   116
+   122
+   126
+   132
+   133
+   135
+   138
+   140
+   145
+   159
+   164
+   169
+   177
+   182
+   186
+   187
+   189
+   193
+   199
+EXIT 0

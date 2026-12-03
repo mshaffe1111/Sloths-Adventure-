@@ -1,6 +1,6 @@
 # ENG-EASY31-c: rule 4d's seam (R-165.668), step 1 show-first: ROOT CAUSE FOUND, it is not 4d's and not a seam (now R-165.687)
 
-## EXACT NEXT STEP (stamped Thu Dec  3 15:48:07 EST 2026 by `TZ=America/New_York date`; branch t-eng-easy31-c)
+## EXACT NEXT STEP (stamped Thu Dec  3 16:04:27 EST 2026 by `TZ=America/New_York date`; branch t-eng-easy31-c)
 0. **THE LEAD'S RULINGS ON THE NORMAL MOVERS (12-03, after the by-cause counts were accepted):**
    (a) **Scope rule 4d to Easy.** A FRESH box builds it, **ENG-EASY31-d**, from this branch: a toy RED by behaviour (a Normal roll
        whose own lay runs toWall changes on e00d65c23) then GREEN (Normal's lay never runs 4d; Easy's still does). NOT built here.
@@ -13,6 +13,18 @@
        Easy hit R-165.668, Normal's search fell back or swapped; with Easy fixed it takes the plan it refused (seed 2: Normal's lay runs
        no 4d, rerolls 0 on both, the plan grows 1019 -> 1338 chars). They are NAMED BY SEED (logs/movers-diff-3-1-kit-vs-kitfix.txt +
        the probe) and judged at the 12-04 3-1 list rebuild by the same bars as every listed roll.
+   **THE COUNTS (all runs finished, EXIT 0; nothing running in this container):**
+   - movers (logs/movers-diff-3-1-kit-vs-kitfix.txt; kit 708789804 vs kit + fix ce9cb7d33, seeds 1-200, fingerprint of every piece and
+     vine): `moved 164`: NORMAL REROLLED 76, NORMAL RELAID 48 (same rerolls, other pieces), EASY RELAID 40 (Normal identical), EASY
+     RESCUED 0 / EASY NOW REFUSED 0 (every rescued Easy roll also moved its Normal, through the gate).
+   - Normal's own lay runs 4d (logs/probe4d-normal-lay-3-1-kitprobe.txt): `Normal's own lay ran rule 4d on 31 seeds (58 run-ons)`.
+   - **Normal movers by the lead's causes (logs/normal-movers-by-cause.txt): 124 = (i) 18 + (ii') 106.**
+     (i) Normal's own lay runs 4d (ENG-EASY31-d's scope fix must take these back; each then either stops moving or becomes (ii')):
+     1 15 27 31 32 38 54 86 96 97 104 125 131 146 170 174 180 194.
+     (ii') the Easy gate only, ACCEPTED (b), judged at the 12-04 3-1 list rebuild: the 106 seeds listed in that log.
+     Also: 13 seeds where Normal's lay runs 4d but Normal does not move (4d only in attempts the search left): 25 35 46 62 65 77 87 90
+     99 147 159 160 199. The scope fix's toy can use any (i) seed by BEHAVIOUR, never pinned by its roll number (D151).
+   - The probe: logs/kitprobe-scratch-diff-ce9cb7d33.txt (two lines, scratch only, never in src on any branch); tools/probe4d.mts.
    ENG-EASY31-d reads this box's later logs from this branch: movers-3-1-*.txt, movers-diff-3-1-kit-vs-kitfix.txt,
    probe4d-normal-lay-3-1-kitprobe.txt, widen665-3-1-easy-kitfix-ce9cb7d33.txt (each ends EXIT n).
 1. STEP 1 RULED by the lead (12-03): option (a), as its OWN lane and R-id, **R-165.687** (drawPerchArt places every kit's perch frame
