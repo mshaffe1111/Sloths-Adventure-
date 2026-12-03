@@ -1,0 +1,36 @@
+BASE BAND (wall, face 23.0 px) layout 1 seed 4 normal: end x 300 y 8301 dir 1
+BASE BAND (wall, face 23.0 px) layout 1 seed 4 easy: end x 348 y 8289 dir 1
+BASE BAND (step on) layout 11 seed 31 normal: end x 719 y 8323 dir -1
+FIX BAND (step on) layout 11 seed 31 normal: end x 719 y 8323 dir -1
+BASE BAND (wall, face 25.0 px) layout 11 seed 31 easy: end x 896 y 10893 dir 1
+BASE BAND (wall, face 22.0 px) layout 15 seed 43 easy: end x 756 y 8205 dir 1
+BASE BAND (wall, face 30.0 px) layout 19 seed 49 easy: end x 495 y 8552 dir -1
+BASE BAND (wall, face 29.0 px) layout 33 seed 90 easy: end x 747 y 9448 dir 1
+BASE BAND (wall, face 28.0 px) layout 35 seed 93 easy: end x 609 y 7794 dir -1
+BASE BAND (wall, face 24.0 px) layout 45 seed 129 normal: end x 869 y 10263 dir -1
+BASE BAND (wall, face 28.0 px) layout 49 seed 135 normal: end x 898 y 2192 dir -1
+BASE BAND (step on) layout 49 seed 135 normal: end x 770 y 7778 dir 1
+FIX BAND (step on) layout 49 seed 135 normal: end x 770 y 7778 dir 1
+BASE BAND (wall, face 23.0 px) layout 49 seed 135 easy: end x 573 y 8256 dir 1
+BASE BAND (wall, face 29.0 px) layout 50 seed 138 normal: end x 738 y 7379 dir -1
+BASE BAND (wall, face 27.0 px) layout 53 seed 145 easy: end x 240 y 6304 dir -1
+BASE BAND (wall, face 34.0 px) layout 55 seed 151 easy: end x 541 y 10594 dir -1
+FIX BAND (wall, face 34.0 px) layout 55 seed 151 easy: end x 541 y 10594 dir -1
+BASE BAND (wall, face 26.0 px) layout 56 seed 155 easy: end x 900 y 9303 dir -1
+BASE BAND (wall, face 33.0 px) layout 61 seed 181 easy: end x 703 y 8237 dir 1
+FIX BAND (wall, face 33.0 px) layout 61 seed 181 easy: end x 703 y 8237 dir 1
+BASE BAND (wall, face 32.0 px) layout 63 seed 183 easy: end x 680 y 9453 dir 1
+FIX BAND (wall, face 32.0 px) layout 63 seed 183 easy: end x 680 y 9453 dir 1
+BASE BAND (wall, face 29.0 px) layout 81 seed 231 normal: end x 617 y 7466 dir -1
+BASE BAND (wall, face 22.0 px) layout 81 seed 231 easy: end x 516 y 10261 dir -1
+BASE BAND (wall, face 32.0 px) layout 84 seed 237 easy: end x 530 y 9257 dir -1
+FIX BAND (wall, face 32.0 px) layout 84 seed 237 easy: end x 530 y 9257 dir -1
+BASE BAND (wall, face 22.0 px) layout 86 seed 240 easy: end x 666 y 8209 dir 1
+BASE BAND (wall, face 30.0 px) layout 94 seed 267 easy: end x 732 y 8961 dir -1
+BASE BAND (wall, face 25.0 px) layout 95 seed 271 normal: end x 897 y 2208 dir -1
+BASE BAND (wall, face 33.0 px) layout 96 seed 272 normal: end x 624 y 7469 dir -1
+FIX BAND (wall, face 33.0 px) layout 96 seed 272 normal: end x 624 y 7469 dir -1
+BASE BAND (wall, face 22.0 px) layout 98 seed 292 easy: end x 900 y 10374 dir -1
+BASE BAND (wall, face 30.0 px) layout 99 seed 296 normal: end x 899 y 2208 dir -1
+3-1 layouts 1-100 (200 seed x setting rolls) on the BASE-built tree: builds refused 0; run ends 29153; BASE walledEnd wrong-OPEN band 27 (wall 25, step on 2) in 26 rolls; the FIX's walledEnd band on the same ends 7 (wall 5) in 7 rolls
+EXIT 0

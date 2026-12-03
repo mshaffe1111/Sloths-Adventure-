@@ -1,0 +1,2 @@
+2-6 layouts 1-100 (200 seed x setting rolls) on the BASE-built tree: builds refused 0; run ends 10048; BASE walledEnd wrong-OPEN band 0 (wall 0, step on 0) in 0 rolls; the FIX's walledEnd band on the same ends 0 (wall 0) in 0 rolls
+EXIT 0
