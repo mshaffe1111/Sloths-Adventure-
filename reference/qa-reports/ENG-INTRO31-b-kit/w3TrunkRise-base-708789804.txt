@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: a risen way-down trunk is a way down: the light, Dot's pick and the snapped top read its floor at topY + risen
+not ok 1 - a risen way-down trunk is a way down: the light, Dot's pick and the snapped top read its floor at topY + risen
+  ---
+  duration_ms: 1.243835
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/2a584afb-98ec-59e5-ae61-49dd695f345b/scratchpad/kitrise/src/game/w3TrunkRise.test.ts:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    wayDownTrunk: the risen trunk is a way down
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/2a584afb-98ec-59e5-ae61-49dd695f345b/scratchpad/kitrise/src/game/w3TrunkRise.test.ts:19:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: the other way: a flush trunk is read as before, and an unmarked trunk standing on the floor is no way down
+ok 2 - the other way: a flush trunk is read as before, and an unmarked trunk standing on the floor is no way down
+  ---
+  duration_ms: 0.13631
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 232.289991
+EXIT 1

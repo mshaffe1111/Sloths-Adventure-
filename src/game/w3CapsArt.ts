@@ -125,6 +125,8 @@ export function drawTrunkTop(ctx: CanvasRenderingContext2D, x: number, floorY: n
 
 /** a trunk that goes down THROUGH a floor: its top within 14 px of a sound piece's top and its x at least 16 px inside that piece's span, so
  *  the trunk top's hole rim lies on the floor (a trunk standing beside a shelf's end, its top level with it, keeps the kit's trunk) */
-export function throughFloor(v: { x: number; topY: number }, platforms: ReadonlyArray<Pick<Platform, 'x' | 'y' | 'width' | 'broken'>>): boolean {
-  return platforms.some((p) => !p.broken && Math.abs(p.y - v.topY) <= 14 && v.x >= p.x + 16 && v.x <= p.x + p.width - 16);
+export function throughFloor(v: { x: number; topY: number; risen?: number }, platforms: ReadonlyArray<Pick<Platform, 'x' | 'y' | 'width' | 'broken'>>): boolean {
+  // (a risen way-down trunk goes down through the floor `risen` under its top, R-165.663: its snapped top is drawn at its risen top, v.topY)
+  const floor = v.topY + (v.risen ?? 0);
+  return platforms.some((p) => !p.broken && Math.abs(p.y - floor) <= 14 && v.x >= p.x + 16 && v.x <= p.x + p.width - 16);
 }

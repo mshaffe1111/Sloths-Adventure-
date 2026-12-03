@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: a risen way-down trunk is a way down: the light, Dot's pick and the snapped top read its floor at topY + risen
+ok 1 - a risen way-down trunk is a way down: the light, Dot's pick and the snapped top read its floor at topY + risen
+  ---
+  duration_ms: 0.552464
+  type: 'test'
+  ...
+# Subtest: the other way: a flush trunk is read as before, and an unmarked trunk standing on the floor is no way down
+ok 2 - the other way: a flush trunk is read as before, and an unmarked trunk standing on the floor is no way down
+  ---
+  duration_ms: 0.083032
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 180.190395
+EXIT 0
