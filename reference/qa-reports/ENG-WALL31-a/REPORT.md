@@ -57,6 +57,8 @@ is judged, never skipped. An optional `hang` argument lets a caller read with HA
 | probe/wallfly.mts (16 shapes, realPlay 3-1) | base 1451a3bfa | AGREE 8 DIFFER 8 | logs/wallfly-BASE-1451a3bfa.txt |
 | same | fix | AGREE 14 DIFFER 2 (both the fewest-walls band, below) | logs/wallfly-FIX.txt |
 | tsc --noEmit | fix 797b4030d | EXIT 0 | logs/tsc-FIX.txt |
+| D168 text-readers (hurtFloor first, the gates.md grep, cameraWall; 16 files each alone) | fix (code 797b4030d) | TOTAL tests=224 pass=224 (expected 224, base reference/qa-reports/LAND-1202-a/logs/p03-d168-text-readers.txt on origin/t-batch-1202) | logs/d168-text-readers-FIX-1a2583db7.txt |
+| dark.test.ts alone (first reader file through both lanes) | base 1451a3bfa | tests 25 pass 25 fail 0 | logs/base/src_game_gen2_dark.test.ts.txt |
 | 31 reader files alone, lockall, 3-1 seedlist, band scan | see EXACT NEXT STEP | running | logs/ |
 
 ## Pins corrected by flight (the lead's ask (1))
@@ -111,6 +113,16 @@ upright or sideways, because nothing Matt sees changed in this branch; a moved s
   hang must say which hang it uses and which way that errs.
 - Proposed building rule (level.md, for the lead to rule on): "a judge that reads what the engine lets him do carries a realPlay-flown
   test of each shape it decides, both ways".
+
+## Misses (owned)
+
+- The D168 text-readers ran AFTER my first pushes of the tower.ts edit (33fd7d515, ba060c5c5, 797b4030d), not before: gates.md says any box
+  editing src/game/gen2/*.ts runs them before its first push; I read the brief's "before the first push of an engine.ts edit" as
+  engine.ts only. They ran at 1a2583db7: 224/224. Countermeasure for my next box: the gates.md D168 rule is read as "src/game/gen2/*.ts
+  or engine.ts", and the text-readers run before the first push of either.
+- Step 1 (33fd7d515) dropped the step on, a regression caught by my own sweep before any reader ran on it; the fix lane and lock started
+  on it were stopped by PID and restarted on ba060c5c5.
+- Six long runs share 4 CPUs (gates.md: two long files at a time at most); a red under that load is re-run alone before it is believed.
 
 ## Lessons applied
 
