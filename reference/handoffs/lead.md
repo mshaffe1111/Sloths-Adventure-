@@ -11,7 +11,7 @@ higher bar you start from). This block is the status only.
 ## RIGHT NOW (12-02 NIGHT WRAP, written 8:15 PM ET by `date`; MATT 8:05 PM "Lets call it a night here soon" (R-165.681); the lead session_01FhBbYMA2VnzJXGxeHFhKxi; this block wins over everything below)
 TODAY (Matt 9:30 AM, R-165.667: lean, real progress): MET. 3-1 is on his link EnK5 v276 (built from t-kit-w3a-aq 07bae7aa4 = the kit +
 the 6 PM batch code e93f25a1a + list 91128d24; lead played seed 4 to the exit 4/4); MATT 5:23 PM "3-1 plays good" (R-165.679).
-LANDED 8:08 PM: t-eng-w3 = 1451a3bfa (ff from c8a6ee28d; code e93f25a1a = camera R-165.669 + head room R-165.677, both DONE); full gate run
+LANDED 8:08 PM: t-eng-w3 = 1451a3bfa; the kit t-kit-w3a = 708789804 (merge of it, src+tools = 3c1a98721) (ff from c8a6ee28d; code e93f25a1a = camera R-165.669 + head room R-165.677, both DONE); full gate run
 green (LAND-1202-a REPORT on t-batch-1202; drawcheck alone 44/44; buildcheck alone both trees within noise). Base red: roadmapcheck
 (R-165.680, ruling A; fix t-tool-rmchk 8a2e36ed6 already copied into the lead branch e099ebfb2; rides the 12-03 batch onto the line).
 WAITING ON THE LINE FOR THE 12-03 6 PM BATCH (one landing lane, one full gate run; t-eng-w3 1451a3bfa is the base):
