@@ -113,16 +113,24 @@ SHOW FIRST pair, the smallest capped rise on the page Matt would load: kit merge
 built with NODE_ENV=development, 3-1 list index 1 Normal (roll 4). Fresh load each; Pokey set once beside the trunk, then 3 s of physics,
 no pin (show/shot-l1-up.txt, show/shot-l1-side.txt, both EXIT 0, page errors 0):
 - show/capped-l1-normal-up.jpg and show/capped-l1-normal-side.jpg: vine 6 at x 1202, risen 85 px (capped; this roll's rises 110, 85,
-  110, 101, 110 x4), top y 2586, bottom y 3186; floor y 2671 (piece x 1176-1280). His y 2671 = the floor's 2671 (0 px), grounded true,
-  vy 0. The engine's player.y IS his feet: the dump's "feet y 2719" adds his 48 px height to it by mistake. Read "y" as his feet.
-- Looked at the way Matt will. Upright: one tree, its broken cut top a head over him, its trunk going on down past the floor to the
+  110, 101, 110 x4), top y 2586, bottom y 3186; the trunk's floor y 2671 (piece x 1176-1280). Pokey was set at x 1118, LEFT of that
+  piece, and settled with feet y 2719, grounded true, vy 0: 48 px BELOW the floor y the dump names. engine.ts:3395 reads
+  `const feet = p.y + p.height`, so p.y is the top of his box and 'feet 2719' is right. THIS STANDING FAILS CI #127 (feet within 2 px of
+  the floor piece's top). The lead ruled 12-03: a failing dump is RETAKEN, never re-read. My first note ("his y 2671 = the floor's 2671;
+  the dump's feet y is a mistake") was WRONG, a misreading of my own dump. Retake (ENG-INTRO31-e): stand him on the trunk's own floor
+  piece (inside x 1176-1280, clear of the trunk), and print the piece found under his feet.
+- THE LOOK (accepted by the lead 12-03): upright, one tree, its broken cut top a head over him, its trunk going on down past the floor to the
   storey below, to scale with Pokey. Sideways: the same, at the right of the frame, top and trunk in view.
-- ROUGH, named and not fixed (not my lane): at the cut top, a thin teal line sticks out to the LEFT of the trunk, wider than the trunk.
+- ROUGH, named and not fixed (ruled find-and-show-first for ENG-INTRO31-e): at the cut top, a thin teal line sticks out to the LEFT of the trunk, wider than the trunk.
   In both stills it reads as a thin floating ledge he might stand on. It is likely the lit hole's rim (the risen top's draw). The lead
   decides whose it is.
 - NOT shot: 48 px is the smallest capped rise in raw seeds 1-24 (seed 2), but it is not on listed index 1. The AFTER stills (mid-climb
   down, the top after climbing up), and 1-4 / 1-6, are the next box's.
 ## Learned
+- READ THE ENGINE before reading a dump (law 3). I took player.y for his feet because an older shooter pinned y to a floor's top, and
+  called a correct dump wrong. engine.ts:3395 says feet = p.y + p.height: the dump said he stood 48 px below the floor I named, and the
+  pair fails CI #127. A dump that fails the bar is retaken, never re-read to pass. A shooter should print the piece under his feet
+  (found from feet, within 2 px), not the piece it meant him to stand on, so a miss names itself.
 - Class a verdict's hits by owner before choosing a fix. The ruling expected mostly section wood; by data, 74% of the 3-1 hits were the
   lay's own (156 of 210), so the before-lay rise plus keepOut carries most of the fix, and the cap is the smaller part.
 - A gen2 stage keeps tower.lay ids only when it has a sealed gate. A scratch patch that always emits them is the cheap way to class
