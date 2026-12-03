@@ -103,3 +103,6 @@ seed 101 easy OK
 seed 102 easy OK
 seed 103 easy OK
 seed 104 easy REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 892-1137, y 2696: 513 px to its landing (in view: within 300)
+seed 105 easy REFUSED gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 891-1139, y 2683: 510 px to its landing (in view: within 300)
+seed 106 easy OK
+seed 107 easy OK
