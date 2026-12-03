@@ -58,6 +58,7 @@ only, d's f023b92cd), BAND / seedlist / listRules (ENG-WALL31-f), protoArt.ts (E
 | towerIntroduce.test.ts + R5a/R5b | the fix (cca4cf441's src) | tests 7 pass 4 fail 3 EXIT 1: R5a ok, R5b ok (GREEN); R0/R3/R4 fail as on the base, unchanged | green/R5-towerIntroduce-fix.txt |
 | D168 text-readers (c's d168.sh) | the fix (ab4d3f9c8 + the 2 src changes, clean worktree) | TOTAL tests=224 pass=224 fail=0, EXIT 0 (expected 224: LAND-1202-a/logs/p03-d168-text-readers.txt on origin/t-batch-1202) | logs/d168-fix.txt |
 | tsc --noEmit -p . | the fix | EXIT 0 | logs/tsc-fix.txt |
+| fast gates (clean worktree) | 7e573b12b | knowncheck PASS EXIT 0; generalitycheck PASS EXIT 0; timecheck and roadmapcheck COULD NOT RUN (EXIT 2: this container's clone is shallow; they need full history, as CI has with fetch-depth 0). Not a pass: CI runs them | logs/fastgates-7e573b12b.txt |
 | git merge-tree vs origin/t-eng-easy31-d, origin/t-eng-wall31-f | cca4cf441 | both clean, EXIT 0 | (run before the push) |
 | towerRise.test.ts, alone | f023b92cd (base) | tests 4 pass 3 fail 1 EXIT 1: T1 'seed 1: the trunk at x 1073 rises out of its floor at y 6683 (top 6683, flush)' (526e440c9: 4/4, c's green/towerRise.test-526e440c9.txt): ANOTHER f023b92cd break, d never ran it; T1 asks every way-down trunk to rise TOWER.rise, and d's ruling (3) leaves a trunk flush by room | logs/towerRise-base-f023b92cd.txt |
 | towerRise.test.ts, alone | the fix | tests 4 pass 3 fail 1 EXIT 1: the same T1 line; base = fix | logs/towerRise-fix.txt |

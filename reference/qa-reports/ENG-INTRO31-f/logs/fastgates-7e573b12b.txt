@@ -1,0 +1,5 @@
+node tools/timecheck.mjs: EXIT 2 :: time-stamp check: couldn't run (a shallow clone: blame needs the full history (git fetch --unshallow; CI checks out with fetch-depth 0)): FAIL
+node tools/roadmapcheck.mjs: EXIT 2 :: roadmap check: shallow clone, proofs cannot be checked (fetch-depth 0): FAIL
+node tools/perf/knowncheck.mjs: EXIT 0 :: PASS
+npx tsx tools/engine/generalitycheck.ts: EXIT 0 :: PASS
+EXIT 2
