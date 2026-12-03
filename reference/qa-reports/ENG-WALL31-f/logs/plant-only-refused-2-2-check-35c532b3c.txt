@@ -1,0 +1,1 @@
+# PLANT on d4497a5dd: npx tsx tools/engine/seedlist.ts 2-2 --check on scratch 35c532b3c = d4497a5dd + the plant (logs/plant-only-refused-2-2-scratch.diff.txt): must FAIL, EXIT 1
