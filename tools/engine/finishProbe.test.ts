@@ -1,8 +1,10 @@
 // THE FINISH PROBE's own test (R-165.662, R-165.663; tools/engine/finishProbe.ts; the lead's rulings (A) 12-01 and the GO 12-02 on
 // KIT-W3a-ak's plan), on the REAL engine, both settings. Re-planted by KIT-W3a-ak on the merged line (main's walk-off rule moved every
 // 3-1 roll: box aj's no-way plants, seeds 6 and 35, now finish):
-//  RED: a 3-1 roll with NO way to the exit, even with the climb down, is refused by that name (seed 3 on Normal, traced by the probe:
-//       61 pieces reached, the lowest at y 4534);
+//  RED: a 3-1 roll with NO way to the exit, even with the climb down, is refused by that name. Found BY PROPERTY (D151, never a roll
+//       number): the first Normal roll in seeds 1-40 that the real engine never takes to the exit door even with the climb down
+//       (finishProbe(..., { climbDown: true }).finished false). Re-planted by REL-0106 on release 0.10.6: the old pin, seed 3, finishes
+//       since R-165.668's Easy-only rule 4d (an indirect Normal mover, ENG-EASY31-d logs/normal-movers-by-cause.txt);
 //  RED (the introduce, R-165.663): today's seed 7 on 3-1's kit as it was before beat 2's foot became a stone bank (beat 2 its two roots,
 //       its foot a branch): the first closed floor is the test's thorn storey (Xg1), and the roll is refused 'the first climb-down is not
 //       an introduce: its storey has a hurt place'; and the view rule, planted on the real probe with his landing moved 400 px off;
@@ -53,10 +55,18 @@ test('the probe judges a down tower only', () => {
   assert.deepEqual(finishVerdict({ ...levelConfig(ID), travel: 'right' } as never, replayOf(7), 'normal'), { refuse: [] });
 });
 
-test('RED: 3-1 seed 3 (normal) has no way to the exit, even with the climb down: refused by name', () => {
-  const v = finishVerdict(levelConfig(ID), replayOf(3), 'normal');
-  assert.equal(v.refuse.length, 1, JSON.stringify(v));
-  assert.ok(v.refuse[0].startsWith('no way to the exit (normal): '), v.refuse[0]);
+test('RED: a 3-1 roll (normal) with no way to the exit, even with the climb down, found by that property: refused by name', () => {
+  const N = 40;
+  let found: { seed: number; rep: ReturnType<typeof replayOf>; reached: number } | undefined;
+  for (let seed = 1; seed <= N && !found; seed++) {
+    const rep = replayOf(seed);
+    const down = finishProbe(levelConfig(ID), rep, 'normal', { climbDown: true });
+    if (!down.finished) found = { seed, rep, reached: down.reached.size };
+  }
+  assert.ok(found, `no 3-1 Normal roll in seeds 1-${N} without a way to the exit: widen the search, never pin a roll`);
+  const v = finishVerdict(levelConfig(ID), found.rep, 'normal');
+  assert.equal(v.refuse.length, 1, `seed ${found.seed}: ${JSON.stringify(v)}`);
+  assert.ok(v.refuse[0].startsWith(`no way to the exit (normal): ${found.reached} pieces reached with the climb down`), `seed ${found.seed}: ${v.refuse[0]}`);
 });
 
 test("RED (the introduce): today's seed 7 on 3-1's kit before beat 2's stone floor: the first closed floor is the thorn storey, refused by name", () => {
