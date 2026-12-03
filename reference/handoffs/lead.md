@@ -8,7 +8,7 @@ reference/TEAM.md "Cost rules", LESSONS.md D45. The lead never touches code (Mat
 
 READ FIRST: reference/notes/lead-retro-2026-11-27.md (your mission: 2-hour levels; trust no helper; the last lead's failures and the
 higher bar you start from). This block is the status only.
-## RIGHT NOW (12-02 NIGHT WRAP, written 8:15 PM ET by `date`; MATT 8:05 PM "Lets call it a night here soon" (R-165.681); the lead session_01FhBbYMA2VnzJXGxeHFhKxi; this block wins over everything below)
+## RIGHT NOW (12-02 NIGHT WRAP, written 8:15 PM ET by `date`, closed 8:25 PM ET: every lane archived, the check-in trigger trig_01BR3bDyb3RPm7H4tMH2mMiw DISABLED (re-arm it with the first lane); MATT 8:05 PM "Lets call it a night here soon" (R-165.681); the lead session_01FhBbYMA2VnzJXGxeHFhKxi; this block wins over everything below)
 TODAY (Matt 9:30 AM, R-165.667: lean, real progress): MET. 3-1 is on his link EnK5 v276 (built from t-kit-w3a-aq 07bae7aa4 = the kit +
 the 6 PM batch code e93f25a1a + list 91128d24; lead played seed 4 to the exit 4/4); MATT 5:23 PM "3-1 plays good" (R-165.679).
 LANDED 8:08 PM: t-eng-w3 = 1451a3bfa; the kit t-kit-w3a = 708789804 (merge of it, src+tools = 3c1a98721) (ff from c8a6ee28d; code e93f25a1a = camera R-165.669 + head room R-165.677, both DONE); full gate run
@@ -18,14 +18,18 @@ WAITING ON THE LINE FOR THE 12-03 6 PM BATCH (one landing lane, one full gate ru
  1. t-tool-rmchk 8a2e36ed6 (R-165.680: roadmapcheck + knowncheck read failures fail by name).
  2. t-eng-hud31 755c656ef (R-165.678 DONE-on-branch: fix d3ded858f, HUD hearts + lives badge get the goal counter's .62 reading floor,
     every world; lock IDENTICAL, clipcheck PASS). OWED stills (named): sideways with Pokey pinned under the hearts + another world.
- 3. Dot (R-165.664), SHARED code: t-kit-w3a-ar 4bb5ae7a1 (lessons.ts: climb-down asked before the grab at a way-down top; 46ec70bf1 +
-    69dfc4fdb) and t-kit-w3a-as (ruling A: the way-on lesson cuts in over a read teach card; a1f0fd44c, climbDownWait RED 17.1 s -> GREEN).
-    KIT-W3a-as reaches its line tonight: tomorrow's member starts from its REPORT's EXACT NEXT STEP (sweep of all 3-1 layouts, stills).
+ 3. Dot (R-165.664), SHARED code, all on t-kit-w3a-as 9f348921c (it holds t-kit-w3a-ar 4bb5ae7a1): lessons.ts asks the climb-down
+    before the grab at a way-down top (46ec70bf1 + 69dfc4fdb); ruling A, the way-on lesson cuts in over a read teach card (a1f0fd44c).
+    Sweep of ALL 3-1 layouts (400 runs): the climb-down is up at +6.53 s every time (was 17.1 s), held only by 'Stand still...'. OPEN GAP,
+    NOT re-read (law 22): the strict bound (arrival + card 5.0 s + 1 s = 6.0 s) is missed by 0.53 s on every run, because 'Stand still'
+    starts 1.53 s after arrival (it fires by place, at the same spot as the first trunk-down). FIRST JOB 12-03: one Content box from
+    KIT-W3a-as's EXACT NEXT STEP: the 1.53 s breath, or the two teach beats sharing one spot (one new thing per spot), plus the walked
+    sweep (tools/engine/climbDownWait.ts walked variant); then it rides the 12-03 batch.
  4. Then the kit (t-kit-w3a) merges the landed batch; the list rebuild only if the batch moves a roll (lock says).
 THEN 3-1 READY polish: .668/.665/.672/.663, .673, .676 (wall art), .674/.675/.671; then 3-2.
 OWED BY THE LEAD: the 3-1 retro (level.md W3 notes; members' Learned: show first even for logic fixes; a HUD piece with a number or a
 life states its floor in hud.css with a test; GuideQueue is pure logic: sweep headless, not by page loads), LEVEL-LOG rows (LAND $14.56,
-HUD31 $4.78, W3a-ar $6.20, RMCHK $2.95, KIT-aq, W3a-as), DATA-DAILY, the lead branch's merge from main (PRs #77/#78/#81).
+HUD31 $4.78, W3a-ar $6.20, RMCHK $2.95, KIT-aq $5.16, W3a-as $2.74; evening row in LEVEL-LOG, add W3a-as), DATA-DAILY, the lead branch's merge from main (PRs #77/#78/#81).
 
 ## RIGHT NOW (12-02 WEDNESDAY, refreshed 5:35 PM ET; SUPERSEDED by the night wrap above; the lead session_01FhBbYMA2VnzJXGxeHFhKxi; this block wins over everything below)
 MATT 9:30 AM (R-165.667): lean, real progress. MET: 3-1 on his REAL link EnK5 v275 on the LANDED World 3 line (t-eng-w3 c8a6ee28d; kit
