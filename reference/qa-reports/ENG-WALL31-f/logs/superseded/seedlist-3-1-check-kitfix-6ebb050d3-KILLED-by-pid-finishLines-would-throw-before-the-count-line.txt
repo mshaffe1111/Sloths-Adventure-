@@ -1,0 +1,2 @@
+# npx tsx tools/engine/seedlist.ts 3-1 --check on scratch 6ebb050d3 = kit 708789804 + add94930b (tower.ts = d581d2576; the known failing tree, ENG-WALL31-e logs/seedlist-3-1-check-fix.txt)
+KILLED by PID (no verdict): on the kit merge the finish probe (finishLines) rebuilds a refused roll and throws before the count line printed; superseded by the run on the moved print + the merge resolution

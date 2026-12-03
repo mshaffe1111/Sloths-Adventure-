@@ -1,0 +1,4 @@
+# npx tsx tools/engine/seedlist.ts 2-2 --check on the fix add94930b
+seedlist 2-2: the verdicts refuse 0 of 100 listed seeds
+seedlist 2-2: PASS (100 seeds, each clean on both settings)
+EXIT 0

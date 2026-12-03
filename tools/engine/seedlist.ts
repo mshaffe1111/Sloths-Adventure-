@@ -53,10 +53,15 @@ if (process.argv.includes('--check')) {
   const listed = listedBreaches(cfg, kit, provenSeeds(id), SEED_LIST_MIN, L ? { dict: L.dict, plans: L.plans } : undefined, also);
   const b = listed.lines;
   const out = new Set(listed.refused.map((r) => r.seed));
+  // (printed at once, before any later pass can rebuild a refused roll; none on a list with no refusal)
+  const counted = refusedLine(listed.refused, provenSeeds(id).length);
+  if (counted) console.log(`seedlist ${id}: ${counted}\n  ${listed.refused.map((r) => `${id} seed ${r.seed} ${r.difficulty}: ${r.cause}`).join('\n  ')}`);
   // (each listed seed AS PLAY BUILDS IT, on each setting (D19): a finish that throws refused by name, ENG-DR (1); the quiet line on
   // Normal, room for help on each setting and the dressing rows its finish lays (by inventory id, at scale) judged on the rest:
   // listRules.ts asPlayedBreaches)
-  b.push(...asPlayedBreaches(cfg, kit, provenSeeds(id), played, QUIET_MAX, await loadInventory(cfg.worldIndex)));
+  // (a refused roll is a breach already: the passes below judge the rest, so none rebuilds it; with no refusal, every listed seed)
+  const kept = provenSeeds(id).filter((seed) => !out.has(seed));
+  b.push(...asPlayedBreaches(cfg, kit, kept, played, QUIET_MAX, await loadInventory(cfg.worldIndex)));
   if (L && L.plans.length !== L.seeds.length) b.push(`${id}: ${L.seeds.length} seeds but ${L.plans.length} plans`);
   // (the index, all the main script holds of the list, names this very list: its count and its version)
   const ix = PROVEN_INDEX[id];
@@ -65,8 +70,7 @@ if (process.argv.includes('--check')) {
   if (judgedOnArcs(id)) {
     const by = new Map<string, number>();
     let refused = 0;
-    for (const seed of provenSeeds(id)) {
-      if (out.has(seed)) continue;
+    for (const seed of kept) {
       const n = new Set<string>();
       for (const difficulty of ['normal', 'easy'] as const) { const v = buildGen2Stage({ config: cfg, kit: kit(), seed, difficulty, also }).gen2.verdicts?.[difficulty]; if (v && !v.accepted) for (const f of v.failed) n.add(f.name); }
       if (n.size) refused++;
@@ -75,8 +79,6 @@ if (process.argv.includes('--check')) {
     console.log(`seedlist ${id}: the verdicts refuse ${refused} of ${provenSeeds(id).length} listed seeds${by.size ? `; seeds refused by each name: ${[...by].sort((a, c) => c[1] - a[1]).map(([k, c]) => `${k} ${c}`).join(', ')}` : ''}`);
   }
   if (row.firstRun) b.push(...await firstRunBreaches());
-  const counted = refusedLine(listed.refused, provenSeeds(id).length);
-  if (counted) console.log(`seedlist ${id}: ${counted}\n  ${listed.refused.map((r) => `${id} seed ${r.seed} ${r.difficulty}: ${r.cause}`).join('\n  ')}`);
   console.log(b.length ? `seedlist ${id}: FAIL\n  ${b.slice(0, 20).join('\n  ')}` : `seedlist ${id}: PASS (${provenSeeds(id).length} seeds, each clean on both settings)`);
   process.exit(b.length ? 1 : 0);
 }
