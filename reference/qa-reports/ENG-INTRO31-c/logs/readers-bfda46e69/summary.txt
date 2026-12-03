@@ -1,0 +1,10 @@
+vineTop.test # pass 5 # fail 0 # todo 0  EXIT 0
+towerFoot.test # pass 1 # fail 0 # todo 0  EXIT 0
+towerBeds.test # pass 2 # fail 0 # todo 0  EXIT 0
+towerCatchWater.test # pass 2 # fail 0 # todo 0  EXIT 0
+waterWarnRouted.test # pass 2 # fail 0 # todo 0  EXIT 0
+towerMend.test # pass 14 # fail 0 # todo 0  EXIT 0
+towerBedEnds.test # pass 13 # fail 0 # todo 0  EXIT 0
+w2DryGap.test # pass 3 # fail 0 # todo 0  EXIT 0
+w1Arc14.test # pass 12 # fail 0 # todo 0  EXIT 0
+# CUT by PID 15:14 ET: my pipeline.ts edit landed on this working tree mid-run; the files above ran before it (each process loads its code at start). w3/qaW123/towerBots/tower re-run in a clean worktree at bfda46e69: readers-bfda46e69-wt/

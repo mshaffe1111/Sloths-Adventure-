@@ -1,0 +1,93 @@
+TAP version 13
+# Subtest: R0 (control): an unplanted down tower with an introduce is never refused for it
+ok 1 - R0 (control): an unplanted down tower with an introduce is never refused for it
+  ---
+  duration_ms: 0.824724
+  type: 'test'
+  ...
+# Subtest: R1: a hurt bed on the introduce's storey is refused by name
+not ok 2 - R1: a hurt bed on the introduce's storey is refused by name
+  ---
+  duration_ms: 1.640857
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/36026c97-1bf6-58f9-96d0-567b86802893/scratchpad/wt-b/src/game/gen2/towerIntroduce.test.ts:54:1'
+  failureType: 'testCodeFailure'
+  error: "Missing expected exception: seed 1: hurt bed at x 468-532, y 1337 on the introduce's storey (trunk x 408)"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/36026c97-1bf6-58f9-96d0-567b86802893/scratchpad/wt-b/src/game/gen2/towerIntroduce.test.ts:59:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: R2: a tip socket within one view of the introduce trunk is refused by name
+not ok 3 - R2: a tip socket within one view of the introduce trunk is refused by name
+  ---
+  duration_ms: 1.038575
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/36026c97-1bf6-58f9-96d0-567b86802893/scratchpad/wt-b/src/game/gen2/towerIntroduce.test.ts:63:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception: seed 1: tip socket at x 508, y 1337, 100 px from the introduce trunk (x 408)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/36026c97-1bf6-58f9-96d0-567b86802893/scratchpad/wt-b/src/game/gen2/towerIntroduce.test.ts:70:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R3: a first mechanic on the introduce's storey is refused by name
+not ok 4 - R3: a first mechanic on the introduce's storey is refused by name
+  ---
+  duration_ms: 1.284375
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/36026c97-1bf6-58f9-96d0-567b86802893/scratchpad/wt-b/src/game/gen2/towerIntroduce.test.ts:74:1'
+  failureType: 'testCodeFailure'
+  error: "Missing expected exception: seed 1: the stage's first crumbling piece at x 468-548, y 1337 on the introduce's storey"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/36026c97-1bf6-58f9-96d0-567b86802893/scratchpad/wt-b/src/game/gen2/towerIntroduce.test.ts:80:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R4: a closed storey with no trunk reaching the storey below is refused by name
+not ok 5 - R4: a closed storey with no trunk reaching the storey below is refused by name
+  ---
+  duration_ms: 1.287082
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/36026c97-1bf6-58f9-96d0-567b86802893/scratchpad/wt-b/src/game/gen2/towerIntroduce.test.ts:84:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception: seed 1: the storey 212-1280 at y 1337 is closed and no trunk reaches below it (trunk x 408)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/36026c97-1bf6-58f9-96d0-567b86802893/scratchpad/wt-b/src/game/gen2/towerIntroduce.test.ts:93:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 1
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 29416.063767
+EXIT 1
