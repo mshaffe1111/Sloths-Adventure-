@@ -1,0 +1,22 @@
+// READY-32: every quiet stretch over 4 s on Normal (listRules.ts quietOf's own measure: deadTime on the bot route, the goal run-out excluded), by slot
+import '/home/user/Sloths-Adventure-/tools/engine/draft.ts';
+import { buildStage, stageSource } from '/home/user/Sloths-Adventure-/tools/engine/libstage.ts';
+import { listedStage, playFinish } from '/home/user/Sloths-Adventure-/src/game/gen2/listed.ts';
+import { withGoals } from '/home/user/Sloths-Adventure-/src/game/goals.ts';
+import { pickRoute } from '/home/user/Sloths-Adventure-/tools/inspect/eraRoll.ts';
+import { deadTime, NORMAL_GAP } from '/home/user/Sloths-Adventure-/tools/inspect/analyze.ts';
+const { cfg } = stageSource('3-2'); const row = listedStage('3-2')!;
+for (let s = 1; s <= 12; s++) {
+  const st: any = buildStage('3-2', s, 'normal');
+  const played: any = playFinish(row, structuredClone(st), 'normal');
+  const R: any = pickRoute(cfg.objectiveType, withGoals({ ...played } as never) as never);
+  const dn: any = deadTime(R.used.br.beats, R.used.br.total, NORMAL_GAP, R.used.samples);
+  const secs = st.gen2.sections as any[], plan = st.gen2.plan as any[], nodes = new Map((st.gen2.graph.nodes as any[]).map((q) => [q.id, q.job]));
+  const gx = secs.filter((q) => q.phase === 'goal').pop()?.x0 ?? Infinity;
+  const out = (dn.list as any[]).filter((d) => d.counted > 4 && Math.min(d.x0, d.x1) < gx).map((d) => {
+    const mid = (Math.min(d.x0, d.x1) + Math.min(Math.max(d.x0, d.x1), gx)) / 2; const k = secs.findIndex((z) => mid >= z.x0 && mid <= z.x1);
+    return `${d.counted.toFixed(1)}s@x${Math.round(mid)} slot${k} ${plan[k]?.node}/${nodes.get(plan[k]?.node)} ${plan[k]?.template}`;
+  });
+  console.log(`seed ${s}: ${out.join(' | ') || 'none over 4 s'}`);
+}
+console.log('EXIT 0');

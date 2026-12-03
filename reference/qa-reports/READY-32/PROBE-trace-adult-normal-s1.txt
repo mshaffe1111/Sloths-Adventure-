@@ -1,0 +1,32 @@
+  4.63 single from 605,642 hold 0.19 up 0.00 -> 789,692 ok
+  11.53 single from 2549,747 hold 0.19 up 0.00 -> 2651,695 ok
+  12.53 single from 2817,695 hold 0.13 up 0.00 -> 2906,647 ok
+  18.17 single from 3703,700 hold 0.17 up 0.00 -> 3805,644 ok
+  29.00 single from 6041,697 hold 0.17 up 0.00 -> 6159,645 ok
+  32.50 single from 6332,645 hold 0.26 up 0.00 -> 6506,645 ok
+  46.83 single from 9454,700 hold 0.21 up 0.00 -> 9512,608 ok
+  56.13 single from 10435,700 hold 0.30 up 0.00 -> 10582,649 ok
+  63.10 single from 11663,754 hold 0.22 up 0.00 -> 11801,684 ok
+  64.57 single from 11964,684 hold 0.24 up 0.07 -> 12102,614 ok
+  65.77 single from 12277,614 hold 0.23 up 0.00 -> 12433,574 ok
+  75.03 no jump, ground 13736,448 -> LIFE LOST
+  78.27 single from 11666,754 hold 0.23 up 0.00 -> 11805,684 ok
+  79.70 single from 11958,684 hold 0.19 up 0.00 -> 12087,614 ok
+  80.87 single from 12253,614 hold 0.24 up 0.07 -> 12410,574 ok
+  87.10 no jump, ground 13736,448 -> LIFE LOST
+  90.23 single from 11676,754 hold 0.25 up 0.07 -> 11815,684 ok
+  91.63 single from 11931,684 hold 0.22 up 0.00 -> 12069,614 ok
+  92.87 single from 12263,614 hold 0.17 up 0.13 -> 12411,574 ok
+  99.10 no jump, ground 13736,448 -> LIFE LOST
+  99.60 single from 14042,574 hold 0.07 up 0.00 -> 14126,574 ok
+  104.20 single from 14610,574 hold 0.14 up 0.07 -> 14775,620 ok
+  107.77 single from 15522,672 hold 0.22 up 0.00 -> 15735,617 ok
+  112.90 single from 16368,617 hold 0.19 up 0.12 -> 16531,617 ok
+  127.23 single from 19796,668 hold 0.24 up 0.00 -> 19908,616 ok
+  132.20 single from 20493,616 hold 0.13 up 0.00 -> 20637,691 FELL BACK
+  133.13 single from 20634,691 hold 0.18 up 0.00 -> 20702,616 ok
+  150.67 single from 24719,671 hold 0.21 up 0.00 -> 24831,617 ok
+  169.00 single from 29097,728 hold 0.20 up 0.10 -> 29200,678 ok
+  170.13 single from 29384,678 hold 0.17 up 0.00 -> 29490,613 ok
+{"bot":"adult","setting":"normal","stage":"3-2","seed":1,"end":"shrine","pass":false,"time":172.2,"goal":{"got":1,"need":1},"rescues":1,"turnBacks":0,"hits":0,"lives":3,"hitBy":{"pit":3},"cast":null,"stuck":[],"dark":{"crossed":23,"climbed":0,"unlit":[],"gaveUp":[],"edgeTurns":[],"loop":3}}
+EXIT 0
