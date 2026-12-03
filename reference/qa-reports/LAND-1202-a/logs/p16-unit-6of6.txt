@@ -1,0 +1,350 @@
+# cmd: bash /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/jobs/16-unit-6of6.sh
+# tree: b85411b29bbc (code = batch e93f25a1a; later commits add only reference/qa-reports/LAND-1202-a)
+# start: 7:03:01 PM ET Wed 12-02
+TAP version 13
+# Subtest: the conductor's drum: every hit on its own bus to the effects, at its beat on the audio clock, ONE the boom; the hold fades and lets the bus go
+ok 1 - the conductor's drum: every hit on its own bus to the effects, at its beat on the audio clock, ONE the boom; the hold fades and lets the bus go
+  ---
+  duration_ms: 6.368197
+  type: 'test'
+  ...
+# Subtest: the conductor's drum: headless (no core), muted, or the context not running: nothing scheduled, nothing thrown
+ok 2 - the conductor's drum: headless (no core), muted, or the context not running: nothing scheduled, nothing thrown
+  ---
+  duration_ms: 0.174904
+  type: 'test'
+  ...
+# Subtest: the layering: nothing in src/audio imports the game (the drum takes the engine's beat; never tempo.ts)
+ok 3 - the layering: nothing in src/audio imports the game (the drum takes the engine's beat; never tempo.ts)
+  ---
+  duration_ms: 4.970439
+  type: 'test'
+  ...
+# Subtest: a figure that repeats is played bowed, not plucked or struck; a tune keeps its own instrument
+ok 4 - a figure that repeats is played bowed, not plucked or struck; a tune keeps its own instrument
+  ---
+  duration_ms: 0.811997
+  type: 'test'
+  ...
+# Subtest: every part a performance adds is one the engine can play, with a sensible level and gate
+ok 5 - every part a performance adds is one the engine can play, with a sensible level and gate
+  ---
+  duration_ms: 1.763724
+  type: 'test'
+  ...
+# Subtest: the story cue pieces keep their own tunes: they get the beds and nothing sings with them
+ok 6 - the story cue pieces keep their own tunes: they get the beds and nothing sings with them
+  ---
+  duration_ms: 0.337772
+  type: 'test'
+  ...
+# Subtest: a tune is joined by players who play its notes: same bars, same seed for the composed bars, a legal range
+ok 7 - a tune is joined by players who play its notes: same bars, same seed for the composed bars, a legal range
+  ---
+  duration_ms: 0.861211
+  type: 'test'
+  ...
+# Subtest: every recorded voice the real orchestra plays has a place on the stage, and the plan is on the stage
+ok 8 - every recorded voice the real orchestra plays has a place on the stage, and the plan is on the stage
+  ---
+  duration_ms: 4.971361
+  type: 'test'
+  ...
+# Subtest: folding moves a note by whole octaves into a range and never changes its pitch class
+ok 9 - folding moves a note by whole octaves into a range and never changes its pitch class
+  ---
+  duration_ms: 0.429798
+  type: 'test'
+  ...
+# Subtest: the harmony part is a chord tone a third to a sixth under the tune, or the octave when none is near
+ok 10 - the harmony part is a chord tone a third to a sixth under the tune, or the octave when none is near
+  ---
+  duration_ms: 0.344149
+  type: 'test'
+  ...
+# Subtest: every effect the game asks for has recorded takes, and every take its level
+ok 11 - every effect the game asks for has recorded takes, and every take its level
+  ---
+  duration_ms: 17.763712
+  type: 'test'
+  ...
+# Subtest: the effects that fire often have three or more takes, and every hit is its own body (no shared generic hit)
+ok 12 - the effects that fire often have three or more takes, and every hit is its own body (no shared generic hit)
+  ---
+  duration_ms: 10.568192
+  type: 'test'
+  ...
+# Subtest: a landing is picked by how far he fell; footsteps by the ground
+ok 13 - a landing is picked by how far he fell; footsteps by the ground
+  ---
+  duration_ms: 0.115329
+  type: 'test'
+  ...
+# Subtest: the shuffle bag plays every take once before any repeats, and never the same one twice in a row
+ok 14 - the shuffle bag plays every take once before any repeats, and never the same one twice in a row
+  ---
+  duration_ms: 0.304343
+  type: 'test'
+  ...
+# Subtest: rocks never stack: four inside 0.7 s play at most three, and two inside the gap play one
+ok 15 - rocks never stack: four inside 0.7 s play at most three, and two inside the gap play one
+  ---
+  duration_ms: 0.204167
+  type: 'test'
+  ...
+# Subtest: every place has its recorded bed and level, and its one-shots exist
+ok 16 - every place has its recorded bed and level, and its one-shots exist
+  ---
+  duration_ms: 1.644324
+  type: 'test'
+  ...
+# Subtest: the recorded set stays small: under 3 MB in all, no take over 200 KB, and the pack adds up
+ok 17 - the recorded set stays small: under 3 MB in all, no take over 200 KB, and the pack adds up
+  ---
+  duration_ms: 0.46037
+  type: 'test'
+  ...
+# Subtest: R-165.125 every slider step is the same number of decibels, top to bottom, and 0 is off
+ok 18 - R-165.125 every slider step is the same number of decibels, top to bottom, and 0 is off
+  ---
+  duration_ms: 0.674209
+  type: 'test'
+  ...
+# Subtest: R-165.125 the overall level (the louder slider) is applied after the dynamics; the other sets the balance before them
+ok 19 - R-165.125 the overall level (the louder slider) is applied after the dynamics; the other sets the balance before them
+  ---
+  duration_ms: 0.677946
+  type: 'test'
+  ...
+# Subtest: R-165.125 a new game starts both lower than the top (Matt: the music "a little too loud", the effects clearly lower than it)
+ok 20 - R-165.125 a new game starts both lower than the top (Matt: the music "a little too loud", the effects clearly lower than it)
+  ---
+  duration_ms: 4.234222
+  type: 'test'
+  ...
+# Subtest: medals known a moment after the card opened still come in, with their chime
+ok 21 - medals known a moment after the card opened still come in, with their chime
+  ---
+  duration_ms: 9.609093
+  type: 'test'
+  ...
+# Subtest: medals that arrive after the count has ended bring the row in, and a tap then skips to it
+ok 22 - medals that arrive after the count has ended bring the row in, and a tap then skips to it
+  ---
+  duration_ms: 0.58973
+  type: 'test'
+  ...
+# Subtest: the control: medals known at the opening come in at their time, and no medals means no chime
+ok 23 - the control: medals known at the opening come in at their time, and no medals means no chime
+  ---
+  duration_ms: 7.253633
+  type: 'test'
+  ...
+# Subtest: UI-22: the count changing after the card is up (2-3: free 3, then the engine says 5) still shrinks on time
+ok 24 - UI-22: the count changing after the card is up (2-3: free 3, then the engine says 5) still shrinks on time
+  ---
+  duration_ms: 1.35182
+  type: 'test'
+  ...
+# Subtest: UI-22: a change arriving after the shrink began never brings the card back
+ok 25 - UI-22: a change arriving after the shrink began never brings the card back
+  ---
+  duration_ms: 0.187491
+  type: 'test'
+  ...
+# Subtest: UI-22: any touch or key shrinks it once it has been seen a moment; the first instant does not
+ok 26 - UI-22: any touch or key shrinks it once it has been seen a moment; the first instant does not
+  ---
+  duration_ms: 0.119277
+  type: 'test'
+  ...
+# Subtest: a retry gets the one-second card
+ok 27 - a retry gets the one-second card
+  ---
+  duration_ms: 0.096523
+  type: 'test'
+  ...
+# Subtest: UI-22: GoalCard keys its clock on the stage, never on its words, and waits for the engine's count
+ok 28 - UI-22: GoalCard keys its clock on the stage, never on its words, and waits for the engine's count
+  ---
+  duration_ms: 8.648377
+  type: 'test'
+  ...
+# Subtest: every objective type has a glyph that exists and a one-word label
+ok 29 - every objective type has a glyph that exists and a one-word label
+  ---
+  duration_ms: 0.826959
+  type: 'test'
+  ...
+# Subtest: the nine stage types each read as their own glyph; the boss lair is the crest glyph
+ok 30 - the nine stage types each read as their own glyph; the boss lair is the crest glyph
+  ---
+  duration_ms: 0.108961
+  type: 'test'
+  ...
+# Subtest: an unknown stage type still gets a glyph
+ok 31 - an unknown stage type still gets a glyph
+  ---
+  duration_ms: 0.063458
+  type: 'test'
+  ...
+# Subtest: the icon set has the full list the menus, badges and stage types ask for
+ok 32 - the icon set has the full list the menus, badges and stage types ask for
+  ---
+  duration_ms: 4.213909
+  type: 'test'
+  ...
+# Subtest: every world has a painted crest of its own guardian, framed inside its sheet
+ok 33 - every world has a painted crest of its own guardian, framed inside its sheet
+  ---
+  duration_ms: 0.291436
+  type: 'test'
+  ...
+# Subtest: the secret guardian has a crest too, and nothing unknown does
+ok 34 - the secret guardian has a crest too, and nothing unknown does
+  ---
+  duration_ms: 0.125787
+  type: 'test'
+  ...
+# Subtest: story speakers that are guardians map to their crest
+ok 35 - story speakers that are guardians map to their crest
+  ---
+  duration_ms: 0.112378
+  type: 'test'
+  ...
+# Subtest: every badge draws as an icon of the set, and the Thorn Heart badge is the thorn heart
+ok 36 - every badge draws as an icon of the set, and the Thorn Heart badge is the thorn heart
+  ---
+  duration_ms: 0.148701
+  type: 'test'
+  ...
+# Subtest: who stands beside a name in a story: Pokey a face, guardians a crest, the rest an icon
+ok 37 - who stands beside a name in a story: Pokey a face, guardians a crest, the rest an icon
+  ---
+  duration_ms: 0.734874
+  type: 'test'
+  ...
+# Subtest: control hints are cut into words and arrows
+ok 38 - control hints are cut into words and arrows
+  ---
+  duration_ms: 0.400502
+  type: 'test'
+  ...
+# Subtest: Matt's freeze: Menu → Satchel → watch a memory → Back → Back keeps the paused stage (the Library moved into the satchel)
+ok 39 - Matt's freeze: Menu → Satchel → watch a memory → Back → Back keeps the paused stage (the Library moved into the satchel)
+  ---
+  duration_ms: 0.638648
+  type: 'test'
+  ...
+# Subtest: a memory from the title or the map, or after a guardian falls, still frees the stage
+ok 40 - a memory from the title or the map, or after a guardian falls, still frees the stage
+  ---
+  duration_ms: 0.133338
+  type: 'test'
+  ...
+# Subtest: Resume with the stage let go of starts it again instead of freezing
+ok 41 - Resume with the stage let go of starts it again instead of freezing
+  ---
+  duration_ms: 0.075619
+  type: 'test'
+  ...
+# Subtest: no text under 12 px on a phone (UI-14)
+ok 42 - no text under 12 px on a phone (UI-14)
+  ---
+  duration_ms: 49.47454
+  type: 'test'
+  ...
+#   cut pieces not packed yet: 217; branches not in this checkout (files unchecked, rows checked not placed): none
+#   byWorld(1,{platform,standable}) 98; byWorld(5,{step,100-300}) 6; W1 bySlot(tree_climb) 11
+#   gaps(1) [19]: climbable/ropes rope | climbable/vines swing_liana | landing/platforms bouncy | landing/platforms bouncy moss_stone | landing/platforms fragile ruin | landing/platforms solid - | landing/platforms solid branch | landing/platforms solid canopy_bridge | landing/platforms solid fungus_shelf | new slot: 1-4 falling pod | new slot: 1-4/1-5 rotting | new slot: 1-5 creek hurt floor | new slot: 1-5 set piece fallen trunk | new slot: 1-5 set piece root tunnel | new slot: pit lip pair | pickCut kind log | pickCut kind perch | pickCut kind stump | stageArtData.ts PIT_WATER strip
+#   out of scale: 228 rows (W1 file 50); Pokey 89.1 units
+# Subtest: the files split the catalog: every row once, each world file holds exactly the level art that fits it
+ok 43 - the files split the catalog: every row once, each world file holds exactly the level art that fits it
+  ---
+  duration_ms: 157.961042
+  type: 'test'
+  ...
+# Subtest: every row's image exists: src/ on disk; a cut piece on its branch where fetched, else never in game and not placed
+ok 44 - every row's image exists: src/ on disk; a cut piece on its branch where fetched, else never in game and not placed
+  ---
+  duration_ms: 79.549286
+  type: 'test'
+  ...
+# Subtest: every footing lies inside its image
+ok 45 - every footing lies inside its image
+  ---
+  duration_ms: 2.269207
+  type: 'test'
+  ...
+# Subtest: no made thing has World 1 as its best fit, and World 1 queries leave made things out
+ok 46 - no made thing has World 1 as its best fit, and World 1 queries leave made things out
+  ---
+  duration_ms: 10.848383
+  type: 'test'
+  ...
+# Subtest: three queries agree with counts taken straight from the csv
+ok 47 - three queries agree with counts taken straight from the csv
+  ---
+  duration_ms: 88.60506
+  type: 'test'
+  ...
+# Subtest: gaps(1): the World 1 play slots with fewer than 3 usable pieces
+ok 48 - gaps(1): the World 1 play slots with fewer than 3 usable pieces
+  ---
+  duration_ms: 5.947294
+  type: 'test'
+  ...
+# Subtest: scale: pokey_scale is drawn height / Pokey drawn standing height; out-of-scale pieces leave byWorld unless inScale: false
+ok 49 - scale: pokey_scale is drawn height / Pokey drawn standing height; out-of-scale pieces leave byWorld unless inScale: false
+  ---
+  duration_ms: 18.638874
+  type: 'test'
+  ...
+# Subtest: tiled or stretched pieces are not judged by one tile: W1's trunk and liana stay in byWorld
+ok 50 - tiled or stretched pieces are not judged by one tile: W1's trunk and liana stay in byWorld
+  ---
+  duration_ms: 4.002223
+  type: 'test'
+  ...
+# Subtest: loadInventory loads one file once and gives its rows
+ok 51 - loadInventory loads one file once and gives its rows
+  ---
+  duration_ms: 491.949802
+  type: 'test'
+  ...
+# Subtest: support (the lead 11-14, ART-678b): a pole that holds a bough up is a level row with no scale cap, never a platform
+ok 52 - support (the lead 11-14, ART-678b): a pole that holds a bough up is a level row with no scale cap, never a platform
+  ---
+  duration_ms: 6.829661
+  type: 'test'
+  ...
+# Subtest: defaults give the usual three lives at normal speed
+ok 53 - defaults give the usual three lives at normal speed
+  ---
+  duration_ms: 0.800832
+  type: 'test'
+  ...
+# Subtest: extra lives add to the starting lives and the speed is kept
+ok 54 - extra lives add to the starting lives and the speed is kept
+  ---
+  duration_ms: 0.142179
+  type: 'test'
+  ...
+# Subtest: help is offered only after enough Game Overs, and only while it is off
+ok 55 - help is offered only after enough Game Overs, and only while it is off
+  ---
+  duration_ms: 0.096105
+  type: 'test'
+  ...
+# Subtest: CT-6: a back swipe during a stage pauses it and stays in the game, the second one too
+ok 56 - CT-6: a back swipe during a stage pauses it and stays in the game, the second one too
+  ---
+  duration_ms: 0.881066
+  type: 'test'
+  ...
+# Subtest: CT-6: off a stage the guard is gone: a back swipe takes our entry off quietly, the next one leaves as usual
+ok 57 - CT-6: off a stage the guard is gone: a back swipe takes our entry off quietly, the next one leaves as usual
+  ---
+  duration_ms: 0.176389
+  type: 'test'
+  ...
