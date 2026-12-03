@@ -2,7 +2,11 @@
 // calls bandEndMisses / mendBandEnds by name, so on a tree without the mend it fails only by a missing export (a weak RED). This toy calls
 // towerCatches, the public lay path, on real towers' inputs and asserts the property on what it RETURNS: no run end the lay's wood makes
 // (a catch bough's own end, or a section run's end with a bough as the wood past it) sits in the wrong-OPEN band (not walled at HANG.fall,
-// yet a wall face within WALL_EDGE over his body or step-on wood within STEP_EDGE of it), or the roll is refused by name.
+// yet a wall face within WALL_EDGE over his body or step-on wood within its step reach by rise, stepEdge), or the roll is refused by name.
+// THE STEP EDGE BY PHYSICS (ENG-WALL31-e, the lead's ruling 3, 12-03): this file's own edge was STEP_EDGE 2 x HANG.off + a frame (41.2 px) for
+// any wood within CATCH_DROP (14 px) up. ENG-WALL31-d flew the real reach with the help on: 59.4 / 49.9 / 40.9 px by rise up to CATCH_DROP +
+// ASSIST.catchDrop (20 px) up, and a block's lip hoist 62.6 / 53.1 / 44.1 px within MANTLE. The edge now reads BAND.step (the same physics
+// in tower.ts): it is WIDER at every rise and reaches higher wood, so this test is TIGHTER, never looser (law 22). It now needs BAND.step.
 // The inputs (towerBandLay.json) are every towerCatches call on 3-1 (100 layouts x Normal, Easy) whose UNMENDED lay left such an end,
 // found BY THE PROPERTY (D151; captured by reference/qa-reports/ENG-WALL31-c/probe/tcdump.mts on the kit 70878980 + ba060c5c5 merge),
 // never named by a roll number. The property is written here on purpose, not imported: this file runs on a tree without the mend.
@@ -14,12 +18,18 @@ import fs from 'node:fs';
 import '../headlessDom.ts';
 import type { Platform, Vine } from '../types.ts';
 import { PHYS, WALL_H, SIM_DTS } from '../physics.ts';
-import { HANG, walledEnd, towerCatches, TowerRefusal, type Catch } from './tower.ts';
-import { WALL_HALF, CATCH_DROP } from './landings.ts';
+import { BAND, HANG, walledEnd, towerCatches, TowerRefusal, type Catch } from './tower.ts';
+import { WALL_HALF } from './landings.ts';
 
 const FRAME = PHYS.maxRun / 30; // one 30 fps frame of his top run speed: 9.5 px (the lead's margin, 12-03)
 const WALL_EDGE = WALL_HALF.px + HANG.off + FRAME; // 44.3 px
-const STEP_EDGE = 2 * HANG.off + FRAME; // 41.2 px
+/** how far past an end (his feet at `y`) the wood `q` keeps the end in the band, by physics (BAND.step by rise; a block by its lip, a wall
+ *  face at least WALL_EDGE); 0: it cannot catch him */
+const stepEdge = (q: Platform, y: number): number => {
+  const rise = y - q.y;
+  if (q.type === 'solid' && (q.height ?? 24) >= WALL_H) return q.y + (q.height ?? 24) > y + SINK - BODY ? Math.max(WALL_EDGE, BAND.step(rise, true)) : BAND.step(rise, true);
+  return q.type !== 'fragile' && q.type !== 'bouncy' ? BAND.step(rise) : 0;
+};
 const SINK = Math.max(...SIM_DTS.map((dt) => PHYS.gravDown * dt * dt)); // walledEnd's wall sink
 const BODY = 48;
 type Fx = { from: string; flow: 'up' | 'down'; platforms: Platform[]; vines: Vine[]; floorY: number; width: number; gaps: Array<{ x0: number; x1: number; y: number }>;
@@ -39,8 +49,7 @@ function bandEnds(platforms: readonly Platform[], cs: readonly Catch[], width: n
     if (solid.some((q) => q !== p && Math.abs(q.y - y) <= 1 && (dir < 0 ? q.x < end && q.x + q.width >= end - 2 : q.x <= end + 2 && q.x + q.width > end))) continue;
     if (walledEnd(B, end, dir, y)) continue;
     const cause = B.find((q) => q !== p && !q.broken && q.y < y - 8 && (mine.includes(p) || mine.includes(q))
-      && (dir < 0 ? q.x < end && q.x + q.width > end - ((q.height ?? 24) >= WALL_H ? WALL_EDGE : STEP_EDGE) : q.x < end + ((q.height ?? 24) >= WALL_H ? WALL_EDGE : STEP_EDGE) && q.x + q.width > end)
-      && ((q.height ?? 24) >= WALL_H ? q.type === 'solid' && q.y + (q.height ?? 24) > y + SINK - BODY : q.type !== 'fragile' && q.type !== 'bouncy' && q.y >= y - CATCH_DROP.px));
+      && (dir < 0 ? q.x < end && q.x + q.width > end - stepEdge(q, y) : q.x < end + stepEdge(q, y) && q.x + q.width > end));
     if (cause) out.push(`end x ${Math.round(end)} @${Math.round(y)} (${dir < 0 ? 'left' : 'right'}): wood x ${Math.round(cause.x)}-${Math.round(cause.x + cause.width)} @${Math.round(cause.y)} h ${cause.height ?? 24}`);
   }
   return out;

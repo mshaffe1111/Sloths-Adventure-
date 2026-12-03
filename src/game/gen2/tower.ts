@@ -653,12 +653,38 @@ export function mendBedEnds(platforms: readonly Platform[], cs: readonly Catch[]
  * assistNow, difficulty.ts easeInShare): 3-1 layout 96 Normal, a 90 px block 33 px off, drops a fresh Normal player and holds one just
  * off Easy. And wood 23-28 px past an end 9-12 px up catches his feet in his first falling frames on any setting (layouts 11, 49 Normal).
  * No reading of such an end is right for every player, so the lay keeps every end OUT of the band: open on every setting and help level
- * (no wall face within WALL_HALF + HANG.off, no step-on wood within 2 x HANG.off, each plus one 30 fps frame of his top run speed) or
- * walled on every one (walledEnd at HANG.fall).
+ * (no wall face within WALL_HALF + HANG.off, no step-on wood within its step reach BY RISE, each plus one 30 fps frame of his top run
+ * speed) or walled on every one (walledEnd at HANG.fall).
+ * THE STEP REACH BY RISE (R-165.684, ENG-WALL31-d measured it by realPlay, ENG-WALL31-e put it here; the lead's ruling 12-03): held at top
+ * run off the end with the help full on (Easy; Normal right after Easy), he is caught onto wood whose top `rise` px over his feet his
+ * falling feet still reach within the landing catch (engine.ts onFloor: CATCH_DROP + ASSIST.catchDrop with the help; his middle within
+ * HANG.off of its end), on any of his first falling frames: `land(rise)` = 2 HANG.off + one frame's run for each falling frame k >= 1 whose
+ * START drop, gravDown dt^2 k(k-1)/2, is within that catch; none at all when no frame is (the wood is then over his reach: no cause). A
+ * block (a solid WALL_H or taller) catches him by its lip instead (engine.ts solid ground blocks: hoisted while his feet AFTER the frame's
+ * move, gravDown dt^2 k(k+1)/2, are within MANTLE of its top; its face stops the landing reach first): `lip(rise)` = HANG.off + WALL_HALF
+ * + one frame's run per such frame, for a rise within MANTLE. Every flown farthest gap lies within 1 px under these (ENG-WALL31-d REPORT
+ * (2)). `step(rise, block)` is that reach plus one frame (the margin), 0 when the wood cannot catch him; a block's edge is the larger of
+ * it and `wall`.
  */
 export const BAND = (() => {
-  const frame = PHYS.maxRun / 30;
-  return { frame, wall: WALL_HALF.px + HANG.off + frame, step: 2 * HANG.off + frame } as const;
+  const dt = SIM_DTS[0], frame = PHYS.maxRun * dt, g = PHYS.gravDown * dt * dt;
+  // (the falling frames k >= 1 whose drop `drop(k)` is within `room`)
+  const frames = (room: number, drop: (k: number) => number): number => {
+    let k = 0;
+    while (drop(k + 1) <= room) k++;
+    return k;
+  };
+  const land = (rise: number): number => {
+    const k = frames(CATCH_DROP.px + ASSIST.catchDrop - rise, (j) => (g * j * (j - 1)) / 2);
+    return k > 0 ? 2 * HANG.off + frame * k : 0;
+  };
+  const lip = (rise: number): number => (rise <= MANTLE.px ? HANG.off + WALL_HALF.px + frame * frames(MANTLE.px - rise, (j) => (g * j * (j + 1)) / 2) : 0);
+  const wall = WALL_HALF.px + HANG.off + frame;
+  const step = (rise: number, block = false): number => {
+    const r = block ? lip(rise) : land(rise);
+    return r > 0 ? r + frame : 0;
+  };
+  return { frame, wall, step, land, lip } as const;
 })();
 
 /** the wood that puts the end at `end` (a run's end, `dir` its way out, his feet at `y`) in the wrong-OPEN band (empty: none). `self`: the
@@ -666,9 +692,15 @@ export const BAND = (() => {
 export function bandCauses(platforms: readonly Platform[], end: number, dir: -1 | 1, y: number, self?: Platform): Platform[] {
   if (walledEnd(platforms, end, dir, y)) return [];
   const past = (q: { x: number; width: number }, reach: number) => (dir < 0 ? q.x < end && q.x + q.width > end - reach : q.x < end + reach && q.x + q.width > end);
-  return platforms.filter((q) => q !== self && !q.broken && q.y < y - SLOT.step && (
-    (q.type === 'solid' && (q.height ?? 24) >= WALL_H && q.y + (q.height ?? 24) > y + WALL_SINK - BODY_H && past(q, BAND.wall))
-    || (q.type !== 'fragile' && q.type !== 'bouncy' && q.y >= y - CATCH_DROP.px && past(q, BAND.step))));
+  return platforms.filter((q) => q !== self && !q.broken && q.y < y - SLOT.step && past(q, bandEdge(q, y)));
+}
+
+/** how far past a run end (his feet at `y`) the wood `q` keeps the end in the wrong-OPEN band (0: it cannot): a wall face's BAND.wall, a
+ *  block's lip by rise (the larger), other step-on wood its landing reach by rise (BAND.step) */
+export function bandEdge(q: Pick<Platform, 'y' | 'type'> & { height?: number }, y: number): number {
+  const rise = y - q.y, block = q.type === 'solid' && (q.height ?? 24) >= WALL_H;
+  if (block) return q.y + (q.height ?? 24) > y + WALL_SINK - BODY_H ? Math.max(BAND.wall, BAND.step(rise, true)) : BAND.step(rise, true);
+  return q.type !== 'fragile' && q.type !== 'bouncy' ? BAND.step(rise) : 0;
 }
 
 /** every end in a lay's built wood that sits in the wrong-OPEN band because of a catch bough (its own end, or the bough as the wood past
@@ -716,11 +748,11 @@ export function mendBandEnds(platforms: readonly Platform[], cs: readonly Catch[
     let need: number, moveLeft: boolean;
     if (m.own) {
       const gap = m.side < 0 ? m.end - (cause.x + cause.width) : cause.x - m.end;
-      need = Math.ceil(((cause.height ?? 24) >= WALL_H ? BAND.wall : BAND.step) - gap);
+      need = Math.ceil(bandEdge(cause, m.y) - gap);
       moveLeft = m.side > 0; // (its right end comes in: the end moves left)
     } else {
       const gap = m.side < 0 ? m.end - (c.x + c.w) : c.x - m.end;
-      need = Math.ceil(BAND.step - gap);
+      need = Math.ceil(bandEdge(cause, m.y) - gap);
       moveLeft = m.side < 0; // (the bough lies left of a left end: its right end goes further left)
     }
     const { mine, built } = asBuilt(platforms, lay);
