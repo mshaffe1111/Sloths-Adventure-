@@ -30,10 +30,10 @@ import { FLAG_H } from '../stageArt.ts';
 import { STAGE_ART_FRAMES } from '../stageArtData.ts';
 import { chainLines, doubleAllowed, gripsOf, heldLandings, jumpOK, SAFE_APPROACH, swingLandings, validateStage } from '../levelCheck.ts';
 import { JUMP_CLEAR, jumpEdges } from '../stageMetrics.ts';
-import { APEX, BANDS, bounceLipOverCap, CAP_UP, gapEnvelope, judgedOnArcs, linkArcs, lesserArcs, riseEnvelope, BLOCK_H, SPARE } from './reach.ts';
+import { APEX, BANDS, bounceLipOverCap, CAP_UP, gapEnvelope, judgedOnArcs, linkArcs, lesserArcs, riseEnvelope, BLOCK_H, BODY_H, SPARE } from './reach.ts';
 import { classify, fallHazard, headroomOf, judgeRoll, mustTakeVerdicts, NOT_JUDGED_ALL, TAUGHT, verdictLines, type Judged11, type RouteAsk } from './verdicts.ts';
 import { PROMISES_11, realFalls } from './promises11.ts';
-import { gapCatchY, localExtent, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, towerFlags, towerGates, stopVines, riseTrunks, introTrunk, towerHandOns, towerLids, towerDescents, towerSkips, TowerRefusal, towerVaults, towerVineCuts, vertical, runOf, walledEnd, firstMet, type Route, alongOf, inMetOrder, towerGateRoofs, gateBand } from './tower.ts';
+import { gapCatchY, localExtent, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, towerFlags, towerGates, stopVines, riseTrunks, introTrunk, towerHandOns, towerLids, towerDescents, towerSkips, TowerRefusal, towerVaults, towerVineCuts, vertical, runOf, hopRooms, ROOF, walledEnd, firstMet, type Route, alongOf, inMetOrder, towerGateRoofs, gateBand } from './tower.ts';
 import { CLIMB_CLEAR, climbX } from '../vineTop.ts';
 import { LAND_IN, repairLandings } from './landings.ts';
 import { findW1Pits } from '../w1Pits.ts';
@@ -2735,6 +2735,9 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
    *  pieces are handed to it moved to its frame). Laid with the section whose piece they hang under */
   const layCatches = (floorY: number) => {
     const fx = frame.x0;
+    // (going down, every way-down trunk rises BEFORE the lay, each only as far as the room over it allows (riseRoomed, R-165.663 rulings
+    //  (2)(3)): the lay then keeps each risen top's climb-off room (below), so no catch of its own is laid over a risen top)
+    if (flow === 'down') riseRoomed(!routed ? vines : vines.slice(mark.v), platforms);
     const P0 = !routed ? platforms : platforms.slice(mark.p).filter((q) => !wallIds.has(q.id)).map((q) => ({ ...q, x: q.x - fx }));
     // (a river's water catches a miss off its bank, a wheel's jetty, street and buckets (a splash back, or a deep river's life): to the catch
     // boughs it is what lies under those ends, never wood to run on or a ledge with ends of its own (wheelLay.ts waterFloors))
@@ -2745,6 +2748,9 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
     const mine = !routed ? sections : sections.slice(mark.s);
     // (and no catch bough lies in a wheel's sweep or over it where its rider rides: wheel.ts sweepBox, his body over the top floor)
     const keepOut = stageWheels(platforms).map((w) => { const b = sweepBox(w); return { x0: b.x0 - (routed ? fx : 0), x1: b.x1 - (routed ? fx : 0), y0: b.y0 - WHEEL_RIDER, y1: b.y1 }; });
+    // (and none in a risen trunk top's climb-off room: the box towerLids reads (tower.ts hopRooms, ROOF over the top, where clearClimbs
+    //  will stand the vine), R-165.663 ruling (2))
+    for (const r of hopRooms(P, V.filter((v) => v.risen), false)) if (r.what === 'vine') keepOut.push({ x0: r.x0, x1: r.x1, y0: r.y - ROOF, y1: r.y });
     // (and none in a sealed piece's band, across its section's full width up to the storey its way on climbs to: tower.ts gateBand)
     for (const id of sealedIds) {
       const g = P.find((q) => q.id === id);
@@ -3387,8 +3393,8 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
   // (going down, a climb vine stops on the highest wood across it, a landing on the way down: a turn's drop is past TOWER.see, so the
   //  catch owed under the end its vine hangs from lay across the vine (tower.ts stopVines; the lead's ruling (b), ENG-DOWNBOT))
   // (going down, every way-down trunk first rises out of the floor it passes, which stopVines then passes: tower.ts riseTrunks, R-165.663)
-  if (!routed) { if (flow === 'down') { riseTrunks(vines, platforms); stopVines(vines, platforms); } }
-  else for (const g of laidLegs) if (g.travel === 'down') { const vs = vines.filter((v) => v.x > g.x0 && v.x < g.x1 && v.bottomY > g.y0 && v.topY < g.y1 + 1), ps = platforms.filter((q) => q.x < g.x1 && q.x + q.width > g.x0); riseTrunks(vs, ps); stopVines(vs, ps); }
+  if (!routed) { if (flow === 'down') { riseRoomed(vines, platforms); stopVines(vines, platforms); } }
+  else for (const g of laidLegs) if (g.travel === 'down') { const vs = vines.filter((v) => v.x > g.x0 && v.x < g.x1 && v.bottomY > g.y0 && v.topY < g.y1 + 1), ps = platforms.filter((q) => q.x < g.x1 && q.x + q.width > g.x0); riseRoomed(vs, ps); stopVines(vs, ps); }
   // (a turn's x is its vine's, where clearClimbs left it)
   for (const t of turns) t.x = t.vine.x;
   // (a stage of legs: a leg laid left may run past x 0, so the whole stage is moved right until it begins at x 0, and its width and
@@ -5014,9 +5020,37 @@ export function rollErrors(g: Pick<Gen2Stage['gen2'], 'errors' | 'fills' | 'loos
 }
 
 /** a stage that lays a hurt floor carries its row's lesson and clearStart, and where the lesson's showing piece ends (Gen2Meta.hurt) */
+/**
+ * Going down, the way-down trunks rise each only as far as the room over its floor allows (R-165.663 ruling (3), the lead 12-03): the
+ * rise riseTrunks makes (TOWER.rise), capped so that the wood ALREADY over the floor (a section piece, a storey, or catch wood an earlier
+ * lay already laid: the lay keeps out only what it lays after, keepOut) lies at least ROOF over the risen top, the room towerLids keeps
+ * (rise = min(TOWER.rise, room - ROOF), the room read in the box hopRooms keeps over the top, where clearClimbs will stand the vine). A
+ * capped rise under his body height (reach.ts BODY_H, the engine's) leaves the trunk FLUSH. Run before the lay (layCatches) and again after it (stopVines) for a
+ * trunk whose floor the lay laid. Returns the risen.
+ */
+function riseRoomed(vines: readonly Vine[], platforms: readonly Platform[]): Vine[] {
+  const out: Vine[] = [];
+  // (which trunks riseTrunks would rise: tried on copies, so its own rule stays the one rule of which trunk rises)
+  const would = new Set(riseTrunks(vines.map((v) => ({ ...v })), platforms).map((v) => v.id));
+  for (const v of vines) {
+    if (!would.has(v.id) || v.risen) continue;
+    const [r] = hopRooms(platforms, [v], false).filter((q) => q.what === 'vine');
+    const floor = v.topY;
+    const over = platforms.filter((q) => q.type === 'solid' && q.x < r.x1 && q.x + q.width > r.x0 && q.y < floor - 4).reduce((m, q) => Math.max(m, q.y), -Infinity);
+    const rise = Math.min(TOWER.rise, Math.floor(floor - over - ROOF));
+    if (rise < BODY_H.px) continue;
+    if (rise >= TOWER.rise) { out.push(...riseTrunks([v], platforms)); continue; }
+    v.risen = rise;
+    v.topY -= rise;
+    out.push(v);
+  }
+  return out;
+}
+
 /** the climb-down introduce a tower marks (R-165.663): the first risen way-down trunk met by route (tower.ts introTrunk), when it has one */
 function introOf(_flow: string, route: Route, vines: readonly Vine[]): { intro?: { vine: number; x: number; y: number } } {
-  const intro = introTrunk(route, vines);
+  // (only a FULL-rise trunk is the introduce: a capped rise is a lower shape, never the one Dot teaches, R-165.663 ruling (3))
+  const intro = introTrunk(route, vines.filter((v) => !v.risen || v.risen >= TOWER.rise));
   return intro ? { intro } : {};
 }
 
