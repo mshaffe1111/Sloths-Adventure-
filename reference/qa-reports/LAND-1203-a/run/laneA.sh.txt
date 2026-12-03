@@ -1,0 +1,20 @@
+#!/bin/bash
+# lane A: gates.yml 'gates' job steps in CI order (tsc and the build already ran in phase 1; the deploy build runs again right before chunkcheck so dist is the deploy build), then the 'tools' job's single steps
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh g02-artcheck 'node tools/perf/artcheck.mjs'
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh g03b-vitebuild-again 'BASE_PATH=/Sloths-Adventure-/ npx vite build'
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh g04-chunkcheck 'CHUNKCHECK_BASE=/Sloths-Adventure-/ node tools/perf/chunkcheck.mjs'
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh g05-knowncheck 'node tools/perf/knowncheck.mjs'
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh g06-generalitycheck 'npx tsx tools/engine/generalitycheck.ts'
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh g07-coveragecheck 'npx tsx tools/difficulty/coveragecheck.ts'
+until grep -q '^EXIT' /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/unshallow.txt 2>/dev/null; do sleep 10; done
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh g08-roadmapcheck 'echo "shallow: $(git rev-parse --is-shallow-repository); unshallow: $(tail -1 /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/unshallow.txt)"; node tools/roadmapcheck.mjs'
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh g09-timecheck 'echo "shallow: $(git rev-parse --is-shallow-repository)"; node tools/timecheck.mjs'
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh g10-clipcheck 'set -o pipefail; CLIPCHECK_OUT=/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/clipcheck-out node tools/perf/clipcheck.mjs | tee /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/clipcheck.txt'
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh g11-kbdcheck 'set -o pipefail; node tools/perf/kbdcheck.mjs | tee /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/kbdcheck.txt'
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh g12-seedplan 'npx tsx tools/engine/registrycheck.ts --shards --print'
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh g13-tipwalk 'npx tsx tools/engine/tipwalk.ts --layouts 4'
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh g14-storyTipScan 'npx tsx tools/engine/storyTipScan.ts --check'
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh g15-teachFirstScan 'npx tsx tools/engine/teachFirstScan.ts --check --seeds 20'
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh g16-registrycheck 'npx tsx tools/engine/registrycheck.ts'
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/job.sh g17-tierBots 'npx tsx --test tools/inspect/tierBots.test.ts'
+echo "laneA done $(TZ=America/New_York date)" >> /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/progress.txt

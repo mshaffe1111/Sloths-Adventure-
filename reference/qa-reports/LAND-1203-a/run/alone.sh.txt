@@ -1,0 +1,4 @@
+#!/bin/bash
+# prints the tool processes running now (scripts themselves not counted): a run is ALONE when this reads 0
+pgrep -af 'tsx|vite|chromium|tools/(perf|engine|inspect)' | grep -v -E '^[0-9]+ (/bin/)?(ba)?sh ' | grep -v -e pgrep -e 'git fetch' > /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/alone-now.txt
+echo "pgrep at start: $(wc -l < /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/alone-now.txt) processes; uptime: $(uptime)"; cat /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/alone-now.txt

@@ -1,0 +1,1 @@
+npx tsx --test src/game/cameraWall.test.ts

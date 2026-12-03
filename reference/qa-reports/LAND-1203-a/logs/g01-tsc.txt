@@ -1,0 +1,5 @@
+# cmd: npx tsc --noEmit
+# tree: d9042f542a75 (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
+# start: 2:20:24 PM ET Thu 12-03
+# end: 2:20:29 PM ET (5 s)
+EXIT 0

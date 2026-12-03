@@ -1,0 +1,1 @@
+npx tsx --test src/components/hud/seeThrough.test.ts

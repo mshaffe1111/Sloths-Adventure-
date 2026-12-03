@@ -1,0 +1,1 @@
+npx tsx --test tools/roadmapcheck.test.mjs; a=$?; npx tsx --test tools/perf/knowncheck.test.mjs; b=$?; echo "roadmapcheck.test EXIT $a; knowncheck.test EXIT $b"; [ $a = 0 ] && [ $b = 0 ]
