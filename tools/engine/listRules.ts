@@ -3,10 +3,11 @@
 // yield probe; `quietJudge` hands it to the search as BuildRequest.also (R-165.120), so a roll is repaired for it, not thrown away.
 import { withSetting } from '../../src/game/settingDials.ts';
 import { withGoals } from '../../src/game/goals.ts';
-import { buildPlayStage, QUIET_MAX } from '../../src/game/gen2/seedList.ts';
+import { buildPlayStage, QUIET_MAX, seedListBreaches } from '../../src/game/gen2/seedList.ts';
 import { pickRoute } from '../inspect/eraRoll.ts';
 import { deadTime, NORMAL_GAP } from '../inspect/analyze.ts';
-import { softFallStage } from '../../src/game/gen2/pipeline.ts';
+import { buildGen2Stage, softFallStage } from '../../src/game/gen2/pipeline.ts';
+import { UNMENDABLE } from '../../src/game/gen2/tower.ts';
 import { roomBreaches } from '../../src/game/gen2/helpRoom.ts';
 import { easyStage } from '../../src/game/easyMode.ts';
 import type { BuildRequest, Gen2Stage, WorldKit } from '../../src/game/gen2/types.ts';
@@ -181,4 +182,65 @@ export function asPlayedBreaches(cfg: LevelConfig, kit: () => WorldKit, seeds: r
     for (const l of seatBreaches(played, kit(), difficulty)) out.push(`${cfg.id} seed ${seed}: ${l}`);
   }
   return out;
+}
+
+/** a listed roll whose build throws on a setting (R-165.690): its seed, the setting, the cause by kind (refusalCause) and the whole line */
+export interface ListRefusal { seed: number; difficulty: 'normal' | 'easy'; cause: string; line: string }
+
+/**
+ * A refusal's cause by KIND (R-165.690): the words before its numbers. A tower refusal (tower.ts TowerRefusal, or a build's line that
+ * carries one: "Normal's plan refused on Easy: tower: unmendable miss: ...") is named from its miss, after the last UNMENDABLE: its
+ * segments up to the first that holds a number, or that segment's words before its first number when nothing but "tower" comes before
+ * it. Any other throw is its class name and its words up to its first number.
+ */
+export function refusalCause(err: unknown): string {
+  const msg = err instanceof Error ? err.message : String(err);
+  const at = msg.lastIndexOf(UNMENDABLE);
+  const kept: string[] = [];
+  for (const seg of (at >= 0 ? msg.slice(at + UNMENDABLE.length) : msg).split(': ')) {
+    if (!/\d/.test(seg)) { kept.push(seg); continue; }
+    const head = seg.slice(0, seg.search(/\d/)).replace(/\s+(at\s+)?([xy]\s*)?[@(]?\s*$/, '').trim();
+    if (head && !kept.some((k) => k !== 'tower')) kept.push(head);
+    break;
+  }
+  const named = err instanceof Error && at < 0 && err.name !== 'Error' ? `${err.name}: ` : '';
+  return `${at >= 0 ? 'unmendable miss: ' : named}${kept.join(': ')}`;
+}
+
+/**
+ * `seedlist --check`'s list pass (R-165.690): seedList.ts seedListBreaches over the listed seeds, as before, when no listed roll throws (the
+ * same lines, the same builds). When one throws (a TowerRefusal stopped the whole check at the first, ENG-WALL31-e), every listed seed is
+ * judged again one by one: a seed that builds gets its own lines (seedListBreaches on that seed and its plan); one that throws is REFUSED,
+ * named on each setting it throws on, by cause, and is a breach line, so the check never passes on a refusal (law 22). The list's two
+ * whole-list lines (seedList.ts seedListBreaches' first two) are judged here too on this path, in the same words.
+ */
+export function listedBreaches(cfg: LevelConfig, kit: () => WorldKit, seeds: readonly number[], min: number, plans: { dict: readonly string[]; plans: readonly string[] } | undefined, also?: BuildRequest['also']): { lines: string[]; refused: ListRefusal[] } {
+  try { return { lines: seedListBreaches(cfg, kit, seeds, min, plans, also), refused: [] }; } catch { /* a listed roll threw: each named below */ }
+  const lines: string[] = [];
+  const refused: ListRefusal[] = [];
+  if (seeds.length < min) lines.push(`${cfg.id}: ${seeds.length} proven seeds, under ${min}`);
+  if (new Set(seeds).size !== seeds.length) lines.push(`${cfg.id}: a seed is listed twice`);
+  seeds.forEach((seed, i) => {
+    try { lines.push(...seedListBreaches(cfg, kit, [seed], 0, plans ? { dict: plans.dict, plans: [plans.plans[i]] } : undefined, also)); return; } catch { /* named on each setting below */ }
+    const n = refused.length;
+    for (const difficulty of ['normal', 'easy'] as const) {
+      try { buildGen2Stage({ config: cfg, kit: kit(), seed, difficulty, ...(also ? { also } : {}) }); } catch (err) {
+        const line = err instanceof Error ? err.message : String(err);
+        refused.push({ seed, difficulty, cause: refusalCause(err), line });
+        lines.push(`${cfg.id} seed ${seed} ${difficulty}: refused: ${line}`);
+      }
+    }
+    // (a build that threw in the list's pass but on neither setting alone is still a breach, never a pass)
+    if (refused.length === n) lines.push(`${cfg.id} seed ${seed}: its list pass threw, but neither setting's build alone did`);
+  });
+  return { lines, refused };
+}
+
+/** the count line of a list's refused rolls (R-165.690): `refused N of M listed: <cause> x k, ...`, N and k counted by seed; none when none */
+export function refusedLine(refused: readonly ListRefusal[], listed: number): string | undefined {
+  if (!refused.length) return undefined;
+  const by = new Map<string, Set<number>>();
+  for (const r of refused) by.set(r.cause, (by.get(r.cause) ?? new Set()).add(r.seed));
+  const seeds = new Set(refused.map((r) => r.seed)).size;
+  return `refused ${seeds} of ${listed} listed: ${[...by].sort((a, c) => c[1].size - a[1].size).map(([k, s]) => `${k} x ${s.size}`).join(', ')}`;
 }

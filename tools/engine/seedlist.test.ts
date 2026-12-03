@@ -354,3 +354,42 @@ test('--fill names a slot by its layout variant as Play draws it, on both of the
   assert.equal(await variantIndex('1-4', provenList('1-4')!.seeds.length), 0, '1-4 variant n wraps to index 0');
   assert.equal(await variantIndex('1-1', 11), 10, '1-1 variant 11 is list index 10 (play11Seed)');
 });
+
+// R-165.690 (ENG-WALL31-e's step 1, the lead 12-03): a listed roll whose build throws (a TowerRefusal: the tower's unmendable miss) stopped
+// `seedlist --check` at the FIRST one (seedList.ts seedListBreaches has no catch), so a list with 9 refused rolls named 1 and checked none
+// after it. Planted through the check's own path: the list's judge (BuildRequest.also, called inside the build) throws a real TowerRefusal
+// on one listed seed's Normal build, as tower.ts mendBandEnds does on 3-1's kit merge (ENG-WALL31-e logs/seedlist-3-1-check-fix.txt).
+test('--check names every refused listed roll by cause and checks the rest: a planted TowerRefusal does not stop it (R-165.690)', async () => {
+  await import('../../src/game/headlessDom.ts');
+  const { listedStage, playFinish } = await import('../../src/game/gen2/listed.ts');
+  const { generateAllLevels } = await import('../../src/game/worldsData.ts');
+  const { loadSeedList, provenSeeds, seedListBreaches } = await import('../../src/game/gen2/seedList.ts');
+  const { TowerRefusal } = await import('../../src/game/gen2/tower.ts');
+  const L = await import('./listRules.ts');
+  const cfg = generateAllLevels().find((l) => l.id === '1-1')!;
+  const row = listedStage('1-1')!;
+  assert.ok(await loadSeedList('1-1'), 'the list loads');
+  const seeds = provenSeeds('1-1').slice(0, 3);
+  const real = L.listJudge(cfg, (st, d) => playFinish(row, st, d), undefined, row.kit);
+  // (the miss text as tower.ts words it on 3-1 L1 Normal; the planted roll is the list's 2nd, on Normal only)
+  const MISS = 'tower: a run end in the wrong-OPEN band: the end x 725 @2407 (left) has the wood at x 597-682 @2390 (24 px) 43 px off it';
+  const planted: typeof real = (st, d) => { if (st.gen2.seed === seeds[1] && d === 'normal') throw new TowerRefusal(MISS); return real(st, d); };
+  // (a) the base's path: the plant reaches the real build, and the list's breaches throw at it (what --check did: RED)
+  assert.throws(() => seedListBreaches(cfg, row.kit, seeds, 0, undefined, planted), TowerRefusal, 'the plant reaches the build');
+  // (b) the check's list pass names it, by seed, setting and cause, and still checks the other two (clean: no line)
+  const got = L.listedBreaches(cfg, row.kit, seeds, 0, undefined, planted);
+  assert.deepEqual(got.refused.map((r) => [r.seed, r.difficulty, r.cause]), [[seeds[1], 'normal', 'unmendable miss: tower: a run end in the wrong-OPEN band']]);
+  assert.deepEqual(got.lines, [`1-1 seed ${seeds[1]} normal: refused: ${new TowerRefusal(MISS).message}`], 'the refused roll is a breach line: the check never passes on it (law 22)');
+  assert.equal(L.refusedLine(got.refused, seeds.length), 'refused 1 of 3 listed: unmendable miss: tower: a run end in the wrong-OPEN band x 1');
+  // (c) the success path is the old one: no refusal, the same lines as seedListBreaches, nothing refused, no count line
+  const clean = L.listedBreaches(cfg, row.kit, seeds, 0, undefined, real);
+  assert.deepEqual(clean, { lines: seedListBreaches(cfg, row.kit, seeds, 0, undefined, real), refused: [] });
+  assert.equal(L.refusedLine(clean.refused, seeds.length), undefined);
+  // (d) the cause, by kind: the wrapped Easy refusal of the kit merge (ENG-WALL31-e logs/seedlist-3-1-check-mine.txt) and a non-tower throw
+  assert.equal(L.refusalCause(new Error(`gen2 3-1 (easy): Normal's plan refused on Easy: ${new TowerRefusal('tower: a blind running walk-off off the piece at x 881-1123, y 2717: 498 px to its landing').message}`)), 'unmendable miss: tower: a blind running walk-off off the piece');
+  assert.equal(L.refusalCause(new TypeError('x is undefined')), 'TypeError: x is undefined');
+  // (e) seedlist.ts --check reads it (the list pass, and the count line)
+  const code = fs.readFileSync('tools/engine/seedlist.ts', 'utf8');
+  assert.match(code, /listedBreaches\(cfg, kit, provenSeeds\(id\)/);
+  assert.match(code, /refusedLine\(/);
+});
