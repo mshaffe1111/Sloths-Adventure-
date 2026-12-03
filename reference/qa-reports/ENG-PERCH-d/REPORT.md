@@ -27,16 +27,18 @@ RUNS STARTED IN MY CONTAINER AT THE LINE (D59: UNRUN until their EXIT line is re
   mock flag + Pokey's height in the dump) shot 18 stills, Pokey dropped 30 over the piece and settled by physics (tools/mock-d.sh). Every
   dump EXIT 0, none NOT-IN-VIEW. Sheets by tools/sheet-d.py: upright cropped round the perch, sideways the whole screen at half size (the
   side camera scales the world; the dump does not carry the scale, so a crop by world units would cut the wrong place).
-  | world | size | k | frame drawn | frame / Pokey (48) | under the walk line / Pokey | covers the box? |
-  |---|---|---|---|---|---|---|
-  | W1 1-4 p30 | cap ('behind' and 'in front') | 0.586 | 260x216 | 4.50 | 3.6 | no (bough drawn) |
-  | W1 1-4 p30 | largest k <= 1 ('behind') | 1 | 443x368 | 7.67 | 6.2 | no |
-  | W4 4-2 p8 | cap | 0.765 | 260x325 | 6.77 | 4.5 | no |
-  | W4 4-2 p8 | largest k <= 1 | 1 | 340x425 | 8.85 | 5.9 | no |
-  | W9 9-1 p54 | cap | 0.422 | 128x160 | 3.33 | 3.25 | no |
-  | W9 9-1 p54 | largest k <= 1 | 1 | 304x380 | 7.92 | 7.7 | no |
-  | W10 10-1 p51 | cap | 0.303 | 73x160 | 3.33 | 2.7 | no |
-  | W10 10-1 p51 | largest k <= 1 | 0.954 | 230x506 | 10.54 | 8.6 | YES (no bough drawn) |
+  (Pokey two ways: his collider 48, and the catalog's pokey_scale unit 89.1, his drawn standing height, feet.json pokey_units /
+  catalog_master.py:757-760. My first message to the lead used 48 only; corrected in a second message. The caps equal each row's pokey_scale.)
+  | world | size | k | frame drawn | frame / 89.1 (pokey_scale) | frame / 48 | under the walk line / 48 | covers the box? |
+  |---|---|---|---|---|---|---|---|
+  | W1 1-4 p30 | cap ('behind' and 'in front') | 0.586 | 260x216 | 2.42 | 4.50 | 3.6 | no (bough drawn) |
+  | W1 1-4 p30 | largest k <= 1 ('behind') | 1 | 443x368 | 4.13 | 7.67 | 6.2 | no |
+  | W4 4-2 p8 | cap | 0.765 | 260x325 | 3.65 | 6.77 | 4.5 | no |
+  | W4 4-2 p8 | largest k <= 1 | 1 | 340x425 | 4.77 | 8.85 | 5.9 | no |
+  | W9 9-1 p54 | cap | 0.422 | 128x160 | 1.80 | 3.33 | 3.25 | no |
+  | W9 9-1 p54 | largest k <= 1 | 1 | 304x380 | 4.26 | 7.92 | 7.7 | no |
+  | W10 10-1 p51 | cap | 0.303 | 73x160 | 1.80 | 3.33 | 2.7 | no |
+  | W10 10-1 p51 | largest k <= 1 | 0.954 | 230x506 | 5.68 | 10.54 | 8.6 | YES (no bough drawn) |
   Dumps (logs/dump-mock-<w>-<cap|front|full>-<up|side>.txt), all 18: p.y = piece top = walk line, grounded true: W1 5891, W4 329, W9
   326.0, W10 352.6; the bough's measured bark top W1 5893.3, W4 329.8, W9 326.8, W10 354.6 (W10 at k 0.954: no bough).
 - **W9's see-through GUARD** (the lead's update (b): W9 found by c, no fix owed; a guard, not a RED/GREEN): perchBody.test.ts's second
@@ -66,7 +68,7 @@ RUNS STARTED IN MY CONTAINER AT THE LINE (D59: UNRUN until their EXIT line is re
 - W1 1-4 (sheet-w1-up, sheet-w1-side): cap 'behind': the pale climb column with its vine runs across the stump's face to under the rim:
   two trunks in one place, ROUGH (the lead's call stands). Cap 'in front': one wide stump on the trunk's top, he stands on its rim; the
   fade into the trunk below is soft; the stump is wider than the trunk under it and the vine shows faintly through the fade: MILD, reads
-  as the trunk's own top. k 1 'behind': a big stump (7.7 Pokey), the climb column still plain down its middle. Sideways: the perch sits
+  as the trunk's own top. k 1 'behind': a big stump (4.13 Pokey; 7.7 collider heights), the climb column still plain down its middle. Sideways: the perch sits
   at the screen's foot in all three, its body under the screen edge; he is whole and on it.
 - W9 9-1 (sheet-w9-up, sheet-w9-side): cap: a slab on a ladder, the stump barely there (dark on dark). k 1: a tall grey stump plainly
   behind the ladder, the ladder in front rail for rail; reads as a stump with a ladder up it; its top rim is the slab's grey.
@@ -74,13 +76,15 @@ RUNS STARTED IN MY CONTAINER AT THE LINE (D59: UNRUN until their EXIT line is re
   visibly upright on a 2x phone (painted size, doubled). The pillar's square top stands about a Pokey over the floor beside him at
   BOTH sizes (step 4's check against before-4-2).
 - W10 10-1 (sheet-w10-up, sheet-w10-side): cap: a small rusty post, the grate runs on. k 0.954: the frame's own plank covers the box,
-  the post towers about 2 Pokey over his feet as a wall at his left, the plank ends short of the next grate: HEAVY.
+  the post towers about 2 collider heights over his feet as a wall at his left, the plank ends short of the next grate: HEAVY.
 My recommendation to the lead: W1 in front at cap; W9 k 1 (or a middle k); W4 cap; W10 cap or a middle k.
 
 ## Learned
 - A sideways still is drawn through a camera scale the dump does not carry: crop by world units only upright, or dump the scale.
 - A guard that finds its subject by the very thing a regression would change (the trunk picture) fails a regression as "nothing to
   read": find the cut by its mode (destination-out), then judge its pixels.
+- 'Pokey heights' has two units in this repo: his collider (48) and his drawn height (89.1, the catalog's pokey_scale unit). A size
+  sent for a pick names its unit; mine went out in 48 first and was corrected.
 - A brief's formula is a fact to check like any other (law 3): 'feet = p.y + p.height' disagreed with the landing code and every dump.
 
 ## Method update (proposed; the lead decides)
