@@ -138,8 +138,10 @@ Everything else is yours on his standing permission (11-07).
    'src/game/gen2/*.ts or src/game/engine.ts' <brief> && echo BAD D168 scope` prints nothing.
    **A 'he stands on X' still is judged by the page's numbers (CI #127, 12-03).** Its dump prints his feet y and grounded=true after he
    settles by physics, and X's top y; they agree within 2 px, or the still proves nothing about standing. A still that pins him is
-   labelled PINNED. Look for the numbers before the picture. His feet are p.y + p.height (engine.ts:3391). A dump that fails is RETAKEN,
-   never re-read: a member's claim that a dump label is wrong is checked in the engine first (CI #130, 12-03 near miss).
+   labelled PINNED. Look for the numbers before the picture. His FEET ARE p.y (every landing sets p.y = plat.y,
+   engine.ts:2976; his head is drawn at p.y - p.height, 6681; 3391's `p.y + p.height` is the odd one out, R-165.691). A dump that fails is
+   RETAKEN, never re-read: a member's claim that a dump label is wrong is checked in the engine first, at the code that SETS the value,
+   never at a reader's variable name (CI #130; CI #131: the lead's own formula was wrong for 30 minutes and overruled a right member).
    **A brief that adds height names the lid rule as a reader (CI #128, 12-03)**, and a ruling that caps by an inventory number first asks the
    row's basis (CI #129, 12-03): a number the draw code wrote for itself is not a cap.
    **Count the lanes before EVERY create_session (CI #94, 11-26).** The cap (Matt 11-27, R-165.547: at most 4 COUNTED lanes; a lane is a session
