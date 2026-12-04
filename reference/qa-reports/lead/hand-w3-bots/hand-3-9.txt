@@ -1,0 +1,33 @@
+castBots 3-9, seeds 1-6; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 0/6; under the floor 0; time median - s (min -); hits 105 lives 29 (foe:ocelot 104, water 14, thorn 15, foe:jaguar 1); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 1: sealed door goal 3/21 rescued x2  (seeds 1)
+        fail 1: sealed door goal 6/20 rescued x1  (seeds 2)
+        fail 1: sealed door goal 2/21 rescued x2  (seeds 3)
+        fail 1: sealed door goal 5/21 rescued x1  (seeds 4)
+        fail 1: sealed door goal 9/20 rescued x1  (seeds 5)
+        fail 1: sealed door goal 14/21 rescued x1  (seeds 6)
+kid    easy   PASS 0/6; under the floor 0; time median - s (min -); hits 50 lives 5 (water 4, foe:ocelot 38, thorn 13); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 2: sealed door goal 6/8 rescued x1  (seeds 2,5)
+        fail 1: sealed door goal 4/8 rescued x1  (seeds 1)
+        fail 1: sealed door goal 3/8 rescued x1  (seeds 3)
+        fail 1: shrine rescued x1  (seeds 4)
+        fail 1: sealed door goal 5/8 rescued x1  (seeds 6)
+child  normal PASS 0/6; under the floor 0; time median - s (min -); hits 245 lives 68 (foe:ocelot 225, foe:jaguar 29, water 31, thorn 28); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 1: sealed door goal 2/21 rescued x1  (seeds 1)
+        fail 1: sealed door goal 8/20 rescued x1  (seeds 2)
+        fail 1: sealed door goal 2/21 rescued x2  (seeds 3)
+        fail 1: sealed door goal 7/21 rescued x1  (seeds 4)
+        fail 1: sealed door goal 4/20 rescued x1  (seeds 5)
+        fail 1: sealed door goal 6/21 rescued x1  (seeds 6)
+child  easy   PASS 0/6; under the floor 0; time median - s (min -); hits 72 lives 14 (foe:ocelot 53, water 13, foe:jaguar 8, thorn 12); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 2: sealed door goal 4/8 rescued x1  (seeds 2,5)
+        fail 2: sealed door goal 5/8 rescued x1  (seeds 4,6)
+        fail 1: sealed door goal 3/8 rescued x1  (seeds 1)
+        fail 1: sealed door goal 2/8 rescued x1  (seeds 3)
+expert normal PASS 0/6; under the floor 0; time median - s (min -); hits 19 lives 22 (water 21, foe:jaguar 3, thorn 13, foe:ocelot 4); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 2: sealed door goal 18/21 rescued x1  (seeds 4,6)
+        fail 1: sealed door goal 7/21 rescued x1  (seeds 1)
+        fail 1: sealed door goal 18/20 rescued x1  (seeds 2)
+        fail 1: sealed door goal 6/21 rescued x2  (seeds 3)
+        fail 1: sealed door goal 15/20 rescued x1  (seeds 5)
+EXIT 0

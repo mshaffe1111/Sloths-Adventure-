@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:09 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:13 PM ET.
 
 Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REPORTED = a helper said so.
 
@@ -9,8 +9,11 @@ Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REP
 - The lead's answer to Matt: the "more engine makes every level faster" promise has not come true in the record. Recommended: finish
   3-1 (hours from done, REPORTED), start NO new engine work, and settle it by a clocked trial on 3-2: bring the hand-built 3-2 that is
   live today up to Matt's bar directly, one builder, one sitting, against READY-32's list of what the engine path still needs.
-- Running now (lead, scratchpad): the bot players on the live hand-built 3-2..3-9 (main d64312fb, seeds 1-6, kid/child/expert,
-  both settings), logs `scratchpad/hand-<stage>.txt`. NOT read yet.
+- CHECKED by the lead 7:13 PM (logs `reference/qa-reports/lead/hand-w3-bots/`): the bot players on the live hand-built levels
+  (main d64312fb, layouts 1-6, kid/child/expert, both settings). They finish 3-2, 3-5 and 3-8 (Easy 6 of 6; Normal kid 3 of 6,
+  child and expert 5-6 of 6) with many deaths (the expert drowns about 7 times a run on 3-2). They finish 0 of 6 on 3-3, 3-4, 3-6,
+  3-7 and 3-9: the exit stays locked or he needs rescue. NOT traced: whether that is the level or a bot that was never taught
+  that level's task. So the direct way was fast, and what it made is not proven fair. The trial has to count the polish too.
 - HELD until Matt decides: ENG-ROUTE-a (the pacing tool on down stages and root creeps). Brief not sent.
 
 ## Scoreboard

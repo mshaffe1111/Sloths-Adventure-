@@ -1,0 +1,31 @@
+castBots 3-3, seeds 1-6; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 0/6; under the floor 0; time median - s (min -); hits 78 lives 33 (foe:ocelot 88, water 23); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 1: sealed door goal 4/14  (seeds 1)
+        fail 1: sealed door goal 5/14 rescued x1  (seeds 2)
+        fail 1: sealed door goal 3/17  (seeds 3)
+        fail 1: sealed door goal 3/14  (seeds 4)
+        fail 1: sealed door goal 2/18  (seeds 5)
+        fail 1: sealed door goal 4/14 rescued x5  (seeds 6)
+kid    easy   PASS 0/6; under the floor 0; time median - s (min -); hits 32 lives 2 (foe:ocelot 32, water 2); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 3: sealed door goal 1/7  (seeds 1,4,5)
+        fail 2: sealed door goal 3/7  (seeds 2,3)
+        fail 1: sealed door goal 2/7  (seeds 6)
+child  normal PASS 0/6; under the floor 0; time median - s (min -); hits 185 lives 58 (foe:ocelot 164, foe:jaguar 51, water 28); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 1: sealed door goal 3/14  (seeds 1)
+        fail 1: sealed door goal 2/14  (seeds 2)
+        fail 1: sealed door goal 6/17  (seeds 3)
+        fail 1: sealed door goal 1/14  (seeds 4)
+        fail 1: sealed door goal 3/18  (seeds 5)
+        fail 1: sealed door goal 6/14  (seeds 6)
+child  easy   PASS 0/6; under the floor 0; time median - s (min -); hits 57 lives 6 (foe:ocelot 47, foe:jaguar 11, water 5); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 3: sealed door goal 3/7  (seeds 1,2,5)
+        fail 2: sealed door goal 1/7  (seeds 3,6)
+        fail 1: sealed door goal 0/7  (seeds 4)
+expert normal PASS 0/6; under the floor 0; time median - s (min -); hits 17 lives 34 (foe:jaguar 11, foe:ocelot 6, water 34); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 1: sealed door goal 9/14  (seeds 1)
+        fail 1: sealed door goal 11/14  (seeds 2)
+        fail 1: sealed door goal 12/17  (seeds 3)
+        fail 1: sealed door goal 10/14  (seeds 4)
+        fail 1: sealed door goal 9/18  (seeds 5)
+        fail 1: sealed door goal 9/14 rescued x1  (seeds 6)
+EXIT 0

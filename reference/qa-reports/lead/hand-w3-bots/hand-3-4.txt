@@ -1,0 +1,32 @@
+castBots 3-4, seeds 1-6; the floor 100 s (STAGE-RULES.md:77: a climb, 20 s short)
+kid    normal PASS 0/6; under the floor 0; time median - s (min -); hits 26 lives 3 (thorn 24, foe:ocelot 5); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x5  (seeds 1,4)
+        fail 1: shrine rescued x8  (seeds 2)
+        fail 1: shrine rescued x9  (seeds 3)
+        fail 1: shrine rescued x1  (seeds 5)
+        fail 1: shrine rescued x22  (seeds 6)
+kid    easy   PASS 0/6; under the floor 0; time median - s (min -); hits 17 lives 0 (thorn 15, foe:ocelot 2); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x1  (seeds 1,5)
+        fail 2: shrine rescued x3  (seeds 2,3)
+        fail 1: shrine rescued x2  (seeds 4)
+        fail 1: shrine rescued x13  (seeds 6)
+child  normal PASS 0/6; under the floor 0; time median - s (min -); hits 98 lives 17 (thorn 103, foe:ocelot 12); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x8  (seeds 1)
+        fail 1: shrine rescued x21  (seeds 2)
+        fail 1: shrine rescued x14  (seeds 3)
+        fail 1: shrine rescued x7  (seeds 4)
+        fail 1: shrine rescued x4  (seeds 5)
+        fail 1: time goal 0/1 rescued x14  (seeds 6)
+child  easy   PASS 0/6; under the floor 0; time median - s (min -); hits 74 lives 10 (thorn 76, foe:ocelot 8); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x4  (seeds 1,4)
+        fail 2: shrine rescued x10  (seeds 3,6)
+        fail 1: shrine rescued x12  (seeds 2)
+        fail 1: shrine rescued x2  (seeds 5)
+expert normal PASS 0/6; under the floor 0; time median - s (min -); hits 53 lives 8 (thorn 61); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 1)
+        fail 1: shrine rescued x13  (seeds 2)
+        fail 1: shrine rescued x14  (seeds 3)
+        fail 1: shrine rescued x4  (seeds 4)
+        fail 1: shrine rescued x2  (seeds 5)
+        fail 1: time goal 0/1 rescued x10  (seeds 6)
+EXIT 0

@@ -1,0 +1,8 @@
+castBots 3-8, seeds 1-6; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 3/6; under the floor 0; time median 158.6 s (min 153.4); hits 52 lives 31 (thorn 53, water 30); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 3: shrine rescued x1  (seeds 2,3,4)
+kid    easy   PASS 6/6; under the floor 0; time median 172.8 s (min 147.8); hits 47 lives 17 (water 16, thorn 48); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 6/6; under the floor 0; time median 347.5 s (min 287.9); hits 71 lives 16 (thorn 78, water 9); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 6/6; under the floor 0; time median 251.8 s (min 220.8); hits 37 lives 12 (water 12, thorn 37); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 6/6; under the floor 0; time median 188 s (min 174.4); hits 59 lives 16 (thorn 65, water 10); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+EXIT 0
