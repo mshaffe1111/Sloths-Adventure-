@@ -1,49 +1,97 @@
-# ENG-THORN (R-165.604): box 4 (ENG-THORN-d), at the line 4:43 PM Sat 11/28 by `date`; base t-eng-thorn-wip e8975d4e6 (t-eng-w3 e55091bca merged at 01aca27f)
-**EXACT NEXT STEP (at the line):** (1) read the 3 suite shards' counts on the frozen head (scratch `suite-i.txt`; started 4:37 PM, 0 not ok
-so far) and paste their counts line here. (2) Pre-freeze (D168): that suite covers every src test file importing pipeline/verdicts/tower/hurtBeds/
-protoArt/w1Pits/w3; the CI tool line (tools/engine library/seedlist/yield/paintFall + tools/inspect travelBots, tierBots) also imports
-pipeline: NOT run yet, run it on the frozen head before the freeze. (3) FREEZE (a) (chattr; one hash) -> '@parent'; land on the lead's relay (merge t-eng-w3's then-tip by
-hash, re-check, ff, ls-remote equal). (4) (b) on the same base: the hurt shelf = a shaft shelf carrying a bed (this box's base shape).
-Box 1-3 detail: `git show e8975d4e6:reference/qa-reports/ENG-THORN/REPORT.md`.
-## Box 4 done-items
-1. **NO BED FLOATS (engine, general, rule 22).** pipeline.ts hurt branch: a hurt floor no bank reaches (`banksAt` empty: a tower's, lips are
-   24 px shelves) in a world with no pit painter is laid as the world's OWN shelf (mk 'branch': the shelf its painted layer draws, World 3's
-   W3_ART.shelf w3#branch, 24 px vs Pokey 89.1) plus a bare shelf HURT_BASE_LIP = 40 px each side at its top (laid only where nothing solid
-   stands). Walled hollows and World 1 (pitPainter) are laid exactly as before. (b)'s hurt shelf is this shape: a shelf with a bed on it.
-   **The check** (w3Thorns.test.ts "NO BED FLOATS"): under every laid hurt bed of a world with no pit painter, painted solid pieces whose top
-   is within 2 px of the bed's bottom cover from 40 px left to 40 px right of it, no hole; >= 6 beds seen. **Plant:** drop the base
-   (`shelf = false`) -> RED "normal 1: the w3-thorn bed x 760..846 y 1275 floats: painted shelf under it from nothing to 720 (want
-   720..886); pieces at its top: [[760,86,90,"moss_stone",false]]". On e8975d4e itself: RED (no HURT_BASE_LIP). Green on the fix.
-2. **THE MOSS** (w3#mossStrip at 2x, shots/box4 sheet): the frame is clean painted moss; the hard edges were the CROP: the bake's canvas cut
-   the tiles straight at the bed's ends, and its stone band hung below. Fixed in hurtBeds.ts bakeStrip, wall-less beds only: the moss runs
-   STRIP_FEATHER 16 px past each end and fades out there (full over the soft floor), hangs LONE_MOSS_DEPTH 22 px down the shelf face (never
-   below it), bottom 8 px faded. No Hugging Face job needed. protoArt.ts: drawHurtBeds now runs after the shelves (drawn before them, the
-   moss hid behind the slab: a plain shelf that sets him back; World 1 names no art there, nothing drawn for it).
-3. Thorn art: W1's brambles, unchanged (World 3 thorn cut stays the lead's art job).
-5. **Runs (counts lines):** w3Thorns + verdicts + tower on the lay fix: 96/96 pass, 0 fail. Base e8975d4e, each alone: w3Lure 6/6,
-   w3Level 7/7 (pre-edit), w3Noise 12/12 (its start straddled the edit: re-run on the frozen head). Frozen head (3424799a + draw files),
-   each alone: w3Lure 6/6, w3Level 7/7, w3Noise 12/12, w3Thorns 7/7 (all 0 fail, exit 0). tsc 0. generalitycheck PASS (26 literals, 26
-   known). knowncheck PASS. roadmapcheck PASS, timecheck PASS (after unshallow, on 8c35797f). **FULL LOCK** (per world, base e8975d4e vs
-   frozen head = 8c35797f's src, 16 layouts x both settings, every non-secret stage lockall lists): 100 stages, 3200 builds, all 10 worlds
-   key sets equal, **0 moved** (every run exit 0). D170: no shipped stage moves, so no castBots run is owed.
-   Full unit suite on the frozen head: 3 shards started 4:37 PM (results: the line under "Unresolved" when they land).
-## Polish check (box 4; tools/engine/hurtshoot.mjs, now `[port] [dsf]`, shot at dsf 2 on a frozen scratch tree = head + the toy row)
-BUILT (printed by the game, D62): Normal 'w3-thorn' zone hard, Easy 'w3-moss' zone soft; bed x 760..846 y 1275, now h 24 (a shelf).
-Sheet: reference/qa-reports/ENG-THORN/shots/box4-3-1-shelf-sheet.jpg (Normal land | Easy land / Normal port | Easy port).
-- Normal sideways / upright: PASS on the float: the brambles stand on a World 3 stone shelf, feet fading into its top, a bare lip each
-  side; reads as thorns growing on a ledge. Named, not fixed: the bramble is small (~35 px vs Pokey 89.1: bakeLone sizes it to an 86 px
-  bed); the base is three slabs whose joins show, as the tower's own rows do.
-- Easy sideways / upright: PASS on box and float: a soft-edged moss pad lying on the same shelf, no hard sides, no smear under it.
-  Named: it reads only a shade apart from the shelves' own mossy tops; whether Easy's soft floor must read more distinctly is the lead's call.
-- Toy geometry (fixture only, not 3-1's roll): its bed lies under the continuous storey above (760..912 at y 1121), so no fall reaches it.
-## Pushback
-1. 3-1's own roll (this base, seed 1, both settings) lays NO hurt bed; the stills are the toy. The beat-4 thorns are on the level's branch.
-2. The lips are real ground (safe beside the bed): the look and the collision agree. A lip that cannot be laid is named by the check.
-## Unresolved
-Suite shards (running past the line: counts below when they land), FREEZE (a), landing, (b): NOT done (see EXACT NEXT STEP). One-walled hollows
-in a world with no pit painter: not covered by the check (no roll lays one).
-## Lessons applied: D40 (the base built first, (b) reuses it), D59 (runs past the line named, waited for before stop), D168 (named, not run),
-D170 (no shipped stage expected to move; the lock proves it), rule 22 (engine only, no level data), rule 29, D62, D41, D57 (queue read at push).
-## Learned: a draw that lays art "on" a piece must run after that piece's painter; a still at 2x of the bed alone (crop) shows it at once.
-## Method update (level.md / STAGE-RULES §4, proposed): "every hurt bed sits on solid painted ground its whole width plus a lip" as a rule
-with w3Thorns' check as its gate; hurtshoot.mjs at dsf 2 for the judging look. Turnover: engine-core.md at task end (ENG-THORN continues).
+# ENG-THORN (12-04): 3-1's thorn beds sit on painted ground and 3-1 Normal builds
+
+Clock start: Fri Dec 4 12:13 PM ET 2026. Base origin/t-eng-dropair 8b9b7279a. Branch t-eng-thorn, head 8ff568bf (pushed; this report
+is the commit after it). Every line below is CHECKED by ENG-THORN (the run named beside it) unless it says NOT RUN.
+The 11-28 ENG-THORN report (R-165.604, boxes 1-4): `git show 8b9b7279a:reference/qa-reports/ENG-THORN/REPORT.md`.
+
+## EXACT NEXT STEP
+Nothing of mine is open. For the release session: rebuild 3-1's layout list on this head (3-1's rolls moved on purpose; seeds 1-24 are
+all listable, below). For the lead to rule: w3HurtShelf.test.ts:10 (its toy is laid on no roll; "Found, not mine" 1).
+
+## The two causes (traced on a raw build before any edit: logs-1204/trace.mts.txt, toy.mts.txt, banks.mts.txt)
+- **Fault B, no clean Normal roll.** `hazard.untaught` measured by x. 3-1 is a way DOWN 1,280 px wide (spawn x 140), so every x is
+  under 140 + 1300 and every thorn bed read "within 1300 px of the spawn" however deep (lips at y 2668 and 6311, spawn y 580). And 3-1
+  laid no thorns showing piece, which the same rule refuses on its own. Both halves had to go.
+- **Fault A, beds float.** 3-1's beds lie between 90 px stone banks. The lay took any gap with a bank beside it as a walled hollow:
+  the banks stretched to 240-260 px pillars and the floor a bare 90 px block marked pit 'hurt'. The ground painter skips a hurt floor
+  (a pit painter paints it whole, protoArt.ts drawGround) and World 3 has no pit painter, so nothing drew the floor: brambles in an
+  unpainted slot. All 6 beds of raw roll 1 (3 Normal, 3 Easy) failed the NO BED FLOATS rule. (READY-31 said "a bank on ONE side": on
+  the rolls I built both banks reach; the outcome is the same.)
+
+## What changed (file:line at 8ff568bf)
+1. `src/game/gen2/promises11.ts:156-183` hazard.untaught: on a stage laid as a tower, "within clearStart of the spawn" and "after
+   the showing piece's end" are measured ALONG THE WAY (tower.ts routeAt, what the flags and clock read). A drop starts at its end
+   nearer along the way; the showing piece ends at its end further along. A run's measure is x, exactly as before (same lines).
+2. `src/game/gen2/pipeline.ts:4991` hurtMeta + `types.ts:997`: a tower's hurt record carries the showing piece's span and top (`show`).
+3. `src/game/gen2/worlds/w3.ts:402-411` (kit): 3-1's thorn-gaps brick RE-SHOWS the thorns, as 1-5's test brick does
+   (w1Arc15.ts `reshows`): `teaches: 'thorns'`, its first bank keyed `show` (the bank with the flag, where a stop lights both beds).
+4. `src/game/gen2/pipeline.ts:3131-3143`: in a world with no pit painter EVERY hurt floor is the painted shelf with a 40 px lip each
+   side (box 4's approved form), banks or no banks: `shelf = !M.pitPainter`. Its banks are no longer stretched. A world with a pit
+   painter (World 1) is laid as it was.
+5. `src/game/protoArt.ts:1849, 1865-1872` bankOpen (found on my first still, kept by the lead 1:03 PM): A HUNG BANK IS NO WALL. The
+   painter called a bank a wall when any lower bank's right end met its left end, however far below; on list 1 a bank 7,500 px down
+   the shaft shares the middle thorn bank's x, and with the bed a shelf the root-wall picture was drawn stretched down the whole
+   shaft (stills-1204/FOUND-wall-smear-before-fix.jpg). A bank whose soil hangs over open space (the painter's own R-165.441 rule)
+   is never a wall.
+Tests: `hurtFloor.test.ts:127` (tower case), `w3ThornGaps31.test.ts:52, :69` (showing bank; beds on painted shelves under 90 px
+banks), `tools/engine/paintFall.test.ts:187` (hung bank), `w3Thorns.test.ts:121` (the plant, below).
+
+## Proof table (each counts line copied from its log in logs-1204/; frozen worktrees, `chattr +i src tools`)
+| Bar | Head | Counts line | Log |
+|---|---|---|---|
+| RED first: hurtFloor tower case | 8b9b7279a | # tests 3 # pass 2 # fail 1 | red-hurtFloor-base.txt |
+| RED first: paintFall hung bank | 8b9b7279a | # tests 20 # pass 19 # fail 1 | red-paintFall-base.txt |
+| base: w3Thorns | 8b9b7279a | # tests 7 # pass 4 # fail 3 (:57, :121, :150) | base-w3Thorns.txt |
+| base: w3HurtShelf | 8b9b7279a | # tests 3 # pass 1 # fail 2 (:10, :59, both 'no seed of 24 ... hazard.untaught'; 29 min) | base-w3HurtShelf.txt |
+| 1 w3Thorns | 8ff568bf | # tests 7 # pass 7 # fail 0, EXIT 0 | final-w3Thorns.txt |
+| 1 w3HurtShelf | 8ff568bf | # tests 3 # pass 2 # fail 1, EXIT 1 (:59 green now; :10 'the toy's hurt shelf was laid with no bed or no zone': NOT the lay root, see Found 1) | final-w3HurtShelf.txt, shelftoy-final.txt |
+| 2 3-1 yield, seeds 1-24, listable (the list's judge and the finish probe too) | 8ff568bf | NORMAL: clean 24 of 24 (100%); EASY: clean 24 of 24 (100%); EASY ONLY 0 rolls. First clean seed 1. No refusal. | yield-list-3-1-final.txt |
+| 2 the same, plain | 411f3f59 | NORMAL: clean 24 of 24; EASY: clean 24 of 24 | yield-3-1-411f3f59.txt |
+| 3 lock, 4 layouts x both settings, every stage but 3-1, per build | 8b9b7279a vs 8ff568bf | lockdiff: 392 builds of 49 stages: identical 392 ... CHANGED 0, missing 0 + lockdiff: 400 builds of 50 stages: identical 400 ... CHANGED 0, missing 0 = 792 builds, CHANGED 0 | lockdiff-final-A.txt, -B.txt (and 411f3f59: lockdiff-A.txt, -B.txt, the same) |
+| 4 tsc | 8ff568bf | EXIT 0 | tsc-final.txt |
+| 4 generalitycheck | 8ff568bf | 26 literals, 26 known PASS | generality-final.txt |
+| 4 hurtFloor (whole file) | 8ff568bf | # tests 17 # pass 17 # fail 0 | final-hurtFloor.txt |
+| 4 w3ThornGaps31 | 8ff568bf | # tests 4 # pass 4 # fail 0 | final-w3ThornGaps31.txt |
+| 4 paintFall | 8ff568bf | # tests 20 # pass 20 # fail 0 | final-paintFall.txt |
+| 4 verdicts / w3ShaftDrops31 / w3Row31 | 8ff568bf | 35/35, 2/2, 6/6 | final-verdicts.txt, final-w3ShaftDrops31.txt, final-w3Row31.txt |
+| 4 drawcheck, 3-1 alone | 8ff568bf | ✓ 3-1 port, ✓ 3-1-sky port, ✓ 3-1 land, ✓ 3-1-sky land; PASS (176 s) EXIT 0 | drawcheck-3-1-8ff568bf.txt |
+| the wall rule changes no other stage's picture | 8b9b7279a | all 16 layouts x both settings, every stage but 3-1, each stage's real stacked-leg ceilings: 3 x 'wallscan: 1056 builds of 33 stages': 1603 + 3446 + 2505 = 7,554 wall banks, 0 with hanging soil | wallscan16-base-0/1/2.txt |
+| :121's plant is not loosened | 411f3f59 scratch | with mustTakeVerdicts' hollow rule switched off: 'not ok 1 ... normal 1: the planted shelf over x 581..677 at y 2606 ... [] vs [drop.hurt-must-take]' | plant-checkoff-w3Thorns.txt |
+
+411f3f59 to 8ff568bf is four comment lines in pipeline.ts and promises11.ts (my comments said what the floor IS, which hurtFloor.test's
+"general by data" forbids: my miss, caught by the whole-file run). The lock, tests and yield were run again on 8ff568bf.
+
+How drawcheck was run (the lead's approval, 1:03 PM): a scratch copy of 8ff568bf (/home/user/wt-scratch) with `tools/perf/limits.json`,
+`run.mjs` and `srclog.js` taken from origin/t-ready-31 (this base lists no 3-1 scenario) and limits.json's scenarios cut to '3-1' and
+'3-1-sky'. Named plainly: it passes with little room on two lines. 3-1 sideways `shrunkOver2_5x 31.00 (limit 32)` (top: zoneArt.ts:205
+drawCloud 6.50 a frame, protoArt.ts:977 drawBranchArt 2.25) and 3-1-sky sideways `drawImageScreens 7.47 (limit 7.5)`. Its spots sit at
+fixed x on a layout that moved; the list rebuild will move them again.
+
+## Pictures (stills-1204/; dev build of the committed game code, list 1 = seed 4, fresh load; opened by me)
+- `thornbed-list1-normal-up.jpg` (390x844), `thornbed-list1-normal-side.jpg` (844x390): brambles on a painted mossy shelf with a
+  lip each side, under the gap between two 90 px stone banks. Sideways shows both beds of the brick.
+- `mossbed-list1-easy-up.jpg`: Easy's moss on the same shelf. `thornbed3-list1-normal-up.jpg`: the shaft-drops bed.
+- Before: origin/t-ready-31 `reference/qa-reports/READY-31-a/stills/thornbed-list1-normal-up.jpg`.
+- `FOUND-wall-smear-before-fix.jpg`: change 5's cause, before its fix.
+Polish check: the bed reads as thorns on a ledge he can see before he jumps; no smear; nothing cut off upright or sideways. Rough,
+named: the shelf under a bed is three pieces (lip, bed, lip) and their joins show as faint seams, as on box 4's approved toy. In
+thornbed3 a Dot line is up because the shooter sets him down on a tip; not a fault. The stills were shot on the build of 411f3f59's
+game code; 8ff568bf differs by comments only.
+
+## Found, not mine
+1. `w3HurtShelf.test.ts:10`: its toy ('w3-shelf-toy', a copy of w3-drops) is laid on NO roll: 'toy laid false; source brick laid false'
+   on raw seeds 1-3, both settings, 6 of 6 (shelftoy-final.txt). 3-1's row lays its design string's bricks and w3-drops is not one.
+   The existing way to lay a toy on such a row: w3Sig31.test.ts:33-45 `toyKit` (3-1's real kit with a TOY CODE as its one graph, the
+   deal counted from the code, whose node asks the toy's brick). Not changed: the lead rules.
+2. w3Thorns tests 4, 6, 7 build "the thorn toy", which no roll lays either; they now read 3-1's own beds (the lead agreed, 12:25 PM).
+3. The ground painter's `stepDownTo` has the same no-limit reach as the wall rule had: 3-1's banks carry a "step" to a bank thousands
+   of px below (`leftStep 10183` on a bank at y 2671). It draws nothing wrong on the stills I shot; not touched.
+4. w3Tower / w3Sig31 reds: see "Learned" once their runs end (they were still running when this was written: NOT a result yet).
+
+## Learned
+- A rule that reads x is wrong on a tower. `routeAt` is the one measure of "how far along"; anything new that asks "before" or
+  "near" should read it. The lock cannot see drawing: a draw change needs its own scan (wallscan3.mts.txt is one).
+- Run the WHOLE test file before the commit, not a name pattern: the pattern run hid "general by data".
+
+## Hours and cost
+Clock 12:13 PM to about 1:35 PM ET: about 1 h 25 min of a 3 h budget. Cost: see the lead's session list (get_session).

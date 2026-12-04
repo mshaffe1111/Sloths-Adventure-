@@ -139,11 +139,18 @@ test("on 3-1's real down tower (the thorn toy): its own descents never land in t
     const real = towerDescents(st.platforms, T.floorY, T.width);
     assert.ok(real.length > 0, `${d} ${seed}: the tower has no descents`);
     assert.deepEqual(mustTakeVerdicts({ setting: d, drops: st.gen2.drops ?? [], descents: real }), [], `${d} ${seed}`);
-    // (planted: a shelf 400 px over the bed whose right end is 10 px past its left edge: its fall line, 24 px on, drops into the bed)
+    // (planted: a shelf over the bed whose right end is 10 px past its left edge: its fall line, 24 px on, drops into the bed. It stands
+    // in the FREE AIR straight over the bed, read from the stage (ENG-THORN 12-04, the lead's ruling): halfway between the bed's lips and
+    // the lowest piece over that fall line. It stood a fixed 400 px over the bed, which on 3-1's own beds (the first bed a roll lays since
+    // 11-30; the toy is laid on no roll) is above the storey over the bed: that storey caught the fall and nothing was there to refuse)
     const like = st.platforms.find((p) => p.type === 'solid' && p.y < h.y)!;
-    const shelf = { ...like, id: 990001, x: h.x + 10 - 200, width: 200, y: h.y - 400 };
+    const lipY = (st.gen2.drops ?? []).find((q) => q.x0 === h.x && q.x1 === h.x + h.width)!.lipY, fx = h.x + 10 + 24;
+    const roof = Math.max(0, ...st.platforms.filter((q) => q !== h && q.x <= fx && q.x + q.width >= fx && q.y < lipY).map((q) => q.y + q.height));
+    const SHELF_H = 24;
+    assert.ok(lipY - roof >= SHELF_H + 40, `${d} ${seed}: ${lipY - roof} px of free air over the bed at x ${fx} (lips y ${lipY}, the piece over it ends y ${roof})`);
+    const shelf = { ...like, id: 990001, x: h.x + 10 - 200, width: 200, height: SHELF_H, y: Math.round((roof + lipY - SHELF_H) / 2) };
     const v = mustTakeVerdicts({ setting: d, drops: st.gen2.drops ?? [], descents: towerDescents([...st.platforms, shelf], T.floorY, T.width) });
-    assert.deepEqual(v.map((q) => q.name), ['drop.hurt-must-take'], `${d} ${seed}: the planted shelf over x ${h.x}..${h.x + h.width} at y ${h.y - 400}`);
+    assert.deepEqual(v.map((q) => q.name), ['drop.hurt-must-take'], `${d} ${seed}: the planted shelf over x ${h.x}..${h.x + h.width} at y ${shelf.y}`);
   }
 });
 

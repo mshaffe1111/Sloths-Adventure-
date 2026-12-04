@@ -1,0 +1,18 @@
+// how the ground painter reads the thorn banks: is the bed a bank, each bank's open sides, whether its soil hangs.  soil.mts <repo root> <seed> <setting>
+const R = process.argv[2].replace(/\/?$/, '/');
+await import(R + 'src/game/headlessDom.ts');
+const { generateAllLevels } = await import(R + 'src/game/worldsData.ts');
+const { buildGen2Stage } = await import(R + 'src/game/gen2/pipeline.ts');
+const { LISTED } = await import(R + 'src/game/gen2/listed.ts');
+const PA = await import(R + 'src/game/protoArt.ts');
+const cfg = { ...generateAllLevels().find((c: any) => c.id === '3-1' && !c.secret)!, unlocked: true };
+const st: any = buildGen2Stage({ config: cfg, kit: LISTED['3-1'].kit(), seed: Number(process.argv[3] ?? 1), difficulty: process.argv[4] ?? 'normal' });
+PA.setKitWorld(3);
+const banks = PA.groundBanks(st.platforms);
+const beds = st.platforms.filter((p: any) => p.pit === 'hurt');
+console.log(`banks ${banks.length}; beds ${beds.map((b: any) => `${b.x}..${b.x + b.width}@${b.y} ${b.style} h${b.height} inBanks ${banks.includes(b)}`).join(' | ')}`);
+for (const p of banks) {
+  if (!beds.some((b: any) => Math.abs(p.x + p.width - b.x) < 3 || Math.abs(p.x - b.x - b.width) < 3) || p.pit) continue;
+  const o = PA.bankOpen(p, banks);
+  console.log(` bank x ${p.x}..${p.x + p.width} y ${p.y} h ${p.height}: ${JSON.stringify(o)}`);
+}

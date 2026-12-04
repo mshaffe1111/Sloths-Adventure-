@@ -45,3 +45,45 @@ test("on the real row both gaps build as hurt hollows: thorns (a heart) on Norma
   }
   console.log(`THORNGAPS31 counts: ${counts.length} builds\n  ${counts.join('\n  ')}`);
 });
+
+// ENG-THORN (12-04). PLANTED RED on 8b9b7279a: (B) the brick showed no thorn before asking one (no `show` piece, no lesson) and the taught
+// rule read x on a way down, so every Normal roll carried 'hazard.untaught ... within 1300 px of the spawn (x 140)' and 3-1 Normal had no
+// clean roll; (A) each bed lay between banks stretched to pillars on a bare block nothing paints.
+test("the brick RE-SHOWS the thorns: its first bank is the showing piece, the built row carries where it ends, and no roll is refused 'hazard.untaught'", () => {
+  assert.equal(w3ThornGaps31.teaches, 'thorns');
+  assert.equal(w3ThornGaps31.pieces[0].key, 'show');
+  assert.equal(w3ThornGaps31.entry.piece, 'show');
+  for (const seed of [1, 2]) for (const d of ['normal', 'easy'] as const) {
+    const st = buildStage(STAGE_31, seed, d);
+    assert.deepEqual((st.gen2!.errors ?? []).filter((e: string) => /hazard\.untaught/.test(e)), [], `${d} ${seed}`);
+    if (d !== 'normal') continue;
+    // (the showing piece is the bank the first gap is jumped from: the first bed begins where it ends)
+    const H = st.gen2!.hurt as { lesson: string; shown?: number; show?: { x0: number; x1: number; y: number } };
+    assert.equal(H.lesson, 'thorns');
+    const beds = (st.platforms as Hole[]).filter((p) => p.pit === 'hurt' && Math.abs(p.x - (H.shown ?? NaN)) <= 1);
+    assert.equal(beds.length, 1, `${d} ${seed}: the showing piece ends at x ${H.shown}; the beds start at ${(st.platforms as Hole[]).filter((p) => p.pit === 'hurt').map((p) => p.x)}`);
+    assert.deepEqual(H.show && [H.show.x1, H.show.y < beds[0].y], [H.shown, true], `${d} ${seed}: a way down carries the showing piece's span and top ${JSON.stringify(H.show)}`);
+  }
+});
+
+test('each bed of the brick lies on a painted shelf with a lip either side, under banks left as banks (never stretched down to the bed as pillars)', async () => {
+  const { paintedPlatforms } = await import('../../protoArt.ts');
+  const { HURT_BASE_LIP } = await import('../pipeline.ts');
+  const { w3Manifest } = await import('./w3.ts');
+  const bankH = w3Manifest().ground.bankH;
+  type P = { id: number; pit?: string; type: string; style?: string; x: number; y: number; width: number; height: number };
+  for (const seed of [1, 2]) for (const d of ['normal', 'easy'] as const) {
+    const st = buildStage(STAGE_31, seed, d), all = st.platforms as P[], painted = paintedPlatforms(st.platforms);
+    const beds = all.filter((p) => p.pit === 'hurt');
+    assert.ok(beds.length >= 2, `${d} ${seed}: ${beds.length} beds`);
+    for (const h of beds) {
+      assert.ok(painted.has(h.id), `${d} ${seed}: the bed at x ${h.x} y ${h.y} is a ${h.height} px ${h.style} piece nothing paints`);
+      for (const [a, b] of [[h.x - HURT_BASE_LIP, h.x], [h.x + h.width, h.x + h.width + HURT_BASE_LIP]] as const)
+        assert.ok(all.some((q) => q !== h && q.type === 'solid' && painted.has(q.id) && q.x <= a + 2 && q.x + q.width >= b - 2 && Math.abs(q.y - h.y) <= 2), `${d} ${seed}: no painted lip at x ${a}..${b} beside the bed at y ${h.y}`);
+      // (its own lips: a way down stacks storeys, so a bank storeys above can share the bed's edge; the bed lies 150-170 px under its lips)
+      const banks = all.filter((q) => q.style === 'moss_stone' && q.y < h.y && h.y - q.y <= 200 && (Math.abs(q.x + q.width - h.x) < 3 || Math.abs(q.x - h.x - h.width) < 3));
+      assert.equal(banks.length, 2, `${d} ${seed}: the bed at x ${h.x} has ${banks.length} banks at its lips`);
+      for (const q of banks) assert.equal(q.height, bankH, `${d} ${seed}: the bank at x ${q.x} y ${q.y} is ${q.height} px tall (a bank is ${bankH})`);
+    }
+  }
+});

@@ -121,6 +121,29 @@ test("hazard.untaught (planted): no hurt drop starts before the END of the lesso
   assert.deepEqual(judge([{ x0: 400, x1: 600, lipY: 500, ends: { kind: 'putback', to: 'take-off' }, look: 'pit-floor-art' }], row), [], 'a soft pit is no hazard');
 });
 
+// ENG-THORN (12-04): on a TOWER x runs both ways, so "how far from the spawn" and "after the showing piece" are measured ALONG THE WAY
+// (tower.ts routeAt, the measure its flags and clock read), never by x. PLANTED RED on 8b9b7279a: 3-1's way down is 1,280 px wide, so every
+// thorn bed, however many storeys down, read "within 1300 px of the spawn (x 140)" and Normal had no clean roll.
+test("hazard.untaught on a TOWER measures along the way, never by x: a hurt drop storeys down is far from the spawn whatever its x; one within clearStart px of way, or before the showing piece's end on the way, is refused", async () => {
+  const { routeOf } = await import('./tower.ts');
+  // (a way down: storey 1 walked right at y 500 (x 140 to 1100), storey 2 walked LEFT at y 900 (1100 to 200), storey 3 right at y 1300.
+  //  Along the way: storey 1 is px 0-960, storey 2 px 1360-2260, storey 3 px 2660-3560)
+  const leg = (uid: string, y: number, from: number, to: number) => ({ uid, entry: { x: from, y }, exit: { x: to, y }, x0: 100, x1: 1180 });
+  const route = routeOf('down', [leg('s1', 500, 140, 1100), leg('s2', 900, 1100, 200), leg('s3', 1300, 200, 1100)], { x: 140, y: 500 }, { x: 1100, y: 1300 });
+  const heart = (x0: number, x1: number, lipY: number) => ({ x0, x1, lipY, ends: { kind: 'heart', to: 'take-off' }, look: 'hurt-art' });
+  const judge = (drops: unknown[], hurt: unknown) => {
+    const built = { platforms: [], config: { levelHeight: 2000 }, spawnX: 140, gen2: { nodes: [], hurt, tower: { flow: 'down', width: 1280, floorY: 1400, runouts: 0, turns: [], route } } };
+    return PROMISES_11.find((p) => p.id === 'hazard.untaught')!.judge({ stageId: '1-1', setting: 'normal', policy: 'per-gap', drops, asks: [], routeGaps: [], built } as never).map((v) => v.line);
+  };
+  // (the showing piece on storey 2, x 700..1000: walked leftward, so its END on the way is its LEFT end, px 1760)
+  const row = { lesson: 'spikes', clearStart: 900, shown: 1000, show: { x0: 700, x1: 1000, y: 900 } };
+  assert.deepEqual(judge([heart(600, 700, 900)], row), [], 'right after the showing piece on the way (px 1760), at an x under spawn + clearStart');
+  assert.deepEqual(judge([heart(300, 400, 1300)], row), [], 'a storey further down (px 2760), at an x left of the showing piece');
+  assert.deepEqual(judge([heart(400, 500, 500)], row), ['a hurt drop at x 400..500 within 900 px of the spawn along the way (260 px along)']);
+  assert.deepEqual(judge([heart(1020, 1060, 900)], row), ["a hurt drop at x 1020..1060 before the 'spikes' lesson has shown it (1400 px along the way; its showing piece ends 1760 px along)"]);
+  assert.deepEqual(judge([heart(300, 400, 1300)], { lesson: 'spikes', clearStart: 900 }), ["a hurt drop at x 300..400 before the 'spikes' lesson has shown it (no showing piece is laid)"]);
+});
+
 test("hazard.untaught reads the world's own lesson name off the built stage: the stub roll carries its row, and its showing piece's end once a section teaches the lesson", () => {
   const st = build('normal');
   assert.deepEqual(st.gen2.hurt, { lesson: ROW.lesson, clearStart: ROW.clearStart }, 'no section of the stub teaches the lesson: no showing piece');
