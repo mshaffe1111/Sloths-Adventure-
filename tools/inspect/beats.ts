@@ -140,6 +140,8 @@ export function findBeats(stage: Stage, route: Route, samples: Sample[]): BeatRe
       case 'climb': if (s.note === 'grab') raw.push({ ...at, letter: 'V', what: 'grab a trunk or vine and climb' }); break;
       case 'swing': raw.push({ ...at, letter: 'V', what: s.note === 'added' && !s.from ? 'swing on to the next liana' : 'swing on a liana' }); break;
       case 'rope': raw.push({ ...at, letter: 'V', what: 'shimmy along a rope' }); break;
+      // (hanging under a roof root over an animal that leaps: busy for the whole creep, as a rope is)
+      case 'creep': raw.push({ ...at, letter: 'V', what: 'hang and creep along a roof root' }); break;
       case 'lift': raw.push({ ...at, letter: 'V', what: 'ride the basket lift' }); break;
       case 'wheel': raw.push({ ...at, letter: 'V', what: 'ride a water wheel up' }); break;
       // (a let-go over a river onto its log, and a jump off a riding log up to a liana: moves, busy for their whole time as a swing is
