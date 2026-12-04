@@ -80,6 +80,14 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   + feet 0.34, ground squares 1.00, vignette 1.00, dark veil 1.00, glow sky 0.91-0.97, light pool 0.43); the sky is a baked full-view
   layer 78% clear, drawn whole each frame. FIX GO'd 4:55 PM: draw only its inked boxes (glowSkyArt.ts only, no look change; expect worst
   ~7.0). Judged seed is list index 1 = seed 7 (__play never reads ?layout). Found, not now: empty ground squares stamped (~0.3, paintTile).
+- 5:10 PM TAPE-31 DONE, ARCHIVED (28 min, $4.57): t-tape31 8c153b4ee, tools/testlink/tapeplay.mjs plays the finish probe's tape on the
+  built page through the touch layer's own calls. 3-1 at the door 12/12 (N/E x up/side x layouts 0, 68, 1 = seeds 7, 2, 9), 0 px drift,
+  0 hearts lost, 85-92 game s. The lead OPENED the stills (CHECKED): at the door upright; sideways Normal layout 0 the door frame has
+  Pokey off screen after a 390 px drop (camera catches up in 1 s). Engine-line items: (1) sideways camera lags a big drop at the exit;
+  (2) LENGTH: the probe's perfect way finishes 3-1 in 85-92 s; STAGE-RULES' 2-minute floor is judged by the stageTime MODEL (fast
+  alpha 0.8), so 3-1's real quick-player time needs checking against Matt's rule. Sixth red for REL-W3: finishProbe.test 'today's
+  seed 7' stale after the re-pick. REL-W3 to merge t-tape31 into t-w3.
+- REL-W3 5:04 PM: the stump fix's baked perch draw (protoArt.ts:1034, +0.087) tips 3-1-sky sideways from 7.46 to 7.54 (old list).
 - 5:01 PM ENG-SKY31 WITHDREW the inked-box fix before editing (the lights' boxes join to 84% of the layer). NEW: lay the screen vignette
   under the dark veil in the veil's half-size canvas: one full-screen draw instead of two, -1.00 screen on every dark stage (3-1-sky
   sideways ~6.75). Not identical: spore motes near the screen edge dimmed up to ~15% under a 90% veil. GO'd 5:02 PM to build and SHOW
