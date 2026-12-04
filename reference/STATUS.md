@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 8:20 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 8:33 PM ET.
 
 Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REPORTED = a helper said so.
 
@@ -43,6 +43,16 @@ Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REP
   opened (beat 1 teach, beat 5 first prowler: both read). NOT yet: sideways stills, the lead's own play, build, drawcheck.
   RULED: glow pools under prowlers agreed; root ends must sit in rock before the final stills; use the empty lower screen if the
   level's data can; fly the patch crossing at 85 px/s; then the playable page for the lead.
+  LEVEL FINISHED at 37 minutes on its clock (REPORTED 8:20 PM, t-direct-32 e0fccb34c; its report is on the branch).
+  CHECKED BY THE LEAD by 8:33 PM ET: opened all 42 stills; PLAYED e0fccb34c in the real dev page with real key presses
+  (the lead's script, scratchpad/play/play.mjs): Normal upright to STAGE CLEARED, 3:40 on the card, 61/63 petals, 3 hits, 0
+  lives; Easy sideways to the exit, 201 s, 0 hits. REPORTED: its test 14/14, bots 9/9, vite build, drawcheck 3-2, paintcheck.
+  SENT BACK: (1) the root-length ruling was not applied (the den root took 40 s, the combine 34 s in the lead's play); (2) root
+  ends still stop in mid-air: end them in rock the level lays; (3) whose rule keeps Dot's "Can't see you" up ~14 s.
+  Still running there: the whole suite on its head against the base's red list. THEN: the lead replays both settings both ways,
+  and it goes on Matt's link (`python3 tools/testlink/build.py`, the Artifact tool, HANDOFF.md section 6).
+  Known and named: upright, the bottom 40% of the screen is black in the dark beats (the camera's rule); on Easy a lit patch
+  can still cost a heart if he keeps creeping (the design said never; holding still saves him).
   The lead started it WITHOUT waiting for Matt's layout answer: one layout is the first step under A or B. Design pages for
   3-1..3-9 and the hidden stage exist (t-design-31-32, t-design-33-35, t-design-36-39).
 - 3-1's OWN ROUTE IS RE-DECIDED FRI 9 AM (with the yes/no owed to Matt): finish it on the engine (still needs the thorn-bed lay
