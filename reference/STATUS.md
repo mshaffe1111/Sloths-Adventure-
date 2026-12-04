@@ -93,7 +93,7 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   the lay moved (fragile); w3Tower :109/:123 inherited (w3-root-down laid by no roll). w3HurtShelf toyKit move re-sent.
   1:50 PM REL-W3 STOPPED (CHECKED by it): re-laying 3-1's 100 listed seeds on t-w3 fa4c9269e keeps ONLY 45; all 55 refused by the
   FINISH PROBE 'no way to the exit'; on ENG-THORN's own 8ff568bf seeds 1 and 14 refused too (its yield.ts 'listable' 24/24 is not
-  the list builder's check). RULED 1:52 PM: no fresh sweep (it could hide a real dead end); REL-W3 counts 100 on 8ff568bf and
+  the list builder's check). RULED 1:50 PM (lead wrote 1:52 in the messages: a guess, not the clock): no fresh sweep (it could hide a real dead end); REL-W3 counts 100 on 8ff568bf and
   traces what else on t-w3 moves 3-1's rolls; ENG-THORN finds the refused spot, says if it is real in play, fixes in the engine.
   Matt's link NOT updated until this is understood.
   1:16 PM REL-W3 (REPORTED): first playable frame, t-w3 vs Matt's link, 2 runs each: same within ~0.5 s on 1-1 N, 3-2 N/E,
