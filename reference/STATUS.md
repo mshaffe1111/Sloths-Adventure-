@@ -63,6 +63,10 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   DIRECT-32 CHECKED: 2 h 12 min, $35.67 (Fable high). ENG-ROUTE-a: 1 h 15 min, $23.95.
 - KIT-W3 session_01FhBbYJgq4yT6Ys4hVMHKpU (Opus high, architect), started 2:16 PM from t-direct-32, branch t-kit-w3, brief
   `briefs-1204/kit-w3.txt`: price World 3's kit (pieces once, sizes, art $, order, totals). No code, no HF job. Budget 1 h, stop 1 h 30.
+- 2:21 PM ENG-THORN CHANGED THE SHAPE (lead ACCEPTED 2:23 PM, both diffs read, CHECKED): not lips laid after the lay, but two rules in
+  tower.ts: handOn reads a hurt bed as no wood (b08378bcf) and layCatches never runs on, walls or anchors on a bed's lip (bedLip,
+  34861eb7c). Red-first done (w3ThornGaps31 seed 14 Easy, towerBeds (3)). Its fix-1 partial: first 23 seeds 21 kept. (e) at 3:10 PM,
+  hard stop 3:35 PM. REL-W3 redirected to count t-w3 + 34861eb7c.
 - 2:16 PM REL-W3 BASELINE (CHECKED by REL-W3, logs REL-W3/logs/list31-baseline-b14816cd2.txt): the old 100 re-laid in order on
   t-ready-31 b14816cd2: 77 kept, 23 refused (17 'no way to the exit', mostly Easy; 6 'first climb-down is not an introduce'). Ladder:
   t-ready-31 77 -> 8ff568bf 58 (23 more, all finish probe: the thorn lip) -> t-w3 45 (route moves 19 more). 2:18 PM lead: GO REL-W3
