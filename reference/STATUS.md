@@ -11,16 +11,10 @@ Today's full log until 5:25 PM: `reference/archive/status/2026-12-04-log.md`. Ye
 - WAITING ON MATT: the World 3 kit (KIT-W3's price), sent as text 4:36 PM: A first four pieces / B whole kit / C cheaper first /
   D hold. After that, KIT-W3's section 5 questions one at a time. Every new Dot/Pokey line still needs his word.
 
-## Lanes now (two of four)
-- ENG-SKY31 DONE 6:21 PM (1 h 45, Fable high): t-eng-sky e086cf654, code 1f4ad055c, REPORT.md. On a sideways view in glow-mote
-  worlds the screen vignette rides under the dark veil (one full-screen draw, not two); upright draws exactly as before. REPORTED:
-  full drawcheck PASS (base FAIL 1); 3-1-sky sideways 7.74 -> 6.74, 3-3 and 8-4 sideways 1.0 lower; 11 listed layouts drawImage
-  under 7.5; lock 816 unchanged; 131/131 tests; tsc clean. CHECKED by the lead: code read (sound); LOOK ACCEPTED on 3-1 (5:53 PM) and
-  World 8 (6:27 PM: the lead shot 8-4 sideways base vs fix, `reference/qa-reports/LEAD-1204/eng-sky31-w8-84-side-base-fix-diff.jpg`:
-  66-92% of pixels move 1-2 levels of 255, more only in the swaying strings). GO to REL-W3 6:27 PM to merge into t-w3.
-  Left for the engine lane: list index 9 (seed 43) UPRIGHT fails GRADIENTS 3.00 > 2, INHERITED (w3CapsArt.ts:114 drawTrunkTop;
-  fix in its report); upright got no room (6.85-7.30 of 7.5 over 11 layouts).
-- REL-W3 session_01FhBbYMXTrDT7rqkoKmkRDR (Opus xhigh), t-w3 d8d94d2df: one line = 3-1 (thorn fix + filled list 781f2dd8,
+## Lanes now (one of four)
+- REL-W3 session_01FhBbYMXTrDT7rqkoKmkRDR (Opus xhigh), t-w3 7b07986ea (+ logs): sky fix merged 6:28 PM (tsc, veilVignette 6/6,
+  weatherDrift 4/4, drawcheck 3-1 + 3-1-sky all four played, PASS). STEP 5 STARTED 6:30 PM: the whole suite, six shards, frozen at
+  7b07986ea (60-90 min). The line: one line = 3-1 (thorn fix + filled list 781f2dd8,
   stand-in seed 7) + direct 3-2 + the stump fix + t-eng-route + t-tape31 (merged 1f735659f). Naming the reds, no test edited:
   standIn31 fixed by the re-pick; libstage test 2 red only on the old list; libstage test 3 red on both = INHERITED (red on 56831c3f2 too,
   same extras; its 'clean' skips the finish probe: tool gap; no base run, 5:27 PM); w3Sig31 3/4 + w3Sig31t 4/5 = thorn (34861eb7c); w3Tower 11/13 = INHERITED (same two reds, same text, on
@@ -29,12 +23,22 @@ Today's full log until 5:25 PM: `reference/archive/status/2026-12-04-log.md`. Ye
   trees: green 7/7 on b14816cd2, red from 8ff568bf on; the base alone fails setup): the planted thorn-storey refusal no longer
   meets seed 7.
 
-## Next: ONE link round, about 6:15 PM
-Merge the sky fix into t-w3 (if the pictures pass) -> build.py -> smoke -> tapeplay 3-1 to the door on the built page -> the lead
-opens 3-2 on the built page -> first-frame times -> publish (publish_files slug 6f9a6a43-ac66-4d58-a876-d14b7a84d968, real
-copies, null for live paths not in dist) -> build.py --published -> tell Matt: the stump fix + the newest 3-1, with the honest
-notes (sky fix, 3-1 length, sideways camera lag). Matt's link today: a15fc4993, version 1796353560-b380 (since 12-03 10:06 PM).
 
+- ENG-SKY31 DONE 6:21 PM, ARCHIVED 6:36 PM (1 h 45, $21.54, Fable high): t-eng-sky e086cf654, code 1f4ad055c, REPORT.md. On a sideways view in glow-mote
+  worlds the screen vignette rides under the dark veil (one full-screen draw, not two); upright draws exactly as before. REPORTED:
+  full drawcheck PASS (base FAIL 1); 3-1-sky sideways 7.74 -> 6.74, 3-3 and 8-4 sideways 1.0 lower; 11 listed layouts drawImage
+  under 7.5; lock 816 unchanged; 131/131 tests; tsc clean. CHECKED by the lead: code read (sound); LOOK ACCEPTED on 3-1 (5:53 PM) and
+  World 8 (6:27 PM: the lead shot 8-4 sideways base vs fix, `reference/qa-reports/LEAD-1204/eng-sky31-w8-84-side-base-fix-diff.jpg`:
+  66-92% of pixels move 1-2 levels of 255; the strings' difference is NOISE: two base runs differ by the same
+  293 / 1,765 px; one 8 px firefly glow at the right edge is a little less green). GO to REL-W3 6:27 PM to merge into t-w3.
+  Left for the engine lane: list index 9 (seed 43) UPRIGHT fails GRADIENTS 3.00 > 2, INHERITED (w3CapsArt.ts:114 drawTrunkTop;
+  fix in its report); upright got no room (6.85-7.30 of 7.5 over 11 layouts).
+## MATT'S LINK UPDATED 6:36 PM (CHECKED by the lead): version 1796427361-457f, built from t-w3 7b07986ea
+Holds: the stump fix, the newest 3-1 (thorn fix, filled list, stand-in seed 7), direct 3-2, the sky fix. Build 417 files, smoke OK;
+3-1 taped to the door on that dist (Normal sideways 89.6 s, Easy upright 88.6 s, 0 hearts, 0 drift, 0 page errors; stills looked
+at: Pokey at the door upright; sideways he is off screen at the door, the camera lag); 3-2 opened on it both ways and 3-1 sideways
+(0 problems, stills looked at). Published 20 files, 19 removed; every live file's sha matches the dist (index.html carries the
+artifact's base-style wrapper and loads assets/index-Bx6hqcZA.js); build.py --published done in scratchpad/w3wt.
 ## 3-1 and 3-2, where they stand
 - 3-1 (CHECKED by the lead from TAPE-31's stills): at the door 12/12 on the built page (N/E x up/side x seeds 7, 2, 9), 0 hearts
   lost. Its list: 100 seeds, --check 100/100 both settings, finish probe refused 0 (REPORTED by REL-W3). LENGTH FLAG: the probe's
@@ -58,7 +62,7 @@ KIT-W3's guess for World 3's kit: ~66 engine h (52-85), engine $1,050-1,310, mus
 (balance ~$35.6, a15fc4993 HF-SPEND.md:184; this branch's copy is stale).
 
 ## Promised to Matt
-- The stump fix on his link: moved from this morning to the link round (with the fixed 3-1). Told.
+- The stump fix on his link: KEPT 6:36 PM (with the fixed 3-1 and the sky fix), a day late against this morning.
 - 3-1 ready for "push": not today (told). MON 12-07 6 PM ET: the decision point (levels live, hours and dollars per level).
 
 ## After the link round
