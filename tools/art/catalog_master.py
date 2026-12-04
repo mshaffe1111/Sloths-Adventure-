@@ -722,8 +722,19 @@ def merge(args):
         if f not in have: bad.append(('-', f, 'image under src/assets with no row'))
     counts['(images under src/assets covered)'] = f'{sum(1 for f in rel if f in have)}/{len(rel)}'
     add_scale(rows)
-    cols = COLS + ['part', 'pokey_scale', 'scale_ok', 'scale_basis']
-    with open(os.path.join(ART, 'CATALOG-MASTER.csv'), 'w', newline='') as f:
+    # the lead's picks live only in the master, never in the parts: each row's `meets` (how a perch frame meets its climb) and a scale
+    # whose basis is "lead's pick" (pokey_scale, scale_ok, scale_basis as picked). Carried from the master as it stands, so a re-merge
+    # never drops the column nor recomputes a picked scale (R-165.687 merge guard, src/game/art/catalogMerge.test.ts)
+    mp = os.path.join(ART, 'CATALOG-MASTER.csv')
+    prev = {r['id']: r for r in csv.DictReader(open(mp))} if os.path.exists(mp) else {}
+    for r in rows:
+        p = prev.get(r.get('id'))
+        if not p: continue
+        if (p.get('meets') or '').strip(): r['meets'] = p['meets']
+        if (p.get('scale_basis') or '').startswith("lead's pick"):
+            for k in ('pokey_scale', 'scale_ok', 'scale_basis'): r[k] = p.get(k) or ''
+    cols = COLS + ['part', 'pokey_scale', 'scale_ok', 'scale_basis', 'meets']
+    with open(mp, 'w', newline='') as f:
         wr = csv.DictWriter(f, cols, extrasaction='ignore'); wr.writeheader(); wr.writerows(rows)
     counts['(B4 rows shown in menus only: worlds = menu)'] = menus
     write_md(rows, counts, dup, bad, missing, conflicts)
@@ -881,6 +892,17 @@ def emit(args):
         with open(p, 'w') as fh:
             json.dump(body, fh, separators=(',', ':'), ensure_ascii=False); fh.write('\n')
         print(f'{name}.json: {len(rows)} rows, {os.path.getsize(p) / 1024:.0f} KB')
+    # feet.json: the rows a painter places by their footing as a frame draws (R-165.687: every world sheet's perch frame, drawPerchArt),
+    # small enough for the painter to import with no wait (the world files are lazy chunks); the same cols and rows as a world file
+    F, FR = EMIT_COLS.index('file'), EMIT_COLS.index('frame')
+    sheet = re.compile(r'^src/assets/(proto/props-atlas|kits/w\d+)\.webp$')
+    # (+ meets: how the frame meets its climb, 'front' or 'behind', the lead's pick 12-03 on ENG-PERCH-d's mock; feet.json only)
+    meets = {r['id']: (r.get('meets') or '').strip() or None for r in csv.DictReader(open(src))}
+    feet = [r + [meets.get(r[0])] for r in out if sheet.match(r[F] or '') and re.match(r'^perch(\s|$)', r[FR] or '')]
+    p = os.path.join(d, 'feet.json')
+    with open(p, 'w') as fh:
+        json.dump({'note': note, 'file': 'feet', 'pokey_units': round(pokey_units(), 2), 'cols': EMIT_COLS + ['meets'], 'rows': feet}, fh, separators=(',', ':'), ensure_ascii=False); fh.write('\n')
+    print(f'feet.json: {len(feet)} rows (the perch frames drawPerchArt places by their footing)')
     return 0
 
 
