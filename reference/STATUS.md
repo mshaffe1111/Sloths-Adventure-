@@ -63,6 +63,11 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   DIRECT-32 CHECKED: 2 h 12 min, $35.67 (Fable high). ENG-ROUTE-a: 1 h 15 min, $23.95.
 - KIT-W3 session_01FhBbYJgq4yT6Ys4hVMHKpU (Opus high, architect), started 2:16 PM from t-direct-32, branch t-kit-w3, brief
   `briefs-1204/kit-w3.txt`: price World 3's kit (pieces once, sizes, art $, order, totals). No code, no HF job. Budget 1 h, stop 1 h 30.
+- 2:25 PM KIT-W3 DONE, ARCHIVED (9 min, $3.11 CHECKED): t-kit-w3 93a3470db `reference/plans/W3-KIT.md` (lead read it). 22 pieces once
+  (K1 Dot's light, K2 shown-in-light, K3 thread shared). GUESS: ~66 engine h (52-85), wall ~19 h on four lanes, engine $1,050-1,310,
+  music $25-50, HF art $27-41 vs $25.6 spendable (balance ~$35.6 at a15fc4993 HF-SPEND.md:184, CHECKED by the lead; lead branch's
+  copy is stale at 93 lines). All in ~$1,090-1,400 before any W3 level. Biggest unknowns: K8 song kit, the giant's walk art.
+  Seven questions for Matt in its section 5 (3-6's relic-hunt move is already Matt's pick).
 - 2:21 PM ENG-THORN CHANGED THE SHAPE (lead ACCEPTED 2:23 PM, both diffs read, CHECKED): not lips laid after the lay, but two rules in
   tower.ts: handOn reads a hurt bed as no wood (b08378bcf) and layCatches never runs on, walls or anchors on a bed's lip (bedLip,
   34861eb7c). Red-first done (w3ThornGaps31 seed 14 Easy, towerBeds (3)). Its fix-1 partial: first 23 seeds 21 kept. (e) at 3:10 PM,
