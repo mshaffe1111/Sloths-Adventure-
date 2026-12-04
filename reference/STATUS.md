@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:22 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:24 PM ET.
 
 Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REPORTED = a helper said so.
 
@@ -21,8 +21,14 @@ Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REP
 - MATT 7:20 PM, WHY the remake began: "the game was too repetitive. I wanted to make it so that every level was unique."
   So the job per level is: make it unique, directly in that level. (The lead's read: a level maker produces sameness; unique
   levels each needed new pieces in the shared maker, so nothing was reused.)
-  ASKED MATT, not answered: where he feels the repetition (A the stretches between special moments / B the look / C the ideas
-  themselves / D all). The 3-2 brief waits for that. RULES.md's flow ("world ready" on the engine line) is rewritten after.
+- MATT 7:23 PM: the repetition was ALL THREE (the stretches between, the look, the ideas), "which is why we ended up
+  incorporating some of my favorite games and the greatest games' moments": Frogger, Tower Toppler, Smurfs, "a whole list".
+  The lists (CHECKED, on release-0.10.6): `reference/plans/INSPIRED-BY.md` (his favourites + his 84 ideas, each with its game and
+  its world), `reference/plans/PLATFORMER-100.md` (his 100 side-scrollers, a pick list), `reference/plans/WORLD-MAP.html`.
+  THE DIRECT WAY: a level's page names its 2-3 moments from those lists; one builder builds them INSIDE that level, our own
+  rainforest version, never a recreation; a later level copies and changes, nothing shared.
+  ASKED MATT 7:30 PM, not answered: A one hand-made layout per level (lead's pick) / B a few, picked at random / C a fresh
+  layout every play (today's way; the proven-layout lists exist because of it). The 3-2 brief is being prepared tonight.
 - HELD until Matt decides: ENG-ROUTE-a (the pacing tool on down stages and root creeps). Brief not sent.
 
 ## Scoreboard
