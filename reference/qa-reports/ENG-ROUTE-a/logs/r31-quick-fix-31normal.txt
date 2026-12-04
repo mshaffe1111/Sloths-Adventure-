@@ -1,0 +1,11 @@
+{"id":"3-1","v":1,"easy":false,"quick":125.19,"move":105.13,"floor":100,"traced":"check","presumed":0,"segs":198,"geo":"d338c402","kinds":{"walk":133,"drop":31,"hop":16,"climb":14,"jump":4},"ms":3063}
+{"id":"3-1","v":72141,"easy":false,"quick":131.64,"move":112.26,"floor":100,"traced":"check","presumed":0,"segs":211,"geo":"d01b87e0","kinds":{"walk":143,"drop":28,"hop":16,"climb":16,"jump":8},"ms":2051}
+{"id":"3-1","v":173902,"easy":false,"quick":128.36,"move":108.96,"floor":100,"traced":"check","presumed":0,"segs":200,"geo":"501728c6","kinds":{"walk":135,"drop":34,"hop":11,"climb":16,"jump":4},"ms":983}
+{"id":"3-1","v":932514,"easy":false,"quick":126.44,"move":105.77,"floor":100,"traced":"check","presumed":0,"segs":177,"geo":"38799c24","kinds":{"walk":117,"drop":28,"hop":11,"climb":16,"jump":5},"ms":627}
+{"id":"3-1","v":427190,"easy":false,"quick":120.22,"move":101.02,"floor":100,"traced":"check","presumed":0,"segs":175,"geo":"8e0272ff","kinds":{"walk":116,"drop":31,"hop":9,"climb":14,"jump":5},"ms":509}
+{"id":"3-1","v":217226,"easy":false,"quick":133.89,"move":110.68,"floor":100,"traced":"check","presumed":0,"segs":219,"geo":"344042b3","kinds":{"walk":152,"drop":39,"climb":12,"jump":5,"hop":11},"ms":1221}
+{"id":"3-1","v":654937,"easy":false,"quick":131.94,"move":111.38,"floor":100,"traced":"check","presumed":0,"segs":204,"geo":"f0346dbd","kinds":{"walk":137,"drop":32,"hop":13,"climb":16,"jump":6},"ms":940}
+{"id":"3-1","v":896083,"easy":false,"quick":132.74,"move":113.66,"floor":100,"traced":"check","presumed":0,"segs":203,"geo":"a3cd56f7","kinds":{"walk":132,"drop":31,"hop":17,"climb":18,"jump":5},"ms":1056}
+{"id":"3-1","v":115807,"easy":false,"quick":133.55,"move":113.59,"floor":100,"traced":"check","presumed":0,"segs":182,"geo":"93613f25","kinds":{"walk":118,"drop":26,"hop":12,"climb":22,"jump":4},"ms":642}
+{"id":"3-1","v":978724,"easy":false,"quick":135.16,"move":112.86,"floor":100,"traced":"check","presumed":0,"segs":206,"geo":"93be746","kinds":{"walk":139,"drop":37,"hop":8,"climb":16,"jump":6},"ms":863}
+EXIT 0

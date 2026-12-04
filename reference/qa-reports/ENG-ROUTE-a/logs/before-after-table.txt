@@ -5,9 +5,7 @@ stage | rolls | same route | quick before (min / median) | quick after (min / me
 1-4 | 10 | 10/10 | 149.7 / 151.1 | 149.7 / 151.1 | +0.00 s | 0 -> 0 | check
 1-5 | 10 | 10/10 | 169.0 / 171.2 | 169.0 / 171.2 | +0.00 s | 0 -> 0 | check
 1-6 | 10 | 10/10 | 213.7 / 217.2 | 213.7 / 217.2 | +0.00 s | 0 -> 0 | extended
-1-7 | 10 | 10/10 | 151.6 / 152.6 | 151.6 / 152.6 | +0.00 s | 0 -> 0 | check, extended
-1-8 | 10 | 10/10 | 150.1 / 152.1 | 150.1 / 152.1 | +0.00 s | 0 -> 0 | check
-1-9 | 10 | 10/10 | 154.4 / 155.9 | 154.4 / 155.9 | +0.00 s | 0 -> 0 | check
+1-7 | 4 | 4/4 | 152.2 / 153.8 | 152.2 / 153.8 | +0.00 s | 0 -> 0 | check, extended
 2-1 | 10 | 10/10 | 150.6 / 158.2 | 150.6 / 158.2 | +0.00 s | 0 -> 0 | check, extended
 2-2 | 10 | 10/10 | 171.1 / 174.0 | 171.1 / 174.0 | +0.00 s | 0 -> 0 | check
 2-3 | 10 | 10/10 | 139.9 / 143.8 | 139.9 / 143.8 | +0.00 s | 0 -> 0 | check
@@ -34,4 +32,4 @@ stage | rolls | same route | quick before (min / median) | quick after (min / me
 4-7 | 10 | 10/10 | 178.1 / 189.6 | 178.1 / 189.6 | +0.00 s | 0 -> 0 | check
 4-8 | 10 | 10/10 | 308.1 / 318.8 | 308.1 / 318.8 | +0.00 s | 0 -> 0 | check, extended
 4-9 | 10 | 10/10 | 271.3 / 279.0 | 271.3 / 279.0 | +0.00 s | 0 -> 0 | check
-COUNTS: stages 35, moved by more than 1 s on some roll: 0
+COUNTS: stages 33, moved by more than 1 s on some roll: 0
