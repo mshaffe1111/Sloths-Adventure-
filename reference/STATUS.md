@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 8:33 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 9:11 PM ET.
 
 Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REPORTED = a helper said so.
 
@@ -53,6 +53,14 @@ Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REP
   and it goes on Matt's link (`python3 tools/testlink/build.py`, the Artifact tool, HANDOFF.md section 6).
   Known and named: upright, the bottom 40% of the screen is black in the dark beats (the camera's rule); on Easy a lit patch
   can still cost a heart if he keeps creeping (the design said never; holding still saves him).
+  9:11 PM ET: MATT STOPS THE TEAM AT 10:30 PM TONIGHT (said in this session 9:02 PM); wind-down armed for 10:18 PM. Matt moved the lead
+  to Fable medium at 9:06 PM. The builder applied the rulings (9b8801171: roots by seconds, a glow-cap at each root end since
+  rock could not be drawn from level data, the world lowered) and pushed again (096b8cb70). The lead REPLAYED 9b8801171:
+  Normal upright exit 183 s 3 hits, Easy sideways exit 188 s 3 hits, Normal sideways exit 156 s 2 hits, 0 lives lost in each.
+  OPEN: in beat 7 letting go at root A's end is a hit within a second on BOTH settings (lit = true); asked whether the landing
+  is lit. The test link BUILDS from 9b8801171 (417 files, scratchpad/d32build) but is NOT PUBLISHED: wait for the builder's (d),
+  replay its head, rebuild, publish to https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb (artifact slug
+  6f9a6a43-ac66-4d58-a876-d14b7a84d968; fresh machine: publish_files mode replace in two calls of at most 256 files).
   The lead started it WITHOUT waiting for Matt's layout answer: one layout is the first step under A or B. Design pages for
   3-1..3-9 and the hidden stage exist (t-design-31-32, t-design-33-35, t-design-36-39).
 - 3-1's OWN ROUTE IS RE-DECIDED FRI 9 AM (with the yes/no owed to Matt): finish it on the engine (still needs the thorn-bed lay
