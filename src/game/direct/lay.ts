@@ -17,6 +17,7 @@ import type { Collectible, Enemy, LevelConfig, Platform, Rope, Vine } from '../t
 
 export type Setting = 'normal' | 'easy';
 
+/** (petals in a row stand 150+ px apart: petals.ts ROW_GAP, the game's rule against solid rows) */
 /** a petal floats this far over its floor (px), a heart this far, the shrine this far */
 const PETAL_UP = 34, HEART_UP = 46, SHRINE_UP = 30;
 /** a fern to stop in is this wide (px): taller than Pokey, so he is covered in it (w3Art.ts) */
@@ -119,7 +120,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
     for (const f of b.ferns ?? []) bushes.push({ x: f.x, w: FERN_W, y: f.floor, kind: 'grotto' });
     for (const f of b.flags ?? []) checkpoints.push({ x: f.x, y: f.floor, reached: false });
     for (const h of b.hearts ?? []) pick({ type: 'heart', x: h.x, y: h.floor - HEART_UP });
-    for (const p of b.petals ?? []) for (let i = 0; i < p.n; i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: p.x + i * (p.apart ?? 80), y: p.floor - PETAL_UP });
+    for (const p of b.petals ?? []) for (let i = 0; i < p.n; i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: p.x + i * (p.apart ?? 170), y: p.floor - PETAL_UP });
     for (const f of b.finds ?? []) pick({ type: 'find', findId: f.id, hidden: false, x: f.x, y: f.floor - 26 });
     for (const s of b.says ?? []) hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.story ? { story: s.story } : {}) });
     if (b.softWater) safeWater.push({ x0: b.softWater.x0, x1: b.softWater.x1, backX: b.softWater.back.x, backY: b.softWater.back.floor });

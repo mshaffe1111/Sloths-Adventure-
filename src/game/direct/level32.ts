@@ -82,26 +82,28 @@ function glowwormPath(n: Numbers32): DirectLayout {
       name: '1 teach: hang and creep', x0: 1000, x1: 2000,
       // (a soft dip, nothing below: the first root cannot fail, and the floor under it is walkable. 600 px: 7 s of creep)
       floors: [{ x0: 1000, x1: 2000, y: LOW + STEP }],
-      roots: [{ x0: 1200, x1: 1800, floor: LOW + STEP, up: n.rootUp, petals: 4 }],
+      roots: [{ x0: 1200, x1: 1800, floor: LOW + STEP, up: n.rootUp, petals: 2 }],
     },
     {
-      name: '2 floor', x0: 2000, x1: 2750,
+      name: '2 floor', x0: 2000, x1: 2856,
       floors: [{ x0: 2000, x1: 2900, y: LOW }],
-      petals: [{ x: 2140, floor: LOW, n: 3 }],
+      petals: [{ x: 2100, floor: LOW, n: 2 }],
       flags: [{ x: 2480, floor: LOW }],
     },
     {
-      name: '3 the root over the stream', x0: 2750, x1: 3650,
-      // (the 1-3 kind: a root over a gap, its ends over the banks; the stream costs a splash and a walk back, never a heart)
-      roots: [{ x0: 2750, x1: 3650, floor: LOW, up: n.rootUp, required: true, petals: 4 }],
+      name: '3 the root over the stream', x0: 2856, x1: 3544,
+      // (the 1-3 kind: a root over a gap, each end 44 px over its bank (rope.ts ROPE_OVERLAP: what the level check reads as a root that
+      //  joins two ledges); the stream costs a splash and a walk back, never a heart. 688 px: 8 s)
+      roots: [{ x0: 2856, x1: 3544, floor: LOW, up: n.rootUp, required: true, petals: 3 }],
       softWater: { x0: 2900, x1: 3500, back: { x: 2800, floor: LOW } },
       // (the near bank's glowworm is awake; the far bank's wakes for a sloth who stops and listens, as 3-1 taught)
       dark: [{ x0: 2700, x1: 3800, floor: LOW, glows: [{ x: 2830, y: LOW - 90, awake: true }, { x: 3570, y: LOW - 90 }],
-        // (the dark water catches a little glow, so he sees what he is creeping over)
-        shine: [{ x: 3060, y: LOW + 60, r: 110 }, { x: 3340, y: LOW + 60, r: 110 }] }],
+        // (the dark water catches the glow in mid-stream, so he sees what he is creeping over: the level check's rule for a gap in the
+        //  dark, a light of 150+ px within 120 px of its middle)
+        shine: [{ x: 3200, y: LOW + 50, r: 160 }] }],
     },
     {
-      name: '4 the climb', x0: 3650, x1: 4700,
+      name: '4 the climb', x0: 3544, x1: 4700,
       floors: [{ x0: 3500, x1: 4120, y: LOW }, { x0: 4120, x1: 4700, y: HIGH }],
       climbs: [{ x: 4094, top: HIGH, bottom: LOW }],
       // (Meeca's note, in the dark at the stream's far bank, in plain sight)
@@ -111,7 +113,7 @@ function glowwormPath(n: Numbers32): DirectLayout {
         // (the prowlers' teach, at the top of the climb: 940 px before the first prowler's watch, nothing that hurts between)
         { x: 4160, text: LINES_32.still, teach: true },
       ],
-      petals: [{ x: 3860, floor: LOW, n: 2 }, { x: 4440, floor: HIGH, n: 3 }],
+      petals: [{ x: 3860, floor: LOW, n: 1 }, { x: 4460, floor: HIGH, n: 2 }],
       flags: [{ x: 4340, floor: HIGH }],
     },
     {
@@ -126,7 +128,7 @@ function glowwormPath(n: Numbers32): DirectLayout {
     {
       name: 'rest', x0: 6280, x1: 6780,
       floors: [{ x0: 6280, x1: 6780, y: HIGH }],
-      petals: [{ x: 6370, floor: HIGH, n: 2 }],
+      petals: [{ x: 6370, floor: HIGH, n: 1 }],
       flags: [{ x: 6540, floor: HIGH }],
     },
     {
@@ -146,7 +148,7 @@ function glowwormPath(n: Numbers32): DirectLayout {
       // (the first root ENDS over the middle of the prowler's round, a fern under its end: he waits on the root until it has walked
       //  under him and on, lets go into the fern behind it, and walks the other way to the second fern, which stands just outside its
       //  turning point: there he holds still while it comes, turns and goes, then jumps to the next root over that fern)
-      roots: [{ x0: 8140, x1: 8780, floor: DEN, up: n.rootUp, petals: 3 }, { x0: 9150, x1: 9530, floor: DEN, up: n.rootUp, petals: 2 }],
+      roots: [{ x0: 8140, x1: 8780, floor: DEN, up: n.rootUp, petals: 3 }, { x0: 9150, x1: 9530, floor: DEN, up: n.rootUp, petals: 1 }],
       dark: [{ x0: 7880, x1: 9780, floor: DEN, glows: [stepGlow(7880)], pools: pools({ min: 8480, max: 9080 }) }],
       animals: [ocelot(8700, 8480, 9080, 1)],
       ferns: [{ x: 8695, floor: DEN }, { x: 9100, floor: DEN }],
@@ -154,7 +156,7 @@ function glowwormPath(n: Numbers32): DirectLayout {
     {
       name: 'rest', x0: 9780, x1: 10280,
       floors: [{ x0: 9780, x1: 10280, y: HIGH }],
-      petals: [{ x: 9860, floor: HIGH, n: 2 }],
+      petals: [{ x: 9880, floor: HIGH, n: 1 }],
       flags: [{ x: 10020, floor: HIGH }],
     },
     {
@@ -164,7 +166,7 @@ function glowwormPath(n: Numbers32): DirectLayout {
       floors: [{ x0: 10280, x1: 11680, y: DEN }],
       animals: [ocelot(11000, 10700, 11300, 1)],
       ferns: [{ x: 10510, floor: DEN }, { x: 10980, floor: DEN }, { x: 11320, floor: DEN }],
-      petals: [{ x: 10780, floor: DEN, n: 2 }, { x: 11200, floor: DEN, n: 1 }],
+      petals: [{ x: 10800, floor: DEN, n: 1 }, { x: 11220, floor: DEN, n: 1 }],
     },
     {
       name: 'rest', x0: 11680, x1: 12280,
@@ -172,7 +174,7 @@ function glowwormPath(n: Numbers32): DirectLayout {
       // (the glow's teach: 1,440 px before the first lit patch's ring)
       says: [{ x: 11730, text: LINES_32.glow, teach: true }],
       flags: [{ x: 11900, floor: HIGH }],
-      petals: [{ x: 12040, floor: HIGH, n: 2 }],
+      petals: [{ x: 12060, floor: HIGH, n: 1 }],
     },
     {
       name: '9 combine: the glow patches', x0: 12280, x1: 14440,
@@ -199,7 +201,7 @@ function glowwormPath(n: Numbers32): DirectLayout {
     {
       name: '11 exit: the shrine ledge', x0: 17320, x1: 18020,
       floors: [{ x0: 17320, x1: 18020, y: HIGH }],
-      petals: [{ x: 17440, floor: HIGH, n: 3 }],
+      petals: [{ x: 17420, floor: HIGH, n: 2 }],
     },
   ];
   // (1,000 px tall: the camera can then sit low enough to frame the low world's floor like every other floor)

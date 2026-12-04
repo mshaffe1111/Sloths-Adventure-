@@ -15,7 +15,9 @@ import { FERN_W, layDirect, type Beat, type DirectLayout, type Setting } from '.
 import { EASY_32, LEVEL_32, LINES_32, NORMAL_32 } from './direct/level32.ts';
 import { W3_TIPS } from './gen2/worlds/w3.ts';
 import { OCELOT } from './predators/world3.ts';
-import { HANG_DROP, ROOT_SPEED } from './rope.ts';
+import { HANG_DROP, ROOT_SPEED, ROPE_OVERLAP } from './rope.ts';
+import { validateStage } from './levelCheck.ts';
+import { pickupCheck } from './petalPass.ts';
 import { RealPlay } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { PAD_HOP_MS } from './padControl.ts';
@@ -179,7 +181,8 @@ test('no place he can be stranded: every rise is a plain jump or has a climb, ev
       if (f.x0 > was.x1) {
         const soft = L(s).beats.map((b) => b.softWater).find((w) => w && w.x0 <= was.x1 && w.x1 >= f.x0);
         assert.ok(soft, `${s}: the gap ${was.x1}..${f.x0} is not soft water`);
-        assert.ok(all(s, 'roots').some((r) => r.required && r.x0 < was.x1 - 60 && r.x1 > f.x0 + 60), `${s}: no root reaches over both banks of the gap ${was.x1}..${f.x0}`);
+        // (each end over its bank by the engine's own overlap, ROPE_OVERLAP: what levelCheck.ts reads as a rope that joins two ledges)
+        assert.ok(all(s, 'roots').some((r) => r.required && r.x0 === was.x1 - ROPE_OVERLAP && r.x1 === f.x0 + ROPE_OVERLAP), `${s}: no root joins the two banks of the gap ${was.x1}..${f.x0}`);
         return;
       }
       assert.equal(f.x0, was.x1, `${s}: floors overlap at ${f.x0}`);
@@ -372,4 +375,12 @@ test('played: every root can be caught under its very start, under its cap, and 
       }
     }
   } finally { setDifficulty('normal'); }
+});
+
+test("the game's own checks on the stage as built: the level check finds no fault and reaches the shrine, and every petal keeps the petal rules (both settings)", () => {
+  for (const s of SETTINGS) {
+    const st = generateStage(cfg('3-2'), s);
+    assert.deepEqual(validateStage(st, { rooms: false }).errors, [], `${s}: the level check`);
+    assert.deepEqual(pickupCheck(st), [], `${s}: the petal rules`);
+  }
 });

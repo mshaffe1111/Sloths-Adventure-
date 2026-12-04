@@ -32,6 +32,12 @@ import type { Enemy, LevelConfig, Platform } from '../../types.ts';
 import { W3_CAST } from './w3.ts';
 import { toyBase } from '../toyRowHarness.ts';
 import { draftRow, stageRow } from './stageTable.ts';
+import { DIRECT_LEVELS } from '../../direct/registry.ts';
+
+// (the drop toys play on 3-2's ROLLED draft row through the stage loader. 3-2 is now a direct level (direct/registry.ts, which the
+//  loader asks first), so here the rolled row is asked for by taking 3-2 out of the registry for this file's own process. These toys
+//  move to a row of their own when the rolled 3-2 is deleted: reference/qa-reports/DIRECT-32/REPORT.md)
+delete DIRECT_LEVELS['3-2'];
 
 const DRAFT = '3-1';
 /** the drop toys' row (ENG-DROP, R-165.562): 3-2's DRAFT, World 3's kit laid ALONG (DRAFT_TABLE '3-2'). The toy declares its drop
