@@ -63,6 +63,20 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   DIRECT-32 CHECKED: 2 h 12 min, $35.67 (Fable high). ENG-ROUTE-a: 1 h 15 min, $23.95.
 - KIT-W3 session_01FhBbYJgq4yT6Ys4hVMHKpU (Opus high, architect), started 2:16 PM from t-direct-32, branch t-kit-w3, brief
   `briefs-1204/kit-w3.txt`: price World 3's kit (pieces once, sizes, art $, order, totals). No code, no HF job. Budget 1 h, stop 1 h 30.
+- THE LEAD WAS OUT 2:42-4:21 PM (worker restarts; Matt's W3-kit question cut twice, not answered). Messages read at 4:21 PM:
+- ENG-THORN DONE 2:51 PM, ARCHIVED ($38.89, 2 h 38 min, Fable high): code head 34861eb7c (+ test 86967f1c5; reports to e8e02d2c3).
+  (e) REPORTED by ENG-THORN: red-first 3 tests; seedlist --merge --in-order on its own tree 87/100 (t-ready-31 same runner 77);
+  lock 792 CHANGED 0; w3Thorns 7/7, w3HurtShelf 3/3, hurtFloor 17/17, w3ThornGaps31 6/6, paintFall 20/20, tsc 0, generalitycheck PASS;
+  towerBeds (2) 'draft: 3-1 has no draft row' INHERITED; drawcheck 3-1 PASS (sideways shrunkOver2_5x 23/32, was 31; 3-1-sky 7.47/7.5
+  still tight); stills stand-in Easy before/after. NEW HOLE NAMED, NOT FIXED: the tower's catches close a signature brick's own drop
+  column (225 E: catches level with the storey make the floor wall to wall; 200 N: a catch run under the spray-drop shelf). Same
+  family on t-ready-31 (its 19 'no way'). The finish probe keeps such rolls out of the list. Engine-line item.
+- REL-W3 2:50 PM: 3-1 list FILLED on scratch bc43db166: 69 old (in order) + 31 fresh (seeds 2..89), version 91128d24 -> 781f2dd8.
+  4:22 PM: seedlist 3-1 --check PASS 100/100 both settings, finish probe refused 0 (CHECKED by REL-W3, log list31-fill-check).
+  22 test files: 17 green, 5 red: standIn31 0/2 (stand-in re-pick due, precedent dd6455a52), libstage 3/4 (test 3 'clean on both =
+  listed' ignores the finish probe and the in-order list), w3Sig31 3/4 + w3Sig31t 4/5 (planted brick tests), w3Tower 11/13 (likely
+  the inherited :109/:123). 4:24 PM lead: GO land on t-w3 (thorn + list + stand-in re-pick), name each red (inherited/thorn/route/
+  list, no test edited), build the link, smoke, step 4, early drawcheck; the lead plays and publishes.
 - 2:38 PM REL-W3 (CHECKED by REL-W3, scratch bc43db166 = t-w3 + 34861eb7c, not pushed): old 100 in order, 69 kept. 16 of 23 lip
   seeds back; new refusals mostly the teaching rule (15 'first climb-down is not an introduce', 2 'hurt place'), 2 'no way' (200 N,
   225 E; ENG-THORN asked). REL-W3's earlier "all no way" labels were wrong: the count line names every probe refusal so (corrected).
