@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 12:20 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 12:24 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's page: `reference/archive/status/2026-12-03.md`.
@@ -15,7 +15,8 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   vines), 3-6/3-9 (glow cap) reuse the same few pieces: the repetition he named. Nothing of 3-3..3-9 is built, so it costs no
   code. 3-3 direct is HELD until each level has its one game (DIRECT-33's brief is written, not sent).
 - MATT 12:17 PM, THE PROCESS: lead brings 2 games a level, Matt picks, a board of expert designers pitches (several pitches),
-  Matt and the lead take the best of each. The pairs and the board: `reference/plans/W3-ONE-GAME.md`. WAITING: Matt's picks.
+  Matt and the lead take the best of each. The pairs and the board: `reference/plans/W3-ONE-GAME.md`. 12:20 PM Matt: pick by the story's mood, not the old designs
+  ("does a Tower Toppler fit?": no). New pairs from the story chapter's beats in the same file. WAITING: Matt's picks.
 - LANES STARTED 12:09 PM (briefs in `reference/handoffs/briefs-1204/`; all cut from origin/t-eng-dropair 8b9b7279a):
   1. ENG-THORN session_01FhBbYMR6MsEEawgzpNmsBp (Fable high), t-eng-thorn: thorn beds on ground; 3-1 Normal builds cleanly
      (today NO seed of 24 does: 'hazard.untaught', a hurt drop at x 588..678). Budget 3 h.

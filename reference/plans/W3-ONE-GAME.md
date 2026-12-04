@@ -8,15 +8,24 @@ Rules the lead added (Matt did not object): each game is used for one level in t
 World 3 gives the place (a dark rainforest grotto, Pokey's own slow moves); inspirations only, never a recreation.
 3-1 (on the engine) and 3-2 (direct; leans on Abe's Oddysee) are not in this vote: Matt is judging them.
 
-| Level (its job in the world) | A | B | Matt's pick |
+FIRST PAIRS WITHDRAWN (Matt 12:20 PM: "based upon the feel and the mood of the story at this point in the game... Not what we have
+now. Does a Tower Toppler fit into it?"). They were drawn from the old designs. No: Tower Toppler is a bright climb up an open tower;
+World 3 goes DOWN into a quiet dark. It belongs where the story climbs north toward the Highland Fortress.
+WORLD 3'S MOOD (reference/STORY-REWRITE.md "World 3: Mossy Grotto", read by the lead 12-04): a hushed, beautiful dark lit by humming
+glowworms that wake for those who stand still and listen; old thorn vines asleep; footprints as wide as Pokey in a circle round him;
+something huge in the dark that can stand still too; Dot scared and funny ("I don't do dark"); the hunt for Grandma's things in ferns
+that all look alike; the Shadow Prowler, who wins because everyone hurries, and loses to a sloth who never learned how. Not a fight:
+patience, listening, wonder, and a little fear. The levels follow the chapter's beats in order.
+
+| Level: the story beat | A | B | Matt's pick |
 |---|---|---|---|
-| 3-3 (prowlers in a hollow) | Mario Bros. (Matt's favourite): thump the floor under a creature, the POW shakes them all | Lode Runner: dim chasers, out-think them while you gather everything | |
-| 3-4 (the calm climb up the sinkhole) | Tower Toppler (Matt's favourite): round and round a tower, doors to its far side (the turning look is new engine work) | DuckTales: the pogo bounce, the right bounce reaches hidden high places | |
-| 3-5 (the quiet way down) | Limbo: a dark wordless walk, every danger a puzzle seen once | Thief: sound is everything, where you put your feet matters | |
-| 3-6 (Grandma's things in the dark) | Donkey Kong Country: an animal friend lights a pitch-black level while you keep up | Metroid: a looping dark maze, one find opens places you passed | |
-| 3-7 (the hard one; opens the hidden stage) | Super Mario Bros. 3: secrets in plain sight for the curious | Celeste: hard, one twist a screen, kind (instant retry) | |
-| 3-8 (the swinging level) | Bionic Commando: no jumping, swing everywhere (must go past 1-6) | Jungle Hunt: one level that changes mode: swing, swim, run | |
-| 3-9 (the finale, the Shadow Prowler's first look) | Pac-Man: hunted in a maze until the power pellet turns the tables | The Lion King: the stampede, everything runs and you dodge (1-8 already has a chase) | |
+| 3-3: the circle of footprints; a giant in the dark | Limbo: a giant you only ever see in pieces, every danger read in silhouette, no words | Inside: watchers who notice you if you run; go calm and slow and you pass (same makers as Limbo, a different heart) | |
+| 3-4: the humming glowworms (the calm one) | Rayman Legends: the music levels, the song is the level (moves the planned World 8 music stage here) | Super Mario Bros. Wonder: one touch and the whole scene transforms for a while | |
+| 3-5: the old thorn vines that are asleep | Thief: sound is everything, where you put your feet matters | Metroid Dread: make a noise and something you cannot beat comes hunting; hide, hold still, slip away | |
+| 3-6: all ferns look alike (Dot's confession; the hunt starts) | Yoshi's Island: a gentle storybook hunt; the special coins look just like ordinary ones (World 2 already borrowed its baby) | Donkey Kong Country: an animal friend carries the light through a pitch-black level (here Dot, who doesn't do dark: a story-keeper ask) | |
+| 3-7: deeper in; the hidden door to the glowworm river | Hollow Knight: a hushed, beautiful underground; secret ways behind walls that look solid | Metroid: alone in a stark, creepy maze, finding your own way on | |
+| 3-8: "the dark between the threads", the Prowler's ground | Ori and the Blind Forest: a small light in a vast dark forest; flowing movement, leaping off the very things that hunt you | Klonoa: one simple move used a hundred ways, in a gentle dream-like world | |
+| 3-9: the last stretch before the Prowler; everyone hurries | Undertale: you can get past everyone without hurting anyone (not a platformer: we take its heart) | Castlevania: the slow, careful, candlelit climb to the master's door; rush and you fall | |
 
 THE BOARD (per level, after Matt's pick): one session (one lane). First a game expert writes the game's best thing: what players
 loved, how the game taught it, with sources. Then three designers pitch the whole level, each saying (1) how the level is about that
