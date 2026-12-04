@@ -109,7 +109,7 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   1:59 PM REL-W3 bisect (CHECKED by it): t-eng-route's route.ts + beats.ts together move 3-1's LISTED rolls (listJudge's quiet line is a
   search rule), not the game code. 2:03 PM: on 8ff568bf alone the old 100 keep 58 (42 'no way to the exit'); on t-w3 45. ENG-THORN's
   (d) 1:58 PM: w3HurtShelf moved, red-first, test-only 9b68ee55; it is now on the 1:50 urgent ask (seed 1 is refused on t-ready-31 too,
-  'first climb-down is not an introduce'). 2:05 PM asked REL-W3 for the baseline: the same 100 on t-ready-31 b14816cd.
+  'first climb-down is not an introduce'). 2:04 PM asked REL-W3 for the baseline: the same 100 on t-ready-31 b14816cd.
   1:16 PM REL-W3 (REPORTED): first playable frame, t-w3 vs Matt's link, 2 runs each: same within ~0.5 s on 1-1 N, 3-2 N/E,
   3-1 E; 3-1 N none on t-w3 (ENG-THORN's). OPEN ITEM: 3-1 takes ~9 s to start on BOTH builds (others 4-6 s); re-time after thorn.
   When REL-W3 sends its step-4 head: the lead replays 3-1 and 3-2 there, then publishes the link. Check-in every 30 minutes.
