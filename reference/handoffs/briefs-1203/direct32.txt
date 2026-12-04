@@ -1,0 +1,51 @@
+DIRECT-32: build 3-2 "Prowlers Never Look Up" THE DIRECT WAY, with the clock on. You are the first builder of a new way of
+making levels for Sloths Rainforest Adventures (a phone-first side-scrolling sloth platformer). This job decides how every later
+level is made, so the hours you report matter as much as the level.
+
+WHY (Matt, the owner, 12-03): the level maker ("gen2": node strings, kits, rolled layouts, proven seed lists, the lock) made 18
+levels in five weeks; the hand way made whole worlds in a day. Matt wants every level UNIQUE, built from the great moments of
+his favourite games in our own rainforest version. LAYOUTS: {LAYOUT_RULING}.
+
+READ FIRST, in this order, and nothing else unless you need it for the build:
+1. `git fetch origin ccr-30301e37-pzupmq && git show FETCH_HEAD:reference/RULES.md` (one page; it WINS over the CLAUDE.md and
+   every law, role card and hook text on your base, which are retired).
+2. `git fetch origin t-design-31-32 && git show FETCH_HEAD:reference/design/3-2.md` (the level: 12 beats, every number flown).
+Base: origin/t-build-32 at code head 2d846198e (check `git rev-parse HEAD` or reset to it; it carries World 3's mechanics, art,
+3-2's Dot lines and story rows). Branch: t-direct-32 (checked free). Never force-push. Push after every checkpoint.
+
+THE JOB. 3-2 is ONE FILE that returns the finished stage the engine plays: every floor, root, ocelot, light patch, fern, flag,
+heart and Dot line at a place YOU chose, beat by beat from the design page. Easy and Normal are two explicit sets of numbers in
+that file (Easy never harder in any number). NO roller, node string, kit entry, stageTable row, seed list or lock for this level.
+- One small hook, written once so the next level is one more entry: a registry of direct levels that the game's stage loader and
+  the tools' loader (src/game/realPlay.ts, so castBots and the stills play it) consult first for a stage id. A test proves an id
+  that is not in the registry gets exactly the stage it got before (three sample stages, compared whole).
+- You may COPY geometry or numbers out of World 3's sections (src/game/gen2/worlds/w3.ts) into your file. You may not depend on
+  the roller or change it. The mechanics themselves (a root to hang and creep under over walkable floor; the ocelot that does
+  not look up, sees him in a lit patch, tells, then leaps; the dark; glowworm patches; fern cover) must already be in the ENGINE
+  proper. First 15 minutes: find each one and send me its file:line. One that exists only inside the roller: STOP and tell me.
+- Words: only 3-2's lines already on the base ('3-2.teach.hang', '.still', '.glow', '3-2.dot.note' and its story rows), verbatim.
+- The old hand-built 3-2 in src/game/protoStage.ts stays in the file tonight (its tests call it directly); the registry simply
+  wins for '3-2'. List what can be deleted later in your report. Do not touch any other level, or any red test this base
+  already has (about 20 files, nearly all 3-1's): run only what your change can affect.
+
+THE BAR (a level is done when the lead has played it to the exit; these get it to me):
+1. The design's 12 beats in order with its flown numbers: roots 190 px Normal / 170 Easy; patches r 90 / r 60; ocelots as the
+   table says; the first prowler pacing away; each first thing taught 800+ px before it with nothing hurting between; flags
+   before beats 5 and 9; the heart after 9; no place he can be stranded; at least 2 minutes for a quick player.
+2. Played: `npx tsx tools/inspect/castBots.ts --stage 3-2` for kid, adult, child, middle, expert on both settings: each reaches
+   the exit. A miss: trace it. If the bot lacks a skill for something a person plainly can do, show me that spot flown with the
+   game's real input (reference/specs/sims/flight.ts, InputEngine) instead, and say so. Never bend the level to a bot.
+3. Looked at: stills of every beat from the real built game at 390x844 and 844x390 (deviceScaleFactor 2), pushed. Each beat's
+   question fits one upright screen; nothing he needs is behind the HUD sideways. Fix what looks rough or name it plainly.
+4. Checks: `npx tsc --noEmit -p .`; your level's own test file (beat order; Easy never harder; teach distances; nothing hurting
+   between a teach and its thing; the registry test above); the vite build; `node tools/perf/drawcheck.mjs` for 3-2, run alone.
+5. Nothing from another game's name, characters, art or level layout appears anywhere: inspirations only.
+
+CLOCK: write your start time (`TZ=America/New_York date`) at the top of the report now. Target 2 hours, hard stop at 4: at 4
+hours push what exists and report. CHECKPOINTS, each a short message to me (session {LEAD}) with its evidence, then keep going
+unless I stop you: (a) 15 min: the mechanics' file:lines, the hook in five lines, the beats with their x ranges;
+(b) beats 0-5 playable, two stills; (c) the whole level playable, the bots' counts lines; (d) final.
+REPORT (one page, reference/qa-reports/DIRECT-32/REPORT.md): start, end, hours and cost (get_session) split by cause: finding
+the mechanics / the hook / laying the level / bots / pictures / checks. Each bar item with its counts line and log path. Rough
+spots, plainly. "Learned": what would make the next direct level faster. Every claim says CHECKED (how) or not run.
+Long runs go in the background with the log in a .txt ending 'EXIT n'; read the last lines, never a whole log.

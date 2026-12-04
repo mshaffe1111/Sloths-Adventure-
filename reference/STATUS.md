@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:24 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:26 PM ET.
 
 Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REPORTED = a helper said so.
 
@@ -28,7 +28,12 @@ Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REP
   THE DIRECT WAY: a level's page names its 2-3 moments from those lists; one builder builds them INSIDE that level, our own
   rainforest version, never a recreation; a later level copies and changes, nothing shared.
   ASKED MATT 7:30 PM, not answered: A one hand-made layout per level (lead's pick) / B a few, picked at random / C a fresh
-  layout every play (today's way; the proven-layout lists exist because of it). The 3-2 brief is being prepared tonight.
+  layout every play (today's way; the proven-layout lists exist because of it).
+- DIRECT-32 BRIEF READY, NOT SENT: `reference/handoffs/briefs-1203/direct32.txt` (fill {LAYOUT_RULING} from Matt's answer and
+  {LEAD}). Base origin/t-build-32 2d846198e, branch t-direct-32 (free at 7:35 PM), Fable high, tags sloths-team + engine-fable.
+  The level's page: `reference/design/3-2.md` on origin/t-design-31-32 (pages for 3-1..3-9 and the hidden stage exist on
+  t-design-31-32, t-design-33-35, t-design-36-39). CHECKED: the root (types.ts:520 Rope.look), the prowler's sight up, lit =
+  seen and its leap (src/game/predators/) are in the engine itself on that base, not only in the level maker.
 - HELD until Matt decides: ENG-ROUTE-a (the pacing tool on down stages and root creeps). Brief not sent.
 
 ## Scoreboard
