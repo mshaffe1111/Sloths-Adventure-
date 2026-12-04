@@ -1,0 +1,11 @@
+chunkcheck: base /Sloths-Adventure-/, budget 3,994,304 B a chunk, 68 JS files, 22 loaded at the start
+  ok     1,799,243 B    2,195,061 spare  assets/cast-DjRkAAE0.js
+  ok       993,889 B    3,000,415 spare  assets/stagekit-BvL-cguR.js
+  ok       876,069 B    3,118,235 spare  assets/oldgen-X4wDaBsk.js
+  ok       776,386 B    3,217,918 spare  assets/index-Cqt_7dcJ.js
+  ok       296,491 B    3,697,813 spare  assets/world-1-parts-ObzSG06S.js
+  ok       293,691 B    3,700,613 spare  assets/sheets-BNNCPp0D.js
+  ok       289,987 B    3,704,317 spare  assets/story-B7vGDDb6.js
+  ok       264,093 B    3,730,211 spare  assets/w6-ytX5NVTP.js
+chunkcheck: PASS
+EXIT 0

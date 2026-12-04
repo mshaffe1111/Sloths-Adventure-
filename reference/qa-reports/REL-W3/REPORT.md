@@ -1,13 +1,26 @@
 # REL-W3: one line = 3-1's release line + t-ready-31 + direct 3-2 + the stump fix (branch t-w3)
 
-## EXACT NEXT STEP (stamped Fri Dec  4 16:22:39 EST 2026 by `TZ=America/New_York date`)
-WAITING for the lead's word; nothing merged into t-w3 since 56831c3f2 (logs only). On scratch bc43db166 (t-w3 + t-eng-thorn 34861eb7c,
-/home/user/wt-lip, uncommitted) 3-1's list is filled to 100 (the 69 old kept in their order, 31 fresh after; version 781f2dd8) and the
-stand-in re-picked (seed 7, list index 1; seed 4 is now a reroll). RUNNING: the 5 red files on a clean bc43db166 with the OLD list
-(logs/list31-ab-oldlist-bc43db166/) to tell which reds the new list made. Then, on the lead's word: merge t-eng-thorn into t-w3 and land the
-list + stand-in; `seedlist 3-1 --check`; rebuild (vite build, chunkcheck, build.py); smoke; `DRAWCHECK_SCENARIOS=3-1,3-1-sky` alone (stop on
-any breach); stills.mjs (3-1 Normal must start); `VISITS=3-1:normal,3-1:easy firstframe.mjs` vs a15fc4993; send the head; then step 5
-(six shards, frozen worktree) on that exact head. OPEN for the lead: libstage test 3 (below) and the w3Sig31 / w3Sig31t / w3Tower reds.
+## EXACT NEXT STEP (stamped Fri Dec  4 16:40 EST 2026 by `TZ=America/New_York date`)
+LANDED by the lead's 4:24 PM GO: t-w3 code head **81463da0d** (merge t-eng-thorn e8e02d2c3 = 3cd147ebc, then the list 781f2dd8 + stand-in
+seed 7). The link is built from it (tools/testlink/dist; frozen copy /home/user/dist-81463da0d), NOT published (the lead publishes).
+**drawcheck FAILS 3-1-sky sideways** (7.74 > 7.5; 7.54 on the old list too): the fix is ENG-SKY31's (the lead, 4:37 PM); I touch no
+drawing file and no limit. RUNNING: step 2 (logs/reds/: w3Sig31, w3Sig31t, w3Tower on 56831c3f2 and 34861eb7c; libstage on 3cd147ebc =
+the old list) and the 3-1-sky bisect (logs/drawcheck-bisect/), each number sent to the lead and ENG-SKY31 as it lands. THEN, on a quiet
+box: `VISITS=3-1:normal,3-1:easy firstframe.mjs` on /home/user/dist-81463da0d vs a15fc4993's link; then step 5 (six shards, frozen
+worktree) on the head the lead names.
+
+## Landing and the link (the lead's 4:24 PM GO)
+| check | result | log (logs/) |
+|---|---|---|
+| merge origin/t-eng-thorn e8e02d2c3 (code 34861eb7c + test 86967f1c5 + reports) | 3cd147ebc, 0 conflicts; `git diff bc43db166 3cd147ebc -- src tools` = w3ThornGaps31.test.ts only, so the scratch list check holds | |
+| the list 781f2dd8 + pickStandIn.mts on t-w3 itself | 81463da0d: seed 7, list index 1; standIn31.ts byte-identical to the scratch re-pick; tsc EXIT 0; standIn31 2/2 EXIT 0 | land-*.txt |
+| vite build / chunkcheck / build.py / smoke | EXIT 0 / PASS / 417 files (limit 480) EXIT 0 / OK | link-*-81463da0d.txt |
+| stills (stills.mjs, BUSY_MS 300000) | 3-2 N/E, 3-1 E, **3-1 N all start**: 0 page errors, 0 console errors, 0 non-200; first still 10/10/17/18 s UNDER LOAD (not timings). Opened all 8: 3-1 Pokey at the grotto mouth, HUD whole; 3-2 the crystal cave, Dot's line | link-stills-81463da0d.txt, stills/link-81463da0d/ |
+| `DRAWCHECK_SCENARIOS=3-1,3-1-sky` | **FAIL**: 3-1-sky sideways drawImageScreens 7.74 at spot 3 (x 640, the exit floor) > 7.5; the rest pass. Same code + OLD list (3cd147ebc, seed 7): 7.54, FAIL. ENG-THORN's 34861eb7c alone (same old list): PASS. Spots fixed, clock fake (limits.json): not load | link-drawcheck-3-1-*.txt |
+| firstframe vs a15fc4993 | NOT RUN: needs a quiet box | |
+
+drawcheck opens `?layout=1` (tools/perf/run.mjs:83) = layout variant 2 (stageGenerator.ts:2819 adds 1) = the list's index 2
+(seedList.ts:220): seed 7 on the old list, seed 9 on the new.
 
 ## 3-1's list on scratch bc43db166 (the lead's GO, 2:39 PM ET)
 | check | result | log (logs/) |
@@ -104,6 +117,8 @@ thrown away when ENG-THORN lands. It runs once, after t-eng-thorn and t-eng-rout
   the runs that logged reasons (b14816cd2, bc43db166) used a scratch copy of seedlist.ts that prints each refusal.
 - Started step 3's edits in the tree while step 2's tests ran on it: that run was CUT (logs/*-CUT-mixed-tree.txt) and re-run in a clean
   worktree. Every run since is in a worktree or on a tree nothing edits.
+- 4:33 PM: told the lead drawcheck's layout=1 is 'the list's first seed' (seeds 1 vs 4) from a header comment, without reading the
+  +1 in rollLayoutVariant; corrected at about 4:35 PM (index 2: seeds 7 vs 9), CHECKED by reading the code and printing both lists.
 - My 12:38 PM message to the lead was stamped "12:50 PM": a typed time, not `date`'s. Again at 4:21 PM: a message stamped "4:22 PM"
   from a `date` read 3 minutes earlier, not one read just before sending (send_later's clock: 4:21:55 PM after it went).
 - stills.mjs's first skip check counted a skip button's isVisible() ANSWER as "visible", so every visit clicked a missing button 4 times
