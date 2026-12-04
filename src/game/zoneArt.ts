@@ -695,7 +695,7 @@ export function drawDarkness(
     heroR?: number; ink?: string; fireflies?: boolean; depth?: number; ring?: boolean;
     shade?: { y: number; a: number; keep?: ReadonlyArray<{ x: number; y: number; r: number; a?: number }>; keepN?: number };
     /** a soft picture the frame would have stretched over the whole view just under the veil (the screen-edge vignette, scenery.ts
-     *  overlayVignette): laid under the veil here, in the veil's own canvas, so the frame draws one full-screen picture, not two */
+     *  takeVignette): laid under the veil here, in the veil's own canvas, so the frame draws one full-screen picture, not two */
     under?: CanvasImageSource | null;
   } = {},
 ) {

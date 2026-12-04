@@ -2387,12 +2387,17 @@ function vignettePic(col: string, vw: number, vh: number): HTMLCanvasElement | n
   return vigPic;
 }
 const vignetteCol = (world: number): string => darken(lookFor(world).sky[0], 0.6);
+/** the frame's vignette was taken (takeVignette): the next renderOverlay leaves it out, once */
+let vignetteTaken = false;
 /**
- * A world's screen-edge darkening as a picture to stretch over a vw x vh view, for a frame whose dark veil carries it (renderOverlay
- * `vignette` false; zoneArt.ts drawDarkness `under`): the same picture renderOverlay stretches itself. null with no canvas.
+ * TAKE a world's screen-edge darkening for this frame, as the picture to stretch over a vw x vh view: the frame's dark veil carries it
+ * under itself (zoneArt.ts drawDarkness `under`), and the next renderOverlay does not draw it. The same picture renderOverlay
+ * stretches. null with no canvas: nothing is taken, and renderOverlay draws it as always.
  */
-export function overlayVignette(world: number, vw: number, vh: number): HTMLCanvasElement | null {
-  return typeof document === 'undefined' ? null : vignettePic(vignetteCol(world), vw, vh);
+export function takeVignette(world: number, vw: number, vh: number): HTMLCanvasElement | null {
+  const pic = typeof document === 'undefined' ? null : vignettePic(vignetteCol(world), vw, vh);
+  vignetteTaken = !!pic;
+  return pic;
 }
 /** the screen-edge darkening, stretched over the view */
 function drawVignette(ctx: CanvasRenderingContext2D, col: string, vw: number, vh: number) {
@@ -2430,7 +2435,7 @@ export function renderDrift(ctx: CanvasRenderingContext2D, world: number, camX: 
  * playfield already (renderDrift; the game does), so only the air's weather is drawn here. Menus and story scenes have no ground in
  * front, and keep them here.
  */
-export function renderOverlay(ctx: CanvasRenderingContext2D, world: number, camX: number, vw: number, vh: number, time: number, lite = false, drift = true, foot = true, vignette = true) {
+export function renderOverlay(ctx: CanvasRenderingContext2D, world: number, camX: number, vw: number, vh: number, time: number, lite = false, drift = true, foot = true) {
   const look = lookFor(world);
   const set = ensure(world);
   const s = vh / H;
@@ -2454,9 +2459,10 @@ export function renderOverlay(ctx: CanvasRenderingContext2D, world: number, camX
   if (rig && !lite) polishFront(ctx, rig, world, camX, vw, vh, time);
   // the dark edge vignette stays on at every quality (it is one small cached picture stretched over the screen): dropping it at lower
   // quality made the whole picture suddenly lighter when the quality governor stepped down
-  // (`vignette` false: a frame the dark veil is drawn over. The veil carries the vignette under it in its own small canvas, overlayVignette:
-  // two soft pictures each stretched over the whole screen were two full-screen draws a frame, a dark stage's dearest pair)
-  if (vignette) drawVignette(ctx, vignetteCol(world), vw, vh);
+  // (taken, takeVignette: a frame the dark veil is drawn over. The veil carries the vignette under it in its own small canvas: two soft
+  // pictures each stretched over the whole screen were two full-screen draws a frame, a dark stage's dearest pair)
+  if (!vignetteTaken) drawVignette(ctx, vignetteCol(world), vw, vh);
+  vignetteTaken = false;
   renderOverlayWeather(ctx, world, camX, vw, vh, time, lite, drift);
 }
 

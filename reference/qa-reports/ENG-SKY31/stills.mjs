@@ -30,6 +30,8 @@ try {
   for (const vp of [{ width: 390, height: 844 }, { width: 844, height: 390 }]) {
     const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
     await ctx.route(/script\.google\.com/, (r) => r.abort());
+    // (the same picture every run: the page's random numbers from one seed, and each still drawn at a fixed game time, FREEZE below)
+    await ctx.addInitScript(() => { let s = 0x9e3779b9; window.__reseed = () => { s = 0x9e3779b9; }; Math.random = () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; });
     const page = await ctx.newPage();
     const T0 = Date.UTC(2026, 9, 30, 12);
     await page.clock.install({ time: T0 });
@@ -44,6 +46,10 @@ try {
       for (let i = 0; i < 12; i++) { await page.clock.runFor(250); await sleep(300); }
       if (await page.evaluate(() => !!(typeof window.__engine === 'function' ? window.__engine() : null))) break;
     }
+    // (the SAME start every run: the first start waits on the stage's sheets in real time, so its frames fall at another moment of the
+    // page's clock each run; with everything now in memory the stage is started once more, from the same seed and a whole clock step)
+    await page.evaluate(({ id, layout }) => { window.__reseed(); return layout === null ? window.__play(id) : window.__play(id, layout); }, { id: stage, layout: LAYOUT });
+    for (let i = 0; i < 16; i++) { await page.clock.runFor(250); await sleep(300); }
     const info = await page.evaluate(() => {
       const e = window.__engine();
       const S = (window.__pin = { pin: null });
@@ -87,6 +93,9 @@ try {
         });
         console.log(`  spot ${si}:\n    ` + rows.join('\n    '));
       }
+      // FREEZE: when the stage's sheets arrive (real time) moves the game's clock against the page's, so every pulse and sway stood at
+      // another phase each run; the still is drawn once more at a fixed game time (late: every wake and bloom long finished)
+      await page.evaluate((t) => { const e = window.__engine(); e.gameTime = t; e.render(); }, 600 + si * 7);
       await page.screenshot({ path: path.join(out, `${name}-${stage}-${vp.width}x${vp.height}-spot${si}.png`) });
     }
     await ctx.close();
