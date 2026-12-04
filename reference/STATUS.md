@@ -58,6 +58,13 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   move (lead: decline the bounce-off-backs extra pitch, it is Ori's idea Matt passed over); Prowler's eyes felt in 3-8. Page HELD.
 - BOARD-39 (3-9, Undertale) session_01FhBbYML4VJt4HHkwNPURxT DONE 2:09 PM: t-board-39 7ef10ffcf, `reference/design/v2/3-9.md`.
   Biggest W3 art bill (4 new painted creatures) + the want kit (L, engine line): price both before builders.
+- 2:15 PM: World 3 overview page sent to Matt (all nine, what each asks, shared pieces, big pieces, next). BOARDS 33-39 ARCHIVED;
+  cost CHECKED from session records: $5.80 / $9.37 / $5.76 / $6.38 / $5.49 / $6.41 / $7.81 = about $47, 12:33-2:10 PM.
+  DIRECT-32 CHECKED: 2 h 12 min, $35.67 (Fable high). ENG-ROUTE-a: 1 h 15 min, $23.95.
+- KIT-W3 session_01FhBbYJgq4yT6Ys4hVMHKpU (Opus high, architect), started 2:16 PM from t-direct-32, branch t-kit-w3, brief
+  `briefs-1204/kit-w3.txt`: price World 3's kit (pieces once, sizes, art $, order, totals). No code, no HF job. Budget 1 h, stop 1 h 30.
+- 2:14 PM ENG-THORN pushed b08378bcf (CHECKED, lead read the diff): tower.ts handOn reads a hurt bed as no wood and a run's end into
+  a bed as no way off; towerBeds.test (3) planted red on 8ff568bf. Its (e) counts still owed.
 - LANES LOOKED AT 1:04 PM (CHECKED, the lead read the diffs): t-eng-thorn 411f3f598 (pipeline.ts shelf when no pit painter;
   promises11 hazard.untaught measured along a tower's way; w3ThornGaps31 re-shows the thorns; protoArt bankOpen hung bank is no
   wall) and t-eng-route ee54bb1de (tools/inspect only: route.ts fall sweep + fall cap on down towers, root creep, dark rims;
@@ -184,7 +191,7 @@ Finish it on the engine, OR freeze one proven layout as a direct level and fix i
 ## Promised to Matt
 - FRI 12-04 9 AM ET: yes or no on 3-1's 1 PM time, and 3-1's route.
 - FRI 12-04 morning: the stump fix on his link. (Direct 3-2 went on his link 12-03 about 10:08 PM.)
-- FRI 12-04 noon ET: the World 3 page, rewritten around the direct way (which level, which moments, what art is missing).
+- FRI 12-04 noon ET: the World 3 page: superseded by Matt's one-game picks; overview sent 2:15 PM; the art/engine price is KIT-W3's.
 - FRI 12-04 1 PM ET: 3-1 ready for his "push": UNLIKELY (told him).
 - MON 12-07 6 PM ET: the decision point. Daily: levels live / hours per level / dollars per level (the lead must read
   DIRECT-32's cost himself; the builder could not).
