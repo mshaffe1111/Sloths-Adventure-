@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Pitch 1 sketch</title>
+<style>html,body{margin:0;background:#0b0f0d;}svg{display:block}text{font-family:Arial,Helvetica,sans-serif}</style></head><body>
+<svg width="390" height="844" viewBox="0 0 390 844" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+<radialGradient id="dim"><stop offset="0" stop-color="#7fd6c8" stop-opacity=".35"/><stop offset="1" stop-color="#7fd6c8" stop-opacity="0"/></radialGradient></defs>
+<rect width="390" height="844" fill="#0d1512"/>
+<!-- roof -->
+<path d="M0 0 H390 V110 Q330 140 270 120 Q200 150 130 118 Q60 140 0 115Z" fill="#18241f"/>
+<!-- roof ring of glowworms: 3 of 4 quarters lit -->
+<g transform="translate(195,105)">
+ <circle r="58" fill="none" stroke="#2a3a33" stroke-width="10"/>
+ <path d="M0 -58 A58 58 0 0 1 58 0" fill="none" stroke="#ffd27a" stroke-width="10"/>
+ <path d="M58 0 A58 58 0 0 1 0 58" fill="none" stroke="#ffd27a" stroke-width="10"/>
+ <path d="M0 58 A58 58 0 0 1 -58 0" fill="none" stroke="#ffd27a" stroke-width="10"/>
+ <circle r="58" fill="none" stroke="#ffd27a" stroke-width="2" stroke-dasharray="2 9" opacity=".6"/>
+</g>
+<text x="195" y="190" fill="#ffe3a3" font-size="13" text-anchor="middle">roof glowworm ring: 3 of 4 lit (round 3)</text>
+<!-- cub's ledge -->
+<rect x="196" y="300" width="194" height="26" rx="6" fill="#2b3a32"/>
+<circle cx="300" cy="275" r="70" fill="url(#dim)"/>
+<!-- jaguar cub -->
+<g transform="translate(290,268)">
+ <ellipse cx="0" cy="12" rx="40" ry="18" fill="#c99a3e"/>
+ <circle cx="-38" cy="-2" r="16" fill="#c99a3e"/>
+ <path d="M-50 -14 l4 -10 l6 9 M-32 -16 l4 -10 l5 10" stroke="#c99a3e" stroke-width="5" fill="#c99a3e"/>
+ <circle cx="-44" cy="-4" r="2.5" fill="#111"/>
+ <path d="M40 8 Q58 0 56 -14" stroke="#c99a3e" stroke-width="6" fill="none"/>
+ <circle cx="-14" cy="6" r="4" fill="#6b4a1f"/><circle cx="8" cy="14" r="4" fill="#6b4a1f"/><circle cx="22" cy="4" r="4" fill="#6b4a1f"/>
+ <!-- thorn collar -->
+ <path d="M-30 4 L-24 -10" stroke="#3a2a2a" stroke-width="5"/>
+ <path d="M-32 0 l-6 -4 M-28 -6 l-6 -4 M-26 -10 l-5 -6" stroke="#a24a4a" stroke-width="2"/>
+</g>
+<text x="300" y="352" fill="#f3e4c2" font-size="13" text-anchor="middle" font-weight="bold">young jaguar (thorn collar)</text>
+<text x="300" y="370" fill="#cdbf9e" font-size="12" text-anchor="middle">tail slower, tell longer each round</text>
+<!-- drop marker -->
+<path d="M330 385 v115" stroke="#e07a5f" stroke-width="2" stroke-dasharray="6 6"/>
+<polygon points="323,497 337,497 330,512" fill="#e07a5f"/>
+<text x="300" y="532" fill="#f4a58f" font-size="12" text-anchor="middle">where it drops: shorter now</text>
+<!-- vine -->
+<path d="M208 326 Q204 450 212 640" stroke="#4f7a45" stroke-width="7" fill="none"/>
+<path d="M206 380 q-10 4 -14 12 M210 470 q12 4 14 12 M208 560 q-10 4 -14 12" stroke="#4f7a45" stroke-width="3" fill="none"/>
+<!-- Pokey climbing back up -->
+<g transform="translate(208,470)">
+ <ellipse cx="-14" cy="8" rx="22" ry="30" fill="#7a5233"/>
+ <circle cx="-14" cy="-28" r="15" fill="#8c6340"/>
+ <ellipse cx="-14" cy="-26" rx="10" ry="7" fill="#d9c2a0"/>
+ <circle cx="-18" cy="-27" r="2" fill="#111"/><circle cx="-10" cy="-27" r="2" fill="#111"/>
+ <path d="M-2 -6 L6 -18 M-2 20 L6 10" stroke="#7a5233" stroke-width="7" stroke-linecap="round"/>
+</g>
+<text x="90" y="462" fill="#f3e4c2" font-size="14" text-anchor="middle" font-weight="bold">POKEY</text>
+<text x="90" y="480" fill="#cdbf9e" font-size="12" text-anchor="middle">climbs back up</text>
+<text x="90" y="495" fill="#cdbf9e" font-size="12" text-anchor="middle">to sit beside it</text>
+<!-- Dot -->
+<g transform="translate(70,300)">
+ <ellipse cx="0" cy="0" rx="11" ry="7" fill="#4fb7a0"/>
+ <path d="M-4 -3 q-10 -16 -18 -6 M4 -3 q8 -18 16 -8" stroke="#a7e8da" stroke-width="3" fill="none"/>
+ <path d="M10 -1 l14 -2" stroke="#222" stroke-width="2"/>
+ <circle cx="6" cy="-2" r="1.6" fill="#111"/>
+</g>
+<text x="70" y="330" fill="#a7e8da" font-size="13" text-anchor="middle" font-weight="bold">DOT</text>
+<!-- floor and barred bridge -->
+<rect x="0" y="640" width="390" height="60" fill="#1f2c26"/>
+<rect x="300" y="590" width="90" height="12" fill="#5a4630"/>
+<g stroke="#8b6a45" stroke-width="5"><line x1="300" y1="560" x2="300" y2="640"/><line x1="290" y1="590" x2="320" y2="590"/></g>
+<text x="345" y="625" fill="#cdbf9e" font-size="12" text-anchor="middle">bridge</text>
+<text x="345" y="578" fill="#cdbf9e" font-size="12" text-anchor="middle">barred</text>
+<!-- fruit (taught drop) -->
+<circle cx="40" cy="630" r="7" fill="#b9503d"/><text x="40" y="612" fill="#cdbf9e" font-size="11" text-anchor="middle">squashed fruit</text>
+<!-- caption -->
+<rect x="0" y="712" width="390" height="132" fill="#060908"/>
+<text x="195" y="742" fill="#ffe3a3" font-size="15" text-anchor="middle" font-weight="bold">3-9 "Everyone Who Hurried": the endure</text>
+<text x="195" y="768" fill="#e8e1d0" font-size="13" text-anchor="middle">Round 3 of 4. The cub drops where Pokey was.</text>
+<text x="195" y="788" fill="#e8e1d0" font-size="13" text-anchor="middle">He dodges and climbs back up to sit with it.</text>
+<text x="195" y="808" fill="#e8e1d0" font-size="13" text-anchor="middle">Each round the roof ring lights one more quarter.</text>
+<text x="195" y="828" fill="#e8e1d0" font-size="13" text-anchor="middle">On round 4 it lies down and lifts the bar.</text>
+</svg></body></html>
