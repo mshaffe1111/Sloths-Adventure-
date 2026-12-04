@@ -3129,14 +3129,18 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
           // seed 1 Normal (lips @927, @1121) and the end was owed a catch that roofed the bed. The depth is still picked off the gap's x)
           const deep = oy + g.lo + D[0] + (R(g0.x0) % (D[1] - D[0] + 1));
           const before = platforms.length, x0 = R(g0.x0), x1 = R(g0.x1), floor = R(tower && flow === 'down' ? Math.min(deep, oy + g.y + TOWER.see) : deep);
-          const banksAt = platforms.filter((q) => (Math.abs(q.x + q.width - x0) < 3 || Math.abs(q.x - x1) < 3) && q.y < floor && q.height >= 40);
+          // NO BED FLOATS (R-165.604 box 4, the lead 11/28): a hurt floor in a world with no pit painter of its own is laid as the world's
+          // own shelf (mk 'branch': the shelf look its painted layer draws, protoArt.ts paintedPlatforms), with a bare shelf HURT_BASE_LIP
+          // wide at its top either side, so the bed its art names (hurtBeds.ts, stood on the piece's top) lies on a ledge, never in the
+          // air. As a bare 90 px block it was drawn by nothing: box 3's stills, a bed hanging mid-shaft.
+          // WHATEVER ITS LIPS ARE (ENG-THORN 12-04): the shelf form was kept for a floor "no bank reaches", and a gap between two stone
+          // banks (3-1's own thorn gaps, hurt since 11-30) took the walled form instead: its banks stretched down to the floor and the
+          // floor a bare block that only a pit painter draws (protoArt.ts drawGround skips a hurt floor), so in a world with none the
+          // brambles hung in an unpainted slot on every roll. Only a world WITH a pit painter lays the walled hollow (banks reaching down
+          // to a floor its painter paints whole): it is laid as it was
+          const shelf = !M.pitPainter;
+          const banksAt = shelf ? [] : platforms.filter((q) => (Math.abs(q.x + q.width - x0) < 3 || Math.abs(q.x - x1) < 3) && q.y < floor && q.height >= 40);
           for (const q of banksAt) q.height = Math.max(q.height, floor + M.ground.bankH - q.y);
-          // NO BED FLOATS (R-165.604 box 4, the lead 11/28): a hurt floor no bank reaches (a tower's: its lips are shelves) in a world
-          // with no pit painter of its own is laid as the world's own shelf (mk 'branch': the shelf look its painted layer draws, protoArt.ts
-          // paintedPlatforms), with a bare shelf HURT_BASE_LIP wide at its top either side, so the bed its art names (hurtBeds.ts, stood on
-          // the piece's top) lies on a ledge, never in the air. As a bare 90 px block it was drawn by nothing: box 3's stills, a bed hanging
-          // mid-shaft. A walled hollow (banks reaching its floor) and a world with a pit painter of its own are laid as they were
-          const shelf = !banksAt.length && !M.pitPainter;
           const fp = shelf ? mk(x0, floor, x1 - x0, 'branch', 0) : mk(x0, floor, x1 - x0, 'block', M.ground.bankH, 'moss_stone');
           fp.pit = 'hurt';
           if (look) fp.floorArt = look.art;
@@ -4984,7 +4988,7 @@ function hurtMeta(laid: Laid, M: WorldManifest): Pick<Gen2Stage['gen2'], 'hurt'>
   const H = M.hurtFloor;
   if (!H || !laid.heartFalls.some((z) => z.y !== undefined)) return {};
   const show = laid.sections.find((s) => M.sections.find((t) => t.id === s.template)?.teaches === H.lesson)?.pieces.find((p) => p.key === 'show')?.platform;
-  return { hurt: { lesson: H.lesson, clearStart: H.clearStart, ...(show ? { shown: R(show.x + show.width) } : {}) } };
+  return { hurt: { lesson: H.lesson, clearStart: H.clearStart, ...(show ? { shown: R(show.x + show.width), ...(laid.tower ? { show: { x0: R(show.x), x1: R(show.x + show.width), y: R(show.y) } } : {}) } : {}) } };
 }
 
 /**

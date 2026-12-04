@@ -1,0 +1,25 @@
+// trace both faults on a raw 3-1 roll (no toy): errors, heart drops vs spawn/way, each hurt bed's banks and what lies at its top
+const R = '/home/user/Sloths-Adventure-/';
+await import(R + 'src/game/headlessDom.ts');
+const { generateAllLevels } = await import(R + 'src/game/worldsData.ts');
+const { buildGen2Stage, dropsOf, HURT_BASE_LIP } = await import(R + 'src/game/gen2/pipeline.ts');
+const { LISTED } = await import(R + 'src/game/gen2/listed.ts');
+const { paintedPlatforms } = await import(R + 'src/game/protoArt.ts');
+const cfg = { ...generateAllLevels().find((c: any) => c.id === '3-1' && !c.secret)!, unlocked: true };
+const kit = LISTED['3-1'].kit();
+const seeds = (process.argv[2] ?? '1').split(',').map(Number), diffs = (process.argv[3] ?? 'normal').split(',');
+for (const d of diffs) for (const seed of seeds) {
+  let st: any;
+  try { st = buildGen2Stage({ config: cfg, kit, seed, difficulty: d }); } catch (e) { console.log(`${d} ${seed}: THREW ${String((e as Error).message).slice(0, 300)}`); continue; }
+  const T = st.gen2.tower;
+  console.log(`\n== ${d} ${seed}: errors ${JSON.stringify(st.gen2.errors ?? [])}`);
+  console.log(`spawn x ${st.spawnX} y ${st.spawnY}; tower flow ${T?.flow} width ${T?.width} floorY ${T?.floorY}; hurt ${JSON.stringify(st.gen2.hurt)}`);
+  const painted = paintedPlatforms(st.platforms);
+  for (const s of st.gen2.sections ?? []) if (/thorn|shaft/.test(String(s.template ?? s.id))) console.log(` section ${JSON.stringify(s).slice(0, 500)}`);
+  for (const dr of dropsOf(st, kit.manifest).filter((q: any) => q.ends.kind === 'heart')) console.log(` heart drop x ${dr.x0}..${dr.x1} lipY ${dr.lipY} look ${dr.look}`);
+  for (const h of st.platforms.filter((p: any) => p.pit === 'hurt')) {
+    const top = st.platforms.filter((q: any) => q !== h && q.type === 'solid' && q.x < h.x + h.width + HURT_BASE_LIP + 2 && q.x + q.width > h.x - HURT_BASE_LIP - 2 && q.y <= h.y + 2 && q.y + q.height >= h.y - 2);
+    console.log(` BED x ${h.x}..${h.x + h.width} y ${h.y} h ${h.height} style ${h.style} art ${h.floorArt} painted ${painted.has(h.id)}`);
+    for (const q of top) console.log(`    beside: x ${q.x}..${q.x + q.width} y ${q.y} h ${q.height} (bottom ${q.y + q.height}) style ${q.style} painted ${painted.has(q.id)} topAtBed ${Math.abs(q.y - h.y) <= 2}`);
+  }
+}

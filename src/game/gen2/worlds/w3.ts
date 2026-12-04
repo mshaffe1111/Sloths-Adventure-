@@ -65,8 +65,9 @@ export const W3_ART = {
 } as const;
 
 /** the lessons World 3's way down teaches (a section's `teaches`): going down a vine; standing still in the dark so the glowworms wake
- *  (zones.ts GLOW_STILL; the story keeper's 3-1.teach.still) */
-export const W3_LESSON = { down: 'down', still: 'still' } as const;
+ *  (zones.ts GLOW_STILL; the story keeper's 3-1.teach.still); `thorns`: its hurt floor's lesson (hurtFloor.lesson below), taught in
+ *  World 1 and RE-SHOWN here before the first bed is asked (w3ThornGaps31's showing bank) */
+export const W3_LESSON = { down: 'down', still: 'still', thorns: 'thorns' } as const;
 
 /**
  * Dot's words in World 3's kit: the story keeper's only (level.md rule 17), word for word from reference/story/lines-3-1.md (origin/t-story
@@ -384,6 +385,10 @@ export const w3StillDark31: SectionTemplate = {
  * its moss, a soft hollow; w3ThornGaps31.test.ts holds both gaps hurt places on the real row, the lead's ruling 11-28 on box o). 860 px of
  * widths and gaps at its widest, 956 with Easy's two landing pads: inside the tower's bar (W3_TOWER_WIDEST, 1026). In 3-1's pool only
  * (kitLib31; `feel` 3-1, `own`), so no other stage's roll moves. The flag on the first bank before the gaps, where the stop wakes them; the whole floor dark (darkEnds 'glow', 3-1.md :17-18)
+ * IT RE-SHOWS THE THORNS (ENG-THORN 12-04, as 1-5's test brick re-shows 1-2's, w1Arc15.ts `reshows`): the first bank is the showing piece
+ * (keyed `show`; `teaches` the hurt floor's lesson). He stops on it at the flag, the glow wakes both gaps' rims and he sees the beds lit
+ * before the first is asked (3-1.md :26 "one stop at the first rim wakes both gaps' rims ahead", :35 "the first thorns (beat 4) come
+ * after a flag"). Without it 3-1 showed no thorn before asking one and `hazard.untaught` refused every Normal roll.
  */
 export const w3ThornGaps31: SectionTemplate = {
   id: 'w3-31-thorn-gaps',
@@ -394,16 +399,17 @@ export const w3ThornGaps31: SectionTemplate = {
   difficulty: 3,
   content: 'ground',
   jobs: ['test'],
+  teaches: W3_LESSON.thorns,
   maxPerStage: 1,
   pieces: [
-    { key: 'a', shape: 'bank', style: 'moss_stone', w: [220, 240], place: { kind: 'start' } },
-    { key: 'b', shape: 'bank', style: 'moss_stone', w: [200, 220], place: { kind: 'jump', after: 'a', dy: [0, 0], gapPx: [88, 96], hurt: true }, landing: true },
+    { key: 'show', shape: 'bank', style: 'moss_stone', w: [220, 240], place: { kind: 'start' } },
+    { key: 'b', shape: 'bank', style: 'moss_stone', w: [200, 220], place: { kind: 'jump', after: 'show', dy: [0, 0], gapPx: [88, 96], hurt: true }, landing: true },
     { key: 'c', shape: 'bank', style: 'moss_stone', w: [190, 200], place: { kind: 'jump', after: 'b', dy: [0, 0], gapPx: [96, 104], hurt: true }, landing: true },
   ],
-  entry: { piece: 'a', kind: 'ground' },
+  entry: { piece: 'show', kind: 'ground' },
   exit: { piece: 'c', kind: 'ground' },
   exitDy: 0,
-  sockets: [...darkEnds('a', 'c', 'glow'), { id: 'flag', role: 'flag', on: 'a', t: 0.3 }, { id: 'petal', role: 'pickup', on: 'b', t: 0.5, dn: 34 }],
+  sockets: [...darkEnds('show', 'c', 'glow'), { id: 'flag', role: 'flag', on: 'show', t: 0.3 }, { id: 'petal', role: 'pickup', on: 'b', t: 0.5, dn: 34 }],
   mirrorable: false,
 };
 
@@ -744,7 +750,7 @@ export function w3Manifest(): WorldManifest {
     // heart), moss on Easy (soft), painted by hurtBeds.ts from its art family; World 3 has no pit painter of its own, so its hurt
     // floors name their art on the piece. Depth and clear start as World 1's row (w1Arc12.ts THORN_ROW): the bed 150-170 px under the
     // lower lip, nothing that hurts in the first 1,300 px)
-    hurtFloor: { lesson: 'thorns', art: 'w3-thorn', depth: [150, 170], clearStart: 1300 },
+    hurtFloor: { lesson: W3_LESSON.thorns, art: 'w3-thorn', depth: [150, 170], clearStart: 1300 },
     hurtLooks: { easy: { art: 'w3-moss', depth: [150, 170] } },
   };
 }

@@ -17,11 +17,12 @@ import type { Difficulty } from '../difficulty.ts';
 import { BODY_H, CHAIN_BANDS, bandHi, lesserArcs, linkArcs } from './reach.ts';
 import { deadZones, purposelessBounces, type LandPickup } from './landings.ts';
 import type { JudgedStage, PromiseDef, PromiseRegistry, Verdict } from './verdicts.types.ts';
+import { routeAt, type Route } from './tower.ts';
 
 type Zone = { x0: number; x1: number; soft?: boolean };
 /** the stage `promiseBreaches11` reads as (this file's direct reader is 1-1's own, by name); the REGISTRY names no stage */
 const ONE_ONE = '1-1';
-interface Built { platforms: Platform[]; collectibles?: LandPickup[]; heartFalls?: Zone[]; waterY?: number; config: { levelHeight: number }; spawnX?: number; gen2?: { nodes?: Array<{ token: string; x0: number }>; brief?: { teaches?: string[] }; hurt?: { lesson: string; clearStart: number; shown?: number } } }
+interface Built { platforms: Platform[]; collectibles?: LandPickup[]; heartFalls?: Zone[]; waterY?: number; config: { levelHeight: number }; spawnX?: number; gen2?: { nodes?: Array<{ token: string; x0: number }>; brief?: { teaches?: string[] }; hurt?: { lesson: string; clearStart: number; shown?: number; show?: { x0: number; x1: number; y: number } }; tower?: { route: Route } } }
 
 /** the narrowest slot he can fall into (the Critic, E0a attempt 2: seed 323 Normal's 23 px slot is no drop; his body is about 32 px) */
 export const BODY_W = { px: 32, source: 'the Critic, E0a attempt 2 (seed 323 Normal x27200..27273)' } as const;
@@ -154,15 +155,26 @@ export const PROMISES_11: PromiseRegistry = [
   {
     // (packet E12 item 2: a hurt floor is shown before it is asked. On the route no hurt drop starts before the END of its lesson's showing
     // piece, and none within the row's clearStart of the spawn; the lesson's own first chain comes after `show` and passes)
+    // (ENG-THORN 12-04: on a stage laid as a TOWER both are measured ALONG THE WAY (tower.ts routeAt, what its flags and clock read): x
+    // runs both ways there, so by x every hurt drop of a way down narrower than clearStart read "near the spawn" however many storeys down,
+    // and one a storey past the showing piece at a smaller x read "before it". A drop starts at its end nearer along the way; the showing
+    // piece ends at its end further along. A run's measure is x, exactly as it was)
     id: 'hazard.untaught', stages: 'all', settings: ['normal', 'easy'],
     judge: (st) => {
       const b = builtOf(st), h = b.gen2?.hurt, spawn = b.spawnX ?? 0, out: Verdict[] = [];
-      for (const d of st.drops as ReadonlyArray<{ x0: number; x1: number; ends: { kind: string } }>) {
+      const route = b.gen2?.tower?.route, show = route ? h?.show : undefined;
+      const shownAt = route && show ? Math.max(routeAt(route, show.x0, show.y), routeAt(route, show.x1, show.y)) : undefined;
+      for (const d of st.drops as ReadonlyArray<{ x0: number; x1: number; lipY: number; ends: { kind: string } }>) {
         if (d.ends.kind !== 'heart') continue;
-        const near = !!h && d.x0 < spawn + h.clearStart, early = !h || h.shown === undefined || d.x0 < h.shown;
+        const along = route ? Math.round(Math.min(routeAt(route, d.x0, d.lipY), routeAt(route, d.x1, d.lipY))) : undefined;
+        const near = !!h && (along !== undefined ? along < h.clearStart : d.x0 < spawn + h.clearStart);
+        const early = !h || h.shown === undefined || (along !== undefined ? shownAt === undefined || along < shownAt - 1 : d.x0 < h.shown);
         if (!near && !early) continue;
         const at = { x0: Math.round(d.x0), x1: Math.round(d.x1) };
-        out.push({ name: 'hazard.untaught', setting: st.setting, at, line: `a hurt drop at x ${at.x0}..${at.x1} ${near ? `within ${h!.clearStart} px of the spawn (x ${Math.round(spawn)})` : `before the '${h?.lesson}' lesson has shown it (${h?.shown === undefined ? 'no showing piece is laid' : `its showing piece ends at x ${h.shown}`})`}` });
+        const where = along !== undefined
+          ? near ? `within ${h!.clearStart} px of the spawn along the way (${along} px along)` : `before the '${h?.lesson}' lesson has shown it (${shownAt === undefined ? 'no showing piece is laid' : `${along} px along the way; its showing piece ends ${Math.round(shownAt)} px along`})`
+          : near ? `within ${h!.clearStart} px of the spawn (x ${Math.round(spawn)})` : `before the '${h?.lesson}' lesson has shown it (${h?.shown === undefined ? 'no showing piece is laid' : `its showing piece ends at x ${h.shown}`})`;
+        out.push({ name: 'hazard.untaught', setting: st.setting, at, line: `a hurt drop at x ${at.x0}..${at.x1} ${where}` });
       }
       return out;
     },
