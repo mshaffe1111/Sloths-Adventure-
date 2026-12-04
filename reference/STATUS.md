@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 1:27 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 1:30 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's page: `reference/archive/status/2026-12-03.md`.
@@ -76,6 +76,12 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   1:17 PM REL-W3: t-eng-route merged into t-w3 (4bb58c726; tsc 0, routeFalls 9/9; no game file changed). 1:24 PM ENG-ROUTE-a
   CLOSED: head 66b396350, 1 h on a 2 h budget, $23.95; rulings in its REPORT.md; ARCHIVED 1:24 PM. Open items it left: the expert bot's
   3-1 rescues; 'everywhere' scope; sporeBots gives no result in 20 min on base or fix; darkBots and the suite not run.
+  1:29 PM ENG-THORN (c) GREEN (REPORTED): code 8ff568bf (report 36bf0aac); 3-1 yield 24/24 Normal and Easy, first clean seed 1;
+  w3Thorns 7/7, hurtFloor 17/17, w3ThornGaps31 4/4, paintFall 20/20; wallscan 16 layouts: 7,554 walls, 0 hanging soil; lock 792
+  unchanged; drawcheck 3-1 PASS but TIGHT (sideways shrunkOver2_5x 31.00/32, 3-1-sky drawImageScreens 7.47/7.5: OPEN ITEM, engine
+  line: zoneArt.ts:205 drawCloud, protoArt.ts:977 drawBranchArt). w3HurtShelf :10 red (its toy is never laid): RULED move to a
+  toyKit, same assertion, red-first (1:30 PM). REL-W3 told GO 1:30 PM: merge 8ff568bf, rebuild 3-1's list, link, smoke, step 4, early
+  drawcheck; then the lead plays 3-1 + 3-2; suite after ENG-THORN's test-only (d).
   Next check-in: trig_01JPbMJ8jzSzPHtKw5YWJB33 at 1:47 PM.
   1:16 PM REL-W3 (REPORTED): first playable frame, t-w3 vs Matt's link, 2 runs each: same within ~0.5 s on 1-1 N, 3-2 N/E,
   3-1 E; 3-1 N none on t-w3 (ENG-THORN's). OPEN ITEM: 3-1 takes ~9 s to start on BOTH builds (others 4-6 s); re-time after thorn.
