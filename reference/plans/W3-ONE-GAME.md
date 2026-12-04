@@ -32,3 +32,17 @@ loved, how the game taught it, with sources. Then three designers pitch the whol
 game, beat by beat, (2) how it is still Pokey's adventure (a slow sloth, stillness, the grotto, Dot, the story's thread), (3) what it
 needs: pieces the engine has, new engine pieces, art to paint. Then Matt and the lead pick. The first board's cost is measured and
 told to Matt before the rest run.
+
+## Matt's picks of the boards' pitches (12-04, 1:57 PM-2:03 PM ET, one at a time)
+- 3-3 Inside: A, the board's mix (reference/design/v2/3-3.md section 6 on t-board-33): P2 under-the-belly spine + P1 frog line and rhythm
+  break + P3 look-back; the giant is an old giant ground sloth; two amber eyes blink far back at the end. Open: the exit (stamp or ramp).
+- 3-4 Rayman Legends: A, the board's mix (3-4.md section 6, t-board-34): P3 threads one creep-beat apart + P1 pitch-is-height and the fall
+  home + P2's Dot in the light; the tune is played, not named.
+- 3-5 Metroid Dread: A, the board's mix (3-5.md section 6, t-board-35): P1 roof vine + P2 'once hunting, stillness in the open is not
+  enough' + P3's numbers and muted cues; hunter speed to be flown.
+- 3-6 Donkey Kong Country: A, the board's mix with the lead's change: the right fern GLINTS when Dot's light touches it (not stillness).
+- 3-7 Metroid: A, the board's mix with the lead's change: the key is dark ledges that are always there, faint glints show them (P3's Echo
+  Well), not stillness.
+- 3-8 Klonoa: A, the board's mix (3-8.md section 6, t-board-38): P1's shaft (throw it up, follow it up) + P3's rules + P2's heart.
+- 3-9 Undertale: board running.
+Every new Dot/Pokey line still needs Matt's yes; none is in the game.

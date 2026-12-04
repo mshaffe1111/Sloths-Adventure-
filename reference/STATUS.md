@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 1:58 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 2:03 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's page: `reference/archive/status/2026-12-03.md`.
@@ -28,7 +28,12 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   apart'), so keep P3's two amber eyes at the end; every new line needs Matt; biggest new piece in World 3 (painted giant + pacer,
   foot shadows, leg layering, thread sway, frog line, camera), estimate from the engine line before it starts.
   MATT 1:58 PM: 3-3 = A, THE BOARD'S MIX (P2 spine + P1 frog line + P3 look-back; old giant sloth; amber eyes blink at the end).
-  Still open for 3-3: which exit (stamp or ramp), new lines. Matt asked to go through the levels one at a time: 3-4 next.
+  Still open for 3-3: which exit (stamp or ramp), new lines.
+  MATT, one at a time, 1:58-2:03 PM (pages re-sent with each question): 3-4 = A board's mix (P3 creep-is-tempo + P1 pitch-is-height
+  and fall home + P2 Dot; tune unnamed). 3-5 = A board's mix (P1 roof vine + P2 'hunting: open stillness not enough' + P3 numbers).
+  3-6 = A board's mix WITH THE LEAD'S CHANGE (the right fern glints in Dot's light, not stillness). 3-7 = A board's mix WITH THE
+  LEAD'S CHANGE (key: dark ledges always there, faint glints show them; not stillness). 3-8 = A board's mix (P1 shaft + P3 rules +
+  P2 heart). 3-9: board running.
 - BOARD-34 (3-4, Rayman Legends) session_01FhBbYKQmDQfkfx6QW7dWTK DONE 1:02 PM (9 min): t-board-34 34632e021,
   `reference/design/v2/3-4.md`; mix P3 'Hum Along' (threads one creep-beat apart, 81 px = 85 px/s x 0.95 s) + P1 pitch-is-height
   and the fall home + P2's Dot in the light; story flag: name the tune Meeca's lullaby? (board + lead: no, World 6 keeps it). Page
