@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 8:02 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 8:20 PM ET.
 
 Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REPORTED = a helper said so.
 
@@ -76,8 +76,10 @@ Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REP
    7:04 PM REPORTED: rootBots 3/3 on 484e5e86a (pushed 66112e1c8). Owed: the red table for shards 2-6, drawcheck alone.
 3. DIRECT-32 session_01FhBbYNop8NgdW9j5zKeviz (see the open question above). (READY-32 session_01FhBbYMrCyMbdduA8uvceYK: done 7:22 PM, $1.90 this turn, archived by the lead after a fresh look.) t-build-32 b99d45439, report
    Its report: `reference/qa-reports/READY-32/REPORT.md` on t-build-32 b99d45439 (CHECKED: the lead opened it).
-4. PERCH-e session_01FhBbYM6QhtHnXRguchd4nj. The trunk-top fix 6b0455673 (CHECKED: the lead opened the before/after sheet for
-   1-4, 5-8, 3-1, 4-2, 9-1, 10-1). Finishing its checks (463k context, $20.26 at 6:53 PM), then FREEZE. Lands on the engine line Friday morning.
+4. PERCH-e session_01FhBbYM6QhtHnXRguchd4nj: FROZEN 8:20 PM ET. Code 6b0455673, branch t-eng-perch-e e82844137. CHECKED by the lead:
+   its pushed full-suite log ends `# tests 4595 # pass 4592 # fail 0 # todo 3` EXIT 0; the before/after sheet (earlier).
+   REPORTED: lock 102/102 unchanged, seedlist 1-4 PASS, drawcheck PASS, paintcheck PASS. $22.14. Its turn was still ending at the
+   lead's look: archive after a fresh get_session shows idle. To land: its REPORT's step-3 recipe for the catalog conflicts.
 - Idle, not archived: REL-0106 session_01FhBbYMi3aZjUgJfEFzVQDJ (its record says unpushed work; its three heads ARE on the remote,
   CHECKED: release-0.10.6 0721eec5e, t-rel-0106-w3scope 519b26859, t-rel-0106-notes 51860c6bb). About 100 older idle sessions.
 
