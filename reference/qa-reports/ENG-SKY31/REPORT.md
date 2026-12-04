@@ -42,7 +42,7 @@ exit door's art and glows add about 0.5.
 
 ## What did not work (so nobody tries it again)
 - Drawing only the sky layer's inked boxes: the lights' boxes overlap so much that joining them gives one box over 84% of the layer.
-- Dropping the clear ground squares (ENGINE-LINE ITEM, about 0.3-0.5 screen in a tower: `protoArt.ts:2242` paintTile makes a square under any bank's
+- Dropping the clear ground squares (ENGINE-LINE ITEM, about 0.3-0.5 screen in a tower: `protoArt.ts:2241` paintTile makes a square under any bank's
   300 px reach, `:2235` stamps it every frame; 7 to 14 of 15-24 on screen are 100% clear): the walls' 300 px reach keeps them, and finding a square
   empty needs a pixel read-back, which the perf rules forbid in a frame.
 
