@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 9:36 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 10:06 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 THE TEAM STOPS AT 10:30 PM ET ON 12-03 (Matt). The lead runs on Fable medium (Matt, 9:06 PM).
@@ -30,11 +30,15 @@ THE TEAM STOPS AT 10:30 PM ET ON 12-03 (Matt). The lead runs on Fable medium (Ma
 - Rough, named: upright, the bottom 35-40% of the screen is black in the dark beats (camera rule); root ends carry a glow-cap
   stand-in (a painted anchor is an art job, ropeArt.ts:165); den flicker and "two eyes far off" not built; Dot's "Can't see
   you" line stays up about 14 s (whose rule: not answered); lit-patch cost differs from the design at the real creep 85 px/s.
-- NOT on Matt's link. The link builds from a full-history worktree only (`python3 tools/testlink/build.py`; 417 files);
-  publish to https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb (slug 6f9a6a43-ac66-4d58-a876-d14b7a84d968; fresh machine:
-  publish_files mode replace, at most 256 files a call; then `build.py --published`).
-  FRIDAY FIRST: replay the islands head (both settings, both ways; the lead's play script must find lit patches by the new
-  heights), look at the film, rebuild, publish, tell Matt what the round changed.
+- FINAL a15fc4993 at 9:54 PM (2 h 11 min on its clock, three lays; REPORTED: level test 22/22, bots 9 of 9, none under
+  120 s; whole suite NOT run on this head). Islands built (440 px channels), beat 7's landing dark, the "without its idea" test in.
+  CHECKED by the lead about 10 PM: replayed a15fc4993 with real key presses, all four to the exit, 0 lives lost: Easy upright
+  201 s 0 hits, Easy sideways 212 s 0 hits, Normal upright 259 s 1 hit, Normal sideways 260 s 2 hits. Film frames looked at (two).
+- ON MATT'S LINK since 12-03 10:06 PM ET (CHECKED: smoke OK, four publishes, 417 files, version 1796353560-b380):
+  https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb, built from a15fc4993 in scratchpad/d32build. That head sits on the
+  3-1 kit line, so the link's 3-1 is the UNFINISHED engine 3-1 (floating thorn beds). No Artifact tool here: publish_files
+  (slug 6f9a6a43-ac66-4d58-a876-d14b7a84d968), first call mode replace, each call under 64 MB, real copies not hard links.
+  Not agreed yet by the lead: stageQuality's oldGen list leaves direct levels out (the builder did it and named it).
 
 ## 3-1 (release 0.10.6, engine path): its route is decided FRI 9 AM with the yes/no owed to Matt
 Finish it on the engine, OR freeze one proven layout as a direct level and fix it by hand. What the engine route still needs:
@@ -63,7 +67,7 @@ Finish it on the engine, OR freeze one proven layout as a direct level and fix i
 
 ## Promised to Matt
 - FRI 12-04 9 AM ET: yes or no on 3-1's 1 PM time, and 3-1's route.
-- FRI 12-04 morning: direct 3-2 on his link (after the lead's replay); the stump fix on his link.
+- FRI 12-04 morning: the stump fix on his link. (Direct 3-2 went on his link 12-03 about 10:08 PM.)
 - FRI 12-04 noon ET: the World 3 page, rewritten around the direct way (which level, which moments, what art is missing).
 - FRI 12-04 1 PM ET: 3-1 ready for his "push": UNLIKELY (told him).
 - MON 12-07 6 PM ET: the decision point. Daily: levels live / hours per level / dollars per level (the lead must read
