@@ -27,7 +27,8 @@ try {
   { const page = await browser.newPage(); await page.goto(`http://127.0.0.1:${port}/?lessons=off`, { timeout: 180000 }).catch(() => {});
     for (let t0 = Date.now(); Date.now() - t0 < 300000; ) { if (await page.evaluate(() => typeof window.__play === 'function').catch(() => false)) break; await sleep(1000); }
     await sleep(4000); await page.close(); }
-  for (const vp of [{ width: 390, height: 844 }, { width: 844, height: 390 }]) {
+  // (VIEW=land: sideways only)
+  for (const vp of [{ width: 390, height: 844 }, { width: 844, height: 390 }].filter((v) => process.env.VIEW !== 'land' || v.width > v.height)) {
     const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
     await ctx.route(/script\.google\.com/, (r) => r.abort());
     // (the same picture every run: the page's random numbers from one seed, and each still drawn at a fixed game time, FREEZE below)
@@ -58,7 +59,13 @@ try {
       if (e.gov) { e.gov.takeUp = () => false; e.gov.feed = () => false; }
       const st = e.currentStage;
       const z = (st.zones || []).find((q) => q.kind === 'dark' && q.sky);
-      if (!z) return { error: 'no sky' };
+      if (!z) {
+        // (a stage with no sky, ENG-SKY31's other dark stage: four standing spots along it, as tools/perf/run.mjs picks them)
+        const plats = (st.platforms || []).filter((p) => p.type === 'solid' && p.width >= 60 && !p.broken).sort((a, b) => a.x - b.x);
+        const spots = [];
+        for (let i = 0; i < 4; i++) { const p = plats[Math.min(plats.length - 1, Math.round((i * (plats.length - 1)) / 3))]; if (p) spots.push({ x: Math.round(p.x + p.width / 2), y: p.y }); }
+        return { sky: { lip: { x0: 0, x1: 0, y: 0 }, top: 0, bottom: 0 }, spots };
+      }
       const k = z.sky, L = k.lip, lv = [];
       for (const q of (e.platforms || []).filter((q) => !q.decorative && !q.soil && q.width >= 60 && q.x < k.x1 && q.x + q.width > k.x0 && q.y > L.y + 100 && q.y < k.bottom).sort((a, c) => a.y - c.y)) if (!lv.length || q.y - lv[lv.length - 1].y > 100) lv.push(q);
       const n = 4, spots = [{ x: Math.round((L.x0 + L.x1) / 2), y: L.y + (e.player.height || 40), lip: true }];
@@ -96,6 +103,7 @@ try {
       // FREEZE: when the stage's sheets arrive (real time) moves the game's clock against the page's, so every pulse and sway stood at
       // another phase each run; the still is drawn once more at a fixed game time (late: every wake and bloom long finished)
       await page.evaluate((t) => { const e = window.__engine(); e.gameTime = t; e.render(); }, 600 + si * 7);
+      console.log(`  spot ${si}: dark ${await page.evaluate(() => window.__engine().darkShow.toFixed(2))}`);
       await page.screenshot({ path: path.join(out, `${name}-${stage}-${vp.width}x${vp.height}-spot${si}.png`) });
     }
     await ctx.close();

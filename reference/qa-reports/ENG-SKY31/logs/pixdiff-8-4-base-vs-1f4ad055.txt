@@ -1,0 +1,17 @@
+  noise (base vs base again) baseB-8-4-844x390-spot0.png: 2532x1170  same 100.00%  off by 1-2 0.00%  3-5 0.000%  6-12 0.0000%  over 12 0 px  max 0  mean 0.000
+fix-8-4-844x390-spot0.png: 2532x1170  same 27.53%  off by 1-2 70.67%  3-5 0.976%  6-12 0.4479%  over 12 11120 px  max 125  mean 0.947
+   over 5: x 468..2327  y 0..295
+  noise (base vs base again) baseB-8-4-844x390-spot1.png: 2532x1170  same 100.00%  off by 1-2 0.00%  3-5 0.000%  6-12 0.0000%  over 12 0 px  max 0  mean 0.000
+fix-8-4-844x390-spot1.png: 2532x1170  same 24.16%  off by 1-2 73.57%  3-5 0.954%  6-12 0.4588%  over 12 25307 px  max 145  mean 1.179
+   over 5: x 253..2531  y 0..282
+  noise (base vs base again) baseB-8-4-844x390-spot2.png: 2532x1170  same 100.00%  off by 1-2 0.00%  3-5 0.000%  6-12 0.0000%  over 12 0 px  max 0  mean 0.000
+fix-8-4-844x390-spot2.png: 2532x1170  same 33.12%  off by 1-2 65.85%  3-5 0.325%  6-12 0.2376%  over 12 14071 px  max 170  mean 0.993
+   over 5: x 939..1680  y 0..285
+  noise (base vs base again) baseB-8-4-844x390-spot3.png: 2532x1170  same 100.00%  off by 1-2 0.00%  3-5 0.000%  6-12 0.0000%  over 12 0 px  max 0  mean 0.000
+fix-8-4-844x390-spot3.png: 2532x1170  same 28.82%  off by 1-2 69.85%  3-5 0.500%  6-12 0.3937%  over 12 13036 px  max 171  mean 1.010
+   over 5: x 107..2440  y 0..284
+8-4 sideways, rows under 300 device px only (the hanging strings at the top left out):
+  spot 0: max 5; middle third max 2; left/right sixths max 3; over 5: 0 px; over 12: 0 px
+  spot 1: max 4; middle third max 2; left/right sixths max 4; over 5: 0 px; over 12: 0 px
+  spot 2: max 4; middle third max 2; left/right sixths max 4; over 5: 0 px; over 12: 0 px
+  spot 3: max 4; middle third max 2; left/right sixths max 4; over 5: 0 px; over 12: 0 px
