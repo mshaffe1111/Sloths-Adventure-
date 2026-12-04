@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: under a perch body that meets its climb in front, the climb's vine never shows at partial strength (R-165.687, W1's ghost vine)
+ok 1 - under a perch body that meets its climb in front, the climb's vine never shows at partial strength (R-165.687, W1's ghost vine)
+  ---
+  duration_ms: 156.719905
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 473.712192
+EXIT 0
