@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 1:01 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 1:04 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's page: `reference/archive/status/2026-12-03.md`.
@@ -49,6 +49,11 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   files), Easy 124-141 s; rollGuard 3-1 fail -> pass; 35 other stages x 10 rolls unmoved so far. RULED 1:00 PM: (A) Bar 1 spread NOT
   MET on 3-1 (0.47-0.61) because the expert bot's 3-1 runs need rescues; no padding with read-ahead; the expert bot's 3-1 rescues
   are an open engine item. (B) sweep + fall cap on every stage: NOT NOW (4 stages move 2-3 s; needs the bot calibration re-run).
+  1:01 PM ENG-THORN (b) (REPORTED): t-eng-thorn 411f3f59; lock 792 builds of every stage but 3-1, CHANGED 0; w3Thorns 7/7 (base
+  7/4/3); beds sit on a painted shelf (stills opened by it). Two extras RULED KEEP 1:03 PM: banks stay 90 px (base stretched them to
+  pillars); protoArt bankOpen (hanging soil is never a wall) after a 230 px smear; wallscan widened to all 16 layouts before (c).
+  1:01 PM REL-W3 (REPORTED): t-w3 4d0529ad9 step 4: 3-2 N/E and 3-1 E start, 3-1 N none in 302 s (ENG-THORN's). Step 5 HELD until
+  (c); asked: first frame 9-14 s on t-w3 vs Matt's link a15fc4993.
   When REL-W3 sends its step-4 head: the lead replays 3-1 and 3-2 there, then publishes the link. Check-in every 30 minutes.
 - DIRECT-32 cost $35.67 (CHECKED: get_session), 2 h 11 min.
 
