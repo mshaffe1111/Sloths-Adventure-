@@ -113,7 +113,7 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   2:05 PM ENG-THORN (CHECKED by it): IT IS ITS CHANGE, and its (c) 'finish probe held' was FALSE (yield.ts --list never runs the
   probe; it reported a check it had not run). REAL DEAD END ON EASY: the shelf form's right lip (40 px) is run on by the tower's lay
   to x 1245 under the turn's trunk, so the trunk stops on the lip at y 2846 and he is stuck (bed left, wall right, 281 px drop).
-  Normal keeps the lip 40 px. Seed 1's refusal ('introduce') is on t-ready-31 too: not the thorn fix. RULED 2:06 PM GO: lay the lips
+  Normal keeps the lip 40 px. Seed 1's refusal ('introduce') is on t-ready-31 too: not the thorn fix. RULED 2:05 PM GO: lay the lips
   after the tower's catches and trunks, engine only; bar = red-first, 100-seed seedlist --merge, lock, tests, stills; (e) by ~2:45.
   1:16 PM REL-W3 (REPORTED): first playable frame, t-w3 vs Matt's link, 2 runs each: same within ~0.5 s on 1-1 N, 3-2 N/E,
   3-1 E; 3-1 N none on t-w3 (ENG-THORN's). OPEN ITEM: 3-1 takes ~9 s to start on BOTH builds (others 4-6 s); re-time after thorn.
