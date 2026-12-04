@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 1:55 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 1:58 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's page: `reference/archive/status/2026-12-03.md`.
@@ -26,7 +26,9 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   and rhythm break + P3 look-back; giant = old giant ground sloth. SENT TO MATT 12:47 PM as one page with the sketches and the
   board's cost, plus the lead's flags: the giant sloth changes what the story's footprints hint (the Prowler's 'eyes a long way
   apart'), so keep P3's two amber eyes at the end; every new line needs Matt; biggest new piece in World 3 (painted giant + pacer,
-  foot shadows, leg layering, thread sway, frog line, camera), estimate from the engine line before it starts. WAITING on Matt.
+  foot shadows, leg layering, thread sway, frog line, camera), estimate from the engine line before it starts.
+  MATT 1:58 PM: 3-3 = A, THE BOARD'S MIX (P2 spine + P1 frog line + P3 look-back; old giant sloth; amber eyes blink at the end).
+  Still open for 3-3: which exit (stamp or ramp), new lines. Matt asked to go through the levels one at a time: 3-4 next.
 - BOARD-34 (3-4, Rayman Legends) session_01FhBbYKQmDQfkfx6QW7dWTK DONE 1:02 PM (9 min): t-board-34 34632e021,
   `reference/design/v2/3-4.md`; mix P3 'Hum Along' (threads one creep-beat apart, 81 px = 85 px/s x 0.95 s) + P1 pitch-is-height
   and the fall home + P2's Dot in the light; story flag: name the tune Meeca's lullaby? (board + lead: no, World 6 keeps it). Page
