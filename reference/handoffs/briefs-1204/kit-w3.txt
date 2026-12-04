@@ -1,0 +1,36 @@
+KIT-W3: price World 3's kit for the seven levels Matt picked (Architect). Read reference/RULES.md and reference/cards/engine.md
+(the engine line's rules). Nothing else unless named here. You write a plan; you build nothing and run no Hugging Face job.
+
+WHY. Matt picked a design for each of 3-3..3-9 today (12-04). RULES.md: a world's whole kit is finished and proven before any of its
+levels starts. Before anyone builds, Matt wants the price: what pieces, how long, how much money, in what order.
+
+READ (all on origin; `git fetch origin <branch>`):
+- The picks and the lead's changes: reference/plans/W3-ONE-GAME.md, section "Matt's picks of the boards' pitches" (on the lead branch
+  origin/ccr-30301e37-pzupmq). Honour every change listed there; where a board's cost list conflicts with a pick, the pick wins:
+  3-6 the right fern GLINTS in Dot's light (no stillness shiver); 3-7 the key is dark ledges always there that faint glints show (P3's
+  Echo Well), not a stillness-lit thread; 3-9 beat 9 is the friends' chimney (not the chamber), the cub's thorn collar kept.
+- Each board's page, sections 5-7 (the mix and "The honest cost"): reference/design/v2/3-N.md on origin/t-board-3N for N = 3..9.
+- What already exists: the code on your base (src/game/**, especially predators/, puzzleKit.ts, lantern.ts, follow.ts, clock.ts,
+  drum.ts, heroNoise.ts, bossCamera.ts), reference/ENGINE-NEEDS.md if present, and the art catalog src/game/art/inventory.ts.
+- Money: reference/art/HF-SPEND.md (rate: GPU minutes x $2.75/60; the newest balance line; about $10 stays in reserve).
+- Clock calibration (REPORTED by the lead from the session records): ENG-ROUTE-a, one tool fix on Fable 5.2 high: 1 h 15 min, $24.
+  DIRECT-32, a whole level built direct on Fable 5.2 high: 2 h 12 min, $36. The seven boards: about $6-9 each. Use the clocks in
+  reference/qa-reports/*/REPORT.md to size S, M and L; say which reports you used.
+
+WRITE reference/plans/W3-KIT.md (two pages at most, plain words), on your branch t-kit-w3:
+1. Every piece ONCE. Where two levels need the same thing (Dot's light: 3-6/3-7/3-8; a glowworm thread: 3-4 hum thread, 3-7 dark
+   ledges and glints, 3-8 thread hook), price one piece and name every level that uses it. A table: piece, levels, size S/M/L, what it
+   builds from (file:line, CHECKED = you opened it), its bot skill (a mechanic lands with its bot skill), hours, engine $.
+2. Painted art: every new picture, whether the catalog already has it (CHECKED), GPU minutes estimated from HF-SPEND's past jobs,
+   $. Total against the balance minus the $10 reserve. Music for 3-4 (the tune as stems) priced separately, offline.
+3. The order: packets of work for engine builders (Fable 5.2 high), at most four at once, what each must prove, what blocks what.
+   The 3-1 and 3-2 kits are NOT in scope (3-1 is being fixed now; 3-2 is built).
+4. Totals: hours (wall clock with lanes in parallel, and summed), engine $ range, art $ range. Say what is a guess.
+5. Risks: the biggest unknowns (e.g. the giant's walk art, the roof hunter's fairness, the want kit), and anything a pick leaves
+   unclear that Matt must answer before its piece starts (one line each; the lead asks him, one at a time).
+Mark every claim CHECKED (you opened the file or ran it) or REPORTED (a board page or report says so).
+
+RULES. No code changes. No Hugging Face calls, no token anywhere. Times in Eastern from `TZ=America/New_York date`, never guessed.
+Commit with a plain subject, push to t-kit-w3 (git push -u origin t-kit-w3), then tell the lead (send_message to the session that
+started you) with the head hash and three lines: total hours, total $ (engine + art), the one thing that worries you most.
+CLOCK: budget 1 h; at 1 h send the lead where you are; hard stop 1 h 30 min (push what you have, exact next step at the top).
