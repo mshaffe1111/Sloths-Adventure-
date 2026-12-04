@@ -1,5 +1,7 @@
-// REL-W3 step 4: open the BUILT test link (tools/testlink/dist) at 3-1 and 3-2 on both settings, upright phone (390x844),
-// count page errors and console errors, two stills each (about 3 s into play and about 12 s in). Exit 1 on any page error.
+// REL-W3 step 4: open the BUILT test link (tools/testlink/dist) at 3-2 and 3-1 on both settings, upright phone (390x844),
+// count page errors and console errors, two stills each (about 3 s into play and about 12 s in). Exit 1 on any page error or a
+// visit whose page never answers. Every screenshot is capped (CAP_MS): a page whose main thread is busy (3-1 Normal's seed walk on
+// this line) is polled every 30 s up to BUSY_MS and reported as BUSY with the seconds it took, never waited on forever.
 //   node reference/qa-reports/REL-W3/stills.mjs [dist] [out]
 import http from 'node:http';
 import fs from 'node:fs';
@@ -21,8 +23,13 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}/index.html`;
 const browser = await chromium.launch();
 let pageErrors = 0;
-for (const stage of ['3-1', '3-2']) {
-  for (const setting of ['normal', 'easy']) {
+const VISITS = (process.env.VISITS ?? '3-2:normal,3-2:easy,3-1:easy,3-1:normal').split(',').map((v) => v.split(':'));
+const CAP_MS = 20000;
+const BUSY_MS = Number(process.env.BUSY_MS ?? 1200000);
+const capped = (pr, ms) => Promise.race([pr.then(() => true, () => false), new Promise((r) => setTimeout(() => r(false), ms))]);
+let stuck = 0;
+{
+  for (const [stage, setting] of VISITS) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
     await ctx.addInitScript((d) => { try { localStorage.setItem('sloth_difficulty', d); } catch { /* none */ } }, setting);
     const page = await ctx.newPage();
@@ -32,34 +39,51 @@ for (const stage of ['3-1', '3-2']) {
     page.on('pageerror', (e) => errs.push(e.message));
     page.on('console', (m) => m.type() === 'error' && cons.push(m.text()));
     page.on('response', (r) => { if (r.status() !== 200 && !r.url().startsWith('data:')) http404.push(`${r.status()} ${r.url()}`); });
+    const t0 = Date.now();
+    const secs = () => ((Date.now() - t0) / 1000).toFixed(0);
+    page.on('pageerror', (e) => console.log(`  [${secs()} s] page error: ${e.message.slice(0, 300)}`));
     await page.goto(`${base}?autostart=1&level=${stage}`, { waitUntil: 'load', timeout: 120000 });
     await page.waitForTimeout(5000);
     // (a fresh save may open with a story: skip it to reach the stage itself, as smoke.mjs does)
     for (let i = 0; i < 4; i++) {
       const skip = page.getByRole('button', { name: /skip/i }).first();
-      if (!(await skip.isVisible().catch(() => false))) break;
-      await skip.click().catch(() => {});
+      if (!(await capped(skip.isVisible(), CAP_MS).catch(() => false))) break;
+      await capped(skip.click(), CAP_MS);
       await page.waitForTimeout(2500);
     }
     await page.waitForTimeout(3000);
     const a = path.join(out, `${stage}-${setting}-upright-a.png`);
-    await page.screenshot({ path: a });
+    // (the first still: retried every 30 s while the page does not answer, up to BUSY_MS)
+    let okA = await capped(page.screenshot({ path: a, timeout: CAP_MS }), CAP_MS + 2000);
+    while (!okA && Date.now() - t0 < BUSY_MS) {
+      console.log(`  [${secs()} s] ${stage} ${setting}: the page does not answer (busy); page errors so far ${errs.length}`);
+      await new Promise((r) => setTimeout(r, 30000));
+      okA = await capped(page.screenshot({ path: a, timeout: CAP_MS }), CAP_MS + 2000);
+    }
+    if (!okA) {
+      console.log(`${stage} ${setting}: BUSY: no frame in ${secs()} s; page errors ${errs.length}, console errors ${cons.length}; NO STILLS`);
+      for (const e of errs) console.log(`  page error: ${e.slice(0, 300)}`);
+      pageErrors += errs.length; stuck++;
+      await capped(ctx.close(), 10000);
+      continue;
+    }
+    const firstAt = secs();
     await page.waitForTimeout(9000);
     const b = path.join(out, `${stage}-${setting}-upright-b.png`);
-    await page.screenshot({ path: b });
-    const shown = await page.evaluate(() => {
+    const okB = await capped(page.screenshot({ path: b, timeout: CAP_MS }), CAP_MS + 2000);
+    const shown = (await Promise.race([page.evaluate(() => {
       const c = document.querySelector('canvas');
       return { canvas: !!c, w: c?.width ?? 0, h: c?.height ?? 0 };
-    });
-    console.log(`${stage} ${setting}: page errors ${errs.length}, console errors ${cons.length}, non-200 ${http404.length}, canvas ${shown.canvas ? `${shown.w}x${shown.h}` : 'NONE'}; stills ${path.basename(a)} ${path.basename(b)}`);
+    }), new Promise((r) => setTimeout(() => r({ canvas: false, w: 0, h: 0, busy: true }), CAP_MS))]));
+    console.log(`${stage} ${setting}: first still at ${firstAt} s; page errors ${errs.length}, console errors ${cons.length}, non-200 ${http404.length}, canvas ${shown.canvas ? `${shown.w}x${shown.h}` : shown.busy ? 'BUSY' : 'NONE'}; stills ${path.basename(a)} ${okB ? path.basename(b) : '(second still: no answer)'}`);
     for (const e of errs) console.log(`  page error: ${e}`);
     for (const e of cons) console.log(`  console: ${e}`);
     for (const e of http404) console.log(`  http: ${e}`);
     pageErrors += errs.length;
-    await ctx.close();
+    await capped(ctx.close(), 10000);
   }
 }
 await browser.close();
 server.close();
-console.log(pageErrors ? `stills: FAIL (${pageErrors} page errors)` : 'stills: OK (0 page errors on 3-1 and 3-2, both settings)');
-process.exit(pageErrors ? 1 : 0);
+console.log(pageErrors || stuck ? `stills: FAIL (${pageErrors} page errors, ${stuck} visits with no frame)` : `stills: OK (0 page errors; ${VISITS.map((v) => v.join(' ')).join(', ')})`);
+process.exit(pageErrors || stuck ? 1 : 0);

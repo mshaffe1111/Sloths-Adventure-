@@ -1,0 +1,1 @@
+3-2 normal: first still at 99 s; page errors 0, console errors 0, non-200 0, canvas 390x844; stills 3-2-normal-upright-a.png 3-2-normal-upright-b.png
