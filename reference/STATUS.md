@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 12:43 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 12:48 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's page: `reference/archive/status/2026-12-03.md`.
@@ -21,6 +21,14 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   3-9 Undertale. THE BOARD (brief `reference/handoffs/briefs-1204/board.txt`): expert + three designers per level; 3-3 runs
   FIRST (BOARD-33 session_01FhBbYLfSn39cj7C5pEN8F9, Opus high, t-board-33, started 12:33 PM) and its cost goes to Matt before the other six run. Lead's flags told to Matt: two Metroid games (3-5, 3-7); 3-2, 3-3
   and 3-5 are all about not being noticed (each board must say how it differs).
+- BOARD-33 DONE 12:42 PM (REPORTED; page read and sketches looked at by the lead): t-board-33 b9b5533c8,
+  `reference/design/v2/3-3.md`, $5.80, 7 min. Mix: P2 'In Its Footsteps' spine (under the belly, step for step) + P1 frog line
+  and rhythm break + P3 look-back; giant = old giant ground sloth. SENT TO MATT 12:47 PM as one page with the sketches and the
+  board's cost, plus the lead's flags: the giant sloth changes what the story's footprints hint (the Prowler's 'eyes a long way
+  apart'), so keep P3's two amber eyes at the end; every new line needs Matt; biggest new piece in World 3 (painted giant + pacer,
+  foot shadows, leg layering, thread sway, frog line, camera), estimate from the engine line before it starts. WAITING on Matt.
+- BOARD-34 (3-4, Rayman Legends) session_01FhBbYKQmDQfkfx6QW7dWTK, Opus high, t-board-34, started 12:47 PM (Matt told the
+  cost first; the other boards run one at a time after it: 3-5, 3-6, 3-7, 3-8, 3-9).
 - LANES STARTED 12:09 PM (briefs in `reference/handoffs/briefs-1204/`; all cut from origin/t-eng-dropair 8b9b7279a):
   1. ENG-THORN session_01FhBbYMR6MsEEawgzpNmsBp (Fable high), t-eng-thorn: thorn beds on ground; 3-1 Normal builds cleanly
      (today NO seed of 24 does: 'hazard.untaught', a hurt drop at x 588..678). Budget 3 h.
