@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Play the Lullaby</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #050a0a; }
+  body { width: 390px; height: 844px; overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #e8e0c8; }
+  .title { height: 64px; padding: 10px 16px 0; box-sizing: border-box; }
+  .title h1 { margin: 0; font-size: 18px; line-height: 22px; color: #ffd98a; font-weight: 700; }
+  .title p { margin: 2px 0 0; font-size: 13px; line-height: 17px; color: #b9c9bd; }
+  svg { display: block; }
+  svg text { paint-order: stroke; stroke: #060c0c; stroke-width: 6px; stroke-linejoin: round; }
+  .legend { padding: 0 16px; box-sizing: border-box; font-size: 12.5px; line-height: 17px; color: #cfd8cc; }
+  .legend div { margin: 0 0 3px; }
+  .k { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+</style>
+</head>
+<body>
+<div class="title">
+  <h1>"Play the Lullaby": the fall home</h1>
+  <p>Beat 9: one catch per beat, down the tune's last line</p>
+</div>
+
+<svg width="390" height="520" viewBox="0 0 390 520" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="gold" r="0.5"><stop offset="0" stop-color="#ffe9a8" stop-opacity="1"/><stop offset="1" stop-color="#ffc24a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="faint" r="0.5"><stop offset="0" stop-color="#9fe8d0" stop-opacity="0.55"/><stop offset="1" stop-color="#9fe8d0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1a19"/><stop offset="1" stop-color="#060c0c"/></linearGradient>
+  </defs>
+  <rect width="390" height="520" fill="url(#cave)"/>
+  <!-- ceiling -->
+  <path d="M0 0 H390 V26 Q360 40 330 28 Q300 18 270 32 Q240 44 210 30 Q180 20 150 34 Q120 44 90 30 Q60 20 30 34 Q12 40 0 30 Z" fill="#1b2a27"/>
+
+  <!-- harmony row (clean phrases so far) -->
+  <g fill="#7fd6ff">
+    <circle cx="30" cy="48" r="2.5"/><circle cx="52" cy="44" r="2.5"/><circle cx="74" cy="50" r="2.5"/><circle cx="96" cy="44" r="2.5"/>
+    <circle cx="118" cy="50" r="2.5"/><circle cx="140" cy="46" r="2.5"/><circle cx="162" cy="50" r="2.5"/>
+  </g>
+
+  <!-- the trail he already played higher up (left ledge) -->
+  <rect x="0" y="118" width="58" height="14" rx="6" fill="#2a3b35"/>
+  <circle cx="14" cy="112" r="10" fill="url(#gold)"/><circle cx="36" cy="112" r="10" fill="url(#gold)"/>
+
+  <!-- hum threads: x, bottom y (the grab point = the note; lower = lower pitch) -->
+  <!-- played (gold) -->
+  <g stroke="#ffcf6a" stroke-width="2">
+    <line x1="88" y1="30" x2="88" y2="150"/>
+    <line x1="140" y1="34" x2="140" y2="205"/>
+    <line x1="192" y1="30" x2="192" y2="260"/>
+  </g>
+  <g fill="#ffcf6a">
+    <circle cx="88" cy="80" r="2"/><circle cx="88" cy="110" r="2"/><circle cx="140" cy="90" r="2"/><circle cx="140" cy="140" r="2"/>
+    <circle cx="192" cy="100" r="2"/><circle cx="192" cy="160" r="2"/><circle cx="192" cy="210" r="2"/>
+  </g>
+  <circle cx="88" cy="150" r="16" fill="url(#gold)"/><circle cx="140" cy="205" r="16" fill="url(#gold)"/><circle cx="192" cy="260" r="16" fill="url(#gold)"/>
+
+  <!-- the one he is on now (flare + ring) -->
+  <line x1="244" y1="32" x2="244" y2="316" stroke="#fff1c4" stroke-width="2.5"/>
+  <circle cx="244" cy="316" r="26" fill="url(#gold)"/>
+  <circle cx="244" cy="316" r="34" fill="none" stroke="#ffe39a" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="244" cy="316" r="46" fill="none" stroke="#ffe39a" stroke-width="1" opacity="0.4"/>
+
+  <!-- next bar, pre-lit faintly (the score ahead) -->
+  <g stroke="#9fe8d0" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.8">
+    <line x1="296" y1="30" x2="296" y2="372"/>
+    <line x1="344" y1="34" x2="344" y2="420"/>
+  </g>
+  <circle cx="296" cy="372" r="12" fill="url(#faint)"/><circle cx="344" cy="420" r="12" fill="url(#faint)"/>
+
+  <!-- Pokey hanging from the thread -->
+  <g transform="translate(244 316)">
+    <path d="M-6 0 L-10 22 M6 0 L10 22" stroke="#7a5534" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="0" cy="40" rx="15" ry="19" fill="#8a6240"/>
+    <circle cx="0" cy="18" r="11" fill="#9c7350"/>
+    <ellipse cx="0" cy="20" rx="7" ry="5" fill="#e3cfa6"/>
+    <circle cx="-3" cy="19" r="1.6" fill="#2a1a10"/><circle cx="3" cy="19" r="1.6" fill="#2a1a10"/>
+  </g>
+  <text x="168" y="392" font-size="13" fill="#fff1c4" font-weight="700">Pokey grabs ON the beat:</text>
+  <text x="168" y="408" font-size="13" fill="#fff1c4">his note rings + the thread flares</text>
+
+  <!-- path arrows of the fall (dashed arc) -->
+  <path d="M100 160 Q120 190 136 200 M152 214 Q172 244 186 254 M204 268 Q224 300 238 310" fill="none" stroke="#ffcf6a" stroke-width="1" stroke-dasharray="2 4" opacity="0.7"/>
+
+  <!-- stalactite and drip swelling -->
+  <path d="M312 26 L322 26 L317 70 Z" fill="#2d3f3a"/>
+  <path d="M317 76 q-6 9 0 13 q6 -4 0 -13 Z" fill="#a8dcef"/>
+  <text x="270" y="102" font-size="12" fill="#a8dcef">drip swells a</text>
+  <text x="270" y="116" font-size="12" fill="#a8dcef">full bar, falls</text>
+  <text x="270" y="130" font-size="12" fill="#a8dcef">on beat 4</text>
+
+  <text x="276" y="200" font-size="12" fill="#9fe8d0">next bar,</text>
+  <text x="276" y="214" font-size="12" fill="#9fe8d0">pre-lit faint</text>
+
+  <!-- played label -->
+  <text x="40" y="232" font-size="12" fill="#ffd98a">played notes</text>
+  <text x="40" y="246" font-size="12" fill="#ffd98a">stay lit: his</text>
+  <text x="40" y="260" font-size="12" fill="#ffd98a">song in light</text>
+
+  <!-- beat pulse near Pokey: 4 dots -->
+  <g transform="translate(40 300)">
+    <text x="0" y="0" font-size="12" fill="#cfd8cc">every thread breathes</text>
+    <text x="0" y="14" font-size="12" fill="#cfd8cc">on the beat:</text>
+    <circle cx="8" cy="30" r="7" fill="#ffd98a"/>
+    <circle cx="30" cy="30" r="4" fill="#ffd98a" opacity="0.6"/>
+    <circle cx="48" cy="30" r="4" fill="#ffd98a" opacity="0.6"/>
+    <circle cx="66" cy="30" r="4" fill="#ffd98a" opacity="0.6"/>
+    <text x="0" y="54" font-size="12" fill="#cfd8cc">1 (big)  2   3   4</text>
+  </g>
+
+  <text x="30" y="68" font-size="12" fill="#9fdcff">harmony row: clean phrases joined in</text>
+  <text x="6" y="150" font-size="12" fill="#ffd98a">long held note</text>
+  <text x="6" y="164" font-size="12" fill="#ffd98a">(top ledge)</text>
+  <!-- floor and exit -->
+  <path d="M0 470 Q60 458 130 466 Q200 474 260 464 Q330 454 390 462 V520 H0 Z" fill="#1b2a27"/>
+  <ellipse cx="350" cy="458" rx="26" ry="7" fill="#3a2f22"/>
+  <ellipse cx="350" cy="452" rx="22" ry="8" fill="#6b5a3a"/>
+  <circle cx="350" cy="450" r="16" fill="url(#faint)"/>
+  <text x="208" y="494" font-size="12" fill="#e8e0c8">last note: floor cap on the</text>
+  <text x="208" y="508" font-size="12" fill="#e8e0c8">downbeat, final chord, way out</text>
+
+  <!-- Dot -->
+  <g transform="translate(372 432)">
+    <ellipse cx="0" cy="0" rx="7" ry="4" fill="#3fbf8f"/>
+    <path d="M-1 -3 L-8 -12 M1 -3 L6 -12" stroke="#bff3dd" stroke-width="2"/>
+    <path d="M7 0 L14 -1" stroke="#e8e0c8" stroke-width="1.5"/>
+  </g>
+  <text x="318" y="436" font-size="12" fill="#3fbf8f" text-anchor="end">Dot</text>
+</svg>
+
+<svg width="390" height="132" viewBox="0 0 390 132" xmlns="http://www.w3.org/2000/svg">
+  <text x="16" y="16" font-size="13" fill="#ffd98a" font-weight="700">The tune's shape IS the level's shape (pitch = height)</text>
+  <line x1="16" y1="112" x2="374" y2="112" stroke="#33463f"/>
+  <!-- three rising steps with holds, then the fall home -->
+  <polyline points="20,100 40,94 60,88 80,88 100,88  120,80 140,72 160,64 180,64 200,64  220,56 240,48 252,44 262,36 282,36 296,36  312,52 328,68 344,84 360,100 372,104"
+    fill="none" stroke="#ffcf6a" stroke-width="2.5" stroke-linejoin="round"/>
+  <g fill="#7fd6ff"><rect x="80" y="84" width="20" height="8" rx="3"/><rect x="180" y="60" width="20" height="8" rx="3"/><rect x="262" y="32" width="34" height="8" rx="3"/></g>
+  <circle cx="336" cy="76" r="6" fill="#fff1c4"/>
+  <text x="18" y="128" font-size="12" fill="#cfd8cc">rain</text>
+  <text x="120" y="128" font-size="12" fill="#cfd8cc">thunder</text>
+  <text x="218" y="128" font-size="12" fill="#cfd8cc">thorn (late note)</text>
+  <text x="326" y="128" font-size="12" fill="#cfd8cc">home</text>
+  <text x="326" y="98" font-size="12" fill="#fff1c4" text-anchor="end">you are here</text>
+  <text x="16" y="36" font-size="12" fill="#7fd6ff">blue: a held note = stand still</text>
+</svg>
+
+<div class="legend">
+  <div><span class="k" style="background:#ffcf6a"></span>Gold: notes he played, on time. A clean phrase adds a layer.</div>
+  <div><span class="k" style="background:#9fe8d0"></span>Faint teal: the next bar of the score, lit a bar early.</div>
+  <div><span class="k" style="background:#7fd6ff"></span>Blue row: the harmony that joined. All seen with sound off.</div>
+</div>
+</body>
+</html>

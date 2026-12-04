@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Hum Along sketch</title>
+<style>
+  :root { --bg:#0b0f14; --ink:#e9e4d4; --dim:#9aa3a8; --gold:#ffd166; --pale:#8fb8d8; --moss:#2f4a32; --root:#4a3626; --water:#123044; --drip:#bfe3f0; }
+  html, body { margin:0; padding:0; background:var(--bg); }
+  body { width:390px; height:844px; overflow:hidden; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); }
+  .page { width:390px; height:844px; position:relative; }
+  h1 { margin:0; padding:14px 16px 2px; font-size:19px; line-height:1.2; }
+  .sub { padding:0 16px; font-size:13px; color:var(--dim); line-height:1.3; }
+  svg { display:block; }
+  .panel { position:absolute; left:16px; right:16px; top:auto; bottom:12px; font-size:12px; line-height:1.35; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  td, th { padding:3px 4px; border-bottom:1px solid #22303a; text-align:left; vertical-align:top; }
+  th { color:var(--dim); font-weight:600; }
+  .k { color:var(--gold); font-weight:600; }
+  .note { margin-top:6px; color:var(--dim); }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>"Hum Along": verse 2, the hush</h1>
+  <div class="sub">Pokey creeps under a root. Each glowworm thread he brushes on the beat hums. A drip is coming: he stops for one beat, then creeps on.</div>
+
+  <svg width="390" height="500" viewBox="0 0 390 500" aria-label="sketch">
+    <defs>
+      <radialGradient id="glowG" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffd166" stop-opacity=".55"/>
+        <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="glowP" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#8fb8d8" stop-opacity=".35"/>
+        <stop offset="100%" stop-color="#8fb8d8" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="cave" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#151c22"/><stop offset="100%" stop-color="#0b0f14"/>
+      </linearGradient>
+    </defs>
+    <rect x="0" y="0" width="390" height="530" fill="url(#cave)"/>
+    <!-- ceiling rock -->
+    <path d="M0 0 H390 V40 Q350 58 310 44 Q270 30 230 50 Q190 66 150 46 Q110 30 70 52 Q35 68 0 48 Z" fill="#1d262c"/>
+    <!-- stalactite with drip (ahead) -->
+    <path d="M300 44 L318 44 L309 112 Z" fill="#2a343a"/>
+
+    <!-- the root (the road) -->
+    <path d="M0 132 Q100 120 200 130 T390 128" stroke="var(--root)" stroke-width="12" fill="none" stroke-linecap="round"/>
+
+    <!-- threads behind Pokey: played -->
+    <!-- gold thread 1 -->
+    <circle cx="28" cy="226" r="26" fill="url(#glowG)"/>
+    <line x1="28" y1="130" x2="28" y2="222" stroke="var(--gold)" stroke-width="2.5"/>
+    <circle cx="28" cy="226" r="5" fill="var(--gold)"/>
+    <!-- gold thread 2 -->
+    <circle cx="76" cy="226" r="26" fill="url(#glowG)"/>
+    <line x1="76" y1="128" x2="76" y2="222" stroke="var(--gold)" stroke-width="2.5"/>
+    <circle cx="76" cy="226" r="5" fill="var(--gold)"/>
+    <circle cx="76" cy="226" r="16" fill="none" stroke="var(--gold)" stroke-width="1.5" opacity=".6"/>
+    <!-- pale (soft, off-beat) thread 3 -->
+    <circle cx="124" cy="226" r="20" fill="url(#glowP)"/>
+    <line x1="124" y1="127" x2="124" y2="222" stroke="var(--pale)" stroke-width="2" opacity=".8"/>
+    <circle cx="124" cy="226" r="4" fill="var(--pale)"/>
+
+    <!-- Pokey hanging under the root at thread 4 -->
+    <g transform="translate(172 128)">
+      <line x1="-9" y1="2" x2="-6" y2="26" stroke="#7a5a3c" stroke-width="5" stroke-linecap="round"/>
+      <line x1="9" y1="2" x2="6" y2="26" stroke="#7a5a3c" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="0" cy="46" rx="17" ry="23" fill="#7a5a3c"/>
+      <ellipse cx="0" cy="22" rx="12" ry="10" fill="#8b6a4a"/>
+      <ellipse cx="0" cy="23" rx="8" ry="5" fill="#d8c4a0"/>
+      <circle cx="-4" cy="22" r="1.6" fill="#1a120c"/><circle cx="4" cy="22" r="1.6" fill="#1a120c"/>
+      <line x1="-8" y1="64" x2="-10" y2="74" stroke="#7a5a3c" stroke-width="5" stroke-linecap="round"/>
+      <line x1="8" y1="64" x2="10" y2="74" stroke="#7a5a3c" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <!-- thread 4: ringing true right now -->
+    <circle cx="190" cy="226" r="30" fill="url(#glowG)"/>
+    <line x1="190" y1="129" x2="190" y2="222" stroke="var(--gold)" stroke-width="3"/>
+    <circle cx="190" cy="226" r="6" fill="var(--gold)"/>
+    <circle cx="190" cy="226" r="22" fill="none" stroke="var(--gold)" stroke-width="2"/>
+    <circle cx="190" cy="226" r="34" fill="none" stroke="var(--gold)" stroke-width="1" opacity=".5"/>
+
+    <!-- thread 5 ahead: bead sliding down -->
+    <line x1="238" y1="129" x2="238" y2="222" stroke="#5d6b5a" stroke-width="2"/>
+    <circle cx="238" cy="200" r="5" fill="#fff3c4"/>
+    <circle cx="238" cy="200" r="10" fill="url(#glowG)"/>
+    <circle cx="238" cy="225" r="3" fill="#5d6b5a"/>
+
+    <!-- REST: drip lane -->
+    <ellipse cx="309" cy="118" rx="6" ry="8" fill="var(--drip)"/>
+    <line x1="309" y1="136" x2="309" y2="430" stroke="var(--drip)" stroke-width="1" stroke-dasharray="3 6" opacity=".45"/>
+    <!-- thread 6 beyond the drip -->
+    <line x1="352" y1="128" x2="352" y2="222" stroke="#5d6b5a" stroke-width="2"/>
+    <circle cx="352" cy="225" r="3" fill="#5d6b5a"/>
+
+    <!-- Dot at his shoulder, counting with wing flashes -->
+    <g transform="translate(140 300)">
+      <ellipse cx="0" cy="0" rx="9" ry="6" fill="#e86a5a"/>
+      <ellipse cx="-8" cy="-6" rx="8" ry="4" fill="#ffd166" opacity=".9"/>
+      <ellipse cx="8" cy="-6" rx="8" ry="4" fill="#ffd166" opacity=".9"/>
+    </g>
+    <g font-size="13" font-weight="700">
+      <circle cx="122" cy="330" r="9" fill="#3a3320"/><text x="118" y="335" fill="var(--dim)">1</text>
+      <circle cx="142" cy="330" r="9" fill="var(--gold)"/><text x="138" y="335" fill="#1a1406">2</text>
+      <circle cx="162" cy="330" r="9" fill="#3a3320"/><text x="158" y="335" fill="var(--dim)">3</text>
+    </g>
+
+    <!-- pool -->
+    <path d="M0 440 Q195 428 390 440 V530 H0 Z" fill="var(--water)"/>
+    <path d="M20 452 Q60 448 100 452 M180 458 Q230 454 280 458 M300 470 Q340 466 380 470" stroke="#2a5a74" stroke-width="2" fill="none"/>
+    <path d="M0 440 Q40 430 70 438 L70 450 L0 450 Z" fill="var(--moss)"/>
+
+    <!-- labels -->
+    <g font-size="12" fill="var(--ink)">
+      <text x="8" y="262" fill="var(--gold)">gold = rang true</text>
+      <text x="8" y="280" fill="var(--pale)">pale = off-beat, soft, no harm</text>
+      <text x="200" y="176" fill="#fff3c4">bead reaches</text>
+      <text x="200" y="190" fill="#fff3c4">tip ON the beat</text>
+      <text x="252" y="252">drip swells a</text>
+      <text x="252" y="266">full bar, falls on 3</text>
+      <text x="252" y="284" fill="var(--gold)" font-weight="700">REST: stop 1 beat</text>
+      <text x="252" y="298" fill="var(--gold)" font-weight="700">then creep on</text>
+      <text x="182" y="330" fill="var(--dim)">Dot's wings flash the count</text>
+      <text x="16" y="380" fill="var(--dim)">threads 81 px apart (Easy 94): his creep x 1 beat,</text>
+      <text x="16" y="396" fill="var(--dim)">so a steady, calm creep plays the tune.</text>
+      <text x="16" y="418" fill="var(--dim)">pool: a splash, back to phrase start, no heart</text>
+    </g>
+    <!-- creep arrow (sketch label only) -->
+    <path d="M150 112 H220" stroke="var(--dim)" stroke-width="1.5" marker-end="url(#ah)" fill="none"/>
+    <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="var(--dim)"/></marker></defs>
+    <text x="150" y="106" font-size="11" fill="var(--dim)">creep</text>
+  </svg>
+
+  <div class="panel">
+    <table>
+      <tr><th></th><th>Easy</th><th>Normal</th></tr>
+      <tr><td>beat (3 a bar)</td><td>1.10 s</td><td>0.95 s</td></tr>
+      <tr><td>true window</td><td>&plusmn;250 ms</td><td>&plusmn;150 ms</td></tr>
+      <tr><td>off-beat note</td><td>soft note, nothing lost</td><td>same</td></tr>
+      <tr><td>drip tell</td><td>a full bar, 1 lane</td><td>a full bar, up to 2</td></tr>
+      <tr><td>drip hit</td><td colspan="2">a heart; back to phrase start (&lt; 2 s)</td></tr>
+    </table>
+    <div class="note"><span class="k">Sound off:</span> threads pulse on every beat, the bead counts down in the world, gold ring = true. <span class="k">Grown-ups:</span> true/total per verse, the off-beat high line plays the harmony, the exit replays your song.</div>
+  </div>
+</div>
+</body>
+</html>

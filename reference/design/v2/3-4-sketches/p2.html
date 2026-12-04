@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Sing It Back</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #07090c; }
+  body { width: 390px; height: 844px; overflow: hidden; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; color: #e8e2c8; }
+  .top { position: absolute; left: 0; top: 0; width: 390px; padding: 14px 16px 0; box-sizing: border-box; }
+  h1 { margin: 0; font-size: 17px; line-height: 1.2; color: #ffe38a; }
+  .sub { margin-top: 3px; font-size: 12.5px; line-height: 1.35; color: #b9b39a; }
+  svg { position: absolute; left: 0; top: 0; }
+  .foot { position: absolute; left: 0; bottom: 0; width: 390px; padding: 0 16px 14px; box-sizing: border-box; font-size: 12px; line-height: 1.4; color: #cfc8ab; }
+  .foot b { color: #ffe38a; font-weight: 600; }
+  .row { display: flex; gap: 8px; margin-top: 5px; }
+  svg text { paint-order: stroke; stroke: #07090c; stroke-width: 4px; stroke-linejoin: round; }
+  .chip { flex: 1; background: #141a17; border: 1px solid #2a3a2e; border-radius: 8px; padding: 6px 7px; }
+</style>
+</head>
+<body>
+<svg width="390" height="844" viewBox="0 0 390 844" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe38a" stop-opacity=".85"/>
+      <stop offset=".35" stop-color="#f2c34e" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#f2c34e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dim" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#8fa9a0" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#8fa9a0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cave" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1013"/>
+      <stop offset=".6" stop-color="#0d1512"/>
+      <stop offset="1" stop-color="#101a12"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="390" height="844" fill="url(#cave)"/>
+  <g transform="translate(0 26)">
+  <!-- ceiling with stalactites -->
+  <path d="M0 96 L390 96 L390 132 L372 132 L362 160 L352 132 L318 132 L310 150 L300 132 L250 132 L240 172 L230 132 L176 132 L168 148 L160 132 L104 132 L96 158 L88 132 L40 132 L32 150 L24 132 L0 132 Z" fill="#1a221d"/>
+
+  <!-- the lit staircase: the tune's shape (dotted) -->
+  <path d="M30 560 L62 534 L94 500 L126 500 L158 476 L190 442 L222 452 L254 418 L286 384 L318 352" fill="none" stroke="#ffe38a" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 6"/>
+
+  <!-- THREADS. Lit (played) behind Pokey: x 30..190. Dim (ahead): 222..318 -->
+  <!-- rain: 1 2 3 -->
+  <g>
+    <circle cx="30" cy="560" r="30" fill="url(#glow)"/><line x1="30" y1="132" x2="30" y2="560" stroke="#f2c34e" stroke-width="2.5"/>
+    <circle cx="62" cy="534" r="30" fill="url(#glow)"/><line x1="62" y1="132" x2="62" y2="534" stroke="#f2c34e" stroke-width="2.5"/>
+    <circle cx="94" cy="500" r="32" fill="url(#glow)"/><line x1="94" y1="132" x2="94" y2="500" stroke="#f2c34e" stroke-width="2.5"/>
+    <circle cx="126" cy="500" r="26" fill="url(#glow)"/><line x1="126" y1="132" x2="126" y2="500" stroke="#f2c34e" stroke-width="2.5"/>
+  </g>
+  <!-- thunder: 3 5 6 (Pokey on the 6) -->
+  <g>
+    <circle cx="158" cy="476" r="30" fill="url(#glow)"/><line x1="158" y1="132" x2="158" y2="476" stroke="#f2c34e" stroke-width="2.5"/>
+    <circle cx="190" cy="442" r="42" fill="url(#glow)"/><line x1="190" y1="132" x2="190" y2="442" stroke="#ffe38a" stroke-width="3"/>
+  </g>
+  <!-- ahead: dim, breathing on the pulse -->
+  <g>
+    <circle cx="222" cy="452" r="18" fill="url(#dim)"/><line x1="222" y1="172" x2="222" y2="452" stroke="#6f8780" stroke-width="2" stroke-dasharray="1 4"/>
+    <circle cx="254" cy="418" r="18" fill="url(#dim)"/><line x1="254" y1="132" x2="254" y2="418" stroke="#6f8780" stroke-width="2" stroke-dasharray="1 4"/>
+    <circle cx="286" cy="384" r="18" fill="url(#dim)"/><line x1="286" y1="132" x2="286" y2="384" stroke="#6f8780" stroke-width="2" stroke-dasharray="1 4"/>
+    <circle cx="318" cy="352" r="18" fill="url(#dim)"/><line x1="318" y1="132" x2="318" y2="352" stroke="#6f8780" stroke-width="2" stroke-dasharray="1 4"/>
+  </g>
+
+  <!-- the pulse ring where he just sang -->
+  <circle cx="190" cy="442" r="54" fill="none" stroke="#ffe38a" stroke-opacity=".55" stroke-width="1.5"/>
+  <circle cx="190" cy="442" r="66" fill="none" stroke="#ffe38a" stroke-opacity=".22" stroke-width="1"/>
+
+  <!-- POKEY hanging on the thread (small brown sloth) -->
+  <g transform="translate(190 470)">
+    <ellipse cx="0" cy="10" rx="15" ry="20" fill="#7a5233"/>
+    <circle cx="0" cy="-14" r="11" fill="#8a6040"/>
+    <ellipse cx="0" cy="-13" rx="8" ry="6" fill="#d8bf95"/>
+    <ellipse cx="-4" cy="-14" rx="2.6" ry="1.8" fill="#3a2414"/>
+    <ellipse cx="4" cy="-14" rx="2.6" ry="1.8" fill="#3a2414"/>
+    <path d="M-10 -2 Q-10 -22 -3 -30" stroke="#7a5233" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M10 -2 Q10 -22 3 -30" stroke="#7a5233" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M-8 26 L-11 38 M8 26 L11 38" stroke="#7a5233" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- DRIP over the next-but-one thread: swelling, falls on 3 -->
+  <ellipse cx="240" cy="180" rx="4" ry="6" fill="#9fd3dc"/>
+  <ellipse cx="240" cy="214" rx="3" ry="5" fill="#9fd3dc" opacity=".55"/>
+  <ellipse cx="240" cy="246" rx="2.5" ry="4" fill="#9fd3dc" opacity=".3"/>
+
+  <!-- DOT in the lit part, behind him: she stays in the light -->
+  <g transform="translate(70 452)">
+    <ellipse cx="0" cy="0" rx="9" ry="5" fill="#3fbf8a"/>
+    <circle cx="8" cy="-3" r="4.5" fill="#2fa778"/>
+    <path d="M12 -3 L24 -5" stroke="#d8d0a0" stroke-width="1.5"/>
+    <path d="M-3 -3 Q-10 -16 2 -14 Z" fill="#a8e8cf" opacity=".85"/>
+    <path d="M-10 1 L-18 4 L-11 4 Z" fill="#2fa778"/>
+  </g>
+
+  <!-- moss floor: a miss lands here, never a pit -->
+  <path d="M0 640 Q40 628 90 636 Q150 646 200 632 Q260 620 320 634 Q360 642 390 630 L390 682 L0 682 Z" fill="#23402a"/>
+  <path d="M0 640 Q40 628 90 636 Q150 646 200 632 Q260 620 320 634 Q360 642 390 630" fill="none" stroke="#4f7a49" stroke-width="3"/>
+  <!-- the high ledge, the exit after the fall home -->
+  <rect x="340" y="344" width="50" height="18" rx="5" fill="#2b3a2c"/>
+
+  <!-- labels -->
+  <g font-size="11.5" fill="#ffe38a" font-family="-apple-system, Segoe UI, Roboto, sans-serif">
+    <text x="18" y="592">slow</text><text x="52" y="566">the</text><text x="80" y="534">RAIN</text>
+    <text x="140" y="508">slow</text><text x="161" y="560">the THUN-</text>
+  </g>
+  <g font-size="11.5" fill="#8fa9a0" font-family="-apple-system, Segoe UI, Roboto, sans-serif">
+    <text x="214" y="482">-der</text><text x="246" y="446">slow</text><text x="279" y="412">the</text><text x="302" y="380">THORN</text>
+  </g>
+  <g font-size="11" fill="#cfc8ab" font-family="-apple-system, Segoe UI, Roboto, sans-serif">
+    <text x="100" y="420" text-anchor="middle">he sang these:</text>
+    <text x="100" y="434" text-anchor="middle">they stay lit</text>
+    <text x="300" y="300" text-anchor="middle">ahead: dim, they</text>
+    <text x="300" y="314" text-anchor="middle">only breathe the pulse</text>
+    <text x="252" y="196">drip falls on 3:</text>
+    <text x="252" y="210">hold still on the rest</text>
+    <text x="70" y="478" text-anchor="middle">Dot waits</text>
+    <text x="70" y="491" text-anchor="middle">in the light</text>
+    <text x="195" y="634" text-anchor="middle" font-size="11" fill="#a9c79c">a miss drops onto moss; the phrase replays from its stone</text>
+    <text x="365" y="338" text-anchor="middle">exit</text>
+  </g>
+  </g>
+</svg>
+
+<div class="top">
+  <h1>"Sing It Back": the song from memory</h1>
+  <div class="sub">At the last stone the glowworms stay silent. Pokey climbs Meeca's lullaby from memory: every thread caught on the pulse hums its note and stays lit behind him.</div>
+</div>
+
+<div class="foot">
+  <div style="margin-bottom:2px">Seen pulse, sound off works: <b>SLOW</b> &middot; the &middot; <b>RAIN</b></div>
+  <div class="row">
+    <div class="chip"><b>Listen</b><br>stand still on a stone: the threads sing the call</div>
+    <div class="chip"><b>Sing</b><br>grab each thread on the pulse: it rings and stays lit</div>
+    <div class="chip"><b>Hold</b><br>hang still on the long note: that's the rest</div>
+  </div>
+</div>
+</body>
+</html>
