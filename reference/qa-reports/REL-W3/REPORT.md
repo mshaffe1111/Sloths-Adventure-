@@ -61,6 +61,19 @@ up to PROVEN.walk = 24 seed builds, then it throws 'no seed of 24 ... builds cle
 (ENG-DROP-a: 'hazard.untaught (normal): a hurt drop at x 588..678'; ENG-THORN's lane), so the page's main thread runs all 24 builds.
 **The lead's ruling (12:43 PM ET): this build does NOT go on Matt's link** (his link, from a15fc4993, starts 3-1 Normal).
 
+## Start time vs Matt's current link (the lead's ask, 1:02 PM ET; `firstframe.mjs`, logs/firstframe-t-w3-vs-a15fc4993.txt)
+Playable = the first moment the page holds 20+ frames a second; 390x844, fresh save, interleaved, 2 runs each; 1-1 and 3-1 open on a story
+card (timed from the Skip tap), 3-2 has none (timed from navigation start). a15fc4993's link built the same way (build.py, EXIT 0, 417 files).
+| stage | t-w3 49e81fbf2 | a15fc4993 (Matt's link) |
+|---|---|---|
+| 1-1 Normal | 5.8 / 5.0 s | 5.4 / 5.2 s |
+| 3-2 Normal | 4.6 / 4.2 s | 4.4 / 4.6 s |
+| 3-2 Easy | 4.3 / 4.0 s | 4.2 / 3.9 s |
+| 3-1 Easy | 9.8 / 8.4 s | 9.7 / 9.9 s |
+| 3-1 Normal | NO stage frame in 62 s (x2) | 8.0 / 9.3 s |
+No slower except 3-1 Normal. 3-1 is the slowest start on both (~9 s after the tap on this container). The first run of this tool timed the
+story card's canvas, not the stage (logs/firstframe-INVALID-story-card-timed.txt): not a result.
+
 ## Step 5: the whole suite
 **NOT RUN, by the lead's ruling (12:43 PM ET):** on this head every every-stage test runs 3-1 Normal's 24-seed walk and the run would be
 thrown away when ENG-THORN lands. It runs once, after t-eng-thorn and t-eng-route are merged (EXACT NEXT STEP).

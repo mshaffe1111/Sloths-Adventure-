@@ -1,0 +1,21 @@
+t-w3@49e81fbf2 1-1 normal #1: load 1122 ms, first frame 706 ms, busy 327 ms before it, 241 frames in the next 5 s, page errors 0
+t-w3@49e81fbf2 3-2 normal #1: load 747 ms, first frame 1597 ms, busy 758 ms before it, 172 frames in the next 5 s, page errors 0
+t-w3@49e81fbf2 3-2 easy #1: load 740 ms, first frame 1539 ms, busy 861 ms before it, 176 frames in the next 5 s, page errors 0
+t-w3@49e81fbf2 3-1 easy #1: load 618 ms, first frame 744 ms, busy 278 ms before it, 138 frames in the next 5 s, page errors 0
+t-w3@49e81fbf2 3-1 normal #1: load 683 ms, first frame 765 ms, busy 267 ms before it, 145 frames in the next 5 s, page errors 0
+a15fc4993 1-1 normal #1: load 709 ms, first frame 746 ms, busy 338 ms before it, 237 frames in the next 5 s, page errors 0
+a15fc4993 3-2 normal #1: load 760 ms, first frame 2192 ms, busy 864 ms before it, 183 frames in the next 5 s, page errors 0
+a15fc4993 3-2 easy #1: load 751 ms, first frame 2102 ms, busy 773 ms before it, 187 frames in the next 5 s, page errors 0
+a15fc4993 3-1 easy #1: load 612 ms, first frame 686 ms, busy 262 ms before it, 146 frames in the next 5 s, page errors 0
+a15fc4993 3-1 normal #1: load 659 ms, first frame 775 ms, busy 250 ms before it, 154 frames in the next 5 s, page errors 0
+t-w3@49e81fbf2 1-1 normal #2: load 638 ms, first frame 657 ms, busy 206 ms before it, 246 frames in the next 5 s, page errors 0
+t-w3@49e81fbf2 3-2 normal #2: load 716 ms, first frame 1574 ms, busy 481 ms before it, 158 frames in the next 5 s, page errors 0
+t-w3@49e81fbf2 3-2 easy #2: load 770 ms, first frame 2097 ms, busy 765 ms before it, 187 frames in the next 5 s, page errors 0
+t-w3@49e81fbf2 3-1 easy #2: load 659 ms, first frame 759 ms, busy 276 ms before it, 150 frames in the next 5 s, page errors 0
+t-w3@49e81fbf2 3-1 normal #2: load 1003 ms, first frame 729 ms, busy 149 ms before it, 149 frames in the next 5 s, page errors 0
+a15fc4993 1-1 normal #2: load 708 ms, first frame 742 ms, busy 330 ms before it, 239 frames in the next 5 s, page errors 0
+a15fc4993 3-2 normal #2: load 913 ms, first frame 2387 ms, busy 940 ms before it, 174 frames in the next 5 s, page errors 0
+a15fc4993 3-2 easy #2: load 680 ms, first frame 1774 ms, busy 665 ms before it, 156 frames in the next 5 s, page errors 0
+a15fc4993 3-1 easy #2: load 719 ms, first frame 832 ms, busy 286 ms before it, 144 frames in the next 5 s, page errors 0
+a15fc4993 3-1 normal #2: load 859 ms, first frame 965 ms, busy 305 ms before it, 137 frames in the next 5 s, page errors 0
+EXIT 0
