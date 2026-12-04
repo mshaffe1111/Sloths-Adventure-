@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" font-family="sans-serif">
+  <defs>
+    <linearGradient id="cold" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#0d1622"/>
+      <stop offset="0.72" stop-color="#132232"/>
+      <stop offset="0.74" stop-color="#3a2c10"/>
+      <stop offset="1" stop-color="#5a4314"/>
+    </linearGradient>
+    <linearGradient id="pulse" x1="0" x2="1">
+      <stop offset="0" stop-color="#e0603a" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#e0603a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="390" height="844" fill="url(#cold)"/>
+
+  <!-- title -->
+  <rect x="0" y="0" width="390" height="92" fill="#000" opacity="0.55"/>
+  <text x="195" y="34" fill="#fff" font-size="20" font-weight="bold" text-anchor="middle">Beat 5: the first chase</text>
+  <text x="195" y="62" fill="#e8d9a8" font-size="15" text-anchor="middle">The leaves crunched. It woke. Go!</text>
+  <text x="195" y="82" fill="#9fb3c8" font-size="14" text-anchor="middle">(phone upright, 390 x 844)</text>
+
+  <!-- edge pulse on the hunter's side -->
+  <rect x="0" y="92" width="34" height="752" fill="url(#pulse)"/>
+  <circle cx="18" cy="420" r="12" fill="none" stroke="#fff" stroke-width="2"/>
+  <circle cx="14" cy="420" r="3" fill="#fff"/><circle cx="22" cy="420" r="3" fill="#fff"/>
+  <text x="40" y="455" fill="#f2b8a2" font-size="14">edge pulse:</text>
+  <text x="40" y="472" fill="#f2b8a2" font-size="14">both eyes = hunting</text>
+
+  <!-- roof roots (the hunter's track) -->
+  <rect x="0" y="92" width="282" height="60" fill="#1d1712"/>
+  <path d="M0 150 C60 165 110 140 170 158 S250 150 282 156" stroke="#4a3624" stroke-width="12" fill="none"/>
+  <path d="M0 132 C70 120 140 142 282 128" stroke="#3a2a1c" stroke-width="8" fill="none"/>
+  <text x="120" y="118" fill="#c9b79a" font-size="14">its roof roots</text>
+
+  <!-- the old vine bud, hunting -->
+  <path d="M90 158 C95 200 80 230 92 262" stroke="#3f5a2a" stroke-width="10" fill="none"/>
+  <ellipse cx="94" cy="282" rx="34" ry="26" fill="#4d6b2e" stroke="#2b3d18" stroke-width="3"/>
+  <path d="M62 270 l-12 -8 M64 292 l-14 4 M126 270 l12 -8 M124 294 l14 4 M94 308 l0 14" stroke="#e07a3a" stroke-width="3"/>
+  <circle cx="83" cy="278" r="7" fill="#ffe36b"/><circle cx="105" cy="278" r="7" fill="#ffe36b"/>
+  <circle cx="84" cy="279" r="3" fill="#000"/><circle cx="106" cy="279" r="3" fill="#000"/>
+  <text x="44" y="345" fill="#ffd3b8" font-size="14">THE OLD VINE</text>
+  <text x="44" y="362" fill="#ffd3b8" font-size="14">slides after him (150/s)</text>
+  <path d="M140 250 l40 0 m-10 -7 l10 7 l-10 7" stroke="#ffd3b8" stroke-width="2" fill="none"/>
+
+  <!-- glowworm hall beyond the border -->
+  <line x1="286" y1="92" x2="286" y2="844" stroke="#f3d27a" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="292" y="112" fill="#f3d27a" font-size="14">border</text>
+  <g fill="#ffe680">
+    <line x1="310" y1="92" x2="310" y2="150" stroke="#c9a94a"/><circle cx="310" cy="152" r="5"/>
+    <line x1="332" y1="92" x2="332" y2="175" stroke="#c9a94a"/><circle cx="332" cy="177" r="5"/>
+    <line x1="354" y1="92" x2="354" y2="140" stroke="#c9a94a"/><circle cx="354" cy="142" r="5"/>
+    <line x1="374" y1="92" x2="374" y2="165" stroke="#c9a94a"/><circle cx="374" cy="167" r="5"/>
+  </g>
+  <text x="296" y="210" fill="#ffe9a8" font-size="14">glowworms</text>
+  <text x="296" y="227" fill="#ffe9a8" font-size="14">(safe)</text>
+
+  <!-- the door arch -->
+  <path d="M300 640 L300 520 Q337 470 374 520 L374 640" fill="#ffd970" opacity="0.35" stroke="#ffd970" stroke-width="4"/>
+  <text x="337" y="590" fill="#fff6d0" font-size="15" text-anchor="middle">DOOR</text>
+
+  <!-- floor: dry leaves in the ground, moss in the hall -->
+  <rect x="0" y="640" width="286" height="204" fill="#1a140e"/>
+  <rect x="286" y="640" width="104" height="204" fill="#2f4a22"/>
+  <g fill="#8a6a3a">
+    <ellipse cx="30" cy="642" rx="12" ry="4"/><ellipse cx="70" cy="644" rx="10" ry="3"/><ellipse cx="110" cy="641" rx="13" ry="4"/>
+    <ellipse cx="150" cy="643" rx="11" ry="3"/><ellipse cx="190" cy="642" rx="12" ry="4"/><ellipse cx="235" cy="644" rx="12" ry="3"/>
+    <ellipse cx="270" cy="642" rx="9" ry="3"/>
+  </g>
+  <text x="20" y="690" fill="#d8b98a" font-size="14">dry leaves: every step crunches</text>
+
+  <!-- noise rings behind Pokey -->
+  <circle cx="150" cy="640" r="22" fill="none" stroke="#fff" stroke-width="2" opacity="0.7"/>
+  <circle cx="150" cy="640" r="40" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.4"/>
+  <text x="104" y="580" fill="#fff" font-size="14">crunch (ring)</text>
+
+  <!-- Pokey with Dot in his fur -->
+  <ellipse cx="225" cy="618" rx="24" ry="22" fill="#7a5230"/>
+  <circle cx="240" cy="604" r="11" fill="#9a6d42"/>
+  <circle cx="244" cy="602" r="2" fill="#000"/>
+  <circle cx="214" cy="600" r="5" fill="#3fc6c0"/>
+  <text x="168" y="755" fill="#f1e2c8" font-size="15">POKEY walks (200/s)</text>
+  <text x="168" y="773" fill="#f1e2c8" font-size="14">Dot hiding in his fur</text>
+  <path d="M252 618 l28 0 m-9 -7 l9 7 l-9 7" stroke="#f1e2c8" stroke-width="2.5" fill="none"/>
+
+  <!-- footer note -->
+  <text x="195" y="812" fill="#9fb3c8" font-size="14" text-anchor="middle">Reach the arch: it stops at the line.</text>
+  <text x="195" y="830" fill="#9fb3c8" font-size="14" text-anchor="middle">Caught: a soft tangle, back to the door.</text>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" font-family="sans-serif">
+  <rect width="390" height="844" fill="#0d1412"/>
+  <!-- title -->
+  <text x="195" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#f3e9c6">Beat 5: the first chase</text>
+  <text x="195" y="56" text-anchor="middle" font-size="14" fill="#c9bf9f">(the best thing: run to the light)</text>
+
+  <!-- roof -->
+  <rect x="0" y="70" width="390" height="70" fill="#1c2420"/>
+  <!-- dark roof glowworms near the head (left) -->
+  <g fill="#3a3a30">
+    <circle cx="40" cy="150" r="3"/><circle cx="70" cy="158" r="3"/><circle cx="100" cy="148" r="3"/><circle cx="130" cy="156" r="3"/>
+  </g>
+  <!-- lit glowworms ahead near the door (right) -->
+  <g fill="#ffd45a">
+    <circle cx="250" cy="150" r="3"/><circle cx="280" cy="160" r="3"/><circle cx="310" cy="148" r="4"/><circle cx="340" cy="158" r="4"/><circle cx="365" cy="150" r="4"/>
+  </g>
+  <text x="18" y="182" font-size="14" fill="#8f8a74">glowworms go dark</text>
+  <text x="18" y="198" font-size="14" fill="#8f8a74">around its head</text>
+
+  <!-- vine body along roof -->
+  <path d="M0 132 C60 120 90 140 140 128 S 200 120 205 136" stroke="#4b5a2c" stroke-width="12" fill="none"/>
+  <g stroke="#7d8a46" stroke-width="3">
+    <line x1="30" y1="124" x2="24" y2="112"/><line x1="70" y1="128" x2="76" y2="114"/><line x1="110" y1="134" x2="104" y2="120"/><line x1="160" y1="124" x2="166" y2="110"/>
+  </g>
+  <!-- head: both eyes open, thorns bristling -->
+  <g>
+    <ellipse cx="205" cy="232" rx="34" ry="28" fill="#55652f"/>
+    <path d="M205 136 L205 206" stroke="#4b5a2c" stroke-width="10"/>
+    <g stroke="#a8b25a" stroke-width="3">
+      <line x1="174" y1="214" x2="160" y2="200"/><line x1="236" y1="214" x2="250" y2="200"/>
+      <line x1="171" y1="240" x2="154" y2="244"/><line x1="239" y1="240" x2="256" y2="244"/>
+      <line x1="190" y1="258" x2="184" y2="274"/><line x1="220" y1="258" x2="226" y2="274"/>
+    </g>
+    <circle cx="193" cy="228" r="7" fill="#ffe9a0"/><circle cx="193" cy="228" r="3" fill="#20140a"/>
+    <circle cx="217" cy="228" r="7" fill="#ffe9a0"/><circle cx="217" cy="228" r="3" fill="#20140a"/>
+  </g>
+  <text x="262" y="236" font-size="14" fill="#e8dcae">HUNTING:</text>
+  <text x="262" y="253" font-size="14" fill="#e8dcae">both eyes open,</text>
+  <text x="262" y="270" font-size="14" fill="#e8dcae">thorns up</text>
+  <text x="120" y="300" font-size="14" fill="#f0a070">tell: pulls back 1.0 s</text>
+  <text x="120" y="317" font-size="14" fill="#f0a070">(Easy 1.6 s), then comes</text>
+
+  <!-- left edge jagged pulse (vine side) -->
+  <path d="M0 340 L14 352 L0 364 L16 378 L0 392 L14 406 L0 420 L16 434 L0 448 L14 462 L0 476" stroke="#e06a4a" stroke-width="5" fill="none"/>
+  <text x="22" y="410" font-size="14" fill="#e06a4a">jagged pulse:</text>
+  <text x="22" y="427" font-size="14" fill="#e06a4a">vine this side</text>
+
+  <!-- right edge round warm glow (door side) -->
+  <ellipse cx="392" cy="560" rx="34" ry="120" fill="#ffcf5a" opacity="0.28"/>
+
+  <!-- floor -->
+  <rect x="0" y="640" width="390" height="204" fill="#18231b"/>
+  <rect x="0" y="636" width="390" height="10" fill="#3f6b3a"/>
+  <text x="140" y="672" font-size="14" fill="#9fc28f">moss: quiet</text>
+
+  <!-- cracked root behind, with noise rings -->
+  <path d="M20 600 L70 606 L76 596 L120 604" stroke="#7a5a3a" stroke-width="8" fill="none"/>
+  <path d="M70 598 L74 612" stroke="#f3e9c6" stroke-width="2"/>
+  <circle cx="72" cy="604" r="18" stroke="#f3e9c6" stroke-width="2" fill="none" opacity="0.8"/>
+  <circle cx="72" cy="604" r="34" stroke="#f3e9c6" stroke-width="2" fill="none" opacity="0.5"/>
+  <circle cx="72" cy="604" r="52" stroke="#f3e9c6" stroke-width="2" fill="none" opacity="0.25"/>
+  <text x="14" y="700" font-size="14" fill="#f3e9c6">CRACK! the root</text>
+  <text x="14" y="717" font-size="14" fill="#f3e9c6">he stood on</text>
+
+  <!-- Pokey running right -->
+  <ellipse cx="200" cy="618" rx="22" ry="17" fill="#7a5232"/>
+  <circle cx="216" cy="610" r="9" fill="#a07650"/>
+  <circle cx="220" cy="608" r="2" fill="#1a1008"/>
+  <text x="178" y="584" font-size="14" fill="#f3e9c6">Pokey</text>
+  <path d="M232 618 L290 618" stroke="#f3e9c6" stroke-width="3"/>
+  <path d="M290 618 L280 611 M290 618 L280 625" stroke="#f3e9c6" stroke-width="3"/>
+  <text x="230" y="700" font-size="14" fill="#f3e9c6">600 px to the</text>
+  <text x="230" y="717" font-size="14" fill="#f3e9c6">door: run ~3 s</text>
+
+  <!-- lantern stone door, right -->
+  <path d="M318 636 L318 548 Q348 512 378 548 L378 636 Z" fill="#3a3326"/>
+  <path d="M318 548 Q348 512 378 548" stroke="#ffd45a" stroke-width="5" fill="none"/>
+  <g fill="#ffd45a"><circle cx="322" cy="580" r="4"/><circle cx="374" cy="580" r="4"/><circle cx="322" cy="610" r="4"/><circle cx="374" cy="610" r="4"/></g>
+  <text x="300" y="500" font-size="14" fill="#ffd45a">lantern</text>
+  <text x="300" y="517" font-size="14" fill="#ffd45a">= safe</text>
+
+  <!-- bottom notes -->
+  <text x="14" y="762" font-size="14" fill="#c9bf9f">Chase 230 px/s Normal (he walks 200).</text>
+  <text x="14" y="782" font-size="14" fill="#c9bf9f">Easy 170 px/s: a held thumb always wins.</text>
+  <text x="14" y="802" font-size="14" fill="#c9bf9f">First catch costs no heart: it is the lesson.</text>
+  <text x="14" y="822" font-size="14" fill="#c9bf9f">At the light it recoils; roof floods yellow.</text>
+</svg>
