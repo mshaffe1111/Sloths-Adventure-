@@ -1,11 +1,11 @@
 # REL-W3: one line = 3-1's release line + t-ready-31 + direct 3-2 + the stump fix (branch t-w3)
 
-## EXACT NEXT STEP (stamped Fri Dec  4 17:40:00 EST 2026 by `TZ=America/New_York date`)
-STANDING BY for the lead's link round (about 6:15 PM ET; the lead builds that link in his own container). t-w3 = code **1f735659f**
-(81463da0d + t-tape31, tools only) + logs, pushed. Done: the landing (thorn + the list 781f2dd8 + stand-in seed 7), the link from
-81463da0d (built, smoke, stills, firstframe; NOT published), step 2 (every red named, table below), the drawcheck attribution (the stump
-fix's drawPerchArt; ENG-SKY31 owns the fix). Open: drawcheck 3-1-sky sideways FAILS (ENG-SKY31); step 5 (six shards on a frozen
-worktree) on the head the lead names after the sky fix; the gate defect (drawcheck PASSes on 0 scenarios played; the lead logged it).
+## EXACT NEXT STEP (stamped Fri Dec  4 18:28:38 EST 2026 by `TZ=America/New_York date`)
+WAITING for the lead's word on step 5 (six shards, a frozen worktree) on t-w3 code head **7b07986ea** (pushed; logs on top). The lead
+builds the link from 7b07986ea in his own container. 7b07986ea = 1f735659f (81463da0d + t-tape31) + the sky fix (origin/t-eng-sky e086cf654,
+code 1f4ad055c; the lead's 6:27 PM GO): 0 conflicts; tsc EXIT 0; veilVignette 6/6; weatherDrift 4/4; `DRAWCHECK_SCENARIOS=3-1,3-1-sky`
+PASS with ALL FOUR played (32-33 counted frames each, 196 platforms = seed 9): 3-1-sky sideways 6.74 (was 7.74), upright 7.09; 3-1
+sideways 5.67, upright 6.17 (logs/sky-*-7b07986ea*.txt). Open: the reds named below (engine-line lane), the drawcheck gate defect.
 
 ## Step 2: the reds of the landed line, named (the lead's 4:24 PM GO; no test edited; logs/reds/)
 | file | red | label | proof |
