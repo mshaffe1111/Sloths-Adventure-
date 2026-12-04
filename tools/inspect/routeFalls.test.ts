@@ -9,6 +9,8 @@ import '../../src/game/headlessDom.ts';
 import { generateAllLevels } from '../../src/game/worldsData.ts';
 import { PHYS } from '../../src/game/physics.ts';
 import { ROOT_SPEED } from '../../src/game/rope.ts';
+import { GLOW_STILL } from '../../src/game/zones.ts';
+import { darkRims, litAfter } from '../../src/game/gen2/dark.ts';
 import { findRoute, fallSec, fallsOnto, heldRoots, RUN } from './route.ts';
 import { findBeats, sampleRoute } from './beats.ts';
 import type { Stage } from './stages.ts';
@@ -19,7 +21,7 @@ let nextId = 1;
 const wood = (x: number, y: number, width: number, o: Partial<Platform> = {}): Platform => ({ id: nextId++, x, y, width, height: 24, type: 'solid', style: 'branch', ...o }) as Platform;
 
 /**
- * A toy tower that travels DOWN, laid as 3-1's is: `storeys` floors `drop` px apart, each one wall to wall but for a hole at one end
+ * A toy tower that travels DOWN, laid as 3-1's is (gen2 tower.ts, flow 'down'): `storeys` floors `drop` px apart, each one wall to wall but for a hole at one end
  * (right, then left, then right...), the way down. The start is on the top floor at the far end from its hole; the shrine on the last
  * floor, which has no hole. Nothing but wood: no vines, so the only way is to walk each floor and drop through its hole.
  */
@@ -35,9 +37,16 @@ function tower(storeys: number, drop = 340, o: { world?: string } = {}): Stage {
     else platforms.push(wood(HOLE, y, W - HOLE));
   }
   const lastY = 500 + (storeys - 1) * drop;
+  // (its laid way, as gen2 records a tower's: one leg a floor, in at the end he lands on, out at its hole)
+  const legs = platforms.map((p, k) => {
+    const y = p.y, right = k % 2 === 0, last = k === storeys - 1;
+    const entry = { x: k === 0 ? 100 : right ? HOLE - 30 : W - HOLE + 30, y };
+    return { entry, exit: last ? { x: storeys % 2 ? 100 : W - 100, y } : { x: right ? W - HOLE : HOLE, y } };
+  });
   return {
-    config: { ...cfg, levelWidth: W, levelHeight: lastY + 300, travel: 'down' }, trees: [], platforms, vines: [] as Vine[], ropes: [] as Rope[], enemies: [], boss: null,
+    config: { ...cfg, id: 'toy-down', levelWidth: W, levelHeight: lastY + 300, travel: 'down' }, trees: [], platforms, vines: [] as Vine[], ropes: [] as Rope[], enemies: [], boss: null,
     collectibles: [], spawnX: 100, spawnY: 500, exitTotemX: storeys % 2 ? 100 : W - 100, exitTotemY: lastY, checkpoints: [], zones: [],
+    gen2: { plan: legs.map(() => ({})), tower: { flow: 'down', route: { legs, spawn: { x: 100, y: 500 } }, turns: [] } },
   } as unknown as Stage;
 }
 const seconds = (st: Stage) => {
@@ -144,4 +153,39 @@ test('a roof root nobody holds is walked under at a run, as the bots walk it', (
   const r = findRoute(st);
   assert.equal(r.segs.filter((s) => s.kind === 'creep').length, 0);
   assert.ok(Math.abs(r.segs.reduce((a, s) => a + s.dt, 0) - 2800 / RUN) < 0.01);
+});
+
+/**
+ * Three ledges going down in the glowworms' dark, on a stage gen2 laid: a rim, a landing 300 px under it with a sleeping light over it,
+ * and a second landing `step` px under that with a sleeping light of its own. A stop at the first rim wakes every sleeping light in its
+ * reach (zones.ts GLOW_REACH: 420 px down from his feet): the second one too when `step` is small, never when it is deep.
+ */
+function darkStair(step: number): Stage {
+  nextId = 1;
+  const cfg = generateAllLevels().find((c) => c.id === '3-2')!;
+  const a = wood(0, 500, 400), b = wood(300, 800, 600), c = wood(800, 800 + step, 600, { height: 90, style: 'log' });
+  const lights = [{ id: 1, x: 430, y: 760, r: 190, sleep: true }, { id: 2, x: 930, y: 800 + step - 40, r: 190, sleep: true }];
+  return {
+    config: { ...cfg, id: 'toy-dark', levelWidth: 1500, levelHeight: 1400 + step }, trees: [], platforms: [a, b, c], vines: [], ropes: [], enemies: [], boss: null,
+    collectibles: [], spawnX: 100, spawnY: 500, exitTotemX: 1300, exitTotemY: 800 + step, checkpoints: [],
+    zones: [{ kind: 'dark', x0: 0, x1: 1500, top: 300, bottom: 1400 + step, lights }], gen2: {},
+  } as unknown as Stage;
+}
+
+test('in the glowworms\' dark he stands at a rim until the landing\'s light wakes; a light an earlier stop woke costs nothing', () => {
+  const deep = darkStair(300);
+  const rims = darkRims(deep as never).filter((r) => r.light?.sleep);
+  assert.equal(rims.length, 2, 'the toy has no two dark rims with sleeping lights');
+  const beatsOf = (st: Stage) => { const r = findRoute(st); return { r, br: findBeats(st, r, sampleRoute(r)) }; };
+  const d = beatsOf(deep);
+  const stops = d.br.beats.filter((x) => /dark rim/.test(x.what));
+  assert.equal(stops.length, 2, 'a stop at each rim: the second light is out of the first stop\'s reach');
+  for (const x of stops) assert.ok(x.dur >= GLOW_STILL, `a stop of ${x.dur} s: the glowworms take ${GLOW_STILL} s of stillness to wake`);
+  const waits = rims.reduce((t, r) => t + litAfter(r.light!, r.x, r.y, r.dir), 0);
+  const moves = d.r.segs.reduce((t, x) => t + x.dt, 0);
+  assert.ok(d.br.total >= moves + waits - 0.01, `${d.br.total.toFixed(2)} s: the stops (${waits.toFixed(2)} s) are not in the stage's time`);
+  // (a shallow second step: its light is inside the first stop's reach, so one stop serves both)
+  const near = beatsOf(darkStair(80));
+  assert.equal(darkRims(darkStair(80) as never).filter((r) => r.light?.sleep).length, 2);
+  assert.equal(near.br.beats.filter((x) => /dark rim/.test(x.what)).length, 1, 'he stood again for a light his first stop woke');
 });

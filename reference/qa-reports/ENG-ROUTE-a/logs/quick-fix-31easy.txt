@@ -1,11 +1,11 @@
-{"id":"3-1","v":1,"easy":true,"quick":72.14,"move":71.34,"floor":100,"traced":"check","presumed":0,"segs":67,"geo":"378c80d","kinds":{"walk":33,"drop":12,"jump":4,"climb":14,"hop":4},"ms":2000}
-{"id":"3-1","v":72141,"easy":true,"quick":34.79,"move":33.99,"floor":100,"traced":"presumed","presumed":7,"segs":49,"geo":"51385af7","kinds":{"presumed":7,"walk":19,"drop":11,"hop":8,"climb":4},"ms":1904}
-{"id":"3-1","v":173902,"easy":true,"quick":69.77,"move":67.97,"floor":100,"traced":"check","presumed":0,"segs":72,"geo":"df1815c6","kinds":{"walk":38,"drop":12,"hop":6,"climb":12,"jump":4},"ms":910}
-{"id":"3-1","v":932514,"easy":true,"quick":69.05,"move":67.25,"floor":100,"traced":"check","presumed":0,"segs":67,"geo":"8896e8c7","kinds":{"walk":36,"drop":13,"hop":3,"climb":10,"jump":5},"ms":590}
-{"id":"3-1","v":427190,"easy":true,"quick":70.65,"move":68.85,"floor":100,"traced":"check","presumed":0,"segs":70,"geo":"aaf53fa9","kinds":{"walk":40,"drop":9,"hop":5,"climb":14,"jump":2},"ms":884}
-{"id":"3-1","v":217226,"easy":true,"quick":80.14,"move":78.34,"floor":100,"traced":"check","presumed":0,"segs":78,"geo":"96a3f4fc","kinds":{"walk":41,"jump":9,"drop":9,"climb":12,"hop":7},"ms":1631}
-{"id":"3-1","v":654937,"easy":true,"quick":68.12,"move":66.32,"floor":100,"traced":"check","presumed":0,"segs":70,"geo":"1f274ecc","kinds":{"walk":40,"drop":7,"jump":8,"climb":8,"hop":7},"ms":735}
-{"id":"3-1","v":896083,"easy":true,"quick":41.84,"move":40.04,"floor":100,"traced":"presumed","presumed":6,"segs":48,"geo":"62a76722","kinds":{"presumed":6,"walk":22,"drop":7,"hop":6,"climb":4,"jump":3},"ms":684}
-{"id":"3-1","v":115807,"easy":true,"quick":62.1,"move":59.3,"floor":100,"traced":"check","presumed":0,"segs":63,"geo":"89735fb1","kinds":{"walk":33,"drop":8,"hop":9,"climb":10,"jump":3},"ms":640}
-{"id":"3-1","v":978724,"easy":true,"quick":66.08,"move":63.28,"floor":100,"traced":"check","presumed":0,"segs":71,"geo":"f695636","kinds":{"walk":38,"drop":10,"jump":3,"hop":6,"climb":14},"ms":904}
+{"id":"3-1","v":1,"easy":true,"quick":120.75,"move":114.95,"floor":100,"traced":"check","presumed":0,"segs":199,"geo":"67c988bd","kinds":{"walk":132,"drop":30,"hop":17,"climb":16,"jump":4},"ms":3257}
+{"id":"3-1","v":72141,"easy":true,"quick":118.85,"move":114.05,"floor":100,"traced":"check","presumed":0,"segs":204,"geo":"51e3c7e","kinds":{"walk":138,"drop":35,"hop":9,"climb":16,"glide":1,"jump":5},"ms":2357}
+{"id":"3-1","v":173902,"easy":true,"quick":109.56,"move":104.76,"floor":100,"traced":"check","presumed":0,"segs":186,"geo":"c11f3325","kinds":{"walk":120,"drop":36,"hop":11,"climb":14,"jump":5},"ms":1152}
+{"id":"3-1","v":932514,"easy":true,"quick":119.19,"move":113.39,"floor":100,"traced":"check","presumed":0,"segs":190,"geo":"175a80cc","kinds":{"walk":126,"drop":32,"hop":10,"climb":16,"jump":6},"ms":650}
+{"id":"3-1","v":427190,"easy":true,"quick":117.21,"move":111.41,"floor":100,"traced":"check","presumed":0,"segs":188,"geo":"c442437e","kinds":{"walk":123,"drop":28,"hop":12,"climb":20,"jump":5},"ms":635}
+{"id":"3-1","v":217226,"easy":true,"quick":128.35,"move":124.55,"floor":100,"traced":"check","presumed":0,"segs":214,"geo":"da9da426","kinds":{"walk":141,"drop":39,"climb":18,"glide":1,"hop":12,"jump":3},"ms":1347}
+{"id":"3-1","v":654937,"easy":true,"quick":121.42,"move":117.62,"floor":100,"traced":"check","presumed":0,"segs":210,"geo":"b4c55be4","kinds":{"walk":141,"drop":39,"hop":10,"climb":16,"jump":4},"ms":876}
+{"id":"3-1","v":896083,"easy":true,"quick":127.68,"move":122.88,"floor":100,"traced":"check","presumed":0,"segs":187,"geo":"7cf6bcc5","kinds":{"walk":119,"drop":30,"hop":15,"climb":18,"glide":1,"jump":4},"ms":766}
+{"id":"3-1","v":115807,"easy":true,"quick":121.23,"move":115.43,"floor":100,"traced":"check","presumed":0,"segs":206,"geo":"634a8053","kinds":{"walk":139,"drop":33,"hop":13,"climb":16,"jump":5},"ms":961}
+{"id":"3-1","v":978724,"easy":true,"quick":118.57,"move":112.77,"floor":100,"traced":"check","presumed":0,"segs":207,"geo":"7b9aeed5","kinds":{"walk":140,"drop":36,"hop":9,"climb":16,"jump":6},"ms":1330}
 EXIT 0

@@ -18,6 +18,7 @@ import { skillHeldAt } from '../../src/game/skills.ts';
 import { roomBox, type RoomSpec } from '../../src/game/puzzleKit.ts';
 import { rollMeetX } from '../../src/game/rolling.ts';
 import { CLIMB, RUN, type Route, type Seg } from './route.ts';
+import { darkRims, litAfter } from '../../src/game/gen2/dark.ts';
 import { moveKind } from './lookalike.ts';
 import type { Stage } from './stages.ts';
 
@@ -324,6 +325,28 @@ export function findBeats(stage: Stage, route: Route, samples: Sample[]): BeatRe
       for (let i = a + 1; i <= z; i++) if (samples[i].base >= next) { add(i, letter, `${what} (again)`, dur, 1, fam); next += every; }
     }
   };
+  // The glowworms' dark on a stage gen2 laid (gen2/dark.ts): at a rim whose landing's light sleeps he STANDS until it is lit (zones.ts:
+  // GLOW_STILL of stillness, then the wake's travel; litAfter), and one stop wakes every sleeping light in its reach, so a rim whose
+  // light an earlier stop woke costs nothing. The whole dark was one 0.8 s beat, where the bots stand at 33 rims coming down 3-1
+  // (ENG-ROUTE-a). Counted where the route leaves a rim's piece by that end with a fall or a jump (never down a vine: he climbs lit
+  // or not), in the order he meets them; only as long as the light takes to wake, never the stage rule's read-ahead on top of it.
+  if ((stage as { gen2?: unknown }).gen2 && (stage.zones ?? []).some((z) => z.kind === 'dark' && z.lights?.length)) {
+    const rims = darkRims(stage as never).filter((r) => r.light?.sleep && !r.light.clock);
+    const lights = (stage.zones ?? []).flatMap((z) => (z.kind === 'dark' ? z.lights ?? [] : []));
+    const woke = new Set<unknown>();
+    for (let i = 0; i < samples.length && rims.length; i++) {
+      const sg = samples[i].seg;
+      if (samples[i - 1]?.seg === sg || !sg.from || sg.kind === 'walk' || sg.kind === 'climb') continue;
+      // (the rim of the piece he leaves whose landing is the piece he comes down on; else the end he leaves it by)
+      const own = rims.filter((q) => q.piece === sg.from || q.piece.id === sg.from!.id);
+      const r = own.find((q) => !!sg.plat && (q.onto === sg.plat || q.onto.id === sg.plat.id)) ?? own.filter((q) => Math.abs(q.x - sg.x0) <= 40).sort((p, q) => Math.abs(p.x - sg.x0) - Math.abs(q.x - sg.x0))[0];
+      if (!r || woke.has(r.light)) continue;
+      const wait = litAfter(r.light!, r.x, r.y, r.dir);
+      if (!Number.isFinite(wait)) continue;
+      addAs('dark rims', i, 'Z', 'stands at a dark rim until the glowworms over the landing wake', wait);
+      for (const l of lights) if (l.sleep && Number.isFinite(litAfter(l, r.x, r.y, r.dir))) woke.add(l);
+    }
+  }
   for (const z of stage.zones ?? []) {
     const b = { x0: z.x0, x1: z.x1, y0: z.top - 30, y1: z.bottom + 30 };
     if (z.kind === 'dark') span(b, 1e9, 'Z', 'darkness: wake the glowworms, find the way', 0.8, 'dark zones', 'zone:dark');

@@ -1,0 +1,10 @@
+3-1 seed 1 middle easy: model quick 120.7 s (check, 199 segs, spawn 140,580)
+on the laid way: end shrine time 286.2 rescues 8 hits 0 far 11182
+on the model's way: end shrine time 470.2 rescues 13 hits 0 far 11182
+3-1 seed 2 middle easy: model quick 109.6 s (check, 186 segs, spawn 140,580)
+on the laid way: end shrine time 210.3 rescues 1 hits 0 far 10829
+on the model's way: end shrine time 370 rescues 10 hits 0 far 10829
+3-1 seed 3 middle easy: model quick 121.2 s (check, 204 segs, spawn 140,580)
+on the laid way: end shrine time 306.3 rescues 9 hits 0 far 11069
+on the model's way: end shrine time 480.1 rescues 15 hits 0 far 11072
+EXIT 0
