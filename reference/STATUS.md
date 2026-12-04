@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 1:04 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 1:09 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's page: `reference/archive/status/2026-12-03.md`.
@@ -27,8 +27,15 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   board's cost, plus the lead's flags: the giant sloth changes what the story's footprints hint (the Prowler's 'eyes a long way
   apart'), so keep P3's two amber eyes at the end; every new line needs Matt; biggest new piece in World 3 (painted giant + pacer,
   foot shadows, leg layering, thread sway, frog line, camera), estimate from the engine line before it starts. WAITING on Matt.
-- BOARD-34 (3-4, Rayman Legends) session_01FhBbYKQmDQfkfx6QW7dWTK, Opus high, t-board-34, started 12:47 PM (Matt told the
-  cost first; the other boards run one at a time after it: 3-5, 3-6, 3-7, 3-8, 3-9).
+- BOARD-34 (3-4, Rayman Legends) session_01FhBbYKQmDQfkfx6QW7dWTK DONE 1:02 PM (9 min): t-board-34 34632e021,
+  `reference/design/v2/3-4.md`; mix P3 'Hum Along' (threads one creep-beat apart, 81 px = 85 px/s x 0.95 s) + P1 pitch-is-height
+  and the fall home + P2's Dot in the light; story flag: name the tune Meeca's lullaby? (board + lead: no, World 6 keeps it). Page
+  for Matt built (scratchpad page34), HELD until he answers 3-3 (one question at a time).
+- BOARD-35 (3-5, Metroid Dread) session_01FhBbYNCg23hBi6WjEarK1C, Opus high, t-board-35, started 1:03 PM. Then 3-6..3-9, one at a time.
+- LANES LOOKED AT 1:08 PM (CHECKED, the lead read the diffs): t-eng-thorn 411f3f598 (pipeline.ts shelf when no pit painter;
+  promises11 hazard.untaught measured along a tower's way; w3ThornGaps31 re-shows the thorns; protoArt bankOpen hung bank is no
+  wall) and t-eng-route ee54bb1de (tools/inspect only: route.ts fall sweep + fall cap on down towers, root creep, dark rims;
+  routeFalls.test.ts added to gates.yml). Both sound.
 - LANES STARTED 12:09 PM (briefs in `reference/handoffs/briefs-1204/`; all cut from origin/t-eng-dropair 8b9b7279a):
   1. ENG-THORN session_01FhBbYMR6MsEEawgzpNmsBp (Fable high), t-eng-thorn: thorn beds on ground; 3-1 Normal builds cleanly
      (today NO seed of 24 does: 'hazard.untaught', a hurt drop at x 588..678). Budget 3 h.
