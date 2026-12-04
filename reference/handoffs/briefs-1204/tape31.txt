@@ -1,0 +1,32 @@
+TAPE-31: play 3-1 to the exit on the BUILT page, the way the engine already proved it can be finished (Integration). Clock on.
+Sloths Rainforest Adventures is a phone-first sloth platformer. Before Matt's test link is republished, the lead must see each changed
+level played to the exit on the built page (CLAUDE.md: "The lead plays it to the exit first"). 3-2 has a keyboard bot. 3-1, a down
+tower on the level maker, has none, so today nobody can show it played to the exit on the built page.
+
+READ FIRST, nothing else unless the job needs it:
+1. `git fetch origin ccr-30301e37-pzupmq && git show FETCH_HEAD:reference/RULES.md` and `git show FETCH_HEAD:reference/cards/release.md`.
+2. On your base: tools/engine/finishProbe.ts (its header; `finishProbe(cfg, replay, setting, { follow, tape })`: "a found way played
+   straight through from the start with NO harness move at all ... every frame's thumbs written to `tape`, so the same run can be played
+   on the built page"), src/game/realPlay.ts (Pad, RealPlay, useRealInput), tools/perf/run.mjs (how drawcheck drives the page on a fake
+   clock: page.clock.install / runFor, window.__play, ?layout=N and its +1, seedList.ts:220 playSeedFor).
+Base: origin/t-w3 81463da0d (code; ec50ae374 adds logs). Branch: t-tape31 (new). Never force-push.
+
+THE JOB: a tool, tools/testlink/tapeplay.mjs (with any .ts helper beside it; tools only, NO game code changed), that for a stage id,
+a setting (normal/easy), a layout number and an orientation (390x844 upright, 844x390 sideways):
+1. headless: builds the roll exactly as Play builds that layout (the listed seed's plan), finds the way with the finish probe, and
+   records the tape (one Pad per frame) plus the headless track (his x, y every 30 frames);
+2. on the built page (vite build output served locally, BASE_PATH as build.py uses, or `vite preview`): opens the same layout on a fake
+   clock, plays the tape one frame at a time through the game's own input (the same input path a thumb drives; say which and why),
+   and checks his x, y against the headless track every 30 frames (drift printed; stop at the first drift over 8 px, with both tracks);
+3. ends when the exit door is reached (the engine's own flag), with hearts and lives lost, frames, game seconds, and a screenshot every
+   ~3 game seconds plus the last one, into an output folder. Exit 0 only if the door was reached.
+If frame-exact replay on the page cannot be made to hold, stop at 45 min and tell the lead what breaks it, with the drift numbers.
+
+THE BAR (on t-w3 81463da0d's built page):
+- 3-1 played to the exit on Normal AND Easy, upright AND sideways, on the stand-in layout (list index 1, seed 7) and two more layouts
+  (one of the 31 fresh seeds, e.g. list index 69 = seed 2, and the drawcheck's layout=1 = seed 9): 12 runs, a table of results.
+- Every failure explained (drift, a death, a hang): never retried until green without saying why.
+- `npx tsc --noEmit -p .`; a small test for any pure helper you add.
+REPORT: reference/qa-reports/TAPE-31/REPORT.md, one page, exact next step at the top, the 12-run table, how to run it in one line.
+Push the stills of the 12 last frames (the exit) and 2 mid-run frames per run, jpg, small. Times in Eastern from `TZ=America/New_York date`.
+CLOCK: budget 1 h 15 min. Checkpoint at 40 min to the lead (send_message to the session that started you). Hard stop 1 h 45 min.
