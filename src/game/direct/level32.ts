@@ -28,6 +28,11 @@ const DEN = HIGH + STEP;
  *  ring ends before the prowler's watch begins */
 const stepGlow = (x0: number, floor = DEN) => ({ x: x0 + 120, y: floor - 90, awake: true });
 
+/** the glow pools along a prowler's floor, one every 250 px over its round and a little past each end: what walks there shows as it
+ *  passes through them, and the dark between them is still dark (the pools never light a sloth on the root: lay.ts POOL) */
+const pools = (...rounds: Array<Pick<Prowler, 'min' | 'max'>>): number[] =>
+  rounds.flatMap((r) => Array.from({ length: Math.floor((r.max - r.min + 200) / 250) + 1 }, (_, i) => r.min - 100 + i * 250));
+
 const ocelot = (x: number, min: number, max: number, facing: 1 | -1, floor = DEN): Prowler => ({ kind: 'ocelot', x, floor, min, max, facing });
 
 /** everything that differs by setting, each number flown in the design (3-2.md "The numbers, FLOWN") */
@@ -106,7 +111,7 @@ function glowwormPath(n: Numbers32): DirectLayout {
       // (all dark, no patch: it cannot see him on the root. It starts out walking AWAY. The root begins and ends outside its watch
       //  of the floor: its round less its sight ahead, 240)
       roots: [{ x0: 4980, x1: 6420, floor: DEN, up: n.rootUp, petals: 6 }],
-      dark: [{ x0: 4700, x1: 6700, floor: DEN, glows: [stepGlow(4700)] }],
+      dark: [{ x0: 4700, x1: 6700, floor: DEN, glows: [stepGlow(4700)], pools: pools({ min: 5340, max: 6100 }) }],
       animals: [ocelot(5500, 5340, 6100, 1)],
     },
     {
@@ -132,7 +137,7 @@ function glowwormPath(n: Numbers32): DirectLayout {
       // (the first root ENDS over the prowler's round: he lets go into the fern under its end while its back is turned, crosses to the
       //  second fern past its round, and goes up the next root from there)
       roots: [{ x0: 8560, x1: 9500, floor: DEN, up: n.rootUp, petals: 4 }, { x0: 10100, x1: 10560, floor: DEN, up: n.rootUp, petals: 2 }],
-      dark: [{ x0: 8300, x1: 10700, floor: DEN, glows: [stepGlow(8300)] }],
+      dark: [{ x0: 8300, x1: 10700, floor: DEN, glows: [stepGlow(8300)], pools: pools({ min: 9100, max: 9900 }) }],
       animals: [ocelot(9300, 9100, 9900, 1)],
       ferns: [{ x: 9415, floor: DEN }, { x: 9990, floor: DEN }],
     },
@@ -163,7 +168,7 @@ function glowwormPath(n: Numbers32): DirectLayout {
       floors: [{ x0: 13400, x1: 16000, y: DEN }],
       roots: [{ x0: 13700, x1: 15700, floor: DEN, up: n.rootUp, petals: 8 }],
       // (each patch hangs over the far end of a prowler's round, so the first try is readable: wait in the dark, cross while it walks away)
-      dark: [{ x0: 13400, x1: 16000, floor: DEN, glows: [stepGlow(13400)], patches: n.combine.patches.map((x) => ({ x, root: roof(DEN), r: n.ring })) }],
+      dark: [{ x0: 13400, x1: 16000, floor: DEN, glows: [stepGlow(13400)], pools: pools(...n.combine.prowlers), patches: n.combine.patches.map((x) => ({ x, root: roof(DEN), r: n.ring })) }],
       animals: n.combine.prowlers,
     },
     {
@@ -177,7 +182,7 @@ function glowwormPath(n: Numbers32): DirectLayout {
       floors: [{ x0: 16700, x1: 19700, y: DEN }],
       // (the longest root, one slow creep over all of them to the shrine ledge)
       roots: [{ x0: 17000, x1: 19400, floor: DEN, up: n.rootUp, petals: 9 }],
-      dark: [{ x0: 16700, x1: 19700, floor: DEN, glows: [stepGlow(16700)], patches: n.den.patches.map((x) => ({ x, root: roof(DEN), r: n.ring })) }],
+      dark: [{ x0: 16700, x1: 19700, floor: DEN, glows: [stepGlow(16700)], pools: pools(...n.den.prowlers), patches: n.den.patches.map((x) => ({ x, root: roof(DEN), r: n.ring })) }],
       animals: n.den.prowlers,
     },
     {

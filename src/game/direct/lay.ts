@@ -25,6 +25,11 @@ const PETAL_UP = 34, HEART_UP = 46, SHRINE_UP = 30;
 export const FERN_W = 170;
 /** a sleeping glowworm's reach and a patch's hang under its root (px) */
 const GLOW_R = 190, PATCH_HANG = 10;
+/** a floor pool's ring and its height over the floor (px). A light's ring is measured to his middle (zones.ts LIT_MID, 50 over his feet):
+ *  hanging from Easy's lowest root (170) his feet are 74 px up, his middle 124 over the floor, 100 from the pool: outside its 80 */
+const POOL = { r: 80, up: 24 } as const;
+/** a ground block is never thinner than this (px), so a low floor still draws as ground, not as a slab */
+const GROUND_MIN = 90;
 
 /** the animals a direct level may place: the body the engine draws and hits, and how far its middle is over its floor */
 const BODY = { ocelot: { width: 48, height: 28, up: 18, hp: 2 } } as const;
@@ -35,7 +40,11 @@ export interface Floor { x0: number; x1: number; y: number; style?: 'log' | 'mos
 export interface Root { x0: number; x1: number; floor: number; up: number; /** the only way on (a root over water) */ required?: boolean; /** petals along it, this many, evenly */ petals?: number }
 export interface Climb { x: number; top: number; bottom: number }
 /** a stretch of dark: sleeping glowworms (woken by a stop near them; `awake`: lit from the start) and a root's fixed lit patches */
-export interface Dark { x0: number; x1: number; floor: number; glows?: Array<{ x: number; y: number; awake?: boolean }>; patches?: Array<{ x: number; root: number; r: number }> }
+export interface Dark {
+  x0: number; x1: number; floor: number; glows?: Array<{ x: number; y: number; awake?: boolean }>; patches?: Array<{ x: number; root: number; r: number }>;
+  /** small pools of glow ON the floor (their x): they show what walks the floor and never reach a sloth hanging over it (POOL) */
+  pools?: number[];
+}
 export interface Prowler { kind: Animal; x: number; floor: number; min: number; max: number; facing: 1 | -1 }
 export interface Spot { x: number; floor: number }
 export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** a story line, by its speaker */ story?: 'Dot' | 'Pokey'; /** only while his feet are in this band of height */ band?: readonly [number, number] }
@@ -71,7 +80,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
   let pid = 1, cid = 1, lid = 1, eid = 500;
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
   for (const b of L.beats) {
-    for (const f of b.floors ?? []) platforms.push({ id: pid++, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? BED - f.y, type: 'solid', style: f.style ?? 'log' } as Platform);
+    for (const f of b.floors ?? []) platforms.push({ id: pid++, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? Math.max(BED - f.y, GROUND_MIN), type: 'solid', style: f.style ?? 'log' } as Platform);
     for (const r of b.roots ?? []) {
       const rope: Rope = { id: ropes.length + 1, x0: r.x0, x1: r.x1, y: r.floor - r.up, g0: r.floor, g1: r.floor, required: !!r.required, look: 'root', speed: ROOT_SPEED };
       ropes.push(rope);
@@ -85,6 +94,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
         lights: [
           ...(d.glows ?? []).map((g) => ({ x: g.x, y: g.y, r: GLOW_R, sleep: !g.awake, id: lid++ })),
           ...(d.patches ?? []).map((p) => ({ x: p.x, y: p.root + PATCH_HANG, r: p.r, id: lid++ })),
+          ...(d.pools ?? []).map((x) => ({ x, y: d.floor - POOL.up, r: POOL.r })),
         ],
       } as Zone);
     }
