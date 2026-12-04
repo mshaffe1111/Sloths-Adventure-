@@ -1,0 +1,41 @@
+ENG-SKY31: the 3-1 sky's draw cost goes under the phone limit on every listed layout. Engine line, clock on.
+Sloths Rainforest Adventures is a phone-first side-scrolling sloth platformer. 3-1 "Down into the dark" ships on the level maker
+(gen2). Its layout list was just re-proved (100 seeds, version 781f2dd8, all reach the exit on both settings). The early drawcheck on
+that line BREACHES once, and that blocks Matt's release.
+
+READ FIRST, nothing else unless the job needs it:
+1. `git fetch origin ccr-30301e37-pzupmq && git show FETCH_HEAD:reference/RULES.md` and `git show FETCH_HEAD:reference/cards/engine.md`
+   (they win over the CLAUDE.md, laws and role cards on your base).
+2. reference/PERFORMANCE-RULES.md section 8.1 and tools/perf/limits.json on your base (what drawcheck judges and why).
+Base: origin/t-w3 81463da0d (code) / ec50ae374 (logs). Branch: t-eng-sky (new). Never force-push. Push after every checkpoint.
+
+THE BREACH (REPORTED by REL-W3, 4:32 PM ET; log reference/qa-reports/REL-W3/logs/link-drawcheck-3-1-81463da0d.txt on t-w3):
+`DRAWCHECK_SCENARIOS=3-1,3-1-sky node tools/perf/drawcheck.mjs`: 3-1 upright and sideways pass, 3-1-sky upright passes,
+3-1-sky SIDEWAYS FAILS: drawImageScreens 7.74 at spot 3 (x 640), limit 7.5. Top sites: scenery.ts:2085 drawFitted 2.17/frame;
+protoArt.ts:2235 drawGroundChunks, scenery.ts:2392 drawVignette, zoneArt.ts:751 drawDarkness 1.00 each; glowSkyArt.ts:73
+drawGlowSky 0.94. The harness opens ?layout=1 (tools/perf/run.mjs:83), the list's first seed; the new list's first seed differs
+from the old one, so a different 3-1 sky is drawn. On the old list it was 7.47 of 7.5 (already tight). Any listed layout can come
+up in play, so a breach on one is a real breach. REL-W3 is running an A/B (same code, old list) and will tell the lead; it does not
+change your job.
+
+THE JOB: cut what the 3-1 sky costs to draw so every listed 3-1 layout is under the limit with room, ONCE, in the engine's drawing
+code, for every stage that draws the same way (no stage id, seed or x in the fix: `npx tsx tools/engine/generalitycheck.ts`).
+Never by raising a limit, editing limits.json, reordering or trimming the list, or changing which spots are judged.
+Trace first: one run with PERF_SRCLOG=1 that names what is drawn at the breach spot and why it costs what it costs; send the lead
+three lines (where, why, the fix you propose) BEFORE you edit.
+
+THE BAR
+1. drawcheck 3-1 + 3-1-sky PASS on the t-w3 list, upright and sideways, with the numbers. 3-1-sky sideways at most 7.2 (room).
+2. Beyond ?layout=1: the same 3-1-sky measurement on at least 10 other listed layouts (a harness option or env var of your own in
+   tools/perf, off by default; layout=1 stays the judged one), sideways and upright, worst one named. All under the limit.
+3. The full drawcheck (every scenario, alone, nothing else running): no scenario worse than on your base by more than noise; numbers.
+4. Nothing Matt would see changes: stills at 390x844 and 844x390 of the 3-1 sky at the breach spot, before and after, opened by you,
+   pushed. If the look must change, stop and send the lead the pictures first.
+5. The lock (tools/engine/lockall.ts, every stage, as ENG-DROP-a's report shows): CHANGED 0 (drawing must not move a layout).
+6. `npx tsc --noEmit -p .`; the whole test file of everything you changed and of every test that imports it.
+NOT YOURS: the list, the release suite, the other open reds on t-w3 (REL-W3 owns them), the tower's lay.
+
+REPORT: reference/qa-reports/ENG-SKY31/REPORT.md, one page, exact next step at the top; CHECKED or REPORTED on every claim.
+Times in Eastern from `TZ=America/New_York date`, never guessed.
+CLOCK: budget 1 h 30 min. Checkpoint at 45 min to the lead (send_message to the session that started you): where you are, in
+three lines. Hard stop 2 h: push what you have, exact next step at the top.
