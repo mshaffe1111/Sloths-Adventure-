@@ -1,0 +1,110 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<title>Pitch 2 sketch</title>
+<style>
+html,body{margin:0;padding:0;background:#0d1412;width:390px;height:844px;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+svg{display:block}
+.lbl{fill:#f3ead2;font-size:13px;font-weight:600}
+.sm{fill:#c9bfa4;font-size:11px}
+</style></head><body>
+<svg width="390" height="844" viewBox="0 0 390 844">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#9fe6b8" stop-opacity=".55"/><stop offset="1" stop-color="#9fe6b8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ember" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- cave -->
+  <rect width="390" height="844" fill="#0d1412"/>
+  <path d="M0 0 H390 V70 Q300 110 210 80 Q120 50 0 95 Z" fill="#1c2622"/>
+  <!-- glowworm threads -->
+  <g stroke="#8fdcaa" stroke-width="1.2" opacity=".75">
+    <line x1="40" y1="80" x2="40" y2="190"/><line x1="95" y1="70" x2="95" y2="150"/>
+    <line x1="330" y1="75" x2="330" y2="210"/><line x1="365" y1="65" x2="365" y2="140"/>
+  </g>
+  <g fill="#bff5cf"><circle cx="40" cy="190" r="3"/><circle cx="95" cy="150" r="3"/><circle cx="330" cy="210" r="3"/><circle cx="365" cy="140" r="3"/></g>
+  <circle cx="60" cy="170" r="70" fill="url(#glow)"/>
+  <circle cx="340" cy="190" r="70" fill="url(#glow)"/>
+
+  <!-- horn indicator -->
+  <text x="195" y="40" text-anchor="middle" class="lbl" fill="#f3ead2">((( HORN, far below )))</text>
+  <text x="195" y="58" text-anchor="middle" class="sm">every 9 s: collars glow, she rushes</text>
+
+  <!-- high ledge, left -->
+  <path d="M0 215 H150 V240 H0 Z" fill="#2b3a33"/>
+  <text x="8" y="262" class="sm">high ledge (Kit was stuck)</text>
+
+  <!-- roots, three steps down -->
+  <g stroke="#6b4f33" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M140 228 Q200 270 255 300"/>
+    <path d="M255 300 Q300 360 270 420"/>
+    <path d="M270 420 Q215 480 160 520"/>
+  </g>
+  <g fill="#f3ead2" font-size="11">
+    <text x="262" y="292">root 1</text><text x="196" y="400">root 2</text><text x="96" y="512">root 3</text>
+  </g>
+
+  <!-- Pokey hanging under root 2, creeping -->
+  <g transform="translate(286,368)">
+    <ellipse cx="0" cy="24" rx="22" ry="30" fill="#7a5532" stroke="#3b2814" stroke-width="2"/>
+    <circle cx="0" cy="60" r="14" fill="#8e6840" stroke="#3b2814" stroke-width="2"/>
+    <line x1="-12" y1="2" x2="-6" y2="-6" stroke="#3b2814" stroke-width="4"/><line x1="12" y1="2" x2="6" y2="-6" stroke="#3b2814" stroke-width="4"/>
+  </g>
+  <rect x="300" y="438" width="82" height="34" rx="6" fill="#00000088"/>
+  <text x="308" y="452" class="lbl">POKEY</text>
+  <text x="308" y="466" class="sm">creeping, slow</text>
+
+  <!-- Kit following on root 2 behind him -->
+  <g transform="translate(262,315)">
+    <ellipse cx="0" cy="0" rx="16" ry="9" fill="#c9974a" stroke="#5a3d16" stroke-width="2"/>
+    <circle cx="14" cy="-4" r="7" fill="#c9974a" stroke="#5a3d16" stroke-width="2"/>
+    <circle cx="4" cy="-8" r="2.5" fill="#333"/>
+    <circle cx="4" cy="-8" r="6" fill="url(#ember)" opacity=".5"/>
+  </g>
+  <rect x="96" y="326" width="140" height="34" rx="6" fill="#000000aa"/>
+  <text x="104" y="340" class="lbl">KIT (cub)</text>
+  <text x="104" y="354" class="sm">copies him, paw for paw</text>
+
+  <!-- Dot next to Kit -->
+  <g transform="translate(236,282)">
+    <ellipse cx="0" cy="0" rx="7" ry="5" fill="#3fbf9a"/>
+    <path d="M-2 -2 L-10 -12 L4 -4 Z" fill="#8ff0cf"/>
+    <line x1="7" y1="0" x2="16" y2="-1" stroke="#ddd" stroke-width="1.5"/>
+  </g>
+  <rect x="160" y="262" width="66" height="22" rx="6" fill="#00000088"/>
+  <text x="168" y="277" class="lbl">DOT</text>
+
+  <!-- floor -->
+  <path d="M0 690 Q100 670 200 685 T390 680 V844 H0 Z" fill="#22302a"/>
+
+  <!-- Mother mid-rush, pulling up short -->
+  <g transform="translate(150,650)">
+    <ellipse cx="0" cy="0" rx="44" ry="20" fill="#b07f3a" stroke="#4a3010" stroke-width="2"/>
+    <circle cx="44" cy="-10" r="16" fill="#b07f3a" stroke="#4a3010" stroke-width="2"/>
+    <path d="M-44 -4 Q-70 -20 -80 0" stroke="#b07f3a" stroke-width="6" fill="none"/>
+    <line x1="-30" y1="18" x2="-30" y2="36" stroke="#4a3010" stroke-width="5"/>
+    <line x1="30" y1="18" x2="34" y2="36" stroke="#4a3010" stroke-width="5"/>
+    <!-- collar with 3 thorns: 1 dark -->
+    <path d="M30 -2 Q38 6 50 2" stroke="#3b2a1a" stroke-width="5" fill="none"/>
+    <circle cx="33" cy="2" r="4" fill="#ff8a3d"/><circle cx="40" cy="6" r="4" fill="#ff8a3d"/><circle cx="48" cy="3" r="4" fill="#3a3a3a"/>
+    <circle cx="40" cy="4" r="16" fill="url(#ember)" opacity=".55"/>
+  </g>
+  <!-- rush streaks, stopping short -->
+  <g stroke="#e8d7a8" stroke-width="2" opacity=".6"><line x1="20" y1="630" x2="70" y2="630"/><line x1="10" y1="645" x2="60" y2="645"/><line x1="25" y1="660" x2="70" y2="660"/></g>
+  <line x1="215" y1="600" x2="215" y2="680" stroke="#f3ead2" stroke-dasharray="4 4"/>
+  <text x="222" y="612" class="sm">she pulls up</text>
+  <text x="222" y="626" class="sm">shorter each rush</text>
+  <rect x="20" y="696" width="200" height="34" rx="6" fill="#00000088"/>
+  <text x="28" y="710" class="lbl">MOTHER (collared ocelot)</text>
+  <text x="28" y="724" class="sm">collar: 2 thorns lit, 1 gone dark</text>
+
+  <!-- caption -->
+  <rect x="0" y="752" width="390" height="92" fill="#000000cc"/>
+  <text x="195" y="776" text-anchor="middle" class="lbl">Beat 7, "Mother": Pokey creeps the cub down,</text>
+  <text x="195" y="796" text-anchor="middle" class="lbl">root by root, while its collared mother rushes</text>
+  <text x="195" y="816" text-anchor="middle" class="lbl">on each horn. Every rush, one more thorn goes</text>
+  <text x="195" y="836" text-anchor="middle" class="lbl">dark. If he hurries, the cub freezes.</text>
+</svg>
+</body></html>
