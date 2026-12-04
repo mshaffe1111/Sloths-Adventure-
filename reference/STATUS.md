@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 2:03 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 2:04 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's page: `reference/archive/status/2026-12-03.md`.
@@ -106,6 +106,10 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   the list builder's check). RULED 1:50 PM (lead wrote 1:52 in the messages: a guess, not the clock): no fresh sweep (it could hide a real dead end); REL-W3 counts 100 on 8ff568bf and
   traces what else on t-w3 moves 3-1's rolls; ENG-THORN finds the refused spot, says if it is real in play, fixes in the engine.
   Matt's link NOT updated until this is understood.
+  1:59 PM REL-W3 bisect (CHECKED by it): t-eng-route's route.ts + beats.ts together move 3-1's LISTED rolls (listJudge's quiet line is a
+  search rule), not the game code. 2:03 PM: on 8ff568bf alone the old 100 keep 58 (42 'no way to the exit'); on t-w3 45. ENG-THORN's
+  (d) 1:58 PM: w3HurtShelf moved, red-first, test-only 9b68ee55; it is now on the 1:50 urgent ask (seed 1 is refused on t-ready-31 too,
+  'first climb-down is not an introduce'). 2:05 PM asked REL-W3 for the baseline: the same 100 on t-ready-31 b14816cd.
   1:16 PM REL-W3 (REPORTED): first playable frame, t-w3 vs Matt's link, 2 runs each: same within ~0.5 s on 1-1 N, 3-2 N/E,
   3-1 E; 3-1 N none on t-w3 (ENG-THORN's). OPEN ITEM: 3-1 takes ~9 s to start on BOTH builds (others 4-6 s); re-time after thorn.
   When REL-W3 sends its step-4 head: the lead replays 3-1 and 3-2 there, then publishes the link. Check-in every 30 minutes.
