@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 1:09 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 1:04 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's page: `reference/archive/status/2026-12-03.md`.
@@ -32,7 +32,7 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   and the fall home + P2's Dot in the light; story flag: name the tune Meeca's lullaby? (board + lead: no, World 6 keeps it). Page
   for Matt built (scratchpad page34), HELD until he answers 3-3 (one question at a time).
 - BOARD-35 (3-5, Metroid Dread) session_01FhBbYNCg23hBi6WjEarK1C, Opus high, t-board-35, started 1:03 PM. Then 3-6..3-9, one at a time.
-- LANES LOOKED AT 1:08 PM (CHECKED, the lead read the diffs): t-eng-thorn 411f3f598 (pipeline.ts shelf when no pit painter;
+- LANES LOOKED AT 1:04 PM (CHECKED, the lead read the diffs): t-eng-thorn 411f3f598 (pipeline.ts shelf when no pit painter;
   promises11 hazard.untaught measured along a tower's way; w3ThornGaps31 re-shows the thorns; protoArt bankOpen hung bank is no
   wall) and t-eng-route ee54bb1de (tools/inspect only: route.ts fall sweep + fall cap on down towers, root creep, dark rims;
   routeFalls.test.ts added to gates.yml). Both sound.
