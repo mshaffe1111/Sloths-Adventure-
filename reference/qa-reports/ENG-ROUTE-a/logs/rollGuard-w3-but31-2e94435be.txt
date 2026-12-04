@@ -1,0 +1,59 @@
+TAP version 13
+# Subtest: 3-2: every sampled roll is long enough and passes the level check
+ok 1 - 3-2: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 2633.830441
+  type: 'test'
+  ...
+# Subtest: 3-3: every sampled roll is long enough and passes the level check
+ok 2 - 3-3: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1899.661564
+  type: 'test'
+  ...
+# Subtest: 3-4: every sampled roll is long enough and passes the level check
+ok 3 - 3-4: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1065.800743
+  type: 'test'
+  ...
+# Subtest: 3-5: every sampled roll is long enough and passes the level check
+ok 4 - 3-5: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 986.753555
+  type: 'test'
+  ...
+# Subtest: 3-6: every sampled roll is long enough and passes the level check
+ok 5 - 3-6: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 936.106306
+  type: 'test'
+  ...
+# Subtest: 3-7: every sampled roll is long enough and passes the level check
+ok 6 - 3-7: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1197.47963
+  type: 'test'
+  ...
+# Subtest: 3-8: every sampled roll is long enough and passes the level check
+ok 7 - 3-8: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 6046.730762
+  type: 'test'
+  ...
+# Subtest: 3-9: every sampled roll is long enough and passes the level check
+ok 8 - 3-9: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1219.530161
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16904.620218
+EXIT 0

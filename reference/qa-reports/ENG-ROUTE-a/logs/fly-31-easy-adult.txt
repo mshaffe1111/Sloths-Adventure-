@@ -1,0 +1,10 @@
+3-1 seed 1 adult easy: model quick 120.7 s (check, 199 segs, spawn 140,580)
+on the laid way: end shrine time 250.2 rescues 6 hits 0 far null
+on the model's way: end shrine time 445.8 rescues 16 hits 0 far null
+3-1 seed 2 adult easy: model quick 109.6 s (check, 186 segs, spawn 140,580)
+on the laid way: end shrine time 197.5 rescues 2 hits 0 far null
+on the model's way: end shrine time 406.9 rescues 15 hits 0 far null
+3-1 seed 3 adult easy: model quick 121.2 s (check, 204 segs, spawn 140,580)
+on the laid way: end shrine time 196.5 rescues 9 hits 0 far null
+on the model's way: end shrine time 504.6 rescues 19 hits 0 far null
+EXIT 0

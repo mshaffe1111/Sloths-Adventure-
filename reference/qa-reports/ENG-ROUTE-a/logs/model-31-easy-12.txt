@@ -1,0 +1,13 @@
+{"stage":"3-1","seed":1,"setting":"easy","model":135.5,"traced":"check"}
+{"stage":"3-1","seed":2,"setting":"easy","model":124,"traced":"check"}
+{"stage":"3-1","seed":3,"setting":"easy","model":136.1,"traced":"check"}
+{"stage":"3-1","seed":4,"setting":"easy","model":138,"traced":"check"}
+{"stage":"3-1","seed":5,"setting":"easy","model":135.5,"traced":"check"}
+{"stage":"3-1","seed":6,"setting":"easy","model":142,"traced":"check"}
+{"stage":"3-1","seed":7,"setting":"easy","model":138.1,"traced":"check"}
+{"stage":"3-1","seed":8,"setting":"easy","model":139.8,"traced":"check"}
+{"stage":"3-1","seed":9,"setting":"easy","model":147,"traced":"check"}
+{"stage":"3-1","seed":10,"setting":"easy","model":127.9,"traced":"check"}
+{"stage":"3-1","seed":11,"setting":"easy","model":154.7,"traced":"check"}
+{"stage":"3-1","seed":12,"setting":"easy","model":129.3,"traced":"check"}
+EXIT 0

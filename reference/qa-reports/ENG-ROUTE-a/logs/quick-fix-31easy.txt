@@ -1,0 +1,11 @@
+{"id":"3-1","v":1,"easy":true,"quick":135.49,"move":114.95,"floor":100,"traced":"check","presumed":0,"segs":199,"geo":"67c988bd","kinds":{"walk":132,"drop":30,"hop":17,"climb":16,"jump":4},"ms":3126}
+{"id":"3-1","v":72141,"easy":true,"quick":133.11,"move":114.05,"floor":100,"traced":"check","presumed":0,"segs":204,"geo":"51e3c7e","kinds":{"walk":138,"drop":35,"hop":9,"climb":16,"glide":1,"jump":5},"ms":2249}
+{"id":"3-1","v":173902,"easy":true,"quick":124.02,"move":104.76,"floor":100,"traced":"check","presumed":0,"segs":186,"geo":"c11f3325","kinds":{"walk":120,"drop":36,"hop":11,"climb":14,"jump":5},"ms":1210}
+{"id":"3-1","v":932514,"easy":true,"quick":132.71,"move":113.39,"floor":100,"traced":"check","presumed":0,"segs":190,"geo":"175a80cc","kinds":{"walk":126,"drop":32,"hop":10,"climb":16,"jump":6},"ms":674}
+{"id":"3-1","v":427190,"easy":true,"quick":131.3,"move":111.41,"floor":100,"traced":"check","presumed":0,"segs":188,"geo":"c442437e","kinds":{"walk":123,"drop":28,"hop":12,"climb":20,"jump":5},"ms":650}
+{"id":"3-1","v":217226,"easy":true,"quick":146.62,"move":124.55,"floor":100,"traced":"check","presumed":0,"segs":214,"geo":"da9da426","kinds":{"walk":141,"drop":39,"climb":18,"glide":1,"hop":12,"jump":3},"ms":1187}
+{"id":"3-1","v":654937,"easy":true,"quick":135.89,"move":117.62,"floor":100,"traced":"check","presumed":0,"segs":210,"geo":"b4c55be4","kinds":{"walk":141,"drop":39,"hop":10,"climb":16,"jump":4},"ms":709}
+{"id":"3-1","v":896083,"easy":true,"quick":142.57,"move":122.88,"floor":100,"traced":"check","presumed":0,"segs":187,"geo":"7cf6bcc5","kinds":{"walk":119,"drop":30,"hop":15,"climb":18,"glide":1,"jump":4},"ms":745}
+{"id":"3-1","v":115807,"easy":true,"quick":138.09,"move":115.43,"floor":100,"traced":"check","presumed":0,"segs":206,"geo":"634a8053","kinds":{"walk":139,"drop":33,"hop":13,"climb":16,"jump":5},"ms":713}
+{"id":"3-1","v":978724,"easy":true,"quick":134.35,"move":112.77,"floor":100,"traced":"check","presumed":0,"segs":207,"geo":"7b9aeed5","kinds":{"walk":140,"drop":36,"hop":9,"climb":16,"jump":6},"ms":834}
+EXIT 0

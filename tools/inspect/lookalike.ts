@@ -88,6 +88,7 @@ export function moveKind(st: Stage, s: Seg, glideHeld: boolean): Kind | null {
     case 'climb': return s.note === 'grab' ? 'V|climb' : null;
     case 'swing': return `V|liana|${height}|${underOf(st, s)}`;
     case 'rope': return 'V|rope';
+    case 'creep': return 'V|root';
     case 'lift': return 'V|lift';
     case 'draft': return 'V|draft';
     default: return null;
