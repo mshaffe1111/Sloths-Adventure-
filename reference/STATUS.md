@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 10:06 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 10:18 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 THE TEAM STOPS AT 10:30 PM ET ON 12-03 (Matt). The lead runs on Fable medium (Matt, 9:06 PM).
@@ -54,10 +54,16 @@ Finish it on the engine, OR freeze one proven layout as a direct level and fix i
   UNKNOWN, edited by nobody: w3HurtShelf:10, w3Tower:109/:123, w3Sig31t:138 + w3Sig31:133, stageQuality:177.
 - Then: one release session merges the lanes, rebuilds 3-1's layouts once, runs the full set; the lead plays it; Matt pushes.
 
-## Lanes at the stop (each told to push, write its next step at the top of its report, and stop by 10:20 PM)
-1. ENG-DROP-a session_01FhBbYLz2ymKMLKnT8mGAMu, t-eng-dropair. Lock in halves, the 6-shard suite, 3-1's yield.
-2. READY-31-a session_01FhBbYJZERRfYE8Jp56p4Eh, t-ready-31. The OLD-FACT fixes, drawcheck alone.
-3. DIRECT-32 (above).
+## Lanes at the stop (12-03 night; nothing is running)
+1. ENG-DROP-a session_01FhBbYLz2ymKMLKnT8mGAMu, t-eng-dropair: told at 10:18 PM to cut, push and write its next step at the
+   top of its report. Read that report first on Friday; a run it cut is CUT, not a result.
+2. READY-31-a session_01FhBbYJZERRfYE8Jp56p4Eh: STOPPED, t-ready-31 b14816cd2 (REPORTED pushed). Eight reds fixed there
+   (darkBots, darkHarness, towerBeds, lureBots, rootBots, stageModes, w3.test, paintcheck.test); drawcheck alone PASS with 3-1
+   and 3-1-sky (1076 s). Open: sporeBots, stageSheets, libstage (the rebuild); stageQuality:82 needs the lead's look first
+   (it says the test already leaves 3-1 out, so the red is a data fact). Its REPORT's top holds the merge order.
+3. DIRECT-32 session_01FhBbYNop8NgdW9j5zKeviz: STOPPED, t-direct-32 a15fc4993 (above).
+FRIDAY'S FIRST THREE MOVES: (1) 9 AM: yes/no on 3-1's 1 PM time and its route, to Matt. (2) the stump fix onto his link.
+(3) the World 3 page by noon. Then read Matt's word on 3-2 and start 3-3 direct.
 - Frozen green: the stump fix, t-eng-perch-e e82844137 (code 6b0455673). CHECKED: its pushed full-suite log ends
   `# tests 4595 # pass 4592 # fail 0 # todo 3`. To land: its REPORT step 3 (catalog conflicts via `tools/carry-picks.py`).
 - Other heads: main d64312fb; release-0.10.6 0721eec5e; t-rel-0106-w3scope 519b26859; t-build-32 b99d45439 (READY-32's
