@@ -23,7 +23,7 @@ const roll = (seed: number, d: 'normal' | 'easy') => {
   }
 };
 
-test("the dark's toy row rolls what 3-1's draft rolls on the landing base (rolls 1-6, both settings): the moved tests' pins hold", async () => {
+test("the dark's toy row: its pool is the frozen one in its order, it says no kit tips, and the real row is back after a throw", async () => {
   const real = LISTED[DRAFT];
   assert.notEqual(real, toy, 'outside onDarkToy the listed row is the real draft');
   const ids = darkKit().manifest.sections.map((s) => s.id);
