@@ -1,1 +1,2 @@
 3-1-sky drawcheck bisect on t-w3's code steps (list 91128d24 on all); started Fri Dec  4 16:39:10 EST 2026
+Fri Dec  4 16:49:05 EST 2026: restarted. For 36c138bd9 only, tools/perf/drawcheck.mjs is 37ec4d761's (uncommitted in the scratch tree): CHECKED git diff 36c138bd9 3cd147ebc -- tools/perf/ = drawcheck.mjs's DRAWCHECK_SCENARIOS filter only (3+, 1-); run.mjs, instrument.js and limits.json identical.
