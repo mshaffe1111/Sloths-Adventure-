@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:52 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:54 PM ET.
 
 Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REPORTED = a helper said so.
 
@@ -87,7 +87,9 @@ Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REP
 - THORN BEDS, class REAL (found 7:38 PM ET): on EVERY listed 3-1 layout (600 of 600 beds, REPORTED by READY-31-a's count; the lead
   opened the still `reference/qa-reports/READY-31-a/stills/thornbed-list1-normal-up.jpg` on t-ready-31 54be1b980) the brambles
   sit across a gap with no painted ledge under most of them. w3Thorns.test.ts:121 and :150 are red on 0721eec5e. READY-31-a is
-  naming the commit that removed the ledges; nothing edited yet. This must be fixed before 3-1 ships.
+  traced it (REPORTED, t-ready-31 8d9744a44): since 4bd21a48a (11-30) made 3-1's own thorn gaps hurt, a gap with a stone bank on
+  ONE side takes pipeline.ts:3128-3146's walled-hollow branch and gets no ledges; 3-1's beds have floated since they were first
+  laid. Nothing edited. Must be fixed before 3-1 ships, by either route.
 - darkHarness's 12 pinned roll hashes: RULED removed (a snapshot of a left-behind base; the lock owns roll movement), only if every
   test that plays the toy is green first.
 - Then: one release session merges lanes 1 and 2, rebuilds 3-1's layouts once, runs the full set. The lead plays it. Matt pushes.
