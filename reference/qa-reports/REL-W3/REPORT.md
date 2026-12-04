@@ -1,9 +1,11 @@
 # REL-W3: one line = 3-1's release line + t-ready-31 + direct 3-2 + the stump fix (branch t-w3)
 
 ## EXACT NEXT STEP (stamped Fri Dec  4 13:01:10 EST 2026 by `TZ=America/New_York date`)
-WAITING for the lead's message. Then: merge t-eng-thorn and t-eng-route (by hash, the order the lead gives) onto t-w3 when the lead says,
-tsc after each; rebuild (`BASE_PATH=/Sloths-Adventure-/ npx vite build`, chunkcheck, `python3 tools/testlink/build.py "..."`), `node
-tools/testlink/smoke.mjs`, `node reference/qa-reports/REL-W3/stills.mjs` (3-1 Normal must now start), then step 5: the whole suite once
+WAITING for the lead's word that ENG-THORN's (c) has landed. t-eng-route is IN (merge caeaa4324, 1:17 PM ET: tsc EXIT 0, routeFalls 9/9,
+routeHumps 4/4, ciTests 4/4). Then: merge t-eng-thorn (by hash, as the lead sends it) onto t-w3, tsc; rebuild (`BASE_PATH=/Sloths-Adventure-/ npx vite build`, chunkcheck, `python3 tools/testlink/build.py "..."`), `node
+tools/testlink/smoke.mjs`, `node reference/qa-reports/REL-W3/stills.mjs` (3-1 Normal must now start), `VISITS=3-1:normal,3-1:easy node
+reference/qa-reports/REL-W3/firstframe.mjs tools/testlink/dist t-w3 2` (both numbers into step 4; the lead logs 3-1's ~9 s start as an
+open item, not ours), then step 5: the whole suite once
 (six shards, ENG-DROP-a's command) on a frozen worktree of that head. NOT on 49e81fbf2 (the lead, 12:43 PM ET: every every-stage test
 would run 3-1 Normal's 24-seed search and be thrown away when ENG-THORN lands). This build does NOT go on Matt's link (the lead's ruling:
 his link from a15fc4993 starts 3-1 Normal; this one does not).
