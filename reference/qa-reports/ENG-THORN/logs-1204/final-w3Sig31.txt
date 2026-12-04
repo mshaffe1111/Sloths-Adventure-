@@ -1,0 +1,45 @@
+TAP version 13
+# BUILT normal 1 w3-31-sig-pool-drop: 383-575 y3741 | 589-793 y3951 | 806-1133 y4199; drops 210, 248
+# BUILT normal 1 w3-31-sig-curtain-drop: 988-1204 y5842 | 729-979 y6112; drops 270
+# BUILT easy 1 w3-31-sig-pool-drop: 1064-1256 y4022 | 798-1050 y4232 | 410-785 y4480; drops 210, 248
+# BUILT easy 1 w3-31-sig-curtain-drop: 47-263 y6123 | 272-570 y6393; drops 270
+# BUILT normal 2 w3-31-sig-pool-drop: 737-947 y5813 | 513-725 y6032 | 174-500 y6274; drops 219, 242
+# BUILT normal 2 w3-31-sig-curtain-drop: 848-1050 y7274 | 583-840 y7561; drops 287
+# BUILT easy 2 w3-31-sig-pool-drop: 141-351 y6094 | 363-623 y6313 | 636-1010 y6555; drops 219, 242
+# BUILT easy 2 w3-31-sig-curtain-drop: 86-288 y7555 | 296-601 y7842; drops 287
+# PLANT normal 1: box s's bricks in S 2 with, 0 without; S short 3 with, 4 without
+# PLANT easy 1: box s's bricks in S 2 with, 0 without; S short 6 with, 8 without
+# Subtest: the toy's signature node holds both of box s's falling bricks, and no refusal names either
+ok 1 - the toy's signature node holds both of box s's falling bricks, and no refusal names either
+  ---
+  duration_ms: 448052.378324
+  type: 'test'
+  ...
+# Subtest: each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+ok 2 - each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 1.28569
+  type: 'test'
+  ...
+# Subtest: box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 3 - box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.268233
+  type: 'test'
+  ...
+# Subtest: PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes short without them
+ok 4 - PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes short without them
+  ---
+  duration_ms: 265057.296243
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 713622.747666
+EXIT 0

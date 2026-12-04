@@ -877,7 +877,13 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
   //  (ontoWood, the same D46 walk-off check as 4b's); his head room and the throw kept as for any catch (fair). The kit's 3-1 Easy 11 and
   //  19 (roll 0): a catch x 31-211 at y 4150, its fall line x 235 19 px short of the wood x 254-518 216 px under it, a climb vine's top
   //  at that wood's end (no bridge a hop past it, no bough over it), refused for a 497 px drop
+  // (A HURT BED'S LIP IS NEVER RUN ON (12-04): wood level with a hurt floor and touching it is the bed's own base. Run on (rules 1, 2,
+  //  4c, 4d) it becomes a shelf whose near end is the bed: Easy's rule 4d carried a 40 px lip to the wall under the turn's vine, and the
+  //  vine's catch was a shelf between the bed and the wall. Its open end is answered by wood of the lay's own (rule 4), or the roll is
+  //  refused by name)
+  const bedLip = (p: Platform): boolean => all.some((h) => h.pit === 'hurt' && h !== p && Math.abs(h.y - p.y) <= 1 && (Math.abs(h.x + h.width - p.x) <= 2 || Math.abs(p.x + p.width - h.x) <= 2));
   const runOnto = (e: { p: Platform; x: number }, Le: number): boolean => {
+    if (bedLip(e.p)) return false;
     const dir = e.x < e.p.x ? -1 : 1, end = dir < 0 ? e.p.x : e.p.x + e.p.width;
     const free = (x0: number, x1: number, y: number) => !all.some((q) => q !== e.p && q.x < x1 && q.x + q.width > x0 && Math.abs(q.y - y) <= 1);
     for (let k = 1; k <= RUN_ON / 10; k++) {
@@ -954,7 +960,7 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
   //  walk-off (the kit's 3-1 Easy 1, 2, 5, 12, 13, 16; KIT-W3a-ak). EASY'S ONLY (the lead, 12-03, ENG-EASY31-d): Normal's lay never runs
   //  it (on the kit, 3-1 Normal 1's own lay ran it twice and moved the roll)
   const toWall = (e: { p: Platform; x: number }, Le: number): boolean => {
-    if (setting !== 'easy') return false;
+    if (setting !== 'easy' || bedLip(e.p)) return false;
     const [w0, w1] = e.x < e.p.x ? [0, e.p.x] : [e.p.x + e.p.width, width];
     if (w1 - w0 > TOWER.catchW || sealed(e.p) || byGate(w0, w1, e.p.y) || cramped(w0, w1, e.p.y, [e.p]) || passes(w0, w1, e.p.y) || lidded(w0, w1, e.p.y)) return false;
     return put(w0, w1, e.p.y, Le);
@@ -988,7 +994,7 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
       //  run-on 1241-1280 65 px from that wood, a slot, though the bridge fills the gap; refused, the end 19 px in from the wall line was
       //  left a way off with a 568 px blind drop, as no catch can lie under its point on the wall line (offEnd); read off the piece and
       //  run-on as one, a piece's own 65 px gap on its far side refused its run-on (drafted 3-1 Easy 6 and 34, ENG-DARK box 26))
-      if ((e.x < TOWER.wall + 40 || e.x > width - TOWER.wall - 40) && ownSide && !sealed(e.p) && !byGate(w0, w1, e.p.y) && (flow !== 'down' || (!cramped(w0, w1, e.p.y, [e.p]) && !passes(w0, w1, e.p.y) && !lidded(w0, w1, e.p.y)))) {
+      if ((e.x < TOWER.wall + 40 || e.x > width - TOWER.wall - 40) && ownSide && !sealed(e.p) && !bedLip(e.p) && !byGate(w0, w1, e.p.y) && (flow !== 'down' || (!cramped(w0, w1, e.p.y, [e.p]) && !passes(w0, w1, e.p.y) && !lidded(w0, w1, e.p.y)))) {
         if (put(w0, w1, e.p.y, Le)) { added++; continue; }
       }
       // 2. (wood under him from a body's height down: wood nearer than a storey is his own storey's, a jump back up to where he fell)
@@ -1000,7 +1006,7 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
       // (going down, never the wood a climb vine stops on, its catch: a bridge to it runs that catch on, and the dip's end beside a
       //  vine's stop was bridged level with its catch onto a shelf over the storey and on past it, ENG-DOWNBOT, LAY finding 2)
       const isCatch = (q: Platform) => climbs.some((v) => q.x + 6 < v.x && q.x + q.width - 6 > v.x && q.y > v.topY + 10 && q.y < v.bottomY - 10);
-      const anchors = all.filter((q) => q !== e.p && !sealed(q) && q.type === 'solid' && q.y >= lo && q.y <= hi && gapTo(q) > 0 && !isCatch(q)).sort((a, b) => gapTo(a) - gapTo(b) || a.y - b.y);
+      const anchors = all.filter((q) => q !== e.p && !sealed(q) && q.type === 'solid' && q.pit !== 'hurt' && !bedLip(q) && q.y >= lo && q.y <= hi && gapTo(q) > 0 && !isCatch(q)).sort((a, b) => gapTo(a) - gapTo(b) || a.y - b.y);
       let bridged = false;
       for (const anchor of flow === 'down' ? anchors : anchors.slice(0, 1)) {
         const ax = exAt(anchor.y);
@@ -1648,10 +1654,15 @@ function runOf(solid: readonly Platform[], x0: number, x1: number, y: number): {
  * (its fall line and the height he steps off at), in the order walked: where a landing at the storey's height would hand him on.
  */
 export function handOn(platforms: readonly Platform[], x0: number, x1: number, y: number, to: number, width: number, most = Infinity): { state: 'ok' | 'open' | 'past'; run: { a: number; b: number; y: number }; first: Array<number | undefined>; trail: Array<{ x: number; y: number; dir: -1 | 1 }> } {
-  const solid = platforms.filter((p) => p.type === 'solid');
+  // (A HURT BED IS NO WOOD HE WALKS (12-04): the run stops where a hurt floor lies level with it, and that end is no way off: stepping
+  //  off it walks him into the bed (a heart, or set back where he stood). Read as wood, a catch run on from a bed's lip to the wall,
+  //  under a turn's vine, was 'handed on' across the bed and off its far lip: he climbed down onto it and had the bed on one side and
+  //  the wall on the other, no way to the exit (the finish probe, 12 of the first 29 listed seeds on Easy))
+  const solid = platforms.filter((p) => p.type === 'solid' && p.pit !== 'hurt');
+  const intoBed = (x: number, yy: number) => platforms.some((p) => p.pit === 'hurt' && Math.abs(p.y - yy) <= 1 && x >= p.x && x <= p.x + p.width);
   const run = runOf(solid, x0, x1, y);
   // (a walled end is no way off: walledEnd)
-  const offs = (r: { a: number; b: number; y: number }) => [offEnd(r.a, -1, width), offEnd(r.b, 1, width)].filter((x, i): x is number => x !== null && !walledEnd(platforms, i ? r.b : r.a, i ? 1 : -1, r.y)).map((x) => ({ x, l: catchUnder(platforms, x, r.y, 100000) }));
+  const offs = (r: { a: number; b: number; y: number }) => [offEnd(r.a, -1, width), offEnd(r.b, 1, width)].filter((x, i): x is number => x !== null && !walledEnd(platforms, i ? r.b : r.a, i ? 1 : -1, r.y) && !intoBed(x, r.y)).map((x) => ({ x, l: catchUnder(platforms, x, r.y, 100000) }));
   const first = offs(run).map((o) => o.l);
   const trail: Array<{ x: number; y: number; dir: -1 | 1 }> = [];
   let open = false;

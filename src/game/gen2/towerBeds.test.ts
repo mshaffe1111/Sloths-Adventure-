@@ -65,3 +65,21 @@ test('(2) a down tower lays its thorn bed within TOWER.see of its HIGHER lip, un
   }
   assert.ok(beds >= 6, `only ${beds} beds across the 6 toy rolls`);
 });
+
+// ENG-THORN (12-04). The list builder's finish probe refused 12 of the first 29 listed 3-1 seeds on Easy, 'no way to the exit', all on
+// one spot: the right lip of the thorn storey's second bed. Easy's run-on carried the 40 px lip to the wall under the turn's vine; the
+// vine stopped on it; he climbed down onto it with the bed on one side and the wall on the other. The hole in the tower's own rule:
+test('(3) a hurt bed is no wood he walks: a turn\'s catch level with a bed, the wall at its other end, hands him nowhere; with a free end it hands him on', async () => {
+  const { handOn, towerHandOns } = await import('./tower.ts');
+  // (seed 14 Easy as built on 8ff568bf: the storey's last bank 887-1131 @2688, the bed 785-887 @2846 with its left lip, the lip run on
+  //  to the wall 887-1245 @2846, the next storey wall to wall @3127; the turn's vine at x 1157 from 2688 to 3127)
+  const bank = { ...br(19, 887, 1131, 2688), height: 90 }, bed = br(23, 785, 887, 2846, 'hurt'), lipL = br(24, 745, 785, 2846), storey = br(27, 0, 1280, 3127);
+  const pocket = [bank, bed, lipL, br(25, 887, 1245, 2846), storey];
+  // (PLANTED RED on 8ff568bf: 'ok': the run was read across the bed, 745-1245, and its left end drops onto the storey)
+  assert.equal(handOn(pocket, 887, 1245, 2846, 3127, 1280).state, 'past', 'a catch between a hurt bed and the wall was read as handing him on');
+  assert.equal(towerHandOns([{ x: 1157, from: 2688, to: 3127 }], pocket, 1280).length, 1, 'the turn whose vine stops on it is not named');
+  // (the lay as it should be: the lip left 40 px wide, a catch of the tower's own under the vine with a free end)
+  const open = [bank, bed, lipL, br(25, 887, 927, 2846), br(83, 1000, 1244, 2846), storey];
+  assert.equal(handOn(open, 1000, 1244, 2846, 3127, 1280).state, 'ok');
+  assert.deepEqual(towerHandOns([{ x: 1157, from: 2688, to: 3127 }], open, 1280), []);
+});

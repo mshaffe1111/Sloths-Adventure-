@@ -11,7 +11,7 @@ test('THE HURT SHELF (ENG-THORN (b)): an `over` shelf marked hurt is laid as a b
   // (3-1 is LISTED: built ROLL BY NUMBER in this process, as its draft was: tools/engine/byNumber.ts, KIT-W3a-al)
   (await import('../../../../tools/engine/byNumber.ts')).rollByNumber('3-1');
   const { LISTED } = await import('../listed.ts');
-  const { W3_DOWN } = await import('./w3.ts');
+  const { W3_DOWN, w3ShelfHops } = await import('./w3.ts');
   const { HURT_BASE_LIP } = await import('../pipeline.ts');
   const { RealPlay, levelConfig } = await import('../../realPlay.ts');
   type RealPlay = InstanceType<typeof RealPlay>;
@@ -19,16 +19,24 @@ test('THE HURT SHELF (ENG-THORN (b)): an `over` shelf marked hurt is laid as a b
   const real = LISTED['3-1'];
   const drops = W3_DOWN.find((s) => s.pieces.some((p) => p.key === 'c' && p.place.kind === 'jump'))!;
   const shelf = { key: 'thorns', shape: 'branch' as const, w: [140, 160] as [number, number], place: { kind: 'over' as const, on: 'c', at: [-0.95, -0.9] as [number, number], dy: [170, 190] as [number, number], hurt: true } };
-  const toy = { ...drops, id: 'w3-shelf-toy', maxPerStage: 1, pieces: [...drops.pieces, shelf] };
-  LISTED['3-1'] = { ...real, kit: () => { const k = real.kit(); return { ...k, manifest: { ...k.manifest, sections: [...k.manifest.sections, toy] } }; } };
+  // (THE TOY IS LAID, ENG-THORN 12-04, the lead's ruling: a toy kit, as w3Sig31.test's toyKit is: 3-1's real kit and real code with the
+  //  POOL changed so the code's own node lays the toy. The toy takes the place of the one floating brick 3-1's row lays (w3-shelf-hops),
+  //  typed as that brick is (its content and jobs). Appended to the pool untyped, as it was, it was laid on NO roll: 3-1's row lays its
+  //  design string's bricks and no node of the string asks an untyped one (KIT-W3a-am's probe; 6 of 6 rolls on 8ff568bf), so the test
+  //  read nothing. The code stays 3-1's own because the real engine builds only a CLEAN roll; the assertions below are as they were)
+  const TOY = 'w3-shelf-toy';
+  LISTED['3-1'] = { ...real, kit: () => {
+    const k = real.kit(), hops = k.manifest.sections.find((t) => t.id === w3ShelfHops.id)!;
+    const toy = { ...drops, id: TOY, maxPerStage: 1, pieces: [...drops.pieces, shelf], content: hops.content, jobs: hops.jobs };
+    return { ...k, manifest: { ...k.manifest, sections: [...k.manifest.sections.filter((t) => t !== hops), toy] } };
+  } };
   type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
   try {
-    // (KIT-W3a-am: kept on raw seeds 1-3 BY NUMBER, the lead's call asked. RED on t-kit-w3a: 3-1's row lays its design string's bricks, and
-    //  the toy's source brick (w3-drops) is not in it, so the toy is laid on NO roll, by number or listed (normal 1-4, 7: 'toy laid false',
-    //  boxam/hurtshelf-toyprobe.txt); the premise moved with the row, not a seed. Raw Easy 1 also throws, R-165.669)
+    // (raw seeds 1-3 BY NUMBER, the lead's call, KIT-W3a-am)
     for (const d of ['normal', 'easy'] as const) for (const seed of [1, 2, 3]) {
       const mk = (): RealPlay => { setDifficulty(d); try { return new RealPlay('3-1', seed, { ...levelConfig('3-1'), unlocked: true }); } finally { setDifficulty('normal'); } };
       const s = mk();
+      assert.ok(((s.stage as Any).gen2.sections as Array<{ template: string }>).some((q) => q.template === TOY), `${d} ${seed}: the toy is laid on no section of the roll: the test would read nothing`);
       const bed = s.platforms.find((q) => q.pit === 'hurt' && (s.stage.heartFalls ?? []).some((z) => z.y === q.y && Math.abs(z.x0 - q.x) < 2 && Math.abs(z.x1 - q.x - q.width) < 2) && q.width >= 140 && q.width <= 161);
       assert.ok(bed, `${d} ${seed}: the toy's hurt shelf was laid with no bed or no zone at its top`);
       const z = (s.stage.heartFalls ?? []).find((q) => q.y === bed.y && Math.abs(q.x0 - bed.x) < 2)!;

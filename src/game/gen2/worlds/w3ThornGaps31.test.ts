@@ -87,3 +87,54 @@ test('each bed of the brick lies on a painted shelf with a lip either side, unde
     }
   }
 });
+
+// ENG-THORN (12-04): THE ROLL CAN BE FINISHED. The list builder's finish probe (tools/engine/finishProbe.ts, the real engine from the
+// start; seedlist.ts holds every listed seed to it) on the roll that showed the fault. PLANTED RED on 8ff568bf: 'no way to the exit
+// (easy): 40 pieces reached with the climb down, the lowest the floor at y 2846 (piece #25)': the thorn storey's turn vine stopped on
+// the second bed's lip, run on to the wall.
+test("the thorn storey's way on stays open: the finish probe reaches the exit on seed 14, both settings, and the turn's vine never stops on a bed's lip", async () => {
+  const { finishVerdict } = await import('../../../../tools/engine/finishProbe.ts');
+  const { keptFoes } = await import('../pipeline.ts');
+  const { generateAllLevels } = await import('../../worldsData.ts');
+  const cfg = { ...generateAllLevels().find((l) => l.id === STAGE_31)!, unlocked: true };
+  const n = buildStage(STAGE_31, 14, 'normal');
+  const replay = { seed: n.gen2!.seed, rerolls: n.gen2!.rerolls, plan: n.gen2!.plan, foes: [...keptFoes(n)] };
+  for (const d of ['normal', 'easy'] as const) {
+    const st = d === 'normal' ? n : buildStage(STAGE_31, 14, d);
+    assert.deepEqual(st.gen2!.errors ?? [], [], `${d}: the roll lays cleanly`);
+    type P = { pit?: string; type: string; x: number; y: number; width: number };
+    const all = st.platforms as P[];
+    // (no vine's foot stands on wood that is level with a hurt bed and touches it: a lip, or a lip run on)
+    for (const v of (st.vines ?? []) as Array<{ x: number; bottomY: number; vineType?: string }>) {
+      const foot = all.find((q) => q.type === 'solid' && Math.abs(q.y - v.bottomY) <= 1 && v.x > q.x && v.x < q.x + q.width);
+      const bed = foot && all.find((h) => h.pit === 'hurt' && Math.abs(h.y - foot.y) <= 1 && (Math.abs(h.x + h.width - foot.x) <= 2 || Math.abs(foot.x + foot.width - h.x) <= 2));
+      assert.ok(!bed, `${d}: the vine at x ${Math.round(v.x)} stops at y ${v.bottomY} on the wood x ${foot?.x}..${(foot?.x ?? 0) + (foot?.width ?? 0)}, which touches the hurt bed at x ${bed?.x}`);
+    }
+    assert.deepEqual(finishVerdict(cfg, replay as never, d).refuse, [], `${d}: the finish probe`);
+  }
+});
+
+// ENG-THORN (12-04): A HURT BED'S LIP IS NEVER RUN ON. Play's first layout (the stand-in's plan, the game's own build with no list in
+// memory). PLANTED RED on b08378bc (the hand-on fix alone): 'easy: the vine at x 1154 stops at y 2827 on the wood x 882..1242, which
+// touches the hurt bed at x 783': the lip run on to 38 px from the wall, a shelf between the bed and the wall under the turn's vine.
+test("Play's first layout: no vine's foot stands on wood that touches a hurt bed", async () => {
+  const { generateStage, setLayoutVariant } = await import('../../stageGenerator.ts');
+  const { easyStage } = await import('../../easyMode.ts');
+  const { withGoals } = await import('../../goals.ts');
+  const { generateAllLevels } = await import('../../worldsData.ts');
+  const c = { ...generateAllLevels().find((l) => l.id === STAGE_31 && !l.secret)!, unlocked: true };
+  type P = { pit?: string; type: string; x: number; y: number; width: number };
+  for (const d of ['normal', 'easy'] as const) {
+    setLayoutVariant(1);
+    let st: { platforms: P[]; vines?: Array<{ x: number; bottomY: number }> };
+    try { st = (d === 'easy' ? easyStage(withGoals(generateStage(c, 'easy'))) : withGoals(generateStage(c, 'normal'))) as never; } finally { setLayoutVariant(null); }
+    const all = st.platforms, touches = (q: P, h: P) => Math.abs(h.y - q.y) <= 1 && (Math.abs(h.x + h.width - q.x) <= 2 || Math.abs(q.x + q.width - h.x) <= 2);
+    const beds = all.filter((h) => h.pit === 'hurt');
+    assert.ok(beds.length >= 2, `${d}: ${beds.length} beds`);
+    for (const v of st.vines ?? []) {
+      const foot = all.find((q) => q.type === 'solid' && Math.abs(q.y - v.bottomY) <= 1 && v.x > q.x && v.x < q.x + q.width);
+      const bed = foot && beds.find((h) => h !== foot && touches(foot, h));
+      assert.ok(!bed, `${d}: the vine at x ${Math.round(v.x)} stops at y ${v.bottomY} on the wood x ${foot?.x}..${(foot?.x ?? 0) + (foot?.width ?? 0)}, which touches the hurt bed at x ${bed?.x}`);
+    }
+  }
+});
