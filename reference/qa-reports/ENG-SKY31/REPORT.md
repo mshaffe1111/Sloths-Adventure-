@@ -13,6 +13,10 @@ Clock: on 4:36 PM ET, budget 1 h 30, all runs done 6:21 PM (1 h 45), report push
 3. **Upright has thin room and this job did not widen it**: 3-1-sky upright is 6.85 to 7.30 over 11 listed layouts (limit 7.5; worst list
    index 4, seed 18). Upright draws exactly as on base (see "Why upright is untouched").
 
+**Bar 4 CLOSED (REPORTED by the lead, 6:28 PM ET):** the lead shot 8-4 sideways himself (3 dark spots, base ec50ae374 vs 1f4ad055: 66-76% of
+pixels move 1-2 levels, over 12 only in the hanging strings; same picture). Look ACCEPTED on 3-1 and World 8; REL-W3 merges 1f4ad055 into t-w3.
+Next steps 1 and the 8-4 strings question are settled by that; step 2 (the trunk-top gradient) goes to the next engine lane.
+
 ## What changed
 - `src/game/scenery.ts:2365-2389` VIG, vignetteAlpha, liftable, edgeVignette, liftUnderVignette; `:2393-2429` vignettePic, takeVignette;
   `:2492` renderOverlay leaves a taken vignette out; `:2622` the glow motes are lifted under a taken vignette.
