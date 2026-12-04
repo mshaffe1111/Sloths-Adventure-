@@ -65,6 +65,10 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   pillars); protoArt bankOpen (hanging soil is never a wall) after a 230 px smear; wallscan widened to all 16 layouts before (c).
   1:01 PM REL-W3 (REPORTED): t-w3 4d0529ad9 step 4: 3-2 N/E and 3-1 E start, 3-1 N none in 302 s (ENG-THORN's). Step 5 HELD until
   (c); asked: first frame 9-14 s on t-w3 vs Matt's link a15fc4993.
+  1:15 PM ENG-ROUTE-a (c) FINAL (REPORTED): t-eng-route fa49cf13; 35 other stages x 10 rolls: route hash and seconds 350/350
+  identical; rollGuard W1/2/4 27/27, 3-2..3-9 8/8, 3-1 on t-ready-31 fail -> pass; tierBots 9/9; tsc 0. Rulings repeated 1:16 PM
+  (scope down towers only; 'everywhere' a later job; read-ahead not counted). REL-W3 told 1:16 PM to merge t-eng-route now.
+  Next check-in: trig_01JPbMJ8jzSzPHtKw5YWJB33 at 1:47 PM.
   When REL-W3 sends its step-4 head: the lead replays 3-1 and 3-2 there, then publishes the link. Check-in every 30 minutes.
 - DIRECT-32 cost $35.67 (CHECKED: get_session), 2 h 11 min.
 
