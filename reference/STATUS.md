@@ -43,7 +43,8 @@ notes (sky fix, 3-1 length, sideways camera lag). Matt's link today: a15fc4993, 
 1. drawcheck passes when nothing is measured (an unknown scenario prints PASS, exit 0): it must fail on fewer results than asked.
 2. The tower's catches can close a signature brick's drop column (225 Easy, 200 Normal); the finish probe keeps them off the list.
 3. 3-1's real quick-player time against the 2-minute rule. 4. The sideways camera lags a 390 px drop at 3-1's exit (~1 s).
-5. Empty ground squares are stamped (~0.3 screen, paintTile). 6. libstage test 3's contract gap. 7. The thorn-made reds above (w3Sig31, w3Sig31t, finishProbe.test 3: re-plant, never loosen).
+5. Empty ground squares are stamped (~0.3 screen, paintTile). 5b. 3-1's start: 6.6-8.0 s to steady on BOTH t-w3 and Matt's link,
+   10-43 frames in its first 5 s (3-2 ~150) (REL-W3 5:40 PM, 0 page errors; t-w3 no slower than the link). 6. libstage test 3's contract gap. 7. The thorn-made reds above (w3Sig31, w3Sig31t, finishProbe.test 3: re-plant, never loosen).
 8. Older: 'normal-w3' reuses jump limit 143 (real 139/129); the expert bot's 3-1 rescues; the painted root anchor; upright dark
    framing; stageQuality's oldGen list leaves direct levels out (not agreed yet).
 Then the full suite once on the exact head before any release.
