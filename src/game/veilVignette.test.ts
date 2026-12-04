@@ -76,7 +76,7 @@ test('a fading veil carries the vignette at the veil\'s own strength of the mome
   assert.ok(Math.abs(one[0].alpha - 0.84 * 0.4) < 1e-9, 'the veil alone, at its strength');
 });
 
-const { vignetteAlpha, liftUnderVignette, takeVignette } = await import('./scenery.ts');
+const { vignetteAlpha, liftUnderVignette, takeVignette, edgeVignette } = await import('./scenery.ts');
 
 test('the vignette\'s strength as a number is the painted picture\'s own ramp, sideways and upright', () => {
   // sideways 880 x 400: clear out to 0.55 x 400 = 220 from the middle, 0.3 at 0.78 x 880 = 686.4, a straight ramp between
@@ -104,4 +104,18 @@ test('only a world whose overlay weather is glow motes hands its vignette to the
   //  5 and 7: petals and leaves)
   for (const w of [3, 6, 8]) assert.ok(takeVignette(w, VW, VH), `world ${w} hands it over`);
   for (const w of [1, 2, 4, 5, 7, 9, 10]) assert.equal(takeVignette(w, VW, VH), null, `world ${w} keeps it`);
+});
+
+test('only a WIDE view hands its vignette over: upright the vignette is at full strength over the middle, where a bright mote cannot be lifted', () => {
+  assert.equal(edgeVignette(880, 400), true, 'sideways: clear in the middle');
+  assert.equal(edgeVignette(1169, 540), true, 'sideways at the game\'s own view');
+  assert.equal(edgeVignette(400, 880), false, 'upright: the rings cross');
+  assert.equal(edgeVignette(571, 1257), false, 'upright, pulled out');
+  assert.ok(takeVignette(3, 880, 400), 'World 3 sideways hands it over');
+  assert.equal(takeVignette(3, 400, 880), null, 'World 3 upright keeps it where it was');
+  // on a view that hands it over no mote is lifted by more than a quarter (0.2 at the corner), and none in the middle at all
+  for (const [vw, vh] of [[880, 400], [1169, 540], [1000, 700]] as const) if (edgeVignette(vw, vh)) {
+    assert.ok(liftUnderVignette(1, 0, 0, vw, vh) <= 1.25 + 1e-9);
+    assert.equal(liftUnderVignette(0.5, vw / 2, vh / 2, vw, vh), 0.5);
+  }
 });

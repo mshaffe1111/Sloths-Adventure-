@@ -2374,6 +2374,13 @@ export function vignetteAlpha(x: number, y: number, vw: number, vh: number): num
  *  storm are painted over the vignette, and a frame with them keeps the vignette where it was */
 const liftable = (w: Weather): boolean => w === 'spores' || w === 'fireflies';
 /**
+ * Is the vignette of a vw x vh view clear in its middle and dark only toward its edges (its inner ring inside its outer one: a wide view)?
+ * On a tall view the rings cross and the picture is at full strength over the middle: a mote there would need lifting by 1 / 0.7, and a
+ * bright mote's core cannot be lifted (added light stops at white), so it came out a third dimmer; such a view keeps its vignette where it
+ * was. On a wide view the motes in the middle are not lifted at all, and one at the very edge by a sixth at most.
+ */
+export const edgeVignette = (vw: number, vh: number): boolean => vh * VIG.inner < vw * VIG.outer && vignetteAlpha(0, 0, vw, vh) <= 0.2;
+/**
  * An added-light mote of strength `a` at (x, y), on a frame whose vignette lies over it: the strength to draw it at so it is as bright
  * as when it was drawn over the vignette, a / (1 - vignette there). Over 1 it is drawn twice, 1 and the rest (added light sums).
  */
@@ -2412,11 +2419,11 @@ let vignetteTaken = false;
  * TAKE a world's screen-edge darkening for this frame, as the picture to stretch over a vw x vh view: the frame's dark veil carries it
  * under itself (zoneArt.ts drawDarkness `under`), and the next renderOverlay does not draw it. The same picture renderOverlay
  * stretches. The overlay's weather is drawn between the two, so the vignette now lies over it: its glow motes are lifted to stay as
- * bright (liftUnderVignette). null, and nothing taken (renderOverlay draws it as always): no canvas, or a world whose overlay weather
- * is not glow motes (`liftable`).
+ * bright (liftUnderVignette). null, and nothing taken (renderOverlay draws it as always): no canvas; a world whose overlay weather is
+ * not glow motes (`liftable`); or a view whose vignette is not clear in its middle (`edgeVignette`).
  */
 export function takeVignette(world: number, vw: number, vh: number): HTMLCanvasElement | null {
-  const pic = typeof document === 'undefined' || !liftable(lookFor(world).weather) ? null : vignettePic(vignetteCol(world), vw, vh);
+  const pic = typeof document === 'undefined' || !liftable(lookFor(world).weather) || !edgeVignette(vw, vh) ? null : vignettePic(vignetteCol(world), vw, vh);
   vignetteTaken = !!pic;
   return pic;
 }
