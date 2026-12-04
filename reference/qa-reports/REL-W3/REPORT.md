@@ -1,16 +1,29 @@
 # REL-W3: one line = 3-1's release line + t-ready-31 + direct 3-2 + the stump fix (branch t-w3)
 
-## EXACT NEXT STEP (stamped Fri Dec  4 14:03:03 EST 2026 by `TZ=America/New_York date`)
-STOPPED at the lead's step 2 (3-1's list), WAITING for the lead's word. Line: t-w3 = ... + t-eng-route (caeaa4324) + t-eng-thorn 8ff568bf
-(merge fa4c9269e, 0 conflicts, tsc EXIT 0; protoArt.ts = the stump fix + thorn's lines exactly). The old 3-1 list (100 seeds) re-laid in
-order (`seedlist 3-1 --merge cI --in-order --part qI`): t-w3 keeps 45, ENG-THORN's own head 8ff568bf keeps 58; every refusal the finish
-probe 'no way to the exit' (logs/list31-compare.txt). The lead's ruling 1:52 PM: NOT a fresh sweep (it would hide a fault that may be real
-in play); ENG-THORN explains yield.ts 'listable' vs the list's finish probe (seeds 1, 14). What moves 3-1 beyond 8ff568bf: t-eng-route's
-tools/inspect/route.ts + beats.ts together (65e29f55f, 2e94435be), through the list's quiet-line SEARCH rule (logs/list31-bisect/README.txt).
-No list written, no rebuild, no drawcheck, no link until the lead says. Then, as the lead orders: the list, `seedlist 3-1 --check`, rebuild
-(vite build, chunkcheck, build.py), smoke, `DRAWCHECK_SCENARIOS=3-1,3-1-sky node tools/perf/drawcheck.mjs` alone (stop on any breach),
-stills.mjs (3-1 Normal must start), `VISITS=3-1:normal,3-1:easy firstframe.mjs` vs a15fc4993 (rebuild its link in a worktree), send the head;
-then ENG-THORN's test-only commit (w3HurtShelf to a toyKit), then step 5 (six shards, frozen worktree) on that exact head.
+## EXACT NEXT STEP (stamped Fri Dec  4 16:22:39 EST 2026 by `TZ=America/New_York date`)
+WAITING for the lead's word; nothing merged into t-w3 since 56831c3f2 (logs only). On scratch bc43db166 (t-w3 + t-eng-thorn 34861eb7c,
+/home/user/wt-lip, uncommitted) 3-1's list is filled to 100 (the 69 old kept in their order, 31 fresh after; version 781f2dd8) and the
+stand-in re-picked (seed 7, list index 1; seed 4 is now a reroll). RUNNING: the 5 red files on a clean bc43db166 with the OLD list
+(logs/list31-ab-oldlist-bc43db166/) to tell which reds the new list made. Then, on the lead's word: merge t-eng-thorn into t-w3 and land the
+list + stand-in; `seedlist 3-1 --check`; rebuild (vite build, chunkcheck, build.py); smoke; `DRAWCHECK_SCENARIOS=3-1,3-1-sky` alone (stop on
+any breach); stills.mjs (3-1 Normal must start); `VISITS=3-1:normal,3-1:easy firstframe.mjs` vs a15fc4993; send the head; then step 5
+(six shards, frozen worktree) on that exact head. OPEN for the lead: libstage test 3 (below) and the w3Sig31 / w3Sig31t / w3Tower reds.
+
+## 3-1's list on scratch bc43db166 (the lead's GO, 2:39 PM ET)
+| check | result | log (logs/) |
+|---|---|---|
+| fill (`--merge --in-order`, 4 parts, then `--combine` in the order file's order) | 69 old + 31 fresh = 100 of 100; fresh refusals 25 (13 'the first climb-down is not an introduce', 12 'no way to the exit'); parts 456-558 s each | list31-fill-part*-, list31-fill-combine-, list31-fill-order100.json |
+| tsc | EXIT 0 (list; again with the stand-in) | list31-fill-tsc-bc43db166.txt, list31-fill-tsc-repick-bc43db166.txt |
+| `seedlist 3-1 --check` | PASS: 100 of 100 clean on both settings, finish probe refused 0 (1163 s), verdicts refuse 0, EXIT 0 | list31-fill-check-bc43db166.txt |
+| 22 test files (w3 list tests) | 17 green; 5 red: standIn31 0/2, libstage 3/4, w3Sig31 3/4, w3Sig31t 4/5, w3Tower 11/13 | list31-fill-tests-bc43db166/ |
+| stand-in re-pick (KIT-W3a's pickStandIn.mts, as dd6455a52 did; paths pointed at the scratch tree) | seed 7, list index 1 (seed 4, index 0, is now a reroll); standIn31 2/2 EXIT 0 | list31-fill-standIn31-repick*.{txt,diff} |
+
+The reds, read from the logs (KNOWN / NEW by the A/B, when it ends):
+- libstage test 3 'clean on both = listed' (seeds 1-12): libstage calls all 12 clean on both settings; the list holds 4 7 9 11 2 3 5 10.
+  (a) 1, 6, 8, 12 were refused by the list's finish probe, which libstage does not run; (b) the list's order (old kept first, the lead's
+  ruling) is not ascending and the test's deepEqual counts order. An engine-tool contract question for the lead; no test changed.
+- w3Sig31 / w3Sig31t: the PLANTED 'drop the box's two bricks' tests (signature short 4 vs 5; slots 8 vs 10). w3Tower: 'w3-root-down is laid
+  by no roll of 3-1's trimmed code' and its PLANTED twin. They roll seeds 1-4 by the search, not the list.
 
 ## The line (each merge pushed; never rebased, never force-pushed)
 | step | head | what | CHECKED |
@@ -91,7 +104,8 @@ thrown away when ENG-THORN lands. It runs once, after t-eng-thorn and t-eng-rout
   the runs that logged reasons (b14816cd2, bc43db166) used a scratch copy of seedlist.ts that prints each refusal.
 - Started step 3's edits in the tree while step 2's tests ran on it: that run was CUT (logs/*-CUT-mixed-tree.txt) and re-run in a clean
   worktree. Every run since is in a worktree or on a tree nothing edits.
-- My 12:38 PM message to the lead was stamped "12:50 PM": a typed time, not `date`'s.
+- My 12:38 PM message to the lead was stamped "12:50 PM": a typed time, not `date`'s. Again at 4:21 PM: a message stamped "4:22 PM"
+  from a `date` read 3 minutes earlier, not one read just before sending (send_later's clock: 4:21:55 PM after it went).
 - stills.mjs's first skip check counted a skip button's isVisible() ANSWER as "visible", so every visit clicked a missing button 4 times
   (up to 90 s); the first table's "first still at 81-100 s" were that, not the game. Fixed (the value is read); every row above is from the
   fixed script (logs/step4-control-firstframe-49e81fbf2-SCRIPTBUG.txt shows 1-1 at 81 s under the bug, 14 s after the fix).
