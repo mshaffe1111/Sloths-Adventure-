@@ -1,0 +1,21 @@
+// w3HurtShelf.test.ts:59's toy (the shelf under c's FRONT end) laid the way :10's now is: on each raw roll, does a walk-off land on a bed off its edge?
+const R = process.argv[2].replace(/\/?$/, '/');
+await import(R + 'src/game/headlessDom.ts');
+const { generateAllLevels } = await import(R + 'src/game/worldsData.ts');
+const { buildGen2Stage } = await import(R + 'src/game/gen2/pipeline.ts');
+const { LISTED } = await import(R + 'src/game/gen2/listed.ts');
+const { W3_DOWN } = await import(R + 'src/game/gen2/worlds/w3.ts');
+const { towerDescents } = await import(R + 'src/game/gen2/tower.ts');
+const cfg = { ...generateAllLevels().find((c: any) => c.id === '3-1' && !c.secret)!, unlocked: true };
+const base = LISTED['3-1'].kit();
+const drops = W3_DOWN.find((s: any) => s.pieces.some((p: any) => p.key === 'c' && p.place.kind === 'jump'))!;
+const shelf = { key: 'thorns', shape: 'branch', w: [140, 160], place: { kind: 'over', on: 'c', at: [0.9, 0.95], dy: [120, 140], hurt: true } };
+const hops = base.manifest.sections.find((t: any) => t.id === 'w3-shelf-hops')!;
+const toy = { ...drops, id: 'w3-shelf-under', maxPerStage: 1, pieces: [...drops.pieces, shelf], content: hops.content, jobs: hops.jobs };
+const kit = { ...base, manifest: { ...base.manifest, sections: [...base.manifest.sections.filter((t: any) => t.id !== hops.id), toy] } };
+for (const d of ['normal', 'easy']) for (const seed of [1, 2, 3, 4, 5, 6]) {
+  const st: any = buildGen2Stage({ config: cfg, kit, seed, difficulty: d });
+  const T = st.gen2.tower, D = towerDescents(st.platforms, T.floorY, T.width);
+  const onto = st.platforms.filter((q: any) => q.pit === 'hurt').flatMap((bed: any) => D.filter((q: any) => q.y1 === bed.y && q.x >= bed.x && q.x <= bed.x + bed.width && Math.abs(q.end - bed.x) > 2 && Math.abs(q.end - bed.x - bed.width) > 2));
+  console.log(`${d} ${seed}: toy laid ${st.gen2.sections.some((s: any) => s.template === 'w3-shelf-under')}; descents onto a bed off its edge ${onto.length}; refused by ${JSON.stringify((st.gen2.errors ?? []).filter((e: string) => /hurt-must-take/.test(e)).length)} hurt-must-take lines; other errors ${(st.gen2.errors ?? []).filter((e: string) => !/hurt-must-take/.test(e)).length}`);
+}

@@ -1,0 +1,22 @@
+// the hurt-shelf toy laid by 3-1's REAL code: it takes the place of the floating brick the row lays (w3-shelf-hops), typed as that brick is.
+const R = process.argv[2].replace(/\/?$/, '/');
+await import(R + 'src/game/headlessDom.ts');
+const { generateAllLevels } = await import(R + 'src/game/worldsData.ts');
+const { buildGen2Stage } = await import(R + 'src/game/gen2/pipeline.ts');
+const { LISTED } = await import(R + 'src/game/gen2/listed.ts');
+const { W3_DOWN } = await import(R + 'src/game/gen2/worlds/w3.ts');
+const cfg = { ...generateAllLevels().find((c: any) => c.id === '3-1' && !c.secret)!, unlocked: true };
+const base = LISTED['3-1'].kit();
+const drops = W3_DOWN.find((s: any) => s.pieces.some((p: any) => p.key === 'c' && p.place.kind === 'jump'))!;
+const at = JSON.parse(process.argv[3] ?? '[-0.95,-0.9]'), dy = JSON.parse(process.argv[4] ?? '[170,190]');
+const shelf = { key: 'thorns', shape: 'branch', w: [140, 160], place: { kind: 'over', on: 'c', at, dy, hurt: true } };
+const hops = base.manifest.sections.find((t: any) => t.id === 'w3-shelf-hops')!;
+const toy = { ...drops, id: 'w3-shelf-toy', maxPerStage: 1, pieces: [...drops.pieces, shelf], content: hops.content, jobs: hops.jobs };
+const kit = { ...base, manifest: { ...base.manifest, sections: [...base.manifest.sections.filter((t: any) => t.id !== hops.id), toy] } };
+console.log(`drops ${drops.id}; hops content ${hops.content} jobs ${hops.jobs}`);
+for (const d of ['normal', 'easy']) for (const seed of [1, 2, 3]) {
+  const st: any = buildGen2Stage({ config: cfg, kit, seed, difficulty: d });
+  const laid = st.gen2.sections.map((s: any) => s.template);
+  const beds = st.platforms.filter((p: any) => p.pit === 'hurt');
+  console.log(`${d} ${seed}: toy laid ${laid.filter((t: string) => t === 'w3-shelf-toy').length}x; hurt beds ${beds.map((p: any) => `${p.width}@${p.x},${p.y}`).join(' ')}; errors ${JSON.stringify((st.gen2.errors ?? []).map((e: string) => e.slice(0, 200)))}`);
+}
