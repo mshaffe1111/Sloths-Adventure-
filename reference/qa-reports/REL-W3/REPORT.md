@@ -1,6 +1,6 @@
 # REL-W3: one line = 3-1's release line + t-ready-31 + direct 3-2 + the stump fix (branch t-w3)
 
-## EXACT NEXT STEP (stamped STAMP by `TZ=America/New_York date`)
+## EXACT NEXT STEP (stamped Fri Dec  4 13:01:10 EST 2026 by `TZ=America/New_York date`)
 WAITING for the lead's message. Then: merge t-eng-thorn and t-eng-route (by hash, the order the lead gives) onto t-w3 when the lead says,
 tsc after each; rebuild (`BASE_PATH=/Sloths-Adventure-/ npx vite build`, chunkcheck, `python3 tools/testlink/build.py "..."`), `node
 tools/testlink/smoke.mjs`, `node reference/qa-reports/REL-W3/stills.mjs` (3-1 Normal must now start), then step 5: the whole suite once
@@ -52,7 +52,7 @@ Proofs on 49e81fbf2:
 | 3-2 Normal, 390x844 | starts: 0 page errors, 0 console errors, 0 non-200; first frame 9 s after load began (8 s of it the script's own waits) | step4-control-firstframe-49e81fbf2.txt |
 | 3-2 Easy | starts: 0 / 0 / 0; 9 s | same |
 | 3-1 Easy | starts: 0 / 0 / 0; 14 s (1-1 Normal, the control: 14 s) | same |
-| **3-1 Normal** | **DOES NOT START.** 31NORMAL | step4-31normal-49e81fbf2.txt; step4-stills-49e81fbf2-CUT-31normal-busy.txt |
+| **3-1 Normal** | **DOES NOT START.** The page never answers: no first frame in 302 s (the fixed script, alone on a quiet box, 12:55-1:00 PM ET: a screenshot every ~50 s from 52 s, each refused), 0 page errors and 0 console errors in those 5 minutes, so the throw was not seen; stopped at the lead's 5-minute cap. The first (uncapped) visit: the renderer at 100% CPU for 10+ min, no frame, no error, killed | step4-31normal-49e81fbf2.txt; step4-stills-49e81fbf2-CUT-31normal-busy.txt |
 
 Stills (stills/, opened by me): 3-2 Normal and Easy: Pokey on the crystal cave's floor, a glowing petal ahead, the HUD whole; 3-1 Easy:
 Pokey at the dark grotto mouth (3-1's still-dark start), waving in the second. Nothing rough seen at this size.
