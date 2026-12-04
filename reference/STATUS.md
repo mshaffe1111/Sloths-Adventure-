@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 1:50 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 1:55 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's page: `reference/archive/status/2026-12-03.md`.
@@ -44,8 +44,11 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   Was the Door' (seen at 30 s, reached from the top) at P3's size (12-14k px) + lost cap + Dot's hint ladder + P2's trail of lights.
   Flags: the game's current 3-7 is a 5-relic hunt (protoStage.ts:2482) no pitch keeps (lead: move it to 3-6); the key is stillness
   AGAIN (lead: a whole-World-3 page for Matt once all boards are in, so stillness is not every answer). Page built (page37), HELD.
-- BOARD-38 (3-8, Klonoa) session_01FhBbYLXdjxfu5RZWmPGhHU, Opus high, t-board-38, started 1:41 PM (told: its one move must NOT be
-  standing still). Then 3-9.
+- BOARD-38 (3-8, Klonoa) session_01FhBbYLXdjxfu5RZWmPGhHU DONE 1:54 PM (11 min): t-board-38 f60804101; one move = carry and toss a
+  glow-bead; mix P1 'Throw the Light, Follow the Light' (the shaft: every light is a ledge, puzzleKit light-only ledge) + P3's rules
+  (the cradle, a miss rolls back, floor ~2:15) + P2's 'the light leads, the sloth follows'. Flags: all three anchored on the expert's
+  move (lead: decline the bounce-off-backs extra pitch, it is Ori's idea Matt passed over); Prowler's eyes felt in 3-8. Page HELD.
+- BOARD-39 (3-9, Undertale) session_01FhBbYML4VJt4HHkwNPURxT, Opus high, t-board-39, started 1:54 PM. The last board.
 - LANES LOOKED AT 1:04 PM (CHECKED, the lead read the diffs): t-eng-thorn 411f3f598 (pipeline.ts shelf when no pit painter;
   promises11 hazard.untaught measured along a tower's way; w3ThornGaps31 re-shows the thorns; protoArt bankOpen hung bank is no
   wall) and t-eng-route ee54bb1de (tools/inspect only: route.ts fall sweep + fall cap on down towers, root creep, dark rims;
