@@ -2,94 +2,118 @@ TAP version 13
 # Subtest: the registry: 3-2 is its hand-made file on both settings, the same stage on every build
 ok 1 - the registry: 3-2 is its hand-made file on both settings, the same stage on every build
   ---
-  duration_ms: 12.071583
+  duration_ms: 7.239252
   type: 'test'
   ...
 # Subtest: a stage that is not in the registry gets exactly the stage it got before (three samples, compared whole, both settings)
 ok 2 - a stage that is not in the registry gets exactly the stage it got before (three samples, compared whole, both settings)
   ---
-  duration_ms: 3504.82205
+  duration_ms: 3686.674169
   type: 'test'
   ...
 # Subtest: the words are the story keeper's, verbatim (the same lines World 3's kit holds), and each is said once
 ok 3 - the words are the story keeper's, verbatim (the same lines World 3's kit holds), and each is said once
   ---
-  duration_ms: 0.23406
+  duration_ms: 0.287449
   type: 'test'
   ...
 # Subtest: the design's 12 beats, in order, end to end with no hole (both settings the same stretches)
 ok 4 - the design's 12 beats, in order, end to end with no hole (both settings the same stretches)
   ---
-  duration_ms: 4.745746
+  duration_ms: 0.507951
   type: 'test'
   ...
 # Subtest: the design's flown numbers: roots 190 Normal / 170 Easy, patches r 90 / r 60, the prowlers as its table says
 ok 5 - the design's flown numbers: roots 190 Normal / 170 Easy, patches r 90 / r 60, the prowlers as its table says
   ---
-  duration_ms: 0.516332
+  duration_ms: 0.402195
   type: 'test'
   ...
 # Subtest: Easy is never harder in any number
 ok 6 - Easy is never harder in any number
   ---
-  duration_ms: 0.365484
+  duration_ms: 0.319253
   type: 'test'
   ...
 # Subtest: each first thing is taught 800+ px before it, nothing new that hurts between; the first prowler walks AWAY
 ok 7 - each first thing is taught 800+ px before it, nothing new that hurts between; the first prowler walks AWAY
   ---
-  duration_ms: 0.539135
+  duration_ms: 0.653021
   type: 'test'
   ...
 # Subtest: flags before beats 5 and 9, the heart after 9, never more than 4000 px between flags, never on a floor a prowler watches
 ok 8 - flags before beats 5 and 9, the heart after 9, never more than 4000 px between flags, never on a floor a prowler watches
   ---
-  duration_ms: 0.37388
+  duration_ms: 0.575688
   type: 'test'
   ...
 # Subtest: no place he can be stranded: every rise is a plain jump or has a climb, every gap is soft water under a root he can reach from both banks
 ok 9 - no place he can be stranded: every rise is a plain jump or has a climb, every gap is soft water under a root he can reach from both banks
   ---
-  duration_ms: 1.332656
+  duration_ms: 2.405369
   type: 'test'
   ...
 # Subtest: played: the first root is caught from the floor under it by a touch flick, crept along and let go of (both settings); on Easy the Pad's shortest tap catches it too
 ok 10 - played: the first root is caught from the floor under it by a touch flick, crept along and let go of (both settings); on Easy the Pad's shortest tap catches it too
   ---
-  duration_ms: 114.293463
+  duration_ms: 58.668239
   type: 'test'
   ...
 # Subtest: played: no place strands him: a walk off into the stream is a splash and back on the bank, a hollow between the stone ledges is one jump out
 ok 11 - played: no place strands him: a walk off into the stream is a splash and back on the bank, a hollow between the stone ledges is one jump out
   ---
-  duration_ms: 26.765413
+  duration_ms: 18.720915
   type: 'test'
   ...
 # Subtest: played: prowlers never look up: the whole creep over the first prowler in the dark is never noticed (both settings)
 ok 12 - played: prowlers never look up: the whole creep over the first prowler in the dark is never noticed (both settings)
   ---
-  duration_ms: 61.332353
+  duration_ms: 39.982574
   type: 'test'
   ...
 # Subtest: played: but they see him in the glow: creeping through the first lit patch with the prowler facing him starts its tell; the same creep in the dark beside it does not (both settings)
 ok 13 - played: but they see him in the glow: creeping through the first lit patch with the prowler facing him starts its tell; the same creep in the dark beside it does not (both settings)
   ---
-  duration_ms: 13.990923
+  duration_ms: 20.855431
   type: 'test'
   ...
 # Subtest: played: Dot says each of 3-2's four lines once, where the file put it, on both settings
 ok 14 - played: Dot says each of 3-2's four lines once, where the file put it, on both settings
   ---
-  duration_ms: 21.211568
+  duration_ms: 35.504623
   type: 'test'
   ...
-1..14
-# tests 14
+# Subtest: each root is sized by its seconds at the engine's creep: the teach 7 s, the first prowler 12 s, the long ones 16-19 s, none longer
+ok 15 - each root is sized by its seconds at the engine's creep: the teach 7 s, the first prowler 12 s, the long ones 16-19 s, none longer
+  ---
+  duration_ms: 0.250202
+  type: 'test'
+  ...
+# Subtest: every fern stands where stopping is the right move: just outside a turning point of its prowler, under a root's end, or where he is when it turns back
+ok 16 - every fern stands where stopping is the right move: just outside a turning point of its prowler, under a root's end, or where he is when it turns back
+  ---
+  duration_ms: 0.195091
+  type: 'test'
+  ...
+# Subtest: no root ends in mid-air: a giant glow-cap stands at each end, the root running in under it, clear of his head, out of a jump's reach
+ok 17 - no root ends in mid-air: a giant glow-cap stands at each end, the root running in under it, clear of his head, out of a jump's reach
+  ---
+  duration_ms: 1.092146
+  type: 'test'
+  ...
+# Subtest: played: every root can be caught under its very start, under its cap, and crept to its very end (both settings)
+ok 18 - played: every root can be caught under its very start, under its cap, and crept to its very end (both settings)
+  ---
+  duration_ms: 216.241738
+  type: 'test'
+  ...
+1..18
+# tests 18
 # suites 0
-# pass 14
+# pass 18
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 4820.591038
+# duration_ms 5248.299482
 EXIT 0

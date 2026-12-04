@@ -11,7 +11,7 @@ import assert from 'node:assert/strict';
 import { generateStage } from './stageGenerator.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { DIRECT_LEVELS, directStage } from './direct/registry.ts';
-import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
+import { FERN_W, layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
 import { EASY_32, LEVEL_32, LINES_32, NORMAL_32 } from './direct/level32.ts';
 import { W3_TIPS } from './gen2/worlds/w3.ts';
 import { OCELOT } from './predators/world3.ts';
@@ -210,6 +210,8 @@ function play(s: Setting, real?: true | number): RealPlay {
 type Member = { e: { patrolMinX: number }; s: { x: number; facing: number; phase: string } };
 const prowler = (sim: RealPlay, min: number): Member => (sim.e.cast.members as Member[]).find((m) => m.e.patrolMinX === min)!;
 const rootAt = (sim: RealPlay, x: number) => sim.stage.ropes!.find((r) => x >= r.x0 && x <= r.x1)!;
+/** the top of the floor under x, as the file lays it */
+const floorAt = (s: Setting, x: number): number => Math.min(...all(s, 'floors').filter((f) => x >= f.x0 && x <= f.x1).map((f) => f.y));
 /** hang him on the root over x, as the engine holds him (his feet HANG_DROP under it) */
 const hangAt = (sim: RealPlay, x: number) => { const r = rootAt(sim, x); sim.hang(r, x, r.y + HANG_DROP); return r; };
 
@@ -236,17 +238,20 @@ test('played: no place strands him: a walk off into the stream is a splash and b
     for (const s of SETTINGS) {
       const sim = play(s), p = sim.e.player, lives = sim.e.lives, hp = p.hp;
       sim.safe = false;
-      sim.stand(2880, 640);
+      const water = beat(s, 3).softWater!;
+      sim.stand(water.x0 - 20, water.back.floor);
       let back = false;
-      for (let i = 0; i < 90 && !back; i++) { sim.frame({ right: true }); back = p.x < 2850 && p.grounded && i > 5; }
-      assert.ok(back && Math.abs(p.x - 2800) < 30 && Math.abs(p.y - 640) < 2, `${s}: the stream did not put him back on its bank (he is at ${Math.round(p.x)}, ${Math.round(p.y)})`);
+      for (let i = 0; i < 90 && !back; i++) { sim.frame({ right: true }); back = p.x < water.x0 - 50 && p.grounded && i > 5; }
+      assert.ok(back && Math.abs(p.x - water.back.x) < 30 && Math.abs(p.y - water.back.floor) < 2, `${s}: the stream did not put him back on its bank (he is at ${Math.round(p.x)}, ${Math.round(p.y)})`);
       assert.ok(!sim.died && sim.e.lives === lives && p.hp === hp, `${s}: the stream cost a life or a heart`);
-      for (const [x0, x1] of [[7200, 7292], [7502, 7594], [7804, 7896]]) {
-        sim.stand((x0 + x1) / 2, 550);
+      const ledges = beat(s, 6).floors!, top = Math.min(...ledges.map((f) => f.y)), hollows = ledges.filter((f) => f.y > top);
+      assert.equal(hollows.length, 3, `${s}: beat 6's hollows`);
+      for (const { x0, x1, y } of hollows) {
+        sim.stand((x0 + x1) / 2, y);
         sim.wait(0.3);
         sim.frame({ press: true, jump: true, right: true });
         let out = false;
-        for (let i = 0; i < 60 && !out; i++) { sim.frame({ jump: i < 12, right: true }); out = p.grounded && Math.abs(p.y - 460) < 2 && p.x > x1; }
+        for (let i = 0; i < 60 && !out; i++) { sim.frame({ jump: i < 12, right: true }); out = p.grounded && Math.abs(p.y - top) < 2 && p.x > x1; }
         assert.ok(out, `${s}: one jump did not take him out of the hollow ${x0}..${x1} (he is at ${Math.round(p.x)}, ${Math.round(p.y)})`);
       }
     }
@@ -256,7 +261,8 @@ test('played: no place strands him: a walk off into the stream is a splash and b
 test('played: prowlers never look up: the whole creep over the first prowler in the dark is never noticed (both settings)', () => {
   try {
     for (const s of SETTINGS) {
-      const sim = play(s), p = sim.e.player, r = hangAt(sim, 4990), cat = prowler(sim, 5340);
+      const root5 = beat(s, 5).roots![0];
+      const sim = play(s), p = sim.e.player, r = hangAt(sim, root5.x0 + 10), cat = prowler(sim, beat(s, 5).animals![0].min);
       const phases = new Set<string>();
       let passedOver = false;
       for (let i = 0; i < 30 * 30 && p.hanging && p.x < r.x1 - 6; i++) {
@@ -299,11 +305,70 @@ test("played: Dot says each of 3-2's four lines once, where the file put it, on 
     for (const s of SETTINGS) {
       const sim = play(s);
       // (walked into from just before each line's place, on the floor there)
-      for (const [x, y] of [[140, 640], [3580, 640], [4140, 460], [12830, 460]]) { sim.stand(x, y); for (let i = 0; i < 45; i++) sim.frame({ right: true }); }
+      for (const line of all(s, 'says').sort((a, b) => a.x - b.x)) { sim.stand(line.x - 20, floorAt(s, line.x - 20)); for (let i = 0; i < 45; i++) sim.frame({ right: true }); }
       for (const line of all(s, 'says')) {
         const said = sim.said.filter((q) => q.text === line.text);
         assert.equal(said.length, 1, `${s}: "${line.text}" was said ${said.length} times`);
         assert.ok(Math.abs(said[0].x - line.x) < 30, `${s}: "${line.text}" was said at x ${Math.round(said[0].x)}, laid at ${line.x}`);
+      }
+    }
+  } finally { setDifficulty('normal'); }
+});
+
+test('each root is sized by its seconds at the engine\'s creep: the teach 7 s, the first prowler 12 s, the long ones 16-19 s, none longer', () => {
+  for (const s of SETTINGS) {
+    const secs = (n: number, i = 0) => (beat(s, n).roots![i].x1 - beat(s, n).roots![i].x0) / ROOT_SPEED;
+    assert.ok(Math.abs(secs(1) - 7) < 0.5, `${s}: the teach root is ${secs(1).toFixed(1)} s`);
+    assert.ok(Math.abs(secs(5) - 12) < 0.5, `${s}: the first prowler's root is ${secs(5).toFixed(1)} s`);
+    for (const n of [9, 10]) assert.ok(secs(n) >= 16 && secs(n) <= 19, `${s}: beat ${n}'s root is ${secs(n).toFixed(1)} s`);
+    for (const r of all(s, 'roots')) assert.ok((r.x1 - r.x0) / ROOT_SPEED <= 19, `${s}: the root at ${r.x0} is ${((r.x1 - r.x0) / ROOT_SPEED).toFixed(1)} s of hanging`);
+  }
+});
+
+test('every fern stands where stopping is the right move: just outside a turning point of its prowler, under a root\'s end, or where he is when it turns back', () => {
+  for (const s of SETTINGS) for (const n of [7, 8]) {
+    const b = beat(s, n), cat = b.animals![0];
+    for (const f of b.ferns!) {
+      const x0 = f.x, x1 = f.x + FERN_W, mid = (x0 + x1) / 2;
+      const outside = (x1 <= cat.min && cat.min - x1 <= 40) || (x0 >= cat.max && x0 - cat.max <= 40);
+      const underRootEnd = (b.roots ?? []).some((r) => Math.abs(r.x1 - mid) <= 20);
+      // (following it 150+ px behind, its sight behind, he is this far short of its far turning point when it turns to face him)
+      const whereItTurns = cat.max - mid >= OCELOT.sight.behind && cat.max - mid <= OCELOT.sight.behind + FERN_W;
+      assert.ok(outside || underRootEnd || whereItTurns, `${s}: beat ${n}'s fern at ${x0} is at none of the places stopping is right (round ${cat.min}..${cat.max})`);
+    }
+    // (and one fern stands just outside the far turning point, the last stop before the way on)
+    assert.ok(b.ferns!.some((f) => f.x >= cat.max && f.x - cat.max <= 40), `${s}: beat ${n} has no fern just outside the far turning point`);
+  }
+});
+
+test('no root ends in mid-air: a giant glow-cap stands at each end, the root running in under it, clear of his head, out of a jump\'s reach', () => {
+  for (const s of SETTINGS) {
+    const st = layDirect(cfg('3-2'), L(s));
+    for (const r of st.ropes!) for (const end of [r.x0, r.x1]) {
+      const cap = st.platforms.find((p) => p.style === 'fungus_shelf' && Math.abs(p.x + p.width / 2 - end) < 1);
+      assert.ok(cap, `${s}: the root's end at ${end} has no cap`);
+      // (the cap is over the root and its foot does not come down to the root, let alone to his head, HANG_DROP less his 48 under it)
+      assert.ok(cap.y < r.y && cap.y + cap.height <= r.y, `${s}: the cap at ${end} comes down over the root`);
+      // (its top is over 200 px above the floor under it: no jump from the floor stands him on it)
+      assert.ok(r.g0 - cap.y > 190, `${s}: the cap at ${end} is ${r.g0 - cap.y} px over its floor`);
+    }
+  }
+});
+
+test('played: every root can be caught under its very start, under its cap, and crept to its very end (both settings)', () => {
+  try {
+    for (const s of SETTINGS) {
+      const sim = play(s, true), p = sim.e.player;
+      sim.safe = true;
+      for (const r of sim.stage.ropes!) {
+        sim.calmCast();
+        sim.stand(r.x0 + 20, r.g0);
+        sim.wait(0.2);
+        sim.frame({ press: true });
+        for (let i = 0; i < 45 && !p.hanging; i++) sim.frame();
+        assert.ok(p.hanging, `${s}: the jump under the start of the root at ${r.x0} did not catch it (y ${Math.round(p.y)})`);
+        for (let i = 0; i < 30 * 25 && p.hanging && p.x < r.x1 - 4; i++) sim.frame({ right: true });
+        assert.ok(p.x >= r.x1 - 8, `${s}: the creep along the root at ${r.x0} stopped at ${Math.round(p.x)}, short of its end ${r.x1}`);
       }
     }
   } finally { setDifficulty('normal'); }

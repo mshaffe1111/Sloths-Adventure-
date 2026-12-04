@@ -7,7 +7,7 @@
  * the engine's stage; the mechanics are the engine's own (the root: rope.ts; the prowler: predators/world3.ts; the dark and its lights:
  * zones.ts; stillness and ferns: stillness.ts).
  *
- * Heights (y of a floor's top): the low world 640, the high world 460 after the climb, each prowler's floor one plain step (54) under
+ * Heights (y of a floor's top): the low world 730, the high world 550 after the climb, each prowler's floor one plain step (54) under
  * its banks, so a bank is always a safe place to stand and a flag never stands on a prowler's floor.
  */
 import type { Beat, DirectLayout, DirectLevel, Prowler } from './lay.ts';
@@ -20,7 +20,9 @@ export const LINES_32 = {
   note: 'Her note! Too dark for me. You read it.',
 } as const;
 
-const LOW = 640, HIGH = 460, STEP = 54;
+/** heights: the low world, the high world after the 180 px climb, a plain step. The prowlers' floors lie at 604, the height the upright
+ *  screen frames best (the camera cannot look above the top of the world, so a higher floor only left the bottom of the screen empty) */
+const LOW = 730, HIGH = 550, STEP = 54;
 /** a prowler's floor: one plain step under the high world's banks */
 const DEN = HIGH + STEP;
 
@@ -47,17 +49,22 @@ export interface Numbers32 {
   den: { patches: number[]; prowlers: Prowler[] };
 }
 
+// (a root is sized by its SECONDS at the engine's creep, 85 px/s (rope.ts ROOT_SPEED): the teach 7 s, the first prowler 12 s, the long
+//  ones 18-19 s. A lit patch hangs 60 px past the far end of a prowler's round: he waits in the dark for it to turn its back there)
 export const NORMAL_32: Numbers32 = {
   rootUp: 190,
   ring: 90,
-  combine: { patches: [14600, 15300], prowlers: [ocelot(14300, 14060, 14700, -1), ocelot(15100, 14800, 15400, 1)] },
-  den: { patches: [17800, 18400, 19000], prowlers: [ocelot(17500, 17360, 17900, 1), ocelot(18300, 18000, 18500, -1), ocelot(18800, 18600, 19100, 1)] },
+  combine: { patches: [13260, 13960], prowlers: [ocelot(13050, 12900, 13200, -1), ocelot(13750, 13600, 13900, 1)] },
+  // (the den: three rounds side by side under the dark of the root, and ONE patch past the last one's far end. A patch between two
+  //  rounds was flown and has no clean crossing at all, 0 of 48 starts: reference/qa-reports/DIRECT-32/patchFlight-den-first-try.txt)
+  den: { patches: [16840], prowlers: [ocelot(15900, 15760, 16000, 1), ocelot(16240, 16120, 16360, -1), ocelot(16630, 16480, 16780, 1)] },
 };
 export const EASY_32: Numbers32 = {
   rootUp: 170,
   ring: 60,
-  combine: { patches: [14600], prowlers: [ocelot(14300, 14060, 14700, -1)] },
-  den: { patches: [17800, 19000], prowlers: [ocelot(17500, 17360, 17900, 1)] },
+  combine: { patches: [13260], prowlers: [ocelot(13050, 12900, 13200, -1)] },
+  // (Easy keeps the den's LAST prowler, the one the patch belongs to)
+  den: { patches: [16840], prowlers: [ocelot(16630, 16480, 16780, 1)] },
 };
 
 /** the glowworm path, beat by beat */
@@ -73,7 +80,7 @@ function glowwormPath(n: Numbers32): DirectLayout {
     },
     {
       name: '1 teach: hang and creep', x0: 1000, x1: 2000,
-      // (a soft dip, nothing below: the first root cannot fail, and the floor under it is walkable)
+      // (a soft dip, nothing below: the first root cannot fail, and the floor under it is walkable. 600 px: 7 s of creep)
       floors: [{ x0: 1000, x1: 2000, y: LOW + STEP }],
       roots: [{ x0: 1200, x1: 1800, floor: LOW + STEP, up: n.rootUp, petals: 4 }],
     },
@@ -101,99 +108,102 @@ function glowwormPath(n: Numbers32): DirectLayout {
       finds: [{ x: 3700, floor: LOW, id: 'w3_note' }],
       says: [
         { x: 3600, text: LINES_32.note, story: 'Dot' },
-        // (the prowlers' teach, at the top of the climb: 1,180 px before the first prowler's stretch, nothing that hurts between)
+        // (the prowlers' teach, at the top of the climb: 940 px before the first prowler's watch, nothing that hurts between)
         { x: 4160, text: LINES_32.still, teach: true },
       ],
       petals: [{ x: 3860, floor: LOW, n: 2 }, { x: 4440, floor: HIGH, n: 3 }],
       flags: [{ x: 4340, floor: HIGH }],
     },
     {
-      name: '5 test: the first prowler', x0: 4700, x1: 6700,
-      floors: [{ x0: 4700, x1: 6700, y: DEN }],
-      // (all dark, no patch: it cannot see him on the root. It starts out walking AWAY. The root begins and ends outside its watch
-      //  of the floor: its round less its sight ahead, 240)
-      roots: [{ x0: 4980, x1: 6420, floor: DEN, up: n.rootUp, petals: 6 }],
-      dark: [{ x0: 4700, x1: 6700, floor: DEN, glows: [stepGlow(4700)], pools: pools({ min: 5340, max: 6100 }) }],
-      animals: [ocelot(5500, 5340, 6100, 1)],
+      name: '5 test: the first prowler', x0: 4700, x1: 6280,
+      floors: [{ x0: 4700, x1: 6280, y: DEN }],
+      // (all dark, no patch: it cannot see him on the root. It starts out walking AWAY. The root (1,020 px: 12 s) begins and ends
+      //  outside its watch of the floor: its round and its sight ahead, 240, past each end)
+      roots: [{ x0: 4980, x1: 6000, floor: DEN, up: n.rootUp, petals: 4 }],
+      dark: [{ x0: 4700, x1: 6280, floor: DEN, glows: [stepGlow(4700)], pools: pools({ min: 5340, max: 5700 }) }],
+      animals: [ocelot(5450, 5340, 5700, 1)],
     },
     {
-      name: 'rest', x0: 6700, x1: 7200,
-      floors: [{ x0: 6700, x1: 7200, y: HIGH }],
-      petals: [{ x: 6790, floor: HIGH, n: 2 }],
-      flags: [{ x: 6960, floor: HIGH }],
+      name: 'rest', x0: 6280, x1: 6780,
+      floors: [{ x0: 6280, x1: 6780, y: HIGH }],
+      petals: [{ x: 6370, floor: HIGH, n: 2 }],
+      flags: [{ x: 6540, floor: HIGH }],
     },
     {
-      name: '6 stone ledges', x0: 7200, x1: 7896,
+      name: '6 stone ledges', x0: 6780, x1: 7476,
       // (hops in the dark over shallow hollows: a miss is a 90 px step he jumps back out of, never a fall)
       floors: [
-        { x0: 7200, x1: 7292, y: HIGH + 90, style: 'moss_stone' }, { x0: 7292, x1: 7502, y: HIGH, style: 'moss_stone' },
-        { x0: 7502, x1: 7594, y: HIGH + 90, style: 'moss_stone' }, { x0: 7594, x1: 7804, y: HIGH, style: 'moss_stone' },
-        { x0: 7804, x1: 7896, y: HIGH + 90, style: 'moss_stone' },
+        { x0: 6780, x1: 6872, y: HIGH + 90, style: 'moss_stone' }, { x0: 6872, x1: 7082, y: HIGH, style: 'moss_stone' },
+        { x0: 7082, x1: 7174, y: HIGH + 90, style: 'moss_stone' }, { x0: 7174, x1: 7384, y: HIGH, style: 'moss_stone' },
+        { x0: 7384, x1: 7476, y: HIGH + 90, style: 'moss_stone' },
       ],
-      dark: [{ x0: 7160, x1: 7940, floor: HIGH, glows: [{ x: 7397, y: HIGH - 90, awake: true }, { x: 7699, y: HIGH - 90 }, { x: 7960, y: HIGH - 90 }] }],
-      petals: [{ x: 7397, floor: HIGH, n: 1 }, { x: 7699, floor: HIGH, n: 1 }],
+      dark: [{ x0: 6740, x1: 7520, floor: HIGH, glows: [{ x: 6977, y: HIGH - 90, awake: true }, { x: 7279, y: HIGH - 90 }, { x: 7540, y: HIGH - 90 }] }],
+      petals: [{ x: 6977, floor: HIGH, n: 1 }, { x: 7279, floor: HIGH, n: 1 }],
     },
     {
-      name: '7 twist: drop behind him', x0: 7896, x1: 10700,
-      floors: [{ x0: 7896, x1: 8300, y: HIGH }, { x0: 8300, x1: 10700, y: DEN }],
-      // (the first root ENDS over the prowler's round: he lets go into the fern under its end while its back is turned, crosses to the
-      //  second fern past its round, and goes up the next root from there)
-      roots: [{ x0: 8560, x1: 9500, floor: DEN, up: n.rootUp, petals: 4 }, { x0: 10100, x1: 10560, floor: DEN, up: n.rootUp, petals: 2 }],
-      dark: [{ x0: 8300, x1: 10700, floor: DEN, glows: [stepGlow(8300)], pools: pools({ min: 9100, max: 9900 }) }],
-      animals: [ocelot(9300, 9100, 9900, 1)],
-      ferns: [{ x: 9415, floor: DEN }, { x: 9990, floor: DEN }],
+      name: '7 twist: drop behind him', x0: 7476, x1: 9780,
+      floors: [{ x0: 7476, x1: 7880, y: HIGH }, { x0: 7880, x1: 9780, y: DEN }],
+      // (the first root ENDS over the middle of the prowler's round, a fern under its end: he waits on the root until it has walked
+      //  under him and on, lets go into the fern behind it, and walks the other way to the second fern, which stands just outside its
+      //  turning point: there he holds still while it comes, turns and goes, then jumps to the next root over that fern)
+      roots: [{ x0: 8140, x1: 8780, floor: DEN, up: n.rootUp, petals: 3 }, { x0: 9150, x1: 9530, floor: DEN, up: n.rootUp, petals: 2 }],
+      dark: [{ x0: 7880, x1: 9780, floor: DEN, glows: [stepGlow(7880)], pools: pools({ min: 8480, max: 9080 }) }],
+      animals: [ocelot(8700, 8480, 9080, 1)],
+      ferns: [{ x: 8695, floor: DEN }, { x: 9100, floor: DEN }],
     },
     {
-      name: 'rest', x0: 10700, x1: 11200,
-      floors: [{ x0: 10700, x1: 11200, y: HIGH }],
-      petals: [{ x: 10780, floor: HIGH, n: 2 }],
-      flags: [{ x: 10940, floor: HIGH }],
+      name: 'rest', x0: 9780, x1: 10280,
+      floors: [{ x0: 9780, x1: 10280, y: HIGH }],
+      petals: [{ x: 9860, floor: HIGH, n: 2 }],
+      flags: [{ x: 10020, floor: HIGH }],
     },
     {
-      name: '8 fern floor', x0: 11200, x1: 12800,
-      // (lit: no root, no dark. Fern to fern while its back is turned)
-      floors: [{ x0: 11200, x1: 12800, y: DEN }],
-      animals: [ocelot(12000, 11500, 12500, 1)],
-      ferns: [{ x: 11420, floor: DEN }, { x: 11840, floor: DEN }, { x: 12260, floor: DEN }],
-      petals: [{ x: 11680, floor: DEN, n: 2 }, { x: 12100, floor: DEN, n: 2 }],
+      name: '8 fern floor', x0: 10280, x1: 11680,
+      // (lit: no root, no dark. A fern just outside each end of its round, where it turns, and one where he is when it turns back
+      //  toward him: each fern is the right place to hold still)
+      floors: [{ x0: 10280, x1: 11680, y: DEN }],
+      animals: [ocelot(11000, 10700, 11300, 1)],
+      ferns: [{ x: 10510, floor: DEN }, { x: 10980, floor: DEN }, { x: 11320, floor: DEN }],
+      petals: [{ x: 10780, floor: DEN, n: 2 }, { x: 11200, floor: DEN, n: 1 }],
     },
     {
-      name: 'rest', x0: 12800, x1: 13400,
-      floors: [{ x0: 12800, x1: 13400, y: HIGH }],
-      // (the glow's teach: 1,750 px before the first lit patch)
-      says: [{ x: 12850, text: LINES_32.glow, teach: true }],
-      flags: [{ x: 13020, floor: HIGH }],
-      petals: [{ x: 13160, floor: HIGH, n: 2 }],
+      name: 'rest', x0: 11680, x1: 12280,
+      floors: [{ x0: 11680, x1: 12280, y: HIGH }],
+      // (the glow's teach: 1,440 px before the first lit patch's ring)
+      says: [{ x: 11730, text: LINES_32.glow, teach: true }],
+      flags: [{ x: 11900, floor: HIGH }],
+      petals: [{ x: 12040, floor: HIGH, n: 2 }],
     },
     {
-      name: '9 combine: the glow patches', x0: 13400, x1: 16000,
-      floors: [{ x0: 13400, x1: 16000, y: DEN }],
-      roots: [{ x0: 13700, x1: 15700, floor: DEN, up: n.rootUp, petals: 8 }],
-      // (each patch hangs over the far end of a prowler's round, so the first try is readable: wait in the dark, cross while it walks away)
-      dark: [{ x0: 13400, x1: 16000, floor: DEN, glows: [stepGlow(13400)], pools: pools(...n.combine.prowlers), patches: n.combine.patches.map((x) => ({ x, root: roof(DEN), r: n.ring })) }],
+      name: '9 combine: the glow patches', x0: 12280, x1: 14440,
+      floors: [{ x0: 12280, x1: 14440, y: DEN }],
+      // (1,560 px: 18 s of creep, the waits in the dark on top)
+      roots: [{ x0: 12600, x1: 14160, floor: DEN, up: n.rootUp, petals: 6 }],
+      dark: [{ x0: 12280, x1: 14440, floor: DEN, glows: [stepGlow(12280)], pools: pools(...n.combine.prowlers), patches: n.combine.patches.map((x) => ({ x, root: roof(DEN), r: n.ring })) }],
       animals: n.combine.prowlers,
     },
     {
-      name: 'rest', x0: 16000, x1: 16700,
-      floors: [{ x0: 16000, x1: 16700, y: HIGH }],
-      hearts: [{ x: 16240, floor: HIGH }],
-      flags: [{ x: 16480, floor: HIGH }],
+      name: 'rest', x0: 14440, x1: 15140,
+      floors: [{ x0: 14440, x1: 15140, y: HIGH }],
+      hearts: [{ x: 14680, floor: HIGH }],
+      flags: [{ x: 14920, floor: HIGH }],
     },
     {
-      name: '10 signature: over the den', x0: 16700, x1: 19700,
-      floors: [{ x0: 16700, x1: 19700, y: DEN }],
-      // (the longest root, one slow creep over all of them to the shrine ledge)
-      roots: [{ x0: 17000, x1: 19400, floor: DEN, up: n.rootUp, petals: 9 }],
-      dark: [{ x0: 16700, x1: 19700, floor: DEN, glows: [stepGlow(16700)], pools: pools(...n.den.prowlers), patches: n.den.patches.map((x) => ({ x, root: roof(DEN), r: n.ring })) }],
+      name: '10 signature: over the den', x0: 15140, x1: 17320,
+      floors: [{ x0: 15140, x1: 17320, y: DEN }],
+      // (the longest root, 1,580 px: 19 s, one slow creep over all of them to the shrine ledge)
+      roots: [{ x0: 15460, x1: 17040, floor: DEN, up: n.rootUp, petals: 6 }],
+      dark: [{ x0: 15140, x1: 17320, floor: DEN, glows: [stepGlow(15140)], pools: pools(...n.den.prowlers), patches: n.den.patches.map((x) => ({ x, root: roof(DEN), r: n.ring })) }],
       animals: n.den.prowlers,
     },
     {
-      name: '11 exit: the shrine ledge', x0: 19700, x1: 20400,
-      floors: [{ x0: 19700, x1: 20400, y: HIGH }],
-      petals: [{ x: 19820, floor: HIGH, n: 3 }],
+      name: '11 exit: the shrine ledge', x0: 17320, x1: 18020,
+      floors: [{ x0: 17320, x1: 18020, y: HIGH }],
+      petals: [{ x: 17440, floor: HIGH, n: 3 }],
     },
   ];
-  return { width: 20400, spawn: { x: 140, floor: LOW }, exit: { x: 20150, floor: HIGH }, waterY: LOW + 50, beats };
+  // (1,000 px tall: the camera can then sit low enough to frame the low world's floor like every other floor)
+  return { width: 18020, height: 1000, spawn: { x: 140, floor: LOW }, exit: { x: 17770, floor: HIGH }, waterY: LOW + 50, beats };
 }
 
 export const LEVEL_32: DirectLevel = { id: '3-2', layouts: [{ normal: glowwormPath(NORMAL_32), easy: glowwormPath(EASY_32) }] };

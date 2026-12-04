@@ -1,0 +1,6 @@
+normal beat 9 combine patch x 13260 r 90: crossing 2.33 s; 15/48 starts pass (31%); longest wait for a clean start 8.0 s; begun with its back turned: 10/10 pass; hearts lost over all starts 2
+normal beat 9 combine patch x 13960 r 90: crossing 2.33 s; 12/48 starts pass (25%); longest wait for a clean start 8.0 s; begun with its back turned: 8/8 pass; hearts lost over all starts 2
+normal beat 10 den patch x 16840 r 90: crossing 2.33 s; 12/48 starts pass (25%); longest wait for a clean start 8.0 s; begun with its back turned: 8/8 pass; hearts lost over all starts 2
+easy   beat 9 combine patch x 13260 r 60: crossing 1.60 s; 20/48 starts pass (42%); longest wait for a clean start 7.5 s; begun with its back turned: 12/12 pass; hearts lost over all starts 0
+easy   beat 10 den patch x 16840 r 60: crossing 1.63 s; 20/48 starts pass (42%); longest wait for a clean start 7.5 s; begun with its back turned: 13/13 pass; hearts lost over all starts 0
+EXIT 0

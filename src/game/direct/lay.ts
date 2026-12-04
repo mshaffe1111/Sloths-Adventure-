@@ -17,8 +17,6 @@ import type { Collectible, Enemy, LevelConfig, Platform, Rope, Vine } from '../t
 
 export type Setting = 'normal' | 'easy';
 
-/** the bottom line every ground block is drawn down to (px) */
-export const BED = 738;
 /** a petal floats this far over its floor (px), a heart this far, the shrine this far */
 const PETAL_UP = 34, HEART_UP = 46, SHRINE_UP = 30;
 /** a fern to stop in is this wide (px): taller than Pokey, so he is covered in it (w3Art.ts) */
@@ -28,6 +26,11 @@ const GLOW_R = 190, PATCH_HANG = 10;
 /** a floor pool's ring and its height over the floor (px). A light's ring is measured to his middle (zones.ts LIT_MID, 50 over his feet):
  *  hanging from Easy's lowest root (170) his feet are 74 px up, his middle 124 over the floor, 100 from the pool: outside its 80 */
 const POOL = { r: 80, up: 24 } as const;
+/** what a root's end is set in: a giant glow-cap at each end (World 3's fungus shelf, which the engine paints as a cap on a stalk down
+ *  to the floor), the cap centred on the root's end and just over it, so the root runs in under the cap at the stalk. The cap's foot is
+ *  over the root: his head, 38 px under the root as he hangs (HANG_DROP 86 less his 48), never meets it, and at this height over the
+ *  floor no jump reaches its top */
+export const CAP = { w: 110, h: 26, over: 30 } as const;
 /** a ground block is never thinner than this (px), so a low floor still draws as ground, not as a slab */
 const GROUND_MIN = 90;
 
@@ -37,7 +40,8 @@ export type Animal = keyof typeof BODY;
 
 export interface Floor { x0: number; x1: number; y: number; style?: 'log' | 'moss_stone' | 'branch' | 'fungus_shelf'; /** a thin shelf this deep (px), not a block down to the bed */ thin?: number }
 /** a root under the roof: its two ends, the floor it hangs over and how far over it (the rope he hangs and creeps under) */
-export interface Root { x0: number; x1: number; floor: number; up: number; /** the only way on (a root over water) */ required?: boolean; /** petals along it, this many, evenly */ petals?: number }
+/** (each end is set under a giant glow-cap, CAP, unless `bare`) */
+export interface Root { x0: number; x1: number; floor: number; up: number; bare?: true; /** the only way on (a root over water) */ required?: boolean; /** petals along it, this many, evenly */ petals?: number }
 export interface Climb { x: number; top: number; bottom: number }
 /** a stretch of dark: sleeping glowworms (woken by a stop near them; `awake`: lit from the start) and a root's fixed lit patches */
 export interface Dark {
@@ -65,7 +69,9 @@ export interface Beat {
 }
 
 export interface DirectLayout {
-  width: number; spawn: Spot; exit: Spot;
+  /** the world's width and height (px). Every ground block is drawn down to the bottom of the world. The camera never looks past the
+   *  world's top or bottom, so the height sets where a floor can sit on an upright screen (it frames his feet about 71% down) */
+  width: number; height: number; spawn: Spot; exit: Spot;
   /** the water's surface under the floors (only where a beat leaves a gap) */
   waterY?: number;
   beats: Beat[];
@@ -82,10 +88,11 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
   let pid = 1, cid = 1, lid = 1, eid = 500;
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
   for (const b of L.beats) {
-    for (const f of b.floors ?? []) platforms.push({ id: pid++, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? Math.max(BED - f.y, GROUND_MIN), type: 'solid', style: f.style ?? 'log' } as Platform);
+    for (const f of b.floors ?? []) platforms.push({ id: pid++, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? Math.max(L.height - f.y, GROUND_MIN), type: 'solid', style: f.style ?? 'log' } as Platform);
     for (const r of b.roots ?? []) {
       const rope: Rope = { id: ropes.length + 1, x0: r.x0, x1: r.x1, y: r.floor - r.up, g0: r.floor, g1: r.floor, required: !!r.required, look: 'root', speed: ROOT_SPEED };
       ropes.push(rope);
+      if (!r.bare) for (const end of [r.x0, r.x1]) platforms.push({ id: pid++, x: end - CAP.w / 2, y: rope.y - CAP.over, width: CAP.w, height: CAP.h, type: 'solid', style: 'fungus_shelf' } as Platform);
       // (petals hang where his paws pass: a reward for the roof road)
       for (let i = 0; i < (r.petals ?? 0); i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: Math.round(r.x0 + ((i + 1) * (r.x1 - r.x0)) / (r.petals! + 1)), y: rope.y + 56 });
     }
@@ -123,7 +130,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
     ...(kinds.size ? { cast: { kinds: [...kinds], traps: [] } } : {}), ...(bushes.length ? { bushes } : {}), ownPetals: true,
   };
   return {
-    config: { ...config, levelWidth: L.width }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
+    config: { ...config, levelWidth: L.width, levelHeight: L.height }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: checkpoints.sort((a, b) => a.x - b.x),
     ...(zones.length ? { zones } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
     direct: true, proto,
