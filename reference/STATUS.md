@@ -1,6 +1,17 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 6:54 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:09 PM ET.
 
 Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REPORTED = a helper said so.
+
+## THE OPEN QUESTION (Matt, 12-03 7:05 PM): keep adding to the new engine, or make levels directly?
+- CHECKED in git history by the lead: the hand way (`src/game/protoStage.ts`, HAND_STAGES) made World 1 overnight 10-23/24, World 3's
+  nine levels on 10-24, World 4's nine on 10-25. They are what players have today for 3-1..3-9, 4-1..4-9, 5-1..5-5. The new engine
+  (gen2) started 10-28; in five weeks it has 18 levels, every one a remake of a level that already existed.
+- The lead's answer to Matt: the "more engine makes every level faster" promise has not come true in the record. Recommended: finish
+  3-1 (hours from done, REPORTED), start NO new engine work, and settle it by a clocked trial on 3-2: bring the hand-built 3-2 that is
+  live today up to Matt's bar directly, one builder, one sitting, against READY-32's list of what the engine path still needs.
+- Running now (lead, scratchpad): the bot players on the live hand-built 3-2..3-9 (main d64312fb, seeds 1-6, kid/child/expert,
+  both settings), logs `scratchpad/hand-<stage>.txt`. NOT read yet.
+- HELD until Matt decides: ENG-ROUTE-a (the pacing tool on down stages and root creeps). Brief not sent.
 
 ## Scoreboard
 - Levels live on the new maker: World 1 and World 2 except 2-8 (REPORTED by the old handover; the lead has not counted them yet).
@@ -18,11 +29,13 @@ Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REP
 - NOT promised any more: 3-2 on his link Fri 6 PM (told 12-03 6:12 PM); the stump fix on his link tonight (tomorrow morning).
 
 ## Lanes (4 at most)
-1. ENG-DROP-a session_01FhBbYLz2ymKMLKnT8mGAMu (Opus xhigh; started under the old brief form). Base t-rel-0106-w3scope 519b26859,
-   branch t-eng-dropair. A test-flown stage credits a jump down's extra air (pipeline.ts gapFor); real flights at the limit; every
-   live level's lock identical or STOP; then 3-1's lock and yield. No list rebuild.
+1. ENG-DROP-a session_01FhBbYLz2ymKMLKnT8mGAMu (Opus xhigh). Branch t-eng-dropair 1b8ed4ea6; the fix is 758e6caaf (REPORTED: its
+   flights pass; 3-1's registration shows only the speed check missing). 7:04 PM: told to finish in its own session (no hand-over):
+   the lock in halves vs 519b26859, the 6-shard suite, 3-1's yield and finish probe. One report at the end; a moved stage at once.
+   Found, not fixed: World 3 Normal reuses the level-jump limit 143; real flights at help 0 land 139 (30 fps) / 129 (25 fps).
 2. READY-31-a session_01FhBbYJZERRfYE8Jp56p4Eh (Opus high). Base release-0.10.6 0721eec5e, branch t-ready-31. The suite's red list;
    the dark-bot tests lay 3-1 as listed; World 3 art at drawn size and 3-1 into the speed check; a before/after pair for the lead.
+   7:04 PM REPORTED: rootBots 3/3 on 484e5e86a (pushed 66112e1c8). Owed: the red table for shards 2-6, drawcheck alone.
 3. READY-32 session_01FhBbYMrCyMbdduA8uvceYK (t-build-32 40f99065a). Writes 3-2's missing-piece list by 8 PM ET and stops. Fixes nothing.
 4. PERCH-e session_01FhBbYM6QhtHnXRguchd4nj. The trunk-top fix 6b0455673 (CHECKED: the lead opened the before/after sheet for
    1-4, 5-8, 3-1, 4-2, 9-1, 10-1). Finishing its checks (463k context, $20.26 at 6:53 PM), then FREEZE. Lands on the engine line Friday morning.
