@@ -69,6 +69,8 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   identical; rollGuard W1/2/4 27/27, 3-2..3-9 8/8, 3-1 on t-ready-31 fail -> pass; tierBots 9/9; tsc 0. Rulings repeated 1:16 PM
   (scope down towers only; 'everywhere' a later job; read-ahead not counted). REL-W3 told 1:16 PM to merge t-eng-route now.
   Next check-in: trig_01JPbMJ8jzSzPHtKw5YWJB33 at 1:47 PM.
+  1:16 PM REL-W3 (REPORTED): first playable frame, t-w3 vs Matt's link, 2 runs each: same within ~0.5 s on 1-1 N, 3-2 N/E,
+  3-1 E; 3-1 N none on t-w3 (ENG-THORN's). OPEN ITEM: 3-1 takes ~9 s to start on BOTH builds (others 4-6 s); re-time after thorn.
   When REL-W3 sends its step-4 head: the lead replays 3-1 and 3-2 there, then publishes the link. Check-in every 30 minutes.
 - DIRECT-32 cost $35.67 (CHECKED: get_session), 2 h 11 min.
 
