@@ -27,7 +27,7 @@ Nothing is left for READY-32. 3-2 goes on Matt's link only after its pieces land
 
 ### Gates
 - tsc EXIT 0 on e43388f51 (tsc.txt) and 2d846198e (tsc-carry.txt); generalitycheck PASS 26/26 known on both.
-- `BASE_PATH=/Sloths-Adventure-/ npx vite build` EXIT 0 on e43388f51 (vitebuild-e43388f51.txt). Not re-run on 2d846198e (see EXIT STATE).
+- `BASE_PATH=/Sloths-Adventure-/ npx vite build` EXIT 0 on e43388f51 (vitebuild-e43388f51.txt) and on 2d846198e (vitebuild-2d846198e.txt). knowncheck, roadmapcheck, timecheck PASS (knowncheck.txt, roadmapcheck.txt, timecheck.txt).
 - Each test file ALONE on e43388f51 (tests/): w3Row32 4/0, w3Root 3/0, w3Level 7/0, w3 13/0, w3Tower 11/2, and the **23 base readers of
   stageTable.ts** (24 with w3Row32; scripts/stageTable-readers.txt): dark 25/0, darkBots 1/39, flagClear 2/0, judgedTable 6/0,
   listedWheelSheet 1/0, sporeBots 0/7, standIn31 2/0, w2 10/0, w2Arc21 6/0, w2Arc22 8/0, w2Arc23 6/0, w2Arc24 6/0, w2Arc25 9/0, w2Arc27 9/0,
@@ -38,7 +38,17 @@ Nothing is left for READY-32. 3-2 goes on Matt's link only after its pieces land
   11/2 (3-1's tests 4 and 5), libstage.test 3/1 ('3-1: clean on both = listed'). Base w3Noise 14/0 (so its red on e43388f51 was the re-apply's).
 - w3Teach32's red on 2d846198e, two causes: '3-2.teach.still' on no laid tip socket on 10 of 16 rolls (NEW, §4 D1) and '3-2.teach.glow'
   has one hurting thing between, 6 of 16 (R-165.638, the top-up ocelot).
-- The full unit suite (CI's 6 shards): see EXIT STATE.
+- **The full unit suite on 2d846198e** (CI's command, `--test-shard=i/6`, on a frozen worktree; suite/shardN-2d846198e.txt), counts lines copied:
+  shard1 `# tests 757 # pass 745 # fail 11 # todo 1` EXIT 1; shard2 `# tests 832 # pass 825 # fail 6 # todo 1` EXIT 1; shard3 `# tests 759
+  # pass 716 # fail 43 # todo 0` EXIT 1; shard4 `# tests 775 # pass 770 # fail 5 # todo 0` EXIT 1; shard5 `# tests 765 # pass 760 # fail 4
+  # todo 1` EXIT 1; shard6 `# tests 783 # pass 781 # fail 2 # todo 0` EXIT 1 (the two: w3Teach31, inherited). Shard 6's first run was cut at 696 results by a container restart (kept as
+  shard6-2d846198e-CUT-by-container-restart.txt, EXIT 137); re-run alone.
+  **Every failing test's FILE was run alone on the untouched base 498acd501 and fails the same tests there (tests/BASE-*; HEAD-* where I
+  compared the text too) EXCEPT w3Teach32, the carried test (§4 D1 and E3):** rootBots 2/1, sporeBots 0/7, towerBeds 1/1, w3Sig31 3/1,
+  w3Sig31t 4/1, w3ThornGaps31 1/1, rollGuard 35/1 (3-1), stageModes 8/1 (same text on head), lureBots 0/1, w3HurtShelf 2/1, darkBots 1/39,
+  w3Thorns 4/3, zones 19/1, artUse 0/1 (same text on head), w3Tower 11/2, stageQuality 22/2, darkHarness 2/1, w3Sky31 2/1, stageSheets 6/2 (same
+  text on head), w3Teach31 1/2 (same text on head). Nearly all are 3-1's tests after its listing, red on the kit base itself: **not mine, and
+  the kit base is not green** (Found, not mine).
 
 ## 2. The real row, rolled (libstage x12, both settings)
 - **e43388f51 (row32 only): normal CLEAN 0 of 12, easy 0 of 12, thrown 0.** Refusals: W (n9 'Wm1&>') "content 'm' (cover): no hide laid" 12/12
@@ -123,6 +133,10 @@ at 2-9; single-hold 'lastGround' 223 to 217), so one shared World 3 scope would 
 judge's tolerance is the engine line's call. I did not fly anything.
 
 ## Found, not mine
+- **The kit base 498acd501 is not green:** about 20 test files fail on it untouched (the list in §1 Gates; nearly all 3-1's after its listing:
+  darkBots, sporeBots, w3Tower, libstage.test, rollGuard 3-1, w3Sig31/31t, w3Teach31, w3Sky31, w3Thorns, towerBeds, darkHarness, plus artUse,
+  stageModes, stageSheets, stageQuality, zones, lureBots, rootBots, w3HurtShelf). Any branch from it inherits them; D135 says no red is
+  'inherited' for a day without an owner.
 - darkBots 1/39, sporeBots 0/7, w3Tower 11/2 and libstage.test 3/1 are RED on the kit base 498acd501 itself (tests/BASE-*): all about 3-1
   after its listing.
 - The redirect named the PARKED branch: 3-2's work went on for six more boxes on origin/t-kit-w3b (f3ab61d16, with its own READY-32.md,
@@ -167,3 +181,10 @@ PROBE tree (stills/): the beats the carry did not change. 2d846198e (carry/still
 D125/D171 (bots at the start of the step; their refusal is the first finding), D163/D167 (facts from branches and files, each checked with
 git), D173 (stills from a fresh dev server on a frozen worktree), D115 (nothing edited in a tree while it was read), D143 (20 minutes, then the
 reversible recommendation; the new lead's YES came first), law 22 (no test loosened: w3Noise's red named and left until its real fix arrived).
+
+## EXIT STATE
+- t-build-32 pushed; code head **2d846198e** (on 498acd501: e43388f51 the row32 re-apply, 2d846198e the t-kit-w3b carry); later commits are
+  this folder only. Scratch worktrees left: /tmp/claude-0/s/723066689997/scratchpad/suite and .../base2 (detached, nothing in them to keep).
+- Nothing in E1-E4, A, B or D1-D3 is fixed on t-build-32 (the lead's order). No list, no stills run beyond §4's, no link build.
+- Hours: about 2.5 (from the brief to this report), over the 2 h budget by the redirect, the carry and a container restart that cut shard 6.
+
