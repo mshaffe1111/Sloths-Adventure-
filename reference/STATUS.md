@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:19 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:20 PM ET.
 
 Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REPORTED = a helper said so.
 
@@ -18,8 +18,11 @@ Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REP
   are the bots not knowing those levels' tasks, not broken levels.
 - THE LEAD'S CALL (told Matt 7:21 PM; his to overrule): 3-1 finishes on the engine. After 3-1 NO level is remade into the engine;
   a level is improved directly. 3-2 is first, Friday, clock on, one builder, from the live hand-built 3-2.
-  ASKED MATT, not answered: how far the hand-built Worlds 3+ are from his bar (A close / B playable but rough / C rebuild).
-  The 3-2 brief waits for that answer. RULES.md's flow ("world ready" on the engine line) must be rewritten once he answers.
+- MATT 7:20 PM, WHY the remake began: "the game was too repetitive. I wanted to make it so that every level was unique."
+  So the job per level is: make it unique, directly in that level. (The lead's read: a level maker produces sameness; unique
+  levels each needed new pieces in the shared maker, so nothing was reused.)
+  ASKED MATT, not answered: where he feels the repetition (A the stretches between special moments / B the look / C the ideas
+  themselves / D all). The 3-2 brief waits for that. RULES.md's flow ("world ready" on the engine line) is rewritten after.
 - HELD until Matt decides: ENG-ROUTE-a (the pacing tool on down stages and root creeps). Brief not sent.
 
 ## Scoreboard
