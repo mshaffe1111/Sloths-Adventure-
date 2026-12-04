@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:20 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:22 PM ET.
 
 Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REPORTED = a helper said so.
 
@@ -48,7 +48,8 @@ Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REP
 2. READY-31-a session_01FhBbYJZERRfYE8Jp56p4Eh (Opus high). Base release-0.10.6 0721eec5e, branch t-ready-31. The suite's red list;
    the dark-bot tests lay 3-1 as listed; World 3 art at drawn size and 3-1 into the speed check; a before/after pair for the lead.
    7:04 PM REPORTED: rootBots 3/3 on 484e5e86a (pushed 66112e1c8). Owed: the red table for shards 2-6, drawcheck alone.
-3. READY-32 session_01FhBbYMrCyMbdduA8uvceYK (t-build-32 40f99065a). Writes 3-2's missing-piece list by 8 PM ET and stops. Fixes nothing.
+3. READY-32 session_01FhBbYMrCyMbdduA8uvceYK: DONE 7:22 PM, stopped. t-build-32 b99d45439, report
+   `reference/qa-reports/READY-32/REPORT.md` (CHECKED: the lead opened it). Archive after a fresh get_session shows idle.
 4. PERCH-e session_01FhBbYM6QhtHnXRguchd4nj. The trunk-top fix 6b0455673 (CHECKED: the lead opened the before/after sheet for
    1-4, 5-8, 3-1, 4-2, 9-1, 10-1). Finishing its checks (463k context, $20.26 at 6:53 PM), then FREEZE. Lands on the engine line Friday morning.
 - Idle, not archived: REL-0106 session_01FhBbYMi3aZjUgJfEFzVQDJ (its record says unpushed work; its three heads ARE on the remote,
@@ -69,10 +70,13 @@ Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REP
 - In the candidate already: the cave entrance at 3-1's start as a data row (CHECKED: stills, lock part diff 101/102 unchanged),
   What's New 'Down into the dark'; the world scope 'normal-w3' on 519b26859 (REPORTED: the 'flown' miss gone).
 
-## 3-2 is not ready (REPORTED by READY-32, 6:08 PM; its full list due 8 PM)
-Engine: an empty second root den on every layout; the pacing tool skips a creep along a root (RULED: it is a beat); a hurting
-thing in the teach stretch 6 of 16; Easy lays Normal's 8 ocelots. Kit: the dark shelves strand him 900 px from the way up; a climb
-section has no floor (455 px pit). Kid bot 6 of 10 on Normal.
+## 3-2 on the engine path: what it would still take (READY-32's final report, 7:22 PM; REPORTED, the lead read the report)
+0 of 12 layouts clean on either setting. Engine: E1 the empty second root den (growPlan), E2 the pacing tool skips a root creep,
+E3 a hurting thing in the teach stretch 6 of 16, E4 Easy lays Normal's 8 ocelots. Kit: A the dark shelves strand him, B a climb
+with no floor (also bites 3-3, 3-6..3-9), D1 the new climbs miss the teach, D2 the dark empty stretch, D3 the root's look.
+Registration: speed check, layout list, flown scope, and the ocelot's art not preloaded. The kit base 498acd501 is itself not
+green: about 20 test files red, nearly all 3-1's tests since it was listed. 2.5 helper hours to find this, nothing fixed.
+THIS IS THE ENGINE SIDE OF THE COMPARISON for the clocked direct 3-2.
 
 ## Next (in order)
 1. 3-1 to the live game (above).
