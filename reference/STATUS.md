@@ -80,6 +80,11 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   + feet 0.34, ground squares 1.00, vignette 1.00, dark veil 1.00, glow sky 0.91-0.97, light pool 0.43); the sky is a baked full-view
   layer 78% clear, drawn whole each frame. FIX GO'd 4:55 PM: draw only its inked boxes (glowSkyArt.ts only, no look change; expect worst
   ~7.0). Judged seed is list index 1 = seed 7 (__play never reads ?layout). Found, not now: empty ground squares stamped (~0.3, paintTile).
+- 5:01 PM ENG-SKY31 WITHDREW the inked-box fix before editing (the lights' boxes join to 84% of the layer). NEW: lay the screen vignette
+  under the dark veil in the veil's half-size canvas: one full-screen draw instead of two, -1.00 screen on every dark stage (3-1-sky
+  sideways ~6.75). Not identical: spore motes near the screen edge dimmed up to ~15% under a 90% veil. GO'd 5:02 PM to build and SHOW
+  (stills + pixel-difference pictures, 3-1 and one other dark stage); the lead decides on the pictures. REL-W3: the bisect by merge
+  steps hung (3-1 Normal does not build before the thorn fix); now reverting one piece at a time from 3cd147ebc.
 - 4:52 PM LEAD PLAYED 3-2 on t-w3 81463da0d (CHECKED, dev server, scratchpad play.mjs): to the exit on all four: Normal upright
   4:26 game time 3 hits 0 lives lost ('Stage cleared' card seen); Easy sideways 0 hits; Normal sideways 0 hits; Easy upright 0 hits;
   0 page errors. The built page still to be opened before publishing.
