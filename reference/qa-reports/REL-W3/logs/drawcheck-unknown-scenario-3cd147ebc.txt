@@ -1,0 +1,6 @@
+draw check: 9-9-nosuch at q0, upright and sideways, 4 spots each
+
+
+
+PASS (31 s; raw results in /tmp/drawcheck-Kh4RJ1)
+EXIT 0
