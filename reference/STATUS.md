@@ -12,12 +12,14 @@ Today's full log until 5:25 PM: `reference/archive/status/2026-12-04-log.md`. Ye
   D hold. After that, KIT-W3's section 5 questions one at a time. Every new Dot/Pokey line still needs his word.
 
 ## Lanes now (two of four)
-- ENG-SKY31 session_01FhBbYK2gg5aEwEuz8N65h8 (Fable high), from t-w3 81463da0d, branch t-eng-sky (NOT PUSHED yet: asked 5:24 PM).
-  The fix: the screen vignette is drawn under the dark veil in the veil's own canvas (scenery.ts takeVignette, zoneArt.ts
-  drawDarkness `under`, one engine.ts call), so one full-screen draw instead of two on every dark stage. REPORTED: 3-1-sky
-  sideways 6.74 (was 7.74), all four 3-1 scenarios pass; lock 816 CHANGED 0; veilVignette.test red on base, green on the fix.
-  Running: repeatable stills, 10+ layouts. Not identical by design: edge spore motes dim up to ~15%. THE LEAD DECIDES ON THE
-  PICTURES. Budget 6:05 PM, stop 6:35 PM.
+- ENG-SKY31 session_01FhBbYK2gg5aEwEuz8N65h8 (Fable high), t-eng-sky 9c88e4d85 (code 1f4ad055c). The fix: on a WIDE (sideways) view in
+  glow-mote worlds (3, 6, 8) the screen vignette rides under the dark veil in the veil's canvas, and the motes are lifted to keep
+  their light; upright draws exactly as before. REPORTED: 3-1-sky sideways 7.74 -> 6.74, 3-1 sideways 6.68 -> 5.67; upright
+  unchanged (7.09 / 6.17). LOOK ACCEPTED 5:53 PM for 3-1 (CHECKED: the lead opened both compare sheets and measured spots 3 and
+  0 sideways: 88-92% of pixels move 1-2 levels of 255, >12 only where the bead strings sway; upright identical). Owed: a World 6
+  or 8 compare (the lead looks), then the merge into t-w3; the full drawcheck, lock, tests and report by the 6:36 stop.
+  NEW, not this job: list index 9 (seed 43) UPRIGHT fails drawcheck GRADIENTS 3.00 > 2 (w3CapsArt.ts:114 drawTrunkTop, one radial
+  gradient per trunk top per frame); base run to label it; its fix (bake the glow as two pictures) goes to the engine lane.
 - REL-W3 session_01FhBbYMXTrDT7rqkoKmkRDR (Opus xhigh), t-w3 d8d94d2df: one line = 3-1 (thorn fix + filled list 781f2dd8,
   stand-in seed 7) + direct 3-2 + the stump fix + t-eng-route + t-tape31 (merged 1f735659f). Naming the reds, no test edited:
   standIn31 fixed by the re-pick; libstage test 2 red only on the old list; libstage test 3 red on both = INHERITED (red on 56831c3f2 too,
