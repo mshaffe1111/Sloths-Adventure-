@@ -7,8 +7,8 @@ The 11-28 ENG-THORN report (R-165.604, boxes 1-4): `git show 8b9b7279a:reference
 
 ## EXACT NEXT STEP
 Nothing of mine is open. For the release session: take t-eng-thorn's head (tower.ts fixes b08378bc + 34861eb7, the tests, 9b68ee55's
-w3HurtShelf move); rebuild 3-1's layout list on it (the list builder keeps 87 of the 100 old seeds, below); run drawcheck for 3-1 again
-(NOT RUN on the final head: its two tight lines, below, will have moved with the lay).
+w3HurtShelf move); rebuild 3-1's layout list on it (the list builder keeps 87 of the 100 old seeds, below); watch drawcheck's one tight 3-1 line after
+the rebuild (3-1-sky sideways drawImageScreens 7.47 of 7.5).
 
 ## PART 2 (2:00 PM on): the list builder's finish probe refused 3-1 on Easy. MY CHANGE; fixed in the tower's lay
 MY ERROR: checkpoint (c) said seeds 1-24 were "listable (the finish probe held too)". `yield.ts --list` never runs the finish probe
@@ -38,12 +38,14 @@ not run. REL-W3 found it: 45 of the 100 old seeds kept on 8ff568bf.
 | 3 lock, 4 layouts x both, every stage but 3-1 | 8b9b7279a vs 34861eb7 | 392 identical + 400 identical = 792 builds, CHANGED 0, missing 0 | lockdiff-34861eb7-A.txt, -B.txt |
 | 4 test files | 86967f1c | w3Thorns 7/7; w3HurtShelf 3/3; hurtFloor 17/17; w3ThornGaps31 6/6; paintFall 20/20; towerBeds '# tests 3 # pass 2 # fail 1' (test (2) 'draft: 3-1 has no draft row': INHERITED, the same on base run alone; my new (3) passes) | final2-*.txt |
 | 4 tsc / generalitycheck | 86967f1c | EXIT 0 / PASS | g-tsc.txt, g-generality.txt |
+| drawcheck, 3-1 alone (the scratch-copy way, below) | 34861eb7 | ✓ 3-1 port, ✓ 3-1-sky port, ✓ 3-1 land, ✓ 3-1-sky land; PASS (161 s) EXIT 0. Margins: 3-1 sideways shrunkOver2_5x 23.00 (limit 32; it was 31.00 on 8ff568bf), 3-1-sky sideways drawImageScreens 7.47 (limit 7.5, unchanged) | drawcheck-3-1-34861eb7.txt |
+| 3-1 yield, seeds 1-24 (CLEAN at the lay only: this is not the finish probe) | 34861eb7 | NORMAL: clean 24 of 24 (100%); EASY: clean 24 of 24 (100%); EASY ONLY 0 rolls | yield-3-1-34861eb7.txt |
 | 5 stills, before and after | 8ff568bf / 34861eb7 builds | stills-1204/standin-easy-vine-BEFORE-up/-side.jpg, -AFTER-up/-side.jpg: Play's first layout (the stand-in, seed 4), Easy. Before: the vine at x 1154 ends on wood x 882..1242 between the moss bed and the wall. After: the lip is 882..922 and the vine runs on to a catch at y 2958 | pocketfind-before.txt, -after.txt |
 
 Named plainly: (a) the stills are the stand-in's spot, not seed 14's: I could not make the page build seed 14 by layout number; seed
 14 is held by the test instead. (b) The residual 'no way to the exit' (7 verdicts on 6 seeds) is NOT traced: deep spots with no bed
 level with them; t-ready-31 has the kind too (19 verdicts). It is an engine-line item of its own. (c) NOT RUN on the final head:
-drawcheck for 3-1, the 3-1 yield, w3Tower/w3Sig31, the full suite. (d) w3Sig31's green on 8ff568bf (Found 4) may have moved again.
+w3Tower/w3Sig31, the full suite. (d) w3Sig31's green on 8ff568bf (Found 4) may have moved again.
 
 ## The two causes (traced on a raw build before any edit: logs-1204/trace.mts.txt, toy.mts.txt, banks.mts.txt)
 - **Fault B, no clean Normal roll.** `hazard.untaught` measured by x. 3-1 is a way DOWN 1,280 px wide (spawn x 140), so every x is
@@ -155,5 +157,5 @@ game code; 8ff568bf differs by comments only.
   in a tower (a lip, a shelf) is route wood to the lay until a rule says otherwise: probe the finish before calling a lay change done.
 
 ## Hours and cost
-Clock 12:13 PM to 2:43 PM ET, Fri Dec 4: about 2 h 35 min of a 3 h budget (part 1 done at 1:58 PM; part 2 from the lead's 1:52 PM
-message). Cost: get_session shows no cost field (model and effort only: high); the lead's session list has it.
+Clock 12:13 PM to 2:48 PM ET, Fri Dec 4: 2 h 36 min of a 3 h budget (part 1 done at 1:58 PM; part 2 from the lead's 1:52 PM message).
+Cost: get_session shows no cost field (model and effort only: high); the lead's session list has it.
