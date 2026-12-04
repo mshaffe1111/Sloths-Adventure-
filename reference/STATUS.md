@@ -20,8 +20,8 @@ Today's full log until 5:25 PM: `reference/archive/status/2026-12-04-log.md`. Ye
   PICTURES. Budget 6:05 PM, stop 6:35 PM.
 - REL-W3 session_01FhBbYMXTrDT7rqkoKmkRDR (Opus xhigh), t-w3 d8d94d2df: one line = 3-1 (thorn fix + filled list 781f2dd8,
   stand-in seed 7) + direct 3-2 + the stump fix + t-eng-route + t-tape31 (merged 1f735659f). Naming the reds, no test edited:
-  standIn31 fixed by the re-pick; libstage test 2 red only on the old list; libstage test 3 red on both (its 'clean' skips the
-  finish probe: tool gap); w3Sig31 3/4 + w3Sig31t 4/5 = thorn (34861eb7c); w3Tower 11/13 pending (likely inherited :109/:123);
+  standIn31 fixed by the re-pick; libstage test 2 red only on the old list; libstage test 3 red on both = INHERITED (red on 56831c3f2 too,
+  same extras; its 'clean' skips the finish probe: tool gap; no base run, 5:27 PM); w3Sig31 3/4 + w3Sig31t 4/5 = thorn (34861eb7c); w3Tower 11/13 pending (likely inherited :109/:123);
   finishProbe.test test 3 ('today's seed 7', expects 1 gets 0) = not the list, tape, route or 34861eb7c; runs on 8b9b7279a,
   49e81fbf2, caeaa4324 at 5:21 PM say thorn's earlier code or inherited.
 
