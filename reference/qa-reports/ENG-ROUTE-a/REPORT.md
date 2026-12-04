@@ -54,7 +54,7 @@ through 30 storeys, priced as a hop along a floor (0.54 s). Three misses, all in
 | World 3's root row (rootHarness.ts, the real kit) | Normal: the 1,600 px root was walked under (quick 169.3 s) -> crept 14473->16063 in 19.9 s, 20 dark stops, quick 199.5 s. Easy: 162.8 -> 185.5 s, 11 dark stops. READY-31's first-timer made 19 stands on this row | `rootrow-base-8b9b7279a.txt`, `rootrow-fix-2e94435be.txt` |
 | bots that walk root rows | rootBots.test.ts `# tests 3 # pass 2 # fail 1` on base AND fix, output identical but for durations (inherited: READY-31 row 5); lureBots.test.ts file throws 'draft: 3-1 has no draft row' on both (inherited: row 4) | `rootBots-*.txt`, `lureBots-*.txt` |
 | tierBots.test.ts (the bots' calibration walks the route's line) | `# tests 9 # pass 9 # fail 0` EXIT 0 on 2e94435be: all 200 calibration runs replay exactly | `tierBots-fix-2e94435be.txt` |
-| sporeBots.test.ts | NO RESULT: on base and on fix alike it had written no test line after 11 minutes of CPU (it lays 3-1; READY-31 row 6 has it red 7 of 7 on 0721eec5e). Left to its 1,200 s limit; the log's last line says how it ended | `sporeBots-base-8b9b7279a.txt`, `sporeBots-fix-2e94435be.txt` |
+| sporeBots.test.ts | NO RESULT, CUT: on base and on fix alike it hit its 1,200 s limit with no test line written (`EXIT 124`, 0 test lines, the two logs the same). It lays 3-1; READY-31 row 6 has it red 7 of 7 on 0721eec5e. Not caused here, not judged here | `sporeBots-base-8b9b7279a.txt`, `sporeBots-fix-2e94435be.txt` |
 | tools/difficulty + tools/validate | `# tests 100 # pass 95 # fail 5`; the 5 are tools/validate/validate.test.ts:216, :537, :547, :555, :568, the same 5 red on 8b9b7279a alone (`# tests 43 # pass 38 # fail 5`): inherited (that file is on ciTests.known.json, CI does not run it) | `tests-difficulty-validate-2e94435be.txt`, `validate-base-8b9b7279a.txt` |
 
 ## A. Bar 1's spread: NOT MET on 3-1 Normal (0.47-0.61 against 0.67-1.64). RULED by the lead, 1:00 PM ET: no padding
@@ -96,5 +96,5 @@ tierBots' calibration, the seed lists' quiet line (`seedlist --check`) and the m
 2. The check's graph says "can he get there", never "is this the move he makes". On a tower the stage's own laid way is the only map.
 
 ## Hours and cost
-Clock 12:15 PM to 1:15 PM ET: 1 hour (budget 2). get_session returns no dollar figure for this session (model claude-fable-5-2, effort
+Clock 12:15 PM to 1:15 PM ET for the work: 1 hour (budget 2); then 8 minutes waiting out sporeBots' limit. get_session returns no dollar figure for this session (model claude-fable-5-2, effort
 high): cost NOT KNOWN to me.
