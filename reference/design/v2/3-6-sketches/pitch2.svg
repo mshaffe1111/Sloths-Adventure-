@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" font-family="sans-serif">
+  <defs>
+    <radialGradient id="dotlight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe08a" stop-opacity="0.7"/>
+      <stop offset="0.7" stop-color="#ffd76a" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffd76a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="390" height="844" fill="#0c1214"/>
+  <rect x="0" y="0" width="390" height="78" fill="#060909"/>
+  <text x="195" y="30" text-anchor="middle" fill="#f2efe6" font-size="18" font-weight="bold">Pitch 2 "The Fern That Rustles Alone"</text>
+  <text x="195" y="56" text-anchor="middle" fill="#c9c3b5" font-size="14">Beat 10, the Fern Hall: wait out the wind</text>
+  <!-- roof -->
+  <path d="M0 110 Q60 140 120 120 T240 128 T390 118 L390 78 L0 78 Z" fill="#1a2224"/>
+  <circle cx="50" cy="130" r="3" fill="#6b7a4a"/><circle cx="150" cy="134" r="3" fill="#6b7a4a"/><circle cx="270" cy="132" r="3" fill="#6b7a4a"/><circle cx="350" cy="128" r="3" fill="#6b7a4a"/>
+  <text x="250" y="160" fill="#8f9a86" font-size="12">glowworms, asleep</text>
+  <!-- light circle: big because he is still -->
+  <circle cx="190" cy="430" r="200" fill="url(#dotlight)"/>
+  <!-- top ledge -->
+  <rect x="20" y="270" width="350" height="12" fill="#2f3b26"/>
+  <g fill="#2c4a30" opacity="0.7">
+    <path d="M50 270 q-4 -40 20 -54 q-8 26 -8 54 Z"/><path d="M110 270 q-4 -40 20 -54 q-8 26 -8 54 Z"/><path d="M170 270 q-4 -40 20 -54 q-8 26 -8 54 Z"/><path d="M230 270 q-4 -40 20 -54 q-8 26 -8 54 Z"/><path d="M290 270 q-4 -40 20 -54 q-8 26 -8 54 Z"/><path d="M340 270 q-4 -40 20 -54 q-8 26 -8 54 Z"/>
+  </g>
+  <path d="M30 196 q30 -10 60 0 t60 0" stroke="#7a8f9a" stroke-width="2" fill="none"/>
+  <path d="M40 206 q30 -10 60 0 t60 0" stroke="#7a8f9a" stroke-width="2" fill="none"/>
+  <text x="180" y="204" fill="#b9c6cc" font-size="12">a wind wave passes:</text>
+  <text x="180" y="220" fill="#b9c6cc" font-size="12">every fern leans together</text>
+  <!-- middle ledge with Pokey -->
+  <rect x="20" y="430" width="350" height="12" fill="#2f3b26"/>
+  <g fill="#2c4a30" opacity="0.8">
+    <path d="M40 430 q-4 -40 20 -54 q-8 26 -8 54 Z"/><path d="M290 430 q-4 -40 20 -54 q-8 26 -8 54 Z"/><path d="M340 430 q-4 -40 20 -54 q-8 26 -8 54 Z"/>
+  </g>
+  <!-- Pokey standing still -->
+  <rect x="160" y="368" width="34" height="58" rx="14" fill="#8a6a4a"/>
+  <circle cx="177" cy="360" r="14" fill="#b08a62"/>
+  <circle cx="182" cy="358" r="2" fill="#111"/>
+  <text x="70" y="470" fill="#e8dcc8" font-size="13">Pokey stands still</text>
+  <!-- Dot wide with bud -->
+  <ellipse cx="290" cy="352" rx="12" ry="8" fill="#3fbf9a"/>
+  <path d="M278 350 l-14 -10 l12 2 Z" fill="#3fbf9a"/>
+  <circle cx="290" cy="364" r="6" fill="#fff2a0"/>
+  <text x="200" y="300" fill="#ffe7a0" font-size="13">Dot drifts out, brave:</text>
+  <text x="200" y="316" fill="#ffe7a0" font-size="13">the light grows while he's still</text>
+  <!-- bottom ledge with the one rustling fern -->
+  <rect x="20" y="590" width="350" height="12" fill="#2f3b26"/>
+  <g fill="#2c4a30" opacity="0.8">
+    <path d="M60 590 q-4 -40 20 -54 q-8 26 -8 54 Z"/><path d="M120 590 q-4 -40 20 -54 q-8 26 -8 54 Z"/><path d="M250 590 q-4 -40 20 -54 q-8 26 -8 54 Z"/>
+  </g>
+  <g fill="#4f8a4a">
+    <path d="M190 590 q-6 -46 -16 -62 q14 14 22 62 Z"/><path d="M196 590 q6 -50 18 -64 q-6 24 -12 64 Z"/><path d="M186 590 q-18 -26 -28 -40 q18 12 32 40 Z"/>
+  </g>
+  <path d="M160 530 l-8 -6 M166 520 l-8 -8 M222 520 l8 -8 M228 532 l8 -6" stroke="#fff2a0" stroke-width="2"/>
+  <text x="140" y="508" fill="#f2efe6" font-size="13">the one that rustles alone</text>
+  <!-- exit shut by frond -->
+  <rect x="330" y="530" width="40" height="60" fill="#1a1410"/>
+  <path d="M326 532 q24 20 48 56" stroke="#4a6a3a" stroke-width="8" fill="none"/>
+  <text x="196" y="630" fill="#c9c3b5" font-size="12">exit shut by a fallen frond:</text>
+  <text x="196" y="646" fill="#c9c3b5" font-size="12">Dot won't leave without it</text>
+  <!-- counter -->
+  <rect x="14" y="676" width="180" height="30" rx="8" fill="#1d2a22" stroke="#fde68a" stroke-width="1.5"/>
+  <text x="104" y="696" text-anchor="middle" fill="#fde68a" font-size="13">Grandma's things 2 of 3</text>
+  <rect x="0" y="744" width="390" height="100" fill="#070b0a"/>
+  <text x="195" y="800" text-anchor="middle" fill="#55605a" font-size="12">thumb zone, kept clear</text>
+</svg>
