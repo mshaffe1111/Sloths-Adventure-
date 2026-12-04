@@ -1,7 +1,7 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 12:10 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 12:13 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
-The lead runs on Fable medium (Matt, 12-03). Yesterday's page: `reference/archive/status/2026-12-03.md`.
+The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's page: `reference/archive/status/2026-12-03.md`.
 
 ## TODAY, 12-04 (the lead was started by Matt at 12:04 PM; no wake had been armed, so the 9 AM yes/no was MISSED: the lead's miss)
 - MATT 12:05 PM: "I believe I should get 3-1 using the engine and 3-2 without. Then I tell [you] what is best." RULED BY MATT:
@@ -9,8 +9,11 @@ The lead runs on Fable medium (Matt, 12-03). Yesterday's page: `reference/archiv
 - 1 PM "3-1 ready for push": NO. Told Matt.
 - MATT 12:08 PM asked for the rest of World 3's levels with their inspirations and pieces: answered in chat from the design
   pages (the World 3 page owed at noon). Still owed as a page in the repo.
-- ASKED Matt: start 3-3 direct now while he judges (lead's pick), or hold new levels until his verdict. DIRECT-33's brief is
-  written and HELD (`reference/handoffs/briefs-1204/direct33.txt`).
+- MATT 12:13 PM: "I was hoping that the levels would be inspired by ONE game, not multiples, and we add what was the best thing
+  about that game into it" (his example: Frogger = dodging, a strategy to get across the roads). Asked if now is the time to
+  re-look at 3-3..3-9. The lead AGREES: every World 3 design page blends 2-4 games, and 3-3/3-9 (prowlers), 3-5/3-8 (thorn
+  vines), 3-6/3-9 (glow cap) reuse the same few pieces: the repetition he named. Nothing of 3-3..3-9 is built, so it costs no
+  code. 3-3 direct is HELD until each level has its one game (DIRECT-33's brief is written, not sent). Asked Matt how to pick.
 - LANES STARTED 12:09 PM (briefs in `reference/handoffs/briefs-1204/`; all cut from origin/t-eng-dropair 8b9b7279a):
   1. ENG-THORN session_01FhBbYMR6MsEEawgzpNmsBp (Fable high), t-eng-thorn: thorn beds on ground; 3-1 Normal builds cleanly
      (today NO seed of 24 does: 'hazard.untaught', a hurt drop at x 588..678). Budget 3 h.
