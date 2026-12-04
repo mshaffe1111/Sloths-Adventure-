@@ -3,21 +3,13 @@
 Base 0721eec5e (release-0.10.6). Branch t-ready-31. Logs: logs/ (each run's file ends EXIT n; no EXIT line = still running, not a result).
 
 ## EXACT NEXT STEP (kept current; a successor starts here)
-1. Job A (the 6 CI shards + the CI tool line on 0721eec5e, clean worktree, `scratchpad/jobA.sh`, nohup): shard 1 DONE
-   (`# tests 810 # pass 796 # fail 13 # todo 1`, logs/jobA/shard1-0721eec5e.txt); shards 2-6 + the tool line were running. If the
-   container restarted, re-run jobA.sh's loop from the first shard with no EXIT line.
-2. When job A ends: classify every red (alone on 0721eec5e and on main d64312fb2; file absent on main = NEW-ON-THE-KIT-LINE) into the
-   lead's table: file:line, message, both counts lines, class OLD-FACT / REAL / UNKNOWN (the lead's message 12-03). No edits to reds
-   beyond job B's draft-throw root (ruled).
-3. Then drawcheck ALONE on t-ready-31 (limits.json has "3-1" and "3-1-sky", limits unchanged): `node tools/perf/drawcheck.mjs` in a frozen
-   worktree with nothing else running; send the four 3-1 lines + EXIT to the lead.
-4. Stills (the lead's ask): the two worst spots on a fresh load of a DEVELOPMENT build (NODE_ENV=development vite build --mode development,
-   precedent reference/qa-reports/KIT-W3a/boxat/shots31at.mjs; player.y is the FEET): upright the sky's first footing under the lip at
-   zoom 0.70 (spot 1, x 770 y 10231), sideways spot 1; branch draws (w3.webp sy 892 sh 164) boxed; plus 3-1's start up/side on the
-   SHIPPING build for the polish check.
-5. darkHarness.test.ts (the lead's ruling 12-03): if dark.test.ts and darkBots.test.ts are green alone on the head, delete ONLY the 12-hash
-   table and its loop (commit message: "the lead's ruling 12-03: a roll-hash snapshot of a left-behind base is not a check; the lock gate
-   owns roll movement"); else stop with two traced cases.
+1. Job A DONE: every shard and the CI tool line ended (EXIT lines in logs/jobA/); every red is in the table below with its alone counts on
+   0721eec5e and d64312fb2 and its class. The lead rules on the table once, then fixes go by class (OLD-FACT rows: by property, never a
+   new pin; REAL rows go to their owners; UNKNOWN rows: the named run first).
+2. drawcheck ALONE on t-ready-31 (limits.json has "3-1" and "3-1-sky", limits unchanged): frozen worktree, nothing else running,
+   `node tools/perf/drawcheck.mjs`; the four 3-1 lines + EXIT to the lead; CI's drawcheck job limit is 30 min (gates.yml): name the time.
+3. Stills: upright the sky's first footing under the lip at zoom 0.70 (x 770 y 10231), sideways spot 1; branch draws (w3.webp sy 892 sh 164)
+   boxed; dev build of the head, fresh load (tr/bedshot.mjs is the shooter pattern); 3-1's start up/side on the SHIPPING build.
 
 ## Done so far (each with its counts line; details in the lead messages and logs/)
 - Job C: R-165.649 was MIS-MEASURED: ENG-W3LOOK-e/skydraw.mjs:16 used deviceScaleFactor 1 (engine.ts:1354-1357 renderDpr gives a 1x-CSS
@@ -59,9 +51,8 @@ Shards (each ends EXIT 1): 1 `# tests 810 # pass 796 # fail 13 # todo 1`; 2 `805
 | 15 | stageSheets.test.ts:24, :48 (:29, :60) | 3-3 gets an extra 'w3-caps'; '3-1 with hand off' gets 'w3-props' not 'foe:goldsnake' | 8/6/2 | 8/8/0 | KIT LINE | OLD-FACT: World 3's sheets now carry the kit's caps; 3-1 is no longer an old generated stage | waits on the table ruling |
 | 16 | w3.test.ts:250 | "normal: World 3's finish changed the roll (World 1's?)": the finished roll gains `w3decor: [{ n: 'grottoMouth', x: 160, b: 588, w: 320 }]` | 13/12/1 | not on main | RELEASE LINE: green on bea1966b's parent 304e5ab0 (`# tests 1 # pass 1 # fail 0`, logs/jobA/alone/w3.test-250-304e5ab0.txt) | OLD-FACT: bea1966b put 3-1's grotto mouth on its row as DATA, filled into proto.w3decor AFTER the world's finish (listed.ts withStartDecor; the lead's ruling 12-03, REL-0106 ruling 3); this assertion says the finish adds nothing | waits on the table ruling |
 | 17 | tools/engine/paintcheck.test.ts:25 'a stage with 0 builds fails (an unlisted stage on 0 layouts)' | 'paintcheck: 200 builds of 1 stages ... PASS ... 3-1 ... 0 !== 1' | 3/2/1 in 121 s (the red test itself 0.8 s: NOT the 120 s child timeout REL-0106 named) | 3/3/0 EXIT 0 | KIT LINE | OLD-FACT: the test names 3-1 as 'an unlisted stage'; the kit LISTED 3-1, so `--stages 3-1 --layouts 0` builds its 100 listed seeds x 2 settings and passes instead of 'EMPTY: 3-1 had 0 builds' | waits on the table ruling (fix by property: an unlisted stage picked from the table, no id) |
-| 18 | tools/engine/registrycheck.test.ts:15 'the shipped table passes the gate' | 3-1 'drawcheck' (limits.json lacks 3-1) + 3-1 'flown' (its row not judged) | 11/10/1 | MAIN_REG | KIT LINE | OLD-FACT for 'drawcheck' (FIXED on t-ready-31: 3-1 + 3-1-sky in limits.json; registrycheck --stage 3-1 on 36a7f1dff shows only 'flown'); 'flown' is ENG-DROP-a's (t-eng-dropair) + t-rel-0106-w3scope | drawcheck part FIXED; flown: not mine |
-| 19 | tools/engine/libstage.test.ts:20 and :34 (the 'listed seeds clean' pair) | '3-1 seed 1: the beats its list replays' differ (the build now lays e.g. w3-31-sig-thorn-drop the list's plan does not) | 4/2/2 | MAIN_LIB | KIT LINE (known) | OLD-FACT: 3-1's proven list (seeds-3-1.ts) was recorded before the kit's 12-03 batch; the list REBUILD fixes it (REL-0106, the brief) | not mine (the list rebuild) |
-TOOLLINE_ROWS
+| 18 | tools/engine/registrycheck.test.ts:15 'the shipped table passes the gate' | 3-1 'drawcheck' (limits.json lacks 3-1) + 3-1 'flown' (its row not judged) | 11/10/1 | 11/11/0 EXIT 0 | KIT LINE | OLD-FACT for 'drawcheck' (FIXED on t-ready-31: 3-1 + 3-1-sky in limits.json; registrycheck --stage 3-1 on 36a7f1dff shows only 'flown'); 'flown' is ENG-DROP-a's (t-eng-dropair) + t-rel-0106-w3scope | drawcheck part FIXED; flown: not mine |
+| 19 | tools/engine/libstage.test.ts:20 and :34 (the 'listed seeds clean' pair) | '3-1 seed 1: the beats its list replays' differ (the build now lays e.g. w3-31-sig-thorn-drop the list's plan does not) | 4/2/2 | 4/4/0 EXIT 0 | KIT LINE (known) | OLD-FACT: 3-1's proven list (seeds-3-1.ts) was recorded before the kit's 12-03 batch; the list REBUILD fixes it (REL-0106, the brief) | not mine (the list rebuild) |
 
 ## Found, not mine
 - tools/perf/run.mjs pins p.y = spot.y - height, but a gen2 player's y is his FEET (shots31at.mjs:3-5): every drawcheck scenario stands
