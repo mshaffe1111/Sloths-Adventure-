@@ -1,0 +1,12 @@
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 3.35s
+
+PWA v2.0.0
+mode      generateSW
+precache  1160 entries (184510.31 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-9c191d2f.js
+EXIT 0

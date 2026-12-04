@@ -1,0 +1,7 @@
+#!/bin/bash
+# runs each test file alone, one log each ending EXIT n
+cd /home/user/Sloths-Adventure-
+for f in "$@"; do
+  n=$(basename $f .ts); out=reference/qa-reports/READY-32/tests/$n.txt
+  npx tsx --test "$f" > $out 2>&1; echo "EXIT $?" >> $out
+done

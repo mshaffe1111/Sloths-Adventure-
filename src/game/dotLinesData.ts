@@ -198,7 +198,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["way.3.hurt0", "", "wayside", "story", "That was the dark's fault. I'll keep saying so until we're out.", "That was the dark's fault. I'll keep saying so until we're out.", null, null, null],
   ["way.3.hurt1", "", "wayside", "story", "Say something... That was a grunt. A grunt counts.", "Say something... That was a grunt. A grunt counts.", null, null, null],
   ["way.3.hurt2", "", "wayside", "story", "I'd help you up, but I'd have to open my eyes.", "I'd help you up, but I'd have to open my eyes.", null, null, null],
-  ["way.3-2", "3-2", "wayside", "story", "Stay where I can see you... I can't see anything. Stay where I can hear you.", "Stay where I can see you, oh, I can't, hear you, then.", null, null, null],
+  ["way.3-2", "3-2", "wayside", "story", "Can't see you. Stay where I can hear you.", "Can't see you. Stay where I can hear you.", null, null, null],
   ["hint.3-3.prints", "3-3", "stage hint", "story", "Footprints... a prowler is near", "Footprints... a prowler is near", null, null, "footprints"],
   ["way.3-3", "3-3", "wayside", "story", "Dot pats the little pouch at her side again. She does it every time the dark gets close.", "Dot pats her pouch again. She does that whenever it gets darker.", null, null, null],
   ["way.3-4", "3-4", "wayside", "story", "A glowworm lights his next handhold. He thanks it. It glows a little brighter and pretends not to.", "He thanks the glowworm. It glows brighter and pretends it didn't.", null, null, null],

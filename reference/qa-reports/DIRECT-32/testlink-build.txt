@@ -1,0 +1,4 @@
+test link: HEAD e0fccb34c; main's last release d64312fb2 (Merge pull request #81 from mshaffe1111/release-0.10.5); merge-base none
+test link: FAIL: HEAD lacks main's last release d64312fb2: 8197 commits of main are not in it (merge-base none). Merge origin/main by hash first (D174: a test link is built only from a branch that holds main)
+test link: nothing built.
+EXIT 1

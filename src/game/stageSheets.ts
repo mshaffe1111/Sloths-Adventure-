@@ -90,7 +90,8 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   '2-5': ['foe:turtle'],
   '2-8': ['foe:goldsnake'],
   '2-9': ['foe:guard', 'foe:turtle'],
-  '3-2': ['foe:eagle', 'props2'],
+  // (3-2 the direct level, direct/level32.ts: its ocelots and its ferns (props2); the old hand-built 3-2's eagle is no longer drawn)
+  '3-2': ['foe:ocelot', 'props2'],
   '3-3': ['foe:jaguar', 'foe:ocelot'],
   '3-4': ['props2'],
   '3-7': ['foe:eagle', 'props2'],

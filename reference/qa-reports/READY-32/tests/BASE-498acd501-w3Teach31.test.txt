@@ -1,0 +1,90 @@
+TAP version 13
+# TEACH31 counts: 16 rolls x 3 lines, 3 misses
+#   normal 1: still w3-arrive-3-1 x707 TEACH; drop w3-still-dark-3-1 x735 TEACH; puff w3-ledge x1055 TEACH
+#   easy 1: still w3-arrive-3-1 x707 TEACH; drop w3-still-dark-3-1 x731 TEACH; puff w3-ledge x1007 TEACH
+#   normal 2: still w3-arrive-3-1 x724 TEACH; drop w3-still-dark-3-1 x818 TEACH; puff w3-ledge x1026 TEACH
+#   easy 2: THREW
+#   normal 3: still w3-arrive-3-1 x709 TEACH; drop w3-still-dark-3-1 x758 TEACH; puff w3-ledge x1044 TEACH
+#   easy 3: THREW
+#   normal 4: still w3-arrive-3-1 x722 TEACH; drop w3-still-dark-3-1 x806 TEACH; puff w3-ledge x1053 TEACH
+#   easy 4: still w3-arrive-3-1 x722 TEACH; drop w3-still-dark-3-1 x802 TEACH; puff w3-ledge x1005 TEACH
+#   normal 5: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x773 TEACH; puff w3-ledge x1011 TEACH
+#   easy 5: THREW
+#   normal 6: still w3-arrive-3-1 x706 TEACH; drop w3-still-dark-3-1 x725 TEACH; puff w3-ledge x1049 TEACH
+#   easy 6: still w3-arrive-3-1 x706 TEACH; drop w3-still-dark-3-1 x720 TEACH; puff w3-ledge x1001 TEACH
+#   normal 7: still w3-arrive-3-1 x713 TEACH; drop w3-still-dark-3-1 x764 TEACH; puff w3-ledge x1032 TEACH
+#   easy 7: still w3-arrive-3-1 x713 TEACH; drop w3-still-dark-3-1 x760 TEACH; puff w3-ledge x984 TEACH
+#   normal 8: still w3-arrive-3-1 x713 TEACH; drop w3-still-dark-3-1 x775 TEACH; puff w3-ledge x1031 TEACH
+#   easy 8: still w3-arrive-3-1 x713 TEACH; drop w3-still-dark-3-1 x770 TEACH; puff w3-ledge x983 TEACH
+# Subtest: every W3_TEACH line has words in the kit (the socket test's premise)
+ok 1 - every W3_TEACH line has words in the kit (the socket test's premise)
+  ---
+  duration_ms: 0.496891
+  type: 'test'
+  ...
+# Subtest: on every roll of 3-1's real row, both settings, every W3_TEACH line is laid on a tip socket and said as the stage's TEACH
+not ok 2 - on every roll of 3-1's real row, both settings, every W3_TEACH line is laid on a tip socket and said as the stage's TEACH
+  ---
+  duration_ms: 70454.584528
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base2/src/game/gen2/worlds/w3Teach31.test.ts:26:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    teach lines with no road to the screen
+    + actual - expected
+    
+    + [
+    +   "easy 2: the roll threw: gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 891-1134, y 2661: 511 px to its landi",
+    +   "easy 3: the roll threw: gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 911-1091, y 2560: 305 px to its landi",
+    +   "easy 5: the roll threw: gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 902-1082, y 2551: 307 px to its landi"
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "easy 2: the roll threw: gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 891-1134, y 2661: 511 px to its landi"
+    1: "easy 3: the roll threw: gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 911-1091, y 2560: 305 px to its landi"
+    2: "easy 5: the roll threw: gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 902-1082, y 2551: 307 px to its landi"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base2/src/game/gen2/worlds/w3Teach31.test.ts:45:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: on every roll of 3-1's real row, both settings, every teach line is said 800+ px of route before its thing, nothing that hurts between, in order
+not ok 3 - on every roll of 3-1's real row, both settings, every teach line is said 800+ px of route before its thing, nothing that hurts between, in order
+  ---
+  duration_ms: 18181.77672
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base2/src/game/gen2/worlds/w3Teach31.test.ts:56:1'
+  failureType: 'testCodeFailure'
+  error: "gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 891-1134, y 2661: 511 px to its landing (in view: within 300)"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    buildRolledOn (/tmp/claude-0/s/723066689997/scratchpad/base2/src/game/gen2/pipeline.ts:5300:44)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base2/src/game/gen2/pipeline.ts:5259:44)
+    withSetting (/tmp/claude-0/s/723066689997/scratchpad/base2/src/game/settingDials.ts:45:12)
+    buildRolled (/tmp/claude-0/s/723066689997/scratchpad/base2/src/game/gen2/pipeline.ts:5259:10)
+    buildGen2StageOn (/tmp/claude-0/s/723066689997/scratchpad/base2/src/game/gen2/pipeline.ts:5208:14)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base2/src/game/gen2/pipeline.ts:5201:44)
+    withSetting (/tmp/claude-0/s/723066689997/scratchpad/base2/src/game/settingDials.ts:45:12)
+    buildGen2Stage (/tmp/claude-0/s/723066689997/scratchpad/base2/src/game/gen2/pipeline.ts:5201:10)
+    buildStage (/tmp/claude-0/s/723066689997/scratchpad/base2/tools/engine/libstage.ts:46:10)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base2/src/game/gen2/worlds/w3Teach31.test.ts:61:21)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 1
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 112140.678321
+EXIT 1

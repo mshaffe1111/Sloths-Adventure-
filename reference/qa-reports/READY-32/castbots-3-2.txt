@@ -1,0 +1,18 @@
+/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5250
+  throw new Error(`gen2 ${req.config.id} (${req.difficulty}): no seed of ${walk} from ${req.seed} builds cleanly (the first: ${first?.join('; ')})`);
+        ^
+
+Error: gen2 3-2 (normal): no seed of 24 from 1 builds cleanly (the first: ask: node n9 "Wc1>": content 'm' (cover): no hide laid)
+    at provenGen2Stage (/home/user/Sloths-Adventure-/src/game/gen2/pipeline.ts:5250:9)
+    at buildPlayStage (/home/user/Sloths-Adventure-/src/game/gen2/seedList.ts:251:10)
+    at generateStageOn (/home/user/Sloths-Adventure-/src/game/stageGenerator.ts:2956:28)
+    at <anonymous> (/home/user/Sloths-Adventure-/src/game/stageGenerator.ts:2895:40)
+    at withSetting (/home/user/Sloths-Adventure-/src/game/settingDials.ts:45:12)
+    at generateStage (/home/user/Sloths-Adventure-/src/game/stageGenerator.ts:2895:10)
+    at new GameEngine (/home/user/Sloths-Adventure-/src/game/engine.ts:1112:101)
+    at new RealPlay (/home/user/Sloths-Adventure-/src/game/realPlay.ts:156:15)
+    at stageFloor (/home/user/Sloths-Adventure-/tools/inspect/castBots.ts:30:105)
+    at <anonymous> (/home/user/Sloths-Adventure-/tools/inspect/castBots.ts:114:55)
+
+Node.js v22.23.5
+EXIT 1

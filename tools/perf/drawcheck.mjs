@@ -4,6 +4,7 @@
  *   node tools/perf/drawcheck.mjs            (about 6 minutes; exit 1 on a breach, 2 when a scenario could not be played)
  *   DRAWCHECK_VERBOSE=1 node tools/perf/drawcheck.mjs   (also prints every worst-spot number, to set the limits)
  *   DRAWCHECK_RESULTS=/tmp/drawcheck-xxxx node tools/perf/drawcheck.mjs   (judges a run's saved results again, in seconds)
+ *   DRAWCHECK_SCENARIOS=3-2 node tools/perf/drawcheck.mjs   (one stage alone, the same limits)
  *
  * It plays a small fixed set (the control test mix 14 and five stages) at q0, upright and sideways, 4 spots each, through the perf
  * harness (run.mjs: its own vite on a free port in this repo, every Canvas 2D call counted per call site by instrument.js), and judges
@@ -19,7 +20,8 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..', '..');
 const L = JSON.parse(fs.readFileSync(path.join(here, 'limits.json'), 'utf8'));
-const SCENARIOS = L.scenarios;
+// (DRAWCHECK_SCENARIOS=3-2[,..]: these stages alone, on the same limits: a level's own check while it is built. Unset: the gate's list)
+const SCENARIOS = process.env.DRAWCHECK_SCENARIOS ? process.env.DRAWCHECK_SCENARIOS.split(',') : L.scenarios;
 // (DRAWCHECK_RESULTS=<dir>: judge an earlier run's results again, e.g. after changing limits.json, without playing)
 const again = process.env.DRAWCHECK_RESULTS;
 const out = again || fs.mkdtempSync(path.join(os.tmpdir(), 'drawcheck-'));

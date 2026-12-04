@@ -22,7 +22,7 @@ import { kitLib25 } from './worlds/w2Arc25.ts';
 import { finish26, kitLib26 } from './worlds/w2Arc26.ts';
 import { kitLib27 } from './worlds/w2Arc27.ts';
 import { finish29, kitLib29 } from './worlds/w2Arc29.ts';
-import { kitLib31, w3World } from './worlds/w3.ts';
+import { kitLib31, kitLib32, w3World } from './worlds/w3.ts';
 import type { W3Decor } from '../w3Art.ts';
 import type { Difficulty } from '../difficulty.ts';
 import { JUDGED } from './reach.ts';
@@ -46,7 +46,7 @@ export interface ListedStage {
 }
 
 /** the world kits a row names (worlds/stageTable.ts `kit`); 'w1-12' is World 1's with 1-2's manifest-wide rows over it (w1Arc12.ts) */
-const KITS: Record<string, () => WorldKit> = { w1: w1World, 'w1-12': () => kitLib12(), 'w1-14': kitLib14, 'w1-15': kitLib15, 'w1-16': kitLib16, 'w1-17': kitLib17, 'w1-18': kitLib18, 'w1-19': kitLib19, w2: w2World, 'w2-21': kitLib21, 'w2-22': kitLib22, 'w2-23': kitLib23, 'w2-24': kitLib24, 'w2-25': kitLib25, 'w2-26': kitLib26, 'w2-27': kitLib27, 'w2-29': () => kitLib29(), w3: w3World, 'w3-31': kitLib31 };
+const KITS: Record<string, () => WorldKit> = { w1: w1World, 'w1-12': () => kitLib12(), 'w1-14': kitLib14, 'w1-15': kitLib15, 'w1-16': kitLib16, 'w1-17': kitLib17, 'w1-18': kitLib18, 'w1-19': kitLib19, w2: w2World, 'w2-21': kitLib21, 'w2-22': kitLib22, 'w2-23': kitLib23, 'w2-24': kitLib24, 'w2-25': kitLib25, 'w2-26': kitLib26, 'w2-27': kitLib27, 'w2-29': () => kitLib29(), w3: w3World, 'w3-31': kitLib31, 'w3-32': kitLib32 };
 /** each kit's world finish (by kit name; every World 1 kit runs World 1's). A row's world finish, World 1's when it names none (a test's fixture) */
 type WorldFinish = NonNullable<ListedStage['world']>;
 const W1: WorldFinish = (st, squirrels) => w1Finish(st as never, squirrels) as typeof st;
@@ -54,7 +54,7 @@ const W2: WorldFinish = (st, _squirrels, difficulty) => w2Finish(st as never, di
 export const worldFinish = (row: Pick<ListedStage, 'world'>): WorldFinish => row.world ?? W1;
 /** World 3's finish: none yet (its dark, glowworms and spores come with their own pieces, ENG-DARK, ENG-SPORE); never World 1's */
 const W3: WorldFinish = (st) => st;
-const WORLD: Record<string, WorldFinish> = { w1: W1, 'w1-12': W1, 'w1-14': W1, 'w1-15': W1, 'w1-16': W1, 'w1-17': W1, 'w1-18': W1, 'w1-19': W1, w2: W2, 'w2-21': W2, 'w2-22': W2, 'w2-23': W2, 'w2-24': W2, 'w2-25': W2, 'w2-26': W2, 'w2-27': W2, 'w2-29': W2, w3: W3, 'w3-31': W3 };
+const WORLD: Record<string, WorldFinish> = { w1: W1, 'w1-12': W1, 'w1-14': W1, 'w1-15': W1, 'w1-16': W1, 'w1-17': W1, 'w1-18': W1, 'w1-19': W1, w2: W2, 'w2-21': W2, 'w2-22': W2, 'w2-23': W2, 'w2-24': W2, 'w2-25': W2, 'w2-26': W2, 'w2-27': W2, 'w2-29': W2, w3: W3, 'w3-31': W3, 'w3-32': W3 };
 /** the kits' own finishes, run after the world's (by kit name) */
 const FINISH: Record<string, ListedStage['finish']> = { 'w1-14': finish14 as ListedStage['finish'], 'w1-16': finish16 as ListedStage['finish'], 'w1-17': finish17 as ListedStage['finish'], 'w1-18': finish18 as ListedStage['finish'], 'w1-19': finish19 as ListedStage['finish'], 'w2-21': finish21 as ListedStage['finish'], 'w2-23': finish23 as ListedStage['finish'], 'w2-26': finish26 as ListedStage['finish'], 'w2-29': finish29 as ListedStage['finish'] };
 

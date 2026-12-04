@@ -1,0 +1,20 @@
+  9.20 single from 2522,742 hold 0.21 up 0.00 -> 2634,689 ok
+  16.50 single from 3726,763 hold 0.18 up 0.00 -> 3830,710 ok
+  19.70 single from 4567,710 hold 0.20 up 0.00 -> 4679,666 ok
+  28.03 single from 6056,717 hold 0.19 up 0.13 -> 6155,664 ok
+  29.40 single from 6376,664 hold 0.16 up 0.13 -> 6533,664 ok
+  35.37 single from 7822,592 hold 0.15 up 0.11 -> 7989,637 ok
+  43.70 single from 9461,692 hold 0.21 up 0.00 -> 9500,619 ok
+  51.37 single from 10284,692 hold 0.20 up 0.14 -> 10430,638 ok
+  59.10 single from 11644,743 hold 0.20 up 0.00 -> 11772,673 ok
+  60.20 single from 11947,673 hold 0.19 up 0.00 -> 12076,603 ok
+  61.33 single from 12233,603 hold 0.24 up 0.00 -> 12389,574 ok
+  71.40 no jump, ground 13720,448 -> PUT BACK
+  72.90 no jump, ground 13719,448 -> PUT BACK
+  74.40 no jump, ground 13719,448 -> PUT BACK
+  83.23 single from 15390,625 hold 0.20 up 0.14 -> 15465,572 ok
+  104.23 single from 19557,628 hold 0.20 up 0.00 -> 19669,574 ok
+  126.40 single from 24359,630 hold 0.20 up 0.00 -> 24463,579 ok
+  146.07 single from 28762,632 hold 0.16 up 0.00 -> 28846,578 ok
+{"bot":"adult","setting":"easy","stage":"3-2","seed":4,"end":"shrine","pass":false,"time":149.4,"goal":{"got":1,"need":1},"rescues":1,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[],"dark":{"crossed":12,"climbed":0,"unlit":[],"gaveUp":[],"edgeTurns":[],"loop":1}}
+EXIT 0
