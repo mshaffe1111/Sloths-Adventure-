@@ -10,3 +10,6 @@ minus-direct32-37ec4d761: CUT (ran the whole gate: the revert took out the scena
 Fri Dec  4 17:10:13 EST 2026: minus-direct32 re-run with 3cd147ebc's drawcheck.mjs restored in the scratch tree (tools/perf then = 3cd147ebc's, CHECKED by git diff)
 minus-ready31-36c138bd9: NOT A RESULT: 0 scenarios played (the revert took out the harness sky scenario); drawcheck printed PASS on an empty run
 done Fri Dec  4 17:10:20 EST 2026
+minus-direct32-37ec4d761 (re-run):   ✗ drawImageScreens 7.54 at spot 3 (x 640) > limit 7.5 FAIL: 1 breach(es) (134 s; raw results in /tmp/drawcheck-plOdtj) EXIT 1 
+  verbose: ✓ 3-1-sky port     drawImageScreens 7.26 (limit 7.5) ✗ 3-1-sky land     drawImageScreens 7.54 (limit 7.5)   ✗ drawImageScreens 7.54 at spot 3 (x 640) > limit 7.5   layout: nPlatforms 204 spots [(400, 10052), (770, 10117), (891, 10559), (640, 11080)]
+RESULT (Fri Dec  4 17:12:53 EST 2026): the stump fix (49e81fbf2: protoArt.ts:1034 drawPerchArt) is the one step over 7.5 on seed 7 (7.46 -> 7.54); direct-32 adds nothing (7.54); t-ready-31 cannot be taken out (it brought the sky scenario). The new list's seed 9: 7.74.

@@ -1,1 +1,26 @@
 draw check: 3-1-sky at q0, upright and sideways, 4 spots each
+[land 22:12:17] 3-1-sky land 100s 4 spots, 34 counted frames, 140 sites 
+[port 22:12:26] 3-1-sky port 110s 4 spots, 34 counted frames, 181 sites 
+
+✓ 3-1-sky port
+  note shrunkOver2_5x 19.78 at spot 1 (x 770) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 6.26/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/envPlants.ts:70 (glowDot) 3.38/frame  | ctx.drawImage(pic, x - rad, y - rad, rad * 2, rad * 2);
+      src/game/scenery.ts:2571 (renderWeather) 0.68/frame  | ctx.drawImage(pic, x - R * 2.2, y - R * 2.2, R * 4.4, R * 4.4);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.24/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✗ 3-1-sky land
+  ✗ drawImageScreens 7.54 at spot 3 (x 640) > limit 7.5
+      src/game/scenery.ts:2085 (drawFitted) 2.17/frame  | if (sw > 0 && sh2 > 0) ctx.drawImage(cv, sx, sy, sw, sh2, (dx + sx * r) / k, (y0 + sy * r)
+      src/game/protoArt.ts:2235 (drawGroundChunks) 1.00/frame  | ctx.drawImage(cv, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHU
+      src/game/scenery.ts:2392 (drawVignette) 1.00/frame  | ctx.drawImage(vigPic, 0, 0, bw, bh, 0, 0, vw, vh);
+      src/game/zoneArt.ts:751 (drawDarkness) 1.00/frame  | ctx.drawImage(darkCanvas, 0, 0, cw, ch, 0, 0, vw, vh);
+      src/game/glowSkyArt.ts:73 (drawGlowSky) 0.93/frame  | ctx.drawImage(b.c, (x0 - sky.x0) * b.k, (y0 - sky.top) * b.k, (x1 - x0) * b.k, (y1 - y0) *
+  note shrunkOver2_5x 14.75 at spot 1 (x 770) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 5.53/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/envPlants.ts:70 (glowDot) 2.76/frame  | ctx.drawImage(pic, x - rad, y - rad, rad * 2, rad * 2);
+      src/game/stageArt.ts:96 (blitAt) 0.24/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+      src/game/scenery.ts:2571 (renderWeather) 0.18/frame  | ctx.drawImage(pic, x - R * 2.2, y - R * 2.2, R * 4.4, R * 4.4);
+
+FAIL: 1 breach(es) (134 s; raw results in /tmp/drawcheck-plOdtj)
+EXIT 1
