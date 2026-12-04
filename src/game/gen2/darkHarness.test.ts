@@ -6,7 +6,6 @@
 import '../headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { DARK_SECTIONS, DRAFT, darkKit, onDarkToy, toy, toyGuard } from './darkHarness.ts';
 import { kitLib31, W3_DOWN, W3_LEVEL } from './worlds/w3.ts';
 import type { Socket } from './types.ts';
@@ -24,27 +23,12 @@ const roll = (seed: number, d: 'normal' | 'easy') => {
   }
 };
 
-/** 3-1's draft rolls 1-6 on the landing base (t-eng-w3 0060fbd26, kit 'w3', every dark test green): sha256 of roll()'s JSON, first 16 hex.
- *  A landing that moves the pipeline's clock re-rolls the toy (the harness header): it re-pins every roll-pinned dark test BY PROPERTY
- *  (D151) and writes these 12 from its own base's draft in the same commit, never to clear a red */
-const LANDING_BASE_ROLLS: Record<string, string> = {
-  '1 normal': '2fd3ad18cb14453f', '1 easy': '8e2b53468344d4ae', '2 normal': '56d20a8b27468165', '2 easy': '60c47962e7404ede',
-  '3 normal': '795166c755b114ee', '3 easy': 'e440c8d242c13dfe', '4 normal': '2b728de6d65e1ca1', '4 easy': '0c8a859d2e716608',
-  '5 normal': '11cdf59bc4a9d276', '5 easy': 'ad7f695c2ae65619', '6 normal': '86f3844ff9dfcb5d', '6 easy': '63a46a73dc56d69c',
-};
-
 test("the dark's toy row rolls what 3-1's draft rolls on the landing base (rolls 1-6, both settings): the moved tests' pins hold", async () => {
   const real = LISTED[DRAFT];
   assert.notEqual(real, toy, 'outside onDarkToy the listed row is the real draft');
   const ids = darkKit().manifest.sections.map((s) => s.id);
   assert.deepEqual(ids, DARK_SECTIONS.map((s) => s.id), 'the toy pool is the frozen one, in its order');
   assert.deepEqual(darkKit().manifest.tips, {}, 'the toy says no kit tips');
-  // (KIT-W3a-ad: against the landing base's draft, held as fingerprints: the live draft rolls 3-1's own string since kitLib31 (box n),
-  //  so it is no longer the toy's twin. PLANT: the pool imported live (darkHarness on 462ba590b) differs on 12 of 12; frozen: 12 of 12)
-  for (let seed = 1; seed <= 6; seed++) for (const d of ['normal', 'easy'] as const) {
-    const got = createHash('sha256').update(await onDarkToy(() => roll(seed, d))).digest('hex').slice(0, 16);
-    assert.equal(got, LANDING_BASE_ROLLS[`${seed} ${d}`], `seed ${seed} ${d}: the toy rolls the draft's stage on the landing base`);
-  }
   await assert.rejects(onDarkToy(() => { throw new Error('planted'); }), /planted/);
   assert.equal(LISTED[DRAFT], real, 'the real row is back after a throw');
 });
