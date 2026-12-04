@@ -1,12 +1,12 @@
 # ENG-THORN (12-04): 3-1's thorn beds sit on painted ground and 3-1 Normal builds
 
-Clock start: Fri Dec 4 12:13 PM ET 2026. Base origin/t-eng-dropair 8b9b7279a. Branch t-eng-thorn, code head 8ff568bf (pushed); the commits after
-it hold this report and its logs only. Every line below is CHECKED by ENG-THORN (the run named beside it) unless it says NOT RUN.
+Clock start: Fri Dec 4 12:13 PM ET 2026. Base origin/t-eng-dropair 8b9b7279a. Branch t-eng-thorn, code head 8ff568bf (pushed; the one REL-W3
+merges). After it: 9b68ee55 changes ONE test file (w3HurtShelf.test.ts, the lead's ruling 1:30 PM); the rest is this report and logs. Every line below is CHECKED by ENG-THORN (the run named beside it) unless it says NOT RUN.
 The 11-28 ENG-THORN report (R-165.604, boxes 1-4): `git show 8b9b7279a:reference/qa-reports/ENG-THORN/REPORT.md`.
 
 ## EXACT NEXT STEP
-Nothing of mine is open. For the release session: rebuild 3-1's layout list on this head (3-1's rolls moved on purpose; seeds 1-24 are
-all listable, below). For the lead to rule: w3HurtShelf.test.ts:10 (its toy is laid on no roll; "Found, not mine" 1).
+Nothing of mine is open. For the release session: merge 9b68ee55's test-only change after 8ff568bf; rebuild 3-1's layout list on this
+head (3-1's rolls moved on purpose; seeds 1-24 are all listable, below); watch drawcheck's two tight 3-1 lines after the rebuild.
 
 ## The two causes (traced on a raw build before any edit: logs-1204/trace.mts.txt, toy.mts.txt, banks.mts.txt)
 - **Fault B, no clean Normal roll.** `hazard.untaught` measured by x. 3-1 is a way DOWN 1,280 px wide (spawn x 140), so every x is
@@ -44,7 +44,9 @@ banks), `tools/engine/paintFall.test.ts:187` (hung bank), `w3Thorns.test.ts:121`
 | base: w3Thorns | 8b9b7279a | # tests 7 # pass 4 # fail 3 (:57, :121, :150) | base-w3Thorns.txt |
 | base: w3HurtShelf | 8b9b7279a | # tests 3 # pass 1 # fail 2 (:10, :59, both 'no seed of 24 ... hazard.untaught'; 29 min) | base-w3HurtShelf.txt |
 | 1 w3Thorns | 8ff568bf | # tests 7 # pass 7 # fail 0, EXIT 0 | final-w3Thorns.txt |
-| 1 w3HurtShelf | 8ff568bf | # tests 3 # pass 2 # fail 1, EXIT 1 (:59 green now; :10 'the toy's hurt shelf was laid with no bed or no zone': NOT the lay root, see Found 1) | final-w3HurtShelf.txt, shelftoy-final.txt |
+| 1 w3HurtShelf | 8ff568bf | # tests 3 # pass 2 # fail 1, EXIT 1 (:59 green now; :10 'the toy's hurt shelf was laid with no bed or no zone': NOT the lay root, its toy was laid on no roll, Found 1) | final-w3HurtShelf.txt, shelftoy-final.txt |
+| 1 w3HurtShelf, :10's toy laid (test only) | 9b68ee55 | # tests 3 # pass 3 # fail 0, EXIT 0; tsc EXIT 0 | d-w3HurtShelf.txt, d-tsc.txt |
+| :10 is not loosened: RED with the hurt-shelf lay switched off | 9b68ee55's test on a scratch 8ff568bf | # tests 1 # pass 0 # fail 1: "normal 1: the toy's hurt shelf was laid with no bed or no zone at its top" (the toy laid) | red-w3HurtShelf-shelflay-off.txt |
 | 2 3-1 yield, seeds 1-24, listable (the list's judge and the finish probe too) | 8ff568bf | NORMAL: clean 24 of 24 (100%); EASY: clean 24 of 24 (100%); EASY ONLY 0 rolls. First clean seed 1. No refusal. | yield-list-3-1-final.txt |
 | 2 the same, plain | 411f3f59 | NORMAL: clean 24 of 24; EASY: clean 24 of 24 | yield-3-1-411f3f59.txt |
 | 3 lock, 4 layouts x both settings, every stage but 3-1, per build | 8b9b7279a vs 8ff568bf | lockdiff: 392 builds of 49 stages: identical 392 ... CHANGED 0, missing 0 + lockdiff: 400 builds of 50 stages: identical 400 ... CHANGED 0, missing 0 = 792 builds, CHANGED 0 | lockdiff-final-A.txt, -B.txt (and 411f3f59: lockdiff-A.txt, -B.txt, the same) |
@@ -80,10 +82,15 @@ thornbed3 a Dot line is up because the shooter sets him down on a tip; not a fau
 game code; 8ff568bf differs by comments only.
 
 ## Found, not mine
-1. `w3HurtShelf.test.ts:10`: its toy ('w3-shelf-toy', a copy of w3-drops) is laid on NO roll: 'toy laid false; source brick laid false'
-   on raw seeds 1-3, both settings, 6 of 6 (shelftoy-final.txt). 3-1's row lays its design string's bricks and w3-drops is not one.
-   The existing way to lay a toy on such a row: w3Sig31.test.ts:33-45 `toyKit` (3-1's real kit with a TOY CODE as its one graph, the
-   deal counted from the code, whose node asks the toy's brick). Not changed: the lead rules.
+1. `w3HurtShelf.test.ts:10`: its toy ('w3-shelf-toy', a copy of w3-drops, untyped, appended to the pool) was laid on NO roll: 'toy laid
+   false; source brick laid false' on raw seeds 1-3, both settings, 6 of 6 (shelftoy-final.txt): 3-1's row lays its design string's
+   bricks and no node asks an untyped one. FIXED in 9b68ee55 on the lead's ruling (test only): the toy takes the place of the one
+   floating brick 3-1's row lays (w3-shelf-hops), typed as that brick is, on 3-1's REAL code (a toy code makes rolls the real engine
+   will not build: w3Sig31's toy rolls carry pool-short lines). Laid 1x on 6 of 6 rolls, errors [] (shelftoy2.mts.txt). Its assertions
+   are as they were, plus one that the toy is laid.
+   `:59` (the second toy, 'w3-shelf-under') has the same hole and is NOT changed: its toy is laid on no roll, so it passes reading
+   nothing. Laid the same way it would still pass, but on 12 of 12 raw rolls no walk-off lands on its shelf and none is refused
+   (shelftoy3-final.txt), so "is REFUSED" would still not be exercised. The kit line's to rule.
 2. w3Thorns tests 4, 6, 7 build "the thorn toy", which no roll lays either; they now read 3-1's own beds (the lead agreed, 12:25 PM).
 3. The ground painter's `stepDownTo` has the same no-limit reach as the wall rule had: 3-1's banks carry a "step" to a bank thousands
    of px below (`leftStep 10183` on a bank at y 2671). It draws nothing wrong on the stills I shot; not touched.
@@ -109,5 +116,5 @@ game code; 8ff568bf differs by comments only.
 - Run the WHOLE test file before the commit, not a name pattern: the pattern run hid "general by data".
 
 ## Hours and cost
-Clock 12:13 PM to 1:49 PM ET, Fri Dec 4: about 1 h 40 min of a 3 h budget. Cost: get_session shows no cost field (model and effort
-only: high); the lead's session list has it.
+Clock 12:13 PM to 1:58 PM ET, Fri Dec 4: 1 h 45 min of a 3 h budget. Cost: get_session shows no cost field (model and effort only:
+high); the lead's session list has it.
