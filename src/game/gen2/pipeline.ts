@@ -3133,10 +3133,10 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
           // own shelf (mk 'branch': the shelf look its painted layer draws, protoArt.ts paintedPlatforms), with a bare shelf HURT_BASE_LIP
           // wide at its top either side, so the bed its art names (hurtBeds.ts, stood on the piece's top) lies on a ledge, never in the
           // air. As a bare 90 px block it was drawn by nothing: box 3's stills, a bed hanging mid-shaft.
-          // WHATEVER ITS LIPS ARE (ENG-THORN 12-04): the shelf form was kept for a floor "no bank reaches", and a gap between two stone
-          // banks (3-1's own thorn gaps, hurt since 11-30) took the walled form instead: its banks stretched down to the floor and the
+          // WHATEVER ITS LIPS ARE (12-04): the shelf form was kept for a floor "no bank reaches", and a hurt gap between two stone
+          // banks (a way down's own, hurt since 11-30) took the walled form instead: its banks stretched down to the floor and the
           // floor a bare block that only a pit painter draws (protoArt.ts drawGround skips a hurt floor), so in a world with none the
-          // brambles hung in an unpainted slot on every roll. Only a world WITH a pit painter lays the walled hollow (banks reaching down
+          // bed hung in an unpainted slot on every roll. Only a world WITH a pit painter lays the walled hollow (banks reaching down
           // to a floor its painter paints whole): it is laid as it was
           const shelf = !M.pitPainter;
           const banksAt = shelf ? [] : platforms.filter((q) => (Math.abs(q.x + q.width - x0) < 3 || Math.abs(q.x - x1) < 3) && q.y < floor && q.height >= 40);

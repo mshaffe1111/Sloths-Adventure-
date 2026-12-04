@@ -155,7 +155,7 @@ export const PROMISES_11: PromiseRegistry = [
   {
     // (packet E12 item 2: a hurt floor is shown before it is asked. On the route no hurt drop starts before the END of its lesson's showing
     // piece, and none within the row's clearStart of the spawn; the lesson's own first chain comes after `show` and passes)
-    // (ENG-THORN 12-04: on a stage laid as a TOWER both are measured ALONG THE WAY (tower.ts routeAt, what its flags and clock read): x
+    // (12-04: on a stage laid as a TOWER both are measured ALONG THE WAY (tower.ts routeAt, what its flags and clock read): x
     // runs both ways there, so by x every hurt drop of a way down narrower than clearStart read "near the spawn" however many storeys down,
     // and one a storey past the showing piece at a smaller x read "before it". A drop starts at its end nearer along the way; the showing
     // piece ends at its end further along. A run's measure is x, exactly as it was)
