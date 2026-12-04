@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:13 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:19 PM ET.
 
 Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REPORTED = a helper said so.
 
@@ -14,6 +14,12 @@ Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REP
   child and expert 5-6 of 6) with many deaths (the expert drowns about 7 times a run on 3-2). They finish 0 of 6 on 3-3, 3-4, 3-6,
   3-7 and 3-9: the exit stays locked or he needs rescue. NOT traced: whether that is the level or a bot that was never taught
   that level's task. So the direct way was fast, and what it made is not proven fair. The trial has to count the polish too.
+- MATT 7:19 PM: "I have played the whole game and beat the whole game. So every level is beatable." So the 0-of-6 levels above
+  are the bots not knowing those levels' tasks, not broken levels.
+- THE LEAD'S CALL (told Matt 7:21 PM; his to overrule): 3-1 finishes on the engine. After 3-1 NO level is remade into the engine;
+  a level is improved directly. 3-2 is first, Friday, clock on, one builder, from the live hand-built 3-2.
+  ASKED MATT, not answered: how far the hand-built Worlds 3+ are from his bar (A close / B playable but rough / C rebuild).
+  The 3-2 brief waits for that answer. RULES.md's flow ("world ready" on the engine line) must be rewritten once he answers.
 - HELD until Matt decides: ENG-ROUTE-a (the pacing tool on down stages and root creeps). Brief not sent.
 
 ## Scoreboard
