@@ -1,6 +1,6 @@
 # REL-W3: one line = 3-1's release line + t-ready-31 + direct 3-2 + the stump fix (branch t-w3)
 
-## EXACT NEXT STEP (stamped Fri Dec  4 16:40 EST 2026 by `TZ=America/New_York date`)
+## EXACT NEXT STEP (stamped Fri Dec  4 16:39:53 EST 2026 by `TZ=America/New_York date`)
 LANDED by the lead's 4:24 PM GO: t-w3 code head **81463da0d** (merge t-eng-thorn e8e02d2c3 = 3cd147ebc, then the list 781f2dd8 + stand-in
 seed 7). The link is built from it (tools/testlink/dist; frozen copy /home/user/dist-81463da0d), NOT published (the lead publishes).
 **drawcheck FAILS 3-1-sky sideways** (7.74 > 7.5; 7.54 on the old list too): the fix is ENG-SKY31's (the lead, 4:37 PM); I touch no
