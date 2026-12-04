@@ -1,0 +1,42 @@
+2-1: 32 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+2-4: 32 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+  2-7 normal 1: wall bank x 15573..15633 y 751 h 493: art bottom y 1501 (257 px under its foot), soil hangs false
+  2-7 normal 2: wall bank x 15285..15345 y 730 h 514: art bottom y 1534 (290 px under its foot), soil hangs false
+  2-7 normal 3: wall bank x 15143..15203 y 730 h 524: art bottom y 1511 (257 px under its foot), soil hangs false
+  2-7 normal 5: wall bank x 15148..15208 y 730 h 506: art bottom y 1493 (257 px under its foot), soil hangs false
+  2-7 normal 6: wall bank x 15431..15491 y 739 h 495: art bottom y 1491 (257 px under its foot), soil hangs false
+  2-7 normal 7: wall bank x 15431..15491 y 732 h 538: art bottom y 1527 (257 px under its foot), soil hangs false
+  2-7 normal 8: wall bank x 15428..15488 y 730 h 507: art bottom y 1556 (319 px under its foot), soil hangs false
+  2-7 normal 10: wall bank x 15427..15487 y 730 h 508: art bottom y 1495 (257 px under its foot), soil hangs false
+  2-7 normal 12: wall bank x 15144..15204 y 749 h 522: art bottom y 1528 (257 px under its foot), soil hangs false
+  2-7 normal 15: wall bank x 15444..15504 y 769 h 520: art bottom y 1575 (286 px under its foot), soil hangs false
+  2-7 normal 16: wall bank x 15723..15783 y 730 h 504: art bottom y 1542 (308 px under its foot), soil hangs false
+  2-7 easy 1: wall bank x 16302..16362 y 751 h 493: art bottom y 1501 (257 px under its foot), soil hangs false
+  2-7 easy 2: wall bank x 16072..16132 y 730 h 514: art bottom y 1530 (286 px under its foot), soil hangs false
+  2-7 easy 3: wall bank x 15959..16019 y 730 h 524: art bottom y 1511 (257 px under its foot), soil hangs false
+  2-7 easy 5: wall bank x 15964..16024 y 730 h 506: art bottom y 1493 (257 px under its foot), soil hangs false
+  2-7 easy 6: wall bank x 16191..16251 y 733 h 495: art bottom y 1485 (257 px under its foot), soil hangs false
+  2-7 easy 7: wall bank x 16189..16249 y 732 h 538: art bottom y 1527 (257 px under its foot), soil hangs false
+  2-7 easy 8: wall bank x 16188..16248 y 730 h 507: art bottom y 1543 (306 px under its foot), soil hangs false
+  2-7 easy 10: wall bank x 16185..16245 y 730 h 508: art bottom y 1495 (257 px under its foot), soil hangs false
+  2-7 easy 12: wall bank x 15960..16020 y 743 h 522: art bottom y 1522 (257 px under its foot), soil hangs false
+  2-7 easy 15: wall bank x 16202..16262 y 759 h 520: art bottom y 1562 (283 px under its foot), soil hangs false
+  2-7 easy 16: wall bank x 16424..16484 y 730 h 504: art bottom y 1532 (298 px under its foot), soil hangs false
+2-7: 58 walls, 0 hung, 22 bottom under the foot (worst 319 px)
+3-7: 346 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+4-3: 178 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+4-9: 938 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+6-1: 200 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+6-7: 128 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+7-3: 46 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+7-9: 195 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+8-2: 161 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+8-5: 841 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+8-8: 112 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+9-1: 40 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+9-4: 57 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+10-3: 54 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+10-6: 20 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+10-9: 8 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+wallscan: 1056 builds of 33 stages: 3446 wall banks, 0 with hanging soil, 22 whose art bottom is under the bank's own foot
+EXIT 0
