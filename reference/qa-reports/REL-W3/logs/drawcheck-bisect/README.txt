@@ -1,2 +1,6 @@
 3-1-sky drawcheck bisect on t-w3's code steps (list 91128d24 on all); started Fri Dec  4 16:39:10 EST 2026
 Fri Dec  4 16:49:05 EST 2026: restarted. For 36c138bd9 only, tools/perf/drawcheck.mjs is 37ec4d761's (uncommitted in the scratch tree): CHECKED git diff 36c138bd9 3cd147ebc -- tools/perf/ = drawcheck.mjs's DRAWCHECK_SCENARIOS filter only (3+, 1-); run.mjs, instrument.js and limits.json identical.
+Fri Dec  4 16:59:24 EST 2026: STOPPED. 36c138bd9, 37ec4d761 and 49e81fbf2 come before ENG-THORN's fix: 3-1 Normal has no clean seed there (step 4), so drawcheck cannot reach the sky. Moving to: 3cd147ebc with ONE piece taken out at a time (thorn's fix kept, the stage builds).
+Fri Dec  4 17:00:20 EST 2026: out-one runs on 3cd147ebc (list 91128d24, seed 7): wt-bis = -stump fix (git revert 49e81fbf2), wt-bis2 = -direct-32 (revert -m 1 37ec4d761), wt-bis3 = -t-ready-31 (revert -m 1 36c138bd9); each revert 0 conflicts, none touches the list
+/tmp/drawcheck-OYaQYt exit None nPlatforms 204
+/tmp/drawcheck-C1heAt exit None nPlatforms 196

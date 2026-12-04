@@ -1,1 +1,9 @@
 TAP version 13
+# BUILT normal 1 w3-31-sig-puff-drop: 392-598 y3907 | 609-881 y4159 | 890-1101 y4260; drops 252, 101
+# BUILT normal 1 w3-31-sig-thorn-drop: 24-244 y5239 | 338-573 y5427 | 584-784 y5594; drops 188, 167
+# BUILT easy 1 w3-31-sig-puff-drop: 708-914 y4188 | 377-697 y4440 | 109-368 y4541; drops 252, 101
+# BUILT easy 1 w3-31-sig-thorn-drop: 1036-1256 y5520 | 659-942 y5708 | 400-648 y5875; drops 188, 167
+# BUILT normal 2 w3-31-sig-puff-drop: 24-243 y7908 | 251-514 y8167 | 524-733 y8277; drops 259, 110
+# BUILT normal 2 w3-31-sig-thorn-drop: 1039-1256 y8624 | 729-951 y8821 | 501-719 y8999; drops 197, 178
+# BUILT easy 2 w3-31-sig-puff-drop: 1037-1256 y8189 | 718-1029 y8448 | 451-708 y8558; drops 259, 110
+# BUILT easy 2 w3-31-sig-thorn-drop: 24-241 y8905 | 329-599 y9102 | 609-875 y9280; drops 197, 178

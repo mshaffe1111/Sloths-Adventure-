@@ -1,0 +1,2 @@
+draw check: 3-1-sky at q0, upright and sideways, 4 spots each
+CUT Fri Dec  4 16:59:24 EST 2026: no 3-1-sky result in 10 min; both pages' renderers at 100% CPU the whole time. drawcheck plays Normal (run.mjs sets no setting), and before ENG-THORN's fix no 3-1 Normal seed builds cleanly on this line, so the page runs the 24-seed walk (step 4's hang). NOT a result.

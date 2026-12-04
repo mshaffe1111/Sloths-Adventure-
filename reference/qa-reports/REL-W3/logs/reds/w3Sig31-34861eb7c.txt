@@ -1,1 +1,9 @@
 TAP version 13
+# BUILT normal 1 w3-31-sig-pool-drop: 986-1186 y3098 | 774-976 y3313 | 438-761 y3560; drops 215, 247
+# BUILT normal 1 w3-31-sig-curtain-drop: 941-1147 y4607 | 688-930 y4892; drops 285
+# BUILT easy 1 w3-31-sig-pool-drop: 24-224 y3379 | 234-484 y3594 | 497-868 y3841; drops 215, 247
+# BUILT easy 1 w3-31-sig-curtain-drop: 63-269 y4888 | 280-570 y5173; drops 285
+# BUILT normal 2 w3-31-sig-pool-drop: 737-947 y5813 | 513-725 y6032 | 174-500 y6274; drops 219, 242
+# BUILT normal 2 w3-31-sig-curtain-drop: 848-1050 y7274 | 583-840 y7561; drops 287
+# BUILT easy 2 w3-31-sig-pool-drop: 141-351 y6094 | 363-623 y6313 | 636-1010 y6555; drops 219, 242
+# BUILT easy 2 w3-31-sig-curtain-drop: 86-288 y7555 | 296-601 y7842; drops 287

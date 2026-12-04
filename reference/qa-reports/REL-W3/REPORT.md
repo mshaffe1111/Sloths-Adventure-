@@ -117,6 +117,9 @@ thrown away when ENG-THORN lands. It runs once, after t-eng-thorn and t-eng-rout
   the runs that logged reasons (b14816cd2, bc43db166) used a scratch copy of seedlist.ts that prints each refusal.
 - Started step 3's edits in the tree while step 2's tests ran on it: that run was CUT (logs/*-CUT-mixed-tree.txt) and re-run in a clean
   worktree. Every run since is in a worktree or on a tree nothing edits.
+- 4:39 PM: listed a drawcheck bisect along t-w3's line (36c138bd9, 37ec4d761, 49e81fbf2) without checking that 3-1 Normal builds
+  there; step 4 had shown it does not before ENG-THORN's fix, so the page ran the 24-seed walk and the first step hung 10 min (CUT,
+  logs/drawcheck-bisect/). Replaced at 5:02 PM by one-piece-out runs on 3cd147ebc, where the stage builds.
 - 4:33 PM: told the lead drawcheck's layout=1 is 'the list's first seed' (seeds 1 vs 4) from a header comment, without reading the
   +1 in rollLayoutVariant; corrected at about 4:35 PM (index 2: seeds 7 vs 9), CHECKED by reading the code and printing both lists.
 - My 12:38 PM message to the lead was stamped "12:50 PM": a typed time, not `date`'s. Again at 4:21 PM: a message stamped "4:22 PM"
