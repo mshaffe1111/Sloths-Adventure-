@@ -1,0 +1,5 @@
+seed 1 roots 14463..16063 g0 567 exit 32485 640
+run end time time 120 harms 0
+on root frames 605 first {"t":99.8999999999969,"x":14502,"y":464,"on":true,"hang":true,"g":false} last {"t":120.03333333332908,"x":15581,"y":473,"on":true,"hang":true,"g":false} root.x1 - last x 482
+after leaving: 
+end frame {"t":120.03333333332908,"x":15581,"y":473,"on":true,"hang":true,"g":false}

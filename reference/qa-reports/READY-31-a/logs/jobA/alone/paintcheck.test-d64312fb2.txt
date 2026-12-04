@@ -1,0 +1,29 @@
+TAP version 13
+# Subtest: a part out of range fails (parts are 0-based: 3/3 is no part)
+ok 1 - a part out of range fails (parts are 0-based: 3/3 is no part)
+  ---
+  duration_ms: 1140.89167
+  type: 'test'
+  ...
+# Subtest: a --stages id that is no stage fails: checked nothing
+ok 2 - a --stages id that is no stage fails: checked nothing
+  ---
+  duration_ms: 851.980255
+  type: 'test'
+  ...
+# Subtest: a stage with 0 builds fails (an unlisted stage on 0 layouts)
+ok 3 - a stage with 0 builds fails (an unlisted stage on 0 layouts)
+  ---
+  duration_ms: 817.791914
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3752.270964
+EXIT 0

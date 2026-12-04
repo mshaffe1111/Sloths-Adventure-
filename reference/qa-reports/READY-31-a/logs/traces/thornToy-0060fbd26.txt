@@ -1,0 +1,3 @@
+HURT_BASE_LIP 40 kit undefined
+normal 1: w3-thorn bed 760..846 y1275 | at its height: 720..760 PAINTED, 846..886 PAINTED
+normal 2: w3-thorn bed 785..867 y1199 | at its height: 745..785 PAINTED, 867..1220 PAINTED

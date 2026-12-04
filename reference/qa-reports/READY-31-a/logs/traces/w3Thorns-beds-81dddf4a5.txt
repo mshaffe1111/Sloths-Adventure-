@@ -1,0 +1,18 @@
+normal 1: bed 581..677 y2832 h90 look  | at its top/bottom: [245..581 y2832 h24  painted false]
+normal 1: bed 881..978 y2838 h90 look  | at its top/bottom: 
+normal 1: bed 404..496 y6466 h90 look  | at its top/bottom: [107..404 y6466 h24  painted false]
+normal 2: bed 589..677 y2812 h90 look  | at its top/bottom: [235..589 y2812 h24  painted false]
+normal 2: bed 887..987 y2816 h90 look  | at its top/bottom: 
+normal 2: bed 410..505 y6485 h90 look  | at its top/bottom: [112..410 y6485 h24  painted false]
+normal 3: bed 577..670 y2855 h90 look  | at its top/bottom: [230..577 y2855 h24  painted false]
+normal 3: bed 872..969 y2856 h90 look  | at its top/bottom: 
+normal 3: bed 410..500 y6493 h90 look  | at its top/bottom: [111..410 y6493 h24  painted false]
+easy 1: bed 437..533 y2835 h90 look  | at its top/bottom: [101..437 y2835 h24  painted false]
+easy 1: bed 785..882 y2826 h90 look  | at its top/bottom: 
+easy 1: bed 452..544 y6460 h90 look  | at its top/bottom: [107..452 y6460 h24  painted false]
+easy 2: bed 445..533 y2815 h90 look  | at its top/bottom: [91..445 y2815 h24  painted false]
+easy 2: bed 791..891 y2825 h90 look  | at its top/bottom: 
+easy 2: bed 645..740 y6498 h90 look  | at its top/bottom: [299..645 y6498 h24  painted false]
+easy 3: bed 433..526 y2858 h90 look  | at its top/bottom: [86..433 y2858 h24  painted false]
+easy 3: bed 776..873 y2865 h90 look  | at its top/bottom: 
+easy 3: bed 458..548 y6508 h90 look  | at its top/bottom: [111..458 y6508 h24  painted false]

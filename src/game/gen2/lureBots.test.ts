@@ -7,14 +7,15 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readyDraft } from '../../../tools/engine/draft.ts';
+// (3-1 is LISTED: built roll by number, the one helper every listed-3-1 test uses (tools/engine/byNumber.ts); its draft row is gone)
+import { rollByNumber } from '../../../tools/engine/byNumber.ts';
 import { generateAllLevels } from '../worldsData.ts';
 import { buildGen2Stage } from './pipeline.ts';
 import { kitOf } from './lureHarness.ts';
 
-/** 3-1's draft: World 3's way down, a tower whose storeys alternate their way (the toy is laid leftward on some) */
+/** 3-1 (listed): World 3's way down, a tower whose storeys alternate their way (the toy is laid leftward on some) */
 const TOWER = '3-1';
-readyDraft(TOWER);
+rollByNumber(TOWER);
 
 test('the spore span flips with its section: on a leftward storey the cloud still covers its patch (planted RED: patch 956, cloud 356-656)', () => {
   const config = { ...generateAllLevels().find((c) => c.id === TOWER && !c.secret)!, unlocked: true };

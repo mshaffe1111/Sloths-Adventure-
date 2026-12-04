@@ -28,7 +28,12 @@ function play(who: FirstTimer, o: Opts = {}, from = 1) {
       return withFixtureConfig(rootCfg, () => {
         const frames: Frame[] = [];
         let planted = false;
-        const r = firstTimer(ROOT_TOY, seed, who, { cap: o.cap ?? 120, onFrame(sim: RealPlay) {
+        // (the run is read until he has LEFT the root's far end, or 240 s, whichever comes first: the lead's ruling 12-03 (READY-31-a), OLD-FACT:
+        //  the 120 s cap predates the dark ends on World 3's walk/ledge bricks, where the first-timer stands for the glowworms' light (19 stands,
+        //  43.1 s before the root on n1). firstTimer has no stop hook, so the bot plays on to the cap and nothing after he left is read)
+        let left: number | undefined;
+        const r = firstTimer(ROOT_TOY, seed, who, { cap: o.cap ?? 240, onFrame(sim: RealPlay) {
+          if (left !== undefined) return;
           const e = sim.e as unknown as { ropes: Rope[]; ropeId: number; castHero: { lit?: boolean }; cast: CastPlay | null };
           if (o.noLit && !planted && e.cast) {
             planted = true;
@@ -40,8 +45,10 @@ function play(who: FirstTimer, o: Opts = {}, from = 1) {
           const members = ((e.cast as unknown as { members: Array<{ def: { kind: string }; s: { phase: string; x: number; y: number; minX: number; maxX: number; facing: number } }> } | null)?.members ?? [])
             .filter((m) => Math.abs(m.s.y - root.g0) < 40 && m.s.minX < root.x1 && m.s.maxX > root.x0);
           frames.push({ t: sim.t, x: sim.p.x, onRoot: rope?.look === 'root', phases: members.map((m) => m.s.phase), lit: !!e.castHero.lit, ms: members.map((m) => `${m.def.kind}@${Math.round(m.s.x)},${Math.round(m.s.y)}f${m.s.facing}`).join(' ') });
+          // (left: off the root, having been on it, and past the far end of every window the verdicts read (x1 + 60, crossing()'s `under`))
+          if (!frames[frames.length - 1].onRoot && sim.p.x > root.x1 + 60 && frames.some((f) => f.onRoot)) left = sim.t;
         } });
-        return { r, frames, root };
+        return { r: left === undefined ? r : { ...r, harms: r.harms.filter((h) => h.t <= left!) }, frames, root };
       });
     } finally {
       undo();

@@ -253,7 +253,15 @@ test("every piece of the draft is drawn by World 3's painted kit (terrain.ts foo
     const feet = footingsFor(st as never, 3);
     // (World 3's finish is its own and lays nothing yet: never World 1's cut art, squirrels or marks; read on the list's first entry)
     const r = listedRaw(0, d);
-    assert.deepEqual(playFinish(LISTED[DRAFT], structuredClone(r), d), structuredClone(r), `${d}: World 3's finish changed the roll (World 1's?)`);
+    // (the ONE piece World 3's finish adds, by name: 3-1's grotto mouth, data on its row filled into proto.w3decor after the finish
+    //  (bea1966b, listed.ts withStartDecor; the lead's ruling 12-03, READY-31-a): taken off before the comparison, nothing else is)
+    const fin = playFinish(LISTED[DRAFT], structuredClone(r), d) as typeof r & { proto?: Record<string, unknown> };
+    const raw = r as typeof r & { proto?: Record<string, unknown> };
+    if (fin.proto && 'w3decor' in fin.proto && !(raw.proto && 'w3decor' in raw.proto)) {
+      delete fin.proto.w3decor;
+      if (!raw.proto && !Object.keys(fin.proto).length) delete fin.proto;
+    }
+    assert.deepEqual(fin, structuredClone(r), `${d}: World 3's finish changed the roll (World 1's?)`);
     for (const p of st.platforms) {
       const f = feet.get(p.id);
       assert.ok(f, `${d}: piece ${p.id} at x ${Math.round(p.x)} y ${p.y} has a footing`);

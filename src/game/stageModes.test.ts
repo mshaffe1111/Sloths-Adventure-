@@ -7,6 +7,8 @@ import { MODES, travelSpan } from './stageModes.ts';
 import { HelpLadder } from './helpLadder.ts';
 import { RealPlay } from './realPlay.ts';
 import { generateAllLevels } from './worldsData.ts';
+import { stageSpec } from './stagePlan.ts';
+import { STAGE_TABLE } from './gen2/worlds/stageTable.ts';
 import { SHRINE_STOP, ascentProgress } from './rules.ts';
 import type { Travel } from './stageKit.types.ts';
 import type { LevelConfig } from './types.ts';
@@ -71,13 +73,17 @@ test('up and down: height decides, the walls are the level (down keeps the shrin
 });
 
 test('the data: 4-7 reads down, every climb reads up, the rest name nothing (right); and the data agrees with what the builders lay', () => {
+  // (and a LISTED stage-table stage whose plan lays it DOWN reads down: read from the table and the plan, never an id (the lead's ruling
+  //  12-03, READY-31-a: 3-1 is laid down on purpose, stageTable.ts '3-1', stagePlan.ts travel 'down'))
+  const downRows = Object.keys(STAGE_TABLE).filter((id) => { const [w, m] = id.split('-').map(Number); return stageSpec(w, m)?.travel === 'down'; });
   for (const c of generateAllLevels()) {
-    const want = c.id === '4-7' ? 'down' : c.objectiveType === 'ascent' ? 'up' : undefined;
+    const want = c.id === '4-7' || downRows.includes(c.id) ? 'down' : c.objectiveType === 'ascent' ? 'up' : undefined;
     assert.equal(c.travel, want, c.id);
   }
   const drop = new RealPlay('4-7', 1);
   assert.equal(drop.e.mode, MODES.down);
   assert.equal(!!drop.e.proto?.w4?.descent, true, "4-7's builder still lays a way down");
+  for (const id of downRows) assert.equal(new RealPlay(id, 1).e.mode, MODES.down, `${id}: its builder lays it in the down mode`);
   assert.equal(new RealPlay('1-1', 1).e.mode, MODES.right);
 });
 

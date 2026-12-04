@@ -1,0 +1,93 @@
+be70f523e exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+358787809 exit 125 
+41cb842a1 exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+29e074252 exit 125 
+09e29447f exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+60234ead0 exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+4b605cdf4 exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+de009b9f5 exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+27196d517 exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+ecb86074e exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+de3b6814c exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+5981c26c0 exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+011c0886d exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+d794dcda1 exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+bfb7d782b exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+5e1cd1003 exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+c42447a23 exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+e3dadc794 exit 125 
+232f2bcbe exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+df0d3d76f exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+553de213f exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+d7546ce89 exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+16825e931 exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+e4c4d3de8 exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+71b1ea8d4 exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+659de76f8 exit 125 
+28c848dbd exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+ed23d3087 exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+f589b979a exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+8cd71852d exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+ac4ac6882 exit 0 LIPCHECK beds 1 floats 0
+f21c8240c exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+458315ba3 exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+42a5e6ef9 exit 125 LIPCHECK cannot run: Cannot find module '/tmp/claude-0/s/184617589275/scratchpad/wtBis/tools/engine/draft.ts' imported from /tmp/claude-0/s/1
+88b0a0304 exit 125 
+c339b1912 exit 1 LIPCHECK beds 3 floats 3
+fddadc288 exit 125 
+2eba7e6cc exit 125 
+c21d2c287 exit 125 
+7d1288892 exit 125 
+b85cd8165 exit 125 
+250225909 exit 125 
+a7ffef6bf exit 125 
+9fdbc5653 exit 125 
+0d5478dfe exit 125 
+eff8ae70f exit 125 
+e463c8a36 exit 125 
+ff839793e exit 125 
+7a0f30345 exit 125 
+87158b5eb exit 125 
+0288a6496 exit 125 
+4db97ab4b exit 125 
+1677d9b6c exit 125 
+7f6bde26a exit 125 
+0e75a22df exit 125 
+d78497ef3 exit 125 
+05533834a exit 125 
+0e16218b6 exit 125 
+bbd924e81 exit 125 
+99b67ee11 exit 125 
+797fbc25e exit 125 
+3af4c9866 exit 125 
+782df622e exit 125 
+e80ca0aaa exit 125 
+7d1810f34 exit 125 
+0073d13c3 exit 125 
+aa1f05b2d exit 125 
+4654ad5ea exit 125 
+a3521c9a2 exit 1 LIPCHECK beds 3 floats 3
+0785b486e exit 125 
+0f8fd82c4 exit 125 
+015982f24 exit 125 
+b4476d144 exit 125 
+5e4fdf7b6 exit 125 
+842bfa2f7 exit 125 
+de6feebff exit 125 
+b136926d7 exit 125 
+d6ae2cca2 exit 125 
+2ddefae5a exit 125 
+37a0d67b4 exit 125 
+c9df31ba7 exit 125 
+1a14f49ac exit 125 
+331ecdabf exit 125 
+2759b9839 exit 125 
+9b2c9f0e7 exit 125 
+f7baaa2c1 exit 125 
+a6b939a78 exit 125 
+4bd21a48a exit 1 LIPCHECK beds 2 floats 2
+9b22e03ec exit 125 
+8a106fd83 exit 125 
+b66d78cf5 exit 125 LIPCHECK beds 0 floats 0
+
+[exited with code 0]

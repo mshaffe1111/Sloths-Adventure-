@@ -33,12 +33,13 @@ test('(1) no catch roofs a hurt bed: its column, from the gap\'s higher lip down
 });
 
 test('(2) a down tower lays its thorn bed within TOWER.see of its HIGHER lip, under its lower lip (the fall into it is in view)', async () => {
-  const { readyDraft } = await import('../../../tools/engine/draft.ts');
+  // (3-1 is LISTED: built roll by number, the one helper every listed-3-1 test uses (tools/engine/byNumber.ts); its draft row is gone)
+  const { rollByNumber } = await import('../../../tools/engine/byNumber.ts');
   const { generateAllLevels } = await import('../worldsData.ts');
   const { buildGen2Stage } = await import('./pipeline.ts');
   const { LISTED } = await import('./listed.ts');
   const { W3_DOWN } = await import('./worlds/w3.ts');
-  readyDraft('3-1');
+  rollByNumber('3-1');
   const cfg = { ...generateAllLevels().find((c) => c.id === '3-1' && !c.secret)!, unlocked: true };
   const base = LISTED['3-1'].kit();
   const drops = W3_DOWN.find((s) => s.pieces.some((p) => p.key === 'b' && p.place.kind === 'jump'))!;
@@ -50,7 +51,9 @@ test('(2) a down tower lays its thorn bed within TOWER.see of its HIGHER lip, un
   for (const d of ['normal', 'easy'] as const) for (const seed of [1, 2, 3]) {
     const st = buildGen2Stage({ config: cfg, kit, seed, difficulty: d });
     for (const h of st.platforms.filter((p) => p.pit === 'hurt')) {
-      const lips = st.platforms.filter((q) => q !== h && q.type === 'solid' && q.y < h.y - 30 && (Math.abs(q.x + q.width - h.x) < 3 || Math.abs(q.x - (h.x + h.width)) < 3));
+      // (a LIP of the bed: a solid whose edge meets the bed's edge, ABOVE it and within TOWER.see (the rule this test names); the lead's ruling
+      //  12-03 (READY-31-a): with no height bound the finder counted ledges 1,553 / 5,443 px up the listed tower whose edges happen to line up)
+      const lips = st.platforms.filter((q) => q !== h && q.type === 'solid' && q.y < h.y - 30 && h.y - q.y <= TOWER.see && (Math.abs(q.x + q.width - h.x) < 3 || Math.abs(q.x - (h.x + h.width)) < 3));
       assert.equal(lips.length, 2, `${d} ${seed}: the bed at x ${h.x} has lips ${JSON.stringify(lips.map((q) => [q.x, q.width, q.y]))}`);
       const hi = Math.min(...lips.map((q) => q.y)), lo = Math.max(...lips.map((q) => q.y));
       beds++;
