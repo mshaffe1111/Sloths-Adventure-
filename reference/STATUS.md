@@ -68,6 +68,14 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
 - 4:33 PM REL-W3 LINK STEP STOPPED: build/chunkcheck/build.py 417/smoke OK, 4 visits start (stills opened by REL-W3), BUT early
   drawcheck 3-1-sky SIDEWAYS FAILS: drawImageScreens 7.74 at spot 3 vs limit 7.5 (old list 7.47). The harness draws ?layout=1, the
   list's first seed, which the new list changed; a listed seed's breach is real. Nothing loosened.
+- 4:38 PM REL-W3 A/B: the sky breach is NOT the list: same code + OLD list (seed 7) 7.54 (fail); new list (seed 9, layout=1 is
+  variant 2, REL-W3's correction) 7.74. ENG-THORN's 7.47 PASS was its own head without t-w3's other code. REL-W3 bisecting t-w3's
+  merges on 3-1-sky (to the lead and ENG-SKY31). 4:39 PM REL-W3 step 3 (no drawcheck): dist built in ITS container, 417 files.
+- TAPE-31 session_01FhBbYNqpBoMYgVXKCErKbc (Opus high, integration), started 4:42 PM from t-w3 81463da0d, branch t-tape31, brief
+  `briefs-1204/tape31.txt`: tools/testlink/tapeplay.mjs plays the finish probe's tape on the built page; 3-1 N/E x up/side x 3
+  layouts. Checkpoint 5:22 PM, budget 5:57 PM, stop 6:27 PM. (No tool today shows 3-1 played to the exit on the built page.)
+- 4:45 PM the lead plays 3-2 on t-w3 81463da0d himself (scratchpad play.mjs, dev server, Normal upright + Easy sideways first).
+  PLAN: ONE link round ~6:15 PM: t-w3 + the sky fix, 3-1 taped to the exit, 3-2 played, then publish and tell Matt.
 - ENG-SKY31 session_01FhBbYK2gg5aEwEuz8N65h8 (Fable high), started 4:35 PM from t-w3 81463da0d, branch t-eng-sky, brief
   `briefs-1204/eng-sky31.txt`: cut the sky's draw cost (no limit, list or spot change), <= 7.2 sideways, 10+ other layouts measured,
   full drawcheck no worse, stills before/after, lock CHANGED 0. Checkpoint 5:20 PM, budget 6:05 PM, stop 6:35 PM.
