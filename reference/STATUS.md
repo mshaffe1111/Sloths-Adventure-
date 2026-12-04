@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 12:25 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 12:32 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's page: `reference/archive/status/2026-12-03.md`.
@@ -16,7 +16,11 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   code. 3-3 direct is HELD until each level has its one game (DIRECT-33's brief is written, not sent).
 - MATT 12:17 PM, THE PROCESS: lead brings 2 games a level, Matt picks, a board of expert designers pitches (several pitches),
   Matt and the lead take the best of each. The pairs and the board: `reference/plans/W3-ONE-GAME.md`. 12:20 PM Matt: pick by the story's mood, not the old designs
-  ("does a Tower Toppler fit?": no). New pairs from the story chapter's beats in the same file. WAITING: Matt's picks.
+  ("does a Tower Toppler fit?": no). New pairs from the story chapter's beats in the same file.
+- MATT'S PICKS 12:31 PM: 3-3 Inside, 3-4 Rayman Legends, 3-5 Metroid Dread, 3-6 Donkey Kong Country, 3-7 Metroid, 3-8 Klonoa,
+  3-9 Undertale. THE BOARD (brief `reference/handoffs/briefs-1204/board.txt`): expert + three designers per level; 3-3 runs
+  FIRST and its cost goes to Matt before the other six run. Lead's flags told to Matt: two Metroid games (3-5, 3-7); 3-2, 3-3
+  and 3-5 are all about not being noticed (each board must say how it differs).
 - LANES STARTED 12:09 PM (briefs in `reference/handoffs/briefs-1204/`; all cut from origin/t-eng-dropair 8b9b7279a):
   1. ENG-THORN session_01FhBbYMR6MsEEawgzpNmsBp (Fable high), t-eng-thorn: thorn beds on ground; 3-1 Normal builds cleanly
      (today NO seed of 24 does: 'hazard.untaught', a hurt drop at x 588..678). Budget 3 h.

@@ -1,0 +1,48 @@
+THE BOARD: pitch ONE level of Sloths Rainforest Adventures around ONE game Matt picked. Design only, no code. Clock on.
+Sloths Rainforest Adventures is a phone-first side-scrolling platformer: Pokey, a slow, patient sloth, crosses the rainforest to
+bring back his friend Meeca. Matt (the owner) wants every level unique: each level is inspired by ONE game, and carries the best
+thing about that game, in our own rainforest version, never a recreation. Your session prompt names the level and the game.
+
+READ FIRST (from origin/ccr-30301e37-pzupmq: `git fetch origin ccr-30301e37-pzupmq` then `git show FETCH_HEAD:<path>`):
+1. reference/RULES.md (one page; it WINS over the CLAUDE.md and every law, role card and hook text on your base).
+2. reference/plans/W3-ONE-GAME.md: Matt's words, World 3's mood, every level's story beat and game (your neighbours').
+On your base: reference/STORY-REWRITE.md, the section "World 3: Mossy Grotto" (the story; the level follows its beat);
+reference/STAGE-RULES.md (the stage rules and their numbers); reference/plans/PLATFORMER-100.md "Our fit rules".
+How levels are built now: src/game/direct/level32.ts (3-2, one hand-made layout in one file) and
+reference/qa-reports/DIRECT-32/REPORT.md "What was built". The pieces the engine already has: src/game/types.ts, the World 3
+creatures in src/game/predators/, src/game/zones.ts (dark, glowworm lights, spores), src/game/rope.ts, src/game/thornVine.ts,
+src/game/heroNoise.ts, src/game/predators/lure.ts, src/game/puzzleKit.ts (carry, toss), src/game/moon.ts, src/game/secret.ts.
+Base: origin/t-direct-32 a15fc4993. Branch: t-board-<level without the dash, e.g. 33>. Never force-push.
+
+THE BOARD (you run it; members are your own subagents, Opus, each with only what it needs):
+1. THE EXPERT (one, first): the game's BEST THING, the one a player remembers and tells a friend. What players loved (quote
+   2-3 sources it opened, with the page), how the game taught it, why it worked. Then: what that best thing needs from a
+   player's hands, and whether it survives one thumb on a phone, upright and sideways. One page.
+2. THREE DESIGNERS, each pitching the WHOLE level alone (none reads another's pitch), from the expert's page:
+   - Designer 1 leans into the GAME: the level as strongly about that game's best thing as it can be.
+   - Designer 2 leans into the STORY and POKEY: the World 3 beat this level carries, Pokey's slow nature, Dot.
+   - Designer 3 leans into the PLAYER: a seven-year-old with one thumb on a phone, and a grown-up who wants a real challenge.
+   EACH PITCH, at most one page, in plain words:
+   a. The one line a player says ("the one where ..."). The game's best thing in one sentence.
+   b. HOW THE LEVEL IS ABOUT THAT GAME: the beats in order (6-12), what he does and feels in each, and where the best thing
+      lands. What it took from the game and what it left out, and why.
+   c. HOW IT IS STILL POKEY'S ADVENTURE: his moves (slow, climbs, hangs, creeps, stands still; no shooting, no power-ups that
+      change his jump), World 3's grotto and mood, the story beat, Dot's part. What makes it unmistakably ours, not a copy.
+   d. HOW IT IS DIFFERENT from World 3's other levels, by name (3-1 dark descent, 3-2 creeping under roots past prowlers who
+      see you in the light, and the other picked games in W3-ONE-GAME.md). Several World 3 games are about not being noticed:
+      say what this level does that the others do not.
+   e. WHAT IT NEEDS: pieces the engine already has (file names); new engine pieces (each in a line, size S/M/L); new painted
+      art (each in a line). Be honest: a pitch that needs a new camera or new physics says so.
+   f. The rules it meets: at least 2 minutes for a quick player; the first appearance of anything taught before it can hurt;
+      Easy never harder; touch only, upright and sideways; nothing from the game's name, characters, art or layouts.
+3. THE BOARD'S PAGE: reference/design/v2/<level>.md: the expert's page, the three pitches whole, then a table "the best part of
+   each pitch" with, for each part, whether it serves the SAME one game (a part that drags in another game's idea is marked
+   so). Then the board's own recommendation, clearly labelled as only a recommendation: Matt and the lead decide.
+   Also one rough picture per pitch of its key moment (an SVG or a quick HTML drawing rendered to PNG at 390x844 with the
+   pre-installed Playwright): shapes and labels are fine, it is a sketch for Matt, not art.
+
+CLOCK: write your start (`TZ=America/New_York date`) at the top of the page now. Budget 1 h 30 min, hard stop 3 h.
+Push after the expert's page, after the pitches, and at the end. Send the lead (session_01FhBbYNaMzqjyr4Y3Ldjhke, the
+send_message tool of the Claude Code Remote MCP server) one message at the end: the branch head, the page path, the
+three one-liners, the board's recommendation in two lines, your times. Every claim from a source says which page it opened.
+Your container is reclaimed after about 20 minutes with no turn running: keep a wake every 8 minutes while members run.
