@@ -1,7 +1,7 @@
 # ENG-SKY31: the 3-1 sky's draw cost under the phone limit (engine line)
 
 Base origin/t-w3 ec50ae374. Branch t-eng-sky, code head 1f4ad055 (every number below is from that head unless it says base).
-Clock: on 4:36 PM ET, budget 1 h 30, FULLRUN_END_PLACEHOLDER. Every line is CHECKED by ENG-SKY31 (run or opened by me) unless marked REPORTED.
+Clock: on 4:36 PM ET, budget 1 h 30, all runs done 6:21 PM (1 h 45), report pushed before the 2 h hard stop. Every line is CHECKED by ENG-SKY31 (run or opened by me) unless marked REPORTED.
 
 ## EXACT NEXT STEP (lead)
 1. **Rule on the look, sideways** (pictures: `stills/compare-3-1-sky-844x390-spot3.png`, `...-spot0.png`): the change is NOT pixel-identical
@@ -27,9 +27,9 @@ Clock: on 4:36 PM ET, budget 1 h 30, FULLRUN_END_PLACEHOLDER. Every line is CHEC
 ## Proof (the brief's bar)
 | # | Bar | Result | Log |
 |---|-----|--------|-----|
-| 1 | drawcheck 3-1 + 3-1-sky, both ways | BAR1_PLACEHOLDER | `logs/drawcheck-full-1f4ad055.txt` |
+| 1 | drawcheck 3-1 + 3-1-sky, both ways | PASS, from the full run (`PASS (1118 s)`, EXIT 0). drawImage screens base -> now: **3-1-sky sideways 7.74 -> 6.74** (bar: at most 7.2), 3-1 sideways 6.68 -> 5.67, 3-1-sky upright 7.09 -> 7.09, 3-1 upright 6.17 -> 6.19 (upright is the same code path as base: noise). 3-1-sky sideways gradients 2.00 of 2 (unchanged, at the limit) | `logs/drawcheck-full-1f4ad055.txt` |
 | 2 | 3-1-sky on 10 other listed layouts | 11 layouts (list index 0-10; 1 is the gate's). drawImage screens upright / sideways: 0: 7.04/6.57, 1: 7.09/6.75, 2: 6.96/6.59, 3: 6.92/6.55, 4: **7.30/6.78 (worst)**, 5: 6.85/6.64, 6: 6.92/6.57, 7: 6.97/6.58, 8: 7.07/6.57, 9: 7.23/6.68, 10: 7.20/6.58. All under 7.5. Ten PASS; index 9 FAILS on gradients 3.00 upright (inherited: base at the same layout: gradients 3.00 upright AND drawImage 7.69 sideways, 2 breaches) | `logs/layouts-1f4ad055/`, `logs/base-ec50ae374-3-1-sky-layout9.txt` |
-| 3 | full drawcheck vs base | BAR3_PLACEHOLDER | `logs/drawcheck-full-1f4ad055.txt`, `logs/drawcheck-full-base-ec50ae374.txt` (base: FAIL 1 breach, 1323 s) |
+| 3 | full drawcheck vs base | 48 scenarios, `PASS (1118 s)`, EXIT 0 (base: FAIL, 1 breach). Better: 3-3 sideways 6.61 -> 5.74, 8-4 sideways 6.59 -> 5.59, 3-1 and 3-1-sky sideways -1.00. drawImage screens worse anywhere: +0.02 at most (2-7 upright, 3-1 upright, 2-4 sideways +0.01), all on frames my path cannot run on (Worlds 1-2 have no veil; upright never takes it). Largest unrelated movement, the run-to-run noise: 1-4 sideways drawImageCalls 290.00 -> 308.38 (World 1), 2-9 sideways shrunk 11.00 -> 13.50. Every moved cell listed in `logs/drawcheck-full-base-vs-1f4ad055.txt`. Worst after: 7.09 (3-1-sky upright) | `logs/drawcheck-full-1f4ad055.txt`, `logs/drawcheck-full-base-ec50ae374.txt` (base: FAIL 1 breach, 1323 s) |
 | 4 | the look, 390x844 and 844x390, before/after | UPRIGHT identical (spot 2: 100.00% same, max 0; spots 0, 1, 3 differ only where base differs from itself, the swaying bead strings at the top). SIDEWAYS: 7.3-11.6% same, 87.7-91.3% off by 1-2, 0.41-0.55% by 3-5, over 12 only the noise (spot 3: 20,204 px vs 20,076 base-vs-base). Opened by me: both spot-3 sheets | `stills/`, `logs/pixdiff-base-vs-1f4ad055.txt` |
 | 5 | lock, every stage, 4 layouts, both settings | `lock: wrote 816 builds of 102 stages` on base, then on 1f4ad055 `lock: 102/102 stages unchanged`, EXIT 0 = CHANGED 0 | `logs/lock-check-1f4ad055-vs-ec50ae374.txt` |
 | 6 | tsc; tests | `npx tsc --noEmit -p .` clean. 32 test files that import scenery/zoneArt/engine + the new one: `# tests 131 # pass 131 # fail 0`, EXIT 0. generalitycheck PASS (26 literals, 26 known) | `logs/tests-1f4ad055.txt` |
@@ -63,4 +63,4 @@ white): my first build dimmed upright spore motes by up to 30% (166 to 118 of 25
 - Two "over" layers fold into one exactly, but anything drawn between them with added light must be lifted, and a lift stops at white.
 
 ## Hours and cost
-HOURS_PLACEHOLDER. Cost: get_session gives no figure (REPORTED: none shown).
+1 h 45 min of clock (4:36 to 6:21 PM ET), one session, no helpers. Cost: get_session gives no figure (REPORTED: none shown).
