@@ -22,8 +22,9 @@ Today's full log until 5:25 PM: `reference/archive/status/2026-12-04-log.md`. Ye
   stand-in seed 7) + direct 3-2 + the stump fix + t-eng-route + t-tape31 (merged 1f735659f). Naming the reds, no test edited:
   standIn31 fixed by the re-pick; libstage test 2 red only on the old list; libstage test 3 red on both = INHERITED (red on 56831c3f2 too,
   same extras; its 'clean' skips the finish probe: tool gap; no base run, 5:27 PM); w3Sig31 3/4 + w3Sig31t 4/5 = thorn (34861eb7c); w3Tower 11/13 pending (likely inherited :109/:123);
-  finishProbe.test test 3 ('today's seed 7', expects 1 gets 0) = not the list, tape, route or 34861eb7c; runs on 8b9b7279a,
-  49e81fbf2, caeaa4324 at 5:21 PM say thorn's earlier code or inherited.
+  finishProbe.test test 3 ('today's seed 7', expects 1 gets 0) = THORN on the dropair base (5:35 PM, CHECKED by REL-W3 on 7
+  trees: green 7/7 on b14816cd2, red from 8ff568bf on; the base alone fails setup): the planted thorn-storey refusal no longer
+  meets seed 7. w3Tower pair runs to 6:15 PM at the latest.
 
 ## Next: ONE link round, about 6:15 PM
 Merge the sky fix into t-w3 (if the pictures pass) -> build.py -> smoke -> tapeplay 3-1 to the door on the built page -> the lead
@@ -41,7 +42,7 @@ notes (sky fix, 3-1 length, sideways camera lag). Matt's link today: a15fc4993, 
 1. drawcheck passes when nothing is measured (an unknown scenario prints PASS, exit 0): it must fail on fewer results than asked.
 2. The tower's catches can close a signature brick's drop column (225 Easy, 200 Normal); the finish probe keeps them off the list.
 3. 3-1's real quick-player time against the 2-minute rule. 4. The sideways camera lags a 390 px drop at 3-1's exit (~1 s).
-5. Empty ground squares are stamped (~0.3 screen, paintTile). 6. libstage test 3's contract gap. 7. The thorn-made reds above.
+5. Empty ground squares are stamped (~0.3 screen, paintTile). 6. libstage test 3's contract gap. 7. The thorn-made reds above (w3Sig31, w3Sig31t, finishProbe.test 3: re-plant, never loosen).
 8. Older: 'normal-w3' reuses jump limit 143 (real 139/129); the expert bot's 3-1 rescues; the painted root anchor; upright dark
    framing; stageQuality's oldGen list leaves direct levels out (not agreed yet).
 Then the full suite once on the exact head before any release.
