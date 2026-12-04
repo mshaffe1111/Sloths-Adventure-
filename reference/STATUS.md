@@ -80,6 +80,11 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   + feet 0.34, ground squares 1.00, vignette 1.00, dark veil 1.00, glow sky 0.91-0.97, light pool 0.43); the sky is a baked full-view
   layer 78% clear, drawn whole each frame. FIX GO'd 4:55 PM: draw only its inked boxes (glowSkyArt.ts only, no look change; expect worst
   ~7.0). Judged seed is list index 1 = seed 7 (__play never reads ?layout). Found, not now: empty ground squares stamped (~0.3, paintTile).
+- 5:13 PM REL-W3 FOUND A GATE DEFECT (CHECKED by REL-W3 on 3cd147ebc, logs/drawcheck-unknown-scenario-3cd147ebc.txt):
+  `DRAWCHECK_SCENARIOS=9-9-nosuch node tools/perf/drawcheck.mjs` prints PASS, EXIT 0, with nothing played. A check that passes on
+  nothing measured. Fix (owner: next engine-line lane; not started): drawcheck fails when it plays fewer scenario x orientation results
+  than asked. Reds so far: libstage test 2 red only on the OLD list (the new list fixes it); libstage test 3 red on both lists (its
+  'clean' skips the finish probe: tool-contract gap); w3Sig31/Sig31t planted tests red on 34861eb7c alone (thorn or inherited: pending).
 - 5:10 PM TAPE-31 DONE, ARCHIVED (28 min, $4.57): t-tape31 8c153b4ee, tools/testlink/tapeplay.mjs plays the finish probe's tape on the
   built page through the touch layer's own calls. 3-1 at the door 12/12 (N/E x up/side x layouts 0, 68, 1 = seeds 7, 2, 9), 0 px drift,
   0 hearts lost, 85-92 game s. The lead OPENED the stills (CHECKED): at the door upright; sideways Normal layout 0 the door frame has
