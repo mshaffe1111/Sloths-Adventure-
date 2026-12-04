@@ -19,7 +19,7 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   ("does a Tower Toppler fit?": no). New pairs from the story chapter's beats in the same file.
 - MATT'S PICKS 12:31 PM: 3-3 Inside, 3-4 Rayman Legends, 3-5 Metroid Dread, 3-6 Donkey Kong Country, 3-7 Metroid, 3-8 Klonoa,
   3-9 Undertale. THE BOARD (brief `reference/handoffs/briefs-1204/board.txt`): expert + three designers per level; 3-3 runs
-  FIRST and its cost goes to Matt before the other six run. Lead's flags told to Matt: two Metroid games (3-5, 3-7); 3-2, 3-3
+  FIRST (BOARD-33 session_01FhBbYLfSn39cj7C5pEN8F9, Opus high, t-board-33, started 12:33 PM) and its cost goes to Matt before the other six run. Lead's flags told to Matt: two Metroid games (3-5, 3-7); 3-2, 3-3
   and 3-5 are all about not being noticed (each board must say how it differs).
 - LANES STARTED 12:09 PM (briefs in `reference/handoffs/briefs-1204/`; all cut from origin/t-eng-dropair 8b9b7279a):
   1. ENG-THORN session_01FhBbYMR6MsEEawgzpNmsBp (Fable high), t-eng-thorn: thorn beds on ground; 3-1 Normal builds cleanly
