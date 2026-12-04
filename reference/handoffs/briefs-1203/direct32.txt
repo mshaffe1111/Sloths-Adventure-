@@ -4,13 +4,14 @@ level is made, so the hours you report matter as much as the level.
 
 WHY (Matt, the owner, 12-03): the level maker ("gen2": node strings, kits, rolled layouts, proven seed lists, the lock) made 18
 levels in five weeks; the hand way made whole worlds in a day. Matt wants every level UNIQUE, built from the great moments of
-his favourite games in our own rainforest version. LAYOUTS: {LAYOUT_RULING}.
+his favourite games in our own rainforest version. LAYOUTS: build ONE hand-made layout, the same on every play. Whether a level later gets a second or third hand-made layout is Matt's open
+decision: build nothing for it, but keep the layout as plain data so another would be one more data block.
 
 READ FIRST, in this order, and nothing else unless you need it for the build:
 1. `git fetch origin ccr-30301e37-pzupmq && git show FETCH_HEAD:reference/RULES.md` (one page; it WINS over the CLAUDE.md and
    every law, role card and hook text on your base, which are retired).
 2. `git fetch origin t-design-31-32 && git show FETCH_HEAD:reference/design/3-2.md` (the level: 12 beats, every number flown).
-Base: origin/t-build-32 at code head 2d846198e (check `git rev-parse HEAD` or reset to it; it carries World 3's mechanics, art,
+Base: origin/t-build-32 (b99d45439; its code head is 2d846198e, the commits after it are reports only; it carries World 3's mechanics, art,
 3-2's Dot lines and story rows). Branch: t-direct-32 (checked free). Never force-push. Push after every checkpoint.
 
 THE JOB. 3-2 is ONE FILE that returns the finished stage the engine plays: every floor, root, ocelot, light patch, fern, flag,
@@ -42,7 +43,7 @@ THE BAR (a level is done when the lead has played it to the exit; these get it t
 5. Nothing from another game's name, characters, art or level layout appears anywhere: inspirations only.
 
 CLOCK: write your start time (`TZ=America/New_York date`) at the top of the report now. Target 2 hours, hard stop at 4: at 4
-hours push what exists and report. CHECKPOINTS, each a short message to me (session {LEAD}) with its evidence, then keep going
+hours push what exists and report. CHECKPOINTS, each a short message to me (session session_01FhBbYNaMzqjyr4Y3Ldjhke) with its evidence, then keep going
 unless I stop you: (a) 15 min: the mechanics' file:lines, the hook in five lines, the beats with their x ranges;
 (b) beats 0-5 playable, two stills; (c) the whole level playable, the bots' counts lines; (d) final.
 REPORT (one page, reference/qa-reports/DIRECT-32/REPORT.md): start, end, hours and cost (get_session) split by cause: finding

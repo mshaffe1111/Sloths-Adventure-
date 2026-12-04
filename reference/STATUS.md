@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:38 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:41 PM ET.
 
 Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REPORTED = a helper said so.
 
@@ -29,11 +29,16 @@ Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REP
   rainforest version, never a recreation; a later level copies and changes, nothing shared.
   ASKED MATT about 7:24 PM, not answered: A one hand-made layout per level (lead's pick) / B a few, picked at random / C a fresh
   layout every play (today's way; the proven-layout lists exist because of it).
-- DIRECT-32 BRIEF READY, NOT SENT: `reference/handoffs/briefs-1203/direct32.txt` (fill {LAYOUT_RULING} from Matt's answer and
-  {LEAD}). Base origin/t-build-32 2d846198e, branch t-direct-32 (free at 7:26 PM), Fable high, tags sloths-team + engine-fable.
-  The level's page: `reference/design/3-2.md` on origin/t-design-31-32 (pages for 3-1..3-9 and the hidden stage exist on
-  t-design-31-32, t-design-33-35, t-design-36-39). CHECKED: the root (types.ts:520 Rope.look), the prowler's sight up, lit =
-  seen and its leap (src/game/predators/) are in the engine itself on that base, not only in the level maker.
+- DIRECT-32 STARTED 7:41 PM (session_01FhBbYNop8NgdW9j5zKeviz, Fable high, base origin/t-build-32 b99d45439, branch
+  t-direct-32; brief `reference/handoffs/briefs-1203/direct32.txt`). ONE hand-made layout of 3-2 from its design page
+  (`reference/design/3-2.md` on origin/t-design-31-32), one file, a small registry hook, no roller/kit/seed list/lock. Target 2 h,
+  hard stop 4 h (11:41 PM). Checkpoints: (a) mechanics + hook + beats, (b) beats 0-5 playable, (c) whole level + bots, (d) final.
+  The lead started it WITHOUT waiting for Matt's layout answer: one layout is the first step under A or B. Design pages for
+  3-1..3-9 and the hidden stage exist (t-design-31-32, t-design-33-35, t-design-36-39).
+- 3-1's OWN ROUTE IS RE-DECIDED FRI 9 AM (with the yes/no owed to Matt): finish it on the engine (still needs the thorn-bed lay
+  fix pipeline.ts:3128-3146 where a bank on ONE side is read as a walled hollow, the pacing tool on a down stage, the red table,
+  the lock, one list rebuild, the full set) OR freeze one of its proven layouts as a direct level and fix it by hand. DIRECT-32's
+  hours decide. Until then: no new engine job for 3-1; ENG-DROP-a and READY-31-a finish what they are running.
 - HELD until Matt decides: ENG-ROUTE-a (the pacing tool on down stages and root creeps). Brief not sent.
 
 ## Scoreboard
@@ -59,7 +64,7 @@ Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REP
 2. READY-31-a session_01FhBbYJZERRfYE8Jp56p4Eh (Opus high). Base release-0.10.6 0721eec5e, branch t-ready-31. The suite's red list;
    the dark-bot tests lay 3-1 as listed; World 3 art at drawn size and 3-1 into the speed check; a before/after pair for the lead.
    7:04 PM REPORTED: rootBots 3/3 on 484e5e86a (pushed 66112e1c8). Owed: the red table for shards 2-6, drawcheck alone.
-3. FREE. (READY-32 session_01FhBbYMrCyMbdduA8uvceYK: done 7:22 PM, $1.90 this turn, archived by the lead after a fresh look.) t-build-32 b99d45439, report
+3. DIRECT-32 session_01FhBbYNop8NgdW9j5zKeviz (see the open question above). (READY-32 session_01FhBbYMrCyMbdduA8uvceYK: done 7:22 PM, $1.90 this turn, archived by the lead after a fresh look.) t-build-32 b99d45439, report
    Its report: `reference/qa-reports/READY-32/REPORT.md` on t-build-32 b99d45439 (CHECKED: the lead opened it).
 4. PERCH-e session_01FhBbYM6QhtHnXRguchd4nj. The trunk-top fix 6b0455673 (CHECKED: the lead opened the before/after sheet for
    1-4, 5-8, 3-1, 4-2, 9-1, 10-1). Finishing its checks (463k context, $20.26 at 6:53 PM), then FREEZE. Lands on the engine line Friday morning.
