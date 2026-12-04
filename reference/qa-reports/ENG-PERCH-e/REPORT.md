@@ -92,8 +92,11 @@ B. OWED TO THE LEAD, in order: (1) the proofs on the FINAL head 6b0455673 (or la
   seen, R-165.487)` EXIT 0 (logs/paintcheck-8c34e999c.txt).
 - climbTop RED on 82fd17510 `# tests 1 # pass 0 # fail 1` EXIT 1; GREEN on 6b0455673 `# tests 1 # pass 1 # fail 0` EXIT 0; perchVine 1/1,
   perchBody 2/2, perchFooting 1/1, tsc EXIT 0 (logs/*-6b0455673.txt).
-- the full unit suite: the first run was CUT by the container's restart (logs/unit-full-8c34e999c-CUT-by-restart.txt: UNRUN); re-run
-  started 6:5x PM ET (tools/suite-e.sh; logs/unit-full-8c34e999c.txt): UNRUN until its EXIT line.
+- the full unit suite (CLAUDE.md's list, 712 files, once, tools/suite-e.sh): `# tests 4595 # suites 0 # pass 4592 # fail 0 # cancelled 0
+  # skipped 0 # todo 3` EXIT 0 (logs/unit-full-8c34e999c.txt). Its `not ok` lines are TODO marks, not failures (R-165.312's roost boa
+  flag placer; 4-3's boulder wall check). The first run was CUT by the container's restart (logs/unit-full-8c34e999c-CUT-by-restart.txt:
+  UNRUN, not a pass).
+- ALL PROOFS ON THE FINAL HEAD GREEN. Frozen: code head 6b0455673; branch head = the commit carrying this line on t-eng-perch-e.
 - NOT RUN here: timecheck and roadmapcheck (a shallow clone; CI runs them with fetch-depth 0).
 
 ## What was done (each with its counts line; every run alone, in a clean worktree, never the edit tree)
