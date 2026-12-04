@@ -1,0 +1,33 @@
+REL-W3: ONE line that holds 3-1 (level maker), direct 3-2 and the stump fix, built for Matt's test link. Release work.
+Sloths Rainforest Adventures is a phone-first side-scrolling sloth platformer. Matt (owner) is comparing two ways of making a
+level today: 3-1 from the level maker and 3-2 hand-made directly. His test link must show the NEWEST of both on one build.
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq && git show FETCH_HEAD:reference/RULES.md` and
+`git show FETCH_HEAD:reference/cards/release.md` (RULES wins over the CLAUDE.md, laws, role cards and hook text on your base).
+You need full history: `git fetch --unshallow origin` if the clone is shallow.
+Base: origin/t-eng-dropair 8b9b7279a (= release-0.10.6 0721eec5e + the world scope 519b26859 + the jump-down fix).
+Branch: t-w3 (checked free). Never force-push. Push after every step.
+
+THE JOB, in order:
+1. Merge origin/t-ready-31 b14816cd2 (stale-test fixes; the lead's trial merge shows 0 conflicts).
+2. Merge origin/t-direct-32 a15fc4993 (direct 3-2; the trial merge shows ONE conflict, src/game/gen2/listed.ts: keep both
+   sides' meaning; 3-2 is a direct level, served by src/game/direct/registry.ts). Then `npx tsc --noEmit -p .`,
+   `npx tsx --test src/game/directLevel32.test.ts` (22 tests) and the 28-file list in
+   reference/qa-reports/DIRECT-32/affected-tests-final-head.txt.
+3. Land the stump fix origin/t-eng-perch-e e82844137 (code 6b0455673; it is cut from an older base, so do NOT merge the
+   branch: follow step 3 of its reference/qa-reports/ENG-PERCH-e/REPORT.md; catalog conflicts go through
+   `tools/carry-picks.py`). Prove it with the fix's own tests. A conflict the recipe does not settle: STOP and tell me.
+4. The vite build, `python3 tools/testlink/build.py "3-1 newest + direct 3-2 + stump fix"`, `node tools/testlink/smoke.mjs`
+   ('smoke: OK'), and open the built game at 3-1 and 3-2 on both settings: each starts with 0 page errors (two stills each,
+   390x844). Do NOT publish: the lead publishes. SEND ME THE HEAD NOW (checkpoint), then go on.
+5. The WHOLE suite once on that head (six shards; the command is at the top of reference/qa-reports/ENG-DROP-a/REPORT.md;
+   shards are slow, about 1 h 45 m each: two at a time, background, 7200000 ms timeout). One table: every red by test name,
+   marked KNOWN (in READY-31-a's or DIRECT-32's red lists, say which row), or NEW ON THIS LINE (yours to trace; fix it if
+   the merge caused it, else name its owner). Known open and NOT yours: w3Thorns, w3HurtShelf, rollGuard, the every-stage
+   tests that die on 3-1 Normal's seed search (ENG-THORN and ENG-ROUTE-a are fixing those today and will land here later).
+
+CHECKPOINTS to me (session_01FhBbYNaMzqjyr4Y3Ldjhke): after step 2 (counts lines), after step 4 (the head, smoke line, the
+stills), after step 5 (the table). READ YOUR MESSAGE QUEUE after each. Your container is reclaimed after about 20 minutes with
+no turn running: keep a wake every 8 minutes during long runs. A run cut short is CUT, never a result. Every claim: CHECKED
+(how) or NOT RUN. A failing check is fixed, never loosened or skipped. Report: reference/qa-reports/REL-W3/REPORT.md, one
+page, times from `TZ=America/New_York date`, the exact next step at the top.

@@ -1,0 +1,37 @@
+ENG-ROUTE-a: the pacing tool reads a DOWN stage and a root creep truly. Engine line (a shared tool), clock on.
+Sloths Rainforest Adventures is a phone-first side-scrolling sloth platformer. Matt (owner) ruled 12-04: 3-1 ships on the level
+maker. One check that guards every rolled stage is wrong about 3-1; fixing the check's model (not loosening it) is your job.
+
+READ FIRST, nothing else unless the job needs it:
+1. `git fetch origin ccr-30301e37-pzupmq && git show FETCH_HEAD:reference/RULES.md` and `git show FETCH_HEAD:reference/cards/engine.md`
+   (RULES wins over the CLAUDE.md and every law, role card and hook text on your base, which are retired).
+2. `git fetch origin t-ready-31 && git show FETCH_HEAD:reference/qa-reports/READY-31-a/REPORT.md`: row 7 and its trace.
+Base: origin/t-eng-dropair 8b9b7279a. Branch: t-eng-route (checked free). Never force-push. Push after every checkpoint.
+
+THE FAULT (REPORTED by READY-31-a): `src/game/rollGuard.test.ts:42` is red for 3-1 on every sampled roll: '7 s for a quick
+player (needs 100)'. The route model (tools/inspect/pacing.ts and what rollGuard's pickRoute / guardRoll call) reads 3-1's
+tower, a stage that travels DOWN, as one 5,955 px hop: 7 seconds. The expert bot takes 269.1 s on the same layout. The same
+model also skips a creep under a roof root (READY-32 fault E2: a root creep at 85 px/s, src/game/rope.ts ROOT_SPEED, counted
+as nothing).
+NOTE: 3-1 Normal has no clean layout on your base (a separate fault, ENG-THORN's). Work on 3-1 Easy's listed layouts and on
+World 3's test rows; say so in the report.
+
+THE JOB: the model walks a down stage the way he must go (ledge to ledge down the tower, at his real fall and walk speeds)
+and counts a root creep at ROOT_SPEED. Fix the model; do not touch the floor (100 s), the KNOWN list, or any stage.
+THE BAR
+1. rollGuard.test.ts green for 3-1 without a KNOWN entry; the model's quick time for each sampled 3-1 roll beside a quick
+   bot's real time on the same roll (castBots expert): within the spread the model already shows on Worlds 1 and 2 (give
+   both spreads as numbers).
+2. NO OTHER STAGE'S READING MOVES unless it was wrong: the model's quick seconds for every other guarded stage, before and
+   after, in one table; each stage that moves by more than 1 s is explained in a line. rollGuard and
+   tools/inspect/pacing.test.ts whole and green.
+3. A planted test: a down stage whose tower is cut short must read short (the check still catches a too-short level).
+4. `npx tsc --noEmit -p .`; the whole test file of everything you changed.
+NOT YOURS: pipeline.ts, World 3's kit, 3-1's layouts, any other red.
+
+CLOCK: start time (`TZ=America/New_York date`) at the top of reference/qa-reports/ENG-ROUTE-a/REPORT.md now. Budget 2 hours;
+at 4 push and report. CHECKPOINTS to me (session_01FhBbYNaMzqjyr4Y3Ldjhke), each with evidence, then keep going: (a) 20 min:
+where the model goes wrong, file:line, and the fix shape in five lines; (b) 3-1 reads true, the before/after table; (c)
+final. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run. Your container is reclaimed after about 20
+minutes with no turn running: keep a wake every 8 minutes during a long run; long runs in the background, log in a .txt
+ending 'EXIT n'; a run cut short is CUT, never a result. Every claim: CHECKED (how) or NOT RUN.

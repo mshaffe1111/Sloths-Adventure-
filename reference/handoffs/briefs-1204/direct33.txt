@@ -1,0 +1,37 @@
+DIRECT-33: build 3-3 "Off to Bed" (ring the chime stone, the prowler comes, the sleepy mushrooms send it home) THE DIRECT WAY,
+clock on. You are the second builder of the direct way of making levels for Sloths Rainforest Adventures (a phone-first
+side-scrolling sloth platformer). 3-2 was built this way last night in 2 h 11 min; your job is to beat that and say where time went.
+
+READ FIRST, in this order, nothing else unless the build needs it:
+1. `git fetch origin ccr-30301e37-pzupmq && git show FETCH_HEAD:reference/RULES.md` (one page; it WINS over the CLAUDE.md and
+   every law, role card and hook text on your base, which are retired).
+2. `git show FETCH_HEAD:reference/handoffs/briefs-1203/direct32.txt` (the first direct brief: THE JOB, THE BAR and the REPORT
+   format there are yours too, with 3-3 in place of 3-2).
+3. On your base: `reference/qa-reports/DIRECT-32/REPORT.md` section "Learned" and "What the whole suite found". Do all eight.
+4. `git fetch origin t-design-33-35 && git show FETCH_HEAD:reference/design/3-3.md` (the level: its beats, every number flown).
+Base: origin/t-direct-32 a15fc4993. Branch: t-direct-33 (checked free). Never force-push. Push after every checkpoint.
+
+THE JOB. One file `src/game/direct/level33.ts` (NORMAL_33 / EASY_33, Easy never harder in any number), one line in
+`src/game/direct/registry.ts`, its test `src/game/directLevel33.test.ts`. Copy level32.ts's shape; a row kind `lay.ts` lacks is
+one short loop added to lay.ts. ONE hand-made layout. No roller, node string, kit entry, stageTable row, seed list or lock.
+- First 15 minutes: find each mechanic in the ENGINE proper and send me its file:line: the chime stone rung by a punch, the
+  noise that calls a prowler, the sleepy mushroom patch and its clock, the yawn-and-go-home, glowing pawprints, the "send home
+  N" goal and its locked exit, the bait landing. One that exists only inside the roller or not at all: STOP and tell me what is
+  missing; do not build engine pieces inside the level.
+- Before laying anything, answer in the test: "can 3-3 be finished without its idea?" (the exit must need prowlers sent home;
+  Dot explains the locked exit).
+- Words: only 3-3's lines already on the base, verbatim. A line the design needs that is missing: name it, do not write it.
+- The old hand-built and rolled 3-3 stay in their files; the registry wins for '3-3'. Old tests that play them through the
+  loader ask for the old build, as 3-2's do. Do not touch any other level or any red the base already has.
+
+THE BAR: direct32.txt's five items for 3-3, plus: the 28-file affected list (`affected-tests-final-head.txt` in DIRECT-32's
+report folder, with 3-3's files swapped in) run BEFORE the stills; every timing question flown with the game's own input;
+3-3 preloads every sheet it shows; at least 2 minutes for a quick player; no place he can be stranded.
+
+CLOCK: write your start (`TZ=America/New_York date`) at the top of reference/qa-reports/DIRECT-33/REPORT.md now. Target 2
+hours, hard stop at 4. CHECKPOINTS, each a short message to me (session_01FhBbYNaMzqjyr4Y3Ldjhke) with its evidence, then keep
+going: (a) 15 min: the mechanics' file:lines and the beats with their x ranges; (b) first half playable, two stills; (c) whole
+level playable, the bots' counts lines; (d) final, with how to serve it. READ YOUR MESSAGE QUEUE after every checkpoint and
+before every long run. Your container is reclaimed after about 20 minutes with no turn running: during a long run keep a wake
+every 8 minutes. Long runs go in the background, log in a .txt ending 'EXIT n'; read the last lines, never a whole log.
+Every claim says CHECKED (how) or NOT RUN. Nothing from another game's name, characters, art or layout appears anywhere.

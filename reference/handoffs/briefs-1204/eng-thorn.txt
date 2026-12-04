@@ -1,0 +1,38 @@
+ENG-THORN: 3-1 "Down into the dark" builds cleanly on Normal and its thorn beds sit on ground. Engine line, clock on.
+Sloths Rainforest Adventures is a phone-first side-scrolling sloth platformer. Matt (owner) ruled 12-04: 3-1 ships on the level
+maker (gen2). Two faults in how the maker lays 3-1 stop it; both are yours. Nothing else is.
+
+READ FIRST, nothing else unless the job needs it:
+1. `git fetch origin ccr-30301e37-pzupmq && git show FETCH_HEAD:reference/RULES.md` and `git show FETCH_HEAD:reference/cards/engine.md`
+   (RULES wins over the CLAUDE.md and every law, role card and hook text on your base, which are retired).
+2. On your base: `reference/qa-reports/ENG-DROP-a/REPORT.md`, top section (fault B below, and how it froze a worktree for runs).
+3. `git fetch origin t-ready-31 && git show FETCH_HEAD:reference/qa-reports/READY-31-a/REPORT.md` rows 9 and 10 and the still
+   `reference/qa-reports/READY-31-a/stills/thornbed-list1-normal-up.jpg` on that branch (fault A).
+Base: origin/t-eng-dropair 8b9b7279a. Branch: t-eng-thorn (checked free). Never force-push. Push after every checkpoint.
+
+FAULT A, thorn beds float (REPORTED by READY-31-a, the lead opened the still): on every listed 3-1 layout (600 of 600 beds) the
+brambles lie across a gap with no painted ledge under most of them. Since 4bd21a48a (11-30) made 3-1's own thorn gaps hurt, a
+gap with a stone bank on ONE side takes the walled-hollow branch at src/game/gen2/pipeline.ts:3128-3146 and gets no ledges.
+`w3Thorns.test.ts:121` and `:150` are red for it; `w3HurtShelf.test.ts:10` is probably the same root (say yes or no, with a run).
+FAULT B, an untaught hurt drop at the start (REPORTED by ENG-DROP-a): with the jump-down fix in (it is on your base), 3-1 Normal
+no longer throws on the leap and now fails with 'no seed of 24 ... builds cleanly (the first: verdict hazard.untaught (normal):
+a hurt drop at x 588..678 within 1300 px of the spawn (x 140))'. So Normal 3-1 has NO clean layout today.
+
+THE JOB: fix each ONCE, in the maker or World 3's kit (src/game/gen2/worlds/w3.ts), never by listing around it, re-pinning a
+number or loosening a check. Trace first: one run that shows the cause, in a line each, to me before you edit.
+THE BAR
+1. w3Thorns.test.ts, w3HurtShelf.test.ts green; a still of a thorn bed from a built 3-1 at 390x844 and 844x390: brambles on
+   painted ground he can read. Open it yourself before you send it.
+2. 3-1 Normal and Easy each build cleanly: the yield over the 24 seeds (how many clean), and the first verdict of each refusal.
+3. NO OTHER STAGE MOVES: the lock diff per build against your base for every stage but 3-1 (ENG-DROP-a's report shows the
+   command and the frozen-worktree way): 'CHANGED 0'. A stage that moves: stop and tell me at once.
+4. `npx tsc --noEmit -p .`; the whole test file of everything you changed; `node tools/perf/drawcheck.mjs` for 3-1 alone.
+NOT YOURS: the pacing tool (rollGuard; ENG-ROUTE-a has it), 3-1's layout list rebuild and the full set (the release session),
+w3Tower / w3Sig31 reds (name what you learn about them, change nothing).
+
+CLOCK: start time (`TZ=America/New_York date`) at the top of reference/qa-reports/ENG-THORN/REPORT.md now. Budget 3 hours; at 6
+push and report. CHECKPOINTS to me (session_01FhBbYNaMzqjyr4Y3Ldjhke), each with its evidence, then keep going: (a) 30 min: both
+causes traced, the fix shape in five lines each; (b) fixes in, the two test files' counts lines, the still; (c) yield and lock
+diff; (d) final. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run. Your container is reclaimed after
+about 20 minutes with no turn running: keep a wake every 8 minutes during a long run; long runs in the background with a
+7200000 ms timeout, log in a .txt ending 'EXIT n'; a run cut short is CUT, never a result. Every claim: CHECKED (how) or NOT RUN.
