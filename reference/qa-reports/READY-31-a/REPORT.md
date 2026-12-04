@@ -1,15 +1,24 @@
-# READY-31-a: 3-1 through the release's registration and suite (IN PROGRESS)
+# READY-31-a: 3-1 through the release's registration and suite (STOPPED 12-03 at Matt's 10:30 PM ET stop; head below)
 
 Base 0721eec5e (release-0.10.6). Branch t-ready-31. Logs: logs/ (each run's file ends EXIT n; no EXIT line = still running, not a result).
 
-## EXACT NEXT STEP (kept current; a successor starts here)
-1. Job A DONE: every shard and the CI tool line ended (EXIT lines in logs/jobA/); every red is in the table below with its alone counts on
-   0721eec5e and d64312fb2 and its class. The lead rules on the table once, then fixes go by class (OLD-FACT rows: by property, never a
-   new pin; REAL rows go to their owners; UNKNOWN rows: the named run first).
-2. drawcheck ALONE on t-ready-31 (limits.json has "3-1" and "3-1-sky", limits unchanged): frozen worktree, nothing else running,
-   `node tools/perf/drawcheck.mjs`; the four 3-1 lines + EXIT to the lead; CI's drawcheck job limit is 30 min (gates.yml): name the time.
-3. Stills: upright the sky's first footing under the lip at zoom 0.70 (x 770 y 10231), sideways spot 1; branch draws (w3.webp sy 892 sh 164)
-   boxed; dev build of the head, fresh load (tr/bedshot.mjs is the shooter pattern); 3-1's start up/side on the SHIPPING build.
+## EXACT NEXT STEP (for the release box / the next member; every item cites its log)
+1. MERGE ORDER for the release box (tomorrow): release-0.10.6 0721eec5e, then ENG-DROP-a's t-eng-dropair (the 'flown' half, engine), then
+   t-ready-31 at its final head (this branch: test-file fixes, tools/perf run.mjs + srclog.js, limits.json "3-1"/"3-1-sky", logs only
+   under reference/). t-ready-31 touches no engine/game source (src/ changes are *.test.ts only), so it merges clean on either order.
+   Then ONE 3-1 list rebuild (the brief), which also clears libstage.test x2 (row 19); then the full gate.
+2. OLD-FACT rows still open (the lead's rulings 12-03, each fixed by READING today's fact, never a new pin), not done tonight:
+   - sporeBots.test.ts x7 (row 6): read the rim from the roll (rollByNumber; the first dark drop on roll 1 whose landing light is asleep, dir from
+     the rim itself); RIM is used at :36,:60-64,:100,:118-119,:133-142,:166-180, so every use reads the found rim. Prove: the whole file.
+   - stageSheets.test.ts:24/:48 (row 15): derive World 3's list (w3-caps) and 3-1's (a listed gen2 stage, not an old generated one) from the
+     sheet table / stage table. Prove: the whole file.
+   - stageQuality.test.ts:82 (row 13): CHECK FIRST, the ruling may not change anything: the test ALREADY compares World 3's old-builder set
+     without 3-1 (stageQuality.test.ts:63-77: a 'mix' world is compared gen2-to-gen2 and old-to-old); the red is that World 3's old
+     stages 3-2..3-9 now have a median over World 4's old ones by more than 6 s. Ask the lead before editing.
+   - libstage.test.ts x2 (row 19): the list rebuild; then name in the report which seeds and beats the rebuild changed.
+3. REAL and UNKNOWN rows (rows 7, 9, 10, 11, 12, 14 and registrycheck's 'flown'): nobody edits them; Friday 9 AM's decision on 3-1's route.
+4. Stills skipped tonight (the lead's cut): the two sky worst spots (upright x 770 y 10231 at zoom 0.70; sideways spot 1) with the branch
+   draws boxed, and 3-1's start up/side on the shipping build. The shooter pattern: logs/traces/bedshot.mjs (dev build, fresh load).
 
 ## Done so far (each with its counts line; details in the lead messages and logs/)
 - Job C: R-165.649 was MIS-MEASURED: ENG-W3LOOK-e/skydraw.mjs:16 used deviceScaleFactor 1 (engine.ts:1354-1357 renderDpr gives a 1x-CSS
@@ -54,6 +63,44 @@ Shards (each ends EXIT 1): 1 `# tests 810 # pass 796 # fail 13 # todo 1`; 2 `805
 | 18 | tools/engine/registrycheck.test.ts:15 'the shipped table passes the gate' | 3-1 'drawcheck' (limits.json lacks 3-1) + 3-1 'flown' (its row not judged) | 11/10/1 | 11/11/0 EXIT 0 | KIT LINE | OLD-FACT for 'drawcheck' (FIXED on t-ready-31: 3-1 + 3-1-sky in limits.json; registrycheck --stage 3-1 on 36a7f1dff shows only 'flown'); 'flown' is ENG-DROP-a's (t-eng-dropair) + t-rel-0106-w3scope | drawcheck part FIXED; flown: not mine |
 | 19 | tools/engine/libstage.test.ts:20 and :34 (the 'listed seeds clean' pair) | '3-1 seed 1: the beats its list replays' differ (the build now lays e.g. w3-31-sig-thorn-drop the list's plan does not) | 4/2/2 | 4/4/0 EXIT 0 | KIT LINE (known) | OLD-FACT: 3-1's proven list (seeds-3-1.ts) was recorded before the kit's 12-03 batch; the list REBUILD fixes it (REL-0106, the brief) | not mine (the list rebuild) |
 
+## JOB C: R-165.649 and 3-1 in drawcheck (DONE)
+- R-165.649 closed as MIS-MEASURED (roadmap line): its 109/78 came from reference/qa-reports/ENG-W3LOOK-e/skydraw.mjs:16
+  (deviceScaleFactor 1, so engine.ts:1354-1357 renderDpr gives q2's canvas), not drawcheck's q0 (tools/perf/run.mjs:68, deviceScaleFactor 3).
+  The proof: logs/probe-table.txt (6-spot probe at drawcheck's measure) and logs/jobC/drawcheck-8a73ccade.txt (the gate).
+- The lead's ruling (A): no resize (every shrunk piece's largest draw needs its shipped px or more: the branch is drawn up to 4.5x along).
+- drawcheck ALONE on 8a73ccade: `PASS (1076 s ...)` EXIT 0, 0 breaches over 48 scenario-orientations; 3-1 port 21.00, 3-1 land 24.00,
+  3-1-sky port 18.25 (zoom 0.70), 3-1-sky land 11.00 (limit 32, notes only). CI: 1076 s vs the drawcheck job's 30-min limit (60%).
+- registrycheck --stage 3-1: 0721eec5e 'drawcheck' + 'flown'; 36a7f1dff 'flown' only. artcheck PASS EXIT 0 (logs/jobC/).
+- NOT RUN tonight (C's bar; no art changed, so nothing could move them, but they are unrun): lockall 3-1 two runs, paintcheck --stages 3-1,
+  artUse, clipcheck. The release's full gate runs them.
+
+## Polish check
+- Pieces: nothing resized, so no look changed. The two sky stills and 3-1's start up/side: NOT TAKEN (cut by the lead at Matt's 10:30 stop).
+- The thorn-bed still (stills/thornbed-list1-normal-up.jpg + crop2x; dev build index-2XKsV-5X.js of 81dddf4a5, fresh load, 390x844, dpr 2,
+  page errors 0): the brambles over fog with a shelf under their left quarter only. The lead judged it REAL (row 9). Not fixed (not mine).
+
+## Learned
+1. Measure a gate's number the way the gate measures it before planning work on it: R-165.649 planned resizes for a 3.4x-inflated number.
+2. A cloud container is reclaimed after ~20 min with no turn running in the session; background runs die with it (three restarts tonight,
+   shard 5 cut twice). A Monitor heartbeat every 6-8 min keeps the session awake; every long run logs to a file that ends EXIT n.
+3. A first-parent bisect on a kit line can skip every point (the test arrives by merge); a self-contained probe over the full graph,
+   path-limited, named the commit in 23 steps.
+
+## Method update (proposed)
+- release.md / dispatch-packet.md: 'keep the session awake during long background runs (Monitor heartbeat <= 8 min); a stopped turn
+  may lose the container'. Proof: three restarts at 21-26 min idle, none after the heartbeat.
+- gates.md drawcheck: the probe for a stage not yet in scenarios is the harness itself (run.mjs with the stage id, PERF_SRCLOG=1 names
+  the images), never a hand-rolled page at deviceScaleFactor 1.
+
+## Lessons applied
+D51 (a new stage joins drawcheck), D115 (frozen worktrees per run), D122/D123 (long runs to files, EXIT lines), D151 (by property, not
+pins), D153 (no claim without its counts line), D168 (whole test files of what changed), D173 (stills from a fresh load of a built page),
+D59 (nothing left running unnamed: CUT logs kept as CUT).
+
 ## Found, not mine
 - tools/perf/run.mjs pins p.y = spot.y - height, but a gen2 player's y is his FEET (shots31at.mjs:3-5): every drawcheck scenario stands
   Pokey a body's height over his spot. Harmless to the counts; the sky scenario sets his feet on the lip itself.
+- pipeline.ts:3128-3146 (NO BED FLOATS): `shelf = !banksAt.length && !M.pitPainter` reads a bed with a bank on ONE side as a walled hollow:
+  an unpainted 90 px 'moss_stone' floor, no lips. 3-1's own thorn beds float on every listed layout (600/600), since 4bd21a48a
+  (w3-31-thorn-gaps' gaps made hurt). Owner: the engine side (row 9).
+- tools/inspect eraRoll.ts / route.ts: the route model reads a down tower as one 5,955 px hop (row 7). Owner: ENG-ROUTE-a.
