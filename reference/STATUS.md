@@ -55,8 +55,10 @@ Finish it on the engine, OR freeze one proven layout as a direct level and fix i
 - Then: one release session merges the lanes, rebuilds 3-1's layouts once, runs the full set; the lead plays it; Matt pushes.
 
 ## Lanes at the stop (12-03 night; nothing is running)
-1. ENG-DROP-a session_01FhBbYLz2ymKMLKnT8mGAMu, t-eng-dropair: told at 10:18 PM to cut, push and write its next step at the
-   top of its report. Read that report first on Friday; a run it cut is CUT, not a result.
+1. ENG-DROP-a session_01FhBbYLz2ymKMLKnT8mGAMu: STOPPED, t-eng-dropair 8b9b7279a (REPORTED pushed). Lock done: 800 builds,
+   796 identical, 0 changed; 4 threw on both sides (3-1 Normal 1-4: with the leap fixed they now stop on 'hazard.untaught',
+   a hurt drop within 1300 px of the start: one more 3-1 fault). Suite shard 1 of 6: 784/778/5, all 5 inherited. Shards 2-3
+   and 3-1's yield CUT; shards 4-6 not run. Next step at the top of reference/qa-reports/ENG-DROP-a/REPORT.md.
 2. READY-31-a session_01FhBbYJZERRfYE8Jp56p4Eh: STOPPED, t-ready-31 b14816cd2 (REPORTED pushed). Eight reds fixed there
    (darkBots, darkHarness, towerBeds, lureBots, rootBots, stageModes, w3.test, paintcheck.test); drawcheck alone PASS with 3-1
    and 3-1-sky (1076 s). Open: sporeBots, stageSheets, libstage (the rebuild); stageQuality:82 needs the lead's look first
