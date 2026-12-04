@@ -75,7 +75,7 @@ import { drawRopes, ropeDip, type RopeLoad } from './ropeArt.ts';
 import { learnedSkills, type SkillId } from './skills.ts';
 import { newGlide, glideStep, glideBrake, glideLift, drawGlideLeaf } from './glide.ts';
 import { drawGlideSprite, drawLeafBit } from './leafSprites.ts';
-import { renderScenery, renderOverlay, renderDrift, setCanopy, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
+import { renderScenery, renderOverlay, overlayVignette, renderDrift, setCanopy, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
 import { revealSet, setBackdropStage } from './paintedBackdrops.ts';
 import { polishEnabled, polishTier, setPolishTier, pskip, rigFor, drawGroundShadow, drawBackGlow, drawLit, drawBloom, type Rig } from './polish.ts';
 import { setSceneSeed, rollSceneSeed, getSceneSeed } from './sceneSeed.ts';
@@ -8214,6 +8214,8 @@ export class GameEngine {
     if (this.proto?.watch && !this.follow) this.drawWatchEdge(ctx, this.camera.viewportWidth, this.camera.viewportHeight);
 
     // 3. Render Foreground Foliage (Framing screen edges)
+    const bloom = !!rig && this.quality === 0 && polishTier() === 0;
+    let veilVignette: HTMLCanvasElement | null = null;
     setWeatherAvoid(this.player.x - this.camera.x, this.player.y - 28 - this.camera.y);
     if (lair) drawLairFront(ctx, lair, lairView, this.gameTime);
     // 3-10's last phase: the cave goes dark, so the Prowler (faintly, and lit as he winds up) and his eyes are drawn back over it
@@ -8224,8 +8226,13 @@ export class GameEngine {
       this.drawPopups(ctx);
       ctx.restore();
     }
-    else renderOverlay(ctx, world.id, this.camera.x, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.quality > 0, ownScene, false);
-    if (rig && this.quality === 0 && polishTier() === 0) drawBloom(ctx, rig, this.camera.viewportWidth, this.camera.viewportHeight);
+    else {
+      // (a frame the dark veil is drawn over, with nothing of the screen's own between the two but the overlay's weather: the veil carries
+      // the edge vignette under it, one full-screen picture a frame where there were two; zoneArt.ts drawDarkness `under`)
+      if (this.darkShow > 0.01 && !bloom && !this.w5 && this.drowsyShow <= 0.01) veilVignette = overlayVignette(world.id, this.camera.viewportWidth, this.camera.viewportHeight);
+      renderOverlay(ctx, world.id, this.camera.x, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.quality > 0, ownScene, false, !veilVignette);
+    }
+    if (bloom) drawBloom(ctx, rig, this.camera.viewportWidth, this.camera.viewportHeight);
     this.w5?.drawLight(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime);
     drawDrowsyVeil(ctx, this.camera.viewportWidth, this.camera.viewportHeight, Math.max(this.drowsyShow, this.w5?.veil ?? 0), this.gameTime);
     if (this.w5) {
@@ -8285,7 +8292,8 @@ export class GameEngine {
       // World 3 has no lantern: Pokey is dim, but steady (a small glow of his own), and the grotto's dark is green-black
       const grotto = this.currentStage.config.worldIndex === 3;
       if (this.watchShadowAt) lights.push({ x: this.watchShadowAt.x - cx0, y: this.player.y - 40 - cy0, r: 150 * this.watchShadowAt.a * 2 });
-      drawDarkness(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.darkShow, { x: this.player.x - cx0, y: this.player.y - 30 - cy0 }, lights, this.gameTime, grotto ? { heroR: 125, ink: 'rgb(2, 12, 10)', fireflies: false, shade } : this.lanternRun ? { heroR: this.lanternRun.radius(), ...LANTERN_NIGHT } : this.currentStage.config.worldIndex === 8 ? W8_DARK : undefined);
+      const dark = grotto ? { heroR: 125, ink: 'rgb(2, 12, 10)', fireflies: false, shade } : this.lanternRun ? { heroR: this.lanternRun.radius(), ...LANTERN_NIGHT } : this.currentStage.config.worldIndex === 8 ? W8_DARK : undefined;
+      drawDarkness(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.darkShow, { x: this.player.x - cx0, y: this.player.y - 30 - cy0 }, lights, this.gameTime, veilVignette ? { ...dark, under: veilVignette } : dark);
       if (this.lanternRun) {
         this.lanternRun.drawOver(ctx, cx0, cy0, this.gameTime);
         // (the jar gauge under the lives, in screen px)

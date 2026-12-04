@@ -691,7 +691,13 @@ function shadeEdge(ink: string): HTMLCanvasElement | null {
 export function drawDarkness(
   ctx: CanvasRenderingContext2D, vw: number, vh: number, level: number,
   hero: { x: number; y: number }, lights: ReadonlyArray<{ x: number; y: number; r: number; a?: number }>, t: number,
-  opts: { heroR?: number; ink?: string; fireflies?: boolean; depth?: number; ring?: boolean; shade?: { y: number; a: number; keep?: ReadonlyArray<{ x: number; y: number; r: number; a?: number }>; keepN?: number } } = {},
+  opts: {
+    heroR?: number; ink?: string; fireflies?: boolean; depth?: number; ring?: boolean;
+    shade?: { y: number; a: number; keep?: ReadonlyArray<{ x: number; y: number; r: number; a?: number }>; keepN?: number };
+    /** a soft picture the frame would have stretched over the whole view just under the veil (the screen-edge vignette, scenery.ts
+     *  overlayVignette): laid under the veil here, in the veil's own canvas, so the frame draws one full-screen picture, not two */
+    under?: CanvasImageSource | null;
+  } = {},
 ) {
   if (level <= 0.01 || typeof document === 'undefined') return;
   const soft = holePic('soft');
@@ -744,8 +750,24 @@ export function drawDarkness(
     d.globalAlpha = 1;
     d.globalCompositeOperation = 'source-over';
   }
+  // the veil's strength: with a picture to carry under it, the veil is brought to that strength here (every pixel times it) and the
+  // picture laid UNDER it, so one draw at full strength is the picture and then the veil over it ("over" twice, in one picture)
+  const strength = (opts.depth ?? 0.9) * level;
+  const under = opts.under ?? null;
+  if (under) {
+    d.globalCompositeOperation = 'destination-in';
+    d.globalAlpha = strength;
+    d.fillStyle = '#000';
+    d.fillRect(0, 0, vw, vh);
+    d.globalCompositeOperation = 'destination-over';
+    d.globalAlpha = 1;
+    d.imageSmoothingEnabled = true;
+    d.imageSmoothingQuality = 'low';
+    d.drawImage(under, 0, 0, vw, vh);
+    d.globalCompositeOperation = 'source-over';
+  }
   ctx.save();
-  ctx.globalAlpha = (opts.depth ?? 0.9) * level;
+  ctx.globalAlpha = under ? 1 : strength;
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'low';
   ctx.drawImage(darkCanvas, 0, 0, cw, ch, 0, 0, vw, vh);

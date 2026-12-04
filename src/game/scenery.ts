@@ -2363,8 +2363,8 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
 
 let vigPic: HTMLCanvasElement | null = null;
 let vigKey = '';
-/** the screen-edge darkening: painted once into a small canvas, then stretched (smooth, so it needs no detail) */
-function drawVignette(ctx: CanvasRenderingContext2D, col: string, vw: number, vh: number) {
+/** the screen-edge darkening's picture for a view: painted once into a small canvas (smooth, so it needs no detail), to be stretched over it */
+function vignettePic(col: string, vw: number, vh: number): HTMLCanvasElement | null {
   const key = `${col}|${Math.round(vw)}x${Math.round(vh)}`;
   const bw = Math.max(16, Math.round(vw / 8));
   const bh = Math.max(16, Math.round(vh / 8));
@@ -2373,7 +2373,7 @@ function drawVignette(ctx: CanvasRenderingContext2D, col: string, vw: number, vh
     vigPic.width = bw;
     vigPic.height = bh;
     const g = vigPic.getContext('2d');
-    if (!g) return;
+    if (!g) return null;
     g.clearRect(0, 0, bw, bh);
     // the same gradient as before, in the small canvas's own units
     const k = bw / vw;
@@ -2384,12 +2384,26 @@ function drawVignette(ctx: CanvasRenderingContext2D, col: string, vw: number, vh
     g.fillRect(0, 0, bw, bh);
     vigKey = key;
   }
+  return vigPic;
+}
+const vignetteCol = (world: number): string => darken(lookFor(world).sky[0], 0.6);
+/**
+ * A world's screen-edge darkening as a picture to stretch over a vw x vh view, for a frame whose dark veil carries it (renderOverlay
+ * `vignette` false; zoneArt.ts drawDarkness `under`): the same picture renderOverlay stretches itself. null with no canvas.
+ */
+export function overlayVignette(world: number, vw: number, vh: number): HTMLCanvasElement | null {
+  return typeof document === 'undefined' ? null : vignettePic(vignetteCol(world), vw, vh);
+}
+/** the screen-edge darkening, stretched over the view */
+function drawVignette(ctx: CanvasRenderingContext2D, col: string, vw: number, vh: number) {
+  const pic = vignettePic(col, vw, vh);
+  if (!pic) return;
   const prev = ctx.imageSmoothingEnabled;
   const prevQ = ctx.imageSmoothingQuality;
   ctx.imageSmoothingEnabled = true;
   // plain smoothing: the picture is one soft gradient, and the high-quality filter cost a full-screen pass of its own (PF-1)
   ctx.imageSmoothingQuality = 'low';
-  ctx.drawImage(vigPic, 0, 0, bw, bh, 0, 0, vw, vh);
+  ctx.drawImage(pic, 0, 0, pic.width, pic.height, 0, 0, vw, vh);
   ctx.imageSmoothingQuality = prevQ;
   ctx.imageSmoothingEnabled = prev;
 }
@@ -2416,7 +2430,7 @@ export function renderDrift(ctx: CanvasRenderingContext2D, world: number, camX: 
  * playfield already (renderDrift; the game does), so only the air's weather is drawn here. Menus and story scenes have no ground in
  * front, and keep them here.
  */
-export function renderOverlay(ctx: CanvasRenderingContext2D, world: number, camX: number, vw: number, vh: number, time: number, lite = false, drift = true, foot = true) {
+export function renderOverlay(ctx: CanvasRenderingContext2D, world: number, camX: number, vw: number, vh: number, time: number, lite = false, drift = true, foot = true, vignette = true) {
   const look = lookFor(world);
   const set = ensure(world);
   const s = vh / H;
@@ -2440,7 +2454,9 @@ export function renderOverlay(ctx: CanvasRenderingContext2D, world: number, camX
   if (rig && !lite) polishFront(ctx, rig, world, camX, vw, vh, time);
   // the dark edge vignette stays on at every quality (it is one small cached picture stretched over the screen): dropping it at lower
   // quality made the whole picture suddenly lighter when the quality governor stepped down
-  drawVignette(ctx, darken(look.sky[0], 0.6), vw, vh);
+  // (`vignette` false: a frame the dark veil is drawn over. The veil carries the vignette under it in its own small canvas, overlayVignette:
+  // two soft pictures each stretched over the whole screen were two full-screen draws a frame, a dark stage's dearest pair)
+  if (vignette) drawVignette(ctx, vignetteCol(world), vw, vh);
   renderOverlayWeather(ctx, world, camX, vw, vh, time, lite, drift);
 }
 

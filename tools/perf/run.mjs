@@ -52,6 +52,11 @@ const SETTLE_MS = 1500, COUNT_FRAMES = 8;
 // PERF_TIME_FRAMES=0 skips the timing pass (the draw check only counts); PERF_SPOTS=n plays n spots per scenario
 const TIME_FRAMES = Number(process.env.PERF_TIME_FRAMES ?? 20);
 const SPOTS = Number(process.env.PERF_SPOTS || 0);
+// PERF_LAYOUT=n plays a LISTED stage's n-th proven layout (its list's seed number n mod length) instead of the gate's (off by default:
+// unset, the stage is started as window.__play(id) always was, which leaves the layout number unset, and a listed stage then builds its
+// list's seed number 1, gen2/seedList.ts playSeedFor; the ?layout= in the address is not read by __play). The list is fetched first, on
+// the real clock, so the play draws from it and not from the stand-in: `PERF_LAYOUT=5 DRAWCHECK_SCENARIOS=3-1-sky node tools/perf/drawcheck.mjs`
+const LAYOUT = process.env.PERF_LAYOUT === undefined || process.env.PERF_LAYOUT === '' ? null : Math.abs(Number(process.env.PERF_LAYOUT) | 0);
 
 const log = (...a) => console.log(`[${name} ${new Date().toISOString().slice(11, 19)}]`, ...a);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -91,8 +96,9 @@ async function playOne(browser, scen, orient) {
   // let the front screens settle first: a menu screen that comes up after __play lets go of the stage (screenFlow.ts releasesStage)
   for (let i = 0; i < 6; i++) { await page.clock.runFor(500); await sleep(200); }
   // load: the sheets arrive on the real clock, the game moves on the fake one (and the stage waits for them: stageReady.ts)
+  if (LAYOUT !== null) await page.evaluate(async (id) => (await import('/src/game/gen2/seedList.ts')).loadSeedList(id), scen.stage);
   for (let tries = 0; tries < 3; tries++) {
-    await page.evaluate((id) => window.__play(id), scen.stage);
+    await page.evaluate(({ id, layout }) => (layout === null ? window.__play(id) : window.__play(id, layout)), { id: scen.stage, layout: LAYOUT });
     for (let i = 0; i < 12; i++) { await page.clock.runFor(250); await sleep(300); }
     if (await page.evaluate(() => !!window.__perf.engine())) break;
   }
@@ -189,7 +195,13 @@ async function playOne(browser, scen, orient) {
     await page.evaluate(() => { window.__perf.install(); window.__perf.mode = 'count'; });
     await page.clock.runFor(COUNT_FRAMES * 33.4);
     await page.evaluate(() => { window.__perf.mode = 'plain'; window.__perf.uninstall(); });
-    spotsOut.push({ ...spot, ...state });
+    // PERF_BY_SPOT=1: what each call site (and, with PERF_SRCLOG, each image) had drawn by the end of this spot, running totals in the
+    // recorder's own order, so tools/perf/byspot.mjs can name what ONE spot draws (the judged numbers are a spot's; the sites' are the run's)
+    const by = process.env.PERF_BY_SPOT ? await page.evaluate(() => ({
+      sites: [...window.__perf.sites.values()].map((s) => [s.area.drawImage || 0, s.n.drawImage || 0]),
+      srcs: window.__srclog ? Object.fromEntries(Object.entries(window.__srclog.dump()).map(([k, v]) => [k, v.n])) : undefined,
+    })) : undefined;
+    spotsOut.push({ ...spot, ...state, by });
   }
   const dump = await page.evaluate(() => {
     const d = window.__perf.dump();
@@ -199,7 +211,7 @@ async function playOne(browser, scen, orient) {
   fs.mkdirSync(path.dirname(shot), { recursive: true });
   await page.screenshot({ path: shot, scale: 'css' }).catch(() => {});
   await ctx.close();
-  return { scenario: scen.id, orient: orient.id, info, spots: spotsOut, ...dump, errors };
+  return { scenario: scen.id, orient: orient.id, layout: LAYOUT, info, spots: spotsOut, ...dump, errors };
 }
 
 // ---- source maps: generated /src/x.ts:line:col -> x.ts:line (and the line's text) ----------------------------------------------
