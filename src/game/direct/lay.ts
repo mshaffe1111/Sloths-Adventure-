@@ -1,0 +1,118 @@
+/**
+ * direct/lay — a DIRECT level's plain data, and the one function that hands it to the engine as the stage it plays.
+ *
+ * A direct level is hand-made: one file says where every floor, root, animal, light, fern, flag, heart and line stands, beat by beat,
+ * the same on every play. Nothing here rolls, searches, repairs or moves a thing: `layDirect` only turns the data's short rows into the
+ * engine's own records (Platform, Rope, Zone, Enemy, ...), in the order written. The mechanics are the engine's (rope.ts, zones.ts,
+ * castPlay.ts, stillness.ts); this file knows no stage.
+ *
+ * Heights are the y of a floor's TOP (y grows downward). A level's file gives two layouts, one a setting (Normal, Easy).
+ */
+import { ROOT_SPEED } from '../rope.ts';
+import type { GeneratedStage } from '../stageGenerator.ts';
+import type { StageHint } from '../protoStage.ts';
+import type { Bush } from '../watcher.ts';
+import type { Zone } from '../zones.ts';
+import type { Collectible, Enemy, LevelConfig, Platform, Rope, Vine } from '../types.ts';
+
+export type Setting = 'normal' | 'easy';
+
+/** the bottom line every ground block is drawn down to (px) */
+export const BED = 738;
+/** a petal floats this far over its floor (px), a heart this far, the shrine this far */
+const PETAL_UP = 34, HEART_UP = 46, SHRINE_UP = 30;
+/** a fern to stop in is this wide (px): taller than Pokey, so he is covered in it (w3Art.ts) */
+export const FERN_W = 170;
+/** a sleeping glowworm's reach and a patch's hang under its root (px) */
+const GLOW_R = 190, PATCH_HANG = 10;
+
+/** the animals a direct level may place: the body the engine draws and hits, and how far its middle is over its floor */
+const BODY = { ocelot: { width: 48, height: 28, up: 18, hp: 2 } } as const;
+export type Animal = keyof typeof BODY;
+
+export interface Floor { x0: number; x1: number; y: number; style?: 'log' | 'moss_stone' | 'branch' | 'fungus_shelf'; /** a thin shelf this deep (px), not a block down to the bed */ thin?: number }
+/** a root under the roof: its two ends, the floor it hangs over and how far over it (the rope he hangs and creeps under) */
+export interface Root { x0: number; x1: number; floor: number; up: number; /** the only way on (a root over water) */ required?: boolean; /** petals along it, this many, evenly */ petals?: number }
+export interface Climb { x: number; top: number; bottom: number }
+/** a stretch of dark: sleeping glowworms (woken by a stop near them; `awake`: lit from the start) and a root's fixed lit patches */
+export interface Dark { x0: number; x1: number; floor: number; glows?: Array<{ x: number; y: number; awake?: boolean }>; patches?: Array<{ x: number; root: number; r: number }> }
+export interface Prowler { kind: Animal; x: number; floor: number; min: number; max: number; facing: 1 | -1 }
+export interface Spot { x: number; floor: number }
+export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** a story line, by its speaker */ story?: 'Dot' | 'Pokey'; /** only while his feet are in this band of height */ band?: readonly [number, number] }
+
+/** one beat of the level: its name, its stretch, and everything that stands in it */
+export interface Beat {
+  name: string; x0: number; x1: number;
+  floors?: Floor[]; roots?: Root[]; climbs?: Climb[]; dark?: Dark[]; animals?: Prowler[]; ferns?: Spot[]; flags?: Spot[]; hearts?: Spot[];
+  /** petals in a row on a floor: the first one's x, how many, how far apart */
+  petals?: Array<Spot & { n: number; apart?: number }>;
+  says?: Say[];
+  /** water under this stretch that costs nothing: a splash, and back on the bank at `back` */
+  softWater?: { x0: number; x1: number; back: Spot };
+  /** a story find laid in plain sight (finds.ts id) */
+  finds?: Array<Spot & { id: string }>;
+}
+
+export interface DirectLayout {
+  width: number; spawn: Spot; exit: Spot;
+  /** the water's surface under the floors (only where a beat leaves a gap) */
+  waterY?: number;
+  beats: Beat[];
+}
+/** a direct level: its stage id and its hand-made layouts (today one; another is one more block), each on both settings */
+export interface DirectLevel { id: string; layouts: Array<Record<Setting, DirectLayout>> }
+
+/** the engine's stage for a layout: every row turned into the engine's own record, where the file put it */
+export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage {
+  const platforms: Platform[] = [], vines: Vine[] = [], ropes: Rope[] = [], enemies: Enemy[] = [], collectibles: Collectible[] = [];
+  const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: Array<{ x: number; y: number; reached: boolean }> = [];
+  const safeWater: NonNullable<GeneratedStage['safeWater']> = [];
+  const kinds = new Set<string>();
+  let pid = 1, cid = 1, lid = 1, eid = 500;
+  const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
+  for (const b of L.beats) {
+    for (const f of b.floors ?? []) platforms.push({ id: pid++, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? BED - f.y, type: 'solid', style: f.style ?? 'log' } as Platform);
+    for (const r of b.roots ?? []) {
+      const rope: Rope = { id: ropes.length + 1, x0: r.x0, x1: r.x1, y: r.floor - r.up, g0: r.floor, g1: r.floor, required: !!r.required, look: 'root', speed: ROOT_SPEED };
+      ropes.push(rope);
+      // (petals hang where his paws pass: a reward for the roof road)
+      for (let i = 0; i < (r.petals ?? 0); i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: Math.round(r.x0 + ((i + 1) * (r.x1 - r.x0)) / (r.petals! + 1)), y: rope.y + 56 });
+    }
+    for (const c of b.climbs ?? []) vines.push({ id: vines.length + 1, x: c.x, topY: c.top, bottomY: c.bottom, swaySpeed: 1.1, swayPhase: (c.x * 0.013) % 6.28, vineType: 'tree_climb' } as Vine);
+    for (const d of b.dark ?? []) {
+      zones.push({
+        kind: 'dark', x0: d.x0, x1: d.x1, top: d.floor - 320, bottom: d.floor + 260, baseY: d.floor, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, glow: true,
+        lights: [
+          ...(d.glows ?? []).map((g) => ({ x: g.x, y: g.y, r: GLOW_R, sleep: !g.awake, id: lid++ })),
+          ...(d.patches ?? []).map((p) => ({ x: p.x, y: p.root + PATCH_HANG, r: p.r, id: lid++ })),
+        ],
+      } as Zone);
+    }
+    for (const a of b.animals ?? []) {
+      const body = BODY[a.kind];
+      kinds.add(a.kind);
+      enemies.push({
+        id: eid++, type: a.kind, x: a.x, y: a.floor - body.up, vx: 0, vy: 0, width: body.width, height: body.height, hp: body.hp, maxHp: body.hp, facing: a.facing,
+        patrolMinX: a.min, patrolMaxX: a.max, attackCooldown: 1.2, telegraphTimer: 0, isAttacking: false, animTimer: 0, hitFlashTimer: 0, defeated: false, koTimer: 0, behaviorTimer: 0,
+      } as Enemy);
+    }
+    for (const f of b.ferns ?? []) bushes.push({ x: f.x, w: FERN_W, y: f.floor, kind: 'grotto' });
+    for (const f of b.flags ?? []) checkpoints.push({ x: f.x, y: f.floor, reached: false });
+    for (const h of b.hearts ?? []) pick({ type: 'heart', x: h.x, y: h.floor - HEART_UP });
+    for (const p of b.petals ?? []) for (let i = 0; i < p.n; i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: p.x + i * (p.apart ?? 80), y: p.floor - PETAL_UP });
+    for (const f of b.finds ?? []) pick({ type: 'find', findId: f.id, hidden: false, x: f.x, y: f.floor - 26 });
+    for (const s of b.says ?? []) hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.story ? { story: s.story } : {}) });
+    if (b.softWater) safeWater.push({ x0: b.softWater.x0, x1: b.softWater.x1, backX: b.softWater.back.x, backY: b.softWater.back.floor });
+  }
+  pick({ type: 'exit_totem', x: L.exit.x, y: L.exit.floor - SHRINE_UP });
+  const proto = {
+    hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
+    ...(kinds.size ? { cast: { kinds: [...kinds], traps: [] } } : {}), ...(bushes.length ? { bushes } : {}), ownPetals: true,
+  };
+  return {
+    config: { ...config, levelWidth: L.width }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
+    spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: checkpoints.sort((a, b) => a.x - b.x),
+    ...(zones.length ? { zones } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
+    direct: true, proto,
+  } as GeneratedStage;
+}

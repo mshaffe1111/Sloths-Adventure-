@@ -448,6 +448,8 @@ export function easyStage(stage: Stage): Stage {
 function easyStageOn(stage: Stage): Stage {
   const kind = stage.config.objectiveType;
   if (kind === 'boss_lair' || stage.boss) return stage;
+  // (a direct level is Easy's already: its file wrote Easy's own numbers, direct/lay.ts)
+  if (stage.direct) return stage;
   const climb = kind === 'ascent';
   // (a gen2 stage is Easy's already, from the pipeline: generateStage(config, 'easy'); its Normal build cannot be made Easy here)
   const gen2 = !!stage.gen2;
