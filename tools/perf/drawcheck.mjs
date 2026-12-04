@@ -5,6 +5,7 @@
  *   DRAWCHECK_VERBOSE=1 node tools/perf/drawcheck.mjs   (also prints every worst-spot number, to set the limits)
  *   DRAWCHECK_RESULTS=/tmp/drawcheck-xxxx node tools/perf/drawcheck.mjs   (judges a run's saved results again, in seconds)
  *   DRAWCHECK_SCENARIOS=3-2 node tools/perf/drawcheck.mjs   (one stage alone, the same limits)
+ *   PERF_LAYOUT=5 DRAWCHECK_SCENARIOS=3-1-sky node tools/perf/drawcheck.mjs   (a listed stage's 5th proven layout: run.mjs; the gate plays its own)
  *
  * It plays a small fixed set (the control test mix 14 and five stages) at q0, upright and sideways, 4 spots each, through the perf
  * harness (run.mjs: its own vite on a free port in this repo, every Canvas 2D call counted per call site by instrument.js), and judges
@@ -42,7 +43,7 @@ async function play(orient) {
 }
 
 const t0 = Date.now();
-console.log(`draw check: ${SCENARIOS.join(', ')} at q0, upright and sideways, ${L.spots} spots each`);
+console.log(`draw check: ${SCENARIOS.join(', ')} at q0, upright and sideways, ${L.spots} spots each${process.env.PERF_LAYOUT ? `, listed layout ${process.env.PERF_LAYOUT}` : ''}`);
 if (!again) await Promise.all([play('port'), play('land')]);
 
 // ---- judge ---------------------------------------------------------------------------------------------------------------------
