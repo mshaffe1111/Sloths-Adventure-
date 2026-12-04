@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 1:48 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 1:50 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's page: `reference/archive/status/2026-12-03.md`.
@@ -89,6 +89,8 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   drawcheck; then the lead plays 3-1 + 3-2; suite after ENG-THORN's test-only (d).
   1:48 PM CHECK-IN (lead opened the branches): t-w3 18387c3c8 = thorn merged (fa4c9269e, tsc 0), 3-1 list rebuild running;
   t-eng-thorn 36bf0aacb (d) in work; t-board-38 expert page in. Next check-in 2:18 PM.
+  1:50 PM ENG-THORN (d) (REPORTED): fa599d25, code still 8ff568bf. OPEN ITEMS for the kit line: w3Sig31 green only because
+  the lay moved (fragile); w3Tower :109/:123 inherited (w3-root-down laid by no roll). w3HurtShelf toyKit move re-sent.
   1:16 PM REL-W3 (REPORTED): first playable frame, t-w3 vs Matt's link, 2 runs each: same within ~0.5 s on 1-1 N, 3-2 N/E,
   3-1 E; 3-1 N none on t-w3 (ENG-THORN's). OPEN ITEM: 3-1 takes ~9 s to start on BOTH builds (others 4-6 s); re-time after thorn.
   When REL-W3 sends its step-4 head: the lead replays 3-1 and 3-2 there, then publishes the link. Check-in every 30 minutes.
