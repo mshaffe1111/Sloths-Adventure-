@@ -13,7 +13,7 @@ his link from a15fc4993 starts 3-1 Normal; this one does not).
 |---|---|---|---|
 | base | 8b9b7279a | origin/t-eng-dropair (= release-0.10.6 + the world scope + the jump-down fix) | |
 | 1 | 36c138bd9 | merge origin/t-ready-31 b14816cd2: 0 conflicts | tsc EXIT 0 |
-| 2 | 37ec4d761 | merge origin/t-direct-32 a15fc4993: ONE conflict, src/game/gen2/listed.ts's import line: ours added `import type { W3Decor }` (withStartDecor), theirs added `kitLib32`; kept both. Every other hunk (KITS/WORLD 'w3-32') merged by itself | tsc EXIT 0; 3-2's test `# tests 22 # pass 22 # fail 0` EXIT 0 (logs/step2-directLevel32-37ec4d761.txt, a clean worktree at 37ec4d761); the affected list: STEP2LIST |
+| 2 | 37ec4d761 | merge origin/t-direct-32 a15fc4993: ONE conflict, src/game/gen2/listed.ts's import line: ours added `import type { W3Decor }` (withStartDecor), theirs added `kitLib32`; kept both. Every other hunk (KITS/WORLD 'w3-32') merged by itself | tsc EXIT 0; 3-2's test `# tests 22 # pass 22 # fail 0` EXIT 0 (logs/step2-directLevel32-37ec4d761.txt, a clean worktree at 37ec4d761); the affected list (29 files, run in that worktree): CUT at 12:44 PM ET by the lead's 12:43 ruling; 28 ok, 0 not ok before the cut (artDress 7, ciTests 4, dotTips 13, easeIn 3); its last files sat 22 min in 3-1 Normal's seed walk (logs/step2-affected28-37ec4d761-CUT.txt): NOT a result for the other 25 files |
 | 3 | 49e81fbf2 | the stump fix, t-eng-perch-e code 6b0455673 (R-165.687), by the lead's ruling A (12:25 PM ET) | below |
 
 **Step 2's affected list:** DIRECT-32's `affected-tests-final-head.txt` is TAP output with no file names. I mapped its 344 test titles back to
@@ -43,10 +43,27 @@ Proofs on 49e81fbf2:
   is held by perchVine.test.ts (it replays W8's bake), green above.
 
 ## Step 4: the build for Matt's link (head 49e81fbf2)
-STEP4
+| check | result | log (logs/) |
+|---|---|---|
+| `BASE_PATH=/Sloths-Adventure-/ npx vite build` | EXIT 0 | step4-vitebuild-49e81fbf2.txt |
+| chunkcheck | `chunkcheck: PASS` EXIT 0 | step4-chunkcheck-49e81fbf2.txt |
+| `build.py "3-1 newest + direct 3-2 + stump fix"` | 417 files (limit 480, 63 free; largest 10.5 MB); holds main's last release d64312fb2; EXIT 0. No dist-published in this container: filesmap.json lists all 416 files, removes none | step4-testlink-build-49e81fbf2.txt |
+| `node tools/testlink/smoke.mjs` | `smoke: OK` (title, 1-1, 2-5: 0 problems) EXIT 0 | step4-smoke-49e81fbf2.txt |
+| 3-2 Normal, 390x844 | starts: 0 page errors, 0 console errors, 0 non-200; first frame 9 s after load began (8 s of it the script's own waits) | step4-control-firstframe-49e81fbf2.txt |
+| 3-2 Easy | starts: 0 / 0 / 0; 9 s | same |
+| 3-1 Easy | starts: 0 / 0 / 0; 14 s (1-1 Normal, the control: 14 s) | same |
+| **3-1 Normal** | **DOES NOT START.** 31NORMAL | step4-31normal-49e81fbf2.txt; step4-stills-49e81fbf2-CUT-31normal-busy.txt |
+
+Stills (stills/, opened by me): 3-2 Normal and Easy: Pokey on the crystal cave's floor, a glowing petal ahead, the HUD whole; 3-1 Easy:
+Pokey at the dark grotto mouth (3-1's still-dark start), waving in the second. Nothing rough seen at this size.
+**The cause, CHECKED by reading the code:** the game builds a gen2 stage on the phone through provenGen2Stage (gen2/pipeline.ts:5240-5257):
+up to PROVEN.walk = 24 seed builds, then it throws 'no seed of 24 ... builds cleanly'. On this line no 3-1 Normal seed builds cleanly
+(ENG-DROP-a: 'hazard.untaught (normal): a hurt drop at x 588..678'; ENG-THORN's lane), so the page's main thread runs all 24 builds.
+**The lead's ruling (12:43 PM ET): this build does NOT go on Matt's link** (his link, from a15fc4993, starts 3-1 Normal).
 
 ## Step 5: the whole suite
-STEP5
+**NOT RUN, by the lead's ruling (12:43 PM ET):** on this head every every-stage test runs 3-1 Normal's 24-seed walk and the run would be
+thrown away when ENG-THORN lands. It runs once, after t-eng-thorn and t-eng-route are merged (EXACT NEXT STEP).
 
 ## Not mine, named
 - 3-1 Normal's seed walk (ENG-THORN, ENG-ROUTE-a): see step 4.
@@ -55,3 +72,6 @@ STEP5
 - Started step 3's edits in the tree while step 2's tests ran on it: that run was CUT (logs/*-CUT-mixed-tree.txt) and re-run in a clean
   worktree. Every run since is in a worktree or on a tree nothing edits.
 - My 12:38 PM message to the lead was stamped "12:50 PM": a typed time, not `date`'s.
+- stills.mjs's first skip check counted a skip button's isVisible() ANSWER as "visible", so every visit clicked a missing button 4 times
+  (up to 90 s); the first table's "first still at 81-100 s" were that, not the game. Fixed (the value is read); every row above is from the
+  fixed script (logs/step4-control-firstframe-49e81fbf2-SCRIPTBUG.txt shows 1-1 at 81 s under the bug, 14 s after the fix).

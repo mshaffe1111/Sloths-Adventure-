@@ -6,3 +6,6 @@
   [152 s] 3-1 normal: the page does not answer (busy); page errors so far 0
   [202 s] 3-1 normal: the page does not answer (busy); page errors so far 0
   [252 s] 3-1 normal: the page does not answer (busy); page errors so far 0
+  [302 s] 3-1 normal: the page does not answer (busy); page errors so far 0
+3-1 normal: STOPPED at the lead's 5-minute cap (Fri Dec  4 12:49:18 EST 2026): no first frame; page errors so far as logged above (none logged = none seen). CUT by the cap, not a pass.
+EXIT stopped-at-cap

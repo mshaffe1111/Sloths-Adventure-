@@ -47,7 +47,9 @@ let stuck = 0;
     // (a fresh save may open with a story: skip it to reach the stage itself, as smoke.mjs does)
     for (let i = 0; i < 4; i++) {
       const skip = page.getByRole('button', { name: /skip/i }).first();
-      if (!(await capped(skip.isVisible(), CAP_MS).catch(() => false))) break;
+      // (the VALUE of isVisible, capped: capped() alone says only that the call answered, and a false answer clicked a missing button)
+      const seen = await Promise.race([skip.isVisible().catch(() => false), new Promise((r) => setTimeout(() => r(false), CAP_MS))]);
+      if (!seen) break;
       await capped(skip.click(), CAP_MS);
       await page.waitForTimeout(2500);
     }
