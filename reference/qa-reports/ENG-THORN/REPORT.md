@@ -1,7 +1,7 @@
 # ENG-THORN (12-04): 3-1's thorn beds sit on painted ground and 3-1 Normal builds
 
-Clock start: Fri Dec 4 12:13 PM ET 2026. Base origin/t-eng-dropair 8b9b7279a. Branch t-eng-thorn, head 8ff568bf (pushed; this report
-is the commit after it). Every line below is CHECKED by ENG-THORN (the run named beside it) unless it says NOT RUN.
+Clock start: Fri Dec 4 12:13 PM ET 2026. Base origin/t-eng-dropair 8b9b7279a. Branch t-eng-thorn, code head 8ff568bf (pushed); the commits after
+it hold this report and its logs only. Every line below is CHECKED by ENG-THORN (the run named beside it) unless it says NOT RUN.
 The 11-28 ENG-THORN report (R-165.604, boxes 1-4): `git show 8b9b7279a:reference/qa-reports/ENG-THORN/REPORT.md`.
 
 ## EXACT NEXT STEP
@@ -74,7 +74,8 @@ fixed x on a layout that moved; the list rebuild will move them again.
 - Before: origin/t-ready-31 `reference/qa-reports/READY-31-a/stills/thornbed-list1-normal-up.jpg`.
 - `FOUND-wall-smear-before-fix.jpg`: change 5's cause, before its fix.
 Polish check: the bed reads as thorns on a ledge he can see before he jumps; no smear; nothing cut off upright or sideways. Rough,
-named: the shelf under a bed is three pieces (lip, bed, lip) and their joins show as faint seams, as on box 4's approved toy. In
+named: the shelf under a bed is three pieces (lip, bed, lip), their joins show as faint seams and a wide neighbour shelf is drawn
+thicker than the bed's own piece (the world's shelf painter), as on box 4's approved toy. In
 thornbed3 a Dot line is up because the shooter sets him down on a tip; not a fault. The stills were shot on the build of 411f3f59's
 game code; 8ff568bf differs by comments only.
 
@@ -86,7 +87,21 @@ game code; 8ff568bf differs by comments only.
 2. w3Thorns tests 4, 6, 7 build "the thorn toy", which no roll lays either; they now read 3-1's own beds (the lead agreed, 12:25 PM).
 3. The ground painter's `stepDownTo` has the same no-limit reach as the wall rule had: 3-1's banks carry a "step" to a bank thousands
    of px below (`leftStep 10183` on a bank at y 2671). It draws nothing wrong on the stills I shot; not touched.
-4. w3Tower / w3Sig31 reds: see "Learned" once their runs end (they were still running when this was written: NOT a result yet).
+4. **w3Sig31.test.ts: GREEN on 8ff568bf** ('# tests 4 # pass 4 # fail 0', final-w3Sig31.txt); red on base 8b9b7279a ('# tests 4 # pass 3
+   # fail 1', base-w3Sig31.txt: 'normal: without them the signature short 4 vs 5 with them'). Nothing in the test or its bricks
+   changed. Why it turned (sigshort-wt-base.txt, -final.txt, the test's own toy roll, Normal 1): the roll's lay moved with the
+   un-stretched banks, so the signature node asks 3 slots past its pool with box s's bricks (5 on base) and 4 without. The plant
+   compares those two counts, so it rides on how many filler slots a roll asks and can flip again on any lay change: fragile, the
+   lead's to judge. w3Sig31t.test.ts (the same plant for box t, READY-31 row 12): NOT RUN.
+5. **w3Tower.test.ts: unchanged by this work.** 8ff568bf: '# tests 13 # pass 11 # fail 2' (final-w3Tower.txt), :109 "w3-root-down is laid
+   by no roll of 3-1's trimmed code (w3-still-dark 0, w3-root-down 0, w3-two-roots 10, w3-cap-down 14, w3-cap-steps 14, w3-shelf-hops
+   50)" and :123, the counts and words READY-31 REPORTED on 0721eec5e (its row 11; not run on my base: the file takes about 30 min).
+   One look: w3-root-down is still in 3-1's pool on purpose (its windowed copy w3.ts:809, kept by kitLib31 w3.ts:878) and shares the
+   first 22% of the way with w3-two-roots, which takes that beat on every counted roll (10 to 0). Whether the brick leaves the pool
+   or the test's code asks a second early climb is the kit line's call.
+6. w3Sig31's toy drops the thorn-gaps brick, which is now the showing piece, so its toy rolls carry "hazard.untaught ... (no showing
+   piece is laid)" for the signature's own thorn bed. That is the rule working on a toy with the show taken out; the test does not
+   read that line. On the real row the thorn-gaps brick is beat 4, before every other bed (yield 24 of 24 clean).
 
 ## Learned
 - A rule that reads x is wrong on a tower. `routeAt` is the one measure of "how far along"; anything new that asks "before" or
@@ -94,4 +109,5 @@ game code; 8ff568bf differs by comments only.
 - Run the WHOLE test file before the commit, not a name pattern: the pattern run hid "general by data".
 
 ## Hours and cost
-Clock 12:13 PM to about 1:35 PM ET: about 1 h 25 min of a 3 h budget. Cost: see the lead's session list (get_session).
+Clock 12:13 PM to 1:49 PM ET, Fri Dec 4: about 1 h 40 min of a 3 h budget. Cost: get_session shows no cost field (model and effort
+only: high); the lead's session list has it.
