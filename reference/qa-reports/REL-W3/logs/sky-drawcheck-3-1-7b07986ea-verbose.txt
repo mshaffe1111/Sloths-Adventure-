@@ -1,0 +1,8 @@
+✓ 3-1 port
+    drawImageScreens 6.17 (limit 7.5)
+✓ 3-1-sky port
+    drawImageScreens 7.09 (limit 7.5)
+✓ 3-1 land
+    drawImageScreens 5.67 (limit 7.5)
+✓ 3-1-sky land
+    drawImageScreens 6.74 (limit 7.5)
