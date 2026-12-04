@@ -1,13 +1,13 @@
 draw check: 3-2 at q0, upright and sideways, 4 spots each
-[port 01:03:02] 3-2 port 41s 4 spots, 32 counted frames, 123 sites 
-[land 01:03:04] 3-2 land 44s 4 spots, 32 counted frames, 127 sites 
+[land 01:07:52] 3-2 land 45s 4 spots, 33 counted frames, 127 sites 
+[port 01:07:53] 3-2 port 45s 4 spots, 33 counted frames, 123 sites 
 
 ✓ 3-2 port
     gradients 0.00 (limit 2)
     shadowOrFilter 0.00 (limit 0)
     readbacks 0.00 (limit 0)
     drawImageScreens 5.64 (limit 7.5)
-    drawImageCalls 83.25 (limit 400)
+    drawImageCalls 83.75 (limit 400)
     fillStrokeCalls 379.00 (limit 1800)
     clips 1.00 (limit 19)
     shrunkOver2_5x 0.00 (limit 32)
@@ -16,14 +16,14 @@ draw check: 3-2 at q0, upright and sideways, 4 spots each
     shadowOrFilter 0.00 (limit 0)
     readbacks 0.00 (limit 0)
     drawImageScreens 6.29 (limit 7.5)
-    drawImageCalls 194.25 (limit 400)
+    drawImageCalls 194.63 (limit 400)
     fillStrokeCalls 705.00 (limit 1800)
     clips 1.00 (limit 19)
     shrunkOver2_5x 7.00 (limit 32)
   note shrunkOver2_5x 7.00 at spot 0 (x 500) (reported; fails over 32)
-      src/game/envPlants.ts:70 (glowDot) 2.00/frame  | ctx.drawImage(pic, x - rad, y - rad, rad * 2, rad * 2);
-      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
-      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/envPlants.ts:70 (glowDot) 1.94/frame  | ctx.drawImage(pic, x - rad, y - rad, rad * 2, rad * 2);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.52/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.24/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
 
-PASS (64 s; raw results in /tmp/drawcheck-AgmimO)
+PASS (62 s; raw results in /tmp/drawcheck-qS25Uq)
 EXIT 0

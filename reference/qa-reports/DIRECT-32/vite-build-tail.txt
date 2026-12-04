@@ -1,15 +1,12 @@
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.40s
+
+PWA v2.0.0
+mode      generateSW
+precache  1160 entries (184509.42 KiB)
 files generated
   dist/sw.js
   dist/workbox-9c191d2f.js
-[33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 4.6s. The build took 3.7s. Callbacks such as `closeBundle` run after the build ends, so callback time can be more than build time.
-The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
-  - plugin vite-plugin-pwa:build closeBundle (48%, 1.8s, 1 call)
-  - plugin @tailwindcss/vite:generate:build transform (47%, 1.7s, 10 calls)
-Additional callback time came from the callbacks below and from callbacks under 1s.
-3 callbacks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
-  - plugin vite:asset load (873 calls)
-  - plugin vite:asset-import-meta-url transform (144 calls)
-  - plugin vite:css transform (10 calls)
-See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
-
 EXIT 0

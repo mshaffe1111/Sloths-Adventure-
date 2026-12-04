@@ -293,3 +293,18 @@ test('played: but they see him in the glow: creeping through the first lit patch
     }
   } finally { setDifficulty('normal'); }
 });
+
+test("played: Dot says each of 3-2's four lines once, where the file put it, on both settings", () => {
+  try {
+    for (const s of SETTINGS) {
+      const sim = play(s);
+      // (walked into from just before each line's place, on the floor there)
+      for (const [x, y] of [[140, 640], [3580, 640], [4140, 460], [12830, 460]]) { sim.stand(x, y); for (let i = 0; i < 45; i++) sim.frame({ right: true }); }
+      for (const line of all(s, 'says')) {
+        const said = sim.said.filter((q) => q.text === line.text);
+        assert.equal(said.length, 1, `${s}: "${line.text}" was said ${said.length} times`);
+        assert.ok(Math.abs(said[0].x - line.x) < 30, `${s}: "${line.text}" was said at x ${Math.round(said[0].x)}, laid at ${line.x}`);
+      }
+    }
+  } finally { setDifficulty('normal'); }
+});
