@@ -76,6 +76,10 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   layouts. Checkpoint 5:22 PM, budget 5:57 PM, stop 6:27 PM. (No tool today shows 3-1 played to the exit on the built page.)
 - 4:45 PM the lead plays 3-2 on t-w3 81463da0d himself (scratchpad play.mjs, dev server, Normal upright + Easy sideways first).
   PLAN: ONE link round ~6:15 PM: t-w3 + the sky fix, 3-1 taped to the exit, 3-2 played, then publish and tell Matt.
+- 4:54 PM ENG-SKY31 TRACE (REPORTED, its own runs): spot 3 (exit floor) 7.74; a fixed ~6.9-screen stack everywhere (backdrop strips 2.17
+  + feet 0.34, ground squares 1.00, vignette 1.00, dark veil 1.00, glow sky 0.91-0.97, light pool 0.43); the sky is a baked full-view
+  layer 78% clear, drawn whole each frame. FIX GO'd 4:55 PM: draw only its inked boxes (glowSkyArt.ts only, no look change; expect worst
+  ~7.0). Judged seed is list index 1 = seed 7 (__play never reads ?layout). Found, not now: empty ground squares stamped (~0.3, paintTile).
 - 4:52 PM LEAD PLAYED 3-2 on t-w3 81463da0d (CHECKED, dev server, scratchpad play.mjs): to the exit on all four: Normal upright
   4:26 game time 3 hits 0 lives lost ('Stage cleared' card seen); Easy sideways 0 hits; Normal sideways 0 hits; Easy upright 0 hits;
   0 page errors. The built page still to be opened before publishing.
