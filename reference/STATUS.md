@@ -76,6 +76,9 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   layouts. Checkpoint 5:22 PM, budget 5:57 PM, stop 6:27 PM. (No tool today shows 3-1 played to the exit on the built page.)
 - 4:45 PM the lead plays 3-2 on t-w3 81463da0d himself (scratchpad play.mjs, dev server, Normal upright + Easy sideways first).
   PLAN: ONE link round ~6:15 PM: t-w3 + the sky fix, 3-1 taped to the exit, 3-2 played, then publish and tell Matt.
+- 4:52 PM LEAD PLAYED 3-2 on t-w3 81463da0d (CHECKED, dev server, scratchpad play.mjs): to the exit on all four: Normal upright
+  4:26 game time 3 hits 0 lives lost ('Stage cleared' card seen); Easy sideways 0 hits; Normal sideways 0 hits; Easy upright 0 hits;
+  0 page errors. The built page still to be opened before publishing.
 - ENG-SKY31 session_01FhBbYK2gg5aEwEuz8N65h8 (Fable high), started 4:35 PM from t-w3 81463da0d, branch t-eng-sky, brief
   `briefs-1204/eng-sky31.txt`: cut the sky's draw cost (no limit, list or spot change), <= 7.2 sideways, 10+ other layouts measured,
   full drawcheck no worse, stills before/after, lock CHANGED 0. Checkpoint 5:20 PM, budget 6:05 PM, stop 6:35 PM.
