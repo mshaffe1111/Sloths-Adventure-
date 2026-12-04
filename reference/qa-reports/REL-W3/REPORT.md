@@ -1,13 +1,29 @@
 # REL-W3: one line = 3-1's release line + t-ready-31 + direct 3-2 + the stump fix (branch t-w3)
 
-## EXACT NEXT STEP (stamped Fri Dec  4 16:39:53 EST 2026 by `TZ=America/New_York date`)
-LANDED by the lead's 4:24 PM GO: t-w3 code head **81463da0d** (merge t-eng-thorn e8e02d2c3 = 3cd147ebc, then the list 781f2dd8 + stand-in
-seed 7). The link is built from it (tools/testlink/dist; frozen copy /home/user/dist-81463da0d), NOT published (the lead publishes).
-**drawcheck FAILS 3-1-sky sideways** (7.74 > 7.5; 7.54 on the old list too): the fix is ENG-SKY31's (the lead, 4:37 PM); I touch no
-drawing file and no limit. RUNNING: step 2 (logs/reds/: w3Sig31, w3Sig31t, w3Tower on 56831c3f2 and 34861eb7c; libstage on 3cd147ebc =
-the old list) and the 3-1-sky bisect (logs/drawcheck-bisect/), each number sent to the lead and ENG-SKY31 as it lands. THEN, on a quiet
-box: `VISITS=3-1:normal,3-1:easy firstframe.mjs` on /home/user/dist-81463da0d vs a15fc4993's link; then step 5 (six shards, frozen
-worktree) on the head the lead names.
+## EXACT NEXT STEP (stamped Fri Dec  4 17:40:00 EST 2026 by `TZ=America/New_York date`)
+STANDING BY for the lead's link round (about 6:15 PM ET; the lead builds that link in his own container). t-w3 = code **1f735659f**
+(81463da0d + t-tape31, tools only) + logs, pushed. Done: the landing (thorn + the list 781f2dd8 + stand-in seed 7), the link from
+81463da0d (built, smoke, stills, firstframe; NOT published), step 2 (every red named, table below), the drawcheck attribution (the stump
+fix's drawPerchArt; ENG-SKY31 owns the fix). Open: drawcheck 3-1-sky sideways FAILS (ENG-SKY31); step 5 (six shards on a frozen
+worktree) on the head the lead names after the sky fix; the gate defect (drawcheck PASSes on 0 scenarios played; the lead logged it).
+
+## Step 2: the reds of the landed line, named (the lead's 4:24 PM GO; no test edited; logs/reds/)
+| file | red | label | proof |
+|---|---|---|---|
+| standIn31 | 0/2 with the old stand-in | LIST: fixed by the re-pick (2/2 on 81463da0d) | land-standIn31-*.txt |
+| libstage | test 3 'clean on both = listed' | INHERITED by the landing: red on 56831c3f2 and on 3cd147ebc (old list), extras 2 3 5 6 10 12; libstage's 'clean' (verdicts) lacks the list search's finish probe + quiet line | libstage-*.txt |
+| libstage | test 2 (old list only: seed 1's beats) | LIST: fixed by the new list | libstage-3cd147ebc-oldlist.txt |
+| w3Sig31 | test 4 PLANTED (signature 4 vs 5) | THORN 34861eb7c: green on 56831c3f2, red on 34861eb7c alone | w3Sig31-*.txt |
+| w3Sig31t | test 4 PLANTED (slots 8 vs 10) | THORN 34861eb7c: green on 56831c3f2, red on 34861eb7c alone | w3Sig31t-*.txt |
+| w3Tower | tests 4, 5 (w3-root-down laid by no roll) | INHERITED: red on 56831c3f2 and on 34861eb7c alone, the same text | w3Tower-*.txt |
+| finishProbe | test 3 (seed 7, planted kit: expected 1 refusal, got 0) | THORN 8ff568bf on the dropair base: 7/7 on b14816cd2; red from 8ff568bf on; on 8b9b7279a, 49e81fbf2, caeaa4324 the whole file fails at setup (hazard.untaught), so the base alone masks it | finishProbe-*.txt, tape31-finishProbe-1f735659f.txt |
+
+## drawcheck 3-1-sky sideways: what tips it (logs/drawcheck-bisect/README.txt)
+On 3cd147ebc (the old list, seed 7) one piece out at a time, 3-1-sky alone, layout matched (204 platforms, the same 4 spots):
+minus the stump fix 7.46 PASS (upright 7.18); minus direct-32 7.54 (7.26); with all 7.54 (7.27). New site protoArt.ts:1034
+drawPerchArt +0.087 per frame. Minus t-ready-31: NOT A RESULT (t-ready-31 brought the harness sky scenario: 0 played, PASS printed).
+The bisect along the line was CUT: before thorn 3-1 Normal has no clean seed, so the page runs the 24-seed walk.
+**Gate defect, CHECKED:** `DRAWCHECK_SCENARIOS=9-9-nosuch` prints PASS, EXIT 0 (logs/drawcheck-unknown-scenario-3cd147ebc.txt).
 
 ## Landing and the link (the lead's 4:24 PM GO)
 | check | result | log (logs/) |
@@ -17,7 +33,8 @@ worktree) on the head the lead names.
 | vite build / chunkcheck / build.py / smoke | EXIT 0 / PASS / 417 files (limit 480) EXIT 0 / OK | link-*-81463da0d.txt |
 | stills (stills.mjs, BUSY_MS 300000) | 3-2 N/E, 3-1 E, **3-1 N all start**: 0 page errors, 0 console errors, 0 non-200; first still 10/10/17/18 s UNDER LOAD (not timings). Opened all 8: 3-1 Pokey at the grotto mouth, HUD whole; 3-2 the crystal cave, Dot's line | link-stills-81463da0d.txt, stills/link-81463da0d/ |
 | `DRAWCHECK_SCENARIOS=3-1,3-1-sky` | **FAIL**: 3-1-sky sideways drawImageScreens 7.74 at spot 3 (x 640, the exit floor) > 7.5; the rest pass. Same code + OLD list (3cd147ebc, seed 7): 7.54, FAIL. ENG-THORN's 34861eb7c alone (same old list): PASS. Spots fixed, clock fake (limits.json): not load | link-drawcheck-3-1-*.txt |
-| firstframe vs a15fc4993 | NOT RUN: needs a quiet box | |
+| firstframe vs a15fc4993 (quiet box, load 1.2; interleaved, 2 rounds; Skip tap to STEADY) | 3-1 Normal 7.7 / 6.6 s vs 6.6 / 7.8 s; 3-1 Easy 8.0 / 8.0 s vs 7.4 / 8.0 s; 0 page errors; no slower than Matt's link | firstframe-81463da0d-vs-a15fc4993.txt |
+| merge origin/t-tape31 8c153b4ee (the lead's 5:14 PM word) | 1f735659f, 0 conflicts, src unchanged; tsc EXIT 0; tapeTrack 4/4; finishProbe 6/7 (test 3: THORN, below) | tape31-*.txt |
 
 drawcheck opens `?layout=1` (tools/perf/run.mjs:83) = layout variant 2 (stageGenerator.ts:2819 adds 1) = the list's index 2
 (seedList.ts:220): seed 7 on the old list, seed 9 on the new.
@@ -31,12 +48,7 @@ drawcheck opens `?layout=1` (tools/perf/run.mjs:83) = layout variant 2 (stageGen
 | 22 test files (w3 list tests) | 17 green; 5 red: standIn31 0/2, libstage 3/4, w3Sig31 3/4, w3Sig31t 4/5, w3Tower 11/13 | list31-fill-tests-bc43db166/ |
 | stand-in re-pick (KIT-W3a's pickStandIn.mts, as dd6455a52 did; paths pointed at the scratch tree) | seed 7, list index 1 (seed 4, index 0, is now a reroll); standIn31 2/2 EXIT 0 | list31-fill-standIn31-repick*.{txt,diff} |
 
-The reds, read from the logs (KNOWN / NEW by the A/B, when it ends):
-- libstage test 3 'clean on both = listed' (seeds 1-12): libstage calls all 12 clean on both settings; the list holds 4 7 9 11 2 3 5 10.
-  (a) 1, 6, 8, 12 were refused by the list's finish probe, which libstage does not run; (b) the list's order (old kept first, the lead's
-  ruling) is not ascending and the test's deepEqual counts order. An engine-tool contract question for the lead; no test changed.
-- w3Sig31 / w3Sig31t: the PLANTED 'drop the box's two bricks' tests (signature short 4 vs 5; slots 8 vs 10). w3Tower: 'w3-root-down is laid
-  by no roll of 3-1's trimmed code' and its PLANTED twin. They roll seeds 1-4 by the search, not the list.
+The reds: named in the step-2 table above.
 
 ## The line (each merge pushed; never rebased, never force-pushed)
 | step | head | what | CHECKED |
