@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 1:16 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 1:24 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's page: `reference/archive/status/2026-12-03.md`.
@@ -68,6 +68,9 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   1:15 PM ENG-ROUTE-a (c) FINAL (REPORTED): t-eng-route fa49cf13; 35 other stages x 10 rolls: route hash and seconds 350/350
   identical; rollGuard W1/2/4 27/27, 3-2..3-9 8/8, 3-1 on t-ready-31 fail -> pass; tierBots 9/9; tsc 0. Rulings repeated 1:16 PM
   (scope down towers only; 'everywhere' a later job; read-ahead not counted). REL-W3 told 1:16 PM to merge t-eng-route now.
+  1:17 PM REL-W3: t-eng-route merged into t-w3 (4bb58c726; tsc 0, routeFalls 9/9; no game file changed). 1:24 PM ENG-ROUTE-a
+  CLOSED: head 66b396350, 1 h on a 2 h budget; rulings in its REPORT.md; archive when idle. Open items it left: the expert bot's
+  3-1 rescues; 'everywhere' scope; sporeBots gives no result in 20 min on base or fix; darkBots and the suite not run.
   Next check-in: trig_01JPbMJ8jzSzPHtKw5YWJB33 at 1:47 PM.
   1:16 PM REL-W3 (REPORTED): first playable frame, t-w3 vs Matt's link, 2 runs each: same within ~0.5 s on 1-1 N, 3-2 N/E,
   3-1 E; 3-1 N none on t-w3 (ENG-THORN's). OPEN ITEM: 3-1 takes ~9 s to start on BOTH builds (others 4-6 s); re-time after thorn.
