@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:26 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:27 PM ET.
 
 Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REPORTED = a helper said so.
 
@@ -16,7 +16,7 @@ Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REP
   that level's task. So the direct way was fast, and what it made is not proven fair. The trial has to count the polish too.
 - MATT 7:19 PM: "I have played the whole game and beat the whole game. So every level is beatable." So the 0-of-6 levels above
   are the bots not knowing those levels' tasks, not broken levels.
-- THE LEAD'S CALL (told Matt 7:21 PM; his to overrule): 3-1 finishes on the engine. After 3-1 NO level is remade into the engine;
+- THE LEAD'S CALL (told Matt about 7:19 PM; his to overrule): 3-1 finishes on the engine. After 3-1 NO level is remade into the engine;
   a level is improved directly. 3-2 is first, Friday, clock on, one builder, from the live hand-built 3-2.
 - MATT 7:20 PM, WHY the remake began: "the game was too repetitive. I wanted to make it so that every level was unique."
   So the job per level is: make it unique, directly in that level. (The lead's read: a level maker produces sameness; unique
@@ -27,10 +27,10 @@ Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REP
   its world), `reference/plans/PLATFORMER-100.md` (his 100 side-scrollers, a pick list), `reference/plans/WORLD-MAP.html`.
   THE DIRECT WAY: a level's page names its 2-3 moments from those lists; one builder builds them INSIDE that level, our own
   rainforest version, never a recreation; a later level copies and changes, nothing shared.
-  ASKED MATT 7:30 PM, not answered: A one hand-made layout per level (lead's pick) / B a few, picked at random / C a fresh
+  ASKED MATT about 7:24 PM, not answered: A one hand-made layout per level (lead's pick) / B a few, picked at random / C a fresh
   layout every play (today's way; the proven-layout lists exist because of it).
 - DIRECT-32 BRIEF READY, NOT SENT: `reference/handoffs/briefs-1203/direct32.txt` (fill {LAYOUT_RULING} from Matt's answer and
-  {LEAD}). Base origin/t-build-32 2d846198e, branch t-direct-32 (free at 7:35 PM), Fable high, tags sloths-team + engine-fable.
+  {LEAD}). Base origin/t-build-32 2d846198e, branch t-direct-32 (free at 7:26 PM), Fable high, tags sloths-team + engine-fable.
   The level's page: `reference/design/3-2.md` on origin/t-design-31-32 (pages for 3-1..3-9 and the hidden stage exist on
   t-design-31-32, t-design-33-35, t-design-36-39). CHECKED: the root (types.ts:520 Rope.look), the prowler's sight up, lit =
   seen and its leap (src/game/predators/) are in the engine itself on that base, not only in the level maker.
@@ -59,8 +59,8 @@ Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REP
 2. READY-31-a session_01FhBbYJZERRfYE8Jp56p4Eh (Opus high). Base release-0.10.6 0721eec5e, branch t-ready-31. The suite's red list;
    the dark-bot tests lay 3-1 as listed; World 3 art at drawn size and 3-1 into the speed check; a before/after pair for the lead.
    7:04 PM REPORTED: rootBots 3/3 on 484e5e86a (pushed 66112e1c8). Owed: the red table for shards 2-6, drawcheck alone.
-3. READY-32 session_01FhBbYMrCyMbdduA8uvceYK: DONE 7:22 PM, stopped. t-build-32 b99d45439, report
-   `reference/qa-reports/READY-32/REPORT.md` (CHECKED: the lead opened it). Archive after a fresh get_session shows idle.
+3. FREE. (READY-32 session_01FhBbYMrCyMbdduA8uvceYK: done 7:22 PM, $1.90 this turn, archived by the lead after a fresh look.) t-build-32 b99d45439, report
+   Its report: `reference/qa-reports/READY-32/REPORT.md` on t-build-32 b99d45439 (CHECKED: the lead opened it).
 4. PERCH-e session_01FhBbYM6QhtHnXRguchd4nj. The trunk-top fix 6b0455673 (CHECKED: the lead opened the before/after sheet for
    1-4, 5-8, 3-1, 4-2, 9-1, 10-1). Finishing its checks (463k context, $20.26 at 6:53 PM), then FREEZE. Lands on the engine line Friday morning.
 - Idle, not archived: REL-0106 session_01FhBbYMi3aZjUgJfEFzVQDJ (its record says unpushed work; its three heads ARE on the remote,
@@ -105,4 +105,5 @@ The wall band trim d581d2576 (breaks listed 3-1 seeds 4 and 7); the intro rise w
 ## The lead's own misses (12-03)
 Typed a time before reading the clock (fixed next commit). Three commits outside the commit script. A brief that named a branch
 that already existed (corrected by message in two minutes; now: check the name is free before starting a helper).
-Showed Matt the 11-27 measure as if it were the total.
+Showed Matt the 11-27 measure as if it were the total. Tonight: typed times a few minutes ahead of the clock in this page and in
+commit titles (page fixed; from now every time on this page comes from `date` and commit titles carry no time).
