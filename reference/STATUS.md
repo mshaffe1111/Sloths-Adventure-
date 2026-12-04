@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:27 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:38 PM ET.
 
 Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REPORTED = a helper said so.
 
@@ -75,6 +75,10 @@ Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REP
 - The suite on 0721eec5e, shard 1 of 6 (CHECKED in the log): rootBots 356; sporeBots 367-373; towerBeds 377 (draft row, fix
   ruled); w3Sig31t 439; rollGuard 605 ('7 s for a quick player, needs 100' on every sampled 3-1 roll); stageModes 655.
   RULED: let all 6 shards finish; no edits; one table by class OLD-FACT / REAL / UNKNOWN; trace rollGuard and rootBots first.
+- THORN BEDS, class REAL (found 7:38 PM ET): on EVERY listed 3-1 layout (600 of 600 beds, REPORTED by READY-31-a's count; the lead
+  opened the still `reference/qa-reports/READY-31-a/stills/thornbed-list1-normal-up.jpg` on t-ready-31 54be1b980) the brambles
+  sit across a gap with no painted ledge under most of them. w3Thorns.test.ts:121 and :150 are red on 0721eec5e. READY-31-a is
+  naming the commit that removed the ledges; nothing edited yet. This must be fixed before 3-1 ships.
 - darkHarness's 12 pinned roll hashes: RULED removed (a snapshot of a left-behind base; the lock owns roll movement), only if every
   test that plays the toy is green first.
 - Then: one release session merges lanes 1 and 2, rebuilds 3-1's layouts once, runs the full set. The lead plays it. Matt pushes.
