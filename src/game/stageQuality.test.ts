@@ -10,6 +10,7 @@ import type { GeneratedStage } from './stageGenerator.ts';
 import { checkLanes, validateAsJudged, validateStage } from './levelCheck.ts';
 import { measureStage } from './stageMetrics.ts';
 import { isGen2Stage } from './gen2/game.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
 import { gen2Model } from './gen2/pipeline.ts';
 import { fastFloor, FLOOR_FAST, FLOOR_TYPICAL, MODEL_FAST, MODEL_TYPICAL, modelStage, targetSeconds } from './stageTime.ts';
 
@@ -21,7 +22,9 @@ const ascents = levels.filter((l) => l.objectiveType === 'ascent');
  * are built from sections instead, and held to STAGE-RULES by src/game/gen2's tests and the inspector
  */
 // (the old generator's stages: builtOnGen2, the one definition; 1-1 rolls on gen2 and its own tests judge it)
-const oldGen = horizontal.filter((l) => !builtOnGen2(l));
+// (nor a direct level, direct/registry.ts: one hand-made file, no generator: its forks, flags and looks are its file's, and its own bar
+//  is directLevel32.test.ts)
+const oldGen = horizontal.filter((l) => !builtOnGen2(l) && !DIRECT_LEVELS[l.id]);
 
 /** a fixed spread of layout variants (null is the designed layout) */
 const VARIANTS = [null, 371001, 664213];

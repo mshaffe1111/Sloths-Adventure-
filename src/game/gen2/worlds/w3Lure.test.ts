@@ -22,6 +22,12 @@ import { LURE } from '../../predators/lure.ts';
 import { newFall, type FallState } from '../../heroNoise.ts';
 import { zoneEffect, type Zone } from '../../zones.ts';
 import type { CastPlay } from '../../castPlay.ts';
+import { DIRECT_LEVELS } from '../../direct/registry.ts';
+
+// (the lure toys play on 3-2's ROLLED draft row through the stage loader. 3-2 is now a direct level (direct/registry.ts, which the
+//  loader asks first), so here the rolled row is asked for by taking 3-2 out of the registry for this file's own process. These toys
+//  move to a row of their own when the rolled 3-2 is deleted: reference/qa-reports/DIRECT-32/REPORT.md)
+delete DIRECT_LEVELS['3-2'];
 import type { LurePost } from '../../predators/lure.ts';
 import type { SoundPost } from '../../castPlay.types.ts';
 import type { Enemy, Platform } from '../../types.ts';

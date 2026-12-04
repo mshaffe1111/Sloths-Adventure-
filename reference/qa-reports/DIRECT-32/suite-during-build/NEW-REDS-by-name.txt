@@ -1,0 +1,32 @@
+base reds 73 mine so far 102
+NEW (red on mine, not in the base list): 29
+  + 3-2: every sampled roll is long enough and passes the level check
+  + checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)
+  + each find sits in its own stage, on ground the player can reach, clear of the start and exit
+  + easy: fewer animals, a goal that still can be met, and a heart at every flag
+  + every flower, fruit and leaf in every stage is somewhere he can get it
+  + every horizontal stage is built around a core idea
+  + every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+  + every ordinary stage has one to three forks, apart from each other, and not in the opening or the final approach
+  + every sheet a built stage draws is in its preload list, for every stage and roll 1-3 (QA 2026-10-29: blank waits at 80, 179, 201 and 650 s)
+  + every shipped level passes the reachability validator
+  + every stage the game builds keeps the petal rules (Worlds 1-10, Normal and Easy, rolls 1-2)
+  + every zone stage passes the validator (waitable, jumpable, nothing hostile inside)
+  + from the third mission on, every stage pays its core idea off
+  + in play: a 400 px drop onto moss wakes nothing; onto stone it wakes World 3's sleeping ocelot 300 px off
+  + in play: a punch on the stone rings it; World 3's ocelot comes to look, under the stone; the punch makes ONLY the stone's sound
+  + in play: his punch wakes World 3's ocelot asleep within 240 px; one 300 px off sleeps on
+  + in play: rung, cleared: called onto the patch with no cloud, it looks, and on the cloud (out 0.3 s) it yawns home
+  + no stage before 4-7 needs the leaf
+  + no stage needs a rope before the skill is guaranteed, and every stage stays beatable
+  + on the generated stages of every world the plan meets the variety targets
+  + one ring per call: rung again while its call is out the stone hums and makes no sound; back on its round, it rings again
+  + planted: his punch off the channel (the seam drops it) -> the sleeper 200 px off sleeps on
+  + planted: the clock gate off -> it is taken the moment it reaches the patch, with no cloud
+  + planted: the ground's quiet ignored (the cast hears every landing as on stone) -> the sleeper by the moss wakes
+  + planted: the stone silent -> it never comes, and is never taken
+  + planted: the stone's emitter off (a struck stone makes no noise) -> World 3's ocelot never comes
+  + platforms come in at least four styles per stage and no style is over 40% of the thin platforms
+  + random layout variants are always beatable, and the same variant gives the same layout
+  + random layouts still place the find almost every time and stay beatable
+in the base list, not red on mine (so far): 0

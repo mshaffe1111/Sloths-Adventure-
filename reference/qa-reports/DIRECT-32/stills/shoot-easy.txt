@@ -1,15 +1,15 @@
-BUILT upright {"stage":"3-2","easy":true,"roots":7,"animals":5,"width":18020}
-shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b00-arrive-upright.jpg {"x":300,"y":730,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
-shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b01-teach-upright.jpg {"x":1500,"y":684,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
-shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b05-prowler-upright.jpg {"x":5500,"y":504,"hanging":true,"lit":false,"hearts":5,"prowlers":["rest@5458f1"]} 
-shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b07-twist-root-upright.jpg {"x":8760,"y":504,"hanging":true,"lit":false,"hearts":5,"prowlers":["rest@8613f-1"]} 
-shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b09-glow-lit-upright.jpg {"x":13260,"y":504,"hanging":true,"lit":true,"hearts":5,"prowlers":["rest@13123f1"]} 
-shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b10-den-patch-upright.jpg {"x":16700,"y":504,"hanging":true,"lit":false,"hearts":5,"prowlers":["rest@16564f1"]} 
-BUILT sideways {"stage":"3-2","easy":true,"roots":7,"animals":5,"width":18020}
-shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b00-arrive-sideways.jpg {"x":300,"y":730,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
-shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b01-teach-sideways.jpg {"x":1500,"y":684,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
-shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b05-prowler-sideways.jpg {"x":5500,"y":504,"hanging":true,"lit":false,"hearts":5,"prowlers":["rest@5374f-1"]} 
-shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b07-twist-root-sideways.jpg {"x":8760,"y":504,"hanging":true,"lit":false,"hearts":5,"prowlers":["rest@8784f-1"]} 
-shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b09-glow-lit-sideways.jpg {"x":13260,"y":504,"hanging":true,"lit":true,"hearts":5,"prowlers":["rest@13123f1"]} 
-shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b10-den-patch-sideways.jpg {"x":16700,"y":504,"hanging":true,"lit":false,"hearts":5,"prowlers":["rest@16564f1"]} 
+BUILT upright {"stage":"3-2","easy":true,"roots":7,"animals":5,"width":17060}
+shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b00-arrive-upright.jpg {"x":300,"y":770,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b01-teach-upright.jpg {"x":1500,"y":724,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b05-prowler-upright.jpg {"x":5330,"y":490,"hanging":true,"lit":false,"hearts":5,"prowlers":["rest@5312f1"]} 
+shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b07-root-end-upright.jpg {"x":8030,"y":490,"hanging":true,"lit":false,"hearts":5,"prowlers":["rest@8522f-1"]} NO PROWLER CAME NEAR (40 s)
+shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b09-glow-lit-upright.jpg {"x":12690,"y":490,"hanging":true,"lit":true,"hearts":5,"prowlers":["rest@12612f1"]} 
+shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b10-den-patch-upright.jpg {"x":15830,"y":490,"hanging":true,"lit":false,"hearts":5,"prowlers":["rest@15682f-1"]} 
+BUILT sideways {"stage":"3-2","easy":true,"roots":7,"animals":5,"width":17060}
+shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b00-arrive-sideways.jpg {"x":300,"y":770,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b01-teach-sideways.jpg {"x":1500,"y":724,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b05-prowler-sideways.jpg {"x":5330,"y":490,"hanging":true,"lit":false,"hearts":5,"prowlers":["rest@5351f1"]} 
+shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b07-root-end-sideways.jpg {"x":8030,"y":490,"hanging":true,"lit":false,"hearts":5,"prowlers":["rest@8467f-1"]} NO PROWLER CAME NEAR (40 s)
+shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b09-glow-lit-sideways.jpg {"x":12690,"y":490,"hanging":true,"lit":true,"hearts":5,"prowlers":["rest@12600f-1"]} 
+shot /tmp/claude-0/s/440638321580/scratchpad/stillsF/3-2-easy-b10-den-patch-sideways.jpg {"x":15830,"y":490,"hanging":true,"lit":false,"hearts":5,"prowlers":["rest@15692f1"]} 
 EXIT 0
