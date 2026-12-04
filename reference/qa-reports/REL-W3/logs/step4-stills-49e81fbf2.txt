@@ -1,2 +1,4 @@
 3-2 normal: first still at 99 s; page errors 0, console errors 0, non-200 0, canvas 390x844; stills 3-2-normal-upright-a.png 3-2-normal-upright-b.png
 3-2 easy: first still at 100 s; page errors 0, console errors 0, non-200 0, canvas 390x844; stills 3-2-easy-upright-a.png 3-2-easy-upright-b.png
+3-1 easy: first still at 81 s; page errors 0, console errors 0, non-200 0, canvas 390x844; stills 3-1-easy-upright-a.png 3-1-easy-upright-b.png
+  [52 s] 3-1 normal: the page does not answer (busy); page errors so far 0

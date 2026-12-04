@@ -167,3 +167,4 @@ ok 28 - a switch back to Easy ends the easing
   duration_ms: 0.123713
   type: 'test'
   ...
+CUT Fri Dec  4 12:44:53 EST 2026 by REL-W3: the last files (easyMode, finds, flowerReach, then the rest of the every-stage files) were 22 min into 3-1 Normal's 24-seed search; the lead's 12:43 PM ruling (no every-stage run on this line until ENG-THORN lands). NOT a result past the 28 ok lines above.

@@ -1,7 +1,12 @@
 # REL-W3: one line = 3-1's release line + t-ready-31 + direct 3-2 + the stump fix (branch t-w3)
 
 ## EXACT NEXT STEP (stamped STAMP by `TZ=America/New_York date`)
-NEXT
+WAITING for the lead's message. Then: merge t-eng-thorn and t-eng-route (by hash, the order the lead gives) onto t-w3 when the lead says,
+tsc after each; rebuild (`BASE_PATH=/Sloths-Adventure-/ npx vite build`, chunkcheck, `python3 tools/testlink/build.py "..."`), `node
+tools/testlink/smoke.mjs`, `node reference/qa-reports/REL-W3/stills.mjs` (3-1 Normal must now start), then step 5: the whole suite once
+(six shards, ENG-DROP-a's command) on a frozen worktree of that head. NOT on 49e81fbf2 (the lead, 12:43 PM ET: every every-stage test
+would run 3-1 Normal's 24-seed search and be thrown away when ENG-THORN lands). This build does NOT go on Matt's link (the lead's ruling:
+his link from a15fc4993 starts 3-1 Normal; this one does not).
 
 ## The line (each merge pushed; never rebased, never force-pushed)
 | step | head | what | CHECKED |
@@ -32,7 +37,10 @@ Proofs on 49e81fbf2:
 - (3) W1: 1-4 layout 1 piece 30 on a dev build of 49e81fbf2, Pokey settled by physics: grounded, his feet on the piece top 5891, frame 291 5849
   260x216, k 0.586, feet x 327 inside the walk span 292..378, the same numbers as ENG-PERCH-e's accepted still
   (stills/stump-w1-1-4-L1-p30-{up,side}.png, 390x844 and 844x390; logs/step3-stump-w1-*.txt EXIT 0). Opened: he stands on the stump's
-  top, no ghost vine, no block behind him. W8: W8SCAN
+  top, no ghost vine, no block behind him. W8: no still is possible: no World 8 stage draws a stump. ENG-PERCH-a's scan (its draw-rule model; my copy limited to World 8, the
+  new spans, `tools/perchscan-w8.mts`) on 49e81fbf2: 8-1..8-10, 16 layouts, both settings: **0 perch rows, 0 thin rows**, EXIT 0
+  (logs/step3-perchscan-w8-49e81fbf2.txt; World 8's fungus and roost pieces go to their own painters, protoArt.ts's branch loop). W8's row
+  is held by perchVine.test.ts (it replays W8's bake), green above.
 
 ## Step 4: the build for Matt's link (head 49e81fbf2)
 STEP4
