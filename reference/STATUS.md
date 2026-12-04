@@ -33,7 +33,8 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   and fall home + P2 Dot; tune unnamed). 3-5 = A board's mix (P1 roof vine + P2 'hunting: open stillness not enough' + P3 numbers).
   3-6 = A board's mix WITH THE LEAD'S CHANGE (the right fern glints in Dot's light, not stillness). 3-7 = A board's mix WITH THE
   LEAD'S CHANGE (key: dark ledges always there, faint glints show them; not stillness). 3-8 = A board's mix (P1 shaft + P3 rules +
-  P2 heart). 3-9: board running.
+  P2 heart). 3-9 (2:11-2:12 PM) = A board's mix (P1 bat, pangolin mum+pup, blind salamander, collared jaguar cub endured; P3 rules
+  and ending), beat 9 = the FRIENDS' CHIMNEY (not the chamber), the cub's thorn collar KEPT (sets up the Iron Pact). All seven picked.
 - BOARD-34 (3-4, Rayman Legends) session_01FhBbYKQmDQfkfx6QW7dWTK DONE 1:02 PM (9 min): t-board-34 34632e021,
   `reference/design/v2/3-4.md`; mix P3 'Hum Along' (threads one creep-beat apart, 81 px = 85 px/s x 0.95 s) + P1 pitch-is-height
   and the fall home + P2's Dot in the light; story flag: name the tune Meeca's lullaby? (board + lead: no, World 6 keeps it). Page
@@ -55,7 +56,8 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   glow-bead; mix P1 'Throw the Light, Follow the Light' (the shaft: every light is a ledge, puzzleKit light-only ledge) + P3's rules
   (the cradle, a miss rolls back, floor ~2:15) + P2's 'the light leads, the sloth follows'. Flags: all three anchored on the expert's
   move (lead: decline the bounce-off-backs extra pitch, it is Ori's idea Matt passed over); Prowler's eyes felt in 3-8. Page HELD.
-- BOARD-39 (3-9, Undertale) session_01FhBbYML4VJt4HHkwNPURxT, Opus high, t-board-39, started 1:54 PM. The last board.
+- BOARD-39 (3-9, Undertale) session_01FhBbYML4VJt4HHkwNPURxT DONE 2:09 PM: t-board-39 7ef10ffcf, `reference/design/v2/3-9.md`.
+  Biggest W3 art bill (4 new painted creatures) + the want kit (L, engine line): price both before builders.
 - LANES LOOKED AT 1:04 PM (CHECKED, the lead read the diffs): t-eng-thorn 411f3f598 (pipeline.ts shelf when no pit painter;
   promises11 hazard.untaught measured along a tower's way; w3ThornGaps31 re-shows the thorns; protoArt bankOpen hung bank is no
   wall) and t-eng-route ee54bb1de (tools/inspect only: route.ts fall sweep + fall cap on down towers, root creep, dark rims;

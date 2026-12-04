@@ -44,5 +44,8 @@ told to Matt before the rest run.
 - 3-7 Metroid: A, the board's mix with the lead's change: the key is dark ledges that are always there, faint glints show them (P3's Echo
   Well), not stillness.
 - 3-8 Klonoa: A, the board's mix (3-8.md section 6, t-board-38): P1's shaft (throw it up, follow it up) + P3's rules + P2's heart.
-- 3-9 Undertale: board running.
+- 3-9 Undertale (2:11-2:12 PM): A, the board's mix (3-9.md section 6, t-board-39): P1's bat, pangolin mum and pup, blind salamander
+  and the collared jaguar cub you endure + P3's rules (one calmed sign, cheap 'not that', Dot points) and ending (everyone runs out,
+  Pokey walks in). Beat 9 = P1's friends' chimney, not the chamber. Story: the cub's thorn collar is KEPT (sets up the Iron Pact).
+  Cost to price first: four new painted creatures and the want kit (L).
 Every new Dot/Pokey line still needs Matt's yes; none is in the game.
