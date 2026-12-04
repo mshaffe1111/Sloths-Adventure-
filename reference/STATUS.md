@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 12:32 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 12:43 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's page: `reference/archive/status/2026-12-03.md`.
@@ -33,6 +33,10 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   pit painter, so the hurt floor is never drawn (pipeline.ts:3128-3140, protoArt.ts:1703); the untaught-drop refusal measures a
   DOWN tower by x (promises11.ts:157-168); GO on both, stop if any stage outside 3-1 moves. REL-W3: t-w3 37ec4d761 (3-1 line +
   t-ready-31 + direct 3-2, tsc clean); the stump recipe drops 4 catalog cells (W1/W8 walk spans): RULED land them (A).
+  12:38 PM REL-W3 (REPORTED): t-w3 49e81fbf2 = stump fix landed (W1/W8 walk spans kept), build 417 files, smoke OK; BUT 3-1
+  NORMAL NEVER STARTS on that build (24-seed search, then the throw ENG-THORN owns). CHECKED by the lead: Matt's current link
+  (a15fc4993) starts 3-1 Normal fine. RULED: t-w3 NOT published until ENG-THORN lands; REL-W3 holds the suite till then.
+  So the stump fix reaches Matt's link WITH the fixed 3-1, not this morning (promise moved; tell Matt).
   When REL-W3 sends its step-4 head: the lead replays 3-1 and 3-2 there, then publishes the link. Check-in every 30 minutes.
 - DIRECT-32 cost $35.67 (CHECKED: get_session), 2 h 11 min.
 
