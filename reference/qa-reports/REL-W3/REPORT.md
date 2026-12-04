@@ -86,6 +86,9 @@ thrown away when ENG-THORN lands. It runs once, after t-eng-thorn and t-eng-rout
 - 3-1 Normal's seed walk (ENG-THORN, ENG-ROUTE-a): see step 4.
 
 ## Slips (mine)
+- 1:50 and 2:03 PM ET: told the lead every 3-1 refusal on 8ff568bf and t-w3 was 'no way to the exit', reading seedlist's count line, which
+  labels EVERY finish-probe refusal that way (the probe also refuses by 'the first climb-down is not an introduce'). Corrected at 2:38 PM;
+  the runs that logged reasons (b14816cd2, bc43db166) used a scratch copy of seedlist.ts that prints each refusal.
 - Started step 3's edits in the tree while step 2's tests ran on it: that run was CUT (logs/*-CUT-mixed-tree.txt) and re-run in a clean
   worktree. Every run since is in a worktree or on a tree nothing edits.
 - My 12:38 PM message to the lead was stamped "12:50 PM": a typed time, not `date`'s.
