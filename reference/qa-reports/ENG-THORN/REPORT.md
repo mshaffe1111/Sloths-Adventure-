@@ -42,6 +42,17 @@ not run. REL-W3 found it: 45 of the 100 old seeds kept on 8ff568bf.
 | 3-1 yield, seeds 1-24 (CLEAN at the lay only: this is not the finish probe) | 34861eb7 | NORMAL: clean 24 of 24 (100%); EASY: clean 24 of 24 (100%); EASY ONLY 0 rolls | yield-3-1-34861eb7.txt |
 | 5 stills, before and after | 8ff568bf / 34861eb7 builds | stills-1204/standin-easy-vine-BEFORE-up/-side.jpg, -AFTER-up/-side.jpg: Play's first layout (the stand-in, seed 4), Easy. Before: the vine at x 1154 ends on wood x 882..1242 between the moss bed and the wall. After: the lip is 882..922 and the vine runs on to a catch at y 2958 | pocketfind-before.txt, -after.txt |
 
+**The two seeds refused on my head and kept on t-ready-31 (the lead's question, 2:38 PM): NOT a bed, NOT a lip. Another hole in the
+lay, named, NOT fixed (no GO): the tower's own catches close a signature brick's way down** (deadend-225-easy.txt, deadend-200-normal.txt):
+- 225 Easy: the floor at y 6851/6852 runs WALL TO WALL: the lay's catches #195 x 0..59, #182 59..588, #155 588..691 (@6851) lie level
+  with the storey's own #51 691..900, #50 900..1243, #108 1243..1280 (@6852). The curtain-drop brick's own drop, off #51's left end
+  down 282 px to #52 (x 373..680 @7134), is gone: he walks onto the catches instead. No vine goes through. 108 pieces reached, none lower.
+- 200 Normal: a run of the lay's catches x 311..1280 @10224 (#172, #163, #164, #189, #203, to the right wall) lies under the
+  spray-drop brick's shelf #68 (224..368 @10114) and over its landing #69 (424..699 @10347). He steps off #68 onto the run; the storey
+  at y 10347 (x 0..915), 123 px under it, is never reached. The run's one end not at a wall is its left end at x 311, under the shelf
+  he came off; why the probe's step, walk and jump off that end reach nothing on the real engine is NOT traced.
+- t-ready-31 has the same family (its 'no way' verdicts at y 4528, 8908 and others have no bed near either).
+
 Named plainly: (a) the stills are the stand-in's spot, not seed 14's: I could not make the page build seed 14 by layout number; seed
 14 is held by the test instead. (b) The residual 'no way to the exit' (7 verdicts on 6 seeds) is NOT traced: deep spots with no bed
 level with them; t-ready-31 has the kind too (19 verdicts). It is an engine-line item of its own. (c) NOT RUN on the final head:
@@ -157,5 +168,5 @@ game code; 8ff568bf differs by comments only.
   in a tower (a lip, a shelf) is route wood to the lay until a rule says otherwise: probe the finish before calling a lay change done.
 
 ## Hours and cost
-Clock 12:13 PM to 2:48 PM ET, Fri Dec 4: 2 h 36 min of a 3 h budget (part 1 done at 1:58 PM; part 2 from the lead's 1:52 PM message).
+Clock 12:13 PM to 2:50 PM ET, Fri Dec 4: 2 h 41 min of a 3 h budget (part 1 done at 1:58 PM; part 2 from the lead's 1:52 PM message).
 Cost: get_session shows no cost field (model and effort only: high); the lead's session list has it.
