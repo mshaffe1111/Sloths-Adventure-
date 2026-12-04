@@ -1,0 +1,151 @@
+
+3-1-sky land ?layout=null spot 0 (x 436, y 9869, camera -9,9378): drawImage 7.23 screens a frame
+  2.169 screens  8.0 draws  src/game/scenery.ts:2085 (drawFitted)
+  1.000 screens  18.0 draws  src/game/protoArt.ts:2235 (drawGroundChunks)
+  1.000 screens  1.0 draws  src/game/scenery.ts:2392 (drawVignette)
+  1.000 screens  1.0 draws  src/game/zoneArt.ts:751 (drawDarkness)
+  0.913 screens  1.0 draws  src/game/glowSkyArt.ts:73 (drawGlowSky)
+  0.394 screens  1.0 draws  src/game/scenery.ts:1510 (lanePool)
+  0.342 screens  8.0 draws  src/game/scenery.ts:2089 (drawFitted)
+  0.148 screens  63.0 draws  src/game/protoArt.ts:979 (drawBranchArt)
+  0.081 screens  19.0 draws  src/game/w3Art.ts:186 (drawGlowworm)
+  0.041 screens  3.0 draws  src/game/life.ts:808 (renderSwayLeaves)
+  0.034 screens  12.0 draws  src/game/envPlants.ts:70 (glowDot)
+  0.018 screens  2.0 draws  src/game/protoArt.ts:618 (blit)
+  0.017 screens  11.0 draws  src/game/readable.ts:90 (drawAura)
+  0.016 screens  11.6 draws  src/game/scenery.ts:2571 (renderWeather)
+  0.014 screens  1.0 draws  src/game/sheetBake.ts:125 (drawSheet)
+  0.012 screens  24.0 draws  src/game/stageArt.ts:178 (drawCheckpointArt)
+  0.008 screens  1.0 draws  src/game/stageArt.ts:120 (glow)
+  0.007 screens  2.0 draws  src/game/readable.ts:87 (drawAura)
+  0.006 screens  2.0 draws  src/game/readable.ts:90 (drawAura)
+  images drawn (draws a frame):
+    30.0  w3.webp
+    25.0  canvas 124x192 <- stage-art.webp
+    18.0  canvas 386x386 <- w3.webp
+    13.0  canvas 128x128 <- (drawn in code)
+    11.6  canvas 64x64 <- (drawn in code)
+    10.0  w3-props.webp
+    3.0  canvas 1300x801 <- w3-mid.webp
+    3.0  canvas 48x48 <- w3-mid.webp
+    3.0  canvas 1550x841 <- w3-near.webp
+    3.0  canvas 48x48 <- w3-near.webp
+    3.0  canvas 96x96 <- (drawn in code)
+    2.0  canvas 1948x961 <- w3-far.webp
+    2.0  canvas 48x48 <- w3-far.webp
+    2.0  canvas 360x360 <- (drawn in code)
+
+3-1-sky land ?layout=null spot 1 (x 545, y 9946, camera 100,9536): drawImage 7.32 screens a frame
+  2.167 screens  5.0 draws  src/game/scenery.ts:2085 (drawFitted)
+  1.000 screens  18.0 draws  src/game/protoArt.ts:2235 (drawGroundChunks)
+  1.000 screens  1.0 draws  src/game/scenery.ts:2392 (drawVignette)
+  1.000 screens  1.0 draws  src/game/zoneArt.ts:751 (drawDarkness)
+  0.972 screens  1.0 draws  src/game/glowSkyArt.ts:73 (drawGlowSky)
+  0.426 screens  1.0 draws  src/game/scenery.ts:1510 (lanePool)
+  0.341 screens  5.0 draws  src/game/scenery.ts:2089 (drawFitted)
+  0.148 screens  59.3 draws  src/game/protoArt.ts:979 (drawBranchArt)
+  0.068 screens  15.0 draws  src/game/w3Art.ts:186 (drawGlowworm)
+  0.062 screens  3.0 draws  src/game/life.ts:808 (renderSwayLeaves)
+  0.034 screens  20.0 draws  src/game/envPlants.ts:70 (glowDot)
+  0.017 screens  11.0 draws  src/game/readable.ts:90 (drawAura)
+  0.014 screens  11.9 draws  src/game/scenery.ts:2571 (renderWeather)
+  0.012 screens  24.0 draws  src/game/stageArt.ts:178 (drawCheckpointArt)
+  0.011 screens  1.0 draws  src/game/sheetBake.ts:124 (drawSheet)
+  0.008 screens  1.0 draws  src/game/stageArt.ts:120 (glow)
+  0.007 screens  1.0 draws  src/game/readable.ts:87 (drawAura)
+  0.007 screens  2.0 draws  src/game/protoArt.ts:618 (blit)
+  0.006 screens  1.0 draws  src/game/readable.ts:90 (drawAura)
+  0.006 screens  1.0 draws  src/game/w3CapsArt.ts:110 (drawTrunkTop)
+  images drawn (draws a frame):
+    37.0  w3.webp
+    25.0  canvas 124x192 <- stage-art.webp
+    18.0  canvas 386x386 <- w3.webp
+    13.0  canvas 128x128 <- (drawn in code)
+    12.0  w3-props.webp
+    11.9  canvas 64x64 <- (drawn in code)
+    3.0  canvas 96x96 <- (drawn in code)
+    2.0  canvas 1300x801 <- w3-mid.webp
+    2.0  canvas 48x48 <- w3-mid.webp
+    2.0  canvas 1550x841 <- w3-near.webp
+    2.0  canvas 48x48 <- w3-near.webp
+    2.0  canvas 360x360 <- (drawn in code)
+    1.0  canvas 1948x961 <- w3-far.webp
+    1.0  canvas 48x48 <- w3-far.webp
+
+3-1-sky land ?layout=null spot 2 (x 897, y 10368, camera 136,9960): drawImage 7.36 screens a frame
+  2.167 screens  5.0 draws  src/game/scenery.ts:2085 (drawFitted)
+  1.000 screens  24.0 draws  src/game/protoArt.ts:2235 (drawGroundChunks)
+  1.000 screens  1.0 draws  src/game/scenery.ts:2392 (drawVignette)
+  1.000 screens  1.0 draws  src/game/zoneArt.ts:751 (drawDarkness)
+  0.943 screens  1.0 draws  src/game/glowSkyArt.ts:73 (drawGlowSky)
+  0.426 screens  1.0 draws  src/game/scenery.ts:1510 (lanePool)
+  0.341 screens  5.0 draws  src/game/scenery.ts:2089 (drawFitted)
+  0.131 screens  48.0 draws  src/game/protoArt.ts:979 (drawBranchArt)
+  0.076 screens  2.0 draws  src/game/protoArt.ts:1034 (drawPerchArt)
+  0.067 screens  3.0 draws  src/game/life.ts:808 (renderSwayLeaves)
+  0.057 screens  15.0 draws  src/game/w3Art.ts:186 (drawGlowworm)
+  0.032 screens  5.0 draws  src/game/protoArt.ts:618 (blit)
+  0.022 screens  4.0 draws  src/game/readable.ts:87 (drawAura)
+  0.021 screens  3.0 draws  src/game/vectorArt.ts:1010 (fillGlow)
+  0.019 screens  4.0 draws  src/game/readable.ts:90 (drawAura)
+  0.018 screens  12.6 draws  src/game/scenery.ts:2571 (renderWeather)
+  0.014 screens  2.0 draws  src/game/w3CapsArt.ts:110 (drawTrunkTop)
+  0.011 screens  1.0 draws  src/game/sheetBake.ts:124 (drawSheet)
+  0.009 screens  3.0 draws  src/game/sheetBake.ts:124 (drawSheet)
+  0.008 screens  24.0 draws  src/game/envPlants.ts:70 (glowDot)
+  images drawn (draws a frame):
+    27.0  w3.webp
+    24.0  canvas 386x386 <- w3.webp
+    12.6  canvas 64x64 <- (drawn in code)
+    10.0  w3-props.webp
+    9.0  canvas 96x96 <- (drawn in code)
+    4.0  canvas 128x128 <- (drawn in code)
+    3.0  canvas 54x60 <- petal.webp
+    2.0  canvas 1300x801 <- w3-mid.webp
+    2.0  canvas 48x48 <- w3-mid.webp
+    2.0  canvas 1550x841 <- w3-near.webp
+    2.0  canvas 48x48 <- w3-near.webp
+    2.0  canvas 360x360 <- (drawn in code)
+    2.0  canvas 260x366 <- w3.webp
+    2.0  w3caps.webp
+
+3-1-sky land ?layout=null spot 3 (x 640, y 10775, camera 136,10367): drawImage 7.75 screens a frame
+  2.167 screens  5.0 draws  src/game/scenery.ts:2085 (drawFitted)
+  1.000 screens  18.0 draws  src/game/protoArt.ts:2235 (drawGroundChunks)
+  1.000 screens  1.0 draws  src/game/scenery.ts:2392 (drawVignette)
+  1.000 screens  1.0 draws  src/game/zoneArt.ts:751 (drawDarkness)
+  0.943 screens  1.0 draws  src/game/glowSkyArt.ts:73 (drawGlowSky)
+  0.426 screens  1.0 draws  src/game/scenery.ts:1510 (lanePool)
+  0.341 screens  5.0 draws  src/game/scenery.ts:2089 (drawFitted)
+  0.148 screens  1.0 draws  src/game/protoArt.ts:1034 (drawPerchArt)
+  0.110 screens  27.0 draws  src/game/protoArt.ts:979 (drawBranchArt)
+  0.108 screens  4.0 draws  src/game/readable.ts:87 (drawAura)
+  0.093 screens  4.0 draws  src/game/readable.ts:90 (drawAura)
+  0.076 screens  1.0 draws  src/game/stageArt.ts:96 (blitAt)
+  0.072 screens  3.0 draws  src/game/life.ts:808 (renderSwayLeaves)
+  0.067 screens  1.0 draws  src/game/stageArt.ts:120 (glow)
+  0.034 screens  3.0 draws  src/game/protoArt.ts:618 (blit)
+  0.030 screens  8.0 draws  src/game/w3Art.ts:186 (drawGlowworm)
+  0.027 screens  20.0 draws  src/game/envPlants.ts:70 (glowDot)
+  0.019 screens  3.0 draws  src/game/vectorArt.ts:1010 (fillGlow)
+  0.017 screens  11.0 draws  src/game/readable.ts:90 (drawAura)
+  0.017 screens  11.6 draws  src/game/scenery.ts:2571 (renderWeather)
+  0.012 screens  24.0 draws  src/game/stageArt.ts:178 (drawCheckpointArt)
+  0.012 screens  1.0 draws  src/game/w3CapsArt.ts:110 (drawTrunkTop)
+  0.011 screens  1.0 draws  src/game/sheetBake.ts:124 (drawSheet)
+  0.009 screens  3.0 draws  src/game/sheetBake.ts:124 (drawSheet)
+  images drawn (draws a frame):
+    25.0  canvas 124x192 <- stage-art.webp
+    25.0  w3.webp
+    18.0  canvas 386x386 <- w3.webp
+    13.0  canvas 128x128 <- (drawn in code)
+    12.0  canvas 96x96 <- (drawn in code)
+    11.6  canvas 64x64 <- (drawn in code)
+    7.0  w3-props.webp
+    3.0  canvas 54x60 <- petal.webp
+    2.0  canvas 1300x801 <- w3-mid.webp
+    2.0  canvas 48x48 <- w3-mid.webp
+    2.0  canvas 1550x841 <- w3-near.webp
+    2.0  canvas 48x48 <- w3-near.webp
+    2.0  canvas 360x360 <- (drawn in code)
+    1.0  canvas 1948x961 <- w3-far.webp

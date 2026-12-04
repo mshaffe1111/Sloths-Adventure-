@@ -75,3 +75,33 @@ test('a fading veil carries the vignette at the veil\'s own strength of the mome
   assert.equal(one.length, 1);
   assert.ok(Math.abs(one[0].alpha - 0.84 * 0.4) < 1e-9, 'the veil alone, at its strength');
 });
+
+const { vignetteAlpha, liftUnderVignette, takeVignette } = await import('./scenery.ts');
+
+test('the vignette\'s strength as a number is the painted picture\'s own ramp, sideways and upright', () => {
+  // sideways 880 x 400: clear out to 0.55 x 400 = 220 from the middle, 0.3 at 0.78 x 880 = 686.4, a straight ramp between
+  assert.equal(vignetteAlpha(440, 200, 880, 400), 0, 'the middle is clear');
+  assert.equal(vignetteAlpha(440 + 219, 200, 880, 400), 0, 'clear inside the inner ring');
+  assert.ok(Math.abs(vignetteAlpha(0, 200, 880, 400) - (0.3 * (440 - 220)) / (686.4 - 220)) < 1e-9, 'the left edge, on the ramp');
+  assert.ok(vignetteAlpha(0, 0, 880, 400) < 0.3 && vignetteAlpha(0, 0, 880, 400) > vignetteAlpha(0, 200, 880, 400), 'the corner darkest, under the full 0.3');
+  // upright 400 x 880 the rings cross (inner 484 > outer 312): the picture is 0.3 inside the outer ring and clears toward the corners
+  assert.equal(vignetteAlpha(200, 440, 400, 880), 0.3, 'upright the middle carries the full strength');
+  assert.ok(vignetteAlpha(0, 0, 400, 880) < 0.01, 'and is clear by the corners');
+  assert.ok(vignetteAlpha(200, 440 + 400, 400, 880) < 0.3, 'and thins toward the top and bottom edges');
+});
+
+test('a glow mote under a carried vignette is lifted so its light is what it was over the vignette', () => {
+  // over the vignette a mote adds a; under it, it adds lifted x (1 - vignette): the same number
+  for (const [x, y, vw, vh] of [[10, 200, 880, 400], [440, 200, 880, 400], [200, 440, 400, 880], [30, 60, 400, 880]] as const) for (const a of [0.02, 0.4, 0.9]) {
+    const up = liftUnderVignette(a, x, y, vw, vh);
+    assert.ok(Math.abs(up * (1 - vignetteAlpha(x, y, vw, vh)) - a) < 1e-12, `(${x}, ${y}) of ${vw} x ${vh}, strength ${a}`);
+    assert.ok(up >= a && up < 1.3, 'never dimmer, never over two draws (0.9 / 0.7)');
+  }
+});
+
+test('only a world whose overlay weather is glow motes hands its vignette to the veil; rain, mist, embers and storms keep it where it was', () => {
+  // (World 3 spores, 6 and 8 fireflies: lifted exactly. World 4 mist, 9 embers, 10 storm: painted over the vignette, not lifted. 1, 2,
+  //  5 and 7: petals and leaves)
+  for (const w of [3, 6, 8]) assert.ok(takeVignette(w, VW, VH), `world ${w} hands it over`);
+  for (const w of [1, 2, 4, 5, 7, 9, 10]) assert.equal(takeVignette(w, VW, VH), null, `world ${w} keeps it`);
+});

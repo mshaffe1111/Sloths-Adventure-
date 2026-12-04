@@ -2361,6 +2361,25 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
   lanePool(ctx, look, world, vw, vh);
 }
 
+/** the screen-edge darkening: clear out to `inner` x the view's height from its middle, `a` strong at `outer` x its width (a ramp between) */
+const VIG = { inner: 0.55, outer: 0.78, a: 0.3 } as const;
+/** how strong the vignette is at (x, y) of a vw x vh view, 0..VIG.a: the painted picture's own ramp, as a number */
+export function vignetteAlpha(x: number, y: number, vw: number, vh: number): number {
+  const r = Math.hypot(x - vw / 2, y - vh / 2), r0 = vh * VIG.inner, r1 = vw * VIG.outer;
+  const t = r1 === r0 ? (r >= r0 ? 1 : 0) : (r - r0) / (r1 - r0);
+  return VIG.a * Math.min(1, Math.max(0, t));
+}
+/** which overlay weather a frame's vignette may be laid OVER (takeVignette): only the glow motes, which are added light, so a mote drawn
+ *  1 / (1 - vignette) brighter under the vignette is exactly the mote drawn over it (liftUnderVignette). Rain, mist, embers and a
+ *  storm are painted over the vignette, and a frame with them keeps the vignette where it was */
+const liftable = (w: Weather): boolean => w === 'spores' || w === 'fireflies';
+/**
+ * An added-light mote of strength `a` at (x, y), on a frame whose vignette lies over it: the strength to draw it at so it is as bright
+ * as when it was drawn over the vignette, a / (1 - vignette there). Over 1 it is drawn twice, 1 and the rest (added light sums).
+ */
+export function liftUnderVignette(a: number, x: number, y: number, vw: number, vh: number): number {
+  return a / (1 - vignetteAlpha(x, y, vw, vh));
+}
 let vigPic: HTMLCanvasElement | null = null;
 let vigKey = '';
 /** the screen-edge darkening's picture for a view: painted once into a small canvas (smooth, so it needs no detail), to be stretched over it */
@@ -2377,9 +2396,9 @@ function vignettePic(col: string, vw: number, vh: number): HTMLCanvasElement | n
     g.clearRect(0, 0, bw, bh);
     // the same gradient as before, in the small canvas's own units
     const k = bw / vw;
-    const vg = g.createRadialGradient(bw / 2, bh / 2, vh * 0.55 * k, bw / 2, bh / 2, vw * 0.78 * k);
+    const vg = g.createRadialGradient(bw / 2, bh / 2, vh * VIG.inner * k, bw / 2, bh / 2, vw * VIG.outer * k);
     vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(1, rgba(col, 0.3));
+    vg.addColorStop(1, rgba(col, VIG.a));
     g.fillStyle = vg;
     g.fillRect(0, 0, bw, bh);
     vigKey = key;
@@ -2387,15 +2406,17 @@ function vignettePic(col: string, vw: number, vh: number): HTMLCanvasElement | n
   return vigPic;
 }
 const vignetteCol = (world: number): string => darken(lookFor(world).sky[0], 0.6);
-/** the frame's vignette was taken (takeVignette): the next renderOverlay leaves it out, once */
+/** the frame's vignette was taken (takeVignette): the next renderOverlay leaves it out, once, and lifts its glow motes */
 let vignetteTaken = false;
 /**
  * TAKE a world's screen-edge darkening for this frame, as the picture to stretch over a vw x vh view: the frame's dark veil carries it
  * under itself (zoneArt.ts drawDarkness `under`), and the next renderOverlay does not draw it. The same picture renderOverlay
- * stretches. null with no canvas: nothing is taken, and renderOverlay draws it as always.
+ * stretches. The overlay's weather is drawn between the two, so the vignette now lies over it: its glow motes are lifted to stay as
+ * bright (liftUnderVignette). null, and nothing taken (renderOverlay draws it as always): no canvas, or a world whose overlay weather
+ * is not glow motes (`liftable`).
  */
 export function takeVignette(world: number, vw: number, vh: number): HTMLCanvasElement | null {
-  const pic = typeof document === 'undefined' ? null : vignettePic(vignetteCol(world), vw, vh);
+  const pic = typeof document === 'undefined' || !liftable(lookFor(world).weather) ? null : vignettePic(vignetteCol(world), vw, vh);
   vignetteTaken = !!pic;
   return pic;
 }
@@ -2461,14 +2482,15 @@ export function renderOverlay(ctx: CanvasRenderingContext2D, world: number, camX
   // quality made the whole picture suddenly lighter when the quality governor stepped down
   // (taken, takeVignette: a frame the dark veil is drawn over. The veil carries the vignette under it in its own small canvas: two soft
   // pictures each stretched over the whole screen were two full-screen draws a frame, a dark stage's dearest pair)
-  if (!vignetteTaken) drawVignette(ctx, vignetteCol(world), vw, vh);
+  const taken = vignetteTaken;
   vignetteTaken = false;
-  renderOverlayWeather(ctx, world, camX, vw, vh, time, lite, drift);
+  if (!taken) drawVignette(ctx, vignetteCol(world), vw, vh);
+  renderOverlayWeather(ctx, world, camX, vw, vh, time, lite, drift, taken);
 }
 
 /** the overlay's weather: the air's always, and the falling petals or leaves only when `drift` (renderOverlay's last step) */
-export function renderOverlayWeather(ctx: CanvasRenderingContext2D, world: number, camX: number, vw: number, vh: number, time: number, lite: boolean, drift: boolean) {
-  if (drift || !driftsBehind(world)) renderWeather(ctx, lookFor(world), world, camX, vw, vh, time, lite);
+export function renderOverlayWeather(ctx: CanvasRenderingContext2D, world: number, camX: number, vw: number, vh: number, time: number, lite: boolean, drift: boolean, underVignette = false) {
+  if (drift || !driftsBehind(world)) renderWeather(ctx, lookFor(world), world, camX, vw, vh, time, lite, underVignette);
 }
 
 /**
@@ -2523,7 +2545,7 @@ export function setWeatherAvoid(x: number, y: number) {
   setHeroScreen(x, y);
 }
 
-function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number, camX: number, vw: number, vh: number, time: number, lite = false) {
+function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number, camX: number, vw: number, vh: number, time: number, lite = false, underVignette = false) {
   const wrap01 = (v: number) => ((v % 1) + 1) % 1;
   const count = Math.max(0, Math.round((WEATHER_COUNT[world] ?? 10) * (lite ? 0.5 : 1)));
   if (count === 0) {
@@ -2589,6 +2611,17 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
         const R = (3.5 + m.s * 3.5) * (0.7 + pulse * 0.5);
         const a = 0.9 * pulse * laneClear(x, y, 0.1, 90);
         if (a < 0.02) continue;
+        // (a frame whose vignette lies over the motes, carried by the dark veil: each mote is lifted, so it is as bright as it was)
+        if (underVignette) {
+          const up = liftUnderVignette(a, x, y, vw, vh);
+          ctx.globalAlpha = Math.min(1, up);
+          ctx.drawImage(pic, x - R * 2.2, y - R * 2.2, R * 4.4, R * 4.4);
+          if (up > 1.004) {
+            ctx.globalAlpha = Math.min(1, up - 1);
+            ctx.drawImage(pic, x - R * 2.2, y - R * 2.2, R * 4.4, R * 4.4);
+          }
+          continue;
+        }
         ctx.globalAlpha = a;
         ctx.drawImage(pic, x - R * 2.2, y - R * 2.2, R * 4.4, R * 4.4);
       }
