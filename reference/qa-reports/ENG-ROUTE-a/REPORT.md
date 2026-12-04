@@ -4,7 +4,8 @@ Clock: started Fri 12-04 12:15 PM ET. Base origin/t-eng-dropair 8b9b7279a. Branc
 with no EXIT line is CUT, not a result).
 
 ## EXACT NEXT STEP
-1. The lead rules scope (B below): the fix is held to stages laid as a way DOWN and to gen2-laid darks. Nothing else moves.
+1. RULED by the lead, 1:00 PM ET: the fix stays held to stages laid as a way DOWN and to gen2-laid darks (B below); no read-ahead is
+   counted (A below). Nothing else moves. Merge this branch as it is.
 2. On the release line (t-w3), once ENG-THORN makes 3-1 Normal build and this branch is merged:
    `npx tsx --test src/game/rollGuard.test.ts` whole. 3-1's row must be green with no KNOWN entry. It is green today on the READY-31 line
    (origin/t-ready-31 b14816cd with this branch's three tool files laid over it): `logs/r31-rollGuard-31only-fix.txt`.
@@ -56,17 +57,20 @@ through 30 storeys, priced as a hop along a floor (0.54 s). Three misses, all in
 | sporeBots.test.ts | NO RESULT: on base and on fix alike it had written no test line after 11 minutes of CPU (it lays 3-1; READY-31 row 6 has it red 7 of 7 on 0721eec5e). Left to its 1,200 s limit; the log's last line says how it ended | `sporeBots-base-8b9b7279a.txt`, `sporeBots-fix-2e94435be.txt` |
 | tools/difficulty + tools/validate | `# tests 100 # pass 95 # fail 5`; the 5 are tools/validate/validate.test.ts:216, :537, :547, :555, :568, the same 5 red on 8b9b7279a alone (`# tests 43 # pass 38 # fail 5`): inherited (that file is on ciTests.known.json, CI does not run it) | `tests-difficulty-validate-2e94435be.txt`, `validate-base-8b9b7279a.txt` |
 
-## A. Bar 1's spread is not met, and why I did not pad the model
+## A. Bar 1's spread: NOT MET on 3-1 Normal (0.47-0.61 against 0.67-1.64). RULED by the lead, 1:00 PM ET: no padding
+In one line: the expert's 3-1 runs are not clean (pass false, 3-4 rescues, 'loop 10' at the rims), so they are no fair yardstick.
+OPEN ITEM for the engine line, not this job: the expert bot's rescues and rim loops on 3-1 (`logs/r31-expert-31normal.txt`).
 The model reads a quick player who is never rescued and stands at a dark rim only as long as its light takes to wake. Every bot run on 3-1
 is a troubled run: the expert on Normal ends `pass false` with 3-4 rescues and 54-63 dark rims crossed in 'loop 10'
 (`r31-expert-31normal.txt`); the middle bot on Easy has 1 to 9 rescues on every one of 12 seeds, and the ratio climbs as the rescues fall
 (the five runs with 1-2 rescues: 0.59, 0.67, 0.59, 0.62, 0.71; the runs with 7-9: 0.41 to 0.49). No clean bot run of 3-1 exists on either
 line to compare with. The bots also wait the stage rule's read-ahead at each rim (dark.ts DARK_AHEAD: 1 s Normal, 1.6 s Easy); the model
-does not count it. Counting it would add about 20-35 s: a ruling, not a fact.
+does not count it, and by the lead's ruling it stays uncounted (it would add about 20-35 s).
 
-## B. Scope, for the lead to rule
+## B. Scope. RULED by the lead, 1:00 PM ET: not now. LATER ITEM: "sweep + fall cap on every stage"
 The lead's checkpoint (a) ruling expected the sweep and the fall price on every stage, and many stages to move. I measured that and held
-the fix to down towers instead, because the route's LINE changes too, and the bots walk that line:
+the fix to down towers instead, because the route's LINE changes too, and the bots walk that line. It waits for a re-run of the bots'
+calibration:
 - sweep + fall price on every stage (an early cut of the sweep, before its no-threading rule; `logs/sweep-everywhere/table.txt`):
   4 stages move by more than 1 s (1-2 +2.15 s, 1-5 -2.00 s, 2-7 +3.10 s, 4-2 +2.28 s); the route's line changes on some roll of 17
   of the 35 stages (1-1 on 1 roll of 10).
@@ -76,8 +80,8 @@ the fix to down towers instead, because the route's LINE changes too, and the bo
 - an old test of this very fault is red on the base: validate.test.ts:537 ('he walks off an open end, never through it', the lead's
   11-04 ruling on 1-2). The everywhere cut at commit 65e29f55 turns it green (`logs/sweep-everywhere/validate-65e29f55.txt`:
   `# tests 43 # pass 39 # fail 4`).
-Turning it on everywhere is a few lines (the `laid` test at route.ts:295 and the `FALLS.has(stage)` price switches), but it needs
-tierBots' calibration, the seed lists' quiet line and the meter re-proven. My advice: a job of its own, not in today's release.
+Turning it on everywhere is a few lines (the `laid` test at route.ts:295 and the `FALLS.has(stage)` price switches); its bar is
+tierBots' calibration, the seed lists' quiet line (`seedlist --check`) and the meter, re-proven. A job of its own.
 
 ## Found, not mine
 - tools/validate/validate.test.ts: 5 tests red on the base, on no CI line (ciTests.known.json).
