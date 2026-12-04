@@ -1,0 +1,30 @@
+  noise (base vs base again) baseB-3-1-390x844-spot0.png: 1170x2532  same 98.77%  off by 1-2 0.12%  3-5 0.086%  6-12 0.1566%  over 12 25517 px  max 202  mean 0.422
+  noise (base vs base again)    over 5: x 955..1169  y 0..499
+fix3-3-1-390x844-spot0.png: 1170x2532  same 98.48%  off by 1-2 0.16%  3-5 0.115%  6-12 0.1931%  over 12 31116 px  max 210  mean 0.490
+   over 5: x 955..1169  y 0..499
+  noise (base vs base again) baseB-3-1-390x844-spot1.png: 1170x2532  same 96.92%  off by 1-2 0.40%  3-5 0.300%  6-12 0.5580%  over 12 53894 px  max 193  mean 0.754
+  noise (base vs base again)    over 5: x 605..1169  y 0..518
+fix3-3-1-390x844-spot1.png: 1170x2532  same 96.69%  off by 1-2 0.44%  3-5 0.327%  6-12 0.5959%  over 12 57735 px  max 193  mean 0.797
+   over 5: x 605..1168  y 0..494
+  noise (base vs base again) baseB-3-1-390x844-spot2.png: 1170x2532  same 100.00%  off by 1-2 0.00%  3-5 0.000%  6-12 0.0000%  over 12 0 px  max 0  mean 0.000
+fix3-3-1-390x844-spot2.png: 1170x2532  same 100.00%  off by 1-2 0.00%  3-5 0.000%  6-12 0.0000%  over 12 0 px  max 0  mean 0.000
+  noise (base vs base again) baseB-3-1-390x844-spot3.png: 1170x2532  same 97.54%  off by 1-2 0.37%  3-5 0.329%  6-12 0.5976%  over 12 34442 px  max 124  mean 0.404
+  noise (base vs base again)    over 5: x 315..877  y 0..521
+fix3-3-1-390x844-spot3.png: 1170x2532  same 97.27%  off by 1-2 0.40%  3-5 0.381%  6-12 0.6550%  over 12 38177 px  max 122  mean 0.466
+   over 5: x 315..874  y 0..494
+  noise (base vs base again) baseB-3-1-844x390-spot0.png: 2532x1170  same 99.66%  off by 1-2 0.07%  3-5 0.037%  6-12 0.0584%  over 12 5267 px  max 135  mean 0.069
+  noise (base vs base again)    over 5: x 1001..1253  y 0..231
+fix3-3-1-844x390-spot0.png: 2532x1170  same 11.57%  off by 1-2 87.68%  3-5 0.505%  6-12 0.0598%  over 12 5268 px  max 136  mean 1.062
+   over 5: x 1001..2295  y 0..231
+  noise (base vs base again) baseB-3-1-844x390-spot1.png: 2532x1170  same 98.94%  off by 1-2 0.22%  3-5 0.164%  6-12 0.2308%  over 12 12965 px  max 166  mean 0.159
+  noise (base vs base again)    over 5: x 811..2531  y 0..264
+fix3-3-1-844x390-spot1.png: 2532x1170  same 7.51%  off by 1-2 91.34%  3-5 0.473%  6-12 0.2369%  over 12 13155 px  max 166  mean 1.193
+   over 5: x 811..2531  y 0..1163
+  noise (base vs base again) baseB-3-1-844x390-spot2.png: 2532x1170  same 98.54%  off by 1-2 0.23%  3-5 0.171%  6-12 0.2895%  over 12 22544 px  max 126  mean 0.294
+  noise (base vs base again)    over 5: x 727..2531  y 0..263
+fix3-3-1-844x390-spot2.png: 2532x1170  same 7.30%  off by 1-2 91.05%  3-5 0.550%  6-12 0.3303%  over 12 22677 px  max 126  mean 1.316
+   over 5: x 75..2531  y 0..1006
+  noise (base vs base again) baseB-3-1-844x390-spot3.png: 2532x1170  same 98.58%  off by 1-2 0.25%  3-5 0.190%  6-12 0.3003%  over 12 20076 px  max 139  mean 0.261
+  noise (base vs base again)    over 5: x 733..2531  y 0..266
+fix3-3-1-844x390-spot3.png: 2532x1170  same 7.26%  off by 1-2 91.33%  3-5 0.406%  6-12 0.3282%  over 12 20204 px  max 138  mean 1.331
+   over 5: x 75..2531  y 0..266
