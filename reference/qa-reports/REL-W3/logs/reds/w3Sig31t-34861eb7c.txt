@@ -7,3 +7,64 @@ TAP version 13
 # BUILT normal 2 w3-31-sig-thorn-drop: 1039-1256 y8624 | 729-951 y8821 | 501-719 y8999; drops 197, 178
 # BUILT easy 2 w3-31-sig-puff-drop: 1037-1256 y8189 | 718-1029 y8448 | 451-708 y8558; drops 259, 110
 # BUILT easy 2 w3-31-sig-thorn-drop: 24-241 y8905 | 329-599 y9102 | 609-875 y9280; drops 197, 178
+# PLANT normal 1: signature slots short 5 with box t's two, 4 without; own bricks 9 vs 7; not its own 10 vs 8
+# PUFF normal 1: b 609-881 y4159; spore 609-799; clocked in it 639,2661 704,4069 765,9682
+# PUFF easy 1: b 377-697 y4440; spore 473-697; clocked in it 585,4350
+# PUFF normal 2: b 251-514 y8167; spore 251-435; clocked in it 349,2360 343,8077
+# PUFF easy 2: b 718-1029 y8448; spore 811-1029; clocked in it 920,8358
+# Subtest: the toy's signature node holds both of box t's falling bricks, and no refusal names either
+ok 1 - the toy's signature node holds both of box t's falling bricks, and no refusal names either
+  ---
+  duration_ms: 1919795.85087
+  type: 'test'
+  ...
+# Subtest: each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+ok 2 - each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 8.514302
+  type: 'test'
+  ...
+# Subtest: box t's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 3 - box t's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.366024
+  type: 'test'
+  ...
+# Subtest: PLANTED: box t's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes 2 slots MORE short than with them
+not ok 4 - PLANTED: box t's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes 2 slots MORE short than with them
+  ---
+  duration_ms: 627743.801637
+  type: 'test'
+  location: '/home/user/wt-thorn/src/game/gen2/worlds/w3Sig31t.test.ts:138:1'
+  failureType: 'testCodeFailure'
+  error: "normal: the signature's slots not its own 8 without box t's two vs 10 with them"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-thorn/src/game/gen2/worlds/w3Sig31t.test.ts:148:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the puff brick's lit shelf b carries its spore zone, and a CLOCKED light sits inside it (the drop is made on the puff's light)
+ok 5 - the puff brick's lit shelf b carries its spore zone, and a CLOCKED light sits inside it (the drop is made on the puff's light)
+  ---
+  duration_ms: 3.75624
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2553678.737224
+EXIT 1
