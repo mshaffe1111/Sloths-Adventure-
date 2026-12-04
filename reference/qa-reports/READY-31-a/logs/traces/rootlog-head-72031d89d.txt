@@ -1,0 +1,22 @@
+sections w3-ledge@640 w3toy-walk@1195 w3toy-walk@2042 w3toy-walk@2825 w3toy-walk@3638 w3toy-walk@4501 w3-walk@5309 w3toy-walk@6098 w3-walk@6894 w3toy-walk@7669 w3-walk@8502 w3toy-walk@9367 w3-walk@10197 w3-ledge@10999 w3-ledge@11324 w3-ledge@11647 w3-ledge@12006 w3toy-walk@12534 w3-walk@13390 toy-root-row@14163 w3toy-walk@16505 w3-walk@17289 w3-ledge@18105 w3-ledge@18456 w3-ledge@18778 w3-ledge@19141 w3toy-walk@19710 w3-walk@20488 w3toy-walk@21257 w3-walk@22061 w3toy-walk@22868 w3-walk@23655 w3toy-walk@24481 w3-walk@25294 w3toy-walk@26074 w3-walk@26930 w3toy-walk@27752 w3-walk@28605 w3toy-walk@29413 w3-walk@30198 w3toy-walk@31000 w3-ledge@31823
+arrive 1000:5.4 2000:11.6 3000:20.5 4000:26.6 5000:34.9 6000:43.3 7000:52.1 8000:60.6 9000:66.6 10000:72.8 11000:79.0 12000:82.8 13000:91.2 14000:97.2 15000:105.8
+stands (>=0.8 s, before the root): 19 total 43.1
+   3.1s x983 y530 2.2s ground | dark 1 lights near 1107,526 asleep
+   6.9s x1361 y541 2.3s ground | dark 1 lights near 1400,451 asleep ; 1585,451 asleep ; 1141,526 asleep
+   12.3s x2182 y570 2.3s ground | dark 1 lights near 2230,480 asleep ; 2394,480 asleep ; 1988,555 asleep
+   18.0s x2963 y541 2.3s ground | dark 1 lights near 3003,451 asleep ; 3173,451 asleep ; 2771,526 asleep
+   23.5s x3803 y576 2.3s ground | dark 1 lights near 3840,486 asleep ; 4026,486 asleep ; 3584,561 asleep
+   28.5s x4516 y545 2.3s ground | dark 1 lights near 4681,455 asleep ; 4447,530 asleep
+   31.2s x4647 y545 2.3s ground | dark 1 lights near 4681,455 asleep ; 4861,455 asleep ; 4447,530 asleep
+   36.2s x5300 y571 2.1s ground | dark 1 lights near 5498,481 asleep ; 5255,556 asleep
+   38.9s x5461 y571 2.3s ground | dark 1 lights near 5498,481 asleep ; 5676,481 asleep ; 5255,556 asleep
+   43.6s x6106 y574 2.1s ground | dark 1 lights near 6279,484 asleep ; 6044,559 asleep
+   46.3s x6239 y574 2.3s ground | dark 1 lights near 6279,484 asleep ; 6450,484 asleep ; 6044,559 asleep
+   52.2s x7037 y537 2.3s ground | dark 1 lights near 7077,447 asleep ; 7256,447 asleep ; 6840,522 asleep
+   57.5s x7815 y522 2.3s ground | dark 1 lights near 7859,432 asleep ; 8021,432 asleep ; 7615,507 asleep
+   63.1s x8667 y555 2.3s ground | dark 1 lights near 8708,465 asleep ; 8865,465 asleep ; 8448,540 asleep
+   68.6s x9509 y619 2.3s ground | dark 1 lights near 9553,529 asleep ; 9706,529 asleep ; 9313,604 asleep
+   74.2s x10368 y635 2.3s ground | dark 1 lights near 10397,545 asleep ; 10561,545 asleep ; 10143,620 asleep
+   84.0s x12315 y511 2.2s ground | dark 1 lights near 12440,516 asleep
+   87.7s x12698 y531 2.3s ground | dark 1 lights near 12740,441 asleep ; 12885,441 asleep ; 12480,516 asleep
+   93.3s x13550 y602 2.3s ground | dark 1 lights near 13580,512 asleep ; 13730,512 asleep ; 13336,587 asleep
