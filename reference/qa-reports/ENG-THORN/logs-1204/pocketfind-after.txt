@@ -1,0 +1,4 @@
+layout 0: seed 4 {"W":1280,"bed":[783,2827,99],"rightWood":[[882,922,2827]],"vine":[1154,2671,2958],"pocket":false,"stand":[892,2827]}
+  shot /tmp/claude-0/s/245098137527/scratchpad/shots/pocket-after-up.jpg layout 0 seed 4 pokey {"x":892,"feet":2827,"grounded":true}
+  shot /tmp/claude-0/s/245098137527/scratchpad/shots/pocket-after-side.jpg layout 0 seed 4 pokey {"x":892,"feet":2827,"grounded":true}
+FOUND layout 0

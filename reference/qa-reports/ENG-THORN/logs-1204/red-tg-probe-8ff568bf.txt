@@ -1,0 +1,29 @@
+TAP version 13
+# Subtest: the thorn storey's way on stays open: the finish probe reaches the exit on seed 14, both settings, and the turn's vine never stops on a bed's lip
+not ok 1 - the thorn storey's way on stays open: the finish probe reaches the exit on seed 14, both settings, and the turn's vine never stops on a bed's lip
+  ---
+  duration_ms: 16359.977987
+  type: 'test'
+  location: '/home/user/wt-scratch/src/game/gen2/worlds/w3ThornGaps31.test.ts:95:1'
+  failureType: 'testCodeFailure'
+  error: 'easy: the vine at x 1157 stops at y 2846 on the wood x 887..1245, which touches the hurt bed at x 785'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-scratch/src/game/gen2/worlds/w3ThornGaps31.test.ts:111:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17371.18367
+EXIT 1

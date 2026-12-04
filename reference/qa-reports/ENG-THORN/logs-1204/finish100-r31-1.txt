@@ -1,0 +1,150 @@
+seed 4: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-pool-drop sig-thorn-drop sig-puff-drop sig-curtain-drop sig-fungus-steps ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1772 (piece #69), 22 pieces reached with the]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1772 (piece #70), 22 pieces reached with the t]
+seed 9: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-lip-fall sig-fungus-steps sig-pool-drop sig-root-gap sig-curtain-drop sig-spray-drop ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1771 (piece #9), 22 pieces reached with the ]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1771 (piece #76), 22 pieces reached with the t]
+seed 18: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-root-gap sig-thorn-drop sig-puff-drop sig-curtain-drop sig-pool-drop ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1782 (piece #9), 19 pieces reached with the ]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1782 (piece #9), 19 pieces reached with the ta]
+seed 28: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-spray-drop sig-pool-drop sig-fungus-steps sig-curtain-drop sig-root-gap ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1772 (piece #72), 22 pieces reached with the]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1772 (piece #69), 22 pieces reached with the t]
+seed 33: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-curtain-drop sig-puff-drop sig-pool-drop sig-fungus-steps sig-thorn-drop ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1813 (piece #68), 22 pieces reached with the]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1813 (piece #66), 22 pieces reached with the t]
+seed 45: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-pool-drop sig-thorn-drop sig-puff-drop sig-curtain-drop sig-fungus-steps ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1779 (piece #9), 20 pieces reached with the ]
+  easy: REFUSED no way to the exit (easy): 7 pieces reached with the climb down, the lowest the floor at y 1028 (piece #105)
+    reached low: piece #105 x 1161..1280 y 1028 (solid); came by jump right from #2
+    reached low: piece #4 x 477..783 y 1028 (solid); came by jump left from #65
+    reached low: piece #66 x 783..1161 y 1028 (solid); came by step off right from #65
+    not reached, within 700 px under it: #6 x 24..274 y 1309 solid | #67 x 374..897 y 1309 solid | #7 x 274..617 y 1544 solid | #106 x 617..1011 y 1544 solid | #126 x 1011..1114 y 1544 solid
+    hurt zones near: 
+seed 49: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-ledge-leap sig-puff-drop sig-curtain-drop sig-pool-drop sig-fungus-steps ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1789 (piece #71), 21 pieces reached with the]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1789 (piece #70), 21 pieces reached with the t]
+seed 55: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-root-gap sig-curtain-drop sig-pool-drop sig-fungus-steps sig-puff-drop ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1770 (piece #70), 22 pieces reached with the]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1770 (piece #69), 22 pieces reached with the t]
+seed 66: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-curtain-drop sig-thorn-drop sig-puff-drop sig-pool-drop sig-fungus-steps sig-root-gap ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1784 (piece #72), 21 pieces reached with the]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1784 (piece #73), 21 pieces reached with the t]
+seed 78: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-fungus-steps sig-lip-fall sig-spray-drop sig-root-gap sig-ledge-leap ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1810 (piece #72), 21 pieces reached with the]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1810 (piece #72), 21 pieces reached with the t]
+seed 86: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-lip-fall sig-puff-drop sig-curtain-drop sig-pool-drop sig-fungus-steps ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1779 (piece #72), 20 pieces reached with the]
+  easy: REFUSED no way to the exit (easy): 7 pieces reached with the climb down, the lowest the floor at y 1028 (piece #107)
+    reached low: piece #107 x 1140..1256 y 1028 (solid); came by jump right from #2
+    reached low: piece #4 x 448..754 y 1028 (solid); came by jump left from #67
+    reached low: piece #68 x 754..1140 y 1028 (solid); came by step off right from #67
+    not reached, within 700 px under it: #6 x 24..271 y 1309 solid | #69 x 371..868 y 1309 solid | #108 x 868..1254 y 1309 solid | #7 x 271..617 y 1544 solid | #109 x 617..982 y 1544 solid
+    hurt zones near: 
+seed 91: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-root-gap sig-curtain-drop sig-puff-drop sig-pool-drop sig-fungus-steps ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1779 (piece #70), 21 pieces reached with the]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1779 (piece #69), 20 pieces reached with the t]
+seed 98: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-thorn-drop sig-spray-drop sig-root-gap sig-fungus-steps sig-lip-fall ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1773 (piece #73), 21 pieces reached with the]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1773 (piece #72), 21 pieces reached with the t]
+seed 108: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-curtain-drop sig-thorn-drop sig-puff-drop sig-pool-drop sig-fungus-steps sig-root-gap ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1771 (piece #72), 22 pieces reached with the]
+  easy: REFUSED no way to the exit (easy): 43 pieces reached with the climb down, the lowest the floor at y 3199 (piece #22)
+    reached low: piece #22 x 807..1180 y 3199 (solid); came by CLIMB DOWN the trunk at x 1160 from #79
+    reached low: piece #80 x 1180..1280 y 3199 (solid); came by walk right from #22
+    reached low: piece #128 x 0..107 y 2844 (solid); came by jump left from #13
+    not reached, within 700 px under it: #24 x 24..217 y 3546 solid | #25 x 217..487 y 3781 solid
+    hurt zones near: x 450..543 y 2844 soft | x 794..893 y 2852 soft
+seed 122: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-pool-drop sig-thorn-drop sig-puff-drop sig-curtain-drop sig-fungus-steps ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1805 (piece #70), 21 pieces reached with the]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1805 (piece #69), 21 pieces reached with the t]
+seed 132: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-ledge-leap sig-curtain-drop sig-pool-drop sig-puff-drop sig-fungus-steps ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1808 (piece #68), 21 pieces reached with the]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1808 (piece #67), 21 pieces reached with the t]
+seed 135: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-lip-fall sig-spray-drop sig-root-gap sig-fungus-steps sig-pool-drop sig-ledge-leap ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1785 (piece #77), 20 pieces reached with the]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1785 (piece #76), 20 pieces reached with the t]
+seed 143: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-curtain-drop sig-fungus-steps sig-pool-drop sig-root-gap sig-puff-drop sig-spray-drop ledge
+  normal: REFUSED no way to the exit (normal): 60 pieces reached with the climb down, the lowest the floor at y 4528 (piece #127)
+    reached low: piece #127 x 426..557 y 4528 (solid); came by walk left from #27
+    reached low: piece #83 x 557..737 y 4528 (solid); came by step off left from #27
+    reached low: piece #198 x 0..108 y 4528 (solid); came by walk left from #126
+    not reached, within 700 px under it: #29 x 479..740 y 4759 solid | #85 x 740..1082 y 4759 solid | #182 x 97..277 y 4815 solid | #200 x 0..97 y 4815 solid | #30 x 221..464 y 5007 solid | #86 x 464..854 y 5007 solid | #140 x 854..1196 y 5007 solid | #173 x 1196..1256 y 5007 solid
+    hurt zones near: 
+  easy: REFUSED the first climb-down is not an introduce (easy): the trunk at x 1236 off the floor at y 1773 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 723) [a closed floor whose only way down is a climb down (easy): the floor at y 1773 (piece #71), 21 pieces reached with the t]
+    reached low: piece #65 x 0..1280 y 11378 (solid); came by walk right from #119
+    reached low: piece #183 x 445..625 y 11204 (solid); came by walk left from #64
+    reached low: piece #119 x 625..805 y 11204 (solid); came by step off left from #64
+    not reached, within 700 px under it: 
+    hurt zones near: 
+seed 151: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-puff-drop sig-spray-drop sig-root-gap sig-lip-fall ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1784 (piece #70), 21 pieces reached with the]
+  easy: REFUSED no way to the exit (easy): 8 pieces reached with the climb down, the lowest the floor at y 1033 (piece #4)
+    reached low: piece #4 x 526..823 y 1033 (solid); came by jump left from #64
+    reached low: piece #65 x 823..1199 y 1033 (solid); came by walk right from #3
+    reached low: piece #101 x 1199..1280 y 1033 (solid); came by jump right from #3
+    not reached, within 700 px under it: #6 x 24..272 y 1314 solid | #66 x 372..937 y 1314 solid | #7 x 272..611 y 1549 solid | #102 x 611..1051 y 1549 solid | #116 x 1051..1154 y 1549 solid
+    hurt zones near: 
+seed 164: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-ledge-leap sig-puff-drop sig-curtain-drop sig-pool-drop sig-fungus-steps ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1778 (piece #71), 22 pieces reached with the]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1778 (piece #71), 22 pieces reached with the t]
+seed 181: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-ledge-leap sig-root-gap sig-fungus-steps sig-spray-drop sig-pool-drop sig-curtain-drop sig-lip-fall ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1773 (piece #79), 22 pieces reached with the]
+  easy: REFUSED no way to the exit (easy): 29 pieces reached with the climb down, the lowest the floor at y 3181 (piece #22)
+    reached low: piece #22 x 814..1191 y 3181 (solid); came by CLIMB DOWN the trunk at x 1171 from #81
+    reached low: piece #23 x 70..814 y 3181 (solid); came by walk left from #22
+    reached low: piece #82 x 1191..1280 y 3181 (solid); came by walk right from #22
+    not reached, within 700 px under it: #24 x 24..218 y 3528 solid | #25 x 218..501 y 3763 solid
+    hurt zones near: x 455..549 y 2845 soft | x 801..904 y 2834 soft
+seed 186: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-spray-drop sig-curtain-drop sig-pool-drop sig-puff-drop sig-fungus-steps ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1780 (piece #69), 20 pieces reached with the]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1780 (piece #69), 20 pieces reached with the t]
+seed 194: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-spray-drop sig-fungus-steps sig-pool-drop sig-root-gap sig-curtain-drop ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1788 (piece #71), 20 pieces reached with the]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1788 (piece #68), 20 pieces reached with the t]
+seed 201: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-puff-drop sig-spray-drop sig-lip-fall sig-root-gap sig-fungus-steps ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1821 (piece #9), 21 pieces reached with the ]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1821 (piece #9), 21 pieces reached with the ta]
+seed 212: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-curtain-drop sig-spray-drop sig-root-gap sig-lip-fall sig-fungus-steps sig-pool-drop ledge
+  normal: REFUSED the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 1778 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 679) [a closed floor whose only way down is a climb down (normal): the floor at y 1778 (piece #75), 20 pieces reached with the]
+    reached low: piece #69 x 0..1280 y 10763 (solid); came by CLIMB DOWN the trunk at x 61 from #120
+    reached low: piece #67 x 408..731 y 10416 (solid); came by walk left from #66
+    reached low: piece #127 x 1055..1167 y 10416 (solid); came by walk right from #66
+    not reached, within 700 px under it: 
+    hurt zones near: 
+  easy: REFUSED no way to the exit (easy): 73 pieces reached with the climb down, the lowest the floor at y 5891 (piece #35)
+    reached low: piece #35 x 701..965 y 5891 (solid); came by jump left from #33
+    reached low: piece #93 x 965..1250 y 5891 (solid); came by walk right from #34
+    reached low: piece #34 x 965..1136 y 5763 (solid); came by walk left from #33
+    not reached, within 700 px under it: #39 x 209..392 y 6172 solid | #94 x 587..767 y 6178 solid | #95 x 767..1079 y 6178 solid | #40 x 404..637 y 6339 solid | #41 x 725..956 y 6339 solid | #96 x 95..404 y 6339 solid | #138 x 0..95 y 6339 solid | #154 x 1076..1256 y 6351 solid | #137 x 1013..1193 y 6465 solid | #43 x 637..725 y 6496 solid
+    hurt zones near: x 637..725 y 6496 soft
+seed 219: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-pool-drop sig-spray-drop sig-root-gap sig-lip-fall sig-fungus-steps sig-curtain-drop ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1786 (piece #75), 21 pieces reached with the]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1786 (piece #75), 21 pieces reached with the t]
+seed 225: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-curtain-drop sig-thorn-drop sig-puff-drop sig-pool-drop sig-fungus-steps sig-root-gap ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1783 (piece #72), 20 pieces reached with the]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1783 (piece #73), 20 pieces reached with the t]
+seed 233: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-pool-drop sig-curtain-drop sig-fungus-steps sig-root-gap sig-puff-drop ledge
+  normal: REFUSED no way to the exit (normal): 141 pieces reached with the climb down, the lowest the floor at y 8908 (piece #147)
+    reached low: piece #147 x 24..212 y 8908 (solid); came by walk left from #100
+    reached low: piece #102 x 212..518 y 8908 (solid); came by step off left from #100
+    reached low: piece #52 x 518..695 y 8908 (solid); came by walk right from #100
+    not reached, within 700 px under it: #53 x 704..868 y 9032 solid | #103 x 404..704 y 9032 solid | #149 x 98..404 y 9032 solid | #181 x 0..98 y 9032 solid | #54 x 882..1061 y 9161 solid | #104 x 590..882 y 9161 solid | #150 x 290..590 y 9161 solid | #106 x 995..1175 y 9334 solid | #152 x 1175..1280 y 9334 solid | #105 x 718..898 y 9448 solid
+    hurt zones near: 
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1812 (piece #69), 21 pieces reached with the t]
+seed 238: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-spray-drop sig-ledge-leap sig-lip-fall sig-root-gap sig-fungus-steps ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1774 (piece #73), 22 pieces reached with the]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1774 (piece #72), 22 pieces reached with the t]
+seed 242: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-spray-drop sig-fungus-steps sig-root-gap sig-pool-drop sig-curtain-drop sig-lip-fall ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1797 (piece #74), 20 pieces reached with the]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1797 (piece #76), 20 pieces reached with the t]
+seed 247: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-fungus-steps sig-lip-fall sig-spray-drop sig-root-gap sig-ledge-leap ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1775 (piece #76), 22 pieces reached with the]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1775 (piece #74), 22 pieces reached with the t]
+seed 267: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-pool-drop sig-fungus-steps sig-curtain-drop sig-root-gap ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1787 (piece #68), 21 pieces reached with the]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1787 (piece #68), 21 pieces reached with the t]
+seed 276: lay errors normal 0 easy 0; plan arrive-3-1 still-dark-3-1 two-roots shelf-hops thorn-gaps ledge three-roots puff-shelves ledge cap-steps shaft-drops ledge sig-thorn-drop sig-pool-drop sig-curtain-drop sig-fungus-steps sig-root-gap sig-spray-drop ledge
+  normal: kept [a closed floor whose only way down is a climb down (normal): the floor at y 1779 (piece #73), 21 pieces reached with the]
+  easy: kept [a closed floor whose only way down is a climb down (easy): the floor at y 1779 (piece #74), 21 pieces reached with the t]
+EXIT 0

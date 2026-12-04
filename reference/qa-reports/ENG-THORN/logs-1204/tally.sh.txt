@@ -1,0 +1,28 @@
+#!/bin/bash
+# tally a finish.mts run: seeds, kept on both settings, refusals by name
+f="$@"
+echo "seeds $(cat $f | grep -c '^seed')"
+python3 - $f <<'PY'
+import sys,re
+seeds={};cur=None
+for fn in sys.argv[1:]:
+    for line in open(fn):
+        m=re.match(r'^seed (\d+): (.*)',line)
+        if m:
+            cur=int(m.group(1)); seeds[cur]={'lay':m.group(2)[:40],'normal':None,'easy':None}
+            if 'THREW' in line: seeds[cur]['normal']=seeds[cur]['easy']='THREW '+line.strip()[:160]
+            continue
+        m=re.match(r'^  (normal|easy): (kept|REFUSED (.*?)(?: \(|:))',line)
+        if m and cur is not None: seeds[cur][m.group(1)]='kept' if m.group(2)=='kept' else m.group(3)
+kept=[s for s,v in seeds.items() if v['normal']=='kept' and v['easy']=='kept']
+print(f"kept on both settings: {len(kept)} of {len(seeds)}")
+from collections import Counter
+c=Counter()
+for s,v in seeds.items():
+    for d in ('normal','easy'):
+        if v[d]!='kept': c[(d,str(v[d])[:60])]+=1
+    le=re.search(r'normal (\d+) easy (\d+)',v['lay'])
+    if le and (le.group(1)!='0' or le.group(2)!='0'): c[('lay','errors at the lay')]+=1
+for k,n in sorted(c.items(), key=lambda x:-x[1]): print(f"  {n:3d}  {k[0]}: {k[1]}")
+print("refused seeds:", sorted(s for s in seeds if s not in kept))
+PY

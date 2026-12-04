@@ -1,12 +1,49 @@
 # ENG-THORN (12-04): 3-1's thorn beds sit on painted ground and 3-1 Normal builds
 
-Clock start: Fri Dec 4 12:13 PM ET 2026. Base origin/t-eng-dropair 8b9b7279a. Branch t-eng-thorn, code head 8ff568bf (pushed; the one REL-W3
-merges). After it: 9b68ee55 changes ONE test file (w3HurtShelf.test.ts, the lead's ruling 1:30 PM); the rest is this report and logs. Every line below is CHECKED by ENG-THORN (the run named beside it) unless it says NOT RUN.
+Clock start: Fri Dec 4 12:13 PM ET 2026. Base origin/t-eng-dropair 8b9b7279a. Branch t-eng-thorn. FINAL CODE HEAD 34861eb7; 86967f1c adds
+one test. (REL-W3 merged 8ff568bf earlier: it needs 34861eb7's two tower commits and the tests after it, see PART 2.) Every line is
+CHECKED by ENG-THORN (the run named beside it) unless it says NOT RUN or REPORTED.
 The 11-28 ENG-THORN report (R-165.604, boxes 1-4): `git show 8b9b7279a:reference/qa-reports/ENG-THORN/REPORT.md`.
 
 ## EXACT NEXT STEP
-Nothing of mine is open. For the release session: merge 9b68ee55's test-only change after 8ff568bf; rebuild 3-1's layout list on this
-head (3-1's rolls moved on purpose; seeds 1-24 are all listable, below); watch drawcheck's two tight 3-1 lines after the rebuild.
+Nothing of mine is open. For the release session: take t-eng-thorn's head (tower.ts fixes b08378bc + 34861eb7, the tests, 9b68ee55's
+w3HurtShelf move); rebuild 3-1's layout list on it (the list builder keeps 87 of the 100 old seeds, below); run drawcheck for 3-1 again
+(NOT RUN on the final head: its two tight lines, below, will have moved with the lay).
+
+## PART 2 (2:00 PM on): the list builder's finish probe refused 3-1 on Easy. MY CHANGE; fixed in the tower's lay
+MY ERROR: checkpoint (c) said seeds 1-24 were "listable (the finish probe held too)". `yield.ts --list` never runs the finish probe
+(yield.ts:102-105 holds listRules.ts listJudge only; the probe is seedlist.ts:214-224, finishProbe.ts:325). I reported a check I had
+not run. REL-W3 found it: 45 of the 100 old seeds kept on 8ff568bf.
+- **The spot** (pocket-14-final.txt, seed 14 Easy): the RIGHT LIP of the thorn storey's second bed. My shelf form lays it 40 px wide
+  (x 887..927 @2846). Easy's run-on (tower.ts rule 4d) carried it to x 1245, 35 px from the wall, under the turn's vine at x 1157; a
+  vine stops on the first wood under it, so it ended on the lip instead of its storey (y 3127). He climbed down onto a shelf with the
+  moss bed on one side (it sets him back) and the wall on the other. 38 of the 100 seeds on Easy; all the refusals I read end there.
+- **Cause**: the lips (my pipeline.ts change), not the 90 px banks: wood with an open end beside the way down, which the tower's lay
+  took for route wood, and a hand-on rule that read a hurt bed as wood to walk across (lip + bed + far lip had a free far end).
+- **Fix 1, tower.ts:1657** handOn (b08378bc): a hurt bed is no wood he walks, and an end that meets one is no way off. The lay's own
+  guarantee then re-lays or refuses by name.
+- **Fix 2, tower.ts:880** (34861eb7): a hurt bed's lip is never the wood the lay runs on (rules 1, 2, 4c, 4d). Fix 1 alone left a
+  near-miss: a run-on stopping 36-40 px from the wall counts the slot as a way off; Play's FIRST Easy layout (the stand-in) was one.
+- The lead approved "lips laid after the tower's lay" at 2:06 PM; I did NOT build that (told the lead 2:21 PM): the stage's verdict
+  reads every piece's ends, so it would refuse the same rolls for a blind drop off the lip. The rule belongs in the lay.
+
+| Bar (the lead, 2:06 PM) | Head | Counts line | Log |
+|---|---|---|---|
+| 1 RED first: the finish-probe test on seed 14 | scratch 8ff568bf | not ok: "easy: the vine at x 1157 stops at y 2846 on the wood x 887..1245, which touches the hurt bed at x 785" | red-tg-probe-8ff568bf.txt |
+| 1 RED first: towerBeds (3) | scratch 8ff568bf | not ok: 'a catch between a hurt bed and the wall was read as handing him on' | red-towerBeds3-8ff568bf.txt |
+| 2 `seedlist 3-1 --merge <100 old seeds> --in-order --part`, 3 parts | 34861eb7 | 31 kept of 34 + 28 of 33 + 28 of 33 = **87 kept of 100**; 13 refused, all by the finish probe | merge-34861eb7-0/1/2.txt |
+| 2 each refusal's reason (my runner: the builder's lay + finishVerdict) | 34861eb7 | 'introduce' (NOT MINE): 1, 86, 112, 176, 212, 260, 272 on both settings, 143 Easy. 'no way to the exit': 143 N (lowest y 4459), 200 N (10224), 207 N (10246) and E (6976), 220 E (10176), 225 E (6852), 233 N (8842). None level with a bed | finish-refused-34861eb7.txt |
+| 2 baseline, the same 100 on t-ready-31 | b14816cd | kept on both 77 of 100: Easy 'no way' 16, Normal 'no way' 3, 'introduce' 6 N + 5 E. 11 of my 13 refused seeds are refused there too (all but 200, 225) | finish100-r31-TALLY.txt |
+| 2 the same runner in between | 8ff568bf / b08378bc | 58 of 100 (Easy 'no way' 38, Normal 6) / 86 of 100 | finish100-8ff568bf-TALLY.txt, finish100-b08378bc-TALLY.txt |
+| 3 lock, 4 layouts x both, every stage but 3-1 | 8b9b7279a vs 34861eb7 | 392 identical + 400 identical = 792 builds, CHANGED 0, missing 0 | lockdiff-34861eb7-A.txt, -B.txt |
+| 4 test files | 86967f1c | w3Thorns 7/7; w3HurtShelf 3/3; hurtFloor 17/17; w3ThornGaps31 6/6; paintFall 20/20; towerBeds '# tests 3 # pass 2 # fail 1' (test (2) 'draft: 3-1 has no draft row': INHERITED, the same on base run alone; my new (3) passes) | final2-*.txt |
+| 4 tsc / generalitycheck | 86967f1c | EXIT 0 / PASS | g-tsc.txt, g-generality.txt |
+| 5 stills, before and after | 8ff568bf / 34861eb7 builds | stills-1204/standin-easy-vine-BEFORE-up/-side.jpg, -AFTER-up/-side.jpg: Play's first layout (the stand-in, seed 4), Easy. Before: the vine at x 1154 ends on wood x 882..1242 between the moss bed and the wall. After: the lip is 882..922 and the vine runs on to a catch at y 2958 | pocketfind-before.txt, -after.txt |
+
+Named plainly: (a) the stills are the stand-in's spot, not seed 14's: I could not make the page build seed 14 by layout number; seed
+14 is held by the test instead. (b) The residual 'no way to the exit' (7 verdicts on 6 seeds) is NOT traced: deep spots with no bed
+level with them; t-ready-31 has the kind too (19 verdicts). It is an engine-line item of its own. (c) NOT RUN on the final head:
+drawcheck for 3-1, the 3-1 yield, w3Tower/w3Sig31, the full suite. (d) w3Sig31's green on 8ff568bf (Found 4) may have moved again.
 
 ## The two causes (traced on a raw build before any edit: logs-1204/trace.mts.txt, toy.mts.txt, banks.mts.txt)
 - **Fault B, no clean Normal roll.** `hazard.untaught` measured by x. 3-1 is a way DOWN 1,280 px wide (spawn x 140), so every x is
@@ -114,7 +151,9 @@ game code; 8ff568bf differs by comments only.
 - A rule that reads x is wrong on a tower. `routeAt` is the one measure of "how far along"; anything new that asks "before" or
   "near" should read it. The lock cannot see drawing: a draw change needs its own scan (wallscan3.mts.txt is one).
 - Run the WHOLE test file before the commit, not a name pattern: the pattern run hid "general by data".
+- "Listable" is only what the list builder itself says (`seedlist --merge`): yield.ts --list is not the finish probe. And new wood
+  in a tower (a lip, a shelf) is route wood to the lay until a rule says otherwise: probe the finish before calling a lay change done.
 
 ## Hours and cost
-Clock 12:13 PM to 1:58 PM ET, Fri Dec 4: 1 h 45 min of a 3 h budget. Cost: get_session shows no cost field (model and effort only:
-high); the lead's session list has it.
+Clock 12:13 PM to 2:43 PM ET, Fri Dec 4: about 2 h 35 min of a 3 h budget (part 1 done at 1:58 PM; part 2 from the lead's 1:52 PM
+message). Cost: get_session shows no cost field (model and effort only: high); the lead's session list has it.
