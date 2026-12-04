@@ -1,0 +1,3 @@
+seedlist 3-1 worker : 11 kept of 25 tried, 734 s -> /tmp/claude-0/s/336889624742/scratchpad/list31/r2-thorn.json
+  the finish probe (R-165.662): 14 tried seeds refused ('no way to the exit'); REPORTED, 'a closed floor whose only way down is a climb down' on 11 of 11 kept (normal), 11 of 11 (easy)
+EXIT 0
