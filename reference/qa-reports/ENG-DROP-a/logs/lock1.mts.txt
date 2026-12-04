@@ -1,0 +1,24 @@
+// ONE build of lockall.ts, hashed EXACTLY as lockall.ts hashes it (its loop body, copied), into its own file: tree stage setting variant out
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+const [tree, id, setting, vs, out] = process.argv.slice(2);
+await import(`${tree}/src/game/headlessDom.ts`);
+const { generateAllLevels } = await import(`${tree}/src/game/worldsData.ts`);
+const { generateStage, setLayoutVariant } = await import(`${tree}/src/game/stageGenerator.ts`);
+const { easyStage } = await import(`${tree}/src/game/easyMode.ts`);
+const { withGoals } = await import(`${tree}/src/game/goals.ts`);
+const c = generateAllLevels().find((l: any) => !l.secret && l.id === id);
+const stripVerdicts = (g: unknown) => { if (!g || typeof g !== 'object') return g; const { verdicts: _v, drops: _d, ...rest } = g as Record<string, unknown>; return rest; };
+const h = (x: unknown) => createHash('sha256').update(JSON.stringify(x) ?? 'undefined').digest('hex').slice(0, 12);
+const v = Number(vs); let entry: Record<string, string>;
+setLayoutVariant(v);
+let st: any;
+try { st = setting === 'easy' ? easyStage(withGoals(generateStage({ ...c, unlocked: true }, 'easy'))) : withGoals(generateStage({ ...c, unlocked: true }, 'normal')); }
+catch (e) { entry = { error: String((e as Error).message).slice(0, 120) }; }
+setLayoutVariant(null);
+if (st) { const parts: Record<string, string> = { size: h([st.config.levelWidth, st.config.levelHeight, st.config.targetCount, st.spawnX, st.spawnY, st.exitTotemX]) };
+  for (const [k, val] of Object.entries(st)) if (k !== 'meta' && k !== 'config' && k !== 'proto') parts[k] = h(k === 'gen2' ? stripVerdicts(val) : val);
+  for (const [k, val] of Object.entries(st.proto ?? {})) parts['proto.' + k] = h(val);
+  entry = parts; }
+fs.writeFileSync(out, JSON.stringify({ [`${id} ${setting} ${v}`]: entry! }) + '\n');
+console.log(`lock1 ${id} ${setting} ${v}: ${'error' in entry! ? 'ERROR ' + entry!.error : 'built'}`);

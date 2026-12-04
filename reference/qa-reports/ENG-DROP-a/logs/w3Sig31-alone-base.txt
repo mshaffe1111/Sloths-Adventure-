@@ -1,0 +1,80 @@
+TAP version 13
+# Subtest: the toy's signature node holds both of box s's falling bricks, and no refusal names either
+not ok 1 - the toy's signature node holds both of box s's falling bricks, and no refusal names either
+  ---
+  duration_ms: 5216.939506
+  type: 'test'
+  location: '/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/worlds/w3Sig31.test.ts:73:1'
+  failureType: 'testCodeFailure'
+  error: "gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -170 px rise"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    layLocal (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:1497:46)
+    layStage (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:2912:15)
+    assemble (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:4460:16)
+    <anonymous> (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:5394:24)
+    withSetting (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/settingDials.ts:45:12)
+    buildRolledOn (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:5393:22)
+    <anonymous> (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:5259:44)
+    withSetting (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/settingDials.ts:45:12)
+    buildRolled (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:5259:10)
+    buildGen2StageOn (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:5208:14)
+  ...
+# Subtest: each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+not ok 2 - each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 4808.033853
+  type: 'test'
+  location: '/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/worlds/w3Sig31.test.ts:87:1'
+  failureType: 'testCodeFailure'
+  error: "gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -170 px rise"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    layLocal (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:1497:46)
+    layStage (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:2912:15)
+    assemble (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:4460:16)
+    <anonymous> (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:5394:24)
+    withSetting (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/settingDials.ts:45:12)
+    buildRolledOn (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:5393:22)
+    <anonymous> (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:5259:44)
+    withSetting (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/settingDials.ts:45:12)
+    buildRolled (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:5259:10)
+    buildGen2StageOn (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:5208:14)
+  ...
+# Subtest: box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 3 - box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.558353
+  type: 'test'
+  ...
+# Subtest: PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes short without them
+not ok 4 - PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes short without them
+  ---
+  duration_ms: 2291.926957
+  type: 'test'
+  location: '/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/worlds/w3Sig31.test.ts:133:1'
+  failureType: 'testCodeFailure'
+  error: "gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -178 px rise"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    layLocal (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:1497:46)
+    layStage (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:2912:15)
+    assemble (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:4460:16)
+    <anonymous> (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:5394:24)
+    withSetting (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/settingDials.ts:45:12)
+    buildRolledOn (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:5393:22)
+    <anonymous> (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:5259:44)
+    withSetting (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/settingDials.ts:45:12)
+    buildRolled (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:5259:10)
+    buildGen2StageOn (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:5208:14)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13822.725093
+EXIT 1
