@@ -16,7 +16,8 @@ Today's full log until 5:25 PM: `reference/archive/status/2026-12-04-log.md`. Ye
   glow-mote worlds (3, 6, 8) the screen vignette rides under the dark veil in the veil's canvas, and the motes are lifted to keep
   their light; upright draws exactly as before. REPORTED: 3-1-sky sideways 7.74 -> 6.74, 3-1 sideways 6.68 -> 5.67; upright
   unchanged (7.09 / 6.17). LOOK ACCEPTED 5:53 PM for 3-1 (CHECKED: the lead opened both compare sheets and measured spots 3 and
-  0 sideways: 88-92% of pixels move 1-2 levels of 255, >12 only where the bead strings sway; upright identical). Owed: a World 6
+  0 sideways: 88-92% of pixels move 1-2 levels of 255, >12 only where the bead strings sway; upright identical). Code read by the lead 5:58 PM
+  (engine.ts, scenery.ts, zoneArt.ts): sound; the vignette is taken only when the veil is drawn that frame. Owed: a World 6
   or 8 compare (the lead looks), then the merge into t-w3; the full drawcheck, lock, tests and report by the 6:36 stop.
   NEW, not this job: list index 9 (seed 43) UPRIGHT fails drawcheck GRADIENTS 3.00 > 2 (w3CapsArt.ts:114 drawTrunkTop, one radial
   gradient per trunk top per frame); base run to label it; its fix (bake the glow as two pictures) goes to the engine lane.
