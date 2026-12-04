@@ -1,7 +1,23 @@
 # ENG-DROP-a: a judged stage credits a drop's extra air (branch t-eng-dropair, cut from 519b26859)
 
-## EXACT NEXT STEP
-(filled at hand-over; see "Where things are")
+## EXACT NEXT STEP (hand-over: real context 395,152 tokens, past the 250k line; the container restarted and killed both lock runs)
+Head: t-eng-dropair a8e4ef556 (the fix is 758e6caaf; later commits are logs and this REPORT only). Every run on a FROZEN worktree at
+758e6caaf (`git worktree add --detach <dir> 758e6caaf`, link node_modules, `chattr -R +i src tools`), never the edit tree.
+1. LOCK (bar c, the lead's stronger form): base by hash and candidate, 4 layouts, all 100 stages. lockall writes its file only at the
+   end and 3-1 alone takes 25+ min, so split each by stage (lists: `generateAllLevels().filter(c => !c.secret).map(c => c.id)`, halves):
+   base: `npx tsx tools/engine/lockall.ts --layouts 4 --stages <half> --out base-<half>.json` on 519b26859 (two runs);
+   candidate: the same on 758e6caaf (the World 6-10 half is done: this session's scratch lock-758e6caaf-B.json, re-run it if lost).
+   Merge each pair of JSONs and compare PER BUILD (the comparator is logs/lockdiff.mts.txt: counts identical / threw-on-base-builds-now /
+   threw-on-both / built-on-base-throws-now / CHANGED). Bar: every build identical, except 3-1 builds that threw on base may now build.
+   Also run lockall's own `--check base.json --intended 3-1` for its counts line. ANY other change: STOP, tell the lead stage + part.
+2. SUITE (law 5: game code changed): deploy.yml's 6 shards on 758e6caaf, two at a time, each with run_in_background and a 7200000 ms
+   timeout: `npx tsx --test --test-shard=i/6 src/audio/*.test.ts src/game/*.test.ts src/components/*.test.ts src/components/**/*.test.ts
+   src/game/gen2/*.test.ts src/game/gen2/worlds/*.test.ts src/game/art/*.test.ts`. Known inherited reds to expect (REL-0106): darkBots.test
+   / darkHarness.test ('draft: 3-1 has no draft row'; another box). Any other red: run it alone on 519b26859 to name it inherited or mine.
+3. CHECKPOINT 2 to the lead with a-d's counts lines (a, b, d below are DONE and green), then 3-1's YIELD: `npx tsx tools/engine/yield.ts
+   3-1 --from 1 --count 200 --par 2 --json y.json` on 758e6caaf (clean on both settings; the finish probe is its rule 'no way to the exit
+   (the finish probe, R-165.662)'), and the same on 519b26859 for the before. Report and STOP (no list rebuild: the release box does it).
+4. Copy every log here (logs/, each ending EXIT n), fill the TBD rows below, push, ls-remote equal.
 
 ## Where things are (every hash from git)
 - 758e6caaf (pushed, ls-remote equal): the fix, its tests, the flight tools, the flown table, the evidence logs.
@@ -36,16 +52,17 @@
 | d base: registrycheck --stage 3-1 | 519b26859 | 2 missing: drawcheck, sheets (listed seed 1/4/7 threw ... reach 114) EXIT 1 | logs/registry-3-1-base.txt |
 | a tsc | 758e6caaf | EXIT 0 | logs/tsc-758e6caaf.txt |
 | a generalitycheck | 758e6caaf | 26 literals, 26 known PASS | logs/generality-758e6caaf.txt |
-| a/b/d judgedDrop + verdicts + w3Sig31w | 758e6caaf | TBD | logs/targeted-758e6caaf.txt |
-| d registrycheck --stage 3-1 | 758e6caaf | TBD | logs/registry-3-1-758e6caaf.txt |
-| c lock, 4 layouts, all stages | 519b26859 vs 758e6caaf | TBD | logs/lock-*.txt, lockdiff |
+| a/b/d judgedDrop + verdicts + w3Sig31w | 758e6caaf | # tests 45 # pass 45 # fail 0 # todo 0, EXIT 0 (w3Sig31w green; verdicts.test's ADR-001 boundary test unchanged and green) | logs/targeted-758e6caaf.txt |
+| d registrycheck --stage 3-1 | 758e6caaf | registrycheck 3-1: 1 missing: drawcheck only (not mine); no sheets, no flown miss | logs/registry-3-1-758e6caaf.txt |
+| c lock, 4 layouts, all stages | 519b26859 vs 758e6caaf | NOT RUN to the end: both runs killed by the container restart (World 6-10 candidate half recorded only) | EXACT NEXT STEP 1 |
 | suite (6 shards) | 758e6caaf | NOT RUN yet | |
 
 ## The flights behind the rule (bar b; logs/droptable-*.txt, every whole drop 0-300 px)
 - maxGap's credit (the brief's first bar a) was over what every flick lands on Normal at help 0 at almost every drop 0-240 px (by up to
   17 px: logs/sweep2px-normal-killed.txt), and on Easy at 2-4 px. Hence the flown table.
 - Named by judgedDrop's bar-b test (provisional table, the same rows for 140-200 px): Easy 160 px down allows 151 (first fail 178),
-  180 px allows 162 (first fail 168); Normal 160 allows 165 (first fail 185), 180 allows 177 (first fail 183). Final: TBD from the log.
+  180 px allows 162 (first fail 168); Normal 160 allows 165 (first fail 185), 180 allows 177 (first fail 183). The final table (758e6caaf)
+  names the same four (logs/targeted-758e6caaf.txt); every margin is over SPARE. The leap's 120 fits every row 140-200 px.
 
 ## Answer for the lead: is normal-w3's LEVEL band its own flight at help 0?
 NO. It reuses 143. reach.ts:50 BANDS 'single-gap' { easy 114, normal 143 } is one row for every Normal scope; gapEnvelope (reach.ts:159)
