@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:54 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 8:02 PM ET.
 
 Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REPORTED = a helper said so.
 
@@ -37,6 +37,12 @@ Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REP
   data the engine plays; the hook is `src/game/direct/registry.ts` consulted first in stageGenerator.ts generateStageOn; all 12
   beats laid out by x. RULED: keep the design's seconds at the engine's real creep (85 px/s, not the design's 120), so shorter
   roots; ferns stand where stopping is the right move; the den's patches stay fixed.
+  Checkpoints (b)+(c) at 8:01 PM, 18 MINUTES on its clock (REPORTED): the whole level playable, t-direct-32 775f866a3.
+  CHECKED by the lead: the diff is 6 files / 550 lines (src/game/direct/level32.ts, lay.ts, registry.ts, the test, 7 lines in
+  stageGenerator.ts, 2 in easyMode.ts); the bots' log shows 9 of 9 reach the shrine, 158-282 s, 0 lives lost; two upright stills
+  opened (beat 1 teach, beat 5 first prowler: both read). NOT yet: sideways stills, the lead's own play, build, drawcheck.
+  RULED: glow pools under prowlers agreed; root ends must sit in rock before the final stills; use the empty lower screen if the
+  level's data can; fly the patch crossing at 85 px/s; then the playable page for the lead.
   The lead started it WITHOUT waiting for Matt's layout answer: one layout is the first step under A or B. Design pages for
   3-1..3-9 and the hidden stage exist (t-design-31-32, t-design-33-35, t-design-36-39).
 - 3-1's OWN ROUTE IS RE-DECIDED FRI 9 AM (with the yes/no owed to Matt): finish it on the engine (still needs the thorn-bed lay
