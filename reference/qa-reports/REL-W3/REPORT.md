@@ -1,6 +1,6 @@
 # REL-W3: one line = 3-1's release line + t-ready-31 + direct 3-2 + the stump fix (branch t-w3)
 
-## EXACT NEXT STEP (stamped Fri Dec  4 18:28:38 EST 2026 by `TZ=America/New_York date`)
+## EXACT NEXT STEP (stamped Fri Dec  4 18:27:58 EST 2026 by `TZ=America/New_York date`)
 WAITING for the lead's word on step 5 (six shards, a frozen worktree) on t-w3 code head **7b07986ea** (pushed; logs on top). The lead
 builds the link from 7b07986ea in his own container. 7b07986ea = 1f735659f (81463da0d + t-tape31) + the sky fix (origin/t-eng-sky e086cf654,
 code 1f4ad055c; the lead's 6:27 PM GO): 0 conflicts; tsc EXIT 0; veilVignette 6/6; weatherDrift 4/4; `DRAWCHECK_SCENARIOS=3-1,3-1-sky`
