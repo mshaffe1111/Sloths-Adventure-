@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 12:48 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 1:01 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's page: `reference/archive/status/2026-12-03.md`.
@@ -45,6 +45,10 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   NORMAL NEVER STARTS on that build (24-seed search, then the throw ENG-THORN owns). CHECKED by the lead: Matt's current link
   (a15fc4993) starts 3-1 Normal fine. RULED: t-w3 NOT published until ENG-THORN lands; REL-W3 holds the suite till then.
   So the stump fix reaches Matt's link WITH the fixed 3-1, not this morning (promise moved; tell Matt).
+  12:59 PM ENG-ROUTE-a (b) (REPORTED): t-eng-route 2e94435be; 3-1 Normal quick 6.7-7.5 s -> 120-135 s (on t-ready-31 + its 3 tool
+  files), Easy 124-141 s; rollGuard 3-1 fail -> pass; 35 other stages x 10 rolls unmoved so far. RULED 1:00 PM: (A) Bar 1 spread NOT
+  MET on 3-1 (0.47-0.61) because the expert bot's 3-1 runs need rescues; no padding with read-ahead; the expert bot's 3-1 rescues
+  are an open engine item. (B) sweep + fall cap on every stage: NOT NOW (4 stages move 2-3 s; needs the bot calibration re-run).
   When REL-W3 sends its step-4 head: the lead replays 3-1 and 3-2 there, then publishes the link. Check-in every 30 minutes.
 - DIRECT-32 cost $35.67 (CHECKED: get_session), 2 h 11 min.
 
