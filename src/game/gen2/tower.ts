@@ -1648,10 +1648,15 @@ function runOf(solid: readonly Platform[], x0: number, x1: number, y: number): {
  * (its fall line and the height he steps off at), in the order walked: where a landing at the storey's height would hand him on.
  */
 export function handOn(platforms: readonly Platform[], x0: number, x1: number, y: number, to: number, width: number, most = Infinity): { state: 'ok' | 'open' | 'past'; run: { a: number; b: number; y: number }; first: Array<number | undefined>; trail: Array<{ x: number; y: number; dir: -1 | 1 }> } {
-  const solid = platforms.filter((p) => p.type === 'solid');
+  // (A HURT BED IS NO WOOD HE WALKS (12-04): the run stops where a hurt floor lies level with it, and that end is no way off: stepping
+  //  off it walks him into the bed (a heart, or set back where he stood). Read as wood, a catch run on from a bed's lip to the wall,
+  //  under a turn's vine, was 'handed on' across the bed and off its far lip: he climbed down onto it and had the bed on one side and
+  //  the wall on the other, no way to the exit (the finish probe, 12 of the first 29 listed seeds on Easy))
+  const solid = platforms.filter((p) => p.type === 'solid' && p.pit !== 'hurt');
+  const intoBed = (x: number, yy: number) => platforms.some((p) => p.pit === 'hurt' && Math.abs(p.y - yy) <= 1 && x >= p.x && x <= p.x + p.width);
   const run = runOf(solid, x0, x1, y);
   // (a walled end is no way off: walledEnd)
-  const offs = (r: { a: number; b: number; y: number }) => [offEnd(r.a, -1, width), offEnd(r.b, 1, width)].filter((x, i): x is number => x !== null && !walledEnd(platforms, i ? r.b : r.a, i ? 1 : -1, r.y)).map((x) => ({ x, l: catchUnder(platforms, x, r.y, 100000) }));
+  const offs = (r: { a: number; b: number; y: number }) => [offEnd(r.a, -1, width), offEnd(r.b, 1, width)].filter((x, i): x is number => x !== null && !walledEnd(platforms, i ? r.b : r.a, i ? 1 : -1, r.y) && !intoBed(x, r.y)).map((x) => ({ x, l: catchUnder(platforms, x, r.y, 100000) }));
   const first = offs(run).map((o) => o.l);
   const trail: Array<{ x: number; y: number; dir: -1 | 1 }> = [];
   let open = false;
