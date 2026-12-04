@@ -1,7 +1,25 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 10:18 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 12:10 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
-THE TEAM STOPS AT 10:30 PM ET ON 12-03 (Matt). The lead runs on Fable medium (Matt, 9:06 PM).
+The lead runs on Fable medium (Matt, 12-03). Yesterday's page: `reference/archive/status/2026-12-03.md`.
+
+## TODAY, 12-04 (the lead was started by Matt at 12:04 PM; no wake had been armed, so the 9 AM yes/no was MISSED: the lead's miss)
+- MATT 12:05 PM: "I believe I should get 3-1 using the engine and 3-2 without. Then I tell [you] what is best." RULED BY MATT:
+  3-1 STAYS ON THE ENGINE; 3-2 is the direct one; he plays both and judges the two ways. The lead's freeze-3-1 plan is dropped.
+- 1 PM "3-1 ready for push": NO. Told Matt.
+- MATT 12:08 PM asked for the rest of World 3's levels with their inspirations and pieces: answered in chat from the design
+  pages (the World 3 page owed at noon). Still owed as a page in the repo.
+- ASKED Matt: start 3-3 direct now while he judges (lead's pick), or hold new levels until his verdict. DIRECT-33's brief is
+  written and HELD (`reference/handoffs/briefs-1204/direct33.txt`).
+- LANES STARTED 12:09 PM (briefs in `reference/handoffs/briefs-1204/`; all cut from origin/t-eng-dropair 8b9b7279a):
+  1. ENG-THORN session_01FhBbYMR6MsEEawgzpNmsBp (Fable high), t-eng-thorn: thorn beds on ground; 3-1 Normal builds cleanly
+     (today NO seed of 24 does: 'hazard.untaught', a hurt drop at x 588..678). Budget 3 h.
+  2. ENG-ROUTE-a session_01FhBbYM7iLaM67tzCe41ePK (Fable high), t-eng-route: the pacing tool on a down stage and a root creep.
+  3. REL-W3 session_01FhBbYMXTrDT7rqkoKmkRDR (Opus xhigh), t-w3: ONE line = the 3-1 release line + t-ready-31 + direct 3-2 +
+     the stump fix; link build; then the whole suite. The lead's trial merge: one conflict (src/game/gen2/listed.ts).
+     WHY: Matt's link today is built from t-direct-32, whose 3-1 is 35 commits OLDER than the release line's.
+  When REL-W3 sends its step-4 head: the lead replays 3-1 and 3-2 there, then publishes the link. Check-in every 30 minutes.
+- DIRECT-32 cost $35.67 (CHECKED: get_session), 2 h 11 min.
 
 ## The direction (Matt and the lead, 12-03 evening)
 - Matt: the remake began because "the game was too repetitive"; every level should be unique; the repetition was the stretches,
@@ -54,18 +72,7 @@ Finish it on the engine, OR freeze one proven layout as a direct level and fix i
   UNKNOWN, edited by nobody: w3HurtShelf:10, w3Tower:109/:123, w3Sig31t:138 + w3Sig31:133, stageQuality:177.
 - Then: one release session merges the lanes, rebuilds 3-1's layouts once, runs the full set; the lead plays it; Matt pushes.
 
-## Lanes at the stop (12-03 night; nothing is running)
-1. ENG-DROP-a session_01FhBbYLz2ymKMLKnT8mGAMu: STOPPED, t-eng-dropair 8b9b7279a (REPORTED pushed). Lock done: 800 builds,
-   796 identical, 0 changed; 4 threw on both sides (3-1 Normal 1-4: with the leap fixed they now stop on 'hazard.untaught',
-   a hurt drop within 1300 px of the start: one more 3-1 fault). Suite shard 1 of 6: 784/778/5, all 5 inherited. Shards 2-3
-   and 3-1's yield CUT; shards 4-6 not run. Next step at the top of reference/qa-reports/ENG-DROP-a/REPORT.md.
-2. READY-31-a session_01FhBbYJZERRfYE8Jp56p4Eh: STOPPED, t-ready-31 b14816cd2 (REPORTED pushed). Eight reds fixed there
-   (darkBots, darkHarness, towerBeds, lureBots, rootBots, stageModes, w3.test, paintcheck.test); drawcheck alone PASS with 3-1
-   and 3-1-sky (1076 s). Open: sporeBots, stageSheets, libstage (the rebuild); stageQuality:82 needs the lead's look first
-   (it says the test already leaves 3-1 out, so the red is a data fact). Its REPORT's top holds the merge order.
-3. DIRECT-32 session_01FhBbYNop8NgdW9j5zKeviz: STOPPED, t-direct-32 a15fc4993 (above).
-FRIDAY'S FIRST THREE MOVES: (1) 9 AM: yes/no on 3-1's 1 PM time and its route, to Matt. (2) the stump fix onto his link.
-(3) the World 3 page by noon. Then read Matt's word on 3-2 and start 3-3 direct.
+## Yesterday's lanes (stopped 12-03 night; heads: t-eng-dropair 8b9b7279a, t-ready-31 b14816cd2, t-direct-32 a15fc4993)
 - Frozen green: the stump fix, t-eng-perch-e e82844137 (code 6b0455673). CHECKED: its pushed full-suite log ends
   `# tests 4595 # pass 4592 # fail 0 # todo 3`. To land: its REPORT step 3 (catalog conflicts via `tools/carry-picks.py`).
 - Other heads: main d64312fb; release-0.10.6 0721eec5e; t-rel-0106-w3scope 519b26859; t-build-32 b99d45439 (READY-32's
