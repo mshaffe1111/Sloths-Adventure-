@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 12:24 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 12:25 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's page: `reference/archive/status/2026-12-03.md`.
@@ -24,6 +24,11 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   3. REL-W3 session_01FhBbYMXTrDT7rqkoKmkRDR (Opus xhigh), t-w3: ONE line = the 3-1 release line + t-ready-31 + direct 3-2 +
      the stump fix; link build; then the whole suite. The lead's trial merge: one conflict (src/game/gen2/listed.ts).
      WHY: Matt's link today is built from t-direct-32, whose 3-1 is 35 commits OLDER than the release line's.
+  12:25 PM checkpoints (REPORTED; answered): ENG-ROUTE-a: the route model falls THROUGH wood (route.ts:114), prices falls at ~0
+  (route.ts:409-417), walks under roof roots at run speed; fix in route.ts only, GO. ENG-THORN: beds float because World 3 has no
+  pit painter, so the hurt floor is never drawn (pipeline.ts:3128-3140, protoArt.ts:1703); the untaught-drop refusal measures a
+  DOWN tower by x (promises11.ts:157-168); GO on both, stop if any stage outside 3-1 moves. REL-W3: t-w3 37ec4d761 (3-1 line +
+  t-ready-31 + direct 3-2, tsc clean); the stump recipe drops 4 catalog cells (W1/W8 walk spans): RULED land them (A).
   When REL-W3 sends its step-4 head: the lead replays 3-1 and 3-2 there, then publishes the link. Check-in every 30 minutes.
 - DIRECT-32 cost $35.67 (CHECKED: get_session), 2 h 11 min.
 
