@@ -1,0 +1,6 @@
+  3-1 normal 1: threw on both (base: first: seed 4 threw: gen2 section w3-31-sig-ledge- | now: first: verdict hazard.untaught (normal): a hurt dr)
+  3-1 normal 2: threw on both (base: first: seed 7 threw: gen2 section w3-31-sig-ledge- | now: first: verdict hazard.untaught (normal): a hurt dr)
+  3-1 normal 3: threw on both (base: first: seed 8 threw: gen2 section w3-31-sig-ledge- | now: first: verdict hazard.untaught (normal): a hurt dr)
+  3-1 normal 4: threw on both (base: first: seed 9 threw: gen2 section w3-31-sig-ledge- | now: first: verdict hazard.untaught (normal): a hurt dr)
+lockdiff 3-1: 8 builds: identical 4, threw-on-base-builds-now 0, threw-on-both 4, built-on-base-throws-now 0, CHANGED 0
+EXIT 0
