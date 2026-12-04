@@ -1,0 +1,26 @@
+the old 3-1 list (91128d24, 100 seeds) re-laid in order on origin/t-ready-31 b14816cd2 (seedlist --merge --in-order, 4 parts; a scratch copy that prints each refusal, mapped in order)
+kept 77 refused 23
+1: the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 1768 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 686) | the first climb-down is not an introdu
+31: no way to the exit (easy): 7 pieces reached with the climb down, the lowest the floor at y 1034 (piece #104)
+45: no way to the exit (easy): 7 pieces reached with the climb down, the lowest the floor at y 1028 (piece #105)
+81: no way to the exit (easy): 42 pieces reached with the climb down, the lowest the floor at y 3256 (piece #19)
+84: no way to the exit (easy): 7 pieces reached with the climb down, the lowest the floor at y 1034 (piece #103)
+86: no way to the exit (easy): 7 pieces reached with the climb down, the lowest the floor at y 1028 (piece #107)
+107: no way to the exit (easy): 29 pieces reached with the climb down, the lowest the floor at y 3186 (piece #22)
+108: no way to the exit (easy): 43 pieces reached with the climb down, the lowest the floor at y 3199 (piece #22)
+112: the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 1773 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 705) | the first climb-down is not an introdu
+143: no way to the exit (normal): 60 pieces reached with the climb down, the lowest the floor at y 4528 (piece #127) | the first climb-down is not an introduce (easy): the trunk at x 1236 off the floor at y 1773 (x 0-1280): its top is 
+151: no way to the exit (easy): 8 pieces reached with the climb down, the lowest the floor at y 1033 (piece #4)
+155: no way to the exit (easy): 29 pieces reached with the climb down, the lowest the floor at y 3209 (piece #22)
+176: the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 1767 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 958) | the first climb-down is not an introdu
+181: no way to the exit (easy): 29 pieces reached with the climb down, the lowest the floor at y 3181 (piece #22)
+183: no way to the exit (normal): 113 pieces reached with the climb down, the lowest the floor at y 7590 (piece #135)
+207: no way to the exit (easy): 108 pieces reached with the climb down, the lowest the floor at y 7771 (piece #49)
+212: the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 1778 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 679) | no way to the exit (easy): 73 pieces r
+220: no way to the exit (easy): 157 pieces reached with the climb down, the lowest the floor at y 10251 (piece #157)
+233: no way to the exit (normal): 141 pieces reached with the climb down, the lowest the floor at y 8908 (piece #147)
+246: no way to the exit (easy): 29 pieces reached with the climb down, the lowest the floor at y 3208 (piece #22)
+260: the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 1775 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 697) | the first climb-down is not an introdu
+264: no way to the exit (easy): 24 pieces reached with the climb down, the lowest the floor at y 2479 (piece #70)
+272: the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 1770 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 686) | no way to the exit (easy): 10 pieces r
+by first reason: {'the first climb-down is not an introduce': 6, 'finish probe: no way to the exit': 17}
