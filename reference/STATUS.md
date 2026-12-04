@@ -21,10 +21,11 @@ Today's full log until 5:25 PM: `reference/archive/status/2026-12-04-log.md`. Ye
 - REL-W3 session_01FhBbYMXTrDT7rqkoKmkRDR (Opus xhigh), t-w3 d8d94d2df: one line = 3-1 (thorn fix + filled list 781f2dd8,
   stand-in seed 7) + direct 3-2 + the stump fix + t-eng-route + t-tape31 (merged 1f735659f). Naming the reds, no test edited:
   standIn31 fixed by the re-pick; libstage test 2 red only on the old list; libstage test 3 red on both = INHERITED (red on 56831c3f2 too,
-  same extras; its 'clean' skips the finish probe: tool gap; no base run, 5:27 PM); w3Sig31 3/4 + w3Sig31t 4/5 = thorn (34861eb7c); w3Tower 11/13 pending (likely inherited :109/:123);
+  same extras; its 'clean' skips the finish probe: tool gap; no base run, 5:27 PM); w3Sig31 3/4 + w3Sig31t 4/5 = thorn (34861eb7c); w3Tower 11/13 = INHERITED (same two reds, same text, on
+  56831c3f2: 'w3-root-down is laid by no roll'; 5:38 PM);
   finishProbe.test test 3 ('today's seed 7', expects 1 gets 0) = THORN on the dropair base (5:35 PM, CHECKED by REL-W3 on 7
   trees: green 7/7 on b14816cd2, red from 8ff568bf on; the base alone fails setup): the planted thorn-storey refusal no longer
-  meets seed 7. w3Tower pair runs to 6:15 PM at the latest.
+  meets seed 7.
 
 ## Next: ONE link round, about 6:15 PM
 Merge the sky fix into t-w3 (if the pictures pass) -> build.py -> smoke -> tapeplay 3-1 to the door on the built page -> the lead
