@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 1:24 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 1:27 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's page: `reference/archive/status/2026-12-03.md`.
@@ -35,7 +35,12 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   `reference/design/v2/3-5.md`; all three pitches the same spine (one great old roof vine hunts in a marked ground; glowworm
   hollows are the doors); mix P1 'The Thornroof' + P2 'hunting: still in the open is not enough' + P3's numbers. Flags: hunter
   speed must be flown; a bot proves 2 min. Page for Matt built (scratchpad page35), HELD.
-- BOARD-36 (3-6, Donkey Kong Country) session_01FhBbYKjqvaRTjU8ZTZZ6Sw, Opus high, t-board-36, started 1:14 PM. Then 3-7, 3-8, 3-9.
+- BOARD-36 (3-6, Donkey Kong Country) session_01FhBbYKjqvaRTjU8ZTZZ6Sw DONE 1:25 PM (8 min): t-board-36 91b5cc02f; the expert
+  says DKC's best thing is the secret-room hunt, not the dark parrot level; mix P1 'The Fern Doors' (the right fern opens a hidden
+  hollow) + P3's two layers + P2's scared Dot; Dot's light = ENGINE-NEEDS row 7 (M, lantern.ts). Flags: 8-4 is also carry-the-light;
+  the medal is Grandpa's. Lead's note: clue = the fern glints in Dot's light, not stillness (stillness is in nearly every W3 level).
+  Page for Matt built (scratchpad page36), HELD.
+- BOARD-37 (3-7, Metroid) session_01FhBbYL6FkQvsusKh6xJxqB, Opus high, t-board-37, started 1:26 PM. Then 3-8, 3-9.
 - LANES LOOKED AT 1:04 PM (CHECKED, the lead read the diffs): t-eng-thorn 411f3f598 (pipeline.ts shelf when no pit painter;
   promises11 hazard.untaught measured along a tower's way; w3ThornGaps31 re-shows the thorns; protoArt bankOpen hung bank is no
   wall) and t-eng-route ee54bb1de (tools/inspect only: route.ts fall sweep + fall cap on down towers, root creep, dark rims;
