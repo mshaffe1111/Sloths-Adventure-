@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:41 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-03 7:52 PM ET.
 
 Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REPORTED = a helper said so.
 
@@ -33,6 +33,10 @@ Rules: `reference/RULES.md`. Marks below: CHECKED = the lead saw it himself; REP
   t-direct-32; brief `reference/handoffs/briefs-1203/direct32.txt`). ONE hand-made layout of 3-2 from its design page
   (`reference/design/3-2.md` on origin/t-design-31-32), one file, a small registry hook, no roller/kit/seed list/lock. Target 2 h,
   hard stop 4 h (11:41 PM). Checkpoints: (a) mechanics + hook + beats, (b) beats 0-5 playable, (c) whole level + bots, (d) final.
+  Checkpoint (a) at 7:48 PM, REPORTED (the lead read it, ran nothing): its clock started 7:43 PM; every mechanic is plain stage
+  data the engine plays; the hook is `src/game/direct/registry.ts` consulted first in stageGenerator.ts generateStageOn; all 12
+  beats laid out by x. RULED: keep the design's seconds at the engine's real creep (85 px/s, not the design's 120), so shorter
+  roots; ferns stand where stopping is the right move; the den's patches stay fixed.
   The lead started it WITHOUT waiting for Matt's layout answer: one layout is the first step under A or B. Design pages for
   3-1..3-9 and the hidden stage exist (t-design-31-32, t-design-33-35, t-design-36-39).
 - 3-1's OWN ROUTE IS RE-DECIDED FRI 9 AM (with the yes/no owed to Matt): finish it on the engine (still needs the thorn-bed lay
