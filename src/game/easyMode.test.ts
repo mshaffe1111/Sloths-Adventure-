@@ -12,7 +12,9 @@ import { isGen2Stage } from './gen2/game.ts';
 const levels = generateAllLevels().filter((l) => !l.secret);
 /** a stage on Easy as the engine builds it: a gen2 stage (5-7, 5-9) is laid for Easy by its own pipeline, the rest made gentler here */
 // (a gen2 stage, 5-7 and the rest, and 1-1 whose Play is gen2 (stageGenerator.ts), is laid for Easy by the pipeline itself)
-const gen2Built = (cfg: (typeof levels)[number]) => isGen2Stage(cfg) || !!(generateStage(cfg) as { gen2?: unknown }).gen2;
+// (and a direct level, direct/registry.ts: like a gen2 stage it is laid for its setting by its own builder, so its Easy is built with
+//  'easy', as the engine builds it, never softened from its Normal build)
+const gen2Built = (cfg: (typeof levels)[number]) => isGen2Stage(cfg) || !!(generateStage(cfg) as { gen2?: unknown; direct?: true }).gen2 || !!(generateStage(cfg) as { direct?: true }).direct;
 const easyOf = (cfg: (typeof levels)[number]) => easyStage(gen2Built(cfg) ? generateStage(cfg, 'easy') : generateStage(cfg));
 
 /** what the validator says about a stage, without the parts that name ids or positions that Easy shifts */

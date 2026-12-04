@@ -21,6 +21,7 @@ import { pickupCheck } from './petalPass.ts';
 import { RealPlay } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { PAD_HOP_MS } from './padControl.ts';
+import { castRun } from '../../tools/inspect/castBots.ts';
 
 const SETTINGS: Setting[] = ['normal', 'easy'];
 const cfg = (id: string) => ({ ...generateAllLevels().find((l) => l.id === id)!, unlocked: true });
@@ -81,7 +82,7 @@ test("the design's 12 beats, in order, end to end with no hole (both settings th
     assert.equal(beat(s, 4).climbs!.length, 1, 'beat 4: the climb');
     assert.equal(beat(s, 5).animals!.length, 1, 'beat 5: one prowler');
     assert.equal(beat(s, 5).dark![0].patches, undefined, 'beat 5: all dark, no patch');
-    assert.equal(beat(s, 7).ferns!.length, 2, 'beat 7: fern to fern');
+    assert.ok(beat(s, 7).ferns!.length >= 2, 'beat 7: fern to fern');
     assert.equal(beat(s, 8).dark, undefined, 'beat 8: lit');
     assert.ok(beat(s, 8).ferns!.length >= 2 && beat(s, 8).animals!.length === 1, 'beat 8: ferns and one prowler');
     assert.ok(beat(s, 9).dark![0].patches!.length >= 1, 'beat 9: the glow patches');
@@ -120,7 +121,8 @@ test('Easy is never harder in any number', () => {
   N.beats.forEach((b, i) => assert.ok((E.beats[i].animals?.length ?? 0) <= (b.animals?.length ?? 0), `Easy has more prowlers in "${b.name}"`));
   // (never fewer flags or hearts, and the same safe stream)
   assert.deepEqual(all('easy', 'flags'), all('normal', 'flags'));
-  assert.deepEqual(all('easy', 'hearts'), all('normal', 'hearts'));
+  const eH = new Set(all('easy', 'hearts').map(key));
+  for (const h of all('normal', 'hearts')) assert.ok(eH.has(key(h)), `Easy lacks Normal's heart at ${h.x}`);
   assert.deepEqual(E.beats.map((b) => b.softWater), N.beats.map((b) => b.softWater));
 });
 
@@ -156,7 +158,7 @@ test('each first thing is taught 800+ px before it, nothing new that hurts betwe
   }
 });
 
-test('flags before beats 5 and 9, the heart after 9, never more than 4000 px between flags, never on a floor a prowler watches', () => {
+test('flags before beats 5 and 9, the heart after 9, flags under 2300 px apart from the start and the last under 2000 from the shrine (the hand-built rule, levels.test.ts), never on a floor a prowler watches; on Easy a heart by every flag', () => {
   for (const s of SETTINGS) {
     const flags = all(s, 'flags').map((f) => f.x).sort((a, b) => a - b);
     const b5 = beat(s, 5), b9 = beat(s, 9), b10 = beat(s, 10);
@@ -164,8 +166,9 @@ test('flags before beats 5 and 9, the heart after 9, never more than 4000 px bet
     assert.ok(b5.x0 - lastBefore(b5.x0) <= 600, `${s}: no flag just before beat 5 (the last is ${b5.x0 - lastBefore(b5.x0)} px back)`);
     assert.ok(b9.x0 - lastBefore(b9.x0) <= 600, `${s}: no flag just before beat 9 (the last is ${b9.x0 - lastBefore(b9.x0)} px back)`);
     assert.ok(all(s, 'hearts').some((h) => h.x > b9.x1 && h.x < b10.x0), `${s}: no heart after beat 9`);
-    const stops = [L(s).spawn.x, ...flags, L(s).exit.x];
-    stops.forEach((x, i) => i && assert.ok(x - stops[i - 1] <= 4000, `${s}: ${x - stops[i - 1]} px between the stops at ${stops[i - 1]} and ${x}`));
+    [0, ...flags].forEach((x, i, a) => i && assert.ok(x - a[i - 1] < 2300, `${s}: ${x - a[i - 1]} px between the flags at ${a[i - 1]} and ${x}`));
+    assert.ok(L(s).exit.x - flags[flags.length - 1] < 2000, `${s}: the last flag is ${L(s).exit.x - flags[flags.length - 1]} px from the shrine`);
+    if (s === 'easy') for (const f of all(s, 'flags')) assert.ok(all(s, 'hearts').some((h) => Math.abs(h.x - f.x) < 260), `easy: no heart by the flag at ${f.x}`);
     for (const f of all(s, 'flags')) for (const a of all(s, 'animals')) assert.ok(f.x < watch(a)[0] || f.x > watch(a)[1] || f.floor !== a.floor, `${s}: the flag at ${f.x} stands on the floor the prowler at ${a.x} watches`);
   }
 });
@@ -179,16 +182,25 @@ test('no place he can be stranded: every rise is a plain jump or has a climb, ev
       if (!i) return;
       const was = floors[i - 1];
       if (f.x0 > was.x1) {
-        const soft = L(s).beats.map((b) => b.softWater).find((w) => w && w.x0 <= was.x1 && w.x1 >= f.x0);
+        const soft = all(s, 'softWater').find((w) => w.x0 <= was.x1 && w.x1 >= f.x0);
         assert.ok(soft, `${s}: the gap ${was.x1}..${f.x0} is not soft water`);
-        // (each end over its bank by the engine's own overlap, ROPE_OVERLAP: what levelCheck.ts reads as a rope that joins two ledges)
-        assert.ok(all(s, 'roots').some((r) => r.required && r.x0 === was.x1 - ROPE_OVERLAP && r.x1 === f.x0 + ROPE_OVERLAP), `${s}: no root joins the two banks of the gap ${was.x1}..${f.x0}`);
+        // (and it sets him back on ground that is there: a bank, or an island's fern)
+        assert.equal(floorAt(s, soft.back.x), soft.back.floor, `${s}: the gap ${was.x1}..${f.x0} sets him back at ${soft.back.x}, where no floor is`);
+        // (a required root runs over the whole gap; no jump crosses it: the longest double jump at a full run is 341 px, flown)
+        assert.ok(all(s, 'roots').some((r) => r.required && r.x0 <= was.x1 - ROPE_OVERLAP && r.x1 >= f.x0 + ROPE_OVERLAP), `${s}: no root runs over the gap ${was.x1}..${f.x0}`);
+        assert.ok(f.x0 - was.x1 >= 420, `${s}: the gap ${was.x1}..${f.x0} is ${f.x0 - was.x1} px: a double jump could cross it`);
         return;
       }
       assert.equal(f.x0, was.x1, `${s}: floors overlap at ${f.x0}`);
       const rise = was.y - f.y;
       if (Math.abs(rise) > STEP_MAX) assert.ok(all(s, 'climbs').some((c) => Math.abs(c.x - f.x0) < 40 && c.top === Math.min(f.y, was.y) && c.bottom === Math.max(f.y, was.y)), `${s}: a ${rise} px rise at ${f.x0} with no climb`);
     });
+    // (each required root's ends lie over a ledge by the engine's own overlap, ROPE_OVERLAP: what levelCheck.ts reads as a rope that
+    //  joins two ledges; its near end's ledge ends there, its far end's ledge starts there)
+    for (const r of all(s, 'roots').filter((q) => q.required)) {
+      assert.ok(floors.some((f) => f.x1 === r.x0 + ROPE_OVERLAP && f.y === r.floor), `${s}: the root at ${r.x0} does not start ${ROPE_OVERLAP} px over a ledge's end`);
+      assert.ok(floors.some((f) => f.x0 === r.x1 - ROPE_OVERLAP && f.y === r.floor), `${s}: the root at ${r.x0} does not end ${ROPE_OVERLAP} px over a ledge's start`);
+    }
     // (every root can be caught from the floor under it: within a held jump on Normal, a tap on Easy, and its hang clears the floor)
     for (const r of all(s, 'roots')) assert.ok(r.up <= 190 && r.up - HANG_DROP >= 60, `${s}: the root at ${r.x0}`);
     // (the stage as laid has what the file says: every row became the engine's record)
@@ -241,7 +253,7 @@ test('played: no place strands him: a walk off into the stream is a splash and b
     for (const s of SETTINGS) {
       const sim = play(s), p = sim.e.player, lives = sim.e.lives, hp = p.hp;
       sim.safe = false;
-      const water = beat(s, 3).softWater!;
+      const water = beat(s, 3).softWater![0];
       sim.stand(water.x0 - 20, water.back.floor);
       let back = false;
       for (let i = 0; i < 90 && !back; i++) { sim.frame({ right: true }); back = p.x < water.x0 - 50 && p.grounded && i > 5; }
@@ -318,13 +330,19 @@ test("played: Dot says each of 3-2's four lines once, where the file put it, on 
   } finally { setDifficulty('normal'); }
 });
 
-test('each root is sized by its seconds at the engine\'s creep: the teach 7 s, the first prowler 12 s, the long ones 16-19 s, none longer', () => {
+test('each root is sized by its seconds at the engine\'s creep: the teach 7 s, the first prowler 16 s, none over 24 s; every root but the teach is the only way on', () => {
   for (const s of SETTINGS) {
     const secs = (n: number, i = 0) => (beat(s, n).roots![i].x1 - beat(s, n).roots![i].x0) / ROOT_SPEED;
     assert.ok(Math.abs(secs(1) - 7) < 0.5, `${s}: the teach root is ${secs(1).toFixed(1)} s`);
-    assert.ok(Math.abs(secs(5) - 12) < 0.5, `${s}: the first prowler's root is ${secs(5).toFixed(1)} s`);
-    for (const n of [9, 10]) assert.ok(secs(n) >= 16 && secs(n) <= 19, `${s}: beat ${n}'s root is ${secs(n).toFixed(1)} s`);
-    for (const r of all(s, 'roots')) assert.ok((r.x1 - r.x0) / ROOT_SPEED <= 19, `${s}: the root at ${r.x0} is ${((r.x1 - r.x0) / ROOT_SPEED).toFixed(1)} s of hanging`);
+    assert.ok(secs(5) <= 17, `${s}: the first prowler's root is ${secs(5).toFixed(1)} s`);
+    for (const r of all(s, 'roots')) assert.ok((r.x1 - r.x0) / ROOT_SPEED <= 24, `${s}: the root at ${r.x0} is ${((r.x1 - r.x0) / ROOT_SPEED).toFixed(1)} s of hanging`);
+    // (the level's idea cannot be walked under: every prowler in the dark stands on an island, under a root that is the only way)
+    assert.deepEqual(all(s, 'roots').filter((r) => !r.required).map((r) => r.x0), [beat(s, 1).roots![0].x0], `${s}: a root other than the teach's is optional`);
+    for (const b of L(s).beats.filter((q) => q.dark && q.animals)) for (const a of b.animals!) {
+      const island = b.floors!.find((f) => a.min >= f.x0 && a.max <= f.x1)!;
+      assert.ok(island, `${s}: the prowler at ${a.x} walks off its floor`);
+      for (const edge of [island.x0, island.x1]) assert.ok(all(s, 'softWater').some((w) => w.x0 === edge || w.x1 === edge), `${s}: the prowler's floor ${island.x0}..${island.x1} has no channel at ${edge}`);
+    }
   }
 });
 
@@ -383,4 +401,70 @@ test("the game's own checks on the stage as built: the level check finds no faul
     assert.deepEqual(validateStage(st, { rooms: false }).errors, [], `${s}: the level check`);
     assert.deepEqual(pickupCheck(st), [], `${s}: the petal rules`);
   }
+});
+
+test('played: no jump crosses a channel: a double jump at a full run off every channel\'s near edge, the second press at every moment, ends in a splash and back (both settings)', () => {
+  try {
+    for (const s of SETTINGS) {
+      const sim = play(s), p = sim.e.player;
+      for (const w of all(s, 'softWater').filter((q) => q.x1 - q.x0 < 500)) {
+        // (the near edge is ground on the channel's left: its bank, or its island)
+        const y = floorAt(s, w.x0 - 5);
+        for (let second = 6; second <= 26; second += 4) {
+          sim.calmCast();
+          sim.stand(w.x0 - 240, y);
+          while (p.x < w.x0 - 12) sim.frame({ right: true });
+          sim.frame({ right: true, press: true, jump: true });
+          // (a jump that catches the root over the channel is the root's way, not a jump across: the run ends there)
+          let across = false, back = false, hung = false;
+          for (let f = 1; f < 150 && !across && !back && !hung; f++) {
+            sim.frame({ right: true, jump: true, press: f === second });
+            hung = !!p.hanging;
+            across = p.grounded && p.x >= w.x1;
+            back = p.grounded && Math.abs(p.x - w.back.x) < 40 && f > 20;
+          }
+          assert.ok(!across, `${s}: a double jump (second press at frame ${second}) crossed the channel ${w.x0}..${w.x1} with no root`);
+        }
+      }
+    }
+  } finally { setDifficulty('normal'); }
+});
+
+test('played: beat 7\'s drop: where the first root ends he is in the dark, and letting go there with the prowler\'s back turned is never noticed, into the fern, on both settings', () => {
+  try {
+    for (const s of SETTINGS) {
+      const b = beat(s, 7), rootA = b.roots![0], cat0 = b.animals![0], fern = b.ferns![0];
+      assert.ok(rootA.x1 > fern.x && rootA.x1 < fern.x + FERN_W, `${s}: the first root does not end over the first fern`);
+      // (twelve drops, the prowler anywhere on its round with its back to him, 150+ px off)
+      for (let k = 0; k < 12; k++) {
+        const sim = play(s), p = sim.e.player, cat = prowler(sim, cat0.min);
+        sim.safe = false;
+        const hp = p.hp;
+        hangAt(sim, rootA.x1 - 8);
+        Object.assign(cat.s, { x: Math.max(cat0.min + 4, rootA.x1 + 160 + k * 40), facing: 1 });
+        sim.frame();
+        assert.equal(!!sim.e.castHero?.lit, false, `${s}: hanging at the first root's end he is in a light`);
+        const seen = new Set<string>();
+        for (let i = 0; i < 20 && !p.grounded; i++) { sim.frame({ down: true }); seen.add(cat.s.phase); }
+        assert.ok(p.grounded, `${s}: letting go did not land him`);
+        assert.equal(!!sim.e.castHero?.lit, false, `${s}: standing where he lands (x ${Math.round(p.x)}) he is in a light`);
+        // (he holds still in the fern for 2 s, as Dot told him)
+        for (let i = 0; i < 60; i++) { sim.frame(); seen.add(cat.s.phase); }
+        assert.deepEqual([...seen], ['rest'], `${s}: drop ${k}, the prowler at ${Math.round(cat.s.x)} with its back turned: it noticed him`);
+        assert.equal(p.hp, hp, `${s}: drop ${k} cost a heart`);
+      }
+    }
+  } finally { setDifficulty('normal'); }
+});
+
+test("played: the level cannot be finished faster than 2 minutes without its idea: with the one optional root taken out, the quickest bots still take 120 s or more (both settings)", () => {
+  const kept = DIRECT_LEVELS['3-2'];
+  const strip = (lay: DirectLayout): DirectLayout => ({ ...lay, beats: lay.beats.map((b) => ({ ...b, roots: (b.roots ?? []).filter((r) => r.required) })) });
+  DIRECT_LEVELS['3-2'] = { id: '3-2', layouts: [{ normal: strip(L('normal')), easy: strip(L('easy')) }] };
+  try {
+    for (const [bot, setting] of [['expert', 'normal'], ['adult', 'easy']] as const) {
+      const r = castRun(bot, setting, '3-2', 1);
+      assert.ok(r.end !== 'shrine' || r.time >= 120, `${bot} ${setting} with the optional root out: the shrine in ${r.time} s`);
+    }
+  } finally { DIRECT_LEVELS['3-2'] = kept; setDifficulty('normal'); }
 });

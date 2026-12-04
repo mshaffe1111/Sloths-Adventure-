@@ -63,8 +63,8 @@ export interface Beat {
   /** petals in a row on a floor: the first one's x, how many, how far apart */
   petals?: Array<Spot & { n: number; apart?: number }>;
   says?: Say[];
-  /** water under this stretch that costs nothing: a splash, and back on the bank at `back` */
-  softWater?: { x0: number; x1: number; back: Spot };
+  /** water under these stretches that costs nothing: a splash, and back on the ground at `back` */
+  softWater?: Array<{ x0: number; x1: number; back: Spot }>;
   /** a story find laid in plain sight (finds.ts id) */
   finds?: Array<Spot & { id: string }>;
 }
@@ -123,7 +123,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
     for (const p of b.petals ?? []) for (let i = 0; i < p.n; i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: p.x + i * (p.apart ?? 170), y: p.floor - PETAL_UP });
     for (const f of b.finds ?? []) pick({ type: 'find', findId: f.id, hidden: false, x: f.x, y: f.floor - 26 });
     for (const s of b.says ?? []) hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.story ? { story: s.story } : {}) });
-    if (b.softWater) safeWater.push({ x0: b.softWater.x0, x1: b.softWater.x1, backX: b.softWater.back.x, backY: b.softWater.back.floor });
+    for (const w of b.softWater ?? []) safeWater.push({ x0: w.x0, x1: w.x1, backX: w.back.x, backY: w.back.floor });
   }
   pick({ type: 'exit_totem', x: L.exit.x, y: L.exit.floor - SHRINE_UP });
   const proto = {
