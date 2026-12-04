@@ -63,6 +63,14 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   DIRECT-32 CHECKED: 2 h 12 min, $35.67 (Fable high). ENG-ROUTE-a: 1 h 15 min, $23.95.
 - KIT-W3 session_01FhBbYJgq4yT6Ys4hVMHKpU (Opus high, architect), started 2:16 PM from t-direct-32, branch t-kit-w3, brief
   `briefs-1204/kit-w3.txt`: price World 3's kit (pieces once, sizes, art $, order, totals). No code, no HF job. Budget 1 h, stop 1 h 30.
+- 4:25 PM REL-W3 LANDED on t-w3 (REPORTED, pushed): 3cd147ebc merge t-eng-thorn e8e02d2c3; 81463da0d the filled list 781f2dd8 +
+  stand-in re-picked (index 1, seed 7); tsc 0; standIn31 2/2. Naming the 4 other reds now (~50-60 min).
+- 4:33 PM REL-W3 LINK STEP STOPPED: build/chunkcheck/build.py 417/smoke OK, 4 visits start (stills opened by REL-W3), BUT early
+  drawcheck 3-1-sky SIDEWAYS FAILS: drawImageScreens 7.74 at spot 3 vs limit 7.5 (old list 7.47). The harness draws ?layout=1, the
+  list's first seed, which the new list changed; a listed seed's breach is real. Nothing loosened.
+- ENG-SKY31 session_01FhBbYK2gg5aEwEuz8N65h8 (Fable high), started 4:35 PM from t-w3 81463da0d, branch t-eng-sky, brief
+  `briefs-1204/eng-sky31.txt`: cut the sky's draw cost (no limit, list or spot change), <= 7.2 sideways, 10+ other layouts measured,
+  full drawcheck no worse, stills before/after, lock CHANGED 0. Checkpoint 5:20 PM, budget 6:05 PM, stop 6:35 PM.
 - THE LEAD WAS OUT 2:42-4:21 PM (worker restarts; Matt's W3-kit question cut twice, not answered). Messages read at 4:21 PM:
 - ENG-THORN DONE 2:51 PM, ARCHIVED ($38.89, 2 h 38 min, Fable high): code head 34861eb7c (+ test 86967f1c5; reports to e8e02d2c3).
   (e) REPORTED by ENG-THORN: red-first 3 tests; seedlist --merge --in-order on its own tree 87/100 (t-ready-31 same runner 77);
