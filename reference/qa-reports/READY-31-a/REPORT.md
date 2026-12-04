@@ -30,6 +30,11 @@ Base 0721eec5e (release-0.10.6). Branch t-ready-31. Logs: logs/ (each run's file
 - Traces sent: rollGuard (the route model reads the tower as a 5,955 px hop: 7 s; the expert bot 269.1 s), rootBots (he reaches the root
   18.6 s later than on 0060fbd26; older than e826648c, the clone's shallow root).
 
+## For the design side (the lead's ask, from logs already taken; not mine to change)
+- World 3 pacing: on the root row (3-97 toy on World 3's real kit, Normal from 1, head 72031d89d = 0721eec5e's src) the first-timer
+  STANDS STILL 43.1 s of his 99.9 s to the root = **43%** (19 stands of 2.1-2.3 s, each at a glowworm dark with sleeping lights ahead:
+  the bot's glowWait). On 0060fbd26: 0 stands, root at 81.3 s. logs/traces/rootlog-head-72031d89d.txt, rootlog-0060fbd26.txt.
+
 ## Found, not mine
 - tools/perf/run.mjs pins p.y = spot.y - height, but a gen2 player's y is his FEET (shots31at.mjs:3-5): every drawcheck scenario stands
   Pokey a body's height over his spot. Harmless to the counts; the sky scenario sets his feet on the lip itself.
