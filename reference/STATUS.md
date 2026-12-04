@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 12:13 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 12:20 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's page: `reference/archive/status/2026-12-03.md`.
@@ -13,7 +13,9 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   about that game into it" (his example: Frogger = dodging, a strategy to get across the roads). Asked if now is the time to
   re-look at 3-3..3-9. The lead AGREES: every World 3 design page blends 2-4 games, and 3-3/3-9 (prowlers), 3-5/3-8 (thorn
   vines), 3-6/3-9 (glow cap) reuse the same few pieces: the repetition he named. Nothing of 3-3..3-9 is built, so it costs no
-  code. 3-3 direct is HELD until each level has its one game (DIRECT-33's brief is written, not sent). Asked Matt how to pick.
+  code. 3-3 direct is HELD until each level has its one game (DIRECT-33's brief is written, not sent).
+- MATT 12:17 PM, THE PROCESS: lead brings 2 games a level, Matt picks, a board of expert designers pitches (several pitches),
+  Matt and the lead take the best of each. The pairs and the board: `reference/plans/W3-ONE-GAME.md`. WAITING: Matt's picks.
 - LANES STARTED 12:09 PM (briefs in `reference/handoffs/briefs-1204/`; all cut from origin/t-eng-dropair 8b9b7279a):
   1. ENG-THORN session_01FhBbYMR6MsEEawgzpNmsBp (Fable high), t-eng-thorn: thorn beds on ground; 3-1 Normal builds cleanly
      (today NO seed of 24 does: 'hazard.untaught', a hurt drop at x 588..678). Budget 3 h.
