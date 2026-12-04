@@ -1,0 +1,35 @@
+draw check: 3-1-sky at q0, upright and sideways, 4 spots each, listed layout 6
+[land 22:48:44] 3-1-sky land 161s 4 spots, 31 counted frames, 136 sites 
+[port 22:49:18] 3-1-sky port 191s 4 spots, 32 counted frames, 166 sites 
+
+✓ 3-1-sky port
+    gradients 1.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.92 (limit 7.5)
+    drawImageCalls 212.63 (limit 400)
+    fillStrokeCalls 655.88 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 13.25 (limit 32)
+  note shrunkOver2_5x 13.25 at spot 1 (x 240) (reported; fails over 32)
+      src/game/envPlants.ts:70 (glowDot) 3.50/frame  | ctx.drawImage(pic, x - rad, y - rad, rad * 2, rad * 2);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/protoArt.ts:979 (drawBranchArt) 0.50/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/scenery.ts:2633 (renderWeather) 0.44/frame  | ctx.drawImage(pic, x - R * 2.2, y - R * 2.2, R * 4.4, R * 4.4);
+      src/game/stageArt.ts:96 (blitAt) 0.25/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 3-1-sky land
+    gradients 1.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.57 (limit 7.5)
+    drawImageCalls 192.11 (limit 400)
+    fillStrokeCalls 415.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 7.00 (limit 32)
+  note shrunkOver2_5x 7.00 at spot 0 (x 531) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 3.35/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/envPlants.ts:70 (glowDot) 1.42/frame  | ctx.drawImage(pic, x - rad, y - rad, rad * 2, rad * 2);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.48/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+PASS (235 s; raw results in /tmp/drawcheck-UepYfy)
+EXIT 0

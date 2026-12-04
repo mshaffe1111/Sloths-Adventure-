@@ -1,0 +1,35 @@
+draw check: 3-1-sky at q0, upright and sideways, 4 spots each, listed layout 8
+[land 22:58:15] 3-1-sky land 91s 4 spots, 32 counted frames, 141 sites 
+[port 22:58:21] 3-1-sky port 98s 4 spots, 32 counted frames, 175 sites 
+
+✓ 3-1-sky port
+    gradients 1.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 7.07 (limit 7.5)
+    drawImageCalls 222.75 (limit 400)
+    fillStrokeCalls 1057.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 22.00 (limit 32)
+  note shrunkOver2_5x 22.00 at spot 1 (x 868) (reported; fails over 32)
+      src/game/envPlants.ts:70 (glowDot) 5.03/frame  | ctx.drawImage(pic, x - rad, y - rad, rad * 2, rad * 2);
+      src/game/protoArt.ts:979 (drawBranchArt) 5.00/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/stageArt.ts:96 (blitAt) 0.50/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+      src/game/scenery.ts:2633 (renderWeather) 0.38/frame  | ctx.drawImage(pic, x - R * 2.2, y - R * 2.2, R * 4.4, R * 4.4);
+✓ 3-1-sky land
+    gradients 2.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.57 (limit 7.5)
+    drawImageCalls 246.63 (limit 400)
+    fillStrokeCalls 1143.00 (limit 1800)
+    clips 3.00 (limit 19)
+    shrunkOver2_5x 9.00 (limit 32)
+  note shrunkOver2_5x 9.00 at spot 1 (x 868) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 4.00/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/envPlants.ts:70 (glowDot) 2.75/frame  | ctx.drawImage(pic, x - rad, y - rad, rad * 2, rad * 2);
+      src/game/stageArt.ts:96 (blitAt) 0.25/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+      src/game/scenery.ts:2625 (renderWeather) 0.03/frame  | ctx.drawImage(pic, x - R * 2.2, y - R * 2.2, R * 4.4, R * 4.4);
+
+PASS (123 s; raw results in /tmp/drawcheck-RThvMB)
+EXIT 0
