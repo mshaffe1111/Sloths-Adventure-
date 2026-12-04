@@ -15,7 +15,10 @@ import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/
 import { EASY_32, LEVEL_32, LINES_32, NORMAL_32 } from './direct/level32.ts';
 import { W3_TIPS } from './gen2/worlds/w3.ts';
 import { OCELOT } from './predators/world3.ts';
-import { HANG_DROP } from './rope.ts';
+import { HANG_DROP, ROOT_SPEED } from './rope.ts';
+import { RealPlay } from './realPlay.ts';
+import { setDifficulty } from './difficulty.ts';
+import { PAD_HOP_MS } from './padControl.ts';
 
 const SETTINGS: Setting[] = ['normal', 'easy'];
 const cfg = (id: string) => ({ ...generateAllLevels().find((l) => l.id === id)!, unlocked: true });
@@ -193,4 +196,100 @@ test('no place he can be stranded: every rise is a plain jump or has a climb, ev
     assert.equal(st.collectibles.filter((c) => c.type === 'exit_totem').length, 1);
     assert.equal(st.collectibles.filter((c) => c.type === 'find').length, 1);
   }
+});
+
+// ───────────────────────────── played: the real engine at the level's own places (realPlay.ts) ─────────────────────────────
+
+/** 3-2 in the real engine on a setting (the phone's own input when `real`: a touch flick, or the Pad's Jump tap of `real` ms) */
+function play(s: Setting, real?: true | number): RealPlay {
+  setDifficulty(s);
+  const sim = new RealPlay('3-2', 1);
+  if (real !== undefined) sim.useRealInput(real === true ? undefined : real);
+  return sim;
+}
+type Member = { e: { patrolMinX: number }; s: { x: number; facing: number; phase: string } };
+const prowler = (sim: RealPlay, min: number): Member => (sim.e.cast.members as Member[]).find((m) => m.e.patrolMinX === min)!;
+const rootAt = (sim: RealPlay, x: number) => sim.stage.ropes!.find((r) => x >= r.x0 && x <= r.x1)!;
+/** hang him on the root over x, as the engine holds him (his feet HANG_DROP under it) */
+const hangAt = (sim: RealPlay, x: number) => { const r = rootAt(sim, x); sim.hang(r, x, r.y + HANG_DROP); return r; };
+
+test('played: the first root is caught from the floor under it by a touch flick, crept along and let go of (both settings); on Easy the Pad\'s shortest tap catches it too', () => {
+  try {
+    for (const [s, real] of [['normal', true], ['easy', true], ['easy', PAD_HOP_MS]] as const) {
+      const sim = play(s, real), p = sim.e.player, floor = beat(s, 1).floors![0].y;
+      sim.stand(1500, floor);
+      sim.wait(0.3);
+      sim.frame({ press: true });
+      for (let i = 0; i < 45 && !p.hanging; i++) sim.frame();
+      assert.ok(p.hanging, `${s} ${real === true ? 'touch' : 'pad tap'}: the jump under the first root did not catch it (he is at y ${Math.round(p.y)})`);
+      const x0 = p.x;
+      for (let i = 0; i < 60; i++) sim.frame({ right: true });
+      assert.ok(p.hanging && Math.abs(p.x - x0 - 2 * ROOT_SPEED) < 20, `${s}: 2 s of creep moved him ${Math.round(p.x - x0)} px (the root's ${ROOT_SPEED} px/s)`);
+      for (let i = 0; i < 45 && !p.grounded; i++) sim.frame({ down: true });
+      assert.ok(p.grounded && Math.abs(p.y - floor) < 2 && !sim.died, `${s}: letting go did not set him down on the floor under the root`);
+    }
+  } finally { setDifficulty('normal'); }
+});
+
+test('played: no place strands him: a walk off into the stream is a splash and back on the bank, a hollow between the stone ledges is one jump out', () => {
+  try {
+    for (const s of SETTINGS) {
+      const sim = play(s), p = sim.e.player, lives = sim.e.lives, hp = p.hp;
+      sim.safe = false;
+      sim.stand(2880, 640);
+      let back = false;
+      for (let i = 0; i < 90 && !back; i++) { sim.frame({ right: true }); back = p.x < 2850 && p.grounded && i > 5; }
+      assert.ok(back && Math.abs(p.x - 2800) < 30 && Math.abs(p.y - 640) < 2, `${s}: the stream did not put him back on its bank (he is at ${Math.round(p.x)}, ${Math.round(p.y)})`);
+      assert.ok(!sim.died && sim.e.lives === lives && p.hp === hp, `${s}: the stream cost a life or a heart`);
+      for (const [x0, x1] of [[7200, 7292], [7502, 7594], [7804, 7896]]) {
+        sim.stand((x0 + x1) / 2, 550);
+        sim.wait(0.3);
+        sim.frame({ press: true, jump: true, right: true });
+        let out = false;
+        for (let i = 0; i < 60 && !out; i++) { sim.frame({ jump: i < 12, right: true }); out = p.grounded && Math.abs(p.y - 460) < 2 && p.x > x1; }
+        assert.ok(out, `${s}: one jump did not take him out of the hollow ${x0}..${x1} (he is at ${Math.round(p.x)}, ${Math.round(p.y)})`);
+      }
+    }
+  } finally { setDifficulty('normal'); }
+});
+
+test('played: prowlers never look up: the whole creep over the first prowler in the dark is never noticed (both settings)', () => {
+  try {
+    for (const s of SETTINGS) {
+      const sim = play(s), p = sim.e.player, r = hangAt(sim, 4990), cat = prowler(sim, 5340);
+      const phases = new Set<string>();
+      let passedOver = false;
+      for (let i = 0; i < 30 * 30 && p.hanging && p.x < r.x1 - 6; i++) {
+        sim.frame({ right: true });
+        phases.add(cat.s.phase);
+        passedOver ||= Math.abs(cat.s.x - p.x) < 20;
+      }
+      assert.ok(p.x >= r.x1 - 10, `${s}: the creep ended at ${Math.round(p.x)}, short of the root's end`);
+      assert.ok(passedOver, `${s}: the prowler never walked under him: the run proves nothing`);
+      assert.deepEqual([...phases], ['rest'], `${s}: the prowler noticed a sloth on the root in the dark`);
+    }
+  } finally { setDifficulty('normal'); }
+});
+
+test('played: but they see him in the glow: creeping through the first lit patch with the prowler facing him starts its tell; the same creep in the dark beside it does not (both settings)', () => {
+  try {
+    for (const [s, n] of [['normal', NORMAL_32], ['easy', EASY_32]] as const) {
+      const patch = n.combine.patches[0], min = n.combine.prowlers[0].min;
+      // (in the dark, 320 px before the patch, the prowler walking toward him right under the root: never noticed)
+      let sim = play(s), cat = prowler(sim, min);
+      hangAt(sim, patch - 360);
+      Object.assign(cat.s, { x: patch - 440, facing: 1 });
+      const dark = new Set<string>();
+      for (let i = 0; i < 45; i++) { sim.frame({ right: true }); dark.add(cat.s.phase); }
+      assert.deepEqual([...dark], ['rest'], `${s}: noticed in the dark`);
+      // (in the patch's ring, the prowler the same way: seen, its tell begins)
+      sim = play(s);
+      cat = prowler(sim, min);
+      hangAt(sim, patch - n.ring + 10);
+      Object.assign(cat.s, { x: patch - n.ring - 70, facing: 1 });
+      const lit = new Set<string>();
+      for (let i = 0; i < 45; i++) { sim.frame({ right: true }); lit.add(cat.s.phase); }
+      assert.ok(lit.has('tell'), `${s}: creeping through the lit patch at ${patch} with the prowler facing him, it never told (${[...lit].join(', ')})`);
+    }
+  } finally { setDifficulty('normal'); }
 });

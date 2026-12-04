@@ -89,7 +89,9 @@ function glowwormPath(n: Numbers32): DirectLayout {
       roots: [{ x0: 2750, x1: 3650, floor: LOW, up: n.rootUp, required: true, petals: 4 }],
       softWater: { x0: 2900, x1: 3500, back: { x: 2800, floor: LOW } },
       // (the near bank's glowworm is awake; the far bank's wakes for a sloth who stops and listens, as 3-1 taught)
-      dark: [{ x0: 2700, x1: 3800, floor: LOW, glows: [{ x: 2830, y: LOW - 90, awake: true }, { x: 3570, y: LOW - 90 }] }],
+      dark: [{ x0: 2700, x1: 3800, floor: LOW, glows: [{ x: 2830, y: LOW - 90, awake: true }, { x: 3570, y: LOW - 90 }],
+        // (the dark water catches a little glow, so he sees what he is creeping over)
+        shine: [{ x: 3060, y: LOW + 60, r: 110 }, { x: 3340, y: LOW + 60, r: 110 }] }],
     },
     {
       name: '4 the climb', x0: 3650, x1: 4700,

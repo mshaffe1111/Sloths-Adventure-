@@ -1,0 +1,5 @@
+normal keeps creeping: of 12 crossings, told 12, leapt 10, hearts lost 7
+normal stops in the light: of 12 crossings, told 12, leapt 9, hearts lost 11
+easy keeps creeping: of 12 crossings, told 11, leapt 9, hearts lost 5
+easy stops in the light: of 12 crossings, told 11, leapt 0, hearts lost 0
+EXIT 0

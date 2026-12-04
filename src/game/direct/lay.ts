@@ -44,6 +44,8 @@ export interface Dark {
   x0: number; x1: number; floor: number; glows?: Array<{ x: number; y: number; awake?: boolean }>; patches?: Array<{ x: number; root: number; r: number }>;
   /** small pools of glow ON the floor (their x): they show what walks the floor and never reach a sloth hanging over it (POOL) */
   pools?: number[];
+  /** a plain lit place with nothing hanging in it (water catching the glow): where, and its ring */
+  shine?: Array<{ x: number; y: number; r: number }>;
 }
 export interface Prowler { kind: Animal; x: number; floor: number; min: number; max: number; facing: 1 | -1 }
 export interface Spot { x: number; floor: number }
@@ -95,6 +97,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
           ...(d.glows ?? []).map((g) => ({ x: g.x, y: g.y, r: GLOW_R, sleep: !g.awake, id: lid++ })),
           ...(d.patches ?? []).map((p) => ({ x: p.x, y: p.root + PATCH_HANG, r: p.r, id: lid++ })),
           ...(d.pools ?? []).map((x) => ({ x, y: d.floor - POOL.up, r: POOL.r })),
+          ...(d.shine ?? []).map((l) => ({ x: l.x, y: l.y, r: l.r })),
         ],
       } as Zone);
     }
