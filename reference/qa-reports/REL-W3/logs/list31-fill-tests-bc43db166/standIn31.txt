@@ -1,0 +1,25 @@
+TAP version 13
+# Subtest: 3-1 has a stand-in, and it is one of its listed seeds, packed as the list packs it
+not ok 1 - 3-1 has a stand-in, and it is one of its listed seeds, packed as the list packs it
+  ---
+  duration_ms: 8.2357
+  type: 'test'
+  location: '/home/user/wt-lip/src/game/gen2/standIn31.test.ts:24:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    packed as the list packs it, the stand-in is the listed plan
+    + actual - expected
+    
+    + '4:0|0.w..;1.t..;2.t..;3.t..;4.t..;5.t..;6.t..;7.t..;5.t..;8.t..;9.t..;5.t..;11.t..;17.t...13;15.t...13;13.t...13;12.t...13;5.t...14|'
+    - '35712:4|0.w..;1.t..;2.t..;3.t..;4.t..;5.t..;6.t..;7.t..;5.t..;8.t..;9.t..;5.w..;10.t..;11.t...13;12.t...13;13.t...13;14.t...13;15.t...13;16.t...13;5.t...14|'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '35712:4|0.w..;1.t..;2.t..;3.t..;4.t..;5.t..;6.t..;7.t..;5.t..;8.t..;9.t..;5.w..;10.t..;11.t...13;12.t...13;13.t...13;14.t...13;15.t...13;16.t...13;5.t...14|'
+  actual: '4:0|0.w..;1.t..;2.t..;3.t..;4.t..;5.t..;6.t..;7.t..;5.t..;8.t..;9.t..;5.t..;11.t..;17.t...13;15.t...13;13.t...13;12.t...13;5.t...14|'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-lip/src/game/gen2/standIn31.test.ts:33:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
