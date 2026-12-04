@@ -63,6 +63,11 @@ The lead runs on Opus 5.5 (Matt switched it 12-04 about 12:12 PM). Yesterday's p
   DIRECT-32 CHECKED: 2 h 12 min, $35.67 (Fable high). ENG-ROUTE-a: 1 h 15 min, $23.95.
 - KIT-W3 session_01FhBbYJgq4yT6Ys4hVMHKpU (Opus high, architect), started 2:16 PM from t-direct-32, branch t-kit-w3, brief
   `briefs-1204/kit-w3.txt`: price World 3's kit (pieces once, sizes, art $, order, totals). No code, no HF job. Budget 1 h, stop 1 h 30.
+- 2:38 PM REL-W3 (CHECKED by REL-W3, scratch bc43db166 = t-w3 + 34861eb7c, not pushed): old 100 in order, 69 kept. 16 of 23 lip
+  seeds back; new refusals mostly the teaching rule (15 'first climb-down is not an introduce', 2 'hurt place'), 2 'no way' (200 N,
+  225 E; ENG-THORN asked). REL-W3's earlier "all no way" labels were wrong: the count line names every probe refusal so (corrected).
+  2:39 PM lead: GO fresh sweep on the scratch to fill to 100; no push/merge until ENG-THORN's (e) lock is read.
+  2:26 PM Matt asked about the W3 kit price (first four pieces / whole / cheaper / hold); the question was cut by a worker restart, re-asked.
 - 2:25 PM KIT-W3 DONE, ARCHIVED (9 min, $3.11 CHECKED): t-kit-w3 93a3470db `reference/plans/W3-KIT.md` (lead read it). 22 pieces once
   (K1 Dot's light, K2 shown-in-light, K3 thread shared). GUESS: ~66 engine h (52-85), wall ~19 h on four lanes, engine $1,050-1,310,
   music $25-50, HF art $27-41 vs $25.6 spendable (balance ~$35.6 at a15fc4993 HF-SPEND.md:184, CHECKED by the lead; lead branch's
