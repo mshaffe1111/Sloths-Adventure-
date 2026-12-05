@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 10:33 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 10:35 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -26,7 +26,14 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
    rule. 3-1 builds 191/200: the 9 throws refused by name; the re-prove replaces them and prints seeds tried before/after; Easy 11 44
    73 76 99 (one spot, x~930-1110 y~2550) are their own engine job later. PUSHED since, not yet read by the lead: E (drop column kept
    clear, towerDrop red before on 225 Easy / 12 Normal), F (hollow glow baked: layout 9 gradients 3.00 FAIL -> 0.00 PASS), D's probes
-   (tools/engine/starved.ts). Next: D, darkBots, the lock, STOP for the lead's word. Checkpoint ~10:42; to the lock ~1:34 PM; hard stop ~6:34 PM.
+   (tools/engine/starved.ts). 10:35 AM rulings (checkpoint 2): F ACCEPTED (gradients 3.00 FAIL -> 0.00 PASS; the screen moves only inside
+   the hollow's box, 3/255). E ACCEPTED (drop column into keepOut; red 3/7 on the old lay); 200 builds -> 188 built, 12 throw (C's 9 +
+   Normal 28 69 96 'a catch passes its storey'), all refused by name, the re-prove replaces them. D = (c): the evidence says the pick
+   starves ONE brick in 18 kits (w3-root-down) and, when laid, 3-1's list refuses it 8 of 8; w3-cap-down is refused by the tower on
+   every Normal roll (base too). So: the general pick change lands (w3Tower 4 and 5 green on the toy; any shipped stage but 3-1 moving
+   = STOP); root-down and cap-down leave 3-1's POOL only (shipped list lays them 1 and 0 of 100; 3-1.md beat 2 still dealt by
+   two-roots); two named engine jobs: root-down's introduce-proof 3-1 shape, cap-down's Normal lip. :180 ruled a THIRD time (its
+   checkpoint still listed it open). Next: :180, darkBots, the lock, STOP for the lead's word. Checkpoint ~10:42; to the lock ~1:34 PM; hard stop ~6:34 PM.
 2. ENG-33A session_01FhBbYMQAoP21NcErPDnZw3 (Fable high), t-eng-33a. K3 THREAD + K4 EYES ACCEPTED (stills CHECKED; eyes far back on the
    general 'glow' layer, one engine.ts call after the veil). K7 FROG LINE (moved from 33B at 10:08, `briefs-1205/eng-33a-k7.txt`):
    stills CHECKED; ACCEPTED once its lock reads CHANGED 0, with one writer per beat (claimFootBeat + the lay's writers list, c52618eb4).
