@@ -3,8 +3,8 @@
  * The AMBER EYE PAIR (W3-KIT K4; eyes.ts, pieces/eyesPiece.ts) on the thread's toy row (threadFixtureStage.ts): scenery far back.
  *   - open / half / shut: a pair rests in its pose and blinks through all three, counted frame by frame at the game's 30 a second;
  *   - it appears as he comes, and slides away and is gone when he is near; a respawn puts it back;
- *   - NO HIT BOX: with the pairs laid or not, a bot's run over the toy is the same run, frame for frame; its light in the dark shows
- *     the eyes and never lights HIM (zones.ts litRing, the plant).
+ *   - NO HIT BOX: with the pairs laid or not, a bot's run over the toy is the same run, frame for frame; in the dark it glows over the
+ *     veil (the piece layer 'glow') and lights nothing: no light is added to any dark zone.
  * (in src/game so the CI's test list runs it: ciTests.test.ts)
  */
 import './headlessDom.ts';
@@ -17,7 +17,7 @@ import { setDifficulty } from './difficulty.ts';
 import { EYES, POSE_LID, eyeDrawn, eyeShow, eyeStep, lidAt, newEyeRun, poseOf, type EyePair, type EyePhase, type EyePose, type EyeShow } from './eyes.ts';
 import type { EyesPiece } from './pieces/eyesPiece.ts';
 import { PIECE_KINDS } from './pieces/index.ts';
-import { litRing, type Zone } from './zones.ts';
+import type { Zone } from './zones.ts';
 import { loadInventory } from './art/inventory.ts';
 import { w3Height } from './w3Art.ts';
 import { THREAD_FIXTURE_ID, TOY_X, TOY_Y, threadFixtureLevel, threadToyLayout } from './threadFixtureStage.ts';
@@ -115,7 +115,7 @@ test('on the engine: the toy lays two pairs, drawn far back (under the ground), 
     for (const setting of SETTINGS) {
       const sim = play(setting), ep = pieceOf(sim);
       assert.ok(ep, `${setting}: no eyes piece`);
-      assert.deepEqual(ep.layers, ['under']);
+      assert.deepEqual(ep.layers, ['under', 'glow']);
       assert.equal((ep as unknown as { hurts?: unknown }).hurts, undefined, 'a piece with no `hurts` is never asked whether it hurts him');
       assert.deepEqual(ep.pairs.map((e) => e.x), [TOY_X.eyesA, TOY_X.eyesC]);
       assert.deepEqual(ep.runs.map((r) => r.phase), ['there', 'hidden']);
@@ -161,40 +161,55 @@ test('NO HIT BOX, measured: a bot\'s run over the toy with the pairs laid is the
   }
 });
 
-test("in the dark a pair opens its own light with its lids, and that light never lights HIM (the plant: the same light, not marked far, does)", () => {
+/** a canvas that only counts: every fill, stroke and picture drawn, and where the ellipses were put */
+function countingCtx() {
+  const n = { fill: 0, stroke: 0, drawImage: 0, ellipses: [] as Array<{ x: number; y: number; rx: number; ry: number }> };
+  const ctx = new Proxy({} as Record<string, unknown>, {
+    get: (t, k: string) => {
+      if (k in t) return t[k];
+      if (k === 'fill' || k === 'stroke' || k === 'drawImage') return () => { n[k]++; };
+      if (k === 'ellipse') return (x: number, y: number, rx: number, ry: number) => { n.ellipses.push({ x, y, rx, ry }); };
+      return () => {};
+    },
+    set: (t, k: string, v) => { t[k] = v; return true; },
+  });
+  return { ctx: ctx as unknown as CanvasRenderingContext2D, n };
+}
+
+test("in the dark a pair GLOWS and lights nothing: no light is added to any dark zone, and its two amber eyes are drawn on 'glow', over the veil, shut by its lids", () => {
   withToy(threadToyLayout, () => {
     const sim = play('normal'), ep = pieceOf(sim);
+    assert.deepEqual(ep.layers, ['under', 'glow']);
+    // no hole in the dark: the zones' lights are the stage's own and the threads', before and after the pairs have run and left
     const zones = (sim.stage.zones ?? []).filter((z) => z.kind === 'dark') as Zone[];
-    const far = zones.flatMap((z) => z.lights ?? []).filter((l) => l.far);
-    assert.equal(far.length, 2, 'each pair has its light in its dark zone');
-    const a = far[0];
-    // the resting pair (half shut): its light is open by its lids; shut in a blink, the light closes with them
-    let lo = Infinity, hi = 0;
-    for (let i = 0; i < 30 * 5; i++) { sim.frame(); lo = Math.min(lo, a.r); hi = Math.max(hi, a.r); }
-    assert.ok(hi > EYES.glow * 0.4 && hi <= EYES.glow, `open to ${hi.toFixed(1)} px at rest (half shut)`);
-    assert.ok(lo < 1, `closed to ${lo.toFixed(1)} px in a blink (the eyes go out in the dark)`);
-    // where he stands, feet under the pair so his middle is inside its ring: not lit by it
-    const woke = () => undefined;
-    const z0 = zones.find((z) => z.lights!.includes(a))!;
-    const lone: Zone[] = [{ ...z0, lights: [{ ...a, r: EYES.glow }] }];
-    assert.equal(litRing(lone, a.x, a.y + 50, 0, woke, 'normal'), false, "the eyes' opening lit him");
-    // PLANT: the same light, not marked far
-    assert.equal(litRing([{ ...z0, lights: [{ x: a.x, y: a.y, r: EYES.glow }] }], a.x, a.y + 50, 0, woke, 'normal'), true, 'the plant: a plain light there does light him');
-    // the far pair: no light while hidden, open when there, gone when it has left
-    const c = far.find((l) => l !== a)!;
-    assert.equal(c.r, 0);
-    sim.stand(TOY_X.eyesC - 400, TOY_Y.top);
-    sim.wait(1.2);
-    assert.ok(c.r > EYES.glow * 0.5, `the far pair's light is open (${c.r.toFixed(1)})`);
-    sim.stand(TOY_X.eyesC - 150, TOY_Y.top);
-    const before = c.x;
-    sim.wait(EYES.leave * 0.8);
-    assert.ok(c.x > before + 100 && c.r < EYES.glow * 0.5, `its opening slides away with it and closes (x +${Math.round(c.x - before)}, r ${c.r.toFixed(1)})`);
-    sim.wait(EYES.leave * 0.2 + 0.2);
-    assert.equal(c.r, 0, 'gone: its light is shut');
-    const count = () => zones.reduce((n, z) => n + z.lights!.filter((l) => l.far).length, 0);
-    sim.e.startPieces();
-    assert.equal(count(), 2, 'a second start added the lights again');
+    const lights = () => zones.reduce((k, z) => k + (z.lights?.length ?? 0), 0);
+    const before = lights();
+    const noEyes = withToy((s) => { const L = threadToyLayout(s); for (const b of L.beats) delete b.eyes; return L; }, () => {
+      const other = play('normal');
+      return ((other.stage.zones ?? []).filter((z) => z.kind === 'dark') as Zone[]).reduce((k, z) => k + (z.lights?.length ?? 0), 0);
+    });
+    assert.equal(before, noEyes, 'the pairs added a light to the dark');
+    // (so he is no more lit near a pair than with none there: 'lit = seen', zones.ts litRing, reads only those lights)
+    const e = ep.pairs[0];
+    // on 'glow' (view px): the resting pair, half shut, draws its two eyes where its layer puts them; shut in a blink, nothing
+    const view = { x: e.x - 200, y: e.y - 300, w: 400, h: 880, zoom: 1 };
+    const host = { ...sim.e.pieceHost, view, player: sim.p, t: sim.t } as never;
+    let openFills = 0, shutFills = 0, sawShut = false;
+    for (let i = 0; i < 30 * 5; i++) {
+      sim.frame();
+      const { ctx, n } = countingCtx();
+      ep.draw(ctx, 'glow', host);
+      const lid = ep.at(0).lid;
+      if (lid > 0.97) { sawShut = true; shutFills += n.fill; } else if (lid < 0.6) {
+        openFills += n.fill;
+        const at = ep.drawnAt(0, view);
+        assert.equal(n.ellipses.length, 6, 'a soft amber, an eye and a slit, twice');
+        for (const q of n.ellipses) assert.ok(Math.abs(q.x - (at.x - view.x)) < EYES.w / 2 && Math.abs(q.y - (at.y - view.y)) < 1e-6, 'the eyes are drawn where the pair is, in view px');
+        assert.equal(n.drawImage, 0, "the picture is not drawn on 'glow' (its dark patch stays under the veil)");
+      }
+    }
+    assert.ok(openFills > 0 && sawShut && shutFills === 0, `open: ${openFills} fills; shut: ${shutFills} (shut eyes show nothing in the dark)`);
+    assert.equal(lights(), before);
   });
   assert.ok(PIECE_KINDS.some((k) => k.id === 'eyes'));
 });
@@ -209,10 +224,9 @@ test("sized from the catalog against Pokey, and FAR BACK: a third of the catalog
   // far back it is drawn at a third of that: about a third of his head (his head is about 40 px of his 89), never a creature's size
   assert.ok(Math.abs(EYES.w - EYES.near * EYES.back) < 1, `EYES.w ${EYES.w} is not near x back (${(EYES.near * EYES.back).toFixed(1)})`);
   const tall = w3Height('catEyes', EYES.w);
-  console.log(`eyes far back: ${EYES.w} px wide, ${tall.toFixed(1)} px tall = ${(tall / inv.pokeyUnits).toFixed(2)} of Pokey (near, the catalog's row: ${row.pokey_scale}); scrolls at ${EYES.depth} of his ground; drawn ${EYES.dim} solid; its opening in the dark ${EYES.glow} px`);
+  console.log(`eyes far back: ${EYES.w} px wide, ${tall.toFixed(1)} px tall = ${(tall / inv.pokeyUnits).toFixed(2)} of Pokey (near, the catalog's row: ${row.pokey_scale}); scrolls at ${EYES.depth} of his ground; drawn ${EYES.dim} solid`);
   assert.ok(tall / inv.pokeyUnits < 0.2 && tall / inv.pokeyUnits > 0.1, `${tall.toFixed(1)} px tall`);
   assert.ok(EYES.depth > 0 && EYES.depth < 1 && EYES.dim < 1);
-  assert.ok(EYES.glow < EYES.w, 'its opening in the dark is tighter than the pair is wide: it lights nothing round it');
   // the layer: at its own place when the view is centred on it; as the view moves 400 px it crosses the screen by only depth x 400
   assert.equal(eyeDrawn(1000, 1000, 0.5), 1000);
   for (const mid of [600, 800, 1200, 1400]) {
@@ -222,21 +236,17 @@ test("sized from the catalog against Pokey, and FAR BACK: a third of the catalog
   assert.equal(eyeDrawn(1000, 600, 1), 1000, 'depth 1 is his own ground');
 });
 
-test('on the engine the pair is drawn where its layer puts it (not on his ground), and its opening in the dark is there too', () => {
+test('on the engine the pair is drawn where its layer puts it (not on his ground): never further from the middle of the screen than its own place', () => {
   withToy(threadToyLayout, () => {
     const sim = play('normal'), ep = pieceOf(sim);
     const e = ep.pairs[0];
-    const light = (sim.stage.zones ?? []).flatMap((z) => z.lights ?? []).find((l) => l.far)!;
     for (const vx of [e.x - 700, e.x - 300, e.x - 200, e.x + 250]) {
       const view = { x: vx, y: 300, w: 400, h: 880, zoom: 1 };
       const at = ep.drawnAt(0, view);
       const mid = vx + 200;
       assert.equal(at.x, e.x + (mid - e.x) * (1 - EYES.depth));
-      assert.ok(Math.abs(at.x - mid) <= Math.abs(e.x - mid), 'never further from the middle of the screen than its own place');
+      assert.equal(at.y, e.y, 'its height is its own (it never slides behind the ground under it)');
+      assert.ok(Math.abs(at.x - mid) <= Math.abs(e.x - mid));
     }
-    // (the piece puts its opening where it draws the pair, from the engine's own view, every step)
-    sim.frame();
-    const at = ep.drawnAt(0, sim.e.pieceHost.view);
-    assert.ok(Math.abs(light.x - at.x) < 1e-6 && Math.abs(light.y - at.y) < 1e-6, `the opening (${light.x}, ${light.y}) is not where the pair is drawn (${at.x}, ${at.y})`);
   });
 });

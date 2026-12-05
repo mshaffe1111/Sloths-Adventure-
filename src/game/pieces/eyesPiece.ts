@@ -1,20 +1,19 @@
 /**
  * pieces/eyesPiece — the AMBER EYE PAIRS of a stage on the piece hook (eyes.ts; W3-KIT K4; direct/lay.ts lays them). Scenery FAR BACK:
- * drawn on 'under' (behind the ground and every platform), small and dim, on a layer that scrolls slower than his ground (eyes.ts
- * eyeDrawn), each pair resting, blinking on its own count, and sliding away into the dark when he comes near. No hit box: it never hurts him, never sees him and nothing reads it. In a dark zone a pair opens its own small
- * hole in the dark, just round the two eyes, as its lids open (zones.ts lights, `far`: the dark shows the eyes; the light never lights HIM, so a prowler's 'lit = seen' and
- * the bots' lit landings do not change by a pixel). A respawn puts every pair back as it started.
+ * small and dim, on a layer that scrolls slower than his ground (eyes.ts eyeDrawn), each pair resting, blinking on its own count, and
+ * sliding away into the dark when he comes near. No hit box: it never hurts him, never sees him and nothing reads it.
  *
- * The picture is the catalog's w3-props#catEyes (w3Art.ts), open; half and shut are a lid drawn over each eye in the fur's own dark
- * (one path, no clip). Until the sheet has loaded: two amber eyes drawn in code, the same lids.
+ * Drawn twice, cheaply:
+ *   'under'  the catalog's picture (w3-props#catEyes, w3Art.ts) behind the ground and every platform, with a lid over each eye in the
+ *            fur's own dark (one path, no clip). In the dark it is under the veil with everything else: unseen, its dark patch too;
+ *   'glow'   the two amber eyes alone, over the dark veil: they glow and light NOTHING (no hole is cut in the dark, so no wall behind
+ *            them is lit and he is never lit by them). Their lids close them as the picture's do.
+ * A respawn puts every pair back as it started.
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import type { GeneratedStage } from '../stageGenerator.ts';
-import { addDarkLight, darkZoneAt, darkZones, type DarkLight as Light } from './darkLights.ts';
 import { EYES, eyeDrawn, eyeShow, eyeStep, newEyeRun, type EyePair, type EyeRun, type EyeShow } from '../eyes.ts';
 import { drawW3Piece, w3Height } from '../w3Art.ts';
 
-const OURS = new WeakSet<object>();
 
 /** where the eyes are in the picture, as shares of its width and height: each eye's middle and half-size (measured on w3-props#catEyes) */
 const EYE = { xs: [0.27, 0.68], y: 0.515, rx: 0.098, ry: 0.15 } as const;
@@ -69,22 +68,38 @@ export function drawEyes(ctx: CanvasRenderingContext2D, x: number, y: number, w:
   ctx.restore();
 }
 
+/** the two eyes alone, glowing (view px): a soft amber round each, the eye, its slit; closed by `lid` (0 open .. 1 shut) */
+export function drawEyeGlow(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, lid: number, alpha: number): void {
+  const open = 1 - Math.min(1, lid);
+  if (alpha <= 0.01 || open <= 0.04) return;
+  const h = w3Height('catEyes', w) || w * 0.525;
+  const left = x - w / 2, rx = w * EYE.rx, ry = h * EYE.ry * open;
+  ctx.save();
+  ctx.globalAlpha *= alpha;
+  ctx.fillStyle = 'rgba(255, 170, 48, 0.2)';
+  ctx.beginPath();
+  for (const s of EYE.xs) { ctx.moveTo(left + w * s + rx * 2.4, y); ctx.ellipse(left + w * s, y, rx * 2.4, ry * 2.2 + rx * 0.5, 0, 0, TAU); }
+  ctx.fill();
+  ctx.fillStyle = 'rgb(240, 164, 52)';
+  ctx.beginPath();
+  for (const s of EYE.xs) { ctx.moveTo(left + w * s + rx, y); ctx.ellipse(left + w * s, y, rx, ry, 0, 0, TAU); }
+  ctx.fill();
+  ctx.fillStyle = 'rgb(28, 14, 6)';
+  ctx.beginPath();
+  for (const s of EYE.xs) { ctx.moveTo(left + w * s + rx * 0.2, y); ctx.ellipse(left + w * s, y, rx * 0.2, ry * 0.86, 0, 0, TAU); }
+  ctx.fill();
+  ctx.restore();
+}
+
 export class EyesPiece implements StagePiece {
   readonly kind = 'eyes';
-  readonly layers: readonly PieceLayer[] = ['under'];
+  readonly layers: readonly PieceLayer[] = ['under', 'glow'];
   readonly runs: EyeRun[];
-  private readonly lights: Array<Light | null>;
   private readonly show: EyeShow = { x: 0, y: 0, lid: 0, alpha: 0 };
   private readonly spot = { x: 0, y: 0 };
 
-  constructor(stage: GeneratedStage, readonly pairs: readonly EyePair[]) {
-    const zones = darkZones(stage.zones, OURS);
+  constructor(readonly pairs: readonly EyePair[]) {
     this.runs = pairs.map(newEyeRun);
-    this.lights = pairs.map((e) => {
-      const z = darkZoneAt(zones, e.x, e.y);
-      return z ? addDarkLight(z, { x: e.x, y: e.y, r: 0, far: true }, OURS) : null;
-    });
-    this.place(null);
   }
 
   /** what pair `i` shows now, in its own place (the tests and the pictures read it) */
@@ -103,37 +118,24 @@ export class EyesPiece implements StagePiece {
     return out;
   }
 
-  /** each pair's opening in the dark: where it is drawn, as wide as its lids are open */
-  private place(view: PieceHost['view'] | null) {
-    for (let i = 0; i < this.pairs.length; i++) {
-      const l = this.lights[i];
-      if (!l) continue;
-      const s = this.at(i), lid = s.lid, alpha = s.alpha;
-      if (view) this.drawnAt(i, view, l);
-      l.r = EYES.glow * ((this.pairs[i].w ?? EYES.w) / EYES.w) * alpha * (1 - lid);
-    }
-  }
-
   step(dt: number, host: PieceHost) {
     for (let i = 0; i < this.pairs.length; i++) eyeStep(this.pairs[i], this.runs[i], dt, host.player.x - this.pairs[i].x);
-    this.place(host.view);
   }
 
-  respawn(host: PieceHost) {
+  respawn() {
     for (let i = 0; i < this.pairs.length; i++) Object.assign(this.runs[i], newEyeRun(this.pairs[i]));
-    this.place(host.view);
   }
 
-  draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
+  draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 60, x1 = v.x + v.w / v.zoom + 60;
-    // (the view has moved since the step: the openings in the dark are put where the pairs are drawn this frame)
-    this.place(v);
     for (let i = 0; i < this.pairs.length; i++) {
       const s = this.at(i), lid = s.lid, alpha = s.alpha;
       if (alpha <= 0.01) continue;
       const at = this.drawnAt(i, v, this.spot);
       if (at.x < x0 || at.x > x1) continue;
-      drawEyes(ctx, at.x, at.y, this.pairs[i].w ?? EYES.w, lid, alpha * EYES.dim);
+      const w = this.pairs[i].w ?? EYES.w;
+      if (layer === 'glow') drawEyeGlow(ctx, at.x - v.x, at.y - v.y, w, lid, alpha * EYES.dim);
+      else drawEyes(ctx, at.x, at.y, w, lid, alpha * EYES.dim);
     }
   }
 }
@@ -141,6 +143,6 @@ export class EyesPiece implements StagePiece {
 export const EYES_PIECE: PieceKind = {
   id: 'eyes',
   start(stage) {
-    return stage.eyes?.length ? new EyesPiece(stage, stage.eyes) : null;
+    return stage.eyes?.length ? new EyesPiece(stage.eyes) : null;
   },
 };

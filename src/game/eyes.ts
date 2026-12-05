@@ -55,9 +55,6 @@ export const EYES = {
   /** it opens over this long when it appears, and slides away over this long (s) */
   open: 0.5,
   leave: 1.1,
-  /** its opening in the dark (zones.ts lights, `far`), px at EYES.w: a hole just round the two eyes, so they glow and light nothing
-   *  (not the cave behind them, not him) */
-  glow: 17,
 } as const;
 
 /** how far the lids are closed at rest in a pose (0 open .. 1 shut) */

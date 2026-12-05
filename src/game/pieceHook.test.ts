@@ -121,6 +121,14 @@ test("piece hook: render() draws every layer once, in the frame's order: 'back' 
   assert.ok(platforms < traps && traps < layer.world && layer.world < hero, "'world' is after the platforms and traps, before he is drawn");
   assert.ok(hero < bushes && bushes < layer.front && layer.front < worldEnd, "'front' is over him, with the bushes, inside the world");
   assert.ok(worldEnd < layer.screen, "'screen' is after the world transform ends");
+  // ('glow' (ENG-33A, the lead's ruling 12-05): what glows in the dark and lights nothing is drawn AFTER the dark veil, once)
+  const afterVeil = (b: string) => b.indexOf('drawDarkness(ctx, ') >= 0 && b.indexOf('drawDarkness(ctx, ') < b.indexOf("drawPieces(this.pieces, ctx, 'glow', this.pieceHost)");
+  assert.ok(layer.screen < layer.glow && afterVeil(body), "'glow' is after the dark veil (drawDarkness): over it");
+  // PLANT: the same call moved up beside 'screen', before the veil: under the dark, and the check says so
+  const glowLine = "    if (this.pieces.length) drawPieces(this.pieces, ctx, 'glow', this.pieceHost);\n";
+  assert.ok(body.includes(glowLine));
+  const screenLine = "    if (this.pieces.length) drawPieces(this.pieces, ctx, 'screen', this.pieceHost);\n";
+  assert.equal(afterVeil(body.replace(glowLine, '').replace(screenLine, screenLine + glowLine)), false, "the plant: 'glow' drawn before the veil is caught");
   assert.equal(src.split('drawPieces(').length - 1, PIECE_LAYERS.length, 'no other drawPieces call: one per layer');
 });
 

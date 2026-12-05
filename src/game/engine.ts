@@ -8305,6 +8305,8 @@ export class GameEngine {
         ctx.restore();
       }
     }
+    // (the stage's runtime pieces that glow in the dark and light nothing, over the veil: layer 'glow')
+    if (this.pieces.length) drawPieces(this.pieces, ctx, 'glow', this.pieceHost);
     if (this.watchEyes) {
       // World 3's watcher: two amber eyes, over the darkness so they always show
       const e = this.watchEyes;
