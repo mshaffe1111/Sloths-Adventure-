@@ -194,28 +194,54 @@ export function drawGait(ctx: CanvasRenderingContext2D, layer: PieceLayer, r: Ga
   ctx.restore();
 }
 
+const MUD = ['#5a4733', '#4a3a2a', '#3c2f22'] as const;
 /**
- * the wall piece a closing's stamp broke: a STAND-IN for its painted broken state (a low heap of lumps where it stood, more of them
- * thrown the way the giant was walking), so the way out reads as broken open and not as a wall that was never there
+ * the wall piece a closing's stamp breaks, a STAND-IN for its painted art: standing, a packed column of mud from its top to the floor,
+ * cracked; broken, a low heap of its lumps where it stood, more of them thrown the way the giant was walking, so the way out reads as
+ * broken open and not as a wall that was never there. Laid out by number alone: the same every frame, nothing rolled
  */
-export function drawRubble(ctx: CanvasRenderingContext2D, wall: { x: number; y: number; w: number; h: number }, dir: 1 | -1): void {
-  const foot = wall.y + wall.h, cx = wall.x + wall.w / 2;
+export function drawWall(ctx: CanvasRenderingContext2D, wall: { x: number; y: number; w: number; h: number }, dir: 1 | -1, broken: boolean): void {
+  const foot = wall.y + wall.h, cx = wall.x + wall.w / 2, half = wall.w / 2 + 10;
   ctx.save();
-  // (the two stumps of the wall left standing at its sides' feet)
-  ctx.fillStyle = '#3d4a3f';
-  for (let k = 0; k < 7; k++) {
-    // (lumps laid out by their number alone: the same heap every frame, nothing rolled)
-    const along = (k - 2) * wall.w * 0.55 * (k % 2 ? 1 : dir), r = wall.w * (0.34 - 0.03 * k) + 6;
-    ctx.fillStyle = k % 3 === 0 ? '#4a5a4c' : k % 3 === 1 ? '#39463c' : '#2e3a31';
+  if (!broken) {
+    ctx.fillStyle = MUD[1];
     ctx.beginPath();
-    ctx.ellipse(cx + along + dir * k * 9, foot - r * 0.55, r, r * 0.62, (k * 0.7) % 1.2, 0, Math.PI * 2);
+    ctx.moveTo(cx - half - 8, foot);
+    ctx.bezierCurveTo(cx - half - 2, foot - wall.h * 0.4, cx - half + 6, wall.y + wall.h * 0.2, cx - half + 2, wall.y - 6);
+    ctx.lineTo(cx + half - 2, wall.y - 6);
+    ctx.bezierCurveTo(cx + half - 6, wall.y + wall.h * 0.2, cx + half + 2, foot - wall.h * 0.4, cx + half + 8, foot);
+    ctx.fill();
+    // (packed in layers: darker bands, and one long crack)
+    ctx.strokeStyle = MUD[2];
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let k = 1; k < 6; k++) {
+      const by = wall.y + (wall.h * k) / 6;
+      ctx.moveTo(cx - half + 4, by);
+      ctx.quadraticCurveTo(cx, by + (k % 2 ? 7 : -6), cx + half - 4, by + 2);
+    }
+    ctx.moveTo(cx - 6, wall.y + wall.h * 0.12);
+    ctx.lineTo(cx + 8, wall.y + wall.h * 0.34);
+    ctx.lineTo(cx - 4, wall.y + wall.h * 0.55);
+    ctx.lineTo(cx + 6, wall.y + wall.h * 0.8);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(126, 226, 196, 0.3)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - dir * (half - 1), wall.y + 4);
+    ctx.lineTo(cx - dir * (half + 4), foot - 8);
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
+  // (the two stumps left at its sides, then the heap)
+  for (let k = 0; k < 9; k++) {
+    const side = k < 3 ? (k - 1) * 0.7 : (k - 2) * 0.55 * dir;
+    const r = Math.max(9, wall.w * (0.5 - 0.04 * k));
+    ctx.fillStyle = MUD[k % 3];
+    ctx.beginPath();
+    ctx.ellipse(cx + side * wall.w * 1.1, foot - r * 0.5 - (k < 3 ? r * 0.5 * (1 - Math.abs(k - 1)) : 0), r, r * 0.66, (k * 0.7) % 1.1, 0, Math.PI * 2);
     ctx.fill();
   }
-  ctx.strokeStyle = 'rgba(126, 226, 196, 0.35)';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(cx - wall.w * 1.2, foot - wall.w * 0.42);
-  ctx.quadraticCurveTo(cx, foot - wall.w * 0.75, cx + wall.w * 1.3, foot - wall.w * 0.36);
-  ctx.stroke();
   ctx.restore();
 }

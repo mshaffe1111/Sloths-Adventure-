@@ -14,7 +14,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { gaitX, newGait, printsOf, respawnGait, setOf, stepGait, walking, type GaitDef, type GaitEvent, type GaitHero, type GaitPrint, type GaitSet, type GaitState } from '../gait.ts';
 import { land } from '../footfalls.ts';
 import { STILLNESS, moving, type StillBody } from '../stillness.ts';
-import { drawGait, drawRubble, FEET, footOffset, footStart, hindOf } from '../gaitDraw.ts';
+import { drawGait, drawWall, FEET, footOffset, footStart, hindOf } from '../gaitDraw.ts';
 import { sound } from '../audio.ts';
 
 /** how hard each thing shakes the view (0..1 of the camera's trauma) */
@@ -42,8 +42,8 @@ export interface GaitRun {
   sparedAt: number;
   /** a stamp's put-back still to come: when, and the print (null: none) */
   knock: { at: number; to: GaitPrint } | null;
-  /** the wall piece its closing broke (the drawer's rubble), once it has */
-  rubble: { x: number; y: number; w: number; h: number } | null;
+  /** the wall piece its closing breaks, where the stage laid it (the drawer's stand-in: standing, then broken); null: no closing */
+  wall: { x: number; y: number; w: number; h: number } | null;
 }
 
 export class GaitPiece implements StagePiece {
@@ -58,10 +58,11 @@ export class GaitPiece implements StagePiece {
   private readonly out: GaitEvent[] = [];
   /** the length of the liana he swings on, the step before (its change is his climb: the swing itself is the vine moving, not him) */
   private lenWas = NaN;
-  constructor(defs: readonly GaitDef[], private readonly easy: boolean, heroTall: number) {
+  constructor(defs: readonly GaitDef[], private readonly easy: boolean, heroTall: number, platforms: ReadonlyArray<{ id: number; x: number; y: number; width: number; height: number }> = []) {
     this.runs = defs.map((def) => {
       const s = newGait(def, easy), tall = def.tall ?? 5 * heroTall, hind = hindOf(def, tall);
-      return { def, set: setOf(def, easy), s, prints: printsOf(def), tall, hind, feet: FEET.map((_, i) => footStart(def, i, hind)), stampAt: -Infinity, sparedAt: -Infinity, knock: null, rubble: null };
+      const wp = def.closing ? platforms.find((q) => q.id === def.closing!.wall) : undefined;
+      return { def, set: setOf(def, easy), s, prints: printsOf(def), tall, hind, feet: FEET.map((_, i) => footStart(def, i, hind)), stampAt: -Infinity, sparedAt: -Infinity, knock: null, wall: wp ? { x: wp.x, y: wp.y, w: wp.width, h: wp.height } : null };
     });
   }
 
@@ -122,10 +123,7 @@ export class GaitPiece implements StagePiece {
           case 'break': {
             r.stampAt = host.t;
             const wall = host.platforms.find((q) => q.id === ev.wall);
-            if (wall) {
-              wall.broken = true;
-              r.rubble = { x: wall.x, y: wall.y, w: wall.width, h: wall.height };
-            }
+            if (wall) wall.broken = true;
             sound.playBossSlam();
             sound.playCrumble();
             host.shake(SHAKE.wall);
@@ -161,7 +159,7 @@ export class GaitPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view;
     for (const r of this.runs) {
-      if (r.rubble && layer === 'world' && r.rubble.x < v.x + v.w / v.zoom + 200 && r.rubble.x + r.rubble.w > v.x - 200) drawRubble(ctx, r.rubble, r.def.dir);
+      if (r.wall && layer === 'world' && r.wall.x < v.x + v.w / v.zoom + 300 && r.wall.x + r.wall.w > v.x - 300) drawWall(ctx, r.wall, r.def.dir, r.s.broke);
       if (r.s.phase === 'gone') continue;
       const x = gaitX(r.def, r.s);
       // (off the view by more than its own length: not drawn)
@@ -174,6 +172,6 @@ export class GaitPiece implements StagePiece {
 export const GAIT_PIECE: PieceKind = {
   id: 'gait',
   start(stage: GeneratedStage, host: PieceHost) {
-    return stage.gaits?.length ? new GaitPiece(stage.gaits, host.easy, host.player?.height || 48) : null;
+    return stage.gaits?.length ? new GaitPiece(stage.gaits, host.easy, host.player?.height || 48, stage.platforms) : null;
   },
 };

@@ -6,7 +6,7 @@
  * The toy's id is no stage the page can start, so the page lends it a slot: tools/engine/gaitBoot.ts, imported before /src/main.tsx,
  * lists the row as a direct level under <slot>. Prints what the page BUILT against what the boot laid. Pokey is pinned where the shot
  * wants him; the world runs on the engine's own steps and is HELD on the frame a shot asks for (its update is not called while held),
- * so every still is a frame the game drew. Lessons off so no card covers the art. No stage is named in this file: it is handed one.
+ * so every still is a frame the game drew. Lessons and the borrowed slot's own story asides off so no card covers the art. No stage is named in this file: it is handed one.
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -52,7 +52,7 @@ let bad = 0;
 for (const o of ORIENTS) {
   const ctx = await browser.newContext({ viewport: o.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
-  await ctx.addInitScript(([s, d]) => { globalThis.__GAIT_SLOT = s; try { localStorage.setItem('sloth_difficulty', d); } catch { /* none */ } }, [slot, setting]);
+  await ctx.addInitScript(([s, d]) => { globalThis.__GAIT_SLOT = s; try { localStorage.setItem('sloth_difficulty', d); localStorage.setItem('sloth_wayside_off', '1'); } catch { /* none */ } }, [slot, setting]);
   await ctx.route(/\/src\/main\.tsx(\?.*)?$/, async (r) => {
     const resp = await r.fetch();
     r.fulfill({ response: resp, body: `import "/tools/engine/gaitBoot.ts";\n${await resp.text()}` });
@@ -117,12 +117,6 @@ for (const o of ORIENTS) {
       if (!(await card.count().catch(() => 0))) break;
       await card.first().click({ timeout: 3000 }).catch(() => {});
       await sleep(600);
-    }
-    // (a line of the borrowed slot's own story is no part of the toy: the world is held, the caption leaves by itself, the shot waits)
-    for (let t = Date.now(); Date.now() - t < 15000; ) {
-      const words = await page.evaluate(() => /[A-Za-z][a-z']+( [A-Za-z'][a-z']*){3,}/.test(document.body.innerText));
-      if (!words) break;
-      await sleep(500);
     }
     await sleep(350);
     const at = await page.evaluate((run) => {
