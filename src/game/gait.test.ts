@@ -76,6 +76,15 @@ test('a miss: the head turns for 15 frames (0.5 s), then the stamp; the stop hol
   assert.equal(s.stamps >= 2, true);
 });
 
+test('a stop that held for a stamp always listens again: a thumb held down is stamped again and again, on both settings, and it never walks on', () => {
+  for (const easy of [false, true]) {
+    const { log, s } = run(DEF, easy, 30 * 30, () => ({ moving: true, x: 900 }));
+    assert.ok(s.stamps >= 8, `${easy ? 'easy' : 'normal'}: ${s.stamps} stamps in 30 s`);
+    const stop0 = log.findIndex((fr) => fr.phase === 'stop');
+    assert.equal(log.slice(stop0).every((fr) => fr.phase !== 'walk'), true, 'the first stop never ends while he keeps moving');
+  }
+});
+
 test('every tell is at least 0.5 s on both settings, whenever in the window the miss comes (swept over every frame of a stop)', () => {
   for (const easy of [false, true]) {
     const set = setOf(DEF, easy), stop0 = frames(3 * set.stepS) - 1, len = frames(set.beats[0].stop);

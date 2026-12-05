@@ -62,7 +62,8 @@ export interface GaitSet {
   shut: number;
   /** misses spared on this stretch before one costs (a rumble; footfalls.flashAt) */
   spare: number;
-  /** s it stands after a stamp before the stop goes on, and the least stop left to him then */
+  /** s it stands after a stamp before the stop goes on, and the least it then listens (once he has had the grace again): a stop that
+   *  holds for a stamp always listens again after it, so a thumb held down is stamped again and never walks on */
   after: number;
   beats: readonly GaitBeat[];
   /** the closing's hold (s he must be still while it stands) */
@@ -232,6 +233,11 @@ export function headUp(set: GaitSet, s: GaitState): number {
   return set.announce > 0 && left < set.announce ? 1 - left / set.announce : 0;
 }
 
+/** the least stop left after a stamp (s): the grace again, `after` s of listening, and the shut. (With only `after` left, Easy's
+ *  1.2 s was shorter than its grace and its shut together: the stop never listened again, and a held thumb walked out after one stamp:
+ *  flown on the toy row) */
+export const afterStamp = (set: GaitSet): number => set.grace + set.after + set.shut;
+
 /** he is on its stretch, at a height it hears */
 function onStretch(def: GaitDef, h: GaitHero): boolean {
   const a = along(def, h.x);
@@ -313,8 +319,8 @@ export function stepGait(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, 
           s.listenFrom = s.t + set.grace;
           out.push({ kind: 'spared' });
         } else {
-          // (the stop holds for the tell and the stamp, and what is left of it after them is never under `after`)
-          s.stopLen = Math.max(s.stopLen - s.t, set.after);
+          // (the stop holds for the tell and the stamp, and what is left of it after them always has a listen window: afterStamp)
+          s.stopLen = Math.max(s.stopLen - s.t, afterStamp(set));
           s.phase = 'tell';
           s.t = 0;
           out.push({ kind: 'tell' });
@@ -392,7 +398,7 @@ export function respawnGait(def: GaitDef, set: GaitSet, s: GaitState, heroX: num
     return;
   }
   if (s.phase === 'stop' || s.phase === 'tell' || s.phase === 'stamp') {
-    s.stopLen = Math.max(s.phase === 'stop' ? s.stopLen - s.t : s.stopLen, set.after);
+    s.stopLen = Math.max(s.phase === 'stop' ? s.stopLen - s.t : s.stopLen, afterStamp(set));
     beginStop(set, s, s.stopLen, 0);
   }
 }
