@@ -1,0 +1,21 @@
+/**
+ * A page's walking-giant toy (tools/engine/gaitshoot.mjs, the stills; tools/perf/run.mjs PERF_BOOT, the draw check): loaded before the
+ * game's entry, it lists the giant's toy row (src/game/direct/gaitHarness.ts, the row gaitRow.test.ts and the bots play) as a DIRECT level
+ * under the slot id the page names (globalThis __GAIT_SLOT, set before any script runs), so the game's own build lays and plays it as
+ * the tests do. The toy's own id is no stage the page can start, so the slot lends it one; a slot that is already a direct level of the
+ * game is refused. What it laid goes on globalThis __GAIT_TOY for the shooter's check that the page built what the tests play. Nothing
+ * in the game imports this; no stage is named in this file: it is handed one.
+ */
+import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
+import { layDirect } from '../../src/game/direct/lay.ts';
+import { GAIT_LEVEL, gaitCfg } from '../../src/game/direct/gaitHarness.ts';
+import { difficulty } from '../../src/game/difficulty.ts';
+
+const g = globalThis as { __GAIT_SLOT?: string; __GAIT_TOY?: unknown };
+const slot = g.__GAIT_SLOT;
+if (slot) {
+  if (Object.hasOwn(DIRECT_LEVELS, slot)) throw new Error(`gaitBoot: ${slot} is a direct level of the game: lend the toy a slot no direct level plays`);
+  DIRECT_LEVELS[slot] = { ...GAIT_LEVEL, id: slot };
+  const st = layDirect(gaitCfg, GAIT_LEVEL.layouts[0][difficulty()]);
+  g.__GAIT_TOY = { setting: difficulty(), gaits: st.gaits!.map((d) => ({ x: d.x, from: d.from, to: d.to, wall: d.closing?.wall ?? null })), platforms: st.platforms.length };
+}

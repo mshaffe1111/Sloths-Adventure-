@@ -10,10 +10,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DT, RealPlay, type Pad } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
-import { CLOSE, GAIT_LEVEL, GAIT_TOY, TOY, WALK, gaitCfg, withGaitToy } from './direct/gaitHarness.ts';
+import { CLOSE, GAIT_LEVEL, GAIT_TOY, TOY, WALK, gaitCfg } from './direct/gaitHarness.ts';
+import { withGaitToy } from './direct/gaitPlayHarness.ts';
 import { layDirect } from './direct/lay.ts';
 import { checkGait, gaitX, printsOf, type GaitPhase } from './gait.ts';
-import type { GaitPiece, GaitRun } from './pieces/gaitPiece.ts';
+import { KNOCK_S, type GaitPiece, type GaitRun } from './pieces/gaitPiece.ts';
 import type { Footfalls } from './footfalls.ts';
 import type { Platform } from './types.ts';
 
@@ -97,9 +98,12 @@ test('a miss: the first of the stretch is spared (the beat flashes, nothing take
     assert.equal(stamp - tell, frames(set.tell), `the tell is ${frames(set.tell)} frames`);
     assert.ok(stamp - tell >= 15);
     assert.equal(log.slice(tell, stamp + 1).every((fr) => !fr.walking), true, 'a stamp never lands while it walks');
-    // (the firm prints: every third footfall's print; he had passed the first when the stop began, and ran past the second inside it)
+    // (the stamp is seen to land before he is put back: KNOCK_S, 9 frames)
+    assert.equal(log.findIndex((fr) => fr.knocks > 0) - stamp, frames(KNOCK_S), 'the put-back 0.3 s after the stamp lands');
+    // (the firm prints: every sixth footfall's print on the toy; a stamp puts him on the last one he passed while it walked, though he
+    //  ran past the next inside the stop)
     const prints = printsOf(walk.def);
-    assert.deepEqual(prints.slice(0, 3).map((q) => q.x), [WALK.x, WALK.x + 3 * TOY.stride, WALK.x + 6 * TOY.stride]);
+    assert.deepEqual(prints.slice(0, 3).map((q) => q.x), [WALK.x, WALK.x + TOY.firmEvery * TOY.stride, WALK.x + 2 * TOY.firmEvery * TOY.stride]);
     const k = piece.knocks[0];
     assert.ok(k.from > k.to.x + 200, `knocked back ${Math.round(k.from - k.to.x)} px`);
     assert.ok(prints.some((q) => q.x === k.to.x && q.y === k.to.y), 'onto a firm print');

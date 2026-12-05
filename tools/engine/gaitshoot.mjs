@@ -1,0 +1,142 @@
+/**
+ * Stills of the walking giant's toy row (ENG-33B; src/game/direct/gaitHarness.ts, the row gaitRow.test.ts and the bots play): real game
+ * frames at phone size, upright 390x844 and sideways 844x390 at 2x, of the giant WALKING, STOPPED (head up), TURNING ITS HEAD (the
+ * tell), STAMPING, and its closing: standing, sniffing, the wall broken.
+ *   node tools/engine/gaitshoot.mjs <outDir> <slot id> [normal|easy] [port]
+ * The toy's id is no stage the page can start, so the page lends it a slot: tools/engine/gaitBoot.ts, imported before /src/main.tsx,
+ * lists the row as a direct level under <slot>. Prints what the page BUILT against what the boot laid. Pokey is pinned where the shot
+ * wants him; the world runs on the engine's own steps and is HELD on the frame a shot asks for (its update is not called while held),
+ * so every still is a frame the game drew. Lessons off so no card covers the art. No stage is named in this file: it is handed one.
+ */
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.join(here, '..', '..');
+const [outDir, slot, settingArg, portArg] = process.argv.slice(2);
+if (!outDir || !slot) { console.error('usage: node tools/engine/gaitshoot.mjs <outDir> <slot id> [normal|easy] [port]'); process.exit(2); }
+const setting = settingArg || 'normal';
+const port = Number(portArg || 5197);
+fs.mkdirSync(outDir, { recursive: true });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const vite = spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+let vout = '';
+vite.stdout.on('data', (d) => (vout += d));
+for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
+
+/**
+ * the shots, in the order the row plays: where he is pinned, whether his thumb is down (he "moves": the giant hears it in a stop),
+ * which giant (0 the walker, 1 the closing) and the frame to hold on (read in the page from that giant's state `s`)
+ */
+const SHOTS = [
+  { id: '1-walking', pin: 1180, run: 0, when: 's.phase === "walk" && s.feet >= 2 && s.t > 0.38' },
+  { id: '2-stopped', pin: 1200, run: 0, when: 's.phase === "stop" && s.t > 0.9' },
+  { id: '3-head-turn', pin: 1200, thumb: true, run: 0, when: 's.phase === "tell" && s.t > 0.3' },
+  { id: '4-stamp', pin: 1200, run: 0, when: 's.phase === "stamp" && s.t > 0.12' },
+  { id: '5-closing-stand', pin: 4850, run: 1, when: 's.phase === "stand" && s.held > 1.5' },
+  { id: '6-closing-sniff', pin: 4850, run: 1, when: 's.phase === "sniff" && s.t > 0.7' },
+  { id: '7-wall-broken', pin: 4850, run: 1, when: 's.broke && s.t > 0.1' },
+];
+
+const browser = await chromium.launch();
+const ORIENTS = [
+  { id: 'port', viewport: { width: 390, height: 844 } },
+  { id: 'land', viewport: { width: 844, height: 390 } },
+];
+let bad = 0;
+for (const o of ORIENTS) {
+  const ctx = await browser.newContext({ viewport: o.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await ctx.route(/script\.google\.com/, (r) => r.abort());
+  await ctx.addInitScript(([s, d]) => { globalThis.__GAIT_SLOT = s; try { localStorage.setItem('sloth_difficulty', d); } catch { /* none */ } }, [slot, setting]);
+  await ctx.route(/\/src\/main\.tsx(\?.*)?$/, async (r) => {
+    const resp = await r.fetch();
+    r.fulfill({ response: resp, body: `import "/tools/engine/gaitBoot.ts";\n${await resp.text()}` });
+  });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => console.log('pageerror', e.message.slice(0, 200)));
+  await page.goto(`http://127.0.0.1:${port}/?layout=1&lessons=off`, { timeout: 300000 });
+  for (let t = Date.now(); Date.now() - t < 300000; ) {
+    if (await page.evaluate(() => typeof window.__play === 'function')) break;
+    await sleep(1000);
+  }
+  await sleep(3000);
+  let ok = false;
+  for (let tries = 0; tries < 6 && !ok; tries++) {
+    // (vite's first load of a new import can reload the page: every read here tolerates a page whose hooks are not up yet)
+    await page.evaluate((s) => typeof window.__play === 'function' && window.__play(s, 1), slot).catch(() => {});
+    await sleep(5000);
+    ok = await page.evaluate(() => { const e = typeof window.__engine === 'function' ? window.__engine() : null; return !!(e && e.currentStage && e.currentStage.gaits?.length && e.pieces?.some((q) => q.kind === 'gait')); }).catch(() => false);
+  }
+  if (!ok) { console.log(slot, setting, o.id, 'no engine, or no giant on the built stage'); bad++; await ctx.close(); continue; }
+  const info = await page.evaluate(() => {
+    const e = window.__engine();
+    const piece = e.pieces.find((q) => q.kind === 'gait');
+    const G = (window.__gait = { piece, pin: null, thumb: false, when: null, held: false });
+    const U = Object.getPrototypeOf(e).update;
+    e.update = function (dt) {
+      if (G.held) return;
+      const p = this.player;
+      if (G.pin !== null) {
+        p.x = G.pin; p.y = piece.runs[0].def.y; p.vy = 0; p.grounded = true; p.vx = G.thumb ? 120 : 0;
+        if (this.lives < 5) this.lives = 9;
+      }
+      U.call(this, dt);
+      if (G.pin !== null) { p.x = G.pin; p.y = piece.runs[0].def.y; p.vy = 0; }
+      if (G.when && G.when(piece)) { G.held = true; G.when = null; }
+    };
+    return { laid: globalThis.__GAIT_TOY, built: { setting: e.easy ? 'easy' : 'normal', gaits: e.currentStage.gaits.map((d) => ({ x: d.x, from: d.from, to: d.to, wall: d.closing?.wall ?? null })), platforms: e.currentStage.platforms.length } };
+  });
+  const same = JSON.stringify(info.laid) === JSON.stringify(info.built);
+  console.log(`${setting} ${o.id}: LAID ${JSON.stringify(info.laid)}; BUILT ${JSON.stringify(info.built)} ${same ? 'SAME' : 'DIFFERS'}`);
+  if (!same) { bad++; await ctx.close(); continue; }
+  // (the borrowed slot's own opening card is no part of the toy: it leaves by itself; the shots wait for it)
+  for (let t = Date.now(); Date.now() - t < 20000; ) {
+    if (!(await page.getByText(/This stage:/).count().catch(() => 0))) break;
+    await sleep(500);
+  }
+  for (const sh of SHOTS) {
+    await page.evaluate(({ pin, thumb, run, when }) => {
+      const G = window.__gait;
+      G.pin = pin; G.thumb = !!thumb;
+      G.when = new Function('piece', `const s = piece.runs[${run}].s; return ${when};`);
+      G.held = false;
+    }, sh);
+    let held = false;
+    for (let t = Date.now(); Date.now() - t < 120000 && !held; ) {
+      held = await page.evaluate(() => window.__gait.held);
+      if (!held) await sleep(100);
+    }
+    // (a card of the borrowed slot's own is no part of the toy: tapped away, as a player does, before the shot)
+    for (let k = 0; k < 3; k++) {
+      const card = page.getByText(/Tap here when you/);
+      if (!(await card.count().catch(() => 0))) break;
+      await card.first().click({ timeout: 3000 }).catch(() => {});
+      await sleep(600);
+    }
+    // (a line of the borrowed slot's own story is no part of the toy: the world is held, the caption leaves by itself, the shot waits)
+    for (let t = Date.now(); Date.now() - t < 15000; ) {
+      const words = await page.evaluate(() => /[A-Za-z][a-z']+( [A-Za-z'][a-z']*){3,}/.test(document.body.innerText));
+      if (!words) break;
+      await sleep(500);
+    }
+    await sleep(350);
+    const at = await page.evaluate((run) => {
+      const e = window.__engine(), r = window.__gait.piece.runs[run];
+      return { phase: r.s.phase, t: +r.s.t.toFixed(2), feet: r.s.feet, lead: Math.round(r.def.x + r.def.dir * r.s.moved), pokey: Math.round(e.player.x), misses: r.s.misses, spared: r.s.sparedN, stamps: r.s.stamps, broke: r.s.broke, hp: e.player.hp, zoom: +e.zoom.toFixed(3) };
+    }, sh.run);
+    const f = path.join(outDir, `gait-${setting}-${o.id}-${sh.id}.png`);
+    await page.screenshot({ path: f });
+    console.log('shot', f, held ? 'HELD' : 'NOT REACHED (120 s)', JSON.stringify(at));
+    if (!held) bad++;
+  }
+  await ctx.close();
+}
+await browser.close();
+vite.kill();
+console.log(bad ? `FAIL: ${bad} shot(s) or build(s) wrong` : `PASS: ${SHOTS.length * ORIENTS.length} stills, ${setting}`);
+process.exit(bad ? 1 : 0);

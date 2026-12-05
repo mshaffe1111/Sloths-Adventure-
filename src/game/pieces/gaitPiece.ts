@@ -14,13 +14,17 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { gaitX, newGait, printsOf, respawnGait, setOf, stepGait, walking, type GaitDef, type GaitEvent, type GaitHero, type GaitPrint, type GaitSet, type GaitState } from '../gait.ts';
 import { land } from '../footfalls.ts';
 import { STILLNESS, moving, type StillBody } from '../stillness.ts';
-import { drawGait, FEET, footOffset, footStart } from '../gaitDraw.ts';
+import { drawGait, drawRubble, FEET, footOffset, footStart, hindOf } from '../gaitDraw.ts';
 import { sound } from '../audio.ts';
 
 /** how hard each thing shakes the view (0..1 of the camera's trauma) */
 const SHAKE = { step: 0.06, spared: 0.18, stamp: 0.5, wall: 0.7 } as const;
 /** a footfall is heard and felt within this many px of the view's edge */
 const NEAR = 500;
+/** s from the stamp's landing to his put-back: the stamp is SEEN to land (the foot down, the dust, the shake) before the view closes on
+ *  him and opens at the print. (Put back on the stamp's own frame, the put-back's closing iris hid the stamp itself: the still at
+ *  stamp + 0.07 s was a black screen) */
+export const KNOCK_S = 0.3;
 
 /** one giant running on the stage */
 export interface GaitRun {
@@ -28,11 +32,18 @@ export interface GaitRun {
   set: GaitSet;
   s: GaitState;
   prints: GaitPrint[];
+  /** how tall it stands (px: the def's, or five times his height), and how far behind the lead print its hind feet land (gaitDraw.ts hindOf) */
+  tall: number;
+  hind: number;
   /** where each of its four feet stands (world x; gaitDraw.ts FEET) */
   feet: number[];
   /** game time its last stamp landed, and its last spared miss (-Infinity: none): the drawer's dust and flash */
   stampAt: number;
   sparedAt: number;
+  /** a stamp's put-back still to come: when, and the print (null: none) */
+  knock: { at: number; to: GaitPrint } | null;
+  /** the wall piece its closing broke (the drawer's rubble), once it has */
+  rubble: { x: number; y: number; w: number; h: number } | null;
 }
 
 export class GaitPiece implements StagePiece {
@@ -47,10 +58,10 @@ export class GaitPiece implements StagePiece {
   private readonly out: GaitEvent[] = [];
   /** the length of the liana he swings on, the step before (its change is his climb: the swing itself is the vine moving, not him) */
   private lenWas = NaN;
-  constructor(defs: readonly GaitDef[], private readonly easy: boolean) {
+  constructor(defs: readonly GaitDef[], private readonly easy: boolean, heroTall: number) {
     this.runs = defs.map((def) => {
-      const s = newGait(def, easy);
-      return { def, set: setOf(def, easy), s, prints: printsOf(def), feet: FEET.map((_, i) => footStart(def, i)), stampAt: -Infinity, sparedAt: -Infinity };
+      const s = newGait(def, easy), tall = def.tall ?? 5 * heroTall, hind = hindOf(def, tall);
+      return { def, set: setOf(def, easy), s, prints: printsOf(def), tall, hind, feet: FEET.map((_, i) => footStart(def, i, hind)), stampAt: -Infinity, sparedAt: -Infinity, knock: null, rubble: null };
     });
   }
 
@@ -88,7 +99,7 @@ export class GaitPiece implements StagePiece {
             if (!ev.step) { land(F, host.t, ev.x, ev.weight); break; }
             // (the foot that was in the air is down on its print: FEET's order, one a footfall)
             const i = (r.s.feet - 1) % FEET.length;
-            r.feet[i] = ev.x + footOffset(r.def, i);
+            r.feet[i] = ev.x + footOffset(r.def, i, r.hind);
             land(F, host.t, r.feet[i], ev.weight);
             if (ev.weight < 2 && this.near(ev.x, host)) { sound.playLand(ev.weight < 1 ? 0.5 : 0.9); host.shake(SHAKE.step); }
             break;
@@ -101,10 +112,9 @@ export class GaitPiece implements StagePiece {
             break;
           case 'stamp':
             r.stampAt = host.t;
-            this.knocks.push({ t: host.t, id: r.def.id, from: host.player.x, to: ev.to });
+            r.knock = { at: host.t + KNOCK_S, to: ev.to };
             sound.playBossSlam();
             host.shake(SHAKE.stamp);
-            host.setBack(ev.to.x, ev.to.y);
             break;
           case 'print':
             host.respawnAt(ev.at.x, ev.at.y);
@@ -112,13 +122,22 @@ export class GaitPiece implements StagePiece {
           case 'break': {
             r.stampAt = host.t;
             const wall = host.platforms.find((q) => q.id === ev.wall);
-            if (wall) wall.broken = true;
+            if (wall) {
+              wall.broken = true;
+              r.rubble = { x: wall.x, y: wall.y, w: wall.width, h: wall.height };
+            }
             sound.playBossSlam();
             sound.playCrumble();
             host.shake(SHAKE.wall);
             break;
           }
         }
+      }
+      // (the stamp has been seen to land: he is set down on the print)
+      if (r.knock && host.t >= r.knock.at - 1e-9) {
+        this.knocks.push({ t: host.t, id: r.def.id, from: host.player.x, to: r.knock.to });
+        host.setBack(r.knock.to.x, r.knock.to.y);
+        r.knock = null;
       }
       if (!live && r.s.phase !== 'wait' && r.s.phase !== 'rest' && r.s.phase !== 'gone') live = r;
     }
@@ -132,20 +151,22 @@ export class GaitPiece implements StagePiece {
   respawn(host: PieceHost) {
     this.lenWas = NaN;
     for (const r of this.runs) {
+      r.knock = null;
       const was = r.s.phase;
       respawnGait(r.def, r.set, r.s, host.player.x, this.easy);
-      if (was !== 'wait' && r.s.phase === 'wait') r.feet = FEET.map((_, i) => footStart(r.def, i));
+      if (was !== 'wait' && r.s.phase === 'wait') r.feet = FEET.map((_, i) => footStart(r.def, i, r.hind));
     }
   }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view;
     for (const r of this.runs) {
+      if (r.rubble && layer === 'world' && r.rubble.x < v.x + v.w / v.zoom + 200 && r.rubble.x + r.rubble.w > v.x - 200) drawRubble(ctx, r.rubble, r.def.dir);
       if (r.s.phase === 'gone') continue;
-      const x = gaitX(r.def, r.s), tall = r.def.tall ?? 5 * host.player.height;
+      const x = gaitX(r.def, r.s);
       // (off the view by more than its own length: not drawn)
-      if (x < v.x - 3 * tall || x > v.x + v.w / v.zoom + 3 * tall) continue;
-      drawGait(ctx, layer, r, tall, host.t);
+      if (x < v.x - 3 * r.tall || x > v.x + v.w / v.zoom + 3 * r.tall) continue;
+      drawGait(ctx, layer, r, host.t, host.player.x);
     }
   }
 }
@@ -153,6 +174,6 @@ export class GaitPiece implements StagePiece {
 export const GAIT_PIECE: PieceKind = {
   id: 'gait',
   start(stage: GeneratedStage, host: PieceHost) {
-    return stage.gaits?.length ? new GaitPiece(stage.gaits, host.easy) : null;
+    return stage.gaits?.length ? new GaitPiece(stage.gaits, host.easy, host.player?.height || 48) : null;
   },
 };

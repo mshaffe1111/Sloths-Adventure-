@@ -1,42 +1,40 @@
 /**
- * gaitDraw — a walking giant's body, drawn in parts (gait.ts walks it; pieces/gaitPiece.ts runs it): body, head and tail BEHIND him
- * (the piece's 'world' layer), its four legs IN FRONT of him ('front'), so he can walk in under it. STAND-IN SHAPES, sized from how
- * tall the stage says it stands (GaitDef.tall; unset, five times his height), until the painted giant lands: a dark, low-slung, long
- * body with a faint rim of the cave's light, a heavy head and three pale claws a foot.
+ * gaitDraw — a walking giant's body, drawn in parts (gait.ts walks it; pieces/gaitPiece.ts runs it): body, head, tail and its two far
+ * legs BEHIND him (the piece's 'world' layer), its two near legs IN FRONT of him ('front'), so he can walk in under it. STAND-IN
+ * SHAPES, sized from how tall the stage says it stands (GaitDef.tall; unset, five times his height), until the painted giant lands:
+ * a dark, long, low-slung body with the cave's light along its back, a heavy head with a pale snout, three long claws a foot.
  *
- * Its feet stand where its footfalls put them (GaitRun.feet): a front foot lands on the lead print, a hind foot HIND strides behind
- * it, so every foot comes down on a print of its own line, the same prints round and round. What it is doing shows on its head: low
- * as it walks, lifting before a stop (gait.ts headUp), up while it listens, turned back toward him for the tell, down to the ground
- * for the closing's sniff.
+ * Its feet stand where its footfalls put them (GaitRun.feet): a front foot lands on the lead print, a hind foot one body's length
+ * behind it (hindOf: a whole number of strides, so it comes down on a print a front foot has left). Its shoulders ride over its front
+ * feet and its hips over its hind feet. What it is doing shows on its head: low as it walks, lifting before a stop (gait.ts headUp),
+ * up while it listens, swung round toward him for the tell, down at the ground for the closing's sniff.
  *
- * Nothing here rolls or keeps time: every pose is read from the gait's own state. No stage id, world number, seed or x.
+ * A stride reads as a walk when four of them (one foot's own step) are about three quarters of how tall it stands; a stage that
+ * wants it faster makes it taller or its steps quicker. Nothing here rolls or keeps time: every pose is read from the gait's own
+ * state. No stage id, world number, seed or x.
  */
-import { gaitX, headUp, beatOfGait, type GaitDef } from './gait.ts';
+import { beatOfGait, gaitX, headUp, type GaitDef } from './gait.ts';
 import type { GaitRun } from './pieces/gaitPiece.ts';
 import type { PieceLayer } from './stagePiece.types.ts';
 
 /** its feet in the order they land, one a footfall: near front, far hind, far front, near hind */
 export const FEET = ['frontNear', 'hindFar', 'frontFar', 'hindNear'] as const;
-/** a hind foot lands this many strides behind the lead print: on a print a front foot has left */
-export const HIND = 3;
-/** where each foot stands as its stretch starts, in strides behind its lead place (the stance a walk leaves) */
-const START = [3, 5, 1, 3] as const;
-
+/** how far behind the lead print a hind foot lands (px): about its body's length, a whole number of strides */
+export const hindOf = (def: GaitDef, tall: number): number => Math.max(1, Math.round((1.1 * tall) / def.stride)) * def.stride;
 /** how far behind the lead print foot `i` lands (px, along its way; 0 for a front foot) */
-export const footOffset = (def: GaitDef, i: number): number => (i % 2 ? -def.dir * HIND * def.stride : 0);
-/** where foot `i` stands as its stretch starts (world x) */
-export const footStart = (def: GaitDef, i: number): number => def.x - def.dir * START[i] * def.stride;
+export const footOffset = (def: GaitDef, i: number, hind: number): number => (i % 2 ? -def.dir * hind : 0);
+/** where foot `i` stands as its stretch starts (world x): the stance a walk leaves, each foot a stride behind the one that landed after it */
+export const footStart = (def: GaitDef, i: number, hind: number): number => def.x - def.dir * ((3 - i) * def.stride + (i % 2 ? hind : 0));
 
-const INK = '#1d2822', INK_FAR = '#161f1a', RIM = 'rgba(126, 226, 196, 0.42)', CLAW = '#d8d2b6';
+const INK = '#1c2721', INK_FAR = '#141c18', BELLY = '#243229', RIM = 'rgba(126, 226, 196, 0.5)', CLAW = '#d8d2b6', SNOUT = '#3a4a40';
 /** how long a stamp's dust and a spared miss's rumble lines show (s) */
 const DUST_S = 0.7;
-
 /** the parts' sizes as shares of how tall it stands */
-const S = { leg: 0.46, legW: 0.13, body: 0.5, head: 0.17, lift: 0.1, tail: 0.2 } as const;
+const S = { leg: 0.5, legW: 0.12, head: 0.15, lift: 0.09, tail: 0.18, rump: 0.2, chest: 0.14 } as const;
 
-/** the pose, read from the gait's state: where the foot in the air is, how far the body has swung on, what the head does */
-export function gaitLook(r: GaitRun, tall: number, t: number) {
-  const { def, set, s } = r;
+/** the pose, read from the gait's state: where each foot is, where its hips and shoulders ride, what the head does. `heroX`: where he is (the tell turns to him) */
+export function gaitLook(r: GaitRun, t: number, heroX: number) {
+  const { def, set, s, tall } = r;
   const d = def.dir, lead = gaitX(def, s);
   const walks = s.phase === 'walk' || s.phase === 'off';
   const u = walks ? Math.min(1, Math.max(0, s.t / set.stepS)) : 0;
@@ -44,118 +42,180 @@ export function gaitLook(r: GaitRun, tall: number, t: number) {
   // (the stride the foot in the air is taking: none once it marks time)
   const stride = !walks ? 0 : s.phase === 'off' ? def.stride : Math.min(b?.half ? def.stride / 2 : def.stride, Math.max(0, def.far - s.moved));
   const air = walks ? s.feet % FEET.length : -1;
-  const feet = r.feet.map((x, i) => (i === air ? x + (lead + d * stride + footOffset(def, i) - x) * (0.5 - 0.5 * Math.cos(Math.PI * u)) : x));
+  const ease = 0.5 - 0.5 * Math.cos(Math.PI * u);
+  const feet = r.feet.map((x, i) => (i === air ? x + (lead + d * stride + footOffset(def, i, r.hind) - x) * ease : x));
   const lift = FEET.map((_, i) => (i === air ? Math.sin(Math.PI * u) * S.lift * tall : 0));
-  // (the tell's stamp: a front foot raised through the tell, down on the stamp)
-  const stampFoot = s.phase === 'tell' ? (r.feet[0] * d > r.feet[2] * d ? 0 : 2) : -1;
-  if (stampFoot >= 0) lift[stampFoot] = Math.min(1, s.t / Math.max(0.2, set.tell * 0.6)) * S.lift * 1.6 * tall;
-  const front = Math.max(feet[0] * d, feet[2] * d) * d, back = Math.min(feet[1] * d, feet[3] * d) * d;
+  // (the tell's stamp: its leading front foot raised through the tell, down on the stamp)
+  const stampFoot = s.phase === 'tell' ? (feet[0] * d > feet[2] * d ? 0 : 2) : -1;
+  if (stampFoot >= 0) lift[stampFoot] = Math.min(1, s.t / Math.max(0.2, set.tell * 0.6)) * S.lift * 1.8 * tall;
+  // (its shoulders ride over its front feet, its hips over its hind feet)
+  const shoulder = (feet[0] + feet[2]) / 2, hip = (feet[1] + feet[3]) / 2;
   const up = headUp(set, s);
-  const turn = s.phase === 'tell' ? Math.min(1, s.t / 0.25) : s.phase === 'stamp' ? Math.max(0, 1 - s.t / 0.4) : 0;
-  const sniff = s.phase === 'sniff' ? Math.min(1, s.t / 0.5) : s.phase === 'rest' ? 0.35 : 0;
-  return { d, lead, feet, lift, front, back, up, turn, sniff, air, dust: t - r.stampAt, rumble: t - r.sparedAt };
+  const turn = s.phase === 'tell' ? Math.min(1, s.t / 0.25) : s.phase === 'stamp' ? Math.max(0, 1 - s.t / 0.5) : 0;
+  const sniff = s.phase === 'sniff' ? Math.min(1, s.t / 0.5) : 0;
+  // (the way the tell swings its head: toward him)
+  const toHim: 1 | -1 = heroX >= shoulder ? 1 : -1;
+  return { d, lead, feet, lift, shoulder, hip, up, turn, sniff, toHim, air, dust: t - r.stampAt, rumble: t - r.sparedAt };
 }
 
-function leg(ctx: CanvasRenderingContext2D, hipX: number, hipY: number, footX: number, footY: number, w: number, d: number, far: boolean) {
+function leg(ctx: CanvasRenderingContext2D, topX: number, topY: number, footX: number, footY: number, w: number, d: number, far: boolean) {
   ctx.strokeStyle = far ? INK_FAR : INK;
   ctx.lineWidth = w;
   ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  // (a knee, bent back a little: thigh, then shin down to the foot)
+  const kx = (topX + footX) / 2 - d * w * 0.55, ky = (topY + footY) / 2 - w * 0.2;
   ctx.beginPath();
-  ctx.moveTo(hipX, hipY);
-  // (a knee a little behind the straight line: a heavy, bent leg)
-  ctx.quadraticCurveTo((hipX + footX) / 2 - d * w * 0.5, (hipY + footY) / 2, footX, footY - w * 0.35);
+  ctx.moveTo(topX, topY);
+  ctx.lineTo(kx, ky);
+  ctx.lineTo(footX, footY - w * 0.42);
   ctx.stroke();
-  // three long claws
-  ctx.strokeStyle = CLAW;
-  ctx.lineWidth = Math.max(2, w * 0.14);
+  // three long claws, curled forward
+  ctx.strokeStyle = far ? '#a9a48e' : CLAW;
+  ctx.lineWidth = Math.max(2, w * 0.16);
   ctx.beginPath();
   for (let k = 0; k < 3; k++) {
-    const cx = footX + d * w * (0.1 + k * 0.22);
-    ctx.moveTo(cx, footY - w * 0.42);
-    ctx.quadraticCurveTo(cx + d * w * 0.3, footY - w * 0.3, cx + d * w * 0.34, footY - 1);
+    const cx = footX + d * w * (0.02 + k * 0.24);
+    ctx.moveTo(cx, footY - w * 0.5);
+    ctx.quadraticCurveTo(cx + d * w * 0.34, footY - w * 0.42, cx + d * w * 0.4, footY - 1);
   }
   ctx.stroke();
 }
 
 /** draw one giant's parts for a layer (world px): 'world' its body, head and tail and its two far legs; 'front' its two near legs */
-export function drawGait(ctx: CanvasRenderingContext2D, layer: PieceLayer, r: GaitRun, tall: number, t: number): void {
-  const L = gaitLook(r, tall, t);
-  const y = r.def.y, d = L.d;
-  const legLen = S.leg * tall, legW = S.legW * tall, bodyH = S.body * tall;
-  const hipY = y - legLen;
-  // (the body rides over its feet: from a little behind the hind feet to a little before the front ones)
-  const x0 = L.back - d * 0.12 * tall, x1 = L.front + d * 0.1 * tall;
-  const hip = (i: number) => (i % 2 ? x0 + d * 0.2 * tall : x1 - d * 0.16 * tall);
+export function drawGait(ctx: CanvasRenderingContext2D, layer: PieceLayer, r: GaitRun, t: number, heroX: number): void {
+  if (layer !== 'world' && layer !== 'front') return;
+  const L = gaitLook(r, t, heroX);
+  const tall = r.tall, y = r.def.y, d = L.d;
+  const legLen = S.leg * tall, legW = S.legW * tall;
+  const jointY = y - legLen;
+  const top = y - tall;
+  // (the body, rump to chest)
+  const x0 = L.hip - d * S.rump * tall, x1 = L.shoulder + d * S.chest * tall;
+  const joint = (i: number) => (i % 2 ? L.hip : L.shoulder);
   ctx.save();
   if (layer === 'front') {
-    for (const i of [0, 3]) leg(ctx, hip(i), hipY + legW * 0.2, L.feet[i], y - L.lift[i], legW, d, false);
-    // (a stamp's dust at its front feet, and a spared miss's rumble lines: a few short strokes on the ground)
+    for (const i of [0, 3]) leg(ctx, joint(i), jointY, L.feet[i], y - L.lift[i], legW, d, false);
+    // (a stamp's dust at its front feet, and a spared miss's rumble: a few short strokes off the ground)
     const dust = L.dust >= 0 && L.dust < DUST_S ? 1 - L.dust / DUST_S : 0;
     const rum = L.rumble >= 0 && L.rumble < DUST_S ? 1 - L.rumble / DUST_S : 0;
     if (dust > 0 || rum > 0) {
-      const a = Math.max(dust, rum * 0.6), spread = (1 - a) * tall * 0.5 + legW;
-      ctx.strokeStyle = `rgba(222, 214, 184, ${(0.75 * a).toFixed(3)})`;
+      const a = Math.max(dust, rum * 0.6), spread = (1 - a) * tall * 0.45 + legW, fx = Math.max(L.feet[0] * d, L.feet[2] * d) * d;
+      ctx.strokeStyle = `rgba(222, 214, 184, ${(0.8 * a).toFixed(3)})`;
       ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
       ctx.beginPath();
       for (const side of [-1, 1]) for (let k = 1; k <= 3; k++) {
-        const bx = L.front + side * (spread * k) / 3;
-        ctx.moveTo(bx, y - 2);
-        ctx.lineTo(bx + side * 10, y - 6 - a * 10 * k);
+        const bx = fx + (side * spread * k) / 3;
+        ctx.moveTo(bx, y - 3);
+        ctx.lineTo(bx + side * 9, y - 8 - a * 9 * k);
       }
       ctx.stroke();
     }
     ctx.restore();
     return;
   }
-  if (layer !== 'world') { ctx.restore(); return; }
-  for (const i of [1, 2]) leg(ctx, hip(i), hipY + legW * 0.2, L.feet[i], y - L.lift[i], legW * 0.92, d, true);
-  // the tail: short and thick, behind
+  for (const i of [1, 2]) leg(ctx, joint(i) + d * legW * 0.5, jointY, L.feet[i], y - L.lift[i], legW * 0.9, d, true);
+  // the tail: short and thick, behind the rump
   ctx.fillStyle = INK;
   ctx.beginPath();
-  ctx.moveTo(x0 + d * 0.06 * tall, hipY - bodyH * 0.55);
-  ctx.quadraticCurveTo(x0 - d * S.tail * tall, hipY - bodyH * 0.3, x0 - d * S.tail * 0.8 * tall, hipY + bodyH * 0.1);
-  ctx.quadraticCurveTo(x0 - d * 0.02 * tall, hipY + bodyH * 0.05, x0 + d * 0.1 * tall, hipY);
+  ctx.moveTo(x0 + d * 0.05 * tall, top + tall * 0.2);
+  ctx.quadraticCurveTo(x0 - d * S.tail * tall, top + tall * 0.3, x0 - d * S.tail * 0.75 * tall, jointY + legW * 0.2);
+  ctx.quadraticCurveTo(x0, jointY, x0 + d * 0.12 * tall, jointY - legW * 0.2);
   ctx.fill();
-  // the body: a long humped back, its top at how tall it stands
-  const top = y - tall;
+  // the body: a long back, humped over the hips and the shoulders, a belly slung a little under the joints
+  const len = x1 - x0;
   ctx.beginPath();
-  ctx.moveTo(x0, hipY);
-  ctx.bezierCurveTo(x0 - d * 0.08 * tall, top + bodyH * 0.2, x0 + (x1 - x0) * 0.3, top - bodyH * 0.02, x0 + (x1 - x0) * 0.55, top);
-  ctx.bezierCurveTo(x0 + (x1 - x0) * 0.85, top + bodyH * 0.04, x1 + d * 0.06 * tall, top + bodyH * 0.35, x1, hipY);
-  ctx.bezierCurveTo(x0 + (x1 - x0) * 0.7, hipY + bodyH * 0.16, x0 + (x1 - x0) * 0.3, hipY + bodyH * 0.16, x0, hipY);
+  ctx.moveTo(x0, jointY - legW * 0.3);
+  ctx.bezierCurveTo(x0 - d * 0.06 * tall, top + tall * 0.12, x0 + len * 0.22, top - tall * 0.01, x0 + len * 0.5, top + tall * 0.03);
+  ctx.bezierCurveTo(x0 + len * 0.78, top + tall * 0.0, x1 + d * 0.05 * tall, top + tall * 0.14, x1, jointY - legW * 0.5);
+  ctx.bezierCurveTo(x0 + len * 0.72, jointY + legW * 0.75, x0 + len * 0.28, jointY + legW * 0.75, x0, jointY - legW * 0.3);
   ctx.fill();
-  // (the cave's light along its back)
+  // (its belly's shade, and the cave's light along its back)
+  ctx.fillStyle = BELLY;
+  ctx.beginPath();
+  ctx.ellipse(x0 + len * 0.5, jointY - legW * 0.1, Math.abs(len) * 0.34, legW * 0.55, 0, 0, Math.PI * 2);
+  ctx.fill();
   ctx.strokeStyle = RIM;
   ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(x0 + (x1 - x0) * 0.12, top + bodyH * 0.3);
-  ctx.bezierCurveTo(x0 + (x1 - x0) * 0.3, top + 2, x0 + (x1 - x0) * 0.6, top + 1, x0 + (x1 - x0) * 0.9, top + bodyH * 0.22);
-  ctx.stroke();
-  // the head: low as it walks, up as it listens, turned back for the tell, down at the ground for the sniff
-  const hr = S.head * tall;
-  const neckX = x1 - d * 0.04 * tall, neckY = top + bodyH * 0.42;
-  const reach = (0.26 - 0.2 * L.turn) * tall;
-  const hx = neckX + d * reach * (1 - 2 * L.turn * 0.55);
-  const hy = neckY + (0.2 - 0.3 * L.up) * tall * (1 - L.sniff) + L.sniff * (y - hr * 0.9 - neckY);
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = hr * 1.5;
   ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x0 + len * 0.08, top + tall * 0.13);
+  ctx.bezierCurveTo(x0 + len * 0.26, top + tall * 0.005, x0 + len * 0.7, top + tall * 0.035, x0 + len * 0.95, top + tall * 0.13);
+  ctx.stroke();
+  // the head on its neck: low as it walks, up as it listens, swung round toward him for the tell, down at the ground for the sniff
+  const hr = S.head * tall;
+  const neckX = x1 - d * 0.03 * tall, neckY = top + tall * 0.2;
+  // (where the head hangs: forward and low; lifted; or round toward him and level with its shoulder)
+  const fwdX = neckX + d * 0.24 * tall, fwdY = neckY + (0.2 - 0.26 * L.up) * tall;
+  const himX = neckX + L.toHim * 0.2 * tall * (L.toHim === d ? 1.2 : 0.55), himY = neckY + 0.06 * tall;
+  let hx = fwdX + (himX - fwdX) * L.turn, hy = fwdY + (himY - fwdY) * L.turn;
+  hy += L.sniff * (y - hr * 0.75 - hy);
+  hx += L.sniff * d * 0.04 * tall;
+  const face = L.turn > 0.5 ? L.toHim : d;
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = hr * 1.45;
   ctx.beginPath();
   ctx.moveTo(neckX, neckY);
   ctx.lineTo(hx, hy);
   ctx.stroke();
   ctx.fillStyle = INK;
   ctx.beginPath();
-  ctx.ellipse(hx, hy, hr * 1.15, hr * 0.9, 0, 0, Math.PI * 2);
+  ctx.ellipse(hx, hy, hr * 1.1, hr * 0.92, 0, 0, Math.PI * 2);
   ctx.fill();
-  // (its snout, and the ear the listening shows on: the way its head points)
-  const face = L.turn > 0.5 ? -d : d;
+  // (its long pale snout shows which way its head points; blind: no eye, only the ear its listening shows on)
+  ctx.fillStyle = SNOUT;
   ctx.beginPath();
-  ctx.ellipse(hx + face * hr * 0.95, hy + hr * 0.25, hr * 0.6, hr * 0.48, 0, 0, Math.PI * 2);
+  ctx.ellipse(hx + face * hr * 1.0, hy + hr * 0.3, hr * 0.62, hr * 0.44, face * 0.25, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = `rgba(126, 226, 196, ${(0.25 + 0.5 * Math.max(L.up, L.turn)).toFixed(3)})`;
+  ctx.fillStyle = CLAW;
   ctx.beginPath();
-  ctx.ellipse(hx - face * hr * 0.35, hy - hr * 0.8, hr * 0.2, hr * 0.34, face * 0.4, 0, Math.PI * 2);
+  ctx.ellipse(hx + face * hr * 1.48, hy + hr * 0.28, hr * 0.13, hr * 0.1, 0, 0, Math.PI * 2);
   ctx.fill();
+  const hear = Math.max(L.up, L.turn);
+  ctx.fillStyle = `rgba(126, 226, 196, ${(0.22 + 0.6 * hear).toFixed(3)})`;
+  ctx.beginPath();
+  ctx.ellipse(hx - face * hr * 0.45, hy - hr * 0.82, hr * 0.2, hr * 0.36, face * 0.45, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = RIM;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.ellipse(hx, hy, hr * 1.1, hr * 0.92, 0, Math.PI * 1.05, Math.PI * 1.9);
+  ctx.stroke();
+  // (the tell: it has heard him. Two short arcs off its ear, toward him)
+  if (L.turn > 0) {
+    ctx.strokeStyle = `rgba(190, 245, 225, ${(0.85 * L.turn).toFixed(3)})`;
+    ctx.lineWidth = 3;
+    const ex = hx - face * hr * 0.45, ey = hy - hr * 0.95;
+    ctx.beginPath();
+    for (const k of [1, 2]) ctx.arc(ex, ey, hr * (0.45 + 0.32 * k), face > 0 ? -Math.PI * 0.42 : Math.PI * 1.08, face > 0 ? -Math.PI * 0.08 : Math.PI * 1.42);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/**
+ * the wall piece a closing's stamp broke: a STAND-IN for its painted broken state (a low heap of lumps where it stood, more of them
+ * thrown the way the giant was walking), so the way out reads as broken open and not as a wall that was never there
+ */
+export function drawRubble(ctx: CanvasRenderingContext2D, wall: { x: number; y: number; w: number; h: number }, dir: 1 | -1): void {
+  const foot = wall.y + wall.h, cx = wall.x + wall.w / 2;
+  ctx.save();
+  // (the two stumps of the wall left standing at its sides' feet)
+  ctx.fillStyle = '#3d4a3f';
+  for (let k = 0; k < 7; k++) {
+    // (lumps laid out by their number alone: the same heap every frame, nothing rolled)
+    const along = (k - 2) * wall.w * 0.55 * (k % 2 ? 1 : dir), r = wall.w * (0.34 - 0.03 * k) + 6;
+    ctx.fillStyle = k % 3 === 0 ? '#4a5a4c' : k % 3 === 1 ? '#39463c' : '#2e3a31';
+    ctx.beginPath();
+    ctx.ellipse(cx + along + dir * k * 9, foot - r * 0.55, r, r * 0.62, (k * 0.7) % 1.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.strokeStyle = 'rgba(126, 226, 196, 0.35)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(cx - wall.w * 1.2, foot - wall.w * 0.42);
+  ctx.quadraticCurveTo(cx, foot - wall.w * 0.75, cx + wall.w * 1.3, foot - wall.w * 0.36);
+  ctx.stroke();
   ctx.restore();
 }

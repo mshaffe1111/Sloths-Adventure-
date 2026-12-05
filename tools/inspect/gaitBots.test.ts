@@ -9,7 +9,8 @@
 import '../../src/game/headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GAIT_TOY, withGaitToy } from '../../src/game/direct/gaitHarness.ts';
+import { GAIT_TOY } from '../../src/game/direct/gaitHarness.ts';
+import { withGaitToy } from '../../src/game/direct/gaitPlayHarness.ts';
 import type { GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
 import type { RealPlay } from '../../src/game/realPlay.ts';
 import { firstTimer, FT_ADULT, FT_CHILD, FT_CHILD_EASY, FT_EXPERT, FT_KID, FT_MIDDLE, FT_MIDDLE_EASY, type FirstTimer } from './firsttimer.ts';
