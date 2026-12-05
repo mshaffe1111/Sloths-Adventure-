@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 3:50 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 4:06 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -22,9 +22,12 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
 ## Lanes now (2 of 4). Before 2:35 PM: `reference/archive/status/2026-12-05-afternoon.md` (and -morning, -midday)
 1. REL-31 session_01FhBbYMz5jhQ7sbzjuEERcL (Opus xhigh). FROZEN HEAD c57fcac6f (release-0.10.6): 31FIX d9edd9857 + COV31 + What's New
    (8 lines APPROVED) + the gates fixes + 33B's draw fix + the minutes-weighted shard plan (3-1 alone in seedlists 1 of 6; cap 45 -> 90,
-   every seed still checked). RECORD RUN 47565268323, head_sha c57fcac6f CHECKED by the lead, started 3:25 PM. GREEN by 3:48 PM (REL, from each job's log): gates
-   (every step, clipcheck 'PASS (83 known)', kbdcheck PASS), drawcheck, seedplan, paintcheck 0/1/2, seedlists 2-6, test 1 and 2.
-   Running: test 3-6, rolled, seedlists 1 (3-1 alone). 3-1-sky upright drawImageScreens 6.90 of 7.5 (REL, local, the same head). COV31's docs-only 97d190d5c stays OUT (ruled 3:33: nothing touches the frozen head unless
+   every seed still checked). RECORD RUN 47565268323, head_sha c57fcac6f CHECKED by the lead, started 3:25 PM. GREEN by 4:06 PM (REL, from each job's log): gates
+   (every step, clipcheck 'PASS (83 known)', kbdcheck PASS), drawcheck, seedplan, paintcheck 0/1/2, seedlists 2-6, ALL 6 TEST SHARDS
+   (4,760 tests, 0 fail, 3 todo). Running: rolled, seedlists 1 (3-1 alone; the lead's uncut backup of the same check on his idle box
+   since 3:59; REL's local one was CUT at 90 min on a loaded box, not a result). 3-1-sky upright drawImageScreens 6.90 of 7.5 (REL).
+   castBots 3-2 PASS, 9 rows, 0 under the 120 s floor (REL); 3-1 seeds 1-20 running. funcheck FAIL 22: identical line for line on
+   main, World 1 only, in no workflow: ACCEPTED 4:04 as known-red, named in the PR. COV31's docs-only 97d190d5c stays OUT (ruled 3:33: nothing touches the frozen head unless
    a red needs a fix). Watch: drawcheck's 3-1-sky upright screens (7.24-7.4 vs the 7.5 limit) and seedlists 1's time.
 2. ENG-33B session_01FhBbYKcSSPbNvsR8HNF3DJ (Fable high): its draw fix is in the head (ring of ground squares + cloud glitter on the
    cached glow). Held until the record run ends (a drawcheck red comes back to it); then archived.
