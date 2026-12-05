@@ -767,7 +767,13 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
   const bounces = platforms.filter((q) => q.type === 'bouncy');
   const throwRoom = (PHYS.bounceV * PHYS.bounceV) / (2 * PHYS.gravUp) + HEAD;
   const thrown = (x0: number, x1: number, y: number) => flow === 'down' && bounces.some((b) => b.x - BODY_W / 2 < x1 && b.x + b.width + BODY_W / 2 > x0 && y < b.y - 1 && b.y - y < throwRoom);
-  const cramped = (x0: number, x1: number, y: number, but: ReadonlyArray<Platform>) => [...solid(but), ...bounces].some((q) => q.x < x1 && q.x + q.width > x0 && Math.abs(q.y - y) > 1 && Math.abs(q.y - y) < HEAD) || thrown(x0, x1, y);
+  // (AND UNDER A TALL PIECE, ITS UNDERSIDE (ENG-REDS 12-04): the room rule read every piece as a 24 px bough, by its top alone, so a catch
+  //  33 px under the underside of a 254 px body passed as head room: towerWallOn's fixture, once a hurt floor stopped being a bridge's
+  //  anchor, took a 975 px bridge x 281-1256 at y 2948 under banks whose bodies end at y 2905-2915, a pocket he cannot walk out of,
+  //  in place of R-165.668's run-on into the wall. A piece's body is its own height: wood under it keeps his body and the bough's
+  //  thickness clear of its underside, as it does of a bough's)
+  const under = (q: Platform, y: number) => y > q.y && y - (q.y + Math.max(24, q.height ?? 24)) < HEAD - 24;
+  const cramped = (x0: number, x1: number, y: number, but: ReadonlyArray<Platform>) => [...solid(but), ...bounces].some((q) => q.x < x1 && q.x + q.width > x0 && Math.abs(q.y - y) > 1 && (Math.abs(q.y - y) < HEAD || under(q, y))) || thrown(x0, x1, y);
   // (a storey climbed by a jump: the bough, of storey `L` (or of a lower one, if wood of a lower one could jump onto it), with wood of
   // a higher storey inside a jump of it. Going down a bough is only ever a way on (its ends drop him onto the storey under it), so no
   // storey is guarded here; what is guarded going down is his hop's way: no bough lies in his hop's room over a dip's lip or a climb
@@ -782,7 +788,13 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
     return wood.some((q) => lv.get(q)! > mine && leaps(box, q)) ? -1 : mine;
   };
   // (a bridge or a run-on never closes a jump the storey it joins was laid with: a section's gap at its height keeps its hop)
-  const overGap = (x0: number, x1: number, y: number) => gaps.some((g) => g.x0 < x1 - 2 && g.x1 > x0 + 2 && Math.abs(g.y - y) <= 100);
+  // (A CRACK HE WALKS ACROSS IS NO JUMP TO WOOD THAT PASSES OVER IT (ENG-31FIX 12-05): a gap no wider than SLOT.walk is a seam between
+  //  two pieces of a section (his middle never leaves wood across it), and wood above its lip joins neither side of it: the step under
+  //  it is walked off as it was laid. Read as a jump, the 13 px seam x 980-993 at y 8170 on 3-1 Easy list entry 3 refused rule 4c's
+  //  40 px run-on of the catch x 772-952 at y 8110, 60 px over it, onto the bank x 993-1194 its fall line fell 17 px short of, and with
+  //  no bough allowed under that bank's body (cramped, `under`) the roll was refused for a 311 px drop. Wood LEVEL with the lip or
+  //  under it still keeps the seam: run on there it would carry the upper ledge past its step)
+  const overGap = (x0: number, x1: number, y: number) => gaps.some((g) => g.x0 < x1 - 2 && g.x1 > x0 + 2 && Math.abs(g.y - y) <= 100 && !(g.x1 - g.x0 <= SLOT.walk && y < g.y - SLOT.step));
   // (a sealed piece, a gate: nothing of the lay's lies level with it or within a hop of it. Read as the verdict reads it, towerGates:
   // a bough from just under its level up to a jump over it, within a hop across of its span, would be a way round)
   const gates = platforms.filter(sealed);

@@ -47,7 +47,7 @@ test("on the 3-2 the game builds (the direct level), EVERY layout of DIRECT_LEVE
     // (and the stage the loader hands the game IS the direct level, its first layout)
     const built = generateStage({ ...cfg, unlocked: true }, d0);
     assert.equal((built as { direct?: boolean }).direct, true, `${d0}: 3-2 is not the direct level any more: judge its rolls (this file's header)`);
-    assert.deepEqual(built.proto?.hints, layDirect({ ...cfg, unlocked: true }, layouts[0][d0]).proto?.hints, `${d0}: the loader's stage is not layout 1`);
+    assert.deepEqual((built as { proto?: { hints?: unknown } }).proto?.hints, (layDirect({ ...cfg, unlocked: true }, layouts[0][d0]) as { proto?: { hints?: unknown } }).proto?.hints, `${d0}: the loader's stage is not layout 1`);
   }
   for (const [li, lay] of layouts.entries()) for (const d0 of ['normal', 'easy'] as const) {
     const d = `layout ${li + 1} ${d0}`;
