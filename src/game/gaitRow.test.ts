@@ -164,6 +164,20 @@ test('the closing\'s last footfall is the beat\'s stamp (weight 2) at the wall',
   assert.equal(gaitX(close.def, close.s), CLOSE.wall.x0);
 });
 
+test('a firm print is a respawn point: a life lost on its stretch puts him back on the last print he won, and it stands a moment before it listens again', () => {
+  for (const setting of SETTINGS) {
+    // (an honest thumb until he has won two prints; then he is hurt somewhere on the stretch)
+    const { e, walk, sim, piece } = play(setting, 30 * 120, (c) => ({ right: c.F.walking }), 1300, (c) => c.walk.s.last >= 2 && c.walk.s.phase === 'walk');
+    const print = printsOf(walk.def)[walk.s.last];
+    assert.deepEqual([e.checkpoint.x, e.checkpoint.y], [print.x, print.y], `${setting}: his respawn point is the print`);
+    e.respawnAtCheckpoint('pit');
+    assert.equal(Math.round(sim.p.x), print.x);
+    assert.equal(walk.s.phase, 'walk', 'it walks on (it was walking): nothing to hear');
+    assert.equal(piece.knocks.length, 0);
+    assert.equal(walk.s.misses, 0);
+  }
+});
+
 test('a lost life puts him back before its stretch and it starts over, waiting; on its stretch nothing is heard before the grace', () => {
   const { e, walk, sim } = play('normal', 200, () => ({ right: true }), 1300, (c) => c.walk.s.phase === 'tell');
   assert.equal(walk.s.phase, 'tell');

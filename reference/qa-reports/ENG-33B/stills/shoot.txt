@@ -1,18 +1,20 @@
 normal port: LAID {"setting":"normal","gaits":[{"x":1400,"from":700,"to":3300,"wall":null},{"x":4664,"from":3700,"to":5000,"wall":5}],"platforms":5}; BUILT {"setting":"normal","gaits":[{"x":1400,"from":700,"to":3300,"wall":null},{"x":4664,"from":3700,"to":5000,"wall":5}],"platforms":5} SAME
-shot /tmp/claude-0/s/023117443943/scratchpad/shots/gait-normal-port-1-walking.png HELD {"phase":"walk","t":0.4,"feet":2,"lead":1512,"pokey":1180,"misses":0,"spared":0,"stamps":0,"broke":false,"hp":5,"zoom":0.886}
-shot /tmp/claude-0/s/023117443943/scratchpad/shots/gait-normal-port-2-stopped.png HELD {"phase":"stop","t":0.93,"feet":4,"lead":1624,"pokey":1200,"misses":0,"spared":0,"stamps":0,"broke":false,"hp":5,"zoom":0.886}
-shot /tmp/claude-0/s/023117443943/scratchpad/shots/gait-normal-port-3-head-turn.png HELD {"phase":"tell","t":0.33,"feet":4,"lead":1624,"pokey":1200,"misses":2,"spared":1,"stamps":0,"broke":false,"hp":5,"zoom":0.886}
-shot /tmp/claude-0/s/023117443943/scratchpad/shots/gait-normal-port-4-stamp.png HELD {"phase":"stamp","t":0.13,"feet":4,"lead":1624,"pokey":1200,"misses":2,"spared":1,"stamps":1,"broke":false,"hp":5,"zoom":0.886}
-shot /tmp/claude-0/s/023117443943/scratchpad/shots/gait-normal-port-5-closing-stand.png HELD {"phase":"stand","t":1.5,"feet":2,"lead":4776,"pokey":4850,"misses":0,"spared":0,"stamps":0,"broke":false,"hp":5,"zoom":0.886}
-shot /tmp/claude-0/s/023117443943/scratchpad/shots/gait-normal-port-6-closing-sniff.png HELD {"phase":"sniff","t":0.73,"feet":2,"lead":4776,"pokey":4850,"misses":0,"spared":0,"stamps":0,"broke":false,"hp":5,"zoom":0.886}
-shot /tmp/claude-0/s/023117443943/scratchpad/shots/gait-normal-port-7-wall-broken.png HELD {"phase":"off","t":0.13,"feet":6,"lead":5000,"pokey":4850,"misses":0,"spared":0,"stamps":0,"broke":true,"hp":5,"zoom":0.886}
+shot reference/qa-reports/ENG-33B/stills/gait-normal-port-1-walking.jpg HELD {"phase":"walk","t":0.4,"feet":2,"lead":1512,"pokey":1180,"misses":0,"spared":0,"stamps":0,"broke":false,"hp":5,"zoom":0.886}
+shot reference/qa-reports/ENG-33B/stills/gait-normal-port-2-stopped.jpg HELD {"phase":"stop","t":0.93,"feet":4,"lead":1624,"pokey":1200,"misses":0,"spared":0,"stamps":0,"broke":false,"hp":5,"zoom":0.886}
+shot reference/qa-reports/ENG-33B/stills/gait-normal-port-3-head-turn.jpg HELD {"phase":"tell","t":0.33,"feet":4,"lead":1624,"pokey":1200,"misses":2,"spared":1,"stamps":0,"broke":false,"hp":5,"zoom":0.886}
+shot reference/qa-reports/ENG-33B/stills/gait-normal-port-4-stamp.jpg HELD {"phase":"stamp","t":0.13,"feet":4,"lead":1624,"pokey":1200,"misses":2,"spared":1,"stamps":1,"broke":false,"hp":5,"zoom":0.886}
+shot reference/qa-reports/ENG-33B/stills/gait-normal-port-4b-look-back.jpg HELD {"phase":"stop","t":1.2,"feet":11,"lead":2016,"pokey":1560,"misses":2,"spared":1,"stamps":1,"broke":false,"hp":5,"zoom":0.886}
+shot reference/qa-reports/ENG-33B/stills/gait-normal-port-5-closing-stand.jpg HELD {"phase":"stand","t":1.5,"feet":2,"lead":4776,"pokey":4850,"misses":0,"spared":0,"stamps":0,"broke":false,"hp":5,"zoom":0.886}
+shot reference/qa-reports/ENG-33B/stills/gait-normal-port-6-closing-sniff.jpg HELD {"phase":"sniff","t":0.73,"feet":2,"lead":4776,"pokey":4850,"misses":0,"spared":0,"stamps":0,"broke":false,"hp":5,"zoom":0.886}
+shot reference/qa-reports/ENG-33B/stills/gait-normal-port-7-wall-broken.jpg HELD {"phase":"off","t":0.13,"feet":6,"lead":5000,"pokey":4850,"misses":0,"spared":0,"stamps":0,"broke":true,"hp":5,"zoom":0.886}
 normal land: LAID {"setting":"normal","gaits":[{"x":1400,"from":700,"to":3300,"wall":null},{"x":4664,"from":3700,"to":5000,"wall":5}],"platforms":5}; BUILT {"setting":"normal","gaits":[{"x":1400,"from":700,"to":3300,"wall":null},{"x":4664,"from":3700,"to":5000,"wall":5}],"platforms":5} SAME
-shot /tmp/claude-0/s/023117443943/scratchpad/shots/gait-normal-land-1-walking.png HELD {"phase":"walk","t":0.4,"feet":2,"lead":1512,"pokey":1180,"misses":0,"spared":0,"stamps":0,"broke":false,"hp":5,"zoom":0.722}
-shot /tmp/claude-0/s/023117443943/scratchpad/shots/gait-normal-land-2-stopped.png HELD {"phase":"stop","t":0.93,"feet":4,"lead":1624,"pokey":1200,"misses":0,"spared":0,"stamps":0,"broke":false,"hp":5,"zoom":0.722}
-shot /tmp/claude-0/s/023117443943/scratchpad/shots/gait-normal-land-3-head-turn.png HELD {"phase":"tell","t":0.33,"feet":4,"lead":1624,"pokey":1200,"misses":2,"spared":1,"stamps":0,"broke":false,"hp":5,"zoom":0.722}
-shot /tmp/claude-0/s/023117443943/scratchpad/shots/gait-normal-land-4-stamp.png HELD {"phase":"stamp","t":0.13,"feet":4,"lead":1624,"pokey":1200,"misses":2,"spared":1,"stamps":1,"broke":false,"hp":5,"zoom":0.722}
-shot /tmp/claude-0/s/023117443943/scratchpad/shots/gait-normal-land-5-closing-stand.png HELD {"phase":"stand","t":1.5,"feet":2,"lead":4776,"pokey":4850,"misses":0,"spared":0,"stamps":0,"broke":false,"hp":5,"zoom":0.722}
-shot /tmp/claude-0/s/023117443943/scratchpad/shots/gait-normal-land-6-closing-sniff.png HELD {"phase":"sniff","t":0.73,"feet":2,"lead":4776,"pokey":4850,"misses":0,"spared":0,"stamps":0,"broke":false,"hp":5,"zoom":0.722}
-shot /tmp/claude-0/s/023117443943/scratchpad/shots/gait-normal-land-7-wall-broken.png HELD {"phase":"off","t":0.13,"feet":6,"lead":5000,"pokey":4850,"misses":0,"spared":0,"stamps":0,"broke":true,"hp":5,"zoom":0.722}
-PASS: 14 stills, normal
+shot reference/qa-reports/ENG-33B/stills/gait-normal-land-1-walking.jpg HELD {"phase":"walk","t":0.4,"feet":2,"lead":1512,"pokey":1180,"misses":0,"spared":0,"stamps":0,"broke":false,"hp":5,"zoom":0.722}
+shot reference/qa-reports/ENG-33B/stills/gait-normal-land-2-stopped.jpg HELD {"phase":"stop","t":0.93,"feet":4,"lead":1624,"pokey":1200,"misses":0,"spared":0,"stamps":0,"broke":false,"hp":5,"zoom":0.722}
+shot reference/qa-reports/ENG-33B/stills/gait-normal-land-3-head-turn.jpg HELD {"phase":"tell","t":0.33,"feet":4,"lead":1624,"pokey":1200,"misses":2,"spared":1,"stamps":0,"broke":false,"hp":5,"zoom":0.722}
+shot reference/qa-reports/ENG-33B/stills/gait-normal-land-4-stamp.jpg HELD {"phase":"stamp","t":0.13,"feet":4,"lead":1624,"pokey":1200,"misses":2,"spared":1,"stamps":1,"broke":false,"hp":5,"zoom":0.722}
+shot reference/qa-reports/ENG-33B/stills/gait-normal-land-4b-look-back.jpg HELD {"phase":"stop","t":1.2,"feet":11,"lead":2016,"pokey":1560,"misses":2,"spared":1,"stamps":1,"broke":false,"hp":5,"zoom":0.722}
+shot reference/qa-reports/ENG-33B/stills/gait-normal-land-5-closing-stand.jpg HELD {"phase":"stand","t":1.5,"feet":2,"lead":4776,"pokey":4850,"misses":0,"spared":0,"stamps":0,"broke":false,"hp":5,"zoom":0.722}
+shot reference/qa-reports/ENG-33B/stills/gait-normal-land-6-closing-sniff.jpg HELD {"phase":"sniff","t":0.73,"feet":2,"lead":4776,"pokey":4850,"misses":0,"spared":0,"stamps":0,"broke":false,"hp":5,"zoom":0.722}
+shot reference/qa-reports/ENG-33B/stills/gait-normal-land-7-wall-broken.jpg HELD {"phase":"off","t":0.13,"feet":6,"lead":5000,"pokey":4850,"misses":0,"spared":0,"stamps":0,"broke":true,"hp":5,"zoom":0.722}
+PASS: 16 stills, normal
 EXIT 0

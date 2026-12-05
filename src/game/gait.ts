@@ -37,6 +37,8 @@ export const TELL_MIN = 0.5;
  *  thumb or of landing, both settings; a jump begun a few frames before a stop landed 2 frames before the window opened, still sliding,
  *  and was heard: J4 and J6 of the jump sweep on Normal) */
 export const SETTLE = 0.2;
+/** how tall a giant with no `tall` stands, for checkGait's reach rule (px): five times his 48 */
+export const TALL_UNSET = 240;
 /** the shortest time from a foot's lift to its landing (s): its shadow shows 0.6 s before it lands (the body's drawer) */
 export const STEP_MIN = 0.6;
 
@@ -424,6 +426,9 @@ export function checkGait(def: GaitDef): string[] {
   const bad: string[] = [];
   const say = (m: string) => bad.push(`gait ${def.id}: ${m}`);
   if (!(def.stride > 0)) say('stride must be above 0');
+  // (one foot's own step is four strides: over how tall it stands, no leg reaches it and it walks on crossed sticks: seen on the first stills)
+  const tall = def.tall ?? TALL_UNSET;
+  if (4 * def.stride > tall) say(`a foot's own step is ${4 * def.stride} px (four strides), over how tall it stands (${tall} px): a shorter stride, quicker steps or a taller giant`);
   if (!(def.far >= 0)) say('far must be 0 or more');
   if (def.from === def.to) say('its stretch has no length');
   if (def.band && !(def.band[0] < def.band[1])) say('band is top then bottom (y grows downward)');

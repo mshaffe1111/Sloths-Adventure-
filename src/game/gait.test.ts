@@ -15,7 +15,7 @@ const frames = (s: number) => Math.round(s * 30);
 
 const SET: GaitSet = { stepS: 0.8, announce: 0.5, grace: 0.5, tell: 0.5, shut: 0.2, spare: 0, after: 1, beats: [{ steps: 3, stop: 2 }, { steps: 2, stop: 1.2, kind: 'sniff' }] };
 const EASY: GaitSet = { ...SET, stepS: 0.9, announce: 0.8, grace: 1, tell: 0.8, shut: 0.3, beats: [{ steps: 3, stop: 2.4 }, { steps: 2, stop: 1.6, kind: 'sniff' }] };
-const DEF: GaitDef = { id: 1, x: 1000, y: 500, dir: 1, stride: 100, far: 1200, from: 400, to: 3000, normal: SET, easy: EASY };
+const DEF: GaitDef = { id: 1, x: 1000, y: 500, dir: 1, stride: 100, far: 1200, tall: 450, from: 400, to: 3000, normal: SET, easy: EASY };
 
 interface Frame { f: number; phase: GaitPhase; ev: GaitEvent[]; x: number; listening: boolean }
 type Thumb = (f: number, s: GaitState) => Partial<GaitHero>;
@@ -287,6 +287,8 @@ test('checkGait: the toy defs are clean, and each fairness fault planted once is
   plant({ easy: { ...EASY, spare: 0 }, normal: { ...SET, spare: 1 } }, /Easy spares fewer/);
   plant({ normal: { ...SET, beats: [{ steps: 0, stop: 1 }] } }, /needs 1 or more steps/);
   plant({ stride: 0 }, /stride/);
+  plant({ stride: 130, tall: 300 }, /a foot's own step is 520 px \(four strides\), over how tall it stands \(300 px\)/);
+  plant({ stride: 70, tall: undefined }, /over how tall it stands \(240 px\)/);
   plant({ band: [600, 400] }, /band/);
   assert.ok(checkGait({ ...CLOSING, normal: { ...CLOSING.normal, hold: undefined } }).some((b) => /a closing needs its hold/.test(b)));
   assert.ok(checkGait({ ...CLOSING, easy: { ...CLOSING.easy, hold: 7 } }).some((b) => /Easy holds longer/.test(b)));

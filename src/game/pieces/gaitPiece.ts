@@ -14,7 +14,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { gaitX, newGait, printsOf, respawnGait, setOf, stepGait, walking, type GaitDef, type GaitEvent, type GaitHero, type GaitPrint, type GaitSet, type GaitState } from '../gait.ts';
 import { land } from '../footfalls.ts';
 import { STILLNESS, moving, type StillBody } from '../stillness.ts';
-import { drawGait, drawWall, FEET, footOffset, footStart, hindOf } from '../gaitDraw.ts';
+import { drawGait, drawPrint, drawWall, FEET, footOffset, footStart, hindOf, newLook, type GaitLook } from '../gaitDraw.ts';
 import { sound } from '../audio.ts';
 
 /** how hard each thing shakes the view (0..1 of the camera's trauma) */
@@ -37,6 +37,8 @@ export interface GaitRun {
   hind: number;
   /** where each of its four feet stands (world x; gaitDraw.ts FEET) */
   feet: number[];
+  /** its pose on the frame being drawn (gaitDraw.ts gaitLook writes it) */
+  look: GaitLook;
   /** game time its last stamp landed, and its last spared miss (-Infinity: none): the drawer's dust and flash */
   stampAt: number;
   sparedAt: number;
@@ -62,7 +64,7 @@ export class GaitPiece implements StagePiece {
     this.runs = defs.map((def) => {
       const s = newGait(def, easy), tall = def.tall ?? 5 * heroTall, hind = hindOf(def, tall);
       const wp = def.closing ? platforms.find((q) => q.id === def.closing!.wall) : undefined;
-      return { def, set: setOf(def, easy), s, prints: printsOf(def), tall, hind, feet: FEET.map((_, i) => footStart(def, i, hind)), stampAt: -Infinity, sparedAt: -Infinity, knock: null, wall: wp ? { x: wp.x, y: wp.y, w: wp.width, h: wp.height } : null };
+      return { def, set: setOf(def, easy), s, prints: printsOf(def), tall, hind, feet: FEET.map((_, i) => footStart(def, i, hind)), look: newLook(), stampAt: -Infinity, sparedAt: -Infinity, knock: null, wall: wp ? { x: wp.x, y: wp.y, w: wp.width, h: wp.height } : null };
     });
   }
 
@@ -160,6 +162,14 @@ export class GaitPiece implements StagePiece {
     const v = host.view;
     for (const r of this.runs) {
       if (r.wall && layer === 'world' && r.wall.x < v.x + v.w / v.zoom + 300 && r.wall.x + r.wall.w > v.x - 300) drawWall(ctx, r.wall, r.def.dir, r.s.broke);
+      // (its firm prints on the floor, those in view; the one he holds lit a little)
+      if (layer === 'world') {
+        const x0 = v.x - 60, x1 = v.x + v.w / v.zoom + 60;
+        for (let k = 0; k < r.prints.length; k++) {
+          const q = r.prints[k];
+          if (q.x > x0 && q.x < x1) drawPrint(ctx, q.x, q.y, r.tall * 0.22, r.def.dir, k === r.s.last && r.s.phase !== 'rest' && r.s.phase !== 'gone');
+        }
+      }
       if (r.s.phase === 'gone') continue;
       const x = gaitX(r.def, r.s);
       // (off the view by more than its own length: not drawn)

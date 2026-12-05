@@ -17,11 +17,11 @@ import { firstTimer, FT_ADULT, FT_CHILD, FT_CHILD_EASY, FT_EXPERT, FT_KID, FT_MI
 
 const BOTS: FirstTimer[] = [FT_ADULT, FT_KID, FT_CHILD, FT_CHILD_EASY, FT_MIDDLE, FT_MIDDLE_EASY, FT_EXPERT];
 
-function play(who: FirstTimer) {
+function play(who: FirstTimer, portrait = false) {
   return withGaitToy(() => {
     let piece: GaitPiece | undefined;
     let moved = 0, heard = 0;
-    const r = firstTimer(GAIT_TOY, 1, who, { cap: 240, onFrame(sim: RealPlay) {
+    const r = firstTimer(GAIT_TOY, 1, who, { cap: 240, portrait, onFrame(sim: RealPlay) {
       piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
       // (frames he moved on the ground while it listened: what the skill is for)
       const walk = piece!.runs[0];
@@ -33,10 +33,10 @@ function play(who: FirstTimer) {
   });
 }
 
-test('with the skill every bot steps when it steps: no miss, no stamp, no rescue, and out through the broken wall (Easy and Normal)', () => {
-  for (const who of BOTS) {
-    const { r, walk, close, knocks, moved } = play(who);
-    const name = `${who.name} ${who.setting}`;
+test('with the skill every bot steps when it steps: no miss, no stamp, no rescue, and out through the broken wall (Easy and Normal, sideways and upright)', () => {
+  for (const portrait of [false, true]) for (const who of BOTS) {
+    const { r, walk, close, knocks, moved } = play(who, portrait);
+    const name = `${who.name} ${who.setting} ${portrait ? 'upright' : 'sideways'}`;
     assert.deepEqual([walk.misses, walk.sparedN, walk.stamps, knocks], [0, 0, 0, 0], `${name}: misses, spared, stamps, knocks`);
     assert.equal(walk.phase, 'rest', `${name}: he reached the end of its stretch`);
     assert.ok(moved > 60, `${name}: he walked while it walked (${moved} frames)`);
@@ -46,9 +46,9 @@ test('with the skill every bot steps when it steps: no miss, no stamp, no rescue
 });
 
 test('the skill removed (the plant): every bot is stamped back', () => {
-  for (const who of BOTS) {
-    const { walk, knocks } = play({ ...who, noGaitWait: true });
-    assert.ok(walk.stamps >= 1 && knocks >= 1, `${who.name} ${who.setting}: ${walk.stamps} stamps`);
+  for (const portrait of [false, true]) for (const who of BOTS) {
+    const { walk, knocks } = play({ ...who, noGaitWait: true }, portrait);
+    assert.ok(walk.stamps >= 1 && knocks >= 1, `${who.name} ${who.setting} ${portrait ? 'upright' : 'sideways'}: ${walk.stamps} stamps`);
     assert.equal(walk.sparedN, 1, 'its first miss was spared');
   }
 });

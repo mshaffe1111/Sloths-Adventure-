@@ -1,7 +1,7 @@
 /**
  * Stills of the walking giant's toy row (ENG-33B; src/game/direct/gaitHarness.ts, the row gaitRow.test.ts and the bots play): real game
- * frames at phone size, upright 390x844 and sideways 844x390 at 2x, of the giant WALKING, STOPPED (head up), TURNING ITS HEAD (the
- * tell), STAMPING, and its closing: standing, sniffing, the wall broken.
+ * frames at phone size, upright 390x844 and sideways 844x390 at 2x (JPEG), of the giant WALKING, STOPPED (head up), TURNING ITS HEAD
+ * (the tell), STAMPING, LOOKING BACK, and its closing: standing, sniffing, the wall broken.
  *   node tools/engine/gaitshoot.mjs <outDir> <slot id> [normal|easy] [port]
  * The toy's id is no stage the page can start, so the page lends it a slot: tools/engine/gaitBoot.ts, imported before /src/main.tsx,
  * lists the row as a direct level under <slot>. Prints what the page BUILT against what the boot laid. Pokey is pinned where the shot
@@ -38,6 +38,7 @@ const SHOTS = [
   { id: '2-stopped', pin: 1200, run: 0, when: 's.phase === "stop" && s.t > 0.9' },
   { id: '3-head-turn', pin: 1200, thumb: true, run: 0, when: 's.phase === "tell" && s.t > 0.3' },
   { id: '4-stamp', pin: 1200, run: 0, when: 's.phase === "stamp" && s.t > 0.12' },
+  { id: '4b-look-back', pin: 1560, run: 0, when: 's.phase === "stop" && s.beat % 4 === 2 && s.t > 1.2' },
   { id: '5-closing-stand', pin: 4850, run: 1, when: 's.phase === "stand" && s.held > 1.5' },
   { id: '6-closing-sniff', pin: 4850, run: 1, when: 's.phase === "sniff" && s.t > 0.7' },
   { id: '7-wall-broken', pin: 4850, run: 1, when: 's.broke && s.t > 0.1' },
@@ -123,8 +124,8 @@ for (const o of ORIENTS) {
       const e = window.__engine(), r = window.__gait.piece.runs[run];
       return { phase: r.s.phase, t: +r.s.t.toFixed(2), feet: r.s.feet, lead: Math.round(r.def.x + r.def.dir * r.s.moved), pokey: Math.round(e.player.x), misses: r.s.misses, spared: r.s.sparedN, stamps: r.s.stamps, broke: r.s.broke, hp: e.player.hp, zoom: +e.zoom.toFixed(3) };
     }, sh.run);
-    const f = path.join(outDir, `gait-${setting}-${o.id}-${sh.id}.png`);
-    await page.screenshot({ path: f });
+    const f = path.join(outDir, `gait-${setting}-${o.id}-${sh.id}.jpg`);
+    await page.screenshot({ path: f, type: 'jpeg', quality: 86 });
     console.log('shot', f, held ? 'HELD' : 'NOT REACHED (120 s)', JSON.stringify(at));
     if (!held) bad++;
   }
