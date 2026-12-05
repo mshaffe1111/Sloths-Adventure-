@@ -31,6 +31,7 @@ jobs:
       # the type check runs here too, so a red shows in minutes, not after the publish job (0.9.9 run 43810079186)
       - run: npx tsc --noEmit
       - run: node tools/perf/artcheck.mjs
+        if: ${{ !cancelled() }}
       # every JS chunk at least 200 KB under Workbox's 4 MiB precache limit (R-165.103; tools/perf/chunkplan.mjs splits the game into
       # layered files). Built AS THE DEPLOY BUILDS (deploy.yml publish: the same BASE_PATH), so the gate measures the files that ship:
       # the base is written into every picture's address inside the scripts, and a plain build is smaller (LESSONS D45: 0.9.6 shipped
@@ -39,32 +40,42 @@ jobs:
       - run: npx vite build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+        if: ${{ !cancelled() }}
       - run: node tools/perf/chunkcheck.mjs
         env:
           CHUNKCHECK_BASE: /${{ github.event.repository.name }}/
+        if: ${{ !cancelled() }}
       - run: node tools/perf/knowncheck.mjs
+        if: ${{ !cancelled() }}
       # engine code never names one stage, world, seed or x position (R-165.123, D43): today's debt is its shrink-only known list
       - run: npx tsx tools/engine/generalitycheck.ts
+        if: ${{ !cancelled() }}
       # no piece a built stage uses without a bot that plays it and a channel that prices it; the meter refuses an unpriced piece (METER-2a,
       # R-165.272, METER-COVERAGE.md §3): about 25 s; its known gaps are a shrink-only list (knowncheck above)
       - run: npx tsx tools/difficulty/coveragecheck.ts
+        if: ${{ !cancelled() }}
       # open work in the repo (defect log, known lists, NEXT.md files) must have an R-id on reference/ROADMAP.md; done items need a real
       # PR or commit (needs the full history above)
       - run: node tools/roadmapcheck.mjs
+        if: ${{ !cancelled() }}
       # a dated ET time a commit adds (STATE, LESSONS, handoffs, packets, QA REPORT.md) may not be later than that commit's own time, 2-min
       # grace (R-165.168, LESSONS D30 and its three repeats): seconds; blames lines over the full history above
       - run: node tools/timecheck.mjs
+        if: ${{ !cancelled() }}
       # the browser the clip check drives (Chrome's safe-area override needs a recent one); not a project dependency
       - run: npm install --no-save --no-audit --no-fund --legacy-peer-deps playwright@1.63.0 && npx playwright install --with-deps chromium
+        if: ${{ !cancelled() }}
       # shell: bash runs with pipefail, so the check's exit code survives the tee (the default shell here has no pipefail: a crash
       # showed green on the first run)
       - run: node tools/perf/clipcheck.mjs | tee clipcheck.log
         shell: bash
         env:
           CLIPCHECK_OUT: clipcheck-out
+        if: ${{ !cancelled() }}
       # the testers' text boxes stay above a phone keyboard (30-60% of the screen), with a planted failure (kbdcheck.mjs)
       - run: node tools/perf/kbdcheck.mjs | tee kbdcheck.log
         shell: bash
+        if: ${{ !cancelled() }}
       - name: Keep the clip check's contact sheet and breaches
         if: always()
         uses: actions/upload-artifact@v4
