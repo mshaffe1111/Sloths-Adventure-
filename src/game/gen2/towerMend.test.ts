@@ -126,7 +126,11 @@ test("going down, rule 2 lays no bridge whose own far end is blind beyond the la
 test("going down, a lay with no miss of the invariant is never touched by the mend: the toy's lay as laid before it, piece for piece, ENG-CATCH-d", () => {
   const { out, errs } = lay(TOYS.clean);
   assert.deepEqual(errs, []);
-  assert.deepEqual(out.map((c) => [c.x, c.y, c.w, c.level]), [[166, 1344, 180, 19], [874, 1230, 180, 19], [346, 1344, 233, 19], [581, 1300, 180, 19], [739, 1525, 361, 20], [500, 1658, 353, 20], [45, 1344, 121, 19], [52, 1631, 180, 19], [1100, 1525, 156, 20], [853, 1658, 361, 20], [0, 1344, 45, 19]]);
+  // (ENG-31FIX 12-05: the FIRST lay moved by one piece, [581, 1300, 180] -> [579, 1344, 172]: with the seam rule (tower.ts overGap) wood at
+  //  y 1344 may pass 64 px over the 17 px seam x 739-756 at y 1408, so the storey's wood is run on where a bough of its own hung at
+  //  y 1300. Still FIRST == OUT, 0 misses: the lay alone (reLay and the mend switched off, a scratch run) returns this same list,
+  //  reference/qa-reports/ENG-31FIX/logs/towerMend-clean-first-eq-out.txt)
+  assert.deepEqual(out.map((c) => [c.x, c.y, c.w, c.level]), [[166, 1344, 180, 19], [874, 1230, 180, 19], [346, 1344, 233, 19], [579, 1344, 172, 19], [739, 1525, 361, 20], [500, 1658, 353, 20], [45, 1344, 121, 19], [52, 1631, 180, 19], [1100, 1525, 156, 20], [853, 1658, 361, 20], [0, 1344, 45, 19]]);
 });
 
 test("THE GUARANTEE: a down tower never returns a lay with a miss; a miss its mend cannot mend refuses the roll by name, ENG-CATCH-e", () => {

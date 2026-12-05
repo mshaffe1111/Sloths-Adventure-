@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import '../../../../src/game/headlessDom.ts';
 import { towerCatches, downInvariant } from '../../../../src/game/gen2/tower.ts';
-const d = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+const d = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')); if (process.env.SETTING) d.setting = process.env.SETTING;
 const [y0, y1] = [Number(process.argv[3]), Number(process.argv[4])];
 (globalThis as any).__noUnder = process.argv[5] === 'noUnder'; if (process.argv[5] === 'trace') (globalThis as any).__mendTrace = [];
 const lv = new Map(d.platforms.map((p: any, k: number) => [p.id, d.levels[k]]));
