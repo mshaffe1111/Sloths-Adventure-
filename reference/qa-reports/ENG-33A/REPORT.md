@@ -4,8 +4,9 @@
 ENG-33B. Expect small hunks in engine.ts (my ONE line, the `'glow'` draw after the dark veil), pieces/index.ts (put 33B's `gait` BEFORE
 `THREAD_PIECE`), direct/lay.ts, stageGenerator.ts, App.tsx, firsttimer.ts. Then ART-33 paints the thread (a 24 px strip that tiles, a 12 px
 knot; dark / lit / gold) and the eyes' half and shut frames with the cut's dark rim cleaned.
-One run is still going as I write: the 149-file importer batch on d97172f06 (the long bot files; 1353 ok so far). Its reds so far are all
-inherited (below). The 47 files that import what changed after d97172f06 are done on the final code: 412 tests, 411 pass, 0 fail, 1 todo.
+The 149-file importer batch on d97172f06 ended after this page was first written: tests 1533, pass 1518, fail 12, todo 3. All 12 fails
+are inherited (below: the same on the base). The 47 files that import what changed after d97172f06, on the final code: 412 tests, 411
+pass, 0 fail, 1 todo.
 
 ## What 3-3's builder writes (data only, in a direct level's beat: src/game/direct/lay.ts)
 - `threads: [{ x, top, bottom, look: 'dark'|'lit'|'gold', knots?, climb?, beat?: { foot: '<name>' } | { clock: '<id>' }, fuse?, to?, needsLight?, hang? }]`
@@ -42,6 +43,7 @@ inherited (below). The 47 files that import what changed after d97172f06 are don
 | Tests, final code | thread.test.ts + eyes.test.ts + pieceHook.test.ts: tests 33, pass 33, fail 0 | same |
 | Red on base eeab43867 | both new files: tests 2, pass 0 (the modules are not there) | red-on-base.txt |
 | Importers, final code d5e744460 (47 files) | tests 412, pass 411, fail 0, todo 1 | tests-final-47-files.txt |
+| Importers, d97172f06 (149 files: firsttimer, levelCheck, zones, lay, pieces, the bot harnesses) | tests 1533, pass 1518, fail 12 (all inherited), todo 3 | tests-batch-149-files-d97172f06.txt |
 | generalitycheck | 82 engine files, 26 literals, 26 known: PASS (PLANT: a stage id in thread.ts: 27 literals, FAIL) | generality.txt |
 | Lock run 1, base eeab43867 | lock: wrote 3264 builds of 102 stages | lock-run1-base.txt |
 | Lock run 2, final code d5e744460 | lock: 102/102 stages unchanged (CHANGED 0) | lock-run2-final.txt |

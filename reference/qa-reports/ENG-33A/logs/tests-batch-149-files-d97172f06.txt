@@ -1511,3 +1511,29 @@ ok 1509 - planted (a): with bonkBrake off, the child's bounce carries him to its
 ok 1510 - planted (b): with letItSnap off, the child and the kid bonk it by choice (as BUILD-25 saw), at least half the runs
 ok 1511 - tempo toy cast: the runs that hung on a locked liana finish clean (the press on ONE)
 ok 1512 - tempo toy cast (planted): the court without its drum, the expert Normal seed 1 hangs on a liana with no way on, to a rescue
+ok 1513 - child easy: every mapped number is its profile field
+ok 1514 - child normal: every mapped number is its profile field
+ok 1515 - middle easy: every mapped number is its profile field
+ok 1516 - middle normal: every mapped number is its profile field
+ok 1517 - expert normal: every mapped number is its profile field
+ok 1518 - the committed calibration runs, judged again, give the committed table
+ok 1519 - every tier and setting in the table has its 40 variants committed, once each
+ok 1520 - the replay check (planted, R-165.317): one moved run among 200, outside the first three variants, is named, and every run is replayed
+ok 1521 - every committed run (all 200) replays exactly as committed
+ok 1522 - along and reached: the travel axis and its direction
+ok 1523 - the first-timer on an up stage (1-4): his furthest on is the best height, not the furthest right
+ok 1524 - the first-timer on a run (1-1): furthest on is still the furthest right
+ok 1525 - the tier bots on a leftward fixture: the pieces he entered and the piece he is in are counted from the right
+ok 1526 - boardWatch ON, way -1 (the great toy, child Normal v1): he waits for a bucket, no pond, no scramble
+ok 1527 - boardWatch PLANTED OFF, way -1 (the great toy, child Normal v1): the blind hop from near the lip falls in the pond (RED)
+ok 1528 - boardWatch ON, way +1 (2-6's row seed 29, the cast child on Easy, the wheel it holds him at): no scramble, no pond
+ok 1529 - boardWatch PLANTED OFF, way +1 (2-6's row seed 29, the cast child on Easy, the same wheel): the blind hop scrambles (RED)
+ok 1530 - rideWheel ON: every tier boards, rides and steps off the wheel: no scramble, no pond, across in about half a turn
+ok 1531 - PLANTED: rideWheel OFF, every tier scrambles bucket to bucket instead of riding (RED)
+ok 1532 - stepOff ON, way +1 (2-6 adult Easy seed 39): it refuses the short hop off a way +1 bucket, then the shrine, no rescue
+ok 1533 - stepOff PLANTED OFF, way +1 (2-6 adult Easy seed 39): the step-off off a way +1 bucket falls short, a rescue (RED)
+# tests 1533
+# pass 1518
+# fail 12
+# todo 3
+EXIT 1
