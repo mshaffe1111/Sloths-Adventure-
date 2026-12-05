@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 4:19 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 4:44 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -19,22 +19,24 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
 - The reds now belong to ENG-31FIX (below). After its lock and the 3-1 list re-prove: ONE REL session (Opus xhigh) runs the whole suite
   once on the merged head, each shard its own job; the lead plays 3-1 and 3-2 to the exit; Matt's link republished; his "push".
 
-## Lanes now (2 of 4). Before 2:35 PM: `reference/archive/status/2026-12-05-afternoon.md` (and -morning, -midday)
+## Lanes now (1 of 4). Before 2:35 PM: `reference/archive/status/2026-12-05-afternoon.md` (and -morning, -midday)
 1. REL-31 session_01FhBbYMz5jhQ7sbzjuEERcL (Opus xhigh). FROZEN HEAD c57fcac6f (release-0.10.6): 31FIX d9edd9857 + COV31 + What's New
    (8 lines APPROVED) + the gates fixes + 33B's draw fix + the minutes-weighted shard plan (3-1 alone in seedlists 1 of 6; cap 45 -> 90,
-   every seed still checked). RECORD RUN 47565268323, head_sha c57fcac6f CHECKED by the lead, started 3:25 PM. GREEN by 4:06 PM (REL, from each job's log): gates
-   (every step, clipcheck 'PASS (83 known)', kbdcheck PASS), drawcheck, seedplan, paintcheck 0/1/2, seedlists 2-6, ALL 6 TEST SHARDS
-   (4,760 tests, 0 fail, 3 todo). Running: rolled, seedlists 1 (3-1 alone; the lead's uncut backup of the same check on his idle box
-   since 3:59; REL's local one was CUT at 90 min on a loaded box, not a result). 3-1-sky upright drawImageScreens 6.90 of 7.5 (REL).
-   ALL GREEN but seedlists 1 (rolled SUCCESS 43.9 of 60 min). castBots 3-2 PASS, 9 rows, 0 under 120 s (REL). castBots 3-1 (REL,
-   CHECKED on 3 trees): 180/180 runs (9 rows x 20 seeds) at the shrine, every harm a pit, none under 2:00; its 0-rescue PASS is 0/20 per row on the frozen head
-   AND on Matt's played link 7b07986ea (Normal lives 169 vs 165): the bots do not wait for the glow. ACCEPTED 4:18. funcheck FAIL 22:
-   identical on main, World 1 only, in no workflow: ACCEPTED 4:04 as known-red, named in the PR.
+   every seed still checked). RECORD RUN 47565268323 on c57fcac6f: COMPLETED, SUCCESS, EVERY JOB (lead CHECKED the conclusion with gh api; REL read each
+   log): 6 test shards 4,760 tests 0 fail; gates, drawcheck, paintcheck 0-2, seedplan, rolled, seedlists 1-6 (3-1 alone: 'PASS (100
+   seeds...)' in 72.1 min, job 73.0 of 90 = 81%). FINAL: reference/qa-reports/REL-31/FINAL.md. RULED 4:42 (step 4b): raise the caps
+   BEFORE the PR (deploy.yml's publish needs gates on main): seedlists 90 -> 120, gates 25 -> 30, CI_LIST_MINUTES 3-1 36 -> 73; one commit,
+   its affected checks, dist byte-compare vs c57fcac6f; REL, target 5:05. castBots 3-2 PASS; castBots 3-1 180/180 at the shrine,
+   every harm a pit (same as Matt's played link): ACCEPTED 4:18. funcheck FAIL 22 identical on main: known-red, ACCEPTED 4:04.
+   3-1-sky upright drawImageScreens 6.90 of 7.5: watch.
+   MATT'S LINK REPUBLISHED 4:43 PM from the frozen head's build (version 1796506973-ecb3; 11 files sent, 10 removed; live = build by
+   sha256, 416 of 417, index.html wrapped by the artifact server as before). CHECKED.
    AFTER THE RELEASE (logged, not this release): castBots gets a glow-waiting bot; trace 3-1's 9 new stuck lines (level.md rule 28);
-   split 3-1's one list check (its CI time is near the cap). COV31's docs-only 97d190d5c stays OUT (ruled 3:33: nothing touches the frozen head unless
-   a red needs a fix). Watch: drawcheck's 3-1-sky upright screens (7.24-7.4 vs the 7.5 limit) and seedlists 1's time.
-2. ENG-33B session_01FhBbYKcSSPbNvsR8HNF3DJ (Fable high): its draw fix is in the head (ring of ground squares + cloud glitter on the
-   cached glow). Held until the record run ends (a drawcheck red comes back to it); then archived.
+   split 3-1's one list check (72 min alone on CI); COV31's docs-only 97d190d5c (left out of the frozen head, ruled 3:33)
+   lands with the next engine merge.
+2. ENG-33B DONE, ARCHIVED 4:44 PM (Fable high, 8:34 AM-4:21 PM; $88.22 by its session record, CHECKED): its 3-1 draw fix is in the frozen
+   head and drawcheck is green on the record run. Its 3-3 work (K5 pacer, K6, K7 on t-eng-33b) waits for the next engine lane; K6's unit
+   suite never finished (GitHub runs it on t-eng-33b after the release).
 ENG-31FIX and ENG-COV31: DONE and ARCHIVED. ART-33 archived 2:33 PM: painting held until 3-1 and 3-2 are out.
 
 THE LEAD'S PLAY on the frozen head (CHECKED, built page, tools/testlink/tapeplay.mjs): smoke OK; 3-1 Normal layout 0 upright DOOR
@@ -61,7 +63,7 @@ Said this afternoon: 3:15 the 1-1 fix; 4:30 draw; 4:45 meter; ~5:45 GitHub rerun
 ready for "push" ~5:15-5:45 PM (told Matt 3:16). MON 12-07 6 PM ET: the decision point (levels live, hours and dollars per level).
 
 ## Cost (CHECKED from session records)
-Sat: ENG-33A $37.33 (8:34-10:39 AM, Fable high, archived 10:39 AM).
+Sat: ENG-33A $37.33 (8:34-10:39 AM, Fable high, archived 10:39 AM). ENG-33B $88.22 (archived 4:44 PM). ENG-COV31 $8.95+.
 REL-W3 $61.77 (12:09-9:47 PM, Opus xhigh, archived 9:58 PM). ENG-REDS 8:11-10:05 PM (Fable high), archived 10:05 PM: its session record
 shows no cost line (not read; at $16-20 an hour about $30-40, a GUESS). Earlier Friday: see the evening archive.
 
