@@ -1,0 +1,10 @@
+running '/tmp/claude-0/s/336889624742/scratchpad/zonesbisect.sh'
+Bisecting: 308 revisions left to test after this (roughly 8 steps)
+[cc8dd24b5454857b99c47d7825db08124e7a62c6] KIT-W3a-al: dark.test alone on b3eea5fba (before the merge): '# tests 25 # pass 21 # fail 4', the same four as on fdec67a47 (:296, :347, :355, :464): not born of 14a4230ca. Cause: the listed row's game build plays the stand-in for every layout number (seedList.ts playSeedFor), so roll-pinned tests build seed 3; the moved units run on fdec67a47 stopped (it straddled the fix)
+running '/tmp/claude-0/s/336889624742/scratchpad/zonesbisect.sh'
+Bisecting: 153 revisions left to test after this (roughly 7 steps)
+[2b4fcafcf8ae1d73209ea19901ec58156b4ebf18] KIT-W3a-ac: w3Sig31's finished output (committed partial at the line): '# tests 4 # pass 4 # fail 0' (same file as t-kit-w3a-late 0aff91dd6)
+running '/tmp/claude-0/s/336889624742/scratchpad/zonesbisect.sh'
+Bisecting: 76 revisions left to test after this (roughly 6 steps)
+[0cf2f262234fcd66a6a20abd77df46725ffc779b] ENG-W3LOOK-h: FROZEN on 33eb12372: suite 1566/1564, 1380/1379, 1381/1381 (0 fail), drawcheck PASS, lock 102/102 vs f042d8600
+running '/tmp/claude-0/s/336889624742/scratchpad/zonesbisect.sh'
