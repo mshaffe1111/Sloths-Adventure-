@@ -89,7 +89,7 @@ export const FROG_TOY = {
   beat: 'toy-walker', every: 0.8, easy: 1.25, from: 5, slots: [1, 2, 4, 5], stay: 1,
   prints: Array.from({ length: 16 }, (_, i) => 400 + i * 150),
   moves: [{ stop: 1.5 }, { steps: 4 }, { stop: 2.5 }, { steps: 3 }, { stop: 1.2 }, { stamp: true }, { stop: 1.8 }, { steps: 3 }, { stop: 3 }],
-  pool: { x: 2230, y: TOY_Y.low + 4 },
+  pool: { x: 1990, y: TOY_Y.low + 4 },
 } as const;
 
 export function frogToyLayout(_setting: Setting): DirectLayout {
