@@ -1,0 +1,43 @@
+ENG-33B: 3-3's giant, the pacer first (K5), then its body and camera (K6) and the frog line (K7). Engine line, clock on.
+Sloths Rainforest Adventures is a phone-first side-scrolling sloth platformer. Matt ruled on 12-04 that World 3 is built ONE LEVEL AT
+A TIME: a level's own new pieces, then the level, then its release. 3-3 is next, inspired by one game, Inside. Its one rule, never said
+aloud: move while the giant moves, be still when it stops. The giant is an ancient giant ground sloth, gentle and blind; it never hunts
+or chases. MATT'S RULING (12-04): the exit is its LAST STAMP BREAKING A PACKED MUD WALL; Pokey follows its prints out (no lying-down
+ramp; it lies down only to sleep at the breather). ENG-33A builds the glowworm thread beside you; its threads swing on YOUR footfall beat.
+
+READ FIRST, nothing else unless the job needs it:
+1. `git fetch origin ccr-30301e37-pzupmq && git show FETCH_HEAD:reference/RULES.md` and `git show FETCH_HEAD:reference/cards/engine.md`.
+2. `git show 93a3470db:reference/plans/W3-KIT.md`, rows K5, K6, K7 and sections 3 and 5 (what each builds from, file:line; the risks).
+3. `git show origin/t-board-33:reference/design/v2/3-3.md`, section 4 'P2' parts b, c and e (every beat uses the giant), and section 6
+   (the board's mix Matt took: P2's spine, P1's frog line and rhythm break, P3's look-back).
+Base: BASE_HASH (filled by the lead at start). Branch: t-eng-33b (new). Never force-push. Push after every checkpoint.
+
+THE PIECES, in this order (stop and report after K5; the lead says go for K6)
+K5 THE PACER (L). A creature on a gait script: walks N steps, stops for a time taken per beat from a list (a short sniff, a long listen);
+  during a stop it listens through stillness.ts after a grace window; a head-turn tell of at least 0.5 s; then a stamp that knocks Pokey
+  back to the last firm print (no heart lost); the first miss of a stretch spared (a rumble, the threads flash); the half-step and the
+  look-back (the rhythm breaks once); a scripted closing: it stands, he holds still (6 s Normal, 4 s Easy), it lowers its head and sniffs,
+  walks off, and its last stamp breaks a wall piece it is pointed at. Its footfalls are a beat other pieces read (the thread's swing, the
+  frogs). Firm prints are respawn points. Not a predators/core.ts hunter. General: no stage id, nothing 3-3 in engine code.
+  Bot skill: "step when it steps": the bot moves only while it walks, flown on Easy and Normal with the real engine (flight.ts).
+K6 THE BODY AND CAMERA (M). Drawn in parts (body, head, four legs, tail), legs IN FRONT of Pokey and the body behind; each foot shows its
+  shadow 0.6 s before it lands, on a fixed print, never on Pokey; touching a falling foot is a knock-back. A camera that frames a
+  creature five times his height upright and eases out on the look-back (from bossCamera.ts). Stand-in shapes sized from the inventory
+  until the painted giant lands (a Hugging Face job the lead runs, never you).
+K7 THE FROG LINE (S). Cave frogs that hop on the pacer's clock (in a stop; bounced unhurt by a stamp): scenery that teaches. Lock only.
+
+THE BAR (the engine card, every item, plus):
+1. A TOY ROW per piece (no 3-3 level yet), both settings, upright and sideways: the pacer's walk/stop/tell/stamp counted per frame, the
+   knock-back to the last print, the spared first miss, the closing script ending with the wall broken; the bot flown through it.
+2. Fairness, measured: every tell at least 0.5 s; a stop that ends never punishes a move that began before its listen window opened.
+3. Tests red on your base, green after; each new check planted once. generalitycheck PASS. Lock two runs: CHANGED 0. drawcheck on the toy
+   row, both orientations, counts line of scenarios played.
+4. Pictures at phone size, upright and sideways: the giant walking, stopped, turning its head, stamping; the camera's frame upright.
+5. `npx tsc --noEmit -p .`; the whole test file of everything you change and every test that imports it.
+NOT YOURS: the glowworm thread (ENG-33A; agree the beat's shape through the lead), 3-3's level data, painted art, new Dot/Pokey lines
+(each needs Matt's word), the 3-1 fix, the release suite. A fault in a shipped stage: name it, do not fix it.
+
+REPORT: reference/qa-reports/ENG-33B/REPORT.md, one page, exact next step at the top; CHECKED or REPORTED on every claim.
+Times in Eastern from `TZ=America/New_York date` in the same command that writes them, never typed.
+CLOCK: K5 budget 5 h (a guess from W3-KIT.md). Checkpoint at 45 min to the lead (send_message to the session that started you), five
+lines, then every 90 min. Hard stop budget + 30 min: push what you have, exact next step at the top. Wake every 8 minutes in a long run.

@@ -1,0 +1,40 @@
+ENG-33A: 3-3's first two pieces, the glowworm thread (K3) and the amber eye pair (K4). Engine line, clock on.
+Sloths Rainforest Adventures is a phone-first side-scrolling sloth platformer. Matt ruled on 12-04 that World 3 is built ONE LEVEL AT
+A TIME: a level's own new pieces, then the level, then its release. 3-3 is next (inspired by one game, Inside: "step when it steps,
+stop when it stops"). Its exit is the giant's last stamp breaking a packed mud wall (Matt, 12-04). You build the two pieces that the
+giant does not hold; ENG-33B builds the giant (K5, K6, K7) beside you. Both pieces are reused by later levels (the thread by 3-4 and 3-8,
+the eyes by 3-8 and 3-9), so build each ONCE and general.
+
+READ FIRST, nothing else unless the job needs it:
+1. `git fetch origin ccr-30301e37-pzupmq && git show FETCH_HEAD:reference/RULES.md` and `git show FETCH_HEAD:reference/cards/engine.md`.
+2. `git show 93a3470db:reference/plans/W3-KIT.md`, rows K3 and K4 and section 3 (what each builds from, file:line, and its bot skill).
+3. `git show origin/t-board-33:reference/design/v2/3-3.md`, section 4 'P2' parts b and e (beats 1, 2, 4 and 8 use the thread), and
+   section 6 (the board's mix Matt took: the eyes blink far back at the end).
+Base: BASE_HASH (filled by the lead at start). Branch: t-eng-33a (new). Never force-push. Push after every checkpoint.
+
+THE PIECES
+K3 THE GLOWWORM THREAD. A hanging thread of glowworms: dark / lit / gold; plain or knotted; climbable as a vine (his existing climb,
+  rope.ts); it SWINGS on a clock it is handed: any stage clock or a creature's footfall beat (3-3's threads swing on the giant's steps and
+  hang dead still in its stops: take the beat as an input, do not import the giant); it is LIT OUTWARD by a fuse at a set speed (3-3's
+  beat 8: the threads wake one by one round them; 3-4 and 3-8 reuse the fuse). Code-drawn now, at the size the catalog will hold, sized
+  against Pokey (src/game/art/inventory.ts); the painted thread is a Hugging Face job the lead runs (never you), dropped in after.
+  Bot skill it lands with: climbs it as a vine (existing skill, proven on the thread); waits behind a fuse front that has not reached him.
+K4 THE AMBER EYE PAIR. Scenery far back: two eyes, open / half / shut, that blink and slide away. No hit box. The art exists in the
+  catalog (w3-props#catEyes, one pose, never drawn): draw that pose for 'open', derive half/shut by a lid in code until the lead's
+  painted blink lands. Lock only (no bot skill: nothing to do).
+
+THE BAR (the engine card, every item, plus):
+1. Each piece on a TOY ROW (no 3-3 level yet), both settings, upright and sideways: the thread climbed by the bot, swinging on a handed
+   beat and still between beats (counted per frame), the fuse front lighting it at the set speed; the eyes blinking and sliding.
+2. Tests red on your base, green after; each new check planted once. generalitycheck PASS (no stage id, world, seed or x in engine code).
+3. Lock two runs, counts line: CHANGED 0 (no shipped stage moves). drawcheck on the toy row, both orientations, with a counts line of
+   scenarios played (it now fails on fewer than asked).
+4. Pictures at phone size, upright and sideways: the thread dark, swinging, lit by the fuse; the eyes open, half, shut. Push them.
+5. `npx tsc --noEmit -p .`; the whole test file of everything you change and every test that imports it.
+NOT YOURS: the giant and its clock (ENG-33B: agree the beat's shape with it through the lead, never by editing its files), 3-3's level
+data, any painted art, the 3-1 fix, the release suite. A fault in a shipped stage: name it, do not fix it.
+
+REPORT: reference/qa-reports/ENG-33A/REPORT.md, one page, exact next step at the top; CHECKED or REPORTED on every claim.
+Times in Eastern from `TZ=America/New_York date` in the same command that writes them, never typed.
+CLOCK: budget 3.5 h (K3 2.5 h, K4 1 h; guesses from W3-KIT.md). Checkpoint at 45 min to the lead (send_message to the session that
+started you), five lines. Hard stop budget + 30 min: push what you have, exact next step at the top. Wake every 8 minutes in a long run.
