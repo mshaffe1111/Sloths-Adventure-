@@ -23,3 +23,14 @@ not ok 26 - going down, a ledge over him is a step up only where the way rises: 
 # fail 3
 # todo 0
 EXIT 1
+
+w3Tower.test + stageQuality.test, ALONE on the untouched base eeab43867:
+not ok 4 - every c and b beat of 3-1 is laid by the tower bricks of its kind, and every brick is laid and counted (4 seeds x both)
+not ok 5 - PLANTED: a brick taken out of the pool is counted by no roll, and the beat is laid by its other shape
+not ok 15 - stages grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+not ok 22 - some forks run the other way round: a quick hollow below, the scenic high lane the long way
+# tests 37
+# pass 33
+# fail 4
+# todo 0
+EXIT 1

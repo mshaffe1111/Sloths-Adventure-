@@ -1,13 +1,12 @@
-draw check: 3-3 at q0, upright and sideways, 4 spots each
-[land 14:33:18] 3-3 land 41s 4 spots, 32 counted frames, 104 sites 
-[port 14:33:19] 3-3 port 41s 4 spots, 32 counted frames, 104 sites 
+[land 17:03:01] 3-3 land 43s 4 spots, 32 counted frames, 104 sites 
+[port 17:03:02] 3-3 port 44s 4 spots, 34 counted frames, 104 sites 
 
 ✓ 3-3 port
     gradients 0.00 (limit 2)
     shadowOrFilter 0.00 (limit 0)
     readbacks 0.00 (limit 0)
     drawImageScreens 4.38 (limit 7.5)
-    drawImageCalls 59.75 (limit 400)
+    drawImageCalls 59.89 (limit 400)
     fillStrokeCalls 562.00 (limit 1800)
     clips 0.00 (limit 19)
     shrunkOver2_5x 0.00 (limit 32)
@@ -27,5 +26,7 @@ draw check: 3-3 at q0, upright and sideways, 4 spots each
 
 played 2 of 2 asked (scenario x orientation)
 
-PASS (58 s; raw results in /tmp/drawcheck-PS9Gmd)
+PASS (63 s; raw results in /tmp/drawcheck-JGZuyc)
 EXIT 0
+giant in the counted frames: 3-3 port spots 750,2700,4300,5450 | gait call sites 27 calls 699 over 34 frames = 20.6 a frame
+giant in the counted frames: 3-3 land spots 750,2700,4300,5450 | gait call sites 27 calls 1152 over 32 frames = 36.0 a frame
