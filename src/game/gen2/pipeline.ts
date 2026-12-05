@@ -2694,10 +2694,18 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
       bags.set(key, bag);
     }
     const tries: SectionTemplate[] = [];
+    // (THE BAG ALWAYS LEAVES ONE OUT AT A RATED NODE (ENG-31FIX 12-05, the lead's ruling (c)): a rated node's draws are sorted nearest its
+    //  want (below), "the bag still decides which few are drawn, so the variety is the bag's". With three candidates or fewer, three draws
+    //  held them all, the bag decided nothing and the nearest won every time: of two bricks a beat is meant to deal either of, the
+    //  further was never laid (World 3's one root down, difficulty 2, beside its two roots, 3, at a want of 0.5-0.8: drawn on 20 of 26
+    //  picks, laid on the 2 where it stood alone; tools/engine/starved.ts counts such bricks). So a rated node draws one fewer than it
+    //  has live candidates, three at the most and one at the least; a node with four or more draws three, as before)
+    const live = n.dials ? cands.filter((t) => weight(t) > 0).length : Infinity;
+    const draws = Math.max(1, Math.min(3, live - 1));
     for (let k = 0; k < bag.capacity; k++) {
       const t = bag.draw()!;
       if (weight(t) > 0) tries.push(t);
-      if (tries.length >= 3) break;
+      if (tries.length >= draws) break;
     }
     let pool = tries.length ? tries : cands.filter((t) => weight(t) > 0);
     if (keeps.length) { const k = pool.filter((c) => keeps.includes(c)); pool = k.length ? k : keeps; }

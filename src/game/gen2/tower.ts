@@ -692,6 +692,11 @@ export function headRoomClashes(built: readonly Platform[], self: Pick<Platform,
 }
 const woodKey = (q: Pick<Platform, 'x' | 'y' | 'width'>) => `${Math.round(q.x)},${Math.round(q.y)},${Math.round(q.width)}`;
 
+/** TEST-ONLY (towerMend.test.ts 'clean'): a down tower's lay with reLay and the mend switched off, so the test reads the FIRST lay itself
+ *  and holds the lay it is handed to it ("a lay with no miss is never touched by the mend"). On everywhere else; the test puts it back */
+let mendOn = true;
+export function setTowerMendForTest(on: boolean): void { mendOn = on; }
+
 /** the name a down tower's refusal carries: a miss the mend could not mend (towerCatches' guarantee) */
 export const UNMENDABLE = 'tower: unmendable miss: ';
 /** a down tower's lay that still has a miss once its mend is done: the roll is refused by name and the seed search rolls again */
@@ -1162,7 +1167,7 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
     }
     if (!added) break;
   }
-  if (flow === 'down') { reLay(); mend(); }
+  if (flow === 'down' && mendOn) { reLay(); mend(); }
   // (A MERGE IS LAID LIKE ANY CATCH: kept only where the merged catch passes every check the lay runs on a catch (fair's, each by name)
   //  and, going down, leaves no miss of the down tower's invariant the lay as laid does not have; else the seam stays, named by the check
   //  it fails. A catch merged across a climb vine's top at the seam ran on under the vine, so the vine stood off no face (climbX) and the

@@ -1,0 +1,9 @@
+PLANT 1: planFork never reversing:
+not ok 1 - some forks run the other way round ... error: 'only 0 reversed forks'
+PLANT 2: planFork always reversing:
+not ok 1 - some forks run the other way round: a quick hollow below, the scenic high lane the long way
+  error: 'only 0 ordinary forks'
+PLANT 3: planFork reversing three forks in four (and every lone fork):
+# FORKS counts: the reversed share 47 of 71 = 66% (at most 60%)
+not ok 1 - some forks run the other way round: a quick hollow below, the scenic high lane the long way
+  error: '47 of 71 forks are reversed: over 60%'

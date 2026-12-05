@@ -1,0 +1,3 @@
+draw check: 3-1, 3-1-sky at q0, upright and sideways, 4 spots each, listed layout 3
+[port 17:18:13] 3-1 port 97s 4 spots, 33 counted frames, 134 sites 
+[land 17:18:27] 3-1 land 111s 4 spots, 33 counted frames, 157 sites 

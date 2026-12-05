@@ -212,12 +212,48 @@ test('both lanes of every fork can be crossed on their own, and the lanes differ
   }
 });
 
+/**
+ * SOME FORKS RUN THE OTHER WAY ROUND, and both ways are there in number (the lead's rulings 12-05, ENG-31FIX).
+ * Until 12-05 this also asked that "most forks are the ordinary way round", a strict majority counted over the odd stages. That count
+ * measured the SET, not the generator: the old builder's stages leave this population one level at a time (Matt 12-04: each level moves
+ * to the level maker or a direct file, and those carry no `lanes` at all), and with hand-built 3-1 gone it stood at 21 to 21.
+ * THE GLOBAL STRICT MAJORITY IS GONE. What holds, and is this test's title:
+ *   - `reversed >= 8` over the odd stages, unchanged, and the same floor the other way, `ordinary >= 8`;
+ *   - a CEILING: of every fork on every old-generator stage's designed layout, at most 60% are reversed (36 of 71, 51%, today);
+ *   - over every horizontal old-generator stage and every layout variant this file loops, the builds with exactly ONE fork: it is
+ *     reversed on at most half of them (stageForks.ts planFork: a lone fork is reversed 3 times in 10).
+ * NOT asserted, and why: "a stage's forks alternate, starting ordinary". planFork alternates by (index + tries), and each retry of a
+ * fork shifts it (stageGenerator.ts layFork: `planFork(gen, index + tries, nForks)`), so the built stage does not show it: 32 of the
+ * 81 builds with 2 or more forks are off it (9-5's designed layout runs reversed, reversed, reversed). Making a retry keep its parity
+ * would move the old builder's stages and patch what is being replaced. The count is PRINTED on every run with the old population's.
+ * A known fault of the old generator, named and left: the retry's parity shift (not fixed: its stages are being replaced).
+ * Planted once each way (scratch edits of planFork): never reversing, red on `reversed >= 8`; always reversing, red on the ceiling:
+ * reference/qa-reports/ENG-31FIX/logs/stageQuality-forks-PLANTED.txt.
+ */
 test('some forks run the other way round: a quick hollow below, the scenic high lane the long way', () => {
   let reversed = 0;
   let ordinary = 0;
   for (const l of horizontal.filter((x) => x.miniIndex % 2 === 1)) for (const f of stage(l, null).lanes ?? []) f.reversed ? reversed++ : ordinary++;
   assert.ok(reversed >= 8, `only ${reversed} reversed forks`);
-  assert.ok(ordinary > reversed, 'most forks are the ordinary way round');
+  assert.ok(ordinary >= 8, `only ${ordinary} ordinary forks`);
+  const lone = { builds: 0, reversed: 0 };
+  const all = { ordinary: 0, reversed: 0 };
+  let many = 0, off = 0;
+  for (const l of oldGen) for (const v of VARIANTS) {
+    const lanes = [...(stage(l, v).lanes ?? [])].sort((a, b) => a.x0 - b.x0);
+    if (v === null) for (const f of lanes) f.reversed ? all.reversed++ : all.ordinary++;
+    if (lanes.length === 1) { lone.builds++; if (lanes[0].reversed) lone.reversed++; }
+    if (lanes.length >= 2) { many++; if (lanes.some((f, i) => f.reversed !== (i % 2 === 1))) off++; }
+  }
+  console.log(`FORKS counts: the old population, designed layouts: odd stages ordinary ${ordinary} reversed ${reversed}; every old-generator stage ordinary ${all.ordinary} reversed ${all.reversed}. `
+    + `${oldGen.length} old-generator stages x ${VARIANTS.length} variants: ${lone.builds} builds with one fork, ${lone.reversed} of them reversed (at most half); ${many} builds with 2+ forks, ${off} of them not alternating from ordinary (printed, not a rule: a retry shifts the parity)`);
+  // (THE CEILING, the lead's ruling 12-05 12:20 PM ET: the title bites both ways. Of every fork the old generator lays on its designed
+  //  layouts, at most 60% run the other way round (36 of 71 today); planted, planFork always reversing: red here)
+  const total = all.ordinary + all.reversed;
+  console.log(`FORKS counts: the reversed share ${all.reversed} of ${total} = ${Math.round((100 * all.reversed) / total)}% (at most 60%)`);
+  assert.ok(all.reversed * 100 <= total * 60, `${all.reversed} of ${total} forks are reversed: over 60%`);
+  assert.ok(lone.builds >= 6, `only ${lone.builds} builds with a lone fork: the half proves nothing`);
+  assert.ok(lone.reversed * 2 <= lone.builds, `${lone.reversed} of the ${lone.builds} lone forks are reversed: more than half`);
 });
 
 test('the lane check catches a lane that cannot be crossed', () => {

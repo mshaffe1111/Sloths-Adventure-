@@ -39,7 +39,7 @@ test("the dark's skill REMOVED (noGlowWait, rule 21's plant): he walks off into 
   assert.match(r.dark.unlit[0], /landing dark|after its light woke/);
 });
 
-test("the dark's skill holds a running JUMP too: the expert running at a hop rim whose landing is dark waits for its light (GREEN; planted: glowJump removed)", () => onDarkToy(async () => {
+test("the dark's skill holds a running JUMP too, on a real row: the expert running at a hop rim whose landing is dark goes over nothing dark (GREEN; its plant is the hand-built hop toy's, below)", () => onDarkToy(async () => {
   // (castBots x40 on 653bb970: the expert went over the rim at the right end of a piece with its landing dark, the jump pressed 94 px
   //  out, just past GLOW_NEAR. Boxes 13-15 anchored it on real rows (roll 12, then Easy roll 2); on the going-down lay no real row of
   //  box 12's scan holds that jump planted (box 15: plant 13 MISSED; box 18: Easy 2, Normal 4, 17 and 27 unlit [] planted). A SHAPE
@@ -50,11 +50,10 @@ test("the dark's skill holds a running JUMP too: the expert running at a hop rim
   //  is gone. The toy is a PLACE: a hop rim (no drop) whose landing's light is asleep and not yet woken, with 160 px of its own piece
   //  behind it for the run-up. Roll 4 first (its old home), then rolls 1-12 in order; the first such rim is the toy's, either way he
   //  faces. The bar is the old one (nothing gone over dark) and that he DID go over a rim in the run.
-  //  NAMED PLAINLY: the plant in this test's name is not live on today's lay. With glowJump not read (a scratch edit) the expert went
-  //  over NO rim dark on 45 such rims (rolls 4, 1, 2, 3, 5), nor on 33 with startJump's jumpOver not read as well (noJumpFlight): his
-  //  walking stop (glowWait) holds him at each. The header above recorded the same of 4 of 5 real rows on the lay before. The jump
-  //  hold's own proof is the double toy below (noJumpFlight); a hand-built rim for glowJump alone is owed:
-  //  reference/qa-reports/ENG-31FIX/logs/darkBots-hoprim-search.txt, -search2.txt)
+  //  NAMED PLAINLY: no plant is live on a real rim of today's lay. With glowJump not read the expert went over NO rim dark on 45 such
+  //  rims (rolls 4, 1, 2, 3, 5), nor on 33 with startJump's jumpOver not read as well: put 150 px out at a run he walks on to the rim
+  //  and his walking stop (glowWait) holds him. The jump hold is PROVEN on the hand-built hop toy below (hopToy), where a jump is
+  //  pressed 100 px out: reference/qa-reports/ENG-31FIX/logs/darkBots-hoprim-search.txt, -search2.txt)
   rollByNumber(DRAFT);
   const { firstTimer, FT_EXPERT } = await import('../../../tools/inspect/firsttimer.ts');
   const { darkRims } = await import('./dark.ts');
@@ -1126,6 +1125,84 @@ test("a woken light is waited for on the same toy rim: the child on Easy waits p
   assert.deepEqual(r.gave, [], 'never given up');
   assert.ok(r.crossed >= 1, `he went over the rim (${r.crossed})`);
   assert.deepEqual(r.unlit, [], 'and went over it lit');
+}));
+
+/** THE HOP TOY, hand-built (ENG-31FIX 12-05, the lead's order; doubleToy's way, below): the jump hold where a JUMP is the press. On the
+ *  draft's engine his ground and his dark are set aside for the toy's: a floor, its right end a hop rim over a 90 px gap, the landing
+ *  level with it past the gap, its light asleep (an id no stage light has; it wakes the frame his stop is taken). The expert on
+ *  Normal is stood 100 px in from the rim (past GLOW_NEAR 90, inside GLOW_JUMP 200), running at it at full speed, his thumb given a
+ *  single toward it. TWO holds stand between that press and the dark: glowJump (the press judged by its distance) and jumpOver (the
+ *  press flown as planned, R-165.597). Either alone holds him here; with BOTH not read he presses 100 px out and goes over the rim
+ *  with its landing dark. So the plant that bites is the pair (noGlowJump + noJumpFlight); glowJump removed alone is green, and the
+ *  test says so */
+async function hopToy(flags: { noGlowJump?: boolean; noJumpFlight?: boolean }) {
+  rollByNumber(DRAFT);
+  const { firstTimer, FT_EXPERT } = await import('../../../tools/inspect/firsttimer.ts');
+  const { RimWatch } = await import('./dark.ts');
+  const { PHYS } = await import('../physics.ts');
+  type Piece = { id: number; x: number; y: number; width: number };
+  type Rim = { piece: Piece; dir: 1; x: number; y: number; light: { id: number; sleep: boolean } };
+  type Bot = {
+    e: { gameTime: number; glowWake: Map<number, number> }; jump: { x: number; kind: string } | null;
+    glowStop: { rim: unknown } | null; glowRims: unknown; rimWatch: unknown;
+    pending: { at: number; dir: 1; kind: 'single'; off: boolean; want: number } | null;
+    prog: { pts: Array<{ x: number; y: number }>; cur: number }; placeAt(x: number, y: number): void; watchRims(): void;
+  };
+  const OUT = 100, GAP = 90, BACK = 500, LAND = 400;
+  let rim: Rim | undefined, press: { x: number; kind: string } | undefined, stopAt: number | undefined, woke: number | undefined;
+  const r = firstTimer(DRAFT, 1, { ...FT_EXPERT, setting: 'normal', ...flags } as never, { cap: 14, onFrame(sim, b) {
+    const bot = b as unknown as Bot, p = sim.p;
+    if (!rim) {
+      if (sim.e.gameTime <= 0.5 || !p.grounded) return;
+      const like = sim.platforms[0], Y = p.y, id = Math.max(...sim.platforms.map((q) => q.id)) + 1;
+      const floor = { ...like, id, x: p.x - BACK, y: Y, width: BACK + OUT, type: 'solid' as const, broken: false };
+      const land = { ...like, id: id + 1, x: floor.x + floor.width + GAP, y: Y, width: LAND, type: 'solid' as const, broken: false };
+      sim.platforms.length = 0;
+      sim.platforms.push(floor, land);
+      const light = { x: land.x + 60, y: land.y - p.height, r: p.height * 4, sleep: true, id: Math.max(0, ...lightIds(sim.stage)) + 1 };
+      rim = { piece: floor, dir: 1, x: floor.x + floor.width, y: Y, land: { x: land.x + 30, y: land.y }, light, onto: land, drop: false } as unknown as Rim;
+      bot.glowRims = [rim];
+      bot.rimWatch = new RimWatch([rim as never]);
+      bot.placeAt(rim.x - OUT, Y);
+      Object.assign(p, { vx: PHYS.maxRun, facing: 1 });
+      bot.watchRims();
+      const pts = bot.prog.pts, way = [floor.x, rim.x - OUT, rim.x, land.x + 30, land.x + 300].map((x) => ({ ...pts[0], x, y: Y }));
+      pts.splice(0, pts.length, ...way);
+      bot.prog.cur = 2;
+      // (his thumb's single toward the rim, pressed on the next frame through startJump and his own draws)
+      bot.pending = { at: 0, dir: 1, kind: 'single', off: false, want: 0 };
+      return;
+    }
+    if (!press && bot.jump) press = { x: bot.jump.x, kind: bot.jump.kind };
+    const stop = bot.glowStop;
+    if (stop && stop.rim === rim && p.grounded && woke === undefined) {
+      stopAt = Math.round(rim.x - p.x);
+      bot.e.glowWake.set(rim.light.id, woke = bot.e.gameTime);
+    }
+  } });
+  return { rim: rim && `the rim at x ${rim.x}`, press: press && { out: Math.round((rim?.x ?? 0) - press.x), kind: press.kind }, stopAt, unlit: r.dark?.unlit ?? [], crossed: r.dark?.crossed ?? 0 };
+}
+
+test("the hop toy: the expert, running at a hop rim 100 px out with a jump on his thumb and its landing dark, stops before the press and goes over lit (GREEN; and with EITHER jump hold alone, glowJump or the planned flight)", () => onDarkToy(async () => {
+  const lines: string[] = [];
+  for (const [name, flags] of [['as he is', {}], ['glowJump not read', { noGlowJump: true }], ['the planned flight not read', { noJumpFlight: true }]] as const) {
+    const o = await hopToy(flags);
+    lines.push(`${name}: stop ${o.stopAt} px out, press ${o.press?.out} px out, over ${o.crossed}, dark ${o.unlit.length}`);
+    assert.ok(o.rim, `${name}: the toy rim was laid`);
+    assert.ok(o.stopAt !== undefined && o.stopAt >= 80, `${name}: his stop was taken before the press, on the run in (${o.stopAt} px out)`);
+    assert.ok(o.crossed >= 1, `${name}: he went over the rim (${o.crossed})`);
+    assert.deepEqual(o.unlit, [], `${name}: over the rim with its landing dark`);
+  }
+  console.log(`HOP TOY counts: 3 runs, 0 over dark\n  ${lines.join('\n  ')}`);
+}));
+
+test("both jump holds not read (noGlowJump + noJumpFlight, the plant): the expert's jump, pressed 100 px from the dark hop rim, carries him over it dark (RED)", () => onDarkToy(async () => {
+  const o = await hopToy({ noGlowJump: true, noJumpFlight: true });
+  assert.ok(o.press, 'the planted press happened');
+  assert.equal(o.press.out, 100, 'pressed 100 px from the rim, inside GLOW_JUMP');
+  assert.equal(o.stopAt, undefined, 'no stop was taken');
+  assert.ok(o.unlit.length >= 1, `over the rim with its landing dark (${JSON.stringify(o.unlit)})`);
+  console.log(`HOP TOY counts: planted, press ${o.press.out} px out, over ${o.crossed}, dark ${o.unlit.length}`);
 }));
 
 /** R-165.597 (ENG-DARKW box 3's trace, middle Easy 13 on f6c18672): a DOUBLE pressed 208 px out from a dark rim, past GLOW_JUMP (200),
