@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 2:49 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 2:59 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -29,15 +29,20 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
    paints the squares just outside the view with the budget left, taking the oldest far square's room when the cap is full; spore glitter
    from the glow copy nearest its drawn size; the glow fix brought over). Layout 4 and 6 drawcheck PASS (REPORTED, log read by the lead:
    3-1-sky gradients 0.00). 3-1-sky upright drawImageScreens 7.24 of 7.5 before and after (the layout's own). Bar running; ~3:25 PM.
-3. ENG-COV31 session_01FhBbYJn7ZyC6uGoi6WDpyR (Fable high), t-eng-cov31 from bcc1e31dc. 2:43 PM it found the red is BIGGER: the meter
-   throws at the first unpriced piece, so behind zone:dark stand zone:spore (3-4 clouds a roll) and lights on the puff's clock. Plan
-   ACCEPTED: dark stops (deadlineBits from dark.ts's reaction and stop), the spore cloud as a crossing on its own clock (windowBits),
-   a clock-lit rim as a wait; bots exist (firsttimer.ts glowWait :5038, the spore patch :5373, drowse :5536). Creep: a row, no channel
-   (ruled: stop at the dark; named as the next engine job). Hash 4:45; a slip told by 4:00.
+3. ENG-COV31 DONE, ARCHIVED 2:59 PM (Fable high, 2:33-2:59 PM; $8.95 at its 2:50 result line, later turns not read). t-eng-cov31
+   97d190d5c (code 5547b346c): darkChannel (dark stops on dark.ts's reaction + stop, clock-lit rims) and sporeChallenges in score.ts;
+   rows for zone:dark, beat:dark rims, zone:spore, move:creep. coveragecheck PASS (19 stages, 34 pieces), meter tests 68/68, the other
+   18 stages' 108 readings byte-identical (REPORTED; lead read the diff + the scores log). REL merged b3cf23859 (CHECKED by REL: PASS on
+   the merged tree); tip 97d190d5c to merge. FOUND, for a later ruling: creep + ocelot unpriced the day 3-2's draft is listed; no bot
+   waits a spore cloud out; Easy reads harder than Normal at a puff-lit rim (2.32 vs 1.97 bits, the 1.6 s Easy read).
 4. REL-31 session_01FhBbYMz5jhQ7sbzjuEERcL (Opus xhigh), release-0.10.6 c5018680a. Local, ready to push when 47558867538 ends: timecheck
    fbb69af83, candidate.yml on release-* + t-* b211cd62f, 5 stale paint ids b9cc3764c (part 0 PASS), gates.yml `!cancelled()` f4a37da38
    (ciTests + chunkGate 8/8). roadmapcheck PASS, timecheck PASS; clipcheck + kbdcheck running (REPORTED). What's New: Dot's climb-down tip
-   still met (20+ trunks every listed 3-1 layout, climbDownLesson.test 2/2); every 3-1 layout has spore puffs.
+   still met (20+ trunks every listed 3-1 layout, climbDownLesson.test 2/2); every 3-1 layout has spore puffs. WHAT'S NEW: 8 lines
+   APPROVED 2:56 PM (lead checked lines 5-7 in the code), committed 4ca290147. STEP 2 lock vs main (16 layouts): the merge moved ONLY
+   3-1 and 3-2; release-0.10.6's own movers 1-4, 1-8/2-7/2-9 (metadata), 2-6 (a doubled plank removed; lead opened 3179939c4's stills:
+   no visible change), 3-3/3-5..3-9 (zone marker): all ACCEPTED. Report rides IN the freeze commit; the final table comes by message.
+   finishProbe.test (rolled job): 3 reds on 3-1 seed 7 (D): 31FIX's third commit. Push ONCE after 31FIX tip + 33B hash (~3:45 PM).
 ART-33 archived 2:33 PM ($5.41): painting held until 3-1 and 3-2 are out (the HF allow rule needs Matt's own words).
 
 GITHUB RUN 47558867538 (c5018680a), CHECKED by the lead 2:49 PM: green: test 2, 4; drawcheck; seedplan; seedlists 2, 3, 4; paintcheck 1.
@@ -53,8 +58,9 @@ t-*, every check reporting every run; (3) no level-maker polishing; new levels b
 Rules since this morning: a ruling a lane is blocked on goes with priority 'now'; no helper foreground wait over 4 minutes.
 
 ## Promised to Matt (today)
-3:15 the 1-1 fix; 4:30 the draw fix; 4:45 the meter fix; ~5:45 the GitHub rerun all green; ~6:30 PM played, link updated, ready for
-"push". Next word to Matt: 3:15 PM. MON 12-07 6 PM ET: the decision point (levels live, hours and dollars per level).
+Said 2:28 PM: 3:15 the 1-1 fix; 4:30 draw; 4:45 meter; ~5:45 GitHub rerun; ~6:30 ready for "push". Updated since: meter DONE 2:59
+(two hours early); draw bar ~3:25; the 1-1 fix grew twice (3-2's draft, finishProbe's seed 7): tip by 3:45; ONE GitHub run ~3:45-4:45;
+ready for "push" ~5:45 PM (told Matt). MON 12-07 6 PM ET: the decision point (levels live, hours and dollars per level).
 
 ## Cost (CHECKED from session records)
 Sat: ENG-33A $37.33 (8:34-10:39 AM, Fable high, archived 10:39 AM).
