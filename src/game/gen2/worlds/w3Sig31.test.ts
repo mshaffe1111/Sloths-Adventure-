@@ -42,7 +42,7 @@ function toyKit(plant = false): WorldKit {
 }
 const config = () => generateAllLevels().find((c) => c.id === STAGE_31 && !c.secret)!;
 type Plat = { x: number; y: number; width: number } & Record<string, unknown>;
-type Built = { platforms: Plat[]; gen2: { errors?: string[]; sections: Array<{ uid: string; template: string; node: string; x0?: number; x1?: number }>; graph: { nodes: Array<{ id: string; job?: string }> } } };
+type Built = { platforms: Plat[]; gen2: { errors?: string[]; loosened?: string[]; sections: Array<{ uid: string; template: string; node: string; x0?: number; x1?: number }>; graph: { nodes: Array<{ id: string; job?: string }> } } };
 const rolls = new Map<string, Built>();
 function roll(seed: number, d: (typeof BOTH)[number], plant = false): Built {
   const key = `${plant}:${seed}:${d}`;
@@ -126,6 +126,10 @@ test("box s's signature bricks declare their widest roll inside the down tower's
 
 /** the signature's slots the pool could not fill (pipeline.ts 'pool short at slot N (nK signature: ...)') */
 const sigShort = (st: Built) => (st.gen2.errors ?? []).filter((e) => /^pool short at slot \d+ \(n\d+ signature: /.test(e)).length;
+/** the signature node's slots, and those the pool filled AS ASKED: its slots less the lay's own list of the ones it could not
+ *  (gen2.loosened, one line a slot; gen2.errors carries the same lines twice on Easy, Normal's plan's and its own) */
+const sigSlots = (st: Built) => st.gen2.sections.filter((s) => s.node === sigNode(st)).length;
+const sigFilled = (st: Built) => sigSlots(st) - (st.gen2.loosened ?? []).filter((l) => /^slot \d+ \(n\d+ signature: /.test(l)).length;
 
 // (box y, on the lead's order: the pool now holds nine signature bricks, so dropping box s's two can never read 'no g section in the pool'
 //  (the others still fill S). The plant proves what it was for, as box w's does: with them S holds both; without them neither is laid
@@ -136,8 +140,13 @@ test("PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, an
     const laid = st.gen2.sections.filter((s) => IDS.includes(s.template));
     assert.deepEqual(laid, [], `${d}: a dropped brick was laid`);
     const mine = (b: Built) => b.gen2.sections.filter((s) => s.node === sigNode(b) && IDS.includes(s.template)).length;
-    console.log(`PLANT ${d} ${SEEDS[0]}: box s's bricks in S ${mine(base)} with, ${mine(st)} without; S short ${sigShort(base)} with, ${sigShort(st)} without`);
+    console.log(`PLANT ${d} ${SEEDS[0]}: box s's bricks in S ${mine(base)} with, ${mine(st)} without; S short ${sigShort(base)} with, ${sigShort(st)} without; S slots ${sigSlots(base)} with, ${sigSlots(st)} without; filled as asked ${sigFilled(base)} with, ${sigFilled(st)} without`);
     assert.equal(mine(base), IDS.length, `${d}: with them, S holds ${mine(base)} of box s's ${IDS.length}`);
-    assert.ok(sigShort(st) >= 1 && sigShort(st) > sigShort(base), `${d}: without them the signature short ${sigShort(st)} vs ${sigShort(base)} with them`);
+    // (ENG-REDS 12-04: 'short without > short with' compared two rolls whose signature nodes are not the same length. The kept roll is
+    //  the roll's own (normal 1 today: 14 slots with the bricks, 11 without; short 5 and 4), and it moves with any lay rule, as it did
+    //  with ENG-THORN's tower rules. Read slot for slot against each roll's own node: without the two bricks the signature is still
+    //  short, and the slots the pool fills as asked fall by exactly the two (9 -> 7). On nodes of one length that is 2 more short)
+    assert.ok(sigShort(st) >= 1, `${d}: without them the signature is not short (${sigShort(st)})`);
+    assert.equal(sigFilled(st), sigFilled(base) - IDS.length, `${d}: without them the signature fills ${sigFilled(st)} of its ${sigSlots(st)} slots as asked vs ${sigFilled(base)} of ${sigSlots(base)} with them`);
   }
 });

@@ -43,7 +43,7 @@ function toyKit(plant = false): WorldKit {
 const config = () => generateAllLevels().find((c) => c.id === STAGE_31 && !c.secret)!;
 type Plat = { x: number; y: number; width: number } & Record<string, unknown>;
 type Zone = { kind: string; x0?: number; x1?: number; baseY?: number; lights?: Array<{ x: number; y: number; clock?: unknown }> };
-type Built = { platforms: Plat[]; zones?: Zone[]; gen2: { errors?: string[]; sections: Array<{ uid: string; template: string; node: string; x0?: number; x1?: number }>; graph: { nodes: Array<{ id: string; job?: string }> } } };
+type Built = { platforms: Plat[]; zones?: Zone[]; gen2: { errors?: string[]; loosened?: string[]; sections: Array<{ uid: string; template: string; node: string; x0?: number; x1?: number }>; graph: { nodes: Array<{ id: string; job?: string }> } } };
 const rolls = new Map<string, Built>();
 function roll(seed: number, d: (typeof BOTH)[number], plant = false): Built {
   const key = `${plant}:${seed}:${d}`;
@@ -134,6 +134,10 @@ const SIG_JOB = () => (sigJob ??= new Set(LISTED[STAGE_31].kit().manifest.sectio
 const sigOwn = (st: Built) => st.gen2.sections.filter((q) => q.node === sigNode(st) && SIG_JOB().has(q.template)).length;
 /** the signature's slots not filled by its own bricks: short, or loosely filled by another job's brick */
 const sigMiss = (st: Built) => sigShort(st) + st.gen2.sections.filter((q) => q.node === sigNode(st) && !SIG_JOB().has(q.template)).length;
+/** the signature node's slots, and those the pool filled AS ASKED: its slots less the lay's own list of the ones it could not
+ *  (gen2.loosened, one line a slot; gen2.errors carries the same lines twice on Easy, Normal's plan's and its own) */
+const sigSlots = (st: Built) => st.gen2.sections.filter((q) => q.node === sigNode(st)).length;
+const sigFilled = (st: Built) => sigSlots(st) - (st.gen2.loosened ?? []).filter((l) => /^slot \d+ \(n\d+ signature: /.test(l)).length;
 
 test("PLANTED: box t's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes 2 slots MORE short than with them", () => {
   for (const d of BOTH) {
@@ -143,9 +147,15 @@ test("PLANTED: box t's two bricks dropped from 3-1's pool -> neither is laid, an
     // (box af, by property, D151: the signature's slots WITHOUT one of its own bricks are those short plus those a loosened fill gave
     //  another job's brick (pipeline.ts 'filled by its phase': on 4d649195f normal 1, a freed slot took w3-drops, so 'short' alone rose
     //  5 -> 6 while the signature's own bricks fell 9 -> 7; reference/qa-reports/KIT-W3a/boxaf/sigpeek-base.txt))
-    console.log(`PLANT ${d} ${SEEDS[0]}: signature slots short ${sigShort(base)} with box t's two, ${sigShort(st)} without; own bricks ${sigOwn(base)} vs ${sigOwn(st)}; not its own ${sigMiss(base)} vs ${sigMiss(st)}`);
+    console.log(`PLANT ${d} ${SEEDS[0]}: signature slots short ${sigShort(base)} with box t's two, ${sigShort(st)} without; own bricks ${sigOwn(base)} vs ${sigOwn(st)}; not its own ${sigMiss(base)} vs ${sigMiss(st)}; slots ${sigSlots(base)} vs ${sigSlots(st)}; filled as asked ${sigFilled(base)} vs ${sigFilled(st)}`);
     assert.ok(sigOwn(st) <= sigOwn(base) - IDS.length, `${d}: the signature lays ${sigOwn(st)} of its own bricks without box t's two vs ${sigOwn(base)} with them`);
-    assert.ok(sigMiss(st) >= sigMiss(base) + IDS.length, `${d}: the signature's slots not its own ${sigMiss(st)} without box t's two vs ${sigMiss(base)} with them`);
+    // (ENG-REDS 12-04: 'not its own, without >= with + 2' compared two rolls whose signature nodes are not the same length. The kept
+    //  roll is the roll's own (normal 1 today: 14 slots with the bricks, 11 without; not its own 10 and 8), and it moves with any lay
+    //  rule, as it did with ENG-THORN's tower rules. Read slot for slot against each roll's own node: without the two bricks the
+    //  signature is still short, and the slots the pool fills as asked fall by exactly the two (9 -> 7). On nodes of one length that
+    //  is 2 more short and, with the own bricks' fall above, 2 or more not its own: the old line, and more)
+    assert.ok(sigShort(st) >= 1, `${d}: without box t's two the signature is not short (${sigShort(st)})`);
+    assert.equal(sigFilled(st), sigFilled(base) - IDS.length, `${d}: without box t's two the signature fills ${sigFilled(st)} of its ${sigSlots(st)} slots as asked vs ${sigFilled(base)} of ${sigSlots(base)} with them`);
   }
 });
 

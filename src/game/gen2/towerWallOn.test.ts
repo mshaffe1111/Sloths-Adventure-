@@ -56,3 +56,17 @@ test('an end further than a catch\'s width from the side is never run on into th
   try { cs = lay(d); } catch { /* (refused by name is allowed: the rule only must not lay the long run-on) */ }
   assert.ok(!cs.some((c) => c.y === BANK_Y && c.x <= bank.x + bank.width + 1 && c.x + c.w >= d.width && c.w > TOWER.catchW), 'no run-on longer than a catch reaches the wall');
 });
+
+// ENG-REDS 12-04: the red above was this fault. With a hurt floor no bridge's anchor (ENG-THORN), the lay bridged the bank's end to a
+// catch under the storey's far end: 975 px of wood x 281-1256 at y 2948, 33 px under the banks' undersides (y 2905-2915). The room rule
+// (tower.ts cramped) read a piece by its top alone. No catch may lie closer than his body under a tall piece's underside.
+for (const [name, d] of [['as dumped', FIX], ['mirrored', mirror(FIX)]] as const) {
+  test(`no catch is laid closer than his body under a tall piece's underside (${name})`, () => {
+    const cs = lay(d);
+    const tall = d.platforms.filter((p) => p.type === 'solid' && p.height > 24);
+    assert.ok(tall.length >= 3, 'the fixture holds its tall banks');
+    const BODY = 48 + 12; // (tower.ts BODY_H and its 12 px of air: HEAD less a bough's own 24 px)
+    const bad = cs.flatMap((c) => tall.filter((p) => p.x < c.x + c.w && p.x + p.width > c.x && c.y > p.y + 1 && c.y - (p.y + p.height) < BODY).map((p) => `catch x ${c.x}-${c.x + c.w} y ${c.y} under piece #${p.id} (underside y ${p.y + p.height})`));
+    assert.deepEqual(bad, []);
+  });
+}
