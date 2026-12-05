@@ -139,7 +139,7 @@ Run on c0707eea3 on the lead's word (only 3-1 moved on the second lock): 4 parts
   on every list (.github/workflows/gates.yml:127).
 - `seedlist 3-1 --check` on the list's head f4b9b3b9b (3-1 builds the same on the tip: the lock): `seedlist 3-1: the finish probe (the real engine, from the start, the climb down allowed; R-165.662): 0 of 100 listed seeds
   refused ('no way to the exit'), 914 s` and `REPORTED, 'a closed floor whose only way down is a climb down': 100 of 100 (normal),
-  100 of 100 (easy)`. ITS PASS LINE AND EXIT: NOT PRINTED when this was written (CHECK-STATE).
+  100 of 100 (easy)`, then `seedlist 3-1: PASS (100 seeds, each clean on both settings)`, EXIT 0 (2 h 15 min on the shared machine).
 - The list tests and the importer set (48 files) on f4b9b3b9b: STOPPED BY PID at 338 ok, 1 not ok for the lead's urgent job (REL-31
   repeats the set). The one red was worldVerdicts' darkGaps plant (the row below), fixed in bcc1e31dc. The set held NO tools/ test:
   that is how finishProbe.test's reds got past me.
