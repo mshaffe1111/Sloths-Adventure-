@@ -18,8 +18,10 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
   on main, CHECKED): the next push also carries its 1-4 and 1-8 changes; list them in the release notes.
 - ENG-REDS (t-eng-reds; engine code that lays a stage UNCHANGED, so lock CHANGED 0): GREEN with diffs read and accepted by the lead:
   1 drawcheck now fails on fewer results than asked (REAL); 2 finishProbe (by property); 3 w3Sig31/31t; 4 libstage (one keep rule,
-  tools/engine/listKeep.ts); 5 zones (+ the world's own kind at least once: CONFIRM it landed); 7a stageSheets :24 REAL / :48;
-  8 w3Teach32 (+ a loop over every direct layout: CONFIRM); 9 sporeBots; 10 dark :481. 100-seed finish probe 0/100 refused (REPORTED).
+  tools/engine/listKeep.ts); 5 zones; 7a stageSheets :24 REAL / :48; 8 w3Teach32; 9 sporeBots; 10 dark :481. FINAL HEAD eeab43867
+  (stopped 10:05 PM). NOT APPLIED (ENG-REDS stopped first): red 5's 'world's own kind at least once', red 8's loop over every direct
+  layout, :85's whole-world read: ENG-31FIX lands them. `seedlist 3-1 --check` CUT at 70 min: finish probe 0/100 refused, NO final
+  PASS line, so 100/100 is NOT checked on this head.
 - STILL RED, RULED: red 11 towerWallOn x2 REAL (tower.ts `cramped` reads a piece's top only; the engine walls him on blocks 50 px+:
   wood laid closer than his body under tall pieces; option A, a fixture swap, REFUSED); red 6 w3Tower x2 REAL (root-down laid on 1 of
   100 listed rolls, cap-down 0 of 100: the pick, nearest difficulty first, starves a tied brick); :85 whole-world read ACCEPTED (lands
@@ -43,7 +45,8 @@ Art (the lead's own HF jobs): 3-3's thread, eye blink, giant (90-145 GPU-min) ag
   ENG-31FIX has read them. MON 12-07 6 PM ET: the decision point (levels live, hours and dollars per level).
 
 ## Cost (CHECKED from session records)
-REL-W3 $61.77 (12:09-9:47 PM, Opus xhigh, archived 9:58 PM). ENG-REDS: read at archive. Earlier Friday: see the evening archive.
+REL-W3 $61.77 (12:09-9:47 PM, Opus xhigh, archived 9:58 PM). ENG-REDS 8:11-10:05 PM (Fable high), archived 10:05 PM: its session record
+shows no cost line (not read; at $16-20 an hour about $30-40, a GUESS). Earlier Friday: see the evening archive.
 
 ## The lead's own misses (Friday)
 9 AM yes/no missed; out 2:42-4:21 PM; typed times at 5:24, 8:37 and 8:51 PM (each corrected). Rule now: a time is written only from
