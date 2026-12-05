@@ -1,11 +1,11 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Written 12-04 9:58 PM ET for Sat 12-05.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 8:34 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
 
 ## Matt's rulings (12-04, standing)
 - WORLD 3 GOES ONE LEVEL AT A TIME, each released when ready: that level's new pieces, then the level, then its release. No whole kit
-  up front. `RULES.md`'s flow ("a world's whole kit before any level") must be rewritten to this (lead, first job Saturday).
+  up front. RULES.md v3 says so (committed Sat 8:31 AM).
 - 3-3 NEXT; its pieces start SATURDAY MORNING. 3-3's exit: THE GIANT'S LAST STAMP BREAKS THE PACKED MUD WALL (no lying-down ramp).
 - Each level is inspired by ONE game (picks in `reference/plans/W3-ONE-GAME.md`); 3-3 = Inside, the board's mix (t-board-33 3-3.md s6).
 - 3-1 stays on the level maker; 3-2 is direct. Matt played the link 8:40 PM: "looks like it can be deployed". The lead said NOT YET:
@@ -29,16 +29,19 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
 - NEW REDS from shards 5-6, not yet worked: darkBots :611 :680 :706 and lureBots x6 (green on b14816cd2, red from t-w3's first thorn
   merge fa4c9269e); w1Chain :171 (a toy from World 1's chain sections; first bad 411f3f598, ENG-THORN: Normal loses the thorn hollow).
 
-## Saturday's lanes (four at most; engine builders Fable 5.2 high, tag engine-fable)
-1. ENG-33A: K3 glowworm thread -> K4 amber eyes. Brief ready: `reference/handoffs/briefs-1205/eng-33a.txt` (fill BASE).
-2. ENG-33B: K5 giant pacer, report, then K6 body + camera -> K7 frogs. Brief ready: `briefs-1205/eng-33b.txt` (fill BASE).
-   Spec: `reference/plans/W3-KIT.md` (93a3470db). Guess for 3-3's pieces ~12.25 h, $196-245; the level after ~3 h, $35-60.
-3. ENG-31FIX (brief to write from ENG-REDS's REPORT): red 11 (patches in t-eng-reds probes/, plus the entry-79 fixture as a second
-   case) + red 6 (pick or kit number; generalitycheck) + :180 + the new thorn-born reds (darkBots, lureBots, w1Chain) + the gradient
-   breach (w3CapsArt.ts:114, list index 9 upright) + the drop column; then ONE 3-1 list re-prove on the lead's word.
-4. Then REL: the whole suite once on the merged head (each shard its own job, 2-hour cap, nothing else on the box); the lead plays 3-1
-   and 3-2 to the exit; republish Matt's link; Matt's "push".
-Art (the lead's own HF jobs): 3-3's thread, eye blink, giant (90-145 GPU-min) against ~$25.6 spendable (~$35.6 balance, $10 reserve).
+## Lanes now (three of four; all Fable 5.2 high, tag engine-fable, base origin/t-eng-reds eeab43867; started 8:34 AM)
+1. ENG-31FIX session_01FhBbYKVf8wC2jm4FSrEPUA, branch t-eng-31fix, brief `briefs-1205/eng-31fix.txt`: A the rulings ENG-REDS did not
+   apply (zones own kind, w3Teach32 every layout, :85 whole-world read, :180 every stage's forks, strict '>'); B the thorn-born reds
+   (darkBots x3, lureBots x6, w1Chain); C red 11 head-room (+ the entry-79 fixture); D red 6 the starved brick; E the drop column;
+   F the gradient breach. STOPS AT THE LOCK for the lead's word before the 3-1 list re-prove. Checkpoint ~9:19 AM, then every 90 min;
+   budget to the lock ~1:34 PM; hard stop ~6:34 PM.
+2. ENG-33A session_01FhBbYMQAoP21NcErPDnZw3, branch t-eng-33a, brief `briefs-1205/eng-33a.txt`: K3 glowworm thread -> K4 amber eyes.
+   Checkpoint ~9:19 AM; budget ~12:04 PM; hard stop ~12:34 PM.
+3. ENG-33B session_01FhBbYKcSSPbNvsR8HNF3DJ, branch t-eng-33b, brief `briefs-1205/eng-33b.txt`: K5 giant pacer, then stop and report;
+   K6 body + camera -> K7 frogs on the lead's word. Checkpoint ~9:19 AM; K5 budget ~1:34 PM; hard stop ~2:04 PM.
+Then: one REL session, the whole suite once on ENG-31FIX's merged head (each shard its own job); the lead plays 3-1 and 3-2; Matt's link.
+Art (the lead's own HF jobs, today): 3-3's thread, eye blink, giant (90-145 GPU-min) against ~$25.6 spendable. Spec: W3-KIT.md 93a3470db.
+RULES.md v3 (committed 8:31 AM): the flow is one level at a time (CLAUDE.md and the release card aligned).
 
 ## Promised to Matt
 - 3-1 + 3-2 release: not before Saturday evening; more likely Sunday or later now that shard 6 added 10 reds. A new estimate once
