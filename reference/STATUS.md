@@ -11,7 +11,11 @@ Today's full log until 5:25 PM: `reference/archive/status/2026-12-04-log.md`. Ye
 - WAITING ON MATT: the World 3 kit (KIT-W3's price), sent as text 4:36 PM: A first four pieces / B whole kit / C cheaper first /
   D hold. After that, KIT-W3's section 5 questions one at a time. Every new Dot/Pokey line still needs his word.
 
-## Lanes now (one of four)
+## Lanes now (two of four)
+- ENG-REDS session_01FhBbYJzrXcqmVoinDKPCvk (Fable high), started 8:11 PM from t-w3 51f08d53d, branch t-eng-reds, brief
+  `briefs-1204/eng-reds.txt`: every named red to green without loosening (REAL fix red-first, or OLD-FACT read from today's roll
+  with an assertion at least as strong; the lead reads every test diff), plus drawcheck failing on nothing measured. Checkpoint
+  ~8:56 PM, budget ~10:11 PM, hard stop ~10:41 PM.
 - REL-W3 session_01FhBbYMXTrDT7rqkoKmkRDR (Opus xhigh), t-w3 7b07986ea (+ logs): sky fix merged 6:28 PM (tsc, veilVignette 6/6,
   weatherDrift 4/4, drawcheck 3-1 + 3-1-sky all four played, PASS). STEP 5 STARTED 6:30 PM: the whole suite, six shards, frozen at
   7b07986ea (60-90 min). 7:26 PM shards 1-3 done (681/683, 816/821, 919/921), every red labelled (REPORTED by REL-W3; shard 2's log
@@ -19,7 +23,9 @@ Today's full log until 5:25 PM: `reference/archive/status/2026-12-04-log.md`. Ye
   13-15; w3Teach32 :38 = DIRECT-32 line (red on t-build-32 too: READY-32 D1 + R-165.638); zones :76 '3-1: wrong kind of zone' =
   KIT LINE, NEW: first bad commit 771cfa5ca (12-02, KIT-W3a 'step 7 brought forward (WIP, NOT green)': 3-1 moved
   from the draft table to the listed table; bisect 11 steps, REPORTED), merged by c4ba6c442; 3-1 held to the old builder's 'every zone
-  is spore' rule: either not counted as gen2 there or it carries a non-spore zone; engine lane). Shards 4-6 running. The line: one line = 3-1 (thorn fix + filled list 781f2dd8,
+  is spore' rule: either not counted as gen2 there or it carries a non-spore zone; engine lane). 8:10 PM shard 5 so far: sporeBots x7 = KIT LINE row 6; dark.test :481 = INHERITED
+  from t-w3's base (dropair line, new row; bisecting 9 commits); towerWallOn :35 x2 = THORN 34861eb7c (bedLip vs R-165.668's
+  wall run-on; new). Shards 4 and 6: 0 reds so far. The line: one line = 3-1 (thorn fix + filled list 781f2dd8,
   stand-in seed 7) + direct 3-2 + the stump fix + t-eng-route + t-tape31 (merged 1f735659f). Naming the reds, no test edited:
   standIn31 fixed by the re-pick; libstage test 2 red only on the old list; libstage test 3 red on both = INHERITED (red on 56831c3f2 too,
   same extras; its 'clean' skips the finish probe: tool gap; no base run, 5:27 PM); w3Sig31 3/4 + w3Sig31t 4/5 = thorn (34861eb7c); w3Tower 11/13 = INHERITED (same two reds, same text, on
