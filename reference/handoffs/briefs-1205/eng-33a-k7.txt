@@ -1,0 +1,21 @@
+ENG-33A, second job: K7 THE FROG LINE (S), moved here from ENG-33B's brief so 3-3's pieces finish side by side. Same branch, same rules,
+same report (add a K7 section; exact next step at the top). ENG-33B keeps K5 and K6 and does NOT build K7.
+
+READ: `git show origin/t-board-33:reference/design/v2/3-3.md` lines 100-110 (beats 2, 4 and 7), 148, 156, 166, 194 and 318-352
+(the frogs in the board's mix Matt took). The beat is src/game/footBeat.ts (your 8 fields); the frog art is the catalog's frog-atlas
+(idle / prep / hop / land) in src/game/art/inventory.ts.
+
+THE PIECE: a line of small pale cave frogs that live in a walker's prints. General, reused by any walker that writes a footBeat:
+- they HOP ON EACH FOOTFALL (beat.steps going up), print to print along the beat's `x`, and FREEZE in a stop (walking false);
+- a frog ahead of him moves a beat before he should: the line shows the rule (3-3.md beat 4: "a frog ahead, a frog behind");
+- a STAMP (the beat's weight at a stamp) bounces a frog up and back down UNHURT, on its own print;
+- a line can SCATTER on cue into a side pool (beat 7: "the frogs scatter into a side pool") and a few may stay (data);
+- scenery that teaches: no hit box, never blocks him, never a heart. Sized against Pokey from the inventory.
+Take the beat as an input; never import the giant. Your toy writes the beat itself (a fake walker on a script: steps, stops, a stamp).
+
+THE BAR (the engine card, plus): a toy row, both settings, upright and sideways: hops counted per frame against footfalls (one hop
+per footfall, zero in a stop), the stamp's bounce, the scatter; tests red on your base, green after, each new check planted once;
+generalitycheck PASS (the frog files IN its list); lock two runs CHANGED 0; drawcheck on the toy row with its played line;
+pictures at phone size (the line walking, frozen in a stop, bounced by a stamp, scattering); tsc; every test that imports what you change.
+CLOCK: budget 1.25 h from the lead's word (10:10 AM by date); checkpoint at 45 min; hard stop 12:34 PM (unchanged). Poll the lead's
+queue between every step; no foreground wait over 4 minutes. Times from `TZ=America/New_York date`, never typed.
