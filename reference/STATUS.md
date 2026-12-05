@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 6:36 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 6:37 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -29,7 +29,8 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
    with the same stamp (1158 files, 0 diff). RUN 47573671196 on abf4f248c: ALL 19 GREEN (REL 6:34, lead CHECKED by API).
    But 3-1's list check took 99.3 min this run (72.1 last; same game bytes, runner speed): job 100.2 of 120 = 84%. RULED 6:36 PM: ONE more
    commit, gates.yml only, seedlists 120 -> 180 (56%); the game's gate is the two all-green runs; the new head's run is named in the PR;
-   deploy.yml runs the full set on main before publishing. Splitting 3-1's seeds across shards: the FIRST engine job after the release.
+   deploy.yml runs the full set on main before publishing. DONE 6:37 PM: HEAD 70bf3a485 (gates.yml +3 -1, read by
+   the lead), run 47583347278. Splitting 3-1's seeds across shards: the FIRST engine job after the release.
    RULED 4:54 PM: the PR opens only when it is green
    (release.md rule 5); Matt's "push" can come before. castBots 3-2 PASS; castBots 3-1 180/180 at the shrine,
    every harm a pit (same as Matt's played link): ACCEPTED 4:18. funcheck FAIL 22 identical on main: known-red, ACCEPTED 4:04.

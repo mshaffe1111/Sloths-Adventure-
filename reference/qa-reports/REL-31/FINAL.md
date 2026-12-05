@@ -179,3 +179,11 @@ candidate.yml started within a minute of the freeze push, so the local 12-shard 
 - **The lead's ruling (4:42 PM ET):** the record run on c57fcac6f covers the game; abf4f248c changes only CI time caps and the
   planner's weight, with its affected checks green and the build byte-identical. deploy.yml runs the full set again on main before
   it publishes.
+
+## After FINAL (2): run 47573671196 and the 180 cap (the lead's note 6:37 PM)
+- Run 47573671196 on abf4f248c: all 19 jobs success (REL 6:34 PM; the lead read every job by API). Its seedlists (1), 3-1 alone,
+  took 99.3 min (job 100.2 of 120 = 84%) against 72.1 on the record run: the same game bytes, runner speed.
+- The lead's ruling, 6:35 PM: one commit, gates.yml only, seedlists 120 -> 180. NEW HEAD 70bf3a485 (+3 -1; the lead read the diff).
+  Its checks (REL): the YAML parses back (seedlists 180, gates 30); ciTests.test 4/4; roadmapcheck PASS; timecheck PASS. Its run
+  47583347278 goes on and is named in the PR. Splitting 3-1's seeds across shards is the first engine job after the release.
+
