@@ -2085,3 +2085,2114 @@ ok 343 - THE HURT LINE IS AT THE BED (ENG-THORN box 5): on the real engine a sto
   duration_ms: 242045.88515
   type: 'test'
   ...
+# Subtest: the toy's twist node holds the puff shelves, and its '\#dark@puff' is laid (no refusal on it)
+ok 344 - the toy's twist node holds the puff shelves, and its '\#dark@puff' is laid (no refusal on it)
+  ---
+  duration_ms: 1496498.616209
+  type: 'test'
+  ...
+# Subtest: each puff shelf carries its spore zone, the shelf is lit by the puff (a clocked light), and the patch is off the rim he waits at
+ok 345 - each puff shelf carries its spore zone, the shelf is lit by the puff (a clocked light), and the patch is off the rim he waits at
+  ---
+  duration_ms: 0.827186
+  type: 'test'
+  ...
+# Subtest: the puff shelves declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 346 - the puff shelves declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.298787
+  type: 'test'
+  ...
+# Subtest: PLANTED: the puff bricks dropped from 3-1's pool -> the twist's '\#dark@puff' is refused by name
+ok 347 - PLANTED: the puff bricks dropped from 3-1's pool -> the twist's '\#dark@puff' is refused by name
+  ---
+  duration_ms: 701057.573046
+  type: 'test'
+  ...
+# BUILT normal 1 w3-31-sig-pool-drop: 986-1186 y3098 | 774-976 y3313 | 438-761 y3560; drops 215, 247
+# BUILT normal 1 w3-31-sig-curtain-drop: 941-1147 y4607 | 688-930 y4892; drops 285
+# BUILT easy 1 w3-31-sig-pool-drop: 24-224 y3379 | 234-484 y3594 | 497-868 y3841; drops 215, 247
+# BUILT easy 1 w3-31-sig-curtain-drop: 63-269 y4888 | 280-570 y5173; drops 285
+# BUILT normal 2 w3-31-sig-pool-drop: 737-947 y5813 | 513-725 y6032 | 174-500 y6274; drops 219, 242
+# BUILT normal 2 w3-31-sig-curtain-drop: 848-1050 y7274 | 583-840 y7561; drops 287
+# BUILT easy 2 w3-31-sig-pool-drop: 141-351 y6094 | 363-623 y6313 | 636-1010 y6555; drops 219, 242
+# BUILT easy 2 w3-31-sig-curtain-drop: 86-288 y7555 | 296-601 y7842; drops 287
+# PLANT normal 1: box s's bricks in S 2 with, 0 without; S short 5 with, 4 without
+# Subtest: the toy's signature node holds both of box s's falling bricks, and no refusal names either
+ok 348 - the toy's signature node holds both of box s's falling bricks, and no refusal names either
+  ---
+  duration_ms: 1349597.844873
+  type: 'test'
+  ...
+# Subtest: each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+ok 349 - each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 2.895418
+  type: 'test'
+  ...
+# Subtest: box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 350 - box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.4271
+  type: 'test'
+  ...
+# Subtest: PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes short without them
+not ok 351 - PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes short without them
+  ---
+  duration_ms: 204793.015866
+  type: 'test'
+  location: '/home/user/wt-s5/src/game/gen2/worlds/w3Sig31.test.ts:133:1'
+  failureType: 'testCodeFailure'
+  error: 'normal: without them the signature short 4 vs 5 with them'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-s5/src/game/gen2/worlds/w3Sig31.test.ts:141:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# TEACH31 counts: 16 rolls x 3 lines, 0 misses
+#   normal 1: still w3-arrive-3-1 x705 TEACH; drop w3-still-dark-3-1 x724 TEACH; puff w3-ledge x1047 TEACH
+#   easy 1: still w3-arrive-3-1 x705 TEACH; drop w3-still-dark-3-1 x719 TEACH; puff w3-ledge x999 TEACH
+#   normal 2: still w3-arrive-3-1 x724 TEACH; drop w3-still-dark-3-1 x818 TEACH; puff w3-ledge x1026 TEACH
+#   easy 2: still w3-arrive-3-1 x724 TEACH; drop w3-still-dark-3-1 x813 TEACH; puff w3-ledge x978 TEACH
+#   normal 3: still w3-arrive-3-1 x709 TEACH; drop w3-still-dark-3-1 x758 TEACH; puff w3-ledge x1044 TEACH
+#   easy 3: still w3-arrive-3-1 x709 TEACH; drop w3-still-dark-3-1 x754 TEACH; puff w3-ledge x996 TEACH
+#   normal 4: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x784 TEACH; puff w3-ledge x1048 TEACH
+#   easy 4: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x779 TEACH; puff w3-ledge x1000 TEACH
+#   normal 5: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x773 TEACH; puff w3-ledge x1011 TEACH
+#   easy 5: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x769 TEACH; puff w3-ledge x963 TEACH
+#   normal 6: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x772 TEACH; puff w3-ledge x1046 TEACH
+#   easy 6: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x767 TEACH; puff w3-ledge x998 TEACH
+#   normal 7: still w3-arrive-3-1 x713 TEACH; drop w3-still-dark-3-1 x764 TEACH; puff w3-ledge x1032 TEACH
+#   easy 7: still w3-arrive-3-1 x713 TEACH; drop w3-still-dark-3-1 x760 TEACH; puff w3-ledge x984 TEACH
+#   normal 8: still w3-arrive-3-1 x713 TEACH; drop w3-still-dark-3-1 x775 TEACH; puff w3-ledge x870 TEACH
+#   easy 8: still w3-arrive-3-1 x713 TEACH; drop w3-still-dark-3-1 x770 TEACH; puff w3-ledge x822 TEACH
+# TEACH31 DISTANCE counts: 16 rolls x 3 lines, 0 misses
+#   normal 1: still r565->1465 (900, hurts 0); drop r928->2811 (1883, hurts 0); puff r7107->11081 (3974, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 1: still r565->1465 (900, hurts 0); drop r928->2811 (1883, hurts 0); puff r7335->11405 (4070, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 2: still r584->1566 (982, hurts 0); drop r1023->3016 (1993, hurts 0); puff r7300->11293 (3993, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 2: still r584->1566 (982, hurts 0); drop r1023->3016 (1993, hurts 0); puff r7549->11638 (4089, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 3: still r569->1481 (912, hurts 0); drop r950->2879 (1929, hurts 0); puff r7185->11159 (3974, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 3: still r569->1481 (912, hurts 0); drop r950->2879 (1929, hurts 0); puff r7436->11504 (4068, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 4: still r576->1514 (938, hurts 0); drop r981->2909 (1928, hurts 0); puff r7232->11242 (4010, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 4: still r576->1514 (938, hurts 0); drop r981->2909 (1928, hurts 0); puff r7483->11587 (4104, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 5: still r576->1521 (945, hurts 0); drop r983->2920 (1937, hurts 0); puff r7246->11216 (3970, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 5: still r576->1521 (945, hurts 0); drop r983->2920 (1937, hurts 0); puff r7494->11561 (4067, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 6: still r576->1530 (954, hurts 0); drop r984->2961 (1977, hurts 0); puff r7252->11238 (3986, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 6: still r576->1530 (954, hurts 0); drop r984->2961 (1977, hurts 0); puff r7480->11562 (4082, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 7: still r573->1507 (934, hurts 0); drop r968->2906 (1938, hurts 0); puff r7206->11157 (3951, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 7: still r573->1507 (934, hurts 0); drop r968->2906 (1938, hurts 0); puff r7434->11481 (4047, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 8: still r573->1497 (924, hurts 0); drop r967->2587 (1620, hurts 0); puff r5779->9617 (3838, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 8: still r573->1497 (924, hurts 0); drop r967->2489 (1522, hurts 0); puff r6123->10058 (3935, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+# Subtest: every W3_TEACH line has words in the kit (the socket test's premise)
+ok 352 - every W3_TEACH line has words in the kit (the socket test's premise)
+  ---
+  duration_ms: 4.959329
+  type: 'test'
+  ...
+# Subtest: on every roll of 3-1's real row, both settings, every W3_TEACH line is laid on a tip socket and said as the stage's TEACH
+ok 353 - on every roll of 3-1's real row, both settings, every W3_TEACH line is laid on a tip socket and said as the stage's TEACH
+  ---
+  duration_ms: 391121.261224
+  type: 'test'
+  ...
+# Subtest: on every roll of 3-1's real row, both settings, every teach line is said 800+ px of route before its thing, nothing that hurts between, in order
+ok 354 - on every roll of 3-1's real row, both settings, every teach line is said 800+ px of route before its thing, nothing that hurts between, in order
+  ---
+  duration_ms: 350940.409023
+  type: 'test'
+  ...
+# Subtest: the manifest: ids unique, every socket asks for something the world has, every section laid in its own space
+ok 355 - the manifest: ids unique, every socket asks for something the world has, every section laid in its own space
+  ---
+  duration_ms: 22.907377
+  type: 'test'
+  ...
+# Subtest: 6-2, 6-4, 6-5 and 6-9 on 20 rolls, Normal and Easy: every roll passes the check and is long enough
+ok 356 - 6-2, 6-4, 6-5 and 6-9 on 20 rolls, Normal and Easy: every roll passes the check and is long enough
+  ---
+  duration_ms: 10716.970707
+  type: 'test'
+  ...
+# Subtest: Easy is the same stage as Normal under kinder rules: the same sections, never more animals, 60% over the rolls
+ok 357 - Easy is the same stage as Normal under kinder rules: the same sections, never more animals, 60% over the rolls
+  ---
+  duration_ms: 2.534957
+  type: 'test'
+  ...
+# Subtest: teaching: no animal in the opening seconds, and each thing is taught before it can hurt
+ok 358 - teaching: no animal in the opening seconds, and each thing is taught before it can hurt
+  ---
+  duration_ms: 16.096724
+  type: 'test'
+  ...
+# Subtest: the creeks cost a life (warned first on Easy), every other fall lands soft; the tides and props reach the engine
+ok 359 - the creeks cost a life (warned first on Easy), every other fall lands soft; the tides and props reach the engine
+  ---
+  duration_ms: 15.489781
+  type: 'test'
+  ...
+# Subtest: the inspector on 20 rolls: no quiet stretch over 4 s, under a fifth quiet, 2:00+ for its quick player, and the rolls differ (0.35+)
+ok 360 - the inspector on 20 rolls: no quiet stretch over 4 s, under a fifth quiet, 2:00+ for its quick player, and the rolls differ (0.35+)
+  ---
+  duration_ms: 3508.203891
+  type: 'test'
+  ...
+# Subtest: the kit for the other stages: 6-1, 6-3, 6-6 and 6-7 build from the ground sections alone (the swing sections join them later)
+ok 361 - the kit for the other stages: 6-1, 6-3, 6-6 and 6-7 build from the ground sections alone (the swing sections join them later)
+  ---
+  duration_ms: 411.482331
+  type: 'test'
+  ...
+# Subtest: the weak point is open only in the opening after a move, or while stunned
+ok 362 - the weak point is open only in the opening after a move, or while stunned
+  ---
+  duration_ms: 1.824726
+  type: 'test'
+  ...
+# Subtest: the weak point sits on the head side and follows the way the boss faces
+ok 363 - the weak point sits on the head side and follows the way the boss faces
+  ---
+  duration_ms: 0.329789
+  type: 'test'
+  ...
+# Subtest: the Drake is a giant whose head can be reached with a double jump from the floor
+ok 364 - the Drake is a giant whose head can be reached with a double jump from the floor
+  ---
+  duration_ms: 0.202187
+  type: 'test'
+  ...
+# Subtest: the Drake bar: one segment per hit, two hit points a hit, and it fits its arena
+ok 365 - the Drake bar: one segment per hit, two hit points a hit, and it fits its arena
+  ---
+  duration_ms: 180.715954
+  type: 'test'
+  ...
+# Subtest: every ledge of the Drake lair can be reached from the floor or from a ledge before it
+ok 366 - every ledge of the Drake lair can be reached from the floor or from a ledge before it
+  ---
+  duration_ms: 0.35082
+  type: 'test'
+  ...
+# Subtest: the lair floods at 35%: two warned lava strips that grow from the fences
+ok 367 - the lair floods at 35%: two warned lava strips that grow from the fences
+  ---
+  duration_ms: 0.996448
+  type: 'test'
+  ...
+# Subtest: a lava strip waits for its warning, then grows from the fence and stays
+ok 368 - a lava strip waits for its warning, then grows from the fence and stays
+  ---
+  duration_ms: 0.441369
+  type: 'test'
+  ...
+# Subtest: the entrance goes dark, opens eyes, reveals, roars once, then names the boss
+ok 369 - the entrance goes dark, opens eyes, reveals, roars once, then names the boss
+  ---
+  duration_ms: 0.419377
+  type: 'test'
+  ...
+# Subtest: a tea entrance (the Queen) is lit by the pour: she is shown and the dark lifts by half, the roar and the name as usual
+ok 370 - a tea entrance (the Queen) is lit by the pour: she is shown and the dark lifts by half, the roar and the name as usual
+  ---
+  duration_ms: 0.303371
+  type: 'test'
+  ...
+# Subtest: a boss name card fits the view, side margins kept: long names go on two lines upright, nothing runs edge to edge
+ok 371 - a boss name card fits the view, side margins kept: long names go on two lines upright, nothing runs edge to edge
+  ---
+  duration_ms: 9.056424
+  type: 'test'
+  ...
+# Subtest: the first meeting is long, a retry is short
+ok 372 - the first meeting is long, a retry is short
+  ---
+  duration_ms: 0.197458
+  type: 'test'
+  ...
+# Subtest: Venom Fang is the gentlest boss: one move to learn, six hits, two an opening
+ok 373 - Venom Fang is the gentlest boss: one move to learn, six hits, two an opening
+  ---
+  duration_ms: 15.339386
+  type: 'test'
+  ...
+# Subtest: his lunge sweeps the whole floor: standing anywhere on it is hit
+ok 374 - his lunge sweeps the whole floor: standing anywhere on it is hit
+  ---
+  duration_ms: 54.171247
+  type: 'test'
+  ...
+# Subtest: every way off the floor clears the lunge: the stump, the liana, the vine up the wall
+ok 375 - every way off the floor clears the lunge: the stump, the liana, the vine up the wall
+  ---
+  duration_ms: 10.877007
+  type: 'test'
+  ...
+# Subtest: the punch target is his dazed head on the floor, open only after the lunge
+ok 376 - the punch target is his dazed head on the floor, open only after the lunge
+  ---
+  duration_ms: 2.132632
+  type: 'test'
+  ...
+# Subtest: each phase adds one World 1 move: little snakes, then the stump cracks; a heart each time
+ok 377 - each phase adds one World 1 move: little snakes, then the stump cracks; a heart each time
+  ---
+  duration_ms: 0.316763
+  type: 'test'
+  ...
+# Subtest: every giant boss has its own layout
+ok 378 - every giant boss has its own layout
+  ---
+  duration_ms: 0.16506
+  type: 'test'
+  ...
+# Subtest: a lair that owns its scene is never drawn on top of the world backdrop
+ok 379 - a lair that owns its scene is never drawn on top of the world backdrop
+  ---
+  duration_ms: 0.070276
+  type: 'test'
+  ...
+# Subtest: Crocus Rex is a giant with a twelve-hit bar, a low weak point and his own lair
+ok 380 - Crocus Rex is a giant with a twelve-hit bar, a low weak point and his own lair
+  ---
+  duration_ms: 45.020253
+  type: 'test'
+  ...
+# Subtest: every ledge of the Mire can be reached, from the floor or from one before it, and one of them moves
+ok 381 - every ledge of the Mire can be reached, from the floor or from one before it, and one of them moves
+  ---
+  duration_ms: 0.258433
+  type: 'test'
+  ...
+# Subtest: the river floods at 35%: two warned strips with the flood look
+ok 382 - the river floods at 35%: two warned strips with the flood look
+  ---
+  duration_ms: 0.176474
+  type: 'test'
+  ...
+# Subtest: every giant lair owns its scene
+ok 383 - every giant lair owns its scene
+  ---
+  duration_ms: 0.120544
+  type: 'test'
+  ...
+# Subtest: the Shadow Prowler is a giant with a fourteen-hit bar, his own lair and room to run
+ok 384 - the Shadow Prowler is a giant with a fourteen-hit bar, his own lair and room to run
+  ---
+  duration_ms: 29.77616
+  type: 'test'
+  ...
+# Subtest: the Prowler is weak in a different place after each move, and every one can be reached
+ok 385 - the Prowler is weak in a different place after each move, and every one can be reached
+  ---
+  duration_ms: 0.464317
+  type: 'test'
+  ...
+# Subtest: the Prowler lair: every ledge can be reached, from the floor or one before it, and there is a rope
+ok 386 - the Prowler lair: every ledge can be reached, from the floor or one before it, and there is a rope
+  ---
+  duration_ms: 0.26421
+  type: 'test'
+  ...
+# Subtest: the moon pools sit inside the arena and are wide enough to stand in
+ok 387 - the moon pools sit inside the arena and are wide enough to stand in
+  ---
+  duration_ms: 0.152649
+  type: 'test'
+  ...
+# Subtest: a shadow step that comes out in a moon pool is caught and stunned; one in the dark is not
+ok 388 - a shadow step that comes out in a moon pool is caught and stunned; one in the dark is not
+  ---
+  duration_ms: 0.347571
+  type: 'test'
+  ...
+# Subtest: the glowcaps go dark at 35%, and only then
+ok 389 - the glowcaps go dark at 35%, and only then
+  ---
+  duration_ms: 0.139255
+  type: 'test'
+  ...
+# Subtest: the Sky Sovereign is a giant with a sixteen-hit bar, her own lair and room to fly
+ok 390 - the Sky Sovereign is a giant with a sixteen-hit bar, her own lair and room to fly
+  ---
+  duration_ms: 40.319834
+  type: 'test'
+  ...
+# Subtest: the Sovereign is weak somewhere different after each move, and each spot can be reached
+ok 391 - the Sovereign is weak somewhere different after each move, and each spot can be reached
+  ---
+  duration_ms: 0.351576
+  type: 'test'
+  ...
+# Subtest: the Aerie: every ledge and rock top can be reached, there is a rope, and the storm breaks at the last phase only
+ok 392 - the Aerie: every ledge and rock top can be reached, there is a rope, and the storm breaks at the last phase only
+  ---
+  duration_ms: 0.334467
+  type: 'test'
+  ...
+# Subtest: the Tarantula Queen is a giant with an eighteen-hit bar, her own lair and room to move
+ok 393 - the Tarantula Queen is a giant with an eighteen-hit bar, her own lair and room to move
+  ---
+  duration_ms: 11.285801
+  type: 'test'
+  ...
+# Subtest: the Queen is weak somewhere different after each move, and every spot can be reached
+ok 394 - the Queen is weak somewhere different after each move, and every spot can be reached
+  ---
+  duration_ms: 0.371112
+  type: 'test'
+  ...
+# Subtest: the Silk Hollow: every ledge can be reached, there is a rope, and the brood hatches at the last phase only
+ok 395 - the Silk Hollow: every ledge can be reached, there is a rope, and the brood hatches at the last phase only
+  ---
+  duration_ms: 0.289469
+  type: 'test'
+  ...
+# Subtest: the Queen only starts her phase-gated moves when she has the health for them
+ok 396 - the Queen only starts her phase-gated moves when she has the health for them
+  ---
+  duration_ms: 0.173688
+  type: 'test'
+  ...
+# Subtest: the Marsh Reaver is a giant with a twenty-hit bar, his own lair and room to move
+ok 397 - the Marsh Reaver is a giant with a twenty-hit bar, his own lair and room to move
+  ---
+  duration_ms: 16.047326
+  type: 'test'
+  ...
+# Subtest: the Reaver is weak somewhere different after each move, and every spot can be reached
+ok 398 - the Reaver is weak somewhere different after each move, and every spot can be reached
+  ---
+  duration_ms: 0.435934
+  type: 'test'
+  ...
+# Subtest: the Blackwater Roost: every ledge can be reached, there is a rope, and the raiders come at the last phase only
+ok 399 - the Blackwater Roost: every ledge can be reached, there is a rope, and the raiders come at the last phase only
+  ---
+  duration_ms: 0.289637
+  type: 'test'
+  ...
+# Subtest: the Reaver sweeps low, swipes high and only uses the phase-gated moves when he has the health for them
+ok 400 - the Reaver sweeps low, swipes high and only uses the phase-gated moves when he has the health for them
+  ---
+  duration_ms: 0.264398
+  type: 'test'
+  ...
+# Subtest: the Stone Idol Golem is a giant with a twenty-two-hit bar, his own lair and room to move
+ok 401 - the Stone Idol Golem is a giant with a twenty-two-hit bar, his own lair and room to move
+  ---
+  duration_ms: 11.473638
+  type: 'test'
+  ...
+# Subtest: the Golem is weak somewhere different after each move, and every spot can be reached
+ok 402 - the Golem is weak somewhere different after each move, and every spot can be reached
+  ---
+  duration_ms: 0.411392
+  type: 'test'
+  ...
+# Subtest: the Idol Sanctum: every ledge can be reached, there is a vine, and the ceiling cracks only at the last phase
+ok 403 - the Idol Sanctum: every ledge can be reached, there is a vine, and the ceiling cracks only at the last phase
+  ---
+  duration_ms: 0.418478
+  type: 'test'
+  ...
+# Subtest: the Golem hammers ahead of himself, spins low and only uses the phase-gated moves when he has the health for them
+ok 404 - the Golem hammers ahead of himself, spins low and only uses the phase-gated moves when he has the health for them
+  ---
+  duration_ms: 0.260816
+  type: 'test'
+  ...
+# Subtest: the Night-Wing Monarch is a giant with a twenty-three-hit bar, her own lair and room to move
+ok 405 - the Night-Wing Monarch is a giant with a twenty-three-hit bar, her own lair and room to move
+  ---
+  duration_ms: 10.946794
+  type: 'test'
+  ...
+# Subtest: the Monarch is weak somewhere different after each move, and every spot can be reached
+ok 406 - the Monarch is weak somewhere different after each move, and every spot can be reached
+  ---
+  duration_ms: 0.448916
+  type: 'test'
+  ...
+# Subtest: the Karst Roost: every ledge can be reached, there is a root rope, and the roost sheds four bats at the last phase only
+ok 407 - the Karst Roost: every ledge can be reached, there is a root rope, and the roost sheds four bats at the last phase only
+  ---
+  duration_ms: 0.461693
+  type: 'test'
+  ...
+# Subtest: the Monarch gates her moves by phase, and the wing buffet grounds her
+ok 408 - the Monarch gates her moves by phase, and the wing buffet grounds her
+  ---
+  duration_ms: 8.527008
+  type: 'test'
+  ...
+# Subtest: the echo rings alternate low and high, and the bat flock is three low bats then three high
+ok 409 - the echo rings alternate low and high, and the bat flock is three low bats then three high
+  ---
+  duration_ms: 0.619864
+  type: 'test'
+  ...
+# Subtest: General Iron-Claw is a giant with a twenty-six-hit bar, his own lair and room to move
+ok 410 - General Iron-Claw is a giant with a twenty-six-hit bar, his own lair and room to move
+  ---
+  duration_ms: 2.834581
+  type: 'test'
+  ...
+# Subtest: the General is weak somewhere different after each move, and every spot can be reached
+ok 411 - the General is weak somewhere different after each move, and every spot can be reached
+  ---
+  duration_ms: 2.827692
+  type: 'test'
+  ...
+# Subtest: the War Camp: every ledge can be reached, there is a chain, and the palisade burns at the last phase only
+ok 412 - the War Camp: every ledge can be reached, there is a chain, and the palisade burns at the last phase only
+  ---
+  duration_ms: 0.360619
+  type: 'test'
+  ...
+# Subtest: the General gates his moves by phase, and the quake stride and the claw combo have their beats
+ok 413 - the General gates his moves by phase, and the quake stride and the claw combo have their beats
+  ---
+  duration_ms: 0.390095
+  type: 'test'
+  ...
+# Subtest: the warlord slam: a column at the mark and four more either side of it, and a shock each way
+ok 414 - the warlord slam: a column at the mark and four more either side of it, and a shock each way
+  ---
+  duration_ms: 0.342376
+  type: 'test'
+  ...
+# Subtest: LV-24: a gen2 stage's Easy goal is 65% of what it holds, capped at the kid bot's median
+ok 415 - LV-24: a gen2 stage's Easy goal is 65% of what it holds, capped at the kid bot's median
+  ---
+  duration_ms: 13.184488
+  type: 'test'
+  ...
+# Subtest: LV-24: every gen2 stage on Easy asks min(65% of what it holds, the kid bot's median)
+ok 416 - LV-24: every gen2 stage on Easy asks min(65% of what it holds, the kid bot's median)
+  ---
+  duration_ms: 18882.711046
+  type: 'test'
+  ...
+# Subtest: R-165.336: a stage whose design sets its goal (countSet) asks THAT goal in Play, Normal as designed, Easy round(x 0.6), never a share of what it laid
+ok 417 - R-165.336: a stage whose design sets its goal (countSet) asks THAT goal in Play, Normal as designed, Easy round(x 0.6), never a share of what it laid
+  ---
+  duration_ms: 1011.99125
+  type: 'test'
+  ...
+# Subtest: 2c: the rock is solid from its face in to the rim, down to its last rows; it is only ever raised
+ok 418 - 2c: the rock is solid from its face in to the rim, down to its last rows; it is only ever raised
+  ---
+  duration_ms: 65.425938
+  type: 'test'
+  ...
+# Subtest: 2c: every world's face line (the soil's and the river's cut) has 25 points (World 1: its old 9), starting at the corner or in
+ok 419 - 2c: every world's face line (the soil's and the river's cut) has 25 points (World 1: its old 9), starting at the corner or in
+  ---
+  duration_ms: 0.298895
+  type: 'test'
+  ...
+# Subtest: 2c: the solid bank end and its step copies are baked again when the phone takes their canvas back (LESSONS D6)
+ok 420 - 2c: the solid bank end and its step copies are baked again when the phone takes their canvas back (LESSONS D6)
+  ---
+  duration_ms: 61.011816
+  type: 'test'
+  ...
+# Subtest: AN-9: each moment has its pattern, and the setting turns every buzz off
+ok 421 - AN-9: each moment has its pattern, and the setting turns every buzz off
+  ---
+  duration_ms: 1.916822
+  type: 'test'
+  ...
+# Subtest: 1-1 Easy, seed 9652, w1-last-step-up: the line at 3, the full pad jump at 5, the steps at 8, then the whole piece on plain jumps
+ok 422 - 1-1 Easy, seed 9652, w1-last-step-up: the line at 3, the full pad jump at 5, the steps at 8, then the whole piece on plain jumps
+  ---
+  duration_ms: 1473.068403
+  type: 'test'
+  ...
+# pad tap rise: 62 px before, 97 px at 5
+# Easy: 1 grown, the piece passed on 2 plain jumps
+# Subtest: 1-1 Normal, seed 9652: the line at 3, the offer at 12 (the stage held), a no grows nothing, the re-ask at 20, a second no is final
+ok 423 - 1-1 Normal, seed 9652: the line at 3, the offer at 12 (the stage held), a no grows nothing, the re-ask at 20, a second no is final
+  ---
+  duration_ms: 1547.873765
+  type: 'test'
+  ...
+# Subtest: 1-1 Normal, seed 9652: a yes at 12 grows the steps, the piece is then passed on plain jumps; each step drawn, and gone after a restart
+ok 424 - 1-1 Normal, seed 9652: a yes at 12 grows the steps, the piece is then passed on plain jumps; each step drawn, and gone after a restart
+  ---
+  duration_ms: 3778.210311
+  type: 'test'
+  ...
+# Subtest: 1-1 on Quiet (Dot's help setting): no line from her, but Easy's steps still grow at 8 and Normal's offer still shows at 12
+ok 425 - 1-1 on Quiet (Dot's help setting): no line from her, but Easy's steps still grow at 8 and Normal's offer still shows at 12
+  ---
+  duration_ms: 1389.152573
+  type: 'test'
+  ...
+# Subtest: the offer opens over a clear bubble: a ladder line still up is taken down the moment it opens
+ok 426 - the offer opens over a clear bubble: a ladder line still up is taken down the moment it opens
+  ---
+  duration_ms: 578.229796
+  type: 'test'
+  ...
+# Subtest: AN-2: the blink runs on whole 30 fps frames, two shown and two faded, the same every time
+ok 427 - AN-2: the blink runs on whole 30 fps frames, two shown and two faded, the same every time
+  ---
+  duration_ms: 0.966703
+  type: 'test'
+  ...
+# Subtest: no blink when safe time is over, and none under the Solar shield (it glows instead)
+ok 428 - no blink when safe time is over, and none under the Solar shield (it glows instead)
+  ---
+  duration_ms: 0.187833
+  type: 'test'
+  ...
+# Subtest: every hero drawing uses the one blink (no time * 24 left)
+ok 429 - every hero drawing uses the one blink (no time * 24 left)
+  ---
+  duration_ms: 1.491162
+  type: 'test'
+  ...
+# Subtest: a hit shows the hurt pose for a moment, then it ends
+ok 430 - a hit shows the hurt pose for a moment, then it ends
+  ---
+  duration_ms: 5.151404
+  type: 'test'
+  ...
+# Subtest: a hurt timer from the last stage does not carry into a new stage whose clock starts at 0
+ok 431 - a hurt timer from the last stage does not carry into a new stage whose clock starts at 0
+  ---
+  duration_ms: 0.238071
+  type: 'test'
+  ...
+# Subtest: even a stale timer that was never reset cannot run far past its own length
+ok 432 - even a stale timer that was never reset cannot run far past its own length
+  ---
+  duration_ms: 0.099055
+  type: 'test'
+  ...
+# Subtest: landing shows the land pose only briefly
+ok 433 - landing shows the land pose only briefly
+  ---
+  duration_ms: 0.121238
+  type: 'test'
+  ...
+# Subtest: a long drop holds the landing pose longer than a hop, and never longer than the hard-landing time
+ok 434 - a long drop holds the landing pose longer than a hop, and never longer than the hard-landing time
+  ---
+  duration_ms: 0.350374
+  type: 'test'
+  ...
+# Subtest: the fall speed of one drop is not carried into the next landing
+ok 435 - the fall speed of one drop is not carried into the next landing
+  ---
+  duration_ms: 0.110948
+  type: 'test'
+  ...
+# Subtest: only a drop at nearly the hardest speed marks a hard landing (the tumble roll-out)
+ok 436 - only a drop at nearly the hardest speed marks a hard landing (the tumble roll-out)
+  ---
+  duration_ms: 0.191052
+  type: 'test'
+  ...
+# Subtest: reversing at a run skids first, then turns round; the picture never holds up the physics (AN-13)
+ok 437 - reversing at a run skids first, then turns round; the picture never holds up the physics (AN-13)
+  ---
+  duration_ms: 0.314111
+  type: 'test'
+  ...
+# Subtest: a turn in the air is instant, and a turn while busy (attacking, climbing) draws no turn
+ok 438 - a turn in the air is instant, and a turn while busy (attacking, climbing) draws no turn
+  ---
+  duration_ms: 0.246448
+  type: 'test'
+  ...
+# Subtest: the landing goes down and back up, three frames from the hardest drop
+ok 439 - the landing goes down and back up, three frames from the hardest drop
+  ---
+  duration_ms: 0.344358
+  type: 'test'
+  ...
+# Subtest: ducking down and standing up pass through the half crouch for two frames
+ok 440 - ducking down and standing up pass through the half crouch for two frames
+  ---
+  duration_ms: 0.158741
+  type: 'test'
+  ...
+# Subtest: the action studies are always on
+ok 441 - the action studies are always on
+  ---
+  duration_ms: 0.730343
+  type: 'test'
+  ...
+# Subtest: every study pose the game can ask for exists in the atlas
+ok 442 - every study pose the game can ask for exists in the atlas
+  ---
+  duration_ms: 0.462183
+  type: 'test'
+  ...
+# Subtest: an attack runs wind-up, launch, impact, follow-through
+ok 443 - an attack runs wind-up, launch, impact, follow-through
+  ---
+  duration_ms: 0.087503
+  type: 'test'
+  ...
+# Subtest: a vine swing turns about the feet against the swing angle, and the ground poses are left to the main atlas
+ok 444 - a vine swing turns about the feet against the swing angle, and the ground poses are left to the main atlas
+  ---
+  duration_ms: 0.291282
+  type: 'test'
+  ...
+# Subtest: the top of a jump and a mega punch pick studies
+ok 445 - the top of a jump and a mega punch pick studies
+  ---
+  duration_ms: 0.124379
+  type: 'test'
+  ...
+# Subtest: every pose the Iron-Claw pick asks for is in the atlas
+ok 446 - every pose the Iron-Claw pick asks for is in the atlas
+  ---
+  duration_ms: 0.765855
+  type: 'test'
+  ...
+# Subtest: every frame name in the pick source exists
+ok 447 - every frame name in the pick source exists
+  ---
+  duration_ms: 8.65093
+  type: 'test'
+  ...
+# Subtest: each frame has a size and a body anchor
+ok 448 - each frame has a size and a body anchor
+  ---
+  duration_ms: 0.177043
+  type: 'test'
+  ...
+# Subtest: the story card poses for world 10 exist
+ok 449 - the story card poses for world 10 exist
+  ---
+  duration_ms: 0.310605
+  type: 'test'
+  ...
+# Subtest: an in-world label is moved inside the screen margin, never cut at either edge; one already inside is left where it is
+ok 450 - an in-world label is moved inside the screen margin, never cut at either edge; one already inside is left where it is
+  ---
+  duration_ms: 11.287089
+  type: 'test'
+  ...
+# Subtest: over a log river the glow lights only when a let-go pressed now comes down on a log (real let-gos, both settings, facing back); PLANTED: World 1's glow lights over the water
+ok 451 - over a log river the glow lights only when a let-go pressed now comes down on a log (real let-gos, both settings, facing back); PLANTED: World 1's glow lights over the water
+  ---
+  duration_ms: 55698.237849
+  type: 'test'
+  ...
+# Subtest: 1-6's glow is unchanged: no river under its lianas, the drawn glow eases to the sweet spot on every frame as before, both ways; no let-go is flown
+ok 452 - 1-6's glow is unchanged: no river under its lianas, the drawn glow eases to the sweet spot on every frame as before, both ways; no let-go is flown
+  ---
+  duration_ms: 7221.100834
+  type: 'test'
+  ...
+# Subtest: flown once per hold, never on the play frame: a long hang flies one table; while his grip moves the river says nothing, then it reads again
+ok 453 - flown once per hold, never on the play frame: a long hang flies one table; while his grip moves the river says nothing, then it reads again
+  ---
+  duration_ms: 1031.247658
+  type: 'test'
+  ...
+# Subtest: the judge flies the shared flight (riverLay letGoFall, fallOnLog) and reads the final model's numbers (t-eng-285 ba6b225b)
+ok 454 - the judge flies the shared flight (riverLay letGoFall, fallOnLog) and reads the final model's numbers (t-eng-285 ba6b225b)
+  ---
+  duration_ms: 54.988528
+  type: 'test'
+  ...
+# Subtest: a player standing in a lift is carried through a full down-and-up cycle, in every shipped stage that has lifts
+ok 455 - a player standing in a lift is carried through a full down-and-up cycle, in every shipped stage that has lifts
+  ---
+  duration_ms: 59892.535126
+  type: 'test'
+  ...
+# Subtest: pickFloor: in the basket when it sits flush on the path, on the path or the rock once his middle leaves it
+ok 456 - pickFloor: in the basket when it sits flush on the path, on the path or the rock once his middle leaves it
+  ---
+  duration_ms: 0.387792
+  type: 'test'
+  ...
+# Subtest: 5-2: a tray punched away counts as a cake avoided, and on a clear so does every cake left uneaten
+ok 457 - 5-2: a tray punched away counts as a cake avoided, and on a clear so does every cake left uneaten
+  ---
+  duration_ms: 311.810733
+  type: 'test'
+  ...
+# Subtest: 5-2: silk that had crept a quarter of the way up him and is shaken off counts once
+ok 458 - 5-2: silk that had crept a quarter of the way up him and is shaken off counts once
+  ---
+  duration_ms: 154.661183
+  type: 'test'
+  ...
+# Subtest: 5-M's rooms: sit, eat, silk, tea, look; the validator solves each on every roll, and the whole stage walks to the last tree
+ok 459 - 5-M's rooms: sit, eat, silk, tea, look; the validator solves each on every roll, and the whole stage walks to the last tree
+  ---
+  duration_ms: 1413.773547
+  type: 'test'
+  ...
+# Subtest: 5-M's rooms: each fails without its key piece (the sapling, the cake, the pinecone, the teapot, Flicker's light) and none can be passed by
+ok 460 - 5-M's rooms: each fails without its key piece (the sapling, the cake, the pinecone, the teapot, Flicker's light) and none can be passed by
+  ---
+  duration_ms: 2384.485137
+  type: 'test'
+  ...
+# Subtest: 5-M's rooms: narrow and tall enough for an upright phone, a reset post in each, no animal, nothing that hurts, and none of them deadly
+ok 461 - 5-M's rooms: narrow and tall enough for an upright phone, a reset post in each, no animal, nothing that hurts, and none of them deadly
+  ---
+  duration_ms: 8.729132
+  type: 'test'
+  ...
+# Subtest: 5-M's trails: something to do every few seconds (STAGE-RULES §2), rolled from real alternatives, and different roll to roll
+ok 462 - 5-M's trails: something to do every few seconds (STAGE-RULES §2), rolled from real alternatives, and different roll to roll
+  ---
+  duration_ms: 8.287835
+  type: 'test'
+  ...
+# Subtest: 5-M's trails: the high way is the only way on: no section's floor gets her through, and no section with a trunk can be done without it
+ok 463 - 5-M's trails: the high way is the only way on: no section's floor gets her through, and no section with a trunk can be done without it
+  ---
+  duration_ms: 17908.167514
+  type: 'test'
+  ...
+# Subtest: 5-M on Easy: no jump needs a full hold (Gemini G8, rolls 1-3), and Easy breaks nothing
+ok 464 - 5-M on Easy: no jump needs a full hold (Gemini G8, rolls 1-3), and Easy breaks nothing
+  ---
+  duration_ms: 902.611411
+  type: 'test'
+  ...
+# Subtest: 5-M's length: 3:20 to 4:20 for a quick player on every roll (stageTime.ts MODEL_FAST), longer for a typical one
+ok 465 - 5-M's length: 3:20 to 4:20 for a quick player on every roll (stageTime.ts MODEL_FAST), longer for a typical one
+  ---
+  duration_ms: 6.285201
+  type: 'test'
+  ...
+# Subtest: 5-M's words: the five warnings, Flicker's first line, the carving, the last tree and every Pell line word for word; the ending in order
+ok 466 - 5-M's words: the five warnings, Flicker's first line, the carving, the last tree and every Pell line word for word; the ending in order
+  ---
+  duration_ms: 0.689332
+  type: 'test'
+  ...
+# Subtest: 5-M: what she carves is kept with the game (a save file carries it, a new game clears it) for 5-6 to show, in her order
+ok 467 - 5-M: what she carves is kept with the game (a save file carries it, a new game clears it) for 5-6 to show, in her order
+  ---
+  duration_ms: 1.90412
+  type: 'test'
+  ...
+# Subtest: 5-M: first in World 5 (after 4-10, before 5-1), built by the generator, at night, and the HUD counts 'M. n/5'
+ok 468 - 5-M: first in World 5 (after 4-10, before 5-1), built by the generator, at night, and the HUD counts 'M. n/5'
+  ---
+  duration_ms: 9.292418
+  type: 'test'
+  ...
+# Subtest: the "New look coming soon" tag is on Worlds 9 and 10 only, from the list each rebuild trims (World 8 rebuilt, 2026-10-31)
+ok 469 - the "New look coming soon" tag is on Worlds 9 and 10 only, from the list each rebuild trims (World 8 rebuilt, 2026-10-31)
+  ---
+  duration_ms: 1.409537
+  type: 'test'
+  ...
+# Subtest: UI-20: the store build never shows the tag
+ok 470 - UI-20: the store build never shows the tag
+  ---
+  duration_ms: 0.167593
+  type: 'test'
+  ...
+# Subtest: a frond unrolls after standing still on its spot for its fill time, and stays unrolled
+ok 471 - a frond unrolls after standing still on its spot for its fill time, and stays unrolled
+  ---
+  duration_ms: 1.089905
+  type: 'test'
+  ...
+# Subtest: a frond left half way just stops: moving never undoes it, and finishing it takes only the rest
+ok 472 - a frond left half way just stops: moving never undoes it, and finishing it takes only the rest
+  ---
+  duration_ms: 0.2967
+  type: 'test'
+  ...
+# Subtest: a pause shorter than the settle time does not start a frond (a run that merely stops for a moment)
+ok 473 - a pause shorter than the settle time does not start a frond (a run that merely stops for a moment)
+  ---
+  duration_ms: 4.233248
+  type: 'test'
+  ...
+# Subtest: the mist shows the ledges once settled, and rises again when he moves
+ok 474 - the mist shows the ledges once settled, and rises again when he moves
+  ---
+  duration_ms: 0.290236
+  type: 'test'
+  ...
+# Subtest: standing still off the spot does nothing
+ok 475 - standing still off the spot does nothing
+  ---
+  duration_ms: 0.275345
+  type: 'test'
+  ...
+# Subtest: on the spot means his middle inside it and his feet near its height; still means slow and on the ground
+ok 476 - on the spot means his middle inside it and his feet near its height; still means slow and on the ground
+  ---
+  duration_ms: 0.196274
+  type: 'test'
+  ...
+# Subtest: smooth frames log no freezes and report about 30 fps
+ok 477 - smooth frames log no freezes and report about 30 fps
+  ---
+  duration_ms: 1.069801
+  type: 'test'
+  ...
+# Subtest: a frame longer than the limit is logged with what the game was doing
+ok 478 - a frame longer than the limit is logged with what the game was doing
+  ---
+  duration_ms: 0.141436
+  type: 'test'
+  ...
+# Subtest: the timeline gets a line every 10 s, so a slowdown that grows shows as a rising average
+ok 479 - the timeline gets a line every 10 s, so a slowdown that grows shows as a rising average
+  ---
+  duration_ms: 1.104042
+  type: 'test'
+  ...
+# Subtest: the lists stay short and the report is readable text
+ok 480 - the lists stay short and the report is readable text
+  ---
+  duration_ms: 0.418407
+  type: 'test'
+  ...
+# Subtest: percentile of an empty list is 0 and of a sorted list picks the right rank
+ok 481 - percentile of an empty list is 0 and of a sorted list picks the right rank
+  ---
+  duration_ms: 0.148304
+  type: 'test'
+  ...
+# Subtest: piece hook on 1-2: a registered piece starts, steps, hurts and respawns through the engine's one loop
+ok 482 - piece hook on 1-2: a registered piece starts, steps, hurts and respawns through the engine's one loop
+  ---
+  duration_ms: 600.990816
+  type: 'test'
+  ...
+# Subtest: piece hook on 2-1: a registered piece starts, steps, hurts and respawns through the engine's one loop
+ok 483 - piece hook on 2-1: a registered piece starts, steps, hurts and respawns through the engine's one loop
+  ---
+  duration_ms: 3594.39538
+  type: 'test'
+  ...
+# Subtest: piece hook on 3-3: a registered piece starts, steps, hurts and respawns through the engine's one loop
+ok 484 - piece hook on 3-3: a registered piece starts, steps, hurts and respawns through the engine's one loop
+  ---
+  duration_ms: 241.691458
+  type: 'test'
+  ...
+# Subtest: piece hook: render() draws every layer once, in the frame's order: 'back' behind the platforms, 'world' behind him, 'front' over him, 'screen' after the world
+ok 485 - piece hook: render() draws every layer once, in the frame's order: 'back' behind the platforms, 'world' behind him, 'front' over him, 'screen' after the world
+  ---
+  duration_ms: 8.910652
+  type: 'test'
+  ...
+# Subtest: piece hook: the registry asks a piece to draw only on the layers it names
+ok 486 - piece hook: the registry asks a piece to draw only on the layers it names
+  ---
+  duration_ms: 0.902575
+  type: 'test'
+  ...
+# Subtest: piece hook: a stage that lays none of a kind starts none of it (no ride, no ride piece)
+ok 487 - piece hook: a stage that lays none of a kind starts none of it (no ride, no ride piece)
+  ---
+  duration_ms: 297.075706
+  type: 'test'
+  ...
+# Subtest: RIDE on the hook (1-2): a ride keeps its beat, carries him, and the old moving-platform loop leaves it be
+ok 488 - RIDE on the hook (1-2): a ride keeps its beat, carries him, and the old moving-platform loop leaves it be
+  ---
+  duration_ms: 316.209898
+  type: 'test'
+  ...
+# Subtest: RIDE on the hook (2-1): a ride keeps its beat, carries him, and the old moving-platform loop leaves it be
+ok 489 - RIDE on the hook (2-1): a ride keeps its beat, carries him, and the old moving-platform loop leaves it be
+  ---
+  duration_ms: 176.502535
+  type: 'test'
+  ...
+# Subtest: a plan is deterministic: the same stage and seed always give the same looks and variants
+ok 490 - a plan is deterministic: the same stage and seed always give the same looks and variants
+  ---
+  duration_ms: 7.693615
+  type: 'test'
+  ...
+# Subtest: hashing is stable, in range and spreads
+ok 491 - hashing is stable, in range and spreads
+  ---
+  duration_ms: 0.363265
+  type: 'test'
+  ...
+# Subtest: the generator tags decide the base look: crumbling ruin tiles are ruins, other fragile platforms are timber
+ok 492 - the generator tags decide the base look: crumbling ruin tiles are ruins, other fragile platforms are timber
+  ---
+  duration_ms: 0.113611
+  type: 'test'
+  ...
+# Subtest: every plan names a look and a variant that exist
+ok 493 - every plan names a look and a variant that exist
+  ---
+  duration_ms: 1.145772
+  type: 'test'
+  ...
+# Subtest: a stage of one generator style is still drawn with several looks, never above 40% and never three in a row
+ok 494 - a stage of one generator style is still drawn with several looks, never above 40% and never three in a row
+  ---
+  duration_ms: 7.322902
+  type: 'test'
+  ...
+# Subtest: a world with a material of its own shows it on a good share of its platforms
+ok 495 - a world with a material of its own shows it on a good share of its platforms
+  ---
+  duration_ms: 5.706291
+  type: 'test'
+  ...
+# Subtest: on the generated stages of every world the plan meets the variety targets
+ok 496 - on the generated stages of every world the plan meets the variety targets
+  ---
+  duration_ms: 3733.802112
+  type: 'test'
+  ...
+# Subtest: moving, bouncy and fragile platforms differ from one world to the next and from one platform to the next
+ok 497 - moving, bouncy and fragile platforms differ from one world to the next and from one platform to the next
+  ---
+  duration_ms: 0.848359
+  type: 'test'
+  ...
+# Subtest: a stage keeps its thin platforms whatever the scene seed, and different stages (ids) get different looks
+ok 498 - a stage keeps its thin platforms whatever the scene seed, and different stages (ids) get different looks
+  ---
+  duration_ms: 4.886509
+  type: 'test'
+  ...
+# Subtest: World 7's crumbling tiles take no kit look: Matt's painted crumble frames draw them (crumbleArt.ts), and the plan's mix leaves them out
+ok 499 - World 7's crumbling tiles take no kit look: Matt's painted crumble frames draw them (crumbleArt.ts), and the plan's mix leaves them out
+  ---
+  duration_ms: 0.629419
+  type: 'test'
+  ...
+# Subtest: adjacent ground stretches never share a treatment, and the choice is repeatable
+ok 500 - adjacent ground stretches never share a treatment, and the choice is repeatable
+  ---
+  duration_ms: 0.395281
+  type: 'test'
+  ...
+# Subtest: a stage uses more than one ground treatment, and the scene seed changes where they fall
+ok 501 - a stage uses more than one ground treatment, and the scene seed changes where they fall
+  ---
+  duration_ms: 0.39771
+  type: 'test'
+  ...
+# Subtest: a run of narrow touching ground blocks, each a step higher, is found as a staircase
+ok 502 - a run of narrow touching ground blocks, each a step higher, is found as a staircase
+  ---
+  duration_ms: 0.163241
+  type: 'test'
+  ...
+# Subtest: a lone narrow block is a pillar, and a field of pillars is never one repeated shape
+ok 503 - a lone narrow block is a pillar, and a field of pillars is never one repeated shape
+  ---
+  duration_ms: 0.229093
+  type: 'test'
+  ...
+# Subtest: the plan does not move any platform or change collision data
+ok 504 - the plan does not move any platform or change collision data
+  ---
+  duration_ms: 0.191423
+  type: 'test'
+  ...
+# Subtest: lookShares leaves bridges out of the maximum and longestRun does the same
+ok 505 - lookShares leaves bridges out of the maximum and longestRun does the same
+  ---
+  duration_ms: 0.23517
+  type: 'test'
+  ...
+# Subtest: a plank span over a river gets a post at each end, from behind the plank to under the water
+ok 506 - a plank span over a river gets a post at each end, from behind the plank to under the water
+  ---
+  duration_ms: 1.777971
+  type: 'test'
+  ...
+# Subtest: each post in view is drawn once, from its foot up to its top, with no clip
+ok 507 - each post in view is drawn once, from its foot up to its top, with no clip
+  ---
+  duration_ms: 0.503882
+  type: 'test'
+  ...
+# Subtest: no two animals in one world share a habit, and every world has a cast of at least two
+ok 508 - no two animals in one world share a habit, and every world has a cast of at least two
+  ---
+  duration_ms: 0.903817
+  type: 'test'
+  ...
+# Subtest: every habit in the kit is used by somebody, and every animal is in a cast
+ok 509 - every habit in the kit is used by somebody, and every animal is in a cast
+  ---
+  duration_ms: 0.167407
+  type: 'test'
+  ...
+# Subtest: World 1's data is World 1's cast, with the roster's habits
+ok 510 - World 1's data is World 1's cast, with the roster's habits
+  ---
+  duration_ms: 0.673334
+  type: 'test'
+  ...
+# Subtest: the ladder itself: World 1 teaches the hits, traps, stillness and the food chain; the bell is World 2's; thrown noise and the drum wait for World 3
+ok 511 - the ladder itself: World 1 teaches the hits, traps, stillness and the food chain; the bell is World 2's; thrown noise and the drum wait for World 3
+  ---
+  duration_ms: 0.100086
+  type: 'test'
+  ...
+# Subtest: in a world, an animal can only be beaten by moves that world has been taught, and never hears a lure before noise is taught
+ok 512 - in a world, an animal can only be beaten by moves that world has been taught, and never hears a lure before noise is taught
+  ---
+  duration_ms: 0.423199
+  type: 'test'
+  ...
+# Subtest: every animal, in every world it is cast in: its first way is taught by then, and it keeps two ways or more
+ok 513 - every animal, in every world it is cast in: its first way is taught by then, and it keeps two ways or more
+  ---
+  duration_ms: 4.603465
+  type: 'test'
+  ...
+# Subtest: planted: an animal whose first way is a later world's move is caught
+ok 514 - planted: an animal whose first way is a later world's move is caught
+  ---
+  duration_ms: 0.144907
+  type: 'test'
+  ...
+# Subtest: P-03: 7-3: jumping at the room's shut gate never brings the "jump twice" line
+ok 515 - P-03: 7-3: jumping at the room's shut gate never brings the "jump twice" line
+  ---
+  duration_ms: 990.391162
+  type: 'test'
+  ...
+# Subtest: P-03: 3-2: jumping at the room's shut gate never brings the "jump twice" line
+ok 516 - P-03: 3-2: jumping at the room's shut gate never brings the "jump twice" line
+  ---
+  duration_ms: 442.129297
+  type: 'test'
+  ...
+# Subtest: P-03: kit: jumping at the room's shut gate never brings the "jump twice" line
+ok 517 - P-03: kit: jumping at the room's shut gate never brings the "jump twice" line
+  ---
+  duration_ms: 72.422279
+  type: 'test'
+  ...
+# Subtest: P-03: 6-7: jumping at the room's shut gate never brings the "jump twice" line
+ok 518 - P-03: 6-7: jumping at the room's shut gate never brings the "jump twice" line
+  ---
+  duration_ms: 2775.982729
+  type: 'test'
+  ...
+# Subtest: race end 1 (WIN): Dot says the win line once, the step he reaches the dock before the boat; nothing mid-race; nothing again
+ok 519 - race end 1 (WIN): Dot says the win line once, the step he reaches the dock before the boat; nothing mid-race; nothing again
+  ---
+  duration_ms: 3832.298163
+  type: 'test'
+  ...
+# Subtest: race end 2 (LOSE): the boat docks first and says nothing; Pokey says the lose line once when HE reaches the dock
+ok 520 - race end 2 (LOSE): the boat docks first and says nothing; Pokey says the lose line once when HE reaches the dock
+  ---
+  duration_ms: 183.826569
+  type: 'test'
+  ...
+# Subtest: race end 3: a retry's replay of the same finish says nothing (once a stage on this device, as a stage tip); the other finish says its own
+ok 521 - race end 3: a retry's replay of the same finish says nothing (once a stage on this device, as a stage tip); the other finish says its own
+  ---
+  duration_ms: 384.088342
+  type: 'test'
+  ...
+# Subtest: race end 4: a race with no end lines says nothing at its finish (the hook reads only the brief)
+ok 522 - race end 4: a race with no end lines says nothing at its finish (the hook reads only the brief)
+  ---
+  duration_ms: 119.595173
+  type: 'test'
+  ...
+# Subtest: race end 5: the brief's race-end tip ids are read from the world's tips when the stage is laid; a missing tip is named
+ok 523 - race end 5: the brief's race-end tip ids are read from the world's tips when the stage is laid; a missing tip is named
+  ---
+  duration_ms: 755.564959
+  type: 'test'
+  ...
+# Subtest: race end 6: Dot's guide says it as a story line by its named speaker, on every help setting's default (D50), never Dot's words by Pokey
+ok 524 - race end 6: Dot's guide says it as a story line by its named speaker, on every help setting's default (D50), never Dot's words by Pokey
+  ---
+  duration_ms: 0.55974
+  type: 'test'
+  ...
+# Subtest: every horizontal stage is built around a core idea
+ok 525 - every horizontal stage is built around a core idea
+  ---
+  duration_ms: 1825.585223
+  type: 'test'
+  ...
+# Subtest: from the third mission on, every stage pays its core idea off
+ok 526 - from the third mission on, every stage pays its core idea off
+  ---
+  duration_ms: 1679.032024
+  type: 'test'
+  ...
+# Subtest: fight stages are not wall-to-wall yards: terrain separates them
+ok 527 - fight stages are not wall-to-wall yards: terrain separates them
+  ---
+  duration_ms: 391.01952
+  type: 'test'
+  ...
+# Subtest: a flag always follows the first look at the idea within reach, and flags are never crowded
+ok 528 - a flag always follows the first look at the idea within reach, and flags are never crowded
+  ---
+  duration_ms: 1362.142227
+  type: 'test'
+  ...
+# Subtest: random layouts with recipes are always beatable
+ok 529 - random layouts with recipes are always beatable
+  ---
+  duration_ms: 617.643092
+  type: 'test'
+  ...
+# Subtest: a drowning: the SPLASH word and its spray end at the put-back (2-2, a deep river)
+ok 530 - a drowning: the SPLASH word and its spray end at the put-back (2-2, a deep river)
+  ---
+  duration_ms: 610.35102
+  type: 'test'
+  ...
+# Subtest: a pit: words and sparks from the last life end at the put-back (1-1)
+ok 531 - a pit: words and sparks from the last life end at the put-back (1-1)
+  ---
+  duration_ms: 362.105076
+  type: 'test'
+  ...
+# Subtest: layRiver carries a raft row's look onto every carrier; a log row's carriers are exactly as before
+ok 532 - layRiver carries a raft row's look onto every carrier; a log row's carriers are exactly as before
+  ---
+  duration_ms: 6.32619
+  type: 'test'
+  ...
+# Subtest: the judge reads a raft row as the log row it is (riverFaults, lianaDrops: the same numbers)
+ok 533 - the judge reads a raft row as the log row it is (riverFaults, lianaDrops: the same numbers)
+  ---
+  duration_ms: 66.756767
+  type: 'test'
+  ...
+# Subtest: drawn on World 2's painted water: a raft is the painted raft (puzzle-kit\#raft), its deck the carrier's top; a log is still the painted log
+ok 534 - drawn on World 2's painted water: a raft is the painted raft (puzzle-kit\#raft), its deck the carrier's top; a log is still the painted log
+  ---
+  duration_ms: 32.284466
+  type: 'test'
+  ...
+# Subtest: drawn where no painted sheet draws: a raft is the raft painter, never a barge or a pad; logs keep their river looks; a moving raft keeps its family
+ok 535 - drawn where no painted sheet draws: a raft is the raft painter, never a barge or a pad; logs keep their river looks; a moving raft keeps its family
+  ---
+  duration_ms: 1.641827
+  type: 'test'
+  ...
+# Subtest: loaded before play: a kit that places a raft row asks for the kit's sheet; the log toy does not; 2-4 (listed) does, and only it
+ok 536 - loaded before play: a kit that places a raft row asks for the kit's sheet; the log toy does not; 2-4 (listed) does, and only it
+  ---
+  duration_ms: 63.663183
+  type: 'test'
+  ...
+# Subtest: laid by gen2 on a rolled row (rule 23): the drop toy over the raft row builds clean on both settings, every carrier a raft
+ok 537 - laid by gen2 on a rolled row (rule 23): the drop toy over the raft row builds clean on both settings, every carrier a raft
+  ---
+  duration_ms: 1171.984011
+  type: 'test'
+  ...
+# Subtest: rolling: a nut is set off by his x, drops in for its tell (0.5 s+), lands and rolls at him slower than his run; from the drop to him at a full run is 1 s and more
+ok 538 - rolling: a nut is set off by his x, drops in for its tell (0.5 s+), lands and rolls at him slower than his run; from the drop to him at a full run is 1 s and more
+  ---
+  duration_ms: 824.085209
+  type: 'test'
+  ...
+# Subtest: rolling: rollMeetX is where the real engine meets him at a full run (a nut touches him there; a fruit passes over him there or nearer its drop), both settings
+ok 539 - rolling: rollMeetX is where the real engine meets him at a full run (a nut touches him there; a fruit passes over him there or nearer its drop), both settings
+  ---
+  duration_ms: 701.356675
+  type: 'test'
+  ...
+# Subtest: rolling: a hop as it closes clears a nut (no touch, he runs on past it), both settings
+ok 540 - rolling: a hop as it closes clears a nut (no touch, he runs on past it), both settings
+  ---
+  duration_ms: 319.874722
+  type: 'test'
+  ...
+# Subtest: rolling: running, walking or standing under a fruit is never a touch (its arc is phased to him: mid-arc over his drawn head by 15 px+), both settings
+ok 541 - rolling: running, walking or standing under a fruit is never a touch (its arc is phased to him: mid-arc over his drawn head by 15 px+), both settings
+  ---
+  duration_ms: 654.292078
+  type: 'test'
+  ...
+# Subtest: rolling: jumping into a fruit as it comes over is a touch
+ok 542 - rolling: jumping into a fruit as it comes over is a touch
+  ---
+  duration_ms: 122.865884
+  type: 'test'
+  ...
+# Subtest: rolling: a teach (before the first crack) only bumps him back, no heart, and is spent; after the crack the same nut costs a heart
+ok 543 - rolling: a teach (before the first crack) only bumps him back, no heart, and is spent; after the crack the same nut costs a heart
+  ---
+  duration_ms: 141.568288
+  type: 'test'
+  ...
+# Subtest: rolling: on a respawn every hazard ahead of his flag waits to drop again; one behind it is gone
+ok 544 - rolling: on a respawn every hazard ahead of his flag waits to drop again; one behind it is gone
+  ---
+  duration_ms: 111.181741
+  type: 'test'
+  ...
+# Subtest: rolling: a lay that cannot run fair is refused by name (the lay and the piece call the same check)
+ok 545 - rolling: a lay that cannot run fair is refused by name (the lay and the piece call the same check)
+  ---
+  duration_ms: 4.94169
+  type: 'test'
+  ...
+# Subtest: rolling: the fruit phases each arc to meet him mid-arc, inside its band
+ok 546 - rolling: the fruit phases each arc to meet him mid-arc, inside its band
+  ---
+  duration_ms: 0.296465
+  type: 'test'
+  ...
+# Subtest: rolling: the shortest tap (one frame), pressed in time, clears a nut at a full run; a held hop has a wide window
+ok 547 - rolling: the shortest tap (one frame), pressed in time, clears a nut at a full run; a held hop has a wide window
+  ---
+  duration_ms: 6078.113533
+  type: 'test'
+  ...
+# Subtest: rolling: a hazard whose run-in holds a rock he must hop, or a gap, is refused by name
+ok 548 - rolling: a hazard whose run-in holds a rock he must hop, or a gap, is refused by name
+  ---
+  duration_ms: 0.551832
+  type: 'test'
+  ...
+# Subtest: rolling: on Easy a touch never costs a heart, before or after the crack, a spec saying teach: false included; Normal is unchanged
+ok 549 - rolling: on Easy a touch never costs a heart, before or after the crack, a spec saying teach: false included; Normal is unchanged
+  ---
+  duration_ms: 307.286265
+  type: 'test'
+  ...
+# Subtest: Worlds 8-10: nothing that hurts in the first 1,300 px of a running stage, on every layout and both difficulties
+ok 550 - Worlds 8-10: nothing that hurts in the first 1,300 px of a running stage, on every layout and both difficulties
+  ---
+  duration_ms: 31822.131463
+  type: 'test'
+  ...
+# Subtest: a save made after Meeca's stage (all five warnings cut) loads again
+ok 551 - a save made after Meeca's stage (all five warnings cut) loads again
+  ---
+  duration_ms: 8.012714
+  type: 'test'
+  ...
+# Subtest: a save with every find collected loads again
+ok 552 - a save with every find collected loads again
+  ---
+  duration_ms: 0.392817
+  type: 'test'
+  ...
+# Subtest: a game that has cleared Meeca's stage (5-M) can load its own save file
+ok 553 - a game that has cleared Meeca's stage (5-M) can load its own save file
+  ---
+  duration_ms: 4.991863
+  type: 'test'
+  ...
+# Subtest: a game with every note, book and keepsake found can load its own save file, at every count (34 included)
+ok 554 - a game with every note, book and keepsake found can load its own save file, at every count (34 included)
+  ---
+  duration_ms: 3.24795
+  type: 'test'
+  ...
+# Subtest: the biggest finished game round-trips, as a file and as a save code, with room to grow
+ok 555 - the biggest finished game round-trips, as a file and as a save code, with room to grow
+  ---
+  duration_ms: 59.22361
+  type: 'test'
+  ...
+# Subtest: every kind of save entry has a filler in saveFill.ts (a new save key without one fails here)
+ok 556 - every kind of save entry has a filler in saveFill.ts (a new save key without one fails here)
+  ---
+  duration_ms: 7.630473
+  type: 'test'
+  ...
+# Subtest: a save written by 0.9.5 loads: save-0.9.5-mid.json (0.9.5 itself loaded it)
+ok 557 - a save written by 0.9.5 loads: save-0.9.5-mid.json (0.9.5 itself loaded it)
+  ---
+  duration_ms: 11.774157
+  type: 'test'
+  ...
+# Subtest: a save written by 0.9.5 loads: save-0.9.5-after-5M.json (0.9.5 itself refused it)
+ok 558 - a save written by 0.9.5 loads: save-0.9.5-after-5M.json (0.9.5 itself refused it)
+  ---
+  duration_ms: 0.504131
+  type: 'test'
+  ...
+# Subtest: no trauma, no shake; the setting off, no shake
+ok 559 - no trauma, no shake; the setting off, no shake
+  ---
+  duration_ms: 5.446464
+  type: 'test'
+  ...
+# Subtest: the shake stays inside its size and grows with trauma squared
+ok 560 - the shake stays inside its size and grows with trauma squared
+  ---
+  duration_ms: 0.406205
+  type: 'test'
+  ...
+# Subtest: smooth at 30 fps: from one frame to the next it moves a little, never a jump across its whole size (AN-10: no jitter)
+ok 561 - smooth at 30 fps: from one frame to the next it moves a little, never a jump across its whole size (AN-10: no jitter)
+  ---
+  duration_ms: 0.299328
+  type: 'test'
+  ...
+# Subtest: gentle is about a third of full
+ok 562 - gentle is about a third of full
+  ---
+  duration_ms: 0.091529
+  type: 'test'
+  ...
+# Subtest: slow tip: names the app and the browser to open instead
+ok 563 - slow tip: names the app and the browser to open instead
+  ---
+  duration_ms: 5.144477
+  type: 'test'
+  ...
+# Subtest: slow tip: due once, only after 15 s under 10 fps at the lightest picture; a fast spell or a sharper picture starts the count again
+ok 564 - slow tip: due once, only after 15 s under 10 fps at the lightest picture; a fast spell or a sharper picture starts the count again
+  ---
+  duration_ms: 0.286094
+  type: 'test'
+  ...
+# Subtest: A-03 control: after a LOST LIFE the crumbled platform is whole again (respawnAtCheckpoint)
+ok 565 - A-03 control: after a LOST LIFE the crumbled platform is whole again (respawnAtCheckpoint)
+  ---
+  duration_ms: 621.456965
+  type: 'test'
+  ...
+# Subtest: A-03 after a SOFT FALL the crumbled platform is whole again too (the same rule: "whole again when he respawns")
+ok 566 - A-03 after a SOFT FALL the crumbled platform is whole again too (the same rule: "whole again when he respawns")
+  ---
+  duration_ms: 128.580402
+  type: 'test'
+  ...
+# Subtest: 1-9: every roll keeps the plan, asks for 16 with about one and a half times that to fight, and takes two minutes
+ok 567 - 1-9: every roll keeps the plan, asks for 16 with about one and a half times that to fight, and takes two minutes
+  ---
+  duration_ms: 773.703086
+  type: 'test'
+  ...
+# Subtest: 1-9: the first guards are boas coiled on wide branches over soft moss, before any other animal
+ok 568 - 1-9: the first guards are boas coiled on wide branches over soft moss, before any other animal
+  ---
+  duration_ms: 342.50969
+  type: 'test'
+  ...
+# Subtest: 1-9: the ring is walled at its far end (too high to jump), its drops land on real surfaces, and a sleeping guard keeps a seed
+ok 569 - 1-9: the ring is walled at its far end (too high to jump), its drops land on real surfaces, and a sleeping guard keeps a seed
+  ---
+  duration_ms: 312.970154
+  type: 'test'
+  ...
+# Subtest: UI-22: a stage's map line names a count only where it is the engine's goal on every layout roll
+ok 570 - UI-22: a stage's map line names a count only where it is the engine's goal on every layout roll
+  ---
+  duration_ms: 7379.589733
+  type: 'test'
+  ...
+# Subtest: every review stills tool clears the invincibility flash right before it renders
+ok 571 - every review stills tool clears the invincibility flash right before it renders
+  ---
+  duration_ms: 1.352657
+  type: 'test'
+  ...
+# Subtest: every hand-directed line still matches a line of the script (a changed line would lose its direction silently)
+ok 572 - every hand-directed line still matches a line of the script (a changed line would lose its direction silently)
+  ---
+  duration_ms: 2.927785
+  type: 'test'
+  ...
+# Subtest: pages keep every word, in order, and none is a wall of text
+ok 573 - pages keep every word, in order, and none is a wall of text
+  ---
+  duration_ms: 15.438452
+  type: 'test'
+  ...
+# Subtest: every picture gets a sane delivery: a beat under 1.6 s, a reading pace, a camera that never zooms past the cap
+ok 574 - every picture gets a sane delivery: a beat under 1.6 s, a reading pace, a camera that never zooms past the cap
+  ---
+  duration_ms: 115.909976
+  type: 'test'
+  ...
+# Subtest: a scene in one place cuts instead of blinking to black on every line
+ok 575 - a scene in one place cuts instead of blinking to black on every line
+  ---
+  duration_ms: 1.039583
+  type: 'test'
+  ...
+# Subtest: the big silences are silent, and the lullaby is sung, not babbled
+ok 576 - the big silences are silent, and the lullaby is sung, not babbled
+  ---
+  duration_ms: 16.375773
+  type: 'test'
+  ...
+# Subtest: story tip 1: a world's story tip is laid with its speaker (2-5's 'quiet', marked in its kit since R-165.412); others are not
+ok 577 - story tip 1: a world's story tip is laid with its speaker (2-5's 'quiet', marked in its kit since R-165.412); others are not
+  ---
+  duration_ms: 467.231838
+  type: 'test'
+  ...
+# Subtest: story tip 2: the engine says a story hint with its speaker, and it is heard on Tips and Help defaults; a plain hint is dropped on Tips
+ok 578 - story tip 2: the engine says a story hint with its speaker, and it is heard on Tips and Help defaults; a plain hint is dropped on Tips
+  ---
+  duration_ms: 3235.774737
+  type: 'test'
+  ...
+# Subtest: swing clearance: the false liana 78 px in front of a 420 px liana swinging 0.45 is RED (its rope crosses his body as he swings)
+ok 579 - swing clearance: the false liana 78 px in front of a 420 px liana swinging 0.45 is RED (its rope crosses his body as he swings)
+  ---
+  duration_ms: 5.049161
+  type: 'test'
+  ...
+# Subtest: swing clearance: the same false liana laid clear (137 px in front) is GREEN, height by height; foot to foot read it 96 px RED
+ok 580 - swing clearance: the same false liana laid clear (137 px in front) is GREEN, height by height; foot to foot read it 96 px RED
+  ---
+  duration_ms: 0.260692
+  type: 'test'
+  ...
+# Subtest: swing clearance: a swinging pair of one top and one length reads exactly as before; no pair reads stricter than before
+ok 581 - swing clearance: a swinging pair of one top and one length reads exactly as before; no pair reads stricter than before
+  ---
+  duration_ms: 0.551448
+  type: 'test'
+  ...
+# Subtest: swing clearance: two vines that share no depth (one hung wholly under the other's reach) never meet
+ok 582 - swing clearance: two vines that share no depth (one hung wholly under the other's reach) never meet
+  ---
+  duration_ms: 0.084505
+  type: 'test'
+  ...
+# Subtest: swing clearance lay (normal): every roll of 1-6's false liana and gorge lays its vines clear of every swing (pipeline.ts clearSwings)
+ok 583 - swing clearance lay (normal): every roll of 1-6's false liana and gorge lays its vines clear of every swing (pipeline.ts clearSwings)
+  ---
+  duration_ms: 4671.973172
+  type: 'test'
+  ...
+# Subtest: swing clearance lay (easy): every roll of 1-6's false liana and gorge lays its vines clear of every swing (pipeline.ts clearSwings)
+ok 584 - swing clearance lay (easy): every roll of 1-6's false liana and gorge lays its vines clear of every swing (pipeline.ts clearSwings)
+  ---
+  duration_ms: 2245.574852
+  type: 'test'
+  ...
+# Subtest: the tester code is 6 easy letters, made once and the same on every later visit (a reload reads it back)
+ok 585 - the tester code is 6 easy letters, made once and the same on every later visit (a reload reads it back)
+  ---
+  duration_ms: 1.025028
+  type: 'test'
+  ...
+# Subtest: blocked storage: a code for this visit only, marked with '~', the same all visit long
+ok 586 - blocked storage: a code for this visit only, marked with '~', the same all visit long
+  ---
+  duration_ms: 13.75877
+  type: 'test'
+  ...
+# Subtest: every row the recorder sends carries the code: in the Player cell ("Name · CODE") and in the data
+ok 587 - every row the recorder sends carries the code: in the Player cell ("Name · CODE") and in the data
+  ---
+  duration_ms: 69.325279
+  type: 'test'
+  ...
+# Subtest: in the air, a tap is a punch (the fight makes it a jump kick), never the second jump
+ok 588 - in the air, a tap is a punch (the fight makes it a jump kick), never the second jump
+  ---
+  duration_ms: 1.817511
+  type: 'test'
+  ...
+# Subtest: on the ground a tap still punches
+ok 589 - on the ground a tap still punches
+  ---
+  duration_ms: 3.041416
+  type: 'test'
+  ...
+# Subtest: with jump help off, a tap in the air still punches (the old feel, for comparing)
+ok 590 - with jump help off, a tap in the air still punches (the old feel, for comparing)
+  ---
+  duration_ms: 0.22294
+  type: 'test'
+  ...
+# Subtest: in the air, the steering thumb put back down a moment after lifting is a re-plant: no jump and no punch
+ok 591 - in the air, the steering thumb put back down a moment after lifting is a re-plant: no jump and no punch
+  ---
+  duration_ms: 1.123245
+  type: 'test'
+  ...
+# Subtest: in the air, a short slow slide up is the second jump
+ok 592 - in the air, a short slow slide up is the second jump
+  ---
+  duration_ms: 0.489243
+  type: 'test'
+  ...
+# Subtest: on the ground, a slow slide up by the second thumb is a jump too (it used to do nothing at all)
+ok 593 - on the ground, a slow slide up by the second thumb is a jump too (it used to do nothing at all)
+  ---
+  duration_ms: 0.478019
+  type: 'test'
+  ...
+# Subtest: one finger: slide up to jump, then a short wiggle (down a little, up a little) is the second jump
+ok 594 - one finger: slide up to jump, then a short wiggle (down a little, up a little) is the second jump
+  ---
+  duration_ms: 0.365037
+  type: 'test'
+  ...
+# Subtest: one finger: tiny jitter after a jump is not a second jump
+ok 595 - one finger: tiny jitter after a jump is not a second jump
+  ---
+  duration_ms: 0.354674
+  type: 'test'
+  ...
+# Subtest: a flick sideways in the air is still a kick
+ok 596 - a flick sideways in the air is still a kick
+  ---
+  duration_ms: 0.317814
+  type: 'test'
+  ...
+# Subtest: a second jump just taken locks the next for a moment (two fingers landing together do not double up)
+ok 597 - a second jump just taken locks the next for a moment (two fingers landing together do not double up)
+  ---
+  duration_ms: 0.49946
+  type: 'test'
+  ...
+# Subtest: a quick sideways drift while steering is not a jump in the air
+ok 598 - a quick sideways drift while steering is not a jump in the air
+  ---
+  duration_ms: 0.159167
+  type: 'test'
+  ...
+# Subtest: a plain jump is exactly what it always was: lift the thumb and he stops within a body width
+ok 599 - a plain jump is exactly what it always was: lift the thumb and he stops within a body width
+  ---
+  duration_ms: 0.31436
+  type: 'test'
+  ...
+# Subtest: a plain jump from a standstill goes straight up, even with the forward push on
+ok 600 - a plain jump from a standstill goes straight up, even with the forward push on
+  ---
+  duration_ms: 0.065392
+  type: 'test'
+  ...
+# Subtest: a second jump pushes forward only when asked for and nothing is steering him
+ok 601 - a second jump pushes forward only when asked for and nothing is steering him
+  ---
+  duration_ms: 0.137182
+  type: 'test'
+  ...
+# Subtest: the push ends when the thumb steers, pushes back or ducks
+ok 602 - the push ends when the thumb steers, pushes back or ducks
+  ---
+  duration_ms: 0.065171
+  type: 'test'
+  ...
+# Subtest: a second jump facing the other way pushes that way
+ok 603 - a second jump facing the other way pushes that way
+  ---
+  duration_ms: 0.044364
+  type: 'test'
+  ...
+# Subtest: a lone finger on the right half starts the run quickly (it used to wait 210 ms), with Jump help on or off (CT-8)
+ok 604 - a lone finger on the right half starts the run quickly (it used to wait 210 ms), with Jump help on or off (CT-8)
+  ---
+  duration_ms: 0.34768
+  type: 'test'
+  ...
+# Subtest: a flick sideways from the right half is still a kick, and the run it began is stopped
+ok 605 - a flick sideways from the right half is still a kick, and the run it began is stopped
+  ---
+  duration_ms: 8.605388
+  type: 'test'
+  ...
+# Subtest: a flick left kicks to the left
+ok 606 - a flick left kicks to the left
+  ---
+  duration_ms: 0.177301
+  type: 'test'
+  ...
+# Subtest: a long slide from the right half is a run, not a kick
+ok 607 - a long slide from the right half is a run, not a kick
+  ---
+  duration_ms: 0.305252
+  type: 'test'
+  ...
+# Subtest: a flick up from the right half is a jump and does not start a run
+ok 608 - a flick up from the right half is a jump and does not start a run
+  ---
+  duration_ms: 1.475771
+  type: 'test'
+  ...
+# Subtest: a second thumb on the right never takes over the steering while the first is running
+ok 609 - a second thumb on the right never takes over the steering while the first is running
+  ---
+  duration_ms: 0.236855
+  type: 'test'
+  ...
+# Subtest: CT-8: with jump help off the right half no longer waits the 210 ms
+ok 610 - CT-8: with jump help off the right half no longer waits the 210 ms
+  ---
+  duration_ms: 0.083556
+  type: 'test'
+  ...
+# Subtest: Matt's short second flicks on the steering half are the second jump, not nothing and not a punch
+ok 611 - Matt's short second flicks on the steering half are the second jump, not nothing and not a punch
+  ---
+  duration_ms: 0.371369
+  type: 'test'
+  ...
+# Subtest: a flick begun in the air still jumps if he lands before it is through
+ok 612 - a flick begun in the air still jumps if he lands before it is through
+  ---
+  duration_ms: 0.164708
+  type: 'test'
+  ...
+# Subtest: in the air the shorter rise is only for a fresh touch going up: a sideways steer, or a thumb that has steered a while, is not a jump
+ok 613 - in the air the shorter rise is only for a fresh touch going up: a sideways steer, or a thumb that has steered a while, is not a jump
+  ---
+  duration_ms: 0.217766
+  type: 'test'
+  ...
+# Subtest: a right-half thumb that flicks up, stays on the glass, sinks a little and flicks again jumps twice
+ok 614 - a right-half thumb that flicks up, stays on the glass, sinks a little and flicks again jumps twice
+  ---
+  duration_ms: 0.150546
+  type: 'test'
+  ...
+# Subtest: the build stamp formats as a short date and time
+ok 615 - the build stamp formats as a short date and time
+  ---
+  duration_ms: 37.110292
+  type: 'test'
+  ...
+# Subtest: a missing or unreadable stamp shows nothing
+ok 616 - a missing or unreadable stamp shows nothing
+  ---
+  duration_ms: 0.154401
+  type: 'test'
+  ...
+# Subtest: outside the build there is no stamp
+ok 617 - outside the build there is no stamp
+  ---
+  duration_ms: 0.087167
+  type: 'test'
+  ...
+# Subtest: a single climb is climbed at 220 px/s up and down, as before (the pair changes nothing about it)
+ok 618 - a single climb is climbed at 220 px/s up and down, as before (the pair changes nothing about it)
+  ---
+  duration_ms: 894.949336
+  type: 'test'
+  ...
+# Subtest: the pair is climbed at its piece's own speed, up and down (2x here: 440 px/s)
+ok 619 - the pair is climbed at its piece's own speed, up and down (2x here: 440 px/s)
+  ---
+  duration_ms: 525.407994
+  type: 'test'
+  ...
+# Subtest: from beside either strand, up takes both (one grab); the same distance from a single takes nothing
+ok 620 - from beside either strand, up takes both (one grab); the same distance from a single takes nothing
+  ---
+  duration_ms: 573.640625
+  type: 'test'
+  ...
+# Subtest: the rustle quickens with a quicker climb; a single's is as it was (0.36-0.48 s)
+ok 621 - the rustle quickens with a quicker climb; a single's is as it was (0.36-0.48 s)
+  ---
+  duration_ms: 0.220777
+  type: 'test'
+  ...
+# Subtest: the bootprint lies flush on the end log on every 1-1 build: its top on the log's top line, all of it on the log
+ok 622 - the bootprint lies flush on the end log on every 1-1 build: its top on the log's top line, all of it on the log
+  ---
+  duration_ms: 7558.487376
+  type: 'test'
+  ...
+# Subtest: drawW1Clue draws the picture once it has loaded (CLUE_W x CLUE_H at its place), and nothing before
+ok 623 - drawW1Clue draws the picture once it has loaded (CLUE_W x CLUE_H at its place), and nothing before
+  ---
+  duration_ms: 24.41587
+  type: 'test'
+  ...
+# Subtest: the barge: the draw path stands him on the inventory's footing, on the packed frame
+ok 624 - the barge: the draw path stands him on the inventory's footing, on the packed frame
+  ---
+  duration_ms: 1.394532
+  type: 'test'
+  ...
+# Subtest: the barge: a 386 px log draws it 507 px whole, the deck its top, the stern and prow past its ends
+ok 625 - the barge: a 386 px log draws it 507 px whole, the deck its top, the stern and prow past its ends
+  ---
+  duration_ms: 0.276122
+  type: 'test'
+  ...
+# Subtest: the chimes hang still between gusts, ring toward the coming gust while it warns, and lean with it while it blows
+ok 626 - the chimes hang still between gusts, ring toward the coming gust while it warns, and lean with it while it blows
+  ---
+  duration_ms: 1.118518
+  type: 'test'
+  ...
+# Subtest: standing still under a knot sends Dot up; she flies, picks it, and it comes free
+ok 627 - standing still under a knot sends Dot up; she flies, picks it, and it comes free
+  ---
+  duration_ms: 0.327769
+  type: 'test'
+  ...
+# Subtest: passing under a knot without stopping does not send her
+ok 628 - passing under a knot without stopping does not send her
+  ---
+  duration_ms: 0.112559
+  type: 'test'
+  ...
+# Subtest: under the knot means inside its spot, on its ground
+ok 629 - under the knot means inside its spot, on its ground
+  ---
+  duration_ms: 0.09965
+  type: 'test'
+  ...
+# Subtest: rocks (4-1): standing where one lands, the falling rock hurts him once a fall; a step aside, never
+ok 630 - rocks (4-1): standing where one lands, the falling rock hurts him once a fall; a step aside, never
+  ---
+  duration_ms: 471.073346
+  type: 'test'
+  ...
+# Subtest: the frond (4-1): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
+ok 631 - the frond (4-1): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
+  ---
+  duration_ms: 195.433581
+  type: 'test'
+  ...
+# Subtest: a plugged fall (4-3): sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+ok 632 - a plugged fall (4-3): sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+  ---
+  duration_ms: 653.565063
+  type: 'test'
+  ...
+# Subtest: pouring water (4-3): it pushes him down in the air and folds the leaf; out of it, the leaf opens
+ok 633 - pouring water (4-3): it pushes him down in the air and folds the leaf; out of it, the leaf opens
+  ---
+  duration_ms: 91.625552
+  type: 'test'
+  ...
+# Subtest: a surging fall (4-3) pours and goes quiet on its own beat, in the running game
+ok 634 - a surging fall (4-3) pours and goes quiet on its own beat, in the running game
+  ---
+  duration_ms: 229.853766
+  type: 'test'
+  ...
+# Subtest: Dot's knot (4-4): standing still under it, she flies up and picks it, and the vine drops; passing by does not
+ok 635 - Dot's knot (4-4): standing still under it, she flies up and picks it, and the vine drops; passing by does not
+  ---
+  duration_ms: 1443.406063
+  type: 'test'
+  ...
+# Subtest: the thief (4-3): it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+ok 636 - the thief (4-3): it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+  ---
+  duration_ms: 121.663285
+  type: 'test'
+  ...
+# Subtest: a lookout (4-5): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing
+ok 637 - a lookout (4-5): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing
+  ---
+  duration_ms: 357.099566
+  type: 'test'
+  ...
+# Subtest: a guard (4-8): on its feet it will not let him by; once a gust knocks it over he walks past
+ok 638 - a guard (4-8): on its feet it will not let him by; once a gust knocks it over he walks past
+  ---
+  duration_ms: 959.473097
+  type: 'test'
+  ...
+# Subtest: the eaglets (4-6): moving near the nest while they look blows him back; standing still, nothing happens
+ok 639 - the eaglets (4-6): moving near the nest while they look blows him back; standing still, nothing happens
+  ---
+  duration_ms: 1155.254165
+  type: 'test'
+  ...
+# Subtest: warm air (4-7): the open leaf rises in it; without the leaf he falls; far below the last ledge he is lost in the mist
+ok 640 - warm air (4-7): the open leaf rises in it; without the leaf he falls; far below the last ledge he is lost in the mist
+  ---
+  duration_ms: 76.276921
+  type: 'test'
+  ...
+# Subtest: a freed chick (4-8): two blows tear the netting; once its parent arrives, its wings blow him along the stretch ahead
+ok 641 - a freed chick (4-8): two blows tear the netting; once its parent arrives, its wings blow him along the stretch ahead
+  ---
+  duration_ms: 518.453211
+  type: 'test'
+  ...
+# Subtest: the chimes (4-2): they ring while the gust warns and Dot says what they mean; the gust then pushes him in the air
+ok 642 - the chimes (4-2): they ring while the gust warns and Dot says what they mean; the gust then pushes him in the air
+  ---
+  duration_ms: 390.03209
+  type: 'test'
+  ...
+# Subtest: Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+ok 643 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+  ---
+  duration_ms: 2516.260536
+  type: 'test'
+  ...
+# Subtest: the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet
+ok 644 - the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet
+  ---
+  duration_ms: 3127.882448
+  type: 'test'
+  ...
+# Subtest: walking along the floor under a boulder never moves it, and it is no wall down there
+ok 645 - walking along the floor under a boulder never moves it, and it is no wall down there # TODO the engine's wall check has no bottom: every block 50+ tall is a wall all the way down, so walking under a boulder on a ledge above pushes it (4-3, 4-8) — for the boulder fixer
+  ---
+  duration_ms: 57.03593
+  type: 'test'
+  ...
+# Subtest: 4-9 is hand-built
+ok 646 - 4-9 is hand-built
+  ---
+  duration_ms: 0.7719
+  type: 'test'
+  ...
+# Subtest: 4-9: every roll can be finished, has one exit and one golden seed, and runs its full five minutes
+ok 647 - 4-9: every roll can be finished, has one exit and one golden seed, and runs its full five minutes
+  ---
+  duration_ms: 3031.894442
+  type: 'test'
+  ...
+# Subtest: 4-9: a flag at least every 40 seconds, so a miss never costs more
+ok 648 - 4-9: a flag at least every 40 seconds, so a miss never costs more
+  ---
+  duration_ms: 0.351045
+  type: 'test'
+  ...
+# Subtest: 4-9: the goal is guards blown off their ledges, and more of them than it asks stand on the way to the shrine
+ok 649 - 4-9: the goal is guards blown off their ledges, and more of them than it asks stand on the way to the shrine
+  ---
+  duration_ms: 0.281567
+  type: 'test'
+  ...
+# Subtest: 4-9: every idea is reminded where it first comes, the guard on the ledge taught in full
+ok 650 - 4-9: every idea is reminded where it first comes, the guard on the ledge taught in full
+  ---
+  duration_ms: 5.555192
+  type: 'test'
+  ...
+# Subtest: 4-9: a guard's ledge is the only way on, and nothing near is high enough to jump or glide over the guard
+ok 651 - 4-9: a guard's ledge is the only way on, and nothing near is high enough to jump or glide over the guard
+  ---
+  duration_ms: 6702.013322
+  type: 'test'
+  ...
+# Subtest: 4-9: each puzzle is needed: take it away and the way is shut
+ok 652 - 4-9: each puzzle is needed: take it away and the way is shut
+  ---
+  duration_ms: 18726.466356
+  type: 'test'
+  ...
+# Subtest: 4-9 runtime: a gust knocks a guard clean off its ledge, it is back up BLOW_OFF later, and only then does it block him
+ok 653 - 4-9 runtime: a gust knocks a guard clean off its ledge, it is back up BLOW_OFF later, and only then does it block him
+  ---
+  duration_ms: 10.222562
+  type: 'test'
+  ...
+# Subtest: 4-9 runtime: on its feet the guard will not let him walk by, nor jump over it
+ok 654 - 4-9 runtime: on its feet the guard will not let him walk by, nor jump over it
+  ---
+  duration_ms: 5.072102
+  type: 'test'
+  ...
+# Subtest: don't sit: standing still, the silk starts after a while and wraps him after a while more; gently slower in 5-1
+ok 655 - don't sit: standing still, the silk starts after a while and wraps him after a while more; gently slower in 5-1
+  ---
+  duration_ms: 1.45835
+  type: 'test'
+  ...
+# Subtest: don't sit: moving shakes the silk off, a wiggle sheds a chunk at once, and the wrap clears it with a moment's grace
+ok 656 - don't sit: moving shakes the silk off, a wiggle sheds a chunk at once, and the wrap clears it with a moment's grace
+  ---
+  duration_ms: 0.410834
+  type: 'test'
+  ...
+# Subtest: a soft chair tugs him toward it on the ground beside it, harder close up, and sitting in it brings the silk on faster
+ok 657 - a soft chair tugs him toward it on the ground beside it, harder close up, and sitting in it brings the silk on faster
+  ---
+  duration_ms: 0.38649
+  type: 'test'
+  ...
+# Subtest: don't admire the silk: dawdling on the ground in front of a sheet is admiring it, and it counts faster than standing
+ok 658 - don't admire the silk: dawdling on the ground in front of a sheet is admiring it, and it counts faster than standing
+  ---
+  duration_ms: 0.342003
+  type: 'test'
+  ...
+# Subtest: don't eat: a cake touches his body as he walks into it, not as he jumps over, and its sleep wears off
+ok 659 - don't eat: a cake touches his body as he walks into it, not as he jumps over, and its sleep wears off
+  ---
+  duration_ms: 0.201628
+  type: 'test'
+  ...
+# Subtest: the cake record: none eaten in a new game, any cake is remembered, a damaged record is none, and the Queen's line follows it
+ok 660 - the cake record: none eaten in a new game, any cake is remembered, a damaged record is none, and the Queen's line follows it
+  ---
+  duration_ms: 5.049832
+  type: 'test'
+  ...
+# Subtest: the Butler: the tray comes out over a warning, only a held-out tray is eaten from, a punch knocks it away, and a cake comes back
+ok 661 - the Butler: the tray comes out over a warning, only a held-out tray is eaten from, a punch knocks it away, and a cake comes back
+  ---
+  duration_ms: 0.419953
+  type: 'test'
+  ...
+# Subtest: don't drink: the pot rattles before it puffs, the steam only holds him during the puff, and every pot's rhythm is fair
+ok 662 - don't drink: the pot rattles before it puffs, the steam only holds him during the puff, and every pot's rhythm is fair
+  ---
+  duration_ms: 0.334089
+  type: 'test'
+  ...
+# Subtest: don't touch the silk: a low thread is touched walking into it, not jumping over it, and its hum reaches the spiders near it
+ok 663 - don't touch the silk: a low thread is touched walking into it, not jumping over it, and its hum reaches the spiders near it
+  ---
+  duration_ms: 0.276677
+  type: 'test'
+  ...
+# Subtest: the spiders: a crouch of at least 0.6 s before any rush; a sleeping one wakes at a hum or a bump, never at a hop over it
+ok 664 - the spiders: a crouch of at least 0.6 s before any rush; a sleeping one wakes at a hum or a bump, never at a hop over it
+  ---
+  duration_ms: 0.543413
+  type: 'test'
+  ...
+# Subtest: the spiders crouch only in full view on the screen; a crouch that leaves it is called off, and a rush off it is given up
+ok 665 - the spiders crouch only in full view on the screen; a crouch that leaves it is called off, and a rush off it is given up
+  ---
+  duration_ms: 0.329708
+  type: 'test'
+  ...
+# Subtest: onScreen: the whole body inside the view, and `inset` px inside every edge
+ok 666 - onScreen: the whole body inside the view, and `inset` px inside every edge
+  ---
+  duration_ms: 0.109311
+  type: 'test'
+  ...
+# Subtest: closing orchids: open, then a shiver it can still be stood on through, then shut; they close earlier further into the world, always fairly
+ok 667 - closing orchids: open, then a shiver it can still be stood on through, then shut; they close earlier further into the world, always fairly
+  ---
+  duration_ms: 0.268117
+  type: 'test'
+  ...
+# Subtest: cocoons: a punch by it is a hit, three set the creature free, and a freed one takes no more
+ok 668 - cocoons: a punch by it is a hit, three set the creature free, and a freed one takes no more
+  ---
+  duration_ms: 0.124845
+  type: 'test'
+  ...
+# Subtest: silk lines are lianas (the vine system swings them), drawn as silk; Meeca's letters shake the same way every time
+ok 669 - silk lines are lianas (the vine system swings them), drawn as silk; Meeca's letters shake the same way every time
+  ---
+  duration_ms: 4.559867
+  type: 'test'
+  ...
+# Subtest: every World 5 line has its new-look words: a move tip of 8 words or fewer that names the thumb move, and the old look keeps the old
+ok 670 - every World 5 line has its new-look words: a move tip of 8 words or fewer that names the thumb move, and the old look keeps the old
+  ---
+  duration_ms: 0.848848
+  type: 'test'
+  ...
+# Subtest: 5-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 671 - 5-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 13874.985824
+  type: 'test'
+  ...
+# Subtest: 5-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 672 - 5-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 7724.146421
+  type: 'test'
+  ...
+# Subtest: 5-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 673 - 5-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 10429.555288
+  type: 'test'
+  ...
+# Subtest: 5-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 674 - 5-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 33330.532361
+  type: 'test'
+  ...
+# Subtest: 5-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 675 - 5-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 6065.748734
+  type: 'test'
+  ...
+# Subtest: 5-3: every row of swaying orchids is crossed by waiting for the next to swing near, with Jump help Off, On and On + forward, upright and sideways
+ok 676 - 5-3: every row of swaying orchids is crossed by waiting for the next to swing near, with Jump help Off, On and On + forward, upright and sideways
+  ---
+  duration_ms: 2443.526219
+  type: 'test'
+  ...
+# Subtest: the eagle keeps a steady rhythm: calm, a warning, a sweep, then calm again, the sweep changing side each time
+ok 677 - the eagle keeps a steady rhythm: calm, a warning, a sweep, then calm again, the sweep changing side each time
+  ---
+  duration_ms: 1.683426
+  type: 'test'
+  ...
+# Subtest: outside a watched stretch the eagle stays away
+ok 678 - outside a watched stretch the eagle stays away
+  ---
+  duration_ms: 5.149766
+  type: 'test'
+  ...
+# Subtest: the shadow crosses the whole view during a sweep
+ok 679 - the shadow crosses the whole view during a sweep
+  ---
+  duration_ms: 0.245585
+  type: 'test'
+  ...
+# Subtest: crouching inside a bush or hanging inside a hanging bush hides him; standing in a bush or out in the open does not
+ok 680 - crouching inside a bush or hanging inside a hanging bush hides him; standing in a bush or out in the open does not
+  ---
+  duration_ms: 0.199861
+  type: 'test'
+  ...
+# Subtest: the shadow sees him only during the sweep, only near it, and only once a sweep
+ok 681 - the shadow sees him only during the sweep, only near it, and only once a sweep
+  ---
+  duration_ms: 0.123064
+  type: 'test'
+  ...
+# Subtest: every golden seed the game writes is part of the adventure: a save file carries it, a New Game clears it
+ok 682 - every golden seed the game writes is part of the adventure: a save file carries it, a New Game clears it
+  ---
+  duration_ms: 516.573419
+  type: 'test'
+  ...
+# Subtest: what this adventure did on this phone, as its writers write it, is cleared by a New Game and not carried by a file
+ok 683 - what this adventure did on this phone, as its writers write it, is cleared by a New Game and not carried by a file
+  ---
+  duration_ms: 0.676661
+  type: 'test'
+  ...
+1..683
+# tests 683
+# suites 0
+# pass 681
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 1
+# duration_ms 2654325.759429
+EXIT 1 end Fri Dec  4 19:13:51 EST 2026

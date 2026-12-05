@@ -1,2 +1,154 @@
 tree wt-bis3 at 81463da0d; files: src/game/gen2/worlds/w3Teach32.test.ts src/game/stageQuality.test.ts src/game/zones.test.ts; start Fri Dec  4 19:07:00 EST 2026
 TAP version 13
+# TEACH32 counts: 16 rolls x 3 lines, 16 misses
+#   normal 1: hang w3-arrive-3-2 r541->1528 (987, hurts 0); still w3-prowl-climb-dark r7094->8136 (1042, hurts 0); glow w3-root-lit r16190->17386 (1196, hurts 0)
+#   easy 1: hang w3-arrive-3-2 r541->1528 (987, hurts 0); still w3-prowl-climb-dark r7069->8111 (1042, hurts 0); glow w3-root-lit r16187->17384 (1197, hurts 0)
+#   normal 2: hang w3-arrive-3-2 r542->1526 (984, hurts 0); still NONE; glow w3-root-lit r16000->17190 (1190, hurts 1)
+#   easy 2: hang w3-arrive-3-2 r542->1526 (984, hurts 0); still NONE; glow w3-root-lit r15972->17178 (1206, hurts 1)
+#   normal 3: hang w3-arrive-3-2 r538->1496 (958, hurts 0); still NONE; glow w3-root-lit r16263->17468 (1205, hurts 0)
+#   easy 3: hang w3-arrive-3-2 r538->1496 (958, hurts 0); still NONE; glow w3-root-lit r16287->17519 (1232, hurts 0)
+#   normal 4: hang w3-arrive-3-2 r541->1501 (960, hurts 0); still NONE; glow w3-root-lit r16130->17343 (1213, hurts 1)
+#   easy 4: hang w3-arrive-3-2 r541->1501 (960, hurts 0); still NONE; glow w3-root-lit r16153->17396 (1243, hurts 1)
+#   normal 5: hang w3-arrive-3-2 r542->1525 (983, hurts 0); still NONE; glow w3-root-lit r16752->17969 (1217, hurts 0)
+#   easy 5: hang w3-arrive-3-2 r542->1525 (983, hurts 0); still NONE; glow w3-root-lit r16725->17972 (1247, hurts 0)
+#   normal 6: hang w3-arrive-3-2 r538->1492 (954, hurts 0); still w3-prowl-climb-high-dark r7088->8307 (1219, hurts 0); glow w3-root-lit r16418->17630 (1212, hurts 0)
+#   easy 6: hang w3-arrive-3-2 r538->1492 (954, hurts 0); still w3-prowl-climb-high-dark r7065->8284 (1219, hurts 0); glow w3-root-lit r16443->17685 (1242, hurts 1)
+#   normal 7: hang w3-arrive-3-2 r537->1463 (926, hurts 0); still w3-prowl-climb-high-dark r6398->7614 (1216, hurts 0); glow w3-root-lit r15164->16350 (1186, hurts 0)
+#   easy 7: hang w3-arrive-3-2 r537->1463 (926, hurts 0); still w3-prowl-climb-high-dark r6371->7587 (1216, hurts 0); glow w3-root-lit r15139->16355 (1216, hurts 0)
+#   normal 8: hang w3-arrive-3-2 r536->1566 (1030, hurts 0); still NONE; glow w3-root-lit r16202->17408 (1206, hurts 0)
+#   easy 8: hang w3-arrive-3-2 r536->1541 (1005, hurts 0); still NONE; glow w3-root-lit r16152->17388 (1236, hurts 1)
+# Subtest: on every roll of 3-2's real row, both settings, every W3_TEACH32 line is laid on a tip socket, said as TEACH, 800+ px before its thing, nothing that hurts between, in order
+not ok 1 - on every roll of 3-2's real row, both settings, every W3_TEACH32 line is laid on a tip socket, said as TEACH, 800+ px before its thing, nothing that hurts between, in order
+  ---
+  duration_ms: 50332.312174
+  type: 'test'
+  location: '/home/user/wt-bis3/src/game/gen2/worlds/w3Teach32.test.ts:38:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    3-2's teach lines off the screen, too close, or with a hurt between
+    + actual - expected
+    
+    + [
+    +   "normal 2: '3-2.teach.still' is on no laid tip socket",
+    +   "normal 2: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing",
+    +   "easy 2: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 2: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing",
+    +   "normal 3: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 3: '3-2.teach.still' is on no laid tip socket",
+    +   "normal 4: '3-2.teach.still' is on no laid tip socket",
+    +   "normal 4: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing",
+    +   "easy 4: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 4: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing",
+    +   "normal 5: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 5: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 6: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing",
+    +   "normal 8: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 8: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 8: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "normal 2: '3-2.teach.still' is on no laid tip socket"
+    1: "normal 2: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+    2: "easy 2: '3-2.teach.still' is on no laid tip socket"
+    3: "easy 2: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+    4: "normal 3: '3-2.teach.still' is on no laid tip socket"
+    5: "easy 3: '3-2.teach.still' is on no laid tip socket"
+    6: "normal 4: '3-2.teach.still' is on no laid tip socket"
+    7: "normal 4: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+    8: "easy 4: '3-2.teach.still' is on no laid tip socket"
+    9: "easy 4: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+    10: "normal 5: '3-2.teach.still' is on no laid tip socket"
+    11: "easy 5: '3-2.teach.still' is on no laid tip socket"
+    12: "easy 6: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+    13: "normal 8: '3-2.teach.still' is on no laid tip socket"
+    14: "easy 8: '3-2.teach.still' is on no laid tip socket"
+    15: "easy 8: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-bis3/src/game/gen2/worlds/w3Teach32.test.ts:93:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: stages grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+not ok 2 - stages grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+  ---
+  duration_ms: 71615.858809
+  type: 'test'
+  location: '/home/user/wt-bis3/src/game/stageQuality.test.ts:85:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'World 4 is shorter than World 3 (old-builder stages)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'World 4 is shorter than World 3 (old-builder stages)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-bis3/src/game/stageQuality.test.ts:97:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: some forks run the other way round: a quick hollow below, the scenic high lane the long way
+not ok 3 - some forks run the other way round: a quick hollow below, the scenic high lane the long way
+  ---
+  duration_ms: 13442.462912
+  type: 'test'
+  location: '/home/user/wt-bis3/src/game/stageQuality.test.ts:180:1'
+  failureType: 'testCodeFailure'
+  error: 'most forks are the ordinary way round'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-bis3/src/game/stageQuality.test.ts:185:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+  ...
+# Subtest: every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+not ok 4 - every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+  ---
+  duration_ms: 42968.21683
+  type: 'test'
+  location: '/home/user/wt-bis3/src/game/zones.test.ts:76:1'
+  failureType: 'testCodeFailure'
+  error: '3-1: wrong kind of zone for its world'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-bis3/src/game/zones.test.ts:95:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 89133.92793
+EXIT 1 end Fri Dec  4 19:08:30 EST 2026
