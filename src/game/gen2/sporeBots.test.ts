@@ -26,15 +26,44 @@ import { puffLight, sporeZoneOn } from './spore.ts';
 import { validateStage } from '../levelCheck.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 
-const DRAFT = '3-1', SEED = 1, RIM = { x: 846, y: 927, dir: -1 } as const;
+const DRAFT = '3-1', SEED = 1;
+/**
+ * THE TOY'S ROW, READ FROM THE ROLL (ENG-REDS 12-04; ruled 12-03: the test reads the rim from the roll, never a pinned x). The row was
+ * pinned at (846, 927, -1); the kit's later lay moved that piece's end to x 764 and its fall to 90 px, no longer the row the header
+ * describes. The row is found BY ITS PROPERTIES, the first in the roll's own order: a dark DROP rim whose landing light is asleep, that
+ * comes down inside 3-1.md's puff-shelf band (160-320 px) onto a shelf that starts at the rim or past it (as the pinned row's did, 16 px
+ * past: never one that runs back under the piece he leaves) and reaches 180 px or more past the rim, with no other piece between the
+ * rim and that shelf. Every build of the roll in this file must find the same rim. Today: (547, 1533, 1), 235 px down onto 547-840.
+ * (the rim at x 764 is a 90 px fall: the bot's five tests pass on it, the flown share is 43.8%, outside 3-1.md's 38-42% for a puff-shelf
+ *  drop; the rim at (749, 1017, 1), whose shelf runs 66 px back under its piece, the bot does not take as a drop to wait at: named in
+ *  ENG-REDS's report, not chased)
+ */
+const ROW = { fall: [160, 320], reach: 180 } as const;
+let RIM: { x: number; y: number; dir: -1 | 1 } = { x: NaN, y: NaN, dir: 1 };
+function toyRim(stage: GeneratedStage): DarkRim {
+  const rim = darkRims(stage as never).find((q) => {
+    if (!q.drop || !q.light?.sleep) return false;
+    const o = q.onto, fall = o.y - q.y, past = q.dir < 0 ? q.x - o.x : o.x + o.width - q.x;
+    // (the shelf's near end: at the rim or past it, never back under the piece he leaves)
+    const near = q.dir < 0 ? q.x - (o.x + o.width) : o.x - q.x;
+    if (fall < ROW.fall[0] || fall > ROW.fall[1] || past < ROW.reach || near < 0) return false;
+    const x0 = Math.min(q.x, q.x + q.dir * past), x1 = Math.max(q.x, q.x + q.dir * past);
+    return !stage.platforms.some((p) => p !== o && p.y > q.y + 4 && p.y < o.y - 4 && p.x < x1 && p.x + p.width > x0);
+  });
+  assert.ok(rim, `the draft's roll ${SEED} has a dark drop with its landing's light asleep, ${ROW.fall[0]}-${ROW.fall[1]} px down onto a shelf reaching ${ROW.reach} px past the rim, nothing between`);
+  const at = { x: rim.x, y: Math.round(rim.y), dir: rim.dir };
+  if (!Number.isNaN(RIM.x)) assert.deepEqual(at, RIM, 'every build of the roll finds the same row');
+  RIM = at;
+  return rim;
+}
 // (3-1 is LISTED: this process builds it ROLL BY NUMBER, as its draft was built: tools/engine/byNumber.ts, KIT-W3a-al)
 rollByNumber(DRAFT);
 type Light = NonNullable<Zone['lights']>[number];
 
 /** the row's rim, and its landing's glowworm turned into the shelf's puff (the brick's builders; offset 0: dark until 3.2 s) */
 function plantPuff(stage: GeneratedStage, spec: { warn?: number } = {}, lightOff = false, roll = 0): { rim: DarkRim; puff: Zone; light: Light } {
-  const rim = darkRims(stage as never).find((q) => q.x === RIM.x && Math.round(q.y) === RIM.y && q.dir === RIM.dir);
-  assert.ok(rim?.drop && rim.light?.sleep, `the draft's roll ${SEED} has its dark drop at (${RIM.x}, ${RIM.y}), its landing's light asleep`);
+  const rim = toyRim(stage);
+  assert.ok(rim.drop && rim.light?.sleep, `the draft's roll ${SEED} has its dark drop at (${RIM.x}, ${RIM.y}), its landing's light asleep`);
   const puff = sporeZoneOn(rim.onto, spec, () => roll);
   stage.zones!.push(puff);
   const light = rim.light!;
@@ -163,7 +192,7 @@ test("the brick lays it: the recipe is zones.ts's data (SPORE, 3-1's beat), and 
   setLayoutVariant(SEED);
   let st: GeneratedStage;
   try { st = generateStage({ ...generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, unlocked: true }, 'normal'); } finally { setLayoutVariant(null); }
-  const rim = darkRims(st as never).find((q) => q.x === RIM.x && Math.round(q.y) === RIM.y && q.dir === RIM.dir)!;
+  const rim = toyRim(st);
   const z = st.zones!.find((q) => q.kind === 'dark' && q.x0 <= rim.x && q.x1 >= rim.x && q.top <= rim.y && q.bottom >= rim.land.y)!;
   assert.ok(z, 'the rim lies in a glowworms\' dark');
   // (the dark laid again by the brick's own emitters over the row, the shelf's puff laid first as a section's zone is)

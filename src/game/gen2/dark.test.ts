@@ -496,7 +496,7 @@ test("a RUN off an edge with its OWN dark stop is judged too: a roll's edge whos
   for (const q of found.own) {
     const mine = found.rims.find((r) => at(r, q))!;
     assert.ok(mine.light?.sleep, `roll ${found.seed} (${q.x}, ${q.y}): the edge has a dark stop of its own (its rim, light asleep)`);
-    const ro = found.all.filter((r) => at(r, q));
+    const ro: ReturnType<typeof runOffRims> = found.all.filter((r) => at(r, q));
     assert.equal(ro.length, 1, `roll ${found.seed} (${q.x}, ${q.y}): its run off is judged once: a stop for the sleeping rim it meets (${JSON.stringify(found.all.map((r) => [r.x, r.y, r.dir]))})`);
     assert.ok(ro[0].runOff && ro[0].land.y > q.y && ro[0].light !== mine.light, `roll ${found.seed} (${q.x}, ${q.y}): it waits for the light of the rim the run meets, not its own`);
     assert.ok(ro[0].light?.sleep, `roll ${found.seed} (${q.x}, ${q.y}): the rim the run meets is asleep`);
