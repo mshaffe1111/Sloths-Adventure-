@@ -10,7 +10,7 @@ READ FIRST, nothing else unless the job needs it:
 2. `git show 93a3470db:reference/plans/W3-KIT.md`, rows K5, K6, K7 and sections 3 and 5 (what each builds from, file:line; the risks).
 3. `git show origin/t-board-33:reference/design/v2/3-3.md`, section 4 'P2' parts b, c and e (every beat uses the giant), and section 6
    (the board's mix Matt took: P2's spine, P1's frog line and rhythm break, P3's look-back).
-Base: BASE_HASH (filled by the lead at start). Branch: t-eng-33b (new). Never force-push. Push after every checkpoint.
+Base: origin/t-eng-reds at eeab43867 (t-w3 code 7b07986ea, the line on Matt's test link, plus last night's accepted test fixes). Branch: t-eng-33b (new). Never force-push. Push after every checkpoint.
 
 THE PIECES, in this order (stop and report after K5; the lead says go for K6)
 K5 THE PACER (L). A creature on a gait script: walks N steps, stops for a time taken per beat from a list (a short sniff, a long listen);

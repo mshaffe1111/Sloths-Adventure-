@@ -1,0 +1,50 @@
+ENG-31FIX: the 3-1 release line to zero reds, the faults in 3-1's lay fixed in the engine, then ONE list re-prove. Engine line, clock on.
+Sloths Rainforest Adventures is a phone-first side-scrolling sloth platformer. The next release is 3-1 (built by the level maker, gen2)
+and 3-2 (built directly), on Matt's test link now. It cannot ship while the suite has reds. Last night ENG-REDS turned 11 reds green
+without loosening one (branch t-eng-reds, its REPORT.md); the lead ruled on the rest. Matt plays the result and says "push".
+
+READ FIRST, nothing else unless the job needs it:
+1. `git fetch origin ccr-30301e37-pzupmq && git show FETCH_HEAD:reference/RULES.md` and `git show FETCH_HEAD:reference/cards/engine.md`.
+2. origin/t-eng-reds reference/qa-reports/ENG-REDS/REPORT.md: the lead's rulings at the top, the red 11 and red 6 sections, "Tests I
+   edited", "Found, not mine". Its probes/ folder holds the red 11 patches, the direct tests and the entry-79 fixture.
+3. origin/t-w3 reference/qa-reports/REL-W3/REPORT.md: the step-5 red table (shards 5 and 6 rows).
+Base: origin/t-eng-reds at eeab43867 (t-w3 code 7b07986ea + ENG-REDS's accepted test fixes). Branch: t-eng-31fix (new, checked free).
+Never force-push. Push after every checkpoint.
+
+THE JOBS, in this order. For each red: REAL (fix the engine, red-first) or OLD-FACT (the test reads today's fact, an assertion AT
+LEAST as strong). Old and new assertion side by side in the report for every test you edit; the lead reads every test diff.
+A. The lead's rulings ENG-REDS did not apply: (1) zones.test: where a kit's sections declare the world's own kind, at least one zone
+   of that kind is laid; (2) w3Teach32: judge every layout in DIRECT_LEVELS['3-2'].layouts (layDirect each); (3) stageQuality :85: the
+   whole-world read where a builder holds fewer than 3 stages in either world, the 6 s line UNCHANGED, both reads printed; (4) :180:
+   count the forks of every stage the player plays (gen2 and direct too) with the same reader and the same strict 'ordinary >
+   reversed'. If gen2 or direct forks cannot be read that way, STOP on it and tell the lead. Never '>='.
+B. The thorn-born reds from shards 5-6 (green on b14816cd2, red from t-w3's first thorn merge fa4c9269e; w1Chain's first bad commit
+   411f3f598): darkBots :611 :680 :706; lureBots :91 :105 :119 :131 :187 x2; w1Chain :171 (a toy built from World 1's chain
+   sections: Normal loses its painted thorn hollow). Find the cause first; several may be one cause, possibly the same as C.
+C. Red 11 REAL (towerWallOn x2): tower.ts `cramped` reads a piece's top only; the engine walls him on blocks 50 px+ (physics.ts
+   blockBeside), so wood is laid closer than his body under tall pieces. Land the head-room rule (probes/red11-*.patch to start),
+   solve the Easy roll 3 'tower: unmendable miss' it caused, keep the two direct tests, and ADD the entry-79 fixture as a second
+   towerWallOn case: the old fixture and the new one both pass.
+D. Red 6 REAL (w3Tower 4 and 5): root-down is laid on 1 of 100 listed rolls and cap-down on 0, because the pick sorts a rated node's
+   draws nearest-difficulty-first and a tied brick always loses. Decide with evidence whether the fix is the pick (general: count
+   starved bricks in every kit) or the kit's number; generalitycheck either way. Variety comes from more pieces, never rerolls.
+E. The drop column: the tower's own catches can close a signature brick's way down (225 Easy, 200 Normal; t-w3
+   reference/qa-reports/ENG-THORN/REPORT.md lines 46+, logs-1204/deadend-*.txt). The finish probe keeps such rolls off the list today;
+   fix the lay so it does not happen.
+F. The gradient breach: 3-1 list index 9 (seed 43) UPRIGHT drawcheck GRADIENTS 3.00 > 2, w3CapsArt.ts:114 drawTrunkTop (the fix is in
+   origin/t-eng-sky reference/qa-reports/ENG-SKY31/REPORT.md). Look at it upright and sideways before and after.
+THEN STOP AT THE LOCK. C, D and E will move 3-1; nothing else may move. Lock two runs, lockdiff against eeab43867: every changed
+build named. Send it to the lead and WAIT for the word before re-proving 3-1's list (tools/engine/seedlist.ts: 100 seeds, --check
+100/100 both settings, finish probe refused 0, the stand-in seed re-picked by the list's own rule).
+
+THE BAR: every red above GREEN with its counts line; tsc; generalitycheck PASS; the whole test file of everything you change and every
+test that imports it (w3Sig31/31t/w3Tower take 40-70 min: run them in a clean worktree in the background); drawcheck 3-1 and
+3-1-sky, PERF_LAYOUT over the list's layouts, both orientations, counts line of scenarios played; pictures of anything that draws.
+NOT YOURS: 3-2's level data, 3-3's pieces (ENG-33A and ENG-33B run beside you: do not edit their files), the sky's vignette, the
+camera lag, 3-1's length, painted art, the release suite.
+
+REPORT: reference/qa-reports/ENG-31FIX/REPORT.md, one page, exact next step at the top; CHECKED or REPORTED on every claim.
+Times in Eastern from `TZ=America/New_York date` in the same command that writes them, never typed.
+CLOCK: budget 5 h to the lock, then the re-prove on the lead's word. Checkpoint at 45 min to the lead (send_message to the session
+that started you), five lines, then every 90 min. Hard stop at budget x 2: push, exact next step at the top. Wake every 8 minutes in
+a long run.

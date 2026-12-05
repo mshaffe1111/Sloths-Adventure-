@@ -10,7 +10,7 @@ READ FIRST, nothing else unless the job needs it:
 2. `git show 93a3470db:reference/plans/W3-KIT.md`, rows K3 and K4 and section 3 (what each builds from, file:line, and its bot skill).
 3. `git show origin/t-board-33:reference/design/v2/3-3.md`, section 4 'P2' parts b and e (beats 1, 2, 4 and 8 use the thread), and
    section 6 (the board's mix Matt took: the eyes blink far back at the end).
-Base: BASE_HASH (filled by the lead at start). Branch: t-eng-33a (new). Never force-push. Push after every checkpoint.
+Base: origin/t-eng-reds at eeab43867 (t-w3 code 7b07986ea, the line on Matt's test link, plus last night's accepted test fixes). Branch: t-eng-33a (new). Never force-push. Push after every checkpoint.
 
 THE PIECES
 K3 THE GLOWWORM THREAD. A hanging thread of glowworms: dark / lit / gold; plain or knotted; climbable as a vine (his existing climb,
