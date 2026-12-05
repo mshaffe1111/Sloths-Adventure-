@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 12:33 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 12:37 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -48,7 +48,11 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
    12:21 PM: MERGE ACCEPTED (149b37bc0, two parents; REPORTED: 87/87, lock 102/102 x2, drawcheck 'played 6 of 6', 4 plants red then
    refused; 3-3's pieces K3 K4 K5 K7 now on ONE line). K6 under way: 5x his drawn height (445.5 px), one fixed line of prints, shadow
    0.6 s (Easy 0.9 s). CORRECTED (priority now): the bot skill is 'keep off a SHADOWED print', not 'never stop on a print' (3-3.md
-   beat 4: the prints are where the line stops); prove a print behind the hind foot is never landed on again; respawn only there. SQUASH ON
+   beat 4: the prints are where the line stops); prove a print behind the hind foot is never landed on again; respawn only there.
+   12:37 PM (REPORTED, counted): the four print points hold (0 landings on a left print over walk/look-back/half-step/marking time;
+   bots stop on left prints; plant: feet on 5/7 tiers); half-step = a foot back down on its own print (ACCEPTED); camera
+   (PieceHost.frame, bossCamera frameWide cap 1.65) 4/4 on the real engine, planted. FROGS now 33B's (33A archived): (A) APPROVED +
+   the seats ARE the giant's prints, a frog hops only when a new print is laid, never sits between prints; respawn keeps the line. SQUASH ON
    MERGE (an 18 MB PNG commit). For 3-3's builder: a stride over ~1/5 of the giant's height reads as crossed sticks.
 4. ART-33 session_01FhBbYMwoKfxfqBzMPJGh66 (Opus high), t-art-33. BLOCKED, $0: every Hugging Face call (its create x3, the lead's own
    status call) waits on a human approval nobody answers and is dropped at a worker restart. Everything else is ready (starts, cut
