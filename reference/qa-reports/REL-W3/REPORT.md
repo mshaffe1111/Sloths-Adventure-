@@ -1,11 +1,13 @@
 # REL-W3: one line = 3-1's release line + t-ready-31 + direct 3-2 + the stump fix (branch t-w3)
 
-## EXACT NEXT STEP (stamped Fri Dec  4 18:27:58 EST 2026 by `TZ=America/New_York date`)
-WAITING for the lead's word on step 5 (six shards, a frozen worktree) on t-w3 code head **7b07986ea** (pushed; logs on top). The lead
-builds the link from 7b07986ea in his own container. 7b07986ea = 1f735659f (81463da0d + t-tape31) + the sky fix (origin/t-eng-sky e086cf654,
-code 1f4ad055c; the lead's 6:27 PM GO): 0 conflicts; tsc EXIT 0; veilVignette 6/6; weatherDrift 4/4; `DRAWCHECK_SCENARIOS=3-1,3-1-sky`
-PASS with ALL FOUR played (32-33 counted frames each, 196 platforms = seed 9): 3-1-sky sideways 6.74 (was 7.74), upright 7.09; 3-1
-sideways 5.67, upright 6.17 (logs/sky-*-7b07986ea*.txt). Open: the reds named below (engine-line lane), the drawcheck gate defect.
+## EXACT NEXT STEP (stamped Fri Dec  4 21:33 EST 2026 (draft) by `TZ=America/New_York date`)
+STOPPED for the night by the lead's 8:47 PM word (Matt wraps at 10 PM). t-w3 code head **7b07986ea** (the sky fix merged; logs on top,
+pushed). STEP 5 ON 7b07986ea IS DONE: all six shards have totals (5 and 6 were CUT by the job's 2-hour limit at 8:29 PM and re-run alone),
+every red labelled in the table below; no test edited. NEXT (tomorrow, the lead's word): the whole suite once more on ENG-REDS's merged
+head (ENG-REDS: session_01FhBbYJzrXcqmVoinDKPCvk, branch t-eng-reds), on a frozen worktree, EACH SHARD ITS OWN BACKGROUND JOB (2-hour cap
+each) and nothing else on the box while it runs; then this table again, every red named KNOWN or NEW against it. Open, not mine: every red
+below (ENG-REDS: dark :481 sent 8:13 PM with its first bad commit 519b26859); the drawcheck gate defect (PASS on 0 scenarios; the lead logged
+it). World 1: shipped stages unmoved on t-w3 (lockall 80 builds identical 8b9b7279a..7b07986ea); main differs at 1-4, 1-8 from release-0.10.6.
 
 ## Step 2: the reds of the landed line, named (the lead's 4:24 PM GO; no test edited; logs/reds/)
 | file | red | label | proof |
@@ -123,8 +125,8 @@ story card's canvas, not the stage (logs/firstframe-INVALID-story-card-timed.txt
 | 2 | 821 tests, 816 pass, 5 fail, 0 todo; EXIT 1 end Fri Dec  4 19:05:20 EST 2026 | logs/step5-7b07986ea/shard-2.txt |
 | 3 | 921 tests, 919 pass, 2 fail, 0 todo; EXIT 1 end Fri Dec  4 19:11:01 EST 2026 | logs/step5-7b07986ea/shard-3.txt |
 | 4 | 809 tests, 809 pass, 0 fail, 0 todo; EXIT 0 end Fri Dec  4 20:12:42 EST 2026 | logs/step5-7b07986ea/shard-4.txt |
-| 5 | **CUT** NO TOTALS (cut): 211 ok, 0 not ok reported before the cut | logs/step5-7b07986ea/shard-5.txt |
-| 6 | **CUT** NO TOTALS (cut): 185 ok, 0 not ok reported before the cut | logs/step5-7b07986ea/shard-6.txt |
+| 5 | 703 tests, 690 pass, 12 fail, 1 todo; EXIT 1 end Fri Dec  4 21:30:22 EST 2026 | logs/step5-7b07986ea/shard-5.txt |
+| 6 | 795 tests, 784 pass, 10 fail, 1 todo; EXIT 1 end Fri Dec  4 21:17:48 EST 2026 | logs/step5-7b07986ea/shard-6.txt |
 
 Every red, labelled (no test edited; labels/ holds each run):
 | shard | test (file:line) | name | label |
@@ -137,17 +139,30 @@ Every red, labelled (no test edited; labels/ holds each run):
 | 2 | src/game/zones.test.ts:76:1 | every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none | KIT LINE, NEW row: first bad 771cfa5ca (KIT-W3a-ak step 7, 3-1 into the listed STAGE_TABLE; 'WIP, NOT green'), merged by c4ba6c442; green on d64312fb2 |
 | 3 | src/game/stageSheets.test.ts:24:1 | every hand-built World 3 stage gets the World 3 props and kit; 3-3 its cats too | KIT LINE, known 12-03 row 15 (w3-caps on 3-3) |
 | 3 | src/game/stageSheets.test.ts:48:1 | a boss lair and a generated stage get only what they draw | KIT LINE, known 12-03 row 15 (3-1 with hand off gets w3-props) |
-| 5 | src/game/gen2/dark.test.ts:481:1 | a RUN off an edge with its OWN dark stop is judged too: Normal roll 22's run off piece 106's left end (699, 56 | t-w3's BASE (dropair), NEW row: first bad 519b26859 (World 3's flown scope 'normal-w3'); green on 0721eec5e, 498acd501, b14816cd2; sent to ENG-REDS (from shard-5-CUT-2h.txt) |
-| 5 | src/game/gen2/sporeBots.test.ts:71:1 | the puff's light: put at the rim with the puff dark, the bot stands until it has been lit 1 s, drops, and land | KIT LINE, known 12-03 row 6 (the draft's roll 1 dark drop at (846, 927)) (from shard-5-CUT-2h.txt) |
-| 5 | src/game/gen2/sporeBots.test.ts:82:1 | put at the rim as the puff's window is closing (lit 2.8 s, 0.4 s left: less than the way down): he does not dr | KIT LINE, known 12-03 row 6 (the draft's roll 1 dark drop at (846, 927)) (from shard-5-CUT-2h.txt) |
-| 5 | src/game/gen2/sporeBots.test.ts:90:1 | PLANT the puff's light off: the bot waits at the rim forever (RED), and darkGaps names the rim (RED) | KIT LINE, known 12-03 row 6 (the draft's roll 1 dark drop at (846, 927)) (from shard-5-CUT-2h.txt) |
-| 5 | src/game/gen2/sporeBots.test.ts:96:1 | the laid row's verdicts: darkGaps keeps the puff's 3.2 s window; the light off, it names the rim; no warn, lev | KIT LINE, known 12-03 row 6 (the draft's roll 1 dark drop at (846, 927)) (from shard-5-CUT-2h.txt) |
-| 5 | src/game/gen2/sporeBots.test.ts:113:1 | the bot's wait for a clocked light REMOVED (noGlowWait, rule 21's plant): put at the rim with the puff dark, h | KIT LINE, known 12-03 row 6 (the draft's roll 1 dark drop at (846, 927)) (from shard-5-CUT-2h.txt) |
-| 5 | src/game/gen2/sporeBots.test.ts:125:1 | flown (3-1.md 'A drop on a puff's light'): from a stand 30 px from the rim, a press that sees the landing lit  | KIT LINE, known 12-03 row 6 (the draft's roll 1 dark drop at (846, 927)) (from shard-5-CUT-2h.txt) |
-| 5 | src/game/gen2/sporeBots.test.ts:157:1 | the brick lays it: the recipe is zones.ts's data (SPORE, 3-1's beat), and the glowworms' dark the brick lays o | KIT LINE, known 12-03 row 6 (the draft's roll 1 dark drop at (846, 927)) (from shard-5-CUT-2h.txt) |
-| 5 | src/game/gen2/towerWallOn.test.ts:35:3 | going down, an end no catch fits under, 146 px from the right side, runs on into that wall (R-165.668, the kit | THORN 34861eb7c, NEW: green on b14816cd2 and 56831c3f2, red on 3cd147ebc (old list) and 81463da0d (from shard-5-CUT-2h.txt) |
-| 5 | src/game/gen2/towerWallOn.test.ts:35:3 | going down, an end no catch fits under, 146 px from the left (mirrored) side, runs on into that wall (R-165.66 | THORN 34861eb7c, NEW: green on b14816cd2 and 56831c3f2, red on 3cd147ebc (old list) and 81463da0d (from shard-5-CUT-2h.txt) |
-| 5 | src/game/gen2/worlds/w1Arc19.test.ts:191:1 | R-165.312: raw seed 1 keeps the roost boa on its roost (flag placer) # TODO R-165.312: the flag placer, an eng | TODO (counts in no fail total): R-165.312, the flag placer (from shard-5-CUT-2h.txt) |
+| 5 | src/game/gen2/dark.test.ts:481:1 | a RUN off an edge with its OWN dark stop is judged too: Normal roll 22's run off piece 106's left end (699, 56 | t-w3's BASE (dropair), NEW row: first bad 519b26859 (World 3's flown scope 'normal-w3'); green on 0721eec5e, 498acd501, b14816cd2; sent to ENG-REDS |
+| 5 | src/game/gen2/sporeBots.test.ts:71:1 | the puff's light: put at the rim with the puff dark, the bot stands until it has been lit 1 s, drops, and land | KIT LINE, known 12-03 row 6 (the draft's roll 1 dark drop at (846, 927)) |
+| 5 | src/game/gen2/sporeBots.test.ts:82:1 | put at the rim as the puff's window is closing (lit 2.8 s, 0.4 s left: less than the way down): he does not dr | KIT LINE, known 12-03 row 6 (the draft's roll 1 dark drop at (846, 927)) |
+| 5 | src/game/gen2/sporeBots.test.ts:90:1 | PLANT the puff's light off: the bot waits at the rim forever (RED), and darkGaps names the rim (RED) | KIT LINE, known 12-03 row 6 (the draft's roll 1 dark drop at (846, 927)) |
+| 5 | src/game/gen2/sporeBots.test.ts:96:1 | the laid row's verdicts: darkGaps keeps the puff's 3.2 s window; the light off, it names the rim; no warn, lev | KIT LINE, known 12-03 row 6 (the draft's roll 1 dark drop at (846, 927)) |
+| 5 | src/game/gen2/sporeBots.test.ts:113:1 | the bot's wait for a clocked light REMOVED (noGlowWait, rule 21's plant): put at the rim with the puff dark, h | KIT LINE, known 12-03 row 6 (the draft's roll 1 dark drop at (846, 927)) |
+| 5 | src/game/gen2/sporeBots.test.ts:125:1 | flown (3-1.md 'A drop on a puff's light'): from a stand 30 px from the rim, a press that sees the landing lit  | KIT LINE, known 12-03 row 6 (the draft's roll 1 dark drop at (846, 927)) |
+| 5 | src/game/gen2/sporeBots.test.ts:157:1 | the brick lays it: the recipe is zones.ts's data (SPORE, 3-1's beat), and the glowworms' dark the brick lays o | KIT LINE, known 12-03 row 6 (the draft's roll 1 dark drop at (846, 927)) |
+| 5 | src/game/gen2/towerWallOn.test.ts:35:3 | going down, an end no catch fits under, 146 px from the right side, runs on into that wall (R-165.668, the kit | THORN 34861eb7c, NEW: green on b14816cd2 and 56831c3f2, red on 3cd147ebc (old list) and 81463da0d |
+| 5 | src/game/gen2/towerWallOn.test.ts:35:3 | going down, an end no catch fits under, 146 px from the left (mirrored) side, runs on into that wall (R-165.66 | THORN 34861eb7c, NEW: green on b14816cd2 and 56831c3f2, red on 3cd147ebc (old list) and 81463da0d |
+| 5 | src/game/gen2/worlds/w1Arc19.test.ts:191:1 | R-165.312: raw seed 1 keeps the roost boa on its roost (flag placer) # TODO R-165.312: the flag placer, an eng | TODO (counts in no fail total) |
+| 5 | src/game/gen2/worlds/w3Tower.test.ts:109:1 | every c and b beat of 3-1 is laid by the tower bricks of its kind, and every brick is laid and counted (4 seed | INHERITED (step 2): red on 56831c3f2 and on 34861eb7c alone, the same text |
+| 5 | src/game/gen2/worlds/w3Tower.test.ts:123:1 | PLANTED: a brick taken out of the pool is counted by no roll, and the beat is laid by its other shape | INHERITED (step 2): red on 56831c3f2 and on 34861eb7c alone, the same text |
+| 6 | src/game/gen2/darkBots.test.ts:611:1 | the way down off a walled catch goes off its OPEN end: every vine foot on a catch with one end walled and the  | NEW: red on 81463da0d and 56831c3f2, green on b14816cd2 (t-ready-31); first bad between t-ready-31 and 56831c3f2 on t-w3: being named on 49e81fbf2, caeaa4324, fa4c9269e |
+| 6 | src/game/gen2/darkBots.test.ts:680:1 | a dark stop at an end that is two rims waits for the rim not yet lit: Normal roll 22's piece 106, its own rim  | NEW: red on 81463da0d and 56831c3f2, green on b14816cd2 (t-ready-31); first bad between t-ready-31 and 56831c3f2 on t-w3: being named on 49e81fbf2, caeaa4324, fa4c9269e |
+| 6 | src/game/gen2/darkBots.test.ts:706:1 | going down, a ledge over him is a step up only where the way rises: at Normal roll 19's dip, the way level acr | NEW: red on 81463da0d and 56831c3f2, green on b14816cd2 (t-ready-31); first bad between t-ready-31 and 56831c3f2 on t-w3: being named on 49e81fbf2, caeaa4324, fa4c9269e |
+| 6 | src/game/gen2/lureBots.test.ts:91:1 | RING TO CALL: the adult rings the stone as the patch puffs, the ocelot is chased off, he passes unhurt; PLANT  | NEW: red on 81463da0d and 56831c3f2, green on b14816cd2 (t-ready-31); first bad between t-ready-31 and 56831c3f2 on t-w3: being named on 49e81fbf2, caeaa4324, fa4c9269e |
+| 6 | src/game/gen2/lureBots.test.ts:105:1 | RING TO CALL, every tier on Normal (the kid's thumb never lets go: he rings on the move, then backs off); PLAN | NEW: red on 81463da0d and 56831c3f2, green on b14816cd2 (t-ready-31); first bad between t-ready-31 and 56831c3f2 on t-w3: being named on 49e81fbf2, caeaa4324, fa4c9269e |
+| 6 | src/game/gen2/lureBots.test.ts:119:1 | RING TO CALL, every tier on Easy (the toy read off the Easy build): each RINGS and passes the call unhurt with | NEW: red on 81463da0d and 56831c3f2, green on b14816cd2 (t-ready-31); first bad between t-ready-31 and 56831c3f2 on t-w3: being named on 49e81fbf2, caeaa4324, fa4c9269e |
+| 6 | src/game/gen2/lureBots.test.ts:131:1 | THE CALL's rule, PLANTED: the luck clear (lureHarness.ts luckSection: the toy's prowler's round the whole floo | NEW: red on 81463da0d and 56831c3f2, green on b14816cd2 (t-ready-31); first bad between t-ready-31 and 56831c3f2 on t-w3: being named on 49e81fbf2, caeaa4324, fa4c9269e |
+| 6 | src/game/gen2/lureBots.test.ts:187:3 | BAIT AND CLIMB, every tier on Normal: he drops loud as the patch glows, the ocelot comes to his landing and th | NEW: red on 81463da0d and 56831c3f2, green on b14816cd2 (t-ready-31); first bad between t-ready-31 and 56831c3f2 on t-w3: being named on 49e81fbf2, caeaa4324, fa4c9269e |
+| 6 | src/game/gen2/lureBots.test.ts:187:3 | BAIT AND CLIMB, every tier on Easy: he drops loud as the patch glows, the ocelot comes to his landing and the  | NEW: red on 81463da0d and 56831c3f2, green on b14816cd2 (t-ready-31); first bad between t-ready-31 and 56831c3f2 on t-w3: being named on 49e81fbf2, caeaa4324, fa4c9269e |
+| 6 | src/game/gen2/worlds/w1Chain.test.ts:171:1 | built: World 1's chain row over a PAINTED thorn hollow on Normal (banks reach down to its floor, w1Pits finds  | THORN 411f3f598 (first bad; parent 8b9b7279a good): the TOY build (toyCfg 5-7 + toyKit + W1_CHAIN_SECTIONS[1] + THORN_ROW) loses its thorn hollow on Normal; the test and w1Pits unchanged. SHIPPED World 1 unmoved on t-w3: lockall 1-1..1-10, 80 builds, identical 8b9b7279a = 411f3f598 = 7b07986ea (main differs at 1-4, 1-8 from release-0.10.6's own line, 0721eec5e) |
+| 6 | src/game/w4RealReach.test.ts:26:3 | 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded # TODO the engine's w | TODO (counts in no fail total) |
 
 Also named today, outside this suite's globs (tools/): libstage test 3 INHERITED (libstage's clean vs the list search); finishProbe
 test 3 THORN 8ff568bf on the dropair base (step 2 table above).
@@ -156,6 +171,14 @@ test 3 THORN 8ff568bf on the dropair base (step 2 table above).
 - 3-1 Normal's seed walk (ENG-THORN, ENG-ROUTE-a): see step 4.
 
 ## Slips (mine)
+- 6:29 PM: launched step 5's six shards inside a 30-minute Monitor, which would have killed them at its expiry; stopped in seconds
+  (logs discarded, noted in step5-7b07986ea/README.txt) and relaunched as a background job.
+- 7:05-8:29 PM: ran label runs and bisects beside three shards on 4 cores (load 11-14); shards 5 and 6 ran past the background job's
+  2-hour limit and were CUT (shard-{5,6}-CUT-2h.txt), then re-run alone (both done by 9:30 PM). Countermeasure: a suite's shards run each
+  as its own background job, and nothing else runs on the box while a suite runs.
+- 9:31 PM: first ran shard 6's darkBots/lureBots labels on ENG-THORN's own commits (34861eb7c, 411f3f598), which lack t-ready-31's fixes
+  for those files, so both failed at setup ('draft: 3-1 has no draft row'): not labels (s6b-*-NOT-A-LABEL.txt); re-run on t-w3's merges.
+- 6:28 PM: stamped this report "18:28:38", a typed time; corrected to date's reading 18:27:58 in the next commit.
 - 1:50 and 2:03 PM ET: told the lead every 3-1 refusal on 8ff568bf and t-w3 was 'no way to the exit', reading seedlist's count line, which
   labels EVERY finish-probe refusal that way (the probe also refuses by 'the first climb-down is not an introduce'). Corrected at 2:38 PM;
   the runs that logged reasons (b14816cd2, bc43db166) used a scratch copy of seedlist.ts that prints each refusal.
