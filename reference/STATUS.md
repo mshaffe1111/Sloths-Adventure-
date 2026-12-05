@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 4:06 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 4:18 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -26,8 +26,12 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
    (every step, clipcheck 'PASS (83 known)', kbdcheck PASS), drawcheck, seedplan, paintcheck 0/1/2, seedlists 2-6, ALL 6 TEST SHARDS
    (4,760 tests, 0 fail, 3 todo). Running: rolled, seedlists 1 (3-1 alone; the lead's uncut backup of the same check on his idle box
    since 3:59; REL's local one was CUT at 90 min on a loaded box, not a result). 3-1-sky upright drawImageScreens 6.90 of 7.5 (REL).
-   castBots 3-2 PASS, 9 rows, 0 under the 120 s floor (REL); 3-1 seeds 1-20 running. funcheck FAIL 22: identical line for line on
-   main, World 1 only, in no workflow: ACCEPTED 4:04 as known-red, named in the PR. COV31's docs-only 97d190d5c stays OUT (ruled 3:33: nothing touches the frozen head unless
+   ALL GREEN but seedlists 1 (rolled SUCCESS 43.9 of 60 min). castBots 3-2 PASS, 9 rows, 0 under 120 s (REL). castBots 3-1 (REL,
+   CHECKED on 3 trees): 360/360 at the shrine, every harm a pit, none under 2:00; its 0-rescue PASS is 0/20 per row on the frozen head
+   AND on Matt's played link 7b07986ea (Normal lives 169 vs 165): the bots do not wait for the glow. ACCEPTED 4:18. funcheck FAIL 22:
+   identical on main, World 1 only, in no workflow: ACCEPTED 4:04 as known-red, named in the PR.
+   AFTER THE RELEASE (logged, not this release): castBots gets a glow-waiting bot; trace 3-1's 9 new stuck lines (level.md rule 28);
+   split 3-1's one list check (its CI time is near the cap). COV31's docs-only 97d190d5c stays OUT (ruled 3:33: nothing touches the frozen head unless
    a red needs a fix). Watch: drawcheck's 3-1-sky upright screens (7.24-7.4 vs the 7.5 limit) and seedlists 1's time.
 2. ENG-33B session_01FhBbYKcSSPbNvsR8HNF3DJ (Fable high): its draw fix is in the head (ring of ground squares + cloud glitter on the
    cached glow). Held until the record run ends (a drawcheck red comes back to it); then archived.
