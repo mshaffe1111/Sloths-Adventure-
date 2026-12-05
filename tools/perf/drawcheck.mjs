@@ -1,7 +1,8 @@
 /**
  * The draw check (PERFORMANCE-RULES.md §8.1): a gate step that fails when the per-frame drawing path breaks the limits in limits.json.
  *
- *   node tools/perf/drawcheck.mjs            (about 6 minutes; exit 1 on a breach, 2 when a scenario could not be played)
+ *   node tools/perf/drawcheck.mjs            (about 6 minutes; exit 1 on a breach, 2 when a scenario could not be played or was
+ *                                             asked for and not played at all: an unknown name plays nothing, drawcheck.test.mjs)
  *   DRAWCHECK_VERBOSE=1 node tools/perf/drawcheck.mjs   (also prints every worst-spot number, to set the limits)
  *   DRAWCHECK_RESULTS=/tmp/drawcheck-xxxx node tools/perf/drawcheck.mjs   (judges a run's saved results again, in seconds)
  *   DRAWCHECK_SCENARIOS=3-2 node tools/perf/drawcheck.mjs   (one stage alone, the same limits)
@@ -63,15 +64,20 @@ const METRICS = {
   shrunkOver2_5x: { frame: (f) => f.shrunk, site: (s) => s.n['shrunk>2.5x'] || 0 },
 };
 
-let breaches = 0, broken = 0;
+let breaches = 0, broken = 0, playedCount = 0;
 const report = [];
 for (const orient of ['port', 'land']) {
   const file = path.join(out, `${orient}.json`);
   if (!fs.existsSync(file)) { console.log(`\n✗ ${orient}: the harness wrote no results`); broken++; continue; }
   const { results } = JSON.parse(fs.readFileSync(file, 'utf8'));
+  // every scenario asked for must be answered in this orientation: a name the harness does not know plays nothing and writes an
+  // empty list, which used to read as PASS (REL-W3, 2026-12-04). A scenario answered twice does not stand in for a missing one.
+  const seen = new Set();
+  for (const id of SCENARIOS) if (!results.some((r) => r.scenario === id)) { console.log(`\n✗ ${id} ${orient}: asked for, not played (the harness returned no result for it; is the name right?)`); broken++; }
   for (const r of results) {
     const name = `${r.scenario} ${orient}`;
     if (r.error || !r.frames || !r.frames.length) { console.log(`\n✗ ${name}: could not be played (${(r.error || 'no frames').slice(0, 160)})`); broken++; continue; }
+    if (SCENARIOS.includes(r.scenario) && !seen.has(r.scenario)) { seen.add(r.scenario); playedCount++; }
     const [cw, ch] = (r.spots[0]?.canvas || '1x1').split('x').map(Number);
     const px = cw * ch;
     const main = r.sites.filter((s) => s.target === 'main');
@@ -108,5 +114,9 @@ for (const orient of ['port', 'land']) {
   }
 }
 console.log('\n' + report.join('\n'));
+const askedCount = SCENARIOS.length * 2;
+// (belt and braces: the count itself is judged, so no path above can pass on fewer results than asked)
+if (playedCount < askedCount && !broken) broken++;
+console.log(`\nplayed ${playedCount} of ${askedCount} asked (scenario x orientation)`);
 console.log(`\n${breaches ? `FAIL: ${breaches} breach(es)` : broken ? 'FAIL: some scenarios could not be played' : 'PASS'} (${Math.round((Date.now() - t0) / 1000)} s; raw results in ${out})`);
 process.exit(breaches ? 1 : broken ? 2 : 0);
