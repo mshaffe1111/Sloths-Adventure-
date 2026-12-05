@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 1:12 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 1:44 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -20,13 +20,16 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
   once on the merged head, each shard its own job; the lead plays 3-1 and 3-2 to the exit; Matt's link republished; his "push".
 
 ## Lanes now (base eeab43867). The morning: `reference/archive/status/2026-12-05-morning.md`; to 12:41 PM: `2026-12-05-midday.md`
-1. ENG-31FIX session_01FhBbYKVf8wC2jm4FSrEPUA (Fable high), t-eng-31fix head c0707eea3, `briefs-1205/eng-31fix.txt`. Every red has an
+1. ENG-31FIX session_01FhBbYKVf8wC2jm4FSrEPUA (Fable high), t-eng-31fix head bcc1e31dc, `briefs-1205/eng-31fix.txt`. Every red has an
    accepted fix (lead read the diffs, CHECKED): C head-room + seam, E dropColumns, F baked glow, D(c) the pick draws min(3, live-1) and
    root-down + cap-down out of 3-1's pool, :180 per-stage rule replaced by population bounds, towerMend FIRST == OUT, the hand-built hop
-   toy. Second lock: CHANGED 8 = 3-1 normal/easy 1-4 only. NOW the 3-1 list RE-PROVE (4 parts of 43 seeds). 1:12 PM (REPORTED, its own
-   tool output read by the lead): part 0 33 kept of 43, part 3 32 of 43 (finish probe refused 10 and 11 seeds while searching; every
-   kept roll has its climb-down floor both settings); parts 1 and 2 running; darkBots 42/42, w3Tower 13/13, stageQuality 25/25 on
-   c0707eea3. Next: combine, re-pick, `seedlist 3-1 --check` (100/100 both settings, refused 0), the 4 w3.test reds. Hard stop ~6:34 PM.
+   toy. Second lock: CHANGED 8 = 3-1 normal/easy 1-4 only. 1:16 PM LIST RE-PROVED (REPORTED, its tool lines): f4b9b3b9b, 80 of the old
+   100 kept + 20 fresh, 131 seeds tried for 100 (before: 156); stand-in index 1 seed 9; w3Tower 13/13, darkBots 42/42, stageQuality
+   25/25. Head bcc1e31dc (+ worldVerdicts' darkGaps plant made live by the zone, not the index; lead read the diff, ACCEPTED). 1:43 PM
+   FOUND: two dead-end shapes the lay makes after D (seed 7 a catch over a fungus-steps lip; seed 2 a turn trunk's 6 px seam), both
+   refused by the finish probe, so none is listed. RULED: NOT today; one named engine job; E's '0 no way' withdrawn by name; the report
+   must cite by file and line that 3-1 plays ONLY listed seeds. Running: seedlist 3-1 --check, the 48 importers, the listed layouts'
+   draw check, REPORT.md. Then STOP; the lead archives it and starts REL-31. Hard stop ~6:34 PM.
 2. ENG-33B session_01FhBbYKcSSPbNvsR8HNF3DJ (Fable high), t-eng-33b. 3-3's pieces K3 K4 K5 K7 on one line (merge 149b37bc0). K6 at
    c5ea3580d (stills 3a3aec6f3): the giant 5x his height, one line of prints, shadows, knock-back, camera; frogs sit IN its prints and hop
    only on a new print, respawn moves none (four plants red; 195/195 REPORTED). Lead opened 3 stills (CHECKED): upright the walk shows legs
@@ -34,8 +37,10 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
    (the eased-out camera draws World 3's baked glows and rain over 2.5x small; 765 of 953 from envPlants glowDot + scenery renderWeather).
    1:00 PM ruled (A): the root fix, smaller baked copies picked by drawn size; bar: same picture (3 spots before/after + pixel numbers),
    plant red, whole drawcheck alone, importers, generality; lock and the unit suite on c5ea3580d stand if no layout file is touched. Lock
-   x2 and the unit suite (~3 PM) running. Report after lock + drawcheck; session stays up until the suite lands; then STOP, archive.
-   Hard stop 3:33 PM. SQUASH ON MERGE (an 18 MB PNG commit).
+   x2 run on c5ea3580d: 102/102 unchanged twice (REPORTED). 1:28 PM THE FIX fdfc2bf64 (glow.ts copies picked by drawn size; also the
+   embers, kept by the lead: 9-1 sideways had 62 shrunk a frame the gate never saw): 3-3 eased out 47.5 -> 10.0, plant red 45.75;
+   pixel difference max 4 of 255 (3-3), 1 (3-1, 6-1), 0 (1-1); lead opened the 3-3 and 9-1 pairs, no difference (CHECKED). ACCEPTED.
+   Running: the whole drawcheck, the unit suite (~3 PM). Then STOP, archive. Hard stop 3:33 PM. SQUASH ON MERGE (an 18 MB PNG commit).
 3. ART-33 session_01FhBbYMwoKfxfqBzMPJGh66 (Opus high), t-art-33. BLOCKED, $0: every Hugging Face call waits on a human approval nobody
    answers. Spec ready (33 takes, ~61 GPU-min, ~$2.8, giant first). ASKED MATT 10:01 and again 12:46: A allow rule (recommended) / B he
    approves by hand / C hold. NO ANSWER YET. On an answer: stop at the giant's first takes, show Matt before cutting.
