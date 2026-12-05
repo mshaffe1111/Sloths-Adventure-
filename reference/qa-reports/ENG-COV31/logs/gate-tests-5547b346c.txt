@@ -1,0 +1,125 @@
+TAP version 13
+# Subtest: the vocabulary is read from the code: a new ZoneKind with no table entry fails (a)
+ok 1 - the vocabulary is read from the code: a new ZoneKind with no table entry fails (a)
+  ---
+  duration_ms: 219.913591
+  type: 'test'
+  ...
+# Subtest: beats.ts's families are its off() labels: addAs, a 'beat:' literal and a span's label; a zone span passes its own
+ok 2 - beats.ts's families are its off() labels: addAs, a 'beat:' literal and a span's label; a zone span passes its own
+  ---
+  duration_ms: 0.44061
+  type: 'test'
+  ...
+# Subtest: a symbol the table names must resolve: a renamed channel fails (e)
+ok 3 - a symbol the table names must resolve: a renamed channel fails (e)
+  ---
+  duration_ms: 89.676047
+  type: 'test'
+  ...
+# Subtest: a piece a built stage uses needs a bot AND a channel, or a known-list entry for the missing half (b)
+ok 4 - a piece a built stage uses needs a bot AND a channel, or a known-list entry for the missing half (b)
+  ---
+  duration_ms: 159.635764
+  type: 'test'
+  ...
+# Subtest: the known list only shrinks: a covered entry, or one no built stage uses, fails (d)
+ok 5 - the known list only shrinks: a covered entry, or one no built stage uses, fails (d)
+  ---
+  duration_ms: 157.128562
+  type: 'test'
+  ...
+# Subtest: the meter refuses a piece it has no channel for: unpriced throws, a known one keeps its old price; a refusal is a fault (c)
+ok 6 - the meter refuses a piece it has no channel for: unpriced throws, a known one keeps its old price; a refusal is a fault (c)
+  ---
+  duration_ms: 82.134501
+  type: 'test'
+  ...
+# Subtest: on real stages: a stage with an unpriced piece is refused (4-2's wind), never a flat 2; 1-4's known crumbling branch keeps its 2 bits, marked
+ok 7 - on real stages: a stage with an unpriced piece is refused (4-2's wind), never a flat 2; 1-4's known crumbling branch keeps its 2 bits, marked
+  ---
+  duration_ms: 3086.548108
+  type: 'test'
+  ...
+# Subtest: a water wheel's bucket is the wheel's piece (move:wheel), not a moving floor; with no rideWheel bot the gate still FAILS (b)
+ok 8 - a water wheel's bucket is the wheel's piece (move:wheel), not a moving floor; with no rideWheel bot the gate still FAILS (b)
+  ---
+  duration_ms: 193.692958
+  type: 'test'
+  ...
+# Subtest: the toy is the dark's own: gen2/dark.ts reads the ledge's right end as a rim whose landing's glowworm sleeps
+ok 9 - the toy is the dark's own: gen2/dark.ts reads the ledge's right end as a rim whose landing's glowworm sleeps
+  ---
+  duration_ms: 1.46348
+  type: 'test'
+  ...
+# Subtest: darkOpen: the rule's own reaction at its stopping distance or under, and the spare room past it at a run on top
+ok 10 - darkOpen: the rule's own reaction at its stopping distance or under, and the spare room past it at a run on top
+  ---
+  duration_ms: 0.281872
+  type: 'test'
+  ...
+# Subtest: a stop at a sleeping rim is one press against a deadline on the room the laid stage gives; a retry; the zone's beat adds nothing
+ok 11 - a stop at a sleeping rim is one press against a deadline on the room the laid stage gives; a retry; the zone's beat adds nothing
+  ---
+  duration_ms: 2.283148
+  type: 'test'
+  ...
+# Subtest: less room reads harder, never past the rule's own reaction; Easy never over Normal
+ok 12 - less room reads harder, never past the rule's own reaction; Easy never over Normal
+  ---
+  duration_ms: 0.99617
+  type: 'test'
+  ...
+# Subtest: a hurt floor under the rim makes a blind step off cost a heart (the stage's own heartFalls), soft where it is soft
+ok 13 - a hurt floor under the rim makes a blind step off cost a heart (the stage's own heartFalls), soft where it is soft
+  ---
+  duration_ms: 0.202567
+  type: 'test'
+  ...
+# Subtest: a dark with no stop on the route asks nothing; a stage with no dark asks nothing
+ok 14 - a dark with no stop on the route asks nothing; a stage with no dark asks nothing
+  ---
+  duration_ms: 0.149891
+  type: 'test'
+  ...
+# Subtest: planted: a dark the channel cannot read is refused (UnpricedPiece), never priced as nothing
+ok 15 - planted: a dark the channel cannot read is refused (UnpricedPiece), never priced as nothing
+  ---
+  duration_ms: 0.7167
+  type: 'test'
+  ...
+# Subtest: a rim whose landing is lit on a clock is a window he waits for: the rule's go window (lit, less DARK_AHEAD) out of the period
+ok 16 - a rim whose landing is lit on a clock is a window he waits for: the rule's go window (lit, less DARK_AHEAD) out of the period
+  ---
+  duration_ms: 0.634833
+  type: 'test'
+  ...
+# Subtest: a spore cloud is a timed crossing on its own clock: the clear spell less his time in it, out of the period; a miss only slows him
+ok 17 - a spore cloud is a timed crossing on its own clock: the clear spell less his time in it, out of the period; a miss only slows him
+  ---
+  duration_ms: 0.771983
+  type: 'test'
+  ...
+# Subtest: 3-1 end to end (seed 1, both settings): scored, its dark priced stop by stop on the rule's numbers, its spore clouds on their clocks
+ok 18 - 3-1 end to end (seed 1, both settings): scored, its dark priced stop by stop on the rule's numbers, its spore clouds on their clocks
+  ---
+  duration_ms: 3739.882547
+  type: 'test'
+  ...
+# Subtest: planted: the coverage table without the dark's or the spore's channel or bot is a coveragecheck fault on a stage that lays them
+ok 19 - planted: the coverage table without the dark's or the spore's channel or bot is a coveragecheck fault on a stage that lays them
+  ---
+  duration_ms: 768.286758
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6026.760532
+EXIT 0

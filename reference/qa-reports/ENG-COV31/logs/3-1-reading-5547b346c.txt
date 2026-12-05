@@ -1,0 +1,24 @@
+3-1 normal 1: 2.61 min, bits 51.2, points 26.3, mean 10.1, peak 29.6; dark-stop 19 (0.65..2.12 bits, costs retry,heart), dark-wait 0 (-), spore 4 (1.42..1.48); count {"dark-stop":19,"single":13,"climb":9,"double":1,"hazard":4,"bounce":1}
+     dark-stop x 1045 0.79 bits retry: stands at a dark rim until the glowworms over the landing wake: room 405 px on its piece (the rule's stop 97 px): 1.38 s to stand
+     dark-stop x 78 0.65 bits retry: stands at a dark rim until the glowworms over the landing wake: room 513 px on its piece (the rule's stop 97 px): 1.76 s to stand
+     dark-stop x 270 1.22 bits retry: stands at a dark rim until the glowworms over the landing wake: room 226 px on its piece (the rule's stop 97 px): 0.75 s to stand
+     dark-stop x 1125 1.96 bits retry: stands at a dark rim until the glowworms over the landing wake: room 111 px on its piece (the rule's stop 97 px): 0.35 s to stand
+     hazard x 706 1.45 bits retry: spore cloud: clear 4.20s of 6.40s, 0.52s in its way: open 3.68s (a miss only slows him)
+     hazard x 768 1.48 bits retry: spore cloud: clear 4.20s of 6.40s, 0.64s in its way: open 3.56s (a miss only slows him)
+     hazard x 477 1.46 bits retry: spore cloud: clear 4.20s of 6.40s, 0.54s in its way: open 3.66s (a miss only slows him)
+     hazard x 693 1.42 bits retry: spore cloud: clear 4.20s of 6.40s, 0.38s in its way: open 3.82s (a miss only slows him)
+3-1 normal 2: 2.71 min, bits 65.4, points 45.8, mean 16.9, peak 44.5; dark-stop 23 (0.73..2.12 bits, costs heart,retry), dark-wait 0 (-), spore 4 (1.46..1.48); count {"dark-stop":23,"single":14,"climb":9,"double":2,"hazard":4,"bounce":1}
+3-1 normal 3: 2.65 min, bits 54.1, points 23, mean 8.7, peak 20.6; dark-stop 23 (0.73..2.12 bits, costs heart,retry), dark-wait 0 (-), spore 3 (1.42..1.47); count {"dark-stop":23,"single":20,"climb":6,"hazard":3,"bounce":1}
+3-1 easy 1: 2.57 min, bits 52.9, points 24.4, mean 9.5, peak 21.6; dark-stop 19 (0.70..1.62 bits, costs retry,soft), dark-wait 1 (2.32..2.32), spore 4 (1.44..1.51); count {"dark-stop":19,"single":14,"climb":8,"double":2,"hazard":4,"dark-wait":1}
+     dark-stop x 1045 0.79 bits retry: stands at a dark rim until the glowworms over the landing wake: room 405 px on its piece (the rule's stop 149 px): 1.38 s to stand
+     dark-stop x 78 0.70 bits retry: stands at a dark rim until the glowworms over the landing wake: room 465 px on its piece (the rule's stop 149 px): 1.59 s to stand
+     dark-stop x 270 1.22 bits retry: stands at a dark rim until the glowworms over the landing wake: room 226 px on its piece (the rule's stop 149 px): 0.75 s to stand
+     dark-stop x 1125 1.62 bits retry: stands at a dark rim until the glowworms over the landing wake: room 111 px on its piece (the rule's stop 149 px): 0.48 s to stand
+     dark-wait x 769 2.32 bits soft: waits at a dark rim for the landing's light on its clock: lit 3.20s of 6.40s, go 1.60s (the rule's 1.6 s read first)
+     hazard x 808 1.50 bits retry: spore cloud: clear 4.20s of 6.40s, 0.72s in its way: open 3.48s (a miss only slows him)
+     hazard x 912 1.51 bits retry: spore cloud: clear 4.20s of 6.40s, 0.73s in its way: open 3.47s (a miss only slows him)
+     hazard x 573 1.50 bits retry: spore cloud: clear 4.20s of 6.40s, 0.70s in its way: open 3.50s (a miss only slows him)
+     hazard x 974 1.44 bits retry: spore cloud: clear 4.20s of 6.40s, 0.48s in its way: open 3.72s (a miss only slows him)
+3-1 easy 2: 2.86 min, bits 62.4, points 32.1, mean 11.3, peak 36.6; dark-stop 22 (0.80..1.62 bits, costs retry,soft), dark-wait 1 (2.32..2.32), spore 6 (1.45..1.50); count {"dark-stop":22,"single":16,"climb":7,"double":2,"hazard":6,"dark-wait":1}
+3-1 easy 3: 2.75 min, bits 50.2, points 19.3, mean 7, peak 21.4; dark-stop 22 (0.44..1.62 bits, costs retry,soft), dark-wait 1 (2.32..2.32), spore 4 (1.47..1.50); count {"dark-stop":22,"single":17,"climb":4,"hazard":4,"dark-wait":1,"double":1}
+EXIT 0
