@@ -48,7 +48,13 @@ test("the dark's skill holds a running JUMP too: the expert running at a hop rim
   //  read) he jumps over it dark)
   // (ENG-31FIX 12-05, FOUND BY ITS SHAPE: the tower's lay moved roll 4 (the head-room rule, the drop column) and its rim at (808, 5980)
   //  is gone. The toy is a PLACE: a hop rim (no drop) whose landing's light is asleep and not yet woken, with 160 px of its own piece
-  //  behind it for the run-up. Roll 4 first (its old home), then rolls 1-12 in order; the first such rim is the toy's, either way he faces)
+  //  behind it for the run-up. Roll 4 first (its old home), then rolls 1-12 in order; the first such rim is the toy's, either way he
+  //  faces. The bar is the old one (nothing gone over dark) and that he DID go over a rim in the run.
+  //  NAMED PLAINLY: the plant in this test's name is not live on today's lay. With glowJump not read (a scratch edit) the expert went
+  //  over NO rim dark on 45 such rims (rolls 4, 1, 2, 3, 5), nor on 33 with startJump's jumpOver not read as well (noJumpFlight): his
+  //  walking stop (glowWait) holds him at each. The header above recorded the same of 4 of 5 real rows on the lay before. The jump
+  //  hold's own proof is the double toy below (noJumpFlight); a hand-built rim for glowJump alone is owed:
+  //  reference/qa-reports/ENG-31FIX/logs/darkBots-hoprim-search.txt, -search2.txt)
   rollByNumber(DRAFT);
   const { firstTimer, FT_EXPERT } = await import('../../../tools/inspect/firsttimer.ts');
   const { darkRims } = await import('./dark.ts');
@@ -68,8 +74,9 @@ test("the dark's skill holds a running JUMP too: the expert running at a hop rim
     } });
     tried.push(roll);
     if (!rim) continue;
-    console.log(`HOP RIM counts: found on Normal roll ${roll} (${tried.length} roll(s) tried): the rim at (${rim.x}, ${Math.round(rim.y)}) facing ${rim.dir > 0 ? 'right' : 'left'}, its light asleep`);
+    console.log(`HOP RIM counts: found on Normal roll ${roll} (${tried.length} roll(s) tried): the rim at (${rim.x}, ${Math.round(rim.y)}) facing ${rim.dir > 0 ? 'right' : 'left'}, its light asleep; rims gone over ${r.dark?.crossed}, dark ${r.dark?.unlit.length}`);
     assert.ok(r.dark, 'he was put running at the hop rim');
+    assert.ok(r.dark.crossed >= 1, `he went over a rim in the run (${r.dark.crossed})`);
     assert.deepEqual(r.dark.unlit, []);
     return;
   }
@@ -585,8 +592,9 @@ test("the lip hold alone holds at the rim's very edge: the turn room off (noTurn
  *  a run of wood (pieces level within 4 px, joined) with exactly one end walled, left past an end, with a later corner at the landing's
  *  height beyond the walled end (the way on turns back under it: towerRoute's dropTo reads toward it first). On 2c2cacaf4 that is roll
  *  32 alone (vine 18, x 1055, onto 211-1143 at y 8232, its left end walled by #176). Planted: towerRoute's dropTo without walledEnd */
-/** the walled runs the last walledCatches() left out because their other end is at the tower's side (no open end to judge) */
-const sided: string[] = [];
+/** the walled runs the last walledCatches() left out of the OPEN-END rule because their other end is at the tower's side (no open end
+ *  to judge); the kid still walks every one of them (walledKid) */
+const sided: Array<{ roll: number; vine: number; top: number; lo: number; hi: number; y: number; walled: -1 | 1; off: { x: number; y: number } }> = [];
 async function walledCatches() {
   rollByNumber(DRAFT);
   const { generateAllLevels } = await import('../worldsData.ts');
@@ -618,12 +626,12 @@ async function walledCatches() {
       //  stands at the wall), so it is no "one end walled, one open": the route can only leave by the end that is left. The thorn lay
       //  (fa4c9269e on) made one: Normal roll 36's catch x 959-1208 at y 7407 run on to the right wall (1208-1280), its left end read
       //  walled by the bough x 764-938 64 px over it (1 px inside his half-width); the kid leaves it by himself, the test below)
-      if (offEnd(walled < 0 ? hi : lo, walled < 0 ? 1 : -1, st.config.levelWidth) === null) { sided.push(`roll ${roll} vine ${v.id} run ${lo}-${hi} y ${q.y}`); return; }
+      const atSide = offEnd(walled < 0 ? hi : lo, walled < 0 ? 1 : -1, st.config.levelWidth) === null;
       const j = c.findIndex((z, i) => i > k && z.y > q.y + 2);
       if (j < 0 || (c[j].x >= lo && c[j].x <= hi)) return;
       const past = (x: number) => (walled < 0 ? x < lo : x > hi);
       if (!c.slice(j + 1).some((z) => Math.abs(z.y - c[j].y) <= 4 && past(z.x))) return;
-      out.push({ roll, vine: v.id, top: v.topY, lo, hi, y: q.y, walled, off: c[j] });
+      (atSide ? sided : out).push({ roll, vine: v.id, top: v.topY, lo, hi, y: q.y, walled, off: c[j] });
     });
   }
   return out;
@@ -631,7 +639,7 @@ async function walledCatches() {
 
 test("the way down off a walled catch goes off its OPEN end: every vine foot on a catch with one end walled and the way on past it, Normal rolls 1-40, is left by the open end (GREEN; planted: dropTo without walledEnd)", () => onDarkToy(async () => {
   const w = await walledCatches();
-  console.log(`WALLED counts: Normal rolls 1-40: ${w.length} catch(es) with one end walled, the other open and the way on past the walled end (${w.map((s) => `roll ${s.roll} vine ${s.vine}`).join(', ') || 'none'}); ${sided.length} more whose other end is at the tower's side (${sided.join('; ') || 'none'})`);
+  console.log(`WALLED counts: Normal rolls 1-40: ${w.length} catch(es) with one end walled, the other open and the way on past the walled end (${w.map((s) => `roll ${s.roll} vine ${s.vine}`).join(', ') || 'none'}); ${sided.length} more whose other end is at the tower's side (${sided.map((s) => `roll ${s.roll} vine ${s.vine} run ${s.lo}-${s.hi} y ${s.y}`).join('; ') || 'none'})`);
   assert.ok(w.length >= 1, 'Normal rolls 1-40 lay a vine onto a catch with one end walled and the way on past that end');
   const bad = w.filter((s) => (s.walled < 0 ? s.off.x < s.lo : s.off.x > s.hi));
   assert.deepEqual(bad.map((s) => `roll ${s.roll} vine ${s.vine} run ${s.lo}-${s.hi} y ${s.y} walled ${s.walled < 0 ? 'left' : 'right'}: off at ${s.off.x},${s.off.y}`), [], 'the route steps off the open end, never the walled one');
@@ -643,7 +651,8 @@ test("the way down off a walled catch goes off its OPEN end: every vine foot on 
  *  On roll 32 the kid first stood turning at the vine's TOP until rescued (977, 8059, 20 s): downEnd's seam rule read the vine's foot as a
  *  point under his run and sent him to its far end (noVineDown, the plant below) */
 async function walledKid(o: { noVineDown?: boolean } = {}) {
-  const w = await walledCatches();
+  // (and the runs the open-end rule leaves out, their other end at the tower's side: he must leave those by himself too, ENG-31FIX)
+  const w = [...(await walledCatches()), ...sided];
   const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
   const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
   return w.map((s) => {

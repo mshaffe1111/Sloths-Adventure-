@@ -1789,3 +1789,428 @@ ok 248 - THE BOTS READ IT (R-165.604 (b) iii): a hurt bed cut into a walk is jum
   duration_ms: 1796.318259
   type: 'test'
   ...
+# Subtest: the toy's twist node holds the puff shelves, and its '\#dark@puff' is laid (no refusal on it)
+ok 249 - the toy's twist node holds the puff shelves, and its '\#dark@puff' is laid (no refusal on it)
+  ---
+  duration_ms: 1141858.944358
+  type: 'test'
+  ...
+# Subtest: each puff shelf carries its spore zone, the shelf is lit by the puff (a clocked light), and the patch is off the rim he waits at
+ok 250 - each puff shelf carries its spore zone, the shelf is lit by the puff (a clocked light), and the patch is off the rim he waits at
+  ---
+  duration_ms: 1.250464
+  type: 'test'
+  ...
+# Subtest: the puff shelves declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 251 - the puff shelves declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.415872
+  type: 'test'
+  ...
+# Subtest: PLANTED: the puff bricks dropped from 3-1's pool -> the twist's '\#dark@puff' is refused by name
+ok 252 - PLANTED: the puff bricks dropped from 3-1's pool -> the twist's '\#dark@puff' is refused by name
+  ---
+  duration_ms: 790074.35831
+  type: 'test'
+  ...
+# BUILT normal 1 w3-31-sig-fungus-steps: 1011-1174 y3042 | 827-1002 y3162 | 659-819 y3294 | 474-649 y3432; drops 120, 132, 138
+# BUILT normal 1 w3-31-sig-spray-drop: 428-610 y3779 | 624-768 y3889 | 829-1096 y4127; drops 110, 238
+# BUILT normal 1 w3-31-sig-root-gap: 317-514 y5231 | 526-738 y5432 | 829-1051 y5432; drops 201, 0
+# BUILT easy 1 w3-31-sig-fungus-steps: 24-187 y3323 | 196-419 y3443 | 427-635 y3575 | 645-868 y3713; drops 120, 132, 138
+# BUILT easy 1 w3-31-sig-spray-drop: 732-914 y4060 | 526-718 y4170 | 150-465 y4408; drops 110, 238
+# BUILT easy 1 w3-31-sig-root-gap: 876-1073 y5512 | 604-864 y5713 | 243-513 y5713; drops 201, 0
+# BUILT normal 2 w3-31-sig-spray-drop: 1044-1240 y3036 | 887-1036 y3146 | 566-828 y3379; drops 110, 233
+# BUILT normal 2 w3-31-sig-root-gap: 135-331 y5147 | 344-559 y5367 | 648-887 y5367; drops 220, 0
+# BUILT normal 2 w3-31-sig-fungus-steps: 753-933 y5718 | 569-741 y5857 | 390-556 y5979 | 214-382 y6101; drops 139, 122, 122
+# BUILT easy 2 w3-31-sig-spray-drop: 24-220 y3317 | 228-425 y3427 | 484-794 y3660; drops 110, 233
+# BUILT easy 2 w3-31-sig-root-gap: 1045-1241 y5428 | 769-1032 y5648 | 393-680 y5648; drops 220, 0
+# BUILT easy 2 w3-31-sig-fungus-steps: 347-527 y5999 | 539-759 y6138 | 772-986 y6260 | 994-1210 y6382; drops 139, 122, 122
+# WIDEST w3-31-sig-fungus-steps: 906 of 1026
+# WIDEST w3-31-sig-root-gap: 876 of 1026
+# WIDEST w3-31-sig-spray-drop: 814 of 1026
+# PLANT normal 1: box v's bricks in S 3 with, 0 without; S short 6 with, 7 without; S asked 17 with, 16 without
+# PLANT easy 1: box v's bricks in S 3 with, 0 without; S short 12 with, 14 without; S asked 23 with, 23 without
+# Subtest: the toy's signature node holds all three of box v's falling bricks, none twice, no refusal names any, each falls and sits in the dark
+ok 253 - the toy's signature node holds all three of box v's falling bricks, none twice, no refusal names any, each falls and sits in the dark
+  ---
+  duration_ms: 1012105.626796
+  type: 'test'
+  ...
+# Subtest: each of box v's built drops is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+ok 254 - each of box v's built drops is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 2.770278
+  type: 'test'
+  ...
+# Subtest: box v's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+, each a different shape
+ok 255 - box v's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+, each a different shape
+  ---
+  duration_ms: 0.566491
+  type: 'test'
+  ...
+# Subtest: PLANTED: box v's three dropped from the toy's pool too -> none is laid, the 3 slots they filled are gone, and the signature goes short
+ok 256 - PLANTED: box v's three dropped from the toy's pool too -> none is laid, the 3 slots they filled are gone, and the signature goes short
+  ---
+  duration_ms: 416369.020137
+  type: 'test'
+  ...
+# BUILT normal 1 w3-31-sig-lip-fall: 1021-1174 y3042 | 824-1012 y3232 | 627-767 y3183 | 402-617 y3451; drops 190, -49, 268
+# BUILT normal 1 w3-31-sig-ledge-leap: 24-196 y3798 | 196-370 y3868 | 370-559 y3935 | 667-895 y4112; drops 70, 67, 177
+# BUILT easy 1 w3-31-sig-lip-fall: 24-177 y3323 | 186-422 y3513 | 479-667 y3464 | 677-940 y3732; drops 190, -49, 268
+# BUILT easy 1 w3-31-sig-ledge-leap: 1084-1256 y4079 | 910-1084 y4149 | 721-910 y4216 | 337-613 y4393; drops 70, 67, 177
+# BUILT normal 2 w3-31-sig-ledge-leap: 134-320 y2777 | 320-499 y2840 | 499-689 y2915 | 801-1035 y3081; drops 63, 75, 166
+# BUILT normal 2 w3-31-sig-lip-fall: 930-1081 y3428 | 729-918 y3626 | 506-657 y3582 | 281-497 y3843; drops 198, -44, 261
+# BUILT easy 2 w3-31-sig-ledge-leap: 1054-1240 y3124 | 875-1054 y3187 | 685-875 y3262 | 291-573 y3428; drops 63, 75, 166
+# BUILT easy 2 w3-31-sig-lip-fall: 245-396 y3775 | 408-645 y3973 | 717-916 y3929 | 925-1189 y4190; drops 198, -44, 261
+# WIDEST w3-31-sig-lip-fall: 984 of 1026
+# WIDEST w3-31-sig-ledge-leap: 978 of 1026
+# PLANT normal 1: box w's bricks in S 2 with, 0 without; S short 7 with, 8 without; S asked 16 with, 16 without
+# PLANT easy 1: box w's bricks in S 2 with, 0 without; S short 14 with, 16 without; S asked 23 with, 24 without
+# Subtest: the toy's signature node holds both of box w's falling bricks, none twice, no refusal names any, each falls and sits in the dark
+ok 257 - the toy's signature node holds both of box w's falling bricks, none twice, no refusal names any, each falls and sits in the dark
+  ---
+  duration_ms: 990111.23387
+  type: 'test'
+  ...
+# Subtest: each of box w's built drops is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+ok 258 - each of box w's built drops is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 1.663162
+  type: 'test'
+  ...
+# Subtest: box w's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+, each a different shape
+ok 259 - box w's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+, each a different shape
+  ---
+  duration_ms: 0.63201
+  type: 'test'
+  ...
+# Subtest: PLANTED: box w's two dropped from the toy's pool too -> none is laid, the 2 slots they filled are gone, and the signature goes short
+ok 260 - PLANTED: box w's two dropped from the toy's pool too -> none is laid, the 2 slots they filled are gone, and the signature goes short
+  ---
+  duration_ms: 250363.04914
+  type: 'test'
+  ...
+# TEACH31 counts: 16 rolls x 3 lines, 0 misses
+#   normal 1: still w3-arrive-3-1 x705 TEACH; drop w3-still-dark-3-1 x724 TEACH; puff w3-ledge x1047 TEACH
+#   easy 1: still w3-arrive-3-1 x705 TEACH; drop w3-still-dark-3-1 x719 TEACH; puff w3-ledge x999 TEACH
+#   normal 2: still w3-arrive-3-1 x709 TEACH; drop w3-still-dark-3-1 x737 TEACH; puff w3-ledge x1041 TEACH
+#   easy 2: still w3-arrive-3-1 x709 TEACH; drop w3-still-dark-3-1 x732 TEACH; puff w3-ledge x993 TEACH
+#   normal 3: still w3-arrive-3-1 x709 TEACH; drop w3-still-dark-3-1 x758 TEACH; puff w3-ledge x1044 TEACH
+#   easy 3: still w3-arrive-3-1 x709 TEACH; drop w3-still-dark-3-1 x754 TEACH; puff w3-ledge x996 TEACH
+#   normal 4: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x784 TEACH; puff w3-ledge x1048 TEACH
+#   easy 4: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x779 TEACH; puff w3-ledge x1000 TEACH
+#   normal 5: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x773 TEACH; puff w3-ledge x1011 TEACH
+#   easy 5: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x769 TEACH; puff w3-ledge x963 TEACH
+#   normal 6: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x772 TEACH; puff w3-ledge x1046 TEACH
+#   easy 6: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x767 TEACH; puff w3-ledge x998 TEACH
+#   normal 7: still w3-arrive-3-1 x713 TEACH; drop w3-still-dark-3-1 x764 TEACH; puff w3-ledge x1032 TEACH
+#   easy 7: still w3-arrive-3-1 x713 TEACH; drop w3-still-dark-3-1 x760 TEACH; puff w3-ledge x984 TEACH
+#   normal 8: still w3-arrive-3-1 x713 TEACH; drop w3-still-dark-3-1 x775 TEACH; puff w3-ledge x870 TEACH
+#   easy 8: still w3-arrive-3-1 x713 TEACH; drop w3-still-dark-3-1 x770 TEACH; puff w3-ledge x822 TEACH
+# TEACH31 DISTANCE counts: 16 rolls x 3 lines, 0 misses
+#   normal 1: still r565->1465 (900, hurts 0); drop r928->2811 (1883, hurts 0); puff r7107->11081 (3974, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 1: still r565->1465 (900, hurts 0); drop r928->2811 (1883, hurts 0); puff r7335->11405 (4070, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 2: still r569->1488 (919, hurts 0); drop r948->2859 (1911, hurts 0); puff r7198->11184 (3986, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 2: still r569->1488 (919, hurts 0); drop r948->2859 (1911, hurts 0); puff r7426->11508 (4082, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 3: still r569->1481 (912, hurts 0); drop r950->2879 (1929, hurts 0); puff r7185->11159 (3974, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 3: still r569->1481 (912, hurts 0); drop r950->2879 (1929, hurts 0); puff r7436->11504 (4068, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 4: still r576->1514 (938, hurts 0); drop r981->2909 (1928, hurts 0); puff r7232->11242 (4010, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 4: still r576->1514 (938, hurts 0); drop r981->2909 (1928, hurts 0); puff r7483->11587 (4104, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 5: still r576->1521 (945, hurts 0); drop r983->2920 (1937, hurts 0); puff r7246->11216 (3970, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 5: still r576->1521 (945, hurts 0); drop r983->2920 (1937, hurts 0); puff r7494->11561 (4067, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 6: still r576->1530 (954, hurts 0); drop r984->2961 (1977, hurts 0); puff r7252->11238 (3986, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 6: still r576->1530 (954, hurts 0); drop r984->2961 (1977, hurts 0); puff r7480->11562 (4082, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 7: still r573->1507 (934, hurts 0); drop r968->2906 (1938, hurts 0); puff r7206->11157 (3951, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 7: still r573->1507 (934, hurts 0); drop r968->2906 (1938, hurts 0); puff r7434->11481 (4047, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 8: still r573->1497 (924, hurts 0); drop r967->2587 (1620, hurts 0); puff r5779->9617 (3838, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 8: still r573->1497 (924, hurts 0); drop r967->2489 (1522, hurts 0); puff r6123->10058 (3935, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+# Subtest: every W3_TEACH line has words in the kit (the socket test's premise)
+ok 261 - every W3_TEACH line has words in the kit (the socket test's premise)
+  ---
+  duration_ms: 0.785133
+  type: 'test'
+  ...
+# Subtest: on every roll of 3-1's real row, both settings, every W3_TEACH line is laid on a tip socket and said as the stage's TEACH
+ok 262 - on every roll of 3-1's real row, both settings, every W3_TEACH line is laid on a tip socket and said as the stage's TEACH
+  ---
+  duration_ms: 567905.547278
+  type: 'test'
+  ...
+# Subtest: on every roll of 3-1's real row, both settings, every teach line is said 800+ px of route before its thing, nothing that hurts between, in order
+ok 263 - on every roll of 3-1's real row, both settings, every teach line is said 800+ px of route before its thing, nothing that hurts between, in order
+  ---
+  duration_ms: 363356.804582
+  type: 'test'
+  ...
+# TEACH32 counts: 1 layout(s) x 2 settings = 2 builds (the direct level, layDirect each) x 3 lines, 0 misses
+#   layout 1 normal: hang x160->1200 (1040, hurts 0); still x4160->5140 (980, hurts 0); glow x11340->12500 (1160, hurts 0)
+#   layout 1 easy: hang x160->1200 (1040, hurts 0); still x4160->5140 (980, hurts 0); glow x11340->12500 (1160, hurts 0)
+# Subtest: every W3_TEACH32 line has words in the kit, the keeper's verbatim (the socket test's premise)
+ok 264 - every W3_TEACH32 line has words in the kit, the keeper's verbatim (the socket test's premise)
+  ---
+  duration_ms: 1.851982
+  type: 'test'
+  ...
+# Subtest: on the 3-2 the game builds (the direct level), EVERY layout of DIRECT_LEVELS['3-2'], both settings: every W3_TEACH32 line is said once as TEACH, 800+ px before its thing, nothing that hurts between, in order
+ok 265 - on the 3-2 the game builds (the direct level), EVERY layout of DIRECT_LEVELS['3-2'], both settings: every W3_TEACH32 line is said once as TEACH, 800+ px before its thing, nothing that hurts between, in order
+  ---
+  duration_ms: 23.106474
+  type: 'test'
+  ...
+# Subtest: World 3's manifest has a hurt floor row: the thorns lesson, its own art family (never World 1's 'w1-thorn'), a clear start
+ok 266 - World 3's manifest has a hurt floor row: the thorns lesson, its own art family (never World 1's 'w1-thorn'), a clear start
+  ---
+  duration_ms: 1.310208
+  type: 'test'
+  ...
+# Subtest: a pit painter exists for EVERY hurt floor art a world names, keyed by the art family, each picture a file that ships
+ok 267 - a pit painter exists for EVERY hurt floor art a world names, keyed by the art family, each picture a file that ships
+  ---
+  duration_ms: 1.29987
+  type: 'test'
+  ...
+# Subtest: the hurt-bed painter draws a World 3 hollow (a marked hurt piece between two banks) and draws nothing without one
+ok 268 - the hurt-bed painter draws a World 3 hollow (a marked hurt piece between two banks) and draws nothing without one
+  ---
+  duration_ms: 0.680332
+  type: 'test'
+  ...
+# Subtest: a thorn floor in a DOWN tower (wall-less: lips are branches) is laid, hurts on Normal, is soft moss on Easy, and is drawn
+ok 269 - a thorn floor in a DOWN tower (wall-less: lips are branches) is laid, hurts on Normal, is soft moss on Easy, and is drawn
+  ---
+  duration_ms: 163669.816881
+  type: 'test'
+  ...
+# Subtest: judgeRoll REFUSES a hurt floor in the column of a drop he must take (a descent off a storey above landing in it); its own gap's lips are the hazard, never refused
+ok 270 - judgeRoll REFUSES a hurt floor in the column of a drop he must take (a descent off a storey above landing in it); its own gap's lips are the hazard, never refused
+  ---
+  duration_ms: 0.650997
+  type: 'test'
+  ...
+# Subtest: on 3-1's real down tower (the thorn toy): its own descents never land in the bed, and a shelf planted above the bed is refused
+ok 271 - on 3-1's real down tower (the thorn toy): its own descents never land in the bed, and a shelf planted above the bed is refused
+  ---
+  duration_ms: 155805.826941
+  type: 'test'
+  ...
+# Subtest: NO BED FLOATS (ENG-THORN box 4, the lead 11/28): every hurt bed no pit painter paints rests on the world's own painted shelf, its whole width plus a lip each side
+ok 272 - NO BED FLOATS (ENG-THORN box 4, the lead 11/28): every hurt bed no pit painter paints rests on the world's own painted shelf, its whole width plus a lip each side
+  ---
+  duration_ms: 153565.115315
+  type: 'test'
+  ...
+# Subtest: watcher: a freeFirst stretch's first pass is harmless, its second is not, and a plain stretch is as before
+ok 273 - watcher: a freeFirst stretch's first pass is harmless, its second is not, and a plain stretch is as before
+  ---
+  duration_ms: 1.075061
+  type: 'test'
+  ...
+# Subtest: 2-6: the first thing to use is the climb up to the first wheel's jetty, and a hopping walk comes to rest beside it (every roll, both settings)
+ok 274 - 2-6: the first thing to use is the climb up to the first wheel's jetty, and a hopping walk comes to rest beside it (every roll, both settings)
+  ---
+  duration_ms: 3030.132604
+  type: 'test'
+  ...
+# Subtest: 2-6: Dot's ride line goes up while a plain walk stands on the bank before the climb to the first wheel (every roll, both settings, both views, taught or not)
+ok 275 - 2-6: Dot's ride line goes up while a plain walk stands on the bank before the climb to the first wheel (every roll, both settings, both views, taught or not)
+  ---
+  duration_ms: 5313.980246
+  type: 'test'
+  ...
+# Subtest: 2-6: a plain walk to a street's dead end falls no further than TOWER.fall, never onto the floor (every roll, Normal and Easy)
+ok 276 - 2-6: a plain walk to a street's dead end falls no further than TOWER.fall, never onto the floor (every roll, Normal and Easy)
+  ---
+  duration_ms: 4150.874671
+  type: 'test'
+  ...
+# Subtest: the painted plank's slanted ends sit on the collider's ends: no 20-90 px of air at a porch's end, and a hop gap still shows
+ok 277 - the painted plank's slanted ends sit on the collider's ends: no 20-90 px of air at a porch's end, and a hop gap still shows
+  ---
+  duration_ms: 9.598966
+  type: 'test'
+  ...
+# Subtest: 3-3 Easy: every prowler beaten by a tap or a flick counts toward the goal (rolls 1-3)
+ok 278 - 3-3 Easy: every prowler beaten by a tap or a flick counts toward the goal (rolls 1-3)
+  ---
+  duration_ms: 3635.101315
+  type: 'test'
+  ...
+# Subtest: 4-2 gets World 4 ready: both kit sheets, the World 4 props and the puzzle sheets it is dressed with, nothing else
+ok 279 - 4-2 gets World 4 ready: both kit sheets, the World 4 props and the puzzle sheets it is dressed with, nothing else
+  ---
+  duration_ms: 1.745663
+  type: 'test'
+  ...
+# Subtest: every hand-built World 3 stage gets the World 3 props and kit; 3-3 its cats too
+ok 280 - every hand-built World 3 stage gets the World 3 props and kit; 3-3 its cats too
+  ---
+  duration_ms: 1.253823
+  type: 'test'
+  ...
+# Subtest: every stage but Dot's flight gets the painted checkpoint, pickups and finds sheet, its world's gate, and Worlds 1, 3, 4 and 5 their pit water (hf-art-stage)
+ok 281 - every stage but Dot's flight gets the painted checkpoint, pickups and finds sheet, its world's gate, and Worlds 1, 3, 4 and 5 their pit water (hf-art-stage)
+  ---
+  duration_ms: 72.282225
+  type: 'test'
+  ...
+# Subtest: Dot's flight gets her own sheets only (it draws no platforms)
+ok 282 - Dot's flight gets her own sheets only (it draws no platforms)
+  ---
+  duration_ms: 0.147781
+  type: 'test'
+  ...
+# Subtest: a boss lair and a generated stage get only what they draw
+ok 283 - a boss lair and a generated stage get only what they draw
+  ---
+  duration_ms: 26.005757
+  type: 'test'
+  ...
+# Subtest: every sheet a built stage draws is in its preload list, for every stage and roll 1-3 (QA 2026-10-29: blank waits at 80, 179, 201 and 650 s)
+ok 284 - every sheet a built stage draws is in its preload list, for every stage and roll 1-3 (QA 2026-10-29: blank waits at 80, 179, 201 and 650 s)
+  ---
+  duration_ms: 309107.477328
+  type: 'test'
+  ...
+# Subtest: a stage waits for its sheets, then each is drawn once at its own size into a corner
+ok 285 - a stage waits for its sheets, then each is drawn once at its own size into a corner
+  ---
+  duration_ms: 1.985523
+  type: 'test'
+  ...
+# Subtest: waiting gives up after its time
+ok 286 - waiting gives up after its time
+  ---
+  duration_ms: 69.929766
+  type: 'test'
+  ...
+# ZONES counts: 1 listed or direct stage(s) whose own data declares the world's kind, each with 1+ laid: 3-1 spore 3
+# Subtest: a zone cycles idle, warn, active, then starts over
+ok 287 - a zone cycles idle, warn, active, then starts over
+  ---
+  duration_ms: 1.003754
+  type: 'test'
+  ...
+# Subtest: the effect ramps in and out so it never snaps on
+ok 288 - the effect ramps in and out so it never snaps on
+  ---
+  duration_ms: 0.192383
+  type: 'test'
+  ...
+# Subtest: the offset staggers neighbours
+ok 289 - the offset staggers neighbours
+  ---
+  duration_ms: 0.148229
+  type: 'test'
+  ...
+# Subtest: wind pushes by direction and force, less on the ground, and only inside the lane
+ok 290 - wind pushes by direction and force, less on the ground, and only inside the lane
+  ---
+  duration_ms: 0.219535
+  type: 'test'
+  ...
+# Subtest: stages teach in order: first a harmless zone on open ground, then gaps, then more of them
+ok 291 - stages teach in order: first a harmless zone on open ground, then gaps, then more of them
+  ---
+  duration_ms: 5.23402
+  type: 'test'
+  ...
+# Subtest: every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+ok 292 - every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+  ---
+  duration_ms: 76801.01516
+  type: 'test'
+  ...
+# Subtest: every zone stage passes the validator (waitable, jumpable, nothing hostile inside)
+ok 293 - every zone stage passes the validator (waitable, jumpable, nothing hostile inside)
+  ---
+  duration_ms: 35477.267724
+  type: 'test'
+  ...
+# Subtest: the validator rejects a zone that cannot be waited out
+ok 294 - the validator rejects a zone that cannot be waited out
+  ---
+  duration_ms: 77.705595
+  type: 'test'
+  ...
+# Subtest: a firing column burns what stands in it, and only while it is firing
+ok 295 - a firing column burns what stands in it, and only while it is firing
+  ---
+  duration_ms: 0.486231
+  type: 'test'
+  ...
+# Subtest: a bolt is quick but always has a long warning, and every column has a pocket beside it
+ok 296 - a bolt is quick but always has a long warning, and every column has a pocket beside it
+  ---
+  duration_ms: 1736.55877
+  type: 'test'
+  ...
+# Subtest: webs slow you and the mud slows you more once the tide is up
+ok 297 - webs slow you and the mud slows you more once the tide is up
+  ---
+  duration_ms: 0.288401
+  type: 'test'
+  ...
+# Subtest: the tide stays low long enough to cross, and every mudflat has dry banks
+ok 298 - the tide stays low long enough to cross, and every mudflat has dry banks
+  ---
+  duration_ms: 0.305818
+  type: 'test'
+  ...
+# Subtest: crumbling ruins: short runs with a slab to rest on, and a hold longer than a step takes
+ok 299 - crumbling ruins: short runs with a slab to rest on, and a hold longer than a step takes
+  ---
+  duration_ms: 2568.630275
+  type: 'test'
+  ...
+# Subtest: every dark stretch has a firefly swarm on each of its gaps, and the dark never costs a hit
+ok 300 - every dark stretch has a firefly swarm on each of its gaps, and the dark never costs a hit
+  ---
+  duration_ms: 10603.055474
+  type: 'test'
+  ...
+# Subtest: Worlds 5 to 8 teach gently: the first stage is the mildest
+ok 301 - Worlds 5 to 8 teach gently: the first stage is the mildest
+  ---
+  duration_ms: 0.244158
+  type: 'test'
+  ...
+# Subtest: every spore cloud of every World 3 stage leaves a clear, awake spell long enough to cross
+ok 302 - every spore cloud of every World 3 stage leaves a clear, awake spell long enough to cross
+  ---
+  duration_ms: 0.157394
+  type: 'test'
+  ...
+# Subtest: the spell ends with the cloud: no lingering sleep, and a thin edge of a puff does nothing
+ok 303 - the spell ends with the cloud: no lingering sleep, and a thin edge of a puff does nothing
+  ---
+  duration_ms: 0.123961
+  type: 'test'
+  ...
+# Subtest: drowsiness grows with the cloud and never more than the full spell
+ok 304 - drowsiness grows with the cloud and never more than the full spell
+  ---
+  duration_ms: 0.164687
+  type: 'test'
+  ...
+# Subtest: a jump made in the thick of a cloud still reaches every platform the generator calls safe
+ok 305 - a jump made in the thick of a cloud still reaches every platform the generator calls safe
+  ---
+  duration_ms: 0.078613
+  type: 'test'
+  ...
+# Subtest: a sleeping glowworm is a faint small glint in the dark; waking opens its whole light
+ok 306 - a sleeping glowworm is a faint small glint in the dark; waking opens its whole light
+  ---
+  duration_ms: 0.451312
+  type: 'test'
+  ...
+1..306
+# tests 306
+# suites 0
+# pass 297
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2807515.930751
+EXIT 1
