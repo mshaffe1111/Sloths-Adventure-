@@ -8,29 +8,31 @@ G = 'gh:COMMIT:reference/art/hf33/starts/'
 REF_W3 = 'gh:COMMIT:reference/art/hfnext/starts2/ref-w3.png'
 STYLE = ('in exactly the hand-painted storybook style of the cute brown sloth in the second image: the same soft brown fur, the same '
          'cream face with dark brown eye stripes, fine thin dark linework, soft painterly gouache shading, muted colours')
-BODY = ('It is that little sloth\'s enormous, very old, gentle cousin, an ancient giant ground sloth: a heavy bear-like body with massive '
-        'rounded hips higher than its shoulders, a thick tail resting on the ground behind, four thick pillar legs, the hind feet flat on '
-        'the ground, the front feet curled under and walking on their knuckles with three long curved pale gentle claws tucked in. A '
-        'small old wise head held low and forward on a thick neck, a longer greying muzzle, the eyes gently closed (it is blind), a calm '
-        'kind face. Long shaggy old fur, greyer brown than the little sloth. All four legs clearly visible and separate: the two near-side '
-        'legs in front, the two far-side legs a little darker behind them.')
+BODY = ('It is NOT a big version of the little sloth: it is his enormous, very old, gentle cousin, an ancient giant GROUND sloth, a '
+        'prehistoric megatherium: a huge heavy shaggy body with massive rounded hips higher than its shoulders, long thick shaggy fur '
+        'hanging down in ragged locks under its belly and flanks, a thick heavy tail resting on the ground behind. Four long, thick, '
+        'pillar-like legs, the belly held high with open space under it between the legs. It walks on the SIDES of its feet with its '
+        'big, long, curved pale claws turned inward: three big curved claws on each front foot, gentle but clearly there. The head is '
+        'long and low, held forward and down on a thick neck, a long greying muzzle, with the same gentle face as the little sloth (cream '
+        'face, dark brown eye stripes), its eyes gently closed (it is blind), a calm kind expression. Greyer, older brown fur than the little '
+        'sloth. All four legs clearly visible and separate: the two near-side legs in front, the two far-side legs a little darker behind them.')
 GIANT_NEG = ('photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, cave, ground plane, grass field, sky, background, '
              'cast shadow, extra animals, people, baby, small, chibi, big eyes, open eyes, shiny eyes, bag, satchel, strap, bandages, '
              'wristbands, clothes, standing upright, on two legs, bear, dog, horse, dinosaur, teeth, fangs, angry, scary, horns, spikes, '
-             'cropped, cut off, missing legs, extra legs, five legs, thick black outline, flat vector, clip art')
+             'cropped, cut off, short legs, stubby legs, belly touching the ground, tiny claws, missing legs, extra legs, five legs, thick black outline, flat vector, clip art')
 LIT = 'Even, soft, fully lit, warm light. Keep the flat plain grey background around it.'
 spec = {'tag': '33a', 'edits': []}
 E = spec['edits']
-for name, moss in (('giantA', 'Its back and hips are covered in a thick blanket of soft green moss, with a few small ferns and a few strands of moss hanging down its flanks, in the style of the moss and ferns in the third image.'),
-                   ('giantB', 'Moss grows all over its back like a little green hill, so old that small ferns and tiny pale mushrooms grow in it, and long strands of moss hang down its sides, in the style of the moss and ferns in the third image.')):
-    E.append({'name': name, 'src': G + 'giant.png', 'refs': [G + 'ref-pokey.png', REF_W3], 'w': 1536, 'h': 1024, 'seeds': [11, 23],
-              'prompt': f'Repaint the first image as one enormous ancient giant ground sloth, seen exactly side-on, facing right, walking slowly on all fours, {STYLE}. {BODY} {moss} {LIT}',
-              'neg': GIANT_NEG})
+MOSS = ('Its back and hips are covered in a thick blanket of soft green moss like a little green hill, with a few small ferns, and strands '
+        'of moss hanging down its flanks, in the style of the moss and ferns in the third image.')
+E.append({'name': 'giantA', 'src': G + 'giant.png', 'refs': [G + 'ref-pokey.png', REF_W3], 'w': 1536, 'h': 1024, 'seeds': [11, 23, 37],
+          'prompt': f'Repaint the first image as one enormous ancient giant ground sloth, seen exactly side-on, facing right, walking slowly on all fours, {STYLE}. {BODY} {MOSS} {LIT}',
+          'neg': GIANT_NEG})
 DARK = ('Relight the first image as night in a pitch-dark glowworm cave. Keep the animal EXACTLY the same: the same pose, outline, size, '
         'position, moss and fur. Make the whole animal very dark, deep blue-black, its fur and face only just readable, with a thin bright '
         'blue-green rim of glowworm light catching only its top edges: along its mossy back, the top of its head and muzzle, the fronts of its '
         'legs and the tips of its claws, as if lit from above and behind by blue-green glowworms. Keep the flat plain grey background.')
-for name in ('giantA', 'giantB'):
+for name in ('giantA',):
     for s in (11, 23):
         E.append({'name': f'dark{name[-1]}{s}', 'src': f'b:hfpokey/edits/{name}-s{s}.png', 'w': 1536, 'h': 1024, 'seeds': [5],
                   'prompt': DARK, 'neg': 'daylight, bright, warm light, orange, changed pose, different animal, extra animals, background scenery, cave walls, ground, text'})

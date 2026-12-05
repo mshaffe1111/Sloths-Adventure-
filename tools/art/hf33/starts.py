@@ -28,58 +28,75 @@ def claws(d, pts, col=CLAW):
 
 
 parts = {}
-# far legs (behind the body, darker)
+
+
+def bigclaws(d, x, y, n, length, col=CLAW, back=False):
+    """n big curved claws turned IN (the side-of-the-foot walk): thick crescents from the toe at (x, y), curling down and back."""
+    for i in range(n):
+        cx, cy = x - i * 18, y + i * 8
+        box = (cx - length, cy - length * 0.55, cx + length * 0.35, cy + length * 0.55) if not back else (cx - length * 0.35, cy - length * 0.55, cx + length, cy + length * 0.55)
+        d.arc(box, 300, 80, fill=(60, 48, 36), width=20)
+        d.arc(box, 300, 80, fill=col, width=14)
+
+
+# far legs (behind the body, darker): long thick pillars
 far = layer(); d = ImageDraw.Draw(far)
-d.rounded_rectangle((388, 600, 478, GROUND), 36, fill=FUR_FAR)
-d.ellipse((360, GROUND - 34, 520, GROUND + 6), fill=FUR_FAR)
-d.rounded_rectangle((948, 560, 1030, GROUND - 10), 34, fill=FUR_FAR)
-d.ellipse((930, GROUND - 46, 1060, GROUND + 4), fill=FUR_FAR)
-claws(d, [(1040, GROUND - 40, 26), (1050, GROUND - 26, 24)], (170, 160, 140))
-parts['legFarHind'] = (360, 600, 520, GROUND + 6); parts['legFarFront'] = (930, 560, 1080, GROUND + 4)
-# tail
+d.rounded_rectangle((372, 540, 482, GROUND - 10), 44, fill=FUR_FAR)
+d.ellipse((350, GROUND - 46, 520, GROUND + 4), fill=FUR_FAR)
+d.rounded_rectangle((930, 500, 1028, GROUND - 16), 40, fill=FUR_FAR)
+d.ellipse((910, GROUND - 58, 1060, GROUND + 2), fill=FUR_FAR)
+bigclaws(d, 1062, GROUND - 52, 3, 46, (150, 140, 122))
+parts['legFarHind'] = (350, 540, 520, GROUND + 4); parts['legFarFront'] = (910, 500, 1110, GROUND + 2)
+# tail: thick, from the hips down to rest on the ground
 tail = layer(); d = ImageDraw.Draw(tail)
-d.polygon([(380, 520), (330, 620), (250, 760), (150, 880), (200, 890), (330, 800), (420, 720)], fill=FUR_D)
-parts['tail'] = (150, 520, 420, 890)
-# body: the big hips, the back sloping down to the shoulders
+d.polygon([(400, 360), (300, 430), (240, 600), (150, 800), (110, 890), (230, 896), (330, 780), (420, 640), (470, 520)], fill=FUR_D)
+parts['tail'] = (110, 360, 470, 896)
+# body: the big hips, the back sloping down to the shoulders; belly HIGH (Pokey walks between the legs under it: ~1.6 of him)
 body = layer(); d = ImageDraw.Draw(body)
-d.ellipse((300, 250, 760, 740), fill=FUR)          # hips (highest point of the back)
-d.ellipse((420, 300, 1130, 780), fill=FUR)         # barrel
-d.ellipse((520, 560, 1060, 800), fill=BELLY)       # belly
-d.ellipse((420, 300, 1130, 780), outline=None)
-parts['body'] = (300, 250, 1130, 800)
-# neck
+d.ellipse((290, 196, 760, 650), fill=FUR)          # hips (highest point of the back)
+d.ellipse((410, 250, 1110, 676), fill=FUR)         # barrel
+d.ellipse((540, 520, 1040, 690), fill=BELLY)       # belly
+rnd0 = __import__('random').Random(3)
+for i in range(46):                                # long shaggy fur hanging under the belly and flanks
+    x = 400 + i * 15 + rnd0.uniform(-5, 5); y = 600 + 70 * (1 - ((x - 760) / 380) ** 2) * 0.9
+    d.polygon([(x - 13, y - 30), (x + 13, y - 30), (x + rnd0.uniform(-6, 6), y + rnd0.uniform(36, 70))], fill=FUR_D)
+parts['body'] = (290, 196, 1110, 740)
+# neck: forward and DOWN from the shoulders, so the head hangs low and long
 neck = layer(); d = ImageDraw.Draw(neck)
-d.polygon([(1010, 420), (1150, 400), (1230, 520), (1200, 640), (1060, 680)], fill=FUR)
-# head: Pokey's own head, scaled, older (greyer), eye shut
+d.polygon([(990, 330), (1120, 360), (1250, 470), (1250, 620), (1120, 640), (1030, 560)], fill=FUR)
+# head: Pokey's own head (the gentle face family), older (greyer), eye shut, with a longer muzzle drawn on
 hero = Image.open(R / 'src/assets/hero/hero-standard.webp').convert('RGBA').crop((15, 695, 118, 780))
 hd = ImageDraw.Draw(hero)
 hd.ellipse((61, 33, 81, 51), fill=(78, 52, 36, 255))               # paint the shiny eye out with the eye-stripe brown
-hd.arc((62, 36, 80, 48), 20, 160, fill=(40, 28, 20, 255), width=2)  # a closed, sleepy eye line
-head = hero.resize((300, 248), Image.LANCZOS)
+hd.arc((62, 36, 80, 48), 20, 160, fill=(40, 28, 20, 255), width=2)  # a closed eye line: it is blind
+head = hero.resize((260, 214), Image.LANCZOS)
 g = head.convert('LA').convert('RGBA'); head = Image.blend(head, Image.merge('RGBA', (*g.split()[:3], head.split()[3])), 0.35)
-headL = layer(); headL.alpha_composite(head, (1120, 360))
-parts['head'] = (1120, 360, 1420, 608)
-# near legs (in front of the body): massive thigh + flat foot; arm with the hand curled on its knuckles, 3 long gentle claws
+headL = layer(); dh = ImageDraw.Draw(headL)
+dh.polygon([(1330, 520), (1450, 540), (1500, 580), (1490, 625), (1420, 640), (1330, 630)], fill=(196, 176, 146))  # the long muzzle
+dh.ellipse((1462, 552, 1506, 590), fill=(52, 36, 28))                                                              # its nose
+headL.alpha_composite(head, (1150, 430))
+parts['head'] = (1150, 430, 1510, 644)
+# near legs (in front of the body): long pillar legs; hind foot on its side, front hand on its knuckles, big claws turned in
 near = layer(); d = ImageDraw.Draw(near)
-d.ellipse((380, 450, 690, 790), fill=FUR)
-d.rounded_rectangle((462, 640, 610, GROUND - 6), 50, fill=FUR)
-d.ellipse((430, GROUND - 46, 650, GROUND + 6), fill=FUR_D)
-claws(d, [(632, GROUND - 40, 30), (612, GROUND - 30, 30), (592, GROUND - 22, 28)])
-d.ellipse((900, 470, 1090, 740), fill=FUR)
-d.rounded_rectangle((938, 640, 1062, GROUND - 22), 46, fill=FUR)
-d.ellipse((918, GROUND - 74, 1098, GROUND + 2), fill=FUR_D)
-claws(d, [(1070, GROUND - 66, 52), (1086, GROUND - 46, 48), (1092, GROUND - 24, 40)])
-parts['legNearHind'] = (380, 450, 690, GROUND + 6); parts['legNearFront'] = (900, 470, 1150, GROUND + 2)
+d.ellipse((380, 400, 700, 720), fill=FUR)
+d.rounded_rectangle((458, 620, 622, GROUND - 6), 56, fill=FUR)
+d.ellipse((420, GROUND - 52, 660, GROUND + 6), fill=FUR_D)
+bigclaws(d, 668, GROUND - 46, 3, 54)
+d.ellipse((880, 420, 1090, 700), fill=FUR)
+d.rounded_rectangle((924, 620, 1060, GROUND - 24), 52, fill=FUR)
+d.ellipse((900, GROUND - 82, 1100, GROUND + 2), fill=FUR_D)
+bigclaws(d, 1110, GROUND - 74, 3, 66)
+parts['legNearHind'] = (380, 400, 730, GROUND + 6); parts['legNearFront'] = (880, 420, 1180, GROUND + 2)
 # moss over the back: the hill of moss, with World 3's own fern on it
 moss = layer(); d = ImageDraw.Draw(moss)
 import random
 rnd = random.Random(7)
 for i in range(140):  # clumps of moss over the top of the back, thicker on the hips
-    x = rnd.uniform(330, 1100); top = 262 + ((x - 520) / 600) ** 2 * 150 if x > 520 else 262 + ((520 - x) / 220) ** 2 * 90
+    x = rnd.uniform(320, 1090); top = 208 + ((x - 520) / 600) ** 2 * 170 if x > 520 else 208 + ((520 - x) / 220) ** 2 * 90
     y = top + rnd.uniform(-10, 90); r = rnd.uniform(14, 34)
     d.ellipse((x - r, y - r * 0.8, x + r, y + r * 0.8), fill=MOSS if rnd.random() < 0.6 else MOSS_D)
 for i in range(26):  # a few hanging strands of moss down the flank
-    x = rnd.uniform(400, 1050); y = 330 + rnd.uniform(0, 80)
+    x = rnd.uniform(400, 1050); y = 280 + rnd.uniform(0, 80)
     d.line([(x, y), (x + rnd.uniform(-8, 8), y + rnd.uniform(40, 110))], fill=MOSS_D, width=int(rnd.uniform(6, 12)))
 bodymask = body.split()[3]
 moss.putalpha(ImageChops.multiply(moss.split()[3], bodymask.filter(ImageFilter.MaxFilter(25))))
