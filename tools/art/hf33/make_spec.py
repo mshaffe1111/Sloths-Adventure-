@@ -1,0 +1,66 @@
+"""ART-33: writes tools/art/hfnext/spec-33a.json (run.sh reads specs from tools/art/hfnext/): batch 1 = the giant's first takes
+(lit, two prompts x two seeds, each relit dark in the same run), the glowworm thread (lit plain / knotted, then dark and gold relit
+from s11), the eye blink (half, shut from w3-props#catEyes).   python3 -I tools/art/hf33/make_spec.py"""
+import json
+from pathlib import Path
+R = Path(__file__).resolve().parents[3]
+G = 'gh:COMMIT:reference/art/hf33/starts/'
+REF_W3 = 'gh:COMMIT:reference/art/hfnext/starts2/ref-w3.png'
+STYLE = ('in exactly the hand-painted storybook style of the cute brown sloth in the second image: the same soft brown fur, the same '
+         'cream face with dark brown eye stripes, fine thin dark linework, soft painterly gouache shading, muted colours')
+BODY = ('It is that little sloth\'s enormous, very old, gentle cousin, an ancient giant ground sloth: a heavy bear-like body with massive '
+        'rounded hips higher than its shoulders, a thick tail resting on the ground behind, four thick pillar legs, the hind feet flat on '
+        'the ground, the front feet curled under and walking on their knuckles with three long curved pale gentle claws tucked in. A '
+        'small old wise head held low and forward on a thick neck, a longer greying muzzle, the eyes gently closed (it is blind), a calm '
+        'kind face. Long shaggy old fur, greyer brown than the little sloth. All four legs clearly visible and separate: the two near-side '
+        'legs in front, the two far-side legs a little darker behind them.')
+GIANT_NEG = ('photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, cave, ground plane, grass field, sky, background, '
+             'cast shadow, extra animals, people, baby, small, chibi, big eyes, open eyes, shiny eyes, bag, satchel, strap, bandages, '
+             'wristbands, clothes, standing upright, on two legs, bear, dog, horse, dinosaur, teeth, fangs, angry, scary, horns, spikes, '
+             'cropped, cut off, missing legs, extra legs, five legs, thick black outline, flat vector, clip art')
+LIT = 'Even, soft, fully lit, warm light. Keep the flat plain grey background around it.'
+spec = {'tag': '33a', 'edits': []}
+E = spec['edits']
+for name, moss in (('giantA', 'Its back and hips are covered in a thick blanket of soft green moss, with a few small ferns and a few strands of moss hanging down its flanks, in the style of the moss and ferns in the third image.'),
+                   ('giantB', 'Moss grows all over its back like a little green hill, so old that small ferns and tiny pale mushrooms grow in it, and long strands of moss hang down its sides, in the style of the moss and ferns in the third image.')):
+    E.append({'name': name, 'src': G + 'giant.png', 'refs': [G + 'ref-pokey.png', REF_W3], 'w': 1536, 'h': 1024, 'seeds': [11, 23],
+              'prompt': f'Repaint the first image as one enormous ancient giant ground sloth, seen exactly side-on, facing right, walking slowly on all fours, {STYLE}. {BODY} {moss} {LIT}',
+              'neg': GIANT_NEG})
+DARK = ('Relight the first image as night in a pitch-dark glowworm cave. Keep the animal EXACTLY the same: the same pose, outline, size, '
+        'position, moss and fur. Make the whole animal very dark, deep blue-black, its fur and face only just readable, with a thin bright '
+        'blue-green rim of glowworm light catching only its top edges: along its mossy back, the top of its head and muzzle, the fronts of its '
+        'legs and the tips of its claws, as if lit from above and behind by blue-green glowworms. Keep the flat plain grey background.')
+for name in ('giantA', 'giantB'):
+    for s in (11, 23):
+        E.append({'name': f'dark{name[-1]}{s}', 'src': f'b:hfpokey/edits/{name}-s{s}.png', 'w': 1536, 'h': 1024, 'seeds': [5],
+                  'prompt': DARK, 'neg': 'daylight, bright, warm light, orange, changed pose, different animal, extra animals, background scenery, cave walls, ground, text'})
+TH = ('Repaint the first image as one long hanging thread of glowworms in a cave, seen side-on, in exactly the hand-painted storybook style of '
+      'the glowing hanging threads in the second image: soft painterly gouache, fine thin dark linework, muted colours. A thin silky strand '
+      'hangs perfectly straight down the whole height of the picture, from the top edge to the bottom edge, beaded along its whole length '
+      'with small soft glowing blue-green glowworm beads exactly where the beads are in the first image, evenly spaced, each with a soft cyan '
+      'halo, tiny clear droplets of silk between them.')
+KN = ' Where the first image has a clump, a little knot of several glowworms bunched together on the thread, glowing.'
+TNEG = ('photo, 3d render, text, watermark, frame, border, cave walls, rocks, ground, background scenery, plants, leaves, vine, rope, chain, '
+        'necklace, pearls, jewels, beads on a string, lamp, LED, christmas lights, bulbs, wires, many threads, branching, curled, curved')
+E.append({'name': 'thread', 'src': G + 'thread.png', 'refs': [REF_W3], 'w': 512, 'h': 1536, 'seeds': [11, 23],
+          'prompt': TH + ' Keep the flat plain grey background.', 'neg': TNEG})
+E.append({'name': 'threadK', 'src': G + 'thread-knot.png', 'refs': [REF_W3], 'w': 512, 'h': 1536, 'seeds': [11, 23],
+          'prompt': TH + KN + ' Keep the flat plain grey background.', 'neg': TNEG})
+for n in ('thread', 'threadK'):
+    E.append({'name': f'tdark{n[6:]}', 'src': f'b:hfpokey/edits/{n}-s11.png', 'w': 512, 'h': 1536, 'seeds': [5],
+              'prompt': 'Keep the first image EXACTLY the same thread, the same beads in the same places, but the glowworms are asleep and unlit: dull dark grey-blue beads with no glow and no halo, the silk strand dim. Keep the flat plain grey background.',
+              'neg': 'glow, halo, bright, light, changed layout, moved beads, extra beads, background, text'})
+    E.append({'name': f'tgold{n[6:]}', 'src': f'b:hfpokey/edits/{n}-s11.png', 'w': 512, 'h': 1536, 'seeds': [5],
+              'prompt': 'Keep the first image EXACTLY the same thread, the same beads in the same places, but every glowworm glows a warm rich GOLD instead of blue-green: golden beads with a soft warm golden halo, the silk catching golden light. Keep the flat plain grey background.',
+              'neg': 'blue, green, cyan, teal, changed layout, moved beads, extra beads, background, text'})
+EYES = ('Keep the first image EXACTLY the same: the same two amber cat eyes in the dark, the same dark fur, the same purple-black haze, the same '
+        'size and position, the same hand-painted style. Only change the eyelids: ')
+E.append({'name': 'eyeH', 'src': G + 'eyes.png', 'w': 1024, 'h': 512, 'seeds': [11, 23],
+          'prompt': EYES + 'both eyes are HALF CLOSED, sleepy: the dark furry upper lids have come down over the top half of each eye, so only the lower half of each amber eye shows, a narrower glowing slit.',
+          'neg': 'open eyes, wide eyes, round eyes, changed face, nose, mouth, whole face, cat face, ears, teeth, background, text'})
+E.append({'name': 'eyeS', 'src': G + 'eyes.png', 'w': 1024, 'h': 512, 'seeds': [11, 23],
+          'prompt': EYES + 'both eyes are FULLY SHUT: the dark furry lids are closed, only two thin curved closed-eye lines where the eyes were, with the faintest amber glow along the lash line.',
+          'neg': 'open eyes, half open, amber iris, pupil, changed face, nose, mouth, whole face, cat face, ears, teeth, background, text'})
+out = R / 'tools/art/hfnext/spec-33a.json'
+out.write_text(json.dumps(spec, indent=1))
+print(out, len(E), 'items', sum(len(e['seeds']) for e in E), 'takes')

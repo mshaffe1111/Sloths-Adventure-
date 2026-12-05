@@ -182,3 +182,8 @@ ART-W3CAP-b total: ~17.5 sandbox-min, **~$0.80** of its $2 cap. Balance ~$36.2 (
 |---|---|---|---|---|
 | ~9:38-9:51:47 AM | sandbox 6b102d60219d723235d43bb9 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, created ~9:38 AM, terminated 9:51:47 AM by `date`, ~14 min: image pull ~2 min, model load ~1 min, 81-104 s a take): Qwen-Image-Edit-2511 via tools/art/hfnext/run.sh at cd1173d4a, spec-w3capc: growW x 11/41 (capW redo) + trunk tops topA s11, topB s11/s23, topC s11 = 6 takes | the lead (brief ART-W3CAP-c) | ~$0.64 | capW from growW-s11 (s41 failed the dome check); trunk tops topA (pick), topB, topC cut |
 ART-W3CAP-c total: ~14 sandbox-min, **~$0.64** of its $4 cap. Balance ~$35.6 (from ~$36.2, ART-W3CAP-b's last line). Logged Wed 12/2 9:52 AM ET.
+
+## 2026-12-05 (ART-33, t-art-33: 3-3's giant ground sloth, glowworm thread, eye blink; the lead's cap $9 (giant $7, thread $1.5, blink $0.5), ONE sandbox at a time, $10 reserve)
+Opening balance ~$35.6 (ART-W3CAP-c's last line). Header written Sat 12/5 8:48 AM ET.
+| When (ET) | Job | Decided by | Cost | What it bought |
+|---|---|---|---|---|
