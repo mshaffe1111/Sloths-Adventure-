@@ -41,6 +41,10 @@ Today's full log until 5:25 PM: `reference/archive/status/2026-12-04-log.md`. Ye
   starves a tied brick) -> tomorrow's 3-1 lane with red 11, one re-prove; RED 7 :85 whole-world read ACCEPTED (threshold unchanged, both
   reads printed); :180 '>=' REFUSED (one fork weaker): count every stage's forks with the same strict '>', else red and named. Done in
   its tree (REPORTED): stageSheets :24 REAL (caps sheet preloaded only on 3-1, 3-2), :48 OLD-FACT; w3Sig whole files running.
+  9:14 PM: ENG-REDS had not seen the 8:37/8:51 rulings (long turn): resent as one note (priority next). Red 11 option A (a fixture
+  from today's list entry 79) REFUSED tonight: tomorrow's lane lands the head-room fix and adds entry 79 as a second case. GREEN and
+  diffs read by the lead: 3 w3Sig31 4/4 + w3Sig31t 5/5 (whole, REPORTED counts), 8 w3Teach32 (plus: every direct layout), 9 sporeBots
+  7/7 (row by structure), 10 dark :481 by property, 4 libstage sorted compare. Open tonight: :180, the whole-file reruns, seedlist --check.
 - REL-W3 session_01FhBbYMXTrDT7rqkoKmkRDR (Opus xhigh), t-w3 7b07986ea (+ logs): sky fix merged 6:28 PM (tsc, veilVignette 6/6,
   weatherDrift 4/4, drawcheck 3-1 + 3-1-sky all four played, PASS). STEP 5 STARTED 6:30 PM: the whole suite, six shards, frozen at
   7b07986ea (60-90 min). 7:26 PM shards 1-3 done (681/683, 816/821, 919/921), every red labelled (REPORTED by REL-W3; shard 2's log
