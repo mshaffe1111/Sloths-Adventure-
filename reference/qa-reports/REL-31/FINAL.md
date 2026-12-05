@@ -163,3 +163,19 @@ candidate.yml started within a minute of the freeze push, so the local 12-shard 
 - Run 47558867538 ended at 3:05 PM ET; the next push went at 3:06.
 - The record run ran from 3:25 to 4:39 PM ET.
 - This table was sent at 4:40 PM ET: 2 h 24 min after the go, inside the 3-hour budget.
+
+## After FINAL: the cap commit (REL-31's 4:53 PM ET message; the lead's note 4:53 PM)
+- **New head:** `release-0.10.6` @ `abf4f248c4556441d26a42163e54db8ab79dcdf8`, one commit on c57fcac6f (no force): gates.yml
+  gates timeout-minutes 25 -> 30 and seedlists 90 -> 120 (each commented with run 47565268323's time); registrycheck.ts
+  CI_LIST_MINUTES '3-1' 36 -> 73 (measured). 2 files, +8 -4. Run 47573671196 (candidate.yml), head_sha abf4f248c (CHECKED by REL).
+- **Its affected checks on abf4f248c (CHECKED by REL):** tsc EXIT 0; registrycheck.test 12/12; registrycheck PASS (18 stages);
+  the shard plan identical but for 3-1's printed minutes (no list moved; 3-1 alone in 1/6); ciTests.test 4/4; roadmapcheck PASS;
+  timecheck PASS.
+- **The game is unchanged:** `BASE_PATH=/Sloths-Adventure-/ npx vite build` on both heads with the same build stamp
+  (GAME_GIT_COMMIT, GAME_BUILD_TIME; vite.config.ts:43): identical, 1158 files each, 0 lines of diff. With each tree's own stamp, 28
+  files differ (version.json, index.html, sw.js, 25 chunk names), all from the stamp.
+- **Correction (REL-31's own):** commit 172a1f98c's message and REL's 3:20 PM note said registrycheck.test 14/14; it was 12/12
+  (logs/registrycheck-test-shards.txt on c57fcac6f). The 508 expected in section a stands.
+- **The lead's ruling (4:42 PM ET):** the record run on c57fcac6f covers the game; abf4f248c changes only CI time caps and the
+  planner's weight, with its affected checks green and the build byte-identical. deploy.yml runs the full set again on main before
+  it publishes.
