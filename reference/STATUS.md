@@ -81,3 +81,5 @@ minutes AHEAD ('3:14 PM' sent at 3:12-3:13; '3:09' at about 3:07). And at 3:14 t
 (outside the globs), corrected 3:16. Fix: a `date` call in the same step as every message that carries a time.
 Sat 4:19 PM: the lead told REL and Matt '360/360' castBots runs on 3-1; it is 180/180 (9 bot/setting rows x 20 seeds; REL's
 correction). Corrected to Matt the same minute. Fix: count rows x seeds from the table before writing a total.
+Sat 4:54 PM: the lead's note to REL said '4:56 PM ET (date)', typed with no date call; date read 4:54 PM right after. Logged and
+corrected to REL at 4:54 PM. Fix (again): a date call in the same step as every message that carries a time; no time typed from memory.
