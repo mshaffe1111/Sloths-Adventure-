@@ -29,7 +29,7 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
 - NEW REDS from shards 5-6, not yet worked: darkBots :611 :680 :706 and lureBots x6 (green on b14816cd2, red from t-w3's first thorn
   merge fa4c9269e); w1Chain :171 (a toy from World 1's chain sections; first bad 411f3f598, ENG-THORN: Normal loses the thorn hollow).
 
-## Lanes now (three of four; all Fable 5.2 high, tag engine-fable, base origin/t-eng-reds eeab43867; started 8:34 AM)
+## Lanes now (FOUR of four; all Fable 5.2 high, tag engine-fable, base origin/t-eng-reds eeab43867; started 8:34 AM)
 1. ENG-31FIX session_01FhBbYKVf8wC2jm4FSrEPUA, branch t-eng-31fix, brief `briefs-1205/eng-31fix.txt`: A the rulings ENG-REDS did not
    apply (zones own kind, w3Teach32 every layout, :85 whole-world read, :180 every stage's forks, strict '>'); B the thorn-born reds
    (darkBots x3, lureBots x6, w1Chain); C red 11 head-room (+ the entry-79 fixture); D red 6 the starved brick; E the drop column;
@@ -45,7 +45,11 @@ lone forks reversed on at most half), `reversed >= 8` kept, population numbers p
 GONE, named plainly: the old builder's stages leave that population one level at a time. Beat shape between 33A and 33B APPROVED:
 src/game/footBeat.ts (33A's file only) {steps, at, flashes}; the giant writes it, the thread reads it.
 Then: one REL session, the whole suite once on ENG-31FIX's merged head (each shard its own job); the lead plays 3-1 and 3-2; Matt's link.
-Art (the lead's own HF jobs, today): 3-3's thread, eye blink, giant (90-145 GPU-min) against ~$25.6 spendable. Spec: W3-KIT.md 93a3470db.
+4. ART-33 session_01FhBbYMwoKfxfqBzMPJGh66 (Opus high, tag art), branch t-art-33, brief `briefs-1205/art-33.txt`, started 8:41 AM:
+   the giant first (dark rim-lit + fully lit, cut in parts with pivots, head turned, lying down; prints; mud wall whole/broken), then
+   the thread (dark/lit/gold, plain/knotted), then the eye blink. The lead's cap $9 (giant $7), one sandbox at a time, every row in
+   HF-SPEND.md. STOPS at the giant's first takes: the lead looks and SHOWS MATT before cutting. Checkpoint ~9:26 AM; budget ~11:41 AM;
+   hard stop ~12:41 PM. The release suite waits for a free lane (33A's budget ends ~12:04 PM).
 RULES.md v3 (committed 8:31 AM): the flow is one level at a time (CLAUDE.md and the release card aligned).
 
 ## Promised to Matt
