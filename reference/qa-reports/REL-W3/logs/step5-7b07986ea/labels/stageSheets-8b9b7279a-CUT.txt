@@ -1,0 +1,3 @@
+TAP version 13
+EXIT 124
+CUT: EXIT 124 = my 900 s timeout, no TAP result. NOT a result.
