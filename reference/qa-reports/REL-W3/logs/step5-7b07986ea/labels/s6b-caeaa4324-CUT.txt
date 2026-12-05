@@ -1,0 +1,4 @@
+tree wt-bis2 at caeaa4324, start Fri Dec  4 21:31:34 EST 2026
+TAP version 13
+EXIT 124 end Fri Dec  4 21:46:34 EST 2026
+CUT: EXIT 124 = my 15-min cap, no result (before thorn, 3-1 Normal has no clean seed: the 24-seed walk). NOT a result.
