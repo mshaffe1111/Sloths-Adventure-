@@ -35,6 +35,8 @@ Today's full log until 5:25 PM: `reference/archive/status/2026-12-04-log.md`. Ye
   fix moves 3-1 on 8 of 8 lock builds and makes Easy roll 3 throw: it goes to the next engine lane with the gradient breach and the drop
   column, one 3-1 list re-prove for all; towerWallOn stays red and named; the release waits. Asked: a table of wood under tall
   pieces on today's 3-1 list. Reds 2, 3, 4 test diffs READ AND ACCEPTED by the lead (04b639e66), pending whole files on the final head.
+  8:52 PM red 5 zones.test (91d8537cd: a listed or direct stage held to the zone kinds its own kit/layout declares) ACCEPTED with one
+  addition (the world's own kind laid at least once where the kit declares it): the lead checked 3-1 lays {spore 3, dark 1}, 3-2 {dark 6}.
 - REL-W3 session_01FhBbYMXTrDT7rqkoKmkRDR (Opus xhigh), t-w3 7b07986ea (+ logs): sky fix merged 6:28 PM (tsc, veilVignette 6/6,
   weatherDrift 4/4, drawcheck 3-1 + 3-1-sky all four played, PASS). STEP 5 STARTED 6:30 PM: the whole suite, six shards, frozen at
   7b07986ea (60-90 min). 7:26 PM shards 1-3 done (681/683, 816/821, 919/921), every red labelled (REPORTED by REL-W3; shard 2's log
