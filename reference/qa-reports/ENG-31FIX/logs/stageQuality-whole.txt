@@ -1,0 +1,187 @@
+TAP version 13
+# GROWTH World 1 -> 2 (gen2 9g+0o -> gen2 8g+1o): whole 212.6 -> 223.7 JUDGED; gen2 212.6 (9) -> 225.4 (8); old NaN (0) -> 164.8 (1); line: at most 6 s shorter
+# GROWTH World 2 -> 3 (gen2 8g+1o -> old 1g+8o): whole 223.7 -> 173.0; gen2 225.4 (8) -> 167.4 (1); old 164.8 (1) -> 180.5 (8); line: at most 6 s shorter
+# GROWTH World 3 -> 4 (old 1g+8o -> old 0g+9o): whole 173.0 -> 174.3 JUDGED; gen2 167.4 (1) -> NaN (0); old 180.5 (8) -> 174.3 (9); line: at most 6 s shorter
+# GROWTH World 4 -> 5 (old 0g+9o -> old 2g+7o): whole 174.3 -> 187.5 JUDGED; gen2 NaN (0) -> 219.8 (2); old 174.3 (9) -> 186.6 (7); line: at most 6 s shorter
+# GROWTH World 5 -> 6 (old 2g+7o -> gen2 8g+1o): whole 187.5 -> 197.0; gen2 219.8 (2) -> 198.6 (8); old 186.6 (7) -> 191.7 (1); line: at most 6 s shorter
+# GROWTH World 6 -> 7 (gen2 8g+1o -> mix 6g+3o): whole 197.0 -> 211.3; gen2 198.6 (8) -> 211.8 (6) JUDGED; old 191.7 (1) -> 210.0 (3); line: at most 6 s shorter
+# GROWTH World 7 -> 8 (mix 6g+3o -> gen2 7g+2o): whole 211.3 -> 218.3; gen2 211.8 (6) -> 218.2 (7) JUDGED; old 210.0 (3) -> 242.9 (2); line: at most 6 s shorter
+# GROWTH World 8 -> 9 (gen2 7g+2o -> old 0g+9o): whole 218.3 -> 229.5; gen2 218.2 (7) -> NaN (0); old 242.9 (2) -> 229.5 (9); line: at most 6 s shorter
+# GROWTH World 9 -> 10 (old 0g+9o -> old 0g+9o): whole 229.5 -> 238.2 JUDGED; gen2 NaN (0) -> NaN (0); old 229.5 (9) -> 238.2 (9); line: at most 6 s shorter
+# speed: thread CPU p90 107 ms, max 257 ms (24 stages)
+# Subtest: every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+ok 1 - every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+  ---
+  duration_ms: 58003.741199
+  type: 'test'
+  ...
+# Subtest: stages grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+ok 2 - stages grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+  ---
+  duration_ms: 12515.840199
+  type: 'test'
+  ...
+# Subtest: two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)
+ok 3 - two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)
+  ---
+  duration_ms: 0.430325
+  type: 'test'
+  ...
+# Subtest: the growth check reads like with like: a gen2 World 2 shorter than World 1 by 7 s fails, an old-builder World 2 is read against World 1's old stages (planted)
+ok 4 - the growth check reads like with like: a gen2 World 2 shorter than World 1 by 7 s fails, an old-builder World 2 is read against World 1's old stages (planted)
+  ---
+  duration_ms: 0.427956
+  type: 'test'
+  ...
+# Subtest: a fragment is a stage, not a world: an old world with one or two gen2 stages reads WHOLE against an old world, on the same 6 s line; with three it is a mix again (planted)
+ok 5 - a fragment is a stage, not a world: an old world with one or two gen2 stages reads WHOLE against an old world, on the same 6 s line; with three it is a mix again (planted)
+  ---
+  duration_ms: 0.338848
+  type: 'test'
+  ...
+# Subtest: the generator lands near the seconds the level list asks for (not far under it, not far over it)
+ok 6 - the generator lands near the seconds the level list asks for (not far under it, not far over it)
+  ---
+  duration_ms: 924.791234
+  type: 'test'
+  ...
+# Subtest: ascents take at least two minutes and ten seconds from World 1 on, and every ascent in every layout has a route up
+ok 7 - ascents take at least two minutes and ten seconds from World 1 on, and every ascent in every layout has a route up
+  ---
+  duration_ms: 9287.408596
+  type: 'test'
+  ...
+# Subtest: every ordinary stage has one to three forks, apart from each other, and not in the opening or the final approach
+ok 8 - every ordinary stage has one to three forks, apart from each other, and not in the opening or the final approach
+  ---
+  duration_ms: 2895.351842
+  type: 'test'
+  ...
+# Subtest: both lanes of every fork can be crossed on their own, and the lanes differ by at least six seconds
+ok 9 - both lanes of every fork can be crossed on their own, and the lanes differ by at least six seconds
+  ---
+  duration_ms: 32756.045465
+  type: 'test'
+  ...
+# Subtest: some forks run the other way round: a quick hollow below, the scenic high lane the long way
+not ok 10 - some forks run the other way round: a quick hollow below, the scenic high lane the long way
+  ---
+  duration_ms: 6839.61308
+  type: 'test'
+  location: '/home/user/wt-a/src/game/stageQuality.test.ts:215:1'
+  failureType: 'testCodeFailure'
+  error: 'most forks are the ordinary way round'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-a/src/game/stageQuality.test.ts:220:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the lane check catches a lane that cannot be crossed
+ok 11 - the lane check catches a lane that cannot be crossed
+  ---
+  duration_ms: 15.979743
+  type: 'test'
+  ...
+# Subtest: a fork shows its choice at a glance: the high lane is up in the branches, the low lane on or under the ground, a lure of flowers on each
+ok 12 - a fork shows its choice at a glance: the high lane is up in the branches, the low lane on or under the ground, a lure of flowers on each
+  ---
+  duration_ms: 4953.436328
+  type: 'test'
+  ...
+# Subtest: skills are respected on the lanes: no swing before the swing is taught, no double jump needed before mission 6
+ok 13 - skills are respected on the lanes: no swing before the swing is taught, no double jump needed before mission 6
+  ---
+  duration_ms: 285.012191
+  type: 'test'
+  ...
+# Subtest: every stage shows nine kinds of piece at least, never the same kind twice in a row, and no kind over a quarter of the length
+ok 14 - every stage shows nine kinds of piece at least, never the same kind twice in a row, and no kind over a quarter of the length
+  ---
+  duration_ms: 3474.133054
+  type: 'test'
+  ...
+# Subtest: fight stages are not flat yards: plain ground is under 45% of them, with relief, ledges and tiers
+ok 15 - fight stages are not flat yards: plain ground is under 45% of them, with relief, ledges and tiers
+  ---
+  duration_ms: 733.813982
+  type: 'test'
+  ...
+# Subtest: no long empty corridors: the longest stretch with nothing in the way stays under 2400 px (3200 at the very most)
+ok 16 - no long empty corridors: the longest stretch with nothing in the way stays under 2400 px (3200 at the very most)
+  ---
+  duration_ms: 2549.881332
+  type: 'test'
+  ...
+# Subtest: animals stand clear of take-offs and landings; narrow landings are rare and late
+ok 17 - animals stand clear of take-offs and landings; narrow landings are rare and late
+  ---
+  duration_ms: 11807.354447
+  type: 'test'
+  ...
+# Subtest: checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)
+ok 18 - checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)
+  ---
+  duration_ms: 926.27372
+  type: 'test'
+  ...
+# Subtest: platforms come in at least four styles per stage and no style is over 40% of the thin platforms
+ok 19 - platforms come in at least four styles per stage and no style is over 40% of the thin platforms
+  ---
+  duration_ms: 628.222577
+  type: 'test'
+  ...
+# Subtest: a harvest stage holds about 1.6 times its quota in flowers: the quota is on the shared ground, the surplus on the lanes
+ok 20 - a harvest stage holds about 1.6 times its quota in flowers: the quota is on the shared ground, the surplus on the lanes
+  ---
+  duration_ms: 72.550389
+  type: 'test'
+  ...
+# Subtest: a row or an arc of flowers is one species
+ok 21 - a row or an arc of flowers is one species
+  ---
+  duration_ms: 4477.334035
+  type: 'test'
+  ...
+# Subtest: every kind of animal the game defines turns up in the stages (the frog too: the Naturalist badge needs it)
+ok 22 - every kind of animal the game defines turns up in the stages (the frog too: the Naturalist badge needs it)
+  ---
+  duration_ms: 8979.770534
+  type: 'test'
+  ...
+# Subtest: the same stage and layout number always give the same stage, byte for byte (forks, styles and flowers included)
+ok 23 - the same stage and layout number always give the same stage, byte for byte (forks, styles and flowers included)
+  ---
+  duration_ms: 8595.968342
+  type: 'test'
+  ...
+# Subtest: generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count)
+ok 24 - generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count)
+  ---
+  duration_ms: 4700.533083
+  type: 'test'
+  ...
+# Subtest: the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to cross the bar)
+ok 25 - the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to cross the bar)
+  ---
+  duration_ms: 2790.214821
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 24
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 180786.629929
+EXIT 1
