@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 2:18 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 2:31 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -49,11 +49,19 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
    step 0 candidate.yml = deploy.yml's 6 test shards + gates.yml on every push to release-* on GitHub's runners (never publishes;
    repo public), ~1 h instead of ~6 h here; version stays 0.10.6; What's New with 3-2 needs the lead's word; budget 3 h, hard stop
    5 h. Target: report ~5:15 PM; the lead plays 3-1 + 3-2 to the exit, republishes Matt's link, asks for "push" ~5:30 PM.
-MATT 2:15-2:18 PM: "real progress today, not little touches ... nothing's been released"; "a make it or break it day"; "This 3.1
-release has been taking 2 weeks"; "You don't have to ask me questions. You can just make decisions." RULING FOR THE LEAD: decide, do
-not ask (the release still waits for his "push": CLAUDE.md). Decided 2:18 PM: the painting HOLDS until 3-1 + 3-2 are out (the HF allow
-rule was refused twice by the safety check without his own words; only Matt can grant it); the lead approves What's New himself; the
-3-3 level builder starts as soon as K6 is accepted and 33B stops (~3:30 PM).
+MATT 2:15-2:30 PM: "real progress today"; "This 3.1 release has been taking 2 weeks"; "just make decisions"; "100% urgency ...
+put expectations out there and meet them"; "if it's the engine that's taking this all too long, scrap the engine ... not trying to make
+the engine perfect"; "understand the WHY it is taking so long and solve the why"; "use Fable 5.2". The lead decides; only "push" is his.
+THE WHY (the lead, written 2:31 PM ET, CHECKED today): (1) 3-1 is built by the shared level maker, so every fix for 3-1 moved other stages' proven
+layouts (D moved World 1's 1-1 list today; the lock builds 4 layouts a stage, the lists hold 100, so it slipped through); (2) the full
+set ran only at the release, ~6 hours in one box, so each round of breaks was found days late, and each fix started the next round;
+(3) time went into polishing the level maker (variety, quality tests) instead of shipping. FIXES: (1) a change made for one world is
+that world kit's choice, never the shared default (D now made World 3's kit's, 31FIX by 3:15 PM); (2) the full set runs on GitHub in
+~1 hour (candidate.yml), on release-* AND every lane branch t-*, so a break shows within the hour of the change; (3) no level-maker
+polishing: engine work only to unblock a level; new levels are built direct (data, like 3-2).
+GITHUB RUN 47558867538 (candidate c5018680a), first 5 minutes: 3 reds. seedlists (1): 1-1 throws (D; above). gates/coveragecheck:
+World 3's dark zone, creep and dark rims have no meter rows, bot or channel (REL checks if OLD). paintcheck (0): '1 fixed ids still
+listed' (REL removes it). Plus 31FIX's 2 draw breaches on listed 3-1 layouts 4 and 6 (33B fixing at the root by 4:30 PM).
 Rules since this morning: a ruling a lane is blocked on goes with priority 'now'; no helper foreground wait over 4 minutes.
 
 ## Promised to Matt
@@ -71,3 +79,4 @@ shows no cost line (not read; at $16-20 an hour about $30-40, a GUESS). Earlier 
 '9:06' and '9:09', typed (sent before 9:07 by date): logged at 9:07 AM. Fix: run `date` in the turn, before every message.
 Sat 10:33 AM: commit a08cef2ae's subject carried a placeholder time ('10:3x'); STATUS itself carried the time from date.
 Sat: the 10:39 AM note to 33B carried '10:40 AM', typed (date read 10:39:39 right after): logged.
+Sat 2:31 PM: the 2:25-2:33 notes to 31FIX and REL carried '2:32' and '2:33', typed (date read 2:31): logged. Fix: date in the same turn.
