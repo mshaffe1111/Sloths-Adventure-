@@ -39,6 +39,11 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
    Checkpoint ~9:19 AM; budget ~12:04 PM; hard stop ~12:34 PM.
 3. ENG-33B session_01FhBbYKcSSPbNvsR8HNF3DJ, branch t-eng-33b, brief `briefs-1205/eng-33b.txt`: K5 giant pacer, then stop and report;
    K6 body + camera -> K7 frogs on the lead's word. Checkpoint ~9:19 AM; K5 budget ~1:34 PM; hard stop ~2:04 PM.
+8:39 AM rulings: :180 (ENG-31FIX CHECKED gen2 and direct stages carry no fork data; every stage counts 35 ordinary / 36
+reversed): RESTATED as the generator's own promise on EVERY old-builder stage and variant (2+ forks alternate starting ordinary;
+lone forks reversed on at most half), `reversed >= 8` kept, population numbers printed, planted once. The global strict majority is
+GONE, named plainly: the old builder's stages leave that population one level at a time. Beat shape between 33A and 33B APPROVED:
+src/game/footBeat.ts (33A's file only) {steps, at, flashes}; the giant writes it, the thread reads it.
 Then: one REL session, the whole suite once on ENG-31FIX's merged head (each shard its own job); the lead plays 3-1 and 3-2; Matt's link.
 Art (the lead's own HF jobs, today): 3-3's thread, eye blink, giant (90-145 GPU-min) against ~$25.6 spendable. Spec: W3-KIT.md 93a3470db.
 RULES.md v3 (committed 8:31 AM): the flow is one level at a time (CLAUDE.md and the release card aligned).
