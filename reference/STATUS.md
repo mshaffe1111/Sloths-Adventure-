@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 2:35 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 2:49 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -20,24 +20,29 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
   once on the merged head, each shard its own job; the lead plays 3-1 and 3-2 to the exit; Matt's link republished; his "push".
 
 ## Lanes now (4 of 4). Before 2:35 PM: `reference/archive/status/2026-12-05-afternoon.md` (and -morning, -midday)
-1. ENG-31FIX session_01FhBbYKVf8wC2jm4FSrEPUA (Fable high), t-eng-31fix head bcc1e31dc. DUE 3:15 PM: ONE commit making D's draw
-   (min(3, live-1)) a WorldKit manifest field World 3 declares; every other kit builds byte for byte as before D (proof: seedlist 1-1
-   and 3-1 --check, lockall --layouts 4 cmp equal, every list --check, w3Tower). Then REPORT.md and STOP by 4:00 PM.
-2. ENG-33B session_01FhBbYKcSSPbNvsR8HNF3DJ (Fable high), t-eng-draw31 from bcc1e31dc: the draw breaches on 3-1 listed layouts 4 and 6
-   at the root (ground-chunk prepaint, the glow fix fdfc2bf64 brought over, glitter picked by size). Hash by 4:30 PM, stop 5:00 PM.
-3. ENG-COV31 session_01FhBbYJn7ZyC6uGoi6WDpyR (Fable high, GO 2:33 PM), t-eng-cov31 from bcc1e31dc: coveragecheck's 10 reds (zone:dark
-   priced from its rule, a channel, a bot, rows for zone:dark, beat:dark rims, move:creep; 8 old since 0721eec5e, 2 from 31FIX). Size:
-   MEDIUM (one channel + rows; the gate and the pattern exist). Plan 3:15 PM, hash by 4:45 PM, stop 5:15 PM.
-4. REL-31 session_01FhBbYMz5jhQ7sbzjuEERcL (Opus xhigh), release-0.10.6 head c5018680a (pushed; candidate.yml on it). Merges 31FIX,
-   33B and COV31 by hash --no-ff as the lead sends them. Holding: timecheck fix fbb69af83, the 5 stale paintcheck ids, candidate.yml
-   widened to release-* and t-*, gates.yml's check steps `if: !cancelled()` (one red must never hide the next). Pushes when run
-   47558867538 ends (a push cancels it). Running now, locally: roadmapcheck, timecheck, clipcheck, kbdcheck (skipped on GitHub).
+1. ENG-31FIX session_01FhBbYKVf8wC2jm4FSrEPUA (Fable high). Pushed 73facf419 (D's draw as `ratedDraws: 'leaveOne'`): 1-1 --check
+   PASS 161, lock cmp-identical to bcc1e31dc (REPORTED). GitHub test (5) then showed D also moved 3-2's DRAFT roll (w3Level.test.ts:152,
+   ocelots 1 !== 2; REL CHECKED green on 0721eec5e, red on the merged head): the field sat in w3Manifest, which kitLib31 AND kitLib32 share.
+   RULED 2:48: kitLib31's manifest alone. Second commit 4da270b5f (local): w3Level batch, the brick/row files, lock cmp, 1-1 --check,
+   then push. 3-1's own files skipped locally (3-1 unchanged; GitHub runs them). DUE 3:30 PM. REL merges the TIP, never 73facf419 alone.
+2. ENG-33B session_01FhBbYKcSSPbNvsR8HNF3DJ (Fable high), t-eng-draw31 3258bec99 pushed (lead read the diff, 2:49 PM: the ground ring
+   paints the squares just outside the view with the budget left, taking the oldest far square's room when the cap is full; spore glitter
+   from the glow copy nearest its drawn size; the glow fix brought over). Layout 4 and 6 drawcheck PASS (REPORTED, log read by the lead:
+   3-1-sky gradients 0.00). 3-1-sky upright drawImageScreens 7.24 of 7.5 before and after (the layout's own). Bar running; ~3:25 PM.
+3. ENG-COV31 session_01FhBbYJn7ZyC6uGoi6WDpyR (Fable high), t-eng-cov31 from bcc1e31dc. 2:43 PM it found the red is BIGGER: the meter
+   throws at the first unpriced piece, so behind zone:dark stand zone:spore (3-4 clouds a roll) and lights on the puff's clock. Plan
+   ACCEPTED: dark stops (deadlineBits from dark.ts's reaction and stop), the spore cloud as a crossing on its own clock (windowBits),
+   a clock-lit rim as a wait; bots exist (firsttimer.ts glowWait :5038, the spore patch :5373, drowse :5536). Creep: a row, no channel
+   (ruled: stop at the dark; named as the next engine job). Hash 4:45; a slip told by 4:00.
+4. REL-31 session_01FhBbYMz5jhQ7sbzjuEERcL (Opus xhigh), release-0.10.6 c5018680a. Local, ready to push when 47558867538 ends: timecheck
+   fbb69af83, candidate.yml on release-* + t-* b211cd62f, 5 stale paint ids b9cc3764c (part 0 PASS), gates.yml `!cancelled()` f4a37da38
+   (ciTests + chunkGate 8/8). roadmapcheck PASS, timecheck PASS; clipcheck + kbdcheck running (REPORTED). What's New: Dot's climb-down tip
+   still met (20+ trunks every listed 3-1 layout, climbDownLesson.test 2/2); every 3-1 layout has spore puffs.
 ART-33 archived 2:33 PM ($5.41): painting held until 3-1 and 3-2 are out (the HF allow rule needs Matt's own words).
 
-GITHUB RUN 47558867538 (c5018680a), read by the lead at 2:35 PM (CHECKED, job logs): test (2) green; seedplan, seedlists 2 and 4,
-paintcheck (1) green. RED: gates (coveragecheck FAIL 10: lane 3; the job STOPPED there, so roadmapcheck, timecheck, clipcheck and
-kbdcheck never ran: REL runs them locally now), seedlists (1) (1-1 throws 'no section fits node n8 (ketsu)': D, lane 1), paintcheck
-(0) and (2) ('1' and '4 fixed ids still listed': REL). Running: tests 1 3 4 5 6, drawcheck, rolled, seedlists 3 and 5.
+GITHUB RUN 47558867538 (c5018680a), CHECKED by the lead 2:49 PM: green: test 2, 4; drawcheck; seedplan; seedlists 2, 3, 4; paintcheck 1.
+RED: gates (coveragecheck; the job stopped there), seedlists (1) (1-1 throws: D), paintcheck 0 and 2 (stale ids), test (5) (w3Level
+3-2 draft: D). Running: test 1, 3, 6, rolled, seedlists 5. Every red has an owner and a time.
 
 MATT 2:15-2:30 PM: "real progress today"; "just make decisions"; "100% urgency ... put expectations out there and meet them"; "scrap
 the engine" rather than perfect it; "solve the WHY"; "use Fable 5.2". The lead decides; only "push" is his.
