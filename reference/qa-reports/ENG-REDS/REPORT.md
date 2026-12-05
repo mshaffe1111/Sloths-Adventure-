@@ -15,14 +15,14 @@ Engine code that lays a stage is UNCHANGED from the base (CHECKED: `git diff 51f
 |---|---|---|---|---|
 | 1 | drawcheck passes on nothing | REAL (gate) | GREEN | `DRAWCHECK_SCENARIOS=9-9-nosuch`: "played 0 of 2 asked ... FAIL" `EXIT 2` (base: PASS, EXIT 0), logs/drawcheck-9-9-nosuch.txt. New tools/perf/drawcheck.test.mjs `# tests 4 # pass 4 # fail 0` (0/4 on the base's gate), in gates.yml's tool line |
 | 2 | finishProbe test 3 | OLD-FACT | GREEN | `# tests 7 # pass 7 # fail 0` EXIT 0 on 04b639e6, clean worktree, logs/finishProbe-04b639e6.txt |
-| 3 | w3Sig31:133, w3Sig31t:138 | OLD-FACT | SIG_STATE | SIG_COUNTS |
+| 3 | w3Sig31:133, w3Sig31t:138 | OLD-FACT | GREEN | w3Sig31 `# tests 4 # pass 4 # fail 0`, w3Sig31t `# tests 5 # pass 5 # fail 0`, whole files, clean worktree at 04b639e6 (logs/w3Sig31-04b639e6.txt, w3Sig31t-04b639e6.txt). PLANT, normal 1 and easy 1: slots 14 with / 11 without, filled as asked 9 / 7 |
 | 4 | libstage test 3 | REAL (tool) | LIB_STATE | LIB_COUNTS. Search unchanged: `seedlist 3-1 --count 3 --from 1 --to 13` on base and 04b639e6: part files byte-identical, "3 kept of 4 tried", same yield lines (logs/search-3-1-*.txt) |
 | 5 | zones:76 | OLD-FACT | GREEN | `# tests 20 # pass 20 # fail 0` logs/zones.txt; planted (the declared kinds less 'dark'): 19/1 |
 | 6 | w3Tower tests 4, 5 | REAL (kit data) | RED, NEEDS RULING | see "Rulings" |
-| 7a | stageSheets :24, :48 | :24 REAL, :48 OLD-FACT | GREEN | `# tests 8 # pass 8 # fail 0` logs/stageSheets.txt; importers IMP_COUNTS |
+| 7a | stageSheets :24, :48 | :24 REAL, :48 OLD-FACT | GREEN | `# tests 8 # pass 8 # fail 0` logs/stageSheets.txt; importers (12 test files that import stageSheets.ts, with zones.test and drawcheck.test.mjs) `# tests 101 # pass 101 # fail 0` EXIT 0 on 0cf780ce, logs/importers-sheets-0cf780ce.txt |
 | 7b | stageQuality :85, :180 | OLD-FACT, population rules | RED, NEEDS RULING | see "Rulings" |
 | 8 | w3Teach32:38 | OLD-FACT | GREEN | `# tests 2 # pass 2 # fail 0` logs/w3Teach32.txt; planted (a hurt in 'still's window; 'glow' said 600 px before): both named, 1/1. TEACH_COUNTS |
-| 9 | sporeBots x7 | OLD-FACT | SPORE_STATE | SPORE_COUNTS |
+| 9 | sporeBots x7 | OLD-FACT | GREEN | `# tests 7 # pass 7 # fail 0`, flown 53/128 = 41.4% of the cycle (logs/sporeBots.txt, the commit's content in my tree; clean-worktree run with the libstage importers, below) |
 | 10 | dark.test:481 | OLD-FACT | DARK_STATE | alone `# tests 1 # pass 1 # fail 0` logs/dark-runoff-alone.txt; whole file DARK_COUNTS |
 | 11 | towerWallOn:35 x2 | REAL (tower.ts) | RED, NEEDS RULING | see "Rulings" |
 
@@ -56,8 +56,13 @@ LOCK: `lockdiff: 816 builds of 102 stages: identical 808 ... built-on-base-throw
 easy 1-4; easy 3 'tower: unmendable miss') (logs/lockdiff-51f08d53d-vs-5e7e09b3-general.txt). 3-1 carries 25 stone banks and 7 logs
 90 px tall per roll. A bridges-only form moves 8 of 8 too. I took the change back off the line; both forms are
 probes/red11-*.patch. **(A)** OLD-FACT on the fixture for this release: it is the old WALLED thorn storey no stage lays since
-411f3f59; re-dump it from today's 3-1 Easy lay where rule 4d fires, same assertion; the head-room fault goes on the engine list
-with the patch. **(B)** land the rule now and re-prove 3-1's list.
+411f3f59; the fixture is re-dumped from today's 3-1 Easy lay where rule 4d fires, same assertions; the head-room fault goes on the
+engine list with the patch. **(A) IS READY, NOT LANDED:** rule 4d fires on 2 of today's 100 listed Easy rolls
+(probes/red11-rule4d-on-the-list.txt); list entry 79 is the defect's own shape on today's lay (thorn-storey bank #18, x 893-1133 at
+y 2679, 147 px from the right wall). A fixture dumped from that call passes the unchanged assertions `# tests 3 # pass 3 # fail 0`,
+as dumped and mirrored; planted (rule 4d switched off) `# pass 1 # fail 2` with the old message. Apply
+probes/red11-optionA-test.patch and copy probes/red11-optionA-towerWallOn.fixture.json over src/game/gen2/towerWallOn.fixture.json.
+**(B)** land the rule now and re-prove 3-1's list.
 
 **Red 6 w3Tower (REAL, kit data).** w3-root-down IS meant in 3-1 (reference/design/3-1.md:24, beat 2) and is in the pool. The
 pick starves it: on a rated node the bag's draws are sorted nearest-difficulty-first (pipeline.ts, `if (n.dials) pool.sort`),
@@ -85,10 +90,11 @@ reversed`, said plainly to be one fork weaker. **(B)** retune the old generator 
 | sporeBots.test.ts (the row) | the rim at (846, 927, -1) exists, a drop, its landing's light asleep | the first rim in the roll's order: a drop, light asleep, 160-320 px down, the shelf starting at or past the rim and reaching 180 px+, nothing between; the same rim on every build | the row's properties were prose; the seven tests' own assertions are untouched |
 | dark.test.ts :481 | roll 22: a sleeping rim at (699, 5658, -1); exactly 1 run-off there; it lands lower, its light not its own | roll 22 then 1-12: the first roll with an edge whose own rim sleeps and whose run off is judged; for EACH such edge (6): own rim asleep, exactly 1 run-off, runOff, lands lower, light not its own, the met rim asleep | six edges for one; the plant (such an edge skipped) leaves none and fails by name |
 | w3Teach32.test.ts test 2 | 16 rolls of the draft row: each line on a tip socket, said, in the kit's words, TEACH, 800+ px, no hurt between, in order | the 3-2 the game builds, both settings, `st.direct === true`: each line said exactly once in the kit's words, TEACH, 800+ px, no hurt between, in order; no other TEACH line | judges the level that ships. PLAINLY: the draft row's rolls are no longer judged (see Found) |
+| libstage.test.ts test 3 | `assert.deepEqual(s.both, listed)` (the list's seeds <= 12 in the LIST's order) | `assert.deepEqual(s.both, [...listed].sort())` | the same seeds, none more, none fewer; the list keeps its own order since it was re-proved in order (4, 7, 9, 11, ... 2, 3, 5, 10). The one thing dropped: that the list's seeds happen to ascend |
 | libstage.test.ts planted | `both` = clean on both | also: a seed clean on both that the list refuses is not in `both`; `listRefused` counts it; it is still counted clean per setting | added; tests 2 and 3 are unchanged |
 
 ## The bar
-- tsc: `EXIT 0` on TSC_HEAD (logs/tsc-final.txt). generalitycheck: GEN_COUNTS.
+- tsc: `EXIT 0` on 8ca5ae19 (ff7a5aa0 changes one test line and files) (logs/tsc-final.txt). generalitycheck: `generality check: 75 engine files ... 26 literals, 26 known` PASS EXIT 0 (logs/generalitycheck.txt).
 - Lock: engine lay code unchanged, so nothing can move; the lock I did run (base 816 builds, logs/lock-base-51f08d53d.txt) is under red 11.
 - `seedlist 3-1 --check`: CHECK_COUNTS.
 
