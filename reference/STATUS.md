@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 10:42 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 11:06 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -36,7 +36,10 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
    checkpoint still listed it open). 10:42 AM: LOCK on d2f285f59 (C+E+F, before D) ACCEPTED: two runs byte-identical, lockdiff vs
    eeab43867 CHANGED 8 = 3-1 normal/easy 1-4 only; 3-2 and every other world identical (REPORTED, logs named). Raw seeds 14 -> 9 kept,
    0 'no way'; 5 refused 'first climb-down is not an introduce' (root-down: should go with D). Because D changes the lay: the lock runs
-   AGAIN after D + :180 (only 3-1 may move), then ROLLSEEDS + starved.ts for 3-1, then STOP for the lead's word on the re-prove. Checkpoint ~10:42; to the lock ~1:34 PM; hard stop ~6:34 PM.
+   AGAIN after D + :180 (only 3-1 may move), then ROLLSEEDS + starved.ts for 3-1, then STOP for the lead's word on the re-prove.
+   11:06 AM (CHECKED, read by the lead): dropColumns ACCEPTED (general); c068ff3c8's test edits: towerWallNormal ACCEPTED (new fixture
+   still has Easy lay 4d and Normal none; the old walled storey kept as a refusal by name: stronger), towerBeds ACCEPTED OLD-FACT
+   (nearest lip each side), towerMend NOT YET (re-pinned list only: the test must compute FIRST with the mend off and assert OUT == FIRST). Checkpoint ~10:42; to the lock ~1:34 PM; hard stop ~6:34 PM.
 2. ENG-33A DONE and ARCHIVED 10:39 AM (CHECKED: idle, no unpushed work; cost $37.33 from its session record, 8:34-10:39 AM, Fable high).
    Final head t-eng-33a 06950a06d (game code c52618eb4). K3 THREAD, K4 EYES (on the general 'glow' layer), K7 FROG LINE (+ the body-less
    'beat-script' walker, one writer per beat via claimFootBeat + the lay's writers list) ACCEPTED: lock 102/102 unchanged, 421/422 pass
