@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 12:21 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 12:33 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -29,7 +29,11 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
    11:06 unread for 1.5 h): INTERRUPTED (priority now) with all of it in one message: D = (c) (the pick change lands; root-down and
    cap-down out of 3-1's pool only; two named engine jobs), :180 per stage, towerMend FIRST == OUT in the test, darkBots' hop-rim
    plant not live = a hand-built rim toy NOW, then the lock again: if only 3-1 moves, STRAIGHT ON to the 3-1 list re-prove (100/100
-   both settings, seeds tried before/after); anything else moving = STOP. Budget to the lock ~1:34 PM; hard stop ~6:34 PM.
+   both settings, seeds tried before/after); anything else moving = STOP. 12:33 PM (REPORTED, logs named): head c0707eea3 = D(c) (the
+   pick draws one fewer than its live candidates; root-down + cap-down out of 3-1's pool), :180 final form, towerMend FIRST == OUT in
+   the test, the hand-built hop toy (the plant that bites is BOTH jump holds off: glowJump alone is covered twice by jumpOver; named,
+   not this lane's call). SECOND LOCK: two runs byte-identical, CHANGED 8 = 3-1 normal/easy 1-4 ONLY: the pick change moves no other
+   stage. So it WENT ON to the 3-1 list RE-PROVE (100 listed seeds + 72 fresh, then combine, re-pick, --check). Hard stop ~6:34 PM.
 2. ENG-33A DONE and ARCHIVED 10:39 AM (CHECKED: idle, no unpushed work; cost $37.33 from its session record, 8:34-10:39 AM, Fable high).
    Final head t-eng-33a 06950a06d (game code c52618eb4). K3 THREAD, K4 EYES (on the general 'glow' layer), K7 FROG LINE (+ the body-less
    'beat-script' walker, one writer per beat via claimFootBeat + the lay's writers list) ACCEPTED: lock 102/102 unchanged, 421/422 pass
