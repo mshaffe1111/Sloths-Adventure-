@@ -1,7 +1,7 @@
 # ENG-33B: 3-3's giant. K6 THE BODY AND THE CAMERA (report written 1:28 PM ET Sat 12-05; branch t-eng-33b from origin/t-eng-reds eeab43867)
 
-**EXACT NEXT STEP (at 1:48 PM ET Sat 12-05): NOT STOPPED YET. Every bar item but one is in; the unit suite on c5ea3580d is still running.
-Its counts line goes into the Proof table when it lands, then STOPPED.** K6 is built and proven on its toy row (3-94); K5 was ACCEPTED
+**EXACT NEXT STEP (at 2:56 PM ET Sat 12-05): K6 is STOPPED. Every bar item is in but the whole unit suite, which did NOT finish (stopped at
+the harness's two-hour limit; row below). The session carries on with the lead's 3-1 draw job on t-eng-draw31 (its own report).** K6 is built and proven on its toy row (3-94); K5 was ACCEPTED
 at 12:03 PM and the merge of origin/t-eng-33a (149b37bc0) at 12:21 PM; K5's report follows this one unchanged but for one line.
 Code heads: **c5ea3580d** (K6: the lock and the unit suite ran on it) and **fdfc2bf64** (the glow fix on top: draw code only,
 listed below); later commits add stills, logs and this report. CHECKED = I ran it, the counts line is copied from
@@ -80,7 +80,7 @@ on c5ea3580d, stand for fdfc2bf64 (REPORTED by the file list; the lock was not r
 | the same picture: one frozen frame drawn the old way and the new, side by side (tools/perf/glowcompare.mjs) | CHECKED, the pairs looked at by me | k6-glowcompare.txt, stills-glow/ (old left, new right): 3-3 sideways eased out "glows drawn 43, from a smaller copy 41; drawn shrunk over 2.5x OLD 34, NEW 0; over the glow areas (35188 px): mean channel difference 0.062 of 255, max 4"; 3-1 sideways "36 ... 21; OLD 7, NEW 0 ... mean 0.001, max 1"; 3-1 upright max 1; 6-1 sideways max 1; 9-1 sideways "107 ... 72; OLD 62, NEW 0 ... mean 0.034, max 4"; 1-1 both ways "glows drawn 0" (nothing of World 1's goes through these drawers). Control, the new frame drawn twice: "max 0, pixels that differ 0" on all seven |
 | glow fix: tsc, the tests, generality | CHECKED | tsc no output; glow.test 3/3 (new); every test file that names envPlants, scenery, glow or envKit (11 files) plus the giant's set: "# tests 242 # pass 242 # fail 0", k6-glow-tests.txt; "90 engine files ... 26 literals, 26 known PASS" |
 | pictures, phone size, upright + sideways, each looked at by me | CHECKED | 20 stills in stills/ ("PASS: 20 stills, normal", BUILT = LAID on both, stills/shoot.txt): walking, stopped, head turn, stamp, the frogs in its prints, the look-back eased out (wide 1.634 upright), under the foot's shadow, closing stand, sniff, wall broken |
-| the whole unit suite on c5ea3580d (clean worktree) | RUNNING at 1:28 PM ET Sat 12-05 (started 12:56 PM ET) | K5's run took 116 minutes alone; its counts line goes here when it lands |
+| the whole unit suite on c5ea3580d (clean worktree) | **NOT FINISHED** | Started 12:56 PM ET beside the lock runs, the drawchecks and, from 2:20 PM, the lead's 3-1 draw job; the harness stopped it at its two-hour limit, 2:56 PM ET. Printed by then: 1074 ok, 0 not ok (the first files in order; no summary line). K5's run on e8dab7e18 stands (4772 tests, 16 reds, all inherited); for K6 every test file that imports what changed ran whole: the 195 and the 242 above. CI runs the full suite. k6-unit-suite-c5ea3580d-NOT-FINISHED.txt |
 
 ## Rough, named plainly (K6)
 - **Upright, as it walks, he sees its legs and belly, not its head** (stills/gait-normal-port-1-walking.jpg): the usual upright
