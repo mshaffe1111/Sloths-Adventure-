@@ -1,0 +1,7 @@
+the toy's source brick: w3-drops; in 3-1's own kit pool: true
+normal 1: errors 0; toy laid false; source brick laid false; hurt beds 96,97,92
+normal 2: errors 0; toy laid false; source brick laid false; hurt beds 88,100,95
+normal 3: errors 0; toy laid false; source brick laid false; hurt beds 91,102,88
+easy 1: errors 0; toy laid false; source brick laid false; hurt beds 96,97,92
+easy 2: errors 0; toy laid false; source brick laid false; hurt beds 88,100,95
+easy 3: errors 0; toy laid false; source brick laid false; hurt beds 91,102,88

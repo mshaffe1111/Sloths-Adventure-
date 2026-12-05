@@ -1,0 +1,10 @@
+firstframe, 3-1 Normal and Easy, 390x844, fresh save; interleaved rounds; started Fri Dec  4 17:37:50 EST 2026; load 1.22 3.27 5.76
+t-w3@81463da0d 3-1 normal #1: load 600 ms, card tapped, stage frame 3469 ms after the Skip tap, busy 1240 ms of it, STEADY 7743 ms after the tap, 43 frames in the 5 s after the first frame, page errors 0
+t-w3@81463da0d 3-1 easy #1: load 609 ms, card tapped, stage frame 3383 ms after the Skip tap, busy 1216 ms of it, STEADY 7954 ms after the tap, 25 frames in the 5 s after the first frame, page errors 0
+a15fc4993 3-1 normal #1: load 611 ms, card tapped, stage frame 3026 ms after the Skip tap, busy 1304 ms of it, STEADY 6649 ms after the tap, 24 frames in the 5 s after the first frame, page errors 0
+a15fc4993 3-1 easy #1: load 636 ms, card tapped, stage frame 2901 ms after the Skip tap, busy 1177 ms of it, STEADY 7394 ms after the tap, 29 frames in the 5 s after the first frame, page errors 0
+t-w3@81463da0d 3-1 normal #1: load 656 ms, card tapped, stage frame 2953 ms after the Skip tap, busy 1116 ms of it, STEADY 6615 ms after the tap, 29 frames in the 5 s after the first frame, page errors 0
+t-w3@81463da0d 3-1 easy #1: load 594 ms, card tapped, stage frame 3557 ms after the Skip tap, busy 1086 ms of it, STEADY 8024 ms after the tap, 32 frames in the 5 s after the first frame, page errors 0
+a15fc4993 3-1 normal #1: load 602 ms, card tapped, stage frame 3465 ms after the Skip tap, busy 1465 ms of it, STEADY 7773 ms after the tap, 43 frames in the 5 s after the first frame, page errors 0
+a15fc4993 3-1 easy #1: load 925 ms, card tapped, stage frame 3142 ms after the Skip tap, busy 1256 ms of it, STEADY 7959 ms after the tap, 10 frames in the 5 s after the first frame, page errors 0
+EXIT 0 Fri Dec  4 17:40:00 EST 2026

@@ -1,0 +1,29 @@
+// the list builder's finish probe (seedlist.ts:217-224) on given seeds, both settings, with the stuck spot: finish.mts <repo root> <seeds,comma>
+const R = process.argv[2].replace(/\/?$/, '/');
+await import(R + 'src/game/headlessDom.ts');
+const { generateAllLevels } = await import(R + 'src/game/worldsData.ts');
+const { buildGen2Stage, keptFoes } = await import(R + 'src/game/gen2/pipeline.ts');
+const { listedStage, playFinish } = await import(R + 'src/game/gen2/listed.ts');
+const { listJudge } = await import(R + 'tools/engine/listRules.ts');
+const { QUIET_MAX } = await import(R + 'src/game/gen2/seedList.ts');
+const { finishProbe, finishVerdict } = await import(R + 'tools/engine/finishProbe.ts');
+const id = '3-1', row = listedStage(id)!, kit = row.kit, cfg = generateAllLevels().find((l: any) => l.id === id)!;
+const also = listJudge(cfg, (st: any, d: any) => playFinish(row, st, d), QUIET_MAX, kit);
+for (const seed of process.argv[3].split(',').map(Number)) {
+  let n: any, e: any;
+  try { n = buildGen2Stage({ config: cfg, kit: kit(), seed, difficulty: 'normal', also }); e = buildGen2Stage({ config: cfg, kit: kit(), seed, difficulty: 'easy', also }); } catch (err) { console.log(`seed ${seed}: THREW ${String((err as Error).message).slice(0, 200)}`); continue; }
+  console.log(`seed ${seed}: lay errors normal ${(n.gen2.errors ?? []).length} easy ${(e.gen2.errors ?? []).length}; plan ${n.gen2.plan.map((p: any) => p.template.replace('w3-31-', '').replace('w3-', '')).join(' ')}`);
+  const replay = { seed: n.gen2.seed, rerolls: n.gen2.rerolls, plan: n.gen2.plan, foes: [...keptFoes(n)] };
+  for (const d of ['normal', 'easy'] as const) {
+    const v = finishVerdict({ ...cfg, unlocked: true }, replay, d);
+    console.log(`  ${d}: ${v.refuse.length ? 'REFUSED ' + v.refuse.join('; ') : 'kept'}${v.climbDown ? ' [' + v.climbDown.slice(0, 120) + ']' : ''}`);
+    if (!v.refuse.length) continue;
+    const p: any = finishProbe({ ...cfg, unlocked: true }, replay, d, { climbDown: true });
+    const low = [...p.reached.values()].sort((a: any, b: any) => b.spot.y - a.spot.y).slice(0, 3);
+    for (const L of low) { const P = p.scene.plats.find((q: any) => q.id === L.spot.id); console.log(`    reached low: piece #${L.spot.id} x ${P?.x}..${P ? P.x + P.width : '?'} y ${P?.y} (${P?.type}); came by ${L.step?.move ?? 'start'} from #${L.step?.from}`); }
+    const L0 = low[0], P0 = p.scene.plats.find((q: any) => q.id === L0.spot.id);
+    const below = p.scene.plats.filter((q: any) => q.y > P0.y && q.y < P0.y + 700 && !p.reached.has(q.id)).sort((a: any, b: any) => a.y - b.y).slice(0, 10);
+    console.log(`    not reached, within 700 px under it: ${below.map((q: any) => `#${q.id} x ${q.x}..${q.x + q.width} y ${q.y} ${q.type}`).join(' | ')}`);
+    console.log(`    hurt zones near: ${p.scene.hurts.filter((h: any) => h.y !== undefined && Math.abs(h.y - P0.y) < 700).map((h: any) => `x ${h.x0}..${h.x1} y ${h.y}${h.soft ? ' soft' : ''}`).join(' | ')}`);
+  }
+}

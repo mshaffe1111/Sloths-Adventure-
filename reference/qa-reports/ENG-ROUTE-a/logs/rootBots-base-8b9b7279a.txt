@@ -1,0 +1,68 @@
+TAP version 13
+# Subtest: the first-timer creeps the root unseen under its ocelot: on it, across, never seen, never hit, both settings, 16 rolls
+not ok 1 - the first-timer creeps the root unseen under its ocelot: on it, across, never seen, never hit, both settings, 16 rolls
+  ---
+  duration_ms: 31847.337378
+  type: 'test'
+  location: '/home/user/wt-base/src/game/gen2/rootBots.test.ts:78:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'n1 took true crossed false seen 0 hits 0',
+    +   'n6 took true crossed false seen 0 hits 0',
+    +   'n11 took true crossed false seen 0 hits 0',
+    +   'n16 took true crossed false seen 0 hits 0',
+    +   'n31 took true crossed false seen 0 hits 0',
+    +   'e1 took true crossed false seen 0 hits 0',
+    +   'e6 took true crossed false seen 0 hits 0',
+    +   'e11 took true crossed false seen 0 hits 0',
+    +   'e31 took true crossed false seen 0 hits 0'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'n1 took true crossed false seen 0 hits 0'
+    1: 'n6 took true crossed false seen 0 hits 0'
+    2: 'n11 took true crossed false seen 0 hits 0'
+    3: 'n16 took true crossed false seen 0 hits 0'
+    4: 'n31 took true crossed false seen 0 hits 0'
+    5: 'e1 took true crossed false seen 0 hits 0'
+    6: 'e6 took true crossed false seen 0 hits 0'
+    7: 'e11 took true crossed false seen 0 hits 0'
+    8: 'e31 took true crossed false seen 0 hits 0'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-base/src/game/gen2/rootBots.test.ts:80:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: PLANTS: without the wait he is seen; without the light (Prey.lit false) the same creep is never seen
+ok 2 - PLANTS: without the wait he is seen; without the light (Prey.lit false) the same creep is never seen
+  ---
+  duration_ms: 61375.184287
+  type: 'test'
+  ...
+# Subtest: his creep on the root is the root's 85 px/s; PLANT the rope's own speed away and it is 120
+ok 3 - his creep on the root is the root's 85 px/s; PLANT the rope's own speed away and it is 120
+  ---
+  duration_ms: 4050.768311
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 2
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 98587.767642
+EXIT 1

@@ -1,0 +1,25 @@
+seed 6 normal: finished false; 157 pieces reached; lowest y 9480
+  section 15 w3-31-sig-pool-drop (node n13): entry {"x":912,"y":9257} exit {"x":146,"y":9717}
+  #121 x 800..980 y 9079 solid REACHED by walk right from #64
+  #184 x 0..90 y 9193 solid REACHED by jump left from #63
+  #141 x 90..211 y 9193 solid REACHED by walk left from #63
+  #120 x 211..391 y 9193 solid REACHED by step off left from #63
+  #66 x 706..912 y 9257 solid REACHED by jump right from #167
+  #168 x 912..1094 y 9257 solid REACHED by walk right from #121
+  #167 x 525..705 y 9366 solid REACHED by jump right from #120
+  #67 x 489..695 y 9474 solid REACHED by walk right from #120
+  #122 x 695..1026 y 9474 solid REACHED by walk right from #67
+  #142 x 1026..1129 y 9474 solid REACHED by walk left from #196
+  #196 x 1129..1256 y 9474 solid REACHED by jump right from #64
+  #195 x 0..97 y 9480 solid REACHED by walk left from #165
+  #165 x 97..277 y 9480 solid REACHED by walk left from #166
+  #166 x 295..475 y 9480 solid REACHED by step off right from #120
+  #68 x 146..478 y 9717 solid
+  #123 x 478..809 y 9717 solid
+  #169 x 809..1140 y 9717 solid
+  #185 x 1140..1243 y 9717 solid
+  #203 x 1243..1280 y 9717 solid
+  #124 x 32..212 y 9890 solid
+  #171 x 213..393 y 9974 solid
+  vine #19 x 892 8906..9079 tree_climb
+  vine #20 x 120 9717..9890 tree_climb

@@ -1,0 +1,7 @@
+seeds 100
+kept on both settings: 86 of 100
+    9  easy: the first climb-down is not an introduce
+    6  normal: the first climb-down is not an introduce
+    5  normal: no way to the exit
+    3  easy: no way to the exit
+refused seeds: [1, 86, 112, 143, 151, 176, 199, 200, 201, 207, 212, 220, 233, 264]

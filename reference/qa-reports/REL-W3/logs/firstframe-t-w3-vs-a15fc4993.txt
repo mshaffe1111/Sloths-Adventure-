@@ -1,0 +1,21 @@
+t-w3@49e81fbf2 1-1 normal #1: load 941 ms, card tapped, stage frame 2135 ms after the Skip tap, busy 710 ms of it, STEADY 5754 ms after the tap, 56 frames in the 5 s after the first frame, page errors 0
+t-w3@49e81fbf2 3-2 normal #1: load 954 ms, card none, stage frame 2516 ms after navigation start, busy 1278 ms of it, STEADY 4604 ms after navigation start, 172 frames in the 5 s after the first frame, page errors 0
+t-w3@49e81fbf2 3-2 easy #1: load 963 ms, card none, stage frame 1774 ms after navigation start, busy 1112 ms of it, STEADY 4308 ms after navigation start, 152 frames in the 5 s after the first frame, page errors 0
+t-w3@49e81fbf2 3-1 easy #1: load 654 ms, card tapped, stage frame 4318 ms after the Skip tap, busy 1355 ms of it, STEADY 9826 ms after the tap, 8 frames in the 5 s after the first frame, page errors 0
+t-w3@49e81fbf2 3-1 normal #1: card tapped; NO STAGE FRAME in 62 s; page errors 0
+a15fc4993 1-1 normal #1: load 952 ms, card tapped, stage frame 1700 ms after the Skip tap, busy 479 ms of it, STEADY 5356 ms after the tap, 78 frames in the 5 s after the first frame, page errors 0
+a15fc4993 3-2 normal #1: load 869 ms, card none, stage frame 1798 ms after navigation start, busy 944 ms of it, STEADY 4424 ms after navigation start, 155 frames in the 5 s after the first frame, page errors 0
+a15fc4993 3-2 easy #1: load 770 ms, card none, stage frame 2184 ms after navigation start, busy 960 ms of it, STEADY 4165 ms after navigation start, 183 frames in the 5 s after the first frame, page errors 0
+a15fc4993 3-1 easy #1: load 709 ms, card tapped, stage frame 4758 ms after the Skip tap, busy 1547 ms of it, STEADY 9677 ms after the tap, 9 frames in the 5 s after the first frame, page errors 0
+a15fc4993 3-1 normal #1: load 640 ms, card tapped, stage frame 3425 ms after the Skip tap, busy 1540 ms of it, STEADY 7996 ms after the tap, 25 frames in the 5 s after the first frame, page errors 0
+t-w3@49e81fbf2 1-1 normal #2: load 712 ms, card tapped, stage frame 1623 ms after the Skip tap, busy 527 ms of it, STEADY 5021 ms after the tap, 92 frames in the 5 s after the first frame, page errors 0
+t-w3@49e81fbf2 3-2 normal #2: load 815 ms, card none, stage frame 2233 ms after navigation start, busy 825 ms of it, STEADY 4200 ms after navigation start, 188 frames in the 5 s after the first frame, page errors 0
+t-w3@49e81fbf2 3-2 easy #2: load 908 ms, card none, stage frame 1728 ms after navigation start, busy 1232 ms of it, STEADY 4035 ms after navigation start, 176 frames in the 5 s after the first frame, page errors 0
+t-w3@49e81fbf2 3-1 easy #2: load 687 ms, card tapped, stage frame 3482 ms after the Skip tap, busy 1374 ms of it, STEADY 8447 ms after the tap, 8 frames in the 5 s after the first frame, page errors 0
+t-w3@49e81fbf2 3-1 normal #2: card tapped; NO STAGE FRAME in 62 s; page errors 0
+a15fc4993 1-1 normal #2: load 690 ms, card tapped, stage frame 1623 ms after the Skip tap, busy 543 ms of it, STEADY 5237 ms after the tap, 56 frames in the 5 s after the first frame, page errors 0
+a15fc4993 3-2 normal #2: load 855 ms, card none, stage frame 2666 ms after navigation start, busy 1321 ms of it, STEADY 4555 ms after navigation start, 190 frames in the 5 s after the first frame, page errors 0
+a15fc4993 3-2 easy #2: load 823 ms, card none, stage frame 1642 ms after navigation start, busy 1221 ms of it, STEADY 3866 ms after navigation start, 174 frames in the 5 s after the first frame, page errors 0
+a15fc4993 3-1 easy #2: load 660 ms, card tapped, stage frame 4435 ms after the Skip tap, busy 1834 ms of it, STEADY 9920 ms after the tap, 7 frames in the 5 s after the first frame, page errors 0
+a15fc4993 3-1 normal #2: load 652 ms, card tapped, stage frame 4011 ms after the Skip tap, busy 1206 ms of it, STEADY 9286 ms after the tap, 7 frames in the 5 s after the first frame, page errors 0
+EXIT 0

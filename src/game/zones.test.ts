@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateAllLevels } from './worldsData.ts';
-import { generateStage } from './stageGenerator.ts';
+import { generateStage, listedRoll } from './stageGenerator.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { DARK_PROP } from './gen2/dark.ts';
 import { isGen2Stage } from './gen2/game.ts';
 import { validateStage } from './levelCheck.ts';
 import {
@@ -73,7 +75,11 @@ test('stages teach in order: first a harmless zone on open ground, then gaps, th
   assert.ok(windRecipes(4).some((p) => p.dir === -1), 'headwinds arrive by stage 4');
 });
 
+/** each world's own kind of zone (the old generator lays this one kind a world) */
+const WORLD_KIND: Record<number, string> = { 3: 'spore', 4: 'wind', 5: 'web', 6: 'tide', 7: 'crumble', 8: 'dark', 9: 'geyser', 10: 'bolt' };
+
 test('every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none', () => {
+  const ownKind: string[] = [];
   for (const l of levels) {
     const s = generateStage(l);
     const want = l.worldIndex >= 3 && !['ascent', 'boss_lair'].includes(l.objectiveType) && !l.secret;
@@ -89,14 +95,39 @@ test('every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have 
       if (l.worldIndex === 8) assert.ok((s.zones ?? []).some((z) => z.kind === 'dark'), `${l.id}: the dark`);
       continue;
     }
+    // (ENG-REDS 12-04: the rule under this one, 'every zone is its world's kind', is the OLD GENERATOR's (its recipes lay one kind a
+    //  world). A stage rolled from its world's kit off its proven list (stageGenerator.ts listedRoll: 3-1 since 771cfa5ca) and a level
+    //  built directly (direct/registry.ts: 3-2) lay the zones their own data names, so each is held to ITS data: as many zones as the
+    //  world's recipe asks at the least, every one of a kind its kit's sections or its layout's beats declare, and none of any other)
+    if (want && (listedRoll(l) || DIRECT_LEVELS[l.id])) {
+      const declared = new Set<string>();
+      const row = listedRoll(l);
+      if (row) for (const t of row.kit().manifest.sections) {
+        for (const z of t.zones ?? []) declared.add(z.kind);
+        if ((t.sockets ?? []).some((k) => (k.allow ?? []).includes(DARK_PROP.darkFrom))) declared.add('dark');
+      } else for (const lay of DIRECT_LEVELS[l.id].layouts) for (const d of ['normal', 'easy'] as const) if (lay[d].beats.some((b) => b.dark?.length)) declared.add('dark');
+      assert.ok(declared.size > 0, `${l.id}: its ${row ? 'kit' : 'layout'} declares no zone`);
+      assert.ok((s.zones?.length ?? 0) >= zoneRecipes(l.worldIndex, l.miniIndex).length, `${l.id} is missing its zones`);
+      const other = s.zones!.filter((z) => !declared.has(z.kind)).map((z) => z.kind);
+      assert.deepEqual(other, [], `${l.id}: a zone of a kind its ${row ? 'kit' : 'layout'} does not declare (${[...declared].join(', ')})`);
+      // (the lead's ruling 12-04: where its own data declares the WORLD'S kind, the world's hazard is in the stage: one such zone at the
+      //  least is laid, so a kit whose spore sections are starved by the pick fails here by name)
+      if (declared.has(WORLD_KIND[l.worldIndex])) {
+        const own = s.zones!.filter((z) => z.kind === WORLD_KIND[l.worldIndex]).length;
+        ownKind.push(`${l.id} ${WORLD_KIND[l.worldIndex]} ${own}`);
+        assert.ok(own >= 1, `${l.id}: its ${row ? 'kit' : 'layout'} declares World ${l.worldIndex}'s own zone ('${WORLD_KIND[l.worldIndex]}') and none is laid`);
+      }
+      continue;
+    }
     if (want) {
       assert.ok((s.zones?.length ?? 0) >= zoneRecipes(l.worldIndex, l.miniIndex).length, `${l.id} is missing its zones`);
-      const kind = ({ 3: 'spore', 4: 'wind', 5: 'web', 6: 'tide', 7: 'crumble', 8: 'dark', 9: 'geyser', 10: 'bolt' } as Record<number, string>)[l.worldIndex];
+      const kind = WORLD_KIND[l.worldIndex];
       assert.ok(s.zones!.every((z) => z.kind === kind), `${l.id}: wrong kind of zone for its world`);
     } else {
       assert.equal(s.zones?.length ?? 0, 0, `${l.id} should have no zones`);
     }
   }
+  console.log(`ZONES counts: ${ownKind.length} listed or direct stage(s) whose own data declares the world's kind, each with 1+ laid: ${ownKind.join('; ') || 'none'}`);
 });
 
 test('every zone stage passes the validator (waitable, jumpable, nothing hostile inside)', () => {

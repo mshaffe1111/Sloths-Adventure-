@@ -1,0 +1,10 @@
+// READY-32: the platforms, ropes, vines and pits around x0..x1 of one built roll (what lies under the high climb's top shelf)
+import '/home/user/Sloths-Adventure-/tools/engine/draft.ts';
+import { buildStage } from '/home/user/Sloths-Adventure-/tools/engine/libstage.ts';
+const [seed, d, x0, x1] = [Number(process.argv[2]), process.argv[3] as 'normal' | 'easy', Number(process.argv[4]), Number(process.argv[5])];
+const st: any = buildStage('3-2', seed, d);
+for (const p of st.platforms as any[]) if (p.x + p.width >= x0 && p.x <= x1) console.log(`plat x ${Math.round(p.x)}-${Math.round(p.x + p.width)} y ${Math.round(p.y)} h ${Math.round(p.height)} type ${p.type}${p.soft ? ' soft' : ''}${p.hurt ? ' HURT' : ''}${p.style ? ' style ' + p.style : ''}`);
+for (const v of (st.vines ?? []) as any[]) if (v.x >= x0 && v.x <= x1) console.log(`vine x ${Math.round(v.x)} y ${Math.round(v.y ?? v.top)}-${Math.round(v.bottom ?? (v.y + v.length))}`);
+for (const k of ['pits', 'hazards', 'softPits', 'hurtFloors'] as const) for (const h of (st[k] ?? []) as any[]) if ((h.x1 ?? h.x + (h.width ?? 0)) >= x0 && (h.x0 ?? h.x) <= x1) console.log(k, JSON.stringify(h).slice(0, 200));
+console.log('dark', JSON.stringify((st.darkZones ?? st.proto?.dark ?? []).filter((z: any) => z.x1 >= x0 && z.x0 <= x1)).slice(0, 300));
+console.log('EXIT 0');

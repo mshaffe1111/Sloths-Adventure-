@@ -1,0 +1,8 @@
+lock1 3-1 easy 1: built
+EXIT 0 v1
+lock1 3-1 easy 2: built
+EXIT 0 v2
+lock1 3-1 easy 3: built
+EXIT 0 v3
+lock1 3-1 easy 4: built
+EXIT 0 v4

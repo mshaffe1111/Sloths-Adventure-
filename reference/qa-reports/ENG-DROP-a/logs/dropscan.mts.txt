@@ -1,0 +1,20 @@
+// read-only: which listed, judged stages' kits hold a jump/double place that can lay a DROP over 20 px with a share-based gap (no gapPx)
+import '/home/user/Sloths-Adventure-/src/game/headlessDom.ts';
+import { LISTED } from '/home/user/Sloths-Adventure-/src/game/gen2/listed.ts';
+import { JUDGED } from '/home/user/Sloths-Adventure-/src/game/gen2/reach.ts';
+const seen = new Map<string, Set<string>>();
+for (const id of Object.keys(LISTED)) {
+  let k; try { k = LISTED[id].kit(); } catch (e) { console.log(id, 'kit threw', String(e).slice(0, 80)); continue; }
+  for (const t of k.manifest.sections) for (const pc of [...(t.pieces ?? []), ...((t as any).subBlocks ?? []).flatMap((b: any) => b.versions.flatMap((v: any) => v.pieces ?? []))]) {
+    const pl = pc.place as Record<string, unknown> & { kind: string };
+    if (pl.kind !== 'jump' && pl.kind !== 'double') continue;
+    const raw = (pl.dyPx ?? pl.dy) as number | [number, number] | undefined; const band = raw === undefined ? undefined : typeof raw === "number" ? [raw, raw] as [number, number] : raw;
+    if (!band) continue;
+    const hi = Math.max(...band);
+    if (hi <= 15) continue;
+    const key = `${t.id}.${pc.key} ${pl.kind} ${pl.dyPx ? 'dyPx' : 'dy'} [${band}] ${pl.gapPx ? 'gapPx [' + pl.gapPx + ']' : 'share ' + JSON.stringify(pl.share ?? null)}${pc.block ? ' block ' + pc.block : ''}`;
+    if (!seen.has(key)) seen.set(key, new Set());
+    seen.get(key)!.add(id + (JUDGED[id] ? '' : '(unjudged)'));
+  }
+}
+for (const [k, s] of [...seen].sort()) console.log(k, ' <- ', [...s].join(' '));

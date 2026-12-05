@@ -478,12 +478,29 @@ test("an edge BEHIND a dark-rim drop's landing is no edge he lands toward (the l
  *  stop ends when its own landing's light is lit, and he runs off from it like any other run. Skipped, the child on Normal 22 stood
  *  63 px from piece 106's left end (699, 5658) until its landing's light woke, ran off at 268 px/s and touched down on 590-811 at its
  *  sleeping left rim (8 such went over in the x40 on a5e15a74d). Planted: runOffs skips an edge whose own rim's light sleeps. */
-test("a RUN off an edge with its OWN dark stop is judged too: Normal roll 22's run off piece 106's left end (699, 5658) is a rim to stop at for the rim it meets (GREEN; planted: such an edge skipped)", () => onDarkToy(() => {
-  const st = built(22);
-  assert.ok(darkRims(st).some((r) => r.x === 699 && Math.round(r.y) === 5658 && r.dir === -1 && r.light?.sleep), 'the edge has a dark stop of its own (its rim, light asleep)');
-  const ro = runOffRims(st, 'normal').filter((r) => r.x === 699 && r.y === 5658 && r.dir === -1);
-  assert.equal(ro.length, 1, `its run off is judged: a stop for the sleeping rim it meets (${JSON.stringify(runOffRims(st, 'normal').map((r) => [r.x, r.y, r.dir]))})`);
-  assert.ok(ro[0].land.y > 5658 && ro[0].light !== darkRims(st).find((r) => r.x === 699 && Math.round(r.y) === 5658)!.light, 'it waits for the light of the rim the run meets, not its own');
+test("a RUN off an edge with its OWN dark stop is judged too: a roll's edge whose own rim sleeps and whose run off meets another sleeping rim is a rim to stop at for the rim it meets (GREEN; planted: such an edge skipped)", () => onDarkToy(() => {
+  // (ENG-REDS 12-04, re-planted BY PROPERTY: the pin was Normal roll 22's piece 106 at (699, 5658), an edge the lay no longer deals
+  //  (red from the drop-air line, 8b9b7279a: the roll moved). The fault it guards is rolled still: roll 22 first, the roll it was found
+  //  on, then 1 up, the first roll holding an edge with a dark stop OF ITS OWN (its rim, light asleep) that runOffRims judges. Were
+  //  such an edge skipped again (the plant), no roll would hold one and this fails by name)
+  const N = 12;
+  const at = (a: { x: number; y: number; dir: number }, b: { x: number; y: number; dir: number }) => Math.abs(a.x - b.x) <= 1 && Math.abs(a.y - b.y) <= 1 && a.dir === b.dir;
+  let found: { seed: number; own: ReturnType<typeof runOffRims>; all: ReturnType<typeof runOffRims>; rims: ReturnType<typeof darkRims> } | undefined;
+  for (const seed of [22, ...Array.from({ length: N }, (_, k) => k + 1)]) {
+    const st = built(seed), rims = darkRims(st), all = runOffRims(st, 'normal');
+    const own = all.filter((q) => rims.some((r) => at(r, q) && r.light?.sleep));
+    if (own.length) { found = { seed, own, all, rims }; break; }
+  }
+  assert.ok(found, `no roll (22, 1-${N}) holds an edge with a dark stop of its own whose run off is judged: such an edge is skipped, or widen the search (never pin a roll)`);
+  console.log(`RUN-OFF Normal roll ${found.seed}: ${found.own.length} edge(s) with a dark stop of their own judged as a run off: ${found.own.map((q) => `(${q.x}, ${q.y}, ${q.dir})`).join(' ')}`);
+  for (const q of found.own) {
+    const mine = found.rims.find((r) => at(r, q))!;
+    assert.ok(mine.light?.sleep, `roll ${found.seed} (${q.x}, ${q.y}): the edge has a dark stop of its own (its rim, light asleep)`);
+    const ro: ReturnType<typeof runOffRims> = found.all.filter((r) => at(r, q));
+    assert.equal(ro.length, 1, `roll ${found.seed} (${q.x}, ${q.y}): its run off is judged once: a stop for the sleeping rim it meets (${JSON.stringify(found.all.map((r) => [r.x, r.y, r.dir]))})`);
+    assert.ok(ro[0].runOff && ro[0].land.y > q.y && ro[0].light !== mine.light, `roll ${found.seed} (${q.x}, ${q.y}): it waits for the light of the rim the run meets, not its own`);
+    assert.ok(ro[0].light?.sleep, `roll ${found.seed} (${q.x}, ${q.y}): the rim the run meets is asleep`);
+  }
 }));
 
 /** a put-back across a rim (ENG-DARK box 22, the lead's ruling: a measurement fix, a teleport is no crossing): expert Normal 25 of c15's

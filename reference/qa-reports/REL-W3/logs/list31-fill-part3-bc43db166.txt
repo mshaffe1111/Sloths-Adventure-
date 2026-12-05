@@ -1,0 +1,10 @@
+REFUSED seed 69: no way to the exit (normal): 130 pieces reached with the climb down, the lowest the floor at y 7788 (piece #57) | the first climb-down is not an introduce (easy): the trunk at x 44 off the floor at y 2825 (x 0-1225): its top is off the upright view (440 px) from where he lands on the storey (x 865)
+REFUSED seed 70: no way to the exit (easy): 103 pieces reached with the climb down, the lowest the floor at y 6834 (piece #50)
+REFUSED seed 75: no way to the exit (normal): 179 pieces reached with the climb down, the lowest the floor at y 10132 (piece #69) | the first climb-down is not an introduce (easy): the trunk at x 1236 off the floor at y 1776 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 715)
+REFUSED seed 77: the first climb-down is not an introduce (normal): the trunk at x 44 off the floor at y 2897 (x 0-1200): its top is off the upright view (440 px) from where he lands on the storey (x 799)
+REFUSED seed 98576: the first climb-down is not an introduce (easy): the trunk at x 44 off the floor at y 2837 (x 0-1191): its top is off the upright view (440 px) from where he lands on the storey (x 784)
+REFUSED seed 99585: no way to the exit (normal): 166 pieces reached with the climb down, the lowest the floor at y 9433 (piece #204)
+REFUSED seed 88: no way to the exit (easy): 168 pieces reached with the climb down, the lowest the floor at y 10884 (piece #171)
+seedlist 3-1 worker : 7 kept of 14 tried, 497 s -> /tmp/claude-0/s/336889624742/scratchpad/list31/fill/p3.json
+  the finish probe (R-165.662): 7 tried seeds refused ('no way to the exit'); REPORTED, 'a closed floor whose only way down is a climb down' on 7 of 7 kept (normal), 7 of 7 (easy)
+EXIT 0

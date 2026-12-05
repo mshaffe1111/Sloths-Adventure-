@@ -1,0 +1,7 @@
+rims 138 drops with a sleeping landing light 75 pinned (846,927,-1) present: false
+   965 580 dir 1
+   764 927 dir -1
+   749 1017 dir 1
+   70 1017 dir -1
+   547 1533 dir 1
+   1127 2115 dir -1

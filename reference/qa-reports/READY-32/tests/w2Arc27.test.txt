@@ -1,0 +1,65 @@
+TAP version 13
+# Subtest: 2-7's lines are the story keeper's, word for word (reference/story/lines-2-7.md, KEEPER-27 t-keeper-27@0614ae0a), and the game says them
+ok 1 - 2-7's lines are the story keeper's, word for word (reference/story/lines-2-7.md, KEEPER-27 t-keeper-27@0614ae0a), and the game says them
+  ---
+  duration_ms: 37.112517
+  type: 'test'
+  ...
+# Subtest: 2-7 is gen2's: its own row and kit, the hand build deleted (new replaces old)
+ok 2 - 2-7 is gen2's: its own row and kit, the hand build deleted (new replaces old)
+  ---
+  duration_ms: 0.129785
+  type: 'test'
+  ...
+# Subtest: 2-7: every roll lays the arc beat for beat, out right, down the weir, home left, on both settings
+ok 3 - 2-7: every roll lays the arc beat for beat, out right, down the weir, home left, on both settings
+  ---
+  duration_ms: 413.565408
+  type: 'test'
+  ...
+# Subtest: 2-7: out, every river flows AT him; home, every river flows WITH him (left); Easy lays no deep river home
+ok 4 - 2-7: out, every river flows AT him; home, every river flows WITH him (left); Easy lays no deep river home
+  ---
+  duration_ms: 1.120035
+  type: 'test'
+  ...
+# Subtest: 2-7: the mail boat waits on the home leg and docks before the jetty; the post lays its doors on the way out; the weir dresses the column
+ok 5 - 2-7: the mail boat waits on the home leg and docks before the jetty; the post lays its doors on the way out; the weir dresses the column
+  ---
+  duration_ms: 0.369911
+  type: 'test'
+  ...
+# Subtest: 2-7: Dot's `handover` starts 3 s at a full run after any other line (Normal's WATER_WARN at the spawn), `race` after it
+ok 6 - 2-7: Dot's `handover` starts 3 s at a full run after any other line (Normal's WATER_WARN at the spawn), `race` after it
+  ---
+  duration_ms: 0.205253
+  type: 'test'
+  ...
+# Subtest: 2-7: way.2-7's moment, the 4th letter, is posted 3 s at a full run past the jetty's last line (`race`) on every roll (BUILD-27d: the 1st letter fell on the handover)
+ok 7 - 2-7: way.2-7's moment, the 4th letter, is posted 3 s at a full run past the jetty's last line (`race`) on every roll (BUILD-27d: the 1st letter fell on the handover)
+  ---
+  duration_ms: 0.17267
+  type: 'test'
+  ...
+# Subtest: 2-7: Dot's `turn` is said on the weir, 800+ px of his path before the first river home, nothing that hurts between (rule 6)
+ok 8 - 2-7: Dot's `turn` is said on the weir, 800+ px of his path before the first river home, nothing that hurts between (rule 6)
+  ---
+  duration_ms: 0.603902
+  type: 'test'
+  ...
+# Subtest: 2-7's race ends at the home jetty with the keeper's lines (`win` Dot's, `lose` Pokey's), and the hand-over and race challenge are story lines (Dot's), on every roll
+ok 9 - 2-7's race ends at the home jetty with the keeper's lines (`win` Dot's, `lose` Pokey's), and the hand-over and race challenge are story lines (Dot's), on every roll
+  ---
+  duration_ms: 0.364725
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1004.626467
+EXIT 0

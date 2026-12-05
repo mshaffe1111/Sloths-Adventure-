@@ -1,0 +1,25 @@
+{"stage":"1-1","seed":1,"setting":"normal","model":150.2,"traced":"check"}
+{"stage":"1-1","seed":2,"setting":"normal","model":142.9,"traced":"check"}
+{"stage":"1-1","seed":3,"setting":"normal","model":145,"traced":"check"}
+{"stage":"1-2","seed":1,"setting":"normal","model":134.7,"traced":"check"}
+{"stage":"1-2","seed":2,"setting":"normal","model":134.3,"traced":"check"}
+{"stage":"1-2","seed":3,"setting":"normal","model":131.5,"traced":"check"}
+{"stage":"1-4","seed":1,"setting":"normal","model":150.1,"traced":"check"}
+{"stage":"1-4","seed":2,"setting":"normal","model":150.1,"traced":"check"}
+{"stage":"1-4","seed":3,"setting":"normal","model":157.1,"traced":"check"}
+{"stage":"1-6","seed":1,"setting":"normal","model":217.6,"traced":"extended"}
+{"stage":"1-6","seed":2,"setting":"normal","model":218.8,"traced":"extended"}
+{"stage":"1-6","seed":3,"setting":"normal","model":213.7,"traced":"extended"}
+{"stage":"2-1","seed":1,"setting":"normal","model":159,"traced":"check"}
+{"stage":"2-1","seed":2,"setting":"normal","model":158.2,"traced":"extended"}
+{"stage":"2-1","seed":3,"setting":"normal","model":152,"traced":"check"}
+{"stage":"2-4","seed":1,"setting":"normal","model":160.1,"traced":"extended"}
+{"stage":"2-4","seed":2,"setting":"normal","model":162.3,"traced":"extended"}
+{"stage":"2-4","seed":3,"setting":"normal","model":154,"traced":"extended"}
+{"stage":"2-6","seed":1,"setting":"normal","model":182.3,"traced":"extended"}
+{"stage":"2-6","seed":2,"setting":"normal","model":183.5,"traced":"extended"}
+{"stage":"2-6","seed":3,"setting":"normal","model":183.2,"traced":"extended"}
+{"stage":"2-9","seed":1,"setting":"normal","model":151.9,"traced":"extended"}
+{"stage":"2-9","seed":2,"setting":"normal","model":152.2,"traced":"extended"}
+{"stage":"2-9","seed":3,"setting":"normal","model":144.7,"traced":"extended"}
+EXIT 0

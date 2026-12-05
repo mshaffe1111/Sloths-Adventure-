@@ -150,7 +150,8 @@ export interface JudgedStage<P extends FallPolicy = FallPolicy> {
   drops: StageDrops<P>;
   /** each section that asks for a reach figure: its kind, the figure laid, the move it is built for, and the clear height above it */
   /** `step` (a chain hop): the next cap's height over this one, px up (negative: down) */
-  asks: ReadonlyArray<{ section: string; kind: SectionKind; x0: number; x1: number; figure: number; move: ReachMove; headroom: number; step?: number }>;
+  /** `drop`: a single gap's landing this many px under its take-off, when more than reach.ts LEVEL_DROP (judged on reach.ts dropArc) */
+  asks: ReadonlyArray<{ section: string; kind: SectionKind; x0: number; x1: number; figure: number; move: ReachMove; headroom: number; step?: number; drop?: number }>;
 }
 
 /**

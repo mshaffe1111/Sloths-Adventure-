@@ -171,7 +171,12 @@ test('upright on a swing, the view leads with the next liana\'s WHOLE swing (to 
 test('built: World 1\'s chain row over a PAINTED thorn hollow on Normal (banks reach down to its floor, w1Pits finds it lip to lip), Easy\'s soft moss pit', () => {
   // (off a 24 px bough the hollow had no lips and the thorn bed was never painted: a plain block under the chain, ENG-S5's pits probe)
   const t = { ...W1_CHAIN_SECTIONS[1], archetypes: 'any' as const, weight: 8 };
-  const world: WorldKit = withSwing({ ...toyKit, manifest: { ...toyManifest, pit: 'soft', hurtFloor: THORN_ROW, sections: [...toyManifest.sections, t] } });
+  // (ENG-31FIX 12-05: the toy carries World 1's pit PAINTER with World 1's thorn row, as w1World() does (w1.ts W1_KIT.pitPainter). Since
+  //  411f3f598 the walled hollow (banks stretched down to a floor the painter paints whole) is laid only by a world that names one
+  //  (pipeline.ts `shelf = !M.pitPainter`); a world with none lays the bed on a painted shelf. The toy named the thorn row and no
+  //  painter, so it was no World 1 any more and laid shelves. The assertions below are unchanged)
+  assert.equal(w1World().manifest.pitPainter, 'w1Pits', "World 1's own kit names its pit painter: the toy copies it");
+  const world: WorldKit = withSwing({ ...toyKit, manifest: { ...toyManifest, pit: 'soft', hurtFloor: THORN_ROW, pitPainter: w1World().manifest.pitPainter, sections: [...toyManifest.sections, t] } });
   let built = 0;
   for (const d of ['normal', 'easy'] as const) {
     for (let seed = 1; seed <= 2; seed++) {

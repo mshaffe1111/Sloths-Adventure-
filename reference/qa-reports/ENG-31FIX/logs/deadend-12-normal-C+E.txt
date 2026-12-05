@@ -1,0 +1,25 @@
+seed 12 normal: finished false; 66 pieces reached; lowest y 4164
+  section 6 w3-31-three-roots (node n7): entry {"x":24,"y":3172} exit {"x":957,"y":3877}
+  section 7 w3-31-puff-shelves (node n8): entry {"x":1003,"y":4158} exit {"x":243,"y":4640}
+  #133 x 231..334 y 3877 solid REACHED by walk left from #91
+  #91 x 334..584 y 3877 solid REACHED by walk left from #28
+  #28 x 584..957 y 3877 solid REACHED by walk right from #27
+  #29 x 785..1003 y 4158 solid REACHED by step off right from #28
+  #93 x 1003..1192 y 4158 solid REACHED by walk right from #28
+  #148 x 1192..1280 y 4158 solid REACHED by jump right from #28
+  #197 x 0..117 y 4164 solid REACHED by jump left from #91
+  #177 x 117..220 y 4164 solid REACHED by walk right from #197
+  #147 x 220..449 y 4164 solid REACHED by step off left from #133
+  #134 x 449..590 y 4164 solid REACHED by walk left from #92
+  #92 x 590..770 y 4164 solid REACHED by walk left from #29
+  #30 x 508..772 y 4394 solid
+  #94 x 772..1117 y 4394 solid
+  #202 x 0..106 y 4451 solid
+  #184 x 106..286 y 4451 solid
+  #31 x 243..496 y 4640 solid
+  #95 x 496..886 y 4640 solid
+  #149 x 886..1231 y 4640 solid
+  #173 x 1231..1256 y 4640 solid
+  vine #10 x 714 3642..3877 tree_climb
+  vine #11 x 983 3877..4158 tree_climb
+  vine #12 x 217 4640..4921 tree_climb

@@ -1,0 +1,23 @@
+seed 200 normal: finished false; 167 pieces reached; lowest y 10224
+  section 16 w3-31-sig-spray-drop (node n13): entry {"x":28,"y":10001} exit {"x":699,"y":10347}
+  section 17 w3-31-sig-curtain-drop (node n13): entry {"x":699,"y":10347} exit {"x":1173,"y":10625}
+  #119 x 546..726 y 9937 solid REACHED by walk left from #162
+  #162 x 726..1050 y 9937 solid REACHED by jump left from #193
+  #171 x 1050..1171 y 9937 solid REACHED by step off right from #188
+  #193 x 1171..1280 y 9937 solid REACHED by walk right from #188
+  #67 x 28..212 y 10001 solid REACHED by CLIMB DOWN the trunk at x 48 from #120
+  #68 x 224..368 y 10114 solid REACHED by walk right from #67
+  #172 x 311..432 y 10224 solid REACHED by step off right from #68
+  #163 x 432..612 y 10224 solid REACHED by jump right from #67
+  #164 x 612..840 y 10224 solid REACHED by walk right from #163
+  #189 x 840..1164 y 10224 solid REACHED by walk right from #164
+  #203 x 1164..1280 y 10224 solid REACHED by walk right from #189
+  #165 x 0..110 y 10347 solid
+  #121 x 110..424 y 10347 solid
+  #69 x 424..699 y 10347 solid
+  #70 x 699..915 y 10347 solid
+  #122 x 310..924 y 10625 solid
+  #71 x 924..1173 y 10625 solid
+  #124 x 1173..1280 y 10625 solid
+  vine #20 x 48 9650..10001 tree_climb
+  vine #21 x 1199 10625..10972 tree_climb

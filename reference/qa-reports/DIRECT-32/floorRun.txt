@@ -1,0 +1,5 @@
+expert normal, floor only: shrine in 105.7 s, hits 0, lives 0, rescues 0
+adult normal, floor only: shrine in 86.6 s, hits 3, lives 0, rescues 0
+adult easy, floor only: shrine in 83.6 s, hits 0, lives 0, rescues 0
+kid easy, floor only: shrine in 99 s, hits 0, lives 0, rescues 0
+EXIT 0

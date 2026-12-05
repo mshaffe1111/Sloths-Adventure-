@@ -1,0 +1,22 @@
+seed 225 easy: finished false; 108 pieces reached; lowest y 6852
+  section 11 w3-ledge (node n12): entry {"x":1243,"y":6852} exit {"x":900,"y":6852}
+  section 12 w3-31-sig-curtain-drop (node n13): entry {"x":900,"y":6852} exit {"x":373,"y":7134}
+  #192 x 859..968 y 6505 solid REACHED by walk left from #173
+  #46 x 968..1197 y 6505 solid REACHED by step off right from #45
+  #105 x 1197..1280 y 6505 solid REACHED by walk right from #150
+  #103 x 287..467 y 6557 solid
+  #106 x 467..660 y 6557 solid
+  #154 x 173..702 y 6678 solid REACHED by walk left from #107
+  #107 x 702..854 y 6678 solid REACHED by walk left from #192
+  #104 x 854..1034 y 6678 solid REACHED by walk right from #107
+  #195 x 0..59 y 6851 solid REACHED by walk left from #154
+  #182 x 59..588 y 6851 solid REACHED by step off left from #154
+  #155 x 588..691 y 6851 solid REACHED by walk right from #182
+  #51 x 691..900 y 6852 solid REACHED by walk left from #50
+  #50 x 900..1243 y 6852 solid REACHED by CLIMB DOWN the trunk at x 1223 from #105
+  #108 x 1243..1280 y 6852 solid REACHED by jump right from #104
+  #52 x 373..680 y 7134 solid
+  #109 x 259..439 y 7307 solid
+  vine #15 x 1223 6505..6852 tree_climb
+  vine #16 x 347 7134..7307 tree_climb
+  heartFalls: {"x0":634,"x1":728,"y":6424,"soft":true}

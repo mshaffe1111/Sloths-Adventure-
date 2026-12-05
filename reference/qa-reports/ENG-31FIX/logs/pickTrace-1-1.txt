@@ -1,0 +1,46 @@
+PICKS 1-1: 10 raw Normal rolls of the list's first 10 seeds, 212 picks
+  w1-bough-bench: candidate 16, drawn 4, PICKED 0; lost to a nearer difficulty 0, to a tie 4, other 0; not drawn 12; at n9:rest n10:rest
+  w1-sunlit-log: candidate 17, drawn 7, PICKED 0; lost to a nearer difficulty 0, to a tie 7, other 0; not drawn 10; at n12:exit n13:exit
+  w1-stones: candidate 2, drawn 0, PICKED 0; lost to a nearer difficulty 0, to a tie 0, other 0; not drawn 2; at n6:practise
+  w1-stump-stones: candidate 2, drawn 1, PICKED 0; lost to a nearer difficulty 0, to a tie 1, other 0; not drawn 1; at n6:practise
+  w1-stump-stile: candidate 2, drawn 1, PICKED 0; lost to a nearer difficulty 1, to a tie 0, other 0; not drawn 1; at n6:practise
+  w1-knot-bank: candidate 2, drawn 0, PICKED 0; lost to a nearer difficulty 0, to a tie 0, other 0; not drawn 2; at n6:practise
+  w1-stump-descent: candidate 2, drawn 0, PICKED 0; lost to a nearer difficulty 0, to a tie 0, other 0; not drawn 2; at n6:practise
+  w1-log-chain-rise: candidate 28, drawn 2, PICKED 1; lost to a nearer difficulty 0, to a tie 1, other 0; not drawn 26; at n11:signature n12:signature
+  w1-clearing: candidate 34, drawn 13, PICKED 2; lost to a nearer difficulty 0, to a tie 11, other 0; not drawn 21; at n7:rest n9:rest n8:rest n10:rest
+  w1-step-stones-teach: candidate 16, drawn 3, PICKED 1; lost to a nearer difficulty 0, to a tie 2, other 0; not drawn 13; at n2:teach
+  w1-log-teach: candidate 16, drawn 6, PICKED 1; lost to a nearer difficulty 0, to a tie 5, other 0; not drawn 10; at n2:teach
+  w1-high-walk-up: candidate 16, drawn 3, PICKED 1; lost to a nearer difficulty 0, to a tie 2, other 0; not drawn 13; at n9:rest n10:rest
+  w1-canopy-rungs: candidate 25, drawn 5, PICKED 2; lost to a nearer difficulty 0, to a tie 3, other 0; not drawn 20; at n11:signature n12:signature
+  w1-bank-double-teach: candidate 16, drawn 9, PICKED 2; lost to a nearer difficulty 0, to a tie 7, other 0; not drawn 7; at n3:teach
+  w1-high-walk: candidate 16, drawn 5, PICKED 2; lost to a nearer difficulty 0, to a tie 3, other 0; not drawn 11; at n9:rest n10:rest
+  w1-bough-bench-up: candidate 16, drawn 3, PICKED 2; lost to a nearer difficulty 0, to a tie 1, other 0; not drawn 13; at n9:rest n10:rest
+  w1-last-step-up: candidate 17, drawn 7, PICKED 3; lost to a nearer difficulty 0, to a tie 4, other 0; not drawn 10; at n12:exit n13:exit
+  w1-forest-edge: candidate 16, drawn 11, PICKED 4; lost to a nearer difficulty 0, to a tie 7, other 0; not drawn 5; at n1:arrive
+  w1-meadow: candidate 40, drawn 20, PICKED 11; lost to a nearer difficulty 0, to a tie 9, other 0; not drawn 20; at n1:arrive n7:rest n9:rest n8:rest n10:rest
+  w1-stone-stair-test-back: candidate 21, drawn 20, PICKED 6; lost to a nearer difficulty 0, to a tie 14, other 0; not drawn 1; at n8:test n9:test
+  w1-morning-path: candidate 17, drawn 11, PICKED 5; lost to a nearer difficulty 0, to a tie 6, other 0; not drawn 6; at n1:arrive
+  w1-home-banks: candidate 17, drawn 12, PICKED 5; lost to a nearer difficulty 0, to a tie 7, other 0; not drawn 5; at n1:arrive
+  w1-mushroom-lift: candidate 16, drawn 15, PICKED 5; lost to a nearer difficulty 0, to a tie 10, other 0; not drawn 1; at n4:teach
+  w1-double-teach: candidate 16, drawn 11, PICKED 6; lost to a nearer difficulty 0, to a tie 5, other 0; not drawn 5; at n3:teach
+  w1-log-walk: candidate 31, drawn 22, PICKED 12; lost to a nearer difficulty 0, to a tie 10, other 0; not drawn 9; at n7:rest n9:rest n8:rest n10:rest
+  w1-stump-towers: candidate 5, drawn 5, PICKED 2; lost to a nearer difficulty 0, to a tie 3, other 0; not drawn 0; at n8:test
+  w1-fern-bank: candidate 27, drawn 18, PICKED 11; lost to a nearer difficulty 0, to a tie 7, other 0; not drawn 9; at n7:rest n9:rest n8:rest n10:rest
+  w1-mushroom-fork-dip: candidate 15, drawn 14, PICKED 7; lost to a nearer difficulty 0, to a tie 7, other 0; not drawn 1; at n6:fork n7:fork
+  w1-dip-double-teach: candidate 16, drawn 13, PICKED 8; lost to a nearer difficulty 0, to a tie 5, other 0; not drawn 3; at n3:teach
+  w1-stone-dips: candidate 2, drawn 1, PICKED 1; lost to a nearer difficulty 0, to a tie 0, other 0; not drawn 1; at n6:practise
+  w1-stone-zigzag: candidate 2, drawn 1, PICKED 1; lost to a nearer difficulty 0, to a tie 0, other 0; not drawn 1; at n6:practise
+  w1-floor-dash: candidate 2, drawn 1, PICKED 1; lost to a nearer difficulty 0, to a tie 0, other 0; not drawn 1; at n7:fork
+  w1-log-chain: candidate 21, drawn 13, PICKED 11; lost to a nearer difficulty 0, to a tie 2, other 0; not drawn 8; at n11:signature n12:signature
+  w1-mushroom-fork: candidate 15, drawn 14, PICKED 8; lost to a nearer difficulty 0, to a tie 6, other 0; not drawn 1; at n6:fork n7:fork
+  w1-quiet-arrival: candidate 16, drawn 11, PICKED 10; lost to a nearer difficulty 0, to a tie 1, other 0; not drawn 5; at n12:exit n13:exit
+  w1-mushroom-bank-teach: candidate 16, drawn 16, PICKED 11; lost to a nearer difficulty 0, to a tie 5, other 0; not drawn 0; at n4:teach
+  w1-stilt-logs: candidate 4, drawn 4, PICKED 3; lost to a nearer difficulty 0, to a tie 1, other 0; not drawn 0; at n8:test
+  w1-learn: candidate 16, drawn 15, PICKED 14; lost to a nearer difficulty 0, to a tie 1, other 0; not drawn 1; at n2:teach
+  w1-stone-stair-test: candidate 17, drawn 17, PICKED 16; lost to a nearer difficulty 0, to a tie 1, other 0; not drawn 0; at n8:test n9:test
+  w1-mound-log: candidate 13, drawn 13, PICKED 13; lost to a nearer difficulty 0, to a tie 0, other 0; not drawn 0; at n5:practise
+  w1-canopy-rungs-level: candidate 8, drawn 8, PICKED 8; lost to a nearer difficulty 0, to a tie 0, other 0; not drawn 0; at n11:signature
+  w1-bank-stair-fork: candidate 3, drawn 3, PICKED 3; lost to a nearer difficulty 0, to a tie 0, other 0; not drawn 0; at n5:fork
+  w1-cache-stones: candidate 1, drawn 1, PICKED 1; lost to a nearer difficulty 0, to a tie 0, other 0; not drawn 0; at n6:practise
+  w1-hollow-twoway: candidate 1, drawn 1, PICKED 1; lost to a nearer difficulty 0, to a tie 0, other 0; not drawn 0; at n7:fork
+EXIT 0

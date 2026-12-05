@@ -1,0 +1,2 @@
+3-1: 100 rolls, 21 bricks in the pool, 2 laid on 2% of rolls or fewer: w3-drops 0, w3-walk 0
+STARVED counts: 1 listed stages, 21 bricks, 2 laid on 2% of their stage's rolls or fewer

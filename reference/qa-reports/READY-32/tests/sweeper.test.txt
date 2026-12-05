@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: a kit sweeper reads as its watched stretch (E), never a fight (normal)
+ok 1 - a kit sweeper reads as its watched stretch (E), never a fight (normal)
+  ---
+  duration_ms: 209.839397
+  type: 'test'
+  ...
+# Subtest: a kit sweeper reads as its watched stretch (E), never a fight (easy)
+ok 2 - a kit sweeper reads as its watched stretch (E), never a fight (easy)
+  ---
+  duration_ms: 297.10477
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7668.064735
+EXIT 0

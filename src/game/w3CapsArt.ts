@@ -23,7 +23,8 @@ export function w3CapsReady(): boolean {
   if (!img && typeof Image !== 'undefined') {
     const im = new Image();
     img = im;
-    trackAtlas(im, W3CAPS_URL, () => { ready = true; }, () => { img = null; }, () => { img = null; ready = false; });
+    // (and the hollow's glow is baked as the sheet comes in, with the stage's load: never in a frame of play, holeGlowPics)
+    trackAtlas(im, W3CAPS_URL, () => { ready = true; holeGlowPics(); }, () => { img = null; }, () => { img = null; ready = false; });
   }
   return ready && !!img;
 }
@@ -102,6 +103,34 @@ export function trunkTopBox(x: number, floorY: number): { x: number; y: number; 
   return { x: x - f.cx! / W3CAPS_CPU, y: floorY - f.floorY! / W3CAPS_CPU, w, h, holeY: floorY - (f.floorY! - 80) / W3CAPS_CPU };
 }
 
+/** the hollow's glow at its weakest (k 0) and strongest (k 1): its radius, and the light's strength at its middle and half way out */
+const HOLE_GLOW = { r: [15, 18], mid: [0.55, 0.8], half: [0.3, 0.45], res: 2 } as const;
+/** the glow's two pictures, weakest and strongest, baked ONCE (a radial gradient each, made here and never in a frame); null where there
+ *  is no canvas to bake on */
+let holeGlow: [HTMLCanvasElement, HTMLCanvasElement] | null | undefined;
+function holeGlowPics(): [HTMLCanvasElement, HTMLCanvasElement] | null {
+  if (holeGlow !== undefined) return holeGlow;
+  if (typeof document === 'undefined') return (holeGlow = null);
+  const R = HOLE_GLOW.r[1], px = R * 2 * HOLE_GLOW.res;
+  const one = (i: 0 | 1): HTMLCanvasElement | null => {
+    const cv = document.createElement('canvas');
+    cv.width = px; cv.height = px;
+    const c = cv.getContext('2d');
+    if (!c) return null;
+    c.setTransform(HOLE_GLOW.res, 0, 0, HOLE_GLOW.res, 0, 0);
+    const r = HOLE_GLOW.r[i];
+    const g = c.createRadialGradient(R, R, 1, R, R, r);
+    g.addColorStop(0, `rgba(150, 255, 240, ${HOLE_GLOW.mid[i]})`);
+    g.addColorStop(0.5, `rgba(60, 220, 210, ${HOLE_GLOW.half[i]})`);
+    g.addColorStop(1, 'rgba(40, 200, 200, 0)');
+    c.fillStyle = g;
+    c.fillRect(R - r, R - r, r * 2, r * 2);
+    return cv;
+  };
+  const weak = one(0), strong = one(1);
+  return (holeGlow = weak && strong ? [weak, strong] : null);
+}
+
 /** the climb-down trunk top at (x, floorY), with its hole's teal glow breathing (`time` s; `seed` staggers trunks). False until the sheet is in */
 export function drawTrunkTop(ctx: CanvasRenderingContext2D, x: number, floorY: number, time: number, seed: number): boolean {
   if (!w3CapsReady()) return false;
@@ -109,16 +138,20 @@ export function drawTrunkTop(ctx: CanvasRenderingContext2D, x: number, floorY: n
   const b = trunkTopBox(x, floorY);
   ctx.drawImage(img!, f.x, f.y, f.w, f.h, b.x, b.y, b.w, b.h);
   // (the teal glow inside the hollow: a soft breathing light, as the hole's rim is lit in the cut)
+  // (NO GRADIENT IN A FRAME, ENG-31FIX 12-05 (PERFORMANCE-RULES §8.1; ENG-SKY31's find): this made one radial gradient per trunk top
+  //  per frame, and a view with three trunk tops in it broke the frame's limit of 2 (3-1's listed layout 9, upright: GRADIENTS 3.00).
+  //  The glow is baked once as two pictures, its weakest and its strongest, and added at (1 - k) and k: added light sums, so its
+  //  middle and half-way strengths at every k are the ones the gradient had; the radius breathes 15 to 18 px as the two cross)
+  const pics = holeGlowPics();
+  if (!pics) return true;
   const k = 0.5 + 0.5 * Math.sin(time * 2.4 + seed);
-  const r = 15 + 3 * k;
-  const g = ctx.createRadialGradient(x, b.holeY, 1, x, b.holeY, r);
-  g.addColorStop(0, `rgba(150, 255, 240, ${0.55 + 0.25 * k})`);
-  g.addColorStop(0.5, `rgba(60, 220, 210, ${0.3 + 0.15 * k})`);
-  g.addColorStop(1, 'rgba(40, 200, 200, 0)');
+  const R = HOLE_GLOW.r[1];
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  ctx.fillStyle = g;
-  ctx.fillRect(x - r, b.holeY - r, r * 2, r * 2);
+  ctx.globalAlpha = 1 - k;
+  ctx.drawImage(pics[0], x - R, b.holeY - R, R * 2, R * 2);
+  ctx.globalAlpha = k;
+  ctx.drawImage(pics[1], x - R, b.holeY - R, R * 2, R * 2);
   ctx.restore();
   return true;
 }

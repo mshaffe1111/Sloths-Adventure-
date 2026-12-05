@@ -1,0 +1,18 @@
+const R = process.argv[2].replace(/\/?$/, '/');
+await import(R + 'src/game/headlessDom.ts');
+const { generateAllLevels } = await import(R + 'src/game/worldsData.ts');
+const { generateStage, setLayoutVariant } = await import(R + 'src/game/stageGenerator.ts');
+const { easyStage } = await import(R + 'src/game/easyMode.ts');
+const { withGoals } = await import(R + 'src/game/goals.ts');
+const { towerHandOns, downInvariant } = await import(R + 'src/game/gen2/tower.ts');
+const c = generateAllLevels().find((l: any) => l.id === '3-1' && !l.secret)!;
+setLayoutVariant(1);
+const raw: any = generateStage({ ...c, unlocked: true }, 'easy');
+const st: any = easyStage(withGoals(raw));
+setLayoutVariant(null);
+const T = st.gen2.tower;
+console.log('turns near', JSON.stringify(T.turns.filter((t: any) => t.from > 2600 && t.from < 2700)));
+console.log('handOns on the played stage:', JSON.stringify(towerHandOns(T.turns, st.platforms, T.width)).slice(0, 600));
+console.log('handOns on the raw stage:', JSON.stringify(towerHandOns(raw.gen2.tower.turns, raw.platforms, T.width)).slice(0, 600));
+console.log('raw wood @2827:', raw.platforms.filter((q: any) => Math.abs(q.y - 2827) <= 1).map((q: any) => `${q.x}..${q.x + q.width}${q.pit ? ' hurt' : ''}`).join(' , '), '| played:', st.platforms.filter((q: any) => Math.abs(q.y - 2827) <= 1).map((q: any) => `${q.x}..${q.x + q.width}${q.pit ? ' hurt' : ''}`).join(' , '));
+console.log('gen2 keys', Object.keys(st.gen2).join(','), '| verdict lines', JSON.stringify(st.gen2.errors ?? []));

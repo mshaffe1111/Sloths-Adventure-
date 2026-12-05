@@ -1,0 +1,17 @@
+castBots 3-2, seeds 1-10; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 7/10; under the floor 0; time median 151 s (min 135.6); hits 81 lives 12 (foe:ocelot 87, pit 6); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x1  (seeds 8,1)
+        fail 1: shrine rescued x2  (seeds 2)
+kid    easy   PASS 8/10; under the floor 0; time median 154.4 s (min 144.1); hits 80 lives 0 (foe:ocelot 80); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x1  (seeds 2,1)
+adult  normal PASS 8/10; under the floor 0; time median 145.5 s (min 139.4); hits 5 lives 6 (foe:ocelot 5, pit 6); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x1  (seeds 2,1)
+adult  easy   PASS 8/10; under the floor 0; time median 150.5 s (min 143.9); hits 13 lives 0 (foe:ocelot 13); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x1  (seeds 2,1)
+child  normal PASS 10/10; under the floor 0; time median 416.8 s (min 364.6); hits 192 lives 29 (foe:ocelot 219, pit 2); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 10/10; under the floor 0; time median 262.1 s (min 240.9); hits 106 lives 4 (foe:ocelot 110); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 9/10; under the floor 0; time median 193 s (min 184.4); hits 13 lives 2 (foe:ocelot 13, pit 2); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 5)
+middle easy   PASS 10/10; under the floor 0; time median 182.5 s (min 171.5); hits 16 lives 0 (foe:ocelot 16); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 10/10; under the floor 0; time median 168.8 s (min 162.1); hits 15 lives 0 (foe:ocelot 15); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+EXIT 0

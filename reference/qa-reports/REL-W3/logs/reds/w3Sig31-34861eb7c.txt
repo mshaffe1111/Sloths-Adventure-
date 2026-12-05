@@ -1,0 +1,60 @@
+TAP version 13
+# BUILT normal 1 w3-31-sig-pool-drop: 986-1186 y3098 | 774-976 y3313 | 438-761 y3560; drops 215, 247
+# BUILT normal 1 w3-31-sig-curtain-drop: 941-1147 y4607 | 688-930 y4892; drops 285
+# BUILT easy 1 w3-31-sig-pool-drop: 24-224 y3379 | 234-484 y3594 | 497-868 y3841; drops 215, 247
+# BUILT easy 1 w3-31-sig-curtain-drop: 63-269 y4888 | 280-570 y5173; drops 285
+# BUILT normal 2 w3-31-sig-pool-drop: 737-947 y5813 | 513-725 y6032 | 174-500 y6274; drops 219, 242
+# BUILT normal 2 w3-31-sig-curtain-drop: 848-1050 y7274 | 583-840 y7561; drops 287
+# BUILT easy 2 w3-31-sig-pool-drop: 141-351 y6094 | 363-623 y6313 | 636-1010 y6555; drops 219, 242
+# BUILT easy 2 w3-31-sig-curtain-drop: 86-288 y7555 | 296-601 y7842; drops 287
+# PLANT normal 1: box s's bricks in S 2 with, 0 without; S short 5 with, 4 without
+# Subtest: the toy's signature node holds both of box s's falling bricks, and no refusal names either
+ok 1 - the toy's signature node holds both of box s's falling bricks, and no refusal names either
+  ---
+  duration_ms: 1937039.47857
+  type: 'test'
+  ...
+# Subtest: each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+ok 2 - each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 16.915844
+  type: 'test'
+  ...
+# Subtest: box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 3 - box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.406437
+  type: 'test'
+  ...
+# Subtest: PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes short without them
+not ok 4 - PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes short without them
+  ---
+  duration_ms: 579843.936687
+  type: 'test'
+  location: '/home/user/wt-thorn/src/game/gen2/worlds/w3Sig31.test.ts:133:1'
+  failureType: 'testCodeFailure'
+  error: 'normal: without them the signature short 4 vs 5 with them'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-thorn/src/game/gen2/worlds/w3Sig31.test.ts:141:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2523404.916653
+EXIT 1

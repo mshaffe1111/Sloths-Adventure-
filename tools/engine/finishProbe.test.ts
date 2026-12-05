@@ -5,9 +5,11 @@
 //       number): the first Normal roll in seeds 1-40 that the real engine never takes to the exit door even with the climb down
 //       (finishProbe(..., { climbDown: true }).finished false). Re-planted by REL-0106 on release 0.10.6: the old pin, seed 3, finishes
 //       since R-165.668's Easy-only rule 4d (an indirect Normal mover, ENG-EASY31-d logs/normal-movers-by-cause.txt);
-//  RED (the introduce, R-165.663): today's seed 7 on 3-1's kit as it was before beat 2's foot became a stone bank (beat 2 its two roots,
-//       its foot a branch): the first closed floor is the test's thorn storey (Xg1), and the roll is refused 'the first climb-down is not
-//       an introduce: its storey has a hurt place'; and the view rule, planted on the real probe with his landing moved 400 px off;
+//  RED (the introduce, R-165.663): a roll of 3-1's kit as it was before beat 2's foot became a stone bank (beat 2 its two roots, its foot
+//       a branch) whose first closed floor is the test's thorn storey (Xg1), found BY PROPERTY (ENG-REDS 12-04: the old pin, seed 7,
+//       passes that storey on the taught moves since ENG-THORN's beds are open shelves): the roll is refused 'the first climb-down is not
+//       an introduce: its storey has a hurt place', naming the trunk, the floor and the bed as built; and the view rule, planted on the
+//       real probe with his landing moved 400 px off;
 //  GREEN: Matt's own repro, seed 7 (box ai), on the real kit: NOT refused; its first closed floor (beat 2's stone floor, wall to wall)
 //       is REPORTED as 'a closed floor whose only way down is a climb down', and the taught moves alone stop there, so the report is true;
 //       and in ONE process each setting is the setting played (box aj's own miss: difficulty.ts caches its first read).
@@ -69,11 +71,33 @@ test('RED: a 3-1 roll (normal) with no way to the exit, even with the climb down
   assert.ok(v.refuse[0].startsWith(`no way to the exit (normal): ${found.reached} pieces reached with the climb down`), `seed ${found.seed}: ${v.refuse[0]}`);
 });
 
-test("RED (the introduce): today's seed 7 on 3-1's kit before beat 2's stone floor: the first closed floor is the thorn storey, refused by name", () => {
-  const rep = replayOf(7, kitBefore);
-  const v = withKit(kitBefore, () => finishVerdict(levelConfig(ID), rep, 'normal'));
-  assert.equal(v.refuse.length, 1, JSON.stringify(v));
-  assert.match(v.refuse[0], /^the first climb-down is not an introduce \(normal\): the trunk at x \d+ off the floor at y \d+ .*: its storey has a hurt place/);
+test("RED (the introduce): a roll of 3-1's kit before beat 2's stone floor whose first closed floor has a hurt bed under it, found by that property: refused by name", () => {
+  // (ENG-REDS 12-04, re-planted BY PROPERTY as the test above is: the pin was seed 7, whose first closed floor was the thorn storey
+  //  while World 3's beds were walled hollows. ENG-THORN lays them as open shelves, and on seed 7 the taught moves now pass that storey
+  //  (first closed floor y 3074, no bed). The fault is still rolled on this kit: the first Normal roll in seeds 1-N whose first closed
+  //  floor, read from the probe's own way and the BUILT stage's hurt places, never from the verdict, has a bed on its storey)
+  const N = 20;
+  let found: { seed: number; rep: ReturnType<typeof replayOf>; bed: { x0: number; x1: number; y?: number }; x: number; y: number } | undefined;
+  for (let seed = 1; seed <= N && !found; seed++) {
+    const rep = replayOf(seed, kitBefore);
+    const [down, taught] = withKit(kitBefore, () => [finishProbe(levelConfig(ID), rep, 'normal', { climbDown: true }), finishProbe(levelConfig(ID), rep, 'normal')]);
+    if (!down.finished || taught.finished) continue;
+    const first = down.way.find((w) => w.move.startsWith('CLIMB DOWN') && taught.reached.has(w.from));
+    if (!first?.trunk || !down.scene) continue;
+    // (the storey: the wood level with the trunk's top; a bed under its line, inside its span, within a storey's depth)
+    const T = first.trunk, level = down.scene.plats.filter((p) => p.type !== 'fragile' && Math.abs(p.y - T.topY) <= 2);
+    const a = Math.min(T.x, ...level.map((p) => p.x)), b = Math.max(T.x, ...level.map((p) => p.x + p.width));
+    const bed = down.scene.hurts.find((h) => h.x1 > a && h.x0 < b && h.y !== undefined && h.y > T.topY && h.y < T.topY + 400);
+    if (bed) found = { seed, rep, bed, x: T.x, y: T.topY };
+  }
+  assert.ok(found, `no roll of the kit before beat 2's stone floor in seeds 1-${N} has a hurt bed on its first closed floor: widen the search, never pin a roll`);
+  const v = withKit(kitBefore, () => finishVerdict(levelConfig(ID), found!.rep, 'normal'));
+  assert.equal(v.refuse.length, 1, `seed ${found.seed}: ${JSON.stringify(v)}`);
+  assert.match(v.refuse[0], /^the first climb-down is not an introduce \(normal\): the trunk at x \d+ off the floor at y \d+ .*: its storey has a hurt place/, `seed ${found.seed}`);
+  // (and it names THIS trunk, floor and bed, as built)
+  const R = Math.round;
+  assert.ok(v.refuse[0].startsWith(`the first climb-down is not an introduce (normal): the trunk at x ${R(found.x)} off the floor at y ${R(found.y)} `), `seed ${found.seed}: ${v.refuse[0]}`);
+  assert.ok(v.refuse[0].endsWith(`: its storey has a hurt place (x ${R(found.bed.x0)}-${R(found.bed.x1)}, y ${R(found.bed.y!)})`), `seed ${found.seed}: ${v.refuse[0]}`);
 });
 
 test('RED (the introduce, the view): seed 7 on the real kit with his landing on that storey moved 400 px from the trunk: its top is off the upright view', () => {

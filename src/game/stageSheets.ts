@@ -90,7 +90,8 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   '2-5': ['foe:turtle'],
   '2-8': ['foe:goldsnake'],
   '2-9': ['foe:guard', 'foe:turtle'],
-  '3-2': ['foe:eagle', 'props2'],
+  // (3-2 the direct level, direct/level32.ts: its ocelots and its ferns (props2); the old hand-built 3-2's eagle is no longer drawn)
+  '3-2': ['foe:ocelot', 'props2'],
   '3-3': ['foe:jaguar', 'foe:ocelot'],
   '3-4': ['props2'],
   '3-7': ['foe:eagle', 'props2'],
@@ -141,6 +142,10 @@ const GEN2_ROOMS: ReadonlySet<string> = new Set<string>([...W5_ROOM_STAGES, ...W
 
 /** World 4's stages with waterfalls (w4Play.ts: the painted waterfall set, w4FallsArt.ts) */
 export const W4_FALL_STAGES: ReadonlySet<string> = new Set(['4-3', '4-5', '4-8', '4-9']);
+/** World 3's stages that draw from its caps sheet (w3CapsArt.ts: a glowing cap over a 'fungus_shelf' piece, the snapped trunk top where a
+ *  down tower's trunk goes through a floor). The sheet was asked for by every built World 3 stage, so the seven hand-built stages with
+ *  neither loaded it for nothing (ENG-REDS 12-04; stageSheets.test.ts holds this set to exactly the stages that draw from it) */
+export const W3_CAP_STAGES: ReadonlySet<string> = new Set(['3-1', '3-2']);
 
 /** World 1's stages with puzzle rooms or kit decor: 1-4's nest door (gen2 w1Arc14.ts); 1-6's seesaws and 1-7's acorn meadow left with
  *  their hand-built stages (R-165.238, BUILD-17): stageSheets.test holds this to the stages that build rooms */
@@ -189,8 +194,9 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   if (w >= 8 && cfg.objectiveType !== 'boss_lair') out.push('faces810');
   // (World 8's fungus steps and knot perches: 8-2's and 8-5's steps, 8-3's perches)
   if (w === 8 && isGen2Stage(cfg) && ['8-2', '8-3', '8-5'].includes(cfg.id)) out.push('w8-fungus');
-  // (World 3's built stages: its glowing caps over the shelf hops and the climb-down trunk tops of a down tower, w3CapsArt.ts)
-  if (w === 3 && built) out.push('w3-caps');
+  // (World 3's built stages that draw them: its glowing caps over the shelf hops and the climb-down trunk tops of a down tower,
+  //  w3CapsArt.ts; W3_CAP_STAGES)
+  if (built && W3_CAP_STAGES.has(cfg.id)) out.push('w3-caps');
   // (World 8's generated stages: their set dressing, w8DecorArt.ts)
   if (w === 8 && isGen2Stage(cfg)) out.push('w8-decor');
   if (built && W4_FALL_STAGES.has(cfg.id)) out.push('w4-falls');

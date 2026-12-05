@@ -14,6 +14,12 @@ import { inReach, vinePhase, vineSees } from './thornVine.ts';
 import { RealPlay } from './realPlay.ts';
 import type { KitPlay } from './puzzlePlay.ts';
 import type { LevelConfig } from './types.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+
+// (this file plays the OLD hand-built 3-2's puzzle room (protoStage.ts) through the stage loader. 3-2 is now a direct level
+//  (direct/registry.ts, which the loader asks first), so here the old build is asked for by taking 3-2 out of the registry for this
+//  file's own process. The old build and these 3-2 cases are deleted together: reference/qa-reports/DIRECT-32/REPORT.md)
+delete DIRECT_LEVELS['3-2'];
 
 type W3 = '3-2' | '3-5' | '3-7';
 const TYPE: Record<W3, LevelConfig['objectiveType']> = { '3-2': 'stealth', '3-5': 'stealth', '3-7': 'relic_hunt' };

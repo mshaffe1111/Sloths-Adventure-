@@ -1,0 +1,40 @@
+# tests 131
+# pass 131
+# fail 0
+# cancelled 0
+# skipped 0
+EXIT 0
+files:
+src/components/keepAwake.test.ts
+src/game/cameraBounce.test.ts
+src/game/cameraLead.test.ts
+src/game/cameraTurn.test.ts
+src/game/cameraWall.test.ts
+src/game/chaseCamera.test.ts
+src/game/chaseTip.test.ts
+src/game/climbDownLesson.test.ts
+src/game/ctestCoach.test.ts
+src/game/dotCoachMarked.test.ts
+src/game/drumEngine.test.ts
+src/game/envW2.test.ts
+src/game/footing.test.ts
+src/game/helpOfferCard.test.ts
+src/game/lessonResume.test.ts
+src/game/modeKeptByRun.test.ts
+src/game/petalSets.test.ts
+src/game/plainWalk.test.ts
+src/game/platformPalette.test.ts
+src/game/puzzleCamera.test.ts
+src/game/scene.test.ts
+src/game/sceneLeak.test.ts
+src/game/sceneryStrip.test.ts
+src/game/snakeCam.test.ts
+src/game/sovereignEngine.test.ts
+src/game/stageStart.test.ts
+src/game/swingCam.test.ts
+src/game/tempoResume.test.ts
+src/game/w4Stage44.test.ts
+src/game/weatherDrift.test.ts
+tools/inspect/clip.test.ts
+tools/inspect/pacerRespawn.test.ts
+src/game/veilVignette.test.ts

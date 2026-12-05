@@ -1,0 +1,2 @@
+lockdiff: 400 builds of 50 stages: identical 400, threw-on-base-builds-now 0, threw-on-both 0, built-on-base-throws-now 0, CHANGED 0, missing 0
+EXIT 0

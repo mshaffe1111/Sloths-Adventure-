@@ -1,0 +1,21 @@
+w1.json t-w3 before    props-atlas#perch    walk_x1=426 meets=None pokey_scale=2.42 footing='None'
+w1.json t-w3 before    game/kits/w8#perch   walk_x1=348 meets=None pokey_scale=1.78 footing='None'
+w1.json t-w3 landed    props-atlas#perch    walk_x1=149 meets=None pokey_scale=2.42 footing='None'
+w1.json t-w3 landed    game/kits/w8#perch   walk_x1=169 meets=None pokey_scale=1.78 footing='None'
+w1.json t-eng-perch-e  props-atlas#perch    walk_x1=149 meets=None pokey_scale=2.42 footing='None'
+w1.json t-eng-perch-e  game/kits/w8#perch   walk_x1=169 meets=None pokey_scale=1.78 footing='None'
+
+w8.json t-w3 before    props-atlas#perch    walk_x1=426 meets=None pokey_scale=2.42 footing='None'
+w8.json t-w3 before    game/kits/w8#perch   walk_x1=348 meets=None pokey_scale=1.78 footing='None'
+w8.json t-w3 landed    props-atlas#perch    walk_x1=149 meets=None pokey_scale=2.42 footing='None'
+w8.json t-w3 landed    game/kits/w8#perch   walk_x1=169 meets=None pokey_scale=1.78 footing='None'
+w8.json t-eng-perch-e  props-atlas#perch    walk_x1=149 meets=None pokey_scale=2.42 footing='None'
+w8.json t-eng-perch-e  game/kits/w8#perch   walk_x1=169 meets=None pokey_scale=1.78 footing='None'
+
+feet t-w3 before (no file)
+feet.json t-w3 landed    props-atlas#perch    walk_x1=149 meets='front' pokey_scale=2.42 footing='None'
+feet.json t-w3 landed    game/kits/w8#perch   walk_x1=169 meets='front' pokey_scale=1.78 footing='None'
+feet.json t-eng-perch-e  props-atlas#perch    walk_x1=149 meets='front' pokey_scale=2.42 footing='None'
+feet.json t-eng-perch-e  game/kits/w8#perch   walk_x1=169 meets='front' pokey_scale=1.78 footing='None'
+
+feet.json landed vs t-eng-perch-e: IDENTICAL

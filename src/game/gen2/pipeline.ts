@@ -30,7 +30,7 @@ import { FLAG_H } from '../stageArt.ts';
 import { STAGE_ART_FRAMES } from '../stageArtData.ts';
 import { chainLines, doubleAllowed, gripsOf, heldLandings, jumpOK, SAFE_APPROACH, swingLandings, validateStage } from '../levelCheck.ts';
 import { JUMP_CLEAR, jumpEdges } from '../stageMetrics.ts';
-import { APEX, BANDS, bounceLipOverCap, CAP_UP, gapEnvelope, judgedOnArcs, linkArcs, lesserArcs, riseEnvelope, BLOCK_H, SPARE } from './reach.ts';
+import { APEX, BANDS, bounceLipOverCap, CAP_UP, dropArc, gapEnvelope, judgedOnArcs, linkArcs, lesserArcs, riseEnvelope, BLOCK_H, LEVEL_DROP, SPARE } from './reach.ts';
 import { classify, fallHazard, headroomOf, judgeRoll, mustTakeVerdicts, NOT_JUDGED_ALL, TAUGHT, verdictLines, type Judged11, type RouteAsk } from './verdicts.ts';
 import { PROMISES_11, realFalls } from './promises11.ts';
 import { gapCatchY, localExtent, reflectLocal, routeAt, routeOf, storeyLimit, TOWER, towerCatches, towerFalls, towerFlagBreaches, towerFlags, towerGates, stopVines, towerHandOns, towerLids, towerDescents, towerSkips, TowerRefusal, towerVaults, towerVineCuts, vertical, type Route, alongOf, inMetOrder, towerGateRoofs, gateBand } from './tower.ts';
@@ -1492,9 +1492,13 @@ export function layLocal(tpl: SectionTemplate, budget: StageBudget, rng: Rng, mi
       dy = cap !== undefined ? Math.max(dy, cap - a.y) : Math.max(-riseCap(dbl, 0.95, budget, thinLaid(pc, w)), dy);
       if (dyPx && dy !== dy0) throw new Error(`gen2 section ${tpl.id}: ${pc.key}'s dyPx ${dyPx[0]}-${dyPx[1]} is past the ${cap !== undefined ? 'bounce lip' : dbl ? 'double' : 'jump'}'s rise cap (laid ${R(dy)} px, drew ${R(dy0)} px)`);
       const g = glide ? glideGap(-dy, budget) : gapFor(-dy, dbl, budget);
+      // (a single DOWN a drop on a judged stage may ASK up to the drop's flown reach, reach.ts dropArc, which the judge reads too; a share
+      // and every seam join keep gapFor's level band, so nothing laid by a share moves)
+      const down = !glide && pl.kind === 'jump' && !pc.block && cap === undefined && judgedOnArcs(budget.id) ? dropArc(budget.difficulty, dy) : undefined;
+      const reach = down ? Math.max(g, down.ask) : g;
       // (a pixel band, gapPx: laid in it exactly from the same one draw a share takes, so the stream after it is unchanged; never past the
       // jump's reach at this rise, which fails the section by name)
-      if (pl.gapPx && pl.gapPx[1] > g) throw new Error(`gen2 section ${tpl.id}: ${pc.key}'s gapPx ${pl.gapPx[0]}-${pl.gapPx[1]} is past the ${glide ? 'glide' : dbl ? 'double' : 'jump'}'s reach ${R(g)} px at a ${R(-dy)} px rise`);
+      if (pl.gapPx && pl.gapPx[1] > reach) throw new Error(`gen2 section ${tpl.id}: ${pc.key}'s gapPx ${pl.gapPx[0]}-${pl.gapPx[1]} is past the ${glide ? 'glide' : dbl ? 'double' : 'jump'}'s reach ${R(reach)} px at a ${R(-dy)} px rise`);
       const gap = pl.gapPx ? R(roll(rng, pl.gapPx)) : Math.max(60, R(shareFor(pl.share) * (g > 0 ? g : 60)));
       x = a.x + a.w + gap;
       y = a.y + dy;
@@ -2690,10 +2694,18 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
       bags.set(key, bag);
     }
     const tries: SectionTemplate[] = [];
+    // (THE BAG ALWAYS LEAVES ONE OUT AT A RATED NODE (ENG-31FIX 12-05, the lead's ruling (c)): a rated node's draws are sorted nearest its
+    //  want (below), "the bag still decides which few are drawn, so the variety is the bag's". With three candidates or fewer, three draws
+    //  held them all, the bag decided nothing and the nearest won every time: of two bricks a beat is meant to deal either of, the
+    //  further was never laid (World 3's one root down, difficulty 2, beside its two roots, 3, at a want of 0.5-0.8: drawn on 20 of 26
+    //  picks, laid on the 2 where it stood alone; tools/engine/starved.ts counts such bricks). So a rated node draws one fewer than it
+    //  has live candidates, three at the most and one at the least; a node with four or more draws three, as before)
+    const live = n.dials ? cands.filter((t) => weight(t) > 0).length : Infinity;
+    const draws = Math.max(1, Math.min(3, live - 1));
     for (let k = 0; k < bag.capacity; k++) {
       const t = bag.draw()!;
       if (weight(t) > 0) tries.push(t);
-      if (tries.length >= 3) break;
+      if (tries.length >= draws) break;
     }
     let pool = tries.length ? tries : cands.filter((t) => weight(t) > 0);
     if (keeps.length) { const k = pool.filter((c) => keeps.includes(c)); pool = k.length ? k : keeps; }
@@ -3125,14 +3137,18 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
           // seed 1 Normal (lips @927, @1121) and the end was owed a catch that roofed the bed. The depth is still picked off the gap's x)
           const deep = oy + g.lo + D[0] + (R(g0.x0) % (D[1] - D[0] + 1));
           const before = platforms.length, x0 = R(g0.x0), x1 = R(g0.x1), floor = R(tower && flow === 'down' ? Math.min(deep, oy + g.y + TOWER.see) : deep);
-          const banksAt = platforms.filter((q) => (Math.abs(q.x + q.width - x0) < 3 || Math.abs(q.x - x1) < 3) && q.y < floor && q.height >= 40);
+          // NO BED FLOATS (R-165.604 box 4, the lead 11/28): a hurt floor in a world with no pit painter of its own is laid as the world's
+          // own shelf (mk 'branch': the shelf look its painted layer draws, protoArt.ts paintedPlatforms), with a bare shelf HURT_BASE_LIP
+          // wide at its top either side, so the bed its art names (hurtBeds.ts, stood on the piece's top) lies on a ledge, never in the
+          // air. As a bare 90 px block it was drawn by nothing: box 3's stills, a bed hanging mid-shaft.
+          // WHATEVER ITS LIPS ARE (12-04): the shelf form was kept for a floor "no bank reaches", and a hurt gap between two stone
+          // banks (a way down's own, hurt since 11-30) took the walled form instead: its banks stretched down to the floor and the
+          // floor a bare block that only a pit painter draws (protoArt.ts drawGround skips a hurt floor), so in a world with none the
+          // bed hung in an unpainted slot on every roll. Only a world WITH a pit painter lays the walled hollow (banks reaching down
+          // to a floor its painter paints whole): it is laid as it was
+          const shelf = !M.pitPainter;
+          const banksAt = shelf ? [] : platforms.filter((q) => (Math.abs(q.x + q.width - x0) < 3 || Math.abs(q.x - x1) < 3) && q.y < floor && q.height >= 40);
           for (const q of banksAt) q.height = Math.max(q.height, floor + M.ground.bankH - q.y);
-          // NO BED FLOATS (R-165.604 box 4, the lead 11/28): a hurt floor no bank reaches (a tower's: its lips are shelves) in a world
-          // with no pit painter of its own is laid as the world's own shelf (mk 'branch': the shelf look its painted layer draws, protoArt.ts
-          // paintedPlatforms), with a bare shelf HURT_BASE_LIP wide at its top either side, so the bed its art names (hurtBeds.ts, stood on
-          // the piece's top) lies on a ledge, never in the air. As a bare 90 px block it was drawn by nothing: box 3's stills, a bed hanging
-          // mid-shaft. A walled hollow (banks reaching its floor) and a world with a pit painter of its own are laid as they were
-          const shelf = !banksAt.length && !M.pitPainter;
           const fp = shelf ? mk(x0, floor, x1 - x0, 'branch', 0) : mk(x0, floor, x1 - x0, 'block', M.ground.bankH, 'moss_stone');
           fp.pit = 'hurt';
           if (look) fp.floorArt = look.art;
@@ -4980,7 +4996,7 @@ function hurtMeta(laid: Laid, M: WorldManifest): Pick<Gen2Stage['gen2'], 'hurt'>
   const H = M.hurtFloor;
   if (!H || !laid.heartFalls.some((z) => z.y !== undefined)) return {};
   const show = laid.sections.find((s) => M.sections.find((t) => t.id === s.template)?.teaches === H.lesson)?.pieces.find((p) => p.key === 'show')?.platform;
-  return { hurt: { lesson: H.lesson, clearStart: H.clearStart, ...(show ? { shown: R(show.x + show.width) } : {}) } };
+  return { hurt: { lesson: H.lesson, clearStart: H.clearStart, ...(show ? { shown: R(show.x + show.width), ...(laid.tower ? { show: { x0: R(show.x), x1: R(show.x + show.width), y: R(show.y) } } : {}) } : {}) } };
 }
 
 /**
@@ -5062,7 +5078,9 @@ function judged11(st: Gen2Stage, setting: Difficulty): Judged11 & { built: Gen2S
   for (const r of read) if (r.teach && r.kind === 'double-teach-rise' && r.a.x0 < (first.get(r.node) ?? Infinity)) first.set(r.node, r.a.x0);
   const asks: JudgedStage['asks'][number][] = read.map(({ a, node, teach, kind: k, figure }) => {
     const kind: typeof k = teach && k === 'double-teach-rise' && first.get(node) === a.x0 ? 'double-teach-first' : k;
-    return { section: a.section, kind, x0: a.x0, x1: a.x1, figure, move: TAUGHT[kind], headroom: headroomOf(a, st.platforms) };
+    // (a single gap down a drop carries its drop, unrounded as layLocal read it, so both pick the same row: reach.ts dropArc)
+    const drop = kind === 'single-gap' && a.yLand - a.yTake > LEVEL_DROP.px ? { drop: a.yLand - a.yTake } : {};
+    return { section: a.section, kind, x0: a.x0, x1: a.x1, figure, move: TAUGHT[kind], headroom: headroomOf(a, st.platforms), ...drop };
   });
   return {
     stageId: st.config.id, setting, policy: st.gen2.softFalls ? 'no-lethal' : 'per-gap', drops: st.gen2.drops ?? [], asks,

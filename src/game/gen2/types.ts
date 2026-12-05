@@ -992,8 +992,9 @@ export interface Gen2Meta {
    *  walks): what "how far along" means where x runs both ways, read by the flags, the opening, the clock and the time model */
   tower?: { flow: 'up' | 'down' | 'legs'; /** a stage of LEGS (flow 'legs', R-165.196): each leg as laid, in order */ legs?: import('./legs.ts').LaidLeg[]; width: number; floorY: number; runouts: number; /** each storey join that climbs or comes down: its vine's x and the heights it joins */ turns: Array<{ x: number; from: number; to: number }>; /** its sealed pieces' platform ids (SectionPiece.sealed), when it has any */ sealed?: number[]; /** each sealed piece's own section's platform ids, and the lay's own wood (tower.ts towerGateRoofs) */ gates?: Array<{ id: number; own: number[] }>; lay?: number[]; route: import('./tower.ts').Route };
   /** a stage that lays a hurt floor (WorldManifest.hurtFloor): its row's lesson and clearStart, and `shown`, the END x of the lesson's
-   *  showing piece (the piece keyed `show` in the laid section whose `teaches` is the lesson) when one is laid: `hazard.untaught` reads it */
-  hurt?: { lesson: string; clearStart: number; shown?: number };
+   *  showing piece (the piece keyed `show` in the laid section whose `teaches` is the lesson) when one is laid: `hazard.untaught` reads it.
+   *  `show`, on a stage laid as a tower only: that piece's span and top, so the rule can place its end ALONG THE WAY (x runs both ways) */
+  hurt?: { lesson: string; clearStart: number; shown?: number; show?: { x0: number; x1: number; y: number } };
   /** each node as laid, for the gates that read the built stage (V18's nodePieces.ts, the stills spots): its token, the x-range its
    *  sections cover, its first block's landing x (NODES.md §8.7) when it has one, and a twist's two answers (B5) */
   nodes?: Array<{ token: string; x0: number; x1: number; block?: number; moves?: Array<'double' | 'bounce'> }>;

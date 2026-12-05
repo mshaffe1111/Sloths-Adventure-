@@ -1,0 +1,167 @@
+TAP version 13
+# Subtest: every stage the game builds keeps the petal rules (Worlds 1-10, Normal and Easy, rolls 1-2)
+not ok 1 - every stage the game builds keeps the petal rules (Worlds 1-10, Normal and Easy, rolls 1-2)
+  ---
+  duration_ms: 1070874.429493
+  type: 'test'
+  location: '/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/petals.test.ts:21:1'
+  failureType: 'testCodeFailure'
+  error: "gen2 3-1 (normal): no seed of 24 from 4 builds cleanly (the first: seed 4 threw: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -175 px rise)"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    provenGen2Stage (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:5250:9)
+    buildPlayStage (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/seedList.ts:251:10)
+    generateStageOn (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/stageGenerator.ts:2956:28)
+    <anonymous> (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/stageGenerator.ts:2895:40)
+    withSetting (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/settingDials.ts:45:12)
+    generateStage (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/stageGenerator.ts:2895:10)
+    TestContext.<anonymous> (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/petals.test.ts:29:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+  ...
+# Subtest: the rules themselves: a crowded screen, a row and a petal below a jump are caught
+ok 2 - the rules themselves: a crowded screen, a row and a petal below a jump are caught
+  ---
+  duration_ms: 0.381221
+  type: 'test'
+  ...
+# Subtest: spread out (Matt, 2026-10-30): the long petal-free stretches are few; every world but its special stages runs at most 2 screens without a petal
+not ok 3 - spread out (Matt, 2026-10-30): the long petal-free stretches are few; every world but its special stages runs at most 2 screens without a petal
+  ---
+  duration_ms: 497280.251958
+  type: 'test'
+  location: '/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/petals.test.ts:55:1'
+  failureType: 'testCodeFailure'
+  error: "gen2 3-1 (normal): no seed of 24 from 4 builds cleanly (the first: seed 4 threw: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -175 px rise)"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    provenGen2Stage (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:5250:9)
+    buildPlayStage (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/seedList.ts:251:10)
+    generateStageOn (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/stageGenerator.ts:2956:28)
+    <anonymous> (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/stageGenerator.ts:2895:40)
+    withSetting (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/settingDials.ts:45:12)
+    generateStage (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/stageGenerator.ts:2895:10)
+    TestContext.<anonymous> (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/petals.test.ts:64:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+  ...
+# Subtest: a log enters from under one bank and leaves under the other
+ok 4 - a log enters from under one bank and leaves under the other
+  ---
+  duration_ms: 0.57323
+  type: 'test'
+  ...
+# Subtest: the cycle repeats and never jumps mid-river
+ok 5 - the cycle repeats and never jumps mid-river
+  ---
+  duration_ms: 0.249361
+  type: 'test'
+  ...
+# Subtest: rivers teach in order: slow and with the flow first, narrower logs and rapids later
+ok 6 - rivers teach in order: slow and with the flow first, narrower logs and rapids later
+  ---
+  duration_ms: 3.368221
+  type: 'test'
+  ...
+# Subtest: every World 2 stage except the boss lair has its rivers, and no other world has any
+not ok 7 - every World 2 stage except the boss lair has its rivers, and no other world has any
+  ---
+  duration_ms: 1032882.703992
+  type: 'test'
+  location: '/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/river.test.ts:51:1'
+  failureType: 'testCodeFailure'
+  error: "gen2 3-1 (normal): no seed of 24 from 4 builds cleanly (the first: seed 4 threw: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -175 px rise)"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    provenGen2Stage (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:5250:9)
+    buildPlayStage (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/seedList.ts:251:10)
+    generateStageOn (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/stageGenerator.ts:2956:28)
+    <anonymous> (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/stageGenerator.ts:2895:40)
+    withSetting (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/settingDials.ts:45:12)
+    generateStage (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/stageGenerator.ts:2895:10)
+    TestContext.<anonymous> (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/river.test.ts:53:15)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+  ...
+# Subtest: logs are evenly spaced, hang below the bank lip
+ok 8 - logs are evenly spaced, hang below the bank lip
+  ---
+  duration_ms: 1226.934635
+  type: 'test'
+  ...
+# Subtest: the river lesson's stage lays at least one log river
+ok 9 - the river lesson's stage lays at least one log river
+  ---
+  duration_ms: 73.677181
+  type: 'test'
+  ...
+# Subtest: random layouts (a fresh one every time a stage is entered) still have their rivers, pass the validator and differ from each other
+ok 10 - random layouts (a fresh one every time a stage is entered) still have their rivers, pass the validator and differ from each other
+  ---
+  duration_ms: 1824.871849
+  type: 'test'
+  ...
+# Subtest: a built stage asks for every creature it holds, its boss, Meeca, its rivers, bounce mushrooms and crumbling tiles, and what every stage shows
+not ok 11 - a built stage asks for every creature it holds, its boss, Meeca, its rivers, bounce mushrooms and crumbling tiles, and what every stage shows
+  ---
+  duration_ms: 1048106.11587
+  type: 'test'
+  location: '/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/stageManifest.test.ts:12:1'
+  failureType: 'testCodeFailure'
+  error: "gen2 3-1 (normal): no seed of 24 from 4 builds cleanly (the first: seed 4 threw: gen2 section w3-31-sig-ledge-leap: d's gapPx 104-120 is past the jump's reach 114 px at a -175 px rise)"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    provenGen2Stage (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/pipeline.ts:5250:9)
+    buildPlayStage (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/gen2/seedList.ts:251:10)
+    generateStageOn (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/stageGenerator.ts:2956:28)
+    <anonymous> (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/stageGenerator.ts:2895:40)
+    withSetting (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/settingDials.ts:45:12)
+    generateStage (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/stageGenerator.ts:2895:10)
+    TestContext.<anonymous> (/tmp/claude-0/s/869953823581/scratchpad/wt-base/src/game/stageManifest.test.ts:21:20)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+  ...
+# Subtest: a boss lair asks for its guardian and Meeca; World 6 on, water asks for the dirty water
+ok 12 - a boss lair asks for its guardian and Meeca; World 6 on, water asks for the dirty water
+  ---
+  duration_ms: 3.083835
+  type: 'test'
+  ...
+# Subtest: the plain pictures: no bundler under the test runner, so none; never a sheet atlasLoader tracks
+ok 13 - the plain pictures: no bundler under the test runner, so none; never a sheet atlasLoader tracks
+  ---
+  duration_ms: 0.657297
+  type: 'test'
+  ...
+# Subtest: whoever asked for a sheet, a stage about to start sees it waiting, then ready and not yet drawn, then drawn
+ok 14 - whoever asked for a sheet, a stage about to start sees it waiting, then ready and not yet drawn, then drawn
+  ---
+  duration_ms: 1.242738
+  type: 'test'
+  ...
+# Subtest: a laid chase gets its long-branch sheet in behind the card; a stage without one never loads it (B2: flat bars on its first frames)
+ok 15 - a laid chase gets its long-branch sheet in behind the card; a stage without one never loads it (B2: flat bars on its first frames)
+  ---
+  duration_ms: 534.850312
+  type: 'test'
+  ...
+# Subtest: a laid pacer or post gets World 2's next sheet (the mail boat, the open door, the letters) before its first frame; a stage without either never loads it
+ok 16 - a laid pacer or post gets World 2's next sheet (the mail boat, the open door, the letters) before its first frame; a stage without either never loads it
+  ---
+  duration_ms: 201.39471
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 12
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1569068.187198
+EXIT 1

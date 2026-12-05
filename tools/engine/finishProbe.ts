@@ -72,7 +72,7 @@ const FLICK = 9;
  * Play the listed roll `replay` of stage `cfg` on `difficulty` from its start with the taught moves (and, with `climbDown`, the untaught
  * climb down too). The engine is the game's own; the only harness moves are realPlay's: standing him where a move left him at rest.
  */
-export function finishProbe(cfg: LevelConfig, replay: Replay, difficulty: Setting, opts: { climbDown?: boolean; follow?: Step[]; tape?: Pad[] } = {}): Probe {
+export function finishProbe(cfg: LevelConfig, replay: Replay, difficulty: Setting, opts: { climbDown?: boolean; follow?: Step[]; tape?: Pad[]; realInput?: boolean; startT?: number } = {}): Probe {
   // (the setting as the game sets it: difficulty.ts caches its first read, so a stored key alone did not move a second run in one
   // process, box aj's own miss: the list's 'easy' probe played Normal; each run says what the engine played, Probe.setting)
   const store = (globalThis as { localStorage?: Storage }).localStorage;
@@ -83,7 +83,13 @@ export function finishProbe(cfg: LevelConfig, replay: Replay, difficulty: Settin
   // (the one listed seed, as Play builds a listed seed: its proven plan replayed; variant 0 is the list's 0th seed)
   const undo = plantSeedList(cfg.id, { dict, seeds: [replay.seed], plans: [packPlan(replay, dict)] });
   try {
-    return search(new RealPlay(cfg.id, 0, cfg), !!opts.climbDown, opts.follow, opts.tape);
+    const rp = new RealPlay(cfg.id, 0, cfg);
+    // (`realInput`: the thumbs go through the game's own InputEngine, the touch layer's calls (RealPlay.useRealInput), so the tape plays the
+    // same on the built page, tools/testlink/tapeplay.mjs; unset: the probe's FakeInput, as the seed list judges)
+    if (opts.realInput) rp.useRealInput();
+    // (`startT`: the stage clock as the run starts (a spore cloud's puffs follow it, zones.ts zoneEffect): the page starts its tape there)
+    if (opts.startT !== undefined) rp.t = opts.startT;
+    return search(rp, !!opts.climbDown, opts.follow, opts.tape);
   } finally {
     undo();
     setDifficulty(prev);

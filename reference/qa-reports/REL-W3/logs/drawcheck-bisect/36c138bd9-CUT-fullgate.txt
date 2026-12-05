@@ -1,0 +1,24 @@
+draw check: ctest-mix14, 1-4, 2-6, 3-3, 4-1, 7-3, 8-4, 1-2, 1-3, 1-1, 1-5, 1-6, 1-7, 1-8, 1-9, 2-1, 2-2, 2-3, 2-4, 2-5, 2-7, 2-9, 3-1, 3-1-sky at q0, upright and sideways, 4 spots each
+[land 21:40:23] ctest-mix14 land 50s 4 spots, 32 counted frames, 107 sites 
+[port 21:40:26] ctest-mix14 port 52s 4 spots, 32 counted frames, 101 sites 
+[land 21:41:14] 1-1 land 50s 4 spots, 32 counted frames, 114 sites 
+[port 21:41:16] 1-1 port 50s 4 spots, 32 counted frames, 124 sites 
+[land 21:42:04] 1-3 land 50s 4 spots, 33 counted frames, 116 sites 
+[port 21:42:08] 1-3 port 52s 4 spots, 30 counted frames, 103 sites 
+[land 21:42:51] 2-1 land 47s 4 spots, 32 counted frames, 146 sites 
+[port 21:42:58] 2-1 port 50s 4 spots, 32 counted frames, 88 sites 
+[land 21:43:40] 4-1 land 49s 4 spots, 32 counted frames, 135 sites 
+[port 21:43:48] 4-1 port 50s 4 spots, 32 counted frames, 130 sites 
+[land 21:44:29] 1-4 land 49s 4 spots, 32 counted frames, 122 sites 
+[port 21:44:36] 1-4 port 48s 4 spots, 32 counted frames, 114 sites 
+[land 21:45:14] 2-6 land 45s 4 spots, 32 counted frames, 132 sites 
+[port 21:45:22] 2-6 port 46s 4 spots, 32 counted frames, 132 sites 
+[land 21:46:03] 3-3 land 49s 4 spots, 32 counted frames, 124 sites 
+[port 21:46:10] 3-3 port 48s 4 spots, 32 counted frames, 113 sites 
+[land 21:46:51] 7-3 land 48s 4 spots, 33 counted frames, 94 sites 
+[port 21:47:00] 7-3 port 51s 4 spots, 32 counted frames, 85 sites 
+[land 21:47:37] 8-4 land 46s 4 spots, 32 counted frames, 131 sites 
+[port 21:47:51] 8-4 port 50s 4 spots, 32 counted frames, 111 sites 
+[land 21:48:23] 1-2 land 46s 4 spots, 33 counted frames, 107 sites 
+[port 21:48:36] 1-2 port 45s 4 spots, 32 counted frames, 101 sites 
+CUT Fri Dec  4 16:49:05 EST 2026: 36c138bd9's drawcheck.mjs has no DRAWCHECK_SCENARIOS (it came with direct-32, 37ec4d761), so it ran the whole 24-stage gate; stopped at 1-2 to run 3-1-sky alone. NOT a result.

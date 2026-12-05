@@ -1,0 +1,16 @@
+1-6: 345 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+1-9: 18 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+3-2: 296 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+3-5: 176 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+5-6: 194 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+7-1: 84 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+7-7: 96 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+8-3: 235 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+8-6: 450 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+8-9: 307 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+9-5: 46 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+9-8: 200 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+10-1: 50 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+10-7: 8 walls, 0 hung, 0 bottom under the foot (worst 0 px)
+wallscan: 1056 builds of 33 stages: 2505 wall banks, 0 with hanging soil, 0 whose art bottom is under the bank's own foot
+EXIT 0

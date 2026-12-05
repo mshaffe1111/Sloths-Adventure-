@@ -1,0 +1,91 @@
+TAP version 13
+# TEACH32 counts: 16 rolls x 3 lines, 16 misses
+#   normal 1: hang w3-arrive-3-2 r541->1528 (987, hurts 0); still w3-prowl-climb-dark r7094->8136 (1042, hurts 0); glow w3-root-lit r16190->17386 (1196, hurts 0)
+#   easy 1: hang w3-arrive-3-2 r541->1528 (987, hurts 0); still w3-prowl-climb-dark r7069->8111 (1042, hurts 0); glow w3-root-lit r16187->17384 (1197, hurts 0)
+#   normal 2: hang w3-arrive-3-2 r542->1526 (984, hurts 0); still NONE; glow w3-root-lit r16000->17190 (1190, hurts 1)
+#   easy 2: hang w3-arrive-3-2 r542->1526 (984, hurts 0); still NONE; glow w3-root-lit r15972->17178 (1206, hurts 1)
+#   normal 3: hang w3-arrive-3-2 r538->1496 (958, hurts 0); still NONE; glow w3-root-lit r16263->17468 (1205, hurts 0)
+#   easy 3: hang w3-arrive-3-2 r538->1496 (958, hurts 0); still NONE; glow w3-root-lit r16287->17519 (1232, hurts 0)
+#   normal 4: hang w3-arrive-3-2 r541->1501 (960, hurts 0); still NONE; glow w3-root-lit r16130->17343 (1213, hurts 1)
+#   easy 4: hang w3-arrive-3-2 r541->1501 (960, hurts 0); still NONE; glow w3-root-lit r16153->17396 (1243, hurts 1)
+#   normal 5: hang w3-arrive-3-2 r542->1525 (983, hurts 0); still NONE; glow w3-root-lit r16752->17969 (1217, hurts 0)
+#   easy 5: hang w3-arrive-3-2 r542->1525 (983, hurts 0); still NONE; glow w3-root-lit r16725->17972 (1247, hurts 0)
+#   normal 6: hang w3-arrive-3-2 r538->1492 (954, hurts 0); still w3-prowl-climb-high-dark r7088->8307 (1219, hurts 0); glow w3-root-lit r16418->17630 (1212, hurts 0)
+#   easy 6: hang w3-arrive-3-2 r538->1492 (954, hurts 0); still w3-prowl-climb-high-dark r7065->8284 (1219, hurts 0); glow w3-root-lit r16443->17685 (1242, hurts 1)
+#   normal 7: hang w3-arrive-3-2 r537->1463 (926, hurts 0); still w3-prowl-climb-high-dark r6398->7614 (1216, hurts 0); glow w3-root-lit r15164->16350 (1186, hurts 0)
+#   easy 7: hang w3-arrive-3-2 r537->1463 (926, hurts 0); still w3-prowl-climb-high-dark r6371->7587 (1216, hurts 0); glow w3-root-lit r15139->16355 (1216, hurts 0)
+#   normal 8: hang w3-arrive-3-2 r536->1566 (1030, hurts 0); still NONE; glow w3-root-lit r16202->17408 (1206, hurts 0)
+#   easy 8: hang w3-arrive-3-2 r536->1541 (1005, hurts 0); still NONE; glow w3-root-lit r16152->17388 (1236, hurts 1)
+# Subtest: every W3_TEACH32 line has words in the kit, the keeper's verbatim (the socket test's premise)
+ok 1 - every W3_TEACH32 line has words in the kit, the keeper's verbatim (the socket test's premise)
+  ---
+  duration_ms: 1.179131
+  type: 'test'
+  ...
+# Subtest: on every roll of 3-2's real row, both settings, every W3_TEACH32 line is laid on a tip socket, said as TEACH, 800+ px before its thing, nothing that hurts between, in order
+not ok 2 - on every roll of 3-2's real row, both settings, every W3_TEACH32 line is laid on a tip socket, said as TEACH, 800+ px before its thing, nothing that hurts between, in order
+  ---
+  duration_ms: 18515.23775
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Teach32.test.ts:38:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    3-2's teach lines off the screen, too close, or with a hurt between
+    + actual - expected
+    
+    + [
+    +   "normal 2: '3-2.teach.still' is on no laid tip socket",
+    +   "normal 2: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing",
+    +   "easy 2: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 2: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing",
+    +   "normal 3: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 3: '3-2.teach.still' is on no laid tip socket",
+    +   "normal 4: '3-2.teach.still' is on no laid tip socket",
+    +   "normal 4: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing",
+    +   "easy 4: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 4: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing",
+    +   "normal 5: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 5: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 6: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing",
+    +   "normal 8: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 8: '3-2.teach.still' is on no laid tip socket",
+    +   "easy 8: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "normal 2: '3-2.teach.still' is on no laid tip socket"
+    1: "normal 2: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+    2: "easy 2: '3-2.teach.still' is on no laid tip socket"
+    3: "easy 2: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+    4: "normal 3: '3-2.teach.still' is on no laid tip socket"
+    5: "easy 3: '3-2.teach.still' is on no laid tip socket"
+    6: "normal 4: '3-2.teach.still' is on no laid tip socket"
+    7: "normal 4: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+    8: "easy 4: '3-2.teach.still' is on no laid tip socket"
+    9: "easy 4: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+    10: "normal 5: '3-2.teach.still' is on no laid tip socket"
+    11: "easy 5: '3-2.teach.still' is on no laid tip socket"
+    12: "easy 6: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+    13: "normal 8: '3-2.teach.still' is on no laid tip socket"
+    14: "easy 8: '3-2.teach.still' is on no laid tip socket"
+    15: "easy 8: '3-2.teach.glow' has 1 hurting thing(s) between its said point and its thing"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Teach32.test.ts:93:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21246.440964
+EXIT 1

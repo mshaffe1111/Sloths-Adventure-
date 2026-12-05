@@ -1,0 +1,15 @@
+seed 1: refused [normal: clean | list finish probe: the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 1768 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 686)] [easy: clean | list finish probe: the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 1768 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 686)]
+seed 2: KEPT [normal: clean] [easy: clean]
+seed 3: KEPT [normal: clean] [easy: clean]
+seed 4: KEPT [normal: clean] [easy: clean]
+seed 5: KEPT [normal: clean] [easy: clean]
+seed 6: KEPT [normal: clean] [easy: clean]
+seed 7: KEPT [normal: clean] [easy: clean]
+seed 8: refused [normal: clean | list finish probe: the first climb-down is not an introduce (easy): the trunk at x 988 off the floor at y 2396 (x 0-1256): its storey has a hurt place (x 270-366, y 2564, soft)] [easy: clean | list finish probe: the first climb-down is not an introduce (easy): the trunk at x 988 off the floor at y 2396 (x 0-1256): its storey has a hurt place (x 270-366, y 2564, soft)]
+seed 9: KEPT [normal: clean] [easy: clean]
+seed 10: KEPT [normal: clean] [easy: clean]
+seed 11: KEPT [normal: clean] [easy: clean]
+seed 12: refused [normal: clean | list finish probe: the first climb-down is not an introduce (easy): the trunk at x 999 off the floor at y 2382 (x 0-1256): its storey has a hurt place (x 280-373, y 2539, soft)] [easy: clean | list finish probe: the first climb-down is not an introduce (easy): the trunk at x 999 off the floor at y 2382 (x 0-1256): its storey has a hurt place (x 280-373, y 2539, soft)]
+seed 225: KEPT [normal: clean] [easy: clean]
+ROLLSEEDS counts: 13 seeds, 10 kept by the list's rule
+EXIT 0

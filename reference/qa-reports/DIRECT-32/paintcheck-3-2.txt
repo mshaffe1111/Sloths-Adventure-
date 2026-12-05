@@ -1,0 +1,7 @@
+paintcheck: stages per part 0/1: 1; this run part 0/1
+3-2 
+paintcheck: 2 builds of 1 stages (listed stages on every listed seed, the rest on layouts 1-1), both settings
+
+unpainted (no painter at any height in that stage: not a breach, missing art for Content): 0
+paintcheck: PASS, no new painted style falls through to code terrain (0 known ids seen, R-165.292; 0 known depth steps seen, R-165.487)
+EXIT 0

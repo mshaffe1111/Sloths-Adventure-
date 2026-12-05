@@ -22,9 +22,16 @@ test('a --stages id that is no stage fails: checked nothing', () => {
   assert.match(r.out, /paintcheck: FAIL, checked nothing: 0 builds/);
 });
 
-test('a stage with 0 builds fails (an unlisted stage on 0 layouts)', () => {
-  const r = run('--stages', '3-1', '--layouts', '0');
+test('a stage with 0 builds fails (an unlisted stage on 0 layouts)', async () => {
+  // (the unlisted stage picked at run time from the game's own table: the first stage with no proven list (provenIndex.ts), as paintcheck
+  //  reads it; it named 3-1 until the kit LISTED 3-1, and then 3-1 built its 100 listed seeds and passed (the lead's ruling 12-03, READY-31-a))
+  await import('../../src/game/headlessDom.ts');
+  const { PROVEN_INDEX } = await import('../../src/game/gen2/provenIndex.ts');
+  const { generateAllLevels } = await import('../../src/game/worldsData.ts');
+  const id = generateAllLevels().find((c) => !c.secret && !(c.id in PROVEN_INDEX))?.id;
+  assert.ok(id, 'every stage has a proven list: no unlisted stage to plant');
+  const r = run('--stages', id, '--layouts', '0');
   assert.equal(r.code, 1, r.out);
-  assert.match(r.out, /EMPTY: 3-1 had 0 builds/);
+  assert.match(r.out, new RegExp(`EMPTY: ${id} had 0 builds`));
   assert.doesNotMatch(r.out, /paintcheck: PASS/);
 });

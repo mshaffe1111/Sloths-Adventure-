@@ -1,0 +1,9 @@
+lockdiff: 816 builds of 102 stages: identical 808, threw-on-base-builds-now 0, threw-on-both 0, built-on-base-throws-now 1, CHANGED 7, missing 0
+  3-1 normal 1: CHANGED platforms,zones,gen2,proto.gen2
+  3-1 normal 2: CHANGED platforms,zones,gen2,proto.gen2
+  3-1 normal 3: CHANGED platforms,zones,gen2,proto.gen2
+  3-1 normal 4: CHANGED platforms,zones,gen2,proto.gen2
+  3-1 easy 1: CHANGED platforms,zones,gen2,proto.gen2
+  3-1 easy 2: CHANGED platforms,zones,proto.gen2
+  3-1 easy 3: built on base, THROWS now (gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss)
+  3-1 easy 4: CHANGED platforms,zones,proto.gen2,proto.dress

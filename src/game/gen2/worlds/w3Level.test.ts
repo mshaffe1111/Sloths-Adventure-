@@ -18,7 +18,7 @@ import { TYPE_OF_LETTER } from '../nodeAsks.ts';
 import type { ContentType, GraphBrief, SectionTemplate, WorldKit } from '../types.ts';
 import { w1World } from './w1.ts';
 import { w2World } from './w2.ts';
-import { SHELF, W3_CLIMBS, W3_FLOATS, W3_LEVEL, W3_LEVEL_STAGES, w3Ledge, w3World } from './w3.ts';
+import { SHELF, W3_CLIMBS, W3_FLOATS, W3_LEVEL, W3_LEVEL_STAGES, W3_ROOTS, w3Ledge, w3World } from './w3.ts';
 import { W3_BRICK_KIND as BRICK_KIND } from './w3LevelBricks.ts';
 
 /** 3-2's trimmed code as the audit rolls it (codes-trim-rolled.txt: the asks the base can check; #dark joins with ENG-ASKS-b) */
@@ -91,8 +91,9 @@ test("World 3's level bricks are in its level stages' pools only (feel), so the 
   assert.deepEqual([...W3_LEVEL_STAGES], ['3-2', '3-3', '3-6', '3-7', '3-8', '3-9']);
   for (const s of W3_LEVEL) assert.deepEqual([...(s.feel ?? [])], [...W3_LEVEL_STAGES], s.id);
   // (the prowl bricks: the ocelot's ground and the climb out, and the shared bounce / shaped-climb bricks, w3LevelBricks.ts; the FLOATING
-  //  bricks are held by their own block below)
-  for (const s of W3_LEVEL.filter((q) => !W3_FLOATS.includes(q))) {
+  //  bricks are held by their own block below; the roof roots by w3Root.test: rope, their ocelots bounded by the watch rule, the teach
+  //  root with nothing below)
+  for (const s of W3_LEVEL.filter((q) => !W3_FLOATS.includes(q) && !W3_ROOTS.includes(q))) {
     assert.equal(s.content, BRICK_KIND.get(s.id) ?? (CLIMB_IDS.has(s.id) ? 'climb' : 'ground'), s.id);
     assert.ok(!s.jobs?.includes('teach'), `${s.id}: the first ocelot is the build's (level.md rule 7)`);
     const foes = s.sockets.filter((q) => q.role === 'enemy');
@@ -198,7 +199,9 @@ test("3-2's dark climb X(c) ('Xc1&<:#dark:&ocelot*1'): laid from the climb out I
     assert.equal(roll('3-2', CODE_32_DARK, NO_SOCKETS, seed, d, XC_32).onSockets, 0, `seed ${seed} ${d}: sockets removed`);
   }
   // (planted red 2: the dark climb with its dark ends taken out; X(c) is refused 'no dark zone in its span' or by the pool, by name)
-  const unlit = W3_LEVEL.map((s) => ({ ...s, sockets: s.sockets.filter((q) => q.id !== 'darkFrom' && q.id !== 'darkTo') }));
+  const unlit = W3_LEVEL.map((s) => ({ ...s, sockets: s.sockets.filter((q) => q.id !== 'darkFrom' && q.id !== 'darkTo'),
+    // (a root's glowworm patches are lights of its dark: with the dark taken off they go too, or the root throws by name, dark.ts)
+    pieces: s.pieces.map((x) => (x.place.kind === 'root' ? { ...x, place: { ...x.place, patches: [] } } : x)) }));
   const r = roll('3-2', CODE_32_DARK, unlit, 1, 'normal', XC_32);
   assert.ok(r.errors.some((e) => new RegExp(`node ${r.node} ".*#dark`).test(e) || /lays #dark/.test(e)), `no dark refusal: ${r.errors.slice(0, 3).join(' | ')}`);
 });
@@ -213,7 +216,9 @@ test("3-2's dark C beat ('Cg1&>:#dark:&ocelot*2'): laid from the ocelot's ground
     assert.ok(r.secs.some((t) => DARK_IDS.has(t)) && r.secs.every((t) => LEVEL_IDS.has(t)), `seed ${seed} ${d}: C laid ${r.secs.join(', ')}`);
     if (d === 'normal') assert.equal(r.onSockets, 2, `seed ${seed} ${d}`);
   }
-  const unlit = W3_LEVEL.map((s) => ({ ...s, sockets: s.sockets.filter((q) => q.id !== 'darkFrom' && q.id !== 'darkTo') }));
+  const unlit = W3_LEVEL.map((s) => ({ ...s, sockets: s.sockets.filter((q) => q.id !== 'darkFrom' && q.id !== 'darkTo'),
+    // (a root's glowworm patches are lights of its dark: with the dark taken off they go too, or the root throws by name, dark.ts)
+    pieces: s.pieces.map((x) => (x.place.kind === 'root' ? { ...x, place: { ...x.place, patches: [] } } : x)) }));
   const r = roll('3-2', CODE_32_DARK, unlit, 1, 'normal', CG);
   assert.ok(r.errors.some((e) => new RegExp(`node ${r.node} ".*#dark`).test(e) || /lays #dark/.test(e)), `no dark refusal: ${r.errors.slice(0, 3).join(' | ')}`);
 });

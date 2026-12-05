@@ -180,6 +180,28 @@ test('R-165.441 RED: a high bank\'s soil run on down out of sight (main\'s draw)
   assert.deepEqual(soilOvers(st), []);
 });
 
+// ENG-THORN (12-04): A HUNG BANK IS NO WALL. A wall's face (drawGround: the root wall from its lip down to its yard) needs earth all the
+// way down; a bank whose soil stops at its own bottom over open space has none. PLANTED RED on 8b9b7279a: 3-1's thorn bank (x 678, y 2671,
+// 90 tall, hanging in the shaft) read as a wall over a bank 7,500 px below whose right end stood at x 677, and once the thorn bed beside
+// it was a shelf (no longer the first bank at its end) the wall was drawn stretched down the whole shaft.
+test('a hung bank is no wall: a bank hanging over open space is not faced with the root wall down to a bank storeys below that shares its x; a wall standing on its own earth beside its yard stays a wall', () => {
+  const hung = bank(678, 2671, 201, 90), floorUnder = bank(0, 3400, 1280, 200), storeysBelow = bank(498, 10183, 179, 90);
+  const shaft = [hung, floorUnder, storeysBelow];
+  paintOn(shaft);
+  const how = bankOpen(hung, shaft)!;
+  assert.equal(how.open.underside, true, 'open space under it: its soil stops at its own bottom');
+  assert.equal(how.isWall, false, 'a hung bank faced with the wall: its art would run from y 2671 to the bank at y 10183');
+  assert.equal(how.open.left, true, 'its left end is an end like its right: nothing meets it');
+  // (a real wall: a high bank on its own earth, nothing under it, its yard meeting its left end 260 px down)
+  const wall = bank(1000, 500, 400, 90), yard = bank(400, 760, 600, 200);
+  const canopy = [wall, yard];
+  paintOn(canopy);
+  const w = bankOpen(wall, canopy)!;
+  assert.equal(w.open.underside, undefined, 'it stands on its own soil');
+  assert.equal(w.isWall, true);
+  assert.equal(w.open.left, false, "a wall's left side is closed: the wall art is its face");
+});
+
 test('R-165.441: a tuck (a pit\'s floor under its wall, a gap under his height) and a step down beside a bank (the soils\' join) are not breaches and stay unhung', () => {
   const wall = bank(0, 500, 400, 200), pitFloor = bank(380, 500 + 200 + SOIL_ROOM - 10, 300, 120);
   const tuck = [wall, pitFloor];

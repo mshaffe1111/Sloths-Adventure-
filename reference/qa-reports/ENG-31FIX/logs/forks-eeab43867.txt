@@ -1,0 +1,11 @@
+1-1 gen2: lanes field ABSENT ordinary 0 reversed 0
+3-1 gen2: lanes field ABSENT ordinary 0 reversed 0
+3-2 direct: lanes field ABSENT ordinary 0 reversed 0
+FORKS all stages the player plays (no boss lair): 90 stages, ordinary 35 reversed 36
+FORKS horizontal: 72 stages, ordinary 35 reversed 36
+FORKS horizontal odd (the test today): 45 stages, ordinary 21 reversed 21
+FORKS kind gen2: 39 stages, ordinary 0 reversed 0
+FORKS kind gen2 ascent: 2 stages, ordinary 0 reversed 0
+FORKS kind old: 32 stages, ordinary 35 reversed 36
+FORKS kind direct: 1 stages, ordinary 0 reversed 0
+FORKS kind old ascent: 16 stages, ordinary 0 reversed 0

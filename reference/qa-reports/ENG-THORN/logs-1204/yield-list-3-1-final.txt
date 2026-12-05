@@ -1,0 +1,8 @@
+yield 3-1: seeds 1..24, 176 s (LISTABLE: the finish and the quiet line held too)
+NORMAL: clean 24 of 24 (100%)
+  stopped | first | alone | rule
+EASY (carries Normal's errors): clean 24 of 24 (100%)
+  stopped | first | alone | rule
+EASY ONLY (rules a seed's Easy roll breaks and its Normal roll does not): 0 rolls
+
+EXIT 0

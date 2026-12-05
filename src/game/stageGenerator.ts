@@ -13,6 +13,7 @@ import { buildWheelFixtureStage, wheelFixtureFor } from './wheelFixtureStage.ts'
 import { buildHomeFixtureStage, homeFixtureFor } from './homeFixtureStage.ts';
 import { addDress, buildProtoStage, HAND_STAGES, protoStageEnabled } from './protoStage.ts';
 import { buildGen2ForGame, GEN2_STAGES, isGen2Stage } from './gen2/game.ts';
+import { directStage } from './direct/registry.ts';
 import { flagsInOrder } from './gen2/tower.ts';
 import { pick11, play11Seed, roll11Seed, withPlaySeed } from './testlink1_1.ts';
 import { builtOnArcs, linkArcs } from './gen2/reach.ts';
@@ -151,6 +152,8 @@ export interface GeneratedStage {
   normalGoal?: number;
   /** Easy's goal before LV-6 (goals.ts withGoals): Easy's goal never goes under it */
   easyToday?: number;
+  /** a DIRECT level (direct/lay.ts): hand-made and laid for its setting by its own file, so no later pass softens or moves it (easyMode.ts) */
+  direct?: true;
   /** what the generator built (for tests and debugging) */
   meta?: {
     attempt: number;
@@ -2899,6 +2902,10 @@ export function generateStage(config: LevelConfig, difficulty: Difficulty = 'nor
 let buildRepeatForTest = 1;
 export function setBuildRepeatForTest(n: number): void { buildRepeatForTest = Math.max(1, Math.floor(n)); }
 function generateStageOn(config: LevelConfig, difficulty: Difficulty): GeneratedStage {
+  // a DIRECT level (direct/registry.ts): one hand-made file is the whole stage, asked first. Nothing below touches it: no roll, no
+  // finishing pass moves what its file placed. An id that is not listed there falls through to exactly what it got before
+  const direct = directStage(config, difficulty);
+  if (direct) return direct;
   if (config.id === '1-1' && !config.secret && pick11() === 'play' && ahead.size) {
     const k = aheadKey('1-1', play11Seed(layoutVariant ?? 1), difficulty);
     const got = ahead.get(k);

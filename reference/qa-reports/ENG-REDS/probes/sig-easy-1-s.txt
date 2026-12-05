@@ -1,0 +1,27 @@
+seed 1 easy plant true keepThorn undefined: 257 s; rerolls 2
+ERRORS [
+ "pool short at slot 14 (n7 signature: no section for the job left)",
+ "pool short at slot 15 (n7 signature: asks 'g' (ground): no g section left (8 in the pool, 8 laid already))",
+ "pool short at slot 16 (n7 signature: asks 'g' (ground): no g section left (8 in the pool, 8 laid already))",
+ "pool short at slot 17 (n7 signature: asks 'g' (ground): no g section left (8 in the pool, 8 laid already))",
+ "node code: V11 at token 5: 2 of 3 content nodes are 'f' (cap 1)",
+ "node code: V11 at token 5: 'f' on two neighbouring content nodes",
+ "ask: node n7 \"Sg1_<\": content 'g' (ground): 3 of 11 sections are climb",
+ "verdict hazard.untaught (normal): a hurt drop at x 512..603 before the 'thorns' lesson has shown it (no showing piece is laid)",
+ "pool short at slot 14 (n7 signature: no section for the job left)",
+ "pool short at slot 15 (n7 signature: asks 'g' (ground): no g section left (8 in the pool, 8 laid already))",
+ "pool short at slot 16 (n7 signature: asks 'g' (ground): no g section left (8 in the pool, 8 laid already))",
+ "pool short at slot 17 (n7 signature: asks 'g' (ground): no g section left (8 in the pool, 8 laid already))",
+ "node code: V11 at token 5: 2 of 3 content nodes are 'f' (cap 1)",
+ "node code: V11 at token 5: 'f' on two neighbouring content nodes",
+ "ask: node n7 \"Sg1_<\": content 'g' (ground): 3 of 11 sections are climb"
+]
+LOOSENED [
+ "slot 14 (n7 signature: no section for the job left, filled by its phase)",
+ "slot 15 (n7 signature: asks 'g' (ground): no g section left (8 in the pool, 8 laid already))",
+ "slot 16 (n7 signature: asks 'g' (ground): no g section left (8 in the pool, 8 laid already))",
+ "slot 17 (n7 signature: asks 'g' (ground): no g section left (8 in the pool, 8 laid already))"
+]
+SIG n7 w3-31-sig-thorn-drop,w3-31-sig-root-gap,w3-31-sig-fungus-steps,w3-31-sig-spray-drop,w3-31-sig-lip-fall,w3-31-sig-puff-drop,w3-31-sig-ledge-leap,w3-31-shaft-drops,w3-31-three-roots,w3-31-three-roots,w3-31-three-roots
+COUNTS L 11 short 8 filled as asked 3 dropped laid 0
+EXIT 0

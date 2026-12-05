@@ -19,7 +19,7 @@ import { STAND_IN_31 } from './standIn31.ts';
 export interface StageRow {
   /** the world kit the stage is rolled from, by name (listed.ts KITS): a world's own, or a world's kit with one stage's rows over it
    *  where they are manifest-wide (1-2's corridor room, thorn row and lessons: w1Arc12.ts kitLib12) */
-  kit: 'w1' | 'w1-12' | 'w1-14' | 'w1-15' | 'w1-16' | 'w1-17' | 'w1-18' | 'w1-19' | 'w2' | 'w2-21' | 'w2-22' | 'w2-23' | 'w2-24' | 'w2-25' | 'w2-26' | 'w2-27' | 'w2-29' | 'w3' | 'w3-31';
+  kit: 'w1' | 'w1-12' | 'w1-14' | 'w1-15' | 'w1-16' | 'w1-17' | 'w1-18' | 'w1-19' | 'w2' | 'w2-21' | 'w2-22' | 'w2-23' | 'w2-24' | 'w2-25' | 'w2-26' | 'w2-27' | 'w2-29' | 'w3' | 'w3-31' | 'w3-32';
   /** its finish dresses squirrels (a roll where too few find a spot is never listed) */
   squirrels?: true;
   /** it has a fixed first run, held to its lock */
@@ -99,7 +99,8 @@ export const STAGE_TABLE: Readonly<Record<string, StageRow>> = {
   //  standIn31.test.ts)
   // (its start: the grotto mouth behind him on the start ledge, as the hand-built 3-1 began (its beat 'Start: the grotto mouth', deleted
   //  with it in bc132b13a); the lead's ruling 12-03 (REL-0106, artUse: the mouth is World 3 art nothing else draws))
-  '3-1': { kit: 'w3-31', standIn: STAND_IN_31, w3decor: [{ n: 'grottoMouth', dx: 20, db: 8, w: 320 }] },
+  // (judged on World 3's one flown scope, flownArcs.ts 'normal-w3' (REL-0106, the lead's ruling 12-03: every World 3 row takes it))
+  '3-1': { kit: 'w3-31', judged: 'normal-w3', standIn: STAND_IN_31, w3decor: [{ n: 'grottoMouth', dx: 20, db: 8, w: 320 }] },
 };
 
 /**
@@ -117,8 +118,9 @@ export interface DraftRow extends Pick<StageRow, 'kit' | 'squirrels'> {
 export const DRAFT_TABLE: Readonly<Record<string, DraftRow>> = {
   // (3-2: World 3's first stage laid ALONG on World 3's kit (ENG-DROP, R-165.562; KIT-W3a's PUSHBACK option 1): the row the drop toys
   //  play on, a designed drop past the run's corridor (SectionTemplate.drop). The live 3-2 is the hand-built stage until 3-2's build
-  //  lists it)
-  '3-2': { kit: 'w3' },
+  //  lists it). Its kit 'w3-32' (w3.ts kitLib32) carries 3-2.md's node string, brief and length by count, so every roll of the draft
+  //  lays that string (gen2.codeString; level.md rule 23, KIT-W3b box 4; carried from t-kit-w3b-row32 by READY-32)
+  '3-2': { kit: 'w3-32' },
 };
 
 /** a stage's draft row; undefined when it has none */

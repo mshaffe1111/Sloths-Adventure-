@@ -5,10 +5,13 @@
  * '3-1'), the whole bot run in the real engine, the rims he goes over judged by litAhead ('every gap lit 1 s ahead', GAME-MAP B9).
  *   - with the skill: every rim he goes over in the run's first minute was lit 1 s ahead: GREEN;
  *   - the skill REMOVED (noGlowWait, the plant): he walks off into the dark: RED.
- * The draft is readied before the bots' harness loads (realPlay.ts builds the levels at load), so the bots are imported after it.
+ * The listed row is put back to rolling by number before the bots' harness loads (realPlay.ts builds the levels at load), so the bots are
+ * imported after it.
  */
 import '../headlessDom.ts';
-import { readied, readyDraft } from '../../../tools/engine/draft.ts';
+// (3-1 is LISTED: built ROLL BY NUMBER, as the game builds a listed stage off its list and as its draft was built: tools/engine/byNumber.ts,
+//  the one helper every listed-3-1 test uses; READY-31-a, R-165.649's release: the draft row is gone, so readyDraft threw)
+import { rollByNumber } from '../../../tools/engine/byNumber.ts';
 // (the dark's toy row: World 3's manifest frozen, so a test that pins a roll, an x or a y keeps it while 3-1's build grows; darkHarness.ts)
 import { onDarkToy } from './darkHarness.ts';
 import { test } from 'node:test';
@@ -17,7 +20,7 @@ import assert from 'node:assert/strict';
 const DRAFT = '3-1';
 /** the bot's first minute on the draft's roll 1 (a minute crosses several of its dark rims) */
 async function run(noGlowWait: boolean) {
-  if (readied !== DRAFT) readyDraft(DRAFT);
+  rollByNumber(DRAFT);
   const { firstTimer, FT_ADULT } = await import('../../../tools/inspect/firsttimer.ts');
   return onDarkToy(() => firstTimer(DRAFT, 1, noGlowWait ? { ...FT_ADULT, noGlowWait } : FT_ADULT, { cap: 60 }));
 }
@@ -36,28 +39,47 @@ test("the dark's skill REMOVED (noGlowWait, rule 21's plant): he walks off into 
   assert.match(r.dark.unlit[0], /landing dark|after its light woke/);
 });
 
-test("the dark's skill holds a running JUMP too: the expert running at a hop rim whose landing is dark waits for its light (GREEN; planted: glowJump removed)", () => onDarkToy(async () => {
+test("the dark's skill holds a running JUMP too, on a real row: the expert running at a hop rim whose landing is dark goes over nothing dark (GREEN; its plant is the hand-built hop toy's, below)", () => onDarkToy(async () => {
   // (castBots x40 on 653bb970: the expert went over the rim at the right end of a piece with its landing dark, the jump pressed 94 px
   //  out, just past GLOW_NEAR. Boxes 13-15 anchored it on real rows (roll 12, then Easy roll 2); on the going-down lay no real row of
   //  box 12's scan holds that jump planted (box 15: plant 13 MISSED; box 18: Easy 2, Normal 4, 17 and 27 unlit [] planted). A SHAPE
   //  toy on a real rim (ENG-DARK box 18): Normal roll 4's hop rim at (808, 5980), facing right, its landing's light asleep; the expert
   //  is put 150 px before it at 0.5 s, running at it (250 px/s). Unplanted he stops and waits for the light; planted (glowJump not
   //  read) he jumps over it dark)
-  if (readied !== DRAFT) readyDraft(DRAFT);
+  // (ENG-31FIX 12-05, FOUND BY ITS SHAPE: the tower's lay moved roll 4 (the head-room rule, the drop column) and its rim at (808, 5980)
+  //  is gone. The toy is a PLACE: a hop rim (no drop) whose landing's light is asleep and not yet woken, with 160 px of its own piece
+  //  behind it for the run-up. Roll 4 first (its old home), then rolls 1-12 in order; the first such rim is the toy's, either way he
+  //  faces. The bar is the old one (nothing gone over dark) and that he DID go over a rim in the run.
+  //  NAMED PLAINLY: no plant is live on a real rim of today's lay. With glowJump not read the expert went over NO rim dark on 45 such
+  //  rims (rolls 4, 1, 2, 3, 5), nor on 33 with startJump's jumpOver not read as well: put 150 px out at a run he walks on to the rim
+  //  and his walking stop (glowWait) holds him. The jump hold is PROVEN on the hand-built hop toy below (hopToy), where a jump is
+  //  pressed 100 px out: reference/qa-reports/ENG-31FIX/logs/darkBots-hoprim-search.txt, -search2.txt)
+  rollByNumber(DRAFT);
   const { firstTimer, FT_EXPERT } = await import('../../../tools/inspect/firsttimer.ts');
   const { darkRims } = await import('./dark.ts');
-  let rim: ReturnType<typeof darkRims>[number] | undefined, done = false;
-  const r = firstTimer(DRAFT, 4, { ...FT_EXPERT, setting: 'normal' }, { cap: 7, onFrame(sim, b) {
-    if (done || sim.e.gameTime <= 0.5) return;
-    done = true;
-    rim = darkRims(sim.stage as never).find((q) => !q.drop && q.x === 808 && Math.round(q.y) === 5980 && q.dir === 1);
-    assert.ok(rim?.light?.sleep && !(sim.e as unknown as { glowWake: Map<number, number> }).glowWake.has(rim.light.id!), 'the hop rim at (808, 5980), its light asleep');
-    (b as { placeAt(x: number, y: number): void }).placeAt(rim.x - 150, rim.y);
-    sim.p.facing = 1;
-    sim.p.vx = 250;
-  } });
-  assert.ok(rim && r.dark, 'he was put running at the hop rim');
-  assert.deepEqual(r.dark.unlit, []);
+  const tried: number[] = [];
+  for (const roll of [4, ...Array.from({ length: 12 }, (_, i) => i + 1).filter((n) => n !== 4)]) {
+    let rim: ReturnType<typeof darkRims>[number] | undefined, done = false;
+    const r = firstTimer(DRAFT, roll, { ...FT_EXPERT, setting: 'normal' }, { cap: 7, onFrame(sim, b) {
+      if (done || sim.e.gameTime <= 0.5) return;
+      done = true;
+      const wake = (sim.e as unknown as { glowWake: Map<number, number> }).glowWake;
+      rim = darkRims(sim.stage as never).find((q) => !q.drop && q.light?.sleep && q.light.id !== undefined && !wake.has(q.light.id)
+        && (q.dir > 0 ? q.x - q.piece.x : q.piece.x + q.piece.width - q.x) >= 160);
+      if (!rim) return;
+      (b as { placeAt(x: number, y: number): void }).placeAt(rim.x - rim.dir * 150, rim.y);
+      sim.p.facing = rim.dir;
+      sim.p.vx = 250 * rim.dir;
+    } });
+    tried.push(roll);
+    if (!rim) continue;
+    console.log(`HOP RIM counts: found on Normal roll ${roll} (${tried.length} roll(s) tried): the rim at (${rim.x}, ${Math.round(rim.y)}) facing ${rim.dir > 0 ? 'right' : 'left'}, its light asleep; rims gone over ${r.dark?.crossed}, dark ${r.dark?.unlit.length}`);
+    assert.ok(r.dark, 'he was put running at the hop rim');
+    assert.ok(r.dark.crossed >= 1, `he went over a rim in the run (${r.dark.crossed})`);
+    assert.deepEqual(r.dark.unlit, []);
+    return;
+  }
+  assert.fail(`no Normal roll of ${tried.join(', ')} holds a hop rim with its landing's light asleep and 160 px of run-up on its piece`);
 }));
 
 test("the dark's stop FACES the rim: the child's stop, taken facing away 40 px in from a rim, turns him to it and its light wakes (GREEN; planted: the turn removed)", async () => {
@@ -67,7 +89,7 @@ test("the dark's stop FACES the rim: the child's stop, taken facing away 40 px i
   // (ENG-DARK box 12: on the final lay every landing's light is within GLOW_REACH.back of a stop, so a stop facing away wakes it and no
   //  run of rolls 1-40 needs the turn; the toy is hand-built: the child on roll 1 stood 40 px in from the draft's first sleeping rim facing
   //  away at 0.5 s, that rim's light held asleep while he faces away from it (a light behind him past his reach, as on b71163ea))
-  if (readied !== DRAFT) readyDraft(DRAFT);
+  rollByNumber(DRAFT);
   const { firstTimer, FT_CHILD } = await import('../../../tools/inspect/firsttimer.ts');
   const { darkRims } = await import('./dark.ts');
   let rim: ReturnType<typeof darkRims>[number] | undefined;
@@ -104,7 +126,7 @@ test("a dark give-up ends with the visit: with the turn removed (noGlowTurn) he 
   //  stop inside GLOW_NEAR), so no run of rolls 1-40 gives up; the toy is hand-built: the child on roll 1 is stood 40 px in from the
   //  draft's first sleeping rim facing away at 0.5 s and again at 12 s, that rim's light held asleep (its wake cleared every frame):
   //  a light that cannot wake, met on two visits)
-  if (readied !== DRAFT) readyDraft(DRAFT);
+  rollByNumber(DRAFT);
   const { firstTimer, FT_CHILD } = await import('../../../tools/inspect/firsttimer.ts');
   const { darkRims } = await import('./dark.ts');
   let rim: ReturnType<typeof darkRims>[number] | undefined, stood = 0, undo = () => {};
@@ -134,7 +156,7 @@ test("the dark's stop reads the THUMB: the KID's held steer that carries him tow
   //  no run), so the toy is hand-built on the draft's first sleeping rim: the KID on roll 1, its light held asleep until 0.5 s, is stood
   //  200 px in from it and steers at it; at 130 px out he means to stand (intended {}, glowWait read first, as intend reads it) until 4 s,
   //  then his own plan; his late lift-off re-arms every frame and carries him on; planted, it carries him over that rim with its landing dark)
-  if (readied !== DRAFT) readyDraft(DRAFT);
+  rollByNumber(DRAFT);
   const { firstTimer, FT_KID } = await import('../../../tools/inspect/firsttimer.ts');
   const { darkRims } = await import('./dark.ts');
   type Bot = { sim: { p: { x: number } }; intend(): object; glowWait(d: number): object | null };
@@ -173,7 +195,7 @@ test("the way down a trunk he stands beside MID-WAY (roll 33 Easy): the child ta
   //  down and reaches the shrine in 20 s with no rescue; with either plant he stands at the trunk until rescued (shrine at 24.6-29.6 s))
   // (ENG-DARK box 14: ENG-DOWNBOT's lay (merged) leaves roll 1 Easy no trunk past a ledge mid-way; of rolls 1-40 Easy only roll 33 has
   //  one (probes/anchors.mts), so the toy stands on roll 33 Easy)
-  if (readied !== DRAFT) readyDraft(DRAFT);
+  rollByNumber(DRAFT);
   const { firstTimer, FT_CHILD } = await import('../../../tools/inspect/firsttimer.ts');
   type Spot = { x: number; y: number; top: number };
   let spot: Spot | undefined, placed = false, climbed = 0, deepest = -Infinity;
@@ -200,7 +222,7 @@ test("a RUN off a lit edge in the dark whose touchdown lies within his slide of 
   //  rim and went over it dark: 74 such crossings in 44 of 76 runs. On the merged lay this roll's adult runs off the lit edge x 556,
   //  y 3672 (its own landing's light is the cave mouth's, so it is no dark stop of its own), touches down 10 px from the rim at x 673,
   //  y 3850 and went over it dark at 36.30 s. A stop on 376-556 wakes that rim's light (runOffs' stops), so the bot stops there)
-  if (readied !== DRAFT) readyDraft(DRAFT);
+  rollByNumber(DRAFT);
   const { firstTimer, FT_ADULT } = await import('../../../tools/inspect/firsttimer.ts');
   const { runOffRims } = await import('./dark.ts');
   let stopped = false, listed = false;
@@ -219,7 +241,7 @@ test("a RUN off a lit edge in the dark whose touchdown lies within his slide of 
  *  on ENG-DOWNBOT's lay roll 32's 35 px seam no longer has the way on under it; rolls 6, 11 and 35 looped 17-30 times at such a seam with
  *  the 8 px test, probes/seamscan.mts) */
 async function seamRun(noSeamWalk: boolean) {
-  if (readied !== DRAFT) readyDraft(DRAFT);
+  rollByNumber(DRAFT);
   const { firstTimer, FT_ADULT } = await import('../../../tools/inspect/firsttimer.ts');
   return firstTimer(DRAFT, 6, { ...FT_ADULT, setting: 'normal', noSeamWalk }, { cap: 200 });
 }
@@ -250,7 +272,7 @@ test("a seam read as a way down (noSeamWalk, the plant): both sides of the seam 
  *  scan's bot): 12 times over one rim planted; on c17 unplanted shrine 182.3 s, crossed 33, unlit [], loop 1. The pair is re-pointed
  *  there, the bar unchanged (planted: worst rim >= 8) */
 async function seam11(seamByFacing: boolean) {
-  if (readied !== DRAFT) readyDraft(DRAFT);
+  rollByNumber(DRAFT);
   const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
   const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
   return firstTimer(DRAFT, 29, { ...CAST_BOTS.adult.normal!, seamByFacing }, { cap: 200 });
@@ -304,7 +326,7 @@ function wallOver(wood: Wood[], maxX: number, exit: { x: number; y: number }, ha
  *  `put`), as lip15 is stood (R-165.603). `wall`: his last stand (his last grounded frame) on a run that reaches the right wall with the
  *  shrine straight under it */
 async function wallRun(seed: number, noOpenEnd: boolean, stood = false) {
-  if (readied !== DRAFT) readyDraft(DRAFT);
+  rollByNumber(DRAFT);
   const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
   const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
   const { LAND_HALF } = await import('../physics.ts');
@@ -375,7 +397,7 @@ type Lip = { roll: number; end: number; y: number; dir: -1 | 1; meet: number };
 /** at the lip: on his wood's y, from 13 px on it to 12 px past its end (roll 15's 355-380 by the end at 367) */
 const atLipOf = (l: Lip, x: number, y: number) => Math.abs(y - l.y) <= 4 && (x - l.end) * l.dir >= -13 && (x - l.end) * l.dir <= 12;
 async function lipRun15(roll: number, noLipEnd: boolean, watch: Lip | null, stood = false) {
-  if (readied !== DRAFT) readyDraft(DRAFT);
+  rollByNumber(DRAFT);
   const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
   const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
   type Bot = { prog: { pts: Array<{ x: number; y: number }>; cur: number } };
@@ -464,7 +486,7 @@ test("no end picked under that run (noOpenEnd, the plant): on a toy roll found b
  *  (landedAhead); planted (noLandAhead), the point over his head pulls him up the trunk, onto P, off it and down again (ENG-LINE31-d
  *  probe: 3 climbs from F, 3 falls back, 'fell back down from here 8 times'; unplanted: 0, 0, nothing stuck; logs/aheadtoy-*.txt) */
 async function aheadToy(noLandAhead: boolean) {
-  if (readied !== DRAFT) readyDraft(DRAFT);
+  rollByNumber(DRAFT);
   const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
   const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
   type Bot = { glowRims: unknown; glowStop: unknown; prog: { pts: Array<{ x: number; y: number }> } };
@@ -523,7 +545,7 @@ test("followed by the point over his head (noLandAhead, the plant): on the toy w
  *  facing away from it, its landing dark (asleepRim, box 14); the run then plays on (12 s). Box 10's real case: roll 16 x 920 on the lay before the second
  *  lights. FTRun.dark.edgeTurns names each turn press nearer the rim than its turn room */
 async function turnRun(noTurnRoom: boolean, noLipHold = false) {
-  if (readied !== DRAFT) readyDraft(DRAFT);
+  rollByNumber(DRAFT);
   const { firstTimer, FT_MIDDLE } = await import('../../../tools/inspect/firsttimer.ts');
   const { darkRims } = await import('./dark.ts');
   let rim: ReturnType<typeof darkRims>[number] | undefined, undo = () => {};
@@ -569,13 +591,17 @@ test("the lip hold alone holds at the rim's very edge: the turn room off (noTurn
  *  a run of wood (pieces level within 4 px, joined) with exactly one end walled, left past an end, with a later corner at the landing's
  *  height beyond the walled end (the way on turns back under it: towerRoute's dropTo reads toward it first). On 2c2cacaf4 that is roll
  *  32 alone (vine 18, x 1055, onto 211-1143 at y 8232, its left end walled by #176). Planted: towerRoute's dropTo without walledEnd */
+/** the walled runs the last walledCatches() left out of the OPEN-END rule because their other end is at the tower's side (no open end
+ *  to judge); the kid still walks every one of them (walledKid) */
+const sided: Array<{ roll: number; vine: number; top: number; lo: number; hi: number; y: number; walled: -1 | 1; off: { x: number; y: number } }> = [];
 async function walledCatches() {
-  if (readied !== DRAFT) readyDraft(DRAFT);
+  rollByNumber(DRAFT);
   const { generateAllLevels } = await import('../worldsData.ts');
   const { generateStage, setLayoutVariant } = await import('../stageGenerator.ts');
   const { towerCorners } = await import('../../../tools/inspect/towerRoute.ts');
-  const { walledEnd } = await import('./tower.ts');
+  const { offEnd, walledEnd } = await import('./tower.ts');
   const out: Array<{ roll: number; vine: number; top: number; lo: number; hi: number; y: number; walled: -1 | 1; off: { x: number; y: number } }> = [];
+  sided.length = 0;
   for (let roll = 1; roll <= 40; roll++) {
     setLayoutVariant(roll);
     const st = generateStage({ ...generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!, unlocked: true }, 'normal');
@@ -595,11 +621,16 @@ async function walledCatches() {
       const wl = walledEnd(wood, lo, -1, q.y), wr = walledEnd(wood, hi, 1, q.y);
       if (wl === wr) return;
       const walled: -1 | 1 = wl ? -1 : 1;
+      // (ENG-31FIX 12-05: and its OTHER end is a way off. A run that reaches the tower's side has no end there (tower.ts offEnd: he
+      //  stands at the wall), so it is no "one end walled, one open": the route can only leave by the end that is left. The thorn lay
+      //  (fa4c9269e on) made one: Normal roll 36's catch x 959-1208 at y 7407 run on to the right wall (1208-1280), its left end read
+      //  walled by the bough x 764-938 64 px over it (1 px inside his half-width); the kid leaves it by himself, the test below)
+      const atSide = offEnd(walled < 0 ? hi : lo, walled < 0 ? 1 : -1, st.config.levelWidth) === null;
       const j = c.findIndex((z, i) => i > k && z.y > q.y + 2);
       if (j < 0 || (c[j].x >= lo && c[j].x <= hi)) return;
       const past = (x: number) => (walled < 0 ? x < lo : x > hi);
       if (!c.slice(j + 1).some((z) => Math.abs(z.y - c[j].y) <= 4 && past(z.x))) return;
-      out.push({ roll, vine: v.id, top: v.topY, lo, hi, y: q.y, walled, off: c[j] });
+      (atSide ? sided : out).push({ roll, vine: v.id, top: v.topY, lo, hi, y: q.y, walled, off: c[j] });
     });
   }
   return out;
@@ -607,6 +638,7 @@ async function walledCatches() {
 
 test("the way down off a walled catch goes off its OPEN end: every vine foot on a catch with one end walled and the way on past it, Normal rolls 1-40, is left by the open end (GREEN; planted: dropTo without walledEnd)", () => onDarkToy(async () => {
   const w = await walledCatches();
+  console.log(`WALLED counts: Normal rolls 1-40: ${w.length} catch(es) with one end walled, the other open and the way on past the walled end (${w.map((s) => `roll ${s.roll} vine ${s.vine}`).join(', ') || 'none'}); ${sided.length} more whose other end is at the tower's side (${sided.map((s) => `roll ${s.roll} vine ${s.vine} run ${s.lo}-${s.hi} y ${s.y}`).join('; ') || 'none'})`);
   assert.ok(w.length >= 1, 'Normal rolls 1-40 lay a vine onto a catch with one end walled and the way on past that end');
   const bad = w.filter((s) => (s.walled < 0 ? s.off.x < s.lo : s.off.x > s.hi));
   assert.deepEqual(bad.map((s) => `roll ${s.roll} vine ${s.vine} run ${s.lo}-${s.hi} y ${s.y} walled ${s.walled < 0 ? 'left' : 'right'}: off at ${s.off.x},${s.off.y}`), [], 'the route steps off the open end, never the walled one');
@@ -618,7 +650,8 @@ test("the way down off a walled catch goes off its OPEN end: every vine foot on 
  *  On roll 32 the kid first stood turning at the vine's TOP until rescued (977, 8059, 20 s): downEnd's seam rule read the vine's foot as a
  *  point under his run and sent him to its far end (noVineDown, the plant below) */
 async function walledKid(o: { noVineDown?: boolean } = {}) {
-  const w = await walledCatches();
+  // (and the runs the open-end rule leaves out, their other end at the tower's side: he must leave those by himself too, ENG-31FIX)
+  const w = [...(await walledCatches()), ...sided];
   const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
   const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
   return w.map((s) => {
@@ -648,30 +681,46 @@ test("the climb vine down read through the seam rule (noVineDown, the plant): th
  *  met rim's light has been lit DARK_AHEAD, then goes. Planted: glowWait takes the FIRST rim there (its own, lit) and goes at once,
  *  the met rim's light asleep */
 async function secondRim() {
-  if (readied !== DRAFT) readyDraft(DRAFT);
+  rollByNumber(DRAFT);
   const { firstTimer, FT_CHILD } = await import('../../../tools/inspect/firsttimer.ts');
   const { darkRims, runOffRims, DARK_AHEAD } = await import('./dark.ts');
-  let placed = false, metId = -1, left: { t: number; woke: number | undefined } | undefined;
-  firstTimer(DRAFT, 22, { ...FT_CHILD, setting: 'normal' }, { cap: 8, onFrame(sim, b) {
-    const wake = (sim.e as unknown as { glowWake: Map<number, number>; gameTime: number }).glowWake;
-    if (placed) {
-      if (!left && !sim.p.grounded && sim.p.x < 699) left = { t: sim.e.gameTime, woke: wake.get(metId) };
-      return;
-    }
-    if (sim.e.gameTime <= 0.5) return;
-    const st = sim.stage as never;
-    const own = darkRims(st).find((q) => q.x === 699 && Math.round(q.y) === 5658 && q.dir === -1);
-    const met = runOffRims(st, 'normal').find((q) => q.x === 699 && q.y === 5658 && q.dir === -1);
-    assert.ok(own?.light?.id !== undefined && met?.light?.id !== undefined && own.light !== met.light, 'the end is two rims, two lights');
-    metId = met.light.id;
-    wake.set(own.light.id, -100);
-    assert.ok(!wake.has(metId), "the met rim's light sleeps");
-    (b as { placeAt(x: number, y: number): void }).placeAt(699 + 63, 5658);
-    sim.p.facing = -1;
-    placed = true;
-  } });
-  assert.ok(placed && left, 'he was put on piece 106 and went off its left end');
-  return { left: left!, ahead: DARK_AHEAD.normal };
+  // (ENG-31FIX 12-05, FOUND BY ITS SHAPE: piece 106's end at (699, 5658) on roll 22 went with the tower's lay (thorn, then the head-room
+  //  rule and the drop column). The toy is a PLACE: an end that is two rims with two lights, its own (darkRims) and the run off's
+  //  (runOffRims, the same x, y and way), the met rim's light asleep, and 70 px of its own piece behind it to stand him on. Roll 22
+  //  first (its old home), then rolls 1-40 in order; the first such end is the toy's, whichever way it faces)
+  const tried: number[] = [];
+  for (const roll of [22, ...Array.from({ length: 40 }, (_, i) => i + 1).filter((n) => n !== 22)]) {
+    let placed = false, none = false, metId = -1, at: { x: number; y: number; dir: -1 | 1 } | undefined, left: { t: number; woke: number | undefined } | undefined;
+    firstTimer(DRAFT, roll, { ...FT_CHILD, setting: 'normal' }, { cap: 8, onFrame(sim, b) {
+      const wake = (sim.e as unknown as { glowWake: Map<number, number>; gameTime: number }).glowWake;
+      if (placed) {
+        if (!left && !sim.p.grounded && (at!.dir < 0 ? sim.p.x < at!.x : sim.p.x > at!.x)) left = { t: sim.e.gameTime, woke: wake.get(metId) };
+        return;
+      }
+      if (none || sim.e.gameTime <= 0.5) return;
+      const st = sim.stage as never;
+      const runs = runOffRims(st, 'normal');
+      const pair = darkRims(st).map((own) => ({ own, met: runs.find((q) => q.x === own.x && q.y === Math.round(own.y) && q.dir === own.dir) }))
+        .find(({ own, met }) => own.light?.id !== undefined && met?.light?.id !== undefined && own.light !== met.light && !wake.has(met.light.id)
+          && (own.dir < 0 ? own.piece.x + own.piece.width - own.x : own.x - own.piece.x) >= 70);
+      if (!pair) { none = true; return; }
+      const { own, met } = pair;
+      assert.ok(own.light?.id !== undefined && met?.light?.id !== undefined && own.light !== met.light, 'the end is two rims, two lights');
+      at = { x: own.x, y: Math.round(own.y), dir: own.dir };
+      metId = met.light.id;
+      wake.set(own.light.id, -100);
+      assert.ok(!wake.has(metId), "the met rim's light sleeps");
+      (b as { placeAt(x: number, y: number): void }).placeAt(at.x - at.dir * 63, at.y);
+      sim.p.facing = at.dir;
+      placed = true;
+    } });
+    tried.push(roll);
+    if (!placed) continue;
+    console.log(`TWO RIMS counts: found on Normal roll ${roll} (${tried.length} roll(s) tried): the end at (${at!.x}, ${at!.y}) facing ${at!.dir > 0 ? 'right' : 'left'}, its own rim's light lit by hand, the met rim's asleep`);
+    assert.ok(left, `he was put 63 px in from the end at (${at!.x}, ${at!.y}) and went off it`);
+    return { left: left!, ahead: DARK_AHEAD.normal };
+  }
+  assert.fail(`no Normal roll of 1-40 holds an end that is two rims with two lights, the met rim's asleep (tried ${tried.length})`);
 }
 
 test("a dark stop at an end that is two rims waits for the rim not yet lit: Normal roll 22's piece 106, its own rim lit, the run's rim asleep: he goes only once that rim's light is lit DARK_AHEAD (GREEN; planted: glowWait takes the first rim)", () => onDarkToy(async () => {
@@ -685,27 +734,6 @@ test("a dark stop at an end that is two rims waits for the rim not yet lit: Norm
  *  step up (stepUp), the bough got a double: he stood his time, the standing double's second press came after the flick's hop had
  *  landed, he was steered back and went back up the vine, 8.7 s at the lip. The read at the lip (his first stand there), and the row to
  *  240 s (with the read fixed he reaches the lip later, about 195 s: the bot's draws run differently from the first read on) */
-async function lip19(noLevelRead: boolean) {
-  if (readied !== DRAFT) readyDraft(DRAFT);
-  const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
-  const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
-  const reads: string[] = [];
-  const r = firstTimer(DRAFT, 19, { ...CAST_BOTS.child.normal!, noLevelRead }, { cap: 240, dotSetting: true, onFrame(sim, b) {
-    const p = sim.p;
-    if (reads.length || !p.grounded || Math.abs(p.y - 8689) > 2 || p.x < 230 || p.x > 289) return;
-    const bot = b as unknown as { jumpFor(p: unknown, dir: number, here: unknown): string; floorAt(x: number, y: number, d: number): unknown };
-    reads.push(bot.jumpFor(p, 1, bot.floorAt(p.x, p.y, 6)));
-  } });
-  const lip = r.stuck.filter((s) => Math.abs(s.y - 8689) < 4 && s.x > 200 && s.x < 400);
-  return { read: reads[0], lip, end: r.end };
-}
-
-test("going down, a ledge over him is a step up only where the way rises: at Normal roll 19's dip, the way level across it, the child reads a single, and crosses without a stand at its lip (GREEN; planted: noLevelRead)", () => onDarkToy(async () => {
-  const { read, lip } = await lip19(false);
-  assert.equal(read, 'single', 'the way on runs level across the dip: the bough over it is no step up');
-  assert.deepEqual(lip.map((s) => s.what), [], 'no stuck line at the dip');
-}));
-
 /** the plant's live case, found BY ITS SHAPE (R-165.637, ENG-BOTS31-b; D151: the test finds its place, no roll number). It had moved
  *  twice by roll number (R-165.432: roll 19, then roll 2's lip by x 458, y 6602); the better down-tower bots (t-eng-bots31: the wall-band
  *  turn vine, the thorn bed crossed) bring the planted child to roll 2's lower dips another way, and that pin no longer stands. The case
@@ -716,7 +744,7 @@ test("going down, a ledge over him is a step up only where the way rises: at Nor
  *  AND a stand in that dip, planted; a single and no stand there, unplanted. The GREEN stays on roll 19 (below, unchanged) */
 type LipAt = { x: number; y: number };
 async function lipRun(roll: number, noLevelRead: boolean, at: LipAt[]) {
-  if (readied !== DRAFT) readyDraft(DRAFT);
+  rollByNumber(DRAFT);
   const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
   const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
   const reads = new Map<number, string>();
@@ -763,6 +791,19 @@ test("every ledge over him read as a step up (noLevelRead, the plant): at the fi
   assert.deepEqual(found.plainStand, [], 'unplanted, no stuck line at that dip');
 }));
 
+// (ENG-31FIX 12-05: the GREEN on roll 19's own dip (the vine at x 99 onto 79-289 at y 8689, the dip 289-386) is FOUND BY ITS SHAPE too:
+//  the tower's lay moved roll 19 (thorn, then the head-room rule and the drop column) and the child no longer comes to rest on that
+//  floor, so the pinned read was never taken ('undefined'). The place is the one lipShape() finds for the plant above: a dip on the
+//  toy's way down, a ledge over its lip, the way on level across it. Its bar is the roll-19 test's own, on that place: the unplanted
+//  child reads a single there, and no stuck line at its lip; and the place is a real one (the plant reads a double and stands there))
+test("going down, a ledge over him is a step up only where the way rises: at the first child Normal dip found by its shape, the way level across it, the child reads a single, and crosses without a stand at its lip (GREEN; planted: noLevelRead; was pinned to roll 19's dip)", () => onDarkToy(async () => {
+  const found = await lipShape();
+  assert.ok(found, 'a dip on the toy, child Normal rolls 1-100, a ledge over its lip, the way on level across it');
+  console.log(`DIP counts: found on child Normal roll ${found.roll} (rolls 1-${found.tried} tried): the dip's lip at (${found.at.x}, ${found.at.y}); unplanted read '${found.plain}', stuck lines there ${found.plainStand.length}; planted read '${found.planted}', stuck lines ${found.stand.length}`);
+  assert.equal(found.plain, 'single', 'the way on runs level across the dip: the bough over it is no step up');
+  assert.deepEqual(found.plainStand, [], 'no stuck line at the dip');
+}));
+
 /** the SHAPE of roll 19's dip, hand-built (ENG-DARK box 22, the lead's ruling: a toy each way, N 19's row and the shape alone). On the
  *  draft's own way down (gen2.tower.flow 'down'), his ground and the route are set aside for one read and the shape put in their place:
  *  a floor 0-289, a dip 289-386 70 px down (97 px wide), the floor on 386-700, and a bough 284-464 188 px over his floor, over the dip's
@@ -771,7 +812,7 @@ test("every ledge over him read as a step up (noLevelRead, the plant): at the fi
  *  (noLevelRead) reads every ledge over him as a step up: a double on the level way */
 function shapeRead(noLevelRead: boolean, rise: number) {
   return (async () => {
-    if (readied !== DRAFT) readyDraft(DRAFT);
+    rollByNumber(DRAFT);
     const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
     const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
     let read: string | undefined, flow: string | undefined;
@@ -821,7 +862,7 @@ test("every ledge over him read as a step up (noLevelRead, the plant): the SHAPE
  *  his height under it; his run in at full speed, from the engine's physics). The run's frames of a stop held at the toy rim with his middle past its end, and the run's dark verdict
  *  (FTRun.dark.unlit: litAhead over the toy rim's crossings) */
 async function lipToy(noLipHold: boolean, inset: (tall: number, width: number) => number, air = false, noAirStop = false) {
-  if (readied !== DRAFT) readyDraft(DRAFT);
+  rollByNumber(DRAFT);
   const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
   const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
   const { RimWatch } = await import('./dark.ts');
@@ -947,7 +988,7 @@ test("no dark stop from the air (noAirStop, the plant): the toy's child on Easy 
 });
 
 test("the bot's own put-back (placeAt: a rescue, a room's put-back) starts the dark's rim watch again: a teleport is no crossing (dark.test's put-back toy; GREEN; planted: placeAt without RimWatch.put)", async () => {
-  if (readied !== DRAFT) readyDraft(DRAFT);
+  rollByNumber(DRAFT);
   const { firstTimer, FT_EXPERT } = await import('../../../tools/inspect/firsttimer.ts');
   let watched: unknown = 'not reached';
   firstTimer(DRAFT, 1, { ...FT_EXPERT, setting: 'normal' }, { cap: 20, onFrame(sim, b) {
@@ -967,7 +1008,7 @@ test("the bot's own put-back (placeAt: a rescue, a room's put-back) starts the d
 // with no teach on the stage the fallback is still said (the wait is for a teach, not a silence). On the dark's toy row (darkHarness.ts:
 // World 3's manifest frozen, no kit tips), so the planted teach is the stage's only one when 3-1's build adds its own.
 test("one line for one lesson: the dark's fallback waits while the stage's own teach of the dark ahead is unshown, so only the teach is said", async () => {
-  if (readied !== DRAFT) readyDraft(DRAFT);
+  rollByNumber(DRAFT);
   const { RealPlay } = await import('../realPlay.ts');
   const { generateAllLevels } = await import('../worldsData.ts');
   const { firstOf, ZONE_LINE } = await import('../dotTips.ts');
@@ -1014,7 +1055,7 @@ test("a dark stop's light that has WOKEN is waited for, never given up: the chil
  *  fires (FTRun.dark.gaveUp); the light then wakes half his lead (DARK_AHEAD.easy) before it. Planted (noWokeWait): the woken light is
  *  given up. Unplanted: he waits, and goes over lit */
 async function wokeToy(noWokeWait: boolean, wakeIn: number | null) {
-  if (readied !== DRAFT) readyDraft(DRAFT);
+  rollByNumber(DRAFT);
   const { firstTimer, FT_CHILD_EASY } = await import('../../../tools/inspect/firsttimer.ts');
   const { RimWatch } = await import('./dark.ts');
   type Piece = { id: number; x: number; y: number; width: number };
@@ -1086,6 +1127,84 @@ test("a woken light is waited for on the same toy rim: the child on Easy waits p
   assert.deepEqual(r.unlit, [], 'and went over it lit');
 }));
 
+/** THE HOP TOY, hand-built (ENG-31FIX 12-05, the lead's order; doubleToy's way, below): the jump hold where a JUMP is the press. On the
+ *  draft's engine his ground and his dark are set aside for the toy's: a floor, its right end a hop rim over a 90 px gap, the landing
+ *  level with it past the gap, its light asleep (an id no stage light has; it wakes the frame his stop is taken). The expert on
+ *  Normal is stood 100 px in from the rim (past GLOW_NEAR 90, inside GLOW_JUMP 200), running at it at full speed, his thumb given a
+ *  single toward it. TWO holds stand between that press and the dark: glowJump (the press judged by its distance) and jumpOver (the
+ *  press flown as planned, R-165.597). Either alone holds him here; with BOTH not read he presses 100 px out and goes over the rim
+ *  with its landing dark. So the plant that bites is the pair (noGlowJump + noJumpFlight); glowJump removed alone is green, and the
+ *  test says so */
+async function hopToy(flags: { noGlowJump?: boolean; noJumpFlight?: boolean }) {
+  rollByNumber(DRAFT);
+  const { firstTimer, FT_EXPERT } = await import('../../../tools/inspect/firsttimer.ts');
+  const { RimWatch } = await import('./dark.ts');
+  const { PHYS } = await import('../physics.ts');
+  type Piece = { id: number; x: number; y: number; width: number };
+  type Rim = { piece: Piece; dir: 1; x: number; y: number; light: { id: number; sleep: boolean } };
+  type Bot = {
+    e: { gameTime: number; glowWake: Map<number, number> }; jump: { x: number; kind: string } | null;
+    glowStop: { rim: unknown } | null; glowRims: unknown; rimWatch: unknown;
+    pending: { at: number; dir: 1; kind: 'single'; off: boolean; want: number } | null;
+    prog: { pts: Array<{ x: number; y: number }>; cur: number }; placeAt(x: number, y: number): void; watchRims(): void;
+  };
+  const OUT = 100, GAP = 90, BACK = 500, LAND = 400;
+  let rim: Rim | undefined, press: { x: number; kind: string } | undefined, stopAt: number | undefined, woke: number | undefined;
+  const r = firstTimer(DRAFT, 1, { ...FT_EXPERT, setting: 'normal', ...flags } as never, { cap: 14, onFrame(sim, b) {
+    const bot = b as unknown as Bot, p = sim.p;
+    if (!rim) {
+      if (sim.e.gameTime <= 0.5 || !p.grounded) return;
+      const like = sim.platforms[0], Y = p.y, id = Math.max(...sim.platforms.map((q) => q.id)) + 1;
+      const floor = { ...like, id, x: p.x - BACK, y: Y, width: BACK + OUT, type: 'solid' as const, broken: false };
+      const land = { ...like, id: id + 1, x: floor.x + floor.width + GAP, y: Y, width: LAND, type: 'solid' as const, broken: false };
+      sim.platforms.length = 0;
+      sim.platforms.push(floor, land);
+      const light = { x: land.x + 60, y: land.y - p.height, r: p.height * 4, sleep: true, id: Math.max(0, ...lightIds(sim.stage)) + 1 };
+      rim = { piece: floor, dir: 1, x: floor.x + floor.width, y: Y, land: { x: land.x + 30, y: land.y }, light, onto: land, drop: false } as unknown as Rim;
+      bot.glowRims = [rim];
+      bot.rimWatch = new RimWatch([rim as never]);
+      bot.placeAt(rim.x - OUT, Y);
+      Object.assign(p, { vx: PHYS.maxRun, facing: 1 });
+      bot.watchRims();
+      const pts = bot.prog.pts, way = [floor.x, rim.x - OUT, rim.x, land.x + 30, land.x + 300].map((x) => ({ ...pts[0], x, y: Y }));
+      pts.splice(0, pts.length, ...way);
+      bot.prog.cur = 2;
+      // (his thumb's single toward the rim, pressed on the next frame through startJump and his own draws)
+      bot.pending = { at: 0, dir: 1, kind: 'single', off: false, want: 0 };
+      return;
+    }
+    if (!press && bot.jump) press = { x: bot.jump.x, kind: bot.jump.kind };
+    const stop = bot.glowStop;
+    if (stop && stop.rim === rim && p.grounded && woke === undefined) {
+      stopAt = Math.round(rim.x - p.x);
+      bot.e.glowWake.set(rim.light.id, woke = bot.e.gameTime);
+    }
+  } });
+  return { rim: rim && `the rim at x ${rim.x}`, press: press && { out: Math.round((rim?.x ?? 0) - press.x), kind: press.kind }, stopAt, unlit: r.dark?.unlit ?? [], crossed: r.dark?.crossed ?? 0 };
+}
+
+test("the hop toy: the expert, running at a hop rim 100 px out with a jump on his thumb and its landing dark, stops before the press and goes over lit (GREEN; and with EITHER jump hold alone, glowJump or the planned flight)", () => onDarkToy(async () => {
+  const lines: string[] = [];
+  for (const [name, flags] of [['as he is', {}], ['glowJump not read', { noGlowJump: true }], ['the planned flight not read', { noJumpFlight: true }]] as const) {
+    const o = await hopToy(flags);
+    lines.push(`${name}: stop ${o.stopAt} px out, press ${o.press?.out} px out, over ${o.crossed}, dark ${o.unlit.length}`);
+    assert.ok(o.rim, `${name}: the toy rim was laid`);
+    assert.ok(o.stopAt !== undefined && o.stopAt >= 80, `${name}: his stop was taken before the press, on the run in (${o.stopAt} px out)`);
+    assert.ok(o.crossed >= 1, `${name}: he went over the rim (${o.crossed})`);
+    assert.deepEqual(o.unlit, [], `${name}: over the rim with its landing dark`);
+  }
+  console.log(`HOP TOY counts: 3 runs, 0 over dark\n  ${lines.join('\n  ')}`);
+}));
+
+test("both jump holds not read (noGlowJump + noJumpFlight, the plant): the expert's jump, pressed 100 px from the dark hop rim, carries him over it dark (RED)", () => onDarkToy(async () => {
+  const o = await hopToy({ noGlowJump: true, noJumpFlight: true });
+  assert.ok(o.press, 'the planted press happened');
+  assert.equal(o.press.out, 100, 'pressed 100 px from the rim, inside GLOW_JUMP');
+  assert.equal(o.stopAt, undefined, 'no stop was taken');
+  assert.ok(o.unlit.length >= 1, `over the rim with its landing dark (${JSON.stringify(o.unlit)})`);
+  console.log(`HOP TOY counts: planted, press ${o.press.out} px out, over ${o.crossed}, dark ${o.unlit.length}`);
+}));
+
 /** R-165.597 (ENG-DARKW box 3's trace, middle Easy 13 on f6c18672): a DOUBLE pressed 208 px out from a dark rim, past GLOW_JUMP (200),
  *  his second press made: the pair carried him over the rim at the left end of its piece and down 281 px into the dark, unlit. glowJump
  *  judged the press by its distance alone. The SHAPE hand-built (lipToy's way): on the draft's engine his ground and his dark are set
@@ -1094,7 +1213,7 @@ test("a woken light is waited for on the same toy rim: the child on Easy waits p
  *  full speed, and his thumb is given a double toward it (pending: the press comes through startJump and all his own draws). The press
  *  planted (x from the rim, kind, its second press) and the run's dark verdict (FTRun.dark: litAhead over the toy rim's crossings) */
 async function doubleToy(noJumpFlight: boolean) {
-  if (readied !== DRAFT) readyDraft(DRAFT);
+  rollByNumber(DRAFT);
   const { firstTimer } = await import('../../../tools/inspect/firsttimer.ts');
   const { CAST_BOTS } = await import('../../../tools/inspect/castBots.ts');
   const { RimWatch } = await import('./dark.ts');

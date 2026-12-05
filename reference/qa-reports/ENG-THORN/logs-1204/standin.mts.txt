@@ -1,0 +1,22 @@
+// the finish probe on 3-1's STAND-IN plan (the layout Play shows before its list is in memory), both settings
+const R = process.argv[2].replace(/\/?$/, '/');
+await import(R + 'src/game/headlessDom.ts');
+const { generateAllLevels } = await import(R + 'src/game/worldsData.ts');
+const { STAND_IN_31 } = await import(R + 'src/game/gen2/worlds/standIn31.ts');
+const { finishProbe, finishVerdict } = await import(R + 'tools/engine/finishProbe.ts');
+const cfg = { ...generateAllLevels().find((l: any) => l.id === '3-1')!, unlocked: true };
+for (const d of ['normal', 'easy'] as const) {
+  const v = finishVerdict(cfg, STAND_IN_31, d);
+  console.log(`stand-in (seed ${STAND_IN_31.seed}) ${d}: ${v.refuse.length ? 'REFUSED ' + v.refuse.join('; ') : 'kept'}`);
+  const p: any = finishProbe(cfg, STAND_IN_31, d, { climbDown: true });
+  const hit = p.way.filter((w: any) => { const s = p.reached.get(w.to)?.spot; return s && Math.abs(s.y - 2827) < 40; }).map((w: any) => `${w.move} -> #${w.to} (y ${Math.round(p.reached.get(w.to).spot.y)})`);
+  const after = p.way.findIndex((w: any) => { const s = p.reached.get(w.from)?.spot; return s && Math.abs(s.y - 2827) < 40; });
+  console.log(`  way near y 2827: ${hit.join(' | ') || 'none'}; then: ${after >= 0 ? p.way.slice(after, after + 2).map((w: any) => w.move).join(' , ') : '-'}`);
+}
+{
+  // is the wood between the bed and the wall (x 882..1242 @2827 on Easy) reached, and can he leave it?
+  const p: any = finishProbe(cfg, STAND_IN_31, 'easy', { climbDown: true });
+  const pk = p.scene.plats.find((q: any) => Math.abs(q.y - 2827) <= 1 && q.x >= 880 && q.width > 100);
+  const steps = [...p.reached.values()].filter((r: any) => r.step);
+  console.log(`pocket wood #${pk?.id} x ${pk?.x}..${pk ? pk.x + pk.width : ''}: reached ${p.reached.has(pk?.id)} by ${p.reached.get(pk?.id)?.step?.move}; left by: ${steps.filter((r: any) => r.step.from === pk?.id).map((r: any) => `${r.step.move} -> #${r.step.to} y ${Math.round(r.spot.y)}`).join(' | ') || 'NOTHING (no piece was first reached from it)'}`);
+}

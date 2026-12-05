@@ -1,0 +1,6 @@
+up weak: layout 9 seed 44243, trunk x 1236 top y 1781 (11 trunk tops on the stage), Pokey pinned x 1166; glow k 0.06; page errors 0; {"cam":[884,1412.0280341742503],"cssW":390,"cssH":844,"zoom":0.8863636363636364,"sx":352,"sy":368.97196582574975,"z":1}
+up strong: layout 9 seed 44243, trunk x 1236 top y 1781 (11 trunk tops on the stage), Pokey pinned x 1166; glow k 0.96; page errors 0; {"cam":[884,1412.0280341880334],"cssW":390,"cssH":844,"zoom":0.8863636363636364,"sx":352,"sy":368.9719658119666,"z":1}
+side weak: layout 9 seed 44243, trunk x 1236 top y 1781 (11 trunk tops on the stage), Pokey pinned x 1166; glow k 0.06; page errors 0; {"cam":[155.38461538461547,1476.7008546900572],"cssW":844,"cssH":390,"zoom":0.7222222222222222,"sx":1080.6153846153845,"sy":304.2991453099428,"z":1}
+side strong: layout 9 seed 44243, trunk x 1236 top y 1781 (11 trunk tops on the stage), Pokey pinned x 1166; glow k 0.96; page errors 0; {"cam":[155.38461538461547,1476.700854700854],"cssW":844,"cssH":390,"zoom":0.7222222222222222,"sx":1080.6153846153845,"sy":304.29914529914595,"z":1}
+TRUNKSTILLS counts: 2 orientations x 2 moments = 4 stills, 0 failed
+EXIT 0

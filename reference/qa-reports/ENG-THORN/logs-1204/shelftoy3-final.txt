@@ -1,0 +1,12 @@
+normal 1: toy laid true; descents onto a bed off its edge 0; refused by 0 hurt-must-take lines; other errors 0
+normal 2: toy laid true; descents onto a bed off its edge 0; refused by 0 hurt-must-take lines; other errors 0
+normal 3: toy laid true; descents onto a bed off its edge 0; refused by 0 hurt-must-take lines; other errors 0
+normal 4: toy laid true; descents onto a bed off its edge 0; refused by 0 hurt-must-take lines; other errors 0
+normal 5: toy laid true; descents onto a bed off its edge 0; refused by 0 hurt-must-take lines; other errors 0
+normal 6: toy laid true; descents onto a bed off its edge 0; refused by 0 hurt-must-take lines; other errors 0
+easy 1: toy laid true; descents onto a bed off its edge 0; refused by 0 hurt-must-take lines; other errors 0
+easy 2: toy laid true; descents onto a bed off its edge 0; refused by 0 hurt-must-take lines; other errors 0
+easy 3: toy laid true; descents onto a bed off its edge 0; refused by 0 hurt-must-take lines; other errors 0
+easy 4: toy laid true; descents onto a bed off its edge 0; refused by 0 hurt-must-take lines; other errors 0
+easy 5: toy laid true; descents onto a bed off its edge 0; refused by 0 hurt-must-take lines; other errors 0
+easy 6: toy laid true; descents onto a bed off its edge 0; refused by 0 hurt-must-take lines; other errors 0

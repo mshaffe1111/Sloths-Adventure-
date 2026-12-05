@@ -1,0 +1,54 @@
+// find a layout whose Easy roll has the POCKET (wood level with a hurt bed, touching its right edge, reaching within 60 px of the wall) on
+// a dev build, and shoot it upright and sideways with Pokey set down on that wood.  node pocketfind.mjs <dist> <outPrefix> [layouts=0..11] [onlyLayout]
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire('/home/user/Sloths-Adventure-/package.json')('playwright');
+const [distArg, outPrefix, only] = process.argv.slice(2);
+const dist = path.resolve(distArg), PREFIX = '/Sloths-Adventure-/';
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.wasm': 'application/wasm' };
+const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (!u.startsWith(PREFIX)) { res.writeHead(404); res.end(); return; } u = u.slice(PREFIX.length) || 'index.html'; const p = path.join(dist, u); if (!p.startsWith(dist) || !fs.existsSync(p) || !fs.statSync(p).isFile()) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const browser = await chromium.launch();
+const eng = `(typeof window.__engine === 'function' ? window.__engine() : window.__engine)`;
+async function load(layout, orient) {
+  const ctx = await browser.newContext({ viewport: orient === 'up' ? { width: 390, height: 844 } : { width: 844, height: 390 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await ctx.route(/script\.google\.com/, (r) => r.abort());
+  await ctx.addInitScript(() => { try { localStorage.setItem('sloth_difficulty', 'easy'); } catch {} });
+  const page = await ctx.newPage();
+  await page.goto(`http://127.0.0.1:${server.address().port}${PREFIX}index.html?layout=${layout}&lessons=off#autostart=1&level=3-1`, { timeout: 120000 });
+  let info = null;
+  for (let i = 0; i < 400 && !info; i++) { await page.waitForTimeout(500); info = await page.evaluate((E) => { const e = eval(E); return e && e.currentStage && e.currentStage.config.id === '3-1' && e.player && e.gameTime > 1 ? { seed: e.currentStage.gen2?.seed } : null; }, eng).catch(() => null); if (!info) { const sk = page.getByRole('button', { name: /^skip/i }).first(); if (await sk.isVisible().catch(() => false)) await sk.click().catch(() => {}); } }
+  if (!info) { await ctx.close(); return null; }
+  await page.waitForTimeout(2500);
+  // the spot: the second thorn-gaps bed (the first two beds by height: the one further right), the wood touching its right edge, the vine beside
+  const spot = await page.evaluate((E) => {
+    const e = eval(E), P = e.platforms, W = e.currentStage.config.levelWidth;
+    const beds = P.filter((q) => q.pit === 'hurt' && !q.broken).sort((a, b) => a.y - b.y).slice(0, 2).sort((a, b) => b.x - a.x);
+    const bed = beds[0];
+    const right = P.filter((q) => q !== bed && q.type === 'solid' && Math.abs(q.y - bed.y) <= 1 && q.x >= bed.x + bed.width - 2).sort((a, b) => a.x - b.x);
+    const lip = right[0], last = right[right.length - 1];
+    const vine = (e.vines ?? e.currentStage.vines ?? []).filter((v) => v.topY < bed.y - 20 && v.bottomY >= bed.y - 2 && v.x > bed.x).sort((a, b) => a.x - b.x)[0];
+    const pocket = !!lip && lip.width > 60 && W - (lip.x + lip.width) < 60;
+    return { W, bed: [bed.x, bed.y, bed.width], rightWood: right.map((q) => [q.x, q.x + q.width, q.y]), vine: vine ? [Math.round(vine.x), Math.round(vine.topY), Math.round(vine.bottomY)] : null, pocket, stand: last ? [last.x + Math.min(last.width - 30, vine ? Math.max(30, vine.x - last.x - 40) : 60), last.y] : null };
+  }, eng);
+  return { ctx, page, info, spot };
+}
+const layouts = only !== undefined ? [Number(only)] : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+for (const L of layouts) {
+  const a = await load(L, 'up');
+  if (!a) { console.log(`layout ${L}: NOT STARTED`); continue; }
+  console.log(`layout ${L}: seed ${a.info.seed} ${JSON.stringify(a.spot)}`);
+  if (only === undefined && !a.spot.pocket) { await a.ctx.close(); continue; }
+  for (const orient of ['up', 'side']) {
+    const b = orient === 'up' ? a : await load(L, 'side');
+    await b.page.evaluate(([E, s]) => { const e = eval(E), p = e.player; p.x = s[0]; p.y = s[1] - 2; p.vx = 0; p.vy = 0; p.facing = -1; }, [eng, b.spot.stand]);
+    await b.page.waitForTimeout(3500);
+    const st = await b.page.evaluate((E) => { const e = eval(E), p = e.player; return { x: Math.round(p.x), feet: Math.round(p.y), grounded: !!p.grounded }; }, eng);
+    await b.page.screenshot({ path: `${outPrefix}-${orient}.jpg`, type: 'jpeg', quality: 90 });
+    console.log(`  shot ${outPrefix}-${orient}.jpg layout ${L} seed ${b.info.seed} pokey ${JSON.stringify(st)}`);
+    await b.ctx.close();
+  }
+  console.log(`FOUND layout ${L}`);
+  break;
+}
+await browser.close(); server.close();

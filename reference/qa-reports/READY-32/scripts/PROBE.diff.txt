@@ -1,0 +1,13 @@
+diff --git a/src/game/gen2/worlds/w3.ts b/src/game/gen2/worlds/w3.ts
+index 2284c6280..bfc48d1e7 100644
+--- a/src/game/gen2/worlds/w3.ts
++++ b/src/game/gen2/worlds/w3.ts
+@@ -955,7 +955,7 @@ export const STAGE_32 = '3-2';
+  *  n2, by the lead's ruling (2) of 11-28 5:13 PM ET (reference/STATE.md): THE KEEPER HOLDS ('first try cannot fail', lines-3-2.md
+  *  3-2.teach.hang), so the teach root lies over a walkable floor and n2 reads 'Tr1<' (the design's 'Tr1<:#soft'; for the designer).
+  *  w3Row32.test holds every built roll's gen2.codeString to this (level.md rule 23: R1 is read from the REAL row) */
+-export const ARC_32 = 'A Tr1< Pg1> Pr1<:#dark Pc1> Xr1&<:#dark:&ocelot*1 R Pf1< Wm1&>:#dark:&ocelot*1 R Pg1&<:&ocelot*1 Cr1&>:#dark:&ocelot*2 R Sr1&<:#dark:&ocelot*3 E';
++export const ARC_32 = 'A Tr1< Pg1> Pr1<:#dark Pc1> Xr1&<:#dark:&ocelot*1 R Pf1< W1&>:#dark:&ocelot*1 R Pg1&<:&ocelot*1 Cr1&>:#dark:&ocelot*2 R Sr1&<:#dark:&ocelot*3 E';
+ 
+ /** 3-2's deal, read from its own string (one source: a content letter a node names is one share of its type) */
+ const DEAL_32: Partial<Record<ContentType, number>> = {};
