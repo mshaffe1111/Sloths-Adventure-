@@ -16,8 +16,10 @@ Today's full log until 5:25 PM: `reference/archive/status/2026-12-04-log.md`. Ye
 - RULING: 3-3 NEXT, its pieces start TOMORROW MORNING (Sat 12-05): K3 glowworm thread -> K4 cat eyes (one lane); K5 giant pacer ->
   K6 giant body + camera -> K7 frog line (one lane); `reference/plans/W3-KIT.md` on 93a3470db. Guess ~12.25 engine h, $196-245; art
   115-190 GPU-min (~$5-9 of $25.6 spendable); the level after (~3 h, $35-60). 3-1 and 3-2 still ship first. Biggest risk: the giant's
-  painted walk (never made on HF). Before K5: Matt's 3-3 exit (stamp breaks the mud wall, or the giant lies down as a ramp), and the
-  giant's art route (HF or his Gemini sheets), one question at a time. Every new Dot/Pokey line still needs his word.
+  painted walk (never made on HF). RULING 8:48 PM: see below.
+- RULING (Matt, 3-3's exit): ITS LAST STAMP BREAKS THE PACKED MUD WALL; Pokey follows its prints out (no lying-down ramp; the
+  lie-down stays only at the breather). The giant's art: Hugging Face first (CLAUDE.md: the lead decides each job, logs it in
+  HF-SPEND.md); Matt's Gemini sheets only if HF fails, asked then. Every new Dot/Pokey line still needs his word.
 - 8:46 PM Matt: WRAP AT 10 PM tonight. ENG-REDS hard stop moved to 10:00 PM (push + REPORT by 9:55 PM); REL-W3 stops shards 5/6
   at 9:50 PM if not done (CUT logs), pushes by 9:55 PM. Both archived after (cost read first).
 
