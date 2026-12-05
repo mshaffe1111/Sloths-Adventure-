@@ -17,5 +17,5 @@ THE BAR (the engine card, plus): a toy row, both settings, upright and sideways:
 per footfall, zero in a stop), the stamp's bounce, the scatter; tests red on your base, green after, each new check planted once;
 generalitycheck PASS (the frog files IN its list); lock two runs CHANGED 0; drawcheck on the toy row with its played line;
 pictures at phone size (the line walking, frozen in a stop, bounced by a stamp, scattering); tsc; every test that imports what you change.
-CLOCK: budget 1.25 h from the lead's word (10:10 AM by date); checkpoint at 45 min; hard stop 12:34 PM (unchanged). Poll the lead's
+CLOCK: budget 1.25 h from the lead's go message (its time is from date); checkpoint at 45 min; hard stop 12:34 PM (unchanged). Poll the lead's
 queue between every step; no foreground wait over 4 minutes. Times from `TZ=America/New_York date`, never typed.
