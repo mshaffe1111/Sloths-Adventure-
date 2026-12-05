@@ -10,11 +10,10 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
-import type { Zone } from '../zones.ts';
+import { addDarkLight, darkZoneAt, darkZones, type DarkLight as Light } from './darkLights.ts';
 import { EYES, eyeShow, eyeStep, newEyeRun, type EyePair, type EyeRun, type EyeShow } from '../eyes.ts';
 import { drawW3Piece, w3Height } from '../w3Art.ts';
 
-type Light = NonNullable<Zone['lights']>[number];
 const OURS = new WeakSet<object>();
 
 /** where the eyes are in the picture, as shares of its width and height: each eye's middle and half-size (measured on w3-props#catEyes) */
@@ -78,16 +77,11 @@ export class EyesPiece implements StagePiece {
   private readonly show: EyeShow = { x: 0, y: 0, lid: 0, alpha: 0 };
 
   constructor(stage: GeneratedStage, readonly pairs: readonly EyePair[]) {
-    const zones = (stage.zones ?? []).filter((z) => z.kind === 'dark');
-    for (const z of zones) if (z.lights) z.lights = z.lights.filter((l) => !OURS.has(l));
+    const zones = darkZones(stage.zones, OURS);
     this.runs = pairs.map(newEyeRun);
     this.lights = pairs.map((e) => {
-      const z = zones.find((q) => e.x >= q.x0 && e.x <= q.x1 && e.y >= q.top && e.y <= q.bottom);
-      if (!z) return null;
-      const l: Light = { x: e.x, y: e.y, r: 0, far: true };
-      OURS.add(l);
-      (z.lights ??= []).push(l);
-      return l;
+      const z = darkZoneAt(zones, e.x, e.y);
+      return z ? addDarkLight(z, { x: e.x, y: e.y, r: 0, far: true }, OURS) : null;
     });
     this.place();
   }

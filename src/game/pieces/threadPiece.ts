@@ -13,7 +13,7 @@
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Vine } from '../types.ts';
-import type { Zone } from '../zones.ts';
+import { addDarkLight, darkZoneAt, darkZones, type DarkLight as Light } from './darkLights.ts';
 import { BeatReader, footBeat } from '../footBeat.ts';
 import { THREAD, fuseDist, fuseReach, newSway, swayKick, swayStep, takeFuseCues, threadHang, threadLen, threadSpan, type Fuse, type Sway, type Thread } from '../thread.ts';
 import { drawThread, type ThreadShow } from '../threadArt.ts';
@@ -25,7 +25,6 @@ const STILL_PX = 0.5;
 /** a thread's light in the dark opens over this long once the front has passed it (s) */
 const GLOW_IN = 0.45;
 
-type Light = NonNullable<Zone['lights']>[number];
 /** the lights this piece has put into a stage's dark zones (a stage started again gets them once, not twice) */
 const OURS = new WeakSet<object>();
 
@@ -58,8 +57,7 @@ export class ThreadPiece implements StagePiece {
 
   constructor(private readonly stage: GeneratedStage, threads: readonly Thread[], private readonly fuses: readonly Fuse[], host: PieceHost) {
     takeFuseCues(stage);
-    const zones = (stage.zones ?? []).filter((z) => z.kind === 'dark');
-    for (const z of zones) if (z.lights) z.lights = z.lights.filter((l) => !OURS.has(l));
+    const zones = darkZones(stage.zones, OURS);
     this.runs = threads.map((th, i) => {
       const fuse = th.fuse === undefined ? undefined : fuses.find((f) => f.id === th.fuse);
       const vine = th.vineId === undefined ? undefined : stage.vines.find((v) => v.id === th.vineId);
@@ -69,12 +67,9 @@ export class ThreadPiece implements StagePiece {
       if (th.look !== 'dark' || fuse) {
         for (let y = y0 + Math.min(len / 2, THREAD.glow * 0.6); y < th.bottom + THREAD.glow * 0.4; y += THREAD.glow * 1.1) {
           const at = Math.min(y, th.bottom - 8);
-          const z = zones.find((q) => th.x >= q.x0 && th.x <= q.x1 && at >= q.top && at <= q.bottom);
+          const z = darkZoneAt(zones, th.x, at);
           if (!z) continue;
-          const l: Light = { x: th.x, y: at, r: th.look === 'dark' ? 0 : THREAD.glow };
-          OURS.add(l);
-          (z.lights ??= []).push(l);
-          lights.push({ l, u: th.look === 'dark' ? 0 : 1 });
+          lights.push({ l: addDarkLight(z, { x: th.x, y: at, r: th.look === 'dark' ? 0 : THREAD.glow }, OURS), u: th.look === 'dark' ? 0 : 1 });
         }
       }
       if (vine && th.needsLight && th.look === 'dark') vine.off = true;

@@ -1,0 +1,196 @@
+// npx tsx --test src/game/eyes.test.ts
+/**
+ * The AMBER EYE PAIR (W3-KIT K4; eyes.ts, pieces/eyesPiece.ts) on the thread's toy row (threadFixtureStage.ts): scenery far back.
+ *   - open / half / shut: a pair rests in its pose and blinks through all three, counted frame by frame at the game's 30 a second;
+ *   - it appears as he comes, and slides away and is gone when he is near; a respawn puts it back;
+ *   - NO HIT BOX: with the pairs laid or not, a bot's run over the toy is the same run, frame for frame; its light in the dark shows
+ *     the eyes and never lights HIM (zones.ts litRing, the plant).
+ * (in src/game so the CI's test list runs it: ciTests.test.ts)
+ */
+import './headlessDom.ts';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import type { DirectLayout, Setting } from './direct/lay.ts';
+import { RealPlay, withFixtureConfig } from './realPlay.ts';
+import { setDifficulty } from './difficulty.ts';
+import { EYES, POSE_LID, eyeShow, eyeStep, lidAt, newEyeRun, poseOf, type EyePair, type EyePhase, type EyePose, type EyeShow } from './eyes.ts';
+import type { EyesPiece } from './pieces/eyesPiece.ts';
+import { PIECE_KINDS } from './pieces/index.ts';
+import { litRing, type Zone } from './zones.ts';
+import { THREAD_FIXTURE_ID, TOY_X, TOY_Y, threadFixtureLevel, threadToyLayout } from './threadFixtureStage.ts';
+import { firstTimer, FT_ADULT } from '../../tools/inspect/firsttimer.ts';
+
+const DT = 1 / 30;
+const SETTINGS: Setting[] = ['normal', 'easy'];
+const SHOW = (): EyeShow => ({ x: 0, y: 0, lid: 0, alpha: 0 });
+
+function withToy<T>(lay: (s: Setting) => DirectLayout, fn: () => T): T {
+  DIRECT_LEVELS[THREAD_FIXTURE_ID] = { id: THREAD_FIXTURE_ID, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
+  try {
+    return withFixtureConfig(threadFixtureLevel(), fn);
+  } finally {
+    delete DIRECT_LEVELS[THREAD_FIXTURE_ID];
+    setDifficulty('normal');
+  }
+}
+const play = (setting: Setting): RealPlay => {
+  setDifficulty(setting);
+  return new RealPlay(THREAD_FIXTURE_ID, 1);
+};
+const pieceOf = (sim: RealPlay): EyesPiece => (sim.e.pieces as Array<{ kind: string }>).find((p) => p.kind === 'eyes') as unknown as EyesPiece;
+
+test('open / half / shut: a pair rests in its pose, and a blink passes through every pose on frames a player sees (30 a second)', () => {
+  assert.deepEqual([poseOf(POSE_LID.open), poseOf(POSE_LID.half), poseOf(POSE_LID.shut)], ['open', 'half', 'shut']);
+  for (const pose of ['open', 'half'] as EyePose[]) {
+    const e = { pose, every: 2.4 };
+    const seen: Record<EyePose, number> = { open: 0, half: 0, shut: 0 };
+    let rest = 0, n = 0, blinks = 0, was = false;
+    for (let i = 0; i < Math.round((2.4 * 5) / DT); i++) {
+      const lid = lidAt(e, i * DT);
+      assert.ok(lid >= POSE_LID[pose] - 1e-9 && lid <= 1, `${pose}: lid ${lid}`);
+      seen[poseOf(lid)]++;
+      n++;
+      if (Math.abs(lid - POSE_LID[pose]) < 1e-9) rest++;
+      const shut = lid >= 0.999;
+      if (shut && !was) blinks++;
+      was = shut;
+    }
+    console.log(`eyes at rest '${pose}', a blink every 2.4 s, 5 cycles at 30 fps: frames open ${seen.open} / half ${seen.half} / shut ${seen.shut}; at rest ${rest}/${n}; blinks ${blinks}`);
+    assert.equal(blinks, 5, `${pose}: one blink a cycle`);
+    assert.ok(seen.shut >= 2 * 5, `${pose}: shut is on screen 2+ frames a blink (${seen.shut} in 5)`);
+    assert.ok(seen.half >= 2 * 5, `${pose}: half is on screen 2+ frames a blink (${seen.half} in 5)`);
+    assert.ok(rest / n > 0.8, `${pose}: it rests in its pose most of the time (${rest}/${n})`);
+    if (pose === 'open') assert.ok(seen.open > seen.half + seen.shut);
+  }
+  // a shut pair stays shut; a pair told never to blink never does
+  for (let i = 0; i < 300; i++) assert.equal(lidAt({ pose: 'shut', every: 2 }, i * DT), 1);
+  for (let i = 0; i < 300; i++) assert.equal(lidAt({ pose: 'open', every: 0 }, i * DT), 0);
+  // its row's offset moves the blink, so two pairs do not blink as one
+  assert.notEqual(lidAt({ every: 2.4 }, 2.3), lidAt({ every: 2.4, offset: 1 }, 2.3));
+});
+
+test('it appears as he comes, narrows and slides away when he is near, and is gone: each phase counted frame by frame', () => {
+  const e: EyePair = { id: 1, x: 1000, y: 300, appear: 440, leave: { near: 210, dx: 150, dy: -8, secs: 1.1 } };
+  const r = newEyeRun(e), s = SHOW();
+  assert.equal(r.phase, 'hidden');
+  assert.equal(eyeShow(e, r, s).alpha, 0, 'not there before he comes');
+  const frames = { hidden: 0, there: 0, leaving: 0, gone: 0 };
+  let px = 300, lastX = e.x, opened = false;
+  const poses = new Set<EyePose>();
+  for (let i = 0; i < 30 * 12; i++) {
+    px += 100 * DT;
+    eyeStep(e, r, DT, px - e.x);
+    const phase = r.phase as EyePhase;
+    frames[phase]++;
+    eyeShow(e, r, s);
+    if (phase === 'there' && s.alpha === 1 && s.lid === 0) opened = true;
+    if (phase === 'leaving') {
+      poses.add(poseOf(s.lid));
+      assert.ok(s.x >= lastX - 1e-9 && s.x <= e.x + 150 + 1e-9, 'it slides one way, to its row\'s dx');
+      assert.ok(s.alpha >= 0 && s.alpha <= 1);
+      lastX = s.x;
+    }
+    if (phase === 'gone') assert.equal(s.alpha, 0);
+  }
+  console.log(`eyes over a walk past at 100 px/s: frames hidden ${frames.hidden} / there ${frames.there} / leaving ${frames.leaving} / gone ${frames.gone}; poses while leaving: ${[...poses].join(', ')}`);
+  // (he starts 700 px off: hidden until 440 px, there until 210 px, leaving for 1.1 s)
+  assert.ok(Math.abs(frames.hidden - (700 - 440) / 100 / DT) <= 1, `hidden ${frames.hidden} frames`);
+  assert.ok(Math.abs(frames.there - (440 - 210) / 100 / DT) <= 1, `there ${frames.there} frames`);
+  assert.equal(frames.leaving, Math.round(1.1 / DT));
+  assert.ok(opened, 'it stood fully open before it left');
+  assert.ok(poses.has('half') && poses.has('shut'), 'leaving, it narrows and then shuts');
+  assert.ok(Math.abs(lastX - (e.x + 150)) < 3, `it slid ${Math.round(lastX - e.x)} of its 150 px`);
+  // a pair with no `appear` is there from the start; one with no `leave` never goes
+  const stay: EyePair = { id: 2, x: 0, y: 0 };
+  const q = newEyeRun(stay);
+  for (let i = 0; i < 600; i++) eyeStep(stay, q, DT, 0);
+  assert.equal(q.phase, 'there');
+});
+
+test('on the engine: the toy lays two pairs, drawn far back (under the ground), with no hit box, and a respawn puts them back', () => {
+  withToy(threadToyLayout, () => {
+    for (const setting of SETTINGS) {
+      const sim = play(setting), ep = pieceOf(sim);
+      assert.ok(ep, `${setting}: no eyes piece`);
+      assert.deepEqual(ep.layers, ['under']);
+      assert.equal((ep as unknown as { hurts?: unknown }).hurts, undefined, 'a piece with no `hurts` is never asked whether it hurts him');
+      assert.deepEqual(ep.pairs.map((e) => e.x), [TOY_X.eyesA, TOY_X.eyesC]);
+      assert.deepEqual(ep.runs.map((r) => r.phase), ['there', 'hidden']);
+      // nothing of a pair is in what he collides with, climbs or is hit by
+      assert.ok(!sim.e.enemies.some((q: { x: number }) => ep.pairs.some((e) => Math.abs(q.x - e.x) < 1)));
+      assert.ok(!sim.platforms.some((q) => ep.pairs.some((e) => Math.abs(q.x - e.x) < 1 && Math.abs(q.y - e.y) < 60)));
+      // he stands under the far pair's place: it appears, then leaves, then is gone; hearts untouched
+      const hearts = sim.p.hp;
+      sim.stand(TOY_X.eyesC - 400, TOY_Y.top);
+      sim.wait(1);
+      assert.equal(ep.runs[1].phase, 'there', `${setting}: it did not appear at 400 px`);
+      assert.ok(ep.at(1).alpha === 1 && ep.at(1).lid < 0.3, `${setting}: open after a second`);
+      sim.stand(TOY_X.eyesC - 150, TOY_Y.top);
+      sim.frame();
+      assert.equal(ep.runs[1].phase, 'leaving');
+      sim.wait(EYES.leave + 0.1);
+      assert.equal(ep.runs[1].phase, 'gone');
+      sim.stand(TOY_X.eyesC, TOY_Y.top - 20);
+      sim.wait(1);
+      assert.equal(sim.p.hp, hearts, `${setting}: standing in the eyes cost a heart`);
+      (sim.e.pieces as Array<{ respawn?: (h: unknown) => void }>).forEach((p) => p.respawn?.(sim.e.pieceHost));
+      assert.deepEqual(ep.runs.map((r) => r.phase), ['there', 'hidden'], `${setting}: a respawn did not put them back`);
+    }
+  });
+});
+
+test('NO HIT BOX, measured: a bot\'s run over the toy with the pairs laid is the same run, frame for frame, as with none', () => {
+  const noEyes = (s: Setting): DirectLayout => {
+    const L = threadToyLayout(s);
+    for (const b of L.beats) delete b.eyes;
+    return L;
+  };
+  for (const setting of SETTINGS) {
+    const trace = (lay: (s: Setting) => DirectLayout) => withToy(lay, () => {
+      const xs: number[] = [];
+      const r = firstTimer(THREAD_FIXTURE_ID, 1, { ...FT_ADULT, setting }, { cap: 120, onFrame: (sim) => { xs.push(Math.round(sim.p.x * 100), Math.round(sim.p.y * 100), sim.p.hp); } });
+      return { xs, end: r.end, time: r.time };
+    });
+    const a = trace(threadToyLayout), b = trace(noEyes);
+    console.log(`eyes, no hit box (${setting}): adult bot ${a.end} in ${a.time} s with the pairs, ${b.end} in ${b.time} s with none; ${a.xs.length / 3} frames compared`);
+    assert.equal(a.end, 'shrine');
+    assert.deepEqual(a.xs, b.xs, `${setting}: the eye pairs changed his run`);
+  }
+});
+
+test("in the dark a pair opens its own light with its lids, and that light never lights HIM (the plant: the same light, not marked far, does)", () => {
+  withToy(threadToyLayout, () => {
+    const sim = play('normal'), ep = pieceOf(sim);
+    const zones = (sim.stage.zones ?? []).filter((z) => z.kind === 'dark') as Zone[];
+    const far = zones.flatMap((z) => z.lights ?? []).filter((l) => l.far);
+    assert.equal(far.length, 2, 'each pair has its light in its dark zone');
+    const a = far.find((l) => l.x === TOY_X.eyesA)!;
+    // the resting pair (half shut): its light is open by its lids; shut in a blink, the light closes with them
+    let lo = Infinity, hi = 0;
+    for (let i = 0; i < 30 * 5; i++) { sim.frame(); lo = Math.min(lo, a.r); hi = Math.max(hi, a.r); }
+    assert.ok(hi > EYES.glow * 0.4 && hi <= EYES.glow, `open to ${hi.toFixed(1)} px at rest`);
+    assert.ok(lo < 1, `closed to ${lo.toFixed(1)} px in a blink (the eyes go out in the dark)`);
+    // where he stands, feet under the pair so his middle is inside its ring: not lit by it
+    const woke = () => undefined;
+    const lone: Zone[] = [{ ...zones[0], lights: [{ ...a, r: EYES.glow }] }];
+    assert.equal(litRing(lone, a.x, a.y + 50, 0, woke, 'normal'), false, "the eyes' light lit him");
+    // PLANT: the same light, not marked far
+    assert.equal(litRing([{ ...zones[0], lights: [{ x: a.x, y: a.y, r: EYES.glow }] }], a.x, a.y + 50, 0, woke, 'normal'), true, 'the plant: a plain light there does light him');
+    // the far pair: no light while hidden, open when there, gone when it has left
+    const c = far.find((l) => l !== a)!;
+    assert.equal(c.r, 0);
+    sim.stand(TOY_X.eyesC - 400, TOY_Y.top);
+    sim.wait(1.2);
+    assert.ok(c.r > EYES.glow * 0.5, `the far pair's light is open (${c.r.toFixed(1)})`);
+    sim.stand(TOY_X.eyesC - 150, TOY_Y.top);
+    sim.wait(EYES.leave * 0.8);
+    assert.ok(c.x > TOY_X.eyesC + 100 && c.r < EYES.glow * 0.5, `its light slides away with it and closes (x +${Math.round(c.x - TOY_X.eyesC)}, r ${c.r.toFixed(1)})`);
+    sim.wait(EYES.leave * 0.2 + 0.2);
+    assert.equal(c.r, 0, 'gone: its light is shut');
+    const count = () => zones.reduce((n, z) => n + z.lights!.filter((l) => l.far).length, 0);
+    sim.e.startPieces();
+    assert.equal(count(), 2, 'a second start added the lights again');
+  });
+  assert.ok(PIECE_KINDS.some((k) => k.id === 'eyes'));
+});
