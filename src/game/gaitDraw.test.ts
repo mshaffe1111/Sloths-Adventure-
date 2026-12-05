@@ -6,7 +6,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GaitPiece, type GaitBeat } from './pieces/gaitPiece.ts';
+import { GaitPiece } from './pieces/gaitPiece.ts';
 import { FEET, footStart, gaitLook, hindOf } from './gaitDraw.ts';
 import { footBeat } from './footBeat.ts';
 import type { GaitDef, GaitSet } from './gait.ts';
@@ -21,7 +21,7 @@ function rig(def: GaitDef, heroX = 900) {
   const host = { t: 0, easy: false, player, platforms: [], view: { x: 0, y: 0, w: 800, h: 450, zoom: 1 }, setBack() {}, respawnAt() {}, shake() {} } as unknown as PieceHost & { t: number };
   const stage = {};
   const piece = new GaitPiece([def], false, 48, stage);
-  const beat = footBeat(stage, def.beat) as GaitBeat;
+  const beat = footBeat(stage, def.beat);
   const step = () => { piece.step(DT, host); (host as { t: number }).t += DT; return gaitLook(piece.runs[0], host.t, player.x); };
   return { piece, host, player, step, beat, run: piece.runs[0] };
 }

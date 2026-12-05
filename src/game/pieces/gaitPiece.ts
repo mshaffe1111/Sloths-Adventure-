@@ -27,26 +27,11 @@ const NEAR = 500;
  *  stamp + 0.07 s was a black screen) */
 export const KNOCK_S = 0.3;
 
-/**
- * A BRIDGE, to go the moment ENG-33A's 8-field footBeat.ts lands (the lead's ruling, 9:17 AM: FootBeat gains x, weight, walking,
- * next and every, and resetFootBeat resets all eight): until then the file on this branch is their 3-field one, taken unedited, and
- * the giant writes the other five onto the same live object under this type. Then GaitBeat is FootBeat and `resetBeat` is theirs.
- */
-export type GaitBeat = FootBeat & { x: number; weight: number; walking: boolean; next: number; every: number };
-function resetBeat(b: GaitBeat): void {
-  resetFootBeat(b);
-  b.x = 0;
-  b.weight = 0;
-  b.walking = false;
-  b.next = Infinity;
-  b.every = 0;
-}
-
 /** one giant running on the stage */
 export interface GaitRun {
   def: GaitDef;
   /** the beat it writes (footBeat.ts, by its def's name: the giants of one creature share one) */
-  beat: GaitBeat;
+  beat: FootBeat;
   set: GaitSet;
   s: GaitState;
   prints: GaitPrint[];
@@ -79,12 +64,12 @@ export class GaitPiece implements StagePiece {
   /** the length of the liana he swings on, the step before (its change is his climb: the swing itself is the vine moving, not him) */
   private lenWas = NaN;
   /** the beats its giants write, each once */
-  private readonly beats: GaitBeat[] = [];
+  private readonly beats: FootBeat[] = [];
   /** (`stage`: the object the beats are kept by, footBeat.ts: the stage the piece runs on) */
   constructor(defs: readonly GaitDef[], private readonly easy: boolean, heroTall: number, stage: object, platforms: ReadonlyArray<{ id: number; x: number; y: number; width: number; height: number }> = []) {
     this.runs = defs.map((def) => {
-      const beat = footBeat(stage, def.beat) as GaitBeat;
-      if (!this.beats.includes(beat)) { this.beats.push(beat); resetBeat(beat); }
+      const beat = footBeat(stage, def.beat);
+      if (!this.beats.includes(beat)) { this.beats.push(beat); resetFootBeat(beat); }
       const s = newGait(def, easy), tall = def.tall ?? 5 * heroTall, hind = hindOf(def, tall);
       const wp = def.closing ? platforms.find((q) => q.id === def.closing!.wall) : undefined;
       return { def, beat, set: setOf(def, easy), s, prints: printsOf(def), tall, hind, feet: FEET.map((_, i) => footStart(def, i, hind)), look: newLook(), stampAt: -Infinity, sparedAt: -Infinity, knock: null, wall: wp ? { x: wp.x, y: wp.y, w: wp.width, h: wp.height } : null };
@@ -179,7 +164,7 @@ export class GaitPiece implements StagePiece {
   /** a lost heart or life put him back at a flag or a print (gait.ts respawnGait) */
   respawn(host: PieceHost) {
     this.lenWas = NaN;
-    for (const b of this.beats) resetBeat(b);
+    for (const b of this.beats) resetFootBeat(b);
     for (const r of this.runs) {
       r.knock = null;
       const was = r.s.phase;

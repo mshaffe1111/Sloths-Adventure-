@@ -14,8 +14,8 @@ import { CLOSE, GAIT_LEVEL, GAIT_TOY, TOY, TOY_BEAT, WALK, gaitCfg } from './dir
 import { withGaitToy } from './direct/gaitPlayHarness.ts';
 import { layDirect } from './direct/lay.ts';
 import { checkGait, gaitX, printsOf, type GaitPhase } from './gait.ts';
-import { KNOCK_S, type GaitBeat, type GaitPiece, type GaitRun } from './pieces/gaitPiece.ts';
-import { footBeat } from './footBeat.ts';
+import { KNOCK_S, type GaitPiece, type GaitRun } from './pieces/gaitPiece.ts';
+import { footBeat, type FootBeat } from './footBeat.ts';
 import type { Platform } from './types.ts';
 
 type Setting = 'normal' | 'easy';
@@ -23,7 +23,7 @@ const SETTINGS: Setting[] = ['normal', 'easy'];
 const frames = (s: number) => Math.round(s * 30);
 
 interface Frame { f: number; x: number; y: number; hp: number; lives: number; ph: GaitPhase; ph2: GaitPhase; count: number; walking: boolean; next: number; flashes: number; knocks: number; giant: number }
-interface Ctx { f: number; walk: GaitRun; close: GaitRun; F: GaitBeat; sim: RealPlay; piece: GaitPiece }
+interface Ctx { f: number; walk: GaitRun; close: GaitRun; F: FootBeat; sim: RealPlay; piece: GaitPiece }
 
 /** play the toy row for `n` frames with a thumb, every frame recorded; `from`: stand him here first (on the floor) */
 function play(setting: Setting, n: number, thumb: (c: Ctx) => Pad, from?: number, until?: (c: Ctx) => boolean) {
@@ -36,7 +36,7 @@ function play(setting: Setting, n: number, thumb: (c: Ctx) => Pad, from?: number
       const piece = (e.pieces as GaitPiece[]).find((q) => q.kind === 'gait')!;
       const [walk, close] = piece.runs;
       // (the beat, asked for by its name as a thread or a frog asks: the same live object the giant writes)
-      const F = footBeat(e.currentStage, TOY_BEAT) as GaitBeat;
+      const F = footBeat(e.currentStage, TOY_BEAT);
       if (from !== undefined) sim.stand(from, TOY.floor);
       const log: Frame[] = [];
       const c: Ctx = { f: 0, walk, close, F, sim, piece };
@@ -190,6 +190,6 @@ test('a lost life puts him back before its stretch and it starts over, waiting; 
   assert.deepEqual([walk.s.phase, walk.s.feet, gaitX(walk.def, walk.s)], ['wait', 0, WALK.x]);
   assert.equal(Math.round(sim.p.x), 300);
   // (the writer's duty to its readers: the beat starts over on a respawn, footBeat.ts resetFootBeat)
-  const F = footBeat(e.currentStage, TOY_BEAT) as GaitBeat;
+  const F = footBeat(e.currentStage, TOY_BEAT);
   assert.deepEqual([F.steps, F.at, F.flashes, F.walking, F.next], [0, -Infinity, 0, false, Infinity]);
 });
