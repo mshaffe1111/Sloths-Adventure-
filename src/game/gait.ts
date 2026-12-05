@@ -12,8 +12,8 @@
  * A STOP, second by second (GaitSet):
  *   the last foot lands ......... the stop begins (the head has been lifting for `announce` s: the stop is announced)
  *   + grace ..................... the listen window OPENS. A move he began before this is never punished: a walk has the grace to come to
- *                                 rest (flown: gaitFlight.test.ts), and a jump or fall already in the air is forgiven until he lands
- *                                 and has had the grace again
+ *                                 rest (flown: gaitFlight.test.ts), a jump that lands inside the grace has SETTLE to stop sliding,
+ *                                 and a jump or fall still in the air is forgiven until he lands and has had the grace again
  *   ... listening ............... a move it hears is a MISS: the stretch's first is spared (`spare`: a rumble, the threads flash);
  *                                 after that the head turns for `tell` s (never under TELL_MIN), then the stamp
  *   end - shut .................. the window SHUTS: a move that jumps the walk by a few frames is not heard, so a stop that is ending
@@ -33,6 +33,10 @@ export type GaitSetting = 'normal' | 'easy';
 
 /** the shortest head-turn before a stamp (s): the fairness floor, both settings (checkGait) */
 export const TELL_MIN = 0.5;
+/** s a landing has to come to rest before it can be heard (flown, gaitFlight.test.ts: he is at rest within 3 frames of lifting his
+ *  thumb or of landing, both settings; a jump begun a few frames before a stop landed 2 frames before the window opened, still sliding,
+ *  and was heard: J4 and J6 of the jump sweep on Normal) */
+export const SETTLE = 0.2;
 /** the shortest time from a foot's lift to its landing (s): its shadow shows 0.6 s before it lands (the body's drawer) */
 export const STEP_MIN = 0.6;
 
@@ -138,6 +142,8 @@ export interface GaitState {
   listenFrom: number;
   /** whether a move was in the air when the window opened: null until it opens; true while that jump or fall is still in the air */
   carried: boolean | null;
+  /** he was in the air on the step before (a landing is told by it) */
+  air: boolean;
   /** misses still to be spared on this stretch */
   spares: number;
   /** the last firm print he passed (an index into printsOf; -1: none yet) and where he stood when the stretch began */
@@ -184,7 +190,7 @@ const EPS = 1e-9;
 export const setOf = (def: GaitDef, easy: boolean): GaitSet => (easy ? def.easy : def.normal);
 
 export const newGait = (def: GaitDef, easy: boolean): GaitState => ({
-  phase: 'wait', t: 0, beat: 0, step: 0, feet: 0, moved: 0, stopLen: 0, listenFrom: 0, carried: null, spares: setOf(def, easy).spare,
+  phase: 'wait', t: 0, beat: 0, step: 0, feet: 0, moved: 0, stopLen: 0, listenFrom: 0, carried: null, spares: setOf(def, easy).spare, air: false,
   last: -1, entry: { x: def.from, y: def.y }, held: 0, broke: false, misses: 0, sparedN: 0, stamps: 0,
 });
 
@@ -270,6 +276,11 @@ export const knockTo = (def: GaitDef, s: GaitState, prints: readonly GaitPrint[]
  */
 export function stepGait(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: number, prints: readonly GaitPrint[], out: GaitEvent[]): void {
   out.length = 0;
+  advance(def, set, s, h, dt, prints, out);
+  s.air = h.airborne;
+}
+
+function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: number, prints: readonly GaitPrint[], out: GaitEvent[]): void {
   if (s.phase === 'gone' || s.phase === 'rest') return;
   const a = along(def, h.x);
   if (s.phase === 'wait') {
@@ -307,6 +318,8 @@ export function stepGait(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, 
       break;
     }
     case 'stop': {
+      // (a landing before the window opens, from a jump begun before or inside the grace: he has SETTLE to come to rest)
+      if (s.carried === null && s.air && !h.airborne) s.listenFrom = Math.max(s.listenFrom, s.t + SETTLE);
       if (s.carried === null && s.t >= s.listenFrom - EPS) s.carried = h.airborne;
       if (s.carried) {
         // (the jump or fall he was in when the window opened: forgiven until he lands, and then he has the grace again)
