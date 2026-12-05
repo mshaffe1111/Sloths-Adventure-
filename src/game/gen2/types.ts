@@ -135,6 +135,11 @@ export interface WorldManifest {
    *  world's pit rules, never a world number): today only World 1's, 'w1Pits' (w1Pits.ts paints a soft pit's floor, a marked fall as a
    *  drop and a hollow's hurt floor as the thorn bed, hurtFloor.art 'w1-thorn'). Absent, nothing paints a pit floor */
   pitPainter?: 'w1Pits';
+  /** how a RATED node's bag is drawn (pipeline.ts choose; ENG-31FIX 12-05, the lead's ruling (c)). 'leaveOne': the bag draws one fewer
+   *  than the node's live candidates, three at the most and one at the least, so the bag and not the nearest-first sort decides between
+   *  two or three (3-1's kit: World 3's one root down was never dealt beside its two roots). Absent: three draws. The KIT declares it because
+   *  a proven list's seeds must roll their listed plans (seedList.ts seedListBreaches): a kit that changes its draw re-proves its lists */
+  ratedDraws?: 'leaveOne';
   /** the world's own judges (R-165.537, worldVerdicts.ts WORLD_VERDICTS): every judge named here runs on every roll, on its own setting,
    *  into gen2.errors (World 3: its dark brick's and its moon's). Absent, the world has none of its own */
   verdicts?: readonly WorldVerdict[];

@@ -971,7 +971,9 @@ export function kitLib31(): WorldKit {
   //  beat 2 names either) and the bounce beat by w3-cap-steps, as on 99 and 100 of the list's 100 rolls before)
   const sections = M.sections.flatMap((t) => (t === w3RootDown || t === w3CapDown ? [] : t === w3StillDark ? [w3StillDark31] : t === w3Ledge ? [w3Arrive31, w3Ledge31] : t === w3TwoRoots ? [w3TwoRoots31, w3ThreeRoots31] : t === w3ShelfHops ? [w3ShelfHops31] : [t]));
   // (and the glowworm SKY's lip prop: every 3-1 signature brick names its lip, skyLip; listed in THIS kit alone, so no other kit's roll moves)
-  return { ...k, manifest: { ...M, props: [...M.props, ...DARK_SKY_PROPS], sections: [...sections, ...W3_31_GROUND, ...W3_31_PUFF, ...W3_31_SIG_CURTAIN, ...W3_31_SIG_POOL, ...W3_31_SIG_FUNGUS, ...W3_31_SIG_ROOTS, ...W3_31_SIG_SPRAY, ...W3_31_SIG_LIP, ...W3_31_SIG_LEDGE], graphs: { chunkSeconds: 60, list: [{ id: 'w3-31-arc', archetype: 'sprint', code: ARC_31 }], briefs: { [STAGE_31]: BRIEF_31 } } } };
+  // (and a rated node's bag leaves one out, WorldManifest.ratedDraws: 3-1's list is proven on it. On THIS kit alone: declared on
+  //  World 3's manifest it moved 3-2's draft, w3Level.test 'both ocelots on its own sockets ... seed 1 normal ... 1 !== 2')
+  return { ...k, manifest: { ...M, ratedDraws: 'leaveOne', props: [...M.props, ...DARK_SKY_PROPS], sections: [...sections, ...W3_31_GROUND, ...W3_31_PUFF, ...W3_31_SIG_CURTAIN, ...W3_31_SIG_POOL, ...W3_31_SIG_FUNGUS, ...W3_31_SIG_ROOTS, ...W3_31_SIG_SPRAY, ...W3_31_SIG_LIP, ...W3_31_SIG_LEDGE], graphs: { chunkSeconds: 60, list: [{ id: 'w3-31-arc', archetype: 'sprint', code: ARC_31 }], briefs: { [STAGE_31]: BRIEF_31 } } } };
 }
 
 // ───────────────────────────── 3-2's row: its graph and brief ─────────────────────────────
