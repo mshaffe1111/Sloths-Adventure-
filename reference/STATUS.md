@@ -25,7 +25,7 @@ Today's full log until 5:25 PM: `reference/archive/status/2026-12-04-log.md`. Ye
   from the draft table to the listed table; bisect 11 steps, REPORTED), merged by c4ba6c442; 3-1 held to the old builder's 'every zone
   is spore' rule: either not counted as gen2 there or it carries a non-spore zone; engine lane). 8:10 PM shard 5 so far: sporeBots x7 = KIT LINE row 6; dark.test :481 = INHERITED
   from t-w3's base (new row; first bad 519b26859, World 3's one flown scope 'normal-w3', sent to ENG-REDS); towerWallOn :35 x2 = THORN 34861eb7c (bedLip vs R-165.668's
-  wall run-on; new). Shards 4 and 6: 0 reds so far. The line: one line = 3-1 (thorn fix + filled list 781f2dd8,
+  wall run-on; new). SHARD 4 GREEN 809/809, exit 0, 8:12 PM (CHECKED by the lead: shard-4.txt). Shards 5 and 6 still running; 6: 0 reds so far. The line: one line = 3-1 (thorn fix + filled list 781f2dd8,
   stand-in seed 7) + direct 3-2 + the stump fix + t-eng-route + t-tape31 (merged 1f735659f). Naming the reds, no test edited:
   standIn31 fixed by the re-pick; libstage test 2 red only on the old list; libstage test 3 red on both = INHERITED (red on 56831c3f2 too,
   same extras; its 'clean' skips the finish probe: tool gap; no base run, 5:27 PM); w3Sig31 3/4 + w3Sig31t 4/5 = thorn (34861eb7c); w3Tower 11/13 = INHERITED (same two reds, same text, on
