@@ -1,0 +1,52 @@
+eeab4386749d3d170bcafe14b313e7327de17069
+ok 1 - the spore span flips with its section: on a leftward storey the cloud still covers its patch (planted RED: patch 956, cloud 356-656)
+not ok 2 - RING TO CALL: the adult rings the stone as the patch puffs, the ocelot is chased off, he passes unhurt; PLANT skill off -> no ring, no clear
+not ok 3 - RING TO CALL, every tier on Normal (the kid's thumb never lets go: he rings on the move, then backs off); PLANT skill off -> none clears
+not ok 4 - RING TO CALL, every tier on Easy (the toy read off the Easy build): each RINGS and passes the call unhurt with its ocelot cleared first (a clear by luck, his own hop calling it, is a red: level.md row 6, the lesson is used); PLANT skill off -> none rings
+not ok 5 - THE CALL's rule, PLANTED: the luck clear (lureHarness.ts luckSection: the toy's prowler's round the whole floor, over the cloud): with the skill off a tier on Easy still clears it, its own hunt of him bringing it in (RED); the toy as laid (ROUND short of the patch's reach) clears none with the skill off
+not ok 6 - BAIT AND CLIMB, every tier on Normal: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear than skill on
+not ok 7 - BAIT AND CLIMB, every tier on Easy: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear than skill on
+ok 8 - the chain window counts a press only with the next liana's WHOLE swing in view (SWING_SEEN, gen2 chainRelease), both settings, Easy wider
+ok 9 - the chain catch is the engine's own press onto the next liana as it swings (physics chainWindow), at the phase the stage gives it
+ok 10 - built: a three-liana chain with no perch between is laid, and the stage's own level check walks it liana to liana (toy world, both settings)
+ok 11 - World 1's chain rows (1-6 beat 4: SHORT, SHORT, LONG over thorns) lay on World 1's and World 6's kits, both settings: every link's window, both swinging, never meeting, the next swing whole in view
+ok 12 - upright on a swing, the view leads with the next liana's WHOLE swing (to its foot's far side): the lay's SWING_SEEN is what he sees
+not ok 13 - built: World 1's chain row over a PAINTED thorn hollow on Normal (banks reach down to its floor, w1Pits finds it lip to lip), Easy's soft moss pit
+ok 14 - a swing over a hollow that hurts asks the view to keep its thorn bed in (hurtFocus, the engine's focus): sideways the swing view's foot sat at the lip
+ok 15 - every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+not ok 16 - stages grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+ok 17 - two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)
+ok 18 - the growth check reads like with like: a gen2 World 2 shorter than World 1 by 7 s fails, an old-builder World 2 is read against World 1's old stages (planted)
+ok 19 - the generator lands near the seconds the level list asks for (not far under it, not far over it)
+ok 20 - ascents take at least two minutes and ten seconds from World 1 on, and every ascent in every layout has a route up
+ok 21 - every ordinary stage has one to three forks, apart from each other, and not in the opening or the final approach
+ok 22 - both lanes of every fork can be crossed on their own, and the lanes differ by at least six seconds
+not ok 23 - some forks run the other way round: a quick hollow below, the scenic high lane the long way
+ok 24 - the lane check catches a lane that cannot be crossed
+ok 25 - a fork shows its choice at a glance: the high lane is up in the branches, the low lane on or under the ground, a lure of flowers on each
+ok 26 - skills are respected on the lanes: no swing before the swing is taught, no double jump needed before mission 6
+ok 27 - every stage shows nine kinds of piece at least, never the same kind twice in a row, and no kind over a quarter of the length
+ok 28 - fight stages are not flat yards: plain ground is under 45% of them, with relief, ledges and tiers
+ok 29 - no long empty corridors: the longest stretch with nothing in the way stays under 2400 px (3200 at the very most)
+ok 30 - animals stand clear of take-offs and landings; narrow landings are rare and late
+ok 31 - checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)
+ok 32 - platforms come in at least four styles per stage and no style is over 40% of the thin platforms
+ok 33 - a harvest stage holds about 1.6 times its quota in flowers: the quota is on the shared ground, the surplus on the lanes
+ok 34 - a row or an arc of flowers is one species
+ok 35 - every kind of animal the game defines turns up in the stages (the frog too: the Naturalist badge needs it)
+ok 36 - the same stage and layout number always give the same stage, byte for byte (forks, styles and flowers included)
+ok 37 - generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count)
+ok 38 - the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to cross the bar)
+ok 39 - 4-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 40 - 4-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+not ok 41 - 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded # TODO the engine's wall check has no bottom, so a boulder on a ledge is a wall on the floor below it, and walking there pushes it: the pool's log is never reached (the boulder fixer)
+ok 42 - 4-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 43 - 4-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 44 - 4-6 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 45 - 4-7 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 46 - 4-8 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+# tests 46
+# pass 36
+# fail 9
+# todo 1
+EXIT 1
