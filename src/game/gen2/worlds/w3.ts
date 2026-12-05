@@ -820,6 +820,9 @@ export function w3Manifest(): WorldManifest {
     pit: 'soft', pitDepth: W3_GROUND.pitDepth,
     // (its own judges, R-165.537: the dark brick's and the moon's, run on every roll into gen2.errors; worldVerdicts.ts)
     verdicts: ['darkGaps', 'darkLandings', 'darkFlags', 'moon'],
+    // (a rated node's bag leaves one out, so a beat with two or three bricks deals each of them: WorldManifest.ratedDraws; 3-1's list is
+    //  proven on it)
+    ratedDraws: 'leaveOne',
     rollRanges: W1_KIT.rollRanges,
     corridor: { top: G - 260, bottom: G + 60, soft: 80 },
     themeShare: [1, 1],
