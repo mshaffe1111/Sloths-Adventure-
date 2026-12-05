@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 12:04 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 12:08 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -20,26 +20,16 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
   once on the merged head, each shard its own job; the lead plays 3-1 and 3-2 to the exit; Matt's link republished; his "push".
 
 ## Lanes now (base eeab43867). State at 10:33 AM; the morning's log in full: `reference/archive/status/2026-12-05-morning.md`
-1. ENG-31FIX session_01FhBbYKVf8wC2jm4FSrEPUA (Fable high), t-eng-31fix, `briefs-1205/eng-31fix.txt`. DONE and ACCEPTED (9:15, CHECKED):
-   A(1)-(3); lureBots and w1Chain OLD-FACT; head-room `under` + the <=21 px seam rule (red 11). :85 reads a fragment world whole (steps
-   2->3, 5->6, 8->9 judge nothing, as before: a named hole). :180: no global count; each old-builder stage held to the generator's fork
-   rule. 3-1 builds 191/200: the 9 throws refused by name; the re-prove replaces them and prints seeds tried before/after; Easy 11 44
-   73 76 99 (one spot, x~930-1110 y~2550) are their own engine job later. PUSHED since, not yet read by the lead: E (drop column kept
-   clear, towerDrop red before on 225 Easy / 12 Normal), F (hollow glow baked: layout 9 gradients 3.00 FAIL -> 0.00 PASS), D's probes
-   (tools/engine/starved.ts). 10:35 AM rulings (checkpoint 2): F ACCEPTED (gradients 3.00 FAIL -> 0.00 PASS; the screen moves only inside
-   the hollow's box, 3/255). E ACCEPTED (drop column into keepOut; red 3/7 on the old lay); 200 builds -> 188 built, 12 throw (C's 9 +
-   Normal 28 69 96 'a catch passes its storey'), all refused by name, the re-prove replaces them. D = (c): the evidence says the pick
-   starves ONE brick in 18 kits (w3-root-down) and, when laid, 3-1's list refuses it 8 of 8; w3-cap-down is refused by the tower on
-   every Normal roll (base too). So: the general pick change lands (w3Tower 4 and 5 green on the toy; any shipped stage but 3-1 moving
-   = STOP); root-down and cap-down leave 3-1's POOL only (shipped list lays them 1 and 0 of 100; 3-1.md beat 2 still dealt by
-   two-roots); two named engine jobs: root-down's introduce-proof 3-1 shape, cap-down's Normal lip. :180 ruled a THIRD time (its
-   checkpoint still listed it open). 10:42 AM: LOCK on d2f285f59 (C+E+F, before D) ACCEPTED: two runs byte-identical, lockdiff vs
-   eeab43867 CHANGED 8 = 3-1 normal/easy 1-4 only; 3-2 and every other world identical (REPORTED, logs named). Raw seeds 14 -> 9 kept,
-   0 'no way'; 5 refused 'first climb-down is not an introduce' (root-down: should go with D). Because D changes the lay: the lock runs
-   AGAIN after D + :180 (only 3-1 may move), then ROLLSEEDS + starved.ts for 3-1, then STOP for the lead's word on the re-prove.
-   11:06 AM (CHECKED, read by the lead): dropColumns ACCEPTED (general); c068ff3c8's test edits: towerWallNormal ACCEPTED (new fixture
-   still has Easy lay 4d and Normal none; the old walled storey kept as a refusal by name: stronger), towerBeds ACCEPTED OLD-FACT
-   (nearest lip each side), towerMend NOT YET (re-pinned list only: the test must compute FIRST with the mend off and assert OUT == FIRST). Checkpoint ~10:42; to the lock ~1:34 PM; hard stop ~6:34 PM.
+1. ENG-31FIX session_01FhBbYKVf8wC2jm4FSrEPUA (Fable high), t-eng-31fix, `briefs-1205/eng-31fix.txt`. Head cad903c61 (engine code d2f285f59).
+   ACCEPTED (lead read, CHECKED): A(1)-(3); lureBots, w1Chain OLD-FACT; C head-room `under` + seam rule; E dropColumns; F baked glow
+   (gradients 3.00 -> 0.00); towerWallNormal (new fixture, old one kept as a named refusal); towerBeds (nearest lip each side); the
+   12 throws on 3-1's list refused by name (the re-prove replaces them). First lock (C+E+F): CHANGED 8 = 3-1 only. REPORTED 12:08:
+   w3Sig31 4/4, w3Sig31t 5/5, darkBots 40/40 re-found by shape, gate drawcheck PASS (gradients 0.00), 4 w3.test reds wait on the
+   re-prove (list entry 10 Easy is a refused build). PROBLEM: at 12:08 it still listed D and :180 as waiting (ruled 10:34, 10:42,
+   11:06 unread for 1.5 h): INTERRUPTED (priority now) with all of it in one message: D = (c) (the pick change lands; root-down and
+   cap-down out of 3-1's pool only; two named engine jobs), :180 per stage, towerMend FIRST == OUT in the test, darkBots' hop-rim
+   plant not live = a hand-built rim toy NOW, then the lock again: if only 3-1 moves, STRAIGHT ON to the 3-1 list re-prove (100/100
+   both settings, seeds tried before/after); anything else moving = STOP. Budget to the lock ~1:34 PM; hard stop ~6:34 PM.
 2. ENG-33A DONE and ARCHIVED 10:39 AM (CHECKED: idle, no unpushed work; cost $37.33 from its session record, 8:34-10:39 AM, Fable high).
    Final head t-eng-33a 06950a06d (game code c52618eb4). K3 THREAD, K4 EYES (on the general 'glow' layer), K7 FROG LINE (+ the body-less
    'beat-script' walker, one writer per beat via claimFootBeat + the lay's writers list) ACCEPTED: lock 102/102 unchanged, 421/422 pass
