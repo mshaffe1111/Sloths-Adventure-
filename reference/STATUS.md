@@ -58,7 +58,7 @@ t-*, every check reporting every run; (3) no level-maker polishing; new levels b
 Rules since this morning: a ruling a lane is blocked on goes with priority 'now'; no helper foreground wait over 4 minutes.
 
 ## Promised to Matt (today)
-Said 2:28 PM: 3:15 the 1-1 fix; 4:30 draw; 4:45 meter; ~5:45 GitHub rerun; ~6:30 ready for "push". Updated since: meter DONE 2:59
+Said this afternoon: 3:15 the 1-1 fix; 4:30 draw; 4:45 meter; ~5:45 GitHub rerun; ~6:30 ready for "push". Updated since: meter DONE 2:59
 (two hours early); draw bar ~3:25; the 1-1 fix grew twice (3-2's draft, finishProbe's seed 7): tip by 3:45; ONE GitHub run ~3:45-4:45;
 ready for "push" ~5:45 PM (told Matt). MON 12-07 6 PM ET: the decision point (levels live, hours and dollars per level).
 
