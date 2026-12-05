@@ -1,0 +1,59 @@
+REL-31: the release of World 3's first two stages, 3-1 (level maker) and 3-2 (made by hand). Release work, Opus xhigh.
+Sloths Rainforest Adventures is a phone-first side-scrolling sloth platformer. Matt played these two on his test link on 12-04 and said
+"looks like it can be deployed". The lead said not yet: every check green first, one full set on the exact head, the lead's play,
+then Matt's "push". You make that head and run that set. You open no PR; the lead does, on Matt's word.
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq` and read from FETCH_HEAD: reference/RULES.md, reference/cards/release.md,
+reference/methods/release.md ("Before the PR", steps 0-6b) and reference/methods/gates.md (its sections "A run longer than the box",
+"Cite a CI line by its command", "Every total is checked against the expected count"). They win over older files on your base.
+You need full history: `git fetch --unshallow origin` if the clone is shallow.
+
+THE CANDIDATE: branch release-0.10.6 (origin, 0721eec5e). Version 0.10.6 never shipped: main is 0.10.5 and the newest APK on the
+Releases page is v0.10.5 (both CHECKED by the lead). Merge origin/t-eng-31fix at the hash in the lead's go message, --no-ff, never
+rebased, never force-pushed. That head already holds main d64312fb2, release-0.10.6 0721eec5e, t-eng-reds eeab43867 and Matt's
+test-link code 7b07986ea (CHECKED with git merge-base). NOTHING ELSE MERGES: not the 3-3 pieces (t-eng-33b); one level at a time.
+
+THE JOB, in order:
+1. `npx tsx tools/engine/registrycheck.ts` on the merged head (seconds); then `npx tsc --noEmit -p .`. A miss: stop, tell the lead.
+2. Lists and lock. `npx tsx tools/engine/seedlist.ts 3-1 --check` (ENG-31FIX rebuilt that list; you do NOT rebuild it). Then the lock
+   against main: no pushed lock of main d64312fb2 exists (the newest is tools/engine/lockall-main-0.9.6.json, too old), so make
+   one: `npx tsx tools/engine/lockall.ts --out <file>` on a worktree at origin/main d64312fb2 and on the merged head (check the tool's
+   own usage line first), then lockdiff; push both files with the report. Name every stage that changed. Expected: 3-1 (both settings), 3-2 (new, direct) and the
+   changes release-0.10.6 already carries over main (git diff origin/main 0721eec5e; name them by stage: the lead's notes say 1-4 and
+   1-8). Anything else moved: STOP and tell the lead.
+3. What's New. The version stays 0.10.6. Rewrite its top entry in src/game/whatsNew.ts: the date is the ship day from `date`; 3 to 8
+   lines, each 90 characters or fewer, player words a kid can read, Pokey's voice like the lines there now. It must cover 3-1, 3-2
+   and anything a player would notice from step 2's list. CHECK EVERY CLAIM AGAINST THE CODE ON THE HEAD, by file and line. One to
+   check first: "Dot shows me how to climb down a tree" (w3-root-down and w3-cap-down left 3-1's pool today: is the tip still met in
+   3-1, on both settings?). Send the lines and the claim checks to the lead; WAIT for his word (no line of Dot's or Pokey's speech in
+   the game changes here). Run nothing slow while you wait.
+4. FREEZE: commit, push, send the lead the head. Every check below runs on that exact head. A fix after this means a new head and
+   the checks it can affect run again on it.
+5. THE FULL SET, every check by name (gates.md; CI's list is .github/workflows/gates.yml on the head; cite a step by its command):
+   a. On GitHub, first wave: dispatch gates.yml on this branch:
+      `gh api -X POST repos/mshaffe1111/Sloths-Adventure-/actions/workflows/gates.yml/dispatches -f ref=release-0.10.6`.
+      It runs gates, drawcheck, seedplan + seedlists, paintcheck and rolled as CI runs them. Find the run, check its head_sha IS the
+      frozen head, read every job's result. If the dispatch is refused, run each of those jobs here instead, by its command text.
+      NEVER dispatch deploy.yml: its publish job has no main-only guard and would put this branch on the live site.
+   b. Here: the deploy's unit suite (deploy.yml's test job, its file globs in plain bash; print `ls $SUITE | wc -l` first and check
+      it). Split it 12 ways (--test-shard=k/12) so no job nears the 2-hour background limit; two at a time; each in the background
+      with its log in a .txt ending `EXIT n`; never cut. Every shard's totals add up to the file count.
+   c. methods/release.md step 6's pinned-roll list (the grep over src and tools): the tools files in it are not in (b).
+   d. `BASE_PATH=/Sloths-Adventure-/ npx vite build` then chunkcheck; `npm run build:store`; PLAY-STORE-RULES.md section 6, each
+      line: checked how, or not touched by this release and why.
+   e. methods/release.md step 4b: the seed-list shards' times per list on THIS candidate's shard plan against gates.yml's limit; name
+      any job within 20% of it.
+6. A red: fix it at its root on the candidate if it is small and yours (then step 4's rule); otherwise stop and tell the lead with the
+   log. Never loosen, skip or re-pin.
+7. The test page: `python3 tools/testlink/build.py "0.10.6 candidate: 3-1 + 3-2"`, `node tools/testlink/smoke.mjs` ('smoke: OK'),
+   then open the built game at 3-1 and 3-2 on both settings, upright (390x844) and sideways (844x390): 0 page errors, a still each.
+   Do NOT publish it: the lead publishes, after he plays both to the exit.
+
+CHECKPOINTS to the lead (session_01FhBbYNaMzqjyr4Y3Ldjhke): after step 2 (the changed-stage list), step 3 (the lines; wait), step 4
+(the head and the GitHub run id), every 30 minutes one line of counts, and the end. READ YOUR MESSAGE QUEUE between every step.
+REPORT: reference/qa-reports/REL-31/REPORT.md, one page, the exact next step at the top: the check table (each check, its counts line,
+EXIT n or the GitHub job's result), the head, the stills. Every claim CHECKED (how) or NOT RUN. A run cut short is CUT, never a result.
+
+CLOCK: budget 6 hours from the go message (the suite is most of it); checkpoint at each step; hard stop 8 hours after the go. No
+foreground wait over 4 minutes: long runs go in the background, with a wake every 8 minutes (your container is reclaimed after about 20
+minutes with no turn running). Every time you write comes from `TZ=America/New_York date`, never typed.
