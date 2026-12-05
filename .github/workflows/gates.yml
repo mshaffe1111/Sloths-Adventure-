@@ -19,7 +19,9 @@ permissions:
 jobs:
   gates:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # 30, not 25 (REL-31, 12-05): record run 47565268323 took 19.0 min (clipcheck alone 754 s), 76% of 25; deploy.yml's publish needs this job.
+    # A time cap, not what the checks prove: every step still runs, and a cut is never a pass
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -123,7 +125,9 @@ jobs:
     # cancelled at 25 min mid 2-4 with every list so far PASS; balancing the shards by measured time is R-165.352
     # 90, not 45 (REL-31, 12-05): 3-1's list check alone ran over 35.3 min on a GitHub runner (run 47558867538, cut at 45). A time cap,
     # not what the check proves: every listed seed is still checked; 3-1 now checks in a shard of its own (registrycheck.ts CI_LIST_MINUTES)
-    timeout-minutes: 90
+    # 120, not 90 (REL-31, 12-05): record run 47565268323's 3-1 list check alone took 72.1 min (job 73.0, 81% of 90); deploy.yml's publish
+    # needs this job, so a slow runner must not cut it. A time cap: every listed seed is still checked, and a cut is never a pass
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:

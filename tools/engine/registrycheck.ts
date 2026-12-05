@@ -132,13 +132,13 @@ export const SHARD_LISTS = 4;
  * Each list's `seedlist.ts <id> --check` time on a GitHub runner, in minutes: the shards are balanced by TIME, not by seed count (R-165.352;
  * REL-31, the lead's ruling 12-05). Measured from the '== <id>' and 'PASS' log lines of the seedlists jobs of candidate run 47558867538
  * (release-0.10.6, 12-05, shards 2-5); 1-1, 2-1 and 2-6, which that run did not reach, from main's deploy run 46190342997 (0.10.5).
- * 3-1: that run's shard 5 was cut by the job's 45-min cap after 35.3 min inside 3-1's check, so 36 is a FLOOR, not its time.
+ * 3-1: 73, measured on record run 47565268323 (12-05: its list check alone 72.1 min, the job 73.0); run 47558867538 had cut it at 35.3.
  * A list not here weighs DEFAULT_LIST_MINUTES; re-measure from a run's seedlists logs when a list is added or rebuilt.
  */
 export const CI_LIST_MINUTES: Readonly<Record<string, number>> = {
   '1-1': 3.7, '1-2': 1.0, '1-3': 0.7, '1-4': 1.8, '1-5': 2.3, '1-6': 13.9, '1-7': 4.8, '1-8': 0.6, '1-9': 3.2,
   '2-1': 6.7, '2-2': 0.4, '2-3': 0.3, '2-4': 6.8, '2-5': 0.4, '2-6': 0.7, '2-7': 0.5, '2-9': 1.1,
-  '3-1': 36,
+  '3-1': 73,
 };
 /** a list with no measured time: the mean of a list's check measured 11-28 (methods/gates.md, gate 8) */
 export const DEFAULT_LIST_MINUTES = 2.4;
