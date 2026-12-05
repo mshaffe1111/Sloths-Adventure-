@@ -1,6 +1,15 @@
 # ENG-REDS: t-w3's reds (engine line). Branch t-eng-reds, base origin/t-w3 51f08d53d (code 7b07986ea)
 
-## EXACT NEXT STEP (the lead)
+## THE LEAD'S RULINGS (9:58 PM ET, Fri Dec 4; as given)
+- red 11 REAL: option A refused; tomorrow's 3-1 lane lands the head-room fix and adds the entry-79 fixture as a second case;
+- red 6 REAL: tomorrow's 3-1 lane, same single list re-prove;
+- :85 whole-world read ACCEPTED (threshold unchanged, both reads printed);
+- :180 '>=' REFUSED: count every stage's forks with the strict '>', next lane;
+- red 8: add a loop over every DIRECT_LEVELS layout.
+NOT DONE BY ME (stopped at Matt's 10 PM wrap): none of the five is applied. Still RED on ff7a5aa0's code: towerWallOn x2, w3Tower
+tests 4 and 5, stageQuality :85 and :180. The patches and the entry-79 fixture are in probes/ (red11-*).
+
+## EXACT NEXT STEP (written before the rulings; the rulings above win)
 1. **Rule on three reds I stopped on** (each has the facts and my recommendation below): red 11 towerWallOn, red 6 w3Tower, red 7
    stageQuality :85 and :180. They are still RED on this branch: 2 + 2 + 2 tests. Nothing was loosened to hide them.
 2. **Read the test diffs** (table "Tests I edited"): `git diff 51f08d53d..t-eng-reds -- '*.test.ts' '*.test.mjs'`.
@@ -100,7 +109,10 @@ reversed`, said plainly to be one fork weaker. **(B)** retune the old generator 
   letGoBeat, w3Fern32, w3Row32, w3ThornGaps31, w3Teach31, w3ShaftDrops31, w3Descent31, w3Dark31, w3Row31, w3Sky31, w3.test):
   `# tests 78 # pass 78 # fail 0` EXIT 0, clean worktree at 8ca5ae19 (logs/importers-libstage-8ca5ae19.txt). ciTests.test 4/4;
   knowncheck PASS. timecheck: NOT RUN (it refuses a shallow clone; CI checks out the full history).
-- `seedlist 3-1 --check`: CHECK_COUNTS.
+- `seedlist 3-1 --check` on 0cf780ce (engine and list as the final head's): CUT at 10:04 PM on the lead's stop, 70 min in. Printed
+  before the cut: `the finish probe ...: 0 of 100 listed seeds refused ('no way to the exit'), 905 s`; climb-down floors 100 of 100
+  on both settings (REPORTED line). NOT printed: the verdicts count and the final 'PASS (100 seeds, each clean on both settings)'.
+  So 100/100 on both settings is NOT CHECKED by me (logs/seedlist-check-3-1-0cf780ce-CUT.txt).
 
 ## Found, not mine
 - The draft row 'w3-32' (no stage is built from it): 'still' on no laid tip socket on 10 of 16 rolls (READY-32 §4 D1) and a top-up
@@ -118,4 +130,4 @@ reversed`, said plainly to be one fork weaker. **(B)** retune the old generator 
 - Before fixing a red fixture, lock the fix: a general rule that is right can still move a proven list (red 11).
 
 ## Clock and cost
-Started 8:11 PM ET Fri Dec 4. Checkpoints to the lead at 8:19, 8:36 (red 11 stop) and 8:51 PM. FINISH_LINE
+Started 8:11 PM ET Fri Dec 4. Checkpoints to the lead at 8:19, 8:36 (red 11 stop) and 8:51 PM. Stopped 10:04 PM ET on the lead's stop: 1 h 53 min of a 2 h budget. Cost: get_session gives no dollar figure. One time I stamped a message without reading the clock (8:19 PM sent as '8:54'); corrected to the lead the same minute.
