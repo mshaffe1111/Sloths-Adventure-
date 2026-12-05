@@ -15,7 +15,10 @@ Today's full log until 5:25 PM: `reference/archive/status/2026-12-04-log.md`. Ye
 - ENG-REDS session_01FhBbYJzrXcqmVoinDKPCvk (Fable high), started 8:11 PM from t-w3 51f08d53d, branch t-eng-reds, brief
   `briefs-1204/eng-reds.txt`: every named red to green without loosening (REAL fix red-first, or OLD-FACT read from today's roll
   with an assertion at least as strong; the lead reads every test diff), plus drawcheck failing on nothing measured. Checkpoint
-  ~8:56 PM, budget ~10:11 PM, hard stop ~10:41 PM.
+  ~8:56 PM, budget ~10:11 PM, hard stop ~10:41 PM. 8:19 PM early note: red 1 drawcheck DONE, REAL, 968024736 (ACCEPTED, CHECKED by the
+  lead: diff, 4-case test, 9-9-nosuch EXIT 2); red 2 finishProbe OLD-FACT, re-plant by property (conditions sent 8:21 PM); red 11
+  towerWallOn: the cause is rule 4's `q.pit !== 'hurt'`, not bedLip (REPORTED); w3Sig in progress. Its note carried a typed time
+  ('8:54 PM'): corrected by the lead.
 - REL-W3 session_01FhBbYMXTrDT7rqkoKmkRDR (Opus xhigh), t-w3 7b07986ea (+ logs): sky fix merged 6:28 PM (tsc, veilVignette 6/6,
   weatherDrift 4/4, drawcheck 3-1 + 3-1-sky all four played, PASS). STEP 5 STARTED 6:30 PM: the whole suite, six shards, frozen at
   7b07986ea (60-90 min). 7:26 PM shards 1-3 done (681/683, 816/821, 919/921), every red labelled (REPORTED by REL-W3; shard 2's log
