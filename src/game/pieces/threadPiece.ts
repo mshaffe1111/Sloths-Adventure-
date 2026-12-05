@@ -14,7 +14,7 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Vine } from '../types.ts';
 import { addDarkLight, darkZoneAt, darkZones, type DarkLight as Light } from './darkLights.ts';
-import { BeatReader, footBeat } from '../footBeat.ts';
+import { BeatReader, footBeat, type FootBeat } from '../footBeat.ts';
 import { THREAD, fuseDist, fuseReach, newSway, swayKick, swayStep, takeFuseCues, threadHang, threadKnots, threadLen, threadSpan, threadWorms, type Fuse, type Sway, type Thread } from '../thread.ts';
 import { drawThread, type ThreadShow } from '../threadArt.ts';
 
@@ -32,6 +32,8 @@ interface Run {
   th: Thread;
   sway: Sway;
   foot: BeatReader | null;
+  /** the footfall beat itself (its `weight` and `walking` are read as it stands) */
+  beat: FootBeat | null;
   /** a clock beat: was it 'on' last step, and in which cycle */
   wasOn: boolean;
   cycle: number;
@@ -79,8 +81,9 @@ export class ThreadPiece implements StagePiece {
       const beat = th.beat;
       // (the clock is read once here so a thread on a clock the stage does not have fails at the start, not mid-play)
       const on = beat && 'clock' in beat ? host.clock.read(beat.clock, beat.shift ?? 0) : null;
+      const fb = beat && 'foot' in beat ? footBeat(stage, beat.foot) : null;
       return {
-        th, sway: newSway(i % 2 ? -1 : 1), foot: beat && 'foot' in beat ? new BeatReader(footBeat(stage, beat.foot)) : null,
+        th, sway: newSway(i % 2 ? -1 : 1), foot: fb ? new BeatReader(fb) : null, beat: fb,
         wasOn: on?.phase === 'on', cycle: on?.cycle ?? 0, flash: 0, vine, fuse, lights, whole: th.look !== 'dark',
         worms: threadWorms(th), knots: threadKnots(th),
       };
@@ -115,9 +118,12 @@ export class ThreadPiece implements StagePiece {
     }
     for (const r of this.runs) {
       const beat = r.th.beat;
-      if (r.foot) {
-        for (let n = r.foot.takeSteps(); n > 0; n--) swayKick(r.sway);
+      // (a walker that says it has stopped: `walking` false on a beat something writes, `every` above 0)
+      let stopped = false;
+      if (r.foot && r.beat) {
+        for (let n = r.foot.takeSteps(); n > 0; n--) swayKick(r.sway, r.beat.weight);
         if (r.foot.takeFlashes()) r.flash = THREAD.flash;
+        stopped = !r.beat.walking && r.beat.every > 0;
       } else if (beat && 'clock' in beat) {
         const c = host.clock.read(beat.clock, beat.shift ?? 0);
         const on = c.phase === 'on';
@@ -125,7 +131,7 @@ export class ThreadPiece implements StagePiece {
         r.wasOn = on;
         r.cycle = c.cycle;
       }
-      swayStep(r.sway, dt);
+      swayStep(r.sway, dt, stopped);
       if (r.flash > 0) r.flash = Math.max(0, r.flash - dt);
       if (r.fuse && !r.whole) {
         const reach = this.reach(r.fuse, host);

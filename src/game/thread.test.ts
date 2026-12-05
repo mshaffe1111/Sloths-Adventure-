@@ -84,6 +84,36 @@ test('the swing: one kick rocks it over and back and it is at EXACTLY 0 within i
   }
 });
 
+test("the beat's weight and its stop: a stamp swings it harder than a step and a half-step less (capped); a walker that says it stopped stills it sooner", () => {
+  const peak = (weight?: number) => {
+    const s = newSway();
+    swayKick(s, weight);
+    let top = 0;
+    for (let i = 0; i < 60; i++) { swayStep(s, DT); top = Math.max(top, Math.abs(s.a)); }
+    return top;
+  };
+  const step = peak(1), half = peak(0.5), stamp = peak(2);
+  assert.equal(peak(), step);
+  assert.equal(peak(0), step, 'a beat that gives no weight (0) is a step');
+  assert.ok(half < step * 0.6 && half > step * 0.4, `a half-step ${half.toFixed(3)} rad, a step ${step.toFixed(3)}`);
+  assert.ok(stamp > step * 1.7 && stamp <= THREAD_SWING.max, `a stamp ${stamp.toFixed(3)} rad, a step ${step.toFixed(3)}, the cap ${THREAD_SWING.max}`);
+  assert.equal(peak(50), stamp, 'no weight swings it harder than a stamp');
+  // the stop: from the widest of a stamp's swing, the frames to dead still, free and told the walker has stopped
+  const rest = (stopped: boolean, weight: number) => {
+    const s = newSway();
+    swayKick(s, weight);
+    let n = 0;
+    while (!(s.a === 0 && s.v === 0) && n < 300) { swayStep(s, DT, stopped); n++; }
+    return n * DT;
+  };
+  for (const w of [0.5, 1, 2]) {
+    const free = rest(false, w), told = rest(true, w);
+    assert.ok(free <= THREAD_SWING.settle, `weight ${w}: free, still in ${free.toFixed(2)} s (settle ${THREAD_SWING.settle})`);
+    assert.ok(told <= THREAD_SWING.stopSettle && told < free, `weight ${w}: told it stopped, still in ${told.toFixed(2)} s (stopSettle ${THREAD_SWING.stopSettle}; free ${free.toFixed(2)})`);
+  }
+  console.log(`thread swing by weight: half-step ${half.toFixed(3)} / step ${step.toFixed(3)} / stamp ${stamp.toFixed(3)} rad; dead still after a stamp in ${rest(false, 2).toFixed(2)} s free, ${rest(true, 2).toFixed(2)} s once the walker says it stopped`);
+});
+
 test('a held thread hangs straight from the roof to his hands and only its tail swings; a free one bends more toward its tail', () => {
   const th = { top: 500, bottom: 760, hang: 70 };
   assert.equal(threadDx(th, 430, 0.1), 0, 'tied at the roof');
@@ -268,6 +298,23 @@ test("on a creature's FOOTFALLS: a swing a step, dead still in stops of any leng
       console.log(`thread swing on footfalls (${s}): walk frames moving ${walkMoving}/${walkFrames}, stop frames dead still ${stopStill}/${stopFrames}`);
       assert.ok(walkFrames === 120 && walkMoving === walkFrames, `${s}: swinging on every counted frame of the walk (${walkMoving}/${walkFrames})`);
       assert.ok(stopFrames > 150 && stopStill === stopFrames, `${s}: dead still on every frame of every stop (${stopStill}/${stopFrames})`);
+      // a walker that writes all its fields: a STAMP (weight 2) swings harder than its steps did, and once it says it has stopped
+      // (`walking` false, `every` set) the threads are dead still inside THREAD_SWING.stopSettle
+      const top = () => Math.max(...runs.map((r) => Math.abs(r.sway.a)));
+      let stepTop = 0, stampTop = 0;
+      Object.assign(beat, { walking: true, every: 0.7, next: 0.7, weight: 1, x: 900 });
+      beat.steps++; beat.at = sim.t;
+      for (let i = 0; i < 30; i++) { sim.frame(); stepTop = Math.max(stepTop, top()); }
+      beat.weight = 2;
+      beat.steps++; beat.at = sim.t;
+      for (let i = 0; i < 6; i++) { sim.frame(); stampTop = Math.max(stampTop, top()); }
+      Object.assign(beat, { walking: false, next: Infinity });
+      let toRest = -1;
+      for (let i = 1; i <= 60; i++) { sim.frame(); stampTop = Math.max(stampTop, top()); if (toRest < 0 && still()) toRest = i * DT; }
+      console.log(`thread on a full beat (${s}): step ${stepTop.toFixed(3)} rad, stamp ${stampTop.toFixed(3)} rad; dead still ${toRest.toFixed(2)} s after the walker said it stopped`);
+      assert.ok(stampTop > stepTop * 1.5, `${s}: a stamp (${stampTop.toFixed(3)}) swings harder than a step (${stepTop.toFixed(3)})`);
+      assert.ok(toRest > 0 && toRest <= THREAD_SWING.stopSettle, `${s}: still ${toRest.toFixed(2)} s after the stop (stopSettle ${THREAD_SWING.stopSettle})`);
+      Object.assign(beat, { walking: false, every: 0, weight: 0 });
       // a rumble: every thread on the beat flashes for THREAD.flash, and does not swing for it
       beat.flashes++;
       sim.frame();

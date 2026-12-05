@@ -90,23 +90,32 @@ export const THREAD = {
  * rate (rad/s) and `z` its damping (a share of critical) carry it over and back once and let it die. At rest (under `restA` rad and
  * `restV` rad/s) it is put at exactly 0: "dead still". With these numbers a thread is at rest THREAD_SWING.settle s after the last
  * step at the latest (thread.test.ts measures it), so a creature's stop reads as stillness for all but its first moment.
+ * A walker that SAYS it has stopped (footBeat.ts `walking` false) damps it by `stopZ` instead: at rest `stopSettle` s after it said so.
  */
-export const THREAD_SWING = { kick: 1.5, w: 9.5, z: 0.42, restA: 0.004, restV: 0.05, settle: 1.0, max: 0.3 } as const;
+export const THREAD_SWING = { kick: 1.5, w: 9.5, z: 0.42, stopZ: 0.8, restA: 0.004, restV: 0.05, settle: 1.0, stopSettle: 0.6, max: 0.3 } as const;
 
 export interface Sway { a: number; v: number; /** which way the next kick goes */ way: 1 | -1 }
 
 export const newSway = (way: 1 | -1 = 1): Sway => ({ a: 0, v: 0, way });
 
-/** one beat lands: the thread is kicked (the way alternates, so it rocks over and back with a walk) */
-export function swayKick(s: Sway): void {
-  s.v += THREAD_SWING.kick * s.way;
+/**
+ * one beat lands: the thread is kicked (the way alternates, so it rocks over and back with a walk). `weight`: how heavy the landing was
+ * (footBeat.ts: 1 a step, 0.5 a half-step, 2 a stamp; a beat that does not say, 0, is a step): a stamp swings it harder, a half-step less
+ */
+export function swayKick(s: Sway, weight = 1): void {
+  const k = weight > 0 ? Math.max(0.5, Math.min(2, weight)) : 1;
+  s.v += THREAD_SWING.kick * k * s.way;
   s.way = s.way === 1 ? -1 : 1;
 }
 
-/** one fixed step of the swing (semi-implicit: stable at the game's 30 steps a second) */
-export function swayStep(s: Sway, dt: number): void {
+/**
+ * one fixed step of the swing (semi-implicit: stable at the game's 30 steps a second). `stopped`: its beat's walker says it has stopped
+ * (footBeat.ts `walking` false, with a walker): the swing is damped harder (THREAD_SWING.stopZ), so the stop reads as stillness sooner
+ */
+export function swayStep(s: Sway, dt: number, stopped = false): void {
   if (s.a === 0 && s.v === 0) return;
-  const { w, z, restA, restV, max } = THREAD_SWING;
+  const { w, restA, restV, max } = THREAD_SWING;
+  const z = stopped ? THREAD_SWING.stopZ : THREAD_SWING.z;
   s.v += (-w * w * s.a - 2 * z * w * s.v) * dt;
   s.a += s.v * dt;
   if (s.a > max) s.a = max;

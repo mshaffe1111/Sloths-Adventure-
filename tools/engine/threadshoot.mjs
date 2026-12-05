@@ -132,7 +132,7 @@ try {
       if (setting === 'normal') {
         // the far pair: open as it appears, then narrowing as it slides away
         // (upright shows about 380 px ahead of him: he stands where the pair is on the screen)
-        await stand(3760 - (orient.id === 'upright' ? 290 : 400), 250, 2600);
+        await stand(3760 - 400, 250, 2600);
         await until(() => { const ep = window.__engine().pieces.find((p) => p.kind === 'eyes'); return ep.runs[1].phase === 'there' && ep.at(1).lid < 0.02; });
         await shot('11-eyes-open');
         await stand(3760 - 190, 250, 34);

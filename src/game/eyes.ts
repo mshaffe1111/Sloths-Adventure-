@@ -3,6 +3,10 @@
  * no hit box, hurts nothing, sees nothing and blocks nothing. It rests open, half or shut, blinks on its own count, and when he comes
  * near it narrows, slides away into the dark and is gone.
  *
+ * FAR BACK (the lead, 12-05): drawn behind the playfield on a layer that scrolls slower than his ground (eyeDrawnX), small and dim.
+ * It is laid only where the backdrop is dark: the catalog picture carries a dark patch round the eyes whose rim shows on a lit wall
+ * (the painted blink job cleans it; nothing here paints over it).
+ *
  * Pure: where the lids and the pair stand at a moment (the piece steps it, pieces/eyesPiece.ts; eyesArt.ts draws it). The picture is
  * the catalog's w3-props#catEyes (one pose, open); half and shut are a lid drawn over it until the painted blink lands.
  */
@@ -14,8 +18,12 @@ export interface EyePair {
   /** the middle of the pair (world px) */
   x: number;
   y: number;
-  /** drawn width (px). Unset: EYES.w, the catalog's size against Pokey (0.42 of his height tall) */
+  /** drawn width (px). Unset: EYES.w, a third of the catalog's near size: far back, about a third of Pokey's head */
   w?: number;
+  /** how far back: the share of his ground's scroll it moves by along the way (1: with his ground; 0.5: half as fast, a layer well
+   *  behind). Unset: EYES.depth. It is drawn BEHIND every floor and wall, and on screen it drifts up to (1 - depth) x half a screen
+   *  either side of `x`: lay it over open, dark backdrop that wide */
+  depth?: number;
   /** how it rests between blinks. Unset: open */
   pose?: EyePose;
   /** it blinks every this many seconds (unset: EYES.every; 0: never), first after `offset` s */
@@ -28,8 +36,16 @@ export interface EyePair {
 }
 
 export const EYES = {
-  /** the pair's drawn width (px): w3-props#catEyes 200x105 at 70 wide is 37 px tall, 0.42 of Pokey (the catalog's row) */
-  w: 70,
+  /** the picture's NEAR width (px): w3-props#catEyes 200x105 at 70 wide is 37 px tall, 0.42 of Pokey (the catalog's row; the ring's
+   *  leap draws it so, engine.ts drawRingDrops), and the share of it a pair far back is drawn at (the lead, 12-05: "about a third of
+   *  his head", so a player never takes it for a creature on his path) */
+  near: 70,
+  back: 0.34,
+  /** the pair's drawn width far back (px): near x back */
+  w: 24,
+  /** it scrolls at this share of his ground's speed (a layer well behind the playfield), and is drawn this solid (dimmer than the cast) */
+  depth: 0.5,
+  dim: 0.82,
   /** a blink: the lids close over `down` s, stay shut `shut` s, open over `up` s */
   down: 0.09,
   shut: 0.07,
@@ -39,8 +55,9 @@ export const EYES = {
   /** it opens over this long when it appears, and slides away over this long (s) */
   open: 0.5,
   leave: 1.1,
-  /** its light in the dark (zones.ts lights, `far`: it shows the eyes and never lights him), px */
-  glow: 46,
+  /** its opening in the dark (zones.ts lights, `far`), px at EYES.w: a hole just round the two eyes, so they glow and light nothing
+   *  (not the cave behind them, not him) */
+  glow: 17,
 } as const;
 
 /** how far the lids are closed at rest in a pose (0 open .. 1 shut) */
@@ -108,3 +125,9 @@ export function eyeShow(e: EyePair, r: EyeRun, out: EyeShow): EyeShow {
   out.alpha = 1 - s * s;
   return out;
 }
+
+/**
+ * where a thing far back is drawn (world px on one axis) when the view's middle is at `mid`: at its own place when the view is centred
+ * on it, and otherwise moved toward the view's middle, so it crosses the screen at `depth` of the speed his ground does
+ */
+export const eyeDrawn = (at: number, mid: number, depth: number): number => at + (mid - at) * (1 - depth);
