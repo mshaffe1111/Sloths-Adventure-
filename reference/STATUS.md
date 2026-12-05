@@ -57,7 +57,10 @@ Today's full log until 5:25 PM: `reference/archive/status/2026-12-04-log.md`. Ye
   wall run-on; new). SHARD 4 GREEN 809/809, exit 0, 8:12 PM (CHECKED by the lead: shard-4.txt). 8:29 PM shards 5 and 6 CUT at the job's 2-hour cap
   (3 shards + bisects on 4 cores; 5 had 389 ok / 11 not ok incl. 1 todo, 6 had 185 ok / 0; no EXIT: not a result, REPORTED). 8:31 PM
   RE-RUNNING 5 and 6 alone, each its own 2-hour job, same frozen 7b07986ea. 9:16 PM: still running (CHECKED, bec30e5cd): 5 at
-  389 ok / 11 not ok, the same 10 labelled reds + 1 todo; 6 at 185 ok / 0; no EXIT yet. The line: one line = 3-1 (thorn fix + filled list 781f2dd8,
+  389 ok / 11 not ok, the same 10 labelled reds + 1 todo; 6 at 185 ok / 0; no EXIT yet. 9:17 PM SHARD 6 DONE (REPORTED): 795 tests, 784 pass,
+  10 FAIL, 1 todo, EXIT 1. TEN NEW REDS: darkBots :611 :680 :706; lureBots :91 :105 :119 :131 :187 x2 ('skill on: rang false');
+  w1Chain :171 (WORLD 1, 'no painted thorn hollow under the chain'). 9:18 PM: REL-W3 labels them by 9:50 PM, w1Chain first: does that
+  World 1 stage build byte-identical on t-w3 and main (did t-w3 move a shipped level?). The line: one line = 3-1 (thorn fix + filled list 781f2dd8,
   stand-in seed 7) + direct 3-2 + the stump fix + t-eng-route + t-tape31 (merged 1f735659f). Naming the reds, no test edited:
   standIn31 fixed by the re-pick; libstage test 2 red only on the old list; libstage test 3 red on both = INHERITED (red on 56831c3f2 too,
   same extras; its 'clean' skips the finish probe: tool gap; no base run, 5:27 PM); w3Sig31 3/4 + w3Sig31t 4/5 = thorn (34861eb7c); w3Tower 11/13 = INHERITED (same two reds, same text, on
