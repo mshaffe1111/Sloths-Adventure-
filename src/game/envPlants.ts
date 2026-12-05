@@ -15,6 +15,7 @@
  */
 import { tone, mix, lighten, darken, rgba, type RNG, type Tone } from './artKit.ts';
 import { fernFrond } from './flora.ts';
+import { glowCopies, glowScale, pickGlow } from './glow.ts';
 import { leaf, bromeliad } from './rainforest.ts';
 import type { Look } from './scenery.ts';
 
@@ -37,34 +38,15 @@ const bead = (ctx: CanvasRenderingContext2D, x: number, y: number, rr: number) =
   ctx.ellipse(x, y, rr, rr * 1.4, 0, 0, TAU);
   ctx.fill();
 };
-// A glow dot is a baked glow of its colour (made once per colour), drawn at its alpha: the same fall-off as the radial gradient it was,
-// without a new gradient every frame (PERFORMANCE-RULES.md §2.3). (rgba(col, a) to rgba(col, 0) is col's glow scaled by a.)
-const glowPics = new Map<string, HTMLCanvasElement | null>();
+// A glow dot is a baked glow of its colour (made once per colour, in halving sizes: glow.ts), drawn at its alpha: the same fall-off
+// as the radial gradient it was, without a new gradient every frame (PERFORMANCE-RULES.md §2.3). (rgba(col, a) to rgba(col, 0) is
+// col's glow scaled by a.) On the engine's canvas it is drawn from the copy nearest its size on the screen (§8.1); anywhere else
+// (a bake) from the largest, as it always was.
 const GLOW_PX = 128;
-function glowPic(col: string): HTMLCanvasElement | null {
-  let c = glowPics.get(col);
-  if (c !== undefined) return c;
-  c = null;
-  if (typeof document !== 'undefined') {
-    c = document.createElement('canvas');
-    c.width = c.height = GLOW_PX;
-    const g = c.getContext('2d');
-    if (g) {
-      const h = GLOW_PX / 2;
-      const gr = g.createRadialGradient(h, h, 0, h, h, h);
-      gr.addColorStop(0, rgba(col, 1));
-      gr.addColorStop(1, rgba(col, 0));
-      g.fillStyle = gr;
-      g.fillRect(0, 0, GLOW_PX, GLOW_PX);
-    } else c = null;
-  }
-  glowPics.set(col, c);
-  return c;
-}
 const glowDot = (ctx: CanvasRenderingContext2D, x: number, y: number, rad: number, col: string, a: number) => {
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  const pic = glowPic(col);
+  const pic = typeof document === 'undefined' ? null : pickGlow(glowCopies(col, 'orb', GLOW_PX), rad * 2 * glowScale(ctx));
   if (pic) {
     ctx.globalAlpha *= Math.max(0, Math.min(1, a));
     ctx.drawImage(pic, x - rad, y - rad, rad * 2, rad * 2);

@@ -15,7 +15,7 @@ import { dotPropsReady, drawPiece } from './dotFlightArt.ts';
 import { drawFx, fxFrame } from './bossFx.ts';
 import { BOSS_FX } from './bossFxData.ts';
 import { drawLeafBit } from './leafSprites.ts';
-import { glowPic } from './glow.ts';
+import { glowCopies, glowPic, glowScaleNow, pickGlow } from './glow.ts';
 import { drawSoftShadow } from './w4Grit.ts';
 
 const hash = (n: number) => {
@@ -192,7 +192,8 @@ function drawCloud(ctx: CanvasRenderingContext2D, z: Zone, st: ReturnType<typeof
   ctx.globalAlpha = 1;
   // glittering spores: each a tiny soft glow, twinkling (the pre-rendered glow, no square)
   if (st.phase === 'active') {
-    const pic = glowPic('#fdf6b2', 'fly');
+    // (each from the copy of its glow nearest its size on the screen: a 64 px glow drawn 8 px across was squeezed 10x a dot, glow.ts)
+    const copies = glowCopies('#fdf6b2', 'fly'), k = glowScaleNow(ctx);
     const m = Math.round(w / 14);
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
@@ -202,7 +203,7 @@ function drawCloud(ctx: CanvasRenderingContext2D, z: Zone, st: ReturnType<typeof
       const y = z.baseY - 12 - (((t * (14 + s * 22) + s * 400) % h) );
       const r = 4 + 2 * Math.sin(t * 5 + i * 2.1);
       ctx.globalAlpha = 0.9 * st.strength;
-      ctx.drawImage(pic, x - r, y - r, r * 2, r * 2);
+      ctx.drawImage(pickGlow(copies, r * 2 * k), x - r, y - r, r * 2, r * 2);
     }
     ctx.restore();
   }

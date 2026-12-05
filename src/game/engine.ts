@@ -126,6 +126,7 @@ import { heard, NOISE } from './noise.ts';
 import { mayRegrow, regrowDelay } from './regrow.ts';
 import { skyWake, skyZoom, skyPull, skyBloom, skyHoles, skyLook, skyShade, skyFootings, skyLetGo, type SkyState } from './glowSky.ts';
 import { drawGlowSky } from './glowSkyArt.ts';
+import { glowView } from './glow.ts';
 import { zoneEffect, windPush, zoneDrag, columnHit, inZone, ventLift, drowsyLevel, drowsySpeed, drowsyJump, glowHoleR, glowHoleA, GLOW_STILL, GLOW_REACH, glowReaches, clockGlow, litRing } from './zones.ts';
 import { drawGlowworm, drawThornVine, drawW3Decor, drawW3Fern, drawW3Piece, GLOWWORM_H, w3FernHeight } from './w3Art.ts';
 import { inReach, VINE, vinePeriod, vinePhase, vineSees } from './thornVine.ts';
@@ -7746,6 +7747,8 @@ export class GameEngine {
     if (this.pieces.length) drawPieces(this.pieces, ctx, 'under', this.pieceHost);
     if (!paintedGround) drawBack();
     // Render In-World Trees, Vines and Platforms
+    // (the world's glows are drawn from the baked copy nearest their size on the screen, at this frame's scale: glow.ts)
+    glowView(ctx, dpr * this.zoom);
     if (ownScene && lair) drawLairObjects(ctx, lair, this.platforms, this.vines, this.currentStage.trees, this.camera, this.gameTime);
     else renderWorldObjects(
       ctx,
@@ -7757,6 +7760,7 @@ export class GameEngine {
       this.gameTime,
       this.platforms
     );
+    glowView(null);
     // the Spanish moss on a mossy liana (holding one is cover, 1-7 NEW 6), hanging from the rope where its swing puts it (w17Art.ts)
     for (const v of this.vines) {
       if (!v.mossy || v.vineType === 'tree_climb' || !this.onScreen(v.x, (v.topY + v.bottomY) / 2, (v.bottomY - v.topY) / 2 + 200)) continue;
