@@ -64,7 +64,8 @@ Today's full log until 5:25 PM: `reference/archive/status/2026-12-04-log.md`. Ye
   labels/): w1Chain :171 builds a TOY (toyCfg 5-7 + W1 chain sections), not a shipped stage; first bad 411f3f598 (ENG-THORN, Normal
   chain sections lose their thorn hollow) = THORN, for the next engine lane. SHIPPED WORLD 1 DID NOT MOVE on t-w3: lockall 1-1..1-10,
   80 builds identical on 8b9b7279a, 411f3f598, 7b07986ea. (main vs t-w3 differ on 1-4 and 1-8 through release-0.10.6's own line
-  0721eec5e, not on main yet: already known to that release.) The line: one line = 3-1 (thorn fix + filled list 781f2dd8,
+  0721eec5e: 3-1's release, never pushed (no PR after #81, CHECKED); t-w3
+  is built on it, so the next push carries those 1-4 and 1-8 changes too: list them in its release notes.) The line: one line = 3-1 (thorn fix + filled list 781f2dd8,
   stand-in seed 7) + direct 3-2 + the stump fix + t-eng-route + t-tape31 (merged 1f735659f). Naming the reds, no test edited:
   standIn31 fixed by the re-pick; libstage test 2 red only on the old list; libstage test 3 red on both = INHERITED (red on 56831c3f2 too,
   same extras; its 'clean' skips the finish probe: tool gap; no base run, 5:27 PM); w3Sig31 3/4 + w3Sig31t 4/5 = thorn (34861eb7c); w3Tower 11/13 = INHERITED (same two reds, same text, on
