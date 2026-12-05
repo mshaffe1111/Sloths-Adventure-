@@ -1,0 +1,81 @@
+draw check: 3-3, 3-95, 3-96 at q0, upright and sideways, 4 spots each
+[port 18:46:17] 3-3 port 47s 4 spots, 32 counted frames, 107 sites 
+[land 18:46:19] 3-3 land 49s 4 spots, 34 counted frames, 139 sites 
+[port 18:47:05] 3-95 port 48s 4 spots, 32 counted frames, 50 sites 
+[land 18:47:07] 3-95 land 48s 4 spots, 32 counted frames, 63 sites 
+[port 18:47:52] 3-96 port 47s 4 spots, 32 counted frames, 116 sites 
+[land 18:47:57] 3-96 land 49s 4 spots, 33 counted frames, 123 sites 
+
+✓ 3-3 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.47 (limit 7.5)
+    drawImageCalls 60.88 (limit 400)
+    fillStrokeCalls 546.75 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 3-95 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.23 (limit 7.5)
+    drawImageCalls 58.13 (limit 400)
+    fillStrokeCalls 21.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 3-96 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.18 (limit 7.5)
+    drawImageCalls 67.88 (limit 400)
+    fillStrokeCalls 354.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 0 (x 750) (reported; fails over 32)
+      src/game/w3Art.ts:68 (blit) 0.25/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+✓ 3-3 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.89 (limit 7.5)
+    drawImageCalls 96.22 (limit 400)
+    fillStrokeCalls 978.50 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 10.00 (limit 32)
+  note shrunkOver2_5x 10.00 at spot 3 (x 6750) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.97/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.03/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/frogLineArt.ts:96 (drawFrogs) 0.47/frame  | ctx.drawImage(pale, fr.x, fr.y, fr.w, fr.h, -fr.ax * FROG_K, -fr.ay * FROG_K, fr.w * FROG_
+      src/game/stageArt.ts:96 (blitAt) 0.26/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 3-95 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.95 (limit 7.5)
+    drawImageCalls 74.50 (limit 400)
+    fillStrokeCalls 686.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 4.00 (limit 32)
+  note shrunkOver2_5x 4.00 at spot 3 (x 1700) (reported; fails over 32)
+      src/game/frogLineArt.ts:96 (drawFrogs) 1.84/frame  | ctx.drawImage(pale, fr.x, fr.y, fr.w, fr.h, -fr.ax * FROG_K, -fr.ay * FROG_K, fr.w * FROG_
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 3-96 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.28 (limit 7.5)
+    drawImageCalls 100.88 (limit 400)
+    fillStrokeCalls 739.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 2.00 (limit 32)
+  note shrunkOver2_5x 2.00 at spot 0 (x 750) (reported; fails over 32)
+      src/game/w3Art.ts:68 (blit) 0.52/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.52/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 6 of 6 asked (scenario x orientation)
+
+PASS (170 s; raw results in /tmp/drawcheck-wKDUtk)
+EXIT 0
+Sat Dec  5 13:47:57 EST 2026
