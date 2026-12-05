@@ -80,7 +80,8 @@ export interface Zone {
    * darkness: the fireflies and lanterns that light the way (world px). World 3's glowworms are `sleep`ing lights: dark until Pokey stands
    * still near them for a moment (GLOW_STILL), then they wake one after another and stay lit (engine.ts). `id` names one for its threads.
    */
-  lights?: Array<{ x: number; y: number; r: number; sleep?: boolean; id?: number; clock?: LightClock }>;
+  lights?: Array<{ x: number; y: number; r: number; sleep?: boolean; id?: number; clock?: LightClock; /** a light that only SHOWS something far back
+   *  (an eye pair in the dark, eyes.ts): it opens the dark like any light and never lights him (litRing) */ far?: true }>;
   /**
    * darkness: the glowworms' dark (World 3: gen2/dark.ts glowZone, protoStage.ts glowDark and roomDark, kitStage.ts's light room), the
    * grotto's own air: a flag or an animal may stand in it (keepsClear). The KIND, set where the dark is made, never read from its lights:
@@ -179,6 +180,7 @@ export function litRing(zones: readonly Zone[] | undefined, x: number, feet: num
     }
     if (z.kind !== 'dark' || !z.lights) continue;
     for (const l of z.lights) {
+      if (l.far) continue;
       const dx = x - l.x, dy = y - l.y;
       if (dx * dx + dy * dy > l.r * l.r) continue;
       const at = l.clock ? clockLitAt(l.clock, t) : l.sleep ? (l.id === undefined ? undefined : woke(l.id)) : -Infinity;

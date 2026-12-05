@@ -11,6 +11,7 @@ import { buildFeelPairStage, FEEL_PAIR_ID } from './feelPairStage.ts';
 import { buildChaseFixtureStage, CHASE_FIXTURE_ID, chaseFixtureConfig } from './chaseFixtureStage.ts';
 import { buildWheelFixtureStage, wheelFixtureFor } from './wheelFixtureStage.ts';
 import { buildHomeFixtureStage, homeFixtureFor } from './homeFixtureStage.ts';
+import { buildThreadFixtureStage, threadFixtureFor } from './threadFixtureStage.ts';
 import { addDress, buildProtoStage, HAND_STAGES, protoStageEnabled } from './protoStage.ts';
 import { buildGen2ForGame, GEN2_STAGES, isGen2Stage } from './gen2/game.ts';
 import { directStage } from './direct/registry.ts';
@@ -127,6 +128,11 @@ export interface GeneratedStage {
   post?: import('./post.ts').Post;
   /** the laid column dress (columnDress.ts, gen2/columnDressLay.ts, drawn by pieces/columnDressPiece.ts): set pieces at the columns' feet */
   columnDress?: import('./columnDress.ts').ColumnDress[];
+  /** the laid glowworm threads and the fuses that light them (thread.ts, direct/lay.ts lays them, run by pieces/threadPiece.ts) */
+  threads?: import('./thread.ts').Thread[];
+  fuses?: import('./thread.ts').Fuse[];
+  /** the laid amber eye pairs (eyes.ts; scenery far back, run by pieces/eyesPiece.ts) */
+  eyes?: import('./eyes.ts').EyePair[];
   /** the ground's look from its world data (gen2 WorldManifest.ground.look): 'bough', drawn as the painted bough (protoArt.ts setGroundLook) */
   groundLook?: 'bough';
   /** rolling nuts and bouncing fruit (any world; rolling.ts RollSpec, run by pieces/rollingPiece.ts), each set off by his x */
@@ -2924,6 +2930,8 @@ function generateStageOn(config: LevelConfig, difficulty: Difficulty): Generated
   if (wheelFixtureFor(config.id)) return buildWheelFixtureStage(config, difficulty);
   // the out-and-back toy with the mail boat race and the post, before 2-7 is built (a dev build only: homeFixtureStage.ts, ENG-27c)
   if (homeFixtureFor(config.id)) return buildHomeFixtureStage(config, difficulty);
+  // the glowworm thread's and the eye pair's toy row, before 3-3 is built (a dev build only: threadFixtureStage.ts, ENG-33A)
+  if (threadFixtureFor(config.id)) return buildThreadFixtureStage(config, difficulty);
   // the hand-built 1-6 (a test, off by default: protoStage.ts)
   // Dot's netting flight, the extra stage after 4-5 (dotFlightStage.ts); it is only in the stage list with the New stages switch on
   if (config.id === DOT_STAGE_ID) return dotGeneratedStage(config, layoutVariant ?? 1);

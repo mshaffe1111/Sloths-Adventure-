@@ -14,6 +14,8 @@ import type { StageHint } from '../protoStage.ts';
 import type { Bush } from '../watcher.ts';
 import type { Zone } from '../zones.ts';
 import type { Collectible, Enemy, LevelConfig, Platform, Rope, Vine } from '../types.ts';
+import { checkThreads, vineOfThread, type Fuse, type Thread } from '../thread.ts';
+import type { EyePair } from '../eyes.ts';
 
 export type Setting = 'normal' | 'easy';
 
@@ -67,6 +69,11 @@ export interface Beat {
   softWater?: Array<{ x0: number; x1: number; back: Spot }>;
   /** a story find laid in plain sight (finds.ts id) */
   finds?: Array<Spot & { id: string }>;
+  /** glowworm threads (thread.ts: a row's `climb` makes it a climb he takes like any vine) and the fuses that light them */
+  threads?: Array<Omit<Thread, 'id' | 'vineId'>>;
+  fuses?: Fuse[];
+  /** amber eye pairs far back (eyes.ts): scenery, no hit box */
+  eyes?: Array<Omit<EyePair, 'id'>>;
 }
 
 export interface DirectLayout {
@@ -75,6 +82,8 @@ export interface DirectLayout {
   width: number; height: number; spawn: Spot; exit: Spot;
   /** the water's surface under the floors (only where a beat leaves a gap) */
   waterY?: number;
+  /** the stage's beats (clock.ts ClockDef): what a thread on a clock swings on */
+  clocks?: import('../stageKit.types.ts').ClockDef[];
   beats: Beat[];
 }
 /** a direct level: its stage id and its hand-made layouts (today one; another is one more block), each on both settings */
@@ -86,6 +95,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
   const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: Array<{ x: number; y: number; reached: boolean }> = [];
   const safeWater: NonNullable<GeneratedStage['safeWater']> = [];
   const kinds = new Set<string>();
+  const threads: Thread[] = [], fuses: Fuse[] = [], eyes: EyePair[] = [];
   let pid = 1, cid = 1, lid = 1, eid = 500;
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
   for (const b of L.beats) {
@@ -98,6 +108,13 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
       for (let i = 0; i < (r.petals ?? 0); i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: Math.round(r.x0 + ((i + 1) * (r.x1 - r.x0)) / (r.petals! + 1)), y: rope.y + 56 });
     }
     for (const c of b.climbs ?? []) vines.push({ id: vines.length + 1, x: c.x, topY: c.top, bottomY: c.bottom, swaySpeed: 1.1, swayPhase: (c.x * 0.013) % 6.28, vineType: 'tree_climb' } as Vine);
+    for (const t of b.threads ?? []) {
+      const th: Thread = { ...t, id: threads.length + 1 };
+      if (th.climb) vines.push(vineOfThread(th, (th.vineId = vines.length + 1)));
+      threads.push(th);
+    }
+    for (const f of b.fuses ?? []) fuses.push({ ...f });
+    for (const e of b.eyes ?? []) eyes.push({ ...e, id: eyes.length + 1 });
     for (const d of b.dark ?? []) {
       zones.push({
         kind: 'dark', x0: d.x0, x1: d.x1, top: d.floor - 320, bottom: d.floor + 260, baseY: d.floor, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, glow: true,
@@ -126,6 +143,8 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
     for (const w of b.softWater ?? []) safeWater.push({ x0: w.x0, x1: w.x1, backX: w.back.x, backY: w.back.floor });
   }
   pick({ type: 'exit_totem', x: L.exit.x, y: L.exit.floor - SHRINE_UP });
+  const badThreads = checkThreads(threads, fuses);
+  if (badThreads.length) throw new Error(`direct level ${config.id}: ${badThreads.join('; ')}`);
   const proto = {
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
     ...(kinds.size ? { cast: { kinds: [...kinds], traps: [] } } : {}), ...(bushes.length ? { bushes } : {}), ownPetals: true,
@@ -134,6 +153,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
     config: { ...config, levelWidth: L.width, levelHeight: L.height }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: checkpoints.sort((a, b) => a.x - b.x),
     ...(zones.length ? { zones } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
+    ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}),
     direct: true, proto,
   } as GeneratedStage;
 }
