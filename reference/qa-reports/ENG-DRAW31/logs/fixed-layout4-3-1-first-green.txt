@@ -1,0 +1,18 @@
+draw check: 3-1 at q0, upright and sideways, 4 spots each, listed layout 4
+[port 19:31:45] 3-1 port 112s 4 spots, 33 counted frames, 143 sites 
+[land 19:32:01] 3-1 land 128s 4 spots, 34 counted frames, 146 sites 
+
+✓ 3-1 port
+  note shrunkOver2_5x 8.00 at spot 2 (x 50) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 3.39/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+✓ 3-1 land
+  note shrunkOver2_5x 12.00 at spot 2 (x 50) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 5.68/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.24/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.24/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.15/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (158 s; raw results in /tmp/drawcheck-M3j4NB)
+EXIT 0
