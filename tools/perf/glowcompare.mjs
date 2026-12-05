@@ -40,7 +40,8 @@ const CASES = [
   { id: '6-1', stage: '6-1', orient: LAND }, { id: '9-1', stage: '9-1', orient: LAND },
   // (3-1's listed layouts where the draw check failed sideways: the spore cloud's glitter at layout 4's third spot, and the first
   //  footing under the sky on layout 6; `layout`: the stage's n-th proven layout, `at`: where he is put)
-  { id: '3-1-layout4-cloud', stage: '3-1', orient: LAND, layout: 4, at: { x: 50, y: 4764 } },
+  //  (`until`: time is stepped on until this many glows are on the screen, the cloud awake and glittering)
+  { id: '3-1-layout4-cloud', stage: '3-1', orient: LAND, layout: 4, at: { x: 50, y: 4764 }, until: 30 },
   { id: '3-1-layout6-sky-footing', stage: '3-1', orient: LAND, layout: 6, at: { x: 490, y: 10548 } },
 ];
 
@@ -120,6 +121,17 @@ async function one(browser, c) {
     // (a settle: the camera comes to him, the sheets arrive on the real clock, a giant's view eases out)
     //  (the draw check's own 1.5 s; longer at the last spot of a stage would walk him out of its exit)
     for (let k = 0; k < (c.only !== undefined || c.at ? 10 : 6); k++) { await page.clock.runFor(250); await sleep(200); }
+    for (let k = 0; c.until && k < 80; k++) {
+      const n = await page.evaluate(() => {
+        const e = window.__perf.engine(), ctx = e.ctx, glow = window.__glowCanvases, real = ctx.drawImage;
+        let seen = 0;
+        ctx.drawImage = function (src, ...a) { if (glow.has(src)) seen++; return real.call(this, src, ...a); };
+        try { e.render(); } finally { delete ctx.drawImage; }
+        return seen;
+      });
+      if (n >= c.until) break;
+      await page.clock.runFor(200);
+    }
     const r = await page.evaluate(() => {
       const S = window.__perf, e = S.engine();
       if (!e) return null;

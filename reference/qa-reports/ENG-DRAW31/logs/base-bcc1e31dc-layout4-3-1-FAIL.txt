@@ -1,0 +1,20 @@
+draw check: 3-1 at q0, upright and sideways, 4 spots each, listed layout 4
+[port 19:22:16] 3-1 port 108s 4 spots, 34 counted frames, 143 sites 
+[land 19:22:33] 3-1 land 127s 4 spots, 33 counted frames, 146 sites 
+
+✓ 3-1 port
+  note shrunkOver2_5x 16.00 at spot 2 (x 50) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 3.44/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/zoneArt.ts:205 (drawCloud) 1.88/frame  | ctx.drawImage(pic, x - r, y - r, r * 2, r * 2);
+✗ 3-1 land
+  ✗ shrunkOver2_5x 39.00 at spot 2 (x 50) > limit 32
+      src/game/zoneArt.ts:205 (drawCloud) 7.36/frame  | ctx.drawImage(pic, x - r, y - r, r * 2, r * 2);
+      src/game/protoArt.ts:979 (drawBranchArt) 5.70/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/envPlants.ts:70 (glowDot) 2.18/frame  | ctx.drawImage(pic, x - rad, y - rad, rad * 2, rad * 2);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.24/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.24/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+FAIL: 1 breach(es) (146 s; raw results in /tmp/drawcheck-M6lJ5v)
+EXIT 1

@@ -210,16 +210,72 @@ test('a sheet arriving in play never throws the painted ground away: the squares
     assert.equal(whole, 8, 'all 8 squares painted and drawn before the sheet arrives');
     // (a sheet nothing in the ground uses arrives)
     sheetEpoch.n++;
-    for (let f = 0; f < 4; f++) {
+    // (the 8 in view are painted again in three frames, 3 a frame; then the ring of squares kept painted just outside the view
+    //  (drawGroundChunks: 16 here) follows with the same budget, and once it is whole nothing is painted again)
+    const paintedAt: number[] = [];
+    for (let f = 0; f < 14; f++) {
       recs.length = 0;
       drawProtoScene(main, plats, [], [], 0, view, st);
       const live = recs.filter((r) => r.into === 'main' && soil(r)).length;
       assert.equal(live, 0, `frame ${f} after the sheet: ${live} soil tiles drawn live (the squares were thrown away)`);
       assert.equal(recs.filter(square).length, 8, `frame ${f} after the sheet: every square still drawn`);
       const painted = recs.filter((r) => r.into !== 'main' && soil(r)).length;
+      paintedAt.push(painted);
       if (f < 2) assert.ok(painted > 0, `frame ${f}: squares painted again (with the sheet)`);
-      if (f === 3) assert.equal(painted, 0, 'all painted again by the third frame, then left alone');
     }
+    // (8 in view and 16 around them at 3 a frame is 8 frames at the most; the last frames paint nothing)
+    assert.ok(paintedAt.slice(9).every((n) => n === 0), `all painted again within nine frames, then left alone: soil draws into squares a frame ${paintedAt.join(' ')}`);
+  } finally {
+    restore();
+  }
+});
+
+// ENG-DRAW31 (the draw check on 3-1's listed layout 6, the sky, sideways: 10 gradients a frame > 2 and 8.34 screens > 7.5): a row of
+// squares is wider than the 3 a frame may paint, so a row that scrolled into view unpainted put the WHOLE ground on the screen live for
+// that frame, every time the view crossed a row. The squares just outside the view are painted ahead of it now.
+test('THE RING: the squares just outside the view are painted ahead of it, so a row that scrolls in is drawn from its squares, never live; only a jump of the view past the ring finds squares missing', async () => {
+  const { recs, sheets, ctx2d, restore } = stubArt();
+  try {
+    const { drawProtoScene, protoArtReady, setKitWorld } = await import('./protoArt.ts');
+    const { warmGround } = await import('./groundPaint.ts');
+    setKitWorld(1);
+    warmGround(1);
+    protoArtReady();
+    for (let i = 0; i < 20 && !(protoArtReady() && warmGround(1)); i++) await new Promise((r) => setTimeout(r, 5));
+    assert.ok(protoArtReady() && warmGround(1), 'the stubbed sheets loaded');
+    // (a view of 4 x 2 squares over two deep banks: a row is 4 squares, one more than a frame paints)
+    const plats = [P(10000, 10700, 1400, { height: 3000 }), P(10700, 11400, 1450, { height: 3000 })];
+    const main = ctx2d('main', { width: 1100, height: 540 }) as unknown as CanvasRenderingContext2D;
+    const st = { brokeAt: new Map(), movedAt: new Map() };
+    const fill = GROUND_FRAMES[1].fills;
+    const soil = (r: Rec) => sheets.includes(r.src as object) && r.a.length === 8 && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h);
+    const square = (r: Rec) => r.into === 'main' && typeof r.src === 'object' && r.src !== null && 'getContext' in (r.src as object);
+    /** one frame with the view's top at `y0` (world): the soil tiles drawn live, the squares drawn, the soil painted into squares */
+    const frame = (y0: number) => {
+      main.setTransform(2, 0, 0, 2, -10240 * 2, -y0 * 2);
+      recs.length = 0;
+      drawProtoScene(main, plats, [], [], 0, { x0: 10240, x1: 11263, y0, y1: y0 + 511 }, st);
+      return { live: recs.filter((r) => r.into === 'main' && soil(r)).length, squares: recs.filter(square).length, painted: recs.filter((r) => r.into !== 'main' && soil(r)).length };
+    };
+    // (he stands: the view's 8 squares, then its ring, are painted, and then nothing more)
+    const still: number[] = [];
+    for (let f = 0; f < 14; f++) still.push(frame(1280).painted);
+    assert.ok(still[3] > 0, `the ring is painted after the view's own squares: soil painted into squares a frame ${still.join(' ')}`);
+    assert.ok(still.slice(9).every((n) => n === 0), `a whole ring is not painted again: ${still.join(' ')}`);
+    // (the view scrolls DOWN a row at a time, a frame apart: every row comes in already painted)
+    let rows = 0;
+    for (let y0 = 1280 + 256; y0 <= 1280 + 256 * 6; y0 += 256) {
+      for (let f = 0; f < 3; f++) {
+        const r = frame(y0);
+        assert.equal(r.live, 0, `the view's top at ${y0}, frame ${f}: ${r.live} soil tiles drawn live (a row scrolled in unpainted)`);
+        assert.equal(r.squares, 8, `the view's top at ${y0}, frame ${f}: ${r.squares} of 8 squares drawn`);
+      }
+      rows++;
+    }
+    assert.equal(rows, 6);
+    // (the limit, named: a JUMP of the view past its ring finds squares nobody painted, and that frame is drawn live as it always was)
+    const jump = frame(1280 + 256 * 12);
+    assert.ok(jump.live > 0 && jump.squares < 8, `a jump of six rows: ${jump.live} soil tiles live, ${jump.squares} squares drawn`);
   } finally {
     restore();
   }
