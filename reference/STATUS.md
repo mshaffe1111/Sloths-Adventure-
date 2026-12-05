@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 10:39 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 10:42 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -33,7 +33,10 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
    every Normal roll (base too). So: the general pick change lands (w3Tower 4 and 5 green on the toy; any shipped stage but 3-1 moving
    = STOP); root-down and cap-down leave 3-1's POOL only (shipped list lays them 1 and 0 of 100; 3-1.md beat 2 still dealt by
    two-roots); two named engine jobs: root-down's introduce-proof 3-1 shape, cap-down's Normal lip. :180 ruled a THIRD time (its
-   checkpoint still listed it open). Next: :180, darkBots, the lock, STOP for the lead's word. Checkpoint ~10:42; to the lock ~1:34 PM; hard stop ~6:34 PM.
+   checkpoint still listed it open). 10:42 AM: LOCK on d2f285f59 (C+E+F, before D) ACCEPTED: two runs byte-identical, lockdiff vs
+   eeab43867 CHANGED 8 = 3-1 normal/easy 1-4 only; 3-2 and every other world identical (REPORTED, logs named). Raw seeds 14 -> 9 kept,
+   0 'no way'; 5 refused 'first climb-down is not an introduce' (root-down: should go with D). Because D changes the lay: the lock runs
+   AGAIN after D + :180 (only 3-1 may move), then ROLLSEEDS + starved.ts for 3-1, then STOP for the lead's word on the re-prove. Checkpoint ~10:42; to the lock ~1:34 PM; hard stop ~6:34 PM.
 2. ENG-33A DONE and ARCHIVED 10:39 AM (CHECKED: idle, no unpushed work; cost $37.33 from its session record, 8:34-10:39 AM, Fable high).
    Final head t-eng-33a 06950a06d (game code c52618eb4). K3 THREAD, K4 EYES (on the general 'glow' layer), K7 FROG LINE (+ the body-less
    'beat-script' walker, one writer per beat via claimFootBeat + the lay's writers list) ACCEPTED: lock 102/102 unchanged, 421/422 pass
