@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 12:08 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 12:18 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -49,6 +49,8 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
    .claude/settings.json (recommended) / he approves by hand / the painting waits. NO ANSWER YET. STOPS at the giant's first takes:
    the lead looks and SHOWS MATT before cutting. When the frog lands, frogLineArt must point at the new sheet and drop its wash.
    Hard stop ~12:41 PM.
+12:18 PM: ENG-31FIX acked all six points; it says the 10:34, 10:42 and 11:06 notes (priority 'next') never reached its turns.
+LEAD'S RULE FROM NOW: a ruling a lane is blocked on, or a correction, goes with priority 'now'; 'next'/'later' only for FYI.
 Rule since 9:31 to every lane: no foreground wait over 4 minutes (33B's notes sat ~50 min, 33A's ~55 min, behind long waits).
 
 ## Promised to Matt
