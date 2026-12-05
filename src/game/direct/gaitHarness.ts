@@ -12,7 +12,8 @@ import type { GaitSet } from '../gait.ts';
 import { cfg as toyCfg } from '../gen2/toyWorld.ts';
 import type { LevelConfig } from '../types.ts';
 
-export const GAIT_TOY = '3-95';
+// (3-95 is the frog line's page toy and 3-96 the thread's, threadFixtureStage.ts: this row keeps its own id)
+export const GAIT_TOY = '3-94';
 export const gaitCfg: LevelConfig = { ...toyCfg(GAIT_TOY, 'sprint'), unlocked: true };
 
 /** the floor's top, the world's size */

@@ -488,6 +488,9 @@ export interface Vine {
   kit?: boolean;
   /** not there now (a ladder still rolled up, a sapling bent over): it cannot be grabbed */
   off?: boolean;
+  /** `off` now, and a piece of the stage's own turns it on in play (a dark glowworm thread its fuse lights: thread.ts `needsLight`): the
+   *  level check counts it as the climb it will be (levelCheck.ts); that the light reaches it is the bots' to prove on the stage */
+  wakes?: true;
   /**
    * a climb (`tree_climb`) that is ONE liana draped over a bough, its two ends hanging side by side this many px apart (1-4.md piece 4;
    * `x` is between them): one grab takes both strands, from beside either (vinePair.ts climbReach). Unset: a single climb

@@ -23,9 +23,11 @@ import type { Platform, PlayerState } from './types.ts';
  *   'world'  in the world, after the platforms and the cast's traps, BEHIND him (a rolling nut, a shadow on the ground)
  *   'front'  in the world, OVER him, with the bushes (cover he stands in, a sweeper's shadow passing over)
  *   'screen' after the world transform, in screen pixels, with the chase and watch edges (a calm tint, an edge warning)
+ *   'glow'   after the DARK veil (zoneArt.ts drawDarkness), in view px (world px less the view's left and top): what glows in the dark
+ *            and lights nothing (an eye pair far back, eyes.ts). Everything drawn before it is under the dark; this is over it
  */
-export type PieceLayer = 'under' | 'back' | 'world' | 'front' | 'screen';
-export const PIECE_LAYERS: readonly PieceLayer[] = ['under', 'back', 'world', 'front', 'screen'];
+export type PieceLayer = 'under' | 'back' | 'world' | 'front' | 'screen' | 'glow';
+export const PIECE_LAYERS: readonly PieceLayer[] = ['under', 'back', 'world', 'front', 'screen', 'glow'];
 
 /** what a piece may read of the engine: live, each read the engine's own value now */
 export interface PieceHost {

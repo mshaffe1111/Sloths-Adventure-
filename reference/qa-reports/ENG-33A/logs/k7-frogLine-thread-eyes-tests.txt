@@ -1,0 +1,258 @@
+TAP version 13
+# eyes at rest 'open', a blink every 2.4 s, 5 cycles at 30 fps: frames open 325 / half 20 / shut 15; at rest 320/360; blinks 5
+# eyes at rest 'half', a blink every 2.4 s, 5 cycles at 30 fps: frames open 0 / half 335 / shut 25; at rest 320/360; blinks 5
+# eyes over a walk past at 100 px/s: frames hidden 78 / there 68 / leaving 33 / gone 181; poses while leaving: open, half, shut
+# eyes, no hit box (normal): adult bot shrine in 17.6 s with the pairs, shrine in 17.6 s with none; 527 frames compared
+# eyes, no hit box (easy): adult bot shrine in 16.9 s with the pairs, shrine in 16.9 s with none; 507 frames compared
+# eyes far back: 24 px wide, 12.6 px tall = 0.14 of Pokey (near, the catalog's row: 0.42); scrolls at 0.5 of his ground; drawn 0.82 solid
+# Subtest: open / half / shut: a pair rests in its pose, and a blink passes through every pose on frames a player sees (30 a second)
+ok 1 - open / half / shut: a pair rests in its pose, and a blink passes through every pose on frames a player sees (30 a second)
+  ---
+  duration_ms: 2.762093
+  type: 'test'
+  ...
+# Subtest: it appears as he comes, narrows and slides away when he is near, and is gone: each phase counted frame by frame
+ok 2 - it appears as he comes, narrows and slides away when he is near, and is gone: each phase counted frame by frame
+  ---
+  duration_ms: 1.028949
+  type: 'test'
+  ...
+# Subtest: on the engine: the toy lays two pairs, drawn far back (under the ground), with no hit box, and a respawn puts them back
+ok 3 - on the engine: the toy lays two pairs, drawn far back (under the ground), with no hit box, and a respawn puts them back
+  ---
+  duration_ms: 28.714352
+  type: 'test'
+  ...
+# Subtest: NO HIT BOX, measured: a bot's run over the toy with the pairs laid is the same run, frame for frame, as with none
+ok 4 - NO HIT BOX, measured: a bot's run over the toy with the pairs laid is the same run, frame for frame, as with none
+  ---
+  duration_ms: 372.797664
+  type: 'test'
+  ...
+# Subtest: in the dark a pair GLOWS and lights nothing: no light is added to any dark zone, and its two amber eyes are drawn on 'glow', over the veil, shut by its lids
+ok 5 - in the dark a pair GLOWS and lights nothing: no light is added to any dark zone, and its two amber eyes are drawn on 'glow', over the veil, shut by its lids
+  ---
+  duration_ms: 15.795084
+  type: 'test'
+  ...
+# Subtest: sized from the catalog against Pokey, and FAR BACK: a third of the catalog's near size, on a layer that scrolls slower than his ground
+ok 6 - sized from the catalog against Pokey, and FAR BACK: a third of the catalog's near size, on a layer that scrolls slower than his ground
+  ---
+  duration_ms: 13.911935
+  type: 'test'
+  ...
+# Subtest: on the engine the pair is drawn where its layer puts it (not on his ground): never further from the middle of the screen than its own place
+ok 7 - on the engine the pair is drawn where its layer puts it (not on his ground): never further from the middle of the screen than its own place
+  ---
+  duration_ms: 1.013223
+  type: 'test'
+  ...
+# cave frog: 30.4 x 22.3 px sitting = 0.25 of Pokey (89.1)
+# frog line (normal): 10 footfalls, hops on the footfall's own frame 40 (4 frogs: 4 4 4 4 4 4 4 4 4 4), hops on any other frame 0; stop frames 203: hops 0, frames a frog moved 0; stamps 1, bounces 4
+# frog line (easy): 10 footfalls, hops on the footfall's own frame 40 (4 frogs: 4 4 4 4 4 4 4 4 4 4), hops on any other frame 0; stop frames 205: hops 0, frames a frog moved 0; stamps 1, bounces 4
+# frog line stamp (normal): 4 frogs bounced 43.8 px up, down and sitting in 0.67 s; frames off its own print 0; hops counted 0
+# frog line stamp (easy): 4 frogs bounced 43.8 px up, down and sitting in 0.67 s; frames off its own print 0; hops counted 0
+# frog line scatter (normal): 3 frogs left at frames 0 / 2 / 5, gone at 36 / 40 / 43 (1.43 s); 1 stayed
+# frog line scatter (easy): 3 frogs left at frames 0 / 2 / 5, gone at 36 / 40 / 43 (1.43 s); 1 stayed
+# frog line, no hit box (KID normal): shrine in 10.4 s through the line, shrine in 10.4 s with none; 312 frames compared
+# frog line, no hit box (KID easy): shrine in 10.4 s through the line, shrine in 10.4 s with none; 312 frames compared
+# frog line, no hit box (ADULT normal): shrine in 10.4 s through the line, shrine in 10.4 s with none; 312 frames compared
+# frog line, no hit box (ADULT easy): shrine in 10.4 s through the line, shrine in 10.4 s with none; 312 frames compared
+# Subtest: the scripted walker keeps all eight fields of the beat true: a landing a footfall on its next print, `next` counting down to it, not walking in a stop, a stamp of weight 2
+ok 8 - the scripted walker keeps all eight fields of the beat true: a landing a footfall on its next print, `next` counting down to it, not walking in a stop, a stamp of weight 2
+  ---
+  duration_ms: 2.245941
+  type: 'test'
+  ...
+# Subtest: ONE writer a beat: the lay refuses two walkers on one beat name, and a second writer is refused at the start (the plant: two on one name)
+ok 9 - ONE writer a beat: the lay refuses two walkers on one beat name, and a second writer is refused at the start (the plant: two on one name)
+  ---
+  duration_ms: 1.807063
+  type: 'test'
+  ...
+# Subtest: a frog: its place is its slot behind the walker; a hop is higher the longer it is, within bounds; a line that cannot work is refused in words
+ok 10 - a frog: its place is its slot behind the walker; a hop is higher the longer it is, within bounds; a line that cannot work is refused in words
+  ---
+  duration_ms: 0.836214
+  type: 'test'
+  ...
+# Subtest: sized against Pokey from the catalog: the sitting frog (frog-atlas\#idle) is drawn a quarter of his height
+ok 11 - sized against Pokey from the catalog: the sitting frog (frog-atlas\#idle) is drawn a quarter of his height
+  ---
+  duration_ms: 54.001426
+  type: 'test'
+  ...
+# Subtest: ONE hop a footfall, each frog, the frame it lands; ZERO hops in a stop, every frog frozen on its print: counted frame by frame, both settings
+ok 12 - ONE hop a footfall, each frog, the frame it lands; ZERO hops in a stop, every frog frozen on its print: counted frame by frame, both settings
+  ---
+  duration_ms: 52.361162
+  type: 'test'
+  ...
+# Subtest: a STAMP bounces every frog straight up and back down on its own print, unhurt; it is no hop; before a footfall each frog crouches
+ok 13 - a STAMP bounces every frog straight up and back down on its own print, unhurt; it is no hop; before a footfall each frog crouches
+  ---
+  duration_ms: 25.176
+  type: 'test'
+  ...
+# Subtest: the SCATTER: as the walker's landing reaches the line's mark the frogs go to the pool in turn and are gone; the ones its row keeps stay and hop on; a cue does the same
+ok 14 - the SCATTER: as the walker's landing reaches the line's mark the frogs go to the pool in turn and are gone; the ones its row keeps stay and hop on; a cue does the same
+  ---
+  duration_ms: 31.302769
+  type: 'test'
+  ...
+# Subtest: a beat that starts over is a re-sync: at its next footfall the line is back in its places behind the walker (the scattered frogs too)
+ok 15 - a beat that starts over is a re-sync: at its next footfall the line is back in its places behind the walker (the scattered frogs too)
+  ---
+  duration_ms: 9.48238
+  type: 'test'
+  ...
+# Subtest: NO HIT BOX, measured: a bot's run over the toy with the line and its walker laid is the same run, frame for frame, as with neither
+ok 16 - NO HIT BOX, measured: a bot's run over the toy with the line and its walker laid is the same run, frame for frame, as with neither
+  ---
+  duration_ms: 225.946864
+  type: 'test'
+  ...
+# Subtest: the toy is a DEV fixture only, and no stage of the game lays a frog line or a walker
+ok 17 - the toy is a DEV fixture only, and no stage of the game lays a frog line or a walker
+  ---
+  duration_ms: 2613.298107
+  type: 'test'
+  ...
+# thread swing by weight: half-step 0.036 / step 0.072 / stamp 0.144 rad; dead still after a stamp in 0.90 s free, 0.50 s once the walker says it stopped
+# thread swing on a clock (normal): walk frames moving 156/156, stop frames dead still 203/203, peak 0.072 rad, kicks at 0.13 0.9 1.7 2.53 0.93 1.73 s of the 5.800000000000001 s cycle
+# thread swing on a clock (easy): walk frames moving 156/156, stop frames dead still 203/203, peak 0.072 rad, kicks at 0.13 0.9 1.7 2.53 0.93 1.73 s of the 5.800000000000001 s cycle
+# thread swing on footfalls (normal): walk frames moving 120/120, stop frames dead still 165/165
+# thread on a full beat (normal): step 0.072 rad, stamp 0.144 rad; dead still 0.37 s after the walker said it stopped
+# thread swing on footfalls (easy): walk frames moving 120/120, stop frames dead still 165/165
+# thread on a full beat (easy): step 0.072 rad, stamp 0.144 rad; dead still 0.37 s after the walker said it stopped
+# thread climb (normal, InputEngine): 260 px in 1.33 s, on the ledge true
+# thread climb (easy, InputEngine): 260 px in 1.33 s, on the ledge true
+# fuse (normal): 150 px/s; lit whole at 1.57 / 2.37 / 3.40 s (dist/speed 1.56 / 2.36 / 3.38); the climb takeable at 3.40 s, taken at 3.40 s
+# fuse (easy): 187.5 px/s; lit whole at 1.27 / 1.90 / 2.73 s (dist/speed 1.25 / 1.89 / 2.70); the climb takeable at 2.73 s, taken at 2.73 s
+# thread toy bot KID normal: shrine in 17.6 s, rescues 0, stuck 0
+# thread toy bot KID easy: shrine in 16.9 s, rescues 0, stuck 0
+# thread toy bot ADULT normal: shrine in 17.6 s, rescues 0, stuck 0
+# thread toy bot ADULT easy: shrine in 16.9 s, rescues 0, stuck 0
+# thread toy bot KID normal, slow fuse: waited 11.1 s (332 frames, 0 in the air), shrine, rescues 0, stuck 0
+# thread toy bot KID easy, slow fuse: waited 8.5 s (256 frames, 0 in the air), shrine, rescues 0, stuck 0
+# thread toy bot ADULT normal, slow fuse: waited 11.1 s (332 frames, 0 in the air), shrine, rescues 0, stuck 0
+# thread toy bot ADULT easy, slow fuse: waited 8.5 s (256 frames, 0 in the air), shrine, rescues 0, stuck 0
+# PLANT (fuseWait off) adult normal: 269 frames in the air while waiting, rescues 0, stuck 1
+# Subtest: the swing: one kick rocks it over and back and it is at EXACTLY 0 within its settle time; it never swings past its cap
+ok 18 - the swing: one kick rocks it over and back and it is at EXACTLY 0 within its settle time; it never swings past its cap
+  ---
+  duration_ms: 1.167437
+  type: 'test'
+  ...
+# Subtest: the beat's weight and its stop: a stamp swings it harder than a step and a half-step less (capped); a walker that says it stopped stills it sooner
+ok 19 - the beat's weight and its stop: a stamp swings it harder than a step and a half-step less (capped); a walker that says it stopped stills it sooner
+  ---
+  duration_ms: 1.249252
+  type: 'test'
+  ...
+# Subtest: a held thread hangs straight from the roof to his hands and only its tail swings; a free one bends more toward its tail
+ok 20 - a held thread hangs straight from the roof to his hands and only its tail swings; a free one bends more toward its tail
+  ---
+  duration_ms: 0.182724
+  type: 'test'
+  ...
+# Subtest: its glowworms and knots: the same list every time, from under the tie to the tail, a glowworm every 17 px or so
+ok 21 - its glowworms and knots: the same list every time, from under the tie to the tail, a glowworm every 17 px or so
+  ---
+  duration_ms: 0.617935
+  type: 'test'
+  ...
+# Subtest: the handed beat: writer and readers share one live beat by its name; a reader acts once on each new step and never on a reset
+ok 22 - the handed beat: writer and readers share one live beat by its name; a reader acts once on each new step and never on a reset
+  ---
+  duration_ms: 0.261984
+  type: 'test'
+  ...
+# Subtest: the fuse: the front runs at its speed (Easy never slower), touches a thread at its nearest point and has lit it at its farthest
+ok 23 - the fuse: the front runs at its speed (Easy never slower), touches a thread at its nearest point and has lit it at its farthest
+  ---
+  duration_ms: 0.154152
+  type: 'test'
+  ...
+# Subtest: the lay refuses a thread or a fuse that could never work, in words
+ok 24 - the lay refuses a thread or a fuse that could never work, in words
+  ---
+  duration_ms: 1.43001
+  type: 'test'
+  ...
+# Subtest: laid: a `climb` thread IS a plain climbing vine with the thread as its look; a dark `needsLight` one is not there yet; the toy is the same stage on every build
+ok 25 - laid: a `climb` thread IS a plain climbing vine with the thread as its look; a dark `needsLight` one is not there yet; the toy is the same stage on every build
+  ---
+  duration_ms: 2.195922
+  type: 'test'
+  ...
+# Subtest: the toy is a DEV fixture only: outside a dev build its id is no stage, and no stage of the game lays a thread, a fuse or an eye pair
+ok 26 - the toy is a DEV fixture only: outside a dev build its id is no stage, and no stage of the game lays a thread, a fuse or an eye pair
+  ---
+  duration_ms: 2678.55519
+  type: 'test'
+  ...
+# Subtest: on a stage CLOCK the threads swing as each step lands and are dead still in the stop, counted frame by frame, both settings
+ok 27 - on a stage CLOCK the threads swing as each step lands and are dead still in the stop, counted frame by frame, both settings
+  ---
+  duration_ms: 63.046588
+  type: 'test'
+  ...
+# Subtest: on a creature's FOOTFALLS: a swing a step, dead still in stops of any length, a flash on its rumble, no swing on its reset
+ok 28 - on a creature's FOOTFALLS: a swing a step, dead still in stops of any length, a flash on its rumble, no swing on its reset
+  ---
+  duration_ms: 30.255783
+  type: 'test'
+  ...
+# Subtest: the level check counts a dark fused climb as the way on it will be (the plant: the same climb, not marked, is no way on)
+ok 29 - the level check counts a dark fused climb as the way on it will be (the plant: the same climb, not marked, is no way on)
+  ---
+  duration_ms: 2.237277
+  type: 'test'
+  ...
+# Subtest: he climbs the lit thread as a vine, through the InputEngine, Easy and Normal: from its foot to standing on the ledge at its top
+ok 30 - he climbs the lit thread as a vine, through the InputEngine, Easy and Normal: from its foot to standing on the ledge at its top
+  ---
+  duration_ms: 7.284251
+  type: 'test'
+  ...
+# Subtest: the fuse on the engine: set off as he passes, each thread lit in turn at dist / speed; the dark climb is NOT takeable until it is lit whole; Easy sooner
+ok 31 - the fuse on the engine: set off as he passes, each thread lit in turn at dist / speed; the dark climb is NOT takeable until it is lit whole; Easy sooner
+  ---
+  duration_ms: 9.37927
+  type: 'test'
+  ...
+# Subtest: a fuse's other starts: from the stage's start; for a sloth who STOPS near it (not one who walks by); on another piece's cue
+ok 32 - a fuse's other starts: from the stage's start; for a sloth who STOPS near it (not one who walks by); on another piece's cue
+  ---
+  duration_ms: 7.250972
+  type: 'test'
+  ...
+# Subtest: in the dark a lit thread opens its own light, a fused one as the front passes, and a stage started twice has each light once
+ok 33 - in the dark a lit thread opens its own light, a fused one as the front passes, and a stage started twice has each light once
+  ---
+  duration_ms: 5.948648
+  type: 'test'
+  ...
+# Subtest: the bots finish the toy on both settings: the lit thread climbed as a vine, the dark one taken once its fuse has lit it; no rescue
+ok 34 - the bots finish the toy on both settings: the lit thread climbed as a vine, the dark one taken once its fuse has lit it; no rescue
+  ---
+  duration_ms: 225.412758
+  type: 'test'
+  ...
+# Subtest: the bots WAIT behind a fuse front that has not reached them: standing, no jumping at the wall, no rescue, no stuck spot (and the plant)
+ok 35 - the bots WAIT behind a fuse front that has not reached them: standing, no jumping at the wall, no rescue, no stuck spot (and the plant)
+  ---
+  duration_ms: 251.413343
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4231.449808
+EXIT 0

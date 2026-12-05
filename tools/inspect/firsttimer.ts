@@ -276,6 +276,14 @@ const GLOW_JUMP = 200;
  * sends him round), the edge press does not jump onto a ledge of the OTHER road; with no fork read nothing changes. Today the only fork
  * read is the flood's, so on a stage with no flood it never trips (ROAD_TRIPS: 0 on every listed stage, ENG-28e's count).
  */
+/**
+ * WAIT BEHIND THE FUSE (W3-KIT K3, the glowworm thread's bot skill; thread.ts, pieces/threadPiece.ts): the climb up from his feet is a
+ * glowworm thread still DARK (`needsLight`: it cannot be taken) and its fuse is burning toward it. A person sees the light coming along
+ * the threads and waits for it; so does he: he stands (no jumping at the wall) and takes the climb when it is lit, and the wait is no
+ * 'stuck' (the clock holds, as it does while he hides). A fuse that has not been set off is no wait: nothing is coming, and standing there
+ * is a spot he cannot pass, named as one. Off: he jumps at the wall until the light or the rescue (the plant: src/game/thread.test.ts).
+ */
+export const THREAD_SKILL = { fuseWait: true };
 export const LINE_SKILL = { waitTail: true, fetch: true, leadLine: true, keepRoad: true, hopBack: true, fetchClock: true, noLineGo: true };
 /** the edge-press jumps KEEP-THE-ROAD changed (a ledge of the other road in reach, not taken): the proof it touches no shipped stage */
 export const ROAD_TRIPS = { n: 0 };
@@ -6218,6 +6226,22 @@ export class FirstTimerRun {
     return false;
   }
 
+  /** WAIT BEHIND THE FUSE (THREAD_SKILL): he stands at a dark thread's foot, the climb up from his feet, while its lit fuse runs to it */
+  fuseWaiting = false;
+  private fuseHold(): boolean {
+    const p = this.sim.p;
+    if (!p.grounded || this.jump || this.pending) return false;
+    const tp = (this.e.pieces as Array<{ kind: string }> | undefined)?.find((q) => q.kind === 'thread') as import('../../src/game/pieces/threadPiece.ts').ThreadPiece | undefined;
+    if (!tp) return false;
+    for (const r of tp.runs) {
+      const v = r.vine;
+      if (!v?.off || !r.th.needsLight || !r.fuse || !tp.litAt.has(r.fuse.id)) continue;
+      // (climbUpVine's own reach: the climb he would take this frame were it lit)
+      if (Math.abs(v.x - p.x) <= 60 && v.topY <= p.y - 60 && v.bottomY >= p.y - 12) return true;
+    }
+    return false;
+  }
+
   /** the climbing vine within 60 px across that leads up from his feet (its foot at or under them, its top a hop over them), nearest first */
   climbUpVine(p: { x: number; y: number }): Vine | undefined {
     let best: Vine | undefined;
@@ -6345,6 +6369,8 @@ export class FirstTimerRun {
   }
 
   private pad(): Pad {
+    this.fuseWaiting = THREAD_SKILL.fuseWait && this.fuseHold();
+    if (this.fuseWaiting) return {};
     this.figTap = false;
     this.rollHeld = false;
     this.steady = false;
@@ -6788,7 +6814,7 @@ export class FirstTimerRun {
       if (this.stuckOpen && this.noProg >= 8) this.stuckOpen.dur = +this.noProg.toFixed(1);
       this.stuckOpen = null;
       this.noProg = 0;
-    } else if (this.hiding || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
+    } else if (this.hiding || this.fuseWaiting || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
       // (holding still for a watcher, its glance or its pass: he is waiting, not stuck. The clock HOLDS, it does not start over, so a spot
       //  he cannot get past is still a spot he cannot get past: ENG-WATCH, the glance's freezes inside 1-7's dip had read as 'stuck')
     } else {

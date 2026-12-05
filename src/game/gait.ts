@@ -471,3 +471,18 @@ export function checkGait(def: GaitDef): string[] {
   }
   return bad;
 }
+
+/**
+ * What is wrong with a stage's giants TOGETHER, in words. The giants of one creature share a beat's name, a stretch each; two of one
+ * name whose stretches overlap would both walk at once and double the beat's steps: refused (one creature walks one stretch at a time)
+ */
+export function gaitsFaults(defs: readonly GaitDef[]): string[] {
+  const bad: string[] = [];
+  for (let i = 0; i < defs.length; i++) for (let j = i + 1; j < defs.length; j++) {
+    const a = defs[i], b = defs[j];
+    if (a.beat !== b.beat) continue;
+    const a0 = Math.min(a.from, a.to), a1 = Math.max(a.from, a.to), b0 = Math.min(b.from, b.to), b1 = Math.max(b.from, b.to);
+    if (a0 < b1 && b0 < a1) bad.push(`gaits ${a.id} and ${b.id} share the beat "${a.beat}" and their stretches overlap (${a0}..${a1} and ${b0}..${b1}): one creature walks one stretch at a time; end one before the other begins, or give one its own beat`);
+  }
+  return bad;
+}

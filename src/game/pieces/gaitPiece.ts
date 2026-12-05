@@ -13,7 +13,7 @@
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { gaitX, newGait, printsOf, respawnGait, setOf, stepGait, walking, type GaitDef, type GaitEvent, type GaitHero, type GaitPrint, type GaitSet, type GaitState } from '../gait.ts';
-import { footBeat, resetFootBeat, type FootBeat } from '../footBeat.ts';
+import { claimFootBeat, resetFootBeat, type FootBeat } from '../footBeat.ts';
 import { STILLNESS, moving, type StillBody } from '../stillness.ts';
 import { drawGait, drawPrint, drawWall, FEET, footOffset, footStart, hindOf, newLook, type GaitLook } from '../gaitDraw.ts';
 import { sound } from '../audio.ts';
@@ -68,7 +68,8 @@ export class GaitPiece implements StagePiece {
   /** (`stage`: the object the beats are kept by, footBeat.ts: the stage the piece runs on) */
   constructor(defs: readonly GaitDef[], private readonly easy: boolean, heroTall: number, stage: object, platforms: ReadonlyArray<{ id: number; x: number; y: number; width: number; height: number }> = []) {
     this.runs = defs.map((def) => {
-      const beat = footBeat(stage, def.beat);
+      // (claimed once a name, as the one writer 'gait': a beat another writer holds throws here, footBeat.ts)
+      const beat = claimFootBeat(stage, def.beat, 'gait');
       if (!this.beats.includes(beat)) { this.beats.push(beat); resetFootBeat(beat); }
       const s = newGait(def, easy), tall = def.tall ?? 5 * heroTall, hind = hindOf(def, tall);
       const wp = def.closing ? platforms.find((q) => q.id === def.closing!.wall) : undefined;

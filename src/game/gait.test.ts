@@ -6,7 +6,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  TELL_MIN, along, checkGait, gaitX, headUp, knockTo, listening, newGait, printsOf, respawnGait, setOf, stepGait, walking,
+  TELL_MIN, along, checkGait, gaitX, gaitsFaults, headUp, knockTo, listening, newGait, printsOf, respawnGait, setOf, stepGait, walking,
   type GaitDef, type GaitEvent, type GaitHero, type GaitPhase, type GaitSet, type GaitState,
 } from './gait.ts';
 
@@ -293,4 +293,12 @@ test('checkGait: the toy defs are clean, and each fairness fault planted once is
   plant({ band: [600, 400] }, /band/);
   assert.ok(checkGait({ ...CLOSING, normal: { ...CLOSING.normal, hold: undefined } }).some((b) => /a closing needs its hold/.test(b)));
   assert.ok(checkGait({ ...CLOSING, easy: { ...CLOSING.easy, hold: 7 } }).some((b) => /Easy holds longer/.test(b)));
+});
+
+test('gaitsFaults: giants of one name are one creature, a stretch each; two of one name at once are refused, whichever way each is travelled', () => {
+  const a = { ...DEF, id: 1, from: 400, to: 3000 }, b = { ...DEF, id: 2, from: 3000, to: 5000 };
+  assert.deepEqual(gaitsFaults([a, b]), [], 'end to end: one after the other');
+  assert.equal(gaitsFaults([a, { ...b, from: 2999 }]).length, 1);
+  assert.equal(gaitsFaults([a, { ...b, from: 5000, to: 2500 }]).length, 1, 'a stretch he travels leftward');
+  assert.deepEqual(gaitsFaults([a, { ...b, from: 1000, to: 2000, beat: 'other' }]), [], 'two names: two creatures');
 });

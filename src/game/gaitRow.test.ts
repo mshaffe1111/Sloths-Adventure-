@@ -14,8 +14,8 @@ import { CLOSE, GAIT_LEVEL, GAIT_TOY, TOY, TOY_BEAT, WALK, gaitCfg } from './dir
 import { withGaitToy } from './direct/gaitPlayHarness.ts';
 import { layDirect } from './direct/lay.ts';
 import { checkGait, gaitX, printsOf, type GaitPhase } from './gait.ts';
-import { KNOCK_S, type GaitPiece, type GaitRun } from './pieces/gaitPiece.ts';
-import { footBeat, type FootBeat } from './footBeat.ts';
+import { GaitPiece, KNOCK_S, type GaitRun } from './pieces/gaitPiece.ts';
+import { claimFootBeat, footBeat, type FootBeat } from './footBeat.ts';
 import type { Platform } from './types.ts';
 
 type Setting = 'normal' | 'easy';
@@ -65,6 +65,32 @@ test('the toy row lays two giants and the wall, and both pass checkGait', () => 
     assert.deepEqual([wall.x, wall.y, wall.width, wall.y + wall.height], [CLOSE.wall.x0, CLOSE.wall.top, CLOSE.wall.x1 - CLOSE.wall.x0, TOY.floor], 'the wall stands on the floor where the row put it');
     assert.equal(st.gaits![1].closing!.steps * TOY.stride + CLOSE.x, CLOSE.wall.x0, 'its last footfall lands at the wall');
   }
+});
+
+test('the lay refuses what would break a beat, each planted once: two giants on one name whose stretches overlap; a giant and a script on one name; and the piece\'s claim throws on a beat another writer holds', () => {
+  const L = GAIT_LEVEL.layouts[0].normal;
+  const giants = L.beats.flatMap((b) => b.giants ?? []);
+  // (the toy as written: the walker and the closing share the name, a stretch each, one after the other: laid)
+  assert.equal(new Set(giants.map((g) => g.beat)).size, 1);
+  assert.doesNotThrow(() => layDirect(gaitCfg, L));
+  // PLANT 1: the closing's stretch pulled back over the walker's
+  const overlap = { ...L, beats: L.beats.map((b) => ({ ...b, giants: b.giants?.map((g) => (g.closing ? { ...g, from: WALK.to - 400 } : g)) })) };
+  assert.throws(() => layDirect(gaitCfg, overlap), /gaits 1 and 2 share the beat "giant" and their stretches overlap \(700\.\.3300 and 2900\.\.5000\)/);
+  // (the same two stretches on two names are two creatures: laid)
+  const apart = { ...overlap, beats: overlap.beats.map((b) => ({ ...b, giants: b.giants?.map((g) => (g.closing ? { ...g, beat: 'other' } : g)) })) };
+  assert.doesNotThrow(() => layDirect(gaitCfg, apart));
+  // PLANT 2: a script with no body writing the giant's own beat
+  const script = { ...L, beats: L.beats.map((b, i) => (i ? b : { ...b, walkers: [{ beat: TOY_BEAT, prints: [100, 200, 300], every: 0.8, moves: [{ steps: 2 }] }] })) } as typeof L;
+  assert.throws(() => layDirect(gaitCfg, script), /footfall beat "giant" has two writers: walker 1 and gait/);
+  // PLANT 3: an unfair giant is refused before the stage is built (gait.ts checkGait)
+  const unfair = { ...L, beats: L.beats.map((b) => ({ ...b, giants: b.giants?.map((g) => ({ ...g, normal: { ...g.normal, tell: 0.3 } })) })) };
+  assert.throws(() => layDirect(gaitCfg, unfair), /the tell is 0\.3 s, under 0\.5/);
+  // (and at the stage's start the piece claims the name as the one writer 'gait': a beat another writer holds throws)
+  const stage = {};
+  claimFootBeat(stage, 'giant', 'walker 1');
+  const def = layDirect(gaitCfg, L).gaits![0];
+  assert.throws(() => new GaitPiece([def], false, 48, stage), /footfall beat "giant" has two writers: walker 1 and gait/);
+  assert.doesNotThrow(() => new GaitPiece(layDirect(gaitCfg, L).gaits!, false, 48, {}), 'two giants of one name are one writer');
 });
 
 test('the walk and the stop on the engine\'s frames, and the beat the other pieces read: Normal a footfall every 24 frames, Easy every 27', () => {
