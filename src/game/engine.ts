@@ -136,6 +136,7 @@ import { punchNoise } from './heroNoise.ts';
 import { drawPieces, piecesHurt, respawnPieces, startPieces, stepPieces } from './pieces/index.ts';
 import { isFalseLiana } from './vineSnake.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
+import { newFootfalls, resetFootfalls } from './footfalls.ts';
 import { scares } from './dropTrap.ts';
 import { drawTraps, warmTrapArt } from './castArt.ts';
 import { KitPlay, type KitHost } from './puzzlePlay.ts';
@@ -781,6 +782,14 @@ export class GameEngine {
     letGo: () => e.letGoOfLiana(),
     focus: (b) => {
       e.camFocus = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 };
+    },
+    footfalls: newFootfalls(),
+    setBack: (x, y) => e.lanternSetBack(x, y),
+    respawnAt: (x, y) => {
+      if (flagFurther(e.currentStage, e.mode, { x, y }, e.checkpoint)) e.checkpoint = { x, y };
+    },
+    shake: (n) => {
+      e.camera.trauma = Math.min(1, e.camera.trauma + n);
     },
     view: {
       get x() { return e.camera.x; },
@@ -4882,6 +4891,7 @@ export class GameEngine {
 
   /** the stage's runtime pieces from its own data (pieces/index.ts): every registered kind is asked; a kind it lays none of starts none */
   private startPieces() {
+    resetFootfalls(this.pieceHost.footfalls);
     this.pieces = startPieces(this.currentStage, this.pieceHost);
   }
 

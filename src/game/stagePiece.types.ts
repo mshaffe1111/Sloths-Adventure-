@@ -9,6 +9,7 @@
  * own (tools/engine/generalitycheck.ts): what it is and where it sits come from the stage's data.
  */
 import type { StageClock } from './clock.ts';
+import type { Footfalls } from './footfalls.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { Platform, PlayerState } from './types.ts';
 
@@ -61,6 +62,20 @@ export interface PieceHost {
    * HE stays whole and the side it reaches further from him shows as much as fits. World px; it should hold his body.
    */
   focus(box: FocusBox): void;
+  /**
+   * the stage's footfall beat (footfalls.ts): the one object a walking giant's piece writes each step (pieces/gaitPiece.ts) and any other
+   * piece reads (a thread that swings on each landing, frogs that hop on it). Nothing walks: `walking` false, `count` 0
+   */
+  readonly footfalls: Footfalls;
+  /**
+   * set him down at (x, feet y) with nothing lost, as a soft fall does (a short safe time, the view cut to him, every crumbled platform
+   * whole): a giant's stamp knocks him back to its last firm print (gait.ts). Never a heart
+   */
+  setBack(x: number, y: number): void;
+  /** from now a lost heart or life puts him back here, when it is further on than the place he would have come back to (a firm print) */
+  respawnAt(x: number, y: number): void;
+  /** shake the view (0..1 added to the camera's trauma, which dies away by itself; the player's shake setting scales it) */
+  shake(n: number): void;
   /** the view: its left and top in world px and its size in screen px, and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
 }
