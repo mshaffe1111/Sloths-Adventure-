@@ -40,7 +40,11 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
    the 16 reds all the base's (ENG-31FIX's); tools 497/498; tierBots 9/9; footBeat.ts byte for byte from 33A; engine.ts adds only
    setBack/respawnAt/shake. GO 12:04 PM: (1) merge origin/t-eng-33a 06950a06d (one 3-3 pieces line; one writer 'gait'; overlapping giants
    on one name refused, planted), checkpoint after it; (2) K6 body + camera (stand-in ~5x his height, foot shadows 0.6 s ahead,
-   falling foot = knock-back, camera eases out on the look-back, sideways framing). Budget to 3:03 PM, hard stop 3:33 PM. SQUASH ON
+   falling foot = knock-back, camera eases out on the look-back, sideways framing). Budget to 3:03 PM, hard stop 3:33 PM.
+   12:21 PM: MERGE ACCEPTED (149b37bc0, two parents; REPORTED: 87/87, lock 102/102 x2, drawcheck 'played 6 of 6', 4 plants red then
+   refused; 3-3's pieces K3 K4 K5 K7 now on ONE line). K6 under way: 5x his drawn height (445.5 px), one fixed line of prints, shadow
+   0.6 s (Easy 0.9 s). CORRECTED (priority now): the bot skill is 'keep off a SHADOWED print', not 'never stop on a print' (3-3.md
+   beat 4: the prints are where the line stops); prove a print behind the hind foot is never landed on again; respawn only there. SQUASH ON
    MERGE (an 18 MB PNG commit). For 3-3's builder: a stride over ~1/5 of the giant's height reads as crossed sticks.
 4. ART-33 session_01FhBbYMwoKfxfqBzMPJGh66 (Opus high), t-art-33. BLOCKED, $0: every Hugging Face call (its create x3, the lead's own
    status call) waits on a human approval nobody answers and is dropped at a worker restart. Everything else is ready (starts, cut
