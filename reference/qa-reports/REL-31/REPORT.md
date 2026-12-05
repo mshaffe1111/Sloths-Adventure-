@@ -7,8 +7,16 @@ Every claim is CHECKED (by REL-31, how) or REPORTED (by whom). Logs are in `logs
 ## The candidate
 - Branch `release-0.10.6`, base 0721eec5e. Merges, all `--no-ff` by hash, none rebased:
   - t-eng-31fix at bcc1e31dc (c5018680a);
-  - t-eng-cov31 at b3cf23859 (4a381dc66), then at its tip 2272fbece (3b50b39aa).
-  - The tips the lead sends later (31FIX's draw-on-kitLib31 tip, 33B's draw fix) follow the same rule.
+  - t-eng-cov31 at b3cf23859 (4a381dc66), then at its tip 2272fbece (3b50b39aa);
+  - t-eng-31fix at d9edd9857 (3634a81cb): D's leave-one-out draw on kitLib31's manifest alone; finishProbe.test's green roll found by
+    property;
+  - t-eng-draw31 at 86b251d3a (4e20f5fa6): ENG-DRAW31's draw-budget fix (the ground ring, glow copies picked by drawn size).
+- Each merge is clean (no conflicts), with `npx tsc --noEmit -p .` EXIT 0 after it (logs/tsc*.txt).
+- On 3634a81cb (CHECKED in a worktree):
+  - `seedlist.ts 1-1 --check` 'PASS (161 seeds...)';
+  - w3Level.test + finishProbe.test 14/14;
+  - `npm run build:store` 'Store build check passed' (early read).
+- The freeze head is the commit that carries this page. The lead's message log holds its hash and run id.
 - REL-31's own commits:
   - 72ae98672 and b211cd62f: candidate.yml (below);
   - fbb69af83: timecheck;
@@ -96,6 +104,12 @@ Every claim is CHECKED (by REL-31, how) or REPORTED (by whom). Logs are in `logs
   - `registrycheck.ts --shards --print`: 6 shards. 3-1 is alone (36 min, a floor); 1-6 is alone (13.9); the other four run 8.4-9.2 min.
   - registrycheck.test.ts has a new test: 3-1 is alone on the real index, plus planted cases (a slow list alone; with no room, it shares).
 - (a) seedlists' timeout-minutes 45 -> 90, with the reason in gates.yml. It is a time cap: every listed seed is still checked.
+
+## Step 7, early read on 3634a81cb (CHECKED; the record is taken on the freeze head)
+- `python3 tools/testlink/build.py`: 417 files (limit 480).
+- `node tools/testlink/smoke.mjs`: 'smoke: OK'.
+- probes/stills.mjs on the built page, 3-1 and 3-2 x Normal/Easy x 390x844/844x390: 8 views, 0 errors (stills-early/).
+- The 3-1 stills show World 3's opening story (a fresh save), so the record script taps its Skip first.
 
 ## Found (for after the release)
 - 3-1's single list check takes 35+ min on a GitHub runner, and that is the real slowness. Splitting one list's seeds across shards is a

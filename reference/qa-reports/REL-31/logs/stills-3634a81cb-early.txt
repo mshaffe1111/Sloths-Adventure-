@@ -1,0 +1,10 @@
+3-1 normal up 390x844: 0 errors -> 3-1-normal-up.png
+3-1 normal side 844x390: 0 errors -> 3-1-normal-side.png
+3-1 easy up 390x844: 0 errors -> 3-1-easy-up.png
+3-1 easy side 844x390: 0 errors -> 3-1-easy-side.png
+3-2 normal up 390x844: 0 errors -> 3-2-normal-up.png
+3-2 normal side 844x390: 0 errors -> 3-2-normal-side.png
+3-2 easy up 390x844: 0 errors -> 3-2-easy-up.png
+3-2 easy side 844x390: 0 errors -> 3-2-easy-side.png
+stills: 8 views, 0 errors in all
+EXIT 0
