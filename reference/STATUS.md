@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 12:18 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 12:21 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -50,6 +50,10 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
    the lead looks and SHOWS MATT before cutting. When the frog lands, frogLineArt must point at the new sheet and drop its wash.
    Hard stop ~12:41 PM.
 12:18 PM: ENG-31FIX acked all six points; it says the 10:34, 10:42 and 11:06 notes (priority 'next') never reached its turns.
+:180 FINAL (12:21 PM): the per-stage rule does NOT hold (CHECKED by 31FIX: planFork alternates on index + tries, a retry flips the
+parity; 32 of 81 two-fork builds off it; 9-5 has three reversed); not fixed (old stages being replaced; named as an old-generator
+fault). The test: both ways >= 8, reversed share <= 60% (today 36/71 = 51%), lone forks reversed <= half (6/15), population printed;
+planted both ways (never reversing, always reversing).
 LEAD'S RULE FROM NOW: a ruling a lane is blocked on, or a correction, goes with priority 'now'; 'next'/'later' only for FYI.
 Rule since 9:31 to every lane: no foreground wait over 4 minutes (33B's notes sat ~50 min, 33A's ~55 min, behind long waits).
 
