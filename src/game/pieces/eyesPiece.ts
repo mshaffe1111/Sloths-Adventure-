@@ -76,9 +76,10 @@ export function drawEyeGlow(ctx: CanvasRenderingContext2D, x: number, y: number,
   const left = x - w / 2, rx = w * EYE.rx, ry = h * EYE.ry * open;
   ctx.save();
   ctx.globalAlpha *= alpha;
-  ctx.fillStyle = 'rgba(255, 170, 48, 0.2)';
+  // (a soft amber round each eye, kept inside the gap between them: two glows, never one pair of goggles)
+  ctx.fillStyle = 'rgba(255, 170, 48, 0.14)';
   ctx.beginPath();
-  for (const s of EYE.xs) { ctx.moveTo(left + w * s + rx * 2.4, y); ctx.ellipse(left + w * s, y, rx * 2.4, ry * 2.2 + rx * 0.5, 0, 0, TAU); }
+  for (const s of EYE.xs) { ctx.moveTo(left + w * s + rx * 1.7, y); ctx.ellipse(left + w * s, y, rx * 1.7, ry * 1.6 + rx * 0.3, 0, 0, TAU); }
   ctx.fill();
   ctx.fillStyle = 'rgb(240, 164, 52)';
   ctx.beginPath();
