@@ -850,7 +850,16 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
     const box = { id: 0, x: x0, y, width: x1 - x0, height: 24, type: 'solid' } as Platform, ps = [...all.filter((q) => !but.includes(q)), box];
     return (['easy', 'normal'] as const).some((s) => { const w = new Landings(ps, s).walk(p)[side]; return w.piece === box && (w.mid < x0 + LAND_IN.px || w.mid > x1 - LAND_IN.px); });
   });
-  const fair = (x0: number, x1: number, y: number, L: number, but: ReadonlyArray<Platform>): number => (cramped(x0, x1, y, but) || slotted(x0, x1, y, but) || byGate(x0, x1, y) || passes(x0, x1, y) || lidded(x0, x1, y) || steals(x0, x1, y, but) ? -1 : storeyAt(x0, x1, y, L, but));
+  // (A SECTION'S DROP KEEPS ITS LIP (going down, ENG-31FIX 12-05): a recorded gap is where a section's way on leaves a piece, and going
+  //  down that is a drop: he walks off the lip and lands on the piece under it. No wood of the lay lies across the gap level with the
+  //  lip, or under it by less than his body (a step he walks down, no drop): it would carry the ledge on over the landing, and where the
+  //  rest of the storey is closed too, the way down is gone. Only rules 2, 3, 4b and 4c asked (overGap); a bough of rule 4 at the lip's
+  //  own height, trimmed to the open span beside the piece (fit), was a run-on by another name. 3-1 seed 225 Easy: the bough x 588-691
+  //  at y 6851 joined the curtain-drop brick's shelf x 691-900 at y 6852 at its drop (the seam x 680-691, 282 px down to x 373-680), ran on
+  //  to the left wall through x 59-588 and 0-59, and with the shelf's run reaching the right wall the storey was closed wall to wall:
+  //  the finish probe's 'no way to the exit')
+  const dropLip = (x0: number, x1: number, y: number) => flow === 'down' && gaps.some((g) => g.x0 < x1 - 2 && g.x1 > x0 + 2 && y >= g.y - SLOT.step && y < g.y + BODY_H);
+  const fair = (x0: number, x1: number, y: number, L: number, but: ReadonlyArray<Platform>): number => (cramped(x0, x1, y, but) || slotted(x0, x1, y, but) || dropLip(x0, x1, y) || byGate(x0, x1, y) || passes(x0, x1, y) || lidded(x0, x1, y) || steals(x0, x1, y, but) ? -1 : storeyAt(x0, x1, y, L, but));
   /** going down, every own end of a piece at (x0-x1, y) lands in view: a body's width past it (offEnd) he walks onto wood level with
    *  it, stands at a wall, or comes down within `most` */
   const lands = (x0: number, x1: number, y: number): boolean => {
@@ -974,7 +983,7 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
   const toWall = (e: { p: Platform; x: number }, Le: number): boolean => {
     if (setting !== 'easy' || bedLip(e.p)) return false;
     const [w0, w1] = e.x < e.p.x ? [0, e.p.x] : [e.p.x + e.p.width, width];
-    if (w1 - w0 > TOWER.catchW || sealed(e.p) || byGate(w0, w1, e.p.y) || cramped(w0, w1, e.p.y, [e.p]) || passes(w0, w1, e.p.y) || lidded(w0, w1, e.p.y)) return false;
+    if (w1 - w0 > TOWER.catchW || sealed(e.p) || byGate(w0, w1, e.p.y) || cramped(w0, w1, e.p.y, [e.p]) || dropLip(w0, w1, e.p.y) || passes(w0, w1, e.p.y) || lidded(w0, w1, e.p.y)) return false;
     return put(w0, w1, e.p.y, Le);
   };
   for (let pass = 0; pass < 10; pass++) {
@@ -1006,7 +1015,7 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
       //  run-on 1241-1280 65 px from that wood, a slot, though the bridge fills the gap; refused, the end 19 px in from the wall line was
       //  left a way off with a 568 px blind drop, as no catch can lie under its point on the wall line (offEnd); read off the piece and
       //  run-on as one, a piece's own 65 px gap on its far side refused its run-on (drafted 3-1 Easy 6 and 34, ENG-DARK box 26))
-      if ((e.x < TOWER.wall + 40 || e.x > width - TOWER.wall - 40) && ownSide && !sealed(e.p) && !bedLip(e.p) && !byGate(w0, w1, e.p.y) && (flow !== 'down' || (!cramped(w0, w1, e.p.y, [e.p]) && !passes(w0, w1, e.p.y) && !lidded(w0, w1, e.p.y)))) {
+      if ((e.x < TOWER.wall + 40 || e.x > width - TOWER.wall - 40) && ownSide && !sealed(e.p) && !bedLip(e.p) && !byGate(w0, w1, e.p.y) && (flow !== 'down' || (!cramped(w0, w1, e.p.y, [e.p]) && !dropLip(w0, w1, e.p.y) && !passes(w0, w1, e.p.y) && !lidded(w0, w1, e.p.y)))) {
         if (put(w0, w1, e.p.y, Le)) { added++; continue; }
       }
       // 2. (wood under him from a body's height down: wood nearer than a storey is his own storey's, a jump back up to where he fell)

@@ -1,0 +1,15 @@
+CAPDOWN counts: 3-1 seeds 1-40: 40 seeds, 25 kept by the list's rule
+  w3-cap-steps: laid on 40 seeds, 25 kept
+      7 x list finish probe: the first climb-down is not an introduce (normal): the trunk at x # off the floor at y # (x ##): its top is of
+      5 x list finish probe: no way to the exit (normal): # pieces reached with the climb down, the lowest the floor at y # (piece ##)
+      2 x list finish probe: the first climb-down is not an introduce (easy): the trunk at x # off the floor at y # (x ##): its storey has 
+      1 x list finish probe: the first climb-down is not an introduce (easy): the trunk at x # off the floor at y # (x ##): its top is off 
+  w3-two-roots: laid on 32 seeds, 25 kept
+      4 x list finish probe: no way to the exit (normal): # pieces reached with the climb down, the lowest the floor at y # (piece ##)
+      2 x list finish probe: the first climb-down is not an introduce (normal): the trunk at x # off the floor at y # (x ##): its top is of
+      1 x list finish probe: the first climb-down is not an introduce (easy): the trunk at x # off the floor at y # (x ##): its top is off 
+  w3-root-down: laid on 8 seeds, 0 kept
+      5 x list finish probe: the first climb-down is not an introduce (normal): the trunk at x # off the floor at y # (x ##): its top is of
+      2 x list finish probe: the first climb-down is not an introduce (easy): the trunk at x # off the floor at y # (x ##): its storey has 
+      1 x list finish probe: no way to the exit (normal): # pieces reached with the climb down, the lowest the floor at y # (piece ##)
+EXIT 0

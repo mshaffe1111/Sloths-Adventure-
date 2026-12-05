@@ -1,0 +1,61 @@
+seed 1 normal: 1 drop(s) closed
+    drop 452-544 @6233 (s11; off #45 221-452 down 161 px to #48 452-544 @6394) closed by 452-544@6232
+seed 1 easy: 1 drop(s) closed
+    drop 452-544 @6233 (s11; off #45 221-452 down 161 px to #48 452-544 @6394) closed by 452-544@6232
+seed 2 normal: 2 drop(s) closed
+    drop 401-413 @6088 (s11; off #43 211-401 down 179 px to #44 413-645 @6267) closed by 401-562@6088
+    drop 853-866 @9140 (s16; off #63 866-1046 down 138 px to #64 639-853 @9278) closed by 686-866@9135
+seed 2 easy: 2 drop(s) closed
+    drop 401-413 @6088 (s11; off #43 211-401 down 179 px to #44 413-645 @6267) closed by 401-562@6088
+    drop 853-866 @9140 (s16; off #63 866-1046 down 138 px to #64 639-853 @9278) closed by 686-866@9135
+seed 3 normal: 1 drop(s) closed
+    drop 757-765 @9163 (s16; off #63 765-941 down 127 px to #64 531-757 @9290) closed by 581-761@9158
+seed 3 easy: 1 drop(s) closed
+    drop 757-765 @9163 (s16; off #63 765-941 down 127 px to #64 531-757 @9290) closed by 581-761@9158
+seed 5 normal: 1 drop(s) closed
+    drop 941-950 @9212 (s16; off #66 950-1119 down 130 px to #67 713-941 @9342) closed by 829-950@9211
+seed 5 easy: 1 drop(s) closed
+    drop 941-950 @9212 (s16; off #66 950-1119 down 130 px to #67 713-941 @9342) closed by 829-950@9211
+seed 6 normal: 1 drop(s) closed
+    drop 301-309 @10052 (s17; off #69 100-301 down 282 px to #70 309-608 @10334) closed by 301-411@10051
+seed 6 easy: 1 drop(s) closed
+    drop 301-309 @10052 (s17; off #69 100-301 down 282 px to #70 309-608 @10334) closed by 301-411@10051
+seed 7 normal: 1 drop(s) closed
+    drop 858-870 @9668 (s17; off #65 870-1024 down 196 px to #66 627-858 @9864) closed by 714-870@9667
+seed 7 easy: 1 drop(s) closed
+    drop 858-870 @9668 (s17; off #65 870-1024 down 196 px to #66 627-858 @9864) closed by 714-870@9667
+seed 9 normal: 1 drop(s) closed
+    drop 294-306 @8668 (s15; off #62 91-294 down 219 px to #63 306-561 @8887) closed by 294-403@8667
+seed 9 easy: 1 drop(s) closed
+    drop 294-306 @8668 (s15; off #62 91-294 down 219 px to #63 306-561 @8887) closed by 294-403@8667
+seed 15 normal: 1 drop(s) closed
+    drop 292-301 @10074 (s17; off #64 93-292 down 203 px to #65 301-553 @10277) closed by 292-404@10073
+seed 15 easy: 1 drop(s) closed
+    drop 292-301 @10074 (s17; off #64 93-292 down 203 px to #65 301-553 @10277) closed by 292-404@10073
+seed 17 normal: 1 drop(s) closed
+    drop 386-396 @9862 (s17; off #70 222-386 down 133 px to #71 396-621 @9995) closed by 393-573@9857
+seed 17 easy: 1 drop(s) closed
+    drop 386-396 @9862 (s17; off #70 222-386 down 133 px to #71 396-621 @9995) closed by 393-573@9857
+seed 22 normal: 2 drop(s) closed
+    drop 292-301 @8602 (s15; off #59 94-292 down 218 px to #60 301-559 @8820) closed by 292-405@8601
+    drop 559-571 @8820 (s15; off #60 301-559 down 244 px to #61 571-944 @9064) closed by 559-703@8819
+seed 22 easy: 2 drop(s) closed
+    drop 292-301 @8602 (s15; off #59 94-292 down 218 px to #60 301-559 @8820) closed by 292-405@8601
+    drop 559-571 @8820 (s15; off #60 301-559 down 244 px to #61 571-944 @9064) closed by 559-703@8819
+seed 26 normal: 1 drop(s) closed
+    drop 355-367 @9918 (s17; off #68 185-355 down 138 px to #69 367-592 @10056) closed by 356-536@9913
+seed 26 easy: 1 drop(s) closed
+    drop 355-367 @9918 (s17; off #68 185-355 down 138 px to #69 367-592 @10056) closed by 356-536@9913
+seed 27 normal: 1 drop(s) closed
+    drop 756-765 @10740 (s18; off #68 765-925 down 127 px to #69 542-756 @10867) closed by 615-765@10739
+seed 27 easy: 1 drop(s) closed
+    drop 756-765 @10740 (s18; off #68 765-925 down 127 px to #69 542-756 @10867) closed by 615-765@10739
+seed 28 normal: 1 drop(s) closed
+    drop 770-783 @8323 (s15; off #57 783-960 down 133 px to #58 558-770 @8456) closed by 650-783@8322
+seed 28 easy: 1 drop(s) closed
+    drop 770-783 @8323 (s15; off #57 783-960 down 133 px to #58 558-770 @8456) closed by 650-783@8322
+seed 29 normal: 1 drop(s) closed
+    drop 782-791 @8114 (s14; off #58 791-1048 down 246 px to #59 412-782 @8360) closed by 689-791@8114
+seed 29 easy: 1 drop(s) closed
+    drop 782-791 @8114 (s14; off #58 791-1048 down 246 px to #59 412-782 @8360) closed by 689-791@8114
+EXIT 124

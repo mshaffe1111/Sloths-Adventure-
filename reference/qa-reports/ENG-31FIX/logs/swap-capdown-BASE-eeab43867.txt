@@ -1,0 +1,5 @@
+  entry 0 seed 4 normal: THROWN tower: unmendable miss: tower: a blind running walk-off off the piece at x 671-827, y 5624: 463 px to its landing (in view: within 300)
+  entry 1 seed 7 normal: THROWN tower: unmendable miss: tower: a blind running walk-off off the piece at x 676-833, y 5668: 465 px to its landing (in view: within 300)
+  entry 2 seed 9 normal: THROWN tower: unmendable miss: tower: a blind running walk-off off the piece at x 682-829, y 5665: 462 px to its landing (in view: within 300)
+SWAP counts: w3-cap-steps -> w3-cap-down: 24 replays (the list's first 12 entries x both), clean 12
+    12 x THROWN tower: unmendable miss: tower: a blind running walk-off off the piece at x ##, y #: # px to its landing
