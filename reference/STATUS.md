@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 10:25 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 10:32 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -78,6 +78,16 @@ base's own (darkBots 3, lureBots 6, w1Chain 1, stageQuality 2: ENG-31FIX's). K7 
 other, 0 in stops, stamp bounce 43.8 px on its own print, scatter; frogLine 9/9; importers 420/421 0 fail; drawcheck 'played 4 of
 4'. ACCEPTED once its lock reads CHANGED 0; then 33A STOPS for the day. Frogs are a pale poison-dart stand-in: a painted pale cave
 frog (2 takes) added to ART-33's spec, under the $9 cap.
+10:32 AM check-in (CHECKED): 33A's 'glow' call read at engine.ts:8308 (after the veil and the lantern gauge; the HUD draws
+later). Named, not a job today: engine.ts's own World 3 watcher eyes (watchEyes, :8310, the old builder's) still exist beside K4;
+they go when World 3's old stages are replaced, and K4 is the eyes from now on. 33A c52618eb4: one writer per beat
+(claimFootBeat + the lay's writers list, planted). 33B 10:31: one creature = one writer 'gait', ACCEPTED on condition the lay
+refuses two giants on one name whose stretches overlap; after K5's report 33B merges 33A's final head into t-eng-33b (one 3-3
+pieces line), then K6 on the lead's word. 33B K5: tools tests 497/498 (todo the base's), tierBots 9/9, lock run 2 CHANGED 0, the
+walking flag pinned (REPORTED). 31FIX: E (drop column kept clear, towerDrop red before on seeds 225 Easy / 12 Normal) and F (hollow
+glow baked, drawcheck layout 9 gradients 3.00 FAIL -> 0.00 PASS) pushed; D probes (tools/engine/starved.ts); checkpoint due ~10:42.
+ART-33: blocked, $0; spec 33 takes ~$2.8 incl. the cave frog (when it lands, frogLineArt must point at the new sheet and drop its
+wash: a line for whoever drops the art in). Matt's answer on the Hugging Face approval: NOT YET.
 THEN: one REL session (Opus xhigh), the whole suite once on ENG-31FIX's merged head, each shard its own job; the lead plays 3-1 and
 3-2 to the exit; Matt's link republished; his "push". It waits for a free lane (33A's budget ends ~12:04 PM).
 RULES.md v3 (committed 8:31 AM): the flow is one level at a time (CLAUDE.md and the release card aligned).
