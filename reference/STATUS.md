@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 2:31 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 2:35 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -19,54 +19,37 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
 - The reds now belong to ENG-31FIX (below). After its lock and the 3-1 list re-prove: ONE REL session (Opus xhigh) runs the whole suite
   once on the merged head, each shard its own job; the lead plays 3-1 and 3-2 to the exit; Matt's link republished; his "push".
 
-## Lanes now (base eeab43867). The morning: `reference/archive/status/2026-12-05-morning.md`; to 12:41 PM: `2026-12-05-midday.md`
-1. ENG-31FIX session_01FhBbYKVf8wC2jm4FSrEPUA (Fable high), t-eng-31fix head bcc1e31dc, `briefs-1205/eng-31fix.txt`. Every red has an
-   accepted fix (lead read the diffs, CHECKED): C head-room + seam, E dropColumns, F baked glow, D(c) the pick draws min(3, live-1) and
-   root-down + cap-down out of 3-1's pool, :180 per-stage rule replaced by population bounds, towerMend FIRST == OUT, the hand-built hop
-   toy. Second lock: CHANGED 8 = 3-1 normal/easy 1-4 only. 1:16 PM LIST RE-PROVED (REPORTED, its tool lines): f4b9b3b9b, 80 of the old
-   100 kept + 20 fresh, 131 seeds tried for 100 (before: 156); stand-in index 1 seed 9; w3Tower 13/13, darkBots 42/42, stageQuality
-   25/25. Head bcc1e31dc (+ worldVerdicts' darkGaps plant made live by the zone, not the index; lead read the diff, ACCEPTED). 1:43 PM
-   FOUND: two dead-end shapes the lay makes after D (seed 7 a catch over a fungus-steps lip; seed 2 a turn trunk's 6 px seam), both
-   refused by the finish probe, so none is listed. RULED: NOT today; one named engine job; E's '0 no way' withdrawn by name; the report
-   must cite by file and line that 3-1 plays ONLY listed seeds. Running: seedlist 3-1 --check, the 48 importers, the listed layouts'
-   draw check, REPORT.md. Then STOP; the lead archives it and starts REL-31. Hard stop ~6:34 PM.
-2. ENG-33B session_01FhBbYKcSSPbNvsR8HNF3DJ (Fable high), t-eng-33b. 3-3's pieces K3 K4 K5 K7 on one line (merge 149b37bc0). K6 at
-   c5ea3580d (stills 3a3aec6f3): the giant 5x his height, one line of prints, shadows, knock-back, camera; frogs sit IN its prints and hop
-   only on a new print, respawn moves none (four plants red; 195/195 REPORTED). Lead opened 3 stills (CHECKED): upright the walk shows legs
-   and belly (stand-in body; ACCEPTED, look again when painted). DRAWCHECK RED 12:59 PM: 3-3 sideways shrunkOver2_5x 47.5 > 32 at x 6750
-   (the eased-out camera draws World 3's baked glows and rain over 2.5x small; 765 of 953 from envPlants glowDot + scenery renderWeather).
-   1:00 PM ruled (A): the root fix, smaller baked copies picked by drawn size; bar: same picture (3 spots before/after + pixel numbers),
-   plant red, whole drawcheck alone, importers, generality; lock and the unit suite on c5ea3580d stand if no layout file is touched. Lock
-   x2 run on c5ea3580d: 102/102 unchanged twice (REPORTED). 1:28 PM THE FIX fdfc2bf64 (glow.ts copies picked by drawn size; also the
-   embers, kept by the lead: 9-1 sideways had 62 shrunk a frame the gate never saw): 3-3 eased out 47.5 -> 10.0, plant red 45.75;
-   pixel difference max 4 of 255 (3-3), 1 (3-1, 6-1), 0 (1-1); lead opened the 3-3 and 9-1 pairs, no difference (CHECKED). ACCEPTED.
-   Running: the whole drawcheck, the unit suite (~3 PM). Then STOP, archive. Hard stop 3:33 PM. SQUASH ON MERGE (an 18 MB PNG commit).
-3. ART-33 session_01FhBbYMwoKfxfqBzMPJGh66 (Opus high), t-art-33. BLOCKED, $0. Matt 2:13 PM: "Start". The lead read it as A and tried to
-   add the allow rule (hf_sandbox, hf_sandbox_exec, hf_sandbox_fs) to .claude/settings.json: REFUSED by the safety check (a permission
-   change needs Matt's own explicit words). ASKED MATT again 2:16 PM: A "add the Hugging Face rule" / B he approves each call / C hold.
-4. REL-31 session_01FhBbYMz5jhQ7sbzjuEERcL (Opus xhigh, tag integration), branch release-0.10.6. GO 2:16 PM, merging t-eng-31fix at
-   bcc1e31dc by hash (31FIX told: nothing more to src/tools; report and STOP by 3:00 PM). Brief `briefs-1205/rel-31.txt` (a6823ee5b):
-   step 0 candidate.yml = deploy.yml's 6 test shards + gates.yml on every push to release-* on GitHub's runners (never publishes;
-   repo public), ~1 h instead of ~6 h here; version stays 0.10.6; What's New with 3-2 needs the lead's word; budget 3 h, hard stop
-   5 h. Target: report ~5:15 PM; the lead plays 3-1 + 3-2 to the exit, republishes Matt's link, asks for "push" ~5:30 PM.
-MATT 2:15-2:30 PM: "real progress today"; "This 3.1 release has been taking 2 weeks"; "just make decisions"; "100% urgency ...
-put expectations out there and meet them"; "if it's the engine that's taking this all too long, scrap the engine ... not trying to make
-the engine perfect"; "understand the WHY it is taking so long and solve the why"; "use Fable 5.2". The lead decides; only "push" is his.
-THE WHY (the lead, written 2:31 PM ET, CHECKED today): (1) 3-1 is built by the shared level maker, so every fix for 3-1 moved other stages' proven
-layouts (D moved World 1's 1-1 list today; the lock builds 4 layouts a stage, the lists hold 100, so it slipped through); (2) the full
-set ran only at the release, ~6 hours in one box, so each round of breaks was found days late, and each fix started the next round;
-(3) time went into polishing the level maker (variety, quality tests) instead of shipping. FIXES: (1) a change made for one world is
-that world kit's choice, never the shared default (D now made World 3's kit's, 31FIX by 3:15 PM); (2) the full set runs on GitHub in
-~1 hour (candidate.yml), on release-* AND every lane branch t-*, so a break shows within the hour of the change; (3) no level-maker
-polishing: engine work only to unblock a level; new levels are built direct (data, like 3-2).
-GITHUB RUN 47558867538 (candidate c5018680a), first 5 minutes: 3 reds. seedlists (1): 1-1 throws (D; above). gates/coveragecheck:
-World 3's dark zone, creep and dark rims have no meter rows, bot or channel (REL checks if OLD). paintcheck (0): '1 fixed ids still
-listed' (REL removes it). Plus 31FIX's 2 draw breaches on listed 3-1 layouts 4 and 6 (33B fixing at the root by 4:30 PM).
+## Lanes now (4 of 4). Before 2:35 PM: `reference/archive/status/2026-12-05-afternoon.md` (and -morning, -midday)
+1. ENG-31FIX session_01FhBbYKVf8wC2jm4FSrEPUA (Fable high), t-eng-31fix head bcc1e31dc. DUE 3:15 PM: ONE commit making D's draw
+   (min(3, live-1)) a WorldKit manifest field World 3 declares; every other kit builds byte for byte as before D (proof: seedlist 1-1
+   and 3-1 --check, lockall --layouts 4 cmp equal, every list --check, w3Tower). Then REPORT.md and STOP by 4:00 PM.
+2. ENG-33B session_01FhBbYKcSSPbNvsR8HNF3DJ (Fable high), t-eng-draw31 from bcc1e31dc: the draw breaches on 3-1 listed layouts 4 and 6
+   at the root (ground-chunk prepaint, the glow fix fdfc2bf64 brought over, glitter picked by size). Hash by 4:30 PM, stop 5:00 PM.
+3. ENG-COV31 session_01FhBbYJn7ZyC6uGoi6WDpyR (Fable high, GO 2:33 PM), t-eng-cov31 from bcc1e31dc: coveragecheck's 10 reds (zone:dark
+   priced from its rule, a channel, a bot, rows for zone:dark, beat:dark rims, move:creep; 8 old since 0721eec5e, 2 from 31FIX). Size:
+   MEDIUM (one channel + rows; the gate and the pattern exist). Plan 3:15 PM, hash by 4:45 PM, stop 5:15 PM.
+4. REL-31 session_01FhBbYMz5jhQ7sbzjuEERcL (Opus xhigh), release-0.10.6 head c5018680a (pushed; candidate.yml on it). Merges 31FIX,
+   33B and COV31 by hash --no-ff as the lead sends them. Holding: timecheck fix fbb69af83, the 5 stale paintcheck ids, candidate.yml
+   widened to release-* and t-*, gates.yml's check steps `if: !cancelled()` (one red must never hide the next). Pushes when run
+   47558867538 ends (a push cancels it). Running now, locally: roadmapcheck, timecheck, clipcheck, kbdcheck (skipped on GitHub).
+ART-33 archived 2:33 PM ($5.41): painting held until 3-1 and 3-2 are out (the HF allow rule needs Matt's own words).
+
+GITHUB RUN 47558867538 (c5018680a), read by the lead at 2:35 PM (CHECKED, job logs): test (2) green; seedplan, seedlists 2 and 4,
+paintcheck (1) green. RED: gates (coveragecheck FAIL 10: lane 3; the job STOPPED there, so roadmapcheck, timecheck, clipcheck and
+kbdcheck never ran: REL runs them locally now), seedlists (1) (1-1 throws 'no section fits node n8 (ketsu)': D, lane 1), paintcheck
+(0) and (2) ('1' and '4 fixed ids still listed': REL). Running: tests 1 3 4 5 6, drawcheck, rolled, seedlists 3 and 5.
+
+MATT 2:15-2:30 PM: "real progress today"; "just make decisions"; "100% urgency ... put expectations out there and meet them"; "scrap
+the engine" rather than perfect it; "solve the WHY"; "use Fable 5.2". The lead decides; only "push" is his.
+THE WHY (CHECKED today): (1) 3-1 is on the shared level maker, so 3-1 fixes moved other stages (D moved 1-1; the lock builds 4 layouts,
+the lists hold 100); (2) the full set ran only at release, ~6 h in one box, so reds came days late, round after round; (3) time went
+into polishing the level maker. FIXES: (1) a world's change is its kit's choice; (2) the full set on GitHub in ~1 h on release-* and
+t-*, every check reporting every run; (3) no level-maker polishing; new levels built direct, as data (like 3-2).
 Rules since this morning: a ruling a lane is blocked on goes with priority 'now'; no helper foreground wait over 4 minutes.
 
-## Promised to Matt
-- 3-1 + 3-2 release: not before Saturday evening; more likely Sunday or later now that shard 6 added 10 reds. A new estimate once
-  ENG-31FIX has read them. MON 12-07 6 PM ET: the decision point (levels live, hours and dollars per level).
+## Promised to Matt (today)
+3:15 the 1-1 fix; 4:30 the draw fix; 4:45 the meter fix; ~5:45 the GitHub rerun all green; ~6:30 PM played, link updated, ready for
+"push". Next word to Matt: 3:15 PM. MON 12-07 6 PM ET: the decision point (levels live, hours and dollars per level).
 
 ## Cost (CHECKED from session records)
 Sat: ENG-33A $37.33 (8:34-10:39 AM, Fable high, archived 10:39 AM).
