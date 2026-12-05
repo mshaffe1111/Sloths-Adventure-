@@ -4,7 +4,8 @@
  * the other: both ask here for the one live beat of a stage by its name (the name comes from the stage's data).
  *
  *   the WRITER (a pacing creature):  const beat = footBeat(stage, name);  resetFootBeat(beat) in its start and its respawn;
- *                                    on the fixed step a foot LANDS: beat.steps++, beat.at = host.t;  on a rumble: beat.flashes++
+ *                                    on the fixed step a foot LANDS: beat.steps++, beat.at = host.t, beat.x, beat.weight;  each step
+ *                                    it keeps beat.walking, beat.next and beat.every true;  on a rumble: beat.flashes++
  *   a READER (a thread, a frog):     const beat = footBeat(stage, name);  it acts on each step it has not seen yet (`steps` went up);
  *                                    a count that went DOWN is a writer's reset: the reader takes the new count and does nothing
  *
@@ -16,9 +17,22 @@ export interface FootBeat {
   steps: number;
   /** the game time of the last footfall (s; -Infinity before the first) */
   at: number;
+  /** the world x of the last landing (px; 0 before the first) */
+  x: number;
+  /** how heavy the last landing was: 1 a step, 0.5 a half-step, 2 a stamp (0 before the first). A reader may swing harder for more */
+  weight: number;
+  /** it is walking now: false while stopped, listening or resting, and with no walker at all */
+  walking: boolean;
+  /** seconds until the next landing while it walks; Infinity while stopped (a reader may lead its move on it) */
+  next: number;
+  /** seconds between footfalls on the setting played; 0 with no walker */
+  every: number;
   /** rumbles so far (a spared miss, 3-3.md beat 3: "it only rumbles and the threads flash"): a reader flashes on each new one */
   flashes: number;
 }
+
+/** a beat nothing has written yet: no footfall, not walking */
+const fresh = (): FootBeat => ({ steps: 0, at: -Infinity, x: 0, weight: 0, walking: false, next: Infinity, every: 0, flashes: 0 });
 
 const BOARD = new WeakMap<object, Map<string, FootBeat>>();
 
@@ -27,15 +41,13 @@ export function footBeat(stage: object, name: string): FootBeat {
   let m = BOARD.get(stage);
   if (!m) BOARD.set(stage, (m = new Map()));
   let b = m.get(name);
-  if (!b) m.set(name, (b = { steps: 0, at: -Infinity, flashes: 0 }));
+  if (!b) m.set(name, (b = fresh()));
   return b;
 }
 
-/** the writer's start and respawn: no footfall yet */
+/** the writer's start and respawn: no footfall yet, not walking (all eight fields as a beat nothing has written) */
 export function resetFootBeat(b: FootBeat): void {
-  b.steps = 0;
-  b.at = -Infinity;
-  b.flashes = 0;
+  Object.assign(b, fresh());
 }
 
 /**

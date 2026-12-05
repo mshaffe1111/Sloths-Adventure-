@@ -110,7 +110,8 @@ test('the handed beat: writer and readers share one live beat by its name; a rea
   assert.equal(footBeat(stage, 'giant'), b, 'one beat a stage and name');
   assert.notEqual(footBeat(other, 'giant'), b, "another stage's beat is its own");
   assert.notEqual(footBeat(stage, 'frog'), b);
-  assert.deepEqual(b, { steps: 0, at: -Infinity, flashes: 0 });
+  const FRESH = { steps: 0, at: -Infinity, x: 0, weight: 0, walking: false, next: Infinity, every: 0, flashes: 0 };
+  assert.deepEqual(b, FRESH, 'a beat nothing has written: no footfall, not walking, no next landing');
   const r = new BeatReader(b);
   assert.equal(r.takeSteps(), 0);
   b.steps++; b.at = 1.5;
@@ -119,7 +120,10 @@ test('the handed beat: writer and readers share one live beat by its name; a rea
   b.steps += 2; b.flashes++;
   assert.equal(r.takeSteps(), 2);
   assert.equal(r.takeFlashes(), 1);
+  Object.assign(b, { at: 4.2, x: 1830, weight: 2, walking: true, next: 0.35, every: 0.8 });
   resetFootBeat(b);
+  assert.deepEqual(b, FRESH, 'the reset puts all eight fields back');
+  assert.equal(footBeat(stage, 'giant'), b, 'and it is still the one live beat (a reader keeps its hold on it)');
   assert.equal(r.takeSteps(), 0, "the writer's reset (a respawn) is no step");
   assert.equal(r.takeFlashes(), 0);
   b.steps++;
