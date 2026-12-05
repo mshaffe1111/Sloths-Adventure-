@@ -88,6 +88,16 @@ E.append({'name': 'eyeH', 'src': G + 'eyes.png', 'w': 1024, 'h': 512, 'seeds': [
 E.append({'name': 'eyeS', 'src': G + 'eyes.png', 'w': 1024, 'h': 512, 'seeds': [11, 23],
           'prompt': EYES + 'Only change the eyelids: both eyes are FULLY SHUT: the dark furry lids are closed, only two thin curved closed-eye lines where the eyes were, with the faintest amber glow along the lash line.',
           'neg': 'purple, magenta, haze, smear, open eyes, half open, amber iris, pupil, changed face, nose, mouth, whole face, cat face, ears, teeth, background, text'})
+# the lead 10:25: a small pale CAVE FROG for 3-3's frog line (K7), all six frog-atlas poses frogLineArt draws in ONE picture (startsfrog.py),
+# so each take is one consistent frog; cut back to frog-atlas's boxes and anchors (frogAtlasData.ts), drawn 30x22 sitting (a quarter of Pokey)
+E.append({'name': 'frog', 'src': G + 'frog.png', 'w': 1536, 'h': 1024, 'seeds': [11, 23],
+          'prompt': 'Repaint the first image keeping EXACTLY the same six frogs: the same six poses, outlines, sizes and positions, the same '
+                    'hand-painted storybook style with fine dark linework, but each one is now a small PALE CAVE FROG that has lived its whole '
+                    'life in the dark: milky white skin with the faintest pink and grey, soft and almost translucent, faint pale grey mottling '
+                    'instead of spots, a slightly lighter belly, small pale milky eyes. No bright colour anywhere. All six are the same frog. '
+                    'Keep the flat plain grey background.',
+          'neg': 'blue, bright blue, poison dart frog, black spots, green, yellow, orange, red, bright colours, extra frogs, merged frogs, '
+                 'changed poses, background scenery, ground, water, text, photo, 3d render'})
 # LAST (after every other take, so the lead can stop them before they run if the giant's first takes fail): the giant's extra paintings,
 # chained from its lit takes s11 and s23: the look-back (head turned to the viewer), asleep lying down, and the body plate (near legs
 # taken away, the flank painted where they were) that the near legs are cut over.

@@ -10,7 +10,7 @@ packed group as it lands (hf_sandbox_fs cat <group>.tar.pN, tools/art/hf1113/pul
 Branch t-art-33 from origin/t-eng-reds eeab43867. Art, tools, catalog rows, inventory only: no engine code.
 
 ## Money: $0 spent of the $9 cap (CHECKED: no sandbox was ever created; HF-SPEND.md has the job's header row, no sandbox row)
-Estimate for spec-33a (31 takes, one sandbox): ~56 GPU-min at $2.75/h = **~$2.6** (rates from HF-SPEND: ~150 s a 1536x1024 take, ~70-90 s smaller).
+Estimate for spec-33a (33 takes, one sandbox): ~61 GPU-min at $2.75/h = **~$2.8** (rates from HF-SPEND: ~150 s a 1536x1024 take, ~70-90 s smaller).
 
 ## What is ready (CHECKED: each run here, pushed)
 - **The giant's start** reference/art/hf33/starts/giant.png (tools/art/hf33/starts.py), redrawn to the lead's 9:09 notes: pillar legs with the
@@ -23,7 +23,8 @@ Estimate for spec-33a (31 takes, one sandbox): ~56 GPU-min at $2.75/h = **~$2.6*
   chained from the chosen whole-wall take in the same sandbox.
 - **The eye blink**: open (clean edge: the lead's 9:16 note, the purple smear asked away), half, shut, all from w3-props#catEyes.
 - **spec-33a** (tools/art/hf33/make_spec.py): giant lit x3 -> dark relit x2 -> prints x2 -> wall x2 -> broken wall x2 -> thread lit plain/knotted
-  x2 each -> dark/gold relit x4 -> eyes x6 -> LAST: look-back, asleep, body plate (from giant s11 and s23).
+  x2 each -> dark/gold relit x4 -> eyes x6 -> pale cave frog x2 (the lead 10:25: frog-atlas's six frogLine poses in one picture,
+  tools/art/hf33/startsfrog.py, cut back to frogAtlasData.ts's boxes and anchors so the sheet swaps in) -> LAST: look-back, asleep, body plate (from giant s11 and s23).
 - **The cut**, tools/art/hf33/cutgiant.py: body, head, four legs, tail by hand-drawn polygons on the chosen take, a pivot each, layers far/back/
   body/front/near (draw order far, back, body, front, [Pokey], near), the body from the PLATE take so a near leg swings with fur behind it, the
   dark set from the dark take if its outline matches (IoU >= 0.93) or else a code relight (blue-green rim on top edges). Dry run on the start

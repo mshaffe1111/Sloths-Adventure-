@@ -4,7 +4,8 @@ DRAFT (12-05 10 AM): the text of every row is here; the numbers come from each c
 is SKIPPED and named (no row without its art).
     python3 -I tools/art/hf33/catalog.py
 Parts: W33GIANT (w3-giant#<part> and #<part>-dark, #look, #sleep), W33MUD (w3-mud#print, #wall, #wallBroken), W33THREAD
-(w3-thread#lit/dark/gold tiles + #knot*), W33EYES (w3-props#catEyesOpen/Half/Shut: the blink, clean edge)."""
+(w3-thread#lit/dark/gold tiles + #knot*), W33EYES (w3-props#catEyesOpen/Half/Shut: the blink, clean edge), W33FROG
+(frogcave-atlas#idle/prep/hop/hopl/high/land: the pale cave frog, the lead 10:25)."""
 import csv, io, json, os, sys
 from PIL import Image
 P = 'reference/art/CATALOG-MASTER.csv'; PU = 89.1; BR = 'origin/t-art-33:'
@@ -51,6 +52,13 @@ PIECES = {
                          'eyes in the night canopy'),
                  nofit=NOFIT_GROTTO.replace('1 home forest: a blind giant of the dark belongs underground', '1 home forest: daylight'),
                  slot='K4 eyes (ENG-33A eyesPiece.ts): scenery far back, open / half / shut, no hit box', footing='none: scenery far back'),
+    'frog': dict(dir='reference/art/hf33/cut/frog/', part='W33FROG', idp='frogcave-atlas#',
+                 kind='pale cave frog ({name}): frog-atlas\'s pose repainted milky white, same box and anchor (frogAtlasData.ts), drawn 30x22 sitting',
+                 worlds=('USED none | COULD 3 Glow Grotto: 3-3\'s frog line (K7: hops one print on with each of the giant\'s steps, bounced by its stamp); '
+                         '6 Deep Mangrove: pale frogs in black water'),
+                 nofit=NOFIT_GROTTO.replace('1 home forest: a blind giant of the dark belongs underground', '1 home forest: a cave animal, not a forest one'),
+                 slot='K7 frog line (ENG-33A frogLineArt.ts): the same frames as frog-atlas (idle, prep, hop, hopl, high, land), so the sheet swaps in',
+                 footing='none: a small animal, not stood on'),
 }
 
 

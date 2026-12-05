@@ -193,6 +193,18 @@
    "neg": "purple, magenta, haze, smear, open eyes, half open, amber iris, pupil, changed face, nose, mouth, whole face, cat face, ears, teeth, background, text"
   },
   {
+   "name": "frog",
+   "src": "gh:COMMIT:reference/art/hf33/starts/frog.png",
+   "w": 1536,
+   "h": 1024,
+   "seeds": [
+    11,
+    23
+   ],
+   "prompt": "Repaint the first image keeping EXACTLY the same six frogs: the same six poses, outlines, sizes and positions, the same hand-painted storybook style with fine dark linework, but each one is now a small PALE CAVE FROG that has lived its whole life in the dark: milky white skin with the faintest pink and grey, soft and almost translucent, faint pale grey mottling instead of spots, a slightly lighter belly, small pale milky eyes. No bright colour anywhere. All six are the same frog. Keep the flat plain grey background.",
+   "neg": "blue, bright blue, poison dart frog, black spots, green, yellow, orange, red, bright colours, extra frogs, merged frogs, changed poses, background scenery, ground, water, text, photo, 3d render"
+  },
+  {
    "name": "look11",
    "src": "b:hfpokey/edits/giantA-s11.png",
    "w": 1536,
