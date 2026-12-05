@@ -43,7 +43,8 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
 reversed): RESTATED as the generator's own promise on EVERY old-builder stage and variant (2+ forks alternate starting ordinary;
 lone forks reversed on at most half), `reversed >= 8` kept, population numbers printed, planted once. The global strict majority is
 GONE, named plainly: the old builder's stages leave that population one level at a time. Beat shape between 33A and 33B APPROVED:
-src/game/footBeat.ts (33A's file only) {steps, at, flashes}; the giant writes it, the thread reads it.
+src/game/footBeat.ts (33A's file only) {steps, at, x, weight, walking, next, every, flashes} (8:42 AM, 33B's fields folded
+in; no engine.ts hook for the beat); the giant (kind 'gait') writes it, the thread reads it. 33B's fairness readings approved.
 Then: one REL session, the whole suite once on ENG-31FIX's merged head (each shard its own job); the lead plays 3-1 and 3-2; Matt's link.
 4. ART-33 session_01FhBbYMwoKfxfqBzMPJGh66 (Opus high, tag art), branch t-art-33, brief `briefs-1205/art-33.txt`, started 8:41 AM:
    the giant first (dark rim-lit + fully lit, cut in parts with pivots, head turned, lying down; prints; mud wall whole/broken), then
