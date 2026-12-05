@@ -127,7 +127,9 @@ jobs:
     # not what the check proves: every listed seed is still checked; 3-1 now checks in a shard of its own (registrycheck.ts CI_LIST_MINUTES)
     # 120, not 90 (REL-31, 12-05): record run 47565268323's 3-1 list check alone took 72.1 min (job 73.0, 81% of 90); deploy.yml's publish
     # needs this job, so a slow runner must not cut it. A time cap: every listed seed is still checked, and a cut is never a pass
-    timeout-minutes: 120
+    # 180, not 120 (REL-31, 12-05): the same code ran 3-1's list in 72.1 min on run 47565268323 and in 99.3 min on run 47573671196 (job
+    # 100.2 = 84% of 120): runner speed, +38%. 180 keeps it near 56%. Splitting 3-1's seeds across shards is the first engine job after 0.10.6
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
