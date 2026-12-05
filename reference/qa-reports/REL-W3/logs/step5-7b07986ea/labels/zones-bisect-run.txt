@@ -8,3 +8,12 @@ running '/tmp/claude-0/s/336889624742/scratchpad/zonesbisect.sh'
 Bisecting: 76 revisions left to test after this (roughly 6 steps)
 [0cf2f262234fcd66a6a20abd77df46725ffc779b] ENG-W3LOOK-h: FROZEN on 33eb12372: suite 1566/1564, 1380/1379, 1381/1381 (0 fail), drawcheck PASS, lock 102/102 vs f042d8600
 running '/tmp/claude-0/s/336889624742/scratchpad/zonesbisect.sh'
+Bisecting: 31 revisions left to test after this (roughly 5 steps)
+[f73597bb336b11a6c422d3dc315cd4b1f71b7394] KIT-W3a-ak step 3: merge origin/t-art-w3cap 5cc8e4ff6 (ART-W3CAP-c: capW, the 3-slice stalks, the trunk tops topA/B/C) by hash; inventory re-emitted from the merged CATALOG-MASTER (catalog_master.py --emit); the not-packed count 217 + 9 = 226 (both sides' notes kept). art tests 16/16.
+running '/tmp/claude-0/s/336889624742/scratchpad/zonesbisect.sh'
+Bisecting: 22 revisions left to test after this (roughly 5 steps)
+[10b3ecc976783f372ffae072689baf494d6164a5] KIT-W3a-ak step 2: the stand-in mechanism from aa630119b (R-165.661): seedList.ts playSeedFor, stageGenerator's listed path through it, standIn31.ts + standIn31.test.ts (the seed is re-picked from the new list in step 6; the test needs 3-1's list, red until then). tsc 0.
+running '/tmp/claude-0/s/336889624742/scratchpad/zonesbisect.sh'
+Bisecting: 11 revisions left to test after this (roughly 4 steps)
+[26c0494101a480afd23f163ef8fe63448d1cffa5] ART-W3CAP-b: cutcap fails a dome scaled up to pass the footing (cap width over 1.25x the footing); spec-w3cap3c (growW again)
+running '/tmp/claude-0/s/336889624742/scratchpad/zonesbisect.sh'
