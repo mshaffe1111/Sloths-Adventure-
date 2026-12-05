@@ -36,6 +36,27 @@ for name in ('giantA',):
     for s in (11, 23):
         E.append({'name': f'dark{name[-1]}{s}', 'src': f'b:hfpokey/edits/{name}-s{s}.png', 'w': 1536, 'h': 1024, 'seeds': [5],
                   'prompt': DARK, 'neg': 'daylight, bright, warm light, orange, changed pose, different animal, extra animals, background scenery, cave walls, ground, text'})
+MUDSTYLE = ('in exactly the hand-painted storybook style of the second image: soft painterly gouache shading, fine thin dark linework, muted '
+            'colours')
+E.append({'name': 'print', 'src': G + 'print.png', 'refs': [REF_W3], 'w': 1536, 'h': 512, 'seeds': [11, 23],
+          'prompt': f'Repaint the first image {MUDSTYLE}: a flat floor of soft wet brown cave mud seen from a low angle, with ONE huge footprint '
+                    'pressed deep into it exactly where the dark oval is: the print of a giant ground sloth walking on the side of its foot, a long '
+                    'smooth hollow with a squeezed-up rim of mud round its back edge and three long deep curved claw gouges dragged forward out of '
+                    'its front, wet and glistening a little in the hollows. Keep the flat plain grey background above the mud.',
+          'neg': 'photo, 3d render, text, watermark, frame, border, animal, sloth, foot, paw, toes, five toes, human footprint, shoe print, tyre track, '
+                 'water puddle, rocks, plants, grass, moss, mushrooms, sky, cave walls'})
+E.append({'name': 'wall', 'src': G + 'wall.png', 'refs': [REF_W3], 'w': 768, 'h': 1152, 'seeds': [11, 23],
+          'prompt': f'Repaint the first image {MUDSTYLE}: a tall wall of hard PACKED brown mud plugging a cave tunnel, seen exactly side-on, '
+                    'dried in rough layers and slabs with cracks, a few grey stones and old dead roots packed into it, a thin crust of moss on its '
+                    'top, solid, heavy, too hard to dig by paw. Keep the flat plain grey background around it.',
+          'neg': 'photo, 3d render, text, watermark, frame, border, brick, bricks, masonry, man-made, door, gate, wood planks, house, animals, '
+                 'people, sloth, water, waterfall, glow, lights, sky, background scenery'})
+E.append({'name': 'wallX', 'src': 'b:hfpokey/edits/wall-s11.png', 'w': 768, 'h': 1152, 'seeds': [5, 17],
+          'prompt': 'Keep the first image EXACTLY the same style, colours and size, but the packed mud wall has been SMASHED by a giant stamp: '
+                    'its middle and top are broken away and gone, leaving only a low, ragged, broken stub of packed mud at the bottom, lower than a '
+                    'third of its old height, with broken slabs and lumps of mud fallen on the ground around it and a little dust, the old roots '
+                    'snapped. The way through is open. Keep the flat plain grey background where the wall was.',
+          'neg': 'whole wall, intact wall, tall wall, door, hole through a standing wall, bricks, photo, 3d render, text, animals, people, glow, background scenery'})
 TH = ('Repaint the first image as one long hanging thread of glowworms in a cave, seen side-on, in exactly the hand-painted storybook style of '
       'the glowing hanging threads in the second image: soft painterly gouache, fine thin dark linework, muted colours. A thin silky strand '
       'hangs perfectly straight down the whole height of the picture, from the top edge to the bottom edge, beaded along its whole length '
@@ -67,6 +88,27 @@ E.append({'name': 'eyeH', 'src': G + 'eyes.png', 'w': 1024, 'h': 512, 'seeds': [
 E.append({'name': 'eyeS', 'src': G + 'eyes.png', 'w': 1024, 'h': 512, 'seeds': [11, 23],
           'prompt': EYES + 'Only change the eyelids: both eyes are FULLY SHUT: the dark furry lids are closed, only two thin curved closed-eye lines where the eyes were, with the faintest amber glow along the lash line.',
           'neg': 'purple, magenta, haze, smear, open eyes, half open, amber iris, pupil, changed face, nose, mouth, whole face, cat face, ears, teeth, background, text'})
+# LAST (after every other take, so the lead can stop them before they run if the giant's first takes fail): the giant's extra paintings,
+# chained from its lit takes s11 and s23: the look-back (head turned to the viewer), asleep lying down, and the body plate (near legs
+# taken away, the flank painted where they were) that the near legs are cut over.
+KEEP = ('Keep the animal EXACTLY the same: the same ancient giant ground sloth, the same size, fur, colours, moss, claws, face and style. ')
+for sd in (11, 23):
+    src = f'b:hfpokey/edits/giantA-s{sd}.png'
+    E.append({'name': f'look{sd}', 'src': src, 'w': 1536, 'h': 1024, 'seeds': [7],
+              'prompt': KEEP + 'Its body, legs and tail stay exactly where they are, side-on, facing right; only its head and neck turn round toward the viewer, '
+                        'so we see its old gentle face from the front: cream face, dark brown eye stripes, eyes closed (it is blind), long muzzle, calm and '
+                        'kind. Keep the flat plain grey background.',
+              'neg': GIANT_NEG + ', open eyes, side view of the head, profile head'})
+    E.append({'name': f'sleep{sd}', 'src': src, 'w': 1536, 'h': 1024, 'seeds': [7],
+              'prompt': KEEP + 'Now it is lying down ASLEEP on its belly on the ground, side-on, facing right, its legs folded under it and its big claws '
+                        'tucked in, its long head resting low on its front paws, its thick tail curled along the ground, eyes closed, peaceful, its mossy back '
+                        'a long low hill. Keep the flat plain grey background.',
+              'neg': GIANT_NEG + ', standing, walking, on its back, belly up'})
+    E.append({'name': f'plate{sd}', 'src': src, 'w': 1536, 'h': 1024, 'seeds': [7],
+              'prompt': KEEP + 'Take away ONLY its two near-side legs (the two front-most legs, nearest the viewer): where they were, paint its shaggy '
+                        'flank and belly fur, continuing naturally. The two far-side legs, the head, the tail and everything else stay exactly the same and '
+                        'in exactly the same place. Keep the flat plain grey background.',
+              'neg': GIANT_NEG.replace('missing legs, ', '') + ', changed pose, moved head, new legs'})
 out = R / 'tools/art/hfnext/spec-33a.json'
 out.write_text(json.dumps(spec, indent=1))
 print(out, len(E), 'items', sum(len(e['seeds']) for e in E), 'takes')

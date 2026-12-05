@@ -1,0 +1,12 @@
+{"note": "ART-33 dry run of cutgiant.py on the paste-up start (proves the cut before any take lands); coordinates in starts/giant.png px",
+ "ground_y": 896,
+ "parts": {
+  "legFarHind":  {"layer": "far",  "poly": [[345, 560], [535, 560], [535, 905], [340, 905]], "pivot": [428, 590]},
+  "legFarFront": {"layer": "far",  "poly": [[900, 520], [1125, 520], [1125, 905], [900, 905]], "pivot": [978, 550]},
+  "tail":        {"layer": "back", "poly": [[300, 380], [470, 470], [470, 600], [330, 820], [240, 905], [95, 905], [230, 560]], "pivot": [420, 470],
+                  "keep": [[300, 380], [470, 470], [470, 600], [370, 640], [300, 520]]},
+  "head":        {"layer": "front", "poly": [[1110, 380], [1520, 420], [1520, 660], [1150, 660], [1080, 560]], "pivot": [1140, 470],
+                  "keep": [[1080, 400], [1180, 410], [1180, 640], [1080, 600]]},
+  "legNearHind": {"layer": "near", "poly": [[370, 395], [715, 395], [735, 905], [400, 905]], "pivot": [540, 480]},
+  "legNearFront":{"layer": "near", "poly": [[870, 410], [1100, 410], [1190, 905], [885, 905]], "pivot": [985, 480]}
+ }}
