@@ -58,6 +58,8 @@ import { airStep, ASSIST, blockBeside, canGrabSwing, lipHasRoom, WALL_H, DOUBLE_
 import { GLIDE, glideBrake } from '../../src/game/glide.ts';
 import { MIN_TOUCH_JUMP_HOLD_MS } from '../../src/game/inputEngine.ts';
 import { handsAlong } from '../../src/game/pieces/vineSnakePiece.ts';
+import type { GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
+import { along as gaitAlong, headUp, stretchLen } from '../../src/game/gait.ts';
 import { onVine, type SnakeNow } from '../../src/game/vineSnake.ts';
 import type { Enemy, Platform, PlayerState, Rope, Vine } from '../../src/game/types.ts';
 import { headRect, MOVES } from '../../src/game/fight.ts';
@@ -424,6 +426,9 @@ export interface FirstTimer {
   /** creep under a watcher REMOVED (ENG-ROOT's planted toy only, src/game/gen2/rootBots.test.ts): on a roof root he creeps on into a lit
    *  patch an animal watches. Every bot has it (3-2.md beat 9): rootPlan */
   noRootWait?: boolean;
+  /** step when it steps REMOVED (the planted toy only, tools/inspect/gaitBots.test.ts): on a walking giant's stretch he walks on through
+   *  its stops. Every bot has it (the stage's one rule, watched from a safe place before it can cost: gait.ts): gaitWait */
+  noGaitWait?: boolean;
   /** the dark stop's turn to face the rim REMOVED (darkBots.test's give-up toy only): he stands the way he was facing (glowWait) */
   noGlowTurn?: boolean;
   /** (plant) the give-up taken on a light that has WOKEN as well (the old reading, R-165.601's give-ups): he waits out GLOW_GIVEUP s from
@@ -3555,6 +3560,9 @@ export class FirstTimerRun {
     // (placed after the freeze, a landing's own steer walked the KID straight over the next rim, 3-1 draft seed 1). Any stage by its zones
     const gw = this.glowWait(dir);
     if (gw) return gw;
+    // a walking giant's stretch: he moves only while it walks (gaitWait). Any stage by its gaits
+    const gs = this.gaitWait();
+    if (gs) return gs;
     // the moon's stair: on stone or a flower, the next flower not yet open long enough for the steps left, he stands (waitForLight)
     const mw = this.moonWait(dir);
     if (mw) return mw;
@@ -5056,6 +5064,35 @@ export class FirstTimerRun {
     for (let i = 0; i < this.who.releaseMax[1] && g.vx * way > 0; i++) groundStep(g, DT, way);
     for (let n = 0; n < 30 && g.vx * way > 0; n++) groundStep(g, DT, 0);
     return (g.x - r.x) * r.dir > 0;
+  }
+  /** what a giant's head last showed him (it means to be still: lifting, up, or standing for its closing), since when, and what he does */
+  private gaitShows = false;
+  private gaitSince = -Infinity;
+  private gaitStill = false;
+  /**
+   * STEP WHEN IT STEPS (gait.ts; pieces/gaitPiece.ts): on a walking giant's stretch he moves only while it walks. He reads what the
+   * screen shows, each change his stopReact late: its head lifting before a stop (the announce, gait.ts headUp) and up through it, he
+   * stands; its first foot lifting, he goes on. While it stands for its closing he stands too, and goes on once its head is down to
+   * sniff. In the air he finishes the jump he is in (it is forgiven until he lands). Off every stretch: nothing. noGaitWait removes it.
+   */
+  private gaitWait(): Pad | null {
+    if (this.who.noGaitWait) return null;
+    const piece = (this.e.pieces as Array<{ kind: string }> | undefined)?.find((q) => q.kind === 'gait') as GaitPiece | undefined;
+    if (!piece) return null;
+    const p = this.sim.p, t = this.e.gameTime as number;
+    for (const r of piece.runs) {
+      const ph = r.s.phase;
+      if (ph === 'wait' || ph === 'rest' || ph === 'gone') continue;
+      const a = gaitAlong(r.def, p.x);
+      if (a < 0 || a > stretchLen(r.def)) continue;
+      const still = ph === 'stop' || ph === 'tell' || ph === 'stamp' || ph === 'stand' || (ph === 'walk' && headUp(r.set, r.s) > 0);
+      if (still !== this.gaitShows) { this.gaitShows = still; this.gaitSince = t; }
+      if (t - this.gaitSince >= this.who.stopReact) this.gaitStill = still;
+      return this.gaitStill && (p.grounded || p.climbing || p.hanging || p.isVineSwinging) ? {} : null;
+    }
+    this.gaitShows = false;
+    this.gaitStill = false;
+    return null;
   }
   private glowWait(dir: -1 | 0 | 1): Pad | null {
     if (this.who.noGlowWait) return null;
