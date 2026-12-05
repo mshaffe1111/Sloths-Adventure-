@@ -1,0 +1,15 @@
+builds: 3264 vs 3264; stages 102 vs 102; keys only in first: 0, only in second: 0
+stages unchanged: 89/102
+  1-4: 25 builds moved (normal 16, easy 9); parts: collectibles, gen2, platforms, vines
+  1-8: 32 builds moved (normal 16, easy 16); parts: gen2
+  2-6: 32 builds moved (normal 16, easy 16); parts: collectibles, gen2, platforms, proto.decor, proto.dress, vines
+  2-7: 32 builds moved (normal 16, easy 16); parts: gen2
+  2-9: 32 builds moved (normal 16, easy 16); parts: gen2
+  3-1: 32 builds moved (normal 16, easy 16); parts: checkpoints, collectibles, exitTotemX, exitTotemY, gen2, heartFalls, platforms, proto.beats, proto.dress, proto.gen2, proto.hints, proto.kitDecor, proto.movedPickups, proto.w3decor, size, trees, vines, waterSigns, waterY, zones
+  3-2: 32 builds moved (normal 16, easy 16); parts: checkpoints, collectibles, direct, enemies, exitTotemX, exitTotemY, kit, platforms, proto.beats, proto.bushes, proto.cast, proto.dress, proto.hints, proto.kitDecor, proto.movedPickups, proto.ownPetals, proto.w3decor, proto.watch, ropes, safeWater, size, spawnY, trees, vines, waterSigns, waterY, zones
+  3-3: 18 builds moved (normal 9, easy 9); parts: zones
+  3-5: 32 builds moved (normal 16, easy 16); parts: zones
+  3-6: 32 builds moved (normal 16, easy 16); parts: zones
+  3-7: 32 builds moved (normal 16, easy 16); parts: zones
+  3-8: 12 builds moved (normal 6, easy 6); parts: zones
+  3-9: 18 builds moved (normal 9, easy 9); parts: zones

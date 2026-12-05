@@ -1,0 +1,11 @@
+import path from 'node:path';
+const R = process.cwd();
+await import(path.join(R, 'src/game/headlessDom.ts'));
+const { generateAllLevels } = await import(path.join(R, 'src/game/worldsData.ts'));
+const { generateStage, setLayoutVariant } = await import(path.join(R, 'src/game/stageGenerator.ts'));
+const { withGoals } = await import(path.join(R, 'src/game/goals.ts'));
+const id = process.argv[2] ?? '3-3';
+const c = generateAllLevels().find((x: any) => x.id === id);
+setLayoutVariant(1);
+const st: any = withGoals(generateStage({ ...c, unlocked: true }, 'normal'));
+console.log(JSON.stringify(st.zones, null, 1));
