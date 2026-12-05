@@ -9,7 +9,7 @@ READ FIRST, nothing else unless the job needs it:
    (they win over the CLAUDE.md, laws and role cards on your base).
 2. origin/t-w3 reference/qa-reports/REL-W3/logs/step5-7b07986ea/README.txt and its labels/ folder (what each red says and where it was born).
 3. origin/t-ready-31 reference/qa-reports/READY-31-a/REPORT.md, "JOB A" rows 12-15 (yesterday's reading of four of these reds).
-Base: origin/t-w3 at BASE_HASH (code = 7b07986ea). Branch: t-eng-reds (new). Never force-push. Push after every checkpoint.
+Base: origin/t-w3 at 51f08d53d (code = 7b07986ea; later commits are REL-W3 logs only). Branch: t-eng-reds (new). Never force-push. Push after every checkpoint.
 
 THE REDS (file:line on 7b07986ea; label; what is owed). For EACH: say first whether the test is right and the code is wrong (REAL:
 fix the engine, red-first) or the test pins a fact that legitimately changed (OLD-FACT: the test reads today's fact from the roll,
@@ -31,7 +31,16 @@ the table or the list, with an assertion AT LEAST as strong). A planted test mus
 8. w3Teach32.test.ts:38 (3-2's teach lines on its rolls): DIRECT-32 line, red on t-build-32 b99d45439 too (READY-32 REPORT section 4 D1,
    R-165.638). 3-2 is now built directly: say what this test should judge for a direct level and whether 3-2's teaching meets it.
    If 3-2's own teaching is wrong (a line said over a hurting thing), that is a LEVEL fault: name it, do not fix 3-2's data.
-SHARDS_4_6: (filled in by the lead when step 5 ends)
+9. sporeBots.test.ts:71-157 (7 tests, "the draft's roll 1 has its dark drop at (846, 927)"): KIT LINE, row 6 (the rim is now
+   (764, 927, -1)); ruled 12-03: the test reads the rim from the roll.
+10. dark.test.ts:481 ('a RUN off an edge with its OWN dark stop is judged too'): INHERITED from t-w3's base (green on b14816cd2 and
+   on the kit base 498acd501, red from 8b9b7279a, the dropair line); REL-W3 is bisecting the 9 commits and will send you the commit.
+11. towerWallOn.test.ts:35 x2 (R-165.668: 'going down, an end no catch fits under ... runs on into that wall'; laid at y 2661):
+   THORN 34861eb7c (green on 56831c3f2). Thorn's bedLip rule (no run-on at a bed's lip) meets R-165.668's run-on rule: say which
+   rule the lay at y 2661 should follow and why, then make both hold (a bed's lip is not wood; the wall end still runs on where no
+   bed is). This one is REAL until shown otherwise.
+More reds may come from step 5's shards 4 and 6 (0 so far); the lead sends them by message.
+ORDER: 1, then the thorn-made ones (2, 3, 11), then 5, 4, 6, 7, 9, 10, 8. Stop on any that needs a ruling and tell the lead.
 
 THE BAR
 1. Each red above: GREEN, with its counts line, and one line saying REAL or OLD-FACT and why. Every test you edit: the old and new
