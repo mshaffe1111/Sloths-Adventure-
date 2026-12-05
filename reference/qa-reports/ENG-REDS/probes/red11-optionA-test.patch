@@ -1,0 +1,52 @@
+diff --git a/src/game/gen2/towerWallOn.test.ts b/src/game/gen2/towerWallOn.test.ts
+index fe47d76d..06e3e6e0 100644
+--- a/src/game/gen2/towerWallOn.test.ts
++++ b/src/game/gen2/towerWallOn.test.ts
+@@ -3,8 +3,13 @@
+  * bank's end 146 px from the tower's side (Normal 115), past rule 1's reach (wall+40: an end run on into the wall), and the bank's body
+  * under it cramped every catch, so the end stayed open (511 px blind). Rule 4d (tower.ts toWall): an end no bough fits under, within a
+  * catch's width of the side it faces, runs on into that wall at its own height.
+- * The fixture is the REAL input of towerCatches on the kit's 3-1 Easy roll 2 (origin/t-kit-w3a 708789804 + t-eng-w3 1451a3bfa, the call
+- * that refused it), dumped by hand from the pipeline; mirrored, it is the same shape on the left side.
++ * The fixture is the REAL input of towerCatches on 3-1's list entry 79 on Easy (t-eng-reds 8ca5ae19, ENG-REDS 12-04): the call in which
++ * rule 4d runs the thorn storey's bank (piece #18, x 893-1133 at y 2679, 147 px from the right side) on into the wall; mirrored, it is
++ * the same shape on the left side. It replaces the dump of the kit's 3-1 Easy roll 2 (origin/t-kit-w3a 708789804 + t-eng-w3 1451a3bfa),
++ * the old WALLED thorn storey (banks stretched 254 px down to a block bed) that no stage lays since ENG-THORN's shelves (411f3f59): on
++ * that shape, once a hurt floor stopped being a bridge's anchor, the lay answers the end with a 975 px bridge 33 px under the banks'
++ * undersides (tower.ts cramped reads a piece by its top alone: a named engine fault, reference/qa-reports/ENG-REDS). The bank and its
++ * distance from the side are read from the fixture (`bank`), never written here.
+  */
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+@@ -29,14 +34,15 @@ const lay = (d: Fix): Catch[] => {
+   return towerCatches('down', d.platforms, d.vines, d.floorY, d.width, d.gaps, (p) => lv.get(p.id) ?? 0, (p) => sealed.has(p.id), d.keepOut, d.turns, 'easy');
+ };
+ /** the bank: the piece whose end was left open, and that end */
+-const BANK_Y = 2661;
++const BANK_Y = (FIX as unknown as { bank: { y: number } }).bank.y;
++const FROM_SIDE = (FIX as unknown as { bank: { fromSide: number } }).bank.fromSide;
+ 
+ for (const [name, d, side] of [['right', FIX, 1], ['left (mirrored)', mirror(FIX), -1]] as const) {
+-  test(`going down, an end no catch fits under, 146 px from the ${name} side, runs on into that wall (R-165.668, the kit's 3-1 Easy 2)`, () => {
+-    const bank = d.platforms.find((p) => p.y === BANK_Y && p.width > 200 && (side > 0 ? d.width - (p.x + p.width) : p.x) === 146);
+-    assert.ok(bank, 'the fixture holds the bank 146 px from the side');
++  test(`going down, an end no catch fits under, ${FROM_SIDE} px from the ${name} side, runs on into that wall (R-165.668)`, () => {
++    const bank = d.platforms.find((p) => p.y === BANK_Y && p.width > 200 && (side > 0 ? d.width - (p.x + p.width) : p.x) === FROM_SIDE);
++    assert.ok(bank, `the fixture holds the bank ${FROM_SIDE} px from the side`);
+     // (the shape the defect is: past rule 1's reach (wall+40), and its end open before any catch)
+-    assert.ok(146 > TOWER.wall + 40 - 24 && 146 <= TOWER.catchW);
++    assert.ok(FROM_SIDE > TOWER.wall + 40 - 24 && FROM_SIDE <= TOWER.catchW);
+     assert.ok(openEnds(d.platforms, d.floorY, TOWER.see, d.width).some((o) => o.p === bank && (side > 0 ? o.x > bank.x + bank.width : o.x < bank.x)), 'the bank end is open on the raw lay');
+     let cs: Catch[] = [];
+     assert.doesNotThrow(() => { cs = lay(d); }, 'the lay refuses the roll for a blind end');
+@@ -50,8 +56,8 @@ test('an end further than a catch\'s width from the side is never run on into th
+   // (the same tower with the bank pulled 40 px further from the side than a catch's width: no run-on of more than TOWER.catchW is laid
+   //  level with it to the wall)
+   const d: Fix = JSON.parse(JSON.stringify(FIX));
+-  const bank = d.platforms.find((p) => p.y === BANK_Y && p.width > 200 && d.width - (p.x + p.width) === 146)!;
+-  bank.width -= TOWER.catchW + 40 - 146;
++  const bank = d.platforms.find((p) => p.y === BANK_Y && p.width > 200 && d.width - (p.x + p.width) === FROM_SIDE)!;
++  bank.width -= TOWER.catchW + 40 - FROM_SIDE;
+   let cs: Catch[] = [];
+   try { cs = lay(d); } catch { /* (refused by name is allowed: the rule only must not lay the long run-on) */ }
+   assert.ok(!cs.some((c) => c.y === BANK_Y && c.x <= bank.x + bank.width + 1 && c.x + c.w >= d.width && c.w > TOWER.catchW), 'no run-on longer than a catch reaches the wall');

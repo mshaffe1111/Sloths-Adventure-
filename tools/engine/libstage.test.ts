@@ -40,7 +40,9 @@ test('the seeds it calls clean on both settings are the ones the list search kep
     // (the list search keeps a seed clean on both settings and passing its own extra rules; so every listed seed is clean on both here)
     for (const x of listed) assert.ok(s.both.includes(x), `${id} seed ${x} is listed but not clean on both here`);
     // (and with no extra rule in the row, a seed clean on both is a listed one)
-    if (!STAGE_TABLE[id].squirrels && !STAGE_TABLE[id].firstRun) assert.deepEqual(s.both, listed, `${id}: clean on both = listed`);
+    // (the same seeds, none more and none fewer. Compared in seed order: a list keeps its OWN order (seedlist.ts --merge --in-order adds
+    //  seeds without moving its entries; 3-1's re-proved list runs 4, 7, 9, 11, ... 2, 3, 5, 10), ENG-REDS 12-04)
+    if (!STAGE_TABLE[id].squirrels && !STAGE_TABLE[id].firstRun) assert.deepEqual(s.both, [...listed].sort((a, b) => a - b), `${id}: clean on both = listed`);
   }
 });
 
