@@ -1,0 +1,5 @@
+seed 1: refused [normal: clean | list finish probe: the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 1768 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 686)] [easy: clean | list finish probe: the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 1768 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 686)]
+seed 2: KEPT [normal: clean] [easy: clean]
+seed 3: KEPT [normal: clean] [easy: clean]
+seed 4: KEPT [normal: clean] [easy: clean]
+seed 5: refused [normal: clean | list finish probe: the first climb-down is not an introduce (easy): the trunk at x 1236 off the floor at y 1777 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 236)] [easy: clean | list finish probe: the first climb-down is not an introduce (easy): the trunk at x 1236 off the floor at y 1777 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 236)]
