@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 10:35 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 10:39 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -34,11 +34,11 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
    = STOP); root-down and cap-down leave 3-1's POOL only (shipped list lays them 1 and 0 of 100; 3-1.md beat 2 still dealt by
    two-roots); two named engine jobs: root-down's introduce-proof 3-1 shape, cap-down's Normal lip. :180 ruled a THIRD time (its
    checkpoint still listed it open). Next: :180, darkBots, the lock, STOP for the lead's word. Checkpoint ~10:42; to the lock ~1:34 PM; hard stop ~6:34 PM.
-2. ENG-33A session_01FhBbYMQAoP21NcErPDnZw3 (Fable high), t-eng-33a. K3 THREAD + K4 EYES ACCEPTED (stills CHECKED; eyes far back on the
-   general 'glow' layer, one engine.ts call after the veil). K7 FROG LINE (moved from 33B at 10:08, `briefs-1205/eng-33a-k7.txt`):
-   stills CHECKED; ACCEPTED once its lock reads CHANGED 0, with one writer per beat (claimFootBeat + the lay's writers list, c52618eb4).
-   Then it STOPS for the day: archive after reading its cost. Named, not today: engine.ts's old World 3 watcher eyes (watchEyes :8310)
-   stay until World 3's old stages are replaced; K4 is the eyes from now on.
+2. ENG-33A DONE and ARCHIVED 10:39 AM (CHECKED: idle, no unpushed work; cost $37.33 from its session record, 8:34-10:39 AM, Fable high).
+   Final head t-eng-33a 06950a06d (game code c52618eb4). K3 THREAD, K4 EYES (on the general 'glow' layer), K7 FROG LINE (+ the body-less
+   'beat-script' walker, one writer per beat via claimFootBeat + the lay's writers list) ACCEPTED: lock 102/102 unchanged, 421/422 pass
+   0 fail 1 todo, drawcheck 'played 4 of 4', generality PASS (REPORTED; stills CHECKED). Named, not today: engine.ts's old World 3
+   watcher eyes (watchEyes :8310) stay until World 3's old stages are replaced. FREE LANE: three of four now run.
 3. ENG-33B session_01FhBbYKcSSPbNvsR8HNF3DJ (Fable high), t-eng-33b. K5 THE GIANT'S GAIT: on footBeat.ts (33A's file byte for byte),
    lock two runs CHANGED 0, tools 497/498 (todo the base's), tierBots 9/9 (REPORTED); suite and drawcheck finishing; then REPORT.md and
    STOP. One creature = one writer 'gait' (the lay refuses two giants on one name whose stretches overlap). NEXT, on the lead's word:
@@ -58,6 +58,7 @@ Rule since 9:31 to every lane: no foreground wait over 4 minutes (33B's notes sa
   ENG-31FIX has read them. MON 12-07 6 PM ET: the decision point (levels live, hours and dollars per level).
 
 ## Cost (CHECKED from session records)
+Sat: ENG-33A $37.33 (8:34-10:39 AM, Fable high, archived 10:39 AM).
 REL-W3 $61.77 (12:09-9:47 PM, Opus xhigh, archived 9:58 PM). ENG-REDS 8:11-10:05 PM (Fable high), archived 10:05 PM: its session record
 shows no cost line (not read; at $16-20 an hour about $30-40, a GUESS). Earlier Friday: see the evening archive.
 
@@ -66,3 +67,4 @@ shows no cost line (not read; at $16-20 an hour about $30-40, a GUESS). Earlier 
 `date` in the same command that writes it. Sat: the 9:05 AM notes to 33A, 33B and ART-33 carried
 '9:06' and '9:09', typed (sent before 9:07 by date): logged at 9:07 AM. Fix: run `date` in the turn, before every message.
 Sat 10:33 AM: commit a08cef2ae's subject carried a placeholder time ('10:3x'); STATUS itself carried the time from date.
+Sat: the 10:39 AM note to 33B carried '10:40 AM', typed (date read 10:39:39 right after): logged.
