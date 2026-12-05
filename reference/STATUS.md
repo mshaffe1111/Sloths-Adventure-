@@ -35,8 +35,12 @@ Today's full log until 5:25 PM: `reference/archive/status/2026-12-04-log.md`. Ye
   fix moves 3-1 on 8 of 8 lock builds and makes Easy roll 3 throw: it goes to the next engine lane with the gradient breach and the drop
   column, one 3-1 list re-prove for all; towerWallOn stays red and named; the release waits. Asked: a table of wood under tall
   pieces on today's 3-1 list. Reds 2, 3, 4 test diffs READ AND ACCEPTED by the lead (04b639e66), pending whole files on the final head.
-  8:52 PM red 5 zones.test (91d8537cd: a listed or direct stage held to the zone kinds its own kit/layout declares) ACCEPTED with one
+  8:51 PM red 5 zones.test (91d8537cd: a listed or direct stage held to the zone kinds its own kit/layout declares) ACCEPTED with one
   addition (the world's own kind laid at least once where the kit declares it): the lead checked 3-1 lays {spore 3, dark 1}, 3-2 {dark 6}.
+  8:51 PM rulings on ENG-REDS's checkpoint: RED 6 w3Tower REAL (root-down laid on 1 of 100 listed rolls, cap-down 0 of 100: the pick
+  starves a tied brick) -> tomorrow's 3-1 lane with red 11, one re-prove; RED 7 :85 whole-world read ACCEPTED (threshold unchanged, both
+  reads printed); :180 '>=' REFUSED (one fork weaker): count every stage's forks with the same strict '>', else red and named. Done in
+  its tree (REPORTED): stageSheets :24 REAL (caps sheet preloaded only on 3-1, 3-2), :48 OLD-FACT; w3Sig whole files running.
 - REL-W3 session_01FhBbYMXTrDT7rqkoKmkRDR (Opus xhigh), t-w3 7b07986ea (+ logs): sky fix merged 6:28 PM (tsc, veilVignette 6/6,
   weatherDrift 4/4, drawcheck 3-1 + 3-1-sky all four played, PASS). STEP 5 STARTED 6:30 PM: the whole suite, six shards, frozen at
   7b07986ea (60-90 min). 7:26 PM shards 1-3 done (681/683, 816/821, 919/921), every red labelled (REPORTED by REL-W3; shard 2's log
@@ -106,4 +110,5 @@ Held, not landed: wall band trim d581d2576; intro rise cca4cf441; 4-2's pillar s
 ## The lead's own misses today
 The 9 AM yes/no was missed (no wake armed). Out 2:42-4:21 PM on worker restarts; Matt's kit question cut three times (sent as
 text). 5:24 PM: a message to ENG-SKY31 carried "5:26 PM", typed, not read from `date`. 8:37 PM: the red 11 ruling to ENG-REDS carried
-"8:38 PM", typed ahead of `date` (8:37:46); STATUS corrected.
+"8:38 PM", typed ahead of `date` (8:37:46); STATUS corrected. 8:51 PM: the red 5 note to ENG-REDS and
+STATUS carried "8:52 PM", typed ahead again; corrected. From now on the time comes from `date` in the same command that writes it.
