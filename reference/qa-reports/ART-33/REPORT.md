@@ -1,11 +1,12 @@
 # ART-33: 3-3's painted art (the giant ground sloth, its prints and the mud wall, the glowworm thread, the eye blink)
 
-**EXACT NEXT STEP** (stamp from `date`: Sat 12/5 10:06 AM ET): WAITING on the lead's word. The Hugging Face sandbox create needs an approval in this
-session; it was dropped unanswered at four worker restarts (8:58, 9:08, 9:18, 9:31 AM) and the lead said STOP retrying at 10:00 (the lead's own
-HF call hit the same wall; the lead is putting it to Matt). When the lead says go: create ONE sandbox (ostris/aitoolkit, rtx-pro-6000,
---forward-hf-token, timeout 90m), exec `bash run.sh <head commit> spec-33a` detached (tools/art/hfnext/run.sh), poll every 8 min, pull each
-packed group as it lands (hf_sandbox_fs cat <group>.tar.pN, tools/art/hf1113/pull.py). The giant's takes run FIRST: contact sheet
-(tools/art/hf33/contact.py) to the lead, STOP before cutting. The look-back, asleep and body-plate takes run LAST so the lead can stop them.
+**EXACT NEXT STEP** (stamp from `date`: Sat 12/5 12:09 PM ET): **waiting on Matt's Hugging Face approval; the spec is ready.** IDLE at the lead's
+12:09 word (no work, no retries); the clock and the $9 cap restart from the lead's word. The sandbox create needs an approval in this session:
+it was dropped unanswered at four worker restarts (8:58, 9:08, 9:18, 9:31 AM) and the lead stopped the retries at 10:00. When the lead says go:
+create ONE sandbox (ostris/aitoolkit, rtx-pro-6000, --forward-hf-token, timeout 90m), exec `bash run.sh <head commit> spec-33a` detached
+(tools/art/hfnext/run.sh), poll every 8 min, pull each packed group as it lands (hf_sandbox_fs cat <group>.tar.pN, tools/art/hf1113/pull.py),
+terminate at the last pull, log the row in HF-SPEND.md. The giant's takes run FIRST: contact sheet (tools/art/hf33/contact.py) to the lead,
+STOP before cutting. The look-back, asleep and body-plate takes run LAST so the lead can stop them.
 
 Branch t-art-33 from origin/t-eng-reds eeab43867. Art, tools, catalog rows, inventory only: no engine code.
 
