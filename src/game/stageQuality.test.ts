@@ -61,16 +61,26 @@ const median = (xs: number[]) => [...xs].sort((a, b) => a - b)[xs.length >> 1];
  * Two worlds of one builder (all gen2 or all old) compare their medians, as before; two of different kinds, or two mixes (INT-11), compare each
  * builder's own stages where both worlds hold 3 or more of them (one or two stages are a stage, not a world). At each step a world may
  * be shorter than the one before by at most 6 s. `worlds[0]` is World 1. Returns the breaks.
+ *
+ * A FRAGMENT (the lead's ruling 12-04, ENG-REDS red 7b): a builder that holds one or two stages of a world is a stage, not a world, so
+ * it does not make that world a mix: the world is its other builder's, read WHOLE (the fragment's stages counted in its median). So two
+ * worlds of one builder but for a fragment compare their whole medians (World 3 with 3-1 on the level maker against an all-old World
+ * 4), where the old read took the fragment's stages out and judged what was left (a median of 8 against a median of 9). A world with 3
+ * or more of each builder is a mix and reads like with like, as before. The 6 s line is the same on every read. `say` gets both reads
+ * of every step (the judged one marked), so a step that moved from one read to the other is seen in the log.
  */
-function growthBreaks(worlds: Timed[][]): string[] {
-  const kind = (w: Timed[]) => (w.every((q) => q.gen2) ? 'gen2' : w.every((q) => !q.gen2) ? 'old' : 'mix');
+function growthBreaks(worlds: Timed[][], say?: (line: string) => void): string[] {
+  const n = (w: Timed[], g: boolean) => w.filter((q) => q.gen2 === g).length;
+  const kind = (w: Timed[]) => (n(w, false) < 3 && n(w, true) >= 1 ? 'gen2' : n(w, true) < 3 && n(w, false) >= 1 ? 'old' : 'mix');
+  const med = (w: Timed[]) => (w.length ? median(w.map((q) => q.t)) : NaN);
   const out: string[] = [];
   for (let i = 1; i < worlds.length; i++) {
     const [a, b] = [worlds[i - 1], worlds[i]];
     // (two mixes read like with like too, by builder: a mix's median across builders measures how many of its stages moved to gen2, not
     //  pacing. The lead's ruling 11-15 5:19 PM ET (INT-11), the 11-13 like-with-like ruling applied to mixed worlds; World 1 and World 2
     //  both became mixes when 2-1 and 2-2 moved to gen2)
-    const reads: Array<[string, Timed[], Timed[]]> = kind(a) === kind(b) && kind(a) !== 'mix'
+    const whole = kind(a) === kind(b) && kind(a) !== 'mix';
+    const reads: Array<[string, Timed[], Timed[]]> = whole
       ? [['', a, b]]
       : ([[' (gen2 stages)', true], [' (old-builder stages)', false]] as const)
           .map(([what, g]): [string, Timed[], Timed[]] => [what, a.filter((q) => q.gen2 === g), b.filter((q) => q.gen2 === g)])
@@ -78,6 +88,11 @@ function growthBreaks(worlds: Timed[][]): string[] {
     for (const [what, x, y] of reads) {
       if (median(y.map((q) => q.t)) < median(x.map((q) => q.t)) - 6) out.push(`World ${i + 1} is shorter than World ${i}${what}`);
     }
+    say?.(`GROWTH World ${i} -> ${i + 1} (${kind(a)} ${n(a, true)}g+${n(a, false)}o -> ${kind(b)} ${n(b, true)}g+${n(b, false)}o): whole ${med(a).toFixed(1)} -> ${med(b).toFixed(1)}${whole ? ' JUDGED' : ''}`
+      + ([[' gen2', true], [' old', false]] as const).map(([what, g]) => {
+        const [x, y] = [a.filter((q) => q.gen2 === g), b.filter((q) => q.gen2 === g)];
+        return `;${what} ${med(x).toFixed(1)} (${x.length}) -> ${med(y).toFixed(1)} (${y.length})${!whole && x.length >= 3 && y.length >= 3 ? ' JUDGED' : ''}`;
+      }).join('') + `; line: at most 6 s shorter`);
   }
   return out;
 }
@@ -94,7 +109,7 @@ test('stages grow from about two and a quarter minutes in World 1 to about four 
   assert.ok(m1 >= 135, `World 1 median ${m1.toFixed(0)} s`);
   assert.ok(m10 >= 215 && m10 <= 255, `World 10 median ${m10.toFixed(0)} s`);
   assert.ok(m1 <= m10, `World 1 median ${m1.toFixed(0)} s is past World 10's ${m10.toFixed(0)} s`);
-  assert.deepEqual(growthBreaks(worlds), []);
+  assert.deepEqual(growthBreaks(worlds, (line) => console.log(line)), []);
   for (const l of levels.filter((x) => x.worldIndex === 10)) assert.ok(modelStage(stage(l, null), MODEL_TYPICAL).total <= 300, `${l.id} runs past five minutes`);
 });
 
@@ -123,6 +138,26 @@ test('the growth check reads like with like: a gen2 World 2 shorter than World 1
   assert.deepEqual(growthBreaks([w1, T(false, Array(9).fill(median(w1.filter((q) => !q.gen2).map((q) => q.t)) - 7))]), ['World 2 is shorter than World 1 (old-builder stages)']);
   // (two worlds of one kind compare their medians whole, as before)
   assert.deepEqual(growthBreaks([T(false, [170, 172, 174]), T(false, [160, 165, 166])]), ['World 2 is shorter than World 1']);
+});
+
+test('a fragment is a stage, not a world: an old world with one or two gen2 stages reads WHOLE against an old world, on the same 6 s line; with three it is a mix again (planted)', () => {
+  const T = (gen2: boolean, ts: number[]): Timed[] => ts.map((t) => ({ gen2, t }));
+  // (World 3 on 12-04: 3-1 on the level maker, eight old-builder stages; World 4 all old)
+  const w3 = [...T(true, [167]), ...T(false, [173, 161, 165, 180, 181, 193, 161, 195])];
+  const whole3 = median(w3.map((q) => q.t));
+  assert.equal(whole3, 173);
+  assert.deepEqual(growthBreaks([w3, T(false, Array(9).fill(whole3 - 6))]), [], 'six seconds under the whole world: inside the line');
+  assert.deepEqual(growthBreaks([w3, T(false, Array(9).fill(whole3 - 7))]), ['World 2 is shorter than World 1'], 'seven under: a break, read whole');
+  // (two gen2 stages: still a fragment, the same read; the fragment before or after)
+  const w3b = [...T(true, [167, 168]), ...T(false, [173, 161, 165, 180, 181, 193, 195])];
+  assert.deepEqual(growthBreaks([w3b, T(false, Array(9).fill(median(w3b.map((q) => q.t)) - 7))]), ['World 2 is shorter than World 1']);
+  assert.deepEqual(growthBreaks([T(false, Array(9).fill(whole3 + 7)), w3]), ['World 2 is shorter than World 1']);
+  // (three gen2 stages are a world's worth: a mix, read by builder as before: the old stages 7 s under World 1's old stages break by name,
+  //  and a whole median that hides it does not pass)
+  const mix = [...T(true, [300, 300, 300]), ...T(false, [160, 160, 160, 160, 160, 160])];
+  assert.deepEqual(growthBreaks([T(false, Array(9).fill(167)), mix]), ['World 2 is shorter than World 1 (old-builder stages)']);
+  // (a fragment on each side of DIFFERENT builders is two different worlds: nothing is read across builders, INT-11)
+  assert.deepEqual(growthBreaks([[...T(true, Array(8).fill(250)), ...T(false, [150, 160])], [...T(true, [240, 245]), ...T(false, Array(8).fill(160))]]), []);
 });
 
 test('the generator lands near the seconds the level list asks for (not far under it, not far over it)', () => {

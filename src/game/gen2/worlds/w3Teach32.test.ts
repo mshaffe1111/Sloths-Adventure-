@@ -22,6 +22,8 @@ import assert from 'node:assert/strict';
 import { generateAllLevels } from '../../worldsData.ts';
 import { generateStage } from '../../stageGenerator.ts';
 import { STAGE_32, W3_TEACH32, W3_TIPS } from './w3.ts';
+import { DIRECT_LEVELS } from '../../direct/registry.ts';
+import { layDirect } from '../../direct/lay.ts';
 
 type Hint = { x: number; text: string; teach?: boolean };
 const short = (id: string) => id.replace('3-2.teach.', '');
@@ -34,13 +36,23 @@ test("every W3_TEACH32 line has words in the kit, the keeper's verbatim (the soc
   assert.equal(W3_TIPS['3-2.dot.note'], 'Her note! Too dark for me. You read it.');
 });
 
-test("on the 3-2 the game builds (the direct level), both settings, every W3_TEACH32 line is said once as TEACH, 800+ px before its thing, nothing that hurts between, in order", () => {
+test("on the 3-2 the game builds (the direct level), EVERY layout of DIRECT_LEVELS['3-2'], both settings: every W3_TEACH32 line is said once as TEACH, 800+ px before its thing, nothing that hurts between, in order", () => {
   const cfg = generateAllLevels().find((c) => c.id === STAGE_32 && !c.secret)!;
   const misses: string[] = [], lines: string[] = [];
-  for (const d of ['normal', 'easy'] as const) {
+  // (the lead's ruling 12-04: every layout the level holds is judged, laid by the game's own layDirect, not only the one the loader
+  //  picks today; a second layout added to level32.ts is judged the day it lands)
+  const layouts = DIRECT_LEVELS[STAGE_32]?.layouts ?? [];
+  assert.ok(layouts.length >= 1, '3-2 holds no direct layout: judge its rolls (this file\'s header)');
+  for (const d0 of ['normal', 'easy'] as const) {
+    // (and the stage the loader hands the game IS the direct level, its first layout)
+    const built = generateStage({ ...cfg, unlocked: true }, d0);
+    assert.equal((built as { direct?: boolean }).direct, true, `${d0}: 3-2 is not the direct level any more: judge its rolls (this file's header)`);
+    assert.deepEqual(built.proto?.hints, layDirect({ ...cfg, unlocked: true }, layouts[0][d0]).proto?.hints, `${d0}: the loader's stage is not layout 1`);
+  }
+  for (const [li, lay] of layouts.entries()) for (const d0 of ['normal', 'easy'] as const) {
+    const d = `layout ${li + 1} ${d0}`;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const st: any = generateStage({ ...cfg, unlocked: true }, d);
-    assert.equal(st.direct, true, `${d}: 3-2 is not the direct level any more: judge its rolls (this file's header)`);
+    const st: any = layDirect({ ...cfg, unlocked: true }, lay[d0]);
     // (the things, from the built stage)
     type Rope = { look?: string; x0: number; x1: number; y: number };
     type Foe = { type: string; x: number; y: number };
@@ -81,6 +93,7 @@ test("on the 3-2 the game builds (the direct level), both settings, every W3_TEA
     if (extra.length) misses.push(`${d}: a TEACH line that is not one of W3_TEACH32: ${extra.map((q) => q.text).join(' | ')}`);
     lines.push(`${d}: ${got.join('; ')}`);
   }
-  console.log(`TEACH32 counts: 2 builds (the direct level, both settings) x ${W3_TEACH32.length} lines, ${misses.length} misses\n  ${lines.join('\n  ')}`);
+  console.log(`TEACH32 counts: ${layouts.length} layout(s) x 2 settings = ${lines.length} builds (the direct level, layDirect each) x ${W3_TEACH32.length} lines, ${misses.length} misses\n  ${lines.join('\n  ')}`);
+  assert.equal(lines.length, layouts.length * 2, 'a layout was not judged');
   assert.deepEqual(misses, [], "3-2's teach lines missing, too close, or with a hurt between");
 });
