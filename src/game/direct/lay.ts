@@ -14,6 +14,7 @@ import type { StageHint } from '../protoStage.ts';
 import type { Bush } from '../watcher.ts';
 import type { Zone } from '../zones.ts';
 import type { Collectible, Enemy, LevelConfig, Platform, Rope, Vine } from '../types.ts';
+import type { GaitClosing, GaitDef } from '../gait.ts';
 
 export type Setting = 'normal' | 'easy';
 
@@ -54,6 +55,15 @@ export interface Dark {
 }
 export interface Prowler { kind: Animal; x: number; floor: number; min: number; max: number; facing: 1 | -1 }
 export interface Spot { x: number; floor: number }
+/**
+ * a giant that walks this beat on its script (gait.ts GaitDef, its rows as written there; `floor` is the y of the floor it walks). A
+ * closing names its wall by where it stands, not by an id: the packed wall is laid here, from `top` down to the giant's floor, and the
+ * giant's last stamp breaks it
+ */
+export interface Giant extends Omit<GaitDef, 'id' | 'y' | 'closing'> {
+  floor: number;
+  closing?: Omit<GaitClosing, 'wall'> & { wall: { x0: number; x1: number; top: number } };
+}
 export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** a story line, by its speaker */ story?: 'Dot' | 'Pokey'; /** only while his feet are in this band of height */ band?: readonly [number, number] }
 
 /** one beat of the level: its name, its stretch, and everything that stands in it */
@@ -67,6 +77,8 @@ export interface Beat {
   softWater?: Array<{ x0: number; x1: number; back: Spot }>;
   /** a story find laid in plain sight (finds.ts id) */
   finds?: Array<Spot & { id: string }>;
+  /** the giants that walk this beat (gait.ts): move while one walks, be still when it stops */
+  giants?: Giant[];
 }
 
 export interface DirectLayout {
@@ -85,6 +97,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
   const platforms: Platform[] = [], vines: Vine[] = [], ropes: Rope[] = [], enemies: Enemy[] = [], collectibles: Collectible[] = [];
   const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: Array<{ x: number; y: number; reached: boolean }> = [];
   const safeWater: NonNullable<GeneratedStage['safeWater']> = [];
+  const gaits: GaitDef[] = [];
   const kinds = new Set<string>();
   let pid = 1, cid = 1, lid = 1, eid = 500;
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
@@ -124,6 +137,15 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
     for (const f of b.finds ?? []) pick({ type: 'find', findId: f.id, hidden: false, x: f.x, y: f.floor - 26 });
     for (const s of b.says ?? []) hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.story ? { story: s.story } : {}) });
     for (const w of b.softWater ?? []) safeWater.push({ x0: w.x0, x1: w.x1, backX: w.back.x, backY: w.back.floor });
+    for (const g of b.giants ?? []) {
+      const { floor, closing, ...row } = g;
+      let wall: number | undefined;
+      if (closing) {
+        wall = pid++;
+        platforms.push({ id: wall, x: closing.wall.x0, y: closing.wall.top, width: closing.wall.x1 - closing.wall.x0, height: floor - closing.wall.top, type: 'solid', style: 'moss_stone' } as Platform);
+      }
+      gaits.push({ ...row, id: gaits.length + 1, y: floor, ...(closing ? { closing: { sniff: closing.sniff, steps: closing.steps, out: closing.out, wall: wall! } } : {}) });
+    }
   }
   pick({ type: 'exit_totem', x: L.exit.x, y: L.exit.floor - SHRINE_UP });
   const proto = {
@@ -133,7 +155,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
   return {
     config: { ...config, levelWidth: L.width, levelHeight: L.height }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: checkpoints.sort((a, b) => a.x - b.x),
-    ...(zones.length ? { zones } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
+    ...(zones.length ? { zones } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
     direct: true, proto,
   } as GeneratedStage;
 }

@@ -1,0 +1,445 @@
+/**
+ * gait — a giant that WALKS ON A SCRIPT and listens when it stops (the rule a stage is built on, never said aloud: move while it
+ * moves, be still when it stops). Gentle and blind: it never hunts and never chases (it is no predators/core.ts hunter); it walks its
+ * own way whatever he does. What it does to him is one thing: when it hears him move in a stop, it turns its head (the tell), stamps,
+ * and the quake knocks him back to the last firm print he passed. Never a heart.
+ *
+ * THE SCRIPT (GaitBeat, a list a setting): it walks `steps` footfalls, then stops for that beat's own time (a short sniff, a long
+ * listen, a look back along the path; a beat marked `half` is the half-step: one short step and a second stop, the rhythm breaking).
+ * The list runs round and round. Past `far` px it marks time: its feet still fall, in place, so the rhythm never ends while he is on
+ * its stretch (standing still until it has gone is no way through).
+ *
+ * A STOP, second by second (GaitSet):
+ *   the last foot lands ......... the stop begins (the head has been lifting for `announce` s: the stop is announced)
+ *   + grace ..................... the listen window OPENS. A move he began before this is never punished: a walk has the grace to come to
+ *                                 rest (flown: gaitFlight.test.ts), and a jump or fall already in the air is forgiven until he lands
+ *                                 and has had the grace again
+ *   ... listening ............... a move it hears is a MISS: the stretch's first is spared (`spare`: a rumble, the threads flash);
+ *                                 after that the head turns for `tell` s (never under TELL_MIN), then the stamp
+ *   end - shut .................. the window SHUTS: a move that jumps the walk by a few frames is not heard, so a stop that is ending
+ *                                 never punishes; a tell begun inside the window holds the stop until its stamp has landed, so a
+ *                                 stamp never lands while it walks
+ *   the first foot lifts ........ it walks (he may move from the lift, `stepS` before the foot lands)
+ *
+ * THE CLOSING (GaitClosing): the script run once, then it STANDS. He holds still `hold` s (a move only starts the count again: nothing
+ * is taken at the end of the story), it lowers its head and sniffs, walks off, and its last footfall is a stamp that breaks the wall
+ * piece it is pointed at; it walks on out and is gone.
+ *
+ * Its footfalls are the beat other pieces read (footfalls.ts). Pure (no canvas, no engine): pieces/gaitPiece.ts runs it on the piece
+ * hook. No stage id, world number, seed or x: a stage's data says where it walks.
+ */
+
+export type GaitSetting = 'normal' | 'easy';
+
+/** the shortest head-turn before a stamp (s): the fairness floor, both settings (checkGait) */
+export const TELL_MIN = 0.5;
+/** the shortest time from a foot's lift to its landing (s): its shadow shows 0.6 s before it lands (the body's drawer) */
+export const STEP_MIN = 0.6;
+
+export type StopKind = 'sniff' | 'listen' | 'look';
+
+/** one beat of the script: `steps` footfalls, then a stop of `stop` s (0: none, it walks straight on into the next beat) */
+export interface GaitBeat {
+  steps: number;
+  stop: number;
+  /** what the stop looks like (the body's drawer; the camera eases out on a 'look'): a short sniff, a long listen, a look back */
+  kind?: StopKind;
+  /** the half-step: this beat's steps are half a stride each (the rhythm breaks: one short step and a stop where a walk was due) */
+  half?: true;
+}
+
+/** one setting's numbers. Easy is never harder (checkGait) */
+export interface GaitSet {
+  /** s from a foot's lift to its landing: the time between its footfalls */
+  stepS: number;
+  /** s before a stop begins that its head starts to lift (the stop is announced; never longer than a step) */
+  announce: number;
+  /** s after a stop begins before it listens */
+  grace: number;
+  /** s its head is turned toward him before the stamp */
+  tell: number;
+  /** s before a stop's end the listen window shuts */
+  shut: number;
+  /** misses spared on this stretch before one costs (a rumble; footfalls.flashAt) */
+  spare: number;
+  /** s it stands after a stamp before the stop goes on, and the least stop left to him then */
+  after: number;
+  beats: readonly GaitBeat[];
+  /** the closing's hold (s he must be still while it stands) */
+  hold?: number;
+}
+
+export interface GaitPrint { x: number; y: number }
+
+/** the closing: after the script, run once (see the file's head) */
+export interface GaitClosing {
+  /** s its head is down, sniffing, after his hold */
+  sniff: number;
+  /** footfalls from where it stands to the wall: the last one is the stamp that breaks it */
+  steps: number;
+  /** the wall piece its last stamp breaks: that platform's id */
+  wall: number;
+  /** footfalls it walks on past the wall before it is gone */
+  out: number;
+}
+
+/** one giant on one stretch of a stage (GeneratedStage.gaits) */
+export interface GaitDef {
+  id: number;
+  /** where its lead foot stands as the stretch starts, the y of the floor it walks, and the way it walks */
+  x: number;
+  y: number;
+  dir: 1 | -1;
+  /** px its body moves each footfall, and how far it walks before it marks time (px) */
+  stride: number;
+  far: number;
+  /** how tall it stands (px). Unset: five times his height (the drawer's stand-in; painted art brings its own drawn size) */
+  tall?: number;
+  /** HIS stretch, the way he travels it: it sets off when he first comes past `from`, and its script ends when he is past `to` */
+  from: number;
+  to: number;
+  /** he is heard only with his feet in this band of height (y of the top, y of the bottom): unset, at any height. A ledge over the
+   *  band is a safe place to watch it from */
+  band?: readonly [number, number];
+  /** the firm prints he is knocked back to, each a respawn point once he has passed it. Unset: every `firmEvery`th footfall's print
+   *  on his stretch, at the giant's floor */
+  prints?: readonly GaitPrint[];
+  firmEvery?: number;
+  normal: GaitSet;
+  easy: GaitSet;
+  closing?: GaitClosing;
+}
+
+/**
+ * wait   before he has come to its stretch: it stands
+ * walk   a foot is in the air; he may move
+ * stop   stopped (grace, listening, shut: the file's head)
+ * tell   it heard him: its head is turned toward him
+ * stamp  the stamp has landed and he is back on a print; it stands a moment
+ * rest   he is past its stretch: it stands (or lies down: the drawer's business) and hears nothing
+ * stand, sniff, off, gone: the closing
+ */
+export type GaitPhase = 'wait' | 'walk' | 'stop' | 'tell' | 'stamp' | 'rest' | 'stand' | 'sniff' | 'off' | 'gone';
+
+export interface GaitState {
+  phase: GaitPhase;
+  /** s into the phase */
+  t: number;
+  /** which beat of the script it is on (counted on past the list's end: the list runs round) */
+  beat: number;
+  /** footfalls landed in this walk, and in all */
+  step: number;
+  feet: number;
+  /** px its lead foot has moved from `x`, along its way */
+  moved: number;
+  /** this stop's length (s), and s into it the listen window opens (moved on by a spared miss, a landing, a stamp) */
+  stopLen: number;
+  listenFrom: number;
+  /** whether a move was in the air when the window opened: null until it opens; true while that jump or fall is still in the air */
+  carried: boolean | null;
+  /** misses still to be spared on this stretch */
+  spares: number;
+  /** the last firm print he passed (an index into printsOf; -1: none yet) and where he stood when the stretch began */
+  last: number;
+  entry: GaitPrint;
+  /** the closing: s he has been still while it stands, and whether its wall is broken */
+  held: number;
+  broke: boolean;
+  /** counted for the tests and the recorder */
+  misses: number;
+  sparedN: number;
+  stamps: number;
+}
+
+/** what the gait reads of him on a step */
+export interface GaitHero {
+  x: number;
+  /** his feet */
+  y: number;
+  grounded: boolean;
+  /** in the air: not on the ground and holding nothing (a jump, a fall) */
+  airborne: boolean;
+  /** moving, as stillness.ts reads it (stillness.ts `moving`): at a walk or more, climbing, creeping along a rope, or in the air */
+  moving: boolean;
+}
+
+export type GaitEvent =
+  | { kind: 'start' }
+  /** a foot lands. `step`: a foot of its walk came down on its print (false: the tell's stamp, in place) */
+  | { kind: 'footfall'; x: number; weight: number; step: boolean }
+  | { kind: 'stop'; stop: StopKind }
+  | { kind: 'spared' }
+  | { kind: 'tell' }
+  | { kind: 'stamp'; x: number; to: GaitPrint }
+  | { kind: 'print'; at: GaitPrint }
+  | { kind: 'stir' }
+  | { kind: 'sniff' }
+  | { kind: 'break'; wall: number; x: number }
+  | { kind: 'end' };
+
+/** a step's float sum may fall a hair short of a boundary: every boundary is read with this much give */
+const EPS = 1e-9;
+
+export const setOf = (def: GaitDef, easy: boolean): GaitSet => (easy ? def.easy : def.normal);
+
+export const newGait = (def: GaitDef, easy: boolean): GaitState => ({
+  phase: 'wait', t: 0, beat: 0, step: 0, feet: 0, moved: 0, stopLen: 0, listenFrom: 0, carried: null, spares: setOf(def, easy).spare,
+  last: -1, entry: { x: def.from, y: def.y }, held: 0, broke: false, misses: 0, sparedN: 0, stamps: 0,
+});
+
+/** the way HE travels its stretch */
+export const travelOf = (def: GaitDef): 1 | -1 => (def.to >= def.from ? 1 : -1);
+/** how far along its stretch a place is, the way he travels it (px; under 0 before it, over its length past it) */
+export const along = (def: GaitDef, x: number): number => (x - def.from) * travelOf(def);
+export const stretchLen = (def: GaitDef): number => Math.abs(def.to - def.from);
+
+/** where its lead foot stands */
+export const gaitX = (def: GaitDef, s: GaitState): number => def.x + def.dir * s.moved;
+
+/** the beat it is on (the list runs round; a closing's runs once) */
+export const beatOfGait = (set: GaitSet, s: GaitState): GaitBeat | undefined => (set.beats.length ? set.beats[s.beat % set.beats.length] : undefined);
+
+/** is it walking (a foot in the air)? */
+export const walking = (s: GaitState): boolean => s.phase === 'walk' || s.phase === 'off';
+
+/**
+ * the firm prints of a stretch, in the order he passes them: the def's own, or every `firmEvery`th (3rd) footfall's print that lies
+ * on his stretch, at the giant's floor
+ */
+export function printsOf(def: GaitDef): GaitPrint[] {
+  const len = stretchLen(def);
+  let list: GaitPrint[];
+  if (def.prints) list = def.prints.map((p) => ({ x: p.x, y: p.y }));
+  else {
+    list = [];
+    const every = Math.max(1, def.firmEvery ?? 3);
+    for (let k = 0; k * def.stride <= def.far; k += every) list.push({ x: def.x + def.dir * k * def.stride, y: def.y });
+  }
+  return list.filter((p) => along(def, p.x) >= 0 && along(def, p.x) <= len).sort((a, b) => along(def, a.x) - along(def, b.x));
+}
+
+/** is the listen window open at `t` s into a stop of `len`? (grace .. len - shut; a stop too short for a window never listens) */
+export const listening = (set: GaitSet, s: GaitState): boolean => s.phase === 'stop' && s.carried !== true && s.t >= s.listenFrom - EPS && s.t < s.stopLen - set.shut - EPS;
+
+/** how far its head has lifted for the stop that is coming or on (0 low .. 1 up): the announce, for the drawer and an honest bot */
+export function headUp(set: GaitSet, s: GaitState): number {
+  if (s.phase === 'stop' || s.phase === 'tell' || s.phase === 'stamp' || s.phase === 'stand') return 1;
+  if (s.phase !== 'walk') return 0;
+  const b = beatOfGait(set, s);
+  if (!b || !(b.stop > 0)) return 0;
+  // (s until this walk's last foot lands)
+  const left = (b.steps - s.step) * set.stepS - s.t;
+  return set.announce > 0 && left < set.announce ? 1 - left / set.announce : 0;
+}
+
+/** he is on its stretch, at a height it hears */
+function onStretch(def: GaitDef, h: GaitHero): boolean {
+  const a = along(def, h.x);
+  if (a < 0 || a > stretchLen(def)) return false;
+  return !def.band || (h.y >= def.band[0] && h.y <= def.band[1]);
+}
+
+function beginStop(set: GaitSet, s: GaitState, len: number, t: number): void {
+  s.phase = 'stop';
+  s.t = t;
+  s.stopLen = len;
+  s.listenFrom = set.grace;
+  s.carried = null;
+}
+
+/** a foot lands: its place moves a stride on (half a stride on a half-step; none once it marks time), and the beat is told */
+function footfall(def: GaitDef, s: GaitState, out: GaitEvent[], weight: number, stride: number, cap: number): void {
+  s.moved = Math.min(cap, s.moved + stride);
+  s.step += 1;
+  s.feet += 1;
+  out.push({ kind: 'footfall', x: gaitX(def, s), weight, step: true });
+}
+
+/** the print a stamp knocks him back to: the last firm one he passed, or where he stood when the stretch began */
+export const knockTo = (def: GaitDef, s: GaitState, prints: readonly GaitPrint[]): GaitPrint => (s.last >= 0 ? prints[s.last] : s.entry);
+
+/**
+ * One fixed step. Writes what happened into `out` (emptied first; nothing is made on a quiet step). `prints` is printsOf(def), made
+ * once by the caller.
+ */
+export function stepGait(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: number, prints: readonly GaitPrint[], out: GaitEvent[]): void {
+  out.length = 0;
+  if (s.phase === 'gone' || s.phase === 'rest') return;
+  const a = along(def, h.x);
+  if (s.phase === 'wait') {
+    if (a < 0) return;
+    s.entry = { x: h.x, y: h.grounded ? h.y : def.y };
+    out.push({ kind: 'start' });
+    if (set.beats.length) { s.phase = 'walk'; s.t = 0; s.step = 0; } else { s.phase = 'stand'; s.t = 0; s.held = 0; }
+  }
+  // (the firm prints he has passed, standing: each is where a stamp puts him back, and a respawn point. A print is never won inside a
+  //  stop: one passed there counts only once the giant walks again, so a stamp always puts him back where he stood when the stop began
+  //  or before it. Without that, a thumb held down through every stop was knocked back less far than it ran between stamps, and walked
+  //  the stretch: flown on the toy row, 4 stamps and out in 13.8 s)
+  if (h.grounded && s.phase !== 'stop' && s.phase !== 'tell' && s.phase !== 'stamp') while (s.last + 1 < prints.length && along(def, prints[s.last + 1].x) <= a) out.push({ kind: 'print', at: prints[++s.last] });
+  // (past its stretch: the script is over. A closing has no way past: its wall stands at the end until the stamp)
+  if (!def.closing && a > stretchLen(def)) {
+    s.phase = 'rest';
+    s.t = 0;
+    out.push({ kind: 'end' });
+    return;
+  }
+  s.t += dt;
+  switch (s.phase) {
+    case 'walk': {
+      while (s.phase === 'walk' && s.t >= set.stepS - EPS) {
+        const b = beatOfGait(set, s)!;
+        s.t -= set.stepS;
+        footfall(def, s, out, b.half ? 0.5 : 1, b.half ? def.stride / 2 : def.stride, def.far);
+        if (s.step < b.steps) continue;
+        s.step = 0;
+        if (b.stop > 0) {
+          beginStop(set, s, b.stop, s.t);
+          out.push({ kind: 'stop', stop: b.kind ?? 'listen' });
+        } else nextBeat(def, set, s, s.t);
+      }
+      break;
+    }
+    case 'stop': {
+      if (s.carried === null && s.t >= s.listenFrom - EPS) s.carried = h.airborne;
+      if (s.carried) {
+        // (the jump or fall he was in when the window opened: forgiven until he lands, and then he has the grace again)
+        if (!h.airborne) { s.carried = false; s.listenFrom = s.t + set.grace; }
+      } else if (s.carried === false && s.t >= s.listenFrom - EPS && s.t < s.stopLen - set.shut - EPS && h.moving && onStretch(def, h)) {
+        s.misses += 1;
+        if (s.spares > 0) {
+          s.spares -= 1;
+          s.sparedN += 1;
+          s.listenFrom = s.t + set.grace;
+          out.push({ kind: 'spared' });
+        } else {
+          // (the stop holds for the tell and the stamp, and what is left of it after them is never under `after`)
+          s.stopLen = Math.max(s.stopLen - s.t, set.after);
+          s.phase = 'tell';
+          s.t = 0;
+          out.push({ kind: 'tell' });
+          break;
+        }
+      }
+      if (s.t >= s.stopLen - EPS) nextBeat(def, set, s, s.t - s.stopLen);
+      break;
+    }
+    case 'tell':
+      if (s.t >= set.tell - EPS) {
+        s.stamps += 1;
+        s.phase = 'stamp';
+        s.t = 0;
+        out.push({ kind: 'footfall', x: gaitX(def, s), weight: 2, step: false });
+        out.push({ kind: 'stamp', x: gaitX(def, s), to: knockTo(def, s, prints) });
+      }
+      break;
+    case 'stamp':
+      if (s.t >= set.after - EPS) beginStop(set, s, s.stopLen, 0);
+      break;
+    case 'stand': {
+      // (the closing's hold: he is still while it stands. A move takes nothing: the count starts again)
+      if (h.moving) {
+        if (s.held > 0) out.push({ kind: 'stir' });
+        s.held = 0;
+      } else if (onStretch(def, h)) s.held += dt;
+      if (s.held >= (set.hold ?? 0) - EPS) {
+        s.phase = 'sniff';
+        s.t = 0;
+        out.push({ kind: 'sniff' });
+      }
+      break;
+    }
+    case 'sniff':
+      if (s.t >= def.closing!.sniff - EPS) { s.phase = 'off'; s.t = 0; s.step = 0; }
+      break;
+    case 'off': {
+      const c = def.closing!;
+      while (s.phase === 'off' && s.t >= set.stepS - EPS) {
+        s.t -= set.stepS;
+        const last = s.step + 1 === c.steps;
+        footfall(def, s, out, last ? 2 : 1, def.stride, Infinity);
+        if (last) {
+          s.broke = true;
+          out.push({ kind: 'break', wall: c.wall, x: gaitX(def, s) });
+        }
+        if (s.step >= c.steps + c.out) { s.phase = 'gone'; s.t = 0; out.push({ kind: 'end' }); }
+      }
+      break;
+    }
+  }
+}
+
+/** the stop is over (or the beat had none): the next beat's walk, its first foot lifting; a closing's script, run once, ends in its stand */
+function nextBeat(def: GaitDef, set: GaitSet, s: GaitState, t: number): void {
+  s.beat += 1;
+  s.step = 0;
+  s.carried = null;
+  if (def.closing && s.beat >= set.beats.length) { s.phase = 'stand'; s.t = 0; s.held = 0; return; }
+  s.phase = 'walk';
+  s.t = t;
+}
+
+/**
+ * He is back at a flag or a print after a lost heart or life. Before its stretch: it is put back as the stretch starts (a closing's
+ * broken wall stays broken, and it stays gone). On its stretch: it stands a moment as after a stamp, so nothing is heard before he has
+ * had the grace again.
+ */
+export function respawnGait(def: GaitDef, set: GaitSet, s: GaitState, heroX: number, easy: boolean): void {
+  if (s.phase === 'gone' || s.phase === 'rest' || s.phase === 'wait' || s.broke) return;
+  if (along(def, heroX) < 0) {
+    const spares = s.spares, counts = { misses: s.misses, sparedN: s.sparedN, stamps: s.stamps };
+    Object.assign(s, newGait(def, easy), { spares }, counts);
+    return;
+  }
+  if (s.phase === 'stop' || s.phase === 'tell' || s.phase === 'stamp') {
+    s.stopLen = Math.max(s.phase === 'stop' ? s.stopLen - s.t : s.stopLen, set.after);
+    beginStop(set, s, s.stopLen, 0);
+  }
+}
+
+/**
+ * What is wrong with a gait, in words (none: a stage may lay it). The fairness rules live here: the tell is never under TELL_MIN, a
+ * foot is in the air at least STEP_MIN, every stop that listens has a real window, and Easy is never harder.
+ */
+export function checkGait(def: GaitDef): string[] {
+  const bad: string[] = [];
+  const say = (m: string) => bad.push(`gait ${def.id}: ${m}`);
+  if (!(def.stride > 0)) say('stride must be above 0');
+  if (!(def.far >= 0)) say('far must be 0 or more');
+  if (def.from === def.to) say('its stretch has no length');
+  if (def.band && !(def.band[0] < def.band[1])) say('band is top then bottom (y grows downward)');
+  for (const name of ['normal', 'easy'] as const) {
+    const g = def[name];
+    if (!(g.stepS >= STEP_MIN)) say(`${name}: a step takes ${g.stepS} s, under ${STEP_MIN} (its foot's shadow shows that long before it lands)`);
+    if (!(g.tell >= TELL_MIN)) say(`${name}: the tell is ${g.tell} s, under ${TELL_MIN}`);
+    if (!(g.grace > 0)) say(`${name}: grace must be above 0`);
+    if (!(g.shut >= 0)) say(`${name}: shut must be 0 or more`);
+    if (!(g.after > 0)) say(`${name}: after must be above 0`);
+    if (!(g.announce >= 0 && g.announce <= g.stepS)) say(`${name}: the announce is ${g.announce} s, outside 0..one step (${g.stepS} s)`);
+    if (!Number.isInteger(g.spare) || g.spare < 0) say(`${name}: spare must be a whole number, 0 or more`);
+    if (!g.beats.length && !def.closing) say(`${name}: no beats and no closing`);
+    g.beats.forEach((b, i) => {
+      if (!Number.isInteger(b.steps) || b.steps < 1) say(`${name}: beat ${i} needs 1 or more steps`);
+      if (!(b.stop >= 0)) say(`${name}: beat ${i}'s stop must be 0 or more`);
+      // (a stop that listens has a window a tenth of a second or more: a stop with none would teach him it never hears)
+      if (b.stop > 0 && b.stop < g.grace + g.shut + 0.1) say(`${name}: beat ${i}'s stop of ${b.stop} s has no listen window (grace ${g.grace} + shut ${g.shut})`);
+    });
+    if (def.closing && !(g.hold !== undefined && g.hold > 0)) say(`${name}: a closing needs its hold`);
+  }
+  const n = def.normal, e = def.easy;
+  if (e.stepS < n.stepS) say('Easy steps faster than Normal');
+  if (e.grace < n.grace) say('Easy has less grace than Normal');
+  if (e.tell < n.tell) say('Easy has a shorter tell than Normal');
+  if (e.announce < n.announce) say('Easy announces a stop later than Normal');
+  if (e.shut < n.shut) say('Easy shuts its window later than Normal');
+  if (e.spare < n.spare) say('Easy spares fewer misses than Normal');
+  if (e.beats.some((b) => b.half)) say('Easy has a half-step (its rhythm is steady)');
+  if ((e.hold ?? 0) > (n.hold ?? 0)) say('Easy holds longer than Normal');
+  if (def.closing) {
+    const c = def.closing;
+    if (!Number.isInteger(c.steps) || c.steps < 1) say('closing: 1 or more steps to the wall');
+    if (!Number.isInteger(c.out) || c.out < 0) say('closing: out must be a whole number, 0 or more');
+    if (!(c.sniff > 0)) say('closing: sniff must be above 0');
+  }
+  return bad;
+}
