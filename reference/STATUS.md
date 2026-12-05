@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 8:34 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 9:16 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -51,6 +51,13 @@ shows). 33B pushed K5 (1)-(6) in ~20 min (gait.ts 464 lines, gait/gaitRow/gaitFl
 +24) but built its OWN footfalls.ts before the 8:42 ruling: told to switch to 33A's footBeat.ts (33A told to push the extended shape
 first). ART-33 pushed paste-up starts (giant from Pokey's head + moss): notes sent (a ground sloth, shaggy, big curved claws, pillar
 legs). 31FIX: nothing pushed yet. Its checkpoints are due ~9:19 AM; 33B's speed gets a close read at its checkpoint.
+9:15 AM, ENG-31FIX checkpoint (b86556088), the lead read tower.ts, 4 test diffs and the logs (CHECKED): A(1)-(3) green; :85 ACCEPTED
+(Worlds 1->2 and 4->5 now read whole, both pass; steps 2->3, 5->6, 8->9 judge nothing, as before: a named hole, left); lureBots
+OLD-FACT (it played the direct 3-2 since DIRECT-32, not the thorn) and w1Chain OLD-FACT (copies World 1's pit painter) ACCEPTED;
+head-room `under` + the <=21 px seam rule ACCEPTED (towerCrack red 2/4 without). 3-1 builds 191 of 200 (was 185 with head-room
+alone): the 9 that throw (Normal 61 94; Easy 11 44 50 73 76 91 99, named 'blind walk-off/drop') ACCEPTED as refused by name; the
+re-prove replaces them and prints seeds tried before/after; Easy 11 44 73 76 99 are one spot (x~930-1110, y~2550): its own engine
+job later. :180 ruling resent (it still listed it as waiting). Next for it: D, E, F, darkBots, the lock, STOP.
 Then: one REL session, the whole suite once on ENG-31FIX's merged head (each shard its own job); the lead plays 3-1 and 3-2; Matt's link.
 4. ART-33 session_01FhBbYMwoKfxfqBzMPJGh66 (Opus high, tag art), branch t-art-33, brief `briefs-1205/art-33.txt`, started 8:41 AM:
    the giant first (dark rim-lit + fully lit, cut in parts with pivots, head turned, lying down; prints; mud wall whole/broken), then
