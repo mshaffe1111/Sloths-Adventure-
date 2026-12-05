@@ -55,14 +55,18 @@ for n in ('thread', 'threadK'):
     E.append({'name': f'tgold{n[6:]}', 'src': f'b:hfpokey/edits/{n}-s11.png', 'w': 512, 'h': 1536, 'seeds': [5],
               'prompt': 'Keep the first image EXACTLY the same thread, the same beads in the same places, but every glowworm glows a warm rich GOLD instead of blue-green: golden beads with a soft warm golden halo, the silk catching golden light. Keep the flat plain grey background.',
               'neg': 'blue, green, cyan, teal, changed layout, moved beads, extra beads, background, text'})
-EYES = ('Keep the first image EXACTLY the same: the same two amber cat eyes in the dark, the same dark fur, the same purple-black haze, the same '
-        'size and position, the same hand-painted style. Only change the eyelids: ')
+EYES = ('Keep the first image EXACTLY the same: the same two amber cat eyes in the dark, the same dark fur round them, the same '
+        'size and position, the same hand-painted style, but remove the purple smear: the dark fur fades softly and evenly into plain flat '
+        'black at its edges, no purple, no ragged brush edge. ')
+E.append({'name': 'eyeO', 'src': G + 'eyes.png', 'w': 1024, 'h': 512, 'seeds': [11, 23],
+          'prompt': EYES + 'Both eyes stay WIDE OPEN exactly as they are, the same amber irises, slit pupils and highlights.',
+          'neg': 'purple, magenta, violet, haze, smear, ragged edge, closed eyes, changed eyes, nose, mouth, whole face, cat face, ears, teeth, background, text'})
 E.append({'name': 'eyeH', 'src': G + 'eyes.png', 'w': 1024, 'h': 512, 'seeds': [11, 23],
-          'prompt': EYES + 'both eyes are HALF CLOSED, sleepy: the dark furry upper lids have come down over the top half of each eye, so only the lower half of each amber eye shows, a narrower glowing slit.',
-          'neg': 'open eyes, wide eyes, round eyes, changed face, nose, mouth, whole face, cat face, ears, teeth, background, text'})
+          'prompt': EYES + 'Only change the eyelids: both eyes are HALF CLOSED, sleepy: the dark furry upper lids have come down over the top half of each eye, so only the lower half of each amber eye shows, a narrower glowing slit.',
+          'neg': 'purple, magenta, haze, smear, open eyes, wide eyes, round eyes, changed face, nose, mouth, whole face, cat face, ears, teeth, background, text'})
 E.append({'name': 'eyeS', 'src': G + 'eyes.png', 'w': 1024, 'h': 512, 'seeds': [11, 23],
-          'prompt': EYES + 'both eyes are FULLY SHUT: the dark furry lids are closed, only two thin curved closed-eye lines where the eyes were, with the faintest amber glow along the lash line.',
-          'neg': 'open eyes, half open, amber iris, pupil, changed face, nose, mouth, whole face, cat face, ears, teeth, background, text'})
+          'prompt': EYES + 'Only change the eyelids: both eyes are FULLY SHUT: the dark furry lids are closed, only two thin curved closed-eye lines where the eyes were, with the faintest amber glow along the lash line.',
+          'neg': 'purple, magenta, haze, smear, open eyes, half open, amber iris, pupil, changed face, nose, mouth, whole face, cat face, ears, teeth, background, text'})
 out = R / 'tools/art/hfnext/spec-33a.json'
 out.write_text(json.dumps(spec, indent=1))
 print(out, len(E), 'items', sum(len(e['seeds']) for e in E), 'takes')

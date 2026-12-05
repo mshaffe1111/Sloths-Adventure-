@@ -115,6 +115,18 @@
    "neg": "blue, green, cyan, teal, changed layout, moved beads, extra beads, background, text"
   },
   {
+   "name": "eyeO",
+   "src": "gh:COMMIT:reference/art/hf33/starts/eyes.png",
+   "w": 1024,
+   "h": 512,
+   "seeds": [
+    11,
+    23
+   ],
+   "prompt": "Keep the first image EXACTLY the same: the same two amber cat eyes in the dark, the same dark fur round them, the same size and position, the same hand-painted style, but remove the purple smear: the dark fur fades softly and evenly into plain flat black at its edges, no purple, no ragged brush edge. Both eyes stay WIDE OPEN exactly as they are, the same amber irises, slit pupils and highlights.",
+   "neg": "purple, magenta, violet, haze, smear, ragged edge, closed eyes, changed eyes, nose, mouth, whole face, cat face, ears, teeth, background, text"
+  },
+  {
    "name": "eyeH",
    "src": "gh:COMMIT:reference/art/hf33/starts/eyes.png",
    "w": 1024,
@@ -123,8 +135,8 @@
     11,
     23
    ],
-   "prompt": "Keep the first image EXACTLY the same: the same two amber cat eyes in the dark, the same dark fur, the same purple-black haze, the same size and position, the same hand-painted style. Only change the eyelids: both eyes are HALF CLOSED, sleepy: the dark furry upper lids have come down over the top half of each eye, so only the lower half of each amber eye shows, a narrower glowing slit.",
-   "neg": "open eyes, wide eyes, round eyes, changed face, nose, mouth, whole face, cat face, ears, teeth, background, text"
+   "prompt": "Keep the first image EXACTLY the same: the same two amber cat eyes in the dark, the same dark fur round them, the same size and position, the same hand-painted style, but remove the purple smear: the dark fur fades softly and evenly into plain flat black at its edges, no purple, no ragged brush edge. Only change the eyelids: both eyes are HALF CLOSED, sleepy: the dark furry upper lids have come down over the top half of each eye, so only the lower half of each amber eye shows, a narrower glowing slit.",
+   "neg": "purple, magenta, haze, smear, open eyes, wide eyes, round eyes, changed face, nose, mouth, whole face, cat face, ears, teeth, background, text"
   },
   {
    "name": "eyeS",
@@ -135,8 +147,8 @@
     11,
     23
    ],
-   "prompt": "Keep the first image EXACTLY the same: the same two amber cat eyes in the dark, the same dark fur, the same purple-black haze, the same size and position, the same hand-painted style. Only change the eyelids: both eyes are FULLY SHUT: the dark furry lids are closed, only two thin curved closed-eye lines where the eyes were, with the faintest amber glow along the lash line.",
-   "neg": "open eyes, half open, amber iris, pupil, changed face, nose, mouth, whole face, cat face, ears, teeth, background, text"
+   "prompt": "Keep the first image EXACTLY the same: the same two amber cat eyes in the dark, the same dark fur round them, the same size and position, the same hand-painted style, but remove the purple smear: the dark fur fades softly and evenly into plain flat black at its edges, no purple, no ragged brush edge. Only change the eyelids: both eyes are FULLY SHUT: the dark furry lids are closed, only two thin curved closed-eye lines where the eyes were, with the faintest amber glow along the lash line.",
+   "neg": "purple, magenta, haze, smear, open eyes, half open, amber iris, pupil, changed face, nose, mouth, whole face, cat face, ears, teeth, background, text"
   }
  ]
 }
