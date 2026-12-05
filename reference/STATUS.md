@@ -14,7 +14,9 @@ Today's full log until 5:25 PM: `reference/archive/status/2026-12-04-log.md`. Ye
 ## Lanes now (one of four)
 - REL-W3 session_01FhBbYMXTrDT7rqkoKmkRDR (Opus xhigh), t-w3 7b07986ea (+ logs): sky fix merged 6:28 PM (tsc, veilVignette 6/6,
   weatherDrift 4/4, drawcheck 3-1 + 3-1-sky all four played, PASS). STEP 5 STARTED 6:30 PM: the whole suite, six shards, frozen at
-  7b07986ea (60-90 min). The line: one line = 3-1 (thorn fix + filled list 781f2dd8,
+  7b07986ea (60-90 min). 7:06 PM shard 2/6: 816/821 (CHECKED by the lead in its log): w3Sig31t (known, thorn) + 4 NEW being
+  labelled: w3Teach32 :38 (3-2's teach lines on the engine roll's layouts), stageQuality :85 (World 4 shorter than World 3, old
+  builder) and :180 (forks the other way round), zones :76 ('3-1: wrong kind of zone for its world'). The line: one line = 3-1 (thorn fix + filled list 781f2dd8,
   stand-in seed 7) + direct 3-2 + the stump fix + t-eng-route + t-tape31 (merged 1f735659f). Naming the reds, no test edited:
   standIn31 fixed by the re-pick; libstage test 2 red only on the old list; libstage test 3 red on both = INHERITED (red on 56831c3f2 too,
   same extras; its 'clean' skips the finish probe: tool gap; no base run, 5:27 PM); w3Sig31 3/4 + w3Sig31t 4/5 = thorn (34861eb7c); w3Tower 11/13 = INHERITED (same two reds, same text, on
