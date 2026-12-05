@@ -137,7 +137,7 @@ export interface WorldManifest {
   pitPainter?: 'w1Pits';
   /** how a RATED node's bag is drawn (pipeline.ts choose; ENG-31FIX 12-05, the lead's ruling (c)). 'leaveOne': the bag draws one fewer
    *  than the node's live candidates, three at the most and one at the least, so the bag and not the nearest-first sort decides between
-   *  two or three (World 3: its one root down was never dealt beside its two roots). Absent: three draws. The WORLD declares it because
+   *  two or three (3-1's kit: World 3's one root down was never dealt beside its two roots). Absent: three draws. The KIT declares it because
    *  a proven list's seeds must roll their listed plans (seedList.ts seedListBreaches): a kit that changes its draw re-proves its lists */
   ratedDraws?: 'leaveOne';
   /** the world's own judges (R-165.537, worldVerdicts.ts WORLD_VERDICTS): every judge named here runs on every roll, on its own setting,
