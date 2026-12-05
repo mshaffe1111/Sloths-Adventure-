@@ -45,6 +45,12 @@ lone forks reversed on at most half), `reversed >= 8` kept, population numbers p
 GONE, named plainly: the old builder's stages leave that population one level at a time. Beat shape between 33A and 33B APPROVED:
 src/game/footBeat.ts (33A's file only) {steps, at, x, weight, walking, next, every, flashes} (8:42 AM, 33B's fields folded
 in; no engine.ts hook for the beat); the giant (kind 'gait') writes it, the thread reads it. 33B's fairness readings approved.
+9:07 AM check-in (CHECKED, the lead opened the work): 33A pushed K3 + K4 (thread, eyes, toy row 3-96, fuse wait), stills looked at:
+threads GOOD; eyes sent back (they stand on Pokey's plane at his size: must be far back, smaller, dimmer; the cut's purple patch edge
+shows). 33B pushed K5 (1)-(6) in ~20 min (gait.ts 464 lines, gait/gaitRow/gaitFlight/gaitBots tests, engine.ts +10, direct/lay.ts
++24) but built its OWN footfalls.ts before the 8:42 ruling: told to switch to 33A's footBeat.ts (33A told to push the extended shape
+first). ART-33 pushed paste-up starts (giant from Pokey's head + moss): notes sent (a ground sloth, shaggy, big curved claws, pillar
+legs). 31FIX: nothing pushed yet. Its checkpoints are due ~9:19 AM; 33B's speed gets a close read at its checkpoint.
 Then: one REL session, the whole suite once on ENG-31FIX's merged head (each shard its own job); the lead plays 3-1 and 3-2; Matt's link.
 4. ART-33 session_01FhBbYMwoKfxfqBzMPJGh66 (Opus high, tag art), branch t-art-33, brief `briefs-1205/art-33.txt`, started 8:41 AM:
    the giant first (dark rim-lit + fully lit, cut in parts with pivots, head turned, lying down; prints; mud wall whole/broken), then
