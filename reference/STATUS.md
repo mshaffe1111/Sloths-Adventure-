@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 9:18 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 9:31 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -55,6 +55,10 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
    paste-up start redrawn to the lead's notes (pillar legs, belly, claws, shaggy fringe, thick tail; Pokey's head for the face);
    spec 3 lit + 2 dark takes; no sandbox run yet. 9:16: the eye-blink job also cleans the catEyes pose's purple edge. STOPS at the
    giant's first takes: the lead looks, then SHOWS MATT before cutting. Cap $9 (giant $7). Budget ~11:41 AM; hard stop ~12:41 PM.
+9:31 AM: 33B read the lead's notes only at 9:29 (they sat ~50 min behind its long foreground waits); it is switching to footBeat.ts
+now (footfalls.ts and the engine.ts beat lines go; its lock/suite runs stopped, to rerun on the final head). 33A was still in a
+500 s wait: INTERRUPTED (priority now) to push the 8-field footBeat.ts first. New rule to all four lanes: no foreground wait over
+4 minutes.
 THEN: one REL session (Opus xhigh), the whole suite once on ENG-31FIX's merged head, each shard its own job; the lead plays 3-1 and
 3-2 to the exit; Matt's link republished; his "push". It waits for a free lane (33A's budget ends ~12:04 PM).
 RULES.md v3 (committed 8:31 AM): the flow is one level at a time (CLAUDE.md and the release card aligned).
