@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 10:01 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 10:08 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -68,6 +68,11 @@ planted); eyes drawn on it, picture on 'under'. ART-33 BLOCKED: every Hugging Fa
 call) waits on a human approval that no one answers, then is dropped at a worker restart. $0 spent. Put to Matt: an allow rule
 for the two HF sandbox tools in .claude/settings.json (recommended), or he approves by hand, or the painting waits. ART-33 told
 to stop retrying and prepare every start, the cut script and the catalog rows meanwhile.
+10:08 AM (CHECKED): 33A K3 + K4 DONE and ACCEPTED (head e98f66e62, code d5e744460): 'glow' layer one call at engine.ts:8309, planted;
+eyes retaken (two small amber points far back; half/shut match); thread+eyes+pieceHook 33/33; importers 411/412 pass, 0 fail, 1 todo
+(REPORTED); lock CHANGED 0; drawcheck 3-96 'played 2 of 2' PASS; generality list now holds its 7 files. Its batch's 12 fails are the
+base's own (darkBots 3, lureBots 6, w1Chain 1, stageQuality 2: ENG-31FIX's). K7 THE FROG LINE MOVED from 33B to 33A
+(`briefs-1205/eng-33a-k7.txt`), go at 10:08, budget 1.25 h, hard stop 12:34 PM. 33B keeps K5 and K6 only.
 THEN: one REL session (Opus xhigh), the whole suite once on ENG-31FIX's merged head, each shard its own job; the lead plays 3-1 and
 3-2 to the exit; Matt's link republished; his "push". It waits for a free lane (33A's budget ends ~12:04 PM).
 RULES.md v3 (committed 8:31 AM): the flow is one level at a time (CLAUDE.md and the release card aligned).
