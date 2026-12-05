@@ -1,9 +1,11 @@
 name: Candidate (the full set on a release branch; never publishes)
 # deploy.yml's six test shards and gates.yml on every push to a release-* branch, on GitHub's runners. No publish job: only a
 # merge to main publishes (deploy.yml). The lead, 12-05: a release's full set in about an hour instead of six.
+# And every lane branch, so a break shows within the hour of the change, not at the release (the lead 12-05: 3-1's release took two
+# weeks because the full set ran only at the end).
 on:
   push:
-    branches: ['release-*']
+    branches: ['release-*', 't-*']
 permissions:
   contents: read
 concurrency:
