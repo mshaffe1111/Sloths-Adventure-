@@ -6,15 +6,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  TELL_MIN, along, checkGait, gaitX, gaitsFaults, headUp, knockTo, listening, newGait, printsOf, respawnGait, setOf, stepGait, walking,
+  TELL_MIN, along, checkGait, gaitX, gaitsFaults, usedPrints, headUp, knockTo, listening, newGait, printsOf, respawnGait, setOf, stepGait, walking,
   type GaitDef, type GaitEvent, type GaitHero, type GaitPhase, type GaitSet, type GaitState,
 } from './gait.ts';
 
 const DT = 1 / 30;
 const frames = (s: number) => Math.round(s * 30);
 
-const SET: GaitSet = { stepS: 0.8, announce: 0.5, grace: 0.5, tell: 0.5, shut: 0.2, spare: 0, after: 1, beats: [{ steps: 3, stop: 2 }, { steps: 2, stop: 1.2, kind: 'sniff' }] };
-const EASY: GaitSet = { ...SET, stepS: 0.9, announce: 0.8, grace: 1, tell: 0.8, shut: 0.3, beats: [{ steps: 3, stop: 2.4 }, { steps: 2, stop: 1.6, kind: 'sniff' }] };
+const SET: GaitSet = { stepS: 0.8, announce: 0.5, grace: 0.5, tell: 0.5, shut: 0.2, shadow: 0.6, spare: 0, after: 1, beats: [{ steps: 3, stop: 2 }, { steps: 2, stop: 1.2, kind: 'sniff' }] };
+const EASY: GaitSet = { ...SET, stepS: 0.9, announce: 0.8, grace: 1, tell: 0.8, shut: 0.3, shadow: 0.9, beats: [{ steps: 3, stop: 2.4 }, { steps: 2, stop: 1.6, kind: 'sniff' }] };
 const DEF: GaitDef = { id: 1, beat: 'giant', x: 1000, y: 500, dir: 1, stride: 100, far: 1200, tall: 450, from: 400, to: 3000, normal: SET, easy: EASY };
 
 interface Frame { f: number; phase: GaitPhase; ev: GaitEvent[]; x: number; listening: boolean }
@@ -165,31 +165,34 @@ test('the first miss of a stretch is spared: no tell, no stamp, and he has the g
 });
 
 test('the stamp knocks him back to the last firm print he passed while it walked; a print passed inside a stop is not won', () => {
-  const def: GaitDef = { ...DEF, firmEvery: 2 };
+  const def: GaitDef = { ...DEF, firmEvery: 1 };
   const prints = printsOf(def);
-  assert.deepEqual(prints.map((p) => p.x).slice(0, 4), [1000, 1200, 1400, 1600], 'every second footfall\'s print on his stretch');
+  // (its feet land on the odd strides' places, the whole stretch through: 500 is the first on his stretch, its lead at 1000)
+  assert.deepEqual(prints.map((p) => p.x).slice(0, 8), [500, 700, 900, 1100, 1300, 1500, 1700, 1900], 'every print its feet land on, on his stretch');
+  assert.deepEqual(printsOf(DEF).map((p) => p.x).slice(0, 4), [500, 900, 1300, 1700], 'by default every second of them is firm');
   // (he walks beside its lead foot through the first walk, then runs on through the stop)
   const { log, s } = run(def, false, 140, (f) => ({ x: f <= 71 ? 1000 + f * 3 : 1213 + (f - 71) * 9, moving: true }));
   const stamp = log.flatMap((fr) => fr.ev).find((e) => e.kind === 'stamp') as Extract<GaitEvent, { kind: 'stamp' }>;
-  assert.deepEqual(stamp.to, { x: 1200, y: 500 }, 'back to the print he had when the stop began, though he ran past 1400 and 1600 inside it');
-  assert.deepEqual(knockTo(def, s, prints), { x: 1200, y: 500 });
+  assert.deepEqual(stamp.to, { x: 1100, y: 500 }, 'back to the print he had when the stop began, though he ran past 1300 and 1500 inside it');
+  assert.deepEqual(knockTo(def, s, prints), { x: 1100, y: 500 });
   // (before any print: back where he stood when the stretch began)
-  const early = run(def, false, 140, (f) => ({ x: 600, moving: f > 90 }));
-  assert.deepEqual((early.log.flatMap((fr) => fr.ev).find((e) => e.kind === 'stamp') as Extract<GaitEvent, { kind: 'stamp' }>).to, { x: 600, y: 500 });
+  const early = run(def, false, 140, (f) => ({ x: 450, moving: f > 90 }));
+  assert.deepEqual((early.log.flatMap((fr) => fr.ev).find((e) => e.kind === 'stamp') as Extract<GaitEvent, { kind: 'stamp' }>).to, { x: 450, y: 500 });
 });
 
-test('the half-step breaks the rhythm: one footfall of half a stride, half as hard, and a stop where a walk was due', () => {
+test('the half-step breaks the rhythm: a foot lifts and comes back down on its own print, half as hard, no ground gained, and a stop where a walk was due; the same foot lifts again for the real step', () => {
   const def: GaitDef = { ...DEF, normal: { ...SET, beats: [{ steps: 2, stop: 1 }, { steps: 1, stop: 1.5, half: true }] } };
-  const { log } = run(def, false, 160);
+  const { log } = run(def, false, 200);
   const falls = log.flatMap((fr) => fr.ev.filter((e) => e.kind === 'footfall').map((e) => ({ f: fr.f, ...(e as Extract<GaitEvent, { kind: 'footfall' }>) })));
-  assert.deepEqual(falls.slice(0, 3).map((e) => [e.f, e.x, e.weight]), [[23, 1100, 1], [47, 1200, 1], [47 + 30 + 24, 1250, 0.5]]);
-  assert.equal(log[47 + 30 + 24].phase, 'stop', 'stopped again after one short step');
+  assert.deepEqual(falls.slice(0, 3).map((e) => [e.f, e.x, e.weight]), [[23, 1100, 1], [47, 1200, 1], [47 + 30 + 24, 1200, 0.5]]);
+  assert.equal(log[47 + 30 + 24].phase, 'stop', 'stopped again after the step that was not one');
+  assert.equal(falls[3].x, 1300, 'the next real footfall is a whole stride on: its prints stay the one line');
 });
 
 test('past `far` it marks time: its feet still fall and it still listens, in place', () => {
-  const def: GaitDef = { ...DEF, far: 250 };
+  const def: GaitDef = { ...DEF, far: 300 };
   const { log, s } = run(def, false, 400);
-  assert.equal(Math.max(...log.map((fr) => fr.x)), 1250);
+  assert.equal(Math.max(...log.map((fr) => fr.x)), 1300);
   assert.ok(at(log, 'footfall').length >= 7, 'the rhythm goes on');
   assert.ok(log.slice(300).some((fr) => fr.listening));
   assert.equal(s.phase === 'walk' || s.phase === 'stop', true);
@@ -287,9 +290,12 @@ test('checkGait: the toy defs are clean, and each fairness fault planted once is
   plant({ easy: { ...EASY, spare: 0 }, normal: { ...SET, spare: 1 } }, /Easy spares fewer/);
   plant({ normal: { ...SET, beats: [{ steps: 0, stop: 1 }] } }, /needs 1 or more steps/);
   plant({ stride: 0 }, /stride/);
+  plant({ far: 1250 }, /far \(1250\) is not a whole number of strides \(100\)/);
+  plant({ normal: { ...SET, shadow: 0.4 } }, /a foot's shadow shows 0\.4 s, outside 0\.6\.\.one step/);
+  plant({ normal: { ...SET, shadow: 0.8 }, easy: { ...EASY, shadow: 0.7 } }, /Easy shows a foot's shadow later/);
   plant({ beat: '' }, /names no beat/);
   plant({ stride: 130, tall: 300 }, /a foot's own step is 520 px \(four strides\), over how tall it stands \(300 px\)/);
-  plant({ stride: 70, tall: undefined }, /over how tall it stands \(240 px\)/);
+  plant({ stride: 120, tall: undefined }, /a foot's own step is 480 px \(four strides\), over how tall it stands \(445\.5 px\)/);
   plant({ band: [600, 400] }, /band/);
   assert.ok(checkGait({ ...CLOSING, normal: { ...CLOSING.normal, hold: undefined } }).some((b) => /a closing needs its hold/.test(b)));
   assert.ok(checkGait({ ...CLOSING, easy: { ...CLOSING.easy, hold: 7 } }).some((b) => /Easy holds longer/.test(b)));
@@ -301,4 +307,10 @@ test('gaitsFaults: giants of one name are one creature, a stretch each; two of o
   assert.equal(gaitsFaults([a, { ...b, from: 2999 }]).length, 1);
   assert.equal(gaitsFaults([a, { ...b, from: 5000, to: 2500 }]).length, 1, 'a stretch he travels leftward');
   assert.deepEqual(gaitsFaults([a, { ...b, from: 1000, to: 2000, beat: 'other' }]), [], 'two names: two creatures');
+});
+
+test('usedPrints: the one line of prints its feet land on, the odd strides\' places, from its stance to its path\'s end and a closing\'s walk off', () => {
+  assert.deepEqual(usedPrints({ ...DEF, far: 400 }, 350), [700, 900, 1100, 1300]);
+  assert.deepEqual(usedPrints({ ...DEF, far: 400 }, 0, 3), [1100, 1300, 1500, 1700]);
+  assert.deepEqual(usedPrints({ ...DEF, dir: -1, far: 300 }, 100), [1100, 900, 700]);
 });

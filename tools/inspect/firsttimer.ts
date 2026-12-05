@@ -58,7 +58,8 @@ import { airStep, ASSIST, blockBeside, canGrabSwing, lipHasRoom, WALL_H, DOUBLE_
 import { GLIDE, glideBrake } from '../../src/game/glide.ts';
 import { MIN_TOUCH_JUMP_HOLD_MS } from '../../src/game/inputEngine.ts';
 import { handsAlong } from '../../src/game/pieces/vineSnakePiece.ts';
-import type { GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
+import { HERO_CORE, rearmost, type GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
+import { FOOT_HALF } from '../../src/game/gait.ts';
 import { along as gaitAlong, headUp, stretchLen } from '../../src/game/gait.ts';
 import { onVine, type SnakeNow } from '../../src/game/vineSnake.ts';
 import type { Enemy, Platform, PlayerState, Rope, Vine } from '../../src/game/types.ts';
@@ -437,6 +438,9 @@ export interface FirstTimer {
   /** step when it steps REMOVED (the planted toy only, tools/inspect/gaitBots.test.ts): on a walking giant's stretch he walks on through
    *  its stops. Every bot has it (the stage's one rule, watched from a safe place before it can cost: gait.ts): gaitWait */
   noGaitWait?: boolean;
+  /** keeping off a shadowed print REMOVED (the planted toy only, tools/inspect/gaitBots.test.ts): he ignores the shadow, does not keep
+   *  behind a giant he follows, and walks into the next landing. Every bot has it (the shadow shows on the print before the foot lands): gaitWait */
+  noFootDodge?: boolean;
   /** the dark stop's turn to face the rim REMOVED (darkBots.test's give-up toy only): he stands the way he was facing (glowWait) */
   noGlowTurn?: boolean;
   /** (plant) the give-up taken on a light that has WOKEN as well (the old reading, R-165.601's give-ups): he waits out GLOW_GIVEUP s from
@@ -3569,7 +3573,7 @@ export class FirstTimerRun {
     const gw = this.glowWait(dir);
     if (gw) return gw;
     // a walking giant's stretch: he moves only while it walks (gaitWait). Any stage by its gaits
-    const gs = this.gaitWait();
+    const gs = this.gaitWait(fdir);
     if (gs) return gs;
     // the moon's stair: on stone or a flower, the next flower not yet open long enough for the steps left, he stands (waitForLight)
     const mw = this.moonWait(dir);
@@ -5082,8 +5086,15 @@ export class FirstTimerRun {
    * screen shows, each change his stopReact late: its head lifting before a stop (the announce, gait.ts headUp) and up through it, he
    * stands; its first foot lifting, he goes on. While it stands for its closing he stands too, and goes on once its head is down to
    * sniff. In the air he finishes the jump he is in (it is forgiven until he lands). Off every stretch: nothing. noGaitWait removes it.
+   *
+   * AND HE KEEPS OFF A SHADOWED PRINT (the lead's ruling, 12-05: the prints ARE the marks, the line stops at the next print; the only
+   * danger is the print a foot is about to land on, gait.ts GaitSet.shadow). Following a giant that walks his way he keeps behind its
+   * hindmost foot, as the frogs do, and stops ON the prints it has left; passing under one he does not walk onto a shadowed print he
+   * cannot be off again before the foot is down, and standing on one as its shadow shows he steps off it, his stopReact late.
+   * noFootDodge removes that half (the plant: he ignores the shadow and walks into the next landing).
    */
-  private gaitWait(): Pad | null {
+  private gaitFootSince = -Infinity;
+  private gaitWait(way: -1 | 1 = 1): Pad | null {
     if (this.who.noGaitWait) return null;
     const piece = (this.e.pieces as Array<{ kind: string }> | undefined)?.find((q) => q.kind === 'gait') as GaitPiece | undefined;
     if (!piece) return null;
@@ -5096,7 +5107,53 @@ export class FirstTimerRun {
       const still = ph === 'stop' || ph === 'tell' || ph === 'stamp' || ph === 'stand' || (ph === 'walk' && headUp(r.set, r.s) > 0);
       if (still !== this.gaitShows) { this.gaitShows = still; this.gaitSince = t; }
       if (t - this.gaitSince >= this.who.stopReact) this.gaitStill = still;
-      return this.gaitStill && (p.grounded || p.climbing || p.hanging || p.isVineSwinging) ? {} : null;
+      // (the reach of a print's foot of his middle, with a step's slack)
+      const reach = FOOT_HALF * r.tall + HERO_CORE + 12;
+      const onFloor = p.grounded && Math.abs(p.y - r.def.y) <= 40;
+      const dodge = !this.who.noFootDodge && !r.def.closing && onFloor;
+      // (the foot in the air, once its shadow shows on the print it will land on)
+      const air = dodge ? piece.landing(r) : null;
+      const land = air && air.left <= r.set.shadow ? air : null;
+      const side = (d: number): Pad => ((this.steady = true), d > 0 ? { right: true } : { left: true });
+      // (FOLLOWING: where it walks the way he goes and he is behind it, he keeps behind its hindmost foot, as the frogs do: every print
+      //  back there is one it has left, and no foot comes down on those again)
+      const rear = rearmost(r);
+      const follows = dodge && r.def.dir === way && (rear - p.x) * way > 0;
+      // (ON A SHADOWED PRINT while it walks: the one place he must leave, whatever else he meant to do, the announced stop's stand
+      //  included: a half-step's foot comes back down on its own print as its head is already lifting)
+      const onShadow = !!land && (land.x - way * reach - p.x) * way <= 0 && (land.x + way * reach - p.x) * way > 0;
+      if (this.gaitStill && !onShadow) {
+        if (!(p.grounded || p.climbing || p.hanging || p.isVineSwinging)) return null;
+        // (THE LINE STOPS AT THE NEXT PRINT: coming to a stand with a print it has left a step ahead of him, and time to reach it (it
+        //  still walks, or its stop's grace has room), he walks on to that print and stands on it)
+        const mayMove = ph === 'walk' || (ph === 'stop' && r.s.t < r.s.listenFrom - 0.3);
+        if (follows && mayMove && r.used.some((ux) => (ux - p.x) * way > 8 && (ux - p.x) * way <= 90 && (rear - ux) * way > reach)) return side(way);
+        return {};
+      }
+      // (it walks, and so may he. Following, he does not come up under its hindmost foot: he waits a pace behind it)
+      if (!onShadow && follows && (rear - p.x) * way <= reach + 40) { this.steady = true; return {}; }
+      if (!land) { this.gaitFootSince = -Infinity; return null; }
+      // (A SHADOWED PRINT: the one place a foot is about to come down)
+      const toNear = (land.x - way * reach - p.x) * way, toFar = (land.x + way * reach - p.x) * way;
+      // (the s he needs to be past its far side at his run, and a beat to spare)
+      const need = toFar / PHYS.maxRun + 0.12;
+      if (toNear > 0) {
+        this.gaitFootSince = -Infinity;
+        // (ahead of him: he walks on only if he will be through before it lands; else he stands short of it, his thumb steady)
+        if (toNear < 34 && need > land.left) { this.steady = true; return {}; }
+        if (toNear < 120) this.steady = true;
+        return null;
+      }
+      if (toFar <= 0) { this.gaitFootSince = -Infinity; return null; }
+      // (he is ON the shadowed print: moving, he goes on through if there is time; else off it the quicker way, a standing start his
+      //  stopReact late)
+      this.steady = true;
+      if (Math.abs(p.vx) > 60 && need <= land.left) return side(way);
+      if (this.gaitFootSince === -Infinity) this.gaitFootSince = t;
+      if (Math.abs(p.vx) <= 60 && t - this.gaitFootSince < this.who.stopReact) return {};
+      const fwd = toFar, back = -toNear, v = p.vx * way;
+      const tF = fwd / PHYS.maxRun + (v > 60 ? 0 : v < -60 ? 0.3 : 0.15), tB = back / PHYS.maxRun + (v < -60 ? 0 : v > 60 ? 0.3 : 0.15);
+      return side(tF <= tB ? way : -way);
     }
     this.gaitShows = false;
     this.gaitStill = false;

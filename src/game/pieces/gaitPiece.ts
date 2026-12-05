@@ -5,17 +5,18 @@
  *   a footfall ... the beat its data names (footBeat.ts: threads swing on it, frogs hop on it; this piece is the beat's WRITER and
  *                  resets it at its start and on a respawn), a thud, a small shake
  *   a spared miss  a rumble and one more of the beat's flashes, nothing taken
- *   a stamp ...... he is set down on the last firm print he passed (PieceHost.setBack: never a heart)
+ *   a stamp ...... he is set down on the last firm print he won that its hindmost foot has left behind (PieceHost.setBack: never a
+ *                  heart); a falling foot, its shadow on its print first, puts him back the same way (never in a closing)
  *   a firm print . his respawn point from now on (PieceHost.respawnAt)
  *   the closing's last stamp: the wall piece it is pointed at breaks (Platform.broken), and stays broken
  * It never hurts him (no `hurts`): it is no hunter. Drawn by gaitDraw.ts. No stage id, world number, seed or x.
  */
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import { gaitX, newGait, printsOf, respawnGait, setOf, stepGait, walking, type GaitDef, type GaitEvent, type GaitHero, type GaitPrint, type GaitSet, type GaitState } from '../gait.ts';
+import { FOOT_HALF, gaitX, newGait, printsOf, respawnGait, setOf, stepGait, strideNow, tallOf, usedPrints, walking, type GaitDef, type GaitEvent, type GaitHero, type GaitPrint, type GaitSet, type GaitState } from '../gait.ts';
 import { claimFootBeat, resetFootBeat, type FootBeat } from '../footBeat.ts';
 import { STILLNESS, moving, type StillBody } from '../stillness.ts';
-import { drawGait, drawPrint, drawWall, FEET, footOffset, footStart, hindOf, newLook, type GaitLook } from '../gaitDraw.ts';
+import { drawFootShadow, drawGait, drawPrint, drawWall, FEET, footOffset, footStart, hindOf, newLook, type GaitLook } from '../gaitDraw.ts';
 import { sound } from '../audio.ts';
 
 /** how hard each thing shakes the view (0..1 of the camera's trauma) */
@@ -35,7 +36,7 @@ export interface GaitRun {
   set: GaitSet;
   s: GaitState;
   prints: GaitPrint[];
-  /** how tall it stands (px: the def's, or five times his height), and how far behind the lead print its hind feet land (gaitDraw.ts hindOf) */
+  /** how tall it stands (px: gait.ts tallOf), and how far behind the lead print its hind feet land (gaitDraw.ts hindOf) */
   tall: number;
   hind: number;
   /** where each of its four feet stands (world x; gaitDraw.ts FEET) */
@@ -45,11 +46,28 @@ export interface GaitRun {
   /** game time its last stamp landed, and its last spared miss (-Infinity: none): the drawer's dust and flash */
   stampAt: number;
   sparedAt: number;
+  /** every print its feet land on (gait.ts usedPrints, world x): the marks on the floor */
+  used: number[];
+  /** the last firm print he has won that is BEHIND its hindmost foot (an index into `prints`; -1: none yet): a print it has left, where
+   *  no foot comes down again. His respawn point, and where a stamp or a foot puts him back */
+  safe: number;
+  /** where its lead stood at its last footfall (a foot that gained no ground stays on its own print) */
+  lead: number;
+  /** times a foot came down on him (the tests and the recorder) */
+  trod: number;
   /** a stamp's put-back still to come: when, and the print (null: none) */
   knock: { at: number; to: GaitPrint } | null;
   /** the wall piece its closing breaks, where the stage laid it (the drawer's stand-in: standing, then broken); null: no closing */
   wall: { x: number; y: number; w: number; h: number } | null;
 }
+
+/** where its hindmost foot stands (world x: the rearmost of its four, the way it walks). Every print behind it is one it has left */
+export const rearmost = (r: Pick<GaitRun, 'feet' | 'def'>): number => (r.def.dir > 0 ? Math.min(r.feet[0], r.feet[1], r.feet[2], r.feet[3]) : Math.max(r.feet[0], r.feet[1], r.feet[2], r.feet[3]));
+
+/** the foot in the air: the print it will land on (world x), how long until it lands (s), and its sole's half width (px) */
+export interface GaitLanding { x: number; left: number; half: number }
+/** how far past a sole's edge his MIDDLE may be and still be under it (px): the foot must come down on his body, not brush his arm */
+export const HERO_CORE = 10;
 
 export class GaitPiece implements StagePiece {
   readonly kind = 'gait';
@@ -66,15 +84,27 @@ export class GaitPiece implements StagePiece {
   /** the beats its giants write, each once */
   private readonly beats: FootBeat[] = [];
   /** (`stage`: the object the beats are kept by, footBeat.ts: the stage the piece runs on) */
-  constructor(defs: readonly GaitDef[], private readonly easy: boolean, heroTall: number, stage: object, platforms: ReadonlyArray<{ id: number; x: number; y: number; width: number; height: number }> = []) {
+  constructor(defs: readonly GaitDef[], private readonly easy: boolean, stage: object, platforms: ReadonlyArray<{ id: number; x: number; y: number; width: number; height: number }> = []) {
     this.runs = defs.map((def) => {
       // (claimed once a name, as the one writer 'gait': a beat another writer holds throws here, footBeat.ts)
       const beat = claimFootBeat(stage, def.beat, 'gait');
       if (!this.beats.includes(beat)) { this.beats.push(beat); resetFootBeat(beat); }
-      const s = newGait(def, easy), tall = def.tall ?? 5 * heroTall, hind = hindOf(def, tall);
+      const s = newGait(def, easy), tall = tallOf(def), hind = hindOf(def, tall);
       const wp = def.closing ? platforms.find((q) => q.id === def.closing!.wall) : undefined;
-      return { def, beat, set: setOf(def, easy), s, prints: printsOf(def), tall, hind, feet: FEET.map((_, i) => footStart(def, i, hind)), look: newLook(), stampAt: -Infinity, sparedAt: -Infinity, knock: null, wall: wp ? { x: wp.x, y: wp.y, w: wp.width, h: wp.height } : null };
+      return { def, beat, set: setOf(def, easy), s, prints: printsOf(def), tall, hind, feet: FEET.map((_, i) => footStart(def, i, hind)), look: newLook(), stampAt: -Infinity, sparedAt: -Infinity, trod: 0, safe: -1, lead: def.x, used: usedPrints(def, hind + 4 * def.stride, def.closing ? def.closing.steps + def.closing.out : 0), knock: null, wall: wp ? { x: wp.x, y: wp.y, w: wp.width, h: wp.height } : null };
     });
+  }
+
+  private readonly landed: GaitLanding = { x: 0, left: 0, half: 0 };
+  /** the foot `r` has in the air now, or null when all four are down (one record, written in place: read it before the next ask) */
+  landing(r: GaitRun): GaitLanding | null {
+    if (!walking(r.s)) return null;
+    const i = r.s.foot % FEET.length, L = this.landed, stride = strideNow(r.def, r.set, r.s);
+    // (a foot taking no stride, a half-step's or one marking time, comes down on its own print)
+    L.x = stride > 0 ? gaitX(r.def, r.s) + r.def.dir * stride + footOffset(r.def, i, r.hind) : r.feet[i];
+    L.left = Math.max(0, r.set.stepS - r.s.t);
+    L.half = FOOT_HALF * r.tall;
+    return L;
   }
 
   /** him, as stillness reads him (the same read the stage's cast gets, engine.ts stepCast) */
@@ -115,8 +145,18 @@ export class GaitPiece implements StagePiece {
             F.weight = ev.weight;
             if (!ev.step) { F.x = ev.x; break; }
             // (the foot that was in the air is down on its print: FEET's order, one a footfall)
-            const i = (r.s.feet - 1) % FEET.length;
-            r.feet[i] = ev.x + footOffset(r.def, i, r.hind);
+            const i = (ev.weight === 0.5 ? r.s.foot : r.s.foot - 1) % FEET.length;
+            // (a foot that gained no ground, a half-step's or one marking time, came down on its own print)
+            if (ev.x !== r.lead) r.feet[i] = ev.x + footOffset(r.def, i, r.hind);
+            r.lead = ev.x;
+            // (THE FALLING FOOT: its shadow showed on this print; under it as it lands, his feet on its floor, he is knocked back to
+            //  the last firm print the foot is not on. Never a heart)
+            //  (not in its closing: nothing is taken at the end of the story)
+            const p = host.player, reach = FOOT_HALF * r.tall + HERO_CORE;
+            if (!r.knock && !r.def.closing && Math.abs(p.x - r.feet[i]) <= reach && Math.abs(p.y - r.def.y) <= 40) {
+              r.knock = { at: host.t + KNOCK_S, to: r.safe >= 0 ? r.prints[r.safe] : r.s.entry };
+              r.trod += 1;
+            }
             F.x = r.feet[i];
             if (ev.weight < 2 && this.near(ev.x, host)) { sound.playLand(ev.weight < 1 ? 0.5 : 0.9); host.shake(SHAKE.step); }
             break;
@@ -129,12 +169,12 @@ export class GaitPiece implements StagePiece {
             break;
           case 'stamp':
             r.stampAt = host.t;
-            r.knock = { at: host.t + KNOCK_S, to: ev.to };
+            r.knock = { at: host.t + KNOCK_S, to: r.safe >= 0 ? r.prints[r.safe] : r.s.entry };
             sound.playBossSlam();
             host.shake(SHAKE.stamp);
             break;
           case 'print':
-            host.respawnAt(ev.at.x, ev.at.y);
+            // (won; it is his respawn point only once it is behind its hindmost foot: below)
             break;
           case 'break': {
             r.stampAt = host.t;
@@ -146,6 +186,13 @@ export class GaitPiece implements StagePiece {
             break;
           }
         }
+      }
+      // (a firm print he has won that its hindmost foot has left behind: no foot comes down there again. From now it is where he is put
+      //  back, and his respawn point)
+      const rear = rearmost(r);
+      while (r.safe < r.s.last && (r.prints[r.safe + 1].x - rear) * r.def.dir < -(FOOT_HALF * r.tall + HERO_CORE)) {
+        r.safe += 1;
+        host.respawnAt(r.prints[r.safe].x, r.prints[r.safe].y);
       }
       // (the stamp has been seen to land: he is set down on the print)
       if (r.knock && host.t >= r.knock.at - 1e-9) {
@@ -170,7 +217,7 @@ export class GaitPiece implements StagePiece {
       r.knock = null;
       const was = r.s.phase;
       respawnGait(r.def, r.set, r.s, host.player.x, this.easy);
-      if (was !== 'wait' && r.s.phase === 'wait') r.feet = FEET.map((_, i) => footStart(r.def, i, r.hind));
+      if (was !== 'wait' && r.s.phase === 'wait') { r.feet = FEET.map((_, i) => footStart(r.def, i, r.hind)); r.lead = r.def.x; r.safe = -1; }
     }
   }
 
@@ -178,15 +225,21 @@ export class GaitPiece implements StagePiece {
     const v = host.view;
     for (const r of this.runs) {
       if (r.wall && layer === 'world' && r.wall.x < v.x + v.w / v.zoom + 300 && r.wall.x + r.wall.w > v.x - 300) drawWall(ctx, r.wall, r.def.dir, r.s.broke);
-      // (its firm prints on the floor, those in view; the one he holds lit a little)
+      // (the line of prints its feet land on, those in view: the marks on the floor. The firm one he holds is lit a little)
       if (layer === 'world') {
         const x0 = v.x - 60, x1 = v.x + v.w / v.zoom + 60;
-        for (let k = 0; k < r.prints.length; k++) {
-          const q = r.prints[k];
-          if (q.x > x0 && q.x < x1) drawPrint(ctx, q.x, q.y, r.tall * 0.22, r.def.dir, k === r.s.last && r.s.phase !== 'rest' && r.s.phase !== 'gone');
+        const held = r.s.last >= 0 && r.s.phase !== 'rest' && r.s.phase !== 'gone' ? r.prints[r.s.last].x : NaN;
+        for (let k = 0; k < r.used.length; k++) {
+          const ux = r.used[k];
+          if (ux > x0 && ux < x1) drawPrint(ctx, ux, r.def.y, r.tall * 0.2, r.def.dir, ux === held);
         }
       }
       if (r.s.phase === 'gone') continue;
+      // (the foot in the air: its shadow on the print it will land on, from `shadow` s before it lands)
+      if (layer === 'world') {
+        const L = this.landing(r);
+        if (L && L.left <= r.set.shadow) drawFootShadow(ctx, L.x, r.def.y, r.tall, 1 - L.left / r.set.shadow);
+      }
       const x = gaitX(r.def, r.s);
       // (off the view by more than its own length: not drawn)
       if (x < v.x - 3 * r.tall || x > v.x + v.w / v.zoom + 3 * r.tall) continue;
@@ -198,6 +251,6 @@ export class GaitPiece implements StagePiece {
 export const GAIT_PIECE: PieceKind = {
   id: 'gait',
   start(stage: GeneratedStage, host: PieceHost) {
-    return stage.gaits?.length ? new GaitPiece(stage.gaits, host.easy, host.player?.height || 48, stage, stage.platforms) : null;
+    return stage.gaits?.length ? new GaitPiece(stage.gaits, host.easy, stage, stage.platforms) : null;
   },
 };

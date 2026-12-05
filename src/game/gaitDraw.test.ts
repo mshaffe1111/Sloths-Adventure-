@@ -6,29 +6,31 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GaitPiece } from './pieces/gaitPiece.ts';
+import { GaitPiece, rearmost } from './pieces/gaitPiece.ts';
 import { FEET, footStart, gaitLook, hindOf } from './gaitDraw.ts';
 import { footBeat } from './footBeat.ts';
-import type { GaitDef, GaitSet } from './gait.ts';
+import { HERO_DRAWN, TALL_UNSET, tallOf, type GaitDef, type GaitSet } from './gait.ts';
+import { HERO_SPRITE_SCALE, HERO_UNITS } from './heroSprite.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 
 const DT = 1 / 30;
-const SET: GaitSet = { stepS: 0.8, announce: 0.5, grace: 0.5, tell: 0.5, shut: 0.2, spare: 0, after: 1, beats: [{ steps: 5, stop: 2 }, { steps: 3, stop: 2, kind: 'look' }, { steps: 2, stop: 1.4, kind: 'sniff' }] };
+const SET: GaitSet = { stepS: 0.8, announce: 0.5, grace: 0.5, tell: 0.5, shut: 0.2, shadow: 0.6, spare: 0, after: 1, beats: [{ steps: 5, stop: 2 }, { steps: 3, stop: 2, kind: 'look' }, { steps: 2, stop: 1.4, kind: 'sniff' }] };
 const DEF: GaitDef = { id: 1, beat: 'giant', x: 2000, y: 500, dir: 1, stride: 50, far: 5000, tall: 300, from: 400, to: 9000, normal: SET, easy: { ...SET, stepS: 0.9 } };
 
 function rig(def: GaitDef, heroX = 900) {
   const player = { x: heroX, y: 500, vx: 0, vy: 0, grounded: true, height: 48 };
   const host = { t: 0, easy: false, player, platforms: [], view: { x: 0, y: 0, w: 800, h: 450, zoom: 1 }, setBack() {}, respawnAt() {}, shake() {} } as unknown as PieceHost & { t: number };
   const stage = {};
-  const piece = new GaitPiece([def], false, 48, stage);
+  const piece = new GaitPiece([def], false, stage);
   const beat = footBeat(stage, def.beat);
   const step = () => { piece.step(DT, host); (host as { t: number }).t += DT; return gaitLook(piece.runs[0], host.t, player.x); };
   return { piece, host, player, step, beat, run: piece.runs[0] };
 }
 
-test('a hind foot lands a whole number of strides behind the lead print: about its body\'s length', () => {
+test('a hind foot lands an ODD number of strides behind the lead print, about its body\'s length: on a print a front foot has used', () => {
   assert.equal(hindOf(DEF, 300), 350);
-  assert.equal(hindOf({ ...DEF, stride: 56 }, 300), 336);
+  assert.equal(hindOf({ ...DEF, stride: 56 }, 300), 280, '5 strides: 6 would be nearer its length, and would lay a second line of prints');
+  assert.equal(hindOf({ ...DEF, stride: 84 }, 445.5), 420);
   assert.deepEqual(FEET.map((_, i) => footStart(DEF, i, 350)), [1850, 1550, 1950, 1650], 'its stance as the stretch starts: fronts a half step apart, hinds a body behind them');
 });
 
@@ -56,6 +58,36 @@ test('every foot comes down on the one line of prints, a hind foot where a front
       }
     }
     assert.ok(landed >= 8 && count >= 20, `${landed} hind landings of ${count} footfalls`);
+  }
+});
+
+test('THE PROPERTY (the lead, 12-05), counted: once its hindmost foot has left a print, no foot lands on it again for the rest of the stretch: the walk, the look-back, the half-step and marking time, both ways, both settings', () => {
+  const beats = [{ steps: 5, stop: 1.5 }, { steps: 3, stop: 1.5, kind: 'look' as const }, { steps: 1, stop: 1.5, half: true as const }, { steps: 4, stop: 1.2, kind: 'sniff' as const }];
+  for (const easy of [false, true]) for (const dir of [1, -1] as const) {
+    // (it marks time after 20 strides: its feet still fall, in place)
+    const def: GaitDef = { ...DEF, dir, x: dir > 0 ? 2000 : 8000, from: dir > 0 ? 400 : 9000, to: dir > 0 ? 9000 : 400, far: 20 * 50, normal: { ...SET, beats }, easy: { ...SET, stepS: 0.9, shadow: 0.9, beats: beats.filter((b) => !b.half) } };
+    const player = { x: dir > 0 ? 900 : 8500, y: 500, vx: 0, vy: 0, grounded: true, height: 48 };
+    const host = { t: 0, easy, player, platforms: [], view: { x: 0, y: 0, w: 800, h: 450, zoom: 1 }, setBack() {}, respawnAt() {}, shake() {} } as unknown as PieceHost & { t: number };
+    const stage = {};
+    const piece = new GaitPiece([def], easy, stage), run = piece.runs[0], beat = footBeat(stage, def.beat);
+    const left = new Set<number>();
+    let count = 0, landings = 0, inPlace = 0;
+    for (let f = 0; f < 30 * 90; f++) {
+      piece.step(DT, host);
+      (host as { t: number }).t += DT;
+      if (beat.steps === count) continue;
+      count = beat.steps;
+      landings++;
+      const x = beat.x;
+      assert.equal(left.has(x), false, `${easy ? 'easy' : 'normal'} dir ${dir} footfall ${count}: a foot landed at ${x}, a print its hindmost foot had left`);
+      assert.ok(run.used.includes(x), `footfall ${count} at ${x} is on its one line of prints`);
+      if (run.feet.filter((q) => q === x).length && beat.weight === 0.5) inPlace++;
+      // (every print of its line now behind its hindmost foot is left for good)
+      for (const ux of run.used) if ((ux - rearmost(run)) * dir < 0) left.add(ux);
+    }
+    assert.ok(landings >= 60 && left.size >= 8, `${landings} landings, ${left.size} prints left behind`);
+    assert.equal(run.s.moved, def.far, 'and it had reached its path\'s end and marked time there');
+    if (!easy) assert.ok(inPlace >= 2, `${inPlace} half-steps came down on their own prints`);
   }
 });
 
@@ -116,4 +148,14 @@ test('the pose is one record a giant, written in place: the same object and the 
     const b = step();
     assert.ok(b === a && b.feet === feet && b.lift === lift);
   }
+});
+
+test('it stands FIVE times his drawn height unless its data says otherwise, and that height is the inventory\'s measure of him', () => {
+  assert.ok(Math.abs(HERO_DRAWN - HERO_UNITS * HERO_SPRITE_SCALE) < 1e-9, 'gait.ts HERO_DRAWN is heroSprite.ts\'s drawn height (the inventory\'s pokey_units, 89.1)');
+  assert.equal(TALL_UNSET, 5 * HERO_DRAWN);
+  assert.equal(tallOf({}), 445.5);
+  assert.equal(tallOf({ tall: 300 }), 300);
+  const { run } = rig({ ...DEF, tall: undefined, stride: 84 });
+  assert.equal(run.tall, 445.5);
+  assert.equal(run.hind, 420, 'its body about its own height, an odd number of strides');
 });

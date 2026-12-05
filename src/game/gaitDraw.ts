@@ -13,14 +13,16 @@
  * wants it faster makes it taller or its steps quicker. Nothing here rolls or keeps time: every pose is read from the gait's own
  * state. No stage id, world number, seed or x.
  */
-import { beatOfGait, gaitX, headUp, type GaitDef } from './gait.ts';
+import { FOOT_HALF, beatOfGait, gaitX, headUp, strideNow, type GaitDef } from './gait.ts';
 import type { GaitRun } from './pieces/gaitPiece.ts';
 import type { PieceLayer } from './stagePiece.types.ts';
 
 /** its feet in the order they land, one a footfall: near front, far hind, far front, near hind */
 export const FEET = ['frontNear', 'hindFar', 'frontFar', 'hindNear'] as const;
-/** how far behind the lead print a hind foot lands (px): about its body's length, a whole number of strides */
-export const hindOf = (def: GaitDef, tall: number): number => Math.max(1, Math.round((1.1 * tall) / def.stride)) * def.stride;
+/** how far behind the lead print a hind foot lands (px): about its body's length, an ODD number of strides. A hind foot lands one
+ *  footfall after a front foot, its lead a stride on, so an odd count back puts it on a print a front foot has used (gait.ts
+ *  usedPrints: the odd strides' places; with an even count the hind feet made a second line of prints between the first) */
+export const hindOf = (def: GaitDef, tall: number): number => (2 * Math.max(0, Math.round(((1.1 * tall) / def.stride - 1) / 2)) + 1) * def.stride;
 /** how far behind the lead print foot `i` lands (px, along its way; 0 for a front foot) */
 export const footOffset = (def: GaitDef, i: number, hind: number): number => (i % 2 ? -def.dir * hind : 0);
 /** where foot `i` stands as its stretch starts (world x): the stance a walk leaves, each foot a stride behind the one that landed after it */
@@ -68,13 +70,13 @@ export function gaitLook(r: GaitRun, t: number, heroX: number): GaitLook {
   const walks = s.phase === 'walk' || s.phase === 'off';
   const u = walks ? Math.min(1, Math.max(0, s.t / set.stepS)) : 0;
   const b = s.phase === 'walk' || s.phase === 'stop' ? beatOfGait(set, s) : undefined;
-  // (the stride the foot in the air is taking: none once it marks time)
-  const stride = !walks ? 0 : s.phase === 'off' ? def.stride : Math.min(b?.half ? def.stride / 2 : def.stride, Math.max(0, def.far - s.moved));
-  const air = walks ? s.feet % FEET.length : -1;
+  const stride = strideNow(def, set, s);
+  const air = walks ? s.foot % FEET.length : -1;
   const ease = 0.5 - 0.5 * Math.cos(Math.PI * u);
   for (let i = 0; i < FEET.length; i++) {
     const x = r.feet[i];
-    L.feet[i] = i === air ? x + (lead + d * stride + footOffset(def, i, r.hind) - x) * ease : x;
+    // (a foot taking no stride, a half-step's or one marking time, comes down on its own print)
+    L.feet[i] = i === air && stride > 0 ? x + (lead + d * stride + footOffset(def, i, r.hind) - x) * ease : x;
     L.lift[i] = i === air ? Math.sin(Math.PI * u) * S.lift * tall : 0;
   }
   // (the tell's stamp: its leading front foot raised through the tell, down on the stamp)
@@ -312,6 +314,25 @@ export function drawPrint(ctx: CanvasRenderingContext2D, x: number, y: number, s
     ctx.moveTo(x + dir * size * 0.2, y - 5 + k * 3);
     ctx.lineTo(x + dir * size * 0.5, y - 5 + k * 5);
   }
+  ctx.stroke();
+  ctx.restore();
+}
+
+/**
+ * a falling foot's shadow on its print (world px): `u` 0 as it first shows .. 1 as the foot lands; it darkens and closes in to the
+ * sole's own size, so the place to be clear of reads before the foot is down
+ */
+export function drawFootShadow(ctx: CanvasRenderingContext2D, x: number, y: number, tall: number, u: number): void {
+  const half = FOOT_HALF * tall * (1.9 - 0.8 * u);
+  ctx.save();
+  ctx.fillStyle = `rgba(6, 10, 8, ${(0.22 + 0.45 * u).toFixed(3)})`;
+  ctx.beginPath();
+  ctx.ellipse(x, y - 4, half, 7 + 3 * u, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = `rgba(216, 210, 182, ${(0.25 + 0.5 * u).toFixed(3)})`;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.ellipse(x, y - 4, half, 7 + 3 * u, 0, 0, Math.PI * 2);
   ctx.stroke();
   ctx.restore();
 }

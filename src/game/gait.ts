@@ -5,7 +5,8 @@
  * and the quake knocks him back to the last firm print he passed. Never a heart.
  *
  * THE SCRIPT (GaitBeat, a list a setting): it walks `steps` footfalls, then stops for that beat's own time (a short sniff, a long
- * listen, a look back along the path; a beat marked `half` is the half-step: one short step and a second stop, the rhythm breaking).
+ * listen, a look back along the path; a beat marked `half` is the half-step: a foot lifts as if to walk and comes straight back down
+ * on its own print, no ground gained, and it stops again where a walk was due: the rhythm breaking).
  * The list runs round and round. Past `far` px it marks time: its feet still fall, in place, so the rhythm never ends while he is on
  * its stretch (standing still until it has gone is no way through).
  *
@@ -37,10 +38,19 @@ export const TELL_MIN = 0.5;
  *  thumb or of landing, both settings; a jump begun a few frames before a stop landed 2 frames before the window opened, still sliding,
  *  and was heard: J4 and J6 of the jump sweep on Normal) */
 export const SETTLE = 0.2;
-/** how tall a giant with no `tall` stands, for checkGait's reach rule (px): five times his 48 */
-export const TALL_UNSET = 240;
-/** the shortest time from a foot's lift to its landing (s): its shadow shows 0.6 s before it lands (the body's drawer) */
-export const STEP_MIN = 0.6;
+/** Pokey's DRAWN standing height (world px): the inventory's measure of every piece (art/inventory.ts pokeyUnits; heroSprite.ts
+ *  HERO_UNITS x HERO_SPRITE_SCALE; gaitDraw.test.ts holds this to both) */
+export const HERO_DRAWN = 89.1;
+/** how tall a giant with no `tall` of its own stands (px): FIVE times his drawn height (3-3.md; Matt's "to scale with Pokey") */
+export const TALL_UNSET = 5 * HERO_DRAWN;
+/** how tall this giant stands (px) */
+export const tallOf = (def: Pick<GaitDef, 'tall'>): number => def.tall ?? TALL_UNSET;
+/** the shortest a foot's shadow shows on its print before it lands (s), both settings: the fairness floor of a falling foot */
+export const SHADOW_MIN = 0.6;
+/** the shortest time from a foot's lift to its landing (s): its shadow shows SHADOW_MIN before it lands, so a step is never shorter */
+export const STEP_MIN = SHADOW_MIN;
+/** a foot's sole, half its width, as a share of how tall the giant stands: under it as it lands, he is knocked back */
+export const FOOT_HALF = 0.06;
 
 export type StopKind = 'sniff' | 'listen' | 'look';
 
@@ -50,7 +60,8 @@ export interface GaitBeat {
   stop: number;
   /** what the stop looks like (the body's drawer; the camera eases out on a 'look'): a short sniff, a long listen, a look back */
   kind?: StopKind;
-  /** the half-step: this beat's steps are half a stride each (the rhythm breaks: one short step and a stop where a walk was due) */
+  /** the half-step: this beat's feet lift and come back down on their own prints, half as hard, no ground gained (the rhythm
+   *  breaks: a step that is not one, and a stop where a walk was due). Its prints stay the one fixed line */
   half?: true;
 }
 
@@ -68,6 +79,8 @@ export interface GaitSet {
   shut: number;
   /** misses spared on this stretch before one costs (a rumble; the beat's `flashes`) */
   spare: number;
+  /** s before a foot lands that its shadow shows on its print (never over a step; never under SHADOW_MIN) */
+  shadow: number;
   /** s it stands after a stamp before the stop goes on, and the least it then listens (once he has had the grace again): a stop that
    *  holds for a stamp always listens again after it, so a thumb held down is stamped again and never walks on */
   after: number;
@@ -103,7 +116,7 @@ export interface GaitDef {
   /** px its body moves each footfall, and how far it walks before it marks time (px) */
   stride: number;
   far: number;
-  /** how tall it stands (px). Unset: five times his height (the drawer's stand-in; painted art brings its own drawn size) */
+  /** how tall it stands (px). Unset: five times his drawn height (TALL_UNSET; painted art brings its own drawn size) */
   tall?: number;
   /** HIS stretch, the way he travels it: it sets off when he first comes past `from`, and its script ends when he is past `to` */
   from: number;
@@ -111,8 +124,9 @@ export interface GaitDef {
   /** he is heard only with his feet in this band of height (y of the top, y of the bottom): unset, at any height. A ledge over the
    *  band is a safe place to watch it from */
   band?: readonly [number, number];
-  /** the firm prints he is knocked back to, each a respawn point once he has passed it. Unset: every `firmEvery`th footfall's print
-   *  on his stretch, at the giant's floor */
+  /** the firm prints he is knocked back to, each a respawn point once he has passed it. Unset: every `firmEvery`th (2nd) of the
+   *  prints its feet land on along his stretch (a front foot lands on every second stride's place, and a hind foot after it on the
+   *  same print), at the giant's floor */
   prints?: readonly GaitPrint[];
   firmEvery?: number;
   normal: GaitSet;
@@ -140,6 +154,9 @@ export interface GaitState {
   /** footfalls landed in this walk, and in all */
   step: number;
   feet: number;
+  /** which of its four feet is next to lift (counted up: mod 4, the drawer's order): every footfall but a half-step's moves it on, so
+   *  the foot of a half-step lifts again for the real step after it */
+  foot: number;
   /** px its lead foot has moved from `x`, along its way */
   moved: number;
   /** this stop's length (s), and s into it the listen window opens (moved on by a spared miss, a landing, a stamp) */
@@ -195,7 +212,7 @@ const EPS = 1e-9;
 export const setOf = (def: GaitDef, easy: boolean): GaitSet => (easy ? def.easy : def.normal);
 
 export const newGait = (def: GaitDef, easy: boolean): GaitState => ({
-  phase: 'wait', t: 0, beat: 0, step: 0, feet: 0, moved: 0, stopLen: 0, listenFrom: 0, carried: null, spares: setOf(def, easy).spare, air: false,
+  phase: 'wait', t: 0, beat: 0, step: 0, feet: 0, foot: 0, moved: 0, stopLen: 0, listenFrom: 0, carried: null, spares: setOf(def, easy).spare, air: false,
   last: -1, entry: { x: def.from, y: def.y }, held: 0, broke: false, misses: 0, sparedN: 0, stamps: 0,
 });
 
@@ -208,6 +225,15 @@ export const stretchLen = (def: GaitDef): number => Math.abs(def.to - def.from);
 /** where its lead foot stands */
 export const gaitX = (def: GaitDef, s: GaitState): number => def.x + def.dir * s.moved;
 
+/** the stride the foot in the air is taking (px): none on a half-step and once it marks time (it comes down on its own print),
+ *  0 when no foot is in the air */
+export function strideNow(def: GaitDef, set: GaitSet, s: GaitState): number {
+  if (s.phase === 'off') return def.stride;
+  if (s.phase !== 'walk') return 0;
+  const b = set.beats.length ? set.beats[s.beat % set.beats.length] : undefined;
+  return b?.half ? 0 : Math.min(def.stride, Math.max(0, def.far - s.moved));
+}
+
 /** the beat it is on (the list runs round; a closing's runs once) */
 export const beatOfGait = (set: GaitSet, s: GaitState): GaitBeat | undefined => (set.beats.length ? set.beats[s.beat % set.beats.length] : undefined);
 
@@ -215,8 +241,8 @@ export const beatOfGait = (set: GaitSet, s: GaitState): GaitBeat | undefined => 
 export const walking = (s: GaitState): boolean => s.phase === 'walk' || s.phase === 'off';
 
 /**
- * the firm prints of a stretch, in the order he passes them: the def's own, or every `firmEvery`th (3rd) footfall's print that lies
- * on his stretch, at the giant's floor
+ * the firm prints of a stretch, in the order he passes them: the def's own, or every `firmEvery`th (2nd) of the prints its feet land
+ * on that lies on his stretch, at the giant's floor
  */
 export function printsOf(def: GaitDef): GaitPrint[] {
   const len = stretchLen(def);
@@ -224,10 +250,28 @@ export function printsOf(def: GaitDef): GaitPrint[] {
   if (def.prints) list = def.prints.map((p) => ({ x: p.x, y: p.y }));
   else {
     list = [];
-    const every = Math.max(1, def.firmEvery ?? 3);
-    for (let k = 0; k * def.stride <= def.far; k += every) list.push({ x: def.x + def.dir * k * def.stride, y: def.y });
+    // (its feet land on the odd strides' places, behind where its lead stands as well as ahead: the line of prints runs the whole
+    //  stretch. From the first of them on his stretch, every `firmEvery`th)
+    const every = 2 * Math.max(1, def.firmEvery ?? 2), kEnd = Math.round(def.far / def.stride);
+    let k = -Math.ceil(Math.abs(def.x - def.from) / def.stride) - 1;
+    if (Math.abs(k % 2) !== 1) k -= 1;
+    while (k <= kEnd && (along(def, def.x + def.dir * k * def.stride) < 0 || along(def, def.x + def.dir * k * def.stride) > len)) k += 2;
+    for (; k <= kEnd; k += every) list.push({ x: def.x + def.dir * k * def.stride, y: def.y });
   }
   return list.filter((p) => along(def, p.x) >= 0 && along(def, p.x) <= len).sort((a, b) => along(def, a.x) - along(def, b.x));
+}
+
+/**
+ * every print its feet land on along its way (world x, in the order it walks them): a front foot lands on every second stride's
+ * place and a hind foot after it on the same print, so this one line is all the ground a foot ever comes down on. From the stance it
+ * starts in (`back` px behind its lead: its body's length and a foot's step) to its path's end and `on` strides past it (a closing's
+ * walk off)
+ */
+export function usedPrints(def: GaitDef, back: number, on = 0): number[] {
+  const out: number[] = [];
+  const k0 = -Math.ceil(back / def.stride), k1 = Math.round(def.far / def.stride) + on;
+  for (let k = k0; k <= k1; k++) if (Math.abs(k % 2) === 1) out.push(def.x + def.dir * k * def.stride);
+  return out;
 }
 
 /** is the listen window open at `t` s into a stop of `len`? (grace .. len - shut; a stop too short for a window never listens) */
@@ -264,11 +308,12 @@ function beginStop(set: GaitSet, s: GaitState, len: number, t: number): void {
   s.carried = null;
 }
 
-/** a foot lands: its place moves a stride on (half a stride on a half-step; none once it marks time), and the beat is told */
+/** a foot lands: its place moves a stride on (none on a half-step, none once it marks time), and the beat is told */
 function footfall(def: GaitDef, s: GaitState, out: GaitEvent[], weight: number, stride: number, cap: number): void {
   s.moved = Math.min(cap, s.moved + stride);
   s.step += 1;
   s.feet += 1;
+  if (weight !== 0.5) s.foot += 1;
   out.push({ kind: 'footfall', x: gaitX(def, s), weight, step: true });
 }
 
@@ -312,7 +357,7 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
       while (s.phase === 'walk' && s.t >= set.stepS - EPS) {
         const b = beatOfGait(set, s)!;
         s.t -= set.stepS;
-        footfall(def, s, out, b.half ? 0.5 : 1, b.half ? def.stride / 2 : def.stride, def.far);
+        footfall(def, s, out, b.half ? 0.5 : 1, b.half ? 0 : def.stride, def.far);
         if (s.step < b.steps) continue;
         s.step = 0;
         if (b.stop > 0) {
@@ -430,9 +475,10 @@ export function checkGait(def: GaitDef): string[] {
   const say = (m: string) => bad.push(`gait ${def.id}: ${m}`);
   if (!(def.stride > 0)) say('stride must be above 0');
   // (one foot's own step is four strides: over how tall it stands, no leg reaches it and it walks on crossed sticks: seen on the first stills)
-  const tall = def.tall ?? TALL_UNSET;
+  const tall = tallOf(def);
   if (4 * def.stride > tall) say(`a foot's own step is ${4 * def.stride} px (four strides), over how tall it stands (${tall} px): a shorter stride, quicker steps or a taller giant`);
   if (!(def.far >= 0)) say('far must be 0 or more');
+  if (def.stride > 0 && Math.abs(def.far / def.stride - Math.round(def.far / def.stride)) > 1e-9) say(`far (${def.far}) is not a whole number of strides (${def.stride}): its last foot would land off its line of prints`);
   if (def.from === def.to) say('its stretch has no length');
   if (!def.beat) say('it names no beat (footBeat.ts)');
   if (def.band && !(def.band[0] < def.band[1])) say('band is top then bottom (y grows downward)');
@@ -440,6 +486,7 @@ export function checkGait(def: GaitDef): string[] {
     const g = def[name];
     if (!(g.stepS >= STEP_MIN)) say(`${name}: a step takes ${g.stepS} s, under ${STEP_MIN} (its foot's shadow shows that long before it lands)`);
     if (!(g.tell >= TELL_MIN)) say(`${name}: the tell is ${g.tell} s, under ${TELL_MIN}`);
+    if (!(g.shadow >= SHADOW_MIN && g.shadow <= g.stepS)) say(`${name}: a foot's shadow shows ${g.shadow} s, outside ${SHADOW_MIN}..one step (${g.stepS} s)`);
     if (!(g.grace > 0)) say(`${name}: grace must be above 0`);
     if (!(g.shut >= 0)) say(`${name}: shut must be 0 or more`);
     if (!(g.after > 0)) say(`${name}: after must be above 0`);
@@ -460,6 +507,7 @@ export function checkGait(def: GaitDef): string[] {
   if (e.tell < n.tell) say('Easy has a shorter tell than Normal');
   if (e.announce < n.announce) say('Easy announces a stop later than Normal');
   if (e.shut < n.shut) say('Easy shuts its window later than Normal');
+  if (e.shadow < n.shadow) say('Easy shows a foot\'s shadow later than Normal');
   if (e.spare < n.spare) say('Easy spares fewer misses than Normal');
   if (e.beats.some((b) => b.half)) say('Easy has a half-step (its rhythm is steady)');
   if ((e.hold ?? 0) > (n.hold ?? 0)) say('Easy holds longer than Normal');

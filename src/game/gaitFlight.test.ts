@@ -31,7 +31,8 @@ function fly(setting: Setting, thumb: (f: number, stop0: number, s: GaitState) =
       const sim = new RealPlay(GAIT_TOY, 1, gaitCfg);
       sim.useRealInput();
       const run = (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait')!.runs[0];
-      sim.stand(900, TOY.floor);
+      // (he runs AHEAD of it: its feet come down behind him, so these flights are of the listening alone)
+      sim.stand(1950, TOY.floor);
       let stop0 = -1, rest = -1, lift = -1;
       for (let f = 0; f < 600; f++) {
         const pad = thumb(f, stop0, run.s);
