@@ -1,0 +1,3 @@
+0721eec5e GOOD
+519b26859 BAD
+758e6caaf BAD
