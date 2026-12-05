@@ -1,0 +1,3 @@
+REPROVE counts: old list 100 seeds tried, 80 kept, 20 refused (7, 45, 65, 66, 78, 98, 108, 112, 113, 176, 181, 183, 242, 2, 5, 15, 17, 22, 51, 71); fresh seeds: 72 laid, 55 kept; 20 used to reach 100, the 31 lowest fresh seeds tried for them (11 refused); so 131 seeds tried for 100 kept
+  fresh used: 6, 8, 12, 20, 23, 24, 27, 31, 32, 37, 40, 47, 49, 55, 58, 60, 68, 69, 70, 77
+  fresh kept and left over: 83, 86, 88, 93, 95, 96, 97, 99, 100, 101, 102, 103, 105, 106, 107, 109, 110, 114, 115, 117, 118, 119, 120, 121, 122, 124, 125, 126, 127, 128, 130, 131, 135, 136, 137
