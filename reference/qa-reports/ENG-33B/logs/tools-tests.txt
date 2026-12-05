@@ -1,0 +1,14 @@
+the workflow's tools tests (gates.yml line 157, gaitBots.test among them), head e8dab7e18:
+# tests 498
+# pass 497
+# fail 0
+# cancelled 0
+# skipped 0
+EXIT 0
+tools/inspect/tierBots.test.ts, head e8dab7e18:
+# tests 9
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+EXIT 0
