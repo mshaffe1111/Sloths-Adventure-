@@ -1,0 +1,2 @@
+tree wt-bis3 at 81463da0d; files: src/game/gen2/worlds/w3Teach32.test.ts src/game/stageQuality.test.ts src/game/zones.test.ts; start Fri Dec  4 19:07:00 EST 2026
+TAP version 13
