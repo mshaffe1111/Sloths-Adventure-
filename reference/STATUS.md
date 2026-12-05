@@ -69,4 +69,5 @@ shows no cost line (not read; at $16-20 an hour about $30-40, a GUESS). Earlier 
 
 ## The lead's own misses (Friday)
 9 AM yes/no missed; out 2:42-4:21 PM; typed times at 5:24, 8:37 and 8:51 PM (each corrected). Rule now: a time is written only from
-`date` in the same command that writes it.
+`date` in the same command that writes it. Sat: the 9:05 AM notes to 33A, 33B and ART-33 carried
+'9:06' and '9:09', typed (sent before 9:07 by date): logged at 9:07 AM. Fix: run `date` in the turn, before every message.
