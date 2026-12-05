@@ -32,6 +32,8 @@ export const ENGINE_FILES = [
   // noise, the save file)
   'src/game/clock.ts', 'src/game/stageModes.ts', 'src/game/ride.ts', 'src/game/stillness.ts', 'src/game/noise.ts', 'src/game/heroNoise.ts',
   'src/game/saveFile.ts',
+  // (the walking giant, ENG-33B: its script, its beat, its piece and its drawer)
+  'src/game/gait.ts', 'src/game/footfalls.ts', 'src/game/gaitDraw.ts', 'src/game/pieces/gaitPiece.ts',
 ];
 /** gen2's machinery: every .ts below these, unless EXEMPT */
 export const ENGINE_DIRS = ['src/game/gen2/', 'src/game/predators/'];
