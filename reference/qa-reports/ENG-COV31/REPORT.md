@@ -1,7 +1,7 @@
 # ENG-COV31: the difficulty meter prices World 3's dark and its spore clouds (branch t-eng-cov31, base t-eng-31fix bcc1e31dc)
 
 ## EXACT NEXT STEP
-The lead merges **5547b346c** (plus this report's commit, docs only) into the release candidate and runs the full set there once.
+The lead merges **t-eng-cov31** (code head 5547b346c; the commits after it are this report, docs only) into the release candidate and runs the full set there once.
 Nothing is owed on this job. The next engine job is in "Found, not mine" (move:creep and creature:ocelot, before 3-2's draft is listed).
 
 Written 2:55 PM ET, Sat 12-05 (from `date`). Everything here is CHECKED by me (ENG-COV31) in a clean worktree unless it says REPORTED; logs in `logs/`, probes in `probes/`.
@@ -35,6 +35,10 @@ No new number anywhere: every price is built from dark.ts, zones.ts, physics.ts 
 | NOTHING ELSE MOVED | every other built stage (18) x 2 settings x seeds 1-3 = 108 readings, base against b3cf23859: byte-identical (`cmp`) | scores-18-stages-*.txt |
 | nothing hides behind them | 3-1, seeds 1-3, both settings: all six scored; every piece 3-1 uses has its bot and channel | 3-1-pieces-probe.txt, 3-1-reading-5547b346c.txt |
 5547b346c differs from b3cf23859 only in one row's bot name and note (meter-coverage.json); the gate and its two tests were run again on it.
+**The base branch moved while I worked:** t-eng-31fix went bcc1e31dc -> 73facf419 (one commit: pipeline.ts, types.ts, w3.ts; none of my files).
+A trial merge of my head with it, local only, never pushed: `coveragecheck: PASS` (19 built stages, 34 pieces used, 5 known gaps), the dark test
+`# tests 11 # pass 11 # fail 0`, tsc exit 0 (coveragecheck-trial-merge-73facf419.txt). timecheck over my commits: `PASS`. roadmapcheck could not
+run here (`FAIL (13)`: it needs every branch's history, which this clone does not hold): not run, not mine; the release head runs it.
 
 ## What 3-1 reads now (seeds 1, 2, 3)
 Normal: points 26.3 / 45.8 / 23.0; 19-23 dark stops at 0.65-2.12 bits; 3-4 clouds at about 1.45 bits. Easy: points 24.4 / 32.1 / 19.3;
