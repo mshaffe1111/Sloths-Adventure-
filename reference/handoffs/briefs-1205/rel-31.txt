@@ -14,6 +14,31 @@ rebased, never force-pushed. That head already holds main d64312fb2, release-0.1
 test-link code 7b07986ea (CHECKED with git merge-base). NOTHING ELSE MERGES: not the 3-3 pieces (t-eng-33b); one level at a time.
 
 THE JOB, in order:
+0. FIRST COMMIT on the candidate (before the merge): .github/workflows/candidate.yml, so every push to the candidate runs the full set
+   on GitHub (the repo is public: free minutes). Exactly this, with the test command copied BYTE FOR BYTE from deploy.yml's test job:
+     name: Candidate (the full set on a release branch; never publishes)
+     # deploy.yml's six test shards and gates.yml on every push to a release-* branch, on GitHub's runners. No publish job: only a
+     # merge to main publishes (deploy.yml). The lead, 12-05: a release's full set in about an hour instead of six.
+     on:
+       push:
+         branches: ['release-*']
+     permissions:
+       contents: read
+     concurrency:
+       group: candidate-${{ github.ref }}
+       cancel-in-progress: true
+     jobs:
+       test:
+         runs-on: ubuntu-latest
+         strategy:
+           fail-fast: false
+           matrix:
+             shard: [1, 2, 3, 4, 5, 6]
+         steps: (deploy.yml's test job steps, copied as they are)
+       gates:
+         uses: ./.github/workflows/gates.yml
+   Run src/game/ciTests.test.ts and roadmapcheck/timecheck after it (they read the workflows); a red there is fixed at its root.
+   Every push from then on is an early warning; the FREEZE push's run is the record.
 1. `npx tsx tools/engine/registrycheck.ts` on the merged head (seconds); then `npx tsc --noEmit -p .`. A miss: stop, tell the lead.
 2. Lists and lock. `npx tsx tools/engine/seedlist.ts 3-1 --check` (ENG-31FIX rebuilt that list; you do NOT rebuild it). Then the lock
    against main: no pushed lock of main d64312fb2 exists (the newest is tools/engine/lockall-main-0.9.6.json, too old), so make
@@ -30,14 +55,13 @@ THE JOB, in order:
 4. FREEZE: commit, push, send the lead the head. Every check below runs on that exact head. A fix after this means a new head and
    the checks it can affect run again on it.
 5. THE FULL SET, every check by name (gates.md; CI's list is .github/workflows/gates.yml on the head; cite a step by its command):
-   a. On GitHub, first wave: dispatch gates.yml on this branch:
-      `gh api -X POST repos/mshaffe1111/Sloths-Adventure-/actions/workflows/gates.yml/dispatches -f ref=release-0.10.6`.
-      It runs gates, drawcheck, seedplan + seedlists, paintcheck and rolled as CI runs them. Find the run, check its head_sha IS the
-      frozen head, read every job's result. If the dispatch is refused, run each of those jobs here instead, by its command text.
+   a. On GitHub: the freeze push runs .github/workflows/candidate.yml (step 0): deploy.yml's six test shards and gates.yml (gates,
+      drawcheck, seedplan + seedlists, paintcheck, rolled), side by side on GitHub's runners, about 1 hour instead of 6 here. Find
+      the run (`gh api 'repos/mshaffe1111/Sloths-Adventure-/actions/runs?branch=release-0.10.6&per_page=5'`), check its head_sha IS
+      the frozen head, read every job's result and each shard's '# tests / # pass / # fail' lines from its log. A red: step 6.
       NEVER dispatch deploy.yml: its publish job has no main-only guard and would put this branch on the live site.
-   b. Here: the deploy's unit suite (deploy.yml's test job, its file globs in plain bash; print `ls $SUITE | wc -l` first and check
-      it). Split it 12 ways (--test-shard=k/12) so no job nears the 2-hour background limit; two at a time; each in the background
-      with its log in a .txt ending `EXIT n`; never cut. Every shard's totals add up to the file count.
+   b. ONLY if candidate.yml does not start within 10 minutes of the push: the same set here (deploy.yml's test command in 12 shards,
+      --test-shard=k/12, two at a time, background, log .txt ending `EXIT n`, never cut; gates.yml's jobs by their command text).
    c. methods/release.md step 6's pinned-roll list (the grep over src and tools): the tools files in it are not in (b).
    d. `BASE_PATH=/Sloths-Adventure-/ npx vite build` then chunkcheck; `npm run build:store`; PLAY-STORE-RULES.md section 6, each
       line: checked how, or not touched by this release and why.
@@ -54,6 +78,7 @@ CHECKPOINTS to the lead (session_01FhBbYNaMzqjyr4Y3Ldjhke): after step 2 (the ch
 REPORT: reference/qa-reports/REL-31/REPORT.md, one page, the exact next step at the top: the check table (each check, its counts line,
 EXIT n or the GitHub job's result), the head, the stills. Every claim CHECKED (how) or NOT RUN. A run cut short is CUT, never a result.
 
-CLOCK: budget 6 hours from the go message (the suite is most of it); checkpoint at each step; hard stop 8 hours after the go. No
+CLOCK: Matt wants this released TODAY. Budget 3 hours from the go message to the report; hard stop 5 hours after the go. Run step 1-2's
+local checks while GitHub runs; never wait idle on one thing when another step can go. No
 foreground wait over 4 minutes: long runs go in the background, with a wake every 8 minutes (your container is reclaimed after about 20
 minutes with no turn running). Every time you write comes from `TZ=America/New_York date`, never typed.
