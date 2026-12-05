@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 4:18 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 4:19 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -27,7 +27,7 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
    (4,760 tests, 0 fail, 3 todo). Running: rolled, seedlists 1 (3-1 alone; the lead's uncut backup of the same check on his idle box
    since 3:59; REL's local one was CUT at 90 min on a loaded box, not a result). 3-1-sky upright drawImageScreens 6.90 of 7.5 (REL).
    ALL GREEN but seedlists 1 (rolled SUCCESS 43.9 of 60 min). castBots 3-2 PASS, 9 rows, 0 under 120 s (REL). castBots 3-1 (REL,
-   CHECKED on 3 trees): 360/360 at the shrine, every harm a pit, none under 2:00; its 0-rescue PASS is 0/20 per row on the frozen head
+   CHECKED on 3 trees): 180/180 runs (9 rows x 20 seeds) at the shrine, every harm a pit, none under 2:00; its 0-rescue PASS is 0/20 per row on the frozen head
    AND on Matt's played link 7b07986ea (Normal lives 169 vs 165): the bots do not wait for the glow. ACCEPTED 4:18. funcheck FAIL 22:
    identical on main, World 1 only, in no workflow: ACCEPTED 4:04 as known-red, named in the PR.
    AFTER THE RELEASE (logged, not this release): castBots gets a glow-waiting bot; trace 3-1's 9 new stuck lines (level.md rule 28);
@@ -75,3 +75,5 @@ Sat 2:31 PM: the 2:25-2:33 notes to 31FIX and REL carried '2:32' and '2:33', typ
 Sat 2:40-3:16 PM (logged 3:14 PM): several of the lead's notes said '(date)' but carried a time guessed from the turn's clock line, up to two
 minutes AHEAD ('3:14 PM' sent at 3:12-3:13; '3:09' at about 3:07). And at 3:14 the lead told 33B GitHub runs mixer/stumps.test: wrong
 (outside the globs), corrected 3:16. Fix: a `date` call in the same step as every message that carries a time.
+Sat 4:19 PM: the lead told REL and Matt '360/360' castBots runs on 3-1; it is 180/180 (9 bot/setting rows x 20 seeds; REL's
+correction). Corrected to Matt the same minute. Fix: count rows x seeds from the table before writing a total.
