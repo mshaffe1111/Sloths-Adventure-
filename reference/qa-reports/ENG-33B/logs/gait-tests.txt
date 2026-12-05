@@ -36,7 +36,7 @@ ok 2 - the walk and the stop on the engine's frames, and the beat the other piec
 ok 3 - a miss: the first of the stretch is spared (the beat flashes, nothing taken); the next turns its head 0.5 s (0.8 s Easy), then the stamp sets him back on the last firm print, no heart, no life
 ok 4 - a thumb held down gets nowhere: 60 s of it, and he is never past the print he held when the stop began by more than one stop's run
 ok 5 - an honest thumb (down while it walks, up when it stops) follows it to the end of its stretch with no miss; then the closing: he holds still, it sniffs, walks off, its last stamp breaks the wall, and he walks out
-ok 6 - the closing's last footfall is the beat's stamp (weight 2) at the wall
+ok 6 - the closing's last footfall is the beat's stamp (weight 2) at the wall; the two giants are one creature on ONE beat, its count running on
 ok 7 - a firm print is a respawn point: a life lost on its stretch puts him back on the last print he won, and it stands a moment before it listens again
 ok 8 - a lost life puts him back before its stretch and it starts over, waiting; on its stretch nothing is heard before the grace
 # tests 8
@@ -55,4 +55,4 @@ ok 2 - the skill removed (the plant): every bot is stamped back
 # tests 2
 # pass 2
 # fail 0
-EXIT 0, head b3b849a8f, 9:28 AM ET Sat 12-05
+EXIT 0, head e8dab7e18, 9:47 AM ET Sat 12-05
