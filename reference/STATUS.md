@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 4:44 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 4:54 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -24,9 +24,10 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
    (8 lines APPROVED) + the gates fixes + 33B's draw fix + the minutes-weighted shard plan (3-1 alone in seedlists 1 of 6; cap 45 -> 90,
    every seed still checked). RECORD RUN 47565268323 on c57fcac6f: COMPLETED, SUCCESS, EVERY JOB (lead CHECKED the conclusion with gh api; REL read each
    log): 6 test shards 4,760 tests 0 fail; gates, drawcheck, paintcheck 0-2, seedplan, rolled, seedlists 1-6 (3-1 alone: 'PASS (100
-   seeds...)' in 72.1 min, job 73.0 of 90 = 81%). FINAL: reference/qa-reports/REL-31/FINAL.md. RULED 4:42 (step 4b): raise the caps
-   BEFORE the PR (deploy.yml's publish needs gates on main): seedlists 90 -> 120, gates 25 -> 30, CI_LIST_MINUTES 3-1 36 -> 73; one commit,
-   its affected checks, dist byte-compare vs c57fcac6f; REL, target 5:05. castBots 3-2 PASS; castBots 3-1 180/180 at the shrine,
+   seeds...)' in 72.1 min, job 73.0 of 90 = 81%). FINAL: reference/qa-reports/REL-31/FINAL.md. RULED 4:42 (step 4b): raise the caps before the PR. DONE: HEAD abf4f248c (REL, 4:52 PM; the lead read the
+   diff: gates 25 -> 30, seedlists 90 -> 120, CI_LIST_MINUTES 3-1 36 -> 73, 2 files +8 -4). Its checks green (REL); the build identical
+   with the same stamp (1158 files, 0 diff). RUN 47573671196 on abf4f248c, ends ~6:10 PM. RULED 4:54 PM: the PR opens only when it is green
+   (release.md rule 5); Matt's "push" can come before. castBots 3-2 PASS; castBots 3-1 180/180 at the shrine,
    every harm a pit (same as Matt's played link): ACCEPTED 4:18. funcheck FAIL 22 identical on main: known-red, ACCEPTED 4:04.
    3-1-sky upright drawImageScreens 6.90 of 7.5: watch.
    MATT'S LINK REPUBLISHED 4:43 PM from the frozen head's build (version 1796506973-ecb3; 11 files sent, 10 removed; live = build by
@@ -60,7 +61,8 @@ Rules since this morning: a ruling a lane is blocked on goes with priority 'now'
 ## Promised to Matt (today)
 Said this afternoon: 3:15 the 1-1 fix; 4:30 draw; 4:45 meter; ~5:45 GitHub rerun; ~6:30 ready for "push". Updated since: meter DONE 2:59
 (two hours early); draw bar ~3:25; the 1-1 fix grew twice (3-2's draft, finishProbe's seed 7): tip by 3:45; ONE GitHub run ~3:45-4:45;
-ready for "push" ~5:15-5:45 PM (told Matt 3:16). MON 12-07 6 PM ET: the decision point (levels live, hours and dollars per level).
+ready for "push" ~5:15-5:45 PM (told Matt 3:16). At 4:54 PM: ready for Matt's word NOW; the PR link ~6:15 PM, when
+run 47573671196 on abf4f248c is green (told Matt 4:54 PM). MON 12-07 6 PM ET: the decision point (levels live, hours and dollars per level).
 
 ## Cost (CHECKED from session records)
 Sat: ENG-33A $37.33 (8:34-10:39 AM, Fable high, archived 10:39 AM). ENG-33B $88.22 (archived 4:44 PM). ENG-COV31 $8.95+.
