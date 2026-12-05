@@ -78,6 +78,8 @@ test('the walk and the stop on the engine\'s frames, and the beat the other piec
     const s0 = 4 * step - 1;
     assert.equal(log.slice(s0, s0 + stop).every((fr) => fr.ph === 'stop' && !fr.walking && fr.next === Infinity), true, 'the beat says it is not walking for the whole stop');
     assert.equal(log.slice(0, s0).every((fr) => fr.walking), true);
+    // (a reader hangs still on this: false on the very step its last foot lands, true again on the very step its first foot lifts)
+    assert.deepEqual([log[s0 - 1].walking, log[s0].walking, log[s0 + stop - 1].walking, log[s0 + stop].walking], [true, false, false, true], 'walking turns on the stop\'s own step and on the lift\'s own step');
     assert.ok(Math.abs(log[0].next - (walk.set.stepS - DT)) < 1e-6 && log[step - 2].next < DT + 1e-6, 'and counts down to each landing');
     assert.equal(F.every, walk.set.stepS);
     assert.equal(log[s0].giant, WALK.x + 4 * TOY.stride);
