@@ -12,11 +12,11 @@
 import fs from 'node:fs';
 import '../../src/game/headlessDom.ts';
 import { generateAllLevels } from '../../src/game/worldsData.ts';
-import { buildGen2Stage, keptFoes } from '../../src/game/gen2/pipeline.ts';
+import { buildGen2Stage } from '../../src/game/gen2/pipeline.ts';
 import { listedStage, playFinish } from '../../src/game/gen2/listed.ts';
 import { judgedOnArcs } from '../../src/game/gen2/reach.ts';
 import { searchYield } from './yield.ts';
-import { asPlayedBreaches, helpRoomBreaches, listJudge, quietOf as quietAt } from './listRules.ts';
+import { asPlayedBreaches, listJudge } from './listRules.ts';
 import { hasSeedList, listVersion, loadSeedList, packPlan, provenList, provenPlan, seedListError, provenSeeds, QUIET_MAX, seedListBreaches, SEED_LIST_MIN, stageParts } from '../../src/game/gen2/seedList.ts';
 import { PROVEN_INDEX } from '../../src/game/gen2/provenIndex.ts';
 import { loadInventory } from '../../src/game/art/inventory.ts';
@@ -25,6 +25,7 @@ import { firstRunVerdicts } from '../../src/game/gen2/verdicts.ts';
 import type { FirstRunLayout } from '../../src/game/gen2/verdicts.types.ts';
 import { createHash } from 'node:crypto';
 import { finishVerdict, probesFinish, type FinishVerdict } from './finishProbe.ts';
+import { listKeep } from './listKeep.ts';
 
 const id = process.argv[2];
 const arg = (k: string, d: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -42,7 +43,6 @@ const cfg = generateAllLevels().find((l) => l.id === id)!;
 // setting, a stage that does not load on a phone, could be listed. The search holds a roll to it on each setting: listRules.ts listJudge)
 const played = (st: ReturnType<typeof buildGen2Stage>, d: 'normal' | 'easy') => playFinish(row, st, d);
 const also = listJudge(cfg, played, QUIET_MAX, kit);
-const quietOf = (st: ReturnType<typeof buildGen2Stage>) => quietAt(cfg, st, played);
 if (process.argv.includes('--check')) {
   // (the list is its own file, loaded as the game loads it, seedList.ts loadSeedList: a file the index names that does not load, or is not
   // the one the index names, fails here by name. A listed stage with no list yet, no line in the index, goes on to the breaches below and
@@ -194,35 +194,21 @@ const tries = only ?? function* () { for (let seed = Number(arg('--from', '1'));
 for (const seed of tries) { // (1-1's promises and the quiet line keep few rolls, the lead's 0.9.5 rulings)
   if (seeds.length >= keep) break;
   tried++;
-  const n = lay(seed, 'normal');
-  if (!n) continue;
-  if (n.gen2.errors?.length) { refuse(n, n.gen2.errors); continue; }
-  const e = lay(seed, 'easy');
-  if (!e) continue;
-  if (e.gen2.errors?.length) { refuse(n, e.gen2.errors); continue; }
-  // (1-1's player promises, the lead 11-06, and every verdict, R-165.61: judged by the pipeline on each setting, PROMISES_11 among them,
-  // so a refused roll already carries them in gen2.errors above; read here by name, never by a substring)
-  const vf = [n, e].flatMap((s, i) => { const d = i ? 'easy' : 'normal', v = s.gen2.verdicts?.[d]; return v && !v.accepted ? [`verdict ${v.failed[0].name} (${d})`] : []; });
-  if (vf.length) { refuse(n, vf); continue; }
-  // (a roll whose row's finish throws on a setting (a squirrels row's too few spots among them, the lead 11-06) is never listed: the
-  // search's own judge refused it above, in gen2.errors, by name (listJudge, ENG-DR (1)). Room for help on a no-lethal stage, as played
-  // on each setting, the row's whole finish on its own copy: the relay test's (b), now the list's own rule; POLISH-9b)
-  const hr = [...helpRoomBreaches(n, 'normal', played), ...helpRoomBreaches(e, 'easy', played)];
-  if (hr.length) { refuse(n, hr); continue; }
-  const q = quietOf(n);
-  if (q.quiet > quietMax) { quietOut++; refuse(n, ['the quiet line']); continue; }
-  // (R-165.662, the finish probe, last (the dearest: the real engine from the start, ~3-7 s a setting): a roll with no way to the exit,
-  // even with the climb down, on either setting, is refused by name; a kept roll's closed floors left only by a climb down are counted)
-  const replay0 = { seed: n.gen2.seed, rerolls: n.gen2.rerolls, plan: n.gen2.plan, foes: [...keptFoes(n)] };
-  if (probesFinish(cfg)) {
-    const fv = (['normal', 'easy'] as const).map((d) => finishVerdict({ ...cfg, unlocked: true }, replay0, d));
-    const fr = fv.flatMap((v) => v.refuse);
-    if (fr.length) { finishOut++; refuse(n, fr); continue; }
-    fv.forEach((v, i) => { if (v.climbDown) climbDowns[i ? 'easy' : 'normal']++; });
+  // (THE KEEP RULE is listKeep.ts's, the one libstage reads too: no errors on Normal then Easy, every verdict, room for help, the quiet
+  //  line, the finish probe last; each refusal counted here by the name the yield prints)
+  const k = listKeep(cfg, played, quietMax, (d) => lay(seed, d));
+  if (k.by === 'threw') continue;
+  const n = k.n!;
+  if (!k.kept) {
+    if (k.by === 'quiet line') quietOut++;
+    if (k.by === 'finish probe') finishOut++;
+    refuse(n, k.lines);
+    continue;
   }
+  for (const d of ['normal', 'easy'] as const) if (k.climbDown![d]) climbDowns[d]++;
   refuse(n, []);
-  seeds.push(seed); quiet.push(q.quiet); outro.push(q.outro);
-  const replay = replay0;
+  seeds.push(seed); quiet.push(k.quiet!.quiet); outro.push(k.quiet!.outro);
+  const replay = k.replay!;
   plans.push(packPlan(replay, dict));
   replays.push(replay);
 }

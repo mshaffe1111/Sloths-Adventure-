@@ -53,6 +53,17 @@ test('planted: the summary counts what its names say (clean, thrown, both, refus
   ];
   const s = summarize('9-99', rows);
   assert.deepEqual(s.both, [1]);
+  assert.deepEqual(s.listRefused, []);
+  // (ENG-REDS 12-04: a seed clean on both settings that one of the list's own rules refuses (listKeep.ts) is not 'both': the list
+  //  search does not keep it. Planted: seed 4 clean on both, refused by the finish probe; seed 5 by the quiet line)
+  const more = [...rows,
+    R({ seed: 4, list: { by: 'finish probe', lines: ['no way to the exit (normal)'] } }), R({ seed: 4, d: 'easy', list: { by: 'finish probe', lines: ['no way to the exit (normal)'] } }),
+    R({ seed: 5, list: { by: 'quiet line', lines: ['the quiet line'] } }), R({ seed: 5, d: 'easy', list: { by: 'quiet line', lines: ['the quiet line'] } }),
+    R({ seed: 6 }), R({ seed: 6, d: 'easy' })];
+  const s2 = summarize('9-99', more);
+  assert.deepEqual(s2.both, [1, 6], 'seeds 4 and 5 are clean on both and refused by the list: not kept');
+  assert.deepEqual(s2.listRefused, [['finish probe', 1], ['quiet line', 1]]);
+  assert.equal(s2.per.normal.clean, 4, 'a list refusal does not make a roll dirty: each setting still counts it clean');
   assert.equal(s.per.normal.clean, 1);
   assert.equal(s.per.normal.thrown, 1);
   assert.deepEqual(s.per.normal.refusals.find(([k]) => k.startsWith('pool short')), ['pool short at slot #', 1], 'one roll, two lines of one kind: counted once');
