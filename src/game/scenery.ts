@@ -12,7 +12,7 @@ import { drawPaintedLeaf } from './leafSprites.ts';
 import { drawPetal } from './petalSprites.ts';
 import { renderLifeBack, renderLifeFront } from './life.ts';
 import { setHeroScreen, clearHeroScreen, heroScreen, laneClear } from './heroLane.ts';
-import { glowPic } from './glow.ts';
+import { glowCopies, pickGlow } from './glow.ts';
 import { drawFx } from './bossFx.ts';
 import { getScratch } from './scratch.ts';
 import { composeClusters } from './placement.ts';
@@ -2607,7 +2607,8 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
     case 'fireflies':
     case 'spores': {
       const list = getMotes(world, count);
-      const pic = glowPic(look.glow ?? '#fff6a0');
+      // (each mote from the copy of its glow nearest its size on the screen: PERFORMANCE-RULES.md §8.1, glow.ts)
+      const copies = glowCopies(look.glow ?? '#fff6a0'), k = devScale(ctx);
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       for (const m of list) {
@@ -2618,6 +2619,7 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
         const R = (3.5 + m.s * 3.5) * (0.7 + pulse * 0.5);
         const a = 0.9 * pulse * laneClear(x, y, 0.1, 90);
         if (a < 0.02) continue;
+        const pic = pickGlow(copies, R * 4.4 * k);
         // (a frame whose vignette lies over the motes, carried by the dark veil: each mote is lifted, so it is as bright as it was)
         if (underVignette) {
           const up = liftUnderVignette(a, x, y, vw, vh);
@@ -2638,7 +2640,8 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
     case 'embers':
     case 'ash': {
       const list = getMotes(world, count);
-      const emberHot = glowPic('#ffd070', 'fly'), emberWarm = glowPic('#ff9a3c', 'fly'), emberCore = glowPic('#fff4c8', 'fly');
+      // (each ember and its heart from the copy of its glow nearest its size on the screen: PERFORMANCE-RULES.md §8.1, glow.ts)
+      const emberHot = glowCopies('#ffd070', 'fly'), emberWarm = glowCopies('#ff9a3c', 'fly'), emberCore = glowCopies('#fff4c8', 'fly'), k = devScale(ctx);
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       for (const m of list) {
@@ -2649,10 +2652,10 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
         // a soft glowing ember (the pre-rendered glow the fireflies use: a hot core thinning out, no hard dot)
         const R = (1.4 + m.s * 2.2) * 4.2;
         ctx.globalAlpha = a;
-        ctx.drawImage(m.c % 2 ? emberHot : emberWarm, x - R, y - R, R * 2, R * 2);
+        ctx.drawImage(pickGlow(m.c % 2 ? emberHot : emberWarm, R * 2 * k), x - R, y - R, R * 2, R * 2);
         // (and its hot heart, so it reads as a spark against the bright sky as well as the dark rock)
         const r = R * 0.38;
-        ctx.drawImage(emberCore, x - r, y - r, r * 2, r * 2);
+        ctx.drawImage(pickGlow(emberCore, r * 2 * k), x - r, y - r, r * 2, r * 2);
       }
       ctx.restore();
       break;
