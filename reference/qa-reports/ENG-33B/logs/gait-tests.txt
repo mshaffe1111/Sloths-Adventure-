@@ -1,0 +1,58 @@
+ok 1 - the walk and the stop, counted: 3 footfalls 24 frames apart, a 60-frame stop, 2 footfalls, a 36-frame stop, and round again
+ok 2 - Easy is the same script slower: 27 frames a step, never fewer than Normal
+ok 3 - the listen window, counted: shut for the grace, open, and shut again before the stop ends
+ok 4 - a miss: the head turns for 15 frames (0.5 s), then the stamp; the stop holds for both and is never ended by a walk first
+ok 5 - a stop that held for a stamp always listens again: a thumb held down is stamped again and again, on both settings, and it never walks on
+ok 6 - every tell is at least 0.5 s on both settings, whenever in the window the miss comes (swept over every frame of a stop)
+ok 7 - a move that began before the listen window opened is never punished: a walk that comes to rest inside the grace, on every frame of it
+ok 8 - a jump or fall in the air when the window opens is forgiven until he lands, and then he has the grace again
+ok 9 - a stop that is ending never punishes: a move in its last 0.2 s (0.3 s Easy), jumping the walk, is not heard
+ok 10 - it is deaf while it walks, and to him off its stretch or out of its band
+ok 11 - the first miss of a stretch is spared: no tell, no stamp, and he has the grace again before the next is heard
+ok 12 - the stamp knocks him back to the last firm print he passed while it walked; a print passed inside a stop is not won
+ok 13 - the half-step breaks the rhythm: one footfall of half a stride, half as hard, and a stop where a walk was due
+ok 14 - past `far` it marks time: its feet still fall and it still listens, in place
+ok 15 - past its stretch the script is over: it rests and hears nothing
+ok 16 - the head lifts before a stop: 0 through the walk, rising over the announce, 1 as the last foot lands
+ok 17 - the closing, counted: it walks in and stands; he holds still 6 s (4 s Easy); it sniffs, walks off, and its last footfall breaks the wall
+ok 18 - the closing takes nothing: a move while it stands only starts his hold again
+ok 19 - a respawn: before its stretch it starts over (a spare already used stays used); on it, nothing is heard before he has had the grace again
+ok 20 - walking() and along(): the beat's reads
+ok 21 - checkGait: the toy defs are clean, and each fairness fault planted once is named
+# tests 21
+# pass 21
+# fail 0
+ok 1 - a hind foot lands a whole number of strides behind the lead print: about its body's length
+ok 2 - every foot comes down on the one line of prints, a hind foot where a front foot stood; the foot in the air only moves forward
+ok 3 - its hips and shoulders ride at its own steady pace and never jump: under 3 px a frame, and every foot stays within a leg's reach of its joint
+ok 4 - its head: low on the walk, lifting for the stop, up through it; back along its path for a look; down for a sniff
+ok 5 - the tell swings its head to HIM, whichever side he is on, and its leading front foot is raised for the stamp
+ok 6 - the pose is one record a giant, written in place: the same object and the same arrays every frame
+# tests 6
+# pass 6
+# fail 0
+ok 1 - the toy row lays two giants and the wall, and both pass checkGait
+ok 2 - the walk and the stop on the engine's frames, and the beat the other pieces read: Normal a footfall every 24 frames, Easy every 27
+ok 3 - a miss: the first of the stretch is spared (the beat flashes, nothing taken); the next turns its head 0.5 s (0.8 s Easy), then the stamp sets him back on the last firm print, no heart, no life
+ok 4 - a thumb held down gets nowhere: 60 s of it, and he is never past the print he held when the stop began by more than one stop's run
+ok 5 - an honest thumb (down while it walks, up when it stops) follows it to the end of its stretch with no miss; then the closing: he holds still, it sniffs, walks off, its last stamp breaks the wall, and he walks out
+ok 6 - the closing's last footfall is the beat's stamp (weight 2) at the wall
+ok 7 - a firm print is a respawn point: a life lost on its stretch puts him back on the last print he won, and it stands a moment before it listens again
+ok 8 - a lost life puts him back before its stretch and it starts over, waiting; on its stretch nothing is heard before the grace
+# tests 8
+# pass 8
+# fail 0
+ok 1 - he comes to rest within SETTLE (0.2 s) of lifting his thumb at a full run, both settings
+ok 2 - the release sweep: a thumb lifted up to grace - 3 frames after the stop begins is never heard; one frame later it is
+ok 3 - the jump sweep: a jump pressed on any frame before the listen window opens is never heard (flick, held, double), thumb lifted as the stop begins
+ok 4 - the same jumps pressed inside the open window are heard (the sweep bites)
+ok 5 - a stop that is ending never punishes: a thumb put down again in its last `shut` s is never heard; a frame earlier it is
+# tests 5
+# pass 5
+# fail 0
+ok 1 - with the skill every bot steps when it steps: no miss, no stamp, no rescue, and out through the broken wall (Easy and Normal, sideways and upright)
+ok 2 - the skill removed (the plant): every bot is stamped back
+# tests 2
+# pass 2
+# fail 0
+EXIT 0, head b3b849a8f, 9:28 AM ET Sat 12-05
