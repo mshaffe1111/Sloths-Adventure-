@@ -18,6 +18,8 @@ import { EYES, POSE_LID, eyeShow, eyeStep, lidAt, newEyeRun, poseOf, type EyePai
 import type { EyesPiece } from './pieces/eyesPiece.ts';
 import { PIECE_KINDS } from './pieces/index.ts';
 import { litRing, type Zone } from './zones.ts';
+import { loadInventory } from './art/inventory.ts';
+import { w3Height } from './w3Art.ts';
 import { THREAD_FIXTURE_ID, TOY_X, TOY_Y, threadFixtureLevel, threadToyLayout } from './threadFixtureStage.ts';
 import { firstTimer, FT_ADULT } from '../../tools/inspect/firsttimer.ts';
 
@@ -193,4 +195,13 @@ test("in the dark a pair opens its own light with its lids, and that light never
     assert.equal(count(), 2, 'a second start added the lights again');
   });
   assert.ok(PIECE_KINDS.some((k) => k.id === 'eyes'));
+});
+
+test("drawn at the catalog's size against Pokey: w3-props#catEyes' row (0.42 of his height) is what EYES.w draws", async () => {
+  const inv = await loadInventory(3);
+  const row = inv.byId('w3-props#catEyes');
+  assert.ok(row && row.pokey_scale !== null, 'the catalog has no sized row for the eyes');
+  const tall = w3Height('catEyes', EYES.w);
+  assert.ok(Math.abs(tall / inv.pokeyUnits - row.pokey_scale!) < 0.01, `drawn ${tall.toFixed(1)} px tall, ${(tall / inv.pokeyUnits).toFixed(3)} of Pokey; the catalog's row says ${row.pokey_scale}`);
+  assert.notEqual(row.scale_ok, false, 'the catalog flags its size out of range');
 });

@@ -70,8 +70,8 @@ export interface Fuse {
 export const THREAD = {
   /** how far over its top a thread is tied when its row does not say (px) */
   hang: 70,
-  /** the drawn strand's width and a glowworm's size (px): the size the painted thread is cut to (a 24 px strip, a 34 px knot), a
-   *  quarter of Pokey's 89 px standing height wide, so it reads as something his paws close round */
+  /** the drawn strand's width and a glowworm's size (px). With its glow the thread is 22 px wide, a quarter of Pokey's 89 px standing
+   *  height: something his paws close round. The painted thread is cut to this: a 24 px wide strip that tiles down, a 12 px knot */
   strand: 3,
   worm: 4.2,
   /** glowworms hang this far apart along it (px), each a little off the strand to one side then the other */
@@ -172,10 +172,11 @@ export const threadLitAfter = (f: Fuse, t: Thread, easy: boolean): number => thr
 
 /**
  * the climbing vine a thread is (the lay adds it to the stage's vines): a plain `tree_climb` on the thread's line, drawn by the thread's
- * piece and not as a trunk (Vine.rope), not there while a `needsLight` thread is dark (Vine.off; the piece clears it as the fuse lights it)
+ * piece and not as a trunk (Vine.rope), not there while a `needsLight` thread is dark (Vine.off; the piece clears it as the fuse lights
+ * it) and marked as a climb that will be (Vine.wakes: the level check counts it as the way on it is)
  */
 export function vineOfThread(t: Thread, vineId: number): Vine {
-  return { id: vineId, x: t.x, topY: t.top, bottomY: t.bottom, swaySpeed: 0, swayPhase: 0, vineType: 'tree_climb', rope: true, ...(t.needsLight && t.look === 'dark' ? { off: true } : {}) } as Vine;
+  return { id: vineId, x: t.x, topY: t.top, bottomY: t.bottom, swaySpeed: 0, swayPhase: 0, vineType: 'tree_climb', rope: true, ...(t.needsLight && t.look === 'dark' ? { off: true, wakes: true } : {}) } as Vine;
 }
 
 /** what is wrong with a stage's threads and fuses, in words (none: they may be laid). The lay throws on any */

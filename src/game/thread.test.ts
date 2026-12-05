@@ -26,6 +26,7 @@ import type { ThreadPiece } from './pieces/threadPiece.ts';
 import { PIECE_KINDS } from './pieces/index.ts';
 import { THREAD_FIXTURE_ID, TOY_FUSE, TOY_STEPS, TOY_X, TOY_Y, threadFixtureConfig, threadFixtureFor, threadFixtureLevel, threadToyLayout } from './threadFixtureStage.ts';
 import { generateStage } from './stageGenerator.ts';
+import { validateStage } from './levelCheck.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { firstTimer, FT_ADULT, FT_KID, THREAD_SKILL } from '../../tools/inspect/firsttimer.ts';
 
@@ -161,7 +162,8 @@ test('the lay refuses a thread or a fuse that could never work, in words', () =>
 test('laid: a `climb` thread IS a plain climbing vine with the thread as its look; a dark `needsLight` one is not there yet; the toy is the same stage on every build', () => {
   const th: Thread = { id: 3, x: 200, top: 510, bottom: 770, look: 'lit', climb: true };
   assert.deepEqual(vineOfThread(th, 7), { id: 7, x: 200, topY: 510, bottomY: 770, swaySpeed: 0, swayPhase: 0, vineType: 'tree_climb', rope: true });
-  assert.equal(vineOfThread({ ...th, look: 'dark', fuse: 'f', needsLight: true }, 7).off, true);
+  const darkVine = vineOfThread({ ...th, look: 'dark', fuse: 'f', needsLight: true }, 7);
+  assert.ok(darkVine.off === true && darkVine.wakes === true);
   for (const s of SETTINGS) {
     const st = layDirect(threadFixtureLevel(), threadToyLayout(s));
     assert.equal(JSON.stringify(st), JSON.stringify(layDirect(threadFixtureLevel(), threadToyLayout(s))), `${s}: two builds differ`);
@@ -276,6 +278,19 @@ test("on a creature's FOOTFALLS: a swing a step, dead still in stops of any leng
       assert.ok(!still(), `${s}: the first step after a reset is a step`);
     }
   });
+});
+
+test('the level check counts a dark fused climb as the way on it will be (the plant: the same climb, not marked, is no way on)', () => {
+  for (const s of SETTINGS) {
+    const st = layDirect(threadFixtureLevel(), threadToyLayout(s));
+    const r = validateStage(st, { rooms: false });
+    assert.deepEqual(r.errors, [], `${s}: the level check on the toy`);
+    assert.equal(r.stats.reachablePlatforms, r.stats.platforms, `${s}: every floor of the toy is reached`);
+    // PLANT: the fused climb as a plain `off` vine (no `wakes`): the top is not reachable, and the check says so
+    const planted = layDirect(threadFixtureLevel(), threadToyLayout(s));
+    for (const v of planted.vines) delete v.wakes;
+    assert.match(validateStage(planted, { rooms: false }).errors.join(' / '), /not reachable/, `${s}: the plant`);
+  }
 });
 
 // ───────────────────────────── the climb, flown through the game's own input ─────────────────────────────

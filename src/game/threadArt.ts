@@ -1,7 +1,7 @@
 /**
- * threadArt — the glowworm thread, code-drawn (W3-KIT K3) until the painted thread lands (a 24 px strand strip, a 34 px knot, dark /
- * lit / gold: the lead's Hugging Face job). Drawn at that size against Pokey's 89 px: a strand his paws close round, a glowworm every
- * 17 px a little to one side then the other, a knot a paw wide.
+ * threadArt — the glowworm thread, code-drawn (W3-KIT K3) until the painted thread lands (a 24 px wide strip that tiles down and a
+ * 12 px knot, each dark / lit / gold: the lead's Hugging Face job). Drawn at that size against Pokey's 89 px: a strand his paws close
+ * round (22 px with its glow), a glowworm every 17 px a little to one side then the other, a knot under a paw's width.
  *
  * Cheap by rule (PERFORMANCE-RULES §8): no gradient, no shadow, no picture. A thread is at most eight strokes and three fills whatever
  * its length (the strand, its top fading in, the lit part's glow as two wide soft strokes, then every glowworm of one state in ONE
