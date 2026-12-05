@@ -67,7 +67,7 @@ export class FrogLinePiece implements StagePiece {
     order.slice(sc.stay ?? 0).forEach((f, k) => frogFlee(r.line, f, sc.pool, k * FROG.fleeGap, this.at));
   }
 
-  step(dt: number, host: PieceHost) {
+  step(dt: number) {
     const cues = takeScatterCues(this.stage);
     for (const r of this.runs) {
       const b = r.beat, L = r.line;
@@ -93,7 +93,6 @@ export class FrogLinePiece implements StagePiece {
       if (on && !r.scattered && (on === 'cue' ? !!cues?.has(L.id) : Number.isFinite(b.at) && (b.x - on.past) * r.dir >= 0)) this.scatter(r);
       for (const f of r.frogs) if (frogStep(L, f, dt, b.walking, b.next)) r.hops++;
     }
-    void host;
   }
 
   respawn() {
