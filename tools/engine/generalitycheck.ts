@@ -32,6 +32,9 @@ export const ENGINE_FILES = [
   // noise, the save file)
   'src/game/clock.ts', 'src/game/stageModes.ts', 'src/game/ride.ts', 'src/game/stillness.ts', 'src/game/noise.ts', 'src/game/heroNoise.ts',
   'src/game/saveFile.ts',
+  // (World 3's kit pieces that every later level reuses, ENG-33A: the glowworm thread and its handed beat, the amber eye pair)
+  'src/game/thread.ts', 'src/game/threadArt.ts', 'src/game/footBeat.ts', 'src/game/eyes.ts', 'src/game/pieces/threadPiece.ts',
+  'src/game/pieces/eyesPiece.ts', 'src/game/pieces/darkLights.ts',
 ];
 /** gen2's machinery: every .ts below these, unless EXEMPT */
 export const ENGINE_DIRS = ['src/game/gen2/', 'src/game/predators/'];
