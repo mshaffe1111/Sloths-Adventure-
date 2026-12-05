@@ -8,8 +8,16 @@ Today's full log until 5:25 PM: `reference/archive/status/2026-12-04-log.md`. Ye
 - One game inspires each level. His picks: 3-3 Inside, 3-4 Rayman Legends, 3-5 Metroid Dread, 3-6 Donkey Kong Country, 3-7 Metroid,
   3-8 Klonoa, 3-9 Undertale. A board pitched each one, and Matt took a mix for all seven (`reference/plans/W3-ONE-GAME.md`, pages
   `reference/design/v2/3-3.md`..`3-9.md`). 3-9: the board's mix, beat 9 is the friends' chimney, the cub's collar kept.
-- WAITING ON MATT: the World 3 kit (KIT-W3's price), sent as text 4:36 PM: A first four pieces / B whole kit / C cheaper first /
-  D hold. After that, KIT-W3's section 5 questions one at a time. Every new Dot/Pokey line still needs his word.
+- 8:4x PM, Matt played the link: "looks like it can be deployed". The lead said not yet: the suite has named reds (one REAL in 3-1:
+  wood under tall stone), so no PR until all green + one full suite on the exact head + the lead's play + his "push". Estimate given:
+  tomorrow evening at the earliest, more likely Sunday, before MON 6 PM.
+- RULING (Matt, on the kit question): NO WHOLE KIT. World 3 goes ONE LEVEL AT A TIME, each released when ready: a level's own new
+  pieces, then the level, then release. RULES.md's flow ('a world's whole kit before any level') must be rewritten to this.
+- RULING: 3-3 NEXT, its pieces start TOMORROW MORNING (Sat 12-05): K3 glowworm thread -> K4 cat eyes (one lane); K5 giant pacer ->
+  K6 giant body + camera -> K7 frog line (one lane); `reference/plans/W3-KIT.md` on 93a3470db. Guess ~12.25 engine h, $196-245; art
+  115-190 GPU-min (~$5-9 of $25.6 spendable); the level after (~3 h, $35-60). 3-1 and 3-2 still ship first. Biggest risk: the giant's
+  painted walk (never made on HF). Before K5: Matt's 3-3 exit (stamp breaks the mud wall, or the giant lies down as a ramp), and the
+  giant's art route (HF or his Gemini sheets), one question at a time. Every new Dot/Pokey line still needs his word.
 
 ## Lanes now (two of four)
 - ENG-REDS session_01FhBbYJzrXcqmVoinDKPCvk (Fable high), started 8:11 PM from t-w3 51f08d53d, branch t-eng-reds, brief
