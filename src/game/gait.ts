@@ -129,6 +129,9 @@ export interface GaitDef {
    *  same print), at the giant's floor */
   prints?: readonly GaitPrint[];
   firmEvery?: number;
+  /** it WALKED IN: this many strides of its prints lie on the floor behind the stance it starts in (a whole number, 0 unset). The
+   *  marks that lead him to it, and the seats of a frog line behind it (frogLine.ts: the frogs live in the prints) */
+  trail?: number;
   normal: GaitSet;
   easy: GaitSet;
   closing?: GaitClosing;
@@ -267,7 +270,7 @@ export function printsOf(def: GaitDef): GaitPrint[] {
  * starts in (`back` px behind its lead: its body's length and a foot's step) to its path's end and `on` strides past it (a closing's
  * walk off)
  */
-export function usedPrints(def: GaitDef, back: number, on = 0): number[] {
+export function usedPrints(def: Pick<GaitDef, 'x' | 'dir' | 'stride' | 'far'>, back: number, on = 0): number[] {
   const out: number[] = [];
   const k0 = -Math.ceil(back / def.stride), k1 = Math.round(def.far / def.stride) + on;
   for (let k = k0; k <= k1; k++) if (Math.abs(k % 2) === 1) out.push(def.x + def.dir * k * def.stride);
@@ -479,6 +482,7 @@ export function checkGait(def: GaitDef): string[] {
   if (4 * def.stride > tall) say(`a foot's own step is ${4 * def.stride} px (four strides), over how tall it stands (${tall} px): a shorter stride, quicker steps or a taller giant`);
   if (!(def.far >= 0)) say('far must be 0 or more');
   if (def.stride > 0 && Math.abs(def.far / def.stride - Math.round(def.far / def.stride)) > 1e-9) say(`far (${def.far}) is not a whole number of strides (${def.stride}): its last foot would land off its line of prints`);
+  if (def.trail !== undefined && !(Number.isInteger(def.trail) && def.trail >= 0)) say(`trail (${def.trail}) is a whole number of strides, 0 or more`);
   if (def.from === def.to) say('its stretch has no length');
   if (!def.beat) say('it names no beat (footBeat.ts)');
   if (def.band && !(def.band[0] < def.band[1])) say('band is top then bottom (y grows downward)');

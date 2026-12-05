@@ -15,6 +15,7 @@ import type { Bush } from '../watcher.ts';
 import type { Zone } from '../zones.ts';
 import type { Collectible, Enemy, LevelConfig, Platform, Rope, Vine } from '../types.ts';
 import { checkGait, gaitsFaults, type GaitClosing, type GaitDef } from '../gait.ts';
+import { seatFaults } from '../gaitDraw.ts';
 import { checkThreads, vineOfThread, type Fuse, type Thread } from '../thread.ts';
 import type { EyePair } from '../eyes.ts';
 import { checkFrogLine, type FrogLine } from '../frogLine.ts';
@@ -182,7 +183,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
   //  giant and a script on one name are two writers and are refused; two giants on one name whose stretches overlap are refused by
   //  gaitsFaults, one creature walking one stretch at a time)
   const writers = [...walkers.map((w, i) => ({ beat: w.beat, by: `walker ${i + 1}` })), ...[...new Set(gaits.map((g) => g.beat))].map((beat) => ({ beat, by: 'gait' }))];
-  const badLines = [...frogLines.flatMap(checkFrogLine), ...walkers.flatMap(checkBeatScript), ...gaits.flatMap(checkGait), ...gaitsFaults(gaits), ...beatWriterFaults(writers)];
+  const badLines = [...frogLines.flatMap(checkFrogLine), ...walkers.flatMap(checkBeatScript), ...gaits.flatMap(checkGait), ...gaitsFaults(gaits), ...seatFaults(gaits, frogLines), ...beatWriterFaults(writers)];
   if (badLines.length) throw new Error(`direct level ${config.id}: ${badLines.join('; ')}`);
   const proto = {
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),

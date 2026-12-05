@@ -34,14 +34,18 @@ for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
  * which giant (0 the walker, 1 the closing) and the frame to hold on (read in the page from that giant's state `s`)
  */
 const SHOTS = [
-  { id: '1-walking', pin: 1180, run: 0, when: 's.phase === "walk" && s.feet >= 2 && s.t > 0.38' },
-  { id: '2-stopped', pin: 1200, run: 0, when: 's.phase === "stop" && s.t > 0.9' },
-  { id: '3-head-turn', pin: 1200, thumb: true, run: 0, when: 's.phase === "tell" && s.t > 0.3' },
-  { id: '4-stamp', pin: 1200, run: 0, when: 's.phase === "stamp" && s.t > 0.12' },
-  { id: '4b-look-back', pin: 1560, run: 0, when: 's.phase === "stop" && s.beat % 4 === 2 && s.t > 1.2' },
-  { id: '5-closing-stand', pin: 4850, run: 1, when: 's.phase === "stand" && s.held > 1.5' },
-  { id: '6-closing-sniff', pin: 4850, run: 1, when: 's.phase === "sniff" && s.t > 0.7' },
-  { id: '7-wall-broken', pin: 4850, run: 1, when: 's.broke && s.t > 0.1' },
+  { id: '1-walking', pin: 1230, run: 0, when: 's.phase === "walk" && s.feet >= 2 && s.t > 0.38' },
+  { id: '2-stopped', pin: 1400, run: 0, when: 's.phase === "stop" && s.t > 0.9' },
+  { id: '3-head-turn', pin: 1400, thumb: true, run: 0, when: 's.phase === "tell" && s.t > 0.3' },
+  { id: '4-stamp', pin: 1400, run: 0, when: 's.phase === "stamp" && s.t > 0.12' },
+  // (the frogs in its prints behind it, his place in their line the print left empty between them: its newest print is the fifth
+  //  stride's, the frogs sit five and seven prints behind it, he stands six behind)
+  { id: '4b-frogs-in-its-prints', pin: 812, run: 0, when: 's.phase === "walk" && s.feet === 6 && s.t > 0.5' },
+  { id: '5-look-back', pin: 1900, run: 0, when: 's.phase === "stop" && s.beat % 4 === 2 && s.t > 1.6' },
+  { id: '6-under-foot-shadow', pin: 4420, run: 1, when: 's.phase === "walk" && s.feet >= 4 && (piece.landing(piece.runs[1])?.left ?? 9) < 0.25' },
+  { id: '7-closing-stand', pin: 6850, run: 2, when: 's.phase === "stand" && s.held > 1.5' },
+  { id: '8-closing-sniff', pin: 6850, run: 2, when: 's.phase === "sniff" && s.t > 0.7' },
+  { id: '9-wall-broken', pin: 6850, run: 2, when: 's.broke && s.t > 0.1' },
 ];
 
 const browser = await chromium.launch();
@@ -122,7 +126,7 @@ for (const o of ORIENTS) {
     await sleep(350);
     const at = await page.evaluate((run) => {
       const e = window.__engine(), r = window.__gait.piece.runs[run];
-      return { phase: r.s.phase, t: +r.s.t.toFixed(2), feet: r.s.feet, lead: Math.round(r.def.x + r.def.dir * r.s.moved), pokey: Math.round(e.player.x), misses: r.s.misses, spared: r.s.sparedN, stamps: r.s.stamps, broke: r.s.broke, hp: e.player.hp, zoom: +e.zoom.toFixed(3) };
+      return { phase: r.s.phase, t: +r.s.t.toFixed(2), feet: r.s.feet, lead: Math.round(r.def.x + r.def.dir * r.s.moved), pokey: Math.round(e.player.x), misses: r.s.misses, spared: r.s.sparedN, stamps: r.s.stamps, broke: r.s.broke, hp: e.player.hp, zoom: +e.zoom.toFixed(3), wide: +e.frameWide.toFixed(3) };
     }, sh.run);
     const f = path.join(outDir, `gait-${setting}-${o.id}-${sh.id}.jpg`);
     await page.screenshot({ path: f, type: 'jpeg', quality: 86 });

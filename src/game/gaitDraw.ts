@@ -13,7 +13,7 @@
  * wants it faster makes it taller or its steps quicker. Nothing here rolls or keeps time: every pose is read from the gait's own
  * state. No stage id, world number, seed or x.
  */
-import { FOOT_HALF, beatOfGait, gaitX, headUp, strideNow, type GaitDef } from './gait.ts';
+import { FOOT_HALF, beatOfGait, gaitX, headUp, strideNow, tallOf, type GaitDef } from './gait.ts';
 import type { GaitRun } from './pieces/gaitPiece.ts';
 import type { PieceLayer } from './stagePiece.types.ts';
 
@@ -27,6 +27,42 @@ export const hindOf = (def: GaitDef, tall: number): number => (2 * Math.max(0, M
 export const footOffset = (def: GaitDef, i: number, hind: number): number => (i % 2 ? -def.dir * hind : 0);
 /** where foot `i` stands as its stretch starts (world x): the stance a walk leaves, each foot a stride behind the one that landed after it */
 export const footStart = (def: GaitDef, i: number, hind: number): number => def.x - def.dir * ((3 - i) * def.stride + (i % 2 ? hind : 0));
+
+/** how many prints behind its newest print its hindmost foot still stands as that print is laid (a whole number: hindOf is odd) */
+export const rearPrints = (def: GaitDef): number => (hindOf(def, tallOf(def)) / def.stride + 3) / 2;
+
+/**
+ * a frog line on a giant's beat LIVES IN ITS PRINTS (3-3.md; frogLine.ts): what is wrong with such a line's seats, in words. Every seat
+ * is a print its feet land on (usedPrints: never a place between two), in the order it lays them with none skipped, and every frog
+ * keeps behind its hindmost foot. A line on a beat no giant writes is not this check's.
+ */
+export function seatFaults(defs: readonly GaitDef[], lines: ReadonlyArray<{ id: number; beat: string; prints: ReadonlyArray<{ x: number; y: number }>; slots: readonly number[] }>): string[] {
+  const bad: string[] = [];
+  const on = (d: GaitDef, p: { x: number; y: number }) => {
+    const k = (p.x - d.x) / d.stride, n = Math.round(k);
+    return Math.abs(k - n) < 1e-6 && Math.abs(n % 2) === 1 && Math.abs(p.y - d.y) < 1e-6;
+  };
+  for (const l of lines) {
+    const mine = defs.filter((d) => d.beat === l.beat);
+    if (!mine.length) continue;
+    // (its prints: the odd strides' places from the end of its trail to the end of its path, and on through a closing's walk off)
+    const back = (d: GaitDef) => hindOf(d, tallOf(d)) / d.stride + 4 + (d.trail ?? 0), fore = (d: GaitDef) => d.far / d.stride + (d.closing ? d.closing.steps + d.closing.out : 0);
+    const laid = (d: GaitDef, p: { x: number; y: number }) => { const k = ((p.x - d.x) * d.dir) / d.stride; return on(d, p) && k >= -back(d) - 1e-6 && k <= fore(d) + 1e-6; };
+    const g = mine.find((d) => l.prints.every((p) => laid(d, p)));
+    if (!g) {
+      const d = mine[0], off = l.prints.find((p) => !laid(d, p))!;
+      bad.push(on(d, off)
+        ? `frog line ${l.id}: its seat at x ${off.x} is floor no foot of a giant on its beat "${l.beat}" has marked (gait ${d.id}'s prints run from ${back(d)} strides behind x ${d.x} to ${fore(d)} past it): give it a longer \`trail\`, or start the line nearer`
+        : `frog line ${l.id}: its seat at x ${off.x} is not a print of a giant on its beat "${l.beat}" (gait ${d.id} lands on every second stride's place from x ${d.x}, on the floor y ${d.y}): the frogs live in the prints, never between two (gait.ts usedPrints)`);
+      continue;
+    }
+    const skip = l.prints.findIndex((p, i) => i > 0 && Math.abs((p.x - l.prints[i - 1].x) * g.dir - 2 * g.stride) > 1e-6);
+    if (skip > 0) bad.push(`frog line ${l.id}: seat ${skip} (x ${l.prints[skip].x}) is not the next print after seat ${skip - 1} (x ${l.prints[skip - 1].x}) the way gait ${g.id} walks: the seats are its prints in the order it lays them, none skipped`);
+    const need = rearPrints(g) + 1, least = Math.min(...l.slots);
+    if (least < need) bad.push(`frog line ${l.id}: a frog ${least} prints behind gait ${g.id}'s newest print sits under its hind feet (they stand ${rearPrints(g)} prints back as a print is laid): keep ${need} or more`);
+  }
+  return bad;
+}
 
 const INK = '#1c2721', INK_FAR = '#141c18', BELLY = '#243229', RIM = 'rgba(126, 226, 196, 0.5)', CLAW = '#d8d2b6', SNOUT = '#3a4a40';
 /** how long a stamp's dust and a spared miss's rumble lines show (s) */

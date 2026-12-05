@@ -14,6 +14,8 @@ import { CLOSE, GAIT_LEVEL, GAIT_TOY, TOY, TOY_BEAT, UNDER, WALK, gaitCfg } from
 import { withGaitToy } from './direct/gaitPlayHarness.ts';
 import { layDirect } from './direct/lay.ts';
 import { FOOT_HALF, checkGait, gaitX, printsOf, type GaitPhase } from './gait.ts';
+import { frogAt, type Frog, type FrogLine } from './frogLine.ts';
+import { seatFaults } from './gaitDraw.ts';
 import { GaitPiece, HERO_CORE, KNOCK_S, rearmost, type GaitRun } from './pieces/gaitPiece.ts';
 import { claimFootBeat, footBeat, type FootBeat } from './footBeat.ts';
 import type { Platform } from './types.ts';
@@ -264,15 +266,74 @@ test('the closing\'s last footfall is the beat\'s stamp (weight 2) at the wall; 
   assert.equal(gaitX(close.def, close.s), CLOSE.wall.x0);
 });
 
+test("THE FROGS LIVE IN ITS PRINTS, with the real giant: every frame a frog sits still it sits on a print its feet made; one hop a frog for each NEW print; a hind foot's landing and the half-step are no hop; a line seated between prints is refused", () => {
+  interface FrogRun { line: FrogLine; frogs: Frog[]; footfalls: number; laid: number; hops: number; scattered: boolean }
+  for (const setting of SETTINGS) {
+    let run: FrogRun | undefined, sat = 0, on = 0, air = 0, halves = 0, hopsAtHalf = 0;
+    const at = { x: 0, y: 0, lift: 0 };
+    let was = 0, newest = -Infinity, laid = 0;
+    const { walk, F } = play(setting, 30 * 90, (c) => {
+      run ??= (c.sim.e.pieces as unknown as Array<{ kind: string; runs: FrogRun[] }>).find((q) => q.kind === 'frog-line')!.runs[0];
+      if (!run.scattered) {
+        // (the frame after each landing: was it on new ground? Counted here from the beat alone, as the frogs must)
+        if (c.F.steps > was) {
+          if (c.F.weight < 1.5 && c.F.x > newest) { newest = c.F.x; laid++; }
+          if (c.F.weight === 0.5) { halves++; hopsAtHalf = run.hops; }
+          else if (hopsAtHalf) { assert.equal(run.hops, hopsAtHalf, `${setting}: a frog hopped on the half-step`); hopsAtHalf = 0; }
+          was = c.F.steps;
+        }
+        for (const f of run.frogs) {
+          if (f.phase === 'air') { air++; continue; }
+          sat++;
+          frogAt(run.line, f, at);
+          if (c.walk.used.includes(at.x) && at.y === TOY.floor) on++;
+        }
+        assert.equal(run.hops, run.laid * run.frogs.length, `${setting}: frame ${c.f}: ${run.hops} hops for ${run.laid} new prints`);
+        assert.equal(run.laid, laid, `${setting}: frame ${c.f}: the line counted ${run.laid} new prints, the beat showed ${laid}`);
+      }
+      return follow(c);
+    }, 760, () => !!run?.scattered);
+    assert.ok(run!.scattered, `${setting}: it walked on to the line's mark and the frogs went to their pool`);
+    console.log(`frogs in the giant's prints (${setting}): ${F.steps} landings, ${run!.laid} new prints, ${halves} half-steps, ${run!.hops} hops of ${run!.frogs.length} frogs before the last print set them off to their pool; frames a frog was on the ground ${sat}, on one of its prints ${on}; in the air ${air}`);
+    assert.ok(sat > 600 && on === sat, `${setting}: ${sat - on} of ${sat} frames a frog sat off a print`);
+    assert.ok(run!.laid >= 8 && F.steps >= 2 * run!.laid - 2, `${setting}: ${run!.laid} new prints in ${F.steps} landings`);
+    if (setting === 'normal') assert.ok(halves >= 1, 'the half-step was in the run');
+    assert.equal(walk.s.misses, 0);
+  }
+  // (the check, planted: the old row's seats, a place every stride, and a frog under its hind feet)
+  const st = layDirect(gaitCfg, GAIT_LEVEL.layouts[0].normal);
+  assert.deepEqual(seatFaults(st.gaits!, st.frogLines!), []);
+  const line = st.frogLines![0], stride = st.gaits![0].stride;
+  const between = seatFaults(st.gaits!, [{ ...line, prints: line.prints.map((q, i) => ({ x: line.prints[0].x + i * stride, y: q.y })) }]);
+  assert.match(between.join(), /is not a print of a giant on its beat/);
+  assert.match(seatFaults(st.gaits!, [{ ...line, prints: line.prints.filter((_, i) => i !== 3) }]).join(), /none skipped/);
+  assert.match(seatFaults(st.gaits!, [{ ...line, slots: [4, 7] }]).join(), /sits under its hind feet/);
+  assert.match(seatFaults([{ ...st.gaits![0], trail: 0 }, ...st.gaits!.slice(1)], [line]).join(), /is floor no foot of a giant on its beat .* has marked/);
+  const bad = structuredClone(GAIT_LEVEL.layouts[0].normal);
+  bad.beats[0].frogLines![0].prints = bad.beats[0].frogLines![0].prints.map((q, i, all) => ({ x: all[0].x + i * stride, y: q.y }));
+  assert.throws(() => layDirect(gaitCfg, bad), /is not a print of a giant on its beat/);
+});
+
 test('a firm print is a respawn point: a life lost on its stretch puts him back on the last print he won, and it stands a moment before it listens again', () => {
   for (const setting of SETTINGS) {
     // (an honest thumb until he has won two prints; then he is hurt somewhere on the stretch)
     const { e, walk, sim, piece } = play(setting, 30 * 120, follow, 760, (c) => c.walk.s.last >= 2 && c.walk.s.phase === 'walk');
     const print = printsOf(walk.def)[walk.s.last];
     assert.deepEqual([e.checkpoint.x, e.checkpoint.y], [print.x, print.y], `${setting}: his respawn point is the print`);
+    // (THE FROGS' SNAP, ENG-33A's open point, with the real giant: on a respawn that leaves the giant where it is, its beat keeps its
+    //  count, so the frog line on it keeps its place: no frog moves)
+    const F = footBeat(e.currentStage, TOY_BEAT), steps = F.steps;
+    const frogs = () => ((e.pieces as Array<{ kind: string; runs?: Array<{ frogs: Array<{ i: number }> }> }>).find((q) => q.kind === 'frog-line')!.runs![0].frogs.map((f) => f.i));
+    const sat = frogs();
+    assert.ok(steps >= 8 && sat.every((i) => i > 0), `${steps} footfalls so far; the frogs sit on prints ${sat.join(', ')}`);
     e.respawnAtCheckpoint('pit');
+    assert.equal(F.steps, steps, 'the beat kept its count');
+    for (let k = 0; k < 20; k++) sim.frame();
+    // (20 frames on: it may have laid one more print, so a frog is where it sat or one print on, never back)
+    const now = frogs();
+    assert.ok(now.every((i, k) => i === sat[k] || i === sat[k] + 1), `${setting}: a respawn that left the giant where it was moved the frogs from prints ${sat.join(', ')} to ${now.join(', ')}`);
     assert.equal(Math.round(sim.p.x), print.x);
-    assert.equal(walk.s.phase, 'walk', 'it walks on (it was walking): nothing to hear');
+    assert.ok(walk.s.phase === 'walk' || walk.s.phase === 'stop', 'it keeps its place and its script');
     assert.equal(piece.knocks.length, 0);
     assert.equal(walk.s.misses, 0);
   }
@@ -289,4 +350,8 @@ test('a lost life puts him back before its stretch and it starts over, waiting; 
   // (the writer's duty to its readers: the beat starts over on a respawn, footBeat.ts resetFootBeat)
   const F = footBeat(e.currentStage, TOY_BEAT);
   assert.deepEqual([F.steps, F.at, F.flashes, F.walking, F.next], [0, -Infinity, 0, false, Infinity]);
+  // (and the frog line on it re-forms behind it at the start, with it: under the respawn's shut iris)
+  const line = (e.pieces as Array<{ kind: string; runs?: Array<{ line: { from?: number; slots: readonly number[] }; frogs: Array<{ i: number }> }> }>).find((q) => q.kind === 'frog-line')!.runs![0];
+  for (let k = 0; k < 40; k++) sim.frame();
+  assert.deepEqual(line.frogs.map((f) => f.i), line.line.slots.map((sl) => line.line.from! - sl), 'the frogs are back on their first prints');
 });

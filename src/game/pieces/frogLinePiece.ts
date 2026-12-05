@@ -1,12 +1,14 @@
 /**
  * pieces/frogLinePiece — the FROG LINES of a stage on the piece hook (frogLine.ts; W3-KIT K7; direct/lay.ts lays them). Each fixed step
- * a line reads its walker's footfall beat (footBeat.ts; it never knows the walker): for each new footfall of a step's weight every frog
- * still behind its place hops ONE print on; for a stamp every frog on the ground is bounced, on its own print; in a stop (`walking`
- * false) they sit, frozen. On its cue (another piece's scatterFrogs, or the walker's landing reaching the line's `past`) the line
- * scatters to its pool, the frogs nearest the walker staying if its row says so.
+ * a line reads its walker's footfall beat (footBeat.ts; it never knows the walker). THE FROGS LIVE IN THE PRINTS (3-3.md): a frog hops
+ * only when the walker lays a NEW print (a landing further along the line's prints than any before it), one print on, into its place
+ * behind it. A landing that gains no ground (a foot coming down on a print already made: a hind foot's, a half-step's, one marking
+ * time) is no hop. So a frog that sits still always sits on a print. For a stamp every frog on the ground is bounced, on its own
+ * print; in a stop (`walking` false) they sit, frozen. On its cue (another piece's scatterFrogs, or the walker's landing reaching the
+ * line's `past`) the line scatters to its pool, the frogs nearest the walker staying if its row says so.
  *
- * A beat that starts over (the walker's respawn, a script's loop) is a re-sync: at its next footfall the frogs are back in their
- * places behind the walker, a print short, and hop into them. His own respawn puts the whole line back as the stage started.
+ * A beat that starts over (its count drops: the walker went back to its start, a script's loop) re-forms the line at once, as the
+ * stage started. His own respawn alone moves no frog: a walker that stayed where it was keeps its line where it was.
  * No hit box: it never hurts him, never blocks him, and nothing reads it. Drawn on 'world', behind him.
  */
 import type { GeneratedStage } from '../stageGenerator.ts';
@@ -21,17 +23,21 @@ interface Run {
   frogs: Frog[];
   /** the beat's count this line has acted on */
   seen: number;
-  /** the beat started over: the next footfall puts the frogs back behind the walker */
-  resync: boolean;
+  /** the furthest print a landing has reached since the line formed (index): a landing past it lays a NEW print */
+  lead: number;
   scattered: boolean;
   /** the way the walker walks its prints (1: x grows) */
   dir: 1 | -1;
-  /** counted for the tests: the step footfalls and stamps acted on, the forward hops begun, the bounces */
+  /** counted for the tests: the step footfalls and stamps acted on, the new prints among them, the forward hops begun, the bounces */
   footfalls: number;
+  laid: number;
   stamps: number;
   hops: number;
   bounces: number;
 }
+
+/** the print the walker stands on as the line forms (index: frogLine.ts `from`) */
+const leadOf = (line: FrogLine): number => line.from ?? Math.max(...line.slots);
 
 /** the phase's length, for the share of it done */
 const SPAN: Record<string, number> = { air: FROG.air, bounce: FROG.bounceAir, flee: FROG.fleeAir, plop: FROG.plop, land: FROG.land, prep: FROG.prep };
@@ -50,8 +56,8 @@ export class FrogLinePiece implements StagePiece {
       const beat = footBeat(stage, line.beat);
       const last = line.prints[line.prints.length - 1], first = line.prints[0];
       return {
-        line, beat, frogs: line.slots.map((_, k) => newFrog(line, k)), seen: beat.steps, resync: false, scattered: false, dir: last.x >= first.x ? 1 : -1,
-        footfalls: 0, stamps: 0, hops: 0, bounces: 0,
+        line, beat, frogs: line.slots.map((_, k) => newFrog(line, k)), seen: beat.steps, lead: leadOf(line), scattered: false, dir: last.x >= first.x ? 1 : -1,
+        footfalls: 0, laid: 0, stamps: 0, hops: 0, bounces: 0,
       };
     });
     const most = Math.max(0, ...lines.map((l) => l.slots.length));
@@ -67,11 +73,19 @@ export class FrogLinePiece implements StagePiece {
     order.slice(sc.stay ?? 0).forEach((f, k) => frogFlee(r.line, f, sc.pool, k * FROG.fleeGap, this.at));
   }
 
+  /** the walker started over: the whole line with it, the scattered frogs too, as the stage started */
+  private reform(r: Run) {
+    r.frogs = r.line.slots.map((_, k) => newFrog(r.line, k));
+    r.seen = r.beat.steps;
+    r.lead = leadOf(r.line);
+    r.scattered = false;
+  }
+
   step(dt: number) {
     const cues = takeScatterCues(this.stage);
     for (const r of this.runs) {
       const b = r.beat, L = r.line;
-      if (b.steps < r.seen) { r.seen = b.steps; r.resync = true; }
+      if (b.steps < r.seen) this.reform(r);
       for (let n = b.steps - r.seen; n > 0; n--) {
         if (b.weight >= FROG.stamp) {
           r.stamps++;
@@ -79,13 +93,12 @@ export class FrogLinePiece implements StagePiece {
           continue;
         }
         r.footfalls++;
+        // (a NEW print: this landing is further along the line than any before it. A foot that came down on a print already made,
+        //  a hind foot's on a front foot's print, a half-step's or one marking time, gains no ground: no frog moves)
         const walker = printAt(L.prints, b.x);
-        if (r.resync) {
-          r.resync = false;
-          // (the walker started over: the whole line with it, the scattered frogs too, each a print short of its place to hop into it)
-          r.scattered = false;
-          for (const f of r.frogs) { f.i = Math.max(0, Math.min(L.prints.length - 1, walker - f.slot - 1)); f.owed = 0; f.phase = 'sit'; f.t = 0; }
-        }
+        if (walker <= r.lead) continue;
+        r.lead = walker;
+        r.laid++;
         for (const f of r.frogs) frogStepped(f, walker);
       }
       r.seen = b.steps;
@@ -95,13 +108,9 @@ export class FrogLinePiece implements StagePiece {
     }
   }
 
+  /** his respawn moves no frog by itself: the line re-forms only if its walker went back to its start (its beat's count dropped) */
   respawn() {
-    for (const r of this.runs) {
-      r.frogs = r.line.slots.map((_, k) => newFrog(r.line, k));
-      r.seen = r.beat.steps;
-      r.resync = false;
-      r.scattered = false;
-    }
+    for (const r of this.runs) if (r.beat.steps < r.seen) this.reform(r);
   }
 
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {

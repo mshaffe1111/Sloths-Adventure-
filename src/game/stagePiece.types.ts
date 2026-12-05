@@ -64,6 +64,13 @@ export interface PieceHost {
    */
   focus(box: FocusBox): void;
   /**
+   * FRAME this box for this step (world px; it should hold his body): the view eases WIDER, as far as a readable Pokey allows
+   * (bossCamera.ts GIANT_FRAME.max), until the box fits across it and between the HUD band and its foot, and eases back when no piece asks.
+   * A walking giant five times his height asks it: its whole height under the HUD, and on its look-back its head as well as him.
+   * Asked again every step it is wanted, as `focus` is
+   */
+  frame(box: FocusBox): void;
+  /**
    * set him down at (x, feet y) with nothing lost, as a soft fall does (a short safe time, the view cut to him, every crumbled platform
    * whole): a giant's stamp knocks him back to its last firm print (gait.ts). Never a heart
    */

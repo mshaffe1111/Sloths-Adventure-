@@ -144,6 +144,8 @@ import { drawDress } from './dressArt.ts';
 import { drawInvDress } from './art/invDress.ts';
 import { drawWaterSign, signRattle } from './waterSign.ts';
 import { earOf, ROOM_CAM, roomCentre, roomFloor, roomLean, roomView, roomZoomStep, type CamEar } from './puzzleCamera.ts';
+/** the foot of the clear view, as a share of its height (cameraFollow.ts AHEAD.heroPad.b: the line his body is kept above) */
+const FRAME_FOOT = 0.9;
 /** no World 5 pieces for Dot to point at (any other world) */
 const NO_W5_THINGS: readonly never[] = [];
 /** over a stacked leg's earth (stackViewFloor), the lowest share of the view his feet may sit at when the view's foot is held up */
@@ -209,7 +211,7 @@ import { bossDefForLevel } from './bossDefs.ts';
 import { hitLabel, hitsLeft } from './bossHits.ts';
 import { drawBossOverDark, drawGroundCues } from './bossCues.ts';
 import { prowlerGlow } from './lairProwler.ts';
-import { baseScale, bossViewWidth, bossViewX, keepInView } from './bossCamera.ts';
+import { baseScale, bossViewWidth, bossViewX, frameWide as frameWideOf, frameWideEase, GIANT_FRAME, keepInView } from './bossCamera.ts';
 import { fadeShove, gustPush, makePillars, PILLAR, screechShove, type SkyPillar } from './sovereignFight.ts';
 import { CHIME_POSTS, chimeAngle, drawBackCue, drawChimePost, drawScreechCue, setSovereignPillars } from './sovereignArt.ts';
 import { maxHearts } from './secret.ts';
@@ -782,6 +784,9 @@ export class GameEngine {
     focus: (b) => {
       e.camFocus = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 };
     },
+    frame: (b) => {
+      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 };
+    },
     setBack: (x, y) => e.lanternSetBack(x, y),
     respawnAt: (x, y) => {
       if (flagFurther(e.currentStage, e.mode, { x, y }, e.checkpoint)) e.checkpoint = { x, y };
@@ -1180,6 +1185,8 @@ export class GameEngine {
     this.glowWake.clear();
     this.skyWoke.clear();
     this.skyZ = 1;
+    this.frameWide = 1;
+    this.camFrame = null;
     this.skyLookPull = 0;
     this.skyLookAt = null;
     this.moonSteps = moonFlowers(this.currentStage, this.easy ? 'easy' : 'normal');
@@ -1429,7 +1436,7 @@ export class GameEngine {
     // (a puzzle room pulls back from that, past the level's height if it must: upright a room never fit across a view the level's height
     // tall; the extra is the sky over the level, updateCamera. Its floor is roomFloor, puzzleCamera.ts)
     this.roomUsual = Math.max(base * dolly * this.bossZoom, bossFight ? 0.4 : h / levelH);
-    this.zoom = bossFight ? Math.max(base * dolly * this.bossZoom * this.roomZoom, 0.4) : this.roomUsual * this.roomZoom * this.revealZoom * this.skyZ * this.swimZoom / this.swingWide;
+    this.zoom = bossFight ? Math.max(base * dolly * this.bossZoom * this.roomZoom, 0.4) : this.roomUsual * this.roomZoom * this.revealZoom * this.skyZ * this.swimZoom / this.swingWide / this.frameWide;
     this.camera.viewportWidth = w / this.zoom;
     this.camera.viewportHeight = h / this.zoom;
   }
@@ -1970,6 +1977,7 @@ export class GameEngine {
     const under = p.grounded ? this.platforms.find((q) => q.id === this.standingOnId) : undefined;
     const underX = under?.x;
     this.camFocus = null;
+    this.camFrame = null;
     if (this.pieces.length) {
       stepPieces(this.pieces, dt, this.pieceHost);
       // (the post's letters posted so far, each a moment a story line can wait on: post.ts postMoments, wayside.ts StageWay.on)
@@ -6755,6 +6763,26 @@ export class GameEngine {
   /** the swing camera's widening now and where it is easing to (cameraFollow.ts SWING_CAM; the zoom is divided by it, applyZoom) */
   private swingWide = 1;
   private swingWideWant = 1;
+  /** a piece's frame this step (PieceHost.frame: a giant and him; cleared before the pieces step, so it holds only while a piece asks),
+   *  and how much wider than usual the view is open for it now (1 = the usual view; eased: bossCamera.ts frameWide) */
+  private camFrame: Box | null = null;
+  private frameWide = 1;
+  /** the framed view, eased: wider while a piece asks for a box the usual view cannot hold, back to the usual view when none does */
+  private frameWideStep(dt: number) {
+    const fb = this.camFrame, was = this.frameWide;
+    if (!fb && was === 1) return;
+    const upright = this.viewCssH > this.viewCssW;
+    // (the USUAL view's size and band: what it shows at wide 1; the view now is `was` times that)
+    const want = fb ? frameWideOf(this.camera.viewportWidth / was, this.camera.viewportHeight / was, (upright ? HUD_BAND.port : HUD_BAND.land) / this.zoom / was, FRAME_FOOT, fb) : 1;
+    this.frameWide = frameWideEase(was, want, dt);
+    if (this.frameWide === was) return;
+    // (the view opens about him: where he is on the screen holds as it widens, as the swing's does)
+    const p = this.player, sx = p.x - this.camera.x, sy = p.y - this.camera.y;
+    this.applyZoom();
+    const r = this.frameWide / was;
+    this.camera.x = p.x - sx * r;
+    this.camera.y = p.y - sy * r;
+  }
   /**
    * The swing camera (R-165.225): upright, on a swing the view eases out to show him and the whole perch it throws him onto
    * (swingWideTarget, from the landing the view showed last frame), held through the flight off it until he is down or holds on to
@@ -6799,8 +6827,9 @@ export class GameEngine {
 
   private updateCamera(dt: number) {
     const p = this.player;
-    // the swing camera first (it sets the view's size for this frame)
+    // the swing camera first (it sets the view's size for this frame), then a piece's framed view
     this.swingWideStep(dt);
+    this.frameWideStep(dt);
     const { viewportWidth: vw, viewportHeight: vh } = this.camera;
 
     // the framing for this screen's shape: less look-ahead on a narrow upright phone, his feet lower on a squat sideways one (cameraFollow.ts)
@@ -6955,8 +6984,10 @@ export class GameEngine {
     this.camera.targetY = Math.min(this.camera.targetY, underHud(refY, band));
     // a piece's focus (PieceHost.focus: a vine snake on his liana, its tell and its trip down to his hands): the box between the HUD band
     // and the view's foot where it fits, him whole and as much of the threat's side as fits where not (cameraFollow.ts focusY)
-    const fb = this.camFocus;
+    // (a framed box is kept in the clear view the same way, and across the view where it fits: bossCamera.ts keepInView)
+    const fb = this.camFocus ?? this.camFrame;
     if (fb) this.camera.targetY = focusY(this.camera.targetY, fb, focusHero(p.x, p.y), vh, band);
+    if (this.camFrame) this.camera.targetX = keepInView(this.camera.targetX, vw, this.camFrame.x0, this.camFrame.x1, GIANT_FRAME.padX);
     // sideways, a woken glowworm sky: the view looks up at its roof (his feet kept well inside the view's foot), eased as the pull-out is
     if (this.skyLookPull > 0 && this.skyLookAt) this.camera.targetY = skyLook(this.camera.targetY, this.skyLookAt, p.y, vh, this.skyLookPull);
 
@@ -7009,7 +7040,7 @@ export class GameEngine {
     // a normal stage never shows past its top; a boss arena in a tall window may (the sky simply continues), and so may a puzzle room
     // pulled back further than the level is tall (upright): its foot stays the level's foot, the extra is sky over the top
     // (and so may a swing's eased-out view upright, cameraFollow.ts SWING_CAM: on a level shorter than the wider view, the extra is sky)
-    const overTop = this.currentStage.arena || this.mc || this.roomZoom < 1 || this.revealZoom < 1 || this.swingWide > 1;
+    const overTop = this.currentStage.arena || this.mc || this.roomZoom < 1 || this.revealZoom < 1 || this.swingWide > 1 || this.frameWide > 1;
     this.camera.y = Math.max(overTop ? Math.min(0, maxY) - (this.mc ? 600 : 0) : 0, Math.min(maxY, this.camera.y));
     markCam(this.camRepick, this.camera.x, this.camera.y);
   }

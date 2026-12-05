@@ -2,8 +2,9 @@
  * frogLine — THE FROG LINE (W3-KIT K7; 3-3.md beats 2, 4, 7): a line of small pale cave frogs that live in a walker's prints. Scenery
  * that teaches: they show the rule a beat ahead of him. No hit box: they never block him, never hurt him, and nothing reads them.
  *
- *   - they HOP ON EACH FOOTFALL of a beat they are handed (footBeat.ts: any walker's), print to print behind the walker, one hop a
- *     footfall, and FREEZE in its stop. As a footfall nears (`next`) each crouches: the line shows the move a moment before it comes;
+ *   - they HOP WHEN THE WALKER LAYS A NEW PRINT, on the beat they are handed (footBeat.ts: any walker's): print to print behind the
+ *     walker, one hop a new print, and FREEZE in its stop. A landing on a print already made (a hind foot's, a half-step's) is no
+ *     hop: a frog that sits still sits ON a print, never between two. As a footfall nears (`next`) each crouches;
  *   - a STAMP (a landing of weight 2) bounces each straight up and back down on its own print, unhurt;
  *   - on its cue the line SCATTERS into a side pool; the frogs its row says `stay` keep the line.
  *
@@ -19,9 +20,10 @@ export interface FrogLine {
   id: number;
   /** the beat they hop on (footBeat's name: the walker's) */
   beat: string;
-  /** the walker's prints in the order it walks them: where a frog sits (x, and the floor's y there) */
+  /** the walker's prints in the order it lays them: the ONLY places a frog sits (x, and the floor's y there). For a giant these are
+   *  the prints its feet land on (gait.ts usedPrints), not a place every stride: direct/lay.ts refuses a seat that is not a print */
   prints: readonly Spot2[];
-  /** each frog's place in the line: how many prints behind the walker's last landing it keeps (1 or more; a gap in the list is a
+  /** each frog's place in the line: how many prints behind the walker's newest print it keeps (1 or more; a gap in the list is a
    *  print left empty: Pokey's place in the line, 3-3.md beat 4 "a frog ahead, a frog behind") */
   slots: readonly number[];
   /** the print the walker stands on at the start (index). Unset: the largest slot, so the last frog starts on the first print */
@@ -121,10 +123,10 @@ export function frogAt(line: Pick<FrogLine, 'prints'>, f: Frog, out: Spot2 & { l
   return out;
 }
 
-/** a footfall of a step's weight has landed with the walker on print `walker`: the frog owes a hop if its place is still ahead of it */
+/** the walker has laid a new print, `walker` (index): the frog owes a hop if its place is still ahead of it */
 export function frogStepped(f: Frog, walker: number): void {
   if (f.phase === 'flee' || f.phase === 'plop' || f.phase === 'gone') return;
-  // (one hop a footfall, and never onto the walker's own print: its place is `slot` prints behind the landing)
+  // (one hop a new print, and never onto the walker's own print: its place is `slot` prints behind the landing)
   if (f.i + f.owed + (f.phase === 'air' ? 1 : 0) < walker - f.slot) f.owed++;
 }
 

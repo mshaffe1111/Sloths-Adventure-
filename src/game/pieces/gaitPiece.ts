@@ -2,8 +2,8 @@
  * pieces/gaitPiece — a stage's walking giants (gait.ts; GeneratedStage.gaits) on the piece hook. Each fixed step it reads him as
  * stillness reads him (stillness.ts `moving`: a walk, a climb, a creep along a root, anything in the air), steps every giant's script,
  * and turns what happened into the game:
- *   a footfall ... the beat its data names (footBeat.ts: threads swing on it, frogs hop on it; this piece is the beat's WRITER and
- *                  resets it at its start and on a respawn), a thud, a small shake
+ *   a footfall ... the beat its data names (footBeat.ts: threads swing on it, frogs hop on it; this piece is the beat's WRITER: it
+ *                  resets it at its start, and on a respawn that puts its giant back to its stretch's start), a thud, a small shake
  *   a spared miss  a rumble and one more of the beat's flashes, nothing taken
  *   a stamp ...... he is set down on the last firm print he won that its hindmost foot has left behind (PieceHost.setBack: never a
  *                  heart); a falling foot, its shadow on its print first, puts him back the same way (never in a closing)
@@ -46,7 +46,7 @@ export interface GaitRun {
   /** game time its last stamp landed, and its last spared miss (-Infinity: none): the drawer's dust and flash */
   stampAt: number;
   sparedAt: number;
-  /** every print its feet land on (gait.ts usedPrints, world x): the marks on the floor */
+  /** every print its feet land on (gait.ts usedPrints, world x), and those of the trail it walked in by: the marks on the floor */
   used: number[];
   /** the last firm print he has won that is BEHIND its hindmost foot (an index into `prints`; -1: none yet): a print it has left, where
    *  no foot comes down again. His respawn point, and where a stamp or a foot puts him back */
@@ -66,6 +66,8 @@ export const rearmost = (r: Pick<GaitRun, 'feet' | 'def'>): number => (r.def.dir
 
 /** the foot in the air: the print it will land on (world x), how long until it lands (s), and its sole's half width (px) */
 export interface GaitLanding { x: number; left: number; half: number }
+/** the view frames it while he is within this of it, end to end (px) */
+const FRAME_NEAR = 520;
 /** how far past a sole's edge his MIDDLE may be and still be under it (px): the foot must come down on his body, not brush his arm */
 export const HERO_CORE = 10;
 
@@ -91,11 +93,12 @@ export class GaitPiece implements StagePiece {
       if (!this.beats.includes(beat)) { this.beats.push(beat); resetFootBeat(beat); }
       const s = newGait(def, easy), tall = tallOf(def), hind = hindOf(def, tall);
       const wp = def.closing ? platforms.find((q) => q.id === def.closing!.wall) : undefined;
-      return { def, beat, set: setOf(def, easy), s, prints: printsOf(def), tall, hind, feet: FEET.map((_, i) => footStart(def, i, hind)), look: newLook(), stampAt: -Infinity, sparedAt: -Infinity, trod: 0, safe: -1, lead: def.x, used: usedPrints(def, hind + 4 * def.stride, def.closing ? def.closing.steps + def.closing.out : 0), knock: null, wall: wp ? { x: wp.x, y: wp.y, w: wp.width, h: wp.height } : null };
+      return { def, beat, set: setOf(def, easy), s, prints: printsOf(def), tall, hind, feet: FEET.map((_, i) => footStart(def, i, hind)), look: newLook(), stampAt: -Infinity, sparedAt: -Infinity, trod: 0, safe: -1, lead: def.x, used: usedPrints(def, hind + (4 + (def.trail ?? 0)) * def.stride, def.closing ? def.closing.steps + def.closing.out : 0), knock: null, wall: wp ? { x: wp.x, y: wp.y, w: wp.width, h: wp.height } : null };
     });
   }
 
   private readonly landed: GaitLanding = { x: 0, left: 0, half: 0 };
+  private readonly box = { x0: 0, x1: 0, y0: 0, y1: 0 };
   /** the foot `r` has in the air now, or null when all four are down (one record, written in place: read it before the next ask) */
   landing(r: GaitRun): GaitLanding | null {
     if (!walking(r.s)) return null;
@@ -194,6 +197,27 @@ export class GaitPiece implements StagePiece {
         r.safe += 1;
         host.respawnAt(r.prints[r.safe].x, r.prints[r.safe].y);
       }
+      // (THE FRAME: while he is on its stretch and it is near, the view holds its whole height under the HUD; on its look-back, its
+      //  tell and its closing's stand and sniff, its head as well as him: the camera eases out to show what it is doing)
+      const ph = r.s.phase;
+      // (waiting and resting too: wherever it stands near him, its back is never left under the HUD)
+      if (ph !== 'gone') {
+        const p = host.player, d = r.def.dir, head = gaitX(r.def, r.s) + d * 0.3 * r.tall, back = rearmost(r) - d * 0.3 * r.tall;
+        const lo = Math.min(head, back), hi = Math.max(head, back);
+        if (p.x > lo - FRAME_NEAR && p.x < hi + FRAME_NEAR) {
+          const B = this.box;
+          B.x0 = p.x - 70;
+          B.x1 = p.x + 70;
+          B.y0 = r.def.y - r.tall - 16;
+          B.y1 = r.def.y + 8;
+          const b = ph === 'stop' ? r.set.beats[r.s.beat % r.set.beats.length] : undefined;
+          if (b?.kind === 'look' || ph === 'tell' || ph === 'stamp' || ph === 'stand' || ph === 'sniff') {
+            B.x0 = Math.min(B.x0, head - 0.25 * r.tall);
+            B.x1 = Math.max(B.x1, head + 0.25 * r.tall);
+          }
+          host.frame(B);
+        }
+      }
       // (the stamp has been seen to land: he is set down on the print)
       if (r.knock && host.t >= r.knock.at - 1e-9) {
         this.knocks.push({ t: host.t, id: r.def.id, from: host.player.x, to: r.knock.to });
@@ -212,12 +236,19 @@ export class GaitPiece implements StagePiece {
   /** a lost heart or life put him back at a flag or a print (gait.ts respawnGait) */
   respawn(host: PieceHost) {
     this.lenWas = NaN;
-    for (const b of this.beats) resetFootBeat(b);
     for (const r of this.runs) {
       r.knock = null;
       const was = r.s.phase;
       respawnGait(r.def, r.set, r.s, host.player.x, this.easy);
-      if (was !== 'wait' && r.s.phase === 'wait') { r.feet = FEET.map((_, i) => footStart(r.def, i, r.hind)); r.lead = r.def.x; r.safe = -1; }
+      if (was !== 'wait' && r.s.phase === 'wait') {
+        r.feet = FEET.map((_, i) => footStart(r.def, i, r.hind));
+        r.lead = r.def.x;
+        r.safe = -1;
+        // (THE BEAT STARTS OVER WITH ITS WALKER, and only then: a giant put back to the start of its stretch starts its beat again, so
+        //  what moves on it, a frog line, re-forms behind it there, under the respawn's shut iris. A giant that keeps its place on a
+        //  respawn (he came back on its stretch) keeps its count: the line keeps its place too, and nothing snaps on screen)
+        resetFootBeat(r.beat);
+      }
     }
   }
 

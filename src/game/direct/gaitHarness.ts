@@ -8,7 +8,7 @@
  * (tools/engine/gaitBoot.ts lends it a slot). Both settings; Easy is never harder (gait.ts checkGait).
  */
 import type { DirectLayout, DirectLevel, Giant } from './lay.ts';
-import type { GaitSet } from '../gait.ts';
+import { usedPrints, type GaitSet } from '../gait.ts';
 import { cfg as toyCfg } from '../gen2/toyWorld.ts';
 import type { LevelConfig } from '../types.ts';
 
@@ -43,7 +43,16 @@ export const EASY: GaitSet = {
 
 /** the two giants are one creature, a stretch each: one beat */
 export const TOY_BEAT = 'giant';
-const walker: Giant = { beat: TOY_BEAT, x: WALK.x, floor: TOY.floor, dir: 1, stride: TOY.stride, far: WALK.far, firmEvery: TOY.firmEvery, from: WALK.from, to: WALK.to, normal: NORMAL, easy: EASY };
+/** (it walked in: the prints of its last six strides lie behind its stance, 16 strides of prints behind its lead in all) */
+const walker: Giant = { beat: TOY_BEAT, x: WALK.x, floor: TOY.floor, dir: 1, stride: TOY.stride, far: WALK.far, firmEvery: TOY.firmEvery, trail: 6, from: WALK.from, to: WALK.to, normal: NORMAL, easy: EASY };
+/** the frog line on the walker's beat: its seats ARE the giant's prints (gait.ts usedPrints: every second stride's place), from 16
+ *  strides behind where its lead stands. Its newest print as it starts is the eighth; the frogs keep 5 and 7 prints behind its newest
+ *  print, behind its hindmost foot, the 6th left empty for him ("a frog ahead, a frog behind") */
+const SEATS = usedPrints({ x: WALK.x, dir: 1, stride: TOY.stride, far: WALK.far }, 16 * TOY.stride);
+export const FROG = {
+  prints: SEATS.map((x) => ({ x, y: TOY.floor })),
+  from: SEATS.indexOf(WALK.x - TOY.stride), slots: [5, 7],
+} as const;
 /** the one that comes the other way */
 const coming: Giant = { beat: TOY_BEAT, x: UNDER.x, floor: TOY.floor, dir: -1, stride: TOY.stride, far: UNDER.far, firmEvery: TOY.firmEvery, from: UNDER.from, to: UNDER.to, normal: NORMAL, easy: EASY };
 /** the closing: it walks in two steps and stands; after his hold and its sniff, four footfalls to the wall, the fourth the stamp */
@@ -56,7 +65,13 @@ const closer: Giant = {
 const layout = (): DirectLayout => ({
   width: TOY.width, height: TOY.height, spawn: { x: 300, floor: TOY.floor }, exit: { x: TOY.width - 400, floor: TOY.floor },
   beats: [
-    { name: 'follow', x0: 0, x1: 3500, floors: FLOORS.map(([x0, x1]) => ({ x0, x1, y: TOY.floor })), giants: [walker] },
+    {
+      name: 'follow', x0: 0, x1: 3300, floors: FLOORS.map(([x0, x1]) => ({ x0, x1, y: TOY.floor })), giants: [walker],
+      // (what moves on ITS beat, ENG-33A's pieces on the real giant: three threads over the stretch, and a frog line in its prints
+      //  behind it, a place left empty in the line for him; the frogs go to their pool before the stretch ends)
+      threads: [1700, 2300, 2900].map((x, i) => ({ x, top: TOY.floor - 620, bottom: TOY.floor - 470 + i * 12, look: 'lit' as const, beat: { foot: TOY_BEAT } })),
+      frogLines: [{ beat: TOY_BEAT, prints: FROG.prints, slots: [...FROG.slots], from: FROG.from, scatter: { on: { past: WALK.x + 22 * TOY.stride }, pool: { x: 2950, y: TOY.floor }, stay: 0 } }],
+    },
     { name: 'under', x0: 3300, x1: 5500, giants: [coming] },
     { name: 'closing', x0: 5500, x1: TOY.width, giants: [closer] },
   ],

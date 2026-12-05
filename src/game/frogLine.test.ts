@@ -4,6 +4,8 @@
  * pieces/beatScriptPiece.ts), on the toy row 3-95 (threadFixtureStage.ts frogToyLayout), the real engine, Normal and Easy:
  *   - the walker's script keeps all eight fields of the beat true, frame by frame;
  *   - the frogs hop ONE print a footfall, each frog, the frame it lands; ZERO hops in a stop, where every frog sits frozen on its print;
+ *   - THE FROGS LIVE IN THE PRINTS: a hop only when a NEW print is laid; a landing on a print already made is no hop (a beat by hand);
+ *   - his respawn alone moves no frog; a beat that starts over re-forms the line at once;
  *   - a stamp bounces each up and back down on its own print; the line scatters to its pool on its cue, the frogs its row keeps staying;
  *   - no hit box: a bot's run with the line laid is the same run, frame for frame, as with none.
  * (in src/game so the CI's test list runs it: ciTests.test.ts)
@@ -15,12 +17,13 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout, type Setting } from './direct/lay.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
-import { beatWriterFaults, claimFootBeat, footBeat, type FootBeat } from './footBeat.ts';
+import { beatWriterFaults, claimFootBeat, footBeat, resetFootBeat, type FootBeat } from './footBeat.ts';
 import { beatEvery, beatStep, checkBeatScript, newBeatRun, type BeatScript } from './beatScript.ts';
 import { FROG, checkFrogLine, frogAt, hopLift, newFrog, printAt, scatterFrogs, type FrogLine } from './frogLine.ts';
 import { FROG_K } from './frogLineArt.ts';
 import { FROG_FRAMES } from './frogAtlasData.ts';
-import type { FrogLinePiece } from './pieces/frogLinePiece.ts';
+import { FrogLinePiece } from './pieces/frogLinePiece.ts';
+import type { GeneratedStage } from './stageGenerator.ts';
 import { PIECE_KINDS } from './pieces/index.ts';
 import { FROG_FIXTURE_ID, FROG_TOY, frogToyLayout, threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { generateStage } from './stageGenerator.ts';
@@ -261,9 +264,16 @@ test("the SCATTER: as the walker's landing reaches the line's mark the frogs go 
       for (let i = 0; i < 200 && beat.steps < steps + 2; i++) sim.frame();
       assert.equal(beat.steps, steps + 2);
       assert.equal(run.hops - hops, 2 * stayers.length, `${s}: the stayer hops on (${run.hops - hops} hops in 2 footfalls)`);
-      // his respawn puts the whole line back
+      // his respawn alone moves no frog (the walker stayed where it was: its beat kept its count)...
+      const was = run.frogs.map((f) => `${f.i} ${f.phase}`);
+      fp.respawn();
+      assert.deepEqual(run.frogs.map((f) => `${f.i} ${f.phase}`), was, `${s}: a respawn that left the walker in place moved a frog`);
+      assert.ok(run.scattered);
+      // ...and a walker that went back to its start (its beat starts over) has the whole line back with it, at once
+      resetFootBeat(beat);
       fp.respawn();
       assert.ok(run.frogs.every((f) => f.phase === 'sit') && !run.scattered);
+      assert.deepEqual(run.frogs.map((f) => f.i), FROG_TOY.slots.map((sl) => (run.line.from ?? Math.max(...FROG_TOY.slots)) - sl), `${s}: the line is back on its first prints`);
     }
   });
   // on a cue, from another piece
@@ -277,13 +287,17 @@ test("the SCATTER: as the walker's landing reaches the line's mark the frogs go 
   });
 });
 
-test("a beat that starts over is a re-sync: at its next footfall the line is back in its places behind the walker (the scattered frogs too)", () => {
+test("a beat that starts over re-forms the line at once, as the stage started (the scattered frogs too); at its next new print every frog is in its place behind the walker", () => {
   withToy(frogToyLayout, () => {
     const sim = play('normal'), run = pieceOf(sim).runs[0];
     const beat = footBeat(sim.stage, FROG_TOY.beat);
-    let prev = beat.steps, wrapped = false;
-    for (let i = 0; i < 4000 && !wrapped; i++) { sim.frame(); if (beat.steps < prev) wrapped = true; prev = beat.steps; }
-    assert.ok(wrapped && run.scattered, 'the toy walked its round and its line scattered');
+    let prev = beat.steps, wrapped = false, scattered = false;
+    for (let i = 0; i < 4000 && !wrapped; i++) { scattered = run.scattered; sim.frame(); if (beat.steps < prev) wrapped = true; prev = beat.steps; }
+    assert.ok(wrapped && scattered, 'the toy walked its round and its line scattered');
+    // (the frame its count dropped: every frog sits on its first print again, none left in the pool)
+    const from = run.line.from ?? Math.max(...FROG_TOY.slots);
+    assert.ok(!run.scattered && run.frogs.every((f) => f.phase === 'sit'));
+    assert.deepEqual(run.frogs.map((f) => f.i), FROG_TOY.slots.map((sl) => from - sl), 'the line is back on its first prints');
     for (let i = 0; i < 400 && beat.steps < 1; i++) sim.frame();
     // (the hop into its place: 0.42 s in the air and its landing, well inside the 0.8 s to the next footfall)
     for (let i = 0; i < 20; i++) sim.frame();
@@ -291,6 +305,40 @@ test("a beat that starts over is a re-sync: at its next footfall the line is bac
     assert.deepEqual(run.frogs.map((f) => walker - f.i), [...FROG_TOY.slots], 'every frog is in its place behind the walker again');
     assert.ok(!run.scattered);
   });
+});
+
+test("THE FROGS LIVE IN THE PRINTS: a frog hops only when a NEW print is laid; a landing on a print already made (a hind foot's, a half-step's, one marking time) is no hop, even for a frog short of its place; every frame a frog sits still it sits on a print", () => {
+  // (a beat written by hand, as a four-footed walker writes it: a front foot on a new print, a hind foot on an old one, a half-step)
+  const stage = {} as GeneratedStage, beat = footBeat(stage, 'by hand');
+  const prints = Array.from({ length: 12 }, (_, i) => ({ x: 100 + i * 160, y: 500 }));
+  const fp = new FrogLinePiece(stage, [{ id: 1, beat: 'by hand', prints, slots: [2, 3], from: 4 }]), run = fp.runs[0];
+  const at = { x: 0, y: 0, lift: 0 };
+  let sat = 0, onPrint = 0;
+  const land = (i: number, weight = 1) => {
+    beat.steps += 1; beat.x = prints[i].x; beat.weight = weight; beat.walking = true; beat.next = 0.8;
+    for (let k = 0; k < 24; k++) {
+      fp.step(DT);
+      for (const f of run.frogs) if (f.phase !== 'air') { sat++; if (prints.some((q) => q.x === frogAt(run.line, f, at).x && q.y === at.y) && at.lift === 0) onPrint++; }
+    }
+  };
+  const seats = () => run.frogs.map((f) => f.i);
+  land(5);
+  assert.deepEqual([run.hops, run.laid, seats()], [2, 1, [3, 2]], 'a new print: one hop each, into its place');
+  land(2);
+  assert.deepEqual([run.hops, run.laid, seats()], [2, 1, [3, 2]], "a hind foot on a print a front foot made: no hop");
+  land(5, 0.5);
+  assert.deepEqual([run.hops, run.laid, seats()], [2, 1, [3, 2]], 'a half-step, down on its own print: no hop');
+  // (a frog short of its place, as after a bounce that cost it a hop: a landing that gains no ground still moves no frog)
+  run.frogs[0].i -= 1;
+  land(5);
+  land(3);
+  assert.deepEqual([run.hops, run.laid, seats()], [2, 1, [2, 2]], 'no ground gained: no hop, even for the frog a print short');
+  run.frogs[0].i += 1;
+  land(6);
+  land(7);
+  assert.deepEqual([run.hops, run.laid, run.footfalls, seats()], [6, 3, 7, [5, 4]], 'three new prints in seven footfalls: three hops a frog');
+  console.log(`frogs in the prints (a beat by hand): ${run.footfalls} footfalls, ${run.laid} new prints, ${run.hops} hops of ${run.frogs.length} frogs; frames a frog was not in the air ${sat}, on a print ${onPrint}`);
+  assert.ok(sat > 200 && onPrint === sat, `${sat - onPrint} of ${sat} frames a frog sat off a print`);
 });
 
 test('NO HIT BOX, measured: a bot\'s run over the toy with the line and its walker laid is the same run, frame for frame, as with neither', () => {
