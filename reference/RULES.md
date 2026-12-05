@@ -1,4 +1,4 @@
-# How we work (version 2, 2026-12-03). One page.
+# How we work (version 3, 2026-12-05: the flow is one level at a time, Matt 12-04). One page.
 
 Matt, 12-03: "Everything that's been established to this point, consider it broken. It doesn't work." This page replaces every
 law, lesson list, playbook, role card and lead manual written before it. If an older file disagrees with this page, this page wins.
@@ -17,19 +17,19 @@ Levels in players' hands, at a steady pace, at Matt's polish bar. Three numbers,
 **levels live on the new maker / hours per level / dollars per level.** Target: a level build is one sitting of about 2 hours.
 
 ## The flow: three steps, always in this order
-1. **WORLD READY (engine line).** Before any level of a world starts, the world's whole kit is finished and proven on test rows:
-   every section, creature, mechanic and bot skill, the art at its drawn size, the jumps test-flown once for the world, the speed
-   check. Then the engine is FROZEN for that world: nothing lands on its line while its levels are built, except a fix for a fault
-   that stops every level.
-2. **LEVELS (level line).** A level is data only: its row, its words, its proven layouts. One builder, one session, clock running.
+1. **PIECES READY (engine line).** Matt, 12-04: one level at a time, each released when ready. Before a level starts, ITS new
+   pieces are finished and proven on toy rows: every section, creature, mechanic and bot skill it needs, the art at its drawn
+   size, the jumps test-flown, the speed check. A piece is built once and reused by later levels. Then those pieces are FROZEN
+   while the level is built, except a fix for a fault that stops it.
+2. **THE LEVEL (level line).** A level is data only: its row, its words, its proven layouts. One builder, one session, clock running.
    Budget 2 hours, hard stop at 4. A builder who meets an engine or kit fault STOPS that level, reports it, and takes the next
    level. The fault goes to the engine line.
-3. **RELEASE.** One release session per batch: merge, the full set of checks once, the lead plays it, Matt says "push".
+3. **RELEASE.** Each level when it is ready: merge, the full set of checks once, the lead plays it, Matt says "push".
 
 ## The ten rules
 1. **Truth.** Every claim says whether it was CHECKED (by whom, how) or REPORTED (by whom). Bad news reaches Matt the same hour.
    No date for a level reaches Matt until the lead has run that level's registration check himself.
-2. **Pieces before levels.** A level does not start until its world is READY (flow step 1). The lead checks; a tool refuses.
+2. **Pieces before levels.** A level does not start until its own pieces are READY (flow step 1). The lead checks.
 3. **Fix the engine, never the level.** A fault that could bite a second level is fixed once in the engine or the kit.
    No narrowing, re-pinning or listing around it inside a level.
 4. **One job, one owner, one page.** A brief fits one page: goal, base by hash, branch (checked free), the bar, checkpoints,

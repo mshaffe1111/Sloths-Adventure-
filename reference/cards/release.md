@@ -1,6 +1,6 @@
 # Release card (read this, `reference/methods/release.md` and your brief)
 
-One release session per batch. You merge finished work, run the full set of checks once on the exact head that ships, and hand
+One release session per release (one level at a time, Matt 12-04). You merge finished work, run the full set of checks once on the exact head that ships, and hand
 the lead a candidate. You open no PR; the lead does, only on Matt's word. `reference/RULES.md` is the one page of rules.
 
 ## The job, in order

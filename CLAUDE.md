@@ -11,10 +11,11 @@ Matt's phone-first side-scrolling sloth platformer.
   Nothing else unless the brief names it.
 
 ## The flow
-1. **World ready** (engine line): a world's whole kit is finished and proven before any of its levels starts; then it is frozen.
+1. **Pieces ready** (engine line): one level at a time (Matt 12-04): a level's own new pieces are finished and proven before it
+   starts; then they are frozen. A piece is built once and reused.
 2. **Levels** (level line): a level is data only, one builder, one sitting, clock running. An engine fault stops the level and
    goes to the engine line. It is never patched inside the level.
-3. **Release**: one session per batch runs the full set of checks once; the lead plays it; Matt says "push".
+3. **Release**: each level when ready; one session runs the full set of checks once; the lead plays it; Matt says "push".
 
 ## Matt
 - Plain spoken words, Eastern time, one multiple-choice question at a time, pictures before big screen changes.
