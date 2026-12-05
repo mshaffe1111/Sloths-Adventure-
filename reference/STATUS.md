@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 9:31 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 10:01 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -59,6 +59,15 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
 now (footfalls.ts and the engine.ts beat lines go; its lock/suite runs stopped, to rerun on the final head). 33A was still in a
 500 s wait: INTERRUPTED (priority now) to push the 8-field footBeat.ts first. New rule to all four lanes: no foreground wait over
 4 minutes.
+9:45-10:01 AM (CHECKED): 33A pushed the 8-field footBeat.ts 3897f2545 (file + its test only); 33B took the file byte for byte
+(blob 87b1eb2a9384 on both), deleted footfalls.ts, engine.ts keeps only setBack/respawnAt/shake; head e8dab7e18: gait tests 42/42,
+lock two runs CHANGED 0 (REPORTED), drawcheck toy row 'played 2 of 2' (pre-file tree); suite on the 9:33 tree ACCEPTED with the
+one-file difference named (the release run covers the exact head). 33A eyes: a veil hole made a pale disc that drifted 8 px;
+(A) APPROVED 9:45: a general 'glow' piece layer drawn after the dark veil, before the HUD (one engine.ts call, lock CHANGED 0,
+planted); eyes drawn on it, picture on 'under'. ART-33 BLOCKED: every Hugging Face call (its create x3, the lead's own status
+call) waits on a human approval that no one answers, then is dropped at a worker restart. $0 spent. Put to Matt: an allow rule
+for the two HF sandbox tools in .claude/settings.json (recommended), or he approves by hand, or the painting waits. ART-33 told
+to stop retrying and prepare every start, the cut script and the catalog rows meanwhile.
 THEN: one REL session (Opus xhigh), the whole suite once on ENG-31FIX's merged head, each shard its own job; the lead plays 3-1 and
 3-2 to the exit; Matt's link republished; his "push". It waits for a free lane (33A's budget ends ~12:04 PM).
 RULES.md v3 (committed 8:31 AM): the flow is one level at a time (CLAUDE.md and the release card aligned).
