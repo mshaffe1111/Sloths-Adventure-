@@ -32,14 +32,21 @@ test('World 3 declares its judges on its manifest: the dark brick\'s three and t
 test('darkGaps through the pipeline (planted): a World 3 roll whose glowworms hang far over its landings is refused by name on both settings; with darkGaps off the manifest it is not', () => {
   const row = w3Row();
   const kit = row.kit();
-  // (the plant: the kit's own glowworm end, every light it lays lifted 3000 px, so no landing in the dark has a light over it)
+  // (the plant: the kit's own glowworm end, every light it lays lifted clear of the stage, so no landing in the dark has a light over it)
   // (KIT-W3a-am, re-pinned BY SHAPE: on the kit lane darkToGlow adds its lights to the dark zone darkFrom already opened, not to a new zone,
   //  so lifting only new zones' lights lifted none ('normal: the planted roll has an unlit gap' on every roll; probe: darkToGlow fired 18
   //  times, 0 new zones). The plant now lifts every light darkToGlow adds, in a new zone or an old one: the same plant, the bar unchanged)
+  // (ENG-31FIX 12-05, the plant made what its line says: a glow dark that touches one laid before is taken out and laid AGAIN over the
+  //  union with fresh lights (dark.ts layGlow), so the lights lifted on an earlier end came back unlifted, and the index read above
+  //  ('from = had[i]') then lifted only the last few of the union's lights, sorted deepest last. On the lay before, that left 3 of
+  //  162 rims unlit on the list's first entry by chance; on the re-proved list's first entry (seed 4, Normal) it left none: 18 ends
+  //  fired, 163 lights laid, 0 gaps, 'normal: the planted roll has an unlit gap' (probes/darkGapsWhy.mts). The plant now lifts EVERY
+  //  light of every dark this end lays or lays again, known by the zone itself, not its index: no landing has a light, the bar unchanged)
+  const LIFT = 3000;
   const glow: PropEmitter = (f, p, out) => {
-    const n = out.zones.length, had = out.zones.map((z) => z.lights?.length ?? 0);
+    const were = new Set(out.zones);
     DARK_EMIT.darkToGlow(f, p, out);
-    out.zones.forEach((z, i) => { const from = i < n ? had[i] : 0; z.lights = z.lights?.map((l, j) => (j >= from ? { ...l, y: l.y - 3000 } : l)); });
+    for (const z of out.zones) if (!were.has(z)) z.lights = z.lights?.map((l) => ({ ...l, y: l.y - LIFT }));
   };
   const bad: WorldKit = { ...kit, emit: { ...kit.emit, darkToGlow: glow } };
   // (KIT-W3a-am, the lead's ruling (A)(i): 3-1 is LISTED, so the plant rides the roll Play plays: the list's first entry, its proven plan
@@ -49,6 +56,7 @@ test('darkGaps through the pipeline (planted): a World 3 roll whose glowworms ha
     const st = buildGen2Stage({ config: w3Cfg(), kit: bad, seed, difficulty, replay });
     const lines = darkGaps(st, difficulty);
     assert.ok(lines.length > 0, `${difficulty}: the planted roll has an unlit gap`);
+    console.log(`DARKGAPS counts: ${difficulty}: the planted roll (list entry 0, seed ${seed}) has ${lines.length} unlit gaps, every one refused by its line`);
     for (const l of lines) assert.ok(st.gen2.errors.includes(l), `${difficulty}: refused by its line: ${l}`);
     const was = buildGen2Stage({ config: w3Cfg(), kit: off(bad), seed, difficulty, replay });
     assert.deepEqual(was.gen2.errors.filter((e) => e.startsWith('dark: a gap')), [], `${difficulty}: darkGaps off the manifest: the gap is not refused`);
