@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 11:06 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 11:37 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -49,7 +49,8 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
    lock two runs CHANGED 0, tools 497/498 (todo the base's), tierBots 9/9 (REPORTED); suite and drawcheck finishing; then REPORT.md and
    STOP. One creature = one writer 'gait' (the lay refuses two giants on one name whose stretches overlap). NEXT, on the lead's word:
    merge 33A's final head into t-eng-33b (one 3-3 pieces line), claimFootBeat, the runs; then K6 body + camera (size ~5x his height;
-   today ~3.3x). SQUASH ON MERGE (an 18 MB PNG commit). For 3-3's builder: a stride over ~1/5 of the giant's height reads as crossed sticks.
+   today ~3.3x). 11:37 AM CHECKED its unit-suite log: 4772 tests, 4753 pass, 16 fail, 3 todo; the 16 are all the base's (darkBots 3,
+   lureBots 6, towerWallOn 2, w1Chain 1, w3Tower 2, stageQuality :85 + :180), every one ENG-31FIX's job; none in a gait file. SQUASH ON MERGE (an 18 MB PNG commit). For 3-3's builder: a stride over ~1/5 of the giant's height reads as crossed sticks.
 4. ART-33 session_01FhBbYMwoKfxfqBzMPJGh66 (Opus high), t-art-33. BLOCKED, $0: every Hugging Face call (its create x3, the lead's own
    status call) waits on a human approval nobody answers and is dropped at a worker restart. Everything else is ready (starts, cut
    script with pivots + a body-plate take, catalog rows, contact script): spec 33 takes ~61 GPU-min ~$2.8 under the $9 cap, giant
