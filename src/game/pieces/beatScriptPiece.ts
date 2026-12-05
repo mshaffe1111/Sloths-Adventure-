@@ -6,7 +6,7 @@
  */
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import { footBeat, resetFootBeat, type FootBeat } from '../footBeat.ts';
+import { claimFootBeat, resetFootBeat, type FootBeat } from '../footBeat.ts';
 import { beatStep, newBeatRun, type BeatRun, type BeatScript } from '../beatScript.ts';
 
 export class BeatScriptPiece implements StagePiece {
@@ -16,7 +16,8 @@ export class BeatScriptPiece implements StagePiece {
   readonly beats: FootBeat[];
 
   constructor(stage: GeneratedStage, readonly scripts: readonly BeatScript[]) {
-    this.beats = scripts.map((s) => footBeat(stage, s.beat));
+    // (each takes its beat as its own: a beat another writer has, a second script or a creature's gait, is refused at the start)
+    this.beats = scripts.map((s, i) => claimFootBeat(stage, s.beat, `beat-script ${i + 1}`));
     this.runs = scripts.map(newBeatRun);
     for (const b of this.beats) resetFootBeat(b);
   }

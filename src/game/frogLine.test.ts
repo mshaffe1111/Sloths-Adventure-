@@ -15,7 +15,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout, type Setting } from './direct/lay.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
-import { footBeat, type FootBeat } from './footBeat.ts';
+import { beatWriterFaults, claimFootBeat, footBeat, type FootBeat } from './footBeat.ts';
 import { beatEvery, beatStep, checkBeatScript, newBeatRun, type BeatScript } from './beatScript.ts';
 import { FROG, checkFrogLine, frogAt, hopLift, newFrog, printAt, scatterFrogs, type FrogLine } from './frogLine.ts';
 import { FROG_K } from './frogLineArt.ts';
@@ -95,6 +95,25 @@ test('the scripted walker keeps all eight fields of the beat true: a landing a f
   assert.match(checkBeatScript({ ...loop, easy: 0.5 })[0], /Easy is never quicker/);
   assert.match(checkBeatScript({ ...loop, moves: [{ steps: 5 }] })[0], /walk 5 prints from print 0, and it has 3/);
   assert.match(checkBeatScript({ ...loop, moves: [] }).join(' '), /no moves/);
+});
+
+test('ONE writer a beat: the lay refuses two walkers on one beat name, and a second writer is refused at the start (the plant: two on one name)', () => {
+  const walker = (beat: string): BeatScript => ({ beat, prints: [0, 100, 200], every: 0.5, moves: [{ steps: 2 }] });
+  const lay = (walkers: BeatScript[]) => layDirect(threadFixtureLevel(FROG_FIXTURE_ID), { ...frogToyLayout('normal'), beats: [{ name: 'x', x0: 0, x1: 300, floors: [{ x0: 0, x1: 300, y: 770 }], walkers }] });
+  // each on its own name: laid
+  assert.equal(lay([walker('giant'), walker('far-off')]).walkers!.length, 2);
+  assert.deepEqual(beatWriterFaults([{ beat: 'giant', by: 'gait 1' }, { beat: 'far-off', by: 'walker 1' }]), []);
+  // PLANT: two on one name: refused, with both writers named
+  assert.throws(() => lay([walker('giant'), walker('giant')]), /footfall beat "giant" has two writers: walker 1 and walker 2/);
+  assert.match(beatWriterFaults([{ beat: 'giant', by: 'gait 1' }, { beat: 'giant', by: 'walker 1' }])[0], /two writers: gait 1 and walker 1/);
+  // and at the start, whoever the writers are (a creature's gait and a script that no one lay knows both of): the second is refused
+  const stage = {};
+  const b = claimFootBeat(stage, 'giant', 'gait 1');
+  assert.equal(b, footBeat(stage, 'giant'));
+  assert.equal(claimFootBeat(stage, 'giant', 'gait 1'), b, 'the same writer again (the stage started again) is the same claim');
+  assert.throws(() => claimFootBeat(stage, 'giant', 'beat-script 1'), /has two writers: gait 1 and beat-script 1/);
+  assert.equal(claimFootBeat(stage, 'frogs', 'beat-script 1'), footBeat(stage, 'frogs'), 'another name is its own beat');
+  assert.doesNotThrow(() => claimFootBeat({}, 'giant', 'beat-script 1'), "another stage's beat is its own");
 });
 
 // ───────────────────────────── the frog, pure ─────────────────────────────

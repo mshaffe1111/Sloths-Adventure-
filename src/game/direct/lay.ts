@@ -18,6 +18,7 @@ import { checkThreads, vineOfThread, type Fuse, type Thread } from '../thread.ts
 import type { EyePair } from '../eyes.ts';
 import { checkFrogLine, type FrogLine } from '../frogLine.ts';
 import { checkBeatScript, type BeatScript } from '../beatScript.ts';
+import { beatWriterFaults } from '../footBeat.ts';
 
 export type Setting = 'normal' | 'easy';
 
@@ -154,7 +155,9 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
   pick({ type: 'exit_totem', x: L.exit.x, y: L.exit.floor - SHRINE_UP });
   const badThreads = checkThreads(threads, fuses, (L.clocks ?? []).map((c) => c.id));
   if (badThreads.length) throw new Error(`direct level ${config.id}: ${badThreads.join('; ')}`);
-  const badLines = [...frogLines.flatMap(checkFrogLine), ...walkers.flatMap(checkBeatScript)];
+  // (every writer of a footfall beat the level lays goes into this list: one writer a beat, footBeat.ts)
+  const writers = walkers.map((w, i) => ({ beat: w.beat, by: `walker ${i + 1}` }));
+  const badLines = [...frogLines.flatMap(checkFrogLine), ...walkers.flatMap(checkBeatScript), ...beatWriterFaults(writers)];
   if (badLines.length) throw new Error(`direct level ${config.id}: ${badLines.join('; ')}`);
   const proto = {
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
