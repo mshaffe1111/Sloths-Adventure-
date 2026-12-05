@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 1:44 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 2:17 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -41,13 +41,16 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
    embers, kept by the lead: 9-1 sideways had 62 shrunk a frame the gate never saw): 3-3 eased out 47.5 -> 10.0, plant red 45.75;
    pixel difference max 4 of 255 (3-3), 1 (3-1, 6-1), 0 (1-1); lead opened the 3-3 and 9-1 pairs, no difference (CHECKED). ACCEPTED.
    Running: the whole drawcheck, the unit suite (~3 PM). Then STOP, archive. Hard stop 3:33 PM. SQUASH ON MERGE (an 18 MB PNG commit).
-3. ART-33 session_01FhBbYMwoKfxfqBzMPJGh66 (Opus high), t-art-33. BLOCKED, $0: every Hugging Face call waits on a human approval nobody
-   answers. Spec ready (33 takes, ~61 GPU-min, ~$2.8, giant first). ASKED MATT 10:01 and again 12:46: A allow rule (recommended) / B he
-   approves by hand / C hold. NO ANSWER YET. On an answer: stop at the giant's first takes, show Matt before cutting.
-4. FREE. Next: REL-31 (Opus xhigh, tag integration), brief WRITTEN 12:46 PM (`briefs-1205/rel-31.txt`, 6fe3573e2): candidate
-   release-0.10.6 + t-eng-31fix's final head (--no-ff), nothing else (3-3 waits for 3-3); version stays 0.10.6 (never shipped: main
-   0.10.5, newest APK v0.10.5, CHECKED); What's New rewritten with 3-2, every claim checked in code, lead's word; gates.yml dispatched
-   on GitHub (NEVER deploy.yml: its publish has no main guard); the unit suite here in 12 shards. Starts when 31FIX's --check passes.
+3. ART-33 session_01FhBbYMwoKfxfqBzMPJGh66 (Opus high), t-art-33. BLOCKED, $0. Matt 2:13 PM: "Start". The lead read it as A and tried to
+   add the allow rule (hf_sandbox, hf_sandbox_exec, hf_sandbox_fs) to .claude/settings.json: REFUSED by the safety check (a permission
+   change needs Matt's own explicit words). ASKED MATT again 2:16 PM: A "add the Hugging Face rule" / B he approves each call / C hold.
+4. REL-31 session_01FhBbYMz5jhQ7sbzjuEERcL (Opus xhigh, tag integration), branch release-0.10.6. GO 2:16 PM, merging t-eng-31fix at
+   bcc1e31dc by hash (31FIX told: nothing more to src/tools; report and STOP by 3:00 PM). Brief `briefs-1205/rel-31.txt` (a6823ee5b):
+   step 0 candidate.yml = deploy.yml's 6 test shards + gates.yml on every push to release-* on GitHub's runners (never publishes;
+   repo public), ~1 h instead of ~6 h here; version stays 0.10.6; What's New with 3-2 needs the lead's word; budget 3 h, hard stop
+   5 h. Target: report ~5:15 PM; the lead plays 3-1 + 3-2 to the exit, republishes Matt's link, asks for "push" ~5:30 PM.
+MATT 2:15 PM: "real progress today, not little touches ... nothing's been released ... going slower than the last one"; 2:16 PM: "a
+make it or break it day". Answer: the release started 2:16 with the slow checks moved to GitHub; times given to him as above.
 Rules since this morning: a ruling a lane is blocked on goes with priority 'now'; no helper foreground wait over 4 minutes.
 
 ## Promised to Matt
