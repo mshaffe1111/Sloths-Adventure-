@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 11:37 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 12:04 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -45,12 +45,13 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
    'beat-script' walker, one writer per beat via claimFootBeat + the lay's writers list) ACCEPTED: lock 102/102 unchanged, 421/422 pass
    0 fail 1 todo, drawcheck 'played 4 of 4', generality PASS (REPORTED; stills CHECKED). Named, not today: engine.ts's old World 3
    watcher eyes (watchEyes :8310) stay until World 3's old stages are replaced. FREE LANE: three of four now run.
-3. ENG-33B session_01FhBbYKcSSPbNvsR8HNF3DJ (Fable high), t-eng-33b. K5 THE GIANT'S GAIT: on footBeat.ts (33A's file byte for byte),
-   lock two runs CHANGED 0, tools 497/498 (todo the base's), tierBots 9/9 (REPORTED); suite and drawcheck finishing; then REPORT.md and
-   STOP. One creature = one writer 'gait' (the lay refuses two giants on one name whose stretches overlap). NEXT, on the lead's word:
-   merge 33A's final head into t-eng-33b (one 3-3 pieces line), claimFootBeat, the runs; then K6 body + camera (size ~5x his height;
-   today ~3.3x). 11:37 AM CHECKED its unit-suite log: 4772 tests, 4753 pass, 16 fail, 3 todo; the 16 are all the base's (darkBots 3,
-   lureBots 6, towerWallOn 2, w1Chain 1, w3Tower 2, stageQuality :85 + :180), every one ENG-31FIX's job; none in a gait file. SQUASH ON MERGE (an 18 MB PNG commit). For 3-3's builder: a stride over ~1/5 of the giant's height reads as crossed sticks.
+3. ENG-33B session_01FhBbYKcSSPbNvsR8HNF3DJ (Fable high), t-eng-33b. K5 THE GIANT'S GAIT ACCEPTED 12:04 PM (report read, CHECKED; counts
+   REPORTED): final code e8dab7e18, head 39974a023; gait 42/42; lock 102/102 two runs; drawcheck 3-95 'played 2 of 2'; suite 4753/4772,
+   the 16 reds all the base's (ENG-31FIX's); tools 497/498; tierBots 9/9; footBeat.ts byte for byte from 33A; engine.ts adds only
+   setBack/respawnAt/shake. GO 12:04 PM: (1) merge origin/t-eng-33a 06950a06d (one 3-3 pieces line; one writer 'gait'; overlapping giants
+   on one name refused, planted), checkpoint after it; (2) K6 body + camera (stand-in ~5x his height, foot shadows 0.6 s ahead,
+   falling foot = knock-back, camera eases out on the look-back, sideways framing). Budget to 3:03 PM, hard stop 3:33 PM. SQUASH ON
+   MERGE (an 18 MB PNG commit). For 3-3's builder: a stride over ~1/5 of the giant's height reads as crossed sticks.
 4. ART-33 session_01FhBbYMwoKfxfqBzMPJGh66 (Opus high), t-art-33. BLOCKED, $0: every Hugging Face call (its create x3, the lead's own
    status call) waits on a human approval nobody answers and is dropped at a worker restart. Everything else is ready (starts, cut
    script with pivots + a body-plate take, catalog rows, contact script): spec 33 takes ~61 GPU-min ~$2.8 under the $9 cap, giant
