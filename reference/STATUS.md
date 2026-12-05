@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 3:14 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 3:33 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -19,35 +19,23 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
 - The reds now belong to ENG-31FIX (below). After its lock and the 3-1 list re-prove: ONE REL session (Opus xhigh) runs the whole suite
   once on the merged head, each shard its own job; the lead plays 3-1 and 3-2 to the exit; Matt's link republished; his "push".
 
-## Lanes now (4 of 4). Before 2:35 PM: `reference/archive/status/2026-12-05-afternoon.md` (and -morning, -midday)
-1. ENG-31FIX session_01FhBbYKVf8wC2jm4FSrEPUA (Fable high). CODE DONE 3:03 PM: tip d9edd9857 (lead read all 3 commits): 73facf419
-   ratedDraws on the manifest, 4da270b5f declared on kitLib31 alone (3-2's draft rolls as before D), d9edd9857 finishProbe.test's green
-   roll found by its property (seed 3; plant pin 7 gives the 3 reds back). REPORTED: 1-1 --check PASS 161, lock cmp-identical to
-   bcc1e31dc, w3Level batch 53/53, brick/row files 30/30, finishProbe 7/7, CI's tools tests 61/61. REL MERGED d9edd9857 (3634a81cb).
-   Report at 90f377975. Last: its 3-1 --check (f4b9b3b9b, 2 h in: 0 of 100 refused, every listed roll has its climb down). STOP 4:15.
-2. ENG-33B session_01FhBbYKcSSPbNvsR8HNF3DJ (Fable high), t-eng-draw31 3258bec99 (lead read the diff). Layouts 0-7 PASS (4 and 6 too),
-   plant 1 (no ring) red as it should be; glows same picture (max 6 of 255); the ring has no pixel proof (two runs never match; paintTile
-   untouched: ACCEPTED as said). groundSeams test rewritten to the rule + a new RING test with its plant. RULED 3:14: finish layouts 8-10
-   + plant 3, hash ~3:35; GitHub runs the gate drawcheck and the importers. stumps.test: inherited red in a file no workflow runs (the
-   lead first said GitHub runs it: WRONG, corrected 3:16).
-3. ENG-COV31 DONE, ARCHIVED 2:59 PM (Fable high, 2:33-2:59 PM; $8.95 at its 2:50 result line, later turns not read). t-eng-cov31
-   97d190d5c (code 5547b346c): darkChannel (dark stops on dark.ts's reaction + stop, clock-lit rims) and sporeChallenges in score.ts;
-   rows for zone:dark, beat:dark rims, zone:spore, move:creep. coveragecheck PASS (19 stages, 34 pieces), meter tests 68/68, the other
-   18 stages' 108 readings byte-identical (REPORTED; lead read the diff + the scores log). REL merged b3cf23859 (CHECKED by REL: PASS on
-   the merged tree); tip 97d190d5c to merge. FOUND, for a later ruling: creep + ocelot unpriced the day 3-2's draft is listed; no bot
-   waits a spore cloud out; Easy reads harder than Normal at a puff-lit rim (2.32 vs 1.97 bits, the 1.6 s Easy read).
-4. REL-31 session_01FhBbYMz5jhQ7sbzjuEERcL (Opus xhigh). PUSHED 3:06 PM head 3634a81cb (31FIX d9edd9857 + COV31 2272fbece + What's New
-   + timecheck/paintcheck/gates.yml `!cancelled()` + candidate.yml on release-* and t-*). Run 47563445020 (head_sha CHECKED by REL): gates
-   steps tsc .. coveragecheck, roadmapcheck, timecheck ALL green; clipcheck, kbdcheck running. Local on 3634a81cb: build:store PASS,
-   paintcheck 2/3 PASS. 47558867538 ENDED: seedlists (5) CUT at 45 min with 3-1's list 35.3 min in (a time cut, not a result).
-   RULED 3:09 (a)+(b): registrycheck shards by measured CI minutes (3-1 alone in shard 1 of 6) + seedlists timeout 45 -> 90 (a time cap;
-   every seed still checked); committed locally, pushed WITH 33B's hash (~3:35) as one push. Found: split 3-1's one list check (later).
-   What's New 8 lines APPROVED; step 2 movers ACCEPTED (2-6 stills opened by the lead). Report rides in the freeze commit.
-ART-33 archived 2:33 PM ($5.41): painting held until 3-1 and 3-2 are out (the HF allow rule needs Matt's own words).
+## Lanes now (2 of 4). Before 2:35 PM: `reference/archive/status/2026-12-05-afternoon.md` (and -morning, -midday)
+1. REL-31 session_01FhBbYMz5jhQ7sbzjuEERcL (Opus xhigh). FROZEN HEAD c57fcac6f (release-0.10.6): 31FIX d9edd9857 + COV31 + What's New
+   (8 lines APPROVED) + the gates fixes + 33B's draw fix + the minutes-weighted shard plan (3-1 alone in seedlists 1 of 6; cap 45 -> 90,
+   every seed still checked). RECORD RUN 47565268323, head_sha c57fcac6f CHECKED by the lead, started 3:25 PM: seedplan, paintcheck 0
+   and 2 GREEN (CHECKED); the rest running. COV31's docs-only 97d190d5c stays OUT (ruled 3:33: nothing touches the frozen head unless
+   a red needs a fix). Watch: drawcheck's 3-1-sky upright screens (7.24-7.4 vs the 7.5 limit) and seedlists 1's time.
+2. ENG-33B session_01FhBbYKcSSPbNvsR8HNF3DJ (Fable high): its draw fix is in the head (ring of ground squares + cloud glitter on the
+   cached glow). Held until the record run ends (a drawcheck red comes back to it); then archived.
+ENG-31FIX and ENG-COV31: DONE and ARCHIVED. ART-33 archived 2:33 PM: painting held until 3-1 and 3-2 are out.
 
-GITHUB RUN 47558867538 (c5018680a) ENDED failure: tests 1-6 '644/643/0', '893/892/0', '857/856/0', '733/733/0', '820/819/1' (C beat:
-fixed), '808/808/0'; drawcheck green; gates (coveragecheck: fixed), seedlists 1 (1-1: fixed), paintcheck 0+2 (fixed), rolled
-(finishProbe: fixed), seedlists 5 (time cut: re-sharded). Every red has a fix merged or committed. Next run: one push ~3:35.
+THE LEAD'S PLAY on the frozen head (CHECKED, built page, tools/testlink/tapeplay.mjs): smoke OK; 3-1 Normal layout 0 upright DOOR
+REACHED 79.4 s, 0 hearts, 0 lives, drift 0; 3-1 Easy layout 1 sideways DOOR REACHED 94.6 s, 0 hearts, 0 lives, drift 0 (stills sheet
+looked at: dark, glows, puffs, Dot's lines, the door). 3-2 four ways (direct level, key presses on a dev server): running.
+
+FIRST RUN 47558867538 (c5018680a): every red fixed in the frozen head (coveragecheck, 1-1 list, C beat, finishProbe, paintcheck stale
+ids, timecheck, seedlists time cut, the 3-1 draw breaches on layouts 4 and 6). Known reds NOT in CI: validate.test/world1.test (12
+old), mixer/stumps.test (inherited): named in the PR.
 
 MATT 2:15-2:30 PM: "real progress today"; "just make decisions"; "100% urgency ... put expectations out there and meet them"; "scrap
 the engine" rather than perfect it; "solve the WHY"; "use Fable 5.2". The lead decides; only "push" is his.
