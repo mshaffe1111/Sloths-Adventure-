@@ -133,6 +133,10 @@ export interface GeneratedStage {
   fuses?: import('./thread.ts').Fuse[];
   /** the laid amber eye pairs (eyes.ts; scenery far back, run by pieces/eyesPiece.ts) */
   eyes?: import('./eyes.ts').EyePair[];
+  /** the laid frog lines (frogLine.ts; scenery that hops on a walker's footfalls, run by pieces/frogLinePiece.ts) and the scripted
+   *  walkers with no body that write a footfall beat (beatScript.ts, run by pieces/beatScriptPiece.ts) */
+  frogLines?: import('./frogLine.ts').FrogLine[];
+  walkers?: import('./beatScript.ts').BeatScript[];
   /** the ground's look from its world data (gen2 WorldManifest.ground.look): 'bough', drawn as the painted bough (protoArt.ts setGroundLook) */
   groundLook?: 'bough';
   /** rolling nuts and bouncing fruit (any world; rolling.ts RollSpec, run by pieces/rollingPiece.ts), each set off by his x */

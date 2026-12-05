@@ -35,6 +35,8 @@ export const ENGINE_FILES = [
   // (World 3's kit pieces that every later level reuses, ENG-33A: the glowworm thread and its handed beat, the amber eye pair)
   'src/game/thread.ts', 'src/game/threadArt.ts', 'src/game/footBeat.ts', 'src/game/eyes.ts', 'src/game/pieces/threadPiece.ts',
   'src/game/pieces/eyesPiece.ts', 'src/game/pieces/darkLights.ts',
+  // (the frog line and the walker with no body that writes a footfall beat, K7)
+  'src/game/frogLine.ts', 'src/game/frogLineArt.ts', 'src/game/beatScript.ts', 'src/game/pieces/frogLinePiece.ts', 'src/game/pieces/beatScriptPiece.ts',
 ];
 /** gen2's machinery: every .ts below these, unless EXEMPT */
 export const ENGINE_DIRS = ['src/game/gen2/', 'src/game/predators/'];

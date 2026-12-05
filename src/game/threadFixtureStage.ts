@@ -78,6 +78,34 @@ export function threadToyLayout(_setting: Setting): DirectLayout {
   };
 }
 
+/**
+ * THE FROG LINE'S TOY ROW (W3-KIT K7): `?fixture=frogs` or `window.__play('3-95')`, DEV only. One flat floor with sixteen prints 150 px
+ * apart, a WALKER WITH NO BODY on them (beatScript.ts: the toy writes the beat itself: four steps, a stop, three steps, a stop, a stamp,
+ * a stop, three steps, a long stop, and round again), and a line of four frogs behind it on slots 1, 2, 4 and 5 (the empty third is
+ * his place in the line). As the walker's landing reaches the fourteenth print the line scatters to a side pool, one frog staying.
+ */
+export const FROG_FIXTURE_ID = '3-95';
+export const FROG_TOY = {
+  beat: 'toy-walker', every: 0.8, easy: 1.25, from: 5, slots: [1, 2, 4, 5], stay: 1,
+  prints: Array.from({ length: 16 }, (_, i) => 400 + i * 150),
+  moves: [{ stop: 1.5 }, { steps: 4 }, { stop: 2.5 }, { steps: 3 }, { stop: 1.2 }, { stamp: true }, { stop: 1.8 }, { steps: 3 }, { stop: 3 }],
+  pool: { x: 2230, y: TOY_Y.low + 4 },
+} as const;
+
+export function frogToyLayout(_setting: Setting): DirectLayout {
+  const low = TOY_Y.low, T = FROG_TOY;
+  const prints = T.prints.map((x) => ({ x, y: low }));
+  return {
+    width: 3400, height: 1000, spawn: { x: 300, floor: low }, exit: { x: 3200, floor: low },
+    beats: [{
+      name: 'A the frog line', x0: 0, x1: 3400,
+      floors: [{ x0: 0, x1: 3400, y: low }],
+      walkers: [{ beat: T.beat, prints: [...T.prints], from: T.from, every: T.every, easy: T.easy, moves: [...T.moves], loop: true }],
+      frogLines: [{ beat: T.beat, prints, slots: [...T.slots], from: T.from, scatter: { on: { past: T.prints[13] }, pool: { ...T.pool }, stay: T.stay } }],
+    }],
+  };
+}
+
 function devBuild(): boolean {
   try {
     return !!import.meta.env.DEV;
@@ -86,17 +114,24 @@ function devBuild(): boolean {
   }
 }
 
-/** the toy's config: 3-2's (a hand-made World 3 stage), renamed, in no world's list */
-export function threadFixtureLevel(): LevelConfig {
-  return { ...generateAllLevels().find((l) => l.id === '3-2')!, id: THREAD_FIXTURE_ID, miniIndex: 9, unlocked: true } as LevelConfig;
+/** a toy's config: 3-2's (a hand-made World 3 stage), renamed, in no world's list */
+export function threadFixtureLevel(id: string = THREAD_FIXTURE_ID): LevelConfig {
+  return { ...generateAllLevels().find((l) => l.id === '3-2')!, id, miniIndex: 9, unlocked: true } as LevelConfig;
 }
 
-/** the fixture config when the page asks for it (`?fixture=thread`), or null (always null in a shipped build) */
-export const threadFixtureConfig = (which: string | null): LevelConfig | null => (devBuild() && which === 'thread' ? threadFixtureLevel() : null);
-/** the fixture config for its id (window.__play), or null */
-export const threadFixtureFor = (id: string): LevelConfig | null => (devBuild() && id === THREAD_FIXTURE_ID ? threadFixtureLevel() : null);
+/** World 3's toy rows by the page's `?fixture=` word and by stage id */
+const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout }> = {
+  thread: { id: THREAD_FIXTURE_ID, layout: threadToyLayout },
+  frogs: { id: FROG_FIXTURE_ID, layout: frogToyLayout },
+};
+const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 
-/** the toy as the engine's stage on a setting (the tests build it by this; the page through generateStage in a DEV build) */
+/** the fixture config when the page asks for it (`?fixture=thread`, `?fixture=frogs`), or null (always null in a shipped build) */
+export const threadFixtureConfig = (which: string | null): LevelConfig | null => (devBuild() && which && TOYS[which] ? threadFixtureLevel(TOYS[which].id) : null);
+/** the fixture config for one of its ids (window.__play), or null */
+export const threadFixtureFor = (id: string): LevelConfig | null => (devBuild() && toyOf(id) ? threadFixtureLevel(id) : null);
+
+/** a toy as the engine's stage on a setting (the tests build it by this; the page through generateStage in a DEV build) */
 export function buildThreadFixtureStage(config: LevelConfig, difficulty: Setting): GeneratedStage {
-  return layDirect(config, threadToyLayout(difficulty));
+  return layDirect(config, (toyOf(config.id)?.layout ?? threadToyLayout)(difficulty));
 }

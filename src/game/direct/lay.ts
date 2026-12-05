@@ -16,6 +16,8 @@ import type { Zone } from '../zones.ts';
 import type { Collectible, Enemy, LevelConfig, Platform, Rope, Vine } from '../types.ts';
 import { checkThreads, vineOfThread, type Fuse, type Thread } from '../thread.ts';
 import type { EyePair } from '../eyes.ts';
+import { checkFrogLine, type FrogLine } from '../frogLine.ts';
+import { checkBeatScript, type BeatScript } from '../beatScript.ts';
 
 export type Setting = 'normal' | 'easy';
 
@@ -74,6 +76,10 @@ export interface Beat {
   fuses?: Fuse[];
   /** amber eye pairs far back (eyes.ts): scenery, no hit box */
   eyes?: Array<Omit<EyePair, 'id'>>;
+  /** frog lines (frogLine.ts): small frogs that hop a walker's prints on its footfalls; scenery, no hit box */
+  frogLines?: Array<Omit<FrogLine, 'id'>>;
+  /** walkers with no body (beatScript.ts): a footfall beat written from a script, for what is heard and not seen */
+  walkers?: BeatScript[];
 }
 
 export interface DirectLayout {
@@ -96,6 +102,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
   const safeWater: NonNullable<GeneratedStage['safeWater']> = [];
   const kinds = new Set<string>();
   const threads: Thread[] = [], fuses: Fuse[] = [], eyes: EyePair[] = [];
+  const frogLines: FrogLine[] = [], walkers: BeatScript[] = [];
   let pid = 1, cid = 1, lid = 1, eid = 500;
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
   for (const b of L.beats) {
@@ -115,6 +122,8 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
     }
     for (const f of b.fuses ?? []) fuses.push({ ...f });
     for (const e of b.eyes ?? []) eyes.push({ ...e, id: eyes.length + 1 });
+    for (const f of b.frogLines ?? []) frogLines.push({ ...f, id: frogLines.length + 1 });
+    for (const w of b.walkers ?? []) walkers.push({ ...w });
     for (const d of b.dark ?? []) {
       zones.push({
         kind: 'dark', x0: d.x0, x1: d.x1, top: d.floor - 320, bottom: d.floor + 260, baseY: d.floor, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, glow: true,
@@ -145,6 +154,8 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
   pick({ type: 'exit_totem', x: L.exit.x, y: L.exit.floor - SHRINE_UP });
   const badThreads = checkThreads(threads, fuses, (L.clocks ?? []).map((c) => c.id));
   if (badThreads.length) throw new Error(`direct level ${config.id}: ${badThreads.join('; ')}`);
+  const badLines = [...frogLines.flatMap(checkFrogLine), ...walkers.flatMap(checkBeatScript)];
+  if (badLines.length) throw new Error(`direct level ${config.id}: ${badLines.join('; ')}`);
   const proto = {
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
     ...(kinds.size ? { cast: { kinds: [...kinds], traps: [] } } : {}), ...(bushes.length ? { bushes } : {}), ownPetals: true,
@@ -153,7 +164,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
     config: { ...config, levelWidth: L.width, levelHeight: L.height }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: checkpoints.sort((a, b) => a.x - b.x),
     ...(zones.length ? { zones } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
-    ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}),
+    ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     direct: true, proto,
   } as GeneratedStage;
 }
