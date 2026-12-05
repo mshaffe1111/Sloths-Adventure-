@@ -83,6 +83,24 @@ Every claim is CHECKED (by REL-31, how) or REPORTED (by whom). Logs are in `logs
   - rolled: failure;
   - seedlists 5 (1-4, 1-8, 2-4, 3-1): see the final table.
 
+## CI time limit (step 4b; the lead's ruling 12-05, (a)+(b))
+- Run 47558867538's 'gates / seedlists (5)' was CANCELLED at its 45-min cap, so it is a time cut, not a result. From its log timestamps:
+  - 1-4 PASS in 1.8 min;
+  - 1-8 PASS in 0.6 min;
+  - 2-4 PASS in 6.8 min;
+  - then `seedlist.ts 3-1 --check` ran from 2:30:06 to 3:05:26 PM ET (35.3 min) and was still not done.
+- (b) tools/engine/registrycheck.ts weighs each list by its measured CI minutes (CI_LIST_MINUTES, from that run; 1-1, 2-1 and 2-6
+  from main's deploy run 46190342997).
+  - A list of 20+ minutes checks in a shard alone (LONE_LIST_MINUTES).
+  - shardCount counts those shards, and the split stays deterministic.
+  - `registrycheck.ts --shards --print`: 6 shards. 3-1 is alone (36 min, a floor); 1-6 is alone (13.9); the other four run 8.4-9.2 min.
+  - registrycheck.test.ts has a new test: 3-1 is alone on the real index, plus planted cases (a slow list alone; with no room, it shares).
+- (a) seedlists' timeout-minutes 45 -> 90, with the reason in gates.yml. It is a time cap: every listed seed is still checked.
+
+## Found (for after the release)
+- 3-1's single list check takes 35+ min on a GitHub runner, and that is the real slowness. Splitting one list's seeds across shards is a
+  named engine job for after the release (the lead, 12-05).
+
 ## Lessons applied (RULES.md)
 - Truth (rule 1): every line here says CHECKED or REPORTED, and three message times I typed ahead of the clock were corrected the
   same hour.
