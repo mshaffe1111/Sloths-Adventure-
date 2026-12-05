@@ -137,7 +137,8 @@ export function threadDx(t: Pick<Thread, 'top' | 'bottom' | 'hang'>, y: number, 
 
 /** where its glowworms hang: their heights down the thread, from under its tie to its tail (the same list every time: no roll) */
 export function threadWorms(t: Pick<Thread, 'top' | 'bottom' | 'hang'>): number[] {
-  const y0 = t.top - threadHang(t) + THREAD.gap * 0.6, n = Math.max(1, Math.floor((t.bottom - y0) / THREAD.gap));
+  // (the first hangs under the stretch where the thread comes down out of the dark: threadArt.ts FADE)
+  const y0 = t.top - threadHang(t) + THREAD.gap * 2.6, n = Math.max(1, Math.floor((t.bottom - y0) / THREAD.gap));
   const out: number[] = [];
   for (let i = 0; i <= n; i++) out.push(y0 + ((t.bottom - 4 - y0) * i) / n);
   return out;

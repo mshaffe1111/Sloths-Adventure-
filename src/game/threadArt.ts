@@ -3,18 +3,21 @@
  * lit / gold: the lead's Hugging Face job). Drawn at that size against Pokey's 89 px: a strand his paws close round, a glowworm every
  * 17 px a little to one side then the other, a knot a paw wide.
  *
- * Cheap by rule (PERFORMANCE-RULES §8): no gradient, no shadow, no picture. A thread is one stroke and at most five fills whatever its
- * length (every glowworm of one state goes into ONE path), and nothing is made per frame but the path itself.
+ * Cheap by rule (PERFORMANCE-RULES §8): no gradient, no shadow, no picture. A thread is at most eight strokes and three fills whatever
+ * its length (the strand, its top fading in, the lit part's glow as two wide soft strokes, then every glowworm of one state in ONE
+ * path), and nothing is made per frame but the paths themselves.
  */
 import { THREAD, threadDx, threadHang, threadKnots, threadWorms, type Thread, type ThreadLook } from './thread.ts';
 
-/** a look's colours: the strand, a glowworm's body and the soft halo round it */
-const TONE: Record<ThreadLook, { strand: string; worm: string; halo: string }> = {
-  dark: { strand: 'rgba(96, 124, 122, 0.55)', worm: 'rgba(118, 150, 146, 0.75)', halo: 'rgba(0,0,0,0)' },
-  lit: { strand: 'rgba(150, 232, 208, 0.8)', worm: 'rgb(206, 255, 232)', halo: 'rgba(120, 255, 205, 0.2)' },
-  gold: { strand: 'rgba(240, 206, 120, 0.85)', worm: 'rgb(255, 240, 176)', halo: 'rgba(255, 206, 96, 0.24)' },
+/** a look's colours: the strand, a glowworm's body, the soft glow along a lit thread (drawn twice, wide then narrow) and its knots */
+const TONE: Record<ThreadLook, { strand: string; worm: string; glow: string; knot: string }> = {
+  dark: { strand: 'rgb(74, 98, 96)', worm: 'rgb(104, 134, 130)', glow: 'rgba(0,0,0,0)', knot: 'rgb(84, 108, 104)' },
+  lit: { strand: 'rgb(118, 214, 188)', worm: 'rgb(222, 255, 240)', glow: 'rgba(110, 255, 205, 0.13)', knot: 'rgb(112, 196, 172)' },
+  gold: { strand: 'rgb(226, 188, 104)', worm: 'rgb(255, 244, 196)', glow: 'rgba(255, 204, 92, 0.15)', knot: 'rgb(214, 170, 84)' },
 };
-const FLASH = { worm: 'rgb(255, 255, 255)', halo: 'rgba(214, 255, 240, 0.34)' };
+const FLASH = { strand: 'rgb(226, 255, 244)', worm: 'rgb(255, 255, 255)', glow: 'rgba(214, 255, 240, 0.2)' };
+/** the top of a thread comes down out of the dark: its first FADE px are drawn in steps from nothing (it never ends in a cut line) */
+const FADE = 40, FADE_STEPS = [0.18, 0.42, 0.7] as const;
 
 /** what the piece knows of a thread this frame */
 export interface ThreadShow {
@@ -32,82 +35,95 @@ export interface ThreadShow {
 }
 
 const TAU = Math.PI * 2;
+/** the strand's points this frame, reused (x, y pairs: its tie, each glowworm's height, its tail) */
+const PX: number[] = [], PY: number[] = [];
 
 /** draw one thread (world px) */
 export function drawThread(ctx: CanvasRenderingContext2D, th: Thread, s: ThreadShow): void {
   const y0 = th.top - threadHang(th);
   const worms = threadWorms(th);
-  const base = TONE[th.look];
-  const woke = TONE[s.to];
   const flash = s.flash > 0.02;
+  const base = TONE[th.look];
+  // (what a glowworm turns as the fuse passes it: a dark thread's `to`; a lit or gold thread is its own look from the start)
+  const woke = flash ? { ...TONE[th.look === 'dark' ? s.to : th.look], ...FLASH } : TONE[th.look === 'dark' ? s.to : th.look];
+  const isLit = (y: number) => flash || th.look !== 'dark' || s.lit(y);
+  let n = 0;
+  PX[n] = th.x; PY[n++] = y0 + FADE;
+  for (const y of worms) { PX[n] = th.x + threadDx(th, y, s.a, s.heldY); PY[n++] = y; }
+  PX[n] = th.x + threadDx(th, th.bottom, s.a, s.heldY); PY[n++] = th.bottom;
   ctx.save();
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
 
-  // the strand: tied at the roof, through every glowworm's height, to its tail
-  ctx.beginPath();
-  ctx.moveTo(th.x, y0);
-  for (const y of worms) ctx.lineTo(th.x + threadDx(th, y, s.a, s.heldY), y);
-  ctx.lineTo(th.x + threadDx(th, th.bottom, s.a, s.heldY), th.bottom);
-  const anyLit = th.look !== 'dark' || worms.some((y) => s.lit(y));
-  ctx.strokeStyle = anyLit && (th.look !== 'dark' || s.lit(worms[worms.length - 1])) ? (th.look === 'dark' ? woke.strand : base.strand) : base.strand;
+  // the strand, in its sleeping tone: its top fading in out of the dark, then down through every glowworm to its tail
+  ctx.strokeStyle = base.strand;
   ctx.lineWidth = THREAD.strand;
+  for (let k = 0; k < FADE_STEPS.length; k++) {
+    ctx.globalAlpha = FADE_STEPS[k];
+    ctx.beginPath();
+    ctx.moveTo(th.x, y0 + (FADE * k) / FADE_STEPS.length);
+    ctx.lineTo(th.x, y0 + (FADE * (k + 1)) / FADE_STEPS.length);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  ctx.beginPath();
+  ctx.moveTo(PX[0], PY[0]);
+  for (let i = 1; i < n; i++) ctx.lineTo(PX[i], PY[i]);
   ctx.stroke();
 
-  // the glowworms, each state in one path: the halos of the lit ones, then the lit bodies, then the sleeping ones
-  const at = (i: number): [number, number, boolean] => {
-    const y = worms[i];
-    return [th.x + threadDx(th, y, s.a, s.heldY) + (i % 2 ? THREAD.side : -THREAD.side), y, th.look !== 'dark' || s.lit(y)];
-  };
-  const breathe = (i: number) => 0.88 + 0.12 * Math.sin(s.t * 2.1 + i * 1.7 + th.id);
-  const tone = th.look === 'dark' ? woke : base;
-  let n = 0;
+  // its lit part (all of a lit thread; of a fused one, as far as the front has run): a soft glow along it, then the strand awake
+  let any = false;
   ctx.beginPath();
-  for (let i = 0; i < worms.length; i++) {
-    const [x, y, lit] = at(i);
-    if (!lit && !flash) continue;
-    const r = THREAD.worm * 2.5 * (lit ? breathe(i) : 0.7);
-    ctx.moveTo(x + r, y);
-    ctx.arc(x, y, r, 0, TAU);
-    n++;
+  for (let i = 1, pen = false; i < n; i++) {
+    const lit = isLit(PY[i]);
+    if (lit && !pen) ctx.moveTo(PX[i - 1], Math.max(PY[i - 1], PY[i] - THREAD.gap));
+    if (lit) { ctx.lineTo(PX[i], PY[i]); any = true; }
+    pen = lit;
   }
-  if (n) {
-    ctx.fillStyle = flash ? FLASH.halo : tone.halo;
-    ctx.fill();
+  if (any) {
+    ctx.strokeStyle = woke.glow;
+    ctx.lineWidth = THREAD.worm * 5.2;
+    ctx.stroke();
+    ctx.lineWidth = THREAD.worm * 2.9;
+    ctx.stroke();
+    ctx.strokeStyle = woke.strand;
+    ctx.lineWidth = THREAD.strand;
+    ctx.stroke();
   }
-  n = 0;
-  ctx.beginPath();
-  for (let i = 0; i < worms.length; i++) {
-    const [x, y, lit] = at(i);
-    if (!lit && !flash) continue;
-    // (a glowworm: a short bead hanging on its own silk, longer than wide)
-    ctx.moveTo(x + THREAD.worm * 0.62, y);
-    ctx.ellipse(x, y, THREAD.worm * 0.62, THREAD.worm, 0, 0, TAU);
-    n++;
-  }
-  if (n) {
-    ctx.fillStyle = flash ? FLASH.worm : tone.worm;
-    ctx.globalAlpha = flash ? 0.55 + 0.45 * s.flash : 1;
+
+  // the glowworms, each state in one path: awake (each breathing a little, on its own count), then asleep
+  const side = (i: number) => (i % 2 ? THREAD.side : -THREAD.side);
+  if (any) {
+    ctx.beginPath();
+    for (let i = 0; i < worms.length; i++) {
+      if (!isLit(worms[i])) continue;
+      const x = PX[i + 1] + side(i), y = worms[i], b = 0.86 + 0.14 * Math.sin(s.t * 2.1 + i * 1.7 + th.id);
+      // (a glowworm: a short bead on its own silk, longer than wide)
+      ctx.moveTo(x + THREAD.worm * 0.6 * b, y);
+      ctx.ellipse(x, y, THREAD.worm * 0.6 * b, THREAD.worm * b, 0, 0, TAU);
+    }
+    ctx.fillStyle = woke.worm;
+    ctx.globalAlpha = flash ? 0.6 + 0.4 * s.flash : 1;
     ctx.fill();
     ctx.globalAlpha = 1;
   }
   if (th.look === 'dark' && !flash) {
-    n = 0;
+    let asleep = false;
     ctx.beginPath();
     for (let i = 0; i < worms.length; i++) {
-      const [x, y, lit] = at(i);
-      if (lit) continue;
+      if (isLit(worms[i])) continue;
+      const x = PX[i + 1] + side(i), y = worms[i];
       ctx.moveTo(x + THREAD.worm * 0.5, y);
       ctx.ellipse(x, y, THREAD.worm * 0.5, THREAD.worm * 0.8, 0, 0, TAU);
-      n++;
+      asleep = true;
     }
-    if (n) {
+    if (asleep) {
       ctx.fillStyle = base.worm;
       ctx.fill();
     }
   }
 
-  // its knots: a paw-wide hold, in the strand's own tone
+  // its knots: a paw-wide hold, in the strand's own tone (awake once the front has passed the lowest)
   const knots = threadKnots(th);
   if (knots.length) {
     ctx.beginPath();
@@ -116,8 +132,7 @@ export function drawThread(ctx: CanvasRenderingContext2D, th: Thread, s: ThreadS
       ctx.moveTo(x + THREAD.knot / 2, y);
       ctx.ellipse(x, y, THREAD.knot / 2, THREAD.knot * 0.42, 0, 0, TAU);
     }
-    const litKnots = th.look !== 'dark' || s.lit(knots[knots.length - 1]);
-    ctx.fillStyle = th.look === 'dark' ? (litKnots ? 'rgb(112, 196, 172)' : 'rgb(84, 108, 104)') : th.look === 'gold' ? 'rgb(214, 170, 84)' : 'rgb(112, 196, 172)';
+    ctx.fillStyle = isLit(knots[knots.length - 1]) ? woke.knot : base.knot;
     ctx.fill();
   }
   ctx.restore();
