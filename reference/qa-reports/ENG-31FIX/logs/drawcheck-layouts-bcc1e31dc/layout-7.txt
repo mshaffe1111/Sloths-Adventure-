@@ -1,0 +1,68 @@
+draw check: 3-1, 3-1-sky at q0, upright and sideways, 4 spots each, listed layout 7
+[port 18:57:03] 3-1 port 84s 4 spots, 32 counted frames, 135 sites 
+[land 18:57:17] 3-1 land 97s 4 spots, 34 counted frames, 148 sites 
+[port 18:58:32] 3-1-sky port 89s 4 spots, 32 counted frames, 175 sites 
+[land 18:58:37] 3-1-sky land 80s 4 spots, 32 counted frames, 138 sites 
+
+✓ 3-1 port
+    gradients 0.25 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.38 (limit 7.5)
+    drawImageCalls 174.13 (limit 400)
+    fillStrokeCalls 825.00 (limit 1800)
+    clips 3.00 (limit 19)
+    shrunkOver2_5x 5.25 (limit 32)
+  note shrunkOver2_5x 5.25 at spot 2 (x 635) (reported; fails over 32)
+      src/game/zoneArt.ts:205 (drawCloud) 1.31/frame  | ctx.drawImage(pic, x - r, y - r, r * 2, r * 2);
+      src/game/protoArt.ts:979 (drawBranchArt) 1.00/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+✓ 3-1-sky port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.96 (limit 7.5)
+    drawImageCalls 240.88 (limit 400)
+    fillStrokeCalls 1144.25 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 15.63 (limit 32)
+  note shrunkOver2_5x 15.63 at spot 0 (x 762) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 3.75/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/envPlants.ts:70 (glowDot) 3.34/frame  | ctx.drawImage(pic, x - rad, y - rad, rad * 2, rad * 2);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.50/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+      src/game/scenery.ts:2633 (renderWeather) 0.41/frame  | ctx.drawImage(pic, x - R * 2.2, y - R * 2.2, R * 4.4, R * 4.4);
+✓ 3-1 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.77 (limit 7.5)
+    drawImageCalls 187.75 (limit 400)
+    fillStrokeCalls 785.00 (limit 1800)
+    clips 4.00 (limit 19)
+    shrunkOver2_5x 14.38 (limit 32)
+  note shrunkOver2_5x 14.38 at spot 1 (x 393) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 5.97/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/envPlants.ts:70 (glowDot) 2.21/frame  | ctx.drawImage(pic, x - rad, y - rad, rad * 2, rad * 2);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.24/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.15/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 3-1-sky land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.58 (limit 7.5)
+    drawImageCalls 206.50 (limit 400)
+    fillStrokeCalls 985.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 8.00 (limit 32)
+  note shrunkOver2_5x 8.00 at spot 3 (x 640) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 4.44/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/envPlants.ts:70 (glowDot) 1.50/frame  | ctx.drawImage(pic, x - rad, y - rad, rad * 2, rad * 2);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.25/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+      src/game/scenery.ts:2625 (renderWeather) 0.03/frame  | ctx.drawImage(pic, x - R * 2.2, y - R * 2.2, R * 4.4, R * 4.4);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (198 s; raw results in /tmp/drawcheck-dnZ4yB)
+EXIT 0

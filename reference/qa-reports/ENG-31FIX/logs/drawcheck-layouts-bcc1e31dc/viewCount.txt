@@ -1,0 +1,10 @@
+HEAD bcc1e31dc
+list index 4 seed 18: 214 pieces; view at cam (-44, 4464) 880x400: {"solid:bough:branch":10}; zones {"spore":2,"dark":1}
+  the densest 880x400 view down the stage (cam x 136): 13 boughs at cam y 2480
+list index 6 seed 36171: 208 pieces; view at cam (45, 10142) 880x400: {"solid:bank:moss_stone":3,"solid:bough:branch":6}; zones {"dark":1}
+  the densest 880x400 view down the stage (cam x 136): 11 boughs at cam y 2480
+BASE eeab43867 (the same seeds at the old list's index; the same camera)
+list index 5 seed 18: 181 pieces; view at cam (-44, 4464) 880x400: {"solid:bough:branch":10}; zones {"spore":2,"dark":1}
+  the densest 880x400 view down the stage (cam x 136): 13 boughs at cam y 2480
+list index 7 seed 28: 186 pieces; view at cam (45, 10142) 880x400: {"solid:bank:moss_stone":2,"solid:bough:branch":3,"solid:bank:log":1}; zones {"dark":1}
+  the densest 880x400 view down the stage (cam x 136): 12 boughs at cam y 2480

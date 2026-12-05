@@ -1,0 +1,25 @@
+seed 181 normal: finished false; 141 pieces reached; lowest y 8657
+  section 14 w3-31-sig-fungus-steps (node n13): entry {"x":95,"y":8531} exit {"x":828,"y":8901}
+  #115 x 27..207 y 8357 solid REACHED by jump left from #179
+  #163 x 863..1043 y 8404 solid REACHED by jump left from #207
+  #185 x 1043..1164 y 8404 solid REACHED by walk left from #207
+  #207 x 1164..1280 y 8404 solid REACHED by walk right from #194
+  #116 x 345..525 y 8471 solid REACHED by jump right from #115
+  #164 x 525..642 y 8471 solid REACHED by step off right from #113
+  #180 x 642..763 y 8471 solid REACHED by walk right from #113
+  #117 x 0..95 y 8531 solid REACHED by walk left from #57
+  #57 x 95..274 y 8531 solid REACHED by step off right from #115
+  #165 x 459..639 y 8644 solid REACHED by walk right from #58
+  #195 x 639..929 y 8644 solid REACHED by walk right from #180
+  #196 x 929..1157 y 8644 solid REACHED by walk right from #195
+  #211 x 1157..1280 y 8644 solid REACHED by walk right from #196
+  #58 x 283..456 y 8657 solid REACHED by walk right from #115
+  #59 x 465..642 y 8778 solid
+  #60 x 652..828 y 8901 solid
+  #186 x 0..48 y 8944 solid
+  #138 x 48..169 y 8944 solid
+  #118 x 169..349 y 8944 solid
+  #119 x 349..531 y 8944 solid
+  #121 x 762..942 y 9074 solid
+  vine #18 x 115 8184..8357 tree_climb
+  vine #19 x 854 8901..9074 tree_climb

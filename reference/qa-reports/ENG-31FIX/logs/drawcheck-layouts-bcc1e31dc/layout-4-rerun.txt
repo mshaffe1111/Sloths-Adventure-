@@ -1,0 +1,36 @@
+draw check: 3-1 at q0, upright and sideways, 4 spots each, listed layout 4
+[port 19:10:52] 3-1 port 105s 4 spots, 32 counted frames, 143 sites 
+[land 19:10:56] 3-1 land 110s 4 spots, 33 counted frames, 146 sites 
+
+✓ 3-1 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.08 (limit 7.5)
+    drawImageCalls 171.75 (limit 400)
+    fillStrokeCalls 817.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 16.00 (limit 32)
+  note shrunkOver2_5x 16.00 at spot 2 (x 50) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 3.50/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/zoneArt.ts:205 (drawCloud) 2.00/frame  | ctx.drawImage(pic, x - r, y - r, r * 2, r * 2);
+✗ 3-1 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.69 (limit 7.5)
+    drawImageCalls 205.67 (limit 400)
+    fillStrokeCalls 846.00 (limit 1800)
+    clips 4.00 (limit 19)
+    shrunkOver2_5x 39.00 (limit 32)
+  ✗ shrunkOver2_5x 39.00 at spot 2 (x 50) > limit 32
+      src/game/zoneArt.ts:205 (drawCloud) 7.36/frame  | ctx.drawImage(pic, x - r, y - r, r * 2, r * 2);
+      src/game/protoArt.ts:979 (drawBranchArt) 5.70/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/envPlants.ts:70 (glowDot) 2.18/frame  | ctx.drawImage(pic, x - rad, y - rad, rad * 2, rad * 2);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.24/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.24/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+FAIL: 1 breach(es) (145 s; raw results in /tmp/drawcheck-Erlg4q)
+EXIT 1

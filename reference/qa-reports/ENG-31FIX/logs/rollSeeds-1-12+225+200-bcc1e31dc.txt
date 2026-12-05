@@ -1,0 +1,16 @@
+seed 1: refused [normal: clean | list finish probe: the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 1768 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 686)] [easy: clean | list finish probe: the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 1768 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 686)]
+seed 2: refused [normal: clean | list finish probe: no way to the exit (normal): 185 pieces reached with the climb down, the lowest the floor at y 10480 (piece #127)] [easy: clean | list finish probe: no way to the exit (normal): 185 pieces reached with the climb down, the lowest the floor at y 10480 (piece #127)]
+seed 3: KEPT [normal: clean] [easy: clean]
+seed 4: KEPT [normal: clean] [easy: clean]
+seed 5: refused [normal: clean | list finish probe: the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 1771 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 262)] [easy: clean | list finish probe: the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 1771 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 262)]
+seed 6: KEPT [normal: clean] [easy: clean]
+seed 7: refused [normal: clean | list finish probe: no way to the exit (normal): 135 pieces reached with the climb down, the lowest the floor at y 8823 (piece #63)] [easy: clean | list finish probe: no way to the exit (normal): 135 pieces reached with the climb down, the lowest the floor at y 8823 (piece #63)]
+seed 8: KEPT [normal: clean] [easy: clean]
+seed 9: KEPT [normal: clean] [easy: clean]
+seed 10: KEPT [normal: clean] [easy: clean]
+seed 11: KEPT [normal: clean] [easy: clean]
+seed 12: KEPT [normal: clean] [easy: clean]
+seed 225: KEPT [normal: clean] [easy: clean]
+seed 200: KEPT [normal: clean] [easy: clean]
+ROLLSEEDS counts: 14 seeds, 10 kept by the list's rule
+EXIT 0

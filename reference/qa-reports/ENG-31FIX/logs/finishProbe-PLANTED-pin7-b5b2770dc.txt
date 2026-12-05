@@ -1,0 +1,113 @@
+TAP version 13
+# Subtest: the probe judges a down tower only
+ok 1 - the probe judges a down tower only
+  ---
+  duration_ms: 9036.399054
+  type: 'test'
+  ...
+# Subtest: RED: a 3-1 roll (normal) with no way to the exit, even with the climb down, found by that property: refused by name
+ok 2 - RED: a 3-1 roll (normal) with no way to the exit, even with the climb down, found by that property: refused by name
+  ---
+  duration_ms: 41203.072399
+  type: 'test'
+  ...
+# Subtest: RED (the introduce): a roll of 3-1's kit before beat 2's stone floor whose first closed floor has a hurt bed under it, found by that property: refused by name
+ok 3 - RED (the introduce): a roll of 3-1's kit before beat 2's stone floor whose first closed floor has a hurt bed under it, found by that property: refused by name
+  ---
+  duration_ms: 114117.569628
+  type: 'test'
+  ...
+# Subtest: RED (the introduce, the view): the green roll on the real kit with his landing on that storey moved 400 px from the trunk: its top is off the upright view
+not ok 4 - RED (the introduce, the view): the green roll on the real kit with his landing on that storey moved 400 px from the trunk: its top is off the upright view
+  ---
+  duration_ms: 7806.026322
+  type: 'test'
+  location: '/home/user/wt-f/tools/engine/finishProbe.test.ts:129:1'
+  failureType: 'testCodeFailure'
+  error: 'seed 7: the roll has a first closed floor left by a climb down'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-f/tools/engine/finishProbe.test.ts:136:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: in ONE process each setting is the setting played (Normal, Easy, Normal)
+not ok 5 - in ONE process each setting is the setting played (Normal, Easy, Normal)
+  ---
+  duration_ms: 12933.79414
+  type: 'test'
+  location: '/home/user/wt-f/tools/engine/finishProbe.test.ts:143:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(runs.every((r) => r.finished))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-f/tools/engine/finishProbe.test.ts:147:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: GREEN: the green 3-1 roll (normal) finishes with the climb down, is not refused, and its first closed floor is reported
+not ok 6 - GREEN: the green 3-1 roll (normal) finishes with the climb down, is not refused, and its first closed floor is reported
+  ---
+  duration_ms: 6535.117444
+  type: 'test'
+  location: '/home/user/wt-f/tools/engine/finishProbe.test.ts:151:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    no way to the exit (normal): 135 pieces reached with the climb down, the lowest the floor at y 8823 (piece #63)
+    + actual - expected
+    
+    + [
+    +   'no way to the exit (normal): 135 pieces reached with the climb down, the lowest the floor at y 8823 (piece #63)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'no way to the exit (normal): 135 pieces reached with the climb down, the lowest the floor at y 8823 (piece #63)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-f/tools/engine/finishProbe.test.ts:154:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: GREEN: the green 3-1 roll (easy) finishes with the climb down, is not refused, and its first closed floor is reported
+ok 7 - GREEN: the green 3-1 roll (easy) finishes with the climb down, is not refused, and its first closed floor is reported
+  ---
+  duration_ms: 11862.21295
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 4
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 208747.932924
+EXIT 1

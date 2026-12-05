@@ -1,0 +1,1 @@
+STOPPED BY PID at 2:39 PM ET after 3 min, on the lead's word: the f4b9b3b9b run (logs/list31-check-f4b9b3b9b.txt) is the one kept; the fix builds 3-1 as bcc1e31dc does (the lock, CHANGED 0).

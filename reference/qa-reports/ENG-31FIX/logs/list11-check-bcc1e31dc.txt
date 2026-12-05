@@ -1,0 +1,18 @@
+/home/user/wt-e/src/game/gen2/pipeline.ts:2625
+      throw new Error(`gen2 ${budget.id}: no section fits node ${n.id} (${n.phase})${spent ? `: the pool is spent (${spent} that fit are laid already, slot ${i + 1})` : ''}`);
+            ^
+
+Error: gen2 1-1: no section fits node n8 (ketsu): the pool is spent (1 that fit are laid already, slot 9)
+    at choose (/home/user/wt-e/src/game/gen2/pipeline.ts:2625:13)
+    at layStage (/home/user/wt-e/src/game/gen2/pipeline.ts:2911:55)
+    at assemble (/home/user/wt-e/src/game/gen2/pipeline.ts:4476:16)
+    at buildRolledOn (/home/user/wt-e/src/game/gen2/pipeline.ts:5389:15)
+    at <anonymous> (/home/user/wt-e/src/game/gen2/pipeline.ts:5277:44)
+    at withSetting (/home/user/wt-e/src/game/settingDials.ts:45:12)
+    at buildRolled (/home/user/wt-e/src/game/gen2/pipeline.ts:5277:10)
+    at buildGen2StageOn (/home/user/wt-e/src/game/gen2/pipeline.ts:5226:14)
+    at <anonymous> (/home/user/wt-e/src/game/gen2/pipeline.ts:5219:44)
+    at withSetting (/home/user/wt-e/src/game/settingDials.ts:45:12)
+
+Node.js v22.23.5
+EXIT 1

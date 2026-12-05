@@ -1,0 +1,29 @@
+seed 65 normal: finished false; 161 pieces reached; lowest y 9889
+  section 15 w3-31-sig-puff-drop (node n13): entry {"x":835,"y":9358} exit {"x":134,"y":9705}
+  section 16 w3-31-sig-root-gap (node n13): entry {"x":88,"y":10052} exit {"x":853,"y":10271}
+  #157 x 405..585 y 9471 solid REACHED by walk left from #62
+  #156 x 175..355 y 9585 solid REACHED by walk left from #112
+  #63 x 361..621 y 9602 solid REACHED by step off left from #62
+  #114 x 621..949 y 9602 solid REACHED by jump left from #182
+  #130 x 949..1052 y 9602 solid REACHED by walk left from #182
+  #182 x 1052..1234 y 9602 solid REACHED by walk left from #198
+  #198 x 1234..1256 y 9602 solid REACHED by jump right from #181
+  #64 x 134..348 y 9705 solid REACHED by step off left from #156
+  #116 x 31..195 y 9878 solid REACHED by jump left from #112
+  #161 x 204..274 y 9878 solid REACHED by walk right from #116
+  #117 x 282..555 y 9889 solid REACHED by jump right from #116
+  #115 x 555..735 y 9889 solid REACHED by walk right from #117
+  #159 x 735..1063 y 9889 solid REACHED by walk right from #115
+  #169 x 1063..1166 y 9889 solid REACHED by walk right from #159
+  #189 x 1166..1280 y 9889 solid REACHED by jump right from #159
+  #118 x 0..88 y 10052 solid
+  #65 x 88..297 y 10052 solid
+  #160 x 669..849 y 10176 solid
+  #183 x 997..1177 y 10176 solid
+  #193 x 1177..1280 y 10176 solid
+  #66 x 310..526 y 10271 solid
+  #67 x 615..853 y 10271 solid
+  #68 x 526..615 y 10341 solid
+  #184 x 868..1048 y 10349 solid
+  vine #20 x 108 9705..9878 tree_climb
+  vine #21 x 879 10271..10349 tree_climb
