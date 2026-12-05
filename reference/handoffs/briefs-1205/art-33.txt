@@ -1,0 +1,40 @@
+ART-33: the painted art for 3-3's new pieces: the giant ground sloth first, then the glowworm thread and the eye blink. Art lane, clock on.
+Sloths Rainforest Adventures is a phone-first side-scrolling sloth platformer (hero: Pokey, a sloth). Matt builds World 3 one level at a
+time. 3-3 (inspired by Inside): Pokey moves only while a giant moves and freezes when it stops; at the end the glowworms wake and we see
+it is an ANCIENT GIANT GROUND SLOTH, mossy, blind, gentle claws, five times Pokey's height; its last stamp breaks a packed mud wall.
+This is the riskiest art we have made: a creature that big, in parts, has never been made on Hugging Face here. If it fails, say so early.
+
+READ FIRST, nothing else unless the job needs it:
+1. `git fetch origin ccr-30301e37-pzupmq && git show FETCH_HEAD:reference/RULES.md` (the art rules are in "What carries over").
+2. `git show 93a3470db:reference/plans/W3-KIT.md` section 2 (3-3's rows and GPU-minute guesses) and rows K3, K4, K6.
+3. `git show origin/t-board-33:reference/design/v2/3-3.md` section 4 'P2' parts b, c, e (what the giant does and must look like).
+4. How the last art jobs were run, start to finish: origin/t-art-w3cap reference/qa-reports/ART-W3CAP/REPORT.md and
+   reference/art/HF-SPEND.md (rows 2026-11-30 to 12-02: paste-up starts from the game's OWN art, Qwen-Image-Edit-2511 img2img in ONE
+   Hugging Face sandbox, --forward-hf-token, cut, catalog rows, stills; tools/art/hfnext/, tools/art/hfw3cap/, tools/art/hfw3trunk/).
+Base: origin/t-eng-reds at eeab43867. Branch: t-art-33 (new). Art, tools, catalog rows and the inventory only: NO engine code.
+Never force-push. Push after every checkpoint.
+
+THE MONEY: the lead's cap is $9 for this job (giant $7, thread $1.5, eye blink $0.5), ONE sandbox at a time, terminated the minute a
+batch is back. Before the first sandbox, add the job's header row to reference/art/HF-SPEND.md (balance ~$35.6, $10 stays in
+reserve); after each sandbox, its row (start and end from `date`, minutes, cost) and the running balance. THE HUGGING FACE TOKEN IS
+NEVER WRITTEN ANYWHERE: not in code, files, commits, messages or logs; the sandbox gets it only through --forward-hf-token.
+
+THE PICTURES, in this order
+1. THE GIANT, side view, facing right, one consistent animal: a DARK rim-lit version (blue-green glowworm light catching its edges) and
+   a FULLY LIT version of the same pose (the reveal). Built so ENG-33B's code can move it in parts: body, head, four legs (near legs
+   drawn IN FRONT of Pokey, far legs behind), tail, each cut with its pivot point recorded. Extra paintings only where a part's turn
+   cannot fake it: the head turned toward the viewer (the look-back) and the whole animal lying down asleep. Size it against Pokey from
+   src/game/art/inventory.ts: about five times his height standing.
+   STOP AFTER THE FIRST TAKES (before cutting): push a contact sheet at phone size beside Pokey and send it to the lead. The lead
+   looks, and shows Matt, before you cut. Then its 3-claw mud prints (as wide as Pokey is tall) and the packed mud wall whole and broken.
+2. THE GLOWWORM THREAD: a hanging thread of glowworms that repeats along its length: dark, lit, gold; plain and knotted (ENG-33A
+   draws it in code until yours lands: match its size).
+3. THE EYE BLINK: the catalog's w3-props#catEyes (one pose) given half and shut frames that match it.
+For each: catalog rows (CATALOG-MASTER and the emitted inventory, the inventory test's count), and stills at phone size, upright and
+sideways, beside Pokey, pushed for the lead. A take that fails the look is named and not used; never thinned to save money.
+NOT YOURS: engine code (ENG-33A, ENG-33B and ENG-31FIX run beside you), 3-3's level, Dot and Pokey's lines, any Gemini sheet.
+
+REPORT: reference/qa-reports/ART-33/REPORT.md, one page, exact next step at the top; CHECKED or REPORTED on every claim; the money
+spent against the cap. Times in Eastern from `TZ=America/New_York date` in the same command that writes them, never typed.
+CLOCK: budget 3 h. Checkpoint to the lead at 45 min (send_message to the session that started you) and at the giant's first takes.
+Hard stop at 4 h: terminate any sandbox, push, exact next step at the top. Wake every 8 minutes while a sandbox runs.
