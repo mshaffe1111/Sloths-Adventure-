@@ -25,7 +25,7 @@
  * is taken at the end of the story), it lowers its head and sniffs, walks off, and its last footfall is a stamp that breaks the wall
  * piece it is pointed at; it walks on out and is gone.
  *
- * Its footfalls are the beat other pieces read (footfalls.ts). Pure (no canvas, no engine): pieces/gaitPiece.ts runs it on the piece
+ * Its footfalls are the beat other pieces read (footBeat.ts, by the name its data gives). Pure (no canvas, no engine): pieces/gaitPiece.ts runs it on the piece
  * hook. No stage id, world number, seed or x: a stage's data says where it walks.
  */
 
@@ -66,7 +66,7 @@ export interface GaitSet {
   tell: number;
   /** s before a stop's end the listen window shuts */
   shut: number;
-  /** misses spared on this stretch before one costs (a rumble; footfalls.flashAt) */
+  /** misses spared on this stretch before one costs (a rumble; the beat's `flashes`) */
   spare: number;
   /** s it stands after a stamp before the stop goes on, and the least it then listens (once he has had the grace again): a stop that
    *  holds for a stamp always listens again after it, so a thumb held down is stamped again and never walks on */
@@ -93,6 +93,9 @@ export interface GaitClosing {
 /** one giant on one stretch of a stage (GeneratedStage.gaits) */
 export interface GaitDef {
   id: number;
+  /** the name of the footfall beat it writes (footBeat.ts: a thread or a frog laid with the same name moves on its steps). The giants
+   *  of one stage that are one creature, a stretch each, share a name */
+  beat: string;
   /** where its lead foot stands as the stretch starts, the y of the floor it walks, and the way it walks */
   x: number;
   y: number;
@@ -431,6 +434,7 @@ export function checkGait(def: GaitDef): string[] {
   if (4 * def.stride > tall) say(`a foot's own step is ${4 * def.stride} px (four strides), over how tall it stands (${tall} px): a shorter stride, quicker steps or a taller giant`);
   if (!(def.far >= 0)) say('far must be 0 or more');
   if (def.from === def.to) say('its stretch has no length');
+  if (!def.beat) say('it names no beat (footBeat.ts)');
   if (def.band && !(def.band[0] < def.band[1])) say('band is top then bottom (y grows downward)');
   for (const name of ['normal', 'easy'] as const) {
     const g = def[name];

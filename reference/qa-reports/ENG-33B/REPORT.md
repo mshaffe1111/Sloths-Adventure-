@@ -1,8 +1,8 @@
 # ENG-33B: 3-3's giant. K5 THE PACER (written 9:29 AM ET Sat 12-05; branch t-eng-33b from origin/t-eng-reds eeab43867)
 
 **EXACT NEXT STEP: the lead's word on K6.** K5 is built and proven on its toy row except the rows marked PENDING below (the lock on
-my head, the whole unit suite, the draw check on the toy row are RUNNING in clean worktrees; their counts lines go in here as they
-land). ENG-33A may read the beat today: one small commit, 0e1e4c7bc. K6 has NOT been started.
+my head and the whole unit suite are RUNNING in a clean worktree; their counts lines go in here as they land). The giant writes
+ENG-33A's beat (footBeat.ts). K6 has NOT been started.
 
 CHECKED = I ran it and the counts line is copied from the named log. REPORTED = someone else's word.
 
@@ -12,14 +12,17 @@ A giant walks a script and listens when it stops. Never a hunter, never a heart.
   `half` is the half-step), the list runs round; past `far` it marks time, feet still falling, so the rhythm never ends on his stretch.
 - **A stop** `gait.ts:322`: grace, then it listens through `stillness.ts moving`; a miss turns its head for `tell` (floor 0.5 s,
   `TELL_MIN`), then the stamp; the window shuts `shut` s before the stop ends; a tell holds the stop until its stamp has landed.
-- **The first miss of a stretch is spared** (`gait.ts:331`): a rumble and `footfalls.flashAt`, nothing taken.
+- **The first miss of a stretch is spared** (`gait.ts:331`): a rumble and one more of the beat's `flashes`, nothing taken.
 - **The stamp** puts him on the last firm print he won WHILE IT WALKED (`gait.ts:298`), 0.3 s after it lands so the stamp is seen
   (`pieces/gaitPiece.ts KNOCK_S`), through the engine's own no-heart put-back (`engine.ts:787 setBack`). A firm print is his
   respawn point (`engine.ts:788 respawnAt`).
 - **The closing** `gait.ts:360`: it stands; he holds still 6 s Normal / 4 s Easy (a move only restarts the count); it sniffs,
   walks off, and its last footfall is a stamp that breaks the wall piece its data names (`Platform.broken`).
-- **The beat** `src/game/footfalls.ts`: one object a stage run on the piece hook (`stagePiece.types.ts:69`, `engine.ts:786`):
-  count, at, x, weight (1 step, 0.5 half-step, 2 stamp), walking, next, every, flashAt. My piece writes it; others only read it.
+- **The beat** is ENG-33A's `src/game/footBeat.ts` (the lead's ruling, 8:42 AM: ONE beat file, never edited by me): my piece asks
+  `footBeat(stage, name)` with the name its data gives (`GaitDef.beat`), resets it in its start and on a respawn, and writes steps,
+  at, x, weight (1 step, 0.5 half-step, 2 stamp), walking, next, every, and flashes on a spared miss. THE SWAP: my first build put
+  a beat of my own on the piece hook (footfalls.ts, PieceHost.footfalls, commit 0e1e4c7bc) because the ruling sat unread in my queue
+  until 9:29 AM; that file and the hook field are deleted, and engine.ts keeps only setBack, respawnAt and shake.
 - **Data**: `GeneratedStage.gaits` (`stageGenerator.ts:126`); a hand-made level lays one with a `giants` row (`direct/lay.ts:147`).
 - **The bot skill** "step when it steps": `tools/inspect/firsttimer.ts:5078 gaitWait` (reads its head, a stopReact late).
 - **Stand-in look** `src/game/gaitDraw.ts`: body, head, tail and far legs behind him, near legs in front, floor prints, the mud wall

@@ -1,7 +1,7 @@
 /**
  * The walking giant's TOY ROW in the REAL engine (direct/gaitHarness.ts; realPlay.ts runs engine.ts one 30 fps frame at a time, the
  * controls through the game's own InputEngine), on Normal and Easy: its walk, stop, tell and stamp counted on the engine's frames;
- * the footfall beat other pieces read (footfalls.ts, PieceHost.footfalls); the knock-back to the last firm print with no heart lost;
+ * the footfall beat other pieces read (footBeat.ts, asked for by its name); the knock-back to the last firm print with no heart lost;
  * the spared first miss; a thumb held down gets nowhere; a firm print is a respawn point; and the closing, ending with the wall broken
  * and the way out open.
  */
@@ -10,20 +10,20 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DT, RealPlay, type Pad } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
-import { CLOSE, GAIT_LEVEL, GAIT_TOY, TOY, WALK, gaitCfg } from './direct/gaitHarness.ts';
+import { CLOSE, GAIT_LEVEL, GAIT_TOY, TOY, TOY_BEAT, WALK, gaitCfg } from './direct/gaitHarness.ts';
 import { withGaitToy } from './direct/gaitPlayHarness.ts';
 import { layDirect } from './direct/lay.ts';
 import { checkGait, gaitX, printsOf, type GaitPhase } from './gait.ts';
-import { KNOCK_S, type GaitPiece, type GaitRun } from './pieces/gaitPiece.ts';
-import type { Footfalls } from './footfalls.ts';
+import { KNOCK_S, type GaitBeat, type GaitPiece, type GaitRun } from './pieces/gaitPiece.ts';
+import { footBeat } from './footBeat.ts';
 import type { Platform } from './types.ts';
 
 type Setting = 'normal' | 'easy';
 const SETTINGS: Setting[] = ['normal', 'easy'];
 const frames = (s: number) => Math.round(s * 30);
 
-interface Frame { f: number; x: number; y: number; hp: number; lives: number; ph: GaitPhase; ph2: GaitPhase; count: number; walking: boolean; next: number; flashAt: number; knocks: number; giant: number }
-interface Ctx { f: number; walk: GaitRun; close: GaitRun; F: Footfalls; sim: RealPlay; piece: GaitPiece }
+interface Frame { f: number; x: number; y: number; hp: number; lives: number; ph: GaitPhase; ph2: GaitPhase; count: number; walking: boolean; next: number; flashes: number; knocks: number; giant: number }
+interface Ctx { f: number; walk: GaitRun; close: GaitRun; F: GaitBeat; sim: RealPlay; piece: GaitPiece }
 
 /** play the toy row for `n` frames with a thumb, every frame recorded; `from`: stand him here first (on the floor) */
 function play(setting: Setting, n: number, thumb: (c: Ctx) => Pad, from?: number, until?: (c: Ctx) => boolean) {
@@ -35,14 +35,15 @@ function play(setting: Setting, n: number, thumb: (c: Ctx) => Pad, from?: number
       const e = sim.e;
       const piece = (e.pieces as GaitPiece[]).find((q) => q.kind === 'gait')!;
       const [walk, close] = piece.runs;
-      const F = e.pieceHost.footfalls as Footfalls;
+      // (the beat, asked for by its name as a thread or a frog asks: the same live object the giant writes)
+      const F = footBeat(e.currentStage, TOY_BEAT) as GaitBeat;
       if (from !== undefined) sim.stand(from, TOY.floor);
       const log: Frame[] = [];
       const c: Ctx = { f: 0, walk, close, F, sim, piece };
       for (let f = 0; f < n; f++) {
         c.f = f;
         sim.frame(thumb(c));
-        log.push({ f, x: sim.p.x, y: sim.p.y, hp: sim.p.hp, lives: e.lives, ph: walk.s.phase, ph2: close.s.phase, count: F.count, walking: F.walking, next: F.next, flashAt: F.flashAt, knocks: piece.knocks.length, giant: gaitX(walk.def, walk.s) });
+        log.push({ f, x: sim.p.x, y: sim.p.y, hp: sim.p.hp, lives: e.lives, ph: walk.s.phase, ph2: close.s.phase, count: F.steps, walking: F.walking, next: F.next, flashes: F.flashes, knocks: piece.knocks.length, giant: gaitX(walk.def, walk.s) });
         if (until?.(c)) break;
       }
       return { log, sim, piece, walk, close, F, e };
@@ -81,7 +82,7 @@ test('the walk and the stop on the engine\'s frames, and the beat the other piec
     assert.equal(F.every, walk.set.stepS);
     assert.equal(log[s0].giant, WALK.x + 4 * TOY.stride);
     assert.equal(log.at(-1)!.knocks, 0);
-    assert.equal(F.flashAt, -Infinity);
+    assert.equal(F.flashes, 0);
   }
 });
 
@@ -90,7 +91,7 @@ test('a miss: the first of the stretch is spared (the beat flashes, nothing take
     // (he walks beside it, thumb down through its first stop, until the stamp; then he stands where it put him)
     const { log, piece, walk, e } = play(setting, 400, (c) => ({ right: !c.piece.knocks.length }), 1300, (c) => c.piece.knocks.length > 0 && c.sim.p.grounded && c.walk.s.phase === 'stop');
     const set = walk.set, s0 = first(log, 'stop');
-    const flash = log.findIndex((fr) => fr.flashAt > -Infinity);
+    const flash = log.findIndex((fr) => fr.flashes > 0);
     assert.equal(flash - s0, frames(set.grace), `${setting}: the spared miss the frame the window opens`);
     assert.equal(log[flash].knocks, 0);
     const tell = first(log, 'tell'), stamp = first(log, 'stamp');
@@ -157,8 +158,10 @@ test('an honest thumb (down while it walks, up when it stops) follows it to the 
   }
 });
 
-test('the closing\'s last footfall is the beat\'s stamp (weight 2) at the wall', () => {
-  const { F, close } = play('normal', 30 * 60, () => ({}), CLOSE.from + 100, (c) => c.close.s.broke);
+test('the closing\'s last footfall is the beat\'s stamp (weight 2) at the wall; the two giants are one creature on ONE beat, its count running on', () => {
+  const { F, close, walk } = play('normal', 30 * 60, () => ({}), CLOSE.from + 100, (c) => c.close.s.broke);
+  assert.equal(walk.beat, close.beat, 'one live beat for the name both giants give');
+  assert.equal(F.steps, walk.s.feet + close.s.feet, 'every footfall of either is on it');
   assert.equal(close.s.broke, true);
   assert.equal(F.weight, 2);
   assert.equal(gaitX(close.def, close.s), CLOSE.wall.x0);
@@ -186,4 +189,7 @@ test('a lost life puts him back before its stretch and it starts over, waiting; 
   e.respawnAtCheckpoint('pit');
   assert.deepEqual([walk.s.phase, walk.s.feet, gaitX(walk.def, walk.s)], ['wait', 0, WALK.x]);
   assert.equal(Math.round(sim.p.x), 300);
+  // (the writer's duty to its readers: the beat starts over on a respawn, footBeat.ts resetFootBeat)
+  const F = footBeat(e.currentStage, TOY_BEAT) as GaitBeat;
+  assert.deepEqual([F.steps, F.at, F.flashes, F.walking, F.next], [0, -Infinity, 0, false, Infinity]);
 });

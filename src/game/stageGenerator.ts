@@ -122,7 +122,7 @@ export interface GeneratedStage {
   /** a laid pacer (any world; pacer.ts Pacer, gen2/pacerLay.ts, run by pieces/pacerPiece.ts): a runner ahead of him over the race leg */
   pacer?: import('./pacer.ts').Pacer;
   /** the stage's walking giants, one a stretch (gait.ts; pieces/gaitPiece.ts runs them): each walks its script, listens when it stops,
-   *  and knocks him back to its last firm print when it hears him move; their footfalls are the stage's beat (footfalls.ts) */
+   *  and knocks him back to its last firm print when it hears him move; their footfalls are a beat other pieces read by name (footBeat.ts) */
   gaits?: import('./gait.ts').GaitDef[];
   /** a laid flood (any world; flood.ts Flood, gen2/floodLay.ts, stepped by flood.ts FloodClock): its clock's start, close and waters */
   flood?: import('./flood.ts').Flood;

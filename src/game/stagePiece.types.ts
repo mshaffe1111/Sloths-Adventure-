@@ -9,7 +9,6 @@
  * own (tools/engine/generalitycheck.ts): what it is and where it sits come from the stage's data.
  */
 import type { StageClock } from './clock.ts';
-import type { Footfalls } from './footfalls.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { Platform, PlayerState } from './types.ts';
 
@@ -62,11 +61,6 @@ export interface PieceHost {
    * HE stays whole and the side it reaches further from him shows as much as fits. World px; it should hold his body.
    */
   focus(box: FocusBox): void;
-  /**
-   * the stage's footfall beat (footfalls.ts): the one object a walking giant's piece writes each step (pieces/gaitPiece.ts) and any other
-   * piece reads (a thread that swings on each landing, frogs that hop on it). Nothing walks: `walking` false, `count` 0
-   */
-  readonly footfalls: Footfalls;
   /**
    * set him down at (x, feet y) with nothing lost, as a soft fall does (a short safe time, the view cut to him, every crumbled platform
    * whole): a giant's stamp knocks him back to its last firm print (gait.ts). Never a heart

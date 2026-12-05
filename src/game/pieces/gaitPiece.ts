@@ -2,8 +2,9 @@
  * pieces/gaitPiece — a stage's walking giants (gait.ts; GeneratedStage.gaits) on the piece hook. Each fixed step it reads him as
  * stillness reads him (stillness.ts `moving`: a walk, a climb, a creep along a root, anything in the air), steps every giant's script,
  * and turns what happened into the game:
- *   a footfall ... the stage's beat (footfalls.ts, PieceHost.footfalls: threads swing on it, frogs hop on it), a thud, a small shake
- *   a spared miss  a rumble and the beat's flash, nothing taken
+ *   a footfall ... the beat its data names (footBeat.ts: threads swing on it, frogs hop on it; this piece is the beat's WRITER and
+ *                  resets it at its start and on a respawn), a thud, a small shake
+ *   a spared miss  a rumble and one more of the beat's flashes, nothing taken
  *   a stamp ...... he is set down on the last firm print he passed (PieceHost.setBack: never a heart)
  *   a firm print . his respawn point from now on (PieceHost.respawnAt)
  *   the closing's last stamp: the wall piece it is pointed at breaks (Platform.broken), and stays broken
@@ -12,7 +13,7 @@
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { gaitX, newGait, printsOf, respawnGait, setOf, stepGait, walking, type GaitDef, type GaitEvent, type GaitHero, type GaitPrint, type GaitSet, type GaitState } from '../gait.ts';
-import { land } from '../footfalls.ts';
+import { footBeat, resetFootBeat, type FootBeat } from '../footBeat.ts';
 import { STILLNESS, moving, type StillBody } from '../stillness.ts';
 import { drawGait, drawPrint, drawWall, FEET, footOffset, footStart, hindOf, newLook, type GaitLook } from '../gaitDraw.ts';
 import { sound } from '../audio.ts';
@@ -26,9 +27,26 @@ const NEAR = 500;
  *  stamp + 0.07 s was a black screen) */
 export const KNOCK_S = 0.3;
 
+/**
+ * A BRIDGE, to go the moment ENG-33A's 8-field footBeat.ts lands (the lead's ruling, 9:17 AM: FootBeat gains x, weight, walking,
+ * next and every, and resetFootBeat resets all eight): until then the file on this branch is their 3-field one, taken unedited, and
+ * the giant writes the other five onto the same live object under this type. Then GaitBeat is FootBeat and `resetBeat` is theirs.
+ */
+export type GaitBeat = FootBeat & { x: number; weight: number; walking: boolean; next: number; every: number };
+function resetBeat(b: GaitBeat): void {
+  resetFootBeat(b);
+  b.x = 0;
+  b.weight = 0;
+  b.walking = false;
+  b.next = Infinity;
+  b.every = 0;
+}
+
 /** one giant running on the stage */
 export interface GaitRun {
   def: GaitDef;
+  /** the beat it writes (footBeat.ts, by its def's name: the giants of one creature share one) */
+  beat: GaitBeat;
   set: GaitSet;
   s: GaitState;
   prints: GaitPrint[];
@@ -60,11 +78,16 @@ export class GaitPiece implements StagePiece {
   private readonly out: GaitEvent[] = [];
   /** the length of the liana he swings on, the step before (its change is his climb: the swing itself is the vine moving, not him) */
   private lenWas = NaN;
-  constructor(defs: readonly GaitDef[], private readonly easy: boolean, heroTall: number, platforms: ReadonlyArray<{ id: number; x: number; y: number; width: number; height: number }> = []) {
+  /** the beats its giants write, each once */
+  private readonly beats: GaitBeat[] = [];
+  /** (`stage`: the object the beats are kept by, footBeat.ts: the stage the piece runs on) */
+  constructor(defs: readonly GaitDef[], private readonly easy: boolean, heroTall: number, stage: object, platforms: ReadonlyArray<{ id: number; x: number; y: number; width: number; height: number }> = []) {
     this.runs = defs.map((def) => {
+      const beat = footBeat(stage, def.beat) as GaitBeat;
+      if (!this.beats.includes(beat)) { this.beats.push(beat); resetBeat(beat); }
       const s = newGait(def, easy), tall = def.tall ?? 5 * heroTall, hind = hindOf(def, tall);
       const wp = def.closing ? platforms.find((q) => q.id === def.closing!.wall) : undefined;
-      return { def, set: setOf(def, easy), s, prints: printsOf(def), tall, hind, feet: FEET.map((_, i) => footStart(def, i, hind)), look: newLook(), stampAt: -Infinity, sparedAt: -Infinity, knock: null, wall: wp ? { x: wp.x, y: wp.y, w: wp.width, h: wp.height } : null };
+      return { def, beat, set: setOf(def, easy), s, prints: printsOf(def), tall, hind, feet: FEET.map((_, i) => footStart(def, i, hind)), look: newLook(), stampAt: -Infinity, sparedAt: -Infinity, knock: null, wall: wp ? { x: wp.x, y: wp.y, w: wp.width, h: wp.height } : null };
     });
   }
 
@@ -92,23 +115,28 @@ export class GaitPiece implements StagePiece {
   }
 
   step(dt: number, host: PieceHost) {
-    const h = this.read(host, dt), F = host.footfalls;
-    let live: GaitRun | null = null;
+    const h = this.read(host, dt);
+    // (each beat's standing read is written again below, from the one giant of its name whose stretch he is on)
+    for (const b of this.beats) { b.walking = false; b.next = Infinity; b.every = 0; }
     for (const r of this.runs) {
+      const F = r.beat;
       stepGait(r.def, r.set, r.s, h, dt, r.prints, this.out);
       for (const ev of this.out) {
         switch (ev.kind) {
           case 'footfall': {
-            if (!ev.step) { land(F, host.t, ev.x, ev.weight); break; }
+            F.steps += 1;
+            F.at = host.t;
+            F.weight = ev.weight;
+            if (!ev.step) { F.x = ev.x; break; }
             // (the foot that was in the air is down on its print: FEET's order, one a footfall)
             const i = (r.s.feet - 1) % FEET.length;
             r.feet[i] = ev.x + footOffset(r.def, i, r.hind);
-            land(F, host.t, r.feet[i], ev.weight);
+            F.x = r.feet[i];
             if (ev.weight < 2 && this.near(ev.x, host)) { sound.playLand(ev.weight < 1 ? 0.5 : 0.9); host.shake(SHAKE.step); }
             break;
           }
           case 'spared':
-            F.flashAt = host.t;
+            F.flashes += 1;
             r.sparedAt = host.t;
             sound.playRockWarn();
             host.shake(SHAKE.spared);
@@ -139,17 +167,19 @@ export class GaitPiece implements StagePiece {
         host.setBack(r.knock.to.x, r.knock.to.y);
         r.knock = null;
       }
-      if (!live && r.s.phase !== 'wait' && r.s.phase !== 'rest' && r.s.phase !== 'gone') live = r;
+      // (the beat's standing read: the first giant of its name that is up and about)
+      if (F.every === 0 && r.s.phase !== 'wait' && r.s.phase !== 'rest' && r.s.phase !== 'gone') {
+        F.every = r.set.stepS;
+        F.walking = walking(r.s);
+        F.next = F.walking ? Math.max(0, r.set.stepS - r.s.t) : Infinity;
+      }
     }
-    // (the beat's standing read: the one giant whose stretch he is on)
-    F.walking = !!live && walking(live.s);
-    F.next = live && F.walking ? Math.max(0, live.set.stepS - live.s.t) : Infinity;
-    F.every = live ? live.set.stepS : 0;
   }
 
   /** a lost heart or life put him back at a flag or a print (gait.ts respawnGait) */
   respawn(host: PieceHost) {
     this.lenWas = NaN;
+    for (const b of this.beats) resetBeat(b);
     for (const r of this.runs) {
       r.knock = null;
       const was = r.s.phase;
@@ -182,6 +212,6 @@ export class GaitPiece implements StagePiece {
 export const GAIT_PIECE: PieceKind = {
   id: 'gait',
   start(stage: GeneratedStage, host: PieceHost) {
-    return stage.gaits?.length ? new GaitPiece(stage.gaits, host.easy, host.player?.height || 48, stage.platforms) : null;
+    return stage.gaits?.length ? new GaitPiece(stage.gaits, host.easy, host.player?.height || 48, stage, stage.platforms) : null;
   },
 };

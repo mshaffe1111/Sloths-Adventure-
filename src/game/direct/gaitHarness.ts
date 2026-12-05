@@ -36,10 +36,12 @@ export const EASY: GaitSet = {
   beats: [{ steps: 4, stop: 2.4, kind: 'listen' }, { steps: 3, stop: 1.8, kind: 'sniff' }, { steps: 4, stop: 2.8, kind: 'look' }],
 };
 
-const walker: Giant = { x: WALK.x, floor: TOY.floor, dir: 1, stride: TOY.stride, far: WALK.far, tall: TOY.tall, firmEvery: TOY.firmEvery, from: WALK.from, to: WALK.to, normal: NORMAL, easy: EASY };
+/** the two giants are one creature, a stretch each: one beat */
+export const TOY_BEAT = 'giant';
+const walker: Giant = { beat: TOY_BEAT, x: WALK.x, floor: TOY.floor, dir: 1, stride: TOY.stride, far: WALK.far, tall: TOY.tall, firmEvery: TOY.firmEvery, from: WALK.from, to: WALK.to, normal: NORMAL, easy: EASY };
 /** the closing: it walks in two steps and stands; after his hold and its sniff, four footfalls to the wall, the fourth the stamp */
 const closer: Giant = {
-  x: CLOSE.x - 2 * TOY.stride, floor: TOY.floor, dir: 1, stride: TOY.stride, far: 2 * TOY.stride, tall: TOY.tall, from: CLOSE.from, to: CLOSE.to,
+  beat: TOY_BEAT, x: CLOSE.x - 2 * TOY.stride, floor: TOY.floor, dir: 1, stride: TOY.stride, far: 2 * TOY.stride, tall: TOY.tall, from: CLOSE.from, to: CLOSE.to,
   normal: { ...NORMAL, beats: [{ steps: 2, stop: 0 }] }, easy: { ...EASY, beats: [{ steps: 2, stop: 0 }] },
   closing: { sniff: 1.6, steps: 4, out: 6, wall: CLOSE.wall },
 };

@@ -6,22 +6,24 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GaitPiece } from './pieces/gaitPiece.ts';
+import { GaitPiece, type GaitBeat } from './pieces/gaitPiece.ts';
 import { FEET, footStart, gaitLook, hindOf } from './gaitDraw.ts';
-import { newFootfalls } from './footfalls.ts';
+import { footBeat } from './footBeat.ts';
 import type { GaitDef, GaitSet } from './gait.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 
 const DT = 1 / 30;
 const SET: GaitSet = { stepS: 0.8, announce: 0.5, grace: 0.5, tell: 0.5, shut: 0.2, spare: 0, after: 1, beats: [{ steps: 5, stop: 2 }, { steps: 3, stop: 2, kind: 'look' }, { steps: 2, stop: 1.4, kind: 'sniff' }] };
-const DEF: GaitDef = { id: 1, x: 2000, y: 500, dir: 1, stride: 50, far: 5000, tall: 300, from: 400, to: 9000, normal: SET, easy: { ...SET, stepS: 0.9 } };
+const DEF: GaitDef = { id: 1, beat: 'giant', x: 2000, y: 500, dir: 1, stride: 50, far: 5000, tall: 300, from: 400, to: 9000, normal: SET, easy: { ...SET, stepS: 0.9 } };
 
 function rig(def: GaitDef, heroX = 900) {
   const player = { x: heroX, y: 500, vx: 0, vy: 0, grounded: true, height: 48 };
-  const host = { t: 0, easy: false, player, platforms: [], footfalls: newFootfalls(), view: { x: 0, y: 0, w: 800, h: 450, zoom: 1 }, setBack() {}, respawnAt() {}, shake() {} } as unknown as PieceHost & { t: number };
-  const piece = new GaitPiece([def], false, 48);
+  const host = { t: 0, easy: false, player, platforms: [], view: { x: 0, y: 0, w: 800, h: 450, zoom: 1 }, setBack() {}, respawnAt() {}, shake() {} } as unknown as PieceHost & { t: number };
+  const stage = {};
+  const piece = new GaitPiece([def], false, 48, stage);
+  const beat = footBeat(stage, def.beat) as GaitBeat;
   const step = () => { piece.step(DT, host); (host as { t: number }).t += DT; return gaitLook(piece.runs[0], host.t, player.x); };
-  return { piece, host, player, step, run: piece.runs[0] };
+  return { piece, host, player, step, beat, run: piece.runs[0] };
 }
 
 test('a hind foot lands a whole number of strides behind the lead print: about its body\'s length', () => {
@@ -33,7 +35,7 @@ test('a hind foot lands a whole number of strides behind the lead print: about i
 test('every foot comes down on the one line of prints, a hind foot where a front foot stood; the foot in the air only moves forward', () => {
   for (const dir of [1, -1] as const) {
     const def = { ...DEF, dir, x: dir > 0 ? 2000 : 8000, from: dir > 0 ? 400 : 9000, to: dir > 0 ? 9000 : 400 };
-    const { step, run, host } = rig(def, dir > 0 ? 900 : 8500);
+    const { step, run, beat } = rig(def, dir > 0 ? 900 : 8500);
     const stood = new Set<number>(), was = [0, 0, 0, 0];
     let landed = 0, count = 0;
     for (let f = 0; f < 30 * 40; f++) {
@@ -43,11 +45,11 @@ test('every foot comes down on the one line of prints, a hind foot where a front
         was[i] = L.feet[i];
         assert.ok(L.lift[i] >= 0 && L.lift[i] <= 0.2 * run.tall);
       }
-      if (host.footfalls.count > count) {
-        count = host.footfalls.count;
+      if (beat.steps > count) {
+        count = beat.steps;
         const i = (run.s.feet - 1) % 4, x = run.feet[i];
         assert.equal((x - def.x) % def.stride === 0, true, `footfall ${count}: foot ${i} lands on the print line at ${x}`);
-        assert.equal(host.footfalls.x, x, 'the beat says where it landed');
+        assert.equal(beat.x, x, 'the beat says where it landed');
         // (a hind foot: on a print a front foot has stood on)
         // (the prints behind where its stretch starts were there before it: it walks the same line round and round)
         if (i % 2) { assert.ok(stood.has(x) || (x - def.x) * dir <= 0, `hind foot ${i} at ${x} lands where a front foot stood`); if (stood.has(x)) landed++; } else stood.add(x);
