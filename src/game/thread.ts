@@ -180,7 +180,7 @@ export function vineOfThread(t: Thread, vineId: number): Vine {
 }
 
 /** what is wrong with a stage's threads and fuses, in words (none: they may be laid). The lay throws on any */
-export function checkThreads(threads: readonly Thread[], fuses: readonly Fuse[]): string[] {
+export function checkThreads(threads: readonly Thread[], fuses: readonly Fuse[], clocks: readonly ClockId[] = []): string[] {
   const bad: string[] = [];
   const ids = new Set(fuses.map((f) => f.id));
   for (const f of fuses) {
@@ -190,6 +190,7 @@ export function checkThreads(threads: readonly Thread[], fuses: readonly Fuse[])
   for (const t of threads) {
     if (!(t.bottom - t.top >= 40)) bad.push(`thread ${t.id}: its tail must hang 40 px or more under its top`);
     if (t.fuse !== undefined && !ids.has(t.fuse)) bad.push(`thread ${t.id}: no fuse named ${t.fuse}`);
+    if (t.beat && 'clock' in t.beat && !clocks.includes(t.beat.clock)) bad.push(`thread ${t.id}: it swings on clock ${t.beat.clock}, and the stage has no clock of that name`);
     if (t.needsLight && (t.look !== 'dark' || t.fuse === undefined)) bad.push(`thread ${t.id}: needsLight is for a dark thread on a fuse (nothing else would ever light it)`);
     if (t.needsLight && !t.climb) bad.push(`thread ${t.id}: needsLight is for a thread he climbs`);
   }

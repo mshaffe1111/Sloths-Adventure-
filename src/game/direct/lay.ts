@@ -143,7 +143,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
     for (const w of b.softWater ?? []) safeWater.push({ x0: w.x0, x1: w.x1, backX: w.back.x, backY: w.back.floor });
   }
   pick({ type: 'exit_totem', x: L.exit.x, y: L.exit.floor - SHRINE_UP });
-  const badThreads = checkThreads(threads, fuses);
+  const badThreads = checkThreads(threads, fuses, (L.clocks ?? []).map((c) => c.id));
   if (badThreads.length) throw new Error(`direct level ${config.id}: ${badThreads.join('; ')}`);
   const proto = {
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),

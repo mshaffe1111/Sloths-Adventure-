@@ -15,7 +15,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { Vine } from '../types.ts';
 import { addDarkLight, darkZoneAt, darkZones, type DarkLight as Light } from './darkLights.ts';
 import { BeatReader, footBeat } from '../footBeat.ts';
-import { THREAD, fuseDist, fuseReach, newSway, swayKick, swayStep, takeFuseCues, threadHang, threadLen, threadSpan, type Fuse, type Sway, type Thread } from '../thread.ts';
+import { THREAD, fuseDist, fuseReach, newSway, swayKick, swayStep, takeFuseCues, threadHang, threadKnots, threadLen, threadSpan, threadWorms, type Fuse, type Sway, type Thread } from '../thread.ts';
 import { drawThread, type ThreadShow } from '../threadArt.ts';
 
 /** his hands are this far over his feet while he climbs (px): the thread is pulled straight down to them */
@@ -42,6 +42,9 @@ interface Run {
   lights: Array<{ l: Light; u: number }>;
   /** every glowworm of it is lit */
   whole: boolean;
+  /** its glowworms' and knots' heights (they never change: kept, so a frame makes none) */
+  worms: readonly number[];
+  knots: readonly number[];
 }
 
 export class ThreadPiece implements StagePiece {
@@ -53,7 +56,7 @@ export class ThreadPiece implements StagePiece {
   private stillFor = 0;
   private lastX = NaN;
   private lastY = NaN;
-  private readonly show: ThreadShow = { a: 0, heldY: undefined, to: 'lit', lit: () => false, flash: 0, t: 0 };
+  private readonly show: ThreadShow = { a: 0, heldY: undefined, worms: [], knots: [], to: 'lit', fx: 0, fy: 0, reach: 0, flash: 0, t: 0 };
 
   constructor(private readonly stage: GeneratedStage, threads: readonly Thread[], private readonly fuses: readonly Fuse[], host: PieceHost) {
     takeFuseCues(stage);
@@ -79,6 +82,7 @@ export class ThreadPiece implements StagePiece {
       return {
         th, sway: newSway(i % 2 ? -1 : 1), foot: beat && 'foot' in beat ? new BeatReader(footBeat(stage, beat.foot)) : null,
         wasOn: on?.phase === 'on', cycle: on?.cycle ?? 0, flash: 0, vine, fuse, lights, whole: th.look !== 'dark',
+        worms: threadWorms(th), knots: threadKnots(th),
       };
     });
     for (const f of fuses) if (f.on === 'start') this.litAt.set(f.id, host.t);
@@ -162,17 +166,18 @@ export class ThreadPiece implements StagePiece {
       // (which vine he climbs is the one whose line his body is on: the engine puts him on it the frame he takes it, engine.ts)
       s.heldY = p.climbing && r.vine && Math.abs(p.x - r.vine.x) < 1 && p.y >= r.vine.topY - 12 && p.y <= r.vine.bottomY + 25 ? p.y - HANDS_UP : undefined;
       s.to = th.to ?? 'lit';
-      const f = r.fuse, reach = f && !r.whole ? this.reach(f, host) : 0;
-      s.lit = r.whole ? ALL : f && reach > 0 ? (y) => fuseDist(f, th.x, y) <= reach : NONE;
+      s.worms = r.worms;
+      s.knots = r.knots;
+      const f = r.fuse;
+      s.fx = f?.x ?? 0;
+      s.fy = f?.y ?? 0;
+      s.reach = r.whole ? Infinity : f ? this.reach(f, host) : 0;
       s.flash = r.flash / THREAD.flash;
       s.t = host.t;
       drawThread(ctx, th, s);
     }
   }
 }
-
-const ALL = () => true;
-const NONE = () => false;
 
 export const THREAD_PIECE: PieceKind = {
   id: 'thread',

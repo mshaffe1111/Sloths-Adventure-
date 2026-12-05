@@ -95,6 +95,11 @@ try {
         // the widest of a swing
         await until(() => { const tp = window.__engine().pieces.find((p) => p.kind === 'thread'); return Math.abs(tp.runs[1].sway.a) > 0.068; });
         await shot('2-threads-swinging');
+        // a rumble's flash (FORCED here: the toy's clock never rumbles; a creature's beat does, footBeat.ts), a frame into its fade
+        await read(() => { const tp = window.__engine().pieces.find((p) => p.kind === 'thread'); for (const r of tp.runs.slice(0, 3)) r.flash = 0.4; });
+        await frame(); await frame();
+        await shot('2b-threads-flash-forced');
+        await step(600);
         // the eyes at rest (half), and shut in a blink
         await stand(1120, 770);
         await until(() => { const ep = window.__engine().pieces.find((p) => p.kind === 'eyes'); return ep.at(0).lid < 0.55; });

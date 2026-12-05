@@ -153,6 +153,8 @@ test('the lay refuses a thread or a fuse that could never work, in words', () =>
   assert.match(checkThreads([t({ fuse: 'f', needsLight: true })], [f])[0], /a thread he climbs/);
   assert.match(checkThreads([t({ bottom: 320 })], [f])[0], /40 px or more/);
   assert.match(checkThreads([], [{ ...f, speed: 0 }])[0], /speed must be above 0/);
+  assert.match(checkThreads([t({ beat: { clock: 'steps' } })], [f])[0], /no clock of that name/);
+  assert.deepEqual(checkThreads([t({ beat: { clock: 'steps' } }), t({ beat: { foot: 'giant' } })], [f], ['steps']), []);
   assert.match(checkThreads([], [{ ...f, easy: 0.8 }])[0], /Easy never lights the way later/);
   assert.throws(() => layDirect(threadFixtureLevel(), { ...threadToyLayout('normal'), beats: [{ name: 'x', x0: 0, x1: 100, threads: [{ x: 50, top: 300, bottom: 560, look: 'dark', fuse: 'nope' }] }] }), /no fuse named nope/);
 });

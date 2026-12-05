@@ -7,7 +7,7 @@
  * its length (the strand, its top fading in, the lit part's glow as two wide soft strokes, then every glowworm of one state in ONE
  * path), and nothing is made per frame but the paths themselves.
  */
-import { THREAD, threadDx, threadHang, threadKnots, threadWorms, type Thread, type ThreadLook } from './thread.ts';
+import { THREAD, threadDx, threadHang, type Thread, type ThreadLook } from './thread.ts';
 
 /** a look's colours: the strand, a glowworm's body, the soft glow along a lit thread (drawn twice, wide then narrow) and its knots */
 const TONE: Record<ThreadLook, { strand: string; worm: string; glow: string; knot: string }> = {
@@ -19,15 +19,22 @@ const FLASH = { strand: 'rgb(226, 255, 244)', worm: 'rgb(255, 255, 255)', glow: 
 /** the top of a thread comes down out of the dark: its first FADE px are drawn in steps from nothing (it never ends in a cut line) */
 const FADE = 40, FADE_STEPS = [0.18, 0.42, 0.7] as const;
 
-/** what the piece knows of a thread this frame */
+/** what the piece knows of a thread this frame (one object, reused: nothing is made per frame) */
 export interface ThreadShow {
   /** its swing now (rad) */
   a: number;
   /** his hands' height while he holds it (the thread is pulled straight down to them) */
   heldY?: number;
-  /** the look its glowworms turn as the fuse passes, and how far down the list each is lit: `lit(y)` true once the front has passed that height */
+  /** its glowworms' and knots' heights (thread.ts threadWorms, threadKnots: the piece keeps them, they never change) */
+  worms: readonly number[];
+  knots: readonly number[];
+  /** the look a dark thread's glowworms turn as the fuse passes */
   to: Exclude<ThreadLook, 'dark'>;
-  lit: (y: number) => boolean;
+  /** the fuse's start and how far its front has run (px): a glowworm within `reach` of it is lit. 0: none of a dark thread is lit;
+   *  Infinity: all of it */
+  fx: number;
+  fy: number;
+  reach: number;
   /** 0..1: a rumble's flash, fading */
   flash: number;
   /** the game's time, for the glowworms' slow breathing */
@@ -38,15 +45,22 @@ const TAU = Math.PI * 2;
 /** the strand's points this frame, reused (x, y pairs: its tie, each glowworm's height, its tail) */
 const PX: number[] = [], PY: number[] = [];
 
+/** is the glowworm at this height lit, on the thread being drawn (set once a thread: the front's reach from the fuse's start) */
+const LIT = { all: false, dx2: 0, fy: 0, r2: -1 };
+const isLit = (y: number): boolean => LIT.all || LIT.dx2 + (y - LIT.fy) * (y - LIT.fy) <= LIT.r2;
+
 /** draw one thread (world px) */
 export function drawThread(ctx: CanvasRenderingContext2D, th: Thread, s: ThreadShow): void {
   const y0 = th.top - threadHang(th);
-  const worms = threadWorms(th);
+  const worms = s.worms;
   const flash = s.flash > 0.02;
   const base = TONE[th.look];
   // (what a glowworm turns as the fuse passes it: a dark thread's `to`; a lit or gold thread is its own look from the start)
-  const woke = flash ? { ...TONE[th.look === 'dark' ? s.to : th.look], ...FLASH } : TONE[th.look === 'dark' ? s.to : th.look];
-  const isLit = (y: number) => flash || th.look !== 'dark' || s.lit(y);
+  const woke = TONE[th.look === 'dark' ? s.to : th.look];
+  LIT.all = flash || th.look !== 'dark' || s.reach === Infinity;
+  LIT.dx2 = (th.x - s.fx) * (th.x - s.fx);
+  LIT.fy = s.fy;
+  LIT.r2 = s.reach > 0 && s.reach !== Infinity ? s.reach * s.reach : -1;
   let n = 0;
   PX[n] = th.x; PY[n++] = y0 + FADE;
   for (const y of worms) { PX[n] = th.x + threadDx(th, y, s.a, s.heldY); PY[n++] = y; }
@@ -81,12 +95,12 @@ export function drawThread(ctx: CanvasRenderingContext2D, th: Thread, s: ThreadS
     pen = lit;
   }
   if (any) {
-    ctx.strokeStyle = woke.glow;
+    ctx.strokeStyle = flash ? FLASH.glow : woke.glow;
     ctx.lineWidth = THREAD.worm * 5.2;
     ctx.stroke();
     ctx.lineWidth = THREAD.worm * 2.9;
     ctx.stroke();
-    ctx.strokeStyle = woke.strand;
+    ctx.strokeStyle = flash ? FLASH.strand : woke.strand;
     ctx.lineWidth = THREAD.strand;
     ctx.stroke();
   }
@@ -102,7 +116,7 @@ export function drawThread(ctx: CanvasRenderingContext2D, th: Thread, s: ThreadS
       ctx.moveTo(x + THREAD.worm * 0.6 * b, y);
       ctx.ellipse(x, y, THREAD.worm * 0.6 * b, THREAD.worm * b, 0, 0, TAU);
     }
-    ctx.fillStyle = woke.worm;
+    ctx.fillStyle = flash ? FLASH.worm : woke.worm;
     ctx.globalAlpha = flash ? 0.6 + 0.4 * s.flash : 1;
     ctx.fill();
     ctx.globalAlpha = 1;
@@ -124,7 +138,7 @@ export function drawThread(ctx: CanvasRenderingContext2D, th: Thread, s: ThreadS
   }
 
   // its knots: a paw-wide hold, in the strand's own tone (awake once the front has passed the lowest)
-  const knots = threadKnots(th);
+  const knots = s.knots;
   if (knots.length) {
     ctx.beginPath();
     for (const y of knots) {
