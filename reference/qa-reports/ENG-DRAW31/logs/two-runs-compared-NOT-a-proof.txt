@@ -1,0 +1,4 @@
+the base bcc1e31dc and the fixed tree, each run to the SAME game time (14 s) at layout 6's first footing under the sky, sideways, and the frames compared:
+the base against the fixed tree: 1760x800: mean channel difference 2.970 of 255, max 205, pixels that differ 1057349 of 1408000, by more than 8 levels 350614
+control, the fixed tree against ITSELF in a second run: 1760x800: mean channel difference 2.946 of 255, max 204, pixels that differ 1057000 of 1408000, by more than 8 levels 350865
+READ: two runs of one tree differ as much as the base differs from the fix (the glowworms and the dark's light are not at the same point of their motion from run to run). This comparison cannot tell the trees apart: it proves nothing either way.

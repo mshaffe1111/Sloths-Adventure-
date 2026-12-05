@@ -1,0 +1,61 @@
+draw check: 3-1, 3-1-sky at q0, upright and sideways, 4 spots each, listed layout 0
+[port 19:43:20] 3-1 port 183s 4 spots, 31 counted frames, 136 sites 
+[land 19:43:44] 3-1 land 197s 4 spots, 32 counted frames, 146 sites 
+[land 19:46:12] 3-1-sky land 148s 4 spots, 32 counted frames, 136 sites 
+[port 19:46:15] 3-1-sky port 175s 4 spots, 32 counted frames, 165 sites 
+
+✓ 3-1 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.99 (limit 7.5)
+    drawImageCalls 142.88 (limit 400)
+    fillStrokeCalls 653.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 6.00 (limit 32)
+  note shrunkOver2_5x 6.00 at spot 2 (x 1229) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 2.58/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+✓ 3-1-sky port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.97 (limit 7.5)
+    drawImageCalls 211.50 (limit 400)
+    fillStrokeCalls 687.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 7.00 (limit 32)
+  note shrunkOver2_5x 7.00 at spot 1 (x 345) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 3.00/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.25/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 3-1 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.53 (limit 7.5)
+    drawImageCalls 196.25 (limit 400)
+    fillStrokeCalls 699.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 8.00 (limit 32)
+  note shrunkOver2_5x 8.00 at spot 2 (x 1229) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 4.25/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 3-1-sky land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.59 (limit 7.5)
+    drawImageCalls 229.25 (limit 400)
+    fillStrokeCalls 802.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 5.50 (limit 32)
+  note shrunkOver2_5x 5.50 at spot 0 (x 126) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 3.50/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/stageArt.ts:96 (blitAt) 0.13/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (394 s; raw results in /tmp/drawcheck-0OdZ5w)
+EXIT 0

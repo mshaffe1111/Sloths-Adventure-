@@ -1,0 +1,12 @@
+== 3258bec99 with the new groundSeams.test.ts, no plant ==
+# tests 12
+# pass 12
+# fail 0
+== PLANT: no ring (CHUNK_RING = 0) ==
+not ok 7 - THE RING: the squares just outside the view are painted ahead of it, so a row that scrolls in is drawn from its squares, never live; only a jump of the view past the ring finds squares missing
+  error: "the ring is painted after the view's own squares: soil painted into squares a frame 63 63 42 0 0 0 0 0 0 0 0 0 0 0"
+# tests 12
+# pass 11
+# fail 1
+== PLANT: the ring never makes room once the cap is full is not reachable in this test (its cap holds 36 squares, the view and ring 24): the draw check's layout 6 is that case ==
+0

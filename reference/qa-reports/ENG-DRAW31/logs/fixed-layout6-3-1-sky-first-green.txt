@@ -1,0 +1,32 @@
+draw check: 3-1-sky at q0, upright and sideways, 4 spots each, listed layout 6
+[land 19:38:58] 3-1-sky land 96s 4 spots, 32 counted frames, 174 sites 
+[port 19:39:18] 3-1-sky port 116s 4 spots, 32 counted frames, 175 sites 
+
+✓ 3-1-sky port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 7.24 (limit 7.5)
+    drawImageCalls 252.63 (limit 400)
+    fillStrokeCalls 1164.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 7.00 (limit 32)
+  note shrunkOver2_5x 7.00 at spot 0 (x 601) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 4.75/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+✓ 3-1-sky land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.69 (limit 7.5)
+    drawImageCalls 209.63 (limit 400)
+    fillStrokeCalls 944.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 12.00 (limit 32)
+  note shrunkOver2_5x 12.00 at spot 2 (x 133) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 6.75/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (138 s; raw results in /tmp/drawcheck-HS2u6R)
+EXIT 0
