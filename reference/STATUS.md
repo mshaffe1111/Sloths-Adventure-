@@ -17,7 +17,8 @@ Today's full log until 5:25 PM: `reference/archive/status/2026-12-04-log.md`. Ye
   7b07986ea (60-90 min). 7:26 PM shards 1-3 done (681/683, 816/821, 919/921), every red labelled (REPORTED by REL-W3; shard 2's log
   CHECKED by the lead): w3Sig31 / w3Sig31t = THORN; stageQuality :85, :180 and stageSheets :24/:48 = KIT LINE, known 12-03 rows
   13-15; w3Teach32 :38 = DIRECT-32 line (red on t-build-32 too: READY-32 D1 + R-165.638); zones :76 '3-1: wrong kind of zone' =
-  KIT LINE, NEW (green on main d64312fb2, red on 0721eec5e): bisecting the 6 merges. Shards 4-6 running. The line: one line = 3-1 (thorn fix + filled list 781f2dd8,
+  KIT LINE, NEW: born at c4ba6c442 (the t-kit-w3a merge into release-0.10.6; 3-1 held to the old builder's 'every zone
+  is spore' rule: either not counted as gen2 there or it carries a non-spore zone; engine lane). Shards 4-6 running. The line: one line = 3-1 (thorn fix + filled list 781f2dd8,
   stand-in seed 7) + direct 3-2 + the stump fix + t-eng-route + t-tape31 (merged 1f735659f). Naming the reds, no test edited:
   standIn31 fixed by the re-pick; libstage test 2 red only on the old list; libstage test 3 red on both = INHERITED (red on 56831c3f2 too,
   same extras; its 'clean' skips the finish probe: tool gap; no base run, 5:27 PM); w3Sig31 3/4 + w3Sig31t 4/5 = thorn (34861eb7c); w3Tower 11/13 = INHERITED (same two reds, same text, on
