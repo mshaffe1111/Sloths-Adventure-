@@ -21,9 +21,9 @@ Engine code that lays a stage is UNCHANGED from the base (CHECKED: `git diff 51f
 | 6 | w3Tower tests 4, 5 | REAL (kit data) | RED, NEEDS RULING | see "Rulings" |
 | 7a | stageSheets :24, :48 | :24 REAL, :48 OLD-FACT | GREEN | `# tests 8 # pass 8 # fail 0` logs/stageSheets.txt; importers (12 test files that import stageSheets.ts, with zones.test and drawcheck.test.mjs) `# tests 101 # pass 101 # fail 0` EXIT 0 on 0cf780ce, logs/importers-sheets-0cf780ce.txt |
 | 7b | stageQuality :85, :180 | OLD-FACT, population rules | RED, NEEDS RULING | see "Rulings" |
-| 8 | w3Teach32:38 | OLD-FACT | GREEN | `# tests 2 # pass 2 # fail 0` logs/w3Teach32.txt; planted (a hurt in 'still's window; 'glow' said 600 px before): both named, 1/1. TEACH_COUNTS |
-| 9 | sporeBots x7 | OLD-FACT | GREEN | `# tests 7 # pass 7 # fail 0`, flown 53/128 = 41.4% of the cycle (logs/sporeBots.txt, the commit's content in my tree; clean-worktree run with the libstage importers, below) |
-| 10 | dark.test:481 | OLD-FACT | DARK_STATE | alone `# tests 1 # pass 1 # fail 0` logs/dark-runoff-alone.txt; whole file DARK_COUNTS |
+| 8 | w3Teach32:38 | OLD-FACT | GREEN | `# tests 2 # pass 2 # fail 0` logs/w3Teach32.txt; planted (a hurt in 'still's window; 'glow' said 600 px before): both named, 1/1. With directLevel32.test.ts: `# tests 24 # pass 24 # fail 0` EXIT 0, clean worktree at 8fd2a987 (logs/teach32-8fd2a987.txt) |
+| 9 | sporeBots x7 | OLD-FACT | GREEN | `# tests 7 # pass 7 # fail 0`, flown 53/128 = 41.4% of the cycle (logs/sporeBots.txt; again in a clean worktree at 8ca5ae19 inside the importers run below) |
+| 10 | dark.test:481 | OLD-FACT | GREEN | alone `# tests 1 # pass 1 # fail 0` logs/dark-runoff-alone.txt; whole file `# tests 25 # pass 25 # fail 0` EXIT 0, clean worktree at 8fd2a987 (logs/dark-8fd2a987.txt; ff7a5aa0 adds one type annotation to it, no runtime change) |
 | 11 | towerWallOn:35 x2 | REAL (tower.ts) | RED, NEEDS RULING | see "Rulings" |
 
 Why each is what it is (one line):
@@ -96,6 +96,10 @@ reversed`, said plainly to be one fork weaker. **(B)** retune the old generator 
 ## The bar
 - tsc: `EXIT 0` on 8ca5ae19 (ff7a5aa0 changes one test line and files) (logs/tsc-final.txt). generalitycheck: `generality check: 75 engine files ... 26 literals, 26 known` PASS EXIT 0 (logs/generalitycheck.txt).
 - Lock: engine lay code unchanged, so nothing can move; the lock I did run (base 816 builds, logs/lock-base-51f08d53d.txt) is under red 11.
+- Tests that import libstage.ts or run seedlist.ts (17 files: seedlist.test, sporeBots, pitJoin, pitJoinWall, softDip, worldVerdicts,
+  letGoBeat, w3Fern32, w3Row32, w3ThornGaps31, w3Teach31, w3ShaftDrops31, w3Descent31, w3Dark31, w3Row31, w3Sky31, w3.test):
+  `# tests 78 # pass 78 # fail 0` EXIT 0, clean worktree at 8ca5ae19 (logs/importers-libstage-8ca5ae19.txt). ciTests.test 4/4;
+  knowncheck PASS. timecheck: NOT RUN (it refuses a shallow clone; CI checks out the full history).
 - `seedlist 3-1 --check`: CHECK_COUNTS.
 
 ## Found, not mine
