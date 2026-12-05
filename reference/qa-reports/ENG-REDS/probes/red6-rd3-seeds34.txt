@@ -1,0 +1,5 @@
+root-down difficulty 3; seed 3 normal: rerolls 3; n7 = w3-root-down, w3-root-down
+root-down difficulty 3; seed 3 easy: rerolls 3; n7 = w3-root-down, w3-root-down
+root-down difficulty 3; seed 4 normal: rerolls 1; n7 = w3-root-down, w3-two-roots
+root-down difficulty 3; seed 4 easy: rerolls 1; n7 = w3-root-down, w3-two-roots
+EXIT 0

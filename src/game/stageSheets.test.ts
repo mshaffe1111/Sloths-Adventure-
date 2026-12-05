@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { STAGE_DRAWS, W1_ROOMS, W4_FALL_STAGES, everyStage, genFoes, stageSheets } from './stageSheets.ts';
+import { STAGE_DRAWS, W1_ROOMS, W3_CAP_STAGES, W4_FALL_STAGES, everyStage, genFoes, stageSheets } from './stageSheets.ts';
+import { throughFloor } from './w3CapsArt.ts';
+import { levelConfig } from './realPlay.ts';
 import { buildProtoStage, HAND_STAGES, type ProtoExtras } from './protoStage.ts';
 import { buildW2Stage, W2_STAGES } from './w2Stages.ts';
 import { generateAllLevels } from './worldsData.ts';
@@ -56,8 +58,19 @@ test('a boss lair and a generated stage get only what they draw', () => {
   assert.deepEqual(stageSheets(lvl('5-8'), { ...on, paint: false }), [...genFoes(5).map((f) => `foe:${f}`), 'water-signs', 'dress', 'dress:5', 'perch', ...everyStage(5)]);
   // (5-6 has webs, 5-8 is a climb with none: World 5's sheet too for its silk bridges, and Dot's pieces for its web patches)
   assert.deepEqual(stageSheets(lvl('5-6'), on), ['kit:1', 'kit:5', ...genFoes(5).map((f) => `foe:${f}`), 'w5-props', 'dot-props', 'water-signs', 'dress', 'dress:5', 'perch', ...everyStage(5)]);
-  // with the hand-built stages switched off (?proto=0), 3-1 is a generated stage: no World 3 props
-  assert.deepEqual(stageSheets(lvl('3-1'), { ...on, hand: false }).slice(0, 3), ['kit:1', 'kit:3', 'foe:goldsnake']);
+  // with the hand-built stages switched off (?proto=0), a hand-built World 3 stage is a generated stage: no World 3 props
+  // (ENG-REDS 12-04: this read 3-1, hand-built until 771cfa5ca listed it. The stage is now picked by that property, from the tables: the
+  //  first World 3 stage with a hand-built plan that no list rolls)
+  const hand3 = levels.find((l) => l.worldIndex === 3 && !l.secret && HAND_STAGES[l.id] && !listedRoll(l));
+  assert.ok(hand3, 'World 3 holds no hand-built stage any more: this half of the test goes with the last of them');
+  assert.deepEqual(stageSheets(hand3, { ...on, hand: false }).slice(0, 3), ['kit:1', 'kit:3', 'foe:goldsnake'], hand3.id);
+  // (and a LISTED stage is rolled from its world's kit whatever the switch, stageSheets.ts `listed`: 3-1 asks for the same sheets with
+  //  the hand-built stages off as on, World 3's props among them, and none of the old generator's creatures)
+  const listed3 = levels.find((l) => l.worldIndex === 3 && !!listedRoll(l));
+  assert.ok(listed3, 'World 3 holds no listed stage');
+  assert.deepEqual(stageSheets(listed3, { ...on, hand: false }), stageSheets(listed3, on), `${listed3.id}: a listed stage's sheets change with the hand-built switch`);
+  assert.deepEqual(stageSheets(listed3, { ...on, hand: false }).slice(0, 3), ['kit:1', 'kit:3', 'w3-props'], listed3.id);
+  assert.ok(!stageSheets(listed3, { ...on, hand: false }).some((k) => k.startsWith('foe:') && !(STAGE_DRAWS[listed3.id] ?? []).includes(k)), `${listed3.id}: an old-generator creature's sheet`);
 });
 
 test('every sheet a built stage draws is in its preload list, for every stage and roll 1-3 (QA 2026-10-29: blank waits at 80, 179, 201 and 650 s)', () => {
@@ -69,6 +82,8 @@ test('every sheet a built stage draws is in its preload list, for every stage an
   // what each hand-built stage draws over its three rolls (STAGE_DRAWS should be just that: no sheet loaded for nothing)
   const drawn = new Map<string, Set<string>>();
   const withFalls = new Set<string>();
+  // (World 3's stages that draw from its caps sheet: W3_CAP_STAGES is held to exactly these)
+  const withCaps = new Set<string>();
   // (World 1's stages that build puzzle rooms: W1_ROOMS, which asks for the kit's pieces, is held to exactly these)
   const w1Rooms = new Set<string>();
   try {
@@ -101,6 +116,12 @@ test('every sheet a built stage draws is in its preload list, for every stage an
             withFalls.add(l.id);
           }
           for (const k of hazards) if (!list.has(k)) misses.push(`${l.id} roll ${v} ${d}: ${k} (a painted hazard)`);
+          // (World 3's caps sheet, w3CapsArt.ts: a cap over a 'fungus_shelf' piece (protoArt.ts), the snapped trunk top where a down
+          //  tower's trunk goes through a floor (engine.ts wayDownTrunks, throughFloor))
+          if (l.worldIndex === 3 && !l.secret && (st.platforms.some((p) => p.style === 'fungus_shelf') || (levelConfig(l.id).travel === 'down' && st.vines.some((q) => q.vineType === 'tree_climb' && throughFloor(q, st.platforms))))) {
+            withCaps.add(l.id);
+            if (!list.has('w3-caps')) misses.push(`${l.id} roll ${v} ${d}: w3-caps`);
+          }
           // (World 6 on gen2 on asks for its world's whole set, stageSheets.ts: its animals change from roll to roll)
           // (and a listed stage: its row is its preload, stageSheets.ts `built`; 1-7's props2 was never asked for while listed stages
           // took the old generator's whole set, and 1-4's row named sheets its rolls never draw, BUILD-17b)
@@ -120,6 +141,9 @@ test('every sheet a built stage draws is in its preload list, for every stage an
   assert.deepEqual([...W1_ROOMS].sort(), [...w1Rooms].sort(), "W1_ROOMS: World 1's stages that build puzzle rooms or draw kit decor");
   // (and the waterfall set is asked for by no stage without falls)
   assert.deepEqual([...W4_FALL_STAGES].sort(), [...withFalls].sort(), 'W4_FALL_STAGES: the stages with falls');
+  // (and the caps sheet by no World 3 stage that draws nothing from it, and by every one that does)
+  assert.deepEqual([...W3_CAP_STAGES].sort(), [...withCaps].sort(), "W3_CAP_STAGES: World 3's stages that draw a cap or a trunk top");
+  for (const l of levels) if (!W3_CAP_STAGES.has(l.id) || l.secret) assert.ok(!stageSheets(l, on).includes('w3-caps'), `${l.id} asks for the caps sheet and draws nothing from it`);
   for (const [id, set] of drawn) assert.deepEqual([...(STAGE_DRAWS[id] ?? [])].sort(), [...set].sort(), `${id}: STAGE_DRAWS lists more than it draws`);
   // every creature named has painted-pose sheets the preload knows how to ask for
   for (const keys of [...Object.values(STAGE_DRAWS), ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((w) => genFoes(w).map((f) => `foe:${f}`))]) {

@@ -1,0 +1,5 @@
+root-down difficulty as shipped (2); seed 1 normal: rerolls 0; n7 = w3-two-roots
+root-down difficulty as shipped (2); seed 1 easy: rerolls 0; n7 = w3-two-roots
+root-down difficulty as shipped (2); seed 2 normal: rerolls 1; n7 = w3-two-roots
+root-down difficulty as shipped (2); seed 2 easy: rerolls 1; n7 = w3-two-roots
+EXIT 0

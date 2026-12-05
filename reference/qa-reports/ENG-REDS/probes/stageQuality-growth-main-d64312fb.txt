@@ -1,0 +1,19 @@
+TAP version 13
+# GROWTH World 3: 3-1:old:158 3-2:old:172 3-3:old:161 3-4:old:165 3-5:old:180 3-6:old:181 3-7:old:193 3-8:old:161 3-9:old:195 | old median 172 whole median 172
+# GROWTH World 4: 4-1:old:178 4-2:old:170 4-3:old:176 4-4:old:174 4-5:old:163 4-6:old:174 4-7:old:174 4-8:old:195 4-9:old:209 | old median 174 whole median 174
+# Subtest: stages grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+ok 1 - stages grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+  ---
+  duration_ms: 31220.390613
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 32282.775566
+EXIT 0
