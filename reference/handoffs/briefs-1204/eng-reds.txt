@@ -1,0 +1,51 @@
+ENG-REDS: t-w3's whole suite to zero reds without loosening one test, and the drawcheck gate that passes on nothing. Engine line, clock on.
+Sloths Rainforest Adventures is a phone-first side-scrolling sloth platformer. t-w3 is the line Matt will push next: 3-1 on the
+level maker (gen2: thorn fix, re-proved 100-seed list 781f2dd8, stand-in seed 7), 3-2 built directly (src/game/direct/), the stump
+fix, the sky draw fix. It is on Matt's test link now. It cannot ship while the suite has reds. Every red below is NAMED (REL-W3,
+logs on t-w3 under reference/qa-reports/REL-W3/logs/reds/ and logs/step5-7b07986ea/); none is fixed.
+
+READ FIRST, nothing else unless the job needs it:
+1. `git fetch origin ccr-30301e37-pzupmq && git show FETCH_HEAD:reference/RULES.md` and `git show FETCH_HEAD:reference/cards/engine.md`
+   (they win over the CLAUDE.md, laws and role cards on your base).
+2. origin/t-w3 reference/qa-reports/REL-W3/logs/step5-7b07986ea/README.txt and its labels/ folder (what each red says and where it was born).
+3. origin/t-ready-31 reference/qa-reports/READY-31-a/REPORT.md, "JOB A" rows 12-15 (yesterday's reading of four of these reds).
+Base: origin/t-w3 at BASE_HASH (code = 7b07986ea). Branch: t-eng-reds (new). Never force-push. Push after every checkpoint.
+
+THE REDS (file:line on 7b07986ea; label; what is owed). For EACH: say first whether the test is right and the code is wrong (REAL:
+fix the engine, red-first) or the test pins a fact that legitimately changed (OLD-FACT: the test reads today's fact from the roll,
+the table or the list, with an assertion AT LEAST as strong). A planted test must still plant a fault and still catch it.
+1. tools/perf/drawcheck.mjs: an unknown scenario prints PASS, EXIT 0 with nothing played (REL-W3 5:13 PM, logs/drawcheck-unknown-scenario-3cd147ebc.txt).
+   The gate fails when it plays fewer scenario x orientation results than asked. Planted proof: DRAWCHECK_SCENARIOS=9-9-nosuch exits non-zero.
+2. finishProbe.test.ts test 3 ('today's seed 7 ... the first closed floor is the thorn storey, refused by name'): THORN 8ff568bf (green
+   7/7 on b14816cd2, red from 8ff568bf). The planted thorn-storey refusal no longer meets seed 7: re-plant so it still proves the refusal.
+3. w3Sig31.test.ts:133 and w3Sig31t.test.ts:138 PLANTED ('box s'/'box t' bricks dropped: the signature must go 2 slots more short):
+   THORN 34861eb7c (green on 56831c3f2), and red on the 12-03 kit line too (row 12). Find why dropping the bricks now changes less.
+4. tools/engine/libstage.test.ts test 3 ('clean on both = listed'): INHERITED; libstage's 'clean' judges verdicts only, the list search
+   also runs the finish probe and the quiet line. libstage must judge what the list search judges (one shared rule, not a copy).
+5. zones.test.ts:76 '3-1: wrong kind of zone for its world': born at 771cfa5ca (12-02, 3-1 moved from the draft table to the listed
+   table; WIP, NOT green); 3-1 is judged by the old builder's 'every zone is spore' rule. Say why, then fix where it belongs.
+6. w3Tower.test.ts tests 4 and 5 ('w3-root-down is laid by no roll of 3-1's trimmed code'): INHERITED (row 11). Is w3-root-down meant
+   to be in 3-1 (reference/design 3-1 beat list)? If yes the lay is wrong (REAL); if it was dropped on purpose, say where it was ruled.
+7. stageQuality.test.ts:85 (World 4 shorter than World 3, old-builder stages) and :180 (most forks the ordinary way round): KIT LINE,
+   rows 13-14. stageSheets.test.ts:24 and :48 (World 3's sheets carry the kit's caps; 3-1 is no longer an old generated stage): row 15.
+8. w3Teach32.test.ts:38 (3-2's teach lines on its rolls): DIRECT-32 line, red on t-build-32 b99d45439 too (READY-32 REPORT section 4 D1,
+   R-165.638). 3-2 is now built directly: say what this test should judge for a direct level and whether 3-2's teaching meets it.
+   If 3-2's own teaching is wrong (a line said over a hurting thing), that is a LEVEL fault: name it, do not fix 3-2's data.
+SHARDS_4_6: (filled in by the lead when step 5 ends)
+
+THE BAR
+1. Each red above: GREEN, with its counts line, and one line saying REAL or OLD-FACT and why. Every test you edit: the old and new
+   assertion side by side in your report, and why the new one is not weaker. The lead reads every test diff before it lands.
+2. Engine fixes red-first (a test red on your base, green after); `npx tsx tools/engine/generalitycheck.ts` PASS.
+3. The lock (tools/engine/lockall.ts, two runs, counts line): CHANGED 0, unless a REAL fix must move 3-1; then stop and tell the lead
+   before going on (3-1's list is proven; it is re-proved only on the lead's word).
+4. `npx tsc --noEmit -p .`; the whole test file of everything you changed and every test that imports it.
+5. `seedlist 3-1 --check` 100/100 both settings, finish probe refused 0, on your final head.
+NOT YOURS: 3-2's level data, the list (unless the lead says), the sky, the gradient breach on 3-1 list index 9 (next lane), the
+camera lag, 3-1's length, the release suite (REL-W3 runs it once on your merged head).
+
+REPORT: reference/qa-reports/ENG-REDS/REPORT.md, one page, exact next step at the top; CHECKED or REPORTED on every claim.
+Times in Eastern from `TZ=America/New_York date`, never guessed.
+CLOCK: budget 2 h. Checkpoint at 45 min to the lead (send_message to the session that started you): which reds are done, which are
+REAL, in five lines. Hard stop 2 h 30: push what you have, exact next step at the top. Wake every 8 minutes during a long run
+(containers are reclaimed after about 20 idle minutes).

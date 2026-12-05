@@ -50,7 +50,7 @@ artifact's base-style wrapper and loads assets/index-Bx6hqcZA.js); build.py --pu
   perfect way takes 85-92 s; the 2-minute rule is judged by the stageTime model (fast alpha 0.8), not by a real quick player.
 - 3-2 (CHECKED): the lead played t-w3 81463da0d to the exit on all four at 4:52 PM, 0 lives lost, 0 page errors.
 
-## Engine-line items found, not fixed (one lane after the link round)
+## Engine-line items found, not fixed. NEXT LANE drafted: ENG-REDS (`briefs-1204/eng-reds.txt`, suite to zero reds), sent when step 5 ends
 1. drawcheck passes when nothing is measured (an unknown scenario prints PASS, exit 0): it must fail on fewer results than asked.
 2. The tower's catches can close a signature brick's drop column (225 Easy, 200 Normal); the finish probe keeps them off the list.
 3. 3-1's real quick-player time against the 2-minute rule. 4. The sideways camera lags a 390 px drop at 3-1's exit (~1 s).
