@@ -573,12 +573,12 @@
    ]
   },
   "zone:spore": {
-   "bot": "tools/inspect/firsttimer.ts#FirstTimerRun.v2",
+   "bot": "tools/inspect/firsttimer.ts#FirstTimerRun.glowRimsOf",
    "channel": "tools/difficulty/score.ts#sporeChallenges",
    "rows": [
     "30"
    ],
-   "note": "a spore cloud (zones.ts: inside it he is drowsy, half his run and 95% of his jump; no heart; 3-1). Channel: sporeChallenges, a timed crossing on the cloud's own clock in the falling pod's form (podCrossing): the clear spell (zones.ts sporeClearTime) less the time the route is in its box, out of the period; a miss only slows him (a retry). Bot: the tier bots play every cloud in the real engine, which drowses them, and fly their jumps at the drowsed speed (v2, jumpOver's launch); they have NO skill that waits a cloud out, so they check that a cloud never stops him, not the timed crossing's price. That skill, and row 30's teapot half, are open. ENG-COV31 12-05"
+   "note": "a spore cloud (zones.ts: inside it he is drowsy, half his run and 95% of his jump; no heart; 3-1). Channel: sporeChallenges, a timed crossing on the cloud's own clock in the falling pod's form (podCrossing): the clear spell (zones.ts sporeClearTime) less the time the route is in its box, out of the period; a miss only slows him (a retry). Bot: the first-timer reads the puff's clock where it lights his way (glowRimsOf: a rim whose landing is lit by a spore puff, ADR-004, is a rim he stands at until its window has been lit long enough, glowWait), flies his jumps at the drowsed speed the cloud leaves him (v2, jumpOver), and reads the cloud's phase where a patch is a lure (ringPlan, baitPlan, 3-3). No tier WAITS a plain cloud out before walking through it: the bots prove a cloud never stops him, not the timed crossing's price. That skill, and row 30's teapot half, are open. ENG-COV31 12-05"
   },
   "zone:tide": {
    "bot": null,
