@@ -116,9 +116,41 @@ card (timed from the Skip tap), 3-2 has none (timed from navigation start). a15f
 No slower except 3-1 Normal. 3-1 is the slowest start on both (~9 s after the tap on this container). The first run of this tool timed the
 story card's canvas, not the stage (logs/firstframe-INVALID-story-card-timed.txt): not a result.
 
-## Step 5: the whole suite
-**NOT RUN, by the lead's ruling (12:43 PM ET):** on this head every every-stage test runs 3-1 Normal's 24-seed walk and the run would be
-thrown away when ENG-THORN lands. It runs once, after t-eng-thorn and t-eng-route are merged (EXACT NEXT STEP).
+## Step 5: the whole suite on 7b07986ea (the lead's 6:29 PM GO; frozen worktree /home/user/wt-s5; deploy.yml's test job verbatim, 740 files)
+| shard | result | log |
+|---|---|---|
+| 1 | 683 tests, 681 pass, 1 fail, 1 todo; EXIT 1 end Fri Dec  4 19:13:51 EST 2026 | logs/step5-7b07986ea/shard-1.txt |
+| 2 | 821 tests, 816 pass, 5 fail, 0 todo; EXIT 1 end Fri Dec  4 19:05:20 EST 2026 | logs/step5-7b07986ea/shard-2.txt |
+| 3 | 921 tests, 919 pass, 2 fail, 0 todo; EXIT 1 end Fri Dec  4 19:11:01 EST 2026 | logs/step5-7b07986ea/shard-3.txt |
+| 4 | 809 tests, 809 pass, 0 fail, 0 todo; EXIT 0 end Fri Dec  4 20:12:42 EST 2026 | logs/step5-7b07986ea/shard-4.txt |
+| 5 | **CUT** NO TOTALS (cut): 211 ok, 0 not ok reported before the cut | logs/step5-7b07986ea/shard-5.txt |
+| 6 | **CUT** NO TOTALS (cut): 185 ok, 0 not ok reported before the cut | logs/step5-7b07986ea/shard-6.txt |
+
+Every red, labelled (no test edited; labels/ holds each run):
+| shard | test (file:line) | name | label |
+|---|---|---|---|
+| 1 | src/game/gen2/worlds/w3Sig31.test.ts:133:1 | PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes short without t | THORN 34861eb7c: green on 56831c3f2, red from 34861eb7c on (also red on the kit line 0721eec5e on 12-03, row 12) |
+| 2 | src/game/gen2/worlds/w3Sig31t.test.ts:138:1 | PLANTED: box t's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes 2 slots MORE sh | THORN 34861eb7c: green on 56831c3f2, red from 34861eb7c on (also 12-03 row 12) |
+| 2 | src/game/gen2/worlds/w3Teach32.test.ts:38:1 | on every roll of 3-2's real row, both settings, every W3_TEACH32 line is laid on a tip socket, said as TEACH,  | DIRECT-32 LINE, known: READY-32 §4 D1 (teach.still) + E3 R-165.638 (top-up ocelot in the glow window); red on b99d45439 and a15fc4993 |
+| 2 | src/game/stageQuality.test.ts:85:1 | stages grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five | KIT LINE, known 12-03 row 13 (World 4 shorter than World 3, old-builder stages) |
+| 2 | src/game/stageQuality.test.ts:180:1 | some forks run the other way round: a quick hollow below, the scenic high lane the long way | KIT LINE, known 12-03 row 14 (forks the ordinary way round) |
+| 2 | src/game/zones.test.ts:76:1 | every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none | KIT LINE, NEW row: first bad 771cfa5ca (KIT-W3a-ak step 7, 3-1 into the listed STAGE_TABLE; 'WIP, NOT green'), merged by c4ba6c442; green on d64312fb2 |
+| 3 | src/game/stageSheets.test.ts:24:1 | every hand-built World 3 stage gets the World 3 props and kit; 3-3 its cats too | KIT LINE, known 12-03 row 15 (w3-caps on 3-3) |
+| 3 | src/game/stageSheets.test.ts:48:1 | a boss lair and a generated stage get only what they draw | KIT LINE, known 12-03 row 15 (3-1 with hand off gets w3-props) |
+| 5 | src/game/gen2/dark.test.ts:481:1 | a RUN off an edge with its OWN dark stop is judged too: Normal roll 22's run off piece 106's left end (699, 56 | t-w3's BASE (dropair), NEW row: first bad 519b26859 (World 3's flown scope 'normal-w3'); green on 0721eec5e, 498acd501, b14816cd2; sent to ENG-REDS (from shard-5-CUT-2h.txt) |
+| 5 | src/game/gen2/sporeBots.test.ts:71:1 | the puff's light: put at the rim with the puff dark, the bot stands until it has been lit 1 s, drops, and land | KIT LINE, known 12-03 row 6 (the draft's roll 1 dark drop at (846, 927)) (from shard-5-CUT-2h.txt) |
+| 5 | src/game/gen2/sporeBots.test.ts:82:1 | put at the rim as the puff's window is closing (lit 2.8 s, 0.4 s left: less than the way down): he does not dr | KIT LINE, known 12-03 row 6 (the draft's roll 1 dark drop at (846, 927)) (from shard-5-CUT-2h.txt) |
+| 5 | src/game/gen2/sporeBots.test.ts:90:1 | PLANT the puff's light off: the bot waits at the rim forever (RED), and darkGaps names the rim (RED) | KIT LINE, known 12-03 row 6 (the draft's roll 1 dark drop at (846, 927)) (from shard-5-CUT-2h.txt) |
+| 5 | src/game/gen2/sporeBots.test.ts:96:1 | the laid row's verdicts: darkGaps keeps the puff's 3.2 s window; the light off, it names the rim; no warn, lev | KIT LINE, known 12-03 row 6 (the draft's roll 1 dark drop at (846, 927)) (from shard-5-CUT-2h.txt) |
+| 5 | src/game/gen2/sporeBots.test.ts:113:1 | the bot's wait for a clocked light REMOVED (noGlowWait, rule 21's plant): put at the rim with the puff dark, h | KIT LINE, known 12-03 row 6 (the draft's roll 1 dark drop at (846, 927)) (from shard-5-CUT-2h.txt) |
+| 5 | src/game/gen2/sporeBots.test.ts:125:1 | flown (3-1.md 'A drop on a puff's light'): from a stand 30 px from the rim, a press that sees the landing lit  | KIT LINE, known 12-03 row 6 (the draft's roll 1 dark drop at (846, 927)) (from shard-5-CUT-2h.txt) |
+| 5 | src/game/gen2/sporeBots.test.ts:157:1 | the brick lays it: the recipe is zones.ts's data (SPORE, 3-1's beat), and the glowworms' dark the brick lays o | KIT LINE, known 12-03 row 6 (the draft's roll 1 dark drop at (846, 927)) (from shard-5-CUT-2h.txt) |
+| 5 | src/game/gen2/towerWallOn.test.ts:35:3 | going down, an end no catch fits under, 146 px from the right side, runs on into that wall (R-165.668, the kit | THORN 34861eb7c, NEW: green on b14816cd2 and 56831c3f2, red on 3cd147ebc (old list) and 81463da0d (from shard-5-CUT-2h.txt) |
+| 5 | src/game/gen2/towerWallOn.test.ts:35:3 | going down, an end no catch fits under, 146 px from the left (mirrored) side, runs on into that wall (R-165.66 | THORN 34861eb7c, NEW: green on b14816cd2 and 56831c3f2, red on 3cd147ebc (old list) and 81463da0d (from shard-5-CUT-2h.txt) |
+| 5 | src/game/gen2/worlds/w1Arc19.test.ts:191:1 | R-165.312: raw seed 1 keeps the roost boa on its roost (flag placer) # TODO R-165.312: the flag placer, an eng | TODO (counts in no fail total): R-165.312, the flag placer (from shard-5-CUT-2h.txt) |
+
+Also named today, outside this suite's globs (tools/): libstage test 3 INHERITED (libstage's clean vs the list search); finishProbe
+test 3 THORN 8ff568bf on the dropair base (step 2 table above).
 
 ## Not mine, named
 - 3-1 Normal's seed walk (ENG-THORN, ENG-ROUTE-a): see step 4.
