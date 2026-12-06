@@ -42,8 +42,8 @@ only at release, ~6 h in one box, so reds came days late -> the full set on GitH
 went into polishing the level maker -> no polishing; new levels built direct, as data. Today proved (2): every red surfaced in one run.
 
 ## Cost (CHECKED from session records)
-Sat: ENG-33A $37.33; ENG-33B $88.22; REL-31 $38.18; ENG-COV31 $8.95+ (later turns not read); ENG-31FIX and ART-33 $5.41: in the
-afternoon archive. Fri: REL-W3 $61.77; ENG-REDS no cost line (a GUESS of $30-40). The lead's own session is not counted here.
+Sat: ENG-33A $37.33; ENG-33B $88.22; ENG-31FIX $68.96; REL-31 $38.18; ENG-COV31 $8.95+ (later turns not read); ART-33 $5.41.
+Saturday's helpers: about $247 (COV31 counted at its 2:50 line). Fri: REL-W3 $61.77; ENG-REDS no cost line (a GUESS of $30-40). The lead's own session is not counted here.
 
 ## The lead's own misses (Sat; full list in the evening archive)
 Typed times (several notes carried a time typed or guessed ahead of `date`, up to 2 min; the last at 4:54 PM, logged); the wrong
