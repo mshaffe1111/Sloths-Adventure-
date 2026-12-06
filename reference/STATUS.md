@@ -12,6 +12,10 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
 - Sat 2:15-2:30 PM: "just make decisions"; "100% urgency ... put expectations out there and meet them"; "scrap the engine" rather than
   perfect it; "solve the WHY"; "use Fable 5.2". The lead decides; only "push" is his.
 - Sun 5:00 PM: "Start up".
+- Sun 6:56 PM, to the lead's question on 3-3's new lines (A all six / B lines 1 and 5 / C his edits): "U decide". The lead's ruling (6:57 PM):
+  ALL SIX of the board's lines for 3-3 (the threads swing; keeping you warm; feet are loud [only if a data trigger exists]; bigger with
+  my eyes open; packed solid; "it's a sloth" + "Standing still runs in the family"), and 3-3's blurb under the same word: "Something
+  huge is walking in the dark. Follow its footprints." Matt may change any of them; the HF rule still needs his own words.
 
 ## Promised to Matt (5:03 PM Sun)
 - By 5:30 PM two engine builders start (DONE 5:09 PM). By 8 PM: 3-3's pieces proven on GitHub; 3-1's check split. By 8:30 PM: one level
