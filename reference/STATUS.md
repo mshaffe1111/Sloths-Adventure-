@@ -42,6 +42,9 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   level: ENG-33D (same session as ENG-33C, t-eng-33d from 34c13cfa0; brief briefs-1206/eng-33d.txt): the lying rest + one body over
   stretches + bots across a wake; code ~7:45 PM, FINAL ~9:00, hard stop 9:30 PM. 33G lays around them meanwhile and switches its data
   when 33D lands (a small data change).
+  6:01 PM: 33G found 3-3's stage row (stagePlan.ts:97) still the OLD level: 'purge' (drive off 16 prowlers), so its exit could never
+  open. RULING: 'stealth' (targetCount 1, like 3-2), 3-3's row only; the name "Footprints in a Circle" stays; the blurb ("Drive off the
+  prowlers circling in the dark.") is now false and waits on Matt's words (ask him after the lines question).
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
