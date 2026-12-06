@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 8:38 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 8:40 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Saturday in full: `reference/archive/status/2026-12-05-evening.md` (and -afternoon, -midday, -morning). Friday: 2026-12-04-*.
@@ -19,7 +19,8 @@ Saturday in full: `reference/archive/status/2026-12-05-evening.md` (and -afterno
   bytes before it (47565268323 on c57fcac6f, 47573671196 on abf4f248c, 47583347278 on 70bf3a485). Report:
   `reference/qa-reports/REL-31/FINAL.md`. Matt's test link = the frozen head's build (version 1796506973-ecb3).
 - AFTER THE MERGE (started 8:37 PM, CHECKED): APK build run 47594012393; publish run 47594012523 (tests + gates again, then publish;
-  ~100 min for 3-1's list, so ~10:15-10:30 PM). APK: see below. Live check: the 10:30 PM check-in (trig_01NRGQrcW6guUYRBxyoaSk2x).
+  ~100 min for 3-1's list, so ~10:15-10:30 PM). APK: run 47594012393 SUCCESS; Releases has "Sloths Adventure v0.10.6
+  (Dec 5, 2026)", tag v0.10.6-51, app-debug.apk (CHECKED 8:40 PM). Live check: the 10:30 PM check-in (trig_01NRGQrcW6guUYRBxyoaSk2x).
 - Lanes: 0 of 4. Every helper archived (REL-31 7:17 PM, ENG-33B 4:44, ENG-COV31 2:59, ENG-31FIX, ART-33 2:33).
 
 ## Next (Sun 12-06), in order
