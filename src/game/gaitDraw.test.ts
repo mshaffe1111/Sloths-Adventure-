@@ -7,7 +7,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GaitPiece, rearmost } from './pieces/gaitPiece.ts';
-import { FEET, footStart, gaitLook, hindOf } from './gaitDraw.ts';
+import { FEET, footStart, gaitLook, hindOf, seatFaults } from './gaitDraw.ts';
 import { footBeat } from './footBeat.ts';
 import { HERO_DRAWN, TALL_UNSET, tallOf, type GaitDef, type GaitSet } from './gait.ts';
 import { HERO_SPRITE_SCALE, HERO_UNITS } from './heroSprite.ts';
@@ -158,4 +158,29 @@ test('it stands FIVE times his drawn height unless its data says otherwise, and 
   const { run } = rig({ ...DEF, tall: undefined, stride: 84 });
   assert.equal(run.tall, 445.5);
   assert.equal(run.hind, 420, 'its body about its own height, an odd number of strides');
+});
+
+// ---- ONE BODY OVER SEVERAL STRETCHES (ENG-33D) ----
+
+test('footStart, first foot given: the same four places as any stance, each foot a stride behind the one that landed after it, the first to lift the furthest back of its pair', () => {
+  const hind = hindOf(DEF, 300);
+  for (const first of [0, 1, 2, 3]) {
+    const at = FEET.map((_, i) => footStart(DEF, i, hind, first));
+    // (taking the hind feet's set-back out, the four stand 0, 1, 2 and 3 strides behind its lead, the first to lift 3 behind)
+    const back = at.map((x, i) => (DEF.x - x - (i % 2 ? hind : 0)) / DEF.stride);
+    assert.deepEqual([...back].sort(), [0, 1, 2, 3]);
+    assert.equal(back[first], 3);
+    assert.equal(back[(first + 3) % 4], 0, 'the last to have landed stands at its lead');
+  }
+  assert.deepEqual(FEET.map((_, i) => footStart(DEF, i, hind, 0)), FEET.map((_, i) => footStart(DEF, i, hind)), 'a body of its own: as before');
+});
+
+test('seatFaults, one body: a frog line may sit on any print the body has marked, the stretches before it and after it too; with the stretches not joined the same seats are refused', () => {
+  const a: GaitDef = { ...DEF, id: 1, far: 1000, to: 3000 }, b: GaitDef = { ...DEF, id: 2, after: 1, x: 3000, from: 3200, to: 6000, far: 800 };
+  // (seats from 15 prints behind the second stretch's start to 5 past it: 30 strides back, far more than its own body's 4 strides and no trail)
+  const prints = Array.from({ length: 21 }, (_, k) => ({ x: b.x + (2 * (k - 15) + 1) * b.stride, y: b.y }));
+  const line = { id: 1, beat: 'giant', prints, slots: [9, 11] };
+  assert.deepEqual(seatFaults([a, b], [line]), [], 'the floor behind its second stretch is floor its first stretch marked');
+  assert.ok(seatFaults([a, { ...b, after: undefined }], [line]).some((m) => /floor no foot of a giant on its beat "giant" has marked/.test(m)), 'two bodies: refused, as before');
+  assert.ok(seatFaults([a, b], [{ ...line, prints: prints.map((p) => ({ x: p.x + b.stride, y: p.y })) }]).some((m) => /not a print of a giant/.test(m)), 'between two prints: refused');
 });

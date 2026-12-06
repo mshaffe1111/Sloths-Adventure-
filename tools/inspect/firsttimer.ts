@@ -5104,7 +5104,8 @@ export class FirstTimerRun {
     const p = this.sim.p, t = this.e.gameTime as number;
     for (const r of piece.runs) {
       const ph = r.s.phase;
-      if (ph === 'wait' || ph === 'rest' || ph === 'gone') continue;
+      // (asleep or lying down it hears nothing and no foot moves: he walks by it; getting up, it has not set off: he may move)
+      if (ph === 'wait' || ph === 'rest' || ph === 'gone' || ph === 'settle' || ph === 'asleep') continue;
       const a = gaitAlong(r.def, p.x);
       if (a < 0 || a > stretchLen(r.def)) continue;
       const still = ph === 'stop' || ph === 'tell' || ph === 'stamp' || ph === 'stand' || (ph === 'walk' && headUp(r.set, r.s) > 0);

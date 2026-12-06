@@ -8,14 +8,16 @@
  */
 import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
 import { layDirect } from '../../src/game/direct/lay.ts';
-import { GAIT_LEVEL, gaitCfg } from '../../src/game/direct/gaitHarness.ts';
+import { GAIT_LEVEL, REST_LEVEL, gaitCfg } from '../../src/game/direct/gaitHarness.ts';
 import { difficulty } from '../../src/game/difficulty.ts';
 
-const g = globalThis as { __GAIT_SLOT?: string; __GAIT_TOY?: unknown };
+const g = globalThis as { __GAIT_SLOT?: string; __GAIT_ROW?: string; __GAIT_TOY?: unknown };
 const slot = g.__GAIT_SLOT;
 if (slot) {
   if (Object.hasOwn(DIRECT_LEVELS, slot)) throw new Error(`gaitBoot: ${slot} is a direct level of the game: lend the toy a slot no direct level plays`);
-  DIRECT_LEVELS[slot] = { ...GAIT_LEVEL, id: slot };
-  const st = layDirect(gaitCfg, GAIT_LEVEL.layouts[0][difficulty()]);
+  // (__GAIT_ROW 'rest': the rest-and-wake row, one body over three stretches; unset: the giant's first toy row)
+  const level = g.__GAIT_ROW === 'rest' ? REST_LEVEL : GAIT_LEVEL;
+  DIRECT_LEVELS[slot] = { ...level, id: slot };
+  const st = layDirect(gaitCfg, level.layouts[0][difficulty()]);
   g.__GAIT_TOY = { setting: difficulty(), gaits: st.gaits!.map((d) => ({ x: d.x, from: d.from, to: d.to, wall: d.closing?.wall ?? null })), platforms: st.platforms.length };
 }

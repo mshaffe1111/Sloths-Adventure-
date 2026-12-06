@@ -77,3 +77,54 @@ const layout = (): DirectLayout => ({
   ],
 });
 export const GAIT_LEVEL: DirectLevel = { id: GAIT_TOY, layouts: [{ normal: layout(), easy: layout() }] };
+
+/**
+ * THE REST-AND-WAKE ROW (ENG-33D): ONE BODY walks three stretches of one flat floor (direct/lay.ts Giant.then). He follows it; past its
+ * first stretch it walks to its path's end, LIES DOWN AND SLEEPS (the breather); as he comes on it GETS UP and walks its second
+ * stretch, and stands at that path's end; its third is the CLOSING: it walks in, stands, he holds still, it sniffs, walks off and its
+ * last stamp breaks the wall. Its first path is 22 strides, so its next stretch sets off on its third foot (gait.ts footOfStart).
+ * A thread over each stretch and a frog line in the prints of its second, seated on the floor its first stretch marked.
+ * Played under the toy's own id (gaitPlayHarness.ts withGaitToy(fn, REST_LEVEL)); the page is lent it by tools/engine/gaitBoot.ts.
+ */
+export const REST = {
+  width: 5900,
+  /** the first stretch: followed, and it sleeps at its path's end (x 3248) */
+  one: { from: 700, to: 2440, x: 1400, far: 22 * TOY.stride },
+  /** the second: he comes up behind its rump as it sleeps, it gets up and walks on (to x 4592) and stands */
+  two: { from: 2560, to: 3790, far: 16 * TOY.stride },
+  /** the third, the closing: two steps in (to x 4760), then four to the wall */
+  three: { from: 3870, to: 5096, far: 2 * TOY.stride, wall: { x0: 5096, x1: 5152, top: TOY.floor - 420 } },
+  floors: [[0, 1500], [1500, 3000], [3000, 4400], [4400, 5900]],
+} as const;
+const sleeper: Giant = {
+  beat: TOY_BEAT, x: REST.one.x, floor: TOY.floor, dir: 1, stride: TOY.stride, far: REST.one.far, firmEvery: TOY.firmEvery, trail: 6, from: REST.one.from, to: REST.one.to, normal: NORMAL, easy: EASY,
+  sleeps: true,
+  then: [
+    { from: REST.two.from, to: REST.two.to, far: REST.two.far, firmEvery: TOY.firmEvery },
+    {
+      from: REST.three.from, to: REST.three.to, far: REST.three.far, normal: { ...NORMAL, beats: [{ steps: 2, stop: 0 }] }, easy: { ...EASY, beats: [{ steps: 2, stop: 0 }] },
+      closing: { sniff: 1.6, steps: 4, out: 6, wall: REST.three.wall },
+    },
+  ],
+};
+/** where its second stretch starts: where its first ends */
+export const REST_X2 = REST.one.x + REST.one.far;
+/** the frog line of its second stretch: its seats are the one line of prints, from behind where it slept (floor its first stretch
+ *  marked) on along its second path; two frogs, 5 and 7 prints behind its newest print, the 6th his */
+const REST_SEATS = usedPrints({ x: REST_X2, dir: 1, stride: TOY.stride, far: REST.two.far }, 16 * TOY.stride);
+export const REST_FROG = { prints: REST_SEATS.map((x) => ({ x, y: TOY.floor })), from: REST_SEATS.indexOf(REST_X2 - TOY.stride), slots: [5, 7] } as const;
+const restLayout = (): DirectLayout => ({
+  width: REST.width, height: TOY.height, spawn: { x: 300, floor: TOY.floor }, exit: { x: REST.width - 400, floor: TOY.floor },
+  beats: [
+    {
+      name: 'follow, and it sleeps', x0: 0, x1: 2500, floors: REST.floors.map(([x0, x1]) => ({ x0, x1, y: TOY.floor })), giants: [sleeper],
+      threads: [1900, 3500].map((x, i) => ({ x, top: TOY.floor - 620, bottom: TOY.floor - 470 + i * 12, look: 'lit' as const, beat: { foot: TOY_BEAT } })),
+    },
+    {
+      name: 'it wakes, and on', x0: 2500, x1: 3830,
+      frogLines: [{ beat: TOY_BEAT, prints: REST_FROG.prints, slots: [...REST_FROG.slots], from: REST_FROG.from, scatter: { on: { past: REST_X2 + 12 * TOY.stride }, pool: { x: 4250, y: TOY.floor }, stay: 0 } }],
+    },
+    { name: 'closing', x0: 3830, x1: REST.width },
+  ],
+});
+export const REST_LEVEL: DirectLevel = { id: GAIT_TOY, layouts: [{ normal: restLayout(), easy: restLayout() }] };

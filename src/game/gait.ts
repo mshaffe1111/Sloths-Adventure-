@@ -26,6 +26,14 @@
  * is taken at the end of the story), it lowers its head and sniffs, walks off, and its last footfall is a stamp that breaks the wall
  * piece it is pointed at; it walks on out and is gone.
  *
+ * THE REST (GaitDef.sleeps): a stretch that ends in sleep. When he is past it, it walks on to its path's end with no more stops (it
+ * hears nothing now), settles down over GAIT_REST.lie s and sleeps there: scenery he may pass, it does nothing to him. Unset, a giant
+ * whose stretch is over stands where it is, as it always did.
+ *
+ * ONE BODY, SEVERAL STRETCHES (GaitDef.after): a stretch may be walked by the body of the stretch before it. That body walks to its
+ * path's end, sleeps or stands there, and when he comes to the next stretch it gets up (GAIT_REST.rise s, less if it was still lying
+ * down; he may move) and walks on from where it is, the foot that was next to lift lifting first, on the same one line of prints. One beat, one body on the screen.
+ *
  * Its footfalls are the beat other pieces read (footBeat.ts, by the name its data gives). Pure (no canvas, no engine): pieces/gaitPiece.ts runs it on the piece
  * hook. No stage id, world number, seed or x: a stage's data says where it walks.
  */
@@ -51,6 +59,8 @@ export const SHADOW_MIN = 0.6;
 export const STEP_MIN = SHADOW_MIN;
 /** a foot's sole, half its width, as a share of how tall the giant stands: under it as it lands, he is knocked back */
 export const FOOT_HALF = 0.06;
+/** the rest: s it takes to settle down into sleep, s to get up again, and how tall it lies as a share of how tall it stands */
+export const GAIT_REST = { lie: 1.6, rise: 1.4, low: 0.62 } as const;
 
 export type StopKind = 'sniff' | 'listen' | 'look';
 
@@ -135,6 +145,12 @@ export interface GaitDef {
   normal: GaitSet;
   easy: GaitSet;
   closing?: GaitClosing;
+  /** its stretch ends in SLEEP: past it, it walks on to its path's end, lies down and sleeps there (the file's head). Never with a
+   *  closing (that giant walks off and is gone). Unset: it stands where it is when its stretch is over */
+  sleeps?: true;
+  /** ONE BODY: this stretch is walked by the body of the gait with this id, after that one's stretch (the file's head; gaitsFaults
+   *  holds the two to one line of prints). Unset: a body of its own */
+  after?: number;
 }
 
 /**
@@ -143,10 +159,13 @@ export interface GaitDef {
  * stop   stopped (grace, listening, shut: the file's head)
  * tell   it heard him: its head is turned toward him
  * stamp  the stamp has landed and he is back on a print; it stands a moment
- * rest   he is past its stretch: it stands (or lies down: the drawer's business) and hears nothing
+ * rest   he is past its stretch: it stands and hears nothing
+ * home   he is past its stretch and it sleeps there or another stretch follows: it walks on to its path's end, hearing nothing
+ * settle it is lying down (GAIT_REST.lie s); asleep: it sleeps, until the stretch after this one wakes its body
+ * rise   the body it takes over was asleep: it is getting up (GAIT_REST.rise s; he may move), then it walks
  * stand, sniff, off, gone: the closing
  */
-export type GaitPhase = 'wait' | 'walk' | 'stop' | 'tell' | 'stamp' | 'rest' | 'stand' | 'sniff' | 'off' | 'gone';
+export type GaitPhase = 'wait' | 'walk' | 'stop' | 'tell' | 'stamp' | 'rest' | 'home' | 'settle' | 'asleep' | 'rise' | 'stand' | 'sniff' | 'off' | 'gone';
 
 export interface GaitState {
   phase: GaitPhase;
@@ -207,15 +226,23 @@ export type GaitEvent =
   | { kind: 'stir' }
   | { kind: 'sniff' }
   | { kind: 'break'; wall: number; x: number }
-  | { kind: 'end' };
+  /** its script is over (he is past its stretch); it begins to lie down; the body it takes over begins to get up */
+  | { kind: 'end' }
+  | { kind: 'lie' }
+  | { kind: 'wake' };
+
+/** what a stretch is told of the stretches its body shares (ONE BODY; the piece makes one a giant, once): the state of the stretch
+ *  before it, and whether another follows it */
+export interface GaitLink { prev?: GaitState; next?: boolean }
 
 /** a step's float sum may fall a hair short of a boundary: every boundary is read with this much give */
 const EPS = 1e-9;
 
 export const setOf = (def: GaitDef, easy: boolean): GaitSet => (easy ? def.easy : def.normal);
 
-export const newGait = (def: GaitDef, easy: boolean): GaitState => ({
-  phase: 'wait', t: 0, beat: 0, step: 0, feet: 0, foot: 0, moved: 0, stopLen: 0, listenFrom: 0, carried: null, spares: setOf(def, easy).spare, air: false,
+/** (`foot`: which of its four feet lifts first, footOfStart: a body that walked a stretch before this one goes on with the next foot) */
+export const newGait = (def: GaitDef, easy: boolean, foot = 0): GaitState => ({
+  phase: 'wait', t: 0, beat: 0, step: 0, feet: 0, foot, moved: 0, stopLen: 0, listenFrom: 0, carried: null, spares: setOf(def, easy).spare, air: false,
   last: -1, entry: { x: def.from, y: def.y }, held: 0, broke: false, misses: 0, sparedN: 0, stamps: 0,
 });
 
@@ -232,6 +259,7 @@ export const gaitX = (def: GaitDef, s: GaitState): number => def.x + def.dir * s
  *  0 when no foot is in the air */
 export function strideNow(def: GaitDef, set: GaitSet, s: GaitState): number {
   if (s.phase === 'off') return def.stride;
+  if (s.phase === 'home') return Math.min(def.stride, Math.max(0, def.far - s.moved));
   if (s.phase !== 'walk') return 0;
   const b = set.beats.length ? set.beats[s.beat % set.beats.length] : undefined;
   return b?.half ? 0 : Math.min(def.stride, Math.max(0, def.far - s.moved));
@@ -241,7 +269,24 @@ export function strideNow(def: GaitDef, set: GaitSet, s: GaitState): number {
 export const beatOfGait = (set: GaitSet, s: GaitState): GaitBeat | undefined => (set.beats.length ? set.beats[s.beat % set.beats.length] : undefined);
 
 /** is it walking (a foot in the air)? */
-export const walking = (s: GaitState): boolean => s.phase === 'walk' || s.phase === 'off';
+export const walking = (s: GaitState): boolean => s.phase === 'walk' || s.phase === 'off' || s.phase === 'home';
+
+/** how far down it lies (0 standing .. 1 lying asleep): eased, down over GAIT_REST.lie s and up over GAIT_REST.rise s */
+export function lying(s: Pick<GaitState, 'phase' | 't'>): number {
+  const ease = (u: number) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, u)));
+  return s.phase === 'asleep' ? 1 : s.phase === 'settle' ? ease(s.t / GAIT_REST.lie) : s.phase === 'rise' ? 1 - ease(s.t / GAIT_REST.rise) : 0;
+}
+
+/** the stretch whose body this one takes over, and the one that takes over this one's (ONE BODY), among a stage's giants */
+export const bodyBefore = (defs: readonly GaitDef[], def: GaitDef): GaitDef | undefined => (def.after === undefined ? undefined : defs.find((d) => d.id === def.after && d !== def));
+export const bodyAfter = (defs: readonly GaitDef[], def: GaitDef): GaitDef | undefined => defs.find((d) => d.after === def.id && d !== def);
+/** which of its four feet lifts first on this stretch (0 for a body of its own): the stretch before left its stance a foot on for
+ *  every stride it walked, so the next to lift is the rearmost, as in any walk */
+export function footOfStart(defs: readonly GaitDef[], def: GaitDef): number {
+  let n = 0;
+  for (let d = bodyBefore(defs, def), guard = 0; d && guard < defs.length; d = bodyBefore(defs, d), guard++) n += Math.round(d.far / d.stride);
+  return ((n % 4) + 4) % 4;
+}
 
 /**
  * the firm prints of a stretch, in the order he passes them: the def's own, or every `firmEvery`th (2nd) of the prints its feet land
@@ -327,20 +372,50 @@ export const knockTo = (def: GaitDef, s: GaitState, prints: readonly GaitPrint[]
  * One fixed step. Writes what happened into `out` (emptied first; nothing is made on a quiet step). `prints` is printsOf(def), made
  * once by the caller.
  */
-export function stepGait(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: number, prints: readonly GaitPrint[], out: GaitEvent[]): void {
+export function stepGait(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: number, prints: readonly GaitPrint[], out: GaitEvent[], link?: GaitLink): void {
   out.length = 0;
-  advance(def, set, s, h, dt, prints, out);
+  advance(def, set, s, h, dt, prints, out, link);
   s.air = h.airborne;
 }
 
-function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: number, prints: readonly GaitPrint[], out: GaitEvent[]): void {
-  if (s.phase === 'gone' || s.phase === 'rest') return;
+/** at its path's end with its script over: it lies down to sleep, or stands */
+function bedDown(def: GaitDef, s: GaitState, out: GaitEvent[]): void {
+  s.t = 0;
+  if (def.sleeps) { s.phase = 'settle'; out.push({ kind: 'lie' }); } else s.phase = 'rest';
+}
+
+/** its script is over and it has somewhere to be (it sleeps, or another stretch takes its body on): it walks to its path's end, a
+ *  footfall every step and no stop, then lies down or stands; settling, it is asleep GAIT_REST.lie s on */
+function bed(def: GaitDef, set: GaitSet, s: GaitState, dt: number, out: GaitEvent[]): void {
+  s.t += dt;
+  if (s.phase === 'settle') {
+    if (s.t >= GAIT_REST.lie - EPS) { s.phase = 'asleep'; s.t = 0; }
+    return;
+  }
+  while (s.phase === 'home' && s.t >= set.stepS - EPS) {
+    s.t -= set.stepS;
+    footfall(def, s, out, 1, def.stride, def.far);
+    if (s.moved >= def.far - EPS) bedDown(def, s, out);
+  }
+}
+
+function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: number, prints: readonly GaitPrint[], out: GaitEvent[], link?: GaitLink): void {
+  if (s.phase === 'gone' || s.phase === 'rest' || s.phase === 'asleep') return;
+  if (s.phase === 'home' || s.phase === 'settle') { bed(def, set, s, dt, out); return; }
   const a = along(def, h.x);
   if (s.phase === 'wait') {
     if (a < 0) return;
+    // (ONE BODY: its body is not there to set off until the stretch before is over and it has walked to that path's end. Asleep
+    //  there it gets up; still lying down, it gets up from as far down as it has got: he never has to wait for it to fall asleep)
+    const prev = link?.prev;
+    if (prev && prev.phase !== 'rest' && prev.phase !== 'asleep' && prev.phase !== 'settle') return;
     s.entry = { x: h.x, y: h.grounded ? h.y : def.y };
     out.push({ kind: 'start' });
-    if (set.beats.length) { s.phase = 'walk'; s.t = 0; s.step = 0; } else { s.phase = 'stand'; s.t = 0; s.held = 0; }
+    if (prev && prev.phase !== 'rest') {
+      s.phase = 'rise';
+      s.t = prev.phase === 'settle' ? GAIT_REST.rise * (1 - Math.min(1, prev.t / GAIT_REST.lie)) : 0;
+      out.push({ kind: 'wake' });
+    } else if (set.beats.length) { s.phase = 'walk'; s.t = 0; s.step = 0; } else { s.phase = 'stand'; s.t = 0; s.held = 0; }
   }
   // (the firm prints he has passed, standing: each is where a stamp puts him back, and a respawn point. A print is never won inside a
   //  stop: one passed there counts only once the giant walks again, so a stamp always puts him back where he stood when the stop began
@@ -349,13 +424,28 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
   if (h.grounded && s.phase !== 'stop' && s.phase !== 'tell' && s.phase !== 'stamp') while (s.last + 1 < prints.length && along(def, prints[s.last + 1].x) <= a) out.push({ kind: 'print', at: prints[++s.last] });
   // (past its stretch: the script is over. A closing has no way past: its wall stands at the end until the stamp)
   if (!def.closing && a > stretchLen(def)) {
-    s.phase = 'rest';
-    s.t = 0;
     out.push({ kind: 'end' });
+    if (def.sleeps || link?.next) {
+      // (a foot in the air comes down first; one that is not walking lifts its first foot now)
+      const stepping = s.phase === 'walk';
+      s.phase = 'home';
+      s.step = 0;
+      s.carried = null;
+      if (!stepping) { s.t = 0; if (s.moved >= def.far - EPS) bedDown(def, s, out); }
+    } else {
+      s.phase = 'rest';
+      s.t = 0;
+    }
     return;
   }
   s.t += dt;
   switch (s.phase) {
+    case 'rise':
+      if (s.t >= GAIT_REST.rise - EPS) {
+        const over = s.t - GAIT_REST.rise;
+        if (set.beats.length) { s.phase = 'walk'; s.t = over; s.step = 0; } else { s.phase = 'stand'; s.t = 0; s.held = 0; }
+      }
+      break;
     case 'walk': {
       while (s.phase === 'walk' && s.t >= set.stepS - EPS) {
         const b = beatOfGait(set, s)!;
@@ -456,11 +546,12 @@ function nextBeat(def: GaitDef, set: GaitSet, s: GaitState, t: number): void {
  * broken wall stays broken, and it stays gone). On its stretch: it stands a moment as after a stamp, so nothing is heard before he has
  * had the grace again.
  */
-export function respawnGait(def: GaitDef, set: GaitSet, s: GaitState, heroX: number, easy: boolean): void {
-  if (s.phase === 'gone' || s.phase === 'rest' || s.phase === 'wait' || s.broke) return;
+export function respawnGait(def: GaitDef, set: GaitSet, s: GaitState, heroX: number, easy: boolean, foot = 0): void {
+  // (its script over, it keeps to its bed: walking there, lying down or asleep, whatever he lost)
+  if (s.phase === 'gone' || s.phase === 'rest' || s.phase === 'wait' || s.phase === 'home' || s.phase === 'settle' || s.phase === 'asleep' || s.broke) return;
   if (along(def, heroX) < 0) {
     const spares = s.spares, counts = { misses: s.misses, sparedN: s.sparedN, stamps: s.stamps };
-    Object.assign(s, newGait(def, easy), { spares }, counts);
+    Object.assign(s, newGait(def, easy, foot), { spares }, counts);
     return;
   }
   if (s.phase === 'stop' || s.phase === 'tell' || s.phase === 'stamp') {
@@ -486,6 +577,8 @@ export function checkGait(def: GaitDef): string[] {
   if (def.from === def.to) say('its stretch has no length');
   if (!def.beat) say('it names no beat (footBeat.ts)');
   if (def.band && !(def.band[0] < def.band[1])) say('band is top then bottom (y grows downward)');
+  if (def.sleeps && def.closing) say('it sleeps and it has a closing: a closing\'s giant walks off and is gone, it never lies down');
+  if (def.after !== undefined && (!Number.isInteger(def.after) || def.after === def.id)) say(`after (${def.after}) is the id of the stretch its body walked before this one, never its own`);
   for (const name of ['normal', 'easy'] as const) {
     const g = def[name];
     if (!(g.stepS >= STEP_MIN)) say(`${name}: a step takes ${g.stepS} s, under ${STEP_MIN} (its foot's shadow shows that long before it lands)`);
@@ -535,6 +628,24 @@ export function gaitsFaults(defs: readonly GaitDef[]): string[] {
     if (a.beat !== b.beat) continue;
     const a0 = Math.min(a.from, a.to), a1 = Math.max(a.from, a.to), b0 = Math.min(b.from, b.to), b1 = Math.max(b.from, b.to);
     if (a0 < b1 && b0 < a1) bad.push(`gaits ${a.id} and ${b.id} share the beat "${a.beat}" and their stretches overlap (${a0}..${a1} and ${b0}..${b1}): one creature walks one stretch at a time; end one before the other begins, or give one its own beat`);
+  }
+  // (ONE BODY: a stretch `after` another goes on from where that one's path ended, on its one line of prints)
+  for (const d of defs) {
+    if (d.after === undefined || d.after === d.id) continue;
+    const say = (m: string) => bad.push(`gait ${d.id} after gait ${d.after}: ${m}`);
+    const i = defs.indexOf(d), p = defs.find((q) => q.id === d.after);
+    if (!p || defs.indexOf(p) > i) { bad.push(`gait ${d.id}: it is after gait ${d.after}, and no giant of that id is laid before it`); continue; }
+    if (p.closing) say('that one has a closing: it walks off and is gone, no stretch follows it');
+    if (defs.some((q) => q !== d && q.after === d.after && defs.indexOf(q) < i)) say('another stretch already follows that one: a body goes on one way');
+    if (p.beat !== d.beat) say(`one body writes one beat ("${p.beat}", not "${d.beat}")`);
+    if (p.dir !== d.dir) say('one body walks one way: a giant that turns round is not built');
+    if (Math.abs(p.y - d.y) > 1e-9) say(`one body walks one floor (y ${p.y}, not ${d.y})`);
+    if (Math.abs(p.stride - d.stride) > 1e-9 || Math.abs(tallOf(p) - tallOf(d)) > 1e-9) say('one body has one stride and one height');
+    const end = p.x + p.dir * p.far;
+    if (Math.abs(d.x - end) > 1e-6) say(`it starts at x ${d.x}, and that one's path ends at x ${end}: it gets up where it lay down`);
+    const n = p.stride > 0 ? p.far / p.stride : 0;
+    if (Math.abs(n % 2) > 1e-9) say(`that one walks ${n} strides: an even number, so this stretch's prints fall on the same line (its feet land on every second stride's place)`);
+    if ((d.from - p.to) * travelOf(p) < 0) say(`its stretch starts (${d.from}) before that one's ends (${p.to}), the way he travels`);
   }
   return bad;
 }

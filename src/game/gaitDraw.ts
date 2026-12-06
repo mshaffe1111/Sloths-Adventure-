@@ -13,7 +13,7 @@
  * wants it faster makes it taller or its steps quicker. Nothing here rolls or keeps time: every pose is read from the gait's own
  * state. No stage id, world number, seed or x.
  */
-import { FOOT_HALF, beatOfGait, gaitX, headUp, strideNow, tallOf, type GaitDef } from './gait.ts';
+import { FOOT_HALF, GAIT_REST, beatOfGait, bodyBefore, gaitX, headUp, lying, strideNow, tallOf, type GaitDef } from './gait.ts';
 import type { GaitRun } from './pieces/gaitPiece.ts';
 import type { PieceLayer } from './stagePiece.types.ts';
 
@@ -25,8 +25,9 @@ export const FEET = ['frontNear', 'hindFar', 'frontFar', 'hindNear'] as const;
 export const hindOf = (def: GaitDef, tall: number): number => (2 * Math.max(0, Math.round(((1.1 * tall) / def.stride - 1) / 2)) + 1) * def.stride;
 /** how far behind the lead print foot `i` lands (px, along its way; 0 for a front foot) */
 export const footOffset = (def: GaitDef, i: number, hind: number): number => (i % 2 ? -def.dir * hind : 0);
-/** where foot `i` stands as its stretch starts (world x): the stance a walk leaves, each foot a stride behind the one that landed after it */
-export const footStart = (def: GaitDef, i: number, hind: number): number => def.x - def.dir * ((3 - i) * def.stride + (i % 2 ? hind : 0));
+/** where foot `i` stands as its stretch starts (world x): the stance a walk leaves, each foot a stride behind the one that landed after
+ *  it. `first`: the foot that lifts first (gait.ts footOfStart; 0 for a body of its own): it is the rearmost of the stance */
+export const footStart = (def: GaitDef, i: number, hind: number, first = 0): number => def.x - def.dir * ((3 - ((i - first + 4) % 4)) * def.stride + (i % 2 ? hind : 0));
 
 /** how many prints behind its newest print its hindmost foot still stands as that print is laid (a whole number: hindOf is odd) */
 export const rearPrints = (def: GaitDef): number => (hindOf(def, tallOf(def)) / def.stride + 3) / 2;
@@ -45,8 +46,11 @@ export function seatFaults(defs: readonly GaitDef[], lines: ReadonlyArray<{ id: 
   for (const l of lines) {
     const mine = defs.filter((d) => d.beat === l.beat);
     if (!mine.length) continue;
-    // (its prints: the odd strides' places from the end of its trail to the end of its path, and on through a closing's walk off)
-    const back = (d: GaitDef) => hindOf(d, tallOf(d)) / d.stride + 4 + (d.trail ?? 0), fore = (d: GaitDef) => d.far / d.stride + (d.closing ? d.closing.steps + d.closing.out : 0);
+    // (its prints: the odd strides' places from the end of its trail to the end of its path, and on through a closing's walk off.
+    //  ONE BODY (GaitDef.after): the floor the stretches before it marked is behind it, and the stretches after it mark on ahead)
+    const own = (d: GaitDef) => d.far / d.stride + (d.closing ? d.closing.steps + d.closing.out : 0);
+    const back = (d: GaitDef): number => { const p = bodyBefore(defs, d); return p ? back(p) + p.far / p.stride : hindOf(d, tallOf(d)) / d.stride + 4 + (d.trail ?? 0); };
+    const fore = (d: GaitDef): number => { const n = defs.find((q) => q.after === d.id && q !== d && defs.indexOf(q) > defs.indexOf(d)); return n ? d.far / d.stride + fore(n) : own(d); };
     const laid = (d: GaitDef, p: { x: number; y: number }) => { const k = ((p.x - d.x) * d.dir) / d.stride; return on(d, p) && k >= -back(d) - 1e-6 && k <= fore(d) + 1e-6; };
     const g = mine.find((d) => l.prints.every((p) => laid(d, p)));
     if (!g) {
@@ -91,8 +95,17 @@ export interface GaitLook {
   /** s since its last stamp landed, and since its last spared miss */
   dust: number;
   rumble: number;
+  /** how far down it lies (0 standing .. 1 asleep on the floor: gait.ts lying) and its breath (-1 out .. 1 in; 0 unless it lies) */
+  down: number;
+  breath: number;
 }
-export const newLook = (): GaitLook => ({ at: NaN, feet: [0, 0, 0, 0], lift: [0, 0, 0, 0], shoulder: 0, hip: 0, up: 0, turn: 0, back: 0, sniff: 0, toHim: 1, dust: Infinity, rumble: Infinity });
+export const newLook = (): GaitLook => ({ at: NaN, feet: [0, 0, 0, 0], lift: [0, 0, 0, 0], shoulder: 0, hip: 0, up: 0, turn: 0, back: 0, sniff: 0, toHim: 1, dust: Infinity, rumble: Infinity, down: 0, breath: 0 });
+
+/** a sleeping giant breathes in and out once in this many seconds */
+export const BREATH_S = 4.4;
+/** lying, its paws are tucked this far ahead of the joint they hang from (a share of how tall it stands): the forepaws out under its
+ *  chin, the hind paws folded in beside its belly */
+const TUCK = { front: 0.2, hind: 0.13 } as const;
 
 /** how long its head takes to swing into a stop's own pose and out of it again (s) */
 const SWING_S = 0.4;
@@ -103,7 +116,7 @@ export function gaitLook(r: GaitRun, t: number, heroX: number): GaitLook {
   if (L.at === t) return L;
   const { def, set, s, tall } = r;
   const d = def.dir, lead = gaitX(def, s);
-  const walks = s.phase === 'walk' || s.phase === 'off';
+  const walks = s.phase === 'walk' || s.phase === 'off' || s.phase === 'home';
   const u = walks ? Math.min(1, Math.max(0, s.t / set.stepS)) : 0;
   const b = s.phase === 'walk' || s.phase === 'stop' ? beatOfGait(set, s) : undefined;
   const stride = strideNow(def, set, s);
@@ -130,6 +143,18 @@ export function gaitLook(r: GaitRun, t: number, heroX: number): GaitLook {
   L.toHim = heroX >= L.shoulder ? 1 : -1;
   L.dust = t - r.stampAt;
   L.rumble = t - r.sparedAt;
+  // (THE REST: as it lies down each paw is picked up off its print and tucked in by its joint, the forepaws out ahead under its chin;
+  //  getting up it sets them back on the prints they stood on. Its breath is the game's clock: slow, and only while it lies)
+  L.down = lying(s);
+  L.breath = L.down > 0 ? Math.sin((2 * Math.PI * t) / BREATH_S) * L.down : 0;
+  if (L.down > 0) {
+    for (let i = 0; i < FEET.length; i++) {
+      const joint = i % 2 ? L.hip : L.shoulder;
+      const tuck = joint + d * (i % 2 ? TUCK.hind : TUCK.front) * tall;
+      L.feet[i] += (tuck - L.feet[i]) * L.down;
+      L.lift[i] = Math.sin(Math.PI * L.down) * S.lift * 0.6 * tall;
+    }
+  }
   L.at = t;
   return L;
 }
@@ -164,8 +189,10 @@ export function drawGait(ctx: CanvasRenderingContext2D, layer: PieceLayer, r: Ga
   const L = gaitLook(r, t, heroX);
   const tall = r.tall, y = r.def.y, d = r.def.dir;
   const legLen = S.leg * tall, legW = S.legW * tall;
-  const jointY = y - legLen;
-  const top = y - tall;
+  // (lying, its belly is on the floor: its joints come down to a leg's thickness over it, its back to GAIT_REST.low of its height, and
+  //  its back rises and falls a little with its breath)
+  const jointY = y - legLen + L.down * (legLen - legW * 0.8);
+  const top = y - tall * (1 - (1 - GAIT_REST.low) * L.down) - L.breath * 0.012 * tall;
   // (the body, rump to chest)
   const x0 = L.hip - d * S.rump * tall, x1 = L.shoulder + d * S.chest * tall;
   ctx.save();
@@ -224,8 +251,8 @@ export function drawGait(ctx: CanvasRenderingContext2D, layer: PieceLayer, r: Ga
   // the head on its neck: low as it walks, up as it listens, swung round toward him for the tell, down at the ground for the sniff
   const hr = S.head * tall;
   const neckX = x1 - d * 0.03 * tall, neckY = top + tall * 0.2;
-  // (where the head hangs: forward and low; lifted; or round toward him and level with its shoulder)
-  const fwdX = neckX + d * 0.24 * tall, fwdY = neckY + (0.2 - 0.26 * L.up) * tall;
+  // (where the head hangs: forward and low; lifted; or round toward him and level with its shoulder; asleep, down on its forepaws)
+  const fwdX = neckX + d * 0.24 * tall, fwdY = neckY + (0.2 - 0.26 * L.up) * tall + L.down * (y - hr * 0.95 - (neckY + 0.2 * tall));
   const himX = neckX + L.toHim * 0.2 * tall * (L.toHim === d ? 1.2 : 0.55), himY = neckY + 0.06 * tall;
   // (a look back: its head swung right round over its shoulder, level, the way it came)
   const backX = neckX - d * 0.12 * tall, backY = neckY - 0.02 * tall;

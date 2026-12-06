@@ -6,8 +6,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  TELL_MIN, along, checkGait, gaitX, gaitsFaults, usedPrints, headUp, knockTo, listening, newGait, printsOf, respawnGait, setOf, stepGait, walking,
-  type GaitDef, type GaitEvent, type GaitHero, type GaitPhase, type GaitSet, type GaitState,
+  GAIT_REST, TELL_MIN, along, checkGait, footOfStart, gaitX, gaitsFaults, lying, usedPrints, headUp, knockTo, listening, newGait, printsOf, respawnGait, setOf, stepGait, walking,
+  type GaitDef, type GaitEvent, type GaitHero, type GaitLink, type GaitPhase, type GaitSet, type GaitState,
 } from './gait.ts';
 
 const DT = 1 / 30;
@@ -313,4 +313,118 @@ test('usedPrints: the one line of prints its feet land on, the odd strides\' pla
   assert.deepEqual(usedPrints({ ...DEF, far: 400 }, 350), [700, 900, 1100, 1300]);
   assert.deepEqual(usedPrints({ ...DEF, far: 400 }, 0, 3), [1100, 1300, 1500, 1700]);
   assert.deepEqual(usedPrints({ ...DEF, dir: -1, far: 300 }, 100), [1100, 900, 700]);
+});
+
+// ---- THE REST, AND ONE BODY OVER SEVERAL STRETCHES (ENG-33D) ----
+
+test('THE REST: a stretch that `sleeps` walks on to its path\'s end once he is past it (a footfall every step, no stop), lies down over 1.6 s and sleeps: nothing is heard or counted again', () => {
+  const def: GaitDef = { ...DEF, sleeps: true };
+  // (he stands still on its stretch for 100 frames: 3 footfalls and into its first stop; then he is past it, running)
+  const { log, s } = run(def, false, 500, (f) => (f < 100 ? {} : { x: 3100, moving: true }));
+  assert.deepEqual(at(log, 'end'), [100]);
+  assert.deepEqual(at(log, 'footfall').filter((f) => f > 100), [124, 148, 172, 196, 220, 244, 268, 292, 316], 'nine more strides to its path\'s end, 24 frames apart, none skipped for a stop');
+  assert.equal(log[316].x, 1000 + 1200, 'it lies down where its path ends');
+  assert.equal(count(log, 'home'), 216);
+  assert.deepEqual(at(log, 'lie'), [316]);
+  assert.equal(count(log, 'settle'), frames(GAIT_REST.lie), 'lying down takes 1.6 s: 48 frames');
+  assert.equal(log[364].phase, 'asleep');
+  assert.ok(log.slice(317).every((fr) => fr.ev.length === 0), 'asleep it does nothing: no footfall, no tell, no stamp, whatever he does');
+  assert.deepEqual([s.misses, s.stamps, s.sparedN], [0, 0, 0]);
+  assert.equal(walking({ ...s, phase: 'home' }), true, 'walking home its feet are in the air: their shadows show and the beat is written');
+});
+
+test('lying: 0 standing, eased down over the settle to 1 asleep, eased back up over the rise', () => {
+  assert.equal(lying({ phase: 'walk', t: 0.4 }), 0);
+  assert.equal(lying({ phase: 'asleep', t: 0 }), 1);
+  const down = [0, 0.4, 0.8, 1.2, 1.6].map((t) => lying({ phase: 'settle', t })), up = [0, 0.35, 0.7, 1.05, 1.4].map((t) => lying({ phase: 'rise', t }));
+  assert.deepEqual([down[0], down[4], up[0], up[4]].map((v) => +v.toFixed(6)), [0, 1, 1, 0]);
+  assert.ok(down.every((v, i) => !i || v > down[i - 1]) && up.every((v, i) => !i || v < up[i - 1]), 'never a jump back');
+});
+
+/** two stretches of one body, each stepped as the piece steps them: the second told of the first's state, the first that one follows */
+function runTwo(a: GaitDef, b: GaitDef, n: number, heroX: (f: number) => number) {
+  const defs = [a, b], sa = newGait(a, false), sb = newGait(b, false, footOfStart(defs, b));
+  const la: GaitLink = { next: true }, lb: GaitLink = { prev: sa };
+  const out: GaitEvent[] = [], log: Array<{ f: number; a: GaitPhase; b: GaitPhase; ev: GaitEvent[]; evA: GaitEvent[]; xb: number; lieA: number; lieB: number }> = [];
+  for (let f = 0; f < n; f++) {
+    const h = { ...STILL, x: heroX(f) };
+    stepGait(a, a.normal, sa, h, DT, printsOf(a), out, la);
+    const evA = out.slice();
+    stepGait(b, b.normal, sb, h, DT, printsOf(b), out, lb);
+    log.push({ f, a: sa.phase, b: sb.phase, ev: out.slice(), evA, xb: gaitX(b, sb), lieA: lying(sa), lieB: lying(sb) });
+  }
+  return { log, sa, sb };
+}
+// (the first walks 10 strides, to x 2000; the second goes on from there. Ten strides on, the foot next to lift is the third)
+const ONE: GaitDef = { ...DEF, id: 1, far: 1000, to: 3000, sleeps: true };
+const TWO: GaitDef = { ...DEF, id: 2, after: 1, x: 2000, from: 3200, to: 6000, far: 800 };
+
+test('ONE BODY: the next stretch waits for its body; asleep, it gets up over 1.4 s as he comes to that stretch (he may move), then walks on from where it lay, the foot that was next to lift first', () => {
+  assert.equal(footOfStart([ONE, TWO], ONE), 0);
+  assert.equal(footOfStart([ONE, TWO], TWO), 2, 'ten strides walked: its third foot is the rearmost of the stance it lay down in');
+  // (past the first stretch at frame 100; it is asleep by 316; he comes to the second stretch at frame 400)
+  const { log, sb } = runTwo(ONE, TWO, 520, (f) => (f < 100 ? 600 : f < 400 ? 3100 : 3300));
+  assert.equal(log[315].a, 'settle');
+  assert.equal(log[316].a, 'asleep');
+  assert.ok(log.slice(0, 400).every((fr) => fr.b === 'wait' && fr.ev.length === 0), 'before he comes to it the second stretch is nothing: no footfall, no start');
+  assert.deepEqual(log[400].ev.map((e) => e.kind), ['start', 'wake']);
+  // (he came at frame 400; 42 steps of 1/30 s on, at frame 441, it is up and its first foot lifts)
+  assert.equal(log.filter((fr) => fr.b === 'rise').length, frames(GAIT_REST.rise) - 1, 'getting up takes 1.4 s: 42 steps, the last of them the first of its walk');
+  assert.equal(log[441].b, 'walk');
+  const first = log.findIndex((fr) => fr.ev.some((e) => e.kind === 'footfall'));
+  assert.equal(first, 441 + 24, 'its first foot lands one step (24 frames) after it is up');
+  assert.equal(log[first].xb, 2100, 'a stride on from where it lay');
+  assert.equal(sb.foot >= 3, true);
+  assert.ok(log[400].lieB > 0.99 && log.slice(401, 441).every((fr) => fr.lieB < log[fr.f - 1].lieB), 'from flat on the floor it only ever comes up');
+});
+
+test('ONE BODY: he is at the next stretch before it has lain down: it gets up from as far down as it has got, and one that had only just reached its path\'s end walks straight on', () => {
+  // (he runs on at once: the body is still walking home when he is on the next stretch; it reaches its path's end at frame 268)
+  const early = runTwo(ONE, TWO, 320, (f) => (f < 100 ? 600 : 3300));
+  assert.ok(early.log.slice(100, 268).every((fr) => fr.a === 'home' && fr.b === 'wait'), 'the next stretch waits until its body is there');
+  assert.equal(early.log[268].b, 'walk', 'there, and it walks on: it never lies down for him');
+  assert.equal(early.log.filter((fr) => fr.b === 'rise').length, 0);
+  // (he comes on 24 frames into its lying down: half way down)
+  const mid = runTwo(ONE, TWO, 340, (f) => (f < 100 ? 600 : f < 292 ? 3100 : 3300));
+  assert.equal(mid.log[291].b, 'wait');
+  assert.equal(mid.log[292].b, 'rise');
+  assert.ok(Math.abs(mid.log[292].lieB - mid.log[291].lieA) < 0.08, `it gets up from where it had got to (${mid.log[291].lieA.toFixed(2)} down, then ${mid.log[292].lieB.toFixed(2)})`);
+  assert.ok(mid.log.filter((fr) => fr.b === 'rise').length < frames(GAIT_REST.rise) * 0.6, 'and is up the sooner');
+});
+
+test('ONE BODY: a stretch that does not sleep stands at its path\'s end, and the next walks on from there with no getting up', () => {
+  const { log } = runTwo({ ...ONE, sleeps: undefined }, TWO, 460, (f) => (f < 100 ? 600 : f < 400 ? 3100 : 3300));
+  assert.equal(log[267].a, 'home');
+  assert.equal(log[268].a, 'rest', 'it walked to its path\'s end and stands');
+  assert.equal(log[400].b, 'walk');
+  assert.deepEqual(log[400].ev.map((e) => e.kind), ['start']);
+});
+
+test('a lost life: a body in its bed stays there; the stretch after it goes back to waiting for him, its first foot kept', () => {
+  const { sa, sb } = runTwo(ONE, TWO, 520, (f) => (f < 100 ? 600 : f < 400 ? 3100 : 3300));
+  assert.ok(sb.phase === 'walk' || sb.phase === 'stop', 'it is on its second stretch');
+  respawnGait(ONE, ONE.normal, sa, 300, false, 0);
+  assert.equal(sa.phase, 'asleep', 'whatever he lost, it sleeps on');
+  respawnGait(TWO, TWO.normal, sb, 3100, false, footOfStart([ONE, TWO], TWO));
+  assert.deepEqual([sb.phase, sb.moved, sb.foot], ['wait', 0, 2]);
+});
+
+test('gaitsFaults refuses an impossible chain in words, each planted once; checkGait refuses a sleeper with a closing', () => {
+  assert.deepEqual(gaitsFaults([ONE, TWO]), [], 'the chain above may be laid');
+  const plant = (defs: GaitDef[], re: RegExp) => assert.ok(gaitsFaults(defs).some((b) => re.test(b)), `${re}: ${gaitsFaults(defs).join(' | ') || 'nothing refused'}`);
+  plant([ONE, { ...TWO, after: 9 }], /it is after gait 9, and no giant of that id is laid before it/);
+  plant([TWO, ONE], /no giant of that id is laid before it/);
+  plant([{ ...ONE, sleeps: undefined, closing: { sniff: 1, steps: 2, out: 1, wall: 5 } }, TWO], /that one has a closing/);
+  plant([ONE, TWO, { ...TWO, id: 3, from: 6000, to: 8000 }], /another stretch already follows that one/);
+  plant([ONE, { ...TWO, beat: 'other' }], /one body writes one beat \("giant", not "other"\)/);
+  plant([ONE, { ...TWO, dir: -1 }], /one body walks one way/);
+  plant([ONE, { ...TWO, y: 600 }], /one body walks one floor \(y 500, not 600\)/);
+  plant([ONE, { ...TWO, stride: 50 }], /one stride and one height/);
+  plant([ONE, { ...TWO, tall: 500 }], /one stride and one height/);
+  plant([ONE, { ...TWO, x: 2100 }], /it starts at x 2100, and that one's path ends at x 2000: it gets up where it lay down/);
+  plant([{ ...ONE, far: 1100 }, { ...TWO, x: 2100 }], /that one walks 11 strides: an even number/);
+  plant([ONE, { ...TWO, from: 2500 }], /its stretch starts \(2500\) before that one's ends \(3000\)/);
+  assert.ok(checkGait({ ...CLOSING, sleeps: true }).some((b) => /it sleeps and it has a closing/.test(b)));
+  assert.ok(checkGait({ ...TWO, after: 2 }).some((b) => /never its own/.test(b)));
+  assert.deepEqual(checkGait(ONE).concat(checkGait(TWO)), []);
 });

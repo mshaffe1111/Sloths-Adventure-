@@ -9,11 +9,13 @@
  *                  heart); a falling foot, its shadow on its print first, puts him back the same way (never in a closing)
  *   a firm print . his respawn point from now on (PieceHost.respawnAt)
  *   the closing's last stamp: the wall piece it is pointed at breaks (Platform.broken), and stays broken
+ *   ONE BODY (GaitDef.after): the stretches of one body are one giant on the screen: the stretch that has it now is the one drawn and
+ *                  framed (`has`); a stretch still waiting for its body shows nothing, its body lies or stands where the one before left it
  * It never hurts him (no `hurts`): it is no hunter. Drawn by gaitDraw.ts. No stage id, world number, seed or x.
  */
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import { FOOT_HALF, gaitX, newGait, printsOf, respawnGait, setOf, stepGait, strideNow, tallOf, usedPrints, walking, type GaitDef, type GaitEvent, type GaitHero, type GaitPrint, type GaitSet, type GaitState } from '../gait.ts';
+import { FOOT_HALF, GAIT_REST, bodyAfter, bodyBefore, footOfStart, gaitX, lying, newGait, printsOf, respawnGait, setOf, stepGait, strideNow, tallOf, usedPrints, walking, type GaitDef, type GaitEvent, type GaitHero, type GaitLink, type GaitPrint, type GaitSet, type GaitState } from '../gait.ts';
 import { claimFootBeat, resetFootBeat, type FootBeat } from '../footBeat.ts';
 import { STILLNESS, moving, type StillBody } from '../stillness.ts';
 import { drawFootShadow, drawGait, drawPrint, drawWall, FEET, footOffset, footStart, hindOf, newLook, type GaitLook } from '../gaitDraw.ts';
@@ -59,7 +61,17 @@ export interface GaitRun {
   knock: { at: number; to: GaitPrint } | null;
   /** the wall piece its closing breaks, where the stage laid it (the drawer's stand-in: standing, then broken); null: no closing */
   wall: { x: number; y: number; w: number; h: number } | null;
+  /** ONE BODY: the foot that lifts first on this stretch (gait.ts footOfStart), the stretch whose body it takes over and the one
+   *  that takes over its own (null: none), and what its script is told of them */
+  first: number;
+  prev: GaitRun | null;
+  next: GaitRun | null;
+  link: GaitLink;
 }
+
+/** does this stretch have the body now? One body, one giant on the screen: a stretch waiting for the body of the one before it has
+ *  none yet, and one whose next stretch has set off has handed it on */
+export const has = (r: Pick<GaitRun, 's' | 'prev' | 'next'>): boolean => r.s.phase !== 'gone' && !(r.prev && r.s.phase === 'wait') && !(r.next && r.next.s.phase !== 'wait');
 
 /** where its hindmost foot stands (world x: the rearmost of its four, the way it walks). Every print behind it is one it has left */
 export const rearmost = (r: Pick<GaitRun, 'feet' | 'def'>): number => (r.def.dir > 0 ? Math.min(r.feet[0], r.feet[1], r.feet[2], r.feet[3]) : Math.max(r.feet[0], r.feet[1], r.feet[2], r.feet[3]));
@@ -91,10 +103,20 @@ export class GaitPiece implements StagePiece {
       // (claimed once a name, as the one writer 'gait': a beat another writer holds throws here, footBeat.ts)
       const beat = claimFootBeat(stage, def.beat, 'gait');
       if (!this.beats.includes(beat)) { this.beats.push(beat); resetFootBeat(beat); }
-      const s = newGait(def, easy), tall = tallOf(def), hind = hindOf(def, tall);
+      // (ONE BODY: a stretch after another starts in the stance that one's walk left, its next foot first, and its marks go on from
+      //  there: the floor behind it is the stretch before's to mark)
+      const first = footOfStart(defs, def), follows = !!bodyBefore(defs, def);
+      const s = newGait(def, easy, first), tall = tallOf(def), hind = hindOf(def, tall);
       const wp = def.closing ? platforms.find((q) => q.id === def.closing!.wall) : undefined;
-      return { def, beat, set: setOf(def, easy), s, prints: printsOf(def), tall, hind, feet: FEET.map((_, i) => footStart(def, i, hind)), look: newLook(), stampAt: -Infinity, sparedAt: -Infinity, trod: 0, safe: -1, lead: def.x, used: usedPrints(def, hind + (4 + (def.trail ?? 0)) * def.stride, def.closing ? def.closing.steps + def.closing.out : 0), knock: null, wall: wp ? { x: wp.x, y: wp.y, w: wp.width, h: wp.height } : null };
+      return { def, beat, set: setOf(def, easy), s, prints: printsOf(def), tall, hind, feet: FEET.map((_, i) => footStart(def, i, hind, first)), look: newLook(), stampAt: -Infinity, sparedAt: -Infinity, trod: 0, safe: -1, lead: def.x, used: usedPrints(def, follows ? 0 : hind + (4 + (def.trail ?? 0)) * def.stride, def.closing ? def.closing.steps + def.closing.out : 0), knock: null, wall: wp ? { x: wp.x, y: wp.y, w: wp.width, h: wp.height } : null, first, prev: null, next: null, link: {} };
     });
+    for (const r of this.runs) {
+      const p = bodyBefore(defs, r.def), n = bodyAfter(defs, r.def);
+      r.prev = p ? this.runs[defs.indexOf(p)] : null;
+      r.next = n ? this.runs[defs.indexOf(n)] : null;
+      if (r.prev) r.link.prev = r.prev.s;
+      if (r.next) r.link.next = true;
+    }
   }
 
   private readonly landed: GaitLanding = { x: 0, left: 0, half: 0 };
@@ -139,7 +161,7 @@ export class GaitPiece implements StagePiece {
     for (const b of this.beats) { b.walking = false; b.next = Infinity; b.every = 0; }
     for (const r of this.runs) {
       const F = r.beat;
-      stepGait(r.def, r.set, r.s, h, dt, r.prints, this.out);
+      stepGait(r.def, r.set, r.s, h, dt, r.prints, this.out, r.link);
       for (const ev of this.out) {
         switch (ev.kind) {
           case 'footfall': {
@@ -200,15 +222,16 @@ export class GaitPiece implements StagePiece {
       // (THE FRAME: while he is on its stretch and it is near, the view holds its whole height under the HUD; on its look-back, its
       //  tell and its closing's stand and sniff, its head as well as him: the camera eases out to show what it is doing)
       const ph = r.s.phase;
-      // (waiting and resting too: wherever it stands near him, its back is never left under the HUD)
-      if (ph !== 'gone') {
+      // (waiting and resting too: wherever it stands near him, its back is never left under the HUD. Lying down it is lower, and the
+      //  view comes back in as it settles)
+      if (has(r)) {
         const p = host.player, d = r.def.dir, head = gaitX(r.def, r.s) + d * 0.3 * r.tall, back = rearmost(r) - d * 0.3 * r.tall;
         const lo = Math.min(head, back), hi = Math.max(head, back);
         if (p.x > lo - FRAME_NEAR && p.x < hi + FRAME_NEAR) {
           const B = this.box;
           B.x0 = p.x - 70;
           B.x1 = p.x + 70;
-          B.y0 = r.def.y - r.tall - 16;
+          B.y0 = r.def.y - r.tall * (1 - (1 - GAIT_REST.low) * lying(r.s)) - 16;
           B.y1 = r.def.y + 8;
           const b = ph === 'stop' ? r.set.beats[r.s.beat % r.set.beats.length] : undefined;
           if (b?.kind === 'look' || ph === 'tell' || ph === 'stamp' || ph === 'stand' || ph === 'sniff') {
@@ -225,7 +248,8 @@ export class GaitPiece implements StagePiece {
         r.knock = null;
       }
       // (the beat's standing read: the first giant of its name that is up and about)
-      if (F.every === 0 && r.s.phase !== 'wait' && r.s.phase !== 'rest' && r.s.phase !== 'gone') {
+      // (asleep it writes nothing: what moves on its beat hangs still until it gets up)
+      if (F.every === 0 && r.s.phase !== 'wait' && r.s.phase !== 'rest' && r.s.phase !== 'gone' && r.s.phase !== 'settle' && r.s.phase !== 'asleep') {
         F.every = r.set.stepS;
         F.walking = walking(r.s);
         F.next = F.walking ? Math.max(0, r.set.stepS - r.s.t) : Infinity;
@@ -239,9 +263,9 @@ export class GaitPiece implements StagePiece {
     for (const r of this.runs) {
       r.knock = null;
       const was = r.s.phase;
-      respawnGait(r.def, r.set, r.s, host.player.x, this.easy);
+      respawnGait(r.def, r.set, r.s, host.player.x, this.easy, r.first);
       if (was !== 'wait' && r.s.phase === 'wait') {
-        r.feet = FEET.map((_, i) => footStart(r.def, i, r.hind));
+        r.feet = FEET.map((_, i) => footStart(r.def, i, r.hind, r.first));
         r.lead = r.def.x;
         r.safe = -1;
         // (THE BEAT STARTS OVER WITH ITS WALKER, and only then: a giant put back to the start of its stretch starts its beat again, so
@@ -259,13 +283,14 @@ export class GaitPiece implements StagePiece {
       // (the line of prints its feet land on, those in view: the marks on the floor. The firm one he holds is lit a little)
       if (layer === 'world') {
         const x0 = v.x - 60, x1 = v.x + v.w / v.zoom + 60;
-        const held = r.s.last >= 0 && r.s.phase !== 'rest' && r.s.phase !== 'gone' ? r.prints[r.s.last].x : NaN;
+        const over = r.s.phase === 'rest' || r.s.phase === 'gone' || r.s.phase === 'home' || r.s.phase === 'settle' || r.s.phase === 'asleep';
+        const held = r.s.last >= 0 && !over ? r.prints[r.s.last].x : NaN;
         for (let k = 0; k < r.used.length; k++) {
           const ux = r.used[k];
           if (ux > x0 && ux < x1) drawPrint(ctx, ux, r.def.y, r.tall * 0.2, r.def.dir, ux === held);
         }
       }
-      if (r.s.phase === 'gone') continue;
+      if (!has(r)) continue;
       // (the foot in the air: its shadow on the print it will land on, from `shadow` s before it lands)
       if (layer === 'world') {
         const L = this.landing(r);

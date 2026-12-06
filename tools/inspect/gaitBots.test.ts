@@ -7,13 +7,15 @@
  *     last stamp broke. No miss, no stamp, no foot on him, no rescue, no harm.
  *   - The listening half REMOVED (noGaitWait, the plant): every bot is stamped back.
  *   - Keeping off a shadowed print REMOVED (noFootDodge, the plant): feet come down on the bots.
+ *   - ACROSS A REST AND A WAKE (ENG-33D, the rest-and-wake row: one body over three stretches): every bot follows it, comes on as it
+ *     lies down, waits behind it as it gets up, follows it again and holds still through its closing. The listening half removed: stamped.
  */
 import '../../src/game/headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GAIT_TOY } from '../../src/game/direct/gaitHarness.ts';
+import { GAIT_TOY, REST, REST_LEVEL } from '../../src/game/direct/gaitHarness.ts';
 import { withGaitToy } from '../../src/game/direct/gaitPlayHarness.ts';
-import { rearmost, type GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
+import { has, rearmost, type GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
 import type { RealPlay } from '../../src/game/realPlay.ts';
 import { firstTimer, FT_ADULT, FT_CHILD, FT_CHILD_EASY, FT_EXPERT, FT_KID, FT_MIDDLE, FT_MIDDLE_EASY, type FirstTimer } from './firsttimer.ts';
 
@@ -66,4 +68,42 @@ test('keeping off a shadowed print removed (the plant: he ignores the shadow and
     if (walk.trod + under.trod) tiers++;
   }
   assert.ok(tiers >= 3 && feet >= 5, `${feet} feet on ${tiers} of ${BOTS.length} tiers`);
+});
+
+/** the rest-and-wake row (gaitHarness.ts REST_LEVEL): ONE body that walks, lies down, gets up, walks on and closes */
+function playRest(who: FirstTimer, portrait = false) {
+  return withGaitToy(() => {
+    let piece: GaitPiece | undefined;
+    let notOne = 0, wokeX = NaN, wokeRear = NaN, lay = 0;
+    const r = firstTimer(GAIT_TOY, 1, who, { cap: 360, portrait, onFrame(sim: RealPlay) {
+      piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
+      const [one, two, three] = piece!.runs;
+      if (three.s.phase !== 'gone' && piece!.runs.filter((q) => has(q)).length !== 1) notOne++;
+      if (one.s.phase === 'settle' || one.s.phase === 'asleep') lay++;
+      if (Number.isNaN(wokeX) && two.s.phase === 'rise') { wokeX = sim.p.x; wokeRear = rearmost(two); }
+    } });
+    return { r, runs: piece!.runs, knocks: piece!.knocks.length, notOne, wokeX, wokeRear, lay };
+  }, REST_LEVEL);
+}
+
+test('ACROSS A REST AND A WAKE: every bot follows the one body to its path\'s end, comes on as it lies down, keeps behind it as it gets up, follows it again and holds still through its closing: no miss, no stamp, no foot on him, no rescue, never stuck, out through the wall (Easy and Normal, sideways and upright)', () => {
+  for (const portrait of [false, true]) for (const who of BOTS) {
+    const { r, runs, knocks, notOne, wokeX, wokeRear, lay } = playRest(who, portrait);
+    const name = `${who.name} ${who.setting} ${portrait ? 'upright' : 'sideways'}`;
+    const all = (k: 'misses' | 'sparedN' | 'stamps') => runs.reduce((n, q) => n + q.s[k], 0);
+    assert.deepEqual([all('misses'), all('sparedN'), all('stamps'), runs.reduce((n, q) => n + q.trod, 0), knocks], [0, 0, 0, 0, 0], `${name}: misses, spared, stamps, feet on him, knocks`);
+    assert.equal(notOne, 0, `${name}: one giant on the screen every frame until it was gone`);
+    assert.ok(lay > 0, `${name}: he saw it begin to lie down`);
+    assert.ok(wokeX >= REST.two.from && wokeX < wokeRear, `${name}: it got up as he came to its second stretch, and he was behind its feet (he at ${wokeX.toFixed(0)}, its hindmost foot at ${wokeRear})`);
+    assert.equal(runs[2].s.broke, true, `${name}: its closing's stamp broke the wall`);
+    assert.deepEqual([r.end, r.rescues, r.harms.length, r.stuck.length], ['shrine', 0, 0, 0], `${name}: end, rescues, harms, stuck`);
+  }
+});
+
+test('across the rest and the wake with the listening skill removed (the plant): every bot is stamped back', () => {
+  for (const who of BOTS) {
+    const { runs, knocks } = playRest({ ...who, noGaitWait: true });
+    const stamps = runs.reduce((n, q) => n + q.s.stamps, 0);
+    assert.ok(stamps >= 1 && knocks >= 1, `${who.name} ${who.setting}: ${stamps} stamps`);
+  }
 });
