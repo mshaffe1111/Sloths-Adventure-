@@ -42,6 +42,8 @@ No red to name. Main's record runs 47583347278 (release-0.10.6, 70bf3a485) and 4
 - `candidate.yml` cancels the run in progress on every push to the branch. A docs-only push (a report, a log) would have killed
   seedlists (1) about 100 minutes in, so my docs-only commits carry `[skip ci]` (checked: no new run, the old one kept running).
   The frozen head is therefore the CODE head; the branch head after it differs only under reference/qa-reports/ENG-33C/.
+- Once 3-3 is listed as a direct level, `tools/engine/gaitBoot.ts` refuses to lend the giant's toy the slot 3-3 (it throws: "lend the
+  toy a slot no direct level plays"): the toy's stills and its draw check then need another slot id (`__GAIT_SLOT`, `DRAWCHECK_SCENARIOS`).
 - `node tools/timecheck.mjs` cannot run in a cloud container ("a shallow clone: blame needs the full history"); CI runs it.
 - The wall's place against the closing's last footfall is not checked by the lay (planted: a wall 300 px off is laid). A check
   would be one line in `checkGait`; I did not add it (no new work on a frozen piece without your word).
@@ -169,9 +171,9 @@ giant's: one writer a beat. Toy: `threadFixtureStage.ts:103`.
 ## 7. The toy rows (what "proven" looks like; none is a stage of the game)
 | Row | What is on it | Tests | See it |
 |---|---|---|---|
-| 3-94 the giant | follow, under, closing + wall, 3 threads and 2 frogs on its beat | `src/game/gaitRow.test.ts`, `gaitFlight.test.ts`, `gaitCamera.test.ts`, `gaitDraw.test.ts`, `gait.test.ts`, `tools/inspect/gaitBots.test.ts` | stills `reference/qa-reports/ENG-33B/stills/`; shoot again: `node tools/engine/gaitshoot.mjs` |
-| 3-95 the frog line | a bodiless walker, 4 frogs, the scatter | `src/game/frogLine.test.ts` | DEV page `?fixture=frogs`; `node tools/engine/frogshoot.mjs` |
-| 3-96 thread + eyes | every look, a climb, a fuse, `needsLight`, two eye pairs | `src/game/thread.test.ts`, `eyes.test.ts` | DEV page `?fixture=thread`; `node tools/engine/threadshoot.mjs` |
+| 3-94 the giant | follow, under, closing + wall, 3 threads and 2 frogs on its beat | `src/game/gaitRow.test.ts`, `gaitFlight.test.ts`, `gaitCamera.test.ts`, `gaitDraw.test.ts`, `gait.test.ts`, `tools/inspect/gaitBots.test.ts` | stills `reference/qa-reports/ENG-33B/stills/`; shoot again: `node tools/engine/gaitshoot.mjs <out dir> <slot> [normal\|easy]` (the slot is a stage id that is NOT a direct level: 3-3 today, another once 3-3 is listed) |
+| 3-95 the frog line | a bodiless walker, 4 frogs, the scatter | `src/game/frogLine.test.ts` | DEV page `?fixture=frogs`; `node tools/engine/frogshoot.mjs <out dir>` |
+| 3-96 thread + eyes | every look, a climb, a fuse, `needsLight`, two eye pairs | `src/game/thread.test.ts`, `eyes.test.ts` | DEV page `?fixture=thread`; `node tools/engine/threadshoot.mjs <out dir>` |
 
 ## 8. Yours to prove on the level (no lay check covers these)
 - **Its pace against his.** The toy's giant gains 84 px a footfall (105 px/s Normal, 93 Easy) and every bot tier follows it with no
