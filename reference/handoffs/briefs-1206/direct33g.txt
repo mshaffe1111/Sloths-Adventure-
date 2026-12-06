@@ -18,7 +18,8 @@ READ FIRST, in this order, nothing else unless the build needs it:
 3. `git fetch origin t-board-33 && git show FETCH_HEAD:reference/design/v2/3-3.md`, section 3 (Pitch 2, the spine: beats, seconds, the
    key-moment sketch) and section 6 (the mix). Section 2 part for the frog line, section 4 for the look-back, only if you need them.
 4. On your base: src/game/direct/level32.ts (the shape to copy) and reference/qa-reports/DIRECT-32/REPORT.md "Learned" (do all of it).
-BASE: origin/t-eng-33c at <PIECES HEAD, from ENG-33C>. BRANCH: t-direct-33g (new). Never force-push. Push after every checkpoint.
+BASE: 34c13cfa0 (t-eng-33c's frozen code head: GitHub run 47708853264 green but 3-1's seed list, still running; lock CHANGED 0; drawcheck
+PASS). Read the pieces page from `git show origin/t-eng-33c:reference/qa-reports/ENG-33C/REPORT.md` (docs commits after the code head). BRANCH: t-direct-33g (new). Never force-push. Push after every checkpoint.
 
 THE JOB. One file src/game/direct/level33.ts (NORMAL_33 / EASY_33; Easy never harder in any number), one line in
 src/game/direct/registry.ts, its test src/game/directLevel33.test.ts. ONE hand-made layout. No roller, node string, kit entry, seed list.
@@ -28,8 +29,12 @@ src/game/direct/registry.ts, its test src/game/directLevel33.test.ts. ONE hand-m
   STOP and tell me. You never build or patch an engine piece; the fault goes to the engine line.
 - Before laying anything, answer in the test: "can 3-3 be finished without its idea?" It must not be: the way on needs following the
   giant's rhythm, and the exit needs its last stamp.
-- Words: ONLY the lines this brief lists, verbatim, held in a test: <MATT'S APPROVED LINES>. A line the level needs that is not listed:
-  name it, do not write it. Dot teaches the rule before it is asked for, and explains the locked wall.
+- Words: NO new line is approved yet. Matt is choosing (5:05 PM) between: all six of the board's lines, or only the two the rules need:
+  (1) Dot at a swinging thread: "Look. When it walks, the threads swing." (teaches the rule) and (5) Dot at the mud wall: "It's packed
+  solid. We'd need something really, really heavy." (explains the locked wall). Lay every beat now WITHOUT says rows for new lines; mark
+  where each would go (beat + x) in your report; directLevel33.test.ts holds the approved lines verbatim and is RED, naming the missing
+  ones, until the lead messages you Matt's answer; then add exactly those lines. Existing lines already in the game may be used verbatim.
+  Never write a line of your own.
 - 3-3's old entries (hand-built, rolled, "Off to Bed") stay in their files; the registry wins for '3-3'. Touch no other level.
 
 THE BAR (the level card, every step, plus):
