@@ -1,0 +1,23 @@
+ENG-33D (ENG-33C's next job, same session): the giant RESTS LYING DOWN, and ONE BODY walks several stretches. Engine line, drawing and
+script only. Found by DIRECT-33G's checkpoint (a), 5:57 PM: (1) a giant past its stretch goes to 'rest' and is drawn STANDING
+(gait.ts:349, gaitPiece.ts:204), but the level's beat 6 is "it lies down and sleeps" (Matt's ruling: it lies down ONLY to sleep at the
+breather, never as the exit ramp); (2) one creature over several stretches is laid as several bodies (a rested giant stays where it
+stopped; the next stretch's giant is a second body), so the player can meet "two giants".
+BRANCH: t-eng-33d (new) from 34c13cfa0. NOT on t-eng-33c: a code push there cancels run 47708853264 before 3-1's list finishes (send
+its FINAL as planned when seedlists (1) is green).
+THE JOB:
+1. REST: a giant whose stretch ends in a rest lies down (a short settle, then asleep: slow breathing; legs folded, body low; the near
+   legs still in front of Pokey's layer where they overlap him) and gets up when it next sets off. Drawing + the gait script's state
+   only; no new physics. Lying down it is scenery he may pass; say what touching it does (nothing, unless the design says otherwise).
+2. ONE BODY: a giant may carry several stretches in order (e.g. `stretches: [{from, to, x?, far, normal, easy, closing?}]`, or the
+   shape you judge cleaner; say why): it rests where stretch n ends and, when he passes stretch n+1's `from`, it gets up and walks on
+   from where it lies (or walks to stretch n+1's start: say which and why). One beat name, one body on screen. The frogs and threads
+   keep reading its beat. checkGait/gaitsFaults refuse an impossible chain in words. Single-stretch giants (the toy rows) unchanged.
+3. Bot skill unchanged or extended so the bots still follow across a rest and a wake (gaitBots/firsttimer gaitWait), on both settings.
+THE BAR (the engine card): tests red on 34c13cfa0, green after, plants once; the toy row grows one rest-and-wake (both settings,
+upright and sideways); lock CHANGED 0 vs 34c13cfa0 except the toy rows (name them); drawcheck alone (the toy rows, both ways);
+generalitycheck; tsc; the whole test file of each file changed and its importers; stills at 390x844 and 844x390 of: walking, settling,
+asleep, getting up. Then push: candidate.yml runs the full set on t-eng-33d; FINAL when green.
+UPDATE the pieces page ("HOW 3-3 USES THE PIECES") for the new fields, on t-eng-33d, so DIRECT-33G can switch its data to one body.
+CLOCK: start at once. Checkpoint at 45 min (five lines + a still of the giant asleep). Code + tests pushed by about 7:45 PM; FINAL by
+about 9:00 PM. Hard stop 9:30 PM: push, exact next step at the top of reference/qa-reports/ENG-33D/REPORT.md.
