@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 8:40 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 10:31 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Saturday in full: `reference/archive/status/2026-12-05-evening.md` (and -afternoon, -midday, -morning). Friday: 2026-12-04-*.
@@ -20,11 +20,14 @@ Saturday in full: `reference/archive/status/2026-12-05-evening.md` (and -afterno
   `reference/qa-reports/REL-31/FINAL.md`. Matt's test link = the frozen head's build (version 1796506973-ecb3).
 - AFTER THE MERGE (started 8:37 PM, CHECKED): APK build run 47594012393; publish run 47594012523 (tests + gates again, then publish;
   ~100 min for 3-1's list, so ~10:15-10:30 PM). APK: run 47594012393 SUCCESS; Releases has "Sloths Adventure v0.10.6
-  (Dec 5, 2026)", tag v0.10.6-51, app-debug.apk (CHECKED 8:40 PM). Live check: the 10:30 PM check-in (trig_01NRGQrcW6guUYRBxyoaSk2x).
+  (Dec 5, 2026)", tag v0.10.6-51, app-debug.apk (CHECKED 8:40 PM). LIVE (10:31 PM check, CHECKED by gh api): publish run 47594012523 SUCCESS
+  (ended 9:56 PM); gh-pages commit be2d7334c "Publish 2c2a49d" 9:56 PM, its version.json build 2026-12-05T20:36:34-05:00 (the merge);
+  "pages build and deployment" 47600756127 SUCCESS (its twin 47600756185 cancelled, GitHub's duplicate). package.json at the merge:
+  0.10.6. NOT CHECKED: the live page itself (this container cannot reach github.io); Matt's Refresh on his phone is the last proof.
 - Lanes: 0 of 4. Every helper archived (REL-31 7:17 PM, ENG-33B 4:44, ENG-COV31 2:59, ENG-31FIX, ART-33 2:33).
 
 ## Next (Sun 12-06), in order
-1. Confirm 0.10.6 live (title/version.json) and "Sloths Adventure v0.10.6" on Releases; tick Matt's handoff doc (methods/release.md
+1. 0.10.6 is published (above); Matt's Refresh shows it. Tick Matt's handoff doc (methods/release.md
    "After the merge" 6); the 15-minute retro. If the publish failed: the failing job's log line, a small fix PR from main.
 2. FIRST ENGINE JOB (Fable high): split 3-1's seed-list check across shards (it takes 72-100 min alone on a runner; cap now 180).
 3. 3-3: its pieces on t-eng-33b (K5 pacer, K6 body + camera, K7 frogs; K6's unit suite never finished) get the full set on GitHub
