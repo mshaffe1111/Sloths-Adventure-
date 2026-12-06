@@ -1,0 +1,10 @@
+ENG-33D's test files on the BASE 34c13cfa0's source (clean worktree, only the three test files copied in), Sun Dec  6 18:22:23 EST 2026
+# SyntaxError: The requested module './gait.ts' does not provide an export named 'GAIT_REST'
+not ok 1 - src/game/gait.test.ts
+not ok 10 - footStart, first foot given: the same four places as any stance, each foot a stride behind the one that landed after it, the first to lift the furthest back of its pair
+not ok 11 - seatFaults, one body: a frog line may sit on any print the body has marked, the stretches before it and after it too; with the stretches not joined the same seats are refused
+# SyntaxError: The requested module './gait.ts' does not provide an export named 'GAIT_REST'
+not ok 3 - src/game/gaitRest.test.ts
+# tests 12
+# pass 8
+# fail 4

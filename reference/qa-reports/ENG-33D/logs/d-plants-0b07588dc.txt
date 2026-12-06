@@ -1,0 +1,35 @@
+ENG-33D plants on 0b07588dc, each planted once in a clean worktree and put back; Sun Dec  6 18:22:08 EST 2026
+== no plant
+# tests 45
+# pass 45
+# fail 0
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== PLANT A: it never lies down (bedDown always stands)
+not ok 24 - THE REST: a stretch that `sleeps` walks on to its path's end once he is past it (a footfall every step, no stop), lies down over 1.6 s and sleeps: nothing is heard or counted again
+not ok 26 - ONE BODY: the next stretch waits for its body; asleep, it gets up over 1.4 s as he comes to that stretch (he may move), then walks on from where it lay, the foot that was next to lift firs
+not ok 27 - ONE BODY: he is at the next stretch before it has lain down: it gets up from as far down as it has got, and one that had only just reached its path's end walks straight on
+not ok 29 - a lost life: a body in its bed stays there; the stretch after it goes back to waiting for him, its first foot kept
+not ok 42 - ONE BODY, start to finish: he follows it, it walks to its path's end, lies down and sleeps, gets up as he comes on, walks its second stretch, and its closing breaks the wall: one giant on 
+not ok 43 - it walks on from the stance it lay down in: its feet where they stood, the foot whose turn it was lifting first, every landing on the one line of prints
+not ok 44 - asleep it is scenery: he walks along it, jumps and runs beside it for five seconds, and nothing is heard, no foot falls, nothing is taken; its back is low and its paws are tucked in by its
+not ok 45 - a life lost on its second stretch before he has won a print there: he is back in the breather, it is asleep where it lay, its beat starts over, the frogs of that stretch are on their first
+# tests 45
+# pass 37
+# fail 8
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== PLANT B: every stretch draws a body (has: not gone)
+not ok 42 - ONE BODY, start to finish: he follows it, it walks to its path's end, lies down and sleeps, gets up as he comes on, walks its second stretch, and its closing breaks the wall: one giant on 
+not ok 45 - a life lost on its second stretch before he has won a print there: he is back in the breather, it is asleep where it lay, its beat starts over, the frogs of that stretch are on their first
+# tests 45
+# pass 43
+# fail 2
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== PLANT C: every stretch starts on its first foot (footOfStart 0)
+not ok 26 - ONE BODY: the next stretch waits for its body; asleep, it gets up over 1.4 s as he comes to that stretch (he may move), then walks on from where it lay, the foot that was next to lift firs
+not ok 29 - a lost life: a body in its bed stays there; the stretch after it goes back to waiting for him, its first foot kept
+not ok 43 - it walks on from the stance it lay down in: its feet where they stood, the foot whose turn it was lifting first, every landing on the one line of prints
+not ok 45 - a life lost on its second stretch before he has won a print there: he is back in the breather, it is asleep where it lay, its beat starts over, the frogs of that stretch are on their first
+# tests 45
+# pass 41
+# fail 4
+0
