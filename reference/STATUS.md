@@ -45,6 +45,11 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   6:01 PM: 33G found 3-3's stage row (stagePlan.ts:97) still the OLD level: 'purge' (drive off 16 prowlers), so its exit could never
   open. RULING: 'stealth' (targetCount 1, like 3-2), 3-3's row only; the name "Footprints in a Circle" stays; the blurb ("Drive off the
   prowlers circling in the dark.") is now false and waits on Matt's words (ask him after the lines question).
+  6:13 PM check (CHECKED): 33C's run: only seedlists (1) left; 33D running (its log: the rest-and-wake chain plays end to end, stills
+  next; nothing pushed yet); 33G NOT pushed after 2 checkpoints, told to push; its (b) (REPORTED): castBots 40/40 every tier both
+  settings, none under 2:00, 0 stamps; child Normal ~330 s vs the stealth limit (3-2's 325): asked; upright the giant is 250-420 px
+  ahead, off an upright screen: asked for per-beat upright stills, a camera job for the engine line if unreadable. 33G's clock 44 min
+  off: told. SPLIT31 run 1: 7/7 seedlists PASS, slowest 25.7 min (was 73-100). Next check-in 6:43 PM (trig_01UJLhK4iRH4sSYYhk1AMUht).
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
@@ -82,4 +87,4 @@ only at release, ~6 h in one box, so reds came days late -> the full set on GitH
 went into polishing the level maker -> no polishing; new levels built direct, as data. Saturday proved (2): every red surfaced in one run.
 
 ## The lead's own misses (Sun)
-- 5:41 PM: wrote "5:42" in STATUS before reading `date` (5:41); corrected in the next commit. 5:50 PM: commit 3b645ac28's subject says "5:51" (date read 5:50 in the same step; typed ahead). Standing fix from Sat: `date` in the same step as every message that carries a time; count rows x seeds before a total.
+- 5:41 PM: wrote "5:42" in STATUS before reading `date` (5:41); corrected in the next commit. 5:50 PM: commit 3b645ac28's subject says "5:51" (date read 5:50 in the same step; typed ahead). 6:13 PM: my message to 33G said "6:14" (the clock read 6:12); typed again. Standing fix from Sat: `date` in the same step as every message that carries a time; count rows x seeds before a total.
