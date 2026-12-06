@@ -29,6 +29,9 @@ export const BEAT_33 = 'giant';
 /** the far-off shift in the first chamber, heard and never seen (its own beat: one writer a beat) */
 const FAR = 'far';
 
+/** Matt's words for 3-3, verbatim, as the lead brings them (none yet: directLevel33.test.ts is RED naming the ones still missing) */
+export const LINES_33: Readonly<Record<string, string>> = {};
+
 /** the stretches (x of where its lead foot stands as it starts, how far it walks, HIS stretch from..to) */
 export const STRETCH = {
   /** beats 2-5: it sets off as he comes to the ledge's lip, its hind legs 144 px past it (upright he sees about 390 px of the world);
@@ -78,9 +81,9 @@ export const EASY_33: Numbers33 = {
   flagHearts: true,
 };
 
-/** a glowworm thread on the giant's beat: hung 560 over the gallery floor (60 lower than the toy's, so upright it hangs clear of the
- *  HUD), its tail 150 under that; over the ledge too, from the same roof */
-const thread = (x: number, i = 0) => ({ x, top: FLOOR - 560, bottom: FLOOR - 410 + (i % 3) * 12, look: 'lit' as const, beat: { foot: BEAT_33 } });
+/** a glowworm thread on the giant's beat: from 520 over the gallery floor down to 300 over it (the toy's hung from 620 to 470: upright
+ *  that was half behind the HUD; this one hangs to the middle of the screen, the cue in view when the giant is not); over the ledge too */
+const thread = (x: number, i = 0) => ({ x, top: FLOOR - 520, bottom: FLOOR - 300 + (i % 3) * 12, look: 'lit' as const, beat: { foot: BEAT_33 } });
 
 /** the frog line on the first stretch: its seats ARE the giant's prints (it walked in: 6 strides of trail, 16 strides of prints behind its
  *  lead); a frog 5 and 7 prints behind its newest print, the 6th his */
@@ -117,6 +120,7 @@ function footsteps(n: Numbers33): DirectLayout {
       // (a thin shelf over the gallery floor: the giant's prints and the frogs' first seats lie on the floor under it)
       floors: [{ x0: 1300, x1: 2300, y: LEDGE, thin: 40 }, { x0: 1300, x1: 2300, y: FLOOR }],
       threads: [1650, 2050].map((x, i) => thread(x, i)),
+      flags: [{ x: 2200, floor: LEDGE }],
       giants: [follow],
       frogLines: [{ beat: BEAT_33, prints: FROGS.prints, slots: [...FROGS.slots], from: FROGS.from, scatter: { on: { past: SCATTER.past }, pool: SCATTER.pool, stay: 0 } }],
     },
@@ -130,11 +134,13 @@ function footsteps(n: Numbers33): DirectLayout {
       name: '4 the frog line', x0: 3700, x1: 5000,
       floors: [{ x0: 3700, x1: 5000, y: FLOOR }],
       threads: [4100, 4600].map((x, i) => thread(x, i + 1)),
+      flags: [{ x: 4300, floor: FLOOR }],
     },
     {
       name: '5 read it alone', x0: 5000, x1: 6600,
       floors: [{ x0: 5000, x1: 6600, y: FLOOR }],
       threads: [5400, 5900, 6350].map((x, i) => thread(x, i)),
+      flags: [{ x: 6400, floor: FLOOR }],
     },
     {
       name: '6 breather', x0: 6600, x1: 9300,
@@ -148,14 +154,14 @@ function footsteps(n: Numbers33): DirectLayout {
       floors: [{ x0: 9300, x1: 12900, y: FLOOR }],
       giants: [rhythm],
       threads: [9700, 10300, 10900, 11500].map((x, i) => thread(x, i)),
-      flags: [{ x: 12600, floor: FLOOR }],
+      flags: [{ x: 10100, floor: FLOOR }, { x: 12300, floor: FLOOR }],
     },
     {
       name: '8 under its belly', x0: 12900, x1: 16300,
       floors: [{ x0: 12900, x1: 16300, y: FLOOR }],
       giants: [under],
       threads: [13600, 14300, 15000, 15800].map((x, i) => thread(x, i)),
-      flags: [{ x: 16100, floor: FLOOR }],
+      flags: [{ x: 14500, floor: FLOOR }],
     },
     {
       name: '9 the circle closes', x0: 16300, x1: WIDTH,
@@ -163,12 +169,15 @@ function footsteps(n: Numbers33): DirectLayout {
       //  stamp breaks the wall and he follows its prints out. LINE (5) would go here, x 16700: Dot at the mud wall)
       floors: [{ x0: 16300, x1: WIDTH, y: FLOOR }],
       giants: [closer],
+      flags: [{ x: 16700, floor: FLOOR }],
       threads: [16900, 17350, 17800].map((x, i) => ({ ...thread(x, i), look: 'dark' as const, fuse: 'wake', to: 'lit' as const })),
       fuses: [{ id: 'wake', x: 17350, y: FLOOR - 620, speed: 260, easy: 1.5, on: { near: 900, still: 1.5 } }],
       // (far back over the way out: two amber eyes open as he comes, and blink)
       eyes: [{ x: 18700, y: FLOOR - 330, pose: 'half', every: 3.4, appear: 1400 }],
     },
   ];
+  // (flags by the hand-built rule, levels.test.ts: under 2,300 px apart from the start, the last under 2,000 from the shrine. On a giant's
+  //  stretch a flag is only where he comes back after a lost life: nothing on this level takes one, and its firm prints are his respawns)
   // (Easy: a heart by every flag that has none within reach already)
   if (n.flagHearts) for (const b of beats) for (const f of b.flags ?? []) if (!(b.hearts ?? []).some((h) => Math.abs(h.x - f.x) < 260)) (b.hearts ??= []).push({ x: f.x + 70, floor: f.floor });
   return { width: WIDTH, height: HEIGHT, spawn: { x: 250, floor: LEDGE }, exit: { x: EXIT_X, floor: FLOOR }, beats };

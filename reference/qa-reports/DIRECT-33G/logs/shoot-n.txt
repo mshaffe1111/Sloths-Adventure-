@@ -1,0 +1,30 @@
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-1-circle-upright.jpg {"x":1284,"y":590,"giants":"wait@3200 wait@10080 wait@15300 wait@17596","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-2-ledge-watch-upright.jpg {"x":2282,"y":590,"giants":"walk@3284 wait@10080 wait@15300 wait@17596","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-3-first-follow-upright.jpg {"x":3006,"y":770,"giants":"walk@3872 wait@10080 wait@15300 wait@17596","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-4-frog-line-upright.jpg {"x":4362,"y":770,"giants":"stop@5300 wait@10080 wait@15300 wait@17596","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-5-read-alone-upright.jpg {"x":6294,"y":770,"giants":"stop@7232 wait@10080 wait@15300 wait@17596","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-6-breather-upright.jpg {"x":8012,"y":770,"giants":"rest@7484 wait@10080 wait@15300 wait@17596","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-7-look-back-upright.jpg {"x":10069,"y":770,"giants":"rest@7484 stop@11004 wait@15300 wait@17596","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-8-under-belly-upright.jpg {"x":14633,"y":770,"giants":"rest@7484 rest@12264 stop@14712 wait@17596","wall":null}
+9a-hold TIMED OUT {"x":18640.715000000015,"reached":true,"ok":false,"phase":"gone"}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-9a-hold-upright.jpg {"x":18641,"y":770,"giants":"rest@7484 rest@12264 rest@14124 gone@18604","wall":true}
+9b-sniff TIMED OUT {"x":18639.995000000006,"reached":true,"ok":false,"phase":"gone"}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-9b-sniff-upright.jpg {"x":18640,"y":770,"giants":"rest@7484 rest@12264 rest@14124 gone@18604","wall":true}
+9c-wall-broken TIMED OUT {"x":18639.920000000006,"reached":true,"ok":false,"phase":"gone"}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-9c-wall-broken-upright.jpg {"x":18640,"y":770,"giants":"rest@7484 rest@12264 rest@14124 gone@18604","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-10-out-eyes-upright.jpg {"x":18640,"y":770,"giants":"rest@7484 rest@12264 rest@14124 gone@18604","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-1-circle-sideways.jpg {"x":1291,"y":590,"giants":"wait@3200 wait@10080 wait@15300 wait@17596","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-2-ledge-watch-sideways.jpg {"x":2277,"y":590,"giants":"walk@3284 wait@10080 wait@15300 wait@17596","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-3-first-follow-sideways.jpg {"x":3015,"y":770,"giants":"walk@3872 wait@10080 wait@15300 wait@17596","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-4-frog-line-sideways.jpg {"x":4363,"y":770,"giants":"stop@5300 wait@10080 wait@15300 wait@17596","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-5-read-alone-sideways.jpg {"x":6295,"y":770,"giants":"stop@7232 wait@10080 wait@15300 wait@17596","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-6-breather-sideways.jpg {"x":8000,"y":770,"giants":"rest@7484 wait@10080 wait@15300 wait@17596","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-7-look-back-sideways.jpg {"x":10066,"y":770,"giants":"rest@7484 stop@11004 wait@15300 wait@17596","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-8-under-belly-sideways.jpg {"x":14633,"y":770,"giants":"rest@7484 rest@12264 stop@14712 wait@17596","wall":null}
+9a-hold TIMED OUT {"x":18639.919999999973,"reached":true,"ok":false,"phase":"gone"}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-9a-hold-sideways.jpg {"x":18640,"y":770,"giants":"rest@7484 rest@12264 rest@14124 gone@18604","wall":true}
+9b-sniff TIMED OUT {"x":18639.920000000042,"reached":true,"ok":false,"phase":"gone"}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-9b-sniff-sideways.jpg {"x":18640,"y":770,"giants":"rest@7484 rest@12264 rest@14124 gone@18604","wall":true}
+9c-wall-broken TIMED OUT {"x":18639.97999999996,"reached":true,"ok":false,"phase":"gone"}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-9c-wall-broken-sideways.jpg {"x":18640,"y":770,"giants":"rest@7484 rest@12264 rest@14124 gone@18604","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-10-out-eyes-sideways.jpg {"x":18640,"y":770,"giants":"rest@7484 rest@12264 rest@14124 gone@18604","wall":true}

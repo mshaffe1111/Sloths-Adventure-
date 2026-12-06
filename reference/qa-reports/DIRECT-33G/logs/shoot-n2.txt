@@ -1,0 +1,10 @@
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-8-under-belly-upright.jpg {"x":14632,"y":770,"giants":"rest@3200 rest@10080 stop@14712 wait@17596","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-9a-hold-upright.jpg {"x":16827,"y":770,"giants":"rest@3200 rest@10080 rest@14124 stand@17764","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-9b-sniff-upright.jpg {"x":16827,"y":770,"giants":"rest@3200 rest@10080 rest@14124 sniff@17764","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-9c-wall-broken-upright.jpg {"x":17220,"y":770,"giants":"rest@3200 rest@10080 rest@14124 off@18100","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-10-out-eyes-upright.jpg {"x":18564,"y":770,"giants":"rest@3200 rest@10080 rest@14124 gone@18604","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-8-under-belly-sideways.jpg {"x":14507,"y":770,"giants":"rest@3200 rest@10080 stop@14712 wait@17596","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-9a-hold-sideways.jpg {"x":16827,"y":770,"giants":"rest@3200 rest@10080 rest@14040 stand@17764","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-9b-sniff-sideways.jpg {"x":16827,"y":770,"giants":"rest@3200 rest@10080 rest@14040 sniff@17764","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-9c-wall-broken-sideways.jpg {"x":17228,"y":770,"giants":"rest@3200 rest@10080 rest@14040 off@18100","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-10-out-eyes-sideways.jpg {"x":18569,"y":770,"giants":"rest@3200 rest@10080 rest@14040 gone@18604","wall":true}
