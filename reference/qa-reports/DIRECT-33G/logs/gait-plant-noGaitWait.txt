@@ -1,0 +1,7 @@
+ADULT normal side: end shrine 203.1s rescues 25 harms 41 stuck 3 knocks 68 broke false | rest m61 sp1 st60 trod0 | rest m7 sp1 st5 trod0 | rest m5 sp1 st3 trod0 | stand m0 sp0 st0 trod0
+KID easy side: end shrine 96.4s rescues 3 harms 0 stuck 3 knocks 14 broke false | rest m9 sp1 st8 trod0 | rest m4 sp1 st3 trod0 | rest m4 sp1 st3 trod0 | stand m0 sp0 st0 trod0
+CHILD normal side: end shrine 564.9s rescues 30 harms 29 stuck 7 knocks 142 broke false | rest m81 sp1 st80 trod0 | rest m40 sp1 st39 trod0 | rest m24 sp1 st23 trod0 | stand m0 sp0 st0 trod0
+CHILD easy side: end shrine 438.7s rescues 5 harms 0 stuck 5 knocks 78 broke false | rest m21 sp1 st20 trod2 | rest m41 sp1 st40 trod0 | rest m17 sp1 st15 trod1 | stand m0 sp0 st0 trod0
+MIDDLE normal side: end shrine 269.8s rescues 24 harms 0 stuck 6 knocks 93 broke false | rest m51 sp1 st49 trod0 | rest m26 sp1 st25 trod0 | rest m20 sp1 st19 trod0 | stand m0 sp0 st0 trod0
+MIDDLE easy side: end shrine 138.5s rescues 2 harms 0 stuck 2 knocks 19 broke false | rest m13 sp1 st11 trod0 | rest m2 sp1 st0 trod0 | rest m9 sp1 st8 trod0 | stand m0 sp0 st0 trod0
+EXPERT normal side: end shrine 249.4s rescues 27 harms 7 stuck 4 knocks 83 broke false | rest m53 sp1 st51 trod0 | rest m21 sp1 st20 trod0 | rest m14 sp1 st12 trod0 | stand m0 sp0 st0 trod0

@@ -1,0 +1,177 @@
+/**
+ * 3-3 "In Its Footsteps": the whole level, hand-made (the board's page, reference/design/v2/3-3.md: Pitch 2's spine with Pitch 1's frog
+ * line and rhythm break and Pitch 3's look-back; Matt's ruling 12-06: the giant's LAST STAMP BREAKS THE PACKED MUD WALL).
+ * One rule, never said aloud: MOVE WHILE THE GIANT MOVES, BE STILL WHEN IT STOPS. The giant is an ancient giant ground sloth, gentle and
+ * blind; it never hunts or chases. "The one where you walk under the giant step for step, and it turns out to be a sloth."
+ *
+ * This file IS the level: every floor, giant, thread, frog, flag, heart and the eye pair stands where it is written here, the same on every
+ * play. direct/lay.ts turns the rows into the engine's stage; the mechanics are the engine's own, FROZEN pieces (the giant: gait.ts and
+ * pieces/gaitPiece.ts; the frog line: frogLine.ts; the glowworm thread and its fuse: thread.ts; the eye pair: eyes.ts; the bodiless walker:
+ * beatScript.ts). The giant's numbers are the toy row's, flown and bot-proven on both settings (direct/gaitHarness.ts NORMAL / EASY):
+ * stride 84, 0.8 / 0.9 s a step; only each stretch's script and length are this level's.
+ *
+ * ONE CREATURE, A STRETCH EACH: the giants below share one beat's name. A giant that has finished its stretch stands where it stopped
+ * (the piece draws it so), and the next stretch's giant waits about 1,500 px or more past its head, so two are not on one screen.
+ *
+ * No line of Dot's is laid here yet: Matt's words come from the lead (directLevel33.test.ts names the ones still missing). The places they
+ * would go are marked "LINE" below.
+ */
+import type { Beat, DirectLayout, DirectLevel, Giant } from './lay.ts';
+import { usedPrints, type GaitSet } from '../gait.ts';
+
+/** heights (y of a floor's top): the gallery floor every giant walks, the watching ledge (out of its hearing), the world (1,000 px, as
+ *  3-2's: the camera frames the floor like every other floor upright, and the giant's 445 px stand under the world's top) */
+const FLOOR = 770, LEDGE = 590, HEIGHT = 1000;
+/** its stride (px): the toy's, flown. Five of his heights tall (gait.ts TALL_UNSET), so 4 strides (336) are under its 445 */
+export const STRIDE = 84;
+/** the giants' one beat: one creature */
+export const BEAT_33 = 'giant';
+/** the far-off shift in the first chamber, heard and never seen (its own beat: one writer a beat) */
+const FAR = 'far';
+
+/** the stretches (x of where its lead foot stands as it starts, how far it walks, HIS stretch from..to) */
+export const STRETCH = {
+  /** beats 2-5: it sets off as he comes to the ledge's lip, its hind legs 144 px past it (upright he sees about 390 px of the world);
+   *  he watches from the ledge (out of its band), drops into its trail, joins the frog line, then reads it alone */
+  follow: { x: 3200, far: 51 * STRIDE, from: 2250, to: 6600 },
+  /** beat 7: the rhythm breaks once (Normal's half-step) and it looks back along its path */
+  rhythm: { x: 10080, far: 26 * STRIDE, from: 9300, to: 11400 },
+  /** beat 8: it walks TOWARD him; the way on is under its belly, between its feet (the toy's UNDER shape: from x - 1500, to x + 400) */
+  under: { x: 15300, far: 15 * STRIDE, from: 13800, to: 15700 },
+} as const;
+/** beat 9: it walks in two strides and stands; he holds still; it sniffs; four footfalls to the wall, the fourth the stamp (the toy's) */
+export const CLOSE = { from: 16800, start: 17596, wallX: 17596 + 6 * STRIDE, wallW: 56, wallTall: 420 } as const;
+export const WIDTH = 19000;
+export const EXIT_X = 18600;
+
+/** the giant's numbers, one setting each (the toy's proven sets, gaitHarness.ts:35/:39: grace 0.5 / 1.0 s, a stop announced 0.5 / 0.8 s
+ *  ahead, the tell 0.5 / 0.8 s, Easy's rhythm steady with no half-step, the closing's hold 6 s Normal, 4 s Easy) */
+const BASE_N: Omit<GaitSet, 'beats'> = { stepS: 0.8, announce: 0.5, grace: 0.5, tell: 0.5, shut: 0.2, shadow: 0.6, spare: 1, after: 1, hold: 6 };
+const BASE_E: Omit<GaitSet, 'beats'> = { stepS: 0.9, announce: 0.8, grace: 1, tell: 0.8, shut: 0.3, shadow: 0.9, spare: 1, after: 1.2, hold: 4 };
+
+/** everything that differs by setting */
+export interface Numbers33 {
+  /** beats 2-5's script: listens and sniffs of different lengths, no half-step, no look (those are beat 7's) */
+  follow: GaitSet;
+  /** beat 7's: the toy's walker script (Normal: a long listen, a sniff, the look back, the half-step; Easy: steady) */
+  rhythm: GaitSet;
+  /** beat 8's: walking toward him */
+  under: GaitSet;
+  /** beat 9's set: its two strides in, then the closing */
+  close: GaitSet;
+  /** a heart by every flag (Easy's rule in this game) */
+  flagHearts: boolean;
+}
+
+export const NORMAL_33: Numbers33 = {
+  follow: { ...BASE_N, beats: [{ steps: 4, stop: 2.4, kind: 'listen' }, { steps: 3, stop: 1.4, kind: 'sniff' }, { steps: 5, stop: 3.4, kind: 'listen' }, { steps: 2, stop: 1.2, kind: 'sniff' }, { steps: 4, stop: 2, kind: 'listen' }] },
+  rhythm: { ...BASE_N, beats: [{ steps: 4, stop: 2.4, kind: 'listen' }, { steps: 3, stop: 1.4, kind: 'sniff' }, { steps: 4, stop: 3, kind: 'look' }, { steps: 1, stop: 1.8, kind: 'listen', half: true }] },
+  under: { ...BASE_N, beats: [{ steps: 4, stop: 2.4, kind: 'listen' }, { steps: 3, stop: 1.4, kind: 'sniff' }, { steps: 4, stop: 3, kind: 'look' }, { steps: 1, stop: 1.8, kind: 'listen', half: true }] },
+  close: { ...BASE_N, beats: [{ steps: 2, stop: 0 }] },
+  flagHearts: false,
+};
+export const EASY_33: Numbers33 = {
+  follow: { ...BASE_E, beats: [{ steps: 4, stop: 2.4, kind: 'listen' }, { steps: 3, stop: 1.8, kind: 'sniff' }, { steps: 5, stop: 2.8, kind: 'listen' }, { steps: 2, stop: 1.6, kind: 'sniff' }, { steps: 4, stop: 2, kind: 'listen' }] },
+  rhythm: { ...BASE_E, beats: [{ steps: 4, stop: 2.4, kind: 'listen' }, { steps: 3, stop: 1.8, kind: 'sniff' }, { steps: 4, stop: 2.8, kind: 'look' }] },
+  under: { ...BASE_E, beats: [{ steps: 4, stop: 2.4, kind: 'listen' }, { steps: 3, stop: 1.8, kind: 'sniff' }, { steps: 4, stop: 2.8, kind: 'look' }] },
+  close: { ...BASE_E, beats: [{ steps: 2, stop: 0 }] },
+  flagHearts: true,
+};
+
+/** a glowworm thread on the giant's beat: hung 560 over the gallery floor (60 lower than the toy's, so upright it hangs clear of the
+ *  HUD), its tail 150 under that; over the ledge too, from the same roof */
+const thread = (x: number, i = 0) => ({ x, top: FLOOR - 560, bottom: FLOOR - 410 + (i % 3) * 12, look: 'lit' as const, beat: { foot: BEAT_33 } });
+
+/** the frog line on the first stretch: its seats ARE the giant's prints (it walked in: 6 strides of trail, 16 strides of prints behind its
+ *  lead); a frog 5 and 7 prints behind its newest print, the 6th his */
+const F = STRETCH.follow;
+const SEATS = usedPrints({ x: F.x, dir: 1, stride: STRIDE, far: F.far }, 16 * STRIDE);
+export const FROGS = { prints: SEATS.map((x) => ({ x, y: FLOOR })), from: SEATS.indexOf(F.x - STRIDE), slots: [5, 7] } as const;
+/** they scatter as its landing reaches here (about where beat 5, "read it alone", begins for him), to a pool under its belly */
+export const SCATTER = { past: F.x + 30 * STRIDE, pool: { x: F.x + 26 * STRIDE, y: FLOOR } } as const;
+
+/** (a giant carries BOTH settings' sets, and the piece plays the one the game is on: the layouts differ only in what is not the giant's) */
+function footsteps(n: Numbers33): DirectLayout {
+  const follow: Giant = { beat: BEAT_33, x: F.x, floor: FLOOR, dir: 1, stride: STRIDE, far: F.far, firmEvery: 2, trail: 6, from: F.from, to: F.to,
+    // (heard only with his feet on the gallery floor: the ledge over it is the safe place to watch from)
+    band: [FLOOR - 70, FLOOR + 30], normal: NORMAL_33.follow, easy: EASY_33.follow };
+  const R = STRETCH.rhythm, U = STRETCH.under;
+  const rhythm: Giant = { beat: BEAT_33, x: R.x, floor: FLOOR, dir: 1, stride: STRIDE, far: R.far, firmEvery: 2, trail: 6, from: R.from, to: R.to, normal: NORMAL_33.rhythm, easy: EASY_33.rhythm };
+  const under: Giant = { beat: BEAT_33, x: U.x, floor: FLOOR, dir: -1, stride: STRIDE, far: U.far, firmEvery: 2, from: U.from, to: U.to, normal: NORMAL_33.under, easy: EASY_33.under };
+  const closer: Giant = {
+    beat: BEAT_33, x: CLOSE.start, floor: FLOOR, dir: 1, stride: STRIDE, far: 2 * STRIDE, from: CLOSE.from, to: CLOSE.wallX, normal: NORMAL_33.close, easy: EASY_33.close,
+    closing: { sniff: 1.6, steps: 4, out: 6, wall: { x0: CLOSE.wallX, x1: CLOSE.wallX + CLOSE.wallW, top: FLOOR - CLOSE.wallTall } },
+  };
+  const beats: Beat[] = [
+    {
+      name: '1 the circle', x0: 0, x1: 1300,
+      // (the first chamber, on the ledge's height: far off, something heavy shifts its weight; every thread here swings once)
+      floors: [{ x0: 0, x1: 1300, y: LEDGE }],
+      walkers: [{ beat: FAR, prints: [-900, -816, -732], every: 0.9, easy: 1, moves: [{ stop: 3.5 }, { steps: 2 }, { stamp: true }] }],
+      threads: [420, 820, 1180].map((x, i) => ({ ...thread(x, i), beat: { foot: FAR } })),
+      flags: [{ x: 1000, floor: LEDGE }],
+    },
+    {
+      name: '2 watch from the ledge', x0: 1300, x1: 2300,
+      // (it sets off as he steps out on the ledge; he is out of its hearing up here. LINE (1) would go here, x 1500: Dot at a swinging thread)
+      // (a thin shelf over the gallery floor: the giant's prints and the frogs' first seats lie on the floor under it)
+      floors: [{ x0: 1300, x1: 2300, y: LEDGE, thin: 40 }, { x0: 1300, x1: 2300, y: FLOOR }],
+      threads: [1650, 2050].map((x, i) => thread(x, i)),
+      giants: [follow],
+      frogLines: [{ beat: BEAT_33, prints: FROGS.prints, slots: [...FROGS.slots], from: FROGS.from, scatter: { on: { past: SCATTER.past }, pool: SCATTER.pool, stay: 0 } }],
+    },
+    {
+      name: '3 first follow', x0: 2300, x1: 3700,
+      // (he drops into its trail: the first miss on a stretch is spared, a rumble and the threads flash)
+      floors: [{ x0: 2300, x1: 3700, y: FLOOR }],
+      threads: [2700, 3300].map((x, i) => thread(x, i)),
+    },
+    {
+      name: '4 the frog line', x0: 3700, x1: 5000,
+      floors: [{ x0: 3700, x1: 5000, y: FLOOR }],
+      threads: [4100, 4600].map((x, i) => thread(x, i + 1)),
+    },
+    {
+      name: '5 read it alone', x0: 5000, x1: 6600,
+      floors: [{ x0: 5000, x1: 6600, y: FLOOR }],
+      threads: [5400, 5900, 6350].map((x, i) => thread(x, i)),
+    },
+    {
+      name: '6 breather', x0: 6600, x1: 9300,
+      // (it has stopped where its stretch ends and stands asleep; he walks on under it to a heart and a flag. LINE (B3/B5) would go here, x 8000)
+      floors: [{ x0: 6600, x1: 9300, y: FLOOR }],
+      hearts: [{ x: 8200, floor: FLOOR }],
+      flags: [{ x: 8000, floor: FLOOR }],
+    },
+    {
+      name: '7 the rhythm breaks', x0: 9300, x1: 12900,
+      floors: [{ x0: 9300, x1: 12900, y: FLOOR }],
+      giants: [rhythm],
+      threads: [9700, 10300, 10900, 11500].map((x, i) => thread(x, i)),
+      flags: [{ x: 12600, floor: FLOOR }],
+    },
+    {
+      name: '8 under its belly', x0: 12900, x1: 16300,
+      floors: [{ x0: 12900, x1: 16300, y: FLOOR }],
+      giants: [under],
+      threads: [13600, 14300, 15000, 15800].map((x, i) => thread(x, i)),
+      flags: [{ x: 16100, floor: FLOOR }],
+    },
+    {
+      name: '9 the circle closes', x0: 16300, x1: WIDTH,
+      // (the packed mud wall stands at its last footfall; the long hold; the threads round them wake while he holds still; its last
+      //  stamp breaks the wall and he follows its prints out. LINE (5) would go here, x 16700: Dot at the mud wall)
+      floors: [{ x0: 16300, x1: WIDTH, y: FLOOR }],
+      giants: [closer],
+      threads: [16900, 17350, 17800].map((x, i) => ({ ...thread(x, i), look: 'dark' as const, fuse: 'wake', to: 'lit' as const })),
+      fuses: [{ id: 'wake', x: 17350, y: FLOOR - 620, speed: 260, easy: 1.5, on: { near: 900, still: 1.5 } }],
+      // (far back over the way out: two amber eyes open as he comes, and blink)
+      eyes: [{ x: 18700, y: FLOOR - 330, pose: 'half', every: 3.4, appear: 1400 }],
+    },
+  ];
+  // (Easy: a heart by every flag that has none within reach already)
+  if (n.flagHearts) for (const b of beats) for (const f of b.flags ?? []) if (!(b.hearts ?? []).some((h) => Math.abs(h.x - f.x) < 260)) (b.hearts ??= []).push({ x: f.x + 70, floor: f.floor });
+  return { width: WIDTH, height: HEIGHT, spawn: { x: 250, floor: LEDGE }, exit: { x: EXIT_X, floor: FLOOR }, beats };
+}
+
+export const LEVEL_33: DirectLevel = { id: '3-3', layouts: [{ normal: footsteps(NORMAL_33), easy: footsteps(EASY_33) }] };
