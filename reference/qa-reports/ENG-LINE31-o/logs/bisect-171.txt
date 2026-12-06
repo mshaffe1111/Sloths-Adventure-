@@ -1,0 +1,35 @@
+running '/tmp/claude-0/-home-user-Sloths-Adventure-/42addd18-7fe5-53ec-b9a0-9965e1b58763/scratchpad/bis.sh'
+Bisecting: 172 revisions left to test after this (roughly 7 steps)
+running '/tmp/claude-0/-home-user-Sloths-Adventure-/42addd18-7fe5-53ec-b9a0-9965e1b58763/scratchpad/bis.sh'
+Bisecting: 172 revisions left to test after this (roughly 7 steps)
+running '/tmp/claude-0/-home-user-Sloths-Adventure-/42addd18-7fe5-53ec-b9a0-9965e1b58763/scratchpad/bis.sh'
+Bisecting: 172 revisions left to test after this (roughly 7 steps)
+running '/tmp/claude-0/-home-user-Sloths-Adventure-/42addd18-7fe5-53ec-b9a0-9965e1b58763/scratchpad/bis.sh'
+Bisecting: 172 revisions left to test after this (roughly 7 steps)
+running '/tmp/claude-0/-home-user-Sloths-Adventure-/42addd18-7fe5-53ec-b9a0-9965e1b58763/scratchpad/bis.sh'
+Bisecting: 172 revisions left to test after this (roughly 7 steps)
+running '/tmp/claude-0/-home-user-Sloths-Adventure-/42addd18-7fe5-53ec-b9a0-9965e1b58763/scratchpad/bis.sh'
+Bisecting: 172 revisions left to test after this (roughly 7 steps)
+running '/tmp/claude-0/-home-user-Sloths-Adventure-/42addd18-7fe5-53ec-b9a0-9965e1b58763/scratchpad/bis.sh'
+Bisecting: 172 revisions left to test after this (roughly 7 steps)
+running '/tmp/claude-0/-home-user-Sloths-Adventure-/42addd18-7fe5-53ec-b9a0-9965e1b58763/scratchpad/bis.sh'
+Bisecting: 172 revisions left to test after this (roughly 7 steps)
+running '/tmp/claude-0/-home-user-Sloths-Adventure-/42addd18-7fe5-53ec-b9a0-9965e1b58763/scratchpad/bis.sh'
+Bisecting: 172 revisions left to test after this (roughly 7 steps)
+running '/tmp/claude-0/-home-user-Sloths-Adventure-/42addd18-7fe5-53ec-b9a0-9965e1b58763/scratchpad/bis.sh'
+Bisecting: 172 revisions left to test after this (roughly 7 steps)
+running '/tmp/claude-0/-home-user-Sloths-Adventure-/42addd18-7fe5-53ec-b9a0-9965e1b58763/scratchpad/bis.sh'
+Bisecting: 172 revisions left to test after this (roughly 7 steps)
+running '/tmp/claude-0/-home-user-Sloths-Adventure-/42addd18-7fe5-53ec-b9a0-9965e1b58763/scratchpad/bis.sh'
+Bisecting: 155 revisions left to test after this (roughly 7 steps)
+running '/tmp/claude-0/-home-user-Sloths-Adventure-/42addd18-7fe5-53ec-b9a0-9965e1b58763/scratchpad/bis.sh'
+Bisecting: 155 revisions left to test after this (roughly 7 steps)
+running '/tmp/claude-0/-home-user-Sloths-Adventure-/42addd18-7fe5-53ec-b9a0-9965e1b58763/scratchpad/bis.sh'
+Bisecting: 155 revisions left to test after this (roughly 7 steps)
+running '/tmp/claude-0/-home-user-Sloths-Adventure-/42addd18-7fe5-53ec-b9a0-9965e1b58763/scratchpad/bis.sh'
+Bisecting: 0 revisions left to test after this (roughly 1 step)
+running '/tmp/claude-0/-home-user-Sloths-Adventure-/42addd18-7fe5-53ec-b9a0-9965e1b58763/scratchpad/bis.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+running '/tmp/claude-0/-home-user-Sloths-Adventure-/42addd18-7fe5-53ec-b9a0-9965e1b58763/scratchpad/bis.sh'
+2b0180f21b730eb30b409ebfb7719af4c45ac9f5 is the first bad commit
+bisect found first bad commit

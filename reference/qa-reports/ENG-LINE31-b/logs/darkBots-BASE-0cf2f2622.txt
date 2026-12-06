@@ -1,0 +1,4 @@
+# run alone: src/game/gen2/darkBots.test.ts on 0cf2f2622
+TAP version 13
+EXIT 1
+KILLED by my own pkill (10:50 AM ET) before any result: NOT a run

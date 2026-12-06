@@ -1,0 +1,120 @@
+R1n: the REAL row, DRAFT_TABLE '3-1' kit 'w3-31' travel 'down'; its graphs: w3-31-arc=A Tg1:#soft Dc1_ Pf1<:#dark Xg1>:#dark R Dc1_ Wf1>:#dark@puff R Pb1< Cg1>:#dark@puff R Sg1_<:#dark E
+R1n normal 1: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 6
+    laid=A Tg1< Dc1_> Pf1^< Xg1^> R Dc1_> Wf1^> R Pb< Cg1_> R Sg1_< E
+    dark: a step off lands him 12 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 1047, y 7888 (left end of 1047-1239) onto the rim at x 1035, y 8090 (right end of 826-1035)
+    dark: a step off lands him 13 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 991, y 9430 (left end of 991-1197) onto the rim at x 980, y 9640 (right end of 761-980)
+    dark: a step off lands him 70 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 761, y 9710 (right end of 668-761) onto the rim at x 855, y 10272 (right end of 615-855)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 1045, y 2191 (left end of 1045-1127) onto the rim at x 1111, y 2478 (right end of 931-1111)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 823, y 2256 (left end of 823-906) onto the rim at x 709, y 2478 (left end of 709-931)
+R1n easy 1: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 9
+    laid=A Tg1< Dc1_> Pf1^< Xg1^> R Dc1_> Wf1^> R Pb< Cg1_> R Sg1_< E
+    dark: a step off lands him 12 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 1047, y 7888 (left end of 1047-1239) onto the rim at x 1035, y 8090 (right end of 826-1035)
+    dark: a step off lands him 13 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 991, y 9430 (left end of 991-1197) onto the rim at x 980, y 9640 (right end of 761-980)
+    dark: a step off lands him 70 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 761, y 9710 (right end of 668-761) onto the rim at x 855, y 10272 (right end of 615-855)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 1045, y 2191 (left end of 1045-1127) onto the rim at x 1111, y 2478 (right end of 931-1111)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 823, y 2256 (left end of 823-906) onto the rim at x 709, y 2478 (left end of 709-931)
+R1n normal 2: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 6
+    laid=A Tg1< Dc1_< Pf1< Xg1> R Dc1_> Wf1> R Pb< Cg1> R Sg1_< E
+    dark: a step off lands him 19 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 594, y 2314 (left end of 594-682) onto the rim at x 589, y 2595 (right end of 349-589)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 1042, y 2186 (left end of 1042-1128) onto the rim at x 1108, y 2473 (right end of 928-1108)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 822, y 2248 (left end of 822-903) onto the rim at x 708, y 2473 (left end of 708-928)
+    dark: a step off lands him 2 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 624, y 8850 (left end of 624-714) onto the rim at x 602, y 9240 (right end of 374-602)
+    dark: a running step off lands him 0 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 822, y 2248 (left end of 822-903) onto the rim at x 708, y 2473 (left end of 708-928)
+R1n easy 2: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 10
+    laid=A Tg1< Dc1_< Pf1< Xg1> R Dc1_> Wf1> R Pb< Cg1> R Sg1_< E
+    dark: a step off lands him 19 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 594, y 2314 (left end of 594-682) onto the rim at x 589, y 2595 (right end of 349-589)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 1042, y 2186 (left end of 1042-1128) onto the rim at x 1108, y 2473 (right end of 928-1108)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 822, y 2248 (left end of 822-903) onto the rim at x 708, y 2473 (left end of 708-928)
+    dark: a step off lands him 2 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 624, y 8850 (left end of 624-714) onto the rim at x 602, y 9240 (right end of 374-602)
+    dark: a running step off lands him 0 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 822, y 2248 (left end of 822-903) onto the rim at x 708, y 2473 (left end of 708-928)
+R1n normal 3: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 5
+    laid=A Tg1> Dc1_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cg1> R Sg1_< E
+    dark: a step off lands him 6 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 600, y 2346 (left end of 600-682) onto the rim at x 582, y 2627 (right end of 356-582)
+    dark: a step off lands him 23 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 721, y 10352 (left end of 721-813) onto the rim at x 674, y 10633 (left end of 674-1084)
+    dark: a step off lands him 60 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 1041, y 2191 (left end of 1041-1127) onto the rim at x 1077, y 2478 (right end of 897-1077)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 818, y 2269 (left end of 818-903) onto the rim at x 704, y 2478 (left end of 704-897)
+    dark: a running step off lands him 0 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 818, y 2269 (left end of 818-903) onto the rim at x 704, y 2478 (left end of 704-897)
+R1n easy 3: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 10
+    laid=A Tg1> Dc1_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cg1> R Sg1_< E
+    dark: a step off lands him 6 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 600, y 2346 (left end of 600-682) onto the rim at x 582, y 2627 (right end of 356-582)
+    dark: a step off lands him 23 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 721, y 10352 (left end of 721-813) onto the rim at x 674, y 10633 (left end of 674-1084)
+    dark: a step off lands him 60 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 1041, y 2191 (left end of 1041-1127) onto the rim at x 1077, y 2478 (right end of 897-1077)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 818, y 2269 (left end of 818-903) onto the rim at x 704, y 2478 (left end of 704-897)
+    dark: a running step off lands him 0 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 818, y 2269 (left end of 818-903) onto the rim at x 704, y 2478 (left end of 704-897)
+R1n normal 4: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 5
+    laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cg1_> R Sg1_< E
+    dark: a step off lands him 15 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 597, y 2324 (left end of 597-682) onto the rim at x 588, y 2605 (right end of 357-588)
+    dark: a step off lands him 11 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 273, y 8716 (right end of 58-273) onto the rim at x 286, y 8966 (left end of 286-563)
+    dark: a step off lands him 60 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 1041, y 2185 (left end of 1041-1126) onto the rim at x 1077, y 2472 (right end of 897-1077)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 821, y 2257 (left end of 821-904) onto the rim at x 707, y 2472 (left end of 707-897)
+    dark: a running step off lands him 0 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 821, y 2257 (left end of 821-904) onto the rim at x 707, y 2472 (left end of 707-897)
+R1n easy 4: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 8
+    laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cg1_> R Sg1_< E
+    dark: a step off lands him 15 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 597, y 2324 (left end of 597-682) onto the rim at x 588, y 2605 (right end of 357-588)
+    dark: a step off lands him 11 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 273, y 8716 (right end of 58-273) onto the rim at x 286, y 8966 (left end of 286-563)
+    dark: a step off lands him 60 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 1041, y 2185 (left end of 1041-1126) onto the rim at x 1077, y 2472 (right end of 897-1077)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 821, y 2257 (left end of 821-904) onto the rim at x 707, y 2472 (left end of 707-897)
+    dark: a running step off lands him 0 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 821, y 2257 (left end of 821-904) onto the rim at x 707, y 2472 (left end of 707-897)
+R1n normal 5: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 10
+    laid=A Tg1> Dc1_< Pf1< Xg1> R Dc1_< Wf1> R Pb< Cg1_> R Sg1_< E
+    dark: a step off lands him 4 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 601, y 2330 (left end of 601-687) onto the rim at x 581, y 2611 (right end of 357-581)
+    dark: a step off lands him 11 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 1028, y 8278 (left end of 1028-1228) onto the rim at x 1015, y 8494 (right end of 808-1015)
+    dark: a step off lands him 38 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 939, y 9368 (right end of 846-939) onto the rim at x 1001, y 9921 (right end of 747-1001)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 1046, y 2192 (left end of 1046-1131) onto the rim at x 1112, y 2479 (right end of 932-1112)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 825, y 2268 (left end of 825-907) onto the rim at x 711, y 2479 (left end of 711-932)
+R1n easy 5: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 13
+    laid=A Tg1> Dc1_< Pf1< Xg1> R Dc1_< Wf1> R Pb< Cg1_> R Sg1_< E
+    dark: a step off lands him 4 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 601, y 2330 (left end of 601-687) onto the rim at x 581, y 2611 (right end of 357-581)
+    dark: a step off lands him 11 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 1028, y 8278 (left end of 1028-1228) onto the rim at x 1015, y 8494 (right end of 808-1015)
+    dark: a step off lands him 38 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 939, y 9368 (right end of 846-939) onto the rim at x 1001, y 9921 (right end of 747-1001)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 1046, y 2192 (left end of 1046-1131) onto the rim at x 1112, y 2479 (right end of 932-1112)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 825, y 2268 (left end of 825-907) onto the rim at x 711, y 2479 (left end of 711-932)
+R1n normal 6: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 7
+    laid=A Tg1> Dc1_> Pf1^< Xg1> R Dc1_> Wf1> R Pb< Cg1^> R Sg1_< E
+    dark: a step off lands him 7 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 595, y 2346 (left end of 595-679) onto the rim at x 578, y 2627 (right end of 353-578)
+    dark: a step off lands him 52 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 782, y 8990 (left end of 782-962) onto the rim at x 706, y 9257 (left end of 706-912)
+    dark: a step off lands him 60 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 1040, y 2204 (left end of 1040-1127) onto the rim at x 1076, y 2491 (right end of 896-1076)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 817, y 2269 (left end of 817-903) onto the rim at x 703, y 2491 (left end of 703-896)
+    dark: a running step off lands him 0 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 817, y 2269 (left end of 817-903) onto the rim at x 703, y 2491 (left end of 703-896)
+R1n easy 6: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 13
+    laid=A Tg1> Dc1_> Pf1^< Xg1> R Dc1_> Wf1> R Pb< Cg1^> R Sg1_< E
+    dark: a step off lands him 7 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 595, y 2346 (left end of 595-679) onto the rim at x 578, y 2627 (right end of 353-578)
+    dark: a step off lands him 52 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 782, y 8990 (left end of 782-962) onto the rim at x 706, y 9257 (left end of 706-912)
+    dark: a step off lands him 60 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 1040, y 2204 (left end of 1040-1127) onto the rim at x 1076, y 2491 (right end of 896-1076)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 817, y 2269 (left end of 817-903) onto the rim at x 703, y 2491 (left end of 703-896)
+    dark: a running step off lands him 0 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 817, y 2269 (left end of 817-903) onto the rim at x 703, y 2491 (left end of 703-896)
+R1n normal 7: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 2
+    laid=A Tg1< Dc1_< Pf1_< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sg1_< E
+    dark: a step off lands him 15 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 314, y 8870 (right end of 111-314) onto the rim at x 323, y 9078 (left end of 323-538)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 1040, y 2209 (left end of 1040-1126) onto the rim at x 1106, y 2496 (right end of 926-1106)
+R1n easy 7: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 9
+    laid=A Tg1< Dc1_< Pf1_< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sg1_< E
+    dark: a step off lands him 15 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 314, y 8870 (right end of 111-314) onto the rim at x 323, y 9078 (left end of 323-538)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 1040, y 2209 (left end of 1040-1126) onto the rim at x 1106, y 2496 (right end of 926-1106)
+    dark: a step off lands him 15 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 228, y 7608 (right end of 27-228) onto the rim at x 237, y 7813 (left end of 237-502)
+    dark: a step off lands him 70 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 1040, y 2209 (left end of 1040-1126) onto the rim at x 1086, y 2496 (right end of 906-1086)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 149 px (easy), its light asleep, the rim he left outside the dark: the rim at x 503, y 2349 (left end of 503-585) onto the rim at x 389, y 2496 (left end of 389-658)
+R1n normal 8: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 5
+    laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sg1_< E
+    dark: a step off lands him 11 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 588, y 2350 (left end of 588-674) onto the rim at x 575, y 2631 (right end of 346-575)
+    dark: a step off lands him 15 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 276, y 8635 (right end of 75-276) onto the rim at x 285, y 8913 (left end of 285-531)
+    dark: a step off lands him 60 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 1037, y 2204 (left end of 1037-1124) onto the rim at x 1073, y 2491 (right end of 893-1073)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 814, y 2272 (left end of 814-900) onto the rim at x 700, y 2491 (left end of 700-893)
+    dark: a running step off lands him 0 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 814, y 2272 (left end of 814-900) onto the rim at x 700, y 2491 (left end of 700-893)
+R1n easy 8: REFUSED(other) beats 14/14 codeErrors 0 flags 0 other 8
+    laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sg1_< E
+    dark: a step off lands him 11 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 588, y 2350 (left end of 588-674) onto the rim at x 575, y 2631 (right end of 346-575)
+    dark: a step off lands him 15 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 276, y 8635 (right end of 75-276) onto the rim at x 285, y 8913 (left end of 285-531)
+    dark: a step off lands him 60 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 1037, y 2204 (left end of 1037-1124) onto the rim at x 1073, y 2491 (right end of 893-1073)
+    dark: a step off lands him 90 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 814, y 2272 (left end of 814-900) onto the rim at x 700, y 2491 (left end of 700-893)
+    dark: a running step off lands him 0 px from a dark rim, under his stopping distance 97 px (normal), its light asleep, the rim he left outside the dark: the rim at x 814, y 2272 (left end of 814-900) onto the rim at x 700, y 2491 (left end of 700-893)
+R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS ONLY, 16 refused on something else, 0 threw; 16/16 lay every asked beat
+R1n FAMILIES (rolls of 16 carrying each):
+  16/16 dark: a step off lands him # px from a dark rim, under his stopping distance # px (normal), its light asleep, 
+  14/16 dark: a running step off lands him # px from a dark rim, under his stopping distance # px (normal), its light 
+  8/16 dark: a step off lands him # px from a dark rim, under his stopping distance # px (easy), its light asleep, th
+  8/16 dark: a running step off lands him # px from a dark rim, under his stopping distance # px (easy), its light as
+  other-kind x68: dark: a step off lands him # px from a dark rim, under his stopping distance # px (normal)
+  other-kind x36: dark: a running step off lands him # px from a dark rim, under his stopping distance # px 
+  other-kind x22: dark: a step off lands him # px from a dark rim, under his stopping distance # px (easy), 
+exit 0

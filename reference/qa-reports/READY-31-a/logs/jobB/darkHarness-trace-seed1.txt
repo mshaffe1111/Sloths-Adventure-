@@ -1,0 +1,42 @@
+== 1:normal
+ spawn/exit [140, 580, 1225, 11604] -> [140, 580, 1225, 11604]
+ platforms 192 -> 216 only base 4 only head 28
+  first only-base [(24, 2867, 340, 24), (28, 7281, 180, 24), (772, 8877, 180, 24), (861, 8777, 180, 24)]
+  first only-head [(0, 1756, 47, 24), (0, 2404, 127, 24), (0, 3062, 61, 24), (0, 6510, 111, 24)]
+ zones 7 -> 7
+  zone 0 dark differs in ['lights'] {}
+   lights 27 -> 25 first {'x': 933, 'y': 837, 'r': 190, 'sleep': False, 'id': 55} {'x': 933, 'y': 837, 'r': 190, 'sleep': False, 'id': 50}
+  zone 1 dark differs in ['lights'] {}
+   lights 6 -> 6 first {'x': 764, 'y': 3652, 'r': 190, 'sleep': False, 'id': 67} {'x': 764, 'y': 3652, 'r': 190, 'sleep': False, 'id': 62}
+  zone 2 dark differs in ['lights'] {}
+   lights 6 -> 6 first {'x': 789, 'y': 4634, 'r': 190, 'sleep': False, 'id': 73} {'x': 789, 'y': 4634, 'r': 190, 'sleep': False, 'id': 68}
+  zone 3 dark differs in ['lights'] {}
+   lights 4 -> 4 first {'x': 673, 'y': 6067, 'r': 190, 'sleep': True, 'id': 82} {'x': 673, 'y': 6067, 'r': 190, 'sleep': True, 'id': 76}
+  zone 4 dark differs in ['lights'] {}
+   lights 25 -> 23 first {'x': 647, 'y': 7052, 'r': 190, 'sleep': False, 'id': 107} {'x': 443, 'y': 6944, 'r': 190, 'sleep': True, 'id': 89}
+  zone 5 dark differs in ['lights'] {}
+   lights 4 -> 3 first {'x': 807, 'y': 8787, 'r': 190, 'sleep': False, 'id': 120} {'x': 718, 'y': 8961, 'r': 190, 'sleep': False, 'id': 113}
+  zone 6 dark differs in ['lights'] {}
+   lights 22 -> 20 first {'x': 653, 'y': 9928, 'r': 190, 'sleep': False, 'id': 141} {'x': 474, 'y': 9820, 'r': 190, 'sleep': True, 'id': 122}
+== 1:easy
+ spawn/exit [140, 580, 1225, 12742] -> [140, 580, 1225, 12742]
+ platforms 201 -> 231 only base 17 only head 47
+  first only-base [(0, 2586, 38, 24), (0, 4036, 125, 24), (0, 9491, 120, 24), (0, 10454, 74, 24)]
+  first only-head [(0, 1586, 65, 24), (0, 2867, 79, 24), (0, 3850, 78, 24), (0, 9778, 67, 24)]
+ zones 8 -> 8
+  zone 0 dark differs in ['lights'] {}
+   lights 28 -> 26 first {'x': 933, 'y': 837, 'r': 190, 'sleep': False, 'id': 56} {'x': 933, 'y': 837, 'r': 190, 'sleep': False, 'id': 51}
+  zone 1 dark differs in ['lights'] {}
+   lights 26 -> 25 first {'x': 789, 'y': 3652, 'r': 190, 'sleep': False, 'id': 77} {'x': 789, 'y': 3652, 'r': 190, 'sleep': False, 'id': 72}
+  zone 2 dark differs in ['lights'] {}
+   lights 8 -> 8 first {'x': 281, 'y': 6692, 'r': 190, 'sleep': True, 'id': 104} {'x': 281, 'y': 6692, 'r': 190, 'sleep': True, 'id': 98}
+  zone 3 dark differs in ['lights'] {}
+   lights 6 -> 7 first {'x': 542, 'y': 7424, 'r': 190, 'sleep': False, 'id': 111} {'x': 542, 'y': 7424, 'r': 190, 'sleep': False, 'id': 105}
+  zone 4 dark differs in ['lights'] {}
+   lights 9 -> 12 first {'x': 590, 'y': 8391, 'r': 190, 'sleep': False, 'id': 117} {'x': 307, 'y': 8277, 'r': 190, 'sleep': True, 'id': 119}
+  zone 5 dark differs in ['lights'] {}
+   lights 5 -> 4 first {'x': 966, 'y': 9922, 'r': 190, 'sleep': True, 'id': 126} {'x': 966, 'y': 9922, 'r': 190, 'sleep': True, 'id': 124}
+  zone 6 dark differs in ['lights'] {}
+   lights 9 -> 10 first {'x': 531, 'y': 10651, 'r': 190, 'sleep': False, 'id': 131} {'x': 531, 'y': 10651, 'r': 190, 'sleep': False, 'id': 128}
+  zone 7 dark differs in ['lights'] {}
+   lights 6 -> 11 first {'x': 423, 'y': 11588, 'r': 190, 'sleep': False, 'id': 140} {'x': 895, 'y': 11474, 'r': 190, 'sleep': True, 'id': 146}

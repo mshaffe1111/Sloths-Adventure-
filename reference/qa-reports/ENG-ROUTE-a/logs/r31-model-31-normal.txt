@@ -1,0 +1,4 @@
+{"stage":"3-1","seed":1,"setting":"normal","model":125.2,"traced":"check"}
+{"stage":"3-1","seed":2,"setting":"normal","model":128.4,"traced":"check"}
+{"stage":"3-1","seed":3,"setting":"normal","model":135.7,"traced":"check"}
+EXIT 0

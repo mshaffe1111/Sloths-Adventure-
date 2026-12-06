@@ -1,0 +1,10 @@
+REFUSED seed 62802: the first climb-down is not an introduce (normal): the trunk at x 750 off the floor at y 1304 (x 263-1280): its top is off the upright view (440 px) from where he lands on the storey (x 491)
+REFUSED seed 24: no way to the exit (normal): 160 pieces reached with the climb down, the lowest the floor at y 9382 (piece #165)
+REFUSED seed 33144: the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 1766 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 915) | the first climb-down is not an introduce (easy): the trunk at x 1236 off the floor at y 1766 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 1024)
+REFUSED seed 59072: the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 4908 (x 24-1280): its top is off the upright view (440 px) from where he lands on the storey (x 249)
+REFUSED seed 84847: the first climb-down is not an introduce (normal): the trunk at x 776 off the floor at y 1300 (x 285-1280): its top is off the upright view (440 px) from where he lands on the storey (x 495) | the first climb-down is not an introduce (easy): the trunk at x 44 off the floor at y 2830 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 923)
+REFUSED seed 78946: the first climb-down is not an introduce (normal): the trunk at x 731 off the floor at y 1331 (x 251-1280): its top is off the upright view (440 px) from where he lands on the storey (x 480) | the first climb-down is not an introduce (easy): the trunk at x 1174 off the floor at y 2479 (x 31-1280): its storey has a hurt place (x 446-541, y 2634, soft)
+REFUSED seed 48279: no way to the exit (normal): 62 pieces reached with the climb down, the lowest the floor at y 4467 (piece #138)
+seedlist 3-1 worker : 7 kept of 14 tried, 558 s -> /tmp/claude-0/s/336889624742/scratchpad/list31/fill/p1.json
+  the finish probe (R-165.662): 7 tried seeds refused ('no way to the exit'); REPORTED, 'a closed floor whose only way down is a climb down' on 7 of 7 kept (normal), 7 of 7 (easy)
+EXIT 0

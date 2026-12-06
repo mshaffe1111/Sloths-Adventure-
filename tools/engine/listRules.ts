@@ -12,7 +12,7 @@ import { easyStage } from '../../src/game/easyMode.ts';
 import type { BuildRequest, Gen2Stage, WorldKit } from '../../src/game/gen2/types.ts';
 import { invDressBreaches, type InvDress } from '../../src/game/art/invDress.ts';
 import type { Inventory } from '../../src/game/art/inventory.ts';
-import { lureFaults } from '../../src/game/gen2/lureLay.ts';
+import { callFaults, lureFaults } from '../../src/game/gen2/lureLay.ts';
 import type { LevelConfig } from '../../src/game/types.ts';
 
 /** a roll's finish as Play gives it (listed.ts playFinish, by the stage's row), on a stage it may write onto */
@@ -95,7 +95,9 @@ export function listJudge(cfg: LevelConfig, finish: RollFinish, max: number = QU
  */
 export function lureBreaches(st: Gen2Stage, difficulty: 'normal' | 'easy', world: number): string[] {
   const s = st as unknown as Parameters<typeof lureFaults>[0] & { proto?: { cast?: Parameters<typeof lureFaults>[0]['cast'] } };
-  return lureFaults({ enemies: s.enemies, platforms: s.platforms, cast: s.proto?.cast }, world).map((l) => `a lure (${difficulty}): ${l}`);
+  // (and THE CALL's verdict, callFaults: each spore patch has a stone ringing within the bell's reach and sits on a fearing animal's round)
+  const st2 = { enemies: s.enemies, platforms: s.platforms, cast: s.proto?.cast as Parameters<typeof callFaults>[0]['cast'] };
+  return [...lureFaults(st2, world), ...callFaults(st2, world)].map((l) => `a lure (${difficulty}): ${l}`);
 }
 
 /**

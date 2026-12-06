@@ -12,18 +12,20 @@
 import fs from 'node:fs';
 import '../../src/game/headlessDom.ts';
 import { generateAllLevels } from '../../src/game/worldsData.ts';
-import { buildGen2Stage, keptFoes } from '../../src/game/gen2/pipeline.ts';
+import { buildGen2Stage } from '../../src/game/gen2/pipeline.ts';
 import { listedStage, playFinish } from '../../src/game/gen2/listed.ts';
 import { judgedOnArcs } from '../../src/game/gen2/reach.ts';
 import { searchYield } from './yield.ts';
-import { asPlayedBreaches, helpRoomBreaches, listJudge, quietOf as quietAt } from './listRules.ts';
-import { hasSeedList, listVersion, loadSeedList, packPlan, provenList, seedListError, provenSeeds, QUIET_MAX, seedListBreaches, SEED_LIST_MIN, stageParts } from '../../src/game/gen2/seedList.ts';
+import { asPlayedBreaches, listJudge } from './listRules.ts';
+import { hasSeedList, listVersion, loadSeedList, packPlan, provenList, provenPlan, seedListError, provenSeeds, QUIET_MAX, seedListBreaches, SEED_LIST_MIN, stageParts } from '../../src/game/gen2/seedList.ts';
 import { PROVEN_INDEX } from '../../src/game/gen2/provenIndex.ts';
 import { loadInventory } from '../../src/game/art/inventory.ts';
 import { fillSlots, listFile, variantIndex, writeSeedList, type ProvenCandidate } from './seedlistFile.ts';
 import { firstRunVerdicts } from '../../src/game/gen2/verdicts.ts';
 import type { FirstRunLayout } from '../../src/game/gen2/verdicts.types.ts';
 import { createHash } from 'node:crypto';
+import { finishVerdict, probesFinish, type FinishVerdict } from './finishProbe.ts';
+import { listKeep } from './listKeep.ts';
 
 const id = process.argv[2];
 const arg = (k: string, d: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -41,7 +43,6 @@ const cfg = generateAllLevels().find((l) => l.id === id)!;
 // setting, a stage that does not load on a phone, could be listed. The search holds a roll to it on each setting: listRules.ts listJudge)
 const played = (st: ReturnType<typeof buildGen2Stage>, d: 'normal' | 'easy') => playFinish(row, st, d);
 const also = listJudge(cfg, played, QUIET_MAX, kit);
-const quietOf = (st: ReturnType<typeof buildGen2Stage>) => quietAt(cfg, st, played);
 if (process.argv.includes('--check')) {
   // (the list is its own file, loaded as the game loads it, seedList.ts loadSeedList: a file the index names that does not load, or is not
   // the one the index names, fails here by name. A listed stage with no list yet, no line in the index, goes on to the breaches below and
@@ -53,6 +54,9 @@ if (process.argv.includes('--check')) {
   // Normal, room for help on each setting and the dressing rows its finish lays (by inventory id, at scale) judged on the rest:
   // listRules.ts asPlayedBreaches)
   b.push(...asPlayedBreaches(cfg, kit, provenSeeds(id), played, QUIET_MAX, await loadInventory(cfg.worldIndex)));
+  // (R-165.662, the finish probe: each listed seed AS PLAY BUILDS IT, on the real engine from the start, on each setting: a roll with no
+  // way to the exit, even with the climb down, is refused by name; its closed floors left only by a climb down are a count line)
+  if (probesFinish(cfg)) b.push(...finishLines([...provenSeeds(id)], (seed) => provenPlan(id, seed)));
   if (L && L.plans.length !== L.seeds.length) b.push(`${id}: ${L.seeds.length} seeds but ${L.plans.length} plans`);
   // (the index, all the main script holds of the list, names this very list: its count and its version)
   const ix = PROVEN_INDEX[id];
@@ -119,6 +123,29 @@ if (process.argv.includes('--fill')) {
   process.exit(0);
 }
 
+/** the finish probe's lines for listed seeds (tools/engine/finishProbe.ts, R-165.662), both settings: each refusal by name, and the
+ *  count lines (printed): how many the probe refused, and how many have a closed floor whose only way down is a climb down */
+function finishLines(seeds: number[], plan: (seed: number) => Parameters<typeof finishVerdict>[1] | undefined): string[] {
+  const out: string[] = [];
+  const down = { normal: 0, easy: 0 };
+  let refused = 0;
+  const t0 = Date.now();
+  for (const seed of seeds) {
+    const r = plan(seed);
+    if (!r) { out.push(`${id} seed ${seed}: no proven plan for the finish probe`); continue; }
+    let bad = false;
+    for (const d of ['normal', 'easy'] as const) {
+      const v: FinishVerdict = finishVerdict({ ...cfg, unlocked: true }, r, d);
+      for (const l of v.refuse) { out.push(`${id} seed ${seed}: ${l}`); bad = true; }
+      if (v.climbDown) down[d]++;
+    }
+    if (bad) refused++;
+  }
+  console.log(`seedlist ${id}: the finish probe (the real engine, from the start, the climb down allowed; R-165.662): ${refused} of ${seeds.length} listed seeds refused ('no way to the exit'), ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  console.log(`seedlist ${id}: REPORTED, 'a closed floor whose only way down is a climb down': ${down.normal} of ${seeds.length} (normal), ${down.easy} of ${seeds.length} (easy)`);
+  return out;
+}
+
 // (--combine a.json,b.json,... ORDER.json: the list from --merge parts, in ORDER's order (a JSON seed array), no seed laid again: each part
 // holds what its --merge proved per seed (the same filters as a write); a seed of ORDER no part kept is left out, by name)
 if (process.argv.includes('--combine')) {
@@ -138,6 +165,9 @@ const want = Number(arg('--count', String(SEED_LIST_MIN)));
 // less; the count of tries it took is printed)
 const quietMax = Number(arg('--quiet-max', String(QUIET_MAX)));
 let quietOut = 0;
+// (the finish probe's counts, R-165.662: tried seeds it refused; kept seeds with a closed floor left only by a climb down, per setting)
+let finishOut = 0;
+const climbDowns = { normal: 0, easy: 0 };
 const seeds: number[] = [], quiet: number[] = [], outro: number[] = [], plans: string[] = [], dict: string[] = [];
 // (each kept seed's proven plan unpacked, for a --part file: --combine writes the list from the parts without laying a seed again)
 const replays: unknown[] = [];
@@ -164,33 +194,32 @@ const tries = only ?? function* () { for (let seed = Number(arg('--from', '1'));
 for (const seed of tries) { // (1-1's promises and the quiet line keep few rolls, the lead's 0.9.5 rulings)
   if (seeds.length >= keep) break;
   tried++;
-  const n = lay(seed, 'normal');
-  if (!n) continue;
-  if (n.gen2.errors?.length) { refuse(n, n.gen2.errors); continue; }
-  const e = lay(seed, 'easy');
-  if (!e) continue;
-  if (e.gen2.errors?.length) { refuse(n, e.gen2.errors); continue; }
-  // (1-1's player promises, the lead 11-06, and every verdict, R-165.61: judged by the pipeline on each setting, PROMISES_11 among them,
-  // so a refused roll already carries them in gen2.errors above; read here by name, never by a substring)
-  const vf = [n, e].flatMap((s, i) => { const d = i ? 'easy' : 'normal', v = s.gen2.verdicts?.[d]; return v && !v.accepted ? [`verdict ${v.failed[0].name} (${d})`] : []; });
-  if (vf.length) { refuse(n, vf); continue; }
-  // (a roll whose row's finish throws on a setting (a squirrels row's too few spots among them, the lead 11-06) is never listed: the
-  // search's own judge refused it above, in gen2.errors, by name (listJudge, ENG-DR (1)). Room for help on a no-lethal stage, as played
-  // on each setting, the row's whole finish on its own copy: the relay test's (b), now the list's own rule; POLISH-9b)
-  const hr = [...helpRoomBreaches(n, 'normal', played), ...helpRoomBreaches(e, 'easy', played)];
-  if (hr.length) { refuse(n, hr); continue; }
-  const q = quietOf(n);
-  if (q.quiet > quietMax) { quietOut++; refuse(n, ['the quiet line']); continue; }
+  // (THE KEEP RULE is listKeep.ts's, the one libstage reads too: no errors on Normal then Easy, every verdict, room for help, the quiet
+  //  line, the finish probe last; each refusal counted here by the name the yield prints)
+  const k = listKeep(cfg, played, quietMax, (d) => lay(seed, d));
+  if (k.by === 'threw') continue;
+  const n = k.n!;
+  if (!k.kept) {
+    if (k.by === 'quiet line') quietOut++;
+    if (k.by === 'finish probe') finishOut++;
+    refuse(n, k.lines);
+    continue;
+  }
+  for (const d of ['normal', 'easy'] as const) if (k.climbDown![d]) climbDowns[d]++;
   refuse(n, []);
-  seeds.push(seed); quiet.push(q.quiet); outro.push(q.outro);
-  const replay = { seed: n.gen2.seed, rerolls: n.gen2.rerolls, plan: n.gen2.plan, foes: [...keptFoes(n)] };
+  seeds.push(seed); quiet.push(k.quiet!.quiet); outro.push(k.quiet!.outro);
+  const replay = k.replay!;
   plans.push(packPlan(replay, dict));
   replays.push(replay);
+}
+function finishCount() {
+  return `  the finish probe (R-165.662): ${finishOut} tried seeds refused ('no way to the exit'); REPORTED, 'a closed floor whose only way down is a climb down' on ${climbDowns.normal} of ${seeds.length} kept (normal), ${climbDowns.easy} of ${seeds.length} (easy)`;
 }
 if (part) {
   // (with --merge, the part carries what each kept seed proved, for --combine; a sweep's part stays the seed list step 3 orders)
   fs.writeFileSync(part, JSON.stringify(only ? { seeds, quiet, outro, replays } : seeds));
   console.log(`seedlist ${id} worker ${worker}: ${seeds.length} kept of ${tried} tried, ${((Date.now() - t0) / 1000).toFixed(0)} s -> ${part}`);
+  if (probesFinish(cfg)) console.log(finishCount());
   if (!only && rolls.length) console.log(searchYield(rolls).join('\n'));
   process.exit(0);
 }
@@ -202,4 +231,5 @@ const sorted = [...quiet].sort((a, b) => a - b), med = sorted[Math.floor(sorted.
 console.log(`seedlist ${id}: ${seeds.length} proven of ${tried} tried (${((seeds.length / tried) * 100).toFixed(0)}%), ${((Date.now() - t0) / 1000).toFixed(0)} s${Number.isFinite(quietMax) ? `; the quiet line bound at ${quietMax} s: ${quietOut} clean seeds over it left out` : ""}`);
 console.log(`  quiet line (REPORTED, outro excluded; binds at FR9): longest ${sorted[sorted.length - 1]} s, median ${med} s, under 4 s on ${quiet.filter((q) => q <= 4).length} of ${seeds.length}`);
 console.log(`  outro (goal section): ${Math.min(...outro)}-${Math.max(...outro)} px`);
+if (probesFinish(cfg)) console.log(finishCount());
 if (!only && rolls.length) console.log(searchYield(rolls).join('\n'));

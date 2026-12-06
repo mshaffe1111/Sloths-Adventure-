@@ -1,0 +1,6 @@
+ok 1 - R-165.659: in a stacked down tower the lip and the deep floor are drawn: no soil from a bank over them covers the room over their tops
+ok 2 - R-165.659: every bank of the tower keeps its own earth under its top (a stop, not a hole); the spy sees soil where soil is
+ok 3 - R-165.659: a horizontal stage is untouched: no bank over another, the floor and a step beside it run their soil on down out of sight
+# tests 3
+# pass 3
+# fail 0

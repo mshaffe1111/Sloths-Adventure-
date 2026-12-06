@@ -1,0 +1,4 @@
+1-4 middle easy 6 on wt-frozen: end shrine pass undefined time 122.5 rescues 3; stuck [{"x":306,"y":2817,"t":45.8,"dur":0,"what":"fell back down from here 8 times","step":null,"dip":null,"puzzle":false,"rescued":true},{"x":880,"y":1698,"t":85.2,"dur":20,"what":"the way on is 281 px down","step":null,"dip":null,"puzzle":false,"rescued":true},{"x":396,"y":549,"t":121.2,"dur":0,"what":"
+  rescue 1 at 45.83 s put at 332,2700
+  rescue 2 at 105.20 s put at 838,1979
+  rescue 3 at 121.20 s put at 442,360

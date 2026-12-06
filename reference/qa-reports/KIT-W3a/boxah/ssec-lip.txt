@@ -1,0 +1,17 @@
+SSEC normal 1: S=w3-31-sig-thorn-drop,w3-31-sig-pool-drop,w3-31-sig-fungus-steps,w3-31-sig-root-gap,w3-31-sig-curtain-drop,w3-31-sig-spray-drop |  | skies 1 lip x563-710 y10723
+SSEC easy 1: S=w3-31-sig-thorn-drop,w3-31-sig-pool-drop,w3-31-sig-fungus-steps,w3-31-sig-root-gap,w3-31-sig-curtain-drop,w3-31-sig-spray-drop |  | skies 1 lip x870-1065 y10711
+SSEC normal 2: S=w3-31-sig-ledge-leap,w3-31-sig-spray-drop,w3-31-sig-root-gap,w3-31-sig-fungus-steps,w3-31-sig-pool-drop |  | skies 1 lip x453-672 y10082
+SSEC easy 2: S=w3-31-sig-ledge-leap,w3-31-sig-spray-drop,w3-31-sig-root-gap,w3-31-sig-fungus-steps,w3-31-sig-pool-drop |  | skies 1 lip x357-624 y10091
+SSEC normal 3: S=w3-31-sig-lip-fall,w3-31-sig-pool-drop,w3-31-sig-fungus-steps,w3-31-sig-curtain-drop,w3-31-sig-root-gap |  | skies 1 lip x297-495 y10079
+SSEC easy 3: S=w3-31-sig-lip-fall,w3-31-sig-pool-drop,w3-31-sig-fungus-steps,w3-31-sig-curtain-drop,w3-31-sig-root-gap |  | skies 1 lip x24-222 y10133
+SSEC normal 4: S=w3-31-sig-pool-drop,w3-31-sig-thorn-drop,w3-31-sig-puff-drop,w3-31-sig-curtain-drop,w3-31-sig-fungus-steps |  | skies 1 lip x315-485 y10052
+SSEC easy 4: S=w3-31-sig-pool-drop,w3-31-sig-thorn-drop,w3-31-sig-puff-drop,w3-31-sig-curtain-drop,w3-31-sig-fungus-steps |  | skies 1 lip x24-194 y10040
+SSEC normal 5: S=w3-31-sig-puff-drop,w3-31-sig-fungus-steps,w3-31-sig-pool-drop,w3-31-sig-root-gap,w3-31-sig-curtain-drop,w3-31-sig-spray-drop |  | skies 1 lip x395-542 y10036
+SSEC easy 5: S=w3-31-sig-puff-drop,w3-31-sig-fungus-steps,w3-31-sig-pool-drop,w3-31-sig-root-gap,w3-31-sig-curtain-drop,w3-31-sig-spray-drop |  | skies 1 lip x856-1051 y10727
+SSEC normal 6: S=w3-31-sig-lip-fall,w3-31-sig-fungus-steps,w3-31-sig-root-gap,w3-31-sig-pool-drop,w3-31-sig-curtain-drop,w3-31-sig-spray-drop |  | skies 1 lip x919-1061 y10737
+SSEC easy 6: S=w3-31-sig-lip-fall,w3-31-sig-fungus-steps,w3-31-sig-root-gap,w3-31-sig-pool-drop,w3-31-sig-curtain-drop,w3-31-sig-spray-drop |  | skies 1 lip x871-1061 y10791
+SSEC normal 7: S=w3-31-sig-fungus-steps,w3-31-sig-root-gap,w3-31-sig-spray-drop,w3-31-sig-pool-drop,w3-31-sig-lip-fall |  | skies 1 lip x358-514 y9821
+SSEC easy 7: S=w3-31-sig-fungus-steps,w3-31-sig-root-gap,w3-31-sig-spray-drop,w3-31-sig-pool-drop,w3-31-sig-lip-fall |  | skies 1 lip x361-565 y9809
+SSEC normal 8: S=w3-31-sig-thorn-drop,w3-31-sig-puff-drop,w3-31-sig-curtain-drop,w3-31-sig-pool-drop |  | skies 1 lip x846-1051 y9461
+SSEC easy 8: S=w3-31-sig-thorn-drop,w3-31-sig-puff-drop,w3-31-sig-curtain-drop,w3-31-sig-pool-drop |  | skies 1 lip x798-1051 y9449
+SSEC COUNTS: 16 rolls; bricks at S: w3-31-sig-thorn-drop 6, w3-31-sig-pool-drop 16, w3-31-sig-fungus-steps 14, w3-31-sig-root-gap 12, w3-31-sig-curtain-drop 12, w3-31-sig-spray-drop 10, w3-31-sig-ledge-leap 2, w3-31-sig-lip-fall 6, w3-31-sig-puff-drop 6; rolls with a sky: 16/16

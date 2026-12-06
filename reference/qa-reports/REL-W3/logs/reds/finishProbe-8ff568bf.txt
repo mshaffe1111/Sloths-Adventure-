@@ -1,0 +1,73 @@
+TAP version 13
+# Subtest: the probe judges a down tower only
+ok 1 - the probe judges a down tower only
+  ---
+  duration_ms: 7162.220168
+  type: 'test'
+  ...
+# Subtest: RED: a 3-1 roll (normal) with no way to the exit, even with the climb down, found by that property: refused by name
+ok 2 - RED: a 3-1 roll (normal) with no way to the exit, even with the climb down, found by that property: refused by name
+  ---
+  duration_ms: 68880.979922
+  type: 'test'
+  ...
+# Subtest: RED (the introduce): today's seed 7 on 3-1's kit before beat 2's stone floor: the first closed floor is the thorn storey, refused by name
+not ok 3 - RED (the introduce): today's seed 7 on 3-1's kit before beat 2's stone floor: the first closed floor is the thorn storey, refused by name
+  ---
+  duration_ms: 9570.910088
+  type: 'test'
+  location: '/home/user/wt-bis2/tools/engine/finishProbe.test.ts:72:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"refuse":[],"climbDown":"a closed floor whose only way down is a climb down (normal): the floor at y 3074 (piece #86), 42 pieces reached with the taught moves; its way on is the trunk at x 44 (top 3074 to 3421)"}
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-bis2/tools/engine/finishProbe.test.ts:75:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RED (the introduce, the view): seed 7 on the real kit with his landing on that storey moved 400 px from the trunk: its top is off the upright view
+ok 4 - RED (the introduce, the view): seed 7 on the real kit with his landing on that storey moved 400 px from the trunk: its top is off the upright view
+  ---
+  duration_ms: 13700.545051
+  type: 'test'
+  ...
+# Subtest: in ONE process each setting is the setting played (Normal, Easy, Normal)
+ok 5 - in ONE process each setting is the setting played (Normal, Easy, Normal)
+  ---
+  duration_ms: 15182.427231
+  type: 'test'
+  ...
+# Subtest: GREEN: 3-1 seed 7 (normal) finishes with the climb down, is not refused, and its first closed floor (beat 2's stone floor) is reported
+ok 6 - GREEN: 3-1 seed 7 (normal) finishes with the climb down, is not refused, and its first closed floor (beat 2's stone floor) is reported
+  ---
+  duration_ms: 12926.753302
+  type: 'test'
+  ...
+# Subtest: GREEN: 3-1 seed 7 (easy) finishes with the climb down, is not refused, and its first closed floor (beat 2's stone floor) is reported
+ok 7 - GREEN: 3-1 seed 7 (easy) finishes with the climb down, is not refused, and its first closed floor (beat 2's stone floor) is reported
+  ---
+  duration_ms: 13165.161856
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 142249.370238
+EXIT 1

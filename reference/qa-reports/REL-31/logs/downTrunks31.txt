@@ -1,0 +1,5 @@
+list loaded: true, 100 seeds
+normal: 100 layouts, way-down trunks min 20 max 23, layouts with none: 0
+easy: 100 layouts, way-down trunks min 20 max 24, layouts with none: 0
+layouts with NO way-down trunk: none
+EXIT 0

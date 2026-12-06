@@ -1,0 +1,6 @@
+registrycheck 3-2 (draft row handed in): 4 missing
+  drawcheck   tools/perf/limits.json "scenarios" does not list "3-2" (drawcheck never plays it; D51)
+  seeds       no proven seed list (src/game/gen2/provenIndex.ts; write it: npx tsx tools/engine/seedlist.ts 3-2) and no standIn in its row
+  flown       its row is not judged (no `judged` scope): it lays to the unflown reach (reach.unflown). Fly it: FLIGHT_STAGE=3-2 npx tsx reference/specs/sims/flight.ts normal all
+  sheets      its rolls draw sheets its preload list (stageSheets.ts) lacks: foe:ocelot (seed 1 normal), foe:ocelot (seed 1 easy), foe:ocelot (seed 2 normal), foe:ocelot (seed 2 easy), foe:ocelot (seed 3 normal), foe:ocelot (seed 3 easy)
+EXIT 0

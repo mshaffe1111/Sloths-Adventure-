@@ -1,0 +1,131 @@
+TAP version 13
+# Subtest: a zone cycles idle, warn, active, then starts over
+ok 1 - a zone cycles idle, warn, active, then starts over
+  ---
+  duration_ms: 1.131006
+  type: 'test'
+  ...
+# Subtest: the effect ramps in and out so it never snaps on
+ok 2 - the effect ramps in and out so it never snaps on
+  ---
+  duration_ms: 0.237897
+  type: 'test'
+  ...
+# Subtest: the offset staggers neighbours
+ok 3 - the offset staggers neighbours
+  ---
+  duration_ms: 0.232287
+  type: 'test'
+  ...
+# Subtest: wind pushes by direction and force, less on the ground, and only inside the lane
+ok 4 - wind pushes by direction and force, less on the ground, and only inside the lane
+  ---
+  duration_ms: 0.271784
+  type: 'test'
+  ...
+# Subtest: stages teach in order: first a harmless zone on open ground, then gaps, then more of them
+ok 5 - stages teach in order: first a harmless zone on open ground, then gaps, then more of them
+  ---
+  duration_ms: 9.363747
+  type: 'test'
+  ...
+# Subtest: every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+ok 6 - every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+  ---
+  duration_ms: 26358.353721
+  type: 'test'
+  ...
+# Subtest: every zone stage passes the validator (waitable, jumpable, nothing hostile inside)
+ok 7 - every zone stage passes the validator (waitable, jumpable, nothing hostile inside)
+  ---
+  duration_ms: 13007.09355
+  type: 'test'
+  ...
+# Subtest: the validator rejects a zone that cannot be waited out
+ok 8 - the validator rejects a zone that cannot be waited out
+  ---
+  duration_ms: 50.875358
+  type: 'test'
+  ...
+# Subtest: a firing column burns what stands in it, and only while it is firing
+ok 9 - a firing column burns what stands in it, and only while it is firing
+  ---
+  duration_ms: 0.729719
+  type: 'test'
+  ...
+# Subtest: a bolt is quick but always has a long warning, and every column has a pocket beside it
+ok 10 - a bolt is quick but always has a long warning, and every column has a pocket beside it
+  ---
+  duration_ms: 719.463517
+  type: 'test'
+  ...
+# Subtest: webs slow you and the mud slows you more once the tide is up
+ok 11 - webs slow you and the mud slows you more once the tide is up
+  ---
+  duration_ms: 0.42091
+  type: 'test'
+  ...
+# Subtest: the tide stays low long enough to cross, and every mudflat has dry banks
+ok 12 - the tide stays low long enough to cross, and every mudflat has dry banks
+  ---
+  duration_ms: 0.307611
+  type: 'test'
+  ...
+# Subtest: crumbling ruins: short runs with a slab to rest on, and a hold longer than a step takes
+ok 13 - crumbling ruins: short runs with a slab to rest on, and a hold longer than a step takes
+  ---
+  duration_ms: 954.850985
+  type: 'test'
+  ...
+# Subtest: every dark stretch has a firefly swarm on each of its gaps, and the dark never costs a hit
+ok 14 - every dark stretch has a firefly swarm on each of its gaps, and the dark never costs a hit
+  ---
+  duration_ms: 3043.23461
+  type: 'test'
+  ...
+# Subtest: Worlds 5 to 8 teach gently: the first stage is the mildest
+ok 15 - Worlds 5 to 8 teach gently: the first stage is the mildest
+  ---
+  duration_ms: 0.312281
+  type: 'test'
+  ...
+# Subtest: every spore cloud of every World 3 stage leaves a clear, awake spell long enough to cross
+ok 16 - every spore cloud of every World 3 stage leaves a clear, awake spell long enough to cross
+  ---
+  duration_ms: 0.1738
+  type: 'test'
+  ...
+# Subtest: the spell ends with the cloud: no lingering sleep, and a thin edge of a puff does nothing
+ok 17 - the spell ends with the cloud: no lingering sleep, and a thin edge of a puff does nothing
+  ---
+  duration_ms: 0.083127
+  type: 'test'
+  ...
+# Subtest: drowsiness grows with the cloud and never more than the full spell
+ok 18 - drowsiness grows with the cloud and never more than the full spell
+  ---
+  duration_ms: 0.14079
+  type: 'test'
+  ...
+# Subtest: a jump made in the thick of a cloud still reaches every platform the generator calls safe
+ok 19 - a jump made in the thick of a cloud still reaches every platform the generator calls safe
+  ---
+  duration_ms: 0.052362
+  type: 'test'
+  ...
+# Subtest: a sleeping glowworm is a faint small glint in the dark; waking opens its whole light
+ok 20 - a sleeping glowworm is a faint small glint in the dark; waking opens its whole light
+  ---
+  duration_ms: 0.562083
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 45175.734327
+EXIT 0

@@ -1,0 +1,19 @@
+// READY-32: the real 3-2 row, per seed: node string laid, each slot (node, job, template, x), the quiet line's slot, ocelots by slot, loose notes
+import '/home/user/Sloths-Adventure-/tools/engine/draft.ts';
+import { buildStage, stageSource } from '/home/user/Sloths-Adventure-/tools/engine/libstage.ts';
+import { quietOf } from '/home/user/Sloths-Adventure-/tools/engine/listRules.ts';
+import { listedStage, playFinish } from '/home/user/Sloths-Adventure-/src/game/gen2/listed.ts';
+const stage = '3-2', from = Number(process.argv[2] ?? 1), n = Number(process.argv[3] ?? 12);
+const { cfg } = stageSource(stage); const row = listedStage(stage)!;
+for (let s = from; s < from + n; s++) for (const d of ['normal', 'easy'] as const) {
+  const st: any = buildStage(stage, s, d);
+  const plan = st.gen2.plan as any[], secs = st.gen2.sections as any[], nodes = st.gen2.graph.nodes as any[];
+  const job = new Map(nodes.map((q: any) => [q.id, q.job]));
+  const slots = plan.map((p, i) => ({ i, node: p.node, job: job.get(p.node), tpl: p.template, x0: Math.round(secs[i]?.x0), x1: Math.round(secs[i]?.x1), loose: p.loose,
+    ocelots: (st.enemies ?? []).filter((e: any) => e.x >= secs[i]?.x0 && e.x <= secs[i]?.x1).length }));
+  const q = quietOf(cfg, st, (a: any, b: any) => playFinish(row, a, b));
+  const qs = secs.findIndex((z) => q.x >= z.x0 && q.x <= z.x1);
+  console.log(JSON.stringify({ seed: s, d, code: st.gen2.codeString, slots, quiet: { s: q.quiet, x: Math.round(q.x), slot: qs, tpl: plan[qs]?.template, node: plan[qs]?.node, job: job.get(plan[qs]?.node) },
+    ocelots: (st.enemies ?? []).filter((e: any) => e.type === 'ocelot').length, errors: st.gen2.errors }));
+}
+console.error('EXIT 0');

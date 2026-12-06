@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: --merge carries the lead's picks: every perch row's meets and a picked pokey_scale survive a re-merge byte for byte
+ok 1 - --merge carries the lead's picks: every perch row's meets and a picked pokey_scale survive a re-merge byte for byte
+  ---
+  duration_ms: 1104.201818
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1350.231122
+EXIT 0

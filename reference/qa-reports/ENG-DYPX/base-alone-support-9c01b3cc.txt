@@ -1,0 +1,4 @@
+  location: '/home/user/base-dypx/src/game/mixer/support.test.ts:27:1'
+  error: 'no seated island-earth stone in gen2 1-1 seeds 1-24'
+# pass 1
+# fail 1

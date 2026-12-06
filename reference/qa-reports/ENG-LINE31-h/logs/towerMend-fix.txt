@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: going down, the mend keeps the down tower's invariant: remedy 4: a dip floor's far end over a storey hole, the tower's own catch overhanging that end 4 px and cramping every run-on under its fall line; laid with that catch trimmed back (shelf-hops alone, normal 7), ENG-CATCH-d
+ok 1 - going down, the mend keeps the down tower's invariant: remedy 4: a dip floor's far end over a storey hole, the tower's own catch overhanging that end 4 px and cramping every run-on under its fall line; laid with that catch trimmed back (shelf-hops alone, normal 7), ENG-CATCH-d
+  ---
+  duration_ms: 73.256291
+  type: 'test'
+  ...
+# Subtest: going down, the mend keeps the down tower's invariant: remedy 4: the same shape with a 6 px overhang (shelf-hops alone, normal 9), ENG-CATCH-d
+ok 2 - going down, the mend keeps the down tower's invariant: remedy 4: the same shape with a 6 px overhang (shelf-hops alone, normal 9), ENG-CATCH-d
+  ---
+  duration_ms: 11.36852
+  type: 'test'
+  ...
+# Subtest: going down, the mend keeps the down tower's invariant: a dip floor's end whose run-on left an open end under it (shelf-hops alone, normal 2), ENG-CATCH-d
+ok 3 - going down, the mend keeps the down tower's invariant: a dip floor's end whose run-on left an open end under it (shelf-hops alone, normal 2), ENG-CATCH-d
+  ---
+  duration_ms: 46.37297
+  type: 'test'
+  ...
+# Subtest: going down, the mend keeps the down tower's invariant: a catch joined both ways, run on from 581 to the wall over its storey: re-laid with free ends, a slot's margin off the wood it ran on with (cap-steps alone, normal 12), ENG-CATCH-d
+ok 4 - going down, the mend keeps the down tower's invariant: a catch joined both ways, run on from 581 to the wall over its storey: re-laid with free ends, a slot's margin off the wood it ran on with (cap-steps alone, normal 12), ENG-CATCH-d
+  ---
+  duration_ms: 12.692405
+  type: 'test'
+  ...
+# Subtest: going down, the mend keeps the down tower's invariant: a catch walled on one side and at the wall on the other: no way off, so no trail; the mend still re-lays it (shelf-hops alone, normal 38), ENG-CATCH-d
+ok 5 - going down, the mend keeps the down tower's invariant: a catch walled on one side and at the wall on the other: no way off, so no trail; the mend still re-lays it (shelf-hops alone, normal 38), ENG-CATCH-d
+  ---
+  duration_ms: 8.590912
+  type: 'test'
+  ...
+# Subtest: going down, the mend keeps the down tower's invariant: a 454 px blind drop off a bridge (all five, Easy 2), ENG-CATCH-d
+ok 6 - going down, the mend keeps the down tower's invariant: a 454 px blind drop off a bridge (all five, Easy 2), ENG-CATCH-d
+  ---
+  duration_ms: 10.493188
+  type: 'test'
+  ...
+# Subtest: going down, the mend keeps the down tower's invariant: a dip floor's end with no catch in view (shelf-hops alone, normal 12), ENG-CATCH-d
+ok 7 - going down, the mend keeps the down tower's invariant: a dip floor's end with no catch in view (shelf-hops alone, normal 12), ENG-CATCH-d
+  ---
+  duration_ms: 17.17493
+  type: 'test'
+  ...
+# Subtest: going down, the mend keeps the down tower's invariant: a turn's catch that passes its storey (all five, normal 7), ENG-CATCH-d
+ok 8 - going down, the mend keeps the down tower's invariant: a turn's catch that passes its storey (all five, normal 7), ENG-CATCH-d
+  ---
+  duration_ms: 12.028838
+  type: 'test'
+  ...
+# Subtest: going down, rule 2 lays no bridge whose own far end is blind beyond the lay's reach: runon-n2's storey end (fall line 768) is caught by wood whose ends land, ENG-LINE31-h
+ok 9 - going down, rule 2 lays no bridge whose own far end is blind beyond the lay's reach: runon-n2's storey end (fall line 768) is caught by wood whose ends land, ENG-LINE31-h
+  ---
+  duration_ms: 33.298472
+  type: 'test'
+  ...
+# Subtest: going down, a lay with no miss of the invariant is never touched by the mend: the toy's lay as laid before it, piece for piece, ENG-CATCH-d
+ok 10 - going down, a lay with no miss of the invariant is never touched by the mend: the toy's lay as laid before it, piece for piece, ENG-CATCH-d
+  ---
+  duration_ms: 3.553378
+  type: 'test'
+  ...
+# Subtest: THE GUARANTEE: a down tower never returns a lay with a miss; a miss its mend cannot mend refuses the roll by name, ENG-CATCH-e
+ok 11 - THE GUARANTEE: a down tower never returns a lay with a miss; a miss its mend cannot mend refuses the roll by name, ENG-CATCH-e
+  ---
+  duration_ms: 8.116558
+  type: 'test'
+  ...
+# Subtest: THE GUARANTEE on the narrowed kit (de6feebff): a 180 px catch against a wall whose far end sees nothing under it (all five, Easy 11): no lay is returned with a miss; a miss no remedy mends is refused by name, ENG-CATCH-e
+ok 12 - THE GUARANTEE on the narrowed kit (de6feebff): a 180 px catch against a wall whose far end sees nothing under it (all five, Easy 11): no lay is returned with a miss; a miss no remedy mends is refused by name, ENG-CATCH-e
+  ---
+  duration_ms: 3.467361
+  type: 'test'
+  ...
+# Subtest: THE GUARANTEE on the narrowed kit (de6feebff): a 180 px catch against a wall whose far end sees nothing under it (all five, Easy 19): no lay is returned with a miss; a miss no remedy mends is refused by name, ENG-CATCH-e
+ok 13 - THE GUARANTEE on the narrowed kit (de6feebff): a 180 px catch against a wall whose far end sees nothing under it (all five, Easy 19): no lay is returned with a miss; a miss no remedy mends is refused by name, ENG-CATCH-e
+  ---
+  duration_ms: 8.555687
+  type: 'test'
+  ...
+# Subtest: THE GUARANTEE on the narrowed kit (de6feebff): a 180 px catch against a wall whose far end sees nothing under it (cap-steps alone, Normal 33): no lay is returned with a miss; a miss no remedy mends is refused by name, ENG-CATCH-e
+ok 14 - THE GUARANTEE on the narrowed kit (de6feebff): a 180 px catch against a wall whose far end sees nothing under it (cap-steps alone, Normal 33): no lay is returned with a miss; a miss no remedy mends is refused by name, ENG-CATCH-e
+  ---
+  duration_ms: 15.263378
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 696.273788

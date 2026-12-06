@@ -1,0 +1,17 @@
+// w3Sig31.test.ts's toy roll (its toyKit, copied), Normal seed 1, WITH box s's bricks: the 'pool short ... signature' lines, and the laid S bricks
+const R = process.argv[2].replace(/\/?$/, '/');
+await import(R + 'src/game/headlessDom.ts');
+const { buildGen2Stage } = await import(R + 'src/game/gen2/pipeline.ts');
+const { LISTED } = await import(R + 'src/game/gen2/listed.ts');
+const { parseCode } = await import(R + 'src/game/gen2/nodeCode.ts');
+const { TYPE_OF_LETTER } = await import(R + 'src/game/gen2/nodeAsks.ts');
+const { generateAllLevels } = await import(R + 'src/game/worldsData.ts');
+const CODE = 'A Tg1:#soft Xf1> R Wf1>:#dark@puff R Sg1_<:#dark E';
+const k = LISTED['3-1'].kit(), G = k.manifest.graphs!;
+const deal: Record<string, number> = {};
+for (const t of parseCode(CODE)) { const ty = t.content ? TYPE_OF_LETTER[t.content] : undefined; if (ty) deal[ty] = (deal[ty] ?? 0) + 1; }
+const kit = { ...k, manifest: { ...k.manifest, sections: k.manifest.sections.filter((t: any) => t.id !== 'w3-31-thorn-gaps'), graphs: { ...G, list: [{ ...G.list[0], code: CODE }], briefs: { '3-1': { ...G.briefs['3-1'], deal } } } } };
+const st: any = buildGen2Stage({ config: generateAllLevels().find((c: any) => c.id === '3-1' && !c.secret)!, kit, seed: 1, difficulty: 'normal' });
+const sig = st.gen2.graph.nodes.find((n: any) => n.job === 'signature')?.id;
+console.log(`S node ${sig}: laid ${st.gen2.sections.filter((s: any) => s.node === sig).map((s: any) => s.template).join(', ')}`);
+for (const e of st.gen2.errors ?? []) console.log(`  ${String(e).slice(0, 330)}`);

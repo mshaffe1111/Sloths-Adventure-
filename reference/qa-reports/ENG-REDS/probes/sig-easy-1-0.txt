@@ -1,0 +1,30 @@
+seed 1 easy plant false keepThorn undefined: 209 s; rerolls 0
+ERRORS [
+ "pool short at slot 16 (n7 signature: no section for the job left)",
+ "pool short at slot 17 (n7 signature: asks 'g' (ground): no g section left (10 in the pool, 10 laid already))",
+ "pool short at slot 18 (n7 signature: asks 'g' (ground): no g section left (10 in the pool, 10 laid already))",
+ "pool short at slot 19 (n7 signature: asks 'g' (ground): no g section left (10 in the pool, 10 laid already))",
+ "pool short at slot 20 (n7 signature: asks 'g' (ground): no g section left (10 in the pool, 10 laid already))",
+ "node code: V11 at token 5: 2 of 3 content nodes are 'f' (cap 1)",
+ "node code: V11 at token 5: 'f' on two neighbouring content nodes",
+ "ask: node n7 \"Sg1_<\": content 'g' (ground): 4 of 14 sections are untyped, bounce",
+ "verdict hazard.untaught (normal): a hurt drop at x 412..507 before the 'thorns' lesson has shown it (no showing piece is laid)",
+ "pool short at slot 16 (n7 signature: no section for the job left)",
+ "pool short at slot 17 (n7 signature: asks 'g' (ground): no g section left (10 in the pool, 10 laid already))",
+ "pool short at slot 18 (n7 signature: asks 'g' (ground): no g section left (10 in the pool, 10 laid already))",
+ "pool short at slot 19 (n7 signature: asks 'g' (ground): no g section left (10 in the pool, 10 laid already))",
+ "pool short at slot 20 (n7 signature: asks 'g' (ground): no g section left (10 in the pool, 10 laid already))",
+ "node code: V11 at token 5: 2 of 3 content nodes are 'f' (cap 1)",
+ "node code: V11 at token 5: 'f' on two neighbouring content nodes",
+ "ask: node n7 \"Sg1_<\": content 'g' (ground): 4 of 14 sections are untyped, bounce"
+]
+LOOSENED [
+ "slot 16 (n7 signature: no section for the job left, filled by its phase)",
+ "slot 17 (n7 signature: asks 'g' (ground): no g section left (10 in the pool, 10 laid already))",
+ "slot 18 (n7 signature: asks 'g' (ground): no g section left (10 in the pool, 10 laid already))",
+ "slot 19 (n7 signature: asks 'g' (ground): no g section left (10 in the pool, 10 laid already))",
+ "slot 20 (n7 signature: asks 'g' (ground): no g section left (10 in the pool, 10 laid already))"
+]
+SIG n7 w3-31-sig-pool-drop,w3-31-sig-puff-drop,w3-31-sig-curtain-drop,w3-31-sig-thorn-drop,w3-31-sig-fungus-steps,w3-31-sig-root-gap,w3-31-sig-spray-drop,w3-31-sig-lip-fall,w3-31-sig-ledge-leap,w3-31-shaft-drops,w3-drops,w3-cap-down,w3-drops,w3-cap-down
+COUNTS L 14 short 10 filled as asked 4 dropped laid 0
+EXIT 0

@@ -1,0 +1,144 @@
+8x normal ERR pool short at slot 6 (n4 practise: asks 'f' (floating): no f section in the pool)
+7x normal ERR pool short at slot 7 (n4 practise: asks 'f' (floating): no f section in the pool)
+7x normal ERR pool short at slot 14 (n7 twist: asks 'f' (floating): no f section in the pool)
+5x normal ERR pool short at slot 15 (n7 twist: asks 'f' (floating): no f section in the pool)
+3x normal ERR node code: V11 at token 9: 4 of 7 content nodes are 'c' (cap 3)
+5x normal ERR node code: V11 at token 9: 'c' on two neighbouring content nodes
+8x normal ERR node code: V14 at token 1: 0 'f' nodes for a deal of 3
+3x normal ERR node code: V14 at token 1: 4 'c' nodes for a deal of 1
+2x normal ERR ask: node n2 "Pc1_<": content 's' (swing): Later: the swing vine (liana) as a content block: its emitter keyed by letter is not built
+2x normal ERR ask: node n2 "Pc1_<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+1x normal ERR ask: node n4 "Pc1<": content 'f' (floating): 2 of 2 sections are climb, bounce
+1x normal ERR ask: node n4 "Pc1<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+2x normal ERR ask: node n5 "Xg1_>": content 's' (swing): Later: the swing vine (liana) as a content block: its emitter keyed by letter is not built
+2x normal ERR ask: node n5 "Xg1_>": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+1x normal ERR ask: node n7 "Wc1<": content 'f' (floating): 2 of 2 sections are climb, bounce
+2x normal ERR ask: node n7 "Wc1<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+2x normal ERR ask: node n9 "Cc1_>": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+2x normal ERR ask: node n10 "Pg1^<": shape ^ (rising): its sections rise -5 px
+5x normal ERR ask: node n11 "Sc1<": content 's' (swing): Later: the swing vine (liana) as a content block: its emitter keyed by letter is not built
+5x normal ERR ask: node n11 "Sc1<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+1x normal ERR the quiet line: 6.2 s with nothing to do at x 26564, over 4 s (the goal run-out excluded)
+5x normal ERR ask: node n2 "Pc1<": content 's' (swing): Later: the swing vine (liana) as a content block: its emitter keyed by letter is not built
+5x normal ERR ask: node n2 "Pc1<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+1x normal ERR ask: node n4 "Pc1_<": content 'f' (floating): 2 of 2 sections are climb, bounce
+1x normal ERR ask: node n4 "Pc1_<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+2x normal ERR ask: node n5 "Xg1^>": content 's' (swing): Later: the swing vine (liana) as a content block: its emitter keyed by letter is not built
+2x normal ERR ask: node n5 "Xg1^>": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+2x normal ERR ask: node n7 "Wc1^<": content 'f' (floating): 2 of 2 sections are climb, bounce
+2x normal ERR ask: node n7 "Wc1^<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+3x normal ERR ask: node n9 "Cc1>": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+2x normal ERR ask: node n10 "Pg1^<": shape ^ (rising): its sections rise 0 px
+1x normal ERR ask: node n11 "Sb<": content 's' (swing): Later: the swing vine (liana) as a content block: its emitter keyed by letter is not built
+1x normal ERR ask: node n11 "Sb<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+1x normal ERR the quiet line: 6.4 s with nothing to do at x 18823, over 4 s (the goal run-out excluded)
+1x normal ERR pool short at slot 13 (n7 twist: asks 'f' (floating): no f section in the pool)
+4x normal ERR node code: V11 at token 10: 4 of 7 content nodes are 'g' (cap 3)
+1x normal ERR node code: V11 at token 7: 'g' on two neighbouring content nodes
+1x normal ERR ask: node n4 "Pb^<": content 'f' (floating): 1 of 1 sections are bounce
+2x normal ERR ask: node n4 "Pb^<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+1x normal ERR ask: node n7 "Wg1_<": content 'f' (floating): 1 of 1 sections are ground
+1x normal ERR ask: node n7 "Wg1_<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+1x normal ERR the quiet line: 6.8 s with nothing to do at x 12877, over 4 s (the goal run-out excluded)
+3x normal ERR node code: V11 at token 4: 'g' on two neighbouring content nodes
+3x normal ERR node code: V11 at token 5: 'g' on two neighbouring content nodes
+1x normal ERR ask: node n4 "Pg1_<": content 'f' (floating): 2 of 2 sections are ground, climb
+1x normal ERR ask: node n4 "Pg1_<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+4x normal ERR ask: node n5 "Xg1>": content 's' (swing): Later: the swing vine (liana) as a content block: its emitter keyed by letter is not built
+4x normal ERR ask: node n5 "Xg1>": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+2x normal ERR ask: node n7 "Wb_<": content 'f' (floating): 1 of 1 sections are bounce
+2x normal ERR ask: node n7 "Wb_<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+3x normal ERR ask: node n9 "Cc1^>": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+2x normal ERR ask: node n11 "Sg1<": content 's' (swing): Later: the swing vine (liana) as a content block: its emitter keyed by letter is not built
+2x normal ERR ask: node n11 "Sg1<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+1x normal ERR the quiet line: 8.2 s with nothing to do at x 13618, over 4 s (the goal run-out excluded)
+1x normal ERR ask: node n4 "Pb^<": content 'f' (floating): 2 of 2 sections are bounce, ground
+1x normal ERR ask: node n10 "Pg1^<": shape ^ (rising): its sections rise -1 px
+1x normal ERR the quiet line: 5.6 s with nothing to do at x 13700, over 4 s (the goal run-out excluded)
+2x normal ERR node code: V14 at token 1: 3 'c' nodes for a deal of 1
+1x normal ERR ask: node n2 "Pc1^<": content 's' (swing): Later: the swing vine (liana) as a content block: its emitter keyed by letter is not built
+1x normal ERR ask: node n2 "Pc1^<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+2x normal ERR ask: node n4 "Pg1^<": content 'f' (floating): 2 of 2 sections are ground, climb
+2x normal ERR ask: node n4 "Pg1^<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+1x normal ERR ask: node n7 "Wc1<": content 'f' (floating): 2 of 2 sections are climb
+1x normal ERR ask: node n10 "Pg1^<": shape ^ (rising): its sections rise -3 px
+1x normal ERR the quiet line: 8.3 s with nothing to do at x 18770, over 4 s (the goal run-out excluded)
+1x normal ERR ask: node n4 "Pc1^<": content 'f' (floating): 2 of 2 sections are climb
+1x normal ERR ask: node n4 "Pc1^<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+1x normal ERR ask: node n7 "Wc1_<": content 'f' (floating): 2 of 2 sections are climb
+1x normal ERR ask: node n7 "Wc1_<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+1x normal ERR the quiet line: 8 s with nothing to do at x 13578, over 4 s (the goal run-out excluded)
+1x normal ERR the quiet line: 6.6 s with nothing to do at x 28130, over 4 s (the goal run-out excluded)
+16x easy ERR pool short at slot 6 (n4 practise: asks 'f' (floating): no f section in the pool)
+14x easy ERR pool short at slot 7 (n4 practise: asks 'f' (floating): no f section in the pool)
+14x easy ERR pool short at slot 14 (n7 twist: asks 'f' (floating): no f section in the pool)
+10x easy ERR pool short at slot 15 (n7 twist: asks 'f' (floating): no f section in the pool)
+6x easy ERR node code: V11 at token 9: 4 of 7 content nodes are 'c' (cap 3)
+10x easy ERR node code: V11 at token 9: 'c' on two neighbouring content nodes
+16x easy ERR node code: V14 at token 1: 0 'f' nodes for a deal of 3
+6x easy ERR node code: V14 at token 1: 4 'c' nodes for a deal of 1
+4x easy ERR ask: node n2 "Pc1_<": content 's' (swing): Later: the swing vine (liana) as a content block: its emitter keyed by letter is not built
+4x easy ERR ask: node n2 "Pc1_<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+2x easy ERR ask: node n4 "Pc1<": content 'f' (floating): 2 of 2 sections are climb, bounce
+2x easy ERR ask: node n4 "Pc1<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+4x easy ERR ask: node n5 "Xg1_>": content 's' (swing): Later: the swing vine (liana) as a content block: its emitter keyed by letter is not built
+4x easy ERR ask: node n5 "Xg1_>": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+2x easy ERR ask: node n7 "Wc1<": content 'f' (floating): 2 of 2 sections are climb, bounce
+4x easy ERR ask: node n7 "Wc1<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+4x easy ERR ask: node n9 "Cc1_>": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+4x easy ERR ask: node n10 "Pg1^<": shape ^ (rising): its sections rise -5 px
+10x easy ERR ask: node n11 "Sc1<": content 's' (swing): Later: the swing vine (liana) as a content block: its emitter keyed by letter is not built
+10x easy ERR ask: node n11 "Sc1<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+1x easy ERR the quiet line: 6.2 s with nothing to do at x 26564, over 4 s (the goal run-out excluded)
+10x easy ERR ask: node n2 "Pc1<": content 's' (swing): Later: the swing vine (liana) as a content block: its emitter keyed by letter is not built
+10x easy ERR ask: node n2 "Pc1<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+2x easy ERR ask: node n4 "Pc1_<": content 'f' (floating): 2 of 2 sections are climb, bounce
+2x easy ERR ask: node n4 "Pc1_<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+4x easy ERR ask: node n5 "Xg1^>": content 's' (swing): Later: the swing vine (liana) as a content block: its emitter keyed by letter is not built
+4x easy ERR ask: node n5 "Xg1^>": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+4x easy ERR ask: node n7 "Wc1^<": content 'f' (floating): 2 of 2 sections are climb, bounce
+4x easy ERR ask: node n7 "Wc1^<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+6x easy ERR ask: node n9 "Cc1>": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+4x easy ERR ask: node n10 "Pg1^<": shape ^ (rising): its sections rise 0 px
+2x easy ERR ask: node n11 "Sb<": content 's' (swing): Later: the swing vine (liana) as a content block: its emitter keyed by letter is not built
+2x easy ERR ask: node n11 "Sb<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+1x easy ERR the quiet line: 6.4 s with nothing to do at x 18823, over 4 s (the goal run-out excluded)
+2x easy ERR pool short at slot 13 (n7 twist: asks 'f' (floating): no f section in the pool)
+8x easy ERR node code: V11 at token 10: 4 of 7 content nodes are 'g' (cap 3)
+2x easy ERR node code: V11 at token 7: 'g' on two neighbouring content nodes
+2x easy ERR ask: node n4 "Pb^<": content 'f' (floating): 1 of 1 sections are bounce
+4x easy ERR ask: node n4 "Pb^<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+2x easy ERR ask: node n7 "Wg1_<": content 'f' (floating): 1 of 1 sections are ground
+2x easy ERR ask: node n7 "Wg1_<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+1x easy ERR the quiet line: 6.8 s with nothing to do at x 12877, over 4 s (the goal run-out excluded)
+6x easy ERR node code: V11 at token 4: 'g' on two neighbouring content nodes
+6x easy ERR node code: V11 at token 5: 'g' on two neighbouring content nodes
+2x easy ERR ask: node n4 "Pg1_<": content 'f' (floating): 2 of 2 sections are ground, climb
+2x easy ERR ask: node n4 "Pg1_<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+8x easy ERR ask: node n5 "Xg1>": content 's' (swing): Later: the swing vine (liana) as a content block: its emitter keyed by letter is not built
+8x easy ERR ask: node n5 "Xg1>": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+4x easy ERR ask: node n7 "Wb_<": content 'f' (floating): 1 of 1 sections are bounce
+4x easy ERR ask: node n7 "Wb_<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+6x easy ERR ask: node n9 "Cc1^>": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+4x easy ERR ask: node n11 "Sg1<": content 's' (swing): Later: the swing vine (liana) as a content block: its emitter keyed by letter is not built
+4x easy ERR ask: node n11 "Sg1<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+1x easy ERR the quiet line: 8.2 s with nothing to do at x 13618, over 4 s (the goal run-out excluded)
+2x easy ERR ask: node n4 "Pb^<": content 'f' (floating): 2 of 2 sections are bounce, ground
+2x easy ERR ask: node n10 "Pg1^<": shape ^ (rising): its sections rise -1 px
+1x easy ERR the quiet line: 5.6 s with nothing to do at x 13700, over 4 s (the goal run-out excluded)
+4x easy ERR node code: V14 at token 1: 3 'c' nodes for a deal of 1
+2x easy ERR ask: node n2 "Pc1^<": content 's' (swing): Later: the swing vine (liana) as a content block: its emitter keyed by letter is not built
+2x easy ERR ask: node n2 "Pc1^<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+4x easy ERR ask: node n4 "Pg1^<": content 'f' (floating): 2 of 2 sections are ground, climb
+4x easy ERR ask: node n4 "Pg1^<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+2x easy ERR ask: node n7 "Wc1<": content 'f' (floating): 2 of 2 sections are climb
+2x easy ERR ask: node n10 "Pg1^<": shape ^ (rising): its sections rise -3 px
+1x easy ERR the quiet line: 8.3 s with nothing to do at x 18770, over 4 s (the goal run-out excluded)
+2x easy ERR ask: node n4 "Pc1^<": content 'f' (floating): 2 of 2 sections are climb
+2x easy ERR ask: node n4 "Pc1^<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+2x easy ERR ask: node n7 "Wc1_<": content 'f' (floating): 2 of 2 sections are climb
+2x easy ERR ask: node n7 "Wc1_<": hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+1x easy ERR the quiet line: 8 s with nothing to do at x 13578, over 4 s (the goal run-out excluded)
+1x easy ERR the quiet line: 6.6 s with nothing to do at x 28130, over 4 s (the goal run-out excluded)
+clean 0/16
+(3-8 rolled in 6 s on 0060fbd26, code: A Ts1<:#thornvine@doze Pg1< Pf1<:#thornvine@doze Xs1>:#thornvine@doze R Wf1<:#thornvine@doze R Cc1>:#thornvine@doze Pg1^< Ss1<:#thornvine@doze E)

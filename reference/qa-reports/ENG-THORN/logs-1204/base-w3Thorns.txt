@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: World 3's manifest has a hurt floor row: the thorns lesson, its own art family (never World 1's 'w1-thorn'), a clear start
+ok 1 - World 3's manifest has a hurt floor row: the thorns lesson, its own art family (never World 1's 'w1-thorn'), a clear start
+  ---
+  duration_ms: 0.856826
+  type: 'test'
+  ...
+# Subtest: a pit painter exists for EVERY hurt floor art a world names, keyed by the art family, each picture a file that ships
+ok 2 - a pit painter exists for EVERY hurt floor art a world names, keyed by the art family, each picture a file that ships
+  ---
+  duration_ms: 0.885926
+  type: 'test'
+  ...
+# Subtest: the hurt-bed painter draws a World 3 hollow (a marked hurt piece between two banks) and draws nothing without one
+ok 3 - the hurt-bed painter draws a World 3 hollow (a marked hurt piece between two banks) and draws nothing without one
+  ---
+  duration_ms: 0.622754
+  type: 'test'
+  ...
+# Subtest: a thorn floor in a DOWN tower (wall-less: lips are branches) is laid, hurts on Normal, is soft moss on Easy, and is drawn
+not ok 4 - a thorn floor in a DOWN tower (wall-less: lips are branches) is laid, hurts on Normal, is soft moss on Easy, and is drawn
+  ---
+  duration_ms: 24352.895423
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Thorns.test.ts:57:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    normal 1
+    + actual - expected
+    
+    + [
+    +   'verdict hazard.untaught (normal): a hurt drop at x 581..677 within 1300 px of the spawn (x 140)',
+    +   'verdict hazard.untaught (normal): a hurt drop at x 881..978 within 1300 px of the spawn (x 140)',
+    +   'verdict hazard.untaught (normal): a hurt drop at x 404..496 within 1300 px of the spawn (x 140)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'verdict hazard.untaught (normal): a hurt drop at x 581..677 within 1300 px of the spawn (x 140)'
+    1: 'verdict hazard.untaught (normal): a hurt drop at x 881..978 within 1300 px of the spawn (x 140)'
+    2: 'verdict hazard.untaught (normal): a hurt drop at x 404..496 within 1300 px of the spawn (x 140)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Thorns.test.ts:71:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: judgeRoll REFUSES a hurt floor in the column of a drop he must take (a descent off a storey above landing in it); its own gap's lips are the hazard, never refused
+ok 5 - judgeRoll REFUSES a hurt floor in the column of a drop he must take (a descent off a storey above landing in it); its own gap's lips are the hazard, never refused
+  ---
+  duration_ms: 1.050944
+  type: 'test'
+  ...
+# Subtest: on 3-1's real down tower (the thorn toy): its own descents never land in the bed, and a shelf planted above the bed is refused
+not ok 6 - on 3-1's real down tower (the thorn toy): its own descents never land in the bed, and a shelf planted above the bed is refused
+  ---
+  duration_ms: 21720.019652
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Thorns.test.ts:121:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    normal 1: the planted shelf over x 581..677 at y 2432
+    + actual - expected
+    
+    + []
+    - [
+    -   'drop.hurt-must-take'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'drop.hurt-must-take'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Thorns.test.ts:146:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: NO BED FLOATS (ENG-THORN box 4, the lead 11/28): every hurt bed no pit painter paints rests on the world's own painted shelf, its whole width plus a lip each side
+not ok 7 - NO BED FLOATS (ENG-THORN box 4, the lead 11/28): every hurt bed no pit painter paints rests on the world's own painted shelf, its whole width plus a lip each side
+  ---
+  duration_ms: 22880.103976
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Thorns.test.ts:150:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    normal 1
+    + actual - expected
+    
+    + [
+    +   'verdict hazard.untaught (normal): a hurt drop at x 581..677 within 1300 px of the spawn (x 140)',
+    +   'verdict hazard.untaught (normal): a hurt drop at x 881..978 within 1300 px of the spawn (x 140)',
+    +   'verdict hazard.untaught (normal): a hurt drop at x 404..496 within 1300 px of the spawn (x 140)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'verdict hazard.untaught (normal): a hurt drop at x 581..677 within 1300 px of the spawn (x 140)'
+    1: 'verdict hazard.untaught (normal): a hurt drop at x 881..978 within 1300 px of the spawn (x 140)'
+    2: 'verdict hazard.untaught (normal): a hurt drop at x 404..496 within 1300 px of the spawn (x 140)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Thorns.test.ts:174:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 4
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 70500.641859
+EXIT 1

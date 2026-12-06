@@ -1,0 +1,11 @@
+3-2 normal: first still at 99 s; page errors 0, console errors 0, non-200 0, canvas 390x844; stills 3-2-normal-upright-a.png 3-2-normal-upright-b.png
+3-2 easy: first still at 100 s; page errors 0, console errors 0, non-200 0, canvas 390x844; stills 3-2-easy-upright-a.png 3-2-easy-upright-b.png
+3-1 easy: first still at 81 s; page errors 0, console errors 0, non-200 0, canvas 390x844; stills 3-1-easy-upright-a.png 3-1-easy-upright-b.png
+  [52 s] 3-1 normal: the page does not answer (busy); page errors so far 0
+  [102 s] 3-1 normal: the page does not answer (busy); page errors so far 0
+  [152 s] 3-1 normal: the page does not answer (busy); page errors so far 0
+  [202 s] 3-1 normal: the page does not answer (busy); page errors so far 0
+  [252 s] 3-1 normal: the page does not answer (busy); page errors so far 0
+  [302 s] 3-1 normal: the page does not answer (busy); page errors so far 0
+3-1 normal: STOPPED at the lead's 5-minute cap (Fri Dec  4 12:49:18 EST 2026): no first frame; page errors so far as logged above (none logged = none seen). CUT by the cap, not a pass.
+EXIT stopped-at-cap

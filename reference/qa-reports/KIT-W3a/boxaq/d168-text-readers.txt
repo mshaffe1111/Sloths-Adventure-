@@ -1,0 +1,29 @@
+# tree: 1dd114e4e63884104534a4c66434d5f897215ba6 (merge of a956466090 + batch e93f25a1a)
+# start: Wed Dec  2 18:03:14 EST 2026
+files 16
+src/game/gen2/hurtFloor.test.ts tests=16 pass=16 fail=0 EXIT 0
+src/audio/sfxGame.test.ts tests=5 pass=5 fail=0 EXIT 0
+src/game/bossTells.test.ts tests=12 pass=12 fail=0 EXIT 0
+src/game/bounceAura.test.ts tests=3 pass=3 fail=0 EXIT 0
+src/game/chasePiece.test.ts tests=19 pass=19 fail=0 EXIT 0
+src/game/dotTips.test.ts tests=14 pass=14 fail=0 EXIT 0
+src/game/gen2/judgedTable.test.ts tests=6 pass=6 fail=0 EXIT 0
+src/game/gen2/seedListChunk.test.ts tests=2 pass=2 fail=0 EXIT 0
+src/game/gen2/verdicts.test.ts tests=35 pass=35 fail=0 EXIT 0
+src/game/movesJournal.test.ts tests=5 pass=5 fail=0 EXIT 0
+src/game/pacerBehindBanks.test.ts tests=5 pass=5 fail=0 EXIT 0
+src/game/pieceHook.test.ts tests=8 pass=8 fail=0 EXIT 0
+src/game/playerText.test.ts tests=82 pass=82 fail=0 EXIT 0
+src/game/w5QA5.test.ts tests=10 pass=10 fail=0 EXIT 0
+src/game/weatherDrift.test.ts tests=4 pass=4 fail=0 EXIT 0
+src/game/cameraWall.test.ts tests=3 pass=3 fail=0 EXIT 0
+TOTAL tests=229 pass=229 fail=0 (expected 224, base reference/qa-reports/LAND-1202-a/logs/p03-d168-text-readers.txt on origin/t-batch-1202)
+# end: Wed Dec  2 18:04:03 EST 2026
+EXIT 1
+# READING (KIT-W3a-aq): the run above is all green (fail=0, 16 files, none MISSING); the 'EXIT 1' is ONLY the count check against 224,
+# which was the BATCH's base, not the kit's. The +5 is playerText.test.ts: 82 here vs 77 on the batch. That file is the KIT's own,
+# unchanged by the merge (`git diff --stat a956466090 HEAD -- src/game/playerText.test.ts` empty); it holds 9 top-level test() on the
+# kit vs 4 on e93f25a1a (the kit's 3-1 word tests, lines-3-1.md, held word for word). Corrected expectation for this tree:
+# 224 (base: LAND-1202-a/logs/p03-d168-text-readers.txt) + 5 (kit's playerText additions) = 229.
+TOTAL tests=229 pass=229 fail=0 (expected 229 = 224 batch base + 5 kit playerText tests)
+EXIT 0

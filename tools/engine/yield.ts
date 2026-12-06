@@ -23,6 +23,7 @@ export function ruleOf(line: string): string {
     return /\(V19\)$/.test(m[2]) || /late rise/.test(m[2]) ? `pool short: ${m[1]}, the late rise ends short (V19)` : `pool short: ${m[1]}, ${m[2].replace(/\d+(\.\d+)?/g, '#')}`;
   }
   if (/^pool short/.test(line)) return 'pool short: other';
+  if (/^no way to the exit /.test(line)) return 'no way to the exit (the finish probe, R-165.662)';
   if ((m = /^verdict (\S+) \((normal|easy)\)/.exec(line))) return `verdict ${m[1]}`;
   if ((m = /^node code: (V\d+\w*)/.exec(line))) return `node code ${m[1]}`;
   if (/^Easy could not lay Normal's plan/.test(line)) return "Easy could not lay Normal's plan";

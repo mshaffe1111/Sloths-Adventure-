@@ -1,0 +1,22 @@
+head seed 3 normal: laid 13 of 18
+  lv-arrive                  A                        x 640 
+  w3-rise-climb-over-dark    Tl1&<:&ocelot*1          x 1163 ocelot@1670
+  w3-shelves-dark            Pf1>                     x 2771 topup@3550 topup@2926
+  w1-stump-descent           Pg1&<:&ocelot*1          x 4289 
+  w1-canopy-rungs-level      Xl1&>:&ocelot*2          x 6669 topup@6885
+  lv-rest                    R                        x 9605 
+  lv-rest                    R                        x 9968 
+  w3-rise-climb              Pc1^<                    x 10362 topup@10945
+  w3-prowl-pair-dark         Wg1&>:&ocelot*1          x 11810 ocelot1@12378
+  lv-rest                    R                        x 13519 
+  lv-rest                    R                        x 13929 
+  lv-rest                    R                        x 14270 
+  w3-shelves-dark            Pf1<                     x 14797 topup@15573 topup@16122
+  w3-prowl-floor-dark        Cg1&>:&ocelot*2          x 16392 ocelot@16982
+  w3-prowl-pair              Cg1&>:&ocelot*2          x 17583 ocelot2@18706
+  lv-rest                    R                        x 19364 
+  lv-rest                    R                        x 19737 
+  lv-rest                    R                        x 20098 
+  w3-prowl-climb-high-dark   Sl1&<:&ocelot*3          x 20508 topup@21969
+  w3-bounce-pair-dark        Sl1&<:&ocelot*3          x 22117 ocelot2@23591 topup@23164
+  lv-exit                    E                        x 24120 

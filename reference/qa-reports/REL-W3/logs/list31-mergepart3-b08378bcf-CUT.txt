@@ -1,0 +1,1 @@
+REFUSED seed 220: no way to the exit (easy): 160 pieces reached with the climb down, the lowest the floor at y 10176 (piece #162)

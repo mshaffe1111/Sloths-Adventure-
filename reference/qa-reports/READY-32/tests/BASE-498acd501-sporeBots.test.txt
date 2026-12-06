@@ -1,0 +1,151 @@
+TAP version 13
+# Subtest: the puff's light: put at the rim with the puff dark, the bot stands until it has been lit 1 s, drops, and lands in light (GREEN)
+not ok 1 - the puff's light: put at the rim with the puff dark, the bot stands until it has been lit 1 s, drops, and lands in light (GREEN)
+  ---
+  duration_ms: 17625.906551
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:71:1'
+  failureType: 'testCodeFailure'
+  error: "the draft's roll 1 has its dark drop at (846, 927), its landing's light asleep"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    plantPuff (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:37:10)
+    Object.onFrame (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:54:11)
+    FirstTimerRun.play (/tmp/claude-0/s/723066689997/scratchpad/base/tools/inspect/firsttimer.ts:6910:17)
+    firstTimer (/tmp/claude-0/s/723066689997/scratchpad/base/tools/inspect/firsttimer.ts:7030:50)
+    run (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:52:3)
+    async TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:72:13)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: put at the rim as the puff's window is closing (lit 2.8 s, 0.4 s left: less than the way down): he does not drop into it; he waits for the next window and lands in light (GREEN)
+not ok 2 - put at the rim as the puff's window is closing (lit 2.8 s, 0.4 s left: less than the way down): he does not drop into it; he waits for the next window and lands in light (GREEN)
+  ---
+  duration_ms: 12872.962927
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:82:1'
+  failureType: 'testCodeFailure'
+  error: "the draft's roll 1 has its dark drop at (846, 927), its landing's light asleep"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    plantPuff (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:37:10)
+    Object.onFrame (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:54:11)
+    FirstTimerRun.play (/tmp/claude-0/s/723066689997/scratchpad/base/tools/inspect/firsttimer.ts:6910:17)
+    firstTimer (/tmp/claude-0/s/723066689997/scratchpad/base/tools/inspect/firsttimer.ts:7030:50)
+    run (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:52:3)
+    async TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:84:13)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: PLANT the puff's light off: the bot waits at the rim forever (RED), and darkGaps names the rim (RED)
+not ok 3 - PLANT the puff's light off: the bot waits at the rim forever (RED), and darkGaps names the rim (RED)
+  ---
+  duration_ms: 14417.12494
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:90:1'
+  failureType: 'testCodeFailure'
+  error: "the draft's roll 1 has its dark drop at (846, 927), its landing's light asleep"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    plantPuff (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:37:10)
+    Object.onFrame (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:54:11)
+    FirstTimerRun.play (/tmp/claude-0/s/723066689997/scratchpad/base/tools/inspect/firsttimer.ts:6910:17)
+    firstTimer (/tmp/claude-0/s/723066689997/scratchpad/base/tools/inspect/firsttimer.ts:7030:50)
+    run (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:52:3)
+    async TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:91:13)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the laid row's verdicts: darkGaps keeps the puff's 3.2 s window; the light off, it names the rim; no warn, levelCheck refuses the puff (RED)
+not ok 4 - the laid row's verdicts: darkGaps keeps the puff's 3.2 s window; the light off, it names the rim; no warn, levelCheck refuses the puff (RED)
+  ---
+  duration_ms: 6958.549942
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:96:1'
+  failureType: 'testCodeFailure'
+  error: "the draft's roll 1 has its dark drop at (846, 927), its landing's light asleep"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    plantPuff (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:37:10)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:102:20)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the bot's wait for a clocked light REMOVED (noGlowWait, rule 21's plant): put at the rim with the puff dark, he drops on the dark (RED)
+not ok 5 - the bot's wait for a clocked light REMOVED (noGlowWait, rule 21's plant): put at the rim with the puff dark, he drops on the dark (RED)
+  ---
+  duration_ms: 12901.252704
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:113:1'
+  failureType: 'testCodeFailure'
+  error: "the draft's roll 1 has its dark drop at (846, 927), its landing's light asleep"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    plantPuff (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:37:10)
+    Object.onFrame (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:117:11)
+    FirstTimerRun.play (/tmp/claude-0/s/723066689997/scratchpad/base/tools/inspect/firsttimer.ts:6910:17)
+    firstTimer (/tmp/claude-0/s/723066689997/scratchpad/base/tools/inspect/firsttimer.ts:7030:50)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:116:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: flown (3-1.md 'A drop on a puff's light'): from a stand 30 px from the rim, a press that sees the landing lit lands in light 38-42% of the cycle
+not ok 6 - flown (3-1.md 'A drop on a puff's light'): from a stand 30 px from the rim, a press that sees the landing lit lands in light 38-42% of the cycle
+  ---
+  duration_ms: 6216.123104
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:125:1'
+  failureType: 'testCodeFailure'
+  error: "the draft's roll 1 has its dark drop at (846, 927), its landing's light asleep"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    plantPuff (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:37:10)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:128:26)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the brick lays it: the recipe is zones.ts's data (SPORE, 3-1's beat), and the glowworms' dark the brick lays over a puff shelf hangs the puff's clocked light over that landing, no glowworm
+not ok 7 - the brick lays it: the recipe is zones.ts's data (SPORE, 3-1's beat), and the glowworms' dark the brick lays over a puff shelf hangs the puff's clocked light over that landing, no glowworm
+  ---
+  duration_ms: 5991.570029
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:157:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'x')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:167:68)
+    Array.find (<anonymous>)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/sporeBots.test.ts:167:23)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 0
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 77385.323282
+EXIT 1

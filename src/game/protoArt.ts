@@ -5,11 +5,13 @@
  * The log, the rock, the golden seed, the leaf curtain, the branches (whole, creaking, snapped), the perch, the earth banks, the moss
  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
  */
+import { capBox, drawW3Cap } from './w3CapsArt.ts';
 import { drawPickup, pickupReady } from './pickupSprites.ts';
 import { stageLooks } from './stagePlan.ts';
 import { drawW1Pits, paintedBank, sideOverHollow, waterAcross } from './w1Pits.ts';
 import { bankList, narrowPosts } from './narrowBank.ts';
 import { drawLivePosts } from './livePostArt.ts';
+import { drawHurtBeds } from './hurtBeds.ts';
 import { drawHollowLog } from './w1NewArt.ts';
 import { drawCutArt } from './w1CutArt.ts';
 import { drawCrumbleTile } from './crumbleArt.ts';
@@ -22,6 +24,7 @@ import type { Collectible, Platform } from './types.ts';
 import { sheetEpoch, trackAtlas } from './atlasLoader.ts';
 import { PROTO_FRAMES, type ProtoFrame } from './protoAtlasData.ts';
 import { KIT_FRAMES } from './kitAtlasData.ts';
+import { frameFoot } from './art/inventory.ts';
 import { assignRockLooks, isPaintedRock, KIT_BOULDER, rockFramesOf, rockSheet, ROCK_SEAT, type RockLook } from './rockLooks.ts';
 import { PROTO2_FRAMES } from './proto2AtlasData.ts';
 import { PROTO3_FRAMES } from './proto3AtlasData.ts';
@@ -628,6 +631,7 @@ const footBakes = new Map<string, HTMLCanvasElement>();
 export function setClimbFeet(f: readonly DressFoot[]) {
   climbFeet = f;
   footBakes.clear();
+  perchBakes.clear();
 }
 /** frame `n` stacked up a column from `foot` to `top`, `w` wide with its shape kept, centred on cx; the top piece cut by its source box,
  *  so nothing is clipped (DRESS-27: a porch post; a clip each was 28 clips a frame at 2-7's porches, PERFORMANCE-RULES limit 19). False
@@ -977,15 +981,134 @@ export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state:
   return true;
 }
 
-/** the perch branch at the top of a climb trunk, growing out to the right */
-export function drawPerchArt(ctx: CanvasRenderingContext2D, trunkX: number, perchY: number, perchRight: number): boolean {
+/** how far the frame's walk span runs past each end of the box, so its painted rim tucks under nothing (world units) */
+const PERCH_TUCK = 4;
+/** body rule (c): the share of the frame's body under its walk line that stays solid before it fades out into the air */
+const PERCH_FADE_FROM = 0.4;
+/** body rule (c): how far under the walk line the climb trunk starts to pass in front of the body, and over how much it comes in soft
+ *  (world units): the stump's top, where he stands, stays over the trunk's top */
+const PERCH_TRUNK_IN = 6, PERCH_TRUNK_SOFT = 14;
+/** a FRONT body over its climb trunk (the lead's ruling 12-03 on ENG-PERCH-e's pair): whole across the trunk's drawn width, its painted
+ *  bottom eased out into the trunk over this many world units (a short soft edge, not a hard cut on the post), in PERCH_FRONT_STEPS steps
+ *  of the frame's own alpha raised (15: 255 / 15 = 17 exactly, so the steps sum to whole with no 8-bit shortfall) */
+const PERCH_FRONT_EDGE = 8, PERCH_FRONT_STEPS = 15;
+/** each perch body, baked once (the frame at its painted size, the climb trunk cut out of it, its lower part faded): kept by world, scale,
+ *  the trunk's place in it and where it ends; cleared as each stage starts (setClimbFeet), baked again if the phone takes it back */
+const perchBakes = new Map<string, HTMLCanvasElement>();
+/**
+ * The perch at the top of a climb trunk (R-165.687): its frame placed by its own footing in the inventory, its walk line on the piece's
+ * top (perchY), its walk span over the climb (trunkX) inside the box (perchLeft to perchRight). It covers the box (PERCH_TUCK past each
+ * end) where it can, but is never drawn past its painted size (k <= 1: no blur) nor past its row's scale against Pokey (R-165.107):
+ * the rest of the box is drawn as the bough it is (`bough`, drawBranchArt: the piece's own style), its top on the same floor, running
+ * in behind the stump's body (cut at the stump's middle on a side the stump closes), so he never stands on air.
+ * Body rule (c) (the lead, 12-03): the body runs down whole at its scale, BEHIND the climb trunk it stands on (the trunk, drawn before
+ * it, shows through where the trunk's own picture is cut out of the body, from just under the walk line down); where it would end in
+ * open air (the climb's foot, `footY`, under its bottom) it fades out over its lower part, never cut flat in the air; where the floor
+ * meets it first it fades out at the floor. One baked picture a perch (cachedBake), one drawImage a frame.
+ */
+export function drawPerchArt(ctx: CanvasRenderingContext2D, trunkX: number, perchY: number, perchRight: number, perchLeft: number, bough?: Platform, footY?: number): boolean {
   if (!protoArtReady()) return false;
-  const f = frameOf('perch').f;
-  const w = Math.max(120, perchRight - trunkX + 70);
-  const h = (w * f.h) / f.w;
-  // the art's trunk stub is its left third: centre that on the trunk
-  blit(ctx, 'perch', trunkX - w * 0.2, perchY - h * 0.42, w, h);
+  const own = kitWorld !== 1 && !!KIT_FRAMES[kitWorld]?.perch && ready.has(kitWorld);
+  // (the frame's footing as the inventory has it; a frame the catalog gives none is not drawn, never placed by a guess)
+  const foot = frameFoot(own ? `src/assets/kits/w${kitWorld}.webp` : 'src/assets/proto/props-atlas.webp', 'perch');
+  if (!foot) return false;
+  const { img, f } = frameOf('perch');
+  const lo = perchLeft - PERCH_TUCK, hi = perchRight + PERCH_TUCK;
+  const k = Math.min((hi - lo) / (foot.x1 - foot.x0), 1, foot.maxH !== null ? foot.maxH / f.h : 1);
+  const s = (foot.x1 - foot.x0) * k;
+  const L = Math.max(lo, Math.min(hi - s, trunkX - s / 2));
+  if (L + s < hi - 0.5 || L > lo + 0.5) {
+    if (!bough) return false;
+    const mid = L + s / 2;
+    drawBranchArt(ctx, { ...bough, drawX0: L <= lo + 0.5 ? mid : bough.drawX0, drawX1: L + s >= hi - 0.5 ? mid : bough.drawX1 }, 'whole', 0);
+  }
+  const dx = L - foot.x0 * k, dy = perchY - foot.y * k;
+  // (baked only once both sheets have decoded: a bake made before would keep an empty picture; the climb foot's rule, canBake)
+  const tImg = frameOf('trunk').img;
+  const canBake = typeof document !== 'undefined' && img.complete && img.naturalWidth > 0 && tImg.complete && tImg.naturalWidth > 0 && (kitWorld === 1 || ready.has(kitWorld));
+  // (the climb's pieces as the trunk loop lays them, counted up from its foot: the cut's first piece in frame px, so the trunk cut out is
+  //  the trunk drawn, rung for rung on a see-through climb)
+  const tf = frameOf('trunk').f, th = (84 * tf.h) / tf.w;
+  const phase = footY === undefined ? 0 : ((((footY + 10 - th - dy) / k) % ((th - 6) / k)) + (th - 6) / k) % ((th - 6) / k);
+  const baked = canBake ? perchBody(img, f, k, foot.y, (trunkX - dx) / k, footY === undefined ? f.h : (footY - dy) / k, phase, foot.meets === 'front') : null;
+  if (baked) ctx.drawImage(baked, dx, dy, f.w * k, f.h * k);
+  // (no 2D context to bake in, or the sheets still decoding: the frame whole this frame, as before rule c)
+  else ctx.drawImage(img, f.x, f.y, f.w, f.h, dx, dy, f.w * k, f.h * k);
   return true;
+}
+
+/** the perch body baked at the frame's painted size (rule c): the frame, the climb trunk (`tx`, frame px) cut out of it (unless `front`: its
+ *  row meets the climb in front, the lead's pick 12-03) from just under its
+ *  walk line (`wy`) down, its pieces at the trunk loop's own places (`phase`: the first piece's top, frame px, mod one piece's step),
+ *  and faded out to nothing by `end` (frame px: its bottom in open air, or the floor where the floor meets it) */
+function perchBody(img: HTMLImageElement, f: ProtoFrame, k: number, wy: number, tx: number, end: number, phase: number, front: boolean): HTMLCanvasElement | null {
+  const stop = Math.max(wy + 4, Math.min(f.h, end));
+  const key = `${kitWorld}:${f.x}:${f.y}:${k.toFixed(3)}:${Math.round(tx)}:${Math.round(stop)}:${Math.round(phase)}:${front ? 'f' : 'b'}`;
+  return cachedBake(perchBakes, key, () => {
+    const cv = document.createElement('canvas');
+    cv.width = f.w;
+    cv.height = f.h;
+    const c2 = cv.getContext('2d');
+    if (!c2) return null;
+    c2.drawImage(img, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h);
+    // the climb trunk in front of the body: its own picture (the width the climb draws it, 84) cut out, coming in soft from under the rim
+    // (none where its row meets the climb in FRONT: the body whole over the trunk's top, its lower part fading into the trunk below)
+    if (!front) c2.globalCompositeOperation = 'destination-out';
+    const t = frameOf('trunk');
+    const tw = 84 / k, th = (tw * t.f.h) / t.f.w;
+    const top = wy + PERCH_TRUNK_IN / k, soft = PERCH_TRUNK_SOFT / k;
+    const steps = 4;
+    for (let i = 0; i < (front ? 0 : steps); i++) {
+      c2.save();
+      c2.beginPath();
+      c2.rect(0, top + (soft * i) / steps, f.w, i < steps - 1 ? soft / steps : f.h);
+      c2.clip();
+      c2.globalAlpha = (i + 1) / steps;
+      for (let y = phase - (th - 6 / k); y < f.h; y += th - 6 / k) if (y + th > top) c2.drawImage(t.img, t.f.x, t.f.y, t.f.w, t.f.h, tx - tw / 2, y, tw, th);
+      c2.restore();
+    }
+    // its lower part faded out to nothing by `stop` (solid to PERCH_FADE_FROM of the body under the walk line), only where it would end in
+    // open air: a FRONT body stays whole across the climb trunk's drawn width under the walk line (its box, not its picture: the picture's
+    // vine loops past its bark cut a loop-shaped solid patch into the faded margin, the purple smudge on 1-4), so the trunk and the vine
+    // painted on it are hidden under the stump, never a half-see-through ghost through the fade (W1's ghost vine, the lead 12-03); its
+    // painted bottom there eases out into the trunk over PERCH_FRONT_EDGE (the frame's own alpha raised by up to that, a step at a time:
+    // the edge follows the stump's real bottom); beside the trunk it fades into the air as before
+    const g = c2.createLinearGradient(0, 0, 0, f.h);
+    const from = wy + PERCH_FADE_FROM * (stop - wy);
+    g.addColorStop(0, 'rgba(0,0,0,1)');
+    g.addColorStop(Math.min(1, from / f.h), 'rgba(0,0,0,1)');
+    g.addColorStop(Math.min(1, (from + 0.55 * (stop - from)) / f.h), 'rgba(0,0,0,0.35)');
+    g.addColorStop(Math.min(1, stop / f.h), 'rgba(0,0,0,0)');
+    if (stop < f.h) g.addColorStop(1, 'rgba(0,0,0,0)');
+    const mask = front ? document.createElement('canvas') : null;
+    const m2 = mask?.getContext('2d') ?? null;
+    if (mask && m2) {
+      mask.width = f.w;
+      mask.height = f.h;
+      // (the fade everywhere but the trunk's box under the walk line; nothing is cut: a front row has no cut)
+      const bx0 = Math.max(0, tx - tw / 2), bx1 = Math.min(f.w, tx + tw / 2);
+      m2.fillStyle = g;
+      m2.fillRect(0, 0, f.w, wy);
+      m2.fillRect(0, wy, bx0, f.h - wy);
+      m2.fillRect(bx1, wy, f.w - bx1, f.h - wy);
+      m2.save();
+      m2.beginPath();
+      m2.rect(bx0, wy, bx1 - bx0, f.h - wy);
+      m2.clip();
+      m2.globalCompositeOperation = 'lighter';
+      m2.globalAlpha = 1 / PERCH_FRONT_STEPS;
+      const r = PERCH_FRONT_EDGE / k;
+      for (let i = 1; i <= PERCH_FRONT_STEPS; i++) m2.drawImage(img, f.x, f.y, f.w, f.h, 0, -(r * i) / PERCH_FRONT_STEPS, f.w, f.h);
+      m2.restore();
+    }
+    c2.globalCompositeOperation = 'destination-in';
+    if (mask && m2) c2.drawImage(mask, 0, 0, f.w, f.h);
+    else {
+      c2.fillStyle = g;
+      c2.fillRect(0, 0, f.w, f.h);
+    }
+    return cv;
+  });
 }
 
 /**
@@ -1294,7 +1417,7 @@ export function drawEarthWall(ctx: CanvasRenderingContext2D, wall: { x0: number;
  * (X shaded) darkened by g toward D * 0.64 + shade * 0.36, the same pixels.
  */
 const WALL_SET_BACK: [number, number, number, number] = [28, 18, 8, 0.36];
-let wallChunks: { key: string; tiles: Map<string, HTMLCanvasElement | null>; order: string[]; epoch: Map<string, number> } | null = null;
+let wallChunks: { key: string; tiles: Map<string, HTMLCanvasElement | null>; order: string[]; epoch: Map<string, number>; at: Map<string, number>; last: number } | null = null;
 function drawWallChunks(
   ctx: CanvasRenderingContext2D, wall: { x0: number; x1: number; top: number; bottom: number }, view: { x0: number; x1: number; y0: number; y1: number },
   a: number, b: number, top: number, bottom: number,
@@ -1305,13 +1428,16 @@ function drawWallChunks(
   const scale = m.a;
   const deep = GROUND_FRAMES[kitWorld]?.deep;
   if (!deep) return false;
-  // (a sheet that arrived since is not in the key: the squares are painted again a few a frame, sheetsSince)
-  const key = `${kitWorld}|${scale.toFixed(4)}|${wall.x0},${wall.x1},${wall.top},${wall.bottom}`;
+  // (a sheet that arrived since is not in the key: the squares are painted again a few a frame, sheetsSince; nor is the scale, R-165.650:
+  // each square keeps the scale it was painted at and is drawn scaled until the zoom holds, as the ground's, drawGroundChunks)
+  const key = `${kitWorld}|${wall.x0},${wall.x1},${wall.top},${wall.bottom}`;
   if (!wallChunks || wallChunks.key !== key) {
     releaseWallChunks();
-    wallChunks = { key, tiles: new Map(), order: [], epoch: new Map() };
+    wallChunks = { key, tiles: new Map(), order: [], epoch: new Map(), at: new Map(), last: scale };
   }
   const c = wallChunks;
+  const held = Math.abs(scale - c.last) <= 1e-4 * scale;
+  c.last = scale;
   const cx0 = Math.floor(a / CHUNK), cx1 = Math.floor((b - 1e-6) / CHUNK);
   const cy0 = Math.floor(top / CHUNK), cy1 = Math.floor((bottom - 1e-6) / CHUNK);
   let budget = CHUNK_BUDGET;
@@ -1321,7 +1447,7 @@ function drawWallChunks(
     for (let cx = cx0; cx <= cx1; cx++) {
       const k = cx + ',' + cy;
       if (c.tiles.has(k) && !canvasLost(c.tiles.get(k), 'bank square')) {
-        if (c.tiles.get(k) && c.epoch.get(k) !== sheetEpoch.n) stale.push(k);
+        if (c.tiles.get(k) && (c.epoch.get(k) !== sheetEpoch.n || (held && c.at.get(k) !== scale))) stale.push(k);
         continue;
       }
       if (budget-- <= 0) {
@@ -1331,8 +1457,9 @@ function drawWallChunks(
       if (!c.tiles.has(k)) c.order.push(k);
       c.tiles.set(k, paintWallTile(wall, cx, cy, scale));
       c.epoch.set(k, sheetEpoch.n);
+      c.at.set(k, scale);
     }
-  budget = sheetsSince(c, stale, budget, (cx, cy) => paintWallTile(wall, cx, cy, scale));
+  budget = sheetsSince(c, stale, budget, (cx, cy) => paintWallTile(wall, cx, cy, scale), scale);
   const side = Math.ceil((CHUNK + 2 * CHUNK_PAD) * scale);
   const keep = Math.max(8, Math.floor(CHUNK_BYTES / 2 / (side * side * 4)));
   for (let i = 0; i < c.order.length && c.order.length > keep; ) {
@@ -1345,20 +1472,42 @@ function drawWallChunks(
     freeTile(c.tiles.get(k));
     c.tiles.delete(k);
     c.epoch.delete(k);
+    c.at.delete(k);
     c.order.splice(i, 1);
   }
-  // (a square not painted yet this frame: the whole wall is drawn live, as before)
-  if (missing) return false;
+  // (a square never painted yet: only those squares are drawn live this frame, clipped to them, the soil with its set-back shade as the
+  // live wall always was; a square with a tile at any scale is never drawn live, R-165.650)
+  if (missing) {
+    ctx.save();
+    ctx.beginPath();
+    for (let cy = cy0; cy <= cy1; cy++)
+      for (let cx = cx0; cx <= cx1; cx++) if (!c.tiles.has(cx + ',' + cy)) ctx.rect(cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
+    ctx.clip();
+    ctx.beginPath();
+    ctx.rect(a, top, b - a, bottom - top);
+    ctx.clip();
+    drawSoil(ctx, kitWorld, a, b, top, bottom, view.y1, view.y0);
+    ctx.fillStyle = 'rgba(28, 18, 8, 0.36)';
+    ctx.fillRect(a, top, b - a, bottom - top);
+    ctx.restore();
+  }
   ctx.save();
   ctx.beginPath();
+  if (missing) {
+    for (let cy = cy0; cy <= cy1; cy++)
+      for (let cx = cx0; cx <= cx1; cx++) if (c.tiles.has(cx + ',' + cy)) ctx.rect(cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
+    ctx.clip();
+    ctx.beginPath();
+  }
   ctx.rect(a, top, b - a, bottom - top);
   ctx.clip();
-  const px = CHUNK * scale;
-  const pad = CHUNK_PAD * scale;
   for (let cy = cy0; cy <= cy1; cy++)
     for (let cx = cx0; cx <= cx1; cx++) {
-      const cv = c.tiles.get(cx + ',' + cy);
-      if (cv) ctx.drawImage(cv, pad, pad, px, px, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
+      const k = cx + ',' + cy;
+      const cv = c.tiles.get(k);
+      if (!cv) continue;
+      const s = c.at.get(k) ?? scale;
+      ctx.drawImage(cv, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
     }
   // the darkening with depth, by the view (drawSoil's, with the set-back shade folded into its colour)
   const [sr, sg, sb, sa] = WALL_SET_BACK;
@@ -1818,7 +1967,7 @@ export function bankOpen(p: Platform, banks: readonly Platform[], sig = bankSig(
   // the high canopy: a wall face on the side that faces the yard
   // (a hollow's hurt floor, gen2 pit 'hurt', 150-170 down, is the floor of a pit, not a yard: the bank beside it keeps its painted face,
   // as the bank across the pit does; as a wall it stood as one straight cut line down the pit's side, EN-W's stills 11-11)
-  const isWall = banks.some((q) => q !== p && q.pit !== 'hurt' && Math.abs(q.x + q.width - p.x) < 2 && q.y - p.y > 150);
+  const wallish = banks.some((q) => q !== p && q.pit !== 'hurt' && Math.abs(q.x + q.width - p.x) < 2 && q.y - p.y > 150);
   // (a side whose neighbour is lower is a step down to it, not a drop)
   // (a low step standing on a pit's floor steps down to the floor it stands on, its end faded out into the floor's soil)
   const floor = p.soil ? banks.find((q) => q !== p && Math.abs(q.y - (p.y + p.height)) < 3 && q.x <= p.x + 2 && q.x + q.width >= p.x + p.width - 2)?.y : undefined;
@@ -1828,12 +1977,19 @@ export function bankOpen(p: Platform, banks: readonly Platform[], sig = bankSig(
   // end piece down to the floor and the pit showed a box-shaped cave there and a grey-green sliver, EN-W's Roughs 1-3, 11-11)
   const overHollow = (side: 'l' | 'r') => sideOverHollow(p, banks, side);
   const lips = p.pit === 'hurt' ? banks.filter((q) => q !== p && q.y < p.y && (Math.abs(q.x + q.width - p.x) < 2 || Math.abs(p.x + p.width - q.x) < 2)).map((q) => q.y) : [];
-  const open: BankOpen = { left: !touches('l') && !isWall && !overHollow('l'), right: !touches('r') && !overHollow('r'), leftStep: lower('l'), rightStep: lower('r'), bare: !!p.soil || isPocket(p, banks), lipless: p.pit === 'hurt', shadeFrom: lips.length ? Math.max(...lips) : undefined, underL: lipUnder(p, banks, false), underR: lipUnder(p, banks, true) };
+  const open: BankOpen = { left: !touches('l') && !wallish && !overHollow('l'), right: !touches('r') && !overHollow('r'), leftStep: lower('l'), rightStep: lower('r'), bare: !!p.soil || isPocket(p, banks), lipless: p.pit === 'hurt', shadeFrom: lips.length ? Math.max(...lips) : undefined, underL: lipUnder(p, banks, false), underR: lipUnder(p, banks, true) };
   // (R-165.441: open space under it down to a lower bank: its soil stops at its own bottom, over a painted underside)
   // (never a bank a stacked leg's ceiling runs under: its earth runs on down to the ceiling's line, where drawGround clips it and draws
   // the ceiling's own underside, groundStack.ts. Hung as well, its soil stopped at its own bottom over a second underside with the
   // backdrop between the two: 2-7's upper leg once the soil fix met the release's stacked legs, INT-R5d 11-25. The ceiling owns its end)
   if (!(cs.length && ceilingsOver(p, cs).length) && soilHangs(p, open, banks, sig)) open.underside = true;
+  // (A HUNG BANK IS NO WALL, ENG-THORN 12-04: a wall's face runs from its lip down to its yard, so it needs earth all the way; a bank
+  // whose soil stops at its own bottom over open space has none. Without this, on a way down (storeys stacked in one column of x) a
+  // 90 px bank hanging in the shaft read as a wall over any bank, however many storeys below, whose end shared its x: on 3-1 a thorn
+  // bank's root wall was drawn stretched 7,500 px down the shaft, a smear through every storey under it. Its left end is then an end
+  // like its right: open unless a bank meets it or a hollow lies under it)
+  const isWall = wallish && !open.underside;
+  if (wallish && !isWall) open.left = !touches('l') && !overHollow('l');
   return { open, isWall };
 }
 
@@ -1934,6 +2090,8 @@ const CHUNK_PAD = 2;
 const CHUNK_BYTES = 40 * 1024 * 1024;
 /** squares painted per frame at most: the rest of the view is painted live that frame */
 const CHUNK_BUDGET = 3;
+/** how many squares past each edge of the view are painted ahead of it with the budget left over (drawGroundChunks: the ring) */
+const CHUNK_RING = 1;
 interface GroundChunks {
   key: string;
   plats: Platform[];
@@ -1941,6 +2099,15 @@ interface GroundChunks {
   order: string[];
   /** the sheets' count (sheetEpoch) each square was painted at */
   epoch: Map<string, number>;
+  /** the screen scale each square was painted at (R-165.650: a zooming camera keeps its squares, drawn scaled until painted again) */
+  at: Map<string, number>;
+  /** the view height (depthView, rounded) each square's darkening was laid out for: it follows the zoom as the scale does */
+  dv: Map<string, number>;
+  /** the scale and view height the last frame was drawn at: squares of another are painted again only once the zoom holds */
+  last: number;
+  lastDv: number;
+  /** the ring of squares painted ahead of the view: what it was last looked at for, and whether it was whole then */
+  ring: { cx0: number; cx1: number; cy0: number; cy1: number; epoch: number; scale: number; dv: number; whole: boolean };
 }
 let chunks: GroundChunks | null = null;
 
@@ -1951,7 +2118,8 @@ let chunks: GroundChunks | null = null;
  * Returns the budget left.
  */
 function sheetsSince(
-  c: { tiles: Map<string, HTMLCanvasElement | null>; epoch: Map<string, number> }, stale: string[], budget: number, paint: (cx: number, cy: number) => HTMLCanvasElement | null,
+  c: { tiles: Map<string, HTMLCanvasElement | null>; epoch: Map<string, number>; at: Map<string, number> }, stale: string[], budget: number,
+  paint: (cx: number, cy: number) => HTMLCanvasElement | null, scale: number,
 ): number {
   for (const k of stale) {
     if (budget <= 0) break;
@@ -1960,6 +2128,7 @@ function sheetsSince(
     const old = c.tiles.get(k);
     c.tiles.set(k, paint(cx, cy));
     c.epoch.set(k, sheetEpoch.n);
+    c.at.set(k, scale);
     freeTile(old);
   }
   return budget;
@@ -1968,6 +2137,23 @@ function sheetsSince(
 const freeTile = (cv: HTMLCanvasElement | null | undefined) => {
   if (cv) cv.width = cv.height = 0;
 };
+/** the oldest painted square outside cx0..cx1, cy0..cy1 is let go (the ring's room when the cap is full); false: there is none */
+function dropFarSquare(c: GroundChunks, cx0: number, cx1: number, cy0: number, cy1: number): boolean {
+  for (let i = 0; i < c.order.length; i++) {
+    const k = c.order[i], cv = c.tiles.get(k);
+    if (!cv) continue;
+    const cut = k.indexOf(','), x = Number(k.slice(0, cut)), y = Number(k.slice(cut + 1));
+    if (x >= cx0 && x <= cx1 && y >= cy0 && y <= cy1) continue;
+    freeTile(cv);
+    c.tiles.delete(k);
+    c.epoch.delete(k);
+    c.at.delete(k);
+    c.dv.delete(k);
+    c.order.splice(i, 1);
+    return true;
+  }
+  return false;
+}
 /** let go of the painted ground (a new stage, or the art released when play leaves a world) */
 export function releaseGroundChunks() {
   if (chunks) for (const cv of chunks.tiles.values()) freeTile(cv);
@@ -1987,42 +2173,91 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
   // (only a plain scale and shift: squares can't be stamped under a turn or a skew)
   if (Math.abs(m.b) > 1e-6 || Math.abs(m.c) > 1e-6 || !(m.a > 0) || Math.abs(m.a - m.d) > 1e-6) return false;
   const scale = m.a;
-  // (a sheet that arrived since is not in the key: those squares are painted again a few a frame, the old ones drawn meanwhile, sheetsSince)
-  const key = `${kitWorld}|${groundLook ?? ''}|${scale.toFixed(4)}|${Math.round(depthView)}|${bankSig(banks)}`;
+  // (a sheet that arrived since is not in the key: those squares are painted again a few a frame, the old ones drawn meanwhile, sheetsSince.
+  // Nor are the scale and the view height (R-165.650): an eased zoom changed both every frame, every square was thrown away and the whole
+  // ground drawn live, 3-1's sky pull at 23.8 gradients a frame; each square keeps what it was painted at and is drawn scaled until the
+  // zoom holds, then painted again within the budget)
+  const dvNow = Math.round(depthView);
+  const key = `${kitWorld}|${groundLook ?? ''}|${bankSig(banks)}`;
   if (!chunks || chunks.key !== key || chunks.plats !== platforms) {
     releaseGroundChunks();
-    chunks = { key, plats: platforms, tiles: new Map(), order: [], epoch: new Map() };
+    chunks = { key, plats: platforms, tiles: new Map(), order: [], epoch: new Map(), at: new Map(), dv: new Map(), last: scale, lastDv: dvNow, ring: { cx0: NaN, cx1: NaN, cy0: NaN, cy1: NaN, epoch: -1, scale: 0, dv: NaN, whole: false } };
   }
   const c = chunks;
+  const held = Math.abs(scale - c.last) <= 1e-4 * scale && dvNow === c.lastDv;
+  c.last = scale;
+  c.lastDv = dvNow;
   const cx0 = Math.floor(view.x0 / CHUNK), cx1 = Math.floor(view.x1 / CHUNK);
   const cy0 = Math.floor(view.y0 / CHUNK), cy1 = Math.floor(view.y1 / CHUNK);
   let budget = CHUNK_BUDGET;
-  let missing = false;
+  let missing = 0;
   const stale: string[] = [];
   for (let cy = cy0; cy <= cy1; cy++)
     for (let cx = cx0; cx <= cx1; cx++) {
       const k = cx + ',' + cy;
       // (a square the phone took back is painted again)
       if (c.tiles.has(k) && !canvasLost(c.tiles.get(k), 'ground square')) {
-        // (an empty square, where no ground reaches, takes no sheet)
-        if (c.tiles.get(k) && c.epoch.get(k) !== sheetEpoch.n) stale.push(k);
+        // (an empty square, where no ground reaches, takes no sheet and has no scale)
+        if (c.tiles.get(k) && (c.epoch.get(k) !== sheetEpoch.n || (held && (c.at.get(k) !== scale || c.dv.get(k) !== dvNow)))) stale.push(k);
         continue;
       }
       if (budget-- <= 0) {
-        missing = true;
+        missing++;
         continue;
       }
       if (!c.tiles.has(k)) c.order.push(k);
       c.tiles.set(k, paintTile(platforms, banks, cx, cy, scale));
       c.epoch.set(k, sheetEpoch.n);
+      c.at.set(k, scale);
+      c.dv.set(k, dvNow);
     }
-  sheetsSince(c, stale, budget, (cx, cy) => paintTile(platforms, banks, cx, cy, scale));
+  let left = sheetsSince(c, stale, Math.max(0, budget), (cx, cy) => (c.dv.set(cx + ',' + cy, dvNow), paintTile(platforms, banks, cx, cy, scale)), scale);
   // (the oldest squares out of view go once too many are kept)
   const side = Math.ceil((CHUNK + 2 * CHUNK_PAD) * scale);
   const keep = Math.max(8, Math.floor(CHUNK_BYTES / (side * side * 4)));
   // (an empty square, where no ground reaches, costs nothing, so only painted ones count; the empty ones are capped at 400 entries)
   let painted = 0;
   for (const cv of c.tiles.values()) if (cv) painted++;
+  // (THE RING: with the budget this frame has left, the squares just OUTSIDE the view are painted before the view reaches them. A row
+  //  of squares is wider than the budget, so a row that scrolled in unpainted put the WHOLE ground on the screen live for a frame, 70
+  //  gradients and three frames' worth of drawing, at every 256 px the view travelled (3-1's sky, ENG-31FIX's layout 6). Only while the
+  //  zoom holds, and never drawn live: a square is missing now only after the view jumps. The memory cap holds: once it is full (it is,
+  //  after any travel) a ring square takes the place of the oldest square FARTHER off than the ring, and where the view and its ring
+  //  alone fill the cap the ring stops there)
+  //  (a ring that is whole is not looked at again until the view moves a square, a sheet arrives or the zoom changes: no keys are made
+  //  for it on the frames between)
+  const R = c.ring;
+  if (R.cx0 !== cx0 || R.cx1 !== cx1 || R.cy0 !== cy0 || R.cy1 !== cy1 || R.epoch !== sheetEpoch.n || R.scale !== scale || R.dv !== dvNow) {
+    R.cx0 = cx0; R.cx1 = cx1; R.cy0 = cy0; R.cy1 = cy1; R.epoch = sheetEpoch.n; R.scale = scale; R.dv = dvNow;
+    R.whole = false;
+  }
+  if (held && missing === 0 && !R.whole) {
+    // (whole: every square of it looked at with budget to spare, or the cap has no room left to make)
+    R.whole = left > 0;
+    ring: for (let cy = cy0 - CHUNK_RING; cy <= cy1 + CHUNK_RING; cy++)
+      for (let cx = cx0 - CHUNK_RING; cx <= cx1 + CHUNK_RING; cx++) {
+        if (cy >= cy0 && cy <= cy1 && cx >= cx0 && cx <= cx1) continue;
+        const k = cx + ',' + cy;
+        const old = c.tiles.get(k);
+        // (an empty square is known for good; a painted one is painted again only if a sheet arrived since or the zoom has changed)
+        if (c.tiles.has(k) && (!old || (c.epoch.get(k) === sheetEpoch.n && c.at.get(k) === scale && c.dv.get(k) === dvNow))) continue;
+        if (left <= 0) { R.whole = false; break ring; }
+        if (!old && painted >= keep) {
+          if (!dropFarSquare(c, cx0 - CHUNK_RING, cx1 + CHUNK_RING, cy0 - CHUNK_RING, cy1 + CHUNK_RING)) break ring;
+          painted--;
+        }
+        if (!c.tiles.has(k)) c.order.push(k);
+        const cv = paintTile(platforms, banks, cx, cy, scale);
+        c.tiles.set(k, cv);
+        c.epoch.set(k, sheetEpoch.n);
+        c.at.set(k, scale);
+        c.dv.set(k, dvNow);
+        if (old) freeTile(old);
+        else if (cv) painted++;
+        // (an empty square took no painting: it is not charged to the budget)
+        if (cv) left--;
+      }
+  }
   for (let i = 0; i < c.order.length && (painted > keep || c.order.length > 400); ) {
     const k = c.order[i];
     const cv = c.tiles.get(k);
@@ -2035,15 +2270,30 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
     freeTile(cv);
     c.tiles.delete(k);
     c.epoch.delete(k);
+    c.at.delete(k);
+    c.dv.delete(k);
     c.order.splice(i, 1);
   }
-  if (missing) return false;
-  const px = CHUNK * scale;
-  const pad = CHUNK_PAD * scale;
+  // (a square never painted yet: only those squares are drawn live this frame, clipped to them; a square with a tile at any scale is never
+  // drawn live, R-165.650)
+  if (missing > 0) {
+    ctx.save();
+    ctx.beginPath();
+    for (let cy = cy0; cy <= cy1; cy++)
+      for (let cx = cx0; cx <= cx1; cx++) if (!c.tiles.has(cx + ',' + cy)) ctx.rect(cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
+    ctx.clip();
+    // (the whole view, as the live ground always was: its darkening with depth is by the view; the clip keeps it to the unpainted squares)
+    if (groundLook === 'bough') drawBoughGround(ctx, banks, boughJoins, view);
+    else drawGround(ctx, platforms, banks, view);
+    ctx.restore();
+  }
   for (let cy = cy0; cy <= cy1; cy++)
     for (let cx = cx0; cx <= cx1; cx++) {
-      const cv = c.tiles.get(cx + ',' + cy);
-      if (cv) ctx.drawImage(cv, pad, pad, px, px, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
+      const k = cx + ',' + cy;
+      const cv = c.tiles.get(k);
+      if (!cv) continue;
+      const s = c.at.get(k) ?? scale;
+      ctx.drawImage(cv, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
     }
   return true;
 }
@@ -2074,6 +2324,16 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
   drawGround(g, platforms, banks, { x0: x - CHUNK_PAD - 300, x1: x + CHUNK + CHUNK_PAD + 300, y0: y - CHUNK_PAD, y1: y + CHUNK + CHUNK_PAD + 4 });
   groundDepth = null;
   return cv;
+}
+
+/** a platform the branch loop may draw as a PERCH (drawPerchArt) over a climb's top: its own filter (R-165.687) */
+function perchable(p: Platform): boolean {
+  return !p.push && !p.art && p.height < 50 && (p.style === 'branch' || (ownKit() && thinKit(p)));
+}
+/** the climb `v`'s top carries the perch `p`: the branch loop's match (the climb's top under the piece, within 4; a short, sound piece:
+ *  a creaky limb keeps its own notched bough look, gen2/creak.ts). The climb loop ends such a climb at the perch's walk line (R-165.692) */
+function perchOver(v: { x: number; topY: number }, p: Platform): boolean {
+  return v.x >= p.x && v.x <= p.x + p.width && Math.abs(v.topY + 2 - p.y) < 4 && p.width <= 220 && p.type !== 'fragile';
 }
 
 /**
@@ -2113,13 +2373,18 @@ export function drawProtoScene(
   afterGround?.();
   // the climb trunks: the painted kapok trunk with its vine, stacked from the ground up to the branch it reaches
   const tf = frameOf('trunk').f;
+  // (each climb runs 30 px past its top, tucked up under the bough it reaches; a climb whose top carries a PERCH ends at the perch's walk
+  //  line: past it, the trunk's top showed over a short perch's rim, cut flat, a slab behind him on every short-topped perch, R-165.692.
+  //  Fungus shelves and roost boughs draw their own brackets and keep the tuck)
+  const perchTops = platforms.filter((p) => perchable(p) && p.style !== 'fungus_shelf' && p.style !== 'roost_branch');
   for (const v of vines) {
     // (a vine hanging down a cliff is not a trunk: its stage draws it)
     if (v.vineType !== 'tree_climb' || v.rope || v.x < view.x0 - 120 || v.x > view.x1 + 120) continue;
     // (a way up held down by a shut gate's bough is not there to see or take until the bough opens: vineField.ts ClusterGate.ways)
     if (v.off && !v.kit) continue;
     const bottom = (v as { bottomY?: number }).bottomY ?? v.topY + 300;
-    if (bottom + 14 < vy0 - 40 || v.topY - 30 > vy1 + 40) continue;
+    const top = perchTops.find((p) => perchOver(v, p))?.y ?? v.topY - 30;
+    if (bottom + 14 < vy0 - 40 || top > vy1 + 40) continue;
     // (a draped pair is a liana thrown over the bough, not a trunk: pairArt.ts)
     if (v.pair) {
       drawDrapedPair(ctx, v.x, v.topY, bottom, v.pair);
@@ -2146,18 +2411,18 @@ export function drawProtoScene(
     const end = cut ? cut.solid : bottom + 14;
     ctx.save();
     ctx.beginPath();
-    ctx.rect(v.x - tw, v.topY - 30, tw * 2, end - (v.topY - 30));
+    ctx.rect(v.x - tw, top, tw * 2, end - top);
     ctx.clip();
-    const vine = st.pillars && drawFallsPillar(ctx, v.x, tw, v.topY - 30, bottom + 14) ? trunkVine() : null;
+    const vine = st.pillars && drawFallsPillar(ctx, v.x, tw, top, bottom + 14) ? trunkVine() : null;
     // (the pieces stay where they were, counted up from the ground; only those on screen are drawn)
     const pieces = (y0: number, y1: number) => {
-      for (let y = bottom + 10 - th; y > v.topY - 30 - th; y -= th - 6) {
+      for (let y = bottom + 10 - th; y > top - th; y -= th - 6) {
         if (y > Math.min(vy1 + 20, y1) || y + th < Math.max(vy0 - 20, y0)) continue;
         if (vine) ctx.drawImage(vine, v.x - tw / 2, y, tw, th);
         else blit(ctx, 'trunk', v.x - tw / 2, y, tw, th);
       }
     };
-    pieces(v.topY - 30, end);
+    pieces(top, end);
     ctx.restore();
     // (its fading foot: baked once, the pole's own pieces under a soft gradient, then one draw a frame: strips drawn one by one showed
     //  seams between them against the white water)
@@ -2173,7 +2438,7 @@ export function drawProtoScene(
         if (!c2) return null;
         c2.scale(k, k);
         c2.translate(-(v.x - tw), -end);
-        for (let y = bottom + 10 - th; y > v.topY - 30 - th; y -= th - 6) {
+        for (let y = bottom + 10 - th; y > top - th; y -= th - 6) {
           if (y > end + DRESS_FOOT.fade || y + th < end) continue;
           if (vine) c2.drawImage(vine, v.x - tw / 2, y, tw, th);
           else blit(c2, 'trunk', v.x - tw / 2, y, tw, th);
@@ -2233,14 +2498,21 @@ export function drawProtoScene(
   // (a draped pair hangs over a plain bough: no kapok perch at its top, pairArt.ts)
   const tops = vines.filter((v) => v.vineType === 'tree_climb' && !v.rope && !v.pair && !v.field);
   for (const p of platforms) {
-    if (!vis(p) || p.push || p.art || p.height >= 50 || (p.style !== 'branch' && !(ownKit() && thinKit(p)))) continue;
+    if (!vis(p) || !perchable(p)) continue;
     // (World 8's fungus steps and knot perches: the painted brackets, w8FungusArt.ts)
+    // (World 3's glowing grotto caps on the shelf hops, their stalks grown down to whatever is under them: w3CapsArt.ts)
+    if (p.style === 'fungus_shelf' && kitWorld === 3) {
+      const sx = capBox(p).stalkX;
+      let floor: number | undefined;
+      for (const q of platforms) if (q !== p && !q.broken && q.y > p.y + 20 && q.x <= sx && q.x + q.width >= sx && (floor === undefined || q.y < floor)) floor = q.y;
+      if (drawW3Cap(ctx, p, floor)) continue;
+    }
     if (p.style === 'fungus_shelf' && drawW8Fungus(ctx, p)) continue;
     if (p.style === 'roost_branch' && drawRoostBough(ctx, p)) continue;
-    const trunk = tops.find((v) => v.x >= p.x && v.x <= p.x + p.width && Math.abs(v.topY + 2 - p.y) < 4);
-    // (a creaky limb at a trunk's top keeps its own notched look: drawn as a perch it read as a sound branch, gen2/creak.ts)
-    if (trunk && p.width <= 220 && p.type !== 'fragile') {
-      drawPerchArt(ctx, trunk.x, p.y, p.x + p.width);
+    // (a creaky limb at a trunk's top keeps its own notched look: drawn as a perch it read as a sound branch, gen2/creak.ts; perchOver)
+    const trunk = tops.find((v) => perchOver(v, p));
+    if (trunk) {
+      drawPerchArt(ctx, trunk.x, p.y, p.x + p.width, p.x, p, trunk.bottomY ?? trunk.topY + 300);
       continue;
     }
     // (World 7's crumbling tiles: Matt's painted crumble frames, crumbleArt.ts; their falling pieces are zoneArt's drawCrumbleTiles)
@@ -2276,6 +2548,10 @@ export function drawProtoScene(
   }
   // (a narrow bank standing alone: its post, over the cut pieces and rocks, under what rests on it: livePostArt.ts, R-165.440)
   if (!bough) drawLivePosts(ctx, narrowPosts(platforms), view);
+  // (a hollow whose piece names its hurt floor's art, in a world with no pit painter of its own: its thorn bed or moss, hurtBeds.ts. Drawn
+  // after the shelves: a wall-less bed's piece IS the world's shelf (pipeline.ts, NO BED FLOATS), and drawn under it Easy's moss hid behind
+  // the slab, a plain shelf that sets him back (ENG-THORN box 4's stills). World 1's hollows name no art here: nothing drawn for them)
+  drawHurtBeds(ctx, platforms, view);
   void trees;
   return true;
 }

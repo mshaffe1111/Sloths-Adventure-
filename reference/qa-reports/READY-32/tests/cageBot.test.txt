@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: the bank cage: every bot stops at it, punches it open, and the little one joins his line (2-3 gen2 row, seeds 1-3)
+ok 1 - the bank cage: every bot stops at it, punches it open, and the little one joins his line (2-3 gen2 row, seeds 1-3)
+  ---
+  duration_ms: 3724.863938
+  type: 'test'
+  ...
+# Subtest: the bank cage, skill off (the plant): he walks past it and the run ends at the sealed door with nobody home
+ok 2 - the bank cage, skill off (the plant): he walks past it and the run ends at the sealed door with nobody home
+  ---
+  duration_ms: 1132.89887
+  type: 'test'
+  ...
+# Subtest: the mooring post: he climbs the post, punches its cage open from the vine, and the pup joins the line (seeds 1-3)
+ok 3 - the mooring post: he climbs the post, punches its cage open from the vine, and the pup joins the line (seeds 1-3)
+  ---
+  duration_ms: 3412.972811
+  type: 'test'
+  ...
+# Subtest: the mooring post, skill off (the plant): the post cage stays shut
+ok 4 - the mooring post, skill off (the plant): the post cage stays shut
+  ---
+  duration_ms: 195.272508
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9632.956657
+EXIT 0

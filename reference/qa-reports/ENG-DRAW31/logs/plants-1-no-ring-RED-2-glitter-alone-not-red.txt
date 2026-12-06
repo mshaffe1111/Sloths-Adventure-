@@ -1,0 +1,54 @@
+== head 3258bec99, PLANT 1: no ring (CHUNK_RING = 0): PERF_LAYOUT=6 3-1-sky ==
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+draw check: 3-1-sky at q0, upright and sideways, 4 spots each, listed layout 6
+[port 20:05:43] 3-1-sky port retrying after clock.runFor: Target crashed 
+[land 20:06:40] 3-1-sky land 295s 4 spots, 33 counted frames, 198 sites 
+[port 20:08:19] 3-1-sky port 397s 4 spots, 32 counted frames, 175 sites 
+
+✓ 3-1-sky port
+  note shrunkOver2_5x 7.00 at spot 0 (x 601) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 4.59/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+✗ 3-1-sky land
+  ✗ gradients 8.75 at spot 1 (x 490) > limit 2
+      src/game/groundPaint.ts:230 (depthBand) 1.03/frame  | const gr = bottom > y0 && typeof ctx.createLinearGradient === 'function' ? ctx.createLinea
+      src/game/protoArt.ts:1316 (drawBankArt) 1.00/frame  | const gr = ctx.createLinearGradient(0, bottom - UNDER_SHADE, 0, bottom);
+      src/game/protoArt.ts:1650 (pitShade) 0.06/frame  | const h = ctx.createLinearGradient(a, 0, b, 0);
+      src/game/protoArt.ts:1633 (pitShade) 0.03/frame  | const g = ctx.createLinearGradient(0, o.top, 0, y1);
+  ✗ drawImageScreens 8.09 at spot 1 (x 490) > limit 7.5
+      src/game/scenery.ts:2085 (drawFitted) 2.17/frame  | if (sw > 0 && sh2 > 0) ctx.drawImage(cv, sx, sy, sw, sh2, (dx + sx * r) / k, (y0 + sy * r)
+      src/game/protoArt.ts:2296 (drawGroundChunks) 1.00/frame  | ctx.drawImage(cv, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHU
+      src/game/zoneArt.ts:774 (drawDarkness) 1.00/frame  | ctx.drawImage(darkCanvas, 0, 0, cw, ch, 0, 0, vw, vh);
+      src/game/glowSkyArt.ts:73 (drawGlowSky) 0.95/frame  | ctx.drawImage(b.c, (x0 - sky.x0) * b.k, (y0 - sky.top) * b.k, (x1 - x0) * b.k, (y1 - y0) *
+      src/game/scenery.ts:1510 (lanePool) 0.39/frame  | ctx.drawImage(poolSprite(col, a), hs.x - rx, hs.y - 36 - ry, rx * 2, ry * 2);
+  note shrunkOver2_5x 12.00 at spot 2 (x 133) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 6.64/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.24/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+FAIL: 2 breach(es) (443 s; raw results in /tmp/drawcheck-fR3XVk)
+EXIT 1
+== PLANT 2: the cloud's glitter always from its largest copy (zoneArt.ts drawCloud): PERF_LAYOUT=4 3-1 ==
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+draw check: 3-1 at q0, upright and sideways, 4 spots each, listed layout 4
+[port 20:11:25] 3-1 port 141s 4 spots, 30 counted frames, 143 sites 
+[land 20:11:29] 3-1 land 150s 4 spots, 32 counted frames, 147 sites 
+
+✓ 3-1 port
+  note shrunkOver2_5x 15.29 at spot 2 (x 50) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 3.43/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/zoneArt.ts:206 (drawCloud) 1.70/frame  | ctx.drawImage(pickGlow(copies, 0), x - r, y - r, r * 2, r * 2);
+✓ 3-1 land
+  note shrunkOver2_5x 25.00 at spot 2 (x 50) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 5.50/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/zoneArt.ts:206 (drawCloud) 3.25/frame  | ctx.drawImage(pickGlow(copies, 0), x - r, y - r, r * 2, r * 2);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.25/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (190 s; raw results in /tmp/drawcheck-chvUQN)
+EXIT 0
+== restored: 0 files changed ==
+Sat Dec  5 15:11:30 EST 2026

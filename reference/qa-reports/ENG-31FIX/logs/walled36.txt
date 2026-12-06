@@ -1,0 +1,27 @@
+roll 36: seed 44243, 212 pieces, width 1280
+  #110 x 304-493 y 7056 h 24 solid
+  #43 x 493-698 y 7056 h 24 solid
+  #44 x 824-1162 y 7056 h 24 solid
+  #113 x 1162-1280 y 7056 h 24 solid
+  #45 x 698-824 y 7126 h 24 solid
+  #202 x 0-69 y 7343 h 24 solid
+  #178 x 69-190 y 7343 h 24 solid
+  #166 x 190-379 y 7343 h 24 solid
+  #112 x 379-559 y 7343 h 24 solid
+  #114 x 559-764 y 7343 h 24 solid
+  #115 x 764-938 y 7343 h 24 solid
+  #46 x 959-1208 y 7407 h 24 solid
+  #116 x 1208-1280 y 7407 h 24 solid
+  #192 x 76-265 y 7516 h 24 solid
+  #167 x 265-445 y 7516 h 24 solid
+  #47 x 725-948 y 7521 h 24 solid
+  #119 x 0-80 y 7653 h 24 solid
+  #49 x 80-492 y 7653 h 90 solid
+  #48 x 492-707 y 7653 h 24 solid
+  #117 x 707-1062 y 7653 h 24 solid
+  #118 x 611-791 y 7826 h 24 solid
+  vine #14 x 513 6775-7056 tree_climb
+  vine #15 x 1188 7056-7407 tree_climb
+  vine #16 x 54 7653-8000 tree_climb
+  corners: (513,7056) (1162,7056) (1188,7056) (1188,7407) (492,7653) (80,7653) (54,7653)
+  wood at y 7407: 959-1280; walledEnd left true right false

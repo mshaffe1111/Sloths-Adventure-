@@ -1,0 +1,4 @@
+registrycheck 3-1: 2 missing
+  drawcheck   tools/perf/limits.json "scenarios" does not list "3-1" (drawcheck never plays it; D51)
+  flown       its row is not judged (no `judged` scope): it lays to the unflown reach (reach.unflown). Fly it: FLIGHT_STAGE=3-1 npx tsx reference/specs/sims/flight.ts normal all
+EXIT 1

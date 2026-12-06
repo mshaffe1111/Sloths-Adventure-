@@ -1,0 +1,19 @@
+// the stage Play builds for layout variant v (the game's own generateStage; in a process with no list in memory: the stand-in), Easy and
+// Normal: the wood touching the thorn storey's second bed on its right, and the vine beside it
+const R = process.argv[2].replace(/\/?$/, '/');
+await import(R + 'src/game/headlessDom.ts');
+const { generateAllLevels } = await import(R + 'src/game/worldsData.ts');
+const { generateStage, setLayoutVariant } = await import(R + 'src/game/stageGenerator.ts');
+const { easyStage } = await import(R + 'src/game/easyMode.ts');
+const { withGoals } = await import(R + 'src/game/goals.ts');
+const c = generateAllLevels().find((l: any) => l.id === '3-1' && !l.secret)!;
+for (const v of (process.argv[3] ?? '1').split(',').map(Number)) for (const d of ['easy', 'normal']) {
+  setLayoutVariant(v);
+  let st: any;
+  try { st = d === 'easy' ? easyStage(withGoals(generateStage({ ...c, unlocked: true }, 'easy'))) : withGoals(generateStage({ ...c, unlocked: true }, 'normal')); } catch (e) { console.log(`variant ${v} ${d}: THREW ${String((e as Error).message).slice(0, 300)}`); setLayoutVariant(null); continue; }
+  setLayoutVariant(null);
+  const P = st.platforms, beds = P.filter((q: any) => q.pit === 'hurt').sort((a: any, b: any) => a.y - b.y).slice(0, 2).sort((a: any, b: any) => b.x - a.x), bed = beds[0];
+  const right = P.filter((q: any) => q !== bed && q.type === 'solid' && Math.abs(q.y - bed.y) <= 1 && q.x >= bed.x + bed.width - 2).map((q: any) => `${q.x}..${q.x + q.width}`);
+  const vine = (st.vines ?? []).filter((w: any) => w.topY < bed.y - 20 && w.bottomY >= bed.y - 2 && w.x > bed.x).sort((a: any, b: any) => a.x - b.x)[0];
+  console.log(`variant ${v} ${d}: seed ${st.gen2?.seed} rerolls ${st.gen2?.rerolls} errors ${(st.gen2?.errors ?? []).length}; bed ${bed.x}..${bed.x + bed.width} @${bed.y}; wood on its right ${right.join(' , ')}; vine ${vine ? `x ${Math.round(vine.x)} ${Math.round(vine.topY)}..${Math.round(vine.bottomY)}` : 'none'}`);
+}

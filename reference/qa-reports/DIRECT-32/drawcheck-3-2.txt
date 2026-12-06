@@ -1,0 +1,29 @@
+draw check: 3-2 at q0, upright and sideways, 4 spots each
+[port 02:37:59] 3-2 port 45s 4 spots, 32 counted frames, 112 sites 
+[land 02:38:00] 3-2 land 44s 4 spots, 32 counted frames, 126 sites 
+
+✓ 3-2 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.67 (limit 7.5)
+    drawImageCalls 116.00 (limit 400)
+    fillStrokeCalls 318.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 3-2 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.59 (limit 7.5)
+    drawImageCalls 206.00 (limit 400)
+    fillStrokeCalls 739.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 7.00 (limit 32)
+  note shrunkOver2_5x 7.00 at spot 0 (x 500) (reported; fails over 32)
+      src/game/envPlants.ts:70 (glowDot) 2.50/frame  | ctx.drawImage(pic, x - rad, y - rad, rad * 2, rad * 2);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+PASS (63 s; raw results in /tmp/drawcheck-vMghKI)
+EXIT 0

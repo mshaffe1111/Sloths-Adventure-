@@ -1,0 +1,89 @@
+TAP version 13
+# Subtest: the kit: every World 3 art row it names is in the World 3 inventory, in game, usable and in scale with Pokey (R-165.107)
+ok 1 - the kit: every World 3 art row it names is in the World 3 inventory, in game, usable and in scale with Pokey (R-165.107)
+  ---
+  duration_ms: 8.151436
+  type: 'test'
+  ...
+# Subtest: the cast rows: World 3's ocelot and jaguar, each a creature kit animal (predators/world3.ts) with Worlds 6-8's body
+ok 2 - the cast rows: World 3's ocelot and jaguar, each a creature kit animal (predators/world3.ts) with Worlds 6-8's body
+  ---
+  duration_ms: 1.10067
+  type: 'test'
+  ...
+# Subtest: the listed row: 3-1 listed on World 3's kit going down; the game reads it (LISTED, the plan travels down, the hand-built 3-1 lifted)
+ok 3 - the listed row: 3-1 listed on World 3's kit going down; the game reads it (LISTED, the plan travels down, the hand-built 3-1 lifted)
+  ---
+  duration_ms: 1.127864
+  type: 'test'
+  ...
+# Subtest: 3-1 rolls BY NUMBER in this process (tools/engine/byNumber.ts): layout numbers 1 and 2 build two rolls of their own, neither the stand-in; PLANTED: with its stand-in back, both build the stand-in
+ok 4 - 3-1 rolls BY NUMBER in this process (tools/engine/byNumber.ts): layout numbers 1 and 2 build two rolls of their own, neither the stand-in; PLANTED: with its stand-in back, both build the stand-in
+  ---
+  duration_ms: 24371.005162
+  type: 'test'
+  ...
+# Subtest: the way DOWN: readied, the game builds 3-1 on gen2 storey under storey, the shrine on the grotto floor far below the start
+ok 5 - the way DOWN: readied, the game builds 3-1 on gen2 storey under storey, the shrine on the grotto floor far below the start
+  ---
+  duration_ms: 163148.611984
+  type: 'test'
+  ...
+# Subtest: every roll of the draft is clean on both settings (gen2 verdicts and levelCheck), two minutes or more for a quick player
+ok 6 - every roll of the draft is clean on both settings (gen2 verdicts and levelCheck), two minutes or more for a quick player
+  ---
+  duration_ms: 11514.175678
+  type: 'test'
+  ...
+# Subtest: the last flag is within 2000 px of way of the shrine, the floor's walk to it measured (tower.ts routeAt, down) and a spot
+ok 7 - the last flag is within 2000 px of way of the shrine, the floor's walk to it measured (tower.ts routeAt, down) and a spot
+  ---
+  duration_ms: 34840.30744
+  type: 'test'
+  ...
+# Subtest: head room on the way down: no piece of 24 listed rolls (both settings) has wood across it less than his body over it, none refused for a blind drop (ENG-DOWNBOT)
+ok 8 - head room on the way down: no piece of 24 listed rolls (both settings) has wood across it less than his body over it, none refused for a blind drop (ENG-DOWNBOT)
+  ---
+  duration_ms: 28.002639
+  type: 'test'
+  ...
+# Subtest: PLANTED: head room knows only a World 3 cap on its own shelf: a 70 px piece of wood 30 px over a shelf, or a cap over another shelf, is caught
+ok 9 - PLANTED: head room knows only a World 3 cap on its own shelf: a 70 px piece of wood 30 px over a shelf, or a cap over another shelf, is caught
+  ---
+  duration_ms: 0.340664
+  type: 'test'
+  ...
+# Subtest: a catch crosses a vine: going down no wood lies across a climb vine; the vine stops ON the catch, whose ends hand him on within TOWER.see (the lead's ruling (b), ENG-DOWNBOT)
+ok 10 - a catch crosses a vine: going down no wood lies across a climb vine; the vine stops ON the catch, whose ends hand him on within TOWER.see (the lead's ruling (b), ENG-DOWNBOT)
+  ---
+  duration_ms: 10.916666
+  type: 'test'
+  ...
+# Subtest: a catch hands on to its storey: going down, a stopped vine's catch is never run on over ALL of its storey; off one of its ends he lands on that storey, so its leg is never skipped (the lead's ruling on LAY finding 2, ENG-DOWNBOT)
+ok 11 - a catch hands on to its storey: going down, a stopped vine's catch is never run on over ALL of its storey; off one of its ends he lands on that storey, so its leg is never skipped (the lead's ruling on LAY finding 2, ENG-DOWNBOT)
+  ---
+  duration_ms: 20.01801
+  type: 'test'
+  ...
+# Subtest: every piece of the draft is drawn by World 3's painted kit (terrain.ts footingsFor, world 3), none by World 1's cut art
+ok 12 - every piece of the draft is drawn by World 3's painted kit (terrain.ts footingsFor, world 3), none by World 1's cut art
+  ---
+  duration_ms: 47.791706
+  type: 'test'
+  ...
+# Subtest: PLANTED: a piece drawn as a bounce that is no World 3 cap on its shelf, or a cap with no World 3 frame, is caught
+ok 13 - PLANTED: a piece drawn as a bounce that is no World 3 cap on its shelf, or a cap with no World 3 frame, is caught
+  ---
+  duration_ms: 0.782485
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 234728.815064
+EXIT 0

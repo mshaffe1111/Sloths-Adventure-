@@ -1,0 +1,1123 @@
+diff --git a/src/game/art/catalogMerge.test.ts b/src/game/art/catalogMerge.test.ts
+new file mode 100644
+index 000000000..11452b63e
+--- /dev/null
++++ b/src/game/art/catalogMerge.test.ts
+@@ -0,0 +1,88 @@
++/**
++ * The merge guard (R-165.687, the lead 12-03, ENG-PERCH-e step 2): `python3 tools/art/catalog_master.py --merge` rebuilds
++ * reference/art/CATALOG-MASTER.csv from its parts (A: catalog-cut.csv, B1-B4: catalog-game-B<n>.csv). The lead's picks live only in
++ * the master: each perch row's `meets` (how its frame meets its climb) and the pokey_scale of a row whose scale_basis starts "lead's
++ * pick" (W9's 4.27 among them). A re-merge must CARRY both, never drop the column nor recompute a picked scale, or the next merge undoes
++ * the pick and --emit ships the old sizes. Read by BEHAVIOUR: a scratch root holds the tool, the hero sprite it reads Pokey's height from,
++ * and parts made of the real master's perch rows (each row in the part its `part` cell names); the master there is those rows as they
++ * stand. After --merge, every such row's meets and every picked row's pokey_scale, scale_ok and scale_basis are the same, byte for byte.
++ * RED on 5bf012428's tool (meets dropped, W9 back to its painter's 1.80), GREEN on the fix.
++ */
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { spawnSync } from 'node:child_process';
++import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { join } from 'node:path';
++
++const ROOT = join(import.meta.dirname, '..', '..', '..');
++
++/** RFC 4180 rows (quoted cells may hold commas, quotes and line breaks) */
++function parseCsv(text: string): string[][] {
++  const rows: string[][] = [];
++  let row: string[] = [], cell = '', q = false;
++  for (let i = 0; i < text.length; i++) {
++    const ch = text[i];
++    if (q) {
++      if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (ch === '"') q = false; else cell += ch;
++    } else if (ch === '"') q = true;
++    else if (ch === ',') { row.push(cell); cell = ''; }
++    else if (ch === '\n' || ch === '\r') {
++      if (ch === '\r' && text[i + 1] === '\n') i++;
++      row.push(cell); rows.push(row); row = []; cell = '';
++    } else cell += ch;
++  }
++  if (cell || row.length) { row.push(cell); rows.push(row); }
++  return rows;
++}
++const cellOut = (s: string) => (/[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
++const toCsv = (rows: string[][]) => rows.map((r) => r.map(cellOut).join(',')).join('\r\n') + '\r\n';
++const byId = (rows: string[][]) => {
++  const [head, ...body] = rows;
++  return { head, rows: new Map(body.filter((r) => r.length > 1).map((r) => [r[0], Object.fromEntries(head.map((h, i) => [h, r[i] ?? '']))])) };
++};
++
++test("--merge carries the lead's picks: every perch row's meets and a picked pokey_scale survive a re-merge byte for byte", () => {
++  const master = byId(parseCsv(readFileSync(join(ROOT, 'reference/art/CATALOG-MASTER.csv'), 'utf8')));
++  assert.ok(master.head.includes('meets'), 'the master has no meets column to guard');
++  const kept = [...master.rows.values()].filter((r) => (r.meets ?? '').trim());
++  const picked = [...master.rows.values()].filter((r) => (r.scale_basis ?? '').startsWith("lead's pick"));
++  assert.ok(kept.length >= 9, `the master's meets rows: ${kept.length} (the perch rows, 9 on 81b743465)`);
++  assert.ok(picked.some((r) => r.id === 'game/kits/w9#perch' && r.pokey_scale === '4.27'), "W9's picked 4.27 is not in the master to guard");
++  const fixture = [...new Map([...kept, ...picked].map((r) => [r.id, r])).values()];
++  const dir = mkdtempSync(join(tmpdir(), 'catmerge-'));
++  try {
++    mkdirSync(join(dir, 'tools/art'), { recursive: true });
++    mkdirSync(join(dir, 'reference/art'), { recursive: true });
++    mkdirSync(join(dir, 'src/game'), { recursive: true });
++    mkdirSync(join(dir, 'src/assets'), { recursive: true });
++    copyFileSync(join(ROOT, 'tools/art/catalog_master.py'), join(dir, 'tools/art/catalog_master.py'));
++    copyFileSync(join(ROOT, 'src/game/heroSprite.ts'), join(dir, 'src/game/heroSprite.ts'));
++    // the parts: each fixture row in the part its master row came from, with the parts' own columns (the master's first ones, up to `part`)
++    const partCols = master.head.slice(0, master.head.indexOf('part'));
++    const parts: Record<string, string> = { A: 'catalog-cut.csv', B1: 'catalog-game-B1.csv', B2: 'catalog-game-B2.csv', B3: 'catalog-game-B3.csv', B4: 'catalog-game-B4.csv' };
++    for (const [p, file] of Object.entries(parts)) {
++      writeFileSync(join(dir, 'reference/art', file), toCsv([partCols, ...fixture.filter((r) => r.part === p).map((r) => partCols.map((c) => r[c] ?? ''))]));
++    }
++    assert.ok(fixture.every((r) => r.part in parts), `a fixture row from an unknown part: ${fixture.map((r) => r.part).join(' ')}`);
++    // the master there: the fixture rows as they stand now
++    writeFileSync(join(dir, 'reference/art/CATALOG-MASTER.csv'), toCsv([master.head, ...fixture.map((r) => master.head.map((c) => r[c] ?? ''))]));
++    const run = spawnSync('python3', [join(dir, 'tools/art/catalog_master.py'), '--merge'], { cwd: dir, encoding: 'utf8' });
++    assert.ok(/master rows \d+/.test(run.stdout ?? ''), `the merge did not finish (exit ${run.status}):\n${run.stdout}\n${run.stderr}`);
++    const after = byId(parseCsv(readFileSync(join(dir, 'reference/art/CATALOG-MASTER.csv'), 'utf8')));
++    assert.equal(after.rows.size, fixture.length, 'the merge wrote a different set of rows than its parts hold');
++    const lost: string[] = [];
++    if (!after.head.includes('meets')) lost.push('the merged master has no meets column');
++    const cell = (id: string, k: string) => (!after.rows.has(id) ? '(no row)' : after.head.includes(k) ? after.rows.get(id)![k] : '(no cell)');
++    for (const r of kept) if (cell(r.id, 'meets') !== r.meets) lost.push(`${r.id}: meets "${r.meets}" -> "${cell(r.id, 'meets')}"`);
++    for (const r of picked) {
++      for (const k of ['pokey_scale', 'scale_ok', 'scale_basis']) {
++        const now = cell(r.id, k);
++        if (now !== r[k]) lost.push(`${r.id}: ${k} "${r[k]}" -> "${now}" (a picked scale recomputed)`);
++      }
++    }
++    assert.deepEqual(lost, [], `${lost.length} of the lead's picks lost by a re-merge:\n${lost.join('\n')}`);
++  } finally {
++    rmSync(dir, { recursive: true, force: true });
++  }
++});
+diff --git a/src/game/art/inventory.ts b/src/game/art/inventory.ts
+index 78eeac22d..1ce9f7885 100644
+--- a/src/game/art/inventory.ts
++++ b/src/game/art/inventory.ts
+@@ -8,6 +8,7 @@
+  * Matt, 11-11: made things (sawn, carved, built) are never World 1 art; `byWorld(1, ...)` leaves them out unless `includeMade`.
+  */
+ 
++import feetFile from './inventory/feet.json';
+ export type Layer =
+   | 'platform' | 'step' | 'soft landing' | 'climb' | 'danger look' | 'decor near' | 'decor mid' | 'backdrop'
+   // a support (a pole or post that holds a bough or plank up; he does not stand on it): no scale cap (the lead, 11-14, ART-678b)
+@@ -153,6 +154,29 @@ export class Inventory {
+   }
+ }
+ 
++/** a frame's footing in its own pixels (the inventory's walk_y, walk_x0, walk_x1): where a painter puts the line he walks on */
++export interface FrameFoot {
++  y: number; x0: number; x1: number;
++  /** the tallest it may be drawn, in world units: its row's scale against Pokey (pokey_scale x Pokey's height, R-165.107); null: none */
++  maxH: number | null;
++  /** how the frame meets its climb (feet.json's meets, the lead's pick 12-03): 'front', the body over the climb's top fading into it;
++   *  'behind' (or no cell), the climb's opaque picture cut out of the body (R-165.687 rule c) */
++  meets: 'front' | 'behind';
++}
++const FEET = feetFile as unknown as InventoryFile;
++const feetRows = new Inventory(FEET).rows;
++/**
++ * The footing of frame `frame` of sheet `file` (repo path, e.g. 'src/assets/kits/w3.webp'), from inventory/feet.json: the few rows a
++ * painter places by their footing as it draws (R-165.687: every world sheet's perch), emitted with the world files and read with no wait.
++ * Null when the catalog gives it no walk line or span.
++ */
++export function frameFoot(file: string, frame: string): FrameFoot | null {
++  const r = feetRows.find((q) => q.file === file && (q.frame === frame || (q.frame ?? '').startsWith(`${frame} `)));
++  if (!r || r.walk_y === null || r.walk_x0 === null || r.walk_x1 === null || !(r.walk_x1 > r.walk_x0)) return null;
++  const meets = (r as unknown as { meets?: string | null }).meets === 'front' ? 'front' : 'behind';
++  return { y: r.walk_y, x0: r.walk_x0, x1: r.walk_x1, maxH: r.pokey_scale !== null ? r.pokey_scale * FEET.pokey_units : null, meets };
++}
++
+ // one loader a file, spelled out so the bundler gives each its own chunk and nothing else is pulled in
+ const FILES: Record<InventoryName, () => Promise<{ default: unknown }>> = {
+   w1: () => import('./inventory/w1.json'), w2: () => import('./inventory/w2.json'), w3: () => import('./inventory/w3.json'),
+diff --git a/src/game/climbTop.test.ts b/src/game/climbTop.test.ts
+new file mode 100644
+index 000000000..b7b16042e
+--- /dev/null
++++ b/src/game/climbTop.test.ts
+@@ -0,0 +1,94 @@
++// R-165.687 / R-165.692 (the lead, 12-03, ENG-PERCH-e): a climb trunk whose top carries a PERCH ends at its top. Every climb is drawn up
++// to 30 px past its top so it tucks up under the bough it reaches (protoArt.ts drawProtoScene's climb loop); under a perch whose frame
++// stands less than that over its walk line, the trunk's top showed above the perch's rim, cut flat by the clip: a slab behind Pokey on
++// every short-topped perch (W1 1-4's tan trunk top, W5 5-8, W3 3-1's stub, W4 4-2's pillar top = R-165.692, W9 9-1's ladder rails,
++// W10 10-1's post). Read by BEHAVIOUR on the real scene draw: every picture drawn is recorded with the clip in force, and the climb
++// trunk's pieces (its frame) are read where they SHOW (box cut by clip). Under a perch (the branch loop's own match: the platform it
++// draws with drawPerchArt), no trunk piece shows above the walk line. Under a wide bough, and under a creaky (fragile) limb, the trunk
++// still reaches 30 px past its top: the tuck holds. Every world with a perch frame. RED on 82fd17510 (the perch's climb drawn to its top
++// minus 30), GREEN on the fix.
++import './headlessDom.ts';
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { KIT_FRAMES } from './kitAtlasData.ts';
++import { PROTO_FRAMES } from './protoAtlasData.ts';
++import type { Platform } from './types.ts';
++
++const G = globalThis as unknown as Record<string, unknown>;
++G.Image ??= class {
++  onload: (() => void) | null = null;
++  width = 4096; height = 4096; naturalWidth = 4096; naturalHeight = 4096; complete = true;
++  src = '';
++  decode() { return Promise.resolve(); }
++  constructor() { setTimeout(() => this.onload?.(), 0); }
++};
++
++/** a 2D context that records every picture drawn (its source rect and its box in world px) and the clip in force */
++function recorder() {
++  type Box = { x0: number; x1: number; y0: number; y1: number };
++  const draws: Array<{ src: number[]; box: Box; clip: Box | null }> = [];
++  let m = { a: 1, d: 1, e: 0, f: 0 };
++  let clip: Box | null = null, path: Box | null = null;
++  const stack: Array<{ m: typeof m; clip: Box | null }> = [];
++  const g: Record<string, unknown> = {
++    save: () => void stack.push({ m: { ...m }, clip }),
++    restore: () => void ({ m, clip } = stack.pop() ?? { m, clip }),
++    translate: (x: number, y: number) => void (m = { ...m, e: m.e + m.a * x, f: m.f + m.d * y }),
++    scale: (x: number, y: number) => void (m = { ...m, a: m.a * x, d: m.d * y }),
++    setTransform: () => void (m = { a: 1, d: 1, e: 0, f: 0 }),
++    beginPath: () => void (path = null),
++    rect: (x: number, y: number, w: number, h: number) => void (path = { x0: m.e + m.a * x, x1: m.e + m.a * (x + w), y0: m.f + m.d * y, y1: m.f + m.d * (y + h) }),
++    clip: () => void (clip = path && clip ? { x0: Math.max(clip.x0, path.x0), x1: Math.min(clip.x1, path.x1), y0: Math.max(clip.y0, path.y0), y1: Math.min(clip.y1, path.y1) } : path ?? clip),
++    drawImage: (_src: unknown, ...a: number[]) => {
++      const [dx, dy, dw, dh] = a.length >= 8 ? a.slice(4) : a;
++      const xa = m.e + m.a * dx, xb = m.e + m.a * (dx + dw);
++      draws.push({ src: a.length >= 8 ? a.slice(0, 4) : [], box: { x0: Math.min(xa, xb), x1: Math.max(xa, xb), y0: m.f + m.d * dy, y1: m.f + m.d * (dy + dh) }, clip });
++    },
++  };
++  // (no getTransform: the ground's baked squares are not this test's business; the ground is then drawn live, as other ground tests do)
++  const ctx = new Proxy(g, { get: (t, k) => (k in t ? t[k as string] : k === 'getTransform' ? undefined : () => {}), set: (t, k, v) => ((t[k as string] = v), true) }) as unknown as CanvasRenderingContext2D;
++  return { ctx, draws };
++}
++
++const WORLDS = [1, ...Object.keys(KIT_FRAMES).map(Number).filter((w) => w !== 1 && KIT_FRAMES[w]?.perch)];
++const Y = 5891;
++const plat = (id: number, x: number, width: number, extra: Partial<Platform> = {}): Platform =>
++  ({ id, x, y: Y, width, height: 20, style: 'branch', ...extra }) as unknown as Platform;
++/** three climbs, each up to a platform at the same height: a perch (the branch loop's match: width <= 220, not fragile), a wide bough,
++ *  a creaky limb (fragile: drawn as a bough, not a perch) */
++const CASES = [
++  { name: 'a perch', p: plat(1, 195, 220), trunkX: 335, perch: true },
++  { name: 'a wide bough', p: plat(2, 900, 400), trunkX: 1100, perch: false },
++  { name: 'a creaky limb', p: plat(3, 1600, 200, { type: 'fragile' } as Partial<Platform>), trunkX: 1700, perch: false },
++];
++
++test('a climb whose top carries a perch ends at its top (no trunk above the walk line); every other climb keeps its 30 px tuck (R-165.687/.692)', async () => {
++  const { drawProtoScene, protoArtReady, setKitWorld } = await import('./protoArt.ts');
++  const misses: string[] = [];
++  let read = 0;
++  for (const w of WORLDS) {
++    setKitWorld(w);
++    for (let i = 0; i < 50 && !protoArtReady(); i++) await new Promise((r) => setTimeout(r, 5));
++    assert.ok(protoArtReady(), `World ${w}: the stubbed sheets loaded`);
++    const trunkRects = [PROTO_FRAMES.trunk, KIT_FRAMES[w]?.trunk].filter(Boolean).map((f) => [f!.x, f!.y, f!.w, f!.h].join(','));
++    const platforms = CASES.map((c) => c.p);
++    const vines = CASES.map((c) => ({ vineType: 'tree_climb', x: c.trunkX, topY: Y - 2, bottomY: Y + 440 }));
++    const { ctx, draws } = recorder();
++    drawProtoScene(ctx, platforms, [], vines, 0, { x0: 0, x1: 2000, y0: Y - 400, y1: Y + 600 }, { brokeAt: new Map(), movedAt: new Map() } as never);
++    for (const c of CASES) {
++      const tag = `W${w} ${c.name} (climb x ${c.trunkX})`;
++      // (the climb's trunk pieces: its frame's pictures drawn over the climb's x, where they show)
++      const shown = draws
++        .filter((d) => trunkRects.includes(d.src.join(',')) && d.box.x0 < c.trunkX && d.box.x1 > c.trunkX)
++        .map((d) => ({ y0: d.clip ? Math.max(d.box.y0, d.clip.y0) : d.box.y0, y1: d.clip ? Math.min(d.box.y1, d.clip.y1) : d.box.y1 }))
++        .filter((s) => s.y1 - s.y0 > 0.5);
++      if (!shown.length) { misses.push(`${tag}: no trunk piece drawn (nothing to read)`); continue; }
++      read++;
++      const top = Math.min(...shown.map((s) => s.y0));
++      if (c.perch && top < c.p.y - 0.5) misses.push(`${tag}: its trunk shows from y ${top.toFixed(1)}, ${(c.p.y - top).toFixed(1)} px above the perch's walk line ${c.p.y}`);
++      if (!c.perch && top > Y - 2 - 30 + 0.5) misses.push(`${tag}: its trunk stops at y ${top.toFixed(1)}, short of its 30 px tuck (${Y - 2 - 30})`);
++    }
++  }
++  assert.ok(read >= 3, 'no climb read');
++  assert.deepEqual(misses, [], `${misses.length} climb tops drawn wrong:\n${misses.join('\n')}`);
++});
+diff --git a/src/game/perchBody.test.ts b/src/game/perchBody.test.ts
+new file mode 100644
+index 000000000..7f1067496
+--- /dev/null
++++ b/src/game/perchBody.test.ts
+@@ -0,0 +1,241 @@
++// R-165.687 body rule (c), the lead's ruling 12-03 (ENG-PERCH-c): the perch frame's body runs down whole at its scale, drawn BEHIND what
++// it meets (the climb trunk under it); where it would end in open air (the climb's foot is below the frame's bottom) it fades over its
++// lower part, never cut flat in the air. Read by BEHAVIOUR, found by property (D151): every picture drawn into the scene is recorded, and
++// so is every offscreen canvas the painter bakes. A frame drawn straight from the sheet, solid, into the frame's lowest quarter or over the
++// climb trunk's core under the walk line is a miss; whatever of the frame shows there must come from a bake that fades it out to alpha 0
++// (a gradient mask) and cuts the trunk out of it. RED on 795933d73 (the frame drawn whole, solid, over the trunk), GREEN on the fix.
++// Held to the row's meets (ENG-PERCH-d, the lead's pick 12-03): a 'front' row is faded but NOT cut; a 'behind' row is cut (and faded).
++import './headlessDom.ts';
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { KIT_FRAMES } from './kitAtlasData.ts';
++import { PROTO_FRAMES } from './protoAtlasData.ts';
++import feet from './art/inventory/feet.json' with { type: 'json' };
++
++/** how each world's perch frame meets its climb, as its inventory row says (the lead's pick 12-03 on ENG-PERCH-d's mock: 'front' for
++ *  the stump-and-branch shape, the body in front of the trunk with no cut-out, its lower part fading into it; 'behind' for the rest) */
++const meetsOf = (w: number): string | null => {
++  const file = w !== 1 && KIT_FRAMES[w]?.perch ? `src/assets/kits/w${w}.webp` : 'src/assets/proto/props-atlas.webp';
++  const F = feet.cols.indexOf('file'), FR = feet.cols.indexOf('frame'), M = feet.cols.indexOf('meets');
++  const r = (feet.rows as unknown[][]).find((q) => q[F] === file && /^perch(\s|$)/.test(String(q[FR] ?? '')));
++  return M < 0 || !r ? null : (r[M] as string | null);
++};
++
++const WORLDS = [1, ...Object.keys(KIT_FRAMES).map(Number).filter((w) => w !== 1 && KIT_FRAMES[w]?.perch)];
++/** boxes as the stages lay them (perchscan: 70-220 wide, the climb's top 26-90 px in from the left end); the climb's foot far below */
++const BOXES = [
++  { x: 1165, w: 115, trunk: 1191, y: 2696 },
++  { x: 195, w: 220, trunk: 335, y: 5891 },
++];
++/** the climb trunk's painted core either side of its x (the trunk frame is drawn 84 wide; its bark is wider than this) */
++const CORE = 14;
++
++interface Bake { ops: Array<{ op: string; args: unknown[] }>; comp: string[]; stops: number[] }
++
++test('a perch frame whose body would end in open air is faded over its lower part and drawn behind the climb trunk (R-165.687 rule c)', async () => {
++  const G = globalThis as unknown as Record<string, unknown>;
++  const wasImage = G.Image;
++  const doc = G.document as Record<string, unknown>;
++  const wasCreate = doc.createElement;
++  const bakes = new Map<object, Bake>();
++  G.Image = class {
++    onload: (() => void) | null = null;
++    width = 4096; height = 4096; naturalWidth = 4096; naturalHeight = 4096; complete = true;
++    src = '';
++    decode() { return Promise.resolve(); }
++    constructor() { setTimeout(() => this.onload?.(), 0); }
++  };
++  // (every offscreen canvas the painter makes records what is drawn into it: its composite modes and its gradients' alpha stops)
++  doc.createElement = () => {
++    const rec: Bake = { ops: [], comp: [], stops: [] };
++    const c2 = new Proxy({} as Record<string, unknown>, {
++      get: (_t, k) => k === 'createLinearGradient'
++        ? () => ({ addColorStop: (_o: number, col: string) => void rec.stops.push(Number(/rgba\([^)]*,\s*([\d.]+)\)/.exec(col)?.[1] ?? 1)) })
++        : (...a: unknown[]) => void rec.ops.push({ op: String(k), args: a }),
++      set: (_t, k, v) => { if (k === 'globalCompositeOperation') rec.comp.push(String(v)); rec.ops.push({ op: `set:${String(k)}`, args: [v] }); return true; },
++    });
++    const cv = { width: 0, height: 0, style: {}, getContext: () => c2 };
++    bakes.set(cv, rec);
++    return cv;
++  };
++  const misses: string[] = [];
++  const phase: string[] = [];
++  try {
++    const { drawPerchArt, protoArtReady, setKitWorld } = await import('./protoArt.ts');
++    for (const w of WORLDS) {
++      setKitWorld(w);
++      for (let i = 0; i < 50 && !protoArtReady(); i++) await new Promise((r) => setTimeout(r, 5));
++      assert.ok(protoArtReady(), `World ${w}: the stubbed sheets loaded`);
++      const fr = w === 1 ? PROTO_FRAMES.perch : KIT_FRAMES[w].perch;
++      for (const b of BOXES) {
++        const calls: Array<{ a: unknown[]; clip: number[] | null; alpha: number }> = [];
++        let clip: number[] | null = null, pending: number[] | null = null, alpha = 1;
++        const stack: Array<[number[] | null, number]> = [];
++        const ctx = new Proxy({} as Record<string, unknown>, {
++          get: (_t, k) => {
++            if (k === 'drawImage') return (...a: unknown[]) => void calls.push({ a, clip, alpha });
++            if (k === 'rect') return (...a: number[]) => void (pending = a);
++            if (k === 'clip') return () => void (clip = pending);
++            if (k === 'save') return () => void stack.push([clip, alpha]);
++            if (k === 'restore') return () => void ([clip, alpha] = stack.pop() ?? [null, 1]);
++            return () => {};
++          },
++          set: (_t, k, v) => { if (k === 'globalAlpha') alpha = Number(v); return true; },
++        });
++        const piece = { id: 1, x: b.x, y: b.y, width: b.w, height: 20, style: 'branch' };
++        const footY = b.y + 900;
++        (drawPerchArt as (...a: unknown[]) => boolean)(ctx, b.trunk, b.y, b.x + b.w, b.x, piece, footY);
++        const tag = `W${w} box ${b.x}-${b.x + b.w}`;
++        // the frame straight from the sheet: where it lands, how it is clipped
++        const direct = calls.filter((c) => c.a.length === 9 && c.a[1] === fr.x && c.a[2] === fr.y && c.a[3] === fr.w && c.a[4] === fr.h);
++        const baked = calls.filter((c) => c.a.length === 5 && bakes.has(c.a[0] as object));
++        if (!direct.length && !baked.length) { misses.push(`${tag}: no perch frame drawn`); continue; }
++        // the frame's place: from the sheet draw, or from the bake drawn (its dest rect)
++        const at = direct.length ? (direct[0].a.slice(5) as number[]) : (baked[0].a.slice(1) as number[]);
++        const [, dy, , dh] = at;
++        const bottom = dy + dh;
++        const low = bottom - 0.25 * (bottom - b.y);
++        for (const c of direct) {
++          const [, , , , , x, y, cw, ch] = c.a as number[];
++          const y0 = c.clip ? Math.max(y, c.clip[1]) : y, y1 = c.clip ? Math.min(y + ch, c.clip[1] + c.clip[3]) : y + ch;
++          const x0 = c.clip ? Math.max(x, c.clip[0]) : x, x1 = c.clip ? Math.min(x + cw, c.clip[0] + c.clip[2]) : x + cw;
++          if (c.alpha >= 0.99 && y1 > low + 0.5) misses.push(`${tag}: frame drawn solid down to ${y1.toFixed(0)} in open air (its lowest quarter from ${low.toFixed(0)} is not faded)`);
++          if (y1 > b.y + 4 && y0 < bottom && x0 < b.trunk + CORE && x1 > b.trunk - CORE)
++            misses.push(`${tag}: frame drawn over the climb trunk's core (${(b.trunk - CORE).toFixed(0)}-${(b.trunk + CORE).toFixed(0)}) under the walk line`);
++        }
++        let reach = direct.length ? Math.max(...direct.map((c) => Math.min((c.a[6] as number) + (c.a[8] as number), c.clip ? c.clip[1] + c.clip[3] : Infinity))) : -Infinity;
++        for (const c of baked) {
++          const rec = bakes.get(c.a[0] as object)!;
++          reach = Math.max(reach, (c.a[2] as number) + (c.a[4] as number));
++          if (!rec.comp.includes('destination-in') || !rec.stops.length || rec.stops[rec.stops.length - 1] > 0.01)
++            misses.push(`${tag}: a bake of the frame drawn with no fade to alpha 0 (cut flat, not faded)`);
++          const meets = meetsOf(w);
++          if (meets !== 'front' && meets !== 'behind') misses.push(`${tag}: its inventory row says nothing of how it meets its climb (meets: ${String(meets)})`);
++          if (meets === 'behind' && !rec.comp.includes('destination-out')) misses.push(`${tag}: a bake of the frame drawn with nothing cut out for the climb trunk (drawn over it; its row meets it behind)`);
++          if (meets === 'front' && rec.comp.includes('destination-out')) misses.push(`${tag}: a bake of the frame with the climb trunk cut out of it (its row meets the climb in front: the body whole over the trunk, fading into it)`);
++        }
++        if (reach < bottom - 1) misses.push(`${tag}: the body stops at ${reach.toFixed(0)}, short of its whole length (${bottom.toFixed(0)})`);
++        // (the lead, 12-03: the trunk cut out of the body is the trunk drawn: its pieces where the climb loop lays them, counted up from
++        //  the climb's foot, `foot + 10 - th`, a step of `th - 6`; a cut counted down from the walk line cuts rungs no climb draws there)
++        for (const c of baked) {
++          const rec = bakes.get(c.a[0] as object)!;
++          const k = (c.a[3] as number) / fr.w, by = c.a[2] as number;
++          let cutting = false;
++          for (const o of rec.ops) {
++            if (o.op === 'set:globalCompositeOperation') cutting = o.args[0] === 'destination-out';
++            else if (cutting && o.op === 'drawImage' && o.args.length === 9) {
++              const yw = by + (o.args[6] as number) * k, th = (o.args[8] as number) * k;
++              const off = (((yw - (footY + 10 - th)) % (th - 6)) + (th - 6)) % (th - 6);
++              if (Math.min(off, th - 6 - off) > 0.5) phase.push(`${tag}: a trunk piece cut at y ${yw.toFixed(1)}, ${off.toFixed(1)} off the climb's own pieces (counted up from its foot ${footY})`);
++            }
++          }
++        }
++      }
++    }
++  } finally {
++    G.Image = wasImage;
++    doc.createElement = wasCreate;
++  }
++  assert.deepEqual(misses, [], `${misses.length} perch bodies drawn solid into the air or over the trunk:\n${misses.join('\n')}`);
++  assert.deepEqual(phase, [], `${phase.length} trunk pieces cut out of a perch body off the climb's own pieces:\n${phase.join('\n')}`);
++});
++
++// GUARD (the lead's answer 3, ENG-PERCH-d 12-03): 'behind what it meets' is behind the climb's OPAQUE pixels only. A see-through climb (W9's
++// ladder: rails and rungs with gaps) shows the body through its gaps, as painting the body first and the climb over it would: the cut is by
++// the climb picture's own alpha, never by its box. Read by BEHAVIOUR: each bake's cut is replayed on a pixel column with the trunk sheet's
++// picture stubbed as a ladder (two rails, rungs a fifth of its height apart, clear between); under the cut's soft edge a body pixel on a
++// rail is cut out and a body pixel between the rails, off a rung, survives. GREEN on 92a5fce4f (a guard: the rule already holds there);
++// a box cut (fillRect, or the trunk's rect) cuts the gap too and fails it.
++test('a see-through climb shows the perch body through its gaps: the cut is by the climb picture\'s alpha, not its box (R-165.687)', async () => {
++  const G = globalThis as unknown as Record<string, unknown>;
++  const wasImage = G.Image;
++  const doc = G.document as Record<string, unknown>;
++  const wasCreate = doc.createElement;
++  const cvs: Array<{ width: number; height: number; ops: Array<{ op: string; args: unknown[] }> }> = [];
++  G.Image = class {
++    onload: (() => void) | null = null;
++    width = 4096; height = 4096; naturalWidth = 4096; naturalHeight = 4096; complete = true;
++    src = '';
++    decode() { return Promise.resolve(); }
++    constructor() { setTimeout(() => this.onload?.(), 0); }
++  };
++  doc.createElement = () => {
++    const cv = { width: 0, height: 0, style: {}, ops: [] as Array<{ op: string; args: unknown[] }>, getContext: () => c2 };
++    const c2: Record<string, unknown> = new Proxy({} as Record<string, unknown>, {
++      get: (_t, k) => k === 'createLinearGradient' ? () => ({ addColorStop: () => {} }) : (...a: unknown[]) => void cv.ops.push({ op: String(k), args: a }),
++      set: (_t, k, v) => { cv.ops.push({ op: `set:${String(k)}`, args: [v] }); return true; },
++    });
++    cvs.push(cv);
++    return cv;
++  };
++  // the ladder: alpha 1 on its rails (u 0.15-0.30, 0.70-0.85) and on its rungs (every fifth of v, a fifth of that thick), 0 between
++  const ladder = (u: number, v: number) => (u < 0.15 || u > 0.85 ? 0 : (u <= 0.3 || u >= 0.7) ? 1 : ((v * 5) % 1 + 1) % 1 < 0.2 ? 1 : 0);
++  const fails: string[] = [];
++  let seen = 0;
++  try {
++    const { drawPerchArt, protoArtReady, setKitWorld, setClimbFeet } = await import('./protoArt.ts');
++    for (const w of WORLDS) {
++      setKitWorld(w);
++      setClimbFeet([]); // (each perch baked afresh here, not taken from the test above)
++      for (let i = 0; i < 50 && !protoArtReady(); i++) await new Promise((r) => setTimeout(r, 5));
++      const trunkF = w === 1 ? PROTO_FRAMES.trunk : (KIT_FRAMES[w].trunk ?? PROTO_FRAMES.trunk);
++      for (const b of BOXES) {
++        const tag = `W${w} box ${b.x}-${b.x + b.w}`;
++        const from = cvs.length;
++        const ctx = new Proxy({} as Record<string, unknown>, { get: () => () => {}, set: () => true });
++        (drawPerchArt as (...a: unknown[]) => boolean)(ctx, b.trunk, b.y, b.x + b.w, b.x, { id: 1, x: b.x, y: b.y, width: b.w, height: 20, style: 'branch' }, b.y + 900);
++        for (const cv of cvs.slice(from)) {
++          // the cut replayed on two columns of the bake (the body opaque before it): the trunk's centre (between the rails) and a rail
++          // (the first thing drawn in destination-out mode is the trunk's place, whether drawn as its picture or filled as its box)
++          let m0 = 'source-over', first: { op: string; args: unknown[] } | undefined;
++          for (const o of cv.ops) {
++            if (o.op === 'set:globalCompositeOperation') m0 = String(o.args[0]);
++            else if (m0 === 'destination-out' && ((o.op === 'drawImage' && o.args.length === 9) || o.op === 'fillRect')) { first = o; break; }
++          }
++          if (!first) continue;
++          seen++;
++          const [dx0, , dw] = (first.op === 'fillRect' ? first.args : first.args.slice(5)) as number[];
++          const cols = { gap: dx0 + 0.5 * dw, rail: dx0 + 0.225 * dw };
++          const H = cv.height;
++          const alpha = { gap: new Float64Array(H).fill(1), rail: new Float64Array(H).fill(1) };
++          let mode = 'source-over', ga = 1, clip: number[] | null = null, pending: number[] | null = null, softEnd = 0;
++          const stack: Array<[number[] | null, number]> = [];
++          for (const o of cv.ops) {
++            if (o.op === 'set:globalCompositeOperation') { mode = String(o.args[0]); if (mode === 'destination-in') break; }
++            else if (o.op === 'set:globalAlpha') ga = Number(o.args[0]);
++            else if (o.op === 'rect') pending = o.args as number[];
++            else if (o.op === 'clip') { clip = pending; if (mode === 'destination-out' && clip) softEnd = Math.max(softEnd, clip[1]); }
++            else if (o.op === 'save') stack.push([clip, ga]);
++            else if (o.op === 'restore') [clip, ga] = stack.pop() ?? [null, 1];
++            else if (mode === 'destination-out' && (o.op === 'drawImage' || o.op === 'fillRect')) {
++              const isImg = o.op === 'drawImage';
++              const a = o.args as number[];
++              const [x, y, rw, rh] = isImg ? (a.length === 9 ? a.slice(5) : [a[1], a[2], a[3], a[4]]) : a;
++              for (const key of ['gap', 'rail'] as const) {
++                const px = cols[key];
++                if (px < x || px >= x + rw || (clip && (px < clip[0] || px >= clip[0] + clip[2]))) continue;
++                for (let py = Math.max(0, Math.floor(y)); py < Math.min(H, Math.ceil(y + rh)); py++) {
++                  const cy = py + 0.5;
++                  if (cy < y || cy >= y + rh || (clip && (cy < clip[1] || cy >= clip[1] + clip[3]))) continue;
++                  const src = isImg && a.length === 9 && a[1] === trunkF.x && a[2] === trunkF.y ? ladder((px - x) / rw, (cy - y) / rh) : 1;
++                  alpha[key][py] *= 1 - ga * src;
++                }
++              }
++            }
++          }
++          // under the soft edge (the last soft step's top): the rail cut out everywhere, the gap kept wherever no rung crosses it
++          let railKept = 0, gapKept = 0, rows = 0;
++          for (let py = Math.ceil(softEnd) + 1; py < H; py++) { rows++; if (alpha.rail[py] > 0.01) railKept++; if (alpha.gap[py] > 0.99) gapKept++; }
++          if (rows < 10) { fails.push(`${tag}: the cut leaves under 10 rows to read (${rows})`); continue; }
++          if (railKept > 0.02 * rows) fails.push(`${tag}: ${railKept} of ${rows} rows of the body show through the climb's opaque rail (not cut behind it)`);
++          if (gapKept < 0.6 * rows) fails.push(`${tag}: only ${gapKept} of ${rows} rows of the body survive between the rails (cut by the climb's box, not its picture)`);
++        }
++      }
++    }
++  } finally {
++    G.Image = wasImage;
++    doc.createElement = wasCreate;
++  }
++  assert.ok(seen > 0, 'no bake cut the climb trunk out of a perch body: nothing to read');
++  assert.deepEqual(fails, [], `${fails.length} perch bodies cut by the climb's box, not its picture:\n${fails.join('\n')}`);
++});
+diff --git a/src/game/perchFooting.test.ts b/src/game/perchFooting.test.ts
+new file mode 100644
+index 000000000..0749515f3
+--- /dev/null
++++ b/src/game/perchFooting.test.ts
+@@ -0,0 +1,113 @@
++// R-165.687 (ENG-PERCH-a): every kit's perch frame is drawn by its own footing in the inventory (src/game/art/inventory/*.json, the
++// R-165.104 truth the engine reads): drawPerchArt (protoArt.ts) puts the frame's walk line on the piece's top (within 2 px) and its walk
++// span over the piece's box, edge to edge. Read by BEHAVIOUR: the frame's drawImage call as drawn into a recording context, never the
++// painter's numbers. RED on 1451a3bfa (fixed fractions 0.42 h / 0.2 w: World 3's walk line ~0.41 h above the floor), GREEN on the fix.
++// The lead's ruling (A), 12-03 (ENG-PERCH-b): the frame is never drawn past its painted size (k <= 1) nor past its row's scale against
++// Pokey (pokey_scale x pokey_units, R-165.107), whichever is smaller; the part of the box it cannot cover is the bough it is (the
++// branch frame, drawBranchArt), drawn BEFORE the frame (behind its body). So the box is covered by the frame's walk span and the bough
++// together, never air.
++import './headlessDom.ts';
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import { KIT_FRAMES } from './kitAtlasData.ts';
++import { PROTO_FRAMES } from './protoAtlasData.ts';
++
++interface Foot { wy: number; x0: number; x1: number; w: number; h: number; id: string; maxH: number | null }
++/** the inventory row of a kit's perch frame: the sheet it is cut from and its frame name */
++function footing(file: string): Foot {
++  for (const f of fs.readdirSync('src/game/art/inventory')) {
++    const d = JSON.parse(fs.readFileSync(`src/game/art/inventory/${f}`, 'utf8')) as { cols: string[]; rows: unknown[][]; pokey_units: number };
++    for (const r of d.rows) {
++      const row = Object.fromEntries(d.cols.map((c, i) => [c, r[i]])) as Record<string, unknown>;
++      if (row.file === file && String(row.frame ?? '').startsWith('perch') && typeof row.walk_y === 'number')
++        return { wy: row.walk_y, x0: row.walk_x0 as number, x1: row.walk_x1 as number, w: row.w as number, h: row.h as number, id: String(row.id),
++          maxH: typeof row.pokey_scale === 'number' ? row.pokey_scale * d.pokey_units : null };
++    }
++  }
++  throw new Error(`no inventory row for the perch frame in ${file}`);
++}
++
++/** every world whose perch the painter can draw: World 1's (props-atlas) and each kit that has its own perch frame */
++const WORLDS = [1, ...Object.keys(KIT_FRAMES).map(Number).filter((w) => w !== 1 && KIT_FRAMES[w]?.perch)];
++
++/** boxes as the stages lay them (perchscan: 70-220 wide, the climb's top 26-90 px in from the left end) */
++const BOXES = [
++  { x: 0, w: 70, trunk: 44, y: 3186 },
++  { x: 1165, w: 115, trunk: 1191, y: 2696 },
++  { x: 1536, w: 164, trunk: 1562, y: 6161 },
++  { x: 195, w: 220, trunk: 335, y: 5891 },
++];
++
++test('every kit perch frame is drawn by its inventory footing: walk line on the piece top (2 px), capped to its painted size and Pokey scale, the box covered by it and the bough behind it (R-165.687)', async () => {
++  const G = globalThis as unknown as Record<string, unknown>;
++  const wasImage = G.Image;
++  G.Image = class {
++    onload: (() => void) | null = null;
++    width = 4096; height = 4096; naturalWidth = 4096; naturalHeight = 4096; complete = true;
++    src = '';
++    decode() { return Promise.resolve(); }
++    constructor() { setTimeout(() => this.onload?.(), 0); }
++  };
++  // (body rule c: the frame may reach the scene through its bake; every offscreen canvas records the sheet rects drawn into it)
++  const doc = G.document as Record<string, unknown>;
++  const wasCreate = doc.createElement;
++  const baked = new Map<object, number[][]>();
++  doc.createElement = () => {
++    const into: number[][] = [];
++    const c2 = new Proxy({} as Record<string, unknown>, {
++      get: (_t, k) => (k === 'drawImage' ? (_img: unknown, ...a: number[]) => void into.push(a) : k === 'createLinearGradient' ? () => ({ addColorStop: () => {} }) : () => {}),
++      set: () => true,
++    });
++    const cv = { width: 0, height: 0, style: {}, getContext: () => c2 };
++    baked.set(cv, into);
++    return cv;
++  };
++  const misses: string[] = [];
++  try {
++    const { drawPerchArt, protoArtReady, setKitWorld } = await import('./protoArt.ts');
++    for (const w of WORLDS) {
++      setKitWorld(w);
++      for (let i = 0; i < 50 && !protoArtReady(); i++) await new Promise((r) => setTimeout(r, 5));
++      assert.ok(protoArtReady(), `World ${w}: the stubbed sheets loaded`);
++      const fr = w === 1 ? PROTO_FRAMES.perch : KIT_FRAMES[w].perch;
++      const foot = footing(w === 1 ? 'src/assets/proto/props-atlas.webp' : `src/assets/kits/w${w}.webp`);
++      assert.equal(foot.w, fr.w, `World ${w}: the inventory row ${foot.id} is the frame the painter cuts`);
++      for (const b of BOXES) {
++        const calls: number[][] = [];
++        const imgs: unknown[] = [];
++        const clips: number[][] = [];
++        const ctx = new Proxy({} as Record<string, unknown>, {
++          get: (_t, k) => (k === 'drawImage' ? (img: unknown, ...a: number[]) => void (calls.push(a), imgs.push(img)) : k === 'rect' ? (...a: number[]) => void clips.push(a) : () => {}),
++          set: () => true,
++        });
++        // (the box's left end is passed too: a painter that reads only the climb's x cannot cover the box; and the piece, for its bough)
++        const piece = { id: 1, x: b.x, y: b.y, width: b.w, height: 20, style: 'branch' };
++        (drawPerchArt as (...a: unknown[]) => boolean)(ctx, b.trunk, b.y, b.x + b.w, b.x, piece);
++        const isFrame = (a: number[]) => a.length === 8 && a[0] === fr.x && a[1] === fr.y && a[2] === fr.w && a[3] === fr.h;
++        // (the frame straight from the sheet, or its bake: a canvas the frame was drawn into whole, at its painted size, drawn into the scene)
++        const at = calls.findIndex((a, i) => isFrame(a) || (a.length === 4 && !!baked.get(imgs[i] as object)?.some((b2) => isFrame(b2) && b2[4] === 0 && b2[5] === 0 && b2[6] === fr.w && b2[7] === fr.h)));
++        if (at < 0) { misses.push(`W${w} box ${b.x}-${b.x + b.w}: no perch frame drawn`); continue; }
++        const [dx, dy, dw, dh] = calls[at].slice(-4);
++        const walk = dy + (foot.wy * dh) / fr.h;
++        const l = dx + (foot.x0 * dw) / fr.w, r = dx + (foot.x1 * dw) / fr.w;
++        if (Math.abs(walk - b.y) > 2) misses.push(`W${w} box ${b.x}-${b.x + b.w} at y ${b.y}: walk line drawn at ${walk.toFixed(1)} (${(walk - b.y).toFixed(1)})`);
++        const k = dw / fr.w, kMax = Math.min(1, foot.maxH !== null ? foot.maxH / fr.h : 1);
++        if (k > kMax + 1e-9) misses.push(`W${w} box ${b.x}-${b.x + b.w}: frame drawn at k ${k.toFixed(3)}, past its cap ${kMax.toFixed(3)} (painted size / Pokey scale)`);
++        // the bough: every other picture drawn BEFORE the frame (behind it), inside the clip it was cut to
++        const clip = clips.length ? clips[clips.length - 1] : [-Infinity, 0, Infinity, 0];
++        const spans: Array<[number, number]> = [[l, r]];
++        for (const a of calls.slice(0, at)) if (a.length === 8) spans.push([Math.max(a[4], clip[0]), Math.min(a[4] + a[6], clip[0] + clip[2])]);
++        for (const a of calls.slice(at + 1)) if (a.length === 8 || a.length === 4) misses.push(`W${w} box ${b.x}-${b.x + b.w}: a picture drawn over the perch frame (the bough must run in behind it)`);
++        spans.sort((p, q) => p[0] - q[0]);
++        let reach = b.x;
++        for (const [s0, s1] of spans) if (s0 <= reach + 0.5) reach = Math.max(reach, s1);
++        if (reach < b.x + b.w || spans[0][0] > b.x) misses.push(`W${w} box ${b.x}-${b.x + b.w}: frame ${l.toFixed(0)}-${r.toFixed(0)} and bough cover only to ${reach.toFixed(0)}, short of the box`);
++      }
++    }
++  } finally {
++    G.Image = wasImage;
++    doc.createElement = wasCreate;
++  }
++  assert.deepEqual(misses, [], `${misses.length} perch draws off their footing:\n${misses.join('\n')}`);
++});
+diff --git a/src/game/perchVine.test.ts b/src/game/perchVine.test.ts
+new file mode 100644
+index 000000000..8736b6a47
+--- /dev/null
++++ b/src/game/perchVine.test.ts
+@@ -0,0 +1,218 @@
++// R-165.687, W1's ghost vine (the lead, 12-03, ENG-PERCH-e step 1): a perch whose row meets its climb in FRONT draws its body whole over
++// the climb trunk and fades its lower part into it. The climb's trunk picture carries its vine (World 1: the vine is painted on the trunk
++// frame), so wherever the body is part see-through (its fade) the vine under it showed at partial strength: a half-see-through ghost
++// through the stump. The rule: under a front body no vine shows at partial strength. Either the vine is laid whole over the body (the vine
++// wrapping on over the stump), or the body hides it outright. Read by BEHAVIOUR: each front bake is replayed on three columns of the climb
++// trunk (its centre and a quarter of its width either side), its body's alpha A per row (the frame drawn, the fade's gradient applied, any
++// cut) and the strength V of a vine picture laid over the body after the fade; the climb's trunk, drawn whole under the perch, carries its
++// vine at full strength, so the vine reads at A*V + (1 - A) (weighted by the trunk picture's own alpha at the column). A row under the
++// walk line where that is between 0.02 and 0.98 is a ghost.
++// The vine laid over must sit on the climb's own pieces (counted up from its foot, `foot + 10 - th`, a step of `th - 6`), or it is a
++// second vine beside the first. RED on 5bf012428 (the fade, nothing over it), GREEN on cba0e0656.
++// THE LEAD'S RULING after cba0e0656's pair (12-03): (a) the body's end over the climb trunk is a SHORT SOFT EDGE into the trunk, not a hard
++// flat cut (W5 5-8: a block pasted on a post): its alpha eases from whole to nothing over at most RAMP world px above where it ends, never
++// rising again on the way; a partial vine is allowed in that edge only, never above it. (b) The body over the trunk's drawn width does
++// not follow the trunk PICTURE's outline (cba0e0656 cut it by the picture's alpha: the trunk's vine loop, which sticks out past its bark,
++// cut a loop-shaped solid patch into the stump's faded margin and showed the frame's own purple-pink shade there): read on five columns
++// across the trunk's width with the trunk picture stubbed see-through in its outer fifths, the body's alpha is the same on all five above
++// the edge. Both RED on cba0e0656 (a hard cut; the outline followed), GREEN on the fix.
++import './headlessDom.ts';
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { KIT_FRAMES } from './kitAtlasData.ts';
++import { PROTO_FRAMES } from './protoAtlasData.ts';
++import feet from './art/inventory/feet.json' with { type: 'json' };
++
++/** the perch row's meets cell for a world (the frame it draws: its own kit's, else World 1's) */
++const meetsOf = (w: number): string | null => {
++  const file = w !== 1 && KIT_FRAMES[w]?.perch ? `src/assets/kits/w${w}.webp` : 'src/assets/proto/props-atlas.webp';
++  const F = feet.cols.indexOf('file'), FR = feet.cols.indexOf('frame'), M = feet.cols.indexOf('meets');
++  const r = (feet.rows as unknown[][]).find((q) => q[F] === file && /^perch(\s|$)/.test(String(q[FR] ?? '')));
++  return M < 0 || !r ? null : (r[M] as string | null);
++};
++const WORLDS = [1, ...Object.keys(KIT_FRAMES).map(Number).filter((w) => w !== 1 && KIT_FRAMES[w]?.perch)];
++/** boxes as the stages lay them (perchBody.test.ts's two: a narrow one and W1 1-4 p30's) */
++/** the soft edge's longest allowed run (world px; the lead: 'the body's last few px', a narrow ramp, not the old long fade) */
++const RAMP = 10;
++const BOXES = [
++  { x: 1165, w: 115, trunk: 1191, y: 2696 },
++  { x: 195, w: 220, trunk: 335, y: 5891 },
++];
++
++interface Grad { y0: number; y1: number; stops: Array<[number, number]> }
++interface Op { op: string; args: unknown[] }
++interface Cv { width: number; height: number; ops: Op[]; grads: Grad[]; getContext: () => unknown }
++
++test('under a perch body that meets its climb in front, the climb\'s vine never shows at partial strength (R-165.687, W1\'s ghost vine)', async () => {
++  const G = globalThis as unknown as Record<string, unknown>;
++  const wasImage = G.Image;
++  const doc = G.document as Record<string, unknown>;
++  const wasCreate = doc.createElement;
++  const cvs = new Set<Cv>();
++  G.Image = class {
++    onload: (() => void) | null = null;
++    width = 4096; height = 4096; naturalWidth = 4096; naturalHeight = 4096; complete = true;
++    src = '';
++    decode() { return Promise.resolve(); }
++    constructor() { setTimeout(() => this.onload?.(), 0); }
++  };
++  // (every offscreen canvas the painter makes records its ops and its gradients; a read of its pixels gives a clear picture back)
++  doc.createElement = () => {
++    const cv: Cv = { width: 0, height: 0, ops: [], grads: [], getContext: () => c2 };
++    const c2: Record<string, unknown> = new Proxy({} as Record<string, unknown>, {
++      get: (_t, k) => {
++        if (k === 'createLinearGradient') return (_x0: number, y0: number, _x1: number, y1: number) => {
++          const g: Grad = { y0, y1, stops: [] };
++          cv.grads.push(g);
++          return { grad: g, addColorStop: (o: number, col: string) => void g.stops.push([o, Number(/rgba\([^)]*,\s*([\d.]+)\)/.exec(col)?.[1] ?? 1)]) };
++        };
++        if (k === 'getImageData') return (_x: number, _y: number, w: number, h: number) => ({ data: new Uint8ClampedArray(Math.max(1, w * h) * 4), width: w, height: h });
++        return (...a: unknown[]) => void cv.ops.push({ op: String(k), args: a });
++      },
++      set: (_t, k, v) => { cv.ops.push({ op: `set:${String(k)}`, args: [v] }); return true; },
++    });
++    cvs.add(cv);
++    return cv;
++  };
++  const ghosts: string[] = [];
++  const edges: string[] = [];
++  const outline: string[] = [];
++  const off: string[] = [];
++  let seen = 0;
++  try {
++    const { drawPerchArt, protoArtReady, setKitWorld, setClimbFeet } = await import('./protoArt.ts');
++    for (const w of WORLDS) {
++      if (meetsOf(w) !== 'front') continue;
++      setKitWorld(w);
++      setClimbFeet([]);
++      for (let i = 0; i < 50 && !protoArtReady(); i++) await new Promise((r) => setTimeout(r, 5));
++      assert.ok(protoArtReady(), `World ${w}: the stubbed sheets loaded`);
++      const fr = w === 1 ? PROTO_FRAMES.perch : KIT_FRAMES[w].perch;
++      for (const b of BOXES) {
++        const tag = `W${w} box ${b.x}-${b.x + b.w}`;
++        const calls: unknown[][] = [];
++        const ctx = new Proxy({} as Record<string, unknown>, {
++          get: (_t, k) => (k === 'drawImage' ? (...a: unknown[]) => void calls.push(a) : () => {}),
++          set: () => true,
++        });
++        const footY = b.y + 900;
++        (drawPerchArt as (...a: unknown[]) => boolean)(ctx, b.trunk, b.y, b.x + b.w, b.x, { id: 1, x: b.x, y: b.y, width: b.w, height: 20, style: 'branch' }, footY);
++        const drawn = calls.find((a) => a.length === 5 && cvs.has(a[0] as Cv));
++        if (!drawn) { ghosts.push(`${tag}: no bake of the body drawn (nothing to read)`); continue; }
++        const cv = drawn[0] as Cv;
++        const [, dx, dy, dw] = drawn as number[];
++        const k = dw / fr.w;
++        const H = fr.h;
++        const tx = (b.trunk - dx) / k, twf = 84 / k, wy = (b.y - dy) / k;
++        const cols = [tx - 0.45 * twf, tx - 0.25 * twf, tx, tx + 0.25 * twf, tx + 0.45 * twf];
++        const trunkF = w === 1 ? PROTO_FRAMES.trunk : (KIT_FRAMES[w].trunk ?? PROTO_FRAMES.trunk);
++        // (the trunk picture stubbed see-through in its outer fifths: its outline and any vine loop past its bark, as W1's has)
++        const pic = (u: number) => (u < 0.2 || u > 0.8 ? 0 : 1);
++        // (a canvas's alpha on the columns, replayed from its ops: the bake, and any mask canvas drawn into it)
++        const replay = (cv0: Cv, bake: boolean) => {
++          const A = cols.map(() => new Float64Array(H).fill(0));
++          const V = cols.map(() => new Float64Array(H).fill(0));
++          let mode = 'source-over', ga = 1, fill: Grad | null = null, framed = !bake, faded = false;
++          let clip: number[] | null = null, pending: number[] | null = null;
++          const stack: Array<[number[] | null, number, string]> = [];
++          const at = (g: Grad, y: number) => {
++            const u = (y - g.y0) / (g.y1 - g.y0);
++            const s = [...g.stops].sort((p, q) => p[0] - q[0]);
++            if (u <= s[0][0]) return s[0][1];
++            for (let i = 1; i < s.length; i++) if (u <= s[i][0]) return s[i - 1][1] + ((s[i][1] - s[i - 1][1]) * (u - s[i - 1][0])) / Math.max(1e-9, s[i][0] - s[i - 1][0]);
++            return s[s.length - 1][1];
++          };
++          const inClip = (x: number, y: number) => !clip || (x >= clip[0] && x < clip[0] + clip[2] && y >= clip[1] && y < clip[1] + clip[3]);
++          const cover = (x: number, y: number, rw: number, rh: number, fn: (c: number, py: number) => void) => cols.forEach((px, c) => {
++            if (px < x || px >= x + rw) return;
++            for (let py = Math.max(0, Math.floor(y)); py < Math.min(H, Math.ceil(y + rh)); py++) if (py + 0.5 >= y && py + 0.5 < y + rh && inClip(px, py + 0.5)) fn(c, py);
++          });
++          for (const o of cv0.ops) {
++            if (o.op === 'set:globalCompositeOperation') mode = String(o.args[0]);
++            else if (o.op === 'set:globalAlpha') ga = Number(o.args[0]);
++            else if (o.op === 'set:fillStyle') fill = (o.args[0] as { grad?: Grad })?.grad ?? null;
++            else if (o.op === 'rect') pending = o.args as number[];
++            else if (o.op === 'clip') clip = pending;
++            else if (o.op === 'save') stack.push([clip, ga, mode]);
++            else if (o.op === 'restore') [clip, ga, mode] = stack.pop() ?? [null, 1, 'source-over'];
++            else if (o.op === 'fillRect' && !fill) {
++              const [x, y, rw, rh] = o.args as number[];
++              if (mode === 'destination-out') cover(x, y, rw, rh, (c, py) => void (A[c][py] *= 1 - ga));
++              else if (mode === 'source-over' || mode === 'lighter') cover(x, y, rw, rh, (c, py) => void (A[c][py] = Math.min(1, A[c][py] + (1 - A[c][py]) * ga)));
++            } else if (o.op === 'fillRect' && fill) {
++              const [x, y, rw, rh] = o.args as number[];
++              if (mode === 'destination-in') { faded = true; cover(x, y, rw, rh, (c, py) => void (A[c][py] *= at(fill!, py + 0.5))); }
++              else if (mode === 'source-over') cover(x, y, rw, rh, (c, py) => void (A[c][py] += (1 - A[c][py]) * ga * at(fill!, py + 0.5)));
++            } else if (o.op === 'drawImage') {
++              const a = o.args as number[];
++              const [x, y, rw, rh] = a.length === 9 ? a.slice(5) : [a[1], a[2], a[3], a[4]];
++              const sub = cvs.has(a[0] as unknown as Cv) ? (a[0] as unknown as Cv) : null;
++              if (sub) assert.ok(a.length === 5 && x === 0 && y === 0 && rw === fr.w && rh === fr.h, `${tag}: a canvas drawn into the bake not at its own size (the replay reads it 1:1)`);
++              const subA = sub && sub !== cv0 ? replay(sub, false).A : null;
++              const isTrunk = a.length === 9 && a[1] === trunkF.x && a[2] === trunkF.y && a[3] === trunkF.w && a[4] === trunkF.h;
++              const src = (c: number, py: number) => (subA ? subA[c][py] : isTrunk ? pic((cols[c] - x) / rw) : 1);
++              if (!framed && mode === 'source-over') { framed = true; cover(x, y, rw, rh, (c, py) => void (A[c][py] = 1)); }
++              else if (mode === 'destination-in') { faded = true; cover(x, y, rw, rh, (c, py) => void (A[c][py] *= src(c, py))); }
++              else if (mode === 'destination-out') cover(x, y, rw, rh, (c, py) => void (A[c][py] *= 1 - ga * src(c, py)));
++              else if (mode === 'lighter') cover(x, y, rw, rh, (c, py) => void (A[c][py] = Math.min(1, A[c][py] + ga * src(c, py))));
++              else if (!bake && mode === 'source-over') cover(x, y, rw, rh, (c, py) => void (A[c][py] += (1 - A[c][py]) * ga * src(c, py)));
++              else if (bake && faded && (mode === 'source-atop' || mode === 'source-over')) {
++                cover(x, y, rw, rh, (c, py) => void (V[c][py] = Math.max(V[c][py], ga * src(c, py))));
++                // (laid on the climb's own pieces: its world top counted up from the foot)
++                const yw = dy + y * k, th = rh * k;
++                const d = (((yw - (footY + 10 - th)) % (th - 6)) + (th - 6)) % (th - 6);
++                if (Math.min(d, th - 6 - d) > 0.5) off.push(`${tag}: a vine piece laid over the body at y ${yw.toFixed(1)}, ${d.toFixed(1)} off the climb's own pieces`);
++              }
++            }
++          }
++          return { A, V, faded };
++        };
++        const { A, V, faded } = replay(cv, true);
++        if (!faded) ghosts.push(`${tag}: the body is not faded at all (rule c: it fades where it ends in open air)`);
++        seen++;
++        // per column: where the body ends over the trunk (its last row with alpha over 0.02) and its soft edge (at most RAMP world px above)
++        const band = RAMP / k;
++        const ends = cols.map((_px, c) => { let e = -1; for (let py = Math.ceil(wy) + 1; py < H; py++) if (A[c][py] > 0.02) e = py; return e; });
++        let worst = 0, rows = 0, at0 = -1;
++        cols.forEach((_px, c) => {
++          for (let py = Math.ceil(wy) + 1; py < H; py++) {
++            if (py > ends[c] - band && py <= ends[c] + 1) continue;
++            // (the vine under the body is the trunk picture's, where that picture is there: its stubbed alpha at this column)
++            const s = A[c][py] * V[c][py] + (1 - A[c][py]) * pic(0.5 + (cols[c] - tx) / twf);
++            if (pic(0.5 + (cols[c] - tx) / twf) === 0) continue;
++            if (s > 0.02 && s < 0.98) { rows++; const g = Math.min(s, 1 - s); if (g > worst) { worst = g; at0 = py; } }
++          }
++        });
++        if (rows) ghosts.push(`${tag}: ${rows} rows (over ${cols.length} columns) show the climb's vine at partial strength under the body above its soft edge (at worst ${worst.toFixed(2)} from whole or hidden, frame row ${at0} of ${H}; walk line ${wy.toFixed(0)})`);
++        // (a) the soft edge: at the trunk's centre the body eases out over at least 3 rows, never rising on the way, all within RAMP
++        const C = 2, e = ends[C];
++        let soft = 0, rise = 0, first = -1;
++        for (let py = Math.ceil(wy) + 1; py <= Math.min(H - 1, e + 1); py++) {
++          if (A[C][py] > 0.05 && A[C][py] < 0.95) { soft++; if (first < 0) first = py; }
++          if (py > Math.ceil(wy) + 1 && A[C][py] > A[C][py - 1] + 0.01 && py > e - band) rise++;
++        }
++        if (e >= 0 && soft < 3) edges.push(`${tag}: the body ends over the trunk in a hard cut at frame row ${e} (${soft} soft rows; a short soft edge into the trunk wanted)`);
++        if (first >= 0 && e - first > band + 1) edges.push(`${tag}: the body's edge over the trunk eases over ${e - first} frame rows, longer than ${RAMP} world px (${band.toFixed(1)}): the old long fade`);
++        if (rise) edges.push(`${tag}: the body's soft edge over the trunk rises again ${rise} times`);
++        // (b) no outline: above the edge, the body's alpha is the same across the trunk's drawn width (not cut by the trunk picture's shape)
++        // (only the columns inside the frame: a trunk near the box's end puts an outer column past the frame's edge)
++        const ins = cols.map((px, c) => c).filter((c) => cols[c] >= 0 && cols[c] < fr.w && ends[c] >= 0);
++        const top = Math.min(...ins.map((c) => ends[c])) - band;
++        let split = 0, at1 = -1;
++        for (let py = Math.ceil(wy) + 1; py < top; py++) {
++          const vs = ins.map((c) => A[c][py]);
++          if (Math.max(...vs) - Math.min(...vs) > 0.02) { split++; if (at1 < 0) at1 = py; }
++        }
++        if (split) outline.push(`${tag}: on ${split} rows above its edge the body over the trunk differs across the trunk's width (from frame row ${at1}): it follows the trunk picture's outline`);
++      }
++    }
++  } finally {
++    G.Image = wasImage;
++    doc.createElement = wasCreate;
++  }
++  assert.ok(seen > 0, 'no perch row meets its climb in front: nothing to read');
++  assert.deepEqual(off, [], `${off.length} vine pieces laid over a perch body off the climb's own pieces:\n${off.join('\n')}`);
++  // (one assert, so a run names every miss of all three rules)
++  const misses = [...ghosts.map((m) => `GHOST ${m}`), ...edges.map((m) => `EDGE ${m}`), ...outline.map((m) => `OUTLINE ${m}`)];
++  assert.deepEqual(misses, [], `${misses.length} front perch bodies miss the rule (a ghost vine, no short soft edge, or the trunk picture's outline):\n${misses.join('\n')}`);
++});
+diff --git a/src/game/protoArt.ts b/src/game/protoArt.ts
+index b6a9d05e8..3a2cfaa8b 100644
+--- a/src/game/protoArt.ts
++++ b/src/game/protoArt.ts
+@@ -23,6 +23,7 @@ import type { Collectible, Platform } from './types.ts';
+ import { sheetEpoch, trackAtlas } from './atlasLoader.ts';
+ import { PROTO_FRAMES, type ProtoFrame } from './protoAtlasData.ts';
+ import { KIT_FRAMES } from './kitAtlasData.ts';
++import { frameFoot } from './art/inventory.ts';
+ import { assignRockLooks, isPaintedRock, KIT_BOULDER, rockFramesOf, rockSheet, ROCK_SEAT, type RockLook } from './rockLooks.ts';
+ import { PROTO2_FRAMES } from './proto2AtlasData.ts';
+ import { PROTO3_FRAMES } from './proto3AtlasData.ts';
+@@ -629,6 +630,7 @@ const footBakes = new Map<string, HTMLCanvasElement>();
+ export function setClimbFeet(f: readonly DressFoot[]) {
+   climbFeet = f;
+   footBakes.clear();
++  perchBakes.clear();
+ }
+ /** frame `n` stacked up a column from `foot` to `top`, `w` wide with its shape kept, centred on cx; the top piece cut by its source box,
+  *  so nothing is clipped (DRESS-27: a porch post; a clip each was 28 clips a frame at 2-7's porches, PERFORMANCE-RULES limit 19). False
+@@ -978,17 +980,136 @@ export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state:
+   return true;
+ }
+ 
+-/** the perch branch at the top of a climb trunk, growing out to the right */
+-export function drawPerchArt(ctx: CanvasRenderingContext2D, trunkX: number, perchY: number, perchRight: number): boolean {
++/** how far the frame's walk span runs past each end of the box, so its painted rim tucks under nothing (world units) */
++const PERCH_TUCK = 4;
++/** body rule (c): the share of the frame's body under its walk line that stays solid before it fades out into the air */
++const PERCH_FADE_FROM = 0.4;
++/** body rule (c): how far under the walk line the climb trunk starts to pass in front of the body, and over how much it comes in soft
++ *  (world units): the stump's top, where he stands, stays over the trunk's top */
++const PERCH_TRUNK_IN = 6, PERCH_TRUNK_SOFT = 14;
++/** a FRONT body over its climb trunk (the lead's ruling 12-03 on ENG-PERCH-e's pair): whole across the trunk's drawn width, its painted
++ *  bottom eased out into the trunk over this many world units (a short soft edge, not a hard cut on the post), in PERCH_FRONT_STEPS steps
++ *  of the frame's own alpha raised (15: 255 / 15 = 17 exactly, so the steps sum to whole with no 8-bit shortfall) */
++const PERCH_FRONT_EDGE = 8, PERCH_FRONT_STEPS = 15;
++/** each perch body, baked once (the frame at its painted size, the climb trunk cut out of it, its lower part faded): kept by world, scale,
++ *  the trunk's place in it and where it ends; cleared as each stage starts (setClimbFeet), baked again if the phone takes it back */
++const perchBakes = new Map<string, HTMLCanvasElement>();
++/**
++ * The perch at the top of a climb trunk (R-165.687): its frame placed by its own footing in the inventory, its walk line on the piece's
++ * top (perchY), its walk span over the climb (trunkX) inside the box (perchLeft to perchRight). It covers the box (PERCH_TUCK past each
++ * end) where it can, but is never drawn past its painted size (k <= 1: no blur) nor past its row's scale against Pokey (R-165.107):
++ * the rest of the box is drawn as the bough it is (`bough`, drawBranchArt: the piece's own style), its top on the same floor, running
++ * in behind the stump's body (cut at the stump's middle on a side the stump closes), so he never stands on air.
++ * Body rule (c) (the lead, 12-03): the body runs down whole at its scale, BEHIND the climb trunk it stands on (the trunk, drawn before
++ * it, shows through where the trunk's own picture is cut out of the body, from just under the walk line down); where it would end in
++ * open air (the climb's foot, `footY`, under its bottom) it fades out over its lower part, never cut flat in the air; where the floor
++ * meets it first it fades out at the floor. One baked picture a perch (cachedBake), one drawImage a frame.
++ */
++export function drawPerchArt(ctx: CanvasRenderingContext2D, trunkX: number, perchY: number, perchRight: number, perchLeft: number, bough?: Platform, footY?: number): boolean {
+   if (!protoArtReady()) return false;
+-  const f = frameOf('perch').f;
+-  const w = Math.max(120, perchRight - trunkX + 70);
+-  const h = (w * f.h) / f.w;
+-  // the art's trunk stub is its left third: centre that on the trunk
+-  blit(ctx, 'perch', trunkX - w * 0.2, perchY - h * 0.42, w, h);
++  const own = kitWorld !== 1 && !!KIT_FRAMES[kitWorld]?.perch && ready.has(kitWorld);
++  // (the frame's footing as the inventory has it; a frame the catalog gives none is not drawn, never placed by a guess)
++  const foot = frameFoot(own ? `src/assets/kits/w${kitWorld}.webp` : 'src/assets/proto/props-atlas.webp', 'perch');
++  if (!foot) return false;
++  const { img, f } = frameOf('perch');
++  const lo = perchLeft - PERCH_TUCK, hi = perchRight + PERCH_TUCK;
++  const k = Math.min((hi - lo) / (foot.x1 - foot.x0), 1, foot.maxH !== null ? foot.maxH / f.h : 1);
++  const s = (foot.x1 - foot.x0) * k;
++  const L = Math.max(lo, Math.min(hi - s, trunkX - s / 2));
++  if (L + s < hi - 0.5 || L > lo + 0.5) {
++    if (!bough) return false;
++    const mid = L + s / 2;
++    drawBranchArt(ctx, { ...bough, drawX0: L <= lo + 0.5 ? mid : bough.drawX0, drawX1: L + s >= hi - 0.5 ? mid : bough.drawX1 }, 'whole', 0);
++  }
++  const dx = L - foot.x0 * k, dy = perchY - foot.y * k;
++  // (baked only once both sheets have decoded: a bake made before would keep an empty picture; the climb foot's rule, canBake)
++  const tImg = frameOf('trunk').img;
++  const canBake = typeof document !== 'undefined' && img.complete && img.naturalWidth > 0 && tImg.complete && tImg.naturalWidth > 0 && (kitWorld === 1 || ready.has(kitWorld));
++  // (the climb's pieces as the trunk loop lays them, counted up from its foot: the cut's first piece in frame px, so the trunk cut out is
++  //  the trunk drawn, rung for rung on a see-through climb)
++  const tf = frameOf('trunk').f, th = (84 * tf.h) / tf.w;
++  const phase = footY === undefined ? 0 : ((((footY + 10 - th - dy) / k) % ((th - 6) / k)) + (th - 6) / k) % ((th - 6) / k);
++  const baked = canBake ? perchBody(img, f, k, foot.y, (trunkX - dx) / k, footY === undefined ? f.h : (footY - dy) / k, phase, foot.meets === 'front') : null;
++  if (baked) ctx.drawImage(baked, dx, dy, f.w * k, f.h * k);
++  // (no 2D context to bake in, or the sheets still decoding: the frame whole this frame, as before rule c)
++  else ctx.drawImage(img, f.x, f.y, f.w, f.h, dx, dy, f.w * k, f.h * k);
+   return true;
+ }
+ 
++/** the perch body baked at the frame's painted size (rule c): the frame, the climb trunk (`tx`, frame px) cut out of it (unless `front`: its
++ *  row meets the climb in front, the lead's pick 12-03) from just under its
++ *  walk line (`wy`) down, its pieces at the trunk loop's own places (`phase`: the first piece's top, frame px, mod one piece's step),
++ *  and faded out to nothing by `end` (frame px: its bottom in open air, or the floor where the floor meets it) */
++function perchBody(img: HTMLImageElement, f: ProtoFrame, k: number, wy: number, tx: number, end: number, phase: number, front: boolean): HTMLCanvasElement | null {
++  const stop = Math.max(wy + 4, Math.min(f.h, end));
++  const key = `${kitWorld}:${f.x}:${f.y}:${k.toFixed(3)}:${Math.round(tx)}:${Math.round(stop)}:${Math.round(phase)}:${front ? 'f' : 'b'}`;
++  return cachedBake(perchBakes, key, () => {
++    const cv = document.createElement('canvas');
++    cv.width = f.w;
++    cv.height = f.h;
++    const c2 = cv.getContext('2d');
++    if (!c2) return null;
++    c2.drawImage(img, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h);
++    // the climb trunk in front of the body: its own picture (the width the climb draws it, 84) cut out, coming in soft from under the rim
++    // (none where its row meets the climb in FRONT: the body whole over the trunk's top, its lower part fading into the trunk below)
++    if (!front) c2.globalCompositeOperation = 'destination-out';
++    const t = frameOf('trunk');
++    const tw = 84 / k, th = (tw * t.f.h) / t.f.w;
++    const top = wy + PERCH_TRUNK_IN / k, soft = PERCH_TRUNK_SOFT / k;
++    const steps = 4;
++    for (let i = 0; i < (front ? 0 : steps); i++) {
++      c2.save();
++      c2.beginPath();
++      c2.rect(0, top + (soft * i) / steps, f.w, i < steps - 1 ? soft / steps : f.h);
++      c2.clip();
++      c2.globalAlpha = (i + 1) / steps;
++      for (let y = phase - (th - 6 / k); y < f.h; y += th - 6 / k) if (y + th > top) c2.drawImage(t.img, t.f.x, t.f.y, t.f.w, t.f.h, tx - tw / 2, y, tw, th);
++      c2.restore();
++    }
++    // its lower part faded out to nothing by `stop` (solid to PERCH_FADE_FROM of the body under the walk line), only where it would end in
++    // open air: a FRONT body stays whole across the climb trunk's drawn width under the walk line (its box, not its picture: the picture's
++    // vine loops past its bark cut a loop-shaped solid patch into the faded margin, the purple smudge on 1-4), so the trunk and the vine
++    // painted on it are hidden under the stump, never a half-see-through ghost through the fade (W1's ghost vine, the lead 12-03); its
++    // painted bottom there eases out into the trunk over PERCH_FRONT_EDGE (the frame's own alpha raised by up to that, a step at a time:
++    // the edge follows the stump's real bottom); beside the trunk it fades into the air as before
++    const g = c2.createLinearGradient(0, 0, 0, f.h);
++    const from = wy + PERCH_FADE_FROM * (stop - wy);
++    g.addColorStop(0, 'rgba(0,0,0,1)');
++    g.addColorStop(Math.min(1, from / f.h), 'rgba(0,0,0,1)');
++    g.addColorStop(Math.min(1, (from + 0.55 * (stop - from)) / f.h), 'rgba(0,0,0,0.35)');
++    g.addColorStop(Math.min(1, stop / f.h), 'rgba(0,0,0,0)');
++    if (stop < f.h) g.addColorStop(1, 'rgba(0,0,0,0)');
++    const mask = front ? document.createElement('canvas') : null;
++    const m2 = mask?.getContext('2d') ?? null;
++    if (mask && m2) {
++      mask.width = f.w;
++      mask.height = f.h;
++      // (the fade everywhere but the trunk's box under the walk line; nothing is cut: a front row has no cut)
++      const bx0 = Math.max(0, tx - tw / 2), bx1 = Math.min(f.w, tx + tw / 2);
++      m2.fillStyle = g;
++      m2.fillRect(0, 0, f.w, wy);
++      m2.fillRect(0, wy, bx0, f.h - wy);
++      m2.fillRect(bx1, wy, f.w - bx1, f.h - wy);
++      m2.save();
++      m2.beginPath();
++      m2.rect(bx0, wy, bx1 - bx0, f.h - wy);
++      m2.clip();
++      m2.globalCompositeOperation = 'lighter';
++      m2.globalAlpha = 1 / PERCH_FRONT_STEPS;
++      const r = PERCH_FRONT_EDGE / k;
++      for (let i = 1; i <= PERCH_FRONT_STEPS; i++) m2.drawImage(img, f.x, f.y, f.w, f.h, 0, -(r * i) / PERCH_FRONT_STEPS, f.w, f.h);
++      m2.restore();
++    }
++    c2.globalCompositeOperation = 'destination-in';
++    if (mask && m2) c2.drawImage(mask, 0, 0, f.w, f.h);
++    else {
++      c2.fillStyle = g;
++      c2.fillRect(0, 0, f.w, f.h);
++    }
++    return cv;
++  });
++}
++
+ /**
+  * The repeats of a strip `tw` wide (overlapping 2) laid from `from` to `to` that a view from `x0` to `x1` shows: the first repeat's x and
+  * the end, so a long bank draws the few repeats on screen, not all of them (a 1-2 ground bank is 5,700 px: 34 repeats a frame, where a
+@@ -2136,6 +2257,16 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
+   return cv;
+ }
+ 
++/** a platform the branch loop may draw as a PERCH (drawPerchArt) over a climb's top: its own filter (R-165.687) */
++function perchable(p: Platform): boolean {
++  return !p.push && !p.art && p.height < 50 && (p.style === 'branch' || (ownKit() && thinKit(p)));
++}
++/** the climb `v`'s top carries the perch `p`: the branch loop's match (the climb's top under the piece, within 4; a short, sound piece:
++ *  a creaky limb keeps its own notched bough look, gen2/creak.ts). The climb loop ends such a climb at the perch's walk line (R-165.692) */
++function perchOver(v: { x: number; topY: number }, p: Platform): boolean {
++  return v.x >= p.x && v.x <= p.x + p.width && Math.abs(v.topY + 2 - p.y) < 4 && p.width <= 220 && p.type !== 'fragile';
++}
++
+ /**
+  * The painted layer of the hand-built stage, drawn after the ground: the bank tops, the moss floors and the root wall over the drawn
+  * ground, then the branches, perches, the rock and the log. Returns false (draw nothing) until the atlas is loaded.
+@@ -2173,13 +2304,18 @@ export function drawProtoScene(
+   afterGround?.();
+   // the climb trunks: the painted kapok trunk with its vine, stacked from the ground up to the branch it reaches
+   const tf = frameOf('trunk').f;
++  // (each climb runs 30 px past its top, tucked up under the bough it reaches; a climb whose top carries a PERCH ends at the perch's walk
++  //  line: past it, the trunk's top showed over a short perch's rim, cut flat, a slab behind him on every short-topped perch, R-165.692.
++  //  Fungus shelves and roost boughs draw their own brackets and keep the tuck)
++  const perchTops = platforms.filter((p) => perchable(p) && p.style !== 'fungus_shelf' && p.style !== 'roost_branch');
+   for (const v of vines) {
+     // (a vine hanging down a cliff is not a trunk: its stage draws it)
+     if (v.vineType !== 'tree_climb' || v.rope || v.x < view.x0 - 120 || v.x > view.x1 + 120) continue;
+     // (a way up held down by a shut gate's bough is not there to see or take until the bough opens: vineField.ts ClusterGate.ways)
+     if (v.off && !v.kit) continue;
+     const bottom = (v as { bottomY?: number }).bottomY ?? v.topY + 300;
+-    if (bottom + 14 < vy0 - 40 || v.topY - 30 > vy1 + 40) continue;
++    const top = perchTops.find((p) => perchOver(v, p))?.y ?? v.topY - 30;
++    if (bottom + 14 < vy0 - 40 || top > vy1 + 40) continue;
+     // (a draped pair is a liana thrown over the bough, not a trunk: pairArt.ts)
+     if (v.pair) {
+       drawDrapedPair(ctx, v.x, v.topY, bottom, v.pair);
+@@ -2206,18 +2342,18 @@ export function drawProtoScene(
+     const end = cut ? cut.solid : bottom + 14;
+     ctx.save();
+     ctx.beginPath();
+-    ctx.rect(v.x - tw, v.topY - 30, tw * 2, end - (v.topY - 30));
++    ctx.rect(v.x - tw, top, tw * 2, end - top);
+     ctx.clip();
+-    const vine = st.pillars && drawFallsPillar(ctx, v.x, tw, v.topY - 30, bottom + 14) ? trunkVine() : null;
++    const vine = st.pillars && drawFallsPillar(ctx, v.x, tw, top, bottom + 14) ? trunkVine() : null;
+     // (the pieces stay where they were, counted up from the ground; only those on screen are drawn)
+     const pieces = (y0: number, y1: number) => {
+-      for (let y = bottom + 10 - th; y > v.topY - 30 - th; y -= th - 6) {
++      for (let y = bottom + 10 - th; y > top - th; y -= th - 6) {
+         if (y > Math.min(vy1 + 20, y1) || y + th < Math.max(vy0 - 20, y0)) continue;
+         if (vine) ctx.drawImage(vine, v.x - tw / 2, y, tw, th);
+         else blit(ctx, 'trunk', v.x - tw / 2, y, tw, th);
+       }
+     };
+-    pieces(v.topY - 30, end);
++    pieces(top, end);
+     ctx.restore();
+     // (its fading foot: baked once, the pole's own pieces under a soft gradient, then one draw a frame: strips drawn one by one showed
+     //  seams between them against the white water)
+@@ -2233,7 +2369,7 @@ export function drawProtoScene(
+         if (!c2) return null;
+         c2.scale(k, k);
+         c2.translate(-(v.x - tw), -end);
+-        for (let y = bottom + 10 - th; y > v.topY - 30 - th; y -= th - 6) {
++        for (let y = bottom + 10 - th; y > top - th; y -= th - 6) {
+           if (y > end + DRESS_FOOT.fade || y + th < end) continue;
+           if (vine) c2.drawImage(vine, v.x - tw / 2, y, tw, th);
+           else blit(c2, 'trunk', v.x - tw / 2, y, tw, th);
+@@ -2293,14 +2429,14 @@ export function drawProtoScene(
+   // (a draped pair hangs over a plain bough: no kapok perch at its top, pairArt.ts)
+   const tops = vines.filter((v) => v.vineType === 'tree_climb' && !v.rope && !v.pair && !v.field);
+   for (const p of platforms) {
+-    if (!vis(p) || p.push || p.art || p.height >= 50 || (p.style !== 'branch' && !(ownKit() && thinKit(p)))) continue;
++    if (!vis(p) || !perchable(p)) continue;
+     // (World 8's fungus steps and knot perches: the painted brackets, w8FungusArt.ts)
+     if (p.style === 'fungus_shelf' && drawW8Fungus(ctx, p)) continue;
+     if (p.style === 'roost_branch' && drawRoostBough(ctx, p)) continue;
+-    const trunk = tops.find((v) => v.x >= p.x && v.x <= p.x + p.width && Math.abs(v.topY + 2 - p.y) < 4);
+-    // (a creaky limb at a trunk's top keeps its own notched look: drawn as a perch it read as a sound branch, gen2/creak.ts)
+-    if (trunk && p.width <= 220 && p.type !== 'fragile') {
+-      drawPerchArt(ctx, trunk.x, p.y, p.x + p.width);
++    // (a creaky limb at a trunk's top keeps its own notched look: drawn as a perch it read as a sound branch, gen2/creak.ts; perchOver)
++    const trunk = tops.find((v) => perchOver(v, p));
++    if (trunk) {
++      drawPerchArt(ctx, trunk.x, p.y, p.x + p.width, p.x, p, trunk.bottomY ?? trunk.topY + 300);
+       continue;
+     }
+     // (World 7's crumbling tiles: Matt's painted crumble frames, crumbleArt.ts; their falling pieces are zoneArt's drawCrumbleTiles)
+diff --git a/tools/art/catalog_master.py b/tools/art/catalog_master.py
+index 26e5d044f..a541c7e66 100644
+--- a/tools/art/catalog_master.py
++++ b/tools/art/catalog_master.py
+@@ -722,8 +722,19 @@ def merge(args):
+         if f not in have: bad.append(('-', f, 'image under src/assets with no row'))
+     counts['(images under src/assets covered)'] = f'{sum(1 for f in rel if f in have)}/{len(rel)}'
+     add_scale(rows)
+-    cols = COLS + ['part', 'pokey_scale', 'scale_ok', 'scale_basis']
+-    with open(os.path.join(ART, 'CATALOG-MASTER.csv'), 'w', newline='') as f:
++    # the lead's picks live only in the master, never in the parts: each row's `meets` (how a perch frame meets its climb) and a scale
++    # whose basis is "lead's pick" (pokey_scale, scale_ok, scale_basis as picked). Carried from the master as it stands, so a re-merge
++    # never drops the column nor recomputes a picked scale (R-165.687 merge guard, src/game/art/catalogMerge.test.ts)
++    mp = os.path.join(ART, 'CATALOG-MASTER.csv')
++    prev = {r['id']: r for r in csv.DictReader(open(mp))} if os.path.exists(mp) else {}
++    for r in rows:
++        p = prev.get(r.get('id'))
++        if not p: continue
++        if (p.get('meets') or '').strip(): r['meets'] = p['meets']
++        if (p.get('scale_basis') or '').startswith("lead's pick"):
++            for k in ('pokey_scale', 'scale_ok', 'scale_basis'): r[k] = p.get(k) or ''
++    cols = COLS + ['part', 'pokey_scale', 'scale_ok', 'scale_basis', 'meets']
++    with open(mp, 'w', newline='') as f:
+         wr = csv.DictWriter(f, cols, extrasaction='ignore'); wr.writeheader(); wr.writerows(rows)
+     counts['(B4 rows shown in menus only: worlds = menu)'] = menus
+     write_md(rows, counts, dup, bad, missing, conflicts)
+@@ -881,6 +892,17 @@ def emit(args):
+         with open(p, 'w') as fh:
+             json.dump(body, fh, separators=(',', ':'), ensure_ascii=False); fh.write('\n')
+         print(f'{name}.json: {len(rows)} rows, {os.path.getsize(p) / 1024:.0f} KB')
++    # feet.json: the rows a painter places by their footing as a frame draws (R-165.687: every world sheet's perch frame, drawPerchArt),
++    # small enough for the painter to import with no wait (the world files are lazy chunks); the same cols and rows as a world file
++    F, FR = EMIT_COLS.index('file'), EMIT_COLS.index('frame')
++    sheet = re.compile(r'^src/assets/(proto/props-atlas|kits/w\d+)\.webp$')
++    # (+ meets: how the frame meets its climb, 'front' or 'behind', the lead's pick 12-03 on ENG-PERCH-d's mock; feet.json only)
++    meets = {r['id']: (r.get('meets') or '').strip() or None for r in csv.DictReader(open(src))}
++    feet = [r + [meets.get(r[0])] for r in out if sheet.match(r[F] or '') and re.match(r'^perch(\s|$)', r[FR] or '')]
++    p = os.path.join(d, 'feet.json')
++    with open(p, 'w') as fh:
++        json.dump({'note': note, 'file': 'feet', 'pokey_units': round(pokey_units(), 2), 'cols': EMIT_COLS + ['meets'], 'rows': feet}, fh, separators=(',', ':'), ensure_ascii=False); fh.write('\n')
++    print(f'feet.json: {len(feet)} rows (the perch frames drawPerchArt places by their footing)')
+     return 0
+ 
+ 

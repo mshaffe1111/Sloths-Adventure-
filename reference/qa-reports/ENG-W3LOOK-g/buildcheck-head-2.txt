@@ -1,0 +1,5 @@
+buildcheck ALONE head rerun 8c7a1843b start 1:27PM
+buildcheck (1-1, budget p95 <= 150 ms at CPU x4): FAIL
+  normal: p50 95 ms, p95 177 ms, max 737 ms (30 builds, CPU x4)  OVER 150 ms
+  easy: p50 49 ms, p95 73 ms, max 125 ms (30 builds, CPU x4)
+EXIT 1

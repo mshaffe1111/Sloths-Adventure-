@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: a dark frame's edge vignette rides UNDER the veil in the veil's own canvas: one full-screen picture on the game's canvas, not two
+ok 1 - a dark frame's edge vignette rides UNDER the veil in the veil's own canvas: one full-screen picture on the game's canvas, not two
+  ---
+  duration_ms: 2.530256
+  type: 'test'
+  ...
+# Subtest: a fading veil carries the vignette at the veil's own strength of the moment; with nothing to carry it is drawn as it always was
+ok 2 - a fading veil carries the vignette at the veil's own strength of the moment; with nothing to carry it is drawn as it always was
+  ---
+  duration_ms: 0.378605
+  type: 'test'
+  ...
+# Subtest: the vignette's strength as a number is the painted picture's own ramp, sideways and upright
+ok 3 - the vignette's strength as a number is the painted picture's own ramp, sideways and upright
+  ---
+  duration_ms: 0.223776
+  type: 'test'
+  ...
+# Subtest: a glow mote under a carried vignette is lifted so its light is what it was over the vignette
+ok 4 - a glow mote under a carried vignette is lifted so its light is what it was over the vignette
+  ---
+  duration_ms: 0.230103
+  type: 'test'
+  ...
+# Subtest: only a world whose overlay weather is glow motes hands its vignette to the veil; rain, mist, embers and storms keep it where it was
+ok 5 - only a world whose overlay weather is glow motes hands its vignette to the veil; rain, mist, embers and storms keep it where it was
+  ---
+  duration_ms: 1.501757
+  type: 'test'
+  ...
+# Subtest: only a WIDE view hands its vignette over: upright the vignette is at full strength over the middle, where a bright mote cannot be lifted
+ok 6 - only a WIDE view hands its vignette over: upright the vignette is at full strength over the middle, where a bright mote cannot be lifted
+  ---
+  duration_ms: 0.21491
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2491.915442
+EXIT 0

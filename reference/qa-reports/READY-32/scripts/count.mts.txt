@@ -1,0 +1,8 @@
+import '/home/user/Sloths-Adventure-/tools/engine/draft.ts';
+import { buildStage } from '/home/user/Sloths-Adventure-/tools/engine/libstage.ts';
+const st: any = buildStage('3-2', 1, 'normal');
+console.log(Object.keys(st.gen2).join(','));
+console.log(JSON.stringify(st.gen2.budget?.seconds ?? st.gen2.seconds ?? null));
+console.log(st.gen2.graph.nodes.map((n: any) => `${n.id}:${n.job}:${n.role}:c${n.count}:s${n.share.toFixed(3)}`).join(' '));
+console.log('rerolls', JSON.stringify(st.gen2.rerolls)); console.log('repairs', JSON.stringify(st.gen2.repairs).slice(0, 1500));
+console.log('modelled', JSON.stringify(st.gen2.modelled).slice(0, 300));

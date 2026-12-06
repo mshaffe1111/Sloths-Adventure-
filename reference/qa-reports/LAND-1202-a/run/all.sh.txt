@@ -1,0 +1,12 @@
+#!/bin/bash
+# the whole batch gate run: lane A (gates job, CI order) beside a 3-worker pool; then drawcheck ALONE
+cd /home/user/Sloths-Adventure-
+echo "start $(TZ=America/New_York date)" > /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/progress.txt
+/tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/laneA.sh & A=$!
+ls /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/jobs/*.sh | xargs -P 3 -I{} sh -c 'n=$(basename {} .sh); /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/job.sh p$n "bash {}"'
+wait $A
+echo "pool+laneA done $(TZ=America/New_York date)" >> /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/progress.txt
+for i in $(seq 1 60); do pgrep -af 'tsx|vite|chromium|tools/(perf|engine|inspect)' | grep -v pgrep > /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/pgrep.txt || true; [ -s /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/pgrep.txt ] || break; sleep 10; done
+echo "pgrep before drawcheck (empty = nothing else running):" >> /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/progress.txt; cat /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/pgrep.txt >> /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/progress.txt
+/tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/job.sh z-drawcheck-alone 'echo "pgrep at start: $(pgrep -af "tsx|vite|chromium|tools/(perf|engine|inspect)" | grep -v pgrep | wc -l) processes"; node tools/perf/drawcheck.mjs'
+echo "ALL DONE $(TZ=America/New_York date)" >> /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/progress.txt

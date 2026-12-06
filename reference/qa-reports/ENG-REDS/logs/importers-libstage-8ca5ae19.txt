@@ -1,0 +1,597 @@
+TAP version 13
+# Subtest: the join: two soft floors either side of a perch with no earth under it are joined at the deeper floor; earth, width or depth keep them apart
+ok 1 - the join: two soft floors either side of a perch with no earth under it are joined at the deeper floor; earth, width or depth keep them apart
+  ---
+  duration_ms: 1.570907
+  type: 'test'
+  ...
+# Subtest: the fill to a bank: a floor whose lip has a perch over a hole up to the next bank reaches that bank; a pit's own stair is no bank
+ok 2 - the fill to a bank: a floor whose lip has a perch over a hole up to the next bank reaches that bank; a pit's own stair is no bank
+  ---
+  duration_ms: 0.61474
+  type: 'test'
+  ...
+# Subtest: joined soft-pit floors are ONE piece: no floor end inside a joined run, a stair starts inside its floor, the wall still stands
+ok 3 - joined soft-pit floors are ONE piece: no floor end inside a joined run, a stair starts inside its floor, the wall still stands
+  ---
+  duration_ms: 13.288298
+  type: 'test'
+  ...
+# Subtest: 1-6, every roll 1-6 on both settings: it builds, and no hole in the earth lies between two soft falls a perch apart, or beside one
+ok 4 - 1-6, every roll 1-6 on both settings: it builds, and no hole in the earth lies between two soft falls a perch apart, or beside one
+  ---
+  duration_ms: 108276.466488
+  type: 'test'
+  ...
+# Subtest: the wall: at the earlier floor's end, a face he cannot climb, never over the lip; none in a floor too shallow for one
+ok 5 - the wall: at the earlier floor's end, a face he cannot climb, never over the lip; none in a floor too shallow for one
+  ---
+  duration_ms: 5.130752
+  type: 'test'
+  ...
+# Subtest: 1-6 rolls 1-4, both settings: every joined pair of soft pits has its wall, so the earlier pit's only way up is its own stair
+ok 6 - 1-6 rolls 1-4, both settings: every joined pair of soft pits has its wall, so the earlier pit's only way up is its own stair
+  ---
+  duration_ms: 78982.966903
+  type: 'test'
+  ...
+# Subtest: 1-6 as the game plays it, the rescue layouts, both settings: every soft pit climbs back to its take-off, each rise a plain jump (the way back)
+ok 7 - 1-6 as the game plays it, the rescue layouts, both settings: every soft pit climbs back to its take-off, each rise a plain jump (the way back)
+  ---
+  duration_ms: 91689.467005
+  type: 'test'
+  ...
+# Subtest: a soft dip in a soft-pit world reads soft: ':\#soft' over a pit hop with a floor under it is laid, on 40 seeds x both settings
+ok 8 - a soft dip in a soft-pit world reads soft: ':\#soft' over a pit hop with a floor under it is laid, on 40 seeds x both settings
+  ---
+  duration_ms: 133249.463831
+  type: 'test'
+  ...
+# Subtest: a dip that costs nothing is not a hurt: ':\#hurt' over the same floor dip is refused by name ('laid soft'), on 40 seeds x both settings
+ok 9 - a dip that costs nothing is not a hurt: ':\#hurt' over the same floor dip is refused by name ('laid soft'), on 40 seeds x both settings
+  ---
+  duration_ms: 558956.430655
+  type: 'test'
+  ...
+# Subtest: every end reads as the verdicts read it: a life its cause, a heart (a hurt floor, a thorn bed) hurt, every end that costs nothing soft
+ok 10 - every end reads as the verdicts read it: a life its cause, a heart (a hurt floor, a thorn bed) hurt, every end that costs nothing soft
+  ---
+  duration_ms: 0.387606
+  type: 'test'
+  ...
+# Subtest: a thorn bed still reads hurt: ':\#hurt' over a node that lays a hurt floor is laid, on 40 seeds x both settings
+ok 11 - a thorn bed still reads hurt: ':\#hurt' over a node that lays a hurt floor is laid, on 40 seeds x both settings
+  ---
+  duration_ms: 59795.323653
+  type: 'test'
+  ...
+# Subtest: World 1's hurt pits still read hurt: on the real 1-2 (its thorn hollows) every heart fall reads hurt and every dip soft, seeds 1-2 x both settings
+ok 12 - World 1's hurt pits still read hurt: on the real 1-2 (its thorn hollows) every heart fall reads hurt and every dip soft, seeds 1-2 x both settings
+  ---
+  duration_ms: 1714.666254
+  type: 'test'
+  ...
+# flown: 53/128 presses land in light (41.4% of the cycle), press to touchdown 0.60 s, worst wait 3.75 s
+# Subtest: the puff's light: put at the rim with the puff dark, the bot stands until it has been lit 1 s, drops, and lands in light (GREEN)
+ok 13 - the puff's light: put at the rim with the puff dark, the bot stands until it has been lit 1 s, drops, and lands in light (GREEN)
+  ---
+  duration_ms: 75699.106797
+  type: 'test'
+  ...
+# Subtest: put at the rim as the puff's window is closing (lit 2.8 s, 0.4 s left: less than the way down): he does not drop into it; he waits for the next window and lands in light (GREEN)
+ok 14 - put at the rim as the puff's window is closing (lit 2.8 s, 0.4 s left: less than the way down): he does not drop into it; he waits for the next window and lands in light (GREEN)
+  ---
+  duration_ms: 58104.10163
+  type: 'test'
+  ...
+# Subtest: PLANT the puff's light off: the bot waits at the rim forever (RED), and darkGaps names the rim (RED)
+ok 15 - PLANT the puff's light off: the bot waits at the rim forever (RED), and darkGaps names the rim (RED)
+  ---
+  duration_ms: 65614.933597
+  type: 'test'
+  ...
+# Subtest: the laid row's verdicts: darkGaps keeps the puff's 3.2 s window; the light off, it names the rim; no warn, levelCheck refuses the puff (RED)
+ok 16 - the laid row's verdicts: darkGaps keeps the puff's 3.2 s window; the light off, it names the rim; no warn, levelCheck refuses the puff (RED)
+  ---
+  duration_ms: 65602.674183
+  type: 'test'
+  ...
+# Subtest: the bot's wait for a clocked light REMOVED (noGlowWait, rule 21's plant): put at the rim with the puff dark, he drops on the dark (RED)
+ok 17 - the bot's wait for a clocked light REMOVED (noGlowWait, rule 21's plant): put at the rim with the puff dark, he drops on the dark (RED)
+  ---
+  duration_ms: 42714.683587
+  type: 'test'
+  ...
+# Subtest: flown (3-1.md 'A drop on a puff's light'): from a stand 30 px from the rim, a press that sees the landing lit lands in light 38-42% of the cycle
+ok 18 - flown (3-1.md 'A drop on a puff's light'): from a stand 30 px from the rim, a press that sees the landing lit lands in light 38-42% of the cycle
+  ---
+  duration_ms: 21021.64509
+  type: 'test'
+  ...
+# Subtest: the brick lays it: the recipe is zones.ts's data (SPORE, 3-1's beat), and the glowworms' dark the brick lays over a puff shelf hangs the puff's clocked light over that landing, no glowworm
+ok 19 - the brick lays it: the recipe is zones.ts's data (SPORE, 3-1's beat), and the glowworms' dark the brick lays over a puff shelf hangs the puff's clocked light over that landing, no glowworm
+  ---
+  duration_ms: 24880.79773
+  type: 'test'
+  ...
+# Subtest: World 3 declares its judges on its manifest: the dark brick's three and the moon's, every one a judge in the registry
+ok 20 - World 3 declares its judges on its manifest: the dark brick's three and the moon's, every one a judge in the registry
+  ---
+  duration_ms: 2.146562
+  type: 'test'
+  ...
+# Subtest: darkGaps through the pipeline (planted): a World 3 roll whose glowworms hang far over its landings is refused by name on both settings; with darkGaps off the manifest it is not
+ok 21 - darkGaps through the pipeline (planted): a World 3 roll whose glowworms hang far over its landings is refused by name on both settings; with darkGaps off the manifest it is not
+  ---
+  duration_ms: 29333.735357
+  type: 'test'
+  ...
+# Subtest: moonVerdicts through the pipeline (planted): a storey whose steps stand off their stone is refused by name on both settings; with moon off the manifest it is not; its own stair (120) is clean
+ok 22 - moonVerdicts through the pipeline (planted): a storey whose steps stand off their stone is refused by name on both settings; with moon off the manifest it is not; its own stair (120) is clean
+  ---
+  duration_ms: 66051.808777
+  type: 'test'
+  ...
+# Subtest: the kit: every World 3 art row it names is in the World 3 inventory, in game, usable and in scale with Pokey (R-165.107)
+ok 23 - the kit: every World 3 art row it names is in the World 3 inventory, in game, usable and in scale with Pokey (R-165.107)
+  ---
+  duration_ms: 21.333029
+  type: 'test'
+  ...
+# Subtest: the cast rows: World 3's ocelot and jaguar, each a creature kit animal (predators/world3.ts) with Worlds 6-8's body
+ok 24 - the cast rows: World 3's ocelot and jaguar, each a creature kit animal (predators/world3.ts) with Worlds 6-8's body
+  ---
+  duration_ms: 1.457703
+  type: 'test'
+  ...
+# Subtest: the listed row: 3-1 listed on World 3's kit going down; the game reads it (LISTED, the plan travels down, the hand-built 3-1 lifted)
+ok 25 - the listed row: 3-1 listed on World 3's kit going down; the game reads it (LISTED, the plan travels down, the hand-built 3-1 lifted)
+  ---
+  duration_ms: 0.762607
+  type: 'test'
+  ...
+# Subtest: 3-1 rolls BY NUMBER in this process (tools/engine/byNumber.ts): layout numbers 1 and 2 build two rolls of their own, neither the stand-in; PLANTED: with its stand-in back, both build the stand-in
+ok 26 - 3-1 rolls BY NUMBER in this process (tools/engine/byNumber.ts): layout numbers 1 and 2 build two rolls of their own, neither the stand-in; PLANTED: with its stand-in back, both build the stand-in
+  ---
+  duration_ms: 81040.292626
+  type: 'test'
+  ...
+# Subtest: the way DOWN: readied, the game builds 3-1 on gen2 storey under storey, the shrine on the grotto floor far below the start
+ok 27 - the way DOWN: readied, the game builds 3-1 on gen2 storey under storey, the shrine on the grotto floor far below the start
+  ---
+  duration_ms: 227532.184124
+  type: 'test'
+  ...
+# Subtest: every roll of the draft is clean on both settings (gen2 verdicts and levelCheck), two minutes or more for a quick player
+ok 28 - every roll of the draft is clean on both settings (gen2 verdicts and levelCheck), two minutes or more for a quick player
+  ---
+  duration_ms: 15494.489679
+  type: 'test'
+  ...
+# Subtest: the last flag is within 2000 px of way of the shrine, the floor's walk to it measured (tower.ts routeAt, down) and a spot
+ok 29 - the last flag is within 2000 px of way of the shrine, the floor's walk to it measured (tower.ts routeAt, down) and a spot
+  ---
+  duration_ms: 35932.92383
+  type: 'test'
+  ...
+# Subtest: head room on the way down: no piece of 24 listed rolls (both settings) has wood across it less than his body over it, none refused for a blind drop (ENG-DOWNBOT)
+ok 30 - head room on the way down: no piece of 24 listed rolls (both settings) has wood across it less than his body over it, none refused for a blind drop (ENG-DOWNBOT)
+  ---
+  duration_ms: 27.778229
+  type: 'test'
+  ...
+# Subtest: PLANTED: head room knows only a World 3 cap on its own shelf: a 70 px piece of wood 30 px over a shelf, or a cap over another shelf, is caught
+ok 31 - PLANTED: head room knows only a World 3 cap on its own shelf: a 70 px piece of wood 30 px over a shelf, or a cap over another shelf, is caught
+  ---
+  duration_ms: 0.325097
+  type: 'test'
+  ...
+# Subtest: a catch crosses a vine: going down no wood lies across a climb vine; the vine stops ON the catch, whose ends hand him on within TOWER.see (the lead's ruling (b), ENG-DOWNBOT)
+ok 32 - a catch crosses a vine: going down no wood lies across a climb vine; the vine stops ON the catch, whose ends hand him on within TOWER.see (the lead's ruling (b), ENG-DOWNBOT)
+  ---
+  duration_ms: 13.647798
+  type: 'test'
+  ...
+# Subtest: a catch hands on to its storey: going down, a stopped vine's catch is never run on over ALL of its storey; off one of its ends he lands on that storey, so its leg is never skipped (the lead's ruling on LAY finding 2, ENG-DOWNBOT)
+ok 33 - a catch hands on to its storey: going down, a stopped vine's catch is never run on over ALL of its storey; off one of its ends he lands on that storey, so its leg is never skipped (the lead's ruling on LAY finding 2, ENG-DOWNBOT)
+  ---
+  duration_ms: 15.442725
+  type: 'test'
+  ...
+# Subtest: every piece of the draft is drawn by World 3's painted kit (terrain.ts footingsFor, world 3), none by World 1's cut art
+ok 34 - every piece of the draft is drawn by World 3's painted kit (terrain.ts footingsFor, world 3), none by World 1's cut art
+  ---
+  duration_ms: 24.854172
+  type: 'test'
+  ...
+# Subtest: PLANTED: a piece drawn as a bounce that is no World 3 cap on its shelf, or a cap with no World 3 frame, is caught
+ok 35 - PLANTED: a piece drawn as a bounce that is no World 3 cap on its shelf, or a cap with no World 3 frame, is caught
+  ---
+  duration_ms: 0.944293
+  type: 'test'
+  ...
+# DARK31 normal 4: 1 dark zone(s), descent 100% dark
+# DARK31 easy 4: 1 dark zone(s), descent 100% dark
+# DARK31 normal 7: 1 dark zone(s), descent 100% dark
+# DARK31 easy 7: 1 dark zone(s), descent 100% dark
+# DARK31 normal 9: 1 dark zone(s), descent 100% dark
+# DARK31 easy 9: 1 dark zone(s), descent 100% dark
+# DARK31 normal 11: 1 dark zone(s), descent 100% dark
+# DARK31 easy 11: 1 dark zone(s), descent 100% dark
+# DARK31 normal 14: 1 dark zone(s), descent 100% dark
+# DARK31 easy 14: 1 dark zone(s), descent 100% dark
+# DARK31 normal 18: 1 dark zone(s), descent 100% dark
+# DARK31 easy 18: 1 dark zone(s), descent 100% dark
+# DARK31 normal 26: 1 dark zone(s), descent 100% dark
+# DARK31 easy 26: 1 dark zone(s), descent 100% dark
+# DARK31 normal 28: 1 dark zone(s), descent 100% dark
+# DARK31 easy 28: 1 dark zone(s), descent 100% dark
+# DARK31 counts: 16/16 rolls on the bar
+# DARK31 PLANT normal 4: 2 dark zone(s), descent 99% dark, gaps y 6029-6156, pieces outside 24,6079 668,6085 848,6085 407,6085 -> CAUGHT
+# DARK31 PLANT easy 4: 2 dark zone(s), descent 96% dark, gaps y 6038-6512, pieces outside 192,6088 392,6253 716,6253 959,6485 -> CAUGHT
+# DARK31 PLANT normal 7: 2 dark zone(s), descent 98% dark, gaps y 6078-6222, pieces outside 24,6126 675,6132 855,6132 403,6132 -> CAUGHT
+# DARK31 PLANT easy 7: 2 dark zone(s), descent 95% dark, gaps y 6066-6557, pieces outside 208,6114 407,6283 731,6283 972,6530 -> CAUGHT
+# DARK31 PLANT counts: 4/4 caught
+# Subtest: 3-1's real row: ONE dark zone, and the descent past the mouth 100% inside it but the shrine's lit floor (the list's first 8 entries)
+ok 36 - 3-1's real row: ONE dark zone, and the descent past the mouth 100% inside it but the shrine's lit floor (the list's first 8 entries)
+  ---
+  duration_ms: 44559.920225
+  type: 'test'
+  ...
+# Subtest: PLANTED: w3-31-shaft-drops built without its darkEnds -> the dark bar goes red on every roll that lays it
+ok 37 - PLANTED: w3-31-shaft-drops built without its darkEnds -> the dark bar goes red on every roll that lays it
+  ---
+  duration_ms: 7060.909303
+  type: 'test'
+  ...
+# DESCENT31 counts: 16 rolls
+# normal 4: b2 w3-two-roots 1v 470px | b5 w3-31-three-roots 3v 705px
+# easy 4: b2 w3-two-roots 1v 470px | b5 w3-31-three-roots 3v 705px
+# normal 7: b2 w3-two-roots 1v 470px | b5 w3-31-three-roots 3v 705px
+# easy 7: b2 w3-two-roots 1v 470px | b5 w3-31-three-roots 3v 705px
+# normal 9: b2 w3-two-roots 1v 470px | b5 w3-31-three-roots 3v 705px
+# easy 9: b2 w3-two-roots 1v 470px | b5 w3-31-three-roots 3v 705px
+# normal 11: b2 w3-two-roots 1v 470px | b5 w3-31-three-roots 3v 705px
+# easy 11: b2 w3-two-roots 1v 470px | b5 w3-31-three-roots 3v 705px
+# normal 14: b2 w3-two-roots 1v 470px | b5 w3-31-three-roots 3v 705px
+# easy 14: b2 w3-two-roots 1v 470px | b5 w3-31-three-roots 3v 705px
+# normal 18: b2 w3-two-roots 1v 470px | b5 w3-31-three-roots 3v 705px
+# easy 18: b2 w3-two-roots 1v 470px | b5 w3-31-three-roots 3v 705px
+# normal 26: b2 w3-two-roots 1v 470px | b5 w3-31-three-roots 3v 705px
+# easy 26: b2 w3-two-roots 1v 470px | b5 w3-31-three-roots 3v 705px
+# normal 28: b2 w3-two-roots 1v 470px | b5 w3-31-three-roots 3v 705px
+# easy 28: b2 w3-two-roots 1v 470px | b5 w3-31-three-roots 3v 705px
+# Subtest: 3-1's beat 2 lays the two roots (the introduce), beat 5 more roots and a longer drop, and nothing bouncy lays before beat 7 (the list's first 8 entries, both settings, built stage)
+ok 38 - 3-1's beat 2 lays the two roots (the introduce), beat 5 more roots and a longer drop, and nothing bouncy lays before beat 7 (the list's first 8 entries, both settings, built stage)
+  ---
+  duration_ms: 44872.117037
+  type: 'test'
+  ...
+# normal 1: w3-prowl-climb-dark-fern-3-2 fern 12955..13125 y 574; foot 12930..13478 y 574; vine x 13452
+# easy 1: w3-prowl-climb-dark-fern-3-2 fern 12978..13148 y 574; foot 12953..13501 y 574; vine x 13475
+# normal 2: w3-prowl-climb-dark-fern-3-2 fern 13316..13486 y 574; foot 13289..13847 y 574; vine x 13821
+# easy 2: w3-prowl-climb-dark-fern-3-2 fern 13312..13482 y 574; foot 13285..13843 y 574; vine x 13817
+# normal 3: w3-prowl-climb-dark-fern-3-2 fern 13122..13292 y 694; foot 13087..13688 y 694; vine x 13662
+# easy 3: w3-prowl-climb-dark-fern-3-2 fern 13146..13316 y 677; foot 13111..13712 y 677; vine x 13686
+# normal 4: w3-prowl-climb-high-dark-fern-3-2 fern 12903..13073 y 628; foot 12873..13449 y 628; vine x 13423
+# easy 4: w3-prowl-climb-high-dark-fern-3-2 fern 12926..13096 y 628; foot 12896..13472 y 628; vine x 13446
+# normal 5: w3-prowl-climb-high-dark-fern-3-2 fern 13256..13426 y 628; foot 13230..13786 y 628; vine x 13760
+# easy 5: w3-prowl-climb-high-dark-fern-3-2 fern 13253..13423 y 628; foot 13227..13783 y 628; vine x 13757
+# normal 6: w3-prowl-climb-high-dark-fern-3-2 fern 13114..13284 y 653; foot 13083..13662 y 653; vine x 13636
+# easy 6: w3-prowl-climb-high-dark-fern-3-2 fern 13139..13309 y 640; foot 13108..13687 y 640; vine x 13661
+# normal 7: w3-prowl-climb-dark-fern-3-2 fern 12493..12663 y 629; foot 12465..13030 y 629; vine x 13004
+# easy 7: w3-prowl-climb-dark-fern-3-2 fern 12491..12661 y 589; foot 12463..13028 y 589; vine x 13002
+# normal 8: w3-prowl-climb-dark-fern-3-2 fern 12960..13130 y 630; foot 12932..13498 y 630; vine x 13472
+# easy 8: w3-prowl-climb-dark-fern-3-2 fern 12959..13129 y 630; foot 12931..13497 y 630; vine x 13471
+# Subtest: W3_STILL32's fern is the grotto fern, 170 px wide (taller than Pokey: w3FernHeight(170) 105 px > 89.1 px)
+ok 39 - W3_STILL32's fern is the grotto fern, 170 px wide (taller than Pokey: w3FernHeight(170) 105 px > 89.1 px)
+  ---
+  duration_ms: 1.079028
+  type: 'test'
+  ...
+# Subtest: on every roll of 3-2's real row, both settings, W lays its grotto fern whole on its own prowl floor, before the vine he leaves by
+ok 40 - on every roll of 3-2's real row, both settings, W lays its grotto fern whole on its own prowl floor, before the vine he leaves by
+  ---
+  duration_ms: 23293.734818
+  type: 'test'
+  ...
+# Subtest: 3-1.md names its node string (the test's source)
+ok 41 - 3-1.md names its node string (the test's source)
+  ---
+  duration_ms: 0.683106
+  type: 'test'
+  ...
+# Subtest: 3-1's listed row lays its kit's graph, and that graph is 3-1.md's string word for word, with 3-1's brief
+ok 42 - 3-1's listed row lays its kit's graph, and that graph is 3-1.md's string word for word, with 3-1's brief
+  ---
+  duration_ms: 1.077074
+  type: 'test'
+  ...
+# Subtest: every roll of the real row records the design string as its plan: the same 14 beats in order, job and content as asked
+ok 43 - every roll of the real row records the design string as its plan: the same 14 beats in order, job and content as asked
+  ---
+  duration_ms: 9303.964114
+  type: 'test'
+  ...
+# Subtest: 3-1's teach node holds one section, the still teach brick, and the pool never runs short on it
+ok 44 - 3-1's teach node holds one section, the still teach brick, and the pool never runs short on it
+  ---
+  duration_ms: 5506.547675
+  type: 'test'
+  ...
+# Subtest: 3-1's test and combine nodes each hold their own ground brick, and neither runs short
+ok 45 - 3-1's test and combine nodes each hold their own ground brick, and neither runs short
+  ---
+  duration_ms: 4841.381648
+  type: 'test'
+  ...
+# Subtest: 3-1's combine node lays its own spore puff, and the puff lights its last landing
+ok 46 - 3-1's combine node lays its own spore puff, and the puff lights its last landing
+  ---
+  duration_ms: 4042.096324
+  type: 'test'
+  ...
+# Subtest: 3-2's design string is the one the row was built from (the doc's, when it is in the tree)
+ok 47 - 3-2's design string is the one the row was built from (the doc's, when it is in the tree)
+  ---
+  duration_ms: 0.795176
+  type: 'test'
+  ...
+# Subtest: 3-2's draft row lays its kit's graph, and that graph is 3-2.md's string with the ruled n2, with 3-2's brief
+ok 48 - 3-2's draft row lays its kit's graph, and that graph is 3-2.md's string with the ruled n2, with 3-2's brief
+  ---
+  duration_ms: 1.426277
+  type: 'test'
+  ...
+# Subtest: every roll of the real row records the design string as its plan: the same 15 beats in order, job as asked
+ok 49 - every roll of the real row records the design string as its plan: the same 15 beats in order, job as asked
+  ---
+  duration_ms: 5012.179002
+  type: 'test'
+  ...
+# Subtest: 3-2's teach node holds one section and no node holds more than two (the design's length, by count)
+ok 50 - 3-2's teach node holds one section and no node holds more than two (the design's length, by count)
+  ---
+  duration_ms: 4180.930898
+  type: 'test'
+  ...
+# SHAFTDROPS31 counts: 4 builds
+#   normal 4: 1 hurt hollows in x [24, 876] y [6079, 6676] 406+94 y6401 w3-thorn
+#   easy 4: 1 hurt hollows in x [192, 1188] y [6088, 6685] 622+94 y6416 w3-moss
+#   normal 7: 1 hurt hollows in x [24, 873] y [6126, 6742] 404+95 y6450 w3-thorn
+#   easy 7: 1 hurt hollows in x [208, 1201] y [6114, 6730] 636+95 y6439 w3-moss
+# Subtest: w3-31-shaft-drops declares its level jump as a hurt place and its two walk-off drops plain
+ok 51 - w3-31-shaft-drops declares its level jump as a hurt place and its two walk-off drops plain
+  ---
+  duration_ms: 1.178221
+  type: 'test'
+  ...
+# Subtest: on the real row the combine's gap builds as one hurt hollow: thorns (a heart) on Normal, moss (soft) on Easy
+ok 52 - on the real row the combine's gap builds as one hurt hollow: thorns (a heart) on Normal, moss (soft) on Easy
+  ---
+  duration_ms: 9429.92574
+  type: 'test'
+  ...
+# SKY31 counts: 16 rolls, 0 misses
+#   normal 1: 6 lips laid, 1 sky lip y10723
+#   easy 1: 6 lips laid, 1 sky lip y10711
+#   normal 2: 5 lips laid, 1 sky lip y10082
+#   easy 2: 5 lips laid, 1 sky lip y10091
+#   normal 3: 6 lips laid, 1 sky lip y10839
+#   easy 3: 6 lips laid, 1 sky lip y10848
+#   normal 4: 7 lips laid, 1 sky lip y11092
+#   easy 4: 7 lips laid, 1 sky lip y11448
+#   normal 5: 5 lips laid, 1 sky lip y10066
+#   easy 5: 5 lips laid, 1 sky lip y10075
+#   normal 6: 6 lips laid, 1 sky lip y10737
+#   easy 6: 6 lips laid, 1 sky lip y10791
+#   normal 7: 5 lips laid, 1 sky lip y9821
+#   easy 7: 5 lips laid, 1 sky lip y9809
+#   normal 8: 6 lips laid, 1 sky lip y10488
+#   easy 8: 6 lips laid, 1 sky lip y10497
+# Subtest: every 3-1 signature brick names exactly one sky lip, on one of its own pieces, kept on Easy
+ok 53 - every 3-1 signature brick names exactly one sky lip, on one of its own pieces, kept on Easy
+  ---
+  duration_ms: 0.755337
+  type: 'test'
+  ...
+# Subtest: 3-1's kit lists the lip prop; World 3's shared kit does not (no other kit's roll moves)
+ok 54 - 3-1's kit lists the lip prop; World 3's shared kit does not (no other kit's roll moves)
+  ---
+  duration_ms: 0.234834
+  type: 'test'
+  ...
+# Subtest: on every roll of 3-1's real row, both settings, the signature lays a named lip and a glow dark carries the sky over it
+ok 55 - on every roll of 3-1's real row, both settings, the signature lays a named lip and a glow dark carries the sky over it
+  ---
+  duration_ms: 204457.34877
+  type: 'test'
+  ...
+# TEACH31 counts: 16 rolls x 3 lines, 0 misses
+#   normal 1: still w3-arrive-3-1 x705 TEACH; drop w3-still-dark-3-1 x724 TEACH; puff w3-ledge x1047 TEACH
+#   easy 1: still w3-arrive-3-1 x705 TEACH; drop w3-still-dark-3-1 x719 TEACH; puff w3-ledge x999 TEACH
+#   normal 2: still w3-arrive-3-1 x724 TEACH; drop w3-still-dark-3-1 x818 TEACH; puff w3-ledge x1026 TEACH
+#   easy 2: still w3-arrive-3-1 x724 TEACH; drop w3-still-dark-3-1 x813 TEACH; puff w3-ledge x978 TEACH
+#   normal 3: still w3-arrive-3-1 x709 TEACH; drop w3-still-dark-3-1 x758 TEACH; puff w3-ledge x1044 TEACH
+#   easy 3: still w3-arrive-3-1 x709 TEACH; drop w3-still-dark-3-1 x754 TEACH; puff w3-ledge x996 TEACH
+#   normal 4: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x784 TEACH; puff w3-ledge x1048 TEACH
+#   easy 4: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x779 TEACH; puff w3-ledge x1000 TEACH
+#   normal 5: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x773 TEACH; puff w3-ledge x1011 TEACH
+#   easy 5: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x769 TEACH; puff w3-ledge x963 TEACH
+#   normal 6: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x772 TEACH; puff w3-ledge x1046 TEACH
+#   easy 6: still w3-arrive-3-1 x716 TEACH; drop w3-still-dark-3-1 x767 TEACH; puff w3-ledge x998 TEACH
+#   normal 7: still w3-arrive-3-1 x713 TEACH; drop w3-still-dark-3-1 x764 TEACH; puff w3-ledge x1032 TEACH
+#   easy 7: still w3-arrive-3-1 x713 TEACH; drop w3-still-dark-3-1 x760 TEACH; puff w3-ledge x984 TEACH
+#   normal 8: still w3-arrive-3-1 x713 TEACH; drop w3-still-dark-3-1 x775 TEACH; puff w3-ledge x870 TEACH
+#   easy 8: still w3-arrive-3-1 x713 TEACH; drop w3-still-dark-3-1 x770 TEACH; puff w3-ledge x822 TEACH
+# TEACH31 DISTANCE counts: 16 rolls x 3 lines, 0 misses
+#   normal 1: still r565->1465 (900, hurts 0); drop r928->2811 (1883, hurts 0); puff r7107->11081 (3974, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 1: still r565->1465 (900, hurts 0); drop r928->2811 (1883, hurts 0); puff r7335->11405 (4070, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 2: still r584->1566 (982, hurts 0); drop r1023->3016 (1993, hurts 0); puff r7300->11293 (3993, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 2: still r584->1566 (982, hurts 0); drop r1023->3016 (1993, hurts 0); puff r7549->11638 (4089, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 3: still r569->1481 (912, hurts 0); drop r950->2879 (1929, hurts 0); puff r7185->11159 (3974, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 3: still r569->1481 (912, hurts 0); drop r950->2879 (1929, hurts 0); puff r7436->11504 (4068, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 4: still r576->1514 (938, hurts 0); drop r981->2909 (1928, hurts 0); puff r7232->11242 (4010, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 4: still r576->1514 (938, hurts 0); drop r981->2909 (1928, hurts 0); puff r7483->11587 (4104, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 5: still r576->1521 (945, hurts 0); drop r983->2920 (1937, hurts 0); puff r7246->11216 (3970, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 5: still r576->1521 (945, hurts 0); drop r983->2920 (1937, hurts 0); puff r7494->11561 (4067, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 6: still r576->1530 (954, hurts 0); drop r984->2961 (1977, hurts 0); puff r7252->11238 (3986, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 6: still r576->1530 (954, hurts 0); drop r984->2961 (1977, hurts 0); puff r7480->11562 (4082, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 7: still r573->1507 (934, hurts 0); drop r968->2906 (1938, hurts 0); puff r7206->11157 (3951, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 7: still r573->1507 (934, hurts 0); drop r968->2906 (1938, hurts 0); puff r7434->11481 (4047, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   normal 8: still r573->1497 (924, hurts 0); drop r967->2587 (1620, hurts 0); puff r5779->9617 (3838, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+#   easy 8: still r573->1497 (924, hurts 0); drop r967->2489 (1522, hurts 0); puff r6123->10058 (3935, hurts 0); puff on w3-ledge (rest, index 5, W 7)
+# Subtest: every W3_TEACH line has words in the kit (the socket test's premise)
+ok 56 - every W3_TEACH line has words in the kit (the socket test's premise)
+  ---
+  duration_ms: 0.768285
+  type: 'test'
+  ...
+# Subtest: on every roll of 3-1's real row, both settings, every W3_TEACH line is laid on a tip socket and said as the stage's TEACH
+ok 57 - on every roll of 3-1's real row, both settings, every W3_TEACH line is laid on a tip socket and said as the stage's TEACH
+  ---
+  duration_ms: 201945.695373
+  type: 'test'
+  ...
+# Subtest: on every roll of 3-1's real row, both settings, every teach line is said 800+ px of route before its thing, nothing that hurts between, in order
+ok 58 - on every roll of 3-1's real row, both settings, every teach line is said 800+ px of route before its thing, nothing that hurts between, in order
+  ---
+  duration_ms: 148998.826382
+  type: 'test'
+  ...
+# THORNGAPS31 counts: 4 builds
+#   normal 1: 2 hurt hollows in x [359, 1176] y [2668, 2868] 581+96 y2832 w3-thorn, 881+97 y2838 w3-thorn
+#   easy 1: 2 hurt hollows in x [215, 1128] y [2668, 2868] 437+96 y2835 w3-moss, 785+97 y2826 w3-moss
+#   normal 2: 2 hurt hollows in x [349, 1182] y [2661, 2861] 589+88 y2812 w3-thorn, 887+100 y2816 w3-thorn
+#   easy 2: 2 hurt hollows in x [205, 1134] y [2661, 2861] 445+88 y2815 w3-moss, 791+100 y2825 w3-moss
+# Subtest: w3-31-thorn-gaps declares both its gaps as hurt jump places
+ok 59 - w3-31-thorn-gaps declares both its gaps as hurt jump places
+  ---
+  duration_ms: 9.07527
+  type: 'test'
+  ...
+# Subtest: on the real row both gaps build as hurt hollows: thorns (a heart) on Normal, moss (soft) on Easy
+ok 60 - on the real row both gaps build as hurt hollows: thorns (a heart) on Normal, moss (soft) on Easy
+  ---
+  duration_ms: 45492.164168
+  type: 'test'
+  ...
+# Subtest: the brick RE-SHOWS the thorns: its first bank is the showing piece, the built row carries where it ends, and no roll is refused 'hazard.untaught'
+ok 61 - the brick RE-SHOWS the thorns: its first bank is the showing piece, the built row carries where it ends, and no roll is refused 'hazard.untaught'
+  ---
+  duration_ms: 38036.277902
+  type: 'test'
+  ...
+# Subtest: each bed of the brick lies on a painted shelf with a lip either side, under banks left as banks (never stretched down to the bed as pillars)
+ok 62 - each bed of the brick lies on a painted shelf with a lip either side, under banks left as banks (never stretched down to the bed as pillars)
+  ---
+  duration_ms: 40880.070965
+  type: 'test'
+  ...
+# Subtest: the thorn storey's way on stays open: the finish probe reaches the exit on seed 14, both settings, and the turn's vine never stops on a bed's lip
+ok 63 - the thorn storey's way on stays open: the finish probe reaches the exit on seed 14, both settings, and the turn's vine never stops on a bed's lip
+  ---
+  duration_ms: 63305.66577
+  type: 'test'
+  ...
+# Subtest: Play's first layout: no vine's foot stands on wood that touches a hurt bed
+ok 64 - Play's first layout: no vine's foot stands on wood that touches a hurt bed
+  ---
+  duration_ms: 1427.200862
+  type: 'test'
+  ...
+# fixture: no still fork: still fork 0: its ground breaks at 20488 (the cover and the post stand on unbroken ground); still fork 0: no ground for its post within 420 px of the cover's start (on one upright screen with him)
+# Subtest: a listed stage with no list yet fails --check by name, not by a throw (a list taken out of the index, in a scratch worktree)
+ok 65 - a listed stage with no list yet fails --check by name, not by a throw (a list taken out of the index, in a scratch worktree)
+  ---
+  duration_ms: 29434.346585
+  type: 'test'
+  ...
+# Subtest: an id with no row exits 2, by name
+ok 66 - an id with no row exits 2, by name
+  ---
+  duration_ms: 2619.490987
+  type: 'test'
+  ...
+# Subtest: neither tool holds a stage id or a table of its own: both read the listed-stage table
+ok 67 - neither tool holds a stage id or a table of its own: both read the listed-stage table
+  ---
+  duration_ms: 0.640855
+  type: 'test'
+  ...
+# Subtest: searchYield: per graph, seeds tried and kept, and how many each refusing rule refused (a roll once per rule)
+ok 68 - searchYield: per graph, seeds tried and kept, and how many each refusing rule refused (a roll once per rule)
+  ---
+  duration_ms: 15.964558
+  type: 'test'
+  ...
+# Subtest: room for help is the list judge's own rule: planted on 1-1 seed 33825 Easy, as the list's search lays it (dropped by the relist that added it)
+ok 69 - room for help is the list judge's own rule: planted on 1-1 seed 33825 Easy, as the list's search lays it (dropped by the relist that added it)
+  ---
+  duration_ms: 7023.55871
+  type: 'test'
+  ...
+# Subtest: the quiet line sees a laid chase: each stretch and each rolling nut and fruit a beat, judged on the roll as its finish lays it
+ok 70 - the quiet line sees a laid chase: each stretch and each rolling nut and fruit a beat, judged on the roll as its finish lays it
+  ---
+  duration_ms: 4742.626386
+  type: 'test'
+  ...
+# Subtest: the list judges each seed with its row's whole finish, as Play builds it: a finish that throws on a setting is refused by name
+ok 71 - the list judges each seed with its row's whole finish, as Play builds it: a finish that throws on a setting is refused by name
+  ---
+  duration_ms: 803.133005
+  type: 'test'
+  ...
+# Subtest: the list judges each listed seed's dressing rows against its world's inventory: a row the inventory lacks is refused by name
+ok 72 - the list judges each listed seed's dressing rows against its world's inventory: a row the inventory lacks is refused by name
+  ---
+  duration_ms: 874.103855
+  type: 'test'
+  ...
+# Subtest: a lure post as played works on an animal that fears it: the roost boa out of its roost's reach is refused by the list's judge
+ok 73 - a lure post as played works on an animal that fears it: the roost boa out of its roost's reach is refused by the list's judge
+  ---
+  duration_ms: 1106.841589
+  type: 'test'
+  ...
+# Subtest: a socket predator stands on its designed piece: read-bare's boa moved onto 's1' is refused by the list's judge (R-165.327)
+ok 74 - a socket predator stands on its designed piece: read-bare's boa moved onto 's1' is refused by the list's judge (R-165.327)
+  ---
+  duration_ms: 768.410232
+  type: 'test'
+  ...
+# Subtest: --fill fills named list indices IN PLACE: every other index keeps its seed, plan, quiet and outro; refusals by name (FILL-14)
+ok 75 - --fill fills named list indices IN PLACE: every other index keeps its seed, plan, quiet and outro; refusals by name (FILL-14)
+  ---
+  duration_ms: 27.737067
+  type: 'test'
+  ...
+# Subtest: --fill names a slot by its layout variant as Play draws it, on both of the game's paths (FILL-14: 1-4 variant 26 is NOT the 26th seed)
+ok 76 - --fill names a slot by its layout variant as Play draws it, on both of the game's paths (FILL-14: 1-4 variant 26 is NOT the 26th seed)
+  ---
+  duration_ms: 3152.61493
+  type: 'test'
+  ...
+# Subtest: a let-go or log catch on the route is a move beat, busy for its whole time (2-4 seed 1, Normal)
+ok 77 - a let-go or log catch on the route is a move beat, busy for its whole time (2-4 seed 1, Normal)
+  ---
+  duration_ms: 1932.012863
+  type: 'test'
+  ...
+# Subtest: a let-go's wait on a LOCKED court is lockedDrops' (one pairing), on an unlocked river lianaDrops' grid (the tempo toy, w2TempoToy)
+ok 78 - a let-go's wait on a LOCKED court is lockedDrops' (one pairing), on an unlocked river lianaDrops' grid (the tempo toy, w2TempoToy)
+  ---
+  duration_ms: 4177.592461
+  type: 'test'
+  ...
+1..78
+# tests 78
+# suites 0
+# pass 78
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1007975.58722
+EXIT 0

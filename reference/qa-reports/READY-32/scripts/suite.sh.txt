@@ -1,0 +1,6 @@
+#!/bin/bash
+cd /tmp/claude-0/s/723066689997/scratchpad/suite
+run() { npx tsx --test --test-shard=$1/6 src/audio/*.test.ts src/game/*.test.ts src/components/*.test.ts src/components/**/*.test.ts src/game/gen2/*.test.ts src/game/gen2/worlds/*.test.ts src/game/art/*.test.ts > /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/suite/shard$1-2d846198e.txt 2>&1; echo "EXIT $?" >> /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/suite/shard$1-2d846198e.txt; }
+(run 1; run 3; run 5) &
+(run 2; run 4; run 6) &
+wait

@@ -1,0 +1,80 @@
+tree wt-bis at b14816cd2; files: src/game/stageQuality.test.ts src/game/zones.test.ts; start Fri Dec  4 19:09:54 EST 2026
+TAP version 13
+# Subtest: stages grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+not ok 1 - stages grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+  ---
+  duration_ms: 53885.197387
+  type: 'test'
+  location: '/home/user/wt-bis/src/game/stageQuality.test.ts:82:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'World 4 is shorter than World 3 (old-builder stages)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'World 4 is shorter than World 3 (old-builder stages)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-bis/src/game/stageQuality.test.ts:94:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: some forks run the other way round: a quick hollow below, the scenic high lane the long way
+not ok 2 - some forks run the other way round: a quick hollow below, the scenic high lane the long way
+  ---
+  duration_ms: 14140.289877
+  type: 'test'
+  location: '/home/user/wt-bis/src/game/stageQuality.test.ts:177:1'
+  failureType: 'testCodeFailure'
+  error: 'most forks are the ordinary way round'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-bis/src/game/stageQuality.test.ts:182:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+  ...
+# Subtest: every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+not ok 3 - every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+  ---
+  duration_ms: 28876.460014
+  type: 'test'
+  location: '/home/user/wt-bis/src/game/zones.test.ts:76:1'
+  failureType: 'testCodeFailure'
+  error: '3-1: wrong kind of zone for its world'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-bis/src/game/zones.test.ts:95:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 0
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 72755.770368
+EXIT 1 end Fri Dec  4 19:11:07 EST 2026

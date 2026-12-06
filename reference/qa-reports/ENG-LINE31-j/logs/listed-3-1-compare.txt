@@ -1,0 +1,2 @@
+3-1 listed (t-kit-w3a d9109fb91 vs it + 415faf631's src): compared 96 of 200 builds (48 of 100 seeds, through seed 164); moved 7 builds on 7 seeds: 27 normal, 30 normal, 45 normal, 47 normal, 98 normal, 107 easy, 113 easy
+unclean (gen2 errors or throws): kit 0, kit+fix 0

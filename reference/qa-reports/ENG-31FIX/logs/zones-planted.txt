@@ -1,0 +1,4 @@
+  error: "3-1: its kit declares World 3's own zone ('spore') and none is laid"
+# tests 1
+# pass 0
+# fail 1

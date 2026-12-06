@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: (a) a history whose commit subjects pass 1 MiB still finds its merged PR
+ok 1 - (a) a history whose commit subjects pass 1 MiB still finds its merged PR
+  ---
+  duration_ms: 154.826886
+  type: 'test'
+  ...
+# Subtest: (b) a git read that fails makes the check FAIL naming the read and its error, never false row lines
+ok 2 - (b) a git read that fails makes the check FAIL naming the read and its error, never false row lines
+  ---
+  duration_ms: 103.362734
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 354.373582
+EXIT 0

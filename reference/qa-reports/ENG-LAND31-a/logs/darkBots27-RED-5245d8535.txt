@@ -1,0 +1,31 @@
+# darkBots #27 alone, head e5529b911 src = 5245d8535 (only reference/ commits after); pattern 'at the first child Normal dip, by its shape'
+TAP version 13
+# Subtest: every ledge over him read as a step up (noLevelRead, the plant): at the first child Normal dip, by its shape, where the plant decides it, the child reads a double and stands at its lip; unplanted a single and no stand (RED; R-165.637: was roll 2 by x 458, roll 19 before)
+not ok 1 - every ledge over him read as a step up (noLevelRead, the plant): at the first child Normal dip, by its shape, where the plant decides it, the child reads a double and stands at its lip; unplanted a single and no stand (RED; R-165.637: was roll 2 by x 458, roll 19 before)
+  ---
+  duration_ms: 786519.849022
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/darkBots.test.ts:756:1'
+  failureType: 'testCodeFailure'
+  error: 'a dip on the toy, child Normal rolls 1-40, where the planted child reads a double and stands, and the unplanted reads a single and does not'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/darkBots.test.ts:758:10)
+    async onDarkToy (/home/user/Sloths-Adventure-/src/game/gen2/darkHarness.ts:35:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 787238.358505
+EXIT 1 788s

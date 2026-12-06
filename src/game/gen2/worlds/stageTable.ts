@@ -10,13 +10,16 @@
  * it, entering its rows in reach.ts and giving its row `judged`.
  */
 import type { BuildRequest } from '../types.ts';
+import type { W3Piece } from '../../w3Art.ts';
+import type { Travel } from '../../stageKit.types.ts';
 import type { ReachScope } from '../verdicts.types.ts';
 import { FIRST_RUN_11 } from '../firstRun11.ts';
+import { STAND_IN_31 } from './standIn31.ts';
 
 export interface StageRow {
   /** the world kit the stage is rolled from, by name (listed.ts KITS): a world's own, or a world's kit with one stage's rows over it
    *  where they are manifest-wide (1-2's corridor room, thorn row and lessons: w1Arc12.ts kitLib12) */
-  kit: 'w1' | 'w1-12' | 'w1-14' | 'w1-15' | 'w1-16' | 'w1-17' | 'w1-18' | 'w1-19' | 'w2' | 'w2-21' | 'w2-22' | 'w2-23' | 'w2-24' | 'w2-25' | 'w2-26' | 'w2-27' | 'w2-29';
+  kit: 'w1' | 'w1-12' | 'w1-14' | 'w1-15' | 'w1-16' | 'w1-17' | 'w1-18' | 'w1-19' | 'w2' | 'w2-21' | 'w2-22' | 'w2-23' | 'w2-24' | 'w2-25' | 'w2-26' | 'w2-27' | 'w2-29' | 'w3' | 'w3-31' | 'w3-32';
   /** its finish dresses squirrels (a roll where too few find a spot is never listed) */
   squirrels?: true;
   /** it has a fixed first run, held to its lock */
@@ -27,6 +30,10 @@ export interface StageRow {
   judged?: ReachScope;
   /** played when its list cannot be had: one listed seed with its proven plan (seedList.ts standIn) */
   standIn?: NonNullable<BuildRequest['replay']>;
+  /** World 3 pictures laid about his start (listed.ts withStartDecor fills proto.w3decor from them; engine.ts drawW3Decor draws them):
+   *  DRESSING ONLY, no footing, collider or random draw, so no roll moves. Each: the piece, its centre `dx` px from his spawn, its bottom
+   *  `db` px below the top of the piece he spawns on, its width; `front` draws it over him */
+  w3decor?: ReadonlyArray<{ n: W3Piece; dx: number; db: number; w: number; front?: true }>;
 }
 
 export const STAGE_TABLE: Readonly<Record<string, StageRow>> = {
@@ -85,7 +92,39 @@ export const STAGE_TABLE: Readonly<Record<string, StageRow>> = {
   // (2-9 The River King's Court: the designed arc, w2Arc29.ts, its own kit 'w2-29' (kitLib29), BUILD-29 11-26: the court's drum, the
   //  stones and lianas on the beat, the barge's posted guard, the twist's doubled drum; the hand-built 2-9 (w2Stages.ts) is deleted)
   '2-9': { kit: 'w2-29', judged: 'normal-2-9' },
+  // (3-1 Into the Grotto: World 3's first stage, laid DOWN (stagePlan.ts travel 'down') on its own kit 'w3-31' (w3.ts kitLib31: 3-1.md's
+  //  node string and brief, every roll lays it; level.md rule 23); the hand-built 3-1 (protoStage.ts HAND_STAGES) is lifted. Listed for
+  //  Matt's test link as a playable draft (the lead's order 12-01, KIT-W3a box ah); its seed list holds R1-clean rolls only)
+  // (its stand-in, R-165.661: a listed seed by its proven plan, played while its list is away; standIn31.ts, held to the list by
+  //  standIn31.test.ts)
+  // (its start: the grotto mouth behind him on the start ledge, as the hand-built 3-1 began (its beat 'Start: the grotto mouth', deleted
+  //  with it in bc132b13a); the lead's ruling 12-03 (REL-0106, artUse: the mouth is World 3 art nothing else draws))
+  // (judged on World 3's one flown scope, flownArcs.ts 'normal-w3' (REL-0106, the lead's ruling 12-03: every World 3 row takes it))
+  '3-1': { kit: 'w3-31', judged: 'normal-w3', standIn: STAND_IN_31, w3decor: [{ n: 'grottoMouth', dx: 20, db: 8, w: 320 }] },
 };
+
+/**
+ * A DRAFT row (ENG-W3a, the lead's ruling 11-23: "make the draft state general: any world's next stage can be readied this way"): a
+ * stage's next build readied on gen2 while its live stage (hand-built, or the old section maker) stays what the game plays. No game path
+ * reads this table: LISTED, the registry gate and the game see only STAGE_TABLE. The tools take a draft by GEN2_DRAFT=<id> (tools/engine/
+ * draft.ts: its row installed, its hand-built shadow lifted and its config given the row's travel, in that tool's process only), so
+ * addlevel, castBots and libstage roll it and play it as the game would once it is listed. `travel` is the draft's (LevelConfig.travel,
+ * stagePlan.ts) until its build lists it: the live stage keeps its own. A draft leaves this table in the commit that lists it.
+ */
+export interface DraftRow extends Pick<StageRow, 'kit' | 'squirrels'> {
+  /** which way the drafted stage travels (stagePlan.ts gets it with the build that replaces the live stage) */
+  travel?: Travel;
+}
+export const DRAFT_TABLE: Readonly<Record<string, DraftRow>> = {
+  // (3-2: World 3's first stage laid ALONG on World 3's kit (ENG-DROP, R-165.562; KIT-W3a's PUSHBACK option 1): the row the drop toys
+  //  play on, a designed drop past the run's corridor (SectionTemplate.drop). The live 3-2 is the hand-built stage until 3-2's build
+  //  lists it). Its kit 'w3-32' (w3.ts kitLib32) carries 3-2.md's node string, brief and length by count, so every roll of the draft
+  //  lays that string (gen2.codeString; level.md rule 23, KIT-W3b box 4; carried from t-kit-w3b-row32 by READY-32)
+  '3-2': { kit: 'w3-32' },
+};
+
+/** a stage's draft row; undefined when it has none */
+export const draftRow = (stageId: string): DraftRow | undefined => (Object.hasOwn(DRAFT_TABLE, stageId) ? DRAFT_TABLE[stageId] : undefined);
 
 /** a stage's row; undefined when the table has none (an inherited name is no row) */
 export const stageRow = (stageId: string): StageRow | undefined => (Object.hasOwn(STAGE_TABLE, stageId) ? STAGE_TABLE[stageId] : undefined);

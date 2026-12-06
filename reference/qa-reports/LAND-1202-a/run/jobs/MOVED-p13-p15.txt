@@ -1,0 +1,1 @@
+# MOVED after seed shard 1/5 finished (see laneC.sh.txt): p13 and p15 (seed shards 4/5 and 2/5) were in the pool queue; the pool runs a stub for each that prints MOVED (its p-log is NOT a result); the real commands run in lane C, logs c13, c15. The pool keeps only unit shards, so at most 3 unit shards at a time.

@@ -1,0 +1,18 @@
+THORN normal 1: T w3-still-dark-3-1[n2] + 2 w3t-drops; 30 landing/fall spans; hurt sources on the stage {}; ON A LANDING: 0
+THORN easy 1: T w3-still-dark-3-1[n2] + 2 w3t-drops; 28 landing/fall spans; hurt sources on the stage {}; ON A LANDING: 0
+THORN normal 2: T w3-still-dark-3-1[n2] + 2 w3t-drops; 28 landing/fall spans; hurt sources on the stage {}; ON A LANDING: 0
+THORN easy 2: T w3-still-dark-3-1[n2] + 2 w3t-drops; 28 landing/fall spans; hurt sources on the stage {}; ON A LANDING: 0
+THORN normal 3: T w3-still-dark-3-1[n2] + 2 w3t-drops; 28 landing/fall spans; hurt sources on the stage {}; ON A LANDING: 0
+REFUSED easy 3: gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind drop off the piece at x 521-663, y 9285: 327 px to its landing (in view: within 300)
+THORN normal 4: T w3-still-dark-3-1[n2] + 2 w3t-drops; 24 landing/fall spans; hurt sources on the stage {}; ON A LANDING: 0
+THORN easy 4: T w3-still-dark-3-1[n2] + 2 w3t-drops; 26 landing/fall spans; hurt sources on the stage {}; ON A LANDING: 0
+THORN normal 5: T w3-still-dark-3-1[n2] + 2 w3t-drops; 24 landing/fall spans; hurt sources on the stage {}; ON A LANDING: 0
+THORN easy 5: T w3-still-dark-3-1[n2] + 2 w3t-drops; 26 landing/fall spans; hurt sources on the stage {}; ON A LANDING: 0
+THORN normal 6: T w3-still-dark-3-1[n2] + 2 w3t-drops; 26 landing/fall spans; hurt sources on the stage {}; ON A LANDING: 0
+THORN easy 6: T w3-still-dark-3-1[n2] + 2 w3t-drops; 26 landing/fall spans; hurt sources on the stage {}; ON A LANDING: 0
+THORN normal 7: T w3-still-dark-3-1[n2] + 2 w3t-drops; 26 landing/fall spans; hurt sources on the stage {}; ON A LANDING: 0
+THORN easy 7: T w3-still-dark-3-1[n2] + 2 w3t-drops; 32 landing/fall spans; hurt sources on the stage {}; ON A LANDING: 0
+THORN normal 8: T w3-still-dark-3-1[n2] + 2 w3t-drops; 26 landing/fall spans; hurt sources on the stage {}; ON A LANDING: 0
+THORN easy 8: T w3-still-dark-3-1[n2] + 2 w3t-drops; 28 landing/fall spans; hurt sources on the stage {}; ON A LANDING: 0
+TOTAL: 0 hurt sources on T's landings over 15 rolls
+EXIT 0

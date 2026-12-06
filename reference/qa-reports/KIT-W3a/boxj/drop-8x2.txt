@@ -1,0 +1,49 @@
+normal 1: flow down code A Tg1< Dc1_> Pf1^< Xg1^> R Dc1_> Wf1^> R Pb< Cg1_> R Sf1_< E
+DROP normal 1: first w3t-drops sec 2 node n2 leg s0 2806 shelf 227 first drop r3033; minus T rim 1469; T leg end r1973
+STILL normal 1: T leg 1 s0 1306 shelf a 258 rim r1564; tip x723 r583 teach true; rim-tip 981 OK; errors 3 ["pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)","flags: none before the hard node n5, 11697 px along the way (within 2400 px)"]
+easy 1: flow down code A Tg1< Dc1_> Pf1^< Xg1^> R Dc1_> Wf1^> R Pb< Cg1_> R Sf1_< E
+DROP easy 1: first w3t-drops sec 2 node n2 leg s0 2806 shelf 227 first drop r3033; minus T rim 1469; T leg end r2021
+STILL easy 1: T leg 1 s0 1306 shelf a 258 rim r1564; tip x723 r583 teach true; rim-tip 981 OK; errors 6 ["pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)","flags: none before the hard node n5, 11697 px along the way (within 2400 px)","pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach
+normal 2: flow down code A Tg1< Db_< Pf1< Xg1> R Dc1_> Wf1> R Pb< Cg1> R Sf1_< E
+DROP normal 2: first w3t-drops sec 2 node n2 leg s0 2189 shelf 222 first drop r2411; minus T rim 929; T leg end r1862
+STILL normal 2: T leg 1 s0 1227 shelf a 255 rim r1482; tip x707 r567 teach true; rim-tip 915 OK; errors 2 ["pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)"]
+easy 2: flow down code A Tg1< Db_< Pf1< Xg1> R Dc1_> Wf1> R Pb< Cg1> R Sf1_< E
+DROP easy 2: first w3t-drops sec 2 node n2 leg s0 2237 shelf 222 first drop r2459; minus T rim 977; T leg end r1910
+STILL easy 2: T leg 1 s0 1227 shelf a 255 rim r1482; tip x707 r567 teach true; rim-tip 915 OK; errors 4 ["pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)","pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)"]
+normal 3: flow down code A Tg1> Db_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cg1> R Sf1_< E
+DROP normal 3: first w3t-drops sec 2 node n2 leg s0 2689 shelf 243 first drop r2932; minus T rim 1401; T leg end r1882
+STILL normal 3: T leg 1 s0 1274 shelf a 257 rim r1531; tip x716 r576 teach true; rim-tip 955 OK; errors 2 ["pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)"]
+easy 3: flow down code A Tg1> Db_< Pf1< Xg1^> R Dc1_> Wf1_> R Pb< Cg1> R Sf1_< E
+DROP easy 3: first w3t-drops sec 2 node n2 leg s0 2689 shelf 243 first drop r2932; minus T rim 1401; T leg end r1930
+STILL easy 3: T leg 1 s0 1274 shelf a 257 rim r1531; tip x716 r576 teach true; rim-tip 955 OK; errors 4 ["pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)","pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)"]
+normal 4: flow down code A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cg1_> R Sf1_< E
+DROP normal 4: first w3t-drops sec 2 node n2 leg s0 2752 shelf 220 first drop r2972; minus T rim 1423; T leg end r1920
+STILL normal 4: T leg 1 s0 1304 shelf a 245 rim r1549; tip x722 r582 teach true; rim-tip 967 OK; errors 2 ["pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)"]
+easy 4: flow down code A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cg1_> R Sf1_< E
+DROP easy 4: first w3t-drops sec 2 node n2 leg s0 2752 shelf 220 first drop r2972; minus T rim 1423; T leg end r1968
+STILL easy 4: T leg 1 s0 1304 shelf a 245 rim r1549; tip x722 r582 teach true; rim-tip 967 OK; errors 4 ["pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)","pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)"]
+normal 5: flow down code A Tg1> Dc1_< Pf1< Xg1> R Dc1_< Wf1> R Pb< Cg1_> R Sf1_< E
+DROP normal 5: first w3t-drops sec 2 node n2 leg s0 2763 shelf 239 first drop r3002; minus T rim 1438; T leg end r1927
+STILL normal 5: T leg 1 s0 1310 shelf a 254 rim r1564; tip x723 r583 teach true; rim-tip 981 OK; errors 2 ["pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)"]
+easy 5: flow down code A Tg1> Dc1_< Pf1< Xg1> R Dc1_< Wf1> R Pb< Cg1_> R Sf1_< E
+DROP easy 5: first w3t-drops sec 2 node n2 leg s0 2763 shelf 239 first drop r3002; minus T rim 1438; T leg end r1975
+STILL easy 5: T leg 1 s0 1310 shelf a 254 rim r1564; tip x723 r583 teach true; rim-tip 981 OK; errors 4 ["pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)","pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)"]
+normal 6: flow down code A Tg1> Dc1_> Pf1^< Xg1> R Dc1_> Wf1> R Pb< Cg1^> R Sf1_< E
+DROP normal 6: first w3t-drops sec 2 node n2 leg s0 2703 shelf 257 first drop r2960; minus T rim 1430; T leg end r1895
+STILL normal 6: T leg 1 s0 1274 shelf a 256 rim r1530; tip x716 r576 teach true; rim-tip 954 OK; errors 2 ["pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)"]
+easy 6: flow down code A Tg1> Dc1_> Pf1^< Xg1> R Dc1_> Wf1> R Pb< Cg1^> R Sf1_< E
+DROP easy 6: first w3t-drops sec 2 node n2 leg s0 2703 shelf 257 first drop r2960; minus T rim 1430; T leg end r1943
+STILL easy 6: T leg 1 s0 1274 shelf a 256 rim r1530; tip x716 r576 teach true; rim-tip 954 OK; errors 5 ["pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)","pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)","flags: none before the hard node n5, 12090 px 
+normal 7: flow down code A Tg1< Db_< Pf1_< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sf1_< E
+DROP normal 7: first w3t-drops sec 2 node n2 leg s0 2206 shelf 224 first drop r2430; minus T rim 923; T leg end r1879
+STILL normal 7: T leg 1 s0 1258 shelf a 249 rim r1507; tip x713 r573 teach true; rim-tip 934 OK; errors 2 ["pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)"]
+easy 7: flow down code A Tg1< Db_< Pf1_< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sf1_< E
+DROP easy 7: first w3t-drops sec 2 node n2 leg s0 2254 shelf 224 first drop r2478; minus T rim 971; T leg end r1927
+STILL easy 7: T leg 1 s0 1258 shelf a 249 rim r1507; tip x713 r573 teach true; rim-tip 934 OK; errors 4 ["pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)","pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)"]
+normal 8: flow down code A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sf1_< E
+DROP normal 8: first w3t-drops sec 2 node n2 leg s0 2672 shelf 235 first drop r2907; minus T rim 1410; T leg end r1858
+STILL normal 8: T leg 1 s0 1257 shelf a 240 rim r1497; tip x713 r573 teach true; rim-tip 924 OK; errors 2 ["pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)"]
+easy 8: flow down code A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cg1_> R Sf1_< E
+DROP easy 8: first w3t-drops sec 2 node n2 leg s0 2672 shelf 235 first drop r2907; minus T rim 1410; T leg end r1906
+STILL easy 8: T leg 1 s0 1257 shelf a 240 rim r1497; tip x713 r573 teach true; rim-tip 924 OK; errors 4 ["pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)","pool short at slot 3 (n2 teach: no section for the job left)","pool short at slot 4 (n2 teach: no section for the job left)"]
+EXIT 0

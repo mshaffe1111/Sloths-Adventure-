@@ -28,7 +28,7 @@ export const PREDATOR_ENTRIES: Record<PredatorId, PredatorEntry> = {
   boa: { id: 'boa', name: 'Boa Constrictor', tip: 'Senses warmth through its lips. A cool, still sloth seems like moss.', first: 1 },
   eagle: { id: 'eagle', name: 'Harpy Eagle', tip: 'Circles, then dives. Slide down to duck, or hide in a bush.', first: 1, alsoIn: PREDATOR_ALSO_IN.eagle },
   turtle: { id: 'turtle', name: 'Snapping Turtle', tip: "Can't hide in its shell, so it snaps. Kick right after!", first: 2 },
-  ocelot: { id: 'ocelot', name: 'Ocelot', tip: 'Crouches, then pounces. Tap twice, or flick sideways to kick.', first: 3 },
+  ocelot: { id: 'ocelot', name: 'Ocelot', tip: 'Hunts the ground, never looks up. Stand still and it wanders off.', first: 3 },
   jaguar: { id: 'jaguar', name: 'Jaguar', tip: 'Flick up when it crouches to leap. Three hits beat it.', first: 3 },
   spider: { id: 'spider', name: 'Jumping Spider', tip: 'Crouches, then rushes. Tap to punch it first.', first: 5 },
   tayra: { id: 'tayra', name: 'Tayra', tip: 'Stands up to sniff, then dashes low. Flick up over it.', first: 5 },
@@ -54,6 +54,7 @@ export interface RoadEntry {
 
 export const ROAD_ENTRIES: readonly RoadEntry[] = [
   { id: 'royal_guard', name: "River King's Guard", tip: 'Head-on he blocks. Flick sideways to kick, or hit from behind.', first: 2, stages: ROAD_STAGES.royal_guard },
+  { id: 'glowworms', name: 'Glowworms', tip: 'Baby gnats that glow to catch supper. Stand still to see them.', first: 3, stages: ROAD_STAGES.glowworms },
   { id: 'capuchin', name: 'Capuchin Monkey', tip: 'Never hurts. Catch the thief, hide from lookouts, wait out guards.', first: 4, stages: ROAD_STAGES.capuchin },
   { id: 'eaglet', name: 'Harpy Eaglets', tip: 'Go while they sleep. Lift your thumb and freeze when one peeks.', first: 4, stages: ROAD_STAGES.eaglet },
   { id: 'butler', name: 'The Butler', tip: 'Offers sleepy cake. Tap to punch the tray, or flick up over.', first: 5, stages: ROAD_STAGES.butler },

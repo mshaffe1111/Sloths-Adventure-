@@ -1,0 +1,15 @@
+# cmd: CHUNKCHECK_BASE=/Sloths-Adventure-/ node tools/perf/chunkcheck.mjs
+# tree: f68946059142 (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
+# start: 2:36:56 PM ET Thu 12-03
+chunkcheck: base /Sloths-Adventure-/, budget 3,994,304 B a chunk, 67 JS files, 22 loaded at the start
+  ok     1,799,243 B    2,195,061 spare  assets/cast-DjRkAAE0.js
+  ok       979,984 B    3,014,320 spare  assets/stagekit-DSBu15d1.js
+  ok       847,321 B    3,146,983 spare  assets/oldgen-CxUBzbpO.js
+  ok       777,067 B    3,217,237 spare  assets/index-Dz1c1WZ-.js
+  ok       296,354 B    3,697,950 spare  assets/world-1-parts-D-7txonF.js
+  ok       293,112 B    3,701,192 spare  assets/sheets-BLw4sQcq.js
+  ok       289,862 B    3,704,442 spare  assets/story-Uw2sqnqY.js
+  ok       259,757 B    3,734,547 spare  assets/w6-DIE6wxt5.js
+chunkcheck: PASS
+# end: 2:36:56 PM ET (0 s)
+EXIT 0

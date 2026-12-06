@@ -1,0 +1,6 @@
+planted test on base e93f25a1a (src/components/hud/seeThrough.test.ts, fix files not applied):
+not ok 4 - the hearts and the lives badge never fade past reading: over a glowing petal on dark 3-1 they washed out at 30% (R-165.678)
+# tests 4
+# pass 3
+# fail 1
+EXIT 1

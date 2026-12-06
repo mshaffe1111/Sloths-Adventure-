@@ -2,7 +2,8 @@ import { buildProtoStage, EXPERT_SECONDS } from '../../../src/game/protoStage.ts
 import { validateStage } from '../../../src/game/levelCheck.ts';
 import type { LevelConfig } from '../../../src/game/types.ts';
 const cfg = (id: string, t: string) => ({ worldIndex: 3, miniIndex: Number(id.split('-')[1]), id, name: id, objectiveType: t, targetCount: 1, timeLimit: 0, levelWidth: 9000, levelHeight: 900, description: '', unlocked: true, completed: false, stars: 0, highScore: 0, bestTime: 0 }) as LevelConfig;
-for (const [id, t] of [['3-1', 'sprint'], ['3-2', 'stealth'], ['3-3', 'purge'], ['3-4', 'ascent'], ['3-5', 'stealth'], ['3-6', 'relic_hunt']] as const) {
+// (no '3-1': the hand-built 3-1 went with its plan, KIT-W3a-al, the lead's ruling 12-02)
+for (const [id, t] of [['3-2', 'stealth'], ['3-3', 'purge'], ['3-4', 'ascent'], ['3-5', 'stealth'], ['3-6', 'relic_hunt']] as const) {
   let bad = 0;
   for (let i = 0; i < 16; i++) {
     const s = 1 + i * 37;

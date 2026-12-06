@@ -1,0 +1,2883 @@
+TAP version 13
+#   60 dressing rows on 18 listed stages x 2 layouts x 2 settings, each through the gate
+# Subtest: planted: a row with an id the inventory lacks fails by name; an out-of-scale row fails the scale gate; so does each other refusal
+ok 1 - planted: a row with an id the inventory lacks fails by name; an out-of-scale row fails the scale gate; so does each other refusal
+  ---
+  duration_ms: 2.498834
+  type: 'test'
+  ...
+# Subtest: the size is the inventory's own: pokey_scale x Pokey's drawn height (heroSprite.ts), its width by its picture's shape; a frame by its rect
+ok 2 - the size is the inventory's own: pokey_scale x Pokey's drawn height (heroSprite.ts), its width by its picture's shape; a frame by its rect
+  ---
+  duration_ms: 14.849568
+  type: 'test'
+  ...
+# Subtest: the real World 1 inventory: an out-of-scale piece the catalog has is refused by the scale gate, never drawn
+ok 3 - the real World 1 inventory: an out-of-scale piece the catalog has is refused by the scale gate, never drawn
+  ---
+  duration_ms: 0.391292
+  type: 'test'
+  ...
+# Subtest: every listed stage, as Play builds it on both settings: each dressing row its data lays passes the gate; 1-8 lays both its pieces
+ok 4 - every listed stage, as Play builds it on both settings: each dressing row its data lays passes the gate; 1-8 lays both its pieces
+  ---
+  duration_ms: 156117.263986
+  type: 'test'
+  ...
+# Subtest: no code lays dressing rows on a stage this gate does not build: every writer of proto.invDress is a listed stage's world file
+ok 5 - no code lays dressing rows on a stage this gate does not build: every writer of proto.invDress is a listed stage's world file
+  ---
+  duration_ms: 47.824831
+  type: 'test'
+  ...
+# Subtest: readyInvDress resolves each piece ONCE (the counter counts pieces, not rows or calls); a refused or unknown id is never resolved
+ok 6 - readyInvDress resolves each piece ONCE (the counter counts pieces, not rows or calls); a refused or unknown id is never resolved
+  ---
+  duration_ms: 0.558071
+  type: 'test'
+  ...
+#   cut pieces not packed yet: 226; branches not in this checkout (files unchecked, rows checked not placed): origin/art-director (103), origin/art-raw-2026-11-07 (91), origin/t-art-next (14), origin/t-eng-rock (9)
+#   byWorld(1,{platform,standable}) 98; byWorld(5,{step,100-300}) 6; W1 bySlot(tree_climb) 11
+#   gaps(1) [19]: climbable/ropes rope | climbable/vines swing_liana | landing/platforms bouncy | landing/platforms bouncy moss_stone | landing/platforms fragile ruin | landing/platforms solid - | landing/platforms solid branch | landing/platforms solid canopy_bridge | landing/platforms solid fungus_shelf | new slot: 1-4 falling pod | new slot: 1-4/1-5 rotting | new slot: 1-5 creek hurt floor | new slot: 1-5 set piece fallen trunk | new slot: 1-5 set piece root tunnel | new slot: pit lip pair | pickCut kind log | pickCut kind perch | pickCut kind stump | stageArtData.ts PIT_WATER strip
+#   out of scale: 228 rows (W1 file 50); Pokey 89.1 units
+# Subtest: the files split the catalog: every row once, each world file holds exactly the level art that fits it
+ok 7 - the files split the catalog: every row once, each world file holds exactly the level art that fits it
+  ---
+  duration_ms: 179.251047
+  type: 'test'
+  ...
+# Subtest: every row's image exists: src/ on disk; a cut piece on its branch where fetched, else never in game and not placed
+ok 8 - every row's image exists: src/ on disk; a cut piece on its branch where fetched, else never in game and not placed
+  ---
+  duration_ms: 48.485894
+  type: 'test'
+  ...
+# Subtest: every footing lies inside its image
+ok 9 - every footing lies inside its image
+  ---
+  duration_ms: 3.828842
+  type: 'test'
+  ...
+# Subtest: no made thing has World 1 as its best fit, and World 1 queries leave made things out
+ok 10 - no made thing has World 1 as its best fit, and World 1 queries leave made things out
+  ---
+  duration_ms: 7.397832
+  type: 'test'
+  ...
+# Subtest: three queries agree with counts taken straight from the csv
+ok 11 - three queries agree with counts taken straight from the csv
+  ---
+  duration_ms: 80.304055
+  type: 'test'
+  ...
+# Subtest: gaps(1): the World 1 play slots with fewer than 3 usable pieces
+ok 12 - gaps(1): the World 1 play slots with fewer than 3 usable pieces
+  ---
+  duration_ms: 4.488676
+  type: 'test'
+  ...
+# Subtest: scale: pokey_scale is drawn height / Pokey drawn standing height; out-of-scale pieces leave byWorld unless inScale: false
+ok 13 - scale: pokey_scale is drawn height / Pokey drawn standing height; out-of-scale pieces leave byWorld unless inScale: false
+  ---
+  duration_ms: 17.256912
+  type: 'test'
+  ...
+# Subtest: tiled or stretched pieces are not judged by one tile: W1's trunk and liana stay in byWorld
+ok 14 - tiled or stretched pieces are not judged by one tile: W1's trunk and liana stay in byWorld
+  ---
+  duration_ms: 3.203025
+  type: 'test'
+  ...
+# Subtest: loadInventory loads one file once and gives its rows
+ok 15 - loadInventory loads one file once and gives its rows
+  ---
+  duration_ms: 65.204379
+  type: 'test'
+  ...
+# Subtest: support (the lead 11-14, ART-678b): a pole that holds a bough up is a level row with no scale cap, never a platform
+ok 16 - support (the lead 11-14, ART-678b): a pole that holds a bough up is a level row with no scale cap, never a platform
+  ---
+  duration_ms: 1.701367
+  type: 'test'
+  ...
+# Subtest: every piece of the puzzle kit atlas is drawn somewhere in the game
+ok 17 - every piece of the puzzle kit atlas is drawn somewhere in the game
+  ---
+  duration_ms: 166.504103
+  type: 'test'
+  ...
+# Subtest: the dressing adds pictures only: platforms, pickups, enemies and rooms are the same as without it
+not ok 18 - the dressing adds pictures only: platforms, pickups, enemies and rooms are the same as without it
+  ---
+  duration_ms: 29.293017
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/artDress.test.ts:38:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'split')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    w3Pick (/home/user/Sloths-Adventure-/src/game/w3Sections.ts:94:27)
+    buildPlan (/home/user/Sloths-Adventure-/src/game/protoStage.ts:2016:41)
+    buildProtoStage (/home/user/Sloths-Adventure-/src/game/protoStage.ts:390:27)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/artDress.test.ts:41:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: 3-7's hollows: the three ferns of each are one kind (only Dot's stones tell them apart), and the rolls use all of Matt's
+ok 19 - 3-7's hollows: the three ferns of each are one kind (only Dot's stones tell them apart), and the rolls use all of Matt's
+  ---
+  duration_ms: 2577.511167
+  type: 'test'
+  ...
+# Subtest: World 3 floor sets and World 4 bridges: never the same set in two stages in a row
+ok 20 - World 3 floor sets and World 4 bridges: never the same set in two stages in a row
+  ---
+  duration_ms: 5640.578291
+  type: 'test'
+  ...
+# Subtest: World 1's rooms: a petal bundle for every room
+ok 21 - World 1's rooms: a petal bundle for every room
+  ---
+  duration_ms: 0.329892
+  type: 'test'
+  ...
+# Subtest: the dressing sheets: every piece is in a set, every set piece is on the sheet
+ok 22 - the dressing sheets: every piece is in a set, every set piece is on the sheet
+  ---
+  duration_ms: 0.387444
+  type: 'test'
+  ...
+# Subtest: Worlds 1 and 5: their stages wear dressing sets, two stages in a row never the same bank set, and only pictures are added
+ok 23 - Worlds 1 and 5: their stages wear dressing sets, two stages in a row never the same bank set, and only pictures are added
+  ---
+  duration_ms: 993.170513
+  type: 'test'
+  ...
+# /home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21
+#   if (!row) throw new Error(`draft: ${id} has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)`);
+#                   ^
+# Error: draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)
+#     at readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+#     at <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/darkHarness.ts:21:24)
+#     at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+# Node.js v22.23.5
+# Subtest: src/game/gen2/dark.test.ts
+not ok 4 - src/game/gen2/dark.test.ts
+  ---
+  duration_ms: 1438.647897
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/dark.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# /home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21
+#   if (!row) throw new Error(`draft: ${id} has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)`);
+#                   ^
+# Error: draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)
+#     at readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+#     at <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/darkHarness.ts:21:24)
+#     at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+# Node.js v22.23.5
+# Subtest: src/game/gen2/darkBots.test.ts
+not ok 5 - src/game/gen2/darkBots.test.ts
+  ---
+  duration_ms: 1210.017561
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/darkBots.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# /home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21
+#   if (!row) throw new Error(`draft: ${id} has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)`);
+#                   ^
+# Error: draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)
+#     at readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+#     at <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/darkHarness.ts:21:24)
+#     at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+# Node.js v22.23.5
+# Subtest: src/game/gen2/darkHarness.test.ts
+not ok 6 - src/game/gen2/darkHarness.test.ts
+  ---
+  duration_ms: 919.480152
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/darkHarness.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: the sky's socket: the lip prop, kept on Easy, on the named piece
+ok 27 - the sky's socket: the lip prop, kept on Easy, on the named piece
+  ---
+  duration_ms: 1.579694
+  type: 'test'
+  ...
+# Subtest: a lip named in a glow dark gives that dark its sky over the lip (ends first)
+ok 28 - a lip named in a glow dark gives that dark its sky over the lip (ends first)
+  ---
+  duration_ms: 1.37094
+  type: 'test'
+  ...
+# Subtest: a lip named in a glow dark gives that dark its sky over the lip (lip first)
+ok 29 - a lip named in a glow dark gives that dark its sky over the lip (lip first)
+  ---
+  duration_ms: 0.276468
+  type: 'test'
+  ...
+# Subtest: a later brick laid over the union keeps the sky (one dark, one sky); a dark with no lip named has none
+ok 30 - a later brick laid over the union keeps the sky (one dark, one sky); a dark with no lip named has none
+  ---
+  duration_ms: 0.389372
+  type: 'test'
+  ...
+# /home/user/Sloths-Adventure-/src/game/gen2/standIn31.test.ts:17
+# const REAL = PROVEN_INDEX[ID].load;
+#                               ^
+# TypeError: Cannot read properties of undefined (reading 'load')
+#     at <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/standIn31.test.ts:17:31)
+#     at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+# Node.js v22.23.5
+# Subtest: src/game/gen2/standIn31.test.ts
+not ok 8 - src/game/gen2/standIn31.test.ts
+  ---
+  duration_ms: 730.748883
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/standIn31.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: the kit: every World 3 art row it names is in the World 3 inventory, in game, usable and in scale with Pokey (R-165.107)
+ok 32 - the kit: every World 3 art row it names is in the World 3 inventory, in game, usable and in scale with Pokey (R-165.107)
+  ---
+  duration_ms: 4.716499
+  type: 'test'
+  ...
+# Subtest: the cast rows: World 3's ocelot and jaguar, each a creature kit animal (predators/world3.ts) with Worlds 6-8's body
+ok 33 - the cast rows: World 3's ocelot and jaguar, each a creature kit animal (predators/world3.ts) with Worlds 6-8's body
+  ---
+  duration_ms: 1.353031
+  type: 'test'
+  ...
+# Subtest: the draft row: 3-1 drafted on World 3's kit going down; no game path reads it (not listed, the live 3-1 is the old section maker)
+not ok 34 - the draft row: 3-1 drafted on World 3's kit going down; no game path reads it (not listed, the live 3-1 is the old section maker)
+  ---
+  duration_ms: 1.71633
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:94:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + undefined
+    - {
+    -   kit: 'w3-31',
+    -   travel: 'down'
+    - }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    kit: 'w3-31'
+    travel: 'down'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:97:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the way DOWN: readied, the game builds 3-1 on gen2 storey under storey, the shrine on the grotto floor far below the start
+not ok 35 - the way DOWN: readied, the game builds 3-1 on gen2 storey under storey, the shrine on the grotto floor far below the start
+  ---
+  duration_ms: 0.235118
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:132:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    draftBuilt (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:110:26)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:134:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: every roll of the draft is clean on both settings (gen2 verdicts and levelCheck), two minutes or more for a quick player
+not ok 36 - every roll of the draft is clean on both settings (gen2 verdicts and levelCheck), two minutes or more for a quick player
+  ---
+  duration_ms: 0.108373
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:147:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    draftRaw (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:126:26)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:149:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the last flag is within 2000 px of way of the shrine, the floor's walk to it measured (tower.ts routeAt, down) and a spot
+not ok 37 - the last flag is within 2000 px of way of the shrine, the floor's walk to it measured (tower.ts routeAt, down) and a spot
+  ---
+  duration_ms: 0.138325
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:156:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    draftRaw (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:126:26)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:159:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: head room on the way down: no piece of 24 raw rolls has wood across it less than his body over it, none refused for a blind drop (ENG-DOWNBOT)
+not ok 38 - head room on the way down: no piece of 24 raw rolls has wood across it less than his body over it, none refused for a blind drop (ENG-DOWNBOT)
+  ---
+  duration_ms: 0.090171
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:168:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    draftRaw (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:126:26)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:172:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: PLANTED: head room knows only a World 3 cap on its own shelf: a 70 px piece of wood 30 px over a shelf, or a cap over another shelf, is caught
+ok 39 - PLANTED: head room knows only a World 3 cap on its own shelf: a 70 px piece of wood 30 px over a shelf, or a cap over another shelf, is caught
+  ---
+  duration_ms: 0.273125
+  type: 'test'
+  ...
+# Subtest: a catch crosses a vine: going down no wood lies across a climb vine; the vine stops ON the catch, whose ends hand him on within TOWER.see (the lead's ruling (b), ENG-DOWNBOT)
+not ok 40 - a catch crosses a vine: going down no wood lies across a climb vine; the vine stops ON the catch, whose ends hand him on within TOWER.see (the lead's ruling (b), ENG-DOWNBOT)
+  ---
+  duration_ms: 0.185588
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:198:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    draftRaw (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:126:26)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:202:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a catch hands on to its storey: going down, a stopped vine's catch is never run on over ALL of its storey; off one of its ends he lands on that storey, so its leg is never skipped (the lead's ruling on LAY finding 2, ENG-DOWNBOT)
+not ok 41 - a catch hands on to its storey: going down, a stopped vine's catch is never run on over ALL of its storey; off one of its ends he lands on that storey, so its leg is never skipped (the lead's ruling on LAY finding 2, ENG-DOWNBOT)
+  ---
+  duration_ms: 0.194399
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:214:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    draftRaw (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:126:26)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:219:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: every piece of the draft is drawn by World 3's painted kit (terrain.ts footingsFor, world 3), none by World 1's cut art
+not ok 42 - every piece of the draft is drawn by World 3's painted kit (terrain.ts footingsFor, world 3), none by World 1's cut art
+  ---
+  duration_ms: 0.157007
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:225:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    draftBuilt (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:110:26)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:227:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: PLANTED: a piece drawn as a bounce that is no World 3 cap on its shelf, or a cap with no World 3 frame, is caught
+not ok 43 - PLANTED: a piece drawn as a bounce that is no World 3 cap on its shelf, or a cap with no World 3 frame, is caught
+  ---
+  duration_ms: 0.123091
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:242:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    draftBuilt (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:110:26)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3.test.ts:243:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# /home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21
+#   if (!row) throw new Error(`draft: ${id} has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)`);
+#                   ^
+# Error: draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)
+#     at readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+#     at <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Dark31.test.ts:21:27)
+# Node.js v22.23.5
+# Subtest: src/game/gen2/worlds/w3Dark31.test.ts
+not ok 10 - src/game/gen2/worlds/w3Dark31.test.ts
+  ---
+  duration_ms: 752.062466
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Dark31.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# /home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21
+#   if (!row) throw new Error(`draft: ${id} has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)`);
+#                   ^
+# Error: draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)
+#     at readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+#     at <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Descent31.test.ts:24:27)
+# Node.js v22.23.5
+# Subtest: src/game/gen2/worlds/w3Descent31.test.ts
+not ok 11 - src/game/gen2/worlds/w3Descent31.test.ts
+  ---
+  duration_ms: 895.764916
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Descent31.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: THE HURT LINE IS AT THE BED (ENG-THORN box 5): on the real engine a storey UNDER a mid-tower bed, in its x range, never hurts; dropped onto the bed he is hurt (Normal: a heart; Easy: set back, no heart)
+not ok 46 - THE HURT LINE IS AT THE BED (ENG-THORN box 5): on the real engine a storey UNDER a mid-tower bed, in its x range, never hurts; dropped onto the bed he is hurt (Normal: a heart; Easy: set back, no heart)
+  ---
+  duration_ms: 541.02524
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3HurtLine.test.ts:7:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3HurtLine.test.ts:13:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: THE HURT SHELF (ENG-THORN (b)): an `over` shelf marked hurt is laid as a bed on a shelf (Normal thorns, Easy moss), lips either side, its zone at its top; on the real engine dropped onto it Normal takes one heart, Easy sets him back with none
+not ok 47 - THE HURT SHELF (ENG-THORN (b)): an `over` shelf marked hurt is laid as a bed on a shelf (Normal thorns, Easy moss), lips either side, its zone at its top; on the real engine dropped onto it Normal takes one heart, Easy sets him back with none
+  ---
+  duration_ms: 634.037561
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3HurtShelf.test.ts:10:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3HurtShelf.test.ts:13:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: a hurt shelf under a storey end is REFUSED (ruling (a): a tower descent is the route): on every built roll no walk-off lands on a bed off its edge (R-165.604 (b))
+not ok 48 - a hurt shelf under a storey end is REFUSED (ruling (a): a tower descent is the route): on every built roll no walk-off lands on a bed off its edge (R-165.604 (b))
+  ---
+  duration_ms: 0.355252
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3HurtShelf.test.ts:57:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3HurtShelf.test.ts:61:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: THE BOTS READ IT (R-165.604 (b) iii): a hurt bed cut into a walk is jumped, never walked or landed on; the route still reaches the end
+ok 49 - THE BOTS READ IT (R-165.604 (b) iii): a hurt bed cut into a walk is jumped, never walked or landed on; the route still reaches the end
+  ---
+  duration_ms: 649.17496
+  type: 'test'
+  ...
+# 3-3 dialled nodes short of their dial (the kit lane's, R-165.593): seed 1 normal: Wg1&>:&ocelot*1: laid 0; seed 2 normal: Sl1&<:&ocelot*3: laid 2; seed 2 easy: Sl1&<:&ocelot*3: laid 2; seed 3 normal: Pg1&<:&ocelot*1: laid 0; seed 3 normal: Xl1&>:&ocelot*2: laid 1; seed 3 normal: Sl1&<:&ocelot*3: laid 2; seed 3 easy: Pg1&<:&ocelot*1: laid 0; seed 3 easy: Sl1&<:&ocelot*3: laid 2
+# Subtest: World 3's level bricks are in its level stages' pools only (feel), so the towers' rolls (3-1, 3-4, 3-5) never move
+ok 50 - World 3's level bricks are in its level stages' pools only (feel), so the towers' rolls (3-1, 3-4, 3-5) never move
+  ---
+  duration_ms: 2.779317
+  type: 'test'
+  ...
+# Subtest: 3-2's C beat ('Cg1&>:&ocelot*2'): laid from World 3's ocelot ground, both ocelots on its own sockets, on every roll (planted reds)
+ok 51 - 3-2's C beat ('Cg1&>:&ocelot*2'): laid from World 3's ocelot ground, both ocelots on its own sockets, on every roll (planted reds)
+  ---
+  duration_ms: 25444.040354
+  type: 'test'
+  ...
+# Subtest: 3-2's climb beat P(c) ('Pc1&<:&ocelot*1'): laid from World 3's climb out, its ocelot on the brick's OWN foot socket, on every roll (planted red)
+ok 52 - 3-2's climb beat P(c) ('Pc1&<:&ocelot*1'): laid from World 3's climb out, its ocelot on the brick's OWN foot socket, on every roll (planted red)
+  ---
+  duration_ms: 12913.530854
+  type: 'test'
+  ...
+# Subtest: 3-2's dark climb X(c) ('Xc1&<:\#dark:&ocelot*1'): laid from the climb out IN THE DARK, the dark zone over its span, its ocelot on the foot socket (planted reds)
+ok 53 - 3-2's dark climb X(c) ('Xc1&<:\#dark:&ocelot*1'): laid from the climb out IN THE DARK, the dark zone over its span, its ocelot on the foot socket (planted reds)
+  ---
+  duration_ms: 17414.717938
+  type: 'test'
+  ...
+# Subtest: 3-2's dark C beat ('Cg1&>:\#dark:&ocelot*2'): laid from the ocelot's ground in the dark, both ocelots on its sockets on Normal (planted red: no dark ends)
+ok 54 - 3-2's dark C beat ('Cg1&>:\#dark:&ocelot*2'): laid from the ocelot's ground in the dark, both ocelots on its sockets on Normal (planted red: no dark ends)
+  ---
+  duration_ms: 6074.939037
+  type: 'test'
+  ...
+# Subtest: the purge's exact count (the lead's ruling, ENG-LURE-c): every animal 3-3 stands == its lay count (18 Normal, 12 Easy), 3 seeds x both settings; the top-up spends exactly what the dialled nodes left, never in a dialled node (planted RED before the fix: 17-19 on Normal)
+ok 55 - the purge's exact count (the lead's ruling, ENG-LURE-c): every animal 3-3 stands == its lay count (18 Normal, 12 Easy), 3 seeds x both settings; the top-up spends exactly what the dialled nodes left, never in a dialled node (planted RED before the fix: 17-19 on Normal)
+  ---
+  duration_ms: 32077.342815
+  type: 'test'
+  ...
+# Subtest: R-165.527: a purge's top-up never lays a node past the threat count its code names; an undialled node still takes the top-up (planted RED before the fix: seed 1 Normal laid 5 top-up animals in dialled nodes)
+ok 56 - R-165.527: a purge's top-up never lays a node past the threat count its code names; an undialled node still takes the top-up (planted RED before the fix: seed 1 Normal laid 5 top-up animals in dialled nodes)
+  ---
+  duration_ms: 30992.226833
+  type: 'test'
+  ...
+# Subtest: World 3's shared level bricks: lit and dark, each in W3_LEVEL, each with a find and an ocelot
+ok 57 - World 3's shared level bricks: lit and dark, each in W3_LEVEL, each with a find and an ocelot
+  ---
+  duration_ms: 1.625998
+  type: 'test'
+  ...
+# Subtest: each brick keeps its rules (the bounce is fair, the rise and the fall are the vine's), on its declared pieces
+ok 58 - each brick keeps its rules (the bounce is fair, the rise and the fall are the vine's), on its declared pieces
+  ---
+  duration_ms: 0.872957
+  type: 'test'
+  ...
+# Subtest: each brick lays where it says: the real lay leaves at its exitDy on three rolls
+ok 59 - each brick lays where it says: the real lay leaves at its exitDy on three rolls
+  ---
+  duration_ms: 34.942605
+  type: 'test'
+  ...
+# Subtest: PLANTED RED: a broken brick is refused by name
+ok 60 - PLANTED RED: a broken brick is refused by name
+  ---
+  duration_ms: 0.340871
+  type: 'test'
+  ...
+# Subtest: the toy's ocelot is picked on the stone's floor (R-165.628); PLANT the old any-floor pick takes a long floor's ocelot that misses the stone
+ok 61 - the toy's ocelot is picked on the stone's floor (R-165.628); PLANT the old any-floor pick takes a long floor's ocelot that misses the stone
+  ---
+  duration_ms: 327.898109
+  type: 'test'
+  ...
+# Subtest: the toy: World 3's own stone and patch rows laid by gen2; the ocelot fears the spore and answers the lure in World 3
+ok 62 - the toy: World 3's own stone and patch rows laid by gen2; the ocelot fears the spore and answers the lure in World 3
+  ---
+  duration_ms: 0.842665
+  type: 'test'
+  ...
+# Subtest: THE CALL's verdict on the toy's real roll (lureLay.ts callFaults): fair as laid; the stone moved 700 px off -> named (planted red)
+ok 63 - THE CALL's verdict on the toy's real roll (lureLay.ts callFaults): fair as laid; the stone moved 700 px off -> named (planted red)
+  ---
+  duration_ms: 0.753534
+  type: 'test'
+  ...
+# Subtest: in play: rung, cleared: called onto the patch with no cloud, it looks, and on the cloud (out 0.3 s) it yawns home
+ok 64 - in play: rung, cleared: called onto the patch with no cloud, it looks, and on the cloud (out 0.3 s) it yawns home
+  ---
+  duration_ms: 144.279346
+  type: 'test'
+  ...
+# call: arrived 2.40 s after the ring, taken 4.20 s (cloud 1.00, out 0.30 s), then flee
+# Subtest: planted: the clock gate off -> it is taken the moment it reaches the patch, with no cloud
+ok 65 - planted: the clock gate off -> it is taken the moment it reaches the patch, with no cloud
+  ---
+  duration_ms: 133.857992
+  type: 'test'
+  ...
+# Subtest: planted: the stone silent -> it never comes, and is never taken
+ok 66 - planted: the stone silent -> it never comes, and is never taken
+  ---
+  duration_ms: 139.545981
+  type: 'test'
+  ...
+# Subtest: one ring per call: rung again while its call is out the stone hums and makes no sound; back on its round, it rings again
+ok 67 - one ring per call: rung again while its call is out the stone hums and makes no sound; back on its round, it rings again
+  ---
+  duration_ms: 47.367933
+  type: 'test'
+  ...
+# /home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21
+#   if (!row) throw new Error(`draft: ${id} has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)`);
+#                   ^
+# Error: draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)
+#     at readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+#     at <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:39:24)
+#     at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+# Node.js v22.23.5
+# Subtest: src/game/gen2/worlds/w3Noise.test.ts
+not ok 17 - src/game/gen2/worlds/w3Noise.test.ts
+  ---
+  duration_ms: 1189.234071
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Noise.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: the toy's twist node holds the puff shelves, and its '\#dark@puff' is laid (no refusal on it)
+not ok 69 - the toy's twist node holds the puff shelves, and its '\#dark@puff' is laid (no refusal on it)
+  ---
+  duration_ms: 0.562493
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Puff31.test.ts:56:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Puff31.test.ts:48:29)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Puff31.test.ts:58:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: each puff shelf carries its spore zone, the shelf is lit by the puff (a clocked light), and the patch is off the rim he waits at
+not ok 70 - each puff shelf carries its spore zone, the shelf is lit by the puff (a clocked light), and the patch is off the rim he waits at
+  ---
+  duration_ms: 0.193023
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Puff31.test.ts:66:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Puff31.test.ts:48:29)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Puff31.test.ts:68:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: the puff shelves declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 71 - the puff shelves declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.212452
+  type: 'test'
+  ...
+# Subtest: PLANTED: the puff bricks dropped from 3-1's pool -> the twist's '\#dark@puff' is refused by name
+not ok 72 - PLANTED: the puff bricks dropped from 3-1's pool -> the twist's '\#dark@puff' is refused by name
+  ---
+  duration_ms: 0.085411
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Puff31.test.ts:110:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Puff31.test.ts:48:29)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Puff31.test.ts:112:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# /home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21
+#   if (!row) throw new Error(`draft: ${id} has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)`);
+#                   ^
+# Error: draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)
+#     at readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+#     at <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Row31.test.ts:20:27)
+# Node.js v22.23.5
+# Subtest: src/game/gen2/worlds/w3Row31.test.ts
+not ok 19 - src/game/gen2/worlds/w3Row31.test.ts
+  ---
+  duration_ms: 704.303373
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Row31.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# /home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21
+#   if (!row) throw new Error(`draft: ${id} has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)`);
+#                   ^
+# Error: draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)
+#     at readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+#     at <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3ShaftDrops31.test.ts:20:27)
+# Node.js v22.23.5
+# Subtest: src/game/gen2/worlds/w3ShaftDrops31.test.ts
+not ok 20 - src/game/gen2/worlds/w3ShaftDrops31.test.ts
+  ---
+  duration_ms: 744.611967
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3ShaftDrops31.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 3-2's f asks ('Pf1<', 'Wf1&>:&ocelot*1') lay the stone shelves on every roll: three free shelves rising SHELF.rise each, the exit out of the floor's reach, the ocelot on the brick's floor socket
+ok 75 - 3-2's f asks ('Pf1<', 'Wf1&>:&ocelot*1') lay the stone shelves on every roll: three free shelves rising SHELF.rise each, the exit out of the floor's reach, the ocelot on the brick's floor socket
+  ---
+  duration_ms: 2427.048606
+  type: 'test'
+  ...
+# Subtest: PLANTS: the pool without the shelves refuses the f node on every roll; the shelves without their ocelot socket put no ocelot on it
+ok 76 - PLANTS: the pool without the shelves refuses the f node on every roll; the shelves without their ocelot socket put no ocelot on it
+  ---
+  duration_ms: 7377.729966
+  type: 'test'
+  ...
+# Subtest: the toy's signature node holds both of box s's falling bricks, and no refusal names either
+not ok 77 - the toy's signature node holds both of box s's falling bricks, and no refusal names either
+  ---
+  duration_ms: 0.71769
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:75:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:49:29)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:77:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+not ok 78 - each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 0.121583
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:89:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:49:29)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:92:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 79 - box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.246668
+  type: 'test'
+  ...
+# Subtest: PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes short without them
+not ok 80 - PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes short without them
+  ---
+  duration_ms: 0.143839
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:135:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:49:29)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31.test.ts:137:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the toy's signature node holds both of box t's falling bricks, and no refusal names either
+not ok 81 - the toy's signature node holds both of box t's falling bricks, and no refusal names either
+  ---
+  duration_ms: 0.770432
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:76:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:50:29)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:78:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+not ok 82 - each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 0.152072
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:90:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:50:29)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:93:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: box t's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 83 - box t's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.334062
+  type: 'test'
+  ...
+# Subtest: PLANTED: box t's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes 2 slots MORE short than with them
+not ok 84 - PLANTED: box t's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes 2 slots MORE short than with them
+  ---
+  duration_ms: 0.106945
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:140:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:50:29)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:142:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the puff brick's lit shelf b carries its spore zone, and a CLOCKED light sits inside it (the drop is made on the puff's light)
+not ok 85 - the puff brick's lit shelf b carries its spore zone, and a CLOCKED light sits inside it (the drop is made on the puff's light)
+  ---
+  duration_ms: 0.120053
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:154:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:50:29)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31t.test.ts:157:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# WIDEST w3-31-sig-fungus-steps: 906 of 1026
+# WIDEST w3-31-sig-root-gap: 876 of 1026
+# WIDEST w3-31-sig-spray-drop: 814 of 1026
+# Subtest: the toy's signature node holds all three of box v's falling bricks, none twice, no refusal names any, each falls and sits in the dark
+not ok 86 - the toy's signature node holds all three of box v's falling bricks, none twice, no refusal names any, each falls and sits in the dark
+  ---
+  duration_ms: 0.634963
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31v.test.ts:82:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31v.test.ts:58:29)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31v.test.ts:84:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: each of box v's built drops is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+not ok 87 - each of box v's built drops is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 0.176383
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31v.test.ts:99:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31v.test.ts:58:29)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31v.test.ts:102:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: box v's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+, each a different shape
+ok 88 - box v's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+, each a different shape
+  ---
+  duration_ms: 2.07509
+  type: 'test'
+  ...
+# Subtest: PLANTED: box v's three dropped from the toy's pool too -> none is laid, the 3 slots they filled are gone, and the signature goes short
+not ok 89 - PLANTED: box v's three dropped from the toy's pool too -> none is laid, the 3 slots they filled are gone, and the signature goes short
+  ---
+  duration_ms: 0.151175
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31v.test.ts:150:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31v.test.ts:58:29)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31v.test.ts:152:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# WIDEST w3-31-sig-lip-fall: 984 of 1026
+# WIDEST w3-31-sig-ledge-leap: 978 of 1026
+# Subtest: the toy's signature node holds both of box w's falling bricks, none twice, no refusal names any, each falls and sits in the dark
+not ok 90 - the toy's signature node holds both of box w's falling bricks, none twice, no refusal names any, each falls and sits in the dark
+  ---
+  duration_ms: 4.798079
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31w.test.ts:87:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31w.test.ts:61:29)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31w.test.ts:89:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: each of box w's built drops is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+not ok 91 - each of box w's built drops is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 0.17365
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31w.test.ts:104:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31w.test.ts:61:29)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31w.test.ts:107:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: box w's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+, each a different shape
+ok 92 - box w's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+, each a different shape
+  ---
+  duration_ms: 1.24187
+  type: 'test'
+  ...
+# Subtest: PLANTED: box w's two dropped from the toy's pool too -> none is laid, the 2 slots they filled are gone, and the signature goes short
+not ok 93 - PLANTED: box w's two dropped from the toy's pool too -> none is laid, the 2 slots they filled are gone, and the signature goes short
+  ---
+  duration_ms: 0.196535
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31w.test.ts:155:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31w.test.ts:61:29)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sig31w.test.ts:157:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# /home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21
+#   if (!row) throw new Error(`draft: ${id} has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)`);
+#                   ^
+# Error: draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)
+#     at readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+#     at <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sky31.test.ts:16:27)
+# Node.js v22.23.5
+# Subtest: src/game/gen2/worlds/w3Sky31.test.ts
+not ok 26 - src/game/gen2/worlds/w3Sky31.test.ts
+  ---
+  duration_ms: 555.105634
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Sky31.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# /home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21
+#   if (!row) throw new Error(`draft: ${id} has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)`);
+#                   ^
+# Error: draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)
+#     at readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+#     at <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Teach31.test.ts:20:27)
+# Node.js v22.23.5
+# Subtest: src/game/gen2/worlds/w3Teach31.test.ts
+not ok 27 - src/game/gen2/worlds/w3Teach31.test.ts
+  ---
+  duration_ms: 868.737167
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Teach31.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# /home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21
+#   if (!row) throw new Error(`draft: ${id} has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)`);
+#                   ^
+# Error: draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)
+#     at readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+#     at <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3ThornGaps31.test.ts:19:27)
+# Node.js v22.23.5
+# Subtest: src/game/gen2/worlds/w3ThornGaps31.test.ts
+not ok 28 - src/game/gen2/worlds/w3ThornGaps31.test.ts
+  ---
+  duration_ms: 800.949058
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3ThornGaps31.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: World 3's manifest has a hurt floor row: the thorns lesson, its own art family (never World 1's 'w1-thorn'), a clear start
+ok 97 - World 3's manifest has a hurt floor row: the thorns lesson, its own art family (never World 1's 'w1-thorn'), a clear start
+  ---
+  duration_ms: 1.175297
+  type: 'test'
+  ...
+# Subtest: a pit painter exists for EVERY hurt floor art a world names, keyed by the art family, each picture a file that ships
+ok 98 - a pit painter exists for EVERY hurt floor art a world names, keyed by the art family, each picture a file that ships
+  ---
+  duration_ms: 1.506052
+  type: 'test'
+  ...
+# Subtest: the hurt-bed painter draws a World 3 hollow (a marked hurt piece between two banks) and draws nothing without one
+ok 99 - the hurt-bed painter draws a World 3 hollow (a marked hurt piece between two banks) and draws nothing without one
+  ---
+  duration_ms: 0.739022
+  type: 'test'
+  ...
+# Subtest: a thorn floor in a DOWN tower (wall-less: lips are branches) is laid, hurts on Normal, is soft moss on Easy, and is drawn
+not ok 100 - a thorn floor in a DOWN tower (wall-less: lips are branches) is laid, hurts on Normal, is soft moss on Easy, and is drawn
+  ---
+  duration_ms: 72.828697
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Thorns.test.ts:57:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Thorns.test.ts:64:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: judgeRoll REFUSES a hurt floor in the column of a drop he must take (a descent off a storey above landing in it); its own gap's lips are the hazard, never refused
+ok 101 - judgeRoll REFUSES a hurt floor in the column of a drop he must take (a descent off a storey above landing in it); its own gap's lips are the hazard, never refused
+  ---
+  duration_ms: 1.925182
+  type: 'test'
+  ...
+# Subtest: on 3-1's real down tower (the thorn toy): its own descents never land in the bed, and a shelf planted above the bed is refused
+not ok 102 - on 3-1's real down tower (the thorn toy): its own descents never land in the bed, and a shelf planted above the bed is refused
+  ---
+  duration_ms: 0.92246
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Thorns.test.ts:123:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Thorns.test.ts:131:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: NO BED FLOATS (ENG-THORN box 4, the lead 11/28): every hurt bed no pit painter paints rests on the world's own painted shelf, its whole width plus a lip each side
+not ok 103 - NO BED FLOATS (ENG-THORN box 4, the lead 11/28): every hurt bed no pit painter paints rests on the world's own painted shelf, its whole width plus a lip each side
+  ---
+  duration_ms: 0.857683
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Thorns.test.ts:154:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Thorns.test.ts:169:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 3-1's trimmed code asks one climb and one bounce beat, and the tower holds two shapes of each (more pieces, never fewer), and one floating
+ok 104 - 3-1's trimmed code asks one climb and one bounce beat, and the tower holds two shapes of each (more pieces, never fewer), and one floating
+  ---
+  duration_ms: 1.263464
+  type: 'test'
+  ...
+# Subtest: 3-1's falling floating beat (Sf1_<) holds World 3's floating brick, w3-shelf-hops, on every roll (4 seeds x both)
+not ok 105 - 3-1's falling floating beat (Sf1_<) holds World 3's floating brick, w3-shelf-hops, on every roll (4 seeds x both)
+  ---
+  duration_ms: 0.350607
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:97:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:64:26)
+    floatBeat (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:93:3)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:100:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: PLANTED: w3-shelf-hops out of the pool -> no roll lays a falling floating brick in the beat
+not ok 106 - PLANTED: w3-shelf-hops out of the pool -> no roll lays a falling floating brick in the beat
+  ---
+  duration_ms: 0.083538
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:105:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:64:26)
+    floatBeat (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:93:3)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:107:55)
+    Array.map (<anonymous>)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:107:41)
+    Array.flatMap (<anonymous>)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:107:20)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+  ...
+# Subtest: every c and b beat of 3-1 is laid by the tower bricks of its kind, and every brick is laid and counted (4 seeds x both)
+not ok 107 - every c and b beat of 3-1 is laid by the tower bricks of its kind, and every brick is laid and counted (4 seeds x both)
+  ---
+  duration_ms: 0.132813
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:111:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:64:26)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:114:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: PLANTED: a brick taken out of the pool is counted by no roll, and the beat is laid by its other shape
+not ok 108 - PLANTED: a brick taken out of the pool is counted by no roll, and the beat is laid by its other shape
+  ---
+  duration_ms: 0.187368
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:125:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:64:26)
+    counts (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:76:67)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:129:36)
+    Array.find (<anonymous>)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:129:24)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+  ...
+# Subtest: w3-cap-down's lip lies past a double from the entry shelf at every lay (the bounce is the beat's way)
+not ok 109 - w3-cap-down's lip lies past a double from the entry shelf at every lay (the bounce is the beat's way)
+  ---
+  duration_ms: 0.365471
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:158:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:64:26)
+    lipGap (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:147:20)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:160:13)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: PLANTED: w3-cap-down's ledge back at 240-260 lets the double reach the lip (the check goes red)
+not ok 110 - PLANTED: w3-cap-down's ledge back at 240-260 lets the double reach the lip (the check goes red)
+  ---
+  duration_ms: 0.242319
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:164:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/home/user/Sloths-Adventure-/tools/engine/draftReady.ts:21:19)
+    roll (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:64:26)
+    lipGap (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:147:20)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:166:13)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: every down tower brick declares its widest roll at least 10% under a storey (1026 of 1140 px, Easy's pad counted)
+ok 111 - every down tower brick declares its widest roll at least 10% under a storey (1026 of 1140 px, Easy's pad counted)
+  ---
+  duration_ms: 0.560962
+  type: 'test'
+  ...
+# Subtest: PLANTED: w3-cap-steps back at its box-4 widths (960 px of widths, 1152 declared) is refused by name
+ok 112 - PLANTED: w3-cap-steps back at its box-4 widths (960 px of widths, 1152 declared) is refused by name
+  ---
+  duration_ms: 0.385378
+  type: 'test'
+  ...
+# Subtest: w3-still-dark: with the brief teaching the stillness, n1 is laid a teach by it on every seed x both
+not ok 113 - w3-still-dark: with the brief teaching the stillness, n1 is laid a teach by it on every seed x both
+  ---
+  duration_ms: 1.61891
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:220:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'normal 1: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)',
+    +   'easy 1: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)',
+    +   'normal 2: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)',
+    +   'easy 2: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)',
+    +   'normal 3: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)',
+    +   'easy 3: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)',
+    +   'normal 4: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)',
+    +   'easy 4: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'normal 1: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+    1: 'easy 1: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+    2: 'normal 2: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+    3: 'easy 2: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+    4: 'normal 3: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+    5: 'easy 3: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+    6: 'normal 4: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+    7: 'easy 4: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:222:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: w3-still-dark: a short safe dark, one sleeping glowworm, a walk-off drop 8-20 px across, every shelf at least 120 px
+ok 114 - w3-still-dark: a short safe dark, one sleeping glowworm, a walk-off drop 8-20 px across, every shelf at least 120 px
+  ---
+  duration_ms: 0.212418
+  type: 'test'
+  ...
+# Subtest: PLANTED: the stillness key out of the brief -> n1 is laid back as a practise (the check goes red)
+not ok 115 - PLANTED: the stillness key out of the brief -> n1 is laid back as a practise (the check goes red)
+  ---
+  duration_ms: 0.266524
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:237:1'
+  failureType: 'testCodeFailure'
+  error: 'n1 laid as practise on every roll: normal 1: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE); easy 1: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE); normal 2: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE); easy 2: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE); normal 3: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE); easy 3: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE); normal 4: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE); easy 4: throw draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/worlds/w3Tower.test.ts:239:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: PLANTED: w3-still-dark's teaches removed -> no section teaches the stillness, n1 is no teach of it (the check goes red)
+ok 116 - PLANTED: w3-still-dark's teaches removed -> no section teaches the stillness, n1 is no teach of it (the check goes red)
+  ---
+  duration_ms: 0.191723
+  type: 'test'
+  ...
+# Subtest: nothing close, nothing to say
+ok 117 - nothing close, nothing to say
+  ---
+  duration_ms: 1.408091
+  type: 'test'
+  ...
+# Subtest: the first foe gets the fighting lesson, whatever it is
+ok 118 - the first foe gets the fighting lesson, whatever it is
+  ---
+  duration_ms: 0.342968
+  type: 'test'
+  ...
+# Subtest: a foe far off screen, behind a wall of distance, or already beaten is not "here"
+ok 119 - a foe far off screen, behind a wall of distance, or already beaten is not "here"
+  ---
+  duration_ms: 0.254911
+  type: 'test'
+  ...
+# Subtest: after the fighting lesson, each new kind of foe teaches its own thing once
+ok 120 - after the fighting lesson, each new kind of foe teaches its own thing once
+  ---
+  duration_ms: 0.359765
+  type: 'test'
+  ...
+# Subtest: a trunk to climb, a vine to swing on, and the special platforms each get their lesson
+ok 121 - a trunk to climb, a vine to swing on, and the special platforms each get their lesson
+  ---
+  duration_ms: 0.304279
+  type: 'test'
+  ...
+# Subtest: a trunk whose top is the floor he stands on gets the climb-down lesson, once the climb lesson is had (R-165.662)
+ok 122 - a trunk whose top is the floor he stands on gets the climb-down lesson, once the climb lesson is had (R-165.662)
+  ---
+  duration_ms: 1.097904
+  type: 'test'
+  ...
+# Subtest: a gap in the ground ahead gets its lesson, but a step or a join does not
+ok 123 - a gap in the ground ahead gets its lesson, but a step or a join does not
+  ---
+  duration_ms: 0.241607
+  type: 'test'
+  ...
+# Subtest: pick-ups and the exit: one lesson each, the cage before the fruit beside it
+ok 124 - pick-ups and the exit: one lesson each, the cage before the fruit beside it
+  ---
+  duration_ms: 0.348021
+  type: 'test'
+  ...
+# Subtest: every lesson has words for all three kinds of controls, and what has been shown stays on the device
+ok 125 - every lesson has words for all three kinds of controls, and what has been shown stays on the device
+  ---
+  duration_ms: 0.724577
+  type: 'test'
+  ...
+# Subtest: a card only opens when stopping cannot hurt him: standing or holding on, not hurt, no foe at hand, nothing falling
+ok 126 - a card only opens when stopping cannot hurt him: standing or holding on, not hurt, no foe at hand, nothing falling
+  ---
+  duration_ms: 0.339763
+  type: 'test'
+  ...
+# Subtest: the heart card says what really happens: a heart is for when you are hurt
+ok 127 - the heart card says what really happens: a heart is for when you are hurt
+  ---
+  duration_ms: 0.175015
+  type: 'test'
+  ...
+# Subtest: the heart lesson only when he is hurt: at 5 of 5 hearts it waits for the next heart after a hit (QA 2026-10-29, 1-7 and 3-1)
+ok 128 - the heart lesson only when he is hurt: at 5 of 5 hearts it waits for the next heart after a hit (QA 2026-10-29, 1-7 and 3-1)
+  ---
+  duration_ms: 0.1723
+  type: 'test'
+  ...
+# Subtest: a lesson whose thing he has done already is not said: 5 flowers picked, no "Run through flowers" (QA 2026-10-29, 2-2)
+ok 129 - a lesson whose thing he has done already is not said: 5 flowers picked, no "Run through flowers" (QA 2026-10-29, 2-2)
+  ---
+  duration_ms: 0.216687
+  type: 'test'
+  ...
+# Subtest: a lesson is said by whoever is with Pokey: Dot, or his own thought while she is away (all of World 7)
+ok 130 - a lesson is said by whoever is with Pokey: Dot, or his own thought while she is away (all of World 7)
+  ---
+  duration_ms: 14.972773
+  type: 'test'
+  ...
+# Subtest: the dark zone's words: darkStill is the keeper's 3.dark.fallback word for word, and the retired zone and glow lines are gone
+ok 131 - the dark zone's words: darkStill is the keeper's 3.dark.fallback word for word, and the retired zone and glow lines are gone
+  ---
+  duration_ms: 5.083831
+  type: 'test'
+  ...
+# Subtest: the retired "listen" hints: the hand-built 3-1 and 3-2 say no "Stand still and listen" line, and keep their other hints
+ok 132 - the retired "listen" hints: the hand-built 3-1 and 3-2 say no "Stand still and listen" line, and keep their other hints
+  ---
+  duration_ms: 1217.998375
+  type: 'test'
+  ...
+# Subtest: player text: every known entry names a real check (a renamed list must not hide one)
+ok 133 - player text: every known entry names a real check (a renamed list must not hide one)
+  ---
+  duration_ms: 1.006897
+  type: 'test'
+  ...
+# Subtest: player text: every list has lines in it
+ok 134 - player text: every list has lines in it
+  ---
+  duration_ms: 0.141902
+  type: 'test'
+  ...
+# Subtest: player text (known, to fix): Dot lines: exact duplicates
+ok 135 - player text (known, to fix): Dot lines: exact duplicates
+  ---
+  duration_ms: 0.161676
+  type: 'test'
+  ...
+# Subtest: player text: Dot lines: differ only in a number or name
+ok 136 - player text: Dot lines: differ only in a number or name
+  ---
+  duration_ms: 0.112458
+  type: 'test'
+  ...
+# Subtest: player text: Dot lines: banned filler
+ok 137 - player text: Dot lines: banned filler
+  ---
+  duration_ms: 0.136715
+  type: 'test'
+  ...
+# Subtest: player text: find hints: exact duplicates
+ok 138 - player text: find hints: exact duplicates
+  ---
+  duration_ms: 0.057267
+  type: 'test'
+  ...
+# Subtest: player text: find hints: differ only in a number or name
+ok 139 - player text: find hints: differ only in a number or name
+  ---
+  duration_ms: 0.189512
+  type: 'test'
+  ...
+# Subtest: player text: find hints: banned filler
+ok 140 - player text: find hints: banned filler
+  ---
+  duration_ms: 0.393105
+  type: 'test'
+  ...
+# Subtest: player text (known, to fix): find titles: exact duplicates
+ok 141 - player text (known, to fix): find titles: exact duplicates
+  ---
+  duration_ms: 0.086705
+  type: 'test'
+  ...
+# Subtest: player text: find titles: differ only in a number or name
+ok 142 - player text: find titles: differ only in a number or name
+  ---
+  duration_ms: 0.051185
+  type: 'test'
+  ...
+# Subtest: player text: find titles: banned filler
+ok 143 - player text: find titles: banned filler
+  ---
+  duration_ms: 0.040304
+  type: 'test'
+  ...
+# Subtest: player text: creature cards: exact duplicates
+ok 144 - player text: creature cards: exact duplicates
+  ---
+  duration_ms: 0.037649
+  type: 'test'
+  ...
+# Subtest: player text: creature cards: differ only in a number or name
+ok 145 - player text: creature cards: differ only in a number or name
+  ---
+  duration_ms: 0.082266
+  type: 'test'
+  ...
+# Subtest: player text: creature cards: banned filler
+ok 146 - player text: creature cards: banned filler
+  ---
+  duration_ms: 0.037054
+  type: 'test'
+  ...
+# Subtest: player text: creature names: exact duplicates
+ok 147 - player text: creature names: exact duplicates
+  ---
+  duration_ms: 0.035744
+  type: 'test'
+  ...
+# Subtest: player text: creature names: differ only in a number or name
+ok 148 - player text: creature names: differ only in a number or name
+  ---
+  duration_ms: 0.0332
+  type: 'test'
+  ...
+# Subtest: player text: creature names: banned filler
+ok 149 - player text: creature names: banned filler
+  ---
+  duration_ms: 0.035114
+  type: 'test'
+  ...
+# Subtest: player text: creature stories: exact duplicates
+ok 150 - player text: creature stories: exact duplicates
+  ---
+  duration_ms: 0.032604
+  type: 'test'
+  ...
+# Subtest: player text: creature stories: differ only in a number or name
+ok 151 - player text: creature stories: differ only in a number or name
+  ---
+  duration_ms: 0.030192
+  type: 'test'
+  ...
+# Subtest: player text: creature stories: banned filler
+ok 152 - player text: creature stories: banned filler
+  ---
+  duration_ms: 4.221326
+  type: 'test'
+  ...
+# Subtest: player text: medal names: exact duplicates
+ok 153 - player text: medal names: exact duplicates
+  ---
+  duration_ms: 0.143435
+  type: 'test'
+  ...
+# Subtest: player text: medal names: differ only in a number or name
+ok 154 - player text: medal names: differ only in a number or name
+  ---
+  duration_ms: 0.051653
+  type: 'test'
+  ...
+# Subtest: player text: medal names: banned filler
+ok 155 - player text: medal names: banned filler
+  ---
+  duration_ms: 0.041016
+  type: 'test'
+  ...
+# Subtest: player text: medal descriptions: exact duplicates
+ok 156 - player text: medal descriptions: exact duplicates
+  ---
+  duration_ms: 0.035659
+  type: 'test'
+  ...
+# Subtest: player text (known, to fix): medal descriptions: differ only in a number or name
+ok 157 - player text (known, to fix): medal descriptions: differ only in a number or name
+  ---
+  duration_ms: 0.033251
+  type: 'test'
+  ...
+# Subtest: player text: medal descriptions: banned filler
+ok 158 - player text: medal descriptions: banned filler
+  ---
+  duration_ms: 0.033779
+  type: 'test'
+  ...
+# Subtest: player text: journal lines: exact duplicates
+ok 159 - player text: journal lines: exact duplicates
+  ---
+  duration_ms: 0.033428
+  type: 'test'
+  ...
+# Subtest: player text: journal lines: differ only in a number or name
+ok 160 - player text: journal lines: differ only in a number or name
+  ---
+  duration_ms: 0.035582
+  type: 'test'
+  ...
+# Subtest: player text: journal lines: banned filler
+ok 161 - player text: journal lines: banned filler
+  ---
+  duration_ms: 0.032507
+  type: 'test'
+  ...
+# Subtest: player text (known, to fix): story beats: exact duplicates
+ok 162 - player text (known, to fix): story beats: exact duplicates
+  ---
+  duration_ms: 0.03649
+  type: 'test'
+  ...
+# Subtest: player text: story beats: differ only in a number or name
+ok 163 - player text: story beats: differ only in a number or name
+  ---
+  duration_ms: 0.032291
+  type: 'test'
+  ...
+# Subtest: player text: story beats: banned filler
+ok 164 - player text: story beats: banned filler
+  ---
+  duration_ms: 0.034523
+  type: 'test'
+  ...
+# Subtest: player text: What's New items: exact duplicates
+ok 165 - player text: What's New items: exact duplicates
+  ---
+  duration_ms: 0.111924
+  type: 'test'
+  ...
+# Subtest: player text: What's New items: differ only in a number or name
+ok 166 - player text: What's New items: differ only in a number or name
+  ---
+  duration_ms: 0.045045
+  type: 'test'
+  ...
+# Subtest: player text: What's New items: banned filler
+ok 167 - player text: What's New items: banned filler
+  ---
+  duration_ms: 0.080863
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 1 (old save): repeated lines
+ok 168 - player text: journal page World 1 (old save): repeated lines
+  ---
+  duration_ms: 0.035436
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 1 (old save): banned filler
+ok 169 - player text: journal page World 1 (old save): banned filler
+  ---
+  duration_ms: 0.032287
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 2 (old save): repeated lines
+ok 170 - player text: journal page World 2 (old save): repeated lines
+  ---
+  duration_ms: 0.033513
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 2 (old save): banned filler
+ok 171 - player text: journal page World 2 (old save): banned filler
+  ---
+  duration_ms: 0.0327
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 3 (old save): repeated lines
+ok 172 - player text: journal page World 3 (old save): repeated lines
+  ---
+  duration_ms: 0.028712
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 3 (old save): banned filler
+ok 173 - player text: journal page World 3 (old save): banned filler
+  ---
+  duration_ms: 0.034156
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 4 (old save): repeated lines
+ok 174 - player text: journal page World 4 (old save): repeated lines
+  ---
+  duration_ms: 0.03638
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 4 (old save): banned filler
+ok 175 - player text: journal page World 4 (old save): banned filler
+  ---
+  duration_ms: 0.038406
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 5 (old save): repeated lines
+ok 176 - player text: journal page World 5 (old save): repeated lines
+  ---
+  duration_ms: 0.02994
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 5 (old save): banned filler
+ok 177 - player text: journal page World 5 (old save): banned filler
+  ---
+  duration_ms: 0.029066
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 6 (old save): repeated lines
+ok 178 - player text: journal page World 6 (old save): repeated lines
+  ---
+  duration_ms: 0.032845
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 6 (old save): banned filler
+ok 179 - player text: journal page World 6 (old save): banned filler
+  ---
+  duration_ms: 0.097081
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 7 (old save): repeated lines
+ok 180 - player text: journal page World 7 (old save): repeated lines
+  ---
+  duration_ms: 0.037874
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 7 (old save): banned filler
+ok 181 - player text: journal page World 7 (old save): banned filler
+  ---
+  duration_ms: 0.033822
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 8 (old save): repeated lines
+ok 182 - player text: journal page World 8 (old save): repeated lines
+  ---
+  duration_ms: 0.030162
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 8 (old save): banned filler
+ok 183 - player text: journal page World 8 (old save): banned filler
+  ---
+  duration_ms: 0.029557
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 9 (old save): repeated lines
+ok 184 - player text: journal page World 9 (old save): repeated lines
+  ---
+  duration_ms: 0.026962
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 9 (old save): banned filler
+ok 185 - player text: journal page World 9 (old save): banned filler
+  ---
+  duration_ms: 0.030198
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 10 (old save): repeated lines
+ok 186 - player text: journal page World 10 (old save): repeated lines
+  ---
+  duration_ms: 0.033406
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 10 (old save): banned filler
+ok 187 - player text: journal page World 10 (old save): banned filler
+  ---
+  duration_ms: 0.076581
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 1 (save with records): repeated lines
+ok 188 - player text: journal page World 1 (save with records): repeated lines
+  ---
+  duration_ms: 0.036064
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 1 (save with records): banned filler
+ok 189 - player text: journal page World 1 (save with records): banned filler
+  ---
+  duration_ms: 0.034897
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 2 (save with records): repeated lines
+ok 190 - player text: journal page World 2 (save with records): repeated lines
+  ---
+  duration_ms: 0.03481
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 2 (save with records): banned filler
+ok 191 - player text: journal page World 2 (save with records): banned filler
+  ---
+  duration_ms: 0.02919
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 3 (save with records): repeated lines
+ok 192 - player text: journal page World 3 (save with records): repeated lines
+  ---
+  duration_ms: 6.603194
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 3 (save with records): banned filler
+ok 193 - player text: journal page World 3 (save with records): banned filler
+  ---
+  duration_ms: 0.117198
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 4 (save with records): repeated lines
+ok 194 - player text: journal page World 4 (save with records): repeated lines
+  ---
+  duration_ms: 0.041848
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 4 (save with records): banned filler
+ok 195 - player text: journal page World 4 (save with records): banned filler
+  ---
+  duration_ms: 0.031952
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 5 (save with records): repeated lines
+ok 196 - player text: journal page World 5 (save with records): repeated lines
+  ---
+  duration_ms: 0.030413
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 5 (save with records): banned filler
+ok 197 - player text: journal page World 5 (save with records): banned filler
+  ---
+  duration_ms: 0.035325
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 6 (save with records): repeated lines
+ok 198 - player text: journal page World 6 (save with records): repeated lines
+  ---
+  duration_ms: 0.031162
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 6 (save with records): banned filler
+ok 199 - player text: journal page World 6 (save with records): banned filler
+  ---
+  duration_ms: 0.033478
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 7 (save with records): repeated lines
+ok 200 - player text: journal page World 7 (save with records): repeated lines
+  ---
+  duration_ms: 0.031993
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 7 (save with records): banned filler
+ok 201 - player text: journal page World 7 (save with records): banned filler
+  ---
+  duration_ms: 0.023547
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 8 (save with records): repeated lines
+ok 202 - player text: journal page World 8 (save with records): repeated lines
+  ---
+  duration_ms: 0.028019
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 8 (save with records): banned filler
+ok 203 - player text: journal page World 8 (save with records): banned filler
+  ---
+  duration_ms: 0.022882
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 9 (save with records): repeated lines
+ok 204 - player text: journal page World 9 (save with records): repeated lines
+  ---
+  duration_ms: 0.025705
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 9 (save with records): banned filler
+ok 205 - player text: journal page World 9 (save with records): banned filler
+  ---
+  duration_ms: 0.023405
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 10 (save with records): repeated lines
+ok 206 - player text: journal page World 10 (save with records): repeated lines
+  ---
+  duration_ms: 0.028453
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 10 (save with records): banned filler
+ok 207 - player text: journal page World 10 (save with records): banned filler
+  ---
+  duration_ms: 0.028625
+  type: 'test'
+  ...
+# Subtest: 3-1's words: the stage card's mission, the Stage Cleared clue and Pokey's page are the keeper's lines word for word
+ok 208 - 3-1's words: the stage card's mission, the Stage Cleared clue and Pokey's page are the keeper's lines word for word
+  ---
+  duration_ms: 6.718916
+  type: 'test'
+  ...
+# Subtest: the Glowworms journal card: its tip and its lore are the keeper's lines word for word, on 3-1's and 3-2's road
+ok 209 - the Glowworms journal card: its tip and its lore are the keeper's lines word for word, on 3-1's and 3-2's road
+  ---
+  duration_ms: 0.483816
+  type: 'test'
+  ...
+# Subtest: 3-1's Dot lines: the kit holds the keeper's words exactly, the three teaches are teach tips, the retired rows are gone
+ok 210 - 3-1's Dot lines: the kit holds the keeper's words exactly, the three teaches are teach tips, the retired rows are gone
+  ---
+  duration_ms: 45.988547
+  type: 'test'
+  ...
+# Subtest: 3-1's T: its own copy of the still brick holds 3-1.teach.drop on the second shelf, and the shared brick holds no tip
+ok 211 - 3-1's T: its own copy of the still brick holds 3-1.teach.drop on the second shelf, and the shared brick holds no tip
+  ---
+  duration_ms: 0.4117
+  type: 'test'
+  ...
+# Subtest: 3-1's arrival: its own, it holds 3-1.teach.still, and World 3's shared ledge holds no tip
+ok 212 - 3-1's arrival: its own, it holds 3-1.teach.still, and World 3's shared ledge holds no tip
+  ---
+  duration_ms: 0.197701
+  type: 'test'
+  ...
+# Subtest: 3-1: the first water is taught well before it, and is one plain level jump with a wide landing (every roll, Normal and Easy)
+ok 213 - 3-1: the first water is taught well before it, and is one plain level jump with a wide landing (every roll, Normal and Easy)
+  ---
+  duration_ms: 2988.712871
+  type: 'test'
+  ...
+# Subtest: 3-1: in the real engine a short running flick clears the first water, and walking off it costs the life (it is real water)
+not ok 214 - 3-1: in the real engine a short running flick clears the first water, and walking off it costs the life (it is real water)
+  ---
+  duration_ms: 9171.929175
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/qaW123.test.ts:74:1'
+  failureType: 'testCodeFailure'
+  error: 'deepGaps is not iterable (cannot read property Symbol(Symbol.iterator))'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/qaW123.test.ts:79:25)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: watcher: a freeFirst stretch's first pass is harmless, its second is not, and a plain stretch is as before
+ok 215 - watcher: a freeFirst stretch's first pass is harmless, its second is not, and a plain stretch is as before
+  ---
+  duration_ms: 0.496579
+  type: 'test'
+  ...
+# Subtest: 2-6: the first thing to use is the climb up to the first wheel's jetty, and a hopping walk comes to rest beside it (every roll, both settings)
+ok 216 - 2-6: the first thing to use is the climb up to the first wheel's jetty, and a hopping walk comes to rest beside it (every roll, both settings)
+  ---
+  duration_ms: 1296.413717
+  type: 'test'
+  ...
+# Subtest: 2-6: Dot's ride line goes up while a plain walk stands on the bank before the climb to the first wheel (every roll, both settings, both views, taught or not)
+ok 217 - 2-6: Dot's ride line goes up while a plain walk stands on the bank before the climb to the first wheel (every roll, both settings, both views, taught or not)
+  ---
+  duration_ms: 2993.983796
+  type: 'test'
+  ...
+# Subtest: 2-6: a plain walk to a street's dead end falls no further than TOWER.fall, never onto the floor (every roll, Normal and Easy)
+ok 218 - 2-6: a plain walk to a street's dead end falls no further than TOWER.fall, never onto the floor (every roll, Normal and Easy)
+  ---
+  duration_ms: 1284.334795
+  type: 'test'
+  ...
+# Subtest: the painted plank's slanted ends sit on the collider's ends: no 20-90 px of air at a porch's end, and a hop gap still shows
+ok 219 - the painted plank's slanted ends sit on the collider's ends: no 20-90 px of air at a porch's end, and a hop gap still shows
+  ---
+  duration_ms: 1.606767
+  type: 'test'
+  ...
+# Subtest: 3-3 Easy: every prowler beaten by a tap or a flick counts toward the goal (rolls 1-3)
+ok 220 - 3-3 Easy: every prowler beaten by a tap or a flick counts toward the goal (rolls 1-3)
+  ---
+  duration_ms: 939.812382
+  type: 'test'
+  ...
+# Subtest: 1-1: every sampled roll is long enough and passes the level check
+ok 221 - 1-1: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1721.494622
+  type: 'test'
+  ...
+# Subtest: 1-2: every sampled roll is long enough and passes the level check
+ok 222 - 1-2: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1575.352763
+  type: 'test'
+  ...
+# Subtest: 1-3: every sampled roll is long enough and passes the level check
+ok 223 - 1-3: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1285.704238
+  type: 'test'
+  ...
+# Subtest: 1-4: every sampled roll is long enough and passes the level check
+ok 224 - 1-4: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 3664.549716
+  type: 'test'
+  ...
+# Subtest: 1-5: every sampled roll is long enough and passes the level check
+ok 225 - 1-5: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1371.502296
+  type: 'test'
+  ...
+# Subtest: 1-6: every sampled roll is long enough and passes the level check
+ok 226 - 1-6: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 23350.035477
+  type: 'test'
+  ...
+# Subtest: 1-7: every sampled roll is long enough and passes the level check
+ok 227 - 1-7: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 6268.979785
+  type: 'test'
+  ...
+# Subtest: 1-8: every sampled roll is long enough and passes the level check
+ok 228 - 1-8: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1364.886162
+  type: 'test'
+  ...
+# Subtest: 1-9: every sampled roll is long enough and passes the level check
+ok 229 - 1-9: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1270.867848
+  type: 'test'
+  ...
+# Subtest: 2-1: every sampled roll is long enough and passes the level check
+ok 230 - 2-1: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 12887.061959
+  type: 'test'
+  ...
+# Subtest: 2-2: every sampled roll is long enough and passes the level check
+ok 231 - 2-2: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 545.446166
+  type: 'test'
+  ...
+# Subtest: 2-3: every sampled roll is long enough and passes the level check
+ok 232 - 2-3: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 510.556136
+  type: 'test'
+  ...
+# Subtest: 2-4: every sampled roll is long enough and passes the level check
+ok 233 - 2-4: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 4435.108131
+  type: 'test'
+  ...
+# Subtest: 2-5: every sampled roll is long enough and passes the level check
+ok 234 - 2-5: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 597.38498
+  type: 'test'
+  ...
+# Subtest: 2-6: every sampled roll is long enough and passes the level check
+ok 235 - 2-6: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 674.021388
+  type: 'test'
+  ...
+# Subtest: 2-7: every sampled roll is long enough and passes the level check
+ok 236 - 2-7: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 632.348681
+  type: 'test'
+  ...
+# Subtest: 2-8: every sampled roll is long enough and passes the level check
+ok 237 - 2-8: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 2450.806465
+  type: 'test'
+  ...
+# Subtest: 2-9: every sampled roll is long enough and passes the level check
+ok 238 - 2-9: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1016.903125
+  type: 'test'
+  ...
+# Subtest: 3-1: every sampled roll is long enough and passes the level check
+not ok 239 - 3-1: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 320901.527456
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/rollGuard.test.ts:42:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '?layout=0: 7 s for a quick player (needs 100)',
+    +   '?layout=72140: 7 s for a quick player (needs 100)',
+    +   '?layout=173901: 7 s for a quick player (needs 100)',
+    +   '?layout=932513: 7 s for a quick player (needs 100)',
+    +   '?layout=427189: 7 s for a quick player (needs 100)',
+    +   '?layout=217225: 7 s for a quick player (needs 100)',
+    +   '?layout=654936: 7 s for a quick player (needs 100)',
+    +   '?layout=896082: 7 s for a quick player (needs 100)',
+    +   '?layout=115806: 7 s for a quick player (needs 100)',
+    +   '?layout=978723: 7 s for a quick player (needs 100)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '?layout=0: 7 s for a quick player (needs 100)'
+    1: '?layout=72140: 7 s for a quick player (needs 100)'
+    2: '?layout=173901: 7 s for a quick player (needs 100)'
+    3: '?layout=932513: 7 s for a quick player (needs 100)'
+    4: '?layout=427189: 7 s for a quick player (needs 100)'
+    5: '?layout=217225: 7 s for a quick player (needs 100)'
+    6: '?layout=654936: 7 s for a quick player (needs 100)'
+    7: '?layout=896082: 7 s for a quick player (needs 100)'
+    8: '?layout=115806: 7 s for a quick player (needs 100)'
+    9: '?layout=978723: 7 s for a quick player (needs 100)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/rollGuard.test.ts:54:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 3-2: every sampled roll is long enough and passes the level check
+ok 240 - 3-2: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1753.649365
+  type: 'test'
+  ...
+# Subtest: 3-3: every sampled roll is long enough and passes the level check
+ok 241 - 3-3: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 770.285384
+  type: 'test'
+  ...
+# Subtest: 3-4: every sampled roll is long enough and passes the level check
+ok 242 - 3-4: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 583.741868
+  type: 'test'
+  ...
+# Subtest: 3-5: every sampled roll is long enough and passes the level check
+ok 243 - 3-5: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 729.875578
+  type: 'test'
+  ...
+# Subtest: 3-6: every sampled roll is long enough and passes the level check
+ok 244 - 3-6: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 476.769625
+  type: 'test'
+  ...
+# Subtest: 3-7: every sampled roll is long enough and passes the level check
+ok 245 - 3-7: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 746.23908
+  type: 'test'
+  ...
+# Subtest: 3-8: every sampled roll is long enough and passes the level check
+ok 246 - 3-8: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 4608.030962
+  type: 'test'
+  ...
+# Subtest: 3-9: every sampled roll is long enough and passes the level check
+ok 247 - 3-9: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 671.096251
+  type: 'test'
+  ...
+# Subtest: 4-1: every sampled roll is long enough and passes the level check
+ok 248 - 4-1: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 2996.855728
+  type: 'test'
+  ...
+# Subtest: 4-2: every sampled roll is long enough and passes the level check
+ok 249 - 4-2: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1761.063793
+  type: 'test'
+  ...
+# Subtest: 4-3: every sampled roll is long enough and passes the level check
+ok 250 - 4-3: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1025.534395
+  type: 'test'
+  ...
+# Subtest: 4-4: every sampled roll is long enough and passes the level check
+ok 251 - 4-4: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 6873.527512
+  type: 'test'
+  ...
+# Subtest: 4-5: every sampled roll is long enough and passes the level check
+ok 252 - 4-5: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 387.314377
+  type: 'test'
+  ...
+# Subtest: 4-6: every sampled roll is long enough and passes the level check
+ok 253 - 4-6: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 7081.177695
+  type: 'test'
+  ...
+# Subtest: 4-7: every sampled roll is long enough and passes the level check
+ok 254 - 4-7: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 673.735686
+  type: 'test'
+  ...
+# Subtest: 4-8: every sampled roll is long enough and passes the level check
+ok 255 - 4-8: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 4271.993011
+  type: 'test'
+  ...
+# Subtest: 4-9: every sampled roll is long enough and passes the level check
+ok 256 - 4-9: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 3466.991006
+  type: 'test'
+  ...
+# Subtest: right: the answers the engine gave before the mode (exit wall, flags, the bar from x 140, a piece passed at its far end)
+ok 257 - right: the answers the engine gave before the mode (exit wall, flags, the bar from x 140, a piece passed at its far end)
+  ---
+  duration_ms: 1.063259
+  type: 'test'
+  ...
+# Subtest: left: the mirror of right, and the exit on the left does not pin him at the start
+ok 258 - left: the mirror of right, and the exit on the left does not pin him at the start
+  ---
+  duration_ms: 0.208147
+  type: 'test'
+  ...
+# Subtest: up and down: height decides, the walls are the level (down keeps the shrine wall on the far side from the start)
+ok 259 - up and down: height decides, the walls are the level (down keeps the shrine wall on the far side from the start)
+  ---
+  duration_ms: 0.26542
+  type: 'test'
+  ...
+# Subtest: the data: 4-7 reads down, every climb reads up, the rest name nothing (right); and the data agrees with what the builders lay
+not ok 260 - the data: 4-7 reads down, every climb reads up, the rest name nothing (right); and the data agrees with what the builders lay
+  ---
+  duration_ms: 5.065698
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/stageModes.test.ts:73:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    3-1
+    + actual - expected
+    
+    + 'down'
+    - undefined
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual: 'down'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/stageModes.test.ts:76:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: right in the engine (1-1): the wall just past the shrine, a later flag replaces an earlier one and never the other way, the bar
+ok 261 - right in the engine (1-1): the wall just past the shrine, a later flag replaces an earlier one and never the other way, the bar
+  ---
+  duration_ms: 322.0961
+  type: 'test'
+  ...
+# Subtest: down in the engine (4-7): a lower flag is further on wherever it stands, the bar counts the lowest ledge stood on
+ok 262 - down in the engine (4-7): a lower flag is further on wherever it stands, the bar counts the lowest ledge stood on
+  ---
+  duration_ms: 308.540764
+  type: 'test'
+  ...
+# Subtest: up in the engine (1-4): a higher flag is further on, the bar is the old climb bar, no wall at the door
+ok 263 - up in the engine (1-4): a higher flag is further on, the bar is the old climb bar, no wall at the door
+  ---
+  duration_ms: 545.591544
+  type: 'test'
+  ...
+# Subtest: left in the engine (a fixture only this test builds: 1-1 read leftward, its shrine moved to the left of the start)
+ok 264 - left in the engine (a fixture only this test builds: 1-1 read leftward, its shrine moved to the left of the start)
+  ---
+  duration_ms: 107.382311
+  type: 'test'
+  ...
+# Subtest: the help ladder's past: a counted piece resets once he stands beyond it along the travel (right as before; left at its near end)
+ok 265 - the help ladder's past: a counted piece resets once he stands beyond it along the travel (right as before; left at its near end)
+  ---
+  duration_ms: 0.488744
+  type: 'test'
+  ...
+# speed: thread CPU p90 75 ms, max 277 ms (24 stages)
+# Subtest: every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+ok 266 - every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+  ---
+  duration_ms: 102014.546376
+  type: 'test'
+  ...
+# Subtest: stages grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+not ok 267 - stages grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+  ---
+  duration_ms: 29201.885215
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/stageQuality.test.ts:82:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'World 4 is shorter than World 3 (old-builder stages)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'World 4 is shorter than World 3 (old-builder stages)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/stageQuality.test.ts:94:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)
+ok 268 - two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)
+  ---
+  duration_ms: 0.344441
+  type: 'test'
+  ...
+# Subtest: the growth check reads like with like: a gen2 World 2 shorter than World 1 by 7 s fails, an old-builder World 2 is read against World 1's old stages (planted)
+ok 269 - the growth check reads like with like: a gen2 World 2 shorter than World 1 by 7 s fails, an old-builder World 2 is read against World 1's old stages (planted)
+  ---
+  duration_ms: 0.258781
+  type: 'test'
+  ...
+# Subtest: the generator lands near the seconds the level list asks for (not far under it, not far over it)
+ok 270 - the generator lands near the seconds the level list asks for (not far under it, not far over it)
+  ---
+  duration_ms: 1067.272036
+  type: 'test'
+  ...
+# Subtest: ascents take at least two minutes and ten seconds from World 1 on, and every ascent in every layout has a route up
+ok 271 - ascents take at least two minutes and ten seconds from World 1 on, and every ascent in every layout has a route up
+  ---
+  duration_ms: 8332.242526
+  type: 'test'
+  ...
+# Subtest: every ordinary stage has one to three forks, apart from each other, and not in the opening or the final approach
+ok 272 - every ordinary stage has one to three forks, apart from each other, and not in the opening or the final approach
+  ---
+  duration_ms: 3466.594586
+  type: 'test'
+  ...
+# Subtest: both lanes of every fork can be crossed on their own, and the lanes differ by at least six seconds
+ok 273 - both lanes of every fork can be crossed on their own, and the lanes differ by at least six seconds
+  ---
+  duration_ms: 69596.213627
+  type: 'test'
+  ...
+# Subtest: some forks run the other way round: a quick hollow below, the scenic high lane the long way
+not ok 274 - some forks run the other way round: a quick hollow below, the scenic high lane the long way
+  ---
+  duration_ms: 19764.175719
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/stageQuality.test.ts:177:1'
+  failureType: 'testCodeFailure'
+  error: 'most forks are the ordinary way round'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/stageQuality.test.ts:182:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the lane check catches a lane that cannot be crossed
+ok 275 - the lane check catches a lane that cannot be crossed
+  ---
+  duration_ms: 11.982669
+  type: 'test'
+  ...
+# Subtest: a fork shows its choice at a glance: the high lane is up in the branches, the low lane on or under the ground, a lure of flowers on each
+ok 276 - a fork shows its choice at a glance: the high lane is up in the branches, the low lane on or under the ground, a lure of flowers on each
+  ---
+  duration_ms: 18249.358391
+  type: 'test'
+  ...
+# Subtest: skills are respected on the lanes: no swing before the swing is taught, no double jump needed before mission 6
+ok 277 - skills are respected on the lanes: no swing before the swing is taught, no double jump needed before mission 6
+  ---
+  duration_ms: 220.289365
+  type: 'test'
+  ...
+# Subtest: every stage shows nine kinds of piece at least, never the same kind twice in a row, and no kind over a quarter of the length
+ok 278 - every stage shows nine kinds of piece at least, never the same kind twice in a row, and no kind over a quarter of the length
+  ---
+  duration_ms: 2964.138897
+  type: 'test'
+  ...
+# Subtest: fight stages are not flat yards: plain ground is under 45% of them, with relief, ledges and tiers
+ok 279 - fight stages are not flat yards: plain ground is under 45% of them, with relief, ledges and tiers
+  ---
+  duration_ms: 553.503687
+  type: 'test'
+  ...
+# Subtest: no long empty corridors: the longest stretch with nothing in the way stays under 2400 px (3200 at the very most)
+ok 280 - no long empty corridors: the longest stretch with nothing in the way stays under 2400 px (3200 at the very most)
+  ---
+  duration_ms: 2705.188194
+  type: 'test'
+  ...
+# Subtest: animals stand clear of take-offs and landings; narrow landings are rare and late
+ok 281 - animals stand clear of take-offs and landings; narrow landings are rare and late
+  ---
+  duration_ms: 23597.118403
+  type: 'test'
+  ...
+# Subtest: checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)
+ok 282 - checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)
+  ---
+  duration_ms: 925.779233
+  type: 'test'
+  ...
+# Subtest: platforms come in at least four styles per stage and no style is over 40% of the thin platforms
+ok 283 - platforms come in at least four styles per stage and no style is over 40% of the thin platforms
+  ---
+  duration_ms: 743.400399
+  type: 'test'
+  ...
+# Subtest: a harvest stage holds about 1.6 times its quota in flowers: the quota is on the shared ground, the surplus on the lanes
+ok 284 - a harvest stage holds about 1.6 times its quota in flowers: the quota is on the shared ground, the surplus on the lanes
+  ---
+  duration_ms: 105.187467
+  type: 'test'
+  ...
+# Subtest: a row or an arc of flowers is one species
+ok 285 - a row or an arc of flowers is one species
+  ---
+  duration_ms: 18717.867898
+  type: 'test'
+  ...
+# Subtest: every kind of animal the game defines turns up in the stages (the frog too: the Naturalist badge needs it)
+ok 286 - every kind of animal the game defines turns up in the stages (the frog too: the Naturalist badge needs it)
+  ---
+  duration_ms: 23964.686633
+  type: 'test'
+  ...
+# Subtest: the same stage and layout number always give the same stage, byte for byte (forks, styles and flowers included)
+ok 287 - the same stage and layout number always give the same stage, byte for byte (forks, styles and flowers included)
+  ---
+  duration_ms: 65238.572522
+  type: 'test'
+  ...
+# Subtest: generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count)
+ok 288 - generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count)
+  ---
+  duration_ms: 3657.312058
+  type: 'test'
+  ...
+# Subtest: the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to cross the bar)
+ok 289 - the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to cross the bar)
+  ---
+  duration_ms: 3306.512362
+  type: 'test'
+  ...
+# Subtest: 4-2 gets World 4 ready: both kit sheets, the World 4 props and the puzzle sheets it is dressed with, nothing else
+ok 290 - 4-2 gets World 4 ready: both kit sheets, the World 4 props and the puzzle sheets it is dressed with, nothing else
+  ---
+  duration_ms: 1.418546
+  type: 'test'
+  ...
+# Subtest: every hand-built World 3 stage gets the World 3 props and kit; 3-3 its cats too
+not ok 291 - every hand-built World 3 stage gets the World 3 props and kit; 3-3 its cats too
+  ---
+  duration_ms: 10.518946
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/stageSheets.test.ts:24:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'w3-caps',
+        'foe:jaguar',
+        'foe:ocelot',
+        'kit-pieces',
+        'water-signs',
+        'dress:3',
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'foe:jaguar'
+    1: 'foe:ocelot'
+    2: 'kit-pieces'
+    3: 'water-signs'
+    4: 'dress:3'
+    5: 'perch'
+    6: 'stage-art'
+    7: 'gate:3'
+    8: 'pit-water:3'
+  actual:
+    0: 'w3-caps'
+    1: 'foe:jaguar'
+    2: 'foe:ocelot'
+    3: 'kit-pieces'
+    4: 'water-signs'
+    5: 'dress:3'
+    6: 'perch'
+    7: 'stage-art'
+    8: 'gate:3'
+    9: 'pit-water:3'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/stageSheets.test.ts:29:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: every stage but Dot's flight gets the painted checkpoint, pickups and finds sheet, its world's gate, and Worlds 1, 3, 4 and 5 their pit water (hf-art-stage)
+ok 292 - every stage but Dot's flight gets the painted checkpoint, pickups and finds sheet, its world's gate, and Worlds 1, 3, 4 and 5 their pit water (hf-art-stage)
+  ---
+  duration_ms: 60.817886
+  type: 'test'
+  ...
+# Subtest: Dot's flight gets her own sheets only (it draws no platforms)
+ok 293 - Dot's flight gets her own sheets only (it draws no platforms)
+  ---
+  duration_ms: 0.170963
+  type: 'test'
+  ...
+# Subtest: a boss lair and a generated stage get only what they draw
+not ok 294 - a boss lair and a generated stage get only what they draw
+  ---
+  duration_ms: 0.831046
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/stageSheets.test.ts:48:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'kit:1',
+        'kit:3',
+    +   'w3-props'
+    -   'foe:goldsnake'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'kit:1'
+    1: 'kit:3'
+    2: 'foe:goldsnake'
+  actual:
+    0: 'kit:1'
+    1: 'kit:3'
+    2: 'w3-props'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/stageSheets.test.ts:60:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: every sheet a built stage draws is in its preload list, for every stage and roll 1-3 (QA 2026-10-29: blank waits at 80, 179, 201 and 650 s)
+ok 295 - every sheet a built stage draws is in its preload list, for every stage and roll 1-3 (QA 2026-10-29: blank waits at 80, 179, 201 and 650 s)
+  ---
+  duration_ms: 269066.638463
+  type: 'test'
+  ...
+# Subtest: a stage waits for its sheets, then each is drawn once at its own size into a corner
+ok 296 - a stage waits for its sheets, then each is drawn once at its own size into a corner
+  ---
+  duration_ms: 1.505257
+  type: 'test'
+  ...
+# Subtest: waiting gives up after its time
+ok 297 - waiting gives up after its time
+  ---
+  duration_ms: 59.68436
+  type: 'test'
+  ...
+# Subtest: 3-1 (a down tower): Dot's 'Then drop!' tip goes once he stands on the ground under its section's band, never while he is in it
+ok 298 - 3-1 (a down tower): Dot's 'Then drop!' tip goes once he stands on the ground under its section's band, never while he is in it
+  ---
+  duration_ms: 10366.098188
+  type: 'test'
+  ...
+# Subtest: a zone cycles idle, warn, active, then starts over
+ok 299 - a zone cycles idle, warn, active, then starts over
+  ---
+  duration_ms: 2.487377
+  type: 'test'
+  ...
+# Subtest: the effect ramps in and out so it never snaps on
+ok 300 - the effect ramps in and out so it never snaps on
+  ---
+  duration_ms: 0.204027
+  type: 'test'
+  ...
+# Subtest: the offset staggers neighbours
+ok 301 - the offset staggers neighbours
+  ---
+  duration_ms: 0.093342
+  type: 'test'
+  ...
+# Subtest: wind pushes by direction and force, less on the ground, and only inside the lane
+ok 302 - wind pushes by direction and force, less on the ground, and only inside the lane
+  ---
+  duration_ms: 0.190945
+  type: 'test'
+  ...
+# Subtest: stages teach in order: first a harmless zone on open ground, then gaps, then more of them
+ok 303 - stages teach in order: first a harmless zone on open ground, then gaps, then more of them
+  ---
+  duration_ms: 0.96673
+  type: 'test'
+  ...
+# Subtest: every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+not ok 304 - every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+  ---
+  duration_ms: 23100.741196
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/zones.test.ts:76:1'
+  failureType: 'testCodeFailure'
+  error: '3-1: wrong kind of zone for its world'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/zones.test.ts:95:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: every zone stage passes the validator (waitable, jumpable, nothing hostile inside)
+ok 305 - every zone stage passes the validator (waitable, jumpable, nothing hostile inside)
+  ---
+  duration_ms: 29838.134646
+  type: 'test'
+  ...
+# Subtest: the validator rejects a zone that cannot be waited out
+ok 306 - the validator rejects a zone that cannot be waited out
+  ---
+  duration_ms: 40.634631
+  type: 'test'
+  ...
+# Subtest: a firing column burns what stands in it, and only while it is firing
+ok 307 - a firing column burns what stands in it, and only while it is firing
+  ---
+  duration_ms: 0.603913
+  type: 'test'
+  ...
+# Subtest: a bolt is quick but always has a long warning, and every column has a pocket beside it
+ok 308 - a bolt is quick but always has a long warning, and every column has a pocket beside it
+  ---
+  duration_ms: 568.28104
+  type: 'test'
+  ...
+# Subtest: webs slow you and the mud slows you more once the tide is up
+ok 309 - webs slow you and the mud slows you more once the tide is up
+  ---
+  duration_ms: 0.318435
+  type: 'test'
+  ...
+# Subtest: the tide stays low long enough to cross, and every mudflat has dry banks
+ok 310 - the tide stays low long enough to cross, and every mudflat has dry banks
+  ---
+  duration_ms: 0.246632
+  type: 'test'
+  ...
+# Subtest: crumbling ruins: short runs with a slab to rest on, and a hold longer than a step takes
+ok 311 - crumbling ruins: short runs with a slab to rest on, and a hold longer than a step takes
+  ---
+  duration_ms: 851.60601
+  type: 'test'
+  ...
+# Subtest: every dark stretch has a firefly swarm on each of its gaps, and the dark never costs a hit
+ok 312 - every dark stretch has a firefly swarm on each of its gaps, and the dark never costs a hit
+  ---
+  duration_ms: 2959.616744
+  type: 'test'
+  ...
+# Subtest: Worlds 5 to 8 teach gently: the first stage is the mildest
+ok 313 - Worlds 5 to 8 teach gently: the first stage is the mildest
+  ---
+  duration_ms: 0.271815
+  type: 'test'
+  ...
+# Subtest: every spore cloud of every World 3 stage leaves a clear, awake spell long enough to cross
+ok 314 - every spore cloud of every World 3 stage leaves a clear, awake spell long enough to cross
+  ---
+  duration_ms: 0.147414
+  type: 'test'
+  ...
+# Subtest: the spell ends with the cloud: no lingering sleep, and a thin edge of a puff does nothing
+ok 315 - the spell ends with the cloud: no lingering sleep, and a thin edge of a puff does nothing
+  ---
+  duration_ms: 0.076798
+  type: 'test'
+  ...
+# Subtest: drowsiness grows with the cloud and never more than the full spell
+ok 316 - drowsiness grows with the cloud and never more than the full spell
+  ---
+  duration_ms: 0.068341
+  type: 'test'
+  ...
+# Subtest: a jump made in the thick of a cloud still reaches every platform the generator calls safe
+ok 317 - a jump made in the thick of a cloud still reaches every platform the generator calls safe
+  ---
+  duration_ms: 0.067217
+  type: 'test'
+  ...
+# Subtest: a sleeping glowworm is a faint small glint in the dark; waking opens its whole light
+ok 318 - a sleeping glowworm is a faint small glint in the dark; waking opens its whole light
+  ---
+  duration_ms: 0.541574
+  type: 'test'
+  ...
+1..318
+# tests 318
+# suites 0
+# pass 258
+# fail 60
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 447722.004166
+
+real	7m28.105s
+user	25m1.487s
+sys	0m17.045s

@@ -1,0 +1,239 @@
+TAP version 13
+# Subtest: dead time: gaps over the threshold, the start and the walk to the shrine count
+ok 1 - dead time: gaps over the threshold, the start and the walk to the shrine count
+  ---
+  duration_ms: 1.58513
+  type: 'test'
+  ...
+# Subtest: weighted edit distance: same is 0, a creature swapped for a jump costs the mean weight
+ok 2 - weighted edit distance: same is 0, a creature swapped for a jump costs the mean weight
+  ---
+  duration_ms: 0.242376
+  type: 'test'
+  ...
+# Subtest: profile cosine ignores walking
+ok 3 - profile cosine ignores walking
+  ---
+  duration_ms: 0.520734
+  type: 'test'
+  ...
+# Subtest: a let-go or log catch on the route is a move beat, busy for its whole time (2-4 seed 1, Normal)
+ok 4 - a let-go or log catch on the route is a move beat, busy for its whole time (2-4 seed 1, Normal)
+  ---
+  duration_ms: 2490.098053
+  type: 'test'
+  ...
+# Subtest: a let-go's wait on a LOCKED court is lockedDrops' (one pairing), on an unlocked river lianaDrops' grid (the tempo toy, w2TempoToy)
+ok 5 - a let-go's wait on a LOCKED court is lockedDrops' (one pairing), on an unlocked river lianaDrops' grid (the tempo toy, w2TempoToy)
+  ---
+  duration_ms: 4153.911533
+  type: 'test'
+  ...
+# Subtest: the calibration pairs: ten judged alike sit under the threshold, ten judged different over it
+ok 6 - the calibration pairs: ten judged alike sit under the threshold, ten judged different over it
+  ---
+  duration_ms: 2.004865
+  type: 'test'
+  ...
+# Subtest: the pairs judged different were the old measure's false alarms (its letters alone matched them under 0.28)
+ok 7 - the pairs judged different were the old measure's false alarms (its letters alone matched them under 0.28)
+  ---
+  duration_ms: 3.176582
+  type: 'test'
+  ...
+# Subtest: swapping kinds: never less than the weight difference (the search bound), never more than a delete and an insert
+ok 8 - swapping kinds: never less than the weight difference (the search bound), never more than a delete and an insert
+  ---
+  duration_ms: 8.520671
+  type: 'test'
+  ...
+# Subtest: what a player feels costs more than what they do not
+ok 9 - what a player feels costs more than what they do not
+  ---
+  duration_ms: 0.136288
+  type: 'test'
+  ...
+# Subtest: the closest pair: the bound and the early stop agree with a full search
+ok 10 - the closest pair: the bound and the early stop agree with a full search
+  ---
+  duration_ms: 347.747764
+  type: 'test'
+  ...
+# Subtest: a beat's kind: a move's own, otherwise what it says without the repeats and numbers
+ok 11 - a beat's kind: a move's own, otherwise what it says without the repeats and numbers
+  ---
+  duration_ms: 0.866908
+  type: 'test'
+  ...
+# Subtest: a move's kind: its size, its height and what is under it
+ok 12 - a move's kind: its size, its height and what is under it
+  ---
+  duration_ms: 3.398496
+  type: 'test'
+  ...
+# Subtest: windows: 20 s every 2 s, walks as W, a mostly-walking window left out
+ok 13 - windows: 20 s every 2 s, walks as W, a mostly-walking window left out
+  ---
+  duration_ms: 1.285095
+  type: 'test'
+  ...
+# Subtest: rhythm groups: a new burst starts after 0.8 s of quiet; a move keeps the burst going while it lasts
+ok 14 - rhythm groups: a new burst starts after 0.8 s of quiet; a move keeps the burst going while it lasts
+  ---
+  duration_ms: 4.624392
+  type: 'test'
+  ...
+# Subtest: beat risk: a jump counts more the more often the bot misses it; other beats keep their weight
+ok 15 - beat risk: a jump counts more the more often the bot misses it; other beats keep their weight
+  ---
+  duration_ms: 0.261035
+  type: 'test'
+  ...
+# Subtest: tension: risk a second in 9 parts, capped at 1
+ok 16 - tension: risk a second in 9 parts, capped at 1
+  ---
+  duration_ms: 0.535844
+  type: 'test'
+  ...
+# Subtest: correlation: the sawtooth matches itself, a flat line matches nothing
+ok 17 - correlation: the sawtooth matches itself, a flat line matches nothing
+  ---
+  duration_ms: 0.329603
+  type: 'test'
+  ...
+# Subtest: a chase on Normal is held to the chase column; Easy keeps its own
+ok 18 - a chase on Normal is held to the chase column; Easy keeps its own
+  ---
+  duration_ms: 0.185677
+  type: 'test'
+  ...
+# Subtest: pacing: a stage built to the table has no density, rest or idle flags
+ok 19 - pacing: a stage built to the table has no density, rest or idle flags
+  ---
+  duration_ms: 1.670459
+  type: 'test'
+  ...
+# Subtest: pacing: sparse beats and long walks are flagged with the rule they break, in plain words
+ok 20 - pacing: sparse beats and long walks are flagged with the rule they break, in plain words
+  ---
+  duration_ms: 10.38923
+  type: 'test'
+  ...
+# Subtest: pacing: one long burst with no rest is flagged; Easy is held to its own table
+ok 21 - pacing: one long burst with no rest is flagged; Easy is held to its own table
+  ---
+  duration_ms: 0.723014
+  type: 'test'
+  ...
+# Subtest: pacing: a front-loaded tension curve with no climax is flagged
+ok 22 - pacing: a front-loaded tension curve with no climax is flagged
+  ---
+  duration_ms: 0.393686
+  type: 'test'
+  ...
+# Subtest: pacing: each setting splits bursts at its own rest pad (1.0 s Normal, 2.0 s Easy); slack rests are flagged
+ok 23 - pacing: each setting splits bursts at its own rest pad (1.0 s Normal, 2.0 s Easy); slack rests are flagged
+  ---
+  duration_ms: 8.711133
+  type: 'test'
+  ...
+# Subtest: a fall is held to the engine's fall cap: 5,955 px takes 6.5 s, not 2.6
+ok 24 - a fall is held to the engine's fall cap: 5,955 px takes 6.5 s, not 2.6
+  ---
+  duration_ms: 0.896424
+  type: 'test'
+  ...
+# Subtest: a fall off a ledge lands on the first wood under it, never on wood under that
+ok 25 - a fall off a ledge lands on the first wood under it, never on wood under that
+  ---
+  duration_ms: 84.045406
+  type: 'test'
+  ...
+# Subtest: a stage that travels DOWN is walked floor by floor: every storey is stood on, in order
+ok 26 - a stage that travels DOWN is walked floor by floor: every storey is stood on, in order
+  ---
+  duration_ms: 54.699992
+  type: 'test'
+  ...
+# Subtest: PLANTED: a down stage whose tower is cut short reads short
+ok 27 - PLANTED: a down stage whose tower is cut short reads short
+  ---
+  duration_ms: 116.138028
+  type: 'test'
+  ...
+# Subtest: a jump across a low step to a ledge past it still lands (the arc passes over the step)
+ok 28 - a jump across a low step to a ledge past it still lands (the arc passes over the step)
+  ---
+  duration_ms: 0.812642
+  type: 'test'
+  ...
+# Subtest: a tall block beside a ledge shuts that way down: the fall does not pass through its body
+ok 29 - a tall block beside a ledge shuts that way down: the fall does not pass through its body
+  ---
+  duration_ms: 1.326996
+  type: 'test'
+  ...
+# Subtest: a roof root over a floor an animal that leaps holds is crept at the root's speed, not walked under
+ok 30 - a roof root over a floor an animal that leaps holds is crept at the root's speed, not walked under
+  ---
+  duration_ms: 4.21318
+  type: 'test'
+  ...
+# Subtest: a roof root nobody holds is walked under at a run, as the bots walk it
+ok 31 - a roof root nobody holds is walked under at a run, as the bots walk it
+  ---
+  duration_ms: 1.037818
+  type: 'test'
+  ...
+# Subtest: in the glowworms' dark he stands at a rim until the landing's light wakes; a light an earlier stop woke costs nothing
+ok 32 - in the glowworms' dark he stands at a rim until the landing's light wakes; a light an earlier stop woke costs nothing
+  ---
+  duration_ms: 9.77825
+  type: 'test'
+  ...
+# Subtest: no route jump passes over a hump, a stair or a shallow dip (1-1, 1-2, 1-3, both settings)
+ok 33 - no route jump passes over a hump, a stair or a shallow dip (1-1, 1-2, 1-3, both settings)
+  ---
+  duration_ms: 7617.749728
+  type: 'test'
+  ...
+# Subtest: inspectJumps reads 1-2's hump as a hop of its own height, a retry, never a pit
+ok 34 - inspectJumps reads 1-2's hump as a hop of its own height, a retry, never a pit
+  ---
+  duration_ms: 5.504369
+  type: 'test'
+  ...
+# Subtest: the inspector builds 1-1, 1-2 and 1-3 as the game does on entry, on both settings (engine.ts:901)
+ok 35 - the inspector builds 1-1, 1-2 and 1-3 as the game does on entry, on both settings (engine.ts:901)
+  ---
+  duration_ms: 498.348818
+  type: 'test'
+  ...
+# Subtest: the route is the check's own on 1-1, 1-2 and 1-3, both settings: no presumed hop (1-1's double test gap is judged on its flown arcs)
+ok 36 - the route is the check's own on 1-1, 1-2 and 1-3, both settings: no presumed hop (1-1's double test gap is judged on its flown arcs)
+  ---
+  duration_ms: 1058.833222
+  type: 'test'
+  ...
+# Subtest: a 60 px wall standing on a floor is hopped onto, never walked through
+ok 37 - a 60 px wall standing on a floor is hopped onto, never walked through
+  ---
+  duration_ms: 1137.069193
+  type: 'test'
+  ...
+# Subtest: a 40 px stump on a floor is walked through, as the game lets him
+ok 38 - a 40 px stump on a floor is walked through, as the game lets him
+  ---
+  duration_ms: 729.945945
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18190.682843
+EXIT 0

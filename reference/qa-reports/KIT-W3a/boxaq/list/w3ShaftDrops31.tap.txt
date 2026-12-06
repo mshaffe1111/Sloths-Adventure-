@@ -1,0 +1,29 @@
+# src/game/gen2/worlds/w3ShaftDrops31.test.ts alone, tree 8d46cf1f3, list version 91128d24; start Wed Dec  2 18:40:57 EST 2026
+TAP version 13
+# SHAFTDROPS31 counts: 4 builds
+#   normal 1: 1 hurt hollows in x [24, 881] y [6187, 6799] 404+93 y6512 w3-thorn
+#   easy 1: 1 hurt hollows in x [207, 1208] y [6175, 6787] 635+93 y6500 w3-moss
+#   normal 4: 1 hurt hollows in x [24, 879] y [6164, 6760] 403+96 y6483 w3-thorn
+#   easy 4: 1 hurt hollows in x [24, 1023] y [6152, 6748] 451+96 y6477 w3-moss
+# Subtest: w3-31-shaft-drops declares its level jump as a hurt place and its two walk-off drops plain
+ok 1 - w3-31-shaft-drops declares its level jump as a hurt place and its two walk-off drops plain
+  ---
+  duration_ms: 1.302484
+  type: 'test'
+  ...
+# Subtest: on the real row the combine's gap builds as one hurt hollow: thorns (a heart) on Normal, moss (soft) on Easy
+ok 2 - on the real row the combine's gap builds as one hurt hollow: thorns (a heart) on Normal, moss (soft) on Easy
+  ---
+  duration_ms: 5500.784367
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6312.313297
+EXIT 0

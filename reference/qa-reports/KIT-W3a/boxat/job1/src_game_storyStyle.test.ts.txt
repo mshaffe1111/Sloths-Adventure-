@@ -1,0 +1,59 @@
+TAP version 13
+# Subtest: the style check sees the whole script
+ok 1 - the style check sees the whole script
+  ---
+  duration_ms: 0.591626
+  type: 'test'
+  ...
+# Subtest: no semicolons, spaced hyphens, or the single ellipsis character
+ok 2 - no semicolons, spaced hyphens, or the single ellipsis character
+  ---
+  duration_ms: 0.797993
+  type: 'test'
+  ...
+# Subtest: no line opens on an ellipsis, and none hides one at the start of a sentence
+ok 3 - no line opens on an ellipsis, and none hides one at the start of a sentence
+  ---
+  duration_ms: 0.363061
+  type: 'test'
+  ...
+# Subtest: an em dash only cuts speech off: never a space before it
+ok 4 - an em dash only cuts speech off: never a space before it
+  ---
+  duration_ms: 0.096029
+  type: 'test'
+  ...
+# Subtest: notes are signed "Love, M.", never with a dash and an initial
+ok 5 - notes are signed "Love, M.", never with a dash and an initial
+  ---
+  duration_ms: 0.148209
+  type: 'test'
+  ...
+# Subtest: a comma comes between "said" and the words said
+ok 6 - a comma comes between "said" and the words said
+  ---
+  duration_ms: 0.250491
+  type: 'test'
+  ...
+# Subtest: no doubled marks
+ok 7 - no doubled marks
+  ---
+  duration_ms: 0.175182
+  type: 'test'
+  ...
+# Subtest: stage missions end on a period
+ok 8 - stage missions end on a period
+  ---
+  duration_ms: 0.199216
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 249.940203
+EXIT 0

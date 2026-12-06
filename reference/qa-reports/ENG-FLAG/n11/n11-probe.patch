@@ -1,0 +1,37 @@
+--- a/src/game/gen2/pipeline.ts
++++ b/src/game/gen2/pipeline.ts
+@@ -3661,6 +3661,12 @@ export function fillSockets(laid: Laid, budget: StageBudget, kit: WorldKit, seed
+     }
+     const firstOf = new Map<string, number>();
+     for (const g of route.legs) { const node = laid.sections.find((q) => q.uid === g.uid)!.node; if (hard?.has(node) && !firstOf.has(node)) firstOf.set(node, g.s0); }
++    if (process.env.FLAGPROBE) for (const [node, s0] of firstOf) if (node === 'n11') {
++      const win = spots.map((q) => ({ ...q, s: routeAt(route, (q.x0 + q.x1) / 2, q.y) })).filter((q) => q.s >= s0 - 2400 && q.s <= s0 + 150);
++      const secs = laid.sections.filter((q) => q.node === node).map((q) => `${q.template}[${q.pieces.filter((p) => p.main).map((p) => Math.round(p.platform.width)).join('/')}]`);
++      const prev = laid.sections.filter((q) => { const g = route.legs.find((l) => l.uid === q.uid); return g && g.s0 >= s0 - 2400 && g.s0 < s0; }).map((q) => `${q.node}:${q.template}[${q.pieces.filter((p) => p.main).map((p) => Math.round(p.platform.width)).join('/')}]`);
++      console.error(`FLAGPROBE n11 s0 ${Math.round(s0)} its sections ${secs.join(' ')} | sections in the 2400 before: ${prev.join(' ')} | spots in window ${win.length}: ${win.map((q) => `${Math.round(q.x0)}-${Math.round(q.x1)}@${Math.round(q.y)} s${Math.round(q.s)}${flagInZone(laid.zones, (q.x0 + q.x1) / 2, q.y) ? ' IN ' + (laid.zones.find((z) => keepsClear(z) && (q.x0 + q.x1) / 2 >= z.x0 - 1 && (q.x0 + q.x1) / 2 <= z.x1 + 1 && q.y > z.top && q.y < z.bottom)?.kind ?? '?') : ''}`).join(', ')}`);
++    }
+     checkpoints.length = 0;
+     for (const f of towerFlags(route, spots, [...firstOf.values()], ROLLED_FLAGS, (x, y) => flagInZone(laid.zones, x, y))) checkpoints.push({ x: f.x, y: f.y, reached: false });
+   }
+@@ -3981,7 +3987,8 @@ export function fillSockets(laid: Laid, budget: StageBudget, kit: WorldKit, seed
+     }
+   }
+   // (a flag an emitter's zone has come to cover is taken down: nothing stands in a zone)
+-  const flags = checkpoints.filter((c) => !flagInZone(sink.zones, c.x, c.y));
++  if (process.env.FLAGPROBE) console.error(`FLAGPROBE placed ${checkpoints.map((c) => Math.round(c.x)).join(',')}`);
++  const flags = checkpoints.filter((c) => { const z = sink.zones.find((q) => keepsClear(q) && c.x >= q.x0 - 1 && c.x <= q.x1 + 1 && c.y > q.top && c.y < q.bottom); if (z && process.env.FLAGPROBE) console.error(`FLAGPROBE taken x ${Math.round(c.x)} y ${Math.round(c.y)} by ${z.kind}${(z as { glow?: boolean }).glow ? ' glow' : ''} ${Math.round(z.x0)}..${Math.round(z.x1)}`); return !z; });
+   // (and a flag in the glowworms' dark lights a glow within a second of standing still there: never a blind respawn; gen2/dark.ts)
+   glowFlags(sink, flags);
+   // (each roof root's glowworm patches: fixed lights of the dark zone over them, ENG-ROOT)
+--- a/src/game/gen2/tower.ts
++++ b/src/game/gen2/tower.ts
+@@ -1479,7 +1479,8 @@ export function towerFlags(route: Route, spots: ReadonlyArray<{ x0: number; x1:
+     const c = bestIn(h - rule.before, h - rule.clear);
+     if (c) add(c);
+   }
+-  for (let k = 0; k < flags.length; k++) if (flags[k].s - (k ? flags[k - 1].s : 0) < (k ? rule.min : rule.first)) { flags.splice(k, 1); k--; }
++  if (process.env.FLAGPROBE) console.error(`FLAGPROBE tf hard ${hard.map(Math.round).join(',')} picked ${flags.map((f) => Math.round(f.s)).join(',')} rule ${JSON.stringify(rule)}`);
++  for (let k = 0; k < flags.length; k++) if (flags[k].s - (k ? flags[k - 1].s : 0) < (k ? rule.min : rule.first)) { if (process.env.FLAGPROBE) console.error(`FLAGPROBE tf dropped ${Math.round(flags[k].s)} (prev ${k ? Math.round(flags[k - 1].s) : 0})`); flags.splice(k, 1); k--; }
+   for (let guard = 0; guard < 80; guard++) {
+     const ss = [0, ...flags.map((f) => f.s), route.length];
+     let k = -1;

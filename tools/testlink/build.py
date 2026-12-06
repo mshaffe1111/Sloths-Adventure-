@@ -3,6 +3,8 @@
     python3 tools/testlink/build.py "what this build adds"     build, check the file count, write the map
     python3 tools/testlink/build.py --published                after the publish succeeded: keep this build as what is live
 
+0. REFUSES (exit 1, nothing built) a tree that lacks main's last release, and prints HEAD, main's tip and their merge-base either way
+   (D174, CI #121: the World 3 line ran three releases behind main and a preview nearly went over Matt's link without 2-6..2-9).
 1. Builds the game into tools/testlink/dist with vite.testlink.config.ts (the old filesmap.json is deleted first, so a failed build
    leaves no map to publish).
 2. Appends an HTML comment to index.html naming the build (so every publish differs).
@@ -161,8 +163,35 @@ def vite_build() -> None:
     subprocess.run(['npx', 'vite', 'build', '-c', 'tools/testlink/vite.testlink.config.ts'], cwd=REPO, check=True)
 
 
-def main(argv: list, here: Path = HERE, build=vite_build) -> int:
-    """(`here` and `build` are the test's: tools/testlink/build.test.ts runs the whole flow on a folder of its own, with no vite)"""
+def main_guard(repo: Path = REPO, main_ref: str = 'origin/main', head: str = 'HEAD', fetch: bool = True) -> list:
+    """D174 (CI #121, R-165.660): a test link is built only from a tree that holds main's last release. main takes nothing but release
+    merges, so its tip IS the last release. The World 3 line was cut from release 0.10.2 and ran three releases behind; a 3-1 preview
+    nearly went over Matt's release-6 link without 2-6..2-9. Prints HEAD, main's last release and their merge-base, always; returns
+    the problems (empty: HEAD holds it). `fetch`: bring origin main up to date first (a stale local origin/main is no judge); a failed
+    fetch is said, and the local ref, named by hash, is judged"""
+    def git(*a: str) -> subprocess.CompletedProcess:
+        return subprocess.run(['git', '-C', str(repo), *a], capture_output=True, text=True)
+    if fetch:
+        f = git('fetch', '-q', 'origin', 'main')
+        if f.returncode != 0:
+            print(f'test link: WARNING: could not fetch origin main ({f.stderr.strip()[:160]}); judged against the local {main_ref}')
+    rel = git('rev-parse', '--verify', '-q', f'{main_ref}^{{commit}}').stdout.strip()
+    if not rel:
+        return [f'no {main_ref} in {repo} to judge against: git fetch origin main']
+    tip = git('rev-parse', '--verify', '-q', f'{head}^{{commit}}').stdout.strip()
+    base = git('merge-base', tip, rel).stdout.strip() if tip else ''
+    subject = git('log', '-1', '--format=%s', rel).stdout.strip()
+    print(f"test link: HEAD {tip[:9] or head}; main's last release {rel[:9]} ({subject[:80]}); merge-base {base[:9] or 'none'}")
+    if base != rel:
+        behind = git('rev-list', '--count', f'{tip}..{rel}').stdout.strip() if tip else '?'
+        return [f"HEAD lacks main's last release {rel[:9]}: {behind} commits of main are not in it (merge-base {base[:9] or 'none'}). "
+                'Merge origin/main by hash first (D174: a test link is built only from a branch that holds main)']
+    return []
+
+
+def main(argv: list, here: Path = HERE, build=vite_build, guard=main_guard) -> int:
+    """(`here`, `build` and `guard` are the test's: tools/testlink/build.test.ts runs the whole flow on a folder of its own, with no vite
+    and a git repo of its own)"""
     if '--published' in argv:
         return mark_published(here)
     args = [a for a in argv[1:] if not a.startswith('--')]
@@ -172,6 +201,13 @@ def main(argv: list, here: Path = HERE, build=vite_build) -> int:
     dist = here / 'dist'
     if dist.exists():
         shutil.rmtree(dist)
+    # (D174: nothing is built from a tree that lacks main's last release: no dist, no map, no page to publish)
+    stale = guard()
+    if stale:
+        for s in stale:
+            print(f'test link: FAIL: {s}')
+        print('test link: nothing built.')
+        return 1
     build()
     pack_audio(dist)
     return finish(here, note)

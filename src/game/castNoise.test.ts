@@ -85,3 +85,62 @@ test('a flag clears what was made and not yet heard (castPlay.ts calm)', () => {
   assert.deepEqual(c.step(hero(), DT, DT, false).heard, []);
   assert.ok(e.kit!.asleep);
 });
+
+test('the seam: the cast takes { way, x, y, r } events (CastEvent); a noise way reaches it as noise() does, in order, from World 3 on', () => {
+  const e = ocelot({ asleep: true, x: 1000 });
+  const c = cast(3, [e]);
+  c.step(hero(), DT, 0, false);
+  c.take({ way: 'noise', ...punchNoise(1000 - LOUD.punch.r - 40, 400, DT) });
+  c.take({ way: 'noise', ...punchNoise(1000 - 200, 400, DT) });
+  const r = c.step(hero(), DT, DT, false);
+  assert.deepEqual(r.heard.map((n) => n.x), [1000 - LOUD.punch.r - 40, 800], 'both heard, in the order taken');
+  assert.equal(r.woke, 1, 'the one in reach wakes it; the one past 240 px does not');
+  assert.ok(!e.kit!.asleep);
+  // before the world that teaches noise, a punch event is dropped at the seam (as noise() drops it)
+  const e2 = ocelot({ type: 'snake', asleep: true });
+  const c2 = new CastPlay({ kinds: ['snake'], traps: [] } as CastData, [e2], [floor], 2);
+  c2.step(hero(), DT, 0, false);
+  c2.take({ way: 'noise', ...punchNoise(800, 400, DT) });
+  assert.deepEqual(c2.step(hero(), DT, DT, false).heard, [], 'World 2: no blow is heard');
+});
+
+// THE CALL's rule (ENG-LINE31-k, the lead's ruling (a), PICKS-33-35.md:9 "the noise calls the prowler into the sleepy mushrooms"): the
+// animal is only ever CALLED into the cloud. Its own round ends before the patch; a bell's call walks it along its own FLOOR past its
+// round's end to the stone, and the patch there sends it home (core.ts drawn). Toy: floor 0-2400, the ocelot home at 1000 on its round
+// 1000-1400; the stone and the spore patch (reach 90) at 750, the cloud 650-850, short of the round. Planted: CALL.toRound (the call
+// clamped to the round, as before): never cleared. The luck clear (the lureBots toy's: the ocelot hunting HIM, held short of the stone,
+// walks into the patch), planted: a round that runs into the patch is cleared with no ring; the round short of it never is.
+test('a bell calls the ocelot along its floor past its round\'s end into the patch, which clears it; clamped to its round (the plant) it never reaches it; its own hunt never does', async () => {
+  const { CALL } = await import('./predators/core.ts');
+  const patch = { x: 750, y: 400, fear: 'spore', reach: 90 };
+  // (the patch's cloud, out the whole time: the toy judges where the ocelot goes, not the cloud's clock)
+  const cloud = { kind: 'spore' as const, x0: 650, x1: 850, top: 0, bottom: 410, baseY: 400, dir: 1 as const, period: 10, warn: 0, active: 10, offset: 0, force: 0 };
+  const run = (o: { ring: boolean; round: [number, number]; heroX: number; loud?: boolean }) => {
+    const e = ocelot({ patrolMinX: o.round[0], patrolMaxX: o.round[1], x: 1000 });
+    const c = new CastPlay({ kinds: ['ocelot'], traps: [], sounds: [{ ...stone, x: 750 }], lures: [patch] } as CastData, [e], [floor], 3, [], [cloud]);
+    let minX = Infinity, t = 0;
+    c.step(hero({ x: o.heroX }), DT, t, false);
+    if (o.ring) c.ring(0, DT);
+    // (his own noise where he stands: a hunter at rest comes looking for him, core.ts hear)
+    if (o.loud) c.noise(landingNoise(o.heroX, 400, DT, 2000)!);
+    for (let i = 0; i < 30 * 12; i++) { t += DT; c.step(hero({ x: o.heroX }), DT, t, false); minX = Math.min(minX, e.kit!.x); }
+    const m = (c as unknown as { members: Array<{ e: Enemy; cleared: boolean; s: { beatenBy?: string | null } }> }).members[0];
+    return { cleared: m.cleared, by: m.s.beatenBy, minX: Math.round(minX) };
+  };
+  // (he stands far off, behind the ocelot's back: only the bell moves it)
+  const called = run({ ring: true, round: [1000, 1400], heroX: 2300 });
+  assert.ok(called.cleared && called.by === 'lure' && called.minX <= 750 + 90, `called in and cleared: ${JSON.stringify(called)}`);
+  CALL.toRound = true;
+  try {
+    const planted = run({ ring: true, round: [1000, 1400], heroX: 2300 });
+    assert.ok(!planted.cleared && planted.minX >= 1000 - 1, `the plant (the call clamped to its round) still reaches the patch: ${JSON.stringify(planted)}`);
+  } finally {
+    CALL.toRound = false;
+  }
+  // (its own hunt of HIM, held short of the stone past the patch, stops at its round's end: no clear with no ring)
+  const hunt = run({ ring: false, round: [1000, 1400], heroX: 600, loud: true });
+  assert.ok(!hunt.cleared && hunt.minX >= 1000 - 1, `cleared or in the patch with no ring (a luck clear) on a round short of it: ${JSON.stringify(hunt)}`);
+  // (the luck clear, planted: a round that runs into the patch, and its hunt of him there clears it with no ring)
+  const luck = run({ ring: false, round: [0, 2400], heroX: 600, loud: true });
+  assert.ok(luck.cleared && luck.by === 'lure', `the planted luck clear (a round into the patch) was not cleared, so the toy cannot see one: ${JSON.stringify(luck)}`);
+});

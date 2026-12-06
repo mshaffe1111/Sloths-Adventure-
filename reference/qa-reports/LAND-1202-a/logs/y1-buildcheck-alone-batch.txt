@@ -1,0 +1,9 @@
+# cmd: echo "pgrep at start: $(pgrep -af "tsx|vite|chromium|tools/(perf|engine|inspect)" | grep -v pgrep | wc -l) processes; uptime: $(uptime)"; node tools/perf/buildcheck.mjs
+# tree: 66800a4c51a8 (code = batch e93f25a1a; later commits add only reference/qa-reports/LAND-1202-a)
+# start: 8:06:05 PM ET Wed 12-02
+pgrep at start: 0 processes; uptime:  01:06:05 up 14 min,  0 user,  load average: 2.84, 3.00, 1.91
+buildcheck (1-1, budget p95 <= 150 ms at CPU x4): PASS
+  normal: p50 56 ms, p95 117 ms, max 122 ms (30 builds, CPU x4)
+  easy: p50 39 ms, p95 59 ms, max 63 ms (30 builds, CPU x4)
+# end: 8:06:12 PM ET (7 s)
+EXIT 0

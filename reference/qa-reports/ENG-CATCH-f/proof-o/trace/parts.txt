@@ -1,0 +1,84 @@
+== adult normal 3: wood base 97 cand 95; only base: ['1002-1110@9762 solid branch', '434-1280@2644 solid branch', '534-954@2644 solid branch', '650-1010@9762 solid branch', '996-1176@10042 solid branch']; only cand: ['1054-1176@10042 solid branch', '434-954@2644 solid branch', '650-1110@9762 solid branch']
+  parts at frame 495 t 16.533: base x 977.1 y 10043.0 g1 on id 12 854-1054@10043 | cand x 1010.0 y 10035.7 g0 on id -1
+    f492 t 16.433: base 949.2,10043.0 g1 id 12 854-1054@10043 | cand 949.2,10043.0 g1 id 12 854-1054@10043
+    f493 t 16.467: base 958.7,10043.0 g1 id 12 854-1054@10043 | cand 958.7,10043.0 g1 id 12 854-1054@10043
+    f494 t 16.500: base 967.6,10043.0 g1 id 12 854-1054@10043 | cand 967.6,10043.0 g1 id 12 854-1054@10043
+    f495 t 16.533: base 977.1,10043.0 g1 id 12 854-1054@10043 | cand 1010.0,10035.7 g0 id -1
+    f496 t 16.567: base 986.0,10043.0 g1 id 12 854-1054@10043 | cand 1010.0,10028.3 g0 id -1
+    f497 t 16.600: base 995.5,10043.0 g1 id 12 854-1054@10043 | cand 1010.0,10021.0 g0 id -1
+    f498 t 16.633: base 1036.0,10035.7 g0 id -1 | cand 1010.0,10013.7 g0 id -1
+    f499 t 16.667: base 1036.0,10028.3 g0 id -1 | cand 1010.0,10006.3 g0 id -1
+    f500 t 16.700: base 1036.0,10021.0 g0 id -1 | cand 1010.0,9999.0 g0 id -1
+  same setting+seed on cand, holds: ['kid', 'middle', 'expert'] | on base: ['kid', 'adult']
+== expert normal 15: wood base 98 cand 97; only base: ['0-1030@7422 solid branch', '470-930@7422 solid branch', '996-1176@5698 solid branch']; only cand: ['1054-1176@5698 solid branch', '470-1030@7422 solid branch']
+  parts at frame 1085 t 36.200: base x 885.4 y 7703.0 g1 on id 20 534-974@7703 | cand x 930.0 y 7695.7 g0 on id -1
+    f1082 t 36.100: base 868.2,7703.0 g1 id 20 534-974@7703 | cand 868.2,7703.0 g1 id 20 534-974@7703
+    f1083 t 36.133: base 877.7,7703.0 g1 id 20 534-974@7703 | cand 877.7,7703.0 g1 id 20 534-974@7703
+    f1084 t 36.167: base 883.5,7703.0 g1 id 20 534-974@7703 | cand 883.5,7703.0 g1 id 20 534-974@7703
+    f1085 t 36.200: base 885.4,7703.0 g1 id 20 534-974@7703 | cand 930.0,7695.7 g0 id -1
+    f1086 t 36.233: base 885.4,7703.0 g1 id 20 534-974@7703 | cand 914.0,7691.0 g0 id -1
+    f1087 t 36.267: base 885.4,7703.0 g1 id 20 534-974@7703 | cand 930.0,7683.7 g0 id -1
+    f1088 t 36.300: base 885.4,7703.0 g1 id 20 534-974@7703 | cand 930.0,7676.3 g0 id -1
+    f1089 t 36.333: base 885.4,7703.0 g1 id 20 534-974@7703 | cand 930.0,7669.0 g0 id -1
+    f1090 t 36.367: base 885.4,7703.0 g1 id 20 534-974@7703 | cand 930.0,7661.7 g0 id -1
+  same setting+seed on cand, holds: ['kid', 'adult', 'child', 'middle'] | on base: ['kid', 'adult', 'child', 'middle', 'expert']
+== expert normal 16: wood base 102 cand 101; only base: ['0-826@6933 solid branch', '266-726@6933 solid branch']; only cand: ['266-826@6933 solid branch']
+  parts at frame 2223 t 74.133: base x 716.0 y 7214.0 g1 on id 23 330-770@7214 | cand x 726.0 y 7206.7 g0 on id -1
+    f2220 t 74.033: base 688.1,7214.0 g1 id 23 330-770@7214 | cand 688.1,7214.0 g1 id 23 330-770@7214
+    f2221 t 74.067: base 697.6,7214.0 g1 id 23 330-770@7214 | cand 697.6,7214.0 g1 id 23 330-770@7214
+    f2222 t 74.100: base 706.5,7214.0 g1 id 23 330-770@7214 | cand 706.5,7214.0 g1 id 23 330-770@7214
+    f2223 t 74.133: base 716.0,7214.0 g1 id 23 330-770@7214 | cand 726.0,7206.7 g0 id -1
+    f2224 t 74.167: base 724.9,7214.0 g1 id 23 330-770@7214 | cand 710.0,7202.0 g0 id -1
+    f2225 t 74.200: base 734.4,7214.0 g1 id 23 330-770@7214 | cand 726.0,7194.7 g0 id -1
+    f2226 t 74.233: base 752.0,7206.7 g0 id -1 | cand 726.0,7187.3 g0 id -1
+    f2227 t 74.267: base 710.0,7202.0 g0 id -1 | cand 726.0,7180.0 g0 id -1
+    f2228 t 74.300: base 752.0,7194.7 g0 id -1 | cand 726.0,7172.7 g0 id -1
+  same setting+seed on cand, holds: ['kid', 'adult', 'middle'] | on base: ['adult', 'middle', 'expert']
+== middle easy 6: wood base 98 cand 97; only base: ['0-1076@3943 solid branch', '448-1280@5626 solid branch', '536-976@3943 solid branch', '548-1148@5626 solid branch', '580-1100@3662 solid branch']; only cand: ['0-60@3662 solid branch', '448-1148@5626 solid branch', '480-1100@3662 solid branch', '536-1076@3943 solid branch']
+  parts at frame 2332 t 77.767: base x 584.9 y 5768.1 g0 on id -1 | cand x 548.0 y 5764.0 g0 on id -1
+    f2329 t 77.667: base 611.7,5784.2 g0 id -1 | cand 611.7,5784.2 g0 id -1
+    f2330 t 77.700: base 602.8,5776.8 g0 id -1 | cand 602.8,5776.8 g0 id -1
+    f2331 t 77.733: base 593.9,5771.4 g0 id -1 | cand 593.9,5771.4 g0 id -1
+    f2332 t 77.767: base 584.9,5768.1 g0 id -1 | cand 548.0,5764.0 g0 id -1
+    f2333 t 77.800: base 576.0,5766.9 g0 id -1 | cand 548.0,5756.7 g0 id -1
+    f2334 t 77.833: base 566.5,5767.3 g0 id -1 | cand 548.0,5749.4 g0 id -1
+    f2335 t 77.867: base 522.0,5760.0 g0 id -1 | cand 548.0,5742.0 g0 id -1
+    f2336 t 77.900: base 522.0,5752.6 g0 id -1 | cand 548.0,5734.7 g0 id -1
+    f2337 t 77.933: base 522.0,5745.3 g0 id -1 | cand 548.0,5727.4 g0 id -1
+  same setting+seed on cand, holds: ['kid', 'adult'] | on base: ['kid', 'adult', 'middle']
+== middle easy 8: wood base 90 cand 88; only base: ['141-251@7293 solid branch', '209-1280@6291 solid branch', '241-601@7293 solid branch', '309-769@6291 solid branch']; only cand: ['141-601@7293 solid branch', '209-769@6291 solid branch']
+  parts at frame 1406 t 46.900: base x 274.8 y 7574.0 g1 on id 19 197-637@7574 | cand x 241.0 y 7566.7 g0 on id -1
+    f1403 t 46.800: base 302.8,7574.0 g1 id 19 197-637@7574 | cand 302.8,7574.0 g1 id 19 197-637@7574
+    f1404 t 46.833: base 293.3,7574.0 g1 id 19 197-637@7574 | cand 293.3,7574.0 g1 id 19 197-637@7574
+    f1405 t 46.867: base 284.3,7574.0 g1 id 19 197-637@7574 | cand 284.3,7574.0 g1 id 19 197-637@7574
+    f1406 t 46.900: base 274.8,7574.0 g1 id 19 197-637@7574 | cand 241.0,7566.7 g0 id -1
+    f1407 t 46.933: base 265.9,7574.0 g1 id 19 197-637@7574 | cand 257.0,7562.0 g0 id -1
+    f1408 t 46.967: base 256.4,7574.0 g1 id 19 197-637@7574 | cand 241.0,7554.7 g0 id -1
+    f1409 t 47.000: base 215.0,7566.7 g0 id -1 | cand 241.0,7547.3 g0 id -1
+    f1410 t 47.033: base 257.0,7562.0 g0 id -1 | cand 241.0,7540.0 g0 id -1
+    f1411 t 47.067: base 215.0,7554.7 g0 id -1 | cand 241.0,7532.7 g0 id -1
+  same setting+seed on cand, holds: ['kid', 'adult'] | on base: ['kid', 'adult', 'middle']
+== middle easy 11: wood base 95 cand 92; only base: ['0-817@8255 solid branch', '0-832@5289 solid branch', '117-717@8255 solid branch', '132-732@5289 solid branch', '309-1280@6612 solid branch', '409-869@6612 solid branch']; only cand: ['117-817@8255 solid branch', '132-832@5289 solid branch', '309-869@6612 solid branch']
+  parts at frame 1044 t 34.833: base x 673.2 y 8499.7 g0 on id -1 | cand x 717.0 y 8509.4 g0 on id -1
+    f1041 t 34.733: base 649.3,8536.0 g1 id 17 321-761@8536 | cand 649.3,8536.0 g1 id 17 321-761@8536
+    f1042 t 34.767: base 655.1,8536.0 g1 id 17 321-761@8536 | cand 655.1,8536.0 g1 id 17 321-761@8536
+    f1043 t 34.800: base 663.7,8516.8 g0 id -1 | cand 663.7,8516.8 g0 id -1
+    f1044 t 34.833: base 673.2,8499.7 g0 id -1 | cand 717.0,8509.4 g0 id -1
+    f1045 t 34.867: base 682.2,8484.7 g0 id -1 | cand 717.0,8502.1 g0 id -1
+    f1046 t 34.900: base 691.7,8471.8 g0 id -1 | cand 717.0,8494.8 g0 id -1
+    f1047 t 34.933: base 743.0,8464.4 g0 id -1 | cand 717.0,8487.4 g0 id -1
+    f1048 t 34.967: base 743.0,8457.1 g0 id -1 | cand 717.0,8480.1 g0 id -1
+    f1049 t 35.000: base 743.0,8449.8 g0 id -1 | cand 717.0,8472.8 g0 id -1
+  same setting+seed on cand, holds: ['adult', 'child'] | on base: ['adult', 'child', 'middle']
+== middle normal 6: wood base 106 cand 104; only base: ['0-866@5626 solid branch', '104-284@6227 solid branch', '166-686@3662 solid branch', '166-766@5626 solid branch', '190-1280@3943 solid branch', '230-1280@1979 solid branch', '230-324@1979 solid branch', '290-730@3943 solid branch', '330-750@1979 solid branch']; only cand: ['0-124@5345 solid branch', '104-226@6227 solid branch', '1158-1280@3662 solid branch', '166-786@3662 solid branch', '166-866@5626 solid branch', '190-730@3943 solid branch', '230-750@1979 solid branch']
+  parts at frame 3273 t 109.133: base x 792.0 y 5895.4 g0 on id -1 | cand x 766.0 y 5895.4 g0 on id -1
+    f3270 t 109.033: base 741.9,5874.0 g0 id -1 | cand 741.9,5874.0 g0 id -1
+    f3271 t 109.067: base 751.4,5887.0 g0 id -1 | cand 751.4,5887.0 g0 id -1
+    f3272 t 109.100: base 760.9,5902.8 g0 id -1 | cand 760.9,5902.8 g0 id -1
+    f3273 t 109.133: base 792.0,5895.4 g0 id -1 | cand 766.0,5895.4 g0 id -1
+    f3274 t 109.167: base 792.0,5888.1 g0 id -1 | cand 766.0,5888.1 g0 id -1
+    f3275 t 109.200: base 792.0,5880.8 g0 id -1 | cand 766.0,5880.8 g0 id -1
+    f3276 t 109.233: base 792.0,5873.4 g0 id -1 | cand 766.0,5873.4 g0 id -1
+    f3277 t 109.267: base 792.0,5866.1 g0 id -1 | cand 766.0,5866.1 g0 id -1
+    f3278 t 109.300: base 792.0,5858.8 g0 id -1 | cand 766.0,5858.8 g0 id -1
+  same setting+seed on cand, holds: ['kid', 'adult'] | on base: ['kid', 'adult', 'middle']

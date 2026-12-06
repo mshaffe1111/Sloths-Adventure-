@@ -1,0 +1,8 @@
+list ready true
+replay 2-6 normal v8 seed 9: clean
+replay 2-6 easy v8 seed 9: ERRORS
+   tower: a running walk-off off the piece at x 664-725, y 4032 drops 590 px (sound wood within 450)
+replay 2-6 normal v1 seed 2: clean
+replay 2-6 easy v1 seed 2: ERRORS
+   tower: a running walk-off off the piece at x 726-974, y 3964 drops 660 px (sound wood within 450)
+   tower: a running walk-off off the piece at x 666-726, y 4034 drops 590 px (sound wood within 450)

@@ -1,0 +1,157 @@
+R1n: the REAL row, DRAFT_TABLE '3-1' kit 'w3-31' travel 'down'; its graphs: w3-31-arc=A Tg1:#soft D_ Pf1<:#dark Xg1>:#dark R Dc1_ Wf1>:#dark@puff R Pb1< Cg1>:#dark@puff R Sg1_<:#dark E
+R1n normal 1: REFUSED(other) beats 11/14 [n9 Pb1<->Pb<; n10 Cg1>:#dark@puff->Cc1_>; n12 Sg1_<:#dark->Sc1_<] codeErrors 2 flags 3 other 17
+    laid=A Tg1< Dc1_> Pf1^< Xg1^> R Dc1_> Wf1^> R Pb< Cc1_> R Sc1_< E
+    pool short at slot 3 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 7 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 8 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 18 (n11 combine: asks 'g' (ground): no g section in the pool)
+    pool short at slot 19 (n11 combine: asks 'g' (ground): no g section in the pool)
+R1n easy 1: REFUSED(other) beats 11/14 [n9 Pb1<->Pb<; n10 Cg1>:#dark@puff->Cc1_>; n12 Sg1_<:#dark->Sc1_<] codeErrors 2 flags 5 other 34
+    laid=A Tg1< Dc1_> Pf1^< Xg1^> R Dc1_> Wf1^> R Pb< Cc1_> R Sc1_< E
+    pool short at slot 3 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 7 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 8 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 18 (n11 combine: asks 'g' (ground): no g section in the pool)
+    pool short at slot 19 (n11 combine: asks 'g' (ground): no g section in the pool)
+R1n normal 2: REFUSED(other) beats 11/14 [n9 Pb1<->Pb<; n10 Cg1>:#dark@puff->Cc1>; n12 Sg1_<:#dark->Sf1_<] codeErrors 1 flags 2 other 15
+    laid=A Tg1< Db_< Pf1< Xg1> R Dc1_> Wf1> R Pb< Cc1> R Sf1_< E
+    pool short at slot 3 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 8 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 9 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 19 (n11 combine: asks 'g' (ground): no g section in the pool)
+    pool short at slot 20 (n11 combine: asks 'g' (ground): no g section in the pool)
+R1n easy 2: REFUSED(other) beats 11/14 [n9 Pb1<->Pb<; n10 Cg1>:#dark@puff->Cc1>; n12 Sg1_<:#dark->Sf1_<] codeErrors 1 flags 3 other 30
+    laid=A Tg1< Db_< Pf1< Xg1> R Dc1_> Wf1> R Pb< Cc1> R Sf1_< E
+    pool short at slot 3 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 8 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 9 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 19 (n11 combine: asks 'g' (ground): no g section in the pool)
+    pool short at slot 20 (n11 combine: asks 'g' (ground): no g section in the pool)
+R1n normal 3: REFUSED(other) beats 11/14 [n4 Xg1>:#dark->Xc1^>; n9 Pb1<->Pb<; n12 Sg1_<:#dark->Sb_<] codeErrors 2 flags 2 other 18
+    laid=A Tg1> Db_< Pf1< Xc1^> R Dc1_> Wf1_> R Pb< Cg1> R Sb_< E
+    pool short at slot 3 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 4 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 9 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 10 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 20 (n11 combine: asks 'g' (ground): no g section in the pool)
+R1n easy 3: REFUSED(other) beats 11/14 [n4 Xg1>:#dark->Xc1^>; n9 Pb1<->Pb<; n12 Sg1_<:#dark->Sb_<] codeErrors 2 flags 2 other 36
+    laid=A Tg1> Db_< Pf1< Xc1^> R Dc1_> Wf1_> R Pb< Cg1> R Sb_< E
+    pool short at slot 3 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 4 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 9 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 10 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 20 (n11 combine: asks 'g' (ground): no g section in the pool)
+R1n normal 4: REFUSED(other) beats 11/14 [n9 Pb1<->Pb<; n10 Cg1>:#dark@puff->Cc1_>; n12 Sg1_<:#dark->Sb_<] codeErrors 2 flags 2 other 19
+    laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cc1_> R Sb_< E
+    pool short at slot 3 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 4 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 8 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 9 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 10 (n5 test: asks 'g' (ground): no g section in the pool)
+R1n easy 4: REFUSED(other) beats 11/14 [n9 Pb1<->Pb<; n10 Cg1>:#dark@puff->Cc1_>; n12 Sg1_<:#dark->Sb_<] codeErrors 2 flags 3 other 38
+    laid=A Tg1< Dc1_> Pf1_< Xg1> R Dc1_< Wf1^> R Pb< Cc1_> R Sb_< E
+    pool short at slot 3 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 4 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 8 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 9 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 10 (n5 test: asks 'g' (ground): no g section in the pool)
+R1n normal 5: REFUSED(other) beats 10/14 [n4 Xg1>:#dark->Xc1>; n9 Pb1<->Pb<; n10 Cg1>:#dark@puff->Cc1_>; n12 Sg1_<:#dark->Sb_<] codeErrors 4 flags 3 other 20
+    laid=A Tg1> Dc1_< Pf1< Xc1> R Dc1_< Wf1> R Pb< Cc1_> R Sb_< E
+    pool short at slot 3 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 4 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 8 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 9 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 19 (n11 combine: asks 'g' (ground): no g section in the pool)
+R1n easy 5: REFUSED(other) beats 10/14 [n4 Xg1>:#dark->Xc1>; n9 Pb1<->Pb<; n10 Cg1>:#dark@puff->Cc1_>; n12 Sg1_<:#dark->Sb_<] codeErrors 4 flags 5 other 40
+    laid=A Tg1> Dc1_< Pf1< Xc1> R Dc1_< Wf1> R Pb< Cc1_> R Sb_< E
+    pool short at slot 3 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 4 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 8 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 9 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 19 (n11 combine: asks 'g' (ground): no g section in the pool)
+R1n normal 6: REFUSED(other) beats 12/14 [n9 Pb1<->Pb<; n12 Sg1_<:#dark->Sc1_<] codeErrors 0 flags 1 other 16
+    laid=A Tg1> Dc1_> Pf1^< Xg1> R Dc1_> Wf1> R Pb< Cg1^> R Sc1_< E
+    pool short at slot 3 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 4 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 8 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 9 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 19 (n11 combine: asks 'g' (ground): no g section in the pool)
+R1n easy 6: REFUSED(other) beats 12/14 [n9 Pb1<->Pb<; n12 Sg1_<:#dark->Sc1_<] codeErrors 0 flags 2 other 32
+    laid=A Tg1> Dc1_> Pf1^< Xg1> R Dc1_> Wf1> R Pb< Cg1^> R Sc1_< E
+    pool short at slot 3 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 4 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 8 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 9 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 19 (n11 combine: asks 'g' (ground): no g section in the pool)
+R1n normal 7: REFUSED(other) beats 12/14 [n9 Pb1<->Pb_<; n12 Sg1_<:#dark->Sc1_<] codeErrors 0 flags 0 other 16
+    laid=A Tg1< Db_< Pf1_< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sc1_< E
+    pool short at slot 3 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 4 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 9 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 10 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 11 (n5 test: asks 'g' (ground): no g section in the pool)
+R1n easy 7: REFUSED(other) beats 12/14 [n9 Pb1<->Pb_<; n12 Sg1_<:#dark->Sc1_<] codeErrors 0 flags 2 other 32
+    laid=A Tg1< Db_< Pf1_< Xg1> R Dc1_< Wf1^> R Pb_< Cg1> R Sc1_< E
+    pool short at slot 3 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 4 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 9 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 10 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 11 (n5 test: asks 'g' (ground): no g section in the pool)
+R1n normal 8: REFUSED(other) beats 11/14 [n9 Pb1<->Pb^<; n10 Cg1>:#dark@puff->Cc1_>; n12 Sg1_<:#dark->Sb_<] codeErrors 2 flags 0 other 18
+    laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cc1_> R Sb_< E
+    pool short at slot 3 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 4 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 8 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 9 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 19 (n11 combine: asks 'g' (ground): no g section in the pool)
+R1n easy 8: REFUSED(other) beats 11/14 [n9 Pb1<->Pb^<; n10 Cg1>:#dark@puff->Cc1_>; n12 Sg1_<:#dark->Sb_<] codeErrors 2 flags 0 other 36
+    laid=A Tg1< Dc1_> Pf1< Xg1_> R Dc1_< Wf1_> R Pb^< Cc1_> R Sb_< E
+    pool short at slot 3 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 4 (n2 teach: asks 'g' (ground): no g section in the pool)
+    pool short at slot 8 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 9 (n5 test: asks 'g' (ground): no g section in the pool)
+    pool short at slot 19 (n11 combine: asks 'g' (ground): no g section in the pool)
+R1n COUNTS: 16 rolls on the real row: 0 clean, 0 refused on FLAGS ONLY, 16 refused on something else, 0 threw; 0/16 lay every asked beat
+  other-kind x66: pool short at slot # (n# signature: asks 'g' (ground): no g section in the pool)
+  other-kind x54: pool short at slot # (n# test: asks 'g' (ground): no g section in the pool)
+  other-kind x48: pool short at slot # (n# combine: asks 'g' (ground): no g section in the pool)
+  other-kind x42: pool short at slot # (n# teach: asks 'g' (ground): no g section in the pool)
+  other-kind x18: node code: V# at token #: # 'g' nodes for a deal of #
+  other-kind x15: ask: node n# "Tg#<": hazard #soft: laid hurt
+  other-kind x12: node code: V# at token #: # 'c' nodes for a deal of #
+  other-kind x12: ask: node n# "Cc#_>": hazard #dark@puff: no section in the pool lays @puff
+  other-kind x9: ask: node n# "Wf#^>": hazard #dark@puff: no section in the pool lays @puff
+  other-kind x9: ask: node n# "Wf#>": hazard #dark@puff: no section in the pool lays @puff
+  other-kind x9: ask: node n# "Tg#>": hazard #soft: laid hurt
+  other-kind x6: ask: node n# "Tg#<": content 'g' (ground): # of # sections are climb
+  other-kind x6: ask: node n# "Cc#_>": content 'g' (ground): # of # sections are climb, untyped
+  other-kind x6: ask: node n# "Xg#>": content 'g' (ground): # of # sections are untyped, climb
+  other-kind x6: node code: V# at token #: 'c' on two neighbouring content nodes
+  other-kind x6: ask: node n# "Tg#>": content 'g' (ground): # of # sections are untyped, climb
+  other-kind x6: ask: node n# "Wf#_>": hazard #dark@puff: no section in the pool lays @puff
+  other-kind x6: ask: node n# "Cg#>": content 'g' (ground): # of # sections are untyped, climb
+  other-kind x6: ask: node n# "Cg#>": hazard #dark@puff: no section in the pool lays @puff
+  other-kind x6: ask: node n# "Sb_<": content 'g' (ground): # of # sections are bounce, floating
+  other-kind x6: ask: node n# "Tg#<": content 'g' (ground): # of # sections are untyped, climb
+  other-kind x3: ask: node n# "Xg#^>": content 'g' (ground): # of # sections are untyped, climb
+  other-kind x3: ask: node n# "Sc#_<": content 'g' (ground): # of # sections are climb, floating
+  other-kind x3: ask: node n# "Cc#>": content 'g' (ground): # of # sections are climb, untyped
+  other-kind x3: ask: node n# "Cc#>": hazard #dark@puff: no section in the pool lays @puff
+  other-kind x3: ask: node n# "Sf#_<": content 'g' (ground): # of # sections are floating, climb
+  other-kind x3: ask: node n# "Xc#^>": content 'g' (ground): # of # sections are climb
+  other-kind x3: ask: node n# "Xg#>": content 'g' (ground): # of # sections are untyped, floating
+  other-kind x3: ask: node n# "Cc#_>": content 'g' (ground): # of # sections are climb
+  other-kind x3: ask: node n# "Sb_<": content 'g' (ground): # of # sections are bounce, floating, climb
+  other-kind x3: node code: V# at token #: # of # content nodes are 'c' (cap #)
+  other-kind x3: ask: node n# "Tg#>": content 'g' (ground): # of # sections are untyped
+  other-kind x3: ask: node n# "Xc#>": content 'g' (ground): # of # sections are climb
+  other-kind x3: ask: node n# "Xg#>": content 'g' (ground): # of # sections are untyped
+  other-kind x3: ask: node n# "Cg#^>": content 'g' (ground): # of # sections are untyped, climb
+  other-kind x3: ask: node n# "Cg#^>": hazard #dark@puff: no section in the pool lays @puff
+  other-kind x3: ask: node n# "Sc#_<": content 'g' (ground): # of # sections are climb, bounce, floating
+  other-kind x3: ask: node n# "Sc#_<": content 'g' (ground): # of # sections are climb, bounce
+  other-kind x3: ask: node n# "Tg#<": content 'g' (ground): # of # sections are climb, untyped
+  other-kind x3: ask: node n# "Xg#_>": content 'g' (ground): # of # sections are untyped, climb
+  other-kind x3: ask: node n# "Cc#_>": content 'g' (ground): # of # sections are climb, floating
+  other-kind x3: ask: node n# "Sb_<": content 'g' (ground): # of # sections are bounce, untyped
+EXIT 0

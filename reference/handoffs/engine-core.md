@@ -2,6 +2,119 @@
 
 Merged at INT-14 (11-20, t-int-14): §0zq-25d/§0zq-25c ENG-25c (2-5's snap rows level, the snapper's ground, the straddle), §0zq-NOISE ENG-NOISE (one noise channel), §0zq-PROWL ENG-PROWL (sight.up + the leap), §0zq-small3 ENG-SMALL3 (R-165.317/.319/.321), and PAINT-292 (World 1's painted planks and stones; no section here). Merged at INT-13 (11-19, t-int-13): §0ENG23 ENG-23 (followers, the heron reads the line) and §0zl-168 TIME-168 (timecheck), §0zm-25b ENG-25b (the snapper bot skill, the meter's snap channel) and §0zl-25 ENG-25 (2-5's snap stones and snapper rows), §0zn-26b ENG-26b and §0zm-26 ENG-26 (the water wheel), §0W2A ART-W2A (2-3's painted follow poses), §0zo ART-W2B (the wheel's painted draw), §0zo-285c/§0zo-285b/§0zo-285 ENG-285 (the judges and bots fly the engine's Pokey), §0zp-284 FIX-284/284b (2-2's big pads, the real tap hop), §0zp-24d BUILD-24d, §0zn-24c ENG-24c (the raft look, the glow) and §0zm-24 BUILD-24 (2-4) joined; rewritten at the INT-12 merge (11-18, t-int-12): four members wrote here the same day, so labels are suffixed where they met: §0zm-22p ART-22P (CI's seed-list matrix, R-165.278); §0zl-24 ENG-24 (a liana over a river; its REPORT cites it as §0zl); §0zm BUILD-19b, §0zn ENG-19c and §0zl BUILD-19 (t-build-19, the labels its REPORT cites). Before them FIX-22b (11-15): section 0zk.
 
+## 0zr-W3DARK. ENG-W3DARK-a (t-eng-w3dark from t-eng-w3 0cf2f2622, 12-01): the dark judge shares the tower's wall line (R-165.648); the always-lit cap light (R-165.636, light half)
+- **One wall read for every dark judge** (dark.ts `held`): on the LAID stage (its `config.levelWidth` passed: the engine holds his middle
+  in [20, W - 20], stageModes.ts) an end within offEnd's hang (HANG.fall) of that line, or with wood whose body fills his just past it
+  (tower.ts walledEnd), is no rim (darkRims) AND no step-off (rimEnds for darkLandings / runOffRims). The first cut read it in darkRims
+  alone and 3-1's R1 went 15/16 -> 0/16: darkLandings then judged those ends as 'the rim he left outside the dark' (x16 rolls). TRAP: a
+  rule about which ends are ways off goes in rimEnds AND darkRims together (darkWalls.test.ts:57 plants that exact message).
+- The lay's own passes (awakeLights, glowBox, entryPieces) pass no config: no light moves; only World 3 names the dark verdicts (w3.ts:394).
+- **capLight(on) / DARK_CAP_PROP / DARK_CAP_PROPS**: a brick names a cap; its light {x: middle, y: top - DARK_ZONE.lightUp, r: DARK_GLOW.light}
+  has no sleep, id or clock: lit from the first frame, read lit by darkGaps/darkLandings/litAfter, drawn as a hole in drawDarkness's one
+  pass, no glowworm. A cap laid after its dark re-lays that dark (no glowworm left over a cap's landing). The kit lists DARK_CAP_PROPS
+  itself (no other roll moves). NOT YET: no 3-1 brick names it (kit lane), the cap ART (art lane), and engine.ts:8099 builds one object
+  per dark light per frame (pre-existing, every glowworm too; pooling it is its own packet with drawcheck).
+## 0zt-MAIN31. ENG-MAIN31-a (t-eng-main31 from t-eng-w3 0cf2f2622 + main d64312fb2, 12-02): the World 3 line takes main (R-165.660)
+- WHAT: merge c806b8284 = 0cf2f2622 + d64312fb2 (release 0.10.5), by hash. 12 files conflicted (not 13: level.md merged clean); main
+  was 252 commits ahead (`git rev-list --count 0cf2f2622..d64312fb2`). Every hunk where both sides changed one rule is listed with
+  file:line in reference/qa-reports/ENG-MAIN31/REPORT.md. tower.ts openEnds = W3's offEnd (the engine's hang at a wall) + main's
+  running walk-off (ENG-26g); towerCatches rules 2 and 4 carry both (W3's down anchors/SLIDE/landed + main's exAt/takes/keepOut).
+  W3's local `WALL_HALF = 22` (his half-width, walledEnd) is now `WALLED_HALF`: main imports landings.ts `WALL_HALF` (a wall's half, 19).
+- build.py (tools/testlink) now REFUSES a tree that lacks main's tip and prints HEAD / main / merge-base (main_guard, D174); its tests
+  run git repos of their own, so a line behind main never reds the CI tool line.
+- TRAPS: (1) main's running walk-off rule now covers DOWN towers: every 3-1 roll moves (13-38 more catch pieces); with that one check
+  off the merged 3-1 is byte-identical to 0cf2f2622 (probe/dump31.mts). (2) the W3 line's general tower rules (no wood laid twice,
+  climbX) and R-165.541's typed graph nodes move shipped 1-4, 2-6 (geometry) and 1-8, 2-7, 2-9 (gen2.graph `content` only): the lock
+  vs main is NOT 102/102 (REPORT). (3) suite reds on the merged head (moonBots :80 traced: two causes; tower.test x8, dark.test :359, w3.test :129 not yet run alone): REPORT. (4) w3Teach31,
+  w3Sky31 and 3-1's real row (STAGE_31, kitLib31) are on t-kit-w3a / t-testlink-31, not on this line.
+- PROBES: reference/qa-reports/ENG-MAIN31/probe/ r1n.mts (KIT-W3a's, stage id line only), dump31, plan31 (a 3-1 roll part by part),
+  lockpart.mts (a stage's 32 lock builds, each part as JSON, for diffing two trees).
+
+## 0zr-W3LOOK. ENG-W3LOOK-a (t-eng-w3look from t-eng-w3 0060fbd26, 11-30): 3-1's first look, engine-side look gaps (items 1, 3, 4 done; 2, 5 open)
+- DONE (every stage, no stage id): (1) a zone line needs him near the zone on BOTH axes: dotTips.ts zoneLineNear + ZONE_LINE_REACH_Y
+  (300 px above/below the zone box; the x lead-in unchanged), engine.ts zone loop. (3) in-world labels slide inside the screen margin:
+  labelSafe.ts safeLabelX (LABEL_MARGIN_CSS 16, reads the draw transform), used by both "Touch the door!" prompts (sanctuaryDoor.ts,
+  w5Look.ts). (4) a sleeping glowworm is a faint 12 px glint (strength 0.42) in the dark: zones.ts glowHoleR/glowHoleA, drawDarkness
+  takes an optional per-light `a`; waking opens the full light as before.
+- OPEN (2): Dot's card on a DOWN stage still lands over the landing / his head: dotGuidePerch.ts placeBubble; with the law in force
+  "on him" is his body inset 20 px (the head can be covered), and aheadZone's down box starts 34 px over his feet. Also the still-teach
+  card's repeat in the shaft/sky lip (TAIL-31-a 10, 10b, 11) is unproven: shoot with lessons ON, tap the first card, see if it returns.
+- OPEN (5): the glowworm sky (3-1 beat 9) is not built: an engine piece (a 'sky' light set with its own reach + the camera pull-out),
+  show-first stills to the lead before building past a first version.
+- TRAP: the label under the dark veil reads dim (it is drawn in the world pass, the dark after): a later fix draws it over the dark.
+- TRAP: shoot.mjs (TAIL-31-a) with few settle frames leaves the camera far from him at the exit; settle 90 frames for the exit still.
+
+## 0zr-DYPX. ENG-DYPX (t-eng-dypx from t-eng-w3 9c01b3cc, 11-28 evening): a drop in pixels, dyPx (R-165.612)
+- WHAT: a jump or double place may declare `dyPx: [min, max]` (types.ts PlaceRule): the drop (+) or rise (-) laid in that band exactly,
+  from the one draw a dy band takes, NEVER scaled by the roll's tempo (pipeline.ts layLocal, the `dy *= T.rise` line now skips it).
+  gapPx's twin. Refused by name: dy and dyPx both declared; a band the lay would clamp (the rise cap, a bounce lip).
+- WHY: a dy band is multiplied by T.rise (World 1's per-roll tempo, M.rollRanges, rngFor(seed, 61)): 3-1's declared drops built 30-40%
+  long and a 230-250 puff shelf built 311-330, past the 300 px sight (KIT-W3a-q/r). Kits that need a DEPTH (drops, shelves) use dyPx.
+- PROOF: src/game/gen2/dyPx.test.ts (red 3/4 on 9c01b3cc, green 4/4); 4 plants caught 4/4 (qa-reports/ENG-DYPX/plants.txt); the lock:
+  no shipped brick declares dyPx, so every stage is byte-identical (lock-base vs lock-cand, REPORT.md).
+- TRAP: World 3's bricks that still declare `dy` on a jump keep the tempo spread; a kit that wants the depth moves each to dyPx.
+- FROZEN 67fafe60: lock 0 of 3264 builds moved; D168 set 2224/2228 (2 inherited reds: mixer/stumps.test.ts:40, support.test.ts:27); CI line 354/355 (1 todo).
+- R-165.609 (t-eng-flag-609-late b6869e45): plants 5/5 CAUGHT here; it lands after the glow marker. Item 3 (R-165.617) went to ENG-FLAGFB.
+## 0zr-FLAGFB. ENG-FLAGFB (t-eng-flagfb -> t-eng-w3, 11-28): the tower flag placer's fallback (R-165.617)
+- towerFlags (gen2/tower.ts) has THREE passes: hard (a flag `clear`-`before` ahead of each hard node), min (drops a flag under `min` after
+  the one before), span (splits any span over `max`; toward the exit `last` steps). The hard pass now falls back to the LATEST clear spot in
+  the verdict's own window [h - before, h + HARD_REACH] when none stands `clear` ahead. HARD_REACH (150) is ONE export read by the placer
+  and towerFlagBreaches: never a literal again. Blocked (keep-clear) spots never enter `cands`, so the fallback honours them.
+- Trap: a placer toy must defeat the other passes (the span pass's 2,000 px `last` steps land in a lone node's window by luck; 3-1's case
+  needs hard flags on both sides). Proof the min pass cannot strip a fallback node: a fallback lies past h - clear, so any flag under `min`
+  before it lies past h - before (toy d). OPEN: the RUN placer's twin (pipeline.ts:3611-3612 vs :2071), the lead's ruling.
+
+## 0zr-FLAG. ENG-FLAG / ENG-FLAG-b (t-eng-flag-b from t-eng-w3 47b7953e, 11-28): the glowworms' dark is marked by its KIND (Zone.glow)
+- zones.ts `glow?: true` on Zone; `keepsClear(z)` = !(dark && glow): a glowworm dark never keeps a flag or an animal clear, awake or
+  asleep; every other dark (World 6/8 fireflies, lanterns, meeca's) keeps clear as before. Set WHERE THE DARK IS MADE: gen2/dark.ts
+  glowZone, protoStage.ts glowDark + roomDark, kitStage.ts's light room. A new glowworm dark anywhere must set it, or levelCheck
+  (levelCheck.ts:1156-1159) and gen2's placers (pipeline.ts foeInZone/flagInZone) treat it as the fireflies' dark.
+- TRAP (why): the old proxy was 'a light that sleeps'; glowZone wakes the cave mouth's and run-offs' lights (awakeLights), so 3-1's real
+  row laid glowworm darks with none asleep and pipeline.ts flagInZone took their flags down (557 over 16 rolls, box 1). Read a kind from
+  a field, never from a state the lay changes.
+- Plants: dark.test.ts 'the glow marker' (red on 47b7953e at dark.test.ts:144); ENG-DARK/planted-faults.py 'the glow marker dropped',
+  'the glow marker unread', and 'ruling A off' re-anchored. The narrow-shelf fallback (FLAG_FIT 91) is NOT landed: t-eng-flag-fallback.
+
+## 0zr-CATCH. ENG-CATCH-f..i (t-eng-catch-f -> t-eng-w3, 11-27): the down tower's guarantee (R-165.561)
+- THE THREE INVARIANTS (tower.ts, going down; general: no stage id, seed or x):
+  1. no catch is laid twice: `already(x0, x1, y, but?)` (layCatches): wood wholly on solid wood at its height (|dy| <= 1) lays nothing
+     new; `put` refuses it (box 1: one bridge was PUT 10 times by the first lay).
+  2. no two pieces of solid wood overlap at one height: `overlaps(x0, x1, y, but?)` / `fit` in layCatches and every move of the mend
+     (`keep` refuses a move that lies over wood, `overlapRefused`): the stage's own wood and the catches alike, strictly along x (end to
+     end is none). Box 2's scan of real lays: 303 pairs on 79 of 80 drafted 3-1s before, 0 in 80 after.
+  3. the named check: `downInvariant(platforms, vines, turns, floorY, width)` is THE ONE check every final lay passes; it lists
+     `woodOverlaps(platforms)` FIRST (DownMiss.what 'overlap', one line per pair: "tower: two pieces of solid wood overlap at one height:
+     x A-B and x C-D at y Y"), then drop/gives (fallMisses), pass (handOnMisses), lid (towerLids). 1 and 2 keep it by construction;
+     this is the net under every path, the move paths included.
+- THE REFUSAL BY NAME: towerCatches' guarantee (tower.ts `if (misses.length) throw new TowerRefusal(misses[0].line)`): a lay with any
+  miss is never returned; the roll is refused by that line and the seed search rolls again (pipeline.ts buildRolledOn). An overlap is
+  misses[0] whenever a lay has one, and the mend never keeps a remedy that lays one (it would not leave fewer misses).
+- THE PROOF: tests `npx tsx --test src/game/gen2/tower.test.ts` (49: "no two catches overlap at one height", "a catch that only partly
+  overlaps", "THE DOWN TOWER'S INVARIANT names any two pieces of solid wood that overlap"; plant: drop `fit`'s `cut` filter -> RED by
+  name); the six-config proof `GEN2_DRAFT=3-1 ROOT=<tree> KEEP=<config> FROM=1 SEEDS=40 VERBOSE=1 npx tsx
+  reference/qa-reports/ENG-CATCH-f/proof/proof.mts` (80/80 every config, leaks 0); the overlap scan
+  reference/qa-reports/ENG-CATCH-f/proof-g/scan.mts (0 pairs in 80). Cost: woodOverlaps ~14 us per call on a whole drafted 3-1.
+- TRAP: a lock move after a tower change is "intended" only with the scan's proof (old tree against new: a duplicate or same-height
+  overlap in the old lay, gone in the new); everything else goes to the lead.
+
+## 0zr-W3a. ENG-W3a (t-eng-w3, 11-23): World 3's gen2 kit, a GENERAL draft state, 3-1 drafted DOWN; gen2's down flow fixed (WORLD-3-PLAN F1, R-165.313; lane 2, R-165.404)
+- WHERE: gen2/worlds/w3.ts (W3_GROUND, W3_ART, W3_CAST ocelot/jaguar, the way-down pool w3Ledge/w3Drops/w3Walk: drops are STEP-OFFS,
+  gapPx 8-20); listed.ts KITS 'w3', World 3's finish W3 (identity, never World 1's), draftListed; stageTable.ts DRAFT_TABLE + draftRow.
+- THE DRAFT STATE (the lead's ruling: any world's next stage): DRAFT_TABLE row = { kit, travel? }; no game path reads it. Tools ready it
+  with GEN2_DRAFT=<id> (tools/engine/draft.ts -> draftReady.ts: LISTED row, HAND_STAGES/W2_STAGES shadow lifted, STAGE_PLAN travel, in
+  that process; imported FIRST in libstage.ts and castBots.ts, before realPlay.ts builds `levels` at load; draftCheck refuses a late
+  import). Pages: draftBoot.ts, loaded before /src/main.tsx by tools/engine/draftshoot.mjs (2x stills). addlevel: GEN2_DRAFT=<id>
+  addlevel <id> prints DRAFT READY (row, rolls, sheets); bots = OWED, listing needs (routed, list, flown, drawcheck, CI) = LISTING.
+  Listing a draft = move its row to STAGE_TABLE, delete its HAND_STAGES entry, give stagePlan.ts its travel, in ONE commit.
+- DOWN FLOW (no listed stage travels down, so no lock moved; 4-7, 6-7, 8-6 will lean on it): tower.ts towerCatches rule 4 going down
+  also tries a head's room (HEAD) under the piece up to TOWER.clear-HEAD (the band alone was a 10 px slot: blind drops 350-560 px), never
+  squeezed; routeAt measures the floor's walk to the shrine (down only); pipeline.ts: the floor is a flag spot on a way down.
+- BOTS ON A WAY DOWN (towerRoute.ts dropTo + down turns; firsttimer.ts downEnd, step off not jump, press down onto a turn vine): expert
+  17-21 rescues/run -> 1-3. NOT DONE: its own lane 2 job (the lead 11-23). TRAP: a band catch can sit ~60 px over the storey laid later
+  (seed 2 y 2314: 238-418 @2314 under the 2255 row): the squeezed-catch lay fix belongs to that job.
+- TRAP: the game's build REROLLS a roll that fails a verdict, so a test of a verdict judges RAW rolls (buildGen2Stage), not generateStage
+  (w3.test.ts draftRaw; two plants were MISSED until it did).
+
 ## 0zs-LATE. ENG-LATE (t-eng-late from t-build-29 f4e77273, 11-27; code a467e85b): the goal's late line counted by what it is (R-165.569)
 - WHAT: `stagePlan.ts` `goalLateCount(text, world)` says whether a line is the late line `goalLine` lays in that world (any counted goal,
   whoever owns its words: the stock template or a world's `GOAL_LINES`). `dotLines.ts` `engineGuideLine` makes such a line the goal

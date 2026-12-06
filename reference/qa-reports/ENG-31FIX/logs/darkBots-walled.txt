@@ -1,0 +1,3 @@
+TAP version 13
+# WALLED counts: Normal rolls 1-40: 1 catch(es) with one end walled, the other open and the way on past the walled end (roll 32 vine 18); 1 more whose other end is at the tower's side (roll 36 vine 15 run 959-1280 y 7407)
+EXIT 124

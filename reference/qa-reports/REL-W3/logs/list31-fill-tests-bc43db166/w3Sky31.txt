@@ -1,0 +1,46 @@
+TAP version 13
+# SKY31 counts: 16 rolls, 0 misses
+#   normal 1: 6 lips laid, 1 sky lip y10723
+#   easy 1: 6 lips laid, 1 sky lip y10711
+#   normal 2: 5 lips laid, 1 sky lip y10082
+#   easy 2: 5 lips laid, 1 sky lip y10091
+#   normal 3: 6 lips laid, 1 sky lip y10839
+#   easy 3: 6 lips laid, 1 sky lip y10848
+#   normal 4: 7 lips laid, 1 sky lip y11092
+#   easy 4: 7 lips laid, 1 sky lip y11448
+#   normal 5: 5 lips laid, 1 sky lip y10066
+#   easy 5: 5 lips laid, 1 sky lip y10075
+#   normal 6: 6 lips laid, 1 sky lip y10737
+#   easy 6: 6 lips laid, 1 sky lip y10791
+#   normal 7: 5 lips laid, 1 sky lip y9821
+#   easy 7: 5 lips laid, 1 sky lip y9809
+#   normal 8: 6 lips laid, 1 sky lip y10488
+#   easy 8: 6 lips laid, 1 sky lip y10497
+# Subtest: every 3-1 signature brick names exactly one sky lip, on one of its own pieces, kept on Easy
+ok 1 - every 3-1 signature brick names exactly one sky lip, on one of its own pieces, kept on Easy
+  ---
+  duration_ms: 1.403305
+  type: 'test'
+  ...
+# Subtest: 3-1's kit lists the lip prop; World 3's shared kit does not (no other kit's roll moves)
+ok 2 - 3-1's kit lists the lip prop; World 3's shared kit does not (no other kit's roll moves)
+  ---
+  duration_ms: 0.296912
+  type: 'test'
+  ...
+# Subtest: on every roll of 3-1's real row, both settings, the signature lays a named lip and a glow dark carries the sky over it
+ok 3 - on every roll of 3-1's real row, both settings, the signature lays a named lip and a glow dark carries the sky over it
+  ---
+  duration_ms: 181361.731938
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 182473.506269
+EXIT 0

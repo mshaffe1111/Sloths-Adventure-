@@ -1,0 +1,38 @@
+TAP version 13
+# Subtest: on 3-1's real down tower (the thorn toy): its own descents never land in the bed, and a shelf planted above the bed is refused
+not ok 1 - on 3-1's real down tower (the thorn toy): its own descents never land in the bed, and a shelf planted above the bed is refused
+  ---
+  duration_ms: 8105.325022
+  type: 'test'
+  location: '/home/user/wt-scratch/src/game/gen2/worlds/w3Thorns.test.ts:121:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    normal 1: the planted shelf over x 581..677 at y 2606
+    + actual - expected
+    
+    + []
+    - [
+    -   'drop.hurt-must-take'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'drop.hurt-must-take'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-scratch/src/game/gen2/worlds/w3Thorns.test.ts:153:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10454.73562
+EXIT 1

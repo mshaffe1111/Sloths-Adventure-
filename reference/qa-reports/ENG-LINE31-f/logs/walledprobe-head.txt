@@ -1,0 +1,2 @@
+walledEnd(678, left, 1331): true
+openEnds of the catch: [{"x":654,"drop":320},{"x":928,"drop":null,"run":{"end":904,"side":1}}]

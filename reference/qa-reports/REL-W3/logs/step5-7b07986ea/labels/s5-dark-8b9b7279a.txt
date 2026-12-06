@@ -1,0 +1,33 @@
+TAP version 13
+# Subtest: a RUN off an edge with its OWN dark stop is judged too: Normal roll 22's run off piece 106's left end (699, 5658) is a rim to stop at for the rim it meets (GREEN; planted: such an edge skipped)
+not ok 1 - a RUN off an edge with its OWN dark stop is judged too: Normal roll 22's run off piece 106's left end (699, 5658) is a rim to stop at for the rim it meets (GREEN; planted: such an edge skipped)
+  ---
+  duration_ms: 10761.61246
+  type: 'test'
+  location: '/home/user/wt-bis2/src/game/gen2/dark.test.ts:481:1'
+  failureType: 'testCodeFailure'
+  error: 'the edge has a dark stop of its own (its rim, light asleep)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/wt-bis2/src/game/gen2/dark.test.ts:483:10)
+    onDarkToy (/home/user/wt-bis2/src/game/gen2/darkHarness.ts:48:18)
+    TestContext.<anonymous> (/home/user/wt-bis2/src/game/gen2/dark.test.ts:481:209)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12252.833161
+EXIT 1

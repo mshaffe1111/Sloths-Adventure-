@@ -1,0 +1,3 @@
+3-1 seed 119 normal: THREW gen2 3-1 (normal): every roll refused: tower: unmendable miss: tower: a blind running walk-off off the piece at x 684-838, y 5716: 466 px to its landing (in view: within 300)
+3-1 seed 119 easy: THREW gen2 3-1 (normal): every roll refused: tower: unmendable miss: tower: a blind running walk-off off the piece at x 684-838, y 5716: 466 px to its landing (in view: within 300)
+WHICHTHROWS counts: 2 throws over 1 seeds x 2 settings

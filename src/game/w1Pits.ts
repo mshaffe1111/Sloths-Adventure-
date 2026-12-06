@@ -124,7 +124,7 @@ export function findW1Pits(platforms: readonly Platform[]): PitGap[] {
  * down to it). `kind: 'hurt'`, `floor` the hurt floor's top, `walls` the two lips' tops (the left, the right), `top` the LOWER lip: the
  * pit's dark inside begins there, and the thorn bed lies on the floor. Read off the marked piece, at any height (never the ground line)
  */
-function hurtPits(platforms: readonly Platform[]): PitGap[] {
+export function hurtPits(platforms: readonly Platform[]): PitGap[] {
   const out: PitGap[] = [];
   for (const f of platforms) {
     if (f.pit !== 'hurt' || f.broken) continue;
@@ -650,7 +650,7 @@ const liftOnce = (im: HTMLImageElement): HTMLCanvasElement | HTMLImageElement =>
  * anywhere, so no bare floor shows), their feet sunk into the floor and fading into it. No dark of their own: the hollow's inside is
  * darkest at its floor (bakeHollow), and the old shade under them read as a square patch (the lead 11-12)
  */
-function bakeThorns(g: PitGap, longPic: HTMLImageElement, lowPic: HTMLImageElement): HTMLCanvasElement | null {
+export function bakeThorns(g: PitGap, longPic: HTMLImageElement, lowPic: HTMLImageElement): HTMLCanvasElement | null {
   lifted ??= { long: liftOnce(longPic), low: liftOnce(lowPic) };
   const { long, low } = lifted;
   const [S0, S1] = hollowSpan(g), X0 = Math.floor(S0), W = Math.ceil(S1 - X0) + 2;

@@ -1,0 +1,4 @@
+# tests 4
+# pass 4
+# fail 0
+EXIT 0

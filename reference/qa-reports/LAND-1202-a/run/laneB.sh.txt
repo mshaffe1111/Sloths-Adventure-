@@ -1,0 +1,6 @@
+#!/bin/bash
+# lane B: paintcheck 0/3..2/3 and graph.test, moved from the pool's tail; starts when lane A's last step (buildcheck) has its EXIT line
+L=/home/user/Sloths-Adventure-/reference/qa-reports/LAND-1202-a/logs/g18-buildcheck.txt
+until [ -f $L ] && tail -n1 $L | grep -q '^EXIT '; do sleep 15; done
+for n in 17-paint-0of3 18-paint-1of3 19-paint-2of3 20-named-graph; do /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/job.sh b$n "bash /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/laneB/$n.sh"; done
+echo "laneB done $(TZ=America/New_York date)" >> /tmp/claude-0/-home-user-Sloths-Adventure-/f8600fbb-1051-5d25-b9d4-05e4459d73e4/scratchpad/run/progress.txt

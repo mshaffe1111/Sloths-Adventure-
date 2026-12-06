@@ -1,0 +1,24 @@
+diff --git a/src/game/gen2/tower.ts b/src/game/gen2/tower.ts
+index 16ed9472..7e412de9 100644
+--- a/src/game/gen2/tower.ts
++++ b/src/game/gen2/tower.ts
+@@ -772,8 +772,8 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
+   //  anchor, took a 975 px bridge x 281-1256 at y 2948 under banks whose bodies end at y 2905-2915, a pocket he cannot walk out of,
+   //  in place of R-165.668's run-on into the wall. A piece's body is its own height: wood under it keeps his body and the bough's
+   //  thickness clear of its underside, as it does of a bough's)
+-  const under = (q: Platform, y: number) => y > q.y && y - (q.y + Math.max(24, q.height ?? 24)) < HEAD - 24;
+-  const cramped = (x0: number, x1: number, y: number, but: ReadonlyArray<Platform>) => [...solid(but), ...bounces].some((q) => q.x < x1 && q.x + q.width > x0 && Math.abs(q.y - y) > 1 && (Math.abs(q.y - y) < HEAD || under(q, y))) || thrown(x0, x1, y);
++  const underBody = (x0: number, x1: number, y: number) => all.some((q) => q.type === 'solid' && (q.height ?? 24) > 24 && q.x < x1 && q.x + q.width > x0 && y > q.y + 1 && y - (q.y + q.height) < HEAD - 24);
++  const cramped = (x0: number, x1: number, y: number, but: ReadonlyArray<Platform>) => [...solid(but), ...bounces].some((q) => q.x < x1 && q.x + q.width > x0 && Math.abs(q.y - y) > 1 && Math.abs(q.y - y) < HEAD) || thrown(x0, x1, y);
+   // (a storey climbed by a jump: the bough, of storey `L` (or of a lower one, if wood of a lower one could jump onto it), with wood of
+   // a higher storey inside a jump of it. Going down a bough is only ever a way on (its ends drop him onto the storey under it), so no
+   // storey is guarded here; what is guarded going down is his hop's way: no bough lies in his hop's room over a dip's lip or a climb
+@@ -1026,7 +1026,7 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
+         // tower it is that wood run on to where the engine's wall holds him, so no slot is left to fall down)
+         const fairAt = (f: number) => {
+           const x0 = Math.min(near, f), x1 = Math.max(near, f);
+-          return (x1 - x0 >= 60 || (near === tip && x1 > x0)) && (!cover || (x0 <= ax && x1 >= ax)) && !overGap(x0, x1, anchor.y) && takes(x0, x1, anchor.y) ? fair(x0, x1, anchor.y, lv.get(anchor) ?? 0, [anchor]) : -1;
++          return (x1 - x0 >= 60 || (near === tip && x1 > x0)) && (!cover || (x0 <= ax && x1 >= ax)) && !overGap(x0, x1, anchor.y) && !underBody(x0, x1, anchor.y) && takes(x0, x1, anchor.y) ? fair(x0, x1, anchor.y, lv.get(anchor) ?? 0, [anchor]) : -1;
+         };
+         // (going down, THE MEND'S RE-LAY (`cover`) LAYS NO BRIDGE WITH A BLIND END IT CANNOT CLOSE: its own far end must land in view (a
+         //  step and a run off it, openEnds; an end by a side counts, rule 1 runs it into the wall), there or further along its slide

@@ -1,0 +1,20 @@
+draw check: 3-1-sky at q0, upright and sideways, 4 spots each
+[land 22:02:10] 3-1-sky land 91s 4 spots, 33 counted frames, 136 sites 
+[port 22:02:23] 3-1-sky port 102s 4 spots, 32 counted frames, 177 sites 
+
+✓ 3-1-sky port
+  note shrunkOver2_5x 19.63 at spot 1 (x 770) (reported; fails over 32)
+      src/game/protoArt.ts:977 (drawBranchArt) 5.81/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/envPlants.ts:70 (glowDot) 3.50/frame  | ctx.drawImage(pic, x - rad, y - rad, rad * 2, rad * 2);
+      src/game/scenery.ts:2571 (renderWeather) 0.59/frame  | ctx.drawImage(pic, x - R * 2.2, y - R * 2.2, R * 4.4, R * 4.4);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.25/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 3-1-sky land
+  note shrunkOver2_5x 15.50 at spot 1 (x 770) (reported; fails over 32)
+      src/game/protoArt.ts:977 (drawBranchArt) 5.33/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/envPlants.ts:70 (glowDot) 2.70/frame  | ctx.drawImage(pic, x - rad, y - rad, rad * 2, rad * 2);
+      src/game/scenery.ts:2571 (renderWeather) 0.33/frame  | ctx.drawImage(pic, x - R * 2.2, y - R * 2.2, R * 4.4, R * 4.4);
+      src/game/stageArt.ts:96 (blitAt) 0.24/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+
+PASS (124 s; raw results in /tmp/drawcheck-RPgYlI)
+EXIT 0

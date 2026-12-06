@@ -1,0 +1,92 @@
+Sat Nov 28 19:42:21 EST 2026
+TAP version 13
+# Subtest: the toy's signature node holds both of box s's falling bricks, and no refusal names either
+not ok 1 - the toy's signature node holds both of box s's falling bricks, and no refusal names either
+  ---
+  duration_ms: 77024.453291
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/385d2827-c80b-59df-8215-50548dee90dc/scratchpad/wy/src/game/gen2/worlds/w3Sig31.test.ts:70:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    w3-31-sig-pool-drop: 4 runs of 3 consecutive stepping-down moss_stone pieces in its span 438-1186 (of 21)
+    
+    4 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 4
+  operator: 'strictEqual'
+  stack: |-
+    piecesOf (/tmp/claude-0/-home-user-Sloths-Adventure-/385d2827-c80b-59df-8215-50548dee90dc/scratchpad/wy/src/game/gen2/worlds/w3Sig31.test.ts:66:10)
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/385d2827-c80b-59df-8215-50548dee90dc/scratchpad/wy/src/game/gen2/worlds/w3Sig31.test.ts:78:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+not ok 2 - each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 0.572212
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/385d2827-c80b-59df-8215-50548dee90dc/scratchpad/wy/src/game/gen2/worlds/w3Sig31.test.ts:84:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    w3-31-sig-pool-drop: 4 runs of 3 consecutive stepping-down moss_stone pieces in its span 438-1186 (of 21)
+    
+    4 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 4
+  operator: 'strictEqual'
+  stack: |-
+    piecesOf (/tmp/claude-0/-home-user-Sloths-Adventure-/385d2827-c80b-59df-8215-50548dee90dc/scratchpad/wy/src/game/gen2/worlds/w3Sig31.test.ts:66:10)
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/385d2827-c80b-59df-8215-50548dee90dc/scratchpad/wy/src/game/gen2/worlds/w3Sig31.test.ts:89:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 3 - box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.461561
+  type: 'test'
+  ...
+# Subtest: PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature's ground slots read 'no g section in the pool'
+not ok 4 - PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature's ground slots read 'no g section in the pool'
+  ---
+  duration_ms: 71957.329538
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/385d2827-c80b-59df-8215-50548dee90dc/scratchpad/wy/src/game/gen2/worlds/w3Sig31.test.ts:124:1'
+  failureType: 'testCodeFailure'
+  error: "normal: no 'no g section in the pool' at the signature: pool short at slot 14 (n7 signature: no section for the job left) | pool short at slot 15 (n7 signature: asks 'g' (ground): no g section left (8 in the pool, 8 laid already)) | pool short at slot 16 (n7 signature: asks 'g' (ground): no g section left (8 in the pool, 8 laid already)) | pool short at slot 17 (n7 signature: asks 'g' (ground): no g section left (8 in the pool, 8 laid already))"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/385d2827-c80b-59df-8215-50548dee90dc/scratchpad/wy/src/game/gen2/worlds/w3Sig31.test.ts:130:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 150965.707386
+exit 1

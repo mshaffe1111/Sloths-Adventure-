@@ -1,0 +1,2 @@
+TAP version 13
+EXIT=killed (the lead's order 10:19 AM ET: w3Tower dropped for now; no totals)

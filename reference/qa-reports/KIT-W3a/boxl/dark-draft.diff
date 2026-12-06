@@ -1,0 +1,74 @@
+diff --git a/src/game/gen2/worlds/w3.ts b/src/game/gen2/worlds/w3.ts
+index a50e7432f..d91dfaf08 100644
+--- a/src/game/gen2/worlds/w3.ts
++++ b/src/game/gen2/worlds/w3.ts
+@@ -96,7 +96,8 @@ export const w3Ledge: SectionTemplate = {
+   entry: { piece: 'ledge', kind: 'ground' },
+   exit: { piece: 'ledge', kind: 'ground' },
+   exitDy: 0,
+-  sockets: [
++  // (3-1's whole descent past the mouth lies in the dark, 3-1.md :17-18, the lead's ruling 11-28: the brick lays its own dark box)
++  sockets: [...darkEnds('ledge', 'ledge', 'glow'), 
+     { id: 'petals', role: 'pickup', on: 'ledge', t: [0.3, 0.6], dn: 34, count: 3, span: 160, allow: ['pickups'] },
+     { id: 'flag', role: 'flag', on: 'ledge', t: 0.75 },
+   ],
+@@ -156,7 +157,8 @@ export const w3Walk: SectionTemplate = {
+   entry: { piece: 'near', kind: 'ledge' },
+   exit: { piece: 'far', kind: 'ledge' },
+   exitDy: 0,
+-  sockets: [{ id: 'petals', role: 'pickup', on: 'far', t: 0.4, dn: 34, count: 2, span: 90 }, { id: 'flag', role: 'flag', on: 'far', t: 0.75 }],
++  // (3-1's whole descent past the mouth lies in the dark, 3-1.md :17-18, the lead's ruling 11-28: the brick lays its own dark box)
++  sockets: [...darkEnds('near', 'far', 'glow'), { id: 'petals', role: 'pickup', on: 'far', t: 0.4, dn: 34, count: 2, span: 90 }, { id: 'flag', role: 'flag', on: 'far', t: 0.75 }],
+   mirrorable: false,
+ };
+ 
+@@ -200,7 +202,8 @@ export const w3RootDown: SectionTemplate = {
+   entry: { piece: 'top', kind: 'ledge' },
+   exit: { piece: 'foot', kind: 'ledge' },
+   exitDy: 235,
+-  sockets: [{ id: 'petals', role: 'pickup', on: 'foot', t: 0.6, dn: 34, count: 2, span: 90 }, { id: 'flag', role: 'flag', on: 'foot', t: 0.8 }],
++  // (3-1's whole descent past the mouth lies in the dark, 3-1.md :17-18, the lead's ruling 11-28: the brick lays its own dark box)
++  sockets: [...darkEnds('top', 'foot', 'glow'), { id: 'petals', role: 'pickup', on: 'foot', t: 0.6, dn: 34, count: 2, span: 90 }, { id: 'flag', role: 'flag', on: 'foot', t: 0.8 }],
+   mirrorable: false,
+ };
+ 
+@@ -223,7 +226,8 @@ export const w3TwoRoots: SectionTemplate = {
+   entry: { piece: 'top', kind: 'ledge' },
+   exit: { piece: 'foot', kind: 'ledge' },
+   exitDy: 470,
+-  sockets: [{ id: 'petal', role: 'pickup', on: 'mid', t: 0.6, dn: 34 }, { id: 'petals', role: 'pickup', on: 'foot', t: 0.6, dn: 34, count: 2, span: 90 }, { id: 'flag', role: 'flag', on: 'foot', t: 0.8 }],
++  // (3-1's whole descent past the mouth lies in the dark, 3-1.md :17-18, the lead's ruling 11-28: the brick lays its own dark box)
++  sockets: [...darkEnds('top', 'foot', 'glow'), { id: 'petal', role: 'pickup', on: 'mid', t: 0.6, dn: 34 }, { id: 'petals', role: 'pickup', on: 'foot', t: 0.6, dn: 34, count: 2, span: 90 }, { id: 'flag', role: 'flag', on: 'foot', t: 0.8 }],
+   mirrorable: false,
+ };
+ 
+@@ -259,7 +263,8 @@ export const w3CapDown: SectionTemplate = {
+   entry: { piece: 'a', kind: 'ledge' },
+   exit: { piece: 'c', kind: 'ledge' },
+   exitDy: 224,
+-  sockets: [{ id: 'petal', role: 'pickup', on: 'b', t: 0.35, dn: 34 }, { id: 'petals', role: 'pickup', on: 'w', t: 0.5, dn: 34, count: 2, span: 90 }, { id: 'flag', role: 'flag', on: 'c', t: 0.6 }],
++  // (3-1's whole descent past the mouth lies in the dark, 3-1.md :17-18, the lead's ruling 11-28: the brick lays its own dark box)
++  sockets: [...darkEnds('a', 'c', 'glow'), { id: 'petal', role: 'pickup', on: 'b', t: 0.35, dn: 34 }, { id: 'petals', role: 'pickup', on: 'w', t: 0.5, dn: 34, count: 2, span: 90 }, { id: 'flag', role: 'flag', on: 'c', t: 0.6 }],
+   mirrorable: false,
+ };
+ 
+@@ -284,7 +289,8 @@ export const w3CapSteps: SectionTemplate = {
+   entry: { piece: 'a', kind: 'ledge' },
+   exit: { piece: 'c', kind: 'ledge' },
+   exitDy: 220,
+-  sockets: [{ id: 'petal', role: 'pickup', on: 's', t: 0.5, dn: 34 }, { id: 'petals', role: 'pickup', on: 'w', t: 0.45, dn: 34, count: 2, span: 90 }, { id: 'flag', role: 'flag', on: 'c', t: 0.6 }],
++  // (3-1's whole descent past the mouth lies in the dark, 3-1.md :17-18, the lead's ruling 11-28: the brick lays its own dark box)
++  sockets: [...darkEnds('a', 'c', 'glow'), { id: 'petal', role: 'pickup', on: 's', t: 0.5, dn: 34 }, { id: 'petals', role: 'pickup', on: 'w', t: 0.45, dn: 34, count: 2, span: 90 }, { id: 'flag', role: 'flag', on: 'c', t: 0.6 }],
+   mirrorable: false,
+ };
+ 
+@@ -309,7 +315,8 @@ export const w3ShelfHops: SectionTemplate = {
+   entry: { piece: 'a', kind: 'ledge' },
+   exit: { piece: 'd', kind: 'ledge' },
+   exitDy: 210,
+-  sockets: [{ id: 'petal', role: 'pickup', on: 'b', t: 0.5, dn: 34 }, { id: 'petal2', role: 'pickup', on: 'c', t: 0.5, dn: 34 }, { id: 'flag', role: 'flag', on: 'd', t: 0.6 }],
++  // (3-1's whole descent past the mouth lies in the dark, 3-1.md :17-18, the lead's ruling 11-28: the brick lays its own dark box)
++  sockets: [...darkEnds('a', 'd', 'glow'), { id: 'petal', role: 'pickup', on: 'b', t: 0.5, dn: 34 }, { id: 'petal2', role: 'pickup', on: 'c', t: 0.5, dn: 34 }, { id: 'flag', role: 'flag', on: 'd', t: 0.6 }],
+   mirrorable: false,
+ };
+ 

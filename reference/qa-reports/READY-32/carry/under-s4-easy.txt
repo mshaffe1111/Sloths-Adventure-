@@ -1,0 +1,9 @@
+plat x 12896-13472 y 628 h 212 type solid style log
+plat x 13472-13710 y 448 h 24 type solid style branch
+plat x 13710-13927 y 394 h 24 type solid style branch
+plat x 13927-14223 y 574 h 266 type solid style log
+plat x 14223-14553 y 574 h 266 type solid style log
+plat x 14553-14864 y 574 h 266 type solid style log
+vine x 13446 y NaN-NaN
+dark []
+EXIT 0

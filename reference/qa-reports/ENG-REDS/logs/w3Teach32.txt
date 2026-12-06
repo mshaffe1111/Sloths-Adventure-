@@ -1,0 +1,26 @@
+TAP version 13
+# TEACH32 counts: 2 builds (the direct level, both settings) x 3 lines, 0 misses
+#   normal: hang x160->1200 (1040, hurts 0); still x4160->5140 (980, hurts 0); glow x11340->12500 (1160, hurts 0)
+#   easy: hang x160->1200 (1040, hurts 0); still x4160->5140 (980, hurts 0); glow x11340->12500 (1160, hurts 0)
+# Subtest: every W3_TEACH32 line has words in the kit, the keeper's verbatim (the socket test's premise)
+ok 1 - every W3_TEACH32 line has words in the kit, the keeper's verbatim (the socket test's premise)
+  ---
+  duration_ms: 1.538761
+  type: 'test'
+  ...
+# Subtest: on the 3-2 the game builds (the direct level), both settings, every W3_TEACH32 line is said once as TEACH, 800+ px before its thing, nothing that hurts between, in order
+ok 2 - on the 3-2 the game builds (the direct level), both settings, every W3_TEACH32 line is said once as TEACH, 800+ px before its thing, nothing that hurts between, in order
+  ---
+  duration_ms: 9.177524
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 943.093577
+EXIT 0

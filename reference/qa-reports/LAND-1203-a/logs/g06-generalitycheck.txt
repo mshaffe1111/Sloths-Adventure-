@@ -1,0 +1,7 @@
+# cmd: npx tsx tools/engine/generalitycheck.ts
+# tree: f68946059142 (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
+# start: 2:36:57 PM ET Thu 12-03
+generality check: 74 engine files (273 exempt under the engine folders), 26 literals, 26 known
+PASS
+# end: 2:36:59 PM ET (2 s)
+EXIT 0

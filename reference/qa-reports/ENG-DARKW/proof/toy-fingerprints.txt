@@ -1,0 +1,13 @@
+3-1 draft rolls 1-6 x both settings, sha1 of platforms+zones: base dcccd1641 REAL | kit-merged (HEAD 5bfbc051 + t-kit-w3a e80ca0aa, no commit) TOY | kit-merged REAL
+1 normal 6c8cfaa8ae	1 normal 6c8cfaa8ae	1 normal 39fe6bc282
+1 easy c71d56eaea	1 easy c71d56eaea	1 easy b9e7ae569f
+2 normal 0da5b0c19c	2 normal 0da5b0c19c	2 normal 0c11c01630
+2 easy 47e4934505	2 easy 47e4934505	2 easy 70dc41fd01
+3 normal 20f6649a4a	3 normal 20f6649a4a	3 normal aa39a019a8
+3 easy d4c06b1710	3 easy d4c06b1710	3 easy d96dd09e3b
+4 normal 0cccd33a09	4 normal 0cccd33a09	4 normal 81369505ab
+4 easy 8418118b1b	4 easy 8418118b1b	4 easy 89d8fdd7de
+5 normal 29399372f2	5 normal 29399372f2	5 normal d3b159f457
+5 easy 89e1134d4c	5 easy 89e1134d4c	5 easy eff7f3032e
+6 normal 481edfc5ff	6 normal 481edfc5ff	6 normal c77c724e26
+6 easy ea5285a790	6 easy ea5285a790	6 easy f867e2b31d

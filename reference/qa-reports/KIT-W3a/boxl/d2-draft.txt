@@ -1,0 +1,5 @@
+# ZZ2 1 normal: 22 stretches
+# Subtest: ZZ2 the brick on a real World 3 row, EVERY roll (1-40, both settings): 3-1's drops lie in the dark; every light inside the dark sleeps, EXCEPT the landings you reach from outside it: the cave mouth is lit; and the verdicts hold: darkGaps, darkFlags, darkLandings
+not ok 1 - ZZ2 the brick on a real World 3 row, EVERY roll (1-40, both settings): 3-1's drops lie in the dark; every light inside the dark sleeps, EXCEPT the landings you reach from outside it: the cave mouth is lit; and the verdicts hold: darkGaps, darkFlags, darkLandings
+  error: 'seed 1 normal: a glowworm dark still (some light sleeps)'
+EXIT 1

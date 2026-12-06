@@ -3,25 +3,27 @@
  * between the engine and the pure kit: when a stage's brief names a cast (`proto.cast`, castPlay.types.ts), every animal of a named
  * kind is stepped HERE on the fixed step, never by predatorAI.ts, with
  *   - Pokey's stillness (stillness.ts) and the cover he stands in,
- *   - ONE noise channel (ENG-NOISE): every noise he or the stage makes reaches every animal here, in the order made: his hard landing
+ *   - ONE channel (ENG-NOISE; `take`, castPlay.types.ts CastEvent `{ way, x, y, r }`; noises are its first way): every noise he or the
+ *     stage makes reaches every animal here, in the order made: his hard landing
  *     (heroNoise.ts: a soft one, or one on quiet ground, makes none), his punch (the engine's blow, from the world that teaches noise),
  *     a struck or fired sounding thing (castPlay.types.ts SoundPost: its own noise at its place, never his punch's),
  *   - the stage's drop traps (dropTrap.ts), which beat what they come down beside by the kit's 'trap' way.
  * A blow, a stomp or a trap is tried on the kit (`beat`); what it does is the animal's data. Nothing here is a stage's: no ids, no
  * seeds, no positions. Pure but for the animals it writes back to (the fields the art already reads); no canvas, no sounds.
  */
-import type { CastData, SoundPost, TrapPost } from './castPlay.types.ts';
+import type { CastData, CastEvent, SoundPost, TrapPost } from './castPlay.types.ts';
 import { TRAP, handleBox, limbGone, newTrap, scares, shake, stepTrap, type TrapState } from './dropTrap.ts';
 import { bellNoise, landingNoise, newFall, stepFall, type Sound } from './heroNoise.ts';
 import { DROWSY, GONE_AFTER, beat, coolOf, foodChain, hear, hurt, landed, newPredator, reachBox, sparedPass, stepPredator, tellOf, touches, FLEE_OFF } from './predators/core.ts';
 import { castDef } from './predators/registry.ts';
-import { stepLures, type LurePost } from './predators/lure.ts';
+import { lureGates, stepLures, type LurePost } from './predators/lure.ts';
 import { TAUGHT } from './predators/roster.ts';
 import type { Box, PredatorDef, PredatorState, Prey, Scene, Way } from './predators/types.ts';
 import { STILLNESS, calm, inCover, isStill, moving, newStill, stepStill, type Cover } from './stillness.ts';
 import { SNAG_PERCH } from './sweepPose.ts';
 import type { Enemy, Platform } from './types.ts';
 import type { StageClock } from './clock.ts';
+import type { Zone } from './zones.ts';
 
 /** how a chased-off animal is shown leaving, on top of the kit's own run: it lifts a little, then glides out and down to a lower tree */
 export const GLIDE = { far: 170, lift: 30, drop: 150 } as const;
@@ -39,6 +41,8 @@ export interface CastHero {
   holding: boolean;
   /** hanging from a rope (holding it): his creep along it is moving (stillness.ts moving) */
   hanging?: boolean;
+  /** inside a lit light's ring (zones.ts litRing): seen at any height ('lit = seen', predators/core.ts upOf) */
+  lit?: boolean;
   /** the vine he holds, by id (a mossy liana is cover: stillness.ts Cover.rope) */
   rope?: number;
   /** the ground he stands on is quiet (Platform.quiet: moss): a landing on it makes no noise (heroNoise.ts landingNoise) */
@@ -102,10 +106,16 @@ export class CastPlay {
   private readonly punchLoud: boolean;
   /** the stage's sounding things (castPlay.types.ts SoundPost) */
   readonly sounds: readonly SoundPost[];
-  /** the noises made since the last step (noise()): the step hears them, in order, after his landing */
-  private made: Sound[] = [];
+  /** the events made since the last step (take()): the step hears them, in order, after his landing */
+  private made: CastEvent[] = [];
+  /** the stones rung since the last step, and where (ring) */
+  private rung: Array<{ i: number; x: number }> = [];
+  /** who each stone's last ring called (hums) */
+  private readonly called = new Map<number, Array<{ s: PredatorState }>>();
   /** the stage's lure targets (predators/lure.ts) */
   private readonly lures: readonly LurePost[];
+  /** each lure target's gate this step (predators/lure.ts lureGates: a zone post opens on its zone's cloud) */
+  private readonly gates: (t: number) => readonly boolean[];
   /** the stage teaches the freeze, and its first one has not come yet (CastData.teachStill: the first is the moment wherever he stands) */
   private teachStill: boolean;
   private readonly out: CastStep = { noticed: [], told: [], struck: [], spared: [], hurts: [], cleared: [], fell: [], froze: [], landed: null, heard: [], woke: 0 };
@@ -116,12 +126,13 @@ export class CastPlay {
    * `enemies`: the stage's animals as the engine holds them; each of a kind the cast names (and the kit knows, as it plays in this
    * `world`) gets its kit state, on the ground under it. The rest are left to the engine.
    */
-  constructor(data: CastData, enemies: Enemy[], platforms: readonly Platform[], world: number, covers: readonly Cover[] = []) {
+  constructor(data: CastData, enemies: Enemy[], platforms: readonly Platform[], world: number, covers: readonly Cover[] = [], zones: readonly Zone[] = []) {
     this.covers = covers;
     this.ground = platforms;
     this.loud = data.landing ?? TAUGHT.landing <= world;
     this.punchLoud = TAUGHT.noise <= world;
     this.lures = data.lures ?? [];
+    this.gates = lureGates(this.lures, zones);
     this.sounds = (data.sounds ?? []).filter((p) => Number.isFinite(p.x) && Number.isFinite(p.y));
     this.teachStill = !!data.teachStill;
     this.traps = data.traps.filter((p) => Number.isFinite(p.x) && Number.isFinite(p.loadX)).map(newTrap);
@@ -133,7 +144,9 @@ export class CastPlay {
       const ground = groundUnder(platforms, e);
       // (a perched sweeper sits on its snag's branch, SNAG_PERCH over the ground under it: its body's post; 1-7 beat 12)
       const perched = !!e.kitPerch && def.habit === 'sweep';
-      const s = newPredator(def, { x: e.x, y: perched ? ground - SNAG_PERCH : ground, minX: e.patrolMinX, maxX: e.patrolMaxX, facing: e.facing, asleep: !!e.asleep, cool: e.kitCool, free: e.kitFree, ...(perched ? { perched } : {}), ...(e.kitPasses !== undefined ? { passes: e.kitPasses } : {}), ...(e.kitGlance !== undefined ? { glance: e.kitGlance } : {}) });
+      // (the one piece of floor under it: where a bell's call may walk it, past its round, core.ts drawn)
+      const fl = platforms.find((p) => p.x <= e.x && p.x + p.width >= e.x && Math.abs(p.y - ground) < 1);
+      const s = newPredator(def, { x: e.x, y: perched ? ground - SNAG_PERCH : ground, minX: e.patrolMinX, maxX: e.patrolMaxX, ...(fl && !perched ? { floorMinX: fl.x, floorMaxX: fl.x + fl.width } : {}), facing: e.facing, asleep: !!e.asleep, cool: e.kitCool, free: e.kitFree, ...(perched ? { perched } : {}), ...(e.kitPasses !== undefined ? { passes: e.kitPasses } : {}), ...(e.kitGlance !== undefined ? { glance: e.kitGlance } : {}) });
       e.kit = s;
       const m: CastMember = { e, def, s, foot: ground - e.y, cleared: false };
       this.members.push(m);
@@ -188,6 +201,8 @@ export class CastPlay {
     prey.covered = inCover(this.covers, hero);
     // (hanging from a rope over it: a kind with a leap answers him with it, predators/core.ts startTell; ENG-PROWL)
     prey.hanging = !!hero.hanging;
+    // (inside a lit light's ring: seen at any height, 'lit = seen', 3-2.md NEW 1)
+    prey.lit = !!hero.lit;
 
     // his landing: how far he fell says how far it carries; a soft one makes no noise at all, nor one on quiet ground (moss), and none
     // does before the world that teaches quiet feet (roster.ts TAUGHT.landing)
@@ -203,8 +218,11 @@ export class CastPlay {
     if (this.made.length) {
       const made = this.made;
       this.made = [];
-      for (const n of made) this.hearAll(n);
+      for (const e of made) this.reach(e);
     }
+    // (who each ring just called: drawn to the stone's own spot)
+    for (const r of this.rung) this.called.set(r.i, this.members.filter((m) => m.s.drawn && m.s.goalX === r.x));
+    this.rung.length = 0;
 
     // the traps: one that comes down chases off what stands beside it
     for (const tr of this.traps) {
@@ -219,7 +237,7 @@ export class CastPlay {
     sc.dt = dt;
     sc.easy = easy;
     foodChain(this.members, t);
-    if (this.lures.length) stepLures(this.members, this.lures, t);
+    if (this.lures.length) stepLures(this.members, this.lures, t, this.gates(t));
     for (const m of this.members) {
       if (m.s.phase !== 'gone') {
         // (an animal on a stage clock reads it each step; one with none has no beat. Before ENG-25 no animal was handed a clock, so an
@@ -248,6 +266,15 @@ export class CastPlay {
     return o;
   }
 
+  /** one event reaches every animal of the cast, by its way (a noise: hearAll) */
+  private reach(e: CastEvent): void {
+    switch (e.way) {
+      case 'noise':
+        this.hearAll(e);
+        return;
+    }
+  }
+
   /** one noise reaches every animal of the cast (core.ts hear: a sleeper in reach wakes, a hunter is drawn or comes looking) */
   private hearAll(n: Sound): void {
     const o = this.out;
@@ -256,14 +283,19 @@ export class CastPlay {
   }
 
   /**
-   * THE CHANNEL's way in (ENG-NOISE): a noise made off the cast's own step (his punch: engine.ts at the end of a blow; a sounding thing:
-   * ring). Heard on the next step, after his landing, in the order made. His punch is dropped before the world that teaches noise
-   * (TAUGHT.noise); his landing comes in through the step itself (it reads his fall and the ground)
+   * THE CHANNEL's way in (ENG-NOISE): an event the engine or the stage makes off the cast's own step, `{ way, x, y, r }` (castPlay.types.ts
+   * CastEvent). Heard on the next step, after his landing, in the order made. A noise: his punch (engine.ts at the end of a blow) is dropped
+   * before the world that teaches noise (TAUGHT.noise); a sounding thing (ring); his landing comes in through the step itself (it reads his
+   * fall and the ground)
    */
+  take(e: CastEvent): void {
+    if (e.way === 'noise' && ((e.from === 'punch' && !this.punchLoud) || (e.from === 'landing' && !this.loud))) return;
+    this.made.push(e);
+  }
+
+  /** a noise into the channel: take() as the noise way */
   noise(n: Sound): void {
-    if (n.from === 'punch' && !this.punchLoud) return;
-    if (n.from === 'landing' && !this.loud) return;
-    this.made.push(n);
+    this.take({ way: 'noise', ...n });
   }
 
   /** the first sounding thing a blow's box reaches (its index in `sounds`), or -1 */
@@ -278,10 +310,20 @@ export class CastPlay {
   /** sounding thing `i` makes its noise at its place now (a blow landed on it, or the stage fired it): the noise made, or null */
   ring(i: number, t: number): Sound | null {
     const p = this.sounds[i];
-    if (!p) return null;
+    if (!p || this.hums(i)) return null;
     const n = bellNoise(p.x, p.y, t);
     this.noise(n);
+    this.rung.push({ i, x: n.x });
     return n;
+  }
+
+  /**
+   * ONE RING PER CALL (3-3.md NEW 1 (a)): a stone once rung hums, and cannot ring again until every animal its ring called is off the
+   * call: no longer drawn, and back on its round at rest, or gone. (A bell heard again resets a drawn animal's look, core.ts hear, so a
+   * stone rung every few seconds would hold its animal under it for good and the timing would vanish.)
+   */
+  hums(i: number): boolean {
+    return (this.called.get(i) ?? []).some((m) => m.s.drawn || (m.s.phase !== 'rest' && m.s.phase !== 'gone'));
   }
 
   /** this animal's act just took a heart (the engine's hurt): one act, one heart, it pulls up (core.ts landed) */

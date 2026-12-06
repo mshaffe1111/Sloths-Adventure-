@@ -1,0 +1,4 @@
+   normal 33 tower: a blind drop off the piece at x 283-463, y 10965: 319 px to its landing (in view: within 300)
+   easy 33 tower: a blind drop off the piece at x 283-463, y 10965: 319 px to its landing (in view: within 300)
+KEEP w3-cap-steps ok 78 of 80 reds n33 e33 throws 0
+  laid widest w3-cap-steps 1019 laid 432 times

@@ -1,0 +1,34 @@
+// ENG-REDS red 6 probe: w3Tower.test's toy (its pool and trimmed code), the climb beat n7's picks over seeds, with root-down's difficulty as given
+import '../../headlessDom.ts';
+import { buildGen2Stage } from '../pipeline.ts';
+import { LISTED } from '../listed.ts';
+import { parseCode } from '../nodeCode.ts';
+import { TYPE_OF_LETTER } from '../nodeAsks.ts';
+import { generateAllLevels } from '../../worldsData.ts';
+import type { ContentType, GraphBrief, NodeJob, SectionTemplate, WorldKit } from '../types.ts';
+import { W3_DOWN_TOWER, w3Drops, w3Ledge, w3Walk } from './w3.ts';
+const DRAFT = '3-1';
+const CODE = 'A Tg1 D_ Pf1< Xg1> R Dc1_ Wf1> R Pb1< Cg1> R Sf1_< E';
+const CAP = 20;
+const ALL_JOBS: NodeJob[] = ['teach', 'practise', 'test', 'combine', 'twist', 'signature', 'descent', 'climb', 'flow'];
+const [rdDiff, ...seeds] = process.argv.slice(2).map(Number);
+const tower = W3_DOWN_TOWER.map((t) => (t.id === 'w3-root-down' && rdDiff ? { ...t, difficulty: rdDiff } : t));
+const pool: SectionTemplate[] = [
+  { ...w3Ledge, id: 'w3t-arrive', jobs: ['arrive'], content: 'structural', phases: ['start'] },
+  { ...w3Ledge, id: 'w3t-rest', jobs: ['rest'], content: 'structural', phases: ['rest'], maxPerStage: CAP },
+  { ...w3Ledge, id: 'w3t-exit', jobs: ['exit'], content: 'structural', phases: ['goal'] },
+  { ...w3Drops, id: 'w3t-drops', jobs: ALL_JOBS, content: 'ground', maxPerStage: CAP },
+  { ...w3Walk, id: 'w3t-walk', jobs: ALL_JOBS, content: 'floating', maxPerStage: CAP },
+  ...tower,
+];
+const config = () => generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!;
+const k = LISTED[DRAFT].kit();
+const deal: Partial<Record<ContentType, number>> = {};
+for (const t of parseCode(CODE)) { const ty = t.content ? TYPE_OF_LETTER[t.content] : undefined; if (ty) deal[ty] = (deal[ty] ?? 0) + 1; }
+const brief = { ends: 'quiet', trend: 'level', branching: 'none', teaches: [], deal, dealExact: true } as GraphBrief;
+const archetype = ((config() as any).objective?.type ?? 'sprint') as never;
+const kit = { ...k, manifest: { ...k.manifest, sections: pool, required: {}, graphs: { list: [{ id: `w3t-${DRAFT}`, archetype, code: CODE }], briefs: { [DRAFT]: brief }, maxPerStage: CAP } } } as WorldKit;
+for (const seed of seeds) for (const d of ['normal', 'easy'] as const) {
+  const st: any = buildGen2Stage({ config: config(), kit, seed, difficulty: d });
+  console.log(`root-down difficulty ${rdDiff || 'as shipped (2)'}; seed ${seed} ${d}: rerolls ${st.gen2.rerolls}; n7 = ${st.gen2.sections.filter((s: any) => s.node === 'n7').map((s: any) => s.template).join(', ')}`);
+}

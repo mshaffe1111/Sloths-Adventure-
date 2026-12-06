@@ -11,6 +11,7 @@ import type { Band, BandTable, FlownArc, ReachMove, ReachScope, SectionKind } fr
 import { STAGE_TABLE } from './worlds/stageTable.ts';
 import { comboGuaranteedAt, missionOf } from '../skills.ts';
 import { FLOWN_ROWS } from './worlds/flownArcs.ts';
+import { DROP_FLOWN } from './dropArcs.data.ts';
 
 // ───────────────────────── the flown arcs, per scope: world data (worlds/flownArcs.ts) ─────────────────────────
 
@@ -157,6 +158,24 @@ export function gapEnvelope(dbl: boolean, setting: Difficulty, stageId: string):
   const s = scopeFor(setting, stageId);
   if (!dbl) return bandHi('single-gap', setting)!;
   return bandHi('double-test-gap', setting) ?? arc('double-flick', s).gap.from70;
+}
+/** a landing more than this far BELOW its take-off is a drop: within it either way a gap is level (classify reads more than 20 px up as a
+ *  rise; the bands flew level gaps, reach.md §2) */
+export const LEVEL_DROP = { px: 20, source: 'verdicts.ts classify: a single more than 20 px up is a rise; bands.md §2 flew level gaps' } as const;
+/**
+ * A single DOWN a drop on a judged stage (ENG-DROP-a; REL-0106: the level band refused 3-1's 120 px leap down 160-180 px on Easy, though
+ * every flick lands 167 there): `flick`, the widest gap a flick lands EVERY TIME down this drop (dropArcs.data.ts, flown on the real engine
+ * at 30 and 25 fps from the band's take-off spot, Normal at help 0, the least over the drop's row), and `ask`, the most a section may lay:
+ * the level band's top, or SPARE under that flight where the drop's extra air carries him further. The builder's gapPx (pipeline.ts
+ * layLocal) and the judge (askVerdicts) both read it, so they never disagree. Undefined for a landing within LEVEL_DROP of level or past
+ * the flown rows (a drop is judged as a level gap there, as before).
+ */
+export function dropArc(setting: Difficulty, drop: number): { flick: number; ask: number; source: string } | undefined {
+  if (!(drop > LEVEL_DROP.px)) return undefined;
+  const row = DROP_FLOWN[setting].rows.find((r) => drop > r.from && drop <= r.to);
+  if (!row) return undefined;
+  const hi = bandHi('single-gap', setting)!;
+  return { flick: row.flick, ask: Math.max(hi, row.flick - SPARE.px), source: `dropArcs.data.ts ${setting} (${row.from}, ${row.to}]: a flick lands ${row.flick} every time (least at ${row.at} px down)` };
 }
 /** the highest rise the builder lays on 1-1: the single-rise band's top, or the double teach's rise band's top (its thin-lip row for
  *  a lip under a block's 50 px) */

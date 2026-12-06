@@ -1,0 +1,3 @@
+root row normal seed 1: quick 199.5 s (moves 152.8 s), traced check; roots 14463..16063 at 85 px/s; ocelots 1; crept 14473->16063 in 19.9 s; px still WALKED under each root 10; dark stops 20
+root row easy seed 1: quick 185.5 s (moves 146.4 s), traced check; roots 14369..15969 at 85 px/s; ocelots 1; crept 14379->15969 in 19.9 s; px still WALKED under each root 10; dark stops 11
+EXIT 0

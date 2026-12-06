@@ -1,0 +1,6 @@
+seedlist 1-9: the verdicts refuse 0 of 100 listed seeds
+seedlist 1-9: PASS (100 seeds, each clean on both settings)
+
+real	3m23.407s
+user	3m31.135s
+sys	0m3.658s

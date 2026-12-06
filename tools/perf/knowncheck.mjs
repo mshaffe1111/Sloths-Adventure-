@@ -1,7 +1,7 @@
 /**
  * The known-list check (LAWS.md law 5, reference/methods/gates.md): every list of known defects a gate carries may only SHRINK.
  *
- *   node tools/perf/knowncheck.mjs                (seconds; exit 1 when a list gained an entry)
+ *   node tools/perf/knowncheck.mjs                (seconds; exit 1 when a list gained an entry, 2 when a git read failed: it names it)
  *   KNOWN_BASE=<commit> node tools/perf/knowncheck.mjs
  *
  * It compares each list with the same file at the base: KNOWN_BASE if set, else main (origin/main, or main), and when the work is
@@ -36,8 +36,26 @@ const LISTS = [
   { file: 'src/game/artUse.allow.json', ids: (j) => (Array.isArray(j) ? j : Object.keys(j)).map((x) => (typeof x === 'string' ? x : x.id ?? JSON.stringify(x))) },
 ];
 
-const git = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-const tryGit = (...a) => { try { return git(...a); } catch { return null; } };
+// Every git read answers or FAILS the check by name (ENG-RMCHK-a, 2026-12-02): a swallowed `git show` once read as "a new list" and
+// skipped the list, so an added entry passed. git(...) throws a GitReadError naming the command and the error; tryGit(...) is for
+// questions git answers "no" to with its exit status (rev-parse --verify --quiet: 1; merge-base with no common ancestor: 1), and
+// still throws when the read did not run (no git, a buffer wall, a signal).
+class GitReadError extends Error {}
+const why = (e) => (e.code ? `${e.code}` : e.signal ? `killed by ${e.signal}` : `exit ${e.status}`) + ((e.stderr ?? '').toString().trim() ? `: ${(e.stderr ?? '').toString().trim().split('\n')[0]}` : '');
+const gitRaw = (a) => execFileSync('git', a, { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+const git = (...a) => { try { return gitRaw(a); } catch (e) { throw new GitReadError(`git ${a.join(' ')} failed (${why(e)})`); } };
+const tryGit = (...a) => {
+  try { return gitRaw(a); }
+  catch (e) { if (!e.code && !e.signal && typeof e.status === 'number') return null; throw new GitReadError(`git ${a.join(' ')} failed (${why(e)})`); }
+};
+/** the list at the base, or null when git answers that the base doesn't have that path (a new list); any other failure throws */
+const atBase = (b, file) => {
+  try { return gitRaw(['show', `${b}:${file}`]); }
+  catch (e) {
+    if (!e.code && !e.signal && e.status === 128 && /does not exist in|exists on disk, but not in/.test(String(e.stderr ?? ''))) return null;
+    throw new GitReadError(`git show ${b}:${file} failed (${why(e)})`);
+  }
+};
 
 function base() {
   if (process.env.KNOWN_BASE) return process.env.KNOWN_BASE;
@@ -52,13 +70,24 @@ function base() {
   return tryGit('rev-parse', '--verify', '--quiet', 'HEAD^1');
 }
 
-const b = base();
+let b;
+try { b = base(); } catch (e) {
+  if (!(e instanceof GitReadError)) throw e;
+  console.log(`known-list check: could not find the base: ${e.message}: FAIL`); process.exit(2);
+}
 if (!b) { console.log('known-list check: no base commit to compare with (a shallow clone? fetch main): FAIL'); process.exit(2); }
 console.log(`known-list check against ${b.slice(0, 8)}`);
 let added = 0;
 for (const l of LISTS) {
   const now = l.ids(JSON.parse(fs.readFileSync(path.join(root, l.file), 'utf8')));
-  const was = tryGit('show', `${b}:${l.file}`);
+  let was;
+  try { was = atBase(b, l.file); } catch (e) {
+    if (!(e instanceof GitReadError)) throw e;
+    // a read that failed is not a new list: the list was not judged, so the check cannot pass
+    console.log(`✗ ${l.file}: NOT JUDGED, the base could not be read: ${e.message}`);
+    console.log('FAIL (a git read failed; the known lists were not all compared with the base)');
+    process.exit(2);
+  }
   if (was === null) { console.log(`  ${l.file}: new list (${now.length} entries), not on the base yet`); continue; }
   const before = new Set(l.ids(JSON.parse(was)));
   const extra = [...new Set(now)].filter((x) => !before.has(x));

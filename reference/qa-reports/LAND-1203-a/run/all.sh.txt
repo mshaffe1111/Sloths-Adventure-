@@ -1,0 +1,9 @@
+#!/bin/bash
+# the whole 12-03 batch gate run: phase 1 (alone-runs first), then lane A beside the 3-worker pool
+cd /home/user/Sloths-Adventure-
+echo "start $(TZ=America/New_York date)" > /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/progress.txt
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/phase1.sh
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/laneA.sh & A=$!
+/tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/pool.sh & P=$!
+wait $A $P
+echo "ALL DONE $(TZ=America/New_York date)" >> /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/progress.txt

@@ -1,0 +1,8 @@
+test("a RUN off an edge with its OWN dark stop is judged too: Normal roll 22's run off piece 106's left end (699, 5658) is a rim to stop at for the rim it meets (GREEN; planted: such an edge skipped)", () => onDarkToy(() => {
+  const st = built(22);
+  assert.ok(darkRims(st).some((r) => r.x === 699 && Math.round(r.y) === 5658 && r.dir === -1 && r.light?.sleep), 'the edge has a dark stop of its own (its rim, light asleep)');
+  const ro = runOffRims(st, 'normal').filter((r) => r.x === 699 && r.y === 5658 && r.dir === -1);
+  assert.equal(ro.length, 1, `its run off is judged: a stop for the sleeping rim it meets (${JSON.stringify(runOffRims(st, 'normal').map((r) => [r.x, r.y, r.dir]))})`);
+  assert.ok(ro[0].land.y > 5658 && ro[0].light !== darkRims(st).find((r) => r.x === 699 && Math.round(r.y) === 5658)!.light, 'it waits for the light of the rim the run meets, not its own');
+}));
+

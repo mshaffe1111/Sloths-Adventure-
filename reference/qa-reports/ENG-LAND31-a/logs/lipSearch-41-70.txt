@@ -1,0 +1,41 @@
+# lipSearch 41-70 on fe74a2132 (src = de3419702: 5245d8535 + one comment)
+lipSearch child Normal rolls 41-70 (30 rolls)
+roll 41: planted stands in no dip (17075 ms)
+roll 42: kept (1088,4919) planted read double stand ["in a dip 188 px deep"] plain single => HIT
+roll 42: HIT (41893 ms)
+roll 43: kept (686,9611) planted read single stand ["in a dip 357 px deep, the way on is 90 px down"] plain single => no
+roll 43: no hit (45561 ms)
+roll 44: planted stands in no dip (13949 ms)
+roll 45: 1 planted dip stand(s), none kept: (415,6707) plain read double stand 1 (30004 ms)
+roll 46: planted stands in no dip (14710 ms)
+roll 47: kept (432,3411) planted read single stand ["in a dip 178 px deep"] plain single => no
+roll 47: no hit (42393 ms)
+roll 48: 1 planted dip stand(s), none kept: (504,3407) plain read single stand 1 (32960 ms)
+roll 49: planted stands in no dip (14768 ms)
+roll 50: planted stands in no dip (15940 ms)
+roll 51: kept (710,7206) planted read double stand ["in a dip 93 px deep"] plain single => HIT
+roll 51: HIT (38677 ms)
+roll 52: planted stands in no dip (10948 ms)
+roll 53: planted stands in no dip (11800 ms)
+roll 54: kept (612,4815) planted read double stand ["in a dip 178 px deep, the way on is 91 px down"] plain single => HIT
+roll 54: HIT (57143 ms)
+roll 55: planted stands in no dip (16559 ms)
+roll 56: planted stands in no dip (14204 ms)
+roll 57: kept (342,2195) planted read single stand ["in a dip 55 px deep, a drop of 173 px ahead, a trunk beside him, the way on is 130 px down"] plain single => no
+roll 57: no hit (41129 ms)
+roll 58: 2 planted dip stand(s), none kept: (323,2764) plain read double stand 1; (953,4089) plain read single stand 1 (35678 ms)
+roll 59: planted stands in no dip (14059 ms)
+roll 60: planted stands in no dip (13815 ms)
+roll 61: kept (195,6528) planted read double stand ["in a dip 93 px deep, a trunk beside him"] plain single => HIT
+roll 61: HIT (47173 ms)
+roll 62: planted stands in no dip (14087 ms)
+roll 63: planted stands in no dip (24644 ms)
+roll 64: planted stands in no dip (17250 ms)
+roll 65: planted stands in no dip (16489 ms)
+roll 66: 1 planted dip stand(s), none kept: (522,4001) plain read single stand 2 (27958 ms)
+roll 67: planted stands in no dip (10744 ms)
+roll 68: planted stands in no dip (11368 ms)
+roll 69: planted stands in no dip (13157 ms)
+roll 70: planted stands in no dip (11777 ms)
+DONE rolls 41-70: 4 roll(s) with the shape
+EXIT 0

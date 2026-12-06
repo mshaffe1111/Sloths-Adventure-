@@ -1,0 +1,12 @@
+draw check: 9-9-nosuch at q0, upright and sideways, 4 spots each
+
+✗ 9-9-nosuch port: asked for, not played (the harness returned no result for it; is the name right?)
+
+✗ 9-9-nosuch land: asked for, not played (the harness returned no result for it; is the name right?)
+
+
+
+played 0 of 2 asked (scenario x orientation)
+
+FAIL: some scenarios could not be played (50 s; raw results in /tmp/drawcheck-IgzaBH)
+EXIT 2

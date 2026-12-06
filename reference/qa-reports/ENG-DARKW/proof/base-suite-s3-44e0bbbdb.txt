@@ -1,0 +1,12 @@
+      'seed 1: stranded at p46.78 (x 13966..14076, y 6777)',    'seed 1: stranded at p46.79 (x 13965..14103, y 6777)',
+      'seed 1: stranded at p46.80 (x 13971..14145, y 6777)',    'seed 1: stranded at p48.81 (x 14506..14523, y 6517)',
+      'seed 1: stranded at p46.82 (x 13965..14176, y 6777)',    'seed 1: stranded at p48.83 (x 14512..14557, y 6517)',
+      'seed 1: stranded at p49.84 (x 14729..14733, y 6387)',    'seed 1: stranded at p48.85 (x 14509..14591, y 6517)',
+      'seed 1: stranded at p49.86 (x 14728..14755, y 6387)',    'seed 1: stranded at p49.87 (x 14725..14779, y 6387)',
+      ... 104 more items
+    ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+EXIT 0

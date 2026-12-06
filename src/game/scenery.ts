@@ -12,7 +12,7 @@ import { drawPaintedLeaf } from './leafSprites.ts';
 import { drawPetal } from './petalSprites.ts';
 import { renderLifeBack, renderLifeFront } from './life.ts';
 import { setHeroScreen, clearHeroScreen, heroScreen, laneClear } from './heroLane.ts';
-import { glowPic } from './glow.ts';
+import { glowCopies, pickGlow } from './glow.ts';
 import { drawFx } from './bossFx.ts';
 import { getScratch } from './scratch.ts';
 import { composeClusters } from './placement.ts';
@@ -2361,10 +2361,36 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
   lanePool(ctx, look, world, vw, vh);
 }
 
+/** the screen-edge darkening: clear out to `inner` x the view's height from its middle, `a` strong at `outer` x its width (a ramp between) */
+const VIG = { inner: 0.55, outer: 0.78, a: 0.3 } as const;
+/** how strong the vignette is at (x, y) of a vw x vh view, 0..VIG.a: the painted picture's own ramp, as a number */
+export function vignetteAlpha(x: number, y: number, vw: number, vh: number): number {
+  const r = Math.hypot(x - vw / 2, y - vh / 2), r0 = vh * VIG.inner, r1 = vw * VIG.outer;
+  const t = r1 === r0 ? (r >= r0 ? 1 : 0) : (r - r0) / (r1 - r0);
+  return VIG.a * Math.min(1, Math.max(0, t));
+}
+/** which overlay weather a frame's vignette may be laid OVER (takeVignette): only the glow motes, which are added light, so a mote drawn
+ *  1 / (1 - vignette) brighter under the vignette is exactly the mote drawn over it (liftUnderVignette). Rain, mist, embers and a
+ *  storm are painted over the vignette, and a frame with them keeps the vignette where it was */
+const liftable = (w: Weather): boolean => w === 'spores' || w === 'fireflies';
+/**
+ * Is the vignette of a vw x vh view clear in its middle and dark only toward its edges (its inner ring inside its outer one: a wide view)?
+ * On a tall view the rings cross and the picture is at full strength over the middle: a mote there would need lifting by 1 / 0.7, and a
+ * bright mote's core cannot be lifted (added light stops at white), so it came out a third dimmer; such a view keeps its vignette where it
+ * was. On a wide view the motes in the middle are not lifted at all, and one at the very edge by a sixth at most.
+ */
+export const edgeVignette = (vw: number, vh: number): boolean => vh * VIG.inner < vw * VIG.outer && vignetteAlpha(0, 0, vw, vh) <= 0.2;
+/**
+ * An added-light mote of strength `a` at (x, y), on a frame whose vignette lies over it: the strength to draw it at so it is as bright
+ * as when it was drawn over the vignette, a / (1 - vignette there). Over 1 it is drawn twice, 1 and the rest (added light sums).
+ */
+export function liftUnderVignette(a: number, x: number, y: number, vw: number, vh: number): number {
+  return a / (1 - vignetteAlpha(x, y, vw, vh));
+}
 let vigPic: HTMLCanvasElement | null = null;
 let vigKey = '';
-/** the screen-edge darkening: painted once into a small canvas, then stretched (smooth, so it needs no detail) */
-function drawVignette(ctx: CanvasRenderingContext2D, col: string, vw: number, vh: number) {
+/** the screen-edge darkening's picture for a view: painted once into a small canvas (smooth, so it needs no detail), to be stretched over it */
+function vignettePic(col: string, vw: number, vh: number): HTMLCanvasElement | null {
   const key = `${col}|${Math.round(vw)}x${Math.round(vh)}`;
   const bw = Math.max(16, Math.round(vw / 8));
   const bh = Math.max(16, Math.round(vh / 8));
@@ -2373,23 +2399,44 @@ function drawVignette(ctx: CanvasRenderingContext2D, col: string, vw: number, vh
     vigPic.width = bw;
     vigPic.height = bh;
     const g = vigPic.getContext('2d');
-    if (!g) return;
+    if (!g) return null;
     g.clearRect(0, 0, bw, bh);
     // the same gradient as before, in the small canvas's own units
     const k = bw / vw;
-    const vg = g.createRadialGradient(bw / 2, bh / 2, vh * 0.55 * k, bw / 2, bh / 2, vw * 0.78 * k);
+    const vg = g.createRadialGradient(bw / 2, bh / 2, vh * VIG.inner * k, bw / 2, bh / 2, vw * VIG.outer * k);
     vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(1, rgba(col, 0.3));
+    vg.addColorStop(1, rgba(col, VIG.a));
     g.fillStyle = vg;
     g.fillRect(0, 0, bw, bh);
     vigKey = key;
   }
+  return vigPic;
+}
+const vignetteCol = (world: number): string => darken(lookFor(world).sky[0], 0.6);
+/** the frame's vignette was taken (takeVignette): the next renderOverlay leaves it out, once, and lifts its glow motes */
+let vignetteTaken = false;
+/**
+ * TAKE a world's screen-edge darkening for this frame, as the picture to stretch over a vw x vh view: the frame's dark veil carries it
+ * under itself (zoneArt.ts drawDarkness `under`), and the next renderOverlay does not draw it. The same picture renderOverlay
+ * stretches. The overlay's weather is drawn between the two, so the vignette now lies over it: its glow motes are lifted to stay as
+ * bright (liftUnderVignette). null, and nothing taken (renderOverlay draws it as always): no canvas; a world whose overlay weather is
+ * not glow motes (`liftable`); or a view whose vignette is not clear in its middle (`edgeVignette`).
+ */
+export function takeVignette(world: number, vw: number, vh: number): HTMLCanvasElement | null {
+  const pic = typeof document === 'undefined' || !liftable(lookFor(world).weather) || !edgeVignette(vw, vh) ? null : vignettePic(vignetteCol(world), vw, vh);
+  vignetteTaken = !!pic;
+  return pic;
+}
+/** the screen-edge darkening, stretched over the view */
+function drawVignette(ctx: CanvasRenderingContext2D, col: string, vw: number, vh: number) {
+  const pic = vignettePic(col, vw, vh);
+  if (!pic) return;
   const prev = ctx.imageSmoothingEnabled;
   const prevQ = ctx.imageSmoothingQuality;
   ctx.imageSmoothingEnabled = true;
   // plain smoothing: the picture is one soft gradient, and the high-quality filter cost a full-screen pass of its own (PF-1)
   ctx.imageSmoothingQuality = 'low';
-  ctx.drawImage(vigPic, 0, 0, bw, bh, 0, 0, vw, vh);
+  ctx.drawImage(pic, 0, 0, pic.width, pic.height, 0, 0, vw, vh);
   ctx.imageSmoothingQuality = prevQ;
   ctx.imageSmoothingEnabled = prev;
 }
@@ -2440,13 +2487,17 @@ export function renderOverlay(ctx: CanvasRenderingContext2D, world: number, camX
   if (rig && !lite) polishFront(ctx, rig, world, camX, vw, vh, time);
   // the dark edge vignette stays on at every quality (it is one small cached picture stretched over the screen): dropping it at lower
   // quality made the whole picture suddenly lighter when the quality governor stepped down
-  drawVignette(ctx, darken(look.sky[0], 0.6), vw, vh);
-  renderOverlayWeather(ctx, world, camX, vw, vh, time, lite, drift);
+  // (taken, takeVignette: a frame the dark veil is drawn over. The veil carries the vignette under it in its own small canvas: two soft
+  // pictures each stretched over the whole screen were two full-screen draws a frame, a dark stage's dearest pair)
+  const taken = vignetteTaken;
+  vignetteTaken = false;
+  if (!taken) drawVignette(ctx, vignetteCol(world), vw, vh);
+  renderOverlayWeather(ctx, world, camX, vw, vh, time, lite, drift, taken);
 }
 
 /** the overlay's weather: the air's always, and the falling petals or leaves only when `drift` (renderOverlay's last step) */
-export function renderOverlayWeather(ctx: CanvasRenderingContext2D, world: number, camX: number, vw: number, vh: number, time: number, lite: boolean, drift: boolean) {
-  if (drift || !driftsBehind(world)) renderWeather(ctx, lookFor(world), world, camX, vw, vh, time, lite);
+export function renderOverlayWeather(ctx: CanvasRenderingContext2D, world: number, camX: number, vw: number, vh: number, time: number, lite: boolean, drift: boolean, underVignette = false) {
+  if (drift || !driftsBehind(world)) renderWeather(ctx, lookFor(world), world, camX, vw, vh, time, lite, underVignette);
 }
 
 /**
@@ -2501,7 +2552,7 @@ export function setWeatherAvoid(x: number, y: number) {
   setHeroScreen(x, y);
 }
 
-function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number, camX: number, vw: number, vh: number, time: number, lite = false) {
+function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number, camX: number, vw: number, vh: number, time: number, lite = false, underVignette = false) {
   const wrap01 = (v: number) => ((v % 1) + 1) % 1;
   const count = Math.max(0, Math.round((WEATHER_COUNT[world] ?? 10) * (lite ? 0.5 : 1)));
   if (count === 0) {
@@ -2556,7 +2607,8 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
     case 'fireflies':
     case 'spores': {
       const list = getMotes(world, count);
-      const pic = glowPic(look.glow ?? '#fff6a0');
+      // (each mote from the copy of its glow nearest its size on the screen: PERFORMANCE-RULES.md §8.1, glow.ts)
+      const copies = glowCopies(look.glow ?? '#fff6a0'), k = devScale(ctx);
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       for (const m of list) {
@@ -2567,6 +2619,18 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
         const R = (3.5 + m.s * 3.5) * (0.7 + pulse * 0.5);
         const a = 0.9 * pulse * laneClear(x, y, 0.1, 90);
         if (a < 0.02) continue;
+        const pic = pickGlow(copies, R * 4.4 * k);
+        // (a frame whose vignette lies over the motes, carried by the dark veil: each mote is lifted, so it is as bright as it was)
+        if (underVignette) {
+          const up = liftUnderVignette(a, x, y, vw, vh);
+          ctx.globalAlpha = Math.min(1, up);
+          ctx.drawImage(pic, x - R * 2.2, y - R * 2.2, R * 4.4, R * 4.4);
+          if (up > 1.004) {
+            ctx.globalAlpha = Math.min(1, up - 1);
+            ctx.drawImage(pic, x - R * 2.2, y - R * 2.2, R * 4.4, R * 4.4);
+          }
+          continue;
+        }
         ctx.globalAlpha = a;
         ctx.drawImage(pic, x - R * 2.2, y - R * 2.2, R * 4.4, R * 4.4);
       }
@@ -2576,7 +2640,8 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
     case 'embers':
     case 'ash': {
       const list = getMotes(world, count);
-      const emberHot = glowPic('#ffd070', 'fly'), emberWarm = glowPic('#ff9a3c', 'fly'), emberCore = glowPic('#fff4c8', 'fly');
+      // (each ember and its heart from the copy of its glow nearest its size on the screen: PERFORMANCE-RULES.md §8.1, glow.ts)
+      const emberHot = glowCopies('#ffd070', 'fly'), emberWarm = glowCopies('#ff9a3c', 'fly'), emberCore = glowCopies('#fff4c8', 'fly'), k = devScale(ctx);
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       for (const m of list) {
@@ -2587,10 +2652,10 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
         // a soft glowing ember (the pre-rendered glow the fireflies use: a hot core thinning out, no hard dot)
         const R = (1.4 + m.s * 2.2) * 4.2;
         ctx.globalAlpha = a;
-        ctx.drawImage(m.c % 2 ? emberHot : emberWarm, x - R, y - R, R * 2, R * 2);
+        ctx.drawImage(pickGlow(m.c % 2 ? emberHot : emberWarm, R * 2 * k), x - R, y - R, R * 2, R * 2);
         // (and its hot heart, so it reads as a spark against the bright sky as well as the dark rock)
         const r = R * 0.38;
-        ctx.drawImage(emberCore, x - r, y - r, r * 2, r * 2);
+        ctx.drawImage(pickGlow(emberCore, r * 2 * k), x - r, y - r, r * 2, r * 2);
       }
       ctx.restore();
       break;

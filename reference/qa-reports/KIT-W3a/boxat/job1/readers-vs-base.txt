@@ -1,0 +1,32 @@
+src/game/climbDownLesson.test.ts pass 2 fail 0 0 | base: (not in base list)
+src/game/climbDownWait.test.ts pass 4 fail 0 0 | base: (not in base list)
+src/game/dotCalm.test.ts pass 5 fail 0 0 | base: tests 5 pass 5 fail 0
+src/game/dotCoachMarked.test.ts pass 2 fail 0 0 | base: tests 2 pass 2 fail 0
+src/game/dotGuide.test.ts pass 24 fail 0 0 | base: tests 24 pass 24 fail 0
+src/game/dotGuidePlace.test.ts pass 14 fail 0 0 | base: tests 14 pass 14 fail 0
+src/game/dotLines.test.ts pass 11 fail 0 0 | base: tests 11 pass 11 fail 0
+src/game/dotSaidHistory.test.ts pass 2 fail 0 0 | base: tests 2 pass 2 fail 0
+src/game/dotStuckHelp.test.ts pass 3 fail 0 0 | base: tests 3 pass 3 fail 0
+src/game/dotTapClear.test.ts pass 13 fail 0 0 | base: tests 13 pass 13 fail 0
+src/game/dotTeach.test.ts pass 7 fail 0 0 | base: tests 7 pass 7 fail 0
+src/game/dotTeachRank.test.ts pass 3 fail 0 0 | base: tests 3 pass 3 fail 0
+src/game/dotTips.test.ts pass 14 fail 0 0 | base: tests 14 pass 14 fail 0
+src/game/fixaWords.test.ts pass 3 fail 0 0 | base: tests 3 pass 3 fail 0
+src/game/gen2/towerWaterReads.test.ts pass 11 fail 0 0 | base: tests 11 pass 11 fail 0
+src/game/gen2/worlds/w1.relay.test.ts pass 9 fail 0 0 | base: tests 9 pass 9 fail 0
+src/game/goalLine.test.ts pass 3 fail 0 0 | base: tests 3 pass 3 fail 0
+src/game/helpLadderCadence.test.ts pass 6 fail 0 0 | base: tests 6 pass 6 fail 0
+src/game/helpLadderGuide.test.ts pass 6 fail 0 0 | base: tests 6 pass 6 fail 0
+src/game/lessons.test.ts pass 15 fail 0 0 | base: tests 15 pass 15 fail 0
+src/game/movesJournal.test.ts pass 5 fail 0 0 | base: tests 5 pass 5 fail 0
+src/game/qaW123.test.ts pass 6 fail 0 0 | base: tests 6 pass 6 fail 0
+src/game/sealedLine.test.ts pass 4 fail 0 0 | base: tests 4 pass 4 fail 0
+src/game/stageStart.test.ts pass 2 fail 0 0 | base: tests 2 pass 2 fail 0
+src/game/storyStyle.test.ts pass 8 fail 0 0 | base: tests 8 pass 8 fail 0
+src/game/vineFollowUps.test.ts pass 19 fail 0 0 | base: tests 19 pass 19 fail 0
+src/game/w5Order.test.ts pass 26 fail 0 0 | base: tests 26 pass 26 fail 0
+src/game/w5QA5.test.ts pass 10 fail 0 0 | base: tests 10 pass 10 fail 0
+src/game/w5Stage54.test.ts pass 13 fail 0 0 | base: tests 13 pass 13 fail 0
+src/game/w5Stage55.test.ts pass 14 fail 0 0 | base: tests 14 pass 14 fail 0
+src/game/w5Teach.test.ts pass 2 fail 0 0 | base: tests 2 pass 2 fail 0
+TOTAL files 31, pass 266, fail 0

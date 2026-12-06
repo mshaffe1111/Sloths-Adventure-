@@ -1,0 +1,8 @@
+lockall --layouts 16 --out on 47b7953e (the tip) and on 1958d6e6 (frozen worktrees), compared per build and part:
+keys equal True 3264 3264
+stages 102 unchanged 94 moved {'3-1': ['zones'], '3-2': ['zones'], '3-3': ['zones'], '3-5': ['zones'], '3-6': ['zones'], '3-7': ['zones'], '3-8': ['zones'], '3-9': ['zones']}
+probe/zonesNoGlow.mts on those 8 stages, both trees (each zone's `glow` key stripped, built as lockall builds):
+builds 256 256 keys equal True
+stripped equal 256 of 256
+glow zones tip 0 branch 584 builds with glow on branch 208
+=> the 8 World 3 stages move ONLY by the new `glow: true` key on protoStage's glowworm darks; nothing else in any of the 102.

@@ -18,6 +18,9 @@ for (const bt of beats) {
   const x = bt[0] + (bt[1]-bt[0]) * 0.3;
   await page.evaluate(`(()=>{const e=${E}; const p=e.player; const pl=e.platforms.filter(q=>q.x<${x}&&q.x+q.width>${x}&&!q.broken).sort((a,b)=>a.y-b.y); const g=pl.find(q=>q.y>=560)||pl[pl.length-1]; p.x=${x}; p.y=(g?g.y:580)-2; p.vx=0; p.vy=0; p.invincibleTimer=99; e.player.hp=e.player.maxHp;})()`);
   await page.waitForTimeout(1600);
+  // (his hurt-proof timer ends before the shot: while it runs he is drawn blinking and Dot reads him as hurt, her lines held; ENG-ROAR)
+  await page.evaluate(`(()=>{const e=${E}; e.player.invincibleTimer=0;})()`);
+  await page.waitForTimeout(120);
   await page.screenshot({ path: `${stage}-${i++}.png` });
 }
 console.log('errors', errs.slice(0,3));

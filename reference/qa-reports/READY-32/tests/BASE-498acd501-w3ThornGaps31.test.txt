@@ -1,0 +1,38 @@
+TAP version 13
+# Subtest: w3-31-thorn-gaps declares both its gaps as hurt jump places
+ok 1 - w3-31-thorn-gaps declares both its gaps as hurt jump places
+  ---
+  duration_ms: 0.619964
+  type: 'test'
+  ...
+# Subtest: on the real row both gaps build as hurt hollows: thorns (a heart) on Normal, moss (soft) on Easy
+not ok 2 - on the real row both gaps build as hurt hollows: thorns (a heart) on Normal, moss (soft) on Easy
+  ---
+  duration_ms: 70609.553298
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base2/src/game/gen2/worlds/w3ThornGaps31.test.ts:25:1'
+  failureType: 'testCodeFailure'
+  error: "gen2 3-1 (easy): Normal's plan refused on Easy: tower: unmendable miss: tower: a blind running walk-off off the piece at x 891-1134, y 2661: 511 px to its landing (in view: within 300)"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    buildRolledOn (/tmp/claude-0/s/723066689997/scratchpad/base2/src/game/gen2/pipeline.ts:5300:44)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base2/src/game/gen2/pipeline.ts:5259:44)
+    withSetting (/tmp/claude-0/s/723066689997/scratchpad/base2/src/game/settingDials.ts:45:12)
+    buildRolled (/tmp/claude-0/s/723066689997/scratchpad/base2/src/game/gen2/pipeline.ts:5259:10)
+    buildGen2StageOn (/tmp/claude-0/s/723066689997/scratchpad/base2/src/game/gen2/pipeline.ts:5208:14)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base2/src/game/gen2/pipeline.ts:5201:44)
+    withSetting (/tmp/claude-0/s/723066689997/scratchpad/base2/src/game/settingDials.ts:45:12)
+    buildGen2Stage (/tmp/claude-0/s/723066689997/scratchpad/base2/src/game/gen2/pipeline.ts:5201:10)
+    buildStage (/tmp/claude-0/s/723066689997/scratchpad/base2/tools/engine/libstage.ts:46:10)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base2/src/game/gen2/worlds/w3ThornGaps31.test.ts:28:16)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 73494.737666
+EXIT 1

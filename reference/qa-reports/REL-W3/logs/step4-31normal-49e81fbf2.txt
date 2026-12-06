@@ -1,0 +1,8 @@
+  [52 s] 3-1 normal: the page does not answer (busy); page errors so far 0
+  [102 s] 3-1 normal: the page does not answer (busy); page errors so far 0
+  [152 s] 3-1 normal: the page does not answer (busy); page errors so far 0
+  [202 s] 3-1 normal: the page does not answer (busy); page errors so far 0
+  [252 s] 3-1 normal: the page does not answer (busy); page errors so far 0
+3-1 normal: BUSY: no frame in 302 s; page errors 0, console errors 0; NO STILLS
+stills: FAIL (0 page errors, 1 visits with no frame)
+EXIT 1

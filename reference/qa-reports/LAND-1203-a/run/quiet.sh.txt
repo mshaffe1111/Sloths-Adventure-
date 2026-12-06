@@ -1,0 +1,4 @@
+#!/bin/bash
+# waits until no tsx/vite/chromium/tool process runs (max 20 min); prints what still runs if not
+for i in $(seq 1 80); do pgrep -af 'tsx|vite|chromium|tools/(perf|engine|inspect)' | grep -v -E '^[0-9]+ (/bin/)?(ba)?sh ' | grep -v -e pgrep -e 'git fetch' > /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/pgrep.txt || true; [ -s /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/pgrep.txt ] || exit 0; sleep 15; done
+echo "NOT QUIET after 20 min:" >> /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/progress.txt; cat /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/pgrep.txt >> /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/run/progress.txt

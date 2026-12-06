@@ -1,0 +1,27 @@
+runs base 144 cand 144; floor 100.0 s
+bot    setting  holds base -> cand (of N)
+adult  easy     16 -> 16  (of 16)
+adult  normal   16 -> 15  (of 16)
+child  easy      6 ->  7  (of 16)
+child  normal    3 ->  4  (of 16)
+expert normal    8 ->  7  (of 16)
+kid    easy     14 -> 14  (of 16)
+kid    normal   12 -> 13  (of 16)
+middle easy     11 ->  8  (of 16)
+middle normal    8 -> 10  (of 16)
+REGRESSIONS (holds on base, not on cand): 7
+   ('adult', 'normal', 3) base 118.5 s | cand time rescued x0
+   ('expert', 'normal', 15) base 155.8 s | cand shrine rescued x2
+   ('expert', 'normal', 16) base 194.1 s | cand shrine rescued x1
+   ('middle', 'easy', 6) base 181.1 s | cand shrine rescued x5
+   ('middle', 'easy', 8) base 180.8 s | cand shrine rescued x1
+   ('middle', 'easy', 11) base 185.9 s | cand shrine rescued x3
+   ('middle', 'normal', 6) base 213.4 s | cand shrine rescued x1
+gains (holds on cand, not on base): 7
+   ('child', 'easy', 5) base shrine rescued x1 | cand 154.6 s
+   ('child', 'normal', 14) base shrine rescued x1 | cand 255.8 s
+   ('expert', 'normal', 3) base time rescued x0 | cand 143.4 s
+   ('kid', 'normal', 16) base shrine rescued x1 | cand 129.6 s
+   ('middle', 'normal', 3) base shrine rescued x1 | cand 153.8 s
+   ('middle', 'normal', 10) base shrine rescued x1 | cand 185.6 s
+   ('middle', 'normal', 13) base shrine rescued x2 | cand 173.9 s

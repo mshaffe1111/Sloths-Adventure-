@@ -8,15 +8,17 @@ import { validateStage } from './levelCheck.ts';
 import { GLOW_REACH } from './zones.ts';
 import type { LevelConfig } from './types.ts';
 
-type W3 = '3-1' | '3-2' | '3-3' | '3-4' | '3-5' | '3-6' | '3-7' | '3-8' | '3-9';
-const TYPE: Record<W3, LevelConfig['objectiveType']> = { '3-1': 'sprint', '3-2': 'stealth', '3-3': 'purge', '3-4': 'ascent', '3-5': 'stealth', '3-6': 'relic_hunt', '3-7': 'relic_hunt', '3-8': 'vine_runner', '3-9': 'gauntlet' };
+// (the hand-built 3-1 went with its plan, KIT-W3a-al by the lead's ruling 12-02: new replaces old; the listed 3-1's beats are w3Row31.test's
+// (the design's 14 in order, every roll), its darks dark.test/darkBots/w3Dark31's, its way to the exit the finish probe's)
+type W3 = '3-2' | '3-3' | '3-4' | '3-5' | '3-6' | '3-7' | '3-8' | '3-9';
+const TYPE: Record<W3, LevelConfig['objectiveType']> = { '3-2': 'stealth', '3-3': 'purge', '3-4': 'ascent', '3-5': 'stealth', '3-6': 'relic_hunt', '3-7': 'relic_hunt', '3-8': 'vine_runner', '3-9': 'gauntlet' };
 const cfg = (id: W3): LevelConfig =>
   ({
     worldIndex: 3, miniIndex: Number(id.split('-')[1]), id, name: id, objectiveType: TYPE[id], targetCount: 1, timeLimit: 0, levelWidth: 9000,
     levelHeight: 900, description: '', unlocked: true, completed: false, stars: 0, highScore: 0, bestTime: 0,
   }) as LevelConfig;
 const SEEDS = Array.from({ length: 16 }, (_, i) => 1 + i * 37);
-const PLANS: W3[] = ['3-1', '3-2', '3-3', '3-4', '3-5', '3-6', '3-7', '3-8', '3-9'];
+const PLANS: W3[] = ['3-2', '3-3', '3-4', '3-5', '3-6', '3-7', '3-8', '3-9'];
 
 /**
  * World 3's liana chains (3-8's, and since the variety pass any stage's) are checked as they are built (protoCheck.ts: every vine catches the next), not by the reachability check, which
@@ -63,7 +65,6 @@ test('World 3 trio: every roll passes the reachability check, has one exit, and 
 
 test('World 3 trio: the beats are always there, in order', () => {
   const want: Record<W3, string[]> = {
-    '3-1': ['Start', 'Learn', 'Develop', 'Twist', 'Finish'],
     '3-2': ['Start', 'Learn', 'Develop', 'Twist', 'Finish'],
     '3-3': ['Start', 'Learn', 'Develop', 'Twist', 'Finish'],
     '3-4': ['Learn', 'Test', 'Twist', 'Finish'],
@@ -83,7 +84,7 @@ test('World 3 dark: the glowworms are asleep, one hangs over the way in, and one
     for (const s of SEEDS) {
       const st = buildProtoStage(cfg(plan), s, plan);
       const darks = (st.zones ?? []).filter((z) => z.kind === 'dark');
-      if (plan === '3-1' || plan === '3-2') assert.ok(darks.length >= 2, `${plan} seed ${s}: ${darks.length} dark stretches`);
+      if (plan === '3-2') assert.ok(darks.length >= 2, `${plan} seed ${s}: ${darks.length} dark stretches`);
       for (const z of darks) {
         const ls = z.lights ?? [];
         assert.ok(ls.length && ls.every((l) => l.sleep && l.id !== undefined), `${plan} seed ${s}: a light that is not a glowworm`);

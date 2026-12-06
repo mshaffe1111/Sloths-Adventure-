@@ -1,0 +1,10 @@
+dark.test exit 1 # pass 16 # fail 4 
+darkBots.test exit 1 # pass 20 # fail 13 
+w3HazardAsks.test exit 0 # pass 7 # fail 0 
+w3.test exit 1 # pass 10 # fail 2 
+w3Level.test exit 0 # pass 7 # fail 0 
+w3Lure.test exit 0 # pass 6 # fail 0 
+w3Noise.test exit 0 # pass 14 # fail 0 
+w3Tower.test exit 0 # pass 13 # fail 0 
+
+[exited with code 0]

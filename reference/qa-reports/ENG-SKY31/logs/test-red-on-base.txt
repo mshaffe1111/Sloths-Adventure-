@@ -1,0 +1,6 @@
+not ok 1 - a dark frame's edge vignette rides UNDER the veil in the veil's own canvas: one full-screen picture on the game's canvas, not two
+  expected: 1
+  actual: 0.9
+not ok 2 - a fading veil carries the vignette at the veil's own strength of the moment; with nothing to carry it is drawn as it always was
+# pass 0
+# fail 2

@@ -112,7 +112,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
   // 2 Glowworm Path · 3 Footprints in a Circle · 4 The Sinkhole · 5 Sleeping Vines · 6 Grandma's Things · 7 Which Fern? · 8 Thorn Vine Swing · 9 The Prowler's Ring
   3: {
     stages: {
-      2: dot('start', 'Stay where I can see you... I can\'t see anything. Stay where I can hear you.'),
+      2: dot('start', 'Can\'t see you. Stay where I can hear you.'),
       3: petal('half', 'Dot pats the little pouch at her side again. She does it every time the dark gets close.'),
       4: petal('half', 'A glowworm lights his next handhold. He thanks it. It glows a little brighter and pretends not to.'),
       5: pokey('start', 'I used to be good at quiet. In here, quiet is a thing that listens back.'),

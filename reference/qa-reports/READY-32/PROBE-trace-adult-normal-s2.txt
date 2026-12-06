@@ -1,0 +1,38 @@
+  9.17 single from 2525,691 hold 0.18 up 0.12 -> 2664,640 ok
+  15.73 single from 3712,694 hold 0.21 up 0.00 -> 3831,644 ok
+  18.90 single from 4549,644 hold 0.19 up 0.00 -> 4705,621 ok
+  26.53 single from 6047,673 hold 0.21 up 0.00 -> 6163,622 ok
+  29.93 single from 6315,622 hold 0.17 up 0.00 -> 6473,622 ok
+  35.23 single from 7579,496 hold 0.22 up 0.00 -> 7727,442 ok
+  39.47 single from 8094,550 hold 0.16 up 0.00 -> 8268,598 ok
+  48.60 single from 10602,649 hold 0.15 up 0.00 -> 10705,596 ok
+  52.20 single from 10895,596 hold 0.23 up 0.00 -> 11079,638 ok
+  58.23 single from 11857,743 hold 0.13 up 0.07 -> 12031,843 FELL BACK
+  59.70 single from 12262,843 hold 0.23 up 0.00 -> 12436,843 ok
+  60.50 single from 12423,843 hold 0.22 up 0.00 -> 12248,843 FELL BACK
+  61.37 single from 12241,843 hold 0.17 up 0.00 -> 12397,843 ok
+  62.23 double from 12387,843 hold 0.52 up 0.13 -> 12214,673 ok
+  62.90 single from 12211,673 hold 0.20 up 0.08 -> 12323,603 ok
+  66.37 single from 12495,603 hold 0.18 up 0.00 -> 12652,574 ok
+  67.57 single from 12826,574 hold 0.17 up 0.00 -> 12985,574 ok
+  74.10 no jump, ground 14114,448 -> LIFE LOST
+  77.00 double from 11856,743 hold 0.59 up 0.00 -> 12104,673 ok
+  77.80 single from 12187,673 hold 0.23 up 0.14 -> 12327,603 ok
+  78.80 single from 12483,603 hold 0.12 up 0.00 -> 12603,574 ok
+  80.20 single from 12824,574 hold 0.18 up 0.13 -> 12992,574 ok
+  85.80 no jump, ground 14114,448 -> LIFE LOST
+  88.67 double from 11856,743 hold 0.50 up 0.09 -> 12096,673 ok
+  89.50 single from 12188,673 hold 0.21 up 0.00 -> 12326,603 ok
+  90.63 single from 12482,603 hold 0.21 up 0.00 -> 12639,574 ok
+  91.90 single from 12814,574 hold 0.23 up 0.00 -> 12990,574 ok
+  97.53 no jump, ground 14114,448 -> LIFE LOST
+  98.17 single from 14417,574 hold 0.25 up 0.00 -> 14538,574 ok
+  102.50 single from 14939,639 hold 0.20 up 0.00 -> 15113,639 ok
+  107.10 single from 15973,695 hold 0.19 up 0.00 -> 16078,641 ok
+  126.30 single from 20125,696 hold 0.16 up 0.09 -> 20211,644 ok
+  131.03 single from 20732,644 hold 0.19 up 0.00 -> 20896,644 ok
+  148.17 single from 24988,700 hold 0.23 up 0.07 -> 25090,646 ok
+  149.40 single from 25265,646 hold 0.20 up 0.00 -> 25431,625 ok
+  167.23 single from 29373,680 hold 0.19 up 0.00 -> 29477,627 ok
+{"bot":"adult","setting":"normal","stage":"3-2","seed":2,"end":"shrine","pass":false,"time":170.5,"goal":{"got":1,"need":1},"rescues":1,"turnBacks":0,"hits":1,"lives":3,"hitBy":{"foe:ocelot":1,"pit":3},"cast":null,"stuck":[],"dark":{"crossed":27,"climbed":0,"unlit":["dark: went over the rim at x 13847, y 448 (left end of 13847-14106) at 74.10 s with its landing dark (needs 1 s)","dark: went over the rim at x 13847, y 448 (left end of 13847-14106) at 85.80 s with its landing dark (needs 1 s)"],"gaveUp":[],"edgeTurns":[],"loop":3}}
+EXIT 0

@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: THE HURT SHELF (ENG-THORN (b)): an `over` shelf marked hurt is laid as a bed on a shelf (Normal thorns, Easy moss), lips either side, its zone at its top; on the real engine dropped onto it Normal takes one heart, Easy sets him back with none
+not ok 1 - THE HURT SHELF (ENG-THORN (b)): an `over` shelf marked hurt is laid as a bed on a shelf (Normal thorns, Easy moss), lips either side, its zone at its top; on the real engine dropped onto it Normal takes one heart, Easy sets him back with none
+  ---
+  duration_ms: 7274.509764
+  type: 'test'
+  location: '/home/user/wt-scratch/src/game/gen2/worlds/w3HurtShelf.test.ts:10:1'
+  failureType: 'testCodeFailure'
+  error: "normal 1: the toy's hurt shelf was laid with no bed or no zone at its top"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-scratch/src/game/gen2/worlds/w3HurtShelf.test.ts:41:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7538.890237
+EXIT 1

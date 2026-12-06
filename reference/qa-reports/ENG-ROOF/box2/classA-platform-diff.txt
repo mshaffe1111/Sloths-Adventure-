@@ -1,0 +1,52 @@
+normal:1: plat 152->152 removed 1 added 1 secsSame true other []
+  removed: solid 359-630@3771 THROW
+  added:   solid 299-479@3809 free
+normal:5: plat 186->190 removed 15 added 19 secsSame true other []
+  removed: solid 559-883@3250 THROW | solid 394-574@3784 THROW | solid 728-908@3784 free | solid 306-525@3640 free | solid 188-513@5713 THROW | solid 311-491@6998 THROW | solid 161-341@3256 free | solid 908-1111@3784 free | solid 192-372@3927 free | solid 707-887@6998 free | solid 1087-1225@4003 free | solid 887-1243@6998 free | solid 1225-1280@4003 free | solid 1243-1280@6998 free | solid 77-200@3467 free
+  added:   solid 559-739@3142 free | solid 424-604@3670 free | solid 604-868@3670 free | solid 333-513@5605 free | solid 331-511@6884 free | solid 161-559@3142 free | solid 868-1111@3670 free | solid 727-962@3853 free | solid 511-907@6884 free | solid 27-207@3275 free | solid 1075-1255@3957 free | solid 907-1243@6884 free | solid 841-1021@7017 free | solid 1243-1280@6884 free | solid 1012-1135@7212 free | solid 958-1078@7493 free | solid 1078-1249@7493 free | solid 277-424@3778 free | solid 198-331@6992 free
+normal:8: plat 171->176 removed 10 added 15 secsSame true other []
+  removed: solid 138-450@3506 free | solid 577-912@3289 THROW | solid 470-640@4104 free | solid 523-703@7034 THROW | solid 616-796@9968 THROW | solid 179-359@3295 free | solid 526-754@4239 THROW | solid 888-1068@7034 free | solid 226-406@9968 free | solid 65-138@3506 free
+  added:   solid 238-450@3506 free | solid 587-767@3181 free | solid 470-630@4104 free | solid 543-723@6920 free | solid 606-786@9854 free | solid 179-587@3181 free | solid 723-1128@6920 free | solid 206-606@9854 free | solid 65-245@3314 free | solid 1072-1252@7053 free | solid 92-272@9987 free | solid 0-65@3314 free | solid 0-92@9987 free | solid 408-543@7028 free | solid 786-922@9962 free
+normal:12: plat 171->170 removed 2 added 1 secsSame true other []
+  removed: solid 476-659@3602 THROW | solid 659-765@3602 THROW
+  added:   solid 479-699@3466 free
+normal:13: plat 209->215 removed 6 added 12 secsSame true other []
+  removed: solid 754-965@5896 free | solid 280-544@5674 THROW | solid 820-1079@6009 free | solid 708-1004@10069 THROW | solid 759-939@5680 free | solid 346-526@10075 free
+  added:   solid 754-1065@5896 free | solid 424-604@5566 free | solid 678-858@9961 free | solid 604-909@5566 free | solid 366-678@9961 free | solid 843-1023@5699 free | solid 252-432@10094 free | solid 1065-1137@5896 free | solid 138-221@10288 free | solid 221-318@10288 free | solid 820-1251@6009 free | solid 24-204@10461 free
+normal:14: plat 177->177 removed 2 added 2 secsSame true other []
+  removed: solid 744-929@9809 free | solid 634-744@9809 THROW
+  added:   solid 784-929@9809 free | solid 604-784@9752 free
+normal:16: plat 191->193 removed 11 added 13 secsSame true other []
+  removed: solid 824-1143@4228 free | solid 357-648@2722 THROW | solid 371-691@4004 THROW | solid 419-747@7048 THROW | solid 623-779@8410 free | solid 822-1002@2728 free | solid 913-1093@4010 free | solid 974-1154@7054 free | solid 656-893@8549 THROW | solid 1143-1207@4228 free | solid 1154-1280@7054 free
+  added:   solid 824-1043@4228 free | solid 468-648@2614 free | solid 511-691@3896 free | solid 567-747@6940 free | solid 623-759@8410 free | solid 648-1002@2614 free | solid 691-1093@3896 free | solid 747-1154@6940 free | solid 936-1116@2767 free | solid 1027-1207@4029 free | solid 1154-1280@6940 free | solid 1207-1280@4029 free | solid 357-468@2722 free
+normal:17: plat 190->193 removed 9 added 12 secsSame true other []
+  removed: solid 210-495@2487 THROW | solid 749-1017@2822 free | solid 592-919@9244 THROW | solid 685-865@2493 free | solid 196-376@9250 free | solid 865-1208@2493 free | solid 32-212@9537 free | solid 1208-1280@2493 free | solid 0-32@9537 free
+  added:   solid 355-535@2379 free | solid 592-772@9136 free | solid 535-865@2379 free | solid 196-592@9136 free | solid 865-1208@2379 free | solid 799-979@2512 free | solid 82-262@9269 free | solid 1208-1280@2379 free | solid 1003-1093@2709 free | solid 0-82@9269 free | solid 749-1207@2822 free | solid 1207-1280@2822 free
+normal:18: plat 180->180 removed 1 added 1 secsSame true other []
+  removed: solid 371-494@8748 THROW
+  added:   solid 264-444@8657 free
+normal:21: plat 193->203 removed 11 added 21 secsSame true other []
+  removed: solid 261-539@2722 THROW | solid 359-488@5920 THROW | solid 674-994@9295 THROW | solid 640-923@10451 THROW | solid 720-900@2728 free | solid 560-740@5812 free | solid 308-488@9301 free | solid 281-461@10457 free | solid 900-1255@2728 free | solid 126-308@9301 free | solid 0-126@9301 free
+  added:   solid 359-539@2614 free | solid 308-488@5812 free | solid 674-854@9187 free | solid 640-820@10343 free | solid 539-900@2614 free | solid 533-713@2707 free | solid 488-740@5812 free | solid 308-674@9187 free | solid 281-640@10343 free | solid 900-1255@2614 free | solid 713-964@2707 free | solid 194-374@9320 free | solid 197-377@10516 free | solid 126-308@9187 free | solid 80-219@9518 free | solid 83-263@10803 free | solid 0-126@9187 free | solid 0-80@9518 free | solid 0-83@10803 free | solid 261-359@2722 free | solid 820-923@10451 free
+easy:5: plat 169->170 removed 6 added 7 secsSame true other []
+  removed: solid 494-674@3142 free | solid 241-614@5713 THROW | solid 508-688@6998 THROW | solid 687-788@3317 THROW | solid 972-1152@6998 free | solid 323-451@10096 THROW
+  added:   solid 494-654@3142 free | solid 404-584@5636 free | solid 528-708@6884 free | solid 708-1152@6884 free | solid 261-441@9999 free | solid 1152-1280@6884 free | solid 347-528@6992 free
+easy:8: plat 161->165 removed 3 added 7 secsSame true other []
+  removed: solid 196-520@10185 free | solid 712-892@9968 THROW | solid 254-434@9968 free
+  added:   solid 96-520@10185 free | solid 702-882@9854 free | solid 254-702@9854 free | solid 140-320@9987 free | solid 26-96@10185 free | solid 30-150@10466 free | solid 882-1066@9962 free
+easy:12: plat 163->163 removed 2 added 2 secsSame true other []
+  removed: solid 332-563@3602 THROW | solid 515-651@3466 free
+  added:   solid 383-651@3466 free | solid 332-449@3602 free
+easy:13: plat 189->189 removed 3 added 3 secsSame true other []
+  removed: solid 247-559@5674 THROW | solid 612-956@10139 THROW | solid 222-402@10031 free
+  added:   solid 359-539@5680 free | solid 612-792@10031 free | solid 222-612@10031 free
+easy:14: plat 188->186 removed 4 added 2 secsSame true other []
+  removed: solid 645-761@2820 free | solid 595-775@5665 free | solid 603-875@2959 THROW | solid 780-889@5849 THROW
+  added:   solid 645-721@2820 free | solid 595-755@5665 free
+easy:16: plat 178->183 removed 8 added 13 secsSame true other []
+  removed: solid 213-552@2722 THROW | solid 275-643@4004 THROW | solid 228-604@7048 THROW | solid 624-758@8410 free | solid 774-954@2728 free | solid 913-1093@4010 free | solid 879-1059@7054 free | solid 635-872@8549 THROW
+  added:   solid 372-552@2614 free | solid 463-643@3896 free | solid 424-604@6940 free | solid 624-748@8410 free | solid 552-954@2614 free | solid 643-1093@3896 free | solid 604-1059@6940 free | solid 878-1058@2787 free | solid 1027-1207@4029 free | solid 993-1173@7073 free | solid 1207-1280@4029 free | solid 1173-1280@7073 free | solid 213-372@2722 free
+easy:21: plat 174->176 removed 6 added 8 secsSame true other []
+  removed: solid 582-941@6201 THROW | solid 264-632@9576 THROW | solid 282-462@6093 free | solid 868-1048@9582 free | solid 1048-1180@9582 free | solid 1180-1280@9582 free
+  added:   solid 582-762@6093 free | solid 762-891@6093 free | solid 452-632@9468 free | solid 282-582@6093 free | solid 632-998@9468 free | solid 865-1102@9649 free | solid 998-1180@9468 free | solid 1180-1280@9468 free
+keys id,x,y,width,height,type,style

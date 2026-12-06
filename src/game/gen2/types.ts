@@ -18,6 +18,7 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { ProtoExtras } from '../protoStage.ts';
 import type { NodeAsks } from './nodeAsks.ts';
 import type { Zone } from '../zones.ts';
+import type { WorldVerdict } from './worldVerdicts.ts';
 import type { ClockDef } from '../stageKit.types.ts';
 import type { Collectible, Enemy, EnemyType, LevelConfig, ObjectiveType, Platform, Vine } from '../types.ts';
 import type { Rng } from './variety.ts';
@@ -124,6 +125,9 @@ export interface WorldManifest {
   ground: { y: number; bankH: number; style: NonNullable<Platform['style']>; look?: 'bough' };
   /** a fall: soft pits (a mossy floor and a step out: a miss costs a climb), water (a life), or nothing (a life) */
   pit: PitKind;
+  /** the world's own hazards and named clocks a node code may ask (`:#id`, `:#id@clock`; nodeAsks.ts hazardRegistry, ENG-ASKS R-165.501):
+   *  each row names the bricks that lay it and the zone the built stage holds. None: only the four falls */
+  hazards?: readonly import('./nodeAsks.ts').HazardDef[];
   /** how deep a soft pit's floor lies under its lips at most (px): a pit too narrow for wide steps out is shallower, its floor one
    *  plain hop under the far lip (pipeline pitSteps: every dip has a one-jump way out, every step a tread a thumb can land on) */
   pitDepth: number;
@@ -131,6 +135,14 @@ export interface WorldManifest {
    *  world's pit rules, never a world number): today only World 1's, 'w1Pits' (w1Pits.ts paints a soft pit's floor, a marked fall as a
    *  drop and a hollow's hurt floor as the thorn bed, hurtFloor.art 'w1-thorn'). Absent, nothing paints a pit floor */
   pitPainter?: 'w1Pits';
+  /** how a RATED node's bag is drawn (pipeline.ts choose; ENG-31FIX 12-05, the lead's ruling (c)). 'leaveOne': the bag draws one fewer
+   *  than the node's live candidates, three at the most and one at the least, so the bag and not the nearest-first sort decides between
+   *  two or three (3-1's kit: World 3's one root down was never dealt beside its two roots). Absent: three draws. The KIT declares it because
+   *  a proven list's seeds must roll their listed plans (seedList.ts seedListBreaches): a kit that changes its draw re-proves its lists */
+  ratedDraws?: 'leaveOne';
+  /** the world's own judges (R-165.537, worldVerdicts.ts WORLD_VERDICTS): every judge named here runs on every roll, on its own setting,
+   *  into gen2.errors (World 3: its dark brick's and its moon's). Absent, the world has none of its own */
+  verdicts?: readonly WorldVerdict[];
   /**
    * World 1's floor families (the planner's floor road, engine-floorroad 4fd9e992; the designer's floor ruling, WORLD-RULEBOOK 9a22b846):
    * each roll draws a hop family by weight. A hop roll (h >= `hopRoll`) keeps every soft pit's floor `shallow` under its lips and leans
@@ -301,10 +313,13 @@ export type PlaceRule =
   /** `gapPx` (the designer's pixel bands, 11-06: a double's TEACH 195-205, its TEST 205-230): the gap laid in this band exactly, in place of
    *  `share`, never scaled by the roll's tempo or the jump's reach; a band past the reach fails the section by name */
   /** `hurt` (a jump, double or pit place): the gap is a HOLLOW with the world's hurt floor under it (WorldManifest.hurtFloor), no steps out */
-  | { kind: 'jump' | 'double'; after: string; dy?: Range; share?: Range; gapPx?: [number, number]; water?: boolean; soft?: boolean; hurt?: boolean; floor?: string }
+  /** `dyPx` (R-165.612, gapPx's twin; a down tower's declared drops and puff shelves): the drop (+) or rise (-) laid in this pixel band
+   *  exactly, in place of `dy` (never both), never scaled by the roll's tempo; a band past the rise's cap fails the section by name */
+  | { kind: 'jump' | 'double'; after: string; dy?: Range; dyPx?: [number, number]; share?: Range; gapPx?: [number, number]; water?: boolean; soft?: boolean; hurt?: boolean; floor?: string }
   | { kind: 'pit'; after: string; jump: 'jump' | 'double' | 'glide'; share?: Range; gapPx?: [number, number]; water?: boolean; soft?: boolean; hurt?: boolean }
   | { kind: 'on'; on: string; at: Range; h: Range }
-  | { kind: 'over'; on: string; at: Range; dy: Range }
+  /** `hurt` (R-165.604 (b), 3-1.md :30): the shelf's top is the world's hurt floor, laid as a hollow's bed is (lips, zone; Easy its soft look) */
+  | { kind: 'over'; on: string; at: Range; dy: Range; hurt?: boolean }
   /** `share` (a liana `after` a liana: a chain, ENG-S5): where along the band of anchors whose chain window is LIANA.window or more */
   | { kind: 'swing'; after: string; top?: Range; reach?: Range; amp?: Range; period?: Range; grip?: LianaGrip; len?: Range; share?: Range }
   /** `window` (a perch past a liana): the release window its band must leave on each setting (s), over LIANA.window's floor: World 1's
@@ -313,6 +328,15 @@ export type PlaceRule =
    *  in World 1); Easy keeps the soft pit, its stair back up to the take-off (1-6.md: "Easy: moss under every chain") */
   | { kind: 'land'; after: string; dy?: Range; share?: Range; water?: boolean; soft?: boolean; hurt?: boolean; window?: { normal?: number; easy?: number } }
   | { kind: 'climb'; on: string; at: Range; h: Range }
+  /** a ROOF ROOT (ENG-ROOT; 3-2.md NEW 2, R-165.452): a root hung `up` px over the walkable piece `on` (no posts: both its ends go into the
+   *  roof's rock), `len` px long, from `at` along that piece, its whole length over it (never over a gap: walk under it, or hang and creep).
+   *  The piece IS the root (shape 'vine', w its length): laid as a Rope with look 'root' and the root's own creep, ROOT_SPEED (rope.ts),
+   *  never a platform. `up` by setting (3-2.md: Normal 190, a held jump catches; Easy 170, a tap does). `patches`: fixed glowworm patches on
+   *  it, each `at` (0-1) along the root with its ring `r` by setting (3-2.md: Normal r 90, Easy r 60), `normalOnly` left out of Easy; each
+   *  is a light of the dark zone over it ('lit = seen': in its ring the ocelot sees him at any height). A patch under no dark zone fails the
+   *  stage by name (gen2/dark.ts rootPatches) */
+  | { kind: 'root'; on: string; at: Range; len: Range; up: { normal: number; easy: number };
+      patches?: ReadonlyArray<{ at: number; r: { normal: number; easy: number }; normalOnly?: boolean }> }
   | { kind: 'rope'; after: string; gap: Range; soft?: boolean;
       /** the rope is a try-it, never the way (a stage laid before the Shimmy skill is his, or a second road): its pit is soft with the
        *  plain steps out the far side, so he can always walk down and through, and the rope is hung `required: false` */
@@ -435,6 +459,10 @@ export interface Socket {
   link?: string;
   /** enemy sockets: the most threat it may take */
   maxThreat?: number;
+  /** enemy sockets: the stretch of its piece its animal may patrol (0 left end, 1 right end; flips with a mirrored section). Unset:
+   *  the piece's whole free run. A kit bounds a watcher this way so its patrol and its sight stay inside what the section asks
+   *  (a roof root's ends outside the floor's watch, ENG-ROOT) */
+  patch?: [number, number];
   /** a socket the roll may leave empty (0..1 chance of filling); required sockets have none */
   chance?: number;
   /** on Easy: keep it, drop it, or keep it softened (a slower creature, a longer tell). All three still answer to Easy's count cut
@@ -490,11 +518,24 @@ export interface LocalRoomSpec extends Omit<RoomSpec, 'left' | 'right' | 'beyond
  *          the take-off lip to the landing with a pad on each side, blowing `dir` (a tailwind, +1, by default: it carries a glide further,
  *          and levelCheck's headwind rule would refuse a glide's gap); `idle` the lull between gusts (s, never under 2), `force` px/s
  *          (<= 160, levelCheck). Its beat is the gust (beats.ts 'wind gust')
+ *   spore  World 3's spore puff on the piece `on` (ENG-SPORE, R-165.449): zones.ts's spore cloud over the piece, its mushroom at the
+ *          piece's middle, on zones.ts SPORE's beat (3-1: 6.4 s, warn 1.0, active 2.2; `period`/`active` override it, the warn never
+ *          under levelCheck's 0.9). In a glowworms' dark (gen2/dark.ts) the puff is that piece's light: it glows over warn + active (a
+ *          clocked light, ADR-004), so a drop onto it is made on its light. Its beat on the clock is rolled per use
  * Nothing stands or flies inside a zone (no animal, no flag: levelCheck), so creature sockets and flags inside one stay empty.
  */
 export type SectionZone =
   | { kind: 'tide'; on: string; low?: Range; warn?: number; active?: number; force?: number }
-  | { kind: 'wind'; on: string; dir?: 1 | -1; idle?: Range; active?: number; force?: number };
+  /** (`span`: the patch's share of its piece, [from, to] in 0..1 along it; none, the whole piece. A patch on part of a floor lets an
+   *  animal stand on the rest and walk its round onto the patch: 3-3's lure, predators/lure.ts) */
+  | { kind: 'spore'; on: string; period?: number; warn?: number; active?: number; span?: [number, number] }
+  | { kind: 'wind'; on: string; dir?: 1 | -1; idle?: Range; active?: number; force?: number }
+  /** World 3's moon (3-4, ENG-MOON; moon.ts): `n` MOONFLOWER steps laid by the moon itself over the far end of the stone `on` (its own
+   *  storey's stone, so a closing flower drops him onto it), each `w` wide, `step` px on from the last and `rise` px up, exactly (no
+   *  tempo: 3-4.md's stair is flown at 100 on 120). The beam opens them: `rest` it rests on them (the teach: open and staying open),
+   *  `swing` it swings to the far wall `far` px across (+ right, mirrored with the section) and back, `rise` its band climbs the wall
+   *  over them. Its numbers are moon.ts MOON's, per setting */
+  | { kind: 'moon'; on: string; n: number; rise: number; step: number; w: number; band: 'rest' | 'swing' | 'rise'; far?: number };
 
 /** a tide zone's defaults (zones.ts tideRecipes): a long low spell, a rise you can see coming, high water */
 export const TIDE = { low: [5.6, 7.0], warn: 1.8, active: 2.2, force: 190 } as const;
@@ -544,6 +585,12 @@ export interface SectionTemplate {
   exit: { piece: string; kind: PortKind };
   /** about how far the exit sits above (negative) or below the entry: what the corridor clamp steers by */
   exitDy: number;
+  /** a DESIGNED drop (ENG-DROP, R-165.562): the px its exit falls under its entry on purpose (3-5's 400 px walk-off onto moss). The run
+   *  lay lays it past the corridor's floor: its landing at its own depth, and the run's ground and corridor follow from there
+   *  (pipeline.ts layStage). Laid only on a run, never in a tower, and only where the landing is in view before the fall (the camera's
+   *  own look, cameraFollow.ts landingAhead, finds it from the lip; nothing lies across the fall); otherwise refused by name. A section
+   *  without it keeps the corridor as before */
+  drop?: number;
   sockets: Socket[];
   /**
    * Spelunky's sub-blocks (A5): a stretch of the section with several authored versions, one rolled per use (2 sub-blocks of 3
@@ -823,7 +870,7 @@ export interface PlacedSection {
   /** its hanging pieces (lianas and climbing vines), by key; a liana carries its own swing */
   vines: Array<{ key: string; vine: Vine; swing?: LianaSwing; window?: number; gap?: [number, number] }>;
   /** the sockets resolved to world points (filled in pass 4) */
-  sockets: Array<{ socket: Socket; x: number; y: number; piece: Platform }>;
+  sockets: Array<{ socket: Socket; x: number; y: number; piece: Platform; patch?: [number, number] }>;
   room?: RoomSpec;
   beats: Array<{ x: number; letter: SectionBeat['letter']; /** a designed group's key (Socket.group): its own animals keep no gap to it */ group?: string }>;
   /** the seconds the time model expects (the walk plus extraSeconds) */
@@ -950,8 +997,9 @@ export interface Gen2Meta {
    *  walks): what "how far along" means where x runs both ways, read by the flags, the opening, the clock and the time model */
   tower?: { flow: 'up' | 'down' | 'legs'; /** a stage of LEGS (flow 'legs', R-165.196): each leg as laid, in order */ legs?: import('./legs.ts').LaidLeg[]; width: number; floorY: number; runouts: number; /** each storey join that climbs or comes down: its vine's x and the heights it joins */ turns: Array<{ x: number; from: number; to: number }>; /** its sealed pieces' platform ids (SectionPiece.sealed), when it has any */ sealed?: number[]; /** each sealed piece's own section's platform ids, and the lay's own wood (tower.ts towerGateRoofs) */ gates?: Array<{ id: number; own: number[] }>; lay?: number[]; route: import('./tower.ts').Route };
   /** a stage that lays a hurt floor (WorldManifest.hurtFloor): its row's lesson and clearStart, and `shown`, the END x of the lesson's
-   *  showing piece (the piece keyed `show` in the laid section whose `teaches` is the lesson) when one is laid: `hazard.untaught` reads it */
-  hurt?: { lesson: string; clearStart: number; shown?: number };
+   *  showing piece (the piece keyed `show` in the laid section whose `teaches` is the lesson) when one is laid: `hazard.untaught` reads it.
+   *  `show`, on a stage laid as a tower only: that piece's span and top, so the rule can place its end ALONG THE WAY (x runs both ways) */
+  hurt?: { lesson: string; clearStart: number; shown?: number; show?: { x0: number; x1: number; y: number } };
   /** each node as laid, for the gates that read the built stage (V18's nodePieces.ts, the stills spots): its token, the x-range its
    *  sections cover, its first block's landing x (NODES.md §8.7) when it has one, and a twist's two answers (B5) */
   nodes?: Array<{ token: string; x0: number; x1: number; block?: number; moves?: Array<'double' | 'bounce'> }>;

@@ -1,0 +1,34 @@
+R1 normal 1: REFUSED beats 0/14 codeErrors 0  laid=undefined
+    flags: 4087 px of way apart after the flag at x 981, y 3921 (900-4000)
+R1 easy 1: REFUSED beats 0/14 codeErrors 0  laid=undefined
+    flags: 4087 px of way apart after the flag at x 981, y 3921 (900-4000)
+    flags: 4480 px of way apart after the flag at x 667, y 1162 (900-4000)
+    flags: 4689 px of way apart after the flag at x 936, y 3921 (900-4000)
+R1 normal 2: clean beats 0/14 codeErrors 0  laid=undefined
+R1 easy 2: REFUSED beats 0/14 codeErrors 0  laid=undefined
+    flags: 5228 px of way apart after the flag at x 688, y 3460 (900-4000)
+    flags: 4807 px of way apart after the flag at x 408, y 6408 (900-4000)
+R1 normal 3: clean beats 0/14 codeErrors 0  laid=undefined
+R1 easy 3: clean beats 0/14 codeErrors 0  laid=undefined
+R1 normal 4: clean beats 0/14 codeErrors 0  laid=undefined
+R1 easy 4: REFUSED beats 0/14 codeErrors 0  laid=undefined
+    flags: 5560 px of way apart after the flag at x 720, y 3660 (900-4000)
+    flags: 4971 px of way apart after the flag at x 1026, y 6772 (900-4000)
+R1 normal 5: REFUSED beats 0/14 codeErrors 0  laid=undefined
+    flags: the last 2851 px of way from the exit (within 2000)
+R1 easy 5: REFUSED beats 0/14 codeErrors 0  laid=undefined
+    flags: the last 2851 px of way from the exit (within 2000)
+R1 normal 6: clean beats 0/14 codeErrors 0  laid=undefined
+R1 easy 6: clean beats 0/14 codeErrors 0  laid=undefined
+R1 normal 7: clean beats 0/14 codeErrors 0  laid=undefined
+R1 easy 7: REFUSED beats 0/14 codeErrors 0  laid=undefined
+    flags: 4566 px of way apart after the flag at x 1119, y 3831 (900-4000)
+    flags: the last 2505 px of way from the exit (within 2000)
+R1 normal 8: REFUSED beats 0/14 codeErrors 0  laid=undefined
+    flags: 5035 px of way apart after the flag at x 324, y 3817 (900-4000)
+    flags: 5863 px of way apart after the flag at x 409, y 6747 (900-4000)
+R1 easy 8: REFUSED beats 0/14 codeErrors 0  laid=undefined
+    flags: 5035 px of way apart after the flag at x 324, y 3817 (900-4000)
+    flags: 5863 px of way apart after the flag at x 409, y 6747 (900-4000)
+    flags: the last 3297 px of way from the exit (within 2000)
+R1 COUNTS: 16 rolls, 7 clean, 9 refused, 0/16 with every beat laid as asked

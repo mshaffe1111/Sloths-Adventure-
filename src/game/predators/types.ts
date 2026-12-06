@@ -177,6 +177,10 @@ export interface Post {
   /** the ends of its ground or its stretch */
   minX: number;
   maxX: number;
+  /** the ends of the floor it stands on (the one piece under it): a bell's call walks it along its floor past its round's ends, never off
+   *  it (THE CALL's rule, ENG-LINE31-k: the animal is only ever CALLED into the cloud). Unset: the call stays on its round */
+  floorMinX?: number;
+  floorMaxX?: number;
   facing?: 1 | -1;
   asleep?: boolean;
   /** left out on Easy (Easy has fewer) */
@@ -208,6 +212,11 @@ export interface PredatorState extends Listener {
   homeY: number;
   minX: number;
   maxX: number;
+  /** the ends of the floor it stands on (Post.floorMinX/floorMaxX): where a bell's call may walk it */
+  floorMinX?: number;
+  floorMaxX?: number;
+  /** drawn by a bell (a call): it walks to the bell along its floor, past its round's ends (core.ts drawn) */
+  called?: boolean;
   /** a sweeper's eye (its shadow, its gaze): where it looks from. Everything else looks from its body */
   eyeX: number;
   /** where the act is going: set when the tell begins and not changed after, so a dodge is a dodge (but an act that aims 'him' follows him) */
@@ -262,6 +271,9 @@ export interface Prey {
   moving?: boolean;
   /** hanging from a rope by his hands (castPlay.ts CastHero.hanging): a kind with a leap answers him with it. Unset: not hanging */
   hanging?: boolean;
+  /** inside a lit light's ring (zones.ts litRing; 'lit = seen', 3-2.md NEW 1, R-165.529): seen at any height over its feet (core.ts upOf).
+   *  Unset: dark, today's sight. The ONE definition: ENG-LIGHT's carried light (3-6, 3-9) feeds this same field, never a second one */
+  lit?: boolean;
 }
 
 /** one fixed step of the stage, as a predator sees it */

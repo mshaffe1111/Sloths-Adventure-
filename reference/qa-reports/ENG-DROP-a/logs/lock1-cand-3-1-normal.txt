@@ -1,0 +1,8 @@
+lock1 3-1 normal 1: ERROR gen2 3-1 (normal): no seed of 24 from 4 builds cleanly (the first: verdict hazard.untaught (normal): a hurt drop at x 58
+EXIT 0 v1
+lock1 3-1 normal 2: ERROR gen2 3-1 (normal): no seed of 24 from 7 builds cleanly (the first: verdict hazard.untaught (normal): a hurt drop at x 57
+EXIT 0 v2
+lock1 3-1 normal 3: ERROR gen2 3-1 (normal): no seed of 24 from 8 builds cleanly (the first: verdict hazard.untaught (normal): a hurt drop at x 57
+EXIT 0 v3
+lock1 3-1 normal 4: ERROR gen2 3-1 (normal): no seed of 24 from 9 builds cleanly (the first: verdict hazard.untaught (normal): a hurt drop at x 60
+EXIT 0 v4

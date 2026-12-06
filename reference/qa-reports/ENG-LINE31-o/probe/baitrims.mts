@@ -1,0 +1,10 @@
+const root = process.argv[2];
+await import(root + '/src/game/headlessDom.ts');
+const h = await import(root + '/src/game/gen2/lureHarness.ts');
+const d = await import(root + '/src/game/gen2/dark.ts');
+const { st } = h.baitBuilt();
+const f = (r: any) => `${r.piece}:${r.dir}@${Math.round(r.x ?? 0)},${Math.round(r.y ?? 0)} light ${r.light ? (r.light.clock ? 'clock' : r.light.sleep ? 'sleep' : 'lit') : '-'}`;
+const a = d.darkRims({ platforms: st.platforms, zones: st.zones }).map(f), b = d.darkRims(st).map(f);
+console.log('nocfg', a.length, 'cfg', b.length, 'width', st.config.levelWidth);
+console.log('LOST', a.filter((x: string) => !b.includes(x)).join(' | '));
+const p = st.proto.cast.lures[0]; console.log('patch', Math.round(p.x), Math.round(p.y), 'zones', (st.zones ?? []).map((z: any) => z.kind + ' ' + Math.round(z.x) + '-' + Math.round(z.x + z.w)).join(', '));

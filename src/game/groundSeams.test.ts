@@ -210,16 +210,72 @@ test('a sheet arriving in play never throws the painted ground away: the squares
     assert.equal(whole, 8, 'all 8 squares painted and drawn before the sheet arrives');
     // (a sheet nothing in the ground uses arrives)
     sheetEpoch.n++;
-    for (let f = 0; f < 4; f++) {
+    // (the 8 in view are painted again in three frames, 3 a frame; then the ring of squares kept painted just outside the view
+    //  (drawGroundChunks: 16 here) follows with the same budget, and once it is whole nothing is painted again)
+    const paintedAt: number[] = [];
+    for (let f = 0; f < 14; f++) {
       recs.length = 0;
       drawProtoScene(main, plats, [], [], 0, view, st);
       const live = recs.filter((r) => r.into === 'main' && soil(r)).length;
       assert.equal(live, 0, `frame ${f} after the sheet: ${live} soil tiles drawn live (the squares were thrown away)`);
       assert.equal(recs.filter(square).length, 8, `frame ${f} after the sheet: every square still drawn`);
       const painted = recs.filter((r) => r.into !== 'main' && soil(r)).length;
+      paintedAt.push(painted);
       if (f < 2) assert.ok(painted > 0, `frame ${f}: squares painted again (with the sheet)`);
-      if (f === 3) assert.equal(painted, 0, 'all painted again by the third frame, then left alone');
     }
+    // (8 in view and 16 around them at 3 a frame is 8 frames at the most; the last frames paint nothing)
+    assert.ok(paintedAt.slice(9).every((n) => n === 0), `all painted again within nine frames, then left alone: soil draws into squares a frame ${paintedAt.join(' ')}`);
+  } finally {
+    restore();
+  }
+});
+
+// ENG-DRAW31 (the draw check on 3-1's listed layout 6, the sky, sideways: 10 gradients a frame > 2 and 8.34 screens > 7.5): a row of
+// squares is wider than the 3 a frame may paint, so a row that scrolled into view unpainted put the WHOLE ground on the screen live for
+// that frame, every time the view crossed a row. The squares just outside the view are painted ahead of it now.
+test('THE RING: the squares just outside the view are painted ahead of it, so a row that scrolls in is drawn from its squares, never live; only a jump of the view past the ring finds squares missing', async () => {
+  const { recs, sheets, ctx2d, restore } = stubArt();
+  try {
+    const { drawProtoScene, protoArtReady, setKitWorld } = await import('./protoArt.ts');
+    const { warmGround } = await import('./groundPaint.ts');
+    setKitWorld(1);
+    warmGround(1);
+    protoArtReady();
+    for (let i = 0; i < 20 && !(protoArtReady() && warmGround(1)); i++) await new Promise((r) => setTimeout(r, 5));
+    assert.ok(protoArtReady() && warmGround(1), 'the stubbed sheets loaded');
+    // (a view of 4 x 2 squares over two deep banks: a row is 4 squares, one more than a frame paints)
+    const plats = [P(10000, 10700, 1400, { height: 3000 }), P(10700, 11400, 1450, { height: 3000 })];
+    const main = ctx2d('main', { width: 1100, height: 540 }) as unknown as CanvasRenderingContext2D;
+    const st = { brokeAt: new Map(), movedAt: new Map() };
+    const fill = GROUND_FRAMES[1].fills;
+    const soil = (r: Rec) => sheets.includes(r.src as object) && r.a.length === 8 && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h);
+    const square = (r: Rec) => r.into === 'main' && typeof r.src === 'object' && r.src !== null && 'getContext' in (r.src as object);
+    /** one frame with the view's top at `y0` (world): the soil tiles drawn live, the squares drawn, the soil painted into squares */
+    const frame = (y0: number) => {
+      main.setTransform(2, 0, 0, 2, -10240 * 2, -y0 * 2);
+      recs.length = 0;
+      drawProtoScene(main, plats, [], [], 0, { x0: 10240, x1: 11263, y0, y1: y0 + 511 }, st);
+      return { live: recs.filter((r) => r.into === 'main' && soil(r)).length, squares: recs.filter(square).length, painted: recs.filter((r) => r.into !== 'main' && soil(r)).length };
+    };
+    // (he stands: the view's 8 squares, then its ring, are painted, and then nothing more)
+    const still: number[] = [];
+    for (let f = 0; f < 14; f++) still.push(frame(1280).painted);
+    assert.ok(still[3] > 0, `the ring is painted after the view's own squares: soil painted into squares a frame ${still.join(' ')}`);
+    assert.ok(still.slice(9).every((n) => n === 0), `a whole ring is not painted again: ${still.join(' ')}`);
+    // (the view scrolls DOWN a row at a time, a frame apart: every row comes in already painted)
+    let rows = 0;
+    for (let y0 = 1280 + 256; y0 <= 1280 + 256 * 6; y0 += 256) {
+      for (let f = 0; f < 3; f++) {
+        const r = frame(y0);
+        assert.equal(r.live, 0, `the view's top at ${y0}, frame ${f}: ${r.live} soil tiles drawn live (a row scrolled in unpainted)`);
+        assert.equal(r.squares, 8, `the view's top at ${y0}, frame ${f}: ${r.squares} of 8 squares drawn`);
+      }
+      rows++;
+    }
+    assert.equal(rows, 6);
+    // (the limit, named: a JUMP of the view past its ring finds squares nobody painted, and that frame is drawn live as it always was)
+    const jump = frame(1280 + 256 * 12);
+    assert.ok(jump.live > 0 && jump.squares < 8, `a jump of six rows: ${jump.live} soil tiles live, ${jump.squares} squares drawn`);
   } finally {
     restore();
   }
@@ -325,5 +381,102 @@ test('every ground lip, in every world, is sampled clear of the soil row packed 
     }
   } finally {
     G.Image = wasImage;
+  }
+});
+
+// R-165.650 (ENG-W3LOOK-e's skydraw: 3-1's glowworm sky, upright, 23.8 gradients a frame against 2): the ground's and the bank wall's squares
+// were keyed on the screen scale, so an eased zoom threw every square away each frame and the code painter drew the whole ground live.
+// Across any scale change, a square that has a tile at any scale is drawn from it (scaled), never by the code painter; the squares are
+// painted again at the new scale within the budget once the zoom holds.
+test('a zooming camera keeps the painted ground: across a scale change no square with an older tile is drawn by the code painter, and the squares are painted again at the new scale once the zoom holds (R-165.650)', async () => {
+  const { recs, sheets, ctx2d, restore } = stubArt();
+  try {
+    const { drawProtoScene, protoArtReady, setKitWorld, setDepthView } = await import('./protoArt.ts');
+    const { warmGround } = await import('./groundPaint.ts');
+    setKitWorld(1);
+    warmGround(1);
+    protoArtReady();
+    for (let i = 0; i < 20 && !(protoArtReady() && warmGround(1)); i++) await new Promise((r) => setTimeout(r, 5));
+    assert.ok(protoArtReady() && warmGround(1), 'the stubbed sheets loaded');
+    const plats = [P(20240, 20940, 1400, { height: 600 }), P(20940, 21640, 1450, { height: 600 })];
+    const main = ctx2d('main', { width: 1100, height: 540 }) as unknown as CanvasRenderingContext2D;
+    const view = { x0: 20480, x1: 21503, y0: 1280, y1: 1791 };
+    const st = { brokeAt: new Map(), movedAt: new Map() };
+    const fill = GROUND_FRAMES[1].fills;
+    const soil = (r: Rec) => sheets.includes(r.src as object) && r.a.length === 8 && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h);
+    const square = (r: Rec) => r.into === 'main' && typeof r.src === 'object' && r.src !== null && 'getContext' in (r.src as object);
+    // (as the engine draws: the view's height in world units, the soil's darkening laid out for it, follows the zoom: engine.ts setDepthView)
+    const at = (s: number) => {
+      main.setTransform(s, 0, 0, s, -20480 * s, -1280 * s);
+      setDepthView(1080 / s);
+    };
+    at(2);
+    for (let i = 0; i < 6; i++) drawProtoScene(main, plats, [], [], 0, view, st);
+    recs.length = 0;
+    drawProtoScene(main, plats, [], [], 0, view, st);
+    assert.equal(recs.filter(square).length, 8, 'all 8 squares painted and drawn at 2x');
+    assert.equal(recs.filter((r) => r.into === 'main' && soil(r)).length, 0, 'nothing live at 2x once painted');
+    // (the sky's pull: an eased zoom, a new scale every frame for 12 frames, then held for 12)
+    for (let f = 0; f < 24; f++) {
+      const s = f < 12 ? 2 + 0.3 * Math.sin((Math.PI / 2) * ((f + 1) / 12)) : 2.3;
+      at(s);
+      recs.length = 0;
+      drawProtoScene(main, plats, [], [], 0, view, st);
+      const live = recs.filter((r) => r.into === 'main' && soil(r)).length;
+      assert.equal(live, 0, `zoom frame ${f} (scale ${s.toFixed(4)}): ${live} soil tiles drawn live by the code painter over squares that have a tile`);
+      assert.equal(recs.filter(square).length, 8, `zoom frame ${f}: every square drawn from its tile`);
+      if (f === 23) {
+        // (held for 12 frames: every square painted again at 2.3, its source rect at 2.3)
+        const sq = recs.filter(square);
+        for (const r of sq) assert.ok(Math.abs(r.a[2] - 256 * 2.3) < 1e-6, `a square drawn from a tile of scale ${(r.a[2] / 256).toFixed(4)} after the zoom held`);
+      }
+    }
+    // (zooming out shows 8 new squares, more than a frame paints: the 8 painted ones are still drawn from their tiles, only the new ones live)
+    at(1.6);
+    recs.length = 0;
+    drawProtoScene(main, plats, [], [], 0, { x0: 20480 - 512, x1: 21503 + 512, y0: 1280, y1: 1791 }, st);
+    const kept = recs.filter(square).filter((r) => r.a[4] >= 20480 && r.a[4] < 21504).length;
+    assert.equal(kept, 8, `the frame the view widened past the budget: ${kept} of the 8 painted squares drawn from their tiles (the rest drawn live)`);
+  } finally {
+    restore();
+  }
+});
+
+test("a zooming camera keeps the painted bank wall (2-6's): across a scale change no square with an older tile is drawn by the code painter (R-165.650)", async () => {
+  const { recs, sheets, ctx2d, restore } = stubArt();
+  try {
+    const { drawEarthWall, protoArtReady, setKitWorld } = await import('./protoArt.ts');
+    const { warmGround } = await import('./groundPaint.ts');
+    setKitWorld(2);
+    warmGround(2);
+    protoArtReady();
+    for (let i = 0; i < 20 && !(protoArtReady() && warmGround(2)); i++) await new Promise((r) => setTimeout(r, 5));
+    assert.ok(protoArtReady() && warmGround(2), 'the stubbed sheets loaded');
+    const wall = { x0: 30000, x1: 32000, top: 1000, bottom: 3000 };
+    const main = ctx2d('main', { width: 1100, height: 540 }) as unknown as CanvasRenderingContext2D;
+    const view = { x0: 30240, x1: 31263, y0: 1280, y1: 1791 };
+    const fill = GROUND_FRAMES[2].fills;
+    const soil = (r: Rec) => sheets.includes(r.src as object) && r.a.length === 8 && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h);
+    const square = (r: Rec) => r.into === 'main' && typeof r.src === 'object' && r.src !== null && 'getContext' in (r.src as object);
+    const at = (s: number) => main.setTransform(s, 0, 0, s, -30240 * s, -1280 * s);
+    at(2);
+    for (let i = 0; i < 6; i++) drawEarthWall(main, wall, view);
+    recs.length = 0;
+    drawEarthWall(main, wall, view);
+    const whole = recs.filter(square).length;
+    assert.ok(whole >= 8, `${whole} wall squares drawn at 2x`);
+    assert.equal(recs.filter((r) => r.into === 'main' && soil(r)).length, 0, 'nothing live at 2x once painted');
+    for (let f = 0; f < 24; f++) {
+      const s = f < 12 ? 2 + 0.3 * Math.sin((Math.PI / 2) * ((f + 1) / 12)) : 2.3;
+      at(s);
+      recs.length = 0;
+      drawEarthWall(main, wall, view);
+      const live = recs.filter((r) => r.into === 'main' && soil(r)).length;
+      assert.equal(live, 0, `zoom frame ${f} (scale ${s.toFixed(4)}): ${live} soil tiles drawn live by the code painter over wall squares that have a tile`);
+      assert.equal(recs.filter(square).length, whole, `zoom frame ${f}: every wall square drawn from its tile`);
+      if (f === 23) for (const r of recs.filter(square)) assert.ok(Math.abs(r.a[2] - 256 * 2.3) < 1e-6, `a wall square drawn from a tile of scale ${(r.a[2] / 256).toFixed(4)} after the zoom held`);
+    }
+  } finally {
+    restore();
   }
 });

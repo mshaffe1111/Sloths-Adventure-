@@ -1,0 +1,30 @@
+# python3 -I reference/qa-reports/ENG-EASY31-d/tools/reconcile.py <c: ENG-EASY31-c/logs/normal-movers-by-cause.txt> logs/movers-diff-3-1-kit-vs-kitmine.txt logs/normal-movers-by-cause.txt <c: movers-diff-3-1-kit-vs-kitfix.txt> logs/movers-3-1-kit-708789804.txt logs/movers-3-1-kitmine-050a645ff.txt <c: movers-3-1-kitfix-ce9cb7d33.txt>   (c's files from origin/t-eng-easy31-c 4c2c36f0c)
+# c's trees: kit 708789804 vs kit + ce9cb7d33 (origin/t-eng-easy31, rule 4d on BOTH settings). This box: kit 708789804 vs kit + ffa58eda4 (scratch merge 050a645ff, rule 4d on Easy only). The kit base runs are IDENTICAL: logs/movers-3-1-kit-708789804.txt == c's, all 398 lines (cmp).
+c's Normal movers 124 ((i) 18, (ii') 106); this box: fingerprint 123, trace 123
+
+c's 18 class (i) seeds, now (kit + ffa58eda4):
+   1: fingerprint MOVES (NORMAL REROLLED); trace (ii') GATE; Normal fp kit b0a8542f7056 | c kit+4d-both e9f48a94a8d8 | kit+4d-Easy e9f48a94a8d8
+   15: fingerprint MOVES (NORMAL REROLLED); trace (ii') GATE; Normal fp kit a49542954de4 | c kit+4d-both 104b54032351 | kit+4d-Easy e10ea1a687b8
+   27: fingerprint MOVES (NORMAL REROLLED); trace (ii') GATE; Normal fp kit 373c854bec11 | c kit+4d-both 8c0b771bbd85 | kit+4d-Easy 745bcee11307
+   31: fingerprint MOVES (NORMAL REROLLED); trace (ii') GATE; Normal fp kit 340cd9396f83 | c kit+4d-both f15f14c26e18 | kit+4d-Easy f15f14c26e18
+   32: fingerprint MOVES (NORMAL REROLLED); trace (ii') GATE; Normal fp kit 15e58e506242 | c kit+4d-both 0f0b07548020 | kit+4d-Easy 0f0b07548020
+   38: fingerprint MOVES (NORMAL RELAID); trace (ii') GATE; Normal fp kit a6f6cf63144a | c kit+4d-both 6cfaf4e28889 | kit+4d-Easy 6cfaf4e28889
+   54: fingerprint MOVES (NORMAL REROLLED); trace (ii') GATE indirect; Normal fp kit 5de071f205aa | c kit+4d-both 61d8de71719b | kit+4d-Easy 61d8de71719b
+   86: fingerprint MOVES (NORMAL REROLLED); trace (ii') GATE; Normal fp kit c6ecda901ff2 | c kit+4d-both 69868bb77ea6 | kit+4d-Easy 69868bb77ea6
+   96: fingerprint MOVES (NORMAL RELAID); trace (ii') GATE; Normal fp kit 3a3d20c2a202 | c kit+4d-both ef1856948699 | kit+4d-Easy ef1856948699
+   97: fingerprint MOVES (NORMAL RELAID); trace (ii') GATE; Normal fp kit ab6779f851e4 | c kit+4d-both 8c0b78715f2c | kit+4d-Easy 8c0b78715f2c
+   104: fingerprint MOVES (NORMAL RELAID); trace (ii') GATE; Normal fp kit 8a98b179e863 | c kit+4d-both 0e6906f1ceda | kit+4d-Easy 0e6906f1ceda
+   125: fingerprint MOVES (NORMAL REROLLED); trace (ii') GATE; Normal fp kit 90701ee5dc88 | c kit+4d-both 89b9ef30a58c | kit+4d-Easy 26b44dfa77e3
+   131: fingerprint MOVES (NORMAL RELAID); trace (ii') GATE indirect; Normal fp kit 83652d2ea4fc | c kit+4d-both 4c85b645a819 | kit+4d-Easy 11cca7a5b3db
+   146: fingerprint unmoved; trace unmoved; Normal fp kit 97f41ec71c95 | c kit+4d-both 8a962e1962bf | kit+4d-Easy 97f41ec71c95 (= kit)
+   170: fingerprint MOVES (NORMAL RELAID); trace (ii') GATE; Normal fp kit 5988c4af96a8 | c kit+4d-both 640d7af0cba0 | kit+4d-Easy 640d7af0cba0
+   174: fingerprint MOVES (NORMAL RELAID); trace (ii') GATE; Normal fp kit bfc2e0f510d2 | c kit+4d-both 65994f06680a | kit+4d-Easy 65994f06680a
+   180: fingerprint MOVES (NORMAL RELAID); trace (ii') GATE; Normal fp kit 63c83990943e | c kit+4d-both c07e81585f10 | kit+4d-Easy c07e81585f10
+   194: fingerprint MOVES (NORMAL REROLLED); trace (ii') GATE; Normal fp kit f6255e786c4b | c kit+4d-both 85203358b2e2 | kit+4d-Easy f2b39b5f88ab
+
+in c's (ii') but not a fingerprint mover here: []
+fingerprint movers here not in c's 124: []
+
+trace movers not fingerprint movers: []
+fingerprint movers not trace movers: []
+EXIT 0

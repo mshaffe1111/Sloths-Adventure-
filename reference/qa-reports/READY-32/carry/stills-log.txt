@@ -1,0 +1,11 @@
+3-2 land: BUILT travel undefined, flow right, seed 2, difficulty key null, enemies [[9531,"ocelot"],[15498,"ocelot"],[17346,"ocelot"],[21339,"ocelot"],[23292,"ocelot"],[25820,"ocelot"],[13568,"ocelot"],[16256,"ocelot"]]
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/carry/stills/3-2-s2-land-x760.png {"x":760,"y":586}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/carry/stills/3-2-s2-land-x1960.png {"x":1960,"y":637}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/carry/stills/3-2-s2-land-x13380.png {"x":13380,"y":574}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/carry/stills/3-2-s2-land-x13560.png {"x":13560,"y":574}
+3-2 port: BUILT travel undefined, flow right, seed 2, difficulty key null, enemies [[9531,"ocelot"],[15498,"ocelot"],[17346,"ocelot"],[21339,"ocelot"],[23292,"ocelot"],[25820,"ocelot"],[13568,"ocelot"],[16256,"ocelot"]]
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/carry/stills/3-2-s2-port-x760.png {"x":760,"y":586}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/carry/stills/3-2-s2-port-x1960.png {"x":1960,"y":637}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/carry/stills/3-2-s2-port-x13380.png {"x":13380,"y":574}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/carry/stills/3-2-s2-port-x13560.png {"x":13560,"y":574}
+EXIT 0

@@ -13,6 +13,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
 import type { KitPlay } from './puzzlePlay.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+
+// (this file plays the OLD hand-built 3-2's puzzle room (protoStage.ts) through the stage loader. 3-2 is now a direct level
+//  (direct/registry.ts, which the loader asks first), so here the old build is asked for by taking 3-2 out of the registry for this
+//  file's own process. The old build and these 3-2 cases are deleted together: reference/qa-reports/DIRECT-32/REPORT.md)
+delete DIRECT_LEVELS['3-2'];
 
 // (2-9's court gate went with its hand build, BUILD-29 11-26: the kit stage's own gated room stands in for it)
 for (const id of ['7-3', '3-2', 'kit', '6-7']) {

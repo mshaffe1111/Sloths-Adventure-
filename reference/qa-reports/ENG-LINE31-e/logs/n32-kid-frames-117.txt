@@ -1,0 +1,32 @@
+corners [{"x":345,"y":7919},{"x":416,"y":7919},{"x":454,"y":8059},{"x":661,"y":8059},{"x":1029,"y":8059},{"x":1055,"y":8059},{"x":1055,"y":8232},{"x":1135,"y":8232},{"x":1173,"y":8406},{"x":681,"y":8406},{"x":44,"y":8406}]
+P 49 solid 681 1075 8406 90
+P 50 solid 70 681 8406 24
+P 119 solid 211 391 8232 24
+P 120 solid 391 1143 8232 24
+P 122 solid 0 70 8406 24
+P 176 solid 24 204 8212 24
+P 177 solid 1075 1256 8406 24
+    f 116.93 878,8059 g1 vx268 pad {"right":true} meant {"right":true} on 48
+    f 116.97 887,8059 g1 vx285 pad {"right":true} meant {"right":true} on 48
+    f 117.00 896,8059 g1 vx268 pad {"right":true} meant {"right":true} on 48
+    f 117.03 906,8059 g1 vx285 pad {"right":true} meant {"right":true} on 48
+    f 117.07 915,8059 g1 vx268 pad {"right":true} meant {"right":true} on 48
+    f 117.10 924,8059 g1 vx285 pad {"right":true} meant {"right":true} on 48
+    f 117.13 933,8059 g1 vx268 pad {"right":true} meant {"right":true} on 48
+    f 117.17 943,8059 g1 vx285 pad {"right":true} meant {"right":true} on 48
+    f 117.20 952,8059 g1 vx268 pad {"right":true} meant {"right":true} on 48
+    f 117.23 961,8059 g1 vx285 pad {"right":true} meant {"right":true} on 48
+    f 117.27 970,8059 g1 vx268 pad {"right":true} meant {"right":true} on 48
+    f 117.30 975,8059 g1 vx154 pad {} meant {"left":true} on 48
+    f 117.33 977,8059 g1 vx41 pad {} meant {"left":true} on 48
+    f 117.37 977,8059 g1 vx0 pad {} meant {"left":true} on 48
+    f 117.40 977,8059 g1 vx0 pad {} meant {"left":true} on 48
+    f 117.43 977,8059 g1 vx0 pad {} meant {"left":true} on 48
+    f 117.47 977,8059 g1 vx0 pad {} meant {"left":true} on 48
+    f 117.50 977,8059 g1 vx0 pad {} meant {"left":true} on 48
+    f 117.53 977,8059 g1 vx0 pad {} meant {"left":true} on 48
+    f 117.57 977,8059 g1 vx0 pad {} meant {"left":true} on 48
+    f 117.60 977,8059 g1 vx0 pad {} meant {"left":true} on 48
+kid wall ms 14445 first on y 8232 at t 137.33 first on y 8406 at t 138.23 end y -1
+stuck [{"x":977,"y":8059,"t":117.3,"dur":20,"what":"the way on is 108 px down","step":null,"dip":null,"puzzle":false,"rescued":true}]
+last stuck [{"x":911,"y":6450,"t":78.3,"dur":20,"what":"in a dip 173 px deep, the way on is 111 px down","step":null,"dip":173,"puzzle":false,"rescued":true},{"x":977,"y":8059,"t":117.3,"dur":20,"what":"the way on is 108 px down","step":null,"dip":null,"puzzle":false,"rescued":true}]

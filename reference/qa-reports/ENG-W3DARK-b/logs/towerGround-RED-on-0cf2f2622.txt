@@ -1,0 +1,107 @@
+TAP version 13
+# Subtest: R-165.659: in a stacked down tower the lip and the deep floor are drawn: no soil from a bank over them covers the room over their tops
+not ok 1 - R-165.659: in a stacked down tower the lip and the deep floor are drawn: no soil from a bank over them covers the room over their tops
+  ---
+  duration_ms: 31.343021
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/ba5b129d-b9f2-59ff-9e6f-969c77871014/scratchpad/wt-pre/src/game/towerGround.test.ts:154:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the room over the lip
+    + actual - expected
+    
+    + [
+    +   'x 444 40 over y 1300',
+    +   'x 444 90 over y 1300',
+    +   'x 444 140 over y 1300',
+    +   'x 468 40 over y 1300',
+    +   'x 468 90 over y 1300',
+    +   'x 468 140 over y 1300',
+    +   'x 492 40 over y 1300',
+    +   'x 492 90 over y 1300',
+    +   'x 492 140 over y 1300',
+    +   'x 516 40 over y 1300',
+    +   'x 516 90 over y 1300',
+    +   'x 516 140 over y 1300',
+    +   'x 540 40 over y 1300',
+    +   'x 540 90 over y 1300',
+    +   'x 540 140 over y 1300',
+    +   'x 564 40 over y 1300',
+    +   'x 564 90 over y 1300',
+    +   'x 564 140 over y 1300',
+    +   'x 588 40 over y 1300',
+    +   'x 588 90 over y 1300',
+    +   'x 588 140 over y 1300',
+    +   'x 612 40 over y 1300',
+    +   'x 612 90 over y 1300',
+    +   'x 612 140 over y 1300',
+    +   'x 636 40 over y 1300',
+    +   'x 636 90 over y 1300',
+    +   'x 636 140 over y 1300',
+    +   'x 660 90 over y 1300',
+    +   'x 660 140 over y 1300'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'x 444 40 over y 1300'
+    1: 'x 444 90 over y 1300'
+    2: 'x 444 140 over y 1300'
+    3: 'x 468 40 over y 1300'
+    4: 'x 468 90 over y 1300'
+    5: 'x 468 140 over y 1300'
+    6: 'x 492 40 over y 1300'
+    7: 'x 492 90 over y 1300'
+    8: 'x 492 140 over y 1300'
+    9: 'x 516 40 over y 1300'
+    10: 'x 516 90 over y 1300'
+    11: 'x 516 140 over y 1300'
+    12: 'x 540 40 over y 1300'
+    13: 'x 540 90 over y 1300'
+    14: 'x 540 140 over y 1300'
+    15: 'x 564 40 over y 1300'
+    16: 'x 564 90 over y 1300'
+    17: 'x 564 140 over y 1300'
+    18: 'x 588 40 over y 1300'
+    19: 'x 588 90 over y 1300'
+    20: 'x 588 140 over y 1300'
+    21: 'x 612 40 over y 1300'
+    22: 'x 612 90 over y 1300'
+    23: 'x 612 140 over y 1300'
+    24: 'x 636 40 over y 1300'
+    25: 'x 636 90 over y 1300'
+    26: 'x 636 140 over y 1300'
+    27: 'x 660 90 over y 1300'
+    28: 'x 660 140 over y 1300'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/ba5b129d-b9f2-59ff-9e6f-969c77871014/scratchpad/wt-pre/src/game/towerGround.test.ts:156:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: R-165.659: every bank of the tower keeps its own earth under its top (a stop, not a hole); the spy sees soil where soil is
+ok 2 - R-165.659: every bank of the tower keeps its own earth under its top (a stop, not a hole); the spy sees soil where soil is
+  ---
+  duration_ms: 0.873922
+  type: 'test'
+  ...
+# Subtest: R-165.659: a horizontal stage is untouched: no bank over another, the floor and a step beside it run their soil on down out of sight
+ok 3 - R-165.659: a horizontal stage is untouched: no bank over another, the floor and a step beside it run their soil on down out of sight
+  ---
+  duration_ms: 6.302826
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 2
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 487.622907

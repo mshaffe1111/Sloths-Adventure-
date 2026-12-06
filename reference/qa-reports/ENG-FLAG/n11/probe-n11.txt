@@ -1,0 +1,19 @@
+# FLAGPROBE=1 SEEDS=1,2 r1count on 6faf6a11 + the marker + n11-probe.patch: late takedowns (pipeline.ts:3984 'taken' lines):
+0
+# n11's window at placement (spots within [s0-2400, s0+150]; ' IN <kind>' = in a keep-clear zone), distinct lines by count:
+     37 FLAGPROBE n11 s0 12706 its sections w3-31-shaft-drops[189/234/229/238] | sections in the 2400 before: n10:w3-cap-steps[125/176/265/70/172/271] | spots in window 4: 229-245@4442 s11457, 670-682@4394 s11848, 842-953@4544 s12220, 970-999@4849 s12801
+     36 FLAGPROBE n11 s0 15487 its sections w3-31-shaft-drops[190/232/232/231] | sections in the 2400 before: n10:w3-cap-down[121/353/70/207/326] | spots in window 4: 943-1055@5143 s14386, 655-702@4969 s14557, 329-495@5119 s14973, 283-313@5424 s15582
+     32 FLAGPROBE n11 s0 15631 its sections w3-31-shaft-drops[182/233/232/235] | sections in the 2400 before: n10:w3-cap-steps[122/174/262/70/169/266] | spots in window 5: 1040-1054@4894 s14197, 835-880@5024 s14490, 609-618@4847 s14584, 343-449@4997 s14951, 104-126@5305 s15722
+     32 FLAGPROBE n11 s0 15459 its sections w3-31-shaft-drops[185/228/232/230] | sections in the 2400 before: n10:w3-cap-steps[130/173/264/70/177/272] | spots in window 5: 1033-1046@4881 s14206, 826-873@5008 s14499, 592-609@4834 s14598, 320-432@4984 s14972, 274-299@5289 s15552
+     32 FLAGPROBE n11 s0 15402 its sections w3-31-shaft-drops[183/232/233/231] | sections in the 2400 before: n10:w3-cap-steps[120/177/261/70/173/261] | spots in window 5: 1039-1056@4912 s14165, 835-879@5039 s14455, 605-618@4862 s14551, 344-445@5012 s14918, 298-321@5320 s15494
+     32 FLAGPROBE n11 s0 15030 its sections w3-31-shaft-drops[181/232/231/231] | sections in the 2400 before: n10:w3-cap-steps[129/177/268/70/172/271] | spots in window 5: 1030-1047@4866 s13774, 820-870@4996 s14071, 590-602@4820 s14170, 319-430@4970 s14542, 273-294@5277 s15121
+     32 FLAGPROBE n11 s0 14748 its sections w3-31-shaft-drops[188/234/231/231] | sections in the 2400 before: n10:w3-cap-steps[123/174/268/70/176/259] | spots in window 5: 1039-1053@5125 s13501, 829-879@5255 s13796, 595-611@5078 s13897, 336-435@5228 s14265, 290-318@5536 s14842
+     32 FLAGPROBE n11 s0 14746 its sections w3-31-shaft-drops[189/233/231/228] | sections in the 2400 before: n10:w3-cap-down[121/346/70/202/311] | spots in window 4: 948-1055@4989 s13461, 667-709@4812 s13624, 356-507@4962 s14031, 104-133@5270 s14841
+# towerFlags on SEEDS=1 (hard node s, picked flags before the min-spacing pass, the rule):
+     37 FLAGPROBE tf hard 1306,5180,8020,12706,16219 picked 3106,6038 rule {"first":700,"min":900,"max":4000,"lethal":2300,"last":2000,"before":2400,"clear":1500}
+     36 FLAGPROBE tf hard 1227,6124,10934,15487,18946 picked 9100 rule {"first":700,"min":900,"max":4000,"lethal":2300,"last":2000,"before":2400,"clear":1500}
+     32 FLAGPROBE tf hard 1221,5175,9989,14746,17924 picked 2968,8177,15594 rule {"first":700,"min":900,"max":4000,"lethal":2300,"last":2000,"before":2400,"clear":1500}
+     28 FLAGPROBE tf hard 1273,6095,10924,15506,18860 picked 3719,9082 rule {"first":700,"min":900,"max":4000,"lethal":2300,"last":2000,"before":2400,"clear":1500}
+     28 FLAGPROBE tf hard 1245,6257,9261,13859,16028 picked 3956,7754,14370 rule {"first":700,"min":900,"max":4000,"lethal":2300,"last":2000,"before":2400,"clear":1500}
+     28 FLAGPROBE tf hard 1228,6004,10811,15359,18753 picked 3616,8993 rule {"first":700,"min":900,"max":4000,"lethal":2300,"last":2000,"before":2400,"clear":1500}
+# min-spacing drops:

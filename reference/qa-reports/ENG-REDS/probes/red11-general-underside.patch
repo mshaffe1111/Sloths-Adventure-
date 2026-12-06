@@ -1,0 +1,19 @@
+diff --git a/src/game/gen2/tower.ts b/src/game/gen2/tower.ts
+index 000fa9d3..16ed9472 100644
+--- a/src/game/gen2/tower.ts
++++ b/src/game/gen2/tower.ts
+@@ -767,7 +767,13 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
+   const bounces = platforms.filter((q) => q.type === 'bouncy');
+   const throwRoom = (PHYS.bounceV * PHYS.bounceV) / (2 * PHYS.gravUp) + HEAD;
+   const thrown = (x0: number, x1: number, y: number) => flow === 'down' && bounces.some((b) => b.x - BODY_W / 2 < x1 && b.x + b.width + BODY_W / 2 > x0 && y < b.y - 1 && b.y - y < throwRoom);
+-  const cramped = (x0: number, x1: number, y: number, but: ReadonlyArray<Platform>) => [...solid(but), ...bounces].some((q) => q.x < x1 && q.x + q.width > x0 && Math.abs(q.y - y) > 1 && Math.abs(q.y - y) < HEAD) || thrown(x0, x1, y);
++  // (AND UNDER A TALL PIECE, ITS UNDERSIDE (ENG-REDS 12-04): the room rule read every piece as a 24 px bough, by its top alone, so a catch
++  //  33 px under the underside of a 254 px body passed as head room: towerWallOn's fixture, once a hurt floor stopped being a bridge's
++  //  anchor, took a 975 px bridge x 281-1256 at y 2948 under banks whose bodies end at y 2905-2915, a pocket he cannot walk out of,
++  //  in place of R-165.668's run-on into the wall. A piece's body is its own height: wood under it keeps his body and the bough's
++  //  thickness clear of its underside, as it does of a bough's)
++  const under = (q: Platform, y: number) => y > q.y && y - (q.y + Math.max(24, q.height ?? 24)) < HEAD - 24;
++  const cramped = (x0: number, x1: number, y: number, but: ReadonlyArray<Platform>) => [...solid(but), ...bounces].some((q) => q.x < x1 && q.x + q.width > x0 && Math.abs(q.y - y) > 1 && (Math.abs(q.y - y) < HEAD || under(q, y))) || thrown(x0, x1, y);
+   // (a storey climbed by a jump: the bough, of storey `L` (or of a lower one, if wood of a lower one could jump onto it), with wood of
+   // a higher storey inside a jump of it. Going down a bough is only ever a way on (its ends drop him onto the storey under it), so no
+   // storey is guarded here; what is guarded going down is his hop's way: no bough lies in his hop's room over a dip's lip or a climb

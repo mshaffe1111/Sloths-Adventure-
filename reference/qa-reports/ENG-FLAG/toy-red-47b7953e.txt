@@ -1,0 +1,9 @@
+not ok 1 - ruling A: the glowworms' dark is the grotto's air: 3-1's first draft roll builds with its flags standing in it (the fireflies' dark keeps the rule)
+  location: '/home/user/wt-tip/src/game/gen2/dark.test.ts:122:1'
+    <anonymous> (/home/user/wt-tip/src/game/gen2/dark.test.ts:130:10)
+not ok 2 - the glow marker: a glowworm dark whose lay left no glowworm asleep still lets a flag stand (its kind, never its lights)
+  location: '/home/user/wt-tip/src/game/gen2/dark.test.ts:136:1'
+    <anonymous> (/home/user/wt-tip/src/game/gen2/dark.test.ts:144:10)
+ok 3 - a hop rim's step-off landing is lit (the lead's ruling A, 11-25): a SHAPE toy on a real hop rim (hopStep): its step-off piece ends 13 px behind his touchdown; the lay's second light over that touchdown lights it (darkLandings GREEN); the lay without the second lights: RED, the hop rim named
+# pass 1
+# fail 2

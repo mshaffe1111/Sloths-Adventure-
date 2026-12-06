@@ -1,0 +1,27 @@
+scratch bc43db166 = t-w3 56831c3f2 + merge of origin/t-eng-thorn 34861eb7c (never pushed; tsc EXIT 0); the old 100 in order, seedlist --merge --in-order, 4 parts, reasons mapped in order
+kept 69 refused 31
+the 23 thorn-lip seeds (kept on t-ready-31, refused on 8ff568bf): [14, 26, 32, 43, 49, 50, 55, 56, 66, 76, 78, 93, 122, 134, 177, 189, 194, 199, 200, 201, 217, 225, 242]
+  back now (16): [14, 26, 43, 50, 56, 66, 76, 78, 134, 177, 189, 194, 199, 201, 217, 242]
+  still refused (7): [32, 49, 55, 93, 122, 200, 225]
+refusals NOT in the t-ready-31 baseline's 23:
+  8: the first climb-down is not an introduce (easy): the trunk at x 988 off the floor at y 2396 (x 0-1256): its storey has a hurt place (x 270-366, y 2564, soft)
+  27: the first climb-down is not an introduce (normal): the trunk at x 44 off the floor at y 2829 (x 0-1218): its top is off the upright view (440 px) from where he lands on the storey (x 350) | the first climb-down is not an introduce (easy): t
+  32: the first climb-down is not an introduce (easy): the trunk at x 44 off the floor at y 2880 (x 0-1210): its top is off the upright view (440 px) from where he lands on the storey (x 805)
+  47: the first climb-down is not an introduce (normal): the trunk at x 820 off the floor at y 1302 (x 338-1062): its top is off the upright view (440 px) from where he lands on the storey (x 564) | the first climb-down is not an introduce (easy)
+  49: the first climb-down is not an introduce (normal): the trunk at x 760 off the floor at y 1315 (x 283-1256): its top is off the upright view (440 px) from where he lands on the storey (x 517)
+  55: the first climb-down is not an introduce (normal): the trunk at x 829 off the floor at y 1300 (x 342-1067): its top is off the upright view (440 px) from where he lands on the storey (x 569) | the first climb-down is not an introduce (easy)
+  73: the first climb-down is not an introduce (normal): the trunk at x 794 off the floor at y 1303 (x 300-1022): its top is off the upright view (440 px) from where he lands on the storey (x 503) | the first climb-down is not an introduce (easy)
+  93: the first climb-down is not an introduce (easy): the trunk at x 1236 off the floor at y 1767 (x 0-1280): its top is off the upright view (440 px) from where he lands on the storey (x 954)
+  102: the first climb-down is not an introduce (normal): the trunk at x 1236 off the floor at y 4972 (x 24-1280): its top is off the upright view (440 px) from where he lands on the storey (x 214) | the first climb-down is not an introduce (easy)
+  122: the first climb-down is not an introduce (easy): the trunk at x 44 off the floor at y 2832 (x 0-1194): its top is off the upright view (440 px) from where he lands on the storey (x 783)
+  126: the first climb-down is not an introduce (normal): the trunk at x 44 off the floor at y 2895 (x 0-1245): its top is off the upright view (440 px) from where he lands on the storey (x 355) | the first climb-down is not an introduce (easy): t
+  135: the first climb-down is not an introduce (normal): the trunk at x 44 off the floor at y 2836 (x 0-1234): its top is off the upright view (440 px) from where he lands on the storey (x 348) | the first climb-down is not an introduce (easy): t
+  138: the first climb-down is not an introduce (normal): the trunk at x 797 off the floor at y 1304 (x 305-1033): its top is off the upright view (440 px) from where he lands on the storey (x 513) | the first climb-down is not an introduce (easy)
+  191: the first climb-down is not an introduce (normal): the trunk at x 1108 off the floor at y 2369 (x 0-1280): its storey has a hurt place (x 481-576, y 2538)
+  200: no way to the exit (normal): 181 pieces reached with the climb down, the lowest the floor at y 9916 (piece #173) | the first climb-down is not an introduce (easy): the trunk at x 1035 off the floor at y 1543 (x 0-1255): its top is off the u
+  225: no way to the exit (easy): 108 pieces reached with the climb down, the lowest the floor at y 6852 (piece #50)
+  237: the first climb-down is not an introduce (easy): the trunk at x 44 off the floor at y 2918 (x 0-1236): its top is off the upright view (440 px) from where he lands on the storey (x 820)
+  245: the first climb-down is not an introduce (normal): the trunk at x 768 off the floor at y 1349 (x 251-1280): its top is off the upright view (440 px) from where he lands on the storey (x 480) | the first climb-down is not an introduce (easy)
+  296: the first climb-down is not an introduce (easy): the trunk at x 44 off the floor at y 2887 (x 0-1233): its top is off the upright view (440 px) from where he lands on the storey (x 815)
+  by reason: {'the first climb-down is not an introduce (easy)': 6, 'the first climb-down is not an introduce (normal)': 11, 'no way to the exit (normal)': 1, 'no way to the exit (easy)': 1}
+the baseline's 23: refused here too [1, 31, 86, 107, 143, 151, 212, 220, 233, 260, 264, 272] | kept here [45, 81, 84, 108, 112, 155, 176, 181, 183, 207, 246]

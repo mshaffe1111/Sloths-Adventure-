@@ -1,0 +1,16 @@
+# cmd: node reference/qa-reports/LAND-1203-a/hudPin.mjs /tmp/claude-0/-home-user-Sloths-Adventure-/5ae9fd82-053c-5469-b655-160bf77c8023/scratchpad/dist-dev 3-1 3 normal up medal reference/qa-reports/LAND-1203-a/stills/3-1-L3-up-medal.jpg
+# tree: f68946059142 (code = batch d9042f542; later commits add only reference/qa-reports/LAND-1203-a)
+# start: 2:37:35 PM ET Thu 12-03
+3-1 layout 3 (roll undefined) normal up target medal: steered 2 steps, Pokey over target: true; cam 0,0 zoom 0.938; Pokey screen box 6,44,47,89; target box -10,48,62,86; page errors 0 -> reference/qa-reports/LAND-1203-a/stills/3-1-L3-up-medal.jpg
+HUD pieces 9, faded 2:
+  {"cls":"vh-hang vh-heart","op":"1","box":[14,18,38,42],"pokeyOver":false}
+  {"cls":"vh-hang vh-heart vh-see","op":"0.62","box":[40,22,64,46],"pokeyOver":true}
+  {"cls":"vh-hang vh-heart","op":"1","box":[70,19,93,43],"pokeyOver":false}
+  {"cls":"vh-hang vh-heart","op":"1","box":[96,23,120,47],"pokeyOver":false}
+  {"cls":"vh-hang vh-heart","op":"1","box":[126,20,150,44],"pokeyOver":false}
+  {"cls":"vh-hang vh-medal-wrap vh-see","op":"0.62","box":[-10,48,62,86],"pokeyOver":true}
+  {"cls":"vh-menu painted","op":"1","box":[329,6,380,72],"pokeyOver":false}
+  {"cls":"vh-score hidden","op":"0","box":[315,74,382,106],"pokeyOver":false}
+  {"cls":"vh-centre vh-goal distance small","op":"1","box":[109,46,281,116],"pokeyOver":false}
+# end: 2:37:50 PM ET (15 s)
+EXIT 0

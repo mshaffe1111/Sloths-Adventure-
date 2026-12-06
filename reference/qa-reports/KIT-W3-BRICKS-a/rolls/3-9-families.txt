@@ -1,0 +1,17 @@
+== out/3-9-real.txt
+  60 ERR pool short at slot (n: asks 'f' (floating): no f section in the pool)
+  36 ERR node code: V14
+  33 ERR node code: V11
+  24 ERR ask: node: content 'f' (floating): K of N sections are climb
+  24 ERR ask: node: hazard #thornvine@doze: #thornvine is not a registered hazard in this world
+  16 ERR not enough enemies for the quota
+  16 ERR levelCheck: the quiet line over N s
+  12 ERR ask: node: threat ocelot*4: laid 2
+  12 ERR ask: node: content 'f' (floating): K of N sections are ground
+   8 ERR ask: node: threat ocelot*2: laid 1
+   6 ERR ask: node: threat ocelot*3: laid 1
+   6 ERR ask: node: content 'f' (floating): K of N sections are ground, climb
+   6 ERR ask: node: content 'f' (floating): K of N sections are bounce
+   6 ERR Easy's quick player under the floor (N s, floor N s)
+   4 ERR ask: node: threat ocelot*4: laid 3
+   2 ERR ask: node: threat ocelot*3: laid 2

@@ -1,0 +1,40 @@
+// w3Thorns tests 6 and 7 on the toy kit, traced: which bed `find` picks, the planted shelf's descent, each bed's float rule
+const R = '/home/user/Sloths-Adventure-/';
+await import(R + 'src/game/headlessDom.ts');
+const { generateAllLevels } = await import(R + 'src/game/worldsData.ts');
+const { buildGen2Stage, HURT_BASE_LIP } = await import(R + 'src/game/gen2/pipeline.ts');
+const { LISTED } = await import(R + 'src/game/gen2/listed.ts');
+const { W3_DOWN } = await import(R + 'src/game/gen2/worlds/w3.ts');
+const { towerDescents } = await import(R + 'src/game/gen2/tower.ts');
+const { mustTakeVerdicts } = await import(R + 'src/game/gen2/verdicts.ts');
+const { paintedPlatforms } = await import(R + 'src/game/protoArt.ts');
+const cfg = { ...generateAllLevels().find((c: any) => c.id === '3-1' && !c.secret)!, unlocked: true };
+const base = LISTED['3-1'].kit();
+const drops = W3_DOWN.find((s: any) => s.pieces.some((p: any) => p.key === 'b' && p.place.kind === 'jump'))!;
+const toy = { ...drops, id: 'w3-thorn-toy', maxPerStage: 1, pieces: drops.pieces.map((p: any) => (p.key === 'b' && p.place.kind === 'jump' ? { ...p, place: { ...p.place, hurt: true, gapPx: [80, 89] } } : p)) };
+const kit = { ...base, manifest: { ...base.manifest, sections: [...base.manifest.sections, toy] } };
+const seeds = (process.argv[2] ?? '1').split(',').map(Number), diffs = (process.argv[3] ?? 'normal').split(',');
+for (const d of diffs) for (const seed of seeds) {
+  const st: any = buildGen2Stage({ config: cfg, kit, seed, difficulty: d });
+  const T = st.gen2.tower;
+  console.log(`\n== ${d} ${seed}: toy laid ${st.gen2.sections.some((s: any) => s.template === 'w3-thorn-toy')}; sections ${st.gen2.sections.map((s: any) => s.template).join(' ')}`);
+  console.log(` errors ${JSON.stringify(st.gen2.errors ?? [])}`);
+  const painted = paintedPlatforms(st.platforms);
+  const beds = st.platforms.filter((p: any) => p.pit === 'hurt');
+  for (const h of beds) {
+    const under = st.platforms.filter((q: any) => q.type === 'solid' && !q.broken && Math.abs(q.y - h.y) <= 2 && painted.has(q.id)).sort((a: any, b: any) => a.x - b.x);
+    const want0 = h.x - HURT_BASE_LIP, want1 = h.x + h.width + HURT_BASE_LIP; let reach = want0;
+    for (const q of under) if (q.x <= reach + 2 && q.x + q.width > reach) reach = q.x + q.width;
+    const startOk = under.some((q: any) => q.x <= want0 + 2 && q.x + q.width > want0);
+    console.log(` BED x ${h.x}..${h.x + h.width} y ${h.y} h ${h.height} ${h.style} ${h.floorArt}: ${startOk && reach >= want1 - 2 ? 'RESTS' : 'FLOATS'} (painted shelf from ${startOk ? want0 : 'nothing'} to ${reach}, want ${want0}..${want1})`);
+  }
+  const h = beds[0];
+  const like = st.platforms.find((p: any) => p.type === 'solid' && p.y < h.y)!;
+  const shelf = { ...like, id: 990001, x: h.x + 10 - 200, width: 200, y: h.y - 400 };
+  const desc = towerDescents([...st.platforms, shelf], T.floorY, T.width);
+  console.log(` planted shelf x ${shelf.x}..${shelf.x + 200} y ${shelf.y}: its descents ${JSON.stringify(desc.filter((q: any) => q.y0 === shelf.y))}`);
+  console.log(` drops ${JSON.stringify((st.gen2.drops ?? []).filter((q: any) => q.ends.kind !== 'floor').map((q: any) => [q.x0, q.x1, q.lipY, q.ends.kind]))}`);
+  console.log(` verdicts ${JSON.stringify(mustTakeVerdicts({ setting: d, drops: st.gen2.drops ?? [], descents: desc }).map((v: any) => v.line))}`);
+  const over = st.platforms.filter((q: any) => q.x < shelf.x + 224 && q.x + q.width > shelf.x + 224 && q.y > shelf.y && q.y < h.y).map((q: any) => [q.x, q.y, q.width, q.height, q.style]);
+  console.log(` pieces in the fall line x ${shelf.x + 224} between the shelf and the bed: ${JSON.stringify(over)}`);
+}

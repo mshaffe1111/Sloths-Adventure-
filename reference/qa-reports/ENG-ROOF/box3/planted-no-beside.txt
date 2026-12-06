@@ -1,0 +1,42 @@
+TAP version 13
+# Subtest: towerCatches going down, where every catch height under an end lies in a bounce's throw column, lays the catch beside the column: a plain walk-off lands on it with margin, his head room and the throw kept (ENG-ROOF (b), R-165.594)
+not ok 1 - towerCatches going down, where every catch height under an end lies in a bounce's throw column, lays the catch beside the column: a plain walk-off lands on it with margin, his head room and the throw kept (ENG-ROOF (b), R-165.594)
+  ---
+  duration_ms: 76.731757
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/tower.test.ts:335:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Got unwanted exception: gap 302: the lay refuses the roll
+    Actual message: "tower: unmendable miss: tower: a blind drop off the piece at x 828-1210, y 214: 302 px to its landing (in view: within 300)"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: 'tower: unmendable miss: tower: a blind drop off the piece at x 828-1210, y 214: 302 px to its landing (in view: within 300)'
+  stack: |-
+    towerCatches (/home/user/Sloths-Adventure-/src/game/gen2/tower.ts:360:28)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/tower.test.ts:348:38)
+    getActual (node:assert:609:5)
+    Function.doesNotThrow (node:assert:777:32)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/tower.test.ts:348:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  operator: 'doesNotThrow'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/tower.test.ts:348:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 519.344474

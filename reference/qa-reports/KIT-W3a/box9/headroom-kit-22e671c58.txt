@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: head room on the way down: no piece of 24 raw rolls has wood across it less than his body over it, none refused for a blind drop (ENG-DOWNBOT)
+not ok 1 - head room on the way down: no piece of 24 raw rolls has wood across it less than his body over it, none refused for a blind drop (ENG-DOWNBOT)
+  ---
+  duration_ms: 23736.518067
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/45c3ef16-a2c7-5ad1-9c03-20a2288bba89/scratchpad/wk/src/game/gen2/worlds/w3.test.ts:166:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    normal 9
+    + actual - expected
+    
+    + [
+    +   'x 774-844, y 8434 lies 68 px under x 745-925, y 8366'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'x 774-844, y 8434 lies 68 px under x 745-925, y 8366'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/45c3ef16-a2c7-5ad1-9c03-20a2288bba89/scratchpad/wk/src/game/gen2/worlds/w3.test.ts:173:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: PLANTED: head room knows only a World 3 cap on its own shelf: a 70 px piece of wood 30 px over a shelf, or a cap over another shelf, is caught
+ok 2 - PLANTED: head room knows only a World 3 cap on its own shelf: a 70 px piece of wood 30 px over a shelf, or a cap over another shelf, is caught
+  ---
+  duration_ms: 0.46275
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26299.248634
+EXIT 1

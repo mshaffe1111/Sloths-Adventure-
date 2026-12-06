@@ -1,0 +1,56 @@
+TAP version 13
+# Subtest: R-165.601: a rim takes a light its OWN stop wakes over a neighbour's nearer one: a SHAPE toy, deepDrop's 560 px drop plus a neighbour's sleeping light nearer its landing that no stop on the rim's piece wakes: darkRims gives the rim its own light and darkGaps is GREEN
+not ok 1 - R-165.601: a rim takes a light its OWN stop wakes over a neighbour's nearer one: a SHAPE toy, deepDrop's 560 px drop plus a neighbour's sleeping light nearer its landing that no stop on the rim's piece wakes: darkRims gives the rim its own light and darkGaps is GREEN
+  ---
+  duration_ms: 4814.349046
+  type: 'test'
+  location: '/home/user/wt/d597/src/game/gen2/dark.test.ts:403:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the rim's light: its own at 1153,1347, not the neighbour's at 1153,1397 (got 1153,1397)
+    + actual - expected
+    
+      {
+    +   id: 30,
+    -   id: 2,
+        r: 190,
+        sleep: true,
+        x: 1153,
+    +   y: 1397
+    -   y: 1347
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    x: 1153
+    y: 1347
+    r: 190
+    sleep: true
+    id: 2
+  actual:
+    x: 1153
+    y: 1397
+    r: 190
+    sleep: true
+    id: 30
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/home/user/wt/d597/src/game/gen2/dark.test.ts:418:10)
+    onDarkToy (/home/user/wt/d597/src/game/gen2/darkHarness.ts:31:18)
+    TestContext.<anonymous> (/home/user/wt/d597/src/game/gen2/dark.test.ts:403:283)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7387.024153
+EXIT 1

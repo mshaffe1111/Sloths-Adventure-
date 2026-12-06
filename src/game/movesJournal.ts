@@ -202,7 +202,7 @@ export const PAGES: JournalPage[] = [
 
   // ───────────── Climb & swing ─────────────
   {
-    id: 'climb', chapter: 'climbing', title: 'Climb a tree', demo: 'climb', pose: 'climb', open: { lesson: ['climb'] },
+    id: 'climb', chapter: 'climbing', title: 'Climb a tree', demo: 'climb', pose: 'climb', open: { lesson: ['climb', 'climbdown'] },
     where: 'Learned in World 1', riddle: 'Sloths are very good at this.',
     ...fromLesson('climb'),
   },

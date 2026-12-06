@@ -1,0 +1,18 @@
+== 2:easy: sections 0:w3-arrive-3-1@n1[640-1060] 1:w3-still-dark-3-1@n2[541-1106] 2:w3-two-roots@n3[24-934] 3:w3-shelf-hops@n4[251-1256] 4:w3-31-thorn-gaps@n5[205-1134] 5:w3-ledge@n6[775-1180] 6:w3-31-three-roots@n7[24-1077] 7:w3-31-puff-shelves@n8[253-1123] 8:w3-ledge@n9[207-598] 9:w3-cap-steps@n10[257-1256] 10:w3-31-shaft-drops@n11[211-1210] 11:w3-ledge@n12[914-1256] 12:w3-31-sig-ledge-leap@n13[24-937] 13:w3-31-sig-spray-drop@n13[215-983] 14:w3-31-sig-root-gap@n13[169-1000] 15:w3-31-sig-fungus-steps@n13[189-1046] 16:w3-31-sig-pool-drop@n13[143-1001] 17:w3-ledge@n14[704-1047]
+dark: a sleeping light no stop wakes: the rim at x 1256, y 6846 (right end of 914-1256), the light at x 1151, y 8135
+   rim piece: x 914 y 6846 w 342 {"id":44,"width":342,"style":"log"}
+   darkRims: dir 1 land x 1260 y 8225 drop 1 onto 1211-1280@8225
+   platforms between rim and light (8): 668-937@7519 487-668@7519 871-1051@7692 554-734@7806 784-983@7866 585-776@7985 776-1097@7985 440-620@8093
+   light: {"x":1151,"y":8135,"r":190,"sleep":true,"id":1429}
+dark: a sleeping light no stop wakes: the rim at x 24, y 7193 (left end of 24-196), the light at x 161, y 8308
+   rim piece: x 24 y 7193 w 172 {"id":46,"width":172,"style":"moss_stone"}
+   darkRims: dir -1 land x 20 y 8398 drop 1 onto 0-101@8398
+   darkRims: dir 1 land x 250 y 7270 drop 1 onto 196-383@7270
+   platforms between rim and light (7): 196-383@7270 383-553@7339 487-668@7519 373-554@7806 440-620@8093 259-440@8093 215-532@8225
+   light: {"x":161,"y":8308,"r":190,"sleep":true,"id":1387}
+dark: a sleeping light no stop wakes: the rim at x 196, y 7270 (left end of 196-383), the light at x 161, y 8308
+   rim piece: x 196 y 7270 w 187 {"id":47,"width":187,"style":"moss_stone"}
+   darkRims: dir -1 land x 142 y 8398 drop 1 onto 101-281@8398
+   darkRims: dir 1 land x 437 y 7339 drop 1 onto 383-553@7339
+   platforms between rim and light (11): 383-553@7339 668-937@7519 487-668@7519 554-734@7806 373-554@7806 585-776@7985 440-620@8093 259-440@8093 215-532@8225 532-651@8225 651-890@8225
+   light: {"x":161,"y":8308,"r":190,"sleep":true,"id":1387}

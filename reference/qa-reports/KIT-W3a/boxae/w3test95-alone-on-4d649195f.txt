@@ -1,0 +1,43 @@
+TAP version 13
+# Subtest: the draft row: 3-1 drafted on World 3's kit going down; no game path reads it (not listed, the live 3-1 is the old section maker)
+not ok 1 - the draft row: 3-1 drafted on World 3's kit going down; no game path reads it (not listed, the live 3-1 is the old section maker)
+  ---
+  duration_ms: 2.335228
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Sloths-Adventure-/59943e91-a28a-5608-8955-3dcf24159937/scratchpad/ae/base/src/game/gen2/worlds/w3.test.ts:94:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   kit: 'w3-31',
+    -   kit: 'w3',
+        travel: 'down'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    kit: 'w3'
+    travel: 'down'
+  actual:
+    kit: 'w3-31'
+    travel: 'down'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/-home-user-Sloths-Adventure-/59943e91-a28a-5608-8955-3dcf24159937/scratchpad/ae/base/src/game/gen2/worlds/w3.test.ts:95:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3203.193648

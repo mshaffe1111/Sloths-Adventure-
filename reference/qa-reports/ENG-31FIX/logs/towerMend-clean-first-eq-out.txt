@@ -1,0 +1,4 @@
+towerMend.test.ts 'clean' toy on d2f285f59's tower.ts (TEMP: `if (!process.env.NOMEND) { reLay(); mend(); }` and a console.log of `out`; neither on the line)
+with the mend:                     [[166,1344,180,19],[874,1230,180,19],[346,1344,233,19],[579,1344,172,19],[739,1525,361,20],[500,1658,353,20],[45,1344,121,19],[52,1631,180,19],[1100,1525,156,20],[853,1658,361,20],[0,1344,45,19]] errs []
+the lay alone (no reLay, no mend): [[166,1344,180,19],[874,1230,180,19],[346,1344,233,19],[579,1344,172,19],[739,1525,361,20],[500,1658,353,20],[45,1344,121,19],[52,1631,180,19],[1100,1525,156,20],[853,1658,361,20],[0,1344,45,19]] errs []
+FIRST == OUT, 11 catches, 0 misses. The one piece that differs from the old pin: [581,1300,180,19] -> [579,1344,172,19] (the seam rule: wood at y 1344 may pass 64 px over the 17 px seam x 739-756 at y 1408, so the bough of its own at y 1300 is the storey's wood run on instead).

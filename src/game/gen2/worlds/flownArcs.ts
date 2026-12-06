@@ -60,6 +60,11 @@ const nW2 = (stage: string) => (move: ReachMove, climb: [number, number], n: [nu
   { move, scope: `normal-${stage}`, climb: { block: climb[0], thin: climb[1] }, gap: { from70: n[0], lastGround: n[1], any: n[2] }, source },
 ];
 const n21 = nW2('2-1'), n22 = nW2('2-2'), n23 = nW2('2-3'), n24 = nW2('2-4'), n25 = nW2('2-5'), n26 = nW2('2-6'), n27 = nW2('2-7'), n29 = nW2('2-9');
+/** World 3's ONE Normal scope, 'normal-w3' (the lead's ruling 12-03, REL-0106: a World 3 level is a data job with no flight step; one
+ *  reach for the whole world, so a brick proven on one World 3 stage lays the same on the next): flown ONCE at the early-stage help's
+ *  floor, 0 (engine.ts easeAssist((world - 1) * 10 + stage) is 0 from 3-5 on: FLIGHT_STAGE=3-5), so for 3-1..3-4, whose help is still
+ *  0.167..0.042, it asks a few px LESS than they can do (3-1's own flight: within 0-10 px, never more): never unfair */
+const nW3 = nW2('w3');
 
 /** every flown row: reach.md §2 ("Normal 1-1 and Easy are the same unless two figures are given"), then 1-2's Normal (chain.md §1) */
 export const FLOWN_ROWS: readonly FlownArc[] = [
@@ -242,5 +247,16 @@ export const FLOWN_ROWS: readonly FlownArc[] = [
   ...n29('double-tap-tap', [146, 136], [187, 270, 296], 'chain.md §1 "2-9: double-tap-tap 146 / 136, gap 187 / 270 / 296"'),
   ...n29('bounce', [223, 213], [175, 175, 175], 'chain.md §1 "2-9: bounce 223 / 213, gap 175"'),
   ...n29('bounce-air', [302, 290], [323, 323, 323], 'chain.md §1 "2-9: bounce-air 302 / 290, gap 323"'),
+  // World 3 on Normal, scope 'normal-w3' (REL-0106, 12-03, the lead's ruling): flown at help 0 (FLIGHT_STAGE=3-5
+  // reference/specs/sims/flight.ts normal all on release-0.10.6 0721eec5e, reference/qa-reports/REL-0106/logs/flight-3-5-normal-0721eec5e.txt;
+  // entered in chain.md §1 "Rows ... Normal w3"; the columns BUILD-29-j/-o used for 2-9). Every World 3 stage's row takes it
+  ...nW3('single-hold', [123, 111], [133, 215, 242], 'chain.md §1 "w3: single-hold 123 / 111, gap 133 / 215 / 242"'),
+  ...nW3('single-flick', [123, 111], [123, 206, 233], 'chain.md §1 "w3: single-flick 123 / 111, gap 123 / 206 / 233"'),
+  ...nW3('single-tap', [87, 75], [77, 159, 178], 'chain.md §1 "w3: single-tap 87 / 75, gap 77 / 159 / 178"'),
+  ...nW3('double-hold', [196, 184], [278, 361, 379], 'chain.md §1 "w3: double-hold 196 / 184, gap 278 / 361 / 379"'),
+  ...nW3('double-flick', [194, 182], [260, 343, 370], 'chain.md §1 "w3: double-flick 194 / 182, gap 260 / 343 / 370"'),
+  ...nW3('double-tap-tap', [145, 133], [186, 269, 296], 'chain.md §1 "w3: double-tap-tap 145 / 133, gap 186 / 269 / 296"'),
+  ...nW3('bounce', [223, 211], [174, 174, 174], 'chain.md §1 "w3: bounce 223 / 211, gap 174"'),
+  ...nW3('bounce-air', [297, 284], [322, 322, 322], 'chain.md §1 "w3: bounce-air 297 / 284, gap 322"'),
 ];
 

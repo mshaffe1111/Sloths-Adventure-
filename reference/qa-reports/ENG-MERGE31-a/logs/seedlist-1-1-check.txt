@@ -1,0 +1,5 @@
+# npx tsx tools/engine/seedlist.ts 1-1 --check head 4d3a0c4b6 expect refuse 0, PASS, 161
+seedlist 1-1: the verdicts refuse 0 of 161 listed seeds
+seedlist 1-1: PASS (161 seeds, each clean on both settings)
+# seconds 213
+EXIT 0

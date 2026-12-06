@@ -70,7 +70,7 @@ export const STAGE_LINES: Record<string, string> = {
   '2-10': 'Told the king his crown suited him. It did. Then I put him upside down in his own mud.',
   // World 3 · Mossy Grotto
   '3-1': "Followed the glowworm light down into the grotto. I'm dim, but I'm steady. It was enough today.",
-  '3-2': 'The glowworms only light up if you stand still and listen. Finally, a puzzle made for me.',
+  '3-2': 'Ocelots never look up, so I went along the ceiling. Finally, a puzzle made for me.',
   '3-3': 'The footprints went round us in a circle. Then the ocelots went round too. I went straight through.',
   '3-4': "Climbed the sinkhole toward the moonlight. It didn't come down any closer to help. I didn't expect it to.",
   '3-5': 'Grandma always said these vines were asleep. Most of them were. I threw a pebble for the one that wasn\'t.',

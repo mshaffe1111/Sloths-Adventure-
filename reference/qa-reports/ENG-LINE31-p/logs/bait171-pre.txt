@@ -1,0 +1,13 @@
+t 0.03 x 143 y 580 glowStop none
+t 1.20 x 383 y 580 baitPlan null bait=false
+t 23.53 x 2198 y 529 glowStop stop rim 2271
+t 25.83 x 2218 y 510 glowStop none
+t 57.03 x 4565 y 476 glowStop stop rim 4643
+t 59.43 x 4582 y 476 glowStop none
+t 184.70 x 11999 y 443 glowStop stop rim 12077
+t 187.10 x 12016 y 443 glowStop none
+t 208.80 x 14158 y 43 baitPlan {} bait=false
+t 223.90 x 14159 y 43 baitPlan {"right":true} bait=true
+t 225.43 x 14312 y 43 baitPlan null bait=false
+harms [{"t":19.1,"x":1595,"kind":"hit","cause":"foe:ocelot"},{"t":65.7,"x":5079,"kind":"hit","cause":"foe:ocelot"},{"t":71.6,"x":5494,"kind":"hit","cause":"foe:ocelot"},{"t":90.6,"x":7133,"kind":"hit","cause":"foe:ocelot"},{"t":94.7,"x":7479,"kind":"hit","cause":"foe:ocelot"},{"t":137.1,"x":10585,"kind":"hit","cause":"foe:ocelot"},{"t":141.2,"x":10892,"kind":"life","cause":"foe:ocelot"},{"t":141.2,"x":10892,"kind":"hit","cause":"foe:ocelot"},{"t":158.3,"x":11221,"kind":"life","cause":"pit"},{"t":170.8,"x":10616,"kind":"hit","cause":"foe:ocelot"}]
+end time 240

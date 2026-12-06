@@ -1,0 +1,4 @@
+seed 23 t 123.63 at x918 y5509 f-1 | rim 876,5509 dir -1 runOff true piece 876-1056@5509 land 786,5683 | light 586,5533 id 58 sleep true woken true | reaches as he stands true facing the rim true | woke at 121.97 stop since 119.70 turn 2 lead easy stopReact 0.4
+seed 24 t 249.53 at x134 y9805 f1 | rim 208,9805 dir 1 runOff true piece 28-208@9805 land 316,9983 | light 430,10030 id 104 sleep true woken true | reaches as he stands true facing the rim true | woke at 247.96 stop since 245.63 turn 2 lead easy stopReact 0.4
+seed 57 t 205.93 at x145 y9244 f1 | rim 210,9244 dir 1 runOff true piece 30-210@9244 land 318,9422 | light 419,9455 id 94 sleep true woken true | reaches as he stands true facing the rim true | woke at 204.17 stop since 202.03 turn 2 lead easy stopReact 0.4
+EXIT 0

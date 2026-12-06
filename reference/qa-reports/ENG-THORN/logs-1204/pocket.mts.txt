@@ -1,0 +1,17 @@
+// the pieces around the thorn-gaps storey on a seed, both settings: who laid them (the tower's own lay or a section), and the vines there
+const R = process.argv[2].replace(/\/?$/, '/');
+await import(R + 'src/game/headlessDom.ts');
+const { generateAllLevels } = await import(R + 'src/game/worldsData.ts');
+const { buildGen2Stage } = await import(R + 'src/game/gen2/pipeline.ts');
+const { LISTED } = await import(R + 'src/game/gen2/listed.ts');
+const cfg = { ...generateAllLevels().find((c: any) => c.id === '3-1' && !c.secret)!, unlocked: true };
+for (const d of (process.argv[4] ?? 'easy,normal').split(',')) {
+  const st: any = buildGen2Stage({ config: cfg, kit: LISTED['3-1'].kit(), seed: Number(process.argv[3]), difficulty: d });
+  const sec = st.gen2.sections.find((s: any) => s.template === 'w3-31-thorn-gaps'), i = st.gen2.sections.indexOf(sec), leg = st.gen2.tower.route.legs[i];
+  const lay = new Set(st.gen2.tower.lay ?? []);
+  console.log(`== ${d}: thorn-gaps leg entry ${JSON.stringify(leg.entry)} exit ${JSON.stringify(leg.exit)}; next leg entry ${JSON.stringify(st.gen2.tower.route.legs[i + 1]?.entry)}; tower width ${st.gen2.tower.width}; turns ${JSON.stringify(st.gen2.tower.turns.filter((t: any) => t.from >= leg.exit.y - 5 && t.from <= leg.exit.y + 400))}`);
+  const y0 = leg.exit.y - 20, y1 = leg.exit.y + 520;
+  for (const p of st.platforms.filter((p: any) => p.y >= y0 && p.y <= y1).sort((a: any, b: any) => a.y - b.y || a.x - b.x)) console.log(`  #${p.id} x ${p.x}..${p.x + p.width} y ${p.y} h ${p.height} ${p.type} ${p.style}${p.pit ? ' pit ' + p.pit : ''}${lay.has(p.id) ? ' [tower lay]' : ''}`);
+  for (const v of (st.vines ?? []).filter((v: any) => v.bottomY >= y0 && v.topY <= y1)) console.log(`  vine x ${Math.round(v.x)} top ${Math.round(v.topY)} bottom ${Math.round(v.bottomY)} ${v.vineType}`);
+  console.log(`  zones: ${(st.heartFalls ?? []).filter((z: any) => z.y >= y0 && z.y <= y1).map((z: any) => `x ${z.x0}..${z.x1} y ${z.y}${z.soft ? ' soft' : ''}`).join(' | ')}`);
+}

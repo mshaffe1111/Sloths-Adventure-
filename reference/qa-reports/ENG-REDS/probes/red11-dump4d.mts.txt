@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import '../../src/game/headlessDom.ts';
+import { buildListed, listedEntries } from './libstage.ts';
+const [from, to, out] = [Number(process.argv[2]), Number(process.argv[3]), process.argv[4]];
+const n = listedEntries('3-1').length;
+for (let i = from; i < Math.min(to, n); i++) {
+  (globalThis as any).__fired4d = undefined;
+  let err = '';
+  try { const st = buildListed('3-1', i, 'easy'); err = (st.gen2.errors ?? []).join(' | ').slice(0, 120); } catch (e) { err = 'THREW ' + String(e).slice(0, 120); }
+  const f = (globalThis as any).__fired4d as any[] | undefined;
+  console.log(`list entry ${i} easy: rule 4d fired ${f?.length ?? 0} time(s)${f?.length ? ': ' + f.map((q) => `piece #${q.at.id} x ${q.at.x}-${q.at.x + q.at.w} y ${q.at.y}, run on ${q.at.w0}-${q.at.w1}`).join('; ') : ''} ${err ? '[errors: ' + err + ']' : ''}`);
+  if (f?.length && !fs.existsSync(out)) { fs.writeFileSync(out, JSON.stringify(f[f.length - 1])); console.log('  dumped the last firing ->', out); }
+}

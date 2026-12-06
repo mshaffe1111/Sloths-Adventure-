@@ -1,0 +1,19 @@
+// w3HurtShelf.test.ts:10's toy on raw seeds 1-3, both settings: is 'w3-shelf-toy' laid at all, and are there hurt beds 140-161 px wide?
+const R = process.argv[2].replace(/\/?$/, '/');
+await import(R + 'src/game/headlessDom.ts');
+const { generateAllLevels } = await import(R + 'src/game/worldsData.ts');
+const { buildGen2Stage } = await import(R + 'src/game/gen2/pipeline.ts');
+const { LISTED } = await import(R + 'src/game/gen2/listed.ts');
+const { W3_DOWN } = await import(R + 'src/game/gen2/worlds/w3.ts');
+const cfg = { ...generateAllLevels().find((c: any) => c.id === '3-1' && !c.secret)!, unlocked: true };
+const base = LISTED['3-1'].kit();
+const drops = W3_DOWN.find((s: any) => s.pieces.some((p: any) => p.key === 'c' && p.place.kind === 'jump'))!;
+const shelf = { key: 'thorns', shape: 'branch', w: [140, 160], place: { kind: 'over', on: 'c', at: [-0.95, -0.9], dy: [170, 190], hurt: true } };
+const toy = { ...drops, id: 'w3-shelf-toy', maxPerStage: 1, pieces: [...drops.pieces, shelf] };
+const kit = { ...base, manifest: { ...base.manifest, sections: [...base.manifest.sections, toy] } };
+console.log(`the toy's source brick: ${drops.id}; in 3-1's own kit pool: ${base.manifest.sections.some((s: any) => s.id === drops.id)}`);
+for (const d of ['normal', 'easy']) for (const seed of [1, 2, 3]) {
+  const st: any = buildGen2Stage({ config: cfg, kit, seed, difficulty: d });
+  const laid = st.gen2.sections.map((s: any) => s.template);
+  console.log(`${d} ${seed}: errors ${(st.gen2.errors ?? []).length}; toy laid ${laid.includes('w3-shelf-toy')}; source brick laid ${laid.includes(drops.id)}; hurt beds ${st.platforms.filter((p: any) => p.pit === 'hurt').map((p: any) => p.width).join(',')}`);
+}

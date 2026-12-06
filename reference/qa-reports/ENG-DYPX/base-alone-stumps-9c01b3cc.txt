@@ -1,0 +1,4 @@
+  location: '/home/user/base-dypx/src/game/mixer/stumps.test.ts:40:1'
+  error: 'no log on a stump was laid: the test reads nothing'
+# pass 2
+# fail 1

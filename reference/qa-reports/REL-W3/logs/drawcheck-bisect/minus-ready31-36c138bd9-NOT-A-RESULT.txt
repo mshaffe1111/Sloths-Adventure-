@@ -1,0 +1,7 @@
+draw check: 3-1-sky at q0, upright and sideways, 4 spots each
+
+
+
+PASS (25 s; raw results in /tmp/drawcheck-WpHMLF)
+EXIT 0
+NOT A RESULT (Fri Dec  4 17:10:53 EST 2026): reverting t-ready-31 also reverts the harness's '<stage>-sky' scenario (tools/perf/run.mjs) and limits.json's 3-1-sky, which came with it; the run played 0 scenarios (land.json results: []) and drawcheck printed PASS on nothing.

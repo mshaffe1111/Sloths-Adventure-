@@ -1,0 +1,355 @@
+diff --git a/reference/methods/level.md b/reference/methods/level.md
+index 21e7f0a9c..03e8ee054 100644
+--- a/reference/methods/level.md
++++ b/reference/methods/level.md
+@@ -73,7 +73,7 @@ A level is DESIGNED by a person, then built as data, then PLAYED by the bots and
+   the band both pass, never an edge (Normal failed at 380 px, Easy's 0.60 s wait at 350).
+ 
+ ## World 3 notes (World 3's own)
+-- **A call beat: the animal is only ever CALLED into the cloud** (the lead's ruling (a), 12-02, ENG-LINE31-k; PICKS-33-35.md:9 "the noise calls the prowler into the sleepy mushrooms"). Its own round holds no part of the patch's reach and ends before the cloud; the bell's call walks it along its own floor, past its round's end, to the stone in the patch (core.ts drawn, `called`). A round that runs into the patch is a clear by luck (row 6), a red. Check: castNoise.test.ts 'a bell calls the ocelot along its floor' (planted: CALL.toRound; the luck clear planted).
++- **A call beat: the animal is only ever CALLED into the cloud** (the lead's ruling (a), 12-02, ENG-LINE31-k; PICKS-33-35.md:9 "the noise calls the prowler into the sleepy mushrooms"). Its own round holds no part of the patch's reach and ends before the cloud; the bell's call walks it along its own floor, past its round's end, to the stone in the patch (core.ts drawn, `called`). A round that runs into the patch is a clear by luck (row 6), a red. Check: castNoise.test.ts 'a bell calls the ocelot along its floor' (planted: CALL.toRound; the luck clear planted). The verdict: lureLay.ts callFaults names a round that runs into the patch's reach ('a luck clear') and a stone that does not ring over the patch and the animal's whole round from its floor (ENG-LINE31-m; it replaced the old 'stone and patch both inside one animal's patrol'); a section lays the round short with its enemy socket's `patch` (lureHarness.ts ROUND). Checks: lureLay.test.ts 'the call's verdict', w3Lure.test.ts, lureBots.test.ts 'the luck clear' (planted).
+ 
+ ## Learned, level by level
+ | Level | Builder | Better or worse than the last level | Rule changed |
+diff --git a/src/game/gen2/lureBots.test.ts b/src/game/gen2/lureBots.test.ts
+index c30fe9d52..542fe0930 100644
+--- a/src/game/gen2/lureBots.test.ts
++++ b/src/game/gen2/lureBots.test.ts
+@@ -50,14 +50,14 @@ import type { CastPlay } from '../castPlay.ts';
+ /** the toy plays on its own listed draft row (withTestStage refuses a listed row; another id loses 3-2's level row): the row's kit is
+  *  swapped for the toy's for the run and put back after (test-only) */
+ const LURE_TOY = DRAFT;
+-function callRun(who: FirstTimer) {
+-  const { st, kit, seed } = built();
++function callRun(who: FirstTimer, luck = false) {
++  const { st, kit, seed } = built(luck);
+   const dict: string[] = [];
+   const packed = packPlan({ seed: st.gen2.seed, rerolls: st.gen2.rerolls, plan: st.gen2.plan, foes: [...keptFoes(st)] }, dict);
+   // (the game builds the setting's own roll from the pinned plan: on Easy the toy stands elsewhere, so it is read off the Easy build)
+   const ref = who.setting === 'easy' ? buildGen2Stage({ config: lureCfg, kit, seed, difficulty: 'easy' }) : st;
+   const stone = ref.proto!.cast!.sounds![0];
+-  const e0 = toyOcelot(ref, stone, ref.proto!.cast!.lures![0])!;
++  const e0 = toyOcelot(ref, stone, ref.proto!.cast!.lures![0], luck)!;
+   const row = LISTED[LURE_TOY] as { kit: () => typeof kit }, realKitOf = row.kit;
+   row.kit = () => kit;
+   return (() => {
+@@ -127,6 +127,17 @@ test('RING TO CALL, every tier on Easy (the toy read off the Easy build): each R
+   }
+ });
+ 
++test("THE CALL's rule, PLANTED: the luck clear (lureHarness.ts luckSection: the toy's prowler's round the whole floor, over the cloud): with the skill off a tier on Normal still clears it, its own hunt of him bringing it in (RED; the toy as laid, ROUND short of the patch, clears none with the skill off)", () => {
++  const was = SKILLS.ringToCall;
++  SKILLS.ringToCall = false;
++  try {
++    const runs = TIERS.map(([n, w]) => [n, callRun(w, true)] as const);
++    assert.ok(runs.some(([, q]) => q.clear), `the luck toy with the skill off: no tier cleared, so the plant is not live (${runs.map(([n, q]) => `${n}: ${fmt(q)}`).join('; ')})`);
++  } finally {
++    SKILLS.ringToCall = was;
++  }
++});
++
+ /**
+  * BE THE BAIT (ENG-LURE-e, R-165.502; 3-3.md beat 6; SKILLS.baitAndClimb): the first-timer on the bait toy (lureHarness.ts baitBuilt():
+  * 3-2's draft row, a ledge 400 px over a landing bank, a root on it, a step down to the ocelot's round with the patch at its near end)
+diff --git a/src/game/gen2/lureHarness.ts b/src/game/gen2/lureHarness.ts
+index 04cc4fc9a..e9c61579f 100644
+--- a/src/game/gen2/lureHarness.ts
++++ b/src/game/gen2/lureHarness.ts
+@@ -29,25 +29,31 @@ export const TOY_THREAT = 1;
+ /** the patch's clock: 3-3.md's teach patch (6.4 s, the cloud out 2.6 s) */
+ export const PATCH = { period: 6.4, warn: 1.0, active: 2.6 } as const;
+ 
+-/** THE CALL's rule (the lead's ruling (a), 12-02, ENG-LINE31-k; level.md World 3 notes): the animal is only ever CALLED into the cloud;
+- *  its own round ends before the patch, and the bell's call walks it along its floor past its round (core.ts drawn, `called`). This toy
+- *  does NOT obey it yet: gen2 lays the prowler's round as its whole floor (13553-14505 on seed 1, over the cloud 13629-13929), so its own
+- *  hunt of him can clear it by luck (lureBots :104/:118/:171). The REAL brick that must obey it when it is built: 3-3's call beat (its
+- *  stone, patch and prowler; PICKS-33-35.md 3-3), and this toy with it, once a section can lay a round short of its floor's end. */
+-export const section: SectionTemplate = {
++/** THE CALL's rule (the lead's ruling (a), 12-02, ENG-LINE31-k; level.md World 3 notes; lureLay.ts callFaults): the animal is only ever
++ *  CALLED into the cloud; its own round ends before the patch's reach, and the bell's call walks it along its floor past its round
++ *  (core.ts drawn, `called`). The toy obeys it (ENG-LINE31-m): its prowler's round is laid by the enemy socket's own `patch` (types.ts
++ *  Socket.patch, pipeline.ts) at ROUND of the floor, 500-800 px on the 1000 px floor: the patch at 300 reaches 210-390 and the stone
++ *  at 220 rings (NOISE.bellHear 680) over the whole round. `luckSection` is the plant: the round left as the whole floor, over the cloud,
++ *  so its own hunt of him can clear it by luck (lureBots' luck clear; callFaults names it). The REAL brick that must obey it: 3-3's call
++ *  beat (its stone, patch and prowler; PICKS-33-35.md 3-3). */
++export const ROUND: [number, number] = [0.5, 0.8];
++const callSection = (round?: [number, number]): SectionTemplate => ({
+   id: 'w3-lure-toy', name: 'a call toy', archetypes: 'any', phases: ['ten', 'ketsu'], difficulty: 2, maxPerStage: 1, mirrorable: false,
+   pieces: [{ key: 'floor', shape: 'bank', w: [TOY_W, TOY_W], place: { kind: 'start' }, main: true }],
+   sockets: [
+     soundSocket('stone', 'floor', [0.22, 0.22]),
+     lureSocket('patch', 'floor', [0.3, 0.3], 'spore'),
+-    { id: 'prowler', role: 'enemy', on: 'floor', t: [0.62, 0.62], maxThreat: TOY_THREAT, chance: 1 },
++    { id: 'prowler', role: 'enemy', on: 'floor', t: [0.62, 0.62], maxThreat: TOY_THREAT, chance: 1, ...(round ? { patch: round } : {}) },
+   ],
+   zones: [{ kind: 'spore', on: 'floor', ...PATCH, span: [0.1, 0.4] }],
+   entry: { piece: 'floor', kind: 'ground' }, exit: { piece: 'floor', kind: 'ground' }, exitDy: 0,
+-};
++});
++export const section: SectionTemplate = callSection(ROUND);
++/** the PLANT (the luck clear): the toy with its prowler's round the whole floor, over the cloud (the toy before ENG-LINE31-m) */
++export const luckSection: SectionTemplate = callSection();
+ export { TOY_POOL, toyBase } from './toyRowHarness.ts';
+ /** the toy's kit: the frozen row (toyBase) with the toy section added (`row` is kept for callers; the pool never reads the row's kit) */
+-export const kitOf = (_row: string = DRAFT, world: () => WorldKit = w3World): WorldKit => {
++export const kitOf = (_row: string = DRAFT, world: () => WorldKit = w3World, toy: SectionTemplate = section): WorldKit => {
+   const k = toyBase(world);
+   const ocelot: CreatureDef = { ...W3_OCELOT, threat: TOY_THREAT };
+   return {
+@@ -57,39 +63,50 @@ export const kitOf = (_row: string = DRAFT, world: () => WorldKit = w3World): Wo
+       const cast = (out.proto.cast ??= { kinds: [], traps: [] });
+       if (!cast.kinds.includes(e.type)) cast.kinds.push(e.type);
+     },
+-    manifest: { ...k.manifest, creatures: [ocelot, ...k.manifest.creatures.filter((c) => c.enemy !== 'ocelot')], sections: [...k.manifest.sections, section] },
++    manifest: { ...k.manifest, creatures: [ocelot, ...k.manifest.creatures.filter((c) => c.enemy !== 'ocelot')], sections: [...k.manifest.sections, toy] },
+   };
+ };
+ export const onFloor = (platforms: readonly Platform[], x: number, y: number) => platforms.find((p) => p.x <= x && p.x + p.width >= x && Math.abs(p.y - y) < 3 && p.width >= TOY_W);
+-/** THE TOY'S OCELOT (R-165.628, KIT-W3b-e): the ocelot standing on the STONE's own floor whose round holds the stone and the patch (the
+- *  bait finder's shape, baitBuilt). Never 'the first ocelot on any floor >= TOY_W': a level row's own bricks (W3_ROOTS' stone floors) lay
+- *  ocelots on long floors BEFORE the toy, and that pick took a root brick's ocelot whose round missed the stone on every roll. */
+-export function toyOcelot(st: { platforms: readonly Platform[]; enemies: readonly Enemy[] }, stone: { x: number; y: number }, patch: { x: number }): Enemy | undefined {
++/** THE TOY'S OCELOT (R-165.628, KIT-W3b-e; THE CALL's rule, ENG-LINE31-m): the ocelot standing on the STONE's own floor whose round
++ *  holds no part of the patch's reach (it is only ever called into the cloud). Never 'the first ocelot on any floor >= TOY_W': a level
++ *  row's own bricks (W3_ROOTS' stone floors) lay ocelots on long floors BEFORE the toy, and that pick took a root brick's ocelot whose
++ *  round missed the stone on every roll. `luck`: the plant's pick, the ocelot on that floor whose round runs over the patch */
++export function toyOcelot(st: { platforms: readonly Platform[]; enemies: readonly Enemy[] }, stone: { x: number; y: number }, patch: { x: number; reach: number }, luck = false): Enemy | undefined {
+   const floor = onFloor(st.platforms, stone.x, stone.y);
+   if (!floor) return undefined;
+   return st.enemies.find((q) => q.type === 'ocelot' && Math.abs(q.y + (W3_OCELOT.footY ?? 0) - floor.y) < 3 && q.x >= floor.x && q.x <= floor.x + floor.width
+-    && stone.x >= q.patrolMinX && stone.x <= q.patrolMaxX && patch.x >= q.patrolMinX && patch.x <= q.patrolMaxX);
++    && (q.patrolMaxX >= patch.x - patch.reach && q.patrolMinX <= patch.x + patch.reach) === luck);
+ }
+ 
+-let made: { st: ReturnType<typeof buildGen2Stage>; kit: WorldKit; seed: number } | null = null;
+-let missed: Error | null = null;
++type Made = { st: ReturnType<typeof buildGen2Stage>; kit: WorldKit; seed: number };
++const made = new Map<boolean, Made>();
++const missed = new Map<boolean, Error>();
+ /** how many seeds the search tries: a miss fails fast, once per file (the lead's ruling, ENG-LURE-c: not 80 s a test) */
+ export const SEARCH = 20;
+-/** the first clean roll (seeds 1..SEARCH, Normal) that lays the toy: stone, patch and ocelot on one floor, the stone and patch on its
+- *  round. A miss is remembered: every later call throws the same error at once */
+-export function built() {
+-  if (made) return made;
+-  if (missed) throw missed;
+-  const kit = kitOf();
++/** the first clean roll (seeds 1..SEARCH, Normal) that lays the toy: stone, patch and ocelot on one floor, its round short of the patch's
++ *  reach (THE CALL's rule). `luck`: the PLANT's toy (luckSection), its ocelot's round over the patch. A miss is remembered: every later
++ *  call throws the same error at once */
++export function built(luck = false): Made {
++  const was = made.get(luck);
++  if (was) return was;
++  const miss = missed.get(luck);
++  if (miss) throw miss;
++  const kit = kitOf(DRAFT, w3World, luck ? luckSection : section);
+   for (let seed = 1; seed <= SEARCH; seed++) {
+     const st = buildGen2Stage({ config: cfg, kit, seed, difficulty: 'normal' });
+     if (st.gen2.errors?.length) continue;
+     const stone = st.proto?.cast?.sounds?.[0];
+     const patch = st.proto?.cast?.lures?.[0];
+     if (!stone || !patch) continue;
+-    if (toyOcelot(st, stone, patch)) return (made = { st, kit, seed });
++    if (toyOcelot(st, stone, patch, luck)) {
++      const m = { st, kit, seed };
++      made.set(luck, m);
++      return m;
++    }
+   }
+-  throw (missed = new Error(`no roll of ${DRAFT}'s draft (seeds 1-${SEARCH}) lays the call toy`));
++  const e = new Error(`no roll of ${DRAFT}'s draft (seeds 1-${SEARCH}) lays the call toy${luck ? ' (the luck plant)' : ''}`);
++  missed.set(luck, e);
++  throw e;
+ }
+ 
+ /**
+diff --git a/src/game/gen2/lureLay.test.ts b/src/game/gen2/lureLay.test.ts
+index 6ff1ce882..54582cde8 100644
+--- a/src/game/gen2/lureLay.test.ts
++++ b/src/game/gen2/lureLay.test.ts
+@@ -250,27 +250,37 @@ test("in the engine's cast (CastPlay): he walks in on a boa that lies by the eag
+   assert.notEqual(bare.way, 'lure');
+ });
+ 
+-// THE CALL's verdict (ENG-LURE item 3, R-165.502): a spore patch (a lure post whose fear is a zone) is a call beat's patch: a laid stone
+-// rings within the bell's reach of it (noise.ts NOISE.bellHear, 680) over the round of an animal that fears it, and the patch sits on
+-// that round (patrolMinX..patrolMaxX). World 3's ocelot fears spore (predators/world3.ts).
+-test("the call's verdict: a spore patch and a stone within the bell's reach of it, both on one ocelot's round, is fair; the stone moved 700 px off, the stone off the round, the patch off the round, or no stone, each named (planted reds)", () => {
+-  const stone = (x: number) => ({ x, y: G, w: 60, h: 70, sound: 'bell' as const });
+-  const call = (ocelotX: number, patchX: number, stones: number[], over: Partial<Enemy> = {}) => ({
+-    enemies: [beast('ocelot', ocelotX, { patrolMinX: ocelotX - 200, patrolMaxX: ocelotX + 200, ...over })], platforms: plats,
+-    cast: { kinds: ['ocelot'], lures: [post(patchX, 'spore', 90)], sounds: stones.map(stone) },
++// THE CALL's verdict (ENG-LURE item 3, R-165.502), to THE CALL's rule (the lead's ruling (a), 12-02; ENG-LINE31-m): a spore patch (a lure
++// post whose fear is a zone) is a call beat's patch: a laid stone rings within the bell's reach of it (noise.ts NOISE.bellHear, 680); an
++// ocelot (it fears spore, predators/world3.ts) walks the floor it sits on with its round ending before the patch's reach; and a stone on
++// that floor rings over the patch and the ocelot's whole round. The old shape (the stone and the patch both on the round) is the LUCK CLEAR.
++test("the call's verdict: the patch and a stone on an ocelot's floor, its round ending before the patch's reach, the stone ringing over the patch and the whole round, is fair; the luck clear (the round over the patch), the stone 700 px off, the stone short of the round's far end, the stone or the patch on another floor, or no stone, each named (planted reds)", () => {
++  const stone = (x: number, y = G) => ({ x, y, w: 60, h: 70, sound: 'bell' as const });
++  const call = (ocelotX: number, round: [number, number], patch: LurePost, stones: Array<ReturnType<typeof stone>>) => ({
++    enemies: [beast('ocelot', ocelotX, { patrolMinX: round[0], patrolMaxX: round[1] })], platforms: plats,
++    cast: { kinds: ['ocelot'], lures: [patch], sounds: stones },
+   });
+-  assert.deepEqual(callFaults(call(600, 650, [450]), 3), [], 'the call laid fair: the stone and the patch both on the round (400..800), 200 px apart');
+-  // (planted red 1: the stone moved 700 px off: it rings nowhere near the patch)
+-  assert.deepEqual(callFaults(call(600, 650, [-50]), 3), ['call patch at 650 (spore): no stone rings within 680 px of it']);
+-  // (planted red 1b: the stone within the bell's reach of the patch but off the round (300, the round 400..800))
+-  assert.deepEqual(callFaults(call(600, 650, [300]), 3), ['call patch at 650 (spore): no stone within its reach stands on the round it sits on']);
+-  // (planted red 2: no stone at all)
+-  assert.deepEqual(callFaults(call(600, 650, []), 3), ['call patch at 650 (spore): no stone rings within 680 px of it']);
+-  // (planted red 3: the patch off the round (the round 400..800, the patch at 900))
+-  assert.deepEqual(callFaults(call(600, 900, [450]), 3), ['call patch at 900 (spore): it sits on no round of an animal that fears it']);
++  // (the call laid fair: the bank 0-1200, the patch at 400 (reach 310-490), the stone at 330, the round 700-950: the call walks it 250 px
++  //  past its round's near end to the stone)
++  assert.deepEqual(callFaults(call(800, [700, 950], post(400, 'spore', 90), [stone(330)]), 3), [], 'the call laid fair');
++  // (planted red 1, THE LUCK CLEAR: the old fair shape, the round 400-800 over the patch at 650 and the stone at 450 on it)
++  assert.deepEqual(callFaults(call(600, [400, 800], post(650, 'spore', 90), [stone(450)]), 3),
++    ['call patch at 650 (spore): a luck clear: the ocelot\'s round 400-800 runs into its reach (560-740)']);
++  // (planted red 2: the stone moved 700 px off: it rings nowhere near the patch)
++  assert.deepEqual(callFaults(call(800, [700, 950], post(400, 'spore', 90), [stone(-370)]), 3), ['call patch at 400 (spore): no stone rings within 680 px of it']);
++  // (planted red 3: the stone rings over the patch but not over the round's far end (1150 is 820 px from it))
++  assert.deepEqual(callFaults(call(900, [700, 1150], post(400, 'spore', 90), [stone(330)]), 3),
++    ['call patch at 400 (spore): no stone on its floor rings within 680 px of it and of the whole round of an animal that walks it']);
++  // (planted red 4: the stone on the floor 300 px under the bank)
++  assert.deepEqual(callFaults(call(800, [700, 950], post(400, 'spore', 90), [stone(330, G + 300)]), 3),
++    ['call patch at 400 (spore): no stone on its floor rings within 680 px of it and of the whole round of an animal that walks it']);
++  // (planted red 5: no stone at all)
++  assert.deepEqual(callFaults(call(800, [700, 950], post(400, 'spore', 90), []), 3), ['call patch at 400 (spore): no stone rings within 680 px of it']);
++  // (planted red 6: the patch on the floor under the bank, where no ocelot walks)
++  assert.deepEqual(callFaults(call(800, [700, 950], post(400, 'spore', 90, G + 300), [stone(330)]), 3), ['call patch at 400 (spore): no animal that fears it walks the floor it sits on']);
+   // (not a call: a lure post of a creature's fear is lureFaults' to judge, and a stone with no patch is a noise beat: no call fault)
+-  assert.deepEqual(callFaults({ ...call(600, 650, [300]), cast: { kinds: ['ocelot'], lures: [], sounds: [stone(450)] } }, 3), []);
+-  // (an animal that does not fear spore does not make a round for it)
+-  assert.deepEqual(callFaults({ ...call(600, 650, [300]), enemies: [beast('snake', 600, { patrolMinX: 400, patrolMaxX: 800 })], cast: { kinds: ['snake'], lures: [post(650, 'spore', 90)], sounds: [stone(450)] } }, 3),
+-    ['call patch at 650 (spore): it sits on no round of an animal that fears it']);
++  assert.deepEqual(callFaults({ ...call(800, [700, 950], post(400, 'spore', 90), [stone(330)]), cast: { kinds: ['ocelot'], lures: [], sounds: [stone(330)] } }, 3), []);
++  // (an animal that does not fear spore walks no floor for it)
++  assert.deepEqual(callFaults({ ...call(800, [700, 950], post(400, 'spore', 90), [stone(330)]), enemies: [beast('snake', 800, { patrolMinX: 700, patrolMaxX: 950 })], cast: { kinds: ['snake'], lures: [post(400, 'spore', 90)], sounds: [stone(330)] } }, 3),
++    ['call patch at 400 (spore): no animal that fears it walks the floor it sits on']);
+ });
+diff --git a/src/game/gen2/lureLay.ts b/src/game/gen2/lureLay.ts
+index c9da87f57..71fdb51e1 100644
+--- a/src/game/gen2/lureLay.ts
++++ b/src/game/gen2/lureLay.ts
+@@ -105,29 +105,49 @@ export function lureFaults(st: { enemies: readonly Beast[]; platforms: readonly
+ }
+ 
+ /**
+- * THE CALL's verdict (World 3, 3-3.md NEW 1; ENG-LURE item 3, R-165.502), in words (none: it may be laid). A lure post whose fear is a
+- * ZONE (the spore patch: no creature stands there, so only the call brings an animal onto it, predators/lure.ts isZonePost) is a call
+- * beat's patch, and it is fair only where:
++ * THE CALL's verdict (World 3, 3-3.md NEW 1; ENG-LURE item 3, R-165.502), in words (none: it may be laid), to THE CALL's rule (the lead's
++ * ruling (a), 12-02, PICKS-33-35.md 3-3; level.md World 3 notes): the animal is only ever CALLED into the cloud. A lure post whose fear
++ * is a ZONE (the spore patch: no creature stands there, so only the call brings an animal onto it, predators/lure.ts isZonePost) is a
++ * call beat's patch, and it is fair only where:
+  *   - a laid stone (cast.sounds) rings within the bell's reach of it (noise.ts NOISE.bellHear): the ring that calls the animal is heard
+  *     where the patch is;
+- *   - it sits on the round of an animal that fears it (patrolMinX..patrolMaxX, on that animal's ground): where the called animal looks;
+- *   - that stone stands on the same round (the brief's 'both inside one animal's patrol'; w3Lure.test.ts's toy is laid so).
+- * A stone with no patch is a noise beat, not a call; a post of a creature's fear is lureFaults'.
++ *   - an animal that fears it walks the floor it sits on (the one piece under the animal: a bell's call walks it along that floor past
++ *     its round's ends, predators/core.ts drawn, `called`);
++ *   - no such animal's round (patrolMinX..patrolMaxX) runs into the patch's reach: its own hunt of him could clear it there by luck
++ *     (lureBots' luck clear, ENG-LINE31-k), so it is named;
++ *   - a stone on that floor rings within the bell's reach of the patch AND of that animal's whole round: wherever it walks, it hears.
++ * (Until 12-02 the verdict asked the stone and the patch to be 'both inside one animal's patrol': the round over the patch, the luck
++ *  clear the new rule forbids; replaced, ENG-LINE31-m.) A stone with no patch is a noise beat, not a call; a post of a creature's fear
++ *  is lureFaults'.
+  */
+ export function callFaults(st: { enemies: readonly Beast[]; platforms: readonly Platform[]; cast?: Pick<CastData, 'kinds' | 'lures' | 'sounds'> }, world: number): string[] {
+   const out: string[] = [];
+   const kinds = st.cast?.kinds ?? [];
+   const sounds = st.cast?.sounds ?? [];
+   const cast = st.enemies.filter((e) => !e.defeated && kinds.includes(e.type)).map((e) => ({ e, def: castDef(e.type, world), y: groundUnder(st.platforms, e) }));
++  // (the animal's floor: the piece under it at its ground, as castPlay lays Post.floorMinX/floorMaxX)
++  const floorOf = (m: (typeof cast)[number]) => st.platforms.find((q) => q.x <= m.e.x && q.x + q.width >= m.e.x && Math.abs(q.y - m.y) <= 1);
++  const on = (f: Platform, x: number, y: number) => x >= f.x && x <= f.x + f.width && Math.abs(y - f.y) <= LURE.tall;
+   for (const p of (st.cast?.lures ?? []).filter(isZonePost)) {
+     const name = `call patch at ${p.x} (${p.fear})`;
+     if (!sounds.some((s) => Math.abs(s.x - p.x) <= NOISE.bellHear)) {
+       out.push(`${name}: no stone rings within ${NOISE.bellHear} px of it`);
+       continue;
+     }
+-    const rounds = cast.filter((m) => !!m.def?.beatenBy.lure && !!m.def.fears?.includes(p.fear) && p.x >= m.e.patrolMinX && p.x <= m.e.patrolMaxX && Math.abs(p.y - m.y) <= LURE.tall);
+-    if (!rounds.length) out.push(`${name}: it sits on no round of an animal that fears it`);
+-    else if (!rounds.some((m) => sounds.some((s) => Math.abs(s.x - p.x) <= NOISE.bellHear && s.x >= m.e.patrolMinX && s.x <= m.e.patrolMaxX))) out.push(`${name}: no stone within its reach stands on the round it sits on`);
++    const walkers = cast.flatMap((m) => {
++      const f = !!m.def?.beatenBy.lure && !!m.def.fears?.includes(p.fear) ? floorOf(m) : undefined;
++      return f && on(f, p.x, p.y) ? [{ m, f }] : [];
++    });
++    if (!walkers.length) {
++      out.push(`${name}: no animal that fears it walks the floor it sits on`);
++      continue;
++    }
++    const luck = walkers.filter(({ m }) => m.e.patrolMaxX >= p.x - p.reach && m.e.patrolMinX <= p.x + p.reach);
++    for (const { m } of luck) out.push(`${name}: a luck clear: the ${m.e.type}'s round ${Math.round(m.e.patrolMinX)}-${Math.round(m.e.patrolMaxX)} runs into its reach (${Math.round(p.x - p.reach)}-${Math.round(p.x + p.reach)})`);
++    const called = walkers.filter((w) => !luck.includes(w));
++    const rings = (s: { x: number; y: number }, { m, f }: (typeof walkers)[number]) => on(f, s.x, s.y) && Math.abs(s.x - p.x) <= NOISE.bellHear
++      && Math.abs(s.x - m.e.patrolMinX) <= NOISE.bellHear && Math.abs(s.x - m.e.patrolMaxX) <= NOISE.bellHear;
++    if (called.length && !called.some((w) => sounds.some((s) => rings(s, w)))) out.push(`${name}: no stone on its floor rings within ${NOISE.bellHear} px of it and of the whole round of an animal that walks it`);
+   }
+   return out;
+ }
+diff --git a/src/game/gen2/worlds/w3Lure.test.ts b/src/game/gen2/worlds/w3Lure.test.ts
+index 083cdc672..c1bcdae7b 100644
+--- a/src/game/gen2/worlds/w3Lure.test.ts
++++ b/src/game/gen2/worlds/w3Lure.test.ts
+@@ -25,6 +25,7 @@ import type { CastPlay } from '../../castPlay.ts';
+ import type { LurePost } from '../../predators/lure.ts';
+ import type { SoundPost } from '../../castPlay.types.ts';
+ import type { Enemy, Platform } from '../../types.ts';
++import { NOISE } from '../../noise.ts';
+ 
+ import { built, cfg, DRAFT, kitOf, onFloor, PATCH, TOY_THREAT, TOY_W, toyOcelot, W3_OCELOT } from '../lureHarness.ts';
+ import { w3ProwlFloor } from './w3.ts';
+@@ -53,21 +54,24 @@ function longFloorRoll() {
+   }
+   throw new Error('no roll of the toy with the long-floor plant (seeds 1-20) lays the call toy');
+ }
+-test('the toy\'s ocelot is picked on the stone\'s floor (R-165.628); PLANT the old any-floor pick takes a long floor\'s ocelot that misses the stone', () => {
+-  const holdsOf = (stone: { x: number }, patch: { x: number }) => (e: Enemy | undefined) => !!e && stone.x >= e.patrolMinX && stone.x <= e.patrolMaxX && patch.x >= e.patrolMinX && patch.x <= e.patrolMaxX;
+-  // (the frozen row: the new pick holds the stone and the patch, on the stone's floor)
++test('the toy\'s ocelot is picked on the stone\'s floor (R-165.628), its round short of the patch\'s reach (THE CALL\'s rule, 12-02); PLANT the old any-floor pick takes a long floor\'s ocelot off the stone\'s floor', () => {
++  // (THE CALL's rule: the pick stands on the stone's floor and its round holds no part of the patch's reach; the stone rings over it)
++  const shapeOf = (st: { platforms: readonly Platform[] }, stone: { x: number; y: number }, patch: { x: number; reach: number }) => (e: Enemy | undefined) => {
++    const floor = onFloor(st.platforms, stone.x, stone.y);
++    return !!e && !!floor && e.x >= floor.x && e.x <= floor.x + floor.width && (e.patrolMaxX < patch.x - patch.reach || e.patrolMinX > patch.x + patch.reach)
++      && Math.abs(stone.x - e.patrolMinX) <= NOISE.bellHear && Math.abs(stone.x - e.patrolMaxX) <= NOISE.bellHear;
++  };
++  // (the frozen row: the new pick has the call's shape)
+   const { st } = built();
+   const stone = st.proto!.cast!.sounds![0], patch = st.proto!.cast!.lures![0];
+   const e = toyOcelot(st, stone, patch);
+-  assert.ok(holdsOf(stone, patch)(e), 'the new pick: an ocelot whose round holds the stone and the patch');
+-  const floor = onFloor(st.platforms, stone.x, stone.y)!;
+-  assert.ok(e!.x >= floor.x && e!.x <= floor.x + floor.width, 'the new pick stands on the stone\'s floor');
++  assert.ok(shapeOf(st, stone, patch)(e), `the new pick: an ocelot on the stone's floor, its round ${e?.patrolMinX}-${e?.patrolMaxX} short of the patch's reach and in the stone's ring`);
+   // (the plant, on the toy's kit with a long-floor ocelot brick in its pool before the toy)
+-  const r = longFloorRoll(), holds = holdsOf(r.stone, r.patch);
++  const r = longFloorRoll(), shape = shapeOf(r.st, r.stone, r.patch);
+   const e2 = toyOcelot(r.st, r.stone, r.patch);
+-  assert.ok(holds(e2), `seed ${r.seed} with the long floor: the new pick holds the stone and the patch`);
++  assert.ok(shape(e2), `seed ${r.seed} with the long floor: the new pick has the call's shape`);
+   const old = r.st.enemies.find((q) => q.type === 'ocelot' && onFloor(r.st.platforms, q.x, q.y + (W3_OCELOT.footY ?? 0)));
+-  assert.ok(old && old !== e2 && !holds(old), `PLANT (seed ${r.seed}): the old any-floor pick (ocelot at x ${old && Math.round(old.x)}) must be the long floor's ocelot whose round misses the stone at x ${Math.round(r.stone.x)}`);
++  assert.ok(old && old !== e2 && !shape(old), `PLANT (seed ${r.seed}): the old any-floor pick (ocelot at x ${old && Math.round(old.x)}) must be the long floor's ocelot, off the stone's floor at x ${Math.round(r.stone.x)}`);
+ });
+ 
+ const teleported = (cast: CastPlay) => { (cast as unknown as { fall: FallState }).fall = newFall(); };
+@@ -136,12 +140,14 @@ test('the toy: World 3\'s own stone and patch rows laid by gen2; the ocelot fear
+   assert.deepEqual(def.beatenBy.lure, { ends: 'chasedOff' }, 'ways.ts keeps the lure for a zone fear (no creature in any cast is a spore)');
+ });
+ 
+-test("THE CALL's verdict on the toy's real roll (lureLay.ts callFaults): fair as laid; the stone moved 700 px off -> named (planted red)", () => {
++test("THE CALL's verdict on the toy's real roll (lureLay.ts callFaults, THE CALL's rule, 12-02): fair as laid; the stone moved 700 px off -> named; the luck toy (its round over the patch) -> named a luck clear (planted reds)", () => {
+   const { st } = built();
+   const of = (sounds: SoundPost[]) => callFaults({ enemies: st.enemies, platforms: st.platforms, cast: { ...st.proto!.cast!, sounds } }, 3);
+-  assert.deepEqual(of(st.proto!.cast!.sounds!), [], 'the toy as laid: the stone and the patch on the ocelot\'s round, within the ring');
++  assert.deepEqual(of(st.proto!.cast!.sounds!), [], 'the toy as laid: the round short of the patch, the stone on its floor ringing over the patch and the round');
+   const moved = st.proto!.cast!.sounds!.map((q) => ({ ...q, x: q.x - 700 }));
+-  assert.match(of(moved).join(' | '), /call patch at \d+ \(spore\): (no stone rings within 680 px of it|no stone within its reach stands on the round it sits on)/);
++  assert.match(of(moved).join(' | '), /call patch at \d+ \(spore\): (no stone rings within 680 px of it|no stone on its floor rings within 680 px of it and of the whole round of an animal that walks it)/);
++  const luck = built(true).st;
++  assert.match(callFaults({ enemies: luck.enemies, platforms: luck.platforms, cast: luck.proto!.cast! }, 3).join(' | '), /call patch at \d+ \(spore\): a luck clear: the ocelot's round \d+-\d+ runs into its reach/);
+ });
+ 
+ test('in play: rung, cleared: called onto the patch with no cloud, it looks, and on the cloud (out 0.3 s) it yawns home', (t) => {

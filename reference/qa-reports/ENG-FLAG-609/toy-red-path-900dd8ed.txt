@@ -1,0 +1,11 @@
+not ok 1 - a soft dip in a soft-pit world reads soft: ':\#soft' over a pit hop with a floor under it is laid, on 40 seeds x both settings
+  location: 'src/game/gen2/softDipPath.test.ts:27:1'
+    + actual - expected
+  actual:
+    TestContext.<anonymous> (src/game/gen2/softDipPath.test.ts:34:12)
+not ok 2 - a dip that costs nothing is not a hurt: ':\#hurt' over the same floor dip is refused by name ('laid soft'), on 40 seeds x both settings
+  location: 'src/game/gen2/softDipPath.test.ts:40:1'
+  actual: ''
+    TestContext.<anonymous> (src/game/gen2/softDipPath.test.ts:42:12)
+# pass 0
+# fail 2

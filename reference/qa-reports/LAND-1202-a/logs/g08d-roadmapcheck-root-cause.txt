@@ -1,0 +1,10 @@
+# roadmapcheck FAIL (38) root cause, measured 5:43 PM ET Wed 12-02
+# tools/roadmapcheck.mjs:30 git() = execFileSync(...) with Node's default maxBuffer 1048576; :31 tryGit swallows the error; :184 merged = PR numbers from git log --format=%s HEAD
+origin/main: 955443 bytes of subjects (8197 commits)
+c8a6ee28d15b: 1095468 bytes of subjects (9025 commits)
+e93f25a1a: 1098955 bytes of subjects (9049 commits)
+origin/main: execFileSync git log: no throw
+c8a6ee28d15b: execFileSync git log throws ENOBUFS
+e93f25a1a: execFileSync git log throws ENOBUFS
+c8a6ee28d15b: PR merge subjects in history: 79 (#60: 1)
+EXIT 0

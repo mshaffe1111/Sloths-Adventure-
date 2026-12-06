@@ -1,0 +1,23 @@
+ok 1 - the fixture holds the shape (seed 225 Easy, the curtain-drop): the brick's shelf, its drop at its left end, the landing 282 px under it, in view
+not ok 2 - no wood of the lay lies in ANY drop's column, under his step off its lip from the lip's level down to the landing (seed 225 Easy, the curtain-drop)
+    +   'the drop x 392-401 @6103 (off #43, 167 px down to #44): the catch x 397-577 @6140',
+    +   'the drop x 680-691 @6852 (off #51, 282 px down to #52): the catch x 588-691 @6851',
+    +   'the drop x 908-922 @7670 (off #54, 173 px down to #55): the catch x 909-1089 @7708'
+    0: 'the drop x 392-401 @6103 (off #43, 167 px down to #44): the catch x 397-577 @6140'
+    1: 'the drop x 680-691 @6852 (off #51, 282 px down to #52): the catch x 588-691 @6851'
+    2: 'the drop x 908-922 @7670 (off #54, 173 px down to #55): the catch x 909-1089 @7708'
+not ok 3 - his step off the brick's lip lands on the brick's own landing (seed 225 Easy, the curtain-drop)
+ok 4 - the fixture holds the shape (seed 12 Normal, the puff-shelves): the brick's shelf, its drop at its left end, the landing 236 px under it, in view
+not ok 5 - no wood of the lay lies in ANY drop's column, under his step off its lip from the lip's level down to the landing (seed 12 Normal, the puff-shelves)
+    +   'the drop x 772-785 @4158 (off #29, 236 px down to #30): the catch x 590-770 @4164',
+    +   'the drop x 879-887 @8524 (off #60, 265 px down to #61): the catch x 901-1081 @8601',
+    +   'the drop x 755-806 @9236 (off #64, 236 px down to #65): the catch x 619-799 @9363'
+    0: 'the drop x 772-785 @4158 (off #29, 236 px down to #30): the catch x 590-770 @4164'
+    1: 'the drop x 879-887 @8524 (off #60, 265 px down to #61): the catch x 901-1081 @8601'
+    2: 'the drop x 755-806 @9236 (off #64, 236 px down to #65): the catch x 619-799 @9363'
+not ok 6 - his step off the brick's lip lands on the brick's own landing (seed 12 Normal, the puff-shelves)
+  error: 'his step off at x 761 lands at y 4164 (the landing is at y 4394)'
+ok 7 - PLANTED: the same landing pushed past the view (100 px lower: 382 px under the lip) is no drop any more: the end is owed a catch like any other, and the lay puts one under his step
+# tests 7
+# pass 3
+# fail 4

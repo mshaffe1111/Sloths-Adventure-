@@ -1,0 +1,4 @@
+CAUGHT  ruling A off: the glowworms' dark keeps 'nothing stands inside'  -> 'ruling A'
+CAUGHT  the glow marker dropped (glowZone lays its dark unmarked)  -> 'the glow marker'
+CAUGHT  the glow marker unread (keepsClear back on 'a sleeping light')  -> 'the glow marker'
+exit 0

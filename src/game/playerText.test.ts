@@ -169,6 +169,39 @@ for (const [save, recs] of [['old save', false], ['save with records', true]] as
 // (PLAYERTEXT_DUMP=1: print every failure in full, known or not)
 if (process.env.PLAYERTEXT_DUMP) for (const [k, f] of results) if (f.length) console.log(`\n## ${k}\n  ${f.join('\n  ')}`);
 
+// the dark zone's words (ENG-DARKW, R-165.597/.598's change; the story keeper's reference/story/lines-3-1.md on origin/t-story 3557af5c):
+// a dark zone whose lights sleep says 3.dark.fallback word for word, Tips knows it as the dark's first line (dotTips FIRST_OF, D50), and
+// the retired words are said nowhere: "Too dark to see. Stand still and listen..." (the zone line) and eng.glow.woke (RETIRE, no replacement)
+test("the dark zone's words: darkStill is the keeper's 3.dark.fallback word for word, and the retired zone and glow lines are gone", async () => {
+  const { ZONE_LINE, firstOf } = await import('./dotTips.ts');
+  assert.equal(ZONE_LINE.darkStill, 'Too dark? Stand still. The glowworms will wake.', '3.dark.fallback');
+  assert.equal(firstOf(ZONE_LINE.darkStill), 'dark', "Tips says it as the dark's first line");
+  assert.equal(firstOf('Too dark to see. Stand still and listen...'), undefined, 'the retired zone line is keyed nowhere');
+  const { readFileSync } = await import('node:fs');
+  const engine = readFileSync(new URL('./engine.ts', import.meta.url), 'utf8');
+  assert.ok(!engine.includes('The glowworms noticed you!'), 'eng.glow.woke retired (lines-3-1.md:66): the engine never says it');
+  assert.ok(!engine.includes('Stand still and listen'), 'no "listen" line in the engine');
+});
+
+// the hand-built 3-1 and 3-2's old "listen" hints (protoStage.ts) RETIRE with no replacement (the story keeper's lines-3-1.md on
+// origin/t-story 71d7c56b, :35 and :65: "listen" is false, the wake is seen, a muted phone must work; 3-1's lesson is 3-1.teach.still, 3-2's
+// is taught in 3-1). Every layout of 3-2, both settings: no stage hint says "listen" about the dark; it keeps its other hints. (The
+// hand-built 3-1 is gone with its plan, KIT-W3a-al by the lead's ruling 12-02: new replaces old; the listed 3-1's one line about the dark is
+// 3-1.teach.still, w3Teach31.test; the protoStage.ts read below still holds the whole file to no "listen" hint)
+test('the retired "listen" hints: the hand-built 3-2 says no "Stand still and listen" line, and keeps its other hints', async () => {
+  const { generateAllLevels } = await import('./worldsData.ts');
+  const { buildProtoStage } = await import('./protoStage.ts');
+  for (const id of ['3-2'] as const) for (const seed of [1, 2, 3]) for (const d of ['normal', 'easy'] as const) {
+    // (the hand-built plan itself, whatever stage table a test before this one readied)
+    const hints = buildProtoStage({ ...generateAllLevels().find((c) => c.id === id && !c.secret)!, unlocked: true }, seed, id, d === 'easy').proto.hints;
+    assert.ok(hints.length > 0, `${id} seed ${seed} ${d}: the stage keeps its other hints`);
+    for (const h of hints) for (const t of [h.text, h.pad, h.keys]) assert.ok(!/listen/i.test(t), `${id} seed ${seed} ${d}: a retired "listen" hint: ${t}`);
+  }
+  const { readFileSync } = await import('node:fs');
+  const proto = readFileSync(new URL('./protoStage.ts', import.meta.url), 'utf8');
+  assert.ok(!proto.includes('Stand still and listen'), 'no "listen" hint left in protoStage.ts');
+});
+
 test('player text: every known entry names a real check (a renamed list must not hide one)', () => {
   const missing = [...KNOWN].filter((k) => !results.has(k));
   assert.deepEqual(missing, [], `entries in playerText.known.json that match no check: delete them:\n  ${missing.join('\n  ')}`);
@@ -189,3 +222,77 @@ for (const [key, fails] of results) {
     });
   }
 }
+
+// 3-1's approved words (reference/story/lines-3-1.md, the story keeper 11-28, origin/t-story 0c163652): held equal, word for word
+test("3-1's words: the stage card's mission, the Stage Cleared clue and Pokey's page are the keeper's lines word for word", async () => {
+  const { STAGE_CLUES } = await import('../components/stageClue.ts');
+  const { stageSpec } = await import('./stagePlan.ts');
+  assert.equal(stageSpec(3, 1)?.desc, 'Stand still, and the glowworms show the way down.', '3-1.mission');
+  assert.equal(STAGE_CLUES['3-1'].title, 'Glowworm Threads', '3-1.clue title (kept)');
+  assert.equal(STAGE_CLUES['3-1'].text, 'The glowworms light up as you pass. They seem to like still visitors.', '3-1.clue (changed)');
+  const { STAGE_LINES } = await import('./pokeyJournal.ts');
+  assert.equal(STAGE_LINES['3-1'], "Followed the glowworm light down into the grotto. I'm dim, but I'm steady. It was enough today.", '3-1.page (kept)');
+});
+
+// the glowworm card (lines-3-1.md, origin/t-story 3557af5c: 3.journal.glowworms.tip KEEP, .lore CHANGED), held equal word for word
+test("the Glowworms journal card: its tip and its lore are the keeper's lines word for word, on 3-1's and 3-2's road", async () => {
+  const { ROAD_ENTRIES } = await import('./journal.ts');
+  const { CREATURE_LORE } = await import('./creatureLore.ts');
+  const g = ROAD_ENTRIES.find((r) => r.id === 'glowworms');
+  assert.ok(g, 'a Glowworms road card');
+  assert.equal(g.name, 'Glowworms');
+  assert.equal(g.tip, 'Baby gnats that glow to catch supper. Stand still to see them.', '3.journal.glowworms.tip');
+  assert.deepEqual([...g.stages], ['3-1', '3-2']);
+  assert.equal(CREATURE_LORE.glowworms, "Glowworms are the babies of a tiny fly, the fungus gnat. Each one hangs sticky threads and glows to bring insects to them. Glowing gnat babies live in Brazil's rainforests too. Real ones dim slowly when bothered. These ones wait for a sloth to stand still.", '3.journal.glowworms.lore');
+});
+
+// 3-1's Dot lines (lines-3-1.md, origin/t-story 3557af5c): in World 3's kit word for word, the three teaches listed as teach tips (D50),
+// and the keeper's three retired rows gone from the catalogue and its first-of map (hint.3-1.dark, hint.3-2.dark, eng.glow.woke)
+test("3-1's Dot lines: the kit holds the keeper's words exactly, the three teaches are teach tips, the retired rows are gone", async () => {
+  const { W3_TIPS, w3Manifest } = await import('./gen2/worlds/w3.ts');
+  assert.equal(W3_TIPS['3-1.teach.still'], 'Stand still. Glowworms wake for still sloths!', '3-1.teach.still');
+  // (the old words withdrawn, the id kept: the still teach's second line, its own tip on 3-1's own T, the keeper t-story 71d7c56b)
+  assert.equal(W3_TIPS['3-1.teach.drop'], "Then drop! Little drops don't hurt.", '3-1.teach.drop (moved 11-28)');
+  assert.ok(!Object.values(W3_TIPS).includes('Stop, look, then drop. The moss is soft!'), 'the withdrawn drop words are gone');
+  assert.equal(W3_TIPS['3-1.teach.puff'], "Puffs light up too! Don't land in the cloud!", '3-1.teach.puff');
+  assert.equal(W3_TIPS['3-1.dot.sky'], 'Oh. Oh, Pokey. They all woke up for you.', '3-1.dot.sky');
+  assert.deepEqual([...(w3Manifest().teachTips ?? [])], ['3-1.teach.still', '3-1.teach.drop', '3-1.teach.puff'], 'the teach tips');
+  assert.equal(w3Manifest().tips?.['3-1.dot.sky'], W3_TIPS['3-1.dot.sky'], 'the manifest speaks the kit\'s words');
+  const { DOT_LINES } = await import('./dotLinesData.ts');
+  const { FIRST_OF } = await import('./dotTips.ts');
+  for (const id of ['hint.3-1.dark', 'hint.3-2.dark', 'eng.glow.woke']) {
+    assert.ok(!DOT_LINES.some((r) => r[0] === id), `${id} retired from dotLinesData`);
+    assert.equal(FIRST_OF[id], undefined, `${id} retired from dotTips FIRST_OF`);
+  }
+});
+
+// 3-1's own T holds the drop line (w3StillDark is shared: 3-2's pool reads it, w3Noise, so a tip on it would speak in 3-2 too): the copy
+// is 3-1's alone, the same brick plus ONE tip at the start of the second shelf, and stays out of the draft manifest's pool (KIT-W3a box k;
+// where the engine says it on the built tower, and the first soft drop 800+ px on: probe/droptip.mts)
+test("3-1's T: its own copy of the still brick holds 3-1.teach.drop on the second shelf, and the shared brick holds no tip", async () => {
+  const { w3StillDark31, w3StillDark, w3Manifest, W3_TIPS } = await import('./gen2/worlds/w3.ts');
+  const tips = w3StillDark31.sockets.filter((s) => s.role === 'tip');
+  assert.deepEqual(tips.map((s) => [s.allow, s.on]), [[['3-1.teach.drop'], 'b']], "the copy's one tip, on the second shelf");
+  assert.ok(W3_TIPS[tips[0].allow![0]], 'the kit has words for it');
+  assert.deepEqual(w3StillDark31.sockets.filter((s) => s.role !== 'tip'), w3StillDark.sockets, 'otherwise the same sockets');
+  assert.deepEqual(w3StillDark31.pieces, w3StillDark.pieces, 'the same shelves');
+  assert.equal(w3StillDark31.teaches, w3StillDark.teaches);
+  assert.deepEqual([...(w3StillDark31.feel ?? [])], ['3-1']);
+  assert.equal(w3StillDark31.own, true);
+  assert.ok(!w3StillDark.sockets.some((s) => s.role === 'tip'), 'the shared brick speaks on no stage');
+  assert.ok(!w3Manifest().sections.some((t) => t.id === w3StillDark31.id), "not in the draft's pool: no other World 3 roll moves");
+});
+
+// 3-1's own arrival holds the still teach (w3Ledge is World 3's shared start: a tip there would speak on every World 3 start); it is 3-1's
+// alone and stays out of the draft manifest's pool, so no other stage's roll moves (the distance on the built tower: probe/tips.mts)
+test("3-1's arrival: its own, it holds 3-1.teach.still, and World 3's shared ledge holds no tip", async () => {
+  const { w3Arrive31, w3Ledge, w3Manifest, W3_TIPS } = await import('./gen2/worlds/w3.ts');
+  const tips = w3Arrive31.sockets.filter((s) => s.role === 'tip');
+  assert.deepEqual(tips.map((s) => s.allow), [['3-1.teach.still']], "the arrival's one tip");
+  assert.ok(W3_TIPS[tips[0].allow![0]], 'the kit has words for it');
+  assert.deepEqual([...(w3Arrive31.feel ?? [])], ['3-1']);
+  assert.equal(w3Arrive31.own, true);
+  assert.deepEqual([...w3Arrive31.phases], ['start']);
+  assert.ok(!w3Ledge.sockets.some((s) => s.role === 'tip'), 'the shared ledge speaks on no stage');
+  assert.ok(!w3Manifest().sections.some((t) => t.id === w3Arrive31.id), "not in the draft's pool: no other World 3 roll moves");
+});

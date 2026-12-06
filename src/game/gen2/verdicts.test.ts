@@ -54,8 +54,8 @@ test('ALL_VERDICTS is the union, in order, read off verdicts.types.ts', () => {
   const src = fs.readFileSync(new URL('./verdicts.types.ts', import.meta.url), 'utf8');
   const union = [...src.slice(src.indexOf('export type VerdictName'), src.indexOf('export interface Measure')).matchAll(/\| '([a-z0-9.-]+)'/g)].map((m) => m[1]);
   assert.deepEqual([...ALL_VERDICTS], union);
-  // (20: landing.dead-zone and bounce.no-purpose, P11; chain.mount, R-165.138, F12)
-  assert.equal(union.length, 20);
+  // (20: landing.dead-zone and bounce.no-purpose, P11; chain.mount, R-165.138, F12; 21: drop.hurt-must-take, ENG-THORN (a), R-165.604)
+  assert.equal(union.length, 21);
 });
 
 test('arc.single-gap-over: Easy 140 px is past a flick from 70 px (132); Normal 150 past the 143 band rule', (t) => {
@@ -120,6 +120,20 @@ test('drop.unwarned: a lethal drop with no Dot line, and one with no sign', (t) 
 test('drop.look-lies: a soft drop painted as water; a lethal drop drawn as ground', (t) => {
   planted('drop.look-lies', 'normal', { drops: [{ ...soft(1000, 1300), look: 'water-art' } as unknown as Drop] }, t);
   planted('drop.look-lies', 'easy', { policy: 'per-gap', drops: [{ x0: 1000, x1: 1300, lipY: G, ends: { kind: 'life', cause: 'void' }, look: 'ground', warn: { dotLine: 'x', leadPx: 1, sign: true } } as unknown as Drop] }, t);
+});
+test('drop.hurt-must-take: a hurt floor first under a descent off a storey above (ENG-THORN (a)); its own lip is the gap, accepted', (t) => {
+  const heart = { x0: 1000, x1: 1088, lipY: G, ends: { kind: 'heart', to: 'take-off' }, look: 'hurt-art' } as unknown as Drop;
+  planted('drop.hurt-must-take', 'normal', { policy: 'per-gap', drops: [heart], routeGaps: [[1000, 1088]], descents: [{ x: 1040, end: 1016, y0: G - 200, y1: G + 160 }] }, t);
+  assert.ok(!names(roll('normal', { policy: 'per-gap', drops: [heart], routeGaps: [[1000, 1088]], descents: [{ x: 1024, end: 1000, y0: G, y1: G + 160 }] })).includes('drop.hurt-must-take'));
+});
+test('drop.hurt-must-take, the hurt shelf (R-165.604 (b)): a descent towerDescents marks hurt is refused, both settings, whatever drop lies on another storey in its x', (t) => {
+  planted('drop.hurt-must-take', 'normal', { descents: [{ x: 1640, end: 1616, y0: G - 200, y1: G, hurt: true }] }, t);
+  planted('drop.hurt-must-take', 'easy', { descents: [{ x: 1640, end: 1616, y0: G - 200, y1: G, hurt: true }] }, t);
+  assert.ok(!names(roll('normal', { descents: [{ x: 1640, end: 1616, y0: G - 200, y1: G }] })).includes('drop.hurt-must-take'), 'a descent onto plain ground is no hurt shelf');
+  const heart = { x0: 1000, x1: 1088, lipY: G, ends: { kind: 'heart', to: 'take-off' }, look: 'hurt-art' } as unknown as Drop;
+  // (storeys stack in x: a drop two storeys down whose x range covers the descent judges nothing at the shelf's height; the probe's real
+  // 3-1 case, ENG-THORN-f: masked by the first version of this check)
+  planted('drop.hurt-must-take', 'normal', { policy: 'per-gap', drops: [{ ...heart, x0: 1600, x1: 1700, lipY: G + 600 }], routeGaps: [[1600, 1700]], descents: [{ x: 1640, end: 1616, y0: G - 200, y1: G, hurt: true }] }, t);
 });
 test('drop.untyped: a gap on the route with no Drop record', (t) => {
   planted('drop.untyped', 'normal', { drops: [], routeGaps: [[1000, 1300]] }, t);

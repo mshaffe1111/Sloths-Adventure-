@@ -1,0 +1,11 @@
+who.release [0.7,0.5] releaseMax [1,4] speed? undefined
+t 77.933 x 480.0 vx 267.7 gr false on -1 in R stop - relLeft 0 armed false lastSteer 1 w 44
+t 77.967 x 489.5 vx 285.0 gr false on -1 in R stop - relLeft 0 armed false lastSteer 1 w 44
+t 78.000 x 498.5 vx 267.7 gr false on -1 in R stop - relLeft 0 armed false lastSteer 1 w 44
+t 78.033 x 508.0 vx 285.0 gr true on 26 in R stop - relLeft 0 armed false lastSteer 1 w 44
+t 78.067 x 516.9 vx 267.7 gr true on 26 in R stop 514@78.03 relLeft 3 armed true lastSteer 1 w 44
+t 78.100 x 526.4 vx 285.0 gr true on 26 in R stop 514@78.03 relLeft 2 armed true lastSteer 1 w 44
+t 78.133 x 535.3 vx 267.7 gr false on -1 in R stop 514@78.03 relLeft 1 armed true lastSteer 1 w 44
+t 78.167 x 544.8 vx 285.0 gr false on -1 in R stop - relLeft 0 armed false lastSteer 1 w 44
+t 78.200 x 553.7 vx 267.7 gr false on -1 in R stop - relLeft 0 armed false lastSteer 1 w 44
+end time unlit ["dark: went over the rim at x 514, y 4917 (right end of 247-514) at 78.13 s with its landing dark (needs 1.6 s)"]

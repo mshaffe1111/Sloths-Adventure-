@@ -1,0 +1,802 @@
+TAP version 13
+# Subtest: the dark's skill: he stands at a dark rim until its landing is lit, then goes: every rim he went over was lit 1 s ahead (GREEN)
+not ok 1 - the dark's skill: he stands at a dark rim until its landing is lit, then goes: every rim he went over was lit 1 s ahead (GREEN)
+  ---
+  duration_ms: 0.996964
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:25:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    run (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:20:26)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:26:19)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: the dark's skill REMOVED (noGlowWait, rule 21's plant): he walks off into the dark (RED)
+not ok 2 - the dark's skill REMOVED (noGlowWait, rule 21's plant): he walks off into the dark (RED)
+  ---
+  duration_ms: 0.139101
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:32:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    run (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:20:26)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:33:19)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: the dark's skill holds a running JUMP too: the expert running at a hop rim whose landing is dark waits for its light (GREEN; planted: glowJump removed)
+not ok 3 - the dark's skill holds a running JUMP too: the expert running at a hop rim whose landing is dark waits for its light (GREEN; planted: glowJump removed)
+  ---
+  duration_ms: 0.152229
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:39:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:46:26)
+    onDarkToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkHarness.ts:48:18)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:39:167)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the dark's stop FACES the rim: the child's stop, taken facing away 40 px in from a rim, turns him to it and its light wakes (GREEN; planted: the turn removed)
+not ok 4 - the dark's stop FACES the rim: the child's stop, taken facing away 40 px in from a rim, turns him to it and its light wakes (GREEN; planted: the turn removed)
+  ---
+  duration_ms: 0.089592
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:63:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:70:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a dark give-up ends with the visit: with the turn removed (noGlowTurn) he waits out the same rim facing away on BOTH visits (GREEN; planted: the give-up kept for the run)
+not ok 5 - a dark give-up ends with the visit: with the turn removed (noGlowTurn) he waits out the same rim facing away on BOTH visits (GREEN; planted: the give-up kept for the run)
+  ---
+  duration_ms: 0.159696
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:101:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:107:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the dark's stop reads the THUMB: the KID's held steer that carries him toward a dark rim stops him there (GREEN; planted: glowSteer not read)
+not ok 6 - the dark's stop reads the THUMB: the KID's held steer that carries him toward a dark rim stops him there (GREEN; planted: glowSteer not read)
+  ---
+  duration_ms: 0.12019
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:129:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:137:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the way down a trunk he stands beside MID-WAY (roll 33 Easy): the child takes it with up and climbs down past the ledge (GREEN; planted: the one-sided top test back, the mid-trunk grab removed)
+not ok 7 - the way down a trunk he stands beside MID-WAY (roll 33 Easy): the child takes it with up and climbs down past the ledge (GREEN; planted: the one-sided top test back, the mid-trunk grab removed)
+  ---
+  duration_ms: 0.24599
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:165:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:176:26)
+    onDarkToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkHarness.ts:48:18)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:165:209)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a RUN off a lit edge in the dark whose touchdown lies within his slide of a sleeping rim: he stops at that edge until that rim's light is lit, then runs on, and goes over it lit (adult Normal roll 1: x 556, y 3672 onto x 673, y 3850) (GREEN; planted: runOffRims not read)
+not ok 8 - a RUN off a lit edge in the dark whose touchdown lies within his slide of a sleeping rim: he stops at that edge until that rim's light is lit, then runs on, and goes over it lit (adult Normal roll 1: x 556, y 3672 onto x 673, y 3850) (GREEN; planted: runOffRims not read)
+  ---
+  duration_ms: 0.13323
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:198:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:203:26)
+    onDarkToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkHarness.ts:48:18)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:198:287)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a seam he walks over is no way down: over roll 6's 22 px seam (a 15 px step) with the way on under it, he goes on and every rim he went over was lit (GREEN; planted: noSeamWalk)
+not ok 9 - a seam he walks over is no way down: over roll 6's 22 px seam (a 15 px step) with the way on under it, he goes on and every rim he went over was lit (GREEN; planted: noSeamWalk)
+  ---
+  duration_ms: 0.295895
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:229:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    seamRun (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:222:26)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:230:19)
+    onDarkToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkHarness.ts:48:18)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:229:193)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: a seam read as a way down (noSeamWalk, the plant): both sides of the seam point him at the way on under it, and he walks back and forth over one dark rim (RED)
+not ok 10 - a seam read as a way down (noSeamWalk, the plant): both sides of the seam point him at the way on under it, and he walks back and forth over one dark rim (RED)
+  ---
+  duration_ms: 0.834383
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:237:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    seamRun (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:222:26)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:238:19)
+    onDarkToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkHarness.ts:48:18)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:237:175)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: the way on under a seam run comes out past its far end: the adult on Normal roll 29 reaches the shrine, no rim gone over again and again (GREEN; planted: seamByFacing; R-165.432: was roll 11)
+not ok 11 - the way on under a seam run comes out past its far end: the adult on Normal roll 29 reaches the shrine, no rim gone over again and again (GREEN; planted: seamByFacing; R-165.432: was roll 11)
+  ---
+  duration_ms: 0.245337
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:259:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    seam11 (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:253:26)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:260:19)
+    onDarkToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkHarness.ts:48:18)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:259:207)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: the seam run's end picked by his facing (seamByFacing, the plant): turned on the low side, the adult on Normal roll 29 walks to and fro over one rim (RED; R-165.432: was roll 11)
+not ok 12 - the seam run's end picked by his facing (seamByFacing, the plant): turned on the low side, the adult on Normal roll 29 walks to and fro over one rim (RED; R-165.432: was roll 11)
+  ---
+  duration_ms: 0.086465
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:267:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    seam11 (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:253:26)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:268:19)
+    onDarkToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkHarness.ts:48:18)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:267:194)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: the way on straight under a run that ends at a side wall: on a toy roll found by its shape, the expert stood on wood by the right wall over the shrine steps off its open end and reaches the shrine, no stall on that run (GREEN; planted: noOpenEnd)
+not ok 13 - the way on straight under a run that ends at a side wall: on a toy roll found by its shape, the expert stood on wood by the right wall over the shrine steps off its open end and reaches the shrine, no stall on that run (GREEN; planted: noOpenEnd)
+  ---
+  duration_ms: 0.275604
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:353:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    wallRun (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:307:26)
+    wallRoll (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:339:27)
+    wallOnce (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:348:39)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:354:23)
+    onDarkToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkHarness.ts:48:18)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:353:262)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+  ...
+# Subtest: at the lip over the way on's first point, he steps off that end: at the first expert Normal lip, by its shape, where the plant decides it, the expert stands at most 3 s at the lip and never stalls there, walked and stood (GREEN; planted: noLipEnd; was roll 15's lip at 367)
+not ok 14 - at the lip over the way on's first point, he steps off that end: at the first expert Normal lip, by its shape, where the plant decides it, the expert stands at most 3 s at the lip and never stalls there, walked and stood (GREEN; planted: noLipEnd; was roll 15's lip at 367)
+  ---
+  duration_ms: 0.211473
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:428:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    lipRun15 (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:378:26)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:418:30)
+    lip15Shape (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:424:3)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:429:19)
+    onDarkToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkHarness.ts:48:18)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:428:289)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+  ...
+# Subtest: the lip read as straight under him (noLipEnd, the plant): stood where his walk meets that run, the expert goes to and fro at the lip found by its shape (RED; was roll 15's lip at 367)
+not ok 15 - the lip read as straight under him (noLipEnd, the plant): stood where his walk meets that run, the expert goes to and fro at the lip found by its shape (RED; was roll 15's lip at 367)
+  ---
+  duration_ms: 0.063635
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:439:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    lipRun15 (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:378:26)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:418:30)
+    lip15Shape (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:424:3)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:429:19)
+    onDarkToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkHarness.ts:48:18)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:428:289)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+  ...
+# Subtest: no end picked under that run (noOpenEnd, the plant): on a toy roll found by its shape, the expert stood on wood by the right wall over the shrine stays there until stranded (RED)
+not ok 16 - no end picked under that run (noOpenEnd, the plant): on a toy roll found by its shape, the expert stood on wood by the right wall over the shrine stays there until stranded (RED)
+  ---
+  duration_ms: 0.075385
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:446:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    wallRun (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:307:26)
+    wallRoll (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:339:27)
+    wallOnce (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:348:39)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:354:23)
+    onDarkToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkHarness.ts:48:18)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:353:262)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+  ...
+# Subtest: landed ahead on the way's own floor: on the toy way down (roll 26's shape) the middle on Normal walks on from where he came down, never back up the trunk (GREEN; planted: noLandAhead)
+not ok 17 - landed ahead on the way's own floor: on the toy way down (roll 26's shape) the middle on Normal walks on from where he came down, never back up the trunk (GREEN; planted: noLandAhead)
+  ---
+  duration_ms: 0.108069
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:509:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    aheadToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:467:26)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:510:19)
+    onDarkToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkHarness.ts:48:18)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:509:199)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: followed by the point over his head (noLandAhead, the plant): on the toy way down the middle climbs the trunk back up from the way's floor and falls again, twice or more (RED)
+not ok 18 - followed by the point over his head (noLandAhead, the plant): on the toy way down the middle climbs the trunk back up from the way's floor and falls again, twice or more (RED)
+  ---
+  duration_ms: 0.063414
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:516:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    aheadToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:467:26)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:517:19)
+    onDarkToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkHarness.ts:48:18)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:516:191)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: the dark stop's turn is never pressed at the rim's very edge: stood 2 px in from a sleeping rim facing away, he steps back, then turns, and no rim is gone over dark (GREEN; planted: noTurnRoom)
+not ok 19 - the dark stop's turn is never pressed at the rim's very edge: stood 2 px in from a sleeping rim facing away, he steps back, then turns, and no rim is gone over dark (GREEN; planted: noTurnRoom)
+  ---
+  duration_ms: 0.09104
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:543:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    turnRun (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:526:26)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:544:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the turn pressed at the rim's very edge (noTurnRoom + noLipHold, the plant): the press that turns him carries him off that rim into the dark (RED)
+not ok 20 - the turn pressed at the rim's very edge (noTurnRoom + noLipHold, the plant): the press that turns him carries him off that rim into the dark (RED)
+  ---
+  duration_ms: 0.158884
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:552:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    turnRun (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:526:26)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:553:30)
+    onDarkToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkHarness.ts:48:18)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:552:162)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: the lip hold alone holds at the rim's very edge: the turn room off (noTurnRoom), the press at the edge carries his middle past the end, the engine still stands him on the piece, the stop holds, and no rim is gone over dark (GREEN; planted: noLipHold, the toy before)
+not ok 21 - the lip hold alone holds at the rim's very edge: the turn room off (noTurnRoom), the press at the edge carries his middle past the end, the engine still stands him on the piece, the stop holds, and no rim is gone over dark (GREEN; planted: noLipHold, the toy before)
+  ---
+  duration_ms: 0.071191
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:558:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    turnRun (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:526:26)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:559:30)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the way down off a walled catch goes off its OPEN end: every vine foot on a catch with one end walled and the way on past it, Normal rolls 1-40, is left by the open end (GREEN; planted: dropTo without walledEnd)
+not ok 22 - the way down off a walled catch goes off its OPEN end: every vine foot on a catch with one end walled and the way on past it, Normal rolls 1-40, is left by the open end (GREEN; planted: dropTo without walledEnd)
+  ---
+  duration_ms: 0.178738
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:608:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    walledCatches (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:573:26)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:609:19)
+    onDarkToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkHarness.ts:48:18)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:608:227)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: no rescue at the walled catch: the kid on every walled catch found by its shape (on this head roll 32, vine 18) goes from the vine's top past the catch by himself (GREEN; planted: noVineDown)
+not ok 23 - no rescue at the walled catch: the kid on every walled catch found by its shape (on this head roll 32, vine 18) goes from the vine's top past the catch by himself (GREEN; planted: noVineDown)
+  ---
+  duration_ms: 0.121644
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:632:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    walledCatches (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:573:26)
+    walledKid (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:621:19)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:633:22)
+    onDarkToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkHarness.ts:48:18)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:632:207)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+  ...
+# Subtest: the climb vine down read through the seam rule (noVineDown, the plant): the kid on the walled catch's roll stands turning at the vine's top until rescued (RED)
+not ok 24 - the climb vine down read through the seam rule (noVineDown, the plant): the kid on the walled catch's roll stands turning at the vine's top until rescued (RED)
+  ---
+  duration_ms: 0.077337
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:639:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    walledCatches (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:573:26)
+    walledKid (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:621:19)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:640:22)
+    onDarkToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkHarness.ts:48:18)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:639:175)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+  ...
+# Subtest: a dark stop at an end that is two rims waits for the rim not yet lit: Normal roll 22's piece 106, its own rim lit, the run's rim asleep: he goes only once that rim's light is lit DARK_AHEAD (GREEN; planted: glowWait takes the first rim)
+not ok 25 - a dark stop at an end that is two rims waits for the rim not yet lit: Normal roll 22's piece 106, its own rim lit, the run's rim asleep: he goes only once that rim's light is lit DARK_AHEAD (GREEN; planted: glowWait takes the first rim)
+  ---
+  duration_ms: 0.097298
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:677:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    secondRim (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:651:26)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:678:33)
+    onDarkToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkHarness.ts:48:18)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:677:252)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: going down, a ledge over him is a step up only where the way rises: at Normal roll 19's dip, the way level across it, the child reads a single, and crosses without a stand at its lip (GREEN; planted: noLevelRead)
+not ok 26 - going down, a ledge over him is a step up only where the way rises: at Normal roll 19's dip, the way level across it, the child reads a single, and crosses without a stand at its lip (GREEN; planted: noLevelRead)
+  ---
+  duration_ms: 0.090973
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:703:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    lip19 (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:689:26)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:704:31)
+    onDarkToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkHarness.ts:48:18)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:703:228)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: every ledge over him read as a step up (noLevelRead, the plant): at the first child Normal dip, by its shape, where the plant decides it, the child reads a double and stands at its lip; unplanted a single and no stand (RED; R-165.637: was roll 2 by x 458, roll 19 before)
+not ok 27 - every ledge over him read as a step up (noLevelRead, the plant): at the first child Normal dip, by its shape, where the plant decides it, the child reads a double and stands at its lip; unplanted a single and no stand (RED; R-165.637: was roll 2 by x 458, roll 19 before)
+  ---
+  duration_ms: 0.174578
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:757:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    lipRun (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:719:26)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:739:27)
+    lipShape (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:754:3)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:758:23)
+    onDarkToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkHarness.ts:48:18)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:757:287)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+  ...
+# Subtest: going down, a ledge over him is a step up only where the way rises: the SHAPE hand-built (a 97 px dip, a bough 188 px over its lip): the way level across it, a single; the way rising 120 px past it, a double (GREEN; planted: noLevelRead)
+not ok 28 - going down, a ledge over him is a step up only where the way rises: the SHAPE hand-built (a 97 px dip, a bough 188 px over its lip): the way level across it, a single; the way rising 120 px past it, a double (GREEN; planted: noLevelRead)
+  ---
+  duration_ms: 0.136282
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:801:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:774:28)
+    shapeRead (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:798:3)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:802:23)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: every ledge over him read as a step up (noLevelRead, the plant): the SHAPE hand-built, the way level across the dip, reads a double (RED)
+not ok 29 - every ledge over him read as a step up (noLevelRead, the plant): the SHAPE hand-built, the way level across the dip, reads a double (RED)
+  ---
+  duration_ms: 0.056217
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:808:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:774:28)
+    shapeRead (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:798:3)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:809:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a dark stop holds at the lip: the toy's child on Easy slides his middle past the dark rim's end while the engine still stands him on its piece; he stands there until its landing is lit, and does not go over it dark (GREEN; planted: noLipHold)
+not ok 30 - a dark stop holds at the lip: the toy's child on Easy slides his middle past the dark rim's end while the engine still stands him on its piece; he stands there until its landing is lit, and does not go over it dark (GREEN; planted: noLipHold)
+  ---
+  duration_ms: 0.200107
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:903:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    lipToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:824:26)
+    lipInset (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:897:23)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:904:54)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the stop read by the piece's span alone (noLipHold, the plant): the toy's lip: his middle past the rim's end, the stop drops and he walks over it before its landing is lit (RED)
+not ok 31 - the stop read by the piece's span alone (noLipHold, the plant): the toy's lip: his middle past the rim's end, the stop drops and he walks over it before its landing is lit (RED)
+  ---
+  duration_ms: 0.081442
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:911:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    lipToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:824:26)
+    lipInset (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:897:23)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:912:32)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a dark stop taken from the air holds: the toy's child on Easy comes down onto the dark rim's floor at a full run, inside his own stopping distance of the rim; he stands short of it, or at its lip, until its landing is lit, and does not go over it dark (R-165.580, GREEN; RED on 4f49571e0 and 7a580aefc; planted: noAirStop)
+not ok 32 - a dark stop taken from the air holds: the toy's child on Easy comes down onto the dark rim's floor at a full run, inside his own stopping distance of the rim; he stands short of it, or at its lip, until its landing is lit, and does not go over it dark (R-165.580, GREEN; RED on 4f49571e0 and 7a580aefc; planted: noAirStop)
+  ---
+  duration_ms: 2405.072761
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:935:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    lipToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:824:26)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:936:46)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: no dark stop from the air (noAirStop, the plant): the toy's child on Easy comes down at a full run inside his stopping distance of the rim, his stop taken only on landing, and his late lift-off and the slide run him over it dark (RED)
+not ok 33 - no dark stop from the air (noAirStop, the plant): the toy's child on Easy comes down at a full run inside his stopping distance of the rim, his stop taken only on landing, and his late lift-off and the slide run him over it dark (RED)
+  ---
+  duration_ms: 0.209209
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:942:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    lipToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:824:26)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:943:40)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the bot's own put-back (placeAt: a rescue, a room's put-back) starts the dark's rim watch again: a teleport is no crossing (dark.test's put-back toy; GREEN; planted: placeAt without RimWatch.put)
+not ok 34 - the bot's own put-back (placeAt: a rescue, a room's put-back) starts the dark's rim watch again: a teleport is no crossing (dark.test's put-back toy; GREEN; planted: placeAt without RimWatch.put)
+  ---
+  duration_ms: 0.094779
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:949:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:950:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: one line for one lesson: the dark's fallback waits while the stage's own teach of the dark ahead is unshown, so only the teach is said
+not ok 35 - one line for one lesson: the dark's fallback waits while the stage's own teach of the dark ahead is unshown, so only the teach is said
+  ---
+  duration_ms: 0.23338
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:969:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:970:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a dark stop's light that has WOKEN is waited for, never given up: the child on Easy toy roll 23 waits at the run-off rim at x 876, y 5509 until its light is lit, and goes over lit (GREEN; planted: noWokeWait)
+ok 36 - a dark stop's light that has WOKEN is waited for, never given up: the child on Easy toy roll 23 waits at the run-off rim at x 876, y 5509 until its light is lit, and goes over lit (GREEN; planted: noWokeWait)
+  ---
+  duration_ms: 15394.801515
+  type: 'test'
+  ...
+# Subtest: the give-up taken on a WOKEN light too (noWokeWait, the plant): on the toy rim (R-165.601's shape: the light woken inside the give-up's window, lit his lead after it) the child on Easy gives the woken light up (RED; R-165.637: was roll 23's rim at x 876, y 5509)
+not ok 37 - the give-up taken on a WOKEN light too (noWokeWait, the plant): on the toy rim (R-165.601's shape: the light woken inside the give-up's window, lit his lead after it) the child on Easy gives the woken light up (RED; R-165.637: was roll 23's rim at x 876, y 5509)
+  ---
+  duration_ms: 0.6586
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:1072:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    wokeToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:1017:26)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:1065:25)
+    async <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:1073:16)
+    async onDarkToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkHarness.ts:48:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a woken light is waited for on the same toy rim: the child on Easy waits past the give-up's moment and goes over it lit (GREEN; planted: noWokeWait)
+not ok 38 - a woken light is waited for on the same toy rim: the child on Easy waits past the give-up's moment and goes over it lit (GREEN; planted: noWokeWait)
+  ---
+  duration_ms: 0.087628
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:1080:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    wokeToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:1017:26)
+    <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:1065:25)
+    async <anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:1073:16)
+    async onDarkToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkHarness.ts:48:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a DOUBLE pressed past GLOW_JUMP toward a dark rim is judged by its planned flight: the middle on Easy, 208 px from the rim, his double planted, stops until the landing is lit and goes over lit (GREEN; planted: noJumpFlight)
+not ok 39 - a DOUBLE pressed past GLOW_JUMP toward a dark rim is judged by its planned flight: the middle on Easy, 208 px from the rim, his double planted, stops until the landing is lit and goes over lit (GREEN; planted: noJumpFlight)
+  ---
+  duration_ms: 0.125207
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:1153:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    doubleToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:1097:26)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:1154:19)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the planned flight not read (noJumpFlight, the plant): the middle on Easy's double, pressed 208 px from the dark rim, carries him over it dark (RED)
+not ok 40 - the planned flight not read (noJumpFlight, the plant): the middle on Easy's double, pressed 208 px from the dark rim, carries him over it dark (RED)
+  ---
+  duration_ms: 0.116782
+  type: 'test'
+  location: '/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:1161:1'
+  failureType: 'testCodeFailure'
+  error: 'draft: 3-1 has no draft row (src/game/gen2/worlds/stageTable.ts DRAFT_TABLE)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readyDraft (/tmp/claude-0/s/723066689997/scratchpad/base/tools/engine/draftReady.ts:21:19)
+    doubleToy (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:1097:26)
+    TestContext.<anonymous> (/tmp/claude-0/s/723066689997/scratchpad/base/src/game/gen2/darkBots.test.ts:1162:19)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 1
+# fail 39
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20345.954404
+EXIT 1

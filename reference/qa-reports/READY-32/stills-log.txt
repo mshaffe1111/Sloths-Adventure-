@@ -1,0 +1,19 @@
+3-2 land: BUILT travel undefined, flow right, seed 2, difficulty key null, enemies [[9531,"ocelot"],[13514,"ocelot"],[15648,"ocelot"],[18092,"ocelot"],[22085,"ocelot"],[24038,"ocelot"],[26566,"ocelot"],[17002,"ocelot"]]
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/stills/3-2-s2-land-x850.png {"x":850,"y":640}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/stills/3-2-s2-land-x1960.png {"x":1960,"y":691}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/stills/3-2-s2-land-x3700.png {"x":3700,"y":694}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/stills/3-2-s2-land-x9500.png {"x":9500,"y":649}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/stills/3-2-s2-land-x12100.png {"x":12100,"y":843}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/stills/3-2-s2-land-x18050.png {"x":18050,"y":696}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/stills/3-2-s2-land-x23000.png {"x":23000,"y":700}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/stills/3-2-s2-land-x27500.png {"x":27500,"y":680}
+3-2 port: BUILT travel undefined, flow right, seed 2, difficulty key null, enemies [[9531,"ocelot"],[13514,"ocelot"],[15648,"ocelot"],[18092,"ocelot"],[22085,"ocelot"],[24038,"ocelot"],[26566,"ocelot"],[17002,"ocelot"]]
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/stills/3-2-s2-port-x850.png {"x":850,"y":640}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/stills/3-2-s2-port-x1960.png {"x":1960,"y":691}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/stills/3-2-s2-port-x3700.png {"x":3700,"y":694}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/stills/3-2-s2-port-x9500.png {"x":9500,"y":649}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/stills/3-2-s2-port-x12100.png {"x":12100,"y":843}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/stills/3-2-s2-port-x18050.png {"x":18050,"y":696}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/stills/3-2-s2-port-x23000.png {"x":23000,"y":700}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/READY-32/stills/3-2-s2-port-x27500.png {"x":27500,"y":680}
+EXIT 0
