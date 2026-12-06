@@ -29,7 +29,7 @@ src/game/direct/registry.ts, its test src/game/directLevel33.test.ts. ONE hand-m
   STOP and tell me. You never build or patch an engine piece; the fault goes to the engine line.
 - Before laying anything, answer in the test: "can 3-3 be finished without its idea?" It must not be: the way on needs following the
   giant's rhythm, and the exit needs its last stamp.
-- Words: NO new line is approved yet. Matt is choosing (5:05 PM) between: all six of the board's lines, or only the two the rules need:
+- Words: NO new line is approved yet. Matt was asked at 5:13 PM to choose between: all six of the board's lines, or only the two the rules need:
   (1) Dot at a swinging thread: "Look. When it walks, the threads swing." (teaches the rule) and (5) Dot at the mud wall: "It's packed
   solid. We'd need something really, really heavy." (explains the locked wall). Lay every beat now WITHOUT says rows for new lines; mark
   where each would go (beat + x) in your report; directLevel33.test.ts holds the approved lines verbatim and is RED, naming the missing
