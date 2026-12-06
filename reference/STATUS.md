@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 7:17 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 8:22 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -69,7 +69,8 @@ Said this afternoon: 3:15 the 1-1 fix; 4:30 draw; 4:45 meter; ~5:45 GitHub rerun
 ready for "push" ~5:15-5:45 PM (told Matt 3:16). At 4:54 PM: ready for Matt's word NOW; the PR link ~6:15 PM, when
 run 47573671196 on abf4f248c is green (told Matt 4:54 PM). 6:12 PM: 3-1's list job is slower this run; PR by ~6:30, at worst ~7:00
 (told Matt 6:12 PM). Matt has not said "push" yet (7:07 PM). Run 47583347278 on 70bf3a485: no red; 3-1's list job ends ~7:50-8:20.
-Run 47583347278 at 7:17 PM: 16 of 19 success, test 1, rolled, seedlists 1 running, no red (CHECKED). MON 12-07 6 PM ET: the decision point (levels live, hours and dollars per level).
+Run 47583347278 on 70bf3a485: ALL 19 SUCCESS (8:22 PM, CHECKED by API); 3-1's list job 99.2 min of 180 = 55%.
+THREE all-green runs on the same game bytes. READY; waits only for Matt's "push" (8:22 PM). MON 12-07 6 PM ET: the decision point (levels live, hours and dollars per level).
 
 ## Cost (CHECKED from session records)
 Sat: ENG-33A $37.33 (8:34-10:39 AM, Fable high, archived 10:39 AM). REL-31 $38.18 (archived 7:17 PM). ENG-33B $88.22 (archived 4:44 PM). ENG-COV31 $8.95+.
