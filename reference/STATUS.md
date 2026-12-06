@@ -61,6 +61,9 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   does not use it): no problem. The lead looked at the upright stills: under-belly reads; FOLLOWING, the giant is off the upright
   screen -> ENG-33D's third piece: the upright follow camera (FINAL now ~9:30, hard stop 10:00 PM). "Nose to nose": 33G to lay him
   at its head side by data if it can, else name it. Pictures sent to Matt (asleep; under-belly; follow).
+  6:43 PM check: 33D local proof done (lock 102/102 x2, drawcheck PASS, 311/312 + 1 todo; pieces page ENG-33D/PIECES.md); run 47716115085
+  running; the camera goes on t-eng-33e from 53551017b (no code push to 33d). 33G's diff (CHECKED): level33.ts, registry, its test, the
+  stagePlan row only. SPLIT31 run 2 (47715722105) queued since 6:21 PM behind the other runs. Next check-in ~7:14 PM.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
