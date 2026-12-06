@@ -15,7 +15,7 @@
  */
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import { FOOT_HALF, GAIT_REST, bodyAfter, bodyBefore, footOfStart, gaitX, lying, newGait, printsOf, respawnGait, setOf, stepGait, strideNow, tallOf, usedPrints, walking, type GaitDef, type GaitEvent, type GaitHero, type GaitLink, type GaitPrint, type GaitSet, type GaitState } from '../gait.ts';
+import { FOOT_HALF, GAIT_REST, HERO_DRAWN, bodyAfter, bodyBefore, footOfStart, gaitX, lying, newGait, printsOf, respawnGait, setOf, stepGait, strideNow, tallOf, travelOf, usedPrints, walking, type GaitDef, type GaitEvent, type GaitHero, type GaitLink, type GaitPrint, type GaitSet, type GaitState } from '../gait.ts';
 import { claimFootBeat, resetFootBeat, type FootBeat } from '../footBeat.ts';
 import { STILLNESS, moving, type StillBody } from '../stillness.ts';
 import { drawFootShadow, drawGait, drawPrint, drawWall, FEET, footOffset, footStart, hindOf, newLook, type GaitLook } from '../gaitDraw.ts';
@@ -67,6 +67,9 @@ export interface GaitRun {
   prev: GaitRun | null;
   next: GaitRun | null;
   link: GaitLink;
+  /** THE FOLLOW VIEW: how far the view has turned toward it (0 not at all .. 1 all the way; it goes up while he follows it on an
+   *  upright screen and down when he does not, FOLLOW_EASE s each way: the view never lurches as he steps in behind it or out) */
+  follow: number;
 }
 
 /** does this stretch have the body now? One body, one giant on the screen: a stretch waiting for the body of the one before it has
@@ -82,6 +85,28 @@ export interface GaitLanding { x: number; left: number; half: number }
 const FRAME_NEAR = 520;
 /** how far past a sole's edge his MIDDLE may be and still be under it (px): the foot must come down on his body, not brush his arm */
 export const HERO_CORE = 10;
+
+/** THE FOLLOW VIEW: the place its next hind foot comes down is never more than this many strides ahead of its hips (a hind foot
+ *  lands a stride past where the last one did; its hips ride a stride and a half behind that) */
+export const FOLLOW_PRINT = 2.5;
+/** and the view holds this much floor behind its hindmost foot for the follower (px: 2.9 of his height): a pace behind that foot,
+ *  and the two strides he falls back by each time it walks on before he does. Held whether he is close up or hanging back, so the
+ *  view does not breathe in and out as the gap between them opens and closes */
+export const FOLLOW_ROOM = 2.9 * HERO_DRAWN;
+/** how much floor the follow view holds, from behind the follower to the far edge (px) */
+export const followSpan = (r: Pick<GaitRun, 'def' | 'tall'>): number => 3 * r.def.stride + 1.9 * FOOT_HALF * r.tall + FOLLOW_ROOM;
+/** s the follow view takes to turn toward it, and back */
+export const FOLLOW_EASE = 0.9;
+/**
+ * the far edge of what a FOLLOWER must see (world x, the way it walks): the place its next hind foot comes down, that print's shadow
+ * whole. Between him and it are its hind legs and its rump. It rides with its hips, at the giant's own steady pace: it never jumps
+ * as a foot lands, so a view that holds it never pumps
+ */
+export function followEdge(r: Pick<GaitRun, 'def' | 'set' | 's' | 'hind' | 'tall'>): number {
+  const d = r.def.dir, u = walking(r.s) ? Math.min(1, Math.max(0, r.s.t / r.set.stepS)) : 0;
+  const hip = gaitX(r.def, r.s) + d * (strideNow(r.def, r.set, r.s) * u - 1.5 * r.def.stride) - d * r.hind;
+  return hip + d * (FOLLOW_PRINT * r.def.stride + 1.9 * FOOT_HALF * r.tall);
+}
 
 export class GaitPiece implements StagePiece {
   readonly kind = 'gait';
@@ -108,7 +133,7 @@ export class GaitPiece implements StagePiece {
       const first = footOfStart(defs, def), follows = !!bodyBefore(defs, def);
       const s = newGait(def, easy, first), tall = tallOf(def), hind = hindOf(def, tall);
       const wp = def.closing ? platforms.find((q) => q.id === def.closing!.wall) : undefined;
-      return { def, beat, set: setOf(def, easy), s, prints: printsOf(def), tall, hind, feet: FEET.map((_, i) => footStart(def, i, hind, first)), look: newLook(), stampAt: -Infinity, sparedAt: -Infinity, trod: 0, safe: -1, lead: def.x, used: usedPrints(def, follows ? 0 : hind + (4 + (def.trail ?? 0)) * def.stride, def.closing ? def.closing.steps + def.closing.out : 0), knock: null, wall: wp ? { x: wp.x, y: wp.y, w: wp.width, h: wp.height } : null, first, prev: null, next: null, link: {} };
+      return { def, beat, set: setOf(def, easy), s, prints: printsOf(def), tall, hind, feet: FEET.map((_, i) => footStart(def, i, hind, first)), look: newLook(), stampAt: -Infinity, sparedAt: -Infinity, trod: 0, safe: -1, lead: def.x, used: usedPrints(def, follows ? 0 : hind + (4 + (def.trail ?? 0)) * def.stride, def.closing ? def.closing.steps + def.closing.out : 0), knock: null, wall: wp ? { x: wp.x, y: wp.y, w: wp.width, h: wp.height } : null, first, prev: null, next: null, link: {}, follow: 0 };
     });
     for (const r of this.runs) {
       const p = bodyBefore(defs, r.def), n = bodyAfter(defs, r.def);
@@ -238,9 +263,22 @@ export class GaitPiece implements StagePiece {
             B.x0 = Math.min(B.x0, head - 0.25 * r.tall);
             B.x1 = Math.max(B.x1, head + 0.25 * r.tall);
           }
+          // (THE FOLLOW VIEW, on an upright screen: behind one that walks the way he goes, the usual view shows the floor ahead of
+          //  him and a sliver of its rump. Watching it is the game: the box runs on from him to where its next hind foot comes
+          //  down, so the view leads toward it: his feet, its hind legs and rump, and the print to keep off. Facing him, and on a
+          //  wide screen, the box is as it was)
+          const v = host.view, following = v.h > v.w && d === travelOf(r.def) && (rearmost(r) - p.x) * d > 0;
+          r.follow = Math.max(0, Math.min(1, r.follow + (following ? dt : -dt) / FOLLOW_EASE));
+          if (r.follow > 0) {
+            // (eased in and out: the box grows from him to its full reach, so the view turns toward it and back and never lurches)
+            const w = r.follow * r.follow * (3 - 2 * r.follow), edge = followEdge(r), back = edge - d * followSpan(r);
+            const me0 = p.x - 70, me1 = p.x + 70;
+            if (d > 0) { B.x1 = Math.max(B.x1, me1 + Math.max(0, edge - me1) * w); B.x0 = Math.min(B.x0, me0 + Math.min(0, back - me0) * w); }
+            else { B.x0 = Math.min(B.x0, me0 + Math.min(0, edge - me0) * w); B.x1 = Math.max(B.x1, me1 + Math.max(0, back - me1) * w); }
+          }
           host.frame(B);
-        }
-      }
+        } else r.follow = Math.max(0, r.follow - dt / FOLLOW_EASE);
+      } else r.follow = Math.max(0, r.follow - dt / FOLLOW_EASE);
       // (the stamp has been seen to land: he is set down on the print)
       if (r.knock && host.t >= r.knock.at - 1e-9) {
         this.knocks.push({ t: host.t, id: r.def.id, from: host.player.x, to: r.knock.to });

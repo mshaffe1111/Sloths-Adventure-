@@ -725,6 +725,10 @@ export class GameEngine {
   private hurtFloors: Platform[] = [];
   private hurtOf: Platform[] | null = null;
   private camFocused = false;
+  /** a piece's frame is moving the view ACROSS on an upright screen (updateCamera): there and back it is held to CAM_RISE_STEP a
+   *  frame over his own move; and where he was the frame before (his own move is not the view's) */
+  private camFramedX = false;
+  private camHeroXWas = NaN;
   private camLookX: number = CAM.lookAhead;
   /** the way the view looks (his facing, held through a swing), and the facing he caught the swinging vine with */
   private camFacing = 1;
@@ -6988,13 +6992,22 @@ export class GameEngine {
     // (a framed box is kept in the clear view the same way, and across the view where it fits: bossCamera.ts keepInView)
     const fb = this.camFocus ?? this.camFrame;
     if (fb) this.camera.targetY = focusY(this.camera.targetY, fb, focusHero(p.x, p.y), vh, band);
-    if (this.camFrame) this.camera.targetX = keepInView(this.camera.targetX, vw, this.camFrame.x0, this.camFrame.x1, GIANT_FRAME.padX);
+    if (this.camFrame) {
+      // (a box wider than the view can show, at its cap or while it is still easing out: HIS end of it is kept, and as much of
+      //  the rest as fits. Left unplaced, the view stayed where it was and showed neither end's far side)
+      // (a px under the room there is: a box cut to exactly the room was, by a float's last bit, a hair too wide on some frames and
+      //  left unplaced on those, and the view shook between the two aims)
+      const room = vw - 2 * GIANT_FRAME.padX - 1;
+      let fx0 = this.camFrame.x0, fx1 = this.camFrame.x1;
+      if (fx1 - fx0 > room) { if (p.x - fx0 <= fx1 - p.x) fx1 = fx0 + room; else fx0 = fx1 - room; }
+      this.camera.targetX = keepInView(this.camera.targetX, vw, fx0, fx1, GIANT_FRAME.padX);
+    }
     // sideways, a woken glowworm sky: the view looks up at its roof (his feet kept well inside the view's foot), eased as the pull-out is
     if (this.skyLookPull > 0 && this.skyLookAt) this.camera.targetY = skyLook(this.camera.targetY, this.skyLookAt, p.y, vh, this.skyLookPull);
 
     // Smooth damp camera
     const smoothFactor = Math.min(1, dt * RUN.follow);
-    const y0 = this.camera.y;
+    const y0 = this.camera.y, x0c = this.camera.x;
     this.camera.x += (this.camera.targetX - this.camera.x) * smoothFactor;
     this.camera.y += (this.camera.targetY - this.camera.y) * smoothFactor;
     // the easing never loses him off the side: the aim keeps him in the view, but on a narrow view the eased camera trailed a quick swing
@@ -7010,6 +7023,17 @@ export class GameEngine {
       const pad = AHEAD.heroPad.l * vw;
       this.camera.x = Math.max(hb.x1 + pad - vw, Math.min(hb.x0 - pad, this.camera.x));
     }
+    // (a framed box on an upright screen turns the view across by a third of a screen and more, a follower's view toward the giant
+    //  he follows, its look-back's toward its head: there and back never more than CAM_RISE_STEP a frame over his own move, the
+    //  eased step alone was 39 px; he stays whole in the view first. A wide screen's view is as it was)
+    if (this.camFrame && this.viewCssH > this.viewCssW) this.camFramedX = true;
+    if (this.camFramedX) {
+      const own = Number.isFinite(this.camHeroXWas) ? p.x - this.camHeroXWas : 0;
+      const held = Math.abs(own) > 60 ? this.camera.x : Math.max(x0c + own - CAM_RISE_STEP, Math.min(x0c + own + CAM_RISE_STEP, this.camera.x));
+      this.camera.x = keepHeroX(held, p.x, vw);
+      if (!this.camFrame && Math.abs(this.camera.x - this.camera.targetX) < 1) this.camFramedX = false;
+    }
+    this.camHeroXWas = p.x;
     // (standing, never even for a moment while the view eases)
     if (p.grounded) this.camera.y = Math.min(this.camera.y, underHud(p.y, band));
     // (and rising past a plain jump's height, toward the same hold, but never more than CAM_RISE_STEP a frame: the eased view trailed a

@@ -4,6 +4,8 @@
  * (the tell), STAMPING, LOOKING BACK, and its closing: standing, sniffing, the wall broken.
  *   node tools/engine/gaitshoot.mjs <outDir> <slot id> [normal|easy] [port] [rest]
  * `rest`: the rest-and-wake row instead (one body: walking, settling down, asleep, getting up, walking on).
+ * `follow`: the first row again, him kept a pace BEHIND its hindmost foot as a follower is (the upright follow view: walking, stopped,
+ * a hind foot's shadow on the next print).
  * The toy's id is no stage the page can start, so the page lends it a slot: tools/engine/gaitBoot.ts, imported before /src/main.tsx,
  * lists the row as a direct level under <slot>. Prints what the page BUILT against what the boot laid. Pokey is pinned where the shot
  * wants him; the world runs on the engine's own steps and is HELD on the frame a shot asks for (its update is not called while held),
@@ -57,7 +59,13 @@ const REST_SHOTS = [
   { id: 'r4-getting-up', pin: 2600, run: 1, when: 's.phase === "rise" && s.t > 0.7' },
   { id: 'r5-walking-on', pin: 2600, run: 1, when: 's.phase === "walk" && s.feet >= 2 && s.t > 0.38' },
 ];
-const SHOTS_NOW = rowArg === 'rest' ? REST_SHOTS : SHOTS;
+/** the follow view's shots: he is kept `behind` px behind its hindmost foot, wherever that foot is (a follower's place) */
+const FOLLOW_SHOTS = [
+  { id: 'f1-follow-walking', behind: 95, run: 0, when: 's.phase === "walk" && s.feet >= 5 && s.t > 0.45' },
+  { id: 'f2-follow-stopped', behind: 95, run: 0, when: 's.phase === "stop" && s.t > 1.2 && s.beat % 4 === 0' },
+  { id: 'f3-follow-shadow-on-next-print', behind: 95, run: 0, when: 's.phase === "walk" && s.foot % 2 === 1 && s.t > 0.45 && (piece.landing(piece.runs[0])?.left ?? 9) < 0.3' },
+];
+const SHOTS_NOW = rowArg === 'rest' ? REST_SHOTS : rowArg === 'follow' ? FOLLOW_SHOTS : SHOTS;
 
 const browser = await chromium.launch();
 const ORIENTS = [
@@ -68,7 +76,7 @@ let bad = 0;
 for (const o of ORIENTS) {
   const ctx = await browser.newContext({ viewport: o.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
-  await ctx.addInitScript(([s, d, row]) => { globalThis.__GAIT_SLOT = s; if (row) globalThis.__GAIT_ROW = row; try { localStorage.setItem('sloth_difficulty', d); localStorage.setItem('sloth_wayside_off', '1'); } catch { /* none */ } }, [slot, setting, rowArg ?? '']);
+  await ctx.addInitScript(([s, d, row]) => { globalThis.__GAIT_SLOT = s; if (row === 'rest') globalThis.__GAIT_ROW = row; try { localStorage.setItem('sloth_difficulty', d); localStorage.setItem('sloth_wayside_off', '1'); } catch { /* none */ } }, [slot, setting, rowArg ?? '']);
   await ctx.route(/\/src\/main\.tsx(\?.*)?$/, async (r) => {
     const resp = await r.fetch();
     r.fulfill({ response: resp, body: `import "/tools/engine/gaitBoot.ts";\n${await resp.text()}` });
@@ -97,12 +105,14 @@ for (const o of ORIENTS) {
     e.update = function (dt) {
       if (G.held) return;
       const p = this.player;
+      // (`behind`: a pace behind its hindmost foot, wherever that foot stands now, the way it walks)
+      const at = () => (G.behind ? (piece.runs[G.run].def.dir > 0 ? Math.min(...piece.runs[G.run].feet) - G.behind : Math.max(...piece.runs[G.run].feet) + G.behind) : G.pin);
       if (G.pin !== null) {
-        p.x = G.pin; p.y = piece.runs[0].def.y; p.vy = 0; p.grounded = true; p.vx = G.thumb ? 120 : 0;
+        p.x = at(); p.y = piece.runs[0].def.y; p.vy = 0; p.grounded = true; p.vx = G.thumb ? 120 : 0;
         if (this.lives < 5) this.lives = 9;
       }
       U.call(this, dt);
-      if (G.pin !== null) { p.x = G.pin; p.y = piece.runs[0].def.y; p.vy = 0; }
+      if (G.pin !== null) { p.x = at(); p.y = piece.runs[0].def.y; p.vy = 0; }
       if (G.when && G.when(piece)) { G.held = true; G.when = null; }
     };
     return { laid: globalThis.__GAIT_TOY, built: { setting: e.easy ? 'easy' : 'normal', gaits: e.currentStage.gaits.map((d) => ({ x: d.x, from: d.from, to: d.to, wall: d.closing?.wall ?? null })), platforms: e.currentStage.platforms.length } };
@@ -116,9 +126,9 @@ for (const o of ORIENTS) {
     await sleep(500);
   }
   for (const sh of SHOTS_NOW) {
-    await page.evaluate(({ pin, thumb, run, when }) => {
+    await page.evaluate(({ pin, thumb, run, when, behind }) => {
       const G = window.__gait;
-      G.pin = pin; G.thumb = !!thumb;
+      G.pin = pin ?? 0; G.thumb = !!thumb; G.behind = behind ?? 0; G.run = run;
       G.when = new Function('piece', `const s = piece.runs[${run}].s; return ${when};`);
       G.held = false;
     }, sh);
