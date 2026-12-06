@@ -49,7 +49,8 @@ list re-recorded, nothing a seed must pass changed.
 - `CI_LIST_MINUTES` carries each list's time from whichever runner its shard got, so entries are off by the runner's speed (run 1:
   one job ran its 4 lists at 0.65x the table, another ran 2 of its 4 at 1.6x). I fixed the two that put a shard over the line; a
   full re-measure from one run would be as noisy. A tool that reads a run's logs into the table (median of several runs) would end it.
-- `tools/engine/libstage.test.ts` ran over 18 min here beside other work; not in my scope (it imports nothing I changed), stopped by PID.
+- `tools/engine/libstage.test.ts`: NOT RUN to its end. I started it by mistake beside the four files in scope and STOPPED it by PID after
+  18 min; it is not a fail and not a pass (it imports nothing I changed). Run 1's `rolled` job ran it on GitHub: green.
 - I did not open a pull request: a PR is a release, on Matt's word. The lead decides.
 
 ## Learned
