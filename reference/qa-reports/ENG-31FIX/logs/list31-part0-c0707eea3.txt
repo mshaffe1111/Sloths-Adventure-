@@ -1,0 +1,3 @@
+seedlist 3-1 worker : 33 kept of 43 tried, 2173 s -> /tmp/claude-0/s/707169449946/scratchpad/list31/p0.json
+  the finish probe (R-165.662): 10 tried seeds refused ('no way to the exit'); REPORTED, 'a closed floor whose only way down is a climb down' on 33 of 33 kept (normal), 33 of 33 (easy)
+EXIT 0

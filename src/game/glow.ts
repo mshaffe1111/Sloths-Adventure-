@@ -59,6 +59,16 @@ export function glowView(ctx: CanvasRenderingContext2D | null, k = 0): void {
 /** device pixels a world unit on `ctx`, if the engine has said (glowView); 0 when it has not (a bake canvas, a story canvas) */
 export const glowScale = (ctx: CanvasRenderingContext2D): number => (ctx === viewCtx ? viewK : 0);
 
+/** device pixels a unit on `ctx` right now: the engine's word where it gave one (glowView), else read from the canvas's own transform.
+ *  That read makes an object: once a drawer's pass, never once a glow */
+export function glowScaleNow(ctx: CanvasRenderingContext2D): number {
+  const k = glowScale(ctx);
+  if (k > 0) return k;
+  const t = typeof ctx.getTransform === 'function' ? ctx.getTransform() : null;
+  const s = t ? Math.hypot(t.a, t.b) : 0;
+  return s > 0 && Number.isFinite(s) ? s : 0;
+}
+
 /**
  * the glow of one colour: `orb` falls off in a straight line, `fly` keeps a hot core and then thins out (a firefly's body and its halo).
  * Draw it centred, as big as the glow should be across, with `globalAlpha` for its brightness.

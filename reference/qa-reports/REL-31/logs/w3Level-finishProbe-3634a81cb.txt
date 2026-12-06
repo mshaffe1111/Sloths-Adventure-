@@ -1,0 +1,97 @@
+TAP version 13
+# 3-3 dialled nodes short of their dial (the kit lane's, R-165.593): seed 1 normal: Wg1&>:&ocelot*1: laid 0; seed 3 normal: Pg1&<:&ocelot*1: laid 0; seed 3 normal: Xl1&>:&ocelot*2: laid 1; seed 3 easy: Pg1&<:&ocelot*1: laid 0
+# Subtest: World 3's level bricks are in its level stages' pools only (feel), so the towers' rolls (3-1, 3-4, 3-5) never move
+ok 1 - World 3's level bricks are in its level stages' pools only (feel), so the towers' rolls (3-1, 3-4, 3-5) never move
+  ---
+  duration_ms: 13.229292
+  type: 'test'
+  ...
+# Subtest: 3-2's C beat ('Cg1&>:&ocelot*2'): laid from World 3's ocelot ground, both ocelots on its own sockets, on every roll (planted reds)
+ok 2 - 3-2's C beat ('Cg1&>:&ocelot*2'): laid from World 3's ocelot ground, both ocelots on its own sockets, on every roll (planted reds)
+  ---
+  duration_ms: 85169.209203
+  type: 'test'
+  ...
+# Subtest: 3-2's climb beat P(c) ('Pc1&<:&ocelot*1'): laid from World 3's climb out, its ocelot on the brick's OWN foot socket, on every roll (planted red)
+ok 3 - 3-2's climb beat P(c) ('Pc1&<:&ocelot*1'): laid from World 3's climb out, its ocelot on the brick's OWN foot socket, on every roll (planted red)
+  ---
+  duration_ms: 35998.776163
+  type: 'test'
+  ...
+# Subtest: 3-2's dark climb X(c) ('Xc1&<:\#dark:&ocelot*1'): laid from the climb out IN THE DARK, the dark zone over its span, its ocelot on the foot socket (planted reds)
+ok 4 - 3-2's dark climb X(c) ('Xc1&<:\#dark:&ocelot*1'): laid from the climb out IN THE DARK, the dark zone over its span, its ocelot on the foot socket (planted reds)
+  ---
+  duration_ms: 5575.077696
+  type: 'test'
+  ...
+# Subtest: 3-2's dark C beat ('Cg1&>:\#dark:&ocelot*2'): laid from the ocelot's ground in the dark, both ocelots on its sockets on Normal (planted red: no dark ends)
+ok 5 - 3-2's dark C beat ('Cg1&>:\#dark:&ocelot*2'): laid from the ocelot's ground in the dark, both ocelots on its sockets on Normal (planted red: no dark ends)
+  ---
+  duration_ms: 2943.099057
+  type: 'test'
+  ...
+# Subtest: the purge's exact count (the lead's ruling, ENG-LURE-c): every animal 3-3 stands == its lay count (18 Normal, 12 Easy), 3 seeds x both settings; the top-up spends exactly what the dialled nodes left, never in a dialled node (planted RED before the fix: 17-19 on Normal)
+ok 6 - the purge's exact count (the lead's ruling, ENG-LURE-c): every animal 3-3 stands == its lay count (18 Normal, 12 Easy), 3 seeds x both settings; the top-up spends exactly what the dialled nodes left, never in a dialled node (planted RED before the fix: 17-19 on Normal)
+  ---
+  duration_ms: 75779.254584
+  type: 'test'
+  ...
+# Subtest: R-165.527: a purge's top-up never lays a node past the threat count its code names; an undialled node still takes the top-up (planted RED before the fix: seed 1 Normal laid 5 top-up animals in dialled nodes)
+ok 7 - R-165.527: a purge's top-up never lays a node past the threat count its code names; an undialled node still takes the top-up (planted RED before the fix: seed 1 Normal laid 5 top-up animals in dialled nodes)
+  ---
+  duration_ms: 77539.22749
+  type: 'test'
+  ...
+# FINISHPROBE counts: the green roll is seed 3, the first of seeds 1-40 with the property
+# Subtest: the probe judges a down tower only
+ok 8 - the probe judges a down tower only
+  ---
+  duration_ms: 30811.120545
+  type: 'test'
+  ...
+# Subtest: RED: a 3-1 roll (normal) with no way to the exit, even with the climb down, found by that property: refused by name
+ok 9 - RED: a 3-1 roll (normal) with no way to the exit, even with the climb down, found by that property: refused by name
+  ---
+  duration_ms: 102865.677302
+  type: 'test'
+  ...
+# Subtest: RED (the introduce): a roll of 3-1's kit before beat 2's stone floor whose first closed floor has a hurt bed under it, found by that property: refused by name
+ok 10 - RED (the introduce): a roll of 3-1's kit before beat 2's stone floor whose first closed floor has a hurt bed under it, found by that property: refused by name
+  ---
+  duration_ms: 227111.226676
+  type: 'test'
+  ...
+# Subtest: RED (the introduce, the view): the green roll on the real kit with his landing on that storey moved 400 px from the trunk: its top is off the upright view
+ok 11 - RED (the introduce, the view): the green roll on the real kit with his landing on that storey moved 400 px from the trunk: its top is off the upright view
+  ---
+  duration_ms: 80942.801603
+  type: 'test'
+  ...
+# Subtest: in ONE process each setting is the setting played (Normal, Easy, Normal)
+ok 12 - in ONE process each setting is the setting played (Normal, Easy, Normal)
+  ---
+  duration_ms: 13161.883162
+  type: 'test'
+  ...
+# Subtest: GREEN: the green 3-1 roll (normal) finishes with the climb down, is not refused, and its first closed floor is reported
+ok 13 - GREEN: the green 3-1 roll (normal) finishes with the climb down, is not refused, and its first closed floor is reported
+  ---
+  duration_ms: 12217.662216
+  type: 'test'
+  ...
+# Subtest: GREEN: the green 3-1 roll (easy) finishes with the climb down, is not refused, and its first closed floor is reported
+ok 14 - GREEN: the green 3-1 roll (easy) finishes with the climb down, is not refused, and its first closed floor is reported
+  ---
+  duration_ms: 9688.414455
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 483646.584819
+EXIT 0

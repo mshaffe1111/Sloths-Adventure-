@@ -443,6 +443,9 @@ export interface FirstTimer {
   noFootDodge?: boolean;
   /** the dark stop's turn to face the rim REMOVED (darkBots.test's give-up toy only): he stands the way he was facing (glowWait) */
   noGlowTurn?: boolean;
+  /** (plant) the dark's hold on a JUMP by its distance REMOVED (darkBots.test's hop-rim toy only): a jump pressed toward a dark rim on
+   *  his piece within GLOW_JUMP is no longer stopped first (startJump's glowJump not read; the planned flight, jumpOver, still is) */
+  noGlowJump?: boolean;
   /** (plant) the give-up taken on a light that has WOKEN as well (the old reading, R-165.601's give-ups): he waits out GLOW_GIVEUP s from
    *  the stop's start even when the light woke inside them and is lit DARK_AHEAD + stopReact a moment later */
   noWokeWait?: boolean;
@@ -6544,7 +6547,7 @@ export class FirstTimerRun {
 
   private startJump(dir: -1 | 0 | 1, kind: 'single' | 'double', off: boolean): Pad {
     // (the dark: a jump toward a dark rim whose landing is still dark waits for its light, read before the jump's own state moves)
-    const gj = this.glowJump(dir);
+    const gj = this.who.noGlowJump ? null : this.glowJump(dir);
     if (gj) return gj;
     const p = this.sim.p, who = this.who;
     // (his state as the press found it: a jump held for the dark (jumpOver, below) is put back as if never begun)

@@ -49,6 +49,8 @@ import { lineInCover, type FollowRow } from '../../src/game/follow.ts';
 import type { FollowStage } from '../../src/game/followPlay.ts';
 import { WATCH, type Bush } from '../../src/game/watcher.ts';
 import { MOVES } from '../../src/game/fight.ts';
+import { DARK_AHEAD, DARK_LAND_REACT, darkRims, darkStop } from '../../src/game/gen2/dark.ts';
+import { sporeClearTime } from '../../src/game/zones.ts';
 /** the rolling nuts and fruit (rolling.ts, BUILD-18's 1-8): read from the game where the tree has it; a tree without it builds no stage
  *  with `rolling`, so nothing here asks for it */
 const ROLLING: any = await import(new URL('../../src/game/rolling.ts', import.meta.url).href).catch(() => null);
@@ -728,6 +730,121 @@ export function cageChallenges(st: any, beats: readonly Beat[]): Array<Omit<Chal
   return out;
 }
 
+/**
+ * THE DARK CHANNEL (ENG-COV31; METER-COVERAGE #28, the reading term T_av against his reaction): the glowworms' dark (gen2/dark.ts)
+ * priced RIM BY RIM, from the dark's own rule and the laid stage. At a rim whose landing's glowworm sleeps he must STAND short of the
+ * edge until it wakes (zones.ts GLOW_STILL; the bots' glowWait), so the precise input is the STOP: his thumb off in time. The dark's own
+ * fairness rule says how that stop is judged (dark.ts darkLandings): he comes onto the rim's piece at a run, reacts (DARK_LAND_REACT, the
+ * reaction every landing in the dark is given: Easy's the longer by the dark's own Easy factor), then brakes, darkStop px in all; a
+ * landing nearer the rim than that is laid only where he sees the edge or steps off from a stand. So the time he has to take his thumb
+ * off, `open`, is that reaction plus the room past darkStop at a run, and the stop is a press against a deadline: deadlineBits(open).
+ * No number of its own: the rule's reaction and stopping distance, the engine's run, the route's own way onto the piece.
+ */
+export const darkOpen = (room: number, setting: Setting): number => DARK_LAND_REACT[setting] + Math.max(0, room - darkStop(setting)) / PHYS.maxRun;
+/**
+ * The dark channel's challenges: one 'dark-stop' for each stop the route makes at a sleeping rim (beats.ts 'dark rims': where it leaves a
+ * rim's piece by a fall or a jump with the landing's light still asleep; a light an earlier stop woke asks none), priced on the room the
+ * route had on that piece (from where it came onto it to the rim). A blind step off costs what a fall there costs on this stage (costAt:
+ * a hurt floor under it a heart, else only another go: every rim has its landing, dark.ts darkRims). The wait itself is time, already on
+ * the beat clock (its beat's `dur`), and a landing already lit asks nothing here (the rule lights it DARK_AHEAD s before he goes; the
+ * jump over it is priced as any jump). The zone's own beat adds nothing on top: the dark is its rims.
+ * And one 'dark-wait' for each rim the route goes over whose landing is lit ON A CLOCK (ADR-004: a spore puff's glow over its shelf,
+ * lit over the puff's warning and its cloud): a window he watches and may wait out, windowBits(the clock's period, its go window). The go
+ * window is the rule's (dark.ts litAhead, the verdict every run is held to): from DARK_AHEAD s into the lit window, the read the rule
+ * gives him, to its end. Easy's longer read leaves the shorter go window on the same clock; that is the rule's, not tuned here.
+ * REFUSED, never priced as nothing: a dark with no glowworms (the fireflies' dark, a room's bare dark: seeing a gap inside a firefly's
+ * ring has no channel yet), a glowworm dark on a stage gen2 did not lay (beats.ts counts no rims there), and a stop no move of the
+ * route or rim of the stage owns.
+ */
+export function darkChallenges(st: any, route: Route, samples: Sample[], beats: readonly Beat[], setting: Setting, softPits: boolean, id: string): Array<Omit<Challenge, 'overlap' | 'novelty' | 'points'>> {
+  const out: Array<Omit<Challenge, 'overlap' | 'novelty' | 'points'>> = [];
+  const darks: any[] = (st.zones ?? []).filter((z: any) => z.kind === 'dark');
+  const same = (a: any, b: any) => !!a && !!b && (a === b || (a.id !== undefined && a.id === b.id));
+  let rims: ReturnType<typeof darkRims> | null = null;
+  // (the rim a move leaves by, as beats.ts takes it: of the piece he leaves, the one whose landing is the piece he comes down on; else
+  //  the end he leaves by)
+  const rimOf = (sg: Route['segs'][number], of: ReturnType<typeof darkRims>) => {
+    const own = of.filter((r) => same(r.piece, sg.from));
+    return own.find((r) => same(r.onto, sg.plat)) ?? own.filter((r) => Math.abs(r.x - sg.x0) <= 40).sort((p, q) => Math.abs(p.x - sg.x0) - Math.abs(q.x - sg.x0))[0];
+  };
+  let k = 0;
+  for (const b of beats) {
+    if (b.fam === 'zone:dark') {
+      const where = `${id} x ${Math.round(b.x)}`;
+      for (const z of darks) {
+        if (b.x < z.x0 || b.x > z.x1 || b.y < z.top - 30 || b.y > z.bottom + 30) continue;
+        if (!z.glow) unpriced('zone:dark', `${where}: a dark with no glowworms (the fireflies' dark or a room's own): seeing a gap in it has no channel yet`, 0);
+        else if (!st.gen2) unpriced('zone:dark', `${where}: a glowworm dark on a stage gen2 did not lay: its rims are not counted (beats.ts)`, 0);
+      }
+      continue;
+    }
+    if (b.fam !== 'beat:dark rims') continue;
+    const where = `${id} x ${Math.round(b.x)}`;
+    // (the move that leaves the rim: beats.ts puts the stop at its first point; the stops come in the route's order)
+    let at = -1;
+    for (let i = k; i < route.segs.length && at < 0; i++) { const q = route.segs[i]; if (q.from && q.kind !== 'walk' && q.kind !== 'climb' && q.x0 === b.x && q.y0 === b.y) at = i; }
+    if (at < 0) { unpriced('beat:dark rims', `${where}: a stop at a dark rim that no move of the route makes`, 0); continue; }
+    k = at + 1;
+    const sg = route.segs[at];
+    rims ??= darkRims(st);
+    const rim = rimOf(sg, rims.filter((r) => r.light?.sleep && !r.light.clock));
+    if (!rim) { unpriced('beat:dark rims', `${where}: a stop at a dark rim that no sleeping rim of the laid stage owns`, 0); continue; }
+    // (his room: from the farthest point of his way along the rim's piece, this visit, to the rim)
+    let room = Math.max(0, (rim.x - sg.x0) * rim.dir);
+    for (let i = at - 1; i >= 0 && route.segs[i].kind === 'walk' && same(route.segs[i].plat, rim.piece); i--) room = Math.max(room, (rim.x - route.segs[i].x0) * rim.dir);
+    const open = darkOpen(room, setting);
+    const cost = costAt(st, softPits, rim.x, rim.land.x, 'retry');
+    out.push({ t: b.t, x: b.x, ys: [rim.y, rim.y], kind: 'dark-stop', bits: deadlineBits(open), cost, stakes: stakesOf(st, cost, b.x), threat: false,
+      note: `${b.what}: room ${Math.round(room)} px on its piece (the rule's stop ${Math.round(darkStop(setting))} px): ${open.toFixed(2)} s to stand` });
+  }
+  // the rims lit on a clock, in a glowworm dark gen2 laid (any other dark was refused above, where the route came into it)
+  if (st.gen2 && darks.some((z) => z.glow && (z.lights ?? []).some((l: any) => l.clock))) {
+    rims ??= darkRims(st);
+    const clocked = rims.filter((r) => r.light?.clock);
+    for (const sg of route.segs) {
+      if (!sg.from || sg.kind === 'walk' || sg.kind === 'climb') continue;
+      const rim = rimOf(sg, clocked);
+      if (!rim) continue;
+      const c = rim.light!.clock!;
+      const go = c.len - DARK_AHEAD[setting];
+      const cost = costAt(st, softPits, rim.x, rim.land.x, 'retry');
+      out.push({ t: clockAt(samples, sg.x0, sg.y0), x: sg.x0, ys: [rim.y, rim.y], kind: 'dark-wait', bits: windowBits(c.period, go), cost, stakes: stakesOf(st, cost, sg.x0), threat: false,
+        note: `waits at a dark rim for the landing's light on its clock: lit ${c.len.toFixed(2)}s of ${c.period.toFixed(2)}s, go ${Math.max(0, go).toFixed(2)}s (the rule's ${DARK_AHEAD[setting]} s read first)` });
+    }
+  }
+  return out;
+}
+
+/**
+ * THE SPORE CHANNEL (ENG-COV31; METER-COVERAGE #30): a spore cloud (zones.ts: inside it he is drowsy, half his run and 95% of his jump;
+ * no heart) is a TIMED CROSSING on its own clock, the form a falling pod's column has (podCrossing). The cloud's own rule says how it is
+ * meant to be crossed (zones.ts sporeClearTime: "a crossing starts and ends inside" the spell the cloud is clear, "so every cloud can be
+ * crossed on its beat"): the window is that clear spell less the time the route keeps him inside the cloud's box (the entry times that
+ * keep the whole crossing awake), out of the period; a crossing longer than one clear spell is taken in parts, the cheapest count. A
+ * miss costs no heart: the cloud slows him (time, which the beat clock already carries), so it is another go. Once for each stretch
+ * the route spends in a cloud. Not priced here: a jump he takes drowsy has 5% less launch (the lay keeps every such jump in reach,
+ * zones.ts DROWSY_JUMP), and its jump is priced awake.
+ */
+export function sporeChallenges(st: any, samples: Sample[]): Array<Omit<Challenge, 'overlap' | 'novelty' | 'points'>> {
+  const out: Array<Omit<Challenge, 'overlap' | 'novelty' | 'points'>> = [];
+  for (const z of (st.zones ?? []) as any[]) {
+    if (z.kind !== 'spore') continue;
+    // (the box beats.ts reads a zone's stretch by)
+    const inside = (q: Sample) => q.x >= z.x0 && q.x <= z.x1 && q.y >= z.top - 30 && q.y <= z.bottom + 30;
+    for (let i = 0; i < samples.length; i++) {
+      if (!inside(samples[i])) continue;
+      let j = i;
+      while (j + 1 < samples.length && inside(samples[j + 1])) j++;
+      const inWay = samples[j].base - samples[i].base, clear = sporeClearTime(z);
+      const { parts, open } = podCrossing(z.period, clear, inWay);
+      for (let n = 0; n < parts; n++) out.push({ t: samples[i].base + n * z.period, x: samples[i].x, kind: 'hazard', bits: windowBits(z.period, open), cost: 'retry', stakes: 1, threat: true,
+        note: `spore cloud: clear ${clear.toFixed(2)}s of ${z.period.toFixed(2)}s, ${inWay.toFixed(2)}s in its way${parts > 1 ? ` in ${parts} crossings` : ''}: open ${open.toFixed(2)}s (a miss only slows him)` });
+      i = j;
+    }
+  }
+  return out;
+}
+
 /** the line channel's challenges on a follow stage (see lineCrossings); `firstCalm` read per crossing from its herons */
 export function lineChallenges(fs: FollowStage, row: FollowRow, samples: Sample[], setting: Setting, cages: readonly number[], target: number): Array<Omit<Challenge, 'overlap' | 'novelty' | 'points'>> {
   const out: Array<Omit<Challenge, 'overlap' | 'novelty' | 'points'>> = [];
@@ -1140,6 +1257,11 @@ export function scoreStage(id: string, setting: Setting, seed: number, seen: Map
       // (on a follow stage the heron reads only the line, never him (followPlay.ts): its watched stretch is the line channel's, below)
       if (b.fam === 'beat:watched stretches' && rp.e.follow) continue;
       if (b.fam === 'beat:rivers') continue;
+      // (the glowworms' dark is priced rim by rim, at each stop the route makes for a sleeping landing: darkChallenges below, which
+      //  refuses a dark it does not read)
+      if (b.fam === 'zone:dark' || b.fam === 'beat:dark rims') continue;
+      // (a spore cloud is a timed crossing on its own clock, once a stretch of the route inside it: sporeChallenges below)
+      if (b.fam === 'zone:spore') continue;
       // (a kit watcher's stretch (stillLay.ts castWatches: World 1's eagle) is scored by watchChallenges, the eye over the ground; beats.ts
       //  reads it as the watched stretch since VAR-1, a Z beat of the creature's family (it read a fight, a C beat, skipped above for a
       //  watcher). A watched stretch with no kit watcher over it (proto.watch: World 6's water, World 8's bats) has no channel yet: refused
@@ -1177,6 +1299,8 @@ export function scoreStage(id: string, setting: Setting, seed: number, seen: Map
   for (const c of lianaChallenges(st, route, setting, softPits)) add(c);
   for (const c of watchChallenges(members, rp.e.cast?.covers ?? [], samples, setting, st.vines ?? [])) add(c);
   for (const c of cageChallenges(st, br.beats)) add(c);
+  for (const c of darkChallenges(st, route, samples, br.beats, setting, softPits, id)) add(c);
+  for (const c of sporeChallenges(st, samples)) add(c);
   // the little ones that follow him home (METER-4): the line's crossings under the herons, from the engine's own FollowPlay (its stage:
   // the zones, reeds, ground and water the game built), N from the cages on the way, at most the stage's goal
   const fp = rp.e.follow as { row: FollowRow; stage: FollowStage } | null | undefined;

@@ -53,8 +53,13 @@ test('(2) a down tower lays its thorn bed within TOWER.see of its HIGHER lip, un
     for (const h of st.platforms.filter((p) => p.pit === 'hurt')) {
       // (a LIP of the bed: a solid whose edge meets the bed's edge, ABOVE it and within TOWER.see (the rule this test names); the lead's ruling
       //  12-03 (READY-31-a): with no height bound the finder counted ledges 1,553 / 5,443 px up the listed tower whose edges happen to line up)
-      const lips = st.platforms.filter((q) => q !== h && q.type === 'solid' && q.y < h.y - 30 && h.y - q.y <= TOWER.see && (Math.abs(q.x + q.width - h.x) < 3 || Math.abs(q.x - (h.x + h.width)) < 3));
-      assert.equal(lips.length, 2, `${d} ${seed}: the bed at x ${h.x} has lips ${JSON.stringify(lips.map((q) => [q.x, q.width, q.y]))}`);
+      // (ENG-31FIX 12-05: ONE lip a side, the NEAREST such solid over the bed on its left and on its right. Counted as "every solid whose
+      //  edge lines up", the finder took a third: on Easy 2 the lay's run x 47-1113 at y 2571, 126 px over the lips at y 2697, has a seam at
+      //  x 536, one px off the bed's right edge (535). A seam in wood over the lips is no lip; both sides must still hold one)
+      const meets = st.platforms.filter((q) => q !== h && q.type === 'solid' && q.y < h.y - 30 && h.y - q.y <= TOWER.see);
+      const nearest = (qs: typeof meets) => [...qs].sort((a, b) => b.y - a.y)[0];
+      const lips = [nearest(meets.filter((q) => Math.abs(q.x + q.width - h.x) < 3)), nearest(meets.filter((q) => Math.abs(q.x - (h.x + h.width)) < 3))].filter(Boolean);
+      assert.equal(lips.length, 2, `${d} ${seed}: the bed at x ${h.x} has a lip on each side: ${JSON.stringify(lips.map((q) => [q.x, q.width, q.y]))}`);
       const hi = Math.min(...lips.map((q) => q.y)), lo = Math.max(...lips.map((q) => q.y));
       beds++;
       assert.ok(h.y - hi <= TOWER.see, `${d} ${seed}: the bed at x ${h.x}..${h.x + h.width} @${h.y} lies ${h.y - hi} px under its higher lip @${hi} (in view: within ${TOWER.see})`);

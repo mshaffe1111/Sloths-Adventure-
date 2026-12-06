@@ -1,0 +1,47 @@
+3-1 normal 1: moves - unchannelled; zones spore[573,768] lights 0 clock 0 spore[306,477] lights 0 clock 0 spore[693,820] lights 0 clock 0 dark(glow)[24,1256] lights 142 clock 3
+   1 x Z zone:dark | darkness: wake the glowworms, find the way
+   19 x Z beat:dark rims | stands at a dark rim until the glowworms over the landing wake
+   9 x V move:climb | grab a trunk or vine and climb
+   4 x Z zone:spore | spore cloud
+   enemies  cast 
+3-1 normal 2: moves - unchannelled; zones spore[549,737] lights 0 clock 0 spore[286,457] lights 0 clock 0 spore[684,813] lights 0 clock 0 spore[712,898] lights 0 clock 0 dark(glow)[24,1256] lights 174 clock 4
+   1 x Z zone:dark | darkness: wake the glowworms, find the way
+   23 x Z beat:dark rims | stands at a dark rim until the glowworms over the landing wake
+   9 x V move:climb | grab a trunk or vine and climb
+   4 x Z zone:spore | spore cloud
+   enemies  cast 
+3-1 normal 3: moves - unchannelled; zones spore[563,746] lights 0 clock 0 spore[290,470] lights 0 clock 0 spore[690,818] lights 0 clock 0 dark(glow)[24,1256] lights 170 clock 3
+   1 x Z zone:dark | darkness: wake the glowworms, find the way
+   23 x Z beat:dark rims | stands at a dark rim until the glowworms over the landing wake
+   6 x V move:climb | grab a trunk or vine and climb
+   3 x Z zone:spore | spore cloud
+   enemies  cast 
+3-1 easy 1: moves - unchannelled; zones spore[683,912] lights 0 clock 0 spore[369,573] lights 0 clock 0 spore[974,1134] lights 0 clock 0 dark(glow)[24,1256] lights 156 clock 3
+   1 x Z zone:dark | darkness: wake the glowworms, find the way
+   19 x Z beat:dark rims | stands at a dark rim until the glowworms over the landing wake
+   8 x V move:climb | grab a trunk or vine and climb
+   4 x Z zone:spore | spore cloud
+   enemies  cast 
+3-1 easy 2: moves - unchannelled; zones spore[660,881] lights 0 clock 0 spore[348,553] lights 0 clock 0 spore[960,1122] lights 0 clock 0 spore[246,465] lights 0 clock 0 dark(glow)[24,1256] lights 183 clock 4
+   1 x Z zone:dark | darkness: wake the glowworms, find the way
+   22 x Z beat:dark rims | stands at a dark rim until the glowworms over the landing wake
+   7 x V move:climb | grab a trunk or vine and climb
+   6 x Z zone:spore | spore cloud
+   enemies  cast 
+3-1 easy 3: moves - unchannelled; zones spore[674,890] lights 0 clock 0 spore[353,566] lights 0 clock 0 spore[964,1126] lights 0 clock 0 dark(glow)[24,1256] lights 168 clock 3
+   1 x Z zone:dark | darkness: wake the glowworms, find the way
+   22 x Z beat:dark rims | stands at a dark rim until the glowworms over the landing wake
+   4 x V move:climb | grab a trunk or vine and climb
+   4 x Z zone:spore | spore cloud
+   enemies  cast 
+beat:dark rims: n1 n2 n3 e1 e2 e3  bot=Y channel=Y
+move:climb: n1 n2 n3 e1 e2 e3  bot=Y channel=Y
+move:drop: n1 n2 n3 e1 e2 e3  bot=Y channel=Y
+move:hop: n1 n2 n3 e1 e2 e3  bot=Y channel=Y
+move:jump: n1 n2 n3 e1 e2 e3  bot=Y channel=Y
+move:walk: n1 n2 n3 e1 e2 e3  bot=Y channel=Y
+platform:bouncy: n1 n2 n3 e1 e2 e3  bot=Y channel=Y
+platform:solid: n1 n2 n3 e1 e2 e3  bot=Y channel=Y
+zone:dark: n1 n2 n3 e1 e2 e3  bot=Y channel=Y
+zone:spore: n1 n2 n3 e1 e2 e3  bot=Y channel=Y
+EXIT 0

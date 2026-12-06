@@ -1,0 +1,8 @@
+clip check: every menu screen at 412x915 and 915x412, on a fresh, an old and a finished save
+  planted never-opening screen (fresh side): FAILED as it must: never showed in 600 frames (the page never went still: 1 request(s) in flight: clip-pair-l
+  planted never-opening screen (done side): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+  planted never-opening screen (old side): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+  planted never-opening screen (fresh up): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+  planted never-opening screen (old up): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+  planted never-opening screen (done up): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+CUT at 3:11 PM ET by REL-31: 32 min at load 19 (normal 4.5 min), never past the planted screens; CI run 47563445020's gates job runs clipcheck on 3634a81cb (NOT a result)

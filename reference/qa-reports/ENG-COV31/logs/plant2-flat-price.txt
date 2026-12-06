@@ -1,0 +1,110 @@
+TAP version 13
+# Subtest: the toy is the dark's own: gen2/dark.ts reads the ledge's right end as a rim whose landing's glowworm sleeps
+ok 1 - the toy is the dark's own: gen2/dark.ts reads the ledge's right end as a rim whose landing's glowworm sleeps
+  ---
+  duration_ms: 1.571492
+  type: 'test'
+  ...
+# Subtest: darkOpen: the rule's own reaction at its stopping distance or under, and the spare room past it at a run on top
+not ok 2 - darkOpen: the rule's own reaction at its stopping distance or under, and the spare room past it at a run on top
+  ---
+  duration_ms: 0.933811
+  type: 'test'
+  location: '/tmp/claude-0/s/188796249779/scratchpad/wt-plant/tools/difficulty/darkChannel.test.ts:53:1'
+  failureType: 'testCodeFailure'
+  error: "normal: a second's run to spare: 0.3 vs 1.3"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    near (/tmp/claude-0/s/188796249779/scratchpad/wt-plant/tools/difficulty/darkChannel.test.ts:27:61)
+    TestContext.<anonymous> (/tmp/claude-0/s/188796249779/scratchpad/wt-plant/tools/difficulty/darkChannel.test.ts:57:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: a stop at a sleeping rim is one press against a deadline on the room the laid stage gives; a retry; the zone's beat adds nothing
+ok 3 - a stop at a sleeping rim is one press against a deadline on the room the laid stage gives; a retry; the zone's beat adds nothing
+  ---
+  duration_ms: 1.90133
+  type: 'test'
+  ...
+# Subtest: less room reads harder, never past the rule's own reaction; Easy never over Normal
+not ok 4 - less room reads harder, never past the rule's own reaction; Easy never over Normal
+  ---
+  duration_ms: 0.463118
+  type: 'test'
+  location: '/tmp/claude-0/s/188796249779/scratchpad/wt-plant/tools/difficulty/darkChannel.test.ts:73:1'
+  failureType: 'testCodeFailure'
+  error: 'normal: 600 px < 300 px < 120 px of room'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/188796249779/scratchpad/wt-plant/tools/difficulty/darkChannel.test.ts:76:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a hurt floor under the rim makes a blind step off cost a heart (the stage's own heartFalls), soft where it is soft
+ok 5 - a hurt floor under the rim makes a blind step off cost a heart (the stage's own heartFalls), soft where it is soft
+  ---
+  duration_ms: 0.255027
+  type: 'test'
+  ...
+# Subtest: a dark with no stop on the route asks nothing; a stage with no dark asks nothing
+ok 6 - a dark with no stop on the route asks nothing; a stage with no dark asks nothing
+  ---
+  duration_ms: 0.242575
+  type: 'test'
+  ...
+# Subtest: planted: a dark the channel cannot read is refused (UnpricedPiece), never priced as nothing
+ok 7 - planted: a dark the channel cannot read is refused (UnpricedPiece), never priced as nothing
+  ---
+  duration_ms: 1.034666
+  type: 'test'
+  ...
+# Subtest: a rim whose landing is lit on a clock is a window he waits for: the rule's go window (lit, less DARK_AHEAD) out of the period
+ok 8 - a rim whose landing is lit on a clock is a window he waits for: the rule's go window (lit, less DARK_AHEAD) out of the period
+  ---
+  duration_ms: 0.665966
+  type: 'test'
+  ...
+# Subtest: a spore cloud is a timed crossing on its own clock: the clear spell less his time in it, out of the period; a miss only slows him
+ok 9 - a spore cloud is a timed crossing on its own clock: the clear spell less his time in it, out of the period; a miss only slows him
+  ---
+  duration_ms: 0.756727
+  type: 'test'
+  ...
+# Subtest: 3-1 end to end (seed 1, both settings): scored, its dark priced stop by stop on the rule's numbers, its spore clouds on their clocks
+ok 10 - 3-1 end to end (seed 1, both settings): scored, its dark priced stop by stop on the rule's numbers, its spore clouds on their clocks
+  ---
+  duration_ms: 3454.86914
+  type: 'test'
+  ...
+# Subtest: planted: the coverage table without the dark's or the spore's channel or bot is a coveragecheck fault on a stage that lays them
+ok 11 - planted: the coverage table without the dark's or the spore's channel or bot is a coveragecheck fault on a stage that lays them
+  ---
+  duration_ms: 878.493878
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 9
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5602.690612
+EXIT 1

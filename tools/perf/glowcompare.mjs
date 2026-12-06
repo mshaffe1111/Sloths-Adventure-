@@ -11,7 +11,8 @@
  * differing from the first in no pixel.
  *
  * Cases: a World 1 stage and 3-1, upright and sideways (400x880 and 880x400 at deviceScaleFactor 3, the draw check's phone), each at
- * the spot of four with the most glows; and the walking giant's toy row sideways under its eased-out view (the giant's page boot).
+ * the spot of four with the most glows; two more worlds the drawers reach; and the two spots of 3-1's listed layouts where the draw
+ * check failed sideways.
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -35,10 +36,13 @@ const PORT = { id: 'port', viewport: { width: 400, height: 880 } }, LAND = { id:
 const CASES = [
   { id: '1-1', stage: '1-1', orient: PORT }, { id: '1-1', stage: '1-1', orient: LAND },
   { id: '3-1', stage: '3-1', orient: PORT }, { id: '3-1', stage: '3-1', orient: LAND },
-  // (the other worlds these two drawers reach: a fireflies world, and the lava world's glowing plants)
+  // (the other worlds these drawers reach: a fireflies world, and the lava world's glowing plants and embers)
   { id: '6-1', stage: '6-1', orient: LAND }, { id: '9-1', stage: '9-1', orient: LAND },
-  // (the giant's toy row lent slot 3-3, its last spot: the closing, where the view is eased out to hold the giant's height)
-  { id: '3-3-giant-eased-out', stage: '3-3', orient: LAND, boot: '/tools/engine/gaitBoot.ts', globals: { __GAIT_SLOT: '3-3' }, only: 3 },
+  // (3-1's listed layouts where the draw check failed sideways: the spore cloud's glitter at layout 4's third spot, and the first
+  //  footing under the sky on layout 6; `layout`: the stage's n-th proven layout, `at`: where he is put)
+  //  (`until`: time is stepped on until this many glows are on the screen, the cloud awake and glittering)
+  { id: '3-1-layout4-cloud', stage: '3-1', orient: LAND, layout: 4, at: { x: 50, y: 4764 }, until: 30 },
+  { id: '3-1-layout6-sky-footing', stage: '3-1', orient: LAND, layout: 6, at: { x: 490, y: 10548 } },
 ];
 
 async function startVite() {
@@ -84,8 +88,9 @@ async function one(browser, c) {
     await sleep(1000);
   }
   for (let i = 0; i < 6; i++) { await page.clock.runFor(500); await sleep(200); }
+  if (c.layout !== undefined) await page.evaluate(async (id) => (await import('/src/game/gen2/seedList.ts')).loadSeedList(id), c.stage);
   for (let tries = 0; tries < 3; tries++) {
-    await page.evaluate((id) => window.__play(id), c.stage);
+    await page.evaluate(({ id, layout }) => (layout === undefined ? window.__play(id) : window.__play(id, layout)), { id: c.stage, layout: c.layout });
     for (let i = 0; i < 12; i++) { await page.clock.runFor(250); await sleep(300); }
     if (await page.evaluate(() => !!window.__perf.engine())) break;
   }
@@ -106,6 +111,7 @@ async function one(browser, c) {
     for (let i = 0; i < 4; i++) { const p = plats[Math.min(plats.length - 1, Math.round((i * (plats.length - 1)) / 3))]; if (p) out.push({ x: Math.round(p.x + p.width / 2), y: p.y }); }
     return out;
   });
+  if (spots && c.at) spots.splice(0, spots.length, c.at);
   if (!spots) { await ctx.close(); return { ...c, error: 'no engine', errors }; }
 
   let best = null;
@@ -114,7 +120,18 @@ async function one(browser, c) {
     await page.evaluate(({ spot }) => { const S = window.__perf, e = S.engine(); S.pin = spot; if (e.quality !== 0) { e.quality = 0; e.resizeCanvas(); } }, { spot: spots[si] });
     // (a settle: the camera comes to him, the sheets arrive on the real clock, a giant's view eases out)
     //  (the draw check's own 1.5 s; longer at the last spot of a stage would walk him out of its exit)
-    for (let k = 0; k < (c.only !== undefined ? 10 : 6); k++) { await page.clock.runFor(250); await sleep(200); }
+    for (let k = 0; k < (c.only !== undefined || c.at ? 10 : 6); k++) { await page.clock.runFor(250); await sleep(200); }
+    for (let k = 0; c.until && k < 80; k++) {
+      const n = await page.evaluate(() => {
+        const e = window.__perf.engine(), ctx = e.ctx, glow = window.__glowCanvases, real = ctx.drawImage;
+        let seen = 0;
+        ctx.drawImage = function (src, ...a) { if (glow.has(src)) seen++; return real.call(this, src, ...a); };
+        try { e.render(); } finally { delete ctx.drawImage; }
+        return seen;
+      });
+      if (n >= c.until) break;
+      await page.clock.runFor(200);
+    }
     const r = await page.evaluate(() => {
       const S = window.__perf, e = S.engine();
       if (!e) return null;

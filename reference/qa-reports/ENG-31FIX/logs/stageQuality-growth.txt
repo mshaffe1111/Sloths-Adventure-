@@ -1,0 +1,19 @@
+# GROWTH World 1 -> 2 (gen2 9g+0o -> gen2 8g+1o): whole 212.6 -> 223.7 JUDGED; gen2 212.6 (9) -> 225.4 (8); old NaN (0) -> 164.8 (1); line: at most 6 s shorter
+# GROWTH World 2 -> 3 (gen2 8g+1o -> old 1g+8o): whole 223.7 -> 173.0; gen2 225.4 (8) -> 167.4 (1); old 164.8 (1) -> 180.5 (8); line: at most 6 s shorter
+# GROWTH World 3 -> 4 (old 1g+8o -> old 0g+9o): whole 173.0 -> 174.3 JUDGED; gen2 167.4 (1) -> NaN (0); old 180.5 (8) -> 174.3 (9); line: at most 6 s shorter
+# GROWTH World 4 -> 5 (old 0g+9o -> old 2g+7o): whole 174.3 -> 187.5 JUDGED; gen2 NaN (0) -> 219.8 (2); old 174.3 (9) -> 186.6 (7); line: at most 6 s shorter
+# GROWTH World 5 -> 6 (old 2g+7o -> gen2 8g+1o): whole 187.5 -> 197.0; gen2 219.8 (2) -> 198.6 (8); old 186.6 (7) -> 191.7 (1); line: at most 6 s shorter
+# GROWTH World 6 -> 7 (gen2 8g+1o -> mix 6g+3o): whole 197.0 -> 211.3; gen2 198.6 (8) -> 211.8 (6) JUDGED; old 191.7 (1) -> 210.0 (3); line: at most 6 s shorter
+# GROWTH World 7 -> 8 (mix 6g+3o -> gen2 7g+2o): whole 211.3 -> 218.3; gen2 211.8 (6) -> 218.2 (7) JUDGED; old 210.0 (3) -> 242.9 (2); line: at most 6 s shorter
+# GROWTH World 8 -> 9 (gen2 7g+2o -> old 0g+9o): whole 218.3 -> 229.5; gen2 218.2 (7) -> NaN (0); old 242.9 (2) -> 229.5 (9); line: at most 6 s shorter
+# GROWTH World 9 -> 10 (old 0g+9o -> old 0g+9o): whole 229.5 -> 238.2 JUDGED; gen2 NaN (0) -> NaN (0); old 229.5 (9) -> 238.2 (9); line: at most 6 s shorter
+ok 1 - stages grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+# Subtest: two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)
+ok 2 - two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)
+# Subtest: the growth check reads like with like: a gen2 World 2 shorter than World 1 by 7 s fails, an old-builder World 2 is read against World 1's old stages (planted)
+ok 3 - the growth check reads like with like: a gen2 World 2 shorter than World 1 by 7 s fails, an old-builder World 2 is read against World 1's old stages (planted)
+ok 4 - a fragment is a stage, not a world: an old world with one or two gen2 stages reads WHOLE against an old world, on the same 6 s line; with three it is a mix again (planted)
+not ok 5 - the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to cross the bar)
+# tests 5
+# pass 4
+# fail 1

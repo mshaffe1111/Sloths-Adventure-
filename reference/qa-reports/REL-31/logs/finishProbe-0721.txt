@@ -1,0 +1,53 @@
+TAP version 13
+# Subtest: the probe judges a down tower only
+ok 1 - the probe judges a down tower only
+  ---
+  duration_ms: 20724.948178
+  type: 'test'
+  ...
+# Subtest: RED: a 3-1 roll (normal) with no way to the exit, even with the climb down, found by that property: refused by name
+ok 2 - RED: a 3-1 roll (normal) with no way to the exit, even with the climb down, found by that property: refused by name
+  ---
+  duration_ms: 90921.925591
+  type: 'test'
+  ...
+# Subtest: RED (the introduce): today's seed 7 on 3-1's kit before beat 2's stone floor: the first closed floor is the thorn storey, refused by name
+ok 3 - RED (the introduce): today's seed 7 on 3-1's kit before beat 2's stone floor: the first closed floor is the thorn storey, refused by name
+  ---
+  duration_ms: 11585.527795
+  type: 'test'
+  ...
+# Subtest: RED (the introduce, the view): seed 7 on the real kit with his landing on that storey moved 400 px from the trunk: its top is off the upright view
+ok 4 - RED (the introduce, the view): seed 7 on the real kit with his landing on that storey moved 400 px from the trunk: its top is off the upright view
+  ---
+  duration_ms: 15026.295045
+  type: 'test'
+  ...
+# Subtest: in ONE process each setting is the setting played (Normal, Easy, Normal)
+ok 5 - in ONE process each setting is the setting played (Normal, Easy, Normal)
+  ---
+  duration_ms: 19171.774332
+  type: 'test'
+  ...
+# Subtest: GREEN: 3-1 seed 7 (normal) finishes with the climb down, is not refused, and its first closed floor (beat 2's stone floor) is reported
+ok 6 - GREEN: 3-1 seed 7 (normal) finishes with the climb down, is not refused, and its first closed floor (beat 2's stone floor) is reported
+  ---
+  duration_ms: 17958.89967
+  type: 'test'
+  ...
+# Subtest: GREEN: 3-1 seed 7 (easy) finishes with the climb down, is not refused, and its first closed floor (beat 2's stone floor) is reported
+ok 7 - GREEN: 3-1 seed 7 (easy) finishes with the climb down, is not refused, and its first closed floor (beat 2's stone floor) is reported
+  ---
+  duration_ms: 17190.659453
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 208425.720914
+EXIT 0

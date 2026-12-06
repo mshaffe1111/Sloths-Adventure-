@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { allMisses, ciChecks, CI_LOOP, realInputs, realSheetMisses, SHARD_LISTS, shardCount, shardLists, stageMisses, type RegistryInputs } from './registrycheck.ts';
+import { allMisses, ciChecks, CI_LOOP, DEFAULT_LIST_MINUTES, listMinutes, LONE_LIST_MINUTES, realInputs, realSheetMisses, SHARD_LISTS, shardCount, shardLists, stageMisses, type RegistryInputs } from './registrycheck.ts';
 import { stageSheets } from '../../src/game/stageSheets.ts';
 
 const real = realInputs();
@@ -115,4 +115,33 @@ test('R-165.278: the seed-list shards hold every list exactly once, at most SHAR
   assert.ok(yml.includes('registrycheck.ts --shards'), 'gates.yml plans its seed-list matrix from --shards');
   assert.ok(ciChecks(yml, ids[0].id), 'the matrix line is still the --lists loop registrycheck accepts');
   assert.ok(!/^\s*- run: for s in \$\(npx tsx tools\/engine\/registrycheck\.ts --lists\);/m.test(yml), 'the one-job loop is gone (new replaces old)');
+});
+
+test("R-165.352: the shards weigh each list by its measured CI minutes, and a list of LONE_LIST_MINUTES or more checks in a shard alone (3-1: run 47558867538's shard 5 was cut at the 45-min cap 35.3 min into 3-1's check) (planted)", () => {
+  // the real index: every list in exactly one shard, at most SHARD_LISTS a shard, each slow list ALONE, and the count says so
+  const lists = real.lists.map((id) => ({ id, n: 100 }));
+  const n = shardCount(lists);
+  const sh = shardLists(lists, n);
+  assert.equal(sh.length, n);
+  assert.deepEqual(sh.flat().sort(), [...real.lists].sort(), 'every list in exactly one shard');
+  assert.ok(sh.every((s) => s.length >= 1 && s.length <= SHARD_LISTS), `${sh.map((s) => s.length)}`);
+  const slow = real.lists.filter((id) => listMinutes(id) >= LONE_LIST_MINUTES);
+  assert.ok(slow.includes('3-1'), "3-1's measured minutes are over the line");
+  for (const id of slow) assert.deepEqual(sh.find((s) => s.includes(id)), [id], `${id} checks in a shard alone`);
+  assert.equal(n, slow.length + Math.ceil((real.lists.length - slow.length) / SHARD_LISTS));
+  assert.deepEqual(shardLists([...lists].reverse(), n), sh, 'the same split whatever order the index lists them in');
+  // planted: a slow list among plain ones takes a shard alone, and the plain ones share the others by time
+  const mins = (id: string) => (id === '9-9' ? 50 : id === '9-1' ? 9 : 1);
+  const withSlow = [...Array.from({ length: 8 }, (_, i) => ({ id: `9-${i + 1}`, n: 100 })), { id: '9-9', n: 100 }];
+  const p = shardLists(withSlow, shardCount(withSlow, mins), mins);
+  assert.equal(p.length, 3, '1 shard for the slow list + 8 plain lists in 2');
+  assert.deepEqual(p.find((s) => s.includes('9-9')), ['9-9'], 'the planted slow list is alone');
+  assert.deepEqual(p.find((s) => s.includes('9-2')), ['9-2', '9-3', '9-4', '9-5'], "by time: the 9-minute list's shard takes no 1-minute list while the other has room");
+  // planted: with no room for the rest (2 shards: 8 plain lists over 1 shard's cap of 5), it is placed like any other, and nothing is dropped
+  const tight = shardLists(withSlow, 2, mins);
+  assert.deepEqual(tight.flat().sort(), withSlow.map((l) => l.id).sort());
+  assert.ok((tight.find((s) => s.includes('9-9'))?.length ?? 0) > 1, 'no room: the slow list shares a shard');
+  // a list with no measured time weighs the measured mean, and a count alone keeps the plain rule
+  assert.equal(listMinutes('9-9'), DEFAULT_LIST_MINUTES);
+  assert.equal(shardCount(9), 3);
 });

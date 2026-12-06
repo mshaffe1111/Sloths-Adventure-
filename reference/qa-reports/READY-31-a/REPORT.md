@@ -1,4 +1,4 @@
-# READY-31-a: 3-1 through the release's registration and suite (STOPPED 12-03 at Matt's 10:30 PM ET stop; head below)
+# READY-31-a: 3-1 through the release's registration and suite (STOPPED 12-03 for Matt's stop, cutoff 10:30 PM ET; head below)
 
 Base 0721eec5e (release-0.10.6). Branch t-ready-31. Logs: logs/ (each run's file ends EXIT n; no EXIT line = still running, not a result).
 

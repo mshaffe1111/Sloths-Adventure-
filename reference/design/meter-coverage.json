@@ -551,11 +551,12 @@
    ]
   },
   "zone:dark": {
-   "bot": null,
-   "channel": null,
+   "bot": "tools/inspect/firsttimer.ts#FirstTimerRun.glowWait",
+   "channel": "tools/difficulty/score.ts#darkChallenges",
    "rows": [
     "28"
-   ]
+   ],
+   "note": "the glowworms' dark (gen2/dark.ts; 3-1): priced RIM BY RIM by the dark's own rule, the zone's own beat adds nothing on top. Bot: the first-timer's dark stop (glowWait: thumb off at a rim until its landing has been lit DARK_AHEAD s; every tier has it). Channel: darkChallenges. A rim whose landing is lit on a clock (a spore puff's glow, ADR-004) is a window he waits for: windowBits(the clock's period, its lit window less the rule's DARK_AHEAD read), 'dark-wait'. REFUSED there, never 0: a dark with no glowworms (the fireflies' dark of Worlds 6 and 8, a room's bare dark), a glowworm dark gen2 did not lay. Row 28's sight radius for the bots is still open: they see the whole stage and play the stop. ENG-COV31 12-05"
   },
   "zone:geyser": {
    "bot": null,
@@ -572,11 +573,12 @@
    ]
   },
   "zone:spore": {
-   "bot": null,
-   "channel": null,
+   "bot": "tools/inspect/firsttimer.ts#FirstTimerRun.glowRimsOf",
+   "channel": "tools/difficulty/score.ts#sporeChallenges",
    "rows": [
     "30"
-   ]
+   ],
+   "note": "a spore cloud (zones.ts: inside it he is drowsy, half his run and 95% of his jump; no heart; 3-1). Channel: sporeChallenges, a timed crossing on the cloud's own clock in the falling pod's form (podCrossing): the clear spell (zones.ts sporeClearTime) less the time the route is in its box, out of the period; a miss only slows him (a retry). Bot: the first-timer reads the puff's clock where it lights his way (glowRimsOf: a rim whose landing is lit by a spore puff, ADR-004, is a rim he stands at until its window has been lit long enough, glowWait), flies his jumps at the drowsed speed the cloud leaves him (v2, jumpOver), and reads the cloud's phase where a patch is a lure (ringPlan, baitPlan, 3-3). No tier WAITS a plain cloud out before walking through it: the bots prove a cloud never stops him, not the timed crossing's price. That skill, and row 30's teapot half, are open. ENG-COV31 12-05"
   },
   "zone:tide": {
    "bot": null,
@@ -606,6 +608,22 @@
     "24"
    ],
    "note": "a snap row's stone (ENG-25; 2-5.md NEW 1): it bites on four. Priced (ENG-25b) as a RUN: each run of snap stones between floors that never bite is one timed press, windowBits(bar, rideLay.ts snapWindow), the engine's own window to leave the floor before it (the verdict's, flown to 0.04 s), a heart a bite; the hops stay jumps. Before ENG-25b a snap stone read as 'pad:beat' (piecesUsed) and its bite was priced nowhere (a solid floor: rideChallenges never saw it)"
+  },
+  "beat:dark rims": {
+   "bot": "tools/inspect/firsttimer.ts#FirstTimerRun.glowWait",
+   "channel": "tools/difficulty/score.ts#darkChallenges",
+   "rows": [
+    "28"
+   ],
+   "note": "a stop at a rim whose landing's glowworm sleeps (beats.ts, ENG-ROUTE-a): one press against a deadline, deadlineBits(darkOpen): the time the laid stage gives him to take his thumb off and still stand short of the rim, the rule's own reaction (dark.ts DARK_LAND_REACT, 0.3 s Normal, 0.48 s Easy) plus the room past its stopping distance (darkStop) at a run; a blind step off costs what a fall there costs (a hurt floor a heart, else another go). The wait is time, on the beat clock. ENG-COV31 12-05"
+  },
+  "move:creep": {
+   "bot": "tools/inspect/firsttimer.ts#FirstTimerRun.rootPlan",
+   "channel": null,
+   "rows": [
+    "7"
+   ],
+   "note": "a hang and creep along a roof root over a floor a leaping animal holds (route.ts creepRoots, ENG-ROUTE-a; 3-2.md beat 9). Bot: the first-timer's rootPlan (creep under a watcher, hold short of a lit patch it watches) with rootTake's catch. No channel yet, and no built stage uses it (3-2 is a draft row): the gate refuses it the day one is listed. ENG-COV31 12-05"
   }
  }
 }

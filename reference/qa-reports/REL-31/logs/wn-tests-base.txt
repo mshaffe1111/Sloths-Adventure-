@@ -1,0 +1,527 @@
+TAP version 13
+# Subtest: the dark zone's words: darkStill is the keeper's 3.dark.fallback word for word, and the retired zone and glow lines are gone
+ok 1 - the dark zone's words: darkStill is the keeper's 3.dark.fallback word for word, and the retired zone and glow lines are gone
+  ---
+  duration_ms: 4.464485
+  type: 'test'
+  ...
+# Subtest: the retired "listen" hints: the hand-built 3-2 says no "Stand still and listen" line, and keeps its other hints
+ok 2 - the retired "listen" hints: the hand-built 3-2 says no "Stand still and listen" line, and keeps its other hints
+  ---
+  duration_ms: 3077.324015
+  type: 'test'
+  ...
+# Subtest: player text: every known entry names a real check (a renamed list must not hide one)
+ok 3 - player text: every known entry names a real check (a renamed list must not hide one)
+  ---
+  duration_ms: 2.163475
+  type: 'test'
+  ...
+# Subtest: player text: every list has lines in it
+ok 4 - player text: every list has lines in it
+  ---
+  duration_ms: 0.168751
+  type: 'test'
+  ...
+# Subtest: player text (known, to fix): Dot lines: exact duplicates
+ok 5 - player text (known, to fix): Dot lines: exact duplicates
+  ---
+  duration_ms: 0.093911
+  type: 'test'
+  ...
+# Subtest: player text: Dot lines: differ only in a number or name
+ok 6 - player text: Dot lines: differ only in a number or name
+  ---
+  duration_ms: 0.07646
+  type: 'test'
+  ...
+# Subtest: player text: Dot lines: banned filler
+ok 7 - player text: Dot lines: banned filler
+  ---
+  duration_ms: 0.091272
+  type: 'test'
+  ...
+# Subtest: player text: find hints: exact duplicates
+ok 8 - player text: find hints: exact duplicates
+  ---
+  duration_ms: 0.039723
+  type: 'test'
+  ...
+# Subtest: player text: find hints: differ only in a number or name
+ok 9 - player text: find hints: differ only in a number or name
+  ---
+  duration_ms: 0.162851
+  type: 'test'
+  ...
+# Subtest: player text: find hints: banned filler
+ok 10 - player text: find hints: banned filler
+  ---
+  duration_ms: 0.224026
+  type: 'test'
+  ...
+# Subtest: player text (known, to fix): find titles: exact duplicates
+ok 11 - player text (known, to fix): find titles: exact duplicates
+  ---
+  duration_ms: 0.053312
+  type: 'test'
+  ...
+# Subtest: player text: find titles: differ only in a number or name
+ok 12 - player text: find titles: differ only in a number or name
+  ---
+  duration_ms: 0.032166
+  type: 'test'
+  ...
+# Subtest: player text: find titles: banned filler
+ok 13 - player text: find titles: banned filler
+  ---
+  duration_ms: 0.025632
+  type: 'test'
+  ...
+# Subtest: player text: creature cards: exact duplicates
+ok 14 - player text: creature cards: exact duplicates
+  ---
+  duration_ms: 0.041123
+  type: 'test'
+  ...
+# Subtest: player text: creature cards: differ only in a number or name
+ok 15 - player text: creature cards: differ only in a number or name
+  ---
+  duration_ms: 0.057649
+  type: 'test'
+  ...
+# Subtest: player text: creature cards: banned filler
+ok 16 - player text: creature cards: banned filler
+  ---
+  duration_ms: 0.026266
+  type: 'test'
+  ...
+# Subtest: player text: creature names: exact duplicates
+ok 17 - player text: creature names: exact duplicates
+  ---
+  duration_ms: 0.026411
+  type: 'test'
+  ...
+# Subtest: player text: creature names: differ only in a number or name
+ok 18 - player text: creature names: differ only in a number or name
+  ---
+  duration_ms: 0.022452
+  type: 'test'
+  ...
+# Subtest: player text: creature names: banned filler
+ok 19 - player text: creature names: banned filler
+  ---
+  duration_ms: 0.02048
+  type: 'test'
+  ...
+# Subtest: player text: creature stories: exact duplicates
+ok 20 - player text: creature stories: exact duplicates
+  ---
+  duration_ms: 0.018445
+  type: 'test'
+  ...
+# Subtest: player text: creature stories: differ only in a number or name
+ok 21 - player text: creature stories: differ only in a number or name
+  ---
+  duration_ms: 0.021019
+  type: 'test'
+  ...
+# Subtest: player text: creature stories: banned filler
+ok 22 - player text: creature stories: banned filler
+  ---
+  duration_ms: 0.021242
+  type: 'test'
+  ...
+# Subtest: player text: medal names: exact duplicates
+ok 23 - player text: medal names: exact duplicates
+  ---
+  duration_ms: 0.019884
+  type: 'test'
+  ...
+# Subtest: player text: medal names: differ only in a number or name
+ok 24 - player text: medal names: differ only in a number or name
+  ---
+  duration_ms: 0.019439
+  type: 'test'
+  ...
+# Subtest: player text: medal names: banned filler
+ok 25 - player text: medal names: banned filler
+  ---
+  duration_ms: 0.017809
+  type: 'test'
+  ...
+# Subtest: player text: medal descriptions: exact duplicates
+ok 26 - player text: medal descriptions: exact duplicates
+  ---
+  duration_ms: 0.019406
+  type: 'test'
+  ...
+# Subtest: player text (known, to fix): medal descriptions: differ only in a number or name
+ok 27 - player text (known, to fix): medal descriptions: differ only in a number or name
+  ---
+  duration_ms: 0.017917
+  type: 'test'
+  ...
+# Subtest: player text: medal descriptions: banned filler
+ok 28 - player text: medal descriptions: banned filler
+  ---
+  duration_ms: 0.020351
+  type: 'test'
+  ...
+# Subtest: player text: journal lines: exact duplicates
+ok 29 - player text: journal lines: exact duplicates
+  ---
+  duration_ms: 0.017666
+  type: 'test'
+  ...
+# Subtest: player text: journal lines: differ only in a number or name
+ok 30 - player text: journal lines: differ only in a number or name
+  ---
+  duration_ms: 0.055173
+  type: 'test'
+  ...
+# Subtest: player text: journal lines: banned filler
+ok 31 - player text: journal lines: banned filler
+  ---
+  duration_ms: 0.027672
+  type: 'test'
+  ...
+# Subtest: player text (known, to fix): story beats: exact duplicates
+ok 32 - player text (known, to fix): story beats: exact duplicates
+  ---
+  duration_ms: 0.020938
+  type: 'test'
+  ...
+# Subtest: player text: story beats: differ only in a number or name
+ok 33 - player text: story beats: differ only in a number or name
+  ---
+  duration_ms: 0.023378
+  type: 'test'
+  ...
+# Subtest: player text: story beats: banned filler
+ok 34 - player text: story beats: banned filler
+  ---
+  duration_ms: 0.019759
+  type: 'test'
+  ...
+# Subtest: player text: What's New items: exact duplicates
+ok 35 - player text: What's New items: exact duplicates
+  ---
+  duration_ms: 0.054324
+  type: 'test'
+  ...
+# Subtest: player text: What's New items: differ only in a number or name
+ok 36 - player text: What's New items: differ only in a number or name
+  ---
+  duration_ms: 0.025835
+  type: 'test'
+  ...
+# Subtest: player text: What's New items: banned filler
+ok 37 - player text: What's New items: banned filler
+  ---
+  duration_ms: 0.01945
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 1 (old save): repeated lines
+ok 38 - player text: journal page World 1 (old save): repeated lines
+  ---
+  duration_ms: 0.021434
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 1 (old save): banned filler
+ok 39 - player text: journal page World 1 (old save): banned filler
+  ---
+  duration_ms: 0.022195
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 2 (old save): repeated lines
+ok 40 - player text: journal page World 2 (old save): repeated lines
+  ---
+  duration_ms: 0.018765
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 2 (old save): banned filler
+ok 41 - player text: journal page World 2 (old save): banned filler
+  ---
+  duration_ms: 0.018002
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 3 (old save): repeated lines
+ok 42 - player text: journal page World 3 (old save): repeated lines
+  ---
+  duration_ms: 0.021401
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 3 (old save): banned filler
+ok 43 - player text: journal page World 3 (old save): banned filler
+  ---
+  duration_ms: 0.031619
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 4 (old save): repeated lines
+ok 44 - player text: journal page World 4 (old save): repeated lines
+  ---
+  duration_ms: 0.024939
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 4 (old save): banned filler
+ok 45 - player text: journal page World 4 (old save): banned filler
+  ---
+  duration_ms: 0.0221
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 5 (old save): repeated lines
+ok 46 - player text: journal page World 5 (old save): repeated lines
+  ---
+  duration_ms: 0.019413
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 5 (old save): banned filler
+ok 47 - player text: journal page World 5 (old save): banned filler
+  ---
+  duration_ms: 0.020622
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 6 (old save): repeated lines
+ok 48 - player text: journal page World 6 (old save): repeated lines
+  ---
+  duration_ms: 0.019636
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 6 (old save): banned filler
+ok 49 - player text: journal page World 6 (old save): banned filler
+  ---
+  duration_ms: 0.067346
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 7 (old save): repeated lines
+ok 50 - player text: journal page World 7 (old save): repeated lines
+  ---
+  duration_ms: 0.024126
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 7 (old save): banned filler
+ok 51 - player text: journal page World 7 (old save): banned filler
+  ---
+  duration_ms: 0.02679
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 8 (old save): repeated lines
+ok 52 - player text: journal page World 8 (old save): repeated lines
+  ---
+  duration_ms: 0.02398
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 8 (old save): banned filler
+ok 53 - player text: journal page World 8 (old save): banned filler
+  ---
+  duration_ms: 0.023164
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 9 (old save): repeated lines
+ok 54 - player text: journal page World 9 (old save): repeated lines
+  ---
+  duration_ms: 0.02258
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 9 (old save): banned filler
+ok 55 - player text: journal page World 9 (old save): banned filler
+  ---
+  duration_ms: 0.021258
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 10 (old save): repeated lines
+ok 56 - player text: journal page World 10 (old save): repeated lines
+  ---
+  duration_ms: 0.023
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 10 (old save): banned filler
+ok 57 - player text: journal page World 10 (old save): banned filler
+  ---
+  duration_ms: 0.02041
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 1 (save with records): repeated lines
+ok 58 - player text: journal page World 1 (save with records): repeated lines
+  ---
+  duration_ms: 0.020754
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 1 (save with records): banned filler
+ok 59 - player text: journal page World 1 (save with records): banned filler
+  ---
+  duration_ms: 0.0468
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 2 (save with records): repeated lines
+ok 60 - player text: journal page World 2 (save with records): repeated lines
+  ---
+  duration_ms: 4.103663
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 2 (save with records): banned filler
+ok 61 - player text: journal page World 2 (save with records): banned filler
+  ---
+  duration_ms: 0.070791
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 3 (save with records): repeated lines
+ok 62 - player text: journal page World 3 (save with records): repeated lines
+  ---
+  duration_ms: 0.059771
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 3 (save with records): banned filler
+ok 63 - player text: journal page World 3 (save with records): banned filler
+  ---
+  duration_ms: 0.0511
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 4 (save with records): repeated lines
+ok 64 - player text: journal page World 4 (save with records): repeated lines
+  ---
+  duration_ms: 0.028715
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 4 (save with records): banned filler
+ok 65 - player text: journal page World 4 (save with records): banned filler
+  ---
+  duration_ms: 0.035511
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 5 (save with records): repeated lines
+ok 66 - player text: journal page World 5 (save with records): repeated lines
+  ---
+  duration_ms: 0.023341
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 5 (save with records): banned filler
+ok 67 - player text: journal page World 5 (save with records): banned filler
+  ---
+  duration_ms: 0.022028
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 6 (save with records): repeated lines
+ok 68 - player text: journal page World 6 (save with records): repeated lines
+  ---
+  duration_ms: 0.02759
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 6 (save with records): banned filler
+ok 69 - player text: journal page World 6 (save with records): banned filler
+  ---
+  duration_ms: 0.026521
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 7 (save with records): repeated lines
+ok 70 - player text: journal page World 7 (save with records): repeated lines
+  ---
+  duration_ms: 0.01902
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 7 (save with records): banned filler
+ok 71 - player text: journal page World 7 (save with records): banned filler
+  ---
+  duration_ms: 0.018068
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 8 (save with records): repeated lines
+ok 72 - player text: journal page World 8 (save with records): repeated lines
+  ---
+  duration_ms: 0.018263
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 8 (save with records): banned filler
+ok 73 - player text: journal page World 8 (save with records): banned filler
+  ---
+  duration_ms: 0.019502
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 9 (save with records): repeated lines
+ok 74 - player text: journal page World 9 (save with records): repeated lines
+  ---
+  duration_ms: 0.019127
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 9 (save with records): banned filler
+ok 75 - player text: journal page World 9 (save with records): banned filler
+  ---
+  duration_ms: 0.017628
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 10 (save with records): repeated lines
+ok 76 - player text: journal page World 10 (save with records): repeated lines
+  ---
+  duration_ms: 0.017801
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 10 (save with records): banned filler
+ok 77 - player text: journal page World 10 (save with records): banned filler
+  ---
+  duration_ms: 0.016756
+  type: 'test'
+  ...
+# Subtest: 3-1's words: the stage card's mission, the Stage Cleared clue and Pokey's page are the keeper's lines word for word
+ok 78 - 3-1's words: the stage card's mission, the Stage Cleared clue and Pokey's page are the keeper's lines word for word
+  ---
+  duration_ms: 12.529046
+  type: 'test'
+  ...
+# Subtest: the Glowworms journal card: its tip and its lore are the keeper's lines word for word, on 3-1's and 3-2's road
+ok 79 - the Glowworms journal card: its tip and its lore are the keeper's lines word for word, on 3-1's and 3-2's road
+  ---
+  duration_ms: 0.450052
+  type: 'test'
+  ...
+# Subtest: 3-1's Dot lines: the kit holds the keeper's words exactly, the three teaches are teach tips, the retired rows are gone
+ok 80 - 3-1's Dot lines: the kit holds the keeper's words exactly, the three teaches are teach tips, the retired rows are gone
+  ---
+  duration_ms: 84.76545
+  type: 'test'
+  ...
+# Subtest: 3-1's T: its own copy of the still brick holds 3-1.teach.drop on the second shelf, and the shared brick holds no tip
+ok 81 - 3-1's T: its own copy of the still brick holds 3-1.teach.drop on the second shelf, and the shared brick holds no tip
+  ---
+  duration_ms: 1.418593
+  type: 'test'
+  ...
+# Subtest: 3-1's arrival: its own, it holds 3-1.teach.still, and World 3's shared ledge holds no tip
+ok 82 - 3-1's arrival: its own, it holds 3-1.teach.still, and World 3's shared ledge holds no tip
+  ---
+  duration_ms: 0.434784
+  type: 'test'
+  ...
+# Subtest: What's New: the top entry is this version (add one entry at the top for every release)
+ok 83 - What's New: the top entry is this version (add one entry at the top for every release)
+  ---
+  duration_ms: 0.643337
+  type: 'test'
+  ...
+# Subtest: What's New: newest first, each version listed once, every entry has 3-8 lines
+ok 84 - What's New: newest first, each version listed once, every entry has 3-8 lines
+  ---
+  duration_ms: 0.800355
+  type: 'test'
+  ...
+# Subtest: What's New: player words only, short lines
+ok 85 - What's New: player words only, short lines
+  ---
+  duration_ms: 0.637027
+  type: 'test'
+  ...
+# Subtest: What's New: dates read in words
+ok 86 - What's New: dates read in words
+  ---
+  duration_ms: 1.10548
+  type: 'test'
+  ...
+1..86
+# tests 86
+# suites 0
+# pass 86
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5161.353136
+EXIT 0

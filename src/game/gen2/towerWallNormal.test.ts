@@ -2,21 +2,30 @@
  * Rule 4d (tower.ts toWall, R-165.668) is EASY's run-on (the lead's ruling, 12-03, ENG-EASY31-d). It was laid by towerCatches, which took
  * no setting, so Normal's own lay ran it too and moved Normal rolls on the World 3 kit (ENG-EASY31-c's probe: 3-1 Normal 1's lay ran it
  * twice). towerCatches now takes the setting the lay is for (pipeline.ts passes the budget's), and toWall lays only on Easy.
- * The fixture is the REAL input of towerCatches in a Normal build on the kit (origin/t-kit-w3a 708789804 + e00d65c23, 3-1 Normal 15, a
- * call the budget says is Normal's and whose lay returns clean), dumped by a probe (scratch, never pushed). The run-on is found by its
- * SHAPE, never by an x, a y or a roll number (D151): a catch level with an end of wood, from that end into the wall, longer than rule
- * 1's reach (TOWER.wall + 40) and no longer than a catch (TOWER.catchW), which is what only rule 4d lays.
+ * The fixture is the REAL input of towerCatches in a Normal build (3-1's list entry 3, t-eng-31fix d2f285f59: the built stage's own
+ * call, clean on both settings), dumped by reference/qa-reports/ENG-31FIX/probes/find4dNormal.mts, which found it by this file's own
+ * shape. The run-on is found by its SHAPE, never by an x, a y or a roll number (D151): a catch level with an end of wood, from that end
+ * into the wall, longer than rule 1's reach (TOWER.wall + 40) and no longer than a catch (TOWER.catchW), which is what only rule 4d lays.
  * Mirrored, it is the same tower on the other side.
+ *
+ * THE OLD FIXTURE (ENG-31FIX 12-05), towerWallNormal.fixture.json: the kit's 3-1 Normal 15 (origin/t-kit-w3a 708789804 + e00d65c23), the
+ * old WALLED thorn storey, its banks stretched 248 px down (no stage lays it since ENG-THORN's shelves, 411f3f59). It was this file's
+ * fixture until the head-room rule (tower.ts cramped, `under`): the lay had answered the bank's left end (x 226 at y 6398) with a catch
+ * x 112-292 at y 6685, 39 px under the bank's underside (y 6646): a pocket. A catch a body under that underside lies past the view
+ * (6706 > 6398 + 296), so there is no wood for that end, and the lay refuses the roll BY NAME on both settings where it used to return
+ * it. It stays in the file as that: the last test below.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import '../headlessDom.ts';
 import type { Platform, Vine } from '../types.ts';
-import { openEnds, TOWER, towerCatches, type Catch } from './tower.ts';
+import { openEnds, TOWER, TowerRefusal, towerCatches, type Catch } from './tower.ts';
 
 interface Fix { platforms: Platform[]; vines: Vine[]; floorY: number; width: number; gaps: Array<{ x0: number; x1: number; y: number }>; levels: number[]; sealed: number[]; keepOut: Array<{ x0: number; x1: number; y0: number; y1: number }>; turns: Array<{ id: number; from: number; to: number }> }
-const FIX: Fix = JSON.parse(readFileSync(new URL('./towerWallNormal.fixture.json', import.meta.url), 'utf8'));
+const FIX: Fix = JSON.parse(readFileSync(new URL('./towerWallNormal.entry3.fixture.json', import.meta.url), 'utf8'));
+/** the old walled thorn storey (this file's header) */
+const OLD: Fix = JSON.parse(readFileSync(new URL('./towerWallNormal.fixture.json', import.meta.url), 'utf8'));
 const mirror = (d: Fix): Fix => ({
   ...d,
   platforms: d.platforms.map((p) => ({ ...p, x: d.width - p.x - p.width })),
@@ -67,3 +76,18 @@ test('a lay that names no setting is Normal\'s: rule 4d never lays (only the pip
   const cs = towerCatches('down', FIX.platforms, FIX.vines, FIX.floorY, FIX.width, FIX.gaps, (p) => lv.get(p.id) ?? 0, (p) => sealed.has(p.id), FIX.keepOut, FIX.turns);
   assert.deepEqual(wallRunOns(FIX, cs).map((c) => `${c.x}+${c.w}@${c.y}`), []);
 });
+
+for (const [name, d] of [['as dumped', OLD], ['mirrored', mirror(OLD)]] as const) {
+  test(`the old walled thorn storey (banks 248 px tall, ${name}) is refused by name on both settings: its bank's end is owed a catch that would lie a pocket under the bank, and none is laid`, () => {
+    const bank = d.platforms.filter((p) => p.type === 'solid' && p.height > 200);
+    assert.ok(bank.length >= 2, 'the fixture holds its 248 px banks');
+    for (const setting of ['normal', 'easy'] as const) {
+      assert.throws(() => lay(d, setting), (e: unknown) => {
+        assert.ok(e instanceof TowerRefusal, `${setting}: refused by the tower, not thrown by anything else`);
+        // (the miss is an end of one of those banks: the end the old lay answered with wood 39 px under the bank's underside)
+        assert.ok(bank.some((p) => e.miss.includes(`a blind drop off the piece at x ${p.x}-${p.x + p.width}, y ${p.y}`)), `${setting}: ${e.miss}`);
+        return true;
+      });
+    }
+  });
+}

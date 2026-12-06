@@ -892,7 +892,8 @@ const w3Ledge31: SectionTemplate = { ...w3Ledge, phases: w3Ledge.phases.filter((
  * (slot 2 stays under it from 12 slots up, slot 6 over it up to 29). w3Descent31.test holds it on every R1 roll, both settings.
  */
 const W3_31_INTRO_END = 0.22;
-const w3RootDown31: SectionTemplate = { ...w3RootDown, window: [0, W3_31_INTRO_END] };
+// (w3RootDown's 3-1 copy stood here, `{ ...w3RootDown, window: [0, W3_31_INTRO_END] }`: pulled from 3-1's pool on 12-05 until its shape
+//  passes the introduce rule, kitLib31 below)
 // (the lead's ruling (b), box af: beat 2 keeps w3-two-roots, the introduce; beat 5 takes the bigger descent, three roots, below)
 /**
  * (and its FOOT is a moss_stone BANK, KIT-W3a-ak 12-02, the lead's GO on R-165.663's content half: "the FIRST climb-down on every roll is
@@ -960,10 +961,19 @@ export function kitLib31(): WorldKit {
   // (and 3-1's own arrival, w3Arrive31 with 3-1.teach.still's socket, lays at the START (A) alone: the shared w3Ledge keeps the rests and
   //  the goal in 3-1's pool (a 3-1 copy of it with no 'start', the same id, so R and E lay it as before) and serves every other stage
   //  whole; the lead's ruling 11-29 on box aa, R-165.623)
-  // (and 3-1's two roots bricks, introduce then develop: its windowed copies, same ids, above w3RootDown31; box af)
-  const sections = M.sections.flatMap((t) => (t === w3StillDark ? [w3StillDark31] : t === w3Ledge ? [w3Arrive31, w3Ledge31] : t === w3RootDown ? [w3RootDown31] : t === w3TwoRoots ? [w3TwoRoots31, w3ThreeRoots31] : t === w3ShelfHops ? [w3ShelfHops31] : [t]));
+  // (and 3-1's two roots bricks, introduce then develop: its windowed copies, same ids, above; box af)
+  // (TWO BROKEN 3-1 SHAPES ARE PULLED UNTIL FIXED, NOT HIDDEN (ENG-31FIX 12-05, the lead's ruling (c)); the kit keeps both bricks and
+  //  every other stage's pool is untouched. w3-root-down: every 3-1 roll that lays it is refused by the list's finish probe, 'the first
+  //  climb-down is not an introduce' (8 of 8 on seeds 1-40; with w3TwoRoots31's stone-bank foot too: 'the trunk's top is off the
+  //  upright view from where he lands'). w3-cap-down: every Normal roll that lays it is refused by the tower, 'a blind running walk-off
+  //  off the piece' of its lip, 462-465 px (12 of 12 forced replays): the run back off the lip comes down on its own cap and is thrown
+  //  off the brick. Each is an engine job of its own, reference/qa-reports/ENG-31FIX/REPORT.md; beat 2 is dealt by w3-two-roots (3-1.md
+  //  beat 2 names either) and the bounce beat by w3-cap-steps, as on 99 and 100 of the list's 100 rolls before)
+  const sections = M.sections.flatMap((t) => (t === w3RootDown || t === w3CapDown ? [] : t === w3StillDark ? [w3StillDark31] : t === w3Ledge ? [w3Arrive31, w3Ledge31] : t === w3TwoRoots ? [w3TwoRoots31, w3ThreeRoots31] : t === w3ShelfHops ? [w3ShelfHops31] : [t]));
   // (and the glowworm SKY's lip prop: every 3-1 signature brick names its lip, skyLip; listed in THIS kit alone, so no other kit's roll moves)
-  return { ...k, manifest: { ...M, props: [...M.props, ...DARK_SKY_PROPS], sections: [...sections, ...W3_31_GROUND, ...W3_31_PUFF, ...W3_31_SIG_CURTAIN, ...W3_31_SIG_POOL, ...W3_31_SIG_FUNGUS, ...W3_31_SIG_ROOTS, ...W3_31_SIG_SPRAY, ...W3_31_SIG_LIP, ...W3_31_SIG_LEDGE], graphs: { chunkSeconds: 60, list: [{ id: 'w3-31-arc', archetype: 'sprint', code: ARC_31 }], briefs: { [STAGE_31]: BRIEF_31 } } } };
+  // (and a rated node's bag leaves one out, WorldManifest.ratedDraws: 3-1's list is proven on it. On THIS kit alone: declared on
+  //  World 3's manifest it moved 3-2's draft, w3Level.test 'both ocelots on its own sockets ... seed 1 normal ... 1 !== 2')
+  return { ...k, manifest: { ...M, ratedDraws: 'leaveOne', props: [...M.props, ...DARK_SKY_PROPS], sections: [...sections, ...W3_31_GROUND, ...W3_31_PUFF, ...W3_31_SIG_CURTAIN, ...W3_31_SIG_POOL, ...W3_31_SIG_FUNGUS, ...W3_31_SIG_ROOTS, ...W3_31_SIG_SPRAY, ...W3_31_SIG_LIP, ...W3_31_SIG_LEDGE], graphs: { chunkSeconds: 60, list: [{ id: 'w3-31-arc', archetype: 'sprint', code: ARC_31 }], briefs: { [STAGE_31]: BRIEF_31 } } } };
 }
 
 // ───────────────────────────── 3-2's row: its graph and brief ─────────────────────────────

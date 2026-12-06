@@ -1,6 +1,6 @@
 # ENG-DROP-a: a judged stage credits a drop's extra air (branch t-eng-dropair, cut from 519b26859)
 
-## EXACT NEXT STEP (stopped at the lead's 10:30 PM ET team stop, 12-03; nothing running)
+## EXACT NEXT STEP (stopped for the lead's team stop, cutoff 10:30 PM ET 12-03; nothing running)
 Fix: 758e6caaf. Every run on a FROZEN worktree at 758e6caaf (`git worktree add --detach`, link node_modules, `chattr -R +i src tools`,
 then `chattr -i src/game/gen2/proven` (the folder's own flag only: seedListChunk.test writes a temp folder there, D115)).
 DONE (counts lines copied from logs):

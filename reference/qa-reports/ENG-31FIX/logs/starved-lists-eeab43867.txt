@@ -1,0 +1,19 @@
+1-1: 161 rolls, 61 bricks in the pool, 22 laid on 2% of rolls or fewer: w1-log-road 0, w1-bough-stepup 0, w1-dropdown-stair 0, w1-knot-bank 0, w1-stump-towers 0, w1-canopy-weave 0, w1-stilt-logs 0, w1-bough-log 0, w1-dipping-boughs-twist 0, w1-bough-descent 0, w1-log-steps-descent 0, w1-canopy-drop 0, w1-stair-run 0, w1-bank-run 0, w1-zigzag-run 0, w1-stair-gap-twist 0, w1-drop-bounce-twist 0, w1-dip-bounce-twist 0, w1-canopy-weave-rise 0, w1-log-chain-rise 0, w1-stump-stile 1, w1-stones 3
+1-2: 100 rolls, 14 bricks in the pool, 0 laid on 2% of rolls or fewer
+1-3: 100 rolls, 14 bricks in the pool, 0 laid on 2% of rolls or fewer
+1-4: 100 rolls, 23 bricks in the pool, 0 laid on 2% of rolls or fewer
+1-5: 150 rolls, 14 bricks in the pool, 0 laid on 2% of rolls or fewer
+1-6: 100 rolls, 17 bricks in the pool, 0 laid on 2% of rolls or fewer
+1-7: 100 rolls, 15 bricks in the pool, 0 laid on 2% of rolls or fewer
+1-8: 100 rolls, 11 bricks in the pool, 0 laid on 2% of rolls or fewer
+1-9: 100 rolls, 16 bricks in the pool, 0 laid on 2% of rolls or fewer
+2-1: 100 rolls, 13 bricks in the pool, 0 laid on 2% of rolls or fewer
+2-2: 100 rolls, 12 bricks in the pool, 0 laid on 2% of rolls or fewer
+2-3: 100 rolls, 11 bricks in the pool, 0 laid on 2% of rolls or fewer
+2-4: 100 rolls, 12 bricks in the pool, 0 laid on 2% of rolls or fewer
+2-5: 100 rolls, 12 bricks in the pool, 0 laid on 2% of rolls or fewer
+2-6: 100 rolls, 12 bricks in the pool, 0 laid on 2% of rolls or fewer
+2-7: 100 rolls, 14 bricks in the pool, 0 laid on 2% of rolls or fewer
+2-9: 100 rolls, 13 bricks in the pool, 0 laid on 2% of rolls or fewer
+3-1: 100 rolls, 23 bricks in the pool, 4 laid on 2% of rolls or fewer: w3-drops 0, w3-walk 0, w3-cap-down 0, w3-root-down 1
+STARVED counts: 18 listed stages, 307 bricks, 26 laid on 2% of their stage's rolls or fewer

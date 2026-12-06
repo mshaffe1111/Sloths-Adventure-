@@ -496,6 +496,9 @@ export function towerCatches(flow: 'up' | 'down', platforms: readonly Platform[]
   // (and none roofs a hurt bed: its column is the hazard the design lays, R-165.670 (bedColumns))
   const beds = bedColumns(platforms, gaps);
   if (beds.length) keepOut = [...keepOut, ...beds];
+  // (and, going down, none lies in a section's DROP COLUMN: under his step off the lip of a drop the section laid (dropColumns))
+  const drops = flow === 'down' ? dropColumns(platforms, gaps) : [];
+  if (drops.length) keepOut = [...keepOut, ...drops];
   const first = layCatches(false, flow, platforms, vines, floorY, width, gaps, level, sealed, keepOut, turns, setting);
   // (and no catch END drops him into a hurt bed: its fall line lands on a bank, BED_MARGIN clear, or the roll is refused by name,
   //  R-165.670 part 2 (mendBedEnds); a lay with no such end is returned as it is)
@@ -542,6 +545,36 @@ export function bedColumns(platforms: readonly Platform[], gaps: ReadonlyArray<{
     let top: number | undefined;
     for (const g of gaps) if (g.x0 <= h.x + 2 && g.x1 >= h.x + h.width - 2 && g.y < h.y && (top === undefined || g.y > top)) top = g.y;
     if (top !== undefined) out.push({ x0: h.x, x1: h.x + h.width, y0: top, y1: h.y });
+  }
+  return out;
+}
+
+/**
+ * A section's DROP COLUMN (ENG-31FIX 12-05; ENG-THORN's find 12-04, 'the tower's own catches close a signature brick's way down'). Going
+ * down, a recorded gap between two of the stage's pieces at different heights is a DROP: the way on leaves the upper piece at its lip
+ * and he comes down on the piece under the gap's far side. The column is where his step off that lip falls: from the lip's end to a
+ * body past his fall line (LIP px out, half his body more; the gap itself where it is wider), from the lip's level (SLOT.step over it)
+ * down to the landing's top. No catch rule may lay wood in it (towerCatches adds these to its keepOut, as a hurt bed's column): wood
+ * there takes the drop the section laid, and he lands on the lay's run in place of the landing. Where that run is closed he has no way
+ * down: on 3-1's raw rolls a bough level with the lip and joined to it carried the storey wall to wall (seed 225 Easy, y 6852); one
+ * 6 px under the lip and 15 px off it did the same (seed 12 Normal, y 4158; seed 6 Normal, y 9474); one 113 px under it caught him in
+ * a run walled by the piece he left (seed 9 Normal, y 8793): each the list's finish probe's 'no way to the exit'. A gap between level
+ * pieces (a jump), one with no piece under its far side, or one whose far piece lies past the view (TOWER.see: a turn he climbs down,
+ * whose end is owed a catch like any other) has no column.
+ */
+export function dropColumns(platforms: readonly Platform[], gaps: ReadonlyArray<{ x0: number; x1: number; y: number }>): Array<{ x0: number; x1: number; y0: number; y1: number }> {
+  const out: Array<{ x0: number; x1: number; y0: number; y1: number }> = [];
+  const reach = LIP + BODY_W / 2;
+  const wood = platforms.filter((p) => p.type === 'solid' && p.pit !== 'hurt');
+  for (const g of gaps) {
+    // (the piece he leaves: its top at the gap's height, its end at the gap; from its right end he drops rightwards, from its left, leftwards)
+    for (const dir of [1, -1] as const) {
+      const lip = dir > 0 ? g.x0 : g.x1, far = dir > 0 ? g.x1 : g.x0;
+      const up = wood.find((p) => Math.abs(p.y - g.y) <= 2 && Math.abs((dir > 0 ? p.x + p.width : p.x) - lip) <= 2);
+      const low = up && wood.find((p) => p !== up && p.y > g.y + SLOT.step && p.y - g.y <= TOWER.see && Math.abs((dir > 0 ? p.x : p.x + p.width) - far) <= 2);
+      if (!low) continue;
+      out.push(dir > 0 ? { x0: lip, x1: Math.max(far, lip + reach), y0: g.y - SLOT.step, y1: low.y - 1 } : { x0: Math.min(far, lip - reach), x1: lip, y0: g.y - SLOT.step, y1: low.y - 1 });
+    }
   }
   return out;
 }
@@ -659,6 +692,11 @@ export function headRoomClashes(built: readonly Platform[], self: Pick<Platform,
 }
 const woodKey = (q: Pick<Platform, 'x' | 'y' | 'width'>) => `${Math.round(q.x)},${Math.round(q.y)},${Math.round(q.width)}`;
 
+/** TEST-ONLY (towerMend.test.ts 'clean'): a down tower's lay with reLay and the mend switched off, so the test reads the FIRST lay itself
+ *  and holds the lay it is handed to it ("a lay with no miss is never touched by the mend"). On everywhere else; the test puts it back */
+let mendOn = true;
+export function setTowerMendForTest(on: boolean): void { mendOn = on; }
+
 /** the name a down tower's refusal carries: a miss the mend could not mend (towerCatches' guarantee) */
 export const UNMENDABLE = 'tower: unmendable miss: ';
 /** a down tower's lay that still has a miss once its mend is done: the roll is refused by name and the seed search rolls again */
@@ -767,7 +805,13 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
   const bounces = platforms.filter((q) => q.type === 'bouncy');
   const throwRoom = (PHYS.bounceV * PHYS.bounceV) / (2 * PHYS.gravUp) + HEAD;
   const thrown = (x0: number, x1: number, y: number) => flow === 'down' && bounces.some((b) => b.x - BODY_W / 2 < x1 && b.x + b.width + BODY_W / 2 > x0 && y < b.y - 1 && b.y - y < throwRoom);
-  const cramped = (x0: number, x1: number, y: number, but: ReadonlyArray<Platform>) => [...solid(but), ...bounces].some((q) => q.x < x1 && q.x + q.width > x0 && Math.abs(q.y - y) > 1 && Math.abs(q.y - y) < HEAD) || thrown(x0, x1, y);
+  // (AND UNDER A TALL PIECE, ITS UNDERSIDE (ENG-REDS 12-04): the room rule read every piece as a 24 px bough, by its top alone, so a catch
+  //  33 px under the underside of a 254 px body passed as head room: towerWallOn's fixture, once a hurt floor stopped being a bridge's
+  //  anchor, took a 975 px bridge x 281-1256 at y 2948 under banks whose bodies end at y 2905-2915, a pocket he cannot walk out of,
+  //  in place of R-165.668's run-on into the wall. A piece's body is its own height: wood under it keeps his body and the bough's
+  //  thickness clear of its underside, as it does of a bough's)
+  const under = (q: Platform, y: number) => y > q.y && y - (q.y + Math.max(24, q.height ?? 24)) < HEAD - 24;
+  const cramped = (x0: number, x1: number, y: number, but: ReadonlyArray<Platform>) => [...solid(but), ...bounces].some((q) => q.x < x1 && q.x + q.width > x0 && Math.abs(q.y - y) > 1 && (Math.abs(q.y - y) < HEAD || under(q, y))) || thrown(x0, x1, y);
   // (a storey climbed by a jump: the bough, of storey `L` (or of a lower one, if wood of a lower one could jump onto it), with wood of
   // a higher storey inside a jump of it. Going down a bough is only ever a way on (its ends drop him onto the storey under it), so no
   // storey is guarded here; what is guarded going down is his hop's way: no bough lies in his hop's room over a dip's lip or a climb
@@ -782,7 +826,13 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
     return wood.some((q) => lv.get(q)! > mine && leaps(box, q)) ? -1 : mine;
   };
   // (a bridge or a run-on never closes a jump the storey it joins was laid with: a section's gap at its height keeps its hop)
-  const overGap = (x0: number, x1: number, y: number) => gaps.some((g) => g.x0 < x1 - 2 && g.x1 > x0 + 2 && Math.abs(g.y - y) <= 100);
+  // (A CRACK HE WALKS ACROSS IS NO JUMP TO WOOD THAT PASSES OVER IT (ENG-31FIX 12-05): a gap no wider than SLOT.walk is a seam between
+  //  two pieces of a section (his middle never leaves wood across it), and wood above its lip joins neither side of it: the step under
+  //  it is walked off as it was laid. Read as a jump, the 13 px seam x 980-993 at y 8170 on 3-1 Easy list entry 3 refused rule 4c's
+  //  40 px run-on of the catch x 772-952 at y 8110, 60 px over it, onto the bank x 993-1194 its fall line fell 17 px short of, and with
+  //  no bough allowed under that bank's body (cramped, `under`) the roll was refused for a 311 px drop. Wood LEVEL with the lip or
+  //  under it still keeps the seam: run on there it would carry the upper ledge past its step)
+  const overGap = (x0: number, x1: number, y: number) => gaps.some((g) => g.x0 < x1 - 2 && g.x1 > x0 + 2 && Math.abs(g.y - y) <= 100 && !(g.x1 - g.x0 <= SLOT.walk && y < g.y - SLOT.step));
   // (a sealed piece, a gate: nothing of the lay's lies level with it or within a hop of it. Read as the verdict reads it, towerGates:
   // a bough from just under its level up to a jump over it, within a hop across of its span, would be a way round)
   const gates = platforms.filter(sealed);
@@ -1117,7 +1167,7 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
     }
     if (!added) break;
   }
-  if (flow === 'down') { reLay(); mend(); }
+  if (flow === 'down' && mendOn) { reLay(); mend(); }
   // (A MERGE IS LAID LIKE ANY CATCH: kept only where the merged catch passes every check the lay runs on a catch (fair's, each by name)
   //  and, going down, leaves no miss of the down tower's invariant the lay as laid does not have; else the seam stays, named by the check
   //  it fails. A catch merged across a climb vine's top at the seam ran on under the vine, so the vine stood off no face (climbX) and the

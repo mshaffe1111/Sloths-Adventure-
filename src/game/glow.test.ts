@@ -6,7 +6,7 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { glowCopies, glowPic, glowScale, glowView, pickGlow } from './glow.ts';
+import { glowCopies, glowPic, glowScale, glowScaleNow, glowView, pickGlow } from './glow.ts';
 
 test('the copies halve from the largest down to 4 px, are made once a colour, and glowPic is still the largest', () => {
   for (const top of [64, 128]) {
@@ -45,4 +45,16 @@ test('glowScale: the scale the engine gave for ITS canvas while it draws the wor
   glowView(a, 2);
   glowView(null);
   assert.equal(glowScale(a), 0);
+});
+
+test("glowScaleNow: the engine's word where it gave one; else the canvas's own transform (a scale, turned or not); no transform to read, unknown", () => {
+  let reads = 0;
+  const own = { getTransform: () => (reads++, { a: 1.2, b: 0.9, c: -0.9, d: 1.2, e: 40, f: 7 }) } as unknown as CanvasRenderingContext2D;
+  assert.equal(glowScaleNow(own), 1.5);
+  assert.equal(reads, 1);
+  glowView(own, 2.22);
+  assert.equal(glowScaleNow(own), 2.22, "the engine's word, and the transform is not read");
+  assert.equal(reads, 1);
+  glowView(null);
+  assert.equal(glowScaleNow({} as CanvasRenderingContext2D), 0);
 });

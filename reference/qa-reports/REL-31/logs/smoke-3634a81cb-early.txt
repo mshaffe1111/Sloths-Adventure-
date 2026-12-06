@@ -1,0 +1,5 @@
+title: load 721 ms, 33 requests, 46.1 MB by load, 50.5 MB in all, 11 <img> decoded, 0 problems
+1-1: load 730 ms, 79 requests, 46.2 MB by load, 81.0 MB in all, 7 <img> decoded, 0 problems
+2-5: load 1016 ms, 60 requests, 56.5 MB by load, 73.4 MB in all, 14 <img> decoded, 0 problems
+smoke: OK (stills in /tmp/claude-0/s/543757622387/scratchpad/wt-m2/tools/testlink/smoke-out)
+EXIT 0

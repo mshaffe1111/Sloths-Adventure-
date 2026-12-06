@@ -1,0 +1,6 @@
+list loaded: true, 100 seeds
+zone kinds: spore,dark keys: config,trees,platforms,vines,ropes,enemies,boss,collectibles,spawnX,spawnY,exitTotemX,exitTotemY,checkpoints,zones,heartFalls,proto,meta,gen2
+normal: 100 layouts, spore zones min 3 max 4, layouts with none: 0
+easy: 100 layouts, spore zones min 3 max 4, layouts with none: 0
+layouts with NO spore zone: none
+EXIT 0

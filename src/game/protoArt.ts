@@ -2090,6 +2090,8 @@ const CHUNK_PAD = 2;
 const CHUNK_BYTES = 40 * 1024 * 1024;
 /** squares painted per frame at most: the rest of the view is painted live that frame */
 const CHUNK_BUDGET = 3;
+/** how many squares past each edge of the view are painted ahead of it with the budget left over (drawGroundChunks: the ring) */
+const CHUNK_RING = 1;
 interface GroundChunks {
   key: string;
   plats: Platform[];
@@ -2104,6 +2106,8 @@ interface GroundChunks {
   /** the scale and view height the last frame was drawn at: squares of another are painted again only once the zoom holds */
   last: number;
   lastDv: number;
+  /** the ring of squares painted ahead of the view: what it was last looked at for, and whether it was whole then */
+  ring: { cx0: number; cx1: number; cy0: number; cy1: number; epoch: number; scale: number; dv: number; whole: boolean };
 }
 let chunks: GroundChunks | null = null;
 
@@ -2133,6 +2137,23 @@ function sheetsSince(
 const freeTile = (cv: HTMLCanvasElement | null | undefined) => {
   if (cv) cv.width = cv.height = 0;
 };
+/** the oldest painted square outside cx0..cx1, cy0..cy1 is let go (the ring's room when the cap is full); false: there is none */
+function dropFarSquare(c: GroundChunks, cx0: number, cx1: number, cy0: number, cy1: number): boolean {
+  for (let i = 0; i < c.order.length; i++) {
+    const k = c.order[i], cv = c.tiles.get(k);
+    if (!cv) continue;
+    const cut = k.indexOf(','), x = Number(k.slice(0, cut)), y = Number(k.slice(cut + 1));
+    if (x >= cx0 && x <= cx1 && y >= cy0 && y <= cy1) continue;
+    freeTile(cv);
+    c.tiles.delete(k);
+    c.epoch.delete(k);
+    c.at.delete(k);
+    c.dv.delete(k);
+    c.order.splice(i, 1);
+    return true;
+  }
+  return false;
+}
 /** let go of the painted ground (a new stage, or the art released when play leaves a world) */
 export function releaseGroundChunks() {
   if (chunks) for (const cv of chunks.tiles.values()) freeTile(cv);
@@ -2160,7 +2181,7 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
   const key = `${kitWorld}|${groundLook ?? ''}|${bankSig(banks)}`;
   if (!chunks || chunks.key !== key || chunks.plats !== platforms) {
     releaseGroundChunks();
-    chunks = { key, plats: platforms, tiles: new Map(), order: [], epoch: new Map(), at: new Map(), dv: new Map(), last: scale, lastDv: dvNow };
+    chunks = { key, plats: platforms, tiles: new Map(), order: [], epoch: new Map(), at: new Map(), dv: new Map(), last: scale, lastDv: dvNow, ring: { cx0: NaN, cx1: NaN, cy0: NaN, cy1: NaN, epoch: -1, scale: 0, dv: NaN, whole: false } };
   }
   const c = chunks;
   const held = Math.abs(scale - c.last) <= 1e-4 * scale && dvNow === c.lastDv;
@@ -2190,13 +2211,53 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       c.at.set(k, scale);
       c.dv.set(k, dvNow);
     }
-  sheetsSince(c, stale, budget, (cx, cy) => (c.dv.set(cx + ',' + cy, dvNow), paintTile(platforms, banks, cx, cy, scale)), scale);
+  let left = sheetsSince(c, stale, Math.max(0, budget), (cx, cy) => (c.dv.set(cx + ',' + cy, dvNow), paintTile(platforms, banks, cx, cy, scale)), scale);
   // (the oldest squares out of view go once too many are kept)
   const side = Math.ceil((CHUNK + 2 * CHUNK_PAD) * scale);
   const keep = Math.max(8, Math.floor(CHUNK_BYTES / (side * side * 4)));
   // (an empty square, where no ground reaches, costs nothing, so only painted ones count; the empty ones are capped at 400 entries)
   let painted = 0;
   for (const cv of c.tiles.values()) if (cv) painted++;
+  // (THE RING: with the budget this frame has left, the squares just OUTSIDE the view are painted before the view reaches them. A row
+  //  of squares is wider than the budget, so a row that scrolled in unpainted put the WHOLE ground on the screen live for a frame, 70
+  //  gradients and three frames' worth of drawing, at every 256 px the view travelled (3-1's sky, ENG-31FIX's layout 6). Only while the
+  //  zoom holds, and never drawn live: a square is missing now only after the view jumps. The memory cap holds: once it is full (it is,
+  //  after any travel) a ring square takes the place of the oldest square FARTHER off than the ring, and where the view and its ring
+  //  alone fill the cap the ring stops there)
+  //  (a ring that is whole is not looked at again until the view moves a square, a sheet arrives or the zoom changes: no keys are made
+  //  for it on the frames between)
+  const R = c.ring;
+  if (R.cx0 !== cx0 || R.cx1 !== cx1 || R.cy0 !== cy0 || R.cy1 !== cy1 || R.epoch !== sheetEpoch.n || R.scale !== scale || R.dv !== dvNow) {
+    R.cx0 = cx0; R.cx1 = cx1; R.cy0 = cy0; R.cy1 = cy1; R.epoch = sheetEpoch.n; R.scale = scale; R.dv = dvNow;
+    R.whole = false;
+  }
+  if (held && missing === 0 && !R.whole) {
+    // (whole: every square of it looked at with budget to spare, or the cap has no room left to make)
+    R.whole = left > 0;
+    ring: for (let cy = cy0 - CHUNK_RING; cy <= cy1 + CHUNK_RING; cy++)
+      for (let cx = cx0 - CHUNK_RING; cx <= cx1 + CHUNK_RING; cx++) {
+        if (cy >= cy0 && cy <= cy1 && cx >= cx0 && cx <= cx1) continue;
+        const k = cx + ',' + cy;
+        const old = c.tiles.get(k);
+        // (an empty square is known for good; a painted one is painted again only if a sheet arrived since or the zoom has changed)
+        if (c.tiles.has(k) && (!old || (c.epoch.get(k) === sheetEpoch.n && c.at.get(k) === scale && c.dv.get(k) === dvNow))) continue;
+        if (left <= 0) { R.whole = false; break ring; }
+        if (!old && painted >= keep) {
+          if (!dropFarSquare(c, cx0 - CHUNK_RING, cx1 + CHUNK_RING, cy0 - CHUNK_RING, cy1 + CHUNK_RING)) break ring;
+          painted--;
+        }
+        if (!c.tiles.has(k)) c.order.push(k);
+        const cv = paintTile(platforms, banks, cx, cy, scale);
+        c.tiles.set(k, cv);
+        c.epoch.set(k, sheetEpoch.n);
+        c.at.set(k, scale);
+        c.dv.set(k, dvNow);
+        if (old) freeTile(old);
+        else if (cv) painted++;
+        // (an empty square took no painting: it is not charged to the budget)
+        if (cv) left--;
+      }
+  }
   for (let i = 0; i < c.order.length && (painted > keep || c.order.length > 400); ) {
     const k = c.order[i];
     const cv = c.tiles.get(k);

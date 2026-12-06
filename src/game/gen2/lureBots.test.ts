@@ -51,6 +51,12 @@ import type { CastPlay } from '../castPlay.ts';
 /** the toy plays on its own listed draft row (withTestStage refuses a listed row; another id loses 3-2's level row): the row's kit is
  *  swapped for the toy's for the run and put back after (test-only) */
 const LURE_TOY = DRAFT;
+// (ENG-31FIX 12-05: the toy is played through the stage loader, which asks the direct registry first; 3-2 has been a direct level since
+//  DIRECT-32 (37ec4d761), so every run here played the hand-made 3-2, where the toy's stone and ocelot are not ('rang false cleared -1
+//  passed -1'). The rolled row is asked for the way the file's sister toys do (w3Lure.test.ts, w3Noise.test.ts): 3-2 is taken out of
+//  the registry for this file's own process, and each run asserts the stage it played is the toy's roll, never the direct level)
+import { DIRECT_LEVELS } from '../direct/registry.ts';
+delete DIRECT_LEVELS[LURE_TOY];
 function callRun(who: FirstTimer, luck = false) {
   const { st, kit, seed } = built(luck);
   const dict: string[] = [];
@@ -67,6 +73,7 @@ function callRun(who: FirstTimer, luck = false) {
       return (() => {
         let rang = false, clearedAt = -1, passedAt = -1;
         const r = firstTimer(LURE_TOY, seed, who, { cap: 240, onFrame(sim: RealPlay) {
+          assert.ok(!(sim.stage as { direct?: boolean }).direct, 'the run played the direct level, not the toy\'s roll');
           const c = (sim.e as unknown as { cast: CastPlay | null }).cast;
           if (!c) return;
           const i = c.sounds.findIndex((q) => Math.abs(q.x - stone.x) < 2);
@@ -167,6 +174,7 @@ function baitRun(who: FirstTimer) {
   try {
     let landedAt = -1, clearedAt = -1, by = '', passedAt = -1;
     const r = firstTimer(LURE_TOY, seed, who, { cap: 240, onFrame(sim: RealPlay) {
+      assert.ok(!(sim.stage as { direct?: boolean }).direct, 'the run played the direct level, not the toy\'s roll');
       const c = (sim.e as unknown as { cast: CastPlay | null }).cast;
       if (!c) return;
       if (landedAt < 0 && sim.p.grounded && sim.p.x >= bank.x && sim.p.x <= bank.x + bank.width && sim.p.y <= bank.y + 2 && sim.p.y >= bank.y - 150) landedAt = sim.t;

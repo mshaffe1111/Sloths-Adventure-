@@ -1,0 +1,217 @@
+TAP version 13
+# Subtest: the spore span flips with its section: on a leftward storey the cloud still covers its patch (planted RED: patch 956, cloud 356-656)
+ok 1 - the spore span flips with its section: on a leftward storey the cloud still covers its patch (planted RED: patch 956, cloud 356-656)
+  ---
+  duration_ms: 19663.507048
+  type: 'test'
+  ...
+# Subtest: RING TO CALL: the adult rings the stone as the patch puffs, the ocelot is chased off, he passes unhurt; PLANT skill off -> no ring, no clear
+not ok 2 - RING TO CALL: the adult rings the stone as the patch puffs, the ocelot is chased off, he passes unhurt; PLANT skill off -> no ring, no clear
+  ---
+  duration_ms: 880.212153
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:91:1'
+  failureType: 'testCodeFailure'
+  error: 'skill on: rang false cleared -1.00 passed -1.00 hits 0'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:93:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: RING TO CALL, every tier on Normal (the kid's thumb never lets go: he rings on the move, then backs off); PLANT skill off -> none clears
+not ok 3 - RING TO CALL, every tier on Normal (the kid's thumb never lets go: he rings on the move, then backs off); PLANT skill off -> none clears
+  ---
+  duration_ms: 2772.009393
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:105:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'child: rang false cleared -1.00 passed -1.00 hits 0',
+    +   'kid: rang false cleared -1.00 passed -1.00 hits 0',
+    +   'adult: rang false cleared -1.00 passed -1.00 hits 0',
+    +   'middle: rang false cleared -1.00 passed -1.00 hits 0',
+    +   'expert: rang false cleared -1.00 passed -1.00 hits 0'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'child: rang false cleared -1.00 passed -1.00 hits 0'
+    1: 'kid: rang false cleared -1.00 passed -1.00 hits 0'
+    2: 'adult: rang false cleared -1.00 passed -1.00 hits 0'
+    3: 'middle: rang false cleared -1.00 passed -1.00 hits 0'
+    4: 'expert: rang false cleared -1.00 passed -1.00 hits 0'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:107:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RING TO CALL, every tier on Easy (the toy read off the Easy build): each RINGS and passes the call unhurt with its ocelot cleared first (a clear by luck, his own hop calling it, is a red: level.md row 6, the lesson is used); PLANT skill off -> none rings
+not ok 4 - RING TO CALL, every tier on Easy (the toy read off the Easy build): each RINGS and passes the call unhurt with its ocelot cleared first (a clear by luck, his own hop calling it, is a red: level.md row 6, the lesson is used); PLANT skill off -> none rings
+  ---
+  duration_ms: 2330.537294
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:119:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'child: rang false cleared -1.00 passed -1.00 hits 0',
+    +   'kid: rang false cleared -1.00 passed -1.00 hits 0',
+    +   'adult: rang false cleared -1.00 passed -1.00 hits 0',
+    +   'middle: rang false cleared -1.00 passed -1.00 hits 0',
+    +   'expert: rang false cleared -1.00 passed -1.00 hits 0'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'child: rang false cleared -1.00 passed -1.00 hits 0'
+    1: 'kid: rang false cleared -1.00 passed -1.00 hits 0'
+    2: 'adult: rang false cleared -1.00 passed -1.00 hits 0'
+    3: 'middle: rang false cleared -1.00 passed -1.00 hits 0'
+    4: 'expert: rang false cleared -1.00 passed -1.00 hits 0'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:121:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: THE CALL's rule, PLANTED: the luck clear (lureHarness.ts luckSection: the toy's prowler's round the whole floor, over the cloud): with the skill off a tier on Easy still clears it, its own hunt of him bringing it in (RED); the toy as laid (ROUND short of the patch's reach) clears none with the skill off
+not ok 5 - THE CALL's rule, PLANTED: the luck clear (lureHarness.ts luckSection: the toy's prowler's round the whole floor, over the cloud): with the skill off a tier on Easy still clears it, its own hunt of him bringing it in (RED); the toy as laid (ROUND short of the patch's reach) clears none with the skill off
+  ---
+  duration_ms: 2103.880768
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:131:1'
+  failureType: 'testCodeFailure'
+  error: 'the luck toy with the skill off: no tier cleared, so the plant is not live (child: rang false cleared -1.00 passed -1.00 hits 0; kid: rang false cleared -1.00 passed -1.00 hits 0; adult: rang false cleared -1.00 passed -1.00 hits 0; middle: rang false cleared -1.00 passed -1.00 hits 0; expert: rang false cleared -1.00 passed -1.00 hits 0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:138:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: BAIT AND CLIMB, every tier on Normal: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear than skill on
+not ok 6 - BAIT AND CLIMB, every tier on Normal: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear than skill on
+  ---
+  duration_ms: 1833.03311
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:187:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   "child: landed -1.00 cleared -1.00 by '' passed -1.00 hits 0",
+    +   "kid: landed -1.00 cleared -1.00 by '' passed -1.00 hits 0",
+    +   "adult: landed -1.00 cleared -1.00 by '' passed -1.00 hits 0",
+    +   "middle: landed -1.00 cleared -1.00 by '' passed -1.00 hits 0",
+    +   "expert: landed -1.00 cleared -1.00 by '' passed -1.00 hits 0"
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "child: landed -1.00 cleared -1.00 by '' passed -1.00 hits 0"
+    1: "kid: landed -1.00 cleared -1.00 by '' passed -1.00 hits 0"
+    2: "adult: landed -1.00 cleared -1.00 by '' passed -1.00 hits 0"
+    3: "middle: landed -1.00 cleared -1.00 by '' passed -1.00 hits 0"
+    4: "expert: landed -1.00 cleared -1.00 by '' passed -1.00 hits 0"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:189:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: BAIT AND CLIMB, every tier on Easy: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear than skill on
+not ok 7 - BAIT AND CLIMB, every tier on Easy: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear than skill on
+  ---
+  duration_ms: 2147.89962
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:187:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   "child: landed -1.00 cleared -1.00 by '' passed -1.00 hits 0",
+    +   "kid: landed -1.00 cleared -1.00 by '' passed -1.00 hits 0",
+    +   "adult: landed -1.00 cleared -1.00 by '' passed -1.00 hits 0",
+    +   "middle: landed -1.00 cleared -1.00 by '' passed -1.00 hits 0",
+    +   "expert: landed -1.00 cleared -1.00 by '' passed -1.00 hits 0"
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "child: landed -1.00 cleared -1.00 by '' passed -1.00 hits 0"
+    1: "kid: landed -1.00 cleared -1.00 by '' passed -1.00 hits 0"
+    2: "adult: landed -1.00 cleared -1.00 by '' passed -1.00 hits 0"
+    3: "middle: landed -1.00 cleared -1.00 by '' passed -1.00 hits 0"
+    4: "expert: landed -1.00 cleared -1.00 by '' passed -1.00 hits 0"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/lureBots.test.ts:189:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 1
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 34559.505089
+EXIT 1
