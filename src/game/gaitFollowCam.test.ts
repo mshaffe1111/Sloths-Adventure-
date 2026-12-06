@@ -121,3 +121,33 @@ test('what the piece asks for: upright and behind one that walks his way, the bo
   assert.deepEqual(under.box, { x0: under.x - 70, x1: under.x + 70 }, 'upright, facing him: him alone');
   assert.ok(FOLLOW_PRINT > 0);
 });
+
+test('it comes on GENTLY: he walks up behind it from out of its frame\'s reach, and as the view turns toward it its move never changes by more than 4.5 px from one frame to the next (Normal and Easy)', () => {
+  for (const setting of ['normal', 'easy'] as const) {
+    setDifficulty(setting);
+    try {
+      withGaitToy(() => {
+        const { sim, e, piece } = rig(UPRIGHT);
+        const r = piece.runs[0];
+        // (far behind it, where no box is asked; then he walks up to it. It has not set off: nothing moves but him and the view)
+        sim.stand(60, TOY.floor);
+        let was = 0, change = 0, most = 0, on = 0;
+        for (let f = 0; f < 300; f++) {
+          const camWas = e.camera.x as number, xWas = sim.p.x;
+          sim.frame(f < 60 ? {} : { right: sim.p.x < 600 });
+          const move = (e.camera.x as number) - camWas - (sim.p.x - xWas);
+          if (f > 45) { change = Math.max(change, Math.abs(move - was)); most = Math.max(most, Math.abs(move)); }
+          was = move;
+          if (r.follow > 0 && r.follow < 1) on++;
+        }
+        assert.equal(r.s.phase, 'wait');
+        assert.equal(r.follow, 1, 'the view has turned all the way toward it');
+        assert.ok(on >= 20, `it took ${on} frames to turn (0.9 s is 27)`);
+        assert.ok(change <= 4.5, `${setting}: the view's move changed by at most ${change.toFixed(2)} px from one frame to the next (its largest move ${most.toFixed(1)} px)`);
+        assert.ok((e.frameWide as number) > 1.3, `and it has eased out (${(e.frameWide as number).toFixed(3)})`);
+      });
+    } finally {
+      setDifficulty('normal');
+    }
+  }
+});
