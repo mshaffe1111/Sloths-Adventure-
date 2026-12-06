@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-06, updated 5:42 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-06, updated 5:41 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -evening, -afternoon, -midday, -morning). Friday: 2026-12-04-*.
@@ -28,7 +28,7 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
      PIECES" page, frozen. Merge pushed by 6:30; checkpoint (all but seedlists green) ~7:15; final ~8:30; hard stop 9:00 PM.
   2. ENG-SPLIT31 session_01FhBbYMQcLhLWUqPJ7T8ShY (Fable 5.2 high), t-eng-split31 from main: a slow list's --check in parts across
      shards, every seed once, no seedlists job over 40 min, cap set from measurements. Code pushed 6:45; green ~8:00; hard stop 8:30.
-  5:42 PM check (CHECKED): 33C's merge 34c13cfa0 pushed 5:13 (ahead of 6:30), run 47708853264 every finished job green (3-1's list,
+  5:41 PM check (CHECKED): 33C's merge 34c13cfa0 pushed 5:13 (ahead of 6:30), run 47708853264 every finished job green (3-1's list,
   4 test shards and rolled still running), its pieces page written; SPLIT31's code pushed 5:31 (b5adaf8d8, 8fbcea52b; read by the lead:
   each part checks its seeds by the same per-seed rules, the whole-list checks once in part 1, a plan that misses a seed exits 1), its
   run 47710567752 queued. Nothing sent back. Next check-in 6:12 PM.
@@ -69,4 +69,4 @@ only at release, ~6 h in one box, so reds came days late -> the full set on GitH
 went into polishing the level maker -> no polishing; new levels built direct, as data. Saturday proved (2): every red surfaced in one run.
 
 ## The lead's own misses (Sun)
-- None yet. Standing fix from Sat: `date` in the same step as every message that carries a time; count rows x seeds before a total.
+- 5:41 PM: wrote "5:42" in STATUS before reading `date` (5:41); corrected in the next commit. Standing fix from Sat: `date` in the same step as every message that carries a time; count rows x seeds before a total.
