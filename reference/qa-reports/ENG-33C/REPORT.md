@@ -1,6 +1,6 @@
 # ENG-33C: 3-3's pieces READY (t-eng-33b brought up to main 0.10.6). Branch t-eng-33c from cd75daf6d
 
-**EXACT NEXT STEP (at 5:53 PM ET Sun 12-06): WAIT for `gates / seedlists (1)` of run 47708853264 (3-1's list; started 5:15 PM ET, 76 and 99 min on main's two record runs). Everything else is green on the code head 34c13cfa0: the level builder may start on it. When seedlists (1) is green the pieces are FROZEN at 34c13cfa0; 3-3 does not ship before that.**
+**EXACT NEXT STEP (at 6:29 PM ET Sun 12-06): NONE for ENG-33C: FINAL. Every job of ONE candidate run is green on the code head: run 47708853264 on 34c13cfa0 (19 of 19, seedlists (1) included). THE PIECES ARE FROZEN AT 34c13cfa0. Later commits on this branch are docs only (reference/qa-reports/ENG-33C/). ENG-33D (the giant sleeps lying down; one body over several stretches) is a NEW branch, t-eng-33d from 34c13cfa0, with its own report and the UPDATED pieces page: reference/qa-reports/ENG-33D/PIECES.md there replaces the page below once that branch is green.**
 CHECKED = I ran it and the counts line is copied from the named log (reference/qa-reports/ENG-33C/logs/, or GitHub's run by id).
 REPORTED = someone else's word, or read in code and not run. The level builder's page is the second half: "HOW 3-3 USES THE PIECES".
 
@@ -27,7 +27,7 @@ REPORTED = someone else's word, or read in code and not run. The level builder's
 | the draw check on the toy rows, ALONE, both ways: the giant's row (3-94 lent slot 3-3 by `PERF_BOOT=/tools/engine/gaitBoot.ts`), 3-95, 3-96 | CHECKED | "played 6 of 6 asked (scenario x orientation)", "PASS (143 s ...)", EXIT 0. The giant's row: shrunkOver2_5x upright 0.00, sideways 10.00 (limit 32); fillStrokeCalls 546.75 / 978.56 (1800); drawImageCalls 60.57 / 97.00 (400). drawcheck-toys-34c13cfa0.txt |
 | GitHub, run 47708853264 (Candidate) on 34c13cfa0: the six test shards | CHECKED (gh api: jobs, then each job's log) | test (1) "# tests 798 # pass 798 # fail 0" 21 min; (2) "846 / 845 / 0, todo 1" 33 min; (3) "822 / 822 / 0" 10 min; (4) "898 / 898 / 0" 29 min; (5) "698 / 697 / 0, todo 1" 27 min; (6) "787 / 786 / 0, todo 1" 27 min. Sum 4849 tests, 4846 pass, 0 fail, 3 todo. Main's publish run 47594012523: 4760 / 4757 / 0 / 3. So +89 tests, the same 3 todos. K6's whole unit suite, never finished on Saturday, has run whole |
 | the same run: every gates job but seedlists (1) | CHECKED | gates success 14 min; drawcheck success 20 min; paintcheck (0) (1) (2) success 6 / 9 / 10 min; rolled success 34 min; seedplan success 1 min; seedlists (2) (3) (4) (5) (6) success 15 / 12 / 9 / 5 / 8 min |
-| the same run: seedlists (1) (3-1's list) | RUNNING, not yet green | started 5:15 PM ET; 99 and 76 min on main's two record runs |
+| the same run: seedlists (1) (3-1's list) | CHECKED (gh api) | success, 72 min (finished 6:28 PM ET). The run: "completed success", 19 of 19 jobs success |
 | the giant's 20 stills shot again on 34c13cfa0 (it draws; main brought 274 files) | CHECKED, three looked at by me beside 33B's | "PASS: 20 stills, normal", EXIT 0, gaitshoot-34c13cfa0.txt. The frogs in its prints sideways, the look-back upright (eased out), the wall broken: the same picture as 33B's stills. Four kept in stills/ |
 | the HOW page is enough and its limits are real: its recipe laid from the page alone (a giant walking LEFT, a closing and wall, a frog line, two threads, a fuse, an eye pair, a walker), then 23 limits planted once each | CHECKED | 25 lines, each "ok": the recipe "LAID"; every plant refused in the words the page promises; and the one thing the page says is NOT checked (a wall 300 px from its last footfall) "LAID". EXIT 0, how-page-limits-34c13cfa0.txt (the script: how-check.ts.txt) |
 
@@ -55,7 +55,7 @@ No red to name. Main's record runs 47583347278 (release-0.10.6, 70bf3a485) and 4
 - Prove a how-to page by laying its recipe from the page alone, the other way round from the toy (here a giant walking left).
 
 ## Hours and cost
-GO 5:08 PM ET Sun 12-06. Merge pushed 5:14 PM; local proof done 5:49 PM; step-2 checkpoint 5:52 PM. get_session at 5:53 PM: cost_usd 5.99.
+GO 5:08 PM ET Sun 12-06. Merge pushed 5:14 PM; local proof done 5:49 PM; step-2 checkpoint 5:52 PM. get_session at 5:53 PM: cost_usd 5.99. FINAL 6:29 PM ET: 1 h 21 min from GO, of which the last 36 min were the wait for seedlists (1) (spent on ENG-33D). get_session at 6:29 PM: cost_usd 8.59 for the whole session, ENG-33D's first half hour included.
 
 ---
 
