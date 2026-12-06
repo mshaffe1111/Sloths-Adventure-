@@ -74,4 +74,4 @@ only at release, ~6 h in one box, so reds came days late -> the full set on GitH
 went into polishing the level maker -> no polishing; new levels built direct, as data. Saturday proved (2): every red surfaced in one run.
 
 ## The lead's own misses (Sun)
-- 5:41 PM: wrote "5:42" in STATUS before reading `date` (5:41); corrected in the next commit. Standing fix from Sat: `date` in the same step as every message that carries a time; count rows x seeds before a total.
+- 5:41 PM: wrote "5:42" in STATUS before reading `date` (5:41); corrected in the next commit. 5:50 PM: commit 3b645ac28's subject says "5:51" (date read 5:50 in the same step; typed ahead). Standing fix from Sat: `date` in the same step as every message that carries a time; count rows x seeds before a total.
