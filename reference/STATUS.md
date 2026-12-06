@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 7:07 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 7:17 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -19,7 +19,7 @@ Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday
 - The reds now belong to ENG-31FIX (below). After its lock and the 3-1 list re-prove: ONE REL session (Opus xhigh) runs the whole suite
   once on the merged head, each shard its own job; the lead plays 3-1 and 3-2 to the exit; Matt's link republished; his "push".
 
-## Lanes now (0 working; REL-31 at its hard stop 7:07 PM, handed the run watch to the lead; archived at 7:17). Before 2:35 PM: `reference/archive/status/2026-12-05-afternoon.md` (and -morning, -midday)
+## Lanes now (0 of 4). REL-31 ARCHIVED 7:17 PM ($38.18, Opus xhigh, 2:16-7:07 PM; session record CHECKED); the lead holds the run watch. Before 2:35 PM: `reference/archive/status/2026-12-05-afternoon.md` (and -morning, -midday)
 1. REL-31 session_01FhBbYMz5jhQ7sbzjuEERcL (Opus xhigh). FROZEN HEAD c57fcac6f (release-0.10.6): 31FIX d9edd9857 + COV31 + What's New
    (8 lines APPROVED) + the gates fixes + 33B's draw fix + the minutes-weighted shard plan (3-1 alone in seedlists 1 of 6; cap 45 -> 90,
    every seed still checked). RECORD RUN 47565268323 on c57fcac6f: COMPLETED, SUCCESS, EVERY JOB (lead CHECKED the conclusion with gh api; REL read each
@@ -69,10 +69,10 @@ Said this afternoon: 3:15 the 1-1 fix; 4:30 draw; 4:45 meter; ~5:45 GitHub rerun
 ready for "push" ~5:15-5:45 PM (told Matt 3:16). At 4:54 PM: ready for Matt's word NOW; the PR link ~6:15 PM, when
 run 47573671196 on abf4f248c is green (told Matt 4:54 PM). 6:12 PM: 3-1's list job is slower this run; PR by ~6:30, at worst ~7:00
 (told Matt 6:12 PM). Matt has not said "push" yet (7:07 PM). Run 47583347278 on 70bf3a485: no red; 3-1's list job ends ~7:50-8:20.
-REL-31 cost $37.65 at 7:07 PM (session record, CHECKED; still in its last turn). MON 12-07 6 PM ET: the decision point (levels live, hours and dollars per level).
+Run 47583347278 at 7:17 PM: 16 of 19 success, test 1, rolled, seedlists 1 running, no red (CHECKED). MON 12-07 6 PM ET: the decision point (levels live, hours and dollars per level).
 
 ## Cost (CHECKED from session records)
-Sat: ENG-33A $37.33 (8:34-10:39 AM, Fable high, archived 10:39 AM). ENG-33B $88.22 (archived 4:44 PM). ENG-COV31 $8.95+.
+Sat: ENG-33A $37.33 (8:34-10:39 AM, Fable high, archived 10:39 AM). REL-31 $38.18 (archived 7:17 PM). ENG-33B $88.22 (archived 4:44 PM). ENG-COV31 $8.95+.
 REL-W3 $61.77 (12:09-9:47 PM, Opus xhigh, archived 9:58 PM). ENG-REDS 8:11-10:05 PM (Fable high), archived 10:05 PM: its session record
 shows no cost line (not read; at $16-20 an hour about $30-40, a GUESS). Earlier Friday: see the evening archive.
 
