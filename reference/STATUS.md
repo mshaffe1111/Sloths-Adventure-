@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 8:22 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-05, updated 8:34 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Friday evening in full: `reference/archive/status/2026-12-04-evening.md`; Friday until 5:25 PM: `reference/archive/status/2026-12-04-log.md`.
@@ -70,7 +70,9 @@ ready for "push" ~5:15-5:45 PM (told Matt 3:16). At 4:54 PM: ready for Matt's wo
 run 47573671196 on abf4f248c is green (told Matt 4:54 PM). 6:12 PM: 3-1's list job is slower this run; PR by ~6:30, at worst ~7:00
 (told Matt 6:12 PM). Matt has not said "push" yet (7:07 PM). Run 47583347278 on 70bf3a485: no red; 3-1's list job ends ~7:50-8:20.
 Run 47583347278 on 70bf3a485: ALL 19 SUCCESS (8:22 PM, CHECKED by API); 3-1's list job 99.2 min of 180 = 55%.
-THREE all-green runs on the same game bytes. READY; waits only for Matt's "push" (8:22 PM). MON 12-07 6 PM ET: the decision point (levels live, hours and dollars per level).
+THREE all-green runs on the same game bytes. MATT 8:34 PM: "Release it". PR #82 OPENED 8:34 PM (not a draft; head 70bf3a485;
+mergeable clean, CHECKED): https://github.com/mshaffe1111/Sloths-Adventure-/pull/82. Matt merges. Nobody pushes to release-0.10.6.
+AFTER THE MERGE (lead): deploy run (tests + gates, then publish), pages build, APK build; live title 0.10.6; Releases 'v0.10.6'. MON 12-07 6 PM ET: the decision point (levels live, hours and dollars per level).
 
 ## Cost (CHECKED from session records)
 Sat: ENG-33A $37.33 (8:34-10:39 AM, Fable high, archived 10:39 AM). REL-31 $38.18 (archived 7:17 PM). ENG-33B $88.22 (archived 4:44 PM). ENG-COV31 $8.95+.
