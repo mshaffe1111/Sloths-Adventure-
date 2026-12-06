@@ -131,7 +131,11 @@ jobs:
     # needs this job, so a slow runner must not cut it. A time cap: every listed seed is still checked, and a cut is never a pass
     # 180, not 120 (REL-31, 12-05): the same code ran 3-1's list in 72.1 min on run 47565268323 and in 99.3 min on run 47573671196 (job
     # 100.2 = 84% of 120): runner speed, +38%. 180 keeps it near 56%. Splitting 3-1's seeds across shards is the first engine job after 0.10.6
-    timeout-minutes: 180
+    # 50, not 180 (ENG-SPLIT31, 12-06): 3-1's list is checked in 4 parts on 4 jobs (registrycheck.ts SHARD_MINUTES; every seed once, the
+    # whole-list checks in part 1). Candidate run 47710567752: the 7 seed-list jobs took 20.3, 25.7, 19.9, 14.8, 17.6, 22.2 and 11.1 min
+    # (3-1's parts alone 18.4, 24.1, 18.4, 13.4). The slowest, 25.7, at +38% runner speed is 35.5 min = 71% of 50 (methods/release.md 4b:
+    # at most 80%). A time cap: every listed seed is still checked, and a cut is never a pass
+    timeout-minutes: 50
     strategy:
       fail-fast: false
       matrix:
