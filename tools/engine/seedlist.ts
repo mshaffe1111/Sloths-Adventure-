@@ -76,7 +76,7 @@ if (process.argv.includes('--check')) {
   b.push(...asPlayedBreaches(cfg, kit, mine, played, QUIET_MAX, await loadInventory(cfg.worldIndex)));
   // (R-165.662, the finish probe: each listed seed AS PLAY BUILDS IT, on the real engine from the start, on each setting: a roll with no
   // way to the exit, even with the climb down, is refused by name; its closed floors left only by a climb down are a count line)
-  if (probesFinish(cfg)) b.push(...finishLines([...mine], (seed) => provenPlan(id, seed)));
+  if (probesFinish(cfg)) b.push(...finishLines([...mine], (seed) => provenPlan(id, seed), tag));
   // (ONCE per list, the rest of the whole-list checks: a plan for every seed; the index, all the main script holds of the list, names
   // this very list, its count and its version; the fixed first run against its lock, ADR-002)
   if (whole) {
@@ -150,8 +150,9 @@ if (process.argv.includes('--fill')) {
 }
 
 /** the finish probe's lines for listed seeds (tools/engine/finishProbe.ts, R-165.662), both settings: each refusal by name, and the
- *  count lines (printed): how many the probe refused, and how many have a closed floor whose only way down is a climb down */
-function finishLines(seeds: number[], plan: (seed: number) => Parameters<typeof finishVerdict>[1] | undefined): string[] {
+ *  count lines (printed, with the part's `tag` when the check is one part of a list's): how many the probe refused, and how many have
+ *  a closed floor whose only way down is a climb down */
+function finishLines(seeds: number[], plan: (seed: number) => Parameters<typeof finishVerdict>[1] | undefined, tag = ''): string[] {
   const out: string[] = [];
   const down = { normal: 0, easy: 0 };
   let refused = 0;
@@ -167,8 +168,8 @@ function finishLines(seeds: number[], plan: (seed: number) => Parameters<typeof 
     }
     if (bad) refused++;
   }
-  console.log(`seedlist ${id}: the finish probe (the real engine, from the start, the climb down allowed; R-165.662): ${refused} of ${seeds.length} listed seeds refused ('no way to the exit'), ${((Date.now() - t0) / 1000).toFixed(0)} s`);
-  console.log(`seedlist ${id}: REPORTED, 'a closed floor whose only way down is a climb down': ${down.normal} of ${seeds.length} (normal), ${down.easy} of ${seeds.length} (easy)`);
+  console.log(`seedlist ${id}${tag}: the finish probe (the real engine, from the start, the climb down allowed; R-165.662): ${refused} of ${seeds.length} listed seeds refused ('no way to the exit'), ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  console.log(`seedlist ${id}${tag}: REPORTED, 'a closed floor whose only way down is a climb down': ${down.normal} of ${seeds.length} (normal), ${down.easy} of ${seeds.length} (easy)`);
   return out;
 }
 
