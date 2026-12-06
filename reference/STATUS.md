@@ -37,6 +37,11 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   34c13cfa0; docs-only [skip ci] commits after it are fine.
   3. DIRECT-33G session_01FhBbYK5jyCAHMJeyaSvaK8 (Opus 5.5 high, tag content), t-direct-33g from 34c13cfa0, started 5:50 PM: 3-3 as
      data. 2 h budget (~7:50 PM), hard stop 9:50 PM. Lines wait for Matt's answer (asked 5:13 PM; its test red until then).
+  5:58 PM: DIRECT-33G checkpoint (a): 9 beats, ~18,800 px, ~170 s Normal; two gaps found (a resting giant drawn standing though beat 6
+  is "it lies down and sleeps"; one creature over several stretches = several bodies). RULING: both to the ENGINE line, not the
+  level: ENG-33D (same session as ENG-33C, t-eng-33d from 34c13cfa0; brief briefs-1206/eng-33d.txt): the lying rest + one body over
+  stretches + bots across a wake; code ~7:45 PM, FINAL ~9:00, hard stop 9:30 PM. 33G lays around them meanwhile and switches its data
+  when 33D lands (a small data change).
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
