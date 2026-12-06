@@ -50,6 +50,11 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   settings, none under 2:00, 0 stamps; child Normal ~330 s vs the stealth limit (3-2's 325): asked; upright the giant is 250-420 px
   ahead, off an upright screen: asked for per-beat upright stills, a camera job for the engine line if unreadable. 33G's clock 44 min
   off: told. SPLIT31 run 1: 7/7 seedlists PASS, slowest 25.7 min (was 73-100). Next check-in 6:43 PM (trig_01UJLhK4iRH4sSYYhk1AMUht).
+  6:30 PM: ENG-33C FINAL. 3-3's pieces FROZEN at 34c13cfa0: run 47708853264 success, 19 of 19 jobs (CHECKED by the lead, gh api);
+  3-1's list 72 min. Cost $8.59 (incl. 33D's first half hour). Found, not its: `on: 'cue'` has no sender; the wall's place against the
+  last footfall is unchecked by the lay; gaitBoot refuses slot 3-3 once 3-3 is direct; gaitshoot.mjs leaves its vite running.
+  6:28 PM: ENG-33D checkpoint: t-eng-33d 53551017b pushed, run 47716115085; `sleeps: true` + `then: [...]` (one body, gets up where it
+  lies); the lead looked at the asleep stills both ways (lying, claws tucked; stand-in shapes). Its tip passed to 33G.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
