@@ -55,6 +55,12 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   last footfall is unchecked by the lay; gaitBoot refuses slot 3-3 once 3-3 is direct; gaitshoot.mjs leaves its vite running.
   6:28 PM: ENG-33D checkpoint: t-eng-33d 53551017b pushed, run 47716115085; `sleeps: true` + `then: [...]` (one body, gets up where it
   lies); the lead looked at the asleep stills both ways (lying, claws tucked; stand-in shapes). Its tip passed to 33G.
+  6:38 PM: DIRECT-33G (c) (REPORTED, logs on t-direct-33g): whole level plays; castBots 9 rows x 40 PASS, 0 hits, 0 under 2:00; medians
+  ~163-189 s, child Normal 335 s; the giant 0 misses/stamps, wall broken 14/14; directLevel33.test 11 ok + 1 red by design (Matt's
+  lines). stagePlan row 'stealth' committed 6bb52adc3, blurb marked stale. 3-3's limit 315 s only sets stars (no run ends at it; castBots
+  does not use it): no problem. The lead looked at the upright stills: under-belly reads; FOLLOWING, the giant is off the upright
+  screen -> ENG-33D's third piece: the upright follow camera (FINAL now ~9:30, hard stop 10:00 PM). "Nose to nose": 33G to lay him
+  at its head side by data if it can, else name it. Pictures sent to Matt (asleep; under-belly; follow).
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
@@ -92,4 +98,4 @@ only at release, ~6 h in one box, so reds came days late -> the full set on GitH
 went into polishing the level maker -> no polishing; new levels built direct, as data. Saturday proved (2): every red surfaced in one run.
 
 ## The lead's own misses (Sun)
-- 5:41 PM: wrote "5:42" in STATUS before reading `date` (5:41); corrected in the next commit. 5:50 PM: commit 3b645ac28's subject says "5:51" (date read 5:50 in the same step; typed ahead). 6:13 PM: my message to 33G said "6:14" (the clock read 6:12); typed again. Standing fix from Sat: `date` in the same step as every message that carries a time; count rows x seeds before a total.
+- 5:41 PM: wrote "5:42" in STATUS before reading `date` (5:41); corrected in the next commit. 5:50 PM: commit 3b645ac28's subject says "5:51" (date read 5:50 in the same step; typed ahead). 6:13 PM: my message to 33G said "6:14" (the clock read 6:12); typed again. 6:39 PM: two messages (to 33D, 33G) said "date 6:40" without running date (clock 6:39). Standing fix from Sat: `date` in the same step as every message that carries a time; count rows x seeds before a total.
