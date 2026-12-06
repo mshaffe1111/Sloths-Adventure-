@@ -1,0 +1,44 @@
+ENG-33C: 3-3's pieces READY: t-eng-33b brought up to main (0.10.6), the full set green on GitHub, then frozen. Engine line, clock on.
+Sloths Rainforest Adventures is Matt's phone-first side-scrolling sloth platformer. Matt ruled (12-04) that World 3 goes ONE LEVEL AT A
+TIME: a level's own new pieces are finished and proven, then frozen, then ONE builder lays the level as data. 3-1 and 3-2 shipped
+last night (0.10.6, main 2c2a49d65). 3-3 is next (inspired by Inside: move while the giant moves, be still when it stops; the exit is
+the giant's LAST STAMP BREAKING A PACKED MUD WALL). Its pieces were built Saturday on t-eng-33b and never ran the full set: K3 the
+glowworm thread and K4 the amber eye pair (ENG-33A), K5 the pacer, K6 the body + camera, K7 the frog line (ENG-33B). K6's whole unit
+suite never finished (stopped at a two-hour limit). YOUR JOB IS TO MAKE THEM READY, NOT TO BUILD NEW ONES.
+
+READ FIRST, nothing else unless the job needs it:
+1. `git fetch origin ccr-30301e37-pzupmq && git show FETCH_HEAD:reference/RULES.md` and `git show FETCH_HEAD:reference/cards/engine.md`.
+2. `git show origin/t-eng-33b:reference/qa-reports/ENG-33B/REPORT.md` (top section and "What K6 is"; K5's report follows it).
+3. `git show origin/main:.github/workflows/candidate.yml` (the full set on GitHub on every t-* push; never publishes).
+BASE: origin/t-eng-33b at cd75daf6d. BRANCH: t-eng-33c (new, from cd75daf6d). Never force-push, never rebase. Push after every step.
+
+THE STEPS
+1. MERGE origin/main at 2c2a49d65 into t-eng-33c (`git merge --no-ff 2c2a49d65`). The lead's trial merge: 4 conflicts.
+   - src/game/glow.ts, src/game/glow.test.ts, tools/perf/glowcompare.mjs: the SAME glow fix landed on main from t-eng-draw31
+     (86b251d3a: its later version, layouts 4 and 6 green). Main's version shipped: take it, then make 33b's callers (scenery.ts,
+     envPlants.ts, engine.ts, gaitDraw) agree with it. Say file:line for each caller you touched.
+   - .github/workflows/gates.yml: main's time caps and steps (seedlists 180, gates 30, `if: ${{ !cancelled() }}`) plus whatever
+     t-eng-33b added (its rows for the giant's and the frogs' toy rows). Never drop a check either side runs.
+   Then `npx tsc --noEmit -p .`; the whole test file of every source file the merge touched and of the pieces (glow, gait, gaitDraw,
+   gaitPiece, frogLine, frogLinePiece, bossCamera, the thread and eye pair, direct/lay, firsttimer's gaitWait); generalitycheck; lockall
+   vs main 2c2a49d65, two runs, counts line: CHANGED 0 on every shipped stage (if 3-3's own stub entry moves, name it; any other stage
+   moves: STOP and tell the lead); drawcheck alone, both orientations (counts line of scenarios played).
+2. PUSH t-eng-33c. candidate.yml runs the six test shards and gates.yml on GitHub. Read it with `gh api` (runs for head_sha, then jobs:
+   name, conclusion, minutes). CHECKPOINT to the lead the moment the six test shards and every gates job but seedlists are green: run id,
+   each job's line. (The lead may start the 3-3 level builder on that; seedlists must still go green before 3-3 ships.)
+3. Any red: run the same on main's record (run 47583347278 on 70bf3a485 or the merge's publish run 47594012523). Same red there =
+   "inherited", named with its counts line. A red the pieces cause = fixed in the ENGINE for every level, test first, never loosened,
+   never skipped, then push again.
+4. FINAL when every job of one candidate run on your head is green (seedlists included: 3-1's list takes 72-100 min alone; that is a
+   wait, not your job; another lane is splitting it). Then the pieces are FROZEN: say the head hash.
+5. Write, on the report's first page, "HOW 3-3 USES THE PIECES": for each piece the data a level writes (type, fields, units, limits the
+   checks enforce: e.g. GaitDef, its trail, the frog line's seats on prints, the thread on the beat, the eye pair, the wall piece the last
+   stamp breaks), file:line, and the toy row that shows it. The level builder reads ONLY that page and its brief, so make it enough.
+
+THE BAR: the engine card, every item that applies. No new mechanic, no new art, no new Dot/Pokey line, no 3-3 level data (the level
+builder's job). A fault in a shipped stage: name it, do not fix it.
+REPORT: reference/qa-reports/ENG-33C/REPORT.md, one page plus the "HOW 3-3 USES THE PIECES" page; exact next step at the top; CHECKED or
+REPORTED on every claim. Times in Eastern from `TZ=America/New_York date` in the same command that writes them, never typed.
+CLOCK: start ~5:30 PM ET. Step 1 pushed by 6:30 PM. Checkpoint (step 2) by about 7:15 PM. Final by about 8:30 PM (the CI wait). Hard
+stop 9:00 PM: push, exact next step at the top. Message the lead at 45 min after start (five lines), at the checkpoint, at final.
+In a long wait, wake every 8 minutes; never a foreground wait over 4 minutes.

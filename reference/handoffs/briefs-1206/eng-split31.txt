@@ -1,0 +1,36 @@
+ENG-SPLIT31: one proven seed list's check split across CI shards, so no seed-list job takes over 40 min. Engine line, clock on.
+Sloths Rainforest Adventures is Matt's phone-first side-scrolling sloth platformer. Release 0.10.6 (3-1 + 3-2) shipped last night
+(main 2c2a49d65). Its slowest wait: gates.yml's seedlists job runs `seedlist.ts <id> --check` over every proven list, a shard plan from
+tools/engine/registrycheck.ts (CI_LIST_MINUTES, LONE_LIST_MINUTES = 20: a slow list gets a shard ALONE). 3-1's list alone took 72.1 min on
+one GitHub runner (run 47565268323) and 99.3 min on another (run 47573671196), the same code: runner speed +38%. The job's cap went
+45 -> 180 min to ship. deploy.yml's publish needs this job, so every release and every lane's candidate run waits ~100 min on ONE list.
+
+READ FIRST, nothing else unless the job needs it:
+1. `git fetch origin ccr-30301e37-pzupmq && git show FETCH_HEAD:reference/RULES.md` and `git show FETCH_HEAD:reference/cards/engine.md`.
+2. On your tree: .github/workflows/gates.yml (jobs seedplan, seedlists, and the rolled job's own registrycheck/seedlist lines),
+   tools/engine/registrycheck.ts (--lists, --shards, --lists --shard i/n, shardCount, shardLists) and its test, tools/engine/seedlist.ts
+   (--check) and its test, tools/engine/seedlistFile.ts.
+BASE: origin/main at 2c2a49d65. BRANCH: t-eng-split31 (new). Never force-push. Push after every step.
+
+THE JOB: a list whose measured check is long is checked in PARTS on several shards, every seed exactly once.
+- `seedlist.ts <id> --check --part i/k` (or the shape you judge cleaner; say why) checks only part i of k of the list's seeds, with the
+  same filters as the whole check. The whole-list checks (the list loads, at least SEED_LIST_MIN seeds, anything else the whole check
+  asserts once) still run, once per list, in exactly one place. Show by code (file:line) that k parts check what one whole check checks.
+- The shard plan splits a list into k parts by its measured minutes so that no shard holds more than a target (about 25 min measured on
+  the fast runner; you set it, named constant, with its reason), and balances the rest as today. `--lists --shard i/n` prints `id` or
+  `id part/k` lines; the gates.yml loop runs them; a stale or empty plan still exits 1.
+- A TEST that proves every seed of every listed stage is checked exactly once across all shards (union = the list, no overlap), and a
+  PLANT that drops one part goes red once. Tests red on your base, green after. generalitycheck PASS (no stage id in code: 3-1's
+  minutes are data in CI_LIST_MINUTES, as now).
+- Nothing about what a seed must pass changes. Never loosen a check, never drop a seed, never re-record a list.
+THE PROOF: tsc; registrycheck.test and seedlist.test in full; locally, 3-1's parts' seed counts sum to its list's length (counts line).
+Push: candidate.yml runs on t-eng-split31. Read it with `gh api` (jobs: name, conclusion, minutes). Every seedlists job PASS, each job's
+minutes; the slowest must be at most 40 min. Then set seedlists' timeout-minutes so the slowest measured job at +38% runner speed is
+at most 80% of the cap (methods/release.md 4b), with a comment of the numbers like the ones above it, and update CI_LIST_MINUTES from
+the measured parts if the plan needs it. One more candidate run on that head: green.
+NOT YOURS: 3-3's pieces (another lane, t-eng-33c), any game file, any other gate.
+REPORT: reference/qa-reports/ENG-SPLIT31/REPORT.md, one page, exact next step at the top; CHECKED or REPORTED on every claim. Times in
+Eastern from `TZ=America/New_York date` in the same command that writes them, never typed.
+CLOCK: start ~5:30 PM ET. Code + tests pushed by 6:45 PM. Candidate run green and the cap set by about 8:00 PM. Hard stop 8:30 PM:
+push, exact next step at the top. Message the lead at 45 min after start (five lines), at the first candidate run's result, at final.
+In a long wait, wake every 8 minutes; never a foreground wait over 4 minutes.
