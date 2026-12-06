@@ -3,7 +3,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { allMisses, ciChecks, CI_LOOP, DEFAULT_LIST_MINUTES, listMinutes, LONE_LIST_MINUTES, realInputs, realSheetMisses, SHARD_LISTS, shardCount, shardLists, stageMisses, type RegistryInputs } from './registrycheck.ts';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { allMisses, ciChecks, CI_LOOP, DEFAULT_LIST_MINUTES, listMinutes, listPartCount, LONE_LIST_MINUTES, planUnits, realInputs, realSheetMisses, SHARD_LISTS, SHARD_MINUTES, shardCount, shardLists, shardMinutes, shardPlan, stageMisses, type RegistryInputs } from './registrycheck.ts';
+import { checksWhole, parseUnit, partIndexes, planBreaches } from './listParts.ts';
+import { PROVEN_INDEX } from '../../src/game/gen2/provenIndex.ts';
+import { loadSeedList, provenSeeds } from '../../src/game/gen2/seedList.ts';
 import { stageSheets } from '../../src/game/stageSheets.ts';
 
 const real = realInputs();
@@ -118,7 +124,8 @@ test('R-165.278: the seed-list shards hold every list exactly once, at most SHAR
 });
 
 test("R-165.352: the shards weigh each list by its measured CI minutes, and a list of LONE_LIST_MINUTES or more checks in a shard alone (3-1: run 47558867538's shard 5 was cut at the 45-min cap 35.3 min into 3-1's check) (planted)", () => {
-  // the real index: every list in exactly one shard, at most SHARD_LISTS a shard, each slow list ALONE, and the count says so
+  // the placing rule on the real index's lists, each WHOLE (CI's plan now splits a slow list in parts first, shardPlan: the ENG-SPLIT31
+  // tests below): every list in exactly one shard, at most SHARD_LISTS a shard, each slow list ALONE, and the count says so
   const lists = real.lists.map((id) => ({ id, n: 100 }));
   const n = shardCount(lists);
   const sh = shardLists(lists, n);
@@ -144,4 +151,118 @@ test("R-165.352: the shards weigh each list by its measured CI minutes, and a li
   // a list with no measured time weighs the measured mean, and a count alone keeps the plain rule
   assert.equal(listMinutes('9-9'), DEFAULT_LIST_MINUTES);
   assert.equal(shardCount(9), 3);
+});
+
+// ---- ENG-SPLIT31 (12-06): a slow list's check runs in PARTS on several shards, every seed exactly once ----
+const indexLists = Object.entries(PROVEN_INDEX).map(([id, v]) => ({ id, n: v.n }));
+/** the seeds a plan checks of one list, a seed once for each line that checks it: each line's part of the list's REAL seeds (the part
+ *  seedlist.ts --check --part gives it: listParts.ts partIndexes, the function the check itself reads) */
+const seedsChecked = (plan: readonly string[], id: string, seeds: readonly number[]): number[] =>
+  plan.map((l) => parseUnit(l)!).filter((u) => u.id === id).flatMap((u) => partIndexes(seeds.length, u.part).map((j) => seeds[j]));
+const sorted = (a: readonly number[]) => [...a].sort((x, y) => x - y);
+
+test("ENG-SPLIT31: CI's seed-list plan checks every seed of every listed stage exactly once across all shards, and each list's whole-list checks once; a part dropped or run twice is red (planted)", async () => {
+  const plan = shardPlan(indexLists);
+  const lines = plan.flat();
+  assert.deepEqual(planBreaches(lines, indexLists), [], 'the plan checks every seed of every list once');
+  let seedsTotal = 0;
+  for (const { id, n } of indexLists) {
+    assert.ok(await loadSeedList(id), `${id}'s list loads`);
+    const seeds = provenSeeds(id);
+    assert.equal(seeds.length, n, `${id}: the index's count is its list's`);
+    // union = the list, no overlap: the seeds the lines check, each as often as it is checked, are the list's seeds, each once
+    assert.deepEqual(sorted(seedsChecked(lines, id, seeds)), sorted(seeds), `${id}: every seed checked exactly once`);
+    const mine = lines.map((l) => parseUnit(l)!).filter((u) => u.id === id);
+    assert.equal(mine.filter((u) => checksWhole(u.part)).length, 1, `${id}: its whole-list checks run in exactly one line`);
+    seedsTotal += seeds.length;
+  }
+  assert.equal(lines.reduce((t, l) => { const u = parseUnit(l)!; return t + partIndexes(PROVEN_INDEX[u.id].n, u.part).length; }, 0), seedsTotal, 'the lines\' seed counts sum to every list\'s length');
+  // a list over the line is in parts, each part's share at or under it; no shard holds more than the line
+  const slow = indexLists.filter((l) => listMinutes(l.id) > SHARD_MINUTES);
+  assert.ok(slow.length >= 1, 'a list today is slower than a shard may be');
+  for (const l of slow) {
+    const k = listPartCount(l.id, l.n);
+    assert.ok(k >= 2 && listMinutes(l.id) / k <= SHARD_MINUTES && listMinutes(l.id) / (k - 1) > SHARD_MINUTES, `${l.id}: ${k} parts, the fewest that fit`);
+    assert.deepEqual(lines.filter((x) => parseUnit(x)!.id === l.id).sort(), Array.from({ length: k }, (_, j) => `${l.id} ${j + 1}/${k}`), `${l.id}: one line a part`);
+    assert.equal(new Set(plan.map((sh, i) => (sh.some((x) => parseUnit(x)!.id === l.id) ? i : -1)).filter((i) => i >= 0)).size, k, `${l.id}: each part on a shard of its own`);
+  }
+  for (const sh of plan) assert.ok(sh.length >= 1 && sh.length <= SHARD_LISTS && shardMinutes(sh, indexLists) <= SHARD_MINUTES, `shard ${sh.join(', ')}: ${shardMinutes(sh, indexLists).toFixed(1)} min`);
+  assert.deepEqual(shardPlan([...indexLists].reverse()), plan, 'the same plan whatever order the index lists them in');
+
+  // PLANTED: one part of a slow list dropped from the plan: red, once, by name, on the plan check and on the real seeds
+  const part = lines.find((l) => parseUnit(l)!.part && parseUnit(l)!.part!.i > 1)!;
+  const id = parseUnit(part)!.id, n = PROVEN_INDEX[id].n, lost = partIndexes(n, parseUnit(part)!.part).length;
+  const dropped = lines.filter((l) => l !== part);
+  const red = planBreaches(dropped, indexLists);
+  assert.equal(red.length, 1, red.join('\n'));
+  assert.match(red[0], new RegExp(`^${id}: ${lost} of its ${n} seeds are checked by no line`));
+  const seeds = provenSeeds(id);
+  assert.equal(seedsChecked(dropped, id, seeds).length, n - lost, 'the dropped part\'s seeds are not checked');
+  assert.throws(() => assert.deepEqual(sorted(seedsChecked(dropped, id, seeds)), sorted(seeds)), 'the union check above is red on the planted plan');
+  // PLANTED: a part run twice (an overlap); part 1 dropped (no line runs the whole-list checks); a whole list beside its parts; a list
+  // with no line; a line that is no line
+  assert.match(planBreaches([...lines, part], indexLists).join('\n'), new RegExp(`${id}: ${lost} of its ${n} seeds are checked by more than one line`));
+  const first = lines.find((l) => parseUnit(l)!.id === id && parseUnit(l)!.part!.i === 1)!;
+  assert.match(planBreaches(lines.filter((l) => l !== first), indexLists).join('\n'), new RegExp(`${id}: its whole-list checks run in 0 lines, not 1`));
+  assert.match(planBreaches([...lines, id], indexLists).join('\n'), new RegExp(`${id}: ${n} of its ${n} seeds are checked by more than one line`));
+  const plain = lines.find((l) => !parseUnit(l)!.part)!;
+  assert.deepEqual(planBreaches(lines.filter((l) => l !== plain), indexLists), [`${plain}: no line checks it`]);
+  assert.match(planBreaches([...lines, `${id} 0/3`], indexLists).join('\n'), /is not a plan line/);
+  assert.match(planBreaches([...lines.filter((l) => l !== plain), `${plain} ${PROVEN_INDEX[plain].n + 1}/${PROVEN_INDEX[plain].n + 1}`], indexLists).join('\n'), /the part holds no seed/);
+});
+
+test('ENG-SPLIT31: for 1..40 lists of any minutes the plan checks every seed once, splits each list over SHARD_MINUTES in the fewest parts that fit, and no shard of several lines is over it (planted minutes)', () => {
+  for (let L = 1; L <= 40; L++) {
+    const lists = Array.from({ length: L }, (_, i) => ({ id: `${1 + Math.floor(i / 9)}-${1 + (i % 9)}`, n: 100 + ((i * 37) % 60) }));
+    // (a spread of minutes: most lists short, some near the line, one in six far over it)
+    const mins = (id: string) => { const i = lists.findIndex((l) => l.id === id); return i % 6 === 5 ? 30 + ((i * 53) % 90) : i % 4 === 3 ? 12 + (i % 9) : 0.3 + ((i * 7) % 50) / 10; };
+    const plan = shardPlan(lists, mins);
+    assert.deepEqual(planBreaches(plan.flat(), lists), [], `${L} lists`);
+    for (const l of lists) assert.equal(plan.flat().filter((x) => parseUnit(x)!.id === l.id).length, Math.max(1, Math.ceil(mins(l.id) / SHARD_MINUTES)), `${l.id}: its parts`);
+    for (const sh of plan) {
+      assert.ok(sh.length >= 1, `${L} lists: no empty shard`);
+      assert.ok(shardMinutes(sh, lists, mins) <= SHARD_MINUTES + 1e-9, `${L} lists: shard ${sh.join(', ')} holds ${shardMinutes(sh, lists, mins).toFixed(1)} min`);
+    }
+    assert.deepEqual(shardPlan([...lists].reverse(), mins), plan, 'the same plan whatever order the lists come in');
+  }
+  // a part is never empty: a list of 2 seeds measured at 10 times the line is 2 parts, not 10
+  assert.equal(listPartCount('9-9', 2, () => SHARD_MINUTES * 10), 2);
+  assert.deepEqual(planUnits([{ id: '9-9', n: 5 }], () => SHARD_MINUTES * 2.5).map((u) => [u.id, u.n]), [['9-9 1/3', 2], ['9-9 2/3', 2], ['9-9 3/3', 1]]);
+  // with no list over the line and none near it, the plan is the plain rule's: SHARD_LISTS a shard
+  const plain = Array.from({ length: 9 }, (_, i) => ({ id: `8-${i + 1}`, n: 100 }));
+  assert.deepEqual(shardPlan(plain, () => 1), shardLists(plain, shardCount(9), () => 1));
+});
+
+test("ENG-SPLIT31: gates.yml's own seed-list line runs every line of every shard's plan exactly once, each part with its --part, even when a check reads its input (the line itself, run in bash on the real plan; planted: the lines read from stdin lose all but the first)", () => {
+  const yml = fs.readFileSync('.github/workflows/gates.yml', 'utf8');
+  const step = yml.split('\n').find((l) => /^\s*- run:/.test(l) && l.includes(`${CI_LOOP} --shard`));
+  assert.ok(step, 'gates.yml has the seed-list line');
+  assert.ok(/registrycheck\.ts --shards --print\) \|\| exit 1/.test(yml), 'a plan that exits 1 stops the seedplan job (no empty matrix)');
+  const plan = shardPlan(indexLists);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'seedloop-'));
+  try {
+    // (npx is stubbed: `registrycheck.ts --lists --shard i/n` prints that shard's real lines; `seedlist.ts` records its arguments and
+    // READS ITS INPUT TO THE END, as a tool may: a loop that fed the lines on stdin would lose every line after the first)
+    plan.forEach((sh, i) => fs.writeFileSync(path.join(dir, `shard-${i + 1}`), `${sh.join('\n')}\n`));
+    const stub = `npx() { if [ "$2" = tools/engine/registrycheck.ts ]; then cat "${dir}/shard-\${5%%/*}"; else shift 2; echo "$*" >> "${dir}/ran"; cat > /dev/null; fi; }\n`;
+    const runShard = (line: string, i: number) => {
+      const script = line.replace(/^\s*- run:\s*/, '').replace('${{ matrix.shard }}', String(i)).replace('${{ strategy.job-total }}', String(plan.length));
+      assert.ok(!script.includes('${{'), script);
+      return spawnSync('bash', ['-e', '-c', stub + script], { encoding: 'utf8', input: '' });
+    };
+    const ran = (line: string) => {
+      fs.rmSync(path.join(dir, 'ran'), { force: true });
+      plan.forEach((_, i) => { const r = runShard(line, i + 1); assert.equal(r.status, 0, r.stderr); });
+      return fs.readFileSync(path.join(dir, 'ran'), 'utf8').trim().split('\n').sort();
+    };
+    const want = plan.flat().map((l) => { const u = parseUnit(l)!; return `${u.id} --check${u.part ? ` --part ${u.part.i}/${u.part.k}` : ''}`; }).sort();
+    assert.ok(want.some((w) => w.includes('--part')), 'today\'s plan has a list in parts');
+    assert.deepEqual(ran(step!), want, 'every plan line run exactly once, each part with its --part');
+    // PLANTED: the same loop reading its lines from stdin: the first check swallows the rest, and lines go unchecked
+    const leaky = step!.replace('<&3', '').replace('3<<<', '<<<');
+    assert.notEqual(leaky, step);
+    assert.ok(ran(leaky).length < want.length, 'the planted loop loses lines');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

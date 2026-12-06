@@ -354,3 +354,122 @@ test('--fill names a slot by its layout variant as Play draws it, on both of the
   assert.equal(await variantIndex('1-4', provenList('1-4')!.seeds.length), 0, '1-4 variant n wraps to index 0');
   assert.equal(await variantIndex('1-1', 11), 10, '1-1 variant 11 is list index 10 (play11Seed)');
 });
+
+// ---- ENG-SPLIT31 (12-06): --check --part i/k, a list's check in parts (listParts.ts; the plan: registrycheck.ts shardPlan) ----
+test('--check --part: a part that is not i/k with 1 <= i <= k exits 2 by name, and a part past the list\'s length FAILS (never a pass on no seed)', async () => {
+  const { PROVEN_INDEX } = await import('../../src/game/gen2/provenIndex.ts');
+  const [id, { n }] = Object.entries(PROVEN_INDEX)[0];
+  for (const bad of ['0/3', '4/3', '2', 'a/b', '1/0', '--dry']) {
+    const r = run(id, '--check', '--part', bad);
+    assert.equal(r.status, 2, `${bad}: ${r.stdout}${r.stderr}`);
+    assert.match(r.stderr, /seedlist: --part wants i\/k with 1 <= i <= k, got "/);
+  }
+  const r = run(id, '--check', '--part', `${n + 1}/${n + 1}`);
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stdout, new RegExp(`seedlist ${id} part ${n + 1}/${n + 1}: FAIL\\n {2}the part holds no seed \\(the list has ${n}\\): the plan is stale`));
+});
+
+test("--check --part --dry, on every list CI's plan checks in parts: the tool's own parts hold every seed of the list exactly once, their counts sum to its length, and only part 1 runs the whole-list checks", async () => {
+  const { PROVEN_INDEX } = await import('../../src/game/gen2/provenIndex.ts');
+  const { loadSeedList, provenSeeds } = await import('../../src/game/gen2/seedList.ts');
+  const { shardPlan } = await import('./registrycheck.ts');
+  const { parseUnit } = await import('./listParts.ts');
+  const lines = shardPlan(Object.entries(PROVEN_INDEX).map(([id, v]) => ({ id, n: v.n }))).flat().map((l) => parseUnit(l)!).filter((u) => u.part);
+  const ids = [...new Set(lines.map((u) => u.id))];
+  assert.ok(ids.length >= 1, 'today\'s plan checks a list in parts');
+  for (const id of ids) {
+    assert.ok(await loadSeedList(id));
+    const seeds = provenSeeds(id);
+    const got: number[] = [];
+    const counts: number[] = [];
+    let whole = 0;
+    for (const u of lines.filter((x) => x.id === id)) {
+      const r = run(id, '--check', '--part', `${u.part!.i}/${u.part!.k}`, '--dry');
+      assert.equal(r.status, 0, r.stdout + r.stderr);
+      const m = r.stdout.match(new RegExp(`^seedlist ${id} part ${u.part!.i}/${u.part!.k}: would check (\\d+) of ${seeds.length} seeds \\(whole-list checks: (yes|no, in part 1)\\): ([\\d ]+)\\n$`));
+      assert.ok(m, r.stdout);
+      const mine = m[3].split(' ').map(Number);
+      assert.equal(mine.length, Number(m[1]));
+      assert.equal(m[2] === 'yes', u.part!.i === 1, `${id} part ${u.part!.i}: the whole-list checks`);
+      if (m[2] === 'yes') whole++;
+      got.push(...mine);
+      counts.push(mine.length);
+    }
+    console.log(`  ${id}: ${counts.join(' + ')} = ${got.length} of ${seeds.length} listed seeds, in ${counts.length} parts; whole-list checks in ${whole} part`);
+    assert.equal(got.length, seeds.length, `${id}: the parts' counts sum to the list's length`);
+    assert.deepEqual([...got].sort((a, b) => a - b), [...seeds].sort((a, b) => a - b), `${id}: union = the list, no overlap`);
+    assert.equal(whole, 1);
+  }
+});
+
+test("--check --part for real, on the quickest list: its 3 parts each PASS, their counts sum to the list; planted in a scratch worktree, one listed seed swapped for a seed never proven: ONLY the part that holds it fails, by the seed's name, and ONLY part 1 fails the whole-list check (the index's version)", async () => {
+  const { PROVEN_INDEX } = await import('../../src/game/gen2/provenIndex.ts');
+  const { CI_LIST_MINUTES } = await import('./registrycheck.ts');
+  const { partIndexes } = await import('./listParts.ts');
+  // (the list whose whole check is quickest on a CI runner: the proof below runs its check twice over, in thirds)
+  const id = Object.keys(PROVEN_INDEX).filter((k) => CI_LIST_MINUTES[k] !== undefined).sort((a, b) => CI_LIST_MINUTES[a] - CI_LIST_MINUTES[b])[0];
+  const n = PROVEN_INDEX[id].n, K = 3;
+  const part = (cwd: string | undefined, i: number) => spawnSync(process.execPath, ['--import', 'tsx', 'tools/engine/seedlist.ts', id, '--check', '--part', `${i}/${K}`], { encoding: 'utf8', ...(cwd ? { cwd } : {}) });
+  let sum = 0;
+  for (let i = 1; i <= K; i++) {
+    const r = part(undefined, i);
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    const m = r.stdout.match(new RegExp(`seedlist ${id} part ${i}/${K}: PASS \\((\\d+) of ${n} seeds, each clean on both settings; the whole-list checks (ran here|run in part 1)\\)`));
+    assert.ok(m, r.stdout);
+    assert.equal(Number(m[1]), partIndexes(n, { i, k: K }).length);
+    assert.equal(m[2] === 'ran here', i === 1);
+    sum += Number(m[1]);
+  }
+  assert.equal(sum, n, 'the parts\' PASS counts sum to the list\'s length');
+  // PLANTED: the list's 2nd seed (index 1: part 2 of 3) swapped for one never proven; its plan is still the old seed's
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'seedlist-part-'));
+  const wt = path.join(dir, 'wt');
+  try {
+    const add = spawnSync('git', ['worktree', 'add', '--detach', '-q', wt, 'HEAD'], { encoding: 'utf8' });
+    assert.equal(add.status, 0, add.stderr);
+    fs.symlinkSync(path.resolve('node_modules'), path.join(wt, 'node_modules'));
+    // (the scratch tree is HEAD: the tool and its part module are this tree's, so an uncommitted change is still what is proven)
+    for (const f of ['tools/engine/seedlist.ts', 'tools/engine/listParts.ts']) fs.copyFileSync(f, path.join(wt, f));
+    const file = path.join(wt, `src/game/gen2/proven/seeds-${id}.ts`);
+    const text = fs.readFileSync(file, 'utf8');
+    const m = text.match(/"seeds":\[([\d,]+)\]/)!;
+    const seeds = m[1].split(',').map(Number);
+    const planted = Math.max(...seeds) + 1000003;
+    seeds[1] = planted;
+    fs.writeFileSync(file, text.replace(m[0], `"seeds":[${seeds.join(',')}]`));
+    const r1 = part(wt, 1), r2 = part(wt, 2), r3 = part(wt, 3);
+    assert.equal(r2.status, 1, r2.stdout + r2.stderr);
+    assert.match(r2.stdout, new RegExp(`seedlist ${id} part 2/${K}: FAIL\\n {2}${id} seed ${planted} `), 'the part that holds the planted seed fails by its name');
+    assert.doesNotMatch(r2.stdout, /provenIndex\.ts says/, 'part 2 does not run the whole-list checks');
+    assert.equal(r3.status, 0, r3.stdout + r3.stderr);
+    assert.equal(r1.status, 1, r1.stdout + r1.stderr);
+    const fail1 = r1.stdout.slice(r1.stdout.indexOf(`seedlist ${id} part 1/${K}: FAIL`)).trim().split('\n');
+    assert.equal(fail1.length, 2, r1.stdout);
+    assert.match(fail1[1], new RegExp(`^ {2}${id}: provenIndex\\.ts says ${n} seeds, version \\w+; the list file holds ${n}, version \\w+: rebuild the list$`), 'part 1 fails by the whole-list check alone: the planted seed is not its');
+  } finally {
+    spawnSync('git', ['worktree', 'remove', '--force', wt]);
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("the whole-list lines part 1 says (listParts.ts wholeListLines) are seedList.ts seedListBreaches' own, word for word: a list too short, a seed listed twice", async () => {
+  await import('../../src/game/headlessDom.ts');
+  const { PROVEN_INDEX } = await import('../../src/game/gen2/provenIndex.ts');
+  const { CI_LIST_MINUTES } = await import('./registrycheck.ts');
+  const { wholeListLines } = await import('./listParts.ts');
+  const { loadSeedList, provenSeeds, seedListBreaches } = await import('../../src/game/gen2/seedList.ts');
+  const { listedStage } = await import('../../src/game/gen2/listed.ts');
+  const { generateAllLevels } = await import('../../src/game/worldsData.ts');
+  const id = Object.keys(PROVEN_INDEX).filter((k) => CI_LIST_MINUTES[k] !== undefined).sort((a, b) => CI_LIST_MINUTES[a] - CI_LIST_MINUTES[b])[0];
+  const cfg = generateAllLevels().find((l) => l.id === id)!;
+  const kit = listedStage(id)!.kit;
+  assert.ok(await loadSeedList(id));
+  const s = provenSeeds(id)[0];
+  // (the lines that name no seed are the whole-list ones; a proven seed laid twice gives no line of its own)
+  const own = (seeds: number[], min: number) => seedListBreaches(cfg, kit, seeds, min).filter((l) => !/ seed \d+ /.test(l));
+  assert.deepEqual(wholeListLines(id, [], 3), own([], 3));
+  assert.deepEqual(wholeListLines(id, [s, s], 3), own([s, s], 3));
+  assert.deepEqual(wholeListLines(id, [s, s], 3), [`${id}: 2 proven seeds, under 3`, `${id}: a seed is listed twice`]);
+  assert.deepEqual(wholeListLines(id, [s], 1), []);
+  assert.deepEqual(own([s], 1), []);
+});

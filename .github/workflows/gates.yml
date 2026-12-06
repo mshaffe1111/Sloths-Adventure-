@@ -7,7 +7,8 @@ name: Gates (art, known lists, clip, draw)
 #   rolled     the engine tools' tests, the tip walk, the registry, the tier bots and the stage-start build time (buildcheck: p95 <= 150 ms
 #              at CPU x4): about 1 + 3 min here, 2026-11-06
 #   seedplan + seedlists   the rolled stages' proven-seed lists (seedlist --check: every listed seed clean on both settings, its replay
-#              identical to its search), split over parallel jobs of at most 4 lists (R-165.278; ~2 min a list)
+#              identical to its search), split over parallel jobs of at most 4 lists (R-165.278; ~2 min a list); a list whose check is
+#              slow runs in PARTS on several jobs, every seed once (ENG-SPLIT31: registrycheck.ts SHARD_MINUTES, seedlist.ts --part)
 # Both run alongside deploy.yml's test shards, so they add to the deploy only if they outlast the slowest shard.
 on:
   workflow_call:
@@ -115,9 +116,10 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund --legacy-peer-deps
-      # the matrix, [1..n], and each shard's lists printed in the log
+      # the matrix, [1..n], and each shard's lines printed in the log; a plan that does not check every seed of every list once exits 1
+      # here (listParts.ts planBreaches), so no seed-list job starts on it
       - id: plan
-        run: echo "shards=$(npx tsx tools/engine/registrycheck.ts --shards --print)" >> "$GITHUB_OUTPUT"
+        run: S=$(npx tsx tools/engine/registrycheck.ts --shards --print) || exit 1; echo "shards=$S" >> "$GITHUB_OUTPUT"
   seedlists:
     needs: seedplan
     runs-on: ubuntu-latest
@@ -143,7 +145,10 @@ jobs:
       # (an engine or kit change that stales a rolled stage's seed list fails here until the list is rebuilt: tools/engine/seedlist.ts <id>;
       # EVERY proven list, each by name, from the index: registrycheck.ts --lists, this job's shard of it (exit 1 on a stale or empty plan,
       # so a shard never checks nothing). ADD-LEVEL R-165.187: CI checked only 1-1's)
-      - run: L=$(npx tsx tools/engine/registrycheck.ts --lists --shard ${{ matrix.shard }}/${{ strategy.job-total }}) || exit 1; for s in $L; do echo "== $s"; npx tsx tools/engine/seedlist.ts "$s" --check || exit 1; done
+      # (ENG-SPLIT31: a plan line is `id`, or `id p/k` for a slow list checked in parts: part p of k of its seeds, the whole-list checks in
+      # part 1. The lines are read on their own descriptor, 3, so a check that reads its input cannot swallow the lines after it;
+      # registrycheck.test.ts runs this very line against the plan: every line run once, each part with its --part)
+      - run: L=$(npx tsx tools/engine/registrycheck.ts --lists --shard ${{ matrix.shard }}/${{ strategy.job-total }}) || exit 1; while read -r s p <&3; do echo "== $s${p:+ $p}"; npx tsx tools/engine/seedlist.ts "$s" --check ${p:+--part "$p"} || exit 1; done 3<<< "$L"
   # (R-165.292: no block whose style has a painter draws through code terrain because of its size; every stage, every listed seed, both
   # settings, the rest on 16 layouts; split in 3 parts by stage; the day-one breaches are tools/engine/paintcheck.known.json, shrink-only)
   # (R-165.330: parts are 0-based, 0..2; each prints every part's stage count, and a part out of range, a part or stage with 0 builds FAILS)
