@@ -18,7 +18,8 @@ export interface FootBeat {
   steps: number;
   /** the game time of the last footfall (s; -Infinity before the first) */
   at: number;
-  /** the world x of the last landing (px; 0 before the first) */
+  /** the world x of the last landing (px; 0 before the first). A walker its reset puts part of the way along its way, not at its
+   *  start, leaves the x of the newest print it stands on here: a reader that keeps a place re-forms there (pieces/frogLinePiece.ts) */
   x: number;
   /** how heavy the last landing was: 1 a step, 0.5 a half-step, 2 a stamp (0 before the first). A reader may swing harder for more */
   weight: number;

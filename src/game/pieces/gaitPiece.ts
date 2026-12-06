@@ -272,6 +272,9 @@ export class GaitPiece implements StagePiece {
         //  what moves on it, a frog line, re-forms behind it there, under the respawn's shut iris. A giant that keeps its place on a
         //  respawn (he came back on its stretch) keeps its count: the line keeps its place too, and nothing snaps on screen)
         resetFootBeat(r.beat);
+        // (ONE BODY: put back to the start of a later stretch, it stands part of the way along its line of prints: its newest print
+        //  is left on the beat, so a frog line re-forms behind it there and not back where the line began, frogLinePiece.ts)
+        if (r.prev) r.beat.x = r.def.x - r.def.dir * r.def.stride;
       }
     }
   }

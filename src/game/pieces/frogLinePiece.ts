@@ -8,7 +8,10 @@
  * line's `past`) the line scatters to its pool, the frogs nearest the walker staying if its row says so.
  *
  * A beat that starts over (its count drops: the walker went back to its start, a script's loop) re-forms the line at once, as the
- * stage started. His own respawn alone moves no frog: a walker that stayed where it was keeps its line where it was.
+ * stage started. A walker put back to stand part of the way along (a body of several stretches at the start of a later one:
+ * gaitPiece.ts leaves its newest print's x on the beat it resets) has the line re-form THERE, behind that print; a line whose prints
+ * that place is not on, or that had scattered before it, is left as it is. His own respawn alone moves no frog: a walker that stayed
+ * where it was keeps its line where it was.
  * No hit box: it never hurts him, never blocks him, and nothing reads it. Drawn on 'world', behind him.
  */
 import type { GeneratedStage } from '../stageGenerator.ts';
@@ -73,11 +76,20 @@ export class FrogLinePiece implements StagePiece {
     order.slice(sc.stay ?? 0).forEach((f, k) => frogFlee(r.line, f, sc.pool, k * FROG.fleeGap, this.at));
   }
 
-  /** the walker started over: the whole line with it, the scattered frogs too, as the stage started */
+  /** the walker started over: the whole line with it, the scattered frogs too, as the stage started. A walker that says where it
+   *  stands (the head of this file) has the line behind it there, if that is on this line's prints and short of its scatter */
   private reform(r: Run) {
-    r.frogs = r.line.slots.map((_, k) => newFrog(r.line, k));
-    r.seen = r.beat.steps;
-    r.lead = leadOf(r.line);
+    const b = r.beat, L = r.line;
+    r.seen = b.steps;
+    let lead = leadOf(L);
+    if (b.steps === 0 && b.x !== 0) {
+      const first = L.prints[0].x, span = (L.prints[L.prints.length - 1].x - first) * r.dir, a = (b.x - first) * r.dir;
+      const past = L.scatter && L.scatter.on !== 'cue' ? L.scatter.on.past : undefined;
+      if (a < -1 || a > span + 1 || (past !== undefined && (b.x - past) * r.dir >= 0)) return;
+      lead = Math.max(lead, printAt(L.prints, b.x));
+    }
+    r.frogs = L.slots.map((_, k) => newFrog({ slots: L.slots, prints: L.prints, from: lead }, k));
+    r.lead = lead;
     r.scattered = false;
   }
 

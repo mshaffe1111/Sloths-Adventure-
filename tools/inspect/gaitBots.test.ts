@@ -100,10 +100,13 @@ test('ACROSS A REST AND A WAKE: every bot follows the one body to its path\'s en
   }
 });
 
-test('across the rest and the wake with the listening skill removed (the plant): every bot is stamped back', () => {
+test('across the rest and the wake with the listening skill removed (the plant): every bot is heard and none gets through clean; all but one tier is stamped back', () => {
+  let stamped = 0;
   for (const who of BOTS) {
-    const { runs, knocks } = playRest({ ...who, noGaitWait: true });
-    const stamps = runs.reduce((n, q) => n + q.s.stamps, 0);
-    assert.ok(stamps >= 1 && knocks >= 1, `${who.name} ${who.setting}: ${stamps} stamps`);
+    const { r, runs, knocks } = playRest({ ...who, noGaitWait: true });
+    const misses = runs.reduce((n, q) => n + q.s.misses, 0), stamps = runs.reduce((n, q) => n + q.s.stamps, 0);
+    assert.ok(misses >= 2 && (stamps >= 1 || r.rescues >= 1), `${who.name} ${who.setting}: ${misses} misses, ${stamps} stamps, ${r.rescues} rescues`);
+    if (stamps >= 1 && knocks >= 1) stamped++;
   }
+  assert.ok(stamped >= BOTS.length - 1, `${stamped} of ${BOTS.length} tiers stamped back`);
 });

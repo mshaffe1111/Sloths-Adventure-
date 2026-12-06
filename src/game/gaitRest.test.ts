@@ -148,7 +148,7 @@ test('asleep it is scenery: he walks along it, jumps and runs beside it for five
   }
 });
 
-test('a life lost on its second stretch before he has won a print there: he is back in the breather, it is asleep where it lay, its beat starts over, the frogs of that stretch are on their first prints; he comes on and it gets up again', () => {
+test('a life lost on its second stretch before he has won a print there: he is back in the breather, it is asleep where it lay, its beat starts over, and its frogs sit behind it THERE, not back where their line began; he comes on and it gets up again', () => {
   const { runs, sim, e, F } = play('normal', 30 * 120, follower, 760, (c) => c.runs[1].s.phase === 'walk' && c.runs[1].s.feet >= 3);
   const [one, two] = runs;
   assert.ok(F.steps > 0);
@@ -160,9 +160,28 @@ test('a life lost on its second stretch before he has won a print there: he is b
   assert.deepEqual([F.steps, F.walking, F.next], [0, false, Infinity], 'the beat starts over with the stretch');
   const line = (e.pieces as Array<{ kind: string; runs?: Array<{ frogs: Array<{ i: number }> }> }>).find((q) => q.kind === 'frog-line')!.runs![0];
   for (let k = 0; k < 40; k++) sim.frame({});
-  assert.deepEqual(line.frogs.map((f) => f.i), REST_FROG.slots.map((sl) => REST_FROG.from - sl), 'the frogs are back on their first prints, behind where it sleeps');
+  assert.deepEqual(line.frogs.map((f) => f.i), REST_FROG.slots.map((sl) => REST_FROG.wake - sl), 'the frogs sit 5 and 7 prints behind the print it sleeps on');
+  assert.ok(REST_FROG.wake - REST_FROG.from === 11, 'eleven prints on from where their line began');
   // (and on he comes: it gets up, and walks)
   for (let f = 0; f < 30 * 12 && two.s.phase !== 'walk'; f++) sim.frame({ right: sim.p.x < REST.two.from + 10 });
   assert.equal(two.s.phase, 'walk');
   assert.equal(gaitX(two.def, two.s), REST_X2);
+});
+
+test('its frogs live in its prints through the sleep: they follow it to its bed, sit 5 and 7 prints behind the print it sleeps on, never hop while it sleeps, and go on with it when it gets up', () => {
+  for (const setting of SETTINGS) {
+    const { runs, sim, e } = play(setting, 30 * 120, follower, 760, (c) => c.runs[0].s.phase === 'asleep');
+    const line = (e.pieces as Array<{ kind: string; runs?: Array<{ frogs: Array<{ i: number; phase: string }>; hops: number }> }>).find((q) => q.kind === 'frog-line')!.runs![0];
+    // (he stands still: it sleeps on. The last hop settles, then nothing moves)
+    for (let k = 0; k < 40; k++) sim.frame({});
+    const sat = line.frogs.map((f) => f.i), hops = line.hops;
+    assert.deepEqual(sat, REST_FROG.slots.map((sl) => REST_FROG.wake - sl), `${setting}: the frogs sit behind the print it sleeps on`);
+    for (let k = 0; k < 90; k++) sim.frame({});
+    assert.equal(runs[0].s.phase, 'asleep');
+    assert.deepEqual([line.frogs.map((f) => f.i), line.frogs.every((f) => f.phase === 'sit'), line.hops], [sat, true, hops], `${setting}: three seconds asleep and no frog has moved`);
+    // (he comes on: it gets up and walks; at its second new print the frogs have hopped on, a print each)
+    for (let f = 0; f < 30 * 20 && runs[1].s.moved < 4 * TOY.stride; f++) sim.frame(follower({ f, runs, cur: runs.find((r) => has(r))!, F: footBeat(e.currentStage, TOY_BEAT), sim, piece: (e.pieces as GaitPiece[]).find((q) => q.kind === 'gait')! }));
+    for (let k = 0; k < 20; k++) sim.frame({});
+    assert.ok(line.frogs.every((f, k) => f.i > sat[k]), `${setting}: they go on with it (${sat.join(', ')} then ${line.frogs.map((f) => f.i).join(', ')})`);
+  }
 });
