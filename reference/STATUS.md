@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:03 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:17 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -38,6 +38,12 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     unpushed work sits in them); ENG-33K's owed CI push on t-eng-33k goes to an Opus helper after the release run. THUMB's last find
     (REPORTED): variant B turns firstTimerBot.test.ts (recorded kid runs on 5-9) and lureBots.test.ts (the child misses the stone
     inside 240 s) red; base and A green. Not yet told pin from break: the 12:30 report.
+    11:15 ENG-34A-2 pushed t-eng-34a 8a215f1a2 [skip ci] (REPORTED: rows 1-7 red on 50b25b735, green after: tempo, lianas fitted at
+    lay, drips, lit caps (Pad.bar, kept by breathAim/tempoFaults), 13 refusals by name, the phrase restart on the real engine, Easy's soft
+    fall to its ledge with plants; bots 144/144 at the exit, 0 lives). 11:17 AM CHECKED by the lead: diff scoped (lay.ts, softFall's ledge
+    branch, BarRun.during, Pad.bar, layDirect's setting); barRows.test.ts 7/7 on its head. ACCEPTED. RULED: a soft-WATER splash during
+    a phrase also goes back to its ledge, both settings, hooks run; outside a phrase unchanged (tests both ways + a plant; after the drip
+    skill, inside the 4:00 push). 34B-2 told to merge 8a215f1a2 (its additions: during(t); layDirect needs the setting with a tempo).
   - REL-33 (session_01FhBbYNsnVYeNjsit3kqNV4, Opus xhigh, brief briefs-1207/rel-33.txt): release-0.10.7 FROZEN 8:54 AM at 8d6bb7ddd
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in
