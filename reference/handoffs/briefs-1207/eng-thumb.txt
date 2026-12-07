@@ -1,0 +1,24 @@
+ENG-THUMB (a fresh engine builder, Fable 5.2 high, tag engine-fable). Sent 10:14 AM ET Mon 12-07 by the lead.
+Read reference/RULES.md, reference/cards/engine.md, then this brief. Nothing else unless named here.
+Base: release-0.10.7's frozen head 06e936dac (the 0.10.7 code; check git rev-parse HEAD). Push ONLY to t-eng-thumb, always with
+[skip ci] until the lead says the release run is done (runners are shared). Clock: CHECKPOINT 1 by 12:00 PM; push by 2:30 PM; hard stop 3:00.
+
+THE FAULT (found by ENG-33K, reference/qa-reports/ENG-33K/REPORT.md "Found, not mine", on origin/t-eng-33k): the bots' thumb presses
+the WRONG WAY after a slip. tools/inspect/firsttimer.ts thumbify (on the base, about lines 6525-6545): when his thumb has slipped
+off the pad (driftUntil) or is travelling (travelUntil) on the frame he lets go, lastSteer is 0 while the late lift-off is armed;
+when the slip ends the lift-off frames are pressed by "if (this.lastSteer > 0) right; else left", so they go LEFT whatever way he
+was going: a phantom 2-4 frame step back 0.2-0.4 s after he stood. Under a listening giant it is heard: 3-3's two spared misses
+(CHILD Normal seed 10, the first body, t 29.90; and seed 23). A real thumb lifting late keeps pressing the way it was going.
+
+THE JOB: confirm it in the code (file:line) and with a toy test that is RED on the base (a slip on the let-go frame, the lift-off
+pressed backward) and GREEN after; then fix thumbify so the late lift-off presses the way he was last really steering. Every stage
+uses this thumb: no stage id, world, seed or x in the fix (generalitycheck).
+
+CHECKPOINT 1 (message the lead by 12:00 PM, BEFORE any calibration is touched): tierBots.test.ts replays 200 calibrated runs
+exactly. Run it on the fix and report how many replays now differ, which stages, and what the bands do (the tier targets per
+stage, before vs after). Do NOT re-record, re-pin or loosen anything until the lead rules. Also: castBots on 3-3 seeds 1-40 both
+settings every tier: the misses count before vs after (expected: CHILD Normal s10/s23 gone).
+
+THE BAR (on the pushed head): the toy test red/green with its counts; tsc; the whole test files of firsttimer.ts and every test
+that imports it (tierBots, castBots, gaitBots, darkBots and the rest; list them); the lock (no stage moved: the bots do not lay
+levels); generalitycheck; timecheck. Report: reference/qa-reports/ENG-THUMB/REPORT.md, the engine card's format, with cost.
