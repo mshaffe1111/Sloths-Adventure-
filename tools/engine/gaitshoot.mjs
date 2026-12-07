@@ -4,6 +4,7 @@
  * (the tell), STAMPING, LOOKING BACK, and its closing: standing, sniffing, the wall broken.
  *   node tools/engine/gaitshoot.mjs <outDir> <slot id> [normal|easy] [port] [rest]
  * `rest`: the rest-and-wake row instead (one body: walking, settling down, asleep, getting up, walking on).
+ * `dark`: the dark row instead (three bodies of one creature: it walks off into the dark, it comes back out of it, the closing).
  * `follow`: the first row again, him kept a pace BEHIND its hindmost foot as a follower is (the upright follow view: walking, stopped,
  * a hind foot's shadow on the next print).
  * The toy's id is no stage the page can start, so the page lends it a slot: tools/engine/gaitBoot.ts, imported before /src/main.tsx,
@@ -65,7 +66,21 @@ const FOLLOW_SHOTS = [
   { id: 'f2-follow-stopped', behind: 95, run: 0, when: 's.phase === "stop" && s.t > 1.2 && s.beat % 4 === 0' },
   { id: 'f3-follow-shadow-on-next-print', behind: 95, run: 0, when: 's.phase === "walk" && s.foot % 2 === 1 && s.t > 0.45 && (piece.landing(piece.runs[0])?.left ?? 9) < 0.3' },
 ];
-const SHOTS_NOW = rowArg === 'rest' ? REST_SHOTS : rowArg === 'follow' ? FOLLOW_SHOTS : SHOTS;
+/** the dark row's shots (ENG-33J: three bodies of one creature, run 0 the one he follows, 1 the one that comes back, 2 the closing).
+ *  Pinned past the first one's stretch he lets it walk off: walking away, its rump at the view's edge, then gone (its prints alone);
+ *  pinned on the second's stretch it walks in from past the view's edge; pinned by the wall the third comes for the closing */
+const VIEW = 'window.__engine().camera.x + window.__engine().camera.viewportWidth';
+const DARK_SHOTS = [
+  { id: 'd1-following', pin: 1230, run: 0, when: 's.phase === "walk" && s.feet >= 2 && s.t > 0.38' },
+  { id: 'd2-it-walks-off', pin: 2470, run: 0, when: 's.phase === "home" && Math.min(...piece.runs[0].feet) > 2470 + 170 && s.t > 0.38' },
+  { id: 'd3-into-the-dark', pin: 2470, run: 0, when: `s.phase === "home" && Math.min(...piece.runs[0].feet) > ${VIEW} - 150 && s.t > 0.38` },
+  { id: 'd4-gone', pin: 2470, run: 0, when: 's.phase === "gone" && (window.__goneAt ??= window.__engine().gameTime) + 0.6 < window.__engine().gameTime' },
+  { id: 'd5-nothing-ahead-yet', pin: 5600, run: 1, when: 's.phase === "wait" && (window.__waitAt ??= window.__engine().gameTime) + 1.2 < window.__engine().gameTime' },
+  { id: 'd6-out-of-the-dark', pin: 5800, run: 1, when: `s.phase === "walk" && s.t > 0.38 && piece.runs[1].def.x - s.moved - 0.55 * piece.runs[1].tall < ${VIEW} - 120` },
+  { id: 'd7-it-comes-on', pin: 5800, run: 1, when: 's.phase === "walk" && s.t > 0.38 && piece.runs[1].def.x - s.moved - 5800 < 520' },
+  { id: 'd8-the-closing-stands', pin: 10650, run: 2, when: 's.phase === "stand" && s.held > 1.5' },
+];
+const SHOTS_NOW = rowArg === 'rest' ? REST_SHOTS : rowArg === 'follow' ? FOLLOW_SHOTS : rowArg === 'dark' ? DARK_SHOTS : SHOTS;
 
 const browser = await chromium.launch();
 const ORIENTS = [
@@ -76,7 +91,7 @@ let bad = 0;
 for (const o of ORIENTS) {
   const ctx = await browser.newContext({ viewport: o.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
-  await ctx.addInitScript(([s, d, row]) => { globalThis.__GAIT_SLOT = s; if (row === 'rest') globalThis.__GAIT_ROW = row; try { localStorage.setItem('sloth_difficulty', d); localStorage.setItem('sloth_wayside_off', '1'); } catch { /* none */ } }, [slot, setting, rowArg ?? '']);
+  await ctx.addInitScript(([s, d, row]) => { globalThis.__GAIT_SLOT = s; if (row === 'rest' || row === 'dark') globalThis.__GAIT_ROW = row; try { localStorage.setItem('sloth_difficulty', d); localStorage.setItem('sloth_wayside_off', '1'); } catch { /* none */ } }, [slot, setting, rowArg ?? '']);
   await ctx.route(/\/src\/main\.tsx(\?.*)?$/, async (r) => {
     const resp = await r.fetch();
     r.fulfill({ response: resp, body: `import "/tools/engine/gaitBoot.ts";\n${await resp.text()}` });
