@@ -71,6 +71,12 @@ export interface PieceHost {
    */
   frame(box: FocusBox): void;
   /**
+   * THE CAMERA IS SHOWING SOMETHING this step (a giant's look back along its path, its head turned to him, its stamp): a moment to
+   * watch. The guide keeps its asides and its chatter off the screen until it is over, as at any reveal, and says them after
+   * (DotGuide.tsx hushReveal); a warning still comes. Asked again every step it lasts, as `focus` is
+   */
+  show(): void;
+  /**
    * set him down at (x, feet y) with nothing lost, as a soft fall does (a short safe time, the view cut to him, every crumbled platform
    * whole): a giant's stamp knocks him back to its last firm print (gait.ts). Never a heart
    */

@@ -13,7 +13,7 @@
  * wants it faster makes it taller or its steps quicker. Nothing here rolls or keeps time: every pose is read from the gait's own
  * state. No stage id, world number, seed or x.
  */
-import { FOOT_HALF, GAIT_REST, beatOfGait, bodyBefore, gaitX, headUp, lying, strideNow, tallOf, type GaitDef } from './gait.ts';
+import { FOOT_HALF, GAIT_REST, HERO_DRAWN, beatOfGait, bodyBefore, gaitX, headUp, lying, noseMark, strideNow, tallOf, type GaitDef } from './gait.ts';
 import type { GaitRun } from './pieces/gaitPiece.ts';
 import type { PieceLayer } from './stagePiece.types.ts';
 
@@ -68,6 +68,22 @@ export function seatFaults(defs: readonly GaitDef[], lines: ReadonlyArray<{ id: 
   return bad;
 }
 
+/**
+ * THE DRAWN BOX of a giant whose lead foot stands at `lead` (world x: its left and right, written into `out`): everything drawGait and
+ * its falling foot's shadow can paint lies inside it, in every pose (walking, a foot reaching a stride on, its head out ahead or
+ * swung round, a stamp's dust, lying down), with DARK_PAD to spare. What "out of the view" means for one that comes out of the dark or
+ * goes into it (gait.ts GaitDef.fromDark, intoDark): gaitDark.test.ts holds every coordinate the drawer paints to it.
+ *   ahead    its head hangs up to 0.6 of its height past its lead, a stamp's dust a little less, the foot in the air a stride and its claws
+ *   behind   its hindmost foot stands up to three strides and its body's length (`hind`) back; its rump and tail end short of that
+ */
+export const DARK_PAD = 24;
+export function gaitSpan(def: Pick<GaitDef, 'dir' | 'stride'>, tall: number, hind: number, lead: number, out: { x0: number; x1: number }): { x0: number; x1: number } {
+  const fore = lead + def.dir * (0.8 * tall + DARK_PAD), aft = lead - def.dir * (hind + 3 * def.stride + 0.4 * tall + DARK_PAD);
+  out.x0 = Math.min(fore, aft);
+  out.x1 = Math.max(fore, aft);
+  return out;
+}
+
 const INK = '#1c2721', INK_FAR = '#141c18', BELLY = '#243229', RIM = 'rgba(126, 226, 196, 0.5)', CLAW = '#d8d2b6', SNOUT = '#3a4a40';
 /** how long a stamp's dust and a spared miss's rumble lines show (s) */
 const DUST_S = 0.7;
@@ -90,6 +106,9 @@ export interface GaitLook {
   turn: number;
   back: number;
   sniff: number;
+  /** NOSE TO NOSE (gait.ts GaitClosing.nose): how far its head has come down over the mark (0 not at all .. 1 its nose a hand over
+   *  him): down as its last foot lands, there through its stand, its tell and its sniff, up again on its first step on */
+  nose: number;
   /** the way the tell swings its head: toward him */
   toHim: 1 | -1;
   /** s since its last stamp landed, and since its last spared miss */
@@ -99,13 +118,22 @@ export interface GaitLook {
   down: number;
   breath: number;
 }
-export const newLook = (): GaitLook => ({ at: NaN, feet: [0, 0, 0, 0], lift: [0, 0, 0, 0], shoulder: 0, hip: 0, up: 0, turn: 0, back: 0, sniff: 0, toHim: 1, dust: Infinity, rumble: Infinity, down: 0, breath: 0 });
+export const newLook = (): GaitLook => ({ at: NaN, feet: [0, 0, 0, 0], lift: [0, 0, 0, 0], shoulder: 0, hip: 0, up: 0, turn: 0, back: 0, sniff: 0, nose: 0, toHim: 1, dust: Infinity, rumble: Infinity, down: 0, breath: 0 });
 
 /** a sleeping giant breathes in and out once in this many seconds */
 export const BREATH_S = 4.4;
 /** lying, its paws are tucked this far ahead of the joint they hang from (a share of how tall it stands): the forepaws out under its
  *  chin, the hind paws folded in beside its belly */
 const TUCK = { front: 0.2, hind: 0.13 } as const;
+
+/** NOSE TO NOSE: the gap between its nose and the top of his head through the hold, "a hand" (px), and in its sniff (a touch) */
+export const NOSE_HAND = 0.2 * HERO_DRAWN, NOSE_TOUCH = 3;
+/** where its head hangs over the mark through the hold (world px; `y` up from its floor; `r` the head's size): its snout over the
+ *  mark, its underside a hand above his head. The drawer's pose, the view's frame and the tests read this one place */
+export function noseHead(def: Pick<GaitDef, 'x' | 'dir' | 'far' | 'stride'>, tall: number): { x: number; up: number; r: number } {
+  const r = S.head * tall;
+  return { x: noseMark(def) - def.dir * r, up: HERO_DRAWN + NOSE_HAND + 0.74 * r, r };
+}
 
 /** how long its head takes to swing into a stop's own pose and out of it again (s) */
 const SWING_S = 0.4;
@@ -140,6 +168,13 @@ export function gaitLook(r: GaitRun, t: number, heroX: number): GaitLook {
   const inStop = s.phase === 'stop' ? Math.max(0, Math.min(1, s.t / SWING_S, (s.stopLen - s.t) / SWING_S)) : 0;
   L.back = b?.kind === 'look' ? inStop : 0;
   L.sniff = s.phase === 'sniff' ? Math.min(1, s.t / 0.5) : b?.kind === 'sniff' ? inStop * 0.45 : 0;
+  // (NOSE TO NOSE: its head comes down over the mark as its script's last foot lands, and lifts on its first step on. Read from the
+  //  script's own place, so a tell and a stamp in its stand come back to the same pose with no jump)
+  L.nose = 0;
+  if (def.closing?.nose) {
+    const over = s.beat >= set.beats.length, lastStep = s.phase === 'walk' && s.beat === set.beats.length - 1 && !!b && !b.half && s.step === b.steps - 1 && stride > 0 && lead + d * stride === def.x + d * def.far;
+    L.nose = lastStep ? ease : s.phase === 'stop' && s.beat === set.beats.length - 1 ? 1 : over && (s.phase === 'stand' || s.phase === 'tell' || s.phase === 'stamp' || s.phase === 'sniff') ? 1 : s.phase === 'off' && s.step === 0 ? 1 - ease : 0;
+  }
   L.toHim = heroX >= L.shoulder ? 1 : -1;
   L.dust = t - r.stampAt;
   L.rumble = t - r.sparedAt;
@@ -257,10 +292,19 @@ export function drawGait(ctx: CanvasRenderingContext2D, layer: PieceLayer, r: Ga
   // (a look back: its head swung right round over its shoulder, level, the way it came)
   const backX = neckX - d * 0.12 * tall, backY = neckY - 0.02 * tall;
   let hx = fwdX + (backX - fwdX) * L.back, hy = fwdY + (backY - fwdY) * L.back;
+  // (NOSE TO NOSE: down over the mark, its nose a hand above his head; its sniff brings it down to him, a touch)
+  if (L.nose > 0) {
+    const H = noseHead(r.def, tall);
+    hx += (H.x - hx) * L.nose;
+    hy += (y - H.up - hy) * L.nose;
+  }
   hx += (himX - hx) * L.turn;
   hy += (himY - hy) * L.turn;
-  hy += L.sniff * (y - hr * 0.75 - hy);
-  hx += L.sniff * d * 0.04 * tall;
+  if (r.def.closing?.nose) hy += L.sniff * (NOSE_HAND - NOSE_TOUCH);
+  else {
+    hy += L.sniff * (y - hr * 0.75 - hy);
+    hx += L.sniff * d * 0.04 * tall;
+  }
   const face = L.turn > 0.5 ? L.toHim : L.back > 0.5 ? -d : d;
   ctx.strokeStyle = INK;
   ctx.lineWidth = hr * 1.45;
@@ -303,6 +347,22 @@ export function drawGait(ctx: CanvasRenderingContext2D, layer: PieceLayer, r: Ga
     }
     ctx.stroke();
   }
+  ctx.restore();
+}
+
+/**
+ * THE MARK a nose-to-nose closing's giant comes to (gait.ts noseMark; a STAND-IN for its painted art): a ring of pale pebbles on the
+ * floor between two of its prints, as wide as the room he has there. `lit`: he stands on it and his hold counts
+ */
+export function drawMark(ctx: CanvasRenderingContext2D, x: number, y: number, room: number, lit: boolean): void {
+  ctx.save();
+  ctx.strokeStyle = lit ? 'rgba(170, 240, 215, 0.9)' : 'rgba(216, 210, 182, 0.6)';
+  ctx.lineWidth = 3;
+  ctx.setLineDash([5, 9]);
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.ellipse(x, y - 4, room, 7, 0, 0, Math.PI * 2);
+  ctx.stroke();
   ctx.restore();
 }
 

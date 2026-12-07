@@ -1,0 +1,20 @@
+
+3-3 (the says row) normal Tips: he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.1  x 3970  "Dot pats her pouch again. She does that whenever it gets darker."
+     22.9  x 3970  (no card)
+     43.1  x 4023  "DotToy row: the level's own teach line.Tap here when you've read it. I'll wait!"
+       49  x 5217  "Dot+1Toy row: the level's own teach line.Tap here when you've read it. I'll wait!"
+     49.2  x 5257  "Dot+2Toy row: the level's own teach line.Tap here when you've read it. I'll wait!"
+     49.6  x 5337  "Dot+3Toy row: the level's own teach line.Tap here when you've read it. I'll wait!"
+     58.1  x 5440  "Dot+2Toy row: the level's own teach line.Tap here when you've read it. I'll wait!"
+     58.3  x 5440  "Dot+1Toy row: the level's own teach line.Tap here when you've read it. I'll wait!"
+     58.7  x 5440  "DotToy row: the level's own teach line.Tap here when you've read it. I'll wait!"
+       71  x 5440  (no card)
+  THE ENGINE SAID 4 lines, 2 of them story lines the stage lays:
+    Dot at 49.2 s (x 5253): "Toy row: the first story line, said past the wall." -> NEVER ON THE CARD
+    Pokey at 49.6 s (x 5333): "Toy row: the second story line, right after it." -> NEVER ON THE CARD
+
+FAIL: 2 fault(s)
+EXIT 1
+Sun Dec  6 20:13:30 EST 2026

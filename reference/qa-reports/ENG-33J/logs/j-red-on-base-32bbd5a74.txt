@@ -1,0 +1,76 @@
+RED ON THE BASE: reference/qa-reports/ENG-33J/red-on-base.test.ts.txt run as src/game/_red.test.ts in a clean worktree of 32bbd5a74; Sun Dec  6 20:14:54 EST 2026
+32bbd5a74
+TAP version 13
+# Subtest: a WAITING body is not drawn before he comes to its stretch (its place in the middle of the view)
+not ok 1 - a WAITING body is not drawn before he comes to its stretch (its place in the middle of the view)
+  location: '/tmp/claude-0/s/109305067036/scratchpad/wt-red/src/game/_red.test.ts:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    phase, has a body, paths painted in 90 frames
+    + actual - expected
+    
+      [
+        'wait',
+    +   true,
+    +   3960
+    -   false,
+    -   0
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'wait'
+    1: false
+    2: 0
+  actual:
+    0: 'wait'
+    1: true
+    2: 3960
+  operator: 'deepStrictEqual'
+  stack: |-
+# Subtest: a body past its stretch's end walks off and is not drawn once it is out of the view
+not ok 2 - a body past its stretch's end walks off and is not drawn once it is out of the view
+  location: '/tmp/claude-0/s/109305067036/scratchpad/wt-red/src/game/_red.test.ts:34:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    phase, has a body, and its lead (600) walked on out of the view 300..1500 with its head's reach
+    + actual - expected
+    
+      [
+    +   'rest',
+    +   true,
+    -   'gone',
+        false,
+    -   true
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'gone'
+    1: false
+    2: true
+  actual:
+    0: 'rest'
+    1: true
+    2: false
+  operator: 'deepStrictEqual'
+  stack: |-
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+EXIT 1
+
+GREEN AFTER: the same file on the working tree of t-eng-33j (code as pushed at 6184bfcf4); Sun Dec  6 20:14:55 EST 2026
+ok 1 - a WAITING body is not drawn before he comes to its stretch (its place in the middle of the view)
+ok 2 - a body past its stretch's end walks off and is not drawn once it is out of the view
+# tests 2
+# pass 2
+# fail 0
+EXIT 0

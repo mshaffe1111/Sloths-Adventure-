@@ -72,12 +72,12 @@ export interface Giant extends Omit<GaitDef, 'id' | 'y' | 'closing' | 'after'> {
   /**
    * ONE BODY, MORE STRETCHES: the stretches this same giant walks after its first, in order (gait.ts GaitDef.after). Each says only
    * what is its own: HIS stretch (`from`, `to`), how far it walks (`far`), and, where they differ from the stretch before, its
-   * settings; `sleeps`, `band`, `prints`, `firmEvery` and a `closing` (the last stretch only) as on any giant. Where it starts is not
+   * settings; `sleeps`, `band`, `prints`, `firmEvery`, and a `closing` or `intoDark` (the last stretch only) as on any giant. Where it starts is not
    * written: it gets up where the stretch before left it (that one's `x` and `far`), the same way, floor, stride and beat
    */
   then?: GiantNext[];
 }
-export interface GiantNext extends Pick<GaitDef, 'from' | 'to' | 'far' | 'band' | 'prints' | 'firmEvery' | 'sleeps'> {
+export interface GiantNext extends Pick<GaitDef, 'from' | 'to' | 'far' | 'band' | 'prints' | 'firmEvery' | 'sleeps' | 'intoDark'> {
   normal?: GaitDef['normal'];
   easy?: GaitDef['easy'];
   closing?: Giant['closing'];
@@ -183,14 +183,15 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
         if (!c) return {};
         const wall = pid++;
         platforms.push({ id: wall, x: c.wall.x0, y: c.wall.top, width: c.wall.x1 - c.wall.x0, height: floor - c.wall.top, type: 'solid', style: 'moss_stone' } as Platform);
-        return { closing: { sniff: c.sniff, steps: c.steps, out: c.out, wall } };
+        return { closing: { sniff: c.sniff, steps: c.steps, out: c.out, wall, ...(c.nose ? { nose: true as const } : {}) } };
       };
       let last: GaitDef = { ...row, id: gaits.length + 1, y: floor, ...wallOf(closing) };
       gaits.push(last);
       // (ONE BODY: each next stretch starts where the one before it ends, and is told whose body it is)
       for (const n of then ?? []) {
         const { closing: c, normal, easy, ...own } = n;
-        const { trail: _t, sleeps: _s, band: _b, prints: _p, firmEvery: _f, closing: _c, ...kept } = last;
+        // (the dark is each stretch's own word too: only a body's FIRST stretch comes out of it, only its last goes into it)
+        const { trail: _t, sleeps: _s, band: _b, prints: _p, firmEvery: _f, closing: _c, fromDark: _d, intoDark: _i, ...kept } = last;
         last = { ...kept, ...own, normal: normal ?? last.normal, easy: easy ?? last.easy, id: gaits.length + 1, after: last.id, x: last.x + last.dir * last.far, ...wallOf(c) };
         gaits.push(last);
       }
