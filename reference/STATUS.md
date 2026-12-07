@@ -26,7 +26,7 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
 - LIVE: 0.10.6 "Down into the dark" (3-1 + 3-2). PR #82 merged by Matt 8:36 PM Sat, merge 2c2a49d65; publish run 47594012523 SUCCESS
   9:56 PM; gh-pages be2d7334c; APK v0.10.6-51 on Releases (all CHECKED by gh api). NOT CHECKED: the live page (no github.io from here).
   Matt's handoff doc ticked 5:09 PM Sun (live version, the 0.10.6 line, next = 3-3, Mon 6 PM).
-- LANES 3 of 4 (each looked at every 30 min; next check-in 5:40 PM, trig_01EkvfPGpxsW7v1hdcnr77uc):
+- LANES 4 of 4 since 7:49 PM (each looked at every 30 min; next check-in 5:40 PM, trig_01EkvfPGpxsW7v1hdcnr77uc):
   1. ENG-33C session_01FhBbYJpdNyuQHWv4gSem1g (Fable 5.2 high), t-eng-33c from t-eng-33b cd75daf6d: main 2c2a49d65 merged in (4
      known conflicts: glow x3 = main's shipped fix; gates.yml = both), the full set on GitHub (candidate.yml), "HOW 3-3 USES THE
      PIECES" page, frozen. Merge pushed by 6:30; checkpoint (all but seedlists green) ~7:15; final ~8:30; hard stop 9:00 PM.
@@ -119,6 +119,13 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   t-eng-33j; plan 8:15, code 9:00, proof 9:45, hard stop 10:30 PM. 33G lays the FALLBACK now: body 1's rhythm stretch `sleeps` (he
   passes a sleeping giant, never a standing one), body 3 +1,070 px; push + FINAL by its 9:50 PM hard stop; the switch to 33J/33I is a
   later data job. Engine queue: 33H (bubble) -> 33I (nose to nose) on the 33C-F session; 33J on the SPLIT31 session.
+  7:49 PM: ENG-33H CAUSE (CHECKED by it on the page): a stage's own story line is made with the race-end wait (9 s, dotLines.ts:181/198),
+  and waits behind an unread card held 3x its reading time (dotGuide.ts:286/338: the wall's teach line was still up at 26.8 s), then the
+  8 s / 30 s gaps: dropped unseen. Not the level's data. Fix GO (stage's own story lines only: wait like teach lines, follow as a scene,
+  an unread card that had its reading time gives way; the giant raises the camera moment at its look-back/tell so asides wait); report
+  must LIST every shipped stage whose own story lines now show where dropped before. ENG-33J: the SPLIT31 session may push only its own
+  branch (it said so and stopped: right) -> NEW session session_01FhBbYLiDihMisxB8utP3hc (Fable 5.2 high, engine-fable), branch
+  t-eng-33j from 32bbd5a74. LANES NOW 4 of 4: engine (33H -> 33I), DIRECT-33G, SPLIT31 (SPLITROLLED only), ENG-33J.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
