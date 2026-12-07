@@ -140,6 +140,11 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   list only while a workflow really runs `rolledplan.ts --run`; a test file in no CI run still fails: not a loosening. Its run
   47723775933: plan jobs green, rolled 2 of 9 running, 7 queued (runners). 33G not pushed yet (its runs going; hard stop 9:50 PM).
   Next check-in ~8:38 PM.
+  8:11 PM: ENG-33J code pushed 8:11 (t-eng-33j 6184bfcf4; REPORTED): fromDark/intoDark; played both shapes and settings: most giants in
+  view 1, none appeared or went in view, all three 'gone', wall broken; bots 7 tiers 0 misses/stamps/knocks/stuck; 94/94 gait tests.
+  A level must know: the next body waits until the last is out of view (he waits ~6-10 s or passes under it); a closing's `from` ~2
+  sideways screens before its x. Found, not its: every piece culls with v.w / v.zoom though view.w is world px (over-draws sideways
+  ~450 px; nothing wrong on screen) -> engine follow-up. The after-wake foot: asked again (its queue).
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
@@ -153,7 +158,7 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
    drawImageScreens 6.90 of 7.5 (watch); funcheck's 22 World 1 reds and validate/world1's 12 (old, named in PR #82); COV31's docs-only
    97d190d5c to land with the next engine merge; creep + ocelot unpriced when 3-2's draft is listed; no bot waits out a spore cloud;
    Easy reads harder than Normal at a puff-lit rim (2.32 vs 1.97 bits); engine job 5 (lay closes the way down on 11 of 172 raw seeds);
-   tower wall squares have no ring; drawBranchArt; a 'say after N misses' trigger for 3-3's line 3 ("Its feet are loud..."), approved, not laid.
+   tower wall squares have no ring; drawBranchArt; pieces cull with v.w / v.zoom though PieceHost.view.w is world px (engine.ts:802-807, :1445; ENG-33J, over-draw only); a 'say after N misses' trigger for 3-3's line 3 ("Its feet are loud..."), approved, not laid.
 
 ## Scoreboard (RULES: levels live / hours per level / dollars per level)
 - World 3 levels live: 2 of 9 (3-1, 3-2; 0.10.6). 3-2, built direct as data: about 2.2 h of builder time (DIRECT-32, 12-04). 3-1, on
