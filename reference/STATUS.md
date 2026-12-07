@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 1:04 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 1:05 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (morning: 2026-12-07-morning.md; earlier days beside it).
@@ -30,20 +30,23 @@ Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (m
 - 0.10.7 as frozen (7618745fe, run 47860755712 green 29/29) does NOT ship. After ENG-33Q: re-freeze 4 (merge t-eng-33q --no-ff), the
   full candidate run, the lead plays it as a new player and by the rule both ways, Matt's link rebuilt, Matt plays, "push".
 
-## Lanes (1:00 PM): 3 working, 1 stopping
+## Lanes (1:05 PM): 3 working (ENG-33Q, ENG-34A-2; REL-33 on hold)
 - ENG-33Q session_01FhBbYNVtcf4xLAgeN3qyqy (Opus high, tags engine), base release-0.10.7 ad36ad591, branch t-eng-33q [skip ci].
   CHECKPOINT 1 (plan + before/after stills of the cue) by 2:15 PM; push 4:30 PM; hard stop 5:15 PM. Started 12:59 PM.
 - REL-33 session_01FhBbYNsnVYeNjsit3kqNV4 (Opus xhigh): told 12:59 PM: on hold, no pushes, no PR; waits for re-freeze 4.
 - ENG-34A-2 session_01FhBbYMbJGg96fMW6QeE9bD: inStep's reach FIXED c25492ded (bar pads only); 1:04 PM CHECKED by the lead: padRide.test
   27/27 on it. ACCEPTED. Running inspect + lock + importers; report by 4:00 PM; stop 5:00. (3-4's pieces; not in 0.10.7.)
-- ENG-THUMB-2 session_01FhBbYMng8eDF3JBVQF65Jr: told 12:59 PM to STOP after its re-run on 1945cc193 (usage goes to 3-3): one report
-  to t-eng-thumb naming green, red and the follow-on work (groups B/C, snapGo:6120), by 2:00 PM. NOT mergeable until a follow-on job.
+- ENG-THUMB-2: STOPPED 1:05 PM and archived 1:05 PM ($22.24, ~2.0 h). Final push t-eng-thumb 0f87fe6ca (CHECKED ls-remote; code head
+  1945cc193, nothing in src/tools after it). NOT MERGEABLE. REPORTED: thumb toys red->green; lureBots 8/8; snapRide fixed; calibration
+  re-recorded, no verdict changed (child Normal 3.3 vs 3.4); lock 102/102. 12 still red (none on base), named in its REPORT.md:
+  group C darkBots:220, cageBot:56, hopJudged:752/823; group B darkBots:259/461, gaitBots:81, padRide:84, riverRide:285, wheelBoard:115,
+  wheelStepOff:96; wheelRide:26 a NEW case (top kid normal v2 left a bucket), not traced; snapGo's flee test reads p.x. The follow-on job.
 - ENG-34B-2: DONE and stopped 12:51 PM (8d8937ce).
 - USAGE: the account's seven-day limit reads "allowed_warning" (resets Wed 12-09 2 AM ET). No new lanes beyond ENG-33Q; no advisor calls.
 
 ## Next, in order
 1. 2:15 PM: ENG-33Q's checkpoint: read the plan, look at the stills; show Matt the cue pictures (pictures before big screen changes).
-2. ~2:00 PM: ENG-THUMB-2's last report; read it; archive the session. ~4:00 PM: ENG-34A-2's push; open it.
+2. ~4:00 PM: ENG-34A-2's report; open it.
 3. 4:30 PM: ENG-33Q's push: read the diff (engine first, then 3-3's data), run its new-player bot myself, the lock.
 4. REL-33: re-freeze 4 and the full candidate run on the new head (~1 h). The lead plays the built page as a NEW player and by the
    rule, upright and sideways; rebuilds and republishes Matt's link (artifact 6f9a6a43...). Tell Matt by about 7 PM.
