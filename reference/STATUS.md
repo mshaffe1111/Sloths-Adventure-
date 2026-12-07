@@ -68,6 +68,14 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   6:43 PM check: 33D local proof done (lock 102/102 x2, drawcheck PASS, 311/312 + 1 todo; pieces page ENG-33D/PIECES.md); run 47716115085
   running; the camera goes on t-eng-33e from 53551017b (no code push to 33d). 33G's diff (CHECKED): level33.ts, registry, its test, the
   stagePlan row only. SPLIT31 run 2 (47715722105) queued since 6:21 PM behind the other runs. Next check-in ~7:14 PM.
+  7:10 PM check: ENG-33E local proof ACCEPTED (t-eng-33e code c758ecb8e: lock 102/102 x2, drawcheck alone both ways PASS, 316 tests
+  0 fail, REPORTED by it; the lead looked at the upright follow stills f1/f3 and grepped: host.frame only at gaitPiece.ts:279, camFrame
+  only engine.ts:793, so the camera's new holds touch only giant levels; the 1-1/3-2 trace dropped). Trades logged: Pokey ~53 px while
+  following; its head never seen from behind. 33G pushed 2658abd94: five lines verbatim + the blurb; line 3 (after 3 misses) has no
+  piece -> engine follow-up. RULING 7:10 PM: 33G merges t-eng-33e NOW (not after its run) and switches to one body + lying rest, then
+  bots, list, lock, drawcheck, reshoot. 33E meanwhile shoots 3-3's real level upright (floor place while following; the toy's floor sat
+  at 0.56 with rock under). Run 47718974254 (c758ecb8e) is the one FINAL for 33D+33E. The lead tried to cancel the superseded runs
+  (33D's 47716115085, 33G's 47719692084) to free GitHub's ~20 runners: refused by the session's permission check; left running.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
@@ -81,7 +89,7 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
    drawImageScreens 6.90 of 7.5 (watch); funcheck's 22 World 1 reds and validate/world1's 12 (old, named in PR #82); COV31's docs-only
    97d190d5c to land with the next engine merge; creep + ocelot unpriced when 3-2's draft is listed; no bot waits out a spore cloud;
    Easy reads harder than Normal at a puff-lit rim (2.32 vs 1.97 bits); engine job 5 (lay closes the way down on 11 of 172 raw seeds);
-   tower wall squares have no ring; drawBranchArt.
+   tower wall squares have no ring; drawBranchArt; a 'say after N misses' trigger for 3-3's line 3 ("Its feet are loud..."), approved, not laid.
 
 ## Scoreboard (RULES: levels live / hours per level / dollars per level)
 - World 3 levels live: 2 of 9 (3-1, 3-2; 0.10.6). 3-2, built direct as data: about 2.2 h of builder time (DIRECT-32, 12-04). 3-1, on
