@@ -123,6 +123,9 @@ function footsteps(n: Numbers33): DirectLayout {
       walkers: [{ beat: FAR, prints: [-900, -816, -732], every: 0.9, easy: 1, moves: [{ stop: 3.5 }, { steps: 2 }, { stamp: true }] }],
       threads: [420, 820, 1180].map((x, i) => ({ ...thread(x, i), beat: { foot: FAR } })),
       flags: [{ x: 1000, floor: LEDGE }],
+      // (the first chamber is dark: one glowworm awake, the rest wake for a sloth who stands still, as 3-1 taught; the game's World 3 zones)
+      dark: [{ x0: 0, x1: 1300, floor: LEDGE, glows: [{ x: 250, y: LEDGE - 110, awake: true }, { x: 650, y: LEDGE - 130 }, { x: 1050, y: LEDGE - 110 }] }],
+      petals: [{ x: 500, floor: LEDGE, n: 2 }],
     },
     {
       name: '2 watch from the ledge', x0: 1300, x1: 2300,
@@ -133,6 +136,7 @@ function footsteps(n: Numbers33): DirectLayout {
       floors: [{ x0: 1300, x1: 2300, y: LEDGE, thin: 40 }, { x0: 1300, x1: 2300, y: FLOOR }],
       threads: [1650, 2050].map((x, i) => thread(x, i)),
       flags: [{ x: 2200, floor: LEDGE }],
+      petals: [{ x: 1600, floor: LEDGE, n: 2 }],
       giants: [follow],
       frogLines: [{ beat: BEAT_33, prints: FROGS.prints, slots: [...FROGS.slots], from: FROGS.from, scatter: { on: { past: SCATTER.past }, pool: SCATTER.pool, stay: 0 } }],
     },
@@ -142,18 +146,21 @@ function footsteps(n: Numbers33): DirectLayout {
       says: [{ x: 2450, text: LINES_33.warm, story: 'Dot' }],
       floors: [{ x0: 2300, x1: 3700, y: FLOOR }],
       threads: [2700, 3300].map((x, i) => thread(x, i)),
+      petals: [{ x: 2600, floor: FLOOR, n: 2 }, { x: 3300, floor: FLOOR, n: 1 }],
     },
     {
       name: '4 the frog line', x0: 3700, x1: 5000,
       floors: [{ x0: 3700, x1: 5000, y: FLOOR }],
       threads: [4100, 4600].map((x, i) => thread(x, i + 1)),
       flags: [{ x: 4300, floor: FLOOR }],
+      petals: [{ x: 4000, floor: FLOOR, n: 2 }, { x: 4700, floor: FLOOR, n: 1 }],
     },
     {
       name: '5 read it alone', x0: 5000, x1: 6600,
       floors: [{ x0: 5000, x1: 6600, y: FLOOR }],
       threads: [5400, 5900, 6350].map((x, i) => thread(x, i)),
       flags: [{ x: 6400, floor: FLOOR }],
+      petals: [{ x: 5300, floor: FLOOR, n: 1 }, { x: 5900, floor: FLOOR, n: 2 }],
     },
     {
       name: '6 breather', x0: 6600, x1: 9300,
@@ -162,6 +169,11 @@ function footsteps(n: Numbers33): DirectLayout {
       floors: [{ x0: 6600, x1: 9300, y: FLOOR }],
       hearts: [{ x: 8200, floor: FLOOR }],
       flags: [{ x: 8000, floor: FLOOR }],
+      // (the snail, in plain sight among its prints: "Some of those prints are very slow", finds.ts w3_snail)
+      finds: [{ x: 6900, floor: FLOOR, id: 'w3_snail' }],
+      // (a glowworm hollow past where it sleeps: the heart and the flag in its light, clear of both giants' bodies)
+      dark: [{ x0: 7750, x1: 9100, floor: FLOOR, glows: [{ x: 8050, y: FLOOR - 120, awake: true }, { x: 8450, y: FLOOR - 140, awake: true }, { x: 8850, y: FLOOR - 120 }] }],
+      petals: [{ x: 7200, floor: FLOOR, n: 2 }, { x: 8500, floor: FLOOR, n: 2 }],
     },
     {
       name: '7 the rhythm breaks', x0: 9300, x1: 12900,
@@ -169,6 +181,7 @@ function footsteps(n: Numbers33): DirectLayout {
       giants: [rhythm],
       threads: [9700, 10300, 10900, 11500].map((x, i) => thread(x, i)),
       flags: [{ x: 10100, floor: FLOOR }, { x: 12300, floor: FLOOR }],
+      petals: [{ x: 9500, floor: FLOOR, n: 2 }, { x: 10400, floor: FLOOR, n: 1 }, { x: 11200, floor: FLOOR, n: 1 }, { x: 11900, floor: FLOOR, n: 2 }],
     },
     {
       name: '8 under its belly', x0: 12900, x1: 16300,
@@ -176,6 +189,7 @@ function footsteps(n: Numbers33): DirectLayout {
       giants: [under],
       threads: [13600, 14300, 15000, 15800].map((x, i) => thread(x, i)),
       flags: [{ x: 14500, floor: FLOOR }],
+      petals: [{ x: 13200, floor: FLOOR, n: 1 }, { x: 13900, floor: FLOOR, n: 1 }, { x: 14800, floor: FLOOR, n: 1 }, { x: 15300, floor: FLOOR, n: 1 }, { x: 16000, floor: FLOOR, n: 1 }],
     },
     {
       name: '9 the circle closes', x0: 16300, x1: WIDTH,
@@ -189,7 +203,9 @@ function footsteps(n: Numbers33): DirectLayout {
       ],
       floors: [{ x0: 16300, x1: WIDTH, y: FLOOR }],
       giants: [closer],
-      flags: [{ x: 16700, floor: FLOOR }],
+      // (the last flag past the wall: only reached once the stamp has broken it)
+      flags: [{ x: 16700, floor: FLOOR }, { x: 18250, floor: FLOOR }],
+      petals: [{ x: 16400, floor: FLOOR, n: 1 }, { x: 17000, floor: FLOOR, n: 1 }, { x: 17600, floor: FLOOR, n: 1 }, { x: 18500, floor: FLOOR, n: 2 }, { x: 18950, floor: FLOOR, n: 1 }],
       threads: [16900, 17350, 17800].map((x, i) => ({ ...thread(x, i), look: 'dark' as const, fuse: 'wake', to: 'lit' as const })),
       fuses: [{ id: 'wake', x: 17350, y: FLOOR - 620, speed: 260, easy: 1.5, on: { near: 900, still: 1.5 } }],
       // (far back over the way out: two amber eyes open as he comes, and blink)
@@ -200,7 +216,8 @@ function footsteps(n: Numbers33): DirectLayout {
   //  stretch a flag is only where he comes back after a lost life: nothing on this level takes one, and its firm prints are his respawns)
   // (Easy: a heart by every flag that has none within reach already)
   if (n.flagHearts) for (const b of beats) for (const f of b.flags ?? []) if (!(b.hearts ?? []).some((h) => Math.abs(h.x - f.x) < 260)) (b.hearts ??= []).push({ x: f.x + 70, floor: f.floor });
-  return { width: WIDTH, height: HEIGHT, spawn: { x: 250, floor: LEDGE }, exit: { x: EXIT_X, floor: FLOOR }, beats };
+  // (the water line under the floors, the game's rule for every level: no gap shows it)
+  return { width: WIDTH, height: HEIGHT, spawn: { x: 250, floor: LEDGE }, exit: { x: EXIT_X, floor: FLOOR }, waterY: FLOOR + 50, beats };
 }
 
 export const LEVEL_33: DirectLevel = { id: '3-3', layouts: [{ normal: footsteps(NORMAL_33), easy: footsteps(EASY_33) }] };

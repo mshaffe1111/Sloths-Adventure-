@@ -367,7 +367,11 @@ test('the toy is a DEV fixture only, and no stage of the game lays a frog line o
   assert.ok(!generateAllLevels().some((l) => l.id === FROG_FIXTURE_ID));
   const kinds = PIECE_KINDS.map((k) => k.id);
   assert.ok(kinds.indexOf('beat-script') >= 0 && kinds.indexOf('beat-script') < kinds.indexOf('thread') && kinds.indexOf('beat-script') < kinds.indexOf('frog-line'), 'the walker steps before its readers');
-  for (const id of [...Object.keys(DIRECT_LEVELS), '1-1', '3-1', '6-3']) {
+  // (3-3, the giant's level (direct/level33.ts, DIRECT-33G), lays a frog line and a walker by its own data: it is held to laying them;
+  //  every other direct level and the sample lay none)
+  const s33 = generateStage({ ...generateAllLevels().find((l) => l.id === '3-3')!, unlocked: true }, 'normal');
+  assert.ok(s33.frogLines?.length && s33.walkers?.length, '3-3 lays its frog line and its walker');
+  for (const id of [...Object.keys(DIRECT_LEVELS).filter((d) => d !== '3-3'), '1-1', '3-1', '6-3']) {
     const st = generateStage({ ...generateAllLevels().find((l) => l.id === id)!, unlocked: true }, 'normal');
     assert.ok(!st.frogLines && !st.walkers, `${id} lays one`);
     for (const k of ['frog-line', 'beat-script']) assert.equal(PIECE_KINDS.find((q) => q.id === k)!.start(st, {} as never), null);

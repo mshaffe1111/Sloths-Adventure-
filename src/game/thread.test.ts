@@ -222,7 +222,11 @@ test('the toy is a DEV fixture only: outside a dev build its id is no stage, and
   assert.ok(!generateAllLevels().some((l) => l.id === THREAD_FIXTURE_ID));
   assert.ok(PIECE_KINDS.some((k) => k.id === 'thread'));
   // (a stage with none gets no piece: every direct level of the game, and a sample of the rest)
-  for (const id of [...Object.keys(DIRECT_LEVELS), '1-1', '3-1', '6-3']) {
+  // (3-3, the giant's level (direct/level33.ts, DIRECT-33G), lays threads, a fuse and an eye pair by its own data: it is held to laying
+  //  them; every other direct level and the sample lay none)
+  const s33 = generateStage({ ...generateAllLevels().find((l) => l.id === '3-3')!, unlocked: true }, 'normal');
+  assert.ok(s33.threads?.length && s33.fuses?.length && s33.eyes?.length, '3-3 lays its threads, its fuse and its eye pair');
+  for (const id of [...Object.keys(DIRECT_LEVELS).filter((d) => d !== '3-3'), '1-1', '3-1', '6-3']) {
     const st = generateStage({ ...generateAllLevels().find((l) => l.id === id)!, unlocked: true }, 'normal');
     assert.ok(!st.threads && !st.fuses && !st.eyes, `${id} lays one`);
     assert.equal(PIECE_KINDS.find((k) => k.id === 'thread')!.start(st, {} as never), null);
