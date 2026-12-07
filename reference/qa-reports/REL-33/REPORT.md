@@ -1,9 +1,17 @@
 # REL-33: release 0.10.7 candidate (3-3 "Footprints in a Circle")
 
-**NEXT STEP (9:33 AM ET Mon 12-07):** the 8:54 freeze (8d6bb7ddd) is RED: petals.test 'spread out' (3-3: 2140 px from 11950), found
-by its candidate run 47835689309 and reproduced here. Its checks are now a REHEARSAL only. The petal fix (t-direct-33s 22a53e4ba) is
-merged as beaeb78cd, NOT frozen. The re-freeze waits for the lead's GO-3 (ENG-33N, t-eng-33k b1d4f26e8, joins) or NO-3 at about 10:15.
-Commits pushed with [skip ci] start no candidate run. DRAFT: this page fills in as the steps finish.
+**NEXT STEP (9:50 AM ET Mon 12-07):** RE-FROZEN on the petal fix alone (the lead's NO-3: ENG-33N waits for the next release). The
+full set runs on this freeze's head: its candidate.yml run, plus the local checks 3-3's data can reach. The 8:54 freeze (8d6bb7ddd) was RED:
+petals.test 'spread out' (3-3: 2140 px from 11950), found by its candidate run 47835689309 and reproduced here; its checks were a
+rehearsal only. DIRECT-33S2's 111-file list did not include petals.test; the full set caught it (the lead's note). DRAFT: this page
+fills in as the steps finish.
+
+| Merge | Branch, hash | Merge commit | Result |
+|---|---|---|---|
+| 2b | origin/t-direct-33s 22a53e4ba (DIRECT-33S3: the petal at 11950 moved to 12200; the only src change since 289a5417c) | beaeb78cd | clean. tsc EXIT 0; petals 3/3, levels 13/13, directLevel33 16/16 (each matches its file's test() count); registrycheck PASS (292 s); lock vs main 101/102, 3-3 only; vs merge 2: 3-3 `collectibles` only (`logs/checks-2b-beaeb78cd.txt`, `logs/lockdiff-*-2b-beaeb78cd.txt`) |
+
+ENG-33N (t-eng-33k b1d4f26e8) was tried and NOT merged (NO-3). Its trial on the candidate: a clean merge, tsc EXIT 0, storyDoor + ciTests
+6/6, lock identical to merge 2's (102/102) (`logs/eng-33n-trial/`).
 
 Brief: `reference/handoffs/briefs-1207/rel-33.txt` on origin/ccr-30301e37-pzupmq. Branch `release-0.10.7`, cut from origin/main
 2c2a49d65 (PR #82, release-0.10.6).
