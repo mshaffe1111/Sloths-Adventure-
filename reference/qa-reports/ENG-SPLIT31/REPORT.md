@@ -1,8 +1,8 @@
 # ENG-SPLIT31: a slow seed list's check runs in parts, no seed-list job over 40 min
 
-**EXACT NEXT STEP (written 6:07 PM ET, Sun 12-06):** read candidate run 2 on this branch's head (the run this push starts: the same code as c402149c6,
-the cap at 50 and the re-balanced plan). All 7 `seedlists` jobs green and the slowest at most 29 min (x1.38 = 40 = 80% of 50): done,
-the lead merges when he chooses. Its result goes to the lead by message and into the "Run 2" line below in a words-only commit.
+**EXACT NEXT STEP (written 7:22 PM ET, Sun 12-06):** nothing is open on this job. The release session takes t-eng-split31 in (the lead's
+word, 5:52 PM: no PR from this lane). The proven head is 50d22751b: candidate run 47715722105 on it is green, 20 of 20 jobs, the slowest
+seed-list job 26.4 min under a 50-min cap. The commit after it adds only this page's lines and that run's log.
 Every claim is CHECKED (by ENG-SPLIT31, how) or REPORTED. Base: main 2c2a49d65. Branch: t-eng-split31. No game file touched, no
 list re-recorded, nothing a seed must pass changed.
 
@@ -42,8 +42,9 @@ list re-recorded, nothing a seed must pass changed.
 | A real part here | CHECKED | `seedlist 3-1 part 1/4: PASS (25 of 100 seeds, each clean on both settings; the whole-list checks ran here)`, 928 s (`logs/local-3-1-part1.txt`) |
 | tsc, generalitycheck | CHECKED | tsc clean at c402149c6; `generality check: 75 engine files (309 exempt under the engine folders), 26 literals, 26 known` `PASS` (`logs/tests-c402149c6.txt`) |
 | Run 1: candidate 47710567752 on 8fbcea52b | CHECKED (gh api) | the whole run green, 20 of 20 jobs. seedlists (1)-(7): 20.3, 25.7, 19.9, 14.8, 17.6, 22.2, 11.1 min. SLOWEST 25.7 (was 73-100). 3-1's parts: 18.4, 24.1, 18.4, 13.4 min, each `PASS (25 of 100 seeds ...)` (`logs/run1-47710567752.txt`) |
-| The cap | CHECKED | 25.7 x 1.38 = 35.5 min = 71% of 50 (45 would be 79%: no room for the next run's slowest) |
-| Run 2: on the cap's head | PENDING | started by this push; result by message to the lead, then here |
+| The cap | CHECKED | seedlists `timeout-minutes: 50`. Slowest job of either run 26.4 min x 1.38 = 36.4 min = 73% of 50 (the bar: at most 80%; run 1's slowest, 25.7, is 71%) |
+| Run 2: candidate 47715722105 on 50d22751b (the cap's head) | CHECKED (gh api) | the whole run green, 20 of 20 jobs. seedlists (1)-(7): 16.6, 19.2, 15.0, 26.4, 22.9, 14.5, 15.4 min. SLOWEST 26.4, under the 40-min bar. 3-1's parts: 14.6, 17.6, 13.7, 24.1 min (sum 70.0), each `PASS (25 of 100 seeds ...)`, the whole-list checks in part 1 only (`logs/run2-47715722105.txt`) |
+| Run 47714825428 on f91f7b3c9 | CHECKED | CANCELLED by my own next push (a report line) while its jobs were still queued: no seed-list job had started. Not a result |
 
 ## Found, not mine
 - `CI_LIST_MINUTES` carries each list's time from whichever runner its shard got, so entries are off by the runner's speed (run 1:
@@ -51,12 +52,16 @@ list re-recorded, nothing a seed must pass changed.
   full re-measure from one run would be as noisy. A tool that reads a run's logs into the table (median of several runs) would end it.
 - `tools/engine/libstage.test.ts`: NOT RUN to its end. I started it by mistake beside the four files in scope and STOPPED it by PID after
   18 min; it is not a fail and not a pass (it imports nothing I changed). Run 1's `rolled` job ran it on GitHub: green.
-- I did not open a pull request: a PR is a release, on Matt's word. The lead decides.
+- I did not open a pull request: the lead's word (5:52 PM), the release session takes the branch in.
+- `rolled` took 45.6 min on run 2 (30.5 on run 1) against its 60-min cap: 76%, and at +38% it would be cut. My tests add about 1 min to
+  it (seedlist.test.ts's real check in thirds). It needs the same cap review as seedlists, or a split; test shards ran 22-37 min with no cap.
+- methods/release.md step 4b on the lead's branch sums a shard from `--lists --shard i/n`: its lines may now be `id p/k`. `--shards --print`
+  prints each shard's lines and minutes.
 
 ## Learned
 - candidate.yml cancels the running run on every push to the branch: hold words-only commits until the run you need has finished.
 - A loop over lines that runs `npx` inside must not feed the lines on stdin: the child can swallow the rest and the job stays green.
 
 ## Hours and cost
-Session started 5:09 PM ET (get_session created_at); code and tests pushed 5:31 PM; run 1's seven seed-list jobs all green by 6:04 PM. get_session shows no cost
-figure for this session: REPORTED as unknown.
+Session started 5:09 PM ET (get_session created_at); code and tests pushed 5:31 PM; run 1 green 6:04 PM; run 2 green 7:21 PM (it waited
+about 25 min for runners). About 2 h 15 min on the clock, most of it the two runs. get_session shows no cost figure: REPORTED as unknown.
