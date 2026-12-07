@@ -3117,6 +3117,7 @@ export class GameEngine {
         p.vy = 0;
         p.grounded = true;
         p.invincibleTimer = Math.max(p.invincibleTimer, 1);
+        this.splashToLedge();
       } else if (river?.safe && !this.floodDeepRiver(river) && p.y > river.surfaceY + 8 && !this.isGameOver) {
         // a teaching river (2-1): a splash and back to the bank to try again, no life lost
         this.spawnWaterSplash(p.x, river.surfaceY);
@@ -3129,6 +3130,7 @@ export class GameEngine {
         p.vy = 0;
         p.grounded = true;
         p.invincibleTimer = Math.max(p.invincibleTimer, 1);
+        this.splashToLedge();
         // a rising teaching river (2-8) goes back down for the next try
         if (river.flood) this.floodAt.delete(river);
       } else if (river && p.y > river.surfaceY + 8 && !this.isGameOver) {
@@ -6185,6 +6187,31 @@ export class GameEngine {
   /** what the help ladder has done this run (the tests and the stills read it) */
   public helpState() {
     return { asking: this.helpAsking, grown: this.grown.slice(), paused: this.isPaused, on: !!this.help };
+  }
+
+  /**
+   * A splash in soft water (a teaching pool, a teaching river: no life on either setting) while a phrase counts in or plays: he is set on
+   * ITS listening ledge's middle, not the water's `back` spot, and the put-back hooks run (the phrase starts again on the first ONE after
+   * he steps off it; the pieces put back what his try changed). One rule for the player: fall during the song, start the song again from
+   * its ledge (the lead's ruling, ENG-34A, 11:16 AM ET 12-07; phrase.ts). Outside a phrase the splash is what it always was. Called just
+   * after a splash has set him on `back`.
+   */
+  private splashToLedge() {
+    const ledge = this.bar?.during(this.gameTime);
+    if (!ledge) return;
+    const p = this.player;
+    p.x = (ledge.x0 + ledge.x1) / 2;
+    p.y = ledge.floor;
+    // (the ledge may be far back: the view cuts to him there, as a soft fall's does, never a long pan)
+    const fr = framing(this.viewCssW, this.viewCssH, this.camera.viewportWidth);
+    this.camera.x = Math.max(0, p.x - this.camera.viewportWidth * FRAME.across);
+    this.camera.y = Math.max(0, p.y - this.camera.viewportHeight * travelFeet(fr.feetAt, towerLead(this.currentStage, this.mode)));
+    this.camCut = true;
+    this.camera.targetX = this.camera.x;
+    this.camera.targetY = this.camera.y;
+    this.camAnchorY = NaN;
+    this.bar!.putBack(p.x, p.y, this.gameTime);
+    if (this.pieces.length) respawnPieces(this.pieces, this.pieceHost);
   }
 
   /** Easy's soft fall on land (softOn): back on the last still ground he stood on, nothing lost. False when it does not apply */

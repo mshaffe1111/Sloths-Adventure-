@@ -83,7 +83,7 @@ test('LIANAS: laid swinging the bar on the tempo\'s lock, fitted to their neighb
     });
     // (two lianas closer than two swings: fitted at lay, each swings less, so they never meet: the engine's own rule)
     const L = barToyLayout(s);
-    L.beats[1].lianas = [{ x: 1165, top: BAR.floor - 410, bottom: BAR.floor }, { x: 1365, top: BAR.floor - 410, bottom: BAR.floor }];
+    L.beats[1].lianas = [{ x: 2865, top: BAR.floor - 410, bottom: BAR.floor }, { x: 3065, top: BAR.floor - 410, bottom: BAR.floor }];
     const close = lianasOf(lay(s, L).vines);
     assert.ok(close.every((v) => v.swingAmp! < TIMED.amp), `${s}: two lianas 200 px apart are fitted to each other at lay (${close.map((v) => v.swingAmp!.toFixed(3)).join(', ')})`);
   }
@@ -160,15 +160,15 @@ test('each row\'s check refuses a bad row, by name: the level is not laid', () =
   bad('a drip with no tempo', (L) => { delete L.tempo; L.beats[1].lianas = []; L.beats[3].caps = []; L.beats[0].ledges = []; }, /a drip on the bar needs the stage's tempo/);
   bad('a cap with no tempo', (L) => { delete L.tempo; L.beats[1].lianas = []; L.beats[2].drips = []; L.beats[0].ledges = []; }, /a lit cap on the bar needs the stage's tempo/);
   bad('a ledge with no tempo', (L) => { delete L.tempo; L.beats[1].lianas = []; L.beats[2].drips = []; L.beats[3].caps = []; }, /a listening ledge needs the stage's tempo/);
-  bad('a liana too short to swing', (L) => { L.beats[1].lianas![0].top = BAR.floor - 150; }, /the liana at x 1165: 150 px long/);
+  bad('a liana too short to swing', (L) => { L.beats[1].lianas![0].top = BAR.floor - 150; }, /the liana at x 2865: 150 px long/);
   bad('a drip whose tell is too short to read', (L) => { L.clocks = [{ ...DRIP_CLOCK, phases: [{ name: 'off', seconds: 4 * 0.7125 }, { name: 'warn', seconds: 2 * 0.7125 }, { name: 'on', seconds: 2 * 0.7125 }] }, CAP_CLOCK]; }, /tell|warn/);
-  bad('a drip over no floor', (L) => { L.beats[2].drips![0].x = 1200; }, /the drip at x 1200: no floor that stays at y 770/);
+  bad('a drip over no floor', (L) => { L.beats[2].drips![0].x = 1040; }, /the drip at x 1040: no floor that stays at y 770/);
   bad('a drip on a clock off the bar', (L) => { L.clocks = [{ ...DRIP_CLOCK, offset: 0.3 }, CAP_CLOCK]; }, /the clock 'toy-drip': its offset falls/);
   bad('a cap on a clock the level does not lay', (L) => { L.beats[3].caps![0].clock = 'nope'; }, /no clock named 'nope'/);
   bad('a cap that goes dark unwarned', (L) => { L.clocks = [DRIP_CLOCK, { ...CAP_CLOCK, phases: [{ name: 'off', seconds: 7 * 0.7125 }, { name: 'on', seconds: 0.7125 }] }]; }, /toy-cap/);
   bad('a cap off the beat', (L) => { L.beats[3].caps![1].shift = 0.3; }, /the lit cap at x \d+ \(clock 'toy-cap'\): its stagger/);
   bad('a ledge too narrow to listen on', (L) => { L.beats[0].ledges![0].x1 = BAR.ledge.x0 + 80; }, /80 px wide, under the 120 px/);
-  bad('a ledge over no floor', (L) => { L.beats[0].ledges![0] = { ...L.beats[0].ledges![0], x0: 1100, x1: 1300 }; }, /no floor that stays lies under the whole of it/);
+  bad('a ledge over no floor', (L) => { L.beats[0].ledges![0] = { ...L.beats[0].ledges![0], x0: 2800, x1: 3000 }; }, /no floor that stays lies under the whole of it/);
   assert.throws(() => layDirect(barCfg, barToyLayout('easy')), /a layout with a tempo is laid for a setting/, 'a tempo layout laid with no setting');
 });
 
@@ -233,8 +233,8 @@ test('THE SOFT FALL (the lead\'s ruling): on Easy a fall during a phrase puts hi
     while (!bar.phrase(ledge.id).listening && guard++ < 300) sim.frame({ right: true });
     while (bar.phrase(ledge.id).listening && guard++ < 600) sim.frame({ right: true });
     // (stand short of the gap a while, then walk into it)
-    while (sim.p.x < BAR.edges[0] - 120 && guard++ < 900) sim.frame({ right: true });
-    sim.wait(waitOff);
+    while (sim.p.x < BAR.pool.x0 - 120 && guard++ < 900) sim.frame({ right: true });
+    if (waitOff < 0) { const end = bar.phrase(ledge.id).end!; sim.wait(Math.max(0, end - gameTime(sim)) + 0.3); } else sim.wait(waitOff);
     const during = bar.phrase(ledge.id);
     const lives = (sim.e as unknown as { lives: number }).lives, hp = sim.p.hp;
     let fell = false;
@@ -255,10 +255,10 @@ test('THE SOFT FALL (the lead\'s ruling): on Easy a fall during a phrase puts hi
   }, pit);
   played('easy', (sim) => {
     // (he waits out the whole phrase short of the gap, then falls: no phrase plays, so the soft fall it always was: by the gap he left)
-    const { bar, ledge, lives, fell } = fallFrom(sim, ledge0Bars('easy') + 0.5);
+    const { bar, ledge, lives, fell } = fallFrom(sim, -1);
     assert.ok(fell, 'he fell');
     assert.equal(bar.phrase(ledge.id).start === null || gameTime(sim) >= bar.phrase(ledge.id).end!, true, 'no phrase was playing');
-    assert.ok(sim.p.x > ledge.x1 && sim.p.x < BAR.edges[0], `set back by the gap he fell at, not on the ledge (x ${Math.round(sim.p.x)})`);
+    assert.ok(sim.p.x > ledge.x1 && sim.p.x < BAR.pool.x0, `set back by the gap he fell at, not on the ledge (x ${Math.round(sim.p.x)})`);
     assert.equal((sim.e as unknown as { lives: number }).lives, lives, 'no life');
   }, pit);
   played('normal', (sim) => {
@@ -266,4 +266,42 @@ test('THE SOFT FALL (the lead\'s ruling): on Easy a fall during a phrase puts hi
     assert.ok(fell && sim.died, 'on Normal a fall in a pit is a life, phrase or none (RealPlay counts the life lost)');
   }, pit);
 });
-const ledge0Bars = (s: Setting) => BAR.ledge.bars * tempoBar(BAR_TEMPO, s === 'easy');
+
+test('THE SPLASH (the lead\'s ruling, 11:16 AM ET): in soft water during a phrase he is put back on ITS ledge, both settings, no life, the phrase not started, the hooks run; outside a phrase he is put back on the water\'s own spot, as ever', () => {
+  for (const s of SETTINGS) {
+    const into = (sim: RealPlay, waitOff: number) => {
+      const bar = barOf(sim)!;
+      const ledge = bar.ledges[0];
+      sim.safe = false;
+      let guard = 0;
+      while (!bar.phrase(ledge.id).listening && guard++ < 300) sim.frame({ right: true });
+      while (bar.phrase(ledge.id).listening && guard++ < 600) sim.frame({ right: true });
+      while (sim.p.x < BAR.pool.x0 - 120 && guard++ < 900) sim.frame({ right: true });
+      // (waitOff < 0: wait out the phrase, to its own end)
+      if (waitOff < 0) { const end = bar.phrase(ledge.id).end!; sim.wait(Math.max(0, end - gameTime(sim)) + 0.3); } else sim.wait(waitOff);
+      const during = (bar as import('./phrase.ts').BarRun).during(gameTime(sim));
+      let splashed = false;
+      for (let i = 0; i < 300 && !splashed; i++) {
+        const was = sim.p.x;
+        sim.frame({ right: true });
+        splashed = Math.abs(sim.p.x - was) > 60;
+      }
+      const x = sim.p.x, y = sim.p.y;
+      return { bar, ledge, during, splashed, x, y };
+    };
+    played(s, (sim) => {
+      const { bar, ledge, during, splashed, x, y } = into(sim, 0.2);
+      assert.ok(splashed && during?.id === ledge.id, `${s}: he splashed while the phrase played`);
+      assert.ok(Math.abs(x - (ledge.x0 + ledge.x1) / 2) < 1 && Math.abs(y - ledge.floor) < 1, `${s}: back on its ledge's middle (x ${Math.round(x)})`);
+      assert.deepEqual([bar.phrase(ledge.id).listening, bar.phrase(ledge.id).start], [true, null], `${s}: the put-back hook ran: listening, the phrase not started`);
+      assert.equal(sim.died, false, `${s}: no life`);
+    });
+    played(s, (sim) => {
+      const { bar, ledge, during, splashed, x } = into(sim, -1);
+      assert.ok(splashed && during === null, `${s}: he splashed with no phrase playing`);
+      assert.ok(Math.abs(x - (BAR.pool.x0 - 120)) < 1, `${s}: back on the water's own spot (x ${Math.round(x)}), not the ledge`);
+      assert.equal(bar.phrase(ledge.id).listening, false, `${s}: not on the ledge`);
+      assert.equal(sim.died, false, `${s}: no life`);
+    });
+  }
+});

@@ -32,12 +32,12 @@ for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
 /** where he is pinned and the frame to hold on (read in the page: `rd(id, shift)` a stage clock's read, `e` the engine) */
 const SHOTS = [
   { id: '1-ledge-and-liana-on-ONE', pin: 560, when: 'e.gameTime > 3 && (e.gameTime % e.pieceHost.bar.bar) < 1 / 30' },
-  { id: '2-at-the-lip-liana-out', pin: 960, when: 'e.gameTime > 3 && Math.abs(((e.gameTime / e.pieceHost.bar.bar) % 1) - 0.25) < 0.012' },
-  { id: '3-drip-tell', pin: 2860, when: '(r = rd("toy-drip", 0), r.phase === "warn" && r.u > 0.6)' },
-  { id: '4-drip-falling', pin: 2860, when: '(r = rd("toy-drip", 0), r.phase === "on" && r.into > 0.3 && r.into < 0.4)' },
-  { id: '5-caps-lit', pin: 4170, when: '(r = rd("toy-cap", 0), r.phase === "off" && r.u > 0.5)' },
-  { id: '6-caps-shiver', pin: 4170, when: '(r = rd("toy-cap", 0), r.phase === "warn" && r.u > 0.6)' },
-  { id: '7-caps-dark', pin: 4170, when: '(r = rd("toy-cap", 0), r.phase === "on" && r.u > 0.4)' },
+  { id: '2-at-the-lip-liana-out', pin: 2660, when: 'e.gameTime > 3 && Math.abs(((e.gameTime / e.pieceHost.bar.bar) % 1) - 0.25) < 0.012' },
+  { id: '3-drip-tell', pin: 4660, when: '(r = rd("toy-drip", 0), r.phase === "warn" && r.u > 0.6)' },
+  { id: '4-drip-falling', pin: 4660, when: '(r = rd("toy-drip", 0), r.phase === "on" && r.into > 0.3 && r.into < 0.4)' },
+  { id: '5-caps-lit', pin: 6070, when: '(r = rd("toy-cap", 0), r.phase === "off" && r.u > 0.5)' },
+  { id: '6-caps-shiver', pin: 6070, when: '(r = rd("toy-cap", 0), r.phase === "warn" && r.u > 0.6)' },
+  { id: '7-caps-dark', pin: 6070, when: '(r = rd("toy-cap", 0), r.phase === "on" && r.u > 0.4)' },
 ];
 
 const browser = await chromium.launch();
