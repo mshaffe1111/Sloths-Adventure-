@@ -202,8 +202,10 @@ export class GaitPiece implements StagePiece {
     // (the view's width is world px as the engine hands it: engine.ts pieceHost reads camera.viewportWidth, the canvas over the zoom)
     const v = host.view, left = v.x, right = v.x + v.w, S = gaitSpan(r.def, r.tall, r.hind, gaitX(r.def, r.s), this.span), k = r.link;
     k.unseen = S.x1 < left || S.x0 > right;
-    // (IT KEEPS TO HIM, every giant: how much of it is in his view)
-    k.shown = Math.max(0, Math.min(S.x1, right) - Math.max(S.x0, left));
+    // (IT KEEPS TO HIM, every giant: how much of its BODY is in his view, from its hindmost foot to its head's reach: its drawn box
+    //  is padded well past both (gaitSpan, for the dark), and 74 px of that padding in view showed him nothing of it on the stills)
+    const rear = rearmost(r), head = gaitX(r.def, r.s) + r.def.dir * 0.8 * r.tall;
+    k.shown = Math.max(0, Math.min(Math.max(rear, head), right) - Math.max(Math.min(rear, head), left));
     if (!r.def.fromDark || r.s.phase !== 'wait') return;
     // (and it does not come while the view is not yet HIS: he was just set down somewhere, a put-back or a respawn, and the view
     //  cuts to him after the step. It comes a moment later, from past the edge of the view he is then in)

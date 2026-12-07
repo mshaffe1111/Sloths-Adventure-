@@ -88,8 +88,8 @@ export const GAIT_REST = { lie: 1.6, rise: 1.4, low: 0.62 } as const;
 
 export type StopKind = 'sniff' | 'listen' | 'look';
 
-/** IT KEEPS TO HIM: it walks on again once this share of how tall it stands of its drawn box is back in his view (px: about its rump
- *  and its hind legs), so it does not stop and go at the view's edge */
+/** IT KEEPS TO HIM: it walks on again once this share of how tall it stands of its body (from its hindmost foot) is back in his view
+ *  (GaitLink.shown: its hind legs and its rump), so he sees what he follows and it does not stop and go at the view's edge */
 export const KEEP_IN = 0.45;
 /** THE RULE SAID AGAIN: the put-back on one stretch the line is said after first, and every how many more (2, 5, 8, ...) */
 export const REMIND = { first: 2, every: 3 } as const;
@@ -297,7 +297,8 @@ export interface GaitLink {
   unseen?: boolean;
   held?: boolean;
   back?: number;
-  /** IT KEEPS TO HIM (the piece says it each step, for every giant, with `unseen`): how much of its drawn box is in the view (px) */
+  /** IT KEEPS TO HIM (the piece says it each step, for every giant, with `unseen`): how much of its body, from its hindmost foot to
+   *  its head's reach, is in the view (px) */
   shown?: number;
   /** NOSE TO NOSE (the piece says it each step, for that closing alone): how far behind its hindmost foot his middle will be once
    *  the step it is about to take is down (px, the way it walks; under 0: he is ahead of that foot) */

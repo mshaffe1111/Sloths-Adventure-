@@ -8,7 +8,9 @@
  *   stopped ............ a second into a listen
  *   waits .............. (with `waits`) he is pinned far behind it: it walks on out of his view, then stands for him; the shot is as he
  *                        comes up and its rump is back in view (gait.ts KEEP_IN). On a build without it: the frame it stops out of view
- *   node tools/engine/hushshoot.mjs <outDir> <stage id> [normal|easy] [port] [waits]
+ *   card ............... (with `card=<words>`) no pin: his thumb holds the way on (the keys) from the start until Dot's card with those
+ *                        words is up, then lets go; the shot is the card on the screen
+ *   node tools/engine/hushshoot.mjs <outDir> <stage id> [normal|easy] [port] [waits|card=<words>]
  * Lessons and the wayside off so no card covers the art. No stage is named in this file: it is handed one.
  */
 import { spawn } from 'node:child_process';
@@ -34,7 +36,8 @@ for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
 /** the beat it is on, read in the page from its own state */
 const B = 'piece.runs[0].set.beats[s.beat % piece.runs[0].set.beats.length]';
 const SHOTS = [
-  { id: '1-walking', behind: 95, when: 's.phase === "walk" && !s.kept && s.feet >= 3 && s.t > 0.4' },
+  // (mid-walk with no stop coming within the announce: nothing over him)
+  { id: '1-walking', behind: 95, when: `s.phase === "walk" && !s.kept && s.feet >= 3 && s.t > 0.4 && (${B}.steps - s.step) * piece.runs[0].set.stepS - s.t > piece.runs[0].set.announce + 0.15` },
   { id: '2-announce', behind: 95, when: `s.phase === "walk" && !s.kept && ${B}.stop > 0 && (${B}.steps - s.step) * piece.runs[0].set.stepS - s.t < piece.runs[0].set.announce * 0.45` },
   { id: '3-stopped-listening', behind: 95, when: 's.phase === "stop" && s.t > 1.0' },
 ];
@@ -43,7 +46,8 @@ const WAITS = [
   { id: '4a-out-of-his-view', pinAt: 'piece.runs[0].feet.reduce((a, b) => Math.min(a, b)) - 0', fixed: true, when: 's.kept ? s.t > 1.2 : (s.phase === "stop" && (piece.runs[0].feet.reduce((a, b) => Math.min(a, b)) > window.__engine().camera.x + window.__engine().camera.viewportWidth + 40))' },
   { id: '4b-it-waits-for-him', walkUp: true, when: 's.kept && (piece.runs[0].link.shown ?? 0) > 60' },
 ];
-const SHOTS_NOW = extra === 'waits' ? WAITS : SHOTS;
+const CARD = extra?.startsWith('card=') ? extra.slice(5) : null;
+const SHOTS_NOW = extra === 'waits' ? WAITS : CARD ? [] : SHOTS;
 
 const browser = await chromium.launch();
 const ORIENTS = [
@@ -73,6 +77,24 @@ for (const o of ORIENTS) {
   for (let t = Date.now(); Date.now() - t < 20000; ) {
     if (!(await page.getByText(/This stage:/).count().catch(() => 0))) break;
     await sleep(500);
+  }
+  if (CARD) {
+    // (his thumb on the way on, the keys, until the card is up)
+    await page.keyboard.down('ArrowRight');
+    let up = false;
+    for (let t = Date.now(); Date.now() - t < 90000 && !up; ) {
+      up = !!(await page.getByText(CARD).count().catch(() => 0));
+      if (!up) await sleep(100);
+    }
+    await page.keyboard.up('ArrowRight');
+    await sleep(900);
+    const f = path.join(outDir, `hush-${stage}-${setting}-${o.id}-card.jpg`);
+    await page.screenshot({ path: f, type: 'jpeg', quality: 86 });
+    const px = await page.evaluate(() => Math.round(window.__engine().player.x));
+    console.log('shot', f, up ? 'CARD UP' : 'NO CARD (90 s)', 'pokey', px);
+    if (!up) bad++;
+    await ctx.close();
+    continue;
   }
   await page.evaluate(() => {
     const e = window.__engine();
@@ -134,5 +156,5 @@ for (const o of ORIENTS) {
 }
 await browser.close();
 vite.kill();
-console.log(bad ? `FAIL: ${bad} shot(s) or build(s) wrong` : `PASS: ${SHOTS_NOW.length * ORIENTS.length} stills, ${setting}`);
+console.log(bad ? `FAIL: ${bad} shot(s) or build(s) wrong` : `PASS: ${(CARD ? 1 : SHOTS_NOW.length) * ORIENTS.length} stills, ${setting}`);
 process.exit(bad ? 1 : 0);
