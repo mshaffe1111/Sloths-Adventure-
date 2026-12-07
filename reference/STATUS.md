@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 3:30 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 3:31 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (morning: 2026-12-07-morning.md; earlier days beside it).
@@ -66,6 +66,9 @@ Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (m
   back 40 times (by design), Dot's rule shown on the ledge and on his put-backs. Frames looked at (the sign, the closing, Stage Cleared).
   3:18 PM MATT'S LINK REPUBLISHED from d779ff6aa: artifact 6f9a6a43 version 1796674686-c152 (10 sent, 9 removed, 417 files; over
   1796655381-dc9e); build.py --published run.
+  3:30 PM REL-33 (REPORTED) on d779ff6aa: sayspage 3-3 PASS default + all, 4 settings, the rule (a must) on the card within 0.1 s;
+  BASE build + chunkcheck PASS; build:store EXIT 0; test link build + smoke OK; 4 stills 0 errors; validate pair = main's 12. Tip
+  4d718249d [skip ci] (report only).
 - REL-33 session_01FhBbYNsnVYeNjsit3kqNV4 (Opus xhigh): 2:54 PM RE-FREEZE 4 started (merge t-eng-33q 29b63409f; checks; full run).
 - ENG-34A-2: DONE, archived 2:01 PM ($20.99). Final report t-eng-34a b4a3ae168 (REPORTED: on c25492ded the lock 102/102, inspect
   349/350 + 1 todo, 154/154 src importers; padRide 27/27 CHECKED by the lead 1:04 PM). 3-4's pieces; waits for 3-4's merge.
