@@ -1,0 +1,12 @@
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-9a-hold-upright.jpg {"x":16212,"y":770,"giants":"home@4208 wait@6896 rest@13200 stand@17068","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-9b-sniff-upright.jpg {"x":16212,"y":770,"giants":"home@4544 wait@6896 rest@13200 sniff@17068","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-9c-wall-broken-upright.jpg {"x":16605,"y":770,"giants":"home@4964 wait@6896 rest@13200 off@17404","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-9d-reveal-upright.jpg {"x":17951,"y":770,"giants":"home@5972 wait@6896 rest@13200 gone@17908","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-9e-family-upright.jpg {"x":19317,"y":770,"giants":"settle@6896 home@6896 rest@13200 gone@17908","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-10-out-eyes-upright.jpg {"x":19467,"y":770,"giants":"settle@6896 home@6980 rest@13200 gone@17908","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-9a-hold-sideways.jpg {"x":16212,"y":770,"giants":"home@4208 wait@6896 rest@13200 stand@17068","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-9b-sniff-sideways.jpg {"x":16212,"y":770,"giants":"home@4544 wait@6896 rest@13200 sniff@17068","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-9c-wall-broken-sideways.jpg {"x":16604,"y":770,"giants":"home@4964 wait@6896 rest@13200 off@17404","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-9d-reveal-sideways.jpg {"x":17973,"y":770,"giants":"home@5972 wait@6896 rest@13200 gone@17908","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-9e-family-sideways.jpg {"x":19364,"y":770,"giants":"settle@6896 home@6896 rest@13200 gone@17908","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-10-out-eyes-sideways.jpg {"x":19465,"y":770,"giants":"settle@6896 home@6980 rest@13200 gone@17908","wall":true}

@@ -1,14 +1,19 @@
 # DIRECT-33G: 3-3 "In Its Footsteps", built the direct way (the giant ground sloth)
 
-**EXACT NEXT STEP (the switches left, each data only in level33.ts, each waiting on an engine branch):**
-1. **ENG-33J** ("a giant walks on into the dark and is gone"; "a waiting body is not drawn until it comes out of the dark"): body 1's
-   rhythm stretch loses `sleeps: true` (it walks on and is gone instead of lying down at 9416), and the 2,000 px spacing between bodies
-   (CLOSE +1,100 px, the ~3,000 px walk 8,600-11,700) can shrink. Re-run the played "never two bodies" test.
-2. **ENG-33I** (the closing comes from behind him, its head over him in the hold): body 3 becomes that closing; "nose to nose".
-3. **ENG-33H** (the reveal lines reach the bubble): no data change; reshoot 9d / 9e and look for the lines.
-4. **Engine line, named here:** after body 1 gets up from its sleep, the MIDDLE Normal bot follows UNDER its belly and a hind foot of its
-   walk home lands on him (1 knock, no heart). directLevel33.test.ts's played test is RED on it, not loosened (logs/rhythm-end-tries.txt).
-Merge t-eng-33h before the last push (the lead's ruling). Nothing here merges to main.
+**EXACT NEXT STEP: the switch job (DIRECT-33S) changes exactly these, in `src/game/direct/level33.ts` (data) and its test:**
+1. **ENG-33J (fromDark / intoDark; it also owns the walk past a stretch's `to`):**
+   - body 1's rhythm stretch (`body1.then[0]`): remove `sleeps: true` and give it the walk into the dark, so it walks on and is gone
+     instead of lying down at 9416; the test "one creature..." then expects `sleeps` [true, false, false, false].
+   - bodies 2 and 3: come out of the dark, not drawn while waiting. Then the 2,000 px spacing can shrink: `STRETCH.under` (x 13200,
+     from 11700, to 13600) and `CLOSE` (from 16104, start 16900, wall 17404) and every x after them can move back by up to the gap
+     the played test "never two of its bodies on one screen" still allows (keep that test; re-run it, both shapes).
+   - the red: directLevel33's played test fails on ONE foot on the MIDDLE Normal bot after body 1 gets up (logs/rhythm-end-tries.txt).
+     If 33J fixes it in the piece or the bot, the test goes green with no change; keep from 6050 / to 8610.
+2. **ENG-33I (nose to nose):** body 3 (`body3`, beat 9) becomes the closing that comes from BEHIND him: its x/from/to/far and
+   `closing` as 33I's pieces page says; keep the wall's place (17404-17460), the lines past it (17550 / 17650) and the 1,950 px of
+   quiet floor to the shrine (19500) that the test holds.
+3. **ENG-33H is MERGED** (29859aa97) and its spacing laid and CHECKED on the page (below): nothing left for it.
+4. Nothing here merges to main.
 
 **Start 5:49 PM ET 12-06** (GO, the brief). Times below from `TZ=America/New_York date`. CHECKED = I ran it, the counts line is copied
 from the named log in logs/. REPORTED = read in code, not run.
@@ -24,7 +29,7 @@ from the named log in logs/. REPORTED = read in code, not run.
   and thread.test (3-3 must lay its frog line, walker, threads, fuse, eyes; every other stage none), w3Level.test's two purge tests and
   qaW123.test's "3-3 Easy prowlers" (the OLD rolled 3-3 built with purge/16 given explicitly, as DIRECT-32 did for 3-2's old builds).
 
-## The level (18,900 px; floor y 770, the ledge 590, world 1,000 high)
+## The level (19,900 px; floor y 770, the ledge 590, world 1,000 high)
 | Beat | x | What is there |
 |---|---|---|
 | 1 the circle | 0-1300 | a dark chamber on the ledge's height, its glowworms wake for a still sloth; a bodiless walker ('far') shifts once and three threads swing |
@@ -35,7 +40,7 @@ from the named log in logs/. REPORTED = read in code, not run.
 | 6 breather | 5900-6050 | past 5950 body 1 walks on to 6896 and LIES DOWN; a glowworm hollow, a heart, a flag, the snail find (w3_snail), Dot "It's bigger with my eyes open. I checked." |
 | 7 the rhythm breaks | 6050-9600 | it gets up as he comes behind its rump (6050); the toy's script: listen, sniff, LOOK back, Normal's half-step; it lies down again at 9416 (the lead's fallback until ENG-33J) |
 | 8 under its belly | 9600-14900 | a walk, then BODY 2 walks TOWARD him (x 13200, 15 strides, the toy's UNDER shape); threads every 400 px |
-| 9 the circle closes | 14900-18900 | Dot at 16050 ("It's packed solid..."); BODY 3: stands, hold 6 s N / 4 s E, sniff, 4 steps, the 4th the stamp at the wall (17404-17460, 420 tall); dark threads wake on a fuse while he holds; the reveal (Dot / Pokey) past the wall at 17600 / 17750; the shrine 18500; the eye pair over it |
+| 9 the circle closes | 14900-19900 | Dot at 16050 ("It's packed solid..."); BODY 3: stands, hold 6 s N / 4 s E, sniff, 4 steps, the 4th the stamp at the wall (17404-17460, 420 tall); dark threads wake on a fuse while he holds; the reveal (Dot / Pokey) just past the wall at 17550 / 17650, then 1,950 px of quiet floor to the shrine (19500); the eye pair over it |
 Flags under 2,300 px apart, the last past the wall 950 px from the shrine; Easy a heart by each. Petals throughout. Two dark hollows (World 3's zones).
 
 ## The bar
@@ -59,7 +64,8 @@ child Easy 220 s. Adults 134-137 s are under 0.6 x 315 = 189 s (the third star).
 
 ## Rough spots, plainly
 1. The giant, its prints, the wall and the rubble are the CODE-DRAWN stand-ins.
-2. The reveal lines never show in the page's bubble (ENG-33H). With Skip tips pressed, the story lines (warm, bigger) are dropped too: the game's Quiet setting.
+2. The reveal lines: FIXED by ENG-33H (merged). CHECKED on the real page, `node tools/engine/sayspage.mjs 3-3 5411 normal,easy`: "PASS: every
+   story line the stage lays came up on the card"; Pokey's card 7.4 s (Tips) / 11.4 s (Skip tips) after Dot's, before the shrine (logs/sayspage-3-3.txt).
 3. Beat 9 is behind its rump, not nose to nose (ENG-33I). Body 1 lies down twice (ENG-33J's fallback). A ~3,000 px walk before body 2 (8,600-11,700) and ~1,200 px before body 3: the price of never two bodies in view.
 4. MIDDLE Normal: one foot after body 1 gets up (NEXT STEP 4). Child Normal is slow (327 s median), no miss.
 5. The breather hollow reads very dark; beat 7's look-back can sit under the game's own story aside.
