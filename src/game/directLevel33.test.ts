@@ -302,8 +302,8 @@ test("played: one who FOLLOWS it all the way (he walks only while the giant ahea
  * its stretch, moves only through the walk before stop `k` and on into it, and is still in every other stop. A thumb lifted up to grace -
  * 3 frames into each stop is never heard (one frame later it is), and one put down again inside each stop's last `shut` s is never heard
  */
-/** s of the walk before stop k he moves through */
-const RUN_UP = 1.6;
+/** s of the walk before stop k he moves through: a full run as the stop begins, its body still in his view through the grace */
+const RUN_UP = 0.4;
 function fly(setting: Setting, k: number, thumb: (f: number, stop0: number, end: number) => boolean) {
   setDifficulty(setting);
   try {

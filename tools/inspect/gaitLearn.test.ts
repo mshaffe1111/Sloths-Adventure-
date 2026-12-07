@@ -76,6 +76,7 @@ test(`THE SIGN REMOVED (the plant) on ${STAGE}: told the rule, with nothing on h
 
 test(`THE OLD HOLDER on ${STAGE} (his thumb on the way on, whatever the giant does): Dot's rule card is on his screen at his 2nd put-back on a stretch and every 3rd more; the engine said it each time (upright and sideways)`, () => {
   const bad: string[] = [];
+  let dueAll = 0;
   for (const who of BOTS) for (const portrait of [true, false]) {
     const { backs, cards, said } = play({ ...who, noGaitWait: true }, portrait, 1);
     const name = `${who.name} ${who.setting} ${portrait ? 'upright' : 'sideways'}`;
@@ -83,7 +84,10 @@ test(`THE OLD HOLDER on ${STAGE} (his thumb on the way on, whatever the giant do
     // (on his screen at the put-back, or up within a second of it: the card waits for its turn)
     const missed = due.filter((b) => !cards.some((c) => c.t0 <= b.t + 1 && c.t1 >= b.t));
     console.log(`${name}: ${backs.length} put-backs, ${due.length} due, rule said ${said} times (the ledge's and the reminders), cards at ${cards.map((c) => c.t0).join(' ')}`);
-    if (!due.length || missed.length || said < 1 + due.length) bad.push(`${name}: put-backs due ${due.map((b) => b.t.toFixed(1)).join(' ')}, missed ${missed.map((b) => b.t.toFixed(1)).join(' ')}, said ${said}`);
+    dueAll += due.length;
+    // (a holder who got past its head is out of its hearing: a run may be put back fewer than twice on any one stretch)
+    if (missed.length || said < 1 + due.length) bad.push(`${name}: put-backs due ${due.map((b) => b.t.toFixed(1)).join(' ')}, missed ${missed.map((b) => b.t.toFixed(1)).join(' ')}, said ${said}`);
   }
   assert.deepEqual(bad, []);
+  assert.ok(dueAll >= 2 * BOTS.length, `${dueAll} put-backs the rule was due on, over ${2 * BOTS.length} runs`);
 });

@@ -43,9 +43,9 @@
  *
  * IT KEEPS TO HIM (KEEP_IN; the lead's bar for 3-3, 12-07: "it never leaves him"): on its script, walking the way he goes and ahead of
  * him, it never walks on while the whole of it is out of his view. It stands, all four feet down, its head turned back along its path
- * to him, NOT listening (a stand, not a stop: he may move), and walks on once enough of it is back in his view. And while the whole of
- * it is out of his view it hears nothing (no miss, no stamp; GaitLink.unseen, the piece measures it with the engine's own view for
- * every giant): a stop he comes up on has the announce and the grace again before it listens.
+ * to him, NOT listening (a stand, not a stop: he may move), and walks on once enough of it is back in his view. And while none of its
+ * body is in his view it hears nothing (no miss, no stamp; outOfView: GaitLink.unseen and .shown, the piece measures them with the
+ * engine's own view for every giant): a stop he comes up on has the announce and the grace again before it listens.
  *
  * THE SIGN NEAR HIM (hushOf): what is on HIS screen, by him, says whether it walks or has stopped to listen, its head in view or not.
  * The drawer draws it over him; an honest bot reads the same number.
@@ -595,7 +595,7 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
       if (s.carried) {
         // (the jump or fall he was in when the window opened: forgiven until he lands, and then he has the grace again)
         if (!h.airborne) { s.carried = false; s.listenFrom = s.t + set.grace; }
-      } else if (s.carried === false && s.t >= s.listenFrom - EPS && s.t < s.stopLen - set.shut - EPS && h.moving && onStretch(def, h) && !link?.unseen) {
+      } else if (s.carried === false && s.t >= s.listenFrom - EPS && s.t < s.stopLen - set.shut - EPS && h.moving && onStretch(def, h) && !outOfView(link)) {
         s.misses += 1;
         if (s.spares > 0) {
           s.spares -= 1;
@@ -617,7 +617,7 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
     case 'tell':
       // (the whole of it has gone out of his view as its head turned: it has lost him, and no stamp lands from off his screen. It stands
       //  on in its stop, and he has the announce and the grace again before it listens: below)
-      if (link?.unseen && !closingOn(def, set, s)) { beginStop(set, s, s.stopLen, 0); break; }
+      if (outOfView(link) && !closingOn(def, set, s)) { beginStop(set, s, s.stopLen, 0); break; }
       if (s.t >= set.tell - EPS) {
         s.stamps += 1;
         s.phase = 'stamp';
@@ -702,7 +702,7 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
   }
   // (THE DARK: while the whole of it is out of the view it hears nothing, and when some of it comes into the view in a stop he has
   //  what a stop he watched begin gives him, the announce and the grace, before it listens. A stop that began this step too)
-  if (link?.unseen && s.phase === 'stop') s.listenFrom = Math.max(s.listenFrom, s.t + set.announce + set.grace);
+  if (outOfView(link) && s.phase === 'stop') s.listenFrom = Math.max(s.listenFrom, s.t + set.announce + set.grace);
 }
 
 /** NOSE TO NOSE: the mark he waits at (world x): one stride past where its lead stands for the closing. Its feet land on the odd
@@ -743,12 +743,18 @@ function nextBeat(def: GaitDef, set: GaitSet, s: GaitState, t: number): void {
 }
 
 /**
+ * OUT OF HIS VIEW, as hearing and keeping read it: the whole of its drawn box (`unseen`), or the whole of its BODY, its hindmost foot to
+ * its head's reach (`shown` 0: what is left in view is its box's padding and at most the tip of its tail, nothing a player sees)
+ */
+export const outOfView = (link?: GaitLink): boolean => !!link?.unseen || (link?.shown !== undefined && link.shown <= 0);
+
+/**
  * IT KEEPS TO HIM (the file's head; KEEP_IN): does it stand for him now? On its script's walk (not walking in out of the dark), the way
  * he travels, ahead of him: once the whole of it is out of his view it stands, and it walks on once KEEP_IN of it is back in the view
  */
 function keeps(def: GaitDef, s: GaitState, h: GaitHero, link?: GaitLink): boolean {
   if (!link || walkingIn(s) || def.dir !== travelOf(def) || (gaitX(def, s) - h.x) * def.dir <= 0) return false;
-  return s.kept ? (link.shown ?? Infinity) < KEEP_IN * tallOf(def) : !!link.unseen;
+  return s.kept ? (link.shown ?? Infinity) < KEEP_IN * tallOf(def) : outOfView(link);
 }
 
 /**
@@ -758,7 +764,7 @@ function keeps(def: GaitDef, s: GaitState, h: GaitHero, link?: GaitLink): boolea
  * that hears nothing. The drawer draws it over him (gaitDraw.ts drawHush); a bot that knows the rule reads this one number
  */
 export function hushOf(def: GaitDef, set: GaitSet, s: GaitState, link?: GaitLink): number {
-  if (link?.unseen || s.kept) return 0;
+  if (outOfView(link) || s.kept) return 0;
   switch (s.phase) {
     case 'stop': case 'tell': case 'stamp': return 1;
     case 'stand': return def.closing ? 1 : 0;
