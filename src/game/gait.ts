@@ -34,6 +34,11 @@
  * path's end, sleeps or stands there, and when he comes to the next stretch it gets up (GAIT_REST.rise s, less if it was still lying
  * down; he may move) and walks on from where it is, the foot that was next to lift lifting first, on the same one line of prints. One beat, one body on the screen.
  *
+ * THE DARK (GaitDef.fromDark, intoDark): one creature walking a circle is laid as several bodies, and only one of them is ever there.
+ * A body that comes OUT OF THE DARK is nothing at all until he comes to its stretch, then walks in from past the edge of the view; one
+ * that goes INTO THE DARK walks on past its stretch and its path's end and is gone for good the step the whole of it is out of the
+ * view. Nothing ever appears or goes on the screen. The piece tells the script what the view shows (GaitLink).
+ *
  * Its footfalls are the beat other pieces read (footBeat.ts, by the name its data gives). Pure (no canvas, no engine): pieces/gaitPiece.ts runs it on the piece
  * hook. No stage id, world number, seed or x: a stage's data says where it walks.
  */
@@ -151,6 +156,15 @@ export interface GaitDef {
   /** ONE BODY: this stretch is walked by the body of the gait with this id, after that one's stretch (the file's head; gaitsFaults
    *  holds the two to one line of prints). Unset: a body of its own */
   after?: number;
+  /** OUT OF THE DARK: until he comes to its stretch it is not there at all (nothing of it is drawn, it lays no print, hears nothing,
+   *  no foot of it falls). Then it WALKS IN from past the edge of the view: from `x`, or, where `x` would show, from an even number of
+   *  strides further back along its own line (GaitLink.back: it walks in to `x` with no stop, and its script starts there), and it hears nothing until some of it is in view. It waits while another
+   *  body of its beat is still about (one creature, one body). Never with `after` or a `trail`. Unset: it stands at `x` from the start */
+  fromDark?: true;
+  /** INTO THE DARK: past its stretch it walks on, on past its path's end, with no more stops (it hears nothing now), and once the whole
+   *  of it is out of the view it is GONE for good. On a closing: its walk off goes on past its `out` footfalls until it is out of the view (unset, a closing's
+   *  giant is gone at its `out`th footfall wherever it is). Never with `sleeps` or a stretch after it. Unset: it stands or sleeps */
+  intoDark?: true;
 }
 
 /**
@@ -233,7 +247,16 @@ export type GaitEvent =
 
 /** what a stretch is told of the stretches its body shares (ONE BODY; the piece makes one a giant, once): the state of the stretch
  *  before it, and whether another follows it */
-export interface GaitLink { prev?: GaitState; next?: boolean }
+export interface GaitLink {
+  prev?: GaitState;
+  next?: boolean;
+  /** THE DARK (GaitDef.fromDark, intoDark; the piece says these each step, for those giants alone): the whole of what is drawn of it
+   *  is outside the view now; another body of its beat is still about; and how far back along its line it must set off from to walk
+   *  in from past the view's edge (px, a whole number of FOUR strides, so its feet stand at `x` as they would have; 0: from `x`) */
+  unseen?: boolean;
+  held?: boolean;
+  back?: number;
+}
 
 /** a step's float sum may fall a hair short of a boundary: every boundary is read with this much give */
 const EPS = 1e-9;
@@ -259,14 +282,19 @@ export const gaitX = (def: GaitDef, s: GaitState): number => def.x + def.dir * s
  *  0 when no foot is in the air */
 export function strideNow(def: GaitDef, set: GaitSet, s: GaitState): number {
   if (s.phase === 'off') return def.stride;
-  if (s.phase === 'home') return Math.min(def.stride, Math.max(0, def.far - s.moved));
+  if (s.phase === 'home') return def.intoDark ? def.stride : Math.min(def.stride, Math.max(0, def.far - s.moved));
   if (s.phase !== 'walk') return 0;
+  if (walkingIn(s)) return def.stride;
   const b = set.beats.length ? set.beats[s.beat % set.beats.length] : undefined;
   return b?.half ? 0 : Math.min(def.stride, Math.max(0, def.far - s.moved));
 }
 
 /** the beat it is on (the list runs round; a closing's runs once) */
 export const beatOfGait = (set: GaitSet, s: GaitState): GaitBeat | undefined => (set.beats.length ? set.beats[s.beat % set.beats.length] : undefined);
+
+/** OUT OF THE DARK: is it still walking in to where its stretch starts (GaitDef.fromDark, set off from further back: `moved` under 0)?
+ *  A plain walk, a footfall every step, no stop: its script starts at its `x`, as the row says, wherever it set off from */
+export const walkingIn = (s: Pick<GaitState, 'phase' | 'moved'>): boolean => s.phase === 'walk' && s.moved < -EPS;
 
 /** is it walking (a foot in the air)? */
 export const walking = (s: GaitState): boolean => s.phase === 'walk' || s.phase === 'off' || s.phase === 'home';
@@ -328,7 +356,7 @@ export const listening = (set: GaitSet, s: GaitState): boolean => s.phase === 's
 /** how far its head has lifted for the stop that is coming or on (0 low .. 1 up): the announce, for the drawer and an honest bot */
 export function headUp(set: GaitSet, s: GaitState): number {
   if (s.phase === 'stop' || s.phase === 'tell' || s.phase === 'stamp' || s.phase === 'stand') return 1;
-  if (s.phase !== 'walk') return 0;
+  if (s.phase !== 'walk' || walkingIn(s)) return 0;
   const b = beatOfGait(set, s);
   if (!b || !(b.stop > 0)) return 0;
   // (s until this walk's last foot lands)
@@ -386,7 +414,9 @@ function bedDown(def: GaitDef, s: GaitState, out: GaitEvent[]): void {
 
 /** its script is over and it has somewhere to be (it sleeps, or another stretch takes its body on): it walks to its path's end, a
  *  footfall every step and no stop, then lies down or stands; settling, it is asleep GAIT_REST.lie s on */
-function bed(def: GaitDef, set: GaitSet, s: GaitState, dt: number, out: GaitEvent[]): void {
+function bed(def: GaitDef, set: GaitSet, s: GaitState, dt: number, out: GaitEvent[], link?: GaitLink): void {
+  // (INTO THE DARK: it walks on past its path's end, and the step the whole of it is out of the view it is gone for good)
+  if (def.intoDark && s.phase === 'home' && link?.unseen) { s.phase = 'gone'; s.t = 0; return; }
   s.t += dt;
   if (s.phase === 'settle') {
     if (s.t >= GAIT_REST.lie - EPS) { s.phase = 'asleep'; s.t = 0; }
@@ -394,14 +424,14 @@ function bed(def: GaitDef, set: GaitSet, s: GaitState, dt: number, out: GaitEven
   }
   while (s.phase === 'home' && s.t >= set.stepS - EPS) {
     s.t -= set.stepS;
-    footfall(def, s, out, 1, def.stride, def.far);
-    if (s.moved >= def.far - EPS) bedDown(def, s, out);
+    footfall(def, s, out, 1, def.stride, def.intoDark ? Infinity : def.far);
+    if (!def.intoDark && s.moved >= def.far - EPS) bedDown(def, s, out);
   }
 }
 
 function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: number, prints: readonly GaitPrint[], out: GaitEvent[], link?: GaitLink): void {
   if (s.phase === 'gone' || s.phase === 'rest' || s.phase === 'asleep') return;
-  if (s.phase === 'home' || s.phase === 'settle') { bed(def, set, s, dt, out); return; }
+  if (s.phase === 'home' || s.phase === 'settle') { bed(def, set, s, dt, out, link); return; }
   const a = along(def, h.x);
   if (s.phase === 'wait') {
     if (a < 0) return;
@@ -409,6 +439,12 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
     //  there it gets up; still lying down, it gets up from as far down as it has got: he never has to wait for it to fall asleep)
     const prev = link?.prev;
     if (prev && prev.phase !== 'rest' && prev.phase !== 'asleep' && prev.phase !== 'settle') return;
+    // (OUT OF THE DARK: one creature, one body: it does not come while another body of its beat is still about; and it sets off from
+    //  past the view's edge, an even number of strides back along its own line of prints)
+    if (def.fromDark) {
+      if (link?.held) return;
+      s.moved = -(link?.back ?? 0);
+    }
     s.entry = { x: h.x, y: h.grounded ? h.y : def.y };
     out.push({ kind: 'start' });
     if (prev && prev.phase !== 'rest') {
@@ -425,13 +461,13 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
   // (past its stretch: the script is over. A closing has no way past: its wall stands at the end until the stamp)
   if (!def.closing && a > stretchLen(def)) {
     out.push({ kind: 'end' });
-    if (def.sleeps || link?.next) {
+    if (def.sleeps || link?.next || def.intoDark) {
       // (a foot in the air comes down first; one that is not walking lifts its first foot now)
       const stepping = s.phase === 'walk';
       s.phase = 'home';
       s.step = 0;
       s.carried = null;
-      if (!stepping) { s.t = 0; if (s.moved >= def.far - EPS) bedDown(def, s, out); }
+      if (!stepping) { s.t = 0; if (!def.intoDark && s.moved >= def.far - EPS) bedDown(def, s, out); }
     } else {
       s.phase = 'rest';
       s.t = 0;
@@ -448,6 +484,8 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
       break;
     case 'walk': {
       while (s.phase === 'walk' && s.t >= set.stepS - EPS) {
+        // (OUT OF THE DARK, walking in: a footfall every step and no stop, until it stands where its stretch starts)
+        if (walkingIn(s)) { s.t -= set.stepS; footfall(def, s, out, 1, def.stride, 0); s.step = 0; continue; }
         const b = beatOfGait(set, s)!;
         s.t -= set.stepS;
         footfall(def, s, out, b.half ? 0.5 : 1, b.half ? 0 : def.stride, def.far);
@@ -467,7 +505,7 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
       if (s.carried) {
         // (the jump or fall he was in when the window opened: forgiven until he lands, and then he has the grace again)
         if (!h.airborne) { s.carried = false; s.listenFrom = s.t + set.grace; }
-      } else if (s.carried === false && s.t >= s.listenFrom - EPS && s.t < s.stopLen - set.shut - EPS && h.moving && onStretch(def, h)) {
+      } else if (s.carried === false && s.t >= s.listenFrom - EPS && s.t < s.stopLen - set.shut - EPS && h.moving && onStretch(def, h) && !link?.unseen) {
         s.misses += 1;
         if (s.spares > 0) {
           s.spares -= 1;
@@ -499,11 +537,12 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
       if (s.t >= set.after - EPS) beginStop(set, s, s.stopLen, 0);
       break;
     case 'stand': {
-      // (the closing's hold: he is still while it stands. A move takes nothing: the count starts again)
+      // (the closing's hold: he is still while it stands. A move takes nothing: the count starts again. Out of the dark, it counts
+      //  only while some of it is in the view: he holds still for a giant he can see)
       if (h.moving) {
         if (s.held > 0) out.push({ kind: 'stir' });
         s.held = 0;
-      } else if (onStretch(def, h)) s.held += dt;
+      } else if (onStretch(def, h) && !link?.unseen) s.held += dt;
       if (s.held >= (set.hold ?? 0) - EPS) {
         s.phase = 'sniff';
         s.t = 0;
@@ -524,11 +563,15 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
           s.broke = true;
           out.push({ kind: 'break', wall: c.wall, x: gaitX(def, s) });
         }
-        if (s.step >= c.steps + c.out) { s.phase = 'gone'; s.t = 0; out.push({ kind: 'end' }); }
+        // (INTO THE DARK: past its `out` footfalls it walks on until the whole of it is out of the view, and only then is it gone)
+        if (s.step >= c.steps + c.out && !(def.intoDark && !link?.unseen)) { s.phase = 'gone'; s.t = 0; out.push({ kind: 'end' }); }
       }
       break;
     }
   }
+  // (THE DARK: while the whole of it is out of the view it hears nothing, and when some of it comes into the view in a stop he has
+  //  what a stop he watched begin gives him, the announce and the grace, before it listens. A stop that began this step too)
+  if (link?.unseen && s.phase === 'stop') s.listenFrom = Math.max(s.listenFrom, s.t + set.announce + set.grace);
 }
 
 /** the stop is over (or the beat had none): the next beat's walk, its first foot lifting; a closing's script, run once, ends in its stand */
@@ -579,6 +622,9 @@ export function checkGait(def: GaitDef): string[] {
   if (def.band && !(def.band[0] < def.band[1])) say('band is top then bottom (y grows downward)');
   if (def.sleeps && def.closing) say('it sleeps and it has a closing: a closing\'s giant walks off and is gone, it never lies down');
   if (def.after !== undefined && (!Number.isInteger(def.after) || def.after === def.id)) say(`after (${def.after}) is the id of the stretch its body walked before this one, never its own`);
+  if (def.fromDark && def.after !== undefined) say('it comes out of the dark and it is `after` another stretch: that body is already there, it gets up where it lay down');
+  if (def.fromDark && def.trail) say('it comes out of the dark and it has a `trail`: no print lies on the floor before its foot has laid it');
+  if (def.intoDark && def.sleeps) say('it goes into the dark and it sleeps: one that walks off and is gone never lies down');
   for (const name of ['normal', 'easy'] as const) {
     const g = def[name];
     if (!(g.stepS >= STEP_MIN)) say(`${name}: a step takes ${g.stepS} s, under ${STEP_MIN} (its foot's shadow shows that long before it lands)`);
@@ -629,6 +675,15 @@ export function gaitsFaults(defs: readonly GaitDef[]): string[] {
     const a0 = Math.min(a.from, a.to), a1 = Math.max(a.from, a.to), b0 = Math.min(b.from, b.to), b1 = Math.max(b.from, b.to);
     if (a0 < b1 && b0 < a1) bad.push(`gaits ${a.id} and ${b.id} share the beat "${a.beat}" and their stretches overlap (${a0}..${a1} and ${b0}..${b1}): one creature walks one stretch at a time; end one before the other begins, or give one its own beat`);
   }
+  // (OUT OF THE DARK: it is the same creature come round, so every body of its beat laid before it has gone by then: one that stands
+  //  or sleeps where its last stretch ends would hold it in the dark for good (GaitLink.held), or be a second giant on the screen)
+  for (const d of defs) {
+    if (!d.fromDark) continue;
+    for (const q of defs.slice(0, defs.indexOf(d))) {
+      if (q.beat !== d.beat || q.intoDark || q.closing || defs.some((n) => n.after === q.id && n !== q)) continue;
+      bad.push(`gait ${d.id} comes out of the dark, and gait ${q.id} of its beat "${d.beat}", laid before it, stays where its stretch ends: two giants, where the creature is one. Give gait ${q.id} \`intoDark\` (it walks off and is gone)`);
+    }
+  }
   // (ONE BODY: a stretch `after` another goes on from where that one's path ended, on its one line of prints)
   for (const d of defs) {
     if (d.after === undefined || d.after === d.id) continue;
@@ -636,6 +691,7 @@ export function gaitsFaults(defs: readonly GaitDef[]): string[] {
     const i = defs.indexOf(d), p = defs.find((q) => q.id === d.after);
     if (!p || defs.indexOf(p) > i) { bad.push(`gait ${d.id}: it is after gait ${d.after}, and no giant of that id is laid before it`); continue; }
     if (p.closing) say('that one has a closing: it walks off and is gone, no stretch follows it');
+    if (p.intoDark) say('that one goes into the dark: it walks off and is gone, no stretch follows it');
     if (defs.some((q) => q !== d && q.after === d.after && defs.indexOf(q) < i)) say('another stretch already follows that one: a body goes on one way');
     if (p.beat !== d.beat) say(`one body writes one beat ("${p.beat}", not "${d.beat}")`);
     if (p.dir !== d.dir) say('one body walks one way: a giant that turns round is not built');

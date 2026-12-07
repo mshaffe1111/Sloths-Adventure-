@@ -129,3 +129,39 @@ const restLayout = (): DirectLayout => ({
   ],
 });
 export const REST_LEVEL: DirectLevel = { id: GAIT_TOY, layouts: [{ normal: restLayout(), easy: restLayout() }] };
+
+/**
+ * THE DARK ROW (ENG-33J): ONE creature walking a circle, laid as three bodies of one beat, only one of them ever there (gait.ts
+ * GaitDef.fromDark, intoDark). The first walks his way and he follows it; past its stretch it walks on INTO THE DARK and is gone. The
+ * second comes back OUT OF THE DARK toward him (the way on is under it), walks on behind him and is gone. The third comes out of the
+ * dark for the CLOSING: it stands, he holds still, it sniffs, walks off and its last stamp breaks the wall.
+ * Played under the toy's own id (gaitPlayHarness.ts withGaitToy(fn, DARK_LEVEL)); the page is lent it by tools/engine/gaitBoot.ts.
+ */
+export const DARK = {
+  width: 8600,
+  /** the first: followed (the rest-and-wake row's first stretch), then it walks on into the dark */
+  away: { from: 700, to: 2440, x: 1400, far: 22 * TOY.stride },
+  /** the second: out of the dark toward him and on past him into the dark (the first row's UNDER stretch, 388 px nearer the start:
+   *  its `x` is 1500 px past where he is as it sets off, outside a sideways view at its widest: it sets off from there) */
+  back: { from: UNDER.from - 388, to: UNDER.to - 388, x: UNDER.x - 388, far: UNDER.far },
+  /** the third, the closing: its stretch starts two sideways screens before where it stands (x 7596), so it sets off from there, out
+   *  of every view, and is standing when he comes to it (two steps in, then four to the wall) */
+  close: { from: 5300, to: 8100, far: 2 * TOY.stride, wall: { x0: 8100, x1: 8156, top: TOY.floor - 420 } },
+  floors: [[0, 1500], [1500, 3300], [3300, 5300], [5300, 8600]],
+} as const;
+const goer: Giant = { beat: TOY_BEAT, x: DARK.away.x, floor: TOY.floor, dir: 1, stride: TOY.stride, far: DARK.away.far, firmEvery: TOY.firmEvery, trail: 6, from: DARK.away.from, to: DARK.away.to, normal: NORMAL, easy: EASY, intoDark: true };
+const comer: Giant = { beat: TOY_BEAT, x: DARK.back.x, floor: TOY.floor, dir: -1, stride: TOY.stride, far: DARK.back.far, firmEvery: TOY.firmEvery, from: DARK.back.from, to: DARK.back.to, normal: NORMAL, easy: EASY, fromDark: true, intoDark: true };
+const darkCloser: Giant = {
+  beat: TOY_BEAT, x: DARK.close.wall.x0 - 6 * TOY.stride, floor: TOY.floor, dir: 1, stride: TOY.stride, far: DARK.close.far, from: DARK.close.from, to: DARK.close.to,
+  normal: { ...NORMAL, beats: [{ steps: 2, stop: 0 }] }, easy: { ...EASY, beats: [{ steps: 2, stop: 0 }] },
+  closing: { sniff: 1.6, steps: 4, out: 6, wall: DARK.close.wall }, fromDark: true, intoDark: true,
+};
+const darkLayout = (): DirectLayout => ({
+  width: DARK.width, height: TOY.height, spawn: { x: 300, floor: TOY.floor }, exit: { x: DARK.width - 400, floor: TOY.floor },
+  beats: [
+    { name: 'follow, and it goes into the dark', x0: 0, x1: 2800, floors: DARK.floors.map(([x0, x1]) => ({ x0, x1, y: TOY.floor })), giants: [goer] },
+    { name: 'it comes back out of the dark', x0: 2800, x1: 5000, giants: [comer] },
+    { name: 'closing', x0: 5000, x1: DARK.width, giants: [darkCloser] },
+  ],
+});
+export const DARK_LEVEL: DirectLevel = { id: GAIT_TOY, layouts: [{ normal: darkLayout(), easy: darkLayout() }] };

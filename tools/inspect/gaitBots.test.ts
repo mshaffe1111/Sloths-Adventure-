@@ -9,11 +9,16 @@
  *   - Keeping off a shadowed print REMOVED (noFootDodge, the plant): feet come down on the bots.
  *   - ACROSS A REST AND A WAKE (ENG-33D, the rest-and-wake row: one body over three stretches): every bot follows it, comes on as it
  *     lies down, waits behind it as it gets up, follows it again and holds still through its closing. The listening half removed: stamped.
+ *   - OUT OF THE DARK AND INTO IT (ENG-33J, the dark row: three bodies of one creature): every bot follows the first and lets it walk
+ *     off into the dark, passes under the second that comes back out of it, and holds still through the third's closing: never two
+ *     giants in his view, none that appears or goes in it. The listening half removed: stamped.
  */
 import '../../src/game/headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GAIT_TOY, REST, REST_LEVEL } from '../../src/game/direct/gaitHarness.ts';
+import { DARK_LEVEL, GAIT_TOY, REST, REST_LEVEL } from '../../src/game/direct/gaitHarness.ts';
+import { gaitX } from '../../src/game/gait.ts';
+import { DARK_PAD, gaitSpan } from '../../src/game/gaitDraw.ts';
 import { withGaitToy } from '../../src/game/direct/gaitPlayHarness.ts';
 import { has, rearmost, type GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
 import type { RealPlay } from '../../src/game/realPlay.ts';
@@ -109,4 +114,54 @@ test('across the rest and the wake with the listening skill removed (the plant):
     if (stamps >= 1 && knocks >= 1) stamped++;
   }
   assert.ok(stamped >= BOTS.length - 1, `${stamped} of ${BOTS.length} tiers stamped back`);
+});
+
+/** the dark row (gaitHarness.ts DARK_LEVEL): ONE creature laid as three bodies; each comes out of the dark and goes back into it */
+function playDark(who: FirstTimer, portrait = false) {
+  return withGaitToy(() => {
+    let piece: GaitPiece | undefined;
+    let most = 0, popped = 0, let1 = 0, had: boolean[] = [];
+    const shown = [0, 0, 0], span = { x0: 0, x1: 0 };
+    const r = firstTimer(GAIT_TOY, 1, who, { cap: 420, portrait, onFrame(sim: RealPlay) {
+      piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
+      const cam = sim.e.camera as { x: number; viewportWidth: number }, left = cam.x, right = left + cam.viewportWidth;
+      // (in his view: any of what is painted of it, its drawn box less the box's pad)
+      const at = (q: GaitPiece['runs'][number], lead: number) => { const S = gaitSpan(q.def, q.tall, q.hind, lead, span); return S.x1 - DARK_PAD >= left && S.x0 + DARK_PAD <= right; };
+      const runs = piece!.runs, now = runs.map((q) => has(q));
+      let n = 0;
+      runs.forEach((q, i) => {
+        const seen = at(q, gaitX(q.def, q.s));
+        if (now[i] && seen) { n++; shown[i]++; }
+        // (it appeared, or it went, on this frame with some of it in his view)
+        if (had.length && had[i] !== now[i] && seen) popped++;
+      });
+      most = Math.max(most, n);
+      had = now;
+      // (he lets the first walk off: standing, his stretch behind him, while it is still there)
+      if (runs[0].s.phase === 'home' && sim.p.grounded && Math.abs(sim.p.vx) < 5) let1++;
+    } });
+    return { r, runs: piece!.runs, knocks: piece!.knocks.length, most, popped, shown, let1 };
+  }, DARK_LEVEL);
+}
+
+test('OUT OF THE DARK AND INTO IT: every bot follows the first body and lets it walk off into the dark, passes under the second that comes back out of it, and holds still through the third\'s closing: never two giants in his view, none appears or goes in it, no miss, no stamp, no foot on him, no rescue, never stuck, out through the broken wall (Easy and Normal, sideways and upright)', () => {
+  for (const portrait of [false, true]) for (const who of BOTS) {
+    const { r, runs, knocks, most, popped, shown, let1 } = playDark(who, portrait);
+    const name = `${who.name} ${who.setting} ${portrait ? 'upright' : 'sideways'}`;
+    const all = (k: 'misses' | 'sparedN' | 'stamps') => runs.reduce((n, q) => n + q.s[k], 0);
+    assert.deepEqual([all('misses'), all('sparedN'), all('stamps'), runs.reduce((n, q) => n + q.trod, 0), knocks], [0, 0, 0, 0, 0], `${name}: misses, spared, stamps, feet on him, knocks`);
+    assert.deepEqual([most, popped], [1, 0], `${name}: the most giants in his view on a frame; bodies that appeared or went in it`);
+    assert.ok(shown.every((n) => n > 60), `${name}: he saw each of the three (${shown} frames in his view)`);
+    assert.ok(let1 > 30, `${name}: he stood and let the first walk off (${let1} frames)`);
+    assert.deepEqual([runs[0].s.phase, runs[1].s.phase, runs[2].s.broke], ['gone', 'gone', true], `${name}: the first two gone into the dark, the third's stamp broke the wall`);
+    assert.deepEqual([r.end, r.rescues, r.harms.length, r.stuck.length], ['shrine', 0, 0, 0], `${name}: end, rescues, harms, stuck`);
+  }
+});
+
+test('out of the dark with the listening skill removed (the plant): every bot is heard, and none gets through clean', () => {
+  for (const who of BOTS) {
+    const { r, runs } = playDark({ ...who, noGaitWait: true });
+    const misses = runs.reduce((n, q) => n + q.s.misses, 0), stamps = runs.reduce((n, q) => n + q.s.stamps, 0);
+    assert.ok(misses >= 2 && (stamps >= 1 || r.rescues >= 1), `${who.name} ${who.setting}: ${misses} misses, ${stamps} stamps, ${r.rescues} rescues`);
+  }
 });
