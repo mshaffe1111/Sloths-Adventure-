@@ -12,7 +12,7 @@ import { DIRECT_LEVELS, directStage } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
 import { BEAT_33, CLOSE, STRIDE as STRIDE_PX, EASY_33, EXIT_X, LEVEL_33, LINE_33_UNLAID, LINES_33, NORMAL_33, STRETCH, WIDTH } from './direct/level33.ts';
 import { EASY as TOY_EASY, NORMAL as TOY_NORMAL } from './direct/gaitHarness.ts';
-import { gaitX, tallOf, type GaitDef, type GaitState } from './gait.ts';
+import { atNose, gaitX, noseMark, tallOf, type GaitDef, type GaitState } from './gait.ts';
 import { validateStage } from './levelCheck.ts';
 import { pickupCheck } from './petalPass.ts';
 import { RealPlay, type Pad } from './realPlay.ts';
@@ -28,6 +28,15 @@ const whole = (s: Setting) => JSON.stringify(generateStage(cfg('3-3'), s));
 const gaits = (s: Setting): GaitDef[] => generateStage(cfg('3-3'), s).gaits ?? [];
 const frames = (s: number) => Math.round(s * 30);
 const BOTS: FirstTimer[] = [FT_ADULT, FT_KID, FT_CHILD, FT_CHILD_EASY, FT_MIDDLE, FT_MIDDLE_EASY, FT_EXPERT];
+/** the phone's two shapes, css px */
+const SHAPES = { upright: { w: 390, h: 844 }, sideways: { w: 844, h: 390 } } as const;
+/** the game's own camera on a phone's screen (as gaitNose.test.ts runs it): a dark body comes and goes by what that view shows */
+function realView(sim: RealPlay, size: { w: number; h: number }): void {
+  const e = sim.e as unknown as { updateCamera?: unknown; canvas: { getBoundingClientRect: () => object }; resizeCanvas: () => void };
+  delete e.updateCamera;
+  e.canvas.getBoundingClientRect = () => ({ width: size.w, height: size.h, left: 0, top: 0 });
+  e.resizeCanvas();
+}
 
 test('the registry: 3-3 is its hand-made file on both settings, the same stage on every build; its exit is just the shrine', () => {
   for (const s of SETTINGS) {
@@ -115,15 +124,21 @@ test("the giant's numbers are the toy's flown sets (gaitHarness.ts); beats 7 and
   }
 });
 
-test("one creature: four stretches on one beat in three bodies (one per way), each next stretch of body 1 written with no x of its own; body 1 lies down at the breather and at its path's end, never left standing in his way", () => {
+test("one creature: four stretches on one beat in three bodies (one per way), each next stretch of body 1 written with no x of its own; body 1 lies down at the breather only, then walks off into the dark; bodies 2 and 3 come out of the dark and go back into it; the closing is nose to nose", () => {
   for (const s of SETTINGS) {
     const G = gaits(s);
     assert.equal(G.length, 4);
     assert.ok(G.every((g) => g.beat === BEAT_33));
     assert.deepEqual(G.map((g) => g.after ?? null), [null, G[0].id, null, null], `${s}: body 1 walks the follow and the rhythm; under and the closing are bodies of their own`);
     assert.equal(G[1].x, G[0].x + G[0].far, `${s}: it gets up where it lay`);
-    // (it sleeps at the breather, and at the rhythm stretch's end: never left standing in his way, the lead's ruling 7:48 PM until ENG-33J)
-    assert.deepEqual(G.map((g) => !!g.sleeps), [true, true, false, false], `${s}: it sleeps at the breather and where body 1's path ends`);
+    // (it sleeps at the breather only (Matt's ruling); past its last stretch each body walks off into the dark and is gone (ENG-33J))
+    assert.deepEqual(G.map((g) => !!g.sleeps), [true, false, false, false], `${s}: it sleeps at the breather only`);
+    assert.deepEqual(G.map((g) => [!!g.fromDark, !!g.intoDark]), [[false, false], [false, true], [true, true], [true, true]], `${s}: out of the dark, into the dark`);
+    assert.equal(G[3].closing?.nose, true, `${s}: the closing is nose to nose`);
+    assert.equal(noseMark(G[3]), CLOSE.mark, `${s}: the mark he waits at`);
+    assert.ok(CLOSE.from < CLOSE.mark && CLOSE.mark < G[3].to && (CLOSE.far / STRIDE_PX) % 2 === 1 && CLOSE.steps >= 12, `${s}: the mark on his stretch, an odd stand, 12+ steps over him`);
+    // (PIECES.md 1e rule 1: body 2's stretch starts 3,300 px or more past body 1's last `to`: a runner leaves body 1 behind only slowly)
+    assert.ok(G[2].from - G[1].to >= 3300, `${s}: body 2 starts ${G[2].from - G[1].to} px past body 1's stretch`);
     assert.ok(G[1].from <= G[0].x + G[0].far - 700, `${s}: he comes up behind its sleeping rump (~700 px short of where it lies, ENG-33D 1b) to wake it`);
   }
 });
@@ -149,10 +164,20 @@ test("the game's own checks on the stage as built: the level check finds no faul
 /** one played run: the bot, its counts on every giant, the knocks */
 function play(who: FirstTimer, portrait = false) {
   let piece: GaitPiece | undefined;
-  const r = firstTimer('3-3', 1, who, { cap: 900, portrait, onFrame(sim: RealPlay) { piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait'); } });
+  // (NOSE TO NOSE, measured: the frames he stands still AT the mark (gait.ts atNose: under its head, which hangs over the mark through
+  //  the stand, gaitDraw.ts noseHead; the pose is drawn only, so it is checked on the stills), in its stand, run unbroken up to its
+  //  sniff; and how far his middle was from the mark through them)
+  const under = { held: 0, run: 0, sniffed: false, off: 0 };
+  const r = firstTimer('3-3', 1, who, { cap: 900, portrait, onFrame(sim: RealPlay) {
+    piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
+    const c = piece!.runs[3];
+    if (under.sniffed) return;
+    if (c.s.phase === 'sniff') { under.sniffed = true; under.held = under.run / 30; return; }
+    if (c.s.phase === 'stand' && atNose(c.def, sim.p) && Math.abs(sim.p.vx) < 1) { under.run++; under.off = Math.max(under.off, Math.abs(sim.p.x - CLOSE.mark)); } else under.run = 0;
+  } });
   const runs = piece!.runs;
   const sum = (f: (s: GaitState, trod: number) => number) => runs.reduce((n, x) => n + f(x.s, x.trod), 0);
-  return { r, runs, misses: sum((s) => s.misses), spared: sum((s) => s.sparedN), stamps: sum((s) => s.stamps), trod: sum((_s, t) => t), knocks: piece!.knocks.length, broke: runs[3].s.broke === true };
+  return { r, runs, misses: sum((s) => s.misses), spared: sum((s) => s.sparedN), stamps: sum((s) => s.stamps), trod: sum((_s, t) => t), knocks: piece!.knocks.length, broke: runs[3].s.broke === true, ...under };
 }
 
 test('played: every bot steps when it steps through all four stretches, upright and sideways, Easy and Normal: no miss, no stamp, no foot on him, no rescue, no harm; the closing\'s stamp breaks the wall and he walks out; never under 2 minutes', () => {
@@ -163,10 +188,14 @@ test('played: every bot steps when it steps through all four stretches, upright 
     assert.equal(p.broke, true, `${name}: the closing's stamp broke the wall`);
     assert.deepEqual([p.r.end, p.r.rescues, p.r.harms.length, p.r.stuck.length], ['shrine', 0, 0, 0], `${name}: end, rescues, harms, stuck`);
     assert.ok(p.r.time >= 120, `${name}: ${p.r.time} s`);
+    // (the lead's ruling 9:11 PM: he stands under its head the hold, 6 s Normal / 4 s Easy, measured: still at the mark, its head down)
+    const hold = (who.setting === 'easy' ? EASY_33 : NORMAL_33).close.hold!;
+    assert.ok(p.sniffed && p.held >= hold - 0.05 && p.held <= hold + 0.5, `${name}: under its head, still at the mark, ${p.held.toFixed(2)} s before it sniffed (hold ${hold})`);
+    if (process.env.HOLD_SAY) console.log(`${name}: under its head ${p.held.toFixed(2)} s, ${p.off.toFixed(1)} px from the mark, ${p.r.time} s`);
   }
 });
 
-test('played: never two of its bodies on one screen: at every frame of every tier, upright and sideways, any two bodies drawn are 2,000 px or more apart, edge to edge (the sideways view is about 1,970 px wide)', () => {
+test('played: one giant at a time: at every frame of every tier, upright and sideways, never two of its bodies drawn at all (ENG-33J: a dark body comes only once the one before is gone)', () => {
   for (const portrait of [false, true]) for (const who of BOTS) {
     let piece: GaitPiece | undefined, worst = Infinity, both = 0;
     firstTimer('3-3', 1, who, { cap: 900, portrait, onFrame(sim: RealPlay) {
@@ -176,7 +205,7 @@ test('played: never two of its bodies on one screen: at every frame of every tie
       if (spans.length > 1 && process.env.GAP_DEBUG) console.log(Math.round(sim.p.x), JSON.stringify(spans.map((q) => q.map(Math.round))), piece!.runs.map((r) => r.s.phase).join(','));
       for (let i = 0; i < spans.length; i++) for (let j = i + 1; j < spans.length; j++) worst = Math.min(worst, Math.max(spans[j][0] - spans[i][1], spans[i][0] - spans[j][1]));
     } });
-    assert.ok(worst >= 2000, `${who.name} ${who.setting} ${portrait ? 'upright' : 'sideways'}: two bodies ${Math.round(worst)} px apart (${both} frames with two drawn)`);
+    assert.equal(both, 0, `${who.name} ${who.setting} ${portrait ? 'upright' : 'sideways'}: ${both} frames with two bodies drawn (nearest ${Math.round(worst)} px apart)`);
   }
 });
 
@@ -184,9 +213,32 @@ test("can 3-3 be finished without its idea? NO: with the listening skill taken o
   for (const who of BOTS) {
     const p = play({ ...who, noGaitWait: true }), name = `${who.name} ${who.setting}`;
     // (stretch 1 the follow, stretch 3 under its belly; the rhythm stretch is stamped too unless a rescue has carried him past it)
-    assert.ok(p.runs[0].s.stamps >= 1 && p.runs[2].s.stamps >= 1, `${name}: stamps ${p.runs.map((r) => r.s.stamps)}`);
+    // (the rescues carry him on while body 1 is still about, and a dark body does not come while another is about (ENG-33J): body 2's
+    //  stretch is then passed before it may come. Under its belly without the idea is proven directly in the next test)
+    assert.ok(p.runs[0].s.stamps >= 1, `${name}: stamps ${p.runs.map((r) => r.s.stamps)}`);
     assert.ok(p.runs[1].s.stamps >= 1 || p.r.rescues > 0, `${name}: the rhythm stretch neither stamped him nor was he rescued past it`);
+    assert.ok(p.runs[2].s.stamps >= 1 || p.r.rescues > 0, `${name}: under its belly neither stamped him nor was he rescued past it`);
     assert.ok(p.r.rescues > 0 || p.r.end !== 'shrine', `${name}: the shrine with no rescue, without the idea (${p.r.end}, ${p.r.time} s)`);
+  }
+});
+
+test("without its idea, from body 2 on (the bodies before it gone, as when he has come through them): one who runs on under its belly is stamped back, and one who runs on past the closing's mark never has the wall broken, both settings, both shapes", () => {
+  for (const setting of SETTINGS) for (const [shape, size] of Object.entries(SHAPES)) {
+    setDifficulty(setting);
+    try {
+      const sim = new RealPlay('3-3', 1, cfg('3-3'));
+      realView(sim, size);
+      const runs = (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait')!.runs;
+      for (const r of runs.slice(0, 2)) r.s.phase = 'gone';
+      sim.stand(STRETCH.under.from - 100, 770);
+      for (let f = 0; f < 900; f++) sim.frame({ right: true });
+      if (process.env.HOLD_SAY) console.log(`${setting} ${shape} running under its belly: misses ${runs[2].s.misses} spared ${runs[2].s.sparedN} stamps ${runs[2].s.stamps} feet ${runs[2].trod}`);
+      assert.ok(runs[2].s.stamps >= 1, `${setting} ${shape}: under its belly, running on: stamps ${runs[2].s.stamps}`);
+      runs[2].s.phase = 'gone';
+      sim.stand(CLOSE.from + 50, 770);
+      for (let f = 0; f < 1800; f++) sim.frame({ right: true });
+      assert.ok(!runs[3].s.broke && sim.p.x < CLOSE.wallX, `${setting} ${shape}: running on past the mark, the wall ${runs[3].s.broke ? 'broke' : 'stands'}, he is at x ${Math.round(sim.p.x)}`);
+    } finally { setDifficulty('normal'); }
   }
 });
 
@@ -236,30 +288,43 @@ test("flown: beats 2-5's every stop, both settings: lifted up to grace - 3 frame
   }
 });
 
-test("flown: the closing's hold, both settings: still for the hold and it sniffs and walks off and its last footfall breaks the wall; a move a second before the hold ends starts the count again (nothing is taken)", () => {
-  for (const setting of SETTINGS) {
+test("flown: the closing nose to nose, both settings: he waits at the mark; it comes out of the dark from behind him and stands, its head over him; still for the hold and it sniffs, walks on over him, and its last footfall breaks the wall; a twitch a second before the hold ends is a miss, spared (a rumble, nothing taken), and the whole hold starts again", () => {
+  for (const setting of SETTINGS) for (const [shape, size] of Object.entries(SHAPES)) {
     setDifficulty(setting);
     try {
       const hold = (setting === 'easy' ? EASY_33 : NORMAL_33).close.hold!;
       for (const twitch of [false, true]) {
         const sim = new RealPlay('3-3', 1, cfg('3-3'));
+        realView(sim, size);
         sim.useRealInput();
-        const run = (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait')!.runs[3];
-        sim.stand(CLOSE.from + 200, 770);
-        let standAt = -1, sniffAt = -1, brokeAt = -1;
-        for (let f = 0; f < 900; f++) {
+        const runs = (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait')!.runs, run = runs[3];
+        // (he is set down at the mark: the bodies before it are gone, as when he has come through them; one body about at a time)
+        for (const r of runs.slice(0, 3)) r.s.phase = 'gone';
+        sim.stand(CLOSE.mark, 770);
+        let standAt = -1, sniffAt = -1, brokeAt = -1, behind = false, atMark = true;
+        for (let f = 0; f < 1500; f++) {
+          // (it came from behind him: its lead foot was behind the mark as it walked in)
+          if (run.s.phase === 'walk' && gaitX(run.def, run.s) < CLOSE.mark) behind = true;
           if (run.s.phase === 'stand' && standAt < 0) standAt = f;
-          const pad: Pad = { right: twitch && standAt >= 0 && f >= standAt + frames(hold - 1) && f < standAt + frames(hold - 1) + 6 };
+          const pad: Pad = { right: twitch && standAt >= 0 && f >= standAt + frames(hold - 1) && f < standAt + frames(hold - 1) + 2 };
           sim.frame(pad);
+          if (sniffAt < 0 && !atNose(run.def, sim.p)) atMark = false;
           if (run.s.phase === 'sniff' && sniffAt < 0) sniffAt = f;
           if (run.s.broke && brokeAt < 0) brokeAt = f;
         }
-        assert.ok(standAt >= 0 && sniffAt > standAt, `${setting}${twitch ? ' twitch' : ''}: it sniffed`);
+        const tag = `${setting} ${shape}${twitch ? ' twitch' : ''}`;
+        assert.ok(behind && standAt >= 0 && sniffAt > standAt, `${tag}: it came from behind him, stood and sniffed`);
+        assert.ok(atMark, `${tag}: he was at the mark until it sniffed`);
         const held = (sniffAt - standAt) / 30;
-        if (!twitch) assert.ok(held >= hold - 0.1 && held <= hold + 0.3, `${setting}: it sniffed after ${held.toFixed(2)} s of stillness (hold ${hold})`);
-        else assert.ok(held >= 2 * hold - 1 - 0.1, `${setting}: a twitch at ${hold - 1} s started the count again (sniffed after ${held.toFixed(2)} s)`);
-        assert.ok(brokeAt > sniffAt, `${setting}: its last footfall broke the wall`);
-        assert.equal(run.s.misses + run.s.stamps, 0, `${setting}: the closing never stamps`);
+        if (!twitch) {
+          assert.ok(held >= hold - 0.1 && held <= hold + 0.3, `${tag}: it sniffed after ${held.toFixed(2)} s of stillness (hold ${hold})`);
+          assert.deepEqual([run.s.misses, run.s.sparedN, run.s.stamps], [0, 0, 0], `${tag}: misses, spared, stamps`);
+        } else {
+          assert.ok(held >= 2 * hold - 1 - 0.1, `${tag}: a twitch at ${hold - 1} s started the count again (sniffed after ${held.toFixed(2)} s)`);
+          assert.deepEqual([run.s.misses, run.s.sparedN, run.s.stamps], [1, 1, 0], `${tag}: the twitch was a miss, spared: misses, spared, stamps`);
+        }
+        assert.ok(brokeAt > sniffAt, `${tag}: its last footfall broke the wall`);
+        assert.equal(run.trod, 0, `${tag}: no foot came down on him as it walked on over him`);
       }
     } finally { setDifficulty('normal'); }
   }
