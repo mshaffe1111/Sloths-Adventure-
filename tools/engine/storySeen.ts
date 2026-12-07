@@ -5,7 +5,8 @@
 // with the options the engine handed over (teach, who, laid), exactly as DotGuide.tsx passes them. `aside`: one of the game's own
 // story asides (a wayside line: kind story, 60 s wait, as DotGuide.tsx makes them) is said as he sets off from the broken wall (2 s in
 // for a follower), so a card of that kind is up when the level's lines are said.
-// A moment the camera shows (PieceHost.show: engine.revealUntil) hushes all but the urgent lines, as DotGuide.tsx does.
+// A moment the camera shows (PieceHost.show; read off the engine's own guideView().reveal, as the page reads it) hushes all but the
+// urgent lines, and a story card up as one begins steps out of the way and comes back after: both exactly as DotGuide.tsx does.
 import '../../src/game/headlessDom.ts';
 import type { DirectLevel } from '../../src/game/direct/lay.ts';
 
@@ -18,6 +19,9 @@ export interface Seen {
   /** ms the camera was showing something (the giant's look-back, tell, stamp), and the cards that came up inside one */
   revealMs: number;
   duringReveal: string[];
+  /** the longest single such moment, ms; and the ms a story card was UP inside one */
+  longestRevealMs: number;
+  storyUpInRevealMs: number;
 }
 
 export async function storySeen(level: DirectLevel, setting: 'normal' | 'easy', help: 'reminders' | 'quiet', opt: { aside?: string; standAt?: number; walkFrom?: 'closing'; follow?: boolean; secs?: number } = {}): Promise<Seen> {
@@ -26,6 +30,7 @@ export async function storySeen(level: DirectLevel, setting: 'normal' | 'easy', 
   const { engineGuideLine } = await import('../../src/game/dotLines.ts');
   const { movesDone, seenSkills } = await import('../../src/game/dotGuideHelp.ts');
   const { DotSay } = await import('../../src/game/dotSay.ts');
+  const { emptyGuideView } = await import('../../src/game/dotGuideView.ts');
   const { setDifficulty } = await import('../../src/game/difficulty.ts');
   const { GAIT_TOY, TOY, gaitCfg } = await import('../../src/game/direct/gaitHarness.ts');
   const { withGaitToy } = await import('../../src/game/direct/gaitPlayHarness.ts');
@@ -47,7 +52,8 @@ export async function storySeen(level: DirectLevel, setting: 'normal' | 'easy', 
       const lines: SeenLine[] = [], cards: string[] = [], duringReveal: string[] = [];
       const hush = (l: { kind: string }) => !isUrgent(l as never);
       const exitX = (e.currentStage.exitTotemX as number) - 60;
-      let x = opt.follow ? 760 : (close.def.from as number) + 100, revealMs = 0, asideSaid = false;
+      let x = opt.follow ? 760 : (close.def.from as number) + 100, revealMs = 0, asideSaid = false, wasReveal = false, runMs = 0, longestRevealMs = 0, storyUpInRevealMs = 0;
+      const view = emptyGuideView();
       const secs = opt.secs ?? 75;
       for (let t = 0; t <= secs; t += 1 / 30) {
         if (opt.follow) {
@@ -70,17 +76,23 @@ export async function storySeen(level: DirectLevel, setting: 'normal' | 'easy', 
           lines.push({ text: l.text, kind: l.kind, laid: !!l.laid, askedMs: now, shownMs: null, endedMs: null, why: null });
           dot.say(l, now);
         }
-        const reveal = (e.gameTime as number) < (e.revealUntil as number);
+        const reveal = !!(e.guideView(view) as { reveal: boolean }).reveal;
+        runMs = reveal ? runMs + 1000 / 30 : 0;
+        longestRevealMs = Math.max(longestRevealMs, runMs);
         if (reveal) revealMs += 1000 / 30;
+        // (DotGuide.tsx: a reveal begins with a story aside up: it steps out of the way, and comes back after)
+        if (reveal && !wasReveal && q.cur?.line.kind === 'story') { const l = q.cur.line; q.clear((c) => c.key === l.key, now, true); q.push(l, now); }
+        wasReveal = reveal;
         q.tick(now, { danger: false, hold: t < 1.5, moveCount: () => 0, ...(reveal ? { hush } : {}) } as never);
         dot.keep(now);
+        if (reveal && q.cur?.line.kind === 'story') storyUpInRevealMs += 1000 / 30;
         for (const ev of q.drain()) {
           const rec = lines.find((l) => l.text === ev.show.line.text && (ev.type === 'start' ? l.shownMs === null : l.endedMs === null));
           if (ev.type === 'start') { cards.push(ev.show.line.text); if (rec) rec.shownMs = now; if (reveal) duringReveal.push(ev.show.line.text); }
           else if (rec) { rec.endedMs = now; rec.why = ev.why; }
         }
       }
-      return { lines, cards, revealMs, duringReveal };
+      return { lines, cards, revealMs, duringReveal, longestRevealMs, storyUpInRevealMs };
     }, level);
   } finally {
     setDifficulty('normal');
