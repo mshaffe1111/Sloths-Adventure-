@@ -1,0 +1,24 @@
+DIRECT-33S2 (Mon 12-07 morning): 3-3's last data pass, then its full proof. Written by the lead 10:07 PM ET Sun 12-06, sent at 7:00 AM.
+WHO: the DIRECT-33S session (session_01FhBbYNoJNXCjGA2KTvAKBm), on t-direct-33s from its head 3743e70b (t-eng-33i cb9795b77 +
+t-eng-33k 3eaf0058 merged). Before you start: `git fetch origin t-eng-33k` and merge it if it moved (ENG-33K may add one engine test
+at ~7:20 AM: ENG-33L's closing-in-the-dark test, test only). Data only; an engine fault stops you and goes to the lead in one line.
+THE JOB (level33.ts and its test):
+1. THE REVEAL IN VIEW. Last night's still 9f: the giant has already gone into the dark when Dot says "it's a sloth". Make it still be
+   ON SCREEN, walking away ahead of him, when Dot's card comes up, both settings, both screen shapes: a longer `out` walk after the
+   stamp (its fade after it, ENG-33L), and/or Dot's line nearer the wall. Pokey's line follows as now. Keep the reveal's quiet floor
+   (no flags, no other lines) and the fade ending before the shrine (the lay refuses it otherwise). Prove it with a played test
+   assertion (the giant drawn on screen in the frame Dot's card appears) and stills 9e-9g both shapes.
+2. THE WAIT AT THE MARK. ENG-33I's says page measured its body 35.3 s (Easy 39.7 s) after he was put on the mark. Measure it in real
+   play (your follower and the bots: seconds from his arrival at the mark to its head over him). Target 8 s or less on both settings,
+   not counting the hold itself. If longer: move the closing's `from` back so it is already walking in behind him as he reaches the
+   mark (PIECES.md 1e: `from` two sideways screens before `x`, the body before it gone by then); one giant in view at any time.
+3. THE CORRIDOR: GO for your proposal (with ENG-33L the ~3,300 px before body 2 can shrink ~2,200 px), as long as never two bodies
+   are drawn in any frame and every tier stays at or above 2:00.
+THE BAR on the final head (all of it; last night's lock and drawcheck were on 0fc73eaa7 and the affected list was not run):
+directLevel33.test.ts all green; castBots 3-3 seeds 1-40 both settings every tier 40/40, none under 2:00, 0 hits; the giant's counts
+7 tiers x 2 shapes (0 misses but the two named inherited spared misses CHILD Normal s10/s23, 0 stamps, 0 feet, 0 knocks, wall broken
+every run); the follower played test; sayspage every setting; the lock vs 34c13cfa0's record (only 3-3 moved); drawcheck 3-3 alone both
+ways; the affected list (your 111 files); tsc; stills of every beat 390x844 and 844x390 from the real game. The giant is still
+CODE-DRAWN (stand-in shapes): say so. Report: reference/qa-reports/DIRECT-33S/REPORT.md updated, with the new times and cost.
+TIME: start 7:00 AM; (a) 7:20 AM: the three changes' numbers in 5 lines; (b) ~8:00 AM: data pushed, bots line; (c) FINAL by 8:45 AM,
+hard stop 9:15 AM. Times from `TZ=America/New_York date`. Read your queue after every checkpoint.
