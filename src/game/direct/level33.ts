@@ -10,8 +10,7 @@
  * beatScript.ts). The giant's numbers are the toy row's, flown and bot-proven on both settings (direct/gaitHarness.ts NORMAL / EASY):
  * stride 84, 0.8 / 0.9 s a step; only each stretch's script and length are this level's.
  *
- * ONE CREATURE, A STRETCH EACH: the giants below share one beat's name. A giant that has finished its stretch stands where it stopped
- * (the piece draws it so), and the next stretch's giant waits about 1,500 px or more past its head, so two are not on one screen.
+ * ONE CREATURE: three bodies on one beat (STRETCH below).
  *
  * The words are Matt's (LINES_33), verbatim; directLevel33.test.ts holds them.
  */
@@ -42,20 +41,31 @@ export const LINES_33 = {
 /** the line no piece can say yet (after 3 misses in one stretch) */
 export const LINE_33_UNLAID = { loud: 'Its feet are loud. Ours can be loud at the same time.' } as const;
 
-/** the stretches (x of where its lead foot stands as it starts, how far it walks, HIS stretch from..to) */
+/**
+ * THREE BODIES, ONE CREATURE (ENG-33D's `then` and `sleeps`; the lead's ruling 7:15 PM: one body for every run of stretches the same way,
+ * a second body only where the way changes and never in view with the first). The sideways view is about 1,970 px of world wide (measured
+ * on the stills), so at every handover the two bodies' nearest edges stay 2,000 px or more apart (directLevel33.test.ts, played).
+ */
 export const STRETCH = {
-  /** beats 2-5: it sets off as he comes to the ledge's lip, its hind legs 144 px past it (upright he sees about 390 px of the world);
-   *  he watches from the ledge (out of its band), drops into its trail, joins the frog line, then reads it alone */
-  follow: { x: 3200, far: 51 * STRIDE, from: 2250, to: 6600 },
-  /** beat 7: the rhythm breaks once (Normal's half-step) and it looks back along its path */
-  rhythm: { x: 10080, far: 26 * STRIDE, from: 9300, to: 11400 },
-  /** beat 8: it walks TOWARD him; the way on is under its belly, between its feet (the toy's UNDER shape: from x - 1500, to x + 400) */
-  under: { x: 15300, far: 15 * STRIDE, from: 13800, to: 15700 },
+  /** body 1, beats 2-5: it sets off as he comes to the ledge's lip, its hind legs 144 px past it; he watches from the ledge (out of its
+   *  band), drops into its trail, joins the frog line, reads it alone. 44 strides (EVEN: a stretch follows it), then it LIES DOWN at 6896 */
+  follow: { x: 3200, far: 44 * STRIDE, from: 2250, to: 5950 },
+  /** body 1 again, beat 7: it gets up where it slept as he comes up behind its rump (~700 px short of where it lies, ENG-33D's
+   *  rule; 6050, 150 px behind it), the rhythm breaks once (Normal's half-step) and it looks back along its path;  it lies down again at 9416. His stretch ends 50 px behind its hindmost foot's last place (the toy's margin). Tried and
+   *  refused: 160 px short (more feet on the middle bot in its walk home); past its head, 9750 (four tiers stuck 20 s under it as it
+   *  marked time); woken from 5800 (feet on the kid and the child). Logs: reference/qa-reports/DIRECT-33G/logs/rhythm-end-tries.txt */
+  rhythm: { from: 6050, to: 8610, far: 30 * STRIDE },
+  /** body 2, beat 8: it walks TOWARD him; the way on is under its belly (the toy's UNDER shape: from x - 1500, to x + 400). It ends at
+   *  11940, its head 2,250 px past body 1's */
+  under: { x: 13200, far: 15 * STRIDE, from: 11700, to: 13600 },
 } as const;
-/** beat 9: it walks in two strides and stands; he holds still; it sniffs; four footfalls to the wall, the fourth the stamp (the toy's) */
-export const CLOSE = { from: 16800, start: 17596, wallX: 17596 + 6 * STRIDE, wallW: 56, wallTall: 420 } as const;
-export const WIDTH = 19600;
-export const EXIT_X = 19200;
+/** body 1's path's end, where it sleeps, and where it gets up */
+export const SLEEP_X = STRETCH.follow.x + STRETCH.follow.far;
+/** body 3, beat 9: it walks in two strides and stands; he holds still; it sniffs; four footfalls to the wall, the fourth the stamp (the
+ *  toy's). A WAITING body is drawn too: its back edge (16010) stays 2,050 px or more from body 2's rump as it waits (13922) */
+export const CLOSE = { from: 16104, start: 16900, wallX: 16900 + 6 * STRIDE, wallW: 56, wallTall: 420 } as const;
+export const WIDTH = 18900;
+export const EXIT_X = 18500;
 
 /** the giant's numbers, one setting each (the toy's proven sets, gaitHarness.ts:35/:39: grace 0.5 / 1.0 s, a stop announced 0.5 / 0.8 s
  *  ahead, the tell 0.5 / 0.8 s, Easy's rhythm steady with no half-step, the closing's hold 6 s Normal, 4 s Easy) */
@@ -95,23 +105,29 @@ export const EASY_33: Numbers33 = {
  *  that was half behind the HUD; this one hangs to the middle of the screen, the cue in view when the giant is not); over the ledge too */
 const thread = (x: number, i = 0) => ({ x, top: FLOOR - 520, bottom: FLOOR - 300 + (i % 3) * 12, look: 'lit' as const, beat: { foot: BEAT_33 } });
 
-/** the frog line on the first stretch: its seats ARE the giant's prints (it walked in: 6 strides of trail, 16 strides of prints behind its
- *  lead); a frog 5 and 7 prints behind its newest print, the 6th his */
-const F = STRETCH.follow;
-const SEATS = usedPrints({ x: F.x, dir: 1, stride: STRIDE, far: F.far }, 16 * STRIDE);
+/** the frog line over body 1's two stretches: its seats ARE the body's one line of prints (it walked in: 6 strides of trail, 16 strides
+ *  of prints behind its lead; `far` the two stretches' sum, ENG-33D section 3); a frog 5 and 7 prints behind its newest print, the 6th his */
+const F = STRETCH.follow, R = STRETCH.rhythm, U = STRETCH.under;
+const SEATS = usedPrints({ x: F.x, dir: 1, stride: STRIDE, far: F.far + R.far }, 16 * STRIDE);
 export const FROGS = { prints: SEATS.map((x) => ({ x, y: FLOOR })), from: SEATS.indexOf(F.x - STRIDE), slots: [5, 7] } as const;
 /** they scatter as its landing reaches here (about where beat 5, "read it alone", begins for him), to a pool under its belly */
 export const SCATTER = { past: F.x + 30 * STRIDE, pool: { x: F.x + 26 * STRIDE, y: FLOOR } } as const;
 
 /** (a giant carries BOTH settings' sets, and the piece plays the one the game is on: the layouts differ only in what is not the giant's) */
 function footsteps(n: Numbers33): DirectLayout {
-  const follow: Giant = { beat: BEAT_33, x: F.x, floor: FLOOR, dir: 1, stride: STRIDE, far: F.far, firmEvery: 2, trail: 6, from: F.from, to: F.to,
+  /** body 1: follow, sleep, get up, the rhythm breaks */
+  const body1: Giant = { beat: BEAT_33, x: F.x, floor: FLOOR, dir: 1, stride: STRIDE, far: F.far, firmEvery: 2, trail: 6, from: F.from, to: F.to,
     // (heard only with his feet on the gallery floor: the ledge over it is the safe place to watch from)
-    band: [FLOOR - 70, FLOOR + 30], normal: NORMAL_33.follow, easy: EASY_33.follow };
-  const R = STRETCH.rhythm, U = STRETCH.under;
-  const rhythm: Giant = { beat: BEAT_33, x: R.x, floor: FLOOR, dir: 1, stride: STRIDE, far: R.far, firmEvery: 2, trail: 6, from: R.from, to: R.to, normal: NORMAL_33.rhythm, easy: EASY_33.rhythm };
-  const under: Giant = { beat: BEAT_33, x: U.x, floor: FLOOR, dir: -1, stride: STRIDE, far: U.far, firmEvery: 2, from: U.from, to: U.to, normal: NORMAL_33.under, easy: EASY_33.under };
-  const closer: Giant = {
+    band: [FLOOR - 70, FLOOR + 30], normal: NORMAL_33.follow, easy: EASY_33.follow,
+    // (it lies down at the breather)
+    sleeps: true,
+    // (it lies down again at the rhythm stretch's end, 9416: he walks on past a SLEEPING giant, never a standing one. The lead's ruling
+    //  7:48 PM, the fallback until the engine line's "a giant walks on into the dark and is gone" (ENG-33J) lands)
+    then: [{ from: R.from, to: R.to, far: R.far, firmEvery: 2, normal: NORMAL_33.rhythm, easy: EASY_33.rhythm, sleeps: true }] };
+  /** body 2: toward him */
+  const body2: Giant = { beat: BEAT_33, x: U.x, floor: FLOOR, dir: -1, stride: STRIDE, far: U.far, firmEvery: 2, from: U.from, to: U.to, normal: NORMAL_33.under, easy: EASY_33.under };
+  /** body 3: the closing */
+  const body3: Giant = {
     beat: BEAT_33, x: CLOSE.start, floor: FLOOR, dir: 1, stride: STRIDE, far: 2 * STRIDE, from: CLOSE.from, to: CLOSE.wallX, normal: NORMAL_33.close, easy: EASY_33.close,
     closing: { sniff: 1.6, steps: 4, out: 6, wall: { x0: CLOSE.wallX, x1: CLOSE.wallX + CLOSE.wallW, top: FLOOR - CLOSE.wallTall } },
   };
@@ -137,7 +153,7 @@ function footsteps(n: Numbers33): DirectLayout {
       threads: [1650, 2050].map((x, i) => thread(x, i)),
       flags: [{ x: 2200, floor: LEDGE }],
       petals: [{ x: 1600, floor: LEDGE, n: 2 }],
-      giants: [follow],
+      giants: [body1],
       frogLines: [{ beat: BEAT_33, prints: FROGS.prints, slots: [...FROGS.slots], from: FROGS.from, scatter: { on: { past: SCATTER.past }, pool: SCATTER.pool, stay: 0 } }],
     },
     {
@@ -156,60 +172,60 @@ function footsteps(n: Numbers33): DirectLayout {
       petals: [{ x: 4000, floor: FLOOR, n: 2 }, { x: 4700, floor: FLOOR, n: 1 }],
     },
     {
-      name: '5 read it alone', x0: 5000, x1: 6600,
-      floors: [{ x0: 5000, x1: 6600, y: FLOOR }],
-      threads: [5400, 5900, 6350].map((x, i) => thread(x, i)),
-      flags: [{ x: 6400, floor: FLOOR }],
-      petals: [{ x: 5300, floor: FLOOR, n: 1 }, { x: 5900, floor: FLOOR, n: 2 }],
+      name: '5 read it alone', x0: 5000, x1: 5900,
+      floors: [{ x0: 5000, x1: 5900, y: FLOOR }],
+      threads: [5300, 5750].map((x, i) => thread(x, i)),
+      petals: [{ x: 5200, floor: FLOOR, n: 1 }, { x: 5600, floor: FLOOR, n: 1 }],
     },
     {
-      name: '6 breather', x0: 6600, x1: 9300,
-      // (it has stopped where its stretch ends and stands asleep; he walks on under it to a heart and a flag, and Dot's joke)
-      says: [{ x: 7900, text: LINES_33.bigger, story: 'Dot' }],
-      floors: [{ x0: 6600, x1: 9300, y: FLOOR }],
-      hearts: [{ x: 8200, floor: FLOOR }],
-      flags: [{ x: 8000, floor: FLOOR }],
+      name: '6 breather', x0: 5900, x1: 6050,
+      // (past his stretch's end it walks on to 6896 and LIES DOWN; he rests behind its rump, a heart, a flag, the snail and Dot's joke in a
+      //  glowworm hollow; it gets up only when he comes up behind it, 6050)
+      says: [{ x: 5960, text: LINES_33.bigger, story: 'Dot' }],
+      floors: [{ x0: 5900, x1: 6050, y: FLOOR }],
+      hearts: [{ x: 6010, floor: FLOOR }],
+      flags: [{ x: 5980, floor: FLOOR }],
       // (the snail, in plain sight among its prints: "Some of those prints are very slow", finds.ts w3_snail)
-      finds: [{ x: 6900, floor: FLOOR, id: 'w3_snail' }],
-      // (a glowworm hollow past where it sleeps: the heart and the flag in its light, clear of both giants' bodies)
-      dark: [{ x0: 7750, x1: 9100, floor: FLOOR, glows: [{ x: 8050, y: FLOOR - 120, awake: true }, { x: 8450, y: FLOOR - 140, awake: true }, { x: 8850, y: FLOOR - 120 }] }],
-      petals: [{ x: 7200, floor: FLOOR, n: 2 }, { x: 8500, floor: FLOOR, n: 2 }],
+      finds: [{ x: 5920, floor: FLOOR, id: 'w3_snail' }],
+      dark: [{ x0: 5550, x1: 6250, floor: FLOOR, glows: [{ x: 5700, y: FLOOR - 140, awake: true }, { x: 6000, y: FLOOR - 160, awake: true }, { x: 6230, y: FLOOR - 140 }] }],
     },
     {
-      name: '7 the rhythm breaks', x0: 9300, x1: 12900,
-      floors: [{ x0: 9300, x1: 12900, y: FLOOR }],
-      giants: [rhythm],
-      threads: [9700, 10300, 10900, 11500].map((x, i) => thread(x, i)),
-      flags: [{ x: 10100, floor: FLOOR }, { x: 12300, floor: FLOOR }],
-      petals: [{ x: 9500, floor: FLOOR, n: 2 }, { x: 10400, floor: FLOOR, n: 1 }, { x: 11200, floor: FLOOR, n: 1 }, { x: 11900, floor: FLOOR, n: 2 }],
+      name: '7 the rhythm breaks', x0: 6050, x1: 9600,
+      floors: [{ x0: 6050, x1: 9600, y: FLOOR }],
+      threads: [6600, 7100, 7600, 8100, 8550].map((x, i) => thread(x, i)),
+      flags: [{ x: 8000, floor: FLOOR }],
+      petals: [{ x: 6900, floor: FLOOR, n: 1 }, { x: 7400, floor: FLOOR, n: 1 }, { x: 8300, floor: FLOOR, n: 1 }, { x: 9000, floor: FLOOR, n: 2 }],
     },
     {
-      name: '8 under its belly', x0: 12900, x1: 16300,
-      floors: [{ x0: 12900, x1: 16300, y: FLOOR }],
-      giants: [under],
-      threads: [13600, 14300, 15000, 15800].map((x, i) => thread(x, i)),
-      flags: [{ x: 14500, floor: FLOOR }],
-      petals: [{ x: 13200, floor: FLOOR, n: 1 }, { x: 13900, floor: FLOOR, n: 1 }, { x: 14800, floor: FLOOR, n: 1 }, { x: 15300, floor: FLOOR, n: 1 }, { x: 16000, floor: FLOOR, n: 1 }],
+      name: '8 under its belly', x0: 9600, x1: 14900,
+      // (the way changes, so a second body: body 1 stands at 9416 until he is far past it, body 2 waits 2,250 px on. The gap is a walk)
+      floors: [{ x0: 9600, x1: 14900, y: FLOOR }],
+      giants: [body2],
+      // (a thread every 400 px over its walk toward him: one is in the upright view at each of its stops)
+      threads: [11800, 12200, 12600, 13000, 13400].map((x, i) => thread(x, i)),
+      flags: [{ x: 10000, floor: FLOOR }, { x: 12000, floor: FLOOR }, { x: 14000, floor: FLOOR }],
+      petals: [{ x: 10200, floor: FLOOR, n: 1 }, { x: 10500, floor: FLOOR, n: 2 }, { x: 11100, floor: FLOOR, n: 2 }, { x: 12300, floor: FLOOR, n: 1 }, { x: 13200, floor: FLOOR, n: 1 }, { x: 13900, floor: FLOOR, n: 1 }, { x: 14500, floor: FLOOR, n: 1 }],
     },
     {
-      name: '9 the circle closes', x0: 16300, x1: WIDTH,
+      name: '9 the circle closes', x0: 14900, x1: WIDTH,
       // (the packed mud wall stands at its last footfall; the long hold; the threads round them wake while he holds still; its last
       //  stamp breaks the wall and he follows its prints out. Dot explains the locked wall as he comes to the closing, before the hold;
-      //  the reveal is said past the wall, so only after the hold, the threads waking and the stamp; 900 px of walk before the shrine)
+      //  the reveal is said past the wall, so only after the hold, the threads waking and the stamp; 750 px of walk before the shrine.
+      //  Its waiting body stands 2,050 px past body 2's: the stretch 14900-16100 before it is a walk with petals)
       says: [
-        { x: 16600, text: LINES_33.wall, teach: true },
-        { x: 18300, text: LINES_33.sloth, story: 'Dot' },
-        { x: 18450, text: LINES_33.family, story: 'Pokey' },
+        { x: 16050, text: LINES_33.wall, teach: true },
+        { x: 17600, text: LINES_33.sloth, story: 'Dot' },
+        { x: 17750, text: LINES_33.family, story: 'Pokey' },
       ],
-      floors: [{ x0: 16300, x1: WIDTH, y: FLOOR }],
-      giants: [closer],
+      floors: [{ x0: 14900, x1: WIDTH, y: FLOOR }],
+      giants: [body3],
       // (the last flag past the wall: only reached once the stamp has broken it)
-      flags: [{ x: 16700, floor: FLOOR }, { x: 18250, floor: FLOOR }],
-      petals: [{ x: 16400, floor: FLOOR, n: 1 }, { x: 17000, floor: FLOOR, n: 1 }, { x: 17600, floor: FLOOR, n: 1 }, { x: 18500, floor: FLOOR, n: 2 }, { x: 18950, floor: FLOOR, n: 1 }],
-      threads: [16900, 17350, 17800].map((x, i) => ({ ...thread(x, i), look: 'dark' as const, fuse: 'wake', to: 'lit' as const })),
-      fuses: [{ id: 'wake', x: 17350, y: FLOOR - 620, speed: 260, easy: 1.5, on: { near: 900, still: 1.5 } }],
+      flags: [{ x: 16000, floor: FLOOR }, { x: 17550, floor: FLOOR }],
+      petals: [{ x: 15300, floor: FLOOR, n: 1 }, { x: 15800, floor: FLOOR, n: 1 }, { x: 16500, floor: FLOOR, n: 1 }, { x: 17850, floor: FLOOR, n: 2 }, { x: 18300, floor: FLOOR, n: 1 }],
+      threads: [16450, 16900, 17350].map((x, i) => ({ ...thread(x, i), look: 'dark' as const, fuse: 'wake', to: 'lit' as const })),
+      fuses: [{ id: 'wake', x: 16900, y: FLOOR - 520, speed: 260, easy: 1.5, on: { near: 900, still: 1.5 } }],
       // (far back over the way out: two amber eyes open as he comes, and blink)
-      eyes: [{ x: 19300, y: FLOOR - 330, pose: 'half', every: 3.4, appear: 1400 }],
+      eyes: [{ x: 18600, y: FLOOR - 330, pose: 'half', every: 3.4, appear: 1400 }],
     },
   ];
   // (flags by the hand-built rule, levels.test.ts: under 2,300 px apart from the start, the last under 2,000 from the shrine. On a giant's

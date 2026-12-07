@@ -10,14 +10,14 @@ import { generateAllLevels } from './worldsData.ts';
 import { stageSpec } from './stagePlan.ts';
 import { DIRECT_LEVELS, directStage } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
-import { BEAT_33, CLOSE, EASY_33, EXIT_X, LEVEL_33, LINE_33_UNLAID, LINES_33, NORMAL_33, STRETCH, WIDTH } from './direct/level33.ts';
+import { BEAT_33, CLOSE, STRIDE as STRIDE_PX, EASY_33, EXIT_X, LEVEL_33, LINE_33_UNLAID, LINES_33, NORMAL_33, STRETCH, WIDTH } from './direct/level33.ts';
 import { EASY as TOY_EASY, NORMAL as TOY_NORMAL } from './direct/gaitHarness.ts';
-import { tallOf, type GaitDef, type GaitState } from './gait.ts';
+import { gaitX, tallOf, type GaitDef, type GaitState } from './gait.ts';
 import { validateStage } from './levelCheck.ts';
 import { pickupCheck } from './petalPass.ts';
 import { RealPlay, type Pad } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
-import type { GaitPiece } from './pieces/gaitPiece.ts';
+import { has, rearmost, type GaitPiece } from './pieces/gaitPiece.ts';
 import { firstTimer, FT_ADULT, FT_CHILD, FT_CHILD_EASY, FT_EXPERT, FT_KID, FT_MIDDLE, FT_MIDDLE_EASY, type FirstTimer } from '../../tools/inspect/firsttimer.ts';
 
 const SETTINGS: Setting[] = ['normal', 'easy'];
@@ -115,17 +115,16 @@ test("the giant's numbers are the toy's flown sets (gaitHarness.ts); beats 7 and
   }
 });
 
-test("one creature: four stretches on one beat, none overlapping; each next giant waits 1,500 px or more past where the last one stops, so two are never on one screen", () => {
+test("one creature: four stretches on one beat in three bodies (one per way), each next stretch of body 1 written with no x of its own; body 1 lies down at the breather and at its path's end, never left standing in his way", () => {
   for (const s of SETTINGS) {
     const G = gaits(s);
     assert.equal(G.length, 4);
     assert.ok(G.every((g) => g.beat === BEAT_33));
-    // (where each stands at the end of its stretch, its body's span; and where the next waits)
-    const span = (g: GaitDef, end: boolean) => { const lead = g.x + (end ? g.dir * g.far : 0), t = tallOf(g); return [Math.min(lead + g.dir * 0.3 * t, lead - g.dir * (9 * g.stride + 0.3 * t)), Math.max(lead + g.dir * 0.3 * t, lead - g.dir * (9 * g.stride + 0.3 * t))]; };
-    for (let i = 1; i < G.length; i++) {
-      const was = span(G[i - 1], true), next = span(G[i], false);
-      assert.ok(next[0] - was[1] >= 1500, `${s}: giant ${i + 1} waits ${Math.round(next[0] - was[1])} px past giant ${i}'s resting body`);
-    }
+    assert.deepEqual(G.map((g) => g.after ?? null), [null, G[0].id, null, null], `${s}: body 1 walks the follow and the rhythm; under and the closing are bodies of their own`);
+    assert.equal(G[1].x, G[0].x + G[0].far, `${s}: it gets up where it lay`);
+    // (it sleeps at the breather, and at the rhythm stretch's end: never left standing in his way, the lead's ruling 7:48 PM until ENG-33J)
+    assert.deepEqual(G.map((g) => !!g.sleeps), [true, true, false, false], `${s}: it sleeps at the breather and where body 1's path ends`);
+    assert.ok(G[1].from <= G[0].x + G[0].far - 700, `${s}: he comes up behind its sleeping rump (~700 px short of where it lies, ENG-33D 1b) to wake it`);
   }
 });
 
@@ -160,19 +159,34 @@ test('played: every bot steps when it steps through all four stretches, upright 
   for (const portrait of [false, true]) for (const who of BOTS) {
     const p = play(who, portrait), name = `${who.name} ${who.setting} ${portrait ? 'upright' : 'sideways'}`;
     assert.deepEqual([p.misses, p.spared, p.stamps, p.trod, p.knocks], [0, 0, 0, 0, 0], `${name}: misses, spared, stamps, feet on him, knocks`);
-    assert.deepEqual(p.runs.slice(0, 3).map((x) => x.s.phase), ['rest', 'rest', 'rest'], `${name}: he reached the end of the three stretches`);
+    assert.ok(p.runs.slice(0, 3).every((x) => x.s.phase !== 'wait' && x.s.phase !== 'walk' && x.s.phase !== 'stop'), `${name}: he reached the end of the three stretches (${p.runs.map((x) => x.s.phase)})`);
     assert.equal(p.broke, true, `${name}: the closing's stamp broke the wall`);
     assert.deepEqual([p.r.end, p.r.rescues, p.r.harms.length, p.r.stuck.length], ['shrine', 0, 0, 0], `${name}: end, rescues, harms, stuck`);
     assert.ok(p.r.time >= 120, `${name}: ${p.r.time} s`);
   }
 });
 
-test("can 3-3 be finished without its idea? NO: with the listening skill taken out (the plant) every bot is stamped back on every walking stretch and never holds still for the closing, so the wall never breaks and no bot reaches the shrine on its own feet (both settings)", () => {
+test('played: never two of its bodies on one screen: at every frame of every tier, upright and sideways, any two bodies drawn are 2,000 px or more apart, edge to edge (the sideways view is about 1,970 px wide)', () => {
+  for (const portrait of [false, true]) for (const who of BOTS) {
+    let piece: GaitPiece | undefined, worst = Infinity, both = 0;
+    firstTimer('3-3', 1, who, { cap: 900, portrait, onFrame(sim: RealPlay) {
+      piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
+      const spans = piece!.runs.filter(has).map((r) => { const t = tallOf(r.def), lead = gaitX(r.def, r.s), rear = rearmost(r), a = lead + r.def.dir * 0.3 * t, b = rear - r.def.dir * 0.3 * t; return [Math.min(a, b), Math.max(a, b)]; });
+      if (spans.length > 1) both++;
+      if (spans.length > 1 && process.env.GAP_DEBUG) console.log(Math.round(sim.p.x), JSON.stringify(spans.map((q) => q.map(Math.round))), piece!.runs.map((r) => r.s.phase).join(','));
+      for (let i = 0; i < spans.length; i++) for (let j = i + 1; j < spans.length; j++) worst = Math.min(worst, Math.max(spans[j][0] - spans[i][1], spans[i][0] - spans[j][1]));
+    } });
+    assert.ok(worst >= 2000, `${who.name} ${who.setting} ${portrait ? 'upright' : 'sideways'}: two bodies ${Math.round(worst)} px apart (${both} frames with two drawn)`);
+  }
+});
+
+test("can 3-3 be finished without its idea? NO: with the listening skill taken out (the plant), every tier is stamped back on the follow and under the belly, and no tier reaches the shrine on its own feet: only the harness's rescue carries it on (both settings)", () => {
   for (const who of BOTS) {
     const p = play({ ...who, noGaitWait: true }), name = `${who.name} ${who.setting}`;
-    for (let i = 0; i < 3; i++) assert.ok(p.runs[i].s.stamps >= 1, `${name}: stretch ${i + 1} never stamped him`);
-    assert.equal(p.broke, false, `${name}: the wall broke without the hold`);
-    assert.ok(p.r.end !== 'shrine' || p.r.rescues > 0, `${name}: the shrine with no rescue, without the idea`);
+    // (stretch 1 the follow, stretch 3 under its belly; the rhythm stretch is stamped too unless a rescue has carried him past it)
+    assert.ok(p.runs[0].s.stamps >= 1 && p.runs[2].s.stamps >= 1, `${name}: stamps ${p.runs.map((r) => r.s.stamps)}`);
+    assert.ok(p.runs[1].s.stamps >= 1 || p.r.rescues > 0, `${name}: the rhythm stretch neither stamped him nor was he rescued past it`);
+    assert.ok(p.r.rescues > 0 || p.r.end !== 'shrine', `${name}: the shrine with no rescue, without the idea (${p.r.end}, ${p.r.time} s)`);
   }
 });
 
@@ -187,8 +201,9 @@ function fly(setting: Setting, k: number, thumb: (f: number, stop0: number, end:
     const sim = new RealPlay('3-3', 1, cfg('3-3'));
     sim.useRealInput();
     const run = (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait')!.runs[0];
-    // (ahead of its head through all five stops, and after his longest walk still short of the stretch's end, 6600)
-    sim.stand(5000, 770);
+    // (300 px ahead of its lead as the walk before stop k begins: he walks on ahead of it, no foot reaches him, and after that one walk he is still short of the stretch's end)
+    const set0 = setting === 'easy' ? EASY_33.follow : NORMAL_33.follow;
+    sim.stand(STRETCH.follow.x + STRIDE_PX * set0.beats.slice(0, k).reduce((n, b) => n + b.steps, 0) + 300, 770);
     let begun = 0, stop0 = -1, end = -1, was = run.s.phase;
     for (let f = 0; f < 3000; f++) {
       const right = (begun === k && run.s.phase === 'walk') || (begun === k + 1 && thumb(f, stop0, end));
@@ -200,7 +215,7 @@ function fly(setting: Setting, k: number, thumb: (f: number, stop0: number, end:
       was = run.s.phase;
       if (begun === k + 1 && run.s.phase === 'walk') break;
     }
-    assert.ok(sim.p.x < 6600 && stop0 >= 0, `stop ${k}: he is still on its stretch (x ${Math.round(sim.p.x)}) and the stop came`);
+    assert.ok(sim.p.x < STRETCH.follow.to && stop0 >= 0, `stop ${k}: he is still on its stretch (x ${Math.round(sim.p.x)}) and the stop came`);
     return { stop0, misses: run.s.misses, set: run.set };
   } finally {
     setDifficulty('normal');
