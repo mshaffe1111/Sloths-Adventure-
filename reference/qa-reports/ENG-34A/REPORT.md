@@ -4,6 +4,7 @@ Branch t-eng-34a, base 50b25b735 (CHECKPOINT 1, accepted). Pushed heads:
 - 8a215f1a, the rows (ACCEPTED by the lead 11:16 AM);
 - 0855d93a, the bots (ENG-34B-2 merges this one);
 - d37517744, the splash ruling (ACCEPTED);
+- c25492ded, inStep narrowed to bar pads (padRide.test red on d37517744, green again);
 - then this report.
 Every commit [skip ci]. Proof logs: the scratchpad runs are quoted line for line below (CHECKED = I ran it; REPORTED = someone else did).
 
@@ -39,8 +40,10 @@ Every commit [skip ci]. Proof logs: the scratchpad runs are quoted line for line
   - `BAR_SKILL` (:292). `dripWait` (:6441, its own block, hooked at :3597 beside gaitWait): he flies his own run (groundStep, his thumb's
     lag from a stand). If that run would put him in a drip's column during its fall (±0.15 s), he stands once the column is within his
     stop (frontStandPx), then goes once it has fallen. Inside a column with a fall to come he walks out with his steer held.
-  - `inStep` (:5976, one condition in padRead's WAIT-FOR-THE-RISE): on a beat pad in step with the next one, the next one's shiver is
-    his own, so he does not wait it out.
+  - `inStep` (:5979, one condition in padRead's WAIT-FOR-THE-RISE): on a pad that keeps the bar (`Pad.bar`, a lit cap) in step with
+    the next, the next one's shiver is his own, so he does not wait it out. Bar pads only. It first read every beat pad, and that
+    turned padRide.test's waitRise plant red on 2-2 (child Normal seed 1: 6 lives with the skill, 6 without). 2-2's breathing rows
+    are turned to meet him just risen, and their wait is tuned to that.
 - `tools/inspect/barBots.ts` (new) counts misses by cause: leap, catch, sunk, late, short, drips. `onCap` (`:36`) is the in-step case:
   the bot is set on the first cap just before the row shivers. `barBots.test.ts` (new) is in `tools/engine/rolled.units.json`.
 - `tools/engine/barBoot.ts` and `barshoot.mjs` (new) take the stills.
@@ -63,7 +66,8 @@ Every commit [skip ci]. Proof logs: the scratchpad runs are quoted line for line
 | the lock (16 layouts, both settings) | `lock: wrote 3264 builds of 102 stages EXIT 0` (CHECKED) | `lock: 102/102 stages unchanged` EXIT 0 (CHECKED on 0855d93a; 3-2 and 3-3 unchanged. d37517744 changes no layout: the engine's splash, the harness, the bot tools) | lock-head.txt |
 | the tests the splash change touches (soft water, direct levels, tempo, phrase, gait, thread, flood, follow, river) | n/a | `# tests 312 # pass 312 # fail 0` EXIT 0 (CHECKED, clean worktree at d37517744; 31 files incl. barRows, phrase, breathAim, tempo, drumEngine, tempoResume, ride, directLevel32/33, thread, eyes, frogLine, gait x10, flood, follow, river, safeRiverPreload, puzzleCamera, ciTests, w2Arc21, tempoToy, oneMargin) | touched.txt |
 | whole unit suite (CLAUDE.md's glob: every src test importing what I touched, engine.ts included) | n/a | RUNNING on 0855d93a (no `not ok` in the first 2,553 results); filled in on the next push | units.txt |
-| tools/inspect/*.test.ts (every firsttimer importer: tierBots calibration, padRide, snapRide, tempoToys, gaitBots, castBots...) | n/a | RUNNING on d37517744 (clean worktree); filled in on the next push | inspect.txt |
+| tools/inspect/*.test.ts on d37517744 | n/a | `# tests 350 # pass 348 # fail 1` EXIT 1 (CHECKED): padRide.test's waitRise plant on 2-2, MINE (inStep read every beat pad). On the base the file is 27/27 (CHECKED). Fixed in c25492ded: padRide.test 27/27, barBots.test 3/3 unchanged (CHECKED) | inspect2.txt, padride-base.txt, padride-head.txt |
+| tools/inspect/*.test.ts on c25492ded (every firsttimer importer: tierBots calibration, padRide, snapRide, tempoToys, gaitBots, castBots...) | n/a | INSPECT3_RESULT | inspect3.txt |
 | drawcheck | NOT RUN: no draw code changed. Caps draw through the pad piece's existing lily, drips through fieldPlay's existing pod | | |
 
 How the bots' numbers read (barBots counts by cause; soft water costs nothing):
