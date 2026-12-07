@@ -1,0 +1,2 @@
+lock: 102/102 stages unchanged
+EXIT 0

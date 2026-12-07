@@ -1,0 +1,26 @@
+# the thumb alone: 1296 let-gos behind a slip or a travel; 112 pressed a late lift-off after it (128 frames); pressed BACK 0 let-gos (0 frames); pressed later than releaseMax[1] frames after the let-go 0; steered inside the slip 0
+# a let-go inside a turn's travel: 648 let-gos; pressed 64 frames after it; toward the travel's target 0 let-gos (0 frames); the pad's last way 64 frames
+# a let-go just after a turn's travel ended: 108 let-gos; 104 pressed a lift-off; toward the travel's target 0 frames; the old way 104 let-gos
+# Subtest: a late lift-off behind a slip or a turn's travel presses the way he was going, never back, and never later than his latest lift-off (ENG-THUMB)
+ok 1 - a late lift-off behind a slip or a turn's travel presses the way he was going, never back, and never later than his latest lift-off (ENG-THUMB)
+# Subtest: a let-go inside a turn's travel never presses the way the thumb was travelling to: the lift-off is the pad's last steer (ENG-THUMB c)
+ok 2 - a let-go inside a turn's travel never presses the way the thumb was travelling to: the lift-off is the pad's last steer (ENG-THUMB c)
+# Subtest: a let-go on the first frame after a turn's travel ends presses the travel's target: the thumb is on that pad (ENG-THUMB c2)
+not ok 3 - a let-go on the first frame after a turn's travel ends presses the travel's target: the thumb is on that pad (ENG-THUMB c2)
+    +   'kid normal pad right, turned, travel ended, stood, seed 1: RRR...........',
+    +   'kid normal pad right, turned, travel ended, stood, seed 2: R.............',
+    +   'kid normal pad right, turned, travel ended, stood, seed 3: R.............',
+    +   'kid normal pad right, turned, travel ended, in the air, seed 1: RRRRRRRRRRRRRR',
+    +   'kid normal pad right, turned, travel ended, in the air, seed 2: RRRRRRRRRRRRRR',
+    +   'kid normal pad right, turned, travel ended, in the air, seed 3: RRRRRRRRRRRRRR',
+    +   'kid normal pad left, turned, travel ended, stood, seed 1: LLL...........',
+    +   'kid normal pad left, turned, travel ended, stood, seed 2: L.............'
+    0: 'kid normal pad right, turned, travel ended, stood, seed 1: RRR...........'
+    1: 'kid normal pad right, turned, travel ended, stood, seed 2: R.............'
+    2: 'kid normal pad right, turned, travel ended, stood, seed 3: R.............'
+    3: 'kid normal pad right, turned, travel ended, in the air, seed 1: RRRRRRRRRRRRRR'
+    4: 'kid normal pad right, turned, travel ended, in the air, seed 2: RRRRRRRRRRRRRR'
+    5: 'kid normal pad right, turned, travel ended, in the air, seed 3: RRRRRRRRRRRRRR'
+    6: 'kid normal pad left, turned, travel ended, stood, seed 1: LLL...........'
+    7: 'kid normal pad left, turned, travel ended, stood, seed 2: L.............'
+EXIT 1

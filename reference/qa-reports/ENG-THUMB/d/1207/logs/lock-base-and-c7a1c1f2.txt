@@ -1,0 +1,4 @@
+/tmp/claude-0/s/208972018991/scratchpad/lock-final.txt:lock: 102/102 stages unchanged
+/tmp/claude-0/s/208972018991/scratchpad/lock-final.txt:EXIT 0
+/tmp/claude-0/s/208972018991/scratchpad/lock-base.txt:lock: wrote 3264 builds of 102 stages
+/tmp/claude-0/s/208972018991/scratchpad/lock-base.txt:EXIT 0

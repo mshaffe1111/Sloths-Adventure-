@@ -1,9 +1,47 @@
 # ENG-THUMB (12-07): the bots' late lift-off, the child's re-fit, baitPlan at the lip
 
-**STATUS (12:24 PM ET by `date`): NOT MERGEABLE.** Safe-keeping head c7a1c1f2 (+ this report). The 47 test files that import
-firsttimer.ts are 14 red on it and 0 red on the base 06e936dac (CAUSED by the thumb change, none inherited; table below). The lead's
-ruling (A): group A is traced here, one at a time; group B (re-plant at the SAME bar) and group C (re-pick the toy's run) are the
-follow-on job. Earlier report of the same name (11-26, another job): REPORT-1126.md. Branch t-eng-thumb, every commit [skip ci].
+**FINAL STATUS (1:04 PM ET by `date`; the lead STOPPED this job at 12:59 PM: usage goes to ENG-33Q): NOT MERGEABLE until a
+follow-on job.** Code head 1945cc193; calibration re-record 66af47a3b; this report on top. Branch t-eng-thumb, every commit [skip ci].
+Earlier report of the same name (11-26, another job): REPORT-1126.md.
+
+### Green (CHECKED by me, the logs in d/1207/logs/)
+- The thumb toys (hopJudged): slip toy (1296 let-gos, 0 back, 0 later than releaseMax; base RED 624 / 960); travel toy (c) (648, 0
+  toward the target; 28e2382f RED 56); finished-travel toy (c2) (108, 0 the old way; 76ce08fba RED 104). logs/thumbtoys-*.txt
+- baitPlan at the lip (ii): lureBots 8/8 (the lip toy RED on 00e4971d 5 of 6 walked off, GREEN 6 of 6); the lure toys on their own floor.
+- snapRide:41 (group A 3, verdict (b)) FIXED: the step back; its toy RED on c7a1c1f2 3/3 bitten, GREEN 3/3; snap files 38/38.
+- The calibration re-recorded on 1945cc193: 64 of 200 moved vs c7a1c1f2, no check's verdict changed, child Normal put-backs 3.3 (3.4),
+  finish 409.9 (444): no re-fit (readHold 0.4 from the fit stands). **tierBots on 66af47a3b: 9/9.**
+- The 47 importer files on 1945cc193: 530 tests, 515 pass, 13 fail, 2 todo (logs/all-c2-1945cc193-summary.txt); green there that were
+  red on c7a1c1f2: snapRide:41, castBots:427 (group B); firstTimerBot 12/12 (KID_RUNS_59 holds), lureBots, tierBots (on 66af47a3b).
+- The lock: base 06e936dac recorded (3264 builds, 102 stages); c7a1c1f2 and 1945cc193 both **102/102 stages unchanged**, EXIT 0.
+- tsc exit 0; generalitycheck PASS (26 known); timecheck PASS (163 commits, 126 stamps) on c7a1c1f2's tree.
+
+### Still red on 1945cc193 (12, none on base; tierBots:133 is red on 1945cc193 only because its re-record is the next commit)
+| file:line | group | note |
+|---|---|---|
+| src/game/gen2/darkBots.test.ts:220 | C (the lead accepted) | the toy's 40 s cap: base reaches the stop at 39.93 s |
+| tools/inspect/cageBot.test.ts:56 | C (the lead accepted) | the toy's 45 s cap: base 38.37 s at the cage, head 45.77, freed 46.90 |
+| tools/inspect/wheelRide.test.ts:26 | A, NOT traced | sparse middle Easy v1 now rides as base (c2); a NEW case is red: 'top kid normal v2: left a bucket 1 times other than onto the street' |
+| src/game/gen2/darkBots.test.ts:259 | B | noSeamWalk plant no longer bites |
+| src/game/gen2/darkBots.test.ts:461 | B | noLipEnd plant no longer bites |
+| tools/inspect/gaitBots.test.ts:81 | B | noPrintGap plant: 1 foot on 1 of 16 runs |
+| tools/inspect/padRide.test.ts:84 | B | waitRise-off plant: child N 1 lives the same both ways |
+| tools/inspect/riverRide.test.ts:285 | B | upstream-off plant: child N 16 still clean |
+| tools/inspect/wheelBoard.test.ts:115 | B | boardWatch-off plant: seed 29, 0 scrambles |
+| tools/inspect/wheelStepOff.test.ts:96 | B | stepOff-off plant: seed 39, no rescue |
+| tools/inspect/hopJudged.test.ts:752 | C | 2-2 child Easy 21: 0 put-backs with a plan held (was :711) |
+| tools/inspect/hopJudged.test.ts:823 | C | 2-1 child Normal 20: no landing on a log running his way (was :782) |
+
+### Remaining work, by name (the follow-on job)
+1. **wheelRide:26 'top kid normal v2'** (group A): trace first, (a) or (b), as the four above were.
+2. **Group C** (re-pick the toy's moment, start him nearer it, NEVER widen a cap; the lead's rule): darkBots:220, cageBot:56,
+   hopJudged:752, hopJudged:823.
+3. **Group B** (re-plant each at the SAME bar on a live case measured on the head; never lower a bar): darkBots:259, darkBots:461,
+   gaitBots:81, padRide:84, riverRide:285, wheelBoard:115, wheelStepOff:96.
+4. **snapGo's flee test reads p.x, not his middle** (firsttimer.ts, snapGo, the `here.pad?.on === 'bites' && p.x >= here.x ...` line,
+   ~6139 on 1945cc193; was :6120): its own comment says the stone holds him by his MIDDLE (padPiece.ts hurts). Not changed (the lead).
+5. Then the whole bar once on the follow-on's head: the 47 importer files, tierBots, the lock, tsc, generalitycheck, timecheck; and
+   3-3 giantMisses all bots 1-40 (last run on the fit, child Normal only: misses 0).
 
 ## What changed (tools/inspect/firsttimer.ts unless named)
 - **Variant B** (first builder, 8a2a1e923 + 0d6776f95, the lead's ruling 10:38 AM): the late lift-off is counted from the let-go on
@@ -13,6 +51,10 @@ follow-on job. Earlier report of the same name (11-26, another job): REPORT-1126
   stood flight (:6048) follow it.
 - **(ii)** baitPlan (the lead's ruling 11:44 AM): a middle at or past the lip with the feet on (to -width/2) steps back (:5659); a
   failed member check at the lip with a bait animal still on that ground stands (or steps back inside BAIT_EDGE_MIN) (:5673).
+- **(c2)** (the lead's ruling 12:36 PM): at the arm, a let-go with no turn's travel and no slip running lifts off the steer he holds
+  (the thumb is on that pad: a travel that ends between frames with the let-go on the next is seen by no frame, so padSteer cannot
+  hold it); else padSteer. The mirror (th.lift) and the edge plan's `way` read the same.
+- **STEP BACK** in the pad plan's snap branch + `snapBack` (group A 3).
 - Child Normal `readHold` 0.5 -> 0.4 (:545; tierBots.test.ts:40 TUNED pin with it). calibration-main.jsonl re-recorded twice
   (3d6c45d03, c7a1c1f2; BOTS.md 12-07 lines). KID_RUNS_59 re-recorded (gen2/game.ts:89; recorded pin, its own test says so).
 - lureBots.test.ts: the Normal lure toys start on the toy's own floor (`near`, :69-90; the lead's ruling 11:31 AM; cap and every
@@ -85,6 +127,13 @@ Red on fit only, green on c7a1c1f2: rowWheels.test.ts:95 (trunkCatch plant).
    For the follow-on (the lead's ruling, NOT changed here): snapGo's flee test, firsttimer.ts ~6127 `p.x >= here.x && p.x <= here.x +
    here.width`, reads his LEFT SIDE while its own comment says the stone holds him by his MIDDLE (padPiece.ts hurts); tried alone in
    scratch it does not move this run, and it could move others.
+4. **wheelRide.test.ts:26, sparse middle Easy v1: VERDICT: a fault in (c) itself, FIXED as (c2)** (1945cc193, the lead's ruling 12:36
+   PM). Traced (groupA/wheel2.mts.txt, wheel-*-frames.txt): he jumps LEFT off the jetty, turns RIGHT in the air at 8.90 to brake (the
+   travel to 9.01), lands in bucket 9 at 9.03 and lets go on that frame; (c)'s padSteer still held LEFT (the right press never reached a
+   frame) and the lift-off ran him out into bucket 8; base's old lift-off pressed RIGHT and he braked. On 1945cc193 the run is base's frame
+   for frame (bucket 9, the street at 16.67). Its toy: hopJudged 'a let-go on the first frame after a turn's travel ends' RED 104/108 on
+   76ce08fba, GREEN 0. **Still red in the file on 1945cc193: a different case, 'top kid normal v2: left a bucket 1 times other than onto
+   the street', NOT traced (the job was stopped).**
 
 ## Found, not mine
 - The lure toys sat at the end of 3-2's long draft row: one life lost to the row's own foes before the toy turned them red (the
@@ -94,10 +143,14 @@ Red on fit only, green on c7a1c1f2: rowWheels.test.ts:95 (trunkCatch plant).
 ## Learned
 - A thumb change moves every bot on every stage: run ALL the files that import firsttimer.ts on the first candidate, before any
   ruling or calibration; the lock cannot see it.
-- An old wrong-way press can be holding up a plan (baitPlan): when a fix turns a toy red, trace whether the plan leaned on the bug.
+- An old wrong-way press can be holding up a plan (baitPlan, the snap plan): when a fix turns a toy red, trace whether the plan leaned
+  on the bug.
+- A toy whose recorded moment sits at the end of its cap (darkBots:220 at 39.93 of 40 s) turns red on any change that costs a few
+  frames: a toy should start him near its moment.
 
 ## Slips, owned
-Three typed times in messages to the lead (11:38, 11:52, 12:25), each corrected; times now pasted from `date` in the same step.
+Four typed times in messages to the lead (11:38, 11:52, 12:25, 12:40), each corrected. Countermeasure for the next builder: run
+`date` and paste its output into the message in the SAME step; never type a time.
 
 ## Hours and cost
-Session from 11:03 AM ET; cost at 11:30 AM $3.67 (get_session); final figure at hand-over.
+11:03 AM - 1:04 PM ET (about 2.0 h, this session; the first builder's hours are its own). Cost $22.24 at 1:04 PM (get_session).
