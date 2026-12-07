@@ -1382,8 +1382,9 @@ export type FlightOthers = { list: Platform[]; at: (q: Platform) => (t: number) 
 export type DrawnThumb = { drift: number[]; slip: number[]; release: number[] };
 /** the thumb at a judgment (FirstTimerRun.thumbify's state): the steer it holds, its drift, the late lift-off armed and left, and when
  *  the travel and a slip end (s from the judgment), with the habit (thumbSpeed, a tier bot's one lift-off per let-go); `lift`, the way
- *  a lift-off still to press goes (FirstTimerRun.liftDir: the steer held when it was armed; absent: `last`) */
-export type ThumbAt = { last: -1 | 0 | 1; lift?: -1 | 0 | 1; driftPx: number; armed: boolean; releaseLeft: number; travel: number; slip: number; speed: number; once: boolean };
+ *  a lift-off still to press goes (FirstTimerRun.liftDir: the steer the pad last got when it was armed; absent: `last`); `pad`, that
+ *  steer now (FirstTimerRun.padSteer; absent: `last`) */
+export type ThumbAt = { last: -1 | 0 | 1; lift?: -1 | 0 | 1; pad?: -1 | 0 | 1; driftPx: number; armed: boolean; releaseLeft: number; travel: number; slip: number; speed: number; once: boolean };
 /**
  * Does the drawn hop `h`, pressed from (x, y) at game time t0 (at `vx0`), come down on float `q` (`at(t)`: where it is), `margin` px in
  * from either end, inside its river's window? hopLandsOn's flight, flown as FirstTimerRun's jump steer flies it: no steer for the first
@@ -1434,10 +1435,11 @@ export function hopFlight(q: Platform, at: (t: number) => number, x: number, y: 
         th.driftPx = 0;
       }
       if (steer !== 0 && w.slip[k] >= 0) th.slip = age + w.slip[k] * DT;
+      const meant = steer;
       if (steer === 0 && th.last !== 0 && !press && !(th.once && th.armed)) {
         th.releaseLeft = w.release[k];
         th.armed = true;
-        th.lift = th.last;
+        th.lift = th.pad ?? th.last;
       }
       if (steer !== 0) {
         th.releaseLeft = 0;
@@ -1447,11 +1449,15 @@ export function hopFlight(q: Platform, at: (t: number) => number, x: number, y: 
       //  the pad as well, and pressed the way he held when it was armed: th.last is 0 by then where a slip ran on the let-go frame)
       const lifting = steer === 0 && th.releaseLeft > 0;
       if (lifting) th.releaseLeft--;
+      const lift = th.lift ?? th.last;
       if (age < th.travel || age < th.slip) {
         th.last = steer;
         steer = 0;
-      } else if (lifting) steer = th.lift ?? th.last;
+      } else if (lifting && lift !== 0) steer = lift;
       else th.last = steer;
+      // (the pad's steer, thumbify's padSteer: what reached it, kept while he means a steer or a lift-off is left)
+      if (steer !== 0) th.pad = steer;
+      else if (meant === 0 && !lifting) th.pad = 0;
     }
     // (each press is held on every frame whose pad carries jump, the press frame included (engine.ts, the cut reads this frame's
     //  jumpHeld; the bot's jump pad: age < hold): ENG-27o, 2-7 home middle Easy 5: a one-frame tap judged cut on its press frame flew
@@ -1890,9 +1896,13 @@ export class FirstTimerRun {
   private travelUntil = -1;
   private driftUntil = -1;
   private releaseLeft = 0;
-  /** the way the late lift-off presses: the steer he held when it was armed (thumbify). lastSteer cannot say it: a slip or a turn's
-   *  travel on the let-go frame moves lastSteer on to 0 with the lift-off still to press (ENG-THUMB 12-07) */
+  /** the way the late lift-off presses: the last steer that REACHED THE PAD when it was armed (padSteer; 0: none, nothing pressed).
+   *  lastSteer cannot say it: a slip on the let-go frame moves it on to 0, and inside a turn's travel it holds the way the thumb is
+   *  travelling to, which the pad never got (ENG-THUMB 12-07, the lead's ruling) */
   private liftDir: -1 | 0 | 1 = 0;
+  /** the steer the pad last got (thumbify's out), kept through a slip or a travel while he still means a steer, 0 once he means none
+   *  and no lift-off is left (ENG-THUMB 12-07) */
+  private padSteer: -1 | 0 | 1 = 0;
   /** a tier bot's late lift-off has been drawn for this let-go */
   private releaseArmed = false;
   /** this frame's empty steer is a stop he means (the tower's rise over him, "stopped first"): the thumb lifts off once, late by the
@@ -6024,8 +6034,10 @@ export class FirstTimerRun {
       const [lo, hi] = who.releaseMax;
       late = Math.max(lo, Math.min(hi, Math.round(Math.exp(gauss(f, who.release)))));
     }
-    // (the lift-off's way: the steer he holds now, or, a lift-off armed and still to press behind a slip, the way it was armed: liftDir)
-    const stood = onRun ? ran : fly((this.lastSteer !== 0 ? this.lastSteer : this.liftDir) > 0 ? 1 : -1, late);
+    // (the lift-off's way: the steer the pad has now (a let-go now arms it so), or, a lift-off armed and still to press, the way it was
+    //  armed: liftDir; none reached the pad, none pressed)
+    const way = this.lastSteer !== 0 ? this.padSteer : this.liftDir;
+    const stood = onRun ? ran : way === 0 ? fly(dir, 0) : fly(way, late);
     const x0 = stood.x, v0 = stood.vx;
     const lead = dir * (edgeX - x0);
     const flies = (hold: number) => hopLandsOn(next!, () => next!.x, x0, p.y, dir, hold, t + off, v0, 6);
@@ -6541,7 +6553,7 @@ export class FirstTimerRun {
       const n = Math.max(lo, Math.min(hi, Math.round(Math.exp(gauss(this.r, who.release)))));
       this.releaseLeft = pre ? pre.release[k] : n;
       this.releaseArmed = true;
-      this.liftDir = this.lastSteer;
+      this.liftDir = this.padSteer;
     }
     if (steer !== 0) {
       this.releaseLeft = 0;
@@ -6554,13 +6566,18 @@ export class FirstTimerRun {
     //  then: a step 0.2-0.4 s after he stood, heard by a listening giant whichever way it went)
     const lifting = steer === 0 && this.releaseLeft > 0;
     if (lifting) this.releaseLeft--;
+    // (c, ENG-THUMB, the lead's ruling 12-07: it presses the way the PAD last got (padSteer), never the way a turn's travel was taking the thumb
+    //  to (lastSteer inside the travel): a thumb lifting mid-travel cannot press a pad it never reached; none reached, none pressed)
     if (t < this.travelUntil || t < this.driftUntil) drop();
-    else if (lifting && !want.down) {
+    else if (lifting && !want.down && this.liftDir !== 0) {
       if (this.liftDir > 0) out.right = true;
       else out.left = true;
       return out;
     }
     this.lastSteer = steer;
+    const onPad = out.right ? 1 : out.left ? -1 : 0;
+    if (onPad !== 0) this.padSteer = onPad;
+    else if (steer === 0 && !lifting) this.padSteer = 0;
     return out;
   }
 
@@ -6633,7 +6650,7 @@ export class FirstTimerRun {
   /** the thumb now, for hopFlies (ENG-27o): thumbify's state, its ends counted from now */
   private thumbAt(): ThumbAt {
     const t = this.t;
-    return { last: this.lastSteer, lift: this.liftDir, driftPx: this.driftPx, armed: this.releaseArmed, releaseLeft: this.releaseLeft, travel: this.travelUntil - t, slip: this.driftUntil - t, speed: this.who.thumbSpeed, once: !!this.who.holdQ };
+    return { last: this.lastSteer, lift: this.liftDir, pad: this.padSteer, driftPx: this.driftPx, armed: this.releaseArmed, releaseLeft: this.releaseLeft, travel: this.travelUntil - t, slip: this.driftUntil - t, speed: this.who.thumbSpeed, once: !!this.who.holdQ };
   }
 
   /** a floor (not a log) within 80 px of x at his height: a log's run ending there hands him on (c4's handed check) */

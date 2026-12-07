@@ -555,7 +555,7 @@ test("a late lift-off behind a slip or a turn's travel presses the way he was go
   const ft = await import('./firsttimer.ts');
   const { CAST_BOTS } = await import('./castBots.ts');
   type Pd = { left?: boolean; right?: boolean };
-  type Thumb = { lastSteer: number; driftUntil: number; travelUntil: number; thumbify: (want: Pd) => Pd; sim: { t: number; p: { grounded: boolean } } };
+  type Thumb = { lastSteer: number; padSteer: number; driftUntil: number; travelUntil: number; thumbify: (want: Pd) => Pd; sim: { t: number; p: { grounded: boolean } } };
   const floor = [{ id: 1, x: 0, y: 600, width: 4000, height: 100, type: 'solid' }];
   const back: string[] = [], after: string[] = [];
   let cases = 0, pressed = 0, frames = 0, backFrames = 0, inSlip = 0;
@@ -567,8 +567,9 @@ test("a late lift-off behind a slip or a turn's travel presses the way he was go
       run.sim.stand(2000, 600);
       const th = run as unknown as Thumb;
       th.sim.p.grounded = grounded;
-      // (he has been holding `dir`; the slip (or the turn's travel) runs from this frame for m frames)
+      // (he has been holding `dir`, on the pad; the slip (or the turn's travel) runs from this frame for m frames)
       th.lastSteer = dir;
+      th.padSteer = dir;
       th[cause === 'slip' ? 'driftUntil' : 'travelUntil'] = th.sim.t + (m - 0.5) / 30;
       const outs: number[] = [];
       for (let i = 0; i < m + 14; i++) {
@@ -593,6 +594,51 @@ test("a late lift-off behind a slip or a turn's travel presses the way he was go
   assert.equal(inSlip, 0, 'a steer reached the pad inside the slip');
   assert.deepEqual(back.slice(0, 8), [], `${back.length} of ${cases} let-gos pressed the lift-off BACK, against the way he was going (${backFrames} frames)`);
   assert.deepEqual(after.slice(0, 8), [], `${after.length} of ${cases} let-gos pressed the lift-off later than his latest lift-off (releaseMax[1] frames after the let-go)`);
+});
+
+// ENG-THUMB (c), the lead's ruling 12-07: the lift-off presses the steer the PAD last got, never the way a turn's travel is taking the
+//  thumb to. Found on the bait toy started on its own floor (lureBots, child Normal): standing back from the ledge's lip (the pad LEFT),
+//  his wanted steer flipped RIGHT, a turn's travel began, he let go inside it, and variant B's lift-off (liftDir = lastSteer, the
+//  travel's target) pressed RIGHT after the travel: one frame, his middle past the edge, walked off 12 s before the glow. A thumb
+//  lifting mid-travel cannot press a pad it never reached. The toy, the thumb alone, every cast bot on its settings: the pad has had
+//  `dir`; he turns to -dir (the travel runs m frames from now, lastSteer -dir); on this frame he lets go (a bare stand, or {} in the
+//  air) and means nothing more for 14 frames. RULE: no frame presses -dir (the travel's target). RED on 28e2382f (variant B).
+test("a let-go inside a turn's travel never presses the way the thumb was travelling to: the lift-off is the pad's last steer (ENG-THUMB c)", async () => {
+  const ft = await import('./firsttimer.ts');
+  const { CAST_BOTS } = await import('./castBots.ts');
+  type Pd = { left?: boolean; right?: boolean };
+  type Thumb = { lastSteer: number; padSteer: number; travelUntil: number; thumbify: (want: Pd) => Pd; sim: { t: number; p: { grounded: boolean } } };
+  const floor = [{ id: 1, x: 0, y: 600, width: 4000, height: 100, type: 'solid' }];
+  const target: string[] = [];
+  let cases = 0, frames = 0, targetFrames = 0, reached = 0;
+  for (const [bot, bySetting] of Object.entries(CAST_BOTS)) for (const [setting, who] of Object.entries(bySetting)) {
+    for (const dir of [1, -1]) for (const grounded of [true, false]) for (let m = 1; m <= 6; m++) for (const seed of [1, 2, 3]) {
+      const run = new ft.FirstTimerRun('1-1', seed, who, { cap: 5 });
+      run.sim.bare(floor as never, []);
+      run.sim.stand(2000, 600);
+      const th = run as unknown as Thumb;
+      th.sim.p.grounded = grounded;
+      // (the pad has had `dir`; he means -dir now, and the turn's travel runs from this frame for m frames)
+      th.padSteer = dir;
+      th.lastSteer = -dir;
+      th.travelUntil = th.sim.t + (m - 0.5) / 30;
+      const outs: number[] = [];
+      for (let i = 0; i < m + 14; i++) {
+        const o = th.thumbify({});
+        outs.push(o.right ? 1 : o.left ? -1 : 0);
+        th.sim.t += 1 / 30;
+      }
+      cases++;
+      frames += outs.filter((q) => q !== 0).length;
+      reached += outs.filter((q) => q === dir).length;
+      const bad = outs.filter((q) => q === -dir).length;
+      targetFrames += bad;
+      if (bad) target.push(`${bot} ${setting} pad ${dir > 0 ? 'right' : 'left'}, turning, travel ${m} f, ${grounded ? 'stood' : 'in the air'}, seed ${seed}: ${outs.map((q) => (q > 0 ? 'R' : q < 0 ? 'L' : '.')).join('')}`);
+    }
+  }
+  console.log(`a let-go inside a turn's travel: ${cases} let-gos; pressed ${frames} frames after it; toward the travel's target ${target.length} let-gos (${targetFrames} frames); the pad's last way ${reached} frames`);
+  assert.ok(cases >= 400, `the toy reads too little: ${cases} let-gos`);
+  assert.deepEqual(target.slice(0, 8), [], `${target.length} of ${cases} let-gos pressed the lift-off toward the travel's target, a pad the thumb never reached (${targetFrames} frames)`);
 });
 
 test('the way he keeps is the way he flew: in the air on a jump the jump steers, never the route point lagging under him: 2-1 kid Easy 25 to t 40 (R-165.465 step 1)', async () => {
