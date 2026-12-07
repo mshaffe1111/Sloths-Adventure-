@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 9:23 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 9:25 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -55,6 +55,9 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     line silently not said never reports done and holds a shipped door 20 s; headless cannot see it): doorpage.mjs on the 6 other reach
     stages x both settings x default/Skip tips + 2-1 on a cleared save + 3-2 (no wait) + a Pokey-while-Dot-away line; report 10:15. The
     lead runs 2-1 on the page himself (scratchpad door/, tracked job). Then REL-33 merges BOTH (petal fix + b1d4f26e8) in ONE re-freeze.
+    9:25 AM THE LEAD'S PAGE CHECK, 2-1 on b1d4f26e8 (CHECKED, doorpage.mjs): PASS 4 of 4 (Normal Tips/Skip tips, Easy Help/Skip tips):
+    both lines on the card ("A whole village..." 6.9 s, "Her mark, right on the village gate!" 5.6 s), then the clear; 8.9-9.0 s at
+    the door (about 7 s more than the cheer's 1.9 s). No cap reached. REL-33 told: one re-freeze, GO-3/NO-3 at ~10:15.
 - CI CHECKED 8:57: ENG-33M 47820904473 (t-eng-33k 89f81a1e3) SUCCESS 19/19. t-direct-33s 47832506735: 10 ok, test (3) FAILED (the
   petal gap; 861 pass, 1 fail), 8 still running. release-0.10.7 47835689309: started 8:54.
 - Matt's test link: 3-3 live since 8:52 AM (artifact version 1796651525-8a88). It carries the petal gap (60 px over a test bar; not
