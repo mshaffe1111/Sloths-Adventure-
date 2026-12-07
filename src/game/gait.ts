@@ -167,13 +167,13 @@ export interface GaitDef {
    *  holds the two to one line of prints). Unset: a body of its own */
   after?: number;
   /** OUT OF THE DARK: until he comes to its stretch it is not there at all (nothing of it is drawn, it lays no print, hears nothing,
-   *  no foot of it falls). Then it WALKS IN from past the edge of the view: from `x`, or, where `x` would show, from an even number of
-   *  strides further back along its own line (GaitLink.back: it walks in to `x` with no stop, and its script starts there), and it hears nothing until some of it is in view. It waits while another
-   *  body of its beat is still about (one creature, one body). Never with `after` or a `trail`. Unset: it stands at `x` from the start */
+   *  no foot of it falls). Then it WALKS IN from past the edge of the view: from `x`, or, where `x` would show, from a whole number of
+   *  FOUR strides further back along its own line (GaitLink.back: it walks in to `x` with no stop, and its script starts there). It
+   *  hears nothing until some of it is in view, and it waits while another body of its beat is about. Never `after`, never a `trail` */
   fromDark?: true;
   /** INTO THE DARK: past its stretch it walks on, on past its path's end, with no more stops (it hears nothing now), and once the whole
-   *  of it is out of the view it is GONE for good. On a closing: its walk off goes on past its `out` footfalls until it is out of the view (unset, a closing's
-   *  giant is gone at its `out`th footfall wherever it is). Never with `sleeps` or a stretch after it. Unset: it stands or sleeps */
+   *  of it is out of the view it is GONE for good. On a closing: its walk off goes on past its `out` footfalls until it is out of the
+   *  view (unset, a closing's giant is gone at its `out`th footfall). Never with `sleeps` or a stretch after it. Unset: it stands */
   intoDark?: true;
 }
 
@@ -450,7 +450,7 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
     const prev = link?.prev;
     if (prev && prev.phase !== 'rest' && prev.phase !== 'asleep' && prev.phase !== 'settle') return;
     // (OUT OF THE DARK: one creature, one body: it does not come while another body of its beat is still about; and it sets off from
-    //  past the view's edge, an even number of strides back along its own line of prints)
+    //  past the view's edge, a whole number of four strides back along its own line of prints)
     if (def.fromDark) {
       if (link?.held) return;
       s.moved = -(link?.back ?? 0);

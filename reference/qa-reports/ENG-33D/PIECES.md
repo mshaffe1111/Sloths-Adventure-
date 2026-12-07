@@ -3,7 +3,9 @@
 **This page replaces the one in reference/qa-reports/ENG-33C/REPORT.md. NEW since it: (ENG-33D) a giant may SLEEP at its path's end
 (`sleeps: true`) and ONE BODY may walk several stretches (`then: [...]`): section 1b. (ENG-33E) on an UPRIGHT screen the view leads
 toward a giant he follows: section 1c, nothing to write. (ENG-33H) a story line a level lays is SEEN, and a giant's look-back is
-a moment the camera shows: section 1d, nothing to write, but read its spacing rule. Everything else is as it was; line numbers moved.**
+a moment the camera shows: section 1d, nothing to write, but read its spacing rule. (ENG-33J) a body may come OUT OF THE DARK
+(`fromDark: true`) and go back INTO IT (`intoDark: true`): section 1e. (ENG-33I) the closing NOSE TO NOSE (`nose: true`): section 2b.
+Everything else is as it was; line numbers moved.**
 
 A direct level is ONE data file. Copy the shape of `src/game/direct/level32.ts`: export a `DirectLevel` (`direct/lay.ts:122`: an id and
 `layouts: [{ normal, easy }]`, each a `DirectLayout`, `lay.ts:111`) and add ONE line to `direct/registry.ts:11 DIRECT_LEVELS`. A layout is
@@ -115,6 +117,54 @@ rules it follows, so you can place lines that land where you mean them:
 - **The toy:** `gaitHarness.ts SAYS_LEVEL` (the rest row with a teach line and two story lines in its closing), played by
   `storySeen.test.ts` headless and by `node tools/engine/sayspage.mjs <a free stage id> toy` on the real page.
 
+## 1e. NEW (ENG-33J): out of the dark and back into it (`gait.ts:163 fromDark`, `:167 intoDark`; the piece `pieces/gaitPiece.ts:85 has`, `:176 tellDark`)
+**Why:** a body cannot turn round (a chain is one way), so one creature walking a circle is laid as SEVERAL BODIES of one beat. Before
+this, a body waiting for its stretch stood in view from the level's start and a body past its stretch stood there for good: he saw
+several giants. Now only one of them is ever there, and none appears or goes on the screen. Two words on a `Giant` row:
+- **`fromDark: true`**: until he passes its `from` it is NOTHING: no body, no shadow, no print on the floor (its prints show only as
+  its feet lay them), nothing heard, no foot falls, the view does not frame it. Then it sets off from its `x`, IF the whole of its
+  drawn box is outside the view there (the box is its body's length and its head's reach, `gaitDraw.ts:80 gaitSpan`). If `x` would
+  show, it sets off a whole number of FOUR strides further back along its own line and WALKS IN to `x`, a footfall every step and no
+  stop; its script starts at `x` exactly as the row says (its first beat, its first foot, the same prints).
+- **`intoDark: true`**: past its `to` it walks on, on past its path's end, a footfall every step, no stop, hearing nothing; its feet
+  still fall, each with its shadow first. The step the whole of its box is out of the view it is GONE for good: nothing drawn, no
+  frame, no footfall, no sound; a life lost does not bring it back. On a `closing` row: after its `out` footfalls it walks on until
+  it is out of the view, and only then is it gone (unset, a closing's giant is gone at its `out`th footfall wherever it is).
+- **A body's `then` stretches:** only the FIRST row may say `fromDark`, only the LAST stretch `intoDark` (`lay.ts:80`, `:194`).
+- **One creature, one body** (`gaitPiece.ts:176`): a `fromDark` body does not come while ANOTHER body of its beat is still about. It
+  comes on the very step that one is gone. So the bodies never overlap on the screen, however he plays.
+- **While the whole of a dark body is out of the view** it hears nothing and a closing's hold does not count; when some of it comes
+  into the view in the middle of a stop, he has the announce and the grace again before it listens.
+- **Refused in words** (`gait.ts:629-631 checkGait`, `:683-690` and `:698 gaitsFaults`; all through the lay): `fromDark` with `after`
+  (a `then` stretch) or with a `trail`; `intoDark` with `sleeps`; a stretch after one that says `intoDark`; and a `fromDark` body
+  when an EARLIER body of its beat stays where its stretch ends (it has no `intoDark`, no `closing` and no stretch after it): give
+  that earlier body `intoDark`.
+
+**What a level must lay (flown on the dark toy row, both shapes, both settings, every bot tier):**
+1. **A body that goes into the dark THE WAY HE TRAVELS walks ahead of him at its own pace** (105 px/s Normal). If he stands and lets
+   it go, it is out of his view in 6 to 10 s (183 to 305 frames, upright to sideways). If he runs on under it, it comes on after him
+   and he leaves it behind only slowly: sideways he is about 2,900 px on before it is out of his view. The next body does not come
+   until then. **Start the next body's stretch at least 3,300 px past this one's `to`** (the toy does), or a fast player has passed
+   the next stretch before its body may come, and it is skipped: no stall, nothing pops, but no giant on that stretch either.
+   A body that goes into the dark TOWARD him (it passes him and walks on behind) is out of his view in a second or two: no rule.
+2. **Where a `fromDark` body's `x` goes.** One that walks TOWARD him: `x` 1,500 px or more past its `from` and it sets off from `x`
+   (the toy: `from` 5740, `x` 7240); nearer than a sideways view (about 1,190 px ahead of him at the widest pull-out, plus its head's
+   reach 380 px) and it walks in from further back, which only delays its script by 0.8 s a stride. One that stands AHEAD FACING AWAY
+   (a closing, `dir` the way he travels): put `from` about two sideways screens before `x` (the toy: 2,296 px), so it sets off from
+   `x` unseen and is standing when he comes to it. With `from` 896 px before `x` its box showed, so it walked in from BEHIND him
+   (24 strides, 19 s) and the bots reached the wall first and stranded there: flown, and refused by no lay check: yours to keep.
+   The same happens if the body BEFORE it is not yet gone as he passes that `from` (the closing waits for it, then he is nearer):
+   played sideways, a closing that came late set off 2,688 px back and walked in past him for 30 s. Leave room for the one before to go.
+3. **He holds still for a closing he can see.** Its hold counts only while some of it is in the view, so `from` far back is safe.
+4. **A foot never lands without its shadow's whole lead** (`gait.ts:462-466`): when he passes `to` while a half-step's foot is in the
+   air, that foot comes down on its own print first, then the walk on (to its bed, or into the dark) starts with a whole step.
+- **The bots** (`tools/inspect/firsttimer.ts:5109-5121 gaitWait`): behind a body that walks off into the dark the way he goes, a bot
+  stands and lets it go; while a body walks on past its stretch and he is still by it, he keeps behind its hindmost foot and off a
+  shadowed print; he reads nothing of a body that is wholly out of his view.
+- **The toy:** `gaitHarness.ts:140 DARK`, `:155-170` (three bodies of one beat: `goer` intoDark, `comer` fromDark + intoDark,
+  `darkCloser` fromDark + intoDark + closing). Tests: `src/game/gaitDark.test.ts` (20), `tools/inspect/gaitBots.test.ts` (the dark
+  row, every tier). The page: `tools/engine/gaitBoot.ts` with `__GAIT_ROW` 'dark'.
+
 ## 2. The wall its last stamp breaks: `closing` on a `Giant` row (`lay.ts:71`, laid at `:182-186`)
 `closing: { sniff, steps, out, wall: { x0, x1, top } }`. The giant runs its `beats` ONCE, stands; he holds still `hold` s (a move only
 starts the count again, nothing is taken); it sniffs `sniff` s (above 0), walks `steps` footfalls (whole, 1 or more) and the LAST is the
@@ -182,6 +232,7 @@ giant's: one writer a beat. Toy: `threadFixtureStage.ts:103`.
 |---|---|---|---|
 | 3-94 the giant | follow, under, closing + wall, 3 threads and 2 frogs on its beat | `src/game/gaitRow.test.ts`, `gaitFlight.test.ts`, `gaitCamera.test.ts`, `gaitDraw.test.ts`, `gait.test.ts`, `tools/inspect/gaitBots.test.ts` | stills `reference/qa-reports/ENG-33B/stills/`; shoot again: `node tools/engine/gaitshoot.mjs <out dir> <slot> [normal\|easy]` (the slot is a stage id that is NOT a direct level: 3-3 today, another once 3-3 is listed) |
 | 3-94 the rest-and-wake row (the same id, the second level in the file: `REST_LEVEL`) | ONE body: follow, sleep, get up, follow, closing + wall; 2 threads; one frog line over both stretches | `src/game/gaitRest.test.ts`, `gait.test.ts`, `tools/inspect/gaitBots.test.ts` | stills `reference/qa-reports/ENG-33D/stills/`; shoot again: `node tools/engine/gaitshoot.mjs <out dir> <slot> normal 5197 rest` |
+| 3-94 the dark row (the same id, the third level in the file: `DARK_LEVEL`, ENG-33J) | ONE creature as THREE bodies: followed, then into the dark; out of the dark toward him, then into it; out of the dark for the closing + wall | `src/game/gaitDark.test.ts`, `tools/inspect/gaitBots.test.ts` | stills `reference/qa-reports/ENG-33J/stills/` |
 | 3-95 the frog line | a bodiless walker, 4 frogs, the scatter | `src/game/frogLine.test.ts` | DEV page `?fixture=frogs`; `node tools/engine/frogshoot.mjs <out dir>` |
 | 3-96 thread + eyes | every look, a climb, a fuse, `needsLight`, two eye pairs | `src/game/thread.test.ts`, `eyes.test.ts` | DEV page `?fixture=thread`; `node tools/engine/threadshoot.mjs <out dir>` |
 

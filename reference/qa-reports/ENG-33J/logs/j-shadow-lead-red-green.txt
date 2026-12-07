@@ -1,10 +1,16 @@
-THE SHADOW'S FULL LEAD (gaitDark.test.ts 'NO FOOT LANDS ...'), RED with the fix taken out (gait.ts: the half-step's foot not let down first; the walk home as on the base 32bbd5a74), Sun Dec  6 20:17:53 EST 2026
+THE SHADOW'S FULL LEAD: gaitDark.test.ts 'NO FOOT LANDS ON A PRINT WHOSE SHADOW HAS NOT SHOWN ITS FULL LEAD', RED with the fix taken out of gait.ts (the half-step's foot not let down first: the base 32bbd5a74's walk home), clean worktree of 748887a7f, Sun Dec  6 20:47:37 EST 2026
 not ok 1 - NO FOOT LANDS ON A PRINT WHOSE SHADOW HAS NOT SHOWN ITS FULL LEAD, whenever he passes the end of its stretch: the pass swept over every frame of a whole turn of the script, Normal and Easy, for a body that then sleeps, one that goes into the dark and a plain one; a half-step's foot in the air comes down on its own print first
+--
   error: |-
+    sleeps normal: 15 of 4946 footfalls landed on a print whose shadow had shown under 0.6 s (the least 0.03 s: he passed on frame 491; frame 492, home to home: the foot came down at 1988, its shadow had been at 1988 for 0.03 s)
+    
+    15 !== 0
+# tests 1
 # pass 0
 # fail 1
 
-GREEN with the fix, Sun Dec  6 20:17:55 EST 2026
-ok 1 - NO FOOT LANDS ON A PRINT WHOSE SHADOW HAS NOT SHOWN ITS FULL LEAD, whenever he passes the end of its stretch: the pass swept over every frame of a whole turn of the script, Normal and Easy, for a body that then sleeps, one that goes into the dark and a plain one; a half-step's foot in the air
+GREEN with the fix (the same worktree, the plant taken out: git status clean), Sun Dec  6 20:47:40 EST 2026
+ok 1 - NO FOOT LANDS ON A PRINT WHOSE SHADOW HAS NOT SHOWN ITS FULL LEAD, whenever he passes the end of its stretch: the pass swept over every frame of a whole turn of the script, Normal and Easy, for
+# tests 1
 # pass 1
 # fail 0
