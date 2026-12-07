@@ -34,9 +34,11 @@ Sunday night's full log: `reference/archive/status/2026-12-06-night.md`. Saturda
   (data only); FT_CHILD Normal 1-40 both shapes 40/40 on 149f6358a + t-eng-33k; the stills 9b (nose to nose) and 9f (reveal).
   ROUGH (the lead's, from the stills and reports): the giant is already gone when Dot says "it's a sloth" (9f); he waits ~35 s at
   the mark (ENG-33I's says page: 35.3 s Normal, 39.7 s Easy); the corridor before body 2 can shrink ~2,200 px now.
-- ONE ENGINE HEAD for 3-3: t-eng-33k af15efc0 (code 3eaf0058) = t-eng-33i (33D/E/F + 33H + 33J + 33L + 33I + sayspage at the nose
+- ONE ENGINE HEAD for 3-3: t-eng-33k 4197b812 (code 0c841e96 = 3eaf0058 + one line from the 33J builder's patch: standing for a
+  giant's stop is waiting, not stuck; inherited stuck flags now 0) = t-eng-33i (33D/E/F + 33H + 33J + 33L + 33I + sayspage at the nose
   mark) + ENG-33K (the bots' dodge). Each piece's report: reference/qa-reports/ENG-33{H,J,L,I,K}/REPORT.md on its branch.
-  - ENG-33K (Fable, session_01FhBbYNkNWSwNHWfn9cLnhd): FINAL ACCEPTED. Red 6/112 on base to green; both 3-3 files 560/560 (0 knocks,
+  - ENG-33K (Fable, session_01FhBbYNkNWSwNHWfn9cLnhd): FINAL ACCEPTED; re-FINAL 10:18 PM on 0c841e96 (REPORTED: both 3-3 files 560/560
+    with 0 stuck and 0 rescues too; 33S head 3743e70b holds only 3eaf0058, so 33S merges 4197b812 first thing). Red 6/112 on base to green; both 3-3 files 560/560 (0 knocks,
     0 trod); 136/136; tierBots 9/9 exact; lock 3264 builds unchanged x2; bots' limits unchanged. Not run: 32 other importers.
   - ENG-33I (Fable, session_01FhBbYJn3MCF8ZRoeciwdVH): ACCEPTED. t-eng-33i 6d6f0110 (code cb9795b77): red 1/16 to green, 211/211,
     lock x2, drawcheck PASS, sayspage 4/4 on 3-3. The mark: a worn hollow ringed with pebbles. Importers 40/41 files, 413 tests
