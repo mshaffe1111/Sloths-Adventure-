@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 9:35 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 9:46 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -65,6 +65,14 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     9:25 AM THE LEAD'S PAGE CHECK, 2-1 on b1d4f26e8 (CHECKED, doorpage.mjs): PASS 4 of 4 (Normal Tips/Skip tips, Easy Help/Skip tips):
     both lines on the card ("A whole village..." 6.9 s, "Her mark, right on the village gate!" 5.6 s), then the clear; 8.9-9.0 s at
     the door (about 7 s more than the cheer's 1.9 s). No cap reached. REL-33 told: one re-freeze, GO-3/NO-3 at ~10:15.
+    9:46 ENG-33N PAGE PROOF (REPORTED, 32 runs, t-eng-33k 3042c418e, src unchanged from b1d4f26e8): no run reached the cap; the last
+    line on the card its reading time every run; 3-2 no wait. At the door, fastest player: 1-7 8.5-9.7 s, 1-8 5.5-8.7, 1-9 7.2-7.6,
+    2-1 8.8-9.0, 2-2 10.1-10.5, 2-4 5.4-13.6 (her move lesson up 12.9 s in front of Pokey's line). (a) A REPLAY WAITS AGAIN (story lines
+    were never once-only); (b) her own cards in front count in the wait; (c) no laid line is said while Dot is away (no such data).
+    RULED 9:46: NO-3. The cure is right but changes how six shipped stages feel, on every replay, and Matt has not felt it: it goes in
+    the NEXT release after ENG-33P (brief briefs-1207/eng-33p.txt: a replay does not wait; her own cards give way at the door; push
+    11:30, hard stop 12:00) and Matt's test link. 0.10.7 RE-FREEZES on the petal fix alone (REL-33 told). 3-3 ships with Pokey's line
+    missable for fast players on Skip tips / Easy Help (Matt told at 8:52).
 - CI CHECKED 8:57: ENG-33M 47820904473 (t-eng-33k 89f81a1e3) SUCCESS 19/19. t-direct-33s 47832506735: 10 ok, test (3) FAILED (the
   petal gap; 861 pass, 1 fail), 8 still running. release-0.10.7 47835689309: started 8:54.
 - Matt's test link: 3-3 live since 8:52 AM (artifact version 1796651525-8a88). It carries the petal gap (60 px over a test bar; not
@@ -127,3 +135,5 @@ went into polishing the level maker -> no polishing; new levels built direct, as
   "spread out"). Fix: check, then say.
 - Mon ~9:23 AM: my ENG-33N message (the page step) said "9:27 AM": typed, not read (date read 9:23 at the next step). Corrected to it at
   9:24 AM. Same fix: the time comes from date in the same step, or no time in the message.
+- Mon ~9:45 AM: my NO-3 message to REL-33 said "9:47 AM", typed (date read 9:46 next). Corrected to it. From now on: no time in a
+  message unless it was read from date in the step just before.
