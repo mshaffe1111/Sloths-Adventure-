@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 1:05 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 1:31 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (morning: 2026-12-07-morning.md; earlier days beside it).
@@ -33,6 +33,9 @@ Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (m
 ## Lanes (1:05 PM): 3 working (ENG-33Q, ENG-34A-2; REL-33 on hold)
 - ENG-33Q session_01FhBbYNVtcf4xLAgeN3qyqy (Opus high, tags engine), base release-0.10.7 ad36ad591, branch t-eng-33q [skip ci].
   CHECKPOINT 1 (plan + before/after stills of the cue) by 2:15 PM; push 4:30 PM; hard stop 5:15 PM. Started 12:59 PM.
+  1:31 PM (REPORTED, read from its log, not pushed yet): two local commits at ~1:29 PM: engine (the giant walks on once its BODY,
+  hind foot to head, is back in his view; sayspage checks every MUST reaches the card) and 3-3 data (LINES_33.rule replaces the threads
+  line at x 2150; remind after put-backs 2, 5, 8; gaitLearn.test.ts: the new player 224/224 to the shrine, the plant fails). Ahead of clock.
 - REL-33 session_01FhBbYNsnVYeNjsit3kqNV4 (Opus xhigh): told 12:59 PM: on hold, no pushes, no PR; waits for re-freeze 4.
 - ENG-34A-2 session_01FhBbYMbJGg96fMW6QeE9bD: inStep's reach FIXED c25492ded (bar pads only); 1:04 PM CHECKED by the lead: padRide.test
   27/27 on it. ACCEPTED. Running inspect + lock + importers; report by 4:00 PM; stop 5:00. (3-4's pieces; not in 0.10.7.)
