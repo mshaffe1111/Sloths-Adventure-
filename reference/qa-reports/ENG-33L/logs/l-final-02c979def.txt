@@ -1,0 +1,41 @@
+THE CODE HEAD 02c979def (ENG-33L), clean worktree, Sun Dec  6 21:45:47 EST 2026
+--- npx tsc --noEmit -p .
+tsc EXIT 0
+--- npx tsx tools/engine/generalitycheck.ts
+generality check: 91 engine files (309 exempt under the engine folders), 26 literals, 26 known
+PASS
+--- the giant's nine test files, whole, + ciTests
+# tests 107
+# pass 107
+# fail 0
+EXIT 0
+--- tools/inspect/gaitBots.test.ts, whole
+ok 1 - with the skill every bot steps when it steps, follows behind it and stops on the prints it has left, passes under the one that comes toward him, and holds still through the closing: no miss, no
+ok 2 - the listening skill removed (the plant): every bot is stamped back
+ok 3 - keeping off a shadowed print removed (the plant: he ignores the shadow and walks into the next landing): feet come down on the bots
+ok 4 - ACROSS A REST AND A WAKE: every bot follows the one body to its path's end, comes on as it lies down, keeps behind it as it gets up, follows it again and holds still through its closing: no mis
+ok 5 - across the rest and the wake with the listening skill removed (the plant): every bot is heard and none gets through clean; all but one tier is stamped back
+ok 6 - OUT OF THE DARK AND INTO IT: every bot follows the first body and lets it walk off into the dark, passes under the second that comes back out of it, and holds still through the third's closing:
+ok 7 - out of the dark with the listening skill removed (the plant): every bot is heard, and none gets through clean
+# tests 7
+# pass 7
+# fail 0
+EXIT 0
+--- THE PLAYED RUNS' OWN COUNTS (gaitDark.test.ts with DARK_SAY=1)
+# upright normal linger: {"frames":2707,"two":0,"most":1,"popped":[],"came":[0,1,1],"went":[1,1,1],"inView":[979,121,284],"backs":[0,0,0],"waitedFor":83,"maxWide":1.65,"trod":0,"misses":0,"end":"out","heardUnseen":0,"shadowUnseen":0,"firstSeen":[0,1693,1981],"firstListen":[110,1732,-1],"passedUnder":0,"followed":0,"followedSeen":0,"faded":[1,0,0]} gone,gone,gone
+# upright normal beside: {"frames":2025,"two":0,"most":1,"popped":[],"came":[0,1,1],"went":[1,1,1],"inView":[979,177,284],"backs":[0,672,0],"waitedFor":83,"maxWide":1.65,"trod":0,"misses":0,"end":"out","heardUnseen":0,"shadowUnseen":0,"firstSeen":[0,1011,1299],"firstListen":[110,-1,-1],"passedUnder":0,"followed":0,"followedSeen":0,"faded":[1,0,0]} gone,gone,gone
+# upright normal pass: {"frames":2624,"two":0,"most":1,"popped":[],"came":[0,1,1],"went":[1,1,1],"inView":[979,121,284],"backs":[0,0,0],"waitedFor":0,"maxWide":1.65,"trod":0,"misses":0,"end":"out","heardUnseen":0,"shadowUnseen":0,"firstSeen":[0,1610,1898],"firstListen":[110,1649,-1],"passedUnder":76,"followed":0,"followedSeen":0,"faded":[1,0,0]} gone,gone,gone
+# upright normal follow: {"frames":2696,"two":0,"most":1,"popped":[],"came":[0,1,1],"went":[1,1,1],"inView":[979,121,284],"backs":[0,0,0],"waitedFor":0,"maxWide":1.65,"trod":0,"misses":0,"end":"out","heardUnseen":0,"shadowUnseen":0,"firstSeen":[0,1682,1970],"firstListen":[110,1721,-1],"passedUnder":0,"followed":83,"followedSeen":83,"faded":[1,0,0]} gone,gone,gone
+# upright easy linger: {"frames":2725,"two":0,"most":1,"popped":[],"came":[0,1,1],"went":[1,1,1],"inView":[985,120,230],"backs":[0,0,0],"waitedFor":89,"maxWide":1.65,"trod":0,"misses":0,"end":"out","heardUnseen":0,"shadowUnseen":0,"firstSeen":[0,1741,2029],"firstListen":[137,1798,-1],"passedUnder":0,"followed":0,"followedSeen":0,"faded":[1,0,0]} gone,gone,gone
+# upright easy beside: {"frames":2103,"two":0,"most":1,"popped":[],"came":[0,1,1],"went":[1,1,1],"inView":[985,258,229],"backs":[0,672,0],"waitedFor":89,"maxWide":1.65,"trod":1,"misses":0,"end":"out","heardUnseen":0,"shadowUnseen":0,"firstSeen":[0,1020,1406],"firstListen":[137,-1,-1],"passedUnder":0,"followed":0,"followedSeen":0,"faded":[1,0,0]} gone,gone,gone
+# upright easy pass: {"frames":2636,"two":0,"most":1,"popped":[],"came":[0,1,1],"went":[1,1,1],"inView":[985,120,230],"backs":[0,0,0],"waitedFor":0,"maxWide":1.65,"trod":0,"misses":0,"end":"out","heardUnseen":0,"shadowUnseen":0,"firstSeen":[0,1652,1940],"firstListen":[137,1709,-1],"passedUnder":82,"followed":0,"followedSeen":0,"faded":[1,0,0]} gone,gone,gone
+# upright easy follow: {"frames":2720,"two":0,"most":1,"popped":[],"came":[0,1,1],"went":[1,1,1],"inView":[985,120,230],"backs":[0,0,0],"waitedFor":0,"maxWide":1.65,"trod":0,"misses":0,"end":"out","heardUnseen":0,"shadowUnseen":0,"firstSeen":[0,1736,2024],"firstListen":[137,1793,-1],"passedUnder":0,"followed":89,"followedSeen":89,"faded":[1,0,0]} gone,gone,gone
+# sideways normal linger: {"frames":2545,"two":0,"most":1,"popped":[],"came":[0,1,1],"went":[1,1,1],"inView":[979,141,255],"backs":[0,0,0],"waitedFor":83,"maxWide":1.5638075313807531,"trod":0,"misses":0,"end":"out","heardUnseen":0,"shadowUnseen":0,"firstSeen":[0,1531,1781],"firstListen":[110,1594,-1],"passedUnder":0,"followed":0,"followedSeen":0,"faded":[1,0,0]} gone,gone,gone
+# sideways normal beside: {"frames":2780,"two":0,"most":1,"popped":[],"came":[0,1,1],"went":[1,1,1],"inView":[979,241,644],"backs":[0,1344,2688],"waitedFor":83,"maxWide":1.5638075313807531,"trod":0,"misses":0,"end":"out","heardUnseen":0,"shadowUnseen":0,"firstSeen":[0,1107,2044],"firstListen":[110,-1,-1],"passedUnder":0,"followed":0,"followedSeen":0,"faded":[1,0,1]} gone,gone,gone
+# sideways normal pass: {"frames":2462,"two":0,"most":1,"popped":[],"came":[0,1,1],"went":[1,1,1],"inView":[979,141,255],"backs":[0,0,0],"waitedFor":0,"maxWide":1.5638075313807531,"trod":0,"misses":0,"end":"out","heardUnseen":0,"shadowUnseen":0,"firstSeen":[0,1448,1698],"firstListen":[110,1511,-1],"passedUnder":76,"followed":0,"followedSeen":0,"faded":[1,0,0]} gone,gone,gone
+# sideways normal follow: {"frames":2534,"two":0,"most":1,"popped":[],"came":[0,1,1],"went":[1,1,1],"inView":[979,141,255],"backs":[0,0,0],"waitedFor":0,"maxWide":1.5638075313807531,"trod":0,"misses":0,"end":"out","heardUnseen":0,"shadowUnseen":0,"firstSeen":[0,1520,1770],"firstListen":[110,1583,-1],"passedUnder":0,"followed":83,"followedSeen":83,"faded":[1,0,0]} gone,gone,gone
+# sideways easy linger: {"frames":2536,"two":0,"most":1,"popped":[],"came":[0,1,1],"went":[1,1,1],"inView":[985,150,198],"backs":[0,0,0],"waitedFor":89,"maxWide":1.5638075313807531,"trod":0,"misses":0,"end":"out","heardUnseen":0,"shadowUnseen":0,"firstSeen":[0,1552,1802],"firstListen":[137,1636,-1],"passedUnder":0,"followed":0,"followedSeen":0,"faded":[1,0,0]} gone,gone,gone
+# sideways easy beside: {"frames":2884,"two":0,"most":1,"popped":[],"came":[0,1,1],"went":[1,1,1],"inView":[985,250,629],"backs":[0,1344,2688],"waitedFor":89,"maxWide":1.5638075313807531,"trod":0,"misses":0,"end":"out","heardUnseen":0,"shadowUnseen":0,"firstSeen":[0,1128,2163],"firstListen":[137,-1,-1],"passedUnder":0,"followed":0,"followedSeen":0,"faded":[1,0,1]} gone,gone,gone
+# sideways easy pass: {"frames":2447,"two":0,"most":1,"popped":[],"came":[0,1,1],"went":[1,1,1],"inView":[985,150,198],"backs":[0,0,0],"waitedFor":0,"maxWide":1.5638075313807531,"trod":0,"misses":0,"end":"out","heardUnseen":0,"shadowUnseen":0,"firstSeen":[0,1463,1713],"firstListen":[137,1547,-1],"passedUnder":82,"followed":0,"followedSeen":0,"faded":[1,0,0]} gone,gone,gone
+# sideways easy follow: {"frames":2531,"two":0,"most":1,"popped":[],"came":[0,1,1],"went":[1,1,1],"inView":[985,150,198],"backs":[0,0,0],"waitedFor":0,"maxWide":1.5638075313807531,"trod":0,"misses":0,"end":"out","heardUnseen":0,"shadowUnseen":0,"firstSeen":[0,1547,1797],"firstListen":[137,1631,-1],"passedUnder":0,"followed":89,"followedSeen":89,"faded":[1,0,0]} gone,gone,gone
+Sun Dec  6 21:46:23 EST 2026

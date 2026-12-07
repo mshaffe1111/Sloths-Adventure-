@@ -1,0 +1,29 @@
+RED ON THE BASE: a clean worktree of 54f5df9a7 with ONE thing added to src/game/gaitDark.test.ts, the played FOLLOWER (the real engine and its camera on the dark toy row: he walks only while the first body walks, 200 px behind its hindmost foot); Sun Dec  6 21:43:22 EST 2026
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+# upright normal follow: {"frames":4278,"two":0,"most":1,"popped":["body 2 WENT in view, frame 3471"],"came":[0,1,1],"went":[1,1,1],"inView":[3468,0,284],"backs":[0,0,0],"waitedFor":0,"maxWide":1.65,"trod":0,"misses":0,"end":"out","heardUnseen":0,"shadowUnseen":0,"firstSeen":[0,-1,3639],"firstListen":[110,-1,-1],"passedUnder":0,"followed":2574,"followedSeen":2572} gone,gone,gone
+# upright easy follow: {"frames":4572,"two":0,"most":1,"popped":["body 2 WENT in view, frame 3795"],"came":[0,1,1],"went":[1,1,1],"inView":[3792,0,230],"backs":[0,0,0],"waitedFor":0,"maxWide":1.65,"trod":0,"misses":0,"end":"out","heardUnseen":0,"shadowUnseen":0,"firstSeen":[0,-1,3963],"firstListen":[137,-1,-1],"passedUnder":0,"followed":2898,"followedSeen":2896} gone,gone,gone
+# sideways normal follow: {"frames":4301,"two":0,"most":1,"popped":["body 2 WENT in view, frame 3494"],"came":[0,1,1],"went":[1,1,1],"inView":[3468,0,255],"backs":[0,0,0],"waitedFor":0,"maxWide":1.5638075313807531,"trod":0,"misses":0,"end":"out","heardUnseen":0,"shadowUnseen":0,"firstSeen":[0,-1,3624],"firstListen":[110,-1,-1],"passedUnder":0,"followed":2597,"followedSeen":2572} gone,gone,gone
+# sideways easy follow: {"frames":4598,"two":0,"most":1,"popped":["body 2 WENT in view, frame 3821"],"came":[0,1,1],"went":[1,1,1],"inView":[3792,0,198],"backs":[0,0,0],"waitedFor":0,"maxWide":1.5638075313807531,"trod":0,"misses":0,"end":"out","heardUnseen":0,"shadowUnseen":0,"firstSeen":[0,-1,3951],"firstListen":[137,-1,-1],"passedUnder":0,"followed":2924,"followedSeen":2896} gone,gone,gone
+not ok 1 - THE DARK ROW PLAYED, the real engine and its camera, upright, normal, he FOLLOWS the first as it walks off, 200 px behind its hindmost foot, and keeps it in his view: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+not ok 2 - THE DARK ROW PLAYED, the real engine and its camera, upright, easy, he FOLLOWS the first as it walks off, 200 px behind its hindmost foot, and keeps it in his view: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+not ok 3 - THE DARK ROW PLAYED, the real engine and its camera, sideways, normal, he FOLLOWS the first as it walks off, 200 px behind its hindmost foot, and keeps it in his view: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+not ok 4 - THE DARK ROW PLAYED, the real engine and its camera, sideways, easy, he FOLLOWS the first as it walks off, 200 px behind its hindmost foot, and keeps it in his view: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+# tests 4
+# pass 0
+# fail 4
+  error: |-
+    upright normal follow: bodies that appeared or went in the view
+    + actual - expected
+    
+    + [
+    +   'body 2 WENT in view, frame 3471'
+    + ]
+  error: |-
+    upright easy follow: bodies that appeared or went in the view
+    + actual - expected
+    
+    + [
+    +   'body 2 WENT in view, frame 3795'
+    + ]
+  error: |-
+    sideways normal follow: bodies that appeared or went in the view

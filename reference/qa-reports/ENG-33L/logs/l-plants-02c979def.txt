@@ -1,0 +1,51 @@
+ENG-33L PLANTS, Sun Dec  6 21:44:07 EST 2026
+02c979def clean worktree; each plant put in, src/game/gaitDark.test.ts run whole, the plant taken out (git checkout)
+
+PLANT 1. the dark never closes: a body kept in view walks on for ever (gait.ts bed: the darkOf term taken out; the base's fault)
+not ok 2 - RED ON THE BASE, a body past its end still drawn: one that goes into the dark walks on past his stretch with no stop, and is GONE for good: the step the whole of its drawn box is out of the view, or, kept in view, when the dark has closed over it pa
+not ok 12 - THE DARK ROW PLAYED, the real engine and its camera, upright, normal, he FOLLOWS the first as it walks off, 200 px behind its hindmost foot, and keeps it in his view: one giant walking its circle: never two in the view, each body appears and goes w
+not ok 16 - THE DARK ROW PLAYED, the real engine and its camera, upright, easy, he FOLLOWS the first as it walks off, 200 px behind its hindmost foot, and keeps it in his view: one giant walking its circle: never two in the view, each body appears and goes wit
+not ok 20 - THE DARK ROW PLAYED, the real engine and its camera, sideways, normal, he FOLLOWS the first as it walks off, 200 px behind its hindmost foot, and keeps it in his view: one giant walking its circle: never two in the view, each body appears and goes 
+not ok 24 - THE DARK ROW PLAYED, the real engine and its camera, sideways, easy, he FOLLOWS the first as it walks off, 200 px behind its hindmost foot, and keeps it in his view: one giant walking its circle: never two in the view, each body appears and goes wi
+# tests 24
+# pass 19
+# fail 5
+
+PLANT 2. it is not dimmed as the dark closes: drawn whole until the frame it is gone, a POP (gaitPiece.ts draw: the globalAlpha line taken out)
+not ok 2 - RED ON THE BASE, a body past its end still drawn: one that goes into the dark walks on past his stretch with no stop, and is GONE for good: the step the whole of its drawn box is out of the view, or, kept in view, when the dark has closed over it pa
+# tests 24
+# pass 23
+# fail 1
+
+PLANT 3. the dark closes in a third of the time (gait.ts DARK_S 1.8 to 0.6)
+not ok 2 - RED ON THE BASE, a body past its end still drawn: one that goes into the dark walks on past his stretch with no stop, and is GONE for good: the step the whole of its drawn box is out of the view, or, kept in view, when the dark has closed over it pa
+not ok 7 - the lay refuses what cannot be: out of the dark with `after` or a `trail`; into the dark with `sleeps` or a stretch after it; one out of the dark while an earlier body of its beat stays where its stretch ends. The dark row lays clean, and a body's `
+# tests 24
+# pass 22
+# fail 2
+
+PLANT 4. the lay lets a walk off end inside the next body's stretch (gait.ts gaitsFaults: the refusal taken out)
+not ok 7 - the lay refuses what cannot be: out of the dark with `after` or a `trail`; into the dark with `sleeps` or a stretch after it; one out of the dark while an earlier body of its beat stays where its stretch ends. The dark row lays clean, and a body's `
+# tests 24
+# pass 23
+# fail 1
+
+PLANT 5. the lay lets a giant walk off through the shrine (gait.ts walkOffFaults: the refusal taken out)
+not ok 7 - the lay refuses what cannot be: out of the dark with `after` or a `trail`; into the dark with `sleeps` or a stretch after it; one out of the dark while an earlier body of its beat stays where its stretch ends. The dark row lays clean, and a body's `
+# tests 24
+# pass 23
+# fail 1
+
+PLANT 6. a closing with intoDark never ends while kept in view (gait.ts advance: the closing's dark line taken out)
+# tests 24
+# pass 24
+# fail 0
+
+after: git status --short -> ''
+EXIT 0 Sun Dec  6 21:44:37 EST 2026
+
+PLANT 6 again, after the test it showed was missing was written (src/game/gaitDark.test.ts 'a CLOSING that goes into the dark, kept in view ...'), the working tree of 02c979def + that test, Sun Dec  6 21:45:18 EST 2026
+not ok 3 - a CLOSING that goes into the dark, kept in view the whole way: after its last stamp and its `out` footfalls the dark closes over it as it walks on, in DARK_S, and it is gone; it never walks
+# tests 25
+# pass 24
+# fail 1

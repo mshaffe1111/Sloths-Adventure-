@@ -1,8 +1,9 @@
 # ENG-33J: a giant comes out of the dark and goes back into it. Branch t-eng-33j from 32bbd5a74 (t-eng-33f's code head)
 
-**EXACT NEXT STEP (at 9:06 PM ET Sun 12-06): WAIT for GitHub candidate run 47732745045 on 54f5df9a7 (queued 9:01 PM ET). Everything
-local is green (table below); the lead accepted the local proof at 9:04 PM ET and ruled: KEEP the footfalls while it walks in unseen.
-FINAL when the run is green. ENG-33H works in the same files next: base it on this branch's head. Later commits are docs only.**
+**SUPERSEDED IN ONE PLACE (9:57 PM ET Sun 12-06): this branch's head moved on to ENG-33L (02c979def: the dark closes over a body that
+walks off; reference/qa-reports/ENG-33L/REPORT.md). GitHub run 47732745045 on 54f5df9a7 never left the queue and was replaced by
+47737366043 on 02c979def. Everything below is ENG-33J's local proof on 748887a7f / 54f5df9a7, accepted by the lead at 9:04 PM ET;
+where it says a body that goes into the dark "walks on until it is out of the view", ENG-33L changed that.**
 CHECKED = I ran it and the counts line is copied from the named log (`reference/qa-reports/ENG-33J/logs/`). REPORTED = someone
 else's word, or read in code and not run. Times are from `TZ=America/New_York date`.
 
@@ -59,7 +60,7 @@ else's word, or read in code and not run. Times are from `TZ=America/New_York da
 | the draw check ALONE, both ways, clean worktree of 748887a7f: the DARK row (slot 3-3, `__GAIT_ROW` dark) | CHECKED | "played 2 of 2 asked", "PASS (63 s ...)": upright fillStrokeCalls 562.75 (limit 1800), drawImageCalls 59.50 (400); sideways 897.00 and 80.50. j-drawcheck-dark-748887a7f.txt |
 | the same: the first toy row, 3-95, 3-96 | CHECKED | "played 6 of 6 asked", "PASS (141 s ...)": the giant's row upright 571.75 / 60.78, sideways 978.50 / 97.00. j-drawcheck-toys-748887a7f.txt |
 | the same: the rest-and-wake row | CHECKED | "played 2 of 2 asked", "PASS (63 s ...)": upright 563.75 / 60.50, sideways 950.00 / 83.75. j-drawcheck-rest-748887a7f.txt |
-| GitHub, the candidate run on the branch | RUNNING | queued by this push |
+| GitHub, the candidate run on the branch | NEVER RAN | 47732745045 on 54f5df9a7 stayed queued and was replaced by 47737366043 (ENG-33L's push, 9:42 PM ET) |
 
 ## Pictures (the dark row, lent slot 3-3; real frames, the world held on the frame)
 `reference/qa-reports/ENG-33J/stills/` (16: `gait-normal-{port,land}-d1..d8`; "PASS: 16 stills", every shot HELD on its frame, what the page built SAME as what the boot laid: j-shoot-dark-748887a7f.txt). I looked at them: d2 it walks off ahead of him; d3 its rump and hind legs at the view's edge; d4 gone, its prints alone on the floor; d5 nothing ahead before his stretch; d6 its head and forelegs come in at the edge, its foot's shadow on the next print; d7 it comes on; d8 the closing stands. Nothing stands where no body should be.
