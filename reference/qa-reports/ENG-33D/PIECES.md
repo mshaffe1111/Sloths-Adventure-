@@ -1,7 +1,8 @@
-# HOW 3-3 USES THE PIECES (the level builder's page; file:line on t-eng-33d, code head 53551017b)
+# HOW 3-3 USES THE PIECES (the level builder's page; file:line on t-eng-33e, code head c758ecb8e)
 
-**This page replaces the one in reference/qa-reports/ENG-33C/REPORT.md. NEW since it (ENG-33D): a giant may SLEEP at its path's end
-(`sleeps: true`) and ONE BODY may walk several stretches (`then: [...]`): section 1b. Everything else is as it was; line numbers moved.**
+**This page replaces the one in reference/qa-reports/ENG-33C/REPORT.md. NEW since it: (ENG-33D) a giant may SLEEP at its path's end
+(`sleeps: true`) and ONE BODY may walk several stretches (`then: [...]`): section 1b. (ENG-33E) on an UPRIGHT screen the view leads
+toward a giant he follows: section 1c, nothing to write. Everything else is as it was; line numbers moved.**
 
 A direct level is ONE data file. Copy the shape of `src/game/direct/level32.ts`: export a `DirectLevel` (`direct/lay.ts:122`: an id and
 `layouts: [{ normal, easy }]`, each a `DirectLayout`, `lay.ts:111`) and add ONE line to `direct/registry.ts:11 DIRECT_LEVELS`. A layout is
@@ -49,7 +50,7 @@ bot-proven on both settings; a number you change is yours to prove on the level.
 half-step (a foot lifts and comes down on its own print: the rhythm breaks). **Easy is never harder, enforced:** Easy's `stepS`, `grace`,
 `tell`, `announce`, `shut`, `shadow`, `spare` are each at least Normal's, its `hold` at most Normal's, and Easy has no half-step.
 
-**What the level does NOT write, because the piece does it** (`pieces/gaitPiece.ts`): the camera (it asks for its own frame, `:241`;
+**What the level does NOT write, because the piece does it** (`pieces/gaitPiece.ts`): the camera (it asks for its own frame, `:279`;
 sideways the view is eased out for its whole height all along, upright only on the look-back, the tell, the stamp and the closing),
 each foot's shadow on its print, the knock-back with no heart, his respawn point (the last firm print behind its hindmost foot),
 the thud, the shake, and the bots' skill (`tools/inspect/firsttimer.ts:5100 gaitWait`: every bot tier has it).
@@ -69,7 +70,7 @@ whose stretch was over stood where it was. Now:
 - **What it does:** past stretch n's `to` the body walks to that path's end and sleeps (`sleeps`) or stands. When he passes stretch
   n+1's `from` it gets up (1.4 s; he may move, nothing is heard; if it was still lying down it gets up from as far as it had got,
   and if it had only just arrived it walks straight on) and walks stretch n+1 from the stance it lay down in, on the same one line of
-  prints. One giant on the screen, every frame (`pieces/gaitPiece.ts:74 has`).
+  prints. One giant on the screen, every frame (`pieces/gaitPiece.ts:77 has`).
 - **Refused in words** (`gaitsFaults`, `gait.ts:624`; all through the lay): stretch n's `far` is an ODD number of strides when a stretch
   follows it (**make it even**: its feet land on every second stride's place, and the next stretch's prints must fall on the same
   line); a stretch after one with a `closing`; a next stretch whose `from` is before the last one's `to` the way he travels; stretches
@@ -82,12 +83,23 @@ whose stretch was over stood where it was. Now:
   it yet), that stretch starts over: the body is asleep (or standing) where it was, and its frogs sit behind it there.
 - **The toy:** `gaitHarness.ts:102 sleeper` (one row, `sleeps`, `then` two stretches, the last a closing), flown by every bot tier.
 
+## 1c. NEW: the follow view, upright (nothing to write; `pieces/gaitPiece.ts:91-109`, asked at `:270-278`)
+Behind a giant that walks the way he goes, on an upright phone, the view now LEADS TOWARD IT by itself: he stands toward the back of
+the screen (0.15 to 0.38 of the way across) and the view holds his feet, its hind legs and rump, and the place its next HIND foot
+comes down with its shadow, eased out to about 1.5 (cap 1.65) and eased in and out, never a snap. Sideways, and under one that walks
+TOWARD him, the view is as it was. What this means for your layout:
+- **It shows from behind him to about 600 px ahead of him** (at stride 84): its hind half. Its head and its front feet's prints are
+  NOT in an upright follower's view (they are about 760 px ahead; that would need a pull-out of 2.2). Upright he reads a stop from
+  its hind feet falling still, the frogs and the threads: keep a thread or the frog line inside that 600 px.
+- **It needs him behind its hindmost foot.** Under its belly or ahead of it the view goes back to the usual one.
+- **Vertical room is unchanged:** the view still frames its whole height (section 8, "Room").
+
 ## 2. The wall its last stamp breaks: `closing` on a `Giant` row (`lay.ts:71`, laid at `:182-186`)
 `closing: { sniff, steps, out, wall: { x0, x1, top } }`. The giant runs its `beats` ONCE, stands; he holds still `hold` s (a move only
 starts the count again, nothing is taken); it sniffs `sniff` s (above 0), walks `steps` footfalls (whole, 1 or more) and the LAST is the
 stamp that breaks the wall; it walks `out` more (whole, 0 or more) and is gone. The lay builds the wall itself: a solid block from
 `top` down to the giant's floor between `x0` and `x1` (`style: 'moss_stone'`; a stand-in drawn by `gaitDraw.ts:315 drawWall` until the
-painted mud wall lands). On the stamp it is `broken` for good (`gaitPiece.ts:204`): a respawn never rebuilds it. Put the exit past it.
+painted mud wall lands). On the stamp it is `broken` for good (`gaitPiece.ts:229`): a respawn never rebuilds it. Put the exit past it.
 - **Not checked by the lay, so match the toy** (`gaitHarness.ts:28`, `:59-63`): make its beats' footfalls add up to `far` (toy: beats
   `[{ steps: 2, stop: 0 }]`, `far` 2 strides), so it stands at `x + dir * far`; then put `wall.x0` at
   `x + dir * (far + closing.steps * stride)`: the last footfall lands at the wall. Toy: `steps: 4`, `out: 6`, `sniff: 1.6`, the wall
