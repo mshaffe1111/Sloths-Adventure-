@@ -1,0 +1,785 @@
+# Subtest: SN-5: the shrine plays the short chime; the victory sting waits for the card
+ok 1 - SN-5: the shrine plays the short chime; the victory sting waits for the card
+# Subtest: Matt's freeze: Menu → Satchel → watch a memory → Back → Back keeps the paused stage (the Library moved into the satchel)
+ok 2 - Matt's freeze: Menu → Satchel → watch a memory → Back → Back keeps the paused stage (the Library moved into the satchel)
+# Subtest: a memory from the title or the map, or after a guardian falls, still frees the stage
+ok 3 - a memory from the title or the map, or after a guardian falls, still frees the stage
+# Subtest: Resume with the stage let go of starts it again instead of freezing
+ok 4 - Resume with the stage let go of starts it again instead of freezing
+# Subtest: praise: the nicest true thing wins
+ok 5 - praise: the nicest true thing wins
+# Subtest: praise: no flowers in the stage is not "every flower"
+ok 6 - praise: no flowers in the stage is not "every flower"
+# Subtest: kills add up across types
+ok 7 - kills add up across types
+# Subtest: the game-over line is steady for a stage and varies across stages
+ok 8 - the game-over line is steady for a stage and varies across stages
+# Subtest: the flowers chip: a gather stage counts against the goal, as the HUD bar does (QA 2-2: bar 107, card "1/122"), on every card (UI-10)
+ok 9 - the flowers chip: a gather stage counts against the goal, as the HUD bar does (QA 2-2: bar 107, card "1/122"), on every card (UI-10)
+# Subtest: a fresh save's first stage, by any door, plays the prologue first, never its world's after-the-stage scene
+ok 10 - a fresh save's first stage, by any door, plays the prologue first, never its world's after-the-stage scene
+# Subtest: every other world's first stage plays its arrival scene on the first visit; a guardian's stage its intro
+ok 11 - every other world's first stage plays its arrival scene on the first visit; a guardian's stage its intro
+# Subtest: every way into a stage goes through startLevel and storyBefore (the title, its keys, the map, a link)
+ok 12 - every way into a stage goes through startLevel and storyBefore (the title, its keys, the map, a link)
+# Subtest: the let-go: both thumbs hold the wall, lifting one reaches out
+ok 13 - the let-go: both thumbs hold the wall, lifting one reaches out
+# Subtest: the let-go: a thumb back down only grabs the wall again, and the scene waits
+ok 14 - the let-go: a thumb back down only grabs the wall again, and the scene waits
+# Subtest: the thunder rolls a little, and breaks hard once a thumb is up
+ok 15 - the thunder rolls a little, and breaks hard once a thumb is up
+# Subtest: the tower plays the let-go, and keeps the narrated version for a screen without touch
+ok 16 - the tower plays the let-go, and keeps the narrated version for a screen without touch
+# Subtest: the General argues in full once; a retry gets his first line, Pokey's answer, and the fight
+ok 17 - the General argues in full once; a retry gets his first line, Pokey's answer, and the fight
+# Subtest: on the played picture a touch that starts on Skip or Back reaches it; the rest are the hands (audit C saves \#5)
+ok 18 - on the played picture a touch that starts on Skip or Back reaches it; the rest are the hands (audit C saves \#5)
+# Subtest: the typed count belongs to its own picture and page: a new picture starts at 0 on its first render
+ok 19 - the typed count belongs to its own picture and page: a new picture starts at 0 on its first render
+# Subtest: StoryPlayer derives the count (no effect resets it, so the voice never sees the last line's count)
+ok 20 - StoryPlayer derives the count (no effect resets it, so the voice never sees the last line's count)
+# Subtest: the secret guardian's clear is saved like any stage's, so the journal shows what was earned
+ok 21 - the secret guardian's clear is saved like any stage's, so the journal shows what was earned
+# Subtest: the tip: the stretch's last section is drawn as the tip; as he leaves it on the liana the whole stretch falls at once, in slow motion
+ok 22 - the tip: the stretch's last section is drawn as the tip; as he leaves it on the liana the whole stretch falls at once, in slow motion
+# Subtest: the tip, PLANTED: with no tip on the stretch, the same run leaves the branch ahead of the front standing, and no slow motion
+ok 23 - the tip, PLANTED: with no tip on the stretch, the same run leaves the branch ahead of the front standing, and no slow motion
+# Subtest: the tip holds while he stands on it; a respawn before it makes the whole branch end again
+ok 24 - the tip holds while he stands on it; a respawn before it makes the whole branch end again
+# Subtest: the lay refuses a tip on a stretch that is not the last
+ok 25 - the lay refuses a tip on a stretch that is not the last
+# Subtest: the tip on the real camera, upright 412x915: as the branch end falls the whole tip and 200+ px of branch are on the screen
+ok 26 - the tip on the real camera, upright 412x915: as the branch end falls the whole tip and 200+ px of branch are on the screen
+# Subtest: the tip on the real camera, sideways 915x412: as the branch end falls the whole tip and 200+ px of branch are on the screen
+ok 27 - the tip on the real camera, sideways 915x412: as the branch end falls the whole tip and 200+ px of branch are on the screen
+# Subtest: the tip on the real camera, narrow upright 360x800: as the branch end falls the whole tip and 200+ px of branch are on the screen
+ok 28 - the tip on the real camera, narrow upright 360x800: as the branch end falls the whole tip and 200+ px of branch are on the screen
+# Subtest: the tip on the real camera, PLANTED: without the lean (TIP_VIEW off) the upright view loses the tip as it falls
+ok 29 - the tip on the real camera, PLANTED: without the lean (TIP_VIEW off) the upright view loses the tip as it falls
+# Subtest: a run continued after Game Over is counted once in the saved counters
+ok 30 - a run continued after Game Over is counted once in the saved counters
+# 1-7: on 4 screen(s) nothing was clear of everything; the high arc of a double jump or a thumb corner's edge gave way
+#   (360x740: no clear spot on the screen; the box grazes the spot he acts on next {"x0":158.61448267256696,"y0":184.17777777777775,"x1":240.8367048947892,"y1":291.0666666666666} by 3 px)
+#   (740x360: no clear spot on the screen; the box grazes the way ahead (glide) by 10 px)
+#   (841x673: no clear spot on the screen; the box grazes the way ahead (glide) by 1 px)
+# 4-2: on 7 screen(s) nothing was clear of everything; the high arc of a double jump or a thumb corner's edge gave way
+# 2-6: on 1 screen(s) nothing was clear of everything; the high arc of a double jump or a thumb corner's edge gave way
+# Subtest: 8-2: Dot's tip "Careful! It's a long way down." keeps off Pokey, the way ahead, the spot he acts on next and the HUD, on every screen
+ok 31 - 8-2: Dot's tip "Careful! It's a long way down." keeps off Pokey, the way ahead, the spot he acts on next and the HUD, on every screen
+# Subtest: 1-7: Dot's tip "When the eagle screams, get in the green" keeps off Pokey, the way ahead, the spot he acts on next and the HUD, on every screen
+ok 32 - 1-7: Dot's tip "When the eagle screams, get in the green" keeps off Pokey, the way ahead, the spot he acts on next and the HUD, on every screen
+# Subtest: 5-1: Dot's tip "A wide gap" keeps off Pokey, the way ahead, the spot he acts on next and the HUD, on every screen
+ok 33 - 5-1: Dot's tip "A wide gap" keeps off Pokey, the way ahead, the spot he acts on next and the HUD, on every screen
+# Subtest: 4-2: Dot's tip "Your leaf!" keeps off Pokey, the way ahead, the spot he acts on next and the HUD, on every screen
+ok 34 - 4-2: Dot's tip "Your leaf!" keeps off Pokey, the way ahead, the spot he acts on next and the HUD, on every screen
+# Subtest: 2-6: Dot's tip "Ride a bucket up!" keeps off Pokey, the way ahead, the spot he acts on next and the HUD, on every screen
+ok 35 - 2-6: Dot's tip "Ride a bucket up!" keeps off Pokey, the way ahead, the spot he acts on next and the HUD, on every screen
+# Subtest: the law's keep-outs: the way ahead is in front of him (both ways he faces), and the lip, the rope's post and an animal ahead are in it
+ok 36 - the law's keep-outs: the way ahead is in front of him (both ways he faces), and the lip, the rope's post and an animal ahead are in it
+# Subtest: the way ahead has the move's shape: a glide's cone down and forward to the bottom, a climb above him, a jump's arc ahead
+ok 37 - the way ahead has the move's shape: a glide's cone down and forward to the bottom, a climb above him, a jump's arc ahead
+# Subtest: placeBubble: with the law, a spot clear of it wins over one beside her that covers the way ahead (8-2 sideways, D10)
+ok 38 - placeBubble: with the law, a spot clear of it wins over one beside her that covers the way ahead (8-2 sideways, D10)
+# Subtest: 5-M: Meeca's first thought keeps off her, the way ahead of her and the HUD's band, on every screen
+ok 39 - 5-M: Meeca's first thought keeps off her, the way ahead of her and the HUD's band, on every screen
+# Subtest: calm: nothing in the first 2.5 s but a warning or the locked exit
+ok 40 - calm: nothing in the first 2.5 s but a warning or the locked exit
+# Subtest: calm: at least 10 s from one line's start to the next, but a first-time lesson, a warning or the locked exit need not wait
+ok 41 - calm: at least 10 s from one line's start to the next, but a first-time lesson, a warning or the locked exit need not wait
+# Subtest: calm: the same words at most twice a stage, and never again once their move is done
+ok 42 - calm: the same words at most twice a stage, and never again once their move is done
+# Subtest: calm: a move tip goes after 12 s undone, or once its thing has been out of view 2.5 s, and does not come back
+ok 43 - calm: a move tip goes after 12 s undone, or once its thing has been out of view 2.5 s, and does not come back
+# Subtest: a stage tip for a move done in an earlier stage is cut; first-time lessons, things and the crouch are not
+ok 44 - a stage tip for a move done in an earlier stage is cut; first-time lessons, things and the crouch are not
+# Subtest: dotCardHit: a finger on where the card was drawn a moment ago is the card's, mid-bounce (the planted case: 3 of 10 punched)
+ok 45 - dotCardHit: a finger on where the card was drawn a moment ago is the card's, mid-bounce (the planted case: 3 of 10 punched)
+# Subtest: dotCardHit: only the last TRAIL_MS counts, so a real jump or punch near a card is not eaten
+ok 46 - dotCardHit: only the last TRAIL_MS counts, so a real jump or punch near a card is not eaten
+# Subtest: dotCardHit: a claimed finger never reaches the game; its lift taps the card once, a cancel taps nothing; a card taken down frees the spot
+ok 47 - dotCardHit: a claimed finger never reaches the game; its lift taps the card once, a cancel taps nothing; a card taken down frees the spot
+# Subtest: dotCardHit: the touch layer asks the trail before any gesture, on every down, move, lift and cancel (TouchController.tsx)
+ok 48 - dotCardHit: the touch layer asks the trail before any gesture, on every down, move, lift and cancel (TouchController.tsx)
+# Subtest: dotCardHit: a card fading out at its reading time is still the card's under the finger (the real page's second case: 3 of 20 runs)
+ok 49 - dotCardHit: a card fading out at its reading time is still the card's under the finger (the real page's second case: 3 of 20 runs)
+# Subtest: dotCardHit: a finger on where the last card stood taps that card, never the one that has just replaced it elsewhere
+ok 50 - dotCardHit: a finger on where the last card stood taps that card, never the one that has just replaced it elsewhere
+# Subtest: C-07: starting 1-1 does not mark the coach and the gap lesson as taught before anything was said
+ok 51 - C-07: starting 1-1 does not mark the coach and the gap lesson as taught before anything was said
+# Subtest: C-07: the coach is taught, and the gap lesson with it, once its jump line has been up its minimum time (not before, not by the run line)
+ok 52 - C-07: the coach is taught, and the gap lesson with it, once its jump line has been up its minimum time (not before, not by the run line)
+# Subtest: she hangs still at the start until the player does something
+ok 53 - she hangs still at the start until the player does something
+# Subtest: a flap lifts her, three in a row and then her wings need a rest: she climbs, she does not rocket
+ok 54 - a flap lifts her, three in a row and then her wings need a rest: she climbs, she does not rocket
+# Subtest: a tap holds her nearly still for a moment, and quick taps keep her there
+ok 55 - a tap holds her nearly still for a moment, and quick taps keep her there
+# Subtest: keeping the thumb down after the flick hovers, like the leaf
+ok 56 - keeping the thumb down after the flick hovers, like the leaf
+# Subtest: out of nectar she cannot flap or hover: she sinks slowly and can still steer
+ok 57 - out of nectar she cannot flap or hover: she sinks slowly and can still steer
+# Subtest: a flower fills her fast while she hangs at it, droops when drained, and fills again
+ok 58 - a flower fills her fast while she hangs at it, droops when drained, and fills again
+# Subtest: a thorn costs a scratch and throws her off; the netting just bonks
+ok 59 - a thorn costs a scratch and throws her off; the netting just bonks
+# Subtest: every roll of the stage can be flown to the folded-letter gap (16 seeds, her real rules)
+ok 60 - every roll of the stage can be flown to the folded-letter gap (16 seeds, her real rules)
+# Subtest: nothing can hurt her before the flap and the hover are taught: the catch net is under the lesson (16 seeds, five ways to play it)
+ok 61 - nothing can hurt her before the flap and the hover are taught: the catch net is under the lesson (16 seeds, five ways to play it)
+# Subtest: every hole with thorns along its edges: one flap from its middle, or two taps of hover, goes through without a scratch (16 seeds, her real flight)
+ok 62 - every hole with thorns along its edges: one flap from its middle, or two taps of hover, goes through without a scratch (16 seeds, her real flight)
+# Subtest: she drinks anywhere in a flower's bloom and just under it, hovering, but not far down its stalk
+ok 63 - she drinks anywhere in a flower's bloom and just under it, hovering, but not far down its stalk
+# Subtest: the scratch tally is the whole flight: coming back at a flower keeps it
+ok 64 - the scratch tally is the whole flight: coming back at a flower keeps it
+# Subtest: Dot's stage has its own length in STAGE_SECONDS, about 200 s for a quick player
+ok 65 - Dot's stage has its own length in STAGE_SECONDS, about 200 s for a quick player
+# Subtest: every roll passes the flight check: energy between flowers, holes against her body, thorns clear, gusts crossable (16 seeds)
+ok 66 - every roll passes the flight check: energy between flowers, holes against her body, thorns clear, gusts crossable (16 seeds)
+# Subtest: every roll runs its length (at least 2 minutes, about STAGE_SECONDS for a quick player)
+ok 67 - every roll runs its length (at least 2 minutes, about STAGE_SECONDS for a quick player)
+# Subtest: the beats come in order: learn, develop, twist, finish, ending at the folded-letter gap
+ok 68 - the beats come in order: learn, develop, twist, finish, ending at the folded-letter gap
+# Subtest: the same seed builds the same stage; another seed rolls the details
+ok 69 - the same seed builds the same stage; another seed rolls the details
+# Subtest: the stage's entry: World 4, after 4-5, a sprint to the gap
+ok 70 - the stage's entry: World 4, after 4-5, a sprint to the gap
+# Subtest: with the New stages switch on, the stage comes right after 4-5 and before 4-6; off (and in the tests), the hundred stay as they were
+ok 71 - with the New stages switch on, the stage comes right after 4-5 and before 4-6; off (and in the tests), the hundred stay as they were
+# Subtest: reading time is 1.5 s + 0.5 s a word, at least 4 s
+ok 72 - reading time is 1.5 s + 0.5 s a word, at least 4 s
+# Subtest: one line at a time, and no line is cut short by a later one (the goal line got 1.1 s before a tip replaced it)
+ok 73 - one line at a time, and no line is cut short by a later one (the goal line got 1.1 s before a tip replaced it)
+# Subtest: the highest priority waiting line goes next, oldest first within a priority
+ok 74 - the highest priority waiting line goes next, oldest first within a priority
+# Subtest: only an urgent line comes in over one being read, and the line it interrupted is said again in full
+ok 75 - only an urgent line comes in over one being read, and the line it interrupted is said again in full
+# Subtest: a move tip stays until the move is done, whatever its reading time
+ok 76 - a move tip stays until the move is done, whatever its reading time
+# Subtest: a move tip not done closes after 20 s, and steps aside after its reading time for a more important line (then comes back)
+ok 77 - a move tip not done closes after 20 s, and steps aside after its reading time for a more important line (then comes back)
+# Subtest: no line starts while Pokey is in danger, except the warning itself
+ok 78 - no line starts while Pokey is in danger, except the warning itself
+# Subtest: a story aside waits 8 s after the last line; a line waiting too long is dropped as old news
+ok 79 - a story aside waits 8 s after the last line; a line waiting too long is dropped as old news
+# Subtest: a move tip is never dropped unseen: it waits until its move is done, however long, and is not needed after that (QA v189)
+ok 80 - a move tip is never dropped unseen: it waits until its move is done, however long, and is not needed after that (QA v189)
+# Subtest: every line is up at least 1.5 s, even when its move is done at once or its sender takes it down (QA v189)
+ok 81 - every line is up at least 1.5 s, even when its move is done at once or its sender takes it down (QA v189)
+# Subtest: the same line is never queued twice, and the engine can take its line down when the moment has passed
+ok 82 - the same line is never queued twice, and the engine can take its line down when the moment has passed
+# Subtest: a story aside gives way to a waiting tip after 2 s, once, and comes back in full
+ok 83 - a story aside gives way to a waiting tip after 2 s, once, and comes back in full
+# Subtest: the pause menu keeps her last three lines
+ok 84 - the pause menu keeps her last three lines
+# Subtest: Dot's help: Help says it all; Tips only what is new, a new hazard, the locked exit and real struggle; Quiet only the must-know and opted-in story
+ok 85 - Dot's help: Help says it all; Tips only what is new, a new hazard, the locked exit and real struggle; Quiet only the must-know and opted-in story
+# Subtest: what an engine line is: the locked exit is must-know, warnings are urgent, tips name the move that closes them
+ok 86 - what an engine line is: the locked exit is must-know, warnings are urgent, tips name the move that closes them
+# Subtest: every lesson is a short Dot line for each kind of controls, and a move lesson stays until its move
+ok 87 - every lesson is a short Dot line for each kind of controls, and a move lesson stays until its move
+# Subtest: struggle: two deaths at the same spot give one help line about what got him, once per spot
+ok 88 - struggle: two deaths at the same spot give one help line about what got him, once per spot
+# Subtest: struggle: stuck is back and forth with no progress, never a clock (DOT-11)
+ok 89 - struggle: stuck is back and forth with no progress, never a clock (DOT-11)
+# Subtest: struggle: three kicks in a row with nothing in reach is a thumb that meant to run
+ok 90 - struggle: three kicks in a row with nothing in reach is a thumb that meant to run
+# Subtest: the move watch sees a jump, a grab, a leap off a vine, a glide and a kick
+ok 91 - the move watch sees a jump, a grab, a leap off a vine, a glide and a kick
+# Subtest: danger: hurt, falling, or an animal at hand
+ok 92 - danger: hurt, falling, or an animal at hand
+# Subtest: the bubble stays on screen, out of the thumb corners and off Pokey, upright and sideways
+ok 93 - the bubble stays on screen, out of the thumb corners and off Pokey, upright and sideways
+# Subtest: an information line steps aside, after a fair look, for a tip about a thing coming up now, and comes back once in full (QA, 5-5, v198)
+ok 94 - an information line steps aside, after a fair look, for a tip about a thing coming up now, and comes back once in full (QA, 5-5, v198)
+# Subtest: a waiting lesson whose thing is done meanwhile is dropped unsaid: the petals lesson after the petals, the heart lesson at full health (QA 2026-10-29)
+ok 95 - a waiting lesson whose thing is done meanwhile is dropped unsaid: the petals lesson after the petals, the heart lesson at full health (QA 2026-10-29)
+# Subtest: a way down, 390x844: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+ok 96 - a way down, 390x844: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+# Subtest: a run, 390x844: the same scene keeps the place it had (the travel changes nothing but a way down)
+ok 97 - a run, 390x844: the same scene keeps the place it had (the travel changes nothing but a way down)
+# Subtest: a way down, 360x740: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+ok 98 - a way down, 360x740: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+# Subtest: a run, 360x740: the same scene keeps the place it had (the travel changes nothing but a way down)
+ok 99 - a run, 360x740: the same scene keeps the place it had (the travel changes nothing but a way down)
+# Subtest: a way down, 844x390: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+ok 100 - a way down, 844x390: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+# Subtest: a run, 844x390: the same scene keeps the place it had (the travel changes nothing but a way down)
+ok 101 - a run, 844x390: the same scene keeps the place it had (the travel changes nothing but a way down)
+# Subtest: a way down, 740x360: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+ok 102 - a way down, 740x360: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+# Subtest: a run, 740x360: the same scene keeps the place it had (the travel changes nothing but a way down)
+ok 103 - a run, 740x360: the same scene keeps the place it had (the travel changes nothing but a way down)
+# Subtest: a way down, 412x915, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+ok 104 - a way down, 412x915, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+# Subtest: a way down, 412x915, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+ok 105 - a way down, 412x915, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+# Subtest: a way down, 412x915, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+ok 106 - a way down, 412x915, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+# Subtest: a way down, 412x915, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+ok 107 - a way down, 412x915, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+# Subtest: a way down, 390x844, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+ok 108 - a way down, 390x844, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+# Subtest: a way down, 390x844, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+ok 109 - a way down, 390x844, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+# Subtest: a way down, 390x844, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+ok 110 - a way down, 390x844, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+# Subtest: a way down, 390x844, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+ok 111 - a way down, 390x844, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+# Subtest: a way down, 360x740, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+ok 112 - a way down, 360x740, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+# Subtest: a way down, 360x740, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+ok 113 - a way down, 360x740, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+# Subtest: a way down, 360x740, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+ok 114 - a way down, 360x740, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+# Subtest: a way down, 360x740, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+ok 115 - a way down, 360x740, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+# Subtest: a way down, 915x412, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+ok 116 - a way down, 915x412, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+# Subtest: a way down, 915x412, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+ok 117 - a way down, 915x412, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+# Subtest: a way down, 915x412, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+ok 118 - a way down, 915x412, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+# Subtest: a way down, 915x412, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+ok 119 - a way down, 915x412, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+# Subtest: a way down, 844x390, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+ok 120 - a way down, 844x390, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+# Subtest: a way down, 844x390, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+ok 121 - a way down, 844x390, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+# Subtest: a way down, 844x390, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+ok 122 - a way down, 844x390, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+# Subtest: a way down, 844x390, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+ok 123 - a way down, 844x390, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+# Subtest: a card already up: 9 px over his head is on him, 13 px is clear (R-165.634)
+ok 124 - a card already up: 9 px over his head is on him, 13 px is clear (R-165.634)
+# Subtest: hovering, Dot keeps off Pokey and his punch reach, even with his back to the screen edge (QA v189, 1-3 at 320x782)
+ok 125 - hovering, Dot keeps off Pokey and his punch reach, even with his back to the screen edge (QA v189, 1-3 at 320x782)
+# Subtest: hovering, she rises off a score pop-up ("+100 FLOWER!")
+ok 126 - hovering, she rises off a score pop-up ("+100 FLOWER!")
+# Subtest: her bubble keeps off the landing ahead of him (QA v189: the mossy block in 1-3)
+ok 127 - her bubble keeps off the landing ahead of him (QA v189: the mossy block in 1-3)
+# Subtest: in a boss fight her bubble never covers the open weak spot (its NOW! marker sits on it), and its lines go within 6 s
+ok 128 - in a boss fight her bubble never covers the open weak spot (its NOW! marker sits on it), and its lines go within 6 s
+# Subtest: a mushroom tip waits for a bounce, not any jump (QA v189: 1-2 closed on a slide and a hop)
+ok 129 - a mushroom tip waits for a bounce, not any jump (QA v189: 1-2 closed on a slide and a hop)
+# Subtest: perched, she talks while she says her line, then points the way to the thing
+ok 130 - perched, she talks while she says her line, then points the way to the thing
+# Subtest: Skip tips: offered once per device, never on 1-1 or the coach (DOT-5); tapping it turns tips off (Quiet) but keeps the locked-exit lines
+ok 131 - Skip tips: offered once per device, never on 1-1 or the coach (DOT-5); tapping it turns tips off (Quiet) but keeps the locked-exit lines
+# Subtest: Skip tips needs a deliberate tap: not in its first moments (a tap meant for the game), and only a touch that began on it
+ok 132 - Skip tips needs a deliberate tap: not in its first moments (a tap meant for the game), and only a touch that began on it
+# Subtest: turning tips off takes the line down at once (no 1.5 s wait), and what Quiet would not say goes with it
+ok 133 - turning tips off takes the line down at once (no 1.5 s wait), and what Quiet would not say goes with it
+# Subtest: in a boss fight her bubble sits in a corner band away from the boss, off Pokey and the weak spot, with Dot beside it, not on him (QA v189, 1-10)
+ok 134 - in a boss fight her bubble sits in a corner band away from the boss, off Pokey and the weak spot, with Dot beside it, not on him (QA v189, 1-10)
+# Subtest: no line starts while the stage-start goal card is up, not even a must-know one: Dot's first line waits until it has gone (QA v189, 640x320)
+ok 135 - no line starts while the stage-start goal card is up, not even a must-know one: Dot's first line waits until it has gone (QA v189, 640x320)
+# Subtest: a move tip for a move already done this stage is not said; one that arrives late closes as soon as the move is done (QA v189)
+ok 136 - a move tip for a move already done this stage is not said; one that arrives late closes as soon as the move is done (QA v189)
+# Subtest: upright, with every side of her blocked by a carving and by Pokey, her bubble goes clear of both, name tag and his feet included (QA v194, 5-1)
+ok 137 - upright, with every side of her blocked by a carving and by Pokey, her bubble goes clear of both, name tag and his feet included (QA v194, 5-1)
+# Subtest: 1-1's grown steps are keep-outs for her bubble (INT-1-1, the Critic's delta 3): on screen, each step with the air he stands in over it
+ok 138 - 1-1's grown steps are keep-outs for her bubble (INT-1-1, the Critic's delta 3): on screen, each step with the air he stands in over it
+# Subtest: Matt's lines keep to the limits: 8 words for a move tip, 12 for a story line or anything else
+ok 139 - Matt's lines keep to the limits: 8 words for a move tip, 12 for a story line or anything else
+# Subtest: Matt's lines use touch words only: no keys, buttons or sides of the screen
+ok 140 - Matt's lines use touch words only: no keys, buttons or sides of the screen
+# Subtest: every id is unique, and every gesture named is one the guide knows
+ok 141 - every id is unique, and every gesture named is one the guide knows
+# Subtest: a line is swapped by its old words, a cut one is not said, and one the review does not have is said as it is
+ok 142 - a line is swapped by its old words, a cut one is not said, and one the review does not have is said as it is
+# Subtest: the goal lines fill their holes: the verb, the count and the noun
+ok 143 - the goal lines fill their holes: the verb, the count and the noun
+# Subtest: 4-9's goal says guards, as its counter does
+ok 144 - 4-9's goal says guards, as its counter does
+# Subtest: every story aside the stages say has its approved line (or is cut on purpose)
+ok 145 - every story aside the stages say has its approved line (or is cut on purpose)
+# Subtest: the move a tip waits for comes from its gesture and what it points at
+ok 146 - the move a tip waits for comes from its gesture and what it points at
+# Subtest: Dot's in-play lines keep under the QA rule's 10 words where QA found them over (2026-10-29: 4-3's molting line, the tough lesson, 3-2's fern)
+ok 147 - Dot's in-play lines keep under the QA rule's 10 words where QA found them over (2026-10-29: 4-3's molting line, the tough lesson, 3-2's fern)
+# Subtest: every line paired as saying the same thing (SAME_TIP) is a line of the review, and the pairs name each other
+ok 148 - every line paired as saying the same thing (SAME_TIP) is a line of the review, and the pairs name each other
+# Subtest: 4-3 Easy: the fall's tip is not said 10 s after the stage hint said the same (QA 2026-10-29), and still comes without the hint
+ok 149 - 4-3 Easy: the fall's tip is not said 10 s after the stage hint said the same (QA 2026-10-29), and still comes without the hint
+# Subtest: her state codes: waiting, flap, hover, sink, drinking, tired, through the gap
+ok 150 - her state codes: waiting, flap, hover, sink, drinking, tired, through the gap
+# Subtest: the 'p' line is Dot (her x, y and speed, the thumb's direction), and the section is her beat
+ok 151 - the 'p' line is Dot (her x, y and speed, the thumb's direction), and the section is her beat
+# Subtest: flap and hover intents, nectar every 5 s, and empty when it runs out
+ok 152 - flap and hover intents, nectar every 5 s, and empty when it runs out
+# Subtest: flowers are checkpoints (drink, pass, respawn), a thorn is a scratch, and through the gap is the finish
+ok 153 - flowers are checkpoints (drink, pass, respawn), a thorn is a scratch, and through the gap is the finish
+# Subtest: C-09: a New Game starts with an empty "Dot said" list
+ok 154 - C-09: a New Game starts with an empty "Dot said" list
+# Subtest: C-09: the "Dot said" list names Flicker when the line was his
+ok 155 - C-09: the "Dot said" list names Flicker when the line was his
+# Subtest: every painted Dot frame lies inside the atlas and the frames do not overlap
+ok 156 - every painted Dot frame lies inside the atlas and the frames do not overlap
+# Subtest: the atlas file exists and the data has every pose, face and flap frame
+ok 157 - the atlas file exists and the data has every pose, face and flap frame
+# Subtest: every portrait fits the shared box, so a talking face does not jump about
+ok 158 - every portrait fits the shared box, so a talking face does not jump about
+# Subtest: the flap goes through all four hover paintings and talking uses more than one mouth
+ok 159 - the flap goes through all four hover paintings and talking uses more than one mouth
+# Subtest: Dot holds the look his line calls for
+ok 160 - Dot holds the look his line calls for
+# Subtest: a cast string can pose Dot, and a pose that does not exist is an error
+ok 161 - a cast string can pose Dot, and a pose that does not exist is an error
+# Subtest: C-03 (5-1, the step watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once
+ok 162 - C-03 (5-1, the step watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once
+# Subtest: C-03 (5-1, the wall watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once
+ok 163 - C-03 (5-1, the wall watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once
+# Subtest: C-03: Dot's guide reports an engine line shown only once it has been up its minimum time, in the engine's own words
+ok 164 - C-03: Dot's guide reports an engine line shown only once it has been up its minimum time, in the engine's own words
+# Subtest: an unread card stays about 3x its reading time, then fades (it never goes at its bare reading time)
+ok 165 - an unread card stays about 3x its reading time, then fades (it never goes at its bare reading time)
+# Subtest: a tap clears the card at once (why "tapped"); a tap in its first moments does not (a stray touch as it opens)
+ok 166 - a tap clears the card at once (why "tapped"); a tap in its first moments does not (a stray touch as it opens)
+# Subtest: the +N badge counts the cards still to come, and a player tapping each one then sees exactly that many, one at a time, even on Tips
+ok 167 - the +N badge counts the cards still to come, and a player tapping each one then sees exactly that many, one at a time, even on Tips
+# Subtest: the badge leaves out a card that has gone stale, and one that came after the tap still waits the gap
+ok 168 - the badge leaves out a card that has gone stale, and one that came after the tap still waits the gap
+# Subtest: 1-1 teaches the tap on her first card that waits to be read (not a move tip, not Pokey, not a warning), once a stage, until learned
+ok 169 - 1-1 teaches the tap on her first card that waits to be read (not a move tip, not Pokey, not a warning), once a stage, until learned
+# Subtest: the tools' reader (fadeK 1, the default) still has each card up its reading time, as before
+ok 170 - the tools' reader (fadeK 1, the default) still has each card up its reading time, as before
+# Subtest: a move tip whose move he has done stays up its reading time on the phone (a petal picked up at once), unless a next step follows
+ok 171 - a move tip whose move he has done stays up its reading time on the phone (a petal picked up at once), unless a next step follows
+# Subtest: a warning and a scene's line keep their reading time; the rest of the cards stay 3x
+ok 172 - a warning and a scene's line keep their reading time; the rest of the cards stay 3x
+# Subtest: on the phone a newer line never cuts one short mid-read: a plain lesson waits for the read; a hazard lesson or a warning that must cut sends the card back in full
+ok 173 - on the phone a newer line never cuts one short mid-read: a plain lesson waits for the read; a hazard lesson or a warning that must cut sends the card back in full
+# Subtest: on the phone the reading time counts from when the card is on screen, however long her flight took
+ok 174 - on the phone the reading time counts from when the card is on screen, however long her flight took
+# Subtest: a done move tip held for reading gives way at once to the stage's teach line or a hazard waiting behind it (1-3: the trap tip came 600 px late)
+ok 175 - a done move tip held for reading gives way at once to the stage's teach line or a hazard waiting behind it (1-3: the trap tip came 600 px late)
+# Subtest: a card cut mid-read comes back even when its lesson has since gone stale (1-2: the petals card, cut by the jump tip, was dropped once he had a petal)
+ok 176 - a card cut mid-read comes back even when its lesson has since gone stale (1-2: the petals card, cut by the jump tip, was dropped once he had a petal)
+# Subtest: a card cut mid-read on the phone waits through long cards ahead of it (each up 3x, untapped) and is still read in full
+ok 177 - a card cut mid-read on the phone waits through long cards ahead of it (each up 3x, untapped) and is still read in full
+# Subtest: the data makes it a teach line that may wait a minute for a clear moment; without it, a plain line, old news in 9 s
+ok 178 - the data makes it a teach line that may wait a minute for a clear moment; without it, a plain line, old news in 9 s
+# Subtest: a teach line stays its full reading time: the stock lesson that comes 2 s later waits behind it, never cuts it
+ok 179 - a teach line stays its full reading time: the stock lesson that comes 2 s later waits behind it, never cuts it
+# Subtest: a teach line comes as soon as the line up is done (a breath), not after Tips' 30 s gap: it belongs to the beat just ahead
+ok 180 - a teach line comes as soon as the line up is done (a breath), not after Tips' 30 s gap: it belongs to the beat just ahead
+# Subtest: a stage teach line comes in over a stock information line (the flag's card) once that has had its minimum time
+ok 181 - a stage teach line comes in over a stock information line (the flag's card) once that has had its minimum time
+# Subtest: a teach line waits through a long line already up, where a plain line would be dropped as old news
+ok 182 - a teach line waits through a long line already up, where a plain line would be dropped as old news
+# Subtest: the stock foe lesson leaves an animal under a set drop trap to the stage's own teach line, and comes at a bare one
+ok 183 - the stock foe lesson leaves an animal under a set drop trap to the stage's own teach line, and comes at a bare one
+# Subtest: a stage teach line passes Dot's setting on Tips (Normal's default) and Help; Quiet stays quiet (D12, 11-12)
+ok 184 - a stage teach line passes Dot's setting on Tips (Normal's default) and Help; Quiet stays quiet (D12, 11-12)
+# Subtest: waiting: the stage teach line goes before stock lessons queued ahead of it
+ok 185 - waiting: the stage teach line goes before stock lessons queued ahead of it
+# Subtest: up: a stock lesson's move tip, once read, steps aside for the stage teach line, and comes back once after it
+ok 186 - up: a stock lesson's move tip, once read, steps aside for the stage teach line, and comes back once after it
+# Subtest: a stage teach line never makes a lesson give way before it has been read its reading time
+ok 187 - a stage teach line never makes a lesson give way before it has been read its reading time
+# Subtest: C-06: a stage tip sent but never shown is sent again on the next run of the stage (a new engine forgets the last run's sends)
+ok 188 - C-06: a stage tip sent but never shown is sent again on the next run of the stage (a new engine forgets the last run's sends)
+# Subtest: Tips: at least 30 s between lines that can wait; a new hazard, the locked exit and a first move need not wait
+ok 189 - Tips: at least 30 s between lines that can wait; a new hazard, the locked exit and a first move need not wait
+# Subtest: Tips says only what is new: a stage line about a thing already taught, a reminder or chatter is for Help
+ok 190 - Tips says only what is new: a stage line about a thing already taught, a reminder or chatter is for Help
+# Subtest: no puzzle gives the answer on entry: a room names the problem; the nudge and the move come only on struggle (the move on Help only)
+ok 191 - no puzzle gives the answer on entry: a room names the problem; the nudge and the move come only on struggle (the move on Help only)
+# Subtest: a tip is heard only once it has been shown (DOT-1): one the setting dropped, or that waited until it was old news, is kept for later
+ok 192 - a tip is heard only once it has been shown (DOT-1): one the setting dropped, or that waited until it was old news, is kept for later
+# Subtest: a New Game, or "Hear Dot's tips again", teaches it all again
+ok 193 - a New Game, or "Hear Dot's tips again", teaches it all again
+# Subtest: Tips: no more than two lines start in any 30 s, a warning or a first-time hazard about to hit aside
+ok 194 - Tips: no more than two lines start in any 30 s, a warning or a first-time hazard about to hit aside
+# Subtest: a watcher's pass: one call to hide, not three in other words, even when the warning would cut in over a tip
+ok 195 - a watcher's pass: one call to hide, not three in other words, even when the warning would cut in over a tip
+# Subtest: the control test: the opener teaches the jump and gap 3 the double jump (qa-fix-e, Matt-approved rows ctest.gaps and ctest.gap3)
+ok 196 - the control test: the opener teaches the jump and gap 3 the double jump (qa-fix-e, Matt-approved rows ctest.gaps and ctest.gap3)
+# Subtest: no ring and no arrow, for good (Matt, 2026-10-29: "Lets remove this from the game. Its ugly and gives everything away.")
+ok 197 - no ring and no arrow, for good (Matt, 2026-10-29: "Lets remove this from the game. Its ugly and gives everything away.")
+# Subtest: nothing marks the answer: no ring, arrow, twinkle or sparkle on a puzzle piece, Easy or Normal (Matt, 2026-10-29: "that horrible blue pointer, the helper, I want that out")
+ok 198 - nothing marks the answer: no ring, arrow, twinkle or sparkle on a puzzle piece, Easy or Normal (Matt, 2026-10-29: "that horrible blue pointer, the helper, I want that out")
+# Subtest: a zone line is the fallback: a dark zone whose lights sleep says darkStill, never where the stage's own teach of the dark already played
+ok 199 - a zone line is the fallback: a dark zone whose lights sleep says darkStill, never where the stage's own teach of the dark already played
+# Subtest: one line for one lesson: zoneLineWaits holds a zone's fallback while the stage's own teach of the same thing is still to come
+ok 200 - one line for one lesson: zoneLineWaits holds a zone's fallback while the stage's own teach of the same thing is still to come
+# Subtest: World 8 does not share darkStill: no World 8 dark zone has a sleeping light, so zoneLine gives it the fireflies' line
+ok 201 - World 8 does not share darkStill: no World 8 dark zone has a sleeping light, so zoneLine gives it the fireflies' line
+# Subtest: a zone line is said only when he is near the zone on BOTH axes: never from a zone far below (or above) him
+ok 202 - a zone line is said only when he is near the zone on BOTH axes: never from a zone far below (or above) him
+# Subtest: the engine plays the court's drum on its tempo row: every step on game time, the hold as a life is lost, game time standing through the down
+ok 203 - the engine plays the court's drum on its tempo row: every step on game time, the hold as a life is lost, game time standing through the down
+# Subtest: a stage with no tempo never touches the drum: no drumTick, no drumHold (1-1)
+ok 204 - a stage with no tempo never touches the drum: no drumTick, no drumHold (1-1)
+# Subtest: find hints: every find has its own hint, no two alike
+ok 205 - find hints: every find has its own hint, no two alike
+# Subtest: find hints: short (under 12 words, so two or three lines on a card), and no filler
+ok 206 - find hints: short (under 12 words, so two or three lines on a card), and no filler
+# Subtest: a run that came back at a flag is not recorded as a whole clean run
+ok 207 - a run that came back at a flag is not recorded as a whole clean run
+# Subtest: a stage that was cleared has no flag to come back to
+ok 208 - a stage that was cleared has no flag to come back to
+# Subtest: control: with no press during the beat, he comes back at the flag with both jumps and throws nothing
+ok 209 - control: with no press during the beat, he comes back at the flag with both jumps and throws nothing
+# Subtest: a flick up made while he is going down (the 0.75 s life-lost beat) must not jump him at the flag
+ok 210 - a flick up made while he is going down (the 0.75 s life-lost beat) must not jump him at the flag
+# Subtest: a tap (punch) made during the beat must not swing at the flag
+ok 211 - a tap (punch) made during the beat must not swing at the flag
+# Subtest: the guide's rect is clear of the phone's insets, sideways and upright, and never wider than the fallback's
+ok 212 - the guide's rect is clear of the phone's insets, sideways and upright, and never wider than the fallback's
+# Subtest: planted: a bubble placed hard against the right edge sideways stays out of the 48 px notch band with the rect; it did not without
+ok 213 - planted: a bubble placed hard against the right edge sideways stays out of the 48 px notch band with the rect; it did not without
+# Subtest: Dot's guide on Help (Easy): the ladder's move line and step line each come up once, after the double was taught
+ok 214 - Dot's guide on Help (Easy): the ladder's move line and step line each come up once, after the double was taught
+# Subtest: Dot's guide on Tips (Normal): the ladder's move line and step line each come up once, after the double was taught
+ok 215 - Dot's guide on Tips (Normal): the ladder's move line and step line each come up once, after the double was taught
+# Subtest: Quiet: no ladder line in her bubble (the step still grows and the offer still shows: the engine does those, helpLadder11.test.ts)
+ok 216 - Quiet: no ladder line in her bubble (the step still grows and the offer still shows: the engine does those, helpLadder11.test.ts)
+# Subtest: planted: the old path (her tip rules) holds the help back on Tips: not up in 5 s
+ok 217 - planted: the old path (her tip rules) holds the help back on Tips: not up in 5 s
+# Subtest: a line that is not the ladder's goes the old way
+ok 218 - a line that is not the ladder's goes the old way
+# Subtest: the engine's "passed" takes a ladder line down (DotGuide passedLine clears by the engine line's key)
+ok 219 - the engine's "passed" takes a ladder line down (DotGuide passedLine clears by the engine line's key)
+# Subtest: every clip switch is a cut: the cheer, the idles, the ouch, the step-back and the teeter each draw alone
+ok 220 - every clip switch is a cut: the cheer, the idles, the ouch, the step-back and the teeter each draw alone
+# Subtest: the hero draw never layers the plain pose under a clip (no see-through second sloth)
+ok 221 - the hero draw never layers the plain pose under a clip (no see-through second sloth)
+# Subtest: a change of swim move is a cut: one move drawn per frame, never the last one faded under the new one
+ok 222 - a change of swim move is a cut: one move drawn per frame, never the last one faded under the new one
+# Subtest: a stage left from the pause menu files what the run did, once
+ok 223 - a stage left from the pause menu files what the run did, once
+# Subtest: a run that already ended is not filed again when the stage is left
+ok 224 - a run that already ended is not filed again when the stage is left
+# Subtest: a Game Over then Continue, then the map: the left part is filed on top of the Game Over, once
+ok 225 - a Game Over then Continue, then the map: the left part is filed on top of the Game Over, once
+# Subtest: 7-7's Thorn Gate: the run that steps into it is filed once, as a stage left (things-3b)
+ok 226 - 7-7's Thorn Gate: the run that steps into it is filed once, as a stage left (things-3b)
+# Subtest: 5-M seed 1, sideways: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+ok 227 - 5-M seed 1, sideways: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+# Subtest: 5-M seed 38, sideways: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+ok 228 - 5-M seed 38, sideways: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+# Subtest: 5-M seed 75, sideways: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+ok 229 - 5-M seed 75, sideways: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+# Subtest: 5-M seed 1, upright: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+ok 230 - 5-M seed 1, upright: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+# Subtest: 5-M seed 112, upright: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+ok 231 - 5-M seed 112, upright: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+# Subtest: 5-M the hard way (upright): the chair, the silk line and a polite cup of tea each hold her a moment, cost nothing, and lead nowhere
+ok 232 - 5-M the hard way (upright): the chair, the silk line and a polite cup of tea each hold her a moment, cost nothing, and lead nowhere
+# Subtest: room 1, DON'T SIT: the soft chair holds her (no jump gets her off it), she wiggles free and is popped back the way she came; the sapling bends her onto the ledge
+ok 233 - room 1, DON'T SIT: the soft chair holds her (no jump gets her off it), she wiggles free and is popped back the way she came; the sapling bends her onto the ledge
+# Subtest: room 2, DON'T EAT: the beetle by the door eats its cake and falls asleep as she comes in; two plates, one Meeca: a cake on the far plate brings the other beetle
+ok 234 - room 2, DON'T EAT: the beetle by the door eats its cake and falls asleep as she comes in; two plates, one Meeca: a cake on the far plate brings the other beetle
+# Subtest: room 3, HANDS OFF THE SILK: the silk line holds her and drops her, never higher than she caught it; a pinecone thrown up snaps the knot and the ladder unrolls
+ok 235 - room 3, HANDS OFF THE SILK: the silk line holds her and drops her, never higher than she caught it; a pinecone thrown up snaps the knot and the ladder unrolls
+# Subtest: room 4, NO TEA. BE RUDE.: manners get a cup and a sleepy moment, the arch cannot be walked through, tea tipped from the floor sends the lift up alone (the post sets the table again), from t
+ok 236 - room 4, NO TEA. BE RUDE.: manners get a cup and a sleepy moment, the arch cannot be walked through, tea tipped from the floor sends the lift up alone (the post sets the table again), from the
+# Subtest: room 5, DON'T STOP TO LOOK: the steps show only in Flicker's light; the pit under them is soft, with a way out
+ok 237 - room 5, DON'T STOP TO LOOK: the steps show only in Flicker's light; the pit under them is soft, with a way out
+# Subtest: the carving: the circle carves only at a trunk, she cannot walk on past one she has not marked, and through the camp she tiptoes
+ok 238 - the carving: the circle carves only at a trunk, she cannot walk on past one she has not marked, and through the camp she tiptoes
+# Subtest: Easy's sparkle comes for going back and forth with nothing changing, not for standing about; Flicker's hints only when asked, a step at a time
+ok 239 - Easy's sparkle comes for going back and forth with nothing changing, not for standing about; Flicker's hints only when asked, a step at a time
+# Subtest: the trails' floor, in the engine: walking along it never gets her through a section, and hopping without climbing never gets her past a trunk
+ok 240 - the trails' floor, in the engine: walking along it never gets her through a section, and hopping without climbing never gets her past a trunk
+# Subtest: she has no leaf: a jump held all the way over a gully never glides; she drops into it, and its stairs lead back
+ok 241 - she has no leaf: a jump held all the way over a gully never glides; she drops into it, and its stairs lead back
+# Subtest: 5-M on Easy, upright: a full playthrough (the stage as Easy makes it), no heart and no life lost
+ok 242 - 5-M on Easy, upright: a full playthrough (the stage as Easy makes it), no heart and no life lost
+# Subtest: (a) the weak point's closing flicker follows the opening the run is played on, not the menu
+ok 243 - (a) the weak point's closing flicker follows the opening the run is played on, not the menu
+# Subtest: (b) the jump buffer is the run's, set by the engine as it builds the stage
+ok 244 - (b) the jump buffer is the run's, set by the engine as it builds the stage
+# Subtest: recorder 'move': the first double jump and the first bounce of a stage are 'move' with x, the next ones 'use'; a new stage starts over
+ok 245 - recorder 'move': the first double jump and the first bounce of a stage are 'move' with x, the next ones 'use'; a new stage starts over
+# Subtest: recorder 'pickup': a petal and a heart he takes, by kind and x; a heart left (full hearts) is not one
+ok 246 - recorder 'pickup': a petal and a heart he takes, by kind and x; a heart left (full hearts) is not one
+# Subtest: recorder 'dot': the line Dot really says, by its review id (old words or new), never the raw words when the review has it
+ok 247 - recorder 'dot': the line Dot really says, by its review id (old words or new), never the raw words when the review has it
+# Subtest: recorder 'softFall': Easy's put-back is noted with x (no life lost)
+ok 248 - recorder 'softFall': Easy's put-back is noted with x (no life lost)
+# Subtest: recorder 'section': a gen2 stretch in the survey's plain words, then its id; the old course's names as they are
+ok 249 - recorder 'section': a gen2 stretch in the survey's plain words, then its id; the old course's names as they are
+# Subtest: recorder 'dot': the first-run coach's line (its old words, which the review keeps as coach.run) gets its id too
+ok 250 - recorder 'dot': the first-run coach's line (its old words, which the review keeps as coach.run) gets its id too
+# Subtest: recorder versions: the 'env' and every 'gen2' moment carry the build's commit, the seed list's version and the test round
+ok 251 - recorder versions: the 'env' and every 'gen2' moment carry the build's commit, the seed list's version and the test round
+# Subtest: a drowning: the SPLASH word and its spray end at the put-back (2-2, a deep river)
+ok 252 - a drowning: the SPLASH word and its spray end at the put-back (2-2, a deep river)
+# Subtest: a pit: words and sparks from the last life end at the put-back (1-1)
+ok 253 - a pit: words and sparks from the last life end at the put-back (1-1)
+# Subtest: AABB collision correctly detects overlapping and separate rectangles
+ok 254 - AABB collision correctly detects overlapping and separate rectangles
+# Subtest: distance2D calculates exact Euclidean distance
+ok 255 - distance2D calculates exact Euclidean distance
+# Subtest: parseTouchVector accurately handles null or deadzone input
+ok 256 - parseTouchVector accurately handles null or deadzone input
+# Subtest: parseTouchVector detects angled jump, duck, and climb gestures
+ok 257 - parseTouchVector detects angled jump, duck, and climb gestures
+# Subtest: calculateDifficultyScaling correctly scales from 1-1 to 10-10
+ok 258 - calculateDifficultyScaling correctly scales from 1-1 to 10-10
+# Subtest: isObjectiveComplete checks various mission archetypes
+ok 259 - isObjectiveComplete checks various mission archetypes
+# Subtest: calculateLevelStars awards 1 to 3 stars based on performance
+ok 260 - calculateLevelStars awards 1 to 3 stars based on performance
+# Subtest: calculateHitScore awards bonus for mega punch and combo
+ok 261 - calculateHitScore awards bonus for mega punch and combo
+# Subtest: the sanctuary door only counts when his body is really at it
+ok 262 - the sanctuary door only counts when his body is really at it
+# Subtest: a sealed door stops him on its own floor only
+ok 263 - a sealed door stops him on its own floor only
+# Subtest: a climbing stage counts height climbed, not distance run along the floor
+ok 264 - a climbing stage counts height climbed, not distance run along the floor
+# Subtest: slow tip: names the app and the browser to open instead
+ok 265 - slow tip: names the app and the browser to open instead
+# Subtest: slow tip: due once, only after 15 s under 10 fps at the lightest picture; a fast spell or a sharper picture starts the count again
+ok 266 - slow tip: due once, only after 15 s under 10 fps at the lightest picture; a fast spell or a sharper picture starts the count again
+# Subtest: in the real engine every opening stays open for the reach from where he stood, plus 0.8 s to see it and 0.6 s to hit, after a wind-up
+ok 267 - in the real engine every opening stays open for the reach from where he stood, plus 0.8 s to see it and 0.6 s to hit, after a wind-up
+# diveBomb:slam: 128 times, open at least 2.77 s, needs at most 1.93 s
+# featherVolley: 55 times, open at least 3.10 s, needs at most 2.07 s
+# screech: 70 times, open at least 2.90 s, needs at most 2.40 s
+# talonRake: 19 times, open at least 2.47 s, needs at most 2.00 s
+# wingGust: 37 times, open at least 3.40 s, needs at most 2.37 s
+# skySweep: 83 times, open at least 2.47 s, needs at most 1.80 s
+# snatch:slam: 19 times, open at least 3.20 s, needs at most 2.07 s
+# snatch: 7 times, open at least 2.17 s, needs at most 1.60 s
+# 418 openings, 30 after a move that hit him (screech 4, wingGust 9, snatch:slam 2, featherVolley 2, diveBomb:slam 8, skySweep 3, talonRake 2)
+# 57 hits: diveBomb 15, her body 6, bolt/feather 20, strip/storm 14, talonRake 1, bolt/feather + bolt/feather 1
+# Subtest: in the real engine a player who dodges and hits each opening after 0.8 s wins, upright and sideways, and nothing gets stuck
+ok 268 - in the real engine a player who dodges and hits each opening after 0.8 s wins, upright and sideways, and nothing gets stuck
+# landscape: won in 26 s, hurt 0 times, 3 lives left, her bar 0/32, longest state 2.0 s
+# portrait: won in 26 s, hurt 0 times, 3 lives left, her bar 0/32, longest state 2.0 s
+# Subtest: in the real engine her hoarse head after a screech can be hit from the ground with a hop, from either side, upright and sideways
+ok 269 - in the real engine her hoarse head after a screech can be hit from the ground with a hop, from either side, upright and sideways
+# landscape, from the left: head 106..216 up, hit 0.23 s after setting off
+# landscape, from the right: head 106..216 up, hit 0.23 s after setting off
+# portrait, from the left: head 106..216 up, hit 0.23 s after setting off
+# portrait, from the right: head 106..216 up, hit 0.23 s after setting off
+# Subtest: in the real engine Dot's fight line goes when the next attack begins or a life is lost, upright and sideways
+ok 270 - in the real engine Dot's fight line goes when the next attack begins or a life is lost, upright and sideways
+# Subtest: in the real engine a 0.35 s step off the dive mark once it says GET OFF! clears it, by a rock and on open floor, upright and sideways
+ok 271 - in the real engine a 0.35 s step off the dive mark once it says GET OFF! clears it, by a rock and on open floor, upright and sideways
+# landscape, by the middle rock: stepped 98 px off the mark, clear
+# landscape, open floor, left: stepped 98 px off the mark, clear
+# landscape, open floor, right: stepped 98 px off the mark, clear
+# portrait, by the middle rock: stepped 98 px off the mark, clear
+# portrait, open floor, left: stepped 98 px off the mark, clear
+# portrait, open floor, right: stepped 98 px off the mark, clear
+# Subtest: the story is long: hundreds of pictures, ten worlds, a halfway scene in every one
+ok 272 - the story is long: hundreds of pictures, ten worlds, a halfway scene in every one
+# Subtest: every panel is well formed
+ok 273 - every panel is well formed
+# Subtest: a scene opens with a title card, and a card is only shown when the chapter changes
+ok 274 - a scene opens with a title card, and a card is only shown when the chapter changes
+# Subtest: the three acts open with their own title cards, in order
+ok 275 - the three acts open with their own title cards, in order
+# Subtest: photographs in the story are real keepsake photos
+ok 276 - photographs in the story are real keepsake photos
+# Subtest: the scenes that follow a guardian are ordered and complete
+ok 277 - the scenes that follow a guardian are ordered and complete
+# Subtest: the three Tower scenes keep Pokey out of the room
+ok 278 - the three Tower scenes keep Pokey out of the room
+# Subtest: the saved list of seen scenes survives bad data
+ok 279 - the saved list of seen scenes survives bad data
+# Subtest: the ending shows three keepsakes, plants the seeds, and keeps every other keepsake for the satchel
+ok 280 - the ending shows three keepsakes, plants the seeds, and keeps every other keepsake for the satchel
+# Subtest: the story keeps its promises: the lullaby, the letter, the bell, the seam
+ok 281 - the story keeps its promises: the lullaby, the letter, the bell, the seam
+# Subtest: the 2026-10-29 story report: slowness costs once, the motive in three layers, the reunion, the answer, Flicker
+ok 282 - the 2026-10-29 story report: slowness costs once, the motive in three layers, the reunion, the answer, Flicker
+# Subtest: boss lines are short enough to read, and Pokey never speaks for a guardian
+ok 283 - boss lines are short enough to read, and Pokey never speaks for a guardian
+# Subtest: no line of the story is said twice word for word
+ok 284 - no line of the story is said twice word for word
+# Subtest: the story files carry no stray placeholder text
+ok 285 - the story files carry no stray placeholder text
+# Subtest: the plates listed are the plates painted, and each has a floor to stand on
+ok 286 - the plates listed are the plates painted, and each has a floor to stand on
+# Subtest: the ending cards listed are the cards painted, and the finale shows each once, in order (S-7)
+ok 287 - the ending cards listed are the cards painted, and the finale shows each once, in order (S-7)
+# Subtest: every stage has a real name and line of its own (no generic mission names to fall back on, polish report ST-8)
+ok 288 - every stage has a real name and line of its own (no generic mission names to fall back on, polish report ST-8)
+# Subtest: 3-2's story rows equal the keeper's lines-3-2.md, word for word
+ok 289 - 3-2's story rows equal the keeper's lines-3-2.md, word for word
+# Subtest: 3-2's speech lines stay under 10 words (the keeper's limit for a speech box)
+ok 290 - 3-2's speech lines stay under 10 words (the keeper's limit for a speech box)
+# Subtest: every frame sits inside its atlas and no two frames overlap
+ok 291 - every frame sits inside its atlas and no two frames overlap
+# Subtest: every cast code has frames, a resting pose that exists and acts made of real frames
+ok 292 - every cast code has frames, a resting pose that exists and acts made of real frames
+# Subtest: a pose that does not exist is an error naming the choices
+ok 293 - a pose that does not exist is an error naming the choices
+# Subtest: the cast string reaches the painted figures and the speaker frames them
+ok 294 - the cast string reaches the painted figures and the speaker frames them
+# Subtest: Meeca's face busts are a portrait, change expression in a run, and speak as Meeca
+ok 295 - Meeca's face busts are a portrait, change expression in a run, and speak as Meeca
+# Subtest: the pink \#07 sheets are Meeca and the satchel sheets are Pokey
+ok 296 - the pink \#07 sheets are Meeca and the satchel sheets are Pokey
+# Subtest: the painted speaker heads point at frames that exist
+ok 297 - the painted speaker heads point at frames that exist
+# Subtest: V19b: an end higher than the route where the bough window begins passes; level or lower FAILS (planted)
+ok 298 - V19b: an end higher than the route where the bough window begins passes; level or lower FAILS (planted)
+# Subtest: the seed promise: Roll B keeps it; a seed 150 px over its ground, or with no mushroom under it, FAILS (planted)
+ok 299 - the seed promise: Roll B keeps it; a seed 150 px over its ground, or with no mushroom under it, FAILS (planted)
+# Subtest: the seed perch's low version keeps the seed's promise (the seed over the perch's top bank, past a double, its mushroom below)
+ok 300 - the seed perch's low version keeps the seed's promise (the seed over the perch's top bank, past a double, its mushroom below)
+# Subtest: what the player sees: a stage line that is a raw text id FAILS (planted); words pass
+ok 301 - what the player sees: a stage line that is a raw text id FAILS (planted); words pass
+# Subtest: what the player sees: gen2 1-1 Rolls A/B/C put words on screen, never a raw text id
+ok 302 - what the player sees: gen2 1-1 Rolls A/B/C put words on screen, never a raw text id
+# Subtest: TT4: every teach node says its line before the first piece that needs the move on Rolls A/B/C; a line moved after its block FAILS (planted)
+ok 303 - TT4: every teach node says its line before the first piece that needs the move on Rolls A/B/C; a line moved after its block FAILS (planted)
+# Subtest: every hand-directed line still matches a line of the script (a changed line would lose its direction silently)
+ok 304 - every hand-directed line still matches a line of the script (a changed line would lose its direction silently)
+# Subtest: pages keep every word, in order, and none is a wall of text
+ok 305 - pages keep every word, in order, and none is a wall of text
+# Subtest: every picture gets a sane delivery: a beat under 1.6 s, a reading pace, a camera that never zooms past the cap
+ok 306 - every picture gets a sane delivery: a beat under 1.6 s, a reading pace, a camera that never zooms past the cap
+# Subtest: a scene in one place cuts instead of blinking to black on every line
+ok 307 - a scene in one place cuts instead of blinking to black on every line
+# Subtest: the big silences are silent, and the lullaby is sung, not babbled
+ok 308 - the big silences are silent, and the lullaby is sung, not babbled
+# Subtest: the last story line, triggered one second before the door and waiting behind another card: it is on the card for its reading time before the stage clears, he stands at the door meanwhile, a
+ok 309 - the last story line, triggered one second before the door and waiting behind another card: it is on the card for its reading time before the stage clears, he stands at the door meanwhile, and
+# Subtest: the door waits for nothing it need not: with both lines long read, with the story switched off (her setting drops them), and with no card at all (RealPlay), the stage clears as he reaches t
+ok 310 - the door waits for nothing it need not: with both lines long read, with the story switched off (her setting drops them), and with no card at all (RealPlay), the stage clears as he reaches the
+# Subtest: a story close-up never draws a figure above 1.5x its cel, and never zooms out past the framing (ST-1)
+ok 311 - a story close-up never draws a figure above 1.5x its cel, and never zooms out past the framing (ST-1)
+# Subtest: the picture is raised until the ground is clear of the words box (ST-1)
+ok 312 - the picture is raised until the ground is clear of the words box (ST-1)
+# Subtest: a beaten guardian whose bottom would sit under the words box is raised just clear of it; nothing else moves
+ok 313 - a beaten guardian whose bottom would sit under the words box is raised just clear of it; nothing else moves
+# Subtest: C-01: the gate scene and the guardian card do not share a storage key
+ok 314 - C-01: the gate scene and the guardian card do not share a storage key
+# Subtest: C-04: every story flag App.tsx writes belongs to the save (a New Game clears it, a save file carries it)
+ok 315 - C-04: every story flag App.tsx writes belongs to the save (a New Game clears it, a save file carries it)
+# Subtest: C-04: a New Game plays the final guardian's whole intro again
+ok 316 - C-04: a New Game plays the final guardian's whole intro again
+# Subtest: every sloth_story_ key is built in storyFlags.ts (a builder kept anywhere else can drift off the save list)
+ok 317 - every sloth_story_ key is built in storyFlags.ts (a builder kept anywhere else can drift off the save list)
+# Subtest: C-01: an old save file that saw the gate scene does not see it again, and still gets the General's card
+ok 318 - C-01: an old save file that saw the gate scene does not see it again, and still gets the General's card
+# Subtest: C-01: a save file written now keeps the card it showed (only version-1 files are moved)
+ok 319 - C-01: a save file written now keeps the card it showed (only version-1 files are moved)
+# Subtest: C-01: a phone's own old game is moved once at launch, and the card it shows afterwards stays shown
+ok 320 - C-01: a phone's own old game is moved once at launch, and the card it shows afterwards stays shown
+# Subtest: the General says a count in words, and past ninety-nine "more than a hundred"
+ok 321 - the General says a count in words, and past ninety-nine "more than a hundred"
+# Subtest: the General counts the falls only once there are any, at the gates and before the fight (not on a retry)
+ok 322 - the General counts the falls only once there are any, at the gates and before the fight (not on a retry)
+# Subtest: the world notices: Dot knows about the soup only if the World 6 note was found
+ok 323 - the world notices: Dot knows about the soup only if the World 6 note was found
+# Subtest: the soldiers come back at the gates, and the finale pays off the pocket and the snail
+ok 324 - the soldiers come back at the gates, and the finale pays off the pocket and the snail
+# Subtest: Dot's pocket is in the 6th stage of Worlds 4 to 9, and nowhere else
+ok 325 - Dot's pocket is in the 6th stage of Worlds 4 to 9, and nowhere else
+# Subtest: the journal has a line for every world, written as each guardian falls
+ok 326 - the journal has a line for every world, written as each guardian falls
+# Subtest: every life lost is counted for the General, across stages
+ok 327 - every life lost is counted for the General, across stages
+# Subtest: the Under the Ruins note crosses out "I'm fine" like her World 7 note, and pays off at tea
+ok 328 - the Under the Ruins note crosses out "I'm fine" like her World 7 note, and pays off at tea
+# Subtest: engineGuideLine: a story line the stage's data lays waits as the stage's own teach line does and is marked laid; a race's end keeps its 9 s and is not
+ok 329 - engineGuideLine: a story line the stage's data lays waits as the stage's own teach line does and is marked laid; a race's end keeps its 9 s and is not
+# Subtest: the says row, normal, Help: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+ok 330 - the says row, normal, Help: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+# Subtest: the says row, normal, Tips: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+ok 331 - the says row, normal, Tips: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+# Subtest: the says row, normal, Skip tips: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+ok 332 - the says row, normal, Skip tips: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+# Subtest: the says row, easy, Help: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+ok 333 - the says row, easy, Help: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+# Subtest: the says row, easy, Tips: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+ok 334 - the says row, easy, Tips: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+# Subtest: the says row, easy, Skip tips: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+ok 335 - the says row, easy, Skip tips: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+# Subtest: a giant's look-back is a moment the camera shows: an aside said as it walks does not come up over the look, the tell or the stamp, and is said after (Normal and Easy)
+ok 336 - a giant's look-back is a moment the camera shows: an aside said as it walks does not come up over the look, the tell or the stamp, and is said after (Normal and Easy)
+# Subtest: a line the stage lays goes before an aside and plain information waiting with it; the card up has its whole reading time first, and no more
+ok 337 - a line the stage lays goes before an aside and plain information waiting with it; the card up has its whole reading time first, and no more
+# Subtest: the same three behind a card with NO laid line among them: nothing changed, the card up stays its 3x and the plain information is next
+ok 338 - the same three behind a card with NO laid line among them: nothing changed, the card up stays its 3x and the plain information is next
+# Subtest: a must-know card (the locked exit) and a warning do not give way to it: it waits for them, and is said after
+ok 339 - a must-know card (the locked exit) and a warning do not give way to it: it waits for them, and is said after
+# Subtest: the stage's own teach line waiting with it still goes first (a lesson before the story)
+ok 340 - the stage's own teach line waiting with it still goes first (a lesson before the story)
+# Subtest: a line the stage lays that is said DURING a moment the camera shows waits for it and is shown a breath after it ends, however long the moment (60 s of wait, as a teach line has)
+ok 341 - a line the stage lays that is said DURING a moment the camera shows waits for it and is shown a breath after it ends, however long the moment (60 s of wait, as a teach line has)
+# Subtest: the camera starts on its first shot, ends on its last, and holds it
+ok 342 - the camera starts on its first shot, ends on its last, and holds it
+# Subtest: a pose timeline switches frames on time and carries offsets forward
+ok 343 - a pose timeline switches frames on time and carries offsets forward
+# Subtest: a walk loops its frames at the given rate and a flip is remembered
+ok 344 - a walk loops its frames at the given rate and a flip is remembered
+# Subtest: before its first key an actor shows that first key
+ok 345 - before its first key an actor shows that first key
+# Subtest: shake and flash only act inside their moment and fade out
+ok 346 - shake and flash only act inside their moment and fade out
+# Subtest: the style check sees the whole script
+ok 347 - the style check sees the whole script
+# Subtest: no semicolons, spaced hyphens, or the single ellipsis character
+ok 348 - no semicolons, spaced hyphens, or the single ellipsis character
+# Subtest: no line opens on an ellipsis, and none hides one at the start of a sentence
+ok 349 - no line opens on an ellipsis, and none hides one at the start of a sentence
+# Subtest: an em dash only cuts speech off: never a space before it
+ok 350 - an em dash only cuts speech off: never a space before it
+# Subtest: notes are signed "Love, M.", never with a dash and an initial
+ok 351 - notes are signed "Love, M.", never with a dash and an initial
+# Subtest: a comma comes between "said" and the words said
+ok 352 - a comma comes between "said" and the words said
+# Subtest: no doubled marks
+ok 353 - no doubled marks
+# Subtest: stage missions end on a period
+ok 354 - stage missions end on a period
+# Subtest: story tip 1: a world's story tip is laid with its speaker (2-5's 'quiet', marked in its kit since R-165.412); others are not
+ok 355 - story tip 1: a world's story tip is laid with its speaker (2-5's 'quiet', marked in its kit since R-165.412); others are not
+# Subtest: story tip 2: the engine says a story hint with its speaker, and it is heard on Tips and Help defaults; a plain hint is dropped on Tips
+ok 356 - story tip 2: the engine says a story hint with its speaker, and it is heard on Tips and Help defaults; a plain hint is dropped on Tips
+# Subtest: letters appear in order, 26 ms apart unless a breath is due
+ok 357 - letters appear in order, 26 ms apart unless a breath is due
+# Subtest: a sentence end and an ellipsis each leave a beat, a plain letter does not
+ok 358 - a sentence end and an ellipsis each leave a beat, a plain letter does not
+# Subtest: an abbreviation-free decimal or a trailing quote does not stall, and a leading ellipsis hesitates once
+ok 359 - an abbreviation-free decimal or a trailing quote does not stall, and a leading ellipsis hesitates once
+# Subtest: every panel finishes typing within a sane time
+ok 360 - every panel finishes typing within a sane time
+# Subtest: stuck-helper: three single jumps at a tall wall, landing where they began, and Dot speaks once (once her line is shown)
+ok 361 - stuck-helper: three single jumps at a tall wall, landing where they began, and Dot speaks once (once her line is shown)
+# Subtest: stuck-helper: a line Dot never showed (her setting dropped it) is not told: three more failed jumps ask again (audit C-03)
+ok 362 - stuck-helper: a line Dot never showed (her setting dropped it) is not told: three more failed jumps ask again (audit C-03)
+# Subtest: stuck-helper: jumps with no wall ahead, or that use the second jump, or that get up, never count
+ok 363 - stuck-helper: jumps with no wall ahead, or that use the second jump, or that get up, never count
+# Subtest: the court's lianas keep the bar after a flag resume, on the toy's real row; RED with the liana clock shifted 0.3 s
+ok 364 - the court's lianas keep the bar after a flag resume, on the toy's real row; RED with the liana clock shifted 0.3 s
+# Subtest: every rolled tip carries its section band, and the band holds the socket it stands on (every gen2 stage, layout 1, both settings)
+ok 365 - every rolled tip carries its section band, and the band holds the socket it stands on (every gen2 stage, layout 1, both settings)
+# Subtest: 1-4 (a climbing stage): x alone said all four teach lines on the start floor in 3 s; the bands say none there (planted: bands off)
+ok 366 - 1-4 (a climbing stage): x alone said all four teach lines on the start floor in 3 s; the bands say none there (planted: bands off)
+# Subtest: 1-1: every tip fires at the same frame with its band as by x alone (the first-timer's run, Normal and Easy)
+ok 367 - 1-1: every tip fires at the same frame with its band as by x alone (the first-timer's run, Normal and Easy)
+# Subtest: 1-2: every tip fires at the same frame with its band as by x alone (the first-timer's run, Normal and Easy)
+ok 368 - 1-2: every tip fires at the same frame with its band as by x alone (the first-timer's run, Normal and Easy)
+# Subtest: 1-5: every tip fires at the same frame with its band as by x alone (the first-timer's run, Normal and Easy)
+ok 369 - 1-5: every tip fires at the same frame with its band as by x alone (the first-timer's run, Normal and Easy)
+# Subtest: the tip verdict: no rolled stage misses (every stage, layouts 1-2, both settings); 1-4 by x alone and a teach after its first showing fail by name (planted)
+ok 370 - the tip verdict: no rolled stage misses (every stage, layouts 1-2, both settings); 1-4 by x alone and a teach after its first showing fail by name (planted)
+# Subtest: 3-1 (a down tower): Dot's 'Then drop!' tip goes once he stands on the ground under its section's band, never while he is in it
+ok 371 - 3-1 (a down tower): Dot's 'Then drop!' tip goes once he stands on the ground under its section's band, never while he is in it
+# Subtest: a directed victory still says every line of the boss's own defeat dialogue, in order
+ok 372 - a directed victory still says every line of the boss's own defeat dialogue, in order
+# Subtest: every directed victory panel has a camera, in-bounds actors, and ordered pose timelines
+ok 373 - every directed victory panel has a camera, in-bounds actors, and ordered pose timelines
+# Subtest: worlds without a directed victory keep the plain card
+ok 374 - worlds without a directed victory keep the plain card
+# tests 374
+# suites 0
+# pass 374
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 133938.64269
+EXIT 0 (the full TAP output, 103 KB, was cut to its ok / not ok lines and its counts)

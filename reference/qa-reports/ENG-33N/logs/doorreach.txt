@@ -1,0 +1,76 @@
+the reach: 102 stages built on both settings; 12 lay a story line: 1-2, 1-7, 1-8, 1-9, 2-1, 2-2, 2-4, 2-5, 2-6, 2-7, 3-2, 3-3
+  1-2 normal: the door at x 29797; Dot at x 15720 (14077 px short of the door, reads in 4.5 s) "There's something down by the roots..."
+  1-2 easy: the door at x 30983; Dot at x 16138 (14845 px short of the door, reads in 4.5 s) "There's something down by the roots..."
+  1-7 normal: the door at x 33841; Dot at x 820 (33021 px short of the door, reads in 8.0 s) "That's MY bush, dent and all! And that f"; Dot at x 32820 (1021 px short of the door, reads in 7.5 s) "Her mark! She walked right past my bush "
+  1-7 easy: the door at x 32452; Dot at x 820 (31632 px short of the door, reads in 8.0 s) "That's MY bush, dent and all! And that f"; Dot at x 31383 (1069 px short of the door, reads in 7.5 s) "Her mark! She walked right past my bush "
+  1-8 normal: the door at x 37060; Dot at x 36025 (1035 px short of the door, reads in 6.0 s) "Her mark! And those coils ahead... the b"
+  1-8 easy: the door at x 37192; Dot at x 36109 (1083 px short of the door, reads in 6.0 s) "Her mark! And those coils ahead... the b"
+  1-9 normal: the door at x 28465; Dot at x 27157 (1308 px short of the door, reads in 6.0 s) "Her mark! Her trail runs down to that ri"
+  1-9 easy: the door at x 28660; Dot at x 27304 (1356 px short of the door, reads in 6.0 s) "Her mark! Her trail runs down to that ri"
+  2-1 normal: the door at x 32885; Dot at x 829 (32056 px short of the door, reads in 6.0 s) "The trees just stop! The river's our roa"; Dot at x 32345 (540 px short of the door, reads in 5.0 s) "Her mark, right on the village gate!"; Dot at x 31748 (1137 px short of the door, reads in 6.0 s) "A whole village of sloths! They're all s"
+  2-1 easy: the door at x 33517; Dot at x 829 (32688 px short of the door, reads in 6.0 s) "The trees just stop! The river's our roa"; Dot at x 32958 (559 px short of the door, reads in 5.0 s) "Her mark, right on the village gate!"; Dot at x 32332 (1185 px short of the door, reads in 6.0 s) "A whole village of sloths! They're all s"
+  2-2 normal: the door at x 31739; Dot at x 10231 (21508 px short of the door, reads in 5.0 s) "Sit tight! The pads come back up."; Pokey at x 24545 (7194 px short of the door, reads in 4.5 s) "Finally. Somewhere I can stand still."; Dot at x 25411 (6328 px short of the door, reads in 5.5 s) "Crown petals! The king only wants the be"; Dot at x 31205 (534 px short of the door, reads in 6.0 s) "Enough for a crown! The king will be thr"
+  2-2 easy: the door at x 32362; Dot at x 10302 (22060 px short of the door, reads in 5.0 s) "Sit tight! The pads come back up."; Pokey at x 24976 (7386 px short of the door, reads in 4.5 s) "Finally. Somewhere I can stand still."; Dot at x 25844 (6518 px short of the door, reads in 5.5 s) "Crown petals! The king only wants the be"; Dot at x 31808 (554 px short of the door, reads in 6.0 s) "Enough for a crown! The king will be thr"
+  2-4 normal: the door at x 30471; Pokey at x 28985 (1486 px short of the door, reads in 5.5 s) "So this is what Dot sees all day."
+  2-4 easy: the door at x 30730; Pokey at x 29150 (1580 px short of the door, reads in 5.5 s) "So this is what Dot sees all day."
+  2-5 normal: the door at x 28457; Dot at x 26988 (1469 px short of the door, reads in 5.0 s) "Shh. Hear that? Just the river again."
+  2-5 easy: the door at x 28684; Dot at x 27124 (1560 px short of the door, reads in 5.0 s) "Shh. Hear that? Just the river again."
+  2-6 normal: the door at x 650; Pokey at x 1287 (-637 px short of the door, reads in 5.5 s) "Look at it all. Didn't lift a claw."
+  2-6 easy: the door at x 686; Pokey at x 851 (-165 px short of the door, reads in 5.5 s) "Look at it all. Didn't lift a claw."
+  2-7 normal: the door at x 260; Dot at x 5115 (-4855 px short of the door, reads in 6.0 s) "He's handed us the post! One for every d"; Dot at x 5562 (-5302 px short of the door, reads in 6.0 s) "From the weir, he'll race us home by boa"
+  2-7 easy: the door at x 260; Dot at x 5553 (-5293 px short of the door, reads in 6.0 s) "He's handed us the post! One for every d"; Dot at x 6000 (-5740 px short of the door, reads in 6.0 s) "From the weir, he'll race us home by boa"
+  3-2 normal: the door at x 16810; Dot at x 3600 (13210 px short of the door, reads in 6.0 s) "Her note! Too dark for me. You read it."
+  3-2 easy: the door at x 16810; Dot at x 3600 (13210 px short of the door, reads in 6.0 s) "Her note! Too dark for me. You read it."
+  3-3 normal: the door at x 15100; Dot at x 2450 (12650 px short of the door, reads in 5.0 s) "I'm not hiding. I'm keeping you warm."; Dot at x 5960 (9140 px short of the door, reads in 5.5 s) "It's bigger with my eyes open. I checked"; Dot at x 13490 (1610 px short of the door, reads in 6.0 s) "Pokey... it's a sloth. A really, really "; Pokey at x 13590 (1510 px short of the door, reads in 4.5 s) "Standing still runs in the family."
+  3-3 easy: the door at x 15100; Dot at x 2450 (12650 px short of the door, reads in 5.0 s) "I'm not hiding. I'm keeping you warm."; Dot at x 5960 (9140 px short of the door, reads in 5.5 s) "It's bigger with my eyes open. I checked"; Dot at x 13490 (1610 px short of the door, reads in 6.0 s) "Pokey... it's a sloth. A really, really "; Pokey at x 13590 (1510 px short of the door, reads in 4.5 s) "Standing still runs in the family."
+1-2 normal EXPERT: to the shrine 10/10; THE DOOR WAITS on 0/10
+1-2 normal ADULT: to the shrine 10/10; THE DOOR WAITS on 0/10
+1-2 easy MIDDLE: to the shrine 10/10; THE DOOR WAITS on 0/10
+1-2 easy KID: to the shrine 10/10; THE DOOR WAITS on 0/10
+1-7 normal EXPERT: to the shrine 10/10; THE DOOR WAITS on 10/10, longest 4.0 s (seed 1); owed at the door: "Her mark! She walked right past my bush " x10
+1-7 normal ADULT: to the shrine 10/10; THE DOOR WAITS on 10/10, longest 4.0 s (seed 1); owed at the door: "Her mark! She walked right past my bush " x10
+1-7 easy MIDDLE: to the shrine 10/10; THE DOOR WAITS on 10/10, longest 3.7 s (seed 10); owed at the door: "Her mark! She walked right past my bush " x10
+1-7 easy KID: to the shrine 10/10; THE DOOR WAITS on 10/10, longest 3.8 s (seed 1); owed at the door: "Her mark! She walked right past my bush " x10
+1-8 normal EXPERT: to the shrine 10/10; THE DOOR WAITS on 9/10, longest 2.4 s (seed 10); owed at the door: "Her mark! And those coils ahead... the b" x9
+1-8 normal ADULT: to the shrine 10/10; THE DOOR WAITS on 10/10, longest 2.5 s (seed 4); owed at the door: "Her mark! And those coils ahead... the b" x10
+1-8 easy MIDDLE: to the shrine 10/10; THE DOOR WAITS on 8/10, longest 1.9 s (seed 7); owed at the door: "Her mark! And those coils ahead... the b" x8
+1-8 easy KID: to the shrine 10/10; THE DOOR WAITS on 10/10, longest 2.3 s (seed 3); owed at the door: "Her mark! And those coils ahead... the b" x10
+1-9 normal EXPERT: to the shrine 10/10; THE DOOR WAITS on 4/10, longest 1.0 s (seed 6); owed at the door: "Her mark! Her trail runs down to that ri" x4
+1-9 normal ADULT: to the shrine 10/10; THE DOOR WAITS on 10/10, longest 1.2 s (seed 5); owed at the door: "Her mark! Her trail runs down to that ri" x10
+1-9 easy MIDDLE: to the shrine 10/10; THE DOOR WAITS on 3/10, longest 0.1 s (seed 3); owed at the door: "Her mark! Her trail runs down to that ri" x3
+1-9 easy KID: to the shrine 10/10; THE DOOR WAITS on 9/10, longest 0.9 s (seed 1); owed at the door: "Her mark! Her trail runs down to that ri" x9
+2-1 normal EXPERT: to the shrine 10/10; THE DOOR WAITS on 10/10, longest 7.3 s (seed 1); owed at the door: "A whole village of sloths! They're all s" x9, "Her mark, right on the village gate!" x10
+2-1 normal ADULT: to the shrine 10/10; THE DOOR WAITS on 10/10, longest 7.7 s (seed 6); owed at the door: "A whole village of sloths! They're all s" x10, "Her mark, right on the village gate!" x10
+2-1 easy MIDDLE: to the shrine 10/10; THE DOOR WAITS on 10/10, longest 6.7 s (seed 6); owed at the door: "A whole village of sloths! They're all s" x7, "Her mark, right on the village gate!" x10
+2-1 easy KID: to the shrine 10/10; THE DOOR WAITS on 10/10, longest 7.5 s (seed 4); owed at the door: "A whole village of sloths! They're all s" x10, "Her mark, right on the village gate!" x10
+2-2 normal EXPERT: to the shrine 10/10; THE DOOR WAITS on 10/10, longest 4.2 s (seed 1); owed at the door: "Enough for a crown! The king will be thr" x10
+2-2 normal ADULT: to the shrine 10/10; THE DOOR WAITS on 10/10, longest 4.2 s (seed 1); owed at the door: "Enough for a crown! The king will be thr" x10
+2-2 easy MIDDLE: to the shrine 10/10; THE DOOR WAITS on 10/10, longest 4.0 s (seed 9); owed at the door: "Enough for a crown! The king will be thr" x10
+2-2 easy KID: to the shrine 10/10; THE DOOR WAITS on 10/10, longest 4.2 s (seed 2); owed at the door: "Enough for a crown! The king will be thr" x10
+2-4 normal EXPERT: to the shrine 10/10; THE DOOR WAITS on 1/10, longest 0.2 s (seed 10); owed at the door: "So this is what Dot sees all day." x1
+2-4 normal ADULT: to the shrine 10/10; THE DOOR WAITS on 10/10, longest 0.3 s (seed 1); owed at the door: "So this is what Dot sees all day." x10
+2-4 easy MIDDLE: to the shrine 10/10; THE DOOR WAITS on 0/10
+2-4 easy KID: to the shrine 10/10; THE DOOR WAITS on 0/10
+2-5 normal EXPERT: to the shrine 10/10; THE DOOR WAITS on 0/10
+2-5 normal ADULT: to the shrine 10/10; THE DOOR WAITS on 0/10
+2-5 easy MIDDLE: to the shrine 10/10; THE DOOR WAITS on 0/10
+2-5 easy KID: to the shrine 10/10; THE DOOR WAITS on 0/10
+2-6 normal EXPERT: to the shrine 10/10; THE DOOR WAITS on 0/10
+2-6 normal ADULT: to the shrine 10/10; THE DOOR WAITS on 0/10
+2-6 easy MIDDLE: to the shrine 10/10; THE DOOR WAITS on 0/10
+2-6 easy KID: to the shrine 10/10; THE DOOR WAITS on 0/10
+2-7 normal EXPERT: to the shrine 10/10; THE DOOR WAITS on 0/10
+2-7 normal ADULT: to the shrine 10/10; THE DOOR WAITS on 0/10
+2-7 easy MIDDLE: to the shrine 10/10; THE DOOR WAITS on 0/10
+2-7 easy KID: to the shrine 10/10; THE DOOR WAITS on 0/10
+3-2 normal EXPERT: to the shrine 10/10; THE DOOR WAITS on 0/10
+3-2 normal ADULT: to the shrine 10/10; THE DOOR WAITS on 0/10
+3-2 easy MIDDLE: to the shrine 10/10; THE DOOR WAITS on 0/10
+3-2 easy KID: to the shrine 10/10; THE DOOR WAITS on 0/10
+3-3 normal EXPERT: to the shrine 10/10; THE DOOR WAITS on 5/10, longest 0.8 s (seed 9); owed at the door: "Standing still runs in the family." x5
+3-3 normal ADULT: to the shrine 10/10; THE DOOR WAITS on 10/10, longest 0.4 s (seed 2); owed at the door: "Standing still runs in the family." x10
+3-3 easy MIDDLE: to the shrine 10/10; THE DOOR WAITS on 2/10, longest 1.3 s (seed 10); owed at the door: "Standing still runs in the family." x2
+3-3 easy KID: to the shrine 10/10; THE DOOR WAITS on 9/10, longest 0.4 s (seed 5); owed at the door: "Standing still runs in the family." x9
+
+the door waits somewhere on 26 of 48 stage-setting-bot rows (a floor: her own cards are not in this queue; seeds 1-10)
+EXIT 0

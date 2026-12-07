@@ -1,0 +1,105 @@
+# ENG-33N: a stage's last story line is never lost at the exit
+
+Engine builder: ENG-33K's session. Brief: `reference/handoffs/briefs-1207/eng-33n.txt` (lead's branch, 0bbadcc38), with the lead's
+two messages of the same morning: build on `t-eng-33k` (the freeze lifted: 3-3's release merges the level branch by hash), and add
+THE REACH to the bar. Every line is CHECKED by me unless it says REPORTED.
+
+## FOR THE LEAD FIRST: THE REACH (it is wider than 3-3)
+Twelve stages lay a story line, not two: 1-2, 1-7, 1-8, 1-9, 2-1, 2-2, 2-4, 2-5, 2-6, 2-7, 3-2, 3-3. On six of them besides 3-3 a
+fast player reaches the door while a line is still under its reading time, so **the door will now wait on shipped World 1 and 2
+stages too.** Headless scan (`tools/engine/doorreach.ts`, the fastest bots of each setting, seeds 1-10, her real queue beside the
+engine; a FLOOR: her own asides and lessons are not in that queue, and on the page a card of hers that is up first makes it longer):
+
+| Stage | Normal (EXPERT / ADULT): runs the door waits on, longest | Easy (MIDDLE / KID) | The line(s) owed at the door |
+|---|---|---|---|
+| 2-1 | 10/10, 7.3 s / 10/10, 7.7 s | 10/10, 6.7 s / 10/10, 7.5 s | "A whole village of sloths! ..." and "Her mark, right on the village gate!" (540 px short of the door) |
+| 2-2 | 10/10, 4.2 s / 10/10, 4.2 s | 10/10, 4.0 s / 10/10, 4.2 s | "Enough for a crown! The king will be ..." |
+| 1-7 | 10/10, 4.0 s / 10/10, 4.0 s | 10/10, 3.7 s / 10/10, 3.8 s | "Her mark! She walked right past my bush ..." (1,021 px short, reads in 7.5 s) |
+| 1-8 | 9/10, 2.4 s / 10/10, 2.5 s | 8/10, 1.9 s / 10/10, 2.3 s | "Her mark! And those coils ahead ..." |
+| 1-9 | 4/10, 1.0 s / 10/10, 1.2 s | 3/10, 0.1 s / 9/10, 0.9 s | "Her mark! Her trail runs down to that ..." |
+| 3-3 | 5/10, 0.8 s / 10/10, 0.4 s | 2/10, 1.3 s / 9/10, 0.4 s | "Standing still runs in the family." |
+| 2-4 | 1/10, 0.2 s / 10/10, 0.3 s | 0/10 / 0/10 | "So this is what Dot sees all day." |
+| 1-2, 2-5, 2-6, 2-7, 3-2 | never (0/10 on all four bots) | never | 3-2's note line is 13,210 px short of its door: no wait |
+
+Read it with this: **today the door already holds 1.9 s** (his cheer, on by default), and the story wait runs over that same time,
+so what a player gains in standing is the wait less 1.9 s: about 2 s on 1-7 and 2-2, under 1 s on 1-8, nothing on 1-9, 3-3's floor
+and 2-4, and about 5.5 s on 2-1. On those stages today the Stage Cleared card CUTS that line for the same fast player (worked out
+from the scan, not played on the page: on 1-7 the card would come about 5.5 s into a 7.5 s line). The fix gives the line its time; a tap on the card ends the wait at once. Whether 2-1's
+7.7 s is right for a World 2 door is the lead's and Matt's call (its two lines sit 540 and 1,137 px from the door: a level lever
+exists there, for a later job). Log: `logs/doorreach.txt`.
+
+## What happens NOW at the door (the brief's first question), on the real page
+`tools/engine/doorpage.mjs` (new): the dev server at phone size, the real DotGuide, the words read off the bubble, the Stage
+Cleared card as the page shows it. A fast player: stood 150 px short of the stage's last-but-one story line for 2 s, then 285 px/s
+straight to the open door. Scratch worktree = 89f81a1e3 + origin/t-direct-33s 289a5417c, never pushed. `logs/doorpage-BEFORE.txt`.
+- **A story line still waiting in her queue is DROPPED.** Never on the card, not on the clear screen, not half-shown. Pokey's
+  "Standing still runs in the family." was never on the card in 4 of 4 runs (Normal Tips, Normal Skip tips, Easy Help, Easy Skip
+  tips).
+- **A story line that is up is CUT by the Stage Cleared card.** Dot's reveal line (reads in 6.0 s) was up 2.3 s on Normal Tips,
+  0.3 s on Normal Skip tips, 2.8 s on Easy Help.
+- The stage clears 1.9 s after he touches the door (the cheer), whatever is owed.
+
+## The cure, and why this one
+**At the open door, the stage won, the clear waits while a story line the stage's data laid is still owed.** He stands at the door,
+nothing hurts him, the stage plays on round him, and the Stage Cleared card comes when her guide reports the line done.
+- Why wait, and not "show the last line at once at the door": shown at once it still needs its reading time before the clear, so
+  the door waits either way; and jumping the queue would cut the card that is up, which is the same loss one line earlier.
+- "Done" is her guide's report, in the engine's own words: on the card for its reading time, OR never to be shown (her setting
+  dropped it, its speaker is away), OR gone from her queue (tapped away, taken down). So a tap ends the wait, and a dropped line
+  holds nothing.
+- A 20 s cap is the fail-safe (a report that never comes cannot hold the door). No run above reached it.
+- The run's time and stars are taken at the door: the wait is not the player's.
+- With no card at all (RealPlay: the bots, the tools, the tests) every line is done at once: **headless runs never wait**, so no
+  bot timing, calibration or roll moved.
+
+## What changed
+- `src/game/engine.ts`: `laidOwed` and `storyAtDoor` (10060-10071), set in `guide` (10054), cleared by her report in `takeShown`
+  (5529); the door's wait beside the cheer hold (3791-3802); `damagePlayer` does nothing while the door waits (5898);
+  `STORY_DOOR_MAX_S = 20` (496); the run's time from `doorAt`.
+- `src/game/guideShown.ts`: `guideDone` / `takeGuideDone` (36).
+- `src/game/dotSay.ts`: reports a laid line done (74, 85-92).
+- `src/components/dot/DotGuide.tsx` (333) and `src/game/realPlay.ts` (178): one line each.
+- `src/game/storyDoor.test.ts` (new), `tools/engine/doorpage.mjs` (new), `tools/engine/doorreach.ts` (new).
+No line's words, no timing of any line before the door, no level data and no test's bar was touched.
+
+**The page caught my first try.** I kept him safe at the door with his hurt blink. Her guide's clock stands still while he blinks,
+so no line ever came up and the door waited out its whole 20 s cap (`logs/doorpage-AFTER-first-try-hurt-blink.txt`). It is now a
+plain flag the damage routine reads, and the headless test's guide holds its clock while he blinks, as the real one does, so that
+mistake is red there too.
+
+## The proof (clean worktrees of the head's code, 3f2b8868; logs in `logs/`)
+| Item | Result | Log |
+|---|---|---|
+| The page, BEFORE (base + 3-3) | 4 of 4 runs: the last line NEVER ON THE CARD; FAIL: 4 faults | doorpage-BEFORE.txt |
+| The page, AFTER (the fix + 3-3): Normal Tips, Normal Skip tips, Easy Help, Easy Skip tips | 4 of 4: Dot's line up 6.9 s, then Pokey's line up 4.5 s (its reading time), then the Stage Cleared card; at the door 11.0, 12.0, 10.8, 12.0 s; PASS | doorpage-AFTER.txt |
+| The test, on the fix: storyDoor.test.ts (a line triggered 1 s before the door, queued behind another; Normal and Easy, Tips and Skip tips; and the three cases where the door must not wait) | tests 2, pass 2, fail 0 (inside the 374 below) | story-tip-exit-tests.txt |
+| The test, with the plant (the door's wait taken out of engine.ts) | RED: tests 2, pass 1, fail 1: "normal, Tips: the last line was on the card 0.00 s before the clear; it reads in 8.0 s" | plant-storyDoor.txt |
+| The story, tip, guide and exit/clear test files whole (storyDoor, dot*, story*, *Tip*, helpLadderGuide, guideInsets, respawnClears, victoryScenes, findHints, stuckHelper, recorderMoments, rules, heroClipsCut, and the eleven others that touch the clear or the shown reports) | tests 374, pass 374, fail 0 | story-tip-exit-tests.txt (cut to its ok lines and counts) |
+| gaitBots.test.ts whole | tests 11, pass 11, fail 0 | gaitBots.txt |
+| tsc; generalitycheck | EXIT 0; PASS (26 literals, 26 known) | tsc.txt, generality.txt |
+| 3-3 merged: castBots, seeds 1-40, both settings | 9 rows, each PASS 40/40: 360/360; hits 0, lives 0, under the floor 0 | castBots-3-3.txt |
+| 3-3 merged: directLevel33.test.ts whole | tests 16, pass 16, fail 0 | directLevel33.txt |
+| 3-3 merged: sayspage, Normal and Easy, default and Skip tips | PASS, 4 of 4 runs: he walked to the end, misses 0, feet on him 0, and every story line the stage lays came up on the card (Pokey's 7.5, 10.8, 8.7 and 10.8 s after it was said) | sayspage-3-3.txt |
+| The lock (16 layouts x both settings), head against 34c13cfa0's run | base 3264 builds, head 3264 builds of 102 stages; 3264 the same; stages moved: 0 | lock-head.txt, lock-compare.txt |
+| THE REACH | the table at the top | doorreach.txt |
+
+The page's 11-12 s at 3-3's door is the harshest case (he out-runs both cards, and a card of hers was up first); the lead ruled it
+acceptable (9:08 AM message: the card is up, a tap ends it). The reach scan's 3-3 floor is 0.4-1.3 s for bots that follow the giant
+out at its own pace.
+
+NOT RUN: the draw check and clipcheck (nothing new is drawn; no screen changed); tierBots (headless runs never wait; 1-1 lays no
+story line); the full test set.
+
+## Found, not mine
+- **The reach itself**: on 1-7, 1-8, 2-1 and 2-2 the Stage Cleared card has been cutting a story line for fast players since those
+  stages shipped. Not a fault of this job; this job is what stops it.
+- `doorreach.ts` is a floor. For a stage the lead cares about, `node tools/engine/doorpage.mjs <stage>` gives the page's own
+  number in about 2 minutes.
+
+## Learned
+- A cure that waits on her guide must be proven on the page: three of her rules (her clock holds while he blinks hurt; a card
+  waits for a tap on a new phone; her own asides share the queue) are not in any headless model until someone puts them there.
+- Ask "where else does this data exist" before believing a fix is for one level: `story` lines were on twelve stages, not two.
+
+## Hours and cost
+Start 8:54 AM ET Mon 12-07 (TZ date); the report written 9:21 AM ET. One session, no helpers.

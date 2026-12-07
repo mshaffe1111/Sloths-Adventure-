@@ -1,0 +1,66 @@
+
+3-3 normal its default (Tips): he reached the door at 8.07 s; the stage cleared at 10 s of game time (1.9 s at the door); the Stage Cleared card was on the page 10 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+      1.03    1.01  "DotToo dark? Stand still. The glowworms will wake.Skip tips"
+      1.63    1.62  "Dot+1Too dark? Stand still. The glowworms will wake.Skip tips"
+      2.57    2.56  "Dot+2Too dark? Stand still. The glowworms will wake.Skip tips"
+      2.93    2.91  "Dot+3Too dark? Stand still. The glowworms will wake.Skip tips"
+       3.7    3.69  "Dot+4Too dark? Stand still. The glowworms will wake.Skip tips"
+       4.6     4.6  "Dot+3Too dark? Stand still. The glowworms will wake.Skip tips"
+      7.47    7.44  (no card)
+      7.77    7.74  "DotPokey... it's a sloth. A really, really big sloth."
+      8.37    8.35  "Dot+2Pokey... it's a sloth. A really, really big sloth."
+       9.9    9.89  "Dot+3Pokey... it's a sloth. A really, really big sloth."
+        10      10  (no card)
+        10      10  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 2 lines, 2 of them story lines the stage lays:
+    Dot at 2.57 s (x 13498): "Pokey... it's a sloth. A really, really big sloth." (reads in 6.0 s) -> ON THE CARD at 7.77 s, for 2.3 s before it was taken down or covered
+    Pokey at 2.9 s (x 13593): "Standing still runs in the family." (reads in 4.5 s) -> NEVER ON THE CARD  [THE LAST LINE: LOST OR CUT SHORT]
+
+3-3 normal Skip tips: he reached the door at 8.07 s; the stage cleared at 10 s of game time (1.9 s at the door); the Stage Cleared card was on the page 10 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+       1.6     1.6  "Dot pats her pouch again. She does that whenever it gets darker."
+      2.57    2.55  "+1Dot pats her pouch again. She does that whenever it gets darker."
+       2.9    2.88  "+2Dot pats her pouch again. She does that whenever it gets darker."
+      9.43    9.41  (no card)
+      9.73    9.71  "DotPokey... it's a sloth. A really, really big sloth."
+        10      10  (no card)
+        10      10  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 2 lines, 2 of them story lines the stage lays:
+    Dot at 2.57 s (x 13498): "Pokey... it's a sloth. A really, really big sloth." (reads in 6.0 s) -> ON THE CARD at 9.73 s, for 0.3 s before it was taken down or covered
+    Pokey at 2.9 s (x 13593): "Standing still runs in the family." (reads in 4.5 s) -> NEVER ON THE CARD  [THE LAST LINE: LOST OR CUT SHORT]
+
+3-3 easy its default (Help): he reached the door at 8.07 s; the stage cleared at 10 s of game time (1.9 s at the door); the Stage Cleared card was on the page 10 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+      0.43    0.41  "DotToo dark? Stand still. The glowworms will wake.Skip tips"
+      1.03    1.02  "Dot+1Too dark? Stand still. The glowworms will wake.Skip tips"
+      2.57    2.56  "Dot+2Too dark? Stand still. The glowworms will wake.Skip tips"
+       2.9    2.89  "Dot+3Too dark? Stand still. The glowworms will wake.Skip tips"
+      3.73    3.71  "Dot+4Too dark? Stand still. The glowworms will wake.Skip tips"
+       4.6     4.6  "Dot+3Too dark? Stand still. The glowworms will wake.Skip tips"
+      6.87    6.85  (no card)
+      7.17    7.16  "DotPokey... it's a sloth. A really, really big sloth."
+      7.77    7.75  "Dot+2Pokey... it's a sloth. A really, really big sloth."
+       9.9     9.9  "Dot+3Pokey... it's a sloth. A really, really big sloth."
+        10      10  (no card)
+        10      10  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 2 lines, 2 of them story lines the stage lays:
+    Dot at 2.57 s (x 13498): "Pokey... it's a sloth. A really, really big sloth." (reads in 6.0 s) -> ON THE CARD at 7.17 s, for 2.8 s before it was taken down or covered
+    Pokey at 2.9 s (x 13593): "Standing still runs in the family." (reads in 4.5 s) -> NEVER ON THE CARD  [THE LAST LINE: LOST OR CUT SHORT]
+
+3-3 easy Skip tips: he reached the door at 8.07 s; the stage cleared at 10 s of game time (1.9 s at the door); the Stage Cleared card was on the page 9.99 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+       0.5    0.47  "Dot pats her pouch again. She does that whenever it gets darker."
+       2.6    2.57  "+1Dot pats her pouch again. She does that whenever it gets darker."
+      2.93     2.9  "+2Dot pats her pouch again. She does that whenever it gets darker."
+      8.33    8.31  (no card)
+      8.63    8.61  "DotPokey... it's a sloth. A really, really big sloth."
+      9.23    9.21  "Dot+1Pokey... it's a sloth. A really, really big sloth."
+        10    9.99  (no card)
+        10    9.99  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 2 lines, 2 of them story lines the stage lays:
+    Dot at 2.57 s (x 13498): "Pokey... it's a sloth. A really, really big sloth." (reads in 6.0 s) -> ON THE CARD at 8.63 s, for 1.4 s before it was taken down or covered
+    Pokey at 2.9 s (x 13593): "Standing still runs in the family." (reads in 4.5 s) -> NEVER ON THE CARD  [THE LAST LINE: LOST OR CUT SHORT]
+
+FAIL: 4 fault(s)
+EXIT 1

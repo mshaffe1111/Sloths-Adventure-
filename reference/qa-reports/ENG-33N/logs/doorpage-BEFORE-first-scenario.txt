@@ -1,0 +1,63 @@
+
+3-3 normal its default (Tips): he reached the door at 8.07 s; the stage cleared at 10 s of game time (1.9 s at the door); the Stage Cleared card was on the page 10.02 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+      0.57    0.56  "DotIt's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+      1.17    1.16  "Dot+2It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+      2.57    2.57  "Dot+3It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+       2.9     2.9  "Dot+4It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+      3.63    3.64  "Dot+5It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+       4.6    4.61  "Dot+4It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+       7.1     7.1  "Dot+3It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+      9.83    9.84  "Dot+4It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+        10   10.02  (no card)
+        10   10.02  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 3 lines, 2 of them story lines the stage lays:
+    Dot at 2.57 s (x 13498): "Pokey... it's a sloth. A really, really big sloth." (reads in 6.0 s) -> NEVER ON THE CARD
+    Pokey at 2.9 s (x 13593): "Standing still runs in the family." (reads in 4.5 s) -> NEVER ON THE CARD  [THE LAST LINE: LOST OR CUT SHORT]
+
+3-3 normal Skip tips: he reached the door at 8.07 s; the stage cleared at 10 s of game time (1.9 s at the door); the Stage Cleared card was on the page 10 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+      0.53    0.53  "Dot pats her pouch again. She does that whenever it gets darker."
+       2.6    2.57  "+1Dot pats her pouch again. She does that whenever it gets darker."
+       2.9    2.88  "+2Dot pats her pouch again. She does that whenever it gets darker."
+      8.37    8.35  (no card)
+      8.67    8.66  "DotPokey... it's a sloth. A really, really big sloth.Tap here when you've read it. I'll wait!"
+      9.27    9.25  "Dot+1Pokey... it's a sloth. A really, really big sloth.Tap here when you've read it. I'll wait!"
+        10      10  (no card)
+        10      10  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 3 lines, 2 of them story lines the stage lays:
+    Dot at 2.57 s (x 13498): "Pokey... it's a sloth. A really, really big sloth." (reads in 6.0 s) -> ON THE CARD at 8.67 s, for 1.3 s before it was taken down or covered
+    Pokey at 2.9 s (x 13593): "Standing still runs in the family." (reads in 4.5 s) -> NEVER ON THE CARD  [THE LAST LINE: LOST OR CUT SHORT]
+
+3-3 easy its default (Help): he reached the door at 8.07 s; the stage cleared at 10 s of game time (1.9 s at the door); the Stage Cleared card was on the page 10.01 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+       0.8    0.79  "DotIt's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+       1.4    1.39  "Dot+2It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+      2.57    2.57  "Dot+3It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+       2.9    2.91  "Dot+4It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+      3.67    3.67  "Dot+5It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+       4.6    4.61  "Dot+4It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+      7.33    7.34  "Dot+3It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+      9.87    9.87  "Dot+4It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+        10   10.01  (no card)
+        10   10.01  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 3 lines, 2 of them story lines the stage lays:
+    Dot at 2.57 s (x 13498): "Pokey... it's a sloth. A really, really big sloth." (reads in 6.0 s) -> NEVER ON THE CARD
+    Pokey at 2.9 s (x 13593): "Standing still runs in the family." (reads in 4.5 s) -> NEVER ON THE CARD  [THE LAST LINE: LOST OR CUT SHORT]
+
+3-3 easy Skip tips: he reached the door at 8.07 s; the stage cleared at 10 s of game time (1.9 s at the door); the Stage Cleared card was on the page 9.99 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+      0.27    0.25  "Dot pats her pouch again. She does that whenever it gets darker."
+      2.57    2.56  "+1Dot pats her pouch again. She does that whenever it gets darker."
+      2.93    2.91  "+2Dot pats her pouch again. She does that whenever it gets darker."
+       8.1    8.08  (no card)
+       8.4    8.38  "DotPokey... it's a sloth. A really, really big sloth.Tap here when you've read it. I'll wait!"
+         9    8.98  "Dot+1Pokey... it's a sloth. A really, really big sloth.Tap here when you've read it. I'll wait!"
+        10    9.99  (no card)
+        10    9.99  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 3 lines, 2 of them story lines the stage lays:
+    Dot at 2.57 s (x 13498): "Pokey... it's a sloth. A really, really big sloth." (reads in 6.0 s) -> ON THE CARD at 8.4 s, for 1.6 s before it was taken down or covered
+    Pokey at 2.9 s (x 13593): "Standing still runs in the family." (reads in 4.5 s) -> NEVER ON THE CARD  [THE LAST LINE: LOST OR CUT SHORT]
+
+FAIL: 4 fault(s)
+EXIT 1

@@ -1,0 +1,37 @@
+TAP version 13
+# Subtest: the last story line, triggered one second before the door and waiting behind another card: it is on the card for its reading time before the stage clears, he stands at the door meanwhile, and the run's time is the time he reached the door (Normal and Easy, Tips and Skip tips)
+not ok 1 - the last story line, triggered one second before the door and waiting behind another card: it is on the card for its reading time before the stage clears, he stands at the door meanwhile, and the run's time is the time he reached the door (Normal and Easy, Tips and Skip tips)
+  ---
+  duration_ms: 23.885849
+  type: 'test'
+  location: '<worktree>/src/game/storyDoor.test.ts:98:1'
+  failureType: 'testCodeFailure'
+  error: 'normal, Tips: the last line was on the card 0.00 s before the clear; it reads in 8.0 s'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (<worktree>/src/game/storyDoor.test.ts:103:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: the door waits for nothing it need not: with both lines long read, with the story switched off (her setting drops them), and with no card at all (RealPlay), the stage clears as he reaches the door
+ok 2 - the door waits for nothing it need not: with both lines long read, with the story switched off (her setting drops them), and with no card at all (RealPlay), the stage clears as he reaches the door
+  ---
+  duration_ms: 43.655255
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1999.790346
+EXIT 1
