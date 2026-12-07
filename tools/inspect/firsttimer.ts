@@ -5238,6 +5238,10 @@ export class FirstTimerRun {
             }
           }
         }
+        // (standing still for it he is WAITING, not stuck: the stuck clock holds, as it does while he hides from a watcher. A stop
+        //  or a closing's hold and his own pause after it ran past the clock's 8 s on a few of the child's rolls: the ENG-33J
+        //  builder's finding and its line, taken)
+        this.hiding = true;
         return {};
       }
       // (it walks, and so may he. Following, he does not come up under its hindmost foot: he waits a pace behind it)
