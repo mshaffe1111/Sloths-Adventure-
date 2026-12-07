@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 9:56 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 9:58 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -23,7 +23,7 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
 - MON 6 PM ET: the decision point, 3-3 ready for his "push".
 
 ## Now (8:59 AM)
-- LANES 2 of 4 (REL-33, ENG-33N; DIRECT-33S DONE and archived 9:32, its whole session $31.69):
+- LANES 2 of 4 (REL-33, ENG-33P on ENG-33K's session; DIRECT-33S DONE and archived 9:32, its whole session $31.69):
   - REL-33 (session_01FhBbYNsnVYeNjsit3kqNV4, Opus xhigh, brief briefs-1207/rel-33.txt): release-0.10.7 FROZEN 8:54 AM at 8d6bb7ddd
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in
@@ -32,6 +32,10 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     9:50 AM CHECKED by the lead: holds 22a53e4ba, not ENG-33N; src vs 289a5417c (the code the lead played) = the petal number, What's New,
     ciTests.test.ts only; package.json 0.10.7. REPORTED: lock 3-3 only (only 3-3's collectibles vs merge 2); the 8:54 run finished red
     on petals only. Counts on the frozen head by ~10:20.
+    9:58 AM CHECKED (gh api): run 47846639307 QUEUED (3 jobs running, 10 queued) behind t-direct-33s 47842892459 (22a53e4ba: the
+    same game code, now redundant) and t-eng-33k 47845577095 (3042c418e: next release). Cancelling runs was refused by the permission
+    classifier before (not retried). ENG-33P told: push with [skip ci] until the release run is done. FOLLOW-UP (CI): a release-*
+    run should not queue behind t-* runs (runner priority or one t-* run at a time while a release-* run is live).
     9:13 AM REHEARSAL on 8d6bb7ddd (REPORTED): one red only, the petal gap (test (3): 861/862). Green so far: gates, drawcheck, paintcheck
     0-2, rolledplan, seedplan, ALL 9 rolled shards (the split's first run on a merged head); sayspage 3-3 PASS both ways, all 4 story
     lines on the card on every setting; chunkcheck PASS, build:store EXIT 0; Play Store 6: no new screen, call, storage or asset.
