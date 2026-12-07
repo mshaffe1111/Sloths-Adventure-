@@ -34,11 +34,11 @@ ENG-34A's phrase API (50b25b735), the hum rewired onto it, the bots' KEEP THE BE
 | Skill red before it (seeds 1-3, ADULT+KID) | creep clean 0/12 (each creep steady, on no beat: e.g. `s-724 x6`) | probe, this session (not kept) |
 | 34A's API unharmed | phrase.test `# tests 10 # pass 10 # fail 0` | logs/imp-summary.txt |
 | Old threads unchanged | thread.test `# tests 18 # pass 18 # fail 0` | logs/imp-summary.txt |
-| Every test file importing what I touched (firsttimer.ts 41, lay.ts 13, thread/threadPiece/toy/phrase) | IMP_LINE | logs/imp-summary.txt |
+| Every test file importing what I touched (firsttimer.ts 41, lay.ts 13, thread/threadPiece/toy/phrase) | 49 files, `pass 586 fail 0` (every file `# fail 0`, EXIT 0; tierBots 9/9 in 330 s: the 200 calibration runs replay exactly; firsttimer.test 18/18; eyes 7/7, frogLine 11/11) | logs/imp-summary.txt |
 | tsc | `npx tsc --noEmit -p .` clean | |
-| The lock (no stage moves), base 06e936dac vs head | base `lock: wrote 3264 builds of 102 stages`; LOCK_LINE | logs/lock-base.txt, lock-head.txt |
+| The lock (no stage moves), base 06e936dac vs head | base `lock: wrote 3264 builds of 102 stages`; head 62ff7726's code (99b5e4dd): `lock: 102/102 stages unchanged`, EXIT 0 | logs/lock-base.txt, lock-head.txt |
 | generalitycheck | `generality check: 91 engine files (309 exempt under the engine folders), 26 literals, 26 known` PASS | logs/gen.txt |
-| drawcheck (alone) | DRAW_LINE | logs/drawcheck.txt |
+| drawcheck (alone) | `played 48 of 48 asked (scenario x orientation)` `PASS (1287 s)`, EXIT 0, run alone | logs/drawcheck.txt |
 
 ## Pictures (phone size, 2x, upright 400x880 and sideways 880x400, Normal; pics/*-upright.png, *-sideways.png)
 Every still is real play judged by the real judge (logs/humshoot.txt: each still's thread states and the last note):
@@ -64,4 +64,4 @@ at phone size but are quiet. Gold reads clearly on both orientations. The painte
   jumps at climbs from 120+ px and catches them above the first knot.
 
 ## Hours and cost
-HOURS_LINE
+About 1.2 hours (session started 11:03 AM ET, report 12:15 PM ET). Cost: get_session gives no dollar figure; not known to me.
