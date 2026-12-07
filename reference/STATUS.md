@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 1:31 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 1:39 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (morning: 2026-12-07-morning.md; earlier days beside it).
@@ -33,9 +33,15 @@ Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (m
 ## Lanes (1:05 PM): 3 working (ENG-33Q, ENG-34A-2; REL-33 on hold)
 - ENG-33Q session_01FhBbYNVtcf4xLAgeN3qyqy (Opus high, tags engine), base release-0.10.7 ad36ad591, branch t-eng-33q [skip ci].
   CHECKPOINT 1 (plan + before/after stills of the cue) by 2:15 PM; push 4:30 PM; hard stop 5:15 PM. Started 12:59 PM.
-  1:31 PM (REPORTED, read from its log, not pushed yet): two local commits at ~1:29 PM: engine (the giant walks on once its BODY,
-  hind foot to head, is back in his view; sayspage checks every MUST reaches the card) and 3-3 data (LINES_33.rule replaces the threads
-  line at x 2150; remind after put-backs 2, 5, 8; gaitLearn.test.ts: the new player 224/224 to the shrine, the plant fails). Ahead of clock.
+  1:36 PM CHECKPOINT 1 pushed 2e569ce4a (early). THE SIGN: a snowflake in a ring over Pokey while it stops (grows in on the
+  announce, orange-red ring if heard; nothing while it walks, waits, or is off his screen); code-drawn, no camera change. Built: it
+  keeps to him (stands, not listening, until its body is back in view); hears only what is on his screen (every giant); the rule
+  said again after put-backs 2, 5, 8 (a must, every setting); LINES_33.rule at x 2150; realPlay runs the camera on gait stages.
+  1:37 PM CHECKED by the lead: gaitLearn + directLevel33 + gaitKeep 27/27 EXIT 0 on 2e569ce4a; the diff read; every still looked at.
+  REPORTED: new player 224/224 to the shrine (7 tiers x 2 views x 16 seeds), plant fails, gaitBots 11/11, tsc, generalitycheck.
+  RULED 1:38 PM: the sign accepted; its flag (a holder who runs past its head is out of its hearing; one MIDDLE Easy run got through
+  with 2 put-backs) ACCEPTED, fairness first, a rough spot. Rough spots for the report: Dot sits on Pokey upright; upright while it
+  waits only its hind foot shows. Pictures sent to Matt 1:38 PM. Next: lock, sayspage, drawcheck, files whole; push when green.
 - REL-33 session_01FhBbYNsnVYeNjsit3kqNV4 (Opus xhigh): told 12:59 PM: on hold, no pushes, no PR; waits for re-freeze 4.
 - ENG-34A-2 session_01FhBbYMbJGg96fMW6QeE9bD: inStep's reach FIXED c25492ded (bar pads only); 1:04 PM CHECKED by the lead: padRide.test
   27/27 on it. ACCEPTED. Running inspect + lock + importers; report by 4:00 PM; stop 5:00. (3-4's pieces; not in 0.10.7.)
@@ -48,7 +54,7 @@ Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (m
 - USAGE: the account's seven-day limit reads "allowed_warning" (resets Wed 12-09 2 AM ET). No new lanes beyond ENG-33Q; no advisor calls.
 
 ## Next, in order
-1. 2:15 PM: ENG-33Q's checkpoint: read the plan, look at the stills; show Matt the cue pictures (pictures before big screen changes).
+1. DONE 1:38 PM: ENG-33Q's checkpoint read, stills looked at, the cue pictures shown to Matt.
 2. ~4:00 PM: ENG-34A-2's report; open it.
 3. 4:30 PM: ENG-33Q's push: read the diff (engine first, then 3-3's data), run its new-player bot myself, the lock.
 4. REL-33: re-freeze 4 and the full candidate run on the new head (~1 h). The lead plays the built page as a NEW player and by the
