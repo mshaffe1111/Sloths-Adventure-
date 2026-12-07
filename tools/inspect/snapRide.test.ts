@@ -75,16 +75,17 @@ for (const row of Object.keys(TOY_SNAPS) as ToySnap[]) {
  * walk to its lip and his press could have him off it, with the stone he came from a step behind and quiet until the bite is over, he
  * steps back onto it and his count hops him on from there. Found on the wave toy's child Easy v2: off a landing at #1's far end he slid
  * onto #2 (his middle over it), and with no safe hop from there the plan walked him its length into its four (bitten at 14.23); base's
- * clean crossing was the old lift-off pressed the WRONG way, back onto #1. The toy: the wave pond, the child on Easy put standing with
- * his middle 8 px over #2's near end when #2 bites in 0.3 / 0.5 / 0.7 s and #1 has just bitten: he is not bitten in the 3 s after, and
- * he is back over #1 before #2's four. RED on c7a1c1f2 (he walks on into it).
+ * clean crossing was the old lift-off pressed the WRONG way, back onto #1. The toy, as that run stood at 13.80 s: the wave pond, the
+ * child on Easy put standing with his middle 8 px over #2's near end when #2 has been biting 0.1 / 0.3 / 0.5 s and #1 has just gone
+ * quiet (a wave stone bites as the one before it goes quiet): he is not bitten in the 3 s after, and he is back over #1 before #2 goes
+ * quiet. RED on c7a1c1f2 (he walks on into it).
  */
 test('wave: put on the stone ahead just before it bites, with the stone behind just bitten, the child on Easy steps back and is not bitten (ENG-THUMB, the step back)', () => {
   const seed = fixtureSeed('wave');
   const pond = pondOf(snapStage('wave', seed));
   const out: string[] = [];
   let bad = 0;
-  for (const ahead of [0.3, 0.5, 0.7]) {
+  for (const since of [0.1, 0.3, 0.5]) {
     let placed = -1, biteAt = -1, backAt = -1;
     let s1: { x: number; width: number; y: number } | undefined;
     const r = onSnapToy('wave', seed, 'easy', () => firstTimer(ID, 2, BOTS.child.easy!, { cap: 60, onFrame(sim, b) {
@@ -97,13 +98,13 @@ test('wave: put on the stone ahead just before it bites, with the stone behind j
       const on = (q: typeof one, t: number) => beatAt(def(q), t, q.pad!.shift ?? 0).phase === 'on';
       if (placed < 0) {
         if (sim.t < 2) return;
-        // (#2 quiet now and on at `ahead` s, #1 quiet now and for the next 1.2 s)
-        const twoAt = (() => { for (let f = 0; f < 90; f++) if (on(two, now + f / 30)) return f / 30; return -1; })();
-        if (Math.abs(twoAt - ahead) > 0.02) return;
+        // (#2 on for `since` s now (and not a frame longer), #1 quiet now and for the next 1.2 s)
+        const ran = (() => { let f = 0; while (f < 90 && on(two, now - f / 30)) f++; return f / 30; })();
+        if (Math.abs(ran - since) > 0.02) return;
         for (let f = 0; f <= 36; f++) if (on(one, now + f / 30)) return;
         (b as { placeAt(x: number, y: number): void }).placeAt(two.x - 14, two.y);
         placed = sim.t;
-        biteAt = sim.t + twoAt;
+        biteAt = sim.t + (() => { let f = 0; while (f < 90 && on(two, now + f / 30)) f++; return f / 30; })();
         s1 = one;
         return;
       }
@@ -111,7 +112,7 @@ test('wave: put on the stone ahead just before it bites, with the stone behind j
       if (backAt < 0 && s1 && sim.p.grounded && mid <= s1.x + s1.width) backAt = sim.t;
     } }));
     const bites = r.harms.filter((h) => h.kind === 'hit' && h.t >= placed && h.t <= placed + 3 && h.x > pond.x0 - 10 && h.x < pond.x1 + 10).length;
-    out.push(`${ahead} s ahead: put there ${placed.toFixed(2)}, #2 on ${biteAt.toFixed(2)}, back over #1 ${backAt.toFixed(2)}, bites ${bites}`);
+    out.push(`#2 biting ${since} s: put there ${placed.toFixed(2)}, #2 quiet at ${biteAt.toFixed(2)}, back over #1 ${backAt.toFixed(2)}, bites ${bites}`);
     if (placed < 0 || bites > 0 || backAt < 0 || backAt > biteAt) bad++;
   }
   console.log(`wave step back, child Easy: ${out.join('; ')}`);
