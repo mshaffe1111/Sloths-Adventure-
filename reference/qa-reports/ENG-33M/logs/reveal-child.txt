@@ -1,0 +1,5 @@
+child up: in view 40/40 (never said 0); gap rear-him min 94 median 265 max 270
+child side: in view 40/40 (never said 0); gap rear-him min 93 median 264 max 270
+childeasy up: in view 40/40 (never said 0); gap rear-him min 93 median 100 max 269
+childeasy side: in view 40/40 (never said 0); gap rear-him min 93 median 100 max 270
+EXIT 0

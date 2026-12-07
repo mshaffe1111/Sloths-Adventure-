@@ -1,0 +1,18 @@
+import '../../src/game/headlessDom.ts';
+import { gaitX } from '../../src/game/gait.ts';
+import { has, rearmost, followEdge, type GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
+import type { RealPlay } from '../../src/game/realPlay.ts';
+import { firstTimer, FT_CHILD, FT_ADULT, FT_KID, type FirstTimer } from './firsttimer.ts';
+const who: FirstTimer = ({ child: FT_CHILD, adult: FT_ADULT, kid: FT_KID } as any)[process.argv[2] ?? 'child'], portrait = process.argv[3] !== 'side';
+let piece: GaitPiece | undefined, n = 0, said = false, offFrames = 0;
+firstTimer('3-3', 1, who, { cap: 900, portrait, onFrame(sim: RealPlay) {
+  piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
+  const c = piece!.runs[3], e = sim.e as any, cam = e.camera, p = sim.p as any;
+  if (c.s.phase !== 'off' && !(c.s.phase === 'gone' && offFrames > 0 && !said)) return;
+  offFrames++;
+  const now = (sim as any).said.some((q: any) => /sloth/i.test(q.text));
+  const line = `t ${e.gameTime.toFixed(1)} ${c.s.phase}@step ${c.s.step} has ${has(c) ? 1 : 0} x ${p.x.toFixed(0)} vx ${p.vx.toFixed(0)} rear ${rearmost(c).toFixed(0)} lead ${gaitX(c.def, c.s).toFixed(0)} edge ${followEdge(c).toFixed(0)} view ${cam.x.toFixed(0)}..${(cam.x + cam.viewportWidth).toFixed(0)} (w ${cam.viewportWidth.toFixed(0)}) wide ${e.frameWide.toFixed(2)} follow ${c.follow.toFixed(2)} unseen ${c.link.unseen ? 1 : 0}`;
+  if (now && !said) { said = true; console.log('SAID: ' + line); }
+  else if (n++ % 15 === 0 && !said) console.log(line);
+} });
+const c = piece!.runs[3]; console.log(`def x ${c.def.x} far ${c.def.far} dir ${c.def.dir} from ${c.def.from} to ${c.def.to} steps ${c.def.closing!.steps} out ${c.def.closing!.out} stepS ${c.set.stepS} tall ${c.tall} wall ${JSON.stringify(c.wall)}`);

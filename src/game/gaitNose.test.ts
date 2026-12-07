@@ -293,3 +293,74 @@ test('the closing as it was is untouched: with no `nose` a move in its stand onl
   run(set.hold! + 0.1);
   assert.equal(s.phase, 'sniff');
 });
+
+/**
+ * IT KEEPS TO ITS FOLLOWER (ENG-33M, gait.ts NOSE_KEEP): the nose row in the real engine, a follower who falls behind its walk off.
+ * 'stand': he stays at the mark as it walks on, for five seconds after it first stands for him, then follows a pace behind its
+ * hindmost foot. 'child': a child's thumb, a steer and then a gap (8 frames in 30: under its pace). 'keeps up': a pace behind it
+ * all the way. What is measured through its walk off, until the dark begins to close over it (its `out`th footfall): the furthest
+ * his middle was behind its hindmost foot, and the frames it stood for him.
+ */
+function keepTo(setting: 'normal' | 'easy', size: { w: number; h: number }, mode: 'stand' | 'child' | 'keeps up') {
+  setDifficulty(setting);
+  try {
+    return withGaitToy(() => {
+      const sim = new RealPlay(GAIT_TOY, 1, gaitCfg);
+      sim.useRealInput();
+      const e = sim.e;
+      delete e.updateCamera;
+      e.canvas.getBoundingClientRect = () => ({ width: size.w, height: size.h, left: 0, top: 0 });
+      e.resizeCanvas();
+      const piece = (e.pieces as GaitPiece[]).find((q) => q.kind === 'gait')!, r = piece.runs[0], c = r.def.closing!;
+      const reach = FOOT_HALF * r.tall + HERO_CORE;
+      const seen = { gapMax: -Infinity, kept: 0, keptMoving: 0, offFrames: 0, brokeLead: NaN, stepsAtGone: -1, footInAir: 0, shadows: 0 };
+      let f = 0, feetWas = r.s.feet, keptFor = 0;
+      for (; f < 30 * 240 && r.s.phase !== 'gone'; f++) {
+        const ph = r.s.phase, p = sim.p;
+        let pad: { right?: boolean; left?: boolean } = {};
+        if (ph !== 'off') pad = Math.abs(p.x - NOSE.mark) <= 16 ? {} : p.x < NOSE.mark ? { right: true } : { left: true };
+        else {
+          const behind = rearmost(r) - p.x > reach + 60;
+          if (mode === 'keeps up') pad = behind ? { right: true } : {};
+          else if (mode === 'child') pad = behind && f % 30 < 8 ? { right: true } : {};
+          else pad = behind && keptFor >= 150 ? { right: true } : {};
+        }
+        sim.frame(pad);
+        if (r.s.phase !== 'off') continue;
+        if (r.s.broke && Number.isNaN(seen.brokeLead)) seen.brokeLead = gaitX(r.def, r.s);
+        if (r.s.step >= c.steps + c.out) continue;
+        seen.offFrames++;
+        seen.gapMax = Math.max(seen.gapMax, rearmost(r) - p.x);
+        if (r.s.kept) {
+          seen.kept++;
+          keptFor++;
+          // (standing for him it has no foot in the air: none comes down, and no shadow shows)
+          if (r.s.feet !== feetWas) seen.keptMoving++;
+          if (piece.landing(r)) seen.footInAir++;
+        }
+        feetWas = r.s.feet;
+      }
+      seen.stepsAtGone = r.s.step;
+      return { seen, r, knocks: piece.knocks.length, frames: f, c };
+    }, NOSE_LEVEL);
+  } finally {
+    setDifficulty('normal');
+  }
+}
+
+test('IT KEEPS TO ITS FOLLOWER: a nose closing\'s walk off does not out-walk him. A follower who stays at the mark, and one on a child\'s thumb, is never more than NOSE_KEEP and a stride behind its hindmost foot until the dark begins to close; it stands for him, no foot in the air, hears nothing and stamps nothing, and walks on when he comes; every footfall, the wall and its end are where the level laid them. One who keeps up is never waited for', () => {
+  for (const setting of ['normal', 'easy'] as const) for (const size of [UPRIGHT, SIDEWAYS]) {
+    const at = `${setting} ${size === UPRIGHT ? 'upright' : 'sideways'}`;
+    for (const mode of ['stand', 'child'] as const) {
+      const { seen, r, knocks, c } = keepTo(setting, size, mode), name = `${at}, ${mode}`;
+      assert.ok(seen.gapMax <= G.NOSE_KEEP + TOY.stride, `${name}: he was ${Math.round(seen.gapMax)} px behind its hindmost foot at the furthest (NOSE_KEEP ${G.NOSE_KEEP} and a stride, ${G.NOSE_KEEP + TOY.stride})`);
+      assert.ok(seen.kept >= (mode === 'stand' ? 150 : 1), `${name}: it stood for him for ${seen.kept} frames`);
+      assert.deepEqual([seen.keptMoving, seen.footInAir], [0, 0], `${name}: standing for him, footfalls and frames with a foot in the air`);
+      assert.deepEqual([r.s.misses, r.s.sparedN, r.s.stamps, r.trod, knocks], [0, 0, 0, 0, 0], `${name}: misses, spared, stamps, feet on him, knocks`);
+      assert.deepEqual([r.s.phase, r.s.broke, seen.brokeLead], ['gone', true, NOSE.wall.x0], `${name}: it walked on when he came, its stamp broke the wall with its lead at the wall, and it is gone`);
+      assert.ok(seen.stepsAtGone >= c.steps + c.out && seen.stepsAtGone <= c.steps + c.out + G.darkStrides(r.def), `${name}: gone at its footfall ${seen.stepsAtGone} (its out is ${c.steps + c.out}, the dark ${G.darkStrides(r.def)} more at most)`);
+    }
+    const up = keepTo(setting, size, 'keeps up');
+    assert.deepEqual([up.seen.kept, up.r.s.phase, up.r.s.broke], [0, 'gone', true], `${at}, keeps up: frames it stood for him, its end`);
+  }
+});

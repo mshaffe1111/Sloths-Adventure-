@@ -1,0 +1,4 @@
+childeasy up: in view 40/40 (never said 0); gap rear-him min 93 median 101 max 435
+childeasy side: in view 40/40 (never said 0); gap rear-him min 93 median 101 max 604
+kid up: in view 40/40 (never said 0); gap rear-him min 93 median 97 max 102
+kid side: in view 40/40 (never said 0); gap rear-him min 93 median 97 max 102
