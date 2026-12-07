@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 3:31 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 3:49 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (morning: 2026-12-07-morning.md; earlier days beside it).
@@ -30,7 +30,7 @@ Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (m
 - 0.10.7 as frozen (7618745fe, run 47860755712 green 29/29) does NOT ship. After ENG-33Q: re-freeze 4 (merge t-eng-33q --no-ff), the
   full candidate run, the lead plays it as a new player and by the rule both ways, Matt's link rebuilt, Matt plays, "push".
 
-## Lanes (3:30 PM): REL-33 only (run 47908108529: 21 success, 8 running, 0 failed at 3:30 PM)
+## Lanes (3:49 PM): none working. REL-33 done (stopping). Waiting on Matt's play and "push"
 - ENG-33Q session_01FhBbYNVtcf4xLAgeN3qyqy (Opus high, tags engine), base release-0.10.7 ad36ad591, branch t-eng-33q [skip ci].
   CHECKPOINT 1 (plan + before/after stills of the cue) by 2:15 PM; push 4:30 PM; hard stop 5:15 PM. Started 12:59 PM.
   1:36 PM CHECKPOINT 1 pushed 2e569ce4a (early). THE SIGN: a snowflake in a ring over Pokey while it stops (grows in on the
@@ -69,6 +69,11 @@ Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (m
   3:30 PM REL-33 (REPORTED) on d779ff6aa: sayspage 3-3 PASS default + all, 4 settings, the rule (a must) on the card within 0.1 s;
   BASE build + chunkcheck PASS; build:store EXIT 0; test link build + smoke OK; 4 stills 0 errors; validate pair = main's 12. Tip
   4d718249d [skip ci] (report only).
+  3:48 PM REL-33 END: FREEZE 4 GREEN. 3:49 PM CHECKED by the lead (gh api): run 47908108529 completed success, 29/29 jobs,
+  head_sha d779ff6aa, 35 min wall (20:09-20:45 UTC). Tip 115ed27b1 = d779ff6aa outside REL-33's folder. REPORTED: suite 4,961, 0 fail
+  (4,952 + gaitKeep 9); rolled 555 (552 + gaitLearn 3); every cap under 80%; funcheck identical to main; Play Store item 8 NOT RUN.
+  PR text read whole; posted copy = scratchpad PR-BODY-final4.md (H1 dropped; the lead's plays CHECKED; 3 new rough spots; this
+  session's attribution). 0.10.7 READY FOR MATT'S "push". REL-33 told to stop; the lead checks the runs + APK after the merge.
 - REL-33 session_01FhBbYNsnVYeNjsit3kqNV4 (Opus xhigh): 2:54 PM RE-FREEZE 4 started (merge t-eng-33q 29b63409f; checks; full run).
 - ENG-34A-2: DONE, archived 2:01 PM ($20.99). Final report t-eng-34a b4a3ae168 (REPORTED: on c25492ded the lock 102/102, inspect
   349/350 + 1 todo, 154/154 src importers; padRide 27/27 CHECKED by the lead 1:04 PM). 3-4's pieces; waits for 3-4's merge.
