@@ -65,23 +65,26 @@ delete DIRECT_LEVELS[LURE_TOY];
  * survival over the row: with `near`, he starts on the toy's own entry floor (its section's start), the run's checkpoint with him, and
  * his route picked up from there. The cap and every assertion are as they were.
  */
-type Near = { x: number; y: number };
+type Near = { x: number; y: number; when?: (sim: RealPlay) => boolean };
 function nearToy(ref: ReturnType<typeof buildGen2Stage>, template: string): Near {
   const sec = ref.gen2.sections.find((q) => q.template === template);
   const floor = sec && ref.platforms.find((q) => Math.abs(q.x - sec.x0) < 2 && q.width >= 200);
   assert.ok(floor, `no ${template} section with a floor at its start`);
   return { x: floor.x + 40, y: floor.y };
 }
-/** put him at `at` on the run's first frame (the engine's checkpoint and the bot's route with him) */
+/** put him at `at` on the run's first frame (or the first frame `at.when` holds), the engine's checkpoint and the bot's route with him */
 function startAt(at: Near | null) {
   let done = !at;
-  return (sim: RealPlay, bot: object) => {
-    if (done) return;
+  const f = (sim: RealPlay, bot: object) => {
+    if (done || (at!.when && !at!.when(sim))) return;
     done = true;
+    f.placedAt = sim.t;
     sim.stand(at!.x, at!.y);
     (sim.e as unknown as { checkpoint: Near }).checkpoint = { x: at!.x, y: at!.y };
     (bot as unknown as { prog: { relocate(p: { x: number; y: number }): void } }).prog.relocate(sim.p);
   };
+  f.placedAt = -1;
+  return f;
 }
 function callRun(who: FirstTimer, luck = false, near = false) {
   const { st, kit, seed } = built(luck);
@@ -190,6 +193,7 @@ test("THE CALL's rule, PLANTED: the luck clear (lureHarness.ts luckSection: the 
  * time, so with the skill off a tier may still be baited by the luck of its timing; the plant is the count, never one tier.)
  */
 import { baitBuilt, BAIT, cfg as baitCfg } from './lureHarness.ts';
+import { zoneState } from '../zones.ts';
 function baitRun(who: FirstTimer, near: boolean | ((ref: ReturnType<typeof buildGen2Stage>) => Near) = false) {
   const { st, kit, seed } = baitBuilt();
   const dict: string[] = [];
@@ -217,7 +221,7 @@ function baitRun(who: FirstTimer, near: boolean | ((ref: ReturnType<typeof build
     } });
     const hits = r.harms.filter((h) => h.x >= bank.x - 40 && h.x <= floor.x + floor.width + 40).length;
     const baited = by === 'lure' && landedAt >= 0 && clearedAt >= landedAt && clearedAt - landedAt <= 4;
-    return { landedAt, clearedAt, by, passedAt, hits, baited, clear: baited && passedAt >= 0 && clearedAt <= passedAt && hits === 0 };
+    return { placedAt: start.placedAt, landedAt, clearedAt, by, passedAt, hits, baited, clear: baited && passedAt >= 0 && clearedAt <= passedAt && hits === 0 };
   } finally {
     undo();
     row.kit = realKitOf;
@@ -246,9 +250,10 @@ for (const [name, set, near] of [['Normal', TIERS, true], ['Easy', EASY, false]]
  * feet still on it is the lip still: he steps back and drops only as the patch glows. Found on the toy started on its own floor: a
  * lift-off that really pressed on put the child's middle 3 px past the edge (x 14300); baitPlan read that as no bait (toEdge < 0 ->
  * null) and the plain route walked him off 12 s before the glow, uncleared and hit. The toy: the child on Normal, stood at the lip
- * with his middle 0-20 px past the edge, the patch dark: each run is baited and clear (the test above's own CLEAR). RED on 00e4971d.
+ * with his middle 0-20 px past the edge as the patch goes dark (the glow 3+ s off): each run is baited and clear (the test above's own
+ * CLEAR), landing 2 s or more after he is put there (a walk-off lands 0.7-0.8 s after). RED on 00e4971d.
  */
-test('BAIT AND CLIMB from the lip: the child on Normal stood with his middle 0-20 px past the ledge\'s edge steps back and drops only as the patch glows (ENG-THUMB ii)', () => {
+test('BAIT AND CLIMB from the lip: the child on Normal stood with his middle 0-20 px past the ledge\'s edge as the patch goes dark steps back and drops only as it glows (ENG-THUMB ii)', () => {
   const who = { ...FT_CHILD, setting: 'normal' as const };
   const runs = [0, 4, 8, 12, 16, 20].map((past) => [past, baitRun(who, (ref) => {
     // (the ledge: the floor the bait's drop is taken from, BAIT.drop over the landing bank, its edge toward the bank)
@@ -257,9 +262,17 @@ test('BAIT AND CLIMB from the lip: the child on Normal stood with his middle 0-2
     const bank = ref.platforms.find((p) => Math.abs(p.x + p.width - floor.x) < 2 && Math.abs(p.width - BAIT.land) < 2)!;
     const ledge = ref.platforms.filter((p) => p.x + p.width <= bank.x + 2 && Math.abs(bank.y - p.y - BAIT.drop) < 3).sort((a, b) => b.x - a.x)[0];
     assert.ok(ledge, 'no ledge BAIT.drop over the landing bank');
-    // (his middle `past` px past the ledge's end: p.x is his left side, 44 px wide)
-    return { x: ledge.x + ledge.width - 22 + past, y: ledge.y };
+    // (his middle `past` px past the ledge's end: p.x is his left side, 44 px wide), put there as the patch goes dark: its whole dark
+    //  spell and its warning still to come before the glow he waits for
+    const cloud = (ref.zones ?? []).find((z) => z.kind === 'spore' && z.x0 <= patch.x && patch.x <= z.x1)!;
+    assert.ok(cloud, 'no spore cloud over the patch');
+    const when = (sim: RealPlay) => {
+      const at = zoneState(cloud as never, (sim.e as unknown as { gameTime: number }).gameTime);
+      return at.phase === 'idle' && at.u < 0.1;
+    };
+    return { x: ledge.x + ledge.width - 22 + past, y: ledge.y, when };
   })] as const);
-  console.log(`BAIT AND CLIMB from the lip, child Normal: ${runs.map(([k, q]) => `${k} px past: landed ${q.landedAt.toFixed(2)} s`).join(', ')}`);
-  assert.deepEqual(runs.filter(([, q]) => !q.clear).map(([k, q]) => `${k} px past: ${bfmt(q)}`), []);
+  console.log(`BAIT AND CLIMB from the lip, child Normal: ${runs.map(([k, q]) => `${k} px past: put there ${q.placedAt.toFixed(2)} s, landed ${q.landedAt.toFixed(2)} s`).join(', ')}`);
+  // (he waits the dark out: a walk-off lands 0.7-0.8 s after he is put there; the glow is 3.8 s off, his go ~0.6 s before it)
+  assert.deepEqual(runs.filter(([, q]) => !q.clear || q.placedAt < 0 || q.landedAt - q.placedAt < 2).map(([k, q]) => `${k} px past: put there ${q.placedAt.toFixed(2)}, ${bfmt(q)}`), []);
 });
