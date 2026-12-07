@@ -26,7 +26,7 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
 - LIVE: 0.10.6 "Down into the dark" (3-1 + 3-2). PR #82 merged by Matt 8:36 PM Sat, merge 2c2a49d65; publish run 47594012523 SUCCESS
   9:56 PM; gh-pages be2d7334c; APK v0.10.6-51 on Releases (all CHECKED by gh api). NOT CHECKED: the live page (no github.io from here).
   Matt's handoff doc ticked 5:09 PM Sun (live version, the 0.10.6 line, next = 3-3, Mon 6 PM).
-- LANES 4 of 4 since 9:07 PM: ENG-33J (FINAL pending), ENG-33I (proof to 10:36), DIRECT-33G (last push), DIRECT-33S (to ~11:07) (each looked at every 30 min; next check-in 5:40 PM, trig_01EkvfPGpxsW7v1hdcnr77uc):
+- LANES 4 of 4 since 9:24 PM: ENG-33J (FINAL + the patch), ENG-33I (proof to 10:36), DIRECT-33S (to ~11:07), ENG-33K (fix ~10:25)
   1. ENG-33C session_01FhBbYJpdNyuQHWv4gSem1g (Fable 5.2 high), t-eng-33c from t-eng-33b cd75daf6d: main 2c2a49d65 merged in (4
      known conflicts: glow x3 = main's shipped fix; gates.yml = both), the full set on GitHub (candidate.yml), "HOW 3-3 USES THE
      PIECES" page, frozen. Merge pushed by 6:30; checkpoint (all but seedlists green) ~7:15; final ~8:30; hard stop 9:00 PM.
@@ -201,6 +201,11 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   eng-33k.txt) to the 33J builder after its FINAL, branch t-eng-33k from t-eng-33i 0fc73eaa7, code ~10:10 PM. 33S carries on with
   its no-data checks (lock, drawcheck, stills, sayspage); its played test stays RED, not loosened. Rest of 33S (CHECKED by it):
   every tier 40/40, none under 2:00 (adults ~204 s), MIDDLE's old red green, the hold 6.00 s / 4.00 s, never two bodies drawn.
+  9:24 PM: DIRECT-33G DONE (68-file list 557/556, the named red; fallback head bd9ff2776). The 33J builder may push only t-eng-33j
+  (right), so ENG-33K went to a FRESH session (session_01FhBbYNkNWSwNHWfn9cLnhd, Fable 5.2 high, engine-fable) owning t-eng-33k from
+  0fc73eaa7; the 33J builder sends it the cause, red test and fix as a patch (~9:50). 33J importers 541/540 (+1 standing todo).
+  DIRECT-33S pushed data t-direct-33s 149f6358 (level test 14/15, the named child red). It flags a likely tool gap: sayspage.mjs
+  stands him at a closing's from+100, not the nose mark, so a nose closing never ends; it confirms by running it.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
