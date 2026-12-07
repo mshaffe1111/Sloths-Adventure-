@@ -92,6 +92,14 @@ export const rearmost = (r: Pick<GaitRun, 'feet' | 'def'>): number => (r.def.dir
 
 /** INTO THE DARK: once the dark has closed this far over it (gait.ts darkOf), its feet tread no one (its path's end footfall still does) */
 const DIM_TREAD = 0.05;
+/** where its hindmost foot will stand once the foot that is next to lift (or is in the air now) is down a stride on (world x) */
+export function rearNext(r: Pick<GaitRun, 'feet' | 'def' | 's' | 'hind'>): number {
+  const d = r.def.dir, i = r.s.foot % FEET.length, nx = gaitX(r.def, r.s) + d * r.def.stride + footOffset(r.def, i, r.hind);
+  let rear = d * Infinity;
+  for (let k = 0; k < FEET.length; k++) { const x = k === i ? nx : r.feet[k]; if ((x - rear) * d < 0) rear = x; }
+  return rear;
+}
+
 /** THE DARK: he was SET DOWN somewhere when he moves this far in one step (px: four times what a fall at its fastest covers in a
  *  step), and one that comes out of the dark then waits this long for the view to cut to him (s) */
 const PLACED_PX = 120, PLACED_S = 0.25;
@@ -244,6 +252,9 @@ export class GaitPiece implements StagePiece {
     for (const r of this.runs) {
       const F = r.beat;
       if (r.dark) this.tellDark(r, host);
+      // (NOSE TO NOSE, it keeps to its follower, gait.ts NOSE_KEEP: its script is told how far behind its hindmost foot he will be
+      //  once the step it is about to take is down)
+      if (r.def.closing?.nose) r.link.behind = (rearNext(r) - h.x) * r.def.dir;
       stepGait(r.def, r.set, r.s, h, dt, r.prints, this.out, r.link);
       for (const ev of this.out) {
         switch (ev.kind) {

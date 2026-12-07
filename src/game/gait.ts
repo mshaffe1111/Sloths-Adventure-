@@ -220,6 +220,10 @@ export interface GaitState {
   /** the closing: s he has been still while it stands, and whether its wall is broken */
   held: number;
   broke: boolean;
+  /** NOSE TO NOSE, its walk off: it STANDS for him (NOSE_KEEP: he has fallen too far behind its hindmost foot), all four feet
+   *  down, and `fresh`: a step of its walk off has just begun (the one moment it may stand instead). Unset: it walks */
+  kept?: boolean;
+  fresh?: boolean;
   /** counted for the tests and the recorder */
   misses: number;
   sparedN: number;
@@ -266,6 +270,9 @@ export interface GaitLink {
   unseen?: boolean;
   held?: boolean;
   back?: number;
+  /** NOSE TO NOSE (the piece says it each step, for that closing alone): how far behind its hindmost foot his middle will be once
+   *  the step it is about to take is down (px, the way it walks; under 0: he is ahead of that foot) */
+  behind?: number;
 }
 
 /** a step's float sum may fall a hair short of a boundary: every boundary is read with this much give */
@@ -332,7 +339,8 @@ export function walkOffEnd(def: GaitDef): number | undefined {
 }
 
 /** is it walking (a foot in the air)? */
-export const walking = (s: GaitState): boolean => s.phase === 'walk' || s.phase === 'off' || s.phase === 'home';
+/** (a nose-to-nose closing standing for its follower has no foot in the air: NOSE_KEEP) */
+export const walking = (s: GaitState): boolean => (s.phase === 'walk' || s.phase === 'off' || s.phase === 'home') && !s.kept;
 
 /** how far down it lies (0 standing .. 1 lying asleep): eased, down over GAIT_REST.lie s and up over GAIT_REST.rise s */
 export function lying(s: Pick<GaitState, 'phase' | 't'>): number {
@@ -628,8 +636,15 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
       break;
     case 'off': {
       const c = def.closing!;
+      // (NOSE TO NOSE, it keeps to its follower: NOSE_KEEP. Asked as a step begins, and each step while it stands for him)
+      if (c.nose && (s.kept || s.fresh)) {
+        s.fresh = false;
+        if (s.step < c.steps + c.out && (link?.behind ?? -Infinity) > NOSE_KEEP) { s.kept = true; s.t = 0; break; }
+        if (s.kept) { s.kept = false; s.t = 0; }
+      }
       while (s.phase === 'off' && s.t >= set.stepS - EPS) {
         s.t -= set.stepS;
+        s.fresh = true;
         const last = s.step + 1 === c.steps;
         footfall(def, s, out, last ? 2 : 1, def.stride, Infinity);
         if (last) {
@@ -653,6 +668,17 @@ export const noseMark = (def: Pick<GaitDef, 'x' | 'dir' | 'far' | 'stride'>): nu
 /** how far from the mark his middle may be and still be under its nose (px): clear of the print either side by a sole's half width,
  *  the piece's HERO_CORE and 2 px to spare (gaitNose.test.ts holds this to the piece's own reach) */
 export const noseRoom = (def: Pick<GaitDef, 'stride' | 'tall'>): number => def.stride - FOOT_HALF * tallOf(def) - 12;
+/**
+ * NOSE TO NOSE, IT KEEPS TO ITS FOLLOWER (the lead's ruling, 12-07): its walk off is the end of the story and he follows it out, so
+ * it does not out-walk him. Where its next step would leave its hindmost foot more than this far ahead of his middle (px), it does
+ * not take the step: it stands, all four feet down, its head forward, hearing nothing (a walk off never listens, so nothing can
+ * stamp), and walks on when he has closed the gap. Only the timing changes: every footfall, its stamp at the wall, its `out` and
+ * the dark are where the level laid them; once the dark has begun to close over it (its `out`th footfall) it walks on whatever he
+ * does. A child's thumb walks in fits (about 64 px/s over a long follow; it walks off at a stride a footfall, some 93): unkept, he
+ * was 600 to 770 px behind it when the story's last line was said, and an upright view shows 590 px ahead of him at its widest.
+ * 400 leaves its hind legs and rump well inside that view
+ */
+export const NOSE_KEEP = 400;
 /** the least room a mark may have (px): he comes to rest within it from a run (flown, gaitNose.test.ts) */
 export const NOSE_ROOM_MIN = 24;
 /** is he at the mark: his feet on its floor, his middle within the room */
@@ -682,7 +708,7 @@ export function respawnGait(def: GaitDef, set: GaitSet, s: GaitState, heroX: num
   if (s.phase === 'gone' || s.phase === 'rest' || s.phase === 'wait' || s.phase === 'home' || s.phase === 'settle' || s.phase === 'asleep' || s.broke) return;
   if (along(def, heroX) < 0) {
     const spares = s.spares, counts = { misses: s.misses, sparedN: s.sparedN, stamps: s.stamps };
-    Object.assign(s, newGait(def, easy, foot), { spares }, counts);
+    Object.assign(s, newGait(def, easy, foot), { spares, kept: false, fresh: false }, counts);
     return;
   }
   // (in its closing's stand, a tell or a stamp begun there: it stands, and his hold starts over)
