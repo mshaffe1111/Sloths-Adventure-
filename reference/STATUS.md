@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 8:06 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 8:17 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sunday night's full log: `reference/archive/status/2026-12-06-night.md`. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -63,6 +63,15 @@ Sunday night's full log: `reference/archive/status/2026-12-06-night.md`. Saturda
   commit (no branch CI; the release branch runs the full set). Its rough spot: the reveal flag 30 px past Dot's line ("CHECKPOINT!"
   and Easy's heart pop during the reveal; seen in the lead's stills too). RULED 8:06 AM: move it (data) past Pokey's line; no flag, heart
   or checkpoint text on screen during either reveal line. NEW FINAL 8:45 without [skip ci]; REL-33's GO-2 waits for that hash.
+- 8:14 my flag bar NARROWED (my own bar was too strict: a standing flag is scenery): no checkpoint POP (text or heart) while either
+  reveal card is up; the levels.test gap rules kept; the shrine not pulled in under PIECES 1d. 8:17 33S2 (REPORTED, played 16/16):
+  last flag BEFORE the wall at 13110 (popped ~4 s before Dot's line), flags 8000/10000/11750/13110, shrine Dot+1,610 = 15100 (1d's
+  1,600 kept), out 16. RESIDUAL it named: a fast adult reaches the shrine 10.8 s after Dot's line; Pokey's card due +10.9 Skip tips,
+  +12.6 Easy Help (the lead's default-Tips plays: +7 s). GO 8:17 AM; it measures yes/no per tier/shape/setting; any "no" goes to Matt as
+  a named rough spot; the cure is engine-side (the clear waits for the level's last story card), after 3-3's link.
+- REL-33's What's New (5 lines, title "Something huge in the dark") APPROVED 8:09 with lines 2+3 merged; claims re-checked on GO-2.
+- 8:13: the lead's dev server had died; the first two final plays crashed at the start (nothing played). Server now a tracked job;
+  final plays rerunning on 99ba833f7's code, then again on the flag head.
 - ENG-33M's run 47820904473 (89f81a1e3): 16 success, 3 running (8:06 AM). Check-in re-armed 8:36.
 - Started 7:01 AM. LANES 2 of 4: DIRECT-33S2 (brief direct33s2.txt; FINAL 8:45, hard stop 9:15) and ENG-33K (ENG-33L's closing-dark
   test + a timecheck fix, push ~7:25). Next check-in 7:35 AM (send_later).
