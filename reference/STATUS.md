@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:31 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:38 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -65,6 +65,14 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     draft row's foes), keep the 240 s cap and every assertion, plant red; after THE BAR's push, only if proven by 3:00, else its own job.
     LEAD'S MISS (11:31 AM): my lure-toy message to ENG-THUMB-2 was headed "11:32 AM", a TYPED time (date read 11:31 after it). Corrected to
     the helper. The rule stands: no time in a message unless read from date in the step just before.
+    11:37 ENG-THUMB-2 (REPORTED): tierBots.test.ts:40 pinned TUNED child normal readHold 0.5: re-recorded 0.4 in 28e2382f (8/9 other
+    tierBots green, all 200 runs replay). The lure toys on their own floor: RING TO CALL green on base/B/head (every tier at the stone in
+    under 1 s); BAIT AND CLIMB green on base, RED on B and the head. Traced: he lets go INSIDE a turn's travel; B's liftDir = lastSteer =
+    the travel's target (+1), a steer that never reached the pad; base's wrong-way bug pressed LEFT and saved him by luck. Two faults:
+    (i) the thumb (liftDir should be the last steer that REACHED the pad, as the brief meant); (ii) baitPlan gives up at the lip
+    (firsttimer.ts:5679). RULED 11:38 AM: (B): fix (i) now (toy red/green, the 3-3 slip and the 1,296 let-gos kept), re-fit, re-record, the whole bar
+    again; the lure toys on their own floor with it; (ii) written up as the next job unless BAIT AND CLIMB stays red with (i). NEW CLOCK:
+    1:30 PM message; push 4:30; stop 5:00 (nothing waits on this branch; not in 0.10.7, no merge until it fits).
   - REL-33 (session_01FhBbYNsnVYeNjsit3kqNV4, Opus xhigh, brief briefs-1207/rel-33.txt): release-0.10.7 FROZEN 8:54 AM at 8d6bb7ddd
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in
