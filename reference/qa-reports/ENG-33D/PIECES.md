@@ -131,6 +131,8 @@ several giants. Now only one of them is ever there, and none appears or goes on 
    (a closing, `dir` the way he travels): put `from` about two sideways screens before `x` (the toy: 2,296 px), so it sets off from
    `x` unseen and is standing when he comes to it. With `from` 896 px before `x` its box showed, so it walked in from BEHIND him
    (24 strides, 19 s) and the bots reached the wall first and stranded there: flown, and refused by no lay check: yours to keep.
+   The same happens if the body BEFORE it is not yet gone as he passes that `from` (the closing waits for it, then he is nearer):
+   played sideways, a closing that came late set off 2,688 px back and walked in past him for 30 s. Leave room for the one before to go.
 3. **He holds still for a closing he can see.** Its hold counts only while some of it is in the view, so `from` far back is safe.
 4. **A foot never lands without its shadow's whole lead** (`gait.ts:462-466`): when he passes `to` while a half-step's foot is in the
    air, that foot comes down on its own print first, then the walk on (to its bed, or into the dark) starts with a whole step.
