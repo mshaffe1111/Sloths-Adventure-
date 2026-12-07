@@ -26,7 +26,7 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
 - LIVE: 0.10.6 "Down into the dark" (3-1 + 3-2). PR #82 merged by Matt 8:36 PM Sat, merge 2c2a49d65; publish run 47594012523 SUCCESS
   9:56 PM; gh-pages be2d7334c; APK v0.10.6-51 on Releases (all CHECKED by gh api). NOT CHECKED: the live page (no github.io from here).
   Matt's handoff doc ticked 5:09 PM Sun (live version, the 0.10.6 line, next = 3-3, Mon 6 PM).
-- LANES 2 of 4 since 8:57 PM: ENG-33J, ENG-33I; DIRECT-33S next (each looked at every 30 min; next check-in 5:40 PM, trig_01EkvfPGpxsW7v1hdcnr77uc):
+- LANES 4 of 4 since 9:07 PM: ENG-33J (FINAL pending), ENG-33I (proof to 10:36), DIRECT-33G (last push), DIRECT-33S (to ~11:07) (each looked at every 30 min; next check-in 5:40 PM, trig_01EkvfPGpxsW7v1hdcnr77uc):
   1. ENG-33C session_01FhBbYJpdNyuQHWv4gSem1g (Fable 5.2 high), t-eng-33c from t-eng-33b cd75daf6d: main 2c2a49d65 merged in (4
      known conflicts: glow x3 = main's shipped fix; gates.yml = both), the full set on GitHub (candidate.yml), "HOW 3-3 USES THE
      PIECES" page, frozen. Merge pushed by 6:30; checkpoint (all but seedlists green) ~7:15; final ~8:30; hard stop 9:00 PM.
@@ -183,6 +183,11 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   bots 40/40); ruled keep it, push at 9:45 only if its list is green bar the named red; DIRECT-33S brief starts from that head.
   CI (lead read): 47721662425 (33F) 18/19, seedlists(1) running 67 min; 47730748829 (33H) queued; 47723775933 seed lists 7 running.
   Sent Matt 3 upright stills of 3-3 (fallback version) at 8:58.
+  9:06 PM: ENG-33I CODE PUSHED at 9:05 (46 min early): t-eng-33i 0fc73eaa7 = ba1082a1e + 33J 54f5df9a7 + the nose closing (2de75232b).
+  REPORTED by its builder: gaitNose.test red on base 1/16, green 16/16; nose-row bots 2/2 all tiers both shapes; tsc; generalitycheck.
+  Lead CHECKED the log and the diff's file list. Local proof still due 10:36 PM. DIRECT-33G told to push its spacing head now.
+  DIRECT-33S STARTED 9:06 PM (session_01FhBbYNoJNXCjGA2KTvAKBm, Opus 5.5 high, content; brief direct33s.txt at de6f6a78a): budget to
+  ~11:07 PM, hard stop ~12:07 AM. LANES 4 of 4: ENG-33J (FINAL pending), ENG-33I (proof), DIRECT-33G (last push), DIRECT-33S.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
