@@ -1,0 +1,30 @@
+the draw check, ALONE (the lock and the page runs over, the importer run stopped by pid; running beside it: 0), clean worktree of cb9795b77: THE NOSE ROW (lent slot 3-3 by PERF_BOOT, __GAIT_ROW nose; four spots a way, one of them the mark); started Sun Dec  6 21:58:22 EST 2026
+draw check: 3-3 at q0, upright and sideways, 4 spots each
+[land 02:59:18] 3-3 land 40s 4 spots, 32 counted frames, 112 sites 
+[port 02:59:19] 3-3 port 40s 4 spots, 32 counted frames, 112 sites 
+
+✓ 3-3 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.61 (limit 7.5)
+    drawImageCalls 61.89 (limit 400)
+    fillStrokeCalls 582.43 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 3-3 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.28 (limit 7.5)
+    drawImageCalls 82.50 (limit 400)
+    fillStrokeCalls 753.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 2.00 (limit 32)
+  note shrunkOver2_5x 2.00 at spot 3 (x 3450) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (58 s; raw results in /tmp/drawcheck-AIvvRQ)
+EXIT 0 Sun Dec  6 21:59:19 EST 2026
