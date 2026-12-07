@@ -1,0 +1,59 @@
+
+2-2 normal its default (Tips): he reached the door at 4.3 s; the stage cleared at 14.53 s of game time (10.2 s at the door); the Stage Cleared card was on the page 14.54 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+         0    0.01  "DotA sloth said "Oh" ten minutes ago. He's still saying it."
+      2.57    2.57  "Dot+1A sloth said "Oh" ten minutes ago. He's still saying it."
+      2.73    2.74  "Dot+2A sloth said "Oh" ten minutes ago. He's still saying it."
+      7.63    7.62  (no card)
+      7.93    7.92  "DotEnough for a crown! The king will be thrilled."
+      8.53    8.53  "Dot+1Enough for a crown! The king will be thrilled."
+      8.93    8.94  "Dot+2Enough for a crown! The king will be thrilled."
+      11.7   11.71  "Dot+1Enough for a crown! The king will be thrilled."
+     14.53   14.54  (no card)
+     14.53   14.54  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 31213): "Enough for a crown! The king will be thrilled." (reads in 6.0 s) -> ON THE CARD at 7.93 s, for 6.6 s before it was taken down or covered  [the last line: OK]
+ROW | 2-2 | normal | Tips (default) | at the door 10.2 s | the last line: on the card 6.6 s (reads in 6.0 s) | faults so far 0
+
+2-2 normal Skip tips: he reached the door at 4.3 s; the stage cleared at 14.43 s of game time (10.1 s at the door); the Stage Cleared card was on the page 14.43 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+      0.03    0.02  "DotA sloth said "Oh" ten minutes ago. He's still saying it."
+       2.6    2.58  "Dot+1A sloth said "Oh" ten minutes ago. He's still saying it."
+      7.53    7.51  (no card)
+      7.83    7.81  "DotEnough for a crown! The king will be thrilled."
+     14.43   14.43  (no card)
+     14.43   14.43  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 31213): "Enough for a crown! The king will be thrilled." (reads in 6.0 s) -> ON THE CARD at 7.83 s, for 6.6 s before it was taken down or covered  [the last line: OK]
+ROW | 2-2 | normal | Skip tips | at the door 10.1 s | the last line: on the card 6.6 s (reads in 6.0 s) | faults so far 0
+
+2-2 easy its default (Help): he reached the door at 4.37 s; the stage cleared at 14.83 s of game time (10.5 s at the door); the Stage Cleared card was on the page 14.83 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+      0.03    0.03  "DotA sloth said "Oh" ten minutes ago. He's still saying it."
+      2.57    2.56  "Dot+1A sloth said "Oh" ten minutes ago. He's still saying it."
+      2.63    2.62  "Dot+2A sloth said "Oh" ten minutes ago. He's still saying it."
+      7.93    7.91  (no card)
+      8.23    8.21  "DotEnough for a crown! The king will be thrilled."
+      8.83    8.81  "Dot+1Enough for a crown! The king will be thrilled."
+      8.87    8.84  "Dot+2Enough for a crown! The king will be thrilled."
+      11.6   11.59  "Dot+1Enough for a crown! The king will be thrilled."
+     14.83   14.83  (no card)
+     14.83   14.83  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 31816): "Enough for a crown! The king will be thrilled." (reads in 6.0 s) -> ON THE CARD at 8.23 s, for 6.6 s before it was taken down or covered  [the last line: OK]
+ROW | 2-2 | easy | Help (default) | at the door 10.5 s | the last line: on the card 6.6 s (reads in 6.0 s) | faults so far 0
+
+2-2 easy Skip tips: he reached the door at 4.37 s; the stage cleared at 14.5 s of game time (10.1 s at the door); the Stage Cleared card was on the page 14.51 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+         0       0  "DotA sloth said "Oh" ten minutes ago. He's still saying it."
+      2.57    2.57  "Dot+1A sloth said "Oh" ten minutes ago. He's still saying it."
+       7.6    7.59  (no card)
+       7.9    7.89  "DotEnough for a crown! The king will be thrilled."
+      14.5   14.51  (no card)
+      14.5   14.51  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 31816): "Enough for a crown! The king will be thrilled." (reads in 6.0 s) -> ON THE CARD at 7.9 s, for 6.6 s before it was taken down or covered  [the last line: OK]
+ROW | 2-2 | easy | Skip tips | at the door 10.1 s | the last line: on the card 6.6 s (reads in 6.0 s) | faults so far 0
+
+PASS: the stage's last story line was on the card for its reading time before the Stage Cleared card, every run
+EXIT 0

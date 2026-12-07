@@ -1,0 +1,28 @@
+
+3-2 normal its default (Tips): he reached the door at -1 s; the stage cleared at -1 s of game time; the Stage Cleared card NEVER CAME
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+       1.4    1.39  "DotToo dark? Stand still. The glowworms will wake.Skip tips"
+         2    1.98  "Dot+2Too dark? Stand still. The glowworms will wake.Skip tips"
+       2.6    2.58  "Dot+3Too dark? Stand still. The glowworms will wake.Skip tips"
+  THE ENGINE SAID 2 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 3608): "Her note! Too dark for me. You read it." (reads in 6.0 s) -> NEVER ON THE CARD  [THE LAST LINE: LOST OR CUT SHORT]
+ROW | 3-2 | normal | Tips (default) | at the door NaN s | the last line: NEVER ON THE CARD | faults so far 2
+
+3-2 normal Skip tips: he reached the door at -1 s; the stage cleared at -1 s of game time; the Stage Cleared card NEVER CAME
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+       0.9    0.88  "DotCan't see you. Stay where I can hear you."
+      2.57    2.56  "Dot+1Can't see you. Stay where I can hear you."
+  THE ENGINE SAID 2 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 3608): "Her note! Too dark for me. You read it." (reads in 6.0 s) -> NEVER ON THE CARD  [THE LAST LINE: LOST OR CUT SHORT]
+ROW | 3-2 | normal | Skip tips | at the door NaN s | the last line: NEVER ON THE CARD | faults so far 4
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+    at measure (<worktree>/tools/engine/doorpage.mjs:116:28)
+    at async file://<worktree>/tools/engine/doorpage.mjs:153:3 {
+  log: []
+}
+
+Node.js v22.23.5

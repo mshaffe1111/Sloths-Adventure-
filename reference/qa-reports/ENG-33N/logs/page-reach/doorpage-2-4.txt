@@ -1,0 +1,44 @@
+2-4 normal its default (Tips): no engine, or the stage lays no story line
+
+2-4 normal Skip tips: he reached the door at 7.63 s; the stage cleared at 13.73 s of game time (6.1 s at the door); the Stage Cleared card was on the page 13.75 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+       0.6     0.6  "PokeyI could watch this river all day... Not now. Swing, Pokey."
+       2.6     2.6  "Pokey+1I could watch this river all day... Not now. Swing, Pokey."
+      7.93    7.93  (no card)
+      8.23    8.23  "PokeySo this is what Dot sees all day."
+     13.73   13.75  (no card)
+     13.73   13.75  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Pokey at 2.57 s (x 28993): "So this is what Dot sees all day." (reads in 5.5 s) -> ON THE CARD at 8.23 s, for 5.5 s before it was taken down or covered  [the last line: OK]
+ROW | 2-4 | normal | Skip tips | at the door 6.1 s | the last line: on the card 5.5 s (reads in 5.5 s) | faults so far 1
+
+2-4 easy its default (Help): he reached the door at 7.97 s; the stage cleared at 20.73 s of game time (12.8 s at the door); the Stage Cleared card was on the page 20.74 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+       0.5    0.51  "PokeyI could watch this river all day... Not now. Swing, Pokey."
+      0.57    0.57  "Pokey+1I could watch this river all day... Not now. Swing, Pokey."
+      2.03    2.04  "DotFlick up when a log drifts close.Skip tips"
+      2.63    2.64  "Dot+2Flick up when a log drifts close.Skip tips"
+      7.17    7.18  "Dot+3Flick up when a log drifts close.Skip tips"
+     14.93   14.92  (no card)
+     15.23   15.23  "Pokey+2So this is what Dot sees all day."
+     16.13   16.14  "Pokey+1So this is what Dot sees all day."
+     20.73   20.74  (no card)
+     20.73   20.74  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Pokey at 2.57 s (x 29158): "So this is what Dot sees all day." (reads in 5.5 s) -> ON THE CARD at 15.23 s, for 5.5 s before it was taken down or covered  [the last line: OK]
+ROW | 2-4 | easy | Help (default) | at the door 12.8 s | the last line: on the card 5.5 s (reads in 5.5 s) | faults so far 1
+
+2-4 easy Skip tips: he reached the door at 7.97 s; the stage cleared at 13.37 s of game time (5.4 s at the door); the Stage Cleared card was on the page 13.37 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+      0.23    0.22  "PokeyI could watch this river all day... Not now. Swing, Pokey."
+       2.6    2.59  "Pokey+1I could watch this river all day... Not now. Swing, Pokey."
+      7.57    7.54  (no card)
+      7.87    7.85  "PokeySo this is what Dot sees all day."
+     13.37   13.37  (no card)
+     13.37   13.37  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Pokey at 2.57 s (x 29158): "So this is what Dot sees all day." (reads in 5.5 s) -> ON THE CARD at 7.87 s, for 5.5 s before it was taken down or covered  [the last line: OK]
+ROW | 2-4 | easy | Skip tips | at the door 5.4 s | the last line: on the card 5.5 s (reads in 5.5 s) | faults so far 1
+
+FAIL: 1 fault(s)
+EXIT 1

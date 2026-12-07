@@ -1,0 +1,62 @@
+
+2-1 normal its default (Tips): he reached the door at 6.4 s; the stage cleared at 15.4 s of game time (9.0 s at the door); the Stage Cleared card was on the page 15.4 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+       2.6    2.58  "DotA whole village of sloths! They're all still waving."
+       3.2    3.18  "Dot+1A whole village of sloths! They're all still waving."
+      4.67    4.66  "Dot+2A whole village of sloths! They're all still waving."
+       9.5    9.47  (no card)
+       9.8    9.77  "DotHer mark, right on the village gate!"
+      10.4   10.38  "Dot+2Her mark, right on the village gate!"
+     11.97   11.96  "Dot+1Her mark, right on the village gate!"
+      15.4    15.4  (no card)
+      15.4    15.4  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 2 lines, 2 of them story lines the stage lays:
+    Dot at 2.57 s (x 31756): "A whole village of sloths! They're all still waving." (reads in 6.0 s) -> ON THE CARD at 2.6 s, for 6.9 s before it was taken down or covered
+    Dot at 4.67 s (x 32354): "Her mark, right on the village gate!" (reads in 5.0 s) -> ON THE CARD at 9.8 s, for 5.6 s before it was taken down or covered  [the last line: OK]
+ROW | 2-1 | normal | Tips (default) | at the door 9 s | the last line: on the card 5.6 s (reads in 5.0 s) | faults so far 0
+
+2-1 normal Skip tips: he reached the door at 6.4 s; the stage cleared at 15.4 s of game time (9.0 s at the door); the Stage Cleared card was on the page 15.41 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+       2.6    2.59  "DotA whole village of sloths! They're all still waving."
+      4.67    4.67  "Dot+1A whole village of sloths! They're all still waving."
+       9.5    9.48  (no card)
+       9.8    9.78  "DotHer mark, right on the village gate!"
+      15.4   15.41  (no card)
+      15.4   15.41  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 2 lines, 2 of them story lines the stage lays:
+    Dot at 2.57 s (x 31756): "A whole village of sloths! They're all still waving." (reads in 6.0 s) -> ON THE CARD at 2.6 s, for 6.9 s before it was taken down or covered
+    Dot at 4.67 s (x 32354): "Her mark, right on the village gate!" (reads in 5.0 s) -> ON THE CARD at 9.8 s, for 5.6 s before it was taken down or covered  [the last line: OK]
+ROW | 2-1 | normal | Skip tips | at the door 9 s | the last line: on the card 5.6 s (reads in 5.0 s) | faults so far 0
+
+2-1 easy its default (Help): he reached the door at 6.57 s; the stage cleared at 15.43 s of game time (8.9 s at the door); the Stage Cleared card was on the page 15.5 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+       2.6    2.65  "DotA whole village of sloths! They're all still waving."
+       3.2    3.25  "Dot+1A whole village of sloths! They're all still waving."
+       4.8    4.83  "Dot+2A whole village of sloths! They're all still waving."
+       9.2    9.23  "Dot+3A whole village of sloths! They're all still waving."
+      9.53    9.56  (no card)
+      9.83    9.86  "DotHer mark, right on the village gate!"
+     10.43   10.46  "Dot+2Her mark, right on the village gate!"
+     11.97   12.01  "Dot+1Her mark, right on the village gate!"
+     15.43    15.5  (no card)
+     15.43    15.5  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 2 lines, 2 of them story lines the stage lays:
+    Dot at 2.57 s (x 32340): "A whole village of sloths! They're all still waving." (reads in 6.0 s) -> ON THE CARD at 2.6 s, for 6.9 s before it was taken down or covered
+    Dot at 4.77 s (x 32967): "Her mark, right on the village gate!" (reads in 5.0 s) -> ON THE CARD at 9.83 s, for 5.6 s before it was taken down or covered  [the last line: OK]
+ROW | 2-1 | easy | Help (default) | at the door 8.9 s | the last line: on the card 5.6 s (reads in 5.0 s) | faults so far 0
+
+2-1 easy Skip tips: he reached the door at 6.57 s; the stage cleared at 15.4 s of game time (8.8 s at the door); the Stage Cleared card was on the page 15.42 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+       2.6    2.59  "DotA whole village of sloths! They're all still waving."
+      4.77    4.76  "Dot+1A whole village of sloths! They're all still waving."
+       9.5    9.48  (no card)
+       9.8    9.78  "DotHer mark, right on the village gate!"
+      15.4   15.42  (no card)
+      15.4   15.42  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 2 lines, 2 of them story lines the stage lays:
+    Dot at 2.57 s (x 32340): "A whole village of sloths! They're all still waving." (reads in 6.0 s) -> ON THE CARD at 2.6 s, for 6.9 s before it was taken down or covered
+    Dot at 4.77 s (x 32967): "Her mark, right on the village gate!" (reads in 5.0 s) -> ON THE CARD at 9.8 s, for 5.6 s before it was taken down or covered  [the last line: OK]
+ROW | 2-1 | easy | Skip tips | at the door 8.8 s | the last line: on the card 5.6 s (reads in 5.0 s) | faults so far 0
+
+PASS: the stage's last story line was on the card for its reading time before the Stage Cleared card, every run
+EXIT 0

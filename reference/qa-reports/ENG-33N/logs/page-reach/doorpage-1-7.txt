@@ -1,0 +1,56 @@
+
+1-7 normal its default (Tips): he reached the door at 6 s; the stage cleared at 15.67 s of game time (9.7 s at the door); the Stage Cleared card was on the page 15.67 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+      1.33    1.31  "DotRun through petals to pick them up.Skip tips"
+      1.93    1.92  "Dot+1Run through petals to pick them up.Skip tips"
+      2.57    2.56  "Dot+2Run through petals to pick them up.Skip tips"
+      7.27    7.24  (no card)
+      7.57    7.54  "DotHer mark! She walked right past my bush with her chin up."
+      8.17    8.14  "Dot+2Her mark! She walked right past my bush with her chin up."
+     15.67   15.67  (no card)
+     15.67   15.67  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 32828): "Her mark! She walked right past my bush with her chin up." (reads in 7.5 s) -> ON THE CARD at 7.57 s, for 8.1 s before it was taken down or covered  [the last line: OK]
+ROW | 1-7 | normal | Tips (default) | at the door 9.7 s | the last line: on the card 8.1 s (reads in 7.5 s) | faults so far 0
+
+1-7 normal Skip tips: he reached the door at 6 s; the stage cleared at 14.8 s of game time (8.8 s at the door); the Stage Cleared card was on the page 14.79 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+      0.03    0.04  "DotA whole hour in that bush. Meeca says she saw me. Fibs!"
+      2.57    2.55  "Dot+1A whole hour in that bush. Meeca says she saw me. Fibs!"
+       6.4    6.38  (no card)
+       6.7    6.68  "DotHer mark! She walked right past my bush with her chin up."
+      14.8   14.79  (no card)
+      14.8   14.79  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 32828): "Her mark! She walked right past my bush with her chin up." (reads in 7.5 s) -> ON THE CARD at 6.7 s, for 8.1 s before it was taken down or covered  [the last line: OK]
+ROW | 1-7 | normal | Skip tips | at the door 8.8 s | the last line: on the card 8.1 s (reads in 7.5 s) | faults so far 0
+
+1-7 easy its default (Help): he reached the door at 6.17 s; the stage cleared at 14.8 s of game time (8.6 s at the door); the Stage Cleared card was on the page 14.81 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+      0.03    0.03  "DotA whole hour in that bush. Meeca says she saw me. Fibs!"
+       0.2    0.19  "Dot+1A whole hour in that bush. Meeca says she saw me. Fibs!"
+      2.57    2.56  "Dot+2A whole hour in that bush. Meeca says she saw me. Fibs!"
+       3.5    3.48  "Dot+1A whole hour in that bush. Meeca says she saw me. Fibs!"
+      6.37    6.36  (no card)
+      6.67    6.66  "DotHer mark! She walked right past my bush with her chin up."
+      7.27    7.26  "Dot+1Her mark! She walked right past my bush with her chin up."
+      14.8   14.81  (no card)
+      14.8   14.81  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 31391): "Her mark! She walked right past my bush with her chin up." (reads in 7.5 s) -> ON THE CARD at 6.67 s, for 8.2 s before it was taken down or covered  [the last line: OK]
+ROW | 1-7 | easy | Help (default) | at the door 8.6 s | the last line: on the card 8.2 s (reads in 7.5 s) | faults so far 0
+
+1-7 easy Skip tips: he reached the door at 6.17 s; the stage cleared at 14.67 s of game time (8.5 s at the door); the Stage Cleared card was on the page 14.66 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+      0.03    0.04  "DotA whole hour in that bush. Meeca says she saw me. Fibs!"
+      2.57    2.55  "Dot+1A whole hour in that bush. Meeca says she saw me. Fibs!"
+      6.27    6.24  (no card)
+      6.57    6.54  "DotHer mark! She walked right past my bush with her chin up."
+     14.67   14.66  (no card)
+     14.67   14.66  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 31391): "Her mark! She walked right past my bush with her chin up." (reads in 7.5 s) -> ON THE CARD at 6.57 s, for 8.1 s before it was taken down or covered  [the last line: OK]
+ROW | 1-7 | easy | Skip tips | at the door 8.5 s | the last line: on the card 8.1 s (reads in 7.5 s) | faults so far 0
+
+PASS: the stage's last story line was on the card for its reading time before the Stage Cleared card, every run
+EXIT 0
