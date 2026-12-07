@@ -13,8 +13,7 @@
  * ONE CREATURE, A STRETCH EACH: the giants below share one beat's name. A giant that has finished its stretch stands where it stopped
  * (the piece draws it so), and the next stretch's giant waits about 1,500 px or more past its head, so two are not on one screen.
  *
- * No line of Dot's is laid here yet: Matt's words come from the lead (directLevel33.test.ts names the ones still missing). The places they
- * would go are marked "LINE" below.
+ * The words are Matt's (LINES_33), verbatim; directLevel33.test.ts holds them.
  */
 import type { Beat, DirectLayout, DirectLevel, Giant } from './lay.ts';
 import { usedPrints, type GaitSet } from '../gait.ts';
@@ -29,8 +28,19 @@ export const BEAT_33 = 'giant';
 /** the far-off shift in the first chamber, heard and never seen (its own beat: one writer a beat) */
 const FAR = 'far';
 
-/** Matt's words for 3-3, verbatim, as the lead brings them (none yet: directLevel33.test.ts is RED naming the ones still missing) */
-export const LINES_33: Readonly<Record<string, string>> = {};
+/** Matt's words for 3-3, verbatim (the board's six, Matt 6:56 PM 12-06 "U decide", the lead's ruling: all six). The third, "Its feet are
+ *  loud. Ours can be loud at the same time.", is said after 3 misses in a stretch: no piece says a line on a miss count, so it is NOT laid
+ *  (it is the engine line's; directLevel33.test.ts names it) */
+export const LINES_33 = {
+  threads: 'Look. When it walks, the threads swing.',
+  warm: "I'm not hiding. I'm keeping you warm.",
+  bigger: "It's bigger with my eyes open. I checked.",
+  wall: "It's packed solid. We'd need something really, really heavy.",
+  sloth: "Pokey... it's a sloth. A really, really big sloth.",
+  family: 'Standing still runs in the family.',
+} as const;
+/** the line no piece can say yet (after 3 misses in one stretch) */
+export const LINE_33_UNLAID = { loud: 'Its feet are loud. Ours can be loud at the same time.' } as const;
 
 /** the stretches (x of where its lead foot stands as it starts, how far it walks, HIS stretch from..to) */
 export const STRETCH = {
@@ -44,8 +54,8 @@ export const STRETCH = {
 } as const;
 /** beat 9: it walks in two strides and stands; he holds still; it sniffs; four footfalls to the wall, the fourth the stamp (the toy's) */
 export const CLOSE = { from: 16800, start: 17596, wallX: 17596 + 6 * STRIDE, wallW: 56, wallTall: 420 } as const;
-export const WIDTH = 19000;
-export const EXIT_X = 18600;
+export const WIDTH = 19600;
+export const EXIT_X = 19200;
 
 /** the giant's numbers, one setting each (the toy's proven sets, gaitHarness.ts:35/:39: grace 0.5 / 1.0 s, a stop announced 0.5 / 0.8 s
  *  ahead, the tell 0.5 / 0.8 s, Easy's rhythm steady with no half-step, the closing's hold 6 s Normal, 4 s Easy) */
@@ -116,7 +126,9 @@ function footsteps(n: Numbers33): DirectLayout {
     },
     {
       name: '2 watch from the ledge', x0: 1300, x1: 2300,
-      // (it sets off as he steps out on the ledge; he is out of its hearing up here. LINE (1) would go here, x 1500: Dot at a swinging thread)
+      // (it sets off as he comes to the ledge's lip; he is out of its hearing up here. Dot teaches the rule as he gets there, the threads
+      //  beside him, 100 px before it sets off and 100 before the drop: nothing on the ledge can hear him)
+      says: [{ x: 2150, text: LINES_33.threads, teach: true }],
       // (a thin shelf over the gallery floor: the giant's prints and the frogs' first seats lie on the floor under it)
       floors: [{ x0: 1300, x1: 2300, y: LEDGE, thin: 40 }, { x0: 1300, x1: 2300, y: FLOOR }],
       threads: [1650, 2050].map((x, i) => thread(x, i)),
@@ -126,7 +138,8 @@ function footsteps(n: Numbers33): DirectLayout {
     },
     {
       name: '3 first follow', x0: 2300, x1: 3700,
-      // (he drops into its trail: the first miss on a stretch is spared, a rumble and the threads flash)
+      // (he drops into its trail: the first miss on a stretch is spared, a rumble and the threads flash. Dot dives into his fur)
+      says: [{ x: 2450, text: LINES_33.warm, story: 'Dot' }],
       floors: [{ x0: 2300, x1: 3700, y: FLOOR }],
       threads: [2700, 3300].map((x, i) => thread(x, i)),
     },
@@ -144,7 +157,8 @@ function footsteps(n: Numbers33): DirectLayout {
     },
     {
       name: '6 breather', x0: 6600, x1: 9300,
-      // (it has stopped where its stretch ends and stands asleep; he walks on under it to a heart and a flag. LINE (B3/B5) would go here, x 8000)
+      // (it has stopped where its stretch ends and stands asleep; he walks on under it to a heart and a flag, and Dot's joke)
+      says: [{ x: 7900, text: LINES_33.bigger, story: 'Dot' }],
       floors: [{ x0: 6600, x1: 9300, y: FLOOR }],
       hearts: [{ x: 8200, floor: FLOOR }],
       flags: [{ x: 8000, floor: FLOOR }],
@@ -166,14 +180,20 @@ function footsteps(n: Numbers33): DirectLayout {
     {
       name: '9 the circle closes', x0: 16300, x1: WIDTH,
       // (the packed mud wall stands at its last footfall; the long hold; the threads round them wake while he holds still; its last
-      //  stamp breaks the wall and he follows its prints out. LINE (5) would go here, x 16700: Dot at the mud wall)
+      //  stamp breaks the wall and he follows its prints out. Dot explains the locked wall as he comes to the closing, before the hold;
+      //  the reveal is said past the wall, so only after the hold, the threads waking and the stamp; 900 px of walk before the shrine)
+      says: [
+        { x: 16600, text: LINES_33.wall, teach: true },
+        { x: 18300, text: LINES_33.sloth, story: 'Dot' },
+        { x: 18450, text: LINES_33.family, story: 'Pokey' },
+      ],
       floors: [{ x0: 16300, x1: WIDTH, y: FLOOR }],
       giants: [closer],
       flags: [{ x: 16700, floor: FLOOR }],
       threads: [16900, 17350, 17800].map((x, i) => ({ ...thread(x, i), look: 'dark' as const, fuse: 'wake', to: 'lit' as const })),
       fuses: [{ id: 'wake', x: 17350, y: FLOOR - 620, speed: 260, easy: 1.5, on: { near: 900, still: 1.5 } }],
       // (far back over the way out: two amber eyes open as he comes, and blink)
-      eyes: [{ x: 18700, y: FLOOR - 330, pose: 'half', every: 3.4, appear: 1400 }],
+      eyes: [{ x: 19300, y: FLOOR - 330, pose: 'half', every: 3.4, appear: 1400 }],
     },
   ];
   // (flags by the hand-built rule, levels.test.ts: under 2,300 px apart from the start, the last under 2,000 from the shrine. On a giant's

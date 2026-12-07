@@ -7,9 +7,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateStage } from './stageGenerator.ts';
 import { generateAllLevels } from './worldsData.ts';
+import { stageSpec } from './stagePlan.ts';
 import { DIRECT_LEVELS, directStage } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
-import { BEAT_33, CLOSE, EASY_33, EXIT_X, LEVEL_33, LINES_33, NORMAL_33, STRETCH, WIDTH } from './direct/level33.ts';
+import { BEAT_33, CLOSE, EASY_33, EXIT_X, LEVEL_33, LINE_33_UNLAID, LINES_33, NORMAL_33, STRETCH, WIDTH } from './direct/level33.ts';
 import { EASY as TOY_EASY, NORMAL as TOY_NORMAL } from './direct/gaitHarness.ts';
 import { tallOf, type GaitDef, type GaitState } from './gait.ts';
 import { validateStage } from './levelCheck.ts';
@@ -39,21 +40,43 @@ test('the registry: 3-3 is its hand-made file on both settings, the same stage o
   assert.equal(directStage({ ...cfg('3-3'), secret: true } as never, 'normal'), undefined);
 });
 
-test("Matt's words: every line 3-3 needs is laid, verbatim and once; RED until the lead brings Matt's answer (no line is written here)", () => {
-  // (the two the rules need: Dot teaches the rule at a swinging thread before the first follow, and Dot explains the locked wall. The
-  //  board's other four wait on Matt too: 3-3.md section 3c)
-  const NEEDED = [
-    { key: 'threads', where: 'beat 2, x 1500: Dot at a swinging thread (teaches the rule)' },
-    { key: 'wall', where: 'beat 9, x 16700: Dot at the mud wall (explains the locked exit)' },
-  ] as const;
-  const have = LINES_33 as Record<string, string>;
-  const missing = NEEDED.filter((n) => !have[n.key]).map((n) => `${n.key} (${n.where})`);
-  assert.deepEqual(missing, [], `Matt's lines not yet given: ${missing.join('; ')}`);
+test("Matt's words, verbatim (the lead's ruling 6:56 PM 12-06: all six of the board's lines), each laid once where the file puts it, as its kind; the sixth (after 3 misses) is not laid: no piece says a line on a miss count", () => {
+  assert.deepEqual({ ...LINES_33 }, {
+    threads: 'Look. When it walks, the threads swing.',
+    warm: "I'm not hiding. I'm keeping you warm.",
+    bigger: "It's bigger with my eyes open. I checked.",
+    wall: "It's packed solid. We'd need something really, really heavy.",
+    sloth: "Pokey... it's a sloth. A really, really big sloth.",
+    family: 'Standing still runs in the family.',
+  });
+  assert.deepEqual({ ...LINE_33_UNLAID }, { loud: 'Its feet are loud. Ours can be loud at the same time.' });
+  assert.deepEqual([stageSpec(3, 3)?.type, stageSpec(3, 3)?.desc], ['stealth', 'Something huge is walking in the dark. Follow its footprints.'], "3-3's plan row: its blurb, Matt's");
   for (const s of SETTINGS) {
-    const said = all(s, 'says').map((x) => x.text);
-    for (const line of Object.values(have)) assert.equal(said.filter((t) => t === line).length, 1, `${s}: "${line}" laid once`);
-    assert.equal(said.length, Object.keys(have).length, `${s}: a line laid that is not Matt's`);
+    const said = all(s, 'says');
+    assert.deepEqual(said.map((x) => x.text).sort(), Object.values(LINES_33).sort(), `${s}: the lines laid`);
+    const at = (t: string) => said.find((x) => x.text === t)!;
+    // (where: the rule taught on the ledge before it sets off (2250) and before the drop (2300); the wall explained before the closing's stand; the reveal after it)
+    assert.ok(at(LINES_33.threads).teach && at(LINES_33.threads).x < STRETCH.follow.from && at(LINES_33.threads).x > 1300, 'the rule, taught on the ledge');
+    assert.ok(at(LINES_33.wall).teach && at(LINES_33.wall).x < CLOSE.from, 'the wall, before the closing');
+    assert.deepEqual([at(LINES_33.warm).story, at(LINES_33.bigger).story, at(LINES_33.sloth).story, at(LINES_33.family).story], ['Dot', 'Dot', 'Dot', 'Pokey']);
+    assert.ok(at(LINES_33.sloth).x > CLOSE.wallX + CLOSE.wallW && at(LINES_33.family).x > at(LINES_33.sloth).x && EXIT_X - at(LINES_33.family).x >= 700, 'the reveal past the wall (only after the stamp), with room to read before the shrine');
+    assert.ok(!said.some((x) => x.text === LINE_33_UNLAID.loud), `${s}: the miss line is laid by x`);
   }
+});
+
+test("played: each of 3-3's lines is said once, where the file put it, on both settings", () => {
+  try {
+    for (const s of SETTINGS) {
+      setDifficulty(s);
+      const sim = new RealPlay('3-3', 1, cfg('3-3'));
+      for (const line of all(s, 'says').sort((a, b) => a.x - b.x)) { sim.stand(line.x - 20, line.x - 20 < 2300 ? 590 : 770); for (let i = 0; i < 45; i++) sim.frame({ right: true }); }
+      for (const line of all(s, 'says')) {
+        const said = sim.said.filter((q) => q.text === line.text);
+        assert.equal(said.length, 1, `${s}: "${line.text}" was said ${said.length} times`);
+        assert.ok(Math.abs(said[0].x - line.x) < 30, `${s}: "${line.text}" said at x ${Math.round(said[0].x)}, laid at ${line.x}`);
+      }
+    }
+  } finally { setDifficulty('normal'); }
 });
 
 test('the beats in order, end to end with no hole, both settings the same stretches; the exit past the wall', () => {
