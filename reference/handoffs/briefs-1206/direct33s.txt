@@ -1,4 +1,4 @@
-DIRECT-33S: 3-3 "In Its Footsteps", the switch to the finished giant pieces, as data, clock on. Written by the lead 8:56 PM ET Sun 12-06.
+DIRECT-33S: 3-3 "In Its Footsteps", the switch to the finished giant pieces, as data, clock on. Written by the lead 8:56 PM ET Sun 12-06; base and ENG-33I head updated 9:07 PM.
 Sloths Rainforest Adventures is Matt's phone-first side-scrolling sloth platformer. 3-3 was laid by DIRECT-33G (t-direct-33g, head
 d96989c75, code 220035490; its report reference/qa-reports/DIRECT-33G/REPORT.md, "EXACT NEXT STEP"). While it was laid, the engine line
 built the pieces it lacked: ENG-33H (a stage's own story lines reach the bubble), ENG-33J (a giant comes out of the dark and goes back
@@ -11,7 +11,19 @@ READ FIRST, nothing else unless the build needs it:
 3. On t-eng-33i: reference/qa-reports/ENG-33D/PIECES.md (how a level lays each piece: section 1d the reveal spacing, the dark section,
    the nose closing) and the three reports ENG-33H, ENG-33J, ENG-33I.
 4. The board's beats (only if you need them): `git show origin/t-board-33:reference/design/v2/3-3.md`, Pitch 2.
-BASE: origin/t-direct-33g as it stands when you start (d96989c75, or DIRECT-33G's 9:45 PM push: 33H merged and the reveal spacing laid); merge origin/t-eng-33i (its code head as the lead names it). BRANCH: t-direct-33s (new). Never force-push.
+BASE: origin/t-direct-33g's head when you branch (DIRECT-33G is pushing at ~9:10 PM: 33H merged and the reveal spacing laid; if its
+head is still d96989c75 when your reading is done, tell the lead and branch from it). Merge origin/t-eng-33i at 0fc73eaa7 (ENG-33I's
+code head: 33H ba1082a1e + 33J 54f5df9a7 + the nose closing; its local proof runs to ~10:36 PM, so build on it but report any piece
+fault at once). BRANCH: t-direct-33s (new). Never force-push.
+HOW A LEVEL LAYS THE NOSE CLOSING (ENG-33I's builder, 9:05 PM; data only): on the closing's Giant row add `nose: true` inside
+`closing`, and: (a) `dir` = the way he travels; (b) `far` an ODD number of strides and the beats' steps add up to it on both settings
+(best 3, 7, 11); (c) the mark he waits at is x + dir*(far + stride): it must lie inside from..to; (d) wall.x0 = x + dir*(far +
+steps*stride) as before; `steps` 12 or more at stride 84 so its hindmost foot has passed him before the stamp; (e) `fromDark: true`
+(+ `intoDark: true`) so it comes from behind him out of view; `from` behind the mark (toy: 616 px). The lay refuses (a)-(c) in words.
+Worked example: src/game/direct/gaitHarness.ts NOSE_LEVEL on t-eng-33i. PIECES.md on t-eng-33i: 1d the reveal spacing, 1e the dark.
+From ENG-33J: a body going into the dark the way he travels leaves a running player slowly (sideways ~2,900 px before it is out of
+view): start the next stretch 3,300 px or more past its `to`; a closing out of the dark wants `from` two sideways screens before its
+`x` and the body before it gone by then; the closing says `intoDark`. A body's footfalls sound while it walks in unseen (ruled: keep).
 THE JOB (level33.ts and its test; nothing in the engine: an engine fault STOPS you and goes to the lead in one line):
 1. ONE GIANT WALKING ITS CIRCLE: body 1 goes into the dark (drop the fallback `sleeps` at its end; the breather's lying rest stays);
    body 2 comes out of the dark toward him and goes back into it; body 3 is the closing that comes from behind him (`fromDark`,
