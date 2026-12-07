@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 9:13 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 9:23 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -46,6 +46,15 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     s of 6.0). CURE ACCEPTED: at the open door the clear waits while a line the stage's data laid is owed (nothing hurts him; a tap ends
     it; 20 s cap; time taken at the door; headless runs never wait). Harshest case 11-12 s at the door: ACCEPTED (the card is up, a tap
     ends it). Added to its bar: THE REACH (every stage where the wait triggers for the fastest tier, longest wait each).
+    9:22 PUSHED t-eng-33k b1d4f26e8 (code 3f2b88686; REPORTED): storyDoor.test 2/2 (red 1/2 with the plant); story/tip/guide/exit
+    files 374/374; tsc 0; gaitBots 11/11; 3-3 merged: sayspage 4/4, castBots 360/360, level test 16/16; lock 3264 unchanged. THE REACH
+    (headless floor, fastest bots): the door waits on 7 SHIPPED stages too: 2-1 7.7 s (two lines), 2-2 4.2, 1-7 4.0, 1-8 2.5, 1-9 1.2,
+    3-3 1.3, 2-4 0.3 (less 1.9 s of cheer already there); never on 1-2, 2-5, 2-6, 2-7, 3-2. On those stages the clear has been CUTTING
+    that line for fast players since they shipped. 9:23 AM the lead CHECKED the code diff (scoped: engine.ts door wait + 20 s cap, guideShown
+    guideDone, dotSay laidOut, DotGuide 1 line, realPlay 1 line). RULED: INTO 0.10.7 IF THE PAGE PROVES IT BEYOND 3-3 (the risk: a laid
+    line silently not said never reports done and holds a shipped door 20 s; headless cannot see it): doorpage.mjs on the 6 other reach
+    stages x both settings x default/Skip tips + 2-1 on a cleared save + 3-2 (no wait) + a Pokey-while-Dot-away line; report 10:15. The
+    lead runs 2-1 on the page himself (scratchpad door/, tracked job). Then REL-33 merges BOTH (petal fix + b1d4f26e8) in ONE re-freeze.
 - CI CHECKED 8:57: ENG-33M 47820904473 (t-eng-33k 89f81a1e3) SUCCESS 19/19. t-direct-33s 47832506735: 10 ok, test (3) FAILED (the
   petal gap; 861 pass, 1 fail), 8 still running. release-0.10.7 47835689309: started 8:54.
 - Matt's test link: 3-3 live since 8:52 AM (artifact version 1796651525-8a88). It carries the petal gap (60 px over a test bar; not
