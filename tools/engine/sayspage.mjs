@@ -4,7 +4,9 @@
  * has broken the wall, walks on at a run and stands short of the exit. Every story line the stage's data lays (the engine hands it
  * over with `who`) must come up on the card; the run prints when each was said and when it was on the card, and fails on one that
  * never was.
- *   node tools/engine/sayspage.mjs <stage id> [toy] [port] [setting,setting] [help,help]
+ *   node tools/engine/sayspage.mjs <stage id> [toy] [port] [setting,setting] [help,help] [all]
+ * `all`: first every story line the stage lays BEFORE the closing, each in turn: he is stood 150 px short of its place for 2 s,
+ * walks past it at a run for 600 px and stands 14 s (the ground under that place; whatever walks there walks, and may catch him).
  * `toy`: the page is lent the says row under that id (tools/engine/gaitBoot.ts __GAIT_ROW 'says'; the id must be no direct level of
  * the game); without it the stage is the game's own. Settings: normal, easy. Help: default (nothing stored, what a new player gets:
  * Tips on Normal, Help on Easy; LESSONS D50), help, tips, quiet (Skip tips). By default both settings, each on its default and on
@@ -20,7 +22,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const args = process.argv.slice(2);
 const stage = args[0], toy = args[1] === 'toy', rest = args.slice(toy ? 2 : 1);
 if (!stage) { console.error('usage: node tools/engine/sayspage.mjs <stage id> [toy] [port] [normal,easy] [tips,quiet]'); process.exit(2); }
-const port = Number(rest[0] || 5271), settings = (rest[1] || 'normal,easy').split(','), helps = (rest[2] || 'default,quiet').split(',');
+const port = Number(rest[0] || 5271), settings = (rest[1] || 'normal,easy').split(','), helps = (rest[2] || 'default,quiet').split(','), all = rest[3] === 'all';
 /** the help settings by the name the menu gives them, and as stored (dotGuideHelp.ts) */
 const HELP = { help: ['Help', 'teach'], tips: ['Tips', 'reminders'], quiet: ['Skip tips', 'quiet'] };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -58,10 +60,15 @@ for (const setting of settings) for (const help of helps) {
   }
   if (!ok) { console.log(`${tag}: no engine, or the stage's last giant is no closing`); bad++; await ctx.close(); continue; }
   for (let t = Date.now(); Date.now() - t < 20000; ) { if (!(await page.getByText(/This stage:/).count().catch(() => 0))) break; await sleep(500); }
-  await page.evaluate(() => {
+  await page.evaluate((every) => {
     const e = window.__engine(), piece = e.pieces.find((q) => q.kind === 'gait'), close = piece.runs[piece.runs.length - 1];
     const end = e.currentStage.exitTotemX - 60;
-    const G = (window.__says = { x: close.def.from + 100, end, done: false, t0: e.gameTime, said: [], cards: [], bub: '' });
+    // (`all`: the legs before the closing, one for each story line laid short of it: its place, and the ground under it)
+    const legs = !every ? [] : (e.proto?.hints ?? []).filter((h) => h.story && h.x < close.def.from).map((h) => h.x).sort((a, b) => a - b).map((x) => {
+      const under = e.currentStage.platforms.filter((f) => f.x <= x && x <= f.x + f.width);
+      return { x, y: under.length ? Math.max(...under.map((f) => f.y)) - e.player.height : close.def.y, t: -1 };
+    });
+    const G = (window.__says = { x: legs.length ? legs[0].x - 150 : close.def.from + 100, y: legs.length ? legs[0].y : close.def.y, legs, leg: 0, end, done: false, t0: e.gameTime, said: [], cards: [], bub: '' });
     const og = e.callbacks.onGuide;
     e.callbacks.onGuide = function (text, s, passed, opts) {
       if (text && !passed) G.said.push({ t: +(e.gameTime - G.t0).toFixed(1), x: Math.round(e.player.x), text: String(text), story: opts?.who ?? null, laid: !!opts?.laid });
@@ -70,18 +77,33 @@ for (const setting of settings) for (const help of helps) {
     const U = Object.getPrototypeOf(e).update;
     e.update = function (dt) {
       const p = this.player;
-      if (close.s.broke) G.x = Math.min(end, G.x + 200 * dt);
-      G.done = G.x >= end;
-      p.x = G.x; p.y = close.def.y; p.vy = 0; p.grounded = true; p.vx = close.s.broke && !G.done ? 200 : 0;
+      let walking = false;
+      const L = G.legs[G.leg];
+      if (L) {
+        // (a leg: 2 s short of the line's place, past it at a run for 600 px, 14 s standing; then the next, or the closing)
+        if (L.t < 0) L.t = this.gameTime;
+        const t = this.gameTime - L.t;
+        if (t > 2 && G.x < L.x + 600) { G.x = Math.min(L.x + 600, G.x + 200 * dt); walking = true; }
+        if (t > 2 + 750 / 200 + 14) {
+          G.leg++;
+          const N = G.legs[G.leg];
+          G.x = N ? N.x - 150 : close.def.from + 100;
+          G.y = N ? N.y : close.def.y;
+        }
+      } else {
+        if (close.s.broke) { G.x = Math.min(end, G.x + 200 * dt); walking = G.x < end; }
+        G.done = G.x >= end;
+      }
+      p.x = G.x; p.y = G.y; p.vy = 0; p.grounded = true; p.vx = walking ? 200 : 0;
       if (this.lives < 5) this.lives = 9;
       U.call(this, dt);
-      p.x = G.x; p.y = close.def.y; p.vy = 0; p.grounded = true;
+      p.x = G.x; p.y = G.y; p.vy = 0; p.grounded = true;
       // (the words on the card now, read off the page)
       const bub = [...document.querySelectorAll('.dg-bub')].map((b) => b.textContent.trim()).join(' | ');
       if (bub !== G.bub) { G.bub = bub; G.cards.push({ t: +(this.gameTime - G.t0).toFixed(1), x: Math.round(G.x), text: bub }); }
     };
-  });
-  for (let t = Date.now(); Date.now() - t < 150000; ) { if (await page.evaluate(() => window.__says.done).catch(() => false)) break; await sleep(1000); }
+  }, all);
+  for (let t = Date.now(); Date.now() - t < (all ? 400000 : 150000); ) { if (await page.evaluate(() => window.__says.done).catch(() => false)) break; await sleep(1000); }
   // (he stands short of the exit: the lines said on the way have the time two cards take, one after the other, and a breath)
   await sleep(22000);
   const out = await page.evaluate(() => { const G = window.__says; return { said: G.said, cards: G.cards, done: G.done }; });
