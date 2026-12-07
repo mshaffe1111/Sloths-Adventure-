@@ -134,6 +134,8 @@ export interface GeneratedStage {
   /** the laid glowworm threads and the fuses that light them (thread.ts, direct/lay.ts lays them, run by pieces/threadPiece.ts) */
   threads?: import('./thread.ts').Thread[];
   fuses?: import('./thread.ts').Fuse[];
+  /** the phrases its hum threads play in, each with its listening ledge (thread.ts HumPhrase; ENG-34B) */
+  humPhrases?: import('./thread.ts').HumPhrase[];
   /** the laid amber eye pairs (eyes.ts; scenery far back, run by pieces/eyesPiece.ts) */
   eyes?: import('./eyes.ts').EyePair[];
   /** the laid frog lines (frogLine.ts; scenery that hops on a walker's footfalls, run by pieces/frogLinePiece.ts) and the scripted

@@ -16,6 +16,9 @@ const TONE: Record<ThreadLook, { strand: string; worm: string; glow: string; kno
   gold: { strand: 'rgb(226, 188, 104)', worm: 'rgb(255, 244, 196)', glow: 'rgba(255, 204, 92, 0.15)', knot: 'rgb(214, 170, 84)' },
 };
 const FLASH = { strand: 'rgb(226, 255, 244)', worm: 'rgb(255, 255, 255)', glow: 'rgba(214, 255, 240, 0.2)' };
+/** a true note's bead (its light, then its bright middle; px) and a soft note's ring (pale, opening from `r0` to `r1` px) */
+const BEAD = { glow: 'rgba(255, 236, 170, 0.32)', core: 'rgb(255, 250, 224)', r: 5.5, halo: 13 };
+const RING = { tone: 'rgb(186, 214, 220)', r0: 7, r1: 30, w: 2.4 };
 /** the top of a thread comes down out of the dark: its first FADE px are drawn in steps from nothing (it never ends in a cut line) */
 const FADE = 40, FADE_STEPS = [0.18, 0.42, 0.7] as const;
 
@@ -39,6 +42,13 @@ export interface ThreadShow {
   flash: number;
   /** the game's time, for the glowworms' slow breathing */
   t: number;
+  /** the look it is drawn as now (a hum thread: asleep, awake or gold as its hum stands). Unset: its own */
+  as?: ThreadLook;
+  /** a hum thread's TRUE note: a bead of light running up it from where it was played (`at`, a height), 1 as it starts to 0 as it
+   *  reaches the roof; and its SOFT note: a pale ring opening there, 1 to 0. 0: none */
+  bead: number;
+  ring: number;
+  at: number;
 }
 
 const TAU = Math.PI * 2;
@@ -54,10 +64,11 @@ export function drawThread(ctx: CanvasRenderingContext2D, th: Thread, s: ThreadS
   const y0 = th.top - threadHang(th);
   const worms = s.worms;
   const flash = s.flash > 0.02;
-  const base = TONE[th.look];
+  const look = s.as ?? th.look;
+  const base = TONE[look];
   // (what a glowworm turns as the fuse passes it: a dark thread's `to`; a lit or gold thread is its own look from the start)
-  const woke = TONE[th.look === 'dark' ? s.to : th.look];
-  LIT.all = flash || th.look !== 'dark' || s.reach === Infinity;
+  const woke = TONE[look === 'dark' ? s.to : look];
+  LIT.all = flash || look !== 'dark' || s.reach === Infinity;
   LIT.dx2 = (th.x - s.fx) * (th.x - s.fx);
   LIT.fy = s.fy;
   LIT.r2 = s.reach > 0 && s.reach !== Infinity ? s.reach * s.reach : -1;
@@ -121,7 +132,7 @@ export function drawThread(ctx: CanvasRenderingContext2D, th: Thread, s: ThreadS
     ctx.fill();
     ctx.globalAlpha = 1;
   }
-  if (th.look === 'dark' && !flash) {
+  if (look === 'dark' && !flash) {
     let asleep = false;
     ctx.beginPath();
     for (let i = 0; i < worms.length; i++) {
@@ -148,6 +159,33 @@ export function drawThread(ctx: CanvasRenderingContext2D, th: Thread, s: ThreadS
     }
     ctx.fillStyle = isLit(knots[knots.length - 1]) ? woke.knot : base.knot;
     ctx.fill();
+  }
+
+  // a hum thread's note: TRUE, a bead of light that runs up it to the roof (quick off the mark, slowing: two fills); SOFT, a pale ring
+  // that opens where it was played and fades (one stroke)
+  if (s.bead > 0.01) {
+    const u = 1 - s.bead, e = 1 - (1 - u) * (1 - u);
+    const y = s.at + (y0 + FADE - s.at) * e, x = th.x + threadDx(th, y, s.a, s.heldY);
+    ctx.globalAlpha = Math.min(1, s.bead * 3);
+    ctx.fillStyle = BEAD.glow;
+    ctx.beginPath();
+    ctx.arc(x, y, BEAD.halo, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = BEAD.core;
+    ctx.beginPath();
+    ctx.ellipse(x, y, BEAD.r * 0.8, BEAD.r * 1.25, 0, 0, TAU);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+  if (s.ring > 0.01) {
+    const u = 1 - s.ring;
+    ctx.globalAlpha = 0.75 * s.ring;
+    ctx.strokeStyle = RING.tone;
+    ctx.lineWidth = RING.w;
+    ctx.beginPath();
+    ctx.arc(th.x + threadDx(th, s.at, s.a, s.heldY), s.at, RING.r0 + (RING.r1 - RING.r0) * (1 - (1 - u) * (1 - u)), 0, TAU);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
   }
   ctx.restore();
 }
