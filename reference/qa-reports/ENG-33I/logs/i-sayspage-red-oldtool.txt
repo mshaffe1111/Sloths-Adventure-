@@ -1,0 +1,11 @@
+RED: the says page tool AS IT WAS on the base (tools/engine/sayspage.mjs of 41707ffa, its row name alone changed to the nose row with words), the nose row with words lent slot 3-3, Normal, its default help; started Sun Dec  6 21:39:22 EST 2026
+
+3-3 (the says row) normal its default (Tips): he DID NOT reach the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.1  x 1400  "DotToy row: the level's own teach line, before the mark.Tap here when you've read it. I'll wait!"
+     32.5  x 1400  (no card)
+  THE ENGINE SAID 1 lines, 0 of them story lines the stage lays:
+    NONE: this stage lays no story line here
+
+FAIL: 2 fault(s)
+EXIT 1 Sun Dec  6 21:42:42 EST 2026
