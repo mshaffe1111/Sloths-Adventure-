@@ -1,0 +1,16 @@
+REL-33 step 3: What's New 0.10.7 (2026-12-07, "Something huge in the dark"), the lead's approved five lines (8:09 AM). Each claim checked
+by file and line on 351ea3a8a (merge 2). The petal fix (22a53e4ba) changes one petal's x and nothing a line claims.
+1. "New stage: Footprints in a Circle. Something huge is walking in the dark." (73)
+   src/game/stagePlan.ts:97, the stage's name and blurb, word for word.
+2. "I follow its footprints. When it walks, I walk. When it stops to listen, I hold still." (86)
+   src/game/direct/level33.ts:52, :58 (his stretches lie behind body 1); src/game/pieces/gaitPiece.ts:419 (the prints drawn on the floor);
+   src/game/gait.ts:2-3 (move while it moves, be still when it stops), :15-18 (each stop opens a listen window; a move it hears is a miss).
+3. "If it hears me, it stamps, and I land back on an old footprint. No hearts lost." (79)
+   gaitPiece.ts:301-303 (the stamp sets a knock to his last safe print), :375 host.setBack; src/game/engine.ts:802 -> :9062 lanternSetBack
+   "nothing lost"; gait.ts:5 "Never a heart".
+4. "Little cave frogs hop along in its footprints and freeze when it stops." (71)
+   src/game/frogLine.ts:2, :5-6; laid in level33.ts:180 (frogLines).
+5. "Its last big stamp breaks the mud wall, and the way out opens." (62)
+   gait.ts:648-653 (the walk-off's 12th footfall is weight 2 and pushes 'break'; the 16 `out` footfalls after it are weight 1);
+   gaitPiece.ts:310-315 (wall.broken = true, slam, crumble); level33.ts:70, :154, :235 ("the packed mud wall").
+Left out on purpose: the sloth reveal (the level's ending). whatsNew.test.ts: 4/4 (expected 4), EXIT 0 on 142a55a46.
