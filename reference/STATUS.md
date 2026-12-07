@@ -94,6 +94,12 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   CI_LIST_MINUTES carry the measuring runner's speed (0.65x-1.6x); release.md 4b's command (updated by the lead, 001512105). NEXT for that
   session: ENG-SPLITROLLED (rolled in parts on a matrix, every test once, cap from measurement; same branch; code 8:15, FINAL 9:30,
   hard stop 10:00 PM). Its words-only push started run 47721973644 (no [skip ci]): its next push cancels it.
+  7:37 PM: ENG-33F local proof ACCEPTED (t-eng-33f code 32bbd5a74, from c758ecb8e; started 7:14, code 7:19). The lead read the diff:
+  gaitTime.ts (one definition) read by stageTime.ts modelStage and eraRoll.ts variantRoute; generalitycheck gains the file. REPORTED by
+  it: 3-3 base typical 102 / fast 83 / guard 69 s (red) -> 173 / 162 / 153 (green); quickest bot 164.8 s; every other stage's model
+  lines byte-identical (918 + 360 lines); lock 102/102 x2; 366/366 tests in 31 files; chunkcheck PASS. Rulings: no floor for a giant
+  walking toward him (under-counts, the safe side); typical over the 2 quickest tiers accepted. Run 47721662425 (queued 7:19) is the one
+  FINAL for 33D+33E+33F. 33G told to merge t-eng-33f instead (holds 33E).
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
