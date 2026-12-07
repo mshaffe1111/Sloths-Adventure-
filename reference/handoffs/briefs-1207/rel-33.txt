@@ -1,0 +1,59 @@
+REL-33: the release of 3-3 "Footprints in a Circle" (World 3's third stage) as 0.10.7. Release work, Opus 5.5 xhigh. Written 7:39 AM Mon.
+Sloths Rainforest Adventures is a phone-first side-scrolling sloth platformer. World 3 ships one level at a time (Matt 12-04). You
+make the candidate head and run the full set once on it. You open no PR: the lead does, only on Matt's word "push".
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq` and read from FETCH_HEAD: reference/RULES.md, reference/cards/release.md,
+reference/methods/release.md ("Before the PR", steps 0-6b) and reference/methods/gates.md ("A run longer than the box", "Cite a CI
+line by its command", "Every total is checked against the expected count"). They win over older files. `git fetch --unshallow
+origin` if the clone is shallow.
+
+FACTS (CHECKED by the lead 7:39 AM): main is 2c2a49d65 (PR #82, release-0.10.6), package.json 0.10.6; the newest APK on Releases is
+v0.10.6-51 (12-06). candidate.yml is on main and runs the full set (deploy.yml's six test shards + gates.yml) on every release-* push.
+NEVER dispatch deploy.yml: its publish job has no main-only guard.
+
+THE CANDIDATE: branch release-0.10.7 from origin/main 2c2a49d65. Merges, --no-ff, by hash, never rebased, never force-pushed:
+  1. origin/t-eng-split31 ab163dea3 (the CI split: the rolled job as a planned matrix, rolledplan.ts + rolled.units.json; its runs
+     47715722105 and 47723775933 green). Start this NOW.
+  2. origin/t-direct-33s at the hash in the lead's GO-2 message (~8:30-8:45 AM). It already holds t-eng-33k 89f81a1e3 (the giant's
+     pieces, frozen); check that with git merge-base and say so. NOTHING ELSE MERGES.
+  KNOWN CONFLICT at merge 2 (CHECKED by the lead in a trial merge): .github/workflows/gates.yml. The split replaced the gates job's long
+  tools test line with the planned rolled matrix; t-direct-33s added one file to that old line: tools/inspect/gaitBots.test.ts.
+  Resolve: take the split's gates.yml, and add gaitBots.test.ts as ONE new unit in tools/engine/rolled.units.json, its minutes =
+  the sum of its tests' duration_ms in the gates job log of run 47820904473 (t-eng-33k 89f81a1e3), rounded up to 0.1. Then
+  src/game/ciTests.test.ts, `npx tsx tools/engine/rolledplan.ts --shards --print` (every unit once) and its own test must pass.
+  Any OTHER conflict: stop and tell the lead.
+
+THE JOB, in order (steps 1-2 on merge 1 while 33S2 finishes; never wait idle):
+1. `npx tsx tools/engine/registrycheck.ts` and `npx tsc --noEmit -p .` after each merge. A miss: stop, tell the lead.
+2. LOCK against main: `npx tsx tools/engine/lockall.ts --out <file>` (check its usage line) on a worktree of origin/main 2c2a49d65 (do
+   this now) and on the merged head; lockdiff; push both files with the report. EXPECTED: 3-3 changes (the new direct stage) and
+   NOTHING ELSE (ENG-33M's lock: 3264 builds unchanged; the split moves no stage). Anything else moved: STOP and tell the lead.
+3. WHAT'S NEW: package.json and the top entry of src/game/whatsNew.ts go to 0.10.7 (whatsNew.test.ts holds them together); the
+   date is the ship day from `date`; 3 to 6 lines, each 90 characters or fewer, player words a kid can read, Pokey's voice like the
+   lines there now. It covers 3-3 (a giant that walks in the dark; follow its footprints; stand still when it listens; the wall it
+   breaks) and anything a player would notice from step 2. CHECK EVERY CLAIM AGAINST THE CODE ON THE HEAD, by file and line. Send the
+   lines and the checks to the lead and WAIT for his word. No line of Dot's or Pokey's in the game changes here.
+4. FREEZE: commit, push, send the lead the head and the candidate.yml run id. Every check below runs on that exact head.
+5. THE FULL SET on the frozen head, every check by name:
+   a. candidate.yml's run on the freeze push: its head_sha IS the frozen head; every job's result; each test shard's '# tests / #
+      pass / # fail' lines from its log; the rolled shards each say their units. A red: step 6.
+   b. ONLY if candidate.yml does not start within 10 minutes: the same set here (release.md 5b).
+   c. release.md step 6's pinned-roll list (the grep over src and tools): the tools files in it that CI does not run.
+   d. `node tools/engine/sayspage.mjs 3-3` (usage: <stage> [toy] [port] [normal,easy] [tips,quiet]): Normal and Easy, tips and
+      quiet: every 3-3 line said on the real page.
+   e. `BASE_PATH=/Sloths-Adventure-/ npx vite build` then chunkcheck; `npm run build:store`; PLAY-STORE-RULES.md section 6, each
+      line: checked how, or not touched by this release and why.
+   f. release.md step 4b: the seed-list shards' times per list against gates.yml's limit; name any job within 20% of it.
+6. A red: fix it at its root on the candidate if it is small and yours (then step 4's rule); otherwise stop and tell the lead with the
+   log. Never loosen, skip or re-pin.
+7. The test page: `python3 tools/testlink/build.py "0.10.7 candidate: 3-3"`, `node tools/testlink/smoke.mjs` ('smoke: OK'), then
+   open the built game at 3-3, Normal and Easy, upright (390x844) and sideways (844x390): 0 page errors, a still each. Do NOT
+   publish it: the lead publishes.
+
+CHECKPOINTS to the lead (session_01FhBbYNaMzqjyr4Y3Ldjhke): after merge 1 + step 1, after step 2 (the changed-stage list), step 3 (the
+lines; wait), step 4 (the head and the run id), every 30 minutes one line of counts, and the end. READ YOUR MESSAGE QUEUE between steps.
+REPORT: reference/qa-reports/REL-33/REPORT.md on release-0.10.7, one page, the exact next step at the top: the check table (each check,
+its counts line, EXIT n or the job's result), the head, the stills. Every claim CHECKED (how) or NOT RUN. A run cut short is CUT.
+
+CLOCK: Matt's decision point is 6 PM ET today. The report by 1:00 PM; hard stop 3:00 PM. No foreground wait over 4 minutes: long
+runs in the background with a wake every 8 minutes. Every time you write comes from `TZ=America/New_York date`, never typed.
