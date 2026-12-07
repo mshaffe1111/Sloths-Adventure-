@@ -155,6 +155,9 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   8:40 PM check: ENG-33J pushed its fixes 7b17ca384 (no foot on a print whose shadow has not shown its full lead; the bots read a body
   past its stretch; the linger / pass-under / no-listening-unseen proofs) ahead of 9:45. SPLITROLLED: rolled shards so far 2-8 min (cap
   30). 33G: no code push yet (a472bda74 docs; hard stop 9:50). Runs queued on shared runners: 33J, 33H, 33G, SPLITROLLED; 33F in progress.
+  8:48 PM: SPLITROLLED (REPORTED, gh api + logs by it): run 47723775933 rolled (1)-(9) 2.9-10.8 min, every shard PASS (was one job of
+  30.5 / 45.6 min); 65/65 plan lines; 541 tests = the old 524 + 17 new; cap 30 confirmed (10.8 x 1.38 = 50%). FINAL when its seed lists end.
+  Found: the six test shards have no timeout (17-38 min); 29 jobs a run now vs ~20 shared runners (the split shortens jobs, not the queue).
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
@@ -168,7 +171,7 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
    drawImageScreens 6.90 of 7.5 (watch); funcheck's 22 World 1 reds and validate/world1's 12 (old, named in PR #82); COV31's docs-only
    97d190d5c to land with the next engine merge; creep + ocelot unpriced when 3-2's draft is listed; no bot waits out a spore cloud;
    Easy reads harder than Normal at a puff-lit rim (2.32 vs 1.97 bits); engine job 5 (lay closes the way down on 11 of 172 raw seeds);
-   tower wall squares have no ring; drawBranchArt; sayspage.mjs (bubble text on the page) as a CI gate after 3-3 ships; pieces cull with v.w / v.zoom though PieceHost.view.w is world px (engine.ts:802-807, :1445; ENG-33J, over-draw only); a 'say after N misses' trigger for 3-3's line 3 ("Its feet are loud..."), approved, not laid.
+   tower wall squares have no ring; drawBranchArt; deploy/candidate test shards have no timeout-minutes; 29 CI jobs a run vs ~20 runners (ROLLED_SHARD_MINUTES 15 -> 7 shards); sayspage.mjs (bubble text on the page) as a CI gate after 3-3 ships; pieces cull with v.w / v.zoom though PieceHost.view.w is world px (engine.ts:802-807, :1445; ENG-33J, over-draw only); a 'say after N misses' trigger for 3-3's line 3 ("Its feet are loud..."), approved, not laid.
 
 ## Scoreboard (RULES: levels live / hours per level / dollars per level)
 - World 3 levels live: 2 of 9 (3-1, 3-2; 0.10.6). 3-2, built direct as data: about 2.2 h of builder time (DIRECT-32, 12-04). 3-1, on
