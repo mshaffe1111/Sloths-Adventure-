@@ -5,7 +5,7 @@ src/game/petals.test.ts "spread out": '3-3: 2140 px from 11950' (bar 2 x 840 + 4
 to **12200**, 300 px short of the mark: he takes it walking to the mark, before the closing sets off (it comes when he passes 12480), so it
 draws him under no foot. **The gap now: 12200 -> 14090 = 1,890 px** (the petal count unchanged). CHECKED on the new head (logs-1207b/):
 tsc clean; petals.test.ts + levels.test.ts "# tests 16 # pass 16"; directLevel33.test.ts "# pass 16 # fail 0"; castBots 1-40 both
-settings every tier PASS 40/40, 0 hits, 0 lives, fastest 176.4 s; the lock "101/102 stages unchanged", only 3-3; the 111-file list: AFF33S3.
+settings every tier PASS 40/40, 0 hits, 0 lives, fastest 176.4 s; the lock "101/102 stages unchanged", only 3-3; the 111-file list "# tests 1043 # pass 1043 # fail 0".
 NOT run for this change: drawcheck, sayspage, stills, giant counts, paintcheck (a petal moved 250 px; no giant, flag, line or block moved).
 **Learned:** petals.test.ts and levels.test.ts check every level and name none, so my 111-file list (picked by naming 3-3, the direct
 levels or the giant) missed them. Next level: the affected list adds every test that loops over all stages.
