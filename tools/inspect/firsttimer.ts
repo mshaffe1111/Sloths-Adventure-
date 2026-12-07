@@ -6136,7 +6136,7 @@ export class FirstTimerRun {
 
   /** (STEP BACK, ENG-THUMB) standing on snap stone `here` with his middle over it, the floor behind him a step away (its edge within
    *  SNAP_PRESS of his middle, at his height) when `here` bites within `walk` s (his walk to the lip and his press) and that floor holds
-   *  him safely for the step and a hop's count after (SNAP_HOP's longest and SNAP_STAND); else null */
+   *  him safely until `here`'s bite is over and his press after it; else null */
   private snapBack(p: PlayerState, dir: -1 | 1, here: Platform, walk: number): Platform | null {
     const mid = p.x + p.width / 2;
     if (here.pad?.on !== 'bites' || mid < here.x || mid > here.x + here.width) return null;
@@ -6155,9 +6155,15 @@ export class FirstTimerRun {
       return !!b && beatAt(b, t0 + f * DT, q.pad!.shift ?? 0).phase === 'on';
     };
     const on = (q: Platform, f0: number, f1: number) => { for (let f = Math.floor(f0); f <= Math.ceil(f1); f++) if (bitesAt(q, f)) return true; return false; };
-    if (!on(here, 0, Math.round(walk / DT))) return null;
-    const hold = Math.round((SNAP_HOP[1] + SNAP_STAND) / DT) + Math.round(Math.abs(mid - (dir > 0 ? back.x + back.width : back.x)) / PHYS.maxRun / DT) + 2;
-    return on(back, 0, hold) ? null : back;
+    const fw = Math.round(walk / DT);
+    if (!on(here, 0, fw)) return null;
+    // (the floor behind holds him from now until `here` has bitten and gone quiet and his press after it (SNAP_THUMB): then his count
+    //  hops him on from there; base's clean crossing stood on #5 0.43 s and hopped as #6 went quiet)
+    let f = 0;
+    while (f <= fw && !bitesAt(here, f)) f++;
+    const horizon = Math.round(3 / DT);
+    while (f < horizon && bitesAt(here, f)) f++;
+    return on(back, 0, f + Math.round(SNAP_THUMB / DT) + 1) ? null : back;
   }
 
   /**
