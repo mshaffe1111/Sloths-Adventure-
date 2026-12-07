@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 7:04 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 7:14 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sunday night's full log: `reference/archive/status/2026-12-06-night.md`. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -23,7 +23,14 @@ Sunday night's full log: `reference/archive/status/2026-12-06-night.md`. Saturda
 - MON 6 PM ET: the decision point, 3-3 ready for his "push".
 - The lead starts again at 7:00 AM ET Mon (scheduled wake); told Matt 9:46 PM: a later start puts 10 AM at risk.
 
-## Monday morning (7:04 AM)
+## Monday morning (7:04 AM; 7:14 AM)
+- 7:14 AM: ENG-33K DONE 7:09 AM (REPORTED): t-eng-33k 273d29160 = ENG-33L's closing-dark test (25/25; with its plant 24/25) + t-eng-33i's
+  last head merged (33I had fixed its own REPORT line; no hand edit). gaitBots 11/11, tsc 0, timecheck PASS. CI 47817001546 running.
+- 7:14 AM: DIRECT-33S2 (REPORTED 7:13): corridor -2,200; closing from 12480, out 18; Dot 13490; 0.9 s footfalls both settings. Wait at
+  the mark 10.0 s sideways (11 footfalls heard) / 6.4 s upright: accepted (bar 10 s). Reveal in view 13/14: CHILD Normal upright, the
+  body 9 px past the view's right edge. RULED (a): engine, not level; the test stays as written. ENG-33M to ENG-33K (brief
+  briefs-1207/eng-33m.txt): the follow view leads toward a closing walking off. Push by 8:05, hard stop 8:15.
+- The lead's page player for 3-3 (scratchpad play33.mjs, keyboard on the dev server; tapeplay cannot play a direct level): dry run now.
 - Started 7:01 AM. LANES 2 of 4: DIRECT-33S2 (brief direct33s2.txt; FINAL 8:45, hard stop 9:15) and ENG-33K (ENG-33L's closing-dark
   test + a timecheck fix, push ~7:25). Next check-in 7:35 AM (send_later).
 - Overnight CI, CHECKED by the lead (gh api): 33H ba1082a1e SUCCESS; 33J/33L 02c979def SUCCESS; 33I cb9795b77 SUCCESS. 33K 0c841e96
