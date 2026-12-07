@@ -353,18 +353,26 @@ export function drawGait(ctx: CanvasRenderingContext2D, layer: PieceLayer, r: Ga
 }
 
 /**
- * THE MARK a nose-to-nose closing's giant comes to (gait.ts noseMark; a STAND-IN for its painted art): a ring of pale pebbles on the
- * floor between two of its prints, as wide as the room he has there. `lit`: he stands on it and his hold counts
+ * THE MARK a nose-to-nose closing's giant comes to (gait.ts noseMark; a STAND-IN for its painted art): the middle of the circle its
+ * prints make, read as part of the cave floor and not as a sign: a worn hollow of pressed mud, the prints' own colour, midway between
+ * two of them, with a ring of pale river pebbles round its rim, as wide as the room he has there. Laid out by number alone: the
+ * same every frame, nothing rolled. `lit`: he stands on it and his hold counts: it shows a little of the cave's light, as the
+ * firm print he holds does (drawPrint)
  */
 export function drawMark(ctx: CanvasRenderingContext2D, x: number, y: number, room: number, lit: boolean): void {
   ctx.save();
-  ctx.strokeStyle = lit ? 'rgba(170, 240, 215, 0.9)' : 'rgba(216, 210, 182, 0.6)';
-  ctx.lineWidth = 3;
-  ctx.setLineDash([5, 9]);
-  ctx.lineCap = 'round';
+  ctx.fillStyle = lit ? 'rgba(150, 226, 200, 0.3)' : 'rgba(122, 102, 78, 0.5)';
   ctx.beginPath();
-  ctx.ellipse(x, y - 4, room, 7, 0, 0, Math.PI * 2);
-  ctx.stroke();
+  ctx.ellipse(x, y - 4, room * 0.82, 5, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = lit ? 'rgba(170, 240, 215, 0.9)' : 'rgba(196, 190, 166, 0.8)';
+  ctx.beginPath();
+  for (let k = 0; k < 9; k++) {
+    const a = (k / 9) * Math.PI * 2 + 0.35, px = x + Math.cos(a) * room, py = y - 4 + Math.sin(a) * 6, r = 3 + (k % 3);
+    ctx.moveTo(px + r, py);
+    ctx.ellipse(px, py, r, r * 0.62, 0, 0, Math.PI * 2);
+  }
+  ctx.fill();
   ctx.restore();
 }
 
