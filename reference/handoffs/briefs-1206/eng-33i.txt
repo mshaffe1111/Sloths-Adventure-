@@ -1,0 +1,21 @@
+ENG-33I: the closing, nose to nose (the board's B8 script). Written by the lead 7:45 PM ET Sun 12-06. Same engine session, AFTER ENG-33H.
+WHY: the board's climax (t-board-33 reference/design/v2/3-3.md, Pitch 2 beat 8, and Pitch 1 line 108): "The giant comes back too, stops
+at the middle of the circle and stands perfectly still. So does Pokey ... It lowers its head, sniffs him, and walks away. Its last stamp
+breaks the mud wall." / "its nose comes down right over him and sniffs." The one line: "...the two of you end up standing still nose to
+nose." DIRECT-33G (7:44 PM): this CANNOT be laid by data: the closing's stand faces the wall its last footfall breaks, so his place at its
+head is under its front feet (they land there). Today he holds behind its rump; the reveal ("it's a sloth") happens at its tail.
+BASE: t-eng-33h's code head once ENG-33H is accepted (it holds 33F/E/D). BRANCH: t-eng-33i. Read PIECES.md section 2 (the closing) first.
+THE JOB (the piece, any giant, no stage id):
+1. A closing that comes from BEHIND him: he waits ahead of it (between it and the wall); it walks in and its last stop puts its HEAD over
+   him (nose a hand above Pokey, front feet short of him, never on him); the hold (6 s Normal / 4 s Easy) is him still under its nose.
+2. Then the sniff (head lowers), then it walks on OVER him: every foot lands on its own old prints, never on his (the under-belly rule),
+   its shadow first; its last stamp breaks the wall beyond; he follows its prints out.
+3. A miss in the hold costs what a miss costs anywhere (tell, stamp back to the last print), never a stamp on him from a foot.
+4. The camera: upright, its head and him in one view during the hold (the reveal); sideways as today.
+5. The bots: every tier waits ahead at the circle's middle mark and holds; none reported stuck; castBots on the toy row both settings.
+THE BAR: red first on the base (a toy row with him ahead: today a front foot lands on him / the stand is not over him); green after;
+lock 102/102 unchanged (no shipped stage lays a giant); drawcheck the toy rows alone, both ways; the gait files' whole tests; tsc;
+generalitycheck; plants red; upright and sideways stills of the hold (his face, its head). PIECES.md section 2 updated: how a level lays it.
+Report reference/qa-reports/ENG-33I/REPORT.md, one page, CHECKED/REPORTED, times from date, cost.
+TIMES: start when ENG-33H's local proof is accepted; code within 1 h; local proof within 1 h 45 min; hard stop 2 h 30 min from start.
+Then DIRECT-33G (or its successor) switches 3-3's closing to it, data only.
