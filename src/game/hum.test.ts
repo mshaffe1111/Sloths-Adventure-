@@ -9,7 +9,9 @@
  *   - the knotted climb: a note at the grab and one at each knot, a knot a beat on both settings;
  *   - the phrase: a clean try turns its threads gold for good, a soft one does not; a new try starts as he steps off its ledge;
  *   - the score: a sloth who stands still on a listening ledge is shown the phrase's threads in order, one a beat; armed again each visit;
- *   - the events (onHum) the note's voice, the exit's replay and the tally hang off.
+ *   - the events (onHum) the note's voice, the exit's replay and the tally hang off;
+ *   - the bots' KEEP THE BEAT (tools/inspect/firsttimer.ts HUM_SKILL): every bot, seeds 1-16, both settings, plays both phrases clean;
+ *     with the skill off the creep is not clean, and rushing half a beat plays it SOFT (the plants).
  * (in src/game so the CI's test list runs it: ciTests.test.ts)
  */
 import './headlessDom.ts';
@@ -28,6 +30,7 @@ import {
 import type { ThreadPiece } from './pieces/threadPiece.ts';
 import { HUM_FIXTURE_ID, HUM_TEMPO, HUM_TOY, TOY_Y, humToyBeat, humToyLayout, humToyNotes, threadFixtureLevel, threadToyLayout } from './threadFixtureStage.ts';
 import { STILLNESS } from './stillness.ts';
+import { firstTimer, FT_ADULT, FT_CHILD, FT_EXPERT, FT_KID, FT_MIDDLE, HUM_SKILL, type FirstTimer } from '../../tools/inspect/firsttimer.ts';
 
 const DT = 1 / 30;
 const SETTINGS: Setting[] = ['normal', 'easy'];
@@ -387,6 +390,67 @@ test('the SCORE: a sloth who stands still on a listening ledge is shown the phra
       assert.equal(awake(), 0, `${s}: back on the ledge and still, the score starts again from asleep`);
       sim.wait(B * 2.5);
       assert.ok(awake() >= 2 && awake() <= 3, `${s}: ${awake()} awake 2.5 beats into the second showing`);
+    }
+  });
+});
+
+// ───────────────────────────── the bots: KEEP THE BEAT ─────────────────────────────
+
+/** a bot's run of the toy and what its hum told: each phrase's tallies and the creep's notes */
+function botRun(who: FirstTimer, setting: Setting, seed: number) {
+  setDifficulty(setting);
+  const heard: HumEvent[] = [];
+  let hooked = false;
+  const r = firstTimer(HUM_FIXTURE_ID, seed, { ...who, setting }, { cap: 120, onFrame: (sim) => { if (!hooked) { hooked = true; onHum(sim.stage, (e) => heard.push(e)); } } });
+  const ends = heard.filter((e): e is HumPhraseEnd => e.kind === 'phrase');
+  const creep = heard.filter((e): e is HumNote => e.kind === 'note' && e.phrase === 'creep');
+  const clean = (ph: string) => ends.some((e) => e.phrase === ph && e.clean);
+  return { r, ends, creep, clean };
+}
+const BOTS = [FT_ADULT, FT_KID, FT_CHILD, FT_MIDDLE, FT_EXPERT];
+
+test('KEEP THE BEAT (firsttimer.ts HUM_SKILL): every bot, seeds 1-16, both settings, stops still on the root and sets off on its moment, and a steady creep plays the creep phrase CLEAN; the hum climb is taken on its beat and climbed clean; red with the skill off, SOFT when he rushes (the plants)', () => {
+  withToy(() => {
+    let runs = 0, both = 0, worst = 0, tries = 0;
+    const bad: string[] = [];
+    for (const who of BOTS) for (const s of SETTINGS) for (let seed = 1; seed <= 16; seed++) {
+      const { r, creep, clean, ends } = botRun(who, s, seed);
+      runs++;
+      // (the notes of the clean try: the creep's last notes up to its clean tally; a missed catch before it is an earlier try)
+      const end = ends.find((e) => e.phrase === 'creep' && e.clean);
+      if (end) for (const n of creep.filter((n) => n.t <= end.t).slice(-HUM_TOY.notes)) worst = Math.max(worst, Math.abs(n.off));
+      tries += ends.filter((e) => e.phrase === 'creep').length;
+      if (r.end === 'shrine' && r.rescues === 0 && clean('creep') && clean('climb')) both++;
+      else bad.push(`${who.name} ${s} ${seed}: ${r.end}, rescues ${r.rescues}, creep ${clean('creep')}, climb ${clean('climb')}`);
+    }
+    console.log(`KEEP THE BEAT: ${both}/${runs} runs reach the shrine unrescued with both phrases CLEAN (creep 6/6, climb 4/4); the clean tries' worst creep note ${ms(worst)} off its beat; ${tries} creep tries told in ${runs} runs (a missed catch is a try)${bad.length ? `; not: ${bad.join('; ')}` : ''}`);
+    assert.equal(both, runs, bad.join('; '));
+    // PLANT 1: the skill off, the same bots creep on as they caught the root, on no beat: the creep is never clean
+    HUM_SKILL.keepBeat = false;
+    try {
+      let off = 0, offRuns = 0;
+      for (const who of BOTS) for (const s of SETTINGS) for (let seed = 1; seed <= 4; seed++, offRuns++) if (botRun(who, s, seed).clean('creep')) off++;
+      console.log(`PLANT (keepBeat off): ${off}/${offRuns} runs play the creep clean`);
+      assert.ok(off <= offRuns / 4, `the plant: with the skill off ${off}/${offRuns} runs still play the creep clean`);
+    } finally {
+      HUM_SKILL.keepBeat = true;
+    }
+    // PLANT 2: he rushes, setting off half a beat after his moment: the same steady creep, every creep note SOFT (the judge bites)
+    for (const s of SETTINGS) {
+      HUM_SKILL.rush = humToyBeat(s) / 2;
+      try {
+        let soft = 0, notes = 0;
+        for (const who of BOTS) for (let seed = 1; seed <= 4; seed++) {
+          const { creep, clean } = botRun(who, s, seed);
+          assert.ok(!clean('creep'), `${who.name} ${s} ${seed}: rushed, the creep played clean`);
+          notes += creep.length;
+          soft += creep.filter((n) => n.verdict === 'soft').length;
+        }
+        console.log(`PLANT (rush half a beat, ${s}): ${soft}/${notes} creep notes SOFT`);
+        assert.equal(soft, notes, `${s}: a rushed creep note was judged TRUE`);
+      } finally {
+        HUM_SKILL.rush = 0;
+      }
     }
   });
 });

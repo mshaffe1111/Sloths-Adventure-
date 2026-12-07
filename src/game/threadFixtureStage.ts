@@ -115,12 +115,12 @@ export function frogToyLayout(_setting: Setting): DirectLayout {
  *   A 'the bump'   three lone threads on a walk: one hangs to his body (touched), one ends over his head (crept past under its end),
  *                  one hangs too high to be met (never played);
  *   B 'the creep'  a listening ledge, then a root over soft water with six threads a beat of his creep apart (85 px/s x the beat), after
- *                  a COUNT-IN of a bar (the first thread three beats of his creep from the root's end, on the next bar's ONE): set off on
+ *                  a COUNT-IN (the first thread four beats of his creep from the root's end, a bar and a beat after his ONE): set off on
  *                  ONE and a steady creep plays all six on their beats; a sloth who catches the root anywhere in its count-in stretch
  *                  still has room to stop, hear the beat and go on it (the bots' KEEP THE BEAT, firsttimer.ts HUM_SKILL);
  *   C 'the climb'  a listening ledge at a wall, and a knotted hum thread up it: a note at the grab and one at each of its three knots,
  *                  climbed a knot a beat.
- * Each phrase is a listening ledge's (phrase.ts, ENG-34A's API): `creep` runs three bars, `climb` two.
+ * Each phrase is a listening ledge's (phrase.ts, ENG-34A's API): `creep` runs four bars, `climb` two.
  */
 export const HUM_FIXTURE_ID = '3-93';
 /** the toy's tempo: a bar of three on the liana's bar (physics.ts TIMED.period: 2.85 s Normal, 3.3 s Easy) */
@@ -130,7 +130,7 @@ export const HUM_TOY = {
   lone: [600, 900, 1150],
   /** the creep: its ledge, the water, the root's ends, the count-in (beats from the ONE he sets off on to the first thread), how many
    *  threads, and its phrase's length in bars */
-  ledge: [1470, 1700], water: [1700, 2500], root: [1656, 2544], countIn: 3, notes: 6, bars: 3,
+  ledge: [1470, 1700], water: [1700, 2500], root: [1656, 2544], countIn: 4, notes: 6, bars: 4,
   /** the climb: its ledge, the thread, the wall, its knots and their gap (px) */
   climbLedge: [2700, 3090], climb: 3074, wall: 3100, knots: 3, knotGap: 62, climbBars: 2,
   /** a root's height over the floor on each setting (3-2's: a held jump catches it on Normal, a tap on Easy) */

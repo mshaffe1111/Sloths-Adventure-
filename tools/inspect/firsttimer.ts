@@ -97,6 +97,8 @@ import { flowerLeft, flowerOpen, moonFlowers, type Flower } from '../../src/game
 import { DARK_AHEAD, darkRims, litAhead, RimWatch, rimAir, runOffRims, type DarkRim, type RimCrossing } from '../../src/game/gen2/dark.ts';
 import { clockLitAt, clockLitLeft, drowsyJump, litRing, type Zone } from '../../src/game/zones.ts';
 import { HAND_REACH, ropeSpeed } from '../../src/game/rope.ts';
+import { HUM, threadHang } from '../../src/game/thread.ts';
+import { climbReach } from '../../src/game/vinePair.ts';
 
 /** how far ahead along a roof root a creeping first-timer looks for a watched glowworm ring (px): he stops just short of its edge, in the dark
  *  (rootPlan; at the root's 85 px/s a thumb off stops him on the frame) */
@@ -285,6 +287,20 @@ const GLOW_JUMP = 200;
  * is a spot he cannot pass, named as one. Off: he jumps at the wall until the light or the rescue (the plant: src/game/thread.test.ts).
  */
 export const THREAD_SKILL = { fuseWait: true };
+/**
+ * KEEP THE BEAT (3-4's hum thread, ENG-34B; thread.ts `note`, pieces/threadPiece.ts): a hum thread is TRUE when he plays it on its beat of
+ * the stage's bar (the one clock, PieceHost.bar). His creep on a root is one speed, so his only say is WHEN: hanging on a rope with a
+ * phrase's thread ahead of him on his creep, he stops still and sets off at the moment that brings his middle to that thread's line on its
+ * beat (a person counts the beat in from the drum and goes on it); set off, he creeps on steadily (not stopped since) through the phrase,
+ * and only if he is stopped again (a slip of his thumb) does he stop and wait for the next thread's beat. At the foot of a knotted hum
+ * CLIMB of a phrase he walks into his grab's reach (no jump at it: HUM_CLIMB_NEAR), stands still and takes it on its beat (a knot a beat
+ * after that is the climb's own speed).
+ * `rush` (s; the plant, 0 in play):
+ * he sets off this long after his moment, the same steady creep a step out of time (src/game/hum.test.ts: TRUE kept, then SOFT).
+ */
+export const HUM_SKILL = { keepBeat: true, rush: 0 };
+/** px from a hum climb's line (on its floor) inside which he walks to its foot to take it on the beat, rather than jump at it */
+const HUM_CLIMB_NEAR = 240;
 export const LINE_SKILL = { waitTail: true, fetch: true, leadLine: true, keepRoad: true, hopBack: true, fetchClock: true, noLineGo: true };
 /** the edge-press jumps KEEP-THE-ROAD changed (a ledge of the other road in reach, not taken): the proof it touches no shipped stage */
 export const ROAD_TRIPS = { n: 0 };
@@ -6406,6 +6422,74 @@ export class FirstTimerRun {
     return false;
   }
 
+  /** KEEP THE BEAT (HUM_SKILL): he hangs still on a rope until his moment to set off for the next hum thread ahead, then creeps on; at a
+   *  hum climb he walks to its foot and stands still until its beat (true: the skill has his thumb this frame) */
+  humWaiting = false;
+  /** set off on this rope at this game time, and not stopped since (null: not set off) */
+  private humGo: { rope: number; at: number } | null = null;
+  /** frames he has been stopped since he set off */
+  private humStill = 0;
+  private humHold(): Pad | null {
+    const p = this.sim.p;
+    const e = this.e as unknown as { ropes: Rope[]; ropeId: number; gameTime: number; pieceHost: { bar: import('../../src/game/phrase.ts').StageBar | null }; pieces?: Array<{ kind: string }> };
+    const bar = e.pieceHost?.bar;
+    const rope = p.hanging && bar ? e.ropes.find((q) => q.id === e.ropeId) : undefined;
+    const tp = bar ? (e.pieces?.find((q) => q.kind === 'thread') as import('../../src/game/pieces/threadPiece.ts').ThreadPiece | undefined) : undefined;
+    // (the moment to play beat `b` of the bar arriving `lead` s after he sets off: the first from now, any bar, a moment up to half a step
+    //  gone being now, so a bar a whole number of steps long is never skipped; true: wait for it)
+    const wait = (b: number, lead: number): boolean => {
+      const at = (((b % bar!.beats) + bar!.beats) % bar!.beats) * bar!.beat, t = e.gameTime;
+      const due = Math.ceil((t + lead - HUM_SKILL.rush - DT / 2 - at) / bar!.bar - 1e-9) * bar!.bar + at;
+      return due - lead + HUM_SKILL.rush - t > DT / 2 + 1e-9;
+    };
+    if (tp && bar && p.grounded && !p.climbing && !this.jump && !this.pending) {
+      // (near the foot of a hum climb of a phrase: he walks into his grab's reach, then takes it on its beat)
+      for (const r of tp.runs) {
+        const h = r.hum, v = r.vine;
+        if (!h || !h.armed || !r.th.climb || !r.th.note?.phrase || h.beats[0] === undefined || !v || v.off) continue;
+        if (!(Math.abs(p.x - v.x) < HUM_CLIMB_NEAR && v.topY <= p.y - 60 && v.bottomY >= p.y - 12)) continue;
+        if (Math.abs(p.x - v.x) >= climbReach(v, false) - 8) return v.x > p.x ? { right: true } : { left: true };
+        // (on its beat he takes it: up, the grab itself, not left to the way's steering, which may walk him past its foot first)
+        return wait(h.beats[0], 0) ? {} : { up: true };
+      }
+    }
+    if (!rope || !tp || !bar) {
+      this.humGo = null;
+      return null;
+    }
+    // (the next thread of a phrase ahead on his creep, on this rope, low enough to meet him and not yet played this pass)
+    const dir = this.way || 1, reach = p.y - HUM.tall;
+    let next: (typeof tp.runs)[number] | undefined, d = Infinity;
+    for (const r of tp.runs) {
+      const h = r.hum, th = r.th;
+      if (!h || !h.armed || !th.note?.phrase || h.beats[0] === undefined || th.x < rope.x0 || th.x > rope.x1) continue;
+      if (!(th.top - threadHang(th) <= p.y && th.bottom >= reach - HUM.under)) continue;
+      const dx = (th.x - p.x) * dir;
+      if (dx > 0 && dx < d) {
+        d = dx;
+        next = r;
+      }
+    }
+    if (!next) {
+      this.humGo = null;
+      return null;
+    }
+    const t = e.gameTime;
+    if (this.humGo?.rope === rope.id) {
+      // set off: creep on, unless he has stopped since (his thumb slipped for more than a moment): then he times the next thread again
+      this.humStill = Math.abs(this.moveX) < 0.5 && t - this.humGo.at > 3 * DT ? this.humStill + 1 : 0;
+      if (this.humStill < 3) return null;
+      this.humGo = null;
+    }
+    // his moment: the first time from now that brings his middle to its line on its beat of the bar (any bar: the judge is bar-relative)
+    if (!wait(next.hum!.beats[0]!, d / ropeSpeed(rope))) {
+      this.humGo = { rope: rope.id, at: t };
+      this.humStill = 0;
+      return null;
+    }
+    return {};
+  }
+
   /** WAIT BEHIND THE FUSE (THREAD_SKILL): he stands at a dark thread's foot, the climb up from his feet, while its lit fuse runs to it */
   fuseWaiting = false;
   private fuseHold(): boolean {
@@ -6551,6 +6635,9 @@ export class FirstTimerRun {
   private pad(): Pad {
     this.fuseWaiting = THREAD_SKILL.fuseWait && this.fuseHold();
     if (this.fuseWaiting) return {};
+    const hum = HUM_SKILL.keepBeat ? this.humHold() : null;
+    this.humWaiting = !!hum;
+    if (hum) return hum;
     this.figTap = false;
     this.rollHeld = false;
     this.steady = false;
