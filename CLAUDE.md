@@ -39,8 +39,9 @@ Matt's phone-first side-scrolling sloth platformer.
 - Built to pass Google Play (`reference/PLAY-STORE-RULES.md`) and to be smooth on every phone (`reference/PERFORMANCE-RULES.md`).
 
 ## Helpers
-- Model and effort follow `tools/team/models.json` (a hook refuses a mismatch): engine builders on Fable 5.2 at high
-  (tag `engine-fable`; Matt 12-03), everyone else on Opus 5.5 at high, extra high for release and merge work. Never low, medium or max.
+- Model and effort follow `tools/team/models.json` (a hook refuses a mismatch): every builder on Opus 5.5 at high (engine
+  builders tag `engine`), extra high for release, merge and the hardest engine work. Fable 5.2 is an advisor only (tag
+  `advisor`; Matt 12-07): the lead asks it a hard question or a second read; it never builds. Never low, medium or max.
 - Four lanes at most. Every 30 minutes while one runs, the lead opens the work itself and sends rough work back.
 
 ## Checks

@@ -31,7 +31,9 @@ if (arg === '--table') {
   const cases = [
     [{ tags: ['sloths-team', 'engine'], model: 'claude-opus-5-5', effort: 'xhigh' }, true],
     [{ tags: ['sloths-team', 'engine'], model: 'claude-fable-5-2', effort: 'high' }, false],
-    [{ tags: ['sloths-team', 'engine-fable'], model: 'claude-fable-5-2', effort: 'high' }, true],
+    [{ tags: ['sloths-team', 'advisor'], model: 'claude-fable-5-2', effort: 'high' }, true],
+    [{ tags: ['sloths-team', 'advisor'], model: 'claude-opus-5-5', effort: 'high' }, false],
+    [{ tags: ['sloths-team', 'engine-fable'], model: 'claude-fable-5-2', effort: 'high' }, false],
     [{ tags: ['sloths-team', 'engine'], model: 'claude-opus-5-5', effort: 'high' }, true],
     [{ tags: ['sloths-team', 'engine'], model: 'claude-fable-5-2', effort: 'xhigh' }, false],
     [{ tags: ['sloths-team', 'engine'], model: 'claude-opus-5-5', effort: 'medium' }, false],

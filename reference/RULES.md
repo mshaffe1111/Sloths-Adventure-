@@ -60,7 +60,8 @@ The change is tried on the next level and stays only if hours or dollars per lev
 
 ## The team
 - **Lead** (this session): plans, briefs, checks the work, decides, tells Matt the truth. Keeps `reference/STATUS.md` current.
-- **Engine builders** (Fable, high; Matt 12-03): the engine line. Card: `reference/cards/engine.md`.
+- **Engine builders** (Opus, high; extra high for the hardest; Matt 12-07): the engine line. Card: `reference/cards/engine.md`.
+- **Advisor** (Fable, high; Matt 12-07): the lead asks it a hard question or a second read. It never builds.
 - **Level builders** (Opus, high): the level line. Card: `reference/cards/level.md`.
 - **Release** (Opus, extra high): one per batch. Card: `reference/cards/release.md`.
 
