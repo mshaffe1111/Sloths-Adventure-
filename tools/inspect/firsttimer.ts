@@ -5975,6 +5975,18 @@ export class FirstTimerRun {
         if (toEdge < 12 && this.pending) this.pending.still = true;
         return out;
       }
+      // (STEP BACK, ENG-THUMB 12-07, the lead's ruling: on a stone that bites before his walk to its lip and his press could have him off
+      //  it, with the floor he came from a step behind and safe, he steps back onto that floor and his count times the hop from there; a
+      //  counting person does not walk the length of a stone into its four. Only with no safe step back does he go on, as before. The
+      //  wave toy's child Easy v2: slid onto #6 off a landing at #5's far end, the walk of 94 px with his rhythm's stand and a slip was
+      //  bitten at 14.23; base's clean crossing was the old lift-off pressed the wrong way, back onto #5)
+      if (!stay) {
+        const back = this.snapBack(p, dir, here, Math.max(0, toEdge - SNAP_PRESS) / PHYS.maxRun + lag);
+        if (back) {
+          this.steady = true;
+          return dir > 0 ? { left: true } : { right: true };
+        }
+      }
       return go;
     }
     if (here.pad && !PAD_SKILL.keepHopping) {
@@ -6120,6 +6132,32 @@ export class FirstTimerRun {
     if (here.pad?.on === 'bites' && p.x >= here.x && p.x <= here.x + here.width && !safe(here, 0, go)) return true;
     if (!stones.length) return true;
     return safe(stones[0], go + hMin, go + hMax + stand) && from(0, go + hMax + stand);
+  }
+
+  /** (STEP BACK, ENG-THUMB) standing on snap stone `here` with his middle over it, the floor behind him a step away (its edge within
+   *  SNAP_PRESS of his middle, at his height) when `here` bites within `walk` s (his walk to the lip and his press) and that floor holds
+   *  him safely for the step and a hop's count after (SNAP_HOP's longest and SNAP_STAND); else null */
+  private snapBack(p: PlayerState, dir: -1 | 1, here: Platform, walk: number): Platform | null {
+    const mid = p.x + p.width / 2;
+    if (here.pad?.on !== 'bites' || mid < here.x || mid > here.x + here.width) return null;
+    const nearX = dir > 0 ? here.x : here.x + here.width;
+    const back = this.sim.platforms.find((q) => q !== here && (q.pad || q.type === 'solid') && Math.abs(q.y - here.y) < 6
+      && (dir > 0 ? q.x + q.width <= nearX + 4 && nearX - (q.x + q.width) < SNAP_PRESS : q.x >= nearX - 4 && q.x - nearX < SNAP_PRESS)
+      && Math.abs((dir > 0 ? q.x + q.width : q.x) - mid) < SNAP_PRESS * 2);
+    if (!back) return null;
+    const e = this.e as any;
+    const easy = this.who.setting === 'easy';
+    const defs = new Map<string, Beat>();
+    for (const c of ((this.sim.stage as any).clocks ?? []) as any[]) defs.set(c.id, beatOf(c, easy));
+    const t0 = e.clock.time();
+    const bitesAt = (q: Platform, f: number) => {
+      const b = q.pad ? defs.get(q.pad.clock) : undefined;
+      return !!b && beatAt(b, t0 + f * DT, q.pad!.shift ?? 0).phase === 'on';
+    };
+    const on = (q: Platform, f0: number, f1: number) => { for (let f = Math.floor(f0); f <= Math.ceil(f1); f++) if (bitesAt(q, f)) return true; return false; };
+    if (!on(here, 0, Math.round(walk / DT))) return null;
+    const hold = Math.round((SNAP_HOP[1] + SNAP_STAND) / DT) + Math.round(Math.abs(mid - (dir > 0 ? back.x + back.width : back.x)) / PHYS.maxRun / DT) + 2;
+    return on(back, 0, hold) ? null : back;
   }
 
   /**
