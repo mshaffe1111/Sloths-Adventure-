@@ -175,6 +175,14 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   lock only 3-3; drawcheck PASS; 60 stills. Reveal spacing NOT done (Dot 17600, shrine 18500: ~900 px): into the switch brief.
   NEXT: DIRECT-33S (brief direct33s.txt, a fresh level builder, Opus 5.5 high, tag content): merge t-eng-33i (holds 33H+33J), switch the
   bodies to fromDark/intoDark, the nose closing, the reveal spacing; start when 33I's code is pushed (~9:51 PM); 2 h, hard stop 3.
+  9:02 PM: ENG-33J LOCAL PROOF ACCEPTED at 9:01 (44 min early; t-eng-33j 54f5df9a7, code 748887a7f). REPORTED by its builder, the lead
+  opened it: src since 7b17ca384 is comments in gait.ts only; stills d3/d6 read right. 103/103 giant tests, 12 played runs never two
+  in view, bots 7/7, the after-wake foot red-then-green, 11 plants, lock 102/102 twice, drawcheck alone PASS x3. Ruled: its footfalls
+  sound while it walks in unseen (keep). Waiting: 43 importers' counts, run 47732745045. 33I told to re-merge t-eng-33j.
+  DIRECT-33G (accepted) had laid the reveal spacing at 8:56 on my 8:08 word (Dot 17550, Pokey 17650, shrine 19500; sayspage PASS,
+  bots 40/40); ruled keep it, push at 9:45 only if its list is green bar the named red; DIRECT-33S brief starts from that head.
+  CI (lead read): 47721662425 (33F) 18/19, seedlists(1) running 67 min; 47730748829 (33H) queued; 47723775933 seed lists 7 running.
+  Sent Matt 3 upright stills of 3-3 (fallback version) at 8:58.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
