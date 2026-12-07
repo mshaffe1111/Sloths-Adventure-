@@ -24,6 +24,7 @@ import { dotLogId } from './recorderLabels.ts';
 import { liftY, pickFloor } from './lift.ts';
 import { StuckWatch, stuckLine } from './stuckHelper.ts';
 import { takeGuideDone, takeGuideShown } from './guideShown.ts';
+import { stageClearedOnSave } from './stageBest.ts';
 import { W5_STEP_HELP, W5_STEP_HELP_KEYS, W5_STEP_HELP_PAD } from './w5Lines.ts';
 import { KICK_NEAR_PX, refinedControls } from './refinedControls.ts';
 import { SectionTrack } from './sectionTrack.ts';
@@ -1138,6 +1139,7 @@ export class GameEngine {
     this.laidOwed.clear();
     this.doorAt = undefined;
     this.doorWaits = false;
+    this.replayRun = undefined;
     // Generate Stage data
     // Easy (difficulty.ts): the vines' wide sweet spot, then the same stage made gentler (easyMode.ts)
     // (every per-setting dial, one helper: settingDials.ts, R-165.251; kept for the run, as the flights in play read it)
@@ -7396,6 +7398,7 @@ export class GameEngine {
     out.doubleJumping = p.isDoubleJumping;
     out.attack = p.attackType;
     out.hurt = p.invincibleTimer > 0 && p.activePowerUp !== 'invincible';
+    out.door = this.doorWaits;
     out.hp = p.hp;
     out.maxHp = p.maxHp;
     out.lives = this.lives;
@@ -10051,13 +10054,17 @@ export class GameEngine {
     this.bossGuideUp = false;
     this.guideN++;
     // (a story line the stage's data lays is owed to him from now until her guide reports it done: storyAtDoor)
-    if (o?.laid && this.callbacks.onGuide) this.laidOwed.add(text);
+    // (not on a REPLAY, ENG-33P: on a stage already cleared on this save the line is said as ever and the door waits for nothing)
+    if (o?.laid && this.callbacks.onGuide && !(this.replayRun ??= stageClearedOnSave(this.currentStage.config.id))) this.laidOwed.add(text);
     this.callbacks.onGuide?.(text, seconds, undefined, o);
   }
 
   /** the story lines this stage's data laid (StageHint.story) that he has triggered and her guide has not yet reported done
    *  (guideShown.ts guideDone: on the card its reading time, or never to be shown) */
   private readonly laidOwed = new Set<string>();
+  /** this run is a replay: the stage was cleared on this save before the run began (read once a run, at its first laid line; the
+   *  save is written only as the stage is won) */
+  private replayRun: boolean | undefined;
   /** when he reached the open door with the stage won (s of game time): the run's time, and the start of the door's wait */
   private doorAt: number | undefined;
   /**

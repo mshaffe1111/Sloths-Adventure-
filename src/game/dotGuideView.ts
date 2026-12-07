@@ -96,6 +96,8 @@ export interface GuideView {
   attack: 'none' | 'punch' | 'kick' | 'mega';
   /** still blinking from a hit (not the sun power-up) */
   hurt: boolean;
+  /** the open door is waiting for a story line the stage laid (engine.ts storyAtDoor): her own cards give way to it, dotSay.ts giveWay */
+  door: boolean;
   hp: number;
   /** the most hearts he can hold (the heart's lesson only while hp is below it) */
   maxHp: number;
@@ -169,6 +171,7 @@ export function emptyGuideView(): GuideView {
     doubleJumping: false,
     attack: 'none',
     hurt: false,
+    door: false,
     hp: 1,
     maxHp: 1,
     lives: 1,

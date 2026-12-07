@@ -62,3 +62,13 @@ export function mergeBest(prev: Partial<StageBest> | null | undefined, run: { st
   if (tm) out.timeMode = tm;
   return out;
 }
+
+/** has this stage been cleared on this save (`sloth_lvl_<id>` holds { completed: true })? False where there is no storage */
+export function stageClearedOnSave(stageId: string): boolean {
+  try {
+    const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(`sloth_lvl_${stageId}`) : null;
+    return !!raw && !!JSON.parse(raw)?.completed;
+  } catch {
+    return false;
+  }
+}

@@ -32,6 +32,17 @@ export class DotSay {
   readonly stageThings = new Set<string>();
   /** the story lines the stage's data laid that are in her queue or on the card, not yet reported done to the engine (their keys) */
   private readonly laidOut = new Set<string>();
+  /** the open door is waiting for a laid story line (GuideView.door): nothing else of hers is said, giveWay */
+  door = false;
+  /**
+   * AT THE OPEN DOOR HER OWN CARDS GIVE WAY (ENG-33P, the lead's ruling): while the door waits for a story line the stage laid, every
+   * other line of hers, up or waiting (a lesson, a tip, an aside), is taken down at once, so the owed line comes up now and the door
+   * waits only for the laid lines themselves. Before the queue's tick, each frame the door waits. A card cut here before its minimum
+   * time was never heard (keep): it is taught another time, as any cut card is
+   */
+  giveWay(now: number): void {
+    if (this.door) this.queue.clear((l) => !l.laid, now, true);
+  }
   constructor(
     readonly queue: GuideQueue,
     public help: DotHelp,
@@ -72,6 +83,8 @@ export class DotSay {
   say(l: GuideLine, now: number): boolean {
     // (a story line the stage's data lays that her setting drops: the door is told it need not wait for it, guideShown.ts guideDone)
     if (!this.allows(l)) { if (l.laid) guideDone(laidWords(l)); return false; }
+    // (at the open door, waiting for a story line: nothing else of hers is said, giveWay)
+    if (this.door && !l.laid) return false;
     if (l.laid) this.laidOut.add(l.key);
     // (a line about a thing already taught is a reminder: it waits its turn like any other)
     if (l.mech && this.seen.has(`mech:${l.mech}`)) l = { ...l, mech: undefined };
