@@ -803,6 +803,8 @@ export class GameEngine {
     respawnAt: (x, y) => {
       if (flagFurther(e.currentStage, e.mode, { x, y }, e.checkpoint)) e.checkpoint = { x, y };
     },
+    // (a piece's line, a must on every help setting: engine.ts GuideOpts `warn`)
+    say: (text) => e.guide(text, TIP_SAY_S, WARN_LINE),
     shake: (n) => {
       e.camera.trauma = Math.min(1, e.camera.trauma + n);
     },

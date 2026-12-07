@@ -82,7 +82,7 @@ export interface GiantNext extends Pick<GaitDef, 'from' | 'to' | 'far' | 'band' 
   easy?: GaitDef['easy'];
   closing?: Giant['closing'];
 }
-export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** a story line, by its speaker */ story?: 'Dot' | 'Pokey'; /** only while his feet are in this band of height */ band?: readonly [number, number] }
+export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** a lesson he needs to pass: a must on every help setting (protoStage.ts StageHint.warn) */ warn?: true; /** a story line, by its speaker */ story?: 'Dot' | 'Pokey'; /** only while his feet are in this band of height */ band?: readonly [number, number] }
 
 /** one beat of the level: its name, its stretch, and everything that stands in it */
 export interface Beat {
@@ -175,7 +175,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
     for (const h of b.hearts ?? []) pick({ type: 'heart', x: h.x, y: h.floor - HEART_UP });
     for (const p of b.petals ?? []) for (let i = 0; i < p.n; i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: p.x + i * (p.apart ?? 170), y: p.floor - PETAL_UP });
     for (const f of b.finds ?? []) pick({ type: 'find', findId: f.id, hidden: false, x: f.x, y: f.floor - 26 });
-    for (const s of b.says ?? []) hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.story ? { story: s.story } : {}) });
+    for (const s of b.says ?? []) hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.warn ? { warn: true as const } : {}), ...(s.story ? { story: s.story } : {}) });
     for (const w of b.softWater ?? []) safeWater.push({ x0: w.x0, x1: w.x1, backX: w.back.x, backY: w.back.floor });
     for (const g of b.giants ?? []) {
       const { floor, closing, then, ...row } = g;

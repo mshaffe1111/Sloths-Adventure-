@@ -18,14 +18,19 @@
  *                  no body, no shadow, no frame, no foot), and its prints show only as its feet lay them; the piece tells its script
  *                  each step whether the whole of its drawn box (gaitDraw.ts gaitSpan) is outside the view, so it sets off from past
  *                  the view's edge and one that goes into the dark is gone the step it is out of sight. Nothing appears or goes in view
+ *   IT KEEPS TO HIM, AND HEARS ONLY WHAT IT CAN SEE (gait.ts KEEP_IN): the piece tells every giant's script each step how much of its
+ *                  drawn box is in the engine's own view (`unseen`, `shown`): wholly out of it, it hears nothing, and ahead of him on its
+ *                  script it stands for him until he has it in view again
+ *   THE SIGN NEAR HIM (gait.ts hushOf; gaitDraw.ts drawHush): over him, while he is on its stretch, whether it walks or listens
+ *   THE RULE SAID AGAIN (GaitDef.remind; gait.ts REMIND): the guide says it after his 2nd put-back on a stretch, then every 3rd more
  * It never hurts him (no `hurts`): it is no hunter. Drawn by gaitDraw.ts. No stage id, world number, seed or x.
  */
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import { FOOT_HALF, GAIT_REST, HERO_DRAWN, atNose, bodyAfter, bodyBefore, darkOf, footOfStart, gaitX, lying, newGait, noseMark, noseRoom, printsOf, respawnGait, setOf, stepGait, strideNow, tallOf, travelOf, usedPrints, walking, type GaitDef, type GaitEvent, type GaitHero, type GaitLink, type GaitPrint, type GaitSet, type GaitState } from '../gait.ts';
+import { FOOT_HALF, GAIT_REST, HERO_DRAWN, along, atNose, hushOf, remindsOn, stretchLen, bodyAfter, bodyBefore, darkOf, footOfStart, gaitX, lying, newGait, noseMark, noseRoom, printsOf, respawnGait, setOf, stepGait, strideNow, tallOf, travelOf, usedPrints, walking, type GaitDef, type GaitEvent, type GaitHero, type GaitLink, type GaitPrint, type GaitSet, type GaitState } from '../gait.ts';
 import { claimFootBeat, resetFootBeat, type FootBeat } from '../footBeat.ts';
 import { STILLNESS, moving, type StillBody } from '../stillness.ts';
-import { drawFootShadow, drawGait, drawMark, drawPrint, drawWall, FEET, footOffset, footStart, gaitSpan, hindOf, newLook, noseHead, type GaitLook } from '../gaitDraw.ts';
+import { drawFootShadow, drawGait, drawHush, drawMark, drawPrint, drawWall, FEET, footOffset, footStart, gaitSpan, hindOf, newLook, noseHead, type GaitLook } from '../gaitDraw.ts';
 import { sound } from '../audio.ts';
 
 /** how hard each thing shakes the view (0..1 of the camera's trauma) */
@@ -80,6 +85,8 @@ export interface GaitRun {
   /** THE DARK: this body comes out of the dark (its first stretch says so) or this stretch goes into it: its prints show only as its
    *  feet lay them, and its script is told each step what the view shows of it */
   dark: boolean;
+  /** his put-backs on this stretch (a stamp's, a falling foot's): the rule is said again on the 2nd, then every 3rd more (REMIND) */
+  putBacks: number;
 }
 
 /** does this stretch have the body now? One body, one giant on the screen: a stretch waiting for the body of the one before it has
@@ -167,7 +174,7 @@ export class GaitPiece implements StagePiece {
       //  has walked this way before, and the prints show him where the mark is)
       let head = def;
       for (let p = bodyBefore(defs, head), n = 0; p && n < defs.length; p = bodyBefore(defs, head), n++) head = p;
-      return { def, beat, set: setOf(def, easy), s, prints: printsOf(def), tall, hind, feet: FEET.map((_, i) => footStart(def, i, hind, first)), look: newLook(), stampAt: -Infinity, sparedAt: -Infinity, trod: 0, safe: -1, lead: def.x, used: head.fromDark && !def.closing?.nose ? [] : usedPrints(def, follows ? 0 : hind + (4 + (def.trail ?? 0)) * def.stride, def.closing ? def.closing.steps + def.closing.out : 0), knock: null, wall: wp ? { x: wp.x, y: wp.y, w: wp.width, h: wp.height } : null, first, prev: null, next: null, link: {}, follow: 0, dark: !!(head.fromDark || def.intoDark) };
+      return { def, beat, set: setOf(def, easy), s, prints: printsOf(def), tall, hind, feet: FEET.map((_, i) => footStart(def, i, hind, first)), look: newLook(), stampAt: -Infinity, sparedAt: -Infinity, trod: 0, safe: -1, lead: def.x, used: head.fromDark && !def.closing?.nose ? [] : usedPrints(def, follows ? 0 : hind + (4 + (def.trail ?? 0)) * def.stride, def.closing ? def.closing.steps + def.closing.out : 0), knock: null, wall: wp ? { x: wp.x, y: wp.y, w: wp.width, h: wp.height } : null, first, prev: null, next: null, link: {}, follow: 0, dark: !!(head.fromDark || def.intoDark), putBacks: 0 };
     });
     for (const r of this.runs) {
       const p = bodyBefore(defs, r.def), n = bodyAfter(defs, r.def);
@@ -191,10 +198,12 @@ export class GaitPiece implements StagePiece {
    * along its own line it must set off from for its box to be past the view's edge it walks in by (a whole number of four strides:
    * its feet keep to the one line of prints, and stand at its `x` exactly as they would have)
    */
-  private tellDark(r: GaitRun, host: PieceHost): void {
+  private tellView(r: GaitRun, host: PieceHost): void {
     // (the view's width is world px as the engine hands it: engine.ts pieceHost reads camera.viewportWidth, the canvas over the zoom)
     const v = host.view, left = v.x, right = v.x + v.w, S = gaitSpan(r.def, r.tall, r.hind, gaitX(r.def, r.s), this.span), k = r.link;
     k.unseen = S.x1 < left || S.x0 > right;
+    // (IT KEEPS TO HIM, every giant: how much of it is in his view)
+    k.shown = Math.max(0, Math.min(S.x1, right) - Math.max(S.x0, left));
     if (!r.def.fromDark || r.s.phase !== 'wait') return;
     // (and it does not come while the view is not yet HIS: he was just set down somewhere, a put-back or a respawn, and the view
     //  cuts to him after the step. It comes a moment later, from past the edge of the view he is then in)
@@ -218,6 +227,20 @@ export class GaitPiece implements StagePiece {
     L.left = Math.max(0, r.set.stepS - r.s.t);
     L.half = FOOT_HALF * r.tall;
     return L;
+  }
+
+  /**
+   * THE SIGN NEAR HIM (gait.ts hushOf): how strongly it shows now (0..1), and from which giant, for the drawer and an honest bot: the
+   * giant whose stretch he is on that has the body (the first, where two would), 0 off every stretch. Read from what is drawn
+   */
+  hush(x: number): { n: number; r: GaitRun | null } {
+    for (const r of this.runs) {
+      if (!has(r) || r.s.phase === 'wait') continue;
+      const a = along(r.def, x);
+      if (a < 0 || a > stretchLen(r.def)) continue;
+      return { n: hushOf(r.def, r.set, r.s, r.link), r };
+    }
+    return { n: 0, r: null };
   }
 
   /** him, as stillness reads him (the same read the stage's cast gets, engine.ts stepCast) */
@@ -251,7 +274,7 @@ export class GaitPiece implements StagePiece {
     for (const b of this.beats) { b.walking = false; b.next = Infinity; b.every = 0; }
     for (const r of this.runs) {
       const F = r.beat;
-      if (r.dark) this.tellDark(r, host);
+      this.tellView(r, host);
       // (NOSE TO NOSE, it keeps to its follower, gait.ts NOSE_KEEP: its script is told how far behind its hindmost foot he will be
       //  once the step it is about to take is down)
       if (r.def.closing?.nose) r.link.behind = (rearNext(r) - h.x) * r.def.dir;
@@ -374,6 +397,9 @@ export class GaitPiece implements StagePiece {
         this.knocks.push({ t: host.t, id: r.def.id, from: host.player.x, to: r.knock.to });
         host.setBack(r.knock.to.x, r.knock.to.y);
         r.knock = null;
+        // (THE RULE SAID AGAIN: his 2nd put-back on this stretch, then every 3rd more)
+        r.putBacks += 1;
+        if (r.def.remind && remindsOn(r.putBacks)) host.say?.(r.def.remind);
       }
       // (the beat's standing read: the first giant of its name that is up and about)
       // (asleep it writes nothing: what moves on its beat hangs still until it gets up)
@@ -408,6 +434,18 @@ export class GaitPiece implements StagePiece {
   }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
+    const v = host.view;
+    // (THE SIGN NEAR HIM, over him and over its legs: drawn last on the front layer, below)
+    if (layer === 'front') {
+      this.drawRuns(ctx, layer, host);
+      const H = this.hush(host.player.x);
+      if (H.r && H.n > 0) drawHush(ctx, host.player, H.n, H.r.s.phase === 'tell' || H.r.s.phase === 'stamp', host.t);
+      return;
+    }
+    this.drawRuns(ctx, layer, host);
+  }
+
+  private drawRuns(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view;
     for (const r of this.runs) {
       if (r.wall && layer === 'world' && r.wall.x < v.x + v.w / v.zoom + 300 && r.wall.x + r.wall.w > v.x - 300) drawWall(ctx, r.wall, r.def.dir, r.s.broke);

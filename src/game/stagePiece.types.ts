@@ -83,6 +83,11 @@ export interface PieceHost {
   setBack(x: number, y: number): void;
   /** from now a lost heart or life puts him back here, when it is further on than the place he would have come back to (a firm print) */
   respawnAt(x: number, y: number): void;
+  /**
+   * Dot says this line now, as a must on every help setting (a giant's rule said again after his put-backs, gait.ts REMIND). Unset on
+   * a host that has no guide (a test's)
+   */
+  say?(text: string): void;
   /** shake the view (0..1 added to the camera's trauma, which dies away by itself; the player's shake setting scales it) */
   shake(n: number): void;
   /** the view: its left and top in world px and its size in screen px, and the zoom (a 'screen' piece maps world to screen by it) */

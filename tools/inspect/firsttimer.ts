@@ -448,6 +448,16 @@ export interface FirstTimer {
   /** waiting at a nose-to-nose closing's mark REMOVED (the planted toy only, tools/inspect/gaitBots.test.ts): he reads that closing as
    *  any other and never takes his place under its nose. Every bot has it (the mark is drawn on the floor): gaitWait */
   noNoseMark?: boolean;
+  /**
+   * A NEW PLAYER (ENG-33Q, the lead's bar for 3-3): he knows nothing of a walking giant's rule until Dot's card with it has been on his
+   * screen (the line a giant's data names, gait.ts GaitDef.remind: said on its ledge and again after his put-backs). Until then he
+   * holds on as he would anywhere (step when it steps reads nothing). From then he stands and walks by THE SIGN NEAR HIM alone
+   * (gait.ts hushOf, read as the piece draws it, GaitPiece.hush), never the giant's head or its phase; the rest of the skill (the
+   * prints and the shadows drawn on the floor, the mark) is every bot's. gaitWait
+   */
+  gaitLearn?: boolean;
+  /** the sign near him REMOVED (the plant, with gaitLearn): the rule is said, and he has nothing on his screen to keep it by */
+  noHush?: boolean;
   /** the dark stop's turn to face the rim REMOVED (darkBots.test's give-up toy only): he stands the way he was facing (glowWait) */
   noGlowTurn?: boolean;
   /** (plant) the dark's hold on a JUMP by its distance REMOVED (darkBots.test's hop-rim toy only): a jump pressed toward a dark rim on
@@ -899,7 +909,7 @@ class DotShadow {
     if (this.sayer) this.sayer.say(l, this.clock);
     else this.queue.push(l, this.clock);
   }
-  engine(text: string, seconds: number, passed: boolean | undefined, o?: { teach?: true; lock?: true }) {
+  engine(text: string, seconds: number, passed: boolean | undefined, o?: { teach?: true; lock?: true; warn?: true }) {
     if (passed) {
       const l = engineGuideLine(text, this.stageId, { dot: true });
       if (l) this.queue.clear((q) => q.key === l.key, this.clock);
@@ -910,7 +920,8 @@ class DotShadow {
       return;
     }
     // (the locked exit's line as the phone takes it: a must, whatever its words, DotGuide.tsx engineLine; R-165.241)
-    this.say(engineGuideLine(text, this.stageId, { dot: true, ms: seconds * 1000, teach: !!o?.teach, lock: !!o?.lock }));
+    // (a stage's warning, a must on every setting: engine.ts GuideOpts `warn`, as the phone takes it)
+    this.say(engineGuideLine(text, this.stageId, { dot: true, ms: seconds * 1000, teach: !!o?.teach, lock: !!o?.lock, warn: !!o?.warn }));
   }
   lesson(id: LessonId, holding: boolean) {
     this.say(lessonDotLine(id, 'screen', holding));
@@ -2142,7 +2153,7 @@ export class FirstTimerRun {
     c.getBoundingClientRect = () => ({ width: vw, height: vh, left: 0, top: 0 });
     e.resizeCanvas();
     this.dot = new DotShadow(id, !!opts.dotSetting);
-    e.callbacks.onGuide = (text: string, s: number, passed?: boolean, o?: { teach?: true; lock?: true }) => this.dot.engine(text, s, passed, o);
+    e.callbacks.onGuide = (text: string, s: number, passed?: boolean, o?: { teach?: true; lock?: true; warn?: true }) => this.dot.engine(text, s, passed, o);
     e.callbacks.onLesson = (lid: LessonId) => this.dot.lesson(lid, !!(this.sim.p.climbing || this.sim.p.isVineSwinging || this.sim.p.hanging));
     e.callbacks.onProgressUpdate = (cur: number, target: number) => {
       this.goal = { got: cur, need: target };
@@ -5142,10 +5153,15 @@ export class FirstTimerRun {
   private gaitGap: { run: object; x: number; d: -1 | 1; walks: boolean; moving: boolean; still: boolean } | null = null;
   /** the nose-to-nose closings whose giant has walked on over him and left him behind its hindmost foot (he follows it now) */
   private readonly noseLeft = new WeakSet<object>();
+  /** A NEW PLAYER (FirstTimer.gaitLearn): the giant's rule has been on Dot's card on his screen (from then on he knows it) */
+  private gaitKnown = false;
   private gaitWait(way: -1 | 1 = 1): Pad | null {
     if (this.who.noGaitWait) return null;
     const piece = (this.e.pieces as Array<{ kind: string }> | undefined)?.find((q) => q.kind === 'gait') as GaitPiece | undefined;
     if (!piece) return null;
+    const learn = !!this.who.gaitLearn;
+    if (learn && !this.gaitKnown) this.gaitKnown = this.dot.shown.some((c) => piece.runs.some((r) => !!r.def.remind && r.def.remind === c.text));
+    if (learn && !this.gaitKnown) return null;
     const p = this.sim.p, t = this.e.gameTime as number;
     for (const r of piece.runs) {
       const ph = r.s.phase;
@@ -5183,7 +5199,9 @@ export class FirstTimerRun {
         return g.x < mark ? { right: true } : { left: true };
       }
       // (OUT OF THE DARK: one that is wholly out of his view shows him nothing to read, and hears nothing: he walks on until he sees it)
-      const still = !r.link.unseen && (ph === 'stop' || ph === 'tell' || ph === 'stamp' || ph === 'stand' || (ph === 'walk' && headUp(r.set, r.s) > 0));
+      // (A NEW PLAYER: the sign over him and nothing else, GaitPiece.hush: as soon as it shows he stands, his stopReact late)
+      const sign = learn ? (this.who.noHush ? 0 : piece.hush(p.x).n) : 0;
+      const still = learn ? sign > 0 : !r.link.unseen && (ph === 'stop' || ph === 'tell' || ph === 'stamp' || ph === 'stand' || (ph === 'walk' && headUp(r.set, r.s) > 0));
       if (still !== this.gaitShows) { this.gaitShows = still; this.gaitSince = t; }
       if (t - this.gaitSince >= this.who.stopReact) this.gaitStill = still;
       if (!this.gaitStill) this.gaitGap = null;
@@ -5207,7 +5225,8 @@ export class FirstTimerRun {
         if (!(p.grounded || p.climbing || p.hanging || p.isVineSwinging)) return null;
         // (THE LINE STOPS AT THE NEXT PRINT: coming to a stand with a print it has left a step ahead of him, and time to reach it (it
         //  still walks, or its stop's grace has room), he walks on to that print and stands on it)
-        const mayMove = ph === 'walk' || (ph === 'stop' && r.s.t < r.s.listenFrom - 0.3);
+        // (A NEW PLAYER reads it from the sign: still growing in, the stop is only announced)
+        const mayMove = learn ? sign < 1 : ph === 'walk' || (ph === 'stop' && r.s.t < r.s.listenFrom - 0.3);
         if (follows && mayMove && r.used.some((ux) => (ux - p.x) * way > 8 && (ux - p.x) * way <= 90 && (rear - ux) * way > reach)) return side(way);
         // (NEVER AT REST ON A PRINT A FOOT MAY YET COME DOWN ON: under one he does not follow, the one that walks toward him above
         //  all, every print its hindmost foot has not left takes a foot again: a hind foot lands on its front foot's print, and at

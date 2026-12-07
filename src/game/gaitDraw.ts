@@ -146,7 +146,8 @@ export function gaitLook(r: GaitRun, t: number, heroX: number): GaitLook {
   if (L.at === t) return L;
   const { def, set, s, tall } = r;
   const d = def.dir, lead = gaitX(def, s);
-  const walks = s.phase === 'walk' || s.phase === 'off' || s.phase === 'home';
+  // (standing for him, gait.ts KEEP_IN, all four feet are down: `t` counts the s it has stood)
+  const walks = (s.phase === 'walk' || s.phase === 'off' || s.phase === 'home') && !s.kept;
   const u = walks ? Math.min(1, Math.max(0, s.t / set.stepS)) : 0;
   const b = s.phase === 'walk' || s.phase === 'stop' ? beatOfGait(set, s) : undefined;
   const stride = strideNow(def, set, s);
@@ -169,6 +170,9 @@ export function gaitLook(r: GaitRun, t: number, heroX: number): GaitLook {
   // (a stop's own pose, swung into and out of: a look back along its path, a short sniff at the ground)
   const inStop = s.phase === 'stop' ? Math.max(0, Math.min(1, s.t / SWING_S, (s.stopLen - s.t) / SWING_S)) : 0;
   L.back = b?.kind === 'look' ? inStop : 0;
+  // (IT KEEPS TO HIM: standing for him its head swings back along its path to him; walking on, it swings ahead again through that step)
+  if (s.phase === 'walk' && s.kept) L.back = Math.min(1, s.t / SWING_S);
+  else if (s.phase === 'walk' && s.unkept) L.back = Math.max(0, 1 - s.t / SWING_S);
   L.sniff = s.phase === 'sniff' ? Math.min(1, s.t / 0.5) : b?.kind === 'sniff' ? inStop * 0.45 : 0;
   // (NOSE TO NOSE: its head comes down over the mark as its script's last foot lands, and lifts on its first step on. Read from the
   //  script's own place, so a tell and a stamp in its stand come back to the same pose with no jump)
@@ -467,5 +471,53 @@ export function drawFootShadow(ctx: CanvasRenderingContext2D, x: number, y: numb
   ctx.beginPath();
   ctx.ellipse(x, y - 4, half, 7 + 3 * u, 0, 0, Math.PI * 2);
   ctx.stroke();
+  ctx.restore();
+}
+
+/** THE SIGN NEAR HIM (gait.ts hushOf): its disc's radius (world px), how far over his drawn head it floats, and its pulse (s) */
+export const HUSH = { r: 56, over: 16, pulse: 1.1 } as const;
+const HUSH_ICE = '#e4f6ff', HUSH_INK = 'rgba(10, 24, 36, 0.78)', HUSH_RING = '#9fdcff', HUSH_ALARM = '#ff7a52';
+/** where the sign's middle floats over him (world px): over his drawn head, whatever he is doing */
+export const hushAt = (p: { x: number; y: number }): { x: number; y: number } => ({ x: p.x, y: p.y - HERO_DRAWN - HUSH.over - HUSH.r });
+/**
+ * THE SIGN NEAR HIM: a snowflake in a dark disc over his head, "when it stops, we freeze". `n` (0..1) is how strongly it shows
+ * (gait.ts hushOf: it grows in as the giant's head lifts to announce a stop, whole while it listens); `alarm`: it heard him (its tell,
+ * its stamp), the ring goes hot. A slow pulse while it listens, so it reads as alive and not as a HUD badge. Nothing made per frame
+ */
+export function drawHush(ctx: CanvasRenderingContext2D, p: { x: number; y: number }, n: number, alarm: boolean, t: number): void {
+  if (!(n > 0)) return;
+  const c = hushAt(p), k = Math.min(1, n);
+  const beat = k >= 1 ? 1 + 0.06 * Math.sin((2 * Math.PI * t) / HUSH.pulse) : 1;
+  const R = HUSH.r * (0.72 + 0.28 * k) * beat;
+  ctx.save();
+  ctx.globalAlpha *= 0.35 + 0.65 * k;
+  // (the disc, and its ring: ice, hot when it heard him)
+  ctx.fillStyle = HUSH_INK;
+  ctx.beginPath();
+  ctx.arc(c.x, c.y, R, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = alarm ? HUSH_ALARM : HUSH_RING;
+  ctx.lineWidth = R * 0.1;
+  ctx.stroke();
+  // (the flake: six arms, each with a V near its tip; dark under, ice over, so it reads on light ground and dark)
+  const arm = R * 0.64, v = R * 0.2, at = arm * 0.58;
+  ctx.lineCap = 'round';
+  for (const [w, col] of [[R * 0.2, 'rgba(6, 16, 24, 0.9)'], [R * 0.11, alarm ? '#fff1ea' : HUSH_ICE]] as const) {
+    ctx.strokeStyle = col;
+    ctx.lineWidth = w;
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = (i * Math.PI) / 3 - Math.PI / 2, ca = Math.cos(a), sa = Math.sin(a);
+      ctx.moveTo(c.x, c.y);
+      ctx.lineTo(c.x + ca * arm, c.y + sa * arm);
+      const bx = c.x + ca * at, by = c.y + sa * at;
+      for (const sgn of [-1, 1]) {
+        const b = a + sgn * 0.75;
+        ctx.moveTo(bx, by);
+        ctx.lineTo(bx + Math.cos(b) * v, by + Math.sin(b) * v);
+      }
+    }
+    ctx.stroke();
+  }
   ctx.restore();
 }

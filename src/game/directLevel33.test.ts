@@ -300,6 +300,8 @@ test("played: one who FOLLOWS it all the way (he walks only while the giant ahea
  * its stretch, moves only through the walk before stop `k` and on into it, and is still in every other stop. A thumb lifted up to grace -
  * 3 frames into each stop is never heard (one frame later it is), and one put down again inside each stop's last `shut` s is never heard
  */
+/** s of the walk before stop k he moves through */
+const RUN_UP = 1.6;
 function fly(setting: Setting, k: number, thumb: (f: number, stop0: number, end: number) => boolean) {
   setDifficulty(setting);
   try {
@@ -311,7 +313,10 @@ function fly(setting: Setting, k: number, thumb: (f: number, stop0: number, end:
     sim.stand(STRETCH.follow.x + STRIDE_PX * set0.beats.slice(0, k).reduce((n, b) => n + b.steps, 0) + 300, 770);
     let begun = 0, stop0 = -1, end = -1, was = run.s.phase;
     for (let f = 0; f < 3000; f++) {
-      const right = (begun === k && run.s.phase === 'walk') || (begun === k + 1 && thumb(f, stop0, end));
+      // (he moves through the last RUN_UP s of that walk, at a full run as the stop begins and with it in his view: a giant whose whole
+      //  body is out of his view hears nothing, gait.ts, ENG-33Q. Moving through the whole walk he was some 900 px ahead of it)
+      const b = run.s.phase === 'walk' ? run.set.beats[run.s.beat % run.set.beats.length] : undefined;
+      const right = (begun === k && !!b && (b.steps - run.s.step) * run.set.stepS - run.s.t <= RUN_UP) || (begun === k + 1 && thumb(f, stop0, end));
       sim.frame({ right });
       if (run.s.phase === 'stop' && was !== 'stop') {
         begun++;

@@ -17,9 +17,12 @@ const DT = 1 / 30;
 const SET: GaitSet = { stepS: 0.8, announce: 0.5, grace: 0.5, tell: 0.5, shut: 0.2, shadow: 0.6, spare: 0, after: 1, beats: [{ steps: 5, stop: 2 }, { steps: 3, stop: 2, kind: 'look' }, { steps: 2, stop: 1.4, kind: 'sniff' }] };
 const DEF: GaitDef = { id: 1, beat: 'giant', x: 2000, y: 500, dir: 1, stride: 50, far: 5000, tall: 300, from: 400, to: 9000, normal: SET, easy: { ...SET, stepS: 0.9 } };
 
+/** the view: the whole of its walk (a giant ahead of him with none of it in his view stands for him, gait.ts KEEP_IN, ENG-33Q: these
+ *  tests are of its pose as it walks) */
+const VIEW = { x: 0, y: 0, w: 20000, h: 450, zoom: 1 } as const;
 function rig(def: GaitDef, heroX = 900) {
   const player = { x: heroX, y: 500, vx: 0, vy: 0, grounded: true, height: 48 };
-  const host = { t: 0, easy: false, player, platforms: [], view: { x: 0, y: 0, w: 800, h: 450, zoom: 1 }, frame() {}, show() {}, setBack() {}, respawnAt() {}, shake() {} } as unknown as PieceHost & { t: number };
+  const host = { t: 0, easy: false, player, platforms: [], view: VIEW, frame() {}, show() {}, setBack() {}, respawnAt() {}, shake() {} } as unknown as PieceHost & { t: number };
   const stage = {};
   const piece = new GaitPiece([def], false, stage);
   const beat = footBeat(stage, def.beat);
@@ -67,7 +70,7 @@ test('THE PROPERTY (the lead, 12-05), counted: once its hindmost foot has left a
     // (it marks time after 20 strides: its feet still fall, in place)
     const def: GaitDef = { ...DEF, dir, x: dir > 0 ? 2000 : 8000, from: dir > 0 ? 400 : 9000, to: dir > 0 ? 9000 : 400, far: 20 * 50, normal: { ...SET, beats }, easy: { ...SET, stepS: 0.9, shadow: 0.9, beats: beats.filter((b) => !b.half) } };
     const player = { x: dir > 0 ? 900 : 8500, y: 500, vx: 0, vy: 0, grounded: true, height: 48 };
-    const host = { t: 0, easy, player, platforms: [], view: { x: 0, y: 0, w: 800, h: 450, zoom: 1 }, frame() {}, show() {}, setBack() {}, respawnAt() {}, shake() {} } as unknown as PieceHost & { t: number };
+    const host = { t: 0, easy, player, platforms: [], view: VIEW, frame() {}, show() {}, setBack() {}, respawnAt() {}, shake() {} } as unknown as PieceHost & { t: number };
     const stage = {};
     const piece = new GaitPiece([def], easy, stage), run = piece.runs[0], beat = footBeat(stage, def.beat);
     const left = new Set<number>();
