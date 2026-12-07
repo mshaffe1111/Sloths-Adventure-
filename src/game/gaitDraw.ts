@@ -126,8 +126,10 @@ export const BREATH_S = 4.4;
  *  chin, the hind paws folded in beside its belly */
 const TUCK = { front: 0.2, hind: 0.13 } as const;
 
-/** NOSE TO NOSE: the gap between its nose and the top of his head through the hold, "a hand" (px), and in its sniff (a touch) */
-export const NOSE_HAND = 0.2 * HERO_DRAWN, NOSE_TOUCH = 3;
+/** NOSE TO NOSE: how far over his height (HERO_DRAWN) its nose's underside hangs through the hold, and in its sniff (px). His drawn
+ *  head, standing, is about 10 px under that measure (the first stills, upright and sideways): seen, the hold's gap is "a hand" of
+ *  his, about 19 px, and the sniff's a touch, about 4 px, never into his head */
+export const NOSE_HAND = 0.1 * HERO_DRAWN, NOSE_TOUCH = -6;
 /** where its head hangs over the mark through the hold (world px; `y` up from its floor; `r` the head's size): its snout over the
  *  mark, its underside a hand above his head. The drawer's pose, the view's frame and the tests read this one place */
 export function noseHead(def: Pick<GaitDef, 'x' | 'dir' | 'far' | 'stride'>, tall: number): { x: number; up: number; r: number } {

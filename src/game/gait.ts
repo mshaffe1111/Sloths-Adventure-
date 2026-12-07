@@ -555,11 +555,13 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
       if (def.closing!.nose) {
         // (NOSE TO NOSE: the hold counts only while he is still AT the mark, with some of it in the view. Coming to the mark he is
         //  not heard: the count has not begun. Once he has been still there for the grace it listens, and a move is a miss)
-        if (!atNose(def, h) || link?.unseen) {
+        //  (a jump at the mark is a move too: in the air over it he is still "at" it, and heard)
+        const over = !h.grounded && Math.abs(h.x - noseMark(def)) <= noseRoom(def);
+        if (!(atNose(def, h) || over) || link?.unseen) {
           // (a step off the mark is a move: it was heard on the step he began it, below)
           if (s.held > 0) out.push({ kind: 'stir' });
           s.held = 0;
-        } else if (!h.moving) s.held += dt;
+        } else if (!h.moving && h.grounded) s.held += dt;
         else if (s.held < set.grace - EPS) {
           if (s.held > 0) out.push({ kind: 'stir' });
           s.held = 0;

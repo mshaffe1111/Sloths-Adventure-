@@ -26,7 +26,8 @@ import { HERO_CORE, has, rearmost, type GaitPiece, type GaitRun } from './pieces
 const { GAIT_TOY, TOY, gaitCfg } = H;
 const NOSE = H.NOSE, NOSE_LEVEL = H.NOSE_LEVEL;
 const UPRIGHT = { w: 390, h: 844 } as const, SIDEWAYS = { w: 844, h: 390 } as const;
-const HAND = 0.2 * HERO_DRAWN;
+/** its nose through the hold, over his measured height (gaitDraw.ts NOSE_HAND: seen, a hand over his drawn head), and in its sniff */
+const HAND = 0.1 * HERO_DRAWN, TOUCH = -6;
 /** the room he has at the mark, worked out here as the base could: a stride less a sole's half width, the piece's core and 2 px */
 const ROOM = TOY.stride - FOOT_HALF * G.TALL_UNSET - HERO_CORE - 2;
 
@@ -138,8 +139,8 @@ for (const [shape, size] of [['upright', UPRIGHT], ['sideways', SIDEWAYS]] as co
     assert.ok(Math.abs(seen.restOff) <= ROOM, `${tag} from a run he came to rest ${seen.restOff.toFixed(1)} px off the mark, inside its room (${ROOM.toFixed(1)})`);
     assert.ok(seen.frontShort >= TOY.stride - 20 && seen.frontShort <= TOY.stride + 20, `${tag} its leading front foot stands ${seen.frontShort.toFixed(0)} px short of him: a stride`);
     assert.ok(seen.holdFrames > 60 && seen.snoutOff <= 20, `${tag} through the hold its snout's middle was never more than ${seen.snoutOff.toFixed(1)} px off him (${seen.holdFrames} frames)`);
-    assert.ok(seen.gapMin >= HAND - 1 && seen.gapMax <= HAND + 1, `${tag} its nose was ${seen.gapMin.toFixed(1)}..${seen.gapMax.toFixed(1)} px over the top of his head through the hold: a hand (${HAND.toFixed(1)})`);
-    assert.ok(seen.sniffGap >= 1 && seen.sniffGap <= 6, `${tag} in its sniff its nose came down to ${seen.sniffGap.toFixed(1)} px over his head: a touch, never into him`);
+    assert.ok(seen.gapMin >= HAND - 1 && seen.gapMax <= HAND + 1, `${tag} its nose was ${seen.gapMin.toFixed(1)}..${seen.gapMax.toFixed(1)} px over his measured height through the hold (${HAND.toFixed(1)}: a hand over his drawn head)`);
+    assert.ok(Math.abs(seen.sniffGap - TOUCH) <= 1, `${tag} in its sniff its nose came down to ${seen.sniffGap.toFixed(1)} px against the top of his measured height (${TOUCH}: a touch on his drawn head, which is lower)`);
     // (the hold: he was still that long, and no sooner)
     assert.ok(seen.sniffAt > 0 && seen.stillBeforeSniff >= Math.round(set.hold! * 30) - 1, `${tag} it sniffed after he had been still ${seen.stillBeforeSniff} frames (the hold is ${set.hold} s)`);
     assert.ok(seen.lands >= NOSE.steps && seen.onHim === 0 && seen.nearest >= reach + 30, `${tag} ${seen.lands} feet came down, the nearest ${seen.nearest.toFixed(0)} px from his middle (a sole reaches ${reach.toFixed(0)}), ${seen.onHim} on him`);
@@ -235,6 +236,16 @@ test('the hold, step by step (the script alone): coming to the mark he is not he
   run(def.closing!.sniff + def.closing!.steps * set.stepS + 0.1);
   assert.equal(s.broke, true);
   assert.deepEqual(kinds.filter((k) => k !== 'stir'), ['start', 'spared', 'tell', 'stamp', 'sniff', 'break']);
+});
+
+test('a JUMP at the mark, once it listens, is a miss like any move (in the air over the mark he is heard); a jump before the grace is not', () => {
+  const def = NOSE_DEF(), set = { ...def.normal, spare: 0 }, prints = G.printsOf(def), out: G.GaitEvent[] = [];
+  const s = G.newGait({ ...def, normal: set }, false), h = { x: NOSE.mark, y: def.y, grounded: true, airborne: false, moving: false };
+  const run = (secs: number, air = false) => { h.grounded = !air; h.airborne = air; h.moving = air; h.y = def.y - (air ? 60 : 0); for (let i = 0; i < Math.round(secs * 30); i++) G.stepGait(def, set, s, h, 1 / 30, prints, out); };
+  run(3 * set.stepS + 0.1); run(0.2); run(0.3, true);
+  assert.deepEqual([s.phase, s.misses], ['stand', 0], 'inside the grace: not heard');
+  run(set.grace + 0.2); run(0.1, true);
+  assert.deepEqual([s.phase, s.misses], ['tell', 1], 'after the grace: heard');
 });
 
 test('the closing as it was is untouched: with no `nose` a move in its stand only starts the count again, nothing heard', () => {
