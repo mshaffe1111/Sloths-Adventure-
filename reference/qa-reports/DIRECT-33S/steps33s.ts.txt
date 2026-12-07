@@ -1,0 +1,24 @@
+// the footfalls he hears while he waits on the mark (one run, adult, both settings, sideways): when each foot of the closing's body
+// comes down between his arrival on the mark and its stand, and whether it is in the view then
+import '../../src/game/headlessDom.ts';
+import type { GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
+import type { RealPlay } from '../../src/game/realPlay.ts';
+import { atNose, gaitX } from '../../src/game/gait.ts';
+import { firstTimer, FT_ADULT, FT_KID } from './firsttimer.ts';
+for (const w of [FT_ADULT, FT_KID]) {
+  let piece: GaitPiece | undefined, f = 0, arrive = -1, stand = -1, last = NaN; const falls: string[] = [];
+  firstTimer('3-3', 1, w, { cap: 900, portrait: false, onFrame(sim: RealPlay) {
+    f++;
+    piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
+    const c = piece!.runs[3];
+    if (arrive < 0 && atNose(c.def, sim.p)) arrive = f;
+    if (stand < 0 && c.s.phase === 'stand') stand = f;
+    const lead = gaitX(c.def, c.s);
+    if (arrive > 0 && stand < 0 && c.s.phase === 'walk' && lead !== last && !Number.isNaN(last)) {
+      const cam = (sim.e as any).camera;
+      falls.push(`+${((f - arrive) / 30).toFixed(1)}s ${c.link.unseen ? 'unseen' : 'seen'}`);
+    }
+    last = lead;
+  } });
+  console.log(`${w.name} ${w.setting} sideways: on the mark to its stand ${((stand - arrive) / 30).toFixed(2)} s; ${falls.length} footfalls in that wait: ${falls.join(', ')}`);
+}

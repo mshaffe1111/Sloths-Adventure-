@@ -1,15 +1,15 @@
 ADULT normal side: end shrine 182.7s rescues 0 harms 0 stuck 0 knocks 0 broke true | asleep m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0
 KID easy side: end shrine 185.5s rescues 0 harms 0 stuck 0 knocks 0 broke true | asleep m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0
 CHILD normal side: end shrine 300.2s rescues 0 harms 0 stuck 0 knocks 0 broke true | asleep m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0
-CHILD easy side: end shrine 231.8s rescues 0 harms 0 stuck 0 knocks 0 broke true | asleep m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0
+CHILD easy side: end shrine 235.2s rescues 0 harms 0 stuck 0 knocks 0 broke true | asleep m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0
 MIDDLE normal side: end shrine 205s rescues 0 harms 0 stuck 0 knocks 0 broke true | asleep m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0
-MIDDLE easy side: end shrine 201.1s rescues 0 harms 0 stuck 0 knocks 0 broke true | asleep m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0
+MIDDLE easy side: end shrine 200s rescues 0 harms 0 stuck 0 knocks 0 broke true | asleep m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0
 EXPERT normal side: end shrine 196.7s rescues 0 harms 0 stuck 0 knocks 0 broke true | asleep m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0
 ADULT normal up: end shrine 179.1s rescues 0 harms 0 stuck 0 knocks 0 broke true | asleep m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0
 KID easy up: end shrine 181.9s rescues 0 harms 0 stuck 0 knocks 0 broke true | asleep m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0
 CHILD normal up: end shrine 286.4s rescues 0 harms 0 stuck 0 knocks 0 broke true | asleep m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0
-CHILD easy up: end shrine 222.5s rescues 0 harms 0 stuck 0 knocks 0 broke true | asleep m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0
+CHILD easy up: end shrine 225.7s rescues 0 harms 0 stuck 0 knocks 0 broke true | asleep m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0
 MIDDLE normal up: end shrine 197.6s rescues 0 harms 0 stuck 0 knocks 0 broke true | asleep m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0
-MIDDLE easy up: end shrine 194.2s rescues 0 harms 0 stuck 0 knocks 0 broke true | asleep m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0
+MIDDLE easy up: end shrine 193s rescues 0 harms 0 stuck 0 knocks 0 broke true | asleep m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0
 EXPERT normal up: end shrine 191.3s rescues 0 harms 0 stuck 0 knocks 0 broke true | asleep m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0 | gone m0 sp0 st0 trod0
 EXIT 0

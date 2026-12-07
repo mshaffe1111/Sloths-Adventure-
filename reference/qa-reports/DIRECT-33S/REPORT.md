@@ -1,5 +1,53 @@
 # DIRECT-33S: 3-3 "In Its Footsteps" switched onto the finished giant pieces (data only)
 
+## MORNING PASS: DIRECT-33S2 (Mon 12-07). Start 7:03 AM ET; FINAL: see "Hours and cost (morning)"
+CHECKED = I ran it; each line is copied from the named log in `logs-1207/`. The night's pass (below this section) is history.
+**Head: see the lead's note (the last push of t-direct-33s).** Merged this morning, all clean: t-eng-33k 4197b812 (ENG-33K re-final,
+firsttimer.ts), 273d29160 (ENG-33L's closing-dark test only), **89f81a1e3 (ENG-33M: a closing walking off waits for him: NOSE_KEEP 400,
+gait.ts + gaitPiece.ts)**. My changes: `level33.ts`, `directLevel33.test.ts`, and `tools/engine/paintcheck.known.json` (3-3's five old
+ids off: the old rolled 3-3's breaches, gone with the direct level; the lead's note 7:09 AM).
+
+**The three data changes (the lead's rulings 7:09-7:33 AM):**
+1. **Corridor -2,200 px** (ENG-33L: a body walking off his way is gone ~2 s after its path's end, 9416): body 2 from 9710 / x 11210 / to
+   11610; the closing from 12480, x 12164, mark 12500, wall 13424-13480; Dot 13490, Pokey 13590, shrine 15440; **width 15,890** (was
+   18,120; DIRECT-33G's 18,900). The 12,100 flag dropped (100 px from the 10,000 one); flags 8000, 10000, 11750, 13520, gaps under 2,300.
+2. **The wait on the mark** (arrival on it -> its head over him), every tier: **sideways 10.0 s on both settings, upright 6.4 s**
+   (before: 12.8-14.9 s / 9.6-11.1 s, `wait-before.txt`). The closing's `from` is 20 px short of the mark: a body from BEHIND sets off
+   outside the view behind him, and sideways that is 11 footfalls at 0.9 s: the piece's floor (the lead's ruling: keep it from behind, bar
+   10 s). **He hears it coming:** one run each (`footfalls-in-the-wait.txt`), adult Normal and kid Easy sideways: 11 footfalls in the
+   wait, one every 0.9 s from +0.1 s to +9.1 s after he steps on the mark.
+3. **The reveal in view:** `out` 6 -> 18 footfalls after the stamp, Dot's line 10 px past the wall, Pokey's 100 px on, and the closing at
+   0.9 s a footfall on BOTH settings (the toy's flown Easy pace: Easy is never harder, equal). With ENG-33M it waits for him. The played
+   test asserts, every tier and shape: in the frame Dot's line is said its body is drawn and inside the view.
+
+**The bar on the final head:**
+| Item | Result | Log (logs-1207/) |
+|---|---|---|
+| directLevel33.test.ts | CHECKED "# pass 16 # fail 0": the wait (10.0 s sideways / 6.4 s upright, bar 10), the reveal in view 14/14, the hold 6.00 / 4.00 s, the follower test, one body drawn at a time | test-directLevel33.txt |
+| castBots 3-3, seeds 1-40, both settings | CHECKED every tier PASS 40/40, 0 hits, 0 lives, none under 2:00; fastest 178.8 s (kid N). Medians adult 182.7 N / 185.2 E, kid 182.8 / 185.3, middle 203.2 / 198.3, expert 194.3, child 303.0 / 225.0 | castBots-3-3.txt |
+| Giant counts, 7 tiers x 2 shapes (seed 1) | CHECKED 0 misses, 0 spared, 0 stamps, 0 feet on all 56 bodies; 0 knocks, 0 rescues, 0 harms, 0 stuck; wall broken 14/14 | gait-skill.txt |
+| The follower played test (walks only while it walks) | CHECKED green (in the 16) | test-directLevel33.txt |
+| sayspage 3-3, every setting | CHECKED EXIT 0: walked to the end on all four (Normal Tips / Skip tips, Easy Help / Skip tips), stood on the mark, wall broken, 0 misses. Dot's reveal ON THE CARD 0.1 s after it is said (Easy Help 5.8 s: a card was up), Pokey's 6.9-12.6 s after. (Its "body came 35.3 s after he was put down" is the tool's own leg, which sets him down and lets the earlier bodies go first: real play is the 10.0 s above) | sayspage-3-3.txt |
+| Drawcheck 3-3 alone, both ways | CHECKED "played 2 of 2 asked", ✓ 3-3 port ✓ 3-3 land, PASS (127 s) | drawcheck-3-3.txt |
+| Lock vs 34c13cfa0's record (3264 builds) | CHECKED "lock: 101/102 stages unchanged"; the one listed is 3-3 (exit 1 = a stage moved, as expected) | lock-check-head.txt |
+| paintcheck --part 1/3 | CHECKED "paintcheck: PASS, no new painted style falls through to code terrain" (2,196 builds of 34 stages, both settings), with 3-3's five old ids taken off the known list | paintcheck-part1.txt |
+| The affected list (111 files, `logs/affected-files.txt`) | AFFECTED_RESULT | affected-tests.txt |
+| tsc | CHECKED clean on the final head | |
+| Stills, every beat, 390x844 and 844x390, both settings, real game | CHECKED 80 (19 beats + the lead's "stands still 8 s after the wall breaks" pair, x 2 shapes x 2 settings), looked at by me: 9e2 both shapes (it stands, four feet down, waiting), 9f upright and Easy sideways (Dot's card with the giant on screen). 9e's trigger never fired (with ENG-33M its phase clock holds while it waits), so 9e was shot at its 40 s cap, wall broken, giant standing: logged as TIMED OUT, the picture is right | stills/, shoot-{normal,easy}-{upright,sideways}.txt |
+
+**Rough spots, plainly (morning):**
+1. The giant, its prints, the mark, the wall and the rubble are still the CODE-DRAWN stand-ins.
+2. The wait on the mark is 10.0 s sideways: AT the bar, set by the piece (a body from behind sets off outside a sideways view).
+3. Upright, Dot's reveal card sits low and covers part of the giant's body (9f upright); sideways it is clear (9f Easy sideways).
+4. The last flag is 30 px past Dot's reveal line (13520; the flag rule needs one past the wall within 2,000 px of the shrine): on Easy its
+   heart and the flag show at the reveal. It was there in last night's accepted layout; moving it means moving the shrine. Your call.
+5. Upright, the giant waiting for him (9e2) shows its hind half only; its head is off the upright screen.
+6. sayspage's own leg puts him down at the mark, so it reports 35.3 s for the body to come; real play is 10.0 s.
+
+**Hours and cost (morning):** start 7:03 AM ET; FINAL_TIME. get_session gives no cost field: not known.
+
+---
+
 **Start 9:08 PM ET 12-06** (`TZ=America/New_York date`). **Stop: the lead's hard stop 10:25 PM ET** (Matt closes at 10:30). Hours and
 cost: see the end. CHECKED = I ran it and the line is copied from the named log in `logs/`. REPORTED = read in code or told, not run.
 

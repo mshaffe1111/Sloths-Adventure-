@@ -1,0 +1,22 @@
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-1-circle-sideways.jpg {"x":1069,"y":590,"giants":"wait@3200 wait@6896 wait@11210 wait@12164","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-2-ledge-watch-sideways.jpg {"x":2281,"y":590,"giants":"walk@3284 wait@6896 wait@11210 wait@12164","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-3-first-follow-sideways.jpg {"x":2556,"y":770,"giants":"walk@3536 wait@6896 wait@11210 wait@12164","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-4-frog-line-sideways.jpg {"x":4440,"y":770,"giants":"stop@5300 wait@6896 wait@11210 wait@12164","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-5-read-alone-sideways.jpg {"x":5368,"y":770,"giants":"stop@6224 wait@6896 wait@11210 wait@12164","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-6-breather-sideways.jpg {"x":5971,"y":770,"giants":"asleep@6896 wait@6896 wait@11210 wait@12164","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-7-look-back-sideways.jpg {"x":6964,"y":770,"giants":"asleep@6896 stop@7820 wait@11210 wait@12164","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-7b-into-the-dark-sideways.jpg {"x":8612,"y":770,"giants":"asleep@6896 home@9416 wait@11210 wait@12164","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-7c-gone-sideways.jpg {"x":8624,"y":770,"giants":"asleep@6896 gone@9584 wait@11210 wait@12164","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-8a-out-of-the-dark-sideways.jpg {"x":9852,"y":770,"giants":"asleep@6896 gone@9584 walk@11126 wait@12164","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-8b-under-belly-sideways.jpg {"x":10228,"y":770,"giants":"asleep@6896 gone@9584 stop@10874 wait@12164","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-9a-at-the-mark-sideways.jpg {"x":12497,"y":770,"giants":"asleep@6896 gone@9584 gone@9950 walk@11828","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-9b-nose-to-nose-sideways.jpg {"x":12504,"y":770,"giants":"asleep@6896 gone@9584 gone@9950 stand@12416","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-9c-sniff-sideways.jpg {"x":12504,"y":770,"giants":"asleep@6896 gone@9584 gone@9950 sniff@12416","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-9d-over-him-sideways.jpg {"x":12504,"y":770,"giants":"asleep@6896 gone@9584 gone@9950 off@12836","wall":null}
+9e-wall-broken TIMED OUT {"x":12503.95000000075,"reached":true,"ok":false,"phase":"off"}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-9e-wall-broken-sideways.jpg {"x":12504,"y":770,"giants":"asleep@6896 gone@9584 gone@9950 off@13424","wall":true}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-9e2-it-waits-8s-sideways.jpg {"x":12511,"y":770,"giants":"asleep@6896 gone@9584 gone@9950 off@13424","wall":true}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-9f-reveal-dot-sideways.jpg {"x":13505,"y":770,"giants":"asleep@6896 gone@9584 gone@9950 off@14432","wall":true}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-9g-reveal-pokey-sideways.jpg {"x":13608,"y":770,"giants":"asleep@6896 gone@9584 gone@9950 off@14600","wall":true}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-10-out-eyes-sideways.jpg {"x":15405,"y":770,"giants":"asleep@6896 gone@9584 gone@9950 gone@15104","wall":true}
+EXIT 0
