@@ -19,7 +19,8 @@ import { HUSH, drawHush, gaitSpan, hushAt } from './gaitDraw.ts';
 import { GaitPiece } from './pieces/gaitPiece.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 import { RealPlay } from './realPlay.ts';
-import { GAIT_TOY, TOY, WALK, gaitCfg } from './direct/gaitHarness.ts';
+import { GAIT_LEVEL, GAIT_TOY, TOY, WALK, gaitCfg } from './direct/gaitHarness.ts';
+import type { DirectLayout, DirectLevel } from './direct/lay.ts';
 import { withGaitToy } from './direct/gaitPlayHarness.ts';
 
 const DT = 1 / 30;
@@ -207,3 +208,31 @@ test('THE TOY ROW, PLAYED upright (390x844), the real engine and its camera: he 
     assert.equal(heardUnseen, 0, 'never heard with none of it in his view');
   });
 });
+
+test('THE RULE SAID AGAIN on the toy row, PLAYED in the real engine (the walker given a line): a thumb held down on its stretch is put back again and again, and the guide is handed the line after his 2nd put-back, then the 5th and the 8th, a must on every help setting', () => {
+  const LINE = 'When it walks, we walk. When it stops, we freeze.';
+  const level: DirectLevel = { ...GAIT_LEVEL, layouts: GAIT_LEVEL.layouts.map((l) => ({ normal: withLine(l.normal, LINE), easy: withLine(l.easy, LINE) })) };
+  withGaitToy(() => {
+    const { sim, piece } = toy({ w: 390, h: 844 });
+    sim.useRealInput();
+    const musts: string[] = [];
+    const og = (sim.e as unknown as { callbacks: { onGuide?: (...a: unknown[]) => void } }).callbacks;
+    const was = og.onGuide;
+    og.onGuide = (...a: unknown[]) => { const o = a[3] as { warn?: true } | undefined; if (a[0] === LINE && o?.warn) musts.push(LINE); was?.(...a); };
+    sim.stand(WALK.from + 20, TOY.floor);
+    const at: number[] = [];
+    let n = 0;
+    for (let f = 0; f < 30 * 120 && piece.knocks.length < 8; f++) {
+      sim.frame({ right: true });
+      if (piece.knocks.length > n) { n = piece.knocks.length; if (sim.said.filter((q) => q.text === LINE).length > at.length) at.push(n); }
+    }
+    assert.ok(piece.knocks.every((k) => k.id === piece.runs[0].def.id) && piece.knocks.length >= 8, `${piece.knocks.length} put-backs, all on its stretch`);
+    assert.deepEqual(at, [2, 5, 8], 'the line on the put-backs it is due on');
+    assert.equal(musts.length, 3, 'each handed to the guide as a must (every help setting)');
+  }, level);
+});
+
+/** the toy's layout with its walker given the rule's line */
+function withLine(l: DirectLayout, line: string): DirectLayout {
+  return { ...l, beats: l.beats.map((b) => ({ ...b, giants: b.giants?.map((g) => (g.x === WALK.x ? { ...g, remind: line } : g)) })) };
+}
