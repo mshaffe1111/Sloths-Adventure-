@@ -72,12 +72,18 @@ const FOLLOW_SHOTS = [
  *  (its prints alone);
  *  pinned on the second's stretch it walks in from past the view's edge; pinned by the wall the third comes for the closing */
 const VIEW = 'window.__engine().camera.x + window.__engine().camera.viewportWidth', WIDE = 'window.__engine().camera.viewportWidth';
+/** how far the dark has closed over the first body (gait.ts darkOf, read in the page from its state) */
+const DIM = '((s.moved - piece.runs[0].def.far) / piece.runs[0].def.stride * piece.runs[0].set.stepS + s.t) / 1.8';
 const DARK_SHOTS = [
   { id: 'd1-following', pin: 1230, run: 0, when: 's.phase === "walk" && s.feet >= 2 && s.t > 0.38' },
   // (he follows it, a pace behind its hindmost foot, to the end of its stretch: there it walks on; then he stands and lets it go)
   { id: 'd2-it-walks-off', behind: 95, run: 0, when: 's.phase === "home" && s.t > 0.38' },
-  { id: 'd3-into-the-dark', pin: 2470, run: 0, when: `s.phase === "home" && Math.min(...piece.runs[0].feet) > ${VIEW} - 0.3 * ${WIDE} && s.t > 0.38` },
-  { id: 'd4-gone', pin: 2470, run: 0, when: 's.phase === "gone" && (window.__goneAt ??= window.__engine().gameTime) + 0.6 < window.__engine().gameTime' },
+  // (THE DARK CLOSES OVER IT: he goes on following, 200 px behind its hindmost foot, and keeps it in his view; past its path's end it
+  //  dims away as it walks on: three frames of that, a third, two thirds and nearly all the way, then gone)
+  { id: 'd3a-the-dark-closes', behind: 200, run: 0, when: `s.phase === "home" && ${DIM} >= 0.33` },
+  { id: 'd3b-the-dark-closes', behind: 200, run: 0, when: `s.phase === "home" && ${DIM} >= 0.6` },
+  { id: 'd3c-the-dark-closes', behind: 200, run: 0, when: `s.phase === "home" && ${DIM} >= 0.85` },
+  { id: 'd4-gone', behind: 200, run: 0, when: 's.phase === "gone" && (window.__goneAt ??= window.__engine().gameTime) + 0.6 < window.__engine().gameTime' },
   { id: 'd5-nothing-ahead-yet', pin: 5600, run: 1, when: 's.phase === "wait" && (window.__waitAt ??= window.__engine().gameTime) + 1.2 < window.__engine().gameTime' },
   { id: 'd6-out-of-the-dark', pin: 5800, run: 1, when: `s.phase === "walk" && s.t > 0.38 && piece.runs[1].def.x - s.moved - 0.4 * piece.runs[1].tall < ${VIEW} - 0.22 * ${WIDE}` },
   { id: 'd7-it-comes-on', pin: 5800, run: 1, when: 's.phase === "walk" && s.t > 0.38 && piece.runs[1].def.x - s.moved - 5800 < 520' },

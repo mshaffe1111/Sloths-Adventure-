@@ -135,18 +135,20 @@ several giants. Now only one of them is ever there, and none appears or goes on 
   comes on the very step that one is gone. So the bodies never overlap on the screen, however he plays.
 - **While the whole of a dark body is out of the view** it hears nothing and a closing's hold does not count; when some of it comes
   into the view in the middle of a stop, he has the announce and the grace again before it listens.
-- **Refused in words** (`gait.ts:629-631 checkGait`, `:683-690` and `:698 gaitsFaults`; all through the lay): `fromDark` with `after`
-  (a `then` stretch) or with a `trail`; `intoDark` with `sleeps`; a stretch after one that says `intoDark`; and a `fromDark` body
+- **Refused in words** (`gait.ts checkGait`, `gaitsFaults`, `walkOffFaults`; all through the lay): `fromDark` with `after`
+  (a `then` stretch) or with a `trail`; `intoDark` with `sleeps`; a stretch after one that says `intoDark`; a `fromDark` body
   when an EARLIER body of its beat stays where its stretch ends (it has no `intoDark`, no `closing` and no stretch after it): give
-  that earlier body `intoDark`.
+  that earlier body `intoDark`. NEW (ENG-33L): a body whose WALK OFF would end past the `from` of a later body of its beat ahead of
+  it, or past the SHRINE: where its lead foot stands at the last (`gait.ts walkOffEnd`) is its path's end plus the dark's footfalls
+  for an `intoDark` body, and `x + far` plus its `steps + out` footfalls (plus the dark's, if it says `intoDark`) for ANY closing.
+  The message gives the x. (The three older toy rows' shrines moved 150 to 800 px on to fit their closings' `out`.)
 
 **What a level must lay (flown on the dark toy row, both shapes, both settings, every bot tier):**
-1. **A body that goes into the dark THE WAY HE TRAVELS walks ahead of him at its own pace** (105 px/s Normal). If he stands and lets
-   it go, it is out of his view in 6 to 10 s (183 to 305 frames, upright to sideways). If he runs on under it, it comes on after him
-   and he leaves it behind only slowly: sideways he is about 2,900 px on before it is out of his view. The next body does not come
-   until then. **Start the next body's stretch at least 3,300 px past this one's `to`** (the toy does), or a fast player has passed
-   the next stretch before its body may come, and it is skipped: no stall, nothing pops, but no giant on that stretch either.
-   A body that goes into the dark TOWARD him (it passes him and walks on behind) is out of his view in a second or two: no rule.
+1. **A body that goes into the dark THE WAY HE TRAVELS** goes when it has walked to its path's end and the dark has closed over it
+   (about 2 s more), whether he follows it, stands or runs on under it; the next body comes on that step. Lay its `far` so its path
+   ends a little past where it is when he reaches `to` (the toy: its lead is about 3,100 as he passes `to`, its path ends at 3,248):
+   then it goes within a few seconds. A long walk to a far path's end is a long wait for the next body, and a fast player can pass
+   a near, short next stretch before its body may come (it is then skipped: no stall, nothing pops, but no giant there).
 2. **Where a `fromDark` body's `x` goes.** One that walks TOWARD him: `x` 1,500 px or more past its `from` and it sets off from `x`
    (the toy: `from` 5740, `x` 7240); nearer than a sideways view (about 1,190 px ahead of him at the widest pull-out, plus its head's
    reach 380 px) and it walks in from further back, which only delays its script by 0.8 s a stride. One that stands AHEAD FACING AWAY
