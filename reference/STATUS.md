@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:17 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:18 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -44,6 +44,11 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     branch, BarRun.during, Pad.bar, layDirect's setting); barRows.test.ts 7/7 on its head. ACCEPTED. RULED: a soft-WATER splash during
     a phrase also goes back to its ledge, both settings, hooks run; outside a phrase unchanged (tests both ways + a plant; after the drip
     skill, inside the 4:00 push). 34B-2 told to merge 8a215f1a2 (its additions: during(t); layDirect needs the setting with a tempo).
+    11:16 ENG-34B-2 pushed t-eng-34b 99b5e4dd [skip ci] (REPORTED): merged 50b25b735 clean; phrases = 34A's ledges (note.phrase = ledge
+    id, a new run = a new tally); hum 10/10, thread 18/18, phrase 10/10, tsc; KEEP THE BEAT 160/160 runs clean both phrases (5 bots x 2
+    settings x 16 seeds; worst note 73 ms of 150); plants: skill off 4/40 clean, half a beat late 120/120 SOFT; base 0/12. Fixed: Easy's
+    99-step bar skipped a moment. Its stand-in ledges row in lay.ts gives way to 34A's. RULED 11:18 AM: a knot climbed past unplayed is a
+    note, SOFT (how 'skip'): the phrase always completes and is told, never clean (test + plant). Next: importers, lock, tierBots.
   - REL-33 (session_01FhBbYNsnVYeNjsit3kqNV4, Opus xhigh, brief briefs-1207/rel-33.txt): release-0.10.7 FROZEN 8:54 AM at 8d6bb7ddd
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in
