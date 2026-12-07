@@ -171,7 +171,11 @@ function play(who: FirstTimer, portrait = false) {
   // (NOSE TO NOSE, measured: the frames he stands still AT the mark (gait.ts atNose: under its head, which hangs over the mark through
   //  the stand, gaitDraw.ts noseHead; the pose is drawn only, so it is checked on the stills), in its stand, run unbroken up to its
   //  sniff; and how far his middle was from the mark through them)
-  const under = { held: 0, run: 0, sniffed: false, off: 0, arrive: -1, stand: -1, revealSeen: '' };
+  const under = { held: 0, run: 0, sniffed: false, off: 0, arrive: -1, stand: -1, revealSeen: '', saidAt: -1, inView: '' };
+  // (the lead's bar 8:14 AM 12-07: no checkpoint pop (a flag's CHECKPOINT text, or a heart taken) while Dot's or Pokey's reveal card is
+  //  up: he reaches no flag or heart from the frame Dot's line is said to 21 s on, both cards at their slowest (Pokey's up 12.6 s after
+  //  it is said, tools/engine/sayspage.mjs, then its reading time with the tap hint, dotGuide.ts readMs))
+  const spots = [...all(who.setting === 'easy' ? 'easy' : 'normal', 'flags'), ...all(who.setting === 'easy' ? 'easy' : 'normal', 'hearts')].map((q) => q.x);
   let f = 0;
   const r = firstTimer('3-3', 1, who, { cap: 900, portrait, onFrame(sim: RealPlay) {
     piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
@@ -181,6 +185,11 @@ function play(who: FirstTimer, portrait = false) {
     //  the closing's body is drawn and inside the view, walking away ahead of him)
     if (under.arrive < 0 && atNose(c.def, sim.p)) under.arrive = f;
     if (under.stand < 0 && c.s.phase === 'stand') under.stand = f;
+    if (under.saidAt < 0 && sim.said.some((q) => q.text === LINES_33.sloth)) under.saidAt = f;
+    if (under.saidAt >= 0 && f - under.saidAt <= frames(21) && !under.inView) {
+      const hit = spots.find((x) => sim.p.x >= x && sim.p.x - x < 40);
+      if (hit !== undefined) under.inView = `he reached x ${hit} ${((f - under.saidAt) / 30).toFixed(1)} s after Dot's line`;
+    }
     if (!under.revealSeen && sim.said.some((q) => q.text === LINES_33.sloth)) {
       const cam = (sim.e as unknown as { camera: { x: number; viewportWidth: number } }).camera, lead = gaitX(c.def, c.s), rear = rearmost(c);
       under.revealSeen = has(c) && lead > cam.x && rear < cam.x + cam.viewportWidth ? 'in view' : `not in view (${c.s.phase}, body ${Math.round(rear)}..${Math.round(lead)}, view ${Math.round(cam.x)}..${Math.round(cam.x + cam.viewportWidth)})`;
@@ -191,6 +200,7 @@ function play(who: FirstTimer, portrait = false) {
   } });
   const runs = piece!.runs;
   const sum = (f: (s: GaitState, trod: number) => number) => runs.reduce((n, x) => n + f(x.s, x.trod), 0);
+  if (process.env.HOLD_SAY) console.log(`  ${who.name} ${who.setting} ${portrait ? 'upright' : 'sideways'}: Dot's line to the end ${((f - under.saidAt) / 30).toFixed(1)} s`);
   return { r, runs, misses: sum((s) => s.misses), spared: sum((s) => s.sparedN), stamps: sum((s) => s.stamps), trod: sum((_s, t) => t), knocks: piece!.knocks.length, broke: runs[3].s.broke === true, ...under };
 }
 
@@ -205,6 +215,7 @@ test('played: every bot steps when it steps through all four stretches, upright 
     // (the lead's ruling 9:11 PM: he stands under its head the hold, 6 s Normal / 4 s Easy, measured: still at the mark, its head down)
     const hold = (who.setting === 'easy' ? EASY_33 : NORMAL_33).close.hold!;
     assert.ok(p.sniffed && p.held >= hold - 0.05 && p.held <= hold + 0.5, `${name}: under its head, still at the mark, ${p.held.toFixed(2)} s before it sniffed (hold ${hold})`);
+    assert.equal(p.inView, '', `${name}: a checkpoint pop while a reveal card is up: ${p.inView}`);
     assert.equal(p.revealSeen, 'in view', `${name}: when Dot said "${LINES_33.sloth}" the giant was ${p.revealSeen}`);
     const wait = (p.stand - p.arrive) / 30;
     assert.ok(p.arrive > 0 && wait <= WAIT_MAX[portrait ? 'upright' : 'sideways'][who.setting === 'easy' ? 'easy' : 'normal'], `${name}: he waited ${wait.toFixed(1)} s on the mark before it stood over him`);

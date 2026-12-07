@@ -39,7 +39,7 @@ const SHOTS = [
   { id: '9e2-it-waits-8s', x: 12490, run: 3, when: 's.broke', cap: 40, stopAt: 12490, hold: 8 },
   { id: '9f-reveal-dot', x: 13495, after: 1.0, stopAt: 13495 },
   { id: '9g-reveal-pokey', x: 13600, after: 10, stopAt: 13600 },
-  { id: '10-out-eyes', x: 15250, after: 1.0 },
+  { id: '10-out-eyes', x: 14900, after: 1.0 },
 ];
 const browser = await chromium.launch();
 const views = [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }].filter((v) => which === 'both' || v.id === which);

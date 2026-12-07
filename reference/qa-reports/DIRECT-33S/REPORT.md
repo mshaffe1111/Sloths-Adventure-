@@ -9,8 +9,13 @@ ids off: the old rolled 3-3's breaches, gone with the direct level; the lead's n
 
 **The three data changes (the lead's rulings 7:09-7:33 AM):**
 1. **Corridor -2,200 px** (ENG-33L: a body walking off his way is gone ~2 s after its path's end, 9416): body 2 from 9710 / x 11210 / to
-   11610; the closing from 12480, x 12164, mark 12500, wall 13424-13480; Dot 13490, Pokey 13590, shrine 15440; **width 15,890** (was
-   18,120; DIRECT-33G's 18,900). The 12,100 flag dropped (100 px from the 10,000 one); flags 8000, 10000, 11750, 13520, gaps under 2,300.
+   11610; the closing from 12480, x 12164, mark 12500, wall 13424-13480; Dot 13490, Pokey 13590, **shrine 15100; width 15,500** (was
+   18,120; DIRECT-33G's 18,900).
+4. **No checkpoint pop while a reveal card is up** (the lead's bars 8:08 / 8:14 AM, GO 8:19): a fast player reaches the shrine 10.8 s
+   after Dot's line, so any flag past the wall pops while Pokey's card is up. The last flag stands BEFORE the wall at 13110 (he passes
+   it following the giant out ~4 s before Dot's line; its CHECKPOINT text lasts 0.8 s, engine.ts:10055); levels.test.ts's "last flag
+   under 2,000 px from the shrine" then puts the shrine at Dot + 1,610 (quiet floor 1,610: PIECES 1d asks 1,600-2,400). Flags 8000 /
+   10000 / 11750 / 13110. `out` 18 -> 16 (the lay refuses a walk off past the shrine).
 2. **The wait on the mark** (arrival on it -> its head over him), every tier: **sideways 10.0 s on both settings, upright 6.4 s**
    (before: 12.8-14.9 s / 9.6-11.1 s, `wait-before.txt`). The closing's `from` is 20 px short of the mark: a body from BEHIND sets off
    outside the view behind him, and sideways that is 11 footfalls at 0.9 s: the piece's floor (the lead's ruling: keep it from behind, bar
@@ -23,28 +28,50 @@ ids off: the old rolled 3-3's breaches, gone with the direct level; the lead's n
 **The bar on the final head:**
 | Item | Result | Log (logs-1207/) |
 |---|---|---|
-| directLevel33.test.ts | CHECKED "# pass 16 # fail 0": the wait (10.0 s sideways / 6.4 s upright, bar 10), the reveal in view 14/14, the hold 6.00 / 4.00 s, the follower test, one body drawn at a time | test-directLevel33.txt |
-| castBots 3-3, seeds 1-40, both settings | CHECKED every tier PASS 40/40, 0 hits, 0 lives, none under 2:00; fastest 178.8 s (kid N). Medians adult 182.7 N / 185.2 E, kid 182.8 / 185.3, middle 203.2 / 198.3, expert 194.3, child 303.0 / 225.0 | castBots-3-3.txt |
+| directLevel33.test.ts | CHECKED "# pass 16 # fail 0": the wait (10.0 s sideways / 6.4 s upright, bar 10), the reveal in view 14/14, NO flag or heart reached from Dot's line to 21 s on (14/14), the hold 6.00 / 4.00 s, the follower test, one body drawn at a time | test-directLevel33.txt |
+| castBots 3-3, seeds 1-40, both settings | CHECKED every tier PASS 40/40, 0 hits, 0 lives, none under 2:00; fastest 176.4 s (kid N). Medians adult 180.3 N / 182.8 E, kid 180.4 / 182.9, middle 199.6 / 195.8, expert 192.4, child 299.4 / 222.4 | castBots-3-3.txt |
 | Giant counts, 7 tiers x 2 shapes (seed 1) | CHECKED 0 misses, 0 spared, 0 stamps, 0 feet on all 56 bodies; 0 knocks, 0 rescues, 0 harms, 0 stuck; wall broken 14/14 | gait-skill.txt |
 | The follower played test (walks only while it walks) | CHECKED green (in the 16) | test-directLevel33.txt |
-| sayspage 3-3, every setting | CHECKED EXIT 0: walked to the end on all four (Normal Tips / Skip tips, Easy Help / Skip tips), stood on the mark, wall broken, 0 misses. Dot's reveal ON THE CARD 0.1 s after it is said (Easy Help 5.8 s: a card was up), Pokey's 6.9-12.6 s after. (Its "body came 35.3 s after he was put down" is the tool's own leg, which sets him down and lets the earlier bodies go first: real play is the 10.0 s above) | sayspage-3-3.txt |
-| Drawcheck 3-3 alone, both ways | CHECKED "played 2 of 2 asked", ✓ 3-3 port ✓ 3-3 land, PASS (127 s) | drawcheck-3-3.txt |
+| sayspage 3-3, every setting (final data) | CHECKED EXIT 0: walked to the end on all four (Normal Tips / Skip tips, Easy Help / Skip tips), stood on the mark, wall broken, 0 misses; both reveal lines ON THE CARD on all four. Skip tips: Dot's 0.1 s after it is said, Pokey's 10.8 s. Normal Tips: Dot's 6.6 s late and Pokey's 13.3 s, because the game's first-flag lesson ("A flag! Fall, and you start again here.") is up: the tool puts him down at the mark, so the 13,110 flag is the first he has touched; in a played run that lesson fires at the level's first flag on the ledge. Easy Help: Dot's 1.8 s, Pokey's 8.6 s. (Its "body came 35.3 s after he was put down" is the tool's own leg, which sets him down and lets the earlier bodies go first: real play is the 10.0 s above) | sayspage-3-3.txt |
+| Drawcheck 3-3 alone, both ways | CHECKED "played 2 of 2 asked", ✓ 3-3 port ✓ 3-3 land, PASS (178 s) | drawcheck-3-3.txt |
 | Lock vs 34c13cfa0's record (3264 builds) | CHECKED "lock: 101/102 stages unchanged"; the one listed is 3-3 (exit 1 = a stage moved, as expected) | lock-check-head.txt |
-| paintcheck --part 1/3 | CHECKED "paintcheck: PASS, no new painted style falls through to code terrain" (2,196 builds of 34 stages, both settings), with 3-3's five old ids taken off the known list | paintcheck-part1.txt |
-| The affected list (111 files, `logs/affected-files.txt`) | AFFECTED_RESULT | affected-tests.txt |
+| paintcheck --part 1/3 | CHECKED "paintcheck: PASS, no new painted style falls through to code terrain" (2,196 builds of 34 stages, both settings), with 3-3's five old ids taken off the known list (run on this engine head before the flag move; a flag adds no block) | paintcheck-part1.txt |
+| The affected list (111 files, `logs/affected-files.txt`) | CHECKED on 99ba833f (the lead: the flag move does not touch it): "# tests 1043 # pass 1043 # fail 0" | affected-tests.txt |
 | tsc | CHECKED clean on the final head | |
-| Stills, every beat, 390x844 and 844x390, both settings, real game | CHECKED 80 (19 beats + the lead's "stands still 8 s after the wall breaks" pair, x 2 shapes x 2 settings), looked at by me: 9e2 both shapes (it stands, four feet down, waiting), 9f upright and Easy sideways (Dot's card with the giant on screen). 9e's trigger never fired (with ENG-33M its phase clock holds while it waits), so 9e was shot at its 40 s cap, wall broken, giant standing: logged as TIMED OUT, the picture is right | stills/, shoot-{normal,easy}-{upright,sideways}.txt |
+| Stills, every beat, 390x844 and 844x390, both settings, real game (reshot after the flag move) | CHECKED 80 (19 beats + the lead's "stands still 8 s after the wall breaks" pair, x 2 shapes x 2 settings), looked at by me: 9e2 both shapes (it stands, four feet down, waiting), 9f upright and Easy sideways (Dot's card with the giant on screen), 9f/9g: no CHECKPOINT text on any of the 8 reveal stills; on Easy the heart by the 13,110 flag shows behind him (the follower moves him by position and takes no pickup; a player takes it ~3 s before Dot's line). 9e's trigger never fired (with ENG-33M its phase clock holds while it waits), so 9e was shot at its 40 s cap, wall broken, giant standing: logged as TIMED OUT, the picture is right | stills/, shoot-{normal,easy}-{upright,sideways}.txt |
 
 **Rough spots, plainly (morning):**
 1. The giant, its prints, the mark, the wall and the rubble are still the CODE-DRAWN stand-ins.
 2. The wait on the mark is 10.0 s sideways: AT the bar, set by the piece (a body from behind sets off outside a sideways view).
 3. Upright, Dot's reveal card sits low and covers part of the giant's body (9f upright); sideways it is clear (9f Easy sideways).
-4. The last flag is 30 px past Dot's reveal line (13520; the flag rule needs one past the wall within 2,000 px of the shrine): on Easy its
-   heart and the flag show at the reveal. It was there in last night's accepted layout; moving it means moving the shrine. Your call.
+4. **Pokey's card before the shrine** (the lead's measured fact, 8:19 AM; DERIVED: each tier's Dot-line-to-shrine time, CHECKED in the
+   played test, against each help setting's card delay, CHECKED by sayspage on the real page: Pokey's line is said ~0.5 s after Dot's,
+   its card comes 6.9 s later on Tips, 10.9 s on Skip tips, 12.6 s on Easy Help: the run before the flag move, with no first-flag
+   lesson in the way; the final run's Skip tips 10.8 s agrees). With default Tips on Normal it is up before the shrine
+   on every tier (+3.4 s or more). The "NO"s (a fast player on Skip tips or Easy Help reaches the shrine first) go to Matt; the cure is
+   engine-side (the clear waits for the level's last story card):
+
+| Tier, setting, shape | Dot's line -> shrine | Normal Tips (+7.4 s) | Normal Skip tips (+11.4 s) | Easy Help (+13.1 s) | Easy Skip tips (+11.4 s) |
+|---|---|---|---|---|---|
+| ADULT normal sideways | 10.8 s | yes (+3.4 s) | NO (-0.6 s) | - | - |
+| KID easy sideways | 11.0 s | - | - | NO (-2.1 s) | NO (-0.4 s) |
+| CHILD normal sideways | 19.9 s | yes (+12.5 s) | yes (+8.5 s) | - | - |
+| CHILD easy sideways | 17.4 s | - | - | yes (+4.3 s) | yes (+6.0 s) |
+| MIDDLE normal sideways | 11.4 s | yes (+4.0 s) | yes (+0.0 s) | - | - |
+| MIDDLE easy sideways | 12.3 s | - | - | NO (-0.8 s) | yes (+0.9 s) |
+| EXPERT normal sideways | 11.7 s | yes (+4.3 s) | yes (+0.3 s) | - | - |
+| ADULT normal upright | 10.8 s | yes (+3.4 s) | NO (-0.6 s) | - | - |
+| KID easy upright | 11.0 s | - | - | NO (-2.1 s) | NO (-0.4 s) |
+| CHILD normal upright | 21.2 s | yes (+13.8 s) | yes (+9.8 s) | - | - |
+| CHILD easy upright | 17.0 s | - | - | yes (+3.9 s) | yes (+5.6 s) |
+| MIDDLE normal upright | 11.8 s | yes (+4.4 s) | yes (+0.4 s) | - | - |
+| MIDDLE easy upright | 12.3 s | - | - | NO (-0.8 s) | yes (+0.9 s) |
+| EXPERT normal upright | 10.8 s | yes (+3.4 s) | NO (-0.6 s) | - | - |
+
 5. Upright, the giant waiting for him (9e2) shows its hind half only; its head is off the upright screen.
 6. sayspage's own leg puts him down at the mark, so it reports 35.3 s for the body to come; real play is 10.0 s.
 
-**Hours and cost (morning):** start 7:03 AM ET; FINAL_TIME. get_session gives no cost field: not known.
+**Hours and cost (morning):** start 7:03 AM ET; this report 8:40 AM ET (`date`): 1 h 37 min, inside the morning's 8:45 FINAL. get_session gives no cost field: not known.
 
 ---
 

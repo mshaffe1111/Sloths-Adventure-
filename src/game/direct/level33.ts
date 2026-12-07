@@ -77,12 +77,15 @@ export const CLOSE = {
   wallX: C_X + (C_FAR + C_STEPS) * STRIDE, wallW: 56, wallTall: 420,
   /** footfalls it walks on past the wall before the dark closes over it: he follows it out and it is still walking away ahead of
    *  him, on screen, when he passes Dot's reveal line (DIRECT-33S2) */
-  out: 18,
+  out: 16,
 } as const;
 /** the reveal past the broken wall (PIECES.md 1d: the second line is on the card ~8-12 s after the first; 1,600-2,400 px of quiet floor
  *  after the first before the shrine) */
 export const REVEAL = { dot: CLOSE.wallX + CLOSE.wallW + 10, pokey: CLOSE.wallX + CLOSE.wallW + 110 } as const;
-export const EXIT_X = REVEAL.dot + 1950;
+/** the last flag, before the wall; the shrine 1,610 px of quiet floor past Dot's line (PIECES.md 1d: 1,600-2,400), 1,990 px past that
+ *  flag (levels.test.ts: under 2,000) */
+export const LAST_FLAG = CLOSE.wallX - 314;
+export const EXIT_X = REVEAL.dot + 1610;
 export const WIDTH = EXIT_X + 400;
 
 /** the giant's numbers, one setting each (the toy's proven sets, gaitHarness.ts:35/:39: grace 0.5 / 1.0 s, a stop announced 0.5 / 0.8 s
@@ -242,7 +245,10 @@ function footsteps(n: Numbers33): DirectLayout {
       floors: [{ x0: 11700, x1: WIDTH, y: FLOOR }],
       giants: [body3],
       // (the flag before the closing, and the last one past the wall: only reached once the stamp has broken it)
-      flags: [{ x: 11750, floor: FLOOR }, { x: REVEAL.dot + 30, floor: FLOOR }],
+      // (no checkpoint pops while a reveal card is up (the lead's bar 8:14 AM 12-07): one flag before the wall, where he follows the giant
+      //  out, about 4 s before Dot's line (its CHECKPOINT text lasts 0.8 s, engine.ts addFloatingText): the last one, under 2,000 px
+      //  from the shrine (levels.test.ts). A flag past the wall is reached while Pokey's card is up (the played test))
+      flags: [{ x: 11750, floor: FLOOR }, { x: LAST_FLAG, floor: FLOOR }],
       petals: [{ x: 11950, floor: FLOOR, n: 1 }, { x: REVEAL.pokey + 500, floor: FLOOR, n: 2 }, { x: REVEAL.pokey + 1100, floor: FLOOR, n: 1 }, { x: EXIT_X - 300, floor: FLOOR, n: 1 }],
       threads: [CLOSE.mark - 450, CLOSE.mark, CLOSE.mark + 450].map((x, i) => ({ ...thread(x, i), look: 'dark' as const, fuse: 'wake', to: 'lit' as const })),
       fuses: [{ id: 'wake', x: CLOSE.mark, y: FLOOR - 520, speed: 260, easy: 1.5, on: { near: 900, still: 1.5 } }],
