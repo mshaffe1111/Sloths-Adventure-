@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 2:56 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 3:18 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (morning: 2026-12-07-morning.md; earlier days beside it).
@@ -13,7 +13,7 @@ Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (m
 
 ## Promised to Matt
 - MON 6 PM "ready for push": MISSED (told 12:58 PM). NEW: a fixed 3-3 on his test link BY ABOUT 7 PM TONIGHT, after the lead plays it
-  as a new player to the exit. Pictures of the new cue BEFORE it goes on his link. It ships only after he plays it and says "push".
+  as a new player to the exit. MET 3:18 PM (link republished from the frozen head after the lead's 6 plays). Pictures of the new cue BEFORE it goes on his link. It ships only after he plays it and says "push".
 
 ## 0.10.7 IS ON HOLD: MATT CANNOT GET PAST 3-3's START
 - Matt 12:51-12:56 PM: "I just keep dying over and over" ... "how would you even see that thing? ... It walks off the screen ... I think
@@ -57,6 +57,14 @@ Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (m
   2:54 PM REL-33 told: RE-FREEZE 4, merge 29b63409f --no-ff, its checks, the freeze push without [skip ci], the full run.
   2:56 PM REL-33 (REPORTED): merge 3 = 6dfabdca6 (ad36ad591 + 29b63409f), no conflicts, no file deleted, tsc 0; checks running.
   What's New: no line wrong, Matt's five stand. New clock (2:56 PM): freeze ~3:20, run done ~4:30, report 5:00, hard stop 6:00 PM.
+  3:10 PM FROZEN 4: release-0.10.7 d779ff6aa (= 6dfabdca6 outside REL-33's folder; src/tools/.github = 29b63409f, CHECKED git diff).
+  Candidate run 47908108529 started 3:09 PM on head_sha d779ff6aa, event push (CHECKED gh api). REPORTED on 6dfabdca6: tsc, registrycheck,
+  directLevel33 16/16, gaitKeep 9/9, gaitLearn 3/3, gaitBots 11/11, tierBots 9/9; lock vs main 3264/3264 builds, 101/102, 3-3 only.
+  3:13-3:17 PM CHECKED by the lead on the built test link from d779ff6aa: learn33 (new player) ALL 4 SHAPES TO THE EXIT, 0 put-backs,
+  0 hits, 0 page errors, knew the rule at x ~2160; play33b by the rule Normal sideways to the exit, clean; naive33 holder 90 s: put
+  back 40 times (by design), Dot's rule shown on the ledge and on his put-backs. Frames looked at (the sign, the closing, Stage Cleared).
+  3:18 PM MATT'S LINK REPUBLISHED from d779ff6aa: artifact 6f9a6a43 version 1796674686-c152 (10 sent, 9 removed, 417 files; over
+  1796655381-dc9e); build.py --published run.
 - REL-33 session_01FhBbYNsnVYeNjsit3kqNV4 (Opus xhigh): 2:54 PM RE-FREEZE 4 started (merge t-eng-33q 29b63409f; checks; full run).
 - ENG-34A-2: DONE, archived 2:01 PM ($20.99). Final report t-eng-34a b4a3ae168 (REPORTED: on c25492ded the lock 102/102, inspect
   349/350 + 1 todo, 154/154 src importers; padRide 27/27 CHECKED by the lead 1:04 PM). 3-4's pieces; waits for 3-4's merge.
