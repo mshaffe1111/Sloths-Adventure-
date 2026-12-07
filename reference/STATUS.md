@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 2:01 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 2:12 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (morning: 2026-12-07-morning.md; earlier days beside it).
@@ -43,6 +43,11 @@ Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (m
   with 2 put-backs) ACCEPTED, fairness first, a rough spot. Rough spots for the report: Dot sits on Pokey upright; upright while it
   waits only its hind foot shows. Pictures sent to Matt 1:38 PM. Next: lock, sayspage, drawcheck, files whole; push when green.
   1:59 PM pushed 115442d61: gaitKeep.test plays the rule said again on the toy row in the real engine (REPORTED 9/9, red on base).
+  2:12 PM CHECKED by the lead, REHEARSAL on the built test link from 115442d61 (not published): play/learn33.mjs, a NEW player
+  (holds right until Dot's rule line is on his screen, then reads ONLY piece.hush, the drawn sign, plus the floor): Normal upright,
+  Normal sideways, Easy sideways ALL TO THE EXIT, 0 put-backs, 0 hits, 0 lives lost, 0 page errors; he knew the rule at x ~2160
+  (the ledge, before any put-back); Normal upright cleared 2:59, 27/27 petals. The holder who never stops (naive33, 120 s): still put
+  back every 2.0 s (55), by design (the rule is the game); Dot shows the rule on the ledge and again on his put-backs; 0 page errors.
 - REL-33 session_01FhBbYNsnVYeNjsit3kqNV4 (Opus xhigh): told 12:59 PM: on hold, no pushes, no PR; waits for re-freeze 4.
 - ENG-34A-2: DONE, archived 2:01 PM ($20.99). Final report t-eng-34a b4a3ae168 (REPORTED: on c25492ded the lock 102/102, inspect
   349/350 + 1 todo, 154/154 src importers; padRide 27/27 CHECKED by the lead 1:04 PM). 3-4's pieces; waits for 3-4's merge.
