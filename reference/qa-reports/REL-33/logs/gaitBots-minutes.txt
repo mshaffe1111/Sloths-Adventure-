@@ -1,0 +1,13 @@
+ok    0.04 min  with the skill every bot steps when it steps, follows behind it and stops on the prints it
+ok    0.18 min  over the seeds (the toy row, seeds 1-${SEEDS}, every bot): NO FOOT comes down on any bot, 
+ok    0.05 min  standing clear of a print a foot may yet come down on removed (noPrintGap, the plant: he c
+ok    0.03 min  the listening skill removed (the plant): every bot is stamped back
+ok    0.01 min  keeping off a shadowed print removed (the plant: he ignores the shadow and walks into the 
+ok    0.02 min  ACROSS A REST AND A WAKE: every bot follows the one body to its path's end, comes on as it
+ok    0.01 min  across the rest and the wake with the listening skill removed (the plant): every bot is he
+ok    0.03 min  OUT OF THE DARK AND INTO IT: every bot follows the first body and lets it walk off into th
+ok    0.02 min  out of the dark with the listening skill removed (the plant): every bot is heard, and none
+ok    0.01 min  NOSE TO NOSE: every bot walks to the mark and waits there for it, holds still under its no
+ok    0.01 min  nose to nose with waiting at the mark removed (the plant): no bot gets through clean
+titles 11, matched 11; sum duration_ms 24599 = 0.410 min; rounded up to 0.1: 0.5
+EXIT 0
