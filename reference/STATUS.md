@@ -145,6 +145,13 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   A level must know: the next body waits until the last is out of view (he waits ~6-10 s or passes under it); a closing's `from` ~2
   sideways screens before its x. Found, not its: every piece culls with v.w / v.zoom though view.w is world px (over-draws sideways
   ~450 px; nothing wrong on screen) -> engine follow-up. The after-wake foot: asked again (its queue).
+  8:35 PM: ENG-33H local proof ACCEPTED (code fe9da87ce; REPORTED): the real 3-3 on a scratch merge: base both reveal lines never on
+  the card -> head on all four settings (Dot 0.6 s after said, Pokey 7.0 s; 11.0 on Skip tips); storySeen.test 2/13 -> 13/13; 58 files
+  494/494; lock 102/102 x2; plants red (App.tsx's `laid` only on the page). sayspage.mjs (the page check) NOT a CI job tonight: the
+  3-3 release runs it once on the shipping head; a gate after 3-3 ships (follow-up). ENG-33E's run 47718974254: success 19/19 (CHECKED
+  by the lead). ENG-33J found the after-wake foot is BOTH: the piece (a half-step's foot past `to` lands with 0.03-0.50 s of shadow,
+  Normal's lead 0.6 s; 30 of 12,748 footfalls) and the bot (stops reading the giant past `to`): both fixes GO. ENG-33I starts now on
+  fe9da87ce, merges t-eng-33j when accepted (~9:45).
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
@@ -158,7 +165,7 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
    drawImageScreens 6.90 of 7.5 (watch); funcheck's 22 World 1 reds and validate/world1's 12 (old, named in PR #82); COV31's docs-only
    97d190d5c to land with the next engine merge; creep + ocelot unpriced when 3-2's draft is listed; no bot waits out a spore cloud;
    Easy reads harder than Normal at a puff-lit rim (2.32 vs 1.97 bits); engine job 5 (lay closes the way down on 11 of 172 raw seeds);
-   tower wall squares have no ring; drawBranchArt; pieces cull with v.w / v.zoom though PieceHost.view.w is world px (engine.ts:802-807, :1445; ENG-33J, over-draw only); a 'say after N misses' trigger for 3-3's line 3 ("Its feet are loud..."), approved, not laid.
+   tower wall squares have no ring; drawBranchArt; sayspage.mjs (bubble text on the page) as a CI gate after 3-3 ships; pieces cull with v.w / v.zoom though PieceHost.view.w is world px (engine.ts:802-807, :1445; ENG-33J, over-draw only); a 'say after N misses' trigger for 3-3's line 3 ("Its feet are loud..."), approved, not laid.
 
 ## Scoreboard (RULES: levels live / hours per level / dollars per level)
 - World 3 levels live: 2 of 9 (3-1, 3-2; 0.10.6). 3-2, built direct as data: about 2.2 h of builder time (DIRECT-32, 12-04). 3-1, on
