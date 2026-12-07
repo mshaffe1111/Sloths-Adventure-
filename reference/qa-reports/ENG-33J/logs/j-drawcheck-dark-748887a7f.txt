@@ -1,0 +1,31 @@
+the draw check, ALONE (the importer tests paused by pid for it), clean worktree of 748887a7f: THE DARK ROW (lent slot 3-3 by PERF_BOOT, __GAIT_ROW dark; four spots a way: his start, the empty floor after the first has gone, the second's stretch, the closing's); started Sun Dec  6 20:51:55 EST 2026
+draw check: 3-3 at q0, upright and sideways, 4 spots each
+[port 01:52:57] 3-3 port 44s 4 spots, 32 counted frames, 91 sites 
+[land 01:52:57] 3-3 land 43s 4 spots, 32 counted frames, 96 sites 
+
+✓ 3-3 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.26 (limit 7.5)
+    drawImageCalls 59.50 (limit 400)
+    fillStrokeCalls 562.75 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 3-3 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.98 (limit 7.5)
+    drawImageCalls 80.50 (limit 400)
+    fillStrokeCalls 897.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 6.00 (limit 32)
+  note shrunkOver2_5x 6.00 at spot 0 (x 750) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (63 s; raw results in /tmp/drawcheck-ntecCQ)
+EXIT 0 Sun Dec  6 20:52:58 EST 2026
