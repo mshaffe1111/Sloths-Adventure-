@@ -1,101 +1,78 @@
 # DIRECT-33G: 3-3 "In Its Footsteps", built the direct way (the giant ground sloth)
 
-**EXACT NEXT STEP:** the lead rules on the five reds named under "Affected tests" (A: the route model cannot see the giant; B: the old
-rolled 3-3's purge tests) and on the reveal lines that never reach the page's bubble (Rough 1). Do NOT merge before ENG-33D's FINAL (the
-sleeping pose and one body across stretches, the lead's ruling 6:38 PM).
+**EXACT NEXT STEP (the switches left, each data only in level33.ts, each waiting on an engine branch):**
+1. **ENG-33J** ("a giant walks on into the dark and is gone"; "a waiting body is not drawn until it comes out of the dark"): body 1's
+   rhythm stretch loses `sleeps: true` (it walks on and is gone instead of lying down at 9416), and the 2,000 px spacing between bodies
+   (CLOSE +1,100 px, the ~3,000 px walk 8,600-11,700) can shrink. Re-run the played "never two bodies" test.
+2. **ENG-33I** (the closing comes from behind him, its head over him in the hold): body 3 becomes that closing; "nose to nose".
+3. **ENG-33H** (the reveal lines reach the bubble): no data change; reshoot 9d / 9e and look for the lines.
+4. **Engine line, named here:** after body 1 gets up from its sleep, the MIDDLE Normal bot follows UNDER its belly and a hind foot of its
+   walk home lands on him (1 knock, no heart). directLevel33.test.ts's played test is RED on it, not loosened (logs/rhythm-end-tries.txt).
+Merge t-eng-33h before the last push (the lead's ruling). Nothing here merges to main.
 
-**Start 5:49 PM ET 12-06** (GO, from the brief; `TZ=America/New_York date`). **End: see the last line.** Branch `t-direct-33g` off `34c13cfa0`.
-CHECKED = I ran it and the counts line is copied from the named log (logs/). REPORTED = read in code, not run.
+**Start 5:49 PM ET 12-06** (GO, the brief). Times below from `TZ=America/New_York date`. CHECKED = I ran it, the counts line is copied
+from the named log in logs/. REPORTED = read in code, not run.
 
-## What was built
-- `src/game/direct/level33.ts` (one file): nine beats as rows, `NORMAL_33` / `EASY_33`, `LINES_33` (Matt's words, verbatim, ruled by the lead
-  6:56 PM: five laid; the sixth, after 3 misses, `LINE_33_UNLAID`: no hint fires on a miss count, protoStage.ts:86-125; the engine line's).
-- `src/game/direct/registry.ts`: one line. `src/game/directLevel33.test.ts`: the level's test.
-- `src/game/stagePlan.ts:97`: 3-3's row `purge` -> `stealth` (the lead's ruling 6:38 PM; the exit was sealed behind "drive off 16 prowlers"),
-  Matt's blurb "Something huge is walking in the dark. Follow its footprints." (6:56 PM). `stageSheets.ts`: '3-3': [] (it draws no creature
-  sheet). Tests scoped with a comment each: stageSheets.test (3-3's old cats), groundwork.test (4 hand stages with a count, not 5),
-  frogLine.test and thread.test ("no stage lays one": 3-3 now must, all others still none). No engine edit. No other level touched.
-- The pieces used (file:line on 34c13cfa0): gait.ts:58/69/330/476 (script, stops, checks), gaitPiece.ts:103/195/200-219/271 (shadow,
-  respawn on prints, camera), gait.ts:324 knockTo, frogLine.ts:19/158/193, thread.ts:21/105 (+ a fuse, thread.ts:57), eyes.ts:16,
-  lay.ts:171-175 + gaitPiece.ts:182 (the wall and its break), gait.ts:95/411/424/427 (the closing), beatScript.ts (beat 1's far shift).
+## What was built (branch t-direct-33g off 34c13cfa0; merged origin/t-eng-33f 32bbd5a74, which holds ENG-33D and ENG-33E)
+- `src/game/direct/level33.ts`: nine beats as rows; THREE bodies of one creature on one beat (`STRETCH`, `CLOSE`); `NORMAL_33` / `EASY_33`
+  (the toy's flown GaitSets; only beats 2-5's script is new, and flown); `LINES_33`, Matt's words verbatim (the lead's ruling 6:56 PM: all
+  six; five laid; the sixth, after 3 misses, `LINE_33_UNLAID`: no hint fires on a miss count, protoStage.ts StageHint, the engine line's).
+- `direct/registry.ts` one line; `directLevel33.test.ts` (14 tests).
+- `stagePlan.ts:97`: 3-3's row `stealth` (was purge 16; the lead 6:01 PM), Matt's blurb "Something huge is walking in the dark. Follow
+  its footprints." `stageSheets.ts`: '3-3': [] (no creature sheet).
+- Tests scoped or rebuilt, one comment each: stageSheets.test (3-3's old cats), groundwork.test (4 hand stages with a count), frogLine.test
+  and thread.test (3-3 must lay its frog line, walker, threads, fuse, eyes; every other stage none), w3Level.test's two purge tests and
+  qaW123.test's "3-3 Easy prowlers" (the OLD rolled 3-3 built with purge/16 given explicitly, as DIRECT-32 did for 3-2's old builds).
 
-## The level (19,600 px; floor y 770, ledge 590, world 1,000 high; one giant's beat, four stretches)
+## The level (18,900 px; floor y 770, the ledge 590, world 1,000 high)
 | Beat | x | What is there |
 |---|---|---|
-| 1 the circle | 0-1300 | ledge-height chamber; a bodiless walker ('far') shifts once, three threads swing on it |
-| 2 watch from the ledge | 1300-2300 | a thin shelf over the gallery; giant A waits with its hind legs 144 px past the lip, sets off as he reaches it (from 2250); its `band` is the floor only, so the shelf is safe; the frog line hops its prints |
-| 3 first follow | 2300-3700 | he drops into its trail; `spare` 1 (the first miss a rumble) |
+| 1 the circle | 0-1300 | a dark chamber on the ledge's height, its glowworms wake for a still sloth; a bodiless walker ('far') shifts once and three threads swing |
+| 2 watch from the ledge | 1300-2300 | a thin shelf; BODY 1 waits with its hind legs 144 px past the lip, sets off at 2250; its `band` is the floor only; Dot teaches at 2150 ("Look. When it walks, the threads swing."); the frog line in its prints |
+| 3 first follow | 2300-3700 | the drop into its trail; `spare` 1; Dot "I'm not hiding..." |
 | 4 the frog line | 3700-5000 | a frog 5 and 7 prints behind its newest, the 6th his |
-| 5 read it alone | 5000-6600 | the frogs scatter (past 5720); stops 2.4 / 1.4 / 3.4 / 1.2 / 2.0 s (Easy 2.4 / 1.8 / 2.8 / 1.6 / 2.0) |
-| 6 breather | 6600-9300 | A stands where its stretch ends; flag 8000, heart 8200 |
-| 7 the rhythm breaks | 9300-12900 | giant B, the toy's script: listen, sniff, the LOOK back, Normal's half-step (Easy steady) |
-| 8 under its belly | 12900-16300 | giant C walks TOWARD him (the toy's UNDER shape), 15 strides |
-| 9 the circle closes | 16300-19600 | giant D: 2 steps, stands; hold 6 s N / 4 s E; sniff 1.6; 4 steps, the 4th the stamp at the wall (18100-18156, 420 tall); out 6; three dark threads light (a fuse: he holds still near it); the eye pair far back over the shrine (19200) |
-Flags 1000, 2200, 4300, 6400, 8000, 10100, 12300, 14500, 16700, 18250 (past the wall) (the hand-built rule: under 2,300 apart, last 950 from the
-shrine); Easy a heart by each. Petals along the way; the snail find (w3_snail) at 6900; two dark glowworm hollows (beat 1, the breather), World 3's
-zones; the water line under the floors. Lines: threads (teach, 2150), warm (Dot, 2450), bigger (Dot, 7900), wall (teach, 16600), sloth / family
-(Dot / Pokey, 18300 / 18450, past the wall: only after the stamp).
-The giant's numbers are the toy's flown sets (gaitHarness.ts:35/:39, held by a test); beats 7 and 8 walk the toy's own scripts.
+| 5 read it alone | 5000-5900 | the frogs scatter; stops 2.4/1.4/3.4/1.2/2.0 s (Easy 2.4/1.8/2.8/1.6/2.0) |
+| 6 breather | 5900-6050 | past 5950 body 1 walks on to 6896 and LIES DOWN; a glowworm hollow, a heart, a flag, the snail find (w3_snail), Dot "It's bigger with my eyes open. I checked." |
+| 7 the rhythm breaks | 6050-9600 | it gets up as he comes behind its rump (6050); the toy's script: listen, sniff, LOOK back, Normal's half-step; it lies down again at 9416 (the lead's fallback until ENG-33J) |
+| 8 under its belly | 9600-14900 | a walk, then BODY 2 walks TOWARD him (x 13200, 15 strides, the toy's UNDER shape); threads every 400 px |
+| 9 the circle closes | 14900-18900 | Dot at 16050 ("It's packed solid..."); BODY 3: stands, hold 6 s N / 4 s E, sniff, 4 steps, the 4th the stamp at the wall (17404-17460, 420 tall); dark threads wake on a fuse while he holds; the reveal (Dot / Pokey) past the wall at 17600 / 17750; the shrine 18500; the eye pair over it |
+Flags under 2,300 px apart, the last past the wall 950 px from the shrine; Easy a heart by each. Petals throughout. Two dark hollows (World 3's zones).
 
 ## The bar
 | # | Item | Result | Log |
 |---|---|---|---|
-| 1 | castBots 3-3, seeds 1-40, both settings | CHECKED: every tier 40/40, none under 2:00, 0 hits 0 lives (counts below) | logs/castBots-3-3.txt |
-| 1 | the giant's own counts, 7 tiers x upright/sideways | CHECKED: misses 0, spared 0, stamps 0, feet on him 0, knocks 0, the wall broken 14/14 | logs/gait-skill.txt |
-| 1 | "can it be finished without its idea?" | CHECKED NO: listening skill out (noGaitWait), every tier stamped on every stretch (3-81 a stretch), the wall never broken, the shrine only by the harness's rescue | logs/gait-plant-noGaitWait.txt; test 10 |
-| 2 | timing flown with the game's own input, both settings | CHECKED: beats 2-5's five stops (released up to grace-3 frames: never heard; +1: heard; down again in the last `shut`: never heard); the closing's hold (sniffs after the hold; a twitch 1 s early restarts the count; the stamp breaks the wall). The tell, shadow lead, B's and C's stops are the toy's numbers, flown by gaitFlight.test.ts | test 11, 12 |
-| 3 | the level's test | CHECKED: 14/14 green (incl. each line said once within 30 px of its x, both settings) | logs/test-directLevel33.txt (and run1) |
-| 3 | DIRECT-32's affected list, 3-3's files swapped in (57 files) vs the base | base 444/444; head 442/456 on 2658abd94: 13 new reds, 8 fixed (data) or scoped, 5 waiting on the lead (below); the fixed files re-run green | logs/affected-tests-head.txt, affected-tests-base.txt |
+| 1 | castBots 3-3, seeds 1-40, both settings | CHECKED: every tier 40/40 to the shrine, none under 2:00 (fastest 133.5 s), 0 hits 0 lives | logs/castBots-3-3.txt |
+| 1 | the giant's counts, 7 tiers x upright/sideways | CHECKED: 0 misses, 0 stamps, 0 rescues, wall broken 14/14; feet on him 0 in 12 of 14, MIDDLE Normal 1 (both shapes): NEXT STEP 4 | logs/gait-skill.txt |
+| 1 | "can it be finished without its idea?" | CHECKED NO: listening skill out, every tier stamped on the follow and under the belly; no tier reaches the shrine without the harness's rescue | logs/gait-plant-noGaitWait.txt; test |
+| 1 | never two bodies on one screen | CHECKED: played, every tier, both shapes: any two bodies drawn >= 2,000 px apart (the sideways view ~1,970) | test |
+| 2 | timing flown with the game's input | CHECKED: beats 2-5's five stops (release to grace-3 frames never heard, +1 heard; down again in the last `shut` never heard) and the closing's hold (a twitch 1 s early restarts it), both settings. Body 1's rhythm and body 2 walk the toy's flown scripts | test |
 | 3 | tsc | CHECKED clean | |
-| 3 | the lock, only 3-3 moved | CHECKED on 5cf682a3d vs base's record (3264 builds): "lock: 101/102 stages unchanged", 3-3 changed (expected); EXIT 1 as designed for a change | logs/lock-check-head.txt, lock-base-record.txt |
-| 3 | drawcheck 3-3 alone, both ways | CHECKED PASS (78 s): played 2 of 2; worst shrunkOver2_5x 9.00 (limit 32). Run beside the lock, not alone | logs/drawcheck-3-3.txt |
-| 4 | stills of every beat, 390x844 and 844x390, both settings | CHECKED, looked at by me (on 5cf682a3d, lines left on screen) | stills/ (56; Skip tips pressed at the start), stills/no-skip-tips/ (14, Normal upright); how: follow33.mjs.txt |
+| 3 | level test | CHECKED 13 of 14: the played test RED on MIDDLE Normal's one foot (NEXT STEP 4) | logs/test-directLevel33.txt |
+| 3 | affected list (DIRECT-32's, 3-3's files, plus the merged gait tests: 66 files) | CHECKED: "# tests 542 # pass 541 # fail 1": the one red is directLevel33's played test (NEXT STEP 4). Base 34c13cfa0 on the 57: 444/444 | logs/affected-tests-head.txt, affected-tests-base.txt |
+| 3 | lock vs base 34c13cfa0's record (3264 builds) | CHECKED: "lock: 101/102 stages unchanged", only 3-3 changed | logs/lock-check-head.txt |
+| 3 | drawcheck 3-3 alone, both ways | CHECKED, run alone: "played 2 of 2", PASS (71 s); worst shrunkOver2_5x 9.00 (limit 32) | logs/drawcheck-3-3.txt |
+| 4 | stills of every beat, 390x844 and 844x390, both settings (60) | CHECKED, looked at by me. Upright 8 and 9a-9c were shot from x 11000 (a teleport: body 1 is still walking home far behind, out of view) after two runs collided in the folder | stills/; how: follow33.mjs.txt (an in-page follower: he moves only while the giant he follows walks) |
 
-castBots counts lines (logs/castBots-3-3.txt):
-```
-kid    normal PASS 40/40; under the floor 0; time median 165 s (min 163.9); hits 0 lives 0 (none)
-kid    easy   PASS 40/40; under the floor 0; time median 167.4 s (min 166.3); hits 0 lives 0 (none)
-adult  normal PASS 40/40; under the floor 0; time median 164.8 s (min 164.7); hits 0 lives 0 (none)
-adult  easy   PASS 40/40; under the floor 0; time median 167.3 s (min 167.2); hits 0 lives 0 (none)
-child  normal PASS 40/40; under the floor 0; time median 342.9 s (min 300.4); hits 0 lives 0 (none)
-child  easy   PASS 40/40; under the floor 0; time median 232 s (min 210.1); hits 0 lives 0 (none)
-middle normal PASS 40/40; under the floor 0; time median 191.3 s (min 182.6); hits 0 lives 0 (none)
-middle easy   PASS 40/40; under the floor 0; time median 186.1 s (min 176.2); hits 0 lives 0 (none)
-expert normal PASS 40/40; under the floor 0; time median 180.3 s (min 170.2); hits 0 lives 0 (none)
-```
-
-## Affected tests waiting on the lead (not touched)
-- (A) the route model cannot see the giant: stageQuality.test.ts:39 "3-3@null: typical 99 s" (needs 125), rollGuard.test.ts:42 "?layout=0: 65 s for a
-  quick player". The bots take 164-343 s and a rusher is stamped back; padding the level to fool the model would be a rule-around. Engine/tool fault or a scope.
-- (B) the OLD rolled 3-3's purge tests: w3Level.test.ts:279, :295 and qaW123.test.ts:218 test the old build through its plan row, now 'stealth'.
+**The stealth time limit** (the lead asked 6:10 PM): 315 s, CHECKED in code: it sets only the stars (rules.ts calculateLevelStars), the
+game never ends a run at it, castBots does not enforce it. Slowest medians: child Normal 327 s (over it: misses the time stars only),
+child Easy 220 s. Adults 134-137 s are under 0.6 x 315 = 189 s (the third star).
 
 ## Rough spots, plainly
-0. **The reveal lines never reach the page.** The engine says both (the played test: each said once at its x), but in three page runs (Skip
-   tips pressed and not; walking, and standing 3.5 s at 18330) the bubble never showed "Pokey... it's a sloth..." or Pokey's reply, while
-   mid-level story lines do show (stills/no-skip-tips/3-3-normal-6-breather-upright.jpg). Not traced to its cause (DotGuide.tsx, near the shrine?).
-   With Skip tips pressed the story lines (warm, bigger) did not show either: the game's Quiet setting (dotGuideHelp.ts:118).
-1. **The giant is the CODE-DRAWN stand-in** (shapes), not painted art.
-2. **Upright, its body is off screen in the follow beats (2-5, 7):** he stands behind its hind feet and upright shows about 390 px of world;
-   he reads it from the frogs, the threads and the prints (the pieces page says so). Sideways it is whole in frame (stills *-sideways).
-3. **Beat 9 is not "nose to nose":** the closing giant faces the wall it breaks, so he holds behind its rump.
-4. **Beat 6 "lies down and sleeps": it stands** (no pose yet), and each stretch is a second body: ENG-33D builds both (`sleeps`, `then`).
-5. **Child Normal is slow, 335 s median** (traced: it trails the giant, 110 / 89 / 90 s on the three stretches against adult's 75 / 49 / 20;
-   no miss, no stuck). The stealth limit (315 s) only sets stars; nothing ends the run.
-6. The breather's glowworm hollow reads very dark (stills/no-skip-tips/...-6-breather-upright.jpg): one glow awake near him, the rest wake when he stands.
-7. Beat 7's look-back upright: the view eases out but its head is past the right edge; a story aside ("Dot pats her pouch again...", the
-   game's own) can cover the top of the screen there.
-8. Beat 9's wall stand-in is off the right edge in the hold still; the break is seen as rubble ahead of its head.
+1. The giant, its prints, the wall and the rubble are the CODE-DRAWN stand-ins.
+2. The reveal lines never show in the page's bubble (ENG-33H). With Skip tips pressed, the story lines (warm, bigger) are dropped too: the game's Quiet setting.
+3. Beat 9 is behind its rump, not nose to nose (ENG-33I). Body 1 lies down twice (ENG-33J's fallback). A ~3,000 px walk before body 2 (8,600-11,700) and ~1,200 px before body 3: the price of never two bodies in view.
+4. MIDDLE Normal: one foot after body 1 gets up (NEXT STEP 4). Child Normal is slow (327 s median), no miss.
+5. The breather hollow reads very dark; beat 7's look-back can sit under the game's own story aside.
 
 ## Learned
-- Shoot by FOLLOWING, not by pinning: a pinned still shows the giant where it starts, not where a player meets it. The in-page follower
-  (moves only while it walks) found two real faults in minutes: the giant out of sight from the ledge and the threads behind the HUD.
-- Check the stage's plan row (objective, goal) on minute one: a direct level inherits its config; 3-3's sealed door cost a message.
-- Read the clock with `date` for every time you write; I guessed twice and had to correct both.
-- The giant's numbers taken whole from the toy made the timing proof small: only the stops I wrote needed flying.
-- Run the affected list at the FIRST playable head: it found 13 reds (water line, petals, zones, find, flags, preload) that none of my own tests,
-  the bots or the stills showed; a direct level's card should list those game rules up front.
-- "Said" in the headless engine is not "seen": check every line's bubble on the page (it caught the reveal).
+- Read the message queue after EVERY checkpoint: I read it once in two hours and worked 80 minutes against rulings already made.
+- Measure what is DRAWN, every frame, in a played test: my plan measured the bodies where they END; a waiting body is drawn from the start.
+- Run the affected list at the first playable head: it found 13 reds (water line, petals, zones, find, flags, preload) that my own tests,
+  the bots and the stills did not.
+- "Said" in the headless engine is not "seen": check every line's bubble on the page.
+- Shoot by FOLLOWING (an in-page follower), not by pinning: a pinned still shows the giant where it starts, not where a player meets it.
 
 ## Hours and cost
-GO 5:49 PM ET (brief). Report written 7:39 PM ET (`date`): 1 h 50 min, inside the 2 h budget; the open items above are the lead's. get_session
-returns no cost field for this session (checked 7:39 PM); not known.
+GO 5:49 PM ET (the brief). This report 8:55 PM ET (`date`): 3 h 06 min, past the 2 h budget, inside the 4 h stop; the second hour
+was the lead's rulings of 7:10-7:48 PM (one body, the three engine merges' switches, the old purge tests), which I read 80 min late.
+get_session returns no cost field for this session: not known.

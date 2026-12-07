@@ -23,16 +23,17 @@ const SHOTS = [
   { id: '2-ledge-watch', x: 2275, run: 0, when: 's.phase === "walk" && s.feet >= 1 && s.t > 0.5', stopAt: 2275 },
   { id: '3-first-follow', x: 2520, run: 0, when: 's.phase === "walk" && s.t > 0.4' },
   { id: '4-frog-line', x: 4300, run: 0, when: 's.phase === "stop" && s.t > 0.8' },
-  { id: '5-read-alone', x: 5900, run: 0, when: 's.phase === "stop" && s.t > 0.8' },
-  { id: '6-breather', x: 7950, after: 1.0 },
-  { id: '7-look-back', x: 9600, run: 1, when: 's.phase === "stop" && b && b.kind === "look" && s.t > 1.0', cap: 60 },
-  { id: '8-under-belly', x: 14400, run: 2, when: 's.phase === "stop" && s.t > 0.6', cap: 40 },
-  { id: '9a-hold', x: 16790, run: 3, when: 's.phase === "stand" && s.held > 1.5', cap: 40 },
-  { id: '9b-sniff', x: 16790, run: 3, when: 's.phase === "sniff" && s.t > 0.8', cap: 40 },
-  { id: '9c-wall-broken', x: 16790, run: 3, when: 's.broke && s.t > 0.3', cap: 40 },
-  { id: '9d-reveal', x: 18330, after: 3.5, stopAt: 18330 },
-  { id: '9e-family', x: 18480, after: 1.2 },
-  { id: '10-out-eyes', x: 19000, after: 1.0 },
+  { id: '5-read-alone', x: 5300, run: 0, when: 's.phase === "stop" && s.t > 0.8' },
+  { id: '6-breather', x: 5780, run: 0, when: 's.phase === "asleep"', cap: 40, stopAt: 5960 },
+  { id: '7-look-back', x: 6100, run: 1, when: 's.phase === "stop" && b && b.kind === "look" && s.t > 1.0', cap: 90 },
+  { id: '7b-asleep-again', x: 8650, after: 3 },
+  { id: '8-under-belly', x: 12300, run: 2, when: 's.phase === "stop" && s.t > 0.6', cap: 60 },
+  { id: '9a-hold', x: 16095, run: 3, when: 's.phase === "stand" && s.held > 1.5', cap: 40 },
+  { id: '9b-sniff', x: 16095, run: 3, when: 's.phase === "sniff" && s.t > 0.8', cap: 40 },
+  { id: '9c-wall-broken', x: 16095, run: 3, when: 's.broke && s.t > 0.3', cap: 40 },
+  { id: '9d-reveal', x: 17630, after: 2.5, stopAt: 17630 },
+  { id: '9e-family', x: 17780, after: 2.5, stopAt: 17780 },
+  { id: '10-out-eyes', x: 18300, after: 1.0 },
 ];
 const browser = await chromium.launch();
 const views = [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }].filter((v) => which === 'both' || v.id === which);
@@ -71,17 +72,18 @@ for (const o of views) {
           const d = r.def, a = (p.x - d.from) * (d.to >= d.from ? 1 : -1), len = Math.abs(d.to - d.from);
           const ph = r.s.phase;
           if (a < -5 || ph === 'rest' || ph === 'gone') continue;
-          if (a > len + 5 && !d.closing) continue;
+          if (a >= len && !d.closing) continue;
           if (ph === 'wait') continue;
           const lead = d.x + d.dir * r.s.moved;
           if (!(ph === 'walk' || ph === 'off')) go = false;
           // (behind one walking away: never nearer than its body and a little)
-          if (d.dir === 1 && p.x > lead - 9 * d.stride - 100) go = false;
+          if (d.dir === 1 && p.x > lead - 9 * d.stride - 20) go = false;
           if (d.closing && !r.s.broke && p.x > d.closing.wall ? false : false) go = false;
         }
         // (the wall: until it is broken he stops short of it)
         const wall = (this.platforms ?? []).find((q) => q.style === 'moss_stone' && !q.broken && q.x > p.x && q.x - p.x < 90);
         if (wall) go = false;
+        F.why = { go, x: Math.round(p.x), limit: F.limit, wall: !!wall, runs: piece.runs.map((r) => r.s.phase) };
         if (go) p.x += 150 * dt;
         const under = this.platforms.filter((q) => !q.broken && p.x >= q.x && p.x <= q.x + q.width && q.style !== 'moss_stone').sort((a, c) => a.y - c.y)[0];
         if (under) p.y = under.y;
@@ -110,6 +112,7 @@ for (const o of views) {
       if (st.reached && !S.reachedAt) S.reachedAt = Date.now();
       if (st.reached && S.run === undefined && Date.now() - S.reachedAt > (S.after ?? 0) * 1000) break;
       if (st.ok && S.run !== undefined) break;
+      if (process.env.WHY && Math.random() < 0.02) console.log('WHY', JSON.stringify(await page.evaluate(() => window.__follow.why)));
       if (Date.now() - t0 > 400000 || (S.reachedAt && Date.now() - S.reachedAt > (S.cap ?? 30) * 1000)) { console.log(S.id, 'TIMED OUT', JSON.stringify(st)); break; }
       await sleep(60);
     }
