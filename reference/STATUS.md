@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 10:11 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 10:13 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -23,7 +23,7 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
 - MON 6 PM ET: the decision point, 3-3 ready for his "push".
 
 ## Now (8:59 AM)
-- LANES 2 of 4 (REL-33, ENG-33P on ENG-33K's session; DIRECT-33S DONE and archived 9:32, its whole session $31.69):
+- LANES 1 of 4 working (REL-33; ENG-33K idle on call; DIRECT-33S DONE and archived 9:32, its whole session $31.69):
   - REL-33 (session_01FhBbYNsnVYeNjsit3kqNV4, Opus xhigh, brief briefs-1207/rel-33.txt): release-0.10.7 FROZEN 8:54 AM at 8d6bb7ddd
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in
@@ -87,6 +87,12 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     the NEXT release after ENG-33P (brief briefs-1207/eng-33p.txt: a replay does not wait; her own cards give way at the door; push
     11:30, hard stop 12:00) and Matt's test link. 0.10.7 RE-FREEZES on the petal fix alone (REL-33 told). 3-3 ships with Pokey's line
     missable for fast players on Skip tips / Easy Help (Matt told at 8:52).
+    10:12 ENG-33P DONE (REPORTED), t-eng-33k 10b570ce7 (code 7b9166b7e), [skip ci] (CI OWED, after the release run): (a) a replay
+    does not wait (2-1 replay 1.9 s x4: the line is lost again on replays, as before); (b) her own cards give way at the door. storyDoor
+    4/4, each new part red on its own plant; 376/376 story/tip/guide/exit; lock 0 moved; doorpage 32/32 PASS: 1-7 8.5-8.7 s, 1-8 5.4-6.3,
+    1-9 7.2, 2-1 8.9-9.0, 2-2 7.2, 2-4 5.7-6.1 (was 13.6), 3-3 11.0-12.3, 3-2 no wait. ACCEPTED 10:13 AM for the NEXT release: on Matt's link
+    after his 0.10.7 push. ENG-33K stopped, on call for t-eng-33k only (context 689k of 1M; its session $55.51). The thumb job goes to a
+    fresh Fable session.
 - CI CHECKED 8:57: ENG-33M 47820904473 (t-eng-33k 89f81a1e3) SUCCESS 19/19. t-direct-33s 47832506735: 10 ok, test (3) FAILED (the
   petal gap; 861 pass, 1 fail), 8 still running. release-0.10.7 47835689309: started 8:54.
 - Matt's test link: REPUBLISHED 9:56 AM from the frozen 0.10.7 head 06e936dac (artifact version 1796655381-dc9e; 10 files sent, 9 removed;
