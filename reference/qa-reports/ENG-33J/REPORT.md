@@ -1,8 +1,8 @@
 # ENG-33J: a giant comes out of the dark and goes back into it. Branch t-eng-33j from 32bbd5a74 (t-eng-33f's code head)
 
-**EXACT NEXT STEP (at 9:01 PM ET Sun 12-06): WAIT for two things, then FINAL: (1) the last of the 43 importer test files, running
-locally since 8:19 PM (src/game/gen2/darkBots.test.ts and tools/inspect/tierBots.test.ts still going); (2) the GitHub candidate run on
-the final head. Everything else in the table is local and green. ENG-33H works in the same files next: base it on this head.)**
+**EXACT NEXT STEP (at 9:06 PM ET Sun 12-06): WAIT for GitHub candidate run 47732745045 on 54f5df9a7 (queued 9:01 PM ET). Everything
+local is green (table below); the lead accepted the local proof at 9:04 PM ET and ruled: KEEP the footfalls while it walks in unseen.
+FINAL when the run is green. ENG-33H works in the same files next: base it on this branch's head. Later commits are docs only.**
 CHECKED = I ran it and the counts line is copied from the named log (`reference/qa-reports/ENG-33J/logs/`). REPORTED = someone
 else's word, or read in code and not run. Times are from `TZ=America/New_York date`.
 
@@ -53,7 +53,7 @@ else's word, or read in code and not run. Times are from `TZ=America/New_York da
 | the same with the fix: a body that then sleeps, one that goes into the dark, a plain one; Normal and Easy | CHECKED: green | "# pass 1 # fail 0": 0 short on all six. No toy test moved: the 79 tests of the eight older gait files pass as they were, none edited |
 | plants, once each, clean worktree, put back (11) | CHECKED: each red | has without the dark term "# pass 5 # fail 15"; never gone "6 / 14"; always from its x "14 / 6"; no one-creature hold "17 / 3"; no wait after a put-back "18 / 2"; hears unseen "11 / 9"; the box three tenths short "17 / 3"; the half-step fix out "19 / 1"; the lay's refusal out "19 / 1"; the bot does not let it go "0 / 1"; the bot reads the unseen "0 / 1". j-plants-7b17ca384.txt |
 | the giant's nine test files, whole, and ciTests, clean worktree of the final code head 748887a7f | CHECKED | "# tests 103 # pass 103 # fail 0", EXIT 0. j-final-748887a7f.txt |
-| every OTHER test file that imports a file I changed (43 files, most of them through the bot, firsttimer.ts), whole, clean worktree of 7b17ca384 | RUNNING | started 8:19 PM ET, two files at a time; the last two still going (j-importers-7b17ca384.txt when done) |
+| every OTHER test file that imports a file I changed (43 files, most of them through the bot, firsttimer.ts), whole, clean worktree of 7b17ca384 | CHECKED | "# tests 541 # pass 540 # fail 0 # cancelled 0 # skipped 0", EXIT 0 (9:03 PM ET; paused by pid for 5 minutes while the draw check ran alone). The one that is neither is a `todo` test that was there before me (tools/inspect/chaseBots.test.ts:110, the open CHILD chase; that file is unchanged from the base). j-importers-7b17ca384.txt |
 | tsc; generalitycheck, on 748887a7f | CHECKED | no output, EXIT 0; "generality check: 91 engine files (309 exempt under the engine folders), 26 literals, 26 known" PASS. j-final-748887a7f.txt |
 | the lock vs 34c13cfa0 (3264 builds of 102 stages; the base recorded this session in a clean worktree of 34c13cfa0), two runs, two clean worktrees of 90ea6fa88 | CHECKED: CHANGED 0 | each "lock: 102/102 stages unchanged", EXIT 0 (8:46 PM ET). j-lock-run1-90ea6fa88.txt, j-lock-run2-90ea6fa88.txt, j-lock-base-record-34c13cfa0.txt |
 | the draw check ALONE, both ways, clean worktree of 748887a7f: the DARK row (slot 3-3, `__GAIT_ROW` dark) | CHECKED | "played 2 of 2 asked", "PASS (63 s ...)": upright fillStrokeCalls 562.75 (limit 1800), drawImageCalls 59.50 (400); sideways 897.00 and 80.50. j-drawcheck-dark-748887a7f.txt |
@@ -94,5 +94,5 @@ else's word, or read in code and not run. Times are from `TZ=America/New_York da
 - Time every footfall's shadow, not just the usual walk: a state change with a foot in the air is where a lead goes short.
 
 ## Hours and cost
-Started 7:49 PM ET (the session's created_at); plan 7:56 PM; code pushed 8:11 PM; local proof 9:01 PM ET (all but the last importer files). `get_session` shows no cost
+Started 7:49 PM ET (the session's created_at); plan 7:56 PM; code pushed 8:11 PM; local proof 9:01 PM ET; the importers in at 9:03 PM. `get_session` shows no cost
 figure for this session (model claude-fable-5-2, effort high): REPORTED as not available to me.
