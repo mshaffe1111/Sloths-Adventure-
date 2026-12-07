@@ -1,0 +1,26 @@
+# the thumb alone: 1296 let-gos behind a slip or a travel; 112 pressed a late lift-off after it (128 frames); pressed BACK 0 let-gos (0 frames); pressed later than releaseMax[1] frames after the let-go 0; steered inside the slip 0
+# a let-go inside a turn's travel: 648 let-gos; pressed 64 frames after it; toward the travel's target 56 let-gos (64 frames); the pad's last way 0 frames
+# Subtest: a late lift-off behind a slip or a turn's travel presses the way he was going, never back, and never later than his latest lift-off (ENG-THUMB)
+ok 1 - a late lift-off behind a slip or a turn's travel presses the way he was going, never back, and never later than his latest lift-off (ENG-THUMB)
+# Subtest: a let-go inside a turn's travel never presses the way the thumb was travelling to: the lift-off is the pad's last steer (ENG-THUMB c)
+not ok 2 - a let-go inside a turn's travel never presses the way the thumb was travelling to: the lift-off is the pad's last steer (ENG-THUMB c)
+    + actual - expected
+    + [
+    +   'kid normal pad right, turning, travel 1 f, stood, seed 1: .LL............',
+    +   'kid normal pad right, turning, travel 2 f, stood, seed 1: ..L.............',
+    +   'kid normal pad right, turning, travel 1 f, in the air, seed 1: .LL............',
+    +   'kid normal pad right, turning, travel 2 f, in the air, seed 1: ..L.............',
+    +   'kid normal pad left, turning, travel 1 f, stood, seed 1: .RR............',
+    +   'kid normal pad left, turning, travel 2 f, stood, seed 1: ..R.............',
+    +   'kid normal pad left, turning, travel 1 f, in the air, seed 1: .RR............',
+    +   'kid normal pad left, turning, travel 2 f, in the air, seed 1: ..R.............'
+    + ]
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 131569.120454
+EXIT 1

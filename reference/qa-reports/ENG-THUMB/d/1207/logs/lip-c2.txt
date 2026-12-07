@@ -1,0 +1,20 @@
+# BAIT AND CLIMB from the lip, child Normal: 0 px past: put there 4.53 s, landed 24.47 s, 4 px past: put there 4.53 s, landed 5.83 s, 8 px past: put there 4.53 s, landed 5.80 s, 12 px past: put there 4.53 s, landed 5.80 s, 16 px past: put there 4.53 s, landed 5.80 s, 20 px past: put there 4.53 s, landed 5.77 s
+# Subtest: BAIT AND CLIMB from the lip: the child on Normal stood with his middle 0-20 px past the ledge's edge as the patch goes dark steps back and drops only as it glows (ENG-THUMB ii)
+not ok 1 - BAIT AND CLIMB from the lip: the child on Normal stood with his middle 0-20 px past the ledge's edge as the patch goes dark steps back and drops only as it glows (ENG-THUMB ii)
+    + actual - expected
+    + [
+    +   "4 px past: put there 4.53, landed 5.83 cleared 8.67 by 'lure' passed 17.90 hits 1",
+    +   "8 px past: put there 4.53, landed 5.80 cleared 8.67 by 'lure' passed 17.40 hits 0",
+    +   "12 px past: put there 4.53, landed 5.80 cleared 8.67 by 'lure' passed 17.37 hits 0",
+    +   "16 px past: put there 4.53, landed 5.80 cleared 8.67 by 'lure' passed 14.60 hits 0",
+    +   "20 px past: put there 4.53, landed 5.77 cleared 8.67 by 'lure' passed 15.13 hits 0"
+    + ]
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10642.732565
+EXIT 1

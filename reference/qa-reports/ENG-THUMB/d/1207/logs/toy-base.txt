@@ -1,0 +1,23 @@
+# the thumb alone: 1296 let-gos behind a slip or a travel; 1248 pressed a late lift-off after it (1920 frames); pressed BACK 624 let-gos (960 frames); pressed later than releaseMax[1] frames after the let-go 960; steered inside the slip 0
+# Subtest: a late lift-off behind a slip or a turn's travel presses the way he was going, never back, and never later than his latest lift-off (ENG-THUMB)
+not ok 1 - a late lift-off behind a slip or a turn's travel presses the way he was going, never back, and never later than his latest lift-off (ENG-THUMB)
+    + actual - expected
+    + [
+    +   'kid normal ran right, slip 1 f, stood, seed 1: .LLL...........',
+    +   'kid normal ran right, slip 1 f, stood, seed 2: .L.............',
+    +   'kid normal ran right, slip 1 f, stood, seed 3: .L.............',
+    +   'kid normal ran right, slip 2 f, stood, seed 1: ..LLL...........',
+    +   'kid normal ran right, slip 2 f, stood, seed 2: ..L.............',
+    +   'kid normal ran right, slip 2 f, stood, seed 3: ..L.............',
+    +   'kid normal ran right, slip 3 f, stood, seed 1: ...LLL...........',
+    +   'kid normal ran right, slip 3 f, stood, seed 2: ...L.............'
+    + ]
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 92598.205469
+EXIT 1
