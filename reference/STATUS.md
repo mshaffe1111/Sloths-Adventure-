@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:59 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 12:14 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -91,6 +91,11 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     LIMIT WARNING (CHECKED, get_session on this session and 34B-2): the account's SEVEN-DAY limit reads "allowed_warning", resets Wed
     12-09 2 AM ET (the same reset Fable hit). If it runs out, every Opus session stops, the lead included. Told Matt 11:59 AM. RULED: no new
     lanes, no advisor calls; the four run to their pushes; the release (Matt's push, the PR, the deploy check) comes first.
+    12:14 ENG-34B-2 (REPORTED) pushed 789388c2 [skip ci], REPORT.md: base 0/1, hum 10/10, thread 18/18, phrase 10/10, tsc; 49 importer
+    files 586/586 (tierBots 9/9); lock 102/102 unchanged; generalitycheck; drawcheck 48/48; 16 stills from real play, each judged (ring
+    and bead FAINT on a dark thread: code-drawn stand-ins, for the painted pass). It had NOT seen the 11:16/11:18 messages (the merge of
+    34A, the skipped-knot ruling): both re-sent 12:14 PM as work owed: merge 0855d93a1 (34A's ledges row, the stand-in deleted), the skip
+    as SOFT with test + plant, re-run, push by 4:00.
   - REL-33 (session_01FhBbYNsnVYeNjsit3kqNV4, Opus xhigh, brief briefs-1207/rel-33.txt): release-0.10.7 FROZEN 8:54 AM at 8d6bb7ddd
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in
