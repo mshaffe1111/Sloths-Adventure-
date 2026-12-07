@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 3:20 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 3:30 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (morning: 2026-12-07-morning.md; earlier days beside it).
@@ -30,7 +30,7 @@ Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (m
 - 0.10.7 as frozen (7618745fe, run 47860755712 green 29/29) does NOT ship. After ENG-33Q: re-freeze 4 (merge t-eng-33q --no-ff), the
   full candidate run, the lead plays it as a new player and by the rule both ways, Matt's link rebuilt, Matt plays, "push".
 
-## Lanes (3:20 PM): REL-33 (candidate run 47908108529, ~4:30); ENG-33Q done, stopping
+## Lanes (3:30 PM): REL-33 only (run 47908108529: 21 success, 8 running, 0 failed at 3:30 PM)
 - ENG-33Q session_01FhBbYNVtcf4xLAgeN3qyqy (Opus high, tags engine), base release-0.10.7 ad36ad591, branch t-eng-33q [skip ci].
   CHECKPOINT 1 (plan + before/after stills of the cue) by 2:15 PM; push 4:30 PM; hard stop 5:15 PM. Started 12:59 PM.
   1:36 PM CHECKPOINT 1 pushed 2e569ce4a (early). THE SIGN: a snowflake in a ring over Pokey while it stops (grows in on the
@@ -52,7 +52,7 @@ Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (m
   2:53 PM FINAL pushed 29b63409f (REPORT.md). REPORTED: lock 101/102, 3-3 only (gaits, proto.hints); realPlay's camera only on
   3-3 (1 of 102 stages has a giant); sayspage 3-3 four settings PASS incl. every must; drawcheck PASS 48/48; gait files 151/151;
   gaitLearn 224/224; tierBots 9/9; tsc; generalitycheck. 3:20 PM (REPORTED): the whole unit suite GREEN on 115442d6 (same
-  source as 29b63409f): 4961 tests, 4958 pass, 0 fail, 3 todo, EXIT 0, 100 min. ENG-33Q stopping; archive once idle.
+  source as 29b63409f): 4961 tests, 4958 pass, 0 fail, 3 todo, EXIT 0, 100 min. ENG-33Q DONE, archived 3:30 PM ($25.18, ~2.4 h).
   2:54 PM CHECKED by the lead: since 2e569ce4a only gaitKeep.test.ts + the report changed (game code = what I rehearsed);
   gaitKeep + gaitBots 20/20 on 29b63409f. ACCEPTED. 33Q finishes the unit suite, reports, stops.
   2:54 PM REL-33 told: RE-FREEZE 4, merge 29b63409f --no-ff, its checks, the freeze push without [skip ci], the full run.
