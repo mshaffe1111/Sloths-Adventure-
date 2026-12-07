@@ -57,7 +57,33 @@ const LURE_TOY = DRAFT;
 //  the registry for this file's own process, and each run asserts the stage it played is the toy's roll, never the direct level)
 import { DIRECT_LEVELS } from '../direct/registry.ts';
 delete DIRECT_LEVELS[LURE_TOY];
-function callRun(who: FirstTimer, luck = false) {
+/**
+ * NEAR THE TOY (ENG-THUMB 12-07, the lead's ruling 11:31 AM ET): the toy sits near the end of 3-2's draft row (x ~13,500), and a tier
+ * walked the whole row to reach it: the child got to the stone at ~190-210 s of the 240 s cap, so one life lost to the row's own foes
+ * before the toy (the dark prowl's ocelot, his one hop-or-walk-on draw at firsttimer.ts:4711) left him short of it and the toy red with
+ * nothing of the lure tried (variant B's thumb shifted that draw: child Normal on both Normal toys). The tests check the lure, not his
+ * survival over the row: with `near`, he starts on the toy's own entry floor (its section's start), the run's checkpoint with him, and
+ * his route picked up from there. The cap and every assertion are as they were.
+ */
+type Near = { x: number; y: number };
+function nearToy(ref: ReturnType<typeof buildGen2Stage>, template: string): Near {
+  const sec = ref.gen2.sections.find((q) => q.template === template);
+  const floor = sec && ref.platforms.find((q) => Math.abs(q.x - sec.x0) < 2 && q.width >= 200);
+  assert.ok(floor, `no ${template} section with a floor at its start`);
+  return { x: floor.x + 40, y: floor.y };
+}
+/** put him at `at` on the run's first frame (the engine's checkpoint and the bot's route with him) */
+function startAt(at: Near | null) {
+  let done = !at;
+  return (sim: RealPlay, bot: object) => {
+    if (done) return;
+    done = true;
+    sim.stand(at!.x, at!.y);
+    (sim.e as unknown as { checkpoint: Near }).checkpoint = { x: at!.x, y: at!.y };
+    (bot as unknown as { prog: { relocate(p: { x: number; y: number }): void } }).prog.relocate(sim.p);
+  };
+}
+function callRun(who: FirstTimer, luck = false, near = false) {
   const { st, kit, seed } = built(luck);
   const dict: string[] = [];
   const packed = packPlan({ seed: st.gen2.seed, rerolls: st.gen2.rerolls, plan: st.gen2.plan, foes: [...keptFoes(st)] }, dict);
@@ -65,14 +91,17 @@ function callRun(who: FirstTimer, luck = false) {
   const ref = who.setting === 'easy' ? buildGen2Stage({ config: lureCfg, kit, seed, difficulty: 'easy' }) : st;
   const stone = ref.proto!.cast!.sounds![0];
   const e0 = toyOcelot(ref, stone, ref.proto!.cast!.lures![0], luck)!;
+  const start = startAt(near ? nearToy(ref, 'w3-lure-toy') : null);
   const row = LISTED[LURE_TOY] as { kit: () => typeof kit }, realKitOf = row.kit;
   row.kit = () => kit;
   return (() => {
     const undo = plantSeedList(LURE_TOY, { dict, seeds: [seed], plans: [packed] });
     try {
       return (() => {
-        let rang = false, clearedAt = -1, passedAt = -1;
-        const r = firstTimer(LURE_TOY, seed, who, { cap: 240, onFrame(sim: RealPlay) {
+        let rang = false, clearedAt = -1, passedAt = -1, stoneAt = -1;
+        const r = firstTimer(LURE_TOY, seed, who, { cap: 240, onFrame(sim: RealPlay, bot: object) {
+          start(sim, bot);
+          if (stoneAt < 0 && Math.abs(sim.p.x - stone.x) < 60 && Math.abs(sim.p.y - stone.y) < 60) stoneAt = sim.t;
           assert.ok(!(sim.stage as { direct?: boolean }).direct, 'the run played the direct level, not the toy\'s roll');
           const c = (sim.e as unknown as { cast: CastPlay | null }).cast;
           if (!c) return;
@@ -84,7 +113,7 @@ function callRun(who: FirstTimer, luck = false) {
         } });
         const floor = onFloor(ref.platforms, stone.x, stone.y)!;
         const hits = r.harms.filter((h) => h.x >= floor.x - 40 && h.x <= floor.x + floor.width + 40).length;
-        return { rang, clearedAt, passedAt, hits, clear: clearedAt >= 0 && (passedAt < 0 || clearedAt <= passedAt) && hits === 0 && passedAt >= 0 };
+        return { rang, clearedAt, passedAt, stoneAt, hits, clear: clearedAt >= 0 && (passedAt < 0 || clearedAt <= passedAt) && hits === 0 && passedAt >= 0 };
       })();
     } finally {
       undo();
@@ -109,13 +138,15 @@ test('RING TO CALL: the adult rings the stone as the patch puffs, the ocelot is 
 });
 
 const TIERS: Array<[string, FirstTimer]> = [['child', FT_CHILD], ['kid', FT_KID], ['adult', FT_ADULT], ['middle', FT_MIDDLE], ['expert', FT_EXPERT]].map(([n, w]) => [n as string, { ...(w as FirstTimer), setting: 'normal' as const }]);
-test('RING TO CALL, every tier on Normal (the kid\'s thumb never lets go: he rings on the move, then backs off); PLANT skill off -> none clears', () => {
-  const miss = TIERS.map(([n, w]) => [n, callRun(w)] as const).filter(([, q]) => !(q.clear && q.rang));
+test('RING TO CALL, every tier on Normal, started on the toy\'s floor (the kid\'s thumb never lets go: he rings on the move, then backs off); PLANT skill off -> none clears', () => {
+  const on = TIERS.map(([n, w]) => [n, callRun(w, false, true)] as const);
+  console.log(`RING TO CALL Normal, near: ${on.map(([n, q]) => `${n} at the stone ${q.stoneAt.toFixed(2)} s`).join(', ')}`);
+  const miss = on.filter(([, q]) => !(q.clear && q.rang));
   assert.deepEqual(miss.map(([n, q]) => `${n}: ${fmt(q)}`), []);
   const was = SKILLS.ringToCall;
   SKILLS.ringToCall = false;
   try {
-    const clear = TIERS.map(([n, w]) => [n, callRun(w)] as const).filter(([, q]) => q.clear || q.rang);
+    const clear = TIERS.map(([n, w]) => [n, callRun(w, false, true)] as const).filter(([, q]) => q.clear || q.rang);
     assert.deepEqual(clear.map(([n, q]) => `${n}: ${fmt(q)}`), [], 'skill off: a tier still rang or cleared, so the skill is not what clears it');
   } finally {
     SKILLS.ringToCall = was;
@@ -159,7 +190,7 @@ test("THE CALL's rule, PLANTED: the luck clear (lureHarness.ts luckSection: the 
  * time, so with the skill off a tier may still be baited by the luck of its timing; the plant is the count, never one tier.)
  */
 import { baitBuilt, BAIT, cfg as baitCfg } from './lureHarness.ts';
-function baitRun(who: FirstTimer) {
+function baitRun(who: FirstTimer, near: boolean | ((ref: ReturnType<typeof buildGen2Stage>) => Near) = false) {
   const { st, kit, seed } = baitBuilt();
   const dict: string[] = [];
   const packed = packPlan({ seed: st.gen2.seed, rerolls: st.gen2.rerolls, plan: st.gen2.plan, foes: [...keptFoes(st)] }, dict);
@@ -168,12 +199,14 @@ function baitRun(who: FirstTimer) {
   const floor = ref.platforms.find((p) => p.x <= patch.x && p.x + p.width >= patch.x && Math.abs(p.y - patch.y) < 3)!;
   const bank = ref.platforms.find((p) => Math.abs(p.x + p.width - floor.x) < 2 && Math.abs(p.width - BAIT.land) < 2)!;
   const e0 = ref.enemies.find((q) => q.type === 'ocelot' && q.x >= floor.x && q.x <= floor.x + floor.width)!;
+  const start = startAt(typeof near === 'function' ? near(ref) : near ? nearToy(ref, 'w3-bait-toy') : null);
   const row = LISTED[LURE_TOY] as { kit: () => typeof kit }, realKitOf = row.kit;
   row.kit = () => kit;
   const undo = plantSeedList(LURE_TOY, { dict, seeds: [seed], plans: [packed] });
   try {
     let landedAt = -1, clearedAt = -1, by = '', passedAt = -1;
-    const r = firstTimer(LURE_TOY, seed, who, { cap: 240, onFrame(sim: RealPlay) {
+    const r = firstTimer(LURE_TOY, seed, who, { cap: 240, onFrame(sim: RealPlay, bot: object) {
+      start(sim, bot);
       assert.ok(!(sim.stage as { direct?: boolean }).direct, 'the run played the direct level, not the toy\'s roll');
       const c = (sim.e as unknown as { cast: CastPlay | null }).cast;
       if (!c) return;
@@ -191,14 +224,15 @@ function baitRun(who: FirstTimer) {
   }
 }
 const bfmt = (q: ReturnType<typeof baitRun>) => `landed ${q.landedAt.toFixed(2)} cleared ${q.clearedAt.toFixed(2)} by '${q.by}' passed ${q.passedAt.toFixed(2)} hits ${q.hits}`;
-for (const [name, set] of [['Normal', TIERS], ['Easy', EASY]] as const) {
-  test(`BAIT AND CLIMB, every tier on ${name}: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear than skill on`, () => {
-    const on = set.map(([n, w]) => [n, baitRun(w)] as const);
+for (const [name, set, near] of [['Normal', TIERS, true], ['Easy', EASY, false]] as const) {
+  test(`BAIT AND CLIMB, every tier on ${name}${near ? ", started on the toy's way in" : ''}: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear than skill on`, () => {
+    const on = set.map(([n, w]) => [n, baitRun(w, near)] as const);
+    console.log(`BAIT AND CLIMB ${name}${near ? ', near' : ''}: ${on.map(([n, q]) => `${n} landed ${q.landedAt.toFixed(2)} s`).join(', ')}`);
     assert.deepEqual(on.filter(([, q]) => !q.clear).map(([n, q]) => `${n}: ${bfmt(q)}`), []);
     const was = SKILLS.baitAndClimb;
     SKILLS.baitAndClimb = false;
     try {
-      const off = set.map(([n, w]) => [n, baitRun(w)] as const);
+      const off = set.map(([n, w]) => [n, baitRun(w, near)] as const);
       const count = (rs: typeof on) => rs.filter(([, q]) => q.clear).length;
       assert.ok(count(off) < count(on), `skill off clears ${count(off)} of ${off.length}, skill on ${count(on)}: the count does not miss, so the skill is not what clears it: ${off.map(([n, q]) => `${n}: ${bfmt(q)}`).join('; ')}`);
     } finally {
@@ -206,3 +240,26 @@ for (const [name, set] of [['Normal', TIERS], ['Easy', EASY]] as const) {
     }
   });
 }
+
+/**
+ * FROM THE LIP (ENG-THUMB (ii), the lead's ruling 12-07; firsttimer.ts baitPlan): his middle AT or PAST the bait ledge's edge with his
+ * feet still on it is the lip still: he steps back and drops only as the patch glows. Found on the toy started on its own floor: a
+ * lift-off that really pressed on put the child's middle 3 px past the edge (x 14300); baitPlan read that as no bait (toEdge < 0 ->
+ * null) and the plain route walked him off 12 s before the glow, uncleared and hit. The toy: the child on Normal, stood at the lip
+ * with his middle 0-20 px past the edge, the patch dark: each run is baited and clear (the test above's own CLEAR). RED on 00e4971d.
+ */
+test('BAIT AND CLIMB from the lip: the child on Normal stood with his middle 0-20 px past the ledge\'s edge steps back and drops only as the patch glows (ENG-THUMB ii)', () => {
+  const who = { ...FT_CHILD, setting: 'normal' as const };
+  const runs = [0, 4, 8, 12, 16, 20].map((past) => [past, baitRun(who, (ref) => {
+    // (the ledge: the floor the bait's drop is taken from, BAIT.drop over the landing bank, its edge toward the bank)
+    const patch = ref.proto!.cast!.lures![0];
+    const floor = ref.platforms.find((p) => p.x <= patch.x && p.x + p.width >= patch.x && Math.abs(p.y - patch.y) < 3 && Math.abs(p.width - BAIT.floor) < 2)!;
+    const bank = ref.platforms.find((p) => Math.abs(p.x + p.width - floor.x) < 2 && Math.abs(p.width - BAIT.land) < 2)!;
+    const ledge = ref.platforms.filter((p) => p.x + p.width <= bank.x + 2 && Math.abs(bank.y - p.y - BAIT.drop) < 3).sort((a, b) => b.x - a.x)[0];
+    assert.ok(ledge, 'no ledge BAIT.drop over the landing bank');
+    // (his middle `past` px past the ledge's end: p.x is his left side, 44 px wide)
+    return { x: ledge.x + ledge.width - 22 + past, y: ledge.y };
+  })] as const);
+  console.log(`BAIT AND CLIMB from the lip, child Normal: ${runs.map(([k, q]) => `${k} px past: landed ${q.landedAt.toFixed(2)} s`).join(', ')}`);
+  assert.deepEqual(runs.filter(([, q]) => !q.clear).map(([k, q]) => `${k} px past: ${bfmt(q)}`), []);
+});

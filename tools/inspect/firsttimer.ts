@@ -5653,7 +5653,10 @@ export class FirstTimerRun {
     if (!here) return null;
     const edge = fdir > 0 ? here.x + here.width : here.x;
     const toEdge = (edge - mid) * fdir;
-    if (toEdge < 0 || toEdge > 140) return null;
+    // (ENG-THUMB (ii), the lead's ruling 12-07: his middle AT or PAST the lip with his feet still on the ledge (up to half his width) is
+    //  the lip still, read as the step back below. It returned null there and the plain route walked him off 12 s before the glow: the
+    //  bait toy on its own floor, child Normal, his middle 3 px past the edge after a lift-off that really pressed on (x 14300))
+    if (toEdge < -p.width / 2 || toEdge > 140) return null;
     const landX = edge + fdir * 60;
     const below = this.sim.stage.platforms.filter((q) => q.x <= landX && q.x + q.width >= landX && q.y > feet + 200).sort((a, b) => a.y - b.y)[0];
     if (!below) return null;
@@ -5664,7 +5667,13 @@ export class FirstTimerRun {
     if (!root) return null;
     const mi = c.members.findIndex((m) => !m.cleared && m.s.phase !== 'gone' && Math.abs(m.s.y - below.y) < 40
       && c.lures!.some((l) => (m.def.fears ?? []).includes(l.fear as never) && Math.abs(l.y - below.y) < 40 && (l.x - landX) * (m.s.x - landX) > 0 && Math.abs(l.x - landX) < Math.abs(m.s.x - landX) + 60));
-    if (mi < 0) return null;
+    // (and an animal of the bait still there on that ground, only not lined up with its patch now (its round took it past the patch
+    //  toward his landing): at the lip he stands for it (ENG-THUMB (ii)); none left there (cleared or gone): no bait, he goes on)
+    //  (nearer the lip than BAIT_EDGE_MIN, the step back below, as with one lined up)
+    if (mi < 0) {
+      if (toEdge > BAIT_EDGE || !c.members.some((m) => !m.cleared && m.s.phase !== 'gone' && Math.abs(m.s.y - below.y) < 40)) return null;
+      return toEdge < BAIT_EDGE_MIN ? (fdir > 0 ? { left: true } : { right: true }) : {};
+    }
     const m = c.members[mi];
     const post = c.lures.find((l) => (m.def.fears ?? []).includes(l.fear as never) && Math.abs(l.y - below.y) < 40)!;
     // (back from the edge a step while he waits: he goes when it is at rest in hearing of his landing and the patch begins to glow)
