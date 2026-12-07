@@ -7,11 +7,11 @@
  *   - a line counts as heard once it has been up GUIDE.minShowMs (DOT-1): only then are its stage tip, its lesson and the thing it
  *     teaches written down, so a line the setting dropped, or that waited until it was old news, is taught another time.
  */
-import { CALM, GUIDE, TIPS_GAP_MS, isUrgent, type GuideLine, type GuideQueue } from './dotGuide.ts';
+import { CALM, GUIDE, TIPS_GAP_MS, isUrgent, readMs, type GuideLine, type GuideQueue } from './dotGuide.ts';
 import { thingOf } from './dotTips.ts';
 import { helpAllows, knownMoveTip, markSkillSeen, tipsSkill, type DotHelp } from './dotGuideHelp.ts';
 import { confirmHeard } from './tipMemory.ts';
-import { guideShown } from './guideShown.ts';
+import { guideDone, guideShown } from './guideShown.ts';
 import { lessonOfLine, markLessonSeen } from './lessons.ts';
 import { coachTaught } from './touchCoach.ts';
 
@@ -21,11 +21,17 @@ export const HELP_GAP_MS = 15000;
 export const REPEAT = { plain: 1, warn: 2 } as const;
 export const gapFor = (help: DotHelp): number => (help === 'reminders' ? TIPS_GAP_MS : help === 'teach' ? HELP_GAP_MS : CALM.gapMs);
 
+/** a laid story line's key is the engine's own words behind this (dotLines.ts engineGuideLine), and those words */
+const LAID_KEY = 'engine:';
+const laidWords = (l: GuideLine): string => (l.key.startsWith(LAID_KEY) ? l.key.slice(LAID_KEY.length) : l.text);
+
 export class DotSay {
   /** the line (its n) whose minimum time has been seen to */
   private keptN = -1;
   /** the things said in this run of the stage (Help says each once: dotTips.ts thingOf) */
   readonly stageThings = new Set<string>();
+  /** the story lines the stage's data laid that are in her queue or on the card, not yet reported done to the engine (their keys) */
+  private readonly laidOut = new Set<string>();
   constructor(
     readonly queue: GuideQueue,
     public help: DotHelp,
@@ -64,7 +70,9 @@ export class DotSay {
 
   /** queue a line if the setting lets it through */
   say(l: GuideLine, now: number): boolean {
-    if (!this.allows(l)) return false;
+    // (a story line the stage's data lays that her setting drops: the door is told it need not wait for it, guideShown.ts guideDone)
+    if (!this.allows(l)) { if (l.laid) guideDone(laidWords(l)); return false; }
+    if (l.laid) this.laidOut.add(l.key);
     // (a line about a thing already taught is a reminder: it waits its turn like any other)
     if (l.mech && this.seen.has(`mech:${l.mech}`)) l = { ...l, mech: undefined };
     this.queue.push(l, now);
@@ -74,6 +82,14 @@ export class DotSay {
   /** after each tick: the line up has been read its minimum time, so it is heard (its tip, its lesson and its thing are kept) */
   keep(now: number): void {
     const cur = this.queue.cur;
+    // (THE DOOR WAITS FOR A LAID STORY LINE, guideShown.ts guideDone: done once it has been on the card its reading time, or once it is
+    //  neither up nor waiting any more: tapped away, taken down, dropped)
+    for (const key of this.laidOut) {
+      const up = cur?.line.key === key;
+      if (up ? !cur!.onScreen || now - cur!.startedAt < readMs(cur!.line.text) : this.queue.has(key)) continue;
+      this.laidOut.delete(key);
+      guideDone(key.slice(LAID_KEY.length));
+    }
     if (!cur || cur.n === this.keptN || now - cur.startedAt < GUIDE.minShowMs) return;
     this.keptN = cur.n;
     const l = cur.line;

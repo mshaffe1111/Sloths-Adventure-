@@ -45,6 +45,7 @@ import {
   type Target,
 } from '../../game/dotGuidePerch.ts';
 import { HURT_WINDOW_MS, dotPresent, dueLine, hidesFern, markShown, wasShown, waysideApplies, waysideEnabled, type WayFlag } from '../../game/wayside.ts';
+import { guideDone } from '../../game/guideShown.ts';
 import { findForStage, loadFinds } from '../../game/finds.ts';
 import { DOT_ATLAS_SIZE, DOT_ATLAS_URL, DOT_FRAMES, flyFrame, warmDot } from '../../game/dotSprite.ts';
 import { COACH_TEXT } from '../CoachOverlay.tsx';
@@ -328,7 +329,8 @@ class GuideRun {
     }
     const v = this.view;
     const l = engineGuideLine(text, this.stageId, { boss: v.boss, flight: v.flight, dot: this.dot, ms, teach, lock, who, warn, laid });
-    if (!l) return;
+    // (a laid story line that is not said at all, her line with her away: the door is told it need not wait, guideShown.ts guideDone)
+    if (!l) { if (laid) guideDone(text); return; }
     // (a replay of a stage already cleared, its goal met in full: no "Still N to collect!", DOT-17)
     if (l.counted && this.replay) return;
     // (a puzzle's first line: its next steps come on struggle there, whether or not the setting says this one, dotTips.ts)

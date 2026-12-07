@@ -12,7 +12,7 @@ import { InputEngine } from './inputEngine.ts';
 import { headlessCanvas } from './headlessDom.ts';
 import { GameEngine } from './engine.ts';
 import { helpLineOnScreen } from './helpLadder.ts';
-import { guideShown } from './guideShown.ts';
+import { guideDone, guideShown } from './guideShown.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { EXTRA_STAGES } from './extraStages.ts';
 import { KIT_STAGE_ID, kitStageConfig } from './kitStage.ts';
@@ -174,6 +174,8 @@ export class RealPlay {
       helpLineOnScreen(text);
       // (and every line counts as shown at once: the stuck helper's told and World 5's hold hang off it, guideShown.ts)
       guideShown(text);
+      // (and a story line the stage lays is done at once: with no card to read, the door waits for nothing, guideShown.ts guideDone)
+      guideDone(text);
     };
     e.loseLife = () => {
       this.died = true;

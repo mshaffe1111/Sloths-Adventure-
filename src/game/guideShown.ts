@@ -24,3 +24,24 @@ export function takeGuideShown(): readonly string[] {
   shown = [];
   return s;
 }
+
+/**
+ * A STAGE'S STORY LINE IS NEVER LOST AT THE EXIT (ENG-33N): the story lines a stage's data lays at a place (StageHint.story, engine.ts
+ * GuideOpts `laid`) are owed to the player once he has triggered them, and the door's clear waits for them (engine.ts storyAtDoor).
+ * Her guide reports each one DONE, in the engine's own words: it has been on the card its reading time, or it will not be shown at
+ * all (her setting dropped it, its speaker is away, it was tapped away or taken down). RealPlay, with no card, reports at once.
+ */
+let done: string[] = [];
+/** Dot's guide: this laid story line needs no more waiting for (read its time, or never to be shown) */
+export function guideDone(text: string): void {
+  if (!text) return;
+  done.push(text);
+  if (done.length > KEEP) done.shift();
+}
+/** the laid story lines reported done since the last call (the engine reads them each frame) */
+export function takeGuideDone(): readonly string[] {
+  if (!done.length) return NONE;
+  const d = done;
+  done = [];
+  return d;
+}

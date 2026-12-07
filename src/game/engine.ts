@@ -23,7 +23,7 @@ import { recorder } from './playRecorder.ts';
 import { dotLogId } from './recorderLabels.ts';
 import { liftY, pickFloor } from './lift.ts';
 import { StuckWatch, stuckLine } from './stuckHelper.ts';
-import { takeGuideShown } from './guideShown.ts';
+import { takeGuideDone, takeGuideShown } from './guideShown.ts';
 import { W5_STEP_HELP, W5_STEP_HELP_KEYS, W5_STEP_HELP_PAD } from './w5Lines.ts';
 import { KICK_NEAR_PX, refinedControls } from './refinedControls.ts';
 import { SectionTrack } from './sectionTrack.ts';
@@ -491,6 +491,9 @@ const FAIL_LIMIT = 20;
 const SHOW_HOLD_S = 0.15;
 const TEACH_LINE = { teach: true } as const;
 const LOCK_LINE = { lock: true } as const;
+/** the longest the open door waits for a story line the stage laid (s): two cards' reading and the breath between them, and room.
+ *  Her guide reports every such line done (guideShown.ts guideDone); this is only so a report that never comes cannot hold the door */
+const STORY_DOOR_MAX_S = 20;
 const WARN_LINE = { warn: true } as const;
 /** what a guiding line is, as the engine knows it (onGuide): the stage's own teach line, or the locked exit's line (`lock`: Dot says it
  *  at once, whatever its words, R-165.241), or a stage's own story moment said by the speaker its data names (`who`: a race's end,
@@ -1032,6 +1035,10 @@ export class GameEngine {
   private dbgStrike: Rect | null = null;
 
   private exitTotemReached: boolean = false;
+  /** where he stood as he reached the open door (the door's wait holds him there: storyAtDoor) */
+  private doorX = 0;
+  /** the open door is waiting for a story line now (storyAtDoor): he stands at it and nothing hurts him */
+  private doorWaits = false;
   /** the trunks whose top is a floor (vinePair.ts wayDownTrunk): each keeps a light at its top in the dark (R-165.662) */
   private wayDownTops?: Vine[];
   /** the stage's trunks whose top is a floor (vinePair.ts wayDownTrunk), found once a stage: the dark's light, a down tower's trunk tops */
@@ -1127,6 +1134,10 @@ export class GameEngine {
     forgetSent();
     // (and Dot's "shown" reports for the last stage's lines are not this one's, guideShown.ts)
     takeGuideShown();
+    takeGuideDone();
+    this.laidOwed.clear();
+    this.doorAt = undefined;
+    this.doorWaits = false;
     // Generate Stage data
     // Easy (difficulty.ts): the vines' wide sweet spot, then the same stage made gentler (easyMode.ts)
     // (every per-setting dial, one helper: settingDials.ts, R-165.251; kept for the run, as the flights in play read it)
@@ -3775,6 +3786,20 @@ export class GameEngine {
       bossDefeated
     );
 
+    // (the door's wait for a story line the stage laid and he has not been shown yet: storyAtDoor. He stands at the door, and
+    //  nothing hurts him there: he cannot step away from it)
+    let waiting = false;
+    if (isWin && !this.isGameOver && this.exitTotemReached) {
+      if (this.doorAt === undefined) { this.doorAt = this.gameTime; this.doorX = p.x; }
+      if (this.storyAtDoor()) {
+        waiting = true;
+        p.vx = 0;
+        if (p.grounded) p.x = this.doorX;
+      }
+    }
+    // (while the door waits nothing hurts him: damagePlayer. Not his hurt blink: her guide's clock stands still while he blinks,
+    //  DotGuide.tsx, and the line the door waits for would never come up. Found on the page: the door waited out its whole cap)
+    this.doorWaits = waiting;
     // with the new clips on (heroClips.ts, test), reaching the exit plays his cheer before the stage clears
     let cheering = false;
     if (isWin && !this.isGameOver && this.exitTotemReached && heroClipsEnabled() && hasClip('cheer')) {
@@ -3788,10 +3813,10 @@ export class GameEngine {
         if (p.grounded) p.x = this.cheerX; // he stays at the door while he cheers
       }
     }
-    if (isWin && !this.isGameOver && !cheering) {
+    if (isWin && !this.isGameOver && !cheering && !waiting) {
       this.isGameOver = true;
       const stars = calculateLevelStars(
-        (p.cheerAt ?? this.gameTime),
+        (p.cheerAt ?? this.doorAt ?? this.gameTime),
         this.currentStage.config.timeLimit,
         p.hp / p.maxHp,
         objType === 'boss_lair' ? (bossDefeated ? 1 : 0) : currentProgress / Math.max(1, this.currentStage.config.targetCount),
@@ -3801,8 +3826,9 @@ export class GameEngine {
       this.report(true, stars);
       // a find still waiting for a safe moment is shown now (it was kept at the touch)
       for (const fid of this.findsWaiting.splice(0)) this.callbacks.onFindShow?.(fid);
-      recorder.event('finish', Math.round(p.cheerAt ?? this.gameTime));
-      this.callbacks.onVictory(stars, Math.round(p.cheerAt ?? this.gameTime), this.runScore);
+      // (the run's time is the time he reached the door: the door's wait for a story line is not his)
+      recorder.event('finish', Math.round(p.cheerAt ?? this.doorAt ?? this.gameTime));
+      this.callbacks.onVictory(stars, Math.round(p.cheerAt ?? this.doorAt ?? this.gameTime), this.runScore);
     }
 
     // --- Particle System Update ---
@@ -5499,6 +5525,8 @@ export class GameEngine {
    * (her help is read, not the silk's warning over it)
    */
   private takeShown() {
+    // (the story lines the stage laid that her guide reports done: the door need not wait for them, storyAtDoor)
+    for (const text of takeGuideDone()) this.laidOwed.delete(text);
     for (const text of takeGuideShown()) {
       // (which of Dot's lines was really shown, for the testers' "did Dot's tips help?": recorderLabels.ts)
       if (recorder.on) recorder.event('dot', dotLogId(text, this.currentStage.config.id));
@@ -5867,7 +5895,7 @@ export class GameEngine {
   /** a hit: one heart (or `amount`), a flinch and a knock back AWAY from `fromX`, where the hit came from (his back, when it is not known) */
   private damagePlayer(amount: number, fromX?: number, hold = false) {
     const p = this.player;
-    if (this.isGameOver || p.invincibleTimer > 0 || this.stompGrace > 0) return;
+    if (this.isGameOver || p.invincibleTimer > 0 || this.stompGrace > 0 || this.doorWaits) return;
 
     this.statHeartsLost += amount;
     p.hp = Math.max(0, p.hp - amount);
@@ -10022,7 +10050,24 @@ export class GameEngine {
     this.stageHint = { text, life: seconds };
     this.bossGuideUp = false;
     this.guideN++;
+    // (a story line the stage's data lays is owed to him from now until her guide reports it done: storyAtDoor)
+    if (o?.laid && this.callbacks.onGuide) this.laidOwed.add(text);
     this.callbacks.onGuide?.(text, seconds, undefined, o);
+  }
+
+  /** the story lines this stage's data laid (StageHint.story) that he has triggered and her guide has not yet reported done
+   *  (guideShown.ts guideDone: on the card its reading time, or never to be shown) */
+  private readonly laidOwed = new Set<string>();
+  /** when he reached the open door with the stage won (s of game time): the run's time, and the start of the door's wait */
+  private doorAt: number | undefined;
+  /**
+   * A STAGE'S LAST STORY LINE IS NEVER LOST AT THE EXIT (ENG-33N): at the open door, the stage won, the clear waits while a story line
+   * the stage laid is still owed (waiting in her queue behind another card, or on the card under its reading time). He stands at the
+   * door, safe, the stage still playing round him, and the Stage Cleared card comes when the line has been read. Never longer than
+   * STORY_DOOR_MAX_S: a line her guide never reports does not hold the door for good. With no line owed, nothing waits
+   */
+  private storyAtDoor(): boolean {
+    return this.laidOwed.size > 0 && this.doorAt !== undefined && this.gameTime - this.doorAt < STORY_DOOR_MAX_S;
   }
 
   /**
