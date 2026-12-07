@@ -1,0 +1,3 @@
+dark CHILD normal side: 16/20 clean; s21 knocks 1 trod 0,1,0 miss+stamp 0 end shrine stuck 0 rescues 0 ; s24 knocks 1 trod 0,1,0 miss+stamp 1 end shrine stuck 0 rescues 0 ; s30 knocks 0 trod 0,0,0 miss+stamp 0 end shrine stuck 1 rescues 0 ; s40 knocks 1 trod 0,1,0 miss+stamp 0 end shrine stuck 0 rescues 0
+dark CHILD normal up: 15/20 clean; s21 knocks 0 trod 0,0,0 miss+stamp 0 end shrine stuck 1 rescues 0 ; s23 knocks 0 trod 0,0,0 miss+stamp 1 end shrine stuck 0 rescues 0 ; s34 knocks 0 trod 0,0,0 miss+stamp 0 end shrine stuck 1 rescues 0 ; s36 knocks 4 trod 0,4,0 miss+stamp 0 end shrine stuck 2 rescues 0 ; s40 knocks 4 trod 0,4,0 miss+stamp 1 end shrine stuck 1 rescues 0
+EXIT 0

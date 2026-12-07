@@ -15,7 +15,7 @@ for (const who of BOTS) {
       n++;
       const trod = piece!.runs.reduce((s, x) => s + x.trod, 0), st = piece!.runs.reduce((s, x) => s + x.s.stamps + x.s.misses, 0);
       knocks += piece!.knocks.length; trodN += trod; heard += st; if (r.end === 'shrine') shrine++; min = Math.min(min, r.time);
-      if (piece!.knocks.length || trod || st || r.end !== "shrine" || r.time < 120) bad.push(`s${seed} knocks ${piece!.knocks.length} trod ${piece!.runs.map((x) => x.trod).join(',')} heard ${st} end ${r.end} ${r.time.toFixed(0)}s`);
+      if (piece!.knocks.length || trod || st || r.end !== "shrine" || r.time < 120 || r.stuck.length || r.rescues) bad.push(`s${seed} knocks ${piece!.knocks.length} trod ${piece!.runs.map((x) => x.trod).join(',')} heard ${st} end ${r.end} ${r.time.toFixed(0)}s stuck ${r.stuck.length} rescues ${r.rescues}`);
     }
     console.log(`3-3 ${who.name} ${who.setting} ${portrait ? 'up' : 'side'}: ${n - bad.length}/${n} clean; knocks ${knocks} trod ${trodN} heard(miss+stamp) ${heard} shrine ${shrine}/${n} shortest ${min.toFixed(0)} s${bad.length ? ' ; ' + bad.join(' ; ') : ''}`);
   }

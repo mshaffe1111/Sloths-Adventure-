@@ -18,7 +18,7 @@ for (const row of rows) for (const who of BOTS) {
         const r = firstTimer(GAIT_TOY, seed, who, { cap: 420, portrait, onFrame(sim: RealPlay) { piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait'); } });
         n++;
         const trod = piece!.runs.map((x) => x.trod).join(','), st = piece!.runs.reduce((s, x) => s + x.s.stamps + x.s.misses, 0);
-        if (piece!.knocks.length || piece!.runs.some((x) => x.trod) || st || r.end !== 'shrine') bad.push(`s${seed} knocks ${piece!.knocks.length} trod ${trod} miss+stamp ${st} end ${r.end}`);
+        if (piece!.knocks.length || piece!.runs.some((x) => x.trod) || st || r.end !== "shrine" || r.stuck.length || r.rescues) bad.push(`s${seed} knocks ${piece!.knocks.length} trod ${trod} miss+stamp ${st} end ${r.end} stuck ${r.stuck.length} rescues ${r.rescues}`);
       }, row === 'toy' ? undefined : DARK_LEVEL);
     }
     console.log(`${row} ${who.name} ${who.setting} ${portrait ? 'up' : 'side'}: ${n - bad.length}/${n} clean${bad.length ? '; ' + bad.join(' ; ') : ''}`);

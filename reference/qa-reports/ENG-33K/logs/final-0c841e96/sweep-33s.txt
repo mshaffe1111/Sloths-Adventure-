@@ -1,0 +1,15 @@
+3-3 ADULT normal side: 40/40 clean; knocks 0 trod 0 heard(miss+stamp) 0 shrine 40/40 shortest 185 s
+3-3 ADULT normal up: 40/40 clean; knocks 0 trod 0 heard(miss+stamp) 0 shrine 40/40 shortest 182 s
+3-3 KID easy side: 40/40 clean; knocks 0 trod 0 heard(miss+stamp) 0 shrine 40/40 shortest 187 s
+3-3 KID easy up: 40/40 clean; knocks 0 trod 0 heard(miss+stamp) 0 shrine 40/40 shortest 183 s
+3-3 CHILD normal side: 38/40 clean; knocks 0 trod 0 heard(miss+stamp) 2 shrine 40/40 shortest 306 s ; s10 knocks 0 trod 0,0,0,0 heard 1 end shrine 317s stuck 0 rescues 0 ; s23 knocks 0 trod 0,0,0,0 heard 1 end shrine 347s stuck 0 rescues 0
+3-3 CHILD normal up: 38/40 clean; knocks 0 trod 0 heard(miss+stamp) 2 shrine 40/40 shortest 284 s ; s10 knocks 0 trod 0,0,0,0 heard 1 end shrine 296s stuck 0 rescues 0 ; s23 knocks 0 trod 0,0,0,0 heard 1 end shrine 341s stuck 0 rescues 0
+3-3 CHILD easy side: 40/40 clean; knocks 0 trod 0 heard(miss+stamp) 0 shrine 40/40 shortest 228 s
+3-3 CHILD easy up: 40/40 clean; knocks 0 trod 0 heard(miss+stamp) 0 shrine 40/40 shortest 223 s
+3-3 MIDDLE normal side: 40/40 clean; knocks 0 trod 0 heard(miss+stamp) 0 shrine 40/40 shortest 198 s
+3-3 MIDDLE normal up: 40/40 clean; knocks 0 trod 0 heard(miss+stamp) 0 shrine 40/40 shortest 192 s
+3-3 MIDDLE easy side: 40/40 clean; knocks 0 trod 0 heard(miss+stamp) 0 shrine 40/40 shortest 197 s
+3-3 MIDDLE easy up: 40/40 clean; knocks 0 trod 0 heard(miss+stamp) 0 shrine 40/40 shortest 193 s
+3-3 EXPERT normal side: 40/40 clean; knocks 0 trod 0 heard(miss+stamp) 0 shrine 40/40 shortest 189 s
+3-3 EXPERT normal up: 40/40 clean; knocks 0 trod 0 heard(miss+stamp) 0 shrine 40/40 shortest 186 s
+EXIT 0

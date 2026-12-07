@@ -1,9 +1,41 @@
 # ENG-33K: the bots' dodge under a giant that walks TOWARD him
 
-Engine builder ENG-33K. Start 9:25 PM ET Sun 12-06 (TZ date). Head: `t-eng-33k` = origin/t-eng-33i `cb9795b77` + two commits
-(`4d85fc5a` the red test alone, `3eaf0058` the fix and its plant). Every line below is CHECKED by me unless it says REPORTED.
+Engine builder ENG-33K. Start 9:25 PM ET Sun 12-06 (TZ date). Head: `t-eng-33k` = origin/t-eng-33i `cb9795b77` + three code commits
+(`4d85fc5a` the red test alone, `3eaf0058` the fix and its plant, `0c841e96` one line taken from 33J's patch: the ADDENDUM). Every line below is CHECKED by me unless it says REPORTED.
 The pushed branch then merges origin/t-eng-33i `d397d24e` (three docs-only commits after cb9795b77: `git diff cb9795b77 d397d24e --
 src tools package.json` is empty, CHECKED), so the code the proof ran on (3eaf0058) is the code of the branch's head.
+
+## ADDENDUM, 10:16 PM ET: the ENG-33J builder's patch, and the head is now `0c841e96`'s code
+**A correction first.** I told the lead that 33J's patch never arrived. It had: it was in my message queue from 9:36 PM ET and I did
+not read the queue until 10:02 PM, after my final message. My miss. I then compared it (the lead's rule: five minutes, take what
+mine lacks, say what I took).
+- Same cause: its 1, 2 and 3 are my A and B. No fault in src/game in either's traces.
+- **TAKEN, one line (commit 0c841e96):** standing still for a giant's stop sets `this.hiding` (he is waiting, not stuck: the stuck
+  clock holds). Its finding, and it is right: the child's stand through a stop plus his own pause ran past the clock's 8 s. I had not
+  counted stuck flags at all. They are INHERITED, not brought by my fix (base cb9795b77, child Normal: toy seeds 21-40 s21 s28 s31
+  s39; 33S's 3-3 side s39, up s6 s8 s13 s23 s31 s33 s34: logs/base-wide/), and my fix alone left a few (33S's 3-3 s15 s39 side, s27
+  up; toy s28 s35). With the line: 0 stuck, 0 rescues, everywhere below.
+- **TRIED AND NOT TAKEN:** its "thumb steady on a print its feet have not left" (so his rhythm's pauses fall between prints). With it
+  the seeds test went red on EXPERT Normal seed 14 (1 spared miss: logs/tried-steady-line-gaitBots-FAIL.txt). Without it no foot
+  comes down on any bot in any run below, so it buys nothing here and costs a miss. The morning may want to look at why.
+- Not needed: its stand-short number (frontStandPx + 10); mine is his own stop, stepped frame by frame.
+
+**The bar again, on 0c841e96's code** (firsttimer.ts as committed, CHECKED identical by diff in each worktree; the sweeps now also
+fail a run for a stuck flag or a rescue; logs in `logs/final-0c841e96/`):
+| Item | Result | Log |
+|---|---|---|
+| gaitBots.test.ts whole | tests 11, pass 11, fail 0 | gaitBots.txt |
+| 3-3, 33G's file, 7 bots, seeds 1-40, both shapes | 560 runs: knocks 0, trod 0, stuck 0, rescues 0, shrine 560/560, shortest 165 s; the 2 inherited spared misses (CHILD normal s10 s23) | sweep-33g.txt |
+| 3-3, 33S's head files, same | 560 runs: knocks 0, trod 0, stuck 0, rescues 0, shrine 560/560, shortest 182 s; the same 2 inherited spared misses | sweep-33s.txt |
+| Toy row and dark row, seeds 1-40, KID easy, CHILD normal, EXPERT normal, both shapes | 480 runs: 0 feet, 0 knocks, 0 stuck, 0 rescues, all to the shrine; 2 spared misses on the dark row (CHILD normal s24 side, s23 up), INHERITED: the base has both on the same seeds (base-wide/BASE-dark-21-40-child.txt) | toy-dark-1-40-kid-child-expert.txt |
+| The giant's test files whole (10 gait files + frogLine) | tests 136, pass 136, fail 0 | giant-tests.txt |
+| tierBots.test.ts | tests 9, pass 9, fail 0 | tierBots.txt |
+| tsc; generalitycheck | EXIT 0; PASS | tsc.txt, generality.txt |
+The lock was NOT run again for this one line: it is in tools/inspect, which lockall.ts does not import (the two runs below stand).
+The other four tiers on the toy and dark rows at seeds 21-40 with this line: toy ran clean on the fix before the line
+(the line moves no roll: every time in the 3-3 sweeps is the same to the second); dark 21-40 for those four tiers was not run.
+
+All four inherited spared misses are the thumb fault under "Found, not mine" by my reading; only 3-3 seed 10 is traced.
 
 ## NEXT STEP
 Nothing of the bar is left open. One thing waits on the lead: the inherited spared misses (CHILD Normal seeds 10 and 23, the FIRST
