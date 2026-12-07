@@ -1,7 +1,9 @@
 # REL-33: release 0.10.7 candidate (3-3 "Footprints in a Circle")
 
-**NEXT STEP (8:53 AM ET Mon 12-07):** the freeze is pushed; step 5, the full set, runs on the frozen head (candidate.yml plus the
-local checks). DRAFT: this page fills in as the steps finish.
+**NEXT STEP (9:33 AM ET Mon 12-07):** the 8:54 freeze (8d6bb7ddd) is RED: petals.test 'spread out' (3-3: 2140 px from 11950), found
+by its candidate run 47835689309 and reproduced here. Its checks are now a REHEARSAL only. The petal fix (t-direct-33s 22a53e4ba) is
+merged as beaeb78cd, NOT frozen. The re-freeze waits for the lead's GO-3 (ENG-33N, t-eng-33k b1d4f26e8, joins) or NO-3 at about 10:15.
+Commits pushed with [skip ci] start no candidate run. DRAFT: this page fills in as the steps finish.
 
 Brief: `reference/handoffs/briefs-1207/rel-33.txt` on origin/ccr-30301e37-pzupmq. Branch `release-0.10.7`, cut from origin/main
 2c2a49d65 (PR #82, release-0.10.6).
