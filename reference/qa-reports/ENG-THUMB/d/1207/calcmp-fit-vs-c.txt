@@ -1,0 +1,41 @@
+runs 200 200 moved 109
+  ('child', 'easy') 25
+  ('child', 'normal') 32
+  ('expert', 'normal') 22
+  ('middle', 'easy') 10
+  ('middle', 'normal') 20
+('child', 'easy') pass False -> False
+   finishSeconds p50        295.9                                                        -> 295.6                                                        tier 2231 False->False
+   livesPerRun mean         0                                                            -> 0                                                            tier 0 True->True
+   putbacksPerRun mean      0.3                                                          -> 0.55                                                         tier 187 False->False
+   secondPressDelayMs p50   433                                                          -> 433                                                          tier 543 True->True
+   top three pieces                                                                      ->                                                              tier  True->True
+   rescues                  0                                                            -> 0                                                            tier 0 True->True
+('child', 'normal') pass False -> False
+   finishSeconds p50        404.1                                                        -> 408.7                                                        tier 444 True->True
+   livesPerRun mean         0                                                            -> 0                                                            tier 1.2 False->False
+   putbacksPerRun mean      3.33                                                         -> 3.13                                                         tier 3.4 True->True
+   secondPressDelayMs p50   367                                                          -> 367                                                          tier 406 True->True
+   top three pieces         w1-seed-perch 0                                              -> w1-seed-perch 0.03                                           tier w1-seed-perch 0 True->True
+   rescues                  3                                                            -> 3                                                            tier 0 True->True
+('expert', 'normal') pass True -> True
+   finishSeconds p50        171.2                                                        -> 172.6                                                        tier 167 True->True
+   livesPerRun mean         0                                                            -> 0                                                            tier 0.28 True->True
+   putbacksPerRun mean      0.35                                                         -> 0.43                                                         tier 0.2 True->True
+   secondPressDelayMs p50   467                                                          -> 467                                                          tier 441 True->True
+   top three pieces         w1-double-teach 0.31, w1-dip-double-teach 0.26, w1-canopy-ru -> w1-double-teach 0.46, w1-dip-double-teach 0.26, w1-log-chain tier w1-canopy-rungs-level 0.3, w1-log-chain 0.21, w1-dip-double-teach 0.08 True->True
+   rescues                  0                                                            -> 0                                                            tier 0 True->True
+('middle', 'easy') pass False -> False
+   finishSeconds p50        194.8                                                        -> 194.8                                                        tier 187 True->True
+   livesPerRun mean         0                                                            -> 0                                                            tier 0 True->True
+   putbacksPerRun mean      0.2                                                          -> 0.15                                                         tier 1.2 False->False
+   secondPressDelayMs p50   433                                                          -> 433                                                          tier 383 True->True
+   top three pieces         w1-dip-double-teach 0, w1-double-teach 0, w1-learn 0         -> w1-dip-double-teach 0, w1-double-teach 0, w1-learn 0         tier w1-double-teach 0.8, w1-dip-double-teach 0.6, w1-learn 0 True->True
+   rescues                  0                                                            -> 0                                                            tier 0 True->True
+('middle', 'normal') pass False -> False
+   finishSeconds p50        203                                                          -> 202.8                                                        tier 213 True->True
+   livesPerRun mean         0                                                            -> 0                                                            tier 0.63 False->False
+   putbacksPerRun mean      0.43                                                         -> 0.43                                                         tier 0.7 True->True
+   secondPressDelayMs p50   433                                                          -> 433                                                          tier 416 True->True
+   top three pieces         w1-double-teach 0.46, w1-dip-double-teach 0.26, w1-canopy-ru -> w1-double-teach 0.38, w1-dip-double-teach 0.26, w1-canopy-ru tier w1-canopy-rungs-level 0.83, w1-double-teach 0.55, w1-dip-double-teach 0.2 True->True
+   rescues                  0                                                            -> 0                                                            tier 0 True->True

@@ -1,0 +1,26 @@
+// the child on the bait toy (Normal), started on the toy's way in as lureBots.test.ts's `near`; per-frame thumb state 5-11 s
+const [wt] = process.argv.slice(2);
+const G = `${wt}/src/game/gen2`;
+const { keptFoes } = await import(`${G}/pipeline.ts`);
+const { LISTED } = await import(`${G}/listed.ts`);
+const { packPlan, plantSeedList } = await import(`${G}/seedList.ts`);
+const H = await import(`${G}/lureHarness.ts`);
+const ft = await import(`${wt}/tools/inspect/firsttimer.ts`);
+const { DIRECT_LEVELS } = await import(`${wt}/src/game/direct/registry.ts`);
+delete DIRECT_LEVELS[H.DRAFT];
+const who = { ...ft.FT_CHILD, setting: 'normal', ...(process.env.OVER ? JSON.parse(process.env.OVER) : {}) };
+const { st, kit, seed } = H.baitBuilt();
+const dict: string[] = [];
+const packed = packPlan({ seed: st.gen2.seed, rerolls: st.gen2.rerolls, plan: st.gen2.plan, foes: [...keptFoes(st)] }, dict);
+LISTED[H.DRAFT].kit = () => kit;
+plantSeedList(H.DRAFT, { dict, seeds: [seed], plans: [packed] });
+const sec = st.gen2.sections.find((q) => q.template === 'w3-bait-toy');
+const fl = st.platforms.find((q) => Math.abs(q.x - sec.x0) < 2 && q.width >= 200);
+console.log('toy', sec.x0, sec.x1, 'floor', fl.x, fl.y, fl.width, 'plats', st.platforms.filter((q) => q.x >= sec.x0 - 10 && q.x < sec.x1).map((q) => `${q.x},${q.y},${q.width}`).join(' '));
+let done = false; const rows: string[] = [];
+const r = ft.firstTimer(H.DRAFT, seed, who, { cap: 30, onFrame(sim, bot: any) {
+  if (!done) { done = true; sim.stand(fl.x + 40, fl.y); (sim.e as any).checkpoint = { x: fl.x + 40, y: fl.y }; bot.prog.relocate(sim.p); }
+  if (sim.t > 3 && sim.t < 12) rows.push(`${sim.t.toFixed(2)} x${Math.round(sim.p.x)} y${Math.round(sim.p.y)}${sim.p.grounded ? 'g' : ''}${sim.p.climbing ? 'c' : ''} vx${Math.round(sim.p.vx)} last${bot.lastSteer} lift${bot.liftDir} rel${bot.releaseLeft} drift${(bot.driftUntil - sim.t).toFixed(2)} trav${(bot.travelUntil - sim.t).toFixed(2)} bait${bot.bait ? 1 : 0}`);
+} });
+console.log('end', r.end, 'harms', JSON.stringify(r.harms.map((h) => [h.kind, h.x, h.t])));
+console.log(rows.join('\n'));
