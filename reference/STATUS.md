@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:44 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:45 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -113,6 +113,10 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     played by the lead to the exit both ways) IS 0.10.7's game: no republish needed. 0.10.7 READY FOR MATT'S "push" (told 11:43 AM).
     RULED: t-eng-33k's owed CI is NOT a separate job (candidate.yml runs on push only, and a lane would be a 5th); the next release's
     candidate run covers it. The lanes keep [skip ci] until the deploy after Matt's merge is done (deploy.yml needs the runners).
+    11:45 REL-33: PR-BODY.md pushed, tip ad36ad591 [skip ci] (0 files outside its folder, CHECKED). 11:45 AM the lead read it whole: no model
+    name or private detail; one line corrected in the posted copy (the lead's play was CHECKED, built files before the 9:56 publish);
+    this session's attribution. Final text: scratchpad PR-BODY-final.md. ON "push": gh api POST pulls, base main, head release-0.10.7,
+    draft false, title "Release 0.10.7: a new World 3 stage, Footprints in a Circle (3-3)"; check mergeable_state clean; link to Matt.
     THE RETRO'S ONE CHANGE (seed lists split): longest seed shard 27.7 min (was 72-100 in one job); the run 61 min wall with contention:
     KEPT.
     9:13 AM REHEARSAL on 8d6bb7ddd (REPORTED): one red only, the petal gap (test (3): 861/862). Green so far: gates, drawcheck, paintcheck
