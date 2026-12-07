@@ -77,6 +77,13 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   bots, list, lock, drawcheck, reshoot. 33E meanwhile shoots 3-3's real level upright (floor place while following; the toy's floor sat
   at 0.56 with rock under). Run 47718974254 (c758ecb8e) is the one FINAL for 33D+33E. The lead tried to cancel the superseded runs
   (33D's 47716115085, 33G's 47719692084) to free GitHub's ~20 runners: refused by the session's permission check; left running.
+  7:14 PM: 33G pushed 5cf682a3d (REPORTED): lines laid, its test 14/14 green incl. a played test; the 57-file list's 13 new reds fixed in
+  3-3's data or scoped like DIRECT-32. Two rulings: (A) stageQuality.test.ts:39 (3-3 typical 99 s < 125) and rollGuard.test.ts:42
+  (quick 65 s < 120): the time MODELS walk its floor and ignore the giant (bots: 161-335 s). Not scoped out, not padded: ENG-33F (same
+  engine session, brief eng-33f.txt, base c758ecb8e, branch t-eng-33f; code 8:15, proof 8:45, hard stop 9:30 PM): over each gait stretch
+  the models take the giant's scripted time as a floor; every other stage's times byte-identical. 33G merges t-eng-33f before its last
+  push. (B) old rolled 3-3 purge tests (w3Level.test :279/:295, qaW123.test :218): built with the old objective given explicitly, as
+  DIRECT-32 did for 3-2; kept, not retired.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
