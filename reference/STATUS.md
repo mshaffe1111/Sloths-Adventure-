@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 7:36 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 7:39 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sunday night's full log: `reference/archive/status/2026-12-06-night.md`. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -49,6 +49,11 @@ Sunday night's full log: `reference/archive/status/2026-12-06-night.md`. Saturda
   sloth"; 0 hits/knocks. Reads as waiting for him (a held step; the flat stand-in until the painted giant).
 - 33S2's data had no CI run (its head was a [skip ci] logs commit): told to push its 89f81a1e3 merge WITHOUT [skip ci]. Its 5 paint ids
   CHECKED off paintcheck.known.json; its level33.ts diff CHECKED data only. Check-in re-armed for 8:05.
+- 7:39 AM: LANES 3 of 4: DIRECT-33S2, ENG-33K (on call), REL-33 session_01FhBbYNsnVYeNjsit3kqNV4 (Opus xhigh, brief
+  briefs-1207/rel-33.txt; release-0.10.7 = main 2c2a49d65 + t-eng-split31 ab163dea3 now; t-direct-33s final on GO-2; report by 1 PM).
+  CHECKED in a trial merge: one conflict, gates.yml (the split's rolled matrix vs 33S's added gaitBots.test.ts) -> the split's file +
+  gaitBots as a rolled.units.json unit. Trial test-link build in that shape (scratchpad link33): 417 files, 6.7 s; against the live
+  link 10 files to send, 9 to remove (9.6 MB): one publish call.
 - Started 7:01 AM. LANES 2 of 4: DIRECT-33S2 (brief direct33s2.txt; FINAL 8:45, hard stop 9:15) and ENG-33K (ENG-33L's closing-dark
   test + a timecheck fix, push ~7:25). Next check-in 7:35 AM (send_later).
 - Overnight CI, CHECKED by the lead (gh api): 33H ba1082a1e SUCCESS; 33J/33L 02c979def SUCCESS; 33I cb9795b77 SUCCESS. 33K 0c841e96
