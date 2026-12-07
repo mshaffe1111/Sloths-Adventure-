@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 12:30 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 12:36 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -127,6 +127,11 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     12:30 PM: fix inside the snap branch / snapGo only: on a stone about to bite with no hop in time, step back onto the safe floor
     behind if within a step; toy red/green; snapRide + snapperBonk + snapperTaught, other verdicts unchanged. snapGo:6120's middle-vs-p.x
     mismatch: written up, not changed in this job.
+    12:36 (REPORTED): snapRide:41 FIXED 9a8b85677 (snapBack: step back onto the quiet floor behind; toy 3/3 bitten -> 0/3; snapRide +
+    snapperBonk + snapperTaught 38/38). Group A 4/4: wheelRide:26 = an off-by-one in (c) itself: padSteer records a steer a frame after
+    the pad registers it, so a let-go on the first frame after a finished travel pressed the old way. RULED 12:36 PM: (A) now: fix the cause
+    (padSteer recorded the frame the pad gets it), the conditional only if the frame order forbids it; new toy case red/green; slip and
+    travel toys unchanged; calibration + 47 files + lock re-run; push 4:30.
   - REL-33 (session_01FhBbYNsnVYeNjsit3kqNV4, Opus xhigh, brief briefs-1207/rel-33.txt): release-0.10.7 FROZEN 8:54 AM at 8d6bb7ddd
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in
