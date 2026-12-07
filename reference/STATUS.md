@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-06, closed 10:08 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 7:04 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sunday night's full log: `reference/archive/status/2026-12-06-night.md`. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -22,6 +22,15 @@ Sunday night's full log: `reference/archive/status/2026-12-06-night.md`. Saturda
 - MON 12-07 BY 10 AM ET: 3-3 ON MATT'S TEST LINK, the lead plays it to the exit first (Normal and Easy, upright and sideways).
 - MON 6 PM ET: the decision point, 3-3 ready for his "push".
 - The lead starts again at 7:00 AM ET Mon (scheduled wake); told Matt 9:46 PM: a later start puts 10 AM at risk.
+
+## Monday morning (7:04 AM)
+- Started 7:01 AM. LANES 2 of 4: DIRECT-33S2 (brief direct33s2.txt; FINAL 8:45, hard stop 9:15) and ENG-33K (ENG-33L's closing-dark
+  test + a timecheck fix, push ~7:25). Next check-in 7:35 AM (send_later).
+- Overnight CI, CHECKED by the lead (gh api): 33H ba1082a1e SUCCESS; 33J/33L 02c979def SUCCESS; 33I cb9795b77 SUCCESS. 33K 0c841e96
+  FAILURE, gates/gates only: timecheck, ENG-33I/REPORT.md:3 "10:25 PM" typed ahead in a 9:56 PM commit -> 33K fixes the line (not the
+  check). 33S cbc822c62 FAILURE: paintcheck(1) "5 fixed ids still listed" (3-3|moss_stone h52 pillar, h60 ground, h70 step, h80
+  ground, h80 step: the old 3-3's) -> 33S takes them off paintcheck.known.json; test(3) = the CHILD played test before the bot fix.
+  33G bd9ff2776 FAILURE: the same paintcheck + its named red (fallback only).
 
 ## Where the line stands (closed Sun night)
 - LIVE: 0.10.6 "Down into the dark" (3-1 + 3-2), APK v0.10.6-51 on Releases (CHECKED Sat).
