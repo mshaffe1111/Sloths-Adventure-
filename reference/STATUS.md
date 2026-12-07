@@ -30,8 +30,8 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   1. ENG-33C session_01FhBbYJpdNyuQHWv4gSem1g (Fable 5.2 high), t-eng-33c from t-eng-33b cd75daf6d: main 2c2a49d65 merged in (4
      known conflicts: glow x3 = main's shipped fix; gates.yml = both), the full set on GitHub (candidate.yml), "HOW 3-3 USES THE
      PIECES" page, frozen. Merge pushed by 6:30; checkpoint (all but seedlists green) ~7:15; final ~8:30; hard stop 9:00 PM.
-  2. ENG-SPLIT31 session_01FhBbYMQcLhLWUqPJ7T8ShY (Fable 5.2 high), t-eng-split31 from main: a slow list's --check in parts across
-     shards, every seed once, no seedlists job over 40 min, cap set from measurements. Code pushed 6:45; green ~8:00; hard stop 8:30.
+  2. ENG-SPLIT31 session_01FhBbYMQcLhLWUqPJ7T8ShY (Fable 5.2 high), t-eng-split31 from main: DONE 7:22 PM (proven head 50d22751b,
+     run 47715722105 20/20). Now ENG-SPLITROLLED on the same branch (FINAL 9:30, hard stop 10:00 PM).
   5:41 PM check (CHECKED): 33C's merge 34c13cfa0 pushed 5:13 (ahead of 6:30), run 47708853264 every finished job green (3-1's list,
   4 test shards and rolled still running), its pieces page written; SPLIT31's code pushed 5:31 (b5adaf8d8, 8fbcea52b; read by the lead:
   each part checks its seeds by the same per-seed rules, the whole-list checks once in part 1, a plan that misses a seed exits 1), its
@@ -89,6 +89,11 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   still lays FOUR giants, and "under" walks the other way (a chain is one way only). RULINGS to 33G: beat 8's threads ~400 px apart (one
   in view at each stop); same-way stretches one body; a change of way only never seen (never two giants on screen, both shapes, held
   by a played test), else STOP and name "a turn-round within a chain" for the engine line; its 5-line body plan to the lead first.
+  7:24 PM: ENG-SPLIT31 FINAL ACCEPTED: run 47715722105 success 20/20 on 50d22751b (CHECKED by the lead, gh api): seedlists 14-26 min
+  (were 73-100), 3-1 in 4 parts, cap 180 -> 50. 2 h 13 min. Found, not its: rolled 45.6 of 60 min (76%; x1.38 = 63 > 80% of cap);
+  CI_LIST_MINUTES carry the measuring runner's speed (0.65x-1.6x); release.md 4b's command (updated by the lead, 001512105). NEXT for that
+  session: ENG-SPLITROLLED (rolled in parts on a matrix, every test once, cap from measurement; same branch; code 8:15, FINAL 9:30,
+  hard stop 10:00 PM). Its words-only push started run 47721973644 (no [skip ci]): its next push cancels it.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
