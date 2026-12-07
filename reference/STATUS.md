@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 12:24 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 12:26 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -112,6 +112,10 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     every bot on every stage; the lock cannot see it (no layout moves). RULED 12:24 PM (A): c7a1c1f2 pushed as safe-keeping, NOT mergeable;
     12:30-4:30 GROUP A only, each a verdict (a real thumb fails too: a stage finding, stage untouched; or the plan leaned on the old
     press: plan fix + toy red/green); B and C = the follow-on job at the SAME bars. Push after each verdict (the limit warning).
+    12:26 ENG-THUMB-2 (REPORTED): fae568666 = the safe-keeping head (REPORT.md names all 14, NOT MERGEABLE). Group A 1/4: darkBots:220 is
+    NOT a bot break: on base the adult reaches the stop at 39.93 s of a 40 s cap (0.07 s slack); the new thumb is 0.34 s later; with a
+    50 s probe he stops, waits for the rim, goes on, both heads (d5734c10e, report + probe only). RULED 12:26 PM: kind C, the follow-on job,
+    same rule as the lure toys (start nearer the moment, never widen the cap).
   - REL-33 (session_01FhBbYNsnVYeNjsit3kqNV4, Opus xhigh, brief briefs-1207/rel-33.txt): release-0.10.7 FROZEN 8:54 AM at 8d6bb7ddd
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in
