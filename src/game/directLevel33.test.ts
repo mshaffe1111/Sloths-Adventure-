@@ -52,9 +52,9 @@ test('the registry: 3-3 is its hand-made file on both settings, the same stage o
   assert.equal(directStage({ ...cfg('3-3'), secret: true } as never, 'normal'), undefined);
 });
 
-test("Matt's words, verbatim (the lead's ruling 6:56 PM 12-06: all six of the board's lines), each laid once where the file puts it, as its kind; the sixth (after 3 misses) is not laid: no piece says a line on a miss count", () => {
+test("Matt's words, verbatim (the lead's ruling 6:56 PM 12-06: all six of the board's lines; the rule in Matt's words, his pick 12:56 PM 12-07, in place of the threads line, ENG-33Q), each laid once where the file puts it, as its kind; the rule is said again on his put-backs by every giant (GaitDef.remind); the miss line is not laid", () => {
   assert.deepEqual({ ...LINES_33 }, {
-    threads: 'Look. When it walks, the threads swing.',
+    rule: 'When it walks, we walk. When it stops, we freeze.',
     warm: "I'm not hiding. I'm keeping you warm.",
     bigger: "It's bigger with my eyes open. I checked.",
     wall: "It's packed solid. We'd need something really, really heavy.",
@@ -68,7 +68,9 @@ test("Matt's words, verbatim (the lead's ruling 6:56 PM 12-06: all six of the bo
     assert.deepEqual(said.map((x) => x.text).sort(), Object.values(LINES_33).sort(), `${s}: the lines laid`);
     const at = (t: string) => said.find((x) => x.text === t)!;
     // (where: the rule taught on the ledge before it sets off (2250) and before the drop (2300); the wall explained before the closing's stand; the reveal after it)
-    assert.ok(at(LINES_33.threads).teach && at(LINES_33.threads).x < STRETCH.follow.from && at(LINES_33.threads).x > 1300, 'the rule, taught on the ledge');
+    assert.ok(at(LINES_33.rule).teach && at(LINES_33.rule).warn && at(LINES_33.rule).x < STRETCH.follow.from && at(LINES_33.rule).x > 1300, 'the rule, taught on the ledge, a must on every setting');
+    assert.ok(!said.some((x) => /threads swing/.test(x.text)), `${s}: the threads line has left 3-3`);
+    assert.deepEqual(gaits(s).map((g) => g.remind), gaits(s).map(() => LINES_33.rule), `${s}: every stretch of the giant says the rule again on his put-backs`);
     assert.ok(at(LINES_33.wall).teach && at(LINES_33.wall).x < CLOSE.from, 'the wall, before the closing');
     assert.deepEqual([at(LINES_33.warm).story, at(LINES_33.bigger).story, at(LINES_33.sloth).story, at(LINES_33.family).story], ['Dot', 'Dot', 'Dot', 'Pokey']);
     assert.ok(at(LINES_33.sloth).x > CLOSE.wallX + CLOSE.wallW && at(LINES_33.family).x > at(LINES_33.sloth).x && EXIT_X - at(LINES_33.family).x >= 700, 'the reveal past the wall (only after the stamp), with room to read before the shrine');

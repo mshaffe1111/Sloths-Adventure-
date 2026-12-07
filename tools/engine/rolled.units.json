@@ -58,6 +58,7 @@
     {"test": "tools/engine/sideWall.test.ts", "minutes": 0.1},
     {"test": "tools/inspect/tempoToys.test.ts", "minutes": 0.1},
     {"test": "tools/inspect/gaitBots.test.ts", "minutes": 0.5},
+    {"test": "tools/inspect/gaitLearn.test.ts", "minutes": 2},
     {"test": "tools/inspect/tierBots.test.ts", "minutes": 4.8},
     {"test": "tools/engine/rolledplan.test.ts", "minutes": 0.5},
     {"id": "tipwalk", "run": "npx tsx tools/engine/tipwalk.ts --layouts 4", "minutes": 0.6},
