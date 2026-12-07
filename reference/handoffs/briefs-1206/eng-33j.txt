@@ -1,0 +1,32 @@
+ENG-33J: a giant comes out of the dark and goes back into it. Written by the lead 7:47 PM ET Sun 12-06. Engine-fable (Fable 5.2 high).
+Sloths Rainforest Adventures: Matt's phone-first side-scrolling sloth platformer. Read reference/RULES.md and reference/cards/engine.md
+(on ccr-30301e37-pzupmq), then this brief. Nothing else unless the build needs it.
+WHY: 3-3 "In Its Footsteps" (a giant ground sloth, gentle and blind, walking a circle in a dark cave; the board: reference/design/v2/3-3.md
+on t-board-33, Pitch 2: "The giant walks out of earshot around its circle" ... "The giant's circle brings it walking back toward Pokey"
+... "The giant comes back too"). The piece cannot change its way within one body (a chain is one way), so the level lays bodies: one that
+walks right, one that walks toward him, the closing. DIRECT-33G found (t-direct-33g, CHECKED by a played debug run): (1) a body past its
+last `to` walks to its path's end and STAYS DRAWN there for good (standing, or asleep with `sleeps`): nothing removes it, so he must walk
+past a standing giant, which breaks the level's one rule (move when it moves, be still when it stops); (2) a WAITING body is drawn from the
+level's start, so the next body stands in view before its moment. Together: the player sees several giants, never "one giant walking its
+circle".
+BASE: 32bbd5a74 (t-eng-33f's frozen code head: the giant pieces ENG-33B..F). BRANCH: t-eng-33j (new). Never force-push.
+FIRST (15 min): read gait.ts (GaitDef, `then`, the lay's refusals), pieces/gaitPiece.ts, gaitDraw.ts, reference/qa-reports/ENG-33D/PIECES.md
+on t-eng-33f; send the lead file:lines of where a body is drawn before its first stretch and after its last, and your plan in 5 lines.
+THE JOB (the piece, any giant, no stage id; level data says it per Giant row, e.g. `fromDark` / `intoDark`, your names):
+1. A body that comes out of the dark is not drawn, casts no shadow, lays no print, listens to nothing and stamps no one until it walks in;
+   it walks in from outside every view.
+2. A body that goes into the dark walks on past its last stretch and is GONE for good once out of every view (not drawn, no shadow, no
+   listening, no stamp, no sound).
+3. NEVER seen popping: on the frame a body appears or goes, its whole drawn box is outside the view (upright and sideways, at any
+   pull-out), or it fades with the cave's dark: your choice, proven.
+4. Rows that say neither are exactly as today (the toy rows, ENG-33C..F's tests unchanged).
+THE BAR: red first on the base (a toy row: a body past its end still drawn / a waiting body drawn early); green after; a played test, the
+real engine and camera, both shapes, Normal and Easy, castBots tiers: giants in view never more than 1 across two bodies handing over,
+and no appear/go frame with the body's box in view; lock vs 34c13cfa0: 102/102 unchanged; drawcheck the toy rows alone, both ways; the
+gait files' whole tests and their importers; tsc; generalitycheck; plants red. PIECES.md: how a level lays it.
+Report reference/qa-reports/ENG-33J/REPORT.md, one page, CHECKED/REPORTED on every line, times from TZ=America/New_York date, cost.
+TIMES: plan by 8:15 PM; code pushed by 9:00 PM; local proof by 9:45 PM; hard stop 10:30 PM. Then the GitHub candidate run on the branch.
+Another builder (ENG-33H then ENG-33I, the closing nose to nose) works in the same files after you on t-eng-33h / t-eng-33i: keep your
+change small and in the presence of a body; tell the lead any file you must touch outside gait.ts / gaitPiece.ts / gaitDraw.ts.
+CHECKPOINTS to the lead (session_01FhBbYNaMzqjyr4Y3Ldjhke): the plan; code pushed; local proof; FINAL. Read your queue after each.
+Long runs in the background; no foreground wait over 4 minutes. Every docs-only push carries [skip ci].
