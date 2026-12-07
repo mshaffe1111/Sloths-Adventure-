@@ -188,6 +188,12 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   Lead CHECKED the log and the diff's file list. Local proof still due 10:36 PM. DIRECT-33G told to push its spacing head now.
   DIRECT-33S STARTED 9:06 PM (session_01FhBbYNoJNXCjGA2KTvAKBm, Opus 5.5 high, content; brief direct33s.txt at de6f6a78a): budget to
   ~11:07 PM, hard stop ~12:07 AM. LANES 4 of 4: ENG-33J (FINAL pending), ENG-33I (proof), DIRECT-33G (last push), DIRECT-33S.
+  9:13 PM CHECK-IN: CI CHECKED by the lead (gh api): 47721662425 (33D+E+F FINAL, t-eng-33f 32bbd5a74) SUCCESS 19/19 (seedlists(1) 78 min,
+  the old unsplit list); 47723775933 (SPLITROLLED, t-eng-split31 6c49f80b1) SUCCESS 29/29, seed list parts max 23 min, test shards
+  max 38.1 min (no timeout: follow-up). Queued: 47730748829 (33H), 47732745045 (33J), 47733212686 (33I), 47733922193 (33G fallback).
+  DIRECT-33G pushed the fallback 3-3 at 9:12 (bd9ff2776: 33H merged, reveal spacing); its list count follows. DIRECT-33S (a) in at
+  9:10, accepted 9:11: body 2 from 11910, the nose closing from 14000 (mark 14700, wall 15624), Dot 15770, shrine 17720, width ~18,100;
+  ruled: no merge of 33G's later push, every tier >= 2:00, the hold measured 6 s / 4 s. Next check-in 9:42 PM (trig_01ELjaAsaLFgCNSQvLTKjNdk).
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
