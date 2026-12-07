@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 7:39 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 8:06 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sunday night's full log: `reference/archive/status/2026-12-06-night.md`. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -54,6 +54,16 @@ Sunday night's full log: `reference/archive/status/2026-12-06-night.md`. Saturda
   CHECKED in a trial merge: one conflict, gates.yml (the split's rolled matrix vs 33S's added gaitBots.test.ts) -> the split's file +
   gaitBots as a rolled.units.json unit. Trial test-link build in that shape (scratchpad link33): 417 files, 6.7 s; against the live
   link 10 files to send, 9 to remove (9.6 MB): one publish call.
+- 8:04 REL-33 (REPORTED): merge 1 clean, registrycheck + tsc pass, lock main vs merge 1 byte-identical (102/102); release-0.10.7
+  f7c6f8526 pushed [skip ci] (tree = ab163dea3, already green). It refuses merge 2 unless 89f81a1e3 is an ancestor (CHECKED it then
+  was not; 33S2 merged it at 8:06).
+- 8:07 DIRECT-33S2 (REPORTED): t-direct-33s 99ba833f7 = data b66449a3 + 89f81a1e3 (CHECKED: holds it; its code = my play tree, 0
+  diff lines). Level test 16/16 (reveal 14/14), castBots 40/40 every tier both settings, giant counts zero, lock 101/102 (3-3 only),
+  drawcheck + paintcheck 1/3 PASS, sayspage x4, 80 stills incl. the giant standing 8 s for him. Its merge went up under a [skip ci]
+  commit (no branch CI; the release branch runs the full set). Its rough spot: the reveal flag 30 px past Dot's line ("CHECKPOINT!"
+  and Easy's heart pop during the reveal; seen in the lead's stills too). RULED 8:06 AM: move it (data) past Pokey's line; no flag, heart
+  or checkpoint text on screen during either reveal line. NEW FINAL 8:45 without [skip ci]; REL-33's GO-2 waits for that hash.
+- ENG-33M's run 47820904473 (89f81a1e3): 16 success, 3 running (8:06 AM). Check-in re-armed 8:36.
 - Started 7:01 AM. LANES 2 of 4: DIRECT-33S2 (brief direct33s2.txt; FINAL 8:45, hard stop 9:15) and ENG-33K (ENG-33L's closing-dark
   test + a timecheck fix, push ~7:25). Next check-in 7:35 AM (send_later).
 - Overnight CI, CHECKED by the lead (gh api): 33H ba1082a1e SUCCESS; 33J/33L 02c979def SUCCESS; 33I cb9795b77 SUCCESS. 33K 0c841e96
