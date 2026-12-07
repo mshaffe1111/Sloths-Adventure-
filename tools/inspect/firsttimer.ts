@@ -1439,7 +1439,7 @@ export function hopFlight(q: Platform, at: (t: number) => number, x: number, y: 
       if (steer === 0 && th.last !== 0 && !press && !(th.once && th.armed)) {
         th.releaseLeft = w.release[k];
         th.armed = true;
-        th.lift = th.pad ?? th.last;
+        th.lift = age >= th.travel && age >= th.slip ? th.last : th.pad ?? th.last;
       }
       if (steer !== 0) {
         th.releaseLeft = 0;
@@ -6057,7 +6057,7 @@ export class FirstTimerRun {
     }
     // (the lift-off's way: the steer the pad has now (a let-go now arms it so), or, a lift-off armed and still to press, the way it was
     //  armed: liftDir; none reached the pad, none pressed)
-    const way = this.lastSteer !== 0 ? this.padSteer : this.liftDir;
+    const way = this.lastSteer !== 0 ? (t >= this.travelUntil && t >= this.driftUntil ? this.lastSteer : this.padSteer) : this.liftDir;
     const stood = onRun ? ran : way === 0 ? fly(dir, 0) : fly(way, late);
     const x0 = stood.x, v0 = stood.vx;
     const lead = dir * (edgeX - x0);
@@ -6606,7 +6606,12 @@ export class FirstTimerRun {
       const n = Math.max(lo, Math.min(hi, Math.round(Math.exp(gauss(this.r, who.release)))));
       this.releaseLeft = pre ? pre.release[k] : n;
       this.releaseArmed = true;
-      this.liftDir = this.padSteer;
+      // (the pad's last steer; or, with no travel or slip running now, the steer he was holding: his thumb is ON that pad. The case no
+      //  frame order can record (the lead's ruling 12:36 PM ET allows this conditional for it): a turn's travel that ends between frames
+      //  with the let-go on the very next frame; no frame ever pressed the travel's target, yet the thumb is on it when it lifts.
+      //  ENG-THUMB, wheelRide's sparse middle Easy v1: the turn to brake ended at 9.01, he let go at 9.03, padSteer still read the
+      //  jump's LEFT and the lift-off ran him out of his bucket)
+      this.liftDir = t >= this.travelUntil && t >= this.driftUntil ? this.lastSteer : this.padSteer;
     }
     if (steer !== 0) {
       this.releaseLeft = 0;
