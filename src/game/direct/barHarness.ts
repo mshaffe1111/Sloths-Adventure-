@@ -47,7 +47,7 @@ export const BAR = {
   /** where each liana stretch's near floor ends (x) */
   edges: [1000, 2000],
   drips: [3000, 3600],
-  caps: { x: 4300, w: 110, gap: 90, n: 3 },
+  caps: { x: 4300, w: 130, gap: 70, n: 3, drop: 34 },
   exit: 5900,
 } as const;
 
@@ -83,7 +83,7 @@ export function barToyLayout(setting: Setting, o: BarToyOpts = {}): DirectLayout
       { name: 'C the drips', x0: 2700, x1: 3900, drips: BAR.drips.map((x, i) => ({ x, top: y - 360, land: y, clock: DRIP_CLOCK.id, ...(i ? { shift: 4 * B } : {}), cost })) },
       {
         name: 'D the caps', x0: 3900, x1: 5000,
-        caps: capsX.map((x) => ({ x, y, w: BAR.caps.w, clock: CAP_CLOCK.id })),
+        caps: capsX.map((x) => ({ x, y: y + BAR.caps.drop, w: BAR.caps.w, clock: CAP_CLOCK.id })),
         floors: [{ x0: capsTo, x1: BAR.width, y }],
         softWater: soft(capsFrom, capsTo, capsFrom - 120),
       },
