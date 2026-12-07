@@ -1,0 +1,17 @@
+DIRECT-33S3 (the 3-3 builder, same session; Opus 5.5 high). Sent 8:58 AM ET Mon 12-07 by the lead. Clock: push by 9:40 AM, hard stop 9:55 AM.
+
+THE RED (CHECKED by the lead; CI 47832506735 test (3) on t-direct-33s 289a5417c, and reproduced in the lead's tree):
+  src/game/petals.test.ts "spread out (Matt, 2026-10-30)": '3-3: 2140 px from 11950'. The bar is 2 x 840 + 400 = 2,080 px.
+  The stretch: the petal at 11950 to the one at REVEAL.pokey + 500 (14090). Your data, not the engine; the test stays as written.
+
+THE JOB (data only, src/game/direct/level33.ts):
+  Close that stretch to under 2,080 px with room to spare (aim <= 1,900). Your call where: one petal on the walk out behind the giant
+  (between the closing and the wall), or the post-reveal petals pulled in. Keep: no checkpoint pop while either reveal card is up;
+  27 petals' count is yours to keep or change by one; levels.test flag gaps; PIECES 1d's quiet floor before the shrine.
+  A petal must not draw him onto a shadowed print or under the closing's feet before its walk-off (look at your stills).
+
+THE BAR (on the new head, before you push):
+  npx tsc --noEmit -p . ; the whole files: petals.test.ts, levels.test.ts, directLevel33.test.ts; castBots on 3-3 seeds 1-40 both
+  settings every tier (0 hits); the lock (3-3 only); then the whole affected list of the files you touched. Push to t-direct-33s
+  WITHOUT [skip ci]. Report: the hash, the gap now, each check's count, what you did NOT run.
+  Then REL-33 re-merges your head into release-0.10.7 and re-freezes. Nothing else changes in the level.
