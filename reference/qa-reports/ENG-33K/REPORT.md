@@ -2,6 +2,8 @@
 
 Engine builder ENG-33K. Start 9:25 PM ET Sun 12-06 (TZ date). Head: `t-eng-33k` = origin/t-eng-33i `cb9795b77` + two commits
 (`4d85fc5a` the red test alone, `3eaf0058` the fix and its plant). Every line below is CHECKED by me unless it says REPORTED.
+The pushed branch then merges origin/t-eng-33i `d397d24e` (three docs-only commits after cb9795b77: `git diff cb9795b77 d397d24e --
+src tools package.json` is empty, CHECKED), so the code the proof ran on (3eaf0058) is the code of the branch's head.
 
 ## NEXT STEP
 Nothing of the bar is left open. One thing waits on the lead: the inherited spared misses (CHILD Normal seeds 10 and 23, the FIRST
