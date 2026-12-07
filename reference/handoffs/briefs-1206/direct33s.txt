@@ -1,0 +1,37 @@
+DIRECT-33S: 3-3 "In Its Footsteps", the switch to the finished giant pieces, as data, clock on. Written by the lead 8:56 PM ET Sun 12-06.
+Sloths Rainforest Adventures is Matt's phone-first side-scrolling sloth platformer. 3-3 was laid by DIRECT-33G (t-direct-33g, head
+d96989c75, code 220035490; its report reference/qa-reports/DIRECT-33G/REPORT.md, "EXACT NEXT STEP"). While it was laid, the engine line
+built the pieces it lacked: ENG-33H (a stage's own story lines reach the bubble), ENG-33J (a giant comes out of the dark and goes back
+into it: `fromDark` / `intoDark`; no foot lands on a print whose shadow has not shown its full lead), ENG-33I (the closing nose to nose:
+`nose: true`, he waits at the circle's middle, its head over him, it walks on over him). t-eng-33i holds all three (and 33D/E/F).
+You switch 3-3 onto them: DATA ONLY. Budget 2 hours; hard stop at 3.
+READ FIRST, nothing else unless the build needs it:
+1. `git fetch origin ccr-30301e37-pzupmq && git show FETCH_HEAD:reference/RULES.md` and `git show FETCH_HEAD:reference/cards/level.md`.
+2. t-direct-33g's REPORT.md (DIRECT-33G) whole; src/game/direct/level33.ts; src/game/directLevel33.test.ts.
+3. On t-eng-33i: reference/qa-reports/ENG-33D/PIECES.md (how a level lays each piece: section 1d the reveal spacing, the dark section,
+   the nose closing) and the three reports ENG-33H, ENG-33J, ENG-33I.
+4. The board's beats (only if you need them): `git show origin/t-board-33:reference/design/v2/3-3.md`, Pitch 2.
+BASE: t-direct-33g d96989c75; merge origin/t-eng-33i (its code head as the lead names it). BRANCH: t-direct-33s (new). Never force-push.
+THE JOB (level33.ts and its test; nothing in the engine: an engine fault STOPS you and goes to the lead in one line):
+1. ONE GIANT WALKING ITS CIRCLE: body 1 goes into the dark (drop the fallback `sleeps` at its end; the breather's lying rest stays);
+   body 2 comes out of the dark toward him and goes back into it; body 3 is the closing that comes from behind him (`fromDark`,
+   `nose: true`). Shrink the 2,000+ px spacing and the ~3,000 px corridor to what the pieces now need (PIECES.md); one giant in view at
+   any time, held by the played test, both settings, both screen shapes.
+2. NOSE TO NOSE: he waits at the mark at the circle's middle; the hold 6 s Normal / 4 s Easy with its head over him; the threads wake;
+   the sniff; it walks on over him; its last stamp breaks the wall; he follows its prints out.
+3. THE REVEAL: Dot's "Pokey... it's a sloth. A really, really big sloth." right past the broken wall, Pokey's "Standing still runs in
+   the family." laid just after it (it follows as a scene), then 1,600-2,400 px of quiet floor to the shrine (PIECES.md 1d: Pokey's
+   card comes ~7 s after Dot's). Matt's words verbatim (LINES_33); never a line of your own.
+4. The one red from DIRECT-33G (the middle Normal bot's foot after the wake) should go green with ENG-33J's fix; if it does not, stop
+   and tell the lead with the trace. Never loosen a test.
+THE BAR (the level card, plus): castBots 3-3 seeds 1-40 both settings: every tier 40/40, none under 2:00, 0 hits; the giant's counts
+(0 misses, 0 stamps, 0 feet, wall broken every run); directLevel33.test.ts ALL green including its played tests; the affected list
+(DIRECT-33G's 66 files + the merged engine tests); tsc; the lock vs 34c13cfa0's record: only 3-3 moved; drawcheck 3-3 ALONE both ways;
+tools/engine/sayspage.mjs on 3-3, every setting: every laid line on the card; stills of every beat 390x844 and 844x390 from the real game,
+including the hold nose to nose upright (his face, its head) and the reveal cards. The giant is still CODE-DRAWN (stand-in shapes): say so.
+REPORT: reference/qa-reports/DIRECT-33S/REPORT.md, one page; start and end from `TZ=America/New_York date`; hours; cost (get_session).
+CHECKPOINTS to the lead (session_01FhBbYNaMzqjyr4Y3Ldjhke), each with evidence, then keep going: (a) 20 min: the merge done, the bodies'
+plan in 5 lines (x ranges, flags); (b) whole level playable with the new bodies, the bots' counts line; (c) final, with how to serve it.
+READ YOUR MESSAGE QUEUE after every checkpoint and before every long run (DIRECT-33G lost 80 minutes not reading it). Long runs in the
+background, log ending 'EXIT n'; never a foreground wait over 4 minutes. Docs-only pushes carry [skip ci]; ONE code push when green.
+Every claim says CHECKED (how) or REPORTED. Nothing from another game's name, characters, art or layout appears anywhere.
