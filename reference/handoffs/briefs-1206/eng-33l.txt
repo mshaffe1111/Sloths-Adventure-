@@ -1,0 +1,19 @@
+ENG-33L: a body that walks into the dark his way GOES even when he follows it (a fault in ENG-33J's `intoDark`, found by DIRECT-33S).
+Written by the lead 9:27 PM ET Sun 12-06. WHO: the ENG-33J builder (session_01FhBbYLiDihMisxB8utP3hc), on t-eng-33j (its own piece).
+THE FAULT (REPORTED by DIRECT-33S, two runs): a player who keeps FOLLOWING a body that walks into the dark his way (what 3-3 teaches:
+move while it moves) keeps it in view, so it never goes; the next body's stretch is skipped and the body walks on through the
+closing's unbroken wall. (1) headless, tools/inspect/_trail33s.ts on t-direct-33s (real camera, sideways, Normal; he walks only while
+body 1 walks, 200 px behind its hindmost foot): at 150 s he is at 12170, past body 2's `from` 11910, body 1 `home` and seen the whole
+way, body 2 still `wait`. (2) the real page (upright, Normal, 150 px/s): body 1 home@16136, he at 15303, wall 15624 unbroken.
+THE RULING (the lead): a body going into the dark his way goes INTO THE DARK, seen: past its path's end it walks on a few strides
+and the dark closes over it (it dims to the cave's black over 1.5-2 s while it walks, its footfalls fading with it), then it is gone
+for good. It never pops (no frame where it is drawn whole and then not), never crosses the next body's `from`, a `wall`, or the
+shrine, whatever he does. A body he lets go (stands, runs on under it) goes as now. The lay refuses a row where the fade cannot finish
+before the next body's `from` (in words). The dark you draw is the stage's own (World 3's night), no new art.
+THE BAR: RED first on the base 54f5df9a7 (a played follower on the dark toy row: he walks only while it walks, 150-250 px behind its
+hindmost foot) and green after; the played follower both shapes, Normal and Easy: the body goes, the next one comes and is seen, the
+closing's wall breaks, the follower reaches 'shrine', never two in view, no pop; your 12 played runs and gaitDark.test whole; bots
+7/7; gaitBots.test whole; the giant's test files whole; tsc; generalitycheck; plants red; lock twice vs 34c13cfa0; drawcheck alone
+both ways on the dark row; stills of the fade (three frames) both shapes. One code push to t-eng-33j.
+TIME: after the ENG-33K patch is sent. Code ~45 min, local proof ~1 h 15 min, hard stop 1 h 45 min from your start. Checkpoints: (a)
+15 min: where it lives (file:lines) and the red test; (b) code pushed; (c) FINAL. Times from `TZ=America/New_York date`.
