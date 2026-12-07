@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 8:59 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 9:07 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -36,6 +36,11 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     lost at the exit (Pokey's card on Skip tips / Easy Help for fast players). First: what happens now to a queued line at the door;
     then a small engine-wide cure. On t-eng-33k from 89f81a1e3. Push by 10:30, hard stop 11:00. ~10:45 the lead rules: into 0.10.7 (a new
     freeze + the checks it can affect) or the next release.
+    9:07 AM FIRST REPORT (REPORTED; its new page tool tools/engine/doorpage.mjs, the real page): NOW a fast player loses Pokey's line
+    4 of 4 (Normal Tips/Skip tips, Easy Help/Skip tips): a queued line is DROPPED at the clear, a line that is up is CUT (Dot's up 0.3-2.8
+    s of 6.0). CURE ACCEPTED: at the open door the clear waits while a line the stage's data laid is owed (nothing hurts him; a tap ends
+    it; 20 s cap; time taken at the door; headless runs never wait). Harshest case 11-12 s at the door: ACCEPTED (the card is up, a tap
+    ends it). Added to its bar: THE REACH (every stage where the wait triggers for the fastest tier, longest wait each).
 - CI CHECKED 8:57: ENG-33M 47820904473 (t-eng-33k 89f81a1e3) SUCCESS 19/19. t-direct-33s 47832506735: 10 ok, test (3) FAILED (the
   petal gap; 861 pass, 1 fail), 8 still running. release-0.10.7 47835689309: started 8:54.
 - Matt's test link: 3-3 live since 8:52 AM (artifact version 1796651525-8a88). It carries the petal gap (60 px over a test bar; not
