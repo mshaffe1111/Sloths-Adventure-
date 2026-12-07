@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 10:23 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 10:27 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -42,6 +42,7 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     the lower ~40% of 3-3's first screen is dark ground below the floor. 10:11 AM the lead LOOKED (its still vs 3-2's shipped upright
     start): 3-2 puts Pokey ~75% down over lit rock; 3-3 ~57% down over near-black ground (the dark, lit only round him). Not a broken
     draw; a ROUGH SPOT named to Matt for his phone; follow-up after the release: the upright framing of a giant stage.
+    10:27 AM CHECKED: run 47846639307 first job started 9:51 AM; 18 success, 11 running, 0 failed. The two branch runs still running.
     9:13 AM REHEARSAL on 8d6bb7ddd (REPORTED): one red only, the petal gap (test (3): 861/862). Green so far: gates, drawcheck, paintcheck
     0-2, rolledplan, seedplan, ALL 9 rolled shards (the split's first run on a merged head); sayspage 3-3 PASS both ways, all 4 story
     lines on the card on every setting; chunkcheck PASS, build:store EXIT 0; Play Store 6: no new screen, call, storage or asset.
