@@ -212,6 +212,15 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   its path's end the dark closes over it (dims to black 1.5-2 s, footfalls fading), gone; never crosses the next from/wall/shrine;
   the lay refuses a row where the fade cannot finish. 33S: follower run added as a RED played test; budget to 11:45 PM, hard stop
   12:30 AM. Plan: 33K + 33L push ~10:30, 33S merges both, proves; the lead plays 3-3 ~12:30 AM; test link before 10 AM holds.
+  9:43 PM: ENG-33K patch sent by the 33J builder at 9:37 (cause: firsttimer.ts:5177 lets go 34 px short of a shadowed print when his
+  stop needs 50, and the thumb's rhythm pauses him ON prints; bot reading only, no limit changed; REPORTED 0 feet all tiers x 40 x
+  both shapes on the toy). ENG-33L: (a) 9:38 accepted, CODE PUSHED 9:42 t-eng-33j 02c979def (DARK_S 1.8 s fade, walkOffFaults at
+  lay; follower now sees it go and the second come; toy shrines moved for the one-rule refusal: 7400->7550, 5500->5650, 10900->11700,
+  no older test number moved; REPORTED 103/103, bots 7/7). sayspage gap CONFIRMED by 33S (stands at from+100, not the nose mark):
+  to ENG-33I's last push (fits, it says). ONE ENGINE HEAD PLAN: 33I merges t-eng-33j into t-eng-33i (~10:36), 33K merges t-eng-33i
+  into t-eng-33k, 33S takes t-eng-33k only. 33I read my 8:55 message at 9:31 (queue miss, owned); both its adds done (the mark is a
+  worn hollow ringed with pebbles; moving under it is put back, no heart). CI queue deep: 33H run 47730748829 in progress 60 min;
+  runs queued for t-eng-33j 02c979def, t-eng-33i 5f65a0a77, t-direct-33s 149f6358a, t-direct-33g bd9ff2776.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
