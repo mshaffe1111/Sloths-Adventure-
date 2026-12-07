@@ -1,0 +1,21 @@
+ENG-33P (ENG-33K's session, Fable 5.2 high). Sent 9:46 AM ET Mon 12-07 by the lead. Clock: push t-eng-33k by 11:30 AM, hard stop 12:00.
+
+RULED (9:46 AM): ENG-33N's door wait (t-eng-33k 3042c418e) is RIGHT and never hangs (32 page runs, no cap; 3-2 no wait; the lead CHECKED
+2-1 4/4). It does NOT join 0.10.7: it changes how six shipped stages feel for a fast player (7-13.6 s at the door, on every replay),
+and Matt has not felt it. It goes in the NEXT release, after these two rulings, and on Matt's test link before it ships.
+
+THE JOB (engine, on t-eng-33k from 3042c418e; one or two small changes):
+ (a) A REPLAY DOES NOT WAIT: on a stage already cleared on this save, the door does not wait for laid story lines (they are said as
+     today; the clear may come over them). Whether story lines repeat on replays is NOT changed here.
+ (b) AT THE OPEN DOOR, HER OWN CARDS GIVE WAY: a card of hers that is not a laid story line (a lesson, a tip, an aside), up or waiting,
+     is taken down at the open door, so an owed story line comes up at once; the door waits only for the laid lines themselves (2-4's
+     13.6 s was "Flick up when a log drifts close." held 12.9 s in front of Pokey's line). A lesson cut at the door is not marked
+     heard (it is taught another time, as today's rules for a cut card).
+ (c) The 20 s cap stays as the fail-safe.
+
+THE BAR (on the pushed head):
+ storyDoor.test.ts grows: a replay does not wait; a lesson in front of an owed line is taken down at the door; each red with its own
+ plant, green without (counts). tsc; the story/tip/guide/exit test files whole; gaitBots; the lock (no stage moved);
+ doorpage.mjs again: the seven reach stages x both settings x default/Skip tips + 2-1 replay (expected: NO wait) + 3-2 (no wait);
+ the table as before, the longest wait each. sayspage 3-3 x4. Report: reference/qa-reports/ENG-33N/REPORT.md (an ADDENDUM 2), the
+ hash, the counts, what you did NOT run. Then stop; the thumb job is next, on the lead's word.
