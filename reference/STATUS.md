@@ -26,7 +26,7 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
 - LIVE: 0.10.6 "Down into the dark" (3-1 + 3-2). PR #82 merged by Matt 8:36 PM Sat, merge 2c2a49d65; publish run 47594012523 SUCCESS
   9:56 PM; gh-pages be2d7334c; APK v0.10.6-51 on Releases (all CHECKED by gh api). NOT CHECKED: the live page (no github.io from here).
   Matt's handoff doc ticked 5:09 PM Sun (live version, the 0.10.6 line, next = 3-3, Mon 6 PM).
-- LANES 4 of 4 since 7:49 PM (each looked at every 30 min; next check-in 5:40 PM, trig_01EkvfPGpxsW7v1hdcnr77uc):
+- LANES 3 of 4 since 8:50 PM: DIRECT-33G, ENG-33J, ENG-33I (each looked at every 30 min; next check-in 5:40 PM, trig_01EkvfPGpxsW7v1hdcnr77uc):
   1. ENG-33C session_01FhBbYJpdNyuQHWv4gSem1g (Fable 5.2 high), t-eng-33c from t-eng-33b cd75daf6d: main 2c2a49d65 merged in (4
      known conflicts: glow x3 = main's shipped fix; gates.yml = both), the full set on GitHub (candidate.yml), "HOW 3-3 USES THE
      PIECES" page, frozen. Merge pushed by 6:30; checkpoint (all but seedlists green) ~7:15; final ~8:30; hard stop 9:00 PM.
@@ -158,6 +158,13 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   8:48 PM: SPLITROLLED (REPORTED, gh api + logs by it): run 47723775933 rolled (1)-(9) 2.9-10.8 min, every shard PASS (was one job of
   30.5 / 45.6 min); 65/65 plan lines; 541 tests = the old 524 + 17 new; cap 30 confirmed (10.8 x 1.38 = 50%). FINAL when its seed lists end.
   Found: the six test shards have no timeout (17-38 min); 29 jobs a run now vs ~20 shared runners (the split shortens jobs, not the queue).
+  8:50 PM: ENG-33H COMPLETE, accepted (REPORTED, played: shipped stages' own story lines, base 20 said / 8 never on the card -> 0 never:
+  2-7 "He's handed us the post!..." and "From the weir..." and 3-2 "Her note!..." now shown where never; 3-2's note 24.9 s late and cut
+  in two on the quick route (follow-up, no change now); 3-3: 24/24 lines on the page). The 33C-H session (context ~70%, cost $65.01 by
+  get_session) is DONE; it had started 33I and stopped on the lead's word, deleting its local t-eng-33i (CHECKED in its events; the
+  branch was never pushed). ENG-33I -> a FRESH session session_01FhBbYJn3MCF8ZRoeciwdVH (Fable 5.2 high, engine-fable), base = 33H
+  ba1082a1e + 33J 7b17ca384. SPLIT31 session DONE ($17.38+); the lead reads its run. LANES 3 of 4: DIRECT-33G (to 9:50), ENG-33J, ENG-33I.
+  Runs the lead reads: 47721662425 (33D+E+F), 47730748829 (33H), 47723775933 (SPLITROLLED).
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
@@ -171,7 +178,7 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
    drawImageScreens 6.90 of 7.5 (watch); funcheck's 22 World 1 reds and validate/world1's 12 (old, named in PR #82); COV31's docs-only
    97d190d5c to land with the next engine merge; creep + ocelot unpriced when 3-2's draft is listed; no bot waits out a spore cloud;
    Easy reads harder than Normal at a puff-lit rim (2.32 vs 1.97 bits); engine job 5 (lay closes the way down on 11 of 172 raw seeds);
-   tower wall squares have no ring; drawBranchArt; deploy/candidate test shards have no timeout-minutes; 29 CI jobs a run vs ~20 runners (ROLLED_SHARD_MINUTES 15 -> 7 shards); sayspage.mjs (bubble text on the page) as a CI gate after 3-3 ships; pieces cull with v.w / v.zoom though PieceHost.view.w is world px (engine.ts:802-807, :1445; ENG-33J, over-draw only); a 'say after N misses' trigger for 3-3's line 3 ("Its feet are loud..."), approved, not laid.
+   tower wall squares have no ring; drawBranchArt; deploy/candidate test shards have no timeout-minutes; 29 CI jobs a run vs ~20 runners (ROLLED_SHARD_MINUTES 15 -> 7 shards); 3-2's note line 24.9 s late and cut in two on the quick route (lesson-first order; ENG-33H list); sayspage.mjs (bubble text on the page) as a CI gate after 3-3 ships; pieces cull with v.w / v.zoom though PieceHost.view.w is world px (engine.ts:802-807, :1445; ENG-33J, over-draw only); a 'say after N misses' trigger for 3-3's line 3 ("Its feet are loud..."), approved, not laid.
 
 ## Scoreboard (RULES: levels live / hours per level / dollars per level)
 - World 3 levels live: 2 of 9 (3-1, 3-2; 0.10.6). 3-2, built direct as data: about 2.2 h of builder time (DIRECT-32, 12-04). 3-1, on
