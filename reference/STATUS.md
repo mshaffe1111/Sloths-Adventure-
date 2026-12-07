@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 12:39 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 12:51 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -135,6 +135,12 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     12:39 (REPORTED) (c2) pushed 1945cc193: no frame ever registers a thumb that arrives between frames, so the conditional (liftDir =
     lastSteer when no travel/slip runs at the let-go, else padSteer), reason in the code; toy 104/108 old way -> 0; slip + travel toys
     unchanged; the wheel run = base frame for frame; lock 102/102 on c7a1c1f2. Accepted 12:39 PM. Calibration, 47 files, lock running.
+    12:50 ENG-34B-2 ROUND 2 DONE (REPORTED) 8d8937ce [skip ci]: merged 34A 0855d93a1 (one ledges row, 34A's; the stand-in deleted; both
+    skill blocks side by side); skip as SOFT (HumHow 'skip', t = when he left it; test + plant); hum 11/11 (KEEP THE BEAT unchanged),
+    thread 18/18, phrase 10/10, barRows 7/7, barBots 3/3; 51 importers 596/597; lock 102/102. THE 1 RED, bisected to 34A's 0855d93a1:
+    padRide.test.ts #24 (waitRise's plant on 2-2, child Normal s1: lives 6 on AND off) no longer bites; likely BAR_SKILL.inStep reaching
+    2-2's shipped pads. RULED 12:51 PM: 34B-2 ACCEPTED and STOPPED (job done). 34A-2 fixes first: inStep only for Pad.bar pads (lit caps),
+    never a shipped stage's; padRide whole green, barBots in-step case kept, the lock; stop and ask if inStep is right for 2-2. LANES 3.
   - REL-33 (session_01FhBbYNsnVYeNjsit3kqNV4, Opus xhigh, brief briefs-1207/rel-33.txt): release-0.10.7 FROZEN 8:54 AM at 8d6bb7ddd
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in
