@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:43 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:44 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -73,6 +73,12 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     (firsttimer.ts:5679). RULED 11:38 AM: (B): fix (i) now (toy red/green, the 3-3 slip and the 1,296 let-gos kept), re-fit, re-record, the whole bar
     again; the lure toys on their own floor with it; (ii) written up as the next job unless BAIT AND CLIMB stays red with (i). NEW CLOCK:
     1:30 PM message; push 4:30; stop 5:00 (nothing waits on this branch; not in 0.10.7, no merge until it fits).
+    11:44 ENG-THUMB-2 (REPORTED): (i) pushed 00e4971d [skip ci]: padSteer, the steer the pad last got; its toy RED on 28e2382f (56 of
+    648 let-gos pressed the travel's target), GREEN after (0/648); slip toy unchanged (1,296, 0 pressed back); child Normal put-backs 3.13
+    (in band, no re-fit expected). BAIT AND CLIMB still red: his real last pad steer was RIGHT (legit), and baitPlan returns null once his
+    middle is at or past the lip (firsttimer.ts:5649), so the route walks him off. RULED 11:44 AM: (A) fix baitPlan in this job (a middle
+    at the lip steps back; a failed member check at the lip stands; toy red/green), then ONE re-record and the whole bar; stop and ask if
+    a lock or a shipped stage's verdict moves.
   - REL-33 (session_01FhBbYNsnVYeNjsit3kqNV4, Opus xhigh, brief briefs-1207/rel-33.txt): release-0.10.7 FROZEN 8:54 AM at 8d6bb7ddd
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in
