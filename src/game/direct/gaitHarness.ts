@@ -129,3 +129,22 @@ const restLayout = (): DirectLayout => ({
   ],
 });
 export const REST_LEVEL: DirectLevel = { id: GAIT_TOY, layouts: [{ normal: restLayout(), easy: restLayout() }] };
+
+/**
+ * THE SAYS ROW (ENG-33H): the rest-and-wake row with WORDS laid in its closing, as a level lays them: its own teach line where he sets
+ * off once the wall is down, and two story lines past the wall, one after the other (the shape of a level's payoff: a reveal said after
+ * the stamp, while the card before it is still up).
+ * Fixture words, no line of the game's. Read by storySeen.test.ts through tools/engine/storySeen.ts (the real engine, the guide's
+ * queue as the phone runs it).
+ */
+export const SAYS = {
+  teach: { x: REST.three.from + 120, text: 'Toy row: the level\'s own teach line.' },
+  dot: { x: 5250, text: 'Toy row: the first story line, said past the wall.' },
+  pokey: { x: 5330, text: 'Toy row: the second story line, right after it.' },
+} as const;
+const saysLayout = (): DirectLayout => {
+  const L = restLayout();
+  L.beats[2] = { ...L.beats[2], says: [{ x: SAYS.teach.x, text: SAYS.teach.text, teach: true }, { x: SAYS.dot.x, text: SAYS.dot.text, story: 'Dot' }, { x: SAYS.pokey.x, text: SAYS.pokey.text, story: 'Pokey' }] };
+  return L;
+};
+export const SAYS_LEVEL: DirectLevel = { id: GAIT_TOY, layouts: [{ normal: saysLayout(), easy: saysLayout() }] };
