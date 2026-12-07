@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:30 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:31 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -58,6 +58,11 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     stays data, lower median 13). Both are what the 10:38 ruling allows. Not yet shown: lureBots.test (the child at the stone); the
     lead ran lureBots + firstTimerBot on 3d6c45d03 (11:30 AM CHECKED): 19/19, EXIT 0 (the lure child back at the stone). ACCEPTED as the
     fit; 12:30 owes pin-vs-break with lines, the importers, tierBots, the lock.
+    11:30 ENG-THUMB-2 (REPORTED): firstTimerBot.test.ts:178 = a recorded pin (FT_KID, re-recorded). lureBots.test.ts:112 and :195 (child
+    Normal) = neither pin nor thumb break: B reorders the child's draws; at ocelot 508 (x 12,291) his hopFoe draw (firsttimer.ts:4711,
+    0.55) says walk on, he loses a life at t 185 and the 240 s cap runs out. Green on the fit by the draws alone. FOUND: those toys
+    sit at the end of 3-2's draft row with only 30-50 s of slack. RULED 11:31 AM: fix the TOY (lay it so the child does not cross the
+    draft row's foes), keep the 240 s cap and every assertion, plant red; after THE BAR's push, only if proven by 3:00, else its own job.
   - REL-33 (session_01FhBbYNsnVYeNjsit3kqNV4, Opus xhigh, brief briefs-1207/rel-33.txt): release-0.10.7 FROZEN 8:54 AM at 8d6bb7ddd
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in
