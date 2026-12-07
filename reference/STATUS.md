@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:19 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:29 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -50,6 +50,13 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     99-step bar skipped a moment. Its stand-in ledges row in lay.ts gives way to 34A's. RULED 11:18 AM: a knot climbed past unplayed is a
     note, SOFT (how 'skip'): the phrase always completes and is told, never clean (test + plant). Next: importers, lock, tierBots.
     11:19 AM CHECKED by the lead on 99b5e4dd: hum + thread + phrase tests 38/38, EXIT 0; the KEEP THE BEAT line reads as reported (160/160).
+    11:29 AM CHECK-IN. Run 47860755712 (7618745fe): 25 success, 4 running, 0 failed (gh api); t-eng-33k 47845577095 still shares runners.
+    The three Opus replacements all pushed inside 25 min (34A-2 0855d93a1: the drip wait and cap read bot skill). OPENED ENG-THUMB-2's
+    3d6c45d03 (+ 8758df93e): ONE tuning field, child Normal readHold 0.5 -> 0.4 (swept 0.5/0.4/0.3: put-backs 1.98/3.33/4.38 vs the
+    testers' 3.4); calibration-main.jsonl re-recorded (180/200 moved, every verdict unchanged, said in BOTS.md and the commit);
+    KID_RUNS_59 re-recorded 14,13,17,18,5,5 -> 15,13,17,18,8,7 (a pin its test says to re-record when the bot changes; Matt's goal 5
+    stays data, lower median 13). Both are what the 10:38 ruling allows. Not yet shown: lureBots.test (the child at the stone); the
+    lead is running lureBots + firstTimerBot on 3d6c45d03 now.
   - REL-33 (session_01FhBbYNsnVYeNjsit3kqNV4, Opus xhigh, brief briefs-1207/rel-33.txt): release-0.10.7 FROZEN 8:54 AM at 8d6bb7ddd
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in
