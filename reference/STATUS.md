@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 7:14 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 7:23 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sunday night's full log: `reference/archive/status/2026-12-06-night.md`. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -30,7 +30,15 @@ Sunday night's full log: `reference/archive/status/2026-12-06-night.md`. Saturda
   the mark 10.0 s sideways (11 footfalls heard) / 6.4 s upright: accepted (bar 10 s). Reveal in view 13/14: CHILD Normal upright, the
   body 9 px past the view's right edge. RULED (a): engine, not level; the test stays as written. ENG-33M to ENG-33K (brief
   briefs-1207/eng-33m.txt): the follow view leads toward a closing walking off. Push by 8:05, hard stop 8:15.
-- The lead's page player for 3-3 (scratchpad play33.mjs, keyboard on the dev server; tapeplay cannot play a direct level): dry run now.
+- 7:17 ENG-33M found the root (CHECKED by it): the upright view already leads; the CHILD is ~600 px back because the walk-off out-walks
+  his thumb (93 vs ~64 px/s); 40 seeds: CHILD N upright 29/40, sideways 38/40. RULED 7:18: the PACE RULE first (a nose closing's
+  walk-off keeps to its follower: no next step while he is > N px behind its rear; head forward, not listening), camera second only if
+  spare time. Brief updated. Same clock: 8:05 push, 8:15 hard stop.
+- 7:23 AM: THE LEAD'S PAGE PLAYS (CHECKED; scratchpad play/play33.mjs: keyboard, the real page, the dev server, a player's reading of the
+  giant; tapeplay cannot play a direct level). Sun's data, N upright: exit, 0 hits/knocks/trod, 3:04; the giant NOT in view at "it's a
+  sloth" (the rough spot). 33S2's data (9e4cbb3f + t-eng-33k 273d29160): N sideways 3:05 and E upright 3:04, both 0 hits, 0 knocks,
+  0 trod, 0 page errors, petals 27/27; at the mark ~12 s from its walk-in to its walk-off over him; the giant IN VIEW at "it's a sloth"
+  (at my pace); Pokey's line 7 s later. N upright + E sideways running.
 - Started 7:01 AM. LANES 2 of 4: DIRECT-33S2 (brief direct33s2.txt; FINAL 8:45, hard stop 9:15) and ENG-33K (ENG-33L's closing-dark
   test + a timecheck fix, push ~7:25). Next check-in 7:35 AM (send_later).
 - Overnight CI, CHECKED by the lead (gh api): 33H ba1082a1e SUCCESS; 33J/33L 02c979def SUCCESS; 33I cb9795b77 SUCCESS. 33K 0c841e96
