@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 9:50 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 9:56 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -79,9 +79,11 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     missable for fast players on Skip tips / Easy Help (Matt told at 8:52).
 - CI CHECKED 8:57: ENG-33M 47820904473 (t-eng-33k 89f81a1e3) SUCCESS 19/19. t-direct-33s 47832506735: 10 ok, test (3) FAILED (the
   petal gap; 861 pass, 1 fail), 8 still running. release-0.10.7 47835689309: started 8:54.
-- Matt's test link: 3-3 live since 8:52 AM (artifact version 1796651525-8a88). It carries the petal gap (60 px over a test bar; not
-  something he would see). Republished with the release's final head.
-
+- Matt's test link: REPUBLISHED 9:56 AM from the frozen 0.10.7 head 06e936dac (artifact version 1796655381-dc9e; 10 files sent, 9 removed;
+  416 of 417 files byte-identical to the build after the publish, index.html wrapped by the server as before; link107 dist-published
+  recorded). The lead played it first (CHECKED, the built files, play33b): Normal upright 3:00 and Easy sideways 3:03 on the card,
+  both 0 hits/lives/knocks/trod/page errors, Flawless 27/27; smoke.mjs OK. My first publish call had send/remove swapped: the tool
+  refused (paths not in the build), nothing changed; redone right.
 ## Monday morning, in short (the full log: archive 2026-12-07-morning.md)
 - ENG-33M (7:31, ACCEPTED 7:38): the pace rule, NOSE_KEEP 400: a nose closing's walk-off keeps to its follower (it stands when he is
   over 400 px behind its rear). REPORTED: gaitNose 23/23 (22/23 with the plant); "in view at it's a sloth" 40/40 every tier and shape
