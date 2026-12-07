@@ -136,6 +136,10 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   giant's look-back, tell, stamp). Toy: base 0/6 "her line was shown NEVER" -> 11/11; page: Dot on the card 4.0 s after said, Pokey
   11.4 s. 1-2, 2-7, 3-2 lay story lines the same way: more surely shown (accepted; listed in its report). Level data for 33G: Pokey's
   reply needs ~8-12 s after Dot's, so 1,600-2,400 px of floor after the wall to the shrine. 33D/E/F runs 18/19, 18/19, 15/19 green.
+  8:09 PM check: SPLITROLLED's ciTests.test.ts change read by the lead (CHECKED): it adds the rolled units' test files to CI's
+  list only while a workflow really runs `rolledplan.ts --run`; a test file in no CI run still fails: not a loosening. Its run
+  47723775933: plan jobs green, rolled 2 of 9 running, 7 queued (runners). 33G not pushed yet (its runs going; hard stop 9:50 PM).
+  Next check-in ~8:38 PM.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
