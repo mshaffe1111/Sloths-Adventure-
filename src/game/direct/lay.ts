@@ -183,7 +183,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
         if (!c) return {};
         const wall = pid++;
         platforms.push({ id: wall, x: c.wall.x0, y: c.wall.top, width: c.wall.x1 - c.wall.x0, height: floor - c.wall.top, type: 'solid', style: 'moss_stone' } as Platform);
-        return { closing: { sniff: c.sniff, steps: c.steps, out: c.out, wall } };
+        return { closing: { sniff: c.sniff, steps: c.steps, out: c.out, wall, ...(c.nose ? { nose: true as const } : {}) } };
       };
       let last: GaitDef = { ...row, id: gaits.length + 1, y: floor, ...wallOf(closing) };
       gaits.push(last);

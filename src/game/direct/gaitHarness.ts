@@ -187,3 +187,33 @@ const darkLayout = (): DirectLayout => ({
   ],
 });
 export const DARK_LEVEL: DirectLevel = { id: GAIT_TOY, layouts: [{ normal: darkLayout(), easy: darkLayout() }] };
+
+/**
+ * THE NOSE ROW (ENG-33I): the closing NOSE TO NOSE (gait.ts GaitClosing.nose), alone on one flat floor. He comes to THE MARK on the
+ * floor (NOSE.mark: one stride past where its lead will stand, midway between two of its prints) and waits there; the giant comes OUT
+ * OF THE DARK from BEHIND him, walks in on its own old prints and stands with a front foot a stride short of him and its head over
+ * him. He holds still under its nose; it lowers its nose to him, walks on OVER him (no foot comes down within a stride of the mark),
+ * and when its hindmost foot has passed him its last stamp breaks the wall beyond; he follows its prints out, and it goes into the dark.
+ * Its path is 3 strides: it stands with its FAR front foot leading, so its near front leg stands back from its head.
+ * Played under the toy's own id (gaitPlayHarness.ts withGaitToy(fn, NOSE_LEVEL)); the page is lent it by tools/engine/gaitBoot.ts.
+ */
+const NOSE_X = 1580, NOSE_FAR = 3 * TOY.stride, NOSE_STEPS = 12;
+export const NOSE = {
+  width: 4000, from: 1300, to: NOSE_X + NOSE_FAR + NOSE_STEPS * TOY.stride, x: NOSE_X, far: NOSE_FAR, steps: NOSE_STEPS,
+  /** where its lead stands for the closing, and the mark he waits at */
+  stand: NOSE_X + NOSE_FAR, mark: NOSE_X + NOSE_FAR + TOY.stride,
+  wall: { x0: NOSE_X + NOSE_FAR + NOSE_STEPS * TOY.stride, x1: NOSE_X + NOSE_FAR + NOSE_STEPS * TOY.stride + 56, top: TOY.floor - 420 },
+  /** the floor, in four pieces at one height: the draw check stands him in the middle of each (tools/perf/run.mjs), so one spot is
+   *  the mark itself */
+  floors: [[0, 1716], [1716, 2116], [2116, 2900], [2900, 4000]],
+} as const;
+const noser: Giant = {
+  beat: TOY_BEAT, x: NOSE.x, floor: TOY.floor, dir: 1, stride: TOY.stride, far: NOSE.far, firmEvery: TOY.firmEvery, from: NOSE.from, to: NOSE.to,
+  normal: { ...NORMAL, beats: [{ steps: 3, stop: 0 }] }, easy: { ...EASY, beats: [{ steps: 3, stop: 0 }] },
+  closing: { sniff: 1.6, steps: NOSE.steps, out: 6, wall: NOSE.wall, nose: true }, fromDark: true, intoDark: true,
+};
+const noseLayout = (): DirectLayout => ({
+  width: NOSE.width, height: TOY.height, spawn: { x: 300, floor: TOY.floor }, exit: { x: NOSE.width - 400, floor: TOY.floor },
+  beats: [{ name: 'closing, nose to nose', x0: 0, x1: NOSE.width, floors: NOSE.floors.map(([x0, x1]) => ({ x0, x1, y: TOY.floor })), giants: [noser] }],
+});
+export const NOSE_LEVEL: DirectLevel = { id: GAIT_TOY, layouts: [{ normal: noseLayout(), easy: noseLayout() }] };

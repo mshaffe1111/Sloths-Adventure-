@@ -12,12 +12,15 @@
  *   - OUT OF THE DARK AND INTO IT (ENG-33J, the dark row: three bodies of one creature): every bot follows the first and lets it walk
  *     off into the dark, passes under the second that comes back out of it, and holds still through the third's closing: never two
  *     giants in his view, none that appears or goes in it. The listening half removed: stamped.
+ *   - NOSE TO NOSE (ENG-33I, the nose row: the closing that comes from behind him): every bot walks to the mark and waits there, holds
+ *     still under its nose, stays as it walks on over him and follows its prints out. Waiting at the mark removed (noNoseMark, the
+ *     plant): no bot gets through clean.
  */
 import '../../src/game/headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DARK_LEVEL, GAIT_TOY, REST, REST_LEVEL } from '../../src/game/direct/gaitHarness.ts';
-import { gaitX } from '../../src/game/gait.ts';
+import { DARK_LEVEL, GAIT_TOY, NOSE, NOSE_LEVEL, REST, REST_LEVEL } from '../../src/game/direct/gaitHarness.ts';
+import { gaitX, noseRoom } from '../../src/game/gait.ts';
 import { DARK_PAD, gaitSpan } from '../../src/game/gaitDraw.ts';
 import { withGaitToy } from '../../src/game/direct/gaitPlayHarness.ts';
 import { has, rearmost, type GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
@@ -163,5 +166,44 @@ test('out of the dark with the listening skill removed (the plant): every bot is
     const { r, runs } = playDark({ ...who, noGaitWait: true });
     const misses = runs.reduce((n, q) => n + q.s.misses, 0), stamps = runs.reduce((n, q) => n + q.s.stamps, 0);
     assert.ok(misses >= 2 && (stamps >= 1 || r.rescues >= 1), `${who.name} ${who.setting}: ${misses} misses, ${stamps} stamps, ${r.rescues} rescues`);
+  }
+});
+
+/** the nose row (gaitHarness.ts NOSE_LEVEL): the closing nose to nose, the giant come from behind him */
+function playNose(who: FirstTimer, portrait = false) {
+  return withGaitToy(() => {
+    let piece: GaitPiece | undefined;
+    let held = 0, offMark = 0, under = 0, waited = 0;
+    const r = firstTimer(GAIT_TOY, 1, who, { cap: 240, portrait, onFrame(sim: RealPlay) {
+      piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
+      const g = piece!.runs[0], ph = g.s.phase, room = noseRoom(g.def);
+      // (he is at the mark before it stands; through its stand and its sniff he is inside the mark's room; and it walks on over him)
+      if (ph === 'walk' && sim.p.grounded && Math.abs(sim.p.vx) < 5 && Math.abs(sim.p.x - NOSE.mark) <= room) waited++;
+      if (ph === 'stand' || ph === 'sniff') { held++; if (Math.abs(sim.p.x - NOSE.mark) > room) offMark++; }
+      if (ph === 'off' && sim.p.x > rearmost(g) && sim.p.x < gaitX(g.def, g.s)) under++;
+    } });
+    const g = piece!.runs[0];
+    return { r, g, knocks: piece!.knocks.length, held, offMark, under, waited };
+  }, NOSE_LEVEL);
+}
+
+test('NOSE TO NOSE: every bot walks to the mark and waits there for it, holds still under its nose through its stand and its sniff, stays as it walks on over him and follows its prints out through the wall its last stamp broke: no miss, no stamp, no foot on him, no rescue, never stuck (Easy and Normal, sideways and upright)', () => {
+  for (const portrait of [false, true]) for (const who of BOTS) {
+    const { r, g, knocks, held, offMark, under, waited } = playNose(who, portrait);
+    const name = `${who.name} ${who.setting} ${portrait ? 'upright' : 'sideways'}`;
+    assert.deepEqual([g.s.misses, g.s.sparedN, g.s.stamps, g.trod, knocks], [0, 0, 0, 0, 0], `${name}: misses, spared, stamps, feet on him, knocks`);
+    assert.ok(waited > 60, `${name}: he was at the mark, still, before it stood (${waited} frames)`);
+    assert.ok(held > 100 && offMark === 0, `${name}: through its stand and its sniff he was inside the mark's room (${held} frames, ${offMark} off it)`);
+    assert.ok(under > 100, `${name}: it walked on over him (${under} frames between its feet)`);
+    assert.equal(g.s.broke, true, `${name}: its last stamp broke the wall`);
+    assert.deepEqual([r.end, r.rescues, r.harms.length, r.stuck.length], ['shrine', 0, 0, 0], `${name}: end, rescues, harms, stuck`);
+  }
+});
+
+test('nose to nose with waiting at the mark removed (the plant): no bot gets through clean', () => {
+  for (const who of BOTS) {
+    const { r, g, knocks } = playNose({ ...who, noNoseMark: true });
+    const clean = r.end === 'shrine' && r.rescues === 0 && r.stuck.length === 0 && g.trod === 0 && knocks === 0;
+    assert.ok(!clean, `${who.name} ${who.setting}: end ${r.end}, rescues ${r.rescues}, stuck ${r.stuck.length}, feet on him ${g.trod}, wall broken ${g.s.broke}`);
   }
 });

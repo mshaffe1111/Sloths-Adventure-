@@ -60,7 +60,7 @@ import { MIN_TOUCH_JUMP_HOLD_MS } from '../../src/game/inputEngine.ts';
 import { handsAlong } from '../../src/game/pieces/vineSnakePiece.ts';
 import { HERO_CORE, rearmost, type GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
 import { FOOT_HALF } from '../../src/game/gait.ts';
-import { along as gaitAlong, headUp, stretchLen } from '../../src/game/gait.ts';
+import { along as gaitAlong, headUp, noseMark, noseRoom, stretchLen } from '../../src/game/gait.ts';
 import { onVine, type SnakeNow } from '../../src/game/vineSnake.ts';
 import type { Enemy, Platform, PlayerState, Rope, Vine } from '../../src/game/types.ts';
 import { headRect, MOVES } from '../../src/game/fight.ts';
@@ -441,6 +441,9 @@ export interface FirstTimer {
   /** keeping off a shadowed print REMOVED (the planted toy only, tools/inspect/gaitBots.test.ts): he ignores the shadow, does not keep
    *  behind a giant he follows, and walks into the next landing. Every bot has it (the shadow shows on the print before the foot lands): gaitWait */
   noFootDodge?: boolean;
+  /** waiting at a nose-to-nose closing's mark REMOVED (the planted toy only, tools/inspect/gaitBots.test.ts): he reads that closing as
+   *  any other and never takes his place under its nose. Every bot has it (the mark is drawn on the floor): gaitWait */
+  noNoseMark?: boolean;
   /** the dark stop's turn to face the rim REMOVED (darkBots.test's give-up toy only): he stands the way he was facing (glowWait) */
   noGlowTurn?: boolean;
   /** (plant) the dark's hold on a JUMP by its distance REMOVED (darkBots.test's hop-rim toy only): a jump pressed toward a dark rim on
@@ -5114,8 +5117,25 @@ export class FirstTimerRun {
       // (PAST ITS STRETCH while it WALKS ON, to its bed or into the dark, and he is still by it: its feet still fall, each with its
       //  shadow first, so he goes on keeping behind its hindmost foot and off a shadowed print until it is down or he is clear of it.
       //  Reading nothing past `to`, a bot under its belly as its stretch ended walked on into its next hind foot, DIRECT-33G)
-      const rearX = rearmost(r), byIt = ph === 'home' && p.x > Math.min(rearX, r.lead) - 200 && p.x < Math.max(rearX, r.lead) + 200;
+      //  (and a nose-to-nose closing's walk off, on past its wall: a falling foot counts there too)
+      const rearX = rearmost(r), byIt = (ph === 'home' || (ph === 'off' && !!r.def.closing?.nose)) && p.x > Math.min(rearX, r.lead) - 200 && p.x < Math.max(rearX, r.lead) + 200;
       if (a < 0 || (a > stretchLen(r.def) && !byIt)) continue;
+      // (NOSE TO NOSE, gait.ts GaitClosing.nose: it comes from behind him and the mark on the floor is his place. He walks to the
+      //  mark and stands there, under its nose through its stand and its sniff, and as it walks on over him until its hindmost foot
+      //  has passed him: no foot comes down at the mark. Then he follows its prints out as he follows any giant. He lets his thumb go
+      //  where his own slide brings him to rest on the mark, and once at rest inside its room he does not shuffle: a move there is
+      //  heard. He is waiting, not stuck: the stuck clock holds. A stop of its walk in is read as any stop, below)
+      if (r.def.closing?.nose && !this.who.noNoseMark && ph !== 'stop' && !(ph === 'off' && (rearmost(r) - p.x) * r.def.dir > FOOT_HALF * r.tall + HERO_CORE + 52)) {
+        if (!(p.grounded || p.climbing || p.hanging || p.isVineSwinging)) return null;
+        const mark = noseMark(r.def), room = noseRoom(r.def);
+        this.steady = true;
+        this.hiding = true;
+        if (Math.abs(p.vx) < 5 && Math.abs(p.x - mark) <= room - 10) return {};
+        const g = { x: p.x, y: 0, vx: p.vx, vy: 0 };
+        for (let n = 0; n < 30 && Math.abs(g.vx) > 1; n++) groundStep(g, DT, 0);
+        if (Math.abs(g.x - mark) <= 12) return {};
+        return g.x < mark ? { right: true } : { left: true };
+      }
       // (OUT OF THE DARK: one that is wholly out of his view shows him nothing to read, and hears nothing: he walks on until he sees it)
       const still = !r.link.unseen && (ph === 'stop' || ph === 'tell' || ph === 'stamp' || ph === 'stand' || (ph === 'walk' && headUp(r.set, r.s) > 0));
       if (still !== this.gaitShows) { this.gaitShows = still; this.gaitSince = t; }
@@ -5123,7 +5143,8 @@ export class FirstTimerRun {
       // (the reach of a print's foot of his middle, with a step's slack)
       const reach = FOOT_HALF * r.tall + HERO_CORE + 12;
       const onFloor = p.grounded && Math.abs(p.y - r.def.y) <= 40;
-      const dodge = !this.who.noFootDodge && !r.def.closing && onFloor;
+      // (NOSE TO NOSE: a falling foot counts in that closing as on any stretch)
+      const dodge = !this.who.noFootDodge && (!r.def.closing || !!r.def.closing.nose) && onFloor;
       // (the foot in the air, once its shadow shows on the print it will land on)
       const air = dodge ? piece.landing(r) : null;
       const land = air && air.left <= r.set.shadow ? air : null;
