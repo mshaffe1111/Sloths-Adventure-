@@ -63,7 +63,8 @@ const closer: Giant = {
 };
 
 const layout = (): DirectLayout => ({
-  width: TOY.width, height: TOY.height, spawn: { x: 300, floor: TOY.floor }, exit: { x: TOY.width - 400, floor: TOY.floor },
+  // (the shrine is past where the closing's walk off ends, x 7504: no giant walks on through the shrine, gait.ts walkOffFaults)
+  width: TOY.width, height: TOY.height, spawn: { x: 300, floor: TOY.floor }, exit: { x: TOY.width - 250, floor: TOY.floor },
   beats: [
     {
       name: 'follow', x0: 0, x1: 3300, floors: FLOORS.map(([x0, x1]) => ({ x0, x1, y: TOY.floor })), giants: [walker],
@@ -117,7 +118,8 @@ export const REST_X2 = REST.one.x + REST.one.far;
 const REST_SEATS = usedPrints({ x: REST.one.x, dir: 1, stride: TOY.stride, far: REST.one.far + REST.two.far }, 16 * TOY.stride);
 export const REST_FROG = { prints: REST_SEATS.map((x) => ({ x, y: TOY.floor })), from: REST_SEATS.indexOf(REST.one.x - TOY.stride), wake: REST_SEATS.indexOf(REST_X2 - TOY.stride), slots: [5, 7] } as const;
 const restLayout = (): DirectLayout => ({
-  width: REST.width, height: TOY.height, spawn: { x: 300, floor: TOY.floor }, exit: { x: REST.width - 400, floor: TOY.floor },
+  // (the shrine is past where the closing's walk off ends, x 5600)
+  width: REST.width, height: TOY.height, spawn: { x: 300, floor: TOY.floor }, exit: { x: REST.width - 250, floor: TOY.floor },
   beats: [
     {
       name: 'follow, and it sleeps', x0: 0, x1: 2500, floors: REST.floors.map(([x0, x1]) => ({ x0, x1, y: TOY.floor })), giants: [sleeper],
@@ -157,7 +159,8 @@ export const SAYS_LEVEL: DirectLevel = { id: GAIT_TOY, layouts: [{ normal: saysL
  * Played under the toy's own id (gaitPlayHarness.ts withGaitToy(fn, DARK_LEVEL)); the page is lent it by tools/engine/gaitBoot.ts.
  */
 export const DARK = {
-  width: 11300,
+  /** (wide enough for the shrine to stand past where the closing's walk off ends as the dark closes over it, x 11556) */
+  width: 12100,
   /** the first: followed (the rest-and-wake row's first stretch), then it walks on into the dark */
   away: { from: 700, to: 2440, x: 1400, far: 22 * TOY.stride },
   /** the second: out of the dark toward him and on past him into the dark (the first row's UNDER stretch, 2340 px further on: its
@@ -169,7 +172,7 @@ export const DARK = {
   /** the third, the closing: its stretch starts two sideways screens before where it stands (x 10296), so it sets off from there,
    *  out of every view, and is standing when he comes to it (two steps in, then four to the wall) */
   close: { from: 8000, to: 10800, far: 2 * TOY.stride, wall: { x0: 10800, x1: 10856, top: TOY.floor - 420 } },
-  floors: [[0, 1500], [1500, 5740], [5740, 8000], [8000, 11300]],
+  floors: [[0, 1500], [1500, 5740], [5740, 8000], [8000, 12100]],
 } as const;
 const goer: Giant = { beat: TOY_BEAT, x: DARK.away.x, floor: TOY.floor, dir: 1, stride: TOY.stride, far: DARK.away.far, firmEvery: TOY.firmEvery, trail: 6, from: DARK.away.from, to: DARK.away.to, normal: NORMAL, easy: EASY, intoDark: true };
 const comer: Giant = { beat: TOY_BEAT, x: DARK.back.x, floor: TOY.floor, dir: -1, stride: TOY.stride, far: DARK.back.far, firmEvery: TOY.firmEvery, from: DARK.back.from, to: DARK.back.to, normal: NORMAL, easy: EASY, fromDark: true, intoDark: true };
@@ -217,3 +220,20 @@ const noseLayout = (): DirectLayout => ({
   beats: [{ name: 'closing, nose to nose', x0: 0, x1: NOSE.width, floors: NOSE.floors.map(([x0, x1]) => ({ x0, x1, y: TOY.floor })), giants: [noser] }],
 });
 export const NOSE_LEVEL: DirectLevel = { id: GAIT_TOY, layouts: [{ normal: noseLayout(), easy: noseLayout() }] };
+
+/**
+ * THE NOSE ROW WITH WORDS (ENG-33I): the nose row as a level lays its end: its own teach line before the mark, and two story lines
+ * past the wall, one after the other (the reveal, said only once the hold is held and the stamp has broken the wall). Fixture words,
+ * no line of the game's. Played on the real page by `node tools/engine/sayspage.mjs <a free stage id> toy=nose`.
+ */
+export const NOSE_SAYS = {
+  teach: { x: NOSE.from + 60, text: 'Toy row: the level\'s own teach line, before the mark.' },
+  dot: { x: NOSE.wall.x1 + 90, text: 'Toy row: the first story line, said past the wall.' },
+  pokey: { x: NOSE.wall.x1 + 190, text: 'Toy row: the second story line, right after it.' },
+} as const;
+const noseSaysLayout = (): DirectLayout => {
+  const L = noseLayout();
+  L.beats[0] = { ...L.beats[0], says: [{ x: NOSE_SAYS.teach.x, text: NOSE_SAYS.teach.text, teach: true }, { x: NOSE_SAYS.dot.x, text: NOSE_SAYS.dot.text, story: 'Dot' }, { x: NOSE_SAYS.pokey.x, text: NOSE_SAYS.pokey.text, story: 'Pokey' }] };
+  return L;
+};
+export const NOSE_SAYS_LEVEL: DirectLevel = { id: GAIT_TOY, layouts: [{ normal: noseSaysLayout(), easy: noseSaysLayout() }] };

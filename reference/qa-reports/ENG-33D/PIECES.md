@@ -135,18 +135,20 @@ several giants. Now only one of them is ever there, and none appears or goes on 
   comes on the very step that one is gone. So the bodies never overlap on the screen, however he plays.
 - **While the whole of a dark body is out of the view** it hears nothing and a closing's hold does not count; when some of it comes
   into the view in the middle of a stop, he has the announce and the grace again before it listens.
-- **Refused in words** (`gait.ts:629-631 checkGait`, `:683-690` and `:698 gaitsFaults`; all through the lay): `fromDark` with `after`
-  (a `then` stretch) or with a `trail`; `intoDark` with `sleeps`; a stretch after one that says `intoDark`; and a `fromDark` body
+- **Refused in words** (`gait.ts checkGait`, `gaitsFaults`, `walkOffFaults`; all through the lay): `fromDark` with `after`
+  (a `then` stretch) or with a `trail`; `intoDark` with `sleeps`; a stretch after one that says `intoDark`; a `fromDark` body
   when an EARLIER body of its beat stays where its stretch ends (it has no `intoDark`, no `closing` and no stretch after it): give
-  that earlier body `intoDark`.
+  that earlier body `intoDark`. NEW (ENG-33L): a body whose WALK OFF would end past the `from` of a later body of its beat ahead of
+  it, or past the SHRINE: where its lead foot stands at the last (`gait.ts walkOffEnd`) is its path's end plus the dark's footfalls
+  for an `intoDark` body, and `x + far` plus its `steps + out` footfalls (plus the dark's, if it says `intoDark`) for ANY closing.
+  The message gives the x. (The three older toy rows' shrines moved 150 to 800 px on to fit their closings' `out`.)
 
 **What a level must lay (flown on the dark toy row, both shapes, both settings, every bot tier):**
-1. **A body that goes into the dark THE WAY HE TRAVELS walks ahead of him at its own pace** (105 px/s Normal). If he stands and lets
-   it go, it is out of his view in 6 to 10 s (183 to 305 frames, upright to sideways). If he runs on under it, it comes on after him
-   and he leaves it behind only slowly: sideways he is about 2,900 px on before it is out of his view. The next body does not come
-   until then. **Start the next body's stretch at least 3,300 px past this one's `to`** (the toy does), or a fast player has passed
-   the next stretch before its body may come, and it is skipped: no stall, nothing pops, but no giant on that stretch either.
-   A body that goes into the dark TOWARD him (it passes him and walks on behind) is out of his view in a second or two: no rule.
+1. **A body that goes into the dark THE WAY HE TRAVELS** goes when it has walked to its path's end and the dark has closed over it
+   (about 2 s more), whether he follows it, stands or runs on under it; the next body comes on that step. Lay its `far` so its path
+   ends a little past where it is when he reaches `to` (the toy: its lead is about 3,100 as he passes `to`, its path ends at 3,248):
+   then it goes within a few seconds. A long walk to a far path's end is a long wait for the next body, and a fast player can pass
+   a near, short next stretch before its body may come (it is then skipped: no stall, nothing pops, but no giant there).
 2. **Where a `fromDark` body's `x` goes.** One that walks TOWARD him: `x` 1,500 px or more past its `from` and it sets off from `x`
    (the toy: `from` 5740, `x` 7240); nearer than a sideways view (about 1,190 px ahead of him at the widest pull-out, plus its head's
    reach 380 px) and it walks in from further back, which only delays its script by 0.8 s a stride. One that stands AHEAD FACING AWAY
@@ -176,6 +178,39 @@ painted mud wall lands). On the stamp it is `broken` for good (`gaitPiece.ts:229
   `x + dir * (far + closing.steps * stride)`: the last footfall lands at the wall. Toy: `steps: 4`, `out: 6`, `sniff: 1.6`, the wall
   56 px thick and 420 px tall (over any jump).
   REPORTED from the code; the toy's closing is CHECKED (gaitRow.test "the closing's last footfall is the beat's stamp (weight 2) at the wall").
+
+## 2b. NEW (ENG-33I): the closing NOSE TO NOSE: `nose: true` inside `closing` (`gait.ts:128`; the script `:555`, its checks `:724`)
+**Why:** section 2's closing has him BEHIND it (he holds at its rump). The board's ending has it come from behind HIM: he waits ahead
+of it, it stands with its head over him, sniffs him, and walks on over him to the wall. Data could not lay that: ahead of it he is on
+its line of prints. One word does it now: `closing: { sniff, steps, out, wall, nose: true }`. What changes with that word:
+- **THE MARK** is where he waits: `x + dir * (far + stride)`, one stride past where its lead stands (`gait.ts:624 noseMark`), midway
+  between two of its prints. It is drawn on the floor from the start (a ring of pale pebbles, a stand-in: `gaitDraw.ts:359`), with
+  its line of prints round it, even for a body out of the dark. No foot ever comes down within a stride of it.
+- **It stands with a front foot one stride short of him and its nose a hand over his head** (`gaitDraw.ts:135 noseHead`).
+- **The hold** (`hold` s, 6 Normal / 4 Easy on the toy) counts only while he is still AT the mark (within `noseRoom`, 45 px either
+  side at the toy's stride and height). Coming to the mark he is not heard. Once he has been still there for the `grace` it LISTENS:
+  a move or a jump is a miss as in any stop (the stretch's `spare` first; then the tell, a stamp in place, and he is set back on
+  the last firm print its hindmost foot has left, or where he came into the stretch; never a heart). The hold then starts over.
+- **Then** it lowers its nose to him (`sniff` s), walks on OVER him (`steps` footfalls; the last is the stamp that breaks the wall)
+  and on (`out`). A falling foot counts in this closing as on any stretch (its shadow first, back to a print, no heart).
+- **The camera** (nothing to write): from its setting off the view holds the floor behind him it comes by, and through the hold its
+  whole head and the whole of him, upright and sideways (`pieces/gaitPiece.ts:327`).
+- **The bots** (every tier, `firsttimer.ts:5123`): walk to the mark, wait, hold, stay as it walks over, follow its prints out.
+
+**How to write the row** (the worked example: `gaitHarness.ts:201 NOSE`, `:210 noser`; the lay refuses the first four in words):
+1. `dir` is the way he travels (it comes from behind him).
+2. `far` is an ODD number of strides, and each setting's `beats` walk exactly that many (`[{ steps: 3, stop: 0 }]` for 3). Best 3, 7
+   or 11 for a body of its own: its FAR front foot then leads, and its near front leg stands back from its head (seen on the stills).
+3. The mark, `x + dir * (far + stride)`, lies inside `from`..`to`. Put `from` behind the mark (toy: 616 px) so a miss has a print
+   to set him back on, and `to` at the wall.
+4. Its stride leaves him 24 px or more either side of the mark (`stride - 0.06 * tall - 12`; the toy's 84 and 445.5 give 45).
+5. `wall.x0 = x + dir * (far + steps * stride)`, as in section 2. Make `steps` 12 or more at stride 84 so its hindmost foot has
+   passed him before the stamp (toy: 12; it is 260 px past him when the wall breaks).
+6. `fromDark: true` so it comes from past the view's edge behind him (section 1e), and `intoDark: true` so it walks off out of view.
+   He waits at the mark while it walks in: on the toy 15 s upright, 18 s sideways, from his passing `from`. A `from` nearer the
+   mark makes that shorter (it sets off later, from just past the view's edge). REPORTED from the code; the toy's wait is CHECKED.
+7. Tell him where to stand: the mark is drawn, but a first-timer has never seen one. Lay a `says` teach line before it.
+**Not built:** a nose closing on a `then` stretch is laid by the same checks but has not been flown; the toy is a body of its own.
 
 ## 3. The frog line in its prints: `frogLines` on a beat (`lay.ts:106`; `FrogLine`, `frogLine.ts:19`)
 `{ beat, prints: [{ x, y }], slots: number[], from?, scatter?: { on: { past: x }, pool: { x, y }, stay? } }`. Scenery: no hit box.
@@ -233,6 +268,7 @@ giant's: one writer a beat. Toy: `threadFixtureStage.ts:103`.
 | 3-94 the giant | follow, under, closing + wall, 3 threads and 2 frogs on its beat | `src/game/gaitRow.test.ts`, `gaitFlight.test.ts`, `gaitCamera.test.ts`, `gaitDraw.test.ts`, `gait.test.ts`, `tools/inspect/gaitBots.test.ts` | stills `reference/qa-reports/ENG-33B/stills/`; shoot again: `node tools/engine/gaitshoot.mjs <out dir> <slot> [normal\|easy]` (the slot is a stage id that is NOT a direct level: 3-3 today, another once 3-3 is listed) |
 | 3-94 the rest-and-wake row (the same id, the second level in the file: `REST_LEVEL`) | ONE body: follow, sleep, get up, follow, closing + wall; 2 threads; one frog line over both stretches | `src/game/gaitRest.test.ts`, `gait.test.ts`, `tools/inspect/gaitBots.test.ts` | stills `reference/qa-reports/ENG-33D/stills/`; shoot again: `node tools/engine/gaitshoot.mjs <out dir> <slot> normal 5197 rest` |
 | 3-94 the dark row (the same id, the third level in the file: `DARK_LEVEL`, ENG-33J) | ONE creature as THREE bodies: followed, then into the dark; out of the dark toward him, then into it; out of the dark for the closing + wall | `src/game/gaitDark.test.ts`, `tools/inspect/gaitBots.test.ts` | stills `reference/qa-reports/ENG-33J/stills/` |
+| 3-94 the nose row (the same id: `NOSE_LEVEL`) | the closing nose to nose, alone: the mark, a body out of the dark from behind him, the wall | `src/game/gaitNose.test.ts`, `tools/inspect/gaitBots.test.ts` | stills `reference/qa-reports/ENG-33I/stills/`; shoot again: `node tools/engine/gaitshoot.mjs <out dir> <slot> normal 5197 nose` |
 | 3-95 the frog line | a bodiless walker, 4 frogs, the scatter | `src/game/frogLine.test.ts` | DEV page `?fixture=frogs`; `node tools/engine/frogshoot.mjs <out dir>` |
 | 3-96 thread + eyes | every look, a climb, a fuse, `needsLight`, two eye pairs | `src/game/thread.test.ts`, `eyes.test.ts` | DEV page `?fixture=thread`; `node tools/engine/threadshoot.mjs <out dir>` |
 

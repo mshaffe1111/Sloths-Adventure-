@@ -5,6 +5,7 @@
  *   node tools/engine/gaitshoot.mjs <outDir> <slot id> [normal|easy] [port] [rest]
  * `rest`: the rest-and-wake row instead (one body: walking, settling down, asleep, getting up, walking on).
  * `dark`: the dark row instead (three bodies of one creature: it walks off into the dark, it comes back out of it, the closing).
+ * `nose`: the nose row instead (the closing nose to nose: it comes from behind him, the hold, a miss, its sniff, it walks on over him).
  * `follow`: the first row again, him kept a pace BEHIND its hindmost foot as a follower is (the upright follow view: walking, stopped,
  * a hind foot's shadow on the next print).
  * The toy's id is no stage the page can start, so the page lends it a slot: tools/engine/gaitBoot.ts, imported before /src/main.tsx,
@@ -71,18 +72,39 @@ const FOLLOW_SHOTS = [
  *  (its prints alone);
  *  pinned on the second's stretch it walks in from past the view's edge; pinned by the wall the third comes for the closing */
 const VIEW = 'window.__engine().camera.x + window.__engine().camera.viewportWidth', WIDE = 'window.__engine().camera.viewportWidth';
+/** how far the dark has closed over the first body (gait.ts darkOf, read in the page from its state) */
+const DIM = '((s.moved - piece.runs[0].def.far) / piece.runs[0].def.stride * piece.runs[0].set.stepS + s.t) / 1.8';
 const DARK_SHOTS = [
   { id: 'd1-following', pin: 1230, run: 0, when: 's.phase === "walk" && s.feet >= 2 && s.t > 0.38' },
   // (he follows it, a pace behind its hindmost foot, to the end of its stretch: there it walks on; then he stands and lets it go)
   { id: 'd2-it-walks-off', behind: 95, run: 0, when: 's.phase === "home" && s.t > 0.38' },
-  { id: 'd3-into-the-dark', pin: 2470, run: 0, when: `s.phase === "home" && Math.min(...piece.runs[0].feet) > ${VIEW} - 0.3 * ${WIDE} && s.t > 0.38` },
-  { id: 'd4-gone', pin: 2470, run: 0, when: 's.phase === "gone" && (window.__goneAt ??= window.__engine().gameTime) + 0.6 < window.__engine().gameTime' },
+  // (THE DARK CLOSES OVER IT: he goes on following, 200 px behind its hindmost foot, and keeps it in his view; past its path's end it
+  //  dims away as it walks on: three frames of that, a third, two thirds and nearly all the way, then gone)
+  { id: 'd3a-the-dark-closes', behind: 200, run: 0, when: `s.phase === "home" && ${DIM} >= 0.33` },
+  { id: 'd3b-the-dark-closes', behind: 200, run: 0, when: `s.phase === "home" && ${DIM} >= 0.6` },
+  { id: 'd3c-the-dark-closes', behind: 200, run: 0, when: `s.phase === "home" && ${DIM} >= 0.85` },
+  { id: 'd4-gone', behind: 200, run: 0, when: 's.phase === "gone" && (window.__goneAt ??= window.__engine().gameTime) + 0.6 < window.__engine().gameTime' },
   { id: 'd5-nothing-ahead-yet', pin: 5600, run: 1, when: 's.phase === "wait" && (window.__waitAt ??= window.__engine().gameTime) + 1.2 < window.__engine().gameTime' },
   { id: 'd6-out-of-the-dark', pin: 5800, run: 1, when: `s.phase === "walk" && s.t > 0.38 && piece.runs[1].def.x - s.moved - 0.4 * piece.runs[1].tall < ${VIEW} - 0.22 * ${WIDE}` },
   { id: 'd7-it-comes-on', pin: 5800, run: 1, when: 's.phase === "walk" && s.t > 0.38 && piece.runs[1].def.x - s.moved - 5800 < 520' },
   { id: 'd8-the-closing-stands', pin: 10650, run: 2, when: 's.phase === "stand" && s.held > 1.5' },
 ];
-const SHOTS_NOW = rowArg === 'rest' ? REST_SHOTS : rowArg === 'follow' ? FOLLOW_SHOTS : rowArg === 'dark' ? DARK_SHOTS : SHOTS;
+/** the nose row's shots (ENG-33I: the closing nose to nose). He is pinned on the mark: it comes from behind him, stands with its nose
+ *  over him, he holds; then a move in the hold (his thumb down once it listens: the first is spared, the next turns its head and it
+ *  stamps); then the whole hold, its sniff, and it walks on over him to the wall */
+const MARK = 'piece.runs[0].def.x + piece.runs[0].def.far + piece.runs[0].def.stride';
+// (his thumb goes down once it listens: a little after the setting's grace)
+const TAP = 'window.__gait.thumb = s.phase === "stand" && s.held > piece.runs[0].set.grace + 0.2';
+const NOSE_SHOTS = [
+  { id: 'n1-it-comes-from-behind', pinAt: MARK, run: 0, when: `s.phase === "walk" && s.t > 0.38 && piece.runs[0].def.x + s.moved > ${MARK} - 300` },
+  { id: 'n2-the-hold-nose-to-nose', pinAt: MARK, run: 0, when: 's.phase === "stand" && s.held > 2' },
+  { id: 'n3-a-move-its-head-turns', pinAt: MARK, run: 0, when: `(${TAP}, s.phase === "tell" && s.t > 0.3)` },
+  { id: 'n4-its-stamp-a-stride-short-of-him', pinAt: MARK, run: 0, when: '(window.__gait.thumb = false, s.phase === "stamp" && s.t > 0.12)' },
+  { id: 'n5-its-sniff', pinAt: MARK, run: 0, when: 's.phase === "sniff" && s.t > 0.8' },
+  { id: 'n6-it-walks-on-over-him', pinAt: MARK, run: 0, when: 's.phase === "off" && s.step === 5 && s.t > 0.4' },
+  { id: 'n7-the-wall-broken-it-has-passed-him', pinAt: MARK, run: 0, when: 's.broke && s.t > 0.1' },
+];
+const SHOTS_NOW = rowArg === 'rest' ? REST_SHOTS : rowArg === 'follow' ? FOLLOW_SHOTS : rowArg === 'dark' ? DARK_SHOTS : rowArg === 'nose' ? NOSE_SHOTS : SHOTS;
 
 const browser = await chromium.launch();
 const ORIENTS = [
@@ -93,7 +115,7 @@ let bad = 0;
 for (const o of ORIENTS) {
   const ctx = await browser.newContext({ viewport: o.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
-  await ctx.addInitScript(([s, d, row]) => { globalThis.__GAIT_SLOT = s; if (row === 'rest' || row === 'dark') globalThis.__GAIT_ROW = row; try { localStorage.setItem('sloth_difficulty', d); localStorage.setItem('sloth_wayside_off', '1'); } catch { /* none */ } }, [slot, setting, rowArg ?? '']);
+  await ctx.addInitScript(([s, d, row]) => { globalThis.__GAIT_SLOT = s; if (row === 'rest' || row === 'dark' || row === 'nose') globalThis.__GAIT_ROW = row; try { localStorage.setItem('sloth_difficulty', d); localStorage.setItem('sloth_wayside_off', '1'); } catch { /* none */ } }, [slot, setting, rowArg ?? '']);
   await ctx.route(/\/src\/main\.tsx(\?.*)?$/, async (r) => {
     const resp = await r.fetch();
     r.fulfill({ response: resp, body: `import "/tools/engine/gaitBoot.ts";\n${await resp.text()}` });
@@ -143,9 +165,10 @@ for (const o of ORIENTS) {
     await sleep(500);
   }
   for (const sh of SHOTS_NOW) {
-    await page.evaluate(({ pin, thumb, run, when, behind }) => {
+    await page.evaluate(({ pin, pinAt, thumb, run, when, behind }) => {
       const G = window.__gait;
-      G.pin = pin ?? 0; G.thumb = !!thumb; G.behind = behind ?? 0; G.run = run;
+      // (`pinAt`: a place read from the giant's own row, in the page)
+      G.pin = pinAt ? new Function('piece', `return ${pinAt};`)(G.piece) : pin ?? 0; G.thumb = !!thumb; G.behind = behind ?? 0; G.run = run;
       G.when = new Function('piece', `const s = piece.runs[${run}].s; return ${when};`);
       G.held = false;
     }, sh);

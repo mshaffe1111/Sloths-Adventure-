@@ -5100,6 +5100,8 @@ export class FirstTimerRun {
    * noFootDodge removes that half (the plant: he ignores the shadow and walks into the next landing).
    */
   private gaitFootSince = -Infinity;
+  /** the nose-to-nose closings whose giant has walked on over him and left him behind its hindmost foot (he follows it now) */
+  private readonly noseLeft = new WeakSet<object>();
   private gaitWait(way: -1 | 1 = 1): Pad | null {
     if (this.who.noGaitWait) return null;
     const piece = (this.e.pieces as Array<{ kind: string }> | undefined)?.find((q) => q.kind === 'gait') as GaitPiece | undefined;
@@ -5125,7 +5127,11 @@ export class FirstTimerRun {
       //  has passed him: no foot comes down at the mark. Then he follows its prints out as he follows any giant. He lets his thumb go
       //  where his own slide brings him to rest on the mark, and once at rest inside its room he does not shuffle: a move there is
       //  heard. He is waiting, not stuck: the stuck clock holds. A stop of its walk in is read as any stop, below)
-      if (r.def.closing?.nose && !this.who.noNoseMark && ph !== 'stop' && !(ph === 'off' && (rearmost(r) - p.x) * r.def.dir > FOOT_HALF * r.tall + HERO_CORE + 52)) {
+      //  (once its hindmost foot has passed him as it walks off, the mark is behind him for good: coming up close behind that foot
+      //  again does not send him back to it)
+      if (ph !== 'off') this.noseLeft.delete(r);
+      else if ((rearmost(r) - p.x) * r.def.dir > FOOT_HALF * r.tall + HERO_CORE + 52) this.noseLeft.add(r);
+      if (r.def.closing?.nose && !this.who.noNoseMark && ph !== 'stop' && !this.noseLeft.has(r)) {
         if (!(p.grounded || p.climbing || p.hanging || p.isVineSwinging)) return null;
         const mark = noseMark(r.def), room = noseRoom(r.def);
         this.steady = true;
