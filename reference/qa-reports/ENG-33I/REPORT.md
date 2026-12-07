@@ -51,6 +51,11 @@ Start 8:51 PM. First message 8:55 PM. First code push 9:05 PM (0fc73eaa). Merged
 - The mark: pebbles in the mud at his feet; it reads as floor, and it is small. A first-timer needs the level's teach line too.
 - **Rough, named:** every shape is a code stand-in until the painted giant lands. Upright, the hold shows its head, neck and
   one leg, not its body. Its tell lifts its head and looks ahead, as on every stretch; it does not look down at him.
+- **Rough, for the morning (the lead, 10:01 PM): he waits too long at the mark.** On the says page run of 3-3 its body came
+  35.3 s (Easy 39.7 s) after he was put on the mark. That run puts him there at the stage's START, so it includes body 1 walking
+  off; a played approach on 3-3 was not timed by me. On the toy it stands 15.6 s upright and 18.8 s sideways after the row starts
+  (CHECKED, frames 469 and 565), Normal. Either way it is a long stand. The lever is data: `from` nearer the mark (PIECES 2b
+  rule 6; REPORTED from the code, not flown), and on 3-3 how soon the earlier bodies are gone.
 
 ## Not run on cb9795b77 (the next command for each)
 - **The 41 other test files that import the bot** (`tools/inspect/firsttimer.ts`): not run on the merged head. Before the merge I

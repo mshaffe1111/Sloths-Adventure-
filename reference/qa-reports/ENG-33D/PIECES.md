@@ -207,8 +207,10 @@ its line of prints. One word does it now: `closing: { sniff, steps, out, wall, n
 5. `wall.x0 = x + dir * (far + steps * stride)`, as in section 2. Make `steps` 12 or more at stride 84 so its hindmost foot has
    passed him before the stamp (toy: 12; it is 260 px past him when the wall breaks).
 6. `fromDark: true` so it comes from past the view's edge behind him (section 1e), and `intoDark: true` so it walks off out of view.
-   He waits at the mark while it walks in: on the toy 15 s upright, 18 s sideways, from his passing `from`. A `from` nearer the
-   mark makes that shorter (it sets off later, from just past the view's edge). REPORTED from the code; the toy's wait is CHECKED.
+   He waits at the mark while it walks in. On the toy it stands 15.6 s (upright) and 18.8 s (sideways) after the row STARTS, Normal
+   (CHECKED: frames 469 and 565 of the played test; he spawns 1,000 px before `from`, so about 4 s less from his passing `from`,
+   not measured). That is a long stand. A `from` nearer the mark should make it shorter (it sets off later, from just past the
+   view's edge): REPORTED from the code, not flown. **Time the wait on the level and shorten it.**
 7. Tell him where to stand: the mark is drawn, but a first-timer has never seen one. Lay a `says` teach line before it.
 **Not built:** a nose closing on a `then` stretch is laid by the same checks but has not been flown; the toy is a body of its own.
 
