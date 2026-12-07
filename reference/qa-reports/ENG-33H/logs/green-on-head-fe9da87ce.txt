@@ -1,0 +1,18 @@
+ok 1 - engineGuideLine: a story line the stage's data lays waits as the stage's own teach line does and is marked laid; a race's end keeps its 9 s and is not
+ok 2 - the says row, normal, Help: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+ok 3 - the says row, normal, Tips: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+ok 4 - the says row, normal, Skip tips: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+ok 5 - the says row, easy, Help: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+ok 6 - the says row, easy, Tips: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+ok 7 - the says row, easy, Skip tips: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+ok 8 - a giant's look-back is a moment the camera shows: an aside said as it walks does not come up over the look, the tell or the stamp, and is said after (Normal and Easy)
+ok 9 - a line the stage lays goes before an aside and plain information waiting with it; the card up has its whole reading time first, and no more
+ok 10 - the same three behind a card with NO laid line among them: nothing changed, the card up stays its 3x and the plain information is next
+ok 11 - a must-know card (the locked exit) and a warning do not give way to it: it waits for them, and is said after
+ok 12 - the stage's own teach line waiting with it still goes first (a lesson before the story)
+ok 13 - a line the stage lays that is said DURING a moment the camera shows waits for it and is shown a breath after it ends, however long the moment (60 s of wait, as a teach line has)
+# tests 13
+# pass 13
+# fail 0
+EXIT 0
+Sun Dec  6 20:33:22 EST 2026
