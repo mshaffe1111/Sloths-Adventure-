@@ -131,6 +131,11 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   green, model reds green untouched, played "never two bodies within 2,000 px" green on 7 tiers both shapes. ONE red kept: after body 1
   wakes, the middle Normal bot follows under its belly and a hind foot of the walk home past `to` knocks it (1 knock, no heart; 12/14
   runs clean). -> ENG-33J (same code path): piece (foot without its shadow's full warning) or bot (follower skill), with numbers, then fix.
+  8:07 PM: ENG-33H code pushed 8:07 (t-eng-33h 79d2a8f8c, run 47726793151; REPORTED): a stage's laid story lines wait 60 s, go
+  before asides, a card that had its reading time gives way, no gaps between laid lines; PieceHost.show raises the camera moment (the
+  giant's look-back, tell, stamp). Toy: base 0/6 "her line was shown NEVER" -> 11/11; page: Dot on the card 4.0 s after said, Pokey
+  11.4 s. 1-2, 2-7, 3-2 lay story lines the same way: more surely shown (accepted; listed in its report). Level data for 33G: Pokey's
+  reply needs ~8-12 s after Dot's, so 1,600-2,400 px of floor after the wall to the shrine. 33D/E/F runs 18/19, 18/19, 15/19 green.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
