@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 10:15 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 10:23 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -23,7 +23,7 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
 - MON 6 PM ET: the decision point, 3-3 ready for his "push".
 
 ## Now (8:59 AM)
-- LANES 2 of 4 working (REL-33; ENG-THUMB; ENG-33K idle on call; DIRECT-33S DONE and archived 9:32, its whole session $31.69):
+- LANES 4 of 4 working (REL-33; ENG-THUMB; ENG-34A; ENG-34B; ENG-33K idle on call; DIRECT-33S DONE and archived 9:32, its whole session $31.69):
   - REL-33 (session_01FhBbYNsnVYeNjsit3kqNV4, Opus xhigh, brief briefs-1207/rel-33.txt): release-0.10.7 FROZEN 8:54 AM at 8d6bb7ddd
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in
@@ -97,8 +97,14 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     lift-off pressed LEFT after a slip (firsttimer.ts thumbify; ENG-33K's find; 3-3's two spared misses). Base 06e936dac, branch
     t-eng-thumb, [skip ci]. CHECKPOINT 1 by 12:00 (how many of tierBots' 200 calibrated replays change, BEFORE any re-record); push
     2:30, hard stop 3:00.
-  - 3-4's pieces: the lead is mapping the board's mix (t-board-34 3-4.md s6: hum threads, note voices on game time, a phrase clock,
-    drips on a beat, band layers, the fall home) against the pieces that exist (an in-session survey), then the engine jobs.
+  - 3-4's PIECES (plan reference/plans/3-4-PIECES.md, 10:23 AM): the survey (in-session, file:line) found no hum/note/phrase code; half
+    the needs PARTLY exist (thread looks/knots/climb, DrumSchedule, podfall, layTempo lianas, beat pads, stems by MusicState); a direct
+    level cannot place a tempo, lianas, pods or pads. RULED: ONE CLOCK, the stage tempo; a phrase is a span of bars starting on the
+    first ONE after he leaves a listening ledge, again on the next ONE after a respawn. Started 10:23 (fresh Fable high, base 06e936dac,
+    [skip ci]): ENG-34A session_01FhBbYK12woePDGye3Y9ERB, the beat in a direct level (tempo, liana/drip/lit-cap rows, the phrase API;
+    CHECKPOINT 12:30, push 4:00, stop 5:00); ENG-34B session_01FhBbYJssb4ynBoYWmSbCgo, the hum thread (contact, true/soft on the beat,
+    bead/ring/gold, a knot a beat, the preview in order, its bot skill; CHECKPOINT 1:00, push 4:00, stop 5:00). Next: 34C note voices +
+    band layers, 34D the exit replay + tally, 34E the builder's phrase check. Painted art waits on Matt's HF words.
 - CI CHECKED 8:57: ENG-33M 47820904473 (t-eng-33k 89f81a1e3) SUCCESS 19/19. t-direct-33s 47832506735: 10 ok, test (3) FAILED (the
   petal gap; 861 pass, 1 fail), 8 still running. release-0.10.7 47835689309: started 8:54.
 - Matt's test link: REPUBLISHED 9:56 AM from the frozen 0.10.7 head 06e936dac (artifact version 1796655381-dc9e; 10 files sent, 9 removed;
