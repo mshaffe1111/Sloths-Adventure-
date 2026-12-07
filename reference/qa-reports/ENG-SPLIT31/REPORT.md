@@ -1,8 +1,9 @@
 # ENG-SPLIT31: a slow seed list's check runs in parts, no seed-list job over 40 min
 
-**EXACT NEXT STEP (written 7:22 PM ET, Sun 12-06):** nothing is open on this job. The release session takes t-eng-split31 in (the lead's
-word, 5:52 PM: no PR from this lane). The proven head is 50d22751b: candidate run 47715722105 on it is green, 20 of 20 jobs, the slowest
-seed-list job 26.4 min under a 50-min cap. The commit after it adds only this page's lines and that run's log.
+**EXACT NEXT STEP (written 7:41 PM ET, Sun 12-06):** read candidate run 47723775933 on head 6c49f80b1 (the second job below, ENG-SPLITROLLED:
+the rolled job as a planned matrix). Green, and the slowest `rolled` job at most 17.4 min (x1.38 = 24 = 80% of its 30-min cap): done.
+Slower: the cap is wrong by the bar; set it from that run's slowest and run once more. The first job (the seed lists) is finished:
+proven head 50d22751b, run 47715722105 green, 20 of 20 jobs. The release session takes t-eng-split31 in (the lead: no PR from this lane).
 Every claim is CHECKED (by ENG-SPLIT31, how) or REPORTED. Base: main 2c2a49d65. Branch: t-eng-split31. No game file touched, no
 list re-recorded, nothing a seed must pass changed.
 
@@ -45,6 +46,34 @@ list re-recorded, nothing a seed must pass changed.
 | The cap | CHECKED | seedlists `timeout-minutes: 50`. Slowest job of either run 26.4 min x 1.38 = 36.4 min = 73% of 50 (the bar: at most 80%; run 1's slowest, 25.7, is 71%) |
 | Run 2: candidate 47715722105 on 50d22751b (the cap's head) | CHECKED (gh api) | the whole run green, 20 of 20 jobs. seedlists (1)-(7): 16.6, 19.2, 15.0, 26.4, 22.9, 14.5, 15.4 min. SLOWEST 26.4, under the 40-min bar. 3-1's parts: 14.6, 17.6, 13.7, 24.1 min (sum 70.0), each `PASS (25 of 100 seeds ...)`, the whole-list checks in part 1 only (`logs/run2-47715722105.txt`) |
 | Run 47714825428 on f91f7b3c9 | CHECKED | CANCELLED by my own next push (a report line) while its jobs were still queued: no seed-list job had started. Not a result |
+
+## ENG-SPLITROLLED (the lead, 7:23 PM): the rolled job as a planned matrix
+`rolled` took 30.5 and 45.6 min of its 60-min cap on runs 1 and 2 (76%; at +38% it is cut). CHECKED from the two jobs' logs: its one
+big test step was 20.3 / 30.8 min, and ONE file, `libstage.test.ts`, was 19.7 / 30.0 of it (most of that one slow stage's rolls).
+- `tools/engine/rolled.units.json` (new): the job's work as units, 58 test files and 5 commands, each with its measured minutes (the
+  slower of the two runs). CHECKED by script against base's gates.yml: 57 of 57 test files and 6 of 6 commands of the old job are
+  units; the 58th is the new test file.
+- `tools/engine/rolledplan.ts` (new): `ROLLED_SHARD_MINUTES = 12` :38 with its reason; `rolledPlan` :69 (heaviest line first onto the
+  lightest shard; one more shard while a shard of several lines is over 12); `rolledBreaches` :90 (a unit dropped or run twice, an
+  empty shard, a bad units file: by name; `--shards`, `--shard`, `--run` exit 1 on any); `shardCommands` :95 and `runCommands` :108
+  (a shard's whole test files in one `tsx --test`, each part with its TEST_PART, then its commands; EVERY one runs even after a
+  failure, exit 1 if any failed, as the job's `if: !cancelled()` steps did).
+- `tools/engine/libstage.test.ts` :12-31: `TEST_PART=p/k`. Its work is one item a roll on both settings (a stage's i-th listed seed,
+  108 items; a stage's seed 1-12, 216 items); a part takes every k-th item, so the slow stage's rolls spread over all parts. The
+  assertions on a roll are the old ones (:40-66); the 12-seed set comparison is asked seed by seed (`rollMany` rolls each seed alone,
+  libstage.ts :125). With no TEST_PART it rolls every item.
+- `.github/workflows/gates.yml`: `rolledplan` :190 and the `rolled` matrix :204, `timeout-minutes: 30` :210 (was 60), one step :223.
+  `src/game/ciTests.test.ts` :32-35 counts the units' test files while a workflow runs `rolledplan.ts --run`. gates.md 8b: one sentence.
+
+| Bar | Result | Counts line / log |
+|---|---|---|
+| The plan test RED on base | CHECKED | rolledplan.test.ts on 2c2a49d65: `# tests 1 # pass 0` (the file cannot load; `logs/red-on-base-rolledplan.txt`) |
+| GREEN after | CHECKED | clean worktree at 6c49f80b1: rolledplan.test 6 + ciTests 4 + chunkGate 4: `# tests 14 # pass 14 # fail 0`, EXIT 0; generalitycheck `26 literals, 26 known` `PASS`; tsc clean (`logs/tests-6c49f80b1.txt`) |
+| Every unit once | CHECKED | `63 units (58 test files, 5 commands) in 65 lines over 9 shards`; the commands `--run` builds run every line exactly once (rolledplan.test.ts :16); 1..60 planted units (:60) |
+| PLANT: a dropped unit or part is red once | CHECKED | rolledplan.test.ts :41: `<unit>: no line checks it`; a part dropped, a line twice, an empty shard, a bad units file each by name |
+| `--run` runs everything after a failure | CHECKED | rolledplan.test.ts :72, and by hand on a scratch units file: a failing command, then `late ran`, then `rolledplan shard 1/1: FAIL`, exit 1 |
+| libstage.test.ts, the whole file, in its 3 parts | CHECKED | here at 6c49f80b1: each part `# pass 5 # fail 0`, EXIT 0, after 357, 361 and 327 s (`logs/libstage-part*-of-3-6c49f80b1.txt`); `108 + 108 + 108 = 324 of 324 rolls, in 3 parts` (rolledplan.test.ts :101) |
+| Candidate run 47723775933 on 6c49f80b1 | PENDING | each rolled job's minutes and the cap by the bar go here |
 
 ## Found, not mine
 - `CI_LIST_MINUTES` carries each list's time from whichever runner its shard got, so entries are off by the runner's speed (run 1:

@@ -1,0 +1,5 @@
+#     throw new ERR_MODULE_NOT_FOUND(
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/claude-0/s/907756393944/scratchpad/wt-base/tools/engine/rolledplan.ts' imported from /tmp/claude-0/s/907756393944/scratchpad/wt-base/tools/engine/rolledplan.test.ts
+#   code: 'ERR_MODULE_NOT_FOUND',
+# tests 1
+# pass 0
