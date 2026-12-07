@@ -100,4 +100,5 @@ went into polishing the level maker -> no polishing; new levels built direct, as
 
 ## The lead's own misses (Sun)
 - 5:41 PM: wrote "5:42" in STATUS before reading `date` (5:41); corrected in the next commit. 5:50 PM: commit 3b645ac28's subject says "5:51" (date read 5:50 in the same step; typed ahead). 6:13 PM: my message to 33G said "6:14" (the clock read 6:12); typed again. 6:39 PM: two messages (to 33D, 33G) said "date 6:40" without running date (clock 6:39); and commit e7e8fc4e7's subject typed "6:40" (date 6:39). FIX NOW: every commit subject and message time is built from $(date) in the same command, never typed. Standing fix from Sat: `date` in the same step as every message that carries a time; count rows x seeds before a total.
-- Sun night: none new logged; every message and commit time came from date.
+- Sun night: none new logged. Mon 7:05 AM: my two 7:0x AM messages to 33K and 33S said "date 7:09 AM"; typed, not read (the clock
+  read 7:04 AM at the next step). FIX (already standing): build the time in the same step from date; never type it.
