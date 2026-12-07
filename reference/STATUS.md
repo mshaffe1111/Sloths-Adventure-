@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 12:29 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 12:30 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -122,6 +122,11 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     12:29 PM CHECK-IN. OPENED ENG-34A-2's d37517744 (+ report 824eb55aa): splashToLedge, called after both soft-water splashes, returns at
     once when bar is null (every shipped stage) or no phrase plays; the camera cuts; putBack + respawnPieces. barRows.test.ts 8/8 on
     824eb55aa (CHECKED). 0.10.7 still waits on Matt's "push".
+    12:29 group A 3/4 (REPORTED): snapRide:41 = VERDICT (b): the snap plan leaned on the old press. He slides onto stone #6 as it is about
+    to bite; the plan says walk 94 px to its far lip; base's wrong-way press stepped him back onto #5 (just bitten, safe) by luck. RULED
+    12:30 PM: fix inside the snap branch / snapGo only: on a stone about to bite with no hop in time, step back onto the safe floor
+    behind if within a step; toy red/green; snapRide + snapperBonk + snapperTaught, other verdicts unchanged. snapGo:6120's middle-vs-p.x
+    mismatch: written up, not changed in this job.
   - REL-33 (session_01FhBbYNsnVYeNjsit3kqNV4, Opus xhigh, brief briefs-1207/rel-33.txt): release-0.10.7 FROZEN 8:54 AM at 8d6bb7ddd
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in
