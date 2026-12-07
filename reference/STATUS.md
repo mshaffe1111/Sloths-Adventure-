@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 10:58 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:03 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -12,6 +12,10 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
 - Sat 2:15-2:30 PM: "just make decisions"; "100% urgency ... put expectations out there and meet them"; "scrap the engine" rather than
   perfect it; "solve the WHY"; "use Fable 5.2". The lead decides; only "push" is his.
 - Sun 5:00 PM: "Start up".
+- MON 10:59 AM: "Fable is tapped out. You're going to have to switch to models." 11:00 AM: "we may be using Fable a little too much. I
+  wanted it to be more you using it as a advisor type thing ... we can't just be using Fable to build the levels." DONE 11:01 AM
+  (a7b16721b): every builder on Opus 5.5 (engine builders role `engine`, high; xhigh for the hardest); Fable 5.2 is an ADVISOR only
+  (role `advisor`): the lead asks it a hard question or a second read, it never builds. Fable's limit resets Wed 12-09 2 AM ET.
 - Sun 6:56 PM, to the lead's question on 3-3's new lines (A all six / B lines 1 and 5 / C his edits): "U decide". The lead's ruling (6:57 PM):
   ALL SIX of the board's lines for 3-3 (the threads swing; keeping you warm; feet are loud [only if a data trigger exists]; bigger with
   my eyes open; packed solid; "it's a sloth" + "Standing still runs in the family"), and 3-3's blurb under the same word: "Something
@@ -23,7 +27,17 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
 - MON 6 PM ET: the decision point, 3-3 ready for his "push".
 
 ## Now (8:59 AM)
-- LANES 4 of 4 working (REL-33; ENG-THUMB; ENG-34A; ENG-34B; ENG-33K idle on call; DIRECT-33S DONE and archived 9:32, its whole session $31.69):
+- LANES 4 of 4 working (REL-33; ENG-THUMB-2; ENG-34A-2; ENG-34B-2; all on Opus. DIRECT-33S DONE and archived 9:32, $31.69):
+  - THE FABLE STOP (CHECKED, get_session + the branches, 11:00 AM): all four Fable helpers hit Fable's limit at ~10:48 AM. Pushed and
+    safe: t-eng-thumb 0d6776f95 (nothing unpushed), t-eng-34a 50b25b735, t-eng-34b bbe7ee211, t-eng-33k 10b570ce7. LOST (unpushed in
+    their containers, ~10:33-10:48): 34A's liana swing fit, liana/drip bot counts and drip-wait skill; 34B's merge of 34A's API, the
+    rewire and the keep-the-beat skill; THUMB's scratch re-fit sweep. Read from their logs and handed on. 11:03 AM replacements, Opus 5.5
+    high, same branches, same briefs, same clocks, [skip ci]: ENG-THUMB-2 session_01FhBbYMng8eDF3JBVQF65Jr (12:30 the two red files
+    + first re-fit numbers; push 2:30; stop 3:00); ENG-34A-2 session_01FhBbYMbJGg96fMW6QeE9bD and ENG-34B-2
+    session_01FhBbYJsiAdTrFnmtvKjC6Y (1:00 PM where they stand; push 4:00; stop 5:00). The old Fable sessions are left as they are (their
+    unpushed work sits in them); ENG-33K's owed CI push on t-eng-33k goes to an Opus helper after the release run. THUMB's last find
+    (REPORTED): variant B turns firstTimerBot.test.ts (recorded kid runs on 5-9) and lureBots.test.ts (the child misses the stone
+    inside 240 s) red; base and A green. Not yet told pin from break: the 12:30 report.
   - REL-33 (session_01FhBbYNsnVYeNjsit3kqNV4, Opus xhigh, brief briefs-1207/rel-33.txt): release-0.10.7 FROZEN 8:54 AM at 8d6bb7ddd
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in
@@ -49,6 +63,8 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     funcheck FAIL inherited (identical on main: PR body); Play Store 6 item 8 (real-phone kill test) NOT RUN. drawcheck 23.9 of 30 min
     (79.7%; 16.9 at 8:54 on the same code; 6.5 on 11-01). RULED 10:58 AM: RAISE drawcheck's cap to 45 BEFORE the PR (the deploy runs the same
     gates.yml; a timeout there = no site, no APK); a gates.yml-only RE-FREEZE + the full run. FOLLOW-UP: why drawcheck went 6.5 -> 24 min.
+    11:03 AM CHECKED: RE-FREEZE 3 pushed, release-0.10.7 7618745fe; its diff from 06e936dac is gates.yml (drawcheck 30 -> 45 and the
+    line-6 comment) plus reference/qa-reports/REL-33 only. Run 47860755712 queued 10:59 AM.
     THE RETRO'S ONE CHANGE (seed lists split): longest seed shard 27.7 min (was 72-100 in one job); the run 61 min wall with contention:
     KEPT.
     9:13 AM REHEARSAL on 8d6bb7ddd (REPORTED): one red only, the petal gap (test (3): 861/862). Green so far: gates, drawcheck, paintcheck
